@@ -6,7 +6,7 @@ Interaktives Fantasy-Buchspiel mit KI-Dungeonmaster – als installierbare Web-A
 
 ## So geht's
 1. Seite öffnen. Auf dem Handy über „Teilen → Zum Home-Bildschirm“ (iPhone) bzw. „App installieren“ (Android/Chrome) als App ablegen.
-2. Im Hauptmenü **„KI-Dungeonmaster“** antippen, Claude oder ChatGPT wählen.
+2. Im Hauptmenü **„KI-Dungeonmaster“** antippen, Claude, ChatGPT oder einen kostenlosen Anbieter (Gemini, Groq, OpenRouter) wählen.
 3. Mit **„API-Key holen“** zum Anbieter, Key erstellen, kopieren, einfügen, **„Testen und speichern“**.
 
 Der API-Key bleibt ausschließlich auf deinem Gerät (lokaler Browser-Speicher). Er wird nur direkt an den gewählten Anbieter geschickt. Die Nutzung rechnet der Anbieter nach Verbrauch ab – getrennt von einem Claude- oder ChatGPT-Abo.
