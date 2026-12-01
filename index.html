@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Valcrest">
-<script>/*PWA*/window.VC_BUILD='bf71c1184c';if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
+<script>/*PWA*/window.VC_BUILD='96e88c437f';if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
 <title>Chroniken von Valcrest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1946,7 +1946,7 @@ function dmxLabel(){const c=dmxCfg();return c?DMXP[c.prov].n+' (eigener Key)':(S
 const dmxVer=(a,b)=>{const n=x=>(x.match(/\d+(\.\d+)?/g)||[]).map(Number);const A=n(a),B=n(b);for(let i=0;i<Math.max(A.length,B.length);i++){const d=(A[i]||0)-(B[i]||0);if(d)return d}return a<b?-1:a>b?1:0};
 function dmxPick(prov,ids){const D=DMXP[prov].def;ids=(ids||[]).filter(i=>typeof i==='string');
  if(prov==='claude'){const by=f=>ids.filter(i=>i.includes(f)&&!/\d{8}$/.test(i)).sort(dmxVer).pop()||ids.filter(i=>i.includes(f)).sort(dmxVer).pop();const so=by('sonnet')||D.default;return{quick:by('haiku')||so,default:so,complex:by('opus')||so}}
- const g=ids.filter(i=>/^gpt-\d/.test(i)&&!/(audio|realtime|transcribe|tts|image|search|embed|codex|-pro|instruct|preview|\d{4}-\d\d-\d\d)/.test(i)).sort(dmxVer);
+ const g=ids.filter(i=>/^gpt-\d+(\.\d+)?(-[a-z]+)?$/.test(i)&&!/-(audio|realtime|transcribe|tts|image|search|embed|codex|pro|instruct|preview|chat|latest|healthcare|oss)$/.test(i)).sort(dmxVer);
  const main=g.filter(i=>!/(mini|nano)/.test(i)).pop()||D.default;const mini=g.filter(i=>/mini/.test(i)).pop()||main;return{quick:mini,default:main,complex:main}}
 function dmxErr(st,m){m=String(m||'').slice(0,160);
  if(st===401||st===403)return{code:'auth',message:'Der API-Key wurde abgelehnt. Prüfe ihn im Hauptmenü unter „KI-Dungeonmaster“.'};
@@ -1959,7 +1959,7 @@ function dmxReq(c,path,body){const cl=c.prov==='claude';const h=cl?{'x-api-key':
  return fetch((cl?'https://api.anthropic.com/v1/':'https://api.openai.com/v1/')+path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined,signal:c.signal})}
 async function dmxModels(prov,key){let r;try{r=await dmxReq({prov,key},prov==='claude'?'models?limit=100':'models')}catch(e){throw{code:'network',message:(window.claude&&window.claude.use)?'Keine Verbindung zum KI-Dienst: Die claude.ai-Ansicht sperrt direkte Verbindungen zu KI-Anbietern. Hier läuft der eingebaute Claude-Zugang; der eigene Key funktioniert in der Web-App.':'Keine Verbindung zum KI-Dienst. Internet prüfen.'}}
  if(!r.ok){let m='';try{const j=await r.json();m=(j.error&&j.error.message)||''}catch(e){}const er=dmxErr(r.status,m);er.raw=m;throw er}const j=await r.json();return(j.data||[]).map(x=>x.id)}
-async function dmxCall(c,prompt,o){o=o||{};const tier=o.modelTier||'default';const model=(c.models&&(c.models[tier]||c.models.default))||DMXP[c.prov].def[tier]||DMXP[c.prov].def.default;
+async function dmxCall(c,prompt,o){o=o||{};const tier=o.modelTier||'default';if(c.prov==='openai'&&c.models&&Object.values(c.models).some(m=>!/^gpt-\d+(\.\d+)?(-[a-z]+)?$/.test(m)||/-(healthcare|chat|latest|pro|codex|oss)$/.test(m))){try{c.models=dmxPick('openai',await dmxModels('openai',c.key));const cc=dmxCfg();if(cc&&cc.key===c.key){cc.models=c.models;dmxSave(cc)}}catch(e){}}const model=(c.models&&(c.models[tier]||c.models.default))||DMXP[c.prov].def[tier]||DMXP[c.prov].def.default;
  const fx=Object.assign({},c.fx||{});let lastErr;
  for(let k=0;k<5;k++){try{return await dmxOnce(c,model,prompt,o,fx)}catch(e){lastErr=e;
   const m=String((e&&e.raw)||'').toLowerCase();if(!(e&&e.code==='api'&&e.st===400))throw e;let ch=false;
@@ -2196,7 +2196,7 @@ async function dm(a){if(U.busy)return;try{await srtEnsure()}catch(e){}try{await 
  try{
   const res=await dmSample(a,e);let j=res.j;if(res.warn)e.warn='Ein Teil der Antwort (Optionen, Belohnungen) war beschädigt. Wähle „Weiter“ oder schreib dem Dungeonmaster frei.';
   e.text=j.narration;delete e.live;{const li=S.log.indexOf(e);const rr=tx(a._eid||(a._eid='dm:'+rid()),{n:j.narration,o:j.options||null,k:a.kind||null},()=>{applyEffects(j,e,a)});if(rr.status==='rollback'&&S.log[li])S.log[li].warn='Die Wirkungen dieser Antwort konnten nicht angewendet werden; der Spielstand blieb unverändert.'}if(a.say&&a.kind!=='talk')chrAdd('you',a.say);chrAdd('dm',e.text);if(U.tts&&S.settings&&S.settings.autoread){U.tts.speak(e.text.split(/\n{2,}/).filter(Boolean).map(t=>({text:t.slice(0,1900),voice:S.settings.voice||'buttery',language:'de'}))).catch(()=>{})}}
- catch(err){delete e.live;const gone=err&&err.code==='not_granted';e.text=gone?'':`*Der Faden der Geschichte reißt kurz ab.* ${FALLB[S.loc]||''} Die Welt wartet, bis der Dungeonmaster zurück ist – du kannst dich solange umsehen, handeln, reisen oder rasten.`;e.err=(err&&err.code==='rate_limited')?'Zu viele Anfragen. Gleich noch einmal versuchen.':gone?err.message:'Der Dungeonmaster ist gerade nicht erreichbar (3 Versuche).'+(err&&err.message&&err.code!=='parse'?' Grund: '+String(err.message).slice(0,200):err&&err.code==='parse'?' Grund: Die Antwort war kein gültiges Spielformat.':'');U.retry={a:{...a,say:null,rollTxt:null},e}}
+ catch(err){delete e.live;const gone=err&&err.code==='not_granted';e.text=gone?'':`*Der Faden der Geschichte reißt kurz ab.* ${FALLB[S.loc]||''} Die Welt wartet, bis der Dungeonmaster zurück ist – du kannst dich solange umsehen, handeln, reisen oder rasten.`;e.err=(err&&err.code==='rate_limited')?'Zu viele Anfragen. Gleich noch einmal versuchen.':gone?err.message:'Der Dungeonmaster ist gerade nicht erreichbar (3 Versuche).'+(err&&err.message&&err.code!=='parse'?' Grund: '+String(err.message).slice(0,200)+(err.raw?' (Anbieter: „'+String(err.raw).slice(0,160)+'“)':''):err&&err.code==='parse'?' Grund: Die Antwort war kein gültiges Spielformat.':'');U.retry={a:{...a,say:null,rollTxt:null},e}}
  U.busy=false;save();render()}
 function liveUpdate(e){const el=document.querySelector('.ent.dm.live .txt');if(el){el.innerHTML=fmt(e.text)}}
 const fmt=t=>esc(t).split(/\n{2,}/).map(p=>(p.trim().startsWith('✦')?'<p class="voice">':'<p>')+p.replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>')+'</p>').join('');
