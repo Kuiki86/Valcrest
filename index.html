@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Valcrest">
-<script>/*PWA*/window.VC_BUILD='794d887b05';if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
+<script>/*PWA*/window.VC_BUILD='140fd50a59';if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
 <title>Chroniken von Valcrest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1940,7 +1940,7 @@ let SAMPLE;
 const DMX_KEY='valcrest-dm';
 const DMXP={claude:{n:'Claude',v:'Anthropic',api:'claude',keyUrl:'https://platform.claude.com/settings/keys',l2:['Guthaben aufladen','https://platform.claude.com/settings/billing'],ph:'sk-ant-…',pre:/^sk-ant-/,def:{quick:'claude-haiku-5-5',default:'claude-sonnet-5-5',complex:'claude-opus-5-5'}},
  openai:{n:'ChatGPT',v:'OpenAI',api:'oai',base:'https://api.openai.com/v1/',keyUrl:'https://platform.openai.com/api-keys',l2:['Guthaben aufladen','https://platform.openai.com/settings/organization/billing/overview'],ph:'sk-…',pre:/^sk-(?!ant-|or-)/,def:{quick:'gpt-5-mini',default:'gpt-5',complex:'gpt-5'}},
- gemini:{n:'Gemini',v:'Google',free:1,api:'gem',keyUrl:'https://aistudio.google.com/apikey',l2:['Kostenlose Grenzen','https://ai.google.dev/gemini-api/docs/rate-limits'],ph:'AIza…',pre:/^AIza/,def:{quick:'gemini-2.5-flash-lite',default:'gemini-2.5-flash',complex:'gemini-2.5-flash'},note:'Im kostenlosen Kontingent darf Google Eingaben zur Verbesserung seiner Dienste nutzen.'},
+ gemini:{n:'Gemini',v:'Google',free:1,api:'gem',keyUrl:'https://aistudio.google.com/apikey',l2:['Kostenlose Grenzen','https://ai.google.dev/gemini-api/docs/rate-limits'],ph:'AIza… oder AQ.…',pre:/^(AIza|AQ\.?)/,def:{quick:'gemini-2.5-flash-lite',default:'gemini-2.5-flash',complex:'gemini-2.5-flash'},note:'Im kostenlosen Kontingent darf Google Eingaben zur Verbesserung seiner Dienste nutzen.'},
  groq:{n:'Groq',v:'Llama & Co.',free:1,api:'oai',base:'https://api.groq.com/openai/v1/',keyUrl:'https://console.groq.com/keys',l2:['Kostenlose Grenzen','https://console.groq.com/settings/limits'],ph:'gsk_…',pre:/^gsk_/,def:{quick:'llama-3.1-8b-instant',default:'llama-3.3-70b-versatile',complex:'llama-3.3-70b-versatile'},note:'Sehr schnell. Das kostenlose Kontingent erlaubt nur wenige Züge pro Minute.'},
  openrouter:{n:'OpenRouter',v:'freie Modelle',free:1,api:'oai',base:'https://openrouter.ai/api/v1/',keyUrl:'https://openrouter.ai/keys',l2:['Kostenlose Grenzen','https://openrouter.ai/docs/api/reference/limits'],ph:'sk-or-…',pre:/^sk-or-/,def:{quick:'meta-llama/llama-3.3-70b-instruct:free',default:'meta-llama/llama-3.3-70b-instruct:free',complex:'meta-llama/llama-3.3-70b-instruct:free'},note:'Nur Modelle mit „:free“; ohne Kauf etwa 50 Züge pro Tag. Freie Modelle können Eingaben protokollieren.'}};
 function dmxCfg(){try{const c=JSON.parse(localStorage.getItem(DMX_KEY)||'null');return c&&c.key&&DMXP[c.prov]?c:null}catch(e){return null}}
@@ -2021,9 +2021,8 @@ function dmxModal(){const c=dmxCfg(),p=U.dmxProv||(c&&c.prov)||'claude',P=DMXP[p
 async function dmxTestRun(){const p=U.dmxProv||'claude';const i=$('#dmxKey');const old=dmxCfg();let key=((i&&i.value)||'').trim();if(!key&&old&&old.prov===p)key=old.key;
  if(!key){U.dmxMsg='Bitte zuerst einen Key einfügen.';modal(dmxModal());return}
  const kp=dmxKeyProv(key);if(kp&&kp!==p){U.dmxMsg='✗ Das ist ein '+DMXP[kp].n+'-Key. Dafür oben „'+DMXP[kp].n+'“ wählen.';modal(dmxModal());return}
- if(!kp){U.dmxMsg='✗ Das sieht nicht wie ein '+DMXP[p].n+'-Key aus (er beginnt mit „'+DMXP[p].ph.replace('…','')+'“). Bitte vollständig kopieren.';modal(dmxModal());return}
  U.dmxMsg='Verbindung wird geprüft …';const m=$('#dmxMsg');if(m)m.textContent=U.dmxMsg;
- try{const ids=await dmxModels(p,key);dmxSave({prov:p,key,models:dmxPick(p,ids)});U.dmOk=true;U.dmxMsg='✓ Verbunden. '+DMXP[p].n+' ist jetzt dein Dungeonmaster.'}
+ try{const ids=await dmxModels(p,key.replace(/\s+/g,''));key=key.replace(/\s+/g,'');dmxSave({prov:p,key,models:dmxPick(p,ids)});U.dmOk=true;U.dmxMsg='✓ Verbunden. '+DMXP[p].n+' ist jetzt dein Dungeonmaster.'}
  catch(e){U.dmxMsg='✗ '+((e&&e.message)||'Prüfung fehlgeschlagen.')+(e&&e.raw?' Anbieter: „'+String(e.raw).slice(0,160)+'“':'')}
  modal(dmxModal())}
 async function getSample(){const xc=dmxCfg();if(xc)return(p,o)=>dmxCall(xc,p,o);if(SAMPLE!==undefined)return SAMPLE;try{SAMPLE=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){SAMPLE=null}return SAMPLE}
