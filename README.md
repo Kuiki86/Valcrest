@@ -2,7 +2,7 @@
 
 Interaktives Fantasy-Buchspiel mit KI-Dungeonmaster – als installierbare Web-App für iPhone, Android und PC.
 
-**Spielen:** https://kuiki86.github.io/valcrest/
+**Spielen:** https://kuiki86.github.io/Valcrest/
 
 ## So geht's
 1. Seite öffnen. Auf dem Handy über „Teilen → Zum Home-Bildschirm“ (iPhone) bzw. „App installieren“ (Android/Chrome) als App ablegen.
