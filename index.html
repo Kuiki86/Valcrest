@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Valcrest">
-<script>/*PWA*/window.VC_BUILD='70ea294061';if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
+<script>/*PWA*/window.VC_BUILD='7bec93a75e';if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
 <title>Chroniken von Valcrest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1960,18 +1960,33 @@ function dmxReq(c,path,body){const cl=c.prov==='claude';const h=cl?{'x-api-key':
 async function dmxModels(prov,key){let r;try{r=await dmxReq({prov,key},prov==='claude'?'models?limit=100':'models')}catch(e){throw{code:'network',message:(window.claude&&window.claude.use)?'Keine Verbindung zum KI-Dienst: Die claude.ai-Ansicht sperrt direkte Verbindungen zu KI-Anbietern. Hier läuft der eingebaute Claude-Zugang; der eigene Key funktioniert in der Web-App.':'Keine Verbindung zum KI-Dienst. Internet prüfen.'}}
  if(!r.ok){let m='';try{const j=await r.json();m=(j.error&&j.error.message)||''}catch(e){}throw dmxErr(r.status,m)}const j=await r.json();return(j.data||[]).map(x=>x.id)}
 async function dmxCall(c,prompt,o){o=o||{};const tier=o.modelTier||'default';const model=(c.models&&(c.models[tier]||c.models.default))||DMXP[c.prov].def[tier]||DMXP[c.prov].def.default;
- const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),150000);const cc=Object.assign({},c,{signal:ctl.signal});let r;
- const body=c.prov==='claude'?{model,max_tokens:o.max||4096,stream:true,messages:[{role:'user',content:String(prompt)}]}:{model,max_completion_tokens:o.max||8000,stream:true,messages:[{role:'user',content:String(prompt)}]};
- try{r=await dmxReq(cc,c.prov==='claude'?'messages':'chat/completions',body)}catch(e){clearTimeout(to);throw{code:'network',message:'Keine Verbindung zum KI-Dienst.'}}
- if(!r.ok){clearTimeout(to);let m='';try{const j=await r.json();m=(j.error&&j.error.message)||''}catch(e){}throw dmxErr(r.status,m)}
- let text='';try{const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+ const fx=Object.assign({},c.fx||{});let lastErr;
+ for(let k=0;k<5;k++){try{return await dmxOnce(c,model,prompt,o,fx)}catch(e){lastErr=e;
+  const m=String((e&&e.raw)||'').toLowerCase();if(!(e&&e.code==='api'&&e.st===400))throw e;let ch=false;
+  if(!fx.noStream&&/stream/.test(m)){fx.noStream=1;ch=true}
+  else if(!fx.noReason&&/reasoning/.test(m)){fx.noReason=1;ch=true}
+  else if(!fx.noFormat&&/response_format|json_object/.test(m)){fx.noFormat=1;ch=true}
+  else if(!fx.oldMax&&/max_completion_tokens|max_tokens/.test(m)){fx.oldMax=1;ch=true}
+  if(!ch)throw e;try{const cc=dmxCfg();if(cc&&cc.key===c.key){cc.fx=fx;dmxSave(cc)}c.fx=fx}catch(x){}}}
+ throw lastErr}
+async function dmxOnce(c,model,prompt,o,fx){const cl=c.prov==='claude',stream=!fx.noStream;
+ const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),180000);const cc=Object.assign({},c,{signal:ctl.signal});let r;
+ let body;if(cl)body={model,max_tokens:o.max||4096,stream,messages:[{role:'user',content:String(prompt)}]};
+ else{body={model,stream,messages:[{role:'user',content:String(prompt)}]};body[fx.oldMax?'max_tokens':'max_completion_tokens']=o.max||(fx.oldMax?4096:16000);
+  if(!fx.noReason&&/^(gpt-[5-9]|o\d)/.test(model))body.reasoning_effort=/mini|nano/.test(model)?'minimal':'low';
+  if(!fx.noFormat&&/json/i.test(String(prompt)))body.response_format={type:'json_object'}}
+ try{r=await dmxReq(cc,cl?'messages':'chat/completions',body)}catch(e){clearTimeout(to);throw{code:'network',message:'Keine Verbindung zum KI-Dienst.'}}
+ if(!r.ok){clearTimeout(to);let m='';try{const j=await r.json();m=(j.error&&j.error.message)||''}catch(e){}const er=dmxErr(r.status,m);er.st=r.status;er.raw=m;throw er}
+ let text='',fin='';
+ try{if(!stream){const j=await r.json();if(cl)text=((j.content||[]).filter(x=>x.type==='text').map(x=>x.text).join(''));else{const ch=j.choices&&j.choices[0];text=(ch&&ch.message&&ch.message.content)||'';fin=(ch&&ch.finish_reason)||''}if(text)try{o.onText&&o.onText({text})}catch(e){}}
+ else{const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
   const line=l=>{l=l.trim();if(!l.startsWith('data:'))return;const d=l.slice(5).trim();if(!d||d==='[DONE]')return;let j;try{j=JSON.parse(d)}catch(e){return}
-   let t='';if(c.prov==='claude'){if(j.type==='content_block_delta'&&j.delta&&j.delta.type==='text_delta')t=j.delta.text||'';else if(j.type==='error')throw dmxErr(j.error&&j.error.type==='overloaded_error'?529:500,j.error&&j.error.message)}
-   else{if(j.error)throw dmxErr(500,j.error.message);const ch=j.choices&&j.choices[0];t=(ch&&ch.delta&&ch.delta.content)||''}
+   let t='';if(cl){if(j.type==='content_block_delta'&&j.delta&&j.delta.type==='text_delta')t=j.delta.text||'';else if(j.type==='error')throw dmxErr(j.error&&j.error.type==='overloaded_error'?529:500,j.error&&j.error.message)}
+   else{if(j.error)throw dmxErr(500,j.error.message);const ch=j.choices&&j.choices[0];t=(ch&&ch.delta&&ch.delta.content)||'';if(ch&&ch.finish_reason)fin=ch.finish_reason}
    if(t){text+=t;try{o.onText&&o.onText({text})}catch(e){}}};
-  for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){const l=buf.slice(0,i);buf=buf.slice(i+1);line(l)}}if(buf)line(buf)}
+  for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){const l=buf.slice(0,i);buf=buf.slice(i+1);line(l)}}if(buf)line(buf)}}
  catch(e){clearTimeout(to);if(e&&e.code)throw e;throw{code:'network',message:'Die Verbindung zum KI-Dienst ist abgebrochen.'}}
- clearTimeout(to);return{text}}
+ clearTimeout(to);if(!text.trim())throw{code:'empty',message:fin==='length'?'Das Modell hat sein Antwortlimit mit Nachdenken verbraucht und keinen Text geliefert.':'Der KI-Dienst hat eine leere Antwort geschickt.'};return{text}}
 function dmxModal(){const c=dmxCfg(),p=U.dmxProv||(c&&c.prov)||'claude',P=DMXP[p],own=c&&c.prov===p;
  const ms=own&&c.models?[...new Set(Object.values(c.models))]:[];
  return`<h2>KI-Dungeonmaster</h2><p class="small">Valcrest erzählt mit einer KI deiner Wahl. Dafür brauchst du einen eigenen API-Key. Der Anbieter rechnet nach Verbrauch ab, getrennt von einem Claude- oder ChatGPT-Abo. Der Key bleibt nur auf diesem Gerät.</p>
@@ -2180,7 +2195,7 @@ async function dm(a){if(U.busy)return;try{await srtEnsure()}catch(e){}try{await 
  try{
   const res=await dmSample(a,e);let j=res.j;if(res.warn)e.warn='Ein Teil der Antwort (Optionen, Belohnungen) war beschädigt. Wähle „Weiter“ oder schreib dem Dungeonmaster frei.';
   e.text=j.narration;delete e.live;{const li=S.log.indexOf(e);const rr=tx(a._eid||(a._eid='dm:'+rid()),{n:j.narration,o:j.options||null,k:a.kind||null},()=>{applyEffects(j,e,a)});if(rr.status==='rollback'&&S.log[li])S.log[li].warn='Die Wirkungen dieser Antwort konnten nicht angewendet werden; der Spielstand blieb unverändert.'}if(a.say&&a.kind!=='talk')chrAdd('you',a.say);chrAdd('dm',e.text);if(U.tts&&S.settings&&S.settings.autoread){U.tts.speak(e.text.split(/\n{2,}/).filter(Boolean).map(t=>({text:t.slice(0,1900),voice:S.settings.voice||'buttery',language:'de'}))).catch(()=>{})}}
- catch(err){delete e.live;const gone=err&&err.code==='not_granted';e.text=gone?'':`*Der Faden der Geschichte reißt kurz ab.* ${FALLB[S.loc]||''} Die Welt wartet, bis der Dungeonmaster zurück ist – du kannst dich solange umsehen, handeln, reisen oder rasten.`;e.err=(err&&err.code==='rate_limited')?'Zu viele Anfragen. Gleich noch einmal versuchen.':gone?err.message:'Der Dungeonmaster ist gerade nicht erreichbar (3 Versuche).';U.retry={a:{...a,say:null,rollTxt:null},e}}
+ catch(err){delete e.live;const gone=err&&err.code==='not_granted';e.text=gone?'':`*Der Faden der Geschichte reißt kurz ab.* ${FALLB[S.loc]||''} Die Welt wartet, bis der Dungeonmaster zurück ist – du kannst dich solange umsehen, handeln, reisen oder rasten.`;e.err=(err&&err.code==='rate_limited')?'Zu viele Anfragen. Gleich noch einmal versuchen.':gone?err.message:'Der Dungeonmaster ist gerade nicht erreichbar (3 Versuche).'+(err&&err.message&&err.code!=='parse'?' Grund: '+String(err.message).slice(0,200):err&&err.code==='parse'?' Grund: Die Antwort war kein gültiges Spielformat.':'');U.retry={a:{...a,say:null,rollTxt:null},e}}
  U.busy=false;save();render()}
 function liveUpdate(e){const el=document.querySelector('.ent.dm.live .txt');if(el){el.innerHTML=fmt(e.text)}}
 const fmt=t=>esc(t).split(/\n{2,}/).map(p=>(p.trim().startsWith('✦')?'<p class="voice">':'<p>')+p.replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>')+'</p>').join('');
