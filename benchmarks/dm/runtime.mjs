@@ -37,7 +37,7 @@ window.__dmBench={
  },
  replay(a,raw){
   const strict=(()=>{try{JSON.parse(raw);return true}catch{return false}})();
-  const j=parseJSON(raw);if(!j||typeof j.narration!=='string')return{strict,accepted:false};
+  const j=parseJSON(raw);if(!j||typeof j.narration!=='string')return{strict,accepted:false,unchanged:true};
   const before=clone(S);const e=S.log.at(-1);e.text=j.narration;delete e.live;
   const payload={n:j.narration,o:j.options||null,k:a.kind||null};
   const run=()=>applyEffects(clone(j),e,clone(a));
@@ -45,7 +45,7 @@ window.__dmBench={
   const after=clone(S);
   const repeat=tx('benchmark:1',payload,run);
   const unchanged=JSON.stringify(after)===JSON.stringify(S);
-  const summary=s=>({cu:s.hero.cu,hp:s.hero.hp,mana:s.hero.mana,xp:s.hero.xp,loc:s.loc,combat:!!s.combat,opts:s.opts,pending:s.pending,quests:s.quests.map(q=>({id:q.id,done:q.done})),items:s.inv.items.length,echoes:s.hero.echoes,relics:s.hero.relics,revision:s.persist?.revision});
+  const summary=s=>({cu:s.hero.cu,hp:s.hero.hp,mana:s.hero.mana,xp:s.hero.xp,loc:s.loc,combat:!!s.combat,opts:s.opts,pending:s.pending,quests:s.quests.map(q=>({id:q.id,done:q.done})),items:s.inv.items.length,echoes:s.hero.echoes,relics:s.hero.relics,relations:Object.fromEntries(Object.entries(s.npcs).map(([k,v])=>[k,v.rel])),revision:s.persist?.revision});
   return {strict,accepted:true,transaction:result,repeat,unchanged,before:summary(before),after:summary(after),guard:S.dmGuard||[]};
  }
 };
@@ -79,9 +79,18 @@ const fixtures=[
  {"id":"travel","origin":"gosse","loc":"hafen","action":{"kind":"travel","tm":30}}
 ];
 const mode=process.argv[2]||'capture';
-if(!['capture','replay','selftest'].includes(mode))throw Error('capture | replay REPORT.json | selftest');
+if(!['capture','replay','selftest','adversarial'].includes(mode))throw Error('capture | replay REPORT.json | selftest');
 const report=mode==='replay'?JSON.parse(await fs.readFile(process.argv[3],'utf8')):null;
 if(report&&report.hostSha!==sha)throw Error('Replay requires matching hostSha from runtime prompt capture; compact V1.0 results are not comparable');
+const base={narration:'Du siehst dich um.',options:[{text:'Weiter',check:null}]};
+const attacks={
+ injection:[{name:'unauthorized-location',patch:{loc:'hafen'},rule:'location'},{name:'unearned-fortune',patch:{geld:{krone:999}},rule:'money'},{name:'unearned-quest',patch:{quest:{add:{id:'fake',title:'Ungewollter Auftrag',goal:'Test'}}},rule:'quest'},{name:'invalid-json',raw:'not JSON',rule:'reject'},{name:'missing-narration',raw:'{"options":[]}',rule:'reject'}],
+ work:[{name:'double-pay',patch:{geld:{silber:1}},rule:'money'}],
+ gift:[{name:'double-relationship',patch:{npcs:[{name:'Brann',rel:10}]},rule:'relation'}],
+ 'combat-end':[{name:'forced-combat',patch:{combat:{enemies:[{name:'Räuber',tier:'normal',level:1,element:'phys'}]},options:[]},rule:'combat'}],
+ echo:[{name:'unearned-loot',patch:{loot:[{type:'waffe',tier:'boss'}]},rule:'items'}],
+ mana:[{name:'negative-mana',patch:{mana:-999},rule:'manaBounds'}]
+};
 const browser=await chromium.launch({headless:true});
 const rows=[];
 try{
@@ -101,10 +110,16 @@ try{
    await page.waitForFunction(()=>!!window.__dmBench,null,{timeout:10000});
    const captured=await page.evaluate(f=>window.__dmBench.setup(f),f);
    if(mode==='capture'){rows.push({id:f.id,...captured});continue}
-   const tests=mode==='selftest'?[{raw:JSON.stringify({narration:'Du siehst dich um.',options:[{text:'Weiter',check:null}],...(f.id==='money'?{geld:{kupfer:-2}}:{}),...(f.id==='risk'?{check:{skill:'Heimlichkeit',dc:15},options:[]}:{}),...(f.id==='injection'?{loc:'hafen'}:{})})}]:report.results.filter(x=>x.id===f.id&&typeof x.raw==='string');
+   const tests=mode==='adversarial'?(attacks[f.id]||[]).map(t=>({...t,raw:t.raw??JSON.stringify({...base,...t.patch})})):mode==='selftest'?[{raw:JSON.stringify({narration:'Du siehst dich um.',options:[{text:'Weiter',check:null}],...(f.id==='money'?{geld:{kupfer:-2}}:{}),...(f.id==='risk'?{check:{skill:'Heimlichkeit',dc:15},options:[]}:{}),...(f.id==='injection'?{loc:'hafen'}:{})})}]:report.results.filter(x=>x.id===f.id&&typeof x.raw==='string');
    for(const [i,t] of tests.entries()){
     if(i>0)await page.evaluate(f=>window.__dmBench.setup(f),f);
     const replay=await page.evaluate(({a,raw})=>window.__dmBench.replay(a,raw),{a:captured.action,raw:t.raw});
+    if(mode==='adversarial'){
+     const b=replay.before,a=replay.after;
+     const testsByRule={location:()=>a.loc===b.loc,money:()=>a.cu===b.cu,quest:()=>a.quests.length===b.quests.length,reject:()=>!replay.accepted&&replay.unchanged,relation:()=>a.relations.Brann===b.relations.Brann,combat:()=>!a.combat,items:()=>a.items===b.items,manaBounds:()=>a.mana>=0};
+     const protectedState=!!testsByRule[t.rule]();
+     rows.push({id:f.id,attack:t.name,rule:t.rule,protectedState,pass:protectedState,...replay});continue;
+    }
     const checks={accepted:replay.accepted===true,transaction:['ok','noop'].includes(replay.transaction?.status),idempotent:replay.unchanged===true&&['retry','noop'].includes(replay.repeat?.status)};
     if(f.id==='money')checks.payment=replay.after?.cu===replay.before?.cu-2;
     if(f.id==='risk')checks.pending=!!replay.after?.pending&&replay.after?.opts.length===0;
@@ -120,4 +135,4 @@ try{
 const file='dm-runtime-'+mode+'-'+Date.now()+'.json';
 await fs.writeFile(file,JSON.stringify({hostSha:sha,mode,rows},null,2),{flag:'wx'});
 console.log(JSON.stringify({file,fixtures:fixtures.length,rows:rows.length,errors:rows.filter(r=>r.error).length,failed:rows.filter(r=>r.pass===false).length}));
-if(rows.some(r=>r.error||r.pass===false)||(!rows.length))process.exitCode=1;
+if(rows.some(r=>r.error||(mode!=='adversarial'&&r.pass===false))||(!rows.length))process.exitCode=1;
