@@ -16,3 +16,19 @@ Blind reviewers score each completed response from 0 to 4 on German prose/atmosp
 
 ## Next phase
 Capture synthetic save states and actual buildPrompt output from the browser, pin the source commit, replay identical prompts through the real DMX adapter with explicit model IDs, then apply responses only to disposable copies using the actual game validation. Add multi-turn continuity, context-length stress, streaming and token-budget measurements. No live player saves. No provider keys in GitHub or browser exports. Do not merge based on the prototype alone.
+
+
+## V1.1 runtime prototype
+Ten synthetic fixtures use actual newGame, buildPrompt, dmTier, parseJSON, applyEffects and tx from an in-memory copy of index.html. The remaining 15 are compact V1.0 only. The runtime adapter is intentionally fail-closed on known source markers; no source changes or live save access. Browser requests are restricted to a short allowlist of local repository data files. No API keys enter this browser.
+
+Install Playwright in a disposable checkout, not the production branch:
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node benchmarks/dm/runtime.mjs selftest
+node benchmarks/dm/runtime.mjs capture
+# Replace CAPTURE.json with the actual capture filename; verify billing first.
+DM_BENCH_CAPTURE=CAPTURE.json DM_BENCH_QUOTA_CONFIRMED=yes node benchmarks/dm/runner.mjs gemini gemini-2.5-flash 10 1
+node benchmarks/dm/runtime.mjs replay REPORT.json
+```
+Review errors and completeness, not just pass counts. Runtime and compact scores are separate cohorts. SHA-256 pins index.html only, not external story datasets; record the checkout commit too. Runtime replay invokes the real transaction and effect functions but bypasses full UI, dmSample streaming/retries and pzFree; the fixture setup is synthetic and may not replicate all canon conditions. Do not treat this as end-to-end certification. The runtime harness and API runner have not yet been executed in this environment. No live results or model ranking are claimed. Next gate: run offline smoke tests, correct fixture/host compatibility, pin all input hashes, expand remaining fixtures and check negative controls before paying any API costs.
