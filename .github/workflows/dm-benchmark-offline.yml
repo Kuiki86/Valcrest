@@ -1,0 +1,37 @@
+name: DM benchmark offline
+on:
+  push:
+    branches: ['benchmark/dm-v1']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check benchmarks/dm/runner.mjs
+          node --check benchmarks/dm/runtime.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Offline runtime selftest
+        run: |
+          node benchmarks/dm/runtime.mjs selftest || status=$?
+          node -e "const fs=require('fs');for(const f of fs.readdirSync('.').filter(x=>x.startsWith('dm-runtime-selftest-'))) {const r=JSON.parse(fs.readFileSync(f)); console.log(JSON.stringify(r.rows.map(x=>({id:x.id,error:x.error,checks:x.checks,transaction:x.transaction,repeat:x.repeat})),null,2))}"
+          exit ${status:-0}
+      - name: Capture actual prompts
+        if: always()
+        run: node benchmarks/dm/runtime.mjs capture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-dm-reports
+          path: dm-runtime-*.json
+          if-no-files-found: warn
