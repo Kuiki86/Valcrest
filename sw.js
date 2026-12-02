@@ -1,5 +1,5 @@
-/* Valcrest Service Worker – Build f9a06996b0. Startseite und Daten: zuerst Netz (Updates), sonst Speicher. Bilder/Musik: zuerst Speicher. */
-const V='vc-f9a06996b0',CORE=["./", "index.html", "manifest.webmanifest", "icon-192.png", "data/img_extra.json", "data/pz.js", "data/sq.js", "data/story/runtime_index.json", "data/story/scenes.json", "data/expansion/sections.json"];
+/* Valcrest Service Worker – Build 819e8d7afc. Startseite und Daten: zuerst Netz (Updates), sonst Speicher. Bilder/Musik: zuerst Speicher. */
+const V='vc-819e8d7afc',CORE=["./", "index.html", "manifest.webmanifest", "icon-192.png", "data/img_extra.json", "data/pz.js", "data/sq.js", "data/story/runtime_index.json", "data/story/scenes.json", "data/expansion/sections.json"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('vc-')&&k!==V&&k!=='vc-media').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
