@@ -4,7 +4,7 @@ import { performance } from 'node:perf_hooks';
 const dir = new URL('./',import.meta.url);
 const compactCases = JSON.parse(await fs.readFile(new URL('cases.json',dir),'utf8'));
 const capture=process.env.DM_BENCH_CAPTURE?JSON.parse(await fs.readFile(process.env.DM_BENCH_CAPTURE,'utf8')):null;
-if(capture&&(capture.mode!=='capture'||!capture.hostSha||capture.rows.length!==10||capture.rows.some(x=>x.error||!x.prompt)))throw Error('Invalid or incomplete runtime capture');
+if(capture&&(capture.mode!=='capture'||!capture.hostSha||capture.rows.length!==compactCases.length||capture.rows.some(x=>x.error||!x.prompt)))throw Error('Invalid or incomplete runtime capture');
 const cases=capture?capture.rows.map(x=>({...compactCases.find(c=>c.id===x.id),...x})):compactCases;
 const [provider,model,limit=String(cases.length),repeats='1'] = process.argv.slice(2);
 const providers = {
