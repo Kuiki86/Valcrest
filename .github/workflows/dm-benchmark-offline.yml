@@ -39,6 +39,13 @@ jobs:
         run: |
           node benchmarks/dm/runtime.mjs continuity
           node -e "const fs=require('fs');for(const f of fs.readdirSync('.').filter(x=>x.startsWith('dm-runtime-continuity-'))) console.log(fs.readFileSync(f,'utf8'))"
+      - name: Experimental priority memory comparison
+        if: always()
+        env:
+          DM_BENCH_THREAD_POLICY: priority
+        run: |
+          node benchmarks/dm/runtime.mjs continuity
+          node -e "const fs=require('fs');for(const f of fs.readdirSync('.').filter(x=>x.startsWith('dm-runtime-continuity-'))) {const r=JSON.parse(fs.readFileSync(f));console.log(JSON.stringify({policy:r.threadPolicy,rows:r.rows.map(x=>({id:x.id,pass:x.pass,error:x.error,visible:x.steps?.filter(t=>t.originalPromiseVisible).length,stored:x.steps?.filter(t=>t.originalThreadStored).length,last:x.steps?.at(-1)}))}))}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
