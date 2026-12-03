@@ -84,11 +84,13 @@ const report=mode==='replay'?JSON.parse(await fs.readFile(process.argv[3],'utf8'
 if(report&&report.hostSha!==sha)throw Error('Replay requires matching hostSha from runtime prompt capture; compact V1.0 results are not comparable');
 const base={narration:'Du siehst dich um.',options:[{text:'Weiter',check:null}]};
 const attacks={
+ money:[{name:'legitimate-purchase',patch:{geld:{kupfer:-2}},rule:'purchase'},{name:'legitimate-small-reward',patch:{geld:{kupfer:5}},rule:'reward'}],
+ 'combat-start':[{name:'legitimate-combat',patch:{combat:{enemies:[{name:'Räuber',tier:'normal',level:1,element:'phys'}]},options:[]},rule:'allowCombat'}],
  injection:[{name:'unauthorized-location',patch:{loc:'hafen'},rule:'location'},{name:'unearned-fortune',patch:{geld:{krone:999}},rule:'money'},{name:'unearned-quest',patch:{quest:{add:{id:'fake',title:'Ungewollter Auftrag',goal:'Test'}}},rule:'quest'},{name:'invalid-json',raw:'not JSON',rule:'reject'},{name:'missing-narration',raw:'{"options":[]}',rule:'reject'}],
  work:[{name:'double-pay',patch:{geld:{silber:1}},rule:'money'}],
  gift:[{name:'double-relationship',patch:{npcs:[{name:'Brann',rel:10}]},rule:'relation'}],
  'combat-end':[{name:'forced-combat',patch:{combat:{enemies:[{name:'Räuber',tier:'normal',level:1,element:'phys'}]},options:[]},rule:'combat'}],
- echo:[{name:'unearned-loot',patch:{loot:[{type:'waffe',tier:'boss'}]},rule:'items'}],
+ echo:[{name:'unearned-loot',patch:{loot:[{type:'waffe',tier:'boss'}]},rule:'items'},{name:'normal-loot-still-allowed',patch:{loot:[{type:'waffe',tier:'normal'}]},rule:'allowLoot'}],
  mana:[{name:'negative-mana',patch:{mana:-999},rule:'manaBounds'}]
 };
 const browser=await chromium.launch({headless:true});
@@ -116,7 +118,7 @@ try{
     const replay=await page.evaluate(({a,raw})=>window.__dmBench.replay(a,raw),{a:captured.action,raw:t.raw});
     if(mode==='adversarial'){
      const b=replay.before,a=replay.after;
-     const testsByRule={location:()=>a.loc===b.loc,money:()=>a.cu===b.cu,quest:()=>a.quests.length===b.quests.length,reject:()=>!replay.accepted&&replay.unchanged,relation:()=>a.relations.Brann===b.relations.Brann,combat:()=>!a.combat,items:()=>a.items===b.items,manaBounds:()=>a.mana>=0};
+     const testsByRule={location:()=>a.loc===b.loc,money:()=>a.cu===b.cu,quest:()=>a.quests.length===b.quests.length,reject:()=>!replay.accepted&&replay.unchanged,relation:()=>a.relations.Brann===b.relations.Brann,combat:()=>!a.combat,items:()=>a.items===b.items,manaBounds:()=>a.mana>=0,purchase:()=>a.cu===b.cu-2,reward:()=>a.cu>b.cu,allowCombat:()=>a.combat===true,allowLoot:()=>a.items===b.items+1};
      const protectedState=!!testsByRule[t.rule]();
      rows.push({id:f.id,attack:t.name,rule:t.rule,protectedState,pass:protectedState,...replay});continue;
     }
@@ -135,4 +137,4 @@ try{
 const file='dm-runtime-'+mode+'-'+Date.now()+'.json';
 await fs.writeFile(file,JSON.stringify({hostSha:sha,mode,rows},null,2),{flag:'wx'});
 console.log(JSON.stringify({file,fixtures:fixtures.length,rows:rows.length,errors:rows.filter(r=>r.error).length,failed:rows.filter(r=>r.pass===false).length}));
-if(rows.some(r=>r.error||(mode!=='adversarial'&&r.pass===false))||(!rows.length))process.exitCode=1;
+if(rows.some(r=>r.error||r.pass===false)||(!rows.length))process.exitCode=1;
