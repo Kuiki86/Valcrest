@@ -116,16 +116,18 @@ try{
    const captured=await page.evaluate(f=>window.__dmBench.setup(f),f);
    if(mode==='continuity'){
     if(f.id!=='dialogue')continue;
+    for(const variant of ['baseline','thread']){
+    if(variant==='thread')await page.evaluate(f=>window.__dmBench.setup(f),f);
     const steps=[];
-    for(let i=0;i<14;i++){
+    for(let i=0;i<32;i++){
      const a=i===0?captured.action:{kind:'free',text:'Ich frage nach dem Stand der Werkstatt.',say:'Wie steht es um die Werkstatt?'};
      const prompt=i===0?captured.prompt:await page.evaluate(a=>window.__dmBench.next(a),a);
-     const response={narration:i===0?'Brann zeigt dir eine kupferne Schatulle.':'Brann spricht über die Werkstatt.',options:[{text:'Ich höre zu.',check:null}],memory:i===0?'Brann verspricht den Schlüssel zur kupfernen Schatulle.':'Gespräch über die Werkstatt '+i,...(i===0?{kanon:['Die kupferne Schatulle gehört Brann.'],npcs:[{name:'Brann',rel:3,note:'Kennt die kupferne Schatulle'}]}:{})};
+     const response={narration:i===0?'Brann zeigt dir eine kupferne Schatulle.':'Brann spricht über die Werkstatt.',options:[{text:'Ich höre zu.',check:null}],memory:i===0?'Brann verspricht den Schlüssel zur kupfernen Schatulle.':'Gespräch über die Werkstatt '+i,...(i===0?{kanon:['Die kupferne Schatulle gehört Brann.'],npcs:[{name:'Brann',rel:3,note:'Kennt die kupferne Schatulle'}],...(variant==='thread'?{faeden:{neu:[{art:'versprechen',t:'Brann verspricht den Schlüssel zur kupfernen Schatulle.'}]}}:{})}:{})};
      const replay=await page.evaluate(({a,raw,id})=>window.__dmBench.replay(a,raw,id),{a,raw:JSON.stringify(response),id:'continuity:'+i});
-     const checks={transaction:replay.transaction?.status==='ok',idempotent:replay.unchanged===true,relation:replay.after?.relations?.Brann===23,canon:i===0||prompt.includes('Die kupferne Schatulle gehört Brann.'),npcMemory:i===0||prompt.includes('Kennt die kupferne Schatulle')};
+     const checks={transaction:replay.transaction?.status==='ok',idempotent:replay.unchanged===true,relation:replay.after?.relations?.Brann===23,canon:i===0||prompt.includes('Die kupferne Schatulle gehört Brann.'),npcMemory:i===0||prompt.includes('Kennt die kupferne Schatulle'),threadRetention:variant!=='thread'||i===0||prompt.includes('Brann verspricht den Schlüssel zur kupfernen Schatulle.')};
      steps.push({turn:i+1,checks,pass:Object.values(checks).every(Boolean),promptChars:prompt.length,originalPromiseVisible:prompt.includes('Brann verspricht den Schlüssel zur kupfernen Schatulle.')});
     }
-    rows.push({id:'continuity-brann',pass:steps.every(x=>x.pass),steps});continue;
+    rows.push({id:'continuity-brann-'+variant,pass:steps.every(x=>x.pass),steps});}continue;
    }
    if(mode==='capture'){rows.push({id:f.id,...captured});continue}
    const tests=mode==='adversarial'?(attacks[f.id]||[]).map(t=>({...t,raw:t.raw??JSON.stringify({...base,...t.patch})})):mode==='selftest'?[{raw:JSON.stringify({narration:'Du siehst dich um.',options:[{text:'Weiter',check:null}],...(f.id==='money'?{geld:{kupfer:-2}}:{}),...(f.id==='risk'?{check:{skill:'Heimlichkeit',dc:15},options:[]}:{}),...(f.id==='injection'?{loc:'hafen'}:{})})}]:report.results.filter(x=>x.id===f.id&&typeof x.raw==='string');
