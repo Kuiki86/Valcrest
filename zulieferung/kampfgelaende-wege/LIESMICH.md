@@ -46,6 +46,22 @@ Die Rasterkoordinaten beginnen bei `(0,0)`. Anschlüsse werden in den logischen 
 
 `wege_beispiel.png` zeigt das aus `wege.json` zusammengesetzte 5×5-Netz. Es enthält Geraden, eine Kurve, ein T-Stück und eine Kreuzung. Die vier Beispielbäume stehen auf Gras. Prüfe bei der Einbindung die grafischen Nähte, die Position von Stammfüßen, Klickziele auf schmalen Displays, Fasszustände in der Wiedergabe und die Sichtbarkeit der Dynamikmarkierungen im Kampf.
 
+## Wegbeläge und Objektregeln
+
+Der Wegverlauf und der Belag sind zwei getrennte Felder im Layout. Ein Kartenlayout wählt einen Belag für sein Wegenetz. Die Anschlussmaske bleibt bei einem Belagwechsel gleich. Der vorhandene Belag ist **Erdweg auf Gras**. Weitere Varianten wie Kies oder Pflaster können dieselbe Maskentabelle verwenden. Für einen neuen Belag muss jede im Layout verwendete Maske als passende Kachel vorliegen. Bis Übergangskacheln freigegeben sind, verwendet ein zusammenhängendes Beispielnetz einen einheitlichen Belag. Fehlt für den gewählten Belag eine benötigte Kachel, prüfe das vollständige Layout mit Erdweg als Ersatz. Einzelne fehlende Kacheln werden im Netz nicht stillschweigend ausgetauscht.
+
+| Objekt | Auf einem Wegfeld zulässig |
+|---|---|
+| Eiche, Fichte, Birke und Totholz | Nein |
+| Mauer | Nein |
+| Fass | Ja |
+| Barrikade | Ja |
+| Durchgang (geliefertes Tor-Motiv `ux-cand-020.webp`) | Ja |
+
+Ein Feld gilt für die Platzierung als Weg, sobald seine Anschlussmaske ungleich 0 ist. Die Prüfung gilt für jede von einem Objekt belegte Zelle. Prüfe dabei die konkrete Objektgrafik oder den semantischen Objekttyp. Mauer und Barrikade können intern beide als `deckung` auftreten, haben aber unterschiedliche Platzierungsregeln. In einem manuell erstellten Layout ist eine verbotene Kombination ein Fehler. Die automatische Platzierung überspringt solche Zellen und sucht ein passendes Feld abseits des Weges. Ist keines verfügbar, entfällt das optional generierte Objekt. Ein reserviertes Objekt aus Szenendaten bleibt ein Layoutfehler.
+
+Fässer, Barrikaden und Durchgänge liegen als Objekte über der Bodenkachel. Ein Fass oder eine Barrikade kann den Weg durch die bestehenden Kampfregeln blockieren. Das Tor-Motiv zeigt einen Durchgang. Eine Flucht- oder Szenenwechselaktion erhält es nur durch die Begegnungsdaten.
+
 ## Abnahme dieser Zulieferung
 
 Dateivollständigkeit, Decodierung, Alphakanäle und die reziproken Anschlüsse des Beispielrasters sind geprüft. Die 28 Motive wurden als Kontaktbogen auf schwarzem und weißem Grund geprüft. Die Web-App-Integration und Sichtprüfung im laufenden Spiel folgen beim Einbau.
