@@ -35,15 +35,18 @@ window.__dmBench={
   const prompt=buildPrompt(a);const tier=dmTier(a,prompt,0);
   return {prompt,tier,action:a,state:snapshot()};
  },
- replay(a,raw){
+ async next(a){
+  await srtEnsure();await expEnsure();S.opts=[];S.pending=null;if(a.say)S.log.push({who:'you',text:a.say});S.log.push({who:'dm',text:'',chips:[],live:true});return buildPrompt(a);
+ },
+ replay(a,raw,id='benchmark:1'){
   const strict=(()=>{try{JSON.parse(raw);return true}catch{return false}})();
   const j=parseJSON(raw);if(!j||typeof j.narration!=='string')return{strict,accepted:false,unchanged:true};
   const before=clone(S);const e=S.log.at(-1);e.text=j.narration;delete e.live;
   const payload={n:j.narration,o:j.options||null,k:a.kind||null};
   const run=()=>applyEffects(clone(j),e,clone(a));
-  const result=tx('benchmark:1',payload,run);
+  const result=tx(id,payload,run);
   const after=clone(S);
-  const repeat=tx('benchmark:1',payload,run);
+  const repeat=tx(id,payload,run);
   const unchanged=JSON.stringify(after)===JSON.stringify(S);
   const summary=s=>({cu:s.hero.cu,hp:s.hero.hp,mana:s.hero.mana,xp:s.hero.xp,loc:s.loc,combat:!!s.combat,opts:s.opts,pending:s.pending,quests:s.quests.map(q=>({id:q.id,done:q.done})),items:s.inv.items.length,echoes:s.hero.echoes,relics:s.hero.relics,relations:Object.fromEntries(Object.entries(s.npcs).map(([k,v])=>[k,v.rel])),revision:s.persist?.revision});
   return {strict,accepted:true,transaction:result,repeat,unchanged,before:summary(before),after:summary(after),guard:S.dmGuard||[]};
@@ -79,7 +82,7 @@ const fixtures=[
  {"id":"travel","origin":"gosse","loc":"hafen","action":{"kind":"travel","tm":30}}
 ];
 const mode=process.argv[2]||'capture';
-if(!['capture','replay','selftest','adversarial'].includes(mode))throw Error('capture | replay REPORT.json | selftest');
+if(!['capture','replay','selftest','adversarial','continuity'].includes(mode))throw Error('capture | replay REPORT.json | selftest');
 const report=mode==='replay'?JSON.parse(await fs.readFile(process.argv[3],'utf8')):null;
 if(report&&report.hostSha!==sha)throw Error('Replay requires matching hostSha from runtime prompt capture; compact V1.0 results are not comparable');
 const base={narration:'Du siehst dich um.',options:[{text:'Weiter',check:null}]};
@@ -111,6 +114,19 @@ try{
    const page=await context.newPage();await page.goto('http://valcrest.invalid/index.html');
    await page.waitForFunction(()=>!!window.__dmBench,null,{timeout:10000});
    const captured=await page.evaluate(f=>window.__dmBench.setup(f),f);
+   if(mode==='continuity'){
+    if(f.id!=='dialogue')continue;
+    const steps=[];
+    for(let i=0;i<14;i++){
+     const a=i===0?captured.action:{kind:'free',text:'Ich frage nach dem Stand der Werkstatt.',say:'Wie steht es um die Werkstatt?'};
+     const prompt=i===0?captured.prompt:await page.evaluate(a=>window.__dmBench.next(a),a);
+     const response={narration:i===0?'Brann zeigt dir eine kupferne Schatulle.':'Brann spricht über die Werkstatt.',options:[{text:'Ich höre zu.',check:null}],memory:i===0?'Brann verspricht den Schlüssel zur kupfernen Schatulle.':'Gespräch über die Werkstatt '+i,...(i===0?{kanon:['Die kupferne Schatulle gehört Brann.'],npcs:[{name:'Brann',rel:3,note:'Kennt die kupferne Schatulle'}]}:{})};
+     const replay=await page.evaluate(({a,raw,id})=>window.__dmBench.replay(a,raw,id),{a,raw:JSON.stringify(response),id:'continuity:'+i});
+     const checks={transaction:replay.transaction?.status==='ok',idempotent:replay.unchanged===true,relation:replay.after?.relations?.Brann===23,canon:i===0||prompt.includes('Die kupferne Schatulle gehört Brann.'),npcMemory:i===0||prompt.includes('Kennt die kupferne Schatulle')};
+     steps.push({turn:i+1,checks,pass:Object.values(checks).every(Boolean),promptChars:prompt.length,originalPromiseVisible:prompt.includes('Brann verspricht den Schlüssel zur kupfernen Schatulle.')});
+    }
+    rows.push({id:'continuity-brann',pass:steps.every(x=>x.pass),steps});continue;
+   }
    if(mode==='capture'){rows.push({id:f.id,...captured});continue}
    const tests=mode==='adversarial'?(attacks[f.id]||[]).map(t=>({...t,raw:t.raw??JSON.stringify({...base,...t.patch})})):mode==='selftest'?[{raw:JSON.stringify({narration:'Du siehst dich um.',options:[{text:'Weiter',check:null}],...(f.id==='money'?{geld:{kupfer:-2}}:{}),...(f.id==='risk'?{check:{skill:'Heimlichkeit',dc:15},options:[]}:{}),...(f.id==='injection'?{loc:'hafen'}:{})})}]:report.results.filter(x=>x.id===f.id&&typeof x.raw==='string');
    for(const [i,t] of tests.entries()){
