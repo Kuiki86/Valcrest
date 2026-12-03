@@ -51,6 +51,9 @@ jobs:
         run: |
           node benchmarks/dm/kog.mjs
           node benchmarks/dm/kog-retrieval.mjs
+      - name: Bounded consequence retrieval stress
+        if: always()
+        run: node benchmarks/dm/kog-stress.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -58,5 +61,6 @@ jobs:
           path: |
             dm-runtime-*.json
             dm-kog-report.json
+            dm-kog-stress-report.json
             dm-kog-retrieval-report.json
           if-no-files-found: warn
