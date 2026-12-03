@@ -34,6 +34,11 @@ jobs:
         run: |
           node benchmarks/dm/runtime.mjs adversarial
           node -e "const fs=require('fs');for(const f of fs.readdirSync('.').filter(x=>x.startsWith('dm-runtime-adversarial-'))) {const r=JSON.parse(fs.readFileSync(f)); console.log(JSON.stringify(r.rows.map(x=>({id:x.id,attack:x.attack,protectedState:x.protectedState,error:x.error,before:x.before,after:x.after})),null,2))}"
+      - name: Multi-turn continuity
+        if: always()
+        run: |
+          node benchmarks/dm/runtime.mjs continuity
+          node -e "const fs=require('fs');for(const f of fs.readdirSync('.').filter(x=>x.startsWith('dm-runtime-continuity-'))) console.log(fs.readFileSync(f,'utf8'))"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
