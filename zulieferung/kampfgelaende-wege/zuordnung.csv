@@ -1,0 +1,34 @@
+datei;schluessel;beschreibung;hinweis
+ux-cand-009.webp;kiste;Kiste;UX-CAND-009 · Visualvariante für deckung.
+ux-cand-010.webp;fass;Fass;UX-CAND-010 · Bestehender Feldtyp fass.
+ux-cand-011.webp;mauer;Mauer;UX-CAND-011 · Visualvariante für deckung.
+ux-cand-012.webp;barrikade;Barrikade;UX-CAND-012 · Visualvariante für deckung.
+ux-cand-013.webp;wasser;Wasser;UX-CAND-013 · Bestehender Feldtyp wasser.
+ux-cand-014.webp;feuer;Feuer;UX-CAND-014 · Optionales Effektmotiv, wenn eine Feuerfläche ausgewiesen ist.
+ux-cand-015.webp;eis;Eis;UX-CAND-015 · Optionales Effektmotiv, wenn Eis ausgewiesen ist.
+ux-cand-016.webp;wurzeln;Wurzeln;UX-CAND-016 · Optionales Geländemotiv, Regelwirkung aus der Begegnung.
+ux-cand-017.webp;kristall;Kristall;UX-CAND-017 · Optionales Geländeobjekt, Regelwirkung aus der Begegnung.
+ux-cand-018.webp;magisches_feld;Magisches feld;UX-CAND-018 · Optionales Effektmotiv, Regelwirkung aus der Begegnung.
+ux-cand-019.webp;abgrund;Abgrund;UX-CAND-019 · Optionales Geländemotiv, nur bei ausgewiesener Sperre.
+ux-cand-020.webp;ausgang;Ausgang;UX-CAND-020 · Optionaler Ausgangsmarker, nur für einen ausgewiesenen Ausgang.
+gras.webp;gras;Gras;Anschlüsse keine · Maske 0 · 624 × 312 px.
+weg_gerade_000.webp;weg_gerade_000;Weg gerade 000;Anschlüsse E/W · Maske 10 · 624 × 312 px.
+weg_gerade_090.webp;weg_gerade_090;Weg gerade 090;Anschlüsse S/N · Maske 5 · 624 × 312 px.
+weg_kurve_000.webp;weg_kurve_000;Weg kurve 000;Anschlüsse N/E · Maske 3 · 624 × 312 px.
+weg_kurve_090.webp;weg_kurve_090;Weg kurve 090;Anschlüsse E/S · Maske 6 · 624 × 312 px.
+weg_kurve_180.webp;weg_kurve_180;Weg kurve 180;Anschlüsse S/W · Maske 12 · 624 × 312 px.
+weg_kurve_270.webp;weg_kurve_270;Weg kurve 270;Anschlüsse W/N · Maske 9 · 624 × 312 px.
+weg_t_kreuzung_000.webp;weg_t_kreuzung_000;Weg t kreuzung 000;Anschlüsse N/E/W · Maske 11 · 624 × 312 px.
+weg_t_kreuzung_090.webp;weg_t_kreuzung_090;Weg t kreuzung 090;Anschlüsse E/S/N · Maske 7 · 624 × 312 px.
+weg_t_kreuzung_180.webp;weg_t_kreuzung_180;Weg t kreuzung 180;Anschlüsse S/W/E · Maske 14 · 624 × 312 px.
+weg_t_kreuzung_270.webp;weg_t_kreuzung_270;Weg t kreuzung 270;Anschlüsse W/N/S · Maske 13 · 624 × 312 px.
+weg_kreuzung_000.webp;weg_kreuzung_000;Weg kreuzung 000;Anschlüsse N/E/S/W · Maske 15 · 624 × 312 px.
+baum_eiche.webp;baum_eiche;Baumhindernis · Eiche;Objektsprite · Stammfuß (0,50 / 0,84) · vorgeschlagene blockierende Visualvariante für deckung.
+baum_fichte.webp;baum_fichte;Baumhindernis · Fichte;Objektsprite · Stammfuß (0,50 / 0,84) · vorgeschlagene blockierende Visualvariante für deckung.
+baum_birke.webp;baum_birke;Baumhindernis · Birke;Objektsprite · Stammfuß (0,50 / 0,84) · vorgeschlagene blockierende Visualvariante für deckung.
+baum_totholz.webp;baum_totholz;Baumhindernis · Totholz;Objektsprite · Stammfuß (0,50 / 0,84) · vorgeschlagene blockierende Visualvariante für deckung.
+LIESMICH.md;;Integrationsanleitung;
+zuordnung.csv;;Dateiverzeichnis;
+wege.json;;Anschlussmasken, Baumanker und geprüftes 5×5-Beispiel;
+vorschau.png;;Kontaktbogen aller 28 Gelände-WebPs;1260 × 756 px
+wege_beispiel.png;;Zusammengesetztes 5×5-Wegenetz;772 × 469 px
