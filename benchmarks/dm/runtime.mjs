@@ -11,6 +11,11 @@ const hash=createHash('sha256');for(const file of inputs){const bytes=await fs.r
 function replaceOnce(s,needle,value){if(s.split(needle).length!==2)throw Error('Host changed: '+needle.slice(0,100));return s.replace(needle,()=>value)}
 // Stop the new-game function immediately before save/render/DM side effects.
 let html=replaceOnce(original,"S.lastSleep=snapshot();U.screen='game';U.view='story';save();render();if(S.flags.hauswahl){setTimeout(hausOpen,300);return}dm({kind:'start'});U.tourI=0;setTimeout(()=>tutOpen(),300)}","S.lastSleep=snapshot();U.screen='game';U.view='story';return}");
+// Research-only alternative, injected into the in-memory host; never changes index.html.
+if(process.env.DM_BENCH_THREAD_POLICY==='priority'){
+ html=replaceOnce(html,"st.threads=st.threads.filter(t=>!t.done||S.day-t.day<10).slice(-30)","st.threads=st.threads.filter(t=>!t.done||S.day-t.day<10);{const protectedThreads=st.threads.filter(t=>!t.done&&['versprechen','schluessel'].includes(t.art));const rest=st.threads.filter(t=>!protectedThreads.includes(t));const keep=new Set([...protectedThreads,...rest.slice(-Math.max(0,30-protectedThreads.length)).filter(()=>protectedThreads.length<30)]);st.threads=st.threads.filter(t=>keep.has(t))}");
+ html=replaceOnce(html,"open.slice(-12).map(t=>","[...open.filter(t=>['versprechen','schluessel'].includes(t.art)).slice(0,6),...open.filter(t=>!['versprechen','schluessel'].includes(t.art)).slice(-(12-Math.min(6,open.filter(t=>['versprechen','schluessel'].includes(t.art)).length)))].map(t=>");
+}
 const boot=html.indexOf("U.loading=true;render();\n(async()=>{await initStore();");
 if(boot<0)throw Error('Host bootstrap marker not found');
 const end=html.indexOf('</script>',boot);if(end<0)throw Error('Host script end missing');
@@ -126,7 +131,7 @@ try{
      const response={narration:i===0?'Brann zeigt dir eine kupferne Schatulle.':'Brann spricht über die Werkstatt.',options:[{text:'Ich höre zu.',check:null}],memory:i===0?'Brann verspricht den Schlüssel zur kupfernen Schatulle.':'Gespräch über die Werkstatt '+i,...(i===0?{kanon:['Die kupferne Schatulle gehört Brann.'],npcs:[{name:'Brann',rel:3,note:'Kennt die kupferne Schatulle'}],...(variant!=='baseline'?{faeden:{neu:[{art:'versprechen',t:'Brann verspricht den Schlüssel zur kupfernen Schatulle.'}]}}:{})}:{})};
      if(variant==='crowded'&&i>=1&&i<=12)response.faeden={neu:[{art:'faden',t:'Nebenhandlung A '+i},{art:'geheimnis',t:'Nebenhandlung B '+i},{art:'andeutung',t:'Nebenhandlung C '+i}]};
      const replay=await page.evaluate(({a,raw,id})=>window.__dmBench.replay(a,raw,id),{a,raw:JSON.stringify(response),id:'continuity:'+i});
-     const checks={transaction:replay.transaction?.status==='ok',idempotent:replay.unchanged===true,relation:replay.after?.relations?.Brann===23,canon:i===0||prompt.includes('Die kupferne Schatulle gehört Brann.'),npcMemory:i===0||prompt.includes('Kennt die kupferne Schatulle'),threadRetention:variant!=='thread'||i===0||prompt.includes('Brann verspricht den Schlüssel zur kupfernen Schatulle.')};
+     const checks={transaction:replay.transaction?.status==='ok',idempotent:replay.unchanged===true,relation:replay.after?.relations?.Brann===23,canon:i===0||prompt.includes('Die kupferne Schatulle gehört Brann.'),npcMemory:i===0||prompt.includes('Kennt die kupferne Schatulle'),threadRetention:(variant!=='thread'&&!(variant==='crowded'&&process.env.DM_BENCH_THREAD_POLICY==='priority'))||i===0||prompt.includes('Brann verspricht den Schlüssel zur kupfernen Schatulle.')};
      const threads=await page.evaluate(()=>window.__dmBench.threadState());
      const originalThread=threads.find(t=>t.t==='Brann verspricht den Schlüssel zur kupfernen Schatulle.');
      steps.push({turn:i+1,openThreads:threads.filter(t=>!t.done).length,originalThreadStored:!!originalThread,originalThreadSelected:!!originalThread&&prompt.includes('Greife in dieser oder der nächsten Szene auf: '+originalThread.id),checks,pass:Object.values(checks).every(Boolean),promptChars:prompt.length,originalPromiseVisible:prompt.includes('Brann verspricht den Schlüssel zur kupfernen Schatulle.')});
@@ -157,6 +162,6 @@ try{
  }
 }finally{await browser.close()}
 const file='dm-runtime-'+mode+'-'+Date.now()+'.json';
-await fs.writeFile(file,JSON.stringify({hostSha:sha,mode,rows},null,2),{flag:'wx'});
+await fs.writeFile(file,JSON.stringify({hostSha:sha,mode,threadPolicy:process.env.DM_BENCH_THREAD_POLICY||'original',rows},null,2),{flag:'wx'});
 console.log(JSON.stringify({file,fixtures:fixtures.length,rows:rows.length,errors:rows.filter(r=>r.error).length,failed:rows.filter(r=>r.pass===false).length}));
 if(rows.some(r=>r.error||r.pass===false)||(!rows.length))process.exitCode=1;
