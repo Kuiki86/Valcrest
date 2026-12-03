@@ -1,0 +1,116 @@
+szenen_id;katalog_id;titel;vorlagen_szene;quelle;laufzeitpfad
+HK01-S01;LOC-HK01-S01;Kasernenhof;HK01-S01;knappe;knappe/loc-hk01-s01.webp
+HK01-S02;LOC-HK01-S02;Feststraße;HK01-S02;knappe;knappe/loc-hk01-s02.webp
+HK01-S03;LOC-HK01-S03;Vorhalle und Bankettsaal;HK09-S02;knappe;knappe/loc-hk09-s02.webp
+HK01-S04;LOC-HK01-S04;Arkadengang / Abschluss;HK01-S04;knappe;knappe/loc-hk01-s04.webp
+HK02-S01;LOC-HK02-S01;Verladehof;HG03-S01;gossenkind;gossenkind/loc-hg03-s01.webp
+HK02-S02;LOC-HK02-S02;Engpass am Brückenweg;HG03-S02;gossenkind;gossenkind/loc-hg03-s02.webp
+HK02-S03;LOC-HK02-S03;Unterer Weg / alternative Umfahrung;HG03-S03;gossenkind;gossenkind/loc-hg03-s03.webp
+HK02-S04;LOC-HK02-S04;Empfangslager;HG03-S04;gossenkind;gossenkind/loc-hg03-s04.webp
+HK03-S01;LOC-HK03-S01;Wachstube;HK03-S01;knappe;knappe/loc-hk03-s01.webp
+HK03-S02;LOC-HK03-S02;Arrestzelle;HK03-S02;knappe;knappe/loc-hk03-s02.webp
+HK03-S03;LOC-HK03-S03;Zahlkammer;HK03-S03;knappe;knappe/loc-hk03-s03.webp
+HK03-S04;LOC-HK03-S04;Quartier der Soldaten;HK03-S04;knappe;knappe/loc-hk03-s04.webp
+HK03-S05;LOC-HK03-S05;Dienstzimmer;HK03-S05;knappe;knappe/loc-hk03-s05.webp
+HK04-S01;LOC-HK04-S01;Botenstation;HK04-S01;knappe;knappe/loc-hk04-s01.webp
+HK04-S02;LOC-HK04-S02;Hofarchiv;HN03-S02;novize;novize/loc-hn03-s02.webp
+HK04-S03;LOC-HK04-S03;Siegelwerkstatt;HK04-S03;knappe;knappe/loc-hk04-s03.webp
+HK04-S04;LOC-HK04-S04;Vertrauliches Beratungszimmer;HG14-S03;gossenkind;gossenkind/loc-hg14-s03.webp
+HK05-S01;LOC-HK05-S01;Nachtwache am Königstor;HK05-S01;knappe;knappe/loc-hk05-s01.webp
+HK05-S02;LOC-HK05-S02;Marktgasse;HK05-S02;knappe;knappe/loc-hk05-s02.webp
+HK05-S03;LOC-HK05-S03;Lager am Gildenring;HK05-S03;knappe;knappe/loc-hk05-s03.webp
+HK05-S04;LOC-HK05-S04;Tempelvorhof und Hilfsstation;HG10-S04;gossenkind;gossenkind/loc-hg10-s04.webp
+HK05-S05;LOC-HK05-S05;Morgendlicher Wachbericht;HK05-S05;knappe;knappe/loc-hk05-s05.webp
+HK06-S01;LOC-HK06-S01;Schankraum am Gildenring;HG09-S03;gossenkind;gossenkind/loc-hg09-s03.webp
+HK06-S02;LOC-HK06-S02;Hinterhof;HK06-S02;knappe;knappe/loc-hk06-s02.webp
+HK06-S03;LOC-HK06-S03;Seitentor des Schlosses;HK06-S03;knappe;knappe/loc-hk06-s03.webp
+HK06-S04;LOC-HK06-S04;Sicherer Besprechungsort;HK19-S04;knappe;knappe/loc-hk19-s04.webp
+HK07-S01;LOC-HK07-S01;Wartegalerie;HK07-S01;knappe;knappe/loc-hk07-s01.webp
+HK07-S02;LOC-HK07-S02;Anhörungssaal;HK07-S02;knappe;knappe/loc-hk07-s02.webp
+HK07-S03;LOC-HK07-S03;Seitengalerie / vertraulicher Weg;HK01-S04;knappe;knappe/loc-hk01-s04.webp
+HK07-S04;LOC-HK07-S04;Vorplatz der Akademie;HN19-S02;novize;novize/loc-hn19-s02.webp
+HK07-S05;LOC-HK07-S05;Kasernenrückkehr;HK01-S01;knappe;knappe/loc-hk01-s01.webp
+HK08-S01;LOC-HK08-S01;Übungsplatz im Morgengrauen;HK01-S01;knappe;knappe/loc-hk01-s01.webp
+HK08-S02;LOC-HK08-S02;Kleiner Siegelraum;HK08-S02;knappe;knappe/loc-hk08-s02.webp
+HK08-S03;LOC-HK08-S03;Schlosskapelle / alternativer Schwurort;HK08-S03;knappe;knappe/loc-hk08-s03.webp
+HK08-S04;LOC-HK08-S04;Aussicht über Valcrest;HK08-S04;knappe;knappe/loc-hk08-s04.webp
+HK09-S01;LOC-HK09-S01;Vorhalle;HK09-S01;knappe;knappe/loc-hk09-s01.webp
+HK09-S02;LOC-HK09-S02;Bankettsaal;HK09-S02;knappe;knappe/loc-hk09-s02.webp
+HK09-S03;LOC-HK09-S03;Wintergarten;HK09-S03;knappe;knappe/loc-hk09-s03.webp
+HK09-S04;LOC-HK09-S04;Dienstbotengang;HK09-S04;knappe;knappe/loc-hk09-s04.webp
+HK09-S05;LOC-HK09-S05;Arkadengang;HK01-S04;knappe;knappe/loc-hk01-s04.webp
+HK10-S01;LOC-HK10-S01;Anhörungssaal;HK07-S02;knappe;knappe/loc-hk07-s02.webp
+HK10-S02;LOC-HK10-S02;Demonstrationshof;HN10-S01;novize;novize/loc-hn10-s01.webp
+HK10-S03;LOC-HK10-S03;Rettungskorridor;HK10-S03;knappe;knappe/loc-hk10-s03.webp
+HK10-S04;LOC-HK10-S04;Versorgungsstation;HG10-S04;gossenkind;gossenkind/loc-hg10-s04.webp
+HK10-S05;LOC-HK10-S05;Protokollkammer;HK10-S05;knappe;knappe/loc-hk10-s05.webp
+HK11-S01;LOC-HK11-S01;Archivvorraum;HN02-S04;novize;novize/loc-hn02-s04.webp
+HK11-S02;LOC-HK11-S02;Registerraum;HN03-S02;novize;novize/loc-hn03-s02.webp
+HK11-S03;LOC-HK11-S03;Wachposten;HK03-S01;knappe;knappe/loc-hk03-s01.webp
+HK11-S04;LOC-HK11-S04;Kopistenstube;HG06-S03;gossenkind;gossenkind/loc-hg06-s03.webp
+HK12-S01;LOC-HK12-S01;Gartenterrasse;HK12-S01;knappe;knappe/loc-hk12-s01.webp
+HK12-S02;LOC-HK12-S02;Privater Salon;HK12-S02;knappe;knappe/loc-hk12-s02.webp
+HK12-S03;LOC-HK12-S03;Petitionshalle;HK12-S03;knappe;knappe/loc-hk12-s03.webp
+HK12-S04;LOC-HK12-S04;Kapellenvorraum;HK08-S03;knappe;knappe/loc-hk08-s03.webp
+HK13-S01;LOC-HK13-S01;Empfangsgalerie;HK13-S01;knappe;knappe/loc-hk13-s01.webp
+HK13-S02;LOC-HK13-S02;Festsaal;HK09-S02;knappe;knappe/loc-hk09-s02.webp
+HK13-S03;LOC-HK13-S03;Königlicher Nebenraum;HK13-S03;knappe;knappe/loc-hk13-s03.webp
+HK13-S04;LOC-HK13-S04;Wachkorridor;HK13-S04;knappe;knappe/loc-hk13-s04.webp
+HK13-S05;LOC-HK13-S05;Hinterhof;HK13-S05;knappe;knappe/loc-hk13-s05.webp
+HK14-S01;LOC-HK14-S01;Kasernenpassage;HK14-S01;knappe;knappe/loc-hk14-s01.webp
+HK14-S02;LOC-HK14-S02;Zuflucht;HK14-S02;knappe;knappe/loc-hk14-s02.webp
+HK14-S03;LOC-HK14-S03;Kontrollstelle;HK14-S03;knappe;knappe/loc-hk14-s03.webp
+HK14-S04;LOC-HK14-S04;Besprechungsraum;HG23-S01;gossenkind;gossenkind/loc-hg23-s01.webp
+HK15-S01;LOC-HK15-S01;Tatort erneut;HK13-S03;knappe;knappe/loc-hk13-s03.webp
+HK15-S02;LOC-HK15-S02;Heilerkammer;HN02-S03;novize;novize/loc-hn02-s03.webp
+HK15-S03;LOC-HK15-S03;Dienstzimmer;HK03-S05;knappe;knappe/loc-hk03-s05.webp
+HK15-S04;LOC-HK15-S04;Lieferhof;HG03-S01;gossenkind;gossenkind/loc-hg03-s01.webp
+HK15-S05;LOC-HK15-S05;Zuflucht / Beweistisch;HK14-S02;knappe;knappe/loc-hk14-s02.webp
+HK16-S01;LOC-HK16-S01;Zeugenwohnung;HK16-S01;knappe;knappe/loc-hk16-s01.webp
+HK16-S02;LOC-HK16-S02;Marktarkade;HG09-S01;gossenkind;gossenkind/loc-hg09-s01.webp
+HK16-S03;LOC-HK16-S03;Schutzraum;HK19-S04;knappe;knappe/loc-hk19-s04.webp
+HK16-S04;LOC-HK16-S04;Befragungszimmer;HK16-S04;knappe;knappe/loc-hk16-s04.webp
+HK17-S01;LOC-HK17-S01;Gerichtsvorhalle;HK17-S01;knappe;knappe/loc-hk17-s01.webp
+HK17-S02;LOC-HK17-S02;Gerichtssaal;HK17-S02;knappe;knappe/loc-hk17-s02.webp
+HK17-S03;LOC-HK17-S03;Beratungsraum;HK16-S04;knappe;knappe/loc-hk16-s04.webp
+HK17-S04;LOC-HK17-S04;Ausgang / Exilweg;HK17-S01;knappe;knappe/loc-hk17-s01.webp
+HK18-S01;LOC-HK18-S01;Meldeposten;HK19-S03;knappe;knappe/loc-hk19-s03.webp
+HK18-S02;LOC-HK18-S02;Siegelkammer / Ersatzarchiv;HK08-S02;knappe;knappe/loc-hk08-s02.webp
+HK18-S03;LOC-HK18-S03;Stadtplatz;HK19-S02;knappe;knappe/loc-hk19-s02.webp
+HK18-S04;LOC-HK18-S04;Kriegsrat / mobile Zuflucht;HN11-S04;novize;novize/loc-hn11-s04.webp
+HK19-S01;LOC-HK19-S01;Königstor;HG23-S02;gossenkind;gossenkind/loc-hg23-s02.webp
+HK19-S02;LOC-HK19-S02;Vorplatz;HK19-S02;knappe;knappe/loc-hk19-s02.webp
+HK19-S03;LOC-HK19-S03;Wachhaus;HK19-S03;knappe;knappe/loc-hk19-s03.webp
+HK19-S04;LOC-HK19-S04;Ziviler Zufluchtsraum;HK19-S04;knappe;knappe/loc-hk19-s04.webp
+HK20-S01;LOC-HK20-S01;Vorhalle des Rates;HK20-S01;knappe;knappe/loc-hk20-s01.webp
+HK20-S02;LOC-HK20-S02;Ratssaal;HK20-S02;knappe;knappe/loc-hk20-s02.webp
+HK20-S03;LOC-HK20-S03;Seitengarten;HK20-S03;knappe;knappe/loc-hk20-s03.webp
+HK20-S04;LOC-HK20-S04;Botenloge;HK04-S01;knappe;knappe/loc-hk04-s01.webp
+HK21-S01;LOC-HK21-S01;Schlosszugang;HK14-S03;knappe;knappe/loc-hk14-s03.webp
+HK21-S02;LOC-HK21-S02;Versorgungsweg;HK06-S03;knappe;knappe/loc-hk06-s03.webp
+HK21-S03;LOC-HK21-S03;Neutraler Sammelplatz;HK21-S03;knappe;knappe/loc-hk21-s03.webp
+HK21-S04;LOC-HK21-S04;Mobiler Kommandoposten;HN11-S04;novize;novize/loc-hn11-s04.webp
+HK22-S01;LOC-HK22-S01;Vorposten;HK22-S01;knappe;knappe/loc-hk22-s01.webp
+HK22-S02;LOC-HK22-S02;Befehlskammer;HK19-S03;knappe;knappe/loc-hk19-s03.webp
+HK22-S03;LOC-HK22-S03;Innenhof;HK22-S03;knappe;knappe/loc-hk22-s03.webp
+HK22-S04;LOC-HK22-S04;Sicherer Verhörraum;HK16-S04;knappe;knappe/loc-hk16-s04.webp
+HK23-S01;LOC-HK23-S01;Lagezentrum;HG23-S01;gossenkind;gossenkind/loc-hg23-s01.webp
+HK23-S02;LOC-HK23-S02;Königstor;HG23-S02;gossenkind;gossenkind/loc-hg23-s02.webp
+HK23-S03;LOC-HK23-S03;Hextech-Zentrale;HG23-S03;gossenkind;gossenkind/loc-hg23-s03.webp
+HK23-S04;LOC-HK23-S04;Akademie;HG23-S04;gossenkind;gossenkind/loc-hg23-s04.webp
+HK23-S05;LOC-HK23-S05;Unterstadt;HG18-S02;gossenkind;gossenkind/loc-hg18-s02.webp
+HK23-S06;LOC-HK23-S06;Tempel;HG10-S04;gossenkind;gossenkind/loc-hg10-s04.webp
+HK23-S07;LOC-HK23-S07;Palast;HG23-S07;gossenkind;gossenkind/loc-hg23-s07.webp
+HK23-S08;LOC-HK23-S08;Nachbesprechung;HG23-S01;gossenkind;gossenkind/loc-hg23-s01.webp
+HK24-S01;LOC-HK24-S01;Alter Übungshof;HK01-S01;knappe;knappe/loc-hk01-s01.webp
+HK24-S02;LOC-HK24-S02;Kapellenarkade;HK08-S03;knappe;knappe/loc-hk08-s03.webp
+HK24-S03;LOC-HK24-S03;Hof des Verschwörerhauses;HK24-S03;knappe;knappe/loc-hk24-s03.webp
+HK24-S04;LOC-HK24-S04;Neutraler Abschiedsort;HK08-S04;knappe;knappe/loc-hk08-s04.webp
+HK25-S01;LOC-HK25-S01;Versammlungshalle;HK25-S01;knappe;knappe/loc-hk25-s01.webp
+HK25-S02;LOC-HK25-S02;Verhandlungszimmer;HG14-S03;gossenkind;gossenkind/loc-hg14-s03.webp
+HK25-S03;LOC-HK25-S03;Öffentlicher Platz;HK25-S03;knappe;knappe/loc-hk25-s03.webp
+HK25-S04;LOC-HK25-S04;Registratur;HG06-S03;gossenkind;gossenkind/loc-hg06-s03.webp
+HK26-S01;LOC-HK26-S01;Kasernenhof;HK01-S01;knappe;knappe/loc-hk01-s01.webp
+HK26-S02;LOC-HK26-S02;Siegelkammer;HK08-S02;knappe;knappe/loc-hk08-s02.webp
+HK26-S03;LOC-HK26-S03;Stadtwall;HK08-S04;knappe;knappe/loc-hk08-s04.webp
+HK26-S04;LOC-HK26-S04;Unterer Anlagenzugang;HK26-S04;knappe;knappe/loc-hk26-s04.webp
