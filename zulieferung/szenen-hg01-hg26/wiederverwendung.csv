@@ -1,0 +1,60 @@
+szenen_id;katalog_id;vorlagen_szene;datei;hinweis
+HG02-S03;LOC-HG02-S03;HG06-S04;loc-hg06-s04.webp;Das gemeinsame Hofmotiv zeigt ein Regenfass und einen schmalen Durchgang. Wäsche und Aufenthaltsort des Zeugen folgen der Szene.
+HG02-S05;LOC-HG02-S05;HG06-S02;loc-hg06-s02.webp;Kleine geschützte Kammer mit Schlafplatz, Decke und Wassergefäß. Die Szene verortet die Zuflucht weiterhin unter der Brücke.
+HG04-S01;LOC-HG04-S01;HG09-S03;loc-hg09-s03.webp;Balken, Lampen und getrennte Tische passen beiden Schankräumen. Fraktionszugehörigkeit, Figuren und Zugänge bleiben an die jeweilige Szene gebunden.
+HG04-S03;LOC-HG04-S03;HG11-S03;loc-hg11-s03.webp;Die Botenstube zeigt einen beleuchteten Schreibplatz, Regale, Papiere und Siegelutensilien. Das Inventarbuch gehört weiterhin zur Büro-Szene.
+HG04-S04;LOC-HG04-S04;HG11-S04;loc-hg11-s04.webp;Dachbalken und Ausblick bleiben wiedererkennbar. Die Skizzen vom früheren Tisch können bei Bedarf im Szenentext oder Interaktionsfenster gezeigt werden.
+HG05-S03;LOC-HG05-S03;HG01-S05;loc-hg01-s05.webp;Dieselbe Schmiede mit Glut und Werkzeug. Der Notbetrieb und das fehlende Kristalllicht werden über die Szene beschrieben.
+HG05-S04;LOC-HG05-S04;HG10-S04;loc-hg10-s04.webp;Dieselbe Tempelfassade und Hilfsstation. Feldbetten, Decken und der Kessel passen zu beiden Hilfsszenen.
+HG05-S05;LOC-HG05-S05;HG01-S02;loc-hg01-s02.webp;Dieselbe Halle mit Segeltuchnischen und Kisten. Zusätzliche Decken, ausgeteilte Hilfe und Verluste folgen dem Spielstand.
+HG06-S01;LOC-HG06-S01;HG02-S01;loc-hg02-s01.webp;Grundmotiv verwenden. Zerrissene Anschläge und verschlossene Fenster können in der Szene beschrieben werden.
+HG06-S05;LOC-HG06-S05;HG01-S02;loc-hg01-s02.webp;Grundmotiv verwenden. Beratung und anwesende Figuren werden aus den Szenendaten gelesen.
+HG07-S01;LOC-HG07-S01;HG07-S05;loc-hg07-s05.webp;Derselbe Platz mit Wimpeln, Ständen und Brunnen. Das abendliche Bild dient auch als Festkulisse. Musik, Menge und Ausklang kommen aus der Szene.
+HG08-S01;LOC-HG08-S01;HG01-S02;loc-hg01-s02.webp;Grundmotiv verwenden. Ausbauzustand und Versammlung kommen aus den Szenendaten.
+HG08-S03;LOC-HG08-S03;HG01-S05;loc-hg01-s05.webp;Grundmotiv mit warmer Glut verwenden. Branns Anwesenheit aus den Szenendaten lesen.
+HG08-S04;LOC-HG08-S04;HG01-S03;loc-hg01-s03.webp;Abendliches Dachmotiv verwenden. Der Übergang zu Akt II folgt dem Szenenablauf.
+HG09-S02;LOC-HG09-S02;HG01-S02;loc-hg01-s02.webp;Grundmotiv mit Segeltuchnischen und Werkplätzen verwenden. Ausbauzustand und anwesende Figuren aus den Szenendaten lesen.
+HG10-S03;LOC-HG10-S03;HG03-S04;loc-hg03-s04.webp;Eine Lagerhalle mit breitem Tor, seitlichem Zugang und Wachpult dient beiden Szenen. Bestand und gesperrte Zugänge folgen dem Spielstand.
+HG12-S01;LOC-HG12-S01;HG01-S05;loc-hg01-s05.webp;Bekannte Schmiede mit Amboss, Werkzeugen, Glut und Hintertür.
+HG12-S02;LOC-HG12-S02;HG06-S04;loc-hg06-s04.webp;Das vorhandene Hofmotiv zeigt Pflaster, Wasserfass und Bogendurchfahrt. Kohlenstapel und Wartende kommen aus der Szene.
+HG12-S03;LOC-HG12-S03;HG04-S02;loc-hg04-s02.webp;Die Lagergasse zeigt Handkarren und einen offenen Weg zum Bogen. Gefälle und der tatsächliche Transport bleiben Teil der Szene.
+HG13-S02;LOC-HG13-S02;HG03-S03;loc-hg03-s03.webp;Die niedrigen Steinbögen am Wasser eignen sich als Hintergrund für die Übergabenische. Nur tatsächlich vorhandene Spuren und die Steinbank werden in der Szene beschrieben.
+HG13-S03;LOC-HG13-S03;HG11-S03;loc-hg11-s03.webp;Schreibplatz, Papierbündel und Fenster aus der Botenstube dienen als Bild für das Frachtbüro. Belegnummern und konkrete Frachtetiketten gehören zur Szene.
+HG14-S04;LOC-HG14-S04;HG06-S03;loc-hg06-s03.webp;Die vorhandene Schreiberwerkstatt zeigt bereits eine Handpresse und Papier. Die Setzkästen werden in der Szene beschrieben.
+HG15-S01;LOC-HG15-S01;HG09-S01;loc-hg09-s01.webp;Drei Bögen, Brunnen, Fischstände und der Weg durch die Mitte sind dieselben. Nacht, umgestürzte Karren und Flucht folgen dem Szenentext. Der sichtbare Dunst stammt aus dem Marktgrundbild. Ein Brand folgt ausschließlich dem Spielstand.
+HG15-S02;LOC-HG15-S02;HG06-S04;loc-hg06-s04.webp;Der enge Hof zeigt mehrere Zugänge und ein Wasserfass. Die Treppe zum Dach und der Evakuierungsweg sind Teil der Szene.
+HG15-S04;LOC-HG15-S04;HG12-S04;loc-hg12-s04.webp;Der trockene Werkstattraum mit Werkbank dient als Kulisse. Versteck, Kiste und vorhandene Belege werden erst bei der Untersuchung beschrieben.
+HG15-S05;LOC-HG15-S05;HG10-S04;loc-hg10-s04.webp;Der offene Hilfshof zeigt Decken, Wasser und Liegeplätze. Helfer und Zahl der Ankommenden richten sich nach dem Spielstand.
+HG16-S03;LOC-HG16-S03;HG14-S03;loc-hg14-s03.webp;Ruhiger Tisch im Hinterzimmer. Karten und der freie Platz werden in der Szene beschrieben.
+HG17-S03;LOC-HG17-S03;HG01-S03;loc-hg01-s03.webp;Vertrautes Dachmotiv mit Blick auf die Gassen.
+HG17-S04;LOC-HG17-S04;HG07-S02;loc-hg07-s02.webp;Drei sichtbare Tischgruppen für die Versammlung.
+HG18-S01;LOC-HG18-S01;HG02-S01;loc-hg02-s01.webp;Vorhandene Gassenkreuzung mit Anschlagbrett. Menge und Zugänge gemäß Szenentext.
+HG18-S03;LOC-HG18-S03;HG01-S02;loc-hg01-s02.webp;Rattennest aus dem Bestand.
+HG19-S01;LOC-HG19-S01;HG18-S02;loc-hg18-s02.webp;Karrenbarrikaden und zwei freie Seitendurchgänge. Besetzung und Schäden bleiben vom Spielstand abhängig.
+HG19-S02;LOC-HG19-S02;HG16-S04;loc-hg16-s04.webp;Hof am Kanal mit Seilen, Zubern und Seitentreppe. Dampf und Nutzungszustand gehören zur Szene.
+HG19-S03;LOC-HG19-S03;HG01-S02;loc-hg01-s02.webp;Rattennest aus dem Bestand.
+HG19-S04;LOC-HG19-S04;HG09-S01;loc-hg09-s01.webp;Marktgasse unter Bögen als Reviergrenze. Kreidemarkierungen und Wachposten gehören zur Szene.
+HG20-S01;LOC-HG20-S01;HG01-S05;loc-hg01-s05.webp;Branns Esse aus dem Bestand. Brennstoffzustand gemäß Spielstand.
+HG20-S02;LOC-HG20-S02;HG03-S04;loc-hg03-s04.webp;Bestehendes Lager mit Tor. Waage und Vorräte gemäß Szenentext.
+HG20-S03;LOC-HG20-S03;HG10-S04;loc-hg10-s04.webp;Hilfsstation mit sichtbarem Suppenkessel.
+HG20-S04;LOC-HG20-S04;HG10-S05;loc-hg10-s05.webp;Verteilplatz mit markierten Wegen und Ausgabetischen.
+HG21-S01;LOC-HG21-S01;HG13-S01;loc-hg13-s01.webp;Pfandstube mit Gittertresen, Waage und Fächern.
+HG21-S02;LOC-HG21-S02;HG03-S05;loc-hg03-s05.webp;Nebeliger Wassersteg aus dem Bestand.
+HG21-S03;LOC-HG21-S03;HG03-S04;loc-hg03-s04.webp;Bestehendes Lager mit Haupttor und Seitentür. Die Szenendaten bestimmen, wohin beide führen.
+HG21-S04;LOC-HG21-S04;HG14-S03;loc-hg14-s03.webp;Hinterzimmer mit zwei Türen und Vorhang.
+HG22-S01;LOC-HG22-S01;HG17-S01;loc-hg17-s01.webp;Ein Motiv mit Steg, Netzen und Booten. Lager- und Zollzugang sollen erkennbar bleiben.
+HG22-S03;LOC-HG22-S03;HG01-S02;loc-hg01-s02.webp;Schlafnischen und Stofftrennwände aus dem Rattennest als Hintergrund für die Zuflucht.
+HG23-S05;LOC-HG23-S05;HG18-S02;loc-hg18-s02.webp;Karrenbarrikaden und zwei freie Seitendurchgänge. Besetzung und Schäden bleiben vom Spielstand abhängig.
+HG23-S06;LOC-HG23-S06;HG10-S04;loc-hg10-s04.webp;Bestehende Tempel-Hilfsstation.
+HG23-S08;LOC-HG23-S08;HG23-S01;loc-hg23-s01.webp;Eine Kartenstube für Planung und Nachbesprechung. Lichtstimmung und Ergebnisse können aus der Szene kommen.
+HG24-S01;LOC-HG24-S01;HG16-S01;loc-hg16-s01.webp;Steintreppe mit trockenen Tritten, Gitter und Wasserlauf. Zugang und Rückzug bleiben im Bild lesbar.
+HG24-S02;LOC-HG24-S02;HG16-S02;loc-hg16-s02.webp;Zisternenbögen, Bank, Wachnischen und zwei Seitengänge. Besetzung aus der Szene.
+HG24-S05;LOC-HG24-S05;HG09-S05;loc-hg09-s05.webp;Hof mit Brunnen und zwei sichtbaren Ausgängen. Das Wasserbecken der Szene ist eine Umsetzung desselben Bildmerkmals.
+HG25-S01;LOC-HG25-S01;HG07-S02;loc-hg07-s02.webp;Drei Tischgruppen als Bild für die Versammlungshalle.
+HG25-S02;LOC-HG25-S02;HG14-S01;loc-hg14-s01.webp;Kontor mit Pulten und Büchern als Verwaltungszimmer.
+HG25-S03;LOC-HG25-S03;HG22-S04;loc-hg22-s04.webp;Segeldach, ein zentraler Verhandlungstisch, zwei weitere Gruppen und frei sichtbare Ausgänge.
+HG25-S04;LOC-HG25-S04;HG09-S01;loc-hg09-s01.webp;Marktplatz mit Brunnen und Ständen. Das Anschlagbrett gehört zur Szene.
+HG26-S01;LOC-HG26-S01;HG01-S02;loc-hg01-s02.webp;Rattennest aus dem Bestand.
+HG26-S02;LOC-HG26-S02;HG17-S02;loc-hg17-s02.webp;Werkbänke, ein gemeinsamer Ofen und Reparaturmaterial. Dient auch als Hintergrund für Branns Hof.
+HG26-S03;LOC-HG26-S03;HG18-S04;loc-hg18-s04.webp;Schloss, Wasser und Rückweg aus derselben Perspektive. Kriegsschäden im Finale folgen dem Spielstand.
+HG26-S04;LOC-HG26-S04;HG13-S04;loc-hg13-s04.webp;Sicherer Leseraum mit Unterlagen als Archivraum.

@@ -1,0 +1,119 @@
+szenen_id;katalog_id;datei;titel
+HG01-S01;LOC-HG01-S01;loc-hg01-s01.webp;Unter den Brücken
+HG01-S02;LOC-HG01-S02;loc-hg01-s02.webp;Rattennest
+HG01-S03;LOC-HG01-S03;loc-hg01-s03.webp;Dächer über der Feststraße
+HG01-S04;LOC-HG01-S04;loc-hg01-s04.webp;Vorratshof des Händlers
+HG01-S05;LOC-HG01-S05;loc-hg01-s05.webp;Branns Esse
+HG02-S01;LOC-HG02-S01;loc-hg02-s01.webp;Gassenkreuzung
+HG02-S02;LOC-HG02-S02;loc-hg02-s02.webp;Wachposten der Unterstadt
+HG02-S03;LOC-HG02-S03;loc-hg06-s04.webp;Hinterhof des Zeugen
+HG02-S04;LOC-HG02-S04;loc-hg02-s04.webp;Galgenplatz
+HG02-S05;LOC-HG02-S05;loc-hg06-s02.webp;Zuflucht unter der Brücke
+HG03-S01;LOC-HG03-S01;loc-hg03-s01.webp;Verladehof
+HG03-S02;LOC-HG03-S02;loc-hg03-s02.webp;Brückenweg
+HG03-S03;LOC-HG03-S03;loc-hg03-s03.webp;Unterer Lieferweg
+HG03-S04;LOC-HG03-S04;loc-hg03-s04.webp;Empfangslager
+HG03-S05;LOC-HG03-S05;loc-hg03-s05.webp;Treffpunkt am Wasser
+HG04-S01;LOC-HG04-S01;loc-hg09-s03.webp;Schankraum am Gildenring
+HG04-S02;LOC-HG04-S02;loc-hg04-s02.webp;Lagergasse
+HG04-S03;LOC-HG04-S03;loc-hg11-s03.webp;Lagerbüro
+HG04-S04;LOC-HG04-S04;loc-hg11-s04.webp;Dachkammer
+HG05-S01;LOC-HG05-S01;loc-hg05-s01.webp;Unter den Brücken
+HG05-S02;LOC-HG05-S02;loc-hg05-s02.webp;Überfluteter Durchgang
+HG05-S03;LOC-HG05-S03;loc-hg01-s05.webp;Branns Esse
+HG05-S04;LOC-HG05-S04;loc-hg10-s04.webp;Tempelvorhof und Hilfsstation
+HG05-S05;LOC-HG05-S05;loc-hg01-s02.webp;Rattennest
+HG06-S01;LOC-HG06-S01;loc-hg02-s01.webp;Gassenkreuzung
+HG06-S02;LOC-HG06-S02;loc-hg06-s02.webp;Versteck des Informanten
+HG06-S03;LOC-HG06-S03;loc-hg06-s03.webp;Schreiberwerkstatt
+HG06-S04;LOC-HG06-S04;loc-hg06-s04.webp;Neutraler Hinterhof
+HG06-S05;LOC-HG06-S05;loc-hg01-s02.webp;Rattennest
+HG07-S01;LOC-HG07-S01;loc-hg07-s05.webp;Unterirdischer Festplatz
+HG07-S02;LOC-HG07-S02;loc-hg07-s02.webp;Tische der Reviere
+HG07-S03;LOC-HG07-S03;loc-hg07-s03.webp;Kassenkammer
+HG07-S04;LOC-HG07-S04;loc-hg07-s04.webp;Seitengang zum Festplatz
+HG07-S05;LOC-HG07-S05;loc-hg07-s05.webp;Festplatz
+HG08-S01;LOC-HG08-S01;loc-hg01-s02.webp;Rattennest
+HG08-S02;LOC-HG08-S02;loc-hg08-s02.webp;Verlassene Dachkammer
+HG08-S03;LOC-HG08-S03;loc-hg01-s05.webp;Branns Esse
+HG08-S04;LOC-HG08-S04;loc-hg01-s03.webp;Dächer über der Feststraße
+HG09-S01;LOC-HG09-S01;loc-hg09-s01.webp;Brückenmarkt
+HG09-S02;LOC-HG09-S02;loc-hg01-s02.webp;Rattennest
+HG09-S03;LOC-HG09-S03;loc-hg09-s03.webp;Schankraum der Schattenhand
+HG09-S04;LOC-HG09-S04;loc-hg09-s04.webp;Hof der Stillen Klinge
+HG09-S05;LOC-HG09-S05;loc-hg09-s05.webp;Neutraler Brunnenhof
+HG10-S01;LOC-HG10-S01;loc-hg10-s01.webp;Wasserstelle
+HG10-S02;LOC-HG10-S02;loc-hg10-s02.webp;Bäckergasse
+HG10-S03;LOC-HG10-S03;loc-hg03-s04.webp;Versorgungslager
+HG10-S04;LOC-HG10-S04;loc-hg10-s04.webp;Tempelvorhof
+HG10-S05;LOC-HG10-S05;loc-hg10-s05.webp;Verteilplatz
+HG11-S01;LOC-HG11-S01;loc-hg11-s01.webp;Alter Treffpunkt
+HG11-S02;LOC-HG11-S02;loc-hg11-s02.webp;Fluchtgasse
+HG11-S03;LOC-HG11-S03;loc-hg11-s03.webp;Botenstube
+HG11-S04;LOC-HG11-S04;loc-hg11-s04.webp;Dachkammer
+HG12-S01;LOC-HG12-S01;loc-hg01-s05.webp;Branns Esse
+HG12-S02;LOC-HG12-S02;loc-hg06-s04.webp;Werkstatthof
+HG12-S03;LOC-HG12-S03;loc-hg04-s02.webp;Transportgasse
+HG12-S04;LOC-HG12-S04;loc-hg12-s04.webp;Ersatzwerkstatt
+HG13-S01;LOC-HG13-S01;loc-hg13-s01.webp;Pfandstube
+HG13-S02;LOC-HG13-S02;loc-hg03-s03.webp;Alter Übergabeort
+HG13-S03;LOC-HG13-S03;loc-hg11-s03.webp;Frachtbüro
+HG13-S04;LOC-HG13-S04;loc-hg13-s04.webp;Sicherer Leseraum
+HG14-S01;LOC-HG14-S01;loc-hg14-s01.webp;Kontor
+HG14-S02;LOC-HG14-S02;loc-hg14-s02.webp;Lagergang
+HG14-S03;LOC-HG14-S03;loc-hg14-s03.webp;Hinterzimmer
+HG14-S04;LOC-HG14-S04;loc-hg06-s03.webp;Druckerwerkstatt
+HG15-S01;LOC-HG15-S01;loc-hg09-s01.webp;Brückenmarkt bei Nacht
+HG15-S02;LOC-HG15-S02;loc-hg06-s04.webp;Wohnhof
+HG15-S03;LOC-HG15-S03;loc-hg15-s03.webp;Gildenzuflucht
+HG15-S04;LOC-HG15-S04;loc-hg12-s04.webp;Belegversteck
+HG15-S05;LOC-HG15-S05;loc-hg10-s04.webp;Sammelstelle
+HG16-S01;LOC-HG16-S01;loc-hg16-s01.webp;Kanalzugang
+HG16-S02;LOC-HG16-S02;loc-hg16-s02.webp;Unterirdischer Vorraum
+HG16-S03;LOC-HG16-S03;loc-hg14-s03.webp;Gesandtenkammer
+HG16-S04;LOC-HG16-S04;loc-hg16-s04.webp;Neutraler Rückkehrhof
+HG17-S01;LOC-HG17-S01;loc-hg17-s01.webp;Hafensteg
+HG17-S02;LOC-HG17-S02;loc-hg17-s02.webp;Handwerkerhof
+HG17-S03;LOC-HG17-S03;loc-hg01-s03.webp;Nebelkinder-Treff
+HG17-S04;LOC-HG17-S04;loc-hg07-s02.webp;Versammlungshalle
+HG18-S01;LOC-HG18-S01;loc-hg02-s01.webp;Nachrichtenplatz
+HG18-S02;LOC-HG18-S02;loc-hg18-s02.webp;Barrikadengasse
+HG18-S03;LOC-HG18-S03;loc-hg01-s02.webp;Rattennest
+HG18-S04;LOC-HG18-S04;loc-hg18-s04.webp;Aussicht unter der Brücke
+HG19-S01;LOC-HG19-S01;loc-hg18-s02.webp;Barrikaden
+HG19-S02;LOC-HG19-S02;loc-hg16-s04.webp;Waschhof
+HG19-S03;LOC-HG19-S03;loc-hg01-s02.webp;Rattennest
+HG19-S04;LOC-HG19-S04;loc-hg09-s01.webp;Reviergrenze
+HG20-S01;LOC-HG20-S01;loc-hg01-s05.webp;Branns Esse
+HG20-S02;LOC-HG20-S02;loc-hg03-s04.webp;Speicher
+HG20-S03;LOC-HG20-S03;loc-hg10-s04.webp;Suppenküche
+HG20-S04;LOC-HG20-S04;loc-hg10-s05.webp;Verteilerhof
+HG21-S01;LOC-HG21-S01;loc-hg13-s01.webp;Pfandkammer
+HG21-S02;LOC-HG21-S02;loc-hg03-s05.webp;Kuriersteg
+HG21-S03;LOC-HG21-S03;loc-hg03-s04.webp;Schmugglerlager
+HG21-S04;LOC-HG21-S04;loc-hg14-s03.webp;Sicheres Zimmer
+HG22-S01;LOC-HG22-S01;loc-hg17-s01.webp;Hafenkrähen-Kai
+HG22-S02;LOC-HG22-S02;loc-hg22-s02.webp;Eisenzähne-Halle
+HG22-S03;LOC-HG22-S03;loc-hg01-s02.webp;Nebelkinder-Zuflucht
+HG22-S04;LOC-HG22-S04;loc-hg22-s04.webp;Neutraler Verhandlungshof
+HG23-S01;LOC-HG23-S01;loc-hg23-s01.webp;Lagezentrum
+HG23-S02;LOC-HG23-S02;loc-hg23-s02.webp;Königstor
+HG23-S03;LOC-HG23-S03;loc-hg23-s03.webp;Hextech-Zentrale
+HG23-S04;LOC-HG23-S04;loc-hg23-s04.webp;Akademie
+HG23-S05;LOC-HG23-S05;loc-hg18-s02.webp;Unterstadt
+HG23-S06;LOC-HG23-S06;loc-hg10-s04.webp;Tempel
+HG23-S07;LOC-HG23-S07;loc-hg23-s07.webp;Palast
+HG23-S08;LOC-HG23-S08;loc-hg23-s01.webp;Nachbesprechung
+HG24-S01;LOC-HG24-S01;loc-hg16-s01.webp;Abstieg
+HG24-S02;LOC-HG24-S02;loc-hg16-s02.webp;Vorhalle
+HG24-S03;LOC-HG24-S03;loc-hg24-s03.webp;Netzkammer
+HG24-S04;LOC-HG24-S04;loc-hg24-s04.webp;Thronsaal
+HG24-S05;LOC-HG24-S05;loc-hg09-s05.webp;Urteilshof
+HG25-S01;LOC-HG25-S01;loc-hg07-s02.webp;Versammlungshalle
+HG25-S02;LOC-HG25-S02;loc-hg14-s01.webp;Verwaltungszimmer
+HG25-S03;LOC-HG25-S03;loc-hg22-s04.webp;Verhandlungstisch
+HG25-S04;LOC-HG25-S04;loc-hg09-s01.webp;Öffentlicher Platz
+HG26-S01;LOC-HG26-S01;loc-hg01-s02.webp;Rattennest
+HG26-S02;LOC-HG26-S02;loc-hg17-s02.webp;Branns Hof
+HG26-S03;LOC-HG26-S03;loc-hg18-s04.webp;Aussicht unter der Brücke
+HG26-S04;LOC-HG26-S04;loc-hg13-s04.webp;Sicherer Archivraum
