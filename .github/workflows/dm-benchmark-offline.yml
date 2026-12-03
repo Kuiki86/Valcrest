@@ -46,9 +46,14 @@ jobs:
         run: |
           node benchmarks/dm/runtime.mjs continuity
           node -e "const fs=require('fs');for(const f of fs.readdirSync('.').filter(x=>x.startsWith('dm-runtime-continuity-'))) {const r=JSON.parse(fs.readFileSync(f));console.log(JSON.stringify({policy:r.threadPolicy,rows:r.rows.map(x=>({id:x.id,pass:x.pass,error:x.error,visible:x.steps?.filter(t=>t.originalPromiseVisible).length,stored:x.steps?.filter(t=>t.originalThreadStored).length,last:x.steps?.at(-1)}))}))}"
+      - name: Consequence memory research
+        if: always()
+        run: node benchmarks/dm/kog.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: offline-dm-reports
-          path: dm-runtime-*.json
+          path: |
+            dm-runtime-*.json
+            dm-kog-report.json
           if-no-files-found: warn
