@@ -65,6 +65,11 @@ def measure(fixtures,encoding):
             row.update(contextual=v,context_saved=row["experimental"]-v,
                        context_mode=f["context_mode"],context_removed=f["context_removed"],
                        context_counterfactual_removed=f["context_counterfactual_removed"])
+        if "schema" in f:
+            if "contextual" not in row: raise ValueError("Missing context reference")
+            v=count(enc,f["schema"])
+            row.update(schema=v,schema_saved=row["contextual"]-v,
+                       schema_optional_fields=len(f["schema_fields"]))
         rows.append(row)
     if not rows: raise ValueError("No fixtures")
     a=sum(r["baseline"] for r in rows); b=sum(r["candidate"] for r in rows)
@@ -96,6 +101,15 @@ def measure(fixtures,encoding):
                       context_eligible=sum(r["context_mode"]!="full" for r in ctx),
                       context_removed_total=sum(r["context_removed"] for r in ctx),
                       context_counterfactual_removed_total=sum(r["context_counterfactual_removed"] for r in ctx))
+    schema=[r for r in rows if "schema" in r]
+    if schema:
+        if len(schema)!=len(rows): raise ValueError("Incomplete schema comparison")
+        v=sum(r["schema"] for r in schema)
+        report.update(schema_total=v,schema_mean=round(v/len(schema),3),
+                      schema_median=statistics.median(r["schema"] for r in schema),
+                      schema_max=max(r["schema"] for r in schema),
+                      schema_saved_total=sum(r["schema_saved"] for r in schema),
+                      schema_reduction_vs_baseline_pct=round(100*(a-v)/a,3) if a else None)
     return report
 if __name__=="__main__":
     p=argparse.ArgumentParser()
