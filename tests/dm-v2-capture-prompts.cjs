@@ -36,7 +36,7 @@ for(const origin of ['gosse','novize','knappe']){
   const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
   if(!base.length)throw Error('Empty host prompt');
   if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
-  result.push({id:origin+'-'+label,baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},sbr,ncl});
+  result.push({id:origin+'-'+label,baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},sbr,ncl,context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
 globalThis.captureResult=result;
@@ -49,6 +49,14 @@ for(const [id,old,next] of rules){
  assert.equal(compact(old+'\n'+old).prompt,old+'\n'+old);
 }
 assert.equal(compact('Unbekannter Text').prompt,'Unbekannter Text');
+const {select}=require('./dm-v21-context.cjs');
+const eligible={kind:'work',settled:true,heist:false,rival:false,combat:false,storyActive:false};
+const sample='Kernregel\nheist: nur während eines laufenden Coups: Beispiel\nrivale: null oder Beispiel';
+assert.equal(select(sample,eligible).prompt,'Kernregel');
+for(const key of Object.keys(eligible)){
+ const missing={...eligible};delete missing[key];assert.equal(select(sample,missing).prompt,sample);
+ assert.equal(select(sample,{...eligible,[key]:key==='kind'?'free':!eligible[key]}).prompt,sample);
+}
 for(const f of sandbox.captureResult){
  const original=f.candidate;
  const x=compact(original);
@@ -56,6 +64,11 @@ for(const f of sandbox.captureResult){
  assert.equal(f.candidate,original);
  assert.equal(compact(x.prompt).prompt,x.prompt);
  f.experimental=x.prompt;f.experimental_rules=x.applied;
+ const selected=select(x.prompt,f.context);
+ f.contextual=selected.prompt;f.context_mode=selected.mode;f.context_removed=selected.removed.length;
+ const probe=select(x.prompt,eligible);
+ f.context_counterfactual_removed=probe.removed.length;
+ if(f.context.kind!=='work')assert.equal(f.contextual,x.prompt);
 }
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
