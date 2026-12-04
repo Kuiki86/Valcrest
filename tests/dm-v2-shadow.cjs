@@ -197,3 +197,24 @@ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
  new vm.Script(match[2],{filename:'inline-host.js'});
 }
 console.log('Inline host JavaScript syntax checked.');
+
+ // Persistence regression: no provider calls.
+ const memoryStorage={value:null,getItem(){return this.value},setItem(k,v){this.value=v}};
+ let durable=usageV2.create({storage:memoryStorage});
+ const firstTurn=durable.beginTurn();
+ for(let i=0;i<501;i++)durable.record({turn:firstTurn,kind:'chat',provider:'test',model:'fixture',status:'ok',usage:{input:10,output:2},prompt:'NEVER_STORE_THIS',apiKey:'NEVER_STORE_KEY'});
+ durable=usageV2.create({storage:memoryStorage});
+ assert.equal(durable.summary().attempts,500);
+ assert.equal(durable.summary().lifetime.attempts,501);
+ assert.equal(durable.summary().lifetime.total,6012);
+ assert.equal(durable.beginTurn(),firstTurn+1);
+ assert(!memoryStorage.value.includes('NEVER_STORE'));
+ durable.record({status:'error',usage:{}});
+ assert.equal(durable.summary().lifetime.unknown,1);
+ durable.reset();
+ assert.equal(usageV2.create({storage:memoryStorage}).summary().lifetime.attempts,0);
+ const broken=usageV2.create({storage:{getItem(){return '{'},setItem(){throw Error('quota')}}});
+ broken.beginTurn();
+ assert.equal(broken.summary().persistence,'error');
+ assert.equal(usageV2.create({storage:null}).summary().persistence,'unavailable');
+ console.log('Usage persistence, retention, privacy and failure regression passed.');
