@@ -621,6 +621,7 @@ button.ibtn:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;bord
 <script src="data/pz.js"></script>
 <script src="data/dm-v2-shadow.js"></script>
 <script src="data/dm-v2-sip.js"></script>
+<script src="data/dm-v2-kog.js"></script>
 <script>
 {
 /* ============ Helfer ============ */
@@ -2319,7 +2320,7 @@ function applyEffects(j,e,a){if(j&&Array.isArray(j.npcs)&&globalThis.ValcrestSIP
   if(j.front&&FRONTS[j.front.id]){const d=clamp(Math.round(num(j.front.d)),-2,1);st.fronts[j.front.id]=clamp((st.fronts[j.front.id]||0)+d,0,6);ch.push([FRONTS[j.front.id][0]+(d<0?' gebremst':' verschärft'),d<0])}
   if(j.faeden&&typeof j.faeden==='object'){for(const t of(Array.isArray(j.faeden.neu)?j.faeden.neu:[]).slice(0,3)){if(!t||!t.t)continue;st.threads.push({id:'f'+(++st.tid),t:String(t.t).slice(0,140),art:['faden','versprechen','geheimnis','andeutung','schluessel'].includes(t.art)?t.art:'faden',day:S.day,last:S.day*1000+(S.min||0)})}
    for(const id of(Array.isArray(j.faeden.zu)?j.faeden.zu:[])){const t=st.threads.find(x=>x.id===id);if(t&&!t.done){t.done=1;ch.push(['Faden geschlossen: '+t.t.slice(0,40),1])}const c=st.conseq.find(x=>x.id===id);if(c)c.done=1}
-   st.threads=st.threads.filter(t=>!t.done||S.day-t.day<10).slice(-30)}
+   st.threads=globalThis.ValcrestKOG?globalThis.ValcrestKOG.retain(st.threads,S.day):st.threads.filter(t=>!t.done||S.day-t.day<10).slice(-30)}
   if(j.folge&&j.folge.t){st.conseq.push({id:'c'+(++st.cid),t:String(j.folge.t).slice(0,160),due:S.day+clamp(Math.round(num(j.folge.tage)||2),1,10)})}
   if(j.werte&&typeof j.werte==='object')for(const k in VALUES){const d=clamp(Math.round(num(j.werte[k])),-2,2);if(d){st.werte[k]=clamp((st.werte[k]||0)+d,-10,10);ch.push([VALUES[k][0]+' '+sg(d),d>0])}}
   if(!inPrologue()&&j.hinweis&&CLUES[j.hinweis]&&!st.clues.includes(j.hinweis)){st.clues.push(j.hinweis);ch.push(['Hinweis zum Geheimnis der Tiefe ('+st.clues.length+'/8)',1]);S.memory.push('Hinweis zum Geheimnis der Tiefe: '+CLUES[j.hinweis][1]);const m=MYST.find(m=>m[0]===st.clues.length);if(m){S.log.push({who:'sys',text:'Das Geheimnis der Tiefe: '+m[1]});gainXP(40)}}
@@ -4053,7 +4054,7 @@ function frontPrompt(){const f=STY().fronts;return Object.entries(FRONTS).map(([
 function storyDay(){jobsDay();if(S.home&&S.home.upg.garten)addMat('kraeuter',2);const st=STY();st.news=[];deepDay();for(const k in FRONTS){const v=st.fronts[k]||0;if(v>=6)continue;const p=k==='kult'?(st.arc.act>=1?.4:.25):.3;if(Math.random()<p){st.fronts[k]=v+1;st.news.push(FRONTS[k][1][v])}}
  st.conseq=st.conseq.filter(c=>!c.done&&S.day-c.due<4);
  const cand=Object.entries(S.npcs).filter(([n,v])=>(Math.abs(v.rel)>=15||v.rom)&&n!==st.lastInit);st.initiative=cand.length&&Math.random()<.6?pick(cand)[0]:null;if(st.initiative)st.lastInit=st.initiative}
-function threadPick(){const open=STY().threads.filter(t=>!t.done);open.sort((a,b)=>(a.last||0)-(b.last||0));return open.slice(0,2)}
+function threadPick(){if(globalThis.ValcrestKOG)return globalThis.ValcrestKOG.pick(STY().threads);const open=STY().threads.filter(t=>!t.done);open.sort((a,b)=>(a.last||0)-(b.last||0));return open.slice(0,2)}
 function storyPrompt(a){const st=STY(),h=H(),pro=inPrologue();const open=st.threads.filter(t=>!t.done);const pickT=threadPick();for(const t of pickT)t.last=S.day*1000+(S.min||0);
  const due=st.conseq.filter(c=>!c.done&&c.due<=S.day);
  const clueHere=Object.entries(CLUES).find(([id,c])=>c[0]===S.loc&&!st.clues.includes(id));
@@ -4068,7 +4069,7 @@ ${frontPrompt()}
 `}${!pro&&st.news.length&&a.kind==='wake'?'Neuigkeiten seit gestern (lass sie als Gerücht, Aushang oder Gespräch auftauchen): '+st.news.join('; ')+'\n':''}${pro?'':'Greift der Held in eine Front ein, melde "front":{"id":"kult|gilden|senat|messing","d":-1} (bremst) oder "d":1 (beschleunigt); eine überstandene Krise: "d":-2.'}
 
 OFFENE FÄDEN (Story-Bibel)
-${open.slice(-12).map(t=>`- [${t.id}] (${t.art}) ${t.t}`).join('\n')||'- keine'}
+${(globalThis.ValcrestKOG?globalThis.ValcrestKOG.visible(open):open.slice(-12)).map(t=>`- [${t.id}] (${t.art}) ${t.t}`).join('\n')||'- keine'}
 ${pickT.length?'Greife in dieser oder der nächsten Szene auf: '+pickT.map(t=>t.id).join(', ')+'. Was angedeutet wurde, kehrt zurück.':''}
 ${due.length?'FÄLLIGE FOLGEN (lass sie jetzt eintreten): '+due.map(c=>`[${c.id}] ${c.t}`).join('; '):''}
 ${st.initiative&&a.kind==='wake'?`INITIATIVE HEUTE: ${st.initiative} handelt von sich aus (Besuch, Brief, Bitte, Drohung, Geschenk oder Verrat – passend zu Beziehung, Wunsch und Geheimnis).`:''}
