@@ -932,6 +932,9 @@ function rollAffixes(it){const d=IT[it.def];if(!AFFK.includes(d.k)||d.curse)retu
  delete it.prop}
 function affLines(it,m){const L=[];if(it.q)L.push('Güte '+it.q+' %');if(it.aprof)L.push('Profil: '+it.aprof);for(const a of(it.aff||[]))L.push('◆ '+AFF[a.k][3].replace('%v',a.v));if(it.ench!=null)L.push('✧ Verzauberung „'+ENCH[it.ench][0]+'“: '+ENCH[it.ench][2]);if(it.syn)L.push(`◈ Neben ${it.syn.tag}: ${SYNFX[it.syn.fx][0]}${m&&m.synOk&&m.synOk[it.uid]?' (aktiv)':' (inaktiv)'}`);return L}
 
+// RC11: register only reviewed runtime candidates; acquisition remains gated.
+function rc11RegisterCandidates(){const rc=globalThis.VC_RC11;if(!rc)return;for(const id of ['B14','A12','B19','B23','A04']){const k='IX-'+id,d=rc.get(k);if(!d||IT[k])continue;const armor=id.startsWith('B');IT[k]={n:d.name,ab:id,k:armor?'ruestung':'werkzeug',sh:d.rectangularFootprint.map(c=>[...c]),tags:armor?['Rüstung',id==='B23'?'Stoff':id==='B19'?'Kristall':'Leder']:['Hextech','Werkzeug'],ac:0,v:d.priceCopper/(50*[1,2,4,8,16][d.rarityIndex]),fr:d.rarityIndex,fixed:true,rc11:true,desc:d.effects};}}
+rc11RegisterCandidates();
 const POOLS={waffe:['dolch','kurzschwert','langschwert','streitaxt','hammer','speer','peitsche','zauberstab','kurzbogen','armbrust','pistole','revolver','gewehr','kanone'],ruestung:['holzschild','turmschild','lederwams','kettenhemd','wappenrock','robe'],munition:['pfeile','kugel_feuer','kugel_frost','kugel_blitz','kugel_schatten'],trank:['heiltrank','heiltrank','grheiltrank','manatrank','feuerbombe','giftphiole'],werkzeug:['wetzstein','oel','dietrich','talisman','puppe','fokus','symbol','zahnrad','runenstein','gefaess','rucksack','umhang','ring','eulenfeder','einsamring','kletterhaken','eckamulett','blutgoetze','gierkelch','schattenauge','reihenkristall','saeulenkristall']};
 POOLS.beliebig=[...POOLS.waffe,...POOLS.ruestung,...POOLS.munition,...POOLS.trank,...POOLS.trank,...POOLS.werkzeug];
 POOLS.juwel=['juwel'];POOLS.foliant=Object.keys(IT).filter(k=>k.startsWith('f_'));POOLS.beliebig.push('juwel','juwel','juwel',...POOLS.foliant);
@@ -4411,7 +4414,7 @@ function gemModal(){const host=S.inv.items.find(i=>i.uid===U.sel);if(!host)retur
 /* ============ Gegenstände im Erzähltext: unterstrichen, antippbar ============ */
 const KINDN={waffe:'Waffe',ruestung:'Rüstung',schild:'Schild',fokus:'Fokus',trank:'Verbrauchsgut',werkzeug:'Werkzeug',munition:'Munition',juwel:'Juwel',foliant:'Foliant',unter:'Untergewand'};
 let ILX=null,ILM=null;
-function ilIndex(){const key=S.mature?1:0;if(ILX&&ILX.k===key)return ILX;const map={};for(const[k,d]of Object.entries(IT)){if(!d||!d.n||d.n.length<4)continue;if(d.k==='unter'&&k.startsWith('uw_')&&!S.mature&&!d.jf)continue;const n=d.n.toLowerCase();if(!map[n])map[n]=k}
+function ilIndex(){const key=S.mature?1:0;if(ILX&&ILX.k===key)return ILX;const map={};for(const[k,d]of Object.entries(IT)){if(!d||!d.n||d.n.length<4||d.rc11&&!globalThis.VC_RC11?.canAcquire(k))continue;if(d.k==='unter'&&k.startsWith('uw_')&&!S.mature&&!d.jf)continue;const n=d.n.toLowerCase();if(!map[n])map[n]=k}
  const names=Object.keys(map).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
  ILX={k:key,map,re:names.length?new RegExp('(?<![\\p{L}\\p{N}])('+names.join('|')+')(e|es|s|n|en|er|em)?(?![\\p{L}])','giu'):null};return ILX}
 function linkItems(html){const ix=ilIndex();if(!ix.re)return html;const seen=new Set();
