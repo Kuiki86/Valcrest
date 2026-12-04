@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict');
+require('../data/rc11-rules.js');
+const R=globalThis.VC_RC11;
+let n=0;
+function test(name,fn){fn();n++;console.log('PASS '+name)}
+const it=(def,x,y,extra={})=>({def,uid:def+':'+x+':'+y,x,y,placed:true,cells:[[0,0]],...extra});
+test('108 unique locked entries',()=>{assert.equal(R.ids.length,108);assert.equal(new Set(R.ids).size,108);assert.ok(R.ids.every(id=>!R.canAcquire(id)))});
+test('B01 canonical armor',()=>{assert.equal(R.lamellar.ac,4);assert.equal(R.lamellar.priceCopper,6000);assert.equal(R.lamellar.automaticRarityAC,0)});
+test('passive deduplication',()=>{const a=it('IX-B07',0,0);assert.equal(R.passiveModifiers([a,a,{...a,uid:'b',placed:false}]).length,1);assert.equal(R.passiveEffects(a.def).elRes.frost,25)});
+test('A19 cooldown',()=>{const ctx={combat:'x',round:1,ownIni:5,enemyIni:10,root:'a',manual:true,legal:true,committed:true};const a=R.doubleAttack(null,ctx);assert.ok(a);assert.equal(R.doubleAttack(a,{...ctx,round:3,root:'b'}),null);assert.ok(R.doubleAttack(a,{...ctx,round:4,root:'b'}))});
+test('charge cap and failed payment',()=>{assert.equal(R.hexCharge(['feuer','frost','blitz'],'arkan').length,3);assert.equal(R.hexManaPlan(4,0,['feuer']),null);assert.deepEqual(R.hexManaPlan(2,1,['feuer']),{pay:1,used:1,remaining:[]})});
+test('majority discharge',()=>assert.equal(R.hexDischarge(['feuer','feuer','frost'],()=>{throw Error('unexpected RNG')}).element,'feuer'));
+test('diagonal not adjacent',()=>assert.equal(R.adjacent(it('a',0,0),it('b',1,1)),false));
+test('B03 conducts without module bonus',()=>{const p=[it('IX-D01',0,0),it('IX-B03',1,0,{hexModule:true}),it('IX-A01',1,1,{hexModule:true}),it('IX-A02',0,1,{hexModule:true})];const a=R.hexNetwork(p);assert.ok(a.closed);assert.equal(a.modules.length,2);assert.ok(a.distinct)});
+test('D02 opposite pair',()=>{const a=R.inventorySynergies([it('IX-D02',1,1),it('a',0,1,{element:'feuer'}),it('b',2,1,{element:'frost'})],3,3);assert.equal(a.fx.elPct.feuer,15);assert.equal(a.flags.d02Pairs,1)});
+test('D06 tie yields no bonus',()=>{const a=R.inventorySynergies([it('IX-D06',0,0),it('w',1,1,{kind:'waffe',cells:[[0,0],[1,0]]})],4,4);assert.equal(a.flags.d06WeaponPct,0)});
+test('B16 strict threshold',()=>{const p=[it('IX-B16',0,0)];assert.equal(R.armorContext(p,{hp:25,maxHp:100}).elRes.phys,undefined);assert.equal(R.armorContext(p,{hp:24,maxHp:100,adjacentEnemies:5}).ac,3)});
+test('narrative autonomy',()=>assert.equal(R.narrativeRequest('IX-H09',{}).mayOverrideNPC,false));
+console.log(n+' tests passed');
