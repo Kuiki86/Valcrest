@@ -16,6 +16,7 @@ on:
       - 'benchmarks/dm/model-pilot*.mjs'
       - 'benchmarks/dm/host-retrieval.mjs'
       - 'benchmarks/dm/host-module-ceiling.mjs'
+      - 'benchmarks/dm/host-ownership.mjs'
       - '.github/workflows/dm-prompt-research.yml'
   workflow_dispatch:
 permissions:
@@ -61,6 +62,8 @@ jobs:
         run: node benchmarks/dm/host-retrieval.mjs
       - name: Actual host module break-even ceilings
         run: node benchmarks/dm/host-module-ceiling.mjs
+      - name: Actual host response contract ownership
+        run: node benchmarks/dm/host-ownership.mjs
       - name: Generate blinded actual model pilot
         run: node benchmarks/dm/model-pilot.mjs
       - name: Smoke-test model evaluation harness
@@ -84,6 +87,7 @@ jobs:
             dm-combined-report.json
             dm-host-retrieval-report.json
             dm-host-module-ceiling-report.json
+            dm-host-ownership-report.json
             dm-model-pilot/**
             dm-model-pilot-key.json
             dm-model-pilot-smoke-report.json
