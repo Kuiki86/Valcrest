@@ -1107,6 +1107,10 @@ function M(){if(U.inR&&U.mc)return U.mc;const m={praek:0,wEl:[],procs:[],elRes:{
  if(globalThis.VC_RC11?.activeArmor(placed,'A14'))addFx(m,{elRes:{frost:5}},'IX-A14');
  if(globalThis.VC_RC11?.activeArmor(placed,'A19'))addFx(m,{init:1},'IX-A19');
  if(globalThis.VC_RC11?.activeArmor(placed,'D01'))addFx(m,{mana:3},'IX-D01');
+ if(globalThis.VC_RC11?.inventorySynergies&&placed.some(i=>['IX-D03','IX-D05','IX-D08','IX-B10','IX-B21'].includes(i.def))){
+ const p=placed.map(i=>({uid:i.uid,def:i.def,placed:true,x:i.x,y:i.y,cells:shapeOf(i).cells,kind:IT[i.def].k,rarity:i.rar,element:itemEl(i)}));
+ const sy=VC_RC11.inventorySynergies(p,COLS,S.inv.rows);addFx(m,sy.fx,'RC11 inventory');m.rc11Flags=sy.flags;for(const [u,n] of Object.entries(sy.weaponFlat))if(m.wpn[u])m.wpn[u].dmg+=n;
+ }
  m.ac+=bestA+bestS;for(const u in m.wpn)m.wpn[u].g0=m.wpn[u].dmg;m.sd0=m.spellDice;
  for(const it of placed){const sh=shapeOf(it);for(const s of sh.stars){const X=it.x+s.c[0],Y=it.y+s.c[1],key=X+','+Y,o=g[key];const on=!!(o&&o.uid!==it.uid&&IT[o.def].tags.includes(s.tag));if(X>=0&&Y>=0&&X<COLS&&Y<S.inv.rows)m.stars[key]=m.stars[key]||on;if(on){if(s.b.spell)m.spellDice+=s.b.spell;if(m.wpn[o.uid]){if(s.b.dmg)m.wpn[o.uid].dmg+=s.b.dmg;if(s.b.el)m.wpn[o.uid].el=s.b.el}}}}
  const adj=(a,b)=>{const A=shapeOf(a).cells.map(([x,y])=>[a.x+x,a.y+y]);const B=new Set(shapeOf(b).cells.map(([x,y])=>(b.x+x)+','+(b.y+y)));return A.some(([x,y])=>B.has((x+1)+','+y)||B.has((x-1)+','+y)||B.has(x+','+(y+1))||B.has(x+','+(y-1)))};
