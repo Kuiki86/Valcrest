@@ -111,9 +111,28 @@ function inventorySynergies(items,w,h){
  const addEl=(e,n)=>f.elPct[e]=(f.elPct[e]||0)+n;
  const occ=new Set(unique.flatMap(cells).map(([x,y])=>x+","+y));
  const orthEmpty=i=>{const own=new Set(cells(i).map(([x,y])=>x+","+y)),n=new Set();for(const [x,y] of cells(i))for(const [a,b] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){const k=a+","+b;if(a>=0&&b>=0&&a<w&&b<h&&!own.has(k)&&!occ.has(k))n.add(k)}return n.size};
- for(const id of ["D03","D05","D08","B10","B21"]){
+ for(const id of ["D02","D03","D05","D06","D08","B10","B21"]){
   const i=unique.find(v=>v.def==="IX-"+id);if(!i)continue;
   const nb=unique.filter(j=>adjacent(i,j));
+  if(id==="D02"){
+   const at=(x,y)=>unique.find(j=>j!==i&&cells(j).some(([a,b])=>a===x&&b===y));
+   const pairs=[[[i.x-1,i.y],[i.x+1,i.y]],[[i.x,i.y-1],[i.x,i.y+1]]],used=new Set();
+   for(const [a,b] of pairs){const A=at(...a),B=at(...b);if(!A||!B||A===B)continue;const key=[A.element,B.element].sort().join("/");if(used.has(key))continue;
+    if(key==="feuer/frost"){addEl("feuer",15);addEl("frost",15)}
+    else if(key==="licht/schatten")f.condRes+=10;
+    else if(key==="blut/natur")out.flags.d02Heal=15;
+    else if(key==="erde/wind"){f.ac++;f.init++}
+    else if(key==="arkan/leere")f.mana+=3;
+    else continue;used.add(key);
+   }out.flags.d02Pairs=used.size;
+  }
+  if(id==="D06"){
+   const majority=(j,parity)=>{const cs=cells(j);return cs.filter(([x,y])=>(x+y)%2===parity).length>cs.length/2};
+   const weapons=unique.filter(j=>j!==i&&j.kind==="waffe"&&majority(j,1)).length;
+   const magic=unique.filter(j=>j!==i&&magicalElements.includes(j.element)&&majority(j,0)).length;
+   out.flags.d06WeaponPct=Math.min(15,weapons*3);out.flags.d06MagicPct=Math.min(15,magic*3);
+   if(weapons>=3)f.init+=2;if(magic>=3)f.init+=2;
+  }
   if(id==="D03"){const n=Math.min(12,emptyNeighbors(i,unique,w,h).length);f.mana+=Math.floor(n/2);if(n>=4)addEl("leere",10);if(n>=8)f.condRes+=10;out.flags.d03Full=n===12;}
   if(id==="D05")for(const j of nb){const n=cells(j).length;if(j.kind==="waffe")out.weaponFlat[j.uid]=Math.min(4,n);if(j.kind==="ruestung"&&n>=6)f.ac+=1;}
   if(id==="D08"){const n=new Set(nb.map(j=>j.rarity).filter(v=>Number.isInteger(v)&&v>=0&&v<=4)).size;if(n>=1)f.goldPct+=5;if(n>=2)f.lootLuck+=5;if(n>=3)f.init++;if(n>=4)f.mana+=2;}
