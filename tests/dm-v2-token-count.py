@@ -39,6 +39,7 @@ def measure(fixtures,encoding):
     sections=defaultdict(int)
     host_sections=defaultdict(int)
     core_sections=defaultdict(int)
+    experimental_rule_hits=defaultdict(int)
     for f in fixtures:
         a=count(enc,f["baseline"]); b=count(enc,f["candidate"])
         row={"id":f["id"],"baseline":a,"candidate":b,"saved":a-b,
@@ -53,10 +54,15 @@ def measure(fixtures,encoding):
             for name,part in parts.items(): host_sections[name]+=count(enc,part)
             for name in ("sbr","ncl"): host_sections[name]+=count(enc,f.get(name,""))
             for name,tokens in profile(enc,parts["core_after_slim"]).items(): core_sections[name]+=tokens
+        if "experimental" in f:
+            e=count(enc,f["experimental"])
+            row.update(experimental=e,experimental_saved_vs_v2=b-e,
+                       experimental_reduction_vs_v2_pct=round(100*(b-e)/b,3) if b else None)
+            for rule in f.get("experimental_rules",[]): experimental_rule_hits[rule]+=1
         rows.append(row)
     if not rows: raise ValueError("No fixtures")
     a=sum(r["baseline"] for r in rows); b=sum(r["candidate"] for r in rows)
-    return {"encoding":encoding,"scope":"prompt text only; excludes provider message framing and output",
+    report={"encoding":encoding,"scope":"prompt text only; excludes provider message framing and output",
             "cases":rows,"host_sections_baseline":dict(sorted(host_sections.items(),key=lambda x:-x[1])),
             "core_sections_baseline":dict(sorted(core_sections.items(),key=lambda x:-x[1])),
             "candidate_sections":dict(sorted(sections.items(),key=lambda x:-x[1])),
@@ -65,6 +71,17 @@ def measure(fixtures,encoding):
             "weighted_reduction_pct":round(100*(a-b)/a,3) if a else None,
             "candidate_median":statistics.median(r["candidate"] for r in rows),
             "candidate_max":max(r["candidate"] for r in rows)}
+    exp=[r for r in rows if "experimental" in r]
+    if exp:
+        if len(exp)!=len(rows): raise ValueError("Incomplete experimental comparison")
+        e=sum(r["experimental"] for r in exp)
+        report.update(experimental_total=e,experimental_mean=round(e/len(exp),3),
+                      experimental_median=statistics.median(r["experimental"] for r in exp),
+                      experimental_max=max(r["experimental"] for r in exp),
+                      experimental_reduction_vs_v2_pct=round(100*(b-e)/b,3) if b else None,
+                      experimental_reduction_vs_baseline_pct=round(100*(a-e)/a,3) if a else None,
+                      experimental_rule_hits=dict(experimental_rule_hits))
+    return report
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("fixtures",type=Path)
