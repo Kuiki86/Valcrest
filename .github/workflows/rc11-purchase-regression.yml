@@ -17,7 +17,7 @@ jobs:
       - run: node tests/rc11-acquisition-regression.cjs
       - run: node tests/rc11-progression.cjs
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
