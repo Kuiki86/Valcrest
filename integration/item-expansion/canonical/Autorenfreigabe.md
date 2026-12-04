@@ -14,3 +14,5 @@ Die im unmittelbar vorausgehenden Bericht zur gemeinsamen Hextech-Kostenberechnu
 8. A02 wird automatisch eingesetzt, wenn die verstärkte Aktivierung finanzierbar ist; andernfalls bleibt die normale Aktivierung möglich.
 9. A04 hat bei 0 Mana Vorrang vor A01-Akkumulatorladungen; die kostenlose Aktivierung erhält die Ladungen.
 Diese Freigabe betrifft die genannten drei Entscheidungen, nicht sämtliche noch offenen Trigger-, UI- oder Host-Abnahmepunkte. Die Erwerbssperren bleiben bestehen.
+
+10. B04: Nova ausschließlich bei Zerstörung des eigenen Schildes durch einen Gegner; +2 Mana weiterhin beim ersten gegnerischen Schildbruch. B20: zusätzlicher Giftstapel statt wirkungsloser Vergiftungschance als Vorschlag; Stapelmechanik noch zu klären.
