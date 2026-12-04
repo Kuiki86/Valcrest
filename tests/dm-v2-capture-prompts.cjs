@@ -50,6 +50,8 @@ for(const origin of ['gosse','novize','knappe']){
    // Synthetic legacy-main state, not a played-through save or SRT progression.
    H().level=label==='main-act1'?5:label==='main-act2'?10:15;
    S.day=label==='main-act1'?15:label==='main-act2'?45:90;
+   // Portal arc is gated by meta4; set only in this synthetic fixture.
+   if(label==='portal')S.meta4={akt4:1,tafel:0};
    const arc=STY().arc;
    arc.n=label==='portal'?arcList().findIndex(x=>x.id==='portal'):0;
    if(arc.n<0)throw Error('Missing portal arc');
