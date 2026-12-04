@@ -166,5 +166,34 @@ function inventorySynergies(items,w,h){
  return out;
 }
 
-root.VC_RC11=Object.freeze({get,canAcquire,inventorySynergies,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+
+// Connected Hextech components: B03 conducts, but is never a module target.
+function hexNetwork(items){
+ const p=(items||[]).filter(i=>i&&i.placed&&cells(i).length);
+ const heart=p.find(i=>i.def==="IX-D01");if(!heart)return {modules:[],closed:false,distinct:false};
+ const allowed=p.filter(i=>i===heart||conductor(i)||i.hexModule===true);
+ const visited=new Set(),stack=[heart];let edges=0;
+ while(stack.length){const i=stack.pop();if(visited.has(i))continue;visited.add(i);for(const j of allowed)if(adjacent(i,j))stack.push(j);}
+ for(const i of visited)for(const j of visited)if(adjacent(i,j))edges++;
+ const modules=[...visited].filter(i=>i!==heart&&!conductor(i)&&i.hexModule===true);
+ return {modules:modules.map(i=>i.uid),closed:edges/2>=visited.size,distinct:modules.length>0&&new Set(modules.map(i=>i.def)).size===modules.length};
+}
+function legendaryWeaponPct(id,{element,poisoned=false,targetAC,ownAC,range}={}){
+ let pct=0;
+ if(id==="IX-F01"){if(element==="phys")pct+=15;if(Number.isFinite(targetAC)&&Number.isFinite(ownAC)&&targetAC>ownAC)pct+=10}
+ if(id==="IX-F02"&&poisoned)pct+=15;
+ if(id==="IX-F03")pct+=element==="phys"?10:element==="blitz"?15:0;
+ if(id==="IX-F04")pct+=10;
+ if(id==="IX-F05"||id==="IX-F07")pct+=10;
+ if(id==="IX-F08")pct+=element==="phys"?15:element==="schatten"?10:0;
+ if(id==="IX-F10"&&element==="arkan")pct+=15;
+ if(id==="IX-F11")pct+=15-(range<=1?20:0);
+ return pct;
+}
+function narrativeRequest(id,context={}){
+ const item=get(id);if(!item||!["H","C","A"].includes(item.author_id[0]))return null;
+ return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
+}
+
+root.VC_RC11=Object.freeze({get,canAcquire,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
