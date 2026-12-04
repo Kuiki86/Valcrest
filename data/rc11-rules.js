@@ -121,6 +121,14 @@ function hexDischarge(charges,choose){
  return charges.includes(element)?{element,remaining:[]}:null;
 }
 // RC11 cost projection: pure; caller commits only after legal activation.
+function prismElements(cores){
+ return [...new Set((cores||[]).filter(c=>c&&!c.fus&&magicalElements.includes(c.el)).map(c=>c.el))];
+}
+function prismPlan({active=false,used=false,manual=false,element,known=[],core,secondary=false,form,traits=[],runes=[]}={}){
+ if(!active||used||!manual||!core||core.k!=="dmg"||core.fus||secondary||!magicalElements.includes(element)||!known.includes(element)||element===core.el)return null;
+ if(!["one","two","all"].includes(form)||runes.some(r=>["umkehr","echo","verzoegerung"].includes(r))||traits.some(t=>["splitter","gift","glut","eisnebel","durst"].includes(t))||core.push||core.pull||core.heavy||core.implode)return null;
+ return {element,cost:2};
+}
 function hexSupport(items,uid){
  const p=(items||[]).filter(i=>i&&i.placed===true&&cells(i).length),m=p.find(i=>i.uid===uid&&i.hexModule===true);
  if(!m)return {overload:0,zero:false};
@@ -290,5 +298,5 @@ function narrativeRequest(id,context={}){
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
 }
 
-root.VC_RC11=Object.freeze({get,canAcquire,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,hexSupport,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({get,canAcquire,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
