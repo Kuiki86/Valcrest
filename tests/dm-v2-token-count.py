@@ -4,7 +4,8 @@ Install tiktoken==0.9.0 and cache encodings once before offline execution.
 Input: JSON array of {id,baseline,candidate}, each prompt a string or list
 of strings (separate attempts, including DRR and retries).
 """
-import argparse,json,statistics
+import argparse,json,statistics,re
+from collections import defaultdict
 from pathlib import Path
 import tiktoken
 
@@ -14,19 +15,41 @@ def count(enc,value):
         raise ValueError("Expected prompt string or nonempty array of strings")
     return sum(len(enc.encode_ordinary(x)) for x in parts)
 
+def profile(enc,value):
+    parts=[value] if isinstance(value,str) else value
+    totals=defaultdict(int)
+    for part in parts:
+        section="Einleitung"
+        lines=[]
+        def flush():
+            if lines: totals[section]+=len(enc.encode_ordinary("".join(lines)))
+        for line in part.splitlines(keepends=True):
+            heading=line.strip()
+            if re.fullmatch(r"[A-ZÄÖÜ][A-ZÄÖÜ 0-9_–()/-]{3,}(?::)?",heading) or heading.startswith("ANTWORTFORMAT (JSON)"):
+                flush()
+                lines=[]
+                section=heading
+            lines.append(line)
+        flush()
+    return dict(totals)
+
 def measure(fixtures,encoding):
     enc=tiktoken.get_encoding(encoding)
     rows=[]
+    sections=defaultdict(int)
     for f in fixtures:
         a=count(enc,f["baseline"]); b=count(enc,f["candidate"])
         row={"id":f["id"],"baseline":a,"candidate":b,"saved":a-b,
              "reduction_pct":round(100*(a-b)/a,3) if a else None}
         if "original" in f: row["original"]=count(enc,f["original"])
+        for section,tokens in profile(enc,f["candidate"]).items(): sections[section]+=tokens
         rows.append(row)
     if not rows: raise ValueError("No fixtures")
     a=sum(r["baseline"] for r in rows); b=sum(r["candidate"] for r in rows)
     return {"encoding":encoding,"scope":"prompt text only; excludes provider message framing and output",
-            "cases":rows,"baseline_total":a,"candidate_total":b,
+            "cases":rows,"candidate_sections":dict(sorted(sections.items(),key=lambda x:-x[1])),
+            "section_note":"Independent section token counts are diagnostic and need not sum to exact prompt tokens",
+            "baseline_total":a,"candidate_total":b,
             "weighted_reduction_pct":round(100*(a-b)/a,3) if a else None,
             "candidate_median":statistics.median(r["candidate"] for r in rows),
             "candidate_max":max(r["candidate"] for r in rows)}
