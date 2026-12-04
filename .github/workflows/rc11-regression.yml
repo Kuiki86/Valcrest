@@ -28,6 +28,8 @@ jobs:
         run: node tests/rc11-shop-purchase-regression.cjs
       - name: Preview and persistence
         run: node tests/rc11-preview-persistence-regression.cjs
+      - name: Transaction ledger and retry safety
+        run: node tests/rc11-transaction-ledger-regression.cjs
       - name: Rules contract
         run: node tests/rc11-rules.test.cjs
       - name: Full host and stress
