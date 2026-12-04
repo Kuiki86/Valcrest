@@ -42,7 +42,9 @@ for(const origin of ['gosse','novize','knappe']){
  ['main-act3',{kind:'free',text:'Ich folge den Spuren der Verschwörung.'}],
  ['portal',{kind:'free',text:'Ich untersuche das Portal.'}],
  ['memory-repeat',{kind:'free',text:'Ich frage nach dem letzten Arbeitstag.'}],
- ['memory-mixed',{kind:'free',text:'Ich prüfe die offenen Schulden.'}]
+ ['memory-mixed',{kind:'free',text:'Ich prüfe die offenen Schulden.'}],
+ ['consequence-mixed',{kind:'free',text:'Ich kümmere mich um meine Versprechen.'}],
+ ['consequence-ambiguous',{kind:'free',text:'Ich frage nach den Folgen meiner Entscheidungen.'}]
  ]){
   // newGame can invoke dm('start'); suppress that initialization only.
   dm=()=>{};newGame({origin,name:'Benchmark',gender:'m',mature:false,st:Object.fromEntries(ST.map(k=>[k,12])),skills:[]});dm=()=>{throw Error('DM invocation forbidden')};
@@ -64,18 +66,27 @@ for(const origin of ['gosse','novize','knappe']){
   if(label==='memory-repeat')S.memory=Array(10).fill('Der Held arbeitete in der Werkstatt, erhielt seinen Lohn und kehrte müde nach Hause zurück.');
   if(label==='memory-mixed')S.memory=['Tag 1: Schuld 5 Silber','Tag 2: Schuld 6 Silber','Arbeit abgeschlossen','Arbeit abgeschlossen','Tag 3: Schuld bezahlt','Arbeit abgeschlossen','Arbeit abgeschlossen','Bote verschwunden','Bote zurückgekehrt','Bote verschwunden'];
   if(label.startsWith('memory-')){S.kanon=['Der Bote kennt die alte Zisterne.'];S.scene={loc:S.loc,ort:'Werkstatt',anw:[],lage:'Offene Schulden werden geprüft.'}}
+  if(label.startsWith('consequence-')){
+   const t='Der Händler erwartet die versprochene Lieferung der drei versiegelten Kisten am alten Hafentor und verlangt eine Erklärung für die Verzögerung.';
+   const future='Die Schmiedin erwartet am kommenden Tag die Rückgabe des geliehenen Werkzeugs und eine Entschädigung für den Ausfall.';
+   const done='Die Wache hat den Streit am Markt bereits beigelegt und die hinterlegte Kaution vollständig zurückerstattet.';
+   STY().conseq=[{id:'c1',t,due:S.day},{id:'c2',t:future,due:S.day+1},{id:'c3',t:done,due:S.day,done:1}];
+   if(label==='consequence-ambiguous')STY().conseq.push({id:'c4',t,due:S.day});
+   STY().cid=4;
+   S.memory=[t,future,done,t+' (später geändert)',t];
+  }
   globalThis.missionTrace={};
   const base=buildPrompt(action),sbr=ValcrestSBR.rules(action),ncl=ValcrestNCL.rules;
   const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
   if(!base.length)throw Error('Empty host prompt');
   if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
-  result.push({id:origin+'-'+label,cohort:label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
+  result.push({id:origin+'-'+label,cohort:label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
 globalThis.captureResult=result;
 `;
 vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
-assert.equal(sandbox.captureResult.length,30);
+assert.equal(sandbox.captureResult.length,36);
 const {compact,rules}=require('./dm-v21-experimental.cjs');
 for(const [id,old,next] of rules){
  assert.deepEqual(compact(old),{prompt:next,applied:[id]});
@@ -84,6 +95,8 @@ for(const [id,old,next] of rules){
 assert.equal(compact('Unbekannter Text').prompt,'Unbekannter Text');
 const {select}=require('./dm-v21-context.cjs');
 const {modular}=require('./dm-v21-schema.cjs');
+const {referenceConsequences}=require('./dm-v21-consequences.cjs');
+assert.equal(referenceConsequences('Unbekannter Text',[]).references,0);
 const {dedupeMemory,packMemory,encodeRuns,decodeRuns}=require('./dm-v21-memory.cjs');
 for(const entries of [[],['A'],['A','A','B','A'],['Tag 1','Tag 2'],Array(10).fill('A'),['A','"B"','"B"','C']]){
  assert.deepEqual(decodeRuns(encodeRuns(entries)),entries);
@@ -121,6 +134,17 @@ for(const f of sandbox.captureResult){
  assert.equal(modular(m.prompt).prompt,m.prompt);
  assert.equal(modular(f.contextual.replace('Weitere Felder NUR bei Bedarf: ','Unbekannte Felder: ')).applied,false);
  f.schema=m.prompt;f.schema_fields=m.fields;
+ const ref=referenceConsequences(m.prompt,f.due);
+ f.consequence_refs=ref.prompt;f.consequence_reference_count=ref.references;
+ assert.equal(referenceConsequences(ref.prompt,f.due).prompt,ref.prompt);
+ if(f.id.endsWith('-consequence-mixed')){
+  assert.equal(ref.references,2,'Expected two exact references: '+f.id);
+  const oldLines=m.prompt.split('\n'),newLines=ref.prompt.split('\n');
+  assert.equal(newLines.length,oldLines.length);
+  assert.deepEqual(newLines.map((l,i)=>l==='- Erinnerung: Text wie Folge [c1] (eigener chronologischer Eintrag).'?'- '+f.due[0].t:l),oldLines);
+  assert.equal(referenceConsequences(m.prompt,[]).prompt,m.prompt);
+  assert.equal(referenceConsequences(m.prompt,[{id:'c9',t:f.due[0].t}]).prompt,m.prompt);
+ }else assert.equal(ref.references,0,'Unexpected reference: '+f.id);
  const packed=packMemory(m.prompt),deduped=dedupeMemory(m.prompt);
  f.memory_packed=packed.prompt;f.memory_deduped=deduped.prompt;f.memory_runs_saved=packed.removed;f.memory_duplicates_removed=deduped.removed;
  assert.equal(packMemory(packed.prompt).prompt,packed.prompt);
