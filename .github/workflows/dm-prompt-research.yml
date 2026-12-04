@@ -14,6 +14,7 @@ on:
       - 'benchmarks/dm/wire.mjs'
       - 'benchmarks/dm/combined.mjs'
       - 'benchmarks/dm/model-pilot*.mjs'
+      - 'benchmarks/dm/host-retrieval.mjs'
       - '.github/workflows/dm-prompt-research.yml'
   workflow_dispatch:
 permissions:
@@ -55,6 +56,8 @@ jobs:
         run: node benchmarks/dm/runtime.mjs capture
       - run: node benchmarks/dm/module-profile.mjs
       - run: node benchmarks/dm/base-sections.mjs
+      - name: Actual host optional rule retrieval audit
+        run: node benchmarks/dm/host-retrieval.mjs
       - name: Generate blinded actual model pilot
         run: node benchmarks/dm/model-pilot.mjs
       - name: Smoke-test model evaluation harness
@@ -76,6 +79,7 @@ jobs:
             dm-sbr-transaction-report.json
             dm-wire-report.json
             dm-combined-report.json
+            dm-host-retrieval-report.json
             dm-model-pilot/**
             dm-model-pilot-key.json
             dm-model-pilot-smoke-report.json
