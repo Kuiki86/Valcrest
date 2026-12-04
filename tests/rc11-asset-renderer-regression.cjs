@@ -55,4 +55,15 @@ check('normal unknown items preserve icon fallback',()=>{
  const x=shopFn({def:'other'});
  assert.ok(x.includes('fallback'));
 });
+check('inventory grid uses shared item resolver rather than legacy image URL',()=>{
+ const code=extract('function invView()','function vcOwnedItemModal(');
+ assert.match(code,/itemPic\(a\.def\)/);
+ assert.match(code,/src="\$\{esc\(itemPic\(a\.def\)\)\}"/);
+ assert.doesNotMatch(code,/imgUrl\('item_'\+a\.def\)/);
+});
+check('owned item card uses shared item resolver',()=>{
+ const code=extract('function itemCard(it,m)','function itemInfoModal(');
+ assert.match(code,/itemPic\(it\.def\)/);
+ assert.doesNotMatch(code,/imgUrl\('item_'\+it\.def\)/);
+});
 console.log(count+' RC11 asset and renderer checks passed; '+known.length+' verified paths');
