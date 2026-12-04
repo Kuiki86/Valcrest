@@ -43,5 +43,19 @@ globalThis.captureResult=result;
 `;
 vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
 assert.equal(sandbox.captureResult.length,12);
+const {compact,rules}=require('./dm-v21-experimental.cjs');
+for(const [id,old,next] of rules){
+ assert.deepEqual(compact(old),{prompt:next,applied:[id]});
+ assert.equal(compact(old+'\n'+old).prompt,old+'\n'+old);
+}
+assert.equal(compact('Unbekannter Text').prompt,'Unbekannter Text');
+for(const f of sandbox.captureResult){
+ const original=f.candidate;
+ const x=compact(original);
+ assert(x.applied.length>0);
+ assert.equal(f.candidate,original);
+ assert.equal(compact(x.prompt).prompt,x.prompt);
+ f.experimental=x.prompt;f.experimental_rules=x.applied;
+}
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
