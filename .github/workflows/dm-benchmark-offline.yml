@@ -68,6 +68,9 @@ jobs:
         run: |
           npm install --no-save --package-lock=false js-tiktoken@1.0.21
           node benchmarks/dm/sip.mjs
+      - name: SIP actual prompt comparison
+        if: always()
+        run: node benchmarks/dm/sip-real.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -80,5 +83,6 @@ jobs:
             dm-kog-grouped-report.json
             dm-prompt-audit.json
             dm-sip-report.json
+            dm-sip-real-report.json
             dm-kog-retrieval-report.json
           if-no-files-found: warn
