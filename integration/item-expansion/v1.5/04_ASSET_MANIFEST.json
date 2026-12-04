@@ -1,0 +1,101 @@
+[
+  {
+    "id": "IX-A07",
+    "filename": "item-ix-a07.webp",
+    "width": 700,
+    "height": 700,
+    "alpha": true,
+    "bytes": 356470,
+    "source": "a_clean_png_style_illustration_on_a_transparent_ch_1.png"
+  },
+  {
+    "id": "IX-A08",
+    "filename": "item-ix-a08.webp",
+    "width": 700,
+    "height": 700,
+    "alpha": true,
+    "bytes": 392548,
+    "source": "a_clean_png_style_illustration_on_a_transparent_ch_1.png"
+  },
+  {
+    "id": "IX-H01",
+    "filename": "item-ix-h01.webp",
+    "width": 700,
+    "height": 700,
+    "alpha": true,
+    "bytes": 413284,
+    "source": "a_clean_png_style_illustration_on_a_transparent_ch_1.png"
+  },
+  {
+    "id": "IX-H02",
+    "filename": "item-ix-h02.webp",
+    "width": 700,
+    "height": 700,
+    "alpha": true,
+    "bytes": 345530,
+    "source": "a_clean_png_style_illustration_on_a_transparent_ch_1.png"
+  },
+  {
+    "id": "IX-H04",
+    "filename": "item-ix-h04.webp",
+    "width": 700,
+    "height": 700,
+    "alpha": true,
+    "bytes": 380562,
+    "source": "a_high_detail_fantasy_item_icon_sheet_on_a_transpa_2.png"
+  },
+  {
+    "id": "IX-H05",
+    "filename": "item-ix-h05.webp",
+    "width": 700,
+    "height": 700,
+    "alpha": true,
+    "bytes": 467896,
+    "source": "a_high_detail_fantasy_item_icon_sheet_on_a_transpa_2.png"
+  },
+  {
+    "id": "IX-H06",
+    "filename": "item-ix-h06.webp",
+    "width": 700,
+    "height": 700,
+    "alpha": true,
+    "bytes": 511424,
+    "source": "a_high_detail_fantasy_item_icon_sheet_on_a_transpa_2.png"
+  },
+  {
+    "id": "IX-H07",
+    "filename": "item-ix-h07.webp",
+    "width": 700,
+    "height": 700,
+    "alpha": true,
+    "bytes": 464622,
+    "source": "a_high_detail_fantasy_item_icon_sheet_on_a_transpa_2.png"
+  },
+  {
+    "id": "IX-H08",
+    "filename": "item-ix-h08.webp",
+    "width": 700,
+    "height": 700,
+    "alpha": true,
+    "bytes": 387864,
+    "source": "a_high_detail_fantasy_game_icon_style_illustration_3.png"
+  },
+  {
+    "id": "IX-H09",
+    "filename": "item-ix-h09.webp",
+    "width": 700,
+    "height": 700,
+    "alpha": true,
+    "bytes": 335262,
+    "source": "a_high_detail_fantasy_game_icon_style_illustration_3.png"
+  },
+  {
+    "id": "IX-H10",
+    "filename": "item-ix-h10.webp",
+    "width": 700,
+    "height": 700,
+    "alpha": true,
+    "bytes": 492324,
+    "source": "a_high_detail_fantasy_game_icon_style_illustration_3.png"
+  }
+]

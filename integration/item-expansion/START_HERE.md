@@ -1,3 +1,7 @@
-# Valcrest RC11 – Übergabe für Claude
+# Valcrest RC11 – Übergabe für Claude Code
 
-Das vollständige Archiv `Valcrest_RC11_Claude_Uebergabe.zip` liegt in diesem Ordner. Entpacke es zuerst in einen temporären Arbeitsordner. Lies dessen START_HERE.md und benutze Items_Aktuell.json, Asset_Manifest.json und die Autorenfreigabe als kanonische Quellen. Die CSV neben dem Archiv dient der schnellen Übersicht. 108 Gegenstände, 97 WebP-Grafiken, 11 fehlende Motive (A07/A08, H01/H02/H04–H10). Fehlende Icons durch vorhandene Platzhalter abdecken. RC11 hat Vorrang vor historischen Spezifikationen. F03 heißt Donnermorgenstern von Messingstadt; ID und Mechaniken unverändert. Keine automatische Waffenklassenänderung. 80 bisherige Referenztests laut Paket, keine Hostfreigabe. Prüfe Host-Resolver, Persistenz, Balancing, Grafikzuordnung und echte Laufzeit. Keine Doppelimporte historischer Kataloge. Dieser Commit enthält ausschließlich Übergabedaten, keine Spielcodeänderung.
+1. Entpacke `Valcrest_RC11_Claude_Uebergabe.zip` in einen temporären Arbeitsordner. Lies dessen START_HERE.md. Nutze Items_Aktuell.json, Asset_Manifest.json und die Autorenfreigabe als kanonische Quellen für die 108 Gegenstände und die 97 ursprünglichen Grafiken.
+2. Lies [die Anweisungen für v1.5](v1.5/START_HERE.md). Verwende v1.5 für die elf ergänzten RC11-Grafiken, die Untergewand-Icons und die Erwerbs- und Händlerdaten. Übernimm jeden Gegenstand nur einmal.
+3. Prüfe den Host-Resolver, die Persistenz und die Laufzeit im Spiel. Die 80 bisherigen Referenztests stammen aus dem ursprünglichen Paket. Die Laufzeitabnahme und der Merge benötigen eine gesonderte Freigabe.
+
+F03 heißt Donnermorgenstern von Messingstadt. ID, Mechanik und Waffenklasse beibehalten.

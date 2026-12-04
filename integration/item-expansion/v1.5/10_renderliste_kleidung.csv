@@ -1,0 +1,47 @@
+﻿item_id,filename,art_direction_vorlaeufig,referenz,sheet,position
+uw_lavendel,item_uw_lavendel.webp,Lavendelfarbene Rüschen,char_uw_lavendel,1,OL
+uw_gothic_schwarz,item_uw_gothic_schwarz.webp,Schwarze Spitze,char_uw_gothic_schwarz,1,OR
+uw_nachtblau,item_uw_nachtblau.webp,Nachtblaue Rüschen,char_uw_nachtblau,1,UL
+uw_schwarz_gold,item_uw_schwarz_gold.webp,"Schwarze Seide, Goldbesatz",char_uw_schwarz_gold,1,UR
+uw_weinrot,item_uw_weinrot.webp,Weinrote Bänder,char_uw_weinrot,2,OL
+uw_elfenbein_gold,item_uw_elfenbein_gold.webp,"Elfenbein, Gold",char_uw_elfenbein_gold,2,OR
+uw_schwarzer_neckholder,item_uw_schwarzer_neckholder.webp,Schwarzes Neckholder-Set mit Strümpfen,char_uw_schwarzer_neckholder,2,UL
+uw_weisse_rueschen,item_uw_weisse_rueschen.webp,Weiße Rüschen,char_uw_weisse_rueschen,2,UR
+uw_standard_schwarz_gold,item_uw_standard_schwarz_gold.webp,"Schwarzer Stoff, Goldbesatz, Schleier",char_uw_standard_schwarz_gold,3,OL
+uw_rotes_samtherz,item_uw_rotes_samtherz.webp,Roter Samt,char_uw_rotes_samtherz,3,OR
+uw_marineblau_blumenborte,item_uw_marineblau_blumenborte.webp,"Marineblau, Blumenborte",char_uw_marineblau_blumenborte,3,UL
+uw_indigo_schnuerung,item_uw_indigo_schnuerung.webp,Indigofarbene Schnürung,char_uw_indigo_schnuerung,3,UR
+uw_weisse_pfotenversion,item_uw_weisse_pfotenversion.webp,"Weiß, Pfotenmotiv, Strümpfe",char_uw_weisse_pfotenversion,4,OL
+uw_schwarzer_katzen_cutout,item_uw_schwarzer_katzen_cutout.webp,"Schwarz, Katzenmotiv, Strümpfe",char_uw_schwarzer_katzen_cutout,4,OR
+uw_riemchen,item_uw_riemchen.webp,Schwarze Riemen,char_uw_riemchen,4,UL
+uw_crop,item_uw_crop.webp,"Schwarzes Bustier, Shorts",char_uw_crop,4,UR
+uw_schwarze_spitze,item_uw_schwarze_spitze.webp,"Schwarze Spitze, Neckholder",char_uw_schwarze_spitze,5,OL
+uw_silber_riemen,item_uw_silber_riemen.webp,Silberne Riemen,char_uw_silber_riemen,5,OR
+uw_roter_damast,item_uw_roter_damast.webp,"Roter Damast, schwarzer Bund",char_uw_roter_damast,5,UL
+uw_schwarz_doppelbund,item_uw_schwarz_doppelbund.webp,"Schwarz, Doppelbund",char_uw_schwarz_doppelbund,5,UR
+uw_netzhemd,item_uw_netzhemd.webp,Schwarzes Netzhemd und Shorts,char_uw_netzhemd,6,OL
+uw_gladiator,item_uw_gladiator.webp,Lederschurz,char_uw_gladiator,6,OR
+uw_schwarzer_lendenschurz,item_uw_schwarzer_lendenschurz.webp,Schwarzer Lendenschurz,char_uw_schwarzer_lendenschurz,6,UL
+uw_elfenbein_satin,item_uw_elfenbein_satin.webp,"Elfenbeinsatin, Schleifen, Spitzenbesatz, Neckholder",char_uw_elfenbein_satin,6,UR
+uw_saphir_schwarz_silber,item_uw_saphir_schwarz_silber.webp,"Schwarz, Silber, Saphir",char_uw_saphir_schwarz_silber,7,OL
+uw_amethyst_violett_gold,item_uw_amethyst_violett_gold.webp,"Violett, Gold, Amethyst",char_uw_amethyst_violett_gold,7,OR
+uw_elfenbein_rueschenkorsage,item_uw_elfenbein_rueschenkorsage.webp,"Elfenbeinfarbene Korsage, Rüschen",char_uw_elfenbein_rueschenkorsage,7,UL
+uw_schnallengewand_schwarz,item_uw_schnallengewand_schwarz.webp,"Schwarz, Schnallen",char_uw_schnallengewand_schwarz,7,UR
+uw_elfenbein_gold_mondsichel,item_uw_elfenbein_gold_mondsichel.webp,"Elfenbein, Gold, Mondsicheln",char_uw_elfenbein_gold_mondsichel,8,OL
+unter_leinen,item_unter_leinen.webp,Einfache Leinenwäsche; an Grundmodellen orientieren,char_unterwaesche,8,OR
+gar_01,item_gar_01.webp,Adeliges Festgewand,externes Festgewandpaket zuerst prüfen,F1,OL
+gar_02,item_gar_02.webp,Königliches Seidengewand,externes Festgewandpaket zuerst prüfen,F1,OR
+gar_03,item_gar_03.webp,Diplomatisches Empfangsgewand,externes Festgewandpaket zuerst prüfen,F1,UL
+gar_04,item_gar_04.webp,Brokatgewand des Hochadels,externes Festgewandpaket zuerst prüfen,F1,UR
+gar_05,item_gar_05.webp,Festgewand der Hafenarbeiter,externes Festgewandpaket zuerst prüfen,F2,OL
+gar_06,item_gar_06.webp,Seefahrertracht,externes Festgewandpaket zuerst prüfen,F2,OR
+gar_07,item_gar_07.webp,Bürgerliches Festgewand,externes Festgewandpaket zuerst prüfen,F2,UL
+gar_08,item_gar_08.webp,Jahrmarktgewand,externes Festgewandpaket zuerst prüfen,F2,UR
+gar_09,item_gar_09.webp,Akademisches Festgewand,externes Festgewandpaket zuerst prüfen,F3,OL
+gar_10,item_gar_10.webp,Gelehrtentracht,externes Festgewandpaket zuerst prüfen,F3,OR
+gar_11,item_gar_11.webp,Arkanes Abendgewand,externes Festgewandpaket zuerst prüfen,F3,UL
+gar_12,item_gar_12.webp,Gewand des Ehrengastes,externes Festgewandpaket zuerst prüfen,F3,UR
+gar_13,item_gar_13.webp,Gildenfesttracht,externes Festgewandpaket zuerst prüfen,F4,OL
+gar_14,item_gar_14.webp,Kaufmannsgewand,externes Festgewandpaket zuerst prüfen,F4,OR
+gar_15,item_gar_15.webp,Tempelfestgewand,externes Festgewandpaket zuerst prüfen,F4,UL
+gar_16,item_gar_16.webp,Trauergewand,externes Festgewandpaket zuerst prüfen,F4,UR

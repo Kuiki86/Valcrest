@@ -1,0 +1,13 @@
+﻿design_id,name,bezirk_id_oder_event,ort_neu,ruf_AND,sortiment,status
+SM01,Aurelia von Seidenfels,kronhuegel,Modesalon,Krone:30;Händlerbund:20,Luxuskleidung,VORSCHLAG
+SM02,Meister Varek Eisenhand,kronhuegel,Waffenkammer,Silberne Lanze:30;Messinggilde:20,Meisterwaffen/Rüstungen,VORSCHLAG
+SM03,Lysandra Sternenweb,arkanum,Arkane Schneiderei,Akademie:30;Händlerbund:10,Magische Gewänder/Artefakte,VORSCHLAG
+SM04,Doktor Ferrum,messing,Versuchslabor,Messinggilde:30;Akademie:30,Hextech,VORSCHLAG
+SM05,Silas Nachtfaden,gosse,Verborgene Schneiderei,Schattenhand:20;Händlerbund:10,Dunkle Kleidung/Diebesausrüstung,VORSCHLAG
+SM06,Schwester Elowen,tempel,Reliquienkammer,Kirche der Zwölf:30;Druidenkreis:20,Schutzartefakte/Tempelgewänder,VORSCHLAG
+SM07,Nerissa Wurzelherz,hain,Verborgener Garten,Druidenkreis:30;Akademie:20,Naturartefakte/Alchemie,VORSCHLAG
+SM08,Malrik Schwarzsegel,hafen,Schmugglerlager,Händlerbund:20;Schattenhand:20,Importe/Kleidung,VORSCHLAG
+SM09,Mathilda Goldfaden,gildenring,Schneideratelier,Händlerbund:20;Bürgerschaft:10,Gilden- und Alltagskleidung,VORSCHLAG
+SM10,Der Namenhändler,tiefe,Verborgene Kammer,Kult der Tiefe:30;Schattenhand:30,Verbotene Relikte,VORSCHLAG
+SM11,Der Kuriositätenmeister,EVENT_MIDNIGHT_OBSCURA,Midnight Obscura,Händlerbund:30;Akademie:30,Kuriositäten,VORSCHLAG
+SM12,Meisterin Rosalie,steinbezirk,Tuchmacherei,Bürgerschaft:10;Händlerbund:10,Bezahlbare Kleidung,VORSCHLAG
