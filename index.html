@@ -1106,6 +1106,7 @@ function M(){if(U.inR&&U.mc)return U.mc;const m={praek:0,wEl:[],procs:[],elRes:{
  if(globalThis.VC_RC11?.passiveModifiers)for(const p of VC_RC11.passiveModifiers(placed))addFx(m,p.fx,p.id);
  if(globalThis.VC_RC11?.activeArmor(placed,'A14'))addFx(m,{elRes:{frost:5}},'IX-A14');
  if(globalThis.VC_RC11?.activeArmor(placed,'A19'))addFx(m,{init:1},'IX-A19');
+ if(globalThis.VC_RC11?.activeArmor(placed,'D01'))addFx(m,{mana:3},'IX-D01');
  m.ac+=bestA+bestS;for(const u in m.wpn)m.wpn[u].g0=m.wpn[u].dmg;m.sd0=m.spellDice;
  for(const it of placed){const sh=shapeOf(it);for(const s of sh.stars){const X=it.x+s.c[0],Y=it.y+s.c[1],key=X+','+Y,o=g[key];const on=!!(o&&o.uid!==it.uid&&IT[o.def].tags.includes(s.tag));if(X>=0&&Y>=0&&X<COLS&&Y<S.inv.rows)m.stars[key]=m.stars[key]||on;if(on){if(s.b.spell)m.spellDice+=s.b.spell;if(m.wpn[o.uid]){if(s.b.dmg)m.wpn[o.uid].dmg+=s.b.dmg;if(s.b.el)m.wpn[o.uid].el=s.b.el}}}}
  const adj=(a,b)=>{const A=shapeOf(a).cells.map(([x,y])=>[a.x+x,a.y+y]);const B=new Set(shapeOf(b).cells.map(([x,y])=>(b.x+x)+','+(b.y+y)));return A.some(([x,y])=>B.has((x+1)+','+y)||B.has((x-1)+','+y)||B.has(x+','+(y+1))||B.has(x+','+(y-1)))};
@@ -3110,6 +3111,7 @@ function mkEnemy(e){const L=clamp(Math.round(num(e.level,H().level)),1,H().level
 function startCombat(list){list=list.map(x=>{const k=bossKey(x,x.tier);return k?Object.assign({},x,{tier:'boss',element:x.element||BOSSDEF[k].el}):x});S.talk=null;const m=M(),h=H();const c={en:list.slice(0,5).map(mkEnemy),round:1,log:[],target:null,charging:null,queue:[],traps:[],coat:null,castEls:{},first:true,shield:0,hc:{},sw:!S.flags.secondWind,hourglass:hasRelic('stundenglas'),lastEl:null,persist:[],shieldTr:[],range:'nah'};S.combat=c;c.env=envFor(U.envHint);wardTick();
  for(const e of c.en){if(m.fearStart&&Math.random()<.5)e.cond.feared=1;if(m.poisonStart)e.cond.poisoned=2;if(e.sig==='seuchenatem')h.hc.poisoned=2}
  if(m.shieldStart){c.shield+=m.shieldStart;clog(`Ein Schild von ${m.shieldStart} umgibt dich.`)}
+ {const rc=globalThis.VC_RC11;if(rc){const p=S.inv.items.filter(i=>i.placed&&IT[i.def]).map(i=>({uid:i.uid,def:i.def,x:i.x,y:i.y,cells:shapeOf(i).cells}));const linked=p.some(i=>i.def==='IX-D01'&&p.some(j=>j.def==='IX-B03'&&rc.adjacent(i,j)));const sh=rc.startShield(c.rc11D01,{combat:'current',adjacent:linked,roll:()=>dice(1,6)});if(sh){c.rc11D01=sh;c.shield+=sh.shield;clog('Herz der Maschine: Startschild '+sh.shield+'.')}}}
  const ini=1+rnd(20)+md(h.st.GES)+m.init;const foeIni=10+Math.max(...c.en.map(e=>Math.floor(e.L/2)));c.rc11Initiative={own:ini,enemy:foeIni};clog(`Kampfbeginn! Initiative ${ini} gegen ${foeIni}.`);
  c.en.forEach(e=>{if(e.sig)clog(`${e.name} trägt die Signatur „${ECHO[e.sig][0]}“.`)});
  {const canFar=weaponsInBag().some(w=>IT[w.def].tags.some(x=>['Fernwaffe','Feuerwaffe','Stange'].includes(x)))||S.spells.some(sp=>CORES[sp.core]&&CORES[sp.core].k==='dmg');const near=ini>=foeIni&&!canFar;gInit(c,near);if(ini>=foeIni)clog(canFar?'Du siehst sie kommen und hältst Abstand – Fernkampf und Zauber haben freie Bahn.':'Du bist schneller: Sie stehen schon fast vor dir, der erste Schlag gehört dir.')}
