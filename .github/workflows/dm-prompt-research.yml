@@ -22,6 +22,7 @@ on:
       - 'benchmarks/dm/host-dependencies.mjs'
       - 'benchmarks/dm/intent-contract.mjs'
       - 'benchmarks/dm/consequence-resolver.mjs'
+      - 'benchmarks/dm/host-authority-pilot.mjs'
       - '.github/workflows/dm-prompt-research.yml'
   workflow_dispatch:
 permissions:
@@ -79,6 +80,8 @@ jobs:
         run: node benchmarks/dm/intent-contract.mjs
       - name: Test engine-authoritative consequence resolver
         run: node benchmarks/dm/consequence-resolver.mjs
+      - name: Actual host settled-action authority pilot
+        run: node benchmarks/dm/host-authority-pilot.mjs
       - name: Generate blinded actual model pilot
         run: node benchmarks/dm/model-pilot.mjs
       - name: Smoke-test model evaluation harness
@@ -108,6 +111,7 @@ jobs:
             dm-host-dependency-report.json
             dm-intent-contract-report.json
             dm-consequence-resolver-report.json
+            dm-host-authority-pilot.json
             dm-model-pilot/**
             dm-model-pilot-key.json
             dm-model-pilot-smoke-report.json
