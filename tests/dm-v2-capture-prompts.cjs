@@ -13,7 +13,12 @@ for(const m of html.matchAll(/<script\s+src="([^"]+)"[^>]*><\/script>/g)){
 const start=html.indexOf('/* ============ Helfer ============ */');
 const end=html.indexOf('/* ============ Start ============ */',start);
 assert(start>=0&&end>start);
-const host=html.slice(start,end);
+const originalHost=html.slice(start,end);
+const buildSource="function buildPrompt(a){return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+ordDM(),a)+srtDM()+locDM(a)+inputDM(a)+sleepDM(a)+vioDM(a)}";
+// Instrument only the offline copy, keeping the host's evaluation order and concatenation.
+const tracedSource="function buildPrompt(a){const core=slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+ordDM(),a);const sections=[['core_after_slim',core],['srt',srtDM()],['location',locDM(a)],['input',inputDM(a)],['sleep',sleepDM(a)],['violence',vioDM(a)]];globalThis.promptTrace=Object.fromEntries(sections);return sections.map(x=>x[1]).join('')}";
+assert.equal(originalHost.split(buildSource).length,2,'Host prompt composition changed; update benchmark instrumentation');
+const host=originalHost.replace(buildSource,()=>tracedSource);
 const harness=`
 save=()=>{};render=()=>{};dm=()=>{throw Error('DM invocation forbidden')};
 const result=[];
@@ -30,7 +35,8 @@ for(const origin of ['gosse','novize','knappe']){
   const base=buildPrompt(action),sbr=ValcrestSBR.rules(action),ncl=ValcrestNCL.rules;
   const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
   if(!base.length)throw Error('Empty host prompt');
-  result.push({id:origin+'-'+label,baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized});
+  if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
+  result.push({id:origin+'-'+label,baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},sbr,ncl});
  }
 }
 globalThis.captureResult=result;
