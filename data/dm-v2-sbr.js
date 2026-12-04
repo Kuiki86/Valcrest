@@ -13,12 +13,12 @@ function filter(j,a){
  if(!j||typeof j!=='object'||!rules(a))return {response:j,flags:[]};
  const r=a._sbr,flags=[],out={...j};
  if(r.kind==='work'){
-  // Preserve spending-only responses; do not allow mixed positive denominations.
-  const positive=v=>Number.isFinite(Number(v))&&Number(v)>0;
-  if(out.geld&&typeof out.geld==='object'&&['krone','gold','silber','kupfer'].some(k=>positive(out.geld[k]))){delete out.geld;delete out.gold;flags.push('work_credit_already_settled')}
-  else if(positive(out.gold)){delete out.gold;flags.push('work_credit_already_settled')}
+  // Match host currency precedence and rounding; retain genuine net spending.
+  const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+  const amount=out.geld&&typeof out.geld==='object'?Math.round(num(out.geld.krone)*62500+num(out.geld.gold)*500+num(out.geld.silber)*50+num(out.geld.kupfer)):Math.round(num(out.gold)*500);
+  if(amount>0){delete out.geld;delete out.gold;flags.push('work_credit_already_settled')}
  }
- if(r.kind==='cast'&&Number(out[r.resource])<0){delete out[r.resource];flags.push('spell_cost_already_settled')}
+ if(r.kind==='cast'&&Number.isFinite(r.cost)&&r.cost>0&&Number(out[r.resource])<0){delete out[r.resource];flags.push('spell_cost_already_settled')}
  return {response:out,flags};
 }
 const api={rules,filter};
