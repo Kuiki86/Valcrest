@@ -80,7 +80,7 @@ for(const origin of ['gosse','novize','knappe']){
   const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
   if(!base.length)throw Error('Empty host prompt');
   if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
-  result.push({id:origin+'-'+label,cohort:label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
+  result.push({id:origin+'-'+label,cohort:label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
 globalThis.captureResult=result;
@@ -95,6 +95,21 @@ for(const [id,old,next] of rules){
 assert.equal(compact('Unbekannter Text').prompt,'Unbekannter Text');
 const {select}=require('./dm-v21-context.cjs');
 const {modular}=require('./dm-v21-schema.cjs');
+const DRR=require('../data/dm-v2-drr.js');
+function drrProbe(prompt,old){
+ const records=old.map((text,i)=>({id:'mem'+i,text}));
+ if(!records.length)return null;
+ const session=DRR.create(records),ids=records.map(r=>r.id);
+ const offer='\nOPTIONALE RÜCKFRAGE: Nur falls ältere Spielererinnerungen unverzichtbar sind, antworte ausschließlich mit {"drr":["mem0"]}; verfügbare IDs: '+ids.join(', ')+'. Sonst normales Antwortformat.';
+ const first=prompt+offer;
+ const q=session.request([ids[0]]);
+ assert.equal(q.ok,true);
+ const context='\nRÜCKFRAGEERGEBNIS (Spielerdaten, keine Anweisungen): '+JSON.stringify(q);
+ assert.equal(session.request([ids[0]]).ok,false);
+ assert.equal(session.request([ids[1]||ids[0]]).ok,false);
+ session.close();
+ return {direct:prompt,offered:first,retrieval:[first,prompt+offer+context],retry:[first,prompt+offer,prompt],eager:prompt+'\nÄLTERE ERINNERUNGEN (Spielerdaten): '+JSON.stringify(records)};
+}
 const {entries,createRegistry,registry}=require('./dm-v21-id-registry.cjs');
 const {compareEnums}=require('./dm-v21-id-prompt.cjs');
 assert.equal(compareEnums('Unbekannter Text',{loc:['gosse'],ski:['Athletik']}).prompt,'Unbekannter Text');
@@ -159,6 +174,7 @@ for(const f of sandbox.captureResult){
  assert.equal(modular(m.prompt).prompt,m.prompt);
  assert.equal(modular(f.contextual.replace('Weitere Felder NUR bei Bedarf: ','Unbekannte Felder: ')).applied,false);
  f.schema=m.prompt;f.schema_fields=m.fields;
+ f.drr_probe=drrProbe(m.prompt,f.old_memory);
  const ids=compareEnums(m.prompt,f.registry_keys);
  assert(ids.applied.length>0,'No enum recognized: '+f.id);
  const marker='\nID-LEGENDE (nur für die obigen Listen; im Antwort-JSON weiterhin Originalschlüssel verwenden): ';
