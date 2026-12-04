@@ -128,6 +128,25 @@ function hexManaPlan(cost,mana,charges){
 
 
 // Phase 3D: pure inventory geometry projection. Host supplies rotated cells and item metadata.
+// B18: order-independent formula matching; effects do not depend on discovery.
+const runeFormulas=Object.freeze([
+ ["sonnenfeuer","Sonnenfeuer",["feuer","feuer","licht","licht"]],
+ ["winter","Ewiger Winter",["frost","frost","frost","frost"]],
+ ["himmel","Zorn des Himmels",["blitz","blitz","wind","wind"]],
+ ["berg","Herz des Berges",["erde","erde","erde","erde"]],
+ ["leben","Blühendes Leben",["natur","natur","licht","licht"]],
+ ["blutmond","Blutmond",["blut","blut","schatten","schatten"]],
+ ["dampf","Dampfmaschine",["feuer","feuer","frost","frost"]],
+ ["sturm","Auge des Sturms",["frost","blitz","wind","arkan"]],
+ ["verboten","Verbotene Matrix",["blut","schatten","leere","arkan"]],
+ ["zwielicht","Zwielicht",["licht","licht","schatten","schatten"]],
+ ["perpetuum","Arkanes Perpetuum",["arkan","arkan","arkan","arkan"]],
+ ["harmonie","Harmonie der Schöpfung",["feuer","frost","erde","wind"]]
+].map(([id,name,els])=>Object.freeze({id,name,els:Object.freeze(els)})));
+function runeFormula(elements){if(!Array.isArray(elements)||elements.length!==4)return null;const key=[...elements].sort().join("/");return runeFormulas.find(f=>[...f.els].sort().join("/")===key)||null;}
+function runeDamagePct(id,conditions={}){return id==="blutmond"&&conditions.bleeding?15:id==="sturm"&&conditions.wet?20:0;}
+function runeConditionBonus(id,key){return id==="sonnenfeuer"&&key==="burning"?.2:id==="winter"&&key==="frozen"?.1:0;}
+function runeManaPlan(id,used,mana,hpCost=0){const eligible=id==="perpetuum"&&!used&&Number.isFinite(mana)&&mana>0&&!hpCost;return {mana:eligible?Math.max(0,mana-1):mana,consume:eligible};}
 function inventorySynergies(items,w,h){
  const out={fx:{mana:0,init:0,ac:0,hp:0,goldPct:0,lootLuck:0,condRes:0,elPct:{},elRes:{},shieldStart:0},weaponFlat:{},flags:{}};
  const p=(items||[]).filter(i=>i&&i.placed===true&&typeof i.uid==="string"&&cells(i).length);
@@ -164,9 +183,16 @@ function inventorySynergies(items,w,h){
   if(id==="B18"){
    // Four exterior diagonal corner ports of the 2x2 footprint; no off-board ports.
    const cs=cells(i),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]),loX=Math.min(...xs),hiX=Math.max(...xs),loY=Math.min(...ys),hiY=Math.max(...ys);
-   const ports=[[loX-1,loY-1],[hiX+1,loY-1],[loX-1,hiY+1],[hiX+1,hiY+1]],used=new Set();
-   for(const [x,y] of ports){if(x<0||y<0||x>=w||y>=h)continue;const j=unique.find(j=>j.def==="runenstein"&&magicalElements.includes(j.element)&&cells(j).some(c=>c[0]===x&&c[1]===y));if(!j||used.has(j.uid))continue;used.add(j.uid);addEl(j.element,5);f.elRes[j.element]=(f.elRes[j.element]||0)+5;}
+   const ports=[[loX-1,loY-1],[hiX+1,loY-1],[loX-1,hiY+1],[hiX+1,hiY+1]],used=new Set(),elements=[];
+   for(const [x,y] of ports){if(x<0||y<0||x>=w||y>=h)continue;const j=unique.find(j=>j.def==="runenstein"&&magicalElements.includes(j.element)&&cells(j).some(c=>c[0]===x&&c[1]===y));if(!j||used.has(j.uid))continue;used.add(j.uid);elements.push(j.element);addEl(j.element,5);f.elRes[j.element]=(f.elRes[j.element]||0)+5;}
    if(used.size===4)f.mana+=2;out.flags.b18Ports=used.size;
+   const formula=runeFormula(elements);if(formula){out.flags.b18Formula=formula.id;
+    if(formula.id==="himmel")f.init+=2;
+    if(formula.id==="berg")f.ac+=2;
+    if(formula.id==="verboten"){addEl("leere",25);f.hp-=5;}
+    if(formula.id==="zwielicht"){addEl("licht",15);addEl("schatten",15);}
+    if(formula.id==="harmonie")for(const e of formula.els){addEl(e,10);f.elRes[e]=(f.elRes[e]||0)+10;}
+   }
   }
   if(id==="B19"){
    const gems=nb.filter(j=>j.kind==="juwel"&&magicalElements.includes(j.gemElement));
@@ -207,5 +233,5 @@ function narrativeRequest(id,context={}){
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
 }
 
-root.VC_RC11=Object.freeze({get,canAcquire,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({get,canAcquire,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
