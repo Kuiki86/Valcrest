@@ -71,6 +71,9 @@ jobs:
       - name: SIP actual prompt comparison
         if: always()
         run: node benchmarks/dm/sip-real.mjs
+      - name: SIP reference validation
+        if: always()
+        run: node benchmarks/dm/sip-validation.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -84,5 +87,6 @@ jobs:
             dm-prompt-audit.json
             dm-sip-report.json
             dm-sip-real-report.json
+            dm-sip-validation-report.json
             dm-kog-retrieval-report.json
           if-no-files-found: warn
