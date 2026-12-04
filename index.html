@@ -1107,9 +1107,9 @@ function M(){if(U.inR&&U.mc)return U.mc;const m={praek:0,wEl:[],procs:[],elRes:{
  if(globalThis.VC_RC11?.activeArmor(placed,'A14'))addFx(m,{elRes:{frost:5}},'IX-A14');
  if(globalThis.VC_RC11?.activeArmor(placed,'A19'))addFx(m,{init:1},'IX-A19');
  if(globalThis.VC_RC11?.activeArmor(placed,'D01'))addFx(m,{mana:3},'IX-D01');
- if(globalThis.VC_RC11?.inventorySynergies&&placed.some(i=>['IX-D02','IX-D03','IX-D05','IX-D06','IX-D08','IX-B10','IX-B21'].includes(i.def))){
- const p=placed.map(i=>({uid:i.uid,def:i.def,placed:true,x:i.x,y:i.y,cells:shapeOf(i).cells,kind:IT[i.def].k,rarity:i.rar,element:itemEl(i)}));
- const sy=VC_RC11.inventorySynergies(p,COLS,S.inv.rows);addFx(m,sy.fx,'RC11 inventory');m.rc11Flags=sy.flags;for(const [u,n] of Object.entries(sy.weaponFlat))if(m.wpn[u])m.wpn[u].dmg+=n;
+ if(globalThis.VC_RC11?.inventorySynergies&&placed.some(i=>['IX-D01','IX-D02','IX-D03','IX-D05','IX-D06','IX-D08','IX-B10','IX-B21'].includes(i.def))){
+ const p=placed.map(i=>({uid:i.uid,def:i.def,placed:true,x:i.x,y:i.y,cells:shapeOf(i).cells,kind:IT[i.def].k,rarity:i.rar,element:itemEl(i),hexModule:(/^IX-A/.test(i.def)&&!['IX-A21','IX-A22','IX-A23'].includes(i.def))||!!IT[i.def].bp2&&(IT[i.def].tags||[]).includes('Hextech')}));
+ const sy=VC_RC11.inventorySynergies(p,COLS,S.inv.rows);addFx(m,sy.fx,'RC11 inventory');m.rc11Flags=sy.flags;m.rc11Network=VC_RC11.hexNetwork(p);if(m.rc11Network.distinct)m.init+=2;for(const [u,n] of Object.entries(sy.weaponFlat))if(m.wpn[u])m.wpn[u].dmg+=n;
  }
  m.ac+=bestA+bestS;for(const u in m.wpn)m.wpn[u].g0=m.wpn[u].dmg;m.sd0=m.spellDice;
  for(const it of placed){const sh=shapeOf(it);for(const s of sh.stars){const X=it.x+s.c[0],Y=it.y+s.c[1],key=X+','+Y,o=g[key];const on=!!(o&&o.uid!==it.uid&&IT[o.def].tags.includes(s.tag));if(X>=0&&Y>=0&&X<COLS&&Y<S.inv.rows)m.stars[key]=m.stars[key]||on;if(on){if(s.b.spell)m.spellDice+=s.b.spell;if(m.wpn[o.uid]){if(s.b.dmg)m.wpn[o.uid].dmg+=s.b.dmg;if(s.b.el)m.wpn[o.uid].el=s.b.el}}}}
@@ -3182,7 +3182,7 @@ function attack0(it,o={}){const c=C(),h=H(),m=M(),w=IT[it.def],t=target();if(!t)
  const tot=n+smod+prof()+mh-h.exh+(t.cond.slowed?1:0)+(rng?(dHero(t)>1?1:-2):0)+(wc?(m.wcHit[wc]||0):0)+(gFlankFoe(t)?2:0)+X2.hit;c.first=false;
  if(n<crit2&&(n===1||tot<t.ac)){cev({k:'miss',id:t.id});e2('miss',{kind:'weapon',wc,it,t});c.wmLastT=t.id;if(wc&&!o.noDouble&&!U.inProc)mastXP(wc,2*(m.wcXp[wc]||1));clog(`Du greifst ${t.name} mit ${itemName(it)} an: ${n}${sg(smod+prof()+mh-h.exh)} = ${tot} gegen RK ${t.ac} – verfehlt.`);return true}
  const isCrit=n>=crit2;if(isCrit)cev({k:'crit'});cev({k:'swing'});let dmg=dice(w.dice[0]*(isCrit?2:1),w.dice[1])+smod+mdm+it.bonus.dmg+(m.wpn[it.uid]?m.wpn[it.uid].dmg:0);if(wasFirst&&m.ambushDie)dmg+=dice(1,6);if(wc){if(!o.noDouble&&!U.inProc)mastXP(wc,2*(m.wcXp[wc]||1));dmg+=(m.wcDmg[wc]||0);if(wasFirst&&m.wcFirst[wc])dmg+=dice(m.wcFirst[wc],6)}if(h.origin==='gosse'&&(w.st==='fin'||rng))dmg+=dice(Math.floor((h.level+3)/6),6);dmg+=Math.floor(h.level/3)+m.wdmg+(m.rage?Math.floor((1-h.hp/maxHp())*4):0)+(c.buff&&c.buff.r>0?c.buff.dmg:0);if(o.extra)dmg+=dice(o.extra[0],o.extra[1]);dmg+=X2.dmg+(X2.dmgDice?dice(X2.dmgDice,6):0);if(c.retB){dmg+=c.retB;c.retB=0}if(!o.noDouble&&!U.inProc){const hr=talRank('hextechsinn');if(hr&&(it.gems||[]).length)dmg+=hr}if(o.dmgB)dmg=Math.max(1,dmg+o.dmgB);if(!o.noDouble&&!U.inProc&&!rng&&dHero(t)<=1&&c.rc11MovedTwo&&!c.rc11A07&&globalThis.VC_RC11?.activeArmor(S.inv.items,'A07')){c.rc11A07=true;dmg+=3;clog('Hextech: Schwungangriff +3 Schaden.');}if(o.advDie&&adv)dmg+=dice(o.advDie[0],o.advDie[1]);if(c.wmFin&&c.wmFin.id===t.id&&wc==='klinge'){dmg+=c.wmFin.b;c.wmFin=null}if(m.rc11Flags?.d06WeaponPct)dmg*=1+m.rc11Flags.d06WeaponPct/100;if(X2.pct)dmg*=1+X2.pct/100;if(o.multLow&&t.hp<t.max/2)dmg*=o.multLow;else if(o.mult)dmg*=o.mult;
- const el=(m.wpn[it.uid]&&m.wpn[it.uid].el)||(am&&itemEl(am))||itemEl(it)||'phys';
+ const el=(m.wpn[it.uid]&&m.wpn[it.uid].el)||(am&&itemEl(am))||itemEl(it)||'phys';if(globalThis.VC_RC11?.legendaryWeaponPct)dmg*=1+VC_RC11.legendaryWeaponPct(it.def,{element:o.el||el,poisoned:!!t.cond.poisoned,targetAC:t.ac,ownAC:AC(m),range:dHero(t)})/100;
  if(m.elDice[el])dmg+=dice(m.elDice[el],6);
  if(c.coat&&c.coat.n>0&&!o.noDouble&&!U.inProc){dmg+=dice(c.coat.d,c.coat.s);c.coat.n--}
  const coatEl=c.coat&&el==='phys'?c.coat.el:null;if(c.coat&&c.coat.n<=0)c.coat=null;
