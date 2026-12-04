@@ -1,0 +1,9 @@
+# Verbindliche Autorenfreigabe RC11
+1. B15 ab 4, später ab 5 Feldern; auf quadratischem Hostfeld ab min(5, GN−1). Gilt für F04/F11-Synergie. Relative Trefferchance ×0,70 bzw. ×0,85, Schaden ×1,50; Kritfilter weiterhin Hostprüfpunkt.
+2. A19 einmal alle drei Runden; gleitender Abstand, erster qualifizierender Zug möglich. +1 Initiative bleibt. Kein rekursiver Angriff; Kosten/Legalität je Angriff.
+3. B03 zählt als D01-Ringleiter, nicht als Modul für Wirkungsverstärkung.
+4. D01+B03 direkte Nachbarschaft: einmalig 2W6 arkane Startschildpunkte; kein Ring erforderlich, eigene Sonderregel.
+5. F03 ausschließlich D01, nicht A09. 5% Stun bei regulärem Treffer; kombinierte 25%-Probe bei Donnerschlag bleibt technische RC3-Empfehlung.
+6. B01 12 Gold, feste Grund-RK 4, kein automatischer Seltenheits-RK-Bonus; alle anderen Eigenschaften erhalten.
+
+Diese sechs Entscheidungen überschreiben widersprechende ältere Aussagen in P01/P03/P06/P11, RC4 und RC10. Übrige technische Vorschläge bleiben Vorschläge. Kein Spielcode, keine GitHub-Änderung.

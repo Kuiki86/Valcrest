@@ -1,0 +1,599 @@
+{
+  "assets": {
+    "B01": {
+      "file": "Assets/item-ix-b01.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 23154,
+      "sha256": "7e2770c38a9ac82a24b08302ebc529b63398f83fab406cc24ad49ad8a5bf4f49"
+    },
+    "B02": {
+      "file": "Assets/item-ix-b02.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 27296,
+      "sha256": "5d6e749b6712e4053c4c1cc5053598f86687a04609b99bffb662458f18b441f9"
+    },
+    "B03": {
+      "file": "Assets/item-ix-b03.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 36876,
+      "sha256": "b0f0551d134007e65f8d36a37d8cd2e7e9ca62bb0cfad3074840639da5d7fe8e"
+    },
+    "B04": {
+      "file": "Assets/item-ix-b04.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 44198,
+      "sha256": "62b8e512a768e81cdca794a858f847d8af59b6198aa5d914977a9bf3ae284f14"
+    },
+    "B05": {
+      "file": "Assets/item-ix-b05.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 29864,
+      "sha256": "1ac98ba1317175e748404b657d4f72eb8d41f82f4c8c4c90a47881c2e2ee1e8b"
+    },
+    "B06": {
+      "file": "Assets/item-ix-b06.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 31452,
+      "sha256": "2a1e8a37d1c4b394eb49865afb93041bcb75c9cd71c08c67c9cce59b1fc848ac"
+    },
+    "B07": {
+      "file": "Assets/item-ix-b07.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 41058,
+      "sha256": "e90e238b03e668d42656cb26e793f44869e9f49d2db1b65dce00112f430516c0"
+    },
+    "B08": {
+      "file": "Assets/item-ix-b08.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 43846,
+      "sha256": "3d7056b02d5ed6adf568039b035814d1e281a5cc783b16fd7a7bab25dc516df7"
+    },
+    "B09": {
+      "file": "Assets/item-ix-b09.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 32334,
+      "sha256": "260cbca8af39a881b74fe23183921b785f8d69c30086e3ad3d7356f0b237cfde"
+    },
+    "B10": {
+      "file": "Assets/item-ix-b10.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 40172,
+      "sha256": "d3f867ff48e4020bd7cb75583e6572de6290bce7e8d3bf39bccc3056eee8e46c"
+    },
+    "B11": {
+      "file": "Assets/item-ix-b11.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 57164,
+      "sha256": "24ae5ddfb6fc9ae67d654d89d15f4441cae2fd60899289077d458fefd48fafcc"
+    },
+    "B12": {
+      "file": "Assets/item-ix-b12.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 46956,
+      "sha256": "75e0fb948da03060ddefcd2f41075d4f34c16f44b9332fa315ae3bbc3fd78a43"
+    },
+    "B13": {
+      "file": "Assets/item-ix-b13.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 29304,
+      "sha256": "508a16ef1c42d1f02bdf70b82077d0e2f874ca321709c0c9df6b9a950eaa96ac"
+    },
+    "B14": {
+      "file": "Assets/item-ix-b14.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 23064,
+      "sha256": "6841709639265245d9b8cc60e3b601804d3a66fb986d34686fe86deb32df985d"
+    },
+    "B15": {
+      "file": "Assets/item-ix-b15.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 26716,
+      "sha256": "925a5ce6cebd075aa0b69665cbe5c8c226460858140676d2d03e21cc4de9f112"
+    },
+    "B16": {
+      "file": "Assets/item-ix-b16.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 32254,
+      "sha256": "a23e73de6bbf8fabf96a3f0273e2573706dfd17e1d161ef119a924dee3c2ce83"
+    },
+    "B17": {
+      "file": "Assets/item-ix-b17.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 32356,
+      "sha256": "3e35d2281be31b6bf56094d79062a101cdbb5ea209e5a90e9227d03121787ed3"
+    },
+    "B18": {
+      "file": "Assets/item-ix-b18.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 34740,
+      "sha256": "de1a52bd053111694bdbb027b5b3a413105af7bf1a1cbc94485759a46a58ba23"
+    },
+    "B19": {
+      "file": "Assets/item-ix-b19.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 40992,
+      "sha256": "80e365e40b7fe954fcc34b87d38205ada6010e2fcf0a081921f0a695dfc9a147"
+    },
+    "B20": {
+      "file": "Assets/item-ix-b20.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 34776,
+      "sha256": "b1cd4566cdaa32a4c8f30cde08aa77f1ddc79a1f003b085689bcf353b4ba071f"
+    },
+    "B21": {
+      "file": "Assets/item-ix-b21.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 35356,
+      "sha256": "44b81209875fc2579689ee6a14c4edff0626be43733ffd8f49680b0754811985"
+    },
+    "B22": {
+      "file": "Assets/item-ix-b22.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 34208,
+      "sha256": "b9086738d78c4747900d22c698a5f48e11532095cb9683c57b67d4ee3c424f57"
+    },
+    "B23": {
+      "file": "Assets/item-ix-b23.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 40126,
+      "sha256": "0ccbf08e8cce6a4a98eedde22f2062a8387c79734d0a82c76123c53f60c3f808"
+    },
+    "B24": {
+      "file": "Assets/item-ix-b24.webp",
+      "source": "Valcrest_Ruestungen_RC11_WebP.zip",
+      "bytes": 42010,
+      "sha256": "3fe8b112bed8bae57effa3b8d1cd9b32586f3967ae28659bc6375e393bd01715"
+    },
+    "A01": {
+      "file": "Assets/item-ix-a01.webp",
+      "source": "Valcrest_IX_A01_WebP_Pilot.zip",
+      "bytes": 13248,
+      "sha256": "f29cbe9c366736848af59b0b7945b33e9d63e492b75e25226b47fb859c504184"
+    },
+    "A02": {
+      "file": "Assets/item-ix-a02.webp",
+      "source": "Valcrest_IX_A01_WebP_Pilot.zip",
+      "bytes": 10286,
+      "sha256": "a98297e055a61f158ef439752971ef084ef83470adc0bee4f56a253fa3a48763"
+    },
+    "A05": {
+      "file": "Assets/item-ix-a05.webp",
+      "source": "Valcrest_IX_A01_WebP_Pilot.zip",
+      "bytes": 13836,
+      "sha256": "6502ace8b615e0c64ab8574520af78d14b463666b3cfd9f5e8a2a2e55ac1f535"
+    },
+    "A06": {
+      "file": "Assets/item-ix-a06.webp",
+      "source": "Valcrest_IX_A01_WebP_Pilot.zip",
+      "bytes": 16154,
+      "sha256": "d03ff24d923f45213ad5df79c21ae0e86ad51f347475354816a9bcb454c5861c"
+    },
+    "A04": {
+      "file": "Assets/item-ix-a04.webp",
+      "source": "a_detailed_fantasy_steampunk_item_icon_set_on_a_da.png:2",
+      "bytes": 11412,
+      "sha256": "f737bdea9295b0c332781b7876b28abf7d95497776b2125f413a97d6a7ae45cf"
+    },
+    "A09": {
+      "file": "Assets/item-ix-a09.webp",
+      "source": "a_detailed_fantasy_steampunk_item_icon_set_on_a_da.png:4",
+      "bytes": 10328,
+      "sha256": "80a91f9848d8044384f043bd3cd6ea1338cfdf37bfda497e380ff00af2eb060b"
+    },
+    "A10": {
+      "file": "Assets/item-ix-a10.webp",
+      "source": "a_highly_detailed_cinematic_fantasy_steampunk_rpg.png:1",
+      "bytes": 16898,
+      "sha256": "d76fadf59b6e87e4a732e47fe066117369b5dcbf6566da6bec24c4250bdbb6b8"
+    },
+    "A11": {
+      "file": "Assets/item-ix-a11.webp",
+      "source": "a_highly_detailed_cinematic_fantasy_steampunk_rpg.png:2",
+      "bytes": 15972,
+      "sha256": "c3c981caf8c53c8e1b1c3ab249978d82a0225b61851a50721674540638ce0d99"
+    },
+    "A12": {
+      "file": "Assets/item-ix-a12.webp",
+      "source": "a_highly_detailed_cinematic_fantasy_steampunk_rpg.png:3",
+      "bytes": 9320,
+      "sha256": "f1c31ca9795c1b52eafaad4f3fb10d1804e33fe2e91a32b6ac7a0f90f199544c"
+    },
+    "A13": {
+      "file": "Assets/item-ix-a13.webp",
+      "source": "a_highly_detailed_cinematic_fantasy_steampunk_rpg.png:4",
+      "bytes": 18662,
+      "sha256": "d4b74307b9c9fae8039c2ba6dfddb21dddecd392d8f979b3715875347f4304bc"
+    },
+    "A14": {
+      "file": "Assets/item-ix-a14.webp",
+      "source": "a_detailed_highly_rendered_fantasy_steampunk_stea.png:1",
+      "bytes": 19886,
+      "sha256": "68178e3a4f86a9b6ecd9c51ed19667c170cbc6d67784806728658d690ce7f5f1"
+    },
+    "A15": {
+      "file": "Assets/item-ix-a15.webp",
+      "source": "a_detailed_highly_rendered_fantasy_steampunk_stea.png:2",
+      "bytes": 17462,
+      "sha256": "7386df6fc9f7c0e3d43e454328e5f9d14cc446b0e96e0b19109270787e56f615"
+    },
+    "A16": {
+      "file": "Assets/item-ix-a16.webp",
+      "source": "a_detailed_highly_rendered_fantasy_steampunk_stea.png:3",
+      "bytes": 17682,
+      "sha256": "53b200d045736b2e35c9f4022958ab78224cd29127b9d77f1daec4aef0d063b9"
+    },
+    "A17": {
+      "file": "Assets/item-ix-a17.webp",
+      "source": "a_detailed_highly_rendered_fantasy_steampunk_stea.png:4",
+      "bytes": 10478,
+      "sha256": "7933e0933c128587d103007b2b9aabe3754bc8b06ef0d3dac2d3bb5921831524"
+    },
+    "A18": {
+      "file": "Assets/item-ix-a18.webp",
+      "source": "a_highly_detailed_fantasy_steampunk_biotech_item_i.png:1",
+      "bytes": 20712,
+      "sha256": "422fb891a3bc4d5e775563c9ac02e7c8f160deaf5175e52738d44b21671115a0"
+    },
+    "A19": {
+      "file": "Assets/item-ix-a19.webp",
+      "source": "a_highly_detailed_fantasy_steampunk_biotech_item_i.png:2",
+      "bytes": 21528,
+      "sha256": "bce46f7b54aeb046d7d5c375d71dca7e878a1f81c2b07bcd7c165d6b5e99a754"
+    },
+    "A20": {
+      "file": "Assets/item-ix-a20.webp",
+      "source": "a_highly_detailed_fantasy_steampunk_biotech_item_i.png:3",
+      "bytes": 16578,
+      "sha256": "496fc0c2561745416e4499e3ce89aad0e2655ea42f729178f3c2be6b5ddfabd2"
+    },
+    "A21": {
+      "file": "Assets/item-ix-a21.webp",
+      "source": "a_highly_detailed_fantasy_steampunk_biotech_item_i.png:4",
+      "bytes": 16138,
+      "sha256": "41cc04ca12fa34ec57a85eb3e8179849b722b00144dfd1b3985f621d3c034c2e"
+    },
+    "A22": {
+      "file": "Assets/item-ix-a22.webp",
+      "source": "a_high_detail_fantasy_steampunk_digital_illustrati.png:1",
+      "bytes": 23040,
+      "sha256": "1ec64db9c1eb4ff6e9bd20f2703babd7b6175816060063aab50a2a20e70e0985"
+    },
+    "A23": {
+      "file": "Assets/item-ix-a23.webp",
+      "source": "a_high_detail_fantasy_steampunk_digital_illustrati.png:2",
+      "bytes": 15572,
+      "sha256": "48d11d48a0f749d36b8b91c907690f6661c3e7c9d0a45d7d8221de82426d2ecc"
+    },
+    "A24": {
+      "file": "Assets/item-ix-a24.webp",
+      "source": "a_high_detail_fantasy_steampunk_digital_illustrati.png:3",
+      "bytes": 23442,
+      "sha256": "ad4bf3b18ea730ebfd4f5f18217ebea2c461059ea559ab9d17d1092ad18ff32b"
+    },
+    "D04": {
+      "file": "Assets/item-ix-d04.webp",
+      "source": "a_highly_detailed_fantasy_steampunk_rpg_style_illu.png:4",
+      "bytes": 25690,
+      "sha256": "b788e8c2b14d28cb22cb28f1d003588b280ccec82ff58539cc0dbd174f7eaeb3"
+    },
+    "C01": {
+      "file": "Assets/item-ix-c01.webp",
+      "source": "a_highly_detailed_fantasy_item_icon_composite_on_a.png:1",
+      "bytes": 24474,
+      "sha256": "61ee4f173aaf364ce3fd146113be429174ef660dfb33444b23f2996ced016cfa"
+    },
+    "C02": {
+      "file": "Assets/item-ix-c02.webp",
+      "source": "a_highly_detailed_fantasy_item_icon_composite_on_a.png:2",
+      "bytes": 18892,
+      "sha256": "7b213f7274bf3eb427f2e4d83635c069d9c33434cfb80a2cdc95d45177fc71d0"
+    },
+    "C03": {
+      "file": "Assets/item-ix-c03.webp",
+      "source": "a_highly_detailed_fantasy_item_icon_composite_on_a.png:3",
+      "bytes": 20396,
+      "sha256": "2288d6bffd1ff990c02d9d7aa38affaba17b3f3ae70702141d45accc92af870d"
+    },
+    "C04": {
+      "file": "Assets/item-ix-c04.webp",
+      "source": "a_highly_detailed_fantasy_item_icon_composite_on_a.png:4",
+      "bytes": 19470,
+      "sha256": "1b5c940b09f1108d41e200570f9294f8b5450d6ce60d98a5ac9eeabb1e18466e"
+    },
+    "C05": {
+      "file": "Assets/item-ix-c05.webp",
+      "source": "a_highly_detailed_fantasy_rpg_item_illustration_in.png:1",
+      "bytes": 11732,
+      "sha256": "c7e4071ce04fd47c51c36556fa55a59b0e7f8ee605f1ec630be2b416a1fb6e37"
+    },
+    "C06": {
+      "file": "Assets/item-ix-c06.webp",
+      "source": "a_highly_detailed_fantasy_rpg_item_illustration_in.png:2",
+      "bytes": 19914,
+      "sha256": "9a64b37f7126bb905b0e201f2f355afdb9136509429b267fe77a2f2738f3a3a7"
+    },
+    "C07": {
+      "file": "Assets/item-ix-c07.webp",
+      "source": "a_highly_detailed_fantasy_rpg_item_illustration_in.png:3",
+      "bytes": 17940,
+      "sha256": "06a8e728908607b8a8fba093f547288eb2e268ee5f0d2e7bb107794f6ba63f73"
+    },
+    "C08": {
+      "file": "Assets/item-ix-c08.webp",
+      "source": "a_highly_detailed_fantasy_rpg_item_illustration_in.png:4",
+      "bytes": 16440,
+      "sha256": "3039e4fd7508d1f79de3c87a9edcd6bed3cc20981fa486dc5020a9bf20fde16b"
+    },
+    "C09": {
+      "file": "Assets/item-ix-c09.webp",
+      "source": "a_detailed_fantasy_item_illustration_on_a_dark_smo.png:1",
+      "bytes": 24768,
+      "sha256": "0ab8bbf48a07266b5c52bc5820770b4fd07066ab4bf03e074c3e318648158709"
+    },
+    "C10": {
+      "file": "Assets/item-ix-c10.webp",
+      "source": "a_detailed_fantasy_item_illustration_on_a_dark_smo.png:2",
+      "bytes": 17002,
+      "sha256": "35e86c5f8b7b40d318976b68ea37fc6be52d9d83c364846ec77a3f59495077ce"
+    },
+    "C11": {
+      "file": "Assets/item-ix-c11.webp",
+      "source": "a_detailed_fantasy_item_illustration_on_a_dark_smo.png:3",
+      "bytes": 22864,
+      "sha256": "fb3087b7a3716fc34dfed6f6627bf0d5c8ac62a17bcb2bf3e5852c265b83e9e9"
+    },
+    "C12": {
+      "file": "Assets/item-ix-c12.webp",
+      "source": "a_detailed_fantasy_item_illustration_on_a_dark_smo.png:4",
+      "bytes": 25270,
+      "sha256": "07e53e96b55b1f559a00a30223b8f62b98556a8ee376ea485d595c680723426f"
+    },
+    "C13": {
+      "file": "Assets/item-ix-c13.webp",
+      "source": "a_highly_detailed_cinematic_fantasy_illustration.png:1",
+      "bytes": 18994,
+      "sha256": "39f9e460058035a3510ad8b5ec820b3323dcfdf45e444bc7720ecc480bebec3c"
+    },
+    "C14": {
+      "file": "Assets/item-ix-c14.webp",
+      "source": "a_highly_detailed_cinematic_fantasy_illustration.png:2",
+      "bytes": 24032,
+      "sha256": "5231b17e7d10902ddba3276ec1a7f81a286c6da72e2742ebf1a9eddadba53885"
+    },
+    "C15": {
+      "file": "Assets/item-ix-c15.webp",
+      "source": "a_highly_detailed_cinematic_fantasy_illustration.png:3",
+      "bytes": 13624,
+      "sha256": "1144ee96a73427c16fc2f686e8a11fd4c40fa13cc70d3fc581eb6aa922bfc2dc"
+    },
+    "C16": {
+      "file": "Assets/item-ix-c16.webp",
+      "source": "a_highly_detailed_cinematic_fantasy_illustration.png:4",
+      "bytes": 19756,
+      "sha256": "50acdff49be2e3e1429c2d1805921e064ce0ccbf01e90eae1e0c237000983dd8"
+    },
+    "C17": {
+      "file": "Assets/item-ix-c17.webp",
+      "source": "a_highly_detailed_fantasy_game_icon_sheet_four_or.png:1",
+      "bytes": 17618,
+      "sha256": "12f7f0eb12465b2f13188f2427700b60650fb31349a60b2671166ab7fda4e019"
+    },
+    "C18": {
+      "file": "Assets/item-ix-c18.webp",
+      "source": "a_highly_detailed_fantasy_game_icon_sheet_four_or.png:2",
+      "bytes": 20156,
+      "sha256": "46c59aaaff2f9d16d949ad1bcd5c2b13a0fdc768ca193c495fbaacc79a52c739"
+    },
+    "C19": {
+      "file": "Assets/item-ix-c19.webp",
+      "source": "a_highly_detailed_fantasy_game_icon_sheet_four_or.png:3",
+      "bytes": 17632,
+      "sha256": "3a1376450fe5725b3c433f25d84989671b61dbf71d7122874b71f8d171ca861b"
+    },
+    "C20": {
+      "file": "Assets/item-ix-c20.webp",
+      "source": "a_highly_detailed_fantasy_game_icon_sheet_four_or.png:4",
+      "bytes": 20596,
+      "sha256": "4b3f55933d949bb5cae51e6e84e33b82bdfb1f5a6979e652812498294fbd4dc6"
+    },
+    "C21": {
+      "file": "Assets/item-ix-c21.webp",
+      "source": "a_highly_detailed_fantasy_rpg_icon_sheet_2_2_no.png:1",
+      "bytes": 24252,
+      "sha256": "5227e984ebbab982c701213c671d016c89346f85dbca1b700ff45a02f7a0889e"
+    },
+    "C22": {
+      "file": "Assets/item-ix-c22.webp",
+      "source": "a_highly_detailed_fantasy_rpg_icon_sheet_2_2_no.png:2",
+      "bytes": 13462,
+      "sha256": "9f44d4ab2e4235d60e1533f7f8494adba940a790ab2299d92f2225cf52a9e5c4"
+    },
+    "C23": {
+      "file": "Assets/item-ix-c23.webp",
+      "source": "a_highly_detailed_fantasy_rpg_icon_sheet_2_2_no.png:3",
+      "bytes": 8300,
+      "sha256": "343729f41d7af53bf6af2136a7599368b2fa555a8a80c6c595e1aaac6c8e6978"
+    },
+    "C24": {
+      "file": "Assets/item-ix-c24.webp",
+      "source": "a_highly_detailed_fantasy_rpg_icon_sheet_2_2_no.png:4",
+      "bytes": 23060,
+      "sha256": "cd237ca6972c87891da38cb11526afd1f9478db58c9e2ee45caf9c2b2d222506"
+    },
+    "C25": {
+      "file": "Assets/item-ix-c25.webp",
+      "source": "a_highly_detailed_fantasy_icon_set_in_a_2_2_layout.png:1",
+      "bytes": 20886,
+      "sha256": "493b5ae70190f010bbaea4429f466bec0ff9566014a66f469bd0ccd6f88c0516"
+    },
+    "C26": {
+      "file": "Assets/item-ix-c26.webp",
+      "source": "a_highly_detailed_fantasy_icon_set_in_a_2_2_layout.png:2",
+      "bytes": 24066,
+      "sha256": "8efb0fd28a9887c82f889014cb0a25968d124f150f4ec4c8786c72f3c0e9ade1"
+    },
+    "C27": {
+      "file": "Assets/item-ix-c27.webp",
+      "source": "a_highly_detailed_fantasy_icon_set_in_a_2_2_layout.png:3",
+      "bytes": 14418,
+      "sha256": "f8590996ccfd6ddad37d42d7db2af284b47ef4a7bb42a5f50ff809c612b6cd32"
+    },
+    "C28": {
+      "file": "Assets/item-ix-c28.webp",
+      "source": "a_highly_detailed_fantasy_icon_set_in_a_2_2_layout.png:4",
+      "bytes": 13838,
+      "sha256": "b6df1b668c3062ad37b7f5f41fd02f4c008cb3e4896079097646f4843359007a"
+    },
+    "C29": {
+      "file": "Assets/item-ix-c29.webp",
+      "source": "a_highly_detailed_fantasy_concept_art_collage_on_a.png:1",
+      "bytes": 24552,
+      "sha256": "65e9169e1090a2952fc77cb6cd8cf5de3d268db77e345a66170800000b2b3812"
+    },
+    "C30": {
+      "file": "Assets/item-ix-c30.webp",
+      "source": "a_highly_detailed_fantasy_concept_art_collage_on_a.png:2",
+      "bytes": 26416,
+      "sha256": "beb20aa29e917b8e4262fd6bc06116102e949c4e4b4b7215350b25b812a4359a"
+    },
+    "D01": {
+      "file": "Assets/item-ix-d01.webp",
+      "source": "a_highly_detailed_fantasy_concept_art_collage_on_a.png:3",
+      "bytes": 28800,
+      "sha256": "7a06ff67c3a55b15c66ffedec353eec8234148134a2e6ce18a77ad31ead3b151"
+    },
+    "D02": {
+      "file": "Assets/item-ix-d02.webp",
+      "source": "a_highly_detailed_fantasy_concept_art_collage_on_a.png:4",
+      "bytes": 20050,
+      "sha256": "674fa91ef0c28f4801eaf1264bb2a2894d3f38af868eb8a6919578c643ff70ec"
+    },
+    "D03": {
+      "file": "Assets/item-ix-d03.webp",
+      "source": "a_highly_detailed_fantasy_item_illustration_in_a_2.png:1",
+      "bytes": 19482,
+      "sha256": "165b0502e57256e0ea9c7b0d6618d4470af0db55b72ef2d5769c1d0b0fe45d71"
+    },
+    "D05": {
+      "file": "Assets/item-ix-d05.webp",
+      "source": "a_highly_detailed_fantasy_item_illustration_in_a_2.png:2",
+      "bytes": 18686,
+      "sha256": "d04f83f704ce47c4a6acc6418902924dffa8e360aa78cf848fa6f92483cabe6a"
+    },
+    "D06": {
+      "file": "Assets/item-ix-d06.webp",
+      "source": "a_highly_detailed_fantasy_item_illustration_in_a_2.png:3",
+      "bytes": 25856,
+      "sha256": "9fce8e08c72911c594f76b97f9c95062e1ba5c1d62c0a7187acbbf3489f38bb9"
+    },
+    "D07": {
+      "file": "Assets/item-ix-d07.webp",
+      "source": "a_highly_detailed_fantasy_item_illustration_in_a_2.png:4",
+      "bytes": 19896,
+      "sha256": "32915983a501e59feccf2c4de7e63a5f9f215e669f7deff3a40dde4ca7b453fa"
+    },
+    "D08": {
+      "file": "Assets/item-ix-d08.webp",
+      "source": "a_highly_detailed_fantasy_rpg_item_grid_on_a_dark.png:1",
+      "bytes": 21094,
+      "sha256": "a6ccadc2343e0322a9a6f50c56b4a732359468b85a044952d241cec05e346115"
+    },
+    "D09": {
+      "file": "Assets/item-ix-d09.webp",
+      "source": "a_highly_detailed_fantasy_rpg_item_grid_on_a_dark.png:2",
+      "bytes": 19954,
+      "sha256": "488e6319abda6ef5a9e8b53103f73a1423e02ae4bb9a204b338bfa492f6af08b"
+    },
+    "D10": {
+      "file": "Assets/item-ix-d10.webp",
+      "source": "a_highly_detailed_fantasy_rpg_item_grid_on_a_dark.png:3",
+      "bytes": 25442,
+      "sha256": "e5bbbc292a005c46c4bd3cd09d9a901a2b7a8a33ae5d706518664ba9f5fc42d1"
+    },
+    "F01": {
+      "file": "Assets/item-ix-f01.webp",
+      "source": "a_highly_detailed_fantasy_rpg_item_grid_on_a_dark.png:4",
+      "bytes": 17180,
+      "sha256": "3b42275eb0cd8f656b9a82beb4f5a96b2668a1a658f09feba87631d7084f088d"
+    },
+    "F04": {
+      "file": "Assets/item-ix-f04.webp",
+      "source": "a_highly_detailed_fantasy_game_art_style_compilati.png:1",
+      "bytes": 21866,
+      "sha256": "56beae9b7a7ccc1f56a3c04183281ad37391dc1f3774a6ceef1694b7887f6b25"
+    },
+    "F03": {
+      "file": "Assets/item-ix-f03.webp",
+      "source": "a_highly_detailed_fantasy_game_art_style_compilati.png:2",
+      "bytes": 18290,
+      "sha256": "a98276ee165176152fb5e90a8b50df0725bac1c8dbc90d10e412600dfe9f0944"
+    },
+    "F06": {
+      "file": "Assets/item-ix-f06.webp",
+      "source": "fantasy_arsenal_quadrant_mit_kristallstab.png:1",
+      "bytes": 16158,
+      "sha256": "23459e182a1c923e94a35c6621dd6a226be603017f8d9e3b9edd350de11f929f"
+    },
+    "F07": {
+      "file": "Assets/item-ix-f07.webp",
+      "source": "fantasy_arsenal_quadrant_mit_kristallstab.png:2",
+      "bytes": 14070,
+      "sha256": "9500014160b4728b762a239706e4ee44cd07f757bd50da4f4f8093ce5973633f"
+    },
+    "F08": {
+      "file": "Assets/item-ix-f08.webp",
+      "source": "fantasy_arsenal_quadrant_mit_kristallstab.png:3",
+      "bytes": 19882,
+      "sha256": "9bc26e7bcc41a0b3f16706ad69165e1990ed0f63bf0b0b2957918e9436cbf164"
+    },
+    "F09": {
+      "file": "Assets/item-ix-f09.webp",
+      "source": "fantasy_arsenal_quadrant_mit_kristallstab.png:4",
+      "bytes": 22868,
+      "sha256": "ec7ad009acab594541655c6976bd5a4a567e051904c4e4e41095e72aafc4c68d"
+    },
+    "F02": {
+      "file": "Assets/item-ix-f02.webp",
+      "source": "a_high_detail_fantasy_weapon_icon_sheet_in_a_2_2_g.png:1",
+      "bytes": 21252,
+      "sha256": "6fd7a33e675b520f65573b60b580424dc3073901361cc345cdf816e11c8219b1"
+    },
+    "F05": {
+      "file": "Assets/item-ix-f05.webp",
+      "source": "a_high_detail_fantasy_weapon_icon_sheet_in_a_2_2_g.png:2",
+      "bytes": 22504,
+      "sha256": "9efbf89f8445666657056f6b6ee18da959ac9b5b0c9b523d12657b2096bd6abd"
+    },
+    "F10": {
+      "file": "Assets/item-ix-f10.webp",
+      "source": "a_high_detail_fantasy_weapon_icon_sheet_in_a_2_2_g.png:3",
+      "bytes": 25874,
+      "sha256": "f321fca63663ccbe2d5c6c7b293418cfe78e1d4cf5dc7add8053be69ade6bb80"
+    },
+    "F11": {
+      "file": "Assets/item-ix-f11.webp",
+      "source": "a_high_detail_fantasy_weapon_icon_sheet_in_a_2_2_g.png:4",
+      "bytes": 19018,
+      "sha256": "adc9a0d3e7ea72be0068846be5d025c5e83a82b945ea23690135e07ecaa9960e"
+    },
+    "H03": {
+      "file": "Assets/item-ix-h03.webp",
+      "source": "a_highly_detailed_fantasy_game_style_icon_composit.png:4",
+      "bytes": 22782,
+      "sha256": "077e3ee3ed30f83aef33af503bba144f9a64427f2374094ecd938ded5cbf60b5"
+    }
+  },
+  "missing": [
+    "A07",
+    "A08",
+    "H01",
+    "H02",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10"
+  ]
+}
