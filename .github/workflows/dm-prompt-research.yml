@@ -19,6 +19,7 @@ on:
       - 'benchmarks/dm/host-ownership.mjs'
       - 'benchmarks/dm/host-field-ledger.mjs'
       - 'benchmarks/dm/host-consumers.mjs'
+      - 'benchmarks/dm/host-dependencies.mjs'
       - '.github/workflows/dm-prompt-research.yml'
   workflow_dispatch:
 permissions:
@@ -70,6 +71,8 @@ jobs:
         run: node benchmarks/dm/host-field-ledger.mjs
       - name: Reconcile actual host effect consumers
         run: node benchmarks/dm/host-consumers.mjs
+      - name: Audit delegated consumers and consequence chains
+        run: node benchmarks/dm/host-dependencies.mjs
       - name: Generate blinded actual model pilot
         run: node benchmarks/dm/model-pilot.mjs
       - name: Smoke-test model evaluation harness
@@ -96,6 +99,7 @@ jobs:
             dm-host-ownership-report.json
             dm-host-field-ledger.json
             dm-host-consumer-report.json
+            dm-host-dependency-report.json
             dm-model-pilot/**
             dm-model-pilot-key.json
             dm-model-pilot-smoke-report.json
