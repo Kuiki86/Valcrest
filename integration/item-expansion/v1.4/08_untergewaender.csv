@@ -1,0 +1,36 @@
+item_id,name,host_v_unveraendert,g,spezialhaendler,modellbasis,modellstatus,icon,aktion,art_direction_vorlaeufig
+uw_lavendel,Lavendel-Rüschenmieder,40,w,SM09,char_uw_lavendel,4 weibliche Ansichten vorhanden,item_uw_lavendel.webp,RENDER,Lavendelfarbene Rüschen
+uw_gothic_schwarz,Schwarzes Spitzenset,45,w,SM05,char_uw_gothic_schwarz,4 weibliche Ansichten vorhanden,item_uw_gothic_schwarz.webp,RENDER,Schwarze Spitze
+uw_nachtblau,Nachtblaues Rüschenmieder,40,w,SM09,char_uw_nachtblau,4 weibliche Ansichten vorhanden,item_uw_nachtblau.webp,RENDER,Nachtblaue Rüschen
+uw_schwarz_gold,Schwarz-goldenes Seidenkleid,80,w,SM01,char_uw_schwarz_gold,4 weibliche Ansichten vorhanden,item_uw_schwarz_gold.webp,RENDER,"Schwarze Seide, Goldbesatz"
+uw_weinrot,Weinrotes Bänderset,35,w,SM12,char_uw_weinrot,4 weibliche Ansichten vorhanden,item_uw_weinrot.webp,RENDER,Weinrote Bänder
+uw_elfenbein_gold,Elfenbein-Goldgewand,90,w,SM01,char_uw_elfenbein_gold,4 weibliche Ansichten vorhanden,item_uw_elfenbein_gold.webp,RENDER,"Elfenbein, Gold"
+uw_schwarzer_neckholder,Schwarzer Neckholder mit Strümpfen,40,w,SM05,char_uw_schwarzer_neckholder,4 weibliche Ansichten vorhanden,item_uw_schwarzer_neckholder.webp,RENDER,Schwarzes Neckholder-Set mit Strümpfen
+uw_weisse_rueschen,Weißes Rüschenset,45,w,SM09,char_uw_weisse_rueschen,4 weibliche Ansichten vorhanden,item_uw_weisse_rueschen.webp,RENDER,Weiße Rüschen
+uw_standard_schwarz_gold,Schwarz-goldenes Schleiergewand,85,w,SM01,char_uw_standard_schwarz_gold,4 weibliche Ansichten vorhanden,item_uw_standard_schwarz_gold.webp,RENDER,"Schwarzer Stoff, Goldbesatz, Schleier"
+uw_rotes_samtherz,Rotes Samtherz,55,w,SM01,char_uw_rotes_samtherz,4 weibliche Ansichten vorhanden,item_uw_rotes_samtherz.webp,RENDER,Roter Samt
+uw_marineblau_blumenborte,Marineblaues Set mit Blumenborte,30,w,SM08,char_uw_marineblau_blumenborte,4 weibliche Ansichten vorhanden,item_uw_marineblau_blumenborte.webp,RENDER,"Marineblau, Blumenborte"
+uw_indigo_schnuerung,Indigo-Schnürset,40,w,SM08,char_uw_indigo_schnuerung,4 weibliche Ansichten vorhanden,item_uw_indigo_schnuerung.webp,RENDER,Indigofarbene Schnürung
+uw_weisse_pfotenversion,Weißes Pfotenset mit Strümpfen,50,w,SM09,char_uw_weisse_pfotenversion,4 weibliche Ansichten vorhanden,item_uw_weisse_pfotenversion.webp,RENDER,"Weiß, Pfotenmotiv, Strümpfe"
+uw_schwarzer_katzen_cutout,Schwarzes Katzenset mit Strümpfen,50,w,SM05,char_uw_schwarzer_katzen_cutout,4 weibliche Ansichten vorhanden,item_uw_schwarzer_katzen_cutout.webp,RENDER,"Schwarz, Katzenmotiv, Strümpfe"
+uw_riemchen,Schwarzes Riemchenset,45,w,SM05,char_uw_riemchen,nur weibliche Front w vorhanden,item_uw_riemchen.webp,RENDER,Schwarze Riemen
+uw_standard,Hemdchen und Höschen,6,all,SM12,char_uw_standard,4 weibliche Ansichten vorhanden; männliche Variante nicht vorhanden,item_unter_leinen.webp,ALIAS_NICHT_NEU_RENDERn,"Standardwäsche, Alias Grundkleidung"
+uw_crop,Schwarzes Bustier mit Shorts,12,all,SM12,char_uw_crop,4 weibliche Ansichten vorhanden; männliche Variante nicht vorhanden,item_uw_crop.webp,RENDER,"Schwarzes Bustier, Shorts"
+uw_schwarze_spitze,Schwarzes Spitzen-Neckholderset,50,w,SM05,char_uw_schwarze_spitze,4 weibliche Ansichten vorhanden,item_uw_schwarze_spitze.webp,RENDER,"Schwarze Spitze, Neckholder"
+uw_silber_riemen,Silberner Riemenslip,40,m,SM08,char_uw_silber_riemen,männliche Front vorhanden,item_uw_silber_riemen.webp,RENDER,Silberne Riemen
+uw_roter_damast,Roter Damastslip,50,m,SM01,char_uw_roter_damast,männliche Front vorhanden,item_uw_roter_damast.webp,RENDER,"Roter Damast, schwarzer Bund"
+uw_schwarz_doppelbund,Schwarzer Doppelbund-Slip,15,m,SM12,char_uw_schwarz_doppelbund,männliche Front vorhanden,item_uw_schwarz_doppelbund.webp,RENDER,"Schwarz, Doppelbund"
+uw_netzhemd,Schwarzes Netzhemd mit Shorts,45,m,SM05,char_uw_netzhemd,männliche Front vorhanden,item_uw_netzhemd.webp,RENDER,Schwarzes Netzhemd und Shorts
+uw_gladiator,Gladiatoren-Lederschurz,60,m,SM08,char_uw_gladiator,männliche Front vorhanden,item_uw_gladiator.webp,RENDER,Lederschurz
+uw_schwarzer_lendenschurz,Schwarzer Lendenschurz,30,m,SM05,char_uw_schwarzer_lendenschurz,männliche Front vorhanden,item_uw_schwarzer_lendenschurz.webp,RENDER,Schwarzer Lendenschurz
+uw_elfenbein_satin,Elfenbeinfarbenes Satinset,60,w,SM01,char_uw_elfenbein_satin,4 weibliche Ansichten vorhanden,item_uw_elfenbein_satin.webp,RENDER,"Elfenbeinsatin, Schleifen, Spitzenbesatz, Neckholder"
+uw_saphir_schwarz_silber,Schwarz-silbernes Saphirgewand,85,w,SM03,char_uw_saphir_schwarz_silber,4 weibliche Ansichten vorhanden,item_uw_saphir_schwarz_silber.webp,RENDER,"Schwarz, Silber, Saphir"
+uw_amethyst_violett_gold,Violett-goldenes Amethystgewand,90,w,SM03,char_uw_amethyst_violett_gold,4 weibliche Ansichten vorhanden,item_uw_amethyst_violett_gold.webp,RENDER,"Violett, Gold, Amethyst"
+uw_elfenbein_rueschenkorsage,Elfenbeinfarbene Rüschenkorsage,55,w,SM09,char_uw_elfenbein_rueschenkorsage,4 weibliche Ansichten vorhanden,item_uw_elfenbein_rueschenkorsage.webp,RENDER,"Elfenbeinfarbene Korsage, Rüschen"
+uw_schnallengewand_schwarz,Schwarzes Schnallengewand,50,w,SM05,char_uw_schnallengewand_schwarz,4 weibliche Ansichten vorhanden,item_uw_schnallengewand_schwarz.webp,RENDER,"Schwarz, Schnallen"
+uw_elfenbein_gold_mondsichel,Elfenbein-Gold mit Mondsicheln,90,w,SM03,char_uw_elfenbein_gold_mondsichel,4 weibliche Ansichten vorhanden,item_uw_elfenbein_gold_mondsichel.webp,RENDER,"Elfenbein, Gold, Mondsicheln"
+unter_leinen,Leinenunterkleid,4,all,SM12,char_unterwaesche,Grundmodell m und w (w Alias standard),item_unter_leinen.webp,RENDER,Einfache Leinenwäsche; an Grundmodellen orientieren
+unter_seide,Seidenunterkleid,60,m,SM01,siehe UW_MERGE,männliche Zielgrafik fehlt; weiblicher Alias vorhanden,item_unter_seide.webp,BLOCKIERT_MODELLZUORDNUNG,Seidenuntergewand
+unter_spitze,Spitzenmieder,45,m,SM09,siehe UW_MERGE,männliche Zielgrafik fehlt; weiblicher Alias vorhanden,item_unter_spitze.webp,BLOCKIERT_MODELLZUORDNUNG,Spitzenuntergewand
+unter_leder,Lederkorsage,30,m,SM05,siehe UW_MERGE,männliche Zielgrafik fehlt; weiblicher Alias vorhanden,item_unter_leder.webp,BLOCKIERT_MODELLZUORDNUNG,Lederuntergewand
+unter_samt,Samtunterkleid,50,m,SM01,siehe UW_MERGE,männliche Zielgrafik fehlt; weiblicher Alias vorhanden,item_unter_samt.webp,BLOCKIERT_MODELLZUORDNUNG,Samtuntergewand

@@ -1,0 +1,17 @@
+item_id,name,host_K_unveraendert,spezialhaendler,icon,modell_m,modell_w,modell_w2,status
+gar_01,Adeliges Festgewand,3000,SM01,item_gar_01.webp,char_gar_01_m,char_gar_01_w,char_gar_01_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_02,Königliches Seidengewand,6000,SM01,item_gar_02.webp,char_gar_02_m,char_gar_02_w,char_gar_02_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_03,Diplomatisches Empfangsgewand,4000,SM01,item_gar_03.webp,char_gar_03_m,char_gar_03_w,char_gar_03_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_04,Brokatgewand des Hochadels,7500,SM01,item_gar_04.webp,char_gar_04_m,char_gar_04_w,char_gar_04_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_05,Festgewand der Hafenarbeiter,300,SM08,item_gar_05.webp,char_gar_05_m,char_gar_05_w,char_gar_05_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_06,Seefahrertracht,750,SM08,item_gar_06.webp,char_gar_06_m,char_gar_06_w,char_gar_06_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_07,Bürgerliches Festgewand,400,SM12,item_gar_07.webp,char_gar_07_m,char_gar_07_w,char_gar_07_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_08,Jahrmarktgewand,1000,SM12,item_gar_08.webp,char_gar_08_m,char_gar_08_w,char_gar_08_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_09,Akademisches Festgewand,2500,SM03,item_gar_09.webp,char_gar_09_m,char_gar_09_w,char_gar_09_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_10,Gelehrtentracht,1500,SM03,item_gar_10.webp,char_gar_10_m,char_gar_10_w,char_gar_10_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_11,Arkanes Abendgewand,4500,SM03,item_gar_11.webp,char_gar_11_m,char_gar_11_w,char_gar_11_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_12,Gewand des Ehrengastes,3500,SM03,item_gar_12.webp,char_gar_12_m,char_gar_12_w,char_gar_12_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_13,Gildenfesttracht,2000,SM09,item_gar_13.webp,char_gar_13_m,char_gar_13_w,char_gar_13_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_14,Kaufmannsgewand,2500,SM09,item_gar_14.webp,char_gar_14_m,char_gar_14_w,char_gar_14_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_15,Tempelfestgewand,750,SM06,item_gar_15.webp,char_gar_15_m,char_gar_15_w,char_gar_15_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
+gar_16,Trauergewand,1000,SM06,item_gar_16.webp,char_gar_16_m,char_gar_16_w,char_gar_16_w2,FEHLT_IM_MAIN; externe Renderpakete zuerst prüfen
