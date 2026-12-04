@@ -40,7 +40,9 @@ for(const origin of ['gosse','novize','knappe']){
  ['main-act1',{kind:'free',text:'Ich untersuche die Gerüchte im Bezirk.'}],
  ['main-act2',{kind:'free',text:'Ich suche nach Verbündeten.'}],
  ['main-act3',{kind:'free',text:'Ich folge den Spuren der Verschwörung.'}],
- ['portal',{kind:'free',text:'Ich untersuche das Portal.'}]
+ ['portal',{kind:'free',text:'Ich untersuche das Portal.'}],
+ ['memory-repeat',{kind:'free',text:'Ich frage nach dem letzten Arbeitstag.'}],
+ ['memory-mixed',{kind:'free',text:'Ich prüfe die offenen Schulden.'}]
  ]){
   // newGame can invoke dm('start'); suppress that initialization only.
   dm=()=>{};newGame({origin,name:'Benchmark',gender:'m',mature:false,st:Object.fromEntries(ST.map(k=>[k,12])),skills:[]});dm=()=>{throw Error('DM invocation forbidden')};
@@ -59,18 +61,21 @@ for(const origin of ['gosse','novize','knappe']){
    arc.done=[];arc.since=12;
    assertMainState(label);
   }
+  if(label==='memory-repeat')S.memory=Array(10).fill('Der Held arbeitete in der Werkstatt, erhielt seinen Lohn und kehrte müde nach Hause zurück.');
+  if(label==='memory-mixed')S.memory=['Tag 1: Schuld 5 Silber','Tag 2: Schuld 6 Silber','Arbeit abgeschlossen','Arbeit abgeschlossen','Tag 3: Schuld bezahlt','Arbeit abgeschlossen','Arbeit abgeschlossen','Bote verschwunden','Bote zurückgekehrt','Bote verschwunden'];
+  if(label.startsWith('memory-')){S.kanon=['Der Bote kennt die alte Zisterne.'];S.scene={loc:S.loc,ort:'Werkstatt',anw:[],lage:'Offene Schulden werden geprüft.'}}
   globalThis.missionTrace={};
   const base=buildPrompt(action),sbr=ValcrestSBR.rules(action),ncl=ValcrestNCL.rules;
   const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
   if(!base.length)throw Error('Empty host prompt');
   if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
-  result.push({id:origin+'-'+label,cohort:label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
+  result.push({id:origin+'-'+label,cohort:label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
 globalThis.captureResult=result;
 `;
 vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
-assert.equal(sandbox.captureResult.length,24);
+assert.equal(sandbox.captureResult.length,30);
 const {compact,rules}=require('./dm-v21-experimental.cjs');
 for(const [id,old,next] of rules){
  assert.deepEqual(compact(old),{prompt:next,applied:[id]});
@@ -79,6 +84,13 @@ for(const [id,old,next] of rules){
 assert.equal(compact('Unbekannter Text').prompt,'Unbekannter Text');
 const {select}=require('./dm-v21-context.cjs');
 const {modular}=require('./dm-v21-schema.cjs');
+const {dedupeMemory,packMemory,encodeRuns,decodeRuns}=require('./dm-v21-memory.cjs');
+for(const entries of [[],['A'],['A','A','B','A'],['Tag 1','Tag 2'],Array(10).fill('A'),['A','"B"','"B"','C']]){
+ assert.deepEqual(decodeRuns(encodeRuns(entries)),entries);
+}
+assert.equal(packMemory('Unbekannter Text').applied,false);
+assert.throws(()=>decodeRuns([[0,'A']]));
+assert.throws(()=>decodeRuns([[11,'A']]));
 assert.equal(modular('Unbekannter Text').applied,false);
 const eligible={kind:'work',settled:true,heist:false,rival:false,combat:false,storyActive:false};
 const sample='Kernregel\nheist: nur während eines laufenden Coups: Beispiel\nrivale: null oder Beispiel';
@@ -109,6 +121,18 @@ for(const f of sandbox.captureResult){
  assert.equal(modular(m.prompt).prompt,m.prompt);
  assert.equal(modular(f.contextual.replace('Weitere Felder NUR bei Bedarf: ','Unbekannte Felder: ')).applied,false);
  f.schema=m.prompt;f.schema_fields=m.fields;
+ const packed=packMemory(m.prompt),deduped=dedupeMemory(m.prompt);
+ f.memory_packed=packed.prompt;f.memory_deduped=deduped.prompt;f.memory_runs_saved=packed.removed;f.memory_duplicates_removed=deduped.removed;
+ assert.equal(packMemory(packed.prompt).prompt,packed.prompt);
+ if(f.cohort==='memory-stress'){
+  assert(packed.applied,'Expected memory compression: '+f.id);
+  const oldLines=m.prompt.split('\n'),start=oldLines.indexOf('BISHERIGE EREIGNISSE');
+  let end=start+1;while(oldLines[end]?.startsWith('- '))end++;
+  const newLines=packed.prompt.split('\n');
+  assert.deepEqual(decodeRuns(JSON.parse(newLines[start+2])),oldLines.slice(start+1,end).map(l=>l.slice(2)));
+  assert.deepEqual(newLines.slice(start+3),oldLines.slice(end));
+  assert.deepEqual(newLines.slice(0,start+1),oldLines.slice(0,start+1));
+ }
 }
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
