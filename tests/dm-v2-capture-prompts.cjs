@@ -18,7 +18,11 @@ const buildSource="function buildPrompt(a){return slimPrompt(buildPrompt0(a)+e2D
 // Instrument only the offline copy, keeping the host's evaluation order and concatenation.
 const tracedSource="function buildPrompt(a){const core=slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+ordDM(),a);const sections=[['core_after_slim',core],['srt',srtDM()],['location',locDM(a)],['input',inputDM(a)],['sleep',sleepDM(a)],['violence',vioDM(a)]];globalThis.promptTrace=Object.fromEntries(sections);return sections.map(x=>x[1]).join('')}";
 assert.equal(originalHost.split(buildSource).length,2,'Host prompt composition changed; update benchmark instrumentation');
-const host=originalHost.replace(buildSource,()=>tracedSource);
+const missionSource="${jobsPrompt()}${compPrompt()}${deepPrompt()}${evPrompt()}${courtPrompt()}${novizePrompt()}${civilPrompt()}${churchPrompt()}${bossPrompt()}${halePrompt()}${acadPrompt()}${lanzePrompt()}${gassePrompt()}${portalPrompt()}";
+const tracedMissionSource="${traceMission('jobsPrompt',jobsPrompt())}${traceMission('compPrompt',compPrompt())}${traceMission('deepPrompt',deepPrompt())}${traceMission('evPrompt',evPrompt())}${traceMission('courtPrompt',courtPrompt())}${traceMission('novizePrompt',novizePrompt())}${traceMission('civilPrompt',civilPrompt())}${traceMission('churchPrompt',churchPrompt())}${traceMission('bossPrompt',bossPrompt())}${traceMission('halePrompt',halePrompt())}${traceMission('acadPrompt',acadPrompt())}${traceMission('lanzePrompt',lanzePrompt())}${traceMission('gassePrompt',gassePrompt())}${traceMission('portalPrompt',portalPrompt())}";
+assert.equal(originalHost.split(missionSource).length,2,'Mission composition changed');
+sandbox.traceMission=(name,value)=>{sandbox.missionTrace[name]=value;return value};
+const host=originalHost.replace(buildSource,()=>tracedSource).replace(missionSource,()=>tracedMissionSource);
 const harness=`
 save=()=>{};render=()=>{};dm=()=>{throw Error('DM invocation forbidden')};
 const result=[];
@@ -32,11 +36,12 @@ for(const origin of ['gosse','novize','knappe']){
   // newGame can invoke dm('start'); suppress that initialization only.
   dm=()=>{};newGame({origin,name:'Benchmark',gender:'m',mature:false,st:Object.fromEntries(ST.map(k=>[k,12])),skills:[]});dm=()=>{throw Error('DM invocation forbidden')};
   if(label==='dialogue'){S.memory=Array.from({length:20},(_,i)=>'Erinnerung '+i+': Der Bote kennt einen Zugang zur alten Zisterne.');}
+  globalThis.missionTrace={};
   const base=buildPrompt(action),sbr=ValcrestSBR.rules(action),ncl=ValcrestNCL.rules;
   const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
   if(!base.length)throw Error('Empty host prompt');
   if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
-  result.push({id:origin+'-'+label,baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},sbr,ncl,context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
+  result.push({id:origin+'-'+label,baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
 globalThis.captureResult=result;
