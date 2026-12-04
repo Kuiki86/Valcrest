@@ -11,6 +11,7 @@ on:
       - 'benchmarks/dm/pcr-holdout.mjs'
       - 'benchmarks/dm/sbr.mjs'
       - 'benchmarks/dm/sbr-transaction.mjs'
+      - 'benchmarks/dm/wire.mjs'
       - '.github/workflows/dm-prompt-research.yml'
   workflow_dispatch:
 permissions:
@@ -39,6 +40,8 @@ jobs:
         run: node benchmarks/dm/sbr.mjs
       - name: Transactional state and replay protection
         run: node benchmarks/dm/sbr-transaction.mjs
+      - name: Compact typed wire protocol
+        run: node benchmarks/dm/wire.mjs
       - name: DRR accounting
         run: node benchmarks/dm/drr-budget.mjs
       - run: npx playwright install --with-deps chromium
@@ -63,3 +66,4 @@ jobs:
             dm-pcr-holdout-report.json
             dm-sbr-report.json
             dm-sbr-transaction-report.json
+            dm-wire-report.json
