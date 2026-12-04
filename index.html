@@ -1994,7 +1994,7 @@ function persistInit(){if(S&&!S.persist&&S.hero&&(S.log||[]).length>3){try{const
 function persistValid(o){return!!(o&&o.hero&&o.inv&&Array.isArray(o.inv.items)&&o.persist&&o.persist.schema_version===SCHEMA&&typeof o.persist.revision==='number'&&Array.isArray(o.persist.ledger))}
 // Copy-on-Write-Migration: Original bleibt bis zur Validierung unangetastet; vorher Backup in localStorage
 function persistMigrate(){if(!S)return;if(S.persist&&S.persist.schema_version===SCHEMA)return;if(S.combat){S.persistPending=1;return}const raw=JSON.stringify(S);try{localStorage.setItem('valcrest-backup-v'+(S.v||1)+'-'+(U.slot||1),raw)}catch(e){}
- const c=JSON.parse(raw);const o=S;S=c;try{persistInit();if(!persistValid(S))throw new Error('Validierung');S.persist.migrated={from:o.v||1,at:Date.now()}}catch(e){S=o;S.persistErr=String(e&&e.message||e)}}
+ const c=JSON.parse(raw);const o=S;S=c;try{if(S.persist&&S.persist.schema_version===1){const p=S.persist;p.schema_version=SCHEMA;p.run_id=p.run_id||rid();p.revision=Number.isSafeInteger(p.revision)&&p.revision>=0?p.revision:0;p.ledger=Array.isArray(p.ledger)?p.ledger:[];p.content_versions=p.content_versions||{};}persistInit();if(!persistValid(S))throw new Error('Validierung');S.persist.migrated={from:o.v||1,at:Date.now()}}catch(e){S=o;S.persistErr=String(e&&e.message||e)}}
 function ledFind(id){return(persistInit().ledger||[]).find(x=>x.id===id)}
 // Atomare Transaktion: identische Wiederholung → gespeichertes Ergebnis; abweichende Payload → Konflikt ohne Mutation; Ausnahme → Rollback
 function tx(id,payload,fn,o){o=o||{};const P=persistInit(),d=dig(payload),old=ledFind(id);
