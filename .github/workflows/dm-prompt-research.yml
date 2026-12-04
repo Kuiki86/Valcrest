@@ -6,6 +6,7 @@ on:
       - 'benchmarks/dm/base-sections.mjs'
       - 'benchmarks/dm/drr-budget.mjs'
       - 'benchmarks/dm/pcr-drr.mjs'
+      - 'benchmarks/dm/drr-challenge.mjs'
       - '.github/workflows/dm-prompt-research.yml'
   workflow_dispatch:
 permissions:
@@ -24,6 +25,8 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.58.2 js-tiktoken@1.0.21
       - name: Predictive selection and retrieval
         run: node benchmarks/dm/pcr-drr.mjs
+      - name: Ambiguous action retrieval challenge
+        run: node benchmarks/dm/drr-challenge.mjs
       - name: DRR accounting
         run: node benchmarks/dm/drr-budget.mjs
       - run: npx playwright install --with-deps chromium
@@ -43,3 +46,4 @@ jobs:
             dm-base-sections-report.json
             dm-drr-budget-report.json
             dm-pcr-drr-report.json
+            dm-drr-challenge-report.json
