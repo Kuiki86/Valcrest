@@ -1,0 +1,2 @@
+# RC11 Runtime Phase 1
+347 scene mappings, 45 core icons, 24 female garment icons connected. Existing asset paths reused (no duplicate blobs). Scene keys checked against runtime_index; all mapped paths checked against Git tree. Existing mature and gender gate preserved. Banner fallback uses existing district image on load error. No browser runtime test performed. Combat terrain, item effects, acquisition and special merchants remain pending.
