@@ -1,20 +1,3 @@
-# Valcrest Item Expansion RC11 – Übergabe an Claude
+# Valcrest RC11 – Übergabe für Claude
 
-**Status: Teilübergabe.** Das vollständige lokale Paket `Valcrest_RC11_Claude_Uebergabe.zip` muss noch in diesen Ordner entpackt und hochgeladen werden. Die ZIP-Datei und ihre 97 WebP-Grafiken sind noch nicht im Repository. Nicht als vollständig integriert behandeln.
-
-## Arbeitsanweisung
-Nach Upload zuerst `Items_Aktuell.json`, `Mechaniken/Autorenfreigabe.md`, `Asset_Manifest.json` und `Mechaniken/RC11_Beispielcode.md` lesen. Komplexe Sondermechaniken aus `Mechaniken/Historisch/Quellen/Zusatzregister.md` übernehmen. RC11 > RC10 > RC7; historische Kataloge nicht zusätzlich importieren. Bestehende Resolver erweitern, kein paralleles Spielsystem. 108 Konzepte: A 23, B 24, C 30, D 10, F 11, H 10. A03 und Blöcke E/G/I ausgeschlossen.
-
-## Verbindliche Autorenentscheidungen
-- B15 Distanzschwelle 4 auf 5x5, später 5; Trefferchance relativ -30%, Schaden +50%.
-- A19 +1 Initiative; bei eigener Initiative höchstens halb so groß wie gegnerische ein Zusatzangriff, gleitender Abstand mindestens drei Runden.
-- D01/B03 Messingkoloss als Leiter zulassen; direkte Nachbarschaft erzeugt 2W6 arkanen Startschild.
-- F03 geheime 5%-Betäubung ausschließlich neben D01. Neuer Name Donnermorgenstern von Messingstadt; ID und Mechaniken unverändert, keine automatische Änderung der Waffenklasse.
-- B01 12 Gold, feste Grund-RK 4 ohne Seltenheits-RK-Bonus.
-- Geheime Eigenschaften wirken vor Entdeckung; Anzeige getrennt speichern.
-
-## Grafiken
-97/108 lokal zugeordnet, 384x384 WebP. Fehlend A07/A08 und H01/H02/H04–H10. A04 vorläufiger Ringreaktor, A22–A24 zugeschnittene Beschriftungen beim Einbau visuell prüfen. D07 gemeinsame Grafik für zwei Instanzen. Für fehlende Motive vorhandenen Platzhalter verwenden. Keine verworfenen Doppelrenderings übernehmen.
-
-## Integrationsprüfung
-80 bisherige isolierte Referenztests laut RC11-Protokoll; keine Enginefreigabe. Host-Mapping, IDs, geometrische Regeln, Persistenz, Reaktionsbudgets, atomare Ressourcen, NPC-Autonomie und Laufzeittests prüfen. F05 benötigt Mehrkammer-Munition; Wahnzustand isolieren und echten Spielstand schützen. Keine eigenmächtige Balanceänderung. Erst nach vollständigem Upload und Audit integrieren. Kein Merge durch ChatGPT; dieser Branch enthält bislang nur Dokumentation.
+Das vollständige Archiv `Valcrest_RC11_Claude_Uebergabe.zip` liegt in diesem Ordner. Entpacke es zuerst in einen temporären Arbeitsordner. Lies dessen START_HERE.md und benutze Items_Aktuell.json, Asset_Manifest.json und die Autorenfreigabe als kanonische Quellen. Die CSV neben dem Archiv dient der schnellen Übersicht. 108 Gegenstände, 97 WebP-Grafiken, 11 fehlende Motive (A07/A08, H01/H02/H04–H10). Fehlende Icons durch vorhandene Platzhalter abdecken. RC11 hat Vorrang vor historischen Spezifikationen. F03 heißt Donnermorgenstern von Messingstadt; ID und Mechaniken unverändert. Keine automatische Waffenklassenänderung. 80 bisherige Referenztests laut Paket, keine Hostfreigabe. Prüfe Host-Resolver, Persistenz, Balancing, Grafikzuordnung und echte Laufzeit. Keine Doppelimporte historischer Kataloge. Dieser Commit enthält ausschließlich Übergabedaten, keine Spielcodeänderung.
