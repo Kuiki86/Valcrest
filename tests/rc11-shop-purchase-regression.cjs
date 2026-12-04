@@ -20,6 +20,7 @@ assert.match(action,/VC_RC11\?\.canAcquire\(it\.def\)/,'host RC11 gate');
 assert.match(action,/String\(it\.uid\)!==ds\.uid/,'identity gate');
 assert.match(action,/priceOf\(it\)!==Number\(ds\.price\)/,'stale price gate');
 assert.match(action,/H\(\)\.cu<priceOf\(it\)/,'funds gate');
+assert.match(action,/S\.loc!==purchaseLoc\|\|!vcTradeOpen\(\)/,'revalidate location and merchant inside tx');
 
 const run=new Function('ds','state','globalThis','vcTradeOpen','txUI','shopStock','S','IT','priceOf','H','toast','modal','shopModal','save','render','itemName',
  "switch('buy'){"+action+"}");
@@ -28,7 +29,7 @@ let count=0;
 function test(name,options,expected){
  const stock=[{uid:'offer-1',def:'IX-A04',price:120}],items=[],hero={cu:500};
  let saves=0,renders=0,transactions=0,notifications=[],modalCount=0;
- const opt={allowed:false,tradeOpen:true,uid:'offer-1',price:120,cu:500,...options};
+ const opt={allowed:false,tradeOpen:true,uid:'offer-1',price:120,cu:500,delay:false,moveLocation:false,closeDuringTx:false,...options};
  hero.cu=opt.cu;
  const it={...stock[0],def:opt.def||stock[0].def};
  stock[0]=it;
@@ -36,9 +37,11 @@ function test(name,options,expected){
  const IT={'IX-A04':{rc11:true},ordinary:{rc11:false}};
  const ds={i:'0',uid:opt.uid,price:String(opt.price)};
  const globals={VC_RC11:opt.missingRC?undefined:{canAcquire:()=>opt.allowed}};
- const txUI=(key,identity,cb)=>{transactions++;cb()};
- run(ds,{},globals,()=>opt.tradeOpen,txUI,()=>stock,S,IT,x=>x.price,()=>hero,
+ let pending=null,open=opt.tradeOpen;
+ const txUI=(key,identity,cb)=>{transactions++;if(opt.delay)pending=cb;else cb()};
+ run(ds,{},globals,()=>open,txUI,()=>stock,S,IT,x=>x.price,()=>hero,
   x=>notifications.push(x),()=>{modalCount++},()=>'',()=>{saves++},()=>{renders++},x=>x.def);
+ if(pending){if(opt.moveLocation)S.loc='different-market';if(opt.closeDuringTx)open=false;pending()}
  const bought=items.length===1;
  assert.equal(bought,expected,name+' acquisition result');
  assert.equal(hero.cu,expected?opt.cu-120:opt.cu,name+' money unchanged on rejected sale');
@@ -56,6 +59,8 @@ test('stale price',{allowed:true,price:119},false);
 test('insufficient funds',{allowed:true,cu:119},false);
 test('merchant unavailable',{allowed:true,tradeOpen:false},false);
 test('ordinary item unaffected',{def:'ordinary',missingRC:true},true);
+test('merchant closes while transaction pending',{allowed:true,delay:true,closeDuringTx:true},false);
+test('player changes location while transaction pending',{allowed:true,delay:true,moveLocation:true},false);
 // Rules currently gate all RC11 entries: catch accidental silent release.
 assert.equal(R.canAcquire('IX-A04'),false);
 assert.equal(R.canAcquire('IX-B23'),false);
