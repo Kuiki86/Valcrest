@@ -50,6 +50,8 @@ for(const [id,old,next] of rules){
 }
 assert.equal(compact('Unbekannter Text').prompt,'Unbekannter Text');
 const {select}=require('./dm-v21-context.cjs');
+const {modular}=require('./dm-v21-schema.cjs');
+assert.equal(modular('Unbekannter Text').applied,false);
 const eligible={kind:'work',settled:true,heist:false,rival:false,combat:false,storyActive:false};
 const sample='Kernregel\nheist: nur während eines laufenden Coups: Beispiel\nrivale: null oder Beispiel';
 assert.equal(select(sample,eligible).prompt,'Kernregel');
@@ -69,6 +71,16 @@ for(const f of sandbox.captureResult){
  const probe=select(x.prompt,eligible);
  f.context_counterfactual_removed=probe.removed.length;
  if(f.context.kind!=='work')assert.equal(f.contextual,x.prompt);
+ const m=modular(f.contextual);
+ assert.equal(m.applied,true,'Schema not recognized: '+f.id);
+ const lines=m.prompt.split('\n'),h=lines.findIndex(l=>l.startsWith('ANTWORTFORMAT (JSON):'));
+ const example=JSON.parse(lines.slice(h+1,h+7).join('\n'));
+ assert.deepEqual(Object.keys(example),['narration','options','xp','geld','hp','mana','minuten','krankheit','anwesend','boni','loc','safe','rep','npcs','memory','szene']);
+ const originalFields=f.contextual.split('\n').find(l=>l.startsWith('Weitere Felder NUR bei Bedarf: ')).slice('Weitere Felder NUR bei Bedarf: '.length,-1).split(', ');
+ assert.deepEqual(m.fields,originalFields);
+ assert.equal(modular(m.prompt).prompt,m.prompt);
+ assert.equal(modular(f.contextual.replace('Weitere Felder NUR bei Bedarf: ','Unbekannte Felder: ')).applied,false);
+ f.schema=m.prompt;f.schema_fields=m.fields;
 }
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
