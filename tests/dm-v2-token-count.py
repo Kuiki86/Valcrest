@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Offline token counts of UTF-8 prompt text; never calls a model API.
+Install tiktoken==0.9.0 and cache encodings once before offline execution.
+Input: JSON array of {id,baseline,candidate}, each prompt a string or list
+of strings (separate attempts, including DRR and retries).
+"""
+import argparse,json,statistics
+from pathlib import Path
+import tiktoken
+
+def count(enc,value):
+    parts=[value] if isinstance(value,str) else value
+    if not isinstance(parts,list) or not parts or not all(isinstance(x,str) for x in parts):
+        raise ValueError("Expected prompt string or nonempty array of strings")
+    return sum(len(enc.encode_ordinary(x)) for x in parts)
+
+def measure(fixtures,encoding):
+    enc=tiktoken.get_encoding(encoding)
+    rows=[]
+    for f in fixtures:
+        a=count(enc,f["baseline"]); b=count(enc,f["candidate"])
+        row={"id":f["id"],"baseline":a,"candidate":b,"saved":a-b,
+             "reduction_pct":round(100*(a-b)/a,3) if a else None}
+        if "original" in f: row["original"]=count(enc,f["original"])
+        rows.append(row)
+    if not rows: raise ValueError("No fixtures")
+    a=sum(r["baseline"] for r in rows); b=sum(r["candidate"] for r in rows)
+    return {"encoding":encoding,"scope":"prompt text only; excludes provider message framing and output",
+            "cases":rows,"baseline_total":a,"candidate_total":b,
+            "weighted_reduction_pct":round(100*(a-b)/a,3) if a else None,
+            "candidate_median":statistics.median(r["candidate"] for r in rows),
+            "candidate_max":max(r["candidate"] for r in rows)}
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("fixtures",type=Path)
+    p.add_argument("--out",type=Path)
+    a=p.parse_args()
+    f=json.loads(a.fixtures.read_text(encoding="utf-8"))
+    report=[measure(f,e) for e in ("cl100k_base","o200k_base")]
+    result=json.dumps(report,ensure_ascii=False,indent=2)
+    if a.out:a.out.write_text(result+"\n",encoding="utf-8")
+    print(result)
