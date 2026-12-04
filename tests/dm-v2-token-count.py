@@ -59,6 +59,12 @@ def measure(fixtures,encoding):
             row.update(experimental=e,experimental_saved_vs_v2=b-e,
                        experimental_reduction_vs_v2_pct=round(100*(b-e)/b,3) if b else None)
             for rule in f.get("experimental_rules",[]): experimental_rule_hits[rule]+=1
+        if "contextual" in f:
+            if "experimental" not in row: raise ValueError("Missing experimental reference")
+            v=count(enc,f["contextual"])
+            row.update(contextual=v,context_saved=row["experimental"]-v,
+                       context_mode=f["context_mode"],context_removed=f["context_removed"],
+                       context_counterfactual_removed=f["context_counterfactual_removed"])
         rows.append(row)
     if not rows: raise ValueError("No fixtures")
     a=sum(r["baseline"] for r in rows); b=sum(r["candidate"] for r in rows)
@@ -81,6 +87,15 @@ def measure(fixtures,encoding):
                       experimental_reduction_vs_v2_pct=round(100*(b-e)/b,3) if b else None,
                       experimental_reduction_vs_baseline_pct=round(100*(a-e)/a,3) if a else None,
                       experimental_rule_hits=dict(experimental_rule_hits))
+    ctx=[r for r in rows if "contextual" in r]
+    if ctx:
+        if len(ctx)!=len(rows): raise ValueError("Incomplete context comparison")
+        report.update(contextual_total=sum(r["contextual"] for r in ctx),
+                      contextual_mean=round(statistics.mean(r["contextual"] for r in ctx),3),
+                      context_saved_total=sum(r["context_saved"] for r in ctx),
+                      context_eligible=sum(r["context_mode"]!="full" for r in ctx),
+                      context_removed_total=sum(r["context_removed"] for r in ctx),
+                      context_counterfactual_removed_total=sum(r["context_counterfactual_removed"] for r in ctx))
     return report
 if __name__=="__main__":
     p=argparse.ArgumentParser()
