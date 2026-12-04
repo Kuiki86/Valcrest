@@ -102,5 +102,26 @@ function hexManaPlan(cost,mana,charges){
  return mana>=pay?{pay,used,remaining:charges.slice(used)}:null;
 }
 
-root.VC_RC11=Object.freeze({get,canAcquire,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+
+// Phase 3D: pure inventory geometry projection. Host supplies rotated cells and item metadata.
+function inventorySynergies(items,w,h){
+ const out={fx:{mana:0,init:0,ac:0,hp:0,goldPct:0,lootLuck:0,condRes:0,elPct:{}},weaponFlat:{},flags:{}};
+ const p=(items||[]).filter(i=>i&&i.placed===true&&typeof i.uid==="string"&&cells(i).length);
+ const unique=[...new Map(p.map(i=>[i.uid,i])).values()],f=out.fx;
+ const addEl=(e,n)=>f.elPct[e]=(f.elPct[e]||0)+n;
+ const occ=new Set(unique.flatMap(cells).map(([x,y])=>x+","+y));
+ const orthEmpty=i=>{const own=new Set(cells(i).map(([x,y])=>x+","+y)),n=new Set();for(const [x,y] of cells(i))for(const [a,b] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){const k=a+","+b;if(a>=0&&b>=0&&a<w&&b<h&&!own.has(k)&&!occ.has(k))n.add(k)}return n.size};
+ for(const id of ["D03","D05","D08","B10","B21"]){
+  const i=unique.find(v=>v.def==="IX-"+id);if(!i)continue;
+  const nb=unique.filter(j=>adjacent(i,j));
+  if(id==="D03"){const n=Math.min(12,emptyNeighbors(i,unique,w,h).length);f.mana+=Math.floor(n/2);if(n>=4)addEl("leere",10);if(n>=8)f.condRes+=10;out.flags.d03Full=n===12;}
+  if(id==="D05")for(const j of nb){const n=cells(j).length;if(j.kind==="waffe")out.weaponFlat[j.uid]=Math.min(4,n);if(j.kind==="ruestung"&&n>=6)f.ac+=1;}
+  if(id==="D08"){const n=new Set(nb.map(j=>j.rarity).filter(v=>Number.isInteger(v)&&v>=0&&v<=4)).size;if(n>=1)f.goldPct+=5;if(n>=2)f.lootLuck+=5;if(n>=3)f.init++;if(n>=4)f.mana+=2;}
+  if(id==="B10")f.hp+=Math.min(8,2*new Set(nb.filter(j=>j.element==="natur").map(j=>j.def)).size);
+  if(id==="B21"){const n=orthEmpty(i);addEl("schatten",2*n);if(n>=4)f.init++;out.flags.b21Negate=n>=8;}
+ }
+ return out;
+}
+
+root.VC_RC11=Object.freeze({get,canAcquire,inventorySynergies,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
