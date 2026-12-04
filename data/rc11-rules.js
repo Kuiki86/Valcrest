@@ -120,6 +120,33 @@ function hexDischarge(charges,choose){
  const element=majority||choose([...charges]);
  return charges.includes(element)?{element,remaining:[]}:null;
 }
+// RC11 cost projection: pure; caller commits only after legal activation.
+function hexSupport(items,uid){
+ const p=(items||[]).filter(i=>i&&i.placed===true&&cells(i).length),m=p.find(i=>i.uid===uid&&i.hexModule===true);
+ if(!m)return {overload:0,zero:false};
+ let overload=0;
+ for(const a of p.filter(i=>i.def==="IX-A02"&&adjacent(i,m))){
+  const [x,y]=cells(a)[0],mc=cells(m);
+  const opposite=mc.some(([u,v])=>Math.abs(u-x)+Math.abs(v-y)===1&&p.some(j=>j!==a&&j!==m&&magicalElements.includes(j.element)&&cells(j).some(([b,c])=>b===2*x-u&&c===2*y-v)));
+  overload=Math.max(overload,opposite?75:50);
+ }
+ return {overload,zero:p.some(i=>i.def==="IX-A04"&&adjacent(i,m))};
+}
+function hexCostPlan({cost,mana,charges=[],linked=false,closed=false,networkPaid=0,b03=false,b03Used=false,overload=0,overloadUsed=false,zero=false,zeroUsed=false,numeric=true}={}){
+ if(!Number.isInteger(cost)||cost<0||!Number.isFinite(mana)||mana<0||!Number.isInteger(networkPaid)||networkPaid<0)return null;
+ const paid=cost>0,nextPaid=networkPaid+(linked&&paid?1:0),useB03=paid&&b03&&!b03Used;
+ const base=Math.max(0,cost-(linked&&closed&&paid&&nextPaid%3===0?1:0)-(useB03?1:0));
+ const mul=linked?(closed?1.25:1.10):1;
+ const free=mana===0&&zero&&!zeroUsed&&base>0;
+ const attempt=(boost)=>{
+  // Extra mana for A02 is explicit: A04 waives the base cost only.
+  const due=(free?0:base)+(boost?1:0);
+  const pay=hexManaPlan(due,mana,charges);
+  if(!pay)return null;
+  return {...pay,networkPaid:nextPaid,useB03,useZero:free,useOverload:boost,mul:mul*(boost?1+overload/100:1)};
+ };
+ return (numeric&&!overloadUsed&&[50,75].includes(overload)&&mana>0?attempt(true):null)||attempt(false);
+}
 function hexManaPlan(cost,mana,charges){
  if(!Number.isInteger(cost)||cost<0||!Number.isFinite(mana)||mana<0||!Array.isArray(charges)||charges.length>3||!charges.every(e=>magicalElements.includes(e)))return null;
  const used=Math.min(cost,charges.length),pay=cost-used;
@@ -263,5 +290,5 @@ function narrativeRequest(id,context={}){
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
 }
 
-root.VC_RC11=Object.freeze({get,canAcquire,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({get,canAcquire,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,hexSupport,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
