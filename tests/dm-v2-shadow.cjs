@@ -27,3 +27,23 @@ assert.equal(html.split('<script src="data/dm-v2-shadow.js"></script>').length,2
 assert.equal(html.split('let j=res.j;dmV2ShadowObserve(j,a);').length,2);
 assert(html.includes("localStorage.getItem('valcrest.dmV2.shadow')!=='1'"));
 console.log('Shadow diagnostics unit tests and static wiring assertions passed. No live engine replay or model calls.');
+
+assert(html.includes('if(U.busy)return;U.busy=true;try{await srtEnsure()}'));
+assert(html.includes('if(S!==dmRun||persistInit().revision!==dmRev)'));
+assert(html.includes('{response:j,action:a.kind||null},()=>{applyEffects(j,e,a)},{rev:dmRev}'));
+const vm=require('node:vm');
+const start=html.indexOf('const SCHEMA=2,LEDMAX=200;');
+const end=html.indexOf('// UI-Ereignis:',start);
+assert(start>=0&&end>start);
+const sandbox={S:{hero:{},log:[],coins:10},U:{},localStorage:{getItem(){return null},setItem(){}}};
+vm.createContext(sandbox);
+vm.runInContext(html.slice(start,end),sandbox);
+function run(code){return vm.runInContext(code,sandbox)}
+assert.equal(run("tx('dm:1',{response:{narration:'a',geld:2}},()=>{S.coins+=2},{rev:0}).status"),'ok');
+assert.equal(run("tx('dm:1',{response:{narration:'a',geld:2}},()=>{S.coins+=2},{rev:0}).status"),'retry');
+assert.equal(run("tx('dm:1',{response:{narration:'a',geld:3}},()=>{S.coins+=3},{rev:0}).status"),'conflict');
+assert.equal(run("tx('dm:2',{},()=>{S.coins+=9},{rev:0}).status"),'stale');
+assert.equal(run("tx('dm:3',{},()=>{S.coins+=9;throw Error('test')},{rev:1}).status"),'rollback');
+assert.equal(run('S.coins'),12);
+assert.equal(run('S.persist.revision'),1);
+console.log('Actual host transaction function: replay, conflict, stale revision, rollback passed.');
