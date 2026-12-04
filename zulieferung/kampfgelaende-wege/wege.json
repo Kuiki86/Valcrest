@@ -1,0 +1,213 @@
+{
+  "raster": [
+    5,
+    5
+  ],
+  "zellgroesse_px": [
+    624,
+    312
+  ],
+  "achsen": {
+    "N": {
+      "dx": 0,
+      "dy": -1,
+      "bit": 1,
+      "gegenrichtung": "S"
+    },
+    "E": {
+      "dx": 1,
+      "dy": 0,
+      "bit": 2,
+      "gegenrichtung": "W"
+    },
+    "S": {
+      "dx": 0,
+      "dy": 1,
+      "bit": 4,
+      "gegenrichtung": "N"
+    },
+    "W": {
+      "dx": -1,
+      "dy": 0,
+      "bit": 8,
+      "gegenrichtung": "E"
+    }
+  },
+  "kacheln": {
+    "0": "gras.webp",
+    "10": "weg_gerade_000.webp",
+    "5": "weg_gerade_090.webp",
+    "3": "weg_kurve_000.webp",
+    "6": "weg_kurve_090.webp",
+    "12": "weg_kurve_180.webp",
+    "9": "weg_kurve_270.webp",
+    "11": "weg_t_kreuzung_000.webp",
+    "7": "weg_t_kreuzung_090.webp",
+    "14": "weg_t_kreuzung_180.webp",
+    "13": "weg_t_kreuzung_270.webp",
+    "15": "weg_kreuzung_000.webp"
+  },
+  "baumobjekte": {
+    "baum_eiche": {
+      "datei": "baum_eiche.webp",
+      "anker_norm": [
+        0.5,
+        0.84
+      ]
+    },
+    "baum_fichte": {
+      "datei": "baum_fichte.webp",
+      "anker_norm": [
+        0.5,
+        0.84
+      ]
+    },
+    "baum_birke": {
+      "datei": "baum_birke.webp",
+      "anker_norm": [
+        0.5,
+        0.84
+      ]
+    },
+    "baum_totholz": {
+      "datei": "baum_totholz.webp",
+      "anker_norm": [
+        0.5,
+        0.84
+      ]
+    }
+  },
+  "beispiel_5x5": {
+    "masken_zeilenweise": [
+      [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        10,
+        12,
+        5,
+        0,
+        0
+      ],
+      [
+        10,
+        11,
+        15,
+        10,
+        10
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0
+      ]
+    ],
+    "aussenanschluesse_xy_richtung": [
+      [
+        0,
+        2,
+        "W"
+      ],
+      [
+        4,
+        2,
+        "E"
+      ],
+      [
+        2,
+        0,
+        "N"
+      ],
+      [
+        2,
+        4,
+        "S"
+      ],
+      [
+        0,
+        1,
+        "W"
+      ]
+    ],
+    "baeume_xy_schluessel": [
+      [
+        0,
+        0,
+        "baum_eiche"
+      ],
+      [
+        4,
+        0,
+        "baum_fichte"
+      ],
+      [
+        0,
+        4,
+        "baum_birke"
+      ],
+      [
+        4,
+        4,
+        "baum_totholz"
+      ]
+    ]
+  },
+  "wegbelaege": {
+    "standard": "erdweg_auf_gras",
+    "verfuegbar": {
+      "erdweg_auf_gras": {
+        "boden": "gras.webp",
+        "kacheln": {
+          "0": "gras.webp",
+          "10": "weg_gerade_000.webp",
+          "5": "weg_gerade_090.webp",
+          "3": "weg_kurve_000.webp",
+          "6": "weg_kurve_090.webp",
+          "12": "weg_kurve_180.webp",
+          "9": "weg_kurve_270.webp",
+          "11": "weg_t_kreuzung_000.webp",
+          "7": "weg_t_kreuzung_090.webp",
+          "14": "weg_t_kreuzung_180.webp",
+          "13": "weg_t_kreuzung_270.webp",
+          "15": "weg_kreuzung_000.webp"
+        }
+      }
+    },
+    "fehlender_belag": "gesamtes_layout_mit_standard_pruefen",
+    "belagswechsel_im_zusammenhaengenden_netz": "nur_mit_freigegebenen_uebergangskacheln"
+  },
+  "objektplatzierung": {
+    "wegkriterium": "anschlussmaske_ungleich_null",
+    "pruefung": "jede_belegte_zelle_nach_konkretem_objekttyp",
+    "auf_weg_verboten": [
+      "baum_eiche",
+      "baum_fichte",
+      "baum_birke",
+      "baum_totholz",
+      "mauer"
+    ],
+    "auf_weg_erlaubt": [
+      "fass",
+      "barrikade",
+      "durchgang"
+    ],
+    "grafikschluessel_alias": {
+      "ausgang": "durchgang"
+    },
+    "manuelle_platzierung_ungueltig": "layoutfehler",
+    "optionale_automatische_platzierung_ungueltig": "naechstes_nichtwegfeld_suchen"
+  }
+}
