@@ -24,7 +24,7 @@ assert.equal(originalHost.split(missionSource).length,2,'Mission composition cha
 sandbox.traceMission=(name,value)=>{sandbox.missionTrace[name]=value;return value};
 const host=originalHost.replace(buildSource,()=>tracedSource).replace(missionSource,()=>tracedMissionSource);
 const harness=`
-save=()=>{};render=()=>{};dm=()=>{throw Error('DM invocation forbidden')};
+save=()=>{};render=()=>{};toast=()=>{};dm=()=>{throw Error('DM invocation forbidden')};
 const result=[];
 function assertMainState(label){
  if(inPrologue())throw Error('Synthetic main phase not active');
