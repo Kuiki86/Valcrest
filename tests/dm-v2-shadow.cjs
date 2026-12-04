@@ -99,3 +99,27 @@ assert(html.includes("ValcrestSBR.rules(a)"));
 assert(html.includes("_sbr:{kind:'work',paid:g}"));
 assert(html.includes("_sbr:{kind:'cast',resource:st.hpCost?'hp':'mana'"));
 console.log('SBR settled-action checks passed.');
+
+// SBR currency precedence and zero-cost regression
+assert.deepEqual(sbr.filter({geld:{silber:1,kupfer:-60}},paidWork).response,{geld:{silber:1,kupfer:-60}});
+assert.deepEqual(sbr.filter({geld:{kupfer:-5},gold:1},paidWork).response,{geld:{kupfer:-5},gold:1});
+assert.deepEqual(sbr.filter({mana:-2},{kind:'free',_sbr:{kind:'cast',resource:'mana',cost:0}}).response,{mana:-2});
+const ncl=require('../data/dm-v2-ncl.js');
+const world={quests:[{id:'q1',done:false},{id:'q2',done:true}],present:['der Lauscher'],npcs:{Brann:{}},scene:{anw:[{wer:'der Bote'}]},kanon:['Der Lauscher kennt den Schlüssel.']};
+const snapshot=JSON.stringify(world);
+const reward={echoSlot:true,quest:{done:'q1'}};
+assert.equal(ncl.inspect(reward,world).echoQuest,'q1');
+assert.equal(ncl.completed('q1',world.quests),false);
+assert.equal(ncl.completed('q1',[{id:'q1',done:true}]),true);
+for(const id of ['q2','missing',null])assert(!ncl.inspect({echoSlot:true,quest:{done:id}},world).response.echoSlot);
+assert(!ncl.inspect(reward,{quests:[{id:'q1',done:false},{id:'q1',done:true}]}).response.echoSlot);
+assert.deepEqual(ncl.inspect({enthuellt:{alt:'der Lauscher',neu:'Marek'}},world).response.enthuellt,{alt:'der Lauscher',neu:'Marek'});
+assert(!ncl.inspect({enthuellt:{alt:'der Unbekannte',neu:'Marek'}},world).response.enthuellt);
+assert(!ncl.inspect({enthuellt:{alt:'Brann',neu:'Brann'}},world).response.enthuellt);
+assert(!ncl.inspect({enthuellt:{alt:'Brann',neu:'Marek'}},{...world,kanon:['Brann ist in Wahrheit Alrik.']}).response.enthuellt);
+assert.deepEqual(ncl.inspect({kanon:['Fakt',{},'x'.repeat(141)]},world).response.kanon,['Fakt']);
+assert.equal(JSON.stringify(world),snapshot);
+assert(html.includes('ValcrestNCL.inspect(j,S)'));
+assert(html.includes('ValcrestNCL.completed(nclEchoQuest,S.quests)'));
+assert(!html.includes('.map(k=>k.split(a).join(n))'));
+console.log('NCL structural canon and new-quest transition regression passed.');
