@@ -1,0 +1,9 @@
+/* Native scrolling remains intact. Decorative thumb for Chromium/Safari. */
+.vc-scroll { overflow: auto; scrollbar-color: #9c8050 #10272d; scrollbar-width: thin; }
+@supports selector(::-webkit-scrollbar) {
+ .vc-scroll { scrollbar-color: auto; scrollbar-width: auto; }
+ .vc-scroll::-webkit-scrollbar { width: 14px; }
+ .vc-scroll::-webkit-scrollbar-track { background: #10272d; }
+ .vc-scroll::-webkit-scrollbar-thumb { min-height: 48px; border-radius: 6px; background: url(ui14_crystal.webp) center / 14px auto no-repeat, linear-gradient(90deg,#806039,#16404a 35%,#16404a 65%,#806039); }
+}
+@media (pointer:coarse) { .vc-scroll { scrollbar-width: thin; } .vc-scroll::-webkit-scrollbar { width: 4px; } .vc-scroll::-webkit-scrollbar-thumb { background: #806039; } }

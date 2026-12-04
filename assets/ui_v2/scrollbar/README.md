@@ -1,0 +1,2 @@
+# UI-14 Scrollbar
+Vier verlustfreie WebP-Zuschnitte aus dem Original. CSS verwendet bewusst nur das feste Kristallornament und einen flexiblen CSS-Schaft, weil native Scrollbar-Pseudoelemente keine zuverlässigen separaten Endstücke in allen Browsern erlauben. Endstücke und Schaftgrafik bleiben für eine optionale eigene Scrollbar verfügbar. Zuschnittübergänge und Browserdarstellung noch nicht getestet. Kein GitHub-Upload.
