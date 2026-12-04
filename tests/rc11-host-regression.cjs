@@ -17,7 +17,7 @@ function run(host,rules){
  check("B19 foliant",()=>gm("f","ruby",4,["feuer"]).elPct.feuer===23);
  check("B19 mundane",()=>gm("f","mana",2,["feuer"]).mana===4);
  check("B19 cap",()=>gm("a","ruby",8,["feuer"]).elRes.feuer===60);
- function counter({roll=.09,landed=true,ranged=false,guard=false,dist=1,attackRoll=19}={}){const hits=[],U={e2in:guard?1:0};const fn=new Function("C","H","U","dHero","globalThis","VC_RC11","S","weaponsInBag","IT","Math","md","rnd","prof","hitEnemy","dice","itemEl","clog",line("rc11DuelCounter")+";return rc11DuelCounter")(()=>({}),()=>({hp:10,st:{STR:2}}),U,()=>dist,{VC_RC11:rc},rc,{inv:{items:armor("B14")}},()=>[{def:"w"}],{w:{tags:[],st:"STR",dice:[1,8]}},{random:()=>roll,floor:Math.floor,max:Math.max},x=>x,()=>attackRoll,()=>2,(e,n)=>hits.push(n),()=>8,()=>null,()=>{});return {result:fn({hp:10,ranged,ac:10},landed),hits,guard:U.e2in}}
+ function counter({roll=.09,landed=true,ranged=false,guard=false,dist=1,attackRoll=18,bonus=0,mastery=0,gems=[],crit=20}={}){const hits=[],U={e2in:guard?1:0},m={crit,wcCrit:{},wcHit:{},wcDmg:{},wpn:{u:{dmg:bonus,gems}},wdmg:0,elDice:{},wEl:[]};const fn=new Function("C","H","U","dHero","globalThis","S","weaponsInBag","IT","Math","md","rnd","prof","hitEnemy","dice","itemEl","clog","M","wclass","mast","AC","gFlankFoe",line("rc11DuelCounter")+";return rc11DuelCounter")(()=>({}),()=>({hp:10,st:{STR:2},level:1}),U,()=>dist,{VC_RC11:rc},{inv:{items:armor("B14")}},()=>[{def:"w",uid:"u"}],{w:{tags:[],st:"STR",dice:[1,8]}},{random:()=>roll,floor:Math.floor,max:Math.max,ceil:Math.ceil,round:Math.round},x=>x,()=>attackRoll,()=>2,(e,n)=>hits.push(n),(n,s)=>n*s,()=>null,()=>{},()=>m,()=>"klinge",()=>mastery,()=>10,()=>false);return {result:fn({hp:10,ranged,ac:10,cond:{}},landed),hits,guard:U.e2in}}
  check("B14 hit 9%",()=>counter().hits[0]===10);
  check("B14 hit threshold",()=>!counter({roll:.10}).result);
  check("B14 miss 14%",()=>counter({roll:.14,landed:false}).hits[0]===5);
@@ -26,6 +26,10 @@ function run(host,rules){
  check("B14 recursion",()=>!counter({guard:true}).result);
  check("B14 out of reach",()=>!counter({dist:2}).result);
  check("B14 attack miss",()=>counter({attackRoll:0}).hits.length===0);
+ check("B14 critical damage",()=>counter({attackRoll:19}).hits[0]===18);
+ check("B14 passive weapon and mastery",()=>counter({bonus:3,mastery:4}).hits[0]===15);
+ check("B14 socket resonance",()=>counter({gems:[["feuer",8,1.15]]}).hits.join(",")==="10,9");
+ check("B14 half socket resonance",()=>counter({landed:false,gems:[["feuer",8,1.15]]}).hits.join(",")==="5,4");
  check("B14 guard restored",()=>counter().guard===0);
  check("A04 free",()=>rc.hexCostPlan({cost:2,mana:0,zero:true}).useZero);
  check("A04 spent",()=>rc.hexCostPlan({cost:2,mana:0,zero:true,zeroUsed:true})===null);
