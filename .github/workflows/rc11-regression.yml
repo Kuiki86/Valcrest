@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - ui/integration-main-v2
+      - integration/rc11-r9-3-7-main-assets
     paths:
       - 'tests/rc11-*.cjs'
       - 'data/rc11-rules.js'
@@ -21,6 +22,8 @@ jobs:
             index.html
             data
             tests
+            assets/items/rc11
+            integration/item-expansion/v1.5/assets
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -30,6 +33,8 @@ jobs:
         run: node tests/rc11-preview-persistence-regression.cjs
       - name: Transaction ledger and retry safety
         run: node tests/rc11-transaction-ledger-regression.cjs
+      - name: RC11 asset and renderer integration
+        run: node tests/rc11-asset-renderer-regression.cjs
       - name: Rules contract
         run: node tests/rc11-rules.test.cjs
       - name: Full host and stress
