@@ -77,10 +77,22 @@ function run(host,rules){
  check("B23 lighting neutral fallback",()=>lightInit({dark:true}).spellPenaltyPct===0);
  check("B23 lighting integration",()=>lighting({lighting:lightInit("dark")},armor("B23")).factor===1);
 
+
+ // Deterministic stress runs; original host functions, mocked external dependencies.
+ let seed=0x5eed1234;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const stats={damage:0,geometry:0,cost:0,counter:0,lighting:0};
+ check("Stress: 10000 mixed damage events",()=>{for(let i=0;i<10000;i++){const roll=random(),hp=1+Math.floor(random()*20),n=1+Math.floor(random()*25),shield=Math.floor(random()*15),direct=random()<.8,guard=random()<.1?1:0,phoenix=random()<.3,near=random()<.5,el=random()<.4?"blitz":"phys",ranged=random()<.5,foreign=random()<.1;const d=damage({roll,hp,n,shield,direct,guard,phoenix,near,el,ranged,foreign});stats.damage++;if(!Number.isFinite(d.h.hp)||d.c.shield<0||d.guard!==guard||d.got<0||d.hits.some(x=>x.n!==4||x.guard!==1||!["a","b"].includes(x.id)))return false;const loss=Math.max(0,n-(el==="blitz"?4:0)-shield),eligible=direct&&!foreign&&!guard&&loss>0&&hp>loss&&roll<.1;if(d.hits.length!==(eligible?(near?2:1):0))return false;}return true});
+ check("Stress: 10000 crystal layouts",()=>{for(let i=0;i<10000;i++){const items=[base],expected=new Set();for(let z=0;z<12;z++){const x=Math.floor(random()*9)-4,y=Math.floor(random()*9)-4,g=["ruby","ice","mana"][Math.floor(random()*3)],placed=random()<.8;items.push(j("g"+z,x,y,g,placed));if(placed&&g!=="mana"&&[[0,0],[1,0]].some(([a,b])=>Math.abs(a-x)+Math.abs(b-y)===1))expected.add(g==="ruby"?"feuer":"frost");}const actual=resonance(items);stats.geometry++;if(actual.size!==expected.size||[...actual].some(e=>!expected.has(e)))return false;}return true});
+ check("Stress: 10000 resource plans",()=>{for(let i=0;i<10000;i++){const cost=Math.floor(random()*8),mana=Math.floor(random()*8),charges=Array(Math.floor(random()*4)).fill("feuer"),zero=random()<.5,zeroUsed=random()<.5,networkPaid=Math.floor(random()*9),linked=random()<.5,closed=random()<.5,b03=random()<.5,b03Used=random()<.5,overload=[0,50,75][Math.floor(random()*3)],overloadUsed=random()<.5;const p=rc.hexCostPlan({cost,mana,charges,zero,zeroUsed,networkPaid,linked,closed,b03,b03Used,overload,overloadUsed});stats.cost++;if(!p)continue;if(p.pay<0||p.pay>mana||p.used<0||p.used>charges.length||p.remaining.length+p.used!==charges.length||p.useZero&&(!zero||zeroUsed||mana!==0)||!Number.isFinite(p.mul))return false;}return true});
+ check("Stress: 10000 counter events",()=>{for(let i=0;i<10000;i++){const roll=random(),landed=random()<.5,ranged=random()<.25,guard=random()<.1,dist=random()<.8?1:2,attackRoll=Math.floor(random()*20);const d=counter({roll,landed,ranged,guard,dist,attackRoll});stats.counter++;const valid=!ranged&&!guard&&dist<=1&&roll<(landed?.1:.15);if(d.result!==valid||d.guard!==(guard?1:0)||d.hits.length!==(valid&&(attackRoll+1===20||(attackRoll+1!==1&&attackRoll+1+4>=10))?1:0))return false;}return true});
+ check("Stress: 10000 lighting states",()=>{for(let i=0;i<10000;i++){const dark=random()<.5,immune=random()<.5,pct=Math.floor(random()*161)-30;const d=lighting({lighting:{dark,spellPenaltyPct:pct}},immune?armor("B23"):[]);stats.lighting++;if(d.factor<0||d.factor>1||Math.abs(d.factor-(dark&&!immune?1-Math.max(0,Math.min(100,pct))/100:1))>1e-10)return false;}return true});
+ results.stress=stats;
+
  return results;
 }
 
 const root=path.resolve(__dirname,'..');
 const results=run(fs.readFileSync(path.join(root,'index.html'),'utf8'),fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'));
 for(const r of results) console.log((r.ok?'PASS ':'FAIL ')+r.name+(r.error?' '+r.error:''));
+console.log('Stress cases:',JSON.stringify(results.stress));
 console.log(results.filter(r=>r.ok).length+'/'+results.length);if(results.some(r=>!r.ok))process.exitCode=1;
