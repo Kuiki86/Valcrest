@@ -30,6 +30,37 @@ function run(host,rules){
  check("A04 free",()=>rc.hexCostPlan({cost:2,mana:0,zero:true}).useZero);
  check("A04 spent",()=>rc.hexCostPlan({cost:2,mana:0,zero:true,zeroUsed:true})===null);
  check("A04 unlinked",()=>rc.hexCostPlan({cost:2,mana:0,zero:false})===null);
+
+ function damage({roll=.09,hp=20,n=5,shield=0,el="phys",direct=true,guard=0,phoenix=false,negate=false,foreign=false,ranged=false,items=["A12"],near=true}={}){
+ const h={hp,mana:0,hc:{}},a={id:"a",hp:20,dist:near?1:3,ranged,cond:{}},b={id:"b",hp:20,dist:1,cond:{}},far={id:"far",hp:20,dist:3,cond:{}},dead={id:"dead",hp:0,dist:1,cond:{}},c={g:{h:[0,0]},shield,en:[a,b,far,dead]},U={e2in:guard},S={flags:{},inv:{items:items.concat(negate?["B05"]:[]).flatMap(armor)}},hits=[],counters=[];
+ const m={resist:[],elRes:{}},noop=()=>{},deps={C:()=>c,H:()=>h,M:()=>m,U,S,globalThis:{VC_RC11:rc},VC_RC11:rc,Math:{...Math,random:()=>roll,ceil:Math.ceil,min:Math.min,max:Math.max,sign:Math.sign},sfx:noop,cev:noop,clog:noop,maxHp:()=>20,e2:(k,x)=>x,rc11SpecialPlan:()=>null,dHero:e=>e.dist,maybeInjure:noop,concRoll:noop,hasRelic:()=>phoenix,rc11DuelCounter:(e,v)=>counters.push([e.id,v]),hitEnemy:(e,n,el)=>hits.push({id:e.id,n,el,guard:U.e2in}),dice:()=>4};
+ const f=new Function(...Object.keys(deps),host.slice(host.indexOf("function hurtHero("),host.indexOf("function weaponsInBag()"))+";return hurtHero")(...Object.values(deps));const got=f(n,el,foreign?{...a}:a,direct);return {h,c,hits,counters,got,guard:U.e2in};
+ }
+ check("A12 adjacent living targets",()=>{const d=damage();return d.hits.length===2&&d.hits.every(x=>x.n===4&&x.el==="blitz"&&x.guard===1)&&d.guard===0});
+ check("A12 threshold",()=>damage({roll:.10}).hits.length===0);
+ check("A12 shield absorption",()=>damage({shield:5}).hits.length===0);
+ check("A12 partial absorption",()=>damage({shield:4}).hits.length===2);
+ check("A12 indirect",()=>damage({direct:false}).hits.length===0);
+ check("A12 recursive",()=>damage({guard:1}).hits.length===0);
+ check("A12 foreign source",()=>damage({foreign:true}).hits.length===0);
+ check("A12 ranged attacker",()=>damage({ranged:true,near:false}).hits.map(x=>x.id).join()==="b");
+ check("A12 lethal",()=>damage({hp:4}).hits.length===0);
+ check("A12 lethal phoenix",()=>{const d=damage({hp:4,phoenix:true});return d.h.hp===1&&d.hits.length===0&&d.counters.length===0});
+ check("A12 negated",()=>damage({negate:true}).hits.length===0);
+ check("A12 first lightning mitigation",()=>{const d=damage({el:"blitz",n:4});return d.got===0&&d.c.rc11A12&&d.hits.length===0});
+ check("A12 no equipment",()=>damage({items:[]}).hits.length===0);
+ function order({own=9,enemy=10,mana=0,used=false,ev="start"}={}){
+ const c={rc11Initiative:{own,enemy},rc11A04:used};
+ const items=[{uid:"z",def:"IX-A04",placed:true,x:0,y:0,cells:[[0,0]]},{uid:"near",def:"IX-A06",placed:true,x:1,y:0,cells:[[0,0]],hexModule:true},{uid:"far",def:"IX-A08",placed:true,x:5,y:0,cells:[[0,0]],hexModule:true}];
+ const f=new Function("C","H","globalThis","e2def",line("rc11EventOrder")+";return rc11EventOrder")(()=>c,()=>({mana}),{VC_RC11:rc},k=>({on:{start:true},I:{u:k}}));
+ return f(ev,{rc11HexItems:items},["far","near"]).join(",");
+ }
+ check("A04 initiative priority",()=>order()==="near,far");
+ check("A04 normal initiative unchanged",()=>order({own:10})==="far,near");
+ check("A04 mana present unchanged",()=>order({mana:1})==="far,near");
+ check("A04 consumed unchanged",()=>order({used:true})==="far,near");
+ check("A04 other event unchanged",()=>order({ev:"turn"})==="far,near");
+
  return results;
 }
 
