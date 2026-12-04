@@ -59,3 +59,24 @@ assert.deepEqual(sip.reconcile([{name:'Neue Figur'}],brann),[{name:'Neue Figur'}
 assert.deepEqual(brann,{Brann:{rel:20}});
 assert(html.includes('ValcrestSIP.reconcile(j.npcs,S.npcs)'));
 console.log('SIP regression passed.');
+
+const kog=require('../data/dm-v2-kog.js');
+const promise={id:'f1',art:'versprechen',day:1,last:0,t:'Brann verspricht einen Schlüssel'};
+const ordinary=Array.from({length:50},(_,i)=>({id:'o'+i,art:'faden',day:2,last:i+1,t:'Ereignis'}));
+const rows=[promise,...ordinary];const before=JSON.stringify(rows);
+assert.equal(kog.retain(rows,2).length,30);
+assert(kog.retain(rows,2).includes(promise));
+assert(kog.visible(rows).includes(promise));
+assert.equal(kog.visible(rows).length,12);
+assert.equal(kog.pick(rows)[0],promise);
+assert.equal(kog.pick(rows)[1],ordinary[0]);
+assert.equal(JSON.stringify(rows),before);
+const many=Array.from({length:40},(_,i)=>({id:'p'+i,art:'versprechen',day:1,last:i}));
+assert.equal(kog.retain(many,2).length,40);
+assert.equal(kog.visible(many).length,12);
+assert(!kog.retain([{...promise,done:1}],20).length);
+assert(!kog.visible([{...promise,done:1}]).length);
+assert(html.includes('ValcrestKOG.retain(st.threads,S.day)'));
+assert(html.includes('ValcrestKOG.visible(open)'));
+assert(html.includes('ValcrestKOG.pick(STY().threads)'));
+console.log('KOG regression: retention, overflow, prompt cap, rotation, completed threads and wiring passed.');
