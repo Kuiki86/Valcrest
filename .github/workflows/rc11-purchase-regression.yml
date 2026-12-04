@@ -14,3 +14,4 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/rc11-purchase-regression.cjs
+      - run: node tests/rc11-acquisition-regression.cjs
