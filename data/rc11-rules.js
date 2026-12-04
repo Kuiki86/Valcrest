@@ -119,6 +119,17 @@ function dischargePlan(charges,{legal=false,resistance=0}={},choose=xs=>xs[0],ro
  const condition=dischargeConditions[p.element];if(!condition)return null;
  return {...p,condition,resisted:roll()<Math.max(0,Math.min(100,resistance))/100};
 }
+function poisonStackPlan({adjacent=false,manual=false,alive=false,poisoned=false}={},roll=()=>1){
+ if(!adjacent||!manual||!alive||!poisoned)return null;
+ return roll()<.1?{ticks:2}:null;
+}
+function poisonStackTick(ticks,{alive=false,poisoned=false}={},die=()=>1){
+ if(!alive||!poisoned||!Number.isInteger(ticks)||ticks<1)return {remaining:0,damage:0};
+ return {remaining:Math.min(2,ticks)-1,damage:Math.max(1,Math.min(4,Math.floor(die())))};
+}
+function ownShieldNova({before=0,after=0,enemy=false,active=false,recursive=false,targets=0}={},roll=()=>1){
+ return !!(before>0&&after===0&&enemy&&active&&!recursive&&targets>0&&roll()<.3);
+}
 function shieldBreakPlan(before,after,{active=false,manual=false,used=false}={}){
  const broken=Number.isFinite(before)&&before>0&&after===0;
  return {broken, mana:broken&&active&&manual&&!used?2:0};
@@ -308,5 +319,5 @@ function narrativeRequest(id,context={}){
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
 }
 
-root.VC_RC11=Object.freeze({get,canAcquire,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({get,canAcquire,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
