@@ -129,13 +129,13 @@ function hexManaPlan(cost,mana,charges){
 
 // Phase 3D: pure inventory geometry projection. Host supplies rotated cells and item metadata.
 function inventorySynergies(items,w,h){
- const out={fx:{mana:0,init:0,ac:0,hp:0,goldPct:0,lootLuck:0,condRes:0,elPct:{}},weaponFlat:{},flags:{}};
+ const out={fx:{mana:0,init:0,ac:0,hp:0,goldPct:0,lootLuck:0,condRes:0,elPct:{},elRes:{},shieldStart:0},weaponFlat:{},flags:{}};
  const p=(items||[]).filter(i=>i&&i.placed===true&&typeof i.uid==="string"&&cells(i).length);
  const unique=[...new Map(p.map(i=>[i.uid,i])).values()],f=out.fx;
  const addEl=(e,n)=>f.elPct[e]=(f.elPct[e]||0)+n;
  const occ=new Set(unique.flatMap(cells).map(([x,y])=>x+","+y));
  const orthEmpty=i=>{const own=new Set(cells(i).map(([x,y])=>x+","+y)),n=new Set();for(const [x,y] of cells(i))for(const [a,b] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){const k=a+","+b;if(a>=0&&b>=0&&a<w&&b<h&&!own.has(k)&&!occ.has(k))n.add(k)}return n.size};
- for(const id of ["D02","D03","D05","D06","D08","B10","B21"]){
+ for(const id of ["D02","D03","D05","D06","D08","B04","B10","B18","B19","B21"]){
   const i=unique.find(v=>v.def==="IX-"+id);if(!i)continue;
   const nb=unique.filter(j=>adjacent(i,j));
   if(id==="D02"){
@@ -160,6 +160,18 @@ function inventorySynergies(items,w,h){
   if(id==="D03"){const n=Math.min(12,emptyNeighbors(i,unique,w,h).length);f.mana+=Math.floor(n/2);if(n>=4)addEl("leere",10);if(n>=8)f.condRes+=10;out.flags.d03Full=n===12;}
   if(id==="D05")for(const j of nb){const n=cells(j).length;if(j.kind==="waffe")out.weaponFlat[j.uid]=Math.min(4,n);if(j.kind==="ruestung"&&n>=6)f.ac+=1;}
   if(id==="D08"){const n=new Set(nb.map(j=>j.rarity).filter(v=>Number.isInteger(v)&&v>=0&&v<=4)).size;if(n>=1)f.goldPct+=5;if(n>=2)f.lootLuck+=5;if(n>=3)f.init++;if(n>=4)f.mana+=2;}
+  if(id==="B04")out.flags.b04SpellPct=Math.min(20,5*nb.filter(j=>j.kind==="fokus"&&j.element==="arkan").length);
+  if(id==="B18"){
+   // Four exterior diagonal corner ports of the 2x2 footprint; no off-board ports.
+   const cs=cells(i),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]),loX=Math.min(...xs),hiX=Math.max(...xs),loY=Math.min(...ys),hiY=Math.max(...ys);
+   const ports=[[loX-1,loY-1],[hiX+1,loY-1],[loX-1,hiY+1],[hiX+1,hiY+1]],used=new Set();
+   for(const [x,y] of ports){if(x<0||y<0||x>=w||y>=h)continue;const j=unique.find(j=>j.def==="runenstein"&&magicalElements.includes(j.element)&&cells(j).some(c=>c[0]===x&&c[1]===y));if(!j||used.has(j.uid))continue;used.add(j.uid);addEl(j.element,5);f.elRes[j.element]=(f.elRes[j.element]||0)+5;}
+   if(used.size===4)f.mana+=2;out.flags.b18Ports=used.size;
+  }
+  if(id==="B19"){
+   const gems=nb.filter(j=>j.kind==="juwel"&&magicalElements.includes(j.gemElement));
+   const n=new Set(gems.map(j=>j.gemElement)).size;f.shieldStart+=Math.min(6,n);if(n>=4)f.condRes+=10;out.flags.b19Elements=n;
+  }
   if(id==="B10")f.hp+=Math.min(8,2*new Set(nb.filter(j=>j.element==="natur").map(j=>j.def)).size);
   if(id==="B21"){const n=orthEmpty(i);addEl("schatten",2*n);if(n>=4)f.init++;out.flags.b21Negate=n>=8;}
  }
