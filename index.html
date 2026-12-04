@@ -3149,6 +3149,22 @@ function hurtHero(n,el,src){sfx('hurt');cev({k:'hurt',el:el||'phys',src:src&&src
  return n}
 
 function weaponsInBag(){return S.inv.items.filter(i=>i.placed&&IT[i.def].k==='waffe')}
+// RC11 A19: only the explicit regular weapon action can grant the extra attack.
+function rc11ManualAttack(it){
+ const c=C(),rc=globalThis.VC_RC11;
+ const result=attack(it);
+ if(result!==true||!c||C()!==c||H().hp<=0||!alive().length||!rc?.activeArmor(S.inv.items,'A19')||!c.rc11Initiative)return result;
+ const t=target(),w=IT[it.def];if(!t||!w||!it.placed)return result;
+ const rng=w.tags.some(x=>x==='Fernwaffe'||x==='Feuerwaffe'),reach=w.tags.includes('Stange')?2:1;
+ if((!rng&&!w.area&&dHero(t)>reach)||(w.ammo&&!M().ammo[it.uid]))return result;
+ const root='manual:'+((c.rc11AttackSeq||0)+1);c.rc11AttackSeq=(c.rc11AttackSeq||0)+1;
+ const plan=rc.doubleAttack(c.rc11A19Extra,{combat:'current',round:c.round,ownIni:c.rc11Initiative.own,enemyIni:c.rc11Initiative.enemy,root,manual:true,legal:true,committed:true});
+ if(!plan)return result;
+ // Reserve before resolving, so no nested effect can re-enter this grant.
+ c.rc11A19Extra=plan;clog('Blutdruckgenerator: Zusatzangriff!');
+ attack(it,{noDouble:true,src:'Blutdruckgenerator'});
+ return result;
+}
 function attack(it,o={}){const c0=C();if(c0&&c0.g&&!c0._aoe&&(o.all||IT[it.def].area)){c0._aoe=gAoeIds(target());try{return attack0(it,o)}finally{c0._aoe=null}}return attack0(it,o)}
 function attack0(it,o={}){const c=C(),h=H(),m=M(),w=IT[it.def],t=target();if(!t)return;
  const smod=w.st==='fin'?Math.max(md(h.st.GES),md(h.st.STR)):md(h.st[w.st]);
@@ -4619,7 +4635,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case 'talkEnd':{if(!S.talk||U.busy)return;const n=S.talk.n;S.talk=null;if(S.npcs[n]&&S.npcs[n].jeal&&S.npcs[n].jeal.d<S.day)delete S.npcs[n].jeal;dm({kind:'talkEnd',text:n,say:`Ich verabschiede mich von ${n}.`});return}
  case 'trash':{const it0=S.inv.items.find(i=>i.uid===U.sel);if(it0&&it0.base){toast('Dein Grund-Untergewand behältst du.');break}if(it0&&IT[it0.def].curse&&!it0.pure){toast('Der Fluch hält den Gegenstand fest.');break}S.inv.items=S.inv.items.filter(i=>i.uid!==U.sel);U.sel=null;break}
  case 'tgt':if(S.combat){S.combat.target=ds.id}break;
- case 'atk':{const it=S.inv.items.find(i=>i.uid===ds.u);if(it)heroAct(()=>attack(it));return}
+ case 'atk':{const it=S.inv.items.find(i=>i.uid===ds.u);if(it)heroAct(()=>rc11ManualAttack(it));return}
  case 'wmT':heroAct(()=>wmRun(ds.u,ds.t));return;
  case 'expOn':srtIndex().then(()=>{if(!S.exp){S.exp=expInit();save();toast('Erweiterung aktiviert.')}closeModal();render()});return;
  case 'exp19Go':if(exp19Go()){save();render();toast('Der Aufbruch ist bestätigt.')}return;
