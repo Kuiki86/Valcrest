@@ -62,7 +62,7 @@ check('inventory grid uses shared item resolver rather than legacy image URL',()
  assert.doesNotMatch(code,/imgUrl\('item_'\+a\.def\)/);
 });
 check('owned item card uses shared item resolver',()=>{
- const code=extract('function itemCard(it,m)','function itemInfoModal(');
+ const code=extract('function itemCard(it,m)','function spellView(');
  assert.match(code,/itemPic\(it\.def\)/);
  assert.doesNotMatch(code,/imgUrl\('item_'\+it\.def\)/);
 });
