@@ -1,0 +1,434 @@
+[
+  {
+    "item_id": "uw_lavendel",
+    "path": "clothing/shop/item_uw_lavendel.webp",
+    "source": "verzauberte_sammlung_edler_spitzenensembles.png",
+    "position": "OL",
+    "alpha": false,
+    "sha256": "f7773a043d327065b52f807c201b7b2a45935e411ea0e1398ed8ec61f9dce597",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_gothic_schwarz",
+    "path": "clothing/shop/item_uw_gothic_schwarz.webp",
+    "source": "verzauberte_sammlung_edler_spitzenensembles.png",
+    "position": "OR",
+    "alpha": false,
+    "sha256": "27188145811fb4639d9473567e8922a6fe4c987135b4999b92512cdfbb2e961a",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_nachtblau",
+    "path": "clothing/shop/item_uw_nachtblau.webp",
+    "source": "verzauberte_sammlung_edler_spitzenensembles.png",
+    "position": "UL",
+    "alpha": false,
+    "sha256": "98695330d94f46974784e7422bbea738b7ce83d69a1918bf5d21d6c42fd5ac1d",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_schwarz_gold",
+    "path": "clothing/shop/item_uw_schwarz_gold.webp",
+    "source": "verzauberte_sammlung_edler_spitzenensembles.png",
+    "position": "UR",
+    "alpha": false,
+    "sha256": "c625753029031473e301c8f368793f35ec887c2691d3ac367ba228f872572c0c",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_weinrot",
+    "path": "clothing/shop/item_uw_weinrot.webp",
+    "source": "luxuriöse_fantasy_lingerie_im_inventarstil.png",
+    "position": "OL",
+    "alpha": false,
+    "sha256": "113a8ff567e282bfb34ca32e9db59962156b5e8f0f0f9e83b4f2a1ead04ad428",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_elfenbein_gold",
+    "path": "clothing/shop/item_uw_elfenbein_gold.webp",
+    "source": "luxuriöse_fantasy_lingerie_im_inventarstil.png",
+    "position": "OR",
+    "alpha": false,
+    "sha256": "ebc61b967d66fa7e216a4f254d9df6a8e33db0159496e5d82eed12f537ba8df1",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_schwarzer_neckholder",
+    "path": "clothing/shop/item_uw_schwarzer_neckholder.webp",
+    "source": "luxuriöse_fantasy_lingerie_im_inventarstil.png",
+    "position": "UL",
+    "alpha": false,
+    "sha256": "0ea222a5421671659b9ad10dab7302e53e4d42ca4ac44ff028312dc0e9fdc591",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_weisse_rueschen",
+    "path": "clothing/shop/item_uw_weisse_rueschen.webp",
+    "source": "luxuriöse_fantasy_lingerie_im_inventarstil.png",
+    "position": "UR",
+    "alpha": false,
+    "sha256": "a29d8438f6cc429d569f096a4e71d66da6aa1d5fdd9684caa9f7d4d71d78ae63",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_standard",
+    "path": "clothing/shop/item_unter_leinen.webp",
+    "source": "luxuriöses_fantasy_boutique_inventar.png",
+    "position": "OL",
+    "alpha": false,
+    "sha256": "c4817f7bd958d5171d01646be7d80c34a71098820d3837cab3e3c6680ef54072",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_crop",
+    "path": "clothing/shop/item_uw_crop.webp",
+    "source": "luxuriöses_fantasy_boutique_inventar.png",
+    "position": "OR",
+    "alpha": false,
+    "sha256": "73885909ae260a748096af5f35a958352b7a9b69dd64e5f40b53df2ec27205ed",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_standard_schwarz_gold",
+    "path": "clothing/shop/item_uw_standard_schwarz_gold.webp",
+    "source": "luxuriöses_fantasy_boutique_inventar.png",
+    "position": "UL",
+    "alpha": false,
+    "sha256": "704871bf7ab2b01b95a5a1b2033a55229c7c98df51edec4c15894e9cc1b6a7dd",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_rotes_samtherz",
+    "path": "clothing/shop/item_uw_rotes_samtherz.webp",
+    "source": "luxuriöses_fantasy_boutique_inventar.png",
+    "position": "UR",
+    "alpha": false,
+    "sha256": "4c0f360591d08849ea45b6ad74710978e27ab81d0b2530407d3a64287196e8c1",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_marineblau_blumenborte",
+    "path": "clothing/shop/item_uw_marineblau_blumenborte.webp",
+    "source": "luxuriöse_fantasy_dessous_kollektion.png",
+    "position": "OL",
+    "alpha": false,
+    "sha256": "64c88ca6a2d0d880fdca5a28a52f0fd8ed2de938d9ec76751156e39de447ab2a",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_indigo_schnuerung",
+    "path": "clothing/shop/item_uw_indigo_schnuerung.webp",
+    "source": "luxuriöse_fantasy_dessous_kollektion.png",
+    "position": "OR",
+    "alpha": false,
+    "sha256": "8ce48b34f95030ca1caaff34be94e15a7bd63eec5f3c1c1481e8ada8d6648f79",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_weisse_pfotenversion",
+    "path": "clothing/shop/item_uw_weisse_pfotenversion.webp",
+    "source": "luxuriöse_fantasy_dessous_kollektion.png",
+    "position": "UL",
+    "alpha": false,
+    "sha256": "58367f58c9398eff6a4b9d0330a6f6be2af75e3521805032e44aa3ccdfa8ef7a",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_schwarzer_katzen_cutout",
+    "path": "clothing/shop/item_uw_schwarzer_katzen_cutout.webp",
+    "source": "luxuriöse_fantasy_dessous_kollektion.png",
+    "position": "UR",
+    "alpha": false,
+    "sha256": "0f3f351de13424377cac11b50c1658007953d59b0a6168de6c8b43eba04a17aa",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_schwarze_spitze",
+    "path": "clothing/shop/item_uw_schwarze_spitze.webp",
+    "source": "luxuriöse_fantasy_lingerie_kollektion.png",
+    "position": "OL",
+    "alpha": false,
+    "sha256": "4cf790ae1b5018dd7c4624c6d6a53526636431dbfe6ff3d640695b41558a97ae",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_riemchen",
+    "path": "clothing/shop/item_uw_riemchen.webp",
+    "source": "luxuriöse_fantasy_lingerie_kollektion.png",
+    "position": "OR",
+    "alpha": false,
+    "sha256": "6ce7b2441d26e38c69221c748bc1a16258efd7bc3c977c086e9ca7549ad75d5a",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_elfenbein_satin",
+    "path": "clothing/shop/item_uw_elfenbein_satin.webp",
+    "source": "luxuriöse_fantasy_lingerie_kollektion.png",
+    "position": "UL",
+    "alpha": false,
+    "sha256": "7573ceeb700c5dc348a6a5fa7a67e8fd220432e2661a8447efc47a28e59f428d",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_saphir_schwarz_silber",
+    "path": "clothing/shop/item_uw_saphir_schwarz_silber.webp",
+    "source": "luxuriöse_fantasy_lingerie_kollektion.png",
+    "position": "UR",
+    "alpha": false,
+    "sha256": "b7e39a757288f1a720cc3263adeda8480914403097d60a73939ac4f6fbae0a81",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_amethyst_violett_gold",
+    "path": "clothing/shop/item_uw_amethyst_violett_gold.webp",
+    "source": "ornate_fantasy_lingerie_inventory_grid.png",
+    "position": "OL",
+    "alpha": false,
+    "sha256": "4461ba7eae96edfc073f55160f0b7a53aae88e81723821177f46c138cb14b2bf",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_elfenbein_rueschenkorsage",
+    "path": "clothing/shop/item_uw_elfenbein_rueschenkorsage.webp",
+    "source": "ornate_fantasy_lingerie_inventory_grid.png",
+    "position": "OR",
+    "alpha": false,
+    "sha256": "a2a52d738a3ff41754d2f5052fc4e3574c85412ba4868e9c0339f6213104094f",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_schnallengewand_schwarz",
+    "path": "clothing/shop/item_uw_schnallengewand_schwarz.webp",
+    "source": "ornate_fantasy_lingerie_inventory_grid.png",
+    "position": "UL",
+    "alpha": false,
+    "sha256": "d1ebf401e3e4b0419c09f81f89a107314236b208be6fbda34123c365dc063336",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_elfenbein_gold_mondsichel",
+    "path": "clothing/shop/item_uw_elfenbein_gold_mondsichel.webp",
+    "source": "ornate_fantasy_lingerie_inventory_grid.png",
+    "position": "UR",
+    "alpha": false,
+    "sha256": "dab1e9eb4fb4f42b71c2a0c2857f074ce24afacb850258a4f8095c3ca8e9b82d",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_lavendel",
+    "path": "clothing/alpha/item_uw_lavendel.webp",
+    "source": "vier_detaillierte_fantasy_lingerie_ensembles.png",
+    "position": "OL",
+    "alpha": true,
+    "sha256": "a73a7b9dce029f18a006ed150f0da6486e4ca3214496056755808b930c4624b7",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_gothic_schwarz",
+    "path": "clothing/alpha/item_uw_gothic_schwarz.webp",
+    "source": "vier_detaillierte_fantasy_lingerie_ensembles.png",
+    "position": "OR",
+    "alpha": true,
+    "sha256": "2c45df4d95d462c92a39187248fac549e745b422940fcb2bd0511b275cd9bf0b",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_nachtblau",
+    "path": "clothing/alpha/item_uw_nachtblau.webp",
+    "source": "vier_detaillierte_fantasy_lingerie_ensembles.png",
+    "position": "UL",
+    "alpha": true,
+    "sha256": "c2ef094bca35605440c1f06dc822e90e86e7d56b19d95842c2c2ed82d8154ffd",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_schwarz_gold",
+    "path": "clothing/alpha/item_uw_schwarz_gold.webp",
+    "source": "vier_detaillierte_fantasy_lingerie_ensembles.png",
+    "position": "UR",
+    "alpha": true,
+    "sha256": "9c27407fd5b7c9c0b2638cbe535b2c0026d3fb3d5326058b782963a5cb855294",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_weinrot",
+    "path": "clothing/alpha/item_uw_weinrot.webp",
+    "source": "vier_elegante_fantasy_dessous_sets.png",
+    "position": "OL",
+    "alpha": true,
+    "sha256": "5eba44f7b06efa88699b44740bd093e53b6161fa39a3df978f42eb10878d7cb5",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_elfenbein_gold",
+    "path": "clothing/alpha/item_uw_elfenbein_gold.webp",
+    "source": "vier_elegante_fantasy_dessous_sets.png",
+    "position": "OR",
+    "alpha": true,
+    "sha256": "72815f953a8fc3ad7679336277627c4c58c46bd33e37517f5f73c81b0c70ea5a",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_schwarzer_neckholder",
+    "path": "clothing/alpha/item_uw_schwarzer_neckholder.webp",
+    "source": "vier_elegante_fantasy_dessous_sets.png",
+    "position": "UL",
+    "alpha": true,
+    "sha256": "66e7e1d41cc529f7f65ac14fdd1e14cd5544487e1e0947d1aeb81507b492a774",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_weisse_rueschen",
+    "path": "clothing/alpha/item_uw_weisse_rueschen.webp",
+    "source": "vier_elegante_fantasy_dessous_sets.png",
+    "position": "UR",
+    "alpha": true,
+    "sha256": "5bd3fa30b1431bcb67814b225bc63567d077148996de1988f423b8a0f81f4616",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_standard_schwarz_gold",
+    "path": "clothing/alpha/item_uw_standard_schwarz_gold.webp",
+    "source": "vier_fantasy_kostümsets_auf_transparentem_hintergr.png",
+    "position": "OL",
+    "alpha": true,
+    "sha256": "8c407fbd7e1f99fb12753d4ecf68b0f18a7df245e079282218b2b4980ce523bc",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_rotes_samtherz",
+    "path": "clothing/alpha/item_uw_rotes_samtherz.webp",
+    "source": "vier_fantasy_kostümsets_auf_transparentem_hintergr.png",
+    "position": "OR",
+    "alpha": true,
+    "sha256": "fe05a7a41af135643ab9c7bc59dd19932594f12526cdafc61413a778f40c7033",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_marineblau_blumenborte",
+    "path": "clothing/alpha/item_uw_marineblau_blumenborte.webp",
+    "source": "vier_fantasy_kostümsets_auf_transparentem_hintergr.png",
+    "position": "UL",
+    "alpha": true,
+    "sha256": "f5029f9e4cf190a8abc7c794edb0fdfc75cd9153cebb2599d3a1883bb117c541",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_indigo_schnuerung",
+    "path": "clothing/alpha/item_uw_indigo_schnuerung.webp",
+    "source": "vier_fantasy_kostümsets_auf_transparentem_hintergr.png",
+    "position": "UR",
+    "alpha": true,
+    "sha256": "455cd4aae314e8aaa37b3b946aea036cd394b382f9f4f4f2ba82b76e6e4e66e3",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_weisse_pfotenversion",
+    "path": "clothing/alpha/item_uw_weisse_pfotenversion.webp",
+    "source": "vier_fantasy_outfits_im_raster.png",
+    "position": "OL",
+    "alpha": true,
+    "sha256": "959b2f4e396a4f3b04a9b3697032c3b4a1389868c8f446f157cb65247192960c",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_schwarzer_katzen_cutout",
+    "path": "clothing/alpha/item_uw_schwarzer_katzen_cutout.webp",
+    "source": "vier_fantasy_outfits_im_raster.png",
+    "position": "OR",
+    "alpha": true,
+    "sha256": "173da79f2e9eb891cc521e170fc32d6b09461c76809d3d8ced81269a6fe26c74",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_schwarze_spitze",
+    "path": "clothing/alpha/item_uw_schwarze_spitze.webp",
+    "source": "vier_fantasy_outfits_im_raster.png",
+    "position": "UL",
+    "alpha": true,
+    "sha256": "2c6eefac715547f2f7d68dc6fa3eacf6c86cffaa0d5dd11bb97b67d2dcd70500",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_schnallengewand_schwarz",
+    "path": "clothing/alpha/item_uw_schnallengewand_schwarz.webp",
+    "source": "vier_fantasy_outfits_im_raster.png",
+    "position": "UR",
+    "alpha": true,
+    "sha256": "b919a9f5f532bcd975ea17e3e46476fda67644bb1c91cacc195c5d183f045559",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_standard",
+    "path": "clothing/alpha/item_unter_leinen.webp",
+    "source": "vier_luxuriöse_dessous_ensembles_im_raster.png",
+    "position": "OL",
+    "alpha": true,
+    "sha256": "16c2f7e898977b186f5219536af97877f09fbe5c6a07f5208d9ba5e49e1e3394",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_crop",
+    "path": "clothing/alpha/item_uw_crop.webp",
+    "source": "vier_luxuriöse_dessous_ensembles_im_raster.png",
+    "position": "OR",
+    "alpha": true,
+    "sha256": "51d0a2c224d969ca9e738ac5fc90dd0ce947239cf39f4419159d45a507c2d320",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_riemchen",
+    "path": "clothing/alpha/item_uw_riemchen.webp",
+    "source": "vier_luxuriöse_dessous_ensembles_im_raster.png",
+    "position": "UL",
+    "alpha": true,
+    "sha256": "87147e296d3eeb09612cf7a59b1d192f56ecbaa67bfebd7815e7a495747ef862",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_elfenbein_satin",
+    "path": "clothing/alpha/item_uw_elfenbein_satin.webp",
+    "source": "vier_luxuriöse_dessous_ensembles_im_raster.png",
+    "position": "UR",
+    "alpha": true,
+    "sha256": "b255412c5d419ca7cd82c8b70a5e0c3225db457d42b25f373306adfb953d8541",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_amethyst_violett_gold",
+    "path": "clothing/alpha/item_uw_amethyst_violett_gold.webp",
+    "source": "vier_fantasy_outfits_als_item_sheet.png",
+    "position": "OL",
+    "alpha": true,
+    "sha256": "5dead92d9b85fe2388887f33a4cea0cf475e265403bea46aeeb21fda11d781d4",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_saphir_schwarz_silber",
+    "path": "clothing/alpha/item_uw_saphir_schwarz_silber.webp",
+    "source": "vier_fantasy_outfits_als_item_sheet.png",
+    "position": "OR",
+    "alpha": true,
+    "sha256": "dc22d951912b0cff419c088858df1b5a24e33b2c5ee3079ea17a9beeaeb66a1c",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_elfenbein_rueschenkorsage",
+    "path": "clothing/alpha/item_uw_elfenbein_rueschenkorsage.webp",
+    "source": "vier_fantasy_outfits_als_item_sheet.png",
+    "position": "UL",
+    "alpha": true,
+    "sha256": "17108a081569d2e9edea575a5e605156df2a6d61b617fa9daaa0a77b89b8bfd0",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  },
+  {
+    "item_id": "uw_elfenbein_gold_mondsichel",
+    "path": "clothing/alpha/item_uw_elfenbein_gold_mondsichel.webp",
+    "source": "vier_fantasy_outfits_als_item_sheet.png",
+    "position": "UR",
+    "alpha": true,
+    "sha256": "552c8854033eed6787a02f73a468e4bdf859ed6be7a349d9c661a5f3ff0b61c3",
+    "status": "VISUAL_REVIEWED_APPROXIMATE"
+  }
+]

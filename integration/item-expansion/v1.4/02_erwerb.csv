@@ -1,0 +1,109 @@
+id;bezirk_vorschlag;primaer_typ;primaer_anker_vorschlag;alternative_vorschlag;status
+IX-A01;Messingstadt;Kauf;Hextech-Fachhändler nach Ruf;Werkstattauftrag;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A02;Messingstadt;Kauf;Regulatorenwerkstatt nach Ruf;Elite-Technikerbeute;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A04;Messingstadt;Quest;Reaktor-Forschungsfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A05;Messingstadt;Quest;Kampfmodul-Prototyp;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A06;Messingstadt;Kauf;Spulenwerkstatt;Werkstattfund;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A07;Messingstadt;Kauf;Mechanikwerkstatt;Werkstattauftrag;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A08;Messingstadt;Quest;Belagerungstechnik-Auftrag;Elite-Belagerungseinheit;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A09;Messingstadt;Quest;Heiltechnik-Prototyp;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A10;Messingstadt;Kauf;Rüstungstechniker;Werkstattfund;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A11;Arkanum;Quest;Phasenexperiment;Fachhändler nach Freigabe;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A12;Messingstadt;Kauf;Elektrowerkstatt;Werkstattfund;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A13;Messingstadt;Quest;Thermisches Experiment;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A14;Messingstadt;Kauf;Kühltechnikwerkstatt;Laborfund;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A15;Messingstadt;Kauf;Druckkesselwerkstatt;Werkstattfund;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A16;Arkanum;Quest;Elementarforschungsfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A17;Bürgerviertel;Kauf;Alchemiehandel;Heiltechnikauftrag;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A18;Heiliger Hain;Quest;Natur-Hextech-Kooperation;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A19;Die Tiefe;Loot;Bluttechnik-Elite;verbotener Werkstattauftrag;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A20;Bürgerviertel;Kauf;Alchemiehandel;Laborfund;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A21;Messingstadt;Quest;Späherprototyp;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A22;Arkanum;Kauf;Laborbedarf;Forschungsauftrag;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A23;Messingstadt;Quest;Schlossmechanik-Auftrag;gesicherter Werkstattfund;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-A24;Arkanum;Quest;Chronomantie-Forschungsfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B01;Bürgerviertel;Kauf;Rüstungsschmied;Söldnerbeute;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B02;Tempelbezirk;Quest;Bundesdienst und Vertrauen;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B03;Messingstadt;Quest;Exoskelett-Meisterprojekt;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B04;Arkanum;Quest;Kampfmagierprüfung;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B05;Gossenviertel;Quest;Unterwelt-Vertrauensauftrag;Schattenelite;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B06;Messingstadt;Loot;Aschenritter-Elite;Meisterschmiede;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B07;Arkanum;Quest;Frostprüfung;Frostelite;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B08;Arkanum;Quest;Sturmprüfung;Sturmelite;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B09;Heiliger Hain;Quest;Erdwächterprüfung;Erdwächter-Elite;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B10;Heiliger Hain;Quest;Schutz des Hains;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B11;Arkanum;Quest;Windprüfung;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B12;Tempelbezirk;Quest;Lichtdienst;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B13;Die Tiefe;Loot;Blutbund-Elite;verbotener Auftrag;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B14;Gildenbezirk;Kauf;Duellantenausstatter;Duellpreis;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B15;Gildenbezirk;Kauf;Jägerausstatter;Jagdauftrag;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B16;Kronhügel;Quest;Verteidigungsdienst;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B17;Gildenbezirk;Quest;Monsterjägerauftrag;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B18;Arkanum;Quest;Runenmatrix-Prüfung;Meisteranfertigung;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B19;Messingstadt;Quest;Kristallsymbiose-Projekt;Meisteranfertigung;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B20;Bürgerviertel;Quest;Alchemisten-Meisterauftrag;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B21;Die Tiefe;Loot;Schattenelite;Unterwelt-Quest;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B22;Kronhügel;Quest;Finale einer Verteidigungsquest;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B23;Arkanum;Quest;Astralforschungsfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-B24;Arkanum;Quest;Chronomantie-Finale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C01;Gossenviertel;Quest;Schicksal eines Spielers;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C02;Arkanum;Fund;Gesichertes Versuchslabor;Forschungsquest;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C03;Arkanum;Quest;Astrales Hauptfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C04;Arkanum;Quest;Zeitparadox-Finale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C05;Die Tiefe;Fund;Versiegelte Kammer;Erkundungsquest;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C06;Arkanum;Quest;Sturmexperiment;Fachhandel nach Freigabe;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C07;Messingstadt;Quest;Ewige Schmiedeglut;Fachhandel nach Freigabe;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C08;Arkanum;Quest;Frostexperiment;Fachhandel nach Freigabe;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C09;Heiliger Hain;Quest;Uralter Baum und Hainfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C10;Heiliger Hain;Fund;Windheiligtum;Hainquest;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C11;Gossenviertel;Quest;Identitätsintrige;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C12;Arkanum;Fund;Verlorenes Archiv;Archivquest;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C13;Kronhügel;Quest;Höfische Wahrheitsintrige;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C14;Arkanum;Quest;Vergessener Gelehrter;Archivfund;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C15;Gossenviertel;Kauf;Informationshändler;Späherauftrag;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C16;Midnight Obscura;Quest;Schicksalshändler-Prüfung;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C17;Tempelbezirk;Fund;Versiegelte Krypta;Tempelquest;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C18;Die Tiefe;Quest;Realitätsbruch-Finale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C19;Tempelbezirk;Quest;Letzter Atemzug und Opferentscheidung;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C20;Die Tiefe;Loot;Seelenbinder-Elite;Befreiungsquest;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C21;Arkanum;Quest;Elementarfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C22;Arkanum;Quest;Gleichgewichtsprüfung;Archivfund;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C23;Gossenviertel;Quest;Einsamkeitsgeschichte;versteckter Fund;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C24;Tempelbezirk;Quest;Verbundenes Schicksal;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C25;Midnight Obscura;Quest;Resonanzhändler-Prüfung;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C26;Gossenviertel;Quest;Vermissten- oder Beziehungsquest;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C27;Tempelbezirk;Quest;Vergangenheitsgedenken;Kryptafund;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C28;Die Tiefe;Quest;Geheimnis der namenlosen Tür;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C29;Gossenviertel;Quest;Verlorenes Kind;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-C30;Arkanum;Quest;Ungelebte Leben, Chronomantie-Finale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-D01;Messingstadt;Quest;Maschinenkern-Finale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-D02;Arkanum;Quest;Prüfung der Gegensätze;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-D03;Die Tiefe;Quest;Dimensionskammer-Finale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-D04;Bürgerviertel;Quest;Alchemisten-Meistergeschichte;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-D05;Messingstadt;Quest;Schmiedemeistergeschichte;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-D06;Kronhügel;Quest;Strategenprüfung;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-D07;Tempelbezirk;Quest;Zwillingsseelen-Geschichte;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-D08;Gossenviertel;Quest;Sammler-Geschichte;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-D09;Messingstadt;Quest;Materieforschungsfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-D10;Arkanum;Quest;Vermächtnis-Finale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-F01;Kronhügel;Loot;Eidbrecher-Boss;alternative Questauflösung;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-F02;Gossenviertel;Loot;Unterweltboss;alternative Questauflösung;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-F03;Messingstadt;Quest;Meisterwaffenprojekt;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-F04;Gildenbezirk;Quest;Meisterjäger-Finale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-F05;Messingstadt;Quest;Drachenatem-Prototypfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-F06;Arkanum;Quest;Magisches Wahrheitsfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-F07;Heiliger Hain;Loot;Bergwächter-Boss;alternative Questauflösung;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-F08;Die Tiefe;Loot;Seelenboss;alternative Questauflösung;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-F09;Kronhügel;Quest;Bastionsfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-F10;Arkanum;Quest;Zukunftsfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-F11;Messingstadt;Quest;Horizontbrecher-Meisterprojekt;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-H01;Gildenbezirk;Quest;Vertragsintrige;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-H02;Kronhügel;Kauf;Hofausstatter nach Zugang;Etiketteauftrag;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-H03;Gossenviertel;Quest;Spurensuche;Erkundungsfund;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-H04;Gildenbezirk;Quest;Kartographieauftrag;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-H05;Bürgerviertel;Quest;Erinnerungs- und Beziehungsgeschichte;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-H06;Gildenbezirk;Quest;Händlerstreit lösen;Freigabekauf;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-H07;Die Tiefe;Quest;Rettungs- und Rückwegfinale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-H08;Tempelbezirk;Quest;Friedliche Konfliktlösung;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-H09;Arkanum;Quest;Botenmagie-Finale;keine;DESIGN_VORSCHLAG_HOST_OFFEN
+IX-H10;Arkanum;Quest;Chronomantie und verpasste Gelegenheit;keine;DESIGN_VORSCHLAG_HOST_OFFEN

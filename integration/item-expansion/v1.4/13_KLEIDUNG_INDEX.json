@@ -1,0 +1,146 @@
+[
+  {
+    "item_id": "uw_lavendel",
+    "alpha": "clothing/alpha/item_uw_lavendel.webp",
+    "shop": "clothing/shop/item_uw_lavendel.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_gothic_schwarz",
+    "alpha": "clothing/alpha/item_uw_gothic_schwarz.webp",
+    "shop": "clothing/shop/item_uw_gothic_schwarz.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_nachtblau",
+    "alpha": "clothing/alpha/item_uw_nachtblau.webp",
+    "shop": "clothing/shop/item_uw_nachtblau.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_schwarz_gold",
+    "alpha": "clothing/alpha/item_uw_schwarz_gold.webp",
+    "shop": "clothing/shop/item_uw_schwarz_gold.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_weinrot",
+    "alpha": "clothing/alpha/item_uw_weinrot.webp",
+    "shop": "clothing/shop/item_uw_weinrot.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_elfenbein_gold",
+    "alpha": "clothing/alpha/item_uw_elfenbein_gold.webp",
+    "shop": "clothing/shop/item_uw_elfenbein_gold.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_schwarzer_neckholder",
+    "alpha": "clothing/alpha/item_uw_schwarzer_neckholder.webp",
+    "shop": "clothing/shop/item_uw_schwarzer_neckholder.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_weisse_rueschen",
+    "alpha": "clothing/alpha/item_uw_weisse_rueschen.webp",
+    "shop": "clothing/shop/item_uw_weisse_rueschen.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_standard",
+    "alpha": "clothing/alpha/item_unter_leinen.webp",
+    "shop": "clothing/shop/item_unter_leinen.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_crop",
+    "alpha": "clothing/alpha/item_uw_crop.webp",
+    "shop": "clothing/shop/item_uw_crop.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_standard_schwarz_gold",
+    "alpha": "clothing/alpha/item_uw_standard_schwarz_gold.webp",
+    "shop": "clothing/shop/item_uw_standard_schwarz_gold.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_rotes_samtherz",
+    "alpha": "clothing/alpha/item_uw_rotes_samtherz.webp",
+    "shop": "clothing/shop/item_uw_rotes_samtherz.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_marineblau_blumenborte",
+    "alpha": "clothing/alpha/item_uw_marineblau_blumenborte.webp",
+    "shop": "clothing/shop/item_uw_marineblau_blumenborte.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_indigo_schnuerung",
+    "alpha": "clothing/alpha/item_uw_indigo_schnuerung.webp",
+    "shop": "clothing/shop/item_uw_indigo_schnuerung.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_weisse_pfotenversion",
+    "alpha": "clothing/alpha/item_uw_weisse_pfotenversion.webp",
+    "shop": "clothing/shop/item_uw_weisse_pfotenversion.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_schwarzer_katzen_cutout",
+    "alpha": "clothing/alpha/item_uw_schwarzer_katzen_cutout.webp",
+    "shop": "clothing/shop/item_uw_schwarzer_katzen_cutout.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_schwarze_spitze",
+    "alpha": "clothing/alpha/item_uw_schwarze_spitze.webp",
+    "shop": "clothing/shop/item_uw_schwarze_spitze.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_riemchen",
+    "alpha": "clothing/alpha/item_uw_riemchen.webp",
+    "shop": "clothing/shop/item_uw_riemchen.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_elfenbein_satin",
+    "alpha": "clothing/alpha/item_uw_elfenbein_satin.webp",
+    "shop": "clothing/shop/item_uw_elfenbein_satin.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_saphir_schwarz_silber",
+    "alpha": "clothing/alpha/item_uw_saphir_schwarz_silber.webp",
+    "shop": "clothing/shop/item_uw_saphir_schwarz_silber.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_amethyst_violett_gold",
+    "alpha": "clothing/alpha/item_uw_amethyst_violett_gold.webp",
+    "shop": "clothing/shop/item_uw_amethyst_violett_gold.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_elfenbein_rueschenkorsage",
+    "alpha": "clothing/alpha/item_uw_elfenbein_rueschenkorsage.webp",
+    "shop": "clothing/shop/item_uw_elfenbein_rueschenkorsage.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_schnallengewand_schwarz",
+    "alpha": "clothing/alpha/item_uw_schnallengewand_schwarz.webp",
+    "shop": "clothing/shop/item_uw_schnallengewand_schwarz.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  },
+  {
+    "item_id": "uw_elfenbein_gold_mondsichel",
+    "alpha": "clothing/alpha/item_uw_elfenbein_gold_mondsichel.webp",
+    "shop": "clothing/shop/item_uw_elfenbein_gold_mondsichel.webp",
+    "status": "LOCAL_ARCHIVE_VISUAL_QA_PENDING"
+  }
+]

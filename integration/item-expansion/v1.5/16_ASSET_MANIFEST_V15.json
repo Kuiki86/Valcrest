@@ -1,0 +1,356 @@
+[
+  {
+    "path": "assets/item-ix-a07.webp",
+    "mode": "RGBA",
+    "bytes": 426864,
+    "sha256": "b02cd781d107918c4749c2f0816c61927851d854f619034c759e507bcb64b7ec"
+  },
+  {
+    "path": "assets/item-ix-a08.webp",
+    "mode": "RGBA",
+    "bytes": 475012,
+    "sha256": "816828ea1581bdb20a9f25f7125dad5a0c8a27e4030691f147f24ed264358415"
+  },
+  {
+    "path": "assets/item-ix-h01.webp",
+    "mode": "RGBA",
+    "bytes": 485386,
+    "sha256": "8bf81381f220c801ef82c4fc4e6bfe26219fd3b6d26d12f7f35bb99c4b17444f"
+  },
+  {
+    "path": "assets/item-ix-h02.webp",
+    "mode": "RGBA",
+    "bytes": 419014,
+    "sha256": "cdb09d89077ee649ea208570597fc7801a48bc7053c9cad61a69678be993910a"
+  },
+  {
+    "path": "assets/item-ix-h04.webp",
+    "mode": "RGBA",
+    "bytes": 451468,
+    "sha256": "e9bf5959a6b2458cfe19ee7c50fd4f7ad2388d90b3654992f420858826c5d564"
+  },
+  {
+    "path": "assets/item-ix-h05.webp",
+    "mode": "RGBA",
+    "bytes": 563904,
+    "sha256": "ad870b8fab4ad2f9c2d8a086aca24b8896480694e88c785ace91abb32f58c8e8"
+  },
+  {
+    "path": "assets/item-ix-h06.webp",
+    "mode": "RGBA",
+    "bytes": 609834,
+    "sha256": "99807810f7a59f6253e6dce56eeba54ced02736dc0a6efb381073bfb89878d95"
+  },
+  {
+    "path": "assets/item-ix-h07.webp",
+    "mode": "RGBA",
+    "bytes": 570796,
+    "sha256": "d49428b00f890df8c8c9e468ddd78b52c623feaeea076817ea4af45b20c83546"
+  },
+  {
+    "path": "assets/item-ix-h08.webp",
+    "mode": "RGBA",
+    "bytes": 470626,
+    "sha256": "c8c32212740760af2f9d927a9ffa66426e9df1fb2e9e4c6eacaa17155d3fa7b4"
+  },
+  {
+    "path": "assets/item-ix-h09.webp",
+    "mode": "RGBA",
+    "bytes": 399424,
+    "sha256": "109126674456aa57803baaf4a0653b13b68dc627d4c9570e96eabcaad3c2fea1"
+  },
+  {
+    "path": "assets/item-ix-h10.webp",
+    "mode": "RGBA",
+    "bytes": 581272,
+    "sha256": "09c522622fc8c4c2192fcfd2c93fbf5460b0dc09ad763bf7d90b96d771f89c14"
+  },
+  {
+    "path": "clothing/alpha/item_unter_leinen.webp",
+    "mode": "RGBA",
+    "bytes": 191498,
+    "sha256": "16c2f7e898977b186f5219536af97877f09fbe5c6a07f5208d9ba5e49e1e3394"
+  },
+  {
+    "path": "clothing/alpha/item_uw_amethyst_violett_gold.webp",
+    "mode": "RGBA",
+    "bytes": 377916,
+    "sha256": "5dead92d9b85fe2388887f33a4cea0cf475e265403bea46aeeb21fda11d781d4"
+  },
+  {
+    "path": "clothing/alpha/item_uw_crop.webp",
+    "mode": "RGBA",
+    "bytes": 217236,
+    "sha256": "51d0a2c224d969ca9e738ac5fc90dd0ce947239cf39f4419159d45a507c2d320"
+  },
+  {
+    "path": "clothing/alpha/item_uw_elfenbein_gold.webp",
+    "mode": "RGBA",
+    "bytes": 253890,
+    "sha256": "72815f953a8fc3ad7679336277627c4c58c46bd33e37517f5f73c81b0c70ea5a"
+  },
+  {
+    "path": "clothing/alpha/item_uw_elfenbein_gold_mondsichel.webp",
+    "mode": "RGBA",
+    "bytes": 390154,
+    "sha256": "552c8854033eed6787a02f73a468e4bdf859ed6be7a349d9c661a5f3ff0b61c3"
+  },
+  {
+    "path": "clothing/alpha/item_uw_elfenbein_rueschenkorsage.webp",
+    "mode": "RGBA",
+    "bytes": 277044,
+    "sha256": "17108a081569d2e9edea575a5e605156df2a6d61b617fa9daaa0a77b89b8bfd0"
+  },
+  {
+    "path": "clothing/alpha/item_uw_elfenbein_satin.webp",
+    "mode": "RGBA",
+    "bytes": 276866,
+    "sha256": "b255412c5d419ca7cd82c8b70a5e0c3225db457d42b25f373306adfb953d8541"
+  },
+  {
+    "path": "clothing/alpha/item_uw_gothic_schwarz.webp",
+    "mode": "RGBA",
+    "bytes": 222310,
+    "sha256": "2c45df4d95d462c92a39187248fac549e745b422940fcb2bd0511b275cd9bf0b"
+  },
+  {
+    "path": "clothing/alpha/item_uw_indigo_schnuerung.webp",
+    "mode": "RGBA",
+    "bytes": 133554,
+    "sha256": "455cd4aae314e8aaa37b3b946aea036cd394b382f9f4f4f2ba82b76e6e4e66e3"
+  },
+  {
+    "path": "clothing/alpha/item_uw_lavendel.webp",
+    "mode": "RGBA",
+    "bytes": 324466,
+    "sha256": "a73a7b9dce029f18a006ed150f0da6486e4ca3214496056755808b930c4624b7"
+  },
+  {
+    "path": "clothing/alpha/item_uw_marineblau_blumenborte.webp",
+    "mode": "RGBA",
+    "bytes": 154726,
+    "sha256": "f5029f9e4cf190a8abc7c794edb0fdfc75cd9153cebb2599d3a1883bb117c541"
+  },
+  {
+    "path": "clothing/alpha/item_uw_nachtblau.webp",
+    "mode": "RGBA",
+    "bytes": 278900,
+    "sha256": "c2ef094bca35605440c1f06dc822e90e86e7d56b19d95842c2c2ed82d8154ffd"
+  },
+  {
+    "path": "clothing/alpha/item_uw_riemchen.webp",
+    "mode": "RGBA",
+    "bytes": 174306,
+    "sha256": "87147e296d3eeb09612cf7a59b1d192f56ecbaa67bfebd7815e7a495747ef862"
+  },
+  {
+    "path": "clothing/alpha/item_uw_rotes_samtherz.webp",
+    "mode": "RGBA",
+    "bytes": 245920,
+    "sha256": "fe05a7a41af135643ab9c7bc59dd19932594f12526cdafc61413a778f40c7033"
+  },
+  {
+    "path": "clothing/alpha/item_uw_saphir_schwarz_silber.webp",
+    "mode": "RGBA",
+    "bytes": 237744,
+    "sha256": "dc22d951912b0cff419c088858df1b5a24e33b2c5ee3079ea17a9beeaeb66a1c"
+  },
+  {
+    "path": "clothing/alpha/item_uw_schnallengewand_schwarz.webp",
+    "mode": "RGBA",
+    "bytes": 236068,
+    "sha256": "b919a9f5f532bcd975ea17e3e46476fda67644bb1c91cacc195c5d183f045559"
+  },
+  {
+    "path": "clothing/alpha/item_uw_schwarz_gold.webp",
+    "mode": "RGBA",
+    "bytes": 335356,
+    "sha256": "9c27407fd5b7c9c0b2638cbe535b2c0026d3fb3d5326058b782963a5cb855294"
+  },
+  {
+    "path": "clothing/alpha/item_uw_schwarze_spitze.webp",
+    "mode": "RGBA",
+    "bytes": 233548,
+    "sha256": "2c6eefac715547f2f7d68dc6fa3eacf6c86cffaa0d5dd11bb97b67d2dcd70500"
+  },
+  {
+    "path": "clothing/alpha/item_uw_schwarzer_katzen_cutout.webp",
+    "mode": "RGBA",
+    "bytes": 148084,
+    "sha256": "173da79f2e9eb891cc521e170fc32d6b09461c76809d3d8ced81269a6fe26c74"
+  },
+  {
+    "path": "clothing/alpha/item_uw_schwarzer_neckholder.webp",
+    "mode": "RGBA",
+    "bytes": 142878,
+    "sha256": "66e7e1d41cc529f7f65ac14fdd1e14cd5544487e1e0947d1aeb81507b492a774"
+  },
+  {
+    "path": "clothing/alpha/item_uw_standard_schwarz_gold.webp",
+    "mode": "RGBA",
+    "bytes": 220132,
+    "sha256": "8c407fbd7e1f99fb12753d4ecf68b0f18a7df245e079282218b2b4980ce523bc"
+  },
+  {
+    "path": "clothing/alpha/item_uw_weinrot.webp",
+    "mode": "RGBA",
+    "bytes": 175836,
+    "sha256": "5eba44f7b06efa88699b44740bd093e53b6161fa39a3df978f42eb10878d7cb5"
+  },
+  {
+    "path": "clothing/alpha/item_uw_weisse_pfotenversion.webp",
+    "mode": "RGBA",
+    "bytes": 150688,
+    "sha256": "959b2f4e396a4f3b04a9b3697032c3b4a1389868c8f446f157cb65247192960c"
+  },
+  {
+    "path": "clothing/alpha/item_uw_weisse_rueschen.webp",
+    "mode": "RGBA",
+    "bytes": 164990,
+    "sha256": "5bd3fa30b1431bcb67814b225bc63567d077148996de1988f423b8a0f81f4616"
+  },
+  {
+    "path": "clothing/shop/item_unter_leinen.webp",
+    "mode": "RGB",
+    "bytes": 248730,
+    "sha256": "c4817f7bd958d5171d01646be7d80c34a71098820d3837cab3e3c6680ef54072"
+  },
+  {
+    "path": "clothing/shop/item_uw_amethyst_violett_gold.webp",
+    "mode": "RGB",
+    "bytes": 409944,
+    "sha256": "4461ba7eae96edfc073f55160f0b7a53aae88e81723821177f46c138cb14b2bf"
+  },
+  {
+    "path": "clothing/shop/item_uw_crop.webp",
+    "mode": "RGB",
+    "bytes": 244244,
+    "sha256": "73885909ae260a748096af5f35a958352b7a9b69dd64e5f40b53df2ec27205ed"
+  },
+  {
+    "path": "clothing/shop/item_uw_elfenbein_gold.webp",
+    "mode": "RGB",
+    "bytes": 311010,
+    "sha256": "ebc61b967d66fa7e216a4f254d9df6a8e33db0159496e5d82eed12f537ba8df1"
+  },
+  {
+    "path": "clothing/shop/item_uw_elfenbein_gold_mondsichel.webp",
+    "mode": "RGB",
+    "bytes": 439066,
+    "sha256": "dab1e9eb4fb4f42b71c2a0c2857f074ce24afacb850258a4f8095c3ca8e9b82d"
+  },
+  {
+    "path": "clothing/shop/item_uw_elfenbein_rueschenkorsage.webp",
+    "mode": "RGB",
+    "bytes": 383450,
+    "sha256": "a2a52d738a3ff41754d2f5052fc4e3574c85412ba4868e9c0339f6213104094f"
+  },
+  {
+    "path": "clothing/shop/item_uw_elfenbein_satin.webp",
+    "mode": "RGB",
+    "bytes": 345556,
+    "sha256": "7573ceeb700c5dc348a6a5fa7a67e8fd220432e2661a8447efc47a28e59f428d"
+  },
+  {
+    "path": "clothing/shop/item_uw_gothic_schwarz.webp",
+    "mode": "RGB",
+    "bytes": 293380,
+    "sha256": "27188145811fb4639d9473567e8922a6fe4c987135b4999b92512cdfbb2e961a"
+  },
+  {
+    "path": "clothing/shop/item_uw_indigo_schnuerung.webp",
+    "mode": "RGB",
+    "bytes": 257538,
+    "sha256": "8ce48b34f95030ca1caaff34be94e15a7bd63eec5f3c1c1481e8ada8d6648f79"
+  },
+  {
+    "path": "clothing/shop/item_uw_lavendel.webp",
+    "mode": "RGB",
+    "bytes": 364274,
+    "sha256": "f7773a043d327065b52f807c201b7b2a45935e411ea0e1398ed8ec61f9dce597"
+  },
+  {
+    "path": "clothing/shop/item_uw_marineblau_blumenborte.webp",
+    "mode": "RGB",
+    "bytes": 287156,
+    "sha256": "64c88ca6a2d0d880fdca5a28a52f0fd8ed2de938d9ec76751156e39de447ab2a"
+  },
+  {
+    "path": "clothing/shop/item_uw_nachtblau.webp",
+    "mode": "RGB",
+    "bytes": 368478,
+    "sha256": "98695330d94f46974784e7422bbea738b7ce83d69a1918bf5d21d6c42fd5ac1d"
+  },
+  {
+    "path": "clothing/shop/item_uw_riemchen.webp",
+    "mode": "RGB",
+    "bytes": 257902,
+    "sha256": "6ce7b2441d26e38c69221c748bc1a16258efd7bc3c977c086e9ca7549ad75d5a"
+  },
+  {
+    "path": "clothing/shop/item_uw_rotes_samtherz.webp",
+    "mode": "RGB",
+    "bytes": 331080,
+    "sha256": "4c0f360591d08849ea45b6ad74710978e27ab81d0b2530407d3a64287196e8c1"
+  },
+  {
+    "path": "clothing/shop/item_uw_saphir_schwarz_silber.webp",
+    "mode": "RGB",
+    "bytes": 369852,
+    "sha256": "b7e39a757288f1a720cc3263adeda8480914403097d60a73939ac4f6fbae0a81"
+  },
+  {
+    "path": "clothing/shop/item_uw_schnallengewand_schwarz.webp",
+    "mode": "RGB",
+    "bytes": 343616,
+    "sha256": "d1ebf401e3e4b0419c09f81f89a107314236b208be6fbda34123c365dc063336"
+  },
+  {
+    "path": "clothing/shop/item_uw_schwarz_gold.webp",
+    "mode": "RGB",
+    "bytes": 391018,
+    "sha256": "c625753029031473e301c8f368793f35ec887c2691d3ac367ba228f872572c0c"
+  },
+  {
+    "path": "clothing/shop/item_uw_schwarze_spitze.webp",
+    "mode": "RGB",
+    "bytes": 301122,
+    "sha256": "4cf790ae1b5018dd7c4624c6d6a53526636431dbfe6ff3d640695b41558a97ae"
+  },
+  {
+    "path": "clothing/shop/item_uw_schwarzer_katzen_cutout.webp",
+    "mode": "RGB",
+    "bytes": 322070,
+    "sha256": "0f3f351de13424377cac11b50c1658007953d59b0a6168de6c8b43eba04a17aa"
+  },
+  {
+    "path": "clothing/shop/item_uw_schwarzer_neckholder.webp",
+    "mode": "RGB",
+    "bytes": 304598,
+    "sha256": "0ea222a5421671659b9ad10dab7302e53e4d42ca4ac44ff028312dc0e9fdc591"
+  },
+  {
+    "path": "clothing/shop/item_uw_standard_schwarz_gold.webp",
+    "mode": "RGB",
+    "bytes": 331390,
+    "sha256": "704871bf7ab2b01b95a5a1b2033a55229c7c98df51edec4c15894e9cc1b6a7dd"
+  },
+  {
+    "path": "clothing/shop/item_uw_weinrot.webp",
+    "mode": "RGB",
+    "bytes": 286104,
+    "sha256": "113a8ff567e282bfb34ca32e9db59962156b5e8f0f0f9e83b4f2a1ead04ad428"
+  },
+  {
+    "path": "clothing/shop/item_uw_weisse_pfotenversion.webp",
+    "mode": "RGB",
+    "bytes": 340738,
+    "sha256": "58367f58c9398eff6a4b9d0330a6f6be2af75e3521805032e44aa3ccdfa8ef7a"
+  },
+  {
+    "path": "clothing/shop/item_uw_weisse_rueschen.webp",
+    "mode": "RGB",
+    "bytes": 308600,
+    "sha256": "a29d8438f6cc429d569f096a4e71d66da6aa1d5fdd9684caa9f7d4d71d78ae63"
+  }
+]

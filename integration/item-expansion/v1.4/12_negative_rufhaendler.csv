@@ -1,0 +1,11 @@
+design_id,name,bezirk,ort_neu,positive_fraktion,min_ruf,negative_fraktion,max_ruf,sortiment
+SM13,Rabenhändler Veyk,gosse,Rabenversteck,Schattenhand,30,Krone,-20,"Attentäterwaffen, Schattenrüstungen"
+SM14,Die verbannte Magistra,tiefe,Versteck der Magistra,Kult der Tiefe,30,Akademie,-30,Verbotene Artefakte und Magie
+SM15,Bruder Malachias,tiefe,Verborgene Krypta,Kult der Tiefe,20,Kirche der Zwölf,-25,"Blutmagie, verfluchte Relikte"
+SM16,Der abtrünnige Waffenschmied,messing,Versteckte Schmiede,Messinggilde,30,Silberne Lanze,-20,Experimentelle Waffen und Rüstungen
+SM17,Kapitänin Nachtflut,hafen,Schmugglerkai,Schattenhand,30,Händlerbund,-20,"Schmuggelware, exotische Gewänder"
+SM18,Die Dornenhexe,hain,Dornenlichtung,Druidenkreis,30,Messinggilde,-25,"Naturartefakte, seltene Gifte"
+SM19,Der gefallene Hofschneider,gosse,Verstecktes Atelier,Händlerbund,20,Krone,-30,Exklusive Unter- und Festgewänder
+SM20,Der Freischärler,steinbezirk,Widerstandsversteck,Bürgerschaft,30,Krone,-30,Widerstandsausrüstung
+SM21,Der königliche Schatten,kronhuegel,Verdecktes Kontor,Krone,40,Schattenhand,-25,"Spionageartefakte, Präzisionswaffen"
+SM22,Inquisitor Valerius,tempel,Inquisitionskammer,Kirche der Zwölf,40,Kult der Tiefe,-30,"Heilige Waffen, Schutzartefakte"
