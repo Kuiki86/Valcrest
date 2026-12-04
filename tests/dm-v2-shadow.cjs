@@ -47,3 +47,15 @@ assert.equal(run("tx('dm:3',{},()=>{S.coins+=9;throw Error('test')},{rev:1}).sta
 assert.equal(run('S.coins'),12);
 assert.equal(run('S.persist.revision'),1);
 console.log('Actual host transaction function: replay, conflict, stale revision, rollback passed.');
+
+const sip=require('../data/dm-v2-sip.js');
+const brann={Brann:{rel:20}};
+assert.deepEqual(sip.reconcile([{name:'Meister Brann',rel:2}],brann),[{name:'Brann',rel:2}]);
+assert.deepEqual(sip.reconcile([{name:'brann'}],brann),[{name:'Brann'}]);
+assert.deepEqual(sip.reconcile([{name:'Brann'},{name:'Meister Brann'}],brann),[]);
+assert.deepEqual(sip.reconcile([{name:'MEISTER BRANN'}],{Brann:{},'Meister Brann':{}}),[]);
+assert.deepEqual(sip.reconcile([{name:'__proto__'},{name:'constructor'},{name:'prototype'}],{}),[]);
+assert.deepEqual(sip.reconcile([{name:'Neue Figur'}],brann),[{name:'Neue Figur'}]);
+assert.deepEqual(brann,{Brann:{rel:20}});
+assert(html.includes('ValcrestSIP.reconcile(j.npcs,S.npcs)'));
+console.log('SIP regression passed.');
