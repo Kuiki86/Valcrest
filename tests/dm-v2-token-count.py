@@ -101,6 +101,10 @@ def measure(fixtures,encoding):
                        id_enum_net_saved=row["schema"]-full,
                        id_enum_raw_saved=row["schema"]-raw,
                        id_enum_legend_overhead=full-raw)
+        if f.get("drr_probe"):
+            p=f["drr_probe"]
+            row["drr_costs"]={k:count(enc,v) for k,v in p.items()}
+            row["drr_calls"]={k:len(v) if isinstance(v,list) else 1 for k,v in p.items()}
         rows.append(row)
         cohorts[cohort].append(row)
     if not rows: raise ValueError("No fixtures")
@@ -166,6 +170,14 @@ def measure(fixtures,encoding):
         for key in ("id_enum_full","id_enum_without_legend","id_enum_net_saved","id_enum_raw_saved","id_enum_legend_overhead"):
             report[key+"_mean"]=round(statistics.mean(r[key] for r in ids),3)
         report["id_enum_without_legend_note"]="Diagnostic only: not a self-contained prompt."
+    drr=[r for r in rows if "drr_costs" in r]
+    if drr:
+        report["drr_probe"]={"cases":len(drr),"scope":"Simulated requests only; excludes outputs, API framing, and provider cache discounts.",
+            "mean_tokens":{k:round(statistics.mean(r["drr_costs"][k] for r in drr),3) for k in drr[0]["drr_costs"]},
+            "calls":drr[0]["drr_calls"]}
+        d=report["drr_probe"]["mean_tokens"]
+        extra=d["retrieval"]-d["offered"]
+        report["drr_probe"]["break_even_retrieval_rate_vs_eager"]=(round((d["eager"]-d["offered"])/extra,6) if extra>0 else None)
     report["cohorts"]={}
     for name,group in cohorts.items():
         stats={"cases":len(group)}
