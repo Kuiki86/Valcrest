@@ -80,7 +80,7 @@ for(const origin of ['gosse','novize','knappe']){
   const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
   if(!base.length)throw Error('Empty host prompt');
   if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
-  result.push({id:origin+'-'+label,cohort:label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
+  result.push({id:origin+'-'+label,cohort:label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
 globalThis.captureResult=result;
@@ -95,6 +95,29 @@ for(const [id,old,next] of rules){
 assert.equal(compact('Unbekannter Text').prompt,'Unbekannter Text');
 const {select}=require('./dm-v21-context.cjs');
 const {modular}=require('./dm-v21-schema.cjs');
+const {entries,createRegistry,registry}=require('./dm-v21-id-registry.cjs');
+assert.equal(entries.length,67);
+assert.throws(()=>createRegistry([['loc001','a'],['loc001','b']]));
+assert.throws(()=>createRegistry([['loc001','a'],['loc002','a']]));
+assert.throws(()=>createRegistry([['loc000','a']]));
+assert.equal(registry.decode('fac','loc001'),null);
+assert.equal(registry.decode('loc','loc999'),null);
+assert.equal(registry.encode('loc','unknown'),null);
+for(const [id,key] of entries){
+ const ns=id.slice(0,3);
+ assert.equal(registry.encode(ns,key),id);
+ assert.equal(registry.decode(ns,id),key);
+}
+const reversed=createRegistry([...entries].reverse());
+for(const [id,key] of entries)assert.equal(reversed.encode(id.slice(0,3),key),id);
+for(const f of sandbox.captureResult){
+ for(const [ns,keys] of Object.entries(f.registry_keys)){
+  const known=entries.filter(([id])=>id.startsWith(ns)).map(([,key])=>key).sort();
+  assert.deepEqual(known,Array.from(keys).sort(),'Registry drift: '+ns);
+  const legend=registry.legend(ns,keys);
+  assert.deepEqual(legend.map(([id])=>registry.decode(ns,id)),Array.from(keys));
+ }
+}
 const {referenceConsequences}=require('./dm-v21-consequences.cjs');
 assert.equal(referenceConsequences('Unbekannter Text',[]).references,0);
 const {dedupeMemory,packMemory,encodeRuns,decodeRuns}=require('./dm-v21-memory.cjs');
