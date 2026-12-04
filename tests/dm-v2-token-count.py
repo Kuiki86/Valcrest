@@ -42,9 +42,13 @@ def measure(fixtures,encoding):
     mission_sections=defaultdict(int)
     mission_active=defaultdict(int)
     experimental_rule_hits=defaultdict(int)
+    cohorts=defaultdict(list)
+    cohort_missions=defaultdict(lambda:defaultdict(int))
+    cohort_active=defaultdict(lambda:defaultdict(int))
     for f in fixtures:
         a=count(enc,f["baseline"]); b=count(enc,f["candidate"])
-        row={"id":f["id"],"baseline":a,"candidate":b,"saved":a-b,
+        cohort=f.get("cohort","unspecified")
+        row={"id":f["id"],"cohort":cohort,"baseline":a,"candidate":b,"saved":a-b,
              "reduction_pct":round(100*(a-b)/a,3) if a else None}
         if "original" in f: row["original"]=count(enc,f["original"])
         for section,tokens in profile(enc,f["candidate"]).items(): sections[section]+=tokens
@@ -60,6 +64,8 @@ def measure(fixtures,encoding):
             for name,part in f["mission_sections"].items():
                 mission_sections[name]+=count(enc,part)
                 mission_active[name]+=int(bool(part))
+                cohort_missions[cohort][name]+=count(enc,part)
+                cohort_active[cohort][name]+=int(bool(part))
         if "experimental" in f:
             e=count(enc,f["experimental"])
             row.update(experimental=e,experimental_saved_vs_v2=b-e,
@@ -77,6 +83,7 @@ def measure(fixtures,encoding):
             row.update(schema=v,schema_saved=row["contextual"]-v,
                        schema_optional_fields=len(f["schema_fields"]))
         rows.append(row)
+        cohorts[cohort].append(row)
     if not rows: raise ValueError("No fixtures")
     a=sum(r["baseline"] for r in rows); b=sum(r["candidate"] for r in rows)
     report={"encoding":encoding,"scope":"prompt text only; excludes provider message framing and output",
@@ -119,6 +126,17 @@ def measure(fixtures,encoding):
                       schema_max=max(r["schema"] for r in schema),
                       schema_saved_total=sum(r["schema_saved"] for r in schema),
                       schema_reduction_vs_baseline_pct=round(100*(a-v)/a,3) if a else None)
+    report["cohorts"]={}
+    for name,group in cohorts.items():
+        stats={"cases":len(group)}
+        for variant in ("baseline","candidate","experimental","contextual","schema"):
+            if all(variant in r for r in group):
+                values=[r[variant] for r in group]
+                stats[variant+"_mean"]=round(statistics.mean(values),3)
+                stats[variant+"_max"]=max(values)
+        stats["mission_sections_before_slim"]=dict(sorted(cohort_missions[name].items(),key=lambda x:-x[1]))
+        stats["mission_active_cases"]=dict(cohort_active[name])
+        report["cohorts"][name]=stats
     return report
 if __name__=="__main__":
     p=argparse.ArgumentParser()
