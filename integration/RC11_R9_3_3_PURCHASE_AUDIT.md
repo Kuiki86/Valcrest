@@ -33,7 +33,7 @@ The test additionally requires the preview to call `canAcquire` and disable `buy
 - **Not covered yet:** Full browser DOM click-through, asynchronous transaction races, shop changes *after* initial availability check, runtime asset presentation.
 
 ## Acceptance gate
-Do **not** merge to main solely on syntax or static inspection. A green run of all three scripts plus an end-to-end browser purchase/preview check is needed. The live purchase action uses merchant availability, RC11 eligibility, UID, price, funds and the `txUI` wrapper; if inventory or shop state can mutate during callbacks, re-check on final commit.
+Do **not** merge to main solely on syntax or static inspection. A green run of all three scripts plus an end-to-end browser purchase/preview check is needed. The live purchase action uses merchant availability, RC11 eligibility, UID, price, funds and the `txUI` wrapper; merchant and location are rechecked inside the transaction callback; inventory identity, price and funds remain rechecked there.
 
 ## Parallel work
-UI 2.0 may continue separately. Keep shared purchasing enforcement in the host, never in the preview alone. Update this audit with test logs and workflow links after execution.
+UI 2.0 may continue separately. Keep shared purchasing enforcement in the host, never in the preview alone. Keep this audit synchronized with subsequent CI evidence; do not merge until the latest suite and browser flow are green.
