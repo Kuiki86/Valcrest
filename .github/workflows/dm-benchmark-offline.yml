@@ -60,6 +60,9 @@ jobs:
       - name: Grouped consequence encoding
         if: always()
         run: node benchmarks/dm/kog-grouped.mjs
+      - name: Audit original DM prompts
+        if: always()
+        run: node benchmarks/dm/prompt-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -70,5 +73,6 @@ jobs:
             dm-kog-stress-report.json
             dm-kog-overflow-report.json
             dm-kog-grouped-report.json
+            dm-prompt-audit.json
             dm-kog-retrieval-report.json
           if-no-files-found: warn
