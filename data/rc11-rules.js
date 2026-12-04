@@ -74,5 +74,33 @@ function armorDamageFactor(items,{element,conditions={},spell=false,hp,maxHp}={}
  return 1+pct/100;
 }
 
-root.VC_RC11=Object.freeze({get,canAcquire,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+
+// Phase 3C: combat-scoped, serializable activation ledger.
+// No mutation on failed eligibility; no implicit recursive activation.
+function activationPlan(ledger,{id,uid,round,cost=0,mana=0,root,manual=true,legal=true,cooldown=null}={}){
+ if(!id||!uid||!root||!Number.isInteger(round)||round<1||!Number.isInteger(cost)||cost<0||!Number.isFinite(mana)||mana<cost||!manual||!legal)return null;
+ if(cooldown!==null&&(!Number.isInteger(cooldown)||cooldown<1))return null;
+ const key=id+":"+uid,prev=ledger&&Object.prototype.hasOwnProperty.call(ledger,key)?ledger[key]:null;
+ if(prev&&(cooldown===null||round-prev.round<cooldown||prev.roots.includes(root)))return null;
+ return {key,entry:{round,roots:[...(prev?.roots||[]),root]},cost};
+}
+function hexCharge(old,element){
+ const charges=Array.isArray(old)?old.slice():[];
+ if(charges.length>=3||!magicalElements.includes(element))return charges;
+ return [...charges,element];
+}
+function hexDischarge(charges,choose){
+ if(!Array.isArray(charges)||charges.length!==3||!charges.every(e=>magicalElements.includes(e)))return null;
+ const counts=Object.fromEntries(charges.map(e=>[e,charges.filter(x=>x===e).length]));
+ const majority=charges.find(e=>counts[e]>=2);
+ const element=majority||choose([...charges]);
+ return charges.includes(element)?{element,remaining:[]}:null;
+}
+function hexManaPlan(cost,mana,charges){
+ if(!Number.isInteger(cost)||cost<0||!Number.isFinite(mana)||mana<0||!Array.isArray(charges)||charges.length>3||!charges.every(e=>magicalElements.includes(e)))return null;
+ const used=Math.min(cost,charges.length),pay=cost-used;
+ return mana>=pay?{pay,used,remaining:charges.slice(used)}:null;
+}
+
+root.VC_RC11=Object.freeze({get,canAcquire,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
