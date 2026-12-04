@@ -1,0 +1,40 @@
+// Offline host prompt capture: executes actual game code, never a provider.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const sandbox={console:{log(){},warn(){},error(){}},localStorage:{getItem(){return null},setItem(){},removeItem(){}},document:{addEventListener(){},removeEventListener(){},querySelector(){return null},querySelectorAll(){return []}},navigator:{},location:{protocol:'file:',href:'file:///index.html'},addEventListener(){},removeEventListener(){},setTimeout(){return 0},clearTimeout(){},setInterval(){return 0},clearInterval(){},TextEncoder,TextDecoder,URL,structuredClone,fetch(){throw Error('Network forbidden in offline benchmark')}};
+sandbox.window=sandbox; sandbox.self=sandbox;
+vm.createContext(sandbox);
+vm.runInContext('let seed=123456; Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);',sandbox);
+for(const m of html.matchAll(/<script\s+src="([^"]+)"[^>]*><\/script>/g)){
+ if(!m[1].startsWith('data/'))throw Error('Unexpected external script');
+ vm.runInContext(fs.readFileSync(m[1],'utf8'),sandbox,{filename:m[1]});
+}
+const start=html.indexOf('/* ============ Helfer ============ */');
+const end=html.indexOf('/* ============ Start ============ */',start);
+assert(start>=0&&end>start);
+const host=html.slice(start,end);
+const harness=`
+save=()=>{};render=()=>{};dm=()=>{throw Error('DM invocation forbidden')};
+const result=[];
+for(const origin of ['gosse','novize','knappe']){
+ for(const [label,action] of [
+ ['explore',{kind:'free',text:'Ich erkunde die Umgebung.'}],
+ ['trade',{kind:'free',text:'Ich frage nach dem Preis eines Heiltranks.'}],
+ ['dialogue',{kind:'free',text:'Ich erkundige mich nach dem verschwundenen Boten.'}],
+ ['work',{kind:'work',text:'Ich helfe in der Werkstatt.',_sbr:{kind:'work',paid:100}}]
+ ]){
+  // newGame can invoke dm('start'); suppress that initialization only.
+  dm=()=>{};newGame({origin,name:'Benchmark',gender:'m',mature:false,st:Object.fromEntries(ST.map(k=>[k,12])),skills:[]});dm=()=>{throw Error('DM invocation forbidden')};
+  if(label==='dialogue'){S.memory=Array.from({length:20},(_,i)=>'Erinnerung '+i+': Der Bote kennt einen Zugang zur alten Zisterne.');}
+  const base=buildPrompt(action),sbr=ValcrestSBR.rules(action),ncl=ValcrestNCL.rules;
+  const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
+  if(!base.length)throw Error('Empty host prompt');
+  result.push({id:origin+'-'+label,baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized});
+ }
+}
+globalThis.captureResult=result;
+`;
+vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
+assert.equal(sandbox.captureResult.length,12);
+fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
+console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
