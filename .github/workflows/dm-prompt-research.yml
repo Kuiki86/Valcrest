@@ -13,6 +13,7 @@ on:
       - 'benchmarks/dm/sbr-transaction.mjs'
       - 'benchmarks/dm/wire.mjs'
       - 'benchmarks/dm/combined.mjs'
+      - 'benchmarks/dm/model-pilot*.mjs'
       - '.github/workflows/dm-prompt-research.yml'
   workflow_dispatch:
 permissions:
@@ -54,6 +55,10 @@ jobs:
         run: node benchmarks/dm/runtime.mjs capture
       - run: node benchmarks/dm/module-profile.mjs
       - run: node benchmarks/dm/base-sections.mjs
+      - name: Generate blinded actual model pilot
+        run: node benchmarks/dm/model-pilot.mjs
+      - name: Smoke-test model evaluation harness
+        run: node benchmarks/dm/model-pilot-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -71,3 +76,6 @@ jobs:
             dm-sbr-transaction-report.json
             dm-wire-report.json
             dm-combined-report.json
+            dm-model-pilot/**
+            dm-model-pilot-key.json
+            dm-model-pilot-smoke-report.json
