@@ -15,5 +15,41 @@ const catalog=[{"id":"IX-A01","author_id":"A01","name":"Arkaner Akkumulator","ra
 const byId=Object.fromEntries(catalog.map(x=>[x.id,x]));
 function get(id){return Object.prototype.hasOwnProperty.call(byId,id)?JSON.parse(JSON.stringify(byId[id])):null}
 function canAcquire(id){return Boolean(get(id)?.acquisitionEnabled)}
-root.VC_RC11=Object.freeze({get,canAcquire,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+
+// Phase 3B: pure passive modifier projection. No item acquisition or combat triggers.
+const magicalElements=["feuer","frost","blitz","erde","wind","natur","licht","schatten","blut","leere","arkan"];
+const passiveTable={
+ "IX-B01":{elRes:{phys:5}},
+ "IX-B02":{elRes:{licht:10,schatten:10}},
+ "IX-B04":{mana:4},
+ "IX-B05":{check:{Heimlichkeit:2},elRes:{schatten:15}},
+ "IX-B06":{elRes:{feuer:20}},
+ "IX-B07":{elRes:{frost:25},init:-1},
+ "IX-B08":{elRes:{blitz:15},init:2},
+ "IX-B09":{elRes:{erde:20}},
+ "IX-B10":{elRes:{natur:20}},
+ "IX-B11":{elRes:{wind:15},init:1},
+ "IX-B12":{elRes:{schatten:20},elPct:{licht:15}},
+ "IX-B13":{elRes:{blut:20}},
+ "IX-B14":{init:1},
+ "IX-B15":{check:{Wahrnehmung:2}},
+ "IX-B16":{elRes:{phys:10,...Object.fromEntries(magicalElements.map(e=>[e,10]))},init:-2},
+ "IX-B22":{elRes:{phys:15}},
+ "IX-B23":{mana:5,elPctAll:10},
+ "IX-B24":{init:2}
+};
+function passiveEffects(id){return Object.prototype.hasOwnProperty.call(passiveTable,id)?JSON.parse(JSON.stringify(passiveTable[id])):{}}
+function passiveModifiers(items){
+ const seen=new Set(),out=[];
+ for(const it of items||[]){
+  if(!it||it.placed!==true||typeof it.uid!=="string"||!it.uid||seen.has(it.uid))continue;
+  if(!Object.prototype.hasOwnProperty.call(passiveTable,it.def))continue;
+  seen.add(it.uid);out.push({uid:it.uid,id:it.def,fx:passiveEffects(it.def)});
+ }return out;
+}
+// Context-specific effects stay separate from unconditional addFx projection.
+// Heavy armor classification, poison resistance, chronomancy, spell-only damage,
+// healing rounding, and event windows require explicit host mapping.
+
+root.VC_RC11=Object.freeze({get,canAcquire,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
