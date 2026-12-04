@@ -1,0 +1,16 @@
+name: RC11 purchase regression
+on:
+  push:
+    branches: [integration/rc11-r9-3-4-ui-regression]
+permissions:
+  contents: read
+jobs:
+  purchase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/rc11-purchase-regression.cjs
