@@ -63,6 +63,11 @@ jobs:
       - name: Audit original DM prompts
         if: always()
         run: node benchmarks/dm/prompt-audit.mjs
+      - name: Semantic ID protocol research
+        if: always()
+        run: |
+          npm install --no-save --package-lock=false js-tiktoken@1.0.21
+          node benchmarks/dm/sip.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -74,5 +79,6 @@ jobs:
             dm-kog-overflow-report.json
             dm-kog-grouped-report.json
             dm-prompt-audit.json
+            dm-sip-report.json
             dm-kog-retrieval-report.json
           if-no-files-found: warn
