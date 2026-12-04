@@ -37,3 +37,21 @@ Do **not** merge to main solely on syntax or static inspection. A green run of a
 
 ## Parallel work
 UI 2.0 may continue separately. Keep shared purchasing enforcement in the host, never in the preview alone. Keep this audit synchronized with subsequent CI evidence; do not merge until the latest suite and browser flow are green.
+
+## R9.3.5 CI evidence — preview and persistence
+
+- GitHub Actions [run 47448089178](https://github.com/Kuiki86/Valcrest/actions/runs/47448089178), job `rc11`, Node.js 22.
+- **10/10** production purchase action regression checks passed.
+- **11/11** production preview and saveGuard assertions passed. Preview checks cover blocked RC11, absent RC11 module, explicitly permitted acquisition, insufficient funds, normal items, missing stock, and unavailable merchant. SaveGuard checks newer/equal/older revision and different run ID.
+- **37/37** RC11 rule tests passed.
+- **63/63** host tests passed, including **50,000** deterministic stress iterations.
+- The purchase preview tests render actual `vcShopPreview` output with injected dependencies; **they are not real browser clicking tests**.
+- `saveGuard` protects against overwriting a **newer already-persisted revision from the same run**, but does not atomically serialize concurrent transactions across tabs. Equal revisions and distinct run IDs intentionally pass this check; a true cross-tab race requires a separate locking or conflict-resolution protocol.
+- The tested branch remains `ui/integration-main-v2`; `main` is unaffected.
+
+### Remaining release gates
+
+1. Browser end-to-end test loading the actual game and clicking purchase controls.
+2. Multi-tab concurrency/conflict resolution beyond the current revision guard.
+3. Reconcile integration branch with new `main` commits and parallel UI 2.0 without overwriting either implementation.
+4. Verify asset URLs and availability for RC11 merchant entries after integration.
