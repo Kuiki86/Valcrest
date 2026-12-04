@@ -8,6 +8,15 @@ const {chromium}=require('playwright');
   for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
    const context=await browser.newContext({viewport,serviceWorkers:'block'});
    await context.route('**/*',r=>{const u=new URL(r.request().url());return u.hostname==='127.0.0.1'?r.continue():r.abort()});
+   // Inject test-only access into the served HTML, never into production files.
+   await context.route('**/index.html',async route=>{
+    const response=await route.fetch();
+    const html=await response.text();
+    const anchor='U.loading=true;render();';
+    assert.ok(html.includes(anchor));
+    const hook=`window.__vcTest={init(){newGame({name:'Regression',gender:'m',origin:'knappe',st:{STR:12,GES:12,KON:12,INT:10,WEI:10,CHA:10},skills:[],mature:false});S.day=1;S.loc='kronhuegel';H().cu=100000;S.shops[S.loc]=[makeItem('IX-B14'),makeItem('holzschild')];U.busy=false;U.screen='game';U.view='story';closeModal();modal(shopModal())},state(){return {cu:H().cu,ids:S.inv.items.map(i=>i.uid),stock:S.shops[S.loc].map(i=>({uid:String(i.uid),def:i.def,price:priceOf(i)}))}},preview(i){modal(vcShopPreview(i))},low(){H().cu=0;modal(vcShopPreview(1))}};`;
+    await route.fulfill({response,body:html.replace(anchor,hook+anchor)});
+   });
    const page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(String(e)));
    await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
@@ -19,6 +28,23 @@ const {chromium}=require('playwright');
    await page.locator('[data-a="create"]').first().click();
    await page.getByRole('heading',{name:'Dein Held'}).waitFor();
    assert.deepEqual(errors,[]);
+   await page.evaluate(()=>window.__vcTest.init());
+   const before=await page.evaluate(()=>window.__vcTest.state());
+   await page.locator('#mbox [data-a="vcShopPreview"][data-i="0"]').click();
+   const blocked=page.locator('#mbox [data-a="buy"]');
+   assert.equal(await blocked.isDisabled(),true);
+   assert.match(await page.locator('#mbox').innerText(),/Erwerbsvoraussetzungen nicht erfüllt/);
+   await page.evaluate(()=>{const b=document.querySelector('#mbox [data-a="buy"]');b.disabled=false;b.click()});
+   assert.deepEqual(await page.evaluate(()=>window.__vcTest.state()),before);
+   await page.evaluate(()=>window.__vcTest.preview(1));
+   const buy=page.locator('#mbox [data-a="buy"]');
+   assert.equal(await buy.isEnabled(),true);
+   await buy.focus();await page.keyboard.press('Enter');
+   const after=await page.evaluate(()=>window.__vcTest.state());
+   assert.equal(after.cu,before.cu-before.stock[1].price);
+   assert.equal(after.stock.length,1);
+   assert.equal(after.ids.filter(id=>String(id)===before.stock[1].uid).length,1);
+   console.log('PASS actual merchant preview, direct blocked action and keyboard purchase '+JSON.stringify(viewport));
    console.log('PASS browser boot and character creation '+JSON.stringify(viewport));
    await context.close();
   }
