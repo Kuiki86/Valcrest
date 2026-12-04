@@ -1,0 +1,26 @@
+name: RC11 purchase and host regression
+on:
+  push:
+    branches:
+      - ui/integration-main-v2
+    paths:
+      - 'tests/rc11-*.cjs'
+      - 'data/rc11-rules.js'
+      - 'index.html'
+      - '.github/workflows/rc11-regression.yml'
+  workflow_dispatch:
+jobs:
+  rc11:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Purchase protections
+        run: node tests/rc11-shop-purchase-regression.cjs
+      - name: Rules contract
+        run: node tests/rc11-rules.test.cjs
+      - name: Full host and stress
+        run: node tests/rc11-host-regression.cjs
