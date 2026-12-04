@@ -28,6 +28,8 @@ jobs:
           exit ${status:-0}
       - name: Capture actual prompts
         if: always()
+        env:
+          DM_BENCH_PROFILE: '1'
         run: node benchmarks/dm/runtime.mjs capture
       - name: Adversarial state protection audit
         if: always()
@@ -74,6 +76,9 @@ jobs:
       - name: SIP reference validation
         if: always()
         run: node benchmarks/dm/sip-validation.mjs
+      - name: Prompt component profiling
+        if: always()
+        run: node benchmarks/dm/module-profile.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -88,5 +93,6 @@ jobs:
             dm-sip-report.json
             dm-sip-real-report.json
             dm-sip-validation-report.json
+            dm-module-profile.json
             dm-kog-retrieval-report.json
           if-no-files-found: warn
