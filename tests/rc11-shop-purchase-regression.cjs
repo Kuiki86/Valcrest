@@ -1,0 +1,62 @@
+'use strict';
+// R9.3.3 — execute the actual merchant action extracted from index.html, not a copied implementation.
+const fs=require('node:fs');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const rules=fs.readFileSync(path.join(__dirname,'..','data','rc11-rules.js'),'utf8');
+const scope={};new Function('window',rules)(scope);
+const R=scope.VC_RC11;
+assert.ok(R&&typeof R.canAcquire==='function','RC11 rules must be loaded');
+// Keep the production action between its two adjacent switch labels.
+const start=html.indexOf("case 'buy':{");
+const stop=html.indexOf("case 'buyCore':",start);
+assert.ok(start>0&&stop>start,'production merchant buy action not found');
+const action=html.slice(start,stop);
+const preview=html.slice(html.indexOf('function vcShopPreview('),html.indexOf('const DISPRICE=',html.indexOf('function vcShopPreview(')));
+assert.match(preview,/VC_RC11\?\.canAcquire\(it\.def\)/,'preview RC11 gate');
+assert.match(preview,/!allowed\|\|h\.cu<p\?'disabled'/,'preview must disable blocked purchases');
+assert.match(action,/VC_RC11\?\.canAcquire\(it\.def\)/,'host RC11 gate');
+assert.match(action,/String\(it\.uid\)!==ds\.uid/,'identity gate');
+assert.match(action,/priceOf\(it\)!==Number\(ds\.price\)/,'stale price gate');
+assert.match(action,/H\(\)\.cu<priceOf\(it\)/,'funds gate');
+
+const run=new Function('ds','state','globalThis','vcTradeOpen','txUI','shopStock','S','IT','priceOf','H','toast','modal','shopModal','save','render','itemName',
+ "switch('buy'){"+action+"}");
+// No mocked purchase implementation: run executes the actual production switch case.
+let count=0;
+function test(name,options,expected){
+ const stock=[{uid:'offer-1',def:'IX-A04',price:120}],items=[],hero={cu:500};
+ let saves=0,renders=0,transactions=0,notifications=[],modalCount=0;
+ const opt={allowed:false,tradeOpen:true,uid:'offer-1',price:120,cu:500,...options};
+ hero.cu=opt.cu;
+ const it={...stock[0],def:opt.def||stock[0].def};
+ stock[0]=it;
+ const S={loc:'market',inv:{items}};
+ const IT={'IX-A04':{rc11:true},ordinary:{rc11:false}};
+ const ds={i:'0',uid:opt.uid,price:String(opt.price)};
+ const globals={VC_RC11:opt.missingRC?undefined:{canAcquire:()=>opt.allowed}};
+ const txUI=(key,identity,cb)=>{transactions++;cb()};
+ run(ds,{},globals,()=>opt.tradeOpen,txUI,()=>stock,S,IT,x=>x.price,()=>hero,
+  x=>notifications.push(x),()=>{modalCount++},()=>'',()=>{saves++},()=>{renders++},x=>x.def);
+ const bought=items.length===1;
+ assert.equal(bought,expected,name+' acquisition result');
+ assert.equal(hero.cu,expected?opt.cu-120:opt.cu,name+' money unchanged on rejected sale');
+ assert.equal(stock.length,expected?0:1,name+' stock unchanged on rejected sale');
+ assert.equal(saves,expected?1:0,name+' save count');
+ assert.equal(renders,expected?1:0,name+' render count');
+ assert.equal(transactions,opt.tradeOpen?1:0,name+' transaction wrapper');
+ count++;console.log('PASS '+name);
+}
+test('RC11 forbidden acquisition',{allowed:false},false);
+test('RC11 missing rules fail closed',{missingRC:true},false);
+test('RC11 allowed acquisition',{allowed:true},true);
+test('stale offer identity',{allowed:true,uid:'stale'},false);
+test('stale price',{allowed:true,price:119},false);
+test('insufficient funds',{allowed:true,cu:119},false);
+test('merchant unavailable',{allowed:true,tradeOpen:false},false);
+test('ordinary item unaffected',{def:'ordinary',missingRC:true},true);
+// Rules currently gate all RC11 entries: catch accidental silent release.
+assert.equal(R.canAcquire('IX-A04'),false);
+assert.equal(R.canAcquire('IX-B23'),false);
+console.log(count+' merchant action regressions passed');
