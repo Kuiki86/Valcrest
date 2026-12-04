@@ -39,6 +39,8 @@ def measure(fixtures,encoding):
     sections=defaultdict(int)
     host_sections=defaultdict(int)
     core_sections=defaultdict(int)
+    mission_sections=defaultdict(int)
+    mission_active=defaultdict(int)
     experimental_rule_hits=defaultdict(int)
     for f in fixtures:
         a=count(enc,f["baseline"]); b=count(enc,f["candidate"])
@@ -54,6 +56,10 @@ def measure(fixtures,encoding):
             for name,part in parts.items(): host_sections[name]+=count(enc,part)
             for name in ("sbr","ncl"): host_sections[name]+=count(enc,f.get(name,""))
             for name,tokens in profile(enc,parts["core_after_slim"]).items(): core_sections[name]+=tokens
+        if "mission_sections" in f:
+            for name,part in f["mission_sections"].items():
+                mission_sections[name]+=count(enc,part)
+                mission_active[name]+=int(bool(part))
         if "experimental" in f:
             e=count(enc,f["experimental"])
             row.update(experimental=e,experimental_saved_vs_v2=b-e,
@@ -77,6 +83,9 @@ def measure(fixtures,encoding):
             "cases":rows,"host_sections_baseline":dict(sorted(host_sections.items(),key=lambda x:-x[1])),
             "core_sections_baseline":dict(sorted(core_sections.items(),key=lambda x:-x[1])),
             "candidate_sections":dict(sorted(sections.items(),key=lambda x:-x[1])),
+            "mission_sections_before_slim":dict(sorted(mission_sections.items(),key=lambda x:-x[1])),
+            "mission_active_cases":dict(mission_active),
+            "mission_note":"Raw module strings before slimPrompt; not additive to final prompt.",
             "section_note":"Independent section token counts are diagnostic and need not sum to exact prompt tokens",
             "baseline_total":a,"candidate_total":b,
             "weighted_reduction_pct":round(100*(a-b)/a,3) if a else None,
