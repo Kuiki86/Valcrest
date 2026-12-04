@@ -79,6 +79,9 @@ jobs:
       - name: Prompt component profiling
         if: always()
         run: node benchmarks/dm/module-profile.mjs
+      - name: Base prompt section and compaction audit
+        if: always()
+        run: node benchmarks/dm/base-sections.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -94,5 +97,6 @@ jobs:
             dm-sip-real-report.json
             dm-sip-validation-report.json
             dm-module-profile.json
+            dm-base-sections-report.json
             dm-kog-retrieval-report.json
           if-no-files-found: warn
