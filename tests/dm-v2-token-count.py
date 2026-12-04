@@ -37,17 +37,29 @@ def measure(fixtures,encoding):
     enc=tiktoken.get_encoding(encoding)
     rows=[]
     sections=defaultdict(int)
+    host_sections=defaultdict(int)
+    core_sections=defaultdict(int)
     for f in fixtures:
         a=count(enc,f["baseline"]); b=count(enc,f["candidate"])
         row={"id":f["id"],"baseline":a,"candidate":b,"saved":a-b,
              "reduction_pct":round(100*(a-b)/a,3) if a else None}
         if "original" in f: row["original"]=count(enc,f["original"])
         for section,tokens in profile(enc,f["candidate"]).items(): sections[section]+=tokens
+        if "host_sections" in f:
+            parts=f["host_sections"]
+            base="".join(parts.values())
+            expected=base+("\n"+f["sbr"] if f.get("sbr") else "")+("\n"+f["ncl"] if f.get("ncl") else "")
+            if expected!=f["baseline"]: raise ValueError("Host section trace does not reconstruct baseline: "+f["id"])
+            for name,part in parts.items(): host_sections[name]+=count(enc,part)
+            for name in ("sbr","ncl"): host_sections[name]+=count(enc,f.get(name,""))
+            for name,tokens in profile(enc,parts["core_after_slim"]).items(): core_sections[name]+=tokens
         rows.append(row)
     if not rows: raise ValueError("No fixtures")
     a=sum(r["baseline"] for r in rows); b=sum(r["candidate"] for r in rows)
     return {"encoding":encoding,"scope":"prompt text only; excludes provider message framing and output",
-            "cases":rows,"candidate_sections":dict(sorted(sections.items(),key=lambda x:-x[1])),
+            "cases":rows,"host_sections_baseline":dict(sorted(host_sections.items(),key=lambda x:-x[1])),
+            "core_sections_baseline":dict(sorted(core_sections.items(),key=lambda x:-x[1])),
+            "candidate_sections":dict(sorted(sections.items(),key=lambda x:-x[1])),
             "section_note":"Independent section token counts are diagnostic and need not sum to exact prompt tokens",
             "baseline_total":a,"candidate_total":b,
             "weighted_reduction_pct":round(100*(a-b)/a,3) if a else None,
