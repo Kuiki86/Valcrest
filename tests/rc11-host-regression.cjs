@@ -61,6 +61,22 @@ function run(host,rules){
  check("A04 consumed unchanged",()=>order({used:true})==="far,near");
  check("A04 other event unchanged",()=>order({ev:"turn"})==="far,near");
 
+
+ const resonance=new Function("globalThis","IT","GEMS","shapeOf",line("rc11GemResonance")+";return rc11GemResonance")({VC_RC11:rc},{"IX-B19":{},juwel:{},w:{}},{ruby:["ruby","feuer"],ice:["ice","frost"],mana:["mana",null]},i=>({cells:i.cells}));
+ const base={uid:"a",def:"IX-B19",placed:true,x:0,y:0,cells:[[0,0],[1,0]]};
+ const j=(uid,x,y,g="ruby",placed=true)=>({uid,def:"juwel",placed,x,y,cells:[[0,0]],gem:{g,t:2}});
+ check("B19 geometry orthogonal",()=>resonance([base,j("b",2,0)]).has("feuer"));
+ check("B19 geometry diagonal excluded",()=>resonance([base,j("b",2,1)]).size===0);
+ check("B19 geometry unplaced excluded",()=>resonance([base,j("b",2,0,"ruby",false)]).size===0);
+ check("B19 geometry duplicate nonstacking",()=>resonance([base,j("b",2,0),j("c",0,1)]).size===1);
+ check("B19 geometry two elements",()=>resonance([base,j("b",2,0),j("c",0,1,"ice")]).size===2);
+ check("B19 geometry mundane excluded",()=>resonance([base,j("b",2,0,"mana")]).size===0);
+ check("B19 geometry inactive armor",()=>resonance([{...base,placed:false},j("b",2,0)]).size===0);
+ const lightInit=new Function(line("rc11CombatLighting")+";return rc11CombatLighting")();
+ check("B23 lighting explicit",()=>lightInit("dark").spellPenaltyPct===10);
+ check("B23 lighting neutral fallback",()=>lightInit({dark:true}).spellPenaltyPct===0);
+ check("B23 lighting integration",()=>lighting({lighting:lightInit("dark")},armor("B23")).factor===1);
+
  return results;
 }
 
