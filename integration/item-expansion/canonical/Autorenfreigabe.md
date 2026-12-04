@@ -7,3 +7,10 @@
 6. B01 12 Gold, feste Grund-RK 4, kein automatischer Seltenheits-RK-Bonus; alle anderen Eigenschaften erhalten.
 
 Diese sechs Entscheidungen überschreiben widersprechende ältere Aussagen in P01/P03/P06/P11, RC4 und RC10. Übrige technische Vorschläge bleiben Vorschläge. Kein Spielcode, keine GitHub-Änderung.
+
+## Ergänzende Autorenfreigabe – 04.12.2026
+Die im unmittelbar vorausgehenden Bericht zur gemeinsamen Hextech-Kostenberechnung genannten Entscheidungen wurden vom Autor ausdrücklich autorisiert („Ich autorisiere deine entscheidung“):
+7. Wirkungsverstärkungen von A02 und dem D01-Netzwerk werden multiplikativ kombiniert.
+8. A02 wird automatisch eingesetzt, wenn die verstärkte Aktivierung finanzierbar ist; andernfalls bleibt die normale Aktivierung möglich.
+9. A04 hat bei 0 Mana Vorrang vor A01-Akkumulatorladungen; die kostenlose Aktivierung erhält die Ladungen.
+Diese Freigabe betrifft die genannten drei Entscheidungen, nicht sämtliche noch offenen Trigger-, UI- oder Host-Abnahmepunkte. Die Erwerbssperren bleiben bestehen.
