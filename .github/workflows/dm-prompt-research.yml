@@ -9,6 +9,7 @@ on:
       - 'benchmarks/dm/drr-challenge.mjs'
       - 'benchmarks/dm/pcr-family.mjs'
       - 'benchmarks/dm/pcr-holdout.mjs'
+      - 'benchmarks/dm/sbr.mjs'
       - '.github/workflows/dm-prompt-research.yml'
   workflow_dispatch:
 permissions:
@@ -33,6 +34,8 @@ jobs:
         run: node benchmarks/dm/pcr-family.mjs
       - name: Frozen predictor holdout
         run: node benchmarks/dm/pcr-holdout.mjs
+      - name: Structured state routing and proposal validation
+        run: node benchmarks/dm/sbr.mjs
       - name: DRR accounting
         run: node benchmarks/dm/drr-budget.mjs
       - run: npx playwright install --with-deps chromium
@@ -55,3 +58,4 @@ jobs:
             dm-drr-challenge-report.json
             dm-pcr-family-report.json
             dm-pcr-holdout-report.json
+            dm-sbr-report.json
