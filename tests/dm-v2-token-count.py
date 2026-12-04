@@ -90,6 +90,11 @@ def measure(fixtures,encoding):
                        memory_deduped_saved=row["schema"]-d,
                        memory_runs_saved=f["memory_runs_saved"],
                        memory_duplicates_removed=f["memory_duplicates_removed"])
+        if "consequence_refs" in f:
+            if "schema" not in row: raise ValueError("Missing schema reference")
+            v=count(enc,f["consequence_refs"])
+            row.update(consequence_refs=v,consequence_saved=row["schema"]-v,
+                       consequence_reference_count=f["consequence_reference_count"])
         rows.append(row)
         cohorts[cohort].append(row)
     if not rows: raise ValueError("No fixtures")
@@ -142,10 +147,17 @@ def measure(fixtures,encoding):
             report[variant+"_saved_total"]=sum(r[variant+"_saved"] for r in mem)
         report["memory_packed_cases"]=sum(r["memory_runs_saved"]>0 for r in mem)
         report["memory_deduped_cases"]=sum(r["memory_duplicates_removed"]>0 for r in mem)
+    refs=[r for r in rows if "consequence_refs" in r]
+    if refs:
+        if len(refs)!=len(rows): raise ValueError("Incomplete consequence comparison")
+        report.update(consequence_mean=round(statistics.mean(r["consequence_refs"] for r in refs),3),
+                      consequence_saved_total=sum(r["consequence_saved"] for r in refs),
+                      consequence_reference_count=sum(r["consequence_reference_count"] for r in refs),
+                      consequence_active_cases=sum(r["consequence_reference_count"]>0 for r in refs))
     report["cohorts"]={}
     for name,group in cohorts.items():
         stats={"cases":len(group)}
-        for variant in ("baseline","candidate","experimental","contextual","schema","memory_packed","memory_deduped"):
+        for variant in ("baseline","candidate","experimental","contextual","schema","memory_packed","memory_deduped","consequence_refs"):
             if all(variant in r for r in group):
                 values=[r[variant] for r in group]
                 stats[variant+"_mean"]=round(statistics.mean(values),3)
