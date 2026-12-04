@@ -96,6 +96,8 @@ assert.equal(compact('Unbekannter Text').prompt,'Unbekannter Text');
 const {select}=require('./dm-v21-context.cjs');
 const {modular}=require('./dm-v21-schema.cjs');
 const {entries,createRegistry,registry}=require('./dm-v21-id-registry.cjs');
+const {compareEnums}=require('./dm-v21-id-prompt.cjs');
+assert.equal(compareEnums('Unbekannter Text',{loc:['gosse'],ski:['Athletik']}).prompt,'Unbekannter Text');
 assert.equal(entries.length,78);
 assert.throws(()=>createRegistry([['loc001','a'],['loc001','b']]));
 assert.throws(()=>createRegistry([['loc001','a'],['loc002','a']]));
@@ -157,6 +159,23 @@ for(const f of sandbox.captureResult){
  assert.equal(modular(m.prompt).prompt,m.prompt);
  assert.equal(modular(f.contextual.replace('Weitere Felder NUR bei Bedarf: ','Unbekannte Felder: ')).applied,false);
  f.schema=m.prompt;f.schema_fields=m.fields;
+ const ids=compareEnums(m.prompt,f.registry_keys);
+ assert(ids.applied.length>0,'No enum recognized: '+f.id);
+ const marker='\nID-LEGENDE (nur für die obigen Listen; im Antwort-JSON weiterhin Originalschlüssel verwenden): ';
+ const boundary=ids.prompt.lastIndexOf(marker);
+ assert(boundary>=0);
+ f.id_enum_full=ids.prompt;f.id_enum_without_legend=ids.prompt.slice(0,boundary);f.id_enum_modules=ids.applied;
+ const legend=JSON.parse(ids.prompt.slice(boundary+marker.length));
+ assert.deepEqual(legend,ids.legend);
+ let restored=f.id_enum_without_legend;
+ for(const ns of ids.applied){
+  const sep=ns==='loc'?'|':', ',prefix=ns==='loc'?'loc: ':'Fertigkeiten: ';
+  const rows=legend.filter(([id])=>id.startsWith(ns));
+  assert.deepEqual(rows.map(([id])=>registry.decode(ns,id)),Array.from(f.registry_keys[ns]));
+  restored=restored.replace(prefix+rows.map(([id])=>id).join(sep)+'.',()=>prefix+rows.map(([,key])=>key).join(sep)+'.');
+ }
+ assert.equal(restored,m.prompt);
+ assert.equal(compareEnums(ids.prompt,f.registry_keys).prompt,ids.prompt);
  const ref=referenceConsequences(m.prompt,f.due);
  f.consequence_refs=ref.prompt;f.consequence_reference_count=ref.references;
  assert.equal(referenceConsequences(ref.prompt,f.due).prompt,ref.prompt);
