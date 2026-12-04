@@ -14,6 +14,8 @@ on:
       - 'benchmarks/dm/wire.mjs'
       - 'benchmarks/dm/combined.mjs'
       - 'benchmarks/dm/model-pilot*.mjs'
+      - 'benchmarks/dm/model-quality.mjs'
+      - 'benchmarks/dm/MODEL_ASSESSMENT_RUBRIC.md'
       - 'benchmarks/dm/host-retrieval.mjs'
       - 'benchmarks/dm/host-module-ceiling.mjs'
       - 'benchmarks/dm/host-ownership.mjs'
@@ -87,6 +89,8 @@ jobs:
         run: node benchmarks/dm/settled-action-replacement.mjs
       - name: Generate blinded actual model pilot
         run: node benchmarks/dm/model-pilot.mjs
+      - name: Validate qualitative scoring
+        run: node benchmarks/dm/model-quality.mjs --selftest
       - name: Smoke-test model evaluation harness
         run: node benchmarks/dm/model-pilot-smoke.mjs
       - uses: actions/upload-artifact@v4
@@ -116,6 +120,7 @@ jobs:
             dm-consequence-resolver-report.json
             dm-host-authority-pilot.json
             dm-settled-action-replacement.json
+            benchmarks/dm/MODEL_ASSESSMENT_RUBRIC.md
             dm-model-pilot/**
             dm-model-pilot-key.json
             dm-model-pilot-smoke-report.json
