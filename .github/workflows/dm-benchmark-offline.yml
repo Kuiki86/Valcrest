@@ -57,6 +57,9 @@ jobs:
       - name: Expanding world memory overflow
         if: always()
         run: node benchmarks/dm/kog-overflow.mjs
+      - name: Grouped consequence encoding
+        if: always()
+        run: node benchmarks/dm/kog-grouped.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -66,5 +69,6 @@ jobs:
             dm-kog-report.json
             dm-kog-stress-report.json
             dm-kog-overflow-report.json
+            dm-kog-grouped-report.json
             dm-kog-retrieval-report.json
           if-no-files-found: warn
