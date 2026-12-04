@@ -36,7 +36,31 @@ const passiveTable={
  "IX-B16":{elRes:{phys:10,...Object.fromEntries(magicalElements.map(e=>[e,10]))},init:-2},
  "IX-B22":{elRes:{phys:15}},
  "IX-B23":{mana:5,elPctAll:10},
- "IX-B24":{init:2}
+ "IX-B24":{init:2},
+ "IX-C03":{mana:5,elPct:{licht:10,arkan:10}},
+ "IX-C04":{init:2},
+ "IX-C05":{elPct:{leere:10}},
+ "IX-C06":{elPct:{blitz:10}},
+ "IX-C07":{elRes:{feuer:10}},
+ "IX-C08":{elRes:{frost:15}},
+ "IX-C09":{elPct:{natur:10}},
+ "IX-C10":{init:1,check:{Akrobatik:2}},
+ "IX-C11":{check:{Täuschung:3,Heimlichkeit:2}},
+ "IX-C14":{check:{Wahrnehmung:2}},
+ "IX-C17":{elRes:{schatten:10}},
+ "IX-C18":{elRes:{arkan:15,leere:15}},
+ "IX-C19":{hp:5},
+ "IX-C23":{elPct:{schatten:5}},
+ "IX-C30":{mana:3},
+ "IX-F02":{check:{Heimlichkeit:2}},
+ "IX-F04":{check:{Wahrnehmung:2}},
+ "IX-F06":{mana:4},
+ "IX-F07":{ac:1},
+ "IX-F09":{ac:2},
+ "IX-F10":{init:2},
+ "IX-F11":{check:{Wahrnehmung:2}},
+ "IX-H02":{check:{Etikette:2}},
+ "IX-H10":{init:1}
 };
 function passiveEffects(id){return Object.prototype.hasOwnProperty.call(passiveTable,id)?JSON.parse(JSON.stringify(passiveTable[id])):{}}
 function passiveModifiers(items){
@@ -64,8 +88,8 @@ function armorContext(items,ctx={}){
  }
  return fx;
 }
-function armorConditionResistance(items,key){return activeArmor(items,"B02")&&["stunned","feared"].includes(key)?10:0}
-function armorHealing(items,n){return activeArmor(items,"B10")&&Number.isFinite(n)&&n>0?Math.round(n*1.15):n}
+function armorConditionResistance(items,key){return (activeArmor(items,"B02")&&["stunned","feared"].includes(key)?10:0)+(key==="feared"?10*["C29","H08"].filter(id=>activeArmor(items,id)).length:0)}
+function armorHealing(items,n){return Number.isFinite(n)&&n>0?Math.round(n*(1+(activeArmor(items,"B10")?15:0)/100+(activeArmor(items,"C09")?10:0)/100+(activeArmor(items,"C19")?10:0)/100)):n}
 function armorDamageFactor(items,{element,conditions={},spell=false,hp,maxHp}={}){
  let pct=0;
  if(activeArmor(items,"B06")&&conditions.burning)pct+=15;
