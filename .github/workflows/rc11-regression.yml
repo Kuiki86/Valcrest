@@ -4,6 +4,7 @@ on:
     branches:
       - ui/integration-main-v2
       - integration/rc11-r9-3-7-main-assets
+      - integration/rc11-r9-3-7-inventory-ui
     paths:
       - 'tests/rc11-*.cjs'
       - 'data/rc11-rules.js'
@@ -35,6 +36,8 @@ jobs:
         run: node tests/rc11-transaction-ledger-regression.cjs
       - name: RC11 asset and renderer integration
         run: node tests/rc11-asset-renderer-regression.cjs
+      - name: UI 2.0 compatibility contract
+        run: node tests/rc11-ui2-compatibility.cjs
       - name: Rules contract
         run: node tests/rc11-rules.test.cjs
       - name: Full host and stress
