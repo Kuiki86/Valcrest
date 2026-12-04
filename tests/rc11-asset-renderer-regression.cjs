@@ -1,0 +1,58 @@
+'use strict';
+// R9.3.7: verify real RC11 files, central resolver and production image renderers.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const root=path.resolve(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const resolverSource=fs.readFileSync(path.join(root,'data/rc11-item-assets.js'),'utf8');
+const context={};
+vm.runInNewContext(resolverSource,context,{filename:'data/rc11-item-assets.js'});
+const resolver=context.VC_RC11_ASSETS;
+assert.ok(resolver&&typeof resolver.itemPath==='function');
+const known=Object.entries(resolver.paths);
+assert.ok(known.length>=16,'Expected main asset resolver entries');
+let count=0;
+function check(name,fn){fn();count++;console.log('PASS '+name)}
+check('resolver script loads before gameplay script',()=>{
+ const script=html.indexOf('<script src="data/rc11-item-assets.js"></script>');
+ const game=html.indexOf('<script>\n{',script);
+ assert.ok(script>=0&&game>script);
+});
+check('every image path is a tracked local file',()=>{
+ for(const [id,p] of known){
+  assert.match(id,/^IX-[A-Z][0-9]{2}$/);
+  assert.ok(!p.includes('..')&&!p.startsWith('/')&&!p.includes('://'),id);
+  assert.ok(fs.statSync(path.join(root,p)).isFile(),id+': '+p);
+ }
+});
+check('all available images are valid WebP',()=>{
+ for(const [id,p] of known){
+  const b=fs.readFileSync(path.join(root,p));
+  assert.ok(b.length>=12,id+': image too small');
+  assert.equal(b.toString('ascii',0,4),'RIFF',id);
+  assert.equal(b.toString('ascii',8,12),'WEBP',id);
+ }
+});
+check('unregistered entry does not invent an image',()=>assert.equal(resolver.itemPath('IX-Z99'),null));
+const target='IX-A04',expected=resolver.itemPath(target);
+function extract(start,end){
+ const a=html.indexOf(start),b=html.indexOf(end,a);
+ assert.ok(a>=0&&b>a,'missing host function '+start);
+ return html.slice(a,b);
+}
+const shopFn=new Function('IT','imgUrl','globalThis','esc','ico','itemColor',extract('function vcShopPic(it)','function vcTradeOpen()')+';return vcShopPic;')
+ ({'IX-A04':{}},()=>null,{VC_RC11_ASSETS:resolver},x=>String(x),()=>'<i>fallback</i>',()=>'',);
+check('actual merchant picture uses resolver',()=>assert.ok(shopFn({def:target}).includes('src="'+expected+'"')));
+const itemFn=new Function('IT','S','bodyG','window','imgUrl','globalThis',extract('function itemPic(def)','function itemInfoModal(')+';return itemPic;')
+ ({'IX-A04':{k:'werkzeug'}},{mature:false},()=> 'm',{},()=>null,{VC_RC11_ASSETS:resolver});
+check('actual item details picture uses resolver',()=>assert.equal(itemFn(target),expected));
+const wardrobeFn=new Function('IT','imgUrl','globalThis','esc','ico','itemColor',extract('function vcWardrobeIcon(i)','function invView()')+';return vcWardrobeIcon;')
+ ({'IX-A04':{}},()=>null,{VC_RC11_ASSETS:resolver},x=>String(x),()=>'<i>fallback</i>',()=>'',);
+check('actual wardrobe picture uses resolver',()=>assert.ok(wardrobeFn({def:target}).includes('src="'+expected+'"')));
+check('normal unknown items preserve icon fallback',()=>{
+ const x=shopFn({def:'other'});
+ assert.ok(x.includes('fallback'));
+});
+console.log(count+' RC11 asset and renderer checks passed; '+known.length+' verified paths');
