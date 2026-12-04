@@ -26,6 +26,8 @@ jobs:
           node-version: '22'
       - name: Purchase protections
         run: node tests/rc11-shop-purchase-regression.cjs
+      - name: Preview and persistence
+        run: node tests/rc11-preview-persistence-regression.cjs
       - name: Rules contract
         run: node tests/rc11-rules.test.cjs
       - name: Full host and stress
