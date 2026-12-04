@@ -26,28 +26,49 @@ const host=originalHost.replace(buildSource,()=>tracedSource).replace(missionSou
 const harness=`
 save=()=>{};render=()=>{};dm=()=>{throw Error('DM invocation forbidden')};
 const result=[];
+function assertMainState(label){
+ if(inPrologue())throw Error('Synthetic main phase not active');
+ const x=arcNow();
+ if(!x.act||(label==='portal'&&x.a.id!=='portal'))throw Error('Invalid synthetic arc '+label);
+}
 for(const origin of ['gosse','novize','knappe']){
  for(const [label,action] of [
  ['explore',{kind:'free',text:'Ich erkunde die Umgebung.'}],
  ['trade',{kind:'free',text:'Ich frage nach dem Preis eines Heiltranks.'}],
  ['dialogue',{kind:'free',text:'Ich erkundige mich nach dem verschwundenen Boten.'}],
- ['work',{kind:'work',text:'Ich helfe in der Werkstatt.',_sbr:{kind:'work',paid:100}}]
+ ['work',{kind:'work',text:'Ich helfe in der Werkstatt.',_sbr:{kind:'work',paid:100}}],
+ ['main-act1',{kind:'free',text:'Ich untersuche die Gerüchte im Bezirk.'}],
+ ['main-act2',{kind:'free',text:'Ich suche nach Verbündeten.'}],
+ ['main-act3',{kind:'free',text:'Ich folge den Spuren der Verschwörung.'}],
+ ['portal',{kind:'free',text:'Ich untersuche das Portal.'}]
  ]){
   // newGame can invoke dm('start'); suppress that initialization only.
   dm=()=>{};newGame({origin,name:'Benchmark',gender:'m',mature:false,st:Object.fromEntries(ST.map(k=>[k,12])),skills:[]});dm=()=>{throw Error('DM invocation forbidden')};
   if(label==='dialogue'){S.memory=Array.from({length:20},(_,i)=>'Erinnerung '+i+': Der Bote kennt einen Zugang zur alten Zisterne.');}
+  if(label.startsWith('main-act')||label==='portal'){
+   PRO().phase='main'; PRO().fresh=false;
+   // Synthetic legacy-main state, not a played-through save or SRT progression.
+   H().level=label==='main-act1'?5:label==='main-act2'?10:15;
+   S.day=label==='main-act1'?15:label==='main-act2'?45:90;
+   const arc=STY().arc;
+   arc.n=label==='portal'?arcList().findIndex(x=>x.id==='portal'):0;
+   if(arc.n<0)throw Error('Missing portal arc');
+   arc.act=label==='portal'?0:Number(label.slice(-1))-1;
+   arc.done=[];arc.since=12;
+   assertMainState(label);
+  }
   globalThis.missionTrace={};
   const base=buildPrompt(action),sbr=ValcrestSBR.rules(action),ncl=ValcrestNCL.rules;
   const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
   if(!base.length)throw Error('Empty host prompt');
   if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
-  result.push({id:origin+'-'+label,baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
+  result.push({id:origin+'-'+label,cohort:label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
 globalThis.captureResult=result;
 `;
 vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
-assert.equal(sandbox.captureResult.length,12);
+assert.equal(sandbox.captureResult.length,24);
 const {compact,rules}=require('./dm-v21-experimental.cjs');
 for(const [id,old,next] of rules){
  assert.deepEqual(compact(old),{prompt:next,applied:[id]});
