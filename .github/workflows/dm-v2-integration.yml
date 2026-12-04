@@ -1,0 +1,18 @@
+name: DM V2 integration
+on:
+  push:
+    branches: ['integration/dm-v2-shadow']
+  pull_request:
+    branches: [main]
+    paths: ['data/dm-v2-shadow.js','tests/dm-v2-shadow.cjs','index.html','.github/workflows/dm-v2-integration.yml']
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/dm-v2-shadow.cjs
