@@ -96,7 +96,7 @@ assert.equal(compact('Unbekannter Text').prompt,'Unbekannter Text');
 const {select}=require('./dm-v21-context.cjs');
 const {modular}=require('./dm-v21-schema.cjs');
 const {entries,createRegistry,registry}=require('./dm-v21-id-registry.cjs');
-assert.equal(entries.length,67);
+assert.equal(entries.length,78);
 assert.throws(()=>createRegistry([['loc001','a'],['loc001','b']]));
 assert.throws(()=>createRegistry([['loc001','a'],['loc002','a']]));
 assert.throws(()=>createRegistry([['loc000','a']]));
