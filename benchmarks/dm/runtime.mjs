@@ -16,6 +16,17 @@ if(process.env.DM_BENCH_THREAD_POLICY==='priority'){
  html=replaceOnce(html,"st.threads=st.threads.filter(t=>!t.done||S.day-t.day<10).slice(-30)","st.threads=st.threads.filter(t=>!t.done||S.day-t.day<10);{const protectedThreads=st.threads.filter(t=>!t.done&&['versprechen','schluessel'].includes(t.art));const rest=st.threads.filter(t=>!protectedThreads.includes(t));const keep=new Set([...protectedThreads,...rest.slice(-Math.max(0,30-protectedThreads.length)).filter(()=>protectedThreads.length<30)]);st.threads=st.threads.filter(t=>keep.has(t))}");
  html=replaceOnce(html,"open.slice(-12).map(t=>","[...open.filter(t=>['versprechen','schluessel'].includes(t.art)).slice(0,6),...open.filter(t=>!['versprechen','schluessel'].includes(t.art)).slice(-(12-Math.min(6,open.filter(t=>['versprechen','schluessel'].includes(t.art)).length)))].map(t=>");
 }
+// V1.4C research instrumentation: evaluate each component exactly once in original order.
+if(process.env.DM_BENCH_PROFILE==='1'){
+ const signature="function buildPrompt(a){return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+ordDM(),a)+srtDM()+locDM(a)+inputDM(a)+sleepDM(a)}";
+ html=replaceOnce(html,signature,`function buildPrompt(a){
+ const pre=[['base',buildPrompt0(a)],['echo',e2DM()],['wardrobe',garDM()],['disease',DISDM],['narrative',NOCDM2],['ua',uaDM()],['best',bestDM()],['expansion',expDM()],['curse',curseDM()],['ord',ordDM()]];
+ const slim=slimPrompt(pre.map(x=>x[1]).join(''),a);
+ const post=[['story',srtDM()],['location',locDM(a)],['input',inputDM(a)],['sleep',sleepDM(a)]];
+ window.__dmProfile={pre,post,slim};
+ return slim+post.map(x=>x[1]).join('')
+ }`);
+}
 const boot=html.indexOf("U.loading=true;render();\n(async()=>{await initStore();");
 if(boot<0)throw Error('Host bootstrap marker not found');
 const end=html.indexOf('</script>',boot);if(end<0)throw Error('Host script end missing');
@@ -38,7 +49,7 @@ window.__dmBench={
   if(a.say)S.log.push({who:'you',text:a.say});
   const e={who:'dm',text:'',chips:[],live:true};S.log.push(e);
   const prompt=buildPrompt(a);const tier=dmTier(a,prompt,0);
-  return {prompt,tier,action:a,state:snapshot()};
+  return {prompt,tier,action:a,state:snapshot(),...(window.__dmProfile?{profile:window.__dmProfile}:{})};
  },
  threadState(){return STY().threads.map(t=>({id:t.id,t:t.t,done:!!t.done,last:t.last}));},
  async next(a){
