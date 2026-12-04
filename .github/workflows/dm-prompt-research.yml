@@ -8,6 +8,7 @@ on:
       - 'benchmarks/dm/pcr-drr.mjs'
       - 'benchmarks/dm/drr-challenge.mjs'
       - 'benchmarks/dm/pcr-family.mjs'
+      - 'benchmarks/dm/pcr-holdout.mjs'
       - '.github/workflows/dm-prompt-research.yml'
   workflow_dispatch:
 permissions:
@@ -30,6 +31,8 @@ jobs:
         run: node benchmarks/dm/drr-challenge.mjs
       - name: Conservative action family routing
         run: node benchmarks/dm/pcr-family.mjs
+      - name: Frozen predictor holdout
+        run: node benchmarks/dm/pcr-holdout.mjs
       - name: DRR accounting
         run: node benchmarks/dm/drr-budget.mjs
       - run: npx playwright install --with-deps chromium
@@ -51,3 +54,4 @@ jobs:
             dm-pcr-drr-report.json
             dm-drr-challenge-report.json
             dm-pcr-family-report.json
+            dm-pcr-holdout-report.json
