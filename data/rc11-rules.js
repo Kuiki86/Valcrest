@@ -51,5 +51,28 @@ function passiveModifiers(items){
 // Heavy armor classification, poison resistance, chronomancy, spell-only damage,
 // healing rounding, and event windows require explicit host mapping.
 
-root.VC_RC11=Object.freeze({get,canAcquire,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+
+// Phase 3B context helpers; pure queries, no RNG or save mutation.
+function activeArmor(items,id){return (items||[]).some(i=>i&&i.placed===true&&i.def==="IX-"+id)}
+function armorContext(items,ctx={}){
+ const fx={elRes:{},ac:0,init:0};
+ if(activeArmor(items,"B01")&&ctx.otherHeavyArmor===false)fx.init++;
+ if(activeArmor(items,"B09")&&ctx.previousTurnMoved===false)fx.ac++;
+ if(activeArmor(items,"B16")){
+  if(Number.isInteger(ctx.adjacentEnemies)&&ctx.adjacentEnemies>=0)fx.ac+=Math.min(3,ctx.adjacentEnemies);
+  if(Number.isFinite(ctx.hp)&&Number.isFinite(ctx.maxHp)&&ctx.maxHp>0&&ctx.hp<ctx.maxHp*.25)fx.elRes.phys=10;
+ }
+ return fx;
+}
+function armorConditionResistance(items,key){return activeArmor(items,"B02")&&["stunned","feared"].includes(key)?10:0}
+function armorHealing(items,n){return activeArmor(items,"B10")&&Number.isFinite(n)&&n>0?Math.round(n*1.15):n}
+function armorDamageFactor(items,{element,conditions={},spell=false,hp,maxHp}={}){
+ let pct=0;
+ if(activeArmor(items,"B06")&&conditions.burning)pct+=15;
+ if(activeArmor(items,"B07")&&element==="frost"&&conditions.chilled)pct+=15;
+ if(activeArmor(items,"B13")&&spell&&element==="blut"){pct+=15;if(Number.isFinite(hp)&&maxHp>0&&hp<maxHp*.5)pct+=10}
+ return 1+pct/100;
+}
+
+root.VC_RC11=Object.freeze({get,canAcquire,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
