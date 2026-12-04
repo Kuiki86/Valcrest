@@ -146,6 +146,15 @@ const runeFormulas=Object.freeze([
 function runeFormula(elements){if(!Array.isArray(elements)||elements.length!==4)return null;const key=[...elements].sort().join("/");return runeFormulas.find(f=>[...f.els].sort().join("/")===key)||null;}
 function runeDamagePct(id,conditions={}){return id==="blutmond"&&conditions.bleeding?15:id==="sturm"&&conditions.wet?20:0;}
 function runeConditionBonus(id,key){return id==="sonnenfeuer"&&key==="burning"?.2:id==="winter"&&key==="frozen"?.1:0;}
+// B23: distinct main spell elements, spend three points on the next offensive spell.
+function starPlan(previous,{element,offensive=false,manual=true}={}){
+ const p=previous||{},seen=Array.isArray(p.seen)?p.seen.slice():[],points=Math.max(0,Number(p.points)||0);
+ if(!manual||!magicalElements.includes(element))return {state:{seen,points,rewarded:!!p.rewarded},bonus:0,mana:0};
+ const bonus=offensive&&points>=3?25:0;
+ const fresh=!seen.includes(element);if(fresh)seen.push(element);
+ const mana=seen.length>=6&&!p.rewarded?3:0;
+ return {state:{seen,points:points-(bonus?3:0)+(fresh?1:0),rewarded:!!p.rewarded||mana>0},bonus,mana};
+}
 function runeManaPlan(id,used,mana,hpCost=0){const eligible=id==="perpetuum"&&!used&&Number.isFinite(mana)&&mana>0&&!hpCost;return {mana:eligible?Math.max(0,mana-1):mana,consume:eligible};}
 function inventorySynergies(items,w,h){
  const out={fx:{mana:0,init:0,ac:0,hp:0,goldPct:0,lootLuck:0,condRes:0,elPct:{},elRes:{},shieldStart:0},weaponFlat:{},flags:{}};
@@ -233,5 +242,5 @@ function narrativeRequest(id,context={}){
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
 }
 
-root.VC_RC11=Object.freeze({get,canAcquire,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({get,canAcquire,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
