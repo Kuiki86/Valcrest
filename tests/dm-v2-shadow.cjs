@@ -165,3 +165,35 @@ assert(!promptV2.compose(fixture+fixture,'',ncl.rules,true).optimized);
 assert(!promptV2.compose(fixture,'','',true).optimized);
 assert(html.includes("localStorage.getItem('valcrest.dmV2.prompt')==='1'"));
 console.log('Prompt fixture lengths: full='+fullPrompt.prompt.length+', candidate='+shortPrompt.prompt.length+' (UTF-16 characters, not tokens).');
+
+const usageV2=require('../data/dm-v2-usage.js');
+let u=usageV2.merge({}, {message:{usage:{input_tokens:100,cache_read_input_tokens:20,cache_creation_input_tokens:10,output_tokens:1}}},'claude');
+u=usageV2.merge(u,{usage:{output_tokens:40}},'claude');
+assert.deepEqual(u,{input:100,output:40,cacheRead:20,cacheWrite:10});
+const usageLedger=usageV2.create(),turn=usageLedger.beginTurn();
+usageLedger.record({turn,kind:'claude',provider:'claude',model:'test',usage:u,status:'ok'});
+const chatUsage=usageV2.merge({}, {usage:{prompt_tokens:200,completion_tokens:60,total_tokens:260,completion_tokens_details:{reasoning_tokens:20}}},'chat');
+usageLedger.record({turn,kind:'chat',provider:'openai',model:'test',usage:chatUsage,status:'ok'});
+const gemUsage=usageV2.merge({}, {usageMetadata:{promptTokenCount:100,candidatesTokenCount:20,thoughtsTokenCount:30,totalTokenCount:150}},'gem');
+usageLedger.record({turn,kind:'gem',provider:'gem',model:'test',usage:gemUsage,status:'ok'});
+usageLedger.record({turn,kind:'chat',provider:'openai',model:'test',usage:{},status:'error'});
+const us=usageLedger.summary();
+assert.equal(us.attempts,4);
+assert.equal(us.measured,3);
+assert.equal(us.unknown,1);
+assert.equal(us.input,430);
+assert.equal(us.output,150);
+assert.equal(us.total,580);
+assert.equal(us.rows[1].reasoning,20);
+assert.equal(us.rows[3].total,null);
+assert(html.includes('observeUsage(j)'));
+assert(html.includes('body.stream_options={include_usage:true}'));
+assert(html.includes('sample(pr,{usageTurn,'));
+assert(html.includes('dmUsage.record({turn:usageTurn'));
+console.log('Provider usage normalization and integration markers passed.');
+// Compile every inline JS block without executing browser code.
+for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+ if(/\bsrc\s*=/.test(match[1])||/type=["']application\//.test(match[1]))continue;
+ new vm.Script(match[2],{filename:'inline-host.js'});
+}
+console.log('Inline host JavaScript syntax checked.');
