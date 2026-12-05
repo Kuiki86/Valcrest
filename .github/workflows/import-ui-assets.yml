@@ -1,0 +1,59 @@
+name: Import UI asset package
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing release tag containing the ZIP
+        required: true
+        type: string
+      filename:
+        description: Exact ZIP asset filename
+        required: true
+        type: string
+      sha256:
+        description: SHA256 of the original ZIP
+        required: true
+        type: string
+      count:
+        description: Expected WebP count
+        required: true
+        type: number
+      pack:
+        description: New immutable package ID
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Download and validate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          FILENAME: ${{ inputs.filename }}
+          SHA: ${{ inputs.sha256 }}
+          COUNT: ${{ inputs.count }}
+          PACK: ${{ inputs.pack }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^[a-zA-Z0-9][a-zA-Z0-9._/-]*$ ]]
+          [[ "$FILENAME" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*\.zip$ ]]
+          [[ "$SHA" =~ ^[a-fA-F0-9]{64}$ ]]
+          [[ "$COUNT" =~ ^[0-9]+$ ]]
+          [[ "$PACK" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]]
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$FILENAME" --output "$RUNNER_TEMP/package.zip"
+          python tools/import_ui_assets.py "$RUNNER_TEMP/package.zip" --sha256 "$SHA" --count "$COUNT" --pack "$PACK" --apply
+          git switch -c "assets/import-$PACK-$GITHUB_RUN_ID"
+          git add -- "assets/ui_v2/imported/$PACK"
+          git -c user.name="Valcrest asset importer" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Import validated UI asset package $PACK"
+          git push origin HEAD
+          echo "Imported to branch assets/import-$PACK-$GITHUB_RUN_ID; open a PR for review and CSS activation." >> "$GITHUB_STEP_SUMMARY"
