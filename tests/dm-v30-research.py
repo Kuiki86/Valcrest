@@ -125,6 +125,23 @@ def npc_wire_trials(enc,fixtures):
     return {"cases":len(result),"total_saved":{k:sum(r["saved"][k] for r in result) for k in result[0]["saved"]},
             "improved_cases":{k:sum(r["saved"][k]>0 for r in result) for k in result[0]["saved"]},"details":result}
 
+def output_schema_trials(enc,fixtures):
+    """Count both the prompt and the serialized schema, not just text savings.
+    Provider-specific framing, output tokens and retries are not measured here.
+    """
+    rows=[]
+    for f in fixtures:
+        if not f.get("v33_schema"):continue
+        original=len(enc.encode_ordinary(f["v22_conservative"]))
+        prompt=len(enc.encode_ordinary(f["v33_prompt"]))
+        schema=len(enc.encode_ordinary(compact(f["v33_schema"])))
+        rows.append({"id":f["id"],"original":original,"prompt":prompt,"schema":schema,"total":prompt+schema,"saved":original-prompt-schema})
+    if not rows: raise ValueError("No structured output candidates measured")
+    return {"cases":len(rows),"mean_prompt_saved":round(statistics.mean(r["original"]-r["prompt"] for r in rows),3),
+            "mean_schema_overhead":round(statistics.mean(r["schema"] for r in rows),3),
+            "mean_net_saved":round(statistics.mean(r["saved"] for r in rows),3),
+            "improved_cases":sum(r["saved"]>0 for r in rows),"details":rows}
+
 def research(enc,fixtures):
     variants=("combined","cache_ordered","cache_partitioned","v22_conservative")
     cache={}
@@ -150,4 +167,4 @@ def research(enc,fixtures):
     # Edge cases for lossless table conversion.
     formats([{"id":"x","title":"Ä, \"Zitat\"","goal":"Zeile 1\nZeile 2","notes":["a;b", ""]}],["id","title","goal","notes"])
     return {"scope":"offline text only; prefix pairs are not real cache hits; table samples are not production prompts",
-            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures),"quest_wire_trials":quest_wire_trials(enc,fixtures),"npc_wire_trials":npc_wire_trials(enc,fixtures)}
+            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures),"quest_wire_trials":quest_wire_trials(enc,fixtures),"npc_wire_trials":npc_wire_trials(enc,fixtures),"output_schema_trials":output_schema_trials(enc,fixtures)}
