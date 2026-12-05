@@ -6,13 +6,13 @@ function load(s){const root={};new Function('window',s)(root);return root.VC_RC1
 const locked=load(source);
 // Only isolated copy: no production catalog mutation.
 const released=load(source.replace(/"acquisitionEnabled":false/g,'"acquisitionEnabled":true'));
-assert.equal(locked.ids.length,108);assert.ok(locked.ids.every(id=>!locked.canAcquire(id)));assert.ok(ids.every(id=>released.canAcquire(id)));
+assert.equal(locked.ids.length,108);assert.deepEqual(locked.ids.filter(id=>locked.canAcquire(id)),['IX-B19']);assert.ok(ids.every(id=>released.canAcquire(id)));
 let seed=0x5eed1234;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
 const routes={ 'IX-A12':{shops:['hextech'],type:'werkzeug',min:2,rank:0,price:4000},'IX-B14':{shops:['ruestung'],type:'ruestung',min:2,rank:0,price:8000},'IX-B19':{shops:['ruestung','arkan'],type:'ruestung',min:3,rank:1,price:23000},'IX-A04':{shops:['hextech'],type:'werkzeug',min:4,rank:2,price:32500},'IX-B23':{shops:['arkan'],type:'ruestung',min:4,rank:2,price:55000}};
 const ctxs=[];for(const shop of ['ruestung','arkan','hextech','markt','waffen','schwarz','natur','tempel'])ctxs.push({channel:'shop',shop});
 for(const type of ['ruestung','werkzeug','waffe','beliebig'])for(const tier of ['normal','elite','boss'])for(let rarity=0;rarity<5;rarity++)ctxs.push({channel:'loot',type,tier,rarity});
 for(const c of ctxs){const ctx={...c,registered:ids};const expected=ids.filter(id=>{const r=routes[id];return c.channel==='shop'?r.shops.includes(c.shop):(r.type===c.type||c.type==='beliebig')&&c.rarity>=r.min&&['normal','elite','boss'].indexOf(c.tier)>=r.rank});
-assert.deepEqual(locked.acquisitionCandidates(ctx),[]);assert.equal(locked.acquisitionPick(ctx,()=>{throw Error('locked must not draw RNG')}),null);
+const prod=expected.filter(id=>id==='IX-B19');assert.deepEqual(locked.acquisitionCandidates(ctx),prod);assert.equal(locked.acquisitionPick(ctx,prod.length?()=>0:()=>{throw Error('locked must not draw RNG')}),prod[0]||null);
 assert.deepEqual(released.acquisitionCandidates(ctx).sort(),expected.sort());assert.deepEqual(released.acquisitionCandidates({...ctx,registered:[]}),[]);
 if(expected.length){const p=c.channel==='shop'?.15:.10;assert.ok(expected.includes(released.acquisitionPick(ctx,()=>0)));assert.equal(released.acquisitionPick(ctx,()=>p),null)}}
 console.log('PASS '+ctxs.length+' route contexts, locked and temporarily released');

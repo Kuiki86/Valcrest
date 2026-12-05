@@ -23,7 +23,7 @@ const {chromium}=require('playwright');
    await page.locator('[data-a="create"]').first().waitFor({timeout:30000});
    assert.equal(await page.locator('[data-a="create"]').count(),3);
    assert.equal(await page.evaluate(()=>window.VC_RC11.ids.length),108);
-   assert.equal(await page.evaluate(()=>window.VC_RC11.ids.every(id=>!window.VC_RC11.canAcquire(id))),true);
+   assert.deepEqual(await page.evaluate(()=>window.VC_RC11.ids.filter(id=>window.VC_RC11.canAcquire(id))),['IX-B19']);
    await page.locator('[data-a="create"]').first().click();
    await page.getByRole('heading',{name:'Dein Held'}).waitFor();
    assert.deepEqual(errors,[]);
@@ -213,18 +213,7 @@ const {chromium}=require('playwright');
    assert.equal(closedNet.network.distinct,true);
    assert.deepEqual(errors,[]);
    console.log('PASS closed RC11 network preview and placement '+JSON.stringify(viewport));
-   // Rehearse B19 acquisition in an isolated browser response; production remains fail-closed.
-   await context.route('**/data/rc11-rules.js',async route=>{
-     const source=fs.readFileSync(path.join(__dirname,'../data/rc11-rules.js'),'utf8');
-     const start=source.indexOf('{"id":"IX-B19",'),end=source.indexOf('},{"id":',start);
-     assert.ok(start>=0&&end>start);
-     const segment=source.slice(start,end);
-     assert.ok(segment.includes('"acquisitionEnabled":false'));
-     await route.fulfill({status:200,contentType:'application/javascript',body:source.slice(0,start)+segment.replace('"acquisitionEnabled":false','"acquisitionEnabled":true')+source.slice(end)});
-   });
-   await page.reload({waitUntil:'domcontentloaded'});
-   await page.locator('[data-a="continue"][data-n="1"]').first().click();
-   await page.locator('nav.tabs').waitFor();
+   // Exercise actual production release; no rules interception.
    assert.deepEqual(await page.evaluate(()=>VC_RC11.ids.filter(id=>VC_RC11.canAcquire(id))),['IX-B19']);
    assert.deepEqual(await page.evaluate(()=>window.__vcTest.releaseB19Routes()),{shop:'IX-B19',wrongShop:null,loot:'IX-B19',lowLoot:null});
    await page.evaluate(()=>window.__vcTest.releaseB19Shop());
@@ -244,7 +233,7 @@ const {chromium}=require('playwright');
    await page.locator('nav.tabs').waitFor();
    assert.deepEqual(await page.evaluate(()=>window.__vcTest.restoreState()),b19Saved);
    assert.deepEqual(errors,[]);
-   console.log('PASS B19 release rehearsal: acquisition gates, actual purchase and save reload '+JSON.stringify(viewport));
+   console.log('PASS B19 production release: acquisition gates, actual purchase and save reload '+JSON.stringify(viewport));
    await context.close();
   }
  }finally{await browser.close()}

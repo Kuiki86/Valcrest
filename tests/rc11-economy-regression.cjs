@@ -16,16 +16,16 @@ const original=load(source);
 let count=0;
 function test(name,fn){fn();count++;console.log('PASS '+name)}
 const ids=candidates.map(x=>x.id);
-test('all canonical RC11 entries remain locked in production',()=>{
+test('only B19 released in production',()=>{
  assert.equal(original.ids.length,108);
- assert.ok(original.ids.every(id=>!original.canAcquire(id)));
- for(const cfg of candidates){const d=original.get(cfg.id);assert.equal(d.priceCopper,cfg.price);assert.equal(d.rarityIndex,cfg.rarity);assert.equal(d.acquisitionEnabled,false)}
+ assert.deepEqual(Array.from(original.ids.filter(id=>original.canAcquire(id))),['IX-B19']);
+ for(const cfg of candidates){const d=original.get(cfg.id);assert.equal(d.priceCopper,cfg.price);assert.equal(d.rarityIndex,cfg.rarity);assert.equal(d.acquisitionEnabled,cfg.id==='IX-B19')}
 });
-test('blocked catalog yields zero shop and loot candidates',()=>{
+test('production routes admit only released B19',()=>{
  for(const cfg of candidates){
-  assert.equal(original.acquisitionCandidates({channel:'shop',shop:cfg.shop,registered:ids}).length,0);
-  assert.equal(original.acquisitionCandidates({channel:'loot',type:cfg.loot,rarity:4,tier:'boss',registered:ids}).length,0);
-  assert.equal(original.acquisitionPick({channel:'shop',shop:cfg.shop,registered:ids},()=>0),null);
+  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'shop',shop:cfg.shop,registered:ids})),['ruestung','arkan'].includes(cfg.shop)?['IX-B19']:[]);
+  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'loot',type:cfg.loot,rarity:4,tier:'boss',registered:ids})),cfg.loot==='ruestung'?['IX-B19']:[]);
+  assert.equal(original.acquisitionPick({channel:'shop',shop:cfg.shop,registered:ids},()=>0),['ruestung','arkan'].includes(cfg.shop)?'IX-B19':null);
  }
 });
 // This in-memory copy is *never* written to data/rc11-rules.js.
@@ -36,7 +36,7 @@ for(const cfg of candidates){
  const end=unlocked.indexOf('},{',start);
  assert.ok(end>start,cfg.id+' catalog delimiter');
  const segment=unlocked.slice(start,end);
- assert.ok(segment.includes('"acquisitionEnabled":false'),cfg.id);
+ assert.ok(/"acquisitionEnabled":(?:false|true)/.test(segment),cfg.id);
  unlocked=unlocked.slice(0,start)+segment.replace('"acquisitionEnabled":false','"acquisitionEnabled":true')+unlocked.slice(end);
 }
 const R=load(unlocked);
