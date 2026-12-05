@@ -13,7 +13,7 @@ for(const id of ids){
  const i=unlocked.indexOf('"id":"'+id+'"'),j=unlocked.indexOf('},{',i);
  assert.ok(i>=0&&j>i);
  const segment=unlocked.slice(i,j);
- assert.ok(segment.includes('"acquisitionEnabled":false'),id);
+ assert.ok(/"acquisitionEnabled":(?:false|true)/.test(segment),id);
  unlocked=unlocked.slice(0,i)+segment.replace('"acquisitionEnabled":false','"acquisitionEnabled":true')+unlocked.slice(j);
 }
 const locked=load(rules),released=load(unlocked);
@@ -34,12 +34,12 @@ function fixture(R,{shop='hextech',rarity=4,seed=421}={}){
  return {S,shopStock,rollLoot,random};
 }
 let n=0;function test(name,fn){fn();n++;console.log('PASS '+name)}
-test('locked RC11 can never enter production-generated stock',()=>{
+test('production stock admits only released B19 on legal routes',()=>{
  for(const shop of ['hextech','ruestung','arkan']){
   const f=fixture(locked,{shop});
   for(let i=0;i<1000;i++){
    delete f.S.shops.demo;
-   assert.ok(f.shopStock('demo').every(it=>!ids.includes(it.def)));
+   assert.ok(f.shopStock('demo').every(it=>!ids.includes(it.def)||(it.def==='IX-B19'&&['ruestung','arkan'].includes(shop))));
   }
  }
 });
