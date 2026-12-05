@@ -1,0 +1,65 @@
+name: Recover original RC11 item art
+on:
+  push:
+    branches: ['assets/rc11-recover-originals']
+    paths: ['.github/workflows/recover-rc11-art.yml']
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate archive and restore original bytes
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, zipfile, re
+          from pathlib import Path
+          base=Path('integration/item-expansion')
+          manifest=json.loads((base/'canonical/Asset_Manifest.json').read_text())
+          resolver=Path('data/rc11-item-assets.js')
+          current=dict(re.findall(r'"(IX-[A-Z][0-9]{2})"\s*:\s*"([^"]+)"',resolver.read_text()))
+          assert len(current)==16
+          assert len(manifest['assets'])==97
+          assert len(manifest['missing'])==11
+          assert set(current).difference('IX-'+k for k in manifest['assets'])=={'IX-'+k for k in manifest['missing']}
+          recovered={}
+          with zipfile.ZipFile(base/'Valcrest_RC11_Claude_Uebergabe.zip') as z:
+              assert z.testzip() is None
+              for key,meta in sorted(manifest['assets'].items()):
+                  assert re.fullmatch(r'[A-Z][0-9]{2}',key)
+                  name='item-ix-'+key.lower()+'.webp'
+                  matches=[n for n in z.namelist() if n.rsplit('/',1)[-1]==name]
+                  assert len(matches)==1,(key,matches)
+                  b=z.read(matches[0])
+                  assert len(b)==meta['bytes'] and hashlib.sha256(b).hexdigest()==meta['sha256'],key
+                  assert b[:4]==b'RIFF' and b[8:12]==b'WEBP' and int.from_bytes(b[4:8],'little')+8==len(b),key
+                  dest=Path('assets/items/rc11')/name
+                  if dest.exists(): assert dest.read_bytes()==b,key
+                  recovered['IX-'+key]=(dest,b)
+          for key,p in current.items():
+              if key not in recovered:
+                  b=Path(p).read_bytes()
+                  assert b[:4]==b'RIFF' and b[8:12]==b'WEBP',key
+          for key,(dest,b) in recovered.items():
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              dest.write_bytes(b)
+              current[key]=dest.as_posix()
+          assert len(current)==108
+          source=resolver.read_text()
+          replacement=json.dumps(dict(sorted(current.items())),indent=2)
+          source,n=re.subn(r'const paths=Object\.freeze\(\{.*?\}\);',lambda _: 'const paths=Object.freeze('+replacement+');',source,flags=re.S)
+          assert n==1
+          resolver.write_text(source)
+          print('Validated 97 original archive entries and 11 supplemental entries; 108 paths')
+          PY
+      - name: Verify runtime mappings
+        run: |
+          node tests/rc11-asset-renderer-regression.cjs
+          node tests/rc11-ui2-compatibility.cjs
+          node -e "require('./data/rc11-item-assets.js'); if(Object.keys(globalThis.VC_RC11_ASSETS.paths).length!==108) process.exit(1)"
+      - name: Commit recovered art to review branch
+        run: |
+          git add assets/items/rc11 data/rc11-item-assets.js
+          git -c user.name="Valcrest asset importer" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Restore 92 original RC11 item graphics and complete resolver"
+          git push origin HEAD:assets/rc11-recover-originals
