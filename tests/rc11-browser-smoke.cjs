@@ -10,12 +10,11 @@ const {chromium}=require('playwright');
    await context.route('**/*',r=>{const u=new URL(r.request().url());return u.hostname==='127.0.0.1'?r.continue():r.abort()});
    // Inject test-only access into the served HTML, never into production files.
    await context.route('**/index.html',async route=>{
-    const response=await route.fetch();
-    const html=await response.text();
+    const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
     const anchor='U.loading=true;render();';
     assert.ok(html.includes(anchor));
     const hook=`window.__vcTest={init(){newGame({name:'Regression',gender:'m',origin:'knappe',st:{STR:12,GES:12,KON:12,INT:10,WEI:10,CHA:10},skills:[],mature:false});S.day=1;S.loc='kronhuegel';H().cu=100000;S.shops[S.loc]=[makeItem('IX-B14'),makeItem('holzschild')];U.busy=false;U.screen='game';U.view='story';closeModal();modal(shopModal())},state(){return {cu:H().cu,ids:S.inv.items.map(i=>i.uid),stock:S.shops[S.loc].map(i=>({uid:String(i.uid),def:i.def,price:priceOf(i)}))}},preview(i){modal(vcShopPreview(i))},low(){H().cu=0;modal(vcShopPreview(1))}};`;
-    await route.fulfill({response,body:html.replace(anchor,hook+anchor)});
+    const at=html.lastIndexOf(anchor);assert.ok(at>=0);await route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html.slice(0,at)+hook+html.slice(at)});
    });
    const page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(String(e)));
@@ -28,6 +27,7 @@ const {chromium}=require('playwright');
    await page.locator('[data-a="create"]').first().click();
    await page.getByRole('heading',{name:'Dein Held'}).waitFor();
    assert.deepEqual(errors,[]);
+   await page.waitForFunction(()=>typeof window.__vcTest?.init==='function');
    await page.evaluate(()=>window.__vcTest.init());
    const before=await page.evaluate(()=>window.__vcTest.state());
    await page.locator('#mbox [data-a="vcShopPreview"][data-i="0"]').click();
