@@ -552,18 +552,20 @@
     {
       "id": "C22",
       "name": "Pendel des Gleichgewichts",
-      "stage": "priority-review",
+      "stage": "release-candidate",
       "requiredEffect": "Gleiches Element links/rechts gegenüber: +10% Schaden und +10 Pp Resistenz; auch oben/unten passendes Paar: +2 max Mana.",
       "hostValidated": false,
-      "productionVerified": false
+      "productionVerified": false,
+      "validationNote": "Inventory rule checks passed; acquisition flags staged in PR #43, full economy and browser regression pending."
     },
     {
       "id": "C23",
       "name": "Schwarze Perle der Einsamkeit",
-      "stage": "priority-review",
+      "stage": "release-candidate",
       "requiredEffect": "+5% Schatten; je leeres diagonales Nachbarfeld weitere +3%; alle4 leer +2 Initiative.",
       "hostValidated": false,
-      "productionVerified": false
+      "productionVerified": false,
+      "validationNote": "Inventory rule checks passed; acquisition flags staged in PR #43, full economy and browser regression pending."
     },
     {
       "id": "C24",
