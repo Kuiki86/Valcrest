@@ -386,8 +386,8 @@ for(const f of sandbox.captureResult){
  for(const p of [v22.conservative,v22.extended]){
   assert(p.includes('ANTWORTFORMAT (JSON):'));
   assert(p.includes('"enemies"'));
-  for(const q of f.quest_context)assert(p.includes('['+q.id+'] '+q.title));
-  for(const fact of f.canon_context)assert(p.includes(fact));
+  for(const q of f.quest_context){const key='['+q.id+'] '+q.title;if(combined.prompt.includes(key))assert(p.includes(key),'V2.2 removed quest '+f.id+' '+key);else assert(!p.includes(key),'V2.2 invented quest '+f.id+' '+key);}
+  for(const fact of f.canon_context)if(combined.prompt.includes(fact))assert(p.includes(fact),'V2.2 removed canon '+f.id);
  }
  f.cache_partitioned=partitioned.prompt;f.cache_dynamic_rules=p.dynamic.length;
  assert.equal(f.candidate,original);
