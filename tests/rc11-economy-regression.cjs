@@ -106,6 +106,35 @@ test('affixes may raise price but never drop below canonical base',()=>{
   assert.ok(price({...base,aff:[{id:'one'}],ench:'rune'})>=price(base),cfg.id);
  }
 });
+// Production resale formula; prevent buy/sell loops and refund exploits.
+const sellLine=host.match(/^const sellOf=it=>.*;$/m)?.[0];
+const sellBaseLine=host.match(/^const sellOf0=it=>.*;$/m)?.[0];
+assert.ok(sellLine&&sellBaseLine,'production resale expressions missing');
+function resale({market=1,trade=0,profession=0,discount=0,creditPrice=pricing()}={}){
+ const nice=c=>c>=50?Math.max(50,Math.round(c/50)*50):Math.max(1,Math.round(c));
+ const body="const nice="+nice.toString()+";\n"+sellBaseLine+"\n"+sellLine+"\nreturn sellOf";
+ return new Function('IT','hag','S','mktF','M','profLv','H','priceOf',body)(
+  IT,()=>({pct:discount}),{loc:'guild'},()=>market,()=>({trade}),()=>profession,
+  ()=>({bonds:{}}),creditPrice);
+}
+test('real resale formula never returns more than a current buy price',()=>{
+ for(const cfg of candidates){
+  const it=item(cfg),buy=pricing()(it),sale=resale()(it);
+  assert.ok(sale>=0&&sale<buy,cfg.id+' sale '+sale+' buy '+buy);
+ }
+});
+test('paid amount caps resale and prevents immediate money creation',()=>{
+ for(const cfg of candidates){
+  const it={...item(cfg),paid:Math.floor(cfg.price*.3)};
+  assert.ok(resale()(it)<=it.paid,cfg.id);
+ }
+});
+test('crafted item pool caps resale to 80 percent of invested copper',()=>{
+ for(const cfg of candidates){
+  const it={...item(cfg),pool:1000};
+  assert.ok(resale()(it)<=800,cfg.id);
+ }
+});
 function rng(seed){let x=seed>>>0;return()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296)}
 const N=40000;
 test('shop and loot simulation stays conditional 15% / 10%',()=>{
