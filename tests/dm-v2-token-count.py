@@ -205,6 +205,29 @@ def measure(fixtures,encoding):
         if len(story)!=len(rows): raise ValueError("Incomplete story comparison")
         report.update(story_projection_saved_total=sum(r["story_projection_saved"] for r in story),
                       story_projection_active_cases=sum(r["story_projection_removed"]>0 for r in story))
+    # Exact shared token prefixes, diagnostic only (no claim of provider cache hits).
+    def shared_prefix(x,y):
+        n=0
+        for left,right in zip(x,y):
+            if left!=right: break
+            n+=1
+        return n
+    prefix_groups={}
+    for f in fixtures:
+        if "combined" not in f: continue
+        origin=f["id"].split("-",1)[0]
+        prefix_groups.setdefault(origin,[]).append(f)
+    prefix_report={}
+    for origin,group in prefix_groups.items():
+        if len(group)<2: continue
+        result={}
+        for variant in ("baseline","candidate","combined"):
+            tokens=[enc.encode(f[variant]) for f in group]
+            values=[shared_prefix(x,y) for i,x in enumerate(tokens) for y in tokens[i+1:]]
+            result[variant]={"pairs":len(values),"mean":round(statistics.mean(values),3),"min":min(values),"max":max(values),"at_least_1024":sum(v>=1024 for v in values)}
+        prefix_report[origin]=result
+    report["cache_prefix_probe"]=prefix_report
+    report["cache_prefix_note"]="Exact shared token prefixes across synthetic same-origin prompts; diagnostic only, not actual cache hits."
     report["cohorts"]={}
     for name,group in cohorts.items():
         stats={"cases":len(group)}
