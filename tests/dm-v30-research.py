@@ -64,38 +64,42 @@ def stable_prefix_trials(enc,fixtures):
     return result
 
 def quest_wire_trials(enc,fixtures):
-    """Compare actual rendered quest lines with lossless row encoding.
-    Never substitute database records absent from the host prompt.
-    """
-    result=[]
+    """Match complete rendered mission lines, preserving their exact order and bytes."""
+    result=[]; skipped={}
     for f in fixtures:
         prompt=f["v22_conservative"]
-        marker="\n\nMISSIONEN\n"
-        if prompt.count(marker)!=1: continue
-        rows=[]
-        lines=[]
+        lines=prompt.split("\n")
+        if lines.count("MISSIONEN")!=1:
+            skipped[f["id"]]="ambiguous heading";continue
+        start=lines.index("MISSIONEN")+1
+        by_line={}
         for q in f.get("quest_context",[]):
-            line="- ["+q["id"]+"] "+q["title"]+": "+q["goal"]+(" ("+q["notes"][-1]+")" if q.get("notes") else "")
-            if "\n" in line or "\r" in line: break
-            lines.append(line)
-            rows.append([q["id"],q["title"],q["goal"],q["notes"][-1] if q.get("notes") else None])
-        if not rows or len(rows)!=len(f.get("quest_context",[])): continue
-        old=marker+"\n".join(lines)
-        if prompt.count(old)!=1: continue
-        # Require a full line boundary; never replace a partial quest block.
-        end=prompt.index(old)+len(old)
-        if end<len(prompt) and prompt[end]!="\n": continue
+            note=q["notes"][-1] if q.get("notes") else None
+            line="- ["+q["id"]+"] "+q["title"]+": "+q["goal"]+(" ("+note+")" if note is not None else "")
+            if "\n" not in line and "\r" not in line:
+                by_line[line]=[q["id"],q["title"],q["goal"],note]
+        end=start
+        while end<len(lines) and lines[end] in by_line: end+=1
+        if end==start:
+            skipped[f["id"]]={"reason":"no matching visible quest prefix","known_records":len(by_line),"first_rendered_line":lines[start][:250] if start<len(lines) else ""}
+            continue
+        old_lines=lines[start:end]
+        rows=[by_line[l] for l in old_lines]
+        assert len({r[0] for r in rows})==len(rows)
         payload=compact({"fields":["id","title","goal","lastNote"],"rows":rows})
         decoded=json.loads(payload)
-        restored=["- ["+r[0]+"] "+r[1]+": "+r[2]+(" ("+r[3]+")" if r[3] else "") for r in decoded["rows"]]
-        assert restored==lines
-        replacement=marker+"Missionsdaten (Spalten gemäß fields; lastNote ist die letzte Notiz):\n"+payload
-        candidate=prompt.replace(old,replacement,1)
-        assert candidate.replace(replacement,old,1)==prompt
+        restored=["- ["+r[0]+"] "+r[1]+": "+r[2]+(" ("+r[3]+")" if r[3] is not None else "") for r in decoded["rows"]]
+        assert restored==old_lines
+        replacement=["Missionsdaten (Spalten gemäß fields; lastNote ist die letzte Notiz):",payload]
+        candidate_lines=lines[:start]+replacement+lines[end:]
+        assert candidate_lines[:start]+restored+candidate_lines[start+len(replacement):]==lines
+        candidate="\n".join(candidate_lines)
         before=len(enc.encode_ordinary(prompt));after=len(enc.encode_ordinary(candidate))
         result.append({"id":f["id"],"quests":len(rows),"before":before,"after":after,"saved":before-after})
+    if not result:
+        raise ValueError("Quest wire benchmark exercised zero cases: "+compact(skipped))
     return {"eligible_cases":len(result),"improved_cases":sum(r["saved"]>0 for r in result),
-            "total_saved":sum(r["saved"] for r in result),"cases":result}
+            "total_saved":sum(r["saved"] for r in result),"cases":result,"skipped":skipped}
 
 def research(enc,fixtures):
     variants=("combined","cache_ordered","cache_partitioned","v22_conservative")
