@@ -6,7 +6,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..');
 const rules=fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8');
 const host=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const ids=['IX-A04','IX-A12','IX-B14','IX-B19','IX-B23'];
+const ids=['IX-A04','IX-A12','IX-B14','IX-B19','IX-B23','IX-C22','IX-C23'];
 function load(src){const scope={};vm.runInNewContext(src,scope);return scope.VC_RC11}
 let unlocked=rules;
 for(const id of ids){
@@ -39,7 +39,7 @@ test('production stock admits only released wave-one items on legal routes',()=>
   const f=fixture(locked,{shop});
   for(let i=0;i<1000;i++){
    delete f.S.shops.demo;
-   assert.ok(f.shopStock('demo').every(it=>!ids.includes(it.def)||(shop==='hextech'?['IX-A04','IX-A12']:shop==='ruestung'?['IX-B14','IX-B19']:['IX-B19','IX-B23']).includes(it.def)));
+   assert.ok(f.shopStock('demo').every(it=>!ids.includes(it.def)||(shop==='hextech'?['IX-A04','IX-A12']:shop==='ruestung'?['IX-B14','IX-B19']:['IX-B19','IX-B23','IX-C22','IX-C23']).includes(it.def)));
   }
  }
 });

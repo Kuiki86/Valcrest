@@ -1,0 +1,875 @@
+{
+  "schema": 1,
+  "sourceBlob": "dd6b7b0400a7e97eb1890fef0d52490888737b53",
+  "targetCount": 107,
+  "mainCatalogCount": 108,
+  "policy": "No acquisition unlock until individual effects, host integration and regression are validated. D07 excluded from target. Main release is not proof of deployment.",
+  "items": [
+    {
+      "id": "A01",
+      "name": "Arkaner Akkumulator",
+      "stage": "pending-review",
+      "requiredEffect": "Elementarkombination erzeugt Ladung (max 3, Element speichern); je Ladung 1 Manaersatz für Hextech; alle 3 gemeinsam entladen: Mehrheitsstatus, bei drei verschiedenen zufällig; Resistenz gilt.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A02",
+      "name": "Überlastungsregulator",
+      "stage": "pending-review",
+      "requiredEffect": "Einmal/Kampf angrenzendes Modul +50% numerische Wirkung für +1 Mana; gegenüber magisches Item: +75% statt 50%.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A04",
+      "name": "Nullpunktreaktor",
+      "stage": "released-main",
+      "requiredEffect": "Einmal/Kampf bei 0 Mana angrenzendes Modul kostenlos aktivieren; Auslösepriorität trotz schlechter Initiative.",
+      "hostValidated": true,
+      "productionVerified": false
+    },
+    {
+      "id": "A05",
+      "name": "Arkaner Impulshandschuh",
+      "stage": "pending-review",
+      "requiredEffect": "Nach erster eigener Elementarkombination nächster angrenzender Nahkampfwaffentreffer einmalig +1W6 Arkan.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A06",
+      "name": "Blitzspulenmodul",
+      "stage": "pending-review",
+      "requiredEffect": "Erster Blitztreffer gegen Nass +1W4 Blitz für 1 Mana; +5% Blitzwirkung pro magischem Blitzitem diagonal zwei Felder entfernt, max 20%.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A07",
+      "name": "Kinetischer Beschleuniger",
+      "stage": "pending-review",
+      "requiredEffect": "Nach freiwilliger Bewegung mindestens 2 Felder nächster angrenzender Nahkampfwaffentreffer +3 Schaden einmal/Kampf.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A08",
+      "name": "Belagerungskern",
+      "stage": "pending-review",
+      "requiredEffect": "Erster angrenzender Feuerwaffentreffer gegen Schild baut bis 6 Schildpunkte für 1 Mana ab ohne LP-Übertrag; 30% Ausbreitung verursachter Elementarmunitionszustände auf angrenzende Gegner.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A09",
+      "name": "Hextech-Herz",
+      "stage": "pending-review",
+      "requiredEffect": "Einmal/Kampf 50% überschüssige Heilung als Schild max 6 für 1 Mana.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A10",
+      "name": "Reaktiver Plattenpanzer",
+      "stage": "pending-review",
+      "requiredEffect": "Erster physischer Gegnertreffer mit LP-Verlust und angrenzender Rüstung: Schild 4; 2% physischen Fernkampfangriff für 5 Mana vollständig negieren.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A11",
+      "name": "Phasenanker",
+      "stage": "priority-review",
+      "requiredEffect": "Einmal/Kampf erzwungene Verschiebung für 1 Mana verhindern, nicht Schaden oder Betäubung.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A12",
+      "name": "Ätherischer Blitzableiter",
+      "stage": "released-main",
+      "requiredEffect": "Erster Blitzschaden bis 4 reduziert vor Schild; bei überlebtem direktem gegnerischem LP-Schaden 10% Chance auf 1W4 Blitzschaden je lebendem Gegner im Nahkampfbereich; keine rekursiven Reaktionen.",
+      "hostValidated": true,
+      "productionVerified": false
+    },
+    {
+      "id": "A13",
+      "name": "Thermischer Konverter",
+      "stage": "pending-review",
+      "requiredEffect": "Erste Feuer-Frost-Kombination Schild 4 für 1 Mana bei angrenzendem passendem Foliant.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A14",
+      "name": "Kryokammer",
+      "stage": "pending-review",
+      "requiredEffect": "Erster geeigneter Frostzauber +15 Pp Nasschance; +5 Pp Frostwiderstand.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A15",
+      "name": "Glutkompressor",
+      "stage": "priority-review",
+      "requiredEffect": "Erster eigener Brennend-Schaden +2.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A16",
+      "name": "Prismatischer Transformator",
+      "stage": "pending-review",
+      "requiredEffect": "Außer Kampf bekanntes Element wählen; einmal/Kampf zulässigen offensiven Hauptzauber darauf umstellen für +2 Mana; keine Fusion oder Freischaltungsumgehung.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A17",
+      "name": "Vitalitätsinjektor",
+      "stage": "priority-review",
+      "requiredEffect": "Erster manuell benutzter angrenzender Heiltrank entfernt Blutung.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A18",
+      "name": "Symbiotischer Biokern",
+      "stage": "pending-review",
+      "requiredEffect": "Erster eigener Naturzauber mit tatsächlicher Vergiftung heilt 3 LP für 1 Mana.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A19",
+      "name": "Blutdruckgenerator",
+      "stage": "pending-review",
+      "requiredEffect": "Erster gegnerischer Einzelangriff mit >=8 LP Verlust gibt 2 Mana; +1 Initiative; eigene Initiative höchstens Hälfte Gegner: zwei Angriffe möglich; Zusatzangriff frühestens drei Kampfrunden nach letzter Nutzung (erste qualifizierende Runde möglich), keine rekursive Zusatzaktion.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A20",
+      "name": "Alchemistischer Reinigungsfilter",
+      "stage": "priority-review",
+      "requiredEffect": "Einmal/Kampf neu verursachte Vergiftung um 1 Runde verkürzen.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A21",
+      "name": "Mechanische Späherspinne",
+      "stage": "pending-review",
+      "requiredEffect": "Erkundet physisch zugängliche Bereiche durch kleine Öffnungen, berichtet reale Beobachtungen; entdeckbar/beschädigbar.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A22",
+      "name": "Arkaner Spektrometer",
+      "stage": "pending-review",
+      "requiredEffect": "+2 geeignete magische Untersuchungen; plusförmig angrenzende magische Items enthüllen tatsächlich beherrschte Gegnerzauber ihrer Schulen.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A23",
+      "name": "Resonanzschlüssel",
+      "stage": "pending-review",
+      "requiredEffect": "Manipulationsversuche geeigneter arkanmechanischer Schlösser.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "A24",
+      "name": "Chronometrischer Kondensator",
+      "stage": "pending-review",
+      "requiredEffect": "Einmal/Kampf positiven zulässigen Effekt um eigenen Zug verlängern für 2 Mana; zusätzlich negativen Effekt um Runde verkürzen; gemeinsame Aktivierung offen, keine Hast/Extraaktionen/Unverwundbarkeit verlängern.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B01",
+      "name": "Lamellenpanzer",
+      "stage": "priority-review",
+      "requiredEffect": "Feste Grund-RK 4 ohne automatischen Seltenheits-RK-Bonus; +5% physischer Widerstand; +1 Initiative ohne weitere schwere Rüstung.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B02",
+      "name": "Bastion des Heiligen Bundes",
+      "stage": "pending-review",
+      "requiredEffect": "+10% Licht/Schattenresistenz; Schilde +20%; Schildbruch 15% 1W6 Licht an angrenzende Gegner; +10 Pp Stun/Furchtresistenz; angrenzende Schilde/defensive Fokusse je +5% Schild max 20%.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B03",
+      "name": "Exoskelett MK IV Messingkoloss",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Stärke; erste kostenpflichtige Hextech-Aktivierung -1 Mana; vier mittige Außenports: Module +10% Wirkung, alle vier Module +20%; Kristalle je +1 max Mana max4.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B04",
+      "name": "Aegis des Arkanums",
+      "stage": "pending-review",
+      "requiredEffect": "+4 max Mana; arkane Schilde +25%; erster gegnerischer Schildbruch +2 Mana; angrenzende arkane Fokusse je +5% Arkanzauber max20%; Schildbruch 30% Nova 1W6 Arkan und 1 Feld Rückstoß an angrenzende Gegner.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B05",
+      "name": "Gewand der falschen Schatten",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Heimlichkeit; +15% Gift/Schatten; erster Treffer aus Heimlichkeit +1W6 Schatten; 10% Nahkampftreffer negieren; angrenzende Giftphialen je +5 Pp Vergiftung max20; Schattenangriff gegen Vergiftete 20% Blendung.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B06",
+      "name": "Panzer des Aschenritters",
+      "stage": "pending-review",
+      "requiredEffect": "+20% Feuerresistenz; +15% Schaden gegen Brennende; Nahkampftreffer erlitten 20% Angreifer brennt; angrenzende magische Feueritems je +5% Brennend max20.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B07",
+      "name": "Gletscherpanzer",
+      "stage": "priority-review",
+      "requiredEffect": "+25% Frostresistenz; 15% Nahkampfangreifer Nass; Frost gegen Unterkühlte +15%; -1 Initiative.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B08",
+      "name": "Gewand des Sturmreiters",
+      "stage": "pending-review",
+      "requiredEffect": "+15% Blitzresistenz; +2 Initiative; nach 2 Feldern freiwilliger Bewegung nächster Blitzangriff +1W4 einmal/Kampf; erster erfolgreicher Angriff 10% +1 Bewegungspunkt.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B09",
+      "name": "Gewand des Bergwächters",
+      "stage": "pending-review",
+      "requiredEffect": "+20% Erdresistenz; +1 RK wenn vorheriger Zug ohne Bewegung; +15% Widerstand erzwungene Bewegung; angrenzende Erdfolianten je +10% Erdschilde max20.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B10",
+      "name": "Gewand des Weltenhains",
+      "stage": "pending-review",
+      "requiredEffect": "+20% Naturresistenz; +15% erhaltene Heilung; erste eigene Vergiftung heilt 1W4; je unterschiedliches angrenzendes Naturitem +2 max LP max8.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B11",
+      "name": "Schleier der vier Winde",
+      "stage": "pending-review",
+      "requiredEffect": "+15% Windresistenz; +1 Initiative; einmal/Kampf +1 Bewegungsfeld; erfolgreicher Windzauber 20% angrenzenden Gegner 1 Feld zurückstoßen.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B12",
+      "name": "Gewand der Morgenröte",
+      "stage": "pending-review",
+      "requiredEffect": "+20% Schattenresistenz; +15% Lichtschaden; erste eigene Blendung Schild 5; erster gegnerischer LP-Verlust 15% negativen Zustand entfernen.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B13",
+      "name": "Dornenpanzer des Blutbundes",
+      "stage": "priority-review",
+      "requiredEffect": "+20% Blutresistenz; +15% Blutmagieschaden; unter 50% LP weitere +10%; gegnerischer Nahkampftreffer mit LP-Verlust 20% Blutung beim Angreifer.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B14",
+      "name": "Rüstung des Meisterduellanten",
+      "stage": "released-main",
+      "requiredEffect": "+1 Initiative; +2 Waffenschaden bei genau einem Nahkampfgegner; 15% Konter nach gegnerischem Fehlschlag mit 50% Wirkung; zusätzlich 10% Waffenkonter nach überlebtem direktem gegnerischem Nahkampftreffer mit LP-Schaden, volle Wirkung.",
+      "hostValidated": true,
+      "productionVerified": false
+    },
+    {
+      "id": "B15",
+      "name": "Panzer des Falkenauges",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Wahrnehmung; +1 Fernkampftreffer ohne angrenzenden Gegner; +10 Pp Markiert; angrenzende Munition je +1 Schaden erster Fernkampftreffer max4; ab Distanz min(5, Kampffeldseite−1), aktuell 4 auf 5×5 Trefferchance -30%, Schaden +50%.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B16",
+      "name": "Rüstung der letzten Bastion",
+      "stage": "priority-review",
+      "requiredEffect": "+10% physische Resistenz; +1 RK je angrenzender Gegner max3; unter 25% LP weitere +10 Pp physisch; -2 Initiative; +10 Pp alle magischen Elementwiderstände.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B17",
+      "name": "Gewand des Monsterjägers",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Kreaturenuntersuchung; +10 Pp Zustandsresistenz gegen analysierten Kreaturentyp; +15% Schaden gegen Gegner mit ermittelter Schwachstelle; Infofenster hebt bekannte Schwachstellen hervor.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B18",
+      "name": "Gewand der Runenmatrix",
+      "stage": "pending-review",
+      "requiredEffect": "Vier Eckports: je Runenstein +5% Elementschaden und +5 Pp Widerstand; alle vier belegt +2 max Mana; geheime Runenformeln siehe Zusatzregister.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B19",
+      "name": "Rüstung des Kristallsymbionten",
+      "stage": "released-main",
+      "requiredEffect": "Angrenzende magische Edelsteine +15% numerische Wirkung; Startschild +1 je unterschiedlichem Edelsteinelement max6; ab vier Elementen +10 Pp Zustandsresistenz.",
+      "hostValidated": true,
+      "productionVerified": false
+    },
+    {
+      "id": "B20",
+      "name": "Alchemistisches Trägergewand",
+      "stage": "pending-review",
+      "requiredEffect": "Angrenzende Heil-/Manatränke +20% Wirkung; Bomben +15% Schaden; Giftphialen +10 Pp Vergiftung; erster manuell benutzter Trank 10% nicht verbraucht.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B21",
+      "name": "Rüstung der lebenden Schatten",
+      "stage": "pending-review",
+      "requiredEffect": "Je leeres orthogonales Nachbarfeld +2% Schatten; ab 4 +1 Initiative; bei 8 leeren Feldern 10% Nahkampftreffer negieren; außerhalb nicht leer.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B22",
+      "name": "Die Eiserne Unsterblichkeit",
+      "stage": "pending-review",
+      "requiredEffect": "+15% physisch; je gegnerischem Angriff mit LP-Verlust Erinnerung max5, je +3 Pp physisch; ab4 Kritimmunität, ab5 Stunimmunität und +10 Pp Zustandsresistenz.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "B23",
+      "name": "Gewand des wandelnden Sternenhimmels",
+      "stage": "released-main",
+      "requiredEffect": "+5 max Mana; +10% alle magischen Elemente; neuer eigener Hauptzauber-Elementtyp gibt Sternenpunkt; bei3 nächster offensiver Zauber +25%; bei6 unterschiedlichen einmalig +3 Mana; keine Dunkelheitsabzüge beim Zaubern.",
+      "hostValidated": true,
+      "productionVerified": false
+    },
+    {
+      "id": "B24",
+      "name": "Rüstung des ungelebten Augenblicks",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Initiative; +20% Chronomantie; 10% neuen negativen Zustand um1 Runde kürzen; einmal/Kampf Treffer mit >=30% max LP drohendem LP-Schaden halbieren für 3 Mana, kein Weltrollback.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C01",
+      "name": "Münze des letzten Glücks",
+      "stage": "pending-review",
+      "requiredEffect": "Einmal/Spieltag geeignete gescheiterte Probe wiederholen; +1 Glück; je Nutzung 5% unglückliches narratives Ereignis binnen24 Spielstunden, DM kontextuell.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C02",
+      "name": "Prisma der gebrochenen Magie",
+      "stage": "pending-review",
+      "requiredEffect": "+5% Magieschaden; Hauptangriffzauber 10% +1W4 Element aus magischen Items im 8-Felder-Kasten, zufällig je Instanz; unterschiedliche orthogonal angrenzende Elementrunen je +3 Pp max22%; Zusatz kann Combo auslösen.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C03",
+      "name": "Herz eines gefallenen Sterns",
+      "stage": "pending-review",
+      "requiredEffect": "+5 max Mana; +10% Licht/Arkan; nachts außer Kampf alle30 Spielmin +1 Mana; offensiver eigener Zauber 5% +1W8 Licht.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C04",
+      "name": "Sanduhr der gestohlenen Sekunden",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Initiative; 10% zu Kampfbeginn +1 Bewegung; einmal/Kampf nach eigener regulärer Bewegung +1 Feld; angrenzende Chronomantiefolianten je +5% Chronomantie max20.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C05",
+      "name": "Flasche der unendlichen Leere",
+      "stage": "pending-review",
+      "requiredEffect": "+10% Leere; 10% +1 Mana bei vollständig abgewehrtem feindlichem Magieangriff; ohne orthogonalen Nachbarn weitere +10% Leere.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C06",
+      "name": "Sturm im Glas",
+      "stage": "pending-review",
+      "requiredEffect": "+10% Blitz; einmal/Kampf für3 Mana Gewitterzone auf gewähltem Feld 2 Runden, Gegner darin 1W4 Blitz/Runde; Windrune angrenzend +1 Runde.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C07",
+      "name": "Niemals erlöschende Glut",
+      "stage": "pending-review",
+      "requiredEffect": "+10% Feuerresistenz und Brennend; entzündet geeignete Dinge außer Kampf, Wärmequelle; angrenzende Feuerwaffen/Feuerfolianten +5% Feuer.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C08",
+      "name": "Träne des ewigen Winters",
+      "stage": "pending-review",
+      "requiredEffect": "+15% Frostresistenz; +5 Pp Nasschance bei geeigneten Frostangriffen; 5% Nassdauer +1 Runde; kleine Wassermengen gefrieren außer Kampf.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C09",
+      "name": "Samen des ersten Baumes",
+      "stage": "pending-review",
+      "requiredEffect": "+10% Naturwirkung und erhaltene Heilung; wirksame magische Selbstheilung 10% +1W4 LP; je unterschiedliches angrenzendes Naturitem +2 max LP max8; Naturereignisse/Rituale.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C10",
+      "name": "Feder des freien Himmels",
+      "stage": "pending-review",
+      "requiredEffect": "+1 Initiative; +2 Akrobatik; -25% Fallschaden; 15% erzwungene Verschiebung widerstehen; weite Sprünge bei geeigneter Narration.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C11",
+      "name": "Maske der tausend Gesichter",
+      "stage": "pending-review",
+      "requiredEffect": "+3 Täuschung, +2 Heimlichkeit, +15% Illusionswirkung; außer Kampf für3 Mana Erscheinung verändern exakt1 Spielstunde, auch im Gespräch Ablauf; keine Stimme/Erinnerung/Fähigkeiten kopiert.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C12",
+      "name": "Tagebuch der ungeschriebenen Worte",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Ermittlungsproben; bewusst aktiviert tatsächlich wahrgenommene Gespräche aufzeichnen, wieder lesen, Beweisboard zuordnen.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C13",
+      "name": "Spiegel der verschwiegenen Wahrheit",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Menschenkenntnis und Illusionsuntersuchung; symbolische eigene verdrängte Erinnerungen und emotionale/magische Spuren, kein Wahrheitsdetektor; 2% Wahnvorstellung (Nutzung als Trigger vorgeschlagen); nahtloser zunehmend surrealer Horror, Kämpfe möglich, Tod -> real 1 LP; ohne Kampf Ende nach30 Spielmin. Isolierter Weltzustand.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C14",
+      "name": "Auge des vergessenen Gelehrten",
+      "stage": "pending-review",
+      "requiredEffect": "+2 arkane Untersuchung und Wahrnehmung; Bücher/Folianten/Runen in gleicher Spalte je +1 Untersuchung max zusätzlich3; Hinweise auf reale magische Strukturen.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C15",
+      "name": "Flüsterohr",
+      "stage": "pending-review",
+      "requiredEffect": "+2 akustische Wahrnehmung; leise Geräusche hinter dünnen Türen besser hören; +1 Heimlichkeit beim Lauschen; Lärm kann stören.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C16",
+      "name": "Würfel des unberechenbaren Schicksals",
+      "stage": "pending-review",
+      "requiredEffect": "Einmal/Kampf für2 Mana W6: 1 eigener1W4 Arkan; 2 eine Runde verlangsamt; 3 heilt1W4; 4 +2 Mana; 5 Schild1W6; 6 Ziel2W6 Arkan. Reduzierte Werte Vorschlag.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C17",
+      "name": "Glocke der Totenstille",
+      "stage": "pending-review",
+      "requiredEffect": "+10% Schattenresistenz; einmal/Kampf für3 Mana alle angrenzenden Gegner Resistenzprobe gegen Verängstigt; nekromantische Rituale außer Kampf.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C18",
+      "name": "Anker der Wirklichkeit",
+      "stage": "pending-review",
+      "requiredEffect": "+15% Arkan/Leere Resistenz; +15 Pp Illusionsresistenz; 20% magische Verschiebung widerstehen; vier unterschiedliche angrenzende Elemente weitere +10 Pp Arkan/Leere; geheim verhindert C13-Wahn bereits unentdeckt.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C19",
+      "name": "Kelch des letzten Atemzugs",
+      "stage": "pending-review",
+      "requiredEffect": "+5 max LP; +10% erhaltene Heilung; 15% einmal/Kampf tödlichen Treffer mit1 LP überleben, Ladung verbraucht, erst volle Rast lädt erneut.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C20",
+      "name": "Kette der gebundenen Seelen",
+      "stage": "pending-review",
+      "requiredEffect": "+10% Blut/Schattenmagieschaden; besiegte Gegner 20% Seelenladung max5; je +2% Schattenmagie; alle5 verbrauchen für2W6 Heilung; kein Farmen erzeugter/reaktivierter Gegner.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C21",
+      "name": "Krone der vier Elemente",
+      "stage": "priority-review",
+      "requiredEffect": "Vier Eckanschlüsse magischer Elementitems je +5% entsprechender Schaden; vier unterschiedliche zusätzlich +3 max Mana, +10% Kombinationswirkung, +5 Pp Zustandsresistenz.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C22",
+      "name": "Pendel des Gleichgewichts",
+      "stage": "release-candidate",
+      "requiredEffect": "Gleiches Element links/rechts gegenüber: +10% Schaden und +10 Pp Resistenz; auch oben/unten passendes Paar: +2 max Mana.",
+      "hostValidated": false,
+      "productionVerified": false,
+      "validationNote": "Inventory rule checks passed; acquisition flags staged in PR #43, full economy and browser regression pending."
+    },
+    {
+      "id": "C23",
+      "name": "Schwarze Perle der Einsamkeit",
+      "stage": "release-candidate",
+      "requiredEffect": "+5% Schatten; je leeres diagonales Nachbarfeld weitere +3%; alle4 leer +2 Initiative.",
+      "hostValidated": false,
+      "productionVerified": false,
+      "validationNote": "Inventory rule checks passed; acquisition flags staged in PR #43, full economy and browser regression pending."
+    },
+    {
+      "id": "C24",
+      "name": "Knoten der verbundenen Schicksale",
+      "stage": "pending-review",
+      "requiredEffect": "Ein gegenüberliegendes Paar gleicher Kategorie: Waffen je +10% Schaden, Folianten je +10% numerische Wirkung, Schilde je +10% Schutz, Werkzeuge je +1 Probe, Hextech je +10% Wirkung.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C25",
+      "name": "Kristall der wandernden Resonanz",
+      "stage": "pending-review",
+      "requiredEffect": "Position dynamisch: Ecke +10 Pp Zustandsresistenz; Zentrum +15% Wirkung angrenzender magischer Items; sonst Rand +2 Initiative; sonst innen +3 max Mana. Gerade Maße 2 mittlere Koordinaten pro Achse; unregelmäßige Formen offen.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C26",
+      "name": "Kompass der Sehnsucht",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Orientierung; weist auf Orte eigener Erinnerungen, erlebte Geschichten, emotionale Questorte; zusätzlich romantisch relevante NPCs, eigene Sehnsucht nicht Gegenliebe, Abschirmung möglich.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C27",
+      "name": "Kerze der vergangenen Stimmen",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Untersuchung magischer Spuren; für5 Mana fragmentarische akustische Echos tatsächlicher vergangener Ereignisse an geeigneten Orten; 5% Hinweis auf reale unheimliche Präsenz.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C28",
+      "name": "Schlüssel zur namenlosen Tür",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Untersuchung rätselhafter magischer Türen; vibriert an geeigneten Orten; öffnet vorgesehene Geheimzugänge, optionale Geheimquests, keine Hauptquestumgehung.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C29",
+      "name": "Musikdose des verlorenen Kindes",
+      "stage": "pending-review",
+      "requiredEffect": "+10 Pp Furchtresistenz; +1 empathische Gespräche; beruhigt geeignete NPCs; reagiert auf Erinnerungsorte; optionale tragische Geschichte.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "C30",
+      "name": "Buch der ungelebten Leben",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Weisheit; +15% Chronomantie; +3 max Mana; nach bedeutsamen Entscheidungen hypothetische alternative Entwicklungen und übersehene Möglichkeiten, kein Weltrollback.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "D01",
+      "name": "Herz der Maschine",
+      "stage": "pending-review",
+      "requiredEffect": "+3 max Mana; verbundene Hextech +10% Wirkung, geschlossener Kreislauf +25%; dann jede dritte kostenpflichtige Aktivierung -1 Mana; nur unterschiedliche Module +2 Initiative; geheim bei direkter Nachbarschaft B03 Startschild 2W6 ohne Mana als eigene Ausnahme vom 6-Punkte-Positionspool; B03 leitet den Ring, zählt nicht als verstärkbares Modul, kein Kreislauf nötig.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "D02",
+      "name": "Waage der Gegensätze",
+      "stage": "pending-review",
+      "requiredEffect": "Gegenüberliegende Items Distanz2: Feuer/Frost +15% beide Schaden; Licht/Schatten +10 Pp Zustandsresistenz; Natur/Blut +15% erhaltene Heilung; Erde/Wind +1 RK/+1 Initiative; Arkan/Leere +3 max Mana; zwei gültige Paare 10% Hauptzauber +1 Mana und +2 Proben gegen Fallen/Gleichgewicht/Rückstoß.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "D03",
+      "name": "Truhe im Nichts",
+      "stage": "pending-review",
+      "requiredEffect": "Je zwei leere der12 umliegenden Felder +1 max Mana; ab4 +10% Leere, ab8 +10 Pp Zustandsresistenz, bei12 erster Hauptzauber -2 Mana; bei12 als Item aktivieren und nächsten gegnerischen Zauber vollständig neutralisieren (einmal/Kampf, kostenlos vorgeschlagen).",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "D04",
+      "name": "Garten der Alchemistin",
+      "stage": "pending-review",
+      "requiredEffect": "Saatgut erforderlich; Natur-Rune ermöglicht Wachstum, Licht +25% Wachstum, Wasser/Frost +20% Ertrag, Feuer hitzeliebende, Blut Blutkräuter, Schatten Nachtpflanzen, Giftphiole toxische Varianten; geeignete Versorgung Ernte alle24 Spielstunden, max1 gespeichert, geheime Pflanzen möglich.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "D05",
+      "name": "Schmiede der kleinen Dinge",
+      "stage": "pending-review",
+      "requiredEffect": "Angrenzende Waffe +1 Schaden je tatsächlich belegtem Feld max4; angrenzende Rüstung ab6 belegten Feldern +1 RK; 1x1 Werkzeuge +1 Probe; Waffe/Rüstung/Werkzeug zusammen +10% geeignete Schmiedearbeit.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "D06",
+      "name": "Schachbrett des Strategen",
+      "stage": "priority-review",
+      "requiredEffect": "Globales Schachbrett nach Rasterkoordinaten; Waffen mehrheitlich dunkle Felder je +3% Waffenschaden max15; magische Items mehrheitlich helle je +3% Magieschaden max15; Gleichstand kein Bonus; ab3 je Gruppe +2 Initiative.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "D07",
+      "name": "Zwillingsseelen",
+      "stage": "retire",
+      "requiredEffect": "Zwei individuelle Kristalle als Paar; orthogonal angrenzende magische Items je Zwilling +2% Wirkung je Manhattan-Distanz zwischen Zwillingen max20%; Feuer an einem/Frost am anderen besondere Resonanz (Wirkung offen); einzelner Zwilling inaktiv.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "D08",
+      "name": "Hand des Sammlers",
+      "stage": "pending-review",
+      "requiredEffect": "Verschiedene angrenzende Seltenheiten kumulativ: 1 +5% Goldfund,2 +5% Beute,3 +1 Initiative,4 +2 max Mana; geheim vier gleiche stattdessen +10% Verkaufserlös dieser Seltenheit; kein garantierter Arbitragegewinn.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "D09",
+      "name": "Polarisator der Materie",
+      "stage": "pending-review",
+      "requiredEffect": "Spiegelbildlich angeordnete Formen gleicher Kategorie je +15% numerische Wirkung; gleiches Element +10 Pp Resistenz; verschieden je +10% Elementschaden; identische Items 5% zulässigen Effekt halb wiederholen, keine Kopie/Verbrauchsgüter/Extraaktionen/legendären Einmaleffekte.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "D10",
+      "name": "Unvollendetes Vermächtnis",
+      "stage": "pending-review",
+      "requiredEffect": "Sechs erlernbare Pfade, Anforderungen und kumulative Novize/Adept/Meister-Boni siehe Zusatzregister; 20/60/150 legitime Nutzungen vorgeschlagen; Fortschritt pro Instanz, aktuell erfüllter Pfad aktiv, Wahl außer Kampf; alle sechs Meister vorgeschlagen -> geheim +2 alle Grundattribute und zwei erfüllte Pfade gleichzeitig.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "F01",
+      "name": "Eidbrecher",
+      "stage": "pending-review",
+      "requiredEffect": "Zweihandschwert +15% physisch; +10% gegen höhere RK als eigene; Treffer gleicher Gegner Bruchmarke max3 je -1 effektive RK gegen Waffe; bei3 erfolgreicher Treffer verbraucht Marken optional +2W6 physisch, geheim B02 angrenzend +1W6 Licht; weiterer Treffer bei3 5% Angst: 2 Felder Rückzug, nächster Zug keine freiwillige Bewegung, erhöhte Patzerchance (10 Pp Vorschlag).",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "F02",
+      "name": "Hungrige Witwe",
+      "stage": "pending-review",
+      "requiredEffect": "Dolch +2 Heimlichkeit; +15% gegen Vergiftete; +10 Pp Blutung; Krit 10% bestehendes Gift +1 Runde; gegen zugleich Gift/Blutung +1W4 Schatten; geheim B05 angrenzend +5 Pp Krit gegen Geblendete.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "F03",
+      "name": "Donnermorgenstern von Messingstadt",
+      "stage": "pending-review",
+      "requiredEffect": "Kriegshammer +10% physisch/+15% Blitz; regulärer Treffer Ladung max3; bei3 Entladung +2W6 Blitz,20% Stun, angrenzende weitere Gegner1W4 Blitz; geheim A06 angrenzend 15% Treffer gibt2 statt1 Ladung; geheim Herz der Maschine D01 angrenzend (A09 zählt nicht) 5% Betäubung bei Angriff.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "F04",
+      "name": "Letzter Horizont",
+      "stage": "pending-review",
+      "requiredEffect": "Langbogen +2 Wahrnehmung, +10% Fernkampf, +10 Pp Markiert; ohne Bewegung im Zug +2 Trefferwurf; vorherige eigene Züge ohne Angriff je Fokus max3, nächster erfolgreicher Schuss je +15% Schaden verbraucht alle; geheim B15 Meisterschussabzug 15 statt30%. B15-Synergie verwendet die autorisierte dynamische Meisterschuss-Schwelle.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "F05",
+      "name": "Drachenatem MK VII",
+      "stage": "pending-review",
+      "requiredEffect": "Hextech-Feuerwaffe +10% regulärer Schaden; zwei Munitionsports, Doppelschuss verbraucht beide; gleiches Element +25% Elementschaden, verschieden beide regulären Wirkungen; geheim A08 Ausbreitung40 statt30%; geheim A14: Feuermunition +25% Schaden, Frost 10% Durchdringung weiterer Gegner hinter Ziel1W4, Schatten -1 max Mana pro Treffer bis Kampfende min0, Blitz blendet alle angrenzenden weiteren Gegner.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "F06",
+      "name": "Stab der elften Wahrheit",
+      "stage": "pending-review",
+      "requiredEffect": "Magierstab +4 max Mana/+10% Magieschaden; elf Elemente dauerhaft durch erste erfolgreiche eigene Zauber entdecken; ab3 +10% Combo, ab6 weitere+2 max Mana, ab9 +10 Pp alle magischen Resistenzen, ab11 einmal/Kampf Hauptzauber -1 Mana; geheim B23 angrenzend nur2 statt3 Sternenpunkte für Verstärkung.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "F07",
+      "name": "Lanze des unbewegten Berges",
+      "stage": "pending-review",
+      "requiredEffect": "Speer/Lanze +10% Schaden, +1 RK, +2 Proben gegen Verschiebung; Konter gegen Gegner der unmittelbar vorher2 Felder heranlief +1W6 physisch; Sperrstellung kostet reguläre Aktion, erster freiwillig Nahkampf betretender Gegner Lanzenangriff, bei Treffer regulär und25% Rückstoß1 Feld, endet; geheim B09 während Stellung weitere+2 RK.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "F08",
+      "name": "Seelenspalter",
+      "stage": "pending-review",
+      "requiredEffect": "Streitaxt +15% physisch/+10% Schatten; je mit Axt besiegtem Gegner Seelenladung max5, je +3% Waffenschaden; Entladung alle je1W4 Schatten, bei5 zusätzlich25% Furcht; geheim C20 volle Entladung heilt1W6, getrennte Speicher; alternativer Axtwirbel alle Gegner im Nahkampf, regulärer Schaden+2W4-1 gleichmäßig gerundet auf tatsächlich getroffene Ziele, Kills geben Ladungen; Rundung offen.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "F09",
+      "name": "Schild der tausend Gegenschläge",
+      "stage": "pending-review",
+      "requiredEffect": "Kampfschild +2 RK zusätzlich Klasse, +10% physisch; physischer Treffer vollständig absorbiert gibt Vergeltung max5; Schildangriff verbraucht alle je1W4 Wucht, ab3 20% Rückstoß1 Feld; geheim B22 je Erinnerung Kapazität+1 max10.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "F10",
+      "name": "Klinge der ungelebten Zukunft",
+      "stage": "pending-review",
+      "requiredEffect": "Langschwert +2 Initiative, +15% Arkan, +10% Chronomantie; Treffer10% speichert50% tatsächlich verursachten Schaden als Echo zu Beginn nächstem Gegnerzug; geheim B24 Chance15%; zusätzlich A24 angrenzend Echo10% geeigneten negativen Zustand +1 Runde.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "F11",
+      "name": "Horizontbrecher MK IX",
+      "stage": "pending-review",
+      "requiredEffect": "Hextech-Scharfschützengewehr +15% Feuerwaffenschaden,+2 Wahrnehmung, ab4 Feldern +10 Pp Krit, angrenzende Gegner -20% Schaden; angrenzende Hextech je +5% Munitionswirkung max20; Zug ohne Angriff/Bewegung visiert Ziel an Ladung max3 je +5 Pp Treffer/+15% Schaden, bei3 ignoriert25% Elementresistenz und20% weiterer Gegner auf Linie mit50% Schaden, Schuss verbraucht alle; Munition und Geheimsynergien siehe Zusatzregister. B15-Synergie verwendet die autorisierte dynamische Meisterschuss-Schwelle.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "H01",
+      "name": "Siegel des ungeschriebenen Vertrages",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Verhandlung; freiwilligen Vertrag besiegeln, Parteien an Frist/Bedingungen erinnern, bei bewusstem Bruch Verfärbung; kein Zwang/Ort/Gedanken; geheim C12 angrenzend ausgesprochene Bedingungen aufzeichnen.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "H02",
+      "name": "Brosche der höfischen Etikette",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Etikette; warnt vor Fauxpas, unpassender Kleidung/Anrede; negative Kleidungs-Etikette um1 reduzieren, keine geheimen Vorlieben.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "H03",
+      "name": "Laterne der verlorenen Spuren",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Spurenverfolgung; für2 Mana10 Spielmin reale schwache Spuren hervorheben; +10% Reichweite visueller Untersuchung im Dunkeln; angrenzende Runen Erde Boden/Fußspuren, Blut Blutspuren, Arkan Magiereste, Natur Tiere/Pflanzen, Frost Feuchte/Kondensation.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "H04",
+      "name": "Kartographennadel",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Orientierung; zeichnet erkundete Bereiche/Zugänge/Türen/Gelände auf Pergament; warnt bei unbemerkter Rückkehr; geheim bei realer Raumverzerrung unkontrolliertes Drehen; C13 zeichnet falsche wahrgenommene Welt, kein Schutz.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "H05",
+      "name": "Schatulle der persönlichen Erinnerungen",
+      "stage": "pending-review",
+      "requiredEffect": "Vier kleine persönliche Erinnerungsstücke mit Herkunft/NPC-Zuordnung; +1 passende Empathieprobe; Gesprächsoptionen und gelegentliche Rast-Rückblenden; geheim C26 angrenzend Resonanz auf passenden NPC ausrichten, kein Zuneigungszwang.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "H06",
+      "name": "Münze des zweiten Angebots",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Handel/Verhandlung; einmal/NPC/Spieltag nach Fehlschlag alternatives Angebot (Waren/Dienst/Gefallen/Information); erfolgreicher Alternativhandel10% weiteres tatsächlich verfügbares Angebot; Budget/Bestand/Autonomie gelten.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "H07",
+      "name": "Faden des sicheren Heimwegs",
+      "stage": "pending-review",
+      "requiredEffect": "Außer Kampf2 Mana Start markieren, begangenen Weg aufzeichnen; +2 Orientierung Rückweg; Warnung bei erfassbarer Blockade; einmal/Spieltag +2 Fluchtprobe auf aufgezeichnetem Weg, kein Teleport/automatische Flucht.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "H08",
+      "name": "Amulett des stillen Friedens",
+      "stage": "pending-review",
+      "requiredEffect": "+2 Deeskalation; +10 Pp Furchtresistenz; zusätzlicher Beschwichtigungsversuch vor Kampf; einmal/Spieltag erfolgreiche Deeskalation20% freiwillige Offenlegung Konfliktgrund; freiwillige Gesprächspause im Kampf bei geeigneten Gegnern.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "H09",
+      "name": "Rabe aus schwarzem Glas",
+      "stage": "pending-review",
+      "requiredEffect": "Für3 Mana schriftliche Nachricht an bekannten NPC mit bekanntem/auffindbarem Ort, tatsächliche Reisezeit, Empfänger autonom, abfangbar/Barrieren; kein Späher, kein Empfängergerät nötig.",
+      "hostValidated": false,
+      "productionVerified": false
+    },
+    {
+      "id": "H10",
+      "name": "Taschenuhr der verpassten Gelegenheiten",
+      "stage": "pending-review",
+      "requiredEffect": "+1 Initiative,+10% Chronomantie; Hinweise auf bekannte Termine/Fristen; einmal/7 Spieltage nach gerade verpasster Gelegenheit reale alternative Handlungsmöglichkeit, keine Zeitumkehr/harten Fristen; geheim C30 angrenzend gelegentliche hypothetische Alternative.",
+      "hostValidated": false,
+      "productionVerified": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: RC11 incremental release checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [integration/rc11-release-waves]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wave-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wave 1A host checks
+        run: node integration/item-expansion/rc11-wave1a.cjs
+      - name: Wave 1C inventory checks
+        if: always()
+        run: node integration/item-expansion/rc11-wave1c.cjs
+      - name: Wave 1B armor checks
+        if: always()
+        run: node integration/item-expansion/rc11-wave1b.cjs
