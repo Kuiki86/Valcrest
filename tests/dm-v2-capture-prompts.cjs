@@ -660,5 +660,25 @@ for(const f of sandbox.captureResult){
  assert.deepEqual(route({loot:null}),[]);
  console.log('V3.4 host combat and loot dispatch: 9 boundary cases passed');
 }
+// V3.4 mechanical contract candidate: test reversibility at the line level.
+{
+ const {compose,rules}=require('./dm-v34-mechanical-contracts.cjs');
+ let hits=0;
+ for(const f of sandbox.captureResult){
+  const base=f.v26_candidate||f.v22_conservative;
+  const c=compose(base,true);
+  assert.equal(compose(base,false).prompt,base);
+  assert.equal(compose(c.prompt,true).prompt,c.prompt);
+  let restored=c.prompt;
+  for(const [id,old,next] of rules)if(c.applied.includes(id)){
+   assert.equal(restored.split(next).length,2);
+   restored=restored.replace(next,()=>old);
+  }
+  assert.equal(restored,base);
+  f.v34_base=base;f.v34_prompt=c.prompt;f.v34_hits=c.applied;hits+=c.applied.length;
+ }
+ assert(hits>0,'V3.4 contract benchmark exercised zero rules');
+ console.log('V3.4 mechanical contract hits: '+hits);
+}
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
