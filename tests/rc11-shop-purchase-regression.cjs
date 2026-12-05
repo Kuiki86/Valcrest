@@ -22,7 +22,7 @@ assert.match(action,/priceOf\(it\)!==Number\(ds\.price\)/,'stale price gate');
 assert.match(action,/H\(\)\.cu<priceOf\(it\)/,'funds gate');
 assert.match(action,/S\.loc!==purchaseLoc\|\|!vcTradeOpen\(\)/,'revalidate location and merchant inside tx');
 
-const run=new Function('ds','state','globalThis','vcTradeOpen','txUI','shopStock','S','IT','priceOf','H','toast','modal','shopModal','save','render','itemName',
+const run=new Function('ds','state','globalThis','vcTradeOpen','txUI','shopStock','S','IT','priceOf','H','toast','modal','shopModal','save','render','itemName','vcBagBonus','vcBagSlots','vcBagEquip',
  "switch('buy'){"+action+"}");
 // No mocked purchase implementation: run executes the actual production switch case.
 let count=0;
@@ -37,13 +37,16 @@ function test(name,options,expected){
  const IT={'IX-A04':{rc11:true},ordinary:{rc11:false}};
  const ds={i:'0',uid:opt.uid,price:String(opt.price)};
  const globals={VC_RC11:opt.missingRC?undefined:{canAcquire:()=>opt.allowed}};
+ const bagBonus=new Function('return '+html.match(/const vcBagBonus=(.*?);/)[1])();
+ const slots=Array.from({length:opt.slots||0},()=>({def:'rucksack'}));
  let pending=null,open=opt.tradeOpen;
  const txUI=(key,identity,cb)=>{transactions++;if(opt.delay)pending=cb;else cb()};
  run(ds,{},globals,()=>open,txUI,()=>stock,S,IT,x=>x.price,()=>hero,
-  x=>notifications.push(x),()=>{modalCount++},()=>'',()=>{saves++},()=>{renders++},x=>x.def);
+  x=>notifications.push(x),()=>{modalCount++},()=>'',()=>{saves++},()=>{renders++},x=>x.def,bagBonus,()=>slots,x=>{slots.push(x);return true});
  if(pending){if(opt.moveLocation)S.loc='different-market';if(opt.closeDuringTx)open=false;pending()}
  const bought=items.length===1;
  assert.equal(bought,expected,name+' acquisition result');
+ assert.equal(slots.length,(opt.slots||0)+(expected&&bagBonus(it)?1:0),name+' bag slot count');
  assert.equal(hero.cu,expected?opt.cu-120:opt.cu,name+' money unchanged on rejected sale');
  assert.equal(stock.length,expected?0:1,name+' stock unchanged on rejected sale');
  assert.equal(saves,expected?1:0,name+' save count');
@@ -61,6 +64,8 @@ test('merchant unavailable',{allowed:true,tradeOpen:false},false);
 test('ordinary item unaffected',{def:'ordinary',missingRC:true},true);
 test('merchant closes while transaction pending',{allowed:true,delay:true,closeDuringTx:true},false);
 test('player changes location while transaction pending',{allowed:true,delay:true,moveLocation:true},false);
+test('bag auto equips',{def:'rucksack',slots:2},true);
+test('fourth bag rejected',{def:'guerteltasche',slots:3},false);
 // Rules currently gate all RC11 entries: catch accidental silent release.
 assert.equal(R.canAcquire('IX-A04'),true);
 assert.equal(R.canAcquire('IX-B23'),true);assert.equal(R.canAcquire('IX-B04'),false);
