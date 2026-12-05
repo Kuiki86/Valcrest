@@ -5,6 +5,7 @@ Input: JSON array of {id,baseline,candidate}, each prompt a string or list
 of strings (separate attempts, including DRR and retries).
 """
 import argparse,json,statistics,re
+import importlib.util
 from collections import defaultdict
 from pathlib import Path
 import tiktoken
@@ -406,6 +407,11 @@ def measure(fixtures,encoding):
             "worse_cases":sum(r["v26_saved"]<0 for r in v26),
             "projected_cases":sum(r["v26_projected"]>0 for r in v26),
             "recalled_cases":sum(r["v26_recalled"]>0 for r in v26)}
+    research_path=Path(__file__).with_name("dm-v30-research.py")
+    spec=importlib.util.spec_from_file_location("dm_v30_research",research_path)
+    research=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(research)
+    report["v30_research"]=research.research(enc,fixtures)
     report['v23_section_profile']=v23_profile(enc,fixtures)
     report['v23_raw_modules']=v23_raw_modules(enc,fixtures)
     return report
