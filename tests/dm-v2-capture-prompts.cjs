@@ -807,5 +807,23 @@ for(const f of sandbox.captureResult){
  }
  console.log('V3.9 combined: 39 fixtures; V4.0 release gate fail-closed');
 }
+// V4.0 runtime parity: the actual browser module must reproduce the measured
+// offline candidate. Compare exact prompt strings, not just character counts.
+{
+ const runtime=sandbox.ValcrestPromptV40;
+ assert(runtime&&typeof runtime.compose==='function','V4 runtime module missing');
+ let changed=0;
+ for(const f of sandbox.captureResult){
+  const before=f.v22_conservative;
+  const r=runtime.compose(before,true);
+  assert.equal(r.prompt,f.v39_prompt,'V4 runtime parity failed: '+f.id);
+  assert.equal(runtime.compose(before,false).prompt,before);
+  assert.equal(runtime.compose(r.prompt,true).prompt,r.prompt);
+  if(r.prompt!==before)changed++;
+  f.v40_runtime=r.prompt;
+ }
+ assert.equal(changed,39,'V4 runtime did not improve every fixture');
+ console.log('V4.0 actual browser module parity: '+changed+'/39 prompts identical to offline candidate');
+}
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
