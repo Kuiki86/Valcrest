@@ -714,6 +714,13 @@ button.pri:disabled,.tut-b:disabled{opacity:.5}
 .vc-adaptive-inventory .vc-selection-actions{flex-basis:100%}
 @media(max-width:559px){.vc-inventory-layout.vc-adaptive-inventory{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style id="vc-tutorial-gold-legibility">
+/* Keep the existing gold artwork, but render the label without glow or filters. */
+#modal.tut .tut-b.gold{color:#281906!important;text-shadow:none!important;font-weight:700;letter-spacing:normal;filter:none;opacity:1}
+#modal.tut .tut-b.gold:hover:not(:disabled){filter:none;color:#120c02!important}
+#modal.tut .tut-b.gold:active:not(:disabled){filter:none;transform:none}
+#modal.tut .tut-b.gold:disabled{opacity:.5}
+</style>
 </head>
 <body>
 <div id="app"></div>
