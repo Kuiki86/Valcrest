@@ -110,6 +110,23 @@ for(const f of sandbox.captureResult.filter(x=>x.cohort==='long-save')){
  assert(f.baseline.includes('Testfigur 99'));assert.equal(f.old_memory.length,20);
  assert.equal(f.due.length,8);
 }
+const {projectQuests:questTest}=require('./dm-v22-quest-context.cjs');
+const qfixture=Array.from({length:20},(_,i)=>({id:'q'+i,title:'Auftrag '+i,goal:(i<8?'Bernstein ':'Eisen ')+('aus dem Lager beim alten Stadttor abholen und dem Auftraggeber persönlich übergeben.'),notes:['Die Lieferung wurde noch nicht abgeholt.']}));
+const qline=q=>'- ['+q.id+'] '+q.title+': '+q.goal+' ('+q.notes.at(-1)+')';
+const qprompt='Welt\n\nMISSIONEN\n'+qfixture.map(qline).join('\n')+'\nGESCHÜTZTER KONTEXT';
+const qbefore=JSON.stringify(qfixture);
+const qresult=questTest(qprompt,qfixture,'Bernstein q19');
+assert.equal(qresult.compactCount,11);
+for(const q of qfixture)assert(qresult.prompt.includes('['+q.id+'] '+q.title));
+for(const q of [...qfixture.slice(0,8),qfixture[19]])assert(qresult.prompt.includes(qline(q)));
+assert(qresult.prompt.endsWith('GESCHÜTZTER KONTEXT'));
+assert.equal(JSON.stringify(qfixture),qbefore);
+assert.equal(questTest(qresult.prompt,qfixture,'Bernstein q19').prompt,qresult.prompt);
+assert.equal(questTest(qprompt,qfixture,'Bernstein Eisen').applied,false);
+assert.equal(questTest(qprompt,[null,...qfixture],'Bernstein').applied,false);
+assert.equal(questTest(qprompt,[...qfixture,qfixture[0]],'Bernstein').applied,false);
+assert.equal(questTest(qprompt+'\n\nMISSIONEN\n',qfixture,'Bernstein').applied,false);
+assert.equal(questTest(qprompt.replace('Auftrag 0:','Unbekannt:'),qfixture,'Bernstein').applied,false);
 const {compact,rules}=require('./dm-v21-experimental.cjs');
 for(const [id,old,next] of rules){
  assert.deepEqual(compact(old),{prompt:next,applied:[id]});
