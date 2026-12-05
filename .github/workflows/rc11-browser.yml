@@ -7,6 +7,7 @@ on:
       - integration/rc11-r9-4-gameflow
       - integration/rc11-r9-4-victory
       - integration/rc11-r9-4-edgecases
+      - integration/rc11-r9-4-multitab-guard
     paths:
       - 'index.html'
       - 'data/**'
