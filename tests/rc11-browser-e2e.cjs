@@ -13,7 +13,7 @@ const html=host.replace(end,'\n'+bridge+'\n'+end);
  try{
   const ctx=await browser.newContext({serviceWorkers:'block'}),page=await ctx.newPage(),errs=[];
   page.on('pageerror',e=>errs.push(String(e.message)));
-  await page.route('**/index.html',route=>route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html}));
+  await ctx.route('**/index.html',route=>route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html}));
   await page.goto(URL,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.__vcTest?.ready(),{timeout:20000});
   if(errs.length)throw Error('Browser boot: '+errs.join(' | '));
