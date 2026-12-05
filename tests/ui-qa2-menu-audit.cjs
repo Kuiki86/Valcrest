@@ -22,7 +22,7 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   const check=async(name,selector,asset)=>{
    const el=page.locator(selector).first();await el.waitFor({state:'visible'});
    const bg=await el.evaluate(e=>getComputedStyle(e).backgroundImage);
-   const assetPath=asset==='inventory_slot_empty.webp'?'assets/ui_v2/'+asset:/^button_(primary|secondary)\.webp$/.test(asset)?'assets/ui_v2/imported/qa3/button_send.webp':'assets/ui_v2/imported/filigran-qa2/'+asset;
+   const assetPath=asset==='inventory_slot_empty.webp'?'assets/ui_v2/'+asset:asset==='button_send.webp'?'assets/ui_v2/imported/qa3/button_send.webp':'assets/ui_v2/imported/filigran-qa2/'+asset;
    assert(bg.includes(assetPath),name+' missing expected skin: '+bg);
    const loaded=await page.evaluate(async assetPath=>{const im=new Image();im.src=assetPath;await im.decode();return im.naturalWidth>0},assetPath);
    assert(loaded,name+' asset failed to decode');
@@ -36,8 +36,8 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   const bags=await page.evaluate(()=>window.__qa2.bags());
   assert.deepEqual(bags.ok,[true,true,true,false]);assert.equal(bags.full-bags.base,9);assert.equal(bags.full-bags.shrunk,3);assert.equal(bags.slots,2);assert(bags.edge&&!bags.outside&&bags.kept);assert.equal(bags.restored,bags.base);
   console.log('PASS three bag capacity and max slots',width,height);
-  await check('send','.compose button[data-a="free"]','button_primary.webp');
-  await check('story-action','.vc-action-group button.tb','button_primary.webp');
+  await check('send','.compose button[data-a="free"]','button_send.webp');
+  await check('story-action','.vc-action-group button.tb','button_secondary.webp');
   assert.equal(await page.locator('.compose button[data-a="free"]').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px');
   for(const view of ['story','map','inv','spells','craft','hero','book']){
    await page.evaluate(v=>window.__qa2.view(v),view);
@@ -55,6 +55,11 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   }
   await page.evaluate(()=>window.__qa2.hero('figur'));
   await check('character-frame','.vc-panel-ornaments i','outer_corner.webp');
+  // Exercise the real rotation control CSS in both aria-pressed states, independent of available character assets.
+  const rotation=await page.evaluate(()=>{const stage=document.querySelector('.figstage');if(!stage)throw Error('missing figure stage');const b=document.createElement('button');b.className='figturn';b.dataset.a='figBack';stage.append(b);try{return [false,true].map(active=>{b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));const c=getComputedStyle(b);return {image:c.backgroundImage,radius:c.borderTopLeftRadius,border:c.borderTopWidth,width:c.width,height:c.height,shadow:c.boxShadow}})}finally{b.remove()}});
+  assert.deepEqual(rotation[0],rotation[1],'rotation icon skin changes when active');
+  assert.equal(rotation[0].image,'none');assert.equal(rotation[0].radius,'50%');assert.equal(rotation[0].border,'1px');assert.equal(rotation[0].width,'44px');assert.equal(rotation[0].height,'44px');assert.equal(rotation[0].shadow,'none');
+  console.log('PASS rotation icon skin in both orientations',width,height);
   await check('inventory-slot','.vc-inventory-layout .bag .cell:not(.oc):not(.vc-place-blocked)','inventory_slot_empty.webp');
   await page.evaluate(()=>window.__qa2.dialog('shop'));
   await check('shop','#mbox [data-a="vcShopCat"].pri','button_primary.webp');

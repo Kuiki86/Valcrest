@@ -33,7 +33,9 @@ function setup({rc11=true,allowed=true,open=true,money=500,price=100,quoted=100,
  const txUI=(name,payload,callback)=>{events.transaction++;assert.equal(name,'buy');if(deferred)events.pending=callback;else callback()};
  const toast=t=>events.notices.push(t),modal=m=>events.modal.push(m),shopModal=()=>'<shop/>';
  const save=()=>events.saved++,render=()=>events.rendered++,itemName=()=> 'Testgegenstand';
- const deps={ds,globalThis,S,IT,shopStock,priceOf,H,vcTradeOpen,txUI,toast,modal,shopModal,save,render,itemName};
+ const vcBagBonus=new Function('return '+host.match(/const vcBagBonus=(.*?);/)[1])();
+ const slots=[];const vcBagSlots=()=>slots,vcBagEquip=it=>{slots.push(it);return true};
+ const deps={ds,globalThis,S,IT,shopStock,priceOf,H,vcTradeOpen,txUI,toast,modal,shopModal,save,render,itemName,vcBagBonus,vcBagSlots,vcBagEquip};
  const names=Object.keys(deps);
  const buy=new Function(...names,'switch("buy"){'+buyLine+'}');
  const invoke=()=>buy(...Object.values(deps));
