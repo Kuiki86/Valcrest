@@ -114,6 +114,14 @@ function run(host,rules){
  check("RC11 ten narrative tools preserve canonical geometry rarity and price",()=>{const ids=rc.ids.filter(id=>/^IX-H/.test(id));return ids.length===10&&ids.every(id=>{const d=rc.get(id),it=armorIT[id];return it&&it.k==="werkzeug"&&it.tags.includes("Werkzeug")&&!it.tags.includes("Hextech")&&it.fixed&&it.rc11&&it.fr===d.rarityIndex&&JSON.stringify(it.sh)===JSON.stringify(d.rectangularFootprint)&&Math.abs(it.v*50*[1,2,4,8,16][it.fr]-d.priceCopper)<1e-8})});
  check("RC11 narrative acquisition remains locked",()=>rc.ids.filter(id=>/^IX-H/.test(id)).every(id=>!rc.canAcquire(id)));
  check("A07 movement readiness persists through round reset and is consumed on qualifying attack",()=>{const move=line("gHeroMove"),turn=line("heroTurnStart"),hit=host.split("\n").find(l=>l.includes("c.rc11A07Ready&&!c.rc11A07"));return move.includes("c.rc11A07Ready=true")&&!turn.includes("rc11A07Ready")&&!!hit&&hit.includes("c.rc11A07Ready=false")&&hit.includes("!rng&&dHero(t)<=1")&&hit.includes("rc11Neighbors('A07').some(i=>i.uid===it.uid)")});
+ function chrono({placed=true,mana=2,used=false,pk='buff',nk='burning',buff=2,negative=1}={}){
+ const c={buff:{r:buff},halve:2,rc11SpecialA24:used},h={hc:{burning:negative},mana},S={inv:{items:[{def:'IX-A24',placed}]}};
+ const f=new Function("C","H","S","globalThis","rc11Special","clog",line("rc11ChronometricOptions")+";"+line("rc11ChronometricAction")+";return rc11ChronometricAction")(()=>c,()=>h,S,{VC_RC11:rc},(id,cost,opts)=>{if(id!=='A24'||opts.numeric!==false||h.mana<cost||c.rc11SpecialA24)return null;h.mana-=cost;c.rc11SpecialA24=true;return {pay:cost}},()=>{});
+ const ok=f(pk,nk);return {ok,c,h,again:f(pk,nk)};
+ }
+ check("A24 host combined activation consumes once",()=>{const d=chrono();return d.ok&&!d.again&&d.c.buff.r===3&&!('burning' in d.h.hc)&&d.h.mana===0});
+ check("A24 host refuses unplaced, spent, unaffordable, or forged selections",()=>[{placed:false},{mana:1},{used:true},{pk:'haste'},{nk:'stunned'},{buff:0}].every(q=>{const d=chrono(q);return !d.ok&&!d.again&&d.c.buff.r===(q.buff??2)&&d.h.hc.burning===1&&d.h.mana===(q.mana??2)}));
+ check("A24 host duration survives JSON roundtrip",()=>{const d=chrono({pk:'halve',nk:'burning',negative:3});const saved=JSON.parse(JSON.stringify(d));return saved.c.halve===3&&saved.h.hc.burning===2&&saved.c.rc11SpecialA24===true});
  results.stress=stats;
 
  return results;
