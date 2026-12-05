@@ -203,6 +203,10 @@ def measure(fixtures,encoding):
             v=count(enc,f["v24_contracts"])
             row.update(v24_contracts=v,v24_contracts_saved=row["v22_conservative"]-v,
                        v24_contract_rules=f["v24_contract_rules"])
+        if "v26_candidate" in f:
+            v=count(enc,f["v26_candidate"]); recall=count(enc,f["v26_recall"])
+            row.update(v26_candidate=v,v26_recall=recall,v26_saved=row["v22_conservative"]-v,
+                       v26_projected=f["v26_projected"],v26_recalled=f["v26_recalled"])
         rows.append(row)
         cohorts[cohort].append(row)
     if not rows: raise ValueError("No fixtures")
@@ -393,6 +397,15 @@ def measure(fixtures,encoding):
             "saved_total":sum(r["v24_contracts_saved"] for r in v24),
             "worse_cases":sum(r["v24_contracts_saved"]<0 for r in v24),
             "changed_cases":sum(r["v24_contracts_saved"]!=0 for r in v24),"rule_hits":dict(hits)}
+    v26=[r for r in rows if "v26_candidate" in r]
+    if v26:
+        if len(v26)!=len(rows): raise ValueError("Incomplete V2.6 comparison")
+        report["v26_pipeline"]={"mean":round(statistics.mean(r["v26_candidate"] for r in v26),3),
+            "recall_mean":round(statistics.mean(r["v26_recall"] for r in v26),3),
+            "saved_mean":round(statistics.mean(r["v26_saved"] for r in v26),3),
+            "worse_cases":sum(r["v26_saved"]<0 for r in v26),
+            "projected_cases":sum(r["v26_projected"]>0 for r in v26),
+            "recalled_cases":sum(r["v26_recalled"]>0 for r in v26)}
     report['v23_section_profile']=v23_profile(enc,fixtures)
     report['v23_raw_modules']=v23_raw_modules(enc,fixtures)
     return report
