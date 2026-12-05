@@ -408,6 +408,17 @@ for(const f of sandbox.captureResult){
  assert(v24.prompt.includes('"enemies"'));
  assert.deepEqual(v24.prompt.split('\n').filter(l=>l.startsWith('Weitere Felder NUR bei Bedarf:')),v22.conservative.split('\n').filter(l=>l.startsWith('Weitere Felder NUR bei Bedarf:')));
  f.v24_contracts=v24.prompt;f.v24_contract_rules=v24.applied;
+ const pipeline=require('./dm-v26-pipeline.cjs');
+ const snapshot=JSON.stringify(f);
+ const next=pipeline.compose(v22.conservative,f,{enabled:true});
+ assert.equal(JSON.stringify(f),snapshot);
+ assert.equal(pipeline.compose(v22.conservative,f).prompt,v22.conservative);
+ assert.deepEqual(pipeline.compose(v22.conservative,f,{enabled:true}),next);
+ assert(next.prompt.includes('"enemies"'));
+ for(const q of f.quest_context){const key='['+q.id+'] '+q.title;if(v22.conservative.includes(key))assert(next.prompt.includes(key));}
+ for(const fact of f.canon_context)if(v22.conservative.includes(fact))assert(next.prompt.includes(fact));
+ f.v26_candidate=next.prompt;f.v26_recall=next.withRecall;f.v26_projected=next.projected;f.v26_recalled=next.recall;
+
  const runtime=require('../data/dm-v22-prompt.js');
  const rt=runtime.compose(f.candidate,{due:Array.from(f.due),canon:Array.from(f.canon_context)},true);
  assert.equal(rt.prompt,v22.conservative.length<f.candidate.length?v22.conservative:f.candidate,'Runtime parity '+f.id);
@@ -479,6 +490,21 @@ for(const f of sandbox.captureResult){
   assert.deepEqual(newLines.slice(start+3),oldLines.slice(end));
   assert.deepEqual(newLines.slice(0,start+1),oldLines.slice(0,start+1));
  }
+}
+// Bounded catalog tests independent of the current fixture distribution.
+{
+ const {catalog,session,compose}=require('./dm-v26-pipeline.cjs');
+ const quests=[{id:'a',title:'Auftrag',goal:'Brief liefern',notes:['Offen']}];
+ const records=catalog(quests,['Erinnerung']);
+ const r=session(records);
+ assert.equal(r.request(['q:a']).records[0].text,JSON.stringify({title:'Auftrag',goal:'Brief liefern',notes:['Offen']}));
+ assert.equal(r.request(['m:0']).records[0].text,'Erinnerung');
+ assert.equal(r.request(['m:0']).reason,'budget');
+ const bad=session(records);assert.equal(bad.request(['S.npcs']).ok,false);
+ assert.equal(bad.request(['q:a','q:a']).ok,false);
+ const large=session(catalog([],['x'.repeat(2000)]));assert.equal(large.request(['m:0']).reason,'budget');
+ const closed=session(records);closed.close();assert.equal(closed.request(['q:a']).ok,false);
+ assert.throws(()=>catalog([quests[0],quests[0]],[]));
 }
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
