@@ -48,7 +48,7 @@ check('actual merchant picture uses resolver',()=>assert.ok(shopFn({def:target})
 const itemFn=new Function('IT','S','bodyG','window','imgUrl','globalThis',extract('function itemPic(def)','function itemInfoModal(')+';return itemPic;')
  ({'IX-A04':{k:'werkzeug'}},{mature:false},()=> 'm',{},()=>null,{VC_RC11_ASSETS:resolver});
 check('actual item details picture uses resolver',()=>assert.equal(itemFn(target),expected));
-const wardrobeFn=new Function('IT','imgUrl','globalThis','esc','ico','itemColor',extract('function vcWardrobeIcon(i)','function invView()')+';return vcWardrobeIcon;')
+const wardrobeFn=new Function('IT','imgUrl','globalThis','esc','ico','itemColor',extract('function vcWardrobeIcon(i)',"document.addEventListener('toggle'")+';return vcWardrobeIcon;')
  ({'IX-A04':{}},()=>null,{VC_RC11_ASSETS:resolver},x=>String(x),()=>'<i>fallback</i>',()=>'',);
 check('actual wardrobe picture uses resolver',()=>assert.ok(wardrobeFn({def:target}).includes('src="'+expected+'"')));
 check('normal unknown items preserve icon fallback',()=>{
@@ -66,4 +66,5 @@ check('owned item card uses shared item resolver',()=>{
  assert.match(code,/itemPic\(it\.def\)/);
  assert.doesNotMatch(code,/imgUrl\('item_'\+it\.def\)/);
 });
+check('inventory slot WebP headers and dimensions',()=>{for(const n of ['empty','synergy']){const p='assets/ui_v2/inventory_slot_'+n+'.webp',b=fs.readFileSync(path.join(root,p));assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.readUInt32LE(4)+8,b.length);assert.equal(b.toString('ascii',8,12),'WEBP');assert.equal(b.toString('ascii',12,16),'VP8 ');assert.equal(b.readUInt16LE(26)&16383,96);assert.equal(b.readUInt16LE(28)&16383,96);assert.ok(html.includes(p))}});
 console.log(count+' RC11 asset and renderer checks passed; '+known.length+' verified paths');
