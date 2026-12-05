@@ -32,9 +32,10 @@ const assert=require('node:assert/strict');
   await page.locator('#v40BenchStatus').filter({hasText:'wiederhergestellt'}).waitFor();
   assert.ok((await page.locator('#mbox').innerText()).includes('78/78 Anfragen geladen'));
   // Intercept the exact provider endpoint; no request is forwarded to the network.
-  const calls=[];
+  const calls=[];let failNext=false;
   await context.route('https://api.openai.com/v1/chat/completions',async route=>{
     const body=route.request().postDataJSON();calls.push(body);
+    if(failNext){failNext=false;await route.fulfill({status:429,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({error:{message:'mock rate limit'}})});return}
     await route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({choices:[{message:{content:'mock response'},finish_reason:'stop'}],usage:{prompt_tokens:10,completion_tokens:2,total_tokens:12}})});
   });
   await page.evaluate(()=>localStorage.setItem('valcrest-dm',JSON.stringify({prov:'openai',key:'sk-test-only',models:{default:'gpt-5-mini'},fx:{noStream:true}})));
@@ -74,13 +75,17 @@ const assert=require('node:assert/strict');
   assert.equal(new Set(calls.map(x=>x.messages[0].content)).size,4);
   assert.ok(calls.every(x=>x.model==='gpt-5-mini'&&x.max_completion_tokens===4096));
   assert.equal(await page.locator('#v40BenchFile').isDisabled(),true);
+  failNext=true;page.once('dialog',d=>d.accept());await page.locator('[data-a="dmxBenchRun"]').click();
+  await page.locator('#v40BenchStatus').filter({hasText:'Anbieterfehler:'}).waitFor();
+  assert.equal(calls.length,5);
+  assert.equal(await page.evaluate(()=>globalThis.ValcrestBenchmarkV40.restore(localStorage).results.length),4);
   const dl=page.waitForEvent('download');await page.locator('[data-a="dmxBenchExport"]').click();
   const download=await dl;assert.equal(download.suggestedFilename(),'valcrest-v40-responses.jsonl');
   const stream=await download.createReadStream(),chunks=[];for await(const chunk of stream)chunks.push(chunk);
   const rows=Buffer.concat(chunks).toString('utf8').trim().split('\n').map(JSON.parse);
   assert.equal(rows.length,4);assert.equal(new Set(rows.map(r=>r.id)).size,4);assert.equal(rows[0].usage.input,10);
   page.once('dialog',d=>d.accept());await page.locator('[data-a="dmxBenchReset"]').click();
-  assert.equal(await page.evaluate(()=>localStorage.getItem('valcrest.dmV40.benchmark.v1')),null);
+  await page.waitForFunction(()=>localStorage.getItem('valcrest.dmV40.benchmark.v1')===null);
   assert.ok((await page.locator('#mbox').innerText()).includes('0/78 Antworten'));
   assert.deepEqual(errors,[]);
   console.log('V4.0 Chromium: menu, opt-in, persistence, rollback and module load passed');
