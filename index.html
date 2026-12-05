@@ -1167,7 +1167,7 @@ button.pri:not(:disabled):hover,#modal.tut .tut-act .tut-b.gold:not(:disabled):h
 button.pri:not([data-a="doReset"]),button.bt-cmd.pri,#modal.tut .tut-act .tut-b.gold{background:#15383f url('assets/ui_v2/imported/filigran-qa2/button_primary.webp') center/100% 100% no-repeat!important;border:1px solid #9a8050!important;border-image:none!important;box-shadow:none!important}
 button.ghost:not([data-a="reset"]),button.bt-cmd:not(.pri),#modal.tut .tut-act .tut-b.dark{background:#102b32 url('assets/ui_v2/imported/filigran-qa2/button_secondary.webp') center/100% 100% no-repeat!important;border:1px solid #806c48!important;border-image:none!important}
 button[data-a="doReset"]{background:#351e22 url('assets/ui_v2/imported/filigran-qa2/button_danger.webp') center/100% 100% no-repeat!important;border-image:none!important;border:1px solid #95645b!important}
-button.ibtn,.figturn,.vc-uw-cycle>button{background:#102b32 url('assets/ui_v2/imported/filigran-qa2/button_square.webp') center/100% 100% no-repeat}
+button.ibtn,.vc-uw-cycle>button{background:#102b32 url('assets/ui_v2/imported/filigran-qa2/button_square.webp') center/100% 100% no-repeat}
 .vc-active-bonuses{background:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp') center top/auto 2px repeat-x}
 .vc-inventory-layout .bag:focus-within{outline-offset:2px}
 </style>
@@ -1204,7 +1204,7 @@ html{background:linear-gradient(155deg,#102b34ed,#071820ef),var(--vc-qa2-surface
 :where(.wrap,#modal,.vc-title) button:not(.pri):not(.ghost):not(.card):not(.cell):not(.lk):not(.vc-free):not(.vc-dots):not(.tut-x):not(.ibtn):not(.figturn):not(.tut-b):not(.bt-cmd):not(.it):not(.fslot):not(.opt):not(.tb):not(.vc-shop-item):not([role="radio"]):not([data-a="reset"]):not([data-a="doReset"]){
  background-color:#102b32;background-image:var(--vc-qa2-secondary);background-size:100% 100%;background-repeat:no-repeat;border-color:#806c48;
 }
-.htabs button.on,.pick button.on,button[aria-pressed="true"]:not(.cell):not(.lk){
+.htabs button.on,.pick button.on,button[aria-pressed="true"]:not(.cell):not(.lk):not(.figturn){
  background:#15383f var(--vc-qa2-primary) center/100% 100% no-repeat!important;border-image:none!important;border-color:#b59658!important;
  box-shadow:inset 0 0 0 1px #b5965860!important;color:#f5e6c6!important;
 }
@@ -1308,6 +1308,9 @@ button.ibtn span,button.ibtn[aria-expanded="true"] span,button.ibtn:hover span{
 }
 button.ibtn[aria-expanded="true"] span,button.ibtn:hover span{color:#f3db9f}
 button.ibtn:focus-visible{outline:2px solid #7ad8d8!important;border-radius:4px!important}
+/* Wardrobe rotation is an icon, not a skinned text action. */
+button.figturn,button.figturn[aria-pressed="true"]{background:#07182099!important;border:1px solid #bda16b!important;border-image:none!important;border-radius:50%!important;box-shadow:none!important;width:44px;height:44px;padding:8px;}
+button.figturn:hover,button.figturn:focus-visible{background:#071820cc!important;border-color:#e8c766!important;}
 nav.tabs button .vc-nav-glyph{width:32px;height:32px;flex:none;color:#bda16b;filter:none}
 nav.tabs button.on .vc-nav-glyph{color:#f3db9f}
 .hdr-home svg{border:0!important;border-radius:0!important;background:none!important}
