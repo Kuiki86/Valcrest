@@ -199,6 +199,10 @@ def measure(fixtures,encoding):
                 row.update({variant:v,variant+"_saved":row["combined"]-v})
         for diagnostic in ("npc_added","npc_removed","hero_groups","v22_diagnostics"):
             if diagnostic in f: row[diagnostic]=f[diagnostic]
+        if "v24_contracts" in f:
+            v=count(enc,f["v24_contracts"])
+            row.update(v24_contracts=v,v24_contracts_saved=row["v22_conservative"]-v,
+                       v24_contract_rules=f["v24_contract_rules"])
         rows.append(row)
         cohorts[cohort].append(row)
     if not rows: raise ValueError("No fixtures")
@@ -378,6 +382,17 @@ def measure(fixtures,encoding):
         stats["mission_sections_before_slim"]=dict(sorted(cohort_missions[name].items(),key=lambda x:-x[1]))
         stats["mission_active_cases"]=dict(cohort_active[name])
         report["cohorts"][name]=stats
+    v24=[r for r in rows if "v24_contracts" in r]
+    if v24:
+        if len(v24)!=len(rows): raise ValueError("Incomplete V2.4 comparison")
+        hits=defaultdict(int)
+        for r in v24:
+            for rule in r["v24_contract_rules"]: hits[rule]+=1
+        report["v24_contracts"]={"mean":round(statistics.mean(r["v24_contracts"] for r in v24),3),
+            "saved_mean":round(statistics.mean(r["v24_contracts_saved"] for r in v24),3),
+            "saved_total":sum(r["v24_contracts_saved"] for r in v24),
+            "worse_cases":sum(r["v24_contracts_saved"]<0 for r in v24),
+            "changed_cases":sum(r["v24_contracts_saved"]!=0 for r in v24),"rule_hits":dict(hits)}
     report['v23_section_profile']=v23_profile(enc,fixtures)
     report['v23_raw_modules']=v23_raw_modules(enc,fixtures)
     return report
