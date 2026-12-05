@@ -5,6 +5,7 @@ on:
       - ui/integration-main-v2
       - integration/r10-unified
       - integration/r11-release-gate
+      - integration/r9-5-main-reconciliation
       - main
       - integration/rc11-r9-3-7-main-assets
       - integration/rc11-r9-3-7-inventory-ui
@@ -59,7 +60,7 @@ jobs:
       - name: Combat simulation
         run: node tests/rc11-combat-simulation.cjs
   browser-unified:
-    if: github.ref == 'refs/heads/integration/r10-unified' || github.ref == 'refs/heads/integration/r11-release-gate' || github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/integration/r10-unified' || github.ref == 'refs/heads/integration/r11-release-gate' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integration/r9-5-main-reconciliation'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
