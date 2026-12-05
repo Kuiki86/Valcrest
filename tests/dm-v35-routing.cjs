@@ -31,3 +31,21 @@ function routeContext(current,ctx){
  return {tier:current,reasons:['host-route']};
 }
 module.exports.routeContext=routeContext;
+
+// Positive evidence only: absence from the visible scene is not proof of irrelevance.
+function rivalRelevance(ctx){
+ if(!ctx||ctx.rival===undefined)return undefined;
+ if(ctx.rival===false)return false;
+ const norm=v=>typeof v==='string'?v.normalize('NFKC').toLocaleLowerCase('de-DE').trim():'';
+ const name=norm(ctx.rivalName);
+ if(!name)return undefined;
+ if([ctx.talk,...(Array.isArray(ctx.present)?ctx.present:[])].some(v=>norm(v)===name))return true;
+ const words=s=>norm(s).match(/[\p{L}\p{N}]+/gu)||[];
+ const target=words(name).join(' ');
+ if(target&&words(ctx.query).join(' ').split(' ').length){
+  const query=' '+words(ctx.query).join(' ')+' ';
+  if(query.includes(' '+target+' '))return true;
+ }
+ return undefined;
+}
+module.exports.rivalRelevance=rivalRelevance;
