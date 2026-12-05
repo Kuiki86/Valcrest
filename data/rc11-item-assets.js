@@ -85,7 +85,6 @@ const paths=Object.freeze({
   "IX-D04": "assets/items/rc11/item-ix-d04.webp",
   "IX-D05": "assets/items/rc11/item-ix-d05.webp",
   "IX-D06": "assets/items/rc11/item-ix-d06.webp",
-  "IX-D07": "assets/items/rc11/item-ix-d07.webp",
   "IX-D08": "assets/items/rc11/item-ix-d08.webp",
   "IX-D09": "assets/items/rc11/item-ix-d09.webp",
   "IX-D10": "assets/items/rc11/item-ix-d10.webp",
