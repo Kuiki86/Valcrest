@@ -23,7 +23,7 @@ for(const [r,c,flag] of cases){
 assert.equal(m.summary().count,cases.length);const summary=m.summary();summary.totals.fake=10;assert(!m.summary().totals.fake);
 m.reset();assert.equal(m.summary().count,0);
 const html=fs.readFileSync('index.html','utf8');
-assert.equal(html.split('<script src="data/dm-v2-shadow.js"></script>').length,2);
+assert.equal((html.match(/<script\b[^>]*\bsrc="data\/dm-v2-shadow\.js"[^>]*><\/script>/g)||[]).length,1);
 assert.equal(html.split('let j=res.j;dmV2ShadowObserve(j,a);').length,2);
 assert(html.includes("localStorage.getItem('valcrest.dmV2.shadow')!=='1'"));
 console.log('Shadow diagnostics unit tests and static wiring assertions passed. No live engine replay or model calls.');
