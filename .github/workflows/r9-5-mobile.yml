@@ -1,0 +1,26 @@
+name: R9.5 mobile and no-Web-Locks release gate
+on:
+  push:
+    branches: ['integration/r9-5-main-reconciliation']
+    paths: ['index.html','assets/ui_v2/**','tests/r9-5-mobile-smoke.cjs','.github/workflows/r9-5-mobile.yml']
+  pull_request:
+    branches: [main]
+    paths: ['index.html','assets/ui_v2/**','tests/r9-5-mobile-smoke.cjs','.github/workflows/r9-5-mobile.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.58.2
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Start local host
+        run: python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-http.log 2>&1 &
+      - name: Mobile runtime and Web Locks fallback smoke
+        run: node tests/r9-5-mobile-smoke.cjs
