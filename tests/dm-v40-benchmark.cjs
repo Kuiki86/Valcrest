@@ -1,0 +1,36 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {parse,run}=require('../data/dm-v40-benchmark.js');
+const raw=Array.from({length:39},(_,i)=>[1,2].map(n=>JSON.stringify({id:i.toString(16).padStart(16,'0')+'-'+n,prompt:'Synthetic test '+i+' '+n,modelTier:'default'}))).flat().join('\n');
+const tasks=parse(raw);
+assert.equal(tasks.length,78);
+assert.throws(()=>parse(''));
+assert.throws(()=>parse(raw.split('\n').slice(1).join('\n')));
+assert.throws(()=>parse(raw.replace('Synthetic test 0 1','')));
+assert.throws(()=>parse(raw.replace('0000000000000000-2','0000000000000000-1')));
+let calls=0;
+const opts={tasks,provider:'mock',model:'fixed-v1',limit:2,max:4096,send:async(prompt,o)=>{
+ calls++;assert.equal(o.model,'fixed-v1');assert.equal(o.max,4096);assert.equal(o.requestBudget.remaining,1);
+ return {text:'response '+prompt,usage:{input:100,output:20}};
+}};
+(async()=>{
+ const a=await run(opts);assert.equal(a.completed,2);assert.equal(calls,2);assert.equal(a.attempts,2);assert.equal(a.error,null);
+ assert.deepEqual(a.results[0].usage,{input:100,output:20});
+ const b=await run({...opts,previous:a.results});assert.equal(b.completed,4);assert.equal(calls,4);assert.equal(new Set(b.results.map(r=>r.id)).size,4);
+ await assert.rejects(run({...opts,model:'other',previous:b.results}));
+ await assert.rejects(run({...opts,provider:'other',previous:b.results}));
+ await assert.rejects(run({...opts,max:2048,previous:b.results}));
+ await assert.rejects(run({...opts,limit:79}));
+ let stop=false;
+ const c=await run({...opts,previous:b.results,stopped:()=>stop,onProgress:()=>{stop=true}});
+ assert.equal(c.completed,5);assert.equal(c.attempts,1);
+ let failures=0;
+ const d=await run({...opts,previous:c.results,send:async()=>{failures++;throw {code:'rate_limited'}}});
+ assert.equal(d.completed,5);assert.equal(d.error,'rate_limited');assert.equal(failures,1);
+ assert.deepEqual(d.results,c.results);
+ const e=await run({...opts,limit:78,previous:d.results});assert.equal(e.completed,78);assert.equal(e.attempts,73);
+ const f=await run({...opts,previous:e.results});assert.equal(f.attempts,0);
+ assert.equal(new Set(e.results.map(r=>r.id)).size,78);
+ assert.equal(calls,78);
+ console.log('V4.0 benchmark: strict import, request ceilings, fixed model/provider, resume, stop, error preservation and 78/78 mock responses passed; zero provider calls.');
+})().catch(e=>{console.error(e);process.exitCode=1});
