@@ -118,6 +118,10 @@ def measure(fixtures,encoding):
         if "cache_ordered" in f:
             v=count(enc,f["cache_ordered"])
             row.update(cache_ordered=v,cache_ordered_delta=v-row["combined"])
+        if "cache_partitioned" in f:
+            v=count(enc,f["cache_partitioned"])
+            row.update(cache_partitioned=v,cache_partitioned_delta=v-row["combined"],
+                       cache_dynamic_rules=f["cache_dynamic_rules"])
         rows.append(row)
         cohorts[cohort].append(row)
     if not rows: raise ValueError("No fixtures")
@@ -224,7 +228,7 @@ def measure(fixtures,encoding):
     for origin,group in prefix_groups.items():
         if len(group)<2: continue
         result={}
-        for variant in ("baseline","candidate","combined","cache_ordered"):
+        for variant in ("baseline","candidate","combined","cache_ordered","cache_partitioned"):
             if not all(variant in f for f in group): continue
             tokens=[enc.encode_ordinary(f[variant]) for f in group]
             values=[shared_prefix(x,y) for i,x in enumerate(tokens) for y in tokens[i+1:]]
@@ -236,6 +240,13 @@ def measure(fixtures,encoding):
         report["cache_ordered_mean"]=round(statistics.mean(r["cache_ordered"] for r in ordered),3)
         report["cache_ordered_delta_mean"]=round(statistics.mean(r["cache_ordered_delta"] for r in ordered),3)
         report["cache_ordered_worse_cases"]=sum(r["cache_ordered_delta"]>0 for r in ordered)
+    partitioned=[r for r in rows if "cache_partitioned" in r]
+    if partitioned:
+        if len(partitioned)!=len(rows): raise ValueError("Incomplete partition comparison")
+        report.update(cache_partitioned_mean=round(statistics.mean(r["cache_partitioned"] for r in partitioned),3),
+                      cache_partitioned_delta_mean=round(statistics.mean(r["cache_partitioned_delta"] for r in partitioned),3),
+                      cache_partitioned_worse_cases=sum(r["cache_partitioned_delta"]>0 for r in partitioned),
+                      cache_dynamic_rules_total=sum(r["cache_dynamic_rules"] for r in partitioned))
     report["cache_prefix_probe"]=prefix_report
     report["cache_prefix_note"]="Exact shared token prefixes across synthetic same-origin prompts; diagnostic only, not actual cache hits."
     report["cohorts"]={}
