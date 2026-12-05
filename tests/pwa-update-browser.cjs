@@ -11,7 +11,7 @@ const origin='http://127.0.0.1:8765';
  try{
  const context=await browser.newContext({...options,serviceWorkers:'block'});
  let current=build,changed=false,failed=false,checks=0;
- const html=()=>'<html><head><title>Chroniken von Valcrest</title>'+script+'</head><body><script>window.fixture='+ (changed?2:1) +';</script></body></html>';
+ const html=()=>'<html><head><title>Chroniken von Valcrest</title>'+script+'</head><body><script data-vc-release-source>window.fixture='+ (changed?2:1) +';</script></body></html>';
  await context.route('**/*',async route=>{
   const u=new URL(route.request().url());if(u.origin!==origin)return route.abort();
   if(u.pathname==='/version.json'){checks++;if(failed)return route.abort();return route.fulfill({contentType:'application/json',body:JSON.stringify({build:current})})}
@@ -21,6 +21,7 @@ const origin='http://127.0.0.1:8765';
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.goto(origin+'/index.html');await page.evaluate(()=>vcCheck());
  assert.equal(await page.locator('#vcUpd').count(),0);
+ await page.evaluate(()=>{const s=document.createElement('script');s.textContent='window.runtimeOnly=1';document.body.append(s)});await page.evaluate(()=>window.dispatchEvent(new Event('online')));await page.waitForTimeout(300);assert.equal(await page.locator('#vcUpd').count(),0);
  failed=true;await page.evaluate(()=>vcCheck());assert.equal(await page.locator('#vcUpd').count(),0);
  failed=false;current='next-release';await page.evaluate(()=>window.dispatchEvent(new Event('online')));
  await page.locator('#vcUpd').waitFor({state:'visible'});assert.equal(await page.locator('#vcUpd').count(),1);
