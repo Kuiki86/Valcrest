@@ -109,7 +109,7 @@ const assert=require('node:assert/strict');
    await op.locator('[data-a="dmxOpen"]').first().click();
    await op.locator('[data-a="dmxBenchOpen"]').click();
    assert.ok((await op.locator('#mbox').innerText()).includes('V4.0 Modellbenchmark'));
-   assert.equal(await op.evaluate(async()=>{try{await fetch('/data/nonexistent-dm-test.js');return false}catch(_){return true}}),true);
+   assert.equal(await op.evaluate(async()=>{try{const r=await fetch('/data/nonexistent-dm-test.js');return !r.ok}catch(_){return true}}),true);
   }finally{await offline.close()}
   console.log('V4.0 Chromium: menu, opt-in, persistence, rollback and module load passed');
  }finally{await browser.close();}
