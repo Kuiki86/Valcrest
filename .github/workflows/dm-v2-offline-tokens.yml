@@ -1,7 +1,7 @@
 name: DM V2 offline token benchmark
 on:
   push:
-    branches: [integration/dm-v2-shadow]
+    branches: [integration/dm-v2-shadow, integration/dm-v40-main]
   workflow_dispatch:
 permissions:
   contents: read
