@@ -16,16 +16,16 @@ const original=load(source);
 let count=0;
 function test(name,fn){fn();count++;console.log('PASS '+name)}
 const ids=candidates.map(x=>x.id);
-test('only B19 released in production',()=>{
+test('only wave-one candidates released in production',()=>{
  assert.equal(original.ids.length,108);
- assert.deepEqual(Array.from(original.ids.filter(id=>original.canAcquire(id))),['IX-B19']);
- for(const cfg of candidates){const d=original.get(cfg.id);assert.equal(d.priceCopper,cfg.price);assert.equal(d.rarityIndex,cfg.rarity);assert.equal(d.acquisitionEnabled,cfg.id==='IX-B19')}
+ assert.deepEqual(Array.from(original.ids.filter(id=>original.canAcquire(id))).sort(),['IX-A04','IX-A12','IX-B14','IX-B19','IX-B23']);
+ for(const cfg of candidates){const d=original.get(cfg.id);assert.equal(d.priceCopper,cfg.price);assert.equal(d.rarityIndex,cfg.rarity);assert.equal(d.acquisitionEnabled,true)}
 });
-test('production routes admit only released B19',()=>{
+test('production routes admit only five released items',()=>{
  for(const cfg of candidates){
-  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'shop',shop:cfg.shop,registered:ids})),['ruestung','arkan'].includes(cfg.shop)?['IX-B19']:[]);
-  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'loot',type:cfg.loot,rarity:4,tier:'boss',registered:ids})),cfg.loot==='ruestung'?['IX-B19']:[]);
-  assert.equal(original.acquisitionPick({channel:'shop',shop:cfg.shop,registered:ids},()=>0),['ruestung','arkan'].includes(cfg.shop)?'IX-B19':null);
+  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'shop',shop:cfg.shop,registered:ids})).sort(),cfg.shop==='hextech'?['IX-A04','IX-A12']:cfg.shop==='ruestung'?['IX-B14','IX-B19']:['IX-B19','IX-B23']);
+  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'loot',type:cfg.loot,rarity:4,tier:'boss',registered:ids})).sort(),cfg.loot==='ruestung'?['IX-B14','IX-B19','IX-B23']:['IX-A04','IX-A12']);
+  assert.equal(original.acquisitionPick({channel:'shop',shop:cfg.shop,registered:ids},()=>0),cfg.shop==='hextech'?'IX-A12':cfg.shop==='ruestung'?'IX-B14':'IX-B19');
  }
 });
 // This in-memory copy is *never* written to data/rc11-rules.js.

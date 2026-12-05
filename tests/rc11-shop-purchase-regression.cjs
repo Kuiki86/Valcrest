@@ -62,6 +62,6 @@ test('ordinary item unaffected',{def:'ordinary',missingRC:true},true);
 test('merchant closes while transaction pending',{allowed:true,delay:true,closeDuringTx:true},false);
 test('player changes location while transaction pending',{allowed:true,delay:true,moveLocation:true},false);
 // Rules currently gate all RC11 entries: catch accidental silent release.
-assert.equal(R.canAcquire('IX-A04'),false);
-assert.equal(R.canAcquire('IX-B23'),false);
+assert.equal(R.canAcquire('IX-A04'),true);
+assert.equal(R.canAcquire('IX-B23'),true);assert.equal(R.canAcquire('IX-B04'),false);
 console.log(count+' merchant action regressions passed');

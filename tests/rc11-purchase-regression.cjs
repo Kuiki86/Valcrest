@@ -39,7 +39,7 @@ function setup({rc11=true,allowed=true,open=true,money=500,price=100,quoted=100,
  const invoke=()=>buy(...Object.values(deps));
  return {invoke,hero,S,stock,item,events,globalThis,IT,priceOf,H,vcTradeOpen,shopStock,close:()=>{available=false}};
 }
-test('Real catalog remains fail closed',()=>assert.equal(realRC.canAcquire('IX-A04'),false));
+test('Real catalog remains fail closed',()=>assert.equal(realRC.canAcquire('IX-B04'),false));
 test('Allowed RC11 purchase performs exactly one transfer',()=>{
  const x=setup();x.invoke();assert.equal(x.hero.cu,400);assert.equal(x.S.inv.items[0],x.item);assert.equal(x.stock.length,0);assert.equal(x.events.saved,1);assert.equal(x.events.rendered,1);
 });
