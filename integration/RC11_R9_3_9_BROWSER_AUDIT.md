@@ -16,11 +16,13 @@ Date: 2026-12-05. Isolated branch: `integration/rc11-r9-3-9-browser`. Production
 3. Isolated test-mode release produces a visible purchase button; the real RC11 WebP is decoded and has positive naturalWidth.
 4. Actual purchase removes merchant stock, adds exactly one item to inventory and debits the expected copper.
 5. The purchased item and debit survive a localStorage save and in-page restore.
-6. Second tab shares the same origin's saved purchase (does **not** prove atomic concurrent writes).
+6. Purchased item is placed and its actual WebP renders in the inventory grid.
+7. Second tab shares the same origin's saved purchase (does **not** prove atomic concurrent writes).
 
 First attempt (infrastructure failure): https://github.com/Kuiki86/Valcrest/actions/runs/47452273326 – Playwright Chromium unsupported on Ubuntu 26.04, fixed via 24.04 runner.
 Second attempt: https://github.com/Kuiki86/Valcrest/actions/runs/47452325728 – first 5 browser scenarios passed; sixth hung because the test bridge was scoped to the first page, fixed to browser-context routing.
-Third attempt: https://github.com/Kuiki86/Valcrest/actions/runs/47452493027 – full rerun, pending confirmation.
+Third attempt: https://github.com/Kuiki86/Valcrest/actions/runs/47452493027 – all 6 initial browser scenarios passed.
+Final extended inventory run: https://github.com/Kuiki86/Valcrest/actions/runs/47452693698 – **7/7 real Chromium scenarios passed**, including a loaded WebP inside the actual inventory grid.
 
 ## Release blockers
 
