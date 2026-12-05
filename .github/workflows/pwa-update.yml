@@ -1,0 +1,21 @@
+name: PWA update notification regression
+on:
+  push:
+    branches: [fix/ipad-update-notification]
+  pull_request:
+    branches: [main]
+    paths: [index.html, sw.js, version.json, tests/pwa-update-browser.cjs, .github/workflows/pwa-update.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/pwa-update-browser.cjs

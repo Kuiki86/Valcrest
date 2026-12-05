@@ -13,18 +13,28 @@
 <meta name="apple-mobile-web-app-title" content="Valcrest">
 <script>/*PWA*/window.VC_BUILD='20261205-pwa-update-1';
 (()=>{'use strict';
-let checking=false,reloading=false,initialSignature=null;
+let checking=false,reloading=false,initialSignature=null,lastHtmlCheck=0;
 const signature=d=>JSON.stringify([...d.querySelectorAll('script,style,link[rel="stylesheet"]')].map(e=>[e.tagName,e.getAttribute('src'),e.getAttribute('href'),e.textContent]));
-const capture=()=>{if(initialSignature===null)initialSignature=signature(document)};
-const fresh=path=>{const u=new URL(path,location.href);u.searchParams.set('vc_update',Date.now().toString());return fetch(u,{cache:'no-store',credentials:'same-origin'})};
+const capture=()=>{if(initialSignature===null&&document.readyState!=='loading')initialSignature=signature(document)};
+const fresh=path=>{const u=new URL(path,location.href);u.searchParams.set('vc_update',Date.now().toString());const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),10000);return fetch(u,{cache:'no-store',credentials:'same-origin',signal:controller.signal}).finally(()=>clearTimeout(timer))};
 const notify=()=>{if(document.getElementById('vcUpd'))return;const d=document.createElement('div');d.id='vcUpd';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483647;background:#0b2024f2;border:1px solid #c9a54a;color:#f2d89a;padding:10px 14px;border-radius:12px;display:flex;gap:10px;align-items:center;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 6px 20px #000a;max-width:92vw';d.append(document.createTextNode('Neue Version verfügbar '));const btn=document.createElement('button');btn.textContent='Jetzt laden';btn.style.cssText='min-height:44px;padding:6px 12px;border-radius:9px;border:1px solid #c9a54a;background:#c9a54a;color:#1d1408;font-weight:700';btn.onclick=()=>window.vcReload();d.append(btn);document.documentElement.append(d)};
-window.vcReload=async()=>{if(reloading)return;reloading=true;try{typeof save==='function'&&save()}catch(e){reloading=false;return}try{const r=await navigator.serviceWorker?.getRegistration();if(r){await Promise.race([r.update(),new Promise(ok=>setTimeout(ok,3500))]);const w=r.installing||r.waiting;if(w&&w.state!=='activated')await new Promise(ok=>{w.addEventListener('statechange',()=>['activated','redundant'].includes(w.state)&&ok());setTimeout(ok,3500)})}}catch(e){}const u=new URL(location.href);u.searchParams.set('vc_reload',Date.now().toString());location.replace(u.href)};
-window.vcCheck=async()=>{if(checking||reloading||document.hidden||document.getElementById('vcUpd'))return;checking=true;try{capture();const v=await fresh('version.json');if(v.ok){const j=await v.json();if(j.build&&String(j.build)!==window.VC_BUILD){notify();return}}}catch(e){}finally{checking=false}if(document.getElementById('vcUpd')||checking||reloading)return;checking=true;try{const r=await fresh('index.html');if(!r.ok)return;const doc=new DOMParser().parseFromString(await r.text(),'text/html');if(!doc.querySelector('script')||!doc.title)return;if(signature(doc)!==initialSignature)notify()}catch(e){}finally{checking=false}};
+window.vcReload=async()=>{if(reloading)return;reloading=true;const btn=document.querySelector('#vcUpd button');if(btn)btn.disabled=true;try{
+ if(navigator.onLine===false)throw Error('offline');
+ if(typeof S!=='undefined'&&S){if(U.busy||U.saveConflict)throw Error('busy or conflict');const key=lkey(U.slot||1);const previous=localStorage.getItem(key);save();clearTimeout(saveT);await flush();if(saving||dirty||U.saveConflict||localStorage.getItem(key)===previous||!localStorage.getItem(key))throw Error('save not confirmed')}
+ const r=await navigator.serviceWorker?.getRegistration();if(r){try{await Promise.race([r.update(),new Promise(ok=>setTimeout(ok,3500))]);const w=r.installing||r.waiting;if(w&&w.state!=='activated')await new Promise(ok=>{w.addEventListener('statechange',()=>['activated','redundant'].includes(w.state)&&ok());setTimeout(ok,3500)})}catch(e){}}
+ const u=new URL(location.href);u.searchParams.set('vc_reload',Date.now().toString());location.replace(u.href);
+ }catch(e){reloading=false;if(btn){btn.disabled=false;btn.textContent='Erneut versuchen'}if(typeof toast==='function')toast('Update noch nicht geladen. Bitte Verbindung und Spielstand prüfen.')}};
+window.vcCheck=async()=>{if(checking||reloading||document.hidden||document.readyState==='loading'||document.getElementById('vcUpd'))return;checking=true;try{capture();
+ try{const v=await fresh('version.json');if(v.ok){const j=await v.json();if(j.build&&String(j.build)!==window.VC_BUILD){notify();return}}}catch(e){}
+ if(Date.now()-lastHtmlCheck<300000&&lastHtmlCheck!==0)return;
+ lastHtmlCheck=Date.now();
+ try{const r=await fresh('index.html');if(!r.ok)return;const doc=new DOMParser().parseFromString(await r.text(),'text/html');if(!doc.querySelector('script')||!doc.title||doc.title!==document.title)return;if(initialSignature!==null&&signature(doc)!==initialSignature)notify()}catch(e){lastHtmlCheck=0}
+ }finally{checking=false}};
 document.addEventListener('DOMContentLoaded',capture,{once:true});
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 addEventListener('load',()=>{setTimeout(window.vcCheck,1500);setInterval(window.vcCheck,60000)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)window.vcCheck()});addEventListener('pageshow',()=>window.vcCheck());addEventListener('focus',()=>window.vcCheck());addEventListener('online',()=>window.vcCheck());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)window.vcCheck()});addEventListener('pageshow',()=>window.vcCheck());addEventListener('focus',()=>window.vcCheck());addEventListener('online',()=>{lastHtmlCheck=0;window.vcCheck()});
 })();</script>
 <title>Chroniken von Valcrest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
