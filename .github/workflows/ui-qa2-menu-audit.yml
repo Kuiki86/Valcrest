@@ -1,0 +1,30 @@
+name: QA2 menu visual audit
+on:
+  pull_request:
+    paths:
+      - index.html
+      - 'assets/ui_v2/**'
+      - tests/ui-qa2-menu-audit.cjs
+      - .github/workflows/ui-qa2-menu-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-http.log 2>&1 &
+      - run: node tests/ui-qa2-menu-audit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa2-menu-screenshots
+          path: qa2-menu-screenshots/
+          retention-days: 14
