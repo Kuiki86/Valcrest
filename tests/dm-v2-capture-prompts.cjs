@@ -22,7 +22,10 @@ const missionSource="${jobsPrompt()}${compPrompt()}${deepPrompt()}${evPrompt()}$
 const tracedMissionSource="${traceMission('jobsPrompt',jobsPrompt())}${traceMission('compPrompt',compPrompt())}${traceMission('deepPrompt',deepPrompt())}${traceMission('evPrompt',evPrompt())}${traceMission('courtPrompt',courtPrompt())}${traceMission('novizePrompt',novizePrompt())}${traceMission('civilPrompt',civilPrompt())}${traceMission('churchPrompt',churchPrompt())}${traceMission('bossPrompt',bossPrompt())}${traceMission('halePrompt',halePrompt())}${traceMission('acadPrompt',acadPrompt())}${traceMission('lanzePrompt',lanzePrompt())}${traceMission('gassePrompt',gassePrompt())}${traceMission('portalPrompt',portalPrompt())}";
 assert.equal(originalHost.split(missionSource).length,2,'Mission composition changed');
 sandbox.traceMission=(name,value)=>{sandbox.missionTrace[name]=value;return value};
-const host=originalHost.replace(buildSource,()=>tracedSource).replace(missionSource,()=>tracedMissionSource);
+sandbox.selectNpcNames=require('./dm-v22-npc-context.cjs').selectNpcNames;
+const npcSource='const npcs=npcPick().map(';
+assert.equal(originalHost.split(npcSource).length,2);
+const host=originalHost.replace(buildSource,()=>tracedSource).replace(missionSource,()=>tracedMissionSource).replace(npcSource,()=> 'const npcs=(globalThis.npcOverride||npcPick()).map(');
 const harness=`
 save=()=>{};render=()=>{};toast=()=>{};dm=()=>{throw Error('DM invocation forbidden')};
 const result=[];
@@ -96,12 +99,29 @@ for(const origin of ['gosse','novize','knappe']){
    const fact='Der Bote hat vor dem Zeugen am alten Hafentor verbindlich versprochen, die versiegelten Kisten erst nach Sonnenuntergang an die Schmiedin zu übergeben.';
    S.kanon.push(fact);S.memory.push(fact);
   }
+  if(label==='long-save'){
+   action.text+=' Ich spreche Testfigur 2 an.';
+   S.present=['Testfigur 3'];
+   S.scene.anw=[{wer:'Testfigur 3'}];
+  }
   globalThis.missionTrace={};
+  globalThis.npcOverride=null;
   const base=buildPrompt(action),sbr=ValcrestSBR.rules(action),ncl=ValcrestNCL.rules;
   const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
   if(!base.length)throw Error('Empty host prompt');
   if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
-  result.push({id:origin+'-'+label,cohort:label==='long-save'?'long-save':label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,query:action.text||'',retrieval_context:[DIST[S.loc]?.n,S.talk?.n,...S.quests.filter(q=>!q.done).map(q=>q.title+' '+q.goal),...STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>c.t)].filter(x=>typeof x==='string'),canon_context:(S.kanon||[]).slice(),quest_context:S.quests.filter(q=>!q.done).map(q=>({id:q.id,title:q.title,goal:q.goal,notes:q.notes||[]})),old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
+  const originalTrace={...globalThis.promptTrace},originalMissionTrace={...globalThis.missionTrace};
+  const beforeNpc=npcPick().map(([n])=>n);
+  const selectedNpc=selectNpcNames(Object.entries(S.npcs).map(([name,v])=>({name,protected:!!(v.rom||v.jeal)})),{talk:tkN(),companion:S.comp?.n,rival:S.rival?.name,present:[...(S.present||[]),...(S.scene?.loc===S.loc?(S.scene.anw||[]).map(x=>x.wer):[])],query:action.text||'',recent:S.recentNpcs||[]});
+  // Reuse actual renderer but only capture its FIGUREN block. Restore any story scheduling changes.
+  const snapshot=structuredClone(S);
+  globalThis.npcOverride=selectedNpc?selectedNpc.map(n=>[n,S.npcs[n]]):null;
+  const npcBase=buildPrompt(action);
+  S=snapshot;globalThis.npcOverride=null;
+  const extractFigures=p=>{const a=p.indexOf('\\n\\nFIGUREN\\n'),b=p.indexOf('\\n\\nBISHERIGE EREIGNISSE\\n',a);if(a<0||b<a)throw Error('Missing NPC section');return p.slice(a,b)};
+  const originalFigures=extractFigures(base),newFigures=extractFigures(npcBase);
+  if(label==='long-save'&&(!selectedNpc.includes('Testfigur 2')||!selectedNpc.includes('Testfigur 3')))throw Error('Required NPC omitted');
+  result.push({npc_before:beforeNpc,npc_selected:selectedNpc,npc_original:originalFigures,npc_replacement:newFigures,id:origin+'-'+label,cohort:label==='long-save'?'long-save':label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:originalTrace,mission_sections:originalMissionTrace,sbr,ncl,query:action.text||'',retrieval_context:[DIST[S.loc]?.n,S.talk?.n,...S.quests.filter(q=>!q.done).map(q=>q.title+' '+q.goal),...STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>c.t)].filter(x=>typeof x==='string'),canon_context:(S.kanon||[]).slice(),quest_context:S.quests.filter(q=>!q.done).map(q=>({id:q.id,title:q.title,goal:q.goal,notes:q.notes||[]})),old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
 globalThis.captureResult=result;
@@ -324,6 +344,10 @@ for(const f of sandbox.captureResult){
  const {compactContracts}=require('./dm-v22-contracts.cjs');
  const contracts=compactContracts(combined.prompt);
  f.contract_compact=contracts.prompt;f.contract_rules=contracts.applied;
+ assert.equal(combined.prompt.split(f.npc_original).length,2);
+ f.npc_projected=combined.prompt.replace(f.npc_original,()=>f.npc_replacement);
+ f.npc_added=f.npc_selected.filter(n=>!f.npc_before.includes(n)).length;
+ f.npc_removed=f.npc_before.filter(n=>!f.npc_selected.includes(n)).length;
  assert.equal(compactContracts(contracts.prompt).prompt,contracts.prompt);
  assert.equal(contracts.prompt.split('ANTWORTFORMAT (JSON):')[0],combined.prompt.split('ANTWORTFORMAT (JSON):')[0]);
  assert(contracts.prompt.includes('"enemies"'));
