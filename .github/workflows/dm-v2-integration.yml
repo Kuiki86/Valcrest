@@ -22,6 +22,7 @@ jobs:
       - run: node tests/dm-v2-host-api.cjs
       - run: node tests/dm-v2-host-sample.cjs
       - run: node tests/dm-v40-quality-test.cjs
+      - run: node tests/dm-v40-benchmark.cjs
       - name: Generate actual host quality benchmark
         run: |
           node tests/dm-v2-capture-prompts.cjs /tmp/dm-v40-fixtures.json
