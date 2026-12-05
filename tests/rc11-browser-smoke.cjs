@@ -108,10 +108,9 @@ const {chromium}=require('playwright');
    await page.locator('[data-a="vcClearSelection"]').click();
    assert.equal(await page.locator('.vc-synergy-target').count(),0);
    assert.ok(await page.locator('.bag .st.on').count()>0);
-   // Rotate the actual two-cell blade through its item action, then verify the preview and placement.
+   // Rotate the actual two-cell blade through its inline item action, then verify placement.
    await cell(2,1).click();
-   await page.locator('[data-a="vcItemDetails"]').click();
-   await page.locator('#mbox [data-a="rot"]').click();
+   await page.locator('.vc-selection-actions .vc-inline-item [data-a="rot"]').click();
    const rotated=await page.evaluate(()=>window.__vcTest.feedbackState());
    assert.equal(rotated.rot,1);
    const modalClose=page.locator('#mbox [data-a="close"]').first();
