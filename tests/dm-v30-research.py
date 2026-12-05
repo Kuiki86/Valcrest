@@ -177,7 +177,16 @@ def routing_cost_trials(enc,fixtures):
         result.append({"relative_prices":p,"host":round(host,3),"routing_only":round(routing_only,3),
                        "compression_only":round(compression_only,3),"combined":round(combined,3),
                        "combined_change_pct":round((combined/host-1)*100,3)})
-    return {"cases":len(rows),"scope":"relative input token units, not actual provider billing","scenarios":result}
+    # Release decision is deliberately independent of a single favorable price ratio.
+    # This gate measures costs only; passing it cannot establish narrative quality.
+    for scenario in result:
+        scenario["compression_change_pct"]=round((scenario["compression_only"]/scenario["host"]-1)*100,3)
+        scenario["routing_change_pct"]=round((scenario["routing_only"]/scenario["host"]-1)*100,3)
+        scenario["extra_routing_cost_pct"]=round((scenario["combined"]/scenario["compression_only"]-1)*100,3)
+    passes=all(s["combined"]<=s["compression_only"] for s in result)
+    return {"cases":len(rows),"scope":"relative input token units, not actual provider billing","scenarios":result,
+            "release_gate":{"routing_cost_pass":passes,"quality_verified":False,"production_eligible":False,
+                            "recommended_route":"shadow-only" if passes else "retain-host-routing"}}
 
 def research(enc,fixtures):
     variants=("combined","cache_ordered","cache_partitioned","v22_conservative")
