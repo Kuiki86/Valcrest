@@ -43,3 +43,12 @@ This is a deterministic contract scenario, **not** a full combat victory/defeat 
 - Production RC11 effect approvals and final main merge
 
 No production catalog unlock, no `main` modification.
+
+## R9.4 Victory Extension – Verified
+
+- CI: https://github.com/Kuiki86/Valcrest/actions/runs/47455377181 — all browser tests passed (7 merchant/asset/persistence + 8 full gameflow checkpoints).
+- The actual combat attack button defeats a deterministic 1-HP opponent, triggering the production `endCheck` → `victory` path. Experience and copper rise; combat ends; the victory log appears.
+- The same combined run persists crafted item, purchased RC11 item, normal loot, reward currency and materials after combat, then restores from localStorage.
+- This fixture controls enemy health/armor and browser RNG, but does not bypass the production attack/victory/reward functions.
+- Previous CI run 47453545443 revealed a merchant dialog that intercepted combat clicks; the UI test fixture now closes it. Run 47453770512 exposed a brittle round-equals-one assertion; the verified test correctly accepts an initialized later combat round. Both issues were resolved in the test fixture, without changing production gameplay code.
+- Remaining: real multi-tab atomicity; combat defeat/death flow; progression over multiple days; full release branch synchronization with current `main` and parallel R10/R11/DM work.
