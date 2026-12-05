@@ -109,6 +109,8 @@ function run(host,rules){
  check("RC11 synergy production lock and paired item exclusion",()=>rc.ids.filter(id=>/^IX-D/.test(id)).every(id=>!rc.canAcquire(id))&&!armorIT["IX-D07"]);
  check("RC11 eleven legendary weapons preserve canonical geometry rarity price and usable class",()=>{const ids=rc.ids.filter(id=>/^IX-F/.test(id));return ids.length===11&&ids.every(id=>{const d=rc.get(id),it=armorIT[id];return it&&it.fixed&&it.rc11&&it.fr===4&&JSON.stringify(it.sh)===JSON.stringify(d.rectangularFootprint)&&Math.abs(it.v*800-d.priceCopper)<1e-8&&(id==="IX-F09"?it.k==="schild"&&it.ac===2:it.k==="waffe"&&it.dice?.length===2&&it.dice.every(n=>Number.isInteger(n)&&n>0)&&typeof it.st==="string")})});
  check("RC11 legendary ammunition and acquisition isolation",()=>rc.ids.filter(id=>/^IX-F/.test(id)).every(id=>!rc.canAcquire(id)&&!!armorIT[id].ammo===["IX-F04","IX-F05","IX-F11"].includes(id)));
+ check("RC11 all 30 artifact definitions preserve canonical geometry rarity and price",()=>{const ids=rc.ids.filter(id=>/^IX-C/.test(id));return ids.length===30&&ids.every(id=>{const d=rc.get(id),it=armorIT[id];return it&&it.k==="werkzeug"&&it.tags.includes("Artefakt")&&it.fixed&&it.rc11&&it.fr===d.rarityIndex&&JSON.stringify(it.sh)===JSON.stringify(d.rectangularFootprint)&&Math.abs(it.v*50*[1,2,4,8,16][it.fr]-d.priceCopper)<1e-8})});
+ check("RC11 artifact production acquisition remains locked",()=>rc.ids.filter(id=>/^IX-C/.test(id)).every(id=>!rc.canAcquire(id)));
  results.stress=stats;
 
  return results;
