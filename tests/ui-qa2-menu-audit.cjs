@@ -34,8 +34,11 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   await page.evaluate(()=>window.__qa2.init());
   for(const view of ['story','map','inv','spells','craft','hero','book']){
    await page.evaluate(v=>window.__qa2.view(v),view);
-   if(view==='book')await check(view,'nav.tabs','rail_h_repeat.webp');
-   else await check(view,'nav.tabs button.on','button_primary.webp');
+   await check(view,'nav.tabs',width>=900?'rail_v_repeat.webp':'rail_h_repeat.webp');
+   const nav=await page.locator('nav.tabs').evaluate(el=>({buttons:[...el.querySelectorAll('button')].map(b=>({border:getComputedStyle(b).borderTopWidth,background:getComputedStyle(b).backgroundImage})),active:el.querySelectorAll('[aria-current="page"]').length}));
+   assert.equal(nav.buttons.length,6);
+   assert(nav.buttons.every(b=>b.border==='0px'&&!b.background.includes('button_')),'navigation must use one shared frame, not button skins');
+   assert.equal(nav.active,view==='book'?0:1);
   }
   for(const tab of ['werte','figur','talente','welt','opt']){
    await page.evaluate(t=>window.__qa2.hero(t),tab);
