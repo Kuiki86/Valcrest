@@ -13,7 +13,7 @@ function estimate(row,rates){
  if(r+w>row.input)return null;
  const input=((row.input-r-w)*rates.input+r*(rates.cacheRead??rates.input)+w*(rates.cacheWrite??rates.input))/1e6;
  const output=row.output*rates.output/1e6;
- return {input,output,total:input+output};
+ return Number.isFinite(input+output)?{input,output,total:input+output}:null;
 }
 function breakEven({prefix,writeMultiplier,readMultiplier}={}){
  if(!valid(prefix)||!prefix||!rate(writeMultiplier)||!rate(readMultiplier)||readMultiplier>=1)return null;
@@ -27,7 +27,9 @@ function parseRates(values){
   const v=values?.[k];
   if(v===undefined||v===null||String(v).trim()===''){if(k==='input'||k==='output')return null;continue}
   if(typeof v!=='number'&&typeof v!=='string')return null;
-  const n=Number(String(v).trim().replace(',','.'));
+  const raw=String(v).trim();
+  if(!/^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(raw))return null;
+  const n=Number(raw.replace(',','.'));
   if(!rate(n))return null;
   out[k]=n;
  }
