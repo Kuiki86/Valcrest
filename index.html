@@ -1324,7 +1324,7 @@ function M(){if(U.inR&&U.mc)return U.mc;const m={praek:0,wEl:[],procs:[],elRes:{
  if(globalThis.VC_RC11?.activeArmor(placed,'A14'))addFx(m,{elRes:{frost:5}},'IX-A14');
  if(globalThis.VC_RC11?.activeArmor(placed,'A19'))addFx(m,{init:1},'IX-A19');
  if(globalThis.VC_RC11?.activeArmor(placed,'D01'))addFx(m,{mana:3},'IX-D01');
- if(globalThis.VC_RC11?.inventorySynergies&&placed.some(i=>['IX-D01','IX-D02','IX-D03','IX-D05','IX-D06','IX-D08','IX-B04','IX-B10','IX-B18','IX-B19','IX-B21','IX-A06','IX-A02','IX-A04','IX-A08','IX-A09','IX-A10','IX-A11','IX-A13','IX-A16','IX-A18'].includes(i.def))){
+ if(globalThis.VC_RC11?.inventorySynergies&&placed.some(i=>['IX-B03','IX-D01','IX-D02','IX-D03','IX-D05','IX-D06','IX-D08','IX-B04','IX-B10','IX-B18','IX-B19','IX-B21','IX-A06','IX-A02','IX-A04','IX-A08','IX-A09','IX-A10','IX-A11','IX-A13','IX-A16','IX-A18'].includes(i.def))){
  const p=placed.map(vcRC11InventoryItem);
  const sy=VC_RC11.inventorySynergies(p,COLS,S.inv.rows);addFx(m,sy.fx,'RC11 inventory');m.rc11Flags=sy.flags;m.rc11Network=VC_RC11.hexNetwork(p);m.rc11HexItems=p;if(m.rc11Network.distinct)m.init+=2;for(const [u,n] of Object.entries(sy.weaponFlat))if(m.wpn[u])m.wpn[u].dmg+=n;
  }
@@ -1894,7 +1894,9 @@ function h12Recharge(I){const c=C();if(!c||!I)return null;const me=S.inv.items.f
 function rc11HexCost(cost,uid,numeric=true){
  const c=C(),h=H(),m=M(),rc=globalThis.VC_RC11;if(!c||!rc)return null;
  const net=m.rc11Network,support=rc.hexSupport(m.rc11HexItems||[],uid);
- return rc.hexCostPlan({cost,mana:h.mana,charges:rc.activeArmor(S.inv.items,'A01')?(c.rc11Charges||[]):[],linked:!!net?.modules.includes(uid),closed:!!net?.closed,networkPaid:c.rc11NetworkPaid||0,b03:rc.activeArmor(S.inv.items,'B03'),b03Used:!!c.rc11B03Paid,overload:support.overload,overloadUsed:!!c.rc11A02,zero:support.zero,zeroUsed:!!c.rc11A04,numeric});
+ const ports=rc.b03Ports(m.rc11HexItems||[]),portMul=ports.modules.includes(uid)?1+ports.pct/100:1;
+ const plan=rc.hexCostPlan({cost,mana:h.mana,charges:rc.activeArmor(S.inv.items,'A01')?(c.rc11Charges||[]):[],linked:!!net?.modules.includes(uid),closed:!!net?.closed,networkPaid:c.rc11NetworkPaid||0,b03:rc.activeArmor(S.inv.items,'B03'),b03Used:!!c.rc11B03Paid,overload:support.overload,overloadUsed:!!c.rc11A02,zero:support.zero,zeroUsed:!!c.rc11A04,numeric});
+ return plan?{...plan,mul:plan.mul*(numeric?portMul:1)}:null;
 }
 function rc11SpecialPlan(id,cost,{legal=true,numeric=true,once=true}={}){
  const c=C();if(!c||!legal||U.hexOn||U.e2in||!globalThis.VC_RC11)return null;
