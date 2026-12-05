@@ -52,6 +52,6 @@ const ok='{"narration":"Die Werkstatt ist offen.","options":[]}';
  setup(['{"drr":["mem0"]}',ok],true);await run();
  assert(requests[0].p.startsWith(optimized));assert(requests[1].p.includes('Memory 10'));
  v22=false;setup([ok]);await run();assert.equal(requests[0].p,realBase);
- v22=true;delete sandbox.ValcrestPromptV22;setup([ok]);await run();assert.equal(requests[0].p,realBase);
+ v22=true;vm.runInContext('globalThis.ValcrestPromptV22 = undefined',sandbox);assert.equal(vm.runInContext('typeof globalThis.ValcrestPromptV22',sandbox),'undefined');setup([ok]);await run();assert.equal(requests[0].p,realBase);
  console.log('Host DM sample: retry ceiling, backoff, terminal errors, shared usage group and bounded DRR passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
