@@ -127,6 +127,14 @@ assert.equal(questTest(qprompt,[null,...qfixture],'Bernstein').applied,false);
 assert.equal(questTest(qprompt,[...qfixture,qfixture[0]],'Bernstein').applied,false);
 assert.equal(questTest(qprompt+'\n\nMISSIONEN\n',qfixture,'Bernstein').applied,false);
 assert.equal(questTest(qprompt.replace('Auftrag 0:','Unbekannt:'),qfixture,'Bernstein').applied,false);
+const {packScenes:sceneTest}=require('./dm-v22-scene-context.cjs');
+const sceneRaw='LETZTE SZENEN (die letzte DM-Szene vollständig)\nSPIELER: Chronik: '+('Der Bote wartet am Hafentor. '.repeat(30))+'\nDM: Letzte Erzählung bleibt vollständig.\n\nAKTUELL\nNeue Aktion';
+const sceneResult=sceneTest(sceneRaw);
+assert.equal(sceneResult.lines,1);
+assert(sceneResult.prompt.includes('× 30'));
+assert(sceneResult.prompt.endsWith('DM: Letzte Erzählung bleibt vollständig.\n\nAKTUELL\nNeue Aktion'));
+assert.equal(sceneTest(sceneResult.prompt).prompt,sceneResult.prompt);
+assert.equal(sceneTest(sceneRaw.replace('SPIELER:','DM:')).applied,false);
 const {compact,rules}=require('./dm-v21-experimental.cjs');
 for(const [id,old,next] of rules){
  assert.deepEqual(compact(old),{prompt:next,applied:[id]});
@@ -283,6 +291,10 @@ for(const f of sandbox.captureResult){
  const {projectQuests}=require('./dm-v22-quest-context.cjs');
  const qp=projectQuests(combined.prompt,Array.from(f.quest_context),f.query);
  f.quest_projected=qp.prompt;f.quest_compact_count=qp.compactCount;
+ const {packScenes}=require('./dm-v22-scene-context.cjs');
+ const sp=packScenes(combined.prompt);
+ f.scene_packed=sp.prompt;f.scene_packed_lines=sp.lines;
+ assert.equal(packScenes(sp.prompt).prompt,sp.prompt);
  if(qp.applied){
   for(const q of f.quest_context)assert(qp.prompt.includes('['+q.id+'] '+q.title));
   assert.equal(projectQuests(qp.prompt,Array.from(f.quest_context),f.query).prompt,qp.prompt);
