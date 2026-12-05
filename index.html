@@ -623,7 +623,7 @@ nav.tabs button{min-height:56px;gap:4px!important}
 .vc-inv-fold>summary::-webkit-details-marker{display:none}.vc-inv-fold>summary:after{content:'›';font-size:23px;margin-left:auto;transition:transform .15s}.vc-inv-fold[open]>summary:after{transform:rotate(90deg)}.vc-inv-fold[open]{padding-bottom:10px}.vc-fold-count{font-size:12px;border:1px solid #80663e;border-radius:20px;padding:2px 8px;color:#c4d6d3}.vc-inv-fold>summary:focus-visible{outline:2px solid #7ad8d8;outline-offset:2px}
 .vc-inventory-layout .cell.sel{outline:2px solid #e8c77d;outline-offset:-3px}
 .vc-inventory-layout button:focus-visible,nav.tabs button:focus-visible{outline:2px solid #7ad8d8;outline-offset:2px}
-@media(max-width:899px){.vc-inventory-layout .bag{--cs:clamp(30px,8vw,48px);max-width:100%}.vc-selection-actions{flex-basis:100%}}
+@media(max-width:899px){.vc-inventory-layout .bag{--cs:min(70px,calc((100vw - 54px - (var(--cols,5) - 1)*3px)/var(--cols,5)));max-width:100%;margin-inline:auto;box-sizing:border-box}.vc-selection-actions{flex-basis:100%}}
 .vc-owned-item .card{margin:0;box-shadow:none}
 .vc-owned-item .row:has(button){display:flex;flex-wrap:wrap;gap:8px}
 .vc-owned-item button.sm{min-height:44px;white-space:normal}
@@ -642,7 +642,7 @@ nav.tabs button{min-height:56px;gap:4px!important}
 nav.tabs .vc-nav-icon{width:44px;height:44px;object-fit:contain;flex:none;pointer-events:none}
 .vc-res-symbol img{width:100%;height:100%;object-fit:contain}
 .hdr .vc-res-symbol{width:22px;height:22px}
-.vc-inventory-layout .cell:not(.oc){background-image:url('assets/ui_v2/inventory_slot.webp');background-size:contain;background-position:center;background-repeat:no-repeat}
+.vc-inventory-layout .cell:not(.oc){background:radial-gradient(ellipse at 50% 70%,#142e35 0%,#0a1c22 72%);border:1px solid #36545a;box-shadow:inset 2px 3px 5px #020d13,inset -1px -1px 0 #49616855;border-radius:7px}.vc-inventory-layout .cell:not(.oc):has(.st){border-color:#8c784d}.vc-inventory-layout .cell:not(.oc):has(.st.on){box-shadow:inset 0 0 9px #50d9df55,inset 2px 3px 5px #020d13;border-color:#78c9c4}.vc-inventory-layout .cell:not(.oc):focus-visible{outline:2px solid #7ad8d8;outline-offset:-2px}
 .vc-inventory-layout .cell.sel{outline:2px solid #e8c77d;outline-offset:-3px}
 .vc-owned-item .tut-h{padding-bottom:12px;background:url('assets/ui_v2/divider.webp') center bottom/auto 10px no-repeat}
 @media(max-width:899px){nav.tabs .vc-nav-icon{width:48px;height:48px;max-width:100%}nav.tabs button{min-height:70px!important;gap:3px!important}.wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}}
