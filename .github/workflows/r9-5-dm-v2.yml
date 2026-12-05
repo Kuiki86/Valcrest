@@ -15,6 +15,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Shadow diagnostic host contract
+        run: node tests/dm-v2-shadow.cjs
+      - name: R9.5 preservation contract
+        run: node tests/r9-5-main-preservation.cjs
       - name: Provider usage reports
         run: node tests/dm-v2-usage-report.cjs
       - name: Cost models
