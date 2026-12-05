@@ -4,7 +4,7 @@ on:
     branches: ['integration/dm-v2-shadow']
   pull_request:
     branches: [main]
-    paths: ['data/dm-v2-shadow.js','data/dm-v2-usage.js','data/dm-v2-usage-cost.js','tests/dm-v2-usage-cost.cjs','tests/dm-v2-usage-stress.cjs','tests/dm-v2-host-api.cjs','tests/dm-v2-usage-report.cjs','tests/dm-v2-shadow.cjs','index.html','.github/workflows/dm-v2-integration.yml']
+    paths: ['data/dm-v2-shadow.js','data/dm-v2-usage.js','data/dm-v2-usage-cost.js','tests/dm-v2-usage-cost.cjs','tests/dm-v2-usage-stress.cjs','tests/dm-v2-host-api.cjs','tests/dm-v2-host-sample.cjs','tests/dm-v2-usage-report.cjs','tests/dm-v2-shadow.cjs','index.html','.github/workflows/dm-v2-integration.yml']
 permissions:
   contents: read
 jobs:
@@ -20,3 +20,4 @@ jobs:
       - run: node tests/dm-v2-usage-cost.cjs
       - run: node tests/dm-v2-usage-stress.cjs
       - run: node tests/dm-v2-host-api.cjs
+      - run: node tests/dm-v2-host-sample.cjs
