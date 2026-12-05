@@ -2050,7 +2050,8 @@ const vcSaveBases=new Map();
 function vcSaveBaseline(key,force=false){const run=S?.persist?.run_id;if(!run)return;const old=vcSaveBases.get(key);if(!force&&old?.run===run)return;let raw=null;try{raw=localStorage.getItem(key)}catch(e){}vcSaveBases.set(key,{run,raw})}
 function vcSaveFork(key){const run=S?.persist?.run_id;if(!run)return false;const b=vcSaveBases.get(key);if(!b||b.run!==run)return false;let raw=null;try{raw=localStorage.getItem(key)}catch(e){return true}
  if(raw===b.raw)return false;
- try{const o=raw&&JSON.parse(raw);if(!o?.persist||o.persist.run_id!==run)return false}catch(e){return true}
+ // Any changed or deleted checkpoint is a conflict, including a different
+ // run created in another tab; the active tab must not resurrect/replace it.
  if(!U.saveConflict){U.saveConflict=1;toast('Spielstand in einem anderen Tab verändert. Bitte neu laden; hier wird nichts überschrieben.')}
  return true
 }
