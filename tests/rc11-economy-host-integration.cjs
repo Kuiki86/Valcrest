@@ -34,12 +34,12 @@ function fixture(R,{shop='hextech',rarity=4,seed=421}={}){
  return {S,shopStock,rollLoot,random};
 }
 let n=0;function test(name,fn){fn();n++;console.log('PASS '+name)}
-test('production stock admits only released B19 on legal routes',()=>{
+test('production stock admits only released wave-one items on legal routes',()=>{
  for(const shop of ['hextech','ruestung','arkan']){
   const f=fixture(locked,{shop});
   for(let i=0;i<1000;i++){
    delete f.S.shops.demo;
-   assert.ok(f.shopStock('demo').every(it=>!ids.includes(it.def)||(it.def==='IX-B19'&&['ruestung','arkan'].includes(shop))));
+   assert.ok(f.shopStock('demo').every(it=>!ids.includes(it.def)||(shop==='hextech'?['IX-A04','IX-A12']:shop==='ruestung'?['IX-B14','IX-B19']:['IX-B19','IX-B23']).includes(it.def)));
   }
  }
 });
@@ -77,8 +77,8 @@ test('loot defaults and rarity gates remain effective',()=>{
   console.log('LOOT '+type+' '+rarity+' '+tier+' '+hits+'/'+N);
  }
 });
-test('locked loot route creates no RC11 from eligible boss',()=>{
+test('production loot route excludes wrong categories',()=>{
  const f=fixture(locked,{rarity:4});
- for(let i=0;i<1000;i++)assert.ok(!ids.includes(f.rollLoot('werkzeug','boss').def));
+ for(let i=0;i<1000;i++)assert.ok(!['IX-B14','IX-B19','IX-B23'].includes(f.rollLoot('werkzeug','boss').def));
 });
 console.log(n+' host economy integration tests passed');
