@@ -1,0 +1,73 @@
+name: RC11 purchase and host regression
+on:
+  push:
+    branches:
+      - ui/integration-main-v2
+      - integration/r10-unified
+      - integration/rc11-r9-3-7-main-assets
+      - integration/rc11-r9-3-7-inventory-ui
+      - integration/rc11-r9-3-8-economy
+    paths:
+      - 'tests/rc11-*.cjs'
+      - 'data/rc11-rules.js'
+      - 'index.html'
+      - '.github/workflows/rc11-regression.yml'
+  workflow_dispatch:
+jobs:
+  rc11:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            index.html
+            data
+            tests
+            assets/items/rc11
+            integration/item-expansion/v1.5/assets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Purchase protections
+        run: node tests/rc11-shop-purchase-regression.cjs
+      - name: Preview and persistence
+        run: node tests/rc11-preview-persistence-regression.cjs
+      - name: Transaction ledger and retry safety
+        run: node tests/rc11-transaction-ledger-regression.cjs
+      - name: RC11 asset and renderer integration
+        run: node tests/rc11-asset-renderer-regression.cjs
+      - name: UI 2.0 compatibility contract
+        run: node tests/rc11-ui2-compatibility.cjs
+      - name: RC11 economy and acquisition simulation
+        run: node tests/rc11-economy-regression.cjs
+      - name: Actual host economy integration
+        run: node tests/rc11-economy-host-integration.cjs
+      - name: Rules contract
+        run: node tests/rc11-rules.test.cjs
+      - name: Full host and stress
+        run: node tests/rc11-host-regression.cjs
+      - name: Extended purchase regression
+        run: node tests/rc11-purchase-regression.cjs
+      - name: Extended acquisition regression
+        run: node tests/rc11-acquisition-regression.cjs
+      - name: Progression sensitivity
+        run: node tests/rc11-progression.cjs
+      - name: Combat simulation
+        run: node tests/rc11-combat-simulation.cjs
+  browser-unified:
+    if: github.ref == 'refs/heads/integration/r10-unified'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/rc11-browser-smoke.cjs
