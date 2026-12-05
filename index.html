@@ -1313,6 +1313,14 @@ nav.tabs button.on .vc-nav-glyph{color:#f3db9f}
 .hdr-home svg{border:0!important;border-radius:0!important;background:none!important}
 .hdr-home:hover svg{background:none!important;color:#f3db9f}
 </style>
+<style id="vc-ui-qa3-approved-art">
+.vc-qa3-icon{object-fit:contain;flex:none;pointer-events:none}
+nav.tabs button .vc-qa3-icon{width:36px;height:36px;border:0!important;background:none!important;border-radius:0!important}
+.vc-action-group .vc-qa3-icon{width:36px;height:36px}
+.compose button[data-a="free"]{background:transparent url('assets/ui_v2/imported/qa3/button_send.webp') center/100% 100% no-repeat!important;border:0!important;border-image:none!important;box-shadow:none!important;border-radius:0!important;color:#f1d8a2!important;padding:12px 19px!important;min-width:100px;min-height:44px}
+.compose button[data-a="free"]:focus-visible{outline:2px solid #79d8d8!important;outline-offset:2px}
+.compose button[data-a="free"]:hover{filter:brightness(1.12)}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -3724,11 +3732,13 @@ const VC_ACTION_ICONS=Object.freeze({
  revealPick:'<g stroke-linecap="round" stroke-linejoin="round"><path d="M4 24Q24 4 44 24Q24 44 4 24Z" fill="#153d46" stroke="#e5c181" stroke-width="2.7"/><circle cx="24" cy="24" r="9" fill="#50d9df" stroke="#f4d899" stroke-width="2"/><path d="M24 18L28 24L24 30L20 24Z" fill="#09242c"/><path d="M24 3V9M24 39V45M6 9L10 13M38 13L42 9" stroke="#80e7ec" stroke-width="2"/></g>',
  'tab:spells':'<g stroke-linecap="round" stroke-linejoin="round"><path d="M7 39H41M11 39V33H37V39M14 33L17 27H31L34 33" fill="#24434b" stroke="#e5c181" stroke-width="2.6"/><path d="M24 3L34 16L24 29L14 16Z" fill="#369eae" stroke="#e5c181" stroke-width="2.5"/><path d="M24 3V29M14 16H34" stroke="#a8f4ef" stroke-width="1.6"/><path d="M5 18L8 13L11 18L8 23ZM37 18L40 13L43 18L40 23Z" fill="#80e7ec"/><path d="M5 43H43" stroke="#92713f" stroke-width="2"/></g>'
 });
-const tbIco=(a,i)=>{const custom=VC_ACTION_ICONS[a];if(custom)return `<svg class="vc-action-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${custom}</svg>`;const k=TBI[a];return k&&imgUrl('ui_ico_'+k)?`<span class="tbimg" style="background-image:url('${imgUrl('ui_ico_'+k)}')"></span>`:`<span>${i}</span>`};
+const VC_QA3_BASE='assets/ui_v2/imported/qa3/';
+const VC_QA3_ACTIONS=Object.freeze({chronik:'chronik',codex:'codex',home:'home',talk:'talk',sleep:'sleep',shortRest:'short_rest',shop:'shop',castPickOut:'cast',revealPick:'reveal','tab:spells':'workshop'});
+const tbIco=(a,i)=>{const art=VC_QA3_ACTIONS[a];if(art)return '<img class="vc-action-icon vc-qa3-icon" src="'+VC_QA3_BASE+'action_'+art+'.webp" alt="" aria-hidden="true">';const custom=VC_ACTION_ICONS[a];if(custom)return `<svg class="vc-action-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${custom}</svg>`;const k=TBI[a];return k&&imgUrl('ui_ico_'+k)?`<span class="tbimg" style="background-image:url('${imgUrl('ui_ico_'+k)}')"></span>`:`<span>${i}</span>`};
 const NAVI={story:'geschichte',map:'karte',inv:'rucksack',spells:'zauber',craft:'handwerk',hero:'held'};
 const vcUiAsset=n=>'assets/ui_v2/'+n+'.webp';
 const vcNavAssets={story:'nav_story',map:'nav_map',spells:'nav_magic',craft:'nav_craft',hero:'nav_hero'};
-const navIco=k=>`<svg class="vc-nav-glyph" viewBox="0 0 24 24" aria-hidden="true">${k==='craft'?'<path d="M3 5h12v5H3zM7 10l10 11M17 3l4 4-4 4-3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>':ICON[k]||''}</svg>`;
+const navIco=k=>'<img class="vc-nav-glyph vc-qa3-icon" src="'+VC_QA3_BASE+'nav_'+k+'.webp" alt="" aria-hidden="true">';
 
 /* ============ Gossen-Alltag: Bande, Überleben, Gassenschule, Wettkämpfe ============ */
 const GANGS={ratten:['Kupferratten','Gosse, unter der Kupferbrücke','#d9a441'],kraehen:['Hafenkrähen','Hafen und Lagerhäuser','#6aa0c8'],zaehne:['Eisenzähne','Schläger aus dem Steinbezirk','#c0504d'],nebel:['Nebelkinder','Kanäle und Schleusen','#8f7fc4']};
