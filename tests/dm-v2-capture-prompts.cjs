@@ -541,5 +541,31 @@ for(const f of sandbox.captureResult){
  }
  assert(applied>0,'V3.3 benchmark exercised zero prompts');
 }
+// V3.4: execute exact host resource expressions in isolation, using actual host
+// num/clamp helpers. This verifies arithmetic, not the complete response application.
+{
+ const start=originalHost.indexOf("let cu=0;if(j.geld");
+ const end=originalHost.indexOf("/*LOC1*/",start);
+ assert(start>=0&&end>start,'Resource resolver anchor changed');
+ const source=originalHost.slice(start,end);
+ assert(source.includes('h.cu+=g')&&source.includes('h.hp=clamp')&&source.includes('h.mana=clamp'));
+ const run=vm.runInContext('(function(j,state,goldPct,hpMax,manaMax){const h={...state},ch=[];const M=()=>({goldPct}),maxHp=()=>hpMax,maxMana=()=>manaMax;'+source+';return {cu:h.cu,hp:h.hp,mana:h.mana};})',sandbox);
+ const state={cu:1000,hp:20,mana:8,level:2};
+ const cases=[
+ [{geld:{gold:1,silber:2,kupfer:3},hp:4,mana:-2},0,{cu:1603,hp:24,mana:6}],
+ [{geld:{krone:2},hp:100,mana:100},0,{cu:3500,hp:30,mana:10}],
+ [{geld:{gold:-100},hp:-100,mana:-100},0,{cu:0,hp:5,mana:3}],
+ [{geld:{gold:-1},hp:-100,mana:-100},50,{cu:500,hp:5,mana:3}],
+ [{gold:1},20,{cu:1600,hp:20,mana:8}],
+ [{geld:{gold:'invalid'},hp:'invalid',mana:'invalid'},0,{cu:1000,hp:20,mana:8}],
+ [{geld:{gold:100},hp:0,mana:0},20,{cu:4000,hp:20,mana:8}],
+ ];
+ for(const [j,bonus,expected] of cases){
+  const before=JSON.stringify(state);
+  assert.deepEqual(JSON.parse(JSON.stringify(run(j,state,bonus,30,10))),expected);
+  assert.equal(JSON.stringify(state),before);
+ }
+ console.log('V3.4 host resource arithmetic: '+cases.length+' cases passed');
+}
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
