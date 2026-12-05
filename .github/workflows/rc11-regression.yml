@@ -41,6 +41,8 @@ jobs:
         run: node tests/rc11-ui2-compatibility.cjs
       - name: RC11 economy and acquisition simulation
         run: node tests/rc11-economy-regression.cjs
+      - name: RC11 production shop and loot host integration
+        run: node tests/rc11-economy-host-integration.cjs
       - name: Rules contract
         run: node tests/rc11-rules.test.cjs
       - name: Full host and stress
