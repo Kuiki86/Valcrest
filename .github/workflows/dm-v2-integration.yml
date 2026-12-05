@@ -4,7 +4,7 @@ on:
     branches: ['integration/dm-v2-shadow']
   pull_request:
     branches: [main]
-    paths: ['data/dm-v2-shadow.js','tests/dm-v2-shadow.cjs','index.html','.github/workflows/dm-v2-integration.yml']
+    paths: ['data/dm-v2-shadow.js','data/dm-v2-usage.js','tests/dm-v2-usage-report.cjs','tests/dm-v2-shadow.cjs','index.html','.github/workflows/dm-v2-integration.yml']
 permissions:
   contents: read
 jobs:
@@ -16,3 +16,4 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/dm-v2-shadow.cjs
+      - run: node tests/dm-v2-usage-report.cjs
