@@ -1,0 +1,28 @@
+name: R9.5 DM V2 isolated module gates
+on:
+  push:
+    branches: ['integration/r9-5-dm-v2-port']
+    paths: ['data/dm-v2-*.js','tests/dm-v2-*.cjs','tests/dm-v21-*.cjs','.github/workflows/r9-5-dm-v2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Shadow diagnostic contract
+        run: node tests/dm-v2-shadow.cjs
+      - name: Provider usage reports
+        run: node tests/dm-v2-usage-report.cjs
+      - name: Cost models
+        run: node tests/dm-v2-usage-cost.cjs
+      - name: Usage stress
+        run: node tests/dm-v2-usage-stress.cjs
+      - name: V2.1 modular regression
+        run: |
+          for f in tests/dm-v21-*.cjs; do node "$f" || exit 1; done
