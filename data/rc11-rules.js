@@ -19,7 +19,9 @@ function canAcquire(id){return Boolean(get(id)?.acquisitionEnabled)}
 // Phase 3B: pure passive modifier projection. No item acquisition or combat triggers.
 const magicalElements=["feuer","frost","blitz","erde","wind","natur","licht","schatten","blut","leere","arkan"];
 const passiveTable={
+ "IX-A14":{elRes:{frost:5}},
  "IX-A19":{init:1},
+ "IX-C07":{elRes:{feuer:10},dot:{burning:10}},
  "IX-B01":{elRes:{phys:5}},
  "IX-B02":{elRes:{licht:10,schatten:10}},
  "IX-B04":{mana:4},
@@ -42,7 +44,6 @@ const passiveTable={
  "IX-C04":{init:2},
  "IX-C05":{elPct:{leere:10}},
  "IX-C06":{elPct:{blitz:10}},
- "IX-C07":{elRes:{feuer:10}},
  "IX-C08":{elRes:{frost:15}},
  "IX-C09":{elPct:{natur:10}},
  "IX-C10":{init:1,check:{Akrobatik:2}},
@@ -257,9 +258,22 @@ function inventorySynergies(items,w,h){
  const b03=b03Ports(unique);f.mana+=b03.mana;out.flags.b03Ports=b03.ports;out.flags.b03Mana=b03.mana;out.flags.b03ModulePct=b03.pct;
  const occ=new Set(unique.flatMap(cells).map(([x,y])=>x+","+y));
  const orthEmpty=i=>{const own=new Set(cells(i).map(([x,y])=>x+","+y)),n=new Set();for(const [x,y] of cells(i))for(const [a,b] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){const k=a+","+b;if(a>=0&&b>=0&&a<w&&b<h&&!own.has(k)&&!occ.has(k))n.add(k)}return n.size};
- for(const id of ["D02","D03","D05","D06","D08","B04","B10","B18","B19","B21","A06"]){
+ for(const id of ["D02","D03","D05","D06","D08","B04","B10","B18","B19","B21","A06","C05","C07","C09","C18","C21","C22","C23","C25"]){
   const i=unique.find(v=>v.def==="IX-"+id);if(!i)continue;
   const nb=unique.filter(j=>adjacent(i,j));
+  const element=j=>j.gemElement||j.element;
+  const magic=j=>magicalElements.includes(element(j))&&["foliant","fokus","runenstein","juwel","waffe","ruestung","schild","schmuck"].includes(j.kind);
+  const cs=cells(i),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]),lx=Math.min(...xs),hx=Math.max(...xs),ly=Math.min(...ys),hy=Math.max(...ys);
+  const at=(x,y)=>unique.find(j=>j!==i&&cells(j).some(([a,b])=>a===x&&b===y));
+  const ports=[[lx-1,ly-1],[hx+1,ly-1],[lx-1,hy+1],[hx+1,hy+1]];
+  if(id==="C05"&&!nb.length)addEl("leere",10);
+  if(id==="C07"&&nb.some(j=>["waffe","foliant"].includes(j.kind)&&element(j)==="feuer"))addEl("feuer",5);
+  if(id==="C09")f.hp+=Math.min(8,2*new Set(nb.filter(j=>element(j)==="natur").map(j=>j.def)).size);
+  if(id==="C18"&&new Set(nb.filter(magic).map(element)).size>=4){f.elRes.arkan=(f.elRes.arkan||0)+10;f.elRes.leere=(f.elRes.leere||0)+10;}
+  if(id==="C21"){const js=[...new Set(ports.map(([x,y])=>at(x,y)).filter(j=>j&&magic(j)))];for(const j of js)addEl(element(j),5);if(js.length===4&&new Set(js.map(element)).size===4){f.mana+=3;f.condRes+=5;out.flags.c21Combo=10;}}
+  if(id==="C22"&&cs.length===1){const pairs=[[at(lx-1,ly),at(hx+1,ly)],[at(lx,ly-1),at(lx,hy+1)]];const match=([a,b])=>a&&b&&a!==b&&magic(a)&&magic(b)&&element(a)===element(b);if(match(pairs[0])){const el=element(pairs[0][0]);addEl(el,10);f.elRes[el]=(f.elRes[el]||0)+10;if(match(pairs[1]))f.mana+=2;}}
+  if(id==="C23"){const n=ports.filter(([x,y])=>x>=0&&y>=0&&x<w&&y<h&&!occ.has(x+","+y)).length;addEl("schatten",3*n);if(n===4)f.init+=2;}
+  if(id==="C25"&&cs.length===1){const x=lx,y=ly,edgeX=x===0||x===w-1,edgeY=y===0||y===h-1,mid=(v,n)=>v===Math.floor((n-1)/2)||v===Math.floor(n/2);if(edgeX&&edgeY)f.condRes+=10;else if(mid(x,w)&&mid(y,h))out.flags.c25Center=true;else if(edgeX||edgeY)f.init+=2;else f.mana+=3;}
   if(id==="D02"){
    const at=(x,y)=>unique.find(j=>j!==i&&cells(j).some(([a,b])=>a===x&&b===y));
    const pairs=[[[i.x-1,i.y],[i.x+1,i.y]],[[i.x,i.y-1],[i.x,i.y+1]]],used=new Set();
