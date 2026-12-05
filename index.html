@@ -1006,6 +1006,22 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
  padding-bottom:0;background:none;
 }
 </style>
+<style id="vc-ui-v2-global-panel-frame">
+/* 04e: same modular rail on large content cards; nested cards stay quiet.
+   Background layers are decorative only, and do not add layout boxes. */
+.wrap > .card:not(.vc-inventory-layout):not(.small):not(.spc),
+.wrap > .card.map,
+#modal:not(.tut) .box {
+ background-image:url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp'),var(--vc-surface-veil),var(--vc-surface-art)!important;
+ background-position:center top,center bottom,left center,right center,center,center!important;
+ background-size:48px 4px,48px 4px,4px 48px,4px 48px,cover,cover!important;
+ background-repeat:repeat-x,repeat-x,repeat-y,repeat-y,no-repeat,no-repeat!important;
+ background-color:var(--vc-surface-base)!important;
+}
+.wrap > .card:not(.vc-inventory-layout):not(.small):not(.spc) {border-color:var(--vc-surface-edge)}
+/* Full crystal corners remain reserved for large inventory frames;
+   compact and nested content must not gain additional visual clutter. */
+</style>
 </head>
 <body>
 <div id="app"></div>
