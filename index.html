@@ -820,6 +820,42 @@ nav.tabs button{min-width:0}
  #modal.tut .tut-act .tut-b.dark {padding:14px 12%}
 }
 </style>
+<style id="vc-ui-v2-dialog-button-states">
+/* Wave 03c: state cues are separate from text and preserve rendered artwork. */
+#modal.tut .tut-act .tut-b:is(.gold,.dark) {
+ position:relative;
+ -webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;
+ transition:box-shadow .12s, outline-color .12s, opacity .12s;
+}
+@media(hover:hover) {
+ #modal.tut .tut-act .tut-b:is(.gold,.dark):hover:not(:disabled) {
+  outline:1px solid #e8c46a;
+  outline-offset:-2px;
+  box-shadow:0 0 0 1px #e8c46a50;
+ }
+}
+#modal.tut .tut-act .tut-b:is(.gold,.dark):is(:active,[aria-pressed="true"],[aria-selected="true"]):not(:disabled) {
+ outline:2px solid #6be4dc;
+ outline-offset:-3px;
+ box-shadow:inset 0 0 0 2px #6be4dc55;
+}
+#modal.tut .tut-act .tut-b:is(.gold,.dark):focus-visible {
+ outline:2px solid #7ff3e8;
+ outline-offset:3px;
+}
+#modal.tut .tut-act .tut-b:is(.gold,.dark):disabled {
+ opacity:.55;
+ filter:none;
+ transform:none;
+ cursor:not-allowed;
+ box-shadow:none;
+ outline:none;
+}
+@media(prefers-reduced-motion:reduce) {
+ #modal.tut .tut-act .tut-b:is(.gold,.dark) {transition:none}
+}
+</style>
 </head>
 <body>
 <div id="app"></div>
