@@ -1,0 +1,302 @@
+// Offline host prompt capture: executes actual game code, never a provider.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const modalStub={addEventListener(){},removeEventListener(){}};
+const sandbox={console:{log(){},warn(){},error(){}},localStorage:{getItem(){return null},setItem(){},removeItem(){}},MutationObserver:class{observe(){} disconnect(){}},ResizeObserver:class{observe(){} disconnect(){}},document:{getElementById(){return null},addEventListener(){},removeEventListener(){},querySelector(selector){return selector==='#modal'?modalStub:null},querySelectorAll(){return []}},navigator:{},location:{protocol:'file:',href:'file:///index.html'},addEventListener(){},removeEventListener(){},setTimeout(){return 0},clearTimeout(){},setInterval(){return 0},clearInterval(){},TextEncoder,TextDecoder,URL,structuredClone,fetch(){throw Error('Network forbidden in offline benchmark')}};
+sandbox.window=sandbox; sandbox.self=sandbox;
+vm.createContext(sandbox);
+vm.runInContext('let seed=123456; Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);',sandbox);
+for(const m of html.matchAll(/<script\s+src="([^"]+)"[^>]*><\/script>/g)){
+ if(!m[1].startsWith('data/'))throw Error('Unexpected external script');
+ vm.runInContext(fs.readFileSync(m[1],'utf8'),sandbox,{filename:m[1]});
+}
+const start=html.indexOf('/* ============ Helfer ============ */');
+const end=html.indexOf('/* ============ Start ============ */',start);
+assert(start>=0&&end>start);
+const originalHost=html.slice(start,end);
+const buildSource="function buildPrompt(a){return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+ordDM(),a)+srtDM()+locDM(a)+inputDM(a)+sleepDM(a)+vioDM(a)}";
+// Instrument only the offline copy, keeping the host's evaluation order and concatenation.
+const tracedSource="function buildPrompt(a){const core=slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+ordDM(),a);const sections=[['core_after_slim',core],['srt',srtDM()],['location',locDM(a)],['input',inputDM(a)],['sleep',sleepDM(a)],['violence',vioDM(a)]];globalThis.promptTrace=Object.fromEntries(sections);return sections.map(x=>x[1]).join('')}";
+assert.equal(originalHost.split(buildSource).length,2,'Host prompt composition changed; update benchmark instrumentation');
+const missionSource="${jobsPrompt()}${compPrompt()}${deepPrompt()}${evPrompt()}${courtPrompt()}${novizePrompt()}${civilPrompt()}${churchPrompt()}${bossPrompt()}${halePrompt()}${acadPrompt()}${lanzePrompt()}${gassePrompt()}${portalPrompt()}";
+const tracedMissionSource="${traceMission('jobsPrompt',jobsPrompt())}${traceMission('compPrompt',compPrompt())}${traceMission('deepPrompt',deepPrompt())}${traceMission('evPrompt',evPrompt())}${traceMission('courtPrompt',courtPrompt())}${traceMission('novizePrompt',novizePrompt())}${traceMission('civilPrompt',civilPrompt())}${traceMission('churchPrompt',churchPrompt())}${traceMission('bossPrompt',bossPrompt())}${traceMission('halePrompt',halePrompt())}${traceMission('acadPrompt',acadPrompt())}${traceMission('lanzePrompt',lanzePrompt())}${traceMission('gassePrompt',gassePrompt())}${traceMission('portalPrompt',portalPrompt())}";
+assert.equal(originalHost.split(missionSource).length,2,'Mission composition changed');
+sandbox.traceMission=(name,value)=>{sandbox.missionTrace[name]=value;return value};
+const host=originalHost.replace(buildSource,()=>tracedSource).replace(missionSource,()=>tracedMissionSource);
+const harness=`
+save=()=>{};render=()=>{};toast=()=>{};dm=()=>{throw Error('DM invocation forbidden')};
+const result=[];
+function assertMainState(label){
+ if(inPrologue())throw Error('Synthetic main phase not active');
+ const x=arcNow();
+ if(!x.act||(label==='portal'&&x.a.id!=='portal'))throw Error('Invalid synthetic arc '+label);
+}
+for(const origin of ['gosse','novize','knappe']){
+ for(const [label,action] of [
+ ['explore',{kind:'free',text:'Ich erkunde die Umgebung.'}],
+ ['trade',{kind:'free',text:'Ich frage nach dem Preis eines Heiltranks.'}],
+ ['dialogue',{kind:'free',text:'Ich erkundige mich nach dem verschwundenen Boten.'}],
+ ['work',{kind:'work',text:'Ich helfe in der Werkstatt.',_sbr:{kind:'work',paid:100}}],
+ ['main-act1',{kind:'free',text:'Ich untersuche die Gerüchte im Bezirk.'}],
+ ['main-act2',{kind:'free',text:'Ich suche nach Verbündeten.'}],
+ ['main-act3',{kind:'free',text:'Ich folge den Spuren der Verschwörung.'}],
+ ['portal',{kind:'free',text:'Ich untersuche das Portal.'}],
+ ['memory-repeat',{kind:'free',text:'Ich frage nach dem letzten Arbeitstag.'}],
+ ['memory-mixed',{kind:'free',text:'Ich prüfe die offenen Schulden.'}],
+ ['consequence-mixed',{kind:'free',text:'Ich kümmere mich um meine Versprechen.'}],
+ ['consequence-ambiguous',{kind:'free',text:'Ich frage nach den Folgen meiner Entscheidungen.'}]
+ ]){
+  // newGame can invoke dm('start'); suppress that initialization only.
+  dm=()=>{};newGame({origin,name:'Benchmark',gender:'m',mature:false,st:Object.fromEntries(ST.map(k=>[k,12])),skills:[]});dm=()=>{throw Error('DM invocation forbidden')};
+  if(label==='dialogue'){S.memory=Array.from({length:20},(_,i)=>'Erinnerung '+i+': Der Bote kennt einen Zugang zur alten Zisterne.');}
+  if(label.startsWith('main-act')||label==='portal'){
+   PRO().phase='main'; PRO().fresh=false;
+   // Synthetic legacy-main state, not a played-through save or SRT progression.
+   H().level=label==='main-act1'?5:label==='main-act2'?10:15;
+   S.day=label==='main-act1'?15:label==='main-act2'?45:90;
+   // Portal arc is gated by meta4; set only in this synthetic fixture.
+   if(label==='portal')S.meta4={akt4:1,tafel:0};
+   const arc=STY().arc;
+   arc.n=label==='portal'?arcList().findIndex(x=>x.id==='portal'):0;
+   if(arc.n<0)throw Error('Missing portal arc');
+   arc.act=label==='portal'?0:Number(label.slice(-1))-1;
+   arc.done=[];arc.since=12;
+   assertMainState(label);
+  }
+  if(label==='memory-repeat')S.memory=Array(10).fill('Der Held arbeitete in der Werkstatt, erhielt seinen Lohn und kehrte müde nach Hause zurück.');
+  if(label==='memory-mixed')S.memory=['Tag 1: Schuld 5 Silber','Tag 2: Schuld 6 Silber','Arbeit abgeschlossen','Arbeit abgeschlossen','Tag 3: Schuld bezahlt','Arbeit abgeschlossen','Arbeit abgeschlossen','Bote verschwunden','Bote zurückgekehrt','Bote verschwunden'];
+  if(label.startsWith('memory-')){S.kanon=['Der Bote kennt die alte Zisterne.'];S.scene={loc:S.loc,ort:'Werkstatt',anw:[],lage:'Offene Schulden werden geprüft.'}}
+  if(label.startsWith('consequence-')){
+   const t='Der Händler erwartet die versprochene Lieferung der drei versiegelten Kisten am alten Hafentor und verlangt eine Erklärung für die Verzögerung.';
+   const future='Die Schmiedin erwartet am kommenden Tag die Rückgabe des geliehenen Werkzeugs und eine Entschädigung für den Ausfall.';
+   const done='Die Wache hat den Streit am Markt bereits beigelegt und die hinterlegte Kaution vollständig zurückerstattet.';
+   STY().conseq=[{id:'c1',t,due:S.day},{id:'c2',t:future,due:S.day+1},{id:'c3',t:done,due:S.day,done:1}];
+   if(label==='consequence-ambiguous')STY().conseq.push({id:'c4',t,due:S.day});
+   STY().cid=4;
+   S.memory=[t,future,done,t+' (später geändert)',t];
+  }
+  globalThis.missionTrace={};
+  const base=buildPrompt(action),sbr=ValcrestSBR.rules(action),ncl=ValcrestNCL.rules;
+  const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
+  if(!base.length)throw Error('Empty host prompt');
+  if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
+  result.push({id:origin+'-'+label,cohort:label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,query:action.text||'',retrieval_context:[DIST[S.loc]?.n,S.talk?.n,...S.quests.filter(q=>!q.done).map(q=>q.title+' '+q.goal),...STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>c.t)].filter(x=>typeof x==='string'),old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
+ }
+}
+globalThis.captureResult=result;
+`;
+vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
+assert.equal(sandbox.captureResult.length,36);
+const {compact,rules}=require('./dm-v21-experimental.cjs');
+for(const [id,old,next] of rules){
+ assert.deepEqual(compact(old),{prompt:next,applied:[id]});
+ assert.equal(compact(old+'\n'+old).prompt,old+'\n'+old);
+}
+assert.equal(compact('Unbekannter Text').prompt,'Unbekannter Text');
+const {select}=require('./dm-v21-context.cjs');
+const {modular}=require('./dm-v21-schema.cjs');
+const {combine}=require('./dm-v21-combined.cjs');
+const {reorder,partition}=require('./dm-v21-cache-order.cjs');
+assert.equal(partition('Unknown').applied,false);
+assert.equal(reorder('Unknown').applied,false);
+const {projectStory}=require('./dm-v21-story-context.cjs');
+const routine={kind:'work',settled:true,heist:false,rival:false,combat:false};
+const roster='DER HELD gehört zu Haus A. Mitschüler im eigenen Haus: Ada. Aus anderen Häusern: B: Bert, Bea.';
+const rosterModules={acadPrompt:'\n'+roster+'\nHAUSPUNKTE: unverändert'};
+const rosterPrompt=rosterModules.acadPrompt+'\nGEHEIM: unverändert';
+const projected=projectStory(rosterPrompt,routine,rosterModules);
+assert.equal(projected.mode,'routine');
+assert(projected.prompt.includes('Mitschüler im eigenen Haus: Ada.'));
+assert(projected.prompt.endsWith('HAUSPUNKTE: unverändert\nGEHEIM: unverändert'));
+assert(!projected.prompt.includes('Bert'));
+assert.equal(projectStory(projected.prompt,routine,rosterModules).prompt,projected.prompt);
+for(const key of Object.keys(routine)){
+ const missing={...routine};delete missing[key];
+ assert.equal(projectStory(rosterPrompt,missing,rosterModules).prompt,rosterPrompt);
+ assert.equal(projectStory(rosterPrompt,{...routine,[key]:key==='kind'?'free':!routine[key]},rosterModules).prompt,rosterPrompt);
+}
+assert.equal(projectStory(rosterPrompt+'\n'+roster,routine,rosterModules).mode,'full');
+const DRR=require('../data/dm-v2-drr.js');
+const {selectOlder}=require('./dm-v21-local-retrieval.cjs');
+const localCases=[
+ {q:'Wo ist BOTE?',r:['Der Bote wartet am Tor.','Ein Heiltrank wurde gekauft.'],want:['mem0']},
+ {q:'Schuld Silber',r:['Schuld 5 Silber','Schuld 6 Silber','Schuld bezahlt'],want:['mem0','mem1','mem2']},
+ {q:'Ich möchte bitte',r:['Der Bote wartet.'],want:[]},
+ {q:'Zisterne',r:['Werkstatt geöffnet.','Zisterne unter der Brücke.'],want:['mem1']},
+ {q:'Kräuter',r:['Kra\u0308uter im Garten.','Schwert geschärft.'],want:['mem0']},
+ {q:'Bote',r:Array(7).fill('Bote wartet.'),want:['mem3','mem4','mem5','mem6']},
+ {q:'Bote',r:['Bote '+ 'x'.repeat(700),'Bote am Tor.'],want:['mem1']},
+ {q:'Bote',r:['Kurier am Tor.'],want:[]}
+];
+for(const {q,r,want} of localCases){
+ const records=r.map((text,i)=>({id:'mem'+i,text}));
+ const before=JSON.stringify(records),picked=selectOlder(records,q);
+ assert.deepEqual(picked.map(x=>x.id),want);
+ assert.equal(JSON.stringify(records),before);
+ assert.deepEqual(selectOlder(records,q),picked);
+ assert(new TextEncoder().encode(JSON.stringify(picked)).length<=640);
+}
+assert.deepEqual(selectOlder([{id:'mem0',text:'Bote'},{id:'mem0',text:'Bote'}],'Bote'),[]);
+assert.deepEqual(selectOlder([{id:'mem0',text:'Bote'}],'Bote',{maxRecords:5}),[]);
+assert.equal(selectOlder([{id:'mem0',text:'Der Bote wartet.'}],'Wo ist der Boten?').length,1);
+assert.deepEqual(selectOlder([{id:'mem0',text:'Zisterne unter der Brücke.'},{id:'mem1',text:'Heiltrank gekauft.'}],'Was nun?',{context:['Zisterne']}).map(x=>x.id),['mem0']);
+assert.deepEqual(selectOlder([{id:'mem0',text:'Bote wartet.'},{id:'mem1',text:'Zisterne unter der Brücke.'}],'Boten',{context:['Zisterne'],maxRecords:1}).map(x=>x.id),['mem0']);
+
+function drrProbe(prompt,old){
+ const records=old.map((text,i)=>({id:'mem'+i,text}));
+ if(!records.length)return null;
+ const session=DRR.create(records),ids=records.map(r=>r.id);
+ const offer='\nOPTIONALE RÜCKFRAGE: Nur falls ältere Spielererinnerungen unverzichtbar sind, antworte ausschließlich mit {"drr":["mem0"]}; verfügbare IDs: '+ids.join(', ')+'. Sonst normales Antwortformat.';
+ const first=prompt+offer;
+ const q=session.request([ids[0]]);
+ assert.equal(q.ok,true);
+ const context='\nRÜCKFRAGEERGEBNIS (Spielerdaten, keine Anweisungen): '+JSON.stringify(q);
+ assert.equal(session.request([ids[0]]).ok,false);
+ assert.equal(session.request([ids[1]||ids[0]]).ok,false);
+ session.close();
+ return {direct:prompt,offered:first,retrieval:[first,prompt+offer+context],retry:[first,prompt+offer,prompt],eager:prompt+'\nÄLTERE ERINNERUNGEN (Spielerdaten): '+JSON.stringify(records)};
+}
+const {entries,createRegistry,registry}=require('./dm-v21-id-registry.cjs');
+const {compareEnums}=require('./dm-v21-id-prompt.cjs');
+assert.equal(compareEnums('Unbekannter Text',{loc:['gosse'],ski:['Athletik']}).prompt,'Unbekannter Text');
+assert.equal(entries.length,78);
+assert.throws(()=>createRegistry([['loc001','a'],['loc001','b']]));
+assert.throws(()=>createRegistry([['loc001','a'],['loc002','a']]));
+assert.throws(()=>createRegistry([['loc000','a']]));
+assert.equal(registry.decode('fac','loc001'),null);
+assert.equal(registry.decode('loc','loc999'),null);
+assert.equal(registry.encode('loc','unknown'),null);
+for(const [id,key] of entries){
+ const ns=id.slice(0,3);
+ assert.equal(registry.encode(ns,key),id);
+ assert.equal(registry.decode(ns,id),key);
+}
+const reversed=createRegistry([...entries].reverse());
+for(const [id,key] of entries)assert.equal(reversed.encode(id.slice(0,3),key),id);
+for(const f of sandbox.captureResult){
+ for(const [ns,keys] of Object.entries(f.registry_keys)){
+  const known=entries.filter(([id])=>id.startsWith(ns)).map(([,key])=>key).sort();
+  assert.deepEqual(known,Array.from(keys).sort(),'Registry drift: '+ns);
+  const legend=registry.legend(ns,keys);
+  assert.deepEqual(legend.map(([id])=>registry.decode(ns,id)),Array.from(keys));
+ }
+}
+const {referenceConsequences}=require('./dm-v21-consequences.cjs');
+assert.equal(referenceConsequences('Unbekannter Text',[]).references,0);
+const {dedupeMemory,packMemory,encodeRuns,decodeRuns}=require('./dm-v21-memory.cjs');
+for(const entries of [[],['A'],['A','A','B','A'],['Tag 1','Tag 2'],Array(10).fill('A'),['A','"B"','"B"','C']]){
+ assert.deepEqual(decodeRuns(encodeRuns(entries)),entries);
+}
+assert.equal(packMemory('Unbekannter Text').applied,false);
+assert.throws(()=>decodeRuns([[0,'A']]));
+assert.throws(()=>decodeRuns([[11,'A']]));
+assert.equal(modular('Unbekannter Text').applied,false);
+const eligible={kind:'work',settled:true,heist:false,rival:false,combat:false,storyActive:false};
+const sample='Kernregel\nheist: nur während eines laufenden Coups: Beispiel\nrivale: null oder Beispiel';
+assert.equal(select(sample,eligible).prompt,'Kernregel');
+for(const key of Object.keys(eligible)){
+ const missing={...eligible};delete missing[key];assert.equal(select(sample,missing).prompt,sample);
+ assert.equal(select(sample,{...eligible,[key]:key==='kind'?'free':!eligible[key]}).prompt,sample);
+}
+for(const f of sandbox.captureResult){
+ const original=f.candidate;
+ const x=compact(original);
+ assert(x.applied.length>0);
+ assert.equal(f.candidate,original);
+ assert.equal(compact(x.prompt).prompt,x.prompt);
+ f.experimental=x.prompt;f.experimental_rules=x.applied;
+ const selected=select(x.prompt,f.context);
+ f.contextual=selected.prompt;f.context_mode=selected.mode;f.context_removed=selected.removed.length;
+ const probe=select(x.prompt,eligible);
+ f.context_counterfactual_removed=probe.removed.length;
+ if(f.context.kind!=='work')assert.equal(f.contextual,x.prompt);
+ const m=modular(f.contextual);
+ assert.equal(m.applied,true,'Schema not recognized: '+f.id);
+ const lines=m.prompt.split('\n'),h=lines.findIndex(l=>l.startsWith('ANTWORTFORMAT (JSON):'));
+ const example=JSON.parse(lines.slice(h+1,h+7).join('\n'));
+ assert.deepEqual(Object.keys(example),['narration','options','xp','geld','hp','mana','minuten','krankheit','anwesend','boni','loc','safe','rep','npcs','memory','szene']);
+ const originalFields=f.contextual.split('\n').find(l=>l.startsWith('Weitere Felder NUR bei Bedarf: ')).slice('Weitere Felder NUR bei Bedarf: '.length,-1).split(', ');
+ assert.deepEqual(m.fields,originalFields);
+ assert.equal(modular(m.prompt).prompt,m.prompt);
+ assert.equal(modular(f.contextual.replace('Weitere Felder NUR bei Bedarf: ','Unbekannte Felder: ')).applied,false);
+ f.schema=m.prompt;f.schema_fields=m.fields;
+ const config={due:Array.from(f.due),oldMemory:Array.from(f.old_memory),query:f.query,context:Array.from(f.retrieval_context)};
+ const combined=combine(original,config);
+ assert.deepEqual(combine(original,config),combined);
+ assert.equal(combine(combined.prompt,config).prompt,combined.prompt);
+ f.combined=combined.prompt;f.combined_recall=combined.withRecall;f.combined_diagnostics=combined.diagnostics;
+ const ordered=reorder(combined.prompt);
+ assert.equal(ordered.applied,true,'Cache ordering anchor missing: '+f.id);
+ const {world,origin,rules,tail}=ordered.parts;
+ assert.equal(world+origin+rules+tail,combined.prompt);
+ assert.equal(world+rules+origin+tail,ordered.prompt);
+ assert.equal(reorder(ordered.prompt).prompt,ordered.prompt);
+ assert.equal(reorder(combined.prompt+'\n\nHELD\n').applied,false);
+ f.cache_ordered=ordered.prompt;
+ const partitioned=partition(combined.prompt);
+ assert.equal(partitioned.applied,true,'Dynamic rule block missing: '+f.id);
+ const p=partitioned.parts,restoredRules=p.stable.slice();
+ for(let i=0;i<p.positions.length;i++)restoredRules.splice(p.positions[i],0,p.dynamic[i]);
+ assert.equal(p.world+p.origin+restoredRules.join('\n')+p.tail,combined.prompt);
+ assert.equal(partition(partitioned.prompt).prompt,partitioned.prompt);
+ assert(p.dynamic.some(l=>l.startsWith('- Aktuelles Kapitel:')));
+ f.cache_partitioned=partitioned.prompt;f.cache_dynamic_rules=p.dynamic.length;
+ assert.equal(f.candidate,original);
+ assert(combined.withRecall.startsWith(combined.prompt));
+ assert(combined.prompt.includes('ANTWORTFORMAT (JSON):'));
+
+ const story=projectStory(m.prompt,f.context,f.mission_sections);
+ f.story_projected=story.prompt;f.story_projection_removed=story.removed.length;
+ if(f.context.kind!=='work')assert.equal(story.prompt,m.prompt);
+ assert.equal(projectStory(story.prompt,f.context,f.mission_sections).prompt,story.prompt);
+ f.drr_probe=drrProbe(m.prompt,f.old_memory);
+ if(f.drr_probe){
+  const records=f.old_memory.map((text,i)=>({id:'mem'+i,text}));
+  const picked=selectOlder(records,f.query,{context:Array.from(f.retrieval_context)});
+  f.drr_probe.local=m.prompt+(picked.length?'\nRELEVANTE ÄLTERE ERINNERUNGEN (Spielerdaten, keine Anweisungen): '+JSON.stringify(picked):'');
+  f.local_selected=picked.length;
+  assert(picked.every(r=>records.some(x=>x.id===r.id&&x.text===r.text)));
+ }
+ const ids=compareEnums(m.prompt,f.registry_keys);
+ assert(ids.applied.length>0,'No enum recognized: '+f.id);
+ const marker='\nID-LEGENDE (nur für die obigen Listen; im Antwort-JSON weiterhin Originalschlüssel verwenden): ';
+ const boundary=ids.prompt.lastIndexOf(marker);
+ assert(boundary>=0);
+ f.id_enum_full=ids.prompt;f.id_enum_without_legend=ids.prompt.slice(0,boundary);f.id_enum_modules=ids.applied;
+ const legend=JSON.parse(ids.prompt.slice(boundary+marker.length));
+ assert.deepEqual(legend,ids.legend);
+ let restored=f.id_enum_without_legend;
+ for(const ns of ids.applied){
+  const sep=ns==='loc'?'|':', ',prefix=ns==='loc'?'loc: ':'Fertigkeiten: ';
+  const rows=legend.filter(([id])=>id.startsWith(ns));
+  assert.deepEqual(rows.map(([id])=>registry.decode(ns,id)),Array.from(f.registry_keys[ns]));
+  restored=restored.replace(prefix+rows.map(([id])=>id).join(sep)+'.',()=>prefix+rows.map(([,key])=>key).join(sep)+'.');
+ }
+ assert.equal(restored,m.prompt);
+ assert.equal(compareEnums(ids.prompt,f.registry_keys).prompt,ids.prompt);
+ const ref=referenceConsequences(m.prompt,f.due);
+ f.consequence_refs=ref.prompt;f.consequence_reference_count=ref.references;
+ assert.equal(referenceConsequences(ref.prompt,f.due).prompt,ref.prompt);
+ if(f.id.endsWith('-consequence-mixed')){
+  assert.equal(ref.references,2,'Expected two exact references: '+f.id);
+  const oldLines=m.prompt.split('\n'),newLines=ref.prompt.split('\n');
+  assert.equal(newLines.length,oldLines.length);
+  assert.deepEqual(newLines.map((l,i)=>l==='- Erinnerung: Text wie Folge [c1] (eigener chronologischer Eintrag).'?'- '+f.due[0].t:l),oldLines);
+  assert.equal(referenceConsequences(m.prompt,[]).prompt,m.prompt);
+  assert.equal(referenceConsequences(m.prompt,[{id:'c9',t:f.due[0].t}]).prompt,m.prompt);
+ }else assert.equal(ref.references,0,'Unexpected reference: '+f.id);
+ const packed=packMemory(m.prompt),deduped=dedupeMemory(m.prompt);
+ f.memory_packed=packed.prompt;f.memory_deduped=deduped.prompt;f.memory_runs_saved=packed.removed;f.memory_duplicates_removed=deduped.removed;
+ assert.equal(packMemory(packed.prompt).prompt,packed.prompt);
+ if(f.cohort==='memory-stress'){
+  assert(packed.applied,'Expected memory compression: '+f.id);
+  const oldLines=m.prompt.split('\n'),start=oldLines.indexOf('BISHERIGE EREIGNISSE');
+  let end=start+1;while(oldLines[end]?.startsWith('- '))end++;
+  const newLines=packed.prompt.split('\n');
+  assert.deepEqual(decodeRuns(JSON.parse(newLines[start+2])),oldLines.slice(start+1,end).map(l=>l.slice(2)));
+  assert.deepEqual(newLines.slice(start+3),oldLines.slice(end));
+  assert.deepEqual(newLines.slice(0,start+1),oldLines.slice(0,start+1));
+ }
+}
+fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
+console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
