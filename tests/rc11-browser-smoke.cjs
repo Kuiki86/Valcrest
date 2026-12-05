@@ -46,6 +46,9 @@ const {chromium}=require('playwright');
    assert.equal(after.ids.filter(id=>String(id)===before.stock[1].uid).length,1);
    console.log('PASS actual merchant preview, direct blocked action and keyboard purchase '+JSON.stringify(viewport));
    console.log('PASS browser boot and character creation '+JSON.stringify(viewport));
+   await page.locator('#modal.on.tut').waitFor({timeout:5000});
+   await page.keyboard.press('Escape');
+   await page.locator('#modal.on.tut').waitFor({state:'hidden'});
    const recipe=await page.evaluate(()=>window.__vcTest.craftSetup());
    for(const tab of ['craft','hero','spells','map','story']){
      await page.locator('nav.tabs [data-a="tab"][data-v="'+tab+'"]').click();
