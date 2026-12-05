@@ -124,10 +124,29 @@ for(const origin of ['gosse','novize','knappe']){
   result.push({npc_before:beforeNpc,npc_selected:selectedNpc,npc_original:originalFigures,npc_replacement:newFigures,id:origin+'-'+label,cohort:label==='long-save'?'long-save':label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:originalTrace,raw_core_sections:originalRawCoreTrace,mission_sections:originalMissionTrace,sbr,ncl,query:action.text||'',retrieval_context:[DIST[S.loc]?.n,S.talk?.n,...S.quests.filter(q=>!q.done).map(q=>q.title+' '+q.goal),...STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>c.t)].filter(x=>typeof x==='string'),canon_context:(S.kanon||[]).slice(),quest_context:S.quests.filter(q=>!q.done).map(q=>({id:q.id,title:q.title,goal:q.goal,notes:q.notes||[]})),old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
+// Separate activation probes: keep the original 39 comparable benchmark cases unchanged.
+dm=()=>{};newGame({origin:'gosse',name:'ModuleProbe',gender:'m',mature:false,st:Object.fromEntries(ST.map(k=>[k,12])),skills:[]});dm=()=>{throw Error('DM invocation forbidden')};
+const probeBase=structuredClone(S),probes={};
+function moduleProbe(name,prepare,read){
+ S=structuredClone(probeBase);prepare();const value=read();
+ if(typeof value!=='string'||!value.trim())throw Error('Inactive expected module: '+name);
+ probes[name]=value;
+}
+moduleProbe('echoes',()=>{const key=Object.keys(E2).find(k=>E2[k].dm&&ECHO[k]&&!ECHO[k][5]);if(!key)throw Error('No eligible echo');H().echoes=[key];},()=>e2DM());
+moduleProbe('garments',()=>{const key=Object.keys(IT).find(k=>IT[k].gar&&GAR[IT[k].gar]);if(!key)throw Error('No garment');const item=makeItem(key);S.inv.items.push(item);H().gard={...(H().gard||{}),outer:item.uid};},()=>garDM());
+moduleProbe('ua',()=>{U.uaPilot=true;const key=Object.keys(UA_BIND)[0];S.srt={...(S.srt||{}),cur:UA_BIND[key].sz};S.uaOwned={};},()=>uaDM());
+moduleProbe('exploration',()=>{S.exp=expInit();},()=>expDM());
+moduleProbe('curses',()=>{S.exp=expInit();const key=Object.keys(IT).find(k=>IT[k].k==='werkzeug');if(!key)throw Error('No tool');const item=makeItem(key);item.curse={id:1};S.inv.items.push(item);},()=>curseDM());
+S=probeBase;
+globalThis.moduleActivationProbes=probes;
 globalThis.captureResult=result;
 `;
 vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
 assert.equal(sandbox.captureResult.length,39);
+const policy=require('./dm-v23-module-policy.cjs');
+for(const f of sandbox.captureResult)assert.equal(policy.audit(f.raw_core_sections).length,10);
+assert.equal(Object.keys(sandbox.moduleActivationProbes).length,5);
+console.log('V2.3 activation probes: '+JSON.stringify(Object.fromEntries(Object.entries(sandbox.moduleActivationProbes).map(([k,v])=>[k,v.length]))));
 for(const f of sandbox.captureResult.filter(x=>x.cohort==='long-save')){
  assert(f.baseline.includes('Auftrag 19'));assert(!f.baseline.includes('Auftrag 29'));
  assert(f.baseline.includes('Lieferung 7 wird erwartet.'));assert(!f.baseline.includes('Lieferung 8 wird erwartet.'));
