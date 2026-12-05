@@ -147,6 +147,18 @@ assert(cr.prompt.includes('Kanon-Fakt Nr. 1'));assert(cr.prompt.endsWith('- '+fa
 assert.equal(canonTest(cr.prompt,[fact]).prompt,cr.prompt);
 assert.equal(canonTest(cp,[fact,fact]).references,0);
 assert.equal(canonTest(cp,[fact+' verändert']).references,0);
+const {selectNpcNames}=require('./dm-v22-npc-context.cjs');
+const npcFixture=Array.from({length:100},(_,i)=>({name:'Figur '+i,protected:i<10}));
+const npcBefore=JSON.stringify(npcFixture);
+const chosen=selectNpcNames(npcFixture,{talk:'Figur 10',companion:'Figur 11',rival:'Figur 12',present:['Figur 13'],query:'Ich spreche Figur 99 an.',recent:['Figur 98']});
+assert.equal(chosen.length,15);
+for(const n of [...Array.from({length:14},(_,i)=>'Figur '+i),'Figur 99'])assert(chosen.includes(n));
+assert(!chosen.includes('Figur 98'));
+assert.equal(JSON.stringify(npcFixture),npcBefore);
+const ordinary=npcFixture.map(r=>({...r,protected:false}));
+const selected=selectNpcNames(ordinary,{query:'Figur 99',recent:['Figur 0']});
+assert.equal(selected.length,9);assert(selected.includes('Figur 99'));assert(selected.includes('Figur 0'));assert(!selected.includes('Figur 9'));
+assert.equal(selectNpcNames([...ordinary,ordinary[0]]),null);
 const {compact,rules}=require('./dm-v21-experimental.cjs');
 for(const [id,old,next] of rules){
  assert.deepEqual(compact(old),{prompt:next,applied:[id]});
