@@ -1,0 +1,62 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const {chromium}=require('playwright');
+const source=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const end='\n}\n\n</script>\n</body>\n</html>';
+assert(source.includes(end));
+const bridge="window.__qa2={ready:()=>!U.loading,init:()=>{dm=()=>{};tutOpen=()=>{};newGame({name:'QA2',gender:'m',origin:'gosse',st:{STR:10,GES:14,KON:12,INT:10,WEI:12,CHA:13},skills:[],mature:false,look:1});S.loc='gildenring';S.min=600;S.flags={};H().profs.Schmied={lvl:1,xp:0};H().mats.erz=10;H().mats.holz=10;S.unl=S.unl||{};S.unl.talente=true;render()},view:v=>{closeModal();U.view=v;render();scrollTo(0,0)},hero:t=>{closeModal();U.view='hero';U.htab=t;render();scrollTo(0,0)},dialog:k=>{closeModal();S.loc=k==='shop'?'messing':'gildenring';S.day=1;S.min=600;U.busy=false;S.combat=null;U.vcShopCat='all';if(k==='shop'){S.shops={messing:[makeItem('dolch',0)]};modal(shopModal())}else if(k==='dmx')modal(dmxModal());else modal(vcRecipeModal('r0'))}};";
+const html=source.replace(end,'\n'+bridge+'\n'+end);
+const sizes=[[320,568],[390,844],[844,390],[768,1024],[1024,768],[1280,800],[1920,1080],[2560,1440]];
+const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ try{
+ for(const [width,height] of sizes){
+  const ctx=await browser.newContext({viewport:{width,height},serviceWorkers:'block'});
+  const page=await ctx.newPage();const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await ctx.route('**/index.html',r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html}));
+  await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.__qa2?.ready());
+  const check=async(name,selector,asset)=>{
+   const el=page.locator(selector).first();await el.waitFor({state:'visible'});
+   const bg=await el.evaluate(e=>getComputedStyle(e).backgroundImage);
+   assert(bg.includes('filigran-qa2/'+asset),name+' missing QA2 skin: '+bg);
+   const loaded=await page.evaluate(async asset=>{const im=new Image();im.src='assets/ui_v2/imported/filigran-qa2/'+asset;await im.decode();return im.naturalWidth>0},asset);
+   assert(loaded,name+' asset failed to decode');
+   await page.screenshot({path:out+'/'+width+'x'+height+'-'+name+'.png',animations:'disabled',timeout:20000});
+   console.log('PASS',width,height,name);
+  };
+  await check('title','.vc-rule','divider_crystal.webp');
+  await page.locator('[data-a="create"]').first().click();
+  await check('creation','.wrap .pick button','button_secondary.webp');
+  await page.evaluate(()=>window.__qa2.init());
+  for(const view of ['story','map','inv','spells','craft','hero','book']){
+   await page.evaluate(v=>window.__qa2.view(v),view);
+   await check(view,'nav.tabs',width>=900?'rail_v_repeat.webp':'rail_h_repeat.webp');
+   const nav=await page.locator('nav.tabs').evaluate(el=>({buttons:[...el.querySelectorAll('button')].map(b=>({border:getComputedStyle(b).borderTopWidth,background:getComputedStyle(b).backgroundImage})),active:el.querySelectorAll('[aria-current="page"]').length}));
+   assert.equal(nav.buttons.length,6);
+   assert(nav.buttons.every(b=>b.border==='0px'&&!b.background.includes('button_')),'navigation must use one shared frame, not button skins');
+   assert.equal(nav.active,view==='book'?0:1);
+  }
+  for(const tab of ['werte','figur','talente','welt','opt']){
+   await page.evaluate(t=>window.__qa2.hero(t),tab);
+   const active=page.locator('.htabs button.on');
+   if(await active.count())await check('hero-'+tab,'.htabs button.on','button_primary.webp');
+   else throw Error('missing hero tab '+tab);
+  }
+  await page.evaluate(()=>window.__qa2.hero('figur'));
+  await check('character-frame','.vc-panel-ornaments i','outer_corner.webp');
+  await check('inventory-slot','.vc-inventory-layout .bag .cell:not(.oc):not(.vc-place-blocked)','slot_empty.webp');
+  await page.evaluate(()=>window.__qa2.dialog('shop'));
+  await check('shop','#mbox [data-a="vcShopCat"].pri','button_primary.webp');
+  await page.evaluate(()=>window.__qa2.dialog('dmx'));
+  await check('settings','#mbox .pick button.on','button_primary.webp');
+  await page.evaluate(()=>window.__qa2.dialog('recipe'));
+  await check('recipe','#mbox [data-a="craft"]','button_primary.webp');
+  assert.deepEqual(errors,[],'page errors at '+width+'x'+height);
+  await ctx.close();
+ }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

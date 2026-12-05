@@ -934,7 +934,7 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
  position:absolute;inset:0;pointer-events:none;z-index:0;
  --corner:clamp(35px,8vw,60px);
  /* Straight, mirrored repeat tiles derived from the approved render. */
- background-image:url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp');
+ background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp');
  background-position:center top,center bottom,left center,right center;
  background-size:48px 6px,48px 6px,6px 48px,6px 48px;
  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
@@ -1012,7 +1012,7 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 .wrap > .card:not(.vc-inventory-layout):not(.small):not(.spc),
 .wrap > .card.map,
 #modal:not(.tut) .box {
- background-image:url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp'),var(--vc-surface-veil),var(--vc-surface-art)!important;
+ background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),var(--vc-surface-veil),var(--vc-surface-art)!important;
  background-position:center top,center bottom,left center,right center,center,center!important;
  background-size:48px 4px,48px 4px,4px 48px,4px 48px,cover,cover!important;
  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y,no-repeat,no-repeat!important;
@@ -1039,7 +1039,7 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
  border:0!important;
  border-image:none!important;
  border-radius:10px;
- background-image:url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp');
+ background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp');
  background-position:center top,center bottom,left center,right center;
  background-size:48px 4px,48px 4px,4px 48px,4px 48px;
  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
@@ -1148,6 +1148,169 @@ button.pri:not([data-a="doReset"]),button.bt-cmd.pri,#modal.tut .tut-act .tut-b.
  box-shadow:inset 0 0 0 1px #d5b67526!important;text-shadow:none!important;
 }
 button.pri:not(:disabled):hover,#modal.tut .tut-act .tut-b.gold:not(:disabled):hover{border-color:#e0c58a!important;color:#fff4d7!important}
+</style>
+
+<style id="vc-ui-v2-filigran-qa2">
+/* QA2 activation: preserve gameplay state, sizing and accessibility. */
+:root{--vc-surface-art:url('assets/ui_v2/imported/filigran-qa2/surface_texture.webp');--vc-divider-line:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp');--vc-divider-crystal:url('assets/ui_v2/imported/filigran-qa2/divider_crystal.webp');--vc-surface-edge:#9a8050}
+.vc-panel-ornaments{--corner:clamp(28px,6vw,48px);background-size:auto 3px,auto 3px,3px auto,3px auto}
+.vc-panel-ornaments i{background-image:url('assets/ui_v2/imported/filigran-qa2/outer_corner.webp');background-size:contain}
+.vc-adaptive-inventory>section:first-of-type .vc-figure-preview{position:relative;padding-top:12px}
+.vc-adaptive-inventory>section:first-of-type .vc-figure-preview:before{content:"";position:absolute;top:0;left:0;right:0;height:18px;background:url('assets/ui_v2/imported/filigran-qa2/header_crystal.webp') center/contain no-repeat;pointer-events:none}
+.vc-inventory-layout .bag{gap:0;padding:4px;border:1px solid #94784b;border-radius:4px}
+.vc-inventory-layout .bag .cell{border-radius:0}
+.vc-inventory-layout .cell:not(.oc):not(.vc-place-blocked){background:#0b252e url('assets/ui_v2/imported/filigran-qa2/slot_empty.webp') center/100% 100% no-repeat;border:0;box-shadow:none}
+.vc-inventory-layout .cell.vc-synergy-target{outline:1px solid #dfb76d;outline-offset:-2px;border:1px solid #b59658!important;box-shadow:none!important}
+.vc-inventory-layout .cell.sel{outline:2px solid #e8c77d;outline-offset:-3px;box-shadow:none!important}
+.vc-inventory-layout .cell.vc-place-blocked:not(.oc){background:#172128 url('assets/ui_v2/imported/filigran-qa2/slot_blocked.webp') center/100% 100% no-repeat}
+.figslots .vc-empty-equip{background-image:url('assets/ui_v2/imported/filigran-qa2/slot_empty.webp')}
+button.pri:not([data-a="doReset"]),button.bt-cmd.pri,#modal.tut .tut-act .tut-b.gold{background:#15383f url('assets/ui_v2/imported/filigran-qa2/button_primary.webp') center/100% 100% no-repeat!important;border:1px solid #9a8050!important;border-image:none!important;box-shadow:none!important}
+button.ghost:not([data-a="reset"]),button.bt-cmd:not(.pri),#modal.tut .tut-act .tut-b.dark{background:#102b32 url('assets/ui_v2/imported/filigran-qa2/button_secondary.webp') center/100% 100% no-repeat!important;border:1px solid #806c48!important;border-image:none!important}
+button[data-a="doReset"]{background:#351e22 url('assets/ui_v2/imported/filigran-qa2/button_danger.webp') center/100% 100% no-repeat!important;border-image:none!important;border:1px solid #95645b!important}
+button.ibtn,.figturn,.vc-uw-cycle>button{background:#102b32 url('assets/ui_v2/imported/filigran-qa2/button_square.webp') center/100% 100% no-repeat}
+.vc-active-bonuses{background:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp') center top/auto 2px repeat-x}
+.vc-inventory-layout .bag:focus-within{outline-offset:2px}
+</style>
+
+<style id="vc-ui-v2-filigran-detail">
+/* Detail modules: decorative layers never consume pointer events. */
+.vc-figure-preview .figstage{border:1px solid #9a8050;background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp');background-position:top,bottom,left,right;background-size:auto 2px,auto 2px,2px auto,2px auto;background-repeat:repeat-x,repeat-x,repeat-y,repeat-y}
+.vc-figure-preview .figstage:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:url('assets/ui_v2/imported/filigran-qa2/inner_corner.webp') left top/36px auto no-repeat}
+.vc-inline-item>.card{border-color:#9a8050;background-image:url('assets/ui_v2/imported/filigran-qa2/inner_corner.webp');background-position:top left;background-size:28px auto;background-repeat:no-repeat}
+.vc-active-bonuses{background-image:url('assets/ui_v2/imported/filigran-qa2/divider_crystal.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp');background-position:center top,center top 5px;background-size:56px auto,auto 2px;background-repeat:no-repeat,repeat-x;padding-top:16px}
+.vc-inventory-layout .bag .cell.vc-synergy-target:not(.oc) .vc-synergy-star{visibility:visible;text-shadow:none}
+.vc-inventory-layout .bag .cell.sel:focus-visible{outline:2px solid #7ad8d8}
+@supports selector(::-webkit-scrollbar){
+ .wrap,#modal .box,.tut-body,.vc-inventory-layout .bag{scrollbar-color:auto;scrollbar-width:auto}
+ :is(.wrap,#modal .box,.tut-body,.vc-inventory-layout .bag)::-webkit-scrollbar{width:12px;height:12px}
+ :is(.wrap,#modal .box,.tut-body,.vc-inventory-layout .bag)::-webkit-scrollbar-track{background:#091e26 url('assets/ui_v2/imported/filigran-qa2/scroll_track.webp') center/100% 100% no-repeat}
+ :is(.wrap,#modal .box,.tut-body,.vc-inventory-layout .bag)::-webkit-scrollbar-thumb{background:#30545a url('assets/ui_v2/imported/filigran-qa2/scroll_thumb.webp') center/100% 100% no-repeat;border:1px solid #9a8050;border-radius:4px;min-height:32px}
+}
+@media(forced-colors:active){.vc-inventory-layout .cell.sel,.vc-inventory-layout .cell.vc-synergy-target{outline:2px solid Highlight}}
+</style>
+
+<style id="vc-ui-v2-filigran-global">
+/* Shared visual language across title, creation, story, map, hero, magic,
+   crafting, commerce, combat and dialogs. Preserve semantic rarity/element colours,
+   map and portrait art, navigation icons, print layout and game geometry. */
+:root{
+ --vc-qa2-secondary:url('assets/ui_v2/imported/filigran-qa2/button_secondary.webp');
+ --vc-qa2-primary:url('assets/ui_v2/imported/filigran-qa2/button_primary.webp');
+ --vc-qa2-corner:url('assets/ui_v2/imported/filigran-qa2/inner_corner.webp');
+ --vc-qa2-rail:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp');
+ --vc-qa2-surface:url('assets/ui_v2/imported/filigran-qa2/surface_texture.webp');
+}
+html{background:linear-gradient(155deg,#102b34ed,#071820ef),var(--vc-qa2-surface) center/638px auto repeat,#091e26}
+:where(.wrap,#modal,.vc-title) button:not(.pri):not(.ghost):not(.card):not(.cell):not(.lk):not(.vc-free):not(.vc-dots):not(.tut-x):not(.ibtn):not(.figturn):not(.tut-b):not(.bt-cmd):not(.it):not(.fslot):not(.opt):not(.tb):not(.vc-shop-item):not([role="radio"]):not([data-a="reset"]):not([data-a="doReset"]){
+ background-color:#102b32;background-image:var(--vc-qa2-secondary);background-size:100% 100%;background-repeat:no-repeat;border-color:#806c48;
+}
+.htabs button.on,.pick button.on,button[aria-pressed="true"]:not(.cell):not(.lk){
+ background:#15383f var(--vc-qa2-primary) center/100% 100% no-repeat!important;border-image:none!important;border-color:#b59658!important;
+ box-shadow:inset 0 0 0 1px #b5965860!important;color:#f5e6c6!important;
+}
+.htabs button.on{border-width:1px!important}
+nav.tabs button{background:#102b32 var(--vc-qa2-secondary) center/100% 100% no-repeat!important;border:1px solid #806c48!important;border-radius:6px}
+nav.tabs button.on,nav.tabs button[aria-current="page"]{background:#15383f var(--vc-qa2-primary) center/100% 100% no-repeat!important;border-color:#c3a36b!important}
+nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!important}
+.vc-action-group .tb,.wrap .tb{background:#102b32 var(--vc-qa2-secondary) center/100% 100% no-repeat;border-color:#806c48}
+:where(.wrap,#modal) .opt:not(.vc-shop-item){background-image:var(--vc-qa2-corner),linear-gradient(145deg,#17343c,#0c242b);background-position:top left,center;background-size:22px auto,cover;background-repeat:no-repeat;border-color:#806c48}
+:where(.wrap,#modal) .vc-shop-item{background-image:var(--vc-qa2-corner),linear-gradient(145deg,#17343c,#0c242b);background-position:top left,center;background-size:22px auto,cover;background-repeat:no-repeat}
+.v2-hero,.story,.tut-ex,.ii-pic,.rc-q{
+ border-image:none!important;border-color:#9a8050!important;border-style:solid!important;
+ background-image:var(--vc-qa2-rail),var(--vc-qa2-rail),linear-gradient(155deg,#0b252eea,#091c24ed),var(--vc-qa2-surface);
+ background-position:center top,center bottom,center,center;background-size:auto 2px,auto 2px,cover,cover;background-repeat:repeat-x,repeat-x,no-repeat,no-repeat;
+}
+.v2-hero,.story{border-width:1px!important;border-radius:8px}
+.tut-ex,.ii-pic,.rc-q{border-width:1px!important;border-radius:6px}
+.vc-title .vc-rule{background:url('assets/ui_v2/imported/filigran-qa2/divider_crystal.webp') center/80px auto no-repeat,var(--vc-qa2-rail) center/auto 2px repeat-x}
+.vc-title .vc-rule::before,.vc-title .vc-rule i{visibility:hidden}
+.vc-title .vc-free>.vc-in,.vc-title .vc-menu{background-image:linear-gradient(#0b252ecf,#091c24e8),var(--vc-qa2-surface);background-size:cover}
+.vc-title .vc-menu button{background-image:none}
+.vc-title .vc-menu button:hover,.vc-title .vc-menu button:focus-visible{background:#ffffff10}
+.vc-inventory-layout>section>.card{background-image:var(--vc-qa2-corner),linear-gradient(#0b2228ed,#091a20ed),var(--vc-qa2-surface)}
+.vc-adaptive-inventory>section:first-of-type>.card{background:none!important;border:0;box-shadow:none}
+.vc-inv-fold,.vc-prof-panel,.vc-recipe,.vc-shop-preview{border-color:#9a8050}
+.vc-title button:focus-visible,.wrap button:focus-visible,#modal button:focus-visible{outline:2px solid #7ad8d8;outline-offset:2px}
+@media screen{.book .bcover,.book .btoc,.book .bchap{border-bottom:1px solid #806c48;background:var(--vc-qa2-rail) center bottom/auto 2px repeat-x}}
+@media(forced-colors:active){nav.tabs button.on,.htabs button.on,.pick button.on{outline:2px solid Highlight}}
+</style>
+
+<style id="vc-ui-v2-filigran-menu-fixes">
+/* Explicit modal and filter skins; semantic destructive controls stay separate. */
+#modal .box button.pri:not([data-a="doReset"]):not([data-a="doDelSlot"]),
+#mbox .vc-shop-filters button.pri,
+#mbox .pick button.on{
+ background-color:#15383f!important;background-image:url('assets/ui_v2/imported/filigran-qa2/button_primary.webp')!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;border-image:none!important;border-color:#9a8050!important;
+}
+#modal .box button.ghost:not([data-a="reset"]),
+#mbox .vc-shop-filters button:not(.pri){
+ background-color:#102b32!important;background-image:url('assets/ui_v2/imported/filigran-qa2/button_secondary.webp')!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;border-image:none!important;
+}
+#mbox .vc-shop-filters button[aria-pressed="true"]{border-color:#e0bd79!important;color:#e0bd79!important}
+#mbox button[data-a="doDelSlot"]{background:#351e22 url('assets/ui_v2/imported/filigran-qa2/button_danger.webp') center/100% 100% no-repeat!important;border-image:none!important;border-color:#95645b!important;color:#ffd0c9!important}
+.dmx-link.pri{background:#15383f var(--vc-qa2-primary) center/100% 100% no-repeat}
+.dmx-link.ghost{background:#102b32 var(--vc-qa2-secondary) center/100% 100% no-repeat}
+.vc-inventory-layout .bag .cell:not(.oc):not(.vc-place-blocked){background-image:url('assets/ui_v2/imported/filigran-qa2/slot_empty.webp')!important}
+button.ilink{background:none!important;border:0!important}
+</style>
+
+<style id="vc-ui-v2-qa2-connected-navigation">
+/* One shared navigation panel, not six separately framed buttons.
+   Keep the existing desktop placement, mobile bottom placement and touch targets. */
+nav.tabs{
+ background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),linear-gradient(155deg,#102d35,#091e26)!important;
+ background-position:center top,center bottom,center!important;
+ background-size:auto 2px,auto 2px,cover!important;
+ background-repeat:repeat-x,repeat-x,no-repeat!important;
+ border:1px solid #927849!important;
+ border-radius:8px;
+ gap:0!important;
+}
+nav.tabs button,nav.tabs button.on,nav.tabs button[aria-current="page"]{
+ background:transparent!important;border:0!important;border-image:none!important;
+ border-radius:0!important;box-shadow:none!important;
+ color:#c4d6d3!important;position:relative;
+}
+nav.tabs button.on,nav.tabs button[aria-current="page"]{color:#f3db9f!important;background:linear-gradient(180deg,transparent,#a3834120)!important}
+nav.tabs button.on::after,nav.tabs button[aria-current="page"]::after{
+ content:"";position:absolute;bottom:2px;left:25%;right:25%;height:2px;
+ background:#c9ab70;pointer-events:none;
+}
+nav.tabs button:not(.on):hover{background:#e2c47c0c!important}
+nav.tabs button:focus-visible{outline:2px solid #7ad8d8!important;outline-offset:-3px}
+@media(min-width:900px){
+ nav.tabs{background-image:url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),linear-gradient(155deg,#102d35,#091e26)!important;background-position:left center,right center,center!important;background-size:2px auto,2px auto,cover!important;background-repeat:repeat-y,repeat-y,no-repeat!important;border-radius:0 8px 8px 0}
+}
+@media(max-width:899px){
+ nav.tabs{left:4px!important;right:4px!important;bottom:0!important;border-radius:8px 8px 0 0;padding-left:max(4px,env(safe-area-inset-left))!important;padding-right:max(4px,env(safe-area-inset-right))!important}
+}
+</style>
+
+<style id="vc-ui-v2-qa2-icon-refinement">
+/* One gold tone for wardrobe switches; borderless info and navigation glyphs. */
+button[data-a="figBare"],button[data-a="figFest"]{
+ border:1px solid #927849!important;border-image:none!important;border-radius:6px!important;
+ background:#102b32 url('assets/ui_v2/imported/filigran-qa2/button_secondary.webp') center/100% 100% no-repeat!important;
+ color:#e7dfce!important;box-shadow:none!important;text-shadow:none!important;
+}
+button[data-a="figBare"].pri,button[data-a="figFest"].pri{
+ border-color:#b59658!important;
+ background:#15383f url('assets/ui_v2/imported/filigran-qa2/button_primary.webp') center/100% 100% no-repeat!important;
+ color:#f3db9f!important;
+}
+button.ibtn,button.ibtn[aria-expanded="true"],button.ibtn:hover{
+ background:transparent!important;border:0!important;border-image:none!important;box-shadow:none!important;
+}
+button.ibtn span,button.ibtn[aria-expanded="true"] span,button.ibtn:hover span{
+ border:1px solid #bda16b!important;background:none!important;box-shadow:none!important;border-radius:50%!important;
+ color:#bda16b;font-size:19px;line-height:26px;
+}
+button.ibtn[aria-expanded="true"] span,button.ibtn:hover span{color:#f3db9f}
+button.ibtn:focus-visible{outline:2px solid #7ad8d8!important;border-radius:4px!important}
+nav.tabs button .vc-nav-glyph{width:32px;height:32px;flex:none;color:#bda16b;filter:none}
+nav.tabs button.on .vc-nav-glyph{color:#f3db9f}
+.hdr-home svg{border:0!important;border-radius:0!important;background:none!important}
+.hdr-home:hover svg{background:none!important;color:#f3db9f}
 </style>
 </head>
 <body>
@@ -3559,7 +3722,7 @@ const tbIco=(a,i)=>{const custom=VC_ACTION_ICONS[a];if(custom)return `<svg class
 const NAVI={story:'geschichte',map:'karte',inv:'rucksack',spells:'zauber',craft:'handwerk',hero:'held'};
 const vcUiAsset=n=>'assets/ui_v2/'+n+'.webp';
 const vcNavAssets={story:'nav_story',map:'nav_map',spells:'nav_magic',craft:'nav_craft',hero:'nav_hero'};
-const navIco=k=>vcNavAssets[k]?`<img class="vc-nav-icon" src="${vcUiAsset(vcNavAssets[k])}" alt="">`:imgUrl('ui_ico_'+NAVI[k])?`<span class="navimg" style="background-image:url('${imgUrl('ui_ico_'+NAVI[k])}')"></span>`:`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
+const navIco=k=>`<svg class="vc-nav-glyph" viewBox="0 0 24 24" aria-hidden="true">${k==='craft'?'<path d="M3 5h12v5H3zM7 10l10 11M17 3l4 4-4 4-3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>':ICON[k]||''}</svg>`;
 
 /* ============ Gossen-Alltag: Bande, Überleben, Gassenschule, Wettkämpfe ============ */
 const GANGS={ratten:['Kupferratten','Gosse, unter der Kupferbrücke','#d9a441'],kraehen:['Hafenkrähen','Hafen und Lagerhäuser','#6aa0c8'],zaehne:['Eisenzähne','Schläger aus dem Steinbezirk','#c0504d'],nebel:['Nebelkinder','Kanäle und Schleusen','#8f7fc4']};

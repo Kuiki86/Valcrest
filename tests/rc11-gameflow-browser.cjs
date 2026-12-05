@@ -23,6 +23,8 @@ const html=source.replace(end,'\n'+bridge+'\n'+end);
   await recipe.first().click();
   const confirm=page.locator('#mbox [data-a="craft"][data-r="r0"]');
   assert.equal(await confirm.isDisabled(),false,'recipe should be ready');
+  // The host treats a natural 1 as failure regardless of skill. Pin the success-path roll.
+  await page.evaluate(()=>window.__vcFlow.fixRoll());
   await confirm.click();
   const crafted=await page.evaluate(()=>window.__vcFlow.craftState());
   assert.equal(crafted.erz,before.erz-1,'crafting must consume exactly one ore');
