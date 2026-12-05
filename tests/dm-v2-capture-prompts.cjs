@@ -179,6 +179,16 @@ const ordinary=npcFixture.map(r=>({...r,protected:false}));
 const selected=selectNpcNames(ordinary,{query:'Figur 99',recent:['Figur 0']});
 assert.equal(selected.length,9);assert(selected.includes('Figur 99'));assert(selected.includes('Figur 0'));assert(!selected.includes('Figur 9'));
 assert.equal(selectNpcNames([...ordinary,ordinary[0]]),null);
+const {compactHero}=require('./dm-v22-hero-context.cjs');
+const heroLines=['Name: Test','Attribute: Stärke 12','Geübte Fertigkeiten: Heimlichkeit','LP 10/20, Mana 2/5, RK 12, Geld 5 Silber, Erschöpfung 1','Waffen: Schwert; Zauber: keine','Enthüllungszauber: keine','Waffenmeisterschaft: keine','Werte: Ehre 1','Talente (innere Stimmen): Stimme 1 [id t1] (Aktive Fähigkeit)','Mehrklasse: keine; Subklassen-Fähigkeit: keine; Korruption 0/100','Seelenechos: keine; Meisterklassen: keine; Relikte: keine','Berufe: keine','Ruf: neutral'];
+const hp='VORHER\n\nHELD\n'+heroLines.join('\n')+'\n\nORT UND ZEIT\nNACHHER';
+const hc=compactHero(hp);
+assert.equal(hc.groups,6);
+for(const line of heroLines.filter((_,i)=>![5,6,10,11].includes(i)))assert(hc.prompt.includes(line));
+assert(hc.prompt.startsWith('VORHER')&&hc.prompt.endsWith('NACHHER'));
+assert.equal(compactHero(hc.prompt).prompt,hc.prompt);
+assert.equal(compactHero(hp+'\n\nHELD\n').groups,0);
+assert.equal(compactHero(hp.replace('Attribute:','Unbekannt:')).groups,0);
 const {compact,rules}=require('./dm-v21-experimental.cjs');
 for(const [id,old,next] of rules){
  assert.deepEqual(compact(old),{prompt:next,applied:[id]});
@@ -348,6 +358,14 @@ for(const f of sandbox.captureResult){
  f.npc_projected=combined.prompt.replace(f.npc_original,()=>f.npc_replacement);
  f.npc_added=f.npc_selected.filter(n=>!f.npc_before.includes(n)).length;
  f.npc_removed=f.npc_before.filter(n=>!f.npc_selected.includes(n)).length;
+ const hero=compactHero(combined.prompt);
+ f.hero_compact=hero.prompt;f.hero_groups=hero.groups;
+ assert.equal(compactHero(hero.prompt).prompt,hero.prompt);
+ if(hero.groups){
+  const prefix=combined.prompt.split('\n\nHELD\n')[0],tail=combined.prompt.split('\n\nORT UND ZEIT\n')[1];
+  assert(hero.prompt.startsWith(prefix+'\n\nHELD\n'));
+  assert(hero.prompt.endsWith('\n\nORT UND ZEIT\n'+tail));
+ }
  assert.equal(compactContracts(contracts.prompt).prompt,contracts.prompt);
  assert.equal(contracts.prompt.split('ANTWORTFORMAT (JSON):')[0],combined.prompt.split('ANTWORTFORMAT (JSON):')[0]);
  assert(contracts.prompt.includes('"enemies"'));
