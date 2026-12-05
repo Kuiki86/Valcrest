@@ -785,6 +785,41 @@ nav.tabs button{min-width:0}
  }
 }
 </style>
+<style id="vc-ui-v2-secondary-button">
+/* Wave 03b: preserve the entire secondary reference at its native aspect
+   ratio. An independent dark surface fills any additional label area.
+   Do not stretch the central crystal horizontally. */
+#modal.tut .tut-act .tut-b.dark {
+ box-sizing:border-box;
+ min-width:0;
+ min-height:56px;
+ height:auto;
+ border:1px solid #98733e!important;
+ border-image:none!important;
+ border-radius:9px!important;
+ background:#102f35 url('assets/ui_v2/button_secondary_reference.webp') center / 100% auto no-repeat!important;
+ aspect-ratio:768 / 260;
+ padding:clamp(12px,2.4vw,20px) 15%;
+ font-weight:600;
+ line-height:1.2;
+ color:#f1e6cc!important;
+ text-shadow:none!important;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ box-shadow:none;
+ filter:none;
+}
+#modal.tut .tut-act .tut-b.dark:hover:not(:disabled),
+#modal.tut .tut-act .tut-b.dark:active:not(:disabled) {
+ color:#fff4d7!important;
+ filter:none;
+ transform:none;
+}
+#modal.tut .tut-act .tut-b.dark:disabled {opacity:.55}
+@media(max-width:380px){
+ #modal.tut .tut-act .tut-b.dark {padding:14px 12%}
+}
+</style>
 </head>
 <body>
 <div id="app"></div>
