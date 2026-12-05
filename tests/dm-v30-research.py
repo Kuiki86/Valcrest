@@ -23,6 +23,46 @@ def formats(records,keys):
             "typed_csv":csv_text,"toon_like":table}
 def prefix(a,b):
     return sum(1 for _ in itertools.takewhile(lambda p:p[0]==p[1],zip(a,b)))
+def stable_prefix_trials(enc,fixtures):
+    """Leave-one-out discovery of identical instruction lines, not live routing.
+    Only exact lines from the rules section; preserve all remaining text.
+    """
+    def split(prompt):
+        a="\n\nREGELN FÜR DICH\n"; b="\n\nHELD\n"
+        if prompt.count(a)!=1 or prompt.count(b)!=1: raise ValueError("ambiguous rules")
+        head,rest=prompt.split(a)
+        rules,tail=rest.split(b)
+        return head,a,rules.split("\n"),b,tail
+    parts=[split(f["v22_conservative"]) for f in fixtures]
+    # Training excludes the test origin; avoids fitting the stable list to test prompts.
+    result={}
+    for origin in sorted({f["id"].split("-",1)[0] for f in fixtures}):
+        test=[i for i,f in enumerate(fixtures) if f["id"].split("-",1)[0]==origin]
+        train=[i for i in range(len(fixtures)) if i not in test]
+        if not train: continue
+        def eligible(line):
+            return line.startswith("- ") and not any(k in line for k in ("Aktuelles Kapitel","Neues Kapitel","Talente sind","MODUS"))
+        shared=set(parts[train[0]][2])
+        for i in train[1:]: shared.intersection_update(parts[i][2])
+        stable=[l for l in parts[train[0]][2] if l in shared and eligible(l) and parts[train[0]][2].count(l)==1]
+        variants=[]; baseline=[]; accepted=0
+        for i in test:
+            head,a,lines,b,tail=parts[i]
+            original=fixtures[i]["v22_conservative"]
+            baseline.append(enc.encode_ordinary(original))
+            if not all(lines.count(l)==1 for l in stable):
+                variants.append(enc.encode_ordinary(original));continue
+            remaining=[l for l in lines if l not in stable]
+            assert sorted(remaining+stable)==sorted(lines)
+            candidate="ALLGEMEINE SPIELLEITUNGSREGELN (gelten auch für den folgenden Kontext)\n"+"\n".join(stable)+"\n\n"+head+a+"\n".join(remaining)+b+tail
+            variants.append(enc.encode_ordinary(candidate));accepted+=1
+        pairs=list(itertools.combinations(range(len(test)),2))
+        def stats(items):
+            v=[prefix(items[i],items[j]) for i,j in pairs]
+            return {"mean_prefix":round(statistics.mean(v),3),"pairs_ge_1024":sum(x>=1024 for x in v),"mean_tokens":round(statistics.mean(map(len,items)),3)}
+        result[origin]={"accepted":accepted,"cases":len(test),"stable_lines":len(stable),"baseline":stats(baseline),"candidate":stats(variants)}
+    return result
+
 def research(enc,fixtures):
     variants=("combined","cache_ordered","cache_partitioned","v22_conservative")
     cache={}
@@ -48,4 +88,4 @@ def research(enc,fixtures):
     # Edge cases for lossless table conversion.
     formats([{"id":"x","title":"Ä, \"Zitat\"","goal":"Zeile 1\nZeile 2","notes":["a;b", ""]}],["id","title","goal","notes"])
     return {"scope":"offline text only; prefix pairs are not real cache hits; table samples are not production prompts",
-            "cache":cache,"tables":tables}
+            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures)}
