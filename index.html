@@ -748,6 +748,43 @@ nav.tabs button{min-width:0}
 .vc-standalone-inventory>section{container-type:inline-size}
 .vc-inventory-layout.vc-standalone-inventory .bag{--cs:clamp(32px,calc((100cqw - 18px - (var(--cols,5) - 1)*3px)/var(--cols,5)),64px);box-sizing:border-box;max-width:100%;margin-inline:auto;overflow:auto;flex:none}
 </style>
+<style id="vc-ui-v2-primary-button">
+/* Wave 03a: actual UI v2 artwork, nine-slice, live text. The original
+   reference has a dark central surface and ornamental ends. */
+#modal.tut .tut-act .tut-b.gold {
+ box-sizing:border-box;
+ min-width:0;
+ min-height:52px;
+ height:auto;
+ border-style:solid!important;
+ border-color:#c49a51!important;
+ border-width:9px 26px!important;
+ border-image:url('assets/ui_v2/button_primary_reference.webp') 46 154 46 154 fill / 9px 26px stretch!important;
+ background:#102f35!important;
+ color:#f8e8bf!important;
+ padding:5px 2px;
+ font-weight:700;
+ line-height:1.2;
+ text-shadow:none!important;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ box-shadow:none;
+ filter:none;
+}
+#modal.tut .tut-act .tut-b.gold:hover:not(:disabled),
+#modal.tut .tut-act .tut-b.gold:active:not(:disabled) {
+ color:#fff4d7!important;
+ filter:none;
+ transform:none;
+}
+#modal.tut .tut-act .tut-b.gold:disabled {opacity:.55}
+@media(max-width:380px){
+ #modal.tut .tut-act .tut-b.gold {
+  border-width:8px 19px!important;
+  border-image-width:8px 19px!important;
+ }
+}
+</style>
 </head>
 <body>
 <div id="app"></div>
