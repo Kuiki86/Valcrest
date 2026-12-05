@@ -158,6 +158,27 @@ def mechanical_contract_trials(enc,fixtures):
             "worse_cases":sum(r["saved"]<0 for r in rows),"improved_cases":sum(r["saved"]>0 for r in rows),
             "details":rows}
 
+def routing_cost_trials(enc,fixtures):
+    """Illustrative input-token weighted cost, excluding output, retries and cache."""
+    rows=[]
+    for f in fixtures:
+        if "routing_v354" not in f:continue
+        rows.append({"id":f["id"],"host":f["routing_host"],"candidate":f["routing_v354"]["tier"],
+                     "host_tokens":len(enc.encode_ordinary(f["baseline"])),
+                     "candidate_tokens":len(enc.encode_ordinary(f["v34_prompt"]))})
+    if len(rows)!=len(fixtures) or not rows:raise ValueError("Incomplete routing cost fixtures")
+    prices=[{"quick":.25,"default":1,"complex":2},{"quick":.1,"default":1,"complex":5},{"quick":.5,"default":1,"complex":1.5}]
+    result=[]
+    for p in prices:
+        host=sum(r["host_tokens"]*p[r["host"]] for r in rows)
+        routing_only=sum(r["host_tokens"]*p[r["candidate"]] for r in rows)
+        compression_only=sum(r["candidate_tokens"]*p[r["host"]] for r in rows)
+        combined=sum(r["candidate_tokens"]*p[r["candidate"]] for r in rows)
+        result.append({"relative_prices":p,"host":round(host,3),"routing_only":round(routing_only,3),
+                       "compression_only":round(compression_only,3),"combined":round(combined,3),
+                       "combined_change_pct":round((combined/host-1)*100,3)})
+    return {"cases":len(rows),"scope":"relative input token units, not actual provider billing","scenarios":result}
+
 def research(enc,fixtures):
     variants=("combined","cache_ordered","cache_partitioned","v22_conservative")
     cache={}
@@ -183,4 +204,4 @@ def research(enc,fixtures):
     # Edge cases for lossless table conversion.
     formats([{"id":"x","title":"Ä, \"Zitat\"","goal":"Zeile 1\nZeile 2","notes":["a;b", ""]}],["id","title","goal","notes"])
     return {"scope":"offline text only; prefix pairs are not real cache hits; table samples are not production prompts",
-            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures),"quest_wire_trials":quest_wire_trials(enc,fixtures),"npc_wire_trials":npc_wire_trials(enc,fixtures),"output_schema_trials":output_schema_trials(enc,fixtures),"mechanical_contract_trials":mechanical_contract_trials(enc,fixtures)}
+            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures),"quest_wire_trials":quest_wire_trials(enc,fixtures),"npc_wire_trials":npc_wire_trials(enc,fixtures),"output_schema_trials":output_schema_trials(enc,fixtures),"mechanical_contract_trials":mechanical_contract_trials(enc,fixtures),"routing_cost_trials":routing_cost_trials(enc,fixtures)}
