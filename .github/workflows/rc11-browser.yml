@@ -1,0 +1,38 @@
+name: RC11 Chromium browser E2E
+on:
+  push:
+    branches:
+      - integration/rc11-r9-3-9-browser
+      - ui/integration-main-v2
+    paths:
+      - 'index.html'
+      - 'data/**'
+      - 'tests/rc11-browser-e2e.cjs'
+      - '.github/workflows/rc11-browser.yml'
+  workflow_dispatch:
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            index.html
+            data
+            assets/items/rc11
+            integration/item-expansion/v1.5/assets
+            tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test runtime
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Start local web server
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-http.log 2>&1 &
+      - name: Browser merchant purchase and persistence E2E
+        run: node tests/rc11-browser-e2e.cjs
