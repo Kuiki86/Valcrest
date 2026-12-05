@@ -13,7 +13,7 @@ const {chromium}=require('playwright');
     const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
     const anchor='U.loading=true;render();';
     assert.ok(html.includes(anchor));
-    const hook=`window.__vcTest={init(){newGame({name:'Regression',gender:'m',origin:'knappe',st:{STR:12,GES:12,KON:12,INT:10,WEI:10,CHA:10},skills:[],mature:false});S.day=1;S.loc='kronhuegel';H().cu=100000;S.shops[S.loc]=[makeItem('IX-B14'),makeItem('holzschild')];U.busy=false;U.screen='game';U.view='story';closeModal();modal(shopModal())},state(){return {cu:H().cu,ids:S.inv.items.map(i=>i.uid),stock:S.shops[S.loc].map(i=>({uid:String(i.uid),def:i.def,price:priceOf(i)}))}},preview(i){modal(vcShopPreview(i))},low(){H().cu=0;modal(vcShopPreview(1))}};`;
+    const hook=`window.__vcTest={init(){newGame({name:'Regression',gender:'m',origin:'knappe',st:{STR:12,GES:12,KON:12,INT:10,WEI:10,CHA:10},skills:[],mature:false});S.day=1;S.loc='kronhuegel';H().cu=100000;S.shops[S.loc]=[makeItem('IX-B14'),makeItem('holzschild')];U.busy=false;U.screen='game';U.view='story';closeModal();modal(shopModal())},state(){return {cu:H().cu,ids:S.inv.items.map(i=>i.uid),stock:S.shops[S.loc].map(i=>({uid:String(i.uid),def:i.def,price:priceOf(i)}))}},preview(i){modal(vcShopPreview(i))},low(){H().cu=0;modal(vcShopPreview(1))},craftSetup(){closeModal();U.busy=false;H().profs.Schmied={lvl:1,xp:0};H().mats.erz=0;H().mats.holz=0;const r=RCP.find(x=>x.p==='Schmied'&&x.out==='dolch'&&!x.hid);return r.id},craftState(){return {erz:H().mats.erz,holz:H().mats.holz,items:S.inv.items.filter(i=>i.def==='dolch').length}},craftReady(){H().mats.erz=5;H().mats.holz=5;render()},recipe(id){modal(vcRecipeModal(id))},rollSuccess(id){const old=Math.random;let first=true;Math.random=()=>{if(first){first=false;return .9}return old()};try{document.querySelector('#mbox [data-a=craft]').click()}finally{Math.random=old}},inventory(){closeModal();U.view='hero';render();return invView()},saveState(){return {valid:persistValid(S),revision:S.persist.revision,items:S.inv.items.length}}}};`;
     const at=html.lastIndexOf(anchor);assert.ok(at>=0);await route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html.slice(0,at)+hook+html.slice(at)});
    });
    const page=await context.newPage(),errors=[];
@@ -46,6 +46,30 @@ const {chromium}=require('playwright');
    assert.equal(after.ids.filter(id=>String(id)===before.stock[1].uid).length,1);
    console.log('PASS actual merchant preview, direct blocked action and keyboard purchase '+JSON.stringify(viewport));
    console.log('PASS browser boot and character creation '+JSON.stringify(viewport));
+   const recipe=await page.evaluate(()=>window.__vcTest.craftSetup());
+   for(const tab of ['craft','hero','spells','map','story']){
+     await page.locator('nav.tabs [data-a="tab"][data-v="'+tab+'"]').click();
+     assert.equal(await page.locator('nav.tabs [aria-current="page"]').getAttribute('data-v'),tab);
+     assert.ok((await page.locator('main.wrap').innerText()).trim().length>0);
+   }
+   await page.locator('nav.tabs [data-v="craft"]').click();
+   await page.evaluate(id=>window.__vcTest.recipe(id),recipe);
+   assert.equal(await page.locator('#mbox [data-a="craft"]').isDisabled(),true);
+   assert.match(await page.locator('#mbox').innerText(),/Fehlen:/);
+   const empty=await page.evaluate(()=>window.__vcTest.craftState());
+   await page.evaluate(()=>{const b=document.querySelector('#mbox [data-a=craft]');b.disabled=false;b.click()});
+   assert.deepEqual(await page.evaluate(()=>window.__vcTest.craftState()),empty);
+   await page.evaluate(id=>{window.__vcTest.craftReady();window.__vcTest.recipe(id)},recipe);
+   assert.equal(await page.locator('#mbox [data-a="craft"]').isEnabled(),true);
+   const ready=await page.evaluate(()=>window.__vcTest.craftState());
+   await page.evaluate(id=>window.__vcTest.rollSuccess(id),recipe);
+   const made=await page.evaluate(()=>window.__vcTest.craftState());
+   assert.equal(made.erz,ready.erz-1);assert.equal(made.holz,ready.holz-1);assert.equal(made.items,ready.items+1);
+   const inventory=await page.evaluate(()=>window.__vcTest.inventory());
+   assert.match(inventory,/data-a="cell"/);
+   assert.equal(await page.evaluate(()=>window.__vcTest.saveState().valid),true);
+   assert.deepEqual(errors,[]);
+   console.log('PASS navigation, craft material gate, forged action, actual crafting, inventory and save schema '+JSON.stringify(viewport));
    await context.close();
   }
  }finally{await browser.close()}
