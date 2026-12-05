@@ -101,6 +101,30 @@ def quest_wire_trials(enc,fixtures):
     return {"eligible_cases":len(result),"improved_cases":sum(r["saved"]>0 for r in result),
             "total_saved":sum(r["saved"] for r in result),"cases":result,"skipped":skipped}
 
+def npc_wire_trials(enc,fixtures):
+    """Preserve each rendered NPC descriptor verbatim; compare alternate framing.
+    No parsing of secrets, relationships or natural-language attributes.
+    """
+    result=[]
+    for f in fixtures:
+        p=f["v22_conservative"]; lines=p.split("\n")
+        if lines.count("FIGUREN")!=1 or lines.count("BISHERIGE EREIGNISSE")!=1: continue
+        a=lines.index("FIGUREN")+1;b=lines.index("BISHERIGE EREIGNISSE")
+        if b<=a: continue
+        end=a
+        while end<b and lines[end].startswith("- ") and lines[end]!="- noch keine":end+=1
+        if end==a:continue
+        original=lines[a:end];records=[l[2:] for l in original]
+        candidates={"json_strings":compact(records),"indexed_text":"\n".join(str(i+1)+" "+v for i,v in enumerate(records))}
+        assert ["- "+v for v in json.loads(candidates["json_strings"])]==original
+        assert ["- "+l.split(" ",1)[1] for l in candidates["indexed_text"].split("\n")]==original
+        before=len(enc.encode_ordinary(p))
+        counts={k:len(enc.encode_ordinary("\n".join(lines[:a]+[v]+lines[end:]))) for k,v in candidates.items()}
+        result.append({"id":f["id"],"records":len(records),"baseline":before,"saved":{k:before-n for k,n in counts.items()}})
+    if not result:raise ValueError("NPC wire benchmark exercised zero cases")
+    return {"cases":len(result),"total_saved":{k:sum(r["saved"][k] for r in result) for k in result[0]["saved"]},
+            "improved_cases":{k:sum(r["saved"][k]>0 for r in result) for k in result[0]["saved"]},"details":result}
+
 def research(enc,fixtures):
     variants=("combined","cache_ordered","cache_partitioned","v22_conservative")
     cache={}
@@ -126,4 +150,4 @@ def research(enc,fixtures):
     # Edge cases for lossless table conversion.
     formats([{"id":"x","title":"Ä, \"Zitat\"","goal":"Zeile 1\nZeile 2","notes":["a;b", ""]}],["id","title","goal","notes"])
     return {"scope":"offline text only; prefix pairs are not real cache hits; table samples are not production prompts",
-            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures),"quest_wire_trials":quest_wire_trials(enc,fixtures)}
+            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures),"quest_wire_trials":quest_wire_trials(enc,fixtures),"npc_wire_trials":npc_wire_trials(enc,fixtures)}
