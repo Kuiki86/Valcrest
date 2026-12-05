@@ -1,0 +1,64 @@
+name: DM V2 integration
+on:
+  push:
+    branches: ['integration/dm-v2-shadow', 'integration/dm-v40-main']
+  pull_request:
+    branches: [main]
+    paths: ['data/dm-v2-shadow.js','data/dm-v2-usage.js','data/dm-v2-usage-cost.js','tests/dm-v2-usage-cost.cjs','tests/dm-v2-usage-stress.cjs','tests/dm-v2-host-api.cjs','tests/dm-v2-host-sample.cjs','tests/dm-v2-usage-report.cjs','tests/dm-v2-shadow.cjs','index.html','.github/workflows/dm-v2-integration.yml']
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/dm-v2-shadow.cjs
+      - run: node tests/dm-v2-usage-report.cjs
+      - run: node tests/dm-v2-usage-cost.cjs
+      - run: node tests/dm-v2-usage-stress.cjs
+      - run: node tests/dm-v2-host-api.cjs
+      - run: node tests/dm-v2-host-sample.cjs
+      - run: node tests/dm-v40-quality-test.cjs
+      - run: node tests/dm-v40-benchmark.cjs
+      - name: Generate actual host quality benchmark
+        run: |
+          node tests/dm-v2-capture-prompts.cjs /tmp/dm-v40-fixtures.json
+          node tests/dm-v40-quality-export.cjs /tmp/dm-v40-fixtures.json /tmp/dm-v40-quality
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valcrest-v40-quality-requests
+          path: |
+            /tmp/dm-v40-quality/requests.jsonl
+            /tmp/dm-v40-quality/README.md
+            /tmp/dm-v40-quality/responses.jsonl
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valcrest-v40-quality-answer-key
+          path: /tmp/dm-v40-quality/private-key.json
+          retention-days: 14
+          if-no-files-found: error
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Run offline browser smoke
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/valcrest-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:8765/index.html; then break; fi
+            sleep 1
+          done
+          node tests/dm-v40-browser.cjs

@@ -1,0 +1,32 @@
+name: DM V2 offline token benchmark
+on:
+  push:
+    branches: [integration/dm-v2-shadow, integration/dm-v40-main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  token-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Capture actual host prompts
+        run: node tests/dm-v2-capture-prompts.cjs /tmp/valcrest-token-fixtures.json
+      - name: Install local tokenizer
+        run: python -m pip install tiktoken==0.9.0
+      - name: Prepare tokenizer cache
+        run: python -c "import tiktoken; [tiktoken.get_encoding(e) for e in ('cl100k_base','o200k_base')]"
+      - name: Count tokens without model API
+        run: python tests/dm-v2-token-count.py /tmp/valcrest-token-fixtures.json --out /tmp/valcrest-token-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valcrest-token-report
+          path: /tmp/valcrest-token-report.json
+          retention-days: 30

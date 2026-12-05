@@ -163,6 +163,13 @@ assert(shortPrompt.prompt.includes('tatsächlich neu erfüllter großer Mission'
 assert(!promptV2.compose('Unbekannter Prompt','',ncl.rules,true).optimized);
 assert(!promptV2.compose(fixture+fixture,'',ncl.rules,true).optimized);
 assert(!promptV2.compose(fixture,'','',true).optimized);
+const noEchoField=promptV2.compose(promptV2.old+'\nHELD\nTest','',''+ncl.rules,true);
+assert(noEchoField.optimized);
+assert(noEchoField.prompt.includes('echoSlot nur bei tatsächlich neu erfüllter großer Mission mit Seelenritual.'));
+const extendedNCL=ncl.rules+' Zusätzliche unverzichtbare Regel.';
+const unknownNCL=promptV2.compose(fixture,'',extendedNCL,true);
+assert(!unknownNCL.optimized);assert(unknownNCL.prompt.includes(extendedNCL));
+
 assert(html.includes("localStorage.getItem('valcrest.dmV2.prompt')==='1'"));
 console.log('Prompt fixture lengths: full='+fullPrompt.prompt.length+', candidate='+shortPrompt.prompt.length+' (UTF-16 characters, not tokens).');
 
