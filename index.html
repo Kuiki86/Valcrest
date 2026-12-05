@@ -1253,6 +1253,38 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
 .vc-inventory-layout .bag .cell:not(.oc):not(.vc-place-blocked){background-image:url('assets/ui_v2/imported/filigran-qa2/slot_empty.webp')!important}
 button.ilink{background:none!important;border:0!important}
 </style>
+
+<style id="vc-ui-v2-qa2-connected-navigation">
+/* One shared navigation panel, not six separately framed buttons.
+   Keep the existing desktop placement, mobile bottom placement and touch targets. */
+nav.tabs{
+ background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),linear-gradient(155deg,#102d35,#091e26)!important;
+ background-position:center top,center bottom,center!important;
+ background-size:auto 2px,auto 2px,cover!important;
+ background-repeat:repeat-x,repeat-x,no-repeat!important;
+ border:1px solid #927849!important;
+ border-radius:8px;
+ gap:0!important;
+}
+nav.tabs button,nav.tabs button.on,nav.tabs button[aria-current="page"]{
+ background:transparent!important;border:0!important;border-image:none!important;
+ border-radius:0!important;box-shadow:none!important;
+ color:#c4d6d3!important;position:relative;
+}
+nav.tabs button.on,nav.tabs button[aria-current="page"]{color:#f3db9f!important;background:linear-gradient(180deg,transparent,#a3834120)!important}
+nav.tabs button.on::after,nav.tabs button[aria-current="page"]::after{
+ content:"";position:absolute;bottom:2px;left:25%;right:25%;height:2px;
+ background:#c9ab70;pointer-events:none;
+}
+nav.tabs button:not(.on):hover{background:#e2c47c0c!important}
+nav.tabs button:focus-visible{outline:2px solid #7ad8d8!important;outline-offset:-3px}
+@media(min-width:900px){
+ nav.tabs{background-image:url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),linear-gradient(155deg,#102d35,#091e26)!important;background-position:left center,right center,center!important;background-size:2px auto,2px auto,cover!important;background-repeat:repeat-y,repeat-y,no-repeat!important;border-radius:0 8px 8px 0}
+}
+@media(max-width:899px){
+ nav.tabs{left:4px!important;right:4px!important;bottom:0!important;border-radius:8px 8px 0 0;padding-left:max(4px,env(safe-area-inset-left))!important;padding-right:max(4px,env(safe-area-inset-right))!important}
+}
+</style>
 </head>
 <body>
 <div id="app"></div>
