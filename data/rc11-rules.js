@@ -386,6 +386,27 @@ function soulCharge(count,{active=false,eligible=false}={},random=Math.random){
 function lethalArtifactPlan({active=false,charged=false,used=false,lethal=false,enemy=false}={},random=Math.random){
  return active&&charged&&!used&&lethal&&enemy&&random()<.15?{hp:1,charged:false,used:true}:null;
 }
+// Weapon transitions are per instance; recursive/bonus attacks never earn charges.
+function legendaryHitPlan(id,state={},ctx={},random=Math.random){
+ if(!ctx.manual||!ctx.hit)return null;
+ const n=Math.max(0,Math.trunc(Number(state.charge)||0)),out={charge:n,extra:[],condition:null,echo:0};
+ if(id==="IX-F01"){out.charge=state.target===ctx.target?Math.min(3,n+1):1;out.target=ctx.target;if(state.target===ctx.target&&n===3&&random()<.05)out.fear=true;}
+ if(id==="IX-F02"){if(ctx.poisoned&&ctx.bleeding)out.extra.push({element:"schatten",dice:[1,4]});if(ctx.crit&&ctx.poisoned&&random()<.1)out.extendPoison=true;}
+ if(id==="IX-F03"){out.charge=Math.min(3,n+(ctx.coil&&random()<.15?2:1));if(out.charge===3){out.charge=0;out.extra.push({element:"blitz",dice:[2,6]});out.splash={element:"blitz",dice:[1,4]};if(random()<.2)out.condition="stunned";}if(ctx.heart&&random()<.05)out.condition="stunned";}
+ if(id==="IX-F04")out.charge=0;
+ if(id==="IX-F07"&&ctx.approached)out.extra.push({element:"phys",dice:[1,6]});
+ if(id==="IX-F08"&&ctx.killed&&ctx.eligible)out.charge=Math.min(5,n+1);
+ if(id==="IX-F10"&&ctx.loss>0&&random()<(ctx.chrono?.15:.1))out.echo=Math.round(ctx.loss/2);
+ if(id==="IX-F11")out.charge=0;
+ return out;
+}
+function legendaryFocus(id,n,{attacked=false,moved=false}={}){
+ const q=Math.max(0,Math.min(3,Math.trunc(Number(n)||0)));
+ if(id==="IX-F04")return attacked?q:Math.min(3,q+1);
+ if(id==="IX-F11")return attacked||moved?q:Math.min(3,q+1);
+ return q;
+}
+function legendaryChargePct(id,n){return ["IX-F04","IX-F11"].includes(id)?15*Math.max(0,Math.min(3,Math.trunc(Number(n)||0))):id==="IX-F08"?3*Math.max(0,Math.min(5,Math.trunc(Number(n)||0))):0;}
 function narrativeRequest(id,context={}){
  const item=get(id);if(!item||!["H","C","A"].includes(item.author_id[0]))return null;
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
@@ -405,5 +426,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
