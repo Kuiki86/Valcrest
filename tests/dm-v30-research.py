@@ -142,6 +142,22 @@ def output_schema_trials(enc,fixtures):
             "mean_net_saved":round(statistics.mean(r["saved"] for r in rows),3),
             "improved_cases":sum(r["saved"]>0 for r in rows),"details":rows}
 
+def mechanical_contract_trials(enc,fixtures):
+    """Measure incremental savings against the V2.6 candidate."""
+    rows=[]
+    for f in fixtures:
+        if "v34_prompt" not in f:continue
+        before=len(enc.encode_ordinary(f["v34_base"]))
+        after=len(enc.encode_ordinary(f["v34_prompt"]))
+        rows.append({"id":f["id"],"before":before,"after":after,"saved":before-after,"hits":f["v34_hits"]})
+    if len(rows)!=len(fixtures) or not any(r["hits"] for r in rows):
+        raise ValueError("Incomplete mechanical contract coverage")
+    return {"cases":len(rows),"mean_before":round(statistics.mean(r["before"] for r in rows),3),
+            "mean_after":round(statistics.mean(r["after"] for r in rows),3),
+            "mean_saved":round(statistics.mean(r["saved"] for r in rows),3),
+            "worse_cases":sum(r["saved"]<0 for r in rows),"improved_cases":sum(r["saved"]>0 for r in rows),
+            "details":rows}
+
 def research(enc,fixtures):
     variants=("combined","cache_ordered","cache_partitioned","v22_conservative")
     cache={}
@@ -167,4 +183,4 @@ def research(enc,fixtures):
     # Edge cases for lossless table conversion.
     formats([{"id":"x","title":"Ä, \"Zitat\"","goal":"Zeile 1\nZeile 2","notes":["a;b", ""]}],["id","title","goal","notes"])
     return {"scope":"offline text only; prefix pairs are not real cache hits; table samples are not production prompts",
-            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures),"quest_wire_trials":quest_wire_trials(enc,fixtures),"npc_wire_trials":npc_wire_trials(enc,fixtures),"output_schema_trials":output_schema_trials(enc,fixtures)}
+            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures),"quest_wire_trials":quest_wire_trials(enc,fixtures),"npc_wire_trials":npc_wire_trials(enc,fixtures),"output_schema_trials":output_schema_trials(enc,fixtures),"mechanical_contract_trials":mechanical_contract_trials(enc,fixtures)}
