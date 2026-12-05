@@ -934,14 +934,14 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
  position:absolute;inset:0;pointer-events:none;z-index:0;
  --corner:clamp(35px,8vw,60px);
  /* Straight, mirrored repeat tiles derived from the approved render. */
- background-image:url('assets/ui_v2/panel_edge_straight_h.webp'),url('assets/ui_v2/panel_edge_straight_h.webp'),url('assets/ui_v2/panel_edge_straight_v.webp'),url('assets/ui_v2/panel_edge_straight_v.webp');
+ background-image:url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp');
  background-position:center top,center bottom,left center,right center;
  background-size:48px 6px,48px 6px,6px 48px,6px 48px;
  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
 }
 .vc-panel-ornaments i {
  position:absolute;width:var(--corner);height:var(--corner);
- background:url('assets/ui_v2/panel_corner.webp') center / contain no-repeat;
+ background:url('assets/ui_v2/modular/panel_corner_runtime.webp') top left / 100% auto no-repeat;
 }
 .vc-panel-ornaments i:nth-child(1){top:0;left:0}
 .vc-panel-ornaments i:nth-child(2){top:0;right:0;transform:scaleX(-1)}
@@ -975,6 +975,36 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
  border-color:var(--vc-surface-edge);
 }
 /* Keep texture out of nested equipment cards and interactive item slots. */
+</style>
+<style id="vc-ui-v2-modular-dividers">
+/* 04d: independently sized crystal and repeating rail from the approved renders. */
+:root{
+ --vc-divider-line:url('assets/ui_v2/modular/divider_plain_runtime.webp');
+ --vc-divider-crystal:url('assets/ui_v2/modular/divider_crystal_center_runtime.webp');
+}
+.vc-modular-divider,.v2-sep{
+ background-image:var(--vc-divider-crystal),var(--vc-divider-line);
+ background-position:center,center;
+ background-size:32px auto,64px 2px;
+ background-repeat:no-repeat,repeat-x;
+}
+.tut-tr.vc-modular-divider{height:20px;min-height:20px;margin:4px 0 12px}
+.v2-sep{height:20px;width:min(560px,92%);margin:2px auto 0}
+.ent{
+ background-image:var(--vc-divider-crystal),var(--vc-divider-line);
+ background-position:center bottom,center bottom 8px;
+ background-size:32px auto,min(560px,92%) 2px;
+ background-repeat:no-repeat;
+}
+.hdr{
+ background-image:var(--vc-divider-crystal),var(--vc-divider-line);
+ background-position:center bottom,center bottom 7px;
+ background-size:28px auto,min(640px,94%) 2px;
+ background-repeat:no-repeat;background-color:rgba(11,34,38,.96);
+}
+.vc-owned-item .tut-h{
+ padding-bottom:0;background:none;
+}
 </style>
 </head>
 <body>
@@ -3304,7 +3334,7 @@ function acadOffers(){if(!novize()||S.loc!=='arkanum'||S.combat)return[];const o
 function acadCard(){if(!novize())return'';const a=ACAD(),mx=Math.max(1,...Object.values(a.pts));return`<div class="card" style="border-color:${AHOUSES[a.house][3]}">${tutImg('haus_'+a.house,'hc-crest','')}<h3>${AHOUSES[a.house][0]}</h3><p class="small mute" style="margin:0 0 8px">${AHOUSES[a.house][2]} · Hauslehrer ${AHOUSES[a.house][4]} · Pokale: ${a.cups}</p>${Object.entries(AHOUSES).map(([k,v])=>`<div class="small" style="display:grid;grid-template-columns:8.5em 1fr 2.5em;gap:8px;align-items:center;margin-bottom:4px"><span style="${k===a.house?'font-weight:600':''}">${v[0].replace('Haus ','')}</span><div class="bar"><i style="width:${a.pts[k]/mx*100}%;background:${v[3]}"></i></div><span style="text-align:right">${a.pts[k]}</span></div>`).join('')}<p class="small mute" style="margin:6px 0 0">Am Monatsende gewinnt das Haus mit den meisten Punkten den Hauspokal. Turniere am 10., 20. und 30.</p></div>`}
 function hausModal(){const sel=U.hsel,E={feuer:'Feuer',frost:'Frost',blitz:'Blitz',natur:'Natur',schatten:'Schatten'};
  return`<div class="tut-top">${tutImg('tut_stern','tut-ico','')}<span class="tut-prog">Erster Abend</span></div>
- <div class="tut-body"><h2 class="tut-h" id="tutH">Das Prisma der Wahl</h2>${tutImg('tut_trenner','tut-tr','')}<p class="tut-p" id="tutD">Fünf Banner über den Haustischen. Tippe dein Haus an – oder überlass die Wahl dem Prisma.</p>
+ <div class="tut-body"><h2 class="tut-h" id="tutH">Das Prisma der Wahl</h2><div class="tut-tr vc-modular-divider" aria-hidden="true"></div><p class="tut-p" id="tutD">Fünf Banner über den Haustischen. Tippe dein Haus an – oder überlass die Wahl dem Prisma.</p>
  <div class="hw-row" role="radiogroup" aria-label="Die fünf Häuser">${Object.entries(AHOUSES).map(([k,v])=>`<button class="hw-ban${sel===k?' on':''}${imgUrl('haus_'+k)?' cr':''}" role="radio" aria-checked="${sel===k}" aria-label="${v[0]}: ${E[v[1]]}, ${v[2]}" data-a="hwSel" data-v="${k}" style="--hc:${v[3]}">${imgUrl('haus_'+k)?tutImg('haus_'+k,'hw-crest',''):tutImg('fx_'+v[1],'hw-ico','')}<span class="hw-n">${v[0].replace('Haus ','')}</span></button>`).join('')}</div>
  ${sel?`<p class="tut-p hw-info"><b>${AHOUSES[sel][0]}</b> · ${E[AHOUSES[sel][1]]} · ${AHOUSES[sel][2]}<br><span class="small">Hauslehrer: ${AHOUSES[sel][4]}<br>Mitschüler: ${CLASSM[sel].map(cmName).join(', ')}</span></p>`:'<p class="tut-p tut-more">Das Haus bestimmt Schlafsaal, Haustisch, Hauslehrer und Mitschüler – nicht deine Magierichtung.</p>'}</div>
  <div class="tut-act"><button class="tut-b gold" data-a="hwGo"${sel?'':' disabled'}>${sel?'Beitreten':'Banner wählen'}</button><button class="tut-b dark" data-a="hwRnd">Das Prisma entscheidet</button></div>`}
@@ -4420,7 +4450,7 @@ function pzModal(){const u=U.pz,x=PZS().i[u.id];if(!x)return'';const st=x.S[x.k]
  const hints=[];if(h>=1)hints.push('<b>Regel:</b> '+esc(st.h[0]));if(h>=2)hints.push('<b>Schritt:</b> '+esc(st.h[1]));if(h>=3)hints.push('<b>Lösung:</b> '+esc(st.s));
  const sk=PZSK[x.cat]||'Nachforschung',dc=10+2*x.d-(talRank('raetselgeist')>=3?5:0);
  return`<div class="tut-top"><span class="tut-ico" aria-hidden="true" style="display:grid;place-items:center;font-size:1.6rem;color:#e8c46a">${PZIC[x.cat]||'✦'}</span><span class="tut-prog">Rätsel · Stufe ${x.d}${x.kan?' · kanonisch':''}</span><button class="tut-x" data-a="pzLater" aria-label="Schließen, später weiter"><img src="assets/ui_v2/close.webp" alt=""></button></div>
- <div class="tut-body">${ban?`<img class="pz-ban" src="${ban}" alt="">`:''}<h2 class="tut-h" id="tutH">${esc(x.n)}</h2>${tutImg('tut_trenner','tut-tr','')}<p class="pz-meta">${esc(cat)}${x.an?' · '+esc(x.an):''}</p>${x.S.length>1?`<div class="pz-st" aria-label="Teil ${x.k+1} von ${x.S.length}">${x.S.map((_,i)=>`<span class="${i<=x.k?'on':''}"></span>`).join('')}</div>`:''}${x.intro&&x.k===0?`<p class="pz-meta">${esc(x.intro)}</p>`:''}<p class="pz-task" id="pzT">${esc(st.t)}</p>
+ <div class="tut-body">${ban?`<img class="pz-ban" src="${ban}" alt="">`:''}<h2 class="tut-h" id="tutH">${esc(x.n)}</h2><div class="tut-tr vc-modular-divider" aria-hidden="true"></div><p class="pz-meta">${esc(cat)}${x.an?' · '+esc(x.an):''}</p>${x.S.length>1?`<div class="pz-st" aria-label="Teil ${x.k+1} von ${x.S.length}">${x.S.map((_,i)=>`<span class="${i<=x.k?'on':''}"></span>`).join('')}</div>`:''}${x.intro&&x.k===0?`<p class="pz-meta">${esc(x.intro)}</p>`:''}<p class="pz-task" id="pzT">${esc(st.t)}</p>
  ${pzWidget(st,u)}${hints.map(t=>`<div class="pz-h">${t}</div>`).join('')}<p class="pz-msg ${u.ok?'ok':'bad'}" role="status" aria-live="polite">${esc(u.msg||'')}</p>
  ${u.help?`<div class="pz-help"><button class="sm" data-a="pzAlt" data-v="npc" ${x.nh===x.k?'disabled':''}>Fachkundige fragen (kostet Zeit)</button><button class="sm" data-a="pzAlt" data-v="probe" ${x.pr===x.k?'disabled':''}>Probe: ${sk} (SG ${dc})</button><button class="sm" data-a="pzAlt" data-v="umweg">Umweg nehmen</button></div>`:''}
  <p class="small mute" style="margin:0 0 6px">${x.tr.length?x.tr.length+' Versuch(e) · ':''}${h}/3 Hinweise${x.hf?' ('+x.hf+' frei)':''} · <button class="sm" data-a="pzTxt">${u.txt?'Bedienfeld':'Als Text antworten'}</button></p></div>
@@ -4466,7 +4496,7 @@ Ablauf: ${q.st.map((x,i)=>(i+1)+'. '+x).join(' ')}
 Regie: ${q.how}
 Die Haupthandlung hat noch nicht begonnen: keine Verschwörung, keine Graumäntel, keine Drahtzieher. Ist die aktuelle Stufe geschafft, setze "tutorial":"weiter" (bei der letzten Stufe stattdessen "tutorial":"bestanden"). Scheitert der Held endgültig, setze "tutorial":"abgebrochen".`}
 function tutModal(){const q=tutQ();return`<div class="tut-top">${tutImg('tut_stern','tut-ico','')}<span class="tut-prog">Tutorialquest</span><button class="tut-x" data-a="close" aria-label="Schließen"><img src="assets/ui_v2/close.webp" alt=""></button></div>
- <div class="tut-body"><h2 class="tut-h" id="tutH">${q.n}</h2>${tutImg('tut_trenner','tut-tr','')}<p class="tut-p" id="tutD">${q.kurz}</p><h3 class="rc-sub">Drei Stufen</h3><ul class="rc-list">${q.st.map(x=>`<li>${esc(x.replace(/: starte einen Kampf.*$/,''))}</li>`).join('')}</ul><p class="tut-p tut-more">Bis dahin kannst du den Alltag so lange erleben, wie du möchtest. Mit bestandener Prüfung beginnt die Haupthandlung.</p></div>
+ <div class="tut-body"><h2 class="tut-h" id="tutH">${q.n}</h2><div class="tut-tr vc-modular-divider" aria-hidden="true"></div><p class="tut-p" id="tutD">${q.kurz}</p><h3 class="rc-sub">Drei Stufen</h3><ul class="rc-list">${q.st.map(x=>`<li>${esc(x.replace(/: starte einen Kampf.*$/,''))}</li>`).join('')}</ul><p class="tut-p tut-more">Bis dahin kannst du den Alltag so lange erleben, wie du möchtest. Mit bestandener Prüfung beginnt die Haupthandlung.</p></div>
  <div class="tut-act"><button class="tut-b gold" data-a="tutGo">Bereit</button><button class="tut-b dark" data-a="close">Noch nicht</button></div>`}
 function prologOffers(){const P=PRO();if(S.combat||!S.hero)return[];const q=tutQ();
  if(P.phase==='alltag'&&(P.retry||0)<=S.day)return[`<button class="opt" data-a="tutQ" style="border-color:var(--gold)"><span><b>★ Tutorialquest: ${q.n}</b><br><span class="small mute">Startet erst, wenn du bereit bist. Danach beginnt die Haupthandlung.</span></span></button>`];
@@ -4516,7 +4546,7 @@ ${(()=>{const r=repeatWatch();return(r.phrases.length?'Diese Wendungen hast du z
 function recapModal(){const st=STY(),{a,act}=arcNow();const ch=(S.chapters||[]).slice(-1)[0];const lastDm=S.log.filter(e=>e.who==='dm'&&e.text).slice(-1)[0];const open=st.threads.filter(t=>!t.done).slice(-3);
  const q=lastDm?lastDm.text.split(/\n\n/).slice(-1)[0]:'';
  return`<div class="tut-top">${tutImg('ui_ico_chronik','tut-ico','')}<span class="tut-prog">${ch?'Kapitel '+ch.n:'Rückblick'}</span><button class="tut-x" data-a="close" aria-label="Rückblick schließen"><img src="assets/ui_v2/close.webp" alt=""></button></div>
- <div class="tut-body"><h2 class="tut-h" id="tutH">Was bisher geschah</h2>${tutImg('tut_trenner','tut-tr','')}
+ <div class="tut-body"><h2 class="tut-h" id="tutH">Was bisher geschah</h2><div class="tut-tr vc-modular-divider" aria-hidden="true"></div>
  ${ch?`<p class="rc-ch">${esc(ch.t)}</p>`:''}<p class="tut-p" id="tutD"><b class="rc-arc">${esc(a.t)}</b>${act?`<br><span class="rc-act">Akt ${st.arc.act+1}: ${esc(act.n)}</span> <span class="rc-goal">· ${esc(act.goal)}</span>`:''}</p>
  ${S.memory.length?`<ul class="rc-list">${S.memory.slice(-4).map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
  ${S.srt&&S.srt.on&&U.srt&&U.srt.sc[S.srt.cur]?`<p class="small">Aktuelles Kapitel: ${esc(U.srt.sc[S.srt.cur].q)} – ${esc(U.srt.qt[U.srt.sc[S.srt.cur].q]||'')}${(S.srt.ev||[]).length?` · ${S.srt.ev.length} gesicherte Befunde`:''}</p>`:''}
@@ -4857,7 +4887,7 @@ function npcInfoModal(n){const v=S.npcs[n];if(!v)return'';const pr=(v.praef||[])
 function itemPic(def){const d=IT[def];if(d.k==='unter'){if(!(S.mature||d.jf||bodyG()==='m'))return null;const g=bodyG();return(g==='w'&&window.VC_ASSETS?.uw[def])||(d.uwk&&imgUrl(d.uwk+'_'+g))||(d.uw&&imgUrl('char_uw_'+d.uw+'_'+g))||null}return globalThis.VC_RC11_ASSETS?.itemPath(def)||imgUrl('item_'+def)||(d.img&&imgUrl('item_'+d.img))||null}
 function itemInfoModal(def){const d=IT[def];if(!d)return'';const own=S.inv.items.filter(i=>i.def===def);const it=own[0]||Object.assign(makeItem(def,0),{bonus:{dmg:0,ac:0},q:undefined,aff:[],prop:null});const lines=itemLines(it,M());const pic=itemPic(def);const kind=KINDN[d.k]||'Gegenstand';
  return`<div class="tut-top"><span class="ii-ico" style="background:${itemColor(it)}">${ico(def,'#06201f',28)}</span><span class="tut-prog">${kind}</span><button class="tut-x" data-a="close" aria-label="Schließen"><img src="assets/ui_v2/close.webp" alt=""></button></div>
- <div class="tut-body"><h2 class="tut-h" id="tutH">${esc(own[0]?itemName(own[0]):d.n)}</h2>${tutImg('tut_trenner','tut-tr','')}
+ <div class="tut-body"><h2 class="tut-h" id="tutH">${esc(own[0]?itemName(own[0]):d.n)}</h2><div class="tut-tr vc-modular-divider" aria-hidden="true"></div>
  ${pic?`<div class="ii-pic${d.k==='unter'?' fig':''}"><img src="${pic}" alt="Bild: ${esc(d.n)}"></div>`:''}
  <p class="tut-p ii-meta" id="tutD">${own.length?`Im Besitz${own.length>1?' ('+own.length+'×)':''} · ${RAR[it.rar][0]}`:'Nicht im Besitz'}${(d.tags||[]).length?' · '+esc(d.tags.join(', ')):''}</p>
  ${lines.length?`<ul class="rc-list">${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</div>
@@ -5062,7 +5092,7 @@ function tutEx(k){
  return''}
 function tourModal(){const n=TOUR.length,i=clamp(U.tourI||0,0,n-1),t=TOUR[i],x=TOURX[i]||{lead:t[1]},last=i>=n-1,pad=v=>String(v).padStart(2,'0');
  return`<div class="tut-top">${x.ico?tutImg(x.ico,'tut-ico',''):''}<span class="tut-prog" aria-label="Schritt ${i+1} von ${n}">${pad(i+1)} / ${pad(n)}</span><button class="tut-x" data-a="close" aria-label="Einführung schließen"><img src="assets/ui_v2/close.webp" alt=""></button></div>
- <div class="tut-body"><h2 class="tut-h" id="tutH">${t[0]}</h2>${tutImg('tut_trenner','tut-tr','')}<p class="tut-p" id="tutD">${x.lead}</p>${x.ex?tutEx(x.ex):''}${x.more?`<p class="tut-p tut-more">${x.more}</p>`:''}</div>
+ <div class="tut-body"><h2 class="tut-h" id="tutH">${t[0]}</h2><div class="tut-tr vc-modular-divider" aria-hidden="true"></div><p class="tut-p" id="tutD">${x.lead}</p>${x.ex?tutEx(x.ex):''}${x.more?`<p class="tut-p tut-more">${x.more}</p>`:''}</div>
  <div class="tut-act">${last?'<button class="tut-b gold" data-a="close">Los geht’s</button>':'<button class="tut-b gold" data-a="tourNext">Weiter</button>'}<button class="tut-b dark" data-a="close">Überspringen</button></div>`}
 function panOpen(html,desc){U.tutRet=U.tutRet||document.activeElement;modal(html);const m=$('#modal'),b=$('#mbox');m.classList.add('tut');b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-labelledby','tutH');if(desc)b.setAttribute('aria-describedby',desc);const f=b.querySelector('.tut-b.gold');f&&f.focus({preventScroll:true});const bd=b.querySelector('.tut-body');if(bd){const up=()=>bd.classList.toggle('more',bd.scrollTop+bd.clientHeight<bd.scrollHeight-4);up();bd.addEventListener('scroll',up,{passive:true})}}
 function tutOpen(){panOpen(tourModal(),'tutD')}

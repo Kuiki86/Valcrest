@@ -1,0 +1,36 @@
+{
+  "source": "Valcrest_UI_Modulassets.zip",
+  "notes": "Runtime derivatives from original rendered WebP masters. Resized WebP quality 80–85; original lossless masters retained in source ZIP. Rail mirrored for repeat; vertical rotated before encoding. Centerpiece cropped from rendered divider.",
+  "assets": [
+    {
+      "file": "panel_corner_runtime.webp",
+      "sha": "1c0d7c338e106ab418a80826b544eb01cca30d5e",
+      "width": 120,
+      "height": 115
+    },
+    {
+      "file": "panel_edge_h_runtime.webp",
+      "sha": "2e49e2774984216d2e6a7f28acaa9a6a8c2122f7",
+      "width": 96,
+      "height": 12
+    },
+    {
+      "file": "panel_edge_v_runtime.webp",
+      "sha": "bd8fd01c1849354c3f34801c6e7bd1c3d8cb6ee2",
+      "width": 12,
+      "height": 96
+    },
+    {
+      "file": "divider_plain_runtime.webp",
+      "sha": "73db9d323e03bcd10b73ff6db3bf611b83fbb742",
+      "width": 128,
+      "height": 4
+    },
+    {
+      "file": "divider_crystal_center_runtime.webp",
+      "sha": "2c6a6ed224449d30fc5abeb796ddd1bc4da71a54",
+      "width": 112,
+      "height": 63
+    }
+  ]
+}
