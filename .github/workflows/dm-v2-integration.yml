@@ -21,6 +21,26 @@ jobs:
       - run: node tests/dm-v2-usage-stress.cjs
       - run: node tests/dm-v2-host-api.cjs
       - run: node tests/dm-v2-host-sample.cjs
+      - run: node tests/dm-v40-quality-test.cjs
+      - name: Generate actual host quality benchmark
+        run: |
+          node tests/dm-v2-capture-prompts.cjs /tmp/dm-v40-fixtures.json
+          node tests/dm-v40-quality-export.cjs /tmp/dm-v40-fixtures.json /tmp/dm-v40-quality
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valcrest-v40-quality-requests
+          path: |
+            /tmp/dm-v40-quality/requests.jsonl
+            /tmp/dm-v40-quality/README.md
+            /tmp/dm-v40-quality/responses.jsonl
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valcrest-v40-quality-answer-key
+          path: /tmp/dm-v40-quality/private-key.json
+          retention-days: 14
+          if-no-files-found: error
   chromium:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
