@@ -5,6 +5,7 @@ on:
       - integration/rc11-r9-3-9-browser
       - ui/integration-main-v2
       - integration/rc11-r9-4-gameflow
+      - integration/rc11-r9-4-victory
     paths:
       - 'index.html'
       - 'data/**'
