@@ -21,3 +21,23 @@ jobs:
       - run: node tests/dm-v2-usage-stress.cjs
       - run: node tests/dm-v2-host-api.cjs
       - run: node tests/dm-v2-host-sample.cjs
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Run offline browser smoke
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/valcrest-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:8765/index.html; then break; fi
+            sleep 1
+          done
+          node tests/dm-v40-browser.cjs
