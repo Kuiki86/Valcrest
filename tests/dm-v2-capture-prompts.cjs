@@ -680,5 +680,24 @@ for(const f of sandbox.captureResult){
  assert(hits>0,'V3.4 contract benchmark exercised zero rules');
  console.log('V3.4 mechanical contract hits: '+hits);
 }
+// V3.5 shadow routing: exhaustive explicit risk combinations.
+{
+ const {route,ranks}=require('./dm-v35-routing.cjs');
+ const keys=['combat','heist','rival','dueConsequences','irreversible','canonicalDecision','relationshipTransition'];
+ let count=0;
+ for(const current of Object.keys(ranks))for(let mask=0;mask<128;mask++){
+  const ctx={manual:false,settled:true,...Object.fromEntries(keys.map((k,i)=>[k,!!(mask&(1<<i))]))};
+  const r=route(current,ctx);
+  assert(ranks[r.tier]>=ranks[current]);
+  assert.equal(r.tier,mask?'complex':current);
+  assert.equal(route(current,{...ctx,manual:true}).tier,current);
+  count++;
+ }
+ const safe={manual:false,settled:true,...Object.fromEntries(keys.map(k=>[k,false]))};
+ assert.equal(route('quick',{...safe,settled:false}).tier,'default');
+ for(const k of keys){const c={...safe};delete c[k];assert.equal(route('quick',c).tier,'default');}
+ assert.throws(()=>route('invalid',safe));
+ console.log('V3.5 exhaustive routing: '+count+' risk combinations passed; manual overrides preserved');
+}
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
