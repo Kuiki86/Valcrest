@@ -380,6 +380,11 @@ for(const f of sandbox.captureResult){
  const v22ctx={canon:Array.from(f.canon_context),quests:Array.from(f.quest_context),query:f.query,npcOriginal:f.npc_original,npcReplacement:f.npc_replacement};
  const v22=combineV22(combined.prompt,v22ctx);
  f.v22_conservative=v22.conservative;f.v22_extended=v22.extended;f.v22_diagnostics=v22.diagnostics;
+ const runtime=require('../data/dm-v22-prompt.js');
+ const rt=runtime.compose(f.candidate,{due:Array.from(f.due),canon:Array.from(f.canon_context)},true);
+ assert.equal(rt.prompt,v22.conservative.length<f.candidate.length?v22.conservative:f.candidate,'Runtime parity '+f.id);
+ assert.equal(runtime.compose(f.candidate,{},false).prompt,f.candidate);
+ assert.equal(runtime.compose(rt.prompt,{due:Array.from(f.due),canon:Array.from(f.canon_context)},true).prompt,rt.prompt);
  assert.deepEqual(combineV22(combined.prompt,v22ctx),v22);
  assert.equal(combineV22(v22.conservative,{}).conservative,v22.conservative);
  assert.equal(combineV22(v22.extended,v22ctx).extended,v22.extended);
