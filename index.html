@@ -1171,6 +1171,23 @@ button.ibtn,.figturn,.vc-uw-cycle>button{background:#102b32 url('assets/ui_v2/im
 .vc-active-bonuses{background:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp') center top/auto 2px repeat-x}
 .vc-inventory-layout .bag:focus-within{outline-offset:2px}
 </style>
+
+<style id="vc-ui-v2-filigran-detail">
+/* Detail modules: decorative layers never consume pointer events. */
+.vc-figure-preview .figstage{border:1px solid #9a8050;background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp');background-position:top,bottom,left,right;background-size:auto 2px,auto 2px,2px auto,2px auto;background-repeat:repeat-x,repeat-x,repeat-y,repeat-y}
+.vc-figure-preview .figstage:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:url('assets/ui_v2/imported/filigran-qa2/inner_corner.webp') left top/36px auto no-repeat}
+.vc-inline-item>.card{border-color:#9a8050;background-image:url('assets/ui_v2/imported/filigran-qa2/inner_corner.webp');background-position:top left;background-size:28px auto;background-repeat:no-repeat}
+.vc-active-bonuses{background-image:url('assets/ui_v2/imported/filigran-qa2/divider_crystal.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp');background-position:center top,center top 5px;background-size:56px auto,auto 2px;background-repeat:no-repeat,repeat-x;padding-top:16px}
+.vc-inventory-layout .bag .cell.vc-synergy-target:not(.oc) .vc-synergy-star{visibility:visible;text-shadow:none}
+.vc-inventory-layout .bag .cell.sel:focus-visible{outline:2px solid #7ad8d8}
+@supports selector(::-webkit-scrollbar){
+ .wrap,#modal .box,.tut-body,.vc-inventory-layout .bag{scrollbar-color:auto;scrollbar-width:auto}
+ :is(.wrap,#modal .box,.tut-body,.vc-inventory-layout .bag)::-webkit-scrollbar{width:12px;height:12px}
+ :is(.wrap,#modal .box,.tut-body,.vc-inventory-layout .bag)::-webkit-scrollbar-track{background:#091e26 url('assets/ui_v2/imported/filigran-qa2/scroll_track.webp') center/100% 100% no-repeat}
+ :is(.wrap,#modal .box,.tut-body,.vc-inventory-layout .bag)::-webkit-scrollbar-thumb{background:#30545a url('assets/ui_v2/imported/filigran-qa2/scroll_thumb.webp') center/100% 100% no-repeat;border:1px solid #9a8050;border-radius:4px;min-height:32px}
+}
+@media(forced-colors:active){.vc-inventory-layout .cell.sel,.vc-inventory-layout .cell.vc-synergy-target{outline:2px solid Highlight}}
+</style>
 </head>
 <body>
 <div id="app"></div>
