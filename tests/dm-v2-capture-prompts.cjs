@@ -95,6 +95,23 @@ for(const [id,old,next] of rules){
 assert.equal(compact('Unbekannter Text').prompt,'Unbekannter Text');
 const {select}=require('./dm-v21-context.cjs');
 const {modular}=require('./dm-v21-schema.cjs');
+const {projectStory}=require('./dm-v21-story-context.cjs');
+const routine={kind:'work',settled:true,heist:false,rival:false,combat:false};
+const roster='DER HELD gehört zu Haus A. Mitschüler im eigenen Haus: Ada. Aus anderen Häusern: B: Bert, Bea.';
+const rosterModules={acadPrompt:'\n'+roster+'\nHAUSPUNKTE: unverändert'};
+const rosterPrompt=rosterModules.acadPrompt+'\nGEHEIM: unverändert';
+const projected=projectStory(rosterPrompt,routine,rosterModules);
+assert.equal(projected.mode,'routine');
+assert(projected.prompt.includes('Mitschüler im eigenen Haus: Ada.'));
+assert(projected.prompt.endsWith('HAUSPUNKTE: unverändert\nGEHEIM: unverändert'));
+assert(!projected.prompt.includes('Bert'));
+assert.equal(projectStory(projected.prompt,routine,rosterModules).prompt,projected.prompt);
+for(const key of Object.keys(routine)){
+ const missing={...routine};delete missing[key];
+ assert.equal(projectStory(rosterPrompt,missing,rosterModules).prompt,rosterPrompt);
+ assert.equal(projectStory(rosterPrompt,{...routine,[key]:key==='kind'?'free':!routine[key]},rosterModules).prompt,rosterPrompt);
+}
+assert.equal(projectStory(rosterPrompt+'\n'+roster,routine,rosterModules).mode,'full');
 const DRR=require('../data/dm-v2-drr.js');
 const {selectOlder}=require('./dm-v21-local-retrieval.cjs');
 const localCases=[
@@ -199,6 +216,10 @@ for(const f of sandbox.captureResult){
  assert.equal(modular(m.prompt).prompt,m.prompt);
  assert.equal(modular(f.contextual.replace('Weitere Felder NUR bei Bedarf: ','Unbekannte Felder: ')).applied,false);
  f.schema=m.prompt;f.schema_fields=m.fields;
+ const story=projectStory(m.prompt,f.context,f.mission_sections);
+ f.story_projected=story.prompt;f.story_projection_removed=story.removed.length;
+ if(f.context.kind!=='work')assert.equal(story.prompt,m.prompt);
+ assert.equal(projectStory(story.prompt,f.context,f.mission_sections).prompt,story.prompt);
  f.drr_probe=drrProbe(m.prompt,f.old_memory);
  if(f.drr_probe){
   const records=f.old_memory.map((text,i)=>({id:'mem'+i,text}));
