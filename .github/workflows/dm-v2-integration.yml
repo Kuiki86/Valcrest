@@ -24,6 +24,7 @@ jobs:
       - run: node tests/dm-v40-quality-test.cjs
       - run: node tests/dm-v40-response-audit-test.cjs
       - run: node tests/dm-v40-efficiency-test.cjs
+      - run: node tests/dm-v40-report-test.cjs
       - run: node tests/dm-v40-benchmark.cjs
       - name: Generate actual host quality benchmark
         run: |
