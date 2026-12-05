@@ -1,0 +1,142 @@
+{
+  "pack": "qa3",
+  "archive_sha256": "3b2121a1faa1f7e39acd582eeabfb6942bcf16dcc44f92d5fc6f9384d1b1bf26",
+  "assets": [
+    {
+      "filename": "action_cast.webp",
+      "sha256": "ddf31930ec3d16ffaf29805d8a873528f5560d134c0feaa51ae42e2013b945c6",
+      "bytes": 71704,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "action_chronik.webp",
+      "sha256": "b6a6451ab49e2d7931e4f895913f5d74cce3626b1c6693cd4d8d67fe5760206c",
+      "bytes": 66458,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "action_codex.webp",
+      "sha256": "5673131a7a733772d83760a9d335a0684612fd0c01912e634d2f4aa4673cea7a",
+      "bytes": 97276,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "action_home.webp",
+      "sha256": "a0f89097988ae91690809b8b30310bcce5a3d2966d913415f3379922378ad4d0",
+      "bytes": 72854,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "action_reveal.webp",
+      "sha256": "5316d0197cd82726c7711ff6a5992301eb5912c67077bb995c83aa2fa47e10dd",
+      "bytes": 62214,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "action_shop.webp",
+      "sha256": "c32ec4b1a522602d87661feaf5179a33e5ab2badbd4f18ece8065abfc06d64b2",
+      "bytes": 75736,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "action_short_rest.webp",
+      "sha256": "2b1efe4d414175f8ebd6633f1610daa798a803847ab957face6d7612ab2aa0b5",
+      "bytes": 68310,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "action_sleep.webp",
+      "sha256": "3173cc4c2cf72f4b1e6aadf9fa0d196d4ab603e965150b86b06436758d5b6253",
+      "bytes": 59768,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "action_talk.webp",
+      "sha256": "b6a5826d808fbc56f7319512d18cd9c74a61e000c5319d06ea4de9b1f00ade21",
+      "bytes": 58228,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "action_workshop.webp",
+      "sha256": "89a03a2752b7fc711878659b29551b39ed132c9490ba6d99b8135bbabff1a985",
+      "bytes": 83258,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "button_send.webp",
+      "sha256": "aa8903fb473ae584a8d3fe5255ca16f0a7517e2298076e4222b901d99f8ee00d",
+      "bytes": 908144,
+      "width": 1884,
+      "height": 516,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "nav_craft.webp",
+      "sha256": "e0da0cd8cacf251ca3a12f35a70495596ce1144381f4e9b421c767e265e9e17e",
+      "bytes": 71398,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "nav_hero.webp",
+      "sha256": "c2f6c89395dd7f96b4eda37b9a4539a6d1a4473eadd2fb2f02fb885543b79f48",
+      "bytes": 64780,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "nav_inv.webp",
+      "sha256": "0f4d41a88cffc5d99a78abfb7315bb3cbbd77c3d3dbeabb3f3084586bc4a596d",
+      "bytes": 76238,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "nav_map.webp",
+      "sha256": "b3c91a4356821f14adb6442f9e9a17dddf00a2dbc1bade64772529bcee3d0ae5",
+      "bytes": 74582,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "nav_spells.webp",
+      "sha256": "b91d80c568257df81581ae982574e5e697fc64bd6f8e2f859bf8c112f40e6139",
+      "bytes": 65770,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "nav_story.webp",
+      "sha256": "996983d07795d73ac1c82ab14e5457481342b258a577216a9c072ffb13ae00bd",
+      "bytes": 61282,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    }
+  ]
+}
