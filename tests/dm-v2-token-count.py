@@ -105,6 +105,16 @@ def measure(fixtures,encoding):
             p=f["drr_probe"]
             row["drr_costs"]={k:count(enc,v) for k,v in p.items()}
             row["drr_calls"]={k:len(v) if isinstance(v,list) else 1 for k,v in p.items()}
+        if "combined" in f:
+            v=count(enc,f["combined"]); recall=count(enc,f["combined_recall"])
+            row.update(combined=v,combined_recall=recall,
+                       combined_saved=a-v,combined_saved_vs_candidate=b-v,
+                       combined_recall_overhead=recall-v,
+                       combined_diagnostics=f["combined_diagnostics"])
+        if "story_projected" in f:
+            v=count(enc,f["story_projected"])
+            row.update(story_projected=v,story_projection_saved=row["schema"]-v,
+                       story_projection_removed=f["story_projection_removed"])
         rows.append(row)
         cohorts[cohort].append(row)
     if not rows: raise ValueError("No fixtures")
@@ -178,10 +188,27 @@ def measure(fixtures,encoding):
         d=report["drr_probe"]["mean_tokens"]
         extra=d["retrieval"]-d["offered"]
         report["drr_probe"]["break_even_retrieval_rate_vs_eager"]=(round((d["eager"]-d["offered"])/extra,6) if extra>0 else None)
+    combined=[r for r in rows if "combined" in r]
+    if combined:
+        if len(combined)!=len(rows): raise ValueError("Incomplete combined comparison")
+        v=sum(r["combined"] for r in combined); recall=sum(r["combined_recall"] for r in combined)
+        report.update(combined_mean=round(v/len(combined),3),
+                      combined_recall_mean=round(recall/len(combined),3),
+                      combined_reduction_vs_baseline_pct=round(100*(a-v)/a,3),
+                      combined_recall_reduction_vs_baseline_pct=round(100*(a-recall)/a,3),
+                      combined_reduction_vs_candidate_pct=round(100*(b-v)/b,3),
+                      combined_worse_cases=sum(r["combined"]>r["candidate"] for r in combined),
+                      combined_max=max(r["combined"] for r in combined),
+                      combined_diagnostics={k:sum(r["combined_diagnostics"][k] for r in combined) for k in ("rules","references","runsSaved","recalled")})
+    story=[r for r in rows if "story_projected" in r]
+    if story:
+        if len(story)!=len(rows): raise ValueError("Incomplete story comparison")
+        report.update(story_projection_saved_total=sum(r["story_projection_saved"] for r in story),
+                      story_projection_active_cases=sum(r["story_projection_removed"]>0 for r in story))
     report["cohorts"]={}
     for name,group in cohorts.items():
         stats={"cases":len(group)}
-        for variant in ("baseline","candidate","experimental","contextual","schema","memory_packed","memory_deduped","consequence_refs","id_enum_full","id_enum_without_legend"):
+        for variant in ("baseline","candidate","experimental","contextual","schema","memory_packed","memory_deduped","consequence_refs","id_enum_full","id_enum_without_legend","combined","combined_recall","story_projected"):
             if all(variant in r for r in group):
                 values=[r[variant] for r in group]
                 stats[variant+"_mean"]=round(statistics.mean(values),3)
