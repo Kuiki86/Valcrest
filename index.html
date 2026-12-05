@@ -934,7 +934,7 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
  position:absolute;inset:0;pointer-events:none;z-index:0;
  --corner:clamp(35px,8vw,60px);
  /* Straight, mirrored repeat tiles derived from the approved render. */
- background-image:url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp');
+ background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp');
  background-position:center top,center bottom,left center,right center;
  background-size:48px 6px,48px 6px,6px 48px,6px 48px;
  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
@@ -1012,7 +1012,7 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 .wrap > .card:not(.vc-inventory-layout):not(.small):not(.spc),
 .wrap > .card.map,
 #modal:not(.tut) .box {
- background-image:url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp'),var(--vc-surface-veil),var(--vc-surface-art)!important;
+ background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),var(--vc-surface-veil),var(--vc-surface-art)!important;
  background-position:center top,center bottom,left center,right center,center,center!important;
  background-size:48px 4px,48px 4px,4px 48px,4px 48px,cover,cover!important;
  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y,no-repeat,no-repeat!important;
@@ -1039,7 +1039,7 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
  border:0!important;
  border-image:none!important;
  border-radius:10px;
- background-image:url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp');
+ background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp');
  background-position:center top,center bottom,left center,right center;
  background-size:48px 4px,48px 4px,4px 48px,4px 48px;
  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
@@ -1148,6 +1148,28 @@ button.pri:not([data-a="doReset"]),button.bt-cmd.pri,#modal.tut .tut-act .tut-b.
  box-shadow:inset 0 0 0 1px #d5b67526!important;text-shadow:none!important;
 }
 button.pri:not(:disabled):hover,#modal.tut .tut-act .tut-b.gold:not(:disabled):hover{border-color:#e0c58a!important;color:#fff4d7!important}
+</style>
+
+<style id="vc-ui-v2-filigran-qa2">
+/* QA2 activation: preserve gameplay state, sizing and accessibility. */
+:root{--vc-surface-art:url('assets/ui_v2/imported/filigran-qa2/surface_texture.webp');--vc-divider-line:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp');--vc-divider-crystal:url('assets/ui_v2/imported/filigran-qa2/divider_crystal.webp');--vc-surface-edge:#9a8050}
+.vc-panel-ornaments{--corner:clamp(28px,6vw,48px);background-size:auto 3px,auto 3px,3px auto,3px auto}
+.vc-panel-ornaments i{background-image:url('assets/ui_v2/imported/filigran-qa2/outer_corner.webp');background-size:contain}
+.vc-adaptive-inventory>section:first-of-type .vc-figure-preview{position:relative;padding-top:12px}
+.vc-adaptive-inventory>section:first-of-type .vc-figure-preview:before{content:"";position:absolute;top:0;left:0;right:0;height:18px;background:url('assets/ui_v2/imported/filigran-qa2/header_crystal.webp') center/contain no-repeat;pointer-events:none}
+.vc-inventory-layout .bag{gap:0;padding:4px;border:1px solid #94784b;border-radius:4px}
+.vc-inventory-layout .bag .cell{border-radius:0}
+.vc-inventory-layout .cell:not(.oc):not(.vc-place-blocked){background:#0b252e url('assets/ui_v2/imported/filigran-qa2/slot_empty.webp') center/100% 100% no-repeat;border:0;box-shadow:none}
+.vc-inventory-layout .cell.vc-synergy-target{outline:1px solid #dfb76d;outline-offset:-2px;border:1px solid #b59658!important;box-shadow:none!important}
+.vc-inventory-layout .cell.sel{outline:2px solid #e8c77d;outline-offset:-3px;box-shadow:none!important}
+.vc-inventory-layout .cell.vc-place-blocked:not(.oc){background:#172128 url('assets/ui_v2/imported/filigran-qa2/slot_blocked.webp') center/100% 100% no-repeat}
+.figslots .vc-empty-equip{background-image:url('assets/ui_v2/imported/filigran-qa2/slot_empty.webp')}
+button.pri:not([data-a="doReset"]),button.bt-cmd.pri,#modal.tut .tut-act .tut-b.gold{background:#15383f url('assets/ui_v2/imported/filigran-qa2/button_primary.webp') center/100% 100% no-repeat!important;border:1px solid #9a8050!important;border-image:none!important;box-shadow:none!important}
+button.ghost:not([data-a="reset"]),button.bt-cmd:not(.pri),#modal.tut .tut-act .tut-b.dark{background:#102b32 url('assets/ui_v2/imported/filigran-qa2/button_secondary.webp') center/100% 100% no-repeat!important;border:1px solid #806c48!important;border-image:none!important}
+button[data-a="doReset"]{background:#351e22 url('assets/ui_v2/imported/filigran-qa2/button_danger.webp') center/100% 100% no-repeat!important;border-image:none!important;border:1px solid #95645b!important}
+button.ibtn,.figturn,.vc-uw-cycle>button{background:#102b32 url('assets/ui_v2/imported/filigran-qa2/button_square.webp') center/100% 100% no-repeat}
+.vc-active-bonuses{background:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp') center top/auto 2px repeat-x}
+.vc-inventory-layout .bag:focus-within{outline-offset:2px}
 </style>
 </head>
 <body>
