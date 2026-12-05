@@ -1,0 +1,230 @@
+{
+  "pack": "filigran-qa2",
+  "archive_sha256": "1da0c486cf4bbba2d9f1449c92b39fc48f8290c895d65394a496c9d355e9b69c",
+  "assets": [
+    {
+      "filename": "bonus_frame.webp",
+      "sha256": "a398f3173b4ef58875b28e8eea426c4f0d18896560d7543bc770eeacf2aa6042",
+      "bytes": 61678,
+      "width": 604,
+      "height": 107,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "button_active.webp",
+      "sha256": "185269153030e99aef05707fb971592ab627a9454319be29a39dd55ea176f18d",
+      "bytes": 147672,
+      "width": 876,
+      "height": 157,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "button_danger.webp",
+      "sha256": "ce7aa7a696c5ad3a85e1a1372b40eb5f9c690d8d8fcd8dc6268c36cbce6bff12",
+      "bytes": 134138,
+      "width": 863,
+      "height": 138,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "button_primary.webp",
+      "sha256": "b4b633c6c855b7c49bf30196fa16dbceb3809b3c6730b86c9ca9943b54152a12",
+      "bytes": 143632,
+      "width": 863,
+      "height": 150,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "button_secondary.webp",
+      "sha256": "5e1a5d45c6c46e55f5f36bddc1c054ab780a34ed524c7077b2ce1a24d051cf29",
+      "bytes": 116244,
+      "width": 863,
+      "height": 142,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "button_square.webp",
+      "sha256": "768f27c4bbb6a773e1e62654e2a0e3bca0bd55ad738727afe89dc6e18778019d",
+      "bytes": 41734,
+      "width": 184,
+      "height": 183,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "crest.webp",
+      "sha256": "717023912df05f5f11b31978271e93a25d468f960c47c272a045097e41c8f73e",
+      "bytes": 51246,
+      "width": 251,
+      "height": 271,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "divider_crystal.webp",
+      "sha256": "2bfe4cfd464d7300d2d856468a86241060a957916e98bb19a7621f0075750d01",
+      "bytes": 11734,
+      "width": 247,
+      "height": 43,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "divider_plain.webp",
+      "sha256": "e7fd617dced60561cf23851531f663c4d06f4e58310ef962d911fb206e634643",
+      "bytes": 19744,
+      "width": 966,
+      "height": 19,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "header_crystal.webp",
+      "sha256": "9c557b18a1c8e900abada6d70e5a85bb24331d7923f84921410ac33bc2df3d6a",
+      "bytes": 44152,
+      "width": 462,
+      "height": 98,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "inner_corner.webp",
+      "sha256": "68aa435013742c9f1822a7097647c3bef528e44ff58a63641c449f1553e4fbda",
+      "bytes": 9970,
+      "width": 134,
+      "height": 86,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "inner_edge_h.webp",
+      "sha256": "e7fd617dced60561cf23851531f663c4d06f4e58310ef962d911fb206e634643",
+      "bytes": 19744,
+      "width": 966,
+      "height": 19,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "inner_edge_v.webp",
+      "sha256": "200bbc4f9236f5415099e59ee6153fbb1cb30a0e4356cb3d39f97d4f59919e85",
+      "bytes": 20118,
+      "width": 19,
+      "height": 966,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "item_frame.webp",
+      "sha256": "7e6353681cf68653b4f0da6c6f038d037d7807b1aa8f9b82208ef5aef34656e0",
+      "bytes": 73936,
+      "width": 279,
+      "height": 266,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "outer_corner.webp",
+      "sha256": "14ab31a03b64958889a0d2361dfd41562b5cdde7d7e0d60a77027fd7d3f0c407",
+      "bytes": 25370,
+      "width": 364,
+      "height": 217,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "outer_edge_h.webp",
+      "sha256": "e7fd617dced60561cf23851531f663c4d06f4e58310ef962d911fb206e634643",
+      "bytes": 19744,
+      "width": 966,
+      "height": 19,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "outer_edge_v.webp",
+      "sha256": "200bbc4f9236f5415099e59ee6153fbb1cb30a0e4356cb3d39f97d4f59919e85",
+      "bytes": 20118,
+      "width": 19,
+      "height": 966,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "rail_h_repeat.webp",
+      "sha256": "136d6bcd2b174eb2a76dc8f529d73797df4221a0609bc72921e1aa1d6810bb2e",
+      "bytes": 2840,
+      "width": 128,
+      "height": 19,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "rail_v_repeat.webp",
+      "sha256": "17ae0d7534c050fc194b22a441f91249a66e49d2637ff27bde357f3acbc5069f",
+      "bytes": 3172,
+      "width": 19,
+      "height": 128,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "scroll_cap_bottom.webp",
+      "sha256": "db75b24b4a981940ad4eb88b9f874c3d2a73bfd1061ade9c3895baedec360d68",
+      "bytes": 11298,
+      "width": 73,
+      "height": 111,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "scroll_cap_top.webp",
+      "sha256": "4f686268a3942984c69b18e4e208fb9f79cdc691fe32307075efb2e1ea2f822f",
+      "bytes": 11386,
+      "width": 68,
+      "height": 106,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "scroll_thumb.webp",
+      "sha256": "6545f98f1eeb99ce4360d4f2bd256fbeb0673d9d6f93f4460f4ec8f2e3630026",
+      "bytes": 16832,
+      "width": 64,
+      "height": 194,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "scroll_track.webp",
+      "sha256": "29ac5bdb7f8b7470c7f3e3f3033f213077de6bef1507f8598f6d3ebef13d619d",
+      "bytes": 24808,
+      "width": 54,
+      "height": 540,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "slot_blocked.webp",
+      "sha256": "b8ec8a59db6f80bff47418e8b90bea7f6d244fc33d768eb2ff4ccc11f9688588",
+      "bytes": 40044,
+      "width": 198,
+      "height": 191,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "slot_empty.webp",
+      "sha256": "710c3659efea978460c0db96476771e747b9b4093492125713f839db9c4e3742",
+      "bytes": 41300,
+      "width": 198,
+      "height": 191,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "slot_selected.webp",
+      "sha256": "ddb8a9ef52aeadc1171ee71036552dacf997a4823fde8813650ad32dbbf4f153",
+      "bytes": 47588,
+      "width": 202,
+      "height": 199,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "slot_synergy.webp",
+      "sha256": "fb75251c24d1446cf0eb6327835507a38ef14bcc1eca386dccf9448893d96252",
+      "bytes": 52208,
+      "width": 200,
+      "height": 208,
+      "mode": "RGBA"
+    },
+    {
+      "filename": "surface_texture.webp",
+      "sha256": "dcea9fa3baafedd92ccf35a424aab1dc88e91546edb6ae880e4e885225fcbe2f",
+      "bytes": 237624,
+      "width": 638,
+      "height": 458,
+      "mode": "RGBA"
+    }
+  ]
+}
