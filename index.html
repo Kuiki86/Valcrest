@@ -1346,6 +1346,12 @@ html body #app .compose button[data-a="free"]{min-width:110px;padding:12px 20px!
 <style id="vc-selection-clear-width">
 html body #app .vc-selection-actions button[data-a="vcClearSelection"]{display:block;width:50%;max-width:50%;min-width:0;margin-inline:auto;box-sizing:border-box;align-self:center}
 </style>
+<style id="vc-story-compact-actions">
+/* Keep story shortcuts compact even when only one action is available. */
+#app .vc-action-group .tbar2{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+#app .vc-action-group .tbar2>button.tb{flex:0 1 auto;width:auto;min-width:100px;max-width:100%;min-height:44px;padding:8px 14px;box-sizing:border-box}
+#app .vc-action-group .tbar2>button.tb .vc-qa3-icon{width:28px;height:28px}
+</style>
 <style id="vc-selection-compact-actions">
 html body #app .vc-inline-item .row:has(>button){justify-content:center;align-items:center}
 html body #app .vc-inline-item .row>button{flex:0 1 auto!important;width:auto!important;max-width:100%;min-width:0;align-self:center}
