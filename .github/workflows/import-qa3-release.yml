@@ -1,0 +1,28 @@
+name: Import QA3 approved artwork
+on:
+  push:
+    branches: ['ui/qa3-icons-contextual-actions']
+    paths: ['.github/workflows/import-qa3-release.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Fetch and verify approved binary package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download ui-assets-qa2 --repo "$GITHUB_REPOSITORY" --pattern Valcrest_UI_QA3_Icons_Button.zip --output "$RUNNER_TEMP/qa3.zip"
+          python tools/import_ui_assets.py "$RUNNER_TEMP/qa3.zip" --sha256 3b2121a1faa1f7e39acd582eeabfb6942bcf16dcc44f92d5fc6f9384d1b1bf26 --count 17 --pack qa3 --apply
+      - name: Commit verified original WebP files
+        run: |
+          git add assets/ui_v2/imported/qa3
+          git -c user.name="Valcrest asset importer" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Import approved 17 QA3 binary graphics"
+          git push origin HEAD:ui/qa3-icons-contextual-actions
