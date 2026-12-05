@@ -787,5 +787,25 @@ for(const f of sandbox.captureResult){
  }
  console.log('V3.6 retrieval: 39 host fixtures, explicit graph/ID probes and 10000-record stress');
 }
+// V3.7-4.0: combined offline candidate and fail-closed release contract.
+{
+ const {dedupeContracts,combine,releaseGate}=require('./dm-v39-combined.cjs');
+ const p='world\nANTWORTFORMAT (JSON):\nrule\nrule\nplayer\nplayer';
+ assert.deepEqual(dedupeContracts(p,['rule']),{prompt:'world\nANTWORTFORMAT (JSON):\nrule\nplayer\nplayer',removed:1});
+ assert.equal(dedupeContracts(p,[]).prompt,p);
+ const required=['offlineRegression','noCriticalLoss','modelQuality','browserIntegration','providerUsage','rollbackVerified'];
+ const all=Object.fromEntries(required.map(k=>[k,true]));
+ assert(releaseGate(all).eligible);
+ for(const k of required)assert(!releaseGate({...all,[k]:false}).eligible);
+ assert(!releaseGate({}).eligible);
+ for(const f of sandbox.captureResult){
+  const c=combine(f,{enabled:true}),r=combine(f,{enabled:true,recall:true});
+  assert.equal(c.tier,f.routing_host);assert.equal(r.tier,f.routing_host);
+  assert.equal(combine(f).prompt,f.baseline);
+  assert.equal(c.prompt,f.v34_prompt);assert.equal(r.prompt,f.v36_prompt);
+  f.v39_prompt=c.prompt;f.v39_recall=r.prompt;
+ }
+ console.log('V3.9 combined: 39 fixtures; V4.0 release gate fail-closed');
+}
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
