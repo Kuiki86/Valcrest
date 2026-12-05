@@ -23,6 +23,8 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
    const el=page.locator(selector).first();await el.waitFor({state:'visible'});
    const bg=await el.evaluate(e=>getComputedStyle(e).backgroundImage);
    assert(bg.includes('filigran-qa2/'+asset),name+' missing QA2 skin: '+bg);
+   const loaded=await page.evaluate(async asset=>{const im=new Image();im.src='assets/ui_v2/imported/filigran-qa2/'+asset;await im.decode();return im.naturalWidth>0},asset);
+   assert(loaded,name+' asset failed to decode');
    await page.screenshot({path:out+'/'+width+'x'+height+'-'+name+'.png',animations:'disabled',timeout:20000});
    console.log('PASS',width,height,name);
   };
@@ -32,10 +34,8 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   await page.evaluate(()=>window.__qa2.init());
   for(const view of ['story','map','inv','spells','craft','hero','book']){
    await page.evaluate(v=>window.__qa2.view(v),view);
-   await check(view,'nav.tabs button.on','button_primary.webp').catch(async e=>{
-     if(view!=='book')throw e;
-     await check(view,'nav.tabs','rail_h_repeat.webp');
-   });
+   if(view==='book')await check(view,'nav.tabs','rail_h_repeat.webp');
+   else await check(view,'nav.tabs button.on','button_primary.webp');
   }
   for(const tab of ['werte','figur','talente','welt','opt']){
    await page.evaluate(t=>window.__qa2.hero(t),tab);
@@ -43,6 +43,9 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
    if(await active.count())await check('hero-'+tab,'.htabs button.on','button_primary.webp');
    else throw Error('missing hero tab '+tab);
   }
+  await page.evaluate(()=>window.__qa2.hero('figur'));
+  await check('character-frame','.vc-panel-ornaments i','outer_corner.webp');
+  await check('inventory-slot','.vc-inventory-layout .bag .cell:not(.oc):not(.vc-place-blocked)','slot_empty.webp');
   await page.evaluate(()=>window.__qa2.dialog('shop'));
   await check('shop','#mbox [data-a="vcShopCat"].pri','button_primary.webp');
   await page.evaluate(()=>window.__qa2.dialog('dmx'));
