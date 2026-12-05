@@ -549,7 +549,8 @@ for(const f of sandbox.captureResult){
  assert(start>=0&&end>start,'Resource resolver anchor changed');
  const source=originalHost.slice(start,end);
  assert(source.includes('h.cu+=g')&&source.includes('h.hp=clamp')&&source.includes('h.mana=clamp'));
- const run=vm.runInContext('(function(j,state,goldPct,hpMax,manaMax){const h={...state},ch=[];const M=()=>({goldPct}),maxHp=()=>hpMax,maxMana=()=>manaMax;'+source+';return {cu:h.cu,hp:h.hp,mana:h.mana};})',sandbox);
+ const helpers=['num','clamp','fm','sg'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1,'Missing or ambiguous helper '+name);return lines[0]}).join('\n');
+ const run=vm.runInContext('(function(j,state,goldPct,hpMax,manaMax){'+helpers+'\nconst h={...state},ch=[];const M=()=>({goldPct}),maxHp=()=>hpMax,maxMana=()=>manaMax;'+source+';return {cu:h.cu,hp:h.hp,mana:h.mana};})',sandbox);
  const state={cu:1000,hp:20,mana:8,level:2};
  const cases=[
  [{geld:{gold:1,silber:2,kupfer:3},hp:4,mana:-2},0,{cu:1603,hp:24,mana:6}],
