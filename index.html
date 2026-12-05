@@ -1313,6 +1313,16 @@ nav.tabs button.on .vc-nav-glyph{color:#f3db9f}
 .hdr-home svg{border:0!important;border-radius:0!important;background:none!important}
 .hdr-home:hover svg{background:none!important;color:#f3db9f}
 </style>
+<style id="vc-frame-glimmer">
+/* QA4: no second opaque gold ring around already framed buttons. */
+#modal:not(.tut) .box button:is(.pri,.ghost):not([data-a="doReset"]):not([data-a="reset"]):not([data-a="doDelSlot"]){border-width:0!important;border-image:none!important;background-clip:border-box!important;box-shadow:none!important;outline:none!important}
+#modal:not(.tut) .box button:is(.pri,.ghost):focus-visible{outline:none!important;filter:brightness(1.19);text-decoration:underline;text-underline-offset:3px}
+#modal:not(.tut) .box button:is(.pri,.ghost):active{outline:none!important;filter:brightness(.93)}
+.vc-frame-spark{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000;overflow:hidden}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.vc-frame-spark{display:none}}
+@media(forced-colors:active){#modal:not(.tut) .box button:is(.pri,.ghost):focus-visible{outline:2px solid Highlight!important;outline-offset:2px}}
+</style>
+<script defer src="data/ui-frame-glimmer.js"></script>
 </head>
 <body>
 <div id="app"></div>
