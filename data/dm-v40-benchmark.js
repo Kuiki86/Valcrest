@@ -23,9 +23,30 @@ async function run({tasks,provider,model,send,limit=2,max=4096,previous=[],stopp
    if(!r||typeof r.text!=='string'||!r.text.trim())throw Error('Leere Antwort');
    results.push({id:t.id,provider,model,max,response:r.text,usage:r.usage||null});done.add(t.id);
   }catch(e){error=String(e?.code||'request_failed').slice(0,80);break}
-  onProgress({completed:done.size,attempts,total:78});
+  onProgress({completed:done.size,attempts,total:78,results:results.map(r=>({...r}))});
  }
  return {results,attempts,completed:done.size,error};
 }
-const api={parse,run};if(typeof module==='object'&&module.exports)module.exports=api;else root.ValcrestBenchmarkV40=api;
+// Store only the benchmark data, never provider configuration or keys.
+const storageKey='valcrest.dmV40.benchmark.v1';
+function snapshot(state){
+ const tasks=parse(state.tasks.map(t=>JSON.stringify(t)).join('\n'));
+ const provider=String(state.provider||''),model=String(state.model||'');
+ const ids=new Set(tasks.map(t=>t.id)),seen=new Set();
+ const results=state.results.map(r=>{
+  if(!ids.has(r.id)||seen.has(r.id)||r.provider!==provider||r.model!==model||r.max!==4096||typeof r.response!=='string'||!r.response.trim())throw Error('Ungültiger Zwischenstand');
+  seen.add(r.id);
+  const usage=r.usage&&typeof r.usage==='object'?Object.fromEntries(Object.entries(r.usage).filter(([k,v])=>['input','output','cacheRead','cacheWrite','reasoning','total'].includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0)):null;
+  return {id:r.id,provider,model,max:4096,response:r.response,usage};
+ });
+ return {version:1,tasks,results,provider,model};
+}
+function save(storage,state){
+ try{storage.setItem(storageKey,JSON.stringify(snapshot(state)));return true}catch(_){return false}
+}
+function restore(storage){
+ try{const raw=storage.getItem(storageKey);if(!raw)return null;const v=JSON.parse(raw);if(v.version!==1)return null;return snapshot(v)}catch(_){return null}
+}
+function clear(storage){try{storage.removeItem(storageKey);return true}catch(_){return false}}
+const api={parse,run,snapshot,save,restore,clear};if(typeof module==='object'&&module.exports)module.exports=api;else root.ValcrestBenchmarkV40=api;
 })(globalThis);
