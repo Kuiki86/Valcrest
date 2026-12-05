@@ -63,6 +63,40 @@ def stable_prefix_trials(enc,fixtures):
         result[origin]={"accepted":accepted,"cases":len(test),"stable_lines":len(stable),"baseline":stats(baseline),"candidate":stats(variants)}
     return result
 
+def quest_wire_trials(enc,fixtures):
+    """Compare actual rendered quest lines with lossless row encoding.
+    Never substitute database records absent from the host prompt.
+    """
+    result=[]
+    for f in fixtures:
+        prompt=f["v22_conservative"]
+        marker="\n\nMISSIONEN\n"
+        if prompt.count(marker)!=1: continue
+        rows=[]
+        lines=[]
+        for q in f.get("quest_context",[]):
+            line="- ["+q["id"]+"] "+q["title"]+": "+q["goal"]+(" ("+q["notes"][-1]+")" if q.get("notes") else "")
+            if "\n" in line or "\r" in line: break
+            lines.append(line)
+            rows.append([q["id"],q["title"],q["goal"],q["notes"][-1] if q.get("notes") else None])
+        if not rows or len(rows)!=len(f.get("quest_context",[])): continue
+        old=marker+"\n".join(lines)
+        if prompt.count(old)!=1: continue
+        # Require a full line boundary; never replace a partial quest block.
+        end=prompt.index(old)+len(old)
+        if end<len(prompt) and prompt[end]!="\n": continue
+        payload=compact({"fields":["id","title","goal","lastNote"],"rows":rows})
+        decoded=json.loads(payload)
+        restored=["- ["+r[0]+"] "+r[1]+": "+r[2]+(" ("+r[3]+")" if r[3] else "") for r in decoded["rows"]]
+        assert restored==lines
+        replacement=marker+"Missionsdaten (Spalten gemäß fields; lastNote ist die letzte Notiz):\n"+payload
+        candidate=prompt.replace(old,replacement,1)
+        assert candidate.replace(replacement,old,1)==prompt
+        before=len(enc.encode_ordinary(prompt));after=len(enc.encode_ordinary(candidate))
+        result.append({"id":f["id"],"quests":len(rows),"before":before,"after":after,"saved":before-after})
+    return {"eligible_cases":len(result),"improved_cases":sum(r["saved"]>0 for r in result),
+            "total_saved":sum(r["saved"] for r in result),"cases":result}
+
 def research(enc,fixtures):
     variants=("combined","cache_ordered","cache_partitioned","v22_conservative")
     cache={}
@@ -88,4 +122,4 @@ def research(enc,fixtures):
     # Edge cases for lossless table conversion.
     formats([{"id":"x","title":"Ä, \"Zitat\"","goal":"Zeile 1\nZeile 2","notes":["a;b", ""]}],["id","title","goal","notes"])
     return {"scope":"offline text only; prefix pairs are not real cache hits; table samples are not production prompts",
-            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures)}
+            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures),"quest_wire_trials":quest_wire_trials(enc,fixtures)}
