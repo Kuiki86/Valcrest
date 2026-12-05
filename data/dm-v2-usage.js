@@ -25,6 +25,22 @@ function create(options={}){
  function summary(){const measured=rows.filter(r=>r.measured);return {attempts:rows.length,measured:measured.length,unknown:rows.length-measured.length,input:measured.reduce((s,r)=>s+r.input,0),output:measured.reduce((s,r)=>s+r.output,0),total:measured.reduce((s,r)=>s+r.total,0),rows:rows.map(r=>({...r})),lifetime:{...lifetime},persistence}}
  return {beginTurn,record,summary,current:()=>active,reset(){rows.length=0;active=null;lifetime=counters();save()}};
 }
-const api={merge,create};
+function groupRows(rows){
+ const groups=new Map();
+ for(const r of rows){
+  const key=JSON.stringify([r.provider,r.model]);
+  if(!groups.has(key))groups.set(key,{provider:r.provider,model:r.model,attempts:0,measured:0,unknown:0,input:0,output:0,total:0,cacheRead:0,cacheWrite:0,cacheReported:0});
+  const g=groups.get(key);g.attempts++;
+  if(r.measured){g.measured++;g.input+=r.input;g.output+=r.output;g.total+=r.total;}else g.unknown++;
+  if(valid(r.cacheRead)||valid(r.cacheWrite)){g.cacheReported++;g.cacheRead+=valid(r.cacheRead)?r.cacheRead:0;g.cacheWrite+=valid(r.cacheWrite)?r.cacheWrite:0}
+ }
+ return [...groups.values()].sort((a,b)=>b.total-a.total||a.provider.localeCompare(b.provider)||a.model.localeCompare(b.model));
+}
+function csvRows(rows){
+ const fields=['turn','provider','model','status','measured','input','output','total','reasoning','cacheRead','cacheWrite','chars'];
+ const cell=v=>{if(v==null)return '';let s=String(v);if(typeof v==='string'&&/^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ return '\uFEFF'+[fields.join(';'),...rows.map(r=>fields.map(k=>cell(r[k])).join(';'))].join('\r\n')+'\r\n';
+}
+const api={merge,create,groupRows,csvRows};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.ValcrestUsage=api;
 })(globalThis);
