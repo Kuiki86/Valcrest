@@ -97,7 +97,7 @@ for(const origin of ['gosse','novize','knappe']){
   const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
   if(!base.length)throw Error('Empty host prompt');
   if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
-  result.push({id:origin+'-'+label,cohort:label==='long-save'?'long-save':label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,query:action.text||'',retrieval_context:[DIST[S.loc]?.n,S.talk?.n,...S.quests.filter(q=>!q.done).map(q=>q.title+' '+q.goal),...STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>c.t)].filter(x=>typeof x==='string'),old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
+  result.push({id:origin+'-'+label,cohort:label==='long-save'?'long-save':label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,query:action.text||'',retrieval_context:[DIST[S.loc]?.n,S.talk?.n,...S.quests.filter(q=>!q.done).map(q=>q.title+' '+q.goal),...STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>c.t)].filter(x=>typeof x==='string'),quest_context:S.quests.filter(q=>!q.done).map(q=>({id:q.id,title:q.title,goal:q.goal,notes:q.notes||[]})),old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
 globalThis.captureResult=result;
@@ -263,6 +263,13 @@ for(const f of sandbox.captureResult){
  assert.equal(p.world+p.origin+restoredRules.join('\n')+p.tail,combined.prompt);
  assert.equal(partition(partitioned.prompt).prompt,partitioned.prompt);
  assert(p.dynamic.some(l=>l.startsWith('- Aktuelles Kapitel:')));
+ const {projectQuests}=require('./dm-v22-quest-context.cjs');
+ const qp=projectQuests(combined.prompt,Array.from(f.quest_context),f.query);
+ f.quest_projected=qp.prompt;f.quest_compact_count=qp.compactCount;
+ if(qp.applied){
+  for(const q of f.quest_context)assert(qp.prompt.includes('['+q.id+'] '+q.title));
+  assert.equal(projectQuests(qp.prompt,Array.from(f.quest_context),f.query).prompt,qp.prompt);
+ }
  f.cache_partitioned=partitioned.prompt;f.cache_dynamic_rules=p.dynamic.length;
  assert.equal(f.candidate,original);
  assert(combined.withRecall.startsWith(combined.prompt));
