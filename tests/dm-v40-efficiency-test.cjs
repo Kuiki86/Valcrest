@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),{efficiency}=require('./dm-v40-efficiency.cjs');
+const tasks=Array.from({length:39},(_,i)=>[1,2].map(n=>({id:i.toString(16).padStart(16,'0')+'-'+n,prompt:'fixture '+i+' '+n,modelTier:'default'}))).flat();
+const raw=tasks.map(t=>JSON.stringify(t)).join('\n');
+const key=tasks.map((t,i)=>({id:t.id,scenario:'s'+Math.floor(i/2),variant:i%2?'candidate':'baseline',promptSha256:crypto.createHash('sha256').update(t.prompt).digest('hex')}));
+const rows=['a','b'].flatMap(model=>tasks.map((t,i)=>({id:t.id,provider:'mock',model,max:4096,response:'test',usage:{input:i%2?70:100,output:i%2?30:20,cacheRead:0,total:i%2?100:120}})));
+const result=efficiency(raw,key,rows),m=result.models[0].metrics;
+assert(result.readyForBlindScoring);assert(!result.productionEligible);
+assert.equal(m.input.savedPct,30);assert.equal(m.input.saved,1170);assert.equal(m.output.savedPct,-50);
+assert.equal(m.cacheRead.saved,0);assert.equal(m.cacheRead.savedPct,null);assert.equal(m.reasoning.pairs,0);assert.equal(m.reasoning.saved,null);
+const missing=rows.map((r,i)=>i===0?{...r,usage:{output:20}}:r);
+const partial=efficiency(raw,key,missing).models[0].metrics.input;assert.equal(partial.pairs,38);assert.equal(partial.baseline,3800);assert(!partial.fullCoverage);
+assert.equal(efficiency(raw,key,rows.slice(1)).models[0].metrics.input.pairs,38);
+assert.throws(()=>efficiency(raw,key,[...rows,rows[0]]));
+console.log('Paired efficiency: savings, increases, zero denominators, missing counters and incomplete pairs verified (synthetic only).');
