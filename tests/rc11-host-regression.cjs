@@ -111,6 +111,8 @@ function run(host,rules){
  check("RC11 legendary ammunition and acquisition isolation",()=>rc.ids.filter(id=>/^IX-F/.test(id)).every(id=>!rc.canAcquire(id)&&!!armorIT[id].ammo===["IX-F04","IX-F05","IX-F11"].includes(id)));
  check("RC11 all 30 artifact definitions preserve canonical geometry rarity and price",()=>{const ids=rc.ids.filter(id=>/^IX-C/.test(id));return ids.length===30&&ids.every(id=>{const d=rc.get(id),it=armorIT[id];return it&&it.k==="werkzeug"&&it.tags.includes("Artefakt")&&it.fixed&&it.rc11&&it.fr===d.rarityIndex&&JSON.stringify(it.sh)===JSON.stringify(d.rectangularFootprint)&&Math.abs(it.v*50*[1,2,4,8,16][it.fr]-d.priceCopper)<1e-8})});
  check("RC11 artifact production acquisition remains locked",()=>rc.ids.filter(id=>/^IX-C/.test(id)).every(id=>!rc.canAcquire(id)));
+ check("RC11 ten narrative tools preserve canonical geometry rarity and price",()=>{const ids=rc.ids.filter(id=>/^IX-H/.test(id));return ids.length===10&&ids.every(id=>{const d=rc.get(id),it=armorIT[id];return it&&it.k==="werkzeug"&&it.tags.includes("Werkzeug")&&!it.tags.includes("Hextech")&&it.fixed&&it.rc11&&it.fr===d.rarityIndex&&JSON.stringify(it.sh)===JSON.stringify(d.rectangularFootprint)&&Math.abs(it.v*50*[1,2,4,8,16][it.fr]-d.priceCopper)<1e-8})});
+ check("RC11 narrative acquisition remains locked",()=>rc.ids.filter(id=>/^IX-H/.test(id)).every(id=>!rc.canAcquire(id)));
  results.stress=stats;
 
  return results;
