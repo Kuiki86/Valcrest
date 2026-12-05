@@ -527,5 +527,19 @@ for(const f of sandbox.captureResult){
 
  assert.throws(()=>catalog([quests[0],quests[0]],[]));
 }
+// V3.3: basic output envelope, full detailed game rules remain in prompt.
+{
+ const {validate,candidate}=require('./dm-v33-output-contract.cjs');
+ assert(validate({narration:'Der Held wartet.',options:[],combat:{enemies:[]}}));
+ assert(validate({narration:'Eine Wahl.',options:[{text:'Ich warte',check:null},{text:'Ich frage',check:{skill:'Überzeugen',dc:15}},{text:'Ich gehe',gesperrt:'Tor verschlossen'}]}));
+ for(const bad of [null,[],{}, {narration:'',options:[]},{narration:'x',options:{}},{narration:'x',options:[{}]},{narration:'x',options:[{text:'x',check:[]}]},{narration:'x',options:[{text:'x',gesperrt:1}]}])assert(!validate(bad));
+ let applied=0;
+ for(const f of sandbox.captureResult){
+  const c=candidate(f.v22_conservative);
+  f.v33_prompt=c.prompt;f.v33_schema=c.schema;
+  if(c.applied){applied++;assert.equal(c.prompt.replace('ANTWORTFORMAT (JSON): null/leere Felder, 0, false weglassen.','ANTWORTFORMAT (JSON): narration, options Pflicht; null/leere Felder, 0, false weglassen.'),f.v22_conservative);}
+ }
+ assert(applied>0,'V3.3 benchmark exercised zero prompts');
+}
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
