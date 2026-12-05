@@ -130,6 +130,10 @@ def measure(fixtures,encoding):
         if "scene_packed" in f:
             v=count(enc,f["scene_packed"])
             row.update(scene_packed=v,scene_packed_saved=row["combined"]-v,scene_packed_lines=f["scene_packed_lines"])
+        for variant, diagnostic in (("canon_referenced","canon_references"),("contract_compact","contract_rules")):
+            if variant in f:
+                v=count(enc,f[variant])
+                row.update({variant:v,variant+"_saved":row["combined"]-v,diagnostic:len(f[diagnostic]) if isinstance(f[diagnostic],list) else f[diagnostic]})
         rows.append(row)
         cohorts[cohort].append(row)
     if not rows: raise ValueError("No fixtures")
@@ -271,12 +275,21 @@ def measure(fixtures,encoding):
                       scene_packed_active_cases=sum(r["scene_packed_lines"]>0 for r in scenes),
                       scene_packed_lines_total=sum(r["scene_packed_lines"] for r in scenes),
                       scene_packed_worse_cases=sum(r["scene_packed_saved"]<0 for r in scenes))
+    for variant, diagnostic in (("canon_referenced","canon_references"),("contract_compact","contract_rules")):
+        subset=[r for r in rows if variant in r]
+        if subset:
+            if len(subset)!=len(rows): raise ValueError("Incomplete "+variant+" comparison")
+            report.update({variant+"_mean":round(statistics.mean(r[variant] for r in subset),3),
+                           variant+"_saved_total":sum(r[variant+"_saved"] for r in subset),
+                           variant+"_active_cases":sum(r[diagnostic]>0 for r in subset),
+                           variant+"_changes_total":sum(r[diagnostic] for r in subset),
+                           variant+"_worse_cases":sum(r[variant+"_saved"]<0 for r in subset)})
     report["cache_prefix_probe"]=prefix_report
     report["cache_prefix_note"]="Exact shared token prefixes across synthetic same-origin prompts; diagnostic only, not actual cache hits."
     report["cohorts"]={}
     for name,group in cohorts.items():
         stats={"cases":len(group)}
-        for variant in ("baseline","candidate","experimental","contextual","schema","memory_packed","memory_deduped","consequence_refs","id_enum_full","id_enum_without_legend","combined","combined_recall","story_projected","quest_projected","scene_packed"):
+        for variant in ("baseline","candidate","experimental","contextual","schema","memory_packed","memory_deduped","consequence_refs","id_enum_full","id_enum_without_legend","combined","combined_recall","story_projected","quest_projected","scene_packed","canon_referenced","contract_compact"):
             if all(variant in r for r in group):
                 values=[r[variant] for r in group]
                 stats[variant+"_mean"]=round(statistics.mean(values),3)
