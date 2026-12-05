@@ -1,0 +1,93 @@
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const context=await browser.newContext();
+  // Only local static server is allowed. No provider or remote asset requests.
+  await context.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:8765'?route.continue():route.abort());
+  const page=await context.newPage();
+  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+  await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
+  const open=()=>page.locator('[data-a="dmxOpen"]').first().click({timeout:30000});
+  const toggle=page.locator('#mbox [data-a="dmxV40"]');
+  await open();await toggle.waitFor({state:'visible'});
+  assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+  assert.equal(await page.evaluate(()=>typeof globalThis.ValcrestPromptV40?.compose),'function');
+  await toggle.click();assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('valcrest.dmV40.prompt')),'1');
+  await page.reload({waitUntil:'domcontentloaded'});await open();
+  assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+  await toggle.click();assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+  await page.reload({waitUntil:'domcontentloaded'});await open();
+  assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('valcrest.dmV40.prompt')),'0');
+  const bench=()=>page.locator('#mbox [data-a="dmxBenchOpen"]').click();
+  const raw=Array.from({length:39},(_,i)=>[1,2].map(n=>JSON.stringify({id:i.toString(16).padStart(16,'0')+'-'+n,prompt:'Synthetic '+i+' '+n,modelTier:'default'}))).flat().join('\n');
+  await bench();
+  await page.locator('#v40BenchFile').setInputFiles({name:'requests.jsonl',mimeType:'text/plain',buffer:Buffer.from(raw)});
+  await page.locator('#v40BenchStatus').filter({hasText:'geladen und gespeichert'}).waitFor();
+  await page.reload({waitUntil:'domcontentloaded'});await open();await bench();
+  await page.locator('#v40BenchStatus').filter({hasText:'wiederhergestellt'}).waitFor();
+  assert.ok((await page.locator('#mbox').innerText()).includes('78/78 Anfragen geladen'));
+  // Intercept the exact provider endpoint; no request is forwarded to the network.
+  const calls=[];let failNext=false;
+  await context.route('https://api.openai.com/v1/chat/completions',async route=>{
+    const body=route.request().postDataJSON();calls.push(body);
+    if(failNext){failNext=false;await route.fulfill({status:429,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({error:{message:'mock rate limit'}})});return}
+    await route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({choices:[{message:{content:'mock response'},finish_reason:'stop'}],usage:{prompt_tokens:10,completion_tokens:2,total_tokens:12}})});
+  });
+  await page.evaluate(()=>localStorage.setItem('valcrest-dm',JSON.stringify({prov:'openai',key:'sk-test-only',models:{default:'gpt-5-mini'},fx:{noStream:true}})));
+  await page.reload({waitUntil:'domcontentloaded'});await open();await bench();
+  const run=async n=>{
+    page.once('dialog',d=>d.accept());await page.locator('[data-a="dmxBenchRun"]').click();
+    await page.locator('#v40BenchStatus').filter({hasText:n+'/78 Antworten lokal gespeichert'}).waitFor();
+  };
+  // A second tab holding the same origin lock must block all provider calls.
+  const second=await context.newPage();
+  await second.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
+  await second.evaluate(()=>{
+    window.lockHeld=false;
+    navigator.locks.request('valcrest-benchmark-v40',()=>new Promise(resolve=>{window.releaseBenchLock=resolve;window.lockHeld=true}));
+  });
+  await second.waitForFunction(()=>window.lockHeld===true);
+  await page.locator('[data-a="dmxBenchRun"]').click();
+  await page.locator('#v40BenchStatus').filter({hasText:'anderen Tab aktiv'}).waitFor();
+  assert.equal(calls.length,0);
+  await second.evaluate(()=>window.releaseBenchLock());
+  await second.close();
+  await run(2);
+  assert.equal(calls.length,2);
+  // A stale tab must refresh rather than replace newer persisted responses.
+  const stale=await context.newPage();
+  await stale.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
+  await stale.locator('[data-a="dmxOpen"]').first().click();
+  await stale.locator('#mbox [data-a="dmxBenchOpen"]').click();
+  await page.reload({waitUntil:'domcontentloaded'});await open();await bench();
+  assert.ok((await page.locator('#mbox').innerText()).includes('2/78 Antworten'));
+  await run(4);
+  assert.equal(calls.length,4);
+  await stale.locator('[data-a="dmxBenchRun"]').click();
+  await stale.locator('#v40BenchStatus').filter({hasText:'aus anderem Tab aktualisiert'}).waitFor();
+  assert.ok((await stale.locator('#mbox').innerText()).includes('4/78 Antworten'));
+  assert.equal(calls.length,4);await stale.close();
+  assert.equal(new Set(calls.map(x=>x.messages[0].content)).size,4);
+  assert.ok(calls.every(x=>x.model==='gpt-5-mini'&&x.max_completion_tokens===4096));
+  assert.equal(await page.locator('#v40BenchFile').isDisabled(),true);
+  failNext=true;page.once('dialog',d=>d.accept());await page.locator('[data-a="dmxBenchRun"]').click();
+  await page.locator('#v40BenchStatus').filter({hasText:'Anbieterfehler:'}).waitFor();
+  assert.equal(calls.length,5);
+  assert.equal(await page.evaluate(()=>globalThis.ValcrestBenchmarkV40.restore(localStorage).results.length),4);
+  const dl=page.waitForEvent('download');await page.locator('[data-a="dmxBenchExport"]').click();
+  const download=await dl;assert.equal(download.suggestedFilename(),'valcrest-v40-responses.jsonl');
+  const stream=await download.createReadStream(),chunks=[];for await(const chunk of stream)chunks.push(chunk);
+  const rows=Buffer.concat(chunks).toString('utf8').trim().split('\n').map(JSON.parse);
+  assert.equal(rows.length,4);assert.equal(new Set(rows.map(r=>r.id)).size,4);assert.equal(rows[0].usage.input,10);
+  page.once('dialog',d=>d.accept());await page.locator('[data-a="dmxBenchReset"]').click();
+  await page.waitForFunction(()=>localStorage.getItem('valcrest.dmV40.benchmark.v1')===null);
+  assert.ok((await page.locator('#mbox').innerText()).includes('0/78 Antworten'));
+  assert.deepEqual(errors,[]);
+  console.log('V4.0 Chromium: menu, opt-in, persistence, rollback and module load passed');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});
