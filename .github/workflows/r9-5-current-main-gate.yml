@@ -1,0 +1,48 @@
+name: R9.5 latest-main reconciliation gated regression
+on:
+  push:
+    branches: ['integration/r9-5-current-main-port']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            index.html
+            data
+            assets/items/rc11
+            assets/ui_v2
+            integration/item-expansion/v1.5/assets
+            tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.58.2
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Static R9.5 + DM shadow protection contracts
+        run: |
+          node tests/r9-5-main-preservation.cjs
+          node tests/r9-5-dm-shadow-host.cjs
+      - name: DM usage isolation
+        run: |
+          node tests/dm-v2-usage-report.cjs
+          node tests/dm-v2-usage-cost.cjs
+          node tests/dm-v2-usage-stress.cjs
+      - name: Start Valcrest
+        run: python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-http.log 2>&1 &
+      - name: RC11 purchase and inventory
+        run: node tests/rc11-browser-e2e.cjs
+      - name: RC11 gameflow
+        run: node tests/rc11-gameflow-browser.cjs
+      - name: RC11 economy, death, multitab
+        run: node tests/rc11-edgecases-browser.cjs
+      - name: Mobile Chromium/WebKit incl. no-Web-Locks
+        run: node tests/r9-5-mobile-smoke.cjs
