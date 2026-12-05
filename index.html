@@ -933,10 +933,8 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 .vc-panel-ornaments {
  position:absolute;inset:0;pointer-events:none;z-index:0;
  --corner:clamp(35px,8vw,60px);
- background-image:url('assets/ui_v2/panel_edge.webp'),url('assets/ui_v2/panel_edge.webp');
- background-position:center top,center bottom;
- background-size:150px 11px,150px 11px;
- background-repeat:repeat-x;
+ /* Straight gold border until the seamless modular edge is approved. */
+ background:none;
 }
 .vc-panel-ornaments i {
  position:absolute;width:var(--corner);height:var(--corner);
