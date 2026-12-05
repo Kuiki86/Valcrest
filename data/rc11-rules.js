@@ -271,7 +271,7 @@ function inventorySynergies(items,w,h){
   if(id==="C09")f.hp+=Math.min(8,2*new Set(nb.filter(j=>element(j)==="natur").map(j=>j.def)).size);
   if(id==="C18"&&new Set(nb.filter(magic).map(element)).size>=4){f.elRes.arkan=(f.elRes.arkan||0)+10;f.elRes.leere=(f.elRes.leere||0)+10;}
   if(id==="C21"){const js=[...new Set(ports.map(([x,y])=>at(x,y)).filter(j=>j&&magic(j)))];for(const j of js)addEl(element(j),5);if(js.length===4&&new Set(js.map(element)).size===4){f.mana+=3;f.condRes+=5;out.flags.c21Combo=10;}}
-  if(id==="C22"&&cs.length===1){const pairs=[[at(lx-1,ly),at(hx+1,ly)],[at(lx,ly-1),at(lx,hy+1)]];const match=([a,b])=>a&&b&&a!==b&&magic(a)&&magic(b)&&element(a)===element(b);if(match(pairs[0])){const el=element(pairs[0][0]);addEl(el,10);f.elRes[el]=(f.elRes[el]||0)+10;if(match(pairs[1]))f.mana+=2;}}
+  if(id==="C22"){const match=([a,b])=>a&&b&&a!==b&&magic(a)&&magic(b)&&element(a)===element(b);const horizontal=ys.filter((y,k)=>ys.indexOf(y)===k).sort((a,b)=>a-b).map(y=>[at(lx-1,y),at(hx+1,y)]).find(match);const vertical=xs.filter((x,k)=>xs.indexOf(x)===k).sort((a,b)=>a-b).map(x=>[at(x,ly-1),at(x,hy+1)]).find(match);if(horizontal){const el=element(horizontal[0]);addEl(el,10);f.elRes[el]=(f.elRes[el]||0)+10;if(vertical&&new Set([...horizontal,...vertical]).size===4)f.mana+=2;}}
   if(id==="C23"){const n=ports.filter(([x,y])=>x>=0&&y>=0&&x<w&&y<h&&!occ.has(x+","+y)).length;addEl("schatten",3*n);if(n===4)f.init+=2;}
   if(id==="C25"&&cs.length===1){const x=lx,y=ly,edgeX=x===0||x===w-1,edgeY=y===0||y===h-1,mid=(v,n)=>v===Math.floor((n-1)/2)||v===Math.floor(n/2);if(edgeX&&edgeY)f.condRes+=10;else if(mid(x,w)&&mid(y,h))out.flags.c25Center=true;else if(edgeX||edgeY)f.init+=2;else f.mana+=3;}
   if(id==="D02"){
