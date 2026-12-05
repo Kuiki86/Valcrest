@@ -88,6 +88,29 @@ const assert=require('node:assert/strict');
   await page.waitForFunction(()=>localStorage.getItem('valcrest.dmV40.benchmark.v1')===null);
   assert.ok((await page.locator('#mbox').innerText()).includes('0/78 Antworten'));
   assert.deepEqual(errors,[]);
+  // Real service worker installation and offline reload in an isolated context.
+  const offline=await browser.newContext();
+  try{
+   await offline.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:8765'?route.continue():route.abort());
+   const op=await offline.newPage();
+   await op.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
+   await op.evaluate(async()=>{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready});
+   await op.waitForFunction(()=>!!navigator.serviceWorker.controller);
+   const cached=await op.evaluate(async()=>{
+    const names=(await caches.keys()).filter(k=>k.startsWith('vc-')&&k!=='vc-media');
+    const paths=(await Promise.all(names.map(async n=>(await (await caches.open(n)).keys()).map(r=>new URL(r.url).pathname)))).flat();
+    return paths.filter(p=>p.startsWith('/data/dm-v'));
+   });
+   assert.equal(new Set(cached).size,12);
+   await offline.setOffline(true);
+   await op.reload({waitUntil:'domcontentloaded'});
+   assert.equal(await op.evaluate(()=>typeof globalThis.ValcrestPromptV40?.compose),'function');
+   assert.equal(await op.evaluate(()=>typeof globalThis.ValcrestBenchmarkV40?.restore),'function');
+   await op.locator('[data-a="dmxOpen"]').first().click();
+   await op.locator('[data-a="dmxBenchOpen"]').click();
+   assert.ok((await op.locator('#mbox').innerText()).includes('V4.0 Modellbenchmark'));
+   assert.equal(await op.evaluate(async()=>{try{await fetch('/data/nonexistent-dm-test.js');return false}catch(_){return true}}),true);
+  }finally{await offline.close()}
   console.log('V4.0 Chromium: menu, opt-in, persistence, rollback and module load passed');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
