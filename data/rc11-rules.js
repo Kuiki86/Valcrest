@@ -407,6 +407,25 @@ function legendaryFocus(id,n,{attacked=false,moved=false}={}){
  return q;
 }
 function legendaryChargePct(id,n){return ["IX-F04","IX-F11"].includes(id)?15*Math.max(0,Math.min(3,Math.trunc(Number(n)||0))):id==="IX-F08"?3*Math.max(0,Math.min(5,Math.trunc(Number(n)||0))):0;}
+// Narrative tool requests carry explicit scope and never authorize world changes.
+const narrativeActions=Object.freeze({
+ A21:{verb:"scout",cost:0},A23:{verb:"lock",cost:0},
+ C07:{verb:"ignite",cost:0},C08:{verb:"freeze",cost:0},C11:{verb:"disguise",cost:3,minutes:60},
+ C12:{verb:"record",cost:0},C13:{verb:"memory",cost:0},C14:{verb:"inspect",cost:0},C15:{verb:"listen",cost:0},
+ C26:{verb:"orient",cost:0},C27:{verb:"echo",cost:5},C28:{verb:"door",cost:0},C29:{verb:"comfort",cost:0},C30:{verb:"alternatives",cost:0},
+ H01:{verb:"contract",cost:0},H02:{verb:"etiquette",cost:0},H03:{verb:"track",cost:2,minutes:10},H04:{verb:"map",cost:0},H05:{verb:"keepsake",cost:0},H06:{verb:"offer",cost:0},H07:{verb:"route",cost:2},H08:{verb:"deescalate",cost:0},H09:{verb:"message",cost:3},H10:{verb:"deadline",cost:0}
+});
+function narrativeActionPlan(id,ctx={}){
+ const r=narrativeActions[id];if(!r||!ctx.active||ctx.combat||!Number.isFinite(ctx.mana)||ctx.mana<r.cost||typeof ctx.target!=="string"||!ctx.target.trim()||ctx.target.length>240||typeof ctx.loc!=="string"||!ctx.loc)return null;
+ if(["H01","H05","H06","H08","H09","C29"].includes(id)&&!ctx.knownNPC)return null;
+ if(id==="H09"&&!ctx.knownDestination)return null;
+ return {id,verb:r.verb,cost:r.cost,minutes:r.minutes||0,target:ctx.target.trim(),loc:ctx.loc};
+}
+function narrativeObservation(plan,answer){
+ if(!plan||!answer||answer.id!==plan.id||answer.verb!==plan.verb||answer.target!==plan.target||!["observed","blocked","failed"].includes(answer.status))return null;
+ const note=typeof answer.note==="string"?answer.note.trim().slice(0,400):"";if(!note)return null;
+ return {id:plan.id,verb:plan.verb,target:plan.target,loc:plan.loc,status:answer.status,note};
+}
 function narrativeRequest(id,context={}){
  const item=get(id);if(!item||!["H","C","A"].includes(item.author_id[0]))return null;
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
@@ -426,5 +445,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({narrativeActions,narrativeActionPlan,narrativeObservation,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
