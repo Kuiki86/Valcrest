@@ -92,12 +92,16 @@ for(const origin of ['gosse','novize','knappe']){
    S.scene={loc:S.loc,ort:'Hafentor',anw:[],lage:'Lieferungen werden geprüft.'};
    if(npcPick().length>9||S.memory.length!==500||S.quests.filter(q=>!q.done).length!==20)throw Error('Long save fixture invalid');
   }
+  if(label==='memory-mixed'){
+   const fact='Der Bote hat vor dem Zeugen am alten Hafentor verbindlich versprochen, die versiegelten Kisten erst nach Sonnenuntergang an die Schmiedin zu übergeben.';
+   S.kanon.push(fact);S.memory.push(fact);
+  }
   globalThis.missionTrace={};
   const base=buildPrompt(action),sbr=ValcrestSBR.rules(action),ncl=ValcrestNCL.rules;
   const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
   if(!base.length)throw Error('Empty host prompt');
   if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
-  result.push({id:origin+'-'+label,cohort:label==='long-save'?'long-save':label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,query:action.text||'',retrieval_context:[DIST[S.loc]?.n,S.talk?.n,...S.quests.filter(q=>!q.done).map(q=>q.title+' '+q.goal),...STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>c.t)].filter(x=>typeof x==='string'),quest_context:S.quests.filter(q=>!q.done).map(q=>({id:q.id,title:q.title,goal:q.goal,notes:q.notes||[]})),old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
+  result.push({id:origin+'-'+label,cohort:label==='long-save'?'long-save':label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,query:action.text||'',retrieval_context:[DIST[S.loc]?.n,S.talk?.n,...S.quests.filter(q=>!q.done).map(q=>q.title+' '+q.goal),...STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>c.t)].filter(x=>typeof x==='string'),canon_context:(S.kanon||[]).slice(),quest_context:S.quests.filter(q=>!q.done).map(q=>({id:q.id,title:q.title,goal:q.goal,notes:q.notes||[]})),old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
 globalThis.captureResult=result;
@@ -135,6 +139,14 @@ assert(sceneResult.prompt.includes('× 30'));
 assert(sceneResult.prompt.endsWith('DM: Letzte Erzählung bleibt vollständig.\n\nAKTUELL\nNeue Aktion'));
 assert.equal(sceneTest(sceneResult.prompt).prompt,sceneResult.prompt);
 assert.equal(sceneTest(sceneRaw.replace('SPIELER:','DM:')).applied,false);
+const {referenceCanon:canonTest}=require('./dm-v22-canon-context.cjs');
+const fact='Ein verbindlicher Weltfakt: '+('Die versiegelte Lieferung bleibt bis morgen im Lager am Hafentor. '.repeat(3));
+const cp='BISHERIGE EREIGNISSE\n- '+fact+'\n- Andere Erinnerung\n\nKANON (feststehende Fakten – nie umdeuten oder neu erfinden):\n- '+fact+'\n\nLETZTE SZENEN';
+const cr=canonTest(cp,[fact]);assert.equal(cr.references,1);
+assert(cr.prompt.includes('Kanon-Fakt Nr. 1'));assert(cr.prompt.endsWith('- '+fact+'\n\nLETZTE SZENEN'));
+assert.equal(canonTest(cr.prompt,[fact]).prompt,cr.prompt);
+assert.equal(canonTest(cp,[fact,fact]).references,0);
+assert.equal(canonTest(cp,[fact+' verändert']).references,0);
 const {compact,rules}=require('./dm-v21-experimental.cjs');
 for(const [id,old,next] of rules){
  assert.deepEqual(compact(old),{prompt:next,applied:[id]});
@@ -294,6 +306,10 @@ for(const f of sandbox.captureResult){
  const {packScenes}=require('./dm-v22-scene-context.cjs');
  const sp=packScenes(combined.prompt);
  f.scene_packed=sp.prompt;f.scene_packed_lines=sp.lines;
+ const {referenceCanon}=require('./dm-v22-canon-context.cjs');
+ const cr=referenceCanon(combined.prompt,Array.from(f.canon_context));
+ f.canon_referenced=cr.prompt;f.canon_references=cr.references;
+ assert.equal(referenceCanon(cr.prompt,Array.from(f.canon_context)).prompt,cr.prompt);
  assert.equal(packScenes(sp.prompt).prompt,sp.prompt);
  if(qp.applied){
   for(const q of f.quest_context)assert(qp.prompt.includes('['+q.id+'] '+q.title));
