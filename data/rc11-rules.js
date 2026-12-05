@@ -102,6 +102,13 @@ function armorDamageFactor(items,{element,conditions={},spell=false,hp,maxHp}={}
 
 // Phase 3C: combat-scoped, serializable activation ledger.
 // No mutation on failed eligibility; no implicit recursive activation.
+// A24: duration changes are explicit, bounded to host-supported effects.
+function chronometricPlan({positive,negative,used=false,active=false}={}){
+ if(!active||used)return null;
+ const extend=positive&&["buff","halve"].includes(positive.key)&&Number.isSafeInteger(positive.turns)&&positive.turns>0&&positive.turns<Number.MAX_SAFE_INTEGER?{key:positive.key,turns:positive.turns+1}:null;
+ const shorten=negative&&["burning","poisoned","bleeding"].includes(negative.key)&&Number.isSafeInteger(negative.turns)&&negative.turns>0?{key:negative.key,turns:negative.turns-1}:null;
+ return extend||shorten?{extend,shorten,cost:2}:null;
+}
 function activationPlan(ledger,{id,uid,round,cost=0,mana=0,root,manual=true,legal=true,cooldown=null}={}){
  if(!id||!uid||!root||!Number.isInteger(round)||round<1||!Number.isInteger(cost)||cost<0||!Number.isFinite(mana)||mana<cost||!manual||!legal)return null;
  if(cooldown!==null&&(!Number.isInteger(cooldown)||cooldown<1))return null;
@@ -344,5 +351,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
