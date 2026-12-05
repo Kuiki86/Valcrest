@@ -713,5 +713,30 @@ for(const f of sandbox.captureResult){
  assert.equal(Object.values(counts.host).reduce((a,b)=>a+b,0),39);
  console.log('V3.5 host routing comparison: '+JSON.stringify(counts));
 }
+// V3.5.3: compare contextual policy without claiming unknown risk is absent.
+{
+ const {routeContext,ranks}=require('./dm-v35-routing.cjs');
+ const counts={host:{quick:0,default:0,complex:0},shadow:{quick:0,default:0,complex:0},upgraded:0,riskCounts:{}};
+ const safe={manual:false,settled:true,combat:false,heist:false,rival:true,rivalRelevant:false,dueConsequences:false,irreversible:false,canonicalDecision:false,relationshipTransition:false};
+ assert.equal(routeContext('quick',safe).tier,'quick');
+ assert.equal(routeContext('quick',{...safe,rivalRelevant:true}).tier,'complex');
+ assert.equal(routeContext('quick',{...safe,rivalRelevant:undefined}).tier,'default');
+ assert.equal(routeContext('default',{...safe,rivalRelevant:undefined}).tier,'default');
+ assert.equal(routeContext('default',{...safe,dueConsequences:true}).tier,'complex');
+ assert.equal(routeContext('quick',{...safe,manual:true,combat:true}).tier,'quick');
+ for(const f of sandbox.captureResult){
+  const r=routeContext(f.routing_host,f.routing_context);
+  assert(ranks[r.tier]>=ranks[f.routing_host]);
+  counts.host[f.routing_host]++;counts.shadow[r.tier]++;
+  if(r.tier!==f.routing_host)counts.upgraded++;
+  for(const reason of r.reasons)counts.riskCounts[reason]=(counts.riskCounts[reason]||0)+1;
+  f.routing_contextual=r;
+ }
+ assert.equal(Object.values(counts.shadow).reduce((a,b)=>a+b,0),39);
+ // Illustrative normalized costs, not provider prices or measured billing.
+ const scenarios=[{quick:0.25,default:1,complex:2},{quick:0.1,default:1,complex:5},{quick:0.5,default:1,complex:1.5}];
+ const cost=(dist,p)=>Object.keys(dist).reduce((sum,k)=>sum+dist[k]*p[k],0);
+ console.log('V3.5 contextual routing: '+JSON.stringify({...counts,illustrativeCosts:scenarios.map(p=>({p,host:cost(counts.host,p),shadow:cost(counts.shadow,p)}))}));
+}
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
