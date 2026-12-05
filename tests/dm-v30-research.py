@@ -188,6 +188,28 @@ def routing_cost_trials(enc,fixtures):
             "release_gate":{"routing_cost_pass":passes,"quality_verified":False,"production_eligible":False,
                             "recommended_route":"shadow-only" if passes else "retain-host-routing"}}
 
+def combined_trials(enc,fixtures):
+    """Compare exact prompt tokens; retrieval quality needs labeled judgments."""
+    rows=[]
+    for f in fixtures:
+        if "v39_prompt" not in f:continue
+        sizes={k:len(enc.encode_ordinary(f[k])) for k in ("baseline","v39_prompt","v39_recall")}
+        old={r["id"] for r in f["v36_old"]}
+        new={r["id"] for r in f["v36_hybrid"]}
+        rows.append({"id":f["id"],**sizes,"old_recall":len(old),"hybrid_recall":len(new),
+                     "shared":len(old&new),"same_selection":old==new})
+    if len(rows)!=len(fixtures) or not rows:raise ValueError("Incomplete final regression")
+    totals={k:sum(r[k] for r in rows) for k in ("baseline","v39_prompt","v39_recall")}
+    return {"cases":len(rows),"total_tokens":totals,
+            "mean_tokens":{k:round(v/len(rows),3) for k,v in totals.items()},
+            "compressed_improved":sum(r["v39_prompt"]<r["baseline"] for r in rows),
+            "compressed_worse":sum(r["v39_prompt"]>r["baseline"] for r in rows),
+            "recall_improved":sum(r["v39_recall"]<r["baseline"] for r in rows),
+            "same_retrieval_selection":sum(r["same_selection"] for r in rows),
+            "hybrid_nonempty":sum(r["hybrid_recall"]>0 for r in rows),
+            "scope":"offline tokens and retrieval overlap; no narrative quality assessment",
+            "details":rows}
+
 def research(enc,fixtures):
     variants=("combined","cache_ordered","cache_partitioned","v22_conservative")
     cache={}
@@ -213,4 +235,4 @@ def research(enc,fixtures):
     # Edge cases for lossless table conversion.
     formats([{"id":"x","title":"Ä, \"Zitat\"","goal":"Zeile 1\nZeile 2","notes":["a;b", ""]}],["id","title","goal","notes"])
     return {"scope":"offline text only; prefix pairs are not real cache hits; table samples are not production prompts",
-            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures),"quest_wire_trials":quest_wire_trials(enc,fixtures),"npc_wire_trials":npc_wire_trials(enc,fixtures),"output_schema_trials":output_schema_trials(enc,fixtures),"mechanical_contract_trials":mechanical_contract_trials(enc,fixtures),"routing_cost_trials":routing_cost_trials(enc,fixtures)}
+            "cache":cache,"tables":tables,"stable_prefix_trials":stable_prefix_trials(enc,fixtures),"quest_wire_trials":quest_wire_trials(enc,fixtures),"npc_wire_trials":npc_wire_trials(enc,fixtures),"output_schema_trials":output_schema_trials(enc,fixtures),"mechanical_contract_trials":mechanical_contract_trials(enc,fixtures),"routing_cost_trials":routing_cost_trials(enc,fixtures),"combined_trials":combined_trials(enc,fixtures)}
