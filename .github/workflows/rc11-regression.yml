@@ -12,6 +12,7 @@ on:
       - integration/rc11-r9-3-8-economy
     paths:
       - 'tests/rc11-*.cjs'
+      - 'tests/r9-5-main-preservation.cjs'
       - 'data/rc11-rules.js'
       - 'index.html'
       - '.github/workflows/rc11-regression.yml'
@@ -34,6 +35,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Main UI 2.0 and inventory preservation gate
+        run: node tests/r9-5-main-preservation.cjs
       - name: Purchase protections
         run: node tests/rc11-shop-purchase-regression.cjs
       - name: Preview and persistence
