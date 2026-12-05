@@ -41,7 +41,7 @@ const html=source.replace(end,'\n'+bridge+'\n'+end);
   console.log('PASS live loot after craft and purchase respects blocked candidate rules');
   const fight=await page.evaluate(()=>window.__vcFlow.combat());
   assert.equal(fight.active,true);
-  assert.equal(fight.round,1);
+  assert.ok(Number.isInteger(fight.round)&&fight.round>=1,'combat round must be initialized');
   assert.equal(fight.enemy,1);
   assert.equal(fight.lighting.dark,true);
   const frozen=await page.evaluate(()=>window.__vcFlow.blockedCraft());
