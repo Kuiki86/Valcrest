@@ -5,6 +5,7 @@ on:
       - ui/integration-main-v2
       - integration/rc11-r9-3-7-main-assets
       - integration/rc11-r9-3-7-inventory-ui
+      - integration/rc11-r9-3-8-economy
     paths:
       - 'tests/rc11-*.cjs'
       - 'data/rc11-rules.js'
@@ -38,6 +39,8 @@ jobs:
         run: node tests/rc11-asset-renderer-regression.cjs
       - name: UI 2.0 compatibility contract
         run: node tests/rc11-ui2-compatibility.cjs
+      - name: RC11 economy and acquisition simulation
+        run: node tests/rc11-economy-regression.cjs
       - name: Rules contract
         run: node tests/rc11-rules.test.cjs
       - name: Full host and stress
