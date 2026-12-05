@@ -22,7 +22,7 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   const check=async(name,selector,asset)=>{
    const el=page.locator(selector).first();await el.waitFor({state:'visible'});
    const bg=await el.evaluate(e=>getComputedStyle(e).backgroundImage);
-   const assetPath=asset==='inventory_slot_empty.webp'?'assets/ui_v2/'+asset:/^button_(primary|secondary)\.webp$/.test(asset)?'assets/ui_v2/imported/qa3/button_send.webp':'assets/ui_v2/imported/filigran-qa2/'+asset;
+   const assetPath=asset==='inventory_slot_empty.webp'?'assets/ui_v2/'+asset:asset==='button_send.webp'?'assets/ui_v2/imported/qa3/button_send.webp':'assets/ui_v2/imported/filigran-qa2/'+asset;
    assert(bg.includes(assetPath),name+' missing expected skin: '+bg);
    const loaded=await page.evaluate(async assetPath=>{const im=new Image();im.src=assetPath;await im.decode();return im.naturalWidth>0},assetPath);
    assert(loaded,name+' asset failed to decode');
@@ -36,8 +36,8 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   const bags=await page.evaluate(()=>window.__qa2.bags());
   assert.deepEqual(bags.ok,[true,true,true,false]);assert.equal(bags.full-bags.base,9);assert.equal(bags.full-bags.shrunk,3);assert.equal(bags.slots,2);assert(bags.edge&&!bags.outside&&bags.kept);assert.equal(bags.restored,bags.base);
   console.log('PASS three bag capacity and max slots',width,height);
-  await check('send','.compose button[data-a="free"]','button_primary.webp');
-  await check('story-action','.vc-action-group button.tb','button_primary.webp');
+  await check('send','.compose button[data-a="free"]','button_send.webp');
+  await check('story-action','.vc-action-group button.tb','button_secondary.webp');
   assert.equal(await page.locator('.compose button[data-a="free"]').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px');
   for(const view of ['story','map','inv','spells','craft','hero','book']){
    await page.evaluate(v=>window.__qa2.view(v),view);
