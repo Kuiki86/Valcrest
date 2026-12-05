@@ -44,7 +44,8 @@ for(const origin of ['gosse','novize','knappe']){
  ['memory-repeat',{kind:'free',text:'Ich frage nach dem letzten Arbeitstag.'}],
  ['memory-mixed',{kind:'free',text:'Ich prüfe die offenen Schulden.'}],
  ['consequence-mixed',{kind:'free',text:'Ich kümmere mich um meine Versprechen.'}],
- ['consequence-ambiguous',{kind:'free',text:'Ich frage nach den Folgen meiner Entscheidungen.'}]
+ ['consequence-ambiguous',{kind:'free',text:'Ich frage nach den Folgen meiner Entscheidungen.'}],
+ ['long-save',{kind:'free',text:'Ich prüfe die offenen Aufträge und suche den Boten.'}]
  ]){
   // newGame can invoke dm('start'); suppress that initialization only.
   dm=()=>{};newGame({origin,name:'Benchmark',gender:'m',mature:false,st:Object.fromEntries(ST.map(k=>[k,12])),skills:[]});dm=()=>{throw Error('DM invocation forbidden')};
@@ -75,18 +76,40 @@ for(const origin of ['gosse','novize','knappe']){
    STY().cid=4;
    S.memory=[t,future,done,t+' (später geändert)',t];
   }
+  if(label==='long-save'){
+   PRO().phase='main';PRO().fresh=false;H().level=15;S.day=180;
+   const st=STY();st.arc.act=2;st.arc.since=12;
+   S.memory=Array.from({length:500},(_,i)=>'Tag '+(i+1)+': Der Bote meldet eine neue Spur, der Held prüft die Werkstatt und hält die vereinbarte Lieferung fest.');
+   S.quests=Array.from({length:30},(_,i)=>({id:'stressq'+i,title:'Auftrag '+i,goal:'Lieferung '+i+' am Hafentor prüfen.',notes:['Abholung vereinbart.'],done:i>=20}));
+   S.npcs=Object.fromEntries(Array.from({length:100},(_,i)=>['Testfigur '+i,{role:'Händler',rel:10,notes:['Kennt den Boten.'],mem:[],g:'m'}]));
+   S.recentNpcs=['Testfigur 99','Testfigur 98','Testfigur 97','Testfigur 96','Testfigur 95'];
+   st.threads=Array.from({length:40},(_,i)=>({id:'f'+(i+1),art:'faden',t:'Spur '+i+' am Hafentor',last:i,done:i>=30}));
+   st.tid=40;
+   st.conseq=Array.from({length:20},(_,i)=>({id:'c'+(i+1),t:'Lieferung '+i+' wird erwartet.',due:S.day+(i<8?0:1),done:i>=16}));
+   st.cid=20;
+   S.kanon=Array.from({length:18},(_,i)=>'Kanonischer Fakt '+i+' bleibt gültig.');
+   S.log=Array.from({length:40},(_,i)=>({who:i%2?'dm':'you',text:'Chronik '+i+': '+('Der Bote wartet am Hafentor. '.repeat(30))}));
+   S.scene={loc:S.loc,ort:'Hafentor',anw:[],lage:'Lieferungen werden geprüft.'};
+   if(npcPick().length>9||S.memory.length!==500||S.quests.filter(q=>!q.done).length!==20)throw Error('Long save fixture invalid');
+  }
   globalThis.missionTrace={};
   const base=buildPrompt(action),sbr=ValcrestSBR.rules(action),ncl=ValcrestNCL.rules;
   const baseline=ValcrestPromptV2.compose(base,sbr,ncl,false),candidate=ValcrestPromptV2.compose(base,sbr,ncl,true);
   if(!base.length)throw Error('Empty host prompt');
   if(Object.values(globalThis.promptTrace).join('')!==base)throw Error('Prompt trace mismatch');
-  result.push({id:origin+'-'+label,cohort:label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,query:action.text||'',retrieval_context:[DIST[S.loc]?.n,S.talk?.n,...S.quests.filter(q=>!q.done).map(q=>q.title+' '+q.goal),...STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>c.t)].filter(x=>typeof x==='string'),old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
+  result.push({id:origin+'-'+label,cohort:label==='long-save'?'long-save':label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:{...globalThis.promptTrace},mission_sections:{...globalThis.missionTrace},sbr,ncl,query:action.text||'',retrieval_context:[DIST[S.loc]?.n,S.talk?.n,...S.quests.filter(q=>!q.done).map(q=>q.title+' '+q.goal),...STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>c.t)].filter(x=>typeof x==='string'),old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
 globalThis.captureResult=result;
 `;
 vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
-assert.equal(sandbox.captureResult.length,36);
+assert.equal(sandbox.captureResult.length,39);
+for(const f of sandbox.captureResult.filter(x=>x.cohort==='long-save')){
+ assert(f.baseline.includes('Auftrag 19'));assert(!f.baseline.includes('Auftrag 29'));
+ assert(f.baseline.includes('Lieferung 7 wird erwartet.'));assert(!f.baseline.includes('Lieferung 8 wird erwartet.'));
+ assert(f.baseline.includes('Testfigur 99'));assert.equal(f.old_memory.length,20);
+ assert.equal(f.due.length,8);
+}
 const {compact,rules}=require('./dm-v21-experimental.cjs');
 for(const [id,old,next] of rules){
  assert.deepEqual(compact(old),{prompt:next,applied:[id]});
