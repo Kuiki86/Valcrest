@@ -105,6 +105,8 @@ function run(host,rules){
  check("B01 lamellar fixed armor and conditional initiative",()=>armorIT["IX-B01"].ac===4&&rc.armorContext(armor("B01"),{otherHeavyArmor:false}).init===1&&rc.armorContext(armor("B01"),{otherHeavyArmor:true}).init===0&&rc.armorContext([],{otherHeavyArmor:false}).init===0);
  check("RC11 all 23 Hextech definitions preserve canonical geometry rarity and price",()=>{const ids=rc.ids.filter(id=>/^IX-A/.test(id));return ids.length===23&&ids.every(id=>{const d=rc.get(id),it=armorIT[id];return it&&it.k==="werkzeug"&&it.fixed&&it.rc11&&it.fr===d.rarityIndex&&JSON.stringify(it.sh)===JSON.stringify(d.rectangularFootprint)&&Math.abs(it.v*50*[1,2,4,8,16][it.fr]-d.priceCopper)<1e-8})});
  check("RC11 unreleased Hextech stays outside acquisition",()=>rc.ids.filter(id=>/^IX-A/.test(id)&&!["IX-A04","IX-A12"].includes(id)).every(id=>!rc.canAcquire(id)));
+ check("RC11 nine single-instance synergy definitions preserve canonical geometry rarity and price",()=>{const ids=rc.ids.filter(id=>/^IX-D/.test(id)&&id!=="IX-D07");return ids.length===9&&ids.every(id=>{const d=rc.get(id),it=armorIT[id];return it&&it.k==="werkzeug"&&it.fixed&&it.rc11&&it.fr===d.rarityIndex&&JSON.stringify(it.sh)===JSON.stringify(d.rectangularFootprint)&&Math.abs(it.v*50*[1,2,4,8,16][it.fr]-d.priceCopper)<1e-8})});
+ check("RC11 synergy production lock and paired item exclusion",()=>rc.ids.filter(id=>/^IX-D/.test(id)).every(id=>!rc.canAcquire(id))&&!armorIT["IX-D07"]);
  results.stress=stats;
 
  return results;
