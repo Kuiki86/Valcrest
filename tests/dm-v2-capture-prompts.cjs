@@ -309,6 +309,13 @@ for(const f of sandbox.captureResult){
  const {referenceCanon}=require('./dm-v22-canon-context.cjs');
  const cr=referenceCanon(combined.prompt,Array.from(f.canon_context));
  f.canon_referenced=cr.prompt;f.canon_references=cr.references;
+ const {compactContracts}=require('./dm-v22-contracts.cjs');
+ const contracts=compactContracts(combined.prompt);
+ f.contract_compact=contracts.prompt;f.contract_rules=contracts.applied;
+ assert.equal(compactContracts(contracts.prompt).prompt,contracts.prompt);
+ assert.equal(contracts.prompt.split('ANTWORTFORMAT (JSON):')[0],combined.prompt.split('ANTWORTFORMAT (JSON):')[0]);
+ assert(contracts.prompt.includes('"enemies"'));
+ assert(contracts.prompt.includes('1–4 Gegner'));
  assert.equal(referenceCanon(cr.prompt,Array.from(f.canon_context)).prompt,cr.prompt);
  assert.equal(packScenes(sp.prompt).prompt,sp.prompt);
  if(qp.applied){
