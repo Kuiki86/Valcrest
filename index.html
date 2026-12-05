@@ -1188,6 +1188,52 @@ button.ibtn,.figturn,.vc-uw-cycle>button{background:#102b32 url('assets/ui_v2/im
 }
 @media(forced-colors:active){.vc-inventory-layout .cell.sel,.vc-inventory-layout .cell.vc-synergy-target{outline:2px solid Highlight}}
 </style>
+
+<style id="vc-ui-v2-filigran-global">
+/* Shared visual language across title, creation, story, map, hero, magic,
+   crafting, commerce, combat and dialogs. Preserve semantic rarity/element colours,
+   map and portrait art, navigation icons, print layout and game geometry. */
+:root{
+ --vc-qa2-secondary:url('assets/ui_v2/imported/filigran-qa2/button_secondary.webp');
+ --vc-qa2-primary:url('assets/ui_v2/imported/filigran-qa2/button_primary.webp');
+ --vc-qa2-corner:url('assets/ui_v2/imported/filigran-qa2/inner_corner.webp');
+ --vc-qa2-rail:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp');
+ --vc-qa2-surface:url('assets/ui_v2/imported/filigran-qa2/surface_texture.webp');
+}
+html{background:linear-gradient(155deg,#102b34ed,#071820ef),var(--vc-qa2-surface) center/638px auto repeat,#091e26}
+:where(.wrap,#modal,.vc-title) button:not(.pri):not(.ghost):not(.card):not(.cell):not(.lk):not(.vc-free):not(.vc-dots):not(.tut-x):not(.ibtn):not(.figturn):not(.tut-b):not(.bt-cmd):not(.it):not(.fslot):not(.opt):not(.tb):not(.vc-shop-item):not([role="radio"]):not([data-a="reset"]):not([data-a="doReset"]){
+ background-color:#102b32;background-image:var(--vc-qa2-secondary);background-size:100% 100%;background-repeat:no-repeat;border-color:#806c48;
+}
+.htabs button.on,.pick button.on,button[aria-pressed="true"]:not(.cell):not(.lk){
+ background:#15383f var(--vc-qa2-primary) center/100% 100% no-repeat!important;border-image:none!important;border-color:#b59658!important;
+ box-shadow:inset 0 0 0 1px #b5965860!important;color:#f5e6c6!important;
+}
+.htabs button.on{border-width:1px!important}
+nav.tabs button{background:#102b32 var(--vc-qa2-secondary) center/100% 100% no-repeat!important;border:1px solid #806c48!important;border-radius:6px}
+nav.tabs button.on,nav.tabs button[aria-current="page"]{background:#15383f var(--vc-qa2-primary) center/100% 100% no-repeat!important;border-color:#c3a36b!important}
+nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!important}
+.vc-action-group .tb,.wrap .tb{background:#102b32 var(--vc-qa2-secondary) center/100% 100% no-repeat;border-color:#806c48}
+:where(.wrap,#modal) .opt:not(.vc-shop-item){background-image:var(--vc-qa2-corner),linear-gradient(145deg,#17343c,#0c242b);background-position:top left,center;background-size:22px auto,cover;background-repeat:no-repeat;border-color:#806c48}
+:where(.wrap,#modal) .vc-shop-item{background-image:var(--vc-qa2-corner),linear-gradient(145deg,#17343c,#0c242b);background-position:top left,center;background-size:22px auto,cover;background-repeat:no-repeat}
+.v2-hero,.story,.tut-ex,.ii-pic,.rc-q{
+ border-image:none!important;border-color:#9a8050!important;border-style:solid!important;
+ background-image:var(--vc-qa2-rail),var(--vc-qa2-rail),linear-gradient(155deg,#0b252eea,#091c24ed),var(--vc-qa2-surface);
+ background-position:center top,center bottom,center,center;background-size:auto 2px,auto 2px,cover,cover;background-repeat:repeat-x,repeat-x,no-repeat,no-repeat;
+}
+.v2-hero,.story{border-width:1px!important;border-radius:8px}
+.tut-ex,.ii-pic,.rc-q{border-width:1px!important;border-radius:6px}
+.vc-title .vc-rule{background:url('assets/ui_v2/imported/filigran-qa2/divider_crystal.webp') center/80px auto no-repeat,var(--vc-qa2-rail) center/auto 2px repeat-x}
+.vc-title .vc-rule::before,.vc-title .vc-rule i{visibility:hidden}
+.vc-title .vc-free>.vc-in,.vc-title .vc-menu{background-image:linear-gradient(#0b252ecf,#091c24e8),var(--vc-qa2-surface);background-size:cover}
+.vc-title .vc-menu button{background-image:none}
+.vc-title .vc-menu button:hover,.vc-title .vc-menu button:focus-visible{background:#ffffff10}
+.vc-inventory-layout>section>.card{background-image:var(--vc-qa2-corner),linear-gradient(#0b2228ed,#091a20ed),var(--vc-qa2-surface)}
+.vc-adaptive-inventory>section:first-of-type>.card{background:none!important;border:0;box-shadow:none}
+.vc-inv-fold,.vc-prof-panel,.vc-recipe,.vc-shop-preview{border-color:#9a8050}
+.vc-title button:focus-visible,.wrap button:focus-visible,#modal button:focus-visible{outline:2px solid #7ad8d8;outline-offset:2px}
+@media screen{.book .bcover,.book .btoc,.book .bchap{border-bottom:1px solid #806c48;background:var(--vc-qa2-rail) center bottom/auto 2px repeat-x}}
+@media(forced-colors:active){nav.tabs button.on,.htabs button.on,.pick button.on{outline:2px solid Highlight}}
+</style>
 </head>
 <body>
 <div id="app"></div>
