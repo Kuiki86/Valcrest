@@ -41,12 +41,21 @@ function snapshot(state){
  });
  return {version:1,tasks,results,provider,model};
 }
+function digest(raw){
+ const bytes=new TextEncoder().encode(raw), n=Math.ceil((bytes.length+9)/64)*64, data=new Uint8Array(n);data.set(bytes);data[bytes.length]=128;
+ const view=new DataView(data.buffer);view.setUint32(n-8,Math.floor(bytes.length/536870912));view.setUint32(n-4,(bytes.length*8)>>>0);
+ const h=[],k=[];for(let p=2;k.length<64;p++){let prime=true;for(let d=2;d*d<=p;d++)if(p%d===0){prime=false;break}if(prime){if(h.length<8)h.push((Math.sqrt(p)*4294967296)>>>0);k.push((Math.cbrt(p)*4294967296)>>>0)}}
+ const ro=(x,n)=>(x>>>n)|(x<<(32-n)),w=new Uint32Array(64);
+ for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=view.getUint32(o+i*4);for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];w[i]=(w[i-16]+(ro(a,7)^ro(a,18)^(a>>>3))+w[i-7]+(ro(b,17)^ro(b,19)^(b>>>10)))>>>0}
+ let [a,b,c,d,e,f,g,j]=h;for(let i=0;i<64;i++){const t=(j+(ro(e,6)^ro(e,11)^ro(e,25))+((e&f)^(~e&g))+k[i]+w[i])>>>0,u=((ro(a,2)^ro(a,13)^ro(a,22))+((a&b)^(a&c)^(b&c)))>>>0;j=g;g=f;f=e;e=(d+t)>>>0;d=c;c=b;b=a;a=(t+u)>>>0} [a,b,c,d,e,f,g,j].forEach((v,i)=>h[i]=(h[i]+v)>>>0)}
+ return h.map(v=>v.toString(16).padStart(8,'0')).join('');
+}
 function save(storage,state){
- try{const raw=JSON.stringify(snapshot(state));storage.setItem(storageKey,raw);return storage.getItem(storageKey)===raw}catch(_){return false}
+ try{const payload=JSON.stringify(snapshot(state));const raw=JSON.stringify({version:2,payload,sha256:digest(payload)});storage.setItem(storageKey,raw);return storage.getItem(storageKey)===raw}catch(_){return false}
 }
 function restore(storage){
- try{const raw=storage.getItem(storageKey);if(!raw)return null;const v=JSON.parse(raw);if(v.version!==1)return null;return snapshot(v)}catch(_){return null}
+ try{const raw=storage.getItem(storageKey);if(!raw)return null;const v=JSON.parse(raw);if(v.version!==2||typeof v.payload!=='string'||digest(v.payload)!==v.sha256)return null;const p=JSON.parse(v.payload);if(p.version!==1)return null;return snapshot(p)}catch(_){return null}
 }
 function clear(storage){try{storage.removeItem(storageKey);return storage.getItem(storageKey)===null}catch(_){return false}}
-const api={parse,run,snapshot,save,restore,clear};if(typeof module==='object'&&module.exports)module.exports=api;else root.ValcrestBenchmarkV40=api;
+const api={parse,run,snapshot,save,restore,clear,digest};if(typeof module==='object'&&module.exports)module.exports=api;else root.ValcrestBenchmarkV40=api;
 })(globalThis);
