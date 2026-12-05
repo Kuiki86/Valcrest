@@ -701,6 +701,19 @@ button.pri:disabled,.tut-b:disabled{opacity:.5}
 .gt:has(.vc-terrain-object:not([hidden])) i{visibility:hidden}
 .gt .vc-ground[hidden],.gt .vc-terrain-object[hidden]{display:none}
 </style>
+<style id="vc-adaptive-inventory-css">
+/* Character and backpack share one gold frame; size against the actual column. */
+.vc-inventory-layout.vc-adaptive-inventory{grid-template-columns:minmax(0, 40%) minmax(0,1fr);gap:clamp(8px,2vw,16px);align-items:start;border:1px solid #c6a36a}
+.vc-adaptive-inventory>section:first-child>.card{background:none;border:0;box-shadow:none;padding:0;margin:0}
+.vc-adaptive-inventory>section:first-child .figwrap{grid-template-columns:minmax(0,1fr)}
+.vc-adaptive-inventory>section:first-child .figstage{width:100%;max-width:300px;margin-inline:auto}
+.vc-adaptive-inventory>section:first-child .fslot{min-width:0;overflow-wrap:anywhere}
+.vc-adaptive-inventory>section:nth-child(2){container-type:inline-size}
+.vc-inventory-layout.vc-adaptive-inventory .bag{--cs:clamp(32px, min(calc((100cqw - 18px - (var(--cols,5) - 1)*3px)/var(--cols,5)),calc((100svh - 220px - (var(--rows,4) - 1)*3px)/var(--rows,4))),64px);box-sizing:border-box;max-width:100%;margin-inline:auto;overflow:auto;flex:none}
+.vc-adaptive-inventory .cell{box-sizing:border-box;min-width:0;min-height:0}
+.vc-adaptive-inventory .vc-selection-actions{flex-basis:100%}
+@media(max-width:559px){.vc-inventory-layout.vc-adaptive-inventory{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -4558,7 +4571,7 @@ function invView(){const m=M(),g=occ(),rows=S.inv.rows;let cells='';const anchor
  const ground=S.inv.items.filter(i=>!i.placed&&!isUnter(i)),uws=S.inv.items.filter(isUnter);const sel=S.inv.items.find(i=>i.uid===U.sel);
  const syn=[...m.chains.map(([e,n])=>`Elementkette ${EL[e][0]} (${n} Teile): +1W6 ${EL[e][0]}-Schaden`),...Object.entries(m.sets).filter(([,n])=>n>=2).map(([e,n])=>`${EL[e][0]}-Set ${n}: +${m.elPct[e]||0} % ${EL[e][0]}-Schaden${n>=4?', Zustände +1 Runde':''}`)];
  return`${infoHdr('Rucksack','Rucksack')}${infoOn()?`<p class="small mute">Tippe einen Gegenstand an und dann ein Feld, um ihn zu legen. Wähle einen Gegenstand: goldene Sternrahmen zeigen passende Platzierungen für Stern-Synergien oder verbesserte RC11-Inventarboni. Kleine goldene Sterne zeigen bereits aktive Stern-Synergien. Größe ${COLS}×${S.inv.rows}: mehr Platz durch Stärke und Konstitution, Rucksäcke (+1 Zeile, bis 3) und Gürteltaschen (+1 Spalte, bis 2).</p>`:`<p class="small mute">Größe ${COLS}×${S.inv.rows}</p>`}
- <div class="row" style="align-items:flex-start;gap:16px"><div class="bag" style="--cols:${COLS};grid-template-columns:repeat(${COLS},var(--cs))">${cells}</div>
+ <div class="row" style="align-items:flex-start;gap:16px"><div class="bag" style="--cols:${COLS};--rows:${rows};grid-template-columns:repeat(${COLS},var(--cs))">${cells}</div>
  <div class="vc-selection-actions">${sel?`<button data-a="vcItemDetails" class="sm">${esc(itemName(sel))} · Details / Aktionen</button><button data-a="vcClearSelection" class="sm ghost">Auswahl lösen</button>`:''}</div></div>
  <details class="vc-inv-fold" data-vc-fold="ground" ${U.vcInvFold?.ground===false?'':'open'}><summary>Auf dem Boden <span class="vc-fold-count">${ground.length}</span></summary><div class="ground">${ground.map(i=>`<button class="it ${U.sel===i.uid?'sel':''}" data-a="selG" data-u="${i.uid}">${ico(i.def,itemColor(i),22)}<span style="color:${RAR[i.rar][1]}">${esc(itemName(i))}</span></button>`).join('')||'<span class="small mute">Nichts. Neue Beute landet hier.</span>'}</div></details>
  ${uws.length?`<details class="vc-inv-fold" data-vc-fold="wardrobe" ${U.vcInvFold?.wardrobe===true?'open':''}><summary>Kleiderbeutel <span class="vc-fold-count">${uws.length}</span></summary>${infoP('Untergewänder brauchen keinen Platz. Wechseln unter Held → Inventar.','margin:0 0 6px')}<div class="ground">${uws.map(i=>`<button class="it ${U.sel===i.uid?'sel':''}" data-a="selG" data-u="${i.uid}">${vcWardrobeIcon(i)}<span>${esc(itemName(i))}</span></button>`).join('')}</div></details>`:''}
@@ -4643,7 +4656,7 @@ function heroView(){const h=H(),o=O(),m=M(),p=h.pend;
  return`<h2>${esc(h.name)}</h2><p class="mute">${esc(o.n)} · ${o.cls} · Pfad: ${esc(path)} · Stufe ${h.level} (${h.xp}/${xpNeed(h.level)} EP)</p>
  ${pend?`<div class="card" style="border-color:var(--hex);margin-bottom:12px"><h3>Stufenaufstieg</h3>${pend}</div>`:''}
  <div class="htabs">${[['werte','Werte'],['figur','Inventar'],['talente','Talente'],['welt','Welt'],['opt','Optionen']].filter(([k])=>k!=='talente'||unl('talente')).map(([k,n])=>`<button class="${(U.htab||'werte')===k?'on':''}" data-a="htab" data-v="${k}">${n}${k==='talente'&&((h.tDisc||[]).length||p.attr)?' •':''}</button>`).join('')}</div>
- <div class="hsec" ${U.htab==='figur'?'':'hidden'}>${U.htab==='figur'?`<div class="vc-inventory-layout"><section>${figurView()}</section><section>${invView()}</section></div>`:''}</div>
+ <div class="hsec" ${U.htab==='figur'?'':'hidden'}>${U.htab==='figur'?`<div class="card vc-inventory-layout vc-adaptive-inventory"><section>${figurView()}</section><section>${invView()}</section></div>`:''}</div>
  <div class="hsec" ${(U.htab||'werte')==='werte'?'':'hidden'}>
  <div class="stat6">${stats}</div>
  <div class="grid2" style="margin-top:12px"><div class="card"><h3>Werte</h3><div class="small">RK ${AC(m)} · Übungsbonus ${sg(prof())} · Initiative ${sg(md(h.st.GES)+m.init)} · Runenplätze ${runeSlots()} · Rucksack ${COLS}×${S.inv.rows}</div><p class="small" style="margin:8px 0 0"><b>Passiv:</b> ${esc(o.pass)}</p>${(h.multi||[]).length?`<p class="small" style="margin:6px 0 0"><b>Mehrklasse:</b> ${h.multi.map(mc=>PATHS[mc.o][mc.i][0]+' ('+SUBAB[PATHS[mc.o][mc.i][1][0][0]][1]+')').join('; ')}</p>`:''}${subName()?`<p class="small" style="margin:6px 0 0"><b>${subName()}:</b> ${SUBAB[subName()][1]}. Fähigkeit „${SUBAB[subName()][3]}“ (einmal pro Kampf): ${SUBAB[subName()][4]}.</p>`:h.path!=null?'<p class="small mute" style="margin:6px 0 0">Subklasse mit eigener Fähigkeit ab Stufe 5.</p>':''}${(h.korr||0)?`<p class="small" style="margin:6px 0 0;color:#c9a0ff"><b>Korruption ${h.korr}/100.</b> Verbotene Magie +${Math.floor(h.korr/25)*10} %, Überzeugen und Religion −${Math.floor(h.korr/25)}${h.korr>=50?', Heilung −20 %':''}. Läuterung im Kirchenbezirk.</p>`:''}</div>
