@@ -41,6 +41,9 @@ const opts={tasks,provider:'mock',model:'fixed-v1',limit:2,max:4096,send:async(p
  assert.equal(restore(storage).results.length,78);
  assert.ok(!stored.includes('never-store'));
  const valid=stored;
+ const legacy=JSON.parse(valid).payload;stored=legacy;assert.equal(restore(storage).results.length,78);assert.equal(JSON.parse(stored).version,2);
+ stored=legacy;full=true;assert.equal(restore(storage),null);assert.equal(stored,legacy);full=false;
+ stored=JSON.stringify({...JSON.parse(legacy),results:[e.results[0],e.results[0]]});assert.equal(restore(storage),null);stored=valid;
  const damaged=JSON.parse(valid);damaged.payload=damaged.payload.replace('Synthetic test','Changed test');stored=JSON.stringify(damaged);
  assert.equal(restore(storage),null);
  stored='{bad';assert.equal(restore(storage),null);
