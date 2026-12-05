@@ -43,12 +43,34 @@ const assert=require('node:assert/strict');
     page.once('dialog',d=>d.accept());await page.locator('[data-a="dmxBenchRun"]').click();
     await page.locator('#v40BenchStatus').filter({hasText:n+'/78 Antworten lokal gespeichert'}).waitFor();
   };
+  // A second tab holding the same origin lock must block all provider calls.
+  const second=await context.newPage();
+  await second.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
+  await second.evaluate(()=>{
+    window.lockHeld=false;
+    navigator.locks.request('valcrest-benchmark-v40',()=>new Promise(resolve=>{window.releaseBenchLock=resolve;window.lockHeld=true}));
+  });
+  await second.waitForFunction(()=>window.lockHeld===true);
+  await page.locator('[data-a="dmxBenchRun"]').click();
+  await page.locator('#v40BenchStatus').filter({hasText:'anderen Tab aktiv'}).waitFor();
+  assert.equal(calls.length,0);
+  await second.evaluate(()=>window.releaseBenchLock());
+  await second.close();
   await run(2);
   assert.equal(calls.length,2);
+  // A stale tab must refresh rather than replace newer persisted responses.
+  const stale=await context.newPage();
+  await stale.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
+  await stale.locator('[data-a="dmxOpen"]').first().click();
+  await stale.locator('#mbox [data-a="dmxBenchOpen"]').click();
   await page.reload({waitUntil:'domcontentloaded'});await open();await bench();
   assert.ok((await page.locator('#mbox').innerText()).includes('2/78 Antworten'));
   await run(4);
   assert.equal(calls.length,4);
+  await stale.locator('[data-a="dmxBenchRun"]').click();
+  await stale.locator('#v40BenchStatus').filter({hasText:'aus anderem Tab aktualisiert'}).waitFor();
+  assert.ok((await stale.locator('#mbox').innerText()).includes('4/78 Antworten'));
+  assert.equal(calls.length,4);await stale.close();
   assert.equal(new Set(calls.map(x=>x.messages[0].content)).size,4);
   assert.ok(calls.every(x=>x.model==='gpt-5-mini'&&x.max_completion_tokens===4096));
   assert.equal(await page.locator('#v40BenchFile').isDisabled(),true);
