@@ -1285,6 +1285,33 @@ nav.tabs button:focus-visible{outline:2px solid #7ad8d8!important;outline-offset
  nav.tabs{left:4px!important;right:4px!important;bottom:0!important;border-radius:8px 8px 0 0;padding-left:max(4px,env(safe-area-inset-left))!important;padding-right:max(4px,env(safe-area-inset-right))!important}
 }
 </style>
+
+<style id="vc-ui-v2-qa2-icon-refinement">
+/* One gold tone for wardrobe switches; borderless info and navigation glyphs. */
+button[data-a="figBare"],button[data-a="figFest"]{
+ border:1px solid #927849!important;border-image:none!important;border-radius:6px!important;
+ background:#102b32 url('assets/ui_v2/imported/filigran-qa2/button_secondary.webp') center/100% 100% no-repeat!important;
+ color:#e7dfce!important;box-shadow:none!important;text-shadow:none!important;
+}
+button[data-a="figBare"].pri,button[data-a="figFest"].pri{
+ border-color:#b59658!important;
+ background:#15383f url('assets/ui_v2/imported/filigran-qa2/button_primary.webp') center/100% 100% no-repeat!important;
+ color:#f3db9f!important;
+}
+button.ibtn,button.ibtn[aria-expanded="true"],button.ibtn:hover{
+ background:transparent!important;border:0!important;border-image:none!important;box-shadow:none!important;
+}
+button.ibtn span,button.ibtn[aria-expanded="true"] span,button.ibtn:hover span{
+ border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;
+ color:#bda16b;font-size:19px;line-height:28px;
+}
+button.ibtn[aria-expanded="true"] span,button.ibtn:hover span{color:#f3db9f}
+button.ibtn:focus-visible{outline:2px solid #7ad8d8!important;border-radius:4px!important}
+nav.tabs button .vc-nav-glyph{width:32px;height:32px;flex:none;color:#bda16b;filter:none}
+nav.tabs button.on .vc-nav-glyph{color:#f3db9f}
+.hdr-home svg{border:0!important;border-radius:0!important;background:none!important}
+.hdr-home:hover svg{background:none!important;color:#f3db9f}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -3695,7 +3722,7 @@ const tbIco=(a,i)=>{const custom=VC_ACTION_ICONS[a];if(custom)return `<svg class
 const NAVI={story:'geschichte',map:'karte',inv:'rucksack',spells:'zauber',craft:'handwerk',hero:'held'};
 const vcUiAsset=n=>'assets/ui_v2/'+n+'.webp';
 const vcNavAssets={story:'nav_story',map:'nav_map',spells:'nav_magic',craft:'nav_craft',hero:'nav_hero'};
-const navIco=k=>vcNavAssets[k]?`<img class="vc-nav-icon" src="${vcUiAsset(vcNavAssets[k])}" alt="">`:imgUrl('ui_ico_'+NAVI[k])?`<span class="navimg" style="background-image:url('${imgUrl('ui_ico_'+NAVI[k])}')"></span>`:`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
+const navIco=k=>`<svg class="vc-nav-glyph" viewBox="0 0 24 24" aria-hidden="true">${k==='craft'?'<path d="M3 5h12v5H3zM7 10l10 11M17 3l4 4-4 4-3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>':ICON[k]||''}</svg>`;
 
 /* ============ Gossen-Alltag: Bande, Überleben, Gassenschule, Wettkämpfe ============ */
 const GANGS={ratten:['Kupferratten','Gosse, unter der Kupferbrücke','#d9a441'],kraehen:['Hafenkrähen','Hafen und Lagerhäuser','#6aa0c8'],zaehne:['Eisenzähne','Schläger aus dem Steinbezirk','#c0504d'],nebel:['Nebelkinder','Kanäle und Schleusen','#8f7fc4']};
