@@ -1350,6 +1350,9 @@ html body #app .compose button[data-a="free"]{background:transparent var(--vc-or
 html body :is(#app,#modal) button:is(.pri,.ghost,.tb,.bt-cmd):not([data-a="reset"]):not([data-a="doReset"]):not([data-a="doDelSlot"]):focus-visible{outline:none!important;filter:brightness(1.16);text-decoration:underline;text-underline-offset:3px}
 @media(forced-colors:active){html body :is(#app,#modal) button:is(.pri,.ghost,.tb,.bt-cmd):focus-visible{outline:2px solid Highlight!important}}
 </style>
+<style id="vc-selection-clear-width">
+html body #app .vc-selection-actions button[data-a="vcClearSelection"]{display:block;width:50%;max-width:50%;min-width:0;margin-inline:auto;box-sizing:border-box;align-self:center}
+</style>
 </head>
 <body>
 <div id="app"></div>
