@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Offline token counts of UTF-8 prompt text; never calls a model API.
+Install tiktoken==0.9.0 and cache encodings once before offline execution.
+Input: JSON array of {id,baseline,candidate}, each prompt a string or list
+of strings (separate attempts, including DRR and retries).
+"""
+import argparse,json,statistics,re
+from collections import defaultdict
+from pathlib import Path
+import tiktoken
+
+def count(enc,value):
+    parts=[value] if isinstance(value,str) else value
+    if not isinstance(parts,list) or not parts or not all(isinstance(x,str) for x in parts):
+        raise ValueError("Expected prompt string or nonempty array of strings")
+    return sum(len(enc.encode_ordinary(x)) for x in parts)
+
+def profile(enc,value):
+    parts=[value] if isinstance(value,str) else value
+    totals=defaultdict(int)
+    for part in parts:
+        section="Einleitung"
+        lines=[]
+        def flush():
+            if lines: totals[section]+=len(enc.encode_ordinary("".join(lines)))
+        for line in part.splitlines(keepends=True):
+            heading=line.strip()
+            if re.fullmatch(r"[A-ZÄÖÜ][A-ZÄÖÜ 0-9_–()/-]{3,}(?::)?",heading) or heading.startswith("ANTWORTFORMAT (JSON)"):
+                flush()
+                lines=[]
+                section=heading
+            lines.append(line)
+        flush()
+    return dict(totals)
+
+def measure(fixtures,encoding):
+    enc=tiktoken.get_encoding(encoding)
+    rows=[]
+    sections=defaultdict(int)
+    host_sections=defaultdict(int)
+    core_sections=defaultdict(int)
+    mission_sections=defaultdict(int)
+    mission_active=defaultdict(int)
+    experimental_rule_hits=defaultdict(int)
+    cohorts=defaultdict(list)
+    cohort_missions=defaultdict(lambda:defaultdict(int))
+    cohort_active=defaultdict(lambda:defaultdict(int))
+    for f in fixtures:
+        a=count(enc,f["baseline"]); b=count(enc,f["candidate"])
+        cohort=f.get("cohort","unspecified")
+        row={"id":f["id"],"cohort":cohort,"baseline":a,"candidate":b,"saved":a-b,
+             "reduction_pct":round(100*(a-b)/a,3) if a else None}
+        if "original" in f: row["original"]=count(enc,f["original"])
+        for section,tokens in profile(enc,f["candidate"]).items(): sections[section]+=tokens
+        if "host_sections" in f:
+            parts=f["host_sections"]
+            base="".join(parts.values())
+            expected=base+("\n"+f["sbr"] if f.get("sbr") else "")+("\n"+f["ncl"] if f.get("ncl") else "")
+            if expected!=f["baseline"]: raise ValueError("Host section trace does not reconstruct baseline: "+f["id"])
+            for name,part in parts.items(): host_sections[name]+=count(enc,part)
+            for name in ("sbr","ncl"): host_sections[name]+=count(enc,f.get(name,""))
+            for name,tokens in profile(enc,parts["core_after_slim"]).items(): core_sections[name]+=tokens
+        if "mission_sections" in f:
+            for name,part in f["mission_sections"].items():
+                mission_sections[name]+=count(enc,part)
+                mission_active[name]+=int(bool(part))
+                cohort_missions[cohort][name]+=count(enc,part)
+                cohort_active[cohort][name]+=int(bool(part))
+        if "experimental" in f:
+            e=count(enc,f["experimental"])
+            row.update(experimental=e,experimental_saved_vs_v2=b-e,
+                       experimental_reduction_vs_v2_pct=round(100*(b-e)/b,3) if b else None)
+            for rule in f.get("experimental_rules",[]): experimental_rule_hits[rule]+=1
+        if "contextual" in f:
+            if "experimental" not in row: raise ValueError("Missing experimental reference")
+            v=count(enc,f["contextual"])
+            row.update(contextual=v,context_saved=row["experimental"]-v,
+                       context_mode=f["context_mode"],context_removed=f["context_removed"],
+                       context_counterfactual_removed=f["context_counterfactual_removed"])
+        if "schema" in f:
+            if "contextual" not in row: raise ValueError("Missing context reference")
+            v=count(enc,f["schema"])
+            row.update(schema=v,schema_saved=row["contextual"]-v,
+                       schema_optional_fields=len(f["schema_fields"]))
+        if "memory_packed" in f:
+            if "schema" not in row: raise ValueError("Missing schema reference")
+            p=count(enc,f["memory_packed"]); d=count(enc,f["memory_deduped"])
+            row.update(memory_packed=p,memory_deduped=d,
+                       memory_packed_saved=row["schema"]-p,
+                       memory_deduped_saved=row["schema"]-d,
+                       memory_runs_saved=f["memory_runs_saved"],
+                       memory_duplicates_removed=f["memory_duplicates_removed"])
+        if "consequence_refs" in f:
+            if "schema" not in row: raise ValueError("Missing schema reference")
+            v=count(enc,f["consequence_refs"])
+            row.update(consequence_refs=v,consequence_saved=row["schema"]-v,
+                       consequence_reference_count=f["consequence_reference_count"])
+        if "id_enum_full" in f:
+            full=count(enc,f["id_enum_full"]); raw=count(enc,f["id_enum_without_legend"])
+            row.update(id_enum_full=full,id_enum_without_legend=raw,
+                       id_enum_net_saved=row["schema"]-full,
+                       id_enum_raw_saved=row["schema"]-raw,
+                       id_enum_legend_overhead=full-raw)
+        if f.get("drr_probe"):
+            p=f["drr_probe"]
+            row["drr_costs"]={k:count(enc,v) for k,v in p.items()}
+            row["drr_calls"]={k:len(v) if isinstance(v,list) else 1 for k,v in p.items()}
+        if "combined" in f:
+            v=count(enc,f["combined"]); recall=count(enc,f["combined_recall"])
+            row.update(combined=v,combined_recall=recall,
+                       combined_saved=a-v,combined_saved_vs_candidate=b-v,
+                       combined_recall_overhead=recall-v,
+                       combined_diagnostics=f["combined_diagnostics"])
+        if "story_projected" in f:
+            v=count(enc,f["story_projected"])
+            row.update(story_projected=v,story_projection_saved=row["schema"]-v,
+                       story_projection_removed=f["story_projection_removed"])
+        if "cache_ordered" in f:
+            v=count(enc,f["cache_ordered"])
+            row.update(cache_ordered=v,cache_ordered_delta=v-row["combined"])
+        if "cache_partitioned" in f:
+            v=count(enc,f["cache_partitioned"])
+            row.update(cache_partitioned=v,cache_partitioned_delta=v-row["combined"],
+                       cache_dynamic_rules=f["cache_dynamic_rules"])
+        rows.append(row)
+        cohorts[cohort].append(row)
+    if not rows: raise ValueError("No fixtures")
+    a=sum(r["baseline"] for r in rows); b=sum(r["candidate"] for r in rows)
+    report={"encoding":encoding,"scope":"prompt text only; excludes provider message framing and output",
+            "cases":rows,"host_sections_baseline":dict(sorted(host_sections.items(),key=lambda x:-x[1])),
+            "core_sections_baseline":dict(sorted(core_sections.items(),key=lambda x:-x[1])),
+            "candidate_sections":dict(sorted(sections.items(),key=lambda x:-x[1])),
+            "mission_sections_before_slim":dict(sorted(mission_sections.items(),key=lambda x:-x[1])),
+            "mission_active_cases":dict(mission_active),
+            "mission_note":"Raw module strings before slimPrompt; not additive to final prompt.",
+            "section_note":"Independent section token counts are diagnostic and need not sum to exact prompt tokens",
+            "baseline_total":a,"candidate_total":b,
+            "weighted_reduction_pct":round(100*(a-b)/a,3) if a else None,
+            "candidate_median":statistics.median(r["candidate"] for r in rows),
+            "candidate_max":max(r["candidate"] for r in rows)}
+    exp=[r for r in rows if "experimental" in r]
+    if exp:
+        if len(exp)!=len(rows): raise ValueError("Incomplete experimental comparison")
+        e=sum(r["experimental"] for r in exp)
+        report.update(experimental_total=e,experimental_mean=round(e/len(exp),3),
+                      experimental_median=statistics.median(r["experimental"] for r in exp),
+                      experimental_max=max(r["experimental"] for r in exp),
+                      experimental_reduction_vs_v2_pct=round(100*(b-e)/b,3) if b else None,
+                      experimental_reduction_vs_baseline_pct=round(100*(a-e)/a,3) if a else None,
+                      experimental_rule_hits=dict(experimental_rule_hits))
+    ctx=[r for r in rows if "contextual" in r]
+    if ctx:
+        if len(ctx)!=len(rows): raise ValueError("Incomplete context comparison")
+        report.update(contextual_total=sum(r["contextual"] for r in ctx),
+                      contextual_mean=round(statistics.mean(r["contextual"] for r in ctx),3),
+                      context_saved_total=sum(r["context_saved"] for r in ctx),
+                      context_eligible=sum(r["context_mode"]!="full" for r in ctx),
+                      context_removed_total=sum(r["context_removed"] for r in ctx),
+                      context_counterfactual_removed_total=sum(r["context_counterfactual_removed"] for r in ctx))
+    schema=[r for r in rows if "schema" in r]
+    if schema:
+        if len(schema)!=len(rows): raise ValueError("Incomplete schema comparison")
+        v=sum(r["schema"] for r in schema)
+        report.update(schema_total=v,schema_mean=round(v/len(schema),3),
+                      schema_median=statistics.median(r["schema"] for r in schema),
+                      schema_max=max(r["schema"] for r in schema),
+                      schema_saved_total=sum(r["schema_saved"] for r in schema),
+                      schema_reduction_vs_baseline_pct=round(100*(a-v)/a,3) if a else None)
+    mem=[r for r in rows if "memory_packed" in r]
+    if mem:
+        if len(mem)!=len(rows): raise ValueError("Incomplete memory comparison")
+        for variant in ("memory_packed","memory_deduped"):
+            report[variant+"_mean"]=round(statistics.mean(r[variant] for r in mem),3)
+            report[variant+"_saved_total"]=sum(r[variant+"_saved"] for r in mem)
+        report["memory_packed_cases"]=sum(r["memory_runs_saved"]>0 for r in mem)
+        report["memory_deduped_cases"]=sum(r["memory_duplicates_removed"]>0 for r in mem)
+    refs=[r for r in rows if "consequence_refs" in r]
+    if refs:
+        if len(refs)!=len(rows): raise ValueError("Incomplete consequence comparison")
+        report.update(consequence_mean=round(statistics.mean(r["consequence_refs"] for r in refs),3),
+                      consequence_saved_total=sum(r["consequence_saved"] for r in refs),
+                      consequence_reference_count=sum(r["consequence_reference_count"] for r in refs),
+                      consequence_active_cases=sum(r["consequence_reference_count"]>0 for r in refs))
+    ids=[r for r in rows if "id_enum_full" in r]
+    if ids:
+        if len(ids)!=len(rows): raise ValueError("Incomplete ID comparison")
+        for key in ("id_enum_full","id_enum_without_legend","id_enum_net_saved","id_enum_raw_saved","id_enum_legend_overhead"):
+            report[key+"_mean"]=round(statistics.mean(r[key] for r in ids),3)
+        report["id_enum_without_legend_note"]="Diagnostic only: not a self-contained prompt."
+    drr=[r for r in rows if "drr_costs" in r]
+    if drr:
+        report["drr_probe"]={"cases":len(drr),"scope":"Simulated requests only; excludes outputs, API framing, and provider cache discounts.",
+            "mean_tokens":{k:round(statistics.mean(r["drr_costs"][k] for r in drr),3) for k in drr[0]["drr_costs"]},
+            "calls":drr[0]["drr_calls"]}
+        d=report["drr_probe"]["mean_tokens"]
+        extra=d["retrieval"]-d["offered"]
+        report["drr_probe"]["break_even_retrieval_rate_vs_eager"]=(round((d["eager"]-d["offered"])/extra,6) if extra>0 else None)
+    combined=[r for r in rows if "combined" in r]
+    if combined:
+        if len(combined)!=len(rows): raise ValueError("Incomplete combined comparison")
+        v=sum(r["combined"] for r in combined); recall=sum(r["combined_recall"] for r in combined)
+        report.update(combined_mean=round(v/len(combined),3),
+                      combined_recall_mean=round(recall/len(combined),3),
+                      combined_reduction_vs_baseline_pct=round(100*(a-v)/a,3),
+                      combined_recall_reduction_vs_baseline_pct=round(100*(a-recall)/a,3),
+                      combined_reduction_vs_candidate_pct=round(100*(b-v)/b,3),
+                      combined_worse_cases=sum(r["combined"]>r["candidate"] for r in combined),
+                      combined_max=max(r["combined"] for r in combined),
+                      combined_diagnostics={k:sum(r["combined_diagnostics"][k] for r in combined) for k in ("rules","references","runsSaved","recalled")})
+    story=[r for r in rows if "story_projected" in r]
+    if story:
+        if len(story)!=len(rows): raise ValueError("Incomplete story comparison")
+        report.update(story_projection_saved_total=sum(r["story_projection_saved"] for r in story),
+                      story_projection_active_cases=sum(r["story_projection_removed"]>0 for r in story))
+    # Exact shared token prefixes, diagnostic only (no claim of provider cache hits).
+    def shared_prefix(x,y):
+        n=0
+        for left,right in zip(x,y):
+            if left!=right: break
+            n+=1
+        return n
+    prefix_groups={}
+    for f in fixtures:
+        if "combined" not in f: continue
+        origin=f["id"].split("-",1)[0]
+        prefix_groups.setdefault(origin,[]).append(f)
+    prefix_report={}
+    for origin,group in prefix_groups.items():
+        if len(group)<2: continue
+        result={}
+        for variant in ("baseline","candidate","combined","cache_ordered","cache_partitioned"):
+            if not all(variant in f for f in group): continue
+            tokens=[enc.encode_ordinary(f[variant]) for f in group]
+            values=[shared_prefix(x,y) for i,x in enumerate(tokens) for y in tokens[i+1:]]
+            result[variant]={"pairs":len(values),"mean":round(statistics.mean(values),3),"min":min(values),"max":max(values),"at_least_1024":sum(v>=1024 for v in values)}
+        prefix_report[origin]=result
+    ordered=[r for r in rows if "cache_ordered" in r]
+    if ordered:
+        if len(ordered)!=len(rows): raise ValueError("Incomplete cache ordering comparison")
+        report["cache_ordered_mean"]=round(statistics.mean(r["cache_ordered"] for r in ordered),3)
+        report["cache_ordered_delta_mean"]=round(statistics.mean(r["cache_ordered_delta"] for r in ordered),3)
+        report["cache_ordered_worse_cases"]=sum(r["cache_ordered_delta"]>0 for r in ordered)
+    partitioned=[r for r in rows if "cache_partitioned" in r]
+    if partitioned:
+        if len(partitioned)!=len(rows): raise ValueError("Incomplete partition comparison")
+        report.update(cache_partitioned_mean=round(statistics.mean(r["cache_partitioned"] for r in partitioned),3),
+                      cache_partitioned_delta_mean=round(statistics.mean(r["cache_partitioned_delta"] for r in partitioned),3),
+                      cache_partitioned_worse_cases=sum(r["cache_partitioned_delta"]>0 for r in partitioned),
+                      cache_dynamic_rules_total=sum(r["cache_dynamic_rules"] for r in partitioned))
+    report["cache_prefix_probe"]=prefix_report
+    report["cache_prefix_note"]="Exact shared token prefixes across synthetic same-origin prompts; diagnostic only, not actual cache hits."
+    report["cohorts"]={}
+    for name,group in cohorts.items():
+        stats={"cases":len(group)}
+        for variant in ("baseline","candidate","experimental","contextual","schema","memory_packed","memory_deduped","consequence_refs","id_enum_full","id_enum_without_legend","combined","combined_recall","story_projected"):
+            if all(variant in r for r in group):
+                values=[r[variant] for r in group]
+                stats[variant+"_mean"]=round(statistics.mean(values),3)
+                stats[variant+"_max"]=max(values)
+        stats["mission_sections_before_slim"]=dict(sorted(cohort_missions[name].items(),key=lambda x:-x[1]))
+        stats["mission_active_cases"]=dict(cohort_active[name])
+        report["cohorts"][name]=stats
+    return report
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("fixtures",type=Path)
+    p.add_argument("--out",type=Path)
+    a=p.parse_args()
+    f=json.loads(a.fixtures.read_text(encoding="utf-8"))
+    report=[measure(f,e) for e in ("cl100k_base","o200k_base")]
+    result=json.dumps(report,ensure_ascii=False,indent=2)
+    if a.out:a.out.write_text(result+"\n",encoding="utf-8")
+    print(result)
