@@ -33,6 +33,43 @@ def profile(enc,value):
         flush()
     return dict(totals)
 
+def v23_profile(enc,fixtures):
+    """Compare identical diagnostic sections; reconcile token boundary effects."""
+    variants=("baseline","combined","v22_conservative")
+    if not all(all(v in f for v in variants) for f in fixtures):
+        return None
+    groups=defaultdict(list)
+    for f in fixtures:
+        groups["all"].append(f)
+        groups["cohort:"+f.get("cohort","unspecified")].append(f)
+    result={}
+    for group,items in groups.items():
+        totals={v:defaultdict(int) for v in variants}
+        exact={v:0 for v in variants}
+        cases=[]
+        for f in items:
+            profiles={v:profile(enc,f[v]) for v in variants}
+            counts={v:count(enc,f[v]) for v in variants}
+            for v in variants:
+                exact[v]+=counts[v]
+                for k,n in profiles[v].items(): totals[v][k]+=n
+            cases.append({"id":f["id"],"sections":profiles,"exact":counts,
+                          "boundary_delta":{v:counts[v]-sum(profiles[v].values()) for v in variants}})
+        names=set().union(*(set(t) for t in totals.values()))
+        sections=[]
+        for name in sorted(names):
+            a,b,c=(totals[v][name] for v in variants)
+            sections.append({"section":name,"baseline":a,"combined":b,"v22":c,
+                             "saved":a-c,"saved_vs_combined":b-c,
+                             "reduction_pct":round(100*(a-c)/a,3) if a else None,
+                             "share_pct":round(100*c/exact["v22_conservative"],3) if exact["v22_conservative"] else None,
+                             "mean_v22":round(c/len(items),3)})
+        result[group]={"case_count":len(items),"exact":exact,
+                       "boundary_delta":{v:exact[v]-sum(totals[v].values()) for v in variants},
+                       "sections":sorted(sections,key=lambda s:(-s["v22"],s["section"])),
+                       "cases":cases}
+    return result
+
 def measure(fixtures,encoding):
     enc=tiktoken.get_encoding(encoding)
     rows=[]
@@ -319,6 +356,7 @@ def measure(fixtures,encoding):
         stats["mission_sections_before_slim"]=dict(sorted(cohort_missions[name].items(),key=lambda x:-x[1]))
         stats["mission_active_cases"]=dict(cohort_active[name])
         report["cohorts"][name]=stats
+    report['v23_section_profile']=v23_profile(enc,fixtures)
     return report
 if __name__=="__main__":
     p=argparse.ArgumentParser()
