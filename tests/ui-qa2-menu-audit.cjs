@@ -22,7 +22,7 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   const check=async(name,selector,asset)=>{
    const el=page.locator(selector).first();await el.waitFor({state:'visible'});
    const bg=await el.evaluate(e=>getComputedStyle(e).backgroundImage);
-   const assetPath=asset==='inventory_slot_empty.webp'?'assets/ui_v2/'+asset:'assets/ui_v2/imported/filigran-qa2/'+asset;
+   const assetPath=asset==='inventory_slot_empty.webp'?'assets/ui_v2/'+asset:/^button_(primary|secondary)\.webp$/.test(asset)?'assets/ui_v2/imported/qa3/button_send.webp':'assets/ui_v2/imported/filigran-qa2/'+asset;
    assert(bg.includes(assetPath),name+' missing expected skin: '+bg);
    const loaded=await page.evaluate(async assetPath=>{const im=new Image();im.src=assetPath;await im.decode();return im.naturalWidth>0},assetPath);
    assert(loaded,name+' asset failed to decode');
@@ -33,6 +33,9 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   await page.locator('[data-a="create"]').first().click();
   await check('creation','.wrap .pick button','button_secondary.webp');
   await page.evaluate(()=>window.__qa2.init());
+  await check('send','.compose button[data-a="free"]','button_primary.webp');
+  await check('story-action','.vc-action-group button.tb','button_primary.webp');
+  assert.equal(await page.locator('.compose button[data-a="free"]').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px');
   for(const view of ['story','map','inv','spells','craft','hero','book']){
    await page.evaluate(v=>window.__qa2.view(v),view);
    await check(view,'nav.tabs',width>=900?'rail_v_repeat.webp':'rail_h_repeat.webp');

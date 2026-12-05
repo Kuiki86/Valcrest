@@ -1331,6 +1331,25 @@ nav.tabs button .vc-qa3-icon{width:36px;height:36px;border:0!important;backgroun
 @media(forced-colors:active){#modal:not(.tut) .box button:is(.pri,.ghost):focus-visible{outline:2px solid Highlight!important;outline-offset:2px}}
 </style>
 <script defer src="data/ui-frame-glimmer.js"></script>
+<style id="vc-qa5-unified-button-skin">
+/* One approved ornamental skin for ordinary primary, secondary and story actions.
+   Exclude semantic danger, title cards, inventory cells and icon-only controls. */
+:root{--vc-ornate-button:url('assets/ui_v2/imported/qa3/button_send.webp');--vc-qa2-primary:var(--vc-ornate-button);--vc-qa2-secondary:var(--vc-ornate-button)}
+html body :is(#app,#modal) button:is(.pri,.ghost,.tb,.bt-cmd):not(.vc-gold):not(.vc-free):not(.ibtn):not(.cell):not(.tut-b):not([data-a="reset"]):not([data-a="doReset"]):not([data-a="doDelSlot"]),
+html body :is(#app,#modal) :is(.htabs,.pick) button.on,
+html body #modal #mbox .vc-shop-filters button:not([data-a="doReset"]){
+ background:transparent!important;
+ background-image:var(--vc-ornate-button)!important;
+ background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;
+ border:0!important;border-image:none!important;box-shadow:none!important;border-radius:0!important;
+ color:#f1dfb8!important;
+}
+html body :is(#app,#modal) button:is(.pri,.ghost,.tb,.bt-cmd):not(.ibtn):not([data-a="reset"]):not([data-a="doReset"]):not([data-a="doDelSlot"]){padding:10px 20px;min-height:44px}
+html body #app .vc-action-group button.tb{padding:10px 20px;min-height:70px}
+html body #app .compose button[data-a="free"]{background:transparent var(--vc-ornate-button) center/100% 100% no-repeat!important;min-width:110px;min-height:44px;padding:12px 20px!important}
+html body :is(#app,#modal) button:is(.pri,.ghost,.tb,.bt-cmd):not([data-a="reset"]):not([data-a="doReset"]):not([data-a="doDelSlot"]):focus-visible{outline:none!important;filter:brightness(1.16);text-decoration:underline;text-underline-offset:3px}
+@media(forced-colors:active){html body :is(#app,#modal) button:is(.pri,.ghost,.tb,.bt-cmd):focus-visible{outline:2px solid Highlight!important}}
+</style>
 </head>
 <body>
 <div id="app"></div>
