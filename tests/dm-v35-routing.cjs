@@ -16,3 +16,18 @@ function route(current,ctx){
  return {tier:current,reasons:['host-route']};
 }
 module.exports={route,ranks};
+
+// Context-sensitive candidate: background rivalry alone is not a scene conflict.
+// Unknown relevance preserves the host tier except for quick routes.
+function routeContext(current,ctx){
+ if(!Object.hasOwn(ranks,current))throw Error('Unknown host tier');
+ if(!ctx||ctx.manual!==false)return {tier:current,reasons:['manual-or-unknown-mode']};
+ const hard=['combat','heist','dueConsequences','irreversible','canonicalDecision','relationshipTransition'];
+ const reasons=hard.filter(k=>ctx[k]===true);
+ if(ctx.rival===true&&ctx.rivalRelevant===true)reasons.push('rivalRelevant');
+ if(reasons.length)return {tier:'complex',reasons};
+ const unknown=hard.some(k=>ctx[k]!==false)||(ctx.rival!==false&&ctx.rivalRelevant!==false);
+ if(current==='quick'&&(unknown||ctx.settled!==true))return {tier:'default',reasons:['uncertain-routine']};
+ return {tier:current,reasons:['host-route']};
+}
+module.exports.routeContext=routeContext;
