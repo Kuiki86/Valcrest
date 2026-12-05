@@ -4,9 +4,9 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const html=fs.readFileSync('index.html','utf8');
 function slice(start,end){const a=html.indexOf(start),b=html.indexOf(end,a);assert(a>=0&&b>a);return html.slice(a,b)}
 const DRR=require('../data/dm-v2-drr.js'),Usage=require('../data/dm-v2-usage.js');
-let queue=[],requests=[],waits=[],sessions=[],enabled=false;
+let queue=[],requests=[],waits=[],sessions=[],enabled=false,v22=false;
 const memory=Array.from({length:40},(_,i)=>'Memory '+i);
-const sandbox={S:{memory},dmUsage:Usage.create({storage:null}),ValcrestDRR:{create(records){const session=DRR.create(records);sessions.push(session);return session}},localStorage:{getItem:k=>k==='valcrest.dmV2.drr'&&enabled?'1':null},buildPrompt:()=> 'TEST JSON',dmTier:(a,p,t)=>t?'default':'quick',liveUpdate(){},sleepMs:async n=>waits.push(n),getSample:async()=>async(p,o)=>{requests.push({p,o});assert(queue.length,'Unexpected model request');const next=queue.shift();if(typeof next==='object'&&next.code)throw next;return {text:next}}};
+const sandbox={S:{memory,day:1,kanon:[]},STY:()=>({conseq:[]}),ValcrestPromptV22:{compose(p,ctx,on){assert.equal(on,true);assert.equal(ctx.due.length,0);return {prompt:p+' V22'}}},dmUsage:Usage.create({storage:null}),ValcrestDRR:{create(records){const session=DRR.create(records);sessions.push(session);return session}},localStorage:{getItem:k=>((k==='valcrest.dmV2.drr'&&enabled)||(k==='valcrest.dmV22.prompt'&&v22))?'1':null},buildPrompt:()=> 'TEST JSON',dmTier:(a,p,t)=>t?'default':'quick',liveUpdate(){},sleepMs:async n=>waits.push(n),getSample:async()=>async(p,o)=>{requests.push({p,o});assert(queue.length,'Unexpected model request');const next=queue.shift();if(typeof next==='object'&&next.code)throw next;return {text:next}}};
 vm.createContext(sandbox);
 vm.runInContext(slice('function extractNarr(','function heroSheet()')+'\n'+slice('async function dmSample(','/* ============ Erzähler-Modell'),sandbox);
 function setup(items,drr=false){queue=items.slice();requests=[];waits=[];sessions=[];enabled=drr}
@@ -37,5 +37,7 @@ const ok='{"narration":"Die Werkstatt ist offen.","options":[]}';
  await run();assert(requests[2].p.includes('unavailable'));assert.equal(sessions[0].summary().count,0);
  setup(['{"drr":["mem0"]}',ok],false);
  await run();assert.equal(sessions.length,0);assert(!requests[0].p.includes('OPTIONALE RÜCKFRAGE'));
+ v22=true;setup([ok]);await run();assert.equal(requests[0].p,'TEST JSON V22');
+ v22=false;setup([ok]);await run();assert.equal(requests[0].p,'TEST JSON');
  console.log('Host DM sample: retry ceiling, backoff, terminal errors, shared usage group and bounded DRR passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
