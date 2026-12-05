@@ -54,7 +54,7 @@ function save(storage,state){
  try{const payload=JSON.stringify(snapshot(state));const raw=JSON.stringify({version:2,payload,sha256:digest(payload)});storage.setItem(storageKey,raw);return storage.getItem(storageKey)===raw}catch(_){return false}
 }
 function restore(storage){
- try{const raw=storage.getItem(storageKey);if(!raw)return null;const v=JSON.parse(raw);if(v.version!==2||typeof v.payload!=='string'||digest(v.payload)!==v.sha256)return null;const p=JSON.parse(v.payload);if(p.version!==1)return null;return snapshot(p)}catch(_){return null}
+ try{const raw=storage.getItem(storageKey);if(!raw)return null;const v=JSON.parse(raw);if(v.version===1){const legacy=snapshot(v);if(!save(storage,legacy))return null;return legacy}if(v.version!==2||typeof v.payload!=='string'||digest(v.payload)!==v.sha256)return null;const p=JSON.parse(v.payload);if(p.version!==1)return null;return snapshot(p)}catch(_){return null}
 }
 function clear(storage){try{storage.removeItem(storageKey);return storage.getItem(storageKey)===null}catch(_){return false}}
 const api={parse,run,snapshot,save,restore,clear,digest};if(typeof module==='object'&&module.exports)module.exports=api;else root.ValcrestBenchmarkV40=api;
