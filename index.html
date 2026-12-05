@@ -1070,6 +1070,34 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
  .vc-shop-preview>.vc-shop-pic {width:96px;height:96px}
 }
 </style>
+<style id="vc-ui-v2-responsive">
+/* 10: responsive bounds for dialogs and commerce; preserve inventory grid sizing. */
+#modal:not(.tut) .box {
+ max-width:100%;
+ max-height:min(88vh,calc(100vh - 32px));
+ max-height:min(88dvh,calc(100dvh - 32px));
+}
+#modal.tut .box {max-width:100%;min-width:0}
+#modal.tut .tut-top,#modal.tut .tut-body,#modal.tut .tut-act {min-width:0}
+#modal.tut .tut-act {grid-template-columns:repeat(2,minmax(0,1fr))}
+#modal.tut .tut-act>button {min-width:0;max-width:100%}
+.vc-shop-grid>* {min-width:0}
+.vc-shop-filters>button {max-width:100%;overflow-wrap:anywhere;white-space:normal}
+@media(max-width:380px){
+ #modal:not(.tut) .box {padding:12px!important}
+ #modal.tut .tut-act {grid-template-columns:minmax(0,1fr)}
+ .vc-shop-preview>div {flex-basis:100%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #modal.tut .box,#modal.tut.pz .box {
+  max-height:calc(100vh - 32px)!important;
+  max-height:calc(100dvh - 32px)!important;
+ }
+ #modal.tut .tut-top {padding-top:10px}
+ #modal.tut .tut-act {padding-top:6px;padding-bottom:10px}
+ #modal.tut .tut-body {overscroll-behavior:contain}
+}
+</style>
 </head>
 <body>
 <div id="app"></div>
