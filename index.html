@@ -949,6 +949,33 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 .vc-panel-ornaments i:nth-child(4){bottom:0;left:0;transform:scaleY(-1)}
 .vc-inventory-layout:is(.vc-adaptive-inventory,.vc-standalone-inventory)>section{position:relative;z-index:1}
 </style>
+<style id="vc-ui-v2-panel-surfaces">
+/* 04c: one surface palette. The existing texture contains ornamental
+   corners, so do not tile it into a repeating grid of decorations. */
+:root {
+ --vc-surface-art:url('assets/ui_v2/surface_texture.webp');
+ --vc-surface-veil:linear-gradient(155deg,rgba(8,30,39,.79),rgba(6,23,31,.91));
+ --vc-surface-base:#0b252e;
+ --vc-surface-edge:#927444;
+}
+.wrap .card:not(.vc-inventory-layout section .card),
+#modal:not(.tut) .box,
+#modal.tut .box::before {
+ background:var(--vc-surface-veil),var(--vc-surface-art) center / cover no-repeat,var(--vc-surface-base)!important;
+}
+.wrap .card:not(.vc-inventory-layout section .card) {
+ border-color:var(--vc-surface-edge);
+}
+.vc-adaptive-inventory>section:first-child>.card {
+ background:none!important;
+ border:0;box-shadow:none;
+}
+.vc-inv-fold {
+ background:linear-gradient(145deg,#102e37,#0a222a);
+ border-color:var(--vc-surface-edge);
+}
+/* Keep texture out of nested equipment cards and interactive item slots. */
+</style>
 </head>
 <body>
 <div id="app"></div>
