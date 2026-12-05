@@ -150,6 +150,15 @@ function prismPlan({active=false,used=false,manual=false,element,known=[],core,s
  if(!["one","two","all"].includes(form)||runes.some(r=>["umkehr","echo","verzoegerung"].includes(r))||traits.some(t=>["splitter","gift","glut","eisnebel","durst"].includes(t))||core.push||core.pull||core.heavy||core.implode)return null;
  return {element,cost:2};
 }
+// B03: four exterior midpoints, one module per port; crystal adjacency is independent.
+function b03Ports(items){
+ const p=[...new Map((items||[]).filter(i=>i&&i.placed===true&&cells(i).length).map(i=>[i.uid,i])).values()],a=p.find(i=>i.def==="IX-B03");
+ if(!a)return {modules:[],pct:0,mana:0,ports:0};
+ const cs=cells(a),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]),lx=Math.min(...xs),hx=Math.max(...xs),ly=Math.min(...ys),hy=Math.max(...ys),mx=(lx+hx)/2,my=(ly+hy)/2;
+ const ports=[[mx,ly-1],[hx+1,my],[mx,hy+1],[lx-1,my]],matches=ports.map(([x,y])=>p.find(i=>i!==a&&i.hexModule===true&&!conductor(i)&&cells(i).some(([u,v])=>u===x&&v===y)));
+ const modules=[...new Set(matches.filter(Boolean).map(i=>i.uid))],count=matches.filter(Boolean).length;
+ return {modules,pct:count===4?20:count?10:0,mana:Math.min(4,p.filter(i=>i!==a&&i.kind==="juwel"&&adjacent(a,i)).length),ports:count};
+}
 function hexSupport(items,uid){
  const p=(items||[]).filter(i=>i&&i.placed===true&&cells(i).length),m=p.find(i=>i.uid===uid&&i.hexModule===true);
  if(!m)return {overload:0,zero:false};
@@ -237,6 +246,7 @@ function inventorySynergies(items,w,h){
  const p=(items||[]).filter(i=>i&&i.placed===true&&typeof i.uid==="string"&&cells(i).length);
  const unique=[...new Map(p.map(i=>[i.uid,i])).values()],f=out.fx;
  const addEl=(e,n)=>f.elPct[e]=(f.elPct[e]||0)+n;
+ const b03=b03Ports(unique);f.mana+=b03.mana;out.flags.b03Ports=b03.ports;out.flags.b03Mana=b03.mana;out.flags.b03ModulePct=b03.pct;
  const occ=new Set(unique.flatMap(cells).map(([x,y])=>x+","+y));
  const orthEmpty=i=>{const own=new Set(cells(i).map(([x,y])=>x+","+y)),n=new Set();for(const [x,y] of cells(i))for(const [a,b] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){const k=a+","+b;if(a>=0&&b>=0&&a<w&&b<h&&!own.has(k)&&!occ.has(k))n.add(k)}return n.size};
  for(const id of ["D02","D03","D05","D06","D08","B04","B10","B18","B19","B21","A06"]){
@@ -333,5 +343,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);

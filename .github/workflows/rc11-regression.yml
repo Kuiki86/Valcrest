@@ -2,6 +2,7 @@ name: RC11 purchase and host regression
 on:
   push:
     branches:
+      - rc11-wave2-host
       - ui/integration-main-v2
       - integration/r10-unified
       - integration/r11-release-gate
@@ -62,8 +63,11 @@ jobs:
         run: node tests/rc11-progression.cjs
       - name: Combat simulation
         run: node tests/rc11-combat-simulation.cjs
+      - name: Wave two mixed loadout stress (600 combats)
+        if: github.ref == 'refs/heads/rc11-wave2-host'
+        run: node tests/rc11-combat-simulation.cjs 600 --expanded --wave2 --paired
   browser-unified:
-    if: github.ref == 'refs/heads/integration/r10-unified' || github.ref == 'refs/heads/integration/r11-release-gate' || github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/rc11-wave2-host' || github.ref == 'refs/heads/integration/r10-unified' || github.ref == 'refs/heads/integration/r11-release-gate' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
