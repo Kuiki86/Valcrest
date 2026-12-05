@@ -19,6 +19,7 @@ function canAcquire(id){return Boolean(get(id)?.acquisitionEnabled)}
 // Phase 3B: pure passive modifier projection. No item acquisition or combat triggers.
 const magicalElements=["feuer","frost","blitz","erde","wind","natur","licht","schatten","blut","leere","arkan"];
 const passiveTable={
+ "IX-A19":{init:1},
  "IX-B01":{elRes:{phys:5}},
  "IX-B02":{elRes:{licht:10,schatten:10}},
  "IX-B04":{mana:4},
