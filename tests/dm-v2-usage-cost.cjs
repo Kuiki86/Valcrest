@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {estimate,breakEven}=require('../data/dm-v2-usage-cost.js');
+const row={measured:true,input:1000000,output:100000,cacheRead:400000,cacheWrite:100000};
+const x=estimate(row,{input:2,output:10,cacheRead:.2,cacheWrite:2.5});
+assert(Math.abs(x.total-2.33)<1e-10);
+assert.equal(estimate({...row,cacheRead:null},{input:2,output:10,cacheRead:.2}),null);
+assert.equal(estimate({...row,cacheRead:2000000},{input:2,output:10}),null);
+assert.equal(estimate({...row,measured:false},{input:2,output:10}),null);
+assert.equal(estimate(row,{input:-1,output:10}),null);
+assert.equal(breakEven({prefix:1024,writeMultiplier:1.25,readMultiplier:.1}),1);
+assert.equal(breakEven({prefix:1024,writeMultiplier:2,readMultiplier:.5}),2);
+assert.equal(breakEven({prefix:1024,writeMultiplier:1,readMultiplier:1}),null);
+assert.equal(breakEven({prefix:0,writeMultiplier:1.25,readMultiplier:.1}),null);
+console.log('Local cost estimates and cache break-even checks passed.');
