@@ -95,6 +95,7 @@ for(const [id,old,next] of rules){
 assert.equal(compact('Unbekannter Text').prompt,'Unbekannter Text');
 const {select}=require('./dm-v21-context.cjs');
 const {modular}=require('./dm-v21-schema.cjs');
+const {combine}=require('./dm-v21-combined.cjs');
 const {projectStory}=require('./dm-v21-story-context.cjs');
 const routine={kind:'work',settled:true,heist:false,rival:false,combat:false};
 const roster='DER HELD gehört zu Haus A. Mitschüler im eigenen Haus: Ada. Aus anderen Häusern: B: Bert, Bea.';
@@ -216,6 +217,15 @@ for(const f of sandbox.captureResult){
  assert.equal(modular(m.prompt).prompt,m.prompt);
  assert.equal(modular(f.contextual.replace('Weitere Felder NUR bei Bedarf: ','Unbekannte Felder: ')).applied,false);
  f.schema=m.prompt;f.schema_fields=m.fields;
+ const config={due:Array.from(f.due),oldMemory:Array.from(f.old_memory),query:f.query,context:Array.from(f.retrieval_context)};
+ const combined=combine(original,config);
+ assert.deepEqual(combine(original,config),combined);
+ assert.equal(combine(combined.prompt,config).prompt,combined.prompt);
+ f.combined=combined.prompt;f.combined_recall=combined.withRecall;f.combined_diagnostics=combined.diagnostics;
+ assert.equal(f.candidate,original);
+ assert(combined.withRecall.startsWith(combined.prompt));
+ assert(combined.prompt.includes('ANTWORTFORMAT (JSON):'));
+
  const story=projectStory(m.prompt,f.context,f.mission_sections);
  f.story_projected=story.prompt;f.story_projection_removed=story.removed.length;
  if(f.context.kind!=='work')assert.equal(story.prompt,m.prompt);
