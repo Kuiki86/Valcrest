@@ -369,6 +369,23 @@ function effectiveStatBonus(items,k){return (k==="STR"&&activeArmor(items,"B03")
 function movementResistance(items,magical=false){return (activeArmor(items,"B09")?15:0)+(activeArmor(items,"C10")?15:0)+(magical&&activeArmor(items,"C18")?20:0);}
 function conditionChanceBonus(items,key,element){return key==="wet"&&element==="frost"&&activeArmor(items,"C08")?.05:0;}
 
+// Explicit artifact activation contracts. No mutation during planning.
+function artifactActionPlan(id,{active=false,used=false,mana=0,legal=false,souls=0,full=false,wind=false}={}){
+ const rules={C06:{cost:3,rounds:wind?3:2},C16:{cost:2},C17:{cost:3},C20:{cost:0,souls:5},D03:{cost:0}};
+ const r=rules[id];if(!r||!active||used||!legal||!Number.isFinite(mana)||mana<r.cost)return null;
+ if(id==="C20"&&souls!==5||id==="D03"&&!full)return null;
+ return {...r,id};
+}
+function artifactDie(face){
+ if(!Number.isInteger(face)||face<1||face>6)return null;
+ return [{kind:"selfDamage",dice:[1,4]},{kind:"slow",turns:1},{kind:"heal",dice:[1,4]},{kind:"mana",amount:2},{kind:"shield",dice:[1,6]},{kind:"damage",dice:[2,6]}][face-1];
+}
+function soulCharge(count,{active=false,eligible=false}={},random=Math.random){
+ const n=Math.max(0,Math.min(5,Math.trunc(Number(count)||0)));return active&&eligible&&n<5&&random()<.2?n+1:n;
+}
+function lethalArtifactPlan({active=false,charged=false,used=false,lethal=false,enemy=false}={},random=Math.random){
+ return active&&charged&&!used&&lethal&&enemy&&random()<.15?{hp:1,charged:false,used:true}:null;
+}
 function narrativeRequest(id,context={}){
  const item=get(id);if(!item||!["H","C","A"].includes(item.author_id[0]))return null;
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
@@ -388,5 +405,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
