@@ -354,8 +354,21 @@ function spectrometer(items,spells=[]){
  return [...new Map((Array.isArray(spells)?spells:[]).filter(s=>s&&typeof s.id==="string"&&typeof s.name==="string"&&schools.has(s.element)).map(s=>[s.id,{id:s.id,name:s.name,element:s.element}])).values()];
 }
 function toolCheckBonus(items,skill,context){
- return context==="magic-investigation"&&skill==="Arkanes Wissen"&&activeArmor(items,"A22")?2:0;
+ const has=id=>activeArmor(items,id);let n=0;
+ const rules=[["A22","magic-investigation","Arkanes Wissen",2],["C14","magic-investigation","Arkanes Wissen",2],["C13","illusion-investigation","Arkanes Wissen",2],["C13","empathy","Einblick",2],["C12","investigation","Nachforschung",2],["C15","acoustic","Wahrnehmung",2],["C15","eavesdrop","Heimlichkeit",1],["C26","orientation","Überleben",2],["C27","magic-traces","Arkanes Wissen",2],["C28","magic-door","Arkanes Wissen",2],["C29","empathy","Einblick",1],["B17","creature-investigation","Tierkunde",2],["H01","negotiation","Überzeugen",2],["H03","tracking","Überleben",2],["H04","orientation","Überleben",2],["H06","negotiation","Überzeugen",2],["H06","trade","Überzeugen",2],["H07","recorded-return","Überleben",2],["H08","deescalation","Überzeugen",2],["F07","forced-movement","Athletik",2]];
+ for(const [id,ctx,sk,v] of rules)if(context===ctx&&skill===sk&&has(id))n+=v;
+ return n;
 }
+function spellDamagePct(items,school,element){
+ const has=id=>activeArmor(items,id);let n=(has("C02")?5:0)+(has("F06")?10:0);
+ if(has("C20")&&["blut","schatten"].includes(element))n+=10;
+ if(school==="chrono")for(const [id,v] of [["B24",20],["C30",15],["F10",10],["H10",10]])if(has(id))n+=v;
+ return n;
+}
+function effectiveStatBonus(items,k){return (k==="STR"&&activeArmor(items,"B03")?2:0)+(k==="WEI"&&activeArmor(items,"C30")?2:0);}
+function movementResistance(items,magical=false){return (activeArmor(items,"B09")?15:0)+(activeArmor(items,"C10")?15:0)+(magical&&activeArmor(items,"C18")?20:0);}
+function conditionChanceBonus(items,key,element){return key==="wet"&&element==="frost"&&activeArmor(items,"C08")?.05:0;}
+
 function narrativeRequest(id,context={}){
  const item=get(id);if(!item||!["H","C","A"].includes(item.author_id[0]))return null;
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
@@ -375,5 +388,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({spectrometer,toolCheckBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
