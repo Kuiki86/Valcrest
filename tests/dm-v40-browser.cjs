@@ -31,20 +31,32 @@ const assert=require('node:assert/strict');
   await page.reload({waitUntil:'domcontentloaded'});await open();await bench();
   await page.locator('#v40BenchStatus').filter({hasText:'wiederhergestellt'}).waitFor();
   assert.ok((await page.locator('#mbox').innerText()).includes('78/78 Anfragen geladen'));
-  // Seed responses through the real benchmark module, with a strictly local mock.
-  await page.evaluate(async()=>{
-    const api=globalThis.ValcrestBenchmarkV40, state=api.restore(localStorage);
-    const out=await api.run({tasks:state.tasks,provider:'mock',model:'fixed',limit:2,send:async()=>({text:'mock response',usage:{input:10,output:2}})});
-    if(!api.save(localStorage,{...state,provider:'mock',model:'fixed',results:out.results}))throw Error('checkpoint failed');
+  // Intercept the exact provider endpoint; no request is forwarded to the network.
+  const calls=[];
+  await context.route('https://api.openai.com/v1/chat/completions',async route=>{
+    const body=route.request().postDataJSON();calls.push(body);
+    await route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({choices:[{message:{content:'mock response'},finish_reason:'stop'}],usage:{prompt_tokens:10,completion_tokens:2,total_tokens:12}})});
   });
+  await page.evaluate(()=>localStorage.setItem('valcrest-dm',JSON.stringify({prov:'openai',key:'sk-test-only',models:{default:'gpt-5-mini'},fx:{noStream:true}})));
+  await page.reload({waitUntil:'domcontentloaded'});await open();await bench();
+  const run=async n=>{
+    page.once('dialog',d=>d.accept());await page.locator('[data-a="dmxBenchRun"]').click();
+    await page.locator('#v40BenchStatus').filter({hasText:n+'/78 Antworten lokal gespeichert'}).waitFor();
+  };
+  await run(2);
+  assert.equal(calls.length,2);
   await page.reload({waitUntil:'domcontentloaded'});await open();await bench();
   assert.ok((await page.locator('#mbox').innerText()).includes('2/78 Antworten'));
+  await run(4);
+  assert.equal(calls.length,4);
+  assert.equal(new Set(calls.map(x=>x.messages[0].content)).size,4);
+  assert.ok(calls.every(x=>x.model==='gpt-5-mini'&&x.max_completion_tokens===4096));
   assert.equal(await page.locator('#v40BenchFile').isDisabled(),true);
   const dl=page.waitForEvent('download');await page.locator('[data-a="dmxBenchExport"]').click();
   const download=await dl;assert.equal(download.suggestedFilename(),'valcrest-v40-responses.jsonl');
   const stream=await download.createReadStream(),chunks=[];for await(const chunk of stream)chunks.push(chunk);
   const rows=Buffer.concat(chunks).toString('utf8').trim().split('\n').map(JSON.parse);
-  assert.equal(rows.length,2);assert.equal(new Set(rows.map(r=>r.id)).size,2);assert.equal(rows[0].usage.input,10);
+  assert.equal(rows.length,4);assert.equal(new Set(rows.map(r=>r.id)).size,4);assert.equal(rows[0].usage.input,10);
   page.once('dialog',d=>d.accept());await page.locator('[data-a="dmxBenchReset"]').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('valcrest.dmV40.benchmark.v1')),null);
   assert.ok((await page.locator('#mbox').innerText()).includes('0/78 Antworten'));
