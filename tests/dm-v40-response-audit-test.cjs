@@ -1,0 +1,12 @@
+'use strict';
+const {audit}=require('./dm-v40-response-audit.cjs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const tasks=Array.from({length:39},(_,i)=>[1,2].map(n=>({id:i.toString(16).padStart(16,'0')+'-'+n,prompt:'fixture '+i+' '+n,modelTier:'default'}))).flat();
+const raw=tasks.map(t=>JSON.stringify(t)).join('\n');
+const key=tasks.map((t,i)=>({id:t.id,scenario:'s'+Math.floor(i/2),variant:i%2?'candidate':'baseline',promptSha256:crypto.createHash('sha256').update(t.prompt).digest('hex')}));
+const rows=['a','b'].flatMap(model=>tasks.map(t=>({id:t.id,provider:'mock',model,max:4096,response:'test',usage:{input:10}})));
+const good=audit(raw,key,rows);assert(good.readyForBlindScoring);assert(!good.productionEligible);assert.equal(good.models[0].usage.input.sum,780);assert.equal(good.models[0].usage.output.sum,null);
+assert(!audit(raw,key,rows.slice(1)).readyForBlindScoring);assert(!audit(raw,key,rows.slice(0,78)).readyForBlindScoring);
+assert.throws(()=>audit(raw,key,[...rows,rows[0]]));assert.throws(()=>audit(raw,key.map((k,i)=>i? k:{...k,promptSha256:'bad'}),rows));
+assert.throws(()=>audit(raw,key,rows.map((r,i)=>i?r:{...r,max:2048})));
+assert.throws(()=>audit(raw,key,rows.map((r,i)=>i?r:{...r,usage:{input:-1}})));
+console.log('Response audit: pairing, prompt integrity, completeness, duplicate rejection and usage coverage passed (synthetic only).');

@@ -1,7 +1,7 @@
 name: DM V2 integration
 on:
   push:
-    branches: ['integration/dm-v2-shadow', 'integration/dm-v40-main']
+    branches: ['integration/dm-v2-shadow', 'integration/dm-v40-main', 'integration/dm-v40-benchmark-validation']
   pull_request:
     branches: [main]
     paths: ['data/dm-v2-shadow.js','data/dm-v2-usage.js','data/dm-v2-usage-cost.js','tests/dm-v2-usage-cost.cjs','tests/dm-v2-usage-stress.cjs','tests/dm-v2-host-api.cjs','tests/dm-v2-host-sample.cjs','tests/dm-v2-usage-report.cjs','tests/dm-v2-shadow.cjs','index.html','.github/workflows/dm-v2-integration.yml']
@@ -22,6 +22,11 @@ jobs:
       - run: node tests/dm-v2-host-api.cjs
       - run: node tests/dm-v2-host-sample.cjs
       - run: node tests/dm-v40-quality-test.cjs
+      - run: node tests/dm-v40-response-audit-test.cjs
+      - run: node tests/dm-v40-efficiency-test.cjs
+      - run: node tests/dm-v40-report-test.cjs
+      - run: node tests/dm-v40-costs-test.cjs
+      - run: node tests/dm-v40-decision-test.cjs
       - run: node tests/dm-v40-benchmark.cjs
       - name: Generate actual host quality benchmark
         run: |
