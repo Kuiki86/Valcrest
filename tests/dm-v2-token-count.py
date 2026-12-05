@@ -124,6 +124,9 @@ def measure(fixtures,encoding):
             v=count(enc,f["cache_partitioned"])
             row.update(cache_partitioned=v,cache_partitioned_delta=v-row["combined"],
                        cache_dynamic_rules=f["cache_dynamic_rules"])
+        if "quest_projected" in f:
+            v=count(enc,f["quest_projected"])
+            row.update(quest_projected=v,quest_projected_saved=row["combined"]-v,quest_compact_count=f["quest_compact_count"])
         rows.append(row)
         cohorts[cohort].append(row)
     if not rows: raise ValueError("No fixtures")
@@ -249,12 +252,20 @@ def measure(fixtures,encoding):
                       cache_partitioned_delta_mean=round(statistics.mean(r["cache_partitioned_delta"] for r in partitioned),3),
                       cache_partitioned_worse_cases=sum(r["cache_partitioned_delta"]>0 for r in partitioned),
                       cache_dynamic_rules_total=sum(r["cache_dynamic_rules"] for r in partitioned))
+    quests=[r for r in rows if "quest_projected" in r]
+    if quests:
+        if len(quests)!=len(rows): raise ValueError("Incomplete quest comparison")
+        report.update(quest_projected_mean=round(statistics.mean(r["quest_projected"] for r in quests),3),
+                      quest_projected_saved_total=sum(r["quest_projected_saved"] for r in quests),
+                      quest_projected_active_cases=sum(r["quest_compact_count"]>0 for r in quests),
+                      quest_compact_count_total=sum(r["quest_compact_count"] for r in quests),
+                      quest_projected_worse_cases=sum(r["quest_projected_saved"]<0 for r in quests))
     report["cache_prefix_probe"]=prefix_report
     report["cache_prefix_note"]="Exact shared token prefixes across synthetic same-origin prompts; diagnostic only, not actual cache hits."
     report["cohorts"]={}
     for name,group in cohorts.items():
         stats={"cases":len(group)}
-        for variant in ("baseline","candidate","experimental","contextual","schema","memory_packed","memory_deduped","consequence_refs","id_enum_full","id_enum_without_legend","combined","combined_recall","story_projected"):
+        for variant in ("baseline","candidate","experimental","contextual","schema","memory_packed","memory_deduped","consequence_refs","id_enum_full","id_enum_without_legend","combined","combined_recall","story_projected","quest_projected"):
             if all(variant in r for r in group):
                 values=[r[variant] for r in group]
                 stats[variant+"_mean"]=round(statistics.mean(values),3)
