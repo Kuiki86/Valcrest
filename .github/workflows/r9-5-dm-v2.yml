@@ -1,0 +1,28 @@
+name: R9.5 DM V2 isolated module gates
+on:
+  push:
+    branches: ['integration/r9-5-dm-v2-port']
+    paths: ['data/dm-v2-*.js','tests/dm-v2-*.cjs','tests/dm-v21-*.cjs','.github/workflows/r9-5-dm-v2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Shadow and stale-response contract (isolated)
+        run: node tests/r9-5-dm-shadow-host.cjs
+      - name: R9.5 preservation contract
+        run: node tests/r9-5-main-preservation.cjs
+      - name: Provider usage reports
+        run: node tests/dm-v2-usage-report.cjs
+      - name: Cost models
+        run: node tests/dm-v2-usage-cost.cjs
+      - name: Usage stress
+        run: node tests/dm-v2-usage-stress.cjs
+      # Host-bound tests (shadow and v21 host contracts) deliberately deferred until host wiring is ported.

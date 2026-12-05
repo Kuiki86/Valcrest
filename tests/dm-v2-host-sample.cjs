@@ -1,0 +1,41 @@
+'use strict';
+// Actual dmSample and JSON parser, with simulated model responses.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+function slice(start,end){const a=html.indexOf(start),b=html.indexOf(end,a);assert(a>=0&&b>a);return html.slice(a,b)}
+const DRR=require('../data/dm-v2-drr.js'),Usage=require('../data/dm-v2-usage.js');
+let queue=[],requests=[],waits=[],sessions=[],enabled=false;
+const memory=Array.from({length:40},(_,i)=>'Memory '+i);
+const sandbox={S:{memory},dmUsage:Usage.create({storage:null}),ValcrestDRR:{create(records){const session=DRR.create(records);sessions.push(session);return session}},localStorage:{getItem:k=>k==='valcrest.dmV2.drr'&&enabled?'1':null},buildPrompt:()=> 'TEST JSON',dmTier:(a,p,t)=>t?'default':'quick',liveUpdate(){},sleepMs:async n=>waits.push(n),getSample:async()=>async(p,o)=>{requests.push({p,o});assert(queue.length,'Unexpected model request');const next=queue.shift();if(typeof next==='object'&&next.code)throw next;return {text:next}}};
+vm.createContext(sandbox);
+vm.runInContext(slice('function extractNarr(','function heroSheet()')+'\n'+slice('async function dmSample(','/* ============ Erzähler-Modell'),sandbox);
+function setup(items,drr=false){queue=items.slice();requests=[];waits=[];sessions=[];enabled=drr}
+const run=()=>sandbox.dmSample({kind:'work'},{text:''});
+const ok='{"narration":"Die Werkstatt ist offen.","options":[]}';
+(async()=>{
+ setup(['invalid','invalid',ok]);
+ assert.equal((await run()).j.narration,'Die Werkstatt ist offen.');
+ assert.equal(requests.length,3);assert.deepEqual(waits,[2000,4000]);
+ assert.equal(requests[0].o.usageTurn,requests[2].o.usageTurn);
+ assert.equal(requests[0].o.requestBudget.remaining,9);
+ assert.equal(requests[0].o.requestBudget,requests[2].o.requestBudget);
+ assert.deepEqual(requests.map(r=>r.o.modelTier),['quick','default','default']);
+ setup([{code:'rate_limited'},ok]);
+ await run();assert.deepEqual(waits,[6000]);
+ for(const code of ['not_granted','forbidden','permission_denied','auth','billing','model','request_budget']){
+  setup([{code}]);await assert.rejects(run(),e=>e.code===code);assert.equal(requests.length,1);
+ }
+ setup(['invalid','invalid','invalid']);
+ await assert.rejects(run(),e=>e.code==='parse');assert.equal(requests.length,3);
+ setup(['{"drr":["mem0"]}','{"drr":["mem1"]}',ok],true);
+ await run();assert.equal(requests.length,3);
+ assert(requests[0].p.includes('mem19'));assert(!requests[0].p.includes('mem20'));
+ assert(requests[1].p.includes('Memory 10'));assert(requests[2].p.includes('Memory 11'));
+ assert(!requests[2].p.includes('OPTIONALE RÜCKFRAGE'));
+ assert(!requests[2].p.includes('Memory 30'));assert(sessions[0].summary().closed);
+ setup(['{"drr":["mem999"]}','{"drr":["mem999"]}',ok],true);
+ await run();assert(requests[2].p.includes('unavailable'));assert.equal(sessions[0].summary().count,0);
+ setup(['{"drr":["mem0"]}',ok],false);
+ await run();assert.equal(sessions.length,0);assert(!requests[0].p.includes('OPTIONALE RÜCKFRAGE'));
+ console.log('Host DM sample: retry ceiling, backoff, terminal errors, shared usage group and bounded DRR passed.');
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,42 @@
+name: R9.5 DM V2 combined browser regression
+on:
+  push:
+    branches: ['integration/r9-5-dm-v2-port']
+    paths: ['index.html','data/dm-v2-*.js','tests/r9-5-dm-shadow-host.cjs','tests/rc11-*.cjs','tests/r9-5-mobile-smoke.cjs','.github/workflows/r9-5-dm-browser.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  combined-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            index.html
+            data
+            assets/items/rc11
+            assets/ui_v2
+            integration/item-expansion/v1.5/assets
+            tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.58.2
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Start local host
+        run: python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-http.log 2>&1 &
+      - name: DM R9.5 host shadow and preservation
+        run: |
+          node tests/r9-5-dm-shadow-host.cjs
+          node tests/r9-5-main-preservation.cjs
+      - name: RC11 purchase and persistence E2E
+        run: node tests/rc11-browser-e2e.cjs
+      - name: RC11 full gameflow E2E
+        run: node tests/rc11-gameflow-browser.cjs
+      - name: RC11 economy, defeat and multitab
+        run: node tests/rc11-edgecases-browser.cjs
+      - name: Mobile Chromium/WebKit and no-Web-Locks
+        run: node tests/r9-5-mobile-smoke.cjs
