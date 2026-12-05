@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
    const context=await browser.newContext({viewport,serviceWorkers:'block'});
    await context.route('**/*',r=>{const u=new URL(r.request().url());return u.hostname==='127.0.0.1'?r.continue():r.abort()});
    // Inject test-only access into the served HTML, never into production files.
-   await context.route('**/index.html',async route=>{
+   await context.route(u=>u.pathname==='/index.html',async route=>{
     const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
     const anchor='U.loading=true;render();';
     assert.ok(html.includes(anchor));
@@ -218,6 +218,7 @@ const {chromium}=require('playwright');
    await page.evaluate(()=>window.__vcTest.releaseB19Shop());
    const b19Before=await page.evaluate(()=>window.__vcTest.state());
    await page.locator('#mbox [data-a="vcShopPreview"][data-i="0"]').click();
+   assert.equal(await page.locator('#vcUpd').count(),0,'Unchanged test release must not trigger update');
    const b19Buy=page.locator('#mbox [data-a="buy"]');
    assert.equal(await b19Buy.isEnabled(),true);
    await b19Buy.click();
