@@ -4036,13 +4036,19 @@ function deepPrompt(){const h=H();const rk=FACTIONS.filter(f=>rankOf(f)).map(f=>
  return`${rk.length?'\nRÄNGE DES HELDEN: '+rk.join(', ')+'. Mitglieder dieser Fraktionen behandeln ihn entsprechend (Grüße, Zugang, Aufträge, Erwartungen).':''}${inj.length?'\nVERLETZUNGEN: '+inj.join(', ')+' – lass sie in Beschreibungen spürbar werden.':''}${(h.scars||[]).length?'\nNARBEN: '+h.scars.join(', ')+' – Fremde bemerken sie manchmal.':''}
 BEZIEHUNGEN: Figuren reagieren gemäß ihrem Geschmack. Erlebt der Held mit einer Figur etwas Prägendes, trage in npcs[].erinnerung einen kurzen Satz ein (höchstens einer pro Szene). Greife gemeinsame Erinnerungen ab und zu beiläufig auf. Eifersüchtige Figuren zeigen es subtil.
 WETTER: ${wxTxt()}. Lass es in Szenen spürbar werden (Kleidung, Geräusche, Licht, Stimmung).`}
+function vcBagPreferredCols(capacity,baseCols=5){return Math.max(baseCols,capacity<=20?5:capacity<=30?6:capacity<=35?7:Math.ceil(Math.sqrt(capacity*1.35)))}
 function bagSync(){if(!S||!S.inv||!S.hero)return;const i=S.inv,h=H(),strB=Math.floor(Math.max(0,md(h.st.STR))/2);
  if(!Array.isArray(i.bagSlots)){i.bagSlots=[];const br=clamp(Number(i.br)||0,0,3),bc=clamp(Number(i.bc)||0,0,2);for(const def of [...Array(br).fill('rucksack'),...Array(bc).fill('guerteltasche')]){const it=makeItem(def,0);i.items.push(it);if(i.bagSlots.length<3)i.bagSlots.push(it.uid)}delete i.br;delete i.bc}
  i.bagSlots=[...new Set(i.bagSlots)].filter(u=>i.items.some(it=>it.uid===u&&vcBagBonus(it))).slice(0,3);
  for(const it of i.items)if(vcBagBonus(it))it.placed=false;
- const sb=(M().sBag)||[0,0];COLS=Math.max(1,5+sb[1]);const base=Math.max(1,Math.min(12,4+strB+Math.floor(Math.max(0,md(h.st.KON))/2)+sb[0]));
- i.capacity=COLS*base+i.bagSlots.reduce((n,u)=>n+vcBagBonus(i.items.find(it=>it.uid===u)),0);i.rows=Math.ceil(i.capacity/COLS);
- for(const it of i.items)if(it.placed&&!isUnter(it)&&shapeOf(it).cells.some(([x,y])=>!vcBagCell(it.x+x,it.y+y)))it.placed=false;
+ const sb=(M().sBag)||[0,0],baseCols=Math.max(1,5+sb[1]);const base=Math.max(1,Math.min(12,4+strB+Math.floor(Math.max(0,md(h.st.KON))/2)+sb[0]));
+ const oldCols=i.cols||baseCols;
+ i.capacity=baseCols*base+i.bagSlots.reduce((n,u)=>n+vcBagBonus(i.items.find(it=>it.uid===u)),0);
+ COLS=vcBagPreferredCols(i.capacity,baseCols);i.cols=COLS;i.rows=Math.ceil(i.capacity/COLS);
+ const displaced=[];
+ for(const it of i.items)if(it.placed&&!isUnter(it)&&shapeOf(it).cells.some(([x,y])=>!vcBagCell(it.x+x,it.y+y))){it.placed=false;displaced.push(it)}
+ if(oldCols!==COLS)for(const it of displaced){const rot=it.rot; if(!autoPlace(it))it.rot=rot;}
+
 }
 
 /* ============ Kampf ============ */
