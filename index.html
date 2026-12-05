@@ -1022,6 +1022,30 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 /* Full crystal corners remain reserved for large inventory frames;
    compact and nested content must not gain additional visual clutter. */
 </style>
+<style id="vc-ui-v2-dialog-frame">
+/* 08: share the existing modular rails across standard and tutorial dialogs.
+   Preserve modal sizing, scrolling, focus, and all action handlers. */
+#modal:not(.tut) .box {
+ box-sizing:border-box;
+ border-color:var(--vc-surface-edge)!important;
+}
+#modal.tut .box::before {
+ inset:0;
+ border:1px solid var(--vc-surface-edge);
+ border-radius:10px;
+}
+#modal.tut .box::after {
+ inset:0;
+ border:0!important;
+ border-image:none!important;
+ border-radius:10px;
+ background-image:url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_h_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp'),url('assets/ui_v2/modular/panel_edge_v_runtime.webp');
+ background-position:center top,center bottom,left center,right center;
+ background-size:48px 4px,48px 4px,4px 48px,4px 48px;
+ background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
+ pointer-events:none;
+}
+</style>
 </head>
 <body>
 <div id="app"></div>
