@@ -70,6 +70,28 @@ def v23_profile(enc,fixtures):
                        "cases":cases}
     return result
 
+def v23_raw_modules(enc,fixtures):
+    """Raw module costs before slimPrompt; never additive to final prompt."""
+    if not all("raw_core_sections" in f for f in fixtures):
+        return None
+    groups=defaultdict(list)
+    for f in fixtures:
+        groups["all"].append(f)
+        groups["cohort:"+f.get("cohort","unspecified")].append(f)
+    result={}
+    for group,items in groups.items():
+        modules=defaultdict(list)
+        for f in items:
+            for name,value in f["raw_core_sections"].items():
+                modules[name].append(count(enc,value))
+        rows=[]
+        for name,values in modules.items():
+            if len(values)!=len(items): raise ValueError("Incomplete raw module "+name)
+            rows.append({"module":name,"mean":round(statistics.mean(values),3),"max":max(values),
+                         "total":sum(values),"active_cases":sum(v>0 for v in values)})
+        result[group]={"cases":len(items),"modules":sorted(rows,key=lambda x:(-x["mean"],x["module"]))}
+    return result
+
 def measure(fixtures,encoding):
     enc=tiktoken.get_encoding(encoding)
     rows=[]
@@ -357,6 +379,7 @@ def measure(fixtures,encoding):
         stats["mission_active_cases"]=dict(cohort_active[name])
         report["cohorts"][name]=stats
     report['v23_section_profile']=v23_profile(enc,fixtures)
+    report['v23_raw_modules']=v23_raw_modules(enc,fixtures)
     return report
 if __name__=="__main__":
     p=argparse.ArgumentParser()
