@@ -714,6 +714,33 @@ button.pri:disabled,.tut-b:disabled{opacity:.5}
 .vc-adaptive-inventory .vc-selection-actions{flex-basis:100%}
 @media(max-width:559px){.vc-inventory-layout.vc-adaptive-inventory{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style id="vc-tutorial-gold-legibility">
+/* Keep the existing gold artwork, but render the label without glow or filters. */
+#modal.tut .tut-b.gold{color:#281906!important;text-shadow:none!important;font-weight:700;letter-spacing:normal;filter:none;opacity:1}
+#modal.tut .tut-b.gold:hover:not(:disabled){filter:none;color:#120c02!important}
+#modal.tut .tut-b.gold:active:not(:disabled){filter:none;transform:none}
+#modal.tut .tut-b.gold:disabled{opacity:.5}
+</style>
+<style id="vc-button-legibility">
+/* Text stays sharp independently of decorative button surfaces and icon effects. */
+button.pri, .htabs button.on, .tut-b, .bt-cmd, nav.tabs button .nl {
+ text-shadow:none!important;
+}
+button.pri:not(.bt-cmd), .htabs button.on {
+ color:#f5e6c6!important;
+ font-weight:600;
+}
+.bt-cmd.pri {
+ color:#251805!important;
+ background:linear-gradient(180deg,#e2bd6e,#b38a48)!important;
+ border-color:#f2d89a!important;
+}
+#modal.tut .tut-b.dark {color:#f1e6cc!important}
+#modal.tut .tut-b:not(:disabled):hover,
+#modal.tut .tut-b:not(:disabled):active {filter:none;transform:none}
+#modal.tut .tut-b:not(:disabled):hover {outline:1px solid #e8c46a;outline-offset:-2px}
+#modal.tut .tut-b:focus-visible {outline:2px solid #7ff3e8;outline-offset:3px}
+</style>
 </head>
 <body>
 <div id="app"></div>
