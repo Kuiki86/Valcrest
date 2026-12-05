@@ -611,5 +611,28 @@ for(const f of sandbox.captureResult){
  r=test({veil:{type:'illusion',level:99,hint:'x'.repeat(200)},safe:true});assert.equal(r.S.veil.level,5);assert.equal(r.S.veil.hint.length,160);assert.equal(r.S.safe,true);
  console.log('V3.4 host location/time/reputation: 9 boundary cases passed');
 }
+// V3.4: original NPC and quest application. External intent and NPC policies
+// are deliberately controlled stubs, not substitutes for their own integration tests.
+{
+ const start=originalHost.indexOf("if(Array.isArray(j.anwesend))");
+ const end=originalHost.indexOf("if(j.unter&&typeof j.unter",start);
+ assert(start>=0&&end>start,'NPC/quest resolver anchor changed');
+ const source=originalHost.slice(start,end);
+ const helpers=['num','clamp'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1);return lines[0]}).join('\n');
+ const run=vm.runInContext('(function(response,state,allow){'+helpers+'\nconst j=structuredClone(response),S=structuredClone(state),a={},ch=[],guards=[],mem=[],story={tid:0,threads:[]};const STY=()=>story,stageOf=o=>o.rom?"Romanze":"Bekannt",memAdd=(k,t)=>mem.push([k,t]),jealCheck=()=>{},npc2Apply=()=>{},questOk=()=>allow,uid=()=>"generated",dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,ch,guards,mem,story};})',sandbox);
+ const state={day:12,npcs:{Mira:{rel:35,notes:["a","b","c"],geheimnis:"Original"},Kind:{rel:90,minor:true,notes:[]}},quests:[{id:"old",title:"Alt",notes:[],done:false}]};
+ const test=(j,allow=true)=>JSON.parse(JSON.stringify(run(j,state,allow)));
+ let r=test({npcs:[{name:"Mira",rel:99,geheimnis:"Neu",note:"d",romanze:true,erinnerung:"x".repeat(150)}]});
+ assert.equal(r.S.npcs.Mira.rel,55);assert.equal(r.S.npcs.Mira.geheimnis,"Original");assert.deepEqual(r.S.npcs.Mira.notes,["b","c","d"]);assert.equal(r.S.npcs.Mira.rom,1);assert.equal(r.mem[0][1].length,100);assert.equal(r.story.threads.length,1);
+ r=test({npcs:[{name:"Kind",romanze:true}]});assert.equal(r.S.npcs.Kind.rom,undefined);
+ r=test({npcs:[{name:"Mira",rel:-99,romanze:true}]});assert.equal(r.S.npcs.Mira.rel,15);assert.equal(r.S.npcs.Mira.rom,undefined);
+ r=test({npcs:[{name:"Kind",rel:99},{name:"A"},{name:"B"},{name:"C"},{name:"D"}],anwesend:[42,...Array.from({length:10},(_,i)=>"Person "+i)]});assert.equal(r.S.npcs.Kind.rel,100);assert.equal(r.S.npcs.D,undefined);assert.equal(r.S.present.length,8);
+ r=test({quest:{add:{id:"new",title:"Neu"}}},false);assert.equal(r.S.quests.length,1);assert(r.guards.includes("quest"));
+ r=test({quest:{add:{id:"new",title:"Neu",goal:"Ziel"}}});assert.equal(r.S.quests.length,2);assert.equal(r.S.quests[1].goal,"Ziel");assert.equal(r.S.quests[1].done,false);
+ r=test({quest:{add:{id:"old",title:"Duplikat"}}});assert.equal(r.S.quests.length,1);assert.equal(r.S.quests[0].title,"Alt");
+ r=test({quest:{update:{id:"old",note:"Fortschritt"},done:"old"}});assert.deepEqual(r.S.quests[0].notes,["Fortschritt"]);assert.equal(r.S.quests[0].done,true);
+ r=test({quest:{update:{id:"unknown",note:"x"},done:"unknown"}});assert.deepEqual(r.S.quests,state.quests);
+ console.log('V3.4 host NPC and quest application: 9 boundary cases passed');
+}
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
