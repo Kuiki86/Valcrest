@@ -19,7 +19,9 @@ function canAcquire(id){return Boolean(get(id)?.acquisitionEnabled)}
 // Phase 3B: pure passive modifier projection. No item acquisition or combat triggers.
 const magicalElements=["feuer","frost","blitz","erde","wind","natur","licht","schatten","blut","leere","arkan"];
 const passiveTable={
+ "IX-A14":{elRes:{frost:5}},
  "IX-A19":{init:1},
+ "IX-C07":{elRes:{feuer:10},dot:{burning:10}},
  "IX-B01":{elRes:{phys:5}},
  "IX-B02":{elRes:{licht:10,schatten:10}},
  "IX-B04":{mana:4},
@@ -42,7 +44,6 @@ const passiveTable={
  "IX-C04":{init:2},
  "IX-C05":{elPct:{leere:10}},
  "IX-C06":{elPct:{blitz:10}},
- "IX-C07":{elRes:{feuer:10}},
  "IX-C08":{elRes:{frost:15}},
  "IX-C09":{elPct:{natur:10}},
  "IX-C10":{init:1,check:{Akrobatik:2}},
@@ -257,9 +258,22 @@ function inventorySynergies(items,w,h){
  const b03=b03Ports(unique);f.mana+=b03.mana;out.flags.b03Ports=b03.ports;out.flags.b03Mana=b03.mana;out.flags.b03ModulePct=b03.pct;
  const occ=new Set(unique.flatMap(cells).map(([x,y])=>x+","+y));
  const orthEmpty=i=>{const own=new Set(cells(i).map(([x,y])=>x+","+y)),n=new Set();for(const [x,y] of cells(i))for(const [a,b] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){const k=a+","+b;if(a>=0&&b>=0&&a<w&&b<h&&!own.has(k)&&!occ.has(k))n.add(k)}return n.size};
- for(const id of ["D02","D03","D05","D06","D08","B04","B10","B18","B19","B21","A06"]){
+ for(const id of ["D02","D03","D05","D06","D08","B04","B10","B18","B19","B21","A06","C05","C07","C09","C18","C21","C22","C23","C25"]){
   const i=unique.find(v=>v.def==="IX-"+id);if(!i)continue;
   const nb=unique.filter(j=>adjacent(i,j));
+  const element=j=>j.gemElement||j.element;
+  const magic=j=>magicalElements.includes(element(j))&&["foliant","fokus","runenstein","juwel","waffe","ruestung","schild","schmuck"].includes(j.kind);
+  const cs=cells(i),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]),lx=Math.min(...xs),hx=Math.max(...xs),ly=Math.min(...ys),hy=Math.max(...ys);
+  const at=(x,y)=>unique.find(j=>j!==i&&cells(j).some(([a,b])=>a===x&&b===y));
+  const ports=[[lx-1,ly-1],[hx+1,ly-1],[lx-1,hy+1],[hx+1,hy+1]];
+  if(id==="C05"&&!nb.length)addEl("leere",10);
+  if(id==="C07"&&nb.some(j=>["waffe","foliant"].includes(j.kind)&&element(j)==="feuer"))addEl("feuer",5);
+  if(id==="C09")f.hp+=Math.min(8,2*new Set(nb.filter(j=>element(j)==="natur").map(j=>j.def)).size);
+  if(id==="C18"&&new Set(nb.filter(magic).map(element)).size>=4){f.elRes.arkan=(f.elRes.arkan||0)+10;f.elRes.leere=(f.elRes.leere||0)+10;}
+  if(id==="C21"){const js=[...new Set(ports.map(([x,y])=>at(x,y)).filter(j=>j&&magic(j)))];for(const j of js)addEl(element(j),5);if(js.length===4&&new Set(js.map(element)).size===4){f.mana+=3;f.condRes+=5;out.flags.c21Combo=10;}}
+  if(id==="C22"&&cs.length===1){const pairs=[[at(lx-1,ly),at(hx+1,ly)],[at(lx,ly-1),at(lx,hy+1)]];const match=([a,b])=>a&&b&&a!==b&&magic(a)&&magic(b)&&element(a)===element(b);if(match(pairs[0])){const el=element(pairs[0][0]);addEl(el,10);f.elRes[el]=(f.elRes[el]||0)+10;if(match(pairs[1]))f.mana+=2;}}
+  if(id==="C23"){const n=ports.filter(([x,y])=>x>=0&&y>=0&&x<w&&y<h&&!occ.has(x+","+y)).length;addEl("schatten",3*n);if(n===4)f.init+=2;}
+  if(id==="C25"&&cs.length===1){const x=lx,y=ly,edgeX=x===0||x===w-1,edgeY=y===0||y===h-1,mid=(v,n)=>v===Math.floor((n-1)/2)||v===Math.floor(n/2);if(edgeX&&edgeY)f.condRes+=10;else if(mid(x,w)&&mid(y,h))out.flags.c25Center=true;else if(edgeX||edgeY)f.init+=2;else f.mana+=3;}
   if(id==="D02"){
    const at=(x,y)=>unique.find(j=>j!==i&&cells(j).some(([a,b])=>a===x&&b===y));
    const pairs=[[[i.x-1,i.y],[i.x+1,i.y]],[[i.x,i.y-1],[i.x,i.y+1]]],used=new Set();
@@ -332,6 +346,67 @@ function legendaryWeaponPct(id,{element,poisoned=false,targetAC,ownAC,range}={})
  if(id==="IX-F11")pct+=15-(range<=1?20:0);
  return pct;
 }
+// A22 only reveals authoritative spell records, never inferred abilities.
+function spectrometer(items,spells=[]){
+ const p=(items||[]).filter(i=>i&&i.placed===true&&cells(i).length),a=p.find(i=>i.def==="IX-A22");
+ if(!a)return [];
+ const schools=new Set(p.filter(i=>i!==a&&adjacent(a,i)&&magicalElements.includes(i.element)&&["foliant","fokus","runenstein","juwel","waffe","ruestung","schild","schmuck"].includes(i.kind)).map(i=>i.element));
+ return [...new Map((Array.isArray(spells)?spells:[]).filter(s=>s&&typeof s.id==="string"&&typeof s.name==="string"&&schools.has(s.element)).map(s=>[s.id,{id:s.id,name:s.name,element:s.element}])).values()];
+}
+function toolCheckBonus(items,skill,context){
+ const has=id=>activeArmor(items,id);let n=0;
+ const rules=[["A22","magic-investigation","Arkanes Wissen",2],["C14","magic-investigation","Arkanes Wissen",2],["C13","illusion-investigation","Arkanes Wissen",2],["C13","empathy","Einblick",2],["C12","investigation","Nachforschung",2],["C15","acoustic","Wahrnehmung",2],["C15","eavesdrop","Heimlichkeit",1],["C26","orientation","Überleben",2],["C27","magic-traces","Arkanes Wissen",2],["C28","magic-door","Arkanes Wissen",2],["C29","empathy","Einblick",1],["B17","creature-investigation","Tierkunde",2],["H01","negotiation","Überzeugen",2],["H03","tracking","Überleben",2],["H04","orientation","Überleben",2],["H06","negotiation","Überzeugen",2],["H06","trade","Überzeugen",2],["H07","recorded-return","Überleben",2],["H08","deescalation","Überzeugen",2],["F07","forced-movement","Athletik",2]];
+ for(const [id,ctx,sk,v] of rules)if(context===ctx&&skill===sk&&has(id))n+=v;
+ return n;
+}
+function spellDamagePct(items,school,element){
+ const has=id=>activeArmor(items,id);let n=(has("C02")?5:0)+(has("F06")?10:0);
+ if(has("C20")&&["blut","schatten"].includes(element))n+=10;
+ if(school==="chrono")for(const [id,v] of [["B24",20],["C30",15],["F10",10],["H10",10]])if(has(id))n+=v;
+ return n;
+}
+function effectiveStatBonus(items,k){return (k==="STR"&&activeArmor(items,"B03")?2:0)+(k==="WEI"&&activeArmor(items,"C30")?2:0);}
+function movementResistance(items,magical=false){return (activeArmor(items,"B09")?15:0)+(activeArmor(items,"C10")?15:0)+(magical&&activeArmor(items,"C18")?20:0);}
+function conditionChanceBonus(items,key,element){return key==="wet"&&element==="frost"&&activeArmor(items,"C08")?.05:0;}
+
+// Explicit artifact activation contracts. No mutation during planning.
+function artifactActionPlan(id,{active=false,used=false,mana=0,legal=false,souls=0,full=false,wind=false}={}){
+ const rules={C06:{cost:3,rounds:wind?3:2},C16:{cost:2},C17:{cost:3},C20:{cost:0,souls:5},D03:{cost:0}};
+ const r=rules[id];if(!r||!active||used||!legal||!Number.isFinite(mana)||mana<r.cost)return null;
+ if(id==="C20"&&souls!==5||id==="D03"&&!full)return null;
+ return {...r,id};
+}
+function artifactDie(face){
+ if(!Number.isInteger(face)||face<1||face>6)return null;
+ return [{kind:"selfDamage",dice:[1,4]},{kind:"slow",turns:1},{kind:"heal",dice:[1,4]},{kind:"mana",amount:2},{kind:"shield",dice:[1,6]},{kind:"damage",dice:[2,6]}][face-1];
+}
+function soulCharge(count,{active=false,eligible=false}={},random=Math.random){
+ const n=Math.max(0,Math.min(5,Math.trunc(Number(count)||0)));return active&&eligible&&n<5&&random()<.2?n+1:n;
+}
+function lethalArtifactPlan({active=false,charged=false,used=false,lethal=false,enemy=false}={},random=Math.random){
+ return active&&charged&&!used&&lethal&&enemy&&random()<.15?{hp:1,charged:false,used:true}:null;
+}
+// Weapon transitions are per instance; recursive/bonus attacks never earn charges.
+function legendaryHitPlan(id,state={},ctx={},random=Math.random){
+ if(!ctx.manual||!ctx.hit)return null;
+ const n=Math.max(0,Math.trunc(Number(state.charge)||0)),out={charge:n,extra:[],condition:null,echo:0};
+ if(id==="IX-F01"){out.charge=state.target===ctx.target?Math.min(3,n+1):1;out.target=ctx.target;if(state.target===ctx.target&&n===3&&random()<.05)out.fear=true;}
+ if(id==="IX-F02"){if(ctx.poisoned&&ctx.bleeding)out.extra.push({element:"schatten",dice:[1,4]});if(ctx.crit&&ctx.poisoned&&random()<.1)out.extendPoison=true;}
+ if(id==="IX-F03"){out.charge=Math.min(3,n+(ctx.coil&&random()<.15?2:1));if(out.charge===3){out.charge=0;out.extra.push({element:"blitz",dice:[2,6]});out.splash={element:"blitz",dice:[1,4]};if(random()<.2)out.condition="stunned";}if(ctx.heart&&random()<.05)out.condition="stunned";}
+ if(id==="IX-F04")out.charge=0;
+ if(id==="IX-F07"&&ctx.approached)out.extra.push({element:"phys",dice:[1,6]});
+ if(id==="IX-F08"&&ctx.killed&&ctx.eligible)out.charge=Math.min(5,n+1);
+ if(id==="IX-F10"&&ctx.loss>0&&random()<(ctx.chrono?.15:.1))out.echo=Math.round(ctx.loss/2);
+ if(id==="IX-F11")out.charge=0;
+ return out;
+}
+function legendaryFocus(id,n,{attacked=false,moved=false}={}){
+ const q=Math.max(0,Math.min(3,Math.trunc(Number(n)||0)));
+ if(id==="IX-F04")return attacked?q:Math.min(3,q+1);
+ if(id==="IX-F11")return attacked||moved?q:Math.min(3,q+1);
+ return q;
+}
+function legendaryChargePct(id,n){return ["IX-F04","IX-F11"].includes(id)?15*Math.max(0,Math.min(3,Math.trunc(Number(n)||0))):id==="IX-F08"?3*Math.max(0,Math.min(5,Math.trunc(Number(n)||0))):0;}
 function narrativeRequest(id,context={}){
  const item=get(id);if(!item||!["H","C","A"].includes(item.author_id[0]))return null;
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
@@ -351,5 +426,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);

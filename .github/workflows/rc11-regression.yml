@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - rc11-wave2-host
+      - integration/rc11-a21-a23-tools
       - ui/integration-main-v2
       - integration/r10-unified
       - integration/r11-release-gate
