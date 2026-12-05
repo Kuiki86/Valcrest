@@ -30,7 +30,7 @@ This is a deterministic contract scenario, **not** a full combat victory/defeat 
 
 - Existing Chromium merchant/inventory E2E (7 cases): https://github.com/Kuiki86/Valcrest/actions/runs/47452783382
 - First R9.4 combined E2E (6 scenarios) passed: https://github.com/Kuiki86/Valcrest/actions/runs/47453305455
-- Extended combat click test: https://github.com/Kuiki86/Valcrest/actions/runs/47453770512 (verify result before final release).
+- Extended combat click and all R9.4 flows **passed**: https://github.com/Kuiki86/Valcrest/actions/runs/47454232957 — **7/7 combined browser scenarios**. Earlier failed attempts exposed test-fixture assumptions (modal remained open, combat round can start at 2, initial enemy position was out of reach). The final isolated fixture closes the modal, accepts the host round and seeds an adjacent target for the actual attack button. No production host gameplay logic was altered.
 - Existing RC11 Node regression (165 cases + 50,000 deterministic host stress runs): https://github.com/Kuiki86/Valcrest/actions/runs/47452783385
 
 ## Remaining gates
