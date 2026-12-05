@@ -590,5 +590,26 @@ for(const f of sandbox.captureResult){
  assert.equal(execute({options:[{text:''},'A']}).opts.length,1);
  console.log('V3.4 host option and check resolver: boundary probes passed');
 }
+// V3.4: exact host time/location/reputation application with controlled policy inputs.
+// This does not test the underlying travel graph, minCap or locIntent policies.
+{
+ const start=originalHost.indexOf("/*LOC1*/if(j.loc");
+ const end=originalHost.indexOf("if(Array.isArray(j.anwesend))",start);
+ assert(start>=0&&end>start,'Location/time/reputation resolver anchor changed');
+ const source=originalHost.slice(start,end);
+ const helpers=['num','clamp','sg','FACTIONS'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1,'Missing or ambiguous helper '+name);return lines[0]}).join('\n');
+ const run=vm.runInContext('(function(response,policy){'+helpers+'\nconst j=structuredClone(response),a={},S={loc:"a",veil:{type:"alt"},rep:{Krone:95,Akademie:-95}},U={},ch=[],guards=[];let minutes=0;const DIST={a:{n:"A"},b:{n:"B"}},VEILN={illusion:1},locIntent=()=>policy.allow,travelMin=()=>30,minCap=()=>policy.cap,slpGo=()=>policy.sleep,advMin=n=>{minutes+=n},dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,U,minutes,guards};})',sandbox);
+ const test=(j,policy={allow:true,cap:180,sleep:false})=>JSON.parse(JSON.stringify(run(j,policy)));
+ let r=test({loc:'b',minuten:10});assert.equal(r.S.loc,'b');assert.equal(r.S.veil,null);assert.equal(r.minutes,30);
+ r=test({loc:'b',minuten:10},{allow:false,cap:180,sleep:false});assert.equal(r.S.loc,'a');assert.equal(r.minutes,10);assert(r.guards.includes('ort'));
+ r=test({loc:'unknown',minuten:0});assert.equal(r.S.loc,'a');
+ r=test({minuten:999},{allow:true,cap:20,sleep:false});assert.equal(r.minutes,20);assert(r.guards.includes('zeit'));
+ assert.equal(test({minuten:-50}).minutes,0);
+ assert.equal(test({time:10}).minutes,480);
+ r=test({minuten:60},{allow:true,cap:180,sleep:true});assert.equal(r.minutes,0);assert.equal(r.U.slpNext,1);
+ r=test({rep:{Krone:99,Akademie:-99,unknown:10,Senat:3}});assert.equal(r.S.rep.Krone,100);assert.equal(r.S.rep.Akademie,-100);assert.equal(r.S.rep.Senat,3);assert.equal(r.S.rep.unknown,undefined);
+ r=test({veil:{type:'illusion',level:99,hint:'x'.repeat(200)},safe:true});assert.equal(r.S.veil.level,5);assert.equal(r.S.veil.hint.length,160);assert.equal(r.S.safe,true);
+ console.log('V3.4 host location/time/reputation: 9 boundary cases passed');
+}
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
