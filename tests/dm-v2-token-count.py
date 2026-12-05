@@ -134,6 +134,12 @@ def measure(fixtures,encoding):
             if variant in f:
                 v=count(enc,f[variant])
                 row.update({variant:v,variant+"_saved":row["combined"]-v,diagnostic:len(f[diagnostic]) if isinstance(f[diagnostic],list) else f[diagnostic]})
+        for variant in ("npc_projected","hero_compact","v22_conservative","v22_extended"):
+            if variant in f:
+                v=count(enc,f[variant])
+                row.update({variant:v,variant+"_saved":row["combined"]-v})
+        for diagnostic in ("npc_added","npc_removed","hero_groups","v22_diagnostics"):
+            if diagnostic in f: row[diagnostic]=f[diagnostic]
         rows.append(row)
         cohorts[cohort].append(row)
     if not rows: raise ValueError("No fixtures")
@@ -284,12 +290,27 @@ def measure(fixtures,encoding):
                            variant+"_active_cases":sum(r[diagnostic]>0 for r in subset),
                            variant+"_changes_total":sum(r[diagnostic] for r in subset),
                            variant+"_worse_cases":sum(r[variant+"_saved"]<0 for r in subset)})
+    for variant in ("npc_projected","hero_compact","v22_conservative","v22_extended"):
+        subset=[r for r in rows if variant in r]
+        if subset:
+            if len(subset)!=len(rows): raise ValueError("Incomplete "+variant+" comparison")
+            total=sum(r[variant] for r in subset)
+            report.update({variant+"_mean":round(total/len(subset),3),
+                           variant+"_saved_total":sum(r[variant+"_saved"] for r in subset),
+                           variant+"_reduction_vs_baseline_pct":round(100*(a-total)/a,3),
+                           variant+"_worse_cases":sum(r[variant+"_saved"]<0 for r in subset),
+                           variant+"_changed_cases":sum(r[variant+"_saved"]!=0 for r in subset)})
+    if all("v22_diagnostics" in r for r in rows):
+        report["v22_diagnostics"]={k:sum(r["v22_diagnostics"][k] for r in rows) for k in rows[0]["v22_diagnostics"]}
+        report["npc_added_total"]=sum(r["npc_added"] for r in rows)
+        report["npc_removed_total"]=sum(r["npc_removed"] for r in rows)
+        report["hero_groups_total"]=sum(r["hero_groups"] for r in rows)
     report["cache_prefix_probe"]=prefix_report
     report["cache_prefix_note"]="Exact shared token prefixes across synthetic same-origin prompts; diagnostic only, not actual cache hits."
     report["cohorts"]={}
     for name,group in cohorts.items():
         stats={"cases":len(group)}
-        for variant in ("baseline","candidate","experimental","contextual","schema","memory_packed","memory_deduped","consequence_refs","id_enum_full","id_enum_without_legend","combined","combined_recall","story_projected","quest_projected","scene_packed","canon_referenced","contract_compact"):
+        for variant in ("baseline","candidate","experimental","contextual","schema","memory_packed","memory_deduped","consequence_refs","id_enum_full","id_enum_without_legend","combined","combined_recall","story_projected","quest_projected","scene_packed","canon_referenced","contract_compact","npc_projected","hero_compact","v22_conservative","v22_extended"):
             if all(variant in r for r in group):
                 values=[r[variant] for r in group]
                 stats[variant+"_mean"]=round(statistics.mean(values),3)
