@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),{decision}=require('./dm-v40-decision.cjs');
+const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
+const tasks=Array.from({length:39},(_,i)=>[1,2].map(n=>({id:i.toString(16).padStart(16,'0')+'-'+n,prompt:'fixture '+i+' '+n,modelTier:'default'}))).flat();
+const raw=tasks.map(t=>JSON.stringify(t)).join('\n');
+const key=tasks.map((t,i)=>({id:t.id,scenario:'s'+Math.floor(i/2),variant:i%2?'candidate':'baseline',promptSha256:hash(t.prompt)}));
+const rows=['a','b'].flatMap(model=>tasks.map((t,i)=>({id:t.id,provider:'mock',model,max:4096,response:'answer '+model+' '+i,usage:{input:i%2?70:100,output:i%2?25:20,total:i%2?95:120}})));
+const scores=rows.map(r=>({id:r.id,provider:r.provider,model:r.model,responseSha256:hash(r.response),critical:false,canon:3,mechanics:3,options:3,narration:3,consequences:3}));
+const tariffs=['a','b'].map(model=>({provider:'mock',model,currency:'EUR',inputMode:'inclusive',outputMode:'inclusive',cacheMode:'none',input:2,output:4,source:'synthetic',asOf:'2026-12-05'}));
+const good=decision(raw,key,rows,scores,tariffs);assert(good.reviewReady);assert(!good.productionEligible);
+assert.equal(decision(raw,key,rows,scores,[]).models[0].recommendation,'insufficient_cost_evidence');
+assert.equal(decision(raw,key,rows,scores,tariffs.map(t=>({...t,input:1,output:20}))).models[0].recommendation,'retain_baseline_cost');
+assert(decision(raw,key,rows,scores,tariffs.map(t=>({...t,input:0,output:0}))).reviewReady);
+assert.equal(decision(raw,key,rows,scores.map((s,i)=>i===1?{...s,critical:true}:s),tariffs).models[0].recommendation,'retain_baseline_quality');
+assert(!decision(raw,key,rows,scores.slice(1),tariffs).reviewReady);
+assert(!decision(raw,key,rows,scores,tariffs.slice(1)).reviewReady);
+console.log('Final benchmark decision: quality veto, cost veto, neutral costs, incomplete evidence and advisory-only behavior verified (synthetic only).');
