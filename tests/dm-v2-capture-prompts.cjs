@@ -121,7 +121,7 @@ for(const origin of ['gosse','novize','knappe']){
   const extractFigures=p=>{const a=p.indexOf('\\n\\nFIGUREN\\n'),b=p.indexOf('\\n\\nBISHERIGE EREIGNISSE\\n',a);if(a<0||b<a)throw Error('Missing NPC section');return p.slice(a,b)};
   const originalFigures=extractFigures(base),newFigures=extractFigures(npcBase);
   if(label==='long-save'&&(!selectedNpc.includes('Testfigur 2')||!selectedNpc.includes('Testfigur 3')))throw Error('Required NPC omitted');
-  result.push({routing_host:dmTier(action,baseline.prompt,0),routing_context:{manual:dmMode()!=='auto',settled:action._sbr?.kind==='work'&&action._sbr.paid>0,combat:!!S.combat,heist:!!S.heist?.on,rival:!!S.rival,dueConsequences:STY().conseq.some(c=>!c.done&&c.due<=S.day)},npc_before:beforeNpc,npc_selected:selectedNpc,npc_original:originalFigures,npc_replacement:newFigures,id:origin+'-'+label,cohort:label==='long-save'?'long-save':label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:originalTrace,raw_core_sections:originalRawCoreTrace,mission_sections:originalMissionTrace,sbr,ncl,query:action.text||'',retrieval_context:[DIST[S.loc]?.n,S.talk?.n,...S.quests.filter(q=>!q.done).map(q=>q.title+' '+q.goal),...STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>c.t)].filter(x=>typeof x==='string'),canon_context:(S.kanon||[]).slice(),quest_context:S.quests.filter(q=>!q.done).map(q=>({id:q.id,title:q.title,goal:q.goal,notes:q.notes||[]})),old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
+  result.push({routing_host:dmTier(action,baseline.prompt,0),routing_context:{manual:dmMode()!=='auto',settled:action._sbr?.kind==='work'&&action._sbr.paid>0,combat:!!S.combat,heist:!!S.heist?.on,rival:!!S.rival,rivalName:S.rival?.name,talk:tkN(),present:[...(S.present||[]),...(S.scene?.loc===S.loc?(S.scene.anw||[]).map(x=>x.wer):[])],query:action.text||action.say||'',dueConsequences:STY().conseq.some(c=>!c.done&&c.due<=S.day)},npc_before:beforeNpc,npc_selected:selectedNpc,npc_original:originalFigures,npc_replacement:newFigures,id:origin+'-'+label,cohort:label==='long-save'?'long-save':label.startsWith('consequence-')?'consequence-stress':label.startsWith('memory-')?'memory-stress':label.startsWith('main-act')||label==='portal'?'synthetic-main':'opening',baseline:baseline.prompt,candidate:candidate.prompt,optimized:candidate.optimized,host_sections:originalTrace,raw_core_sections:originalRawCoreTrace,mission_sections:originalMissionTrace,sbr,ncl,query:action.text||'',retrieval_context:[DIST[S.loc]?.n,S.talk?.n,...S.quests.filter(q=>!q.done).map(q=>q.title+' '+q.goal),...STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>c.t)].filter(x=>typeof x==='string'),canon_context:(S.kanon||[]).slice(),quest_context:S.quests.filter(q=>!q.done).map(q=>({id:q.id,title:q.title,goal:q.goal,notes:q.notes||[]})),old_memory:(S.memory||[]).slice(0,-10).slice(-20),registry_keys:{loc:Object.keys(DIST),fac:FACTIONS.slice(),sta:Object.keys(COND),ski:Object.keys(SK),elm:Object.keys(EL)},due:STY().conseq.filter(c=>!c.done&&c.due<=S.day).map(c=>({id:c.id,t:c.t})),context:{kind:action.kind,settled:action._sbr?.kind==='work'&&action._sbr.paid>0,heist:!!S.heist?.on,rival:!!S.rival,combat:!!S.combat,storyActive:!!(S.srt?.on||S.prolog||S.quests.some(q=>!q.done))}});
  }
 }
 // Separate activation probes: keep the original 39 comparable benchmark cases unchanged.
@@ -737,6 +737,28 @@ for(const f of sandbox.captureResult){
  const scenarios=[{quick:0.25,default:1,complex:2},{quick:0.1,default:1,complex:5},{quick:0.5,default:1,complex:1.5}];
  const cost=(dist,p)=>Object.keys(dist).reduce((sum,k)=>sum+dist[k]*p[k],0);
  console.log('V3.5 contextual routing: '+JSON.stringify({...counts,illustrativeCosts:scenarios.map(p=>({p,host:cost(counts.host,p),shadow:cost(counts.shadow,p)}))}));
+}
+// V3.5.4 positive evidence only; do not infer irrelevance from absence.
+{
+ const {rivalRelevance,routeContext,ranks}=require('./dm-v35-routing.cjs');
+ const base={rival:true,rivalName:'Mira von Hain'};
+ assert.equal(rivalRelevance({rival:false}),false);
+ assert.equal(rivalRelevance({}),undefined);
+ assert.equal(rivalRelevance({...base,talk:'MIRA VON HAIN'}),true);
+ assert.equal(rivalRelevance({...base,present:['Mira von Hain']}),true);
+ assert.equal(rivalRelevance({...base,query:'Ich spreche Mira von Hain an.'}),true);
+ assert.equal(rivalRelevance({...base,query:'Mira von Hainstadt'}),undefined);
+ assert.equal(rivalRelevance({...base,present:[],query:'Ich arbeite.'}),undefined);
+ const counts={relevant:0,absent:0,unknown:0,quick:0,default:0,complex:0};
+ for(const f of sandbox.captureResult){
+  const rivalRelevant=rivalRelevance(f.routing_context);
+  counts[rivalRelevant===true?'relevant':rivalRelevant===false?'absent':'unknown']++;
+  const r=routeContext(f.routing_host,{...f.routing_context,rivalRelevant});
+  assert(ranks[r.tier]>=ranks[f.routing_host]);
+  counts[r.tier]++;f.routing_v354=r;
+ }
+ assert.equal(counts.relevant+counts.absent+counts.unknown,39);
+ console.log('V3.5.4 rival relevance: '+JSON.stringify(counts));
 }
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
