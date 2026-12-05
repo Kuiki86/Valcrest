@@ -332,6 +332,16 @@ function legendaryWeaponPct(id,{element,poisoned=false,targetAC,ownAC,range}={})
  if(id==="IX-F11")pct+=15-(range<=1?20:0);
  return pct;
 }
+// A22 only reveals authoritative spell records, never inferred abilities.
+function spectrometer(items,spells=[]){
+ const p=(items||[]).filter(i=>i&&i.placed===true&&cells(i).length),a=p.find(i=>i.def==="IX-A22");
+ if(!a)return [];
+ const schools=new Set(p.filter(i=>i!==a&&adjacent(a,i)&&magicalElements.includes(i.element)&&["foliant","fokus","runenstein","juwel","waffe","ruestung","schild","schmuck"].includes(i.kind)).map(i=>i.element));
+ return [...new Map((Array.isArray(spells)?spells:[]).filter(s=>s&&typeof s.id==="string"&&typeof s.name==="string"&&schools.has(s.element)).map(s=>[s.id,{id:s.id,name:s.name,element:s.element}])).values()];
+}
+function toolCheckBonus(items,skill,context){
+ return context==="magic-investigation"&&skill==="Arkanes Wissen"&&activeArmor(items,"A22")?2:0;
+}
 function narrativeRequest(id,context={}){
  const item=get(id);if(!item||!["H","C","A"].includes(item.author_id[0]))return null;
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
@@ -351,5 +361,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({spectrometer,toolCheckBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
