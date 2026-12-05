@@ -504,6 +504,27 @@ for(const f of sandbox.captureResult){
  assert.equal(bad.request(['q:a','q:a']).ok,false);
  const large=session(catalog([],['x'.repeat(2000)]));assert.equal(large.request(['m:0']).reason,'budget');
  const closed=session(records);closed.close();assert.equal(closed.request(['q:a']).ok,false);
+ // Counterfactual stress probes: actual host contract currently keeps storyActive
+ // true for open quests; do not misrepresent these as reachable live game states.
+ for(const n of [20,50,100]){
+  const qs=Array.from({length:n},(_,i)=>({id:'stress'+i,title:'Mission '+i,goal:'Versiegelte Lieferung Nummer '+i+' persönlich am vereinbarten Treffpunkt abgeben und schriftliche Bestätigung einholen.',notes:['Empfänger wartet noch.']}));
+  const lines=qs.map(q=>'- ['+q.id+'] '+q.title+': '+q.goal+' ('+q.notes[0]+')');
+  const prompt='Kanon unverändert\n\nMISSIONEN\n'+lines.join('\n')+'\n\nFIGUREN\n- keine\n\nANTWORTFORMAT (JSON):\ncombat: {"enemies":[]}';
+  const ctx={kind:'work',settled:true,heist:false,rival:false,combat:false,storyActive:false};
+  const fixture={quest_context:qs,old_memory:[],query:'stress0',context:ctx};
+  const out=compose(prompt,fixture,{enabled:true});
+  assert.equal(out.projected,n-6);assert(out.prompt.length<prompt.length);
+  assert(out.prompt.includes(lines[0]));
+  for(const q of qs)assert(out.prompt.includes('- ['+q.id+'] '+q.title));
+  for(const id of out.offered)assert(session(catalog(qs,[])).request([id]).ok);
+  for(const k of Object.keys(ctx)){
+   const changed={...ctx};delete changed[k];
+   assert.equal(compose(prompt,{...fixture,context:changed},{enabled:true}).projected,0);
+  }
+  assert.equal(compose(prompt,{...fixture,context:{...ctx,storyActive:true}},{enabled:true}).projected,0);
+  console.log('V2.8 counterfactual quest stress '+n+': '+JSON.stringify({projected:out.projected,before:prompt.length,after:out.prompt.length}));
+ }
+
  assert.throws(()=>catalog([quests[0],quests[0]],[]));
 }
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
