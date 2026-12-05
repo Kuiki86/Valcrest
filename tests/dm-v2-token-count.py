@@ -115,6 +115,9 @@ def measure(fixtures,encoding):
             v=count(enc,f["story_projected"])
             row.update(story_projected=v,story_projection_saved=row["schema"]-v,
                        story_projection_removed=f["story_projection_removed"])
+        if "cache_ordered" in f:
+            v=count(enc,f["cache_ordered"])
+            row.update(cache_ordered=v,cache_ordered_delta=v-row["combined"])
         rows.append(row)
         cohorts[cohort].append(row)
     if not rows: raise ValueError("No fixtures")
@@ -221,11 +224,18 @@ def measure(fixtures,encoding):
     for origin,group in prefix_groups.items():
         if len(group)<2: continue
         result={}
-        for variant in ("baseline","candidate","combined"):
-            tokens=[enc.encode(f[variant]) for f in group]
+        for variant in ("baseline","candidate","combined","cache_ordered"):
+            if not all(variant in f for f in group): continue
+            tokens=[enc.encode_ordinary(f[variant]) for f in group]
             values=[shared_prefix(x,y) for i,x in enumerate(tokens) for y in tokens[i+1:]]
             result[variant]={"pairs":len(values),"mean":round(statistics.mean(values),3),"min":min(values),"max":max(values),"at_least_1024":sum(v>=1024 for v in values)}
         prefix_report[origin]=result
+    ordered=[r for r in rows if "cache_ordered" in r]
+    if ordered:
+        if len(ordered)!=len(rows): raise ValueError("Incomplete cache ordering comparison")
+        report["cache_ordered_mean"]=round(statistics.mean(r["cache_ordered"] for r in ordered),3)
+        report["cache_ordered_delta_mean"]=round(statistics.mean(r["cache_ordered_delta"] for r in ordered),3)
+        report["cache_ordered_worse_cases"]=sum(r["cache_ordered_delta"]>0 for r in ordered)
     report["cache_prefix_probe"]=prefix_report
     report["cache_prefix_note"]="Exact shared token prefixes across synthetic same-origin prompts; diagnostic only, not actual cache hits."
     report["cohorts"]={}
