@@ -32,5 +32,13 @@ const reply={choices:[{message:{content:'{"narration":"OK"}'}}],usage:{prompt_to
  assert.equal(s.input,420);assert.equal(s.output,34);assert.equal(s.total,454);
  assert.equal(s.rows.filter(r=>r.status==='ok').length,3);
  assert.deepEqual(Array.from(s.rows,r=>r.turn),[1,1,2,2,3,3,3,4]);
+ const budget={remaining:2};
+ queue.push(error('rate_limited',429,'limit'),error('billing',402,'credit'));
+ const before=requests.length;
+ await assert.rejects(sandbox.dmxAuto('JSON',{usageTurn:5,requestBudget:budget}),e=>e.code==='request_budget');
+ assert.equal(requests.length-before,2);assert.equal(budget.remaining,0);assert.equal(queue.length,0);
+ assert.equal(sandbox.valcrestDMUsage().attempts,10);
+ await assert.rejects(sandbox.dmxAuto('JSON',{usageTurn:5,requestBudget:budget}),e=>e.code==='request_budget');
+ assert.equal(requests.length-before,2);
  console.log('Host adapter: stream fallback, rate-limit failover, network/billing failover, permission stop and usage accounting passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
