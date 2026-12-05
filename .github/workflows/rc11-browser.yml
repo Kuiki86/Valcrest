@@ -6,11 +6,13 @@ on:
       - ui/integration-main-v2
       - integration/rc11-r9-4-gameflow
       - integration/rc11-r9-4-victory
+      - integration/rc11-r9-4-edgecases
     paths:
       - 'index.html'
       - 'data/**'
       - 'tests/rc11-browser-e2e.cjs'
       - 'tests/rc11-gameflow-browser.cjs'
+      - 'tests/rc11-edgecases-browser.cjs'
       - '.github/workflows/rc11-browser.yml'
   workflow_dispatch:
 jobs:
@@ -41,3 +43,5 @@ jobs:
         run: node tests/rc11-browser-e2e.cjs
       - name: Combined crafting trade loot combat save browser journey
         run: node tests/rc11-gameflow-browser.cjs
+      - name: Five-day economy, defeat, and multitab conflict diagnostic
+        run: node tests/rc11-edgecases-browser.cjs
