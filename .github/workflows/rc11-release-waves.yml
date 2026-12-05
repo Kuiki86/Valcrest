@@ -20,3 +20,6 @@ jobs:
       - name: Wave 1C inventory checks
         if: always()
         run: node integration/item-expansion/rc11-wave1c.cjs
+      - name: Wave 1B armor checks
+        if: always()
+        run: node integration/item-expansion/rc11-wave1b.cjs
