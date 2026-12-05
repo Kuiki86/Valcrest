@@ -97,6 +97,12 @@ function run(host,rules){
  check("Dev merchant: exact name and combat guard",()=>{const a=createDev("admin_dev "),b=createDev("admin_dev",{});return !a.api.devIsHero()&&!b.api.devShopOpen()&&!b.api.devShopGrant("ordinary",0)});
  check("Dev merchant: all registered items and unlimited purchases",()=>{const {S,api}=createDev("admin_dev");if(api.devShopIds().length!==2||!api.devFund())return false;for(let i=0;i<100;i++){S.hero.cu=0;const it=api.devShopGrant("locked",0);if(!it||it.rar!==4||it.paid!==0||S.hero.cu!==1000000000000)return false}return new Set(S.inv.items.map(i=>i.uid)).size===100&&JSON.parse(JSON.stringify(S)).hero.cu===1000000000000});
  check("Dev merchant: invalid item and rarity rejected",()=>{const {S,api}=createDev("admin_dev");return !api.devShopGrant("__proto__",0)&&!api.devShopGrant("missing",0)&&!api.devShopGrant("ordinary",5)&&!api.devShopGrant("ordinary",NaN)&&S.inv.items.length===0});
+
+ const regLine=line("rc11RegisterCandidates");
+ const armorIT={};new Function("IT","globalThis",regLine+";rc11RegisterCandidates()")(armorIT,{VC_RC11:rc});
+ check("RC11 all 24 armor definitions use canonical shape rarity and price",()=>{const ids=rc.ids.filter(id=>/^IX-B/.test(id));return ids.length===24&&ids.every(id=>{const d=rc.get(id),it=armorIT[id];return it&&it.k==="ruestung"&&it.fixed&&it.rc11&&it.fr===d.rarityIndex&&JSON.stringify(it.sh)===JSON.stringify(d.rectangularFootprint)&&it.v*50*[1,2,4,8,16][it.fr]===d.priceCopper})});
+ check("RC11 new armor remains acquisition locked",()=>rc.ids.filter(id=>/^IX-B/.test(id)&&!["IX-B14","IX-B19","IX-B23"].includes(id)).every(id=>!rc.canAcquire(id)));
+ check("B01 lamellar fixed armor and conditional initiative",()=>armorIT["IX-B01"].ac===4&&rc.armorContext(armor("B01"),{otherHeavyArmor:false}).init===1&&rc.armorContext(armor("B01"),{otherHeavyArmor:true}).init===0&&rc.armorContext([],{otherHeavyArmor:false}).init===0);
  results.stress=stats;
 
  return results;
