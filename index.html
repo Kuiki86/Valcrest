@@ -741,6 +741,85 @@ button.pri:not(.bt-cmd), .htabs button.on {
 #modal.tut .tut-b:not(:disabled):hover {outline:1px solid #e8c46a;outline-offset:-2px}
 #modal.tut .tut-b:focus-visible {outline:2px solid #7ff3e8;outline-offset:3px}
 </style>
+<style id="vc-restore-inventory-nav">
+nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+nav.tabs button{min-width:0}
+.vc-inventory-layout.vc-standalone-inventory{grid-template-columns:minmax(0,1fr)}
+.vc-standalone-inventory>section{container-type:inline-size}
+.vc-inventory-layout.vc-standalone-inventory .bag{--cs:clamp(32px,calc((100cqw - 18px - (var(--cols,5) - 1)*3px)/var(--cols,5)),64px);box-sizing:border-box;max-width:100%;margin-inline:auto;overflow:auto;flex:none}
+</style>
+<style id="vc-ui-v2-primary-button">
+/* Wave 03a: actual UI v2 artwork, nine-slice, live text. The original
+   reference has a dark central surface and ornamental ends. */
+#modal.tut .tut-act .tut-b.gold {
+ box-sizing:border-box;
+ min-width:0;
+ min-height:52px;
+ height:auto;
+ border-style:solid!important;
+ border-color:#c49a51!important;
+ border-width:9px 26px!important;
+ border-image:url('assets/ui_v2/button_primary_reference.webp') 46 154 46 154 fill / 9px 26px stretch!important;
+ background:#102f35!important;
+ color:#f8e8bf!important;
+ padding:5px 2px;
+ font-weight:700;
+ line-height:1.2;
+ text-shadow:none!important;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ box-shadow:none;
+ filter:none;
+}
+#modal.tut .tut-act .tut-b.gold:hover:not(:disabled),
+#modal.tut .tut-act .tut-b.gold:active:not(:disabled) {
+ color:#fff4d7!important;
+ filter:none;
+ transform:none;
+}
+#modal.tut .tut-act .tut-b.gold:disabled {opacity:.55}
+@media(max-width:380px){
+ #modal.tut .tut-act .tut-b.gold {
+  border-width:8px 19px!important;
+  border-image-width:8px 19px!important;
+ }
+}
+</style>
+<style id="vc-ui-v2-secondary-button">
+/* Wave 03b: preserve the entire secondary reference at its native aspect
+   ratio. An independent dark surface fills any additional label area.
+   Do not stretch the central crystal horizontally. */
+#modal.tut .tut-act .tut-b.dark {
+ box-sizing:border-box;
+ min-width:0;
+ min-height:56px;
+ height:auto;
+ border:1px solid #98733e!important;
+ border-image:none!important;
+ border-radius:9px!important;
+ background:#102f35 url('assets/ui_v2/button_secondary_reference.webp') center / 100% auto no-repeat!important;
+ aspect-ratio:768 / 260;
+ padding:clamp(12px,2.4vw,20px) 15%;
+ font-weight:600;
+ line-height:1.2;
+ color:#f1e6cc!important;
+ text-shadow:none!important;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ box-shadow:none;
+ filter:none;
+}
+#modal.tut .tut-act .tut-b.dark:hover:not(:disabled),
+#modal.tut .tut-act .tut-b.dark:active:not(:disabled) {
+ color:#fff4d7!important;
+ filter:none;
+ transform:none;
+}
+#modal.tut .tut-act .tut-b.dark:disabled {opacity:.55}
+@media(max-width:380px){
+ #modal.tut .tut-act .tut-b.dark {padding:14px 12%}
+}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -3845,8 +3924,8 @@ const TABN={story:'Geschichte',map:'Karte',inv:'Rucksack',spells:'Zauber',craft:
 function devUw(){if(!S||!S.hero||typeof H!=='function')return 0;const h=H();if(!h||String(h.name||'').trim()!==DEV_NAME)return 0;let n=0;const dupW=bodyG()==='w';for(const[k,d]of Object.entries(IT)){if(d.k!=='unter'||S.inv.items.some(i=>i.def===k))continue;if(dupW&&(UW_MERGE[k]||k==='uw_standard'))continue;const it=makeItem(k,0);it.placed=false;it.curseRolled=1;it.dev=1;S.inv.items.push(it);n++}return n}
 function render(){try{expAuto()}catch(e){}try{devUw()}catch(e){}try{schEnsure()}catch(e){}try{if(S&&S.hero)uwBase()}catch(e){}if(S&&S.persist)U.viewRev=S.persist.revision;if(U.nfiNote&&typeof toast==='function'){const t=U.nfiNote;U.nfiNote=null;setTimeout(()=>toast(t),50)}const app=$('#app');if(U.screen==='title'){app.innerHTML=titleView();return}if(U.screen==='create'){app.innerHTML=createView();return}
  if(S.hero){unlockTick();rankTick();bagSync();lanzeTick();gasseTick();codexNote('orte',S.loc,{});setTimeout(ambient,0)}
- U.mc=null;U.inR=1;try{if(U.view==='inv'){U.view='hero';U.htab='figur'}const v={story:storyView,map:mapView,inv:invView,spells:spellView,craft:craftView,hero:heroView,book:bookView}[U.view]();
- app.innerHTML=header()+`<nav class="tabs" aria-label="Hauptnavigation">${Object.keys(TABN).filter(k=>k!=='inv').map(k=>`<button data-a="tab" data-v="${k}" class="${(U.view===k||k==='hero'&&U.view==='inv')?'on':''}"${U.view===k?' aria-current="page"':''}>${navIco(k)}<span class="nl">${TABN[k]}</span>${k==='hero'&&pendAny()?'<span class="dot"></span>':''}${k==='inv'&&S.inv.items.some(i=>!i.placed&&!isUnter(i))?'<span class="dot"></span>':''}</button>`).join('')}</nav><main class="wrap">${v}</main>`}finally{U.inR=0;U.mc=null}
+ U.mc=null;U.inR=1;try{const v={story:storyView,map:mapView,inv:()=>`<div class="card vc-inventory-layout vc-standalone-inventory"><section>${invView()}</section></div>`,spells:spellView,craft:craftView,hero:heroView,book:bookView}[U.view]();
+ app.innerHTML=header()+`<nav class="tabs" aria-label="Hauptnavigation">${Object.keys(TABN).map(k=>`<button data-a="tab" data-v="${k}" class="${(U.view===k)?'on':''}"${U.view===k?' aria-current="page"':''}>${navIco(k)}<span class="nl">${TABN[k]}</span>${k==='hero'&&pendAny()?'<span class="dot"></span>':''}${k==='inv'&&S.inv.items.some(i=>!i.placed&&!isUnter(i))?'<span class="dot"></span>':''}</button>`).join('')}</nav><main class="wrap">${v}</main>`}finally{U.inR=0;U.mc=null}
  if(U.play&&!U.play.run&&S&&S.combat){U.play.run=1;setTimeout(btStep,250)}
  if(S&&S.combat&&U.view==='story'&&(!S.combat._sc||U.play&&U.play.i<0)){S.combat._sc=1;setTimeout(()=>{const el=$('.bt');if(el){const hd=$('header.hdr'),cy=hd&&hd.querySelector('.v2-city');const top=el.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight-(cy?cy.offsetHeight-46:0):0)+120;window.scrollTo({top:Math.max(0,top-120),behavior:'smooth'})}},60)}
  const ta=$('#free');if(ta){nfiDraftBind(ta);ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendFree()}}}}
