@@ -887,6 +887,41 @@ button[data-a="reset"]:focus-visible,button[data-a="doReset"]:focus-visible {
  outline:2px solid #7ff3e8;outline-offset:2px;
 }
 </style>
+<style id="vc-ui-v2-global-buttons">
+/* 03e: reuse rendered skins on text actions; preserve compact controls,
+   inventory cells, nav icons and semantic warning actions. */
+button.pri:not(.tut-b):not([data-a="doReset"]),button.bt-cmd.pri {
+ border:solid 8px #b99251!important;
+ border-image:url('assets/ui_v2/button_primary_reference.webp') 46 154 46 154 fill / 8px 20px stretch!important;
+ background:#102f35!important;color:#f8e8bf!important;
+ padding:5px 13px;min-height:44px;min-width:0;
+ white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;
+ font-weight:600;text-shadow:none!important;box-shadow:none;
+}
+button.ghost:not(.tut-b):not([data-a="reset"]),button.bt-cmd:not(.pri) {
+ border:solid 6px #947544!important;
+ border-image:url('img/ui_knopf.webp') 40 80 fill / 6px 12px stretch!important;
+ background:#102f35!important;color:#f1e6cc!important;
+ padding:6px 10px;min-height:44px;min-width:0;
+ white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;
+ text-shadow:none!important;box-shadow:none;
+}
+button.sm.pri:not(.tut-b),button.sm.ghost:not([data-a="reset"]) {
+ border-image-width:6px 12px!important;padding:4px 7px;
+}
+.htabs button.on {
+ border-image:url('img/ui_knopf_aktiv.webp') 40 80 fill / 5px 10px stretch!important;
+ border-width:5px!important;background:#143d42!important;
+ color:#f5e6c6!important;text-shadow:none!important;
+}
+button:is(.pri,.ghost,.bt-cmd):not(.tut-b):not([data-a="reset"]):not([data-a="doReset"]):not(:disabled):active {
+ outline:2px solid #6be4dc;outline-offset:-3px;transform:none;
+}
+button:is(.pri,.ghost,.bt-cmd):not(.tut-b):focus-visible {
+ outline:2px solid #7ff3e8;outline-offset:2px;
+}
+button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allowed}
+</style>
 </head>
 <body>
 <div id="app"></div>
