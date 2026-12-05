@@ -28,7 +28,7 @@ def profile(enc,value):
             if re.fullmatch(r"[A-ZÄÖÜ][A-ZÄÖÜ 0-9_–()/-]{3,}(?::)?",heading) or heading.startswith("ANTWORTFORMAT (JSON)"):
                 flush()
                 lines=[]
-                section=heading
+                section="ANTWORTFORMAT (JSON)" if heading.startswith("ANTWORTFORMAT (JSON)") else heading
             lines.append(line)
         flush()
     return dict(totals)
