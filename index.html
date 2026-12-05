@@ -2080,14 +2080,17 @@ function dmxUsagePanel(){
  return '<details class="card" style="margin-top:12px"><summary><b>Tokenverbrauch auf diesem Gerät</b></summary><p class="small">Seit dem letzten lokalen Reset: '+n(l.attempts)+' Provider-Versuche, davon '+n(l.measured)+' mit vollständigen Verbrauchsdaten.</p><div class="row" style="gap:12px;flex-wrap:wrap"><span>Input <b>'+n(l.input)+'</b></span><span>Output <b>'+n(l.output)+'</b></span><span>Gesamt <b>'+n(l.total)+'</b></span></div>'+turnText+'<p class="small mute">'+n(l.unknown)+' Versuche ohne vollständige Messwerte. Summen enthalten nur gemessene Versuche und können unvollständig sein. Eingebauter Claude-Zugang möglicherweise nicht erfasst. Lokale Speicherung: '+(s.persistence==='ok'?'aktiv':s.persistence==='error'?'Fehler':'nicht verfügbar')+'.</p><p class="small mute">Anzeige beim Öffnen aktualisiert. Letzte 500 Versuche für Detailauswertung; Gesamtsummen bleiben erhalten.</p><h4>Letzte 500 Versuche nach Anbieter und Modell</h4>'+breakdown+dmxCostPanel(s.rows,groups)+'<div class="row" style="gap:8px;flex-wrap:wrap"><button data-a="dmxUsageCSV">CSV exportieren</button><button class="ghost" data-a="dmxUsageReset">Messdaten zurücksetzen</button></div></details>';
 }
 // Benchmark state is session-local and independent of the hero/save.
-let v40bench={tasks:[],results:[],busy:false,stop:false,provider:'',model:'',message:''};
+function dmxBenchEmpty(){return {tasks:[],results:[],busy:false,stop:false,provider:'',model:'',message:''}}
+function dmxBenchRestore(){try{const saved=globalThis.ValcrestBenchmarkV40?.restore(localStorage);return saved?{...dmxBenchEmpty(),...saved,message:'Gespeicherter Benchmark wiederhergestellt.'}:dmxBenchEmpty()}catch(_){return dmxBenchEmpty()}}
+let v40bench=dmxBenchRestore();
+function dmxBenchSave(b){try{return globalThis.ValcrestBenchmarkV40.save(localStorage,b)}catch(_){return false}}
 function dmxBenchModal(){
  const b=v40bench,ring=dmxRing(),choices=Object.entries(ring).flatMap(([p,c])=>[...new Set(Object.values(c.models||{}))].map(m=>({p,m})));
  return '<h2>V4.0 Modellbenchmark</h2><p class="small">Nur synthetische Testprompts. Kein Spielzug, kein Anbieterwechsel, keine automatischen Wiederholungen. API-Kosten möglich.</p><label>Testdatei requests.jsonl <input id="v40BenchFile" type="file" accept=".jsonl,.txt" '+(b.busy||b.results.length?'disabled':'')+'></label><p class="small">'+b.tasks.length+'/78 Anfragen geladen · '+b.results.length+'/78 Antworten</p><label>Festes Modell <select id="v40BenchModel" '+(b.busy||b.results.length?'disabled':'')+'>'+choices.map(({p,m})=>'<option value="'+esc(JSON.stringify([p,m]))+'" '+(b.provider===p&&b.model===m?'selected':'')+'>'+esc(DMXP[p].n+' · '+m)+'</option>').join('')+'</select></label><label>Anfragen pro Durchlauf <select id="v40BenchLimit">'+[2,10,26,78].map(n=>'<option>'+n+'</option>').join('')+'</select></label><p class="small">Maximal 4096 Ausgabetokens pro Anfrage. Jede Ausführung muss bestätigt werden.</p><div class="row"><button data-a="dmxBenchRun" '+(b.busy||b.tasks.length!==78||!choices.length?'disabled':'')+'>Start / Fortsetzen</button><button data-a="dmxBenchStop" '+(!b.busy?'disabled':'')+'>Nach aktueller Anfrage stoppen</button><button data-a="dmxBenchExport" '+(!b.results.length||b.busy?'disabled':'')+'>Antworten exportieren</button><button data-a="dmxBenchReset" '+(b.busy?'disabled':'')+'>Neuer Test</button><button data-a="dmxBenchBack">Zurück</button></div><p id="v40BenchStatus" role="status">'+esc(b.message)+'</p>';
 }
 async function dmxBenchLoad(file){
  if(v40bench.busy||v40bench.results.length||!file)return;
- try{if(file.size>3000000)throw Error('Datei zu groß');v40bench.tasks=globalThis.ValcrestBenchmarkV40.parse(await file.text());v40bench.message='Testdatei geladen.'}catch(_){v40bench.tasks=[];v40bench.message='Ungültige Testdatei.'}modal(dmxBenchModal());
+ try{if(file.size>3000000)throw Error('Datei zu groß');v40bench.tasks=globalThis.ValcrestBenchmarkV40.parse(await file.text());v40bench.message=dmxBenchSave(v40bench)?'Testdatei geladen und gespeichert.':'Testdatei geladen. Lokaler Speicher nicht verfügbar.'}catch(_){v40bench.tasks=[];v40bench.message='Ungültige Testdatei.'}modal(dmxBenchModal());
 }
 async function dmxBenchRun(){
  const b=v40bench;if(b.busy||b.tasks.length!==78)return;
@@ -2102,8 +2105,8 @@ async function dmxBenchRun(){
   const c={...cfg,prov:provider},fx={...(cfg.fx||{})};
   const r=await globalThis.ValcrestBenchmarkV40.run({tasks:b.tasks,provider,model,limit,previous:b.results,stopped:()=>b.stop,
    send:(prompt,o)=>dmxOnce(c,model,prompt,o,fx),
-   onProgress:p=>{b.message=p.completed+'/78 Antworten';const el=$('#v40BenchStatus');if(el)el.textContent=b.message;}});
-  b.results=r.results;b.message=r.error?'Anbieterfehler: '+r.error+' – bisherige Antworten bleiben erhalten.':r.completed+'/78 Antworten gespeichert.';
+   onProgress:p=>{b.results=p.results;b.message=p.completed+'/78 Antworten';if(!dmxBenchSave(b)){b.stop=true;b.message+=' – Speicherung fehlgeschlagen; gestoppt. Bitte Antworten exportieren.'}const el=$('#v40BenchStatus');if(el)el.textContent=b.message;}});
+  b.results=r.results;const saved=dmxBenchSave(b);b.message=(r.error?'Anbieterfehler: '+r.error+' – ': '')+r.completed+'/78 Antworten'+(saved?' lokal gespeichert.':' – Speicherung fehlgeschlagen. Bitte Antworten exportieren.');
  }catch(_){b.message='Benchmark konnte nicht ausgeführt werden.'}finally{b.busy=false;if($('#v40BenchStatus'))modal(dmxBenchModal());}
 }
 function dmxBenchExport(){const b=v40bench;if(b.busy||!b.results.length)return;const url=URL.createObjectURL(new Blob([b.results.map(x=>JSON.stringify(x)).join('\n')+'\n'],{type:'application/x-ndjson'}));const a=document.createElement('a');a.href=url;a.download='valcrest-v40-responses.jsonl';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -4898,7 +4901,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case 'dmxBenchRun':dmxBenchRun();return;
  case 'dmxBenchStop':v40bench.stop=true;return;
  case 'dmxBenchExport':dmxBenchExport();return;
- case 'dmxBenchReset':if(!v40bench.busy&&confirm('Bisherige Benchmark-Antworten verwerfen?')){v40bench={tasks:[],results:[],busy:false,stop:false,provider:'',model:'',message:''};modal(dmxBenchModal())}return;
+ case 'dmxBenchReset':if(!v40bench.busy&&confirm('Bisherige Benchmark-Antworten verwerfen?')){if(globalThis.ValcrestBenchmarkV40.clear(localStorage)){v40bench=dmxBenchEmpty()}else{v40bench.message='Lokaler Zwischenstand konnte nicht gelöscht werden.'}modal(dmxBenchModal())}return;
  case 'dmxBenchBack':modal(dmxModal());return;
  case 'dmxV40':{try{localStorage.setItem('valcrest.dmV40.prompt',dmxV40On()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
  case 'dmxV22':{try{localStorage.setItem('valcrest.dmV22.prompt',dmxV22On()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
