@@ -36,7 +36,9 @@ function compose(prompt,fixture,{enabled=false}={}){
   const records=catalog(quests,memories);
   const c=compactAdaptive(prompt,{enabled:true}).prompt;
   // No projection during explicit story-critical or uncertain action types.
-  const allowed=fixture.context?.kind==='work'&&fixture.context.settled===true&&fixture.context.heist===false&&fixture.context.rival===false&&fixture.context.combat===false&&fixture.context.storyActive===false;
+  const x=fixture.context;
+  const storyClear=x?.storyActive===false||(x?.storyActive===true&&x.canonicalScene===false&&x.prologueActive===false&&x.dueConsequences===false&&x.questOnlyStory===true);
+  const allowed=x?.kind==='work'&&x.settled===true&&x.heist===false&&x.rival===false&&x.combat===false&&storyClear;
   const p=allowed?projectQuests(c,quests,fixture.query):{prompt:c,compactCount:0};
   const offered=records.filter(r=>r.id.startsWith('q:')&&p.prompt.includes('- ['+r.id.slice(2)+'] ')&&p.prompt.split('\n').some(l=>l.startsWith('- ['+r.id.slice(2)+'] ')&&l.endsWith(' [Kurz]'))).map(r=>r.id);
   const suffix=offered.length?'\nOPTIONALE DATENABFRAGE (nur bei Bedarf, vor Fortsetzung): {"lookup":["'+offered[0]+'"]}; erlaubte IDs: '+offered.join(', ')+'.':'';
