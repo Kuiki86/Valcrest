@@ -376,6 +376,19 @@ for(const f of sandbox.captureResult){
   for(const q of f.quest_context)assert(qp.prompt.includes('['+q.id+'] '+q.title));
   assert.equal(projectQuests(qp.prompt,Array.from(f.quest_context),f.query).prompt,qp.prompt);
  }
+ const {combineV22}=require('./dm-v22-combined.cjs');
+ const v22ctx={canon:Array.from(f.canon_context),quests:Array.from(f.quest_context),query:f.query,npcOriginal:f.npc_original,npcReplacement:f.npc_replacement};
+ const v22=combineV22(combined.prompt,v22ctx);
+ f.v22_conservative=v22.conservative;f.v22_extended=v22.extended;f.v22_diagnostics=v22.diagnostics;
+ assert.deepEqual(combineV22(combined.prompt,v22ctx),v22);
+ assert.equal(combineV22(v22.conservative,{}).conservative,v22.conservative);
+ assert.equal(combineV22(v22.extended,v22ctx).extended,v22.extended);
+ for(const p of [v22.conservative,v22.extended]){
+  assert(p.includes('ANTWORTFORMAT (JSON):'));
+  assert(p.includes('"enemies"'));
+  for(const q of f.quest_context)assert(p.includes('['+q.id+'] '+q.title));
+  for(const fact of f.canon_context)assert(p.includes(fact));
+ }
  f.cache_partitioned=partitioned.prompt;f.cache_dynamic_rules=p.dynamic.length;
  assert.equal(f.candidate,original);
  assert(combined.withRecall.startsWith(combined.prompt));
