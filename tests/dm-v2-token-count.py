@@ -45,6 +45,7 @@ def measure(fixtures,encoding):
     cohorts=defaultdict(list)
     cohort_missions=defaultdict(lambda:defaultdict(int))
     cohort_active=defaultdict(lambda:defaultdict(int))
+    cohort_combined_sections=defaultdict(lambda:defaultdict(int))
     for f in fixtures:
         a=count(enc,f["baseline"]); b=count(enc,f["candidate"])
         cohort=f.get("cohort","unspecified")
@@ -107,6 +108,7 @@ def measure(fixtures,encoding):
             row["drr_calls"]={k:len(v) if isinstance(v,list) else 1 for k,v in p.items()}
         if "combined" in f:
             v=count(enc,f["combined"]); recall=count(enc,f["combined_recall"])
+            for name,tokens in profile(enc,f["combined"]).items(): cohort_combined_sections[cohort][name]+=tokens
             row.update(combined=v,combined_recall=recall,
                        combined_saved=a-v,combined_saved_vs_candidate=b-v,
                        combined_recall_overhead=recall-v,
@@ -257,6 +259,7 @@ def measure(fixtures,encoding):
                 values=[r[variant] for r in group]
                 stats[variant+"_mean"]=round(statistics.mean(values),3)
                 stats[variant+"_max"]=max(values)
+        stats["combined_sections_mean"]={name:round(total/len(group),3) for name,total in sorted(cohort_combined_sections[name].items(),key=lambda x:-x[1])}
         stats["mission_sections_before_slim"]=dict(sorted(cohort_missions[name].items(),key=lambda x:-x[1]))
         stats["mission_active_cases"]=dict(cohort_active[name])
         report["cohorts"][name]=stats
