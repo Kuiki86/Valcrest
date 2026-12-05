@@ -1234,6 +1234,25 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
 @media screen{.book .bcover,.book .btoc,.book .bchap{border-bottom:1px solid #806c48;background:var(--vc-qa2-rail) center bottom/auto 2px repeat-x}}
 @media(forced-colors:active){nav.tabs button.on,.htabs button.on,.pick button.on{outline:2px solid Highlight}}
 </style>
+
+<style id="vc-ui-v2-filigran-menu-fixes">
+/* Explicit modal and filter skins; semantic destructive controls stay separate. */
+#modal .box button.pri:not([data-a="doReset"]):not([data-a="doDelSlot"]),
+#mbox .vc-shop-filters button.pri,
+#mbox .pick button.on{
+ background-color:#15383f!important;background-image:url('assets/ui_v2/imported/filigran-qa2/button_primary.webp')!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;border-image:none!important;border-color:#9a8050!important;
+}
+#modal .box button.ghost:not([data-a="reset"]),
+#mbox .vc-shop-filters button:not(.pri){
+ background-color:#102b32!important;background-image:url('assets/ui_v2/imported/filigran-qa2/button_secondary.webp')!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;border-image:none!important;
+}
+#mbox .vc-shop-filters button[aria-pressed="true"]{border-color:#e0bd79!important;color:#e0bd79!important}
+#mbox button[data-a="doDelSlot"]{background:#351e22 url('assets/ui_v2/imported/filigran-qa2/button_danger.webp') center/100% 100% no-repeat!important;border-image:none!important;border-color:#95645b!important;color:#ffd0c9!important}
+.dmx-link.pri{background:#15383f var(--vc-qa2-primary) center/100% 100% no-repeat}
+.dmx-link.ghost{background:#102b32 var(--vc-qa2-secondary) center/100% 100% no-repeat}
+.vc-inventory-layout .bag .cell:not(.oc):not(.vc-place-blocked){background-image:url('assets/ui_v2/imported/filigran-qa2/slot_empty.webp')!important}
+button.ilink{background:none!important;border:0!important}
+</style>
 </head>
 <body>
 <div id="app"></div>
