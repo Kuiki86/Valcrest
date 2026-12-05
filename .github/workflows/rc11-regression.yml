@@ -12,6 +12,9 @@ on:
     paths:
       - 'tests/rc11-*.cjs'
       - 'data/rc11-rules.js'
+      - 'data/rc11-assets.js'
+      - 'data/rc11-item-assets.js'
+      - 'assets/**'
       - 'index.html'
       - '.github/workflows/rc11-regression.yml'
   workflow_dispatch:
@@ -28,6 +31,7 @@ jobs:
             data
             tests
             assets/items/rc11
+            assets/ui_v2
             integration/item-expansion/v1.5/assets
       - uses: actions/setup-node@v4
         with:
