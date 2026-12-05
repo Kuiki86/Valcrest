@@ -568,5 +568,27 @@ for(const f of sandbox.captureResult){
  }
  console.log('V3.4 host resource arithmetic: '+cases.length+' cases passed');
 }
+// V3.4: exact host option and pending-check resolver, with explicit state stubs.
+{
+ const start=originalHost.indexOf("S.opts=(Array.isArray(j.options)");
+ const end=originalHost.indexOf("let cu=0;if(j.geld",start);
+ assert(start>=0&&end>start,'Option resolver anchor changed');
+ const source=originalHost.slice(start,end);
+ const helpers=['num','clamp','ST','SK'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1,'Missing or ambiguous helper '+name);return lines[0]}).join('\n');
+ const run=vm.runInContext('(function(j,a,state,ranks){'+helpers+'\nconst S=structuredClone(state),TALENTS={test:1},talRank=id=>ranks[id]||0;'+source+';return S;})',sandbox);
+ const state={mature:false,npcs:{},opts:[],pending:null};
+ const execute=(j,ranks={})=>JSON.parse(JSON.stringify(run(j,{text:'Versuch'},state,ranks)));
+ const options=execute({options:[{text:'A',check:{skill:'Heimlichkeit',dc:99,rot:true}},{text:'B',check:{stat:'STR',dc:-1}},{text:'C',check:{skill:'Unbekannt'}},{text:'D',check:{skill:'Heimlichkeit',talent:'test'}},{text:'E',gesperrt:'x'.repeat(100)},'F']});
+ assert.equal(options.opts.length,5);
+ assert.equal(options.opts[0].c.dc,30);assert.equal(options.opts[0].c.stat,'GES');assert.equal(options.opts[0].c.rot,true);
+ assert.equal(options.opts[1].c.dc,5);assert.equal(options.opts[1].c.stat,'STR');assert.equal(options.opts[2].c,null);
+ assert.equal(options.opts[3].c.tal,null);assert.equal(options.opts[4].lock.length,90);
+ assert.equal(execute({options:[{text:'A',check:{skill:'Heimlichkeit',talent:'test'}}]},{test:2}).opts[0].c.tal,'test');
+ const pending=execute({options:['A'],check:{stat:'WEI',dc:15,reason:'Probe'}});
+ assert.equal(pending.opts.length,0);assert.equal(pending.pending.stat,'WEI');assert.equal(pending.pending.text,'Versuch');
+ assert.equal(execute({options:['A'],check:{skill:'Unbekannt'}}).opts.length,1);
+ assert.equal(execute({options:[{text:''},'A']}).opts.length,1);
+ console.log('V3.4 host option and check resolver: boundary probes passed');
+}
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
