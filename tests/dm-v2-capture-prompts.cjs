@@ -634,5 +634,31 @@ for(const f of sandbox.captureResult){
  r=test({quest:{update:{id:"unknown",note:"x"},done:"unknown"}});assert.deepEqual(r.S.quests,state.quests);
  console.log('V3.4 host NPC and quest application: 9 boundary cases passed');
 }
+// V3.4: original combat dispatch and loot routing, with controlled downstream stubs.
+{
+ const start=originalHost.indexOf("if(j.combat&&Array.isArray(j.combat.enemies)");
+ const end=originalHost.indexOf("\n\n/* ============ Fortschritt ============ */",start);
+ assert(start>=0&&end>start,'Combat resolver anchor changed');
+ const source=originalHost.slice(start,end).trim();
+ assert(source.endsWith('}}'));
+ const run=vm.runInContext('(function(response,policy){const j=structuredClone(response),a={},S={combat:policy.active?{}:null,opts:["A"],pending:{x:1}},U={},ch=[],guards=[],starts=[];const H=()=>({level:7}),C=()=>S.combat,combatOk=()=>policy.allow,vioIntent=()=>!!policy.target,vioTarget=()=>policy.target,dmGuardLog=(k,v)=>guards.push(k),startCombat=enemies=>{starts.push({enemies,environment:U.envHint});S.combat={};};'+source.slice(0,-1)+';return {S,U,guards,starts};})',sandbox);
+ const test=(j,policy={allow:true})=>JSON.parse(JSON.stringify(run(j,policy)));
+ const combat={combat:{enemies:[{name:"Wache"}],umgebung:"Hof"}};
+ let r=test(combat);assert.equal(r.starts.length,1);assert.equal(r.starts[0].environment,"Hof");assert.equal(r.S.opts.length,0);assert.equal(r.S.pending,null);assert.equal(r.U.envHint,null);
+ r=test(combat,{allow:false});assert.equal(r.starts.length,0);assert(r.guards.includes("kampf"));
+ r=test(combat,{allow:true,active:true});assert.equal(r.starts.length,0);
+ r=test({combat:{enemies:[]}});assert.equal(r.starts.length,0);
+ r=test({}, {allow:false,target:{n:"Wache"}});assert.equal(r.starts[0].enemies[0].level,7);assert.equal(r.S.combat.vio,"Wache");
+ r=test(combat,{allow:true,target:{n:"Kind",minor:true}});assert.equal(r.starts.length,0);
+ const ls=originalHost.indexOf("if(Array.isArray(j.loot))");
+ const le=originalHost.indexOf("if(j.learn&&PROFS.includes",ls);
+ assert(ls>=0&&le>ls,'Loot resolver anchor changed');
+ const loot=vm.runInContext('(function(j){const ch=[],calls=[],POOLS={waffe:1,beliebig:1},grantMat=tier=>calls.push(["material",tier]),rollLoot=(type,tier)=>{calls.push([type,tier]);return "item"},itemName=x=>x;'+originalHost.slice(ls,le)+';return calls;})',sandbox);
+ const route=j=>JSON.parse(JSON.stringify(loot(j)));
+ assert.deepEqual(route({loot:[{type:"waffe",tier:"elite"},{type:"unknown",tier:"unknown"},{type:"material",tier:"boss"}]}),[["waffe","elite"],["beliebig","normal"]]);
+ assert.deepEqual(route({loot:[{type:"material",tier:"boss"}]}),[["material","boss"]]);
+ assert.deepEqual(route({loot:null}),[]);
+ console.log('V3.4 host combat and loot dispatch: 9 boundary cases passed');
+}
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
