@@ -42,11 +42,11 @@ function snapshot(state){
  return {version:1,tasks,results,provider,model};
 }
 function save(storage,state){
- try{storage.setItem(storageKey,JSON.stringify(snapshot(state)));return true}catch(_){return false}
+ try{const raw=JSON.stringify(snapshot(state));storage.setItem(storageKey,raw);return storage.getItem(storageKey)===raw}catch(_){return false}
 }
 function restore(storage){
  try{const raw=storage.getItem(storageKey);if(!raw)return null;const v=JSON.parse(raw);if(v.version!==1)return null;return snapshot(v)}catch(_){return null}
 }
-function clear(storage){try{storage.removeItem(storageKey);return true}catch(_){return false}}
+function clear(storage){try{storage.removeItem(storageKey);return storage.getItem(storageKey)===null}catch(_){return false}}
 const api={parse,run,snapshot,save,restore,clear};if(typeof module==='object'&&module.exports)module.exports=api;else root.ValcrestBenchmarkV40=api;
 })(globalThis);
