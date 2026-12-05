@@ -29,6 +29,7 @@ jobs:
             index.html
             data
             assets/items/rc11
+            assets/ui_v2
             integration/item-expansion/v1.5/assets
             tests
       - uses: actions/setup-node@v4
