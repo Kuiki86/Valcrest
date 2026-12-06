@@ -1,0 +1,60 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const http=require('node:http');
+const {chromium,webkit,devices}=require('playwright');
+const source=fs.readFileSync('sw.js','utf8');
+const builds=['a'.repeat(40),'b'.repeat(40)];
+async function run(name,engine,options){
+ let release=0,offline=false;
+ const hits=new Map();
+ const server=http.createServer((req,res)=>{
+  const u=new URL(req.url,'http://localhost');
+  const p=u.pathname;
+  hits.set(p,(hits.get(p)||0)+1);
+  if(offline){req.socket.destroy();return;}
+  res.setHeader('Cache-Control','no-store');
+  if(p==='/sw.js'){
+   res.setHeader('Content-Type','application/javascript');
+   return res.end(source.replace(/const V='[^']+'/,"const V='vc-"+builds[release]+"'").replaceAll("caches.open('vc-media')","caches.open(V)"));
+  }
+  if(p==='/version.json'){res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({build:builds[release]}));}
+  if(p==='/'||p==='/index.html'){res.setHeader('Content-Type','text/html');return res.end('<!doctype html><title>Fixture</title><body>release-'+release+'</body>');}
+  res.setHeader('Content-Type','text/plain');res.end('asset-'+release);
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ let browser;
+ try{
+  browser=await engine.launch({headless:true});
+  const context=await browser.newContext({...options,serviceWorkers:'allow'});
+  const page=await context.newPage();
+  const origin='http://127.0.0.1:'+server.address().port;
+  await page.goto(origin+'/index.html');
+  await page.evaluate(async()=>{await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;});
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  const read=p=>page.evaluate(async p=>{const r=await fetch(p);if(!r.ok)throw Error('HTTP '+r.status);return r.text();},p);
+  assert.equal(await read('/data/pz.js'),'asset-0');
+  assert.equal(await read('/img/test.webp'),'asset-0');
+  assert.equal(await read('/img/test.webp'),'asset-0');
+  assert.equal(hits.get('/img/test.webp'),1);
+  assert.equal(JSON.parse(await read('/version.json')).build,builds[0]);
+  offline=true;
+  assert.equal(await read('/data/pz.js'),'asset-0');
+  assert.equal(await read('/img/test.webp'),'asset-0');
+  await assert.rejects(read('/version.json'));
+  offline=false;
+  release=1;
+  assert.equal(JSON.parse(await read('/version.json')).build,builds[1]);
+  await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();});
+  await page.waitForFunction(async key=>(await caches.keys()).includes(key)&&!(await caches.keys()).includes('vc-'+ 'a'.repeat(40)),'vc-'+builds[1]);
+  await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration();return r.active?.state==='activated'&&!r.installing&&!r.waiting;});
+  assert.equal(await read('/img/test.webp'),'asset-1');
+  assert.equal(await read('/data/pz.js'),'asset-1');
+  offline=true;
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('body').innerText(),'release-1');
+  await context.close();
+  console.log(name+': active worker, offline fallback, version bypass and release media refresh passed');
+ }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+}
+(async()=>{await run('Chromium',chromium,{});await run('iPad WebKit',webkit,devices['iPad (gen 7)']||{viewport:{width:810,height:1080},isMobile:true,hasTouch:true});})().catch(e=>{console.error(e);process.exitCode=1});
