@@ -1,0 +1,430 @@
+{
+  "wave": 4,
+  "baseline": "c127389ab3965e00f4d55d72515c298dd8117b26",
+  "items": [
+    {
+      "id": "A06",
+      "name": "Blitzspulenmodul",
+      "priceCopper": 5000,
+      "rarity": 2,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "contract": "Erster Blitztreffer gegen Nass +1W4 Blitz für 1 Mana; +5% Blitzwirkung pro magischem Blitzitem diagonal zwei Felder entfernt, max 20%.",
+      "release": false
+    },
+    {
+      "id": "A08",
+      "name": "Belagerungskern",
+      "priceCopper": 11000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "contract": "Erster angrenzender Feuerwaffentreffer gegen Schild baut bis 6 Schildpunkte für 1 Mana ab ohne LP-Übertrag; 30% Ausbreitung verursachter Elementarmunitionszustände auf angrenzende Gegner.",
+      "release": false
+    },
+    {
+      "id": "A09",
+      "name": "Hextech-Herz",
+      "priceCopper": 12500,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "contract": "Einmal/Kampf 50% überschüssige Heilung als Schild max 6 für 1 Mana.",
+      "release": false
+    },
+    {
+      "id": "A10",
+      "name": "Reaktiver Plattenpanzer",
+      "priceCopper": 5500,
+      "rarity": 2,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "contract": "Erster physischer Gegnertreffer mit LP-Verlust und angrenzender Rüstung: Schild 4; 2% physischen Fernkampfangriff für 5 Mana vollständig negieren.",
+      "release": false
+    },
+    {
+      "id": "A13",
+      "name": "Thermischer Konverter",
+      "priceCopper": 8000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "contract": "Erste Feuer-Frost-Kombination Schild 4 für 1 Mana bei angrenzendem passendem Foliant.",
+      "release": false
+    },
+    {
+      "id": "A18",
+      "name": "Symbiotischer Biokern",
+      "priceCopper": 9500,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "contract": "Erster eigener Naturzauber mit tatsächlicher Vergiftung heilt 3 LP für 1 Mana.",
+      "release": false
+    },
+    {
+      "id": "B02",
+      "name": "Bastion des Heiligen Bundes",
+      "priceCopper": 19000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "contract": "+10% Licht/Schattenresistenz; Schilde +20%; Schildbruch 15% 1W6 Licht an angrenzende Gegner; +10 Pp Stun/Furchtresistenz; angrenzende Schilde/defensive Fokusse je +5% Schild max 20%.",
+      "release": false
+    },
+    {
+      "id": "B04",
+      "name": "Aegis des Arkanums",
+      "priceCopper": 22500,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "contract": "+4 max Mana; arkane Schilde +25%; erster gegnerischer Schildbruch +2 Mana; angrenzende arkane Fokusse je +5% Arkanzauber max20%; Schildbruch 30% Nova 1W6 Arkan und 1 Feld Rückstoß an angrenzende Gegner.",
+      "release": false
+    },
+    {
+      "id": "B05",
+      "name": "Gewand der falschen Schatten",
+      "priceCopper": 20000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "contract": "+2 Heimlichkeit; +15% Gift/Schatten; erster Treffer aus Heimlichkeit +1W6 Schatten; 10% Nahkampftreffer negieren; angrenzende Giftphialen je +5 Pp Vergiftung max20; Schattenangriff gegen Vergiftete 20% Blendung.",
+      "release": false
+    },
+    {
+      "id": "B10",
+      "name": "Gewand des Weltenhains",
+      "priceCopper": 18000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "contract": "+20% Naturresistenz; +15% erhaltene Heilung; erste eigene Vergiftung heilt 1W4; je unterschiedliches angrenzendes Naturitem +2 max LP max8.",
+      "release": false
+    },
+    {
+      "id": "B11",
+      "name": "Schleier der vier Winde",
+      "priceCopper": 13000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "contract": "+15% Windresistenz; +1 Initiative; einmal/Kampf +1 Bewegungsfeld; erfolgreicher Windzauber 20% angrenzenden Gegner 1 Feld zurückstoßen.",
+      "release": false
+    },
+    {
+      "id": "B18",
+      "name": "Gewand der Runenmatrix",
+      "priceCopper": 21000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "contract": "Vier Eckports: je Runenstein +5% Elementschaden und +5 Pp Widerstand; alle vier belegt +2 max Mana; geheime Runenformeln siehe Zusatzregister.",
+      "release": false
+    },
+    {
+      "id": "B20",
+      "name": "Alchemistisches Trägergewand",
+      "priceCopper": 15000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "contract": "Angrenzende Heil-/Manatränke +20% Wirkung; Bomben +15% Schaden; Giftphialen +10 Pp Vergiftung; erster manuell benutzter Trank 10% nicht verbraucht.",
+      "release": false
+    },
+    {
+      "id": "B21",
+      "name": "Rüstung der lebenden Schatten",
+      "priceCopper": 24000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "contract": "Je leeres orthogonales Nachbarfeld +2% Schatten; ab 4 +1 Initiative; bei 8 leeren Feldern 10% Nahkampftreffer negieren; außerhalb nicht leer.",
+      "release": false
+    },
+    {
+      "id": "C07",
+      "name": "Niemals erlöschende Glut",
+      "priceCopper": 9000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "contract": "+10% Feuerresistenz und Brennend; entzündet geeignete Dinge außer Kampf, Wärmequelle; angrenzende Feuerwaffen/Feuerfolianten +5% Feuer.",
+      "release": false
+    },
+    {
+      "id": "D06",
+      "name": "Schachbrett des Strategen",
+      "priceCopper": 37500,
+      "rarity": 4,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "contract": "Globales Schachbrett nach Rasterkoordinaten; Waffen mehrheitlich dunkle Felder je +3% Waffenschaden max15; magische Items mehrheitlich helle je +3% Magieschaden max15; Gleichstand kein Bonus; ab3 je Gruppe +2 Initiative.",
+      "release": false
+    }
+  ]
+}
