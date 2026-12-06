@@ -38,7 +38,6 @@ test('B11 extra movement consumed only when needed',()=>{const p={active:true,ba
 console.log(count+' total wave 4B checks');
 
 const gridItem=(def,x,y,extra={})=>({def,uid:def+':'+x+':'+y,placed:true,x,y,cells:[[0,0]],...extra});
-const square=[[0,0],[1,0],[0,1],[1,1]];
 const inv=(items,w=8,h=8)=>R.inventorySynergies(items,w,h);
 test('B21 all eight exterior orthogonal cells empty',()=>{const r=inv([gridItem('IX-B21',2,2,{cells:square})]);assert.equal(r.fx.elPct.schatten,16);assert.equal(r.fx.init,1);assert.equal(r.flags.b21Negate,true)});
 test('B21 corner excludes off-board cells',()=>{const r=inv([gridItem('IX-B21',0,0,{cells:square})]);assert.equal(r.fx.elPct.schatten,8);assert.equal(r.fx.init,1);assert.equal(r.flags.b21Negate,false)});
