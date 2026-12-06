@@ -12,7 +12,7 @@ const tiles=arena.tiles||[], objects=(arena.objects||[]).filter(live), cells=new
 for(const o of objects)if(E.objects[o.objectId]?.cover===4)blocked.add(key(o.x,o.y));
 const sources=[];
 for(const o of objects){
-const radius=o.lit===false?0:(radii[o.objectId]||0);
+const radius=o.lit===false||o.disabled===true?0:(radii[o.objectId]||0);
 if(radius)sources.push({x:o.x,y:o.y,radius,shadow:false,color:rgb(o.lightColor,colors[o.objectId]||"#ffffff")});
 if(o.objectId==="shadowCrystal")sources.push({x:o.x,y:o.y,radius:3,shadow:true});
 if(o.state==="burning")sources.push({x:o.x,y:o.y,radius:o.objectId==="hay"?3:2,shadow:false,color:rgb(o.fireColor,colors.fire)});
