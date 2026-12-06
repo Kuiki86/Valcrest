@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'../..'),ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'),ctx);
+const R=ctx.VC_RC11,src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+let n=0;function test(name,fn){fn();n++;console.log('PASS '+name)}
+const it=(def,x,y,extra={})=>({def,uid:def+':'+x+':'+y,placed:true,x,y,cells:[[0,0]],...extra});
+const board=it('IX-D06',8,8,{cells:[[0,0],[1,0],[0,1],[1,1]]});
+const weapon=(x,y,extra={})=>it('weapon',x,y,{kind:'waffe',...extra});
+const magic=(x,y,extra={})=>it('magic',x,y,{kind:'foliant',element:'arkan',...extra});
+const calc=(...items)=>R.inventorySynergies([board,...items],12,12);
+test('D06 no eligible items',()=>{const r=calc();assert.equal(r.flags.d06WeaponPct,0);assert.equal(r.flags.d06MagicPct,0);assert.equal(r.fx.init,0)});
+test('D06 parity is absolute not relative to board',()=>{const r=calc(weapon(0,1),weapon(0,0),magic(2,2),magic(2,3));assert.equal(r.flags.d06WeaponPct,3);assert.equal(r.flags.d06MagicPct,3)});
+test('D06 equal parity excluded',()=>{const r=calc(weapon(0,1,{cells:[[0,0],[1,0]]}),magic(2,2,{cells:[[0,0],[0,1]]}));assert.equal(r.flags.d06WeaponPct,0);assert.equal(r.flags.d06MagicPct,0)});
+test('D06 majority counts whole footprint',()=>{const r=calc(weapon(0,1,{cells:[[0,0],[1,0],[2,0]]}),magic(2,4,{cells:[[0,0],[1,0],[2,0]]}));assert.equal(r.flags.d06WeaponPct,3);assert.equal(r.flags.d06MagicPct,3)});
+test('D06 weapon threshold',()=>{const w=[weapon(0,1),weapon(0,3),weapon(0,5)];assert.equal(calc(...w.slice(0,2)).fx.init,0);assert.equal(calc(...w).fx.init,2)});
+test('D06 magic threshold',()=>{const m=[magic(2,0),magic(2,2),magic(2,4)];assert.equal(calc(...m.slice(0,2)).fx.init,0);assert.equal(calc(...m).fx.init,2)});
+test('D06 independent groups stack initiative',()=>{const r=calc(...[1,3,5].map(y=>weapon(0,y)),...[0,2,4].map(y=>magic(2,y)));assert.equal(r.fx.init,4)});
+test('D06 both damage caps',()=>{const r=calc(...[1,3,5,7,9,11].map(y=>weapon(0,y)),...[0,2,4,6,8,10].map(y=>magic(2,y)));assert.equal(r.flags.d06WeaponPct,15);assert.equal(r.flags.d06MagicPct,15)});
+test('D06 unplaced and duplicated UID excluded',()=>{const w=weapon(0,1);const r=calc(w,w,weapon(0,3,{placed:false}));assert.equal(r.flags.d06WeaponPct,3)});
+test('D06 board itself must be placed',()=>{const r=R.inventorySynergies([{...board,placed:false},weapon(0,1)],12,12);assert.equal(r.flags.d06WeaponPct,undefined)});
+test('D06 host damage modifiers wired',()=>{assert.match(src,/dmg\*=1\+m\.rc11Flags\.d06WeaponPct\/100/);assert.match(src,/pw\*=1\+m\.rc11Flags\.d06MagicPct\/100/)});
+console.log(n+' D06 checks: 10 executed geometry tests and one host source check.');
