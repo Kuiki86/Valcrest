@@ -14,7 +14,7 @@ if(best){const r=B.execute({...ctx,actor},best.action);if(r.ok)return {type:"int
 if(enemy.ranged&&typeof legalMove==="function"){
 const objects=[...state.objects,...(state.zones||[]).filter(z=>z.duration>0&&["smoke","steam"].includes(z.type)).map(z=>({...z,objectId:"smoke",height:3}))];
 const line=p=>T.preview({attacker:p,target,objects,tiles:state.tiles,mode:"ranged"});
-const old=line(actor);if(old.blocked){const move=ranked.find(p=>p.type==="move"&&legalMove(p.x,p.y)&&!line(p).blocked);if(move)return {type:"move",x:move.x,y:move.y};}}
+const old=line(actor);if(old.blocked){const blocked=new Set(ctx.state.objects.filter(o=>o.hp!==0&&!["ash","destroyed"].includes(o.state)&&ctx.state.terrain?.[o.x+","+o.y]&&ctx.state.terrain[o.x+","+o.y]!=="wasser").map(o=>o.x+","+o.y));const walk=new Map(ctx.state.tiles.filter(t=>!t.blocked&&!t.occupied&&!blocked.has(t.x+","+t.y)).map(t=>[t.x+","+t.y,t]));const key=p=>p.x+","+p.y;const queue=[{x:actor.x,y:actor.y,first:null}],seen=new Set([key(actor)]);for(let i=0;i<queue.length;i++){const q=queue[i];if(q.first&&!line(q).blocked)return {type:"move",...q.first};for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const p={x:q.x+dx,y:q.y+dy};if(seen.has(key(p))||!walk.has(key(p))||(!q.first&&!legalMove(p.x,p.y)))continue;seen.add(key(p));queue.push({...p,first:q.first||p});}}}}
 return null;
 }
 return Object.freeze({plan,profile});
