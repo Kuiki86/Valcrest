@@ -11,22 +11,26 @@ const candidates=[
  {id:'IX-B23',price:55000,shop:'arkan',loot:'ruestung',rarity:4,tier:'boss'},
  {id:'IX-A04',price:32500,shop:'hextech',loot:'werkzeug',rarity:4,tier:'boss'},
  {id:'IX-C22',price:16000,shop:'arkan',loot:'werkzeug',rarity:3,tier:'elite'},
- {id:'IX-C23',price:13000,shop:'arkan',loot:'werkzeug',rarity:3,tier:'elite'}
+ {id:'IX-C23',price:13000,shop:'arkan',loot:'werkzeug',rarity:3,tier:'elite'},
+ {id:'IX-A11',price:8500,shop:'hextech',loot:'werkzeug',rarity:3,tier:'elite'},
+ {id:'IX-A20',price:4000,shop:'hextech',loot:'werkzeug',rarity:2,tier:'normal'},
+ {id:'IX-B01',price:6000,shop:'ruestung',loot:'ruestung',rarity:2,tier:'normal'},
+ {id:'IX-B16',price:20000,shop:'ruestung',loot:'ruestung',rarity:3,tier:'elite'}
 ];
 function load(src){const scope={};vm.runInNewContext(src,scope,{filename:'rc11-rules.js'});return scope.VC_RC11}
 const original=load(source);
 let count=0;
 function test(name,fn){fn();count++;console.log('PASS '+name)}
 const ids=candidates.map(x=>x.id);
-test('only wave-one candidates released in production',()=>{
+test('only explicitly approved candidates released in production',()=>{
  assert.equal(original.ids.length,108);
- assert.deepEqual(Array.from(original.ids.filter(id=>original.canAcquire(id))).sort(),['IX-A04','IX-A12','IX-B14','IX-B19','IX-B23','IX-C22','IX-C23']);
+ assert.deepEqual(Array.from(original.ids.filter(id=>original.canAcquire(id))).sort(),['IX-A04','IX-A11','IX-A12','IX-A20','IX-B01','IX-B14','IX-B16','IX-B19','IX-B23','IX-C22','IX-C23']);
  for(const cfg of candidates){const d=original.get(cfg.id);assert.equal(d.priceCopper,cfg.price);assert.equal(d.rarityIndex,cfg.rarity);assert.equal(d.acquisitionEnabled,true)}
 });
-test('production routes admit only seven released items',()=>{
+test('production routes admit only eleven released items',()=>{
  for(const cfg of candidates){
-  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'shop',shop:cfg.shop,registered:ids})).sort(),cfg.shop==='hextech'?['IX-A04','IX-A12']:cfg.shop==='ruestung'?['IX-B14','IX-B19']:['IX-B19','IX-B23','IX-C22','IX-C23']);
-  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'loot',type:cfg.loot,rarity:4,tier:'boss',registered:ids})).sort(),cfg.loot==='ruestung'?['IX-B14','IX-B19','IX-B23']:['IX-A04','IX-A12','IX-C22','IX-C23']);
+  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'shop',shop:cfg.shop,registered:ids})).sort(),cfg.shop==='hextech'?['IX-A04','IX-A11','IX-A12','IX-A20']:cfg.shop==='ruestung'?['IX-B01','IX-B14','IX-B16','IX-B19']:['IX-B19','IX-B23','IX-C22','IX-C23']);
+  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'loot',type:cfg.loot,rarity:4,tier:'boss',registered:ids})).sort(),cfg.loot==='ruestung'?['IX-B01','IX-B14','IX-B16','IX-B19','IX-B23']:['IX-A04','IX-A11','IX-A12','IX-A20','IX-C22','IX-C23']);
   assert.equal(original.acquisitionPick({channel:'shop',shop:cfg.shop,registered:ids},()=>0),cfg.shop==='hextech'?'IX-A12':cfg.shop==='ruestung'?'IX-B14':'IX-B19');
  }
 });
@@ -42,7 +46,7 @@ for(const cfg of candidates){
  unlocked=unlocked.slice(0,start)+segment.replace('"acquisitionEnabled":false','"acquisitionEnabled":true')+unlocked.slice(end);
 }
 const R=load(unlocked);
-test('temporary isolated release contains only seven configured IDs',()=>{
+test('temporary isolated release contains only eleven configured IDs',()=>{
  for(const id of original.ids)assert.equal(R.canAcquire(id),ids.includes(id),id);
 });
 test('shop routing enforces merchant type and registration',()=>{
