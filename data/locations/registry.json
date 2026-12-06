@@ -1,0 +1,4800 @@
+{
+  "schema": 1,
+  "version": "1.5",
+  "status": "approved_names_pending_geography_and_audit",
+  "districts": [
+    {
+      "id": "kronhuegel",
+      "name": "Kronhügel",
+      "prefix": "KRH"
+    },
+    {
+      "id": "arkanum",
+      "name": "Arkanum",
+      "prefix": "ARK"
+    },
+    {
+      "id": "messing",
+      "name": "Messingviertel",
+      "prefix": "MES"
+    },
+    {
+      "id": "gildenring",
+      "name": "Gildenring",
+      "prefix": "GIL"
+    },
+    {
+      "id": "steinbezirk",
+      "name": "Steinbezirk",
+      "prefix": "STE"
+    },
+    {
+      "id": "tempel",
+      "name": "Kirchenbezirk",
+      "prefix": "KIR"
+    },
+    {
+      "id": "gosse",
+      "name": "Die Gosse",
+      "prefix": "GOS"
+    },
+    {
+      "id": "hafen",
+      "name": "Hafen & Markt",
+      "prefix": "HAF"
+    },
+    {
+      "id": "hain",
+      "name": "Hainmauer",
+      "prefix": "HAI"
+    },
+    {
+      "id": "tiefe",
+      "name": "Die Tiefe",
+      "prefix": "TIE"
+    }
+  ],
+  "locations": [
+    {
+      "id": "KRH-001",
+      "name": "Kaiserliche Stallungen",
+      "district": "kronhuegel",
+      "visibility": "public",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-002",
+      "name": "Schloss Valcrest",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-003",
+      "name": "Thronsaal",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-004",
+      "name": "Kaserne der Silbernen Lanze",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-005",
+      "name": "Kasernenhof",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-006",
+      "name": "Übungsplätze",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-007",
+      "name": "Waffenkammer",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-008",
+      "name": "Alter Gang unter der Kaserne",
+      "district": "kronhuegel",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-009",
+      "name": "Arrestzellen",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-010",
+      "name": "Wachstube",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-011",
+      "name": "Soldatenquartiere",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-012",
+      "name": "Zahlkammer",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-013",
+      "name": "Königstor",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-014",
+      "name": "Seitentor des Schlosses",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-015",
+      "name": "Feststraße",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-016",
+      "name": "Turnierplatz",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-017",
+      "name": "Bankettsaal",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-018",
+      "name": "Festsaal",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-019",
+      "name": "Hofarchiv",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-020",
+      "name": "Siegelwerkstatt",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-021",
+      "name": "Botenstation",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-022",
+      "name": "Schlosskapelle",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-023",
+      "name": "Wintergarten",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-024",
+      "name": "Rosengarten",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-025",
+      "name": "Gartenterrassen",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-026",
+      "name": "Petitionshalle",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-027",
+      "name": "Empfangsgalerie",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-028",
+      "name": "Anwesen Falkenruh",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-029",
+      "name": "Arbeitszimmer Falkenruh",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-030",
+      "name": "Salon Falkenruh",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-031",
+      "name": "Freie Kampfschule Viktors",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-032",
+      "name": "Unterkunft der Schlammkrähen",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-033",
+      "name": "Adelsanwesen",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-034",
+      "name": "Garten der sieben Könige",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-035",
+      "name": "Königliche Orangerie",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-036",
+      "name": "Haus der Genealogie",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-037",
+      "name": "Goldene Promenade",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-038",
+      "name": "Falknerei der Krone",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-039",
+      "name": "Königliche Münzprägerei",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-040",
+      "name": "Königliche Schatzkammer",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-041",
+      "name": "Königliche Waffenschmiede",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-042",
+      "name": "Pavillon der Masken",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-043",
+      "name": "Theater der Krone",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-044",
+      "name": "Haus der Gesandten",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-045",
+      "name": "Gruft der Könige",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-046",
+      "name": "Silberbad",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-047",
+      "name": "Atelier der Hofschneider",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-048",
+      "name": "Aussichtspunkt der Krone",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-049",
+      "name": "Kaiserlicher Tiergarten",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-050",
+      "name": "Kaiserliches Museum",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-051",
+      "name": "Halle der Ahnen",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-052",
+      "name": "Kaiserliche Falkentürme",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-053",
+      "name": "Kaiserlicher Weinkeller",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-054",
+      "name": "Garten der schweigenden Statuen",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KRH-055",
+      "name": "Kaiserliches Gästehaus",
+      "district": "kronhuegel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-001",
+      "name": "See der sieben Siegel",
+      "district": "arkanum",
+      "visibility": "public",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "depth_m": 30,
+      "notes": "Möglicher Geheimgang am Grund zu den Katakomben; Magie, Rätsel und hextechartige Mechanik."
+    },
+    {
+      "id": "ARK-002",
+      "name": "Steinkammer der Gezeiten",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-003",
+      "name": "Testlabor für experimentelle Zauberei",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-004",
+      "name": "Halle Glutfeder",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-005",
+      "name": "Halle Tiefenquell",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-006",
+      "name": "Halle Sturmkrone",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-007",
+      "name": "Halle Wurzelstein",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-008",
+      "name": "Halle Nachtspiegel",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-009",
+      "name": "Archive der Erinnerungen",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "notes": "Gedanken und Erinnerungen verstorbener Schulleiter und Professoren."
+    },
+    {
+      "id": "ARK-010",
+      "name": "Magierakademie",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-011",
+      "name": "Aula der fünf Häuser",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-012",
+      "name": "Fakultäten der Magieschulen",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-013",
+      "name": "Turmbibliothek",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-014",
+      "name": "Nachtbibliothek",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-015",
+      "name": "Bibliotheksgalerie",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-016",
+      "name": "Lesesaal",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-017",
+      "name": "Altes Archiv",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-018",
+      "name": "Katalogkammer",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-019",
+      "name": "Kopistenraum",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-020",
+      "name": "Öffentliche Archivstelle",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-021",
+      "name": "Elementargärten",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-022",
+      "name": "Gewächshaus",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-023",
+      "name": "Steinbogen im Garten",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-024",
+      "name": "Übungsarena",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-025",
+      "name": "Demonstrationshof",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-026",
+      "name": "Hörsäle",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-027",
+      "name": "Seminarräume",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-028",
+      "name": "Werkstatt der Runenmeister",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-029",
+      "name": "Hextech-Werkstatt",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-030",
+      "name": "Resonanzlabor",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-031",
+      "name": "Vergleichslabor",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-032",
+      "name": "Messraum",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-033",
+      "name": "Messarchiv",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-034",
+      "name": "Verteilerraum",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-035",
+      "name": "Siegelschleuse",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-036",
+      "name": "Siegelkammer",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-037",
+      "name": "Sternwarte",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-038",
+      "name": "Rektorat",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-039",
+      "name": "Akademie-Innenhof",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-040",
+      "name": "Akademievorplatz",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-041",
+      "name": "Akademietor",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-042",
+      "name": "Geheimer Treffpunkt mit sechs Stühlen",
+      "district": "arkanum",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-043",
+      "name": "Raum der Leidenschaft",
+      "district": "arkanum",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-044",
+      "name": "Geheimer Schutzraum",
+      "district": "arkanum",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-045",
+      "name": "Bibliothek der ungelebten Geschichten",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-046",
+      "name": "Ritualbereich der Nekromantie",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-047",
+      "name": "Notquartier",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-048",
+      "name": "Garten der schwebenden Steine",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-049",
+      "name": "Halle der tausend Spiegel",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-050",
+      "name": "Menagerie der Wunderwesen",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-051",
+      "name": "Arkane Krankenstation",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-052",
+      "name": "Kristallzuchtlabor",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-053",
+      "name": "Observatorium der sieben Monde",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-054",
+      "name": "Verbotener Bücherturm",
+      "district": "arkanum",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-055",
+      "name": "Halle der lebenden Karten",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-056",
+      "name": "Duellhof",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-057",
+      "name": "Mensa der fünf Häuser",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-058",
+      "name": "Arkane Badeanstalt",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-059",
+      "name": "Garten der singenden Pflanzen",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-060",
+      "name": "Museum der gescheiterten Experimente",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-061",
+      "name": "Kammer der Stille",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-062",
+      "name": "Versiegelter Turm",
+      "district": "arkanum",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-063",
+      "name": "Schwebende Gärten",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-064",
+      "name": "Turm der verlorenen Zeit",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-065",
+      "name": "Magisches Kuriositätenkabinett",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-066",
+      "name": "Halle der kleinen Welten",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-067",
+      "name": "Brunnen der fünf Elemente",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-068",
+      "name": "Halle der gescheiterten Zauber",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-069",
+      "name": "Traumobservatorium",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-070",
+      "name": "Magisches Quarantänehaus",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-071",
+      "name": "Kammer der Antimagie",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-072",
+      "name": "Portalhalle",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-073",
+      "name": "Hof der familiaren Wesen",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-074",
+      "name": "Verlassene sechste Halle",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-075",
+      "name": "Großer Saal",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "ARK-076",
+      "name": "Duellsaal",
+      "district": "arkanum",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-001",
+      "name": "Branns Esse",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-002",
+      "name": "Werkstatthof",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-003",
+      "name": "Transportgasse",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-004",
+      "name": "Ersatzwerkstatt",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-005",
+      "name": "Hextech-Werkstätten",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-006",
+      "name": "Schusswaffenmanufakturen",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-007",
+      "name": "Vells Hextech-Produktionsanlagen",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-008",
+      "name": "Resonatoranlage",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-009",
+      "name": "Energie- und Versorgungsanlagen",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-010",
+      "name": "Silvans Heiligtum",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-011",
+      "name": "Anlagen zur Energieüberwachung",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-012",
+      "name": "Sabotierte Industrieanlage",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-013",
+      "name": "Große Messinggießerei",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-014",
+      "name": "Zahnradbörse",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-015",
+      "name": "Schrottkathedrale",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-016",
+      "name": "Gilde der Uhrmacher",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-017",
+      "name": "Hextech-Prüfgelände",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-018",
+      "name": "Haus der Erfinder",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-019",
+      "name": "Automatenmanufaktur",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-020",
+      "name": "Zentrales Pumpwerk",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-021",
+      "name": "Kristallraffinerie",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-022",
+      "name": "Arbeiterkantine zum Kupferkessel",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-023",
+      "name": "Halle der gescheiterten Erfindungen",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-024",
+      "name": "Pulverlager",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-025",
+      "name": "Arbeiterwohnheime",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-026",
+      "name": "Werkstatt der Prothesenmacher",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-027",
+      "name": "Große Maschinenhalle",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-028",
+      "name": "Großer Wasserturm",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-029",
+      "name": "Hextech-Kraftwerk",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-030",
+      "name": "Druckerei der Kronstädter Zeitung",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-031",
+      "name": "Turm der großen Zahnräder",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-032",
+      "name": "Erfinderfriedhof",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-033",
+      "name": "Verlassene Waffenfabrik",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "MES-034",
+      "name": "Hextech-Verkehrsstation",
+      "district": "messing",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-001",
+      "name": "Großer Platz des Handels",
+      "district": "gildenring",
+      "visibility": "public",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-002",
+      "name": "Händlergilde",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-003",
+      "name": "Schmiedegilde",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-004",
+      "name": "Alchemistengilde",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-005",
+      "name": "Abenteurergilde",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-006",
+      "name": "Diebesgilde",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-007",
+      "name": "Schwarzes Brett",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-008",
+      "name": "Gildenhalle",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-009",
+      "name": "Vertragszimmer",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-010",
+      "name": "Schankraum am Gildenring",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-011",
+      "name": "Lager am Gildenring",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-012",
+      "name": "Lagergasse",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-013",
+      "name": "Lagerbüro",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-014",
+      "name": "Kontor",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-015",
+      "name": "Frachtbüro",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-016",
+      "name": "Pfandstube",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-017",
+      "name": "Auktionshaus der Kuriositäten",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-018",
+      "name": "Adelsausstellung",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-019",
+      "name": "Verteiltes Informationsarchiv",
+      "district": "gildenring",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-020",
+      "name": "Gildenzuflucht",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-021",
+      "name": "Große Handelsbörse",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-022",
+      "name": "Bank der drei Schlüssel",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-023",
+      "name": "Haus der Kartografen",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-024",
+      "name": "Kontor der Fernhändler",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-025",
+      "name": "Halle der Meisterstücke",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-026",
+      "name": "Schneiderpassage",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-027",
+      "name": "Juweliergasse",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-028",
+      "name": "Alchemistenpassage",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-029",
+      "name": "Haus der Schreiber",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-030",
+      "name": "Maklerhalle",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-031",
+      "name": "Gildengericht",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-032",
+      "name": "Karawanenhof",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-033",
+      "name": "Haus der Kopfgeldjäger",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-034",
+      "name": "Gasthaus zur Goldenen Waage",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-035",
+      "name": "Gildenmuseum",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-036",
+      "name": "Haus der Versicherer",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-037",
+      "name": "Halle der verlorenen Waren",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-038",
+      "name": "Post- und Kurierstation",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-039",
+      "name": "Haus der Übersetzer",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-040",
+      "name": "Gasse der Buchhändler",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-041",
+      "name": "Halle der Berufsausbildung",
+      "district": "gildenring",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GIL-042",
+      "name": "Midnight Obscura",
+      "district": "gildenring",
+      "visibility": "public",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "type": "temporary_event",
+      "parent": "GIL-001",
+      "cadence": "monthly",
+      "notes": "Nachtmarkt mit Feuerwerk, Hextech, wilder Zauberei und Schnaps."
+    },
+    {
+      "id": "STE-001",
+      "name": "Galgenplatz",
+      "district": "steinbezirk",
+      "visibility": "public",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-002",
+      "name": "Gasthaus zum Steinkrug",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-003",
+      "name": "Wochenmarkt",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-004",
+      "name": "Schulen der Kirche",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-005",
+      "name": "Handwerkerhöfe",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-006",
+      "name": "Jahrmarktplatz",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-007",
+      "name": "Wohnhäuser und Wohnhöfe",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-008",
+      "name": "Maras Wohnhaus",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-009",
+      "name": "Wohnbereiche der Veteranen",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-010",
+      "name": "Erinnerungsort für Gefangene",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-011",
+      "name": "Anlage der neun Türen",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-012",
+      "name": "Historisches Turmfundament",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-013",
+      "name": "Historische Grenzsteine",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-014",
+      "name": "Platz der vier Brunnen",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-015",
+      "name": "Bürgerhaus",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-016",
+      "name": "Öffentliche Bibliothek",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-017",
+      "name": "Badehaus zum warmen Stein",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-018",
+      "name": "Kleine Stadtbühne",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-019",
+      "name": "Garten der Bürger",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-020",
+      "name": "Alte Stadtmühle",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-021",
+      "name": "Bäckerviertel",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-022",
+      "name": "Töpfergasse",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-023",
+      "name": "Haus der Hebammen",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-024",
+      "name": "Veteranenhaus",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-025",
+      "name": "Bürgerfriedhof",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-026",
+      "name": "Spielplatz am Lindenhof",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-027",
+      "name": "Musikschule",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-028",
+      "name": "Wanderzirkusplatz",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-029",
+      "name": "Stadtwache",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-030",
+      "name": "Städtisches Gefängnis",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-031",
+      "name": "Öffentliche Feuerwache",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-032",
+      "name": "Stadtarchiv",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-033",
+      "name": "Großer Kornspeicher",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-034",
+      "name": "Platz der Wanderbarden",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-035",
+      "name": "Haus der Schachspieler",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "STE-036",
+      "name": "Städtischer Tiermarkt",
+      "district": "steinbezirk",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-001",
+      "name": "Badehaus",
+      "district": "tempel",
+      "visibility": "public",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-002",
+      "name": "Geheimes Bordell des Adels",
+      "district": "tempel",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "type": "brothel",
+      "adult": true
+    },
+    {
+      "id": "KIR-003",
+      "name": "Unterschlupf der Grauen",
+      "district": "tempel",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-004",
+      "name": "Tempel der Zwölf Götter",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-005",
+      "name": "Senatsgebäude",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-006",
+      "name": "Gerichtsgebäude",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-007",
+      "name": "Gerichtsvorhalle",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-008",
+      "name": "Gerichtssaal",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-009",
+      "name": "Beratungsräume des Gerichts",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-010",
+      "name": "Hospital der Kirche",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-011",
+      "name": "Hilfsstation",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-012",
+      "name": "Tempelvorhof",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-013",
+      "name": "Kreuzgang",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-014",
+      "name": "Kräutergarten",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-015",
+      "name": "Pilgerherberge",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-016",
+      "name": "Bestattungs- und Ritualbereich",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-017",
+      "name": "Aufbewahrungsort des öffentlichen Ritualbuchs",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-018",
+      "name": "Waisenhaus der Kirche",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-019",
+      "name": "Halle der zwölf Altäre",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-020",
+      "name": "Garten der letzten Ruhe",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-021",
+      "name": "Haus der Seelsorge",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-022",
+      "name": "Reliquienkammer",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-023",
+      "name": "Bibliothek der Glaubenslehren",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-024",
+      "name": "Armenspeisung",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-025",
+      "name": "Hospiz der Barmherzigen",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-026",
+      "name": "Glockenturm der Gebete",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-027",
+      "name": "Pilgerplatz",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-028",
+      "name": "Klosterbrauerei",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-029",
+      "name": "Haus der Abschriften",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-030",
+      "name": "Kapelle der Verlorenen",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-031",
+      "name": "Archiv der Geburten und Toten",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-032",
+      "name": "Halle der Glaubensgerichte",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-033",
+      "name": "Garten der zwölf Gottheiten",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-034",
+      "name": "Inquisitionsgebäude",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-035",
+      "name": "Heilige Quelle",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-036",
+      "name": "Klosterschule",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-037",
+      "name": "Beinhaus",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "KIR-038",
+      "name": "Kammer der verbotenen Schriften",
+      "district": "tempel",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-001",
+      "name": "Rattennest",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-002",
+      "name": "Unter den Brücken",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-003",
+      "name": "Zuflucht unter der Brücke",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-004",
+      "name": "Brückenmarkt",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-005",
+      "name": "Dächer über der Feststraße",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-006",
+      "name": "Vorratshof des Händlers",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-007",
+      "name": "Gassenkreuzungen",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-008",
+      "name": "Wachposten der Unterstadt",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-009",
+      "name": "Hinterhof des Zeugen",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-010",
+      "name": "Schankraum der Schattenhand",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-011",
+      "name": "Hof der Stillen Klinge",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-012",
+      "name": "Versteck des Informanten",
+      "district": "gosse",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-013",
+      "name": "Schreiberwerkstatt",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-014",
+      "name": "Neutraler Brunnenhof",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-015",
+      "name": "Verlassene Dachkammer",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-016",
+      "name": "Wasserstelle",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-017",
+      "name": "Bäckergasse",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-018",
+      "name": "Versorgungslager",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-019",
+      "name": "Verteilplatz",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-020",
+      "name": "Fluchtgasse",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-021",
+      "name": "Botenstube",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-022",
+      "name": "Wohnhof",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-023",
+      "name": "Belegversteck",
+      "district": "gosse",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-024",
+      "name": "Nebelkinder-Treff",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-025",
+      "name": "Versammlungshalle",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-026",
+      "name": "Nachrichtenplatz",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-027",
+      "name": "Barrikadengasse",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-028",
+      "name": "Kanalzugänge",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-029",
+      "name": "Gasse der vergessenen Namen",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-030",
+      "name": "Taverne zur Lahmen Ratte",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-031",
+      "name": "Flüsterbrunnen",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-032",
+      "name": "Dachgarten der Kinder",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-033",
+      "name": "Suppenküche der alten Marga",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-034",
+      "name": "Flickermarkt",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-035",
+      "name": "Haus der verlorenen Dinge",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-036",
+      "name": "Verlassene Färberei",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-037",
+      "name": "Gassenarena",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-038",
+      "name": "Bettlerhof",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-039",
+      "name": "Mitternachtsküche",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-040",
+      "name": "Altes Waschhaus",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-041",
+      "name": "Schiefes Glockenhaus",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-042",
+      "name": "Heilerstube ohne Namen",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-043",
+      "name": "Verlassener Wasserspeicher",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-044",
+      "name": "Die letzte Laterne",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-045",
+      "name": "Haus der ausgestoßenen Magier",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-046",
+      "name": "Verlassene Spielzeugwerkstatt",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-047",
+      "name": "Platz der gebrochenen Versprechen",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-048",
+      "name": "Dachbrücken",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-049",
+      "name": "Untergrunddruckerei",
+      "district": "gosse",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "GOS-050",
+      "name": "Kupferbrücke",
+      "district": "gosse",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-001",
+      "name": "Zur Roten Laterne",
+      "district": "hafen",
+      "visibility": "public",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "type": "brothel",
+      "adult": true
+    },
+    {
+      "id": "HAF-002",
+      "name": "Leichenschauhaus",
+      "district": "hafen",
+      "visibility": "public",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-003",
+      "name": "Krematorium",
+      "district": "hafen",
+      "visibility": "public",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-004",
+      "name": "Hafendocks",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-005",
+      "name": "Fischmarkt",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-006",
+      "name": "Marktplatz",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-007",
+      "name": "Arena",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-008",
+      "name": "Schwarzmarkt",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-009",
+      "name": "Taverne Rote Sirene",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-010",
+      "name": "Weitere Tavernen",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-011",
+      "name": "Verladehof",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-012",
+      "name": "Brückenweg",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-013",
+      "name": "Unterer Lieferweg",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-014",
+      "name": "Empfangslager",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-015",
+      "name": "Treffpunkt am Wasser",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-016",
+      "name": "Hafensteg",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-017",
+      "name": "Hafenkai",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-018",
+      "name": "Hafenpromenade",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-019",
+      "name": "Abfahrtskai",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-020",
+      "name": "Packraum",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-021",
+      "name": "Frachtlager",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-022",
+      "name": "Frachtregister",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-023",
+      "name": "Schleusenanlagen",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-024",
+      "name": "Pegelmessstelle",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-025",
+      "name": "Ankerboje",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-026",
+      "name": "Versunkene Abtei",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-027",
+      "name": "Schiff ohne Morgen",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-028",
+      "name": "Alter Leuchtturm",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-029",
+      "name": "Werft der drei Masten",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-030",
+      "name": "Seemannsgilde",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-031",
+      "name": "Zollhaus",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-032",
+      "name": "Gewürzmarkt",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-033",
+      "name": "Auktionshalle der Meere",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-034",
+      "name": "Kartenhaus der Kapitäne",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-035",
+      "name": "Taverne zum Ertrunkenen König",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-036",
+      "name": "Schmugglerpier",
+      "district": "hafen",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-037",
+      "name": "Badehaus der Gezeiten",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-038",
+      "name": "Haus der Schiffbrüchigen",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-039",
+      "name": "Muschelmarkt",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-040",
+      "name": "Fremdenviertel",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-041",
+      "name": "Schwimmender Markt",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-042",
+      "name": "Quarantäneinsel",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-043",
+      "name": "Schiffsfriedhof",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-044",
+      "name": "Hafenmeisterei",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-045",
+      "name": "Leuchtturmwärterhaus",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-046",
+      "name": "Haus der Entdecker",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAF-047",
+      "name": "Botschafterkai",
+      "district": "hafen",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-001",
+      "name": "Heiliger Hain",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-002",
+      "name": "Druidenkreis",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-003",
+      "name": "Schamanenlager",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-004",
+      "name": "Anlagen am Hain",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-005",
+      "name": "Bereiche verdorrter Vegetation",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-006",
+      "name": "Gärtnerische Beobachtungsstellen",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-007",
+      "name": "Fluchtroute in Richtung Hain",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-008",
+      "name": "Baum der ersten Wurzeln",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-009",
+      "name": "Quelle der Erinnerung",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-010",
+      "name": "Garten der Jahreszeiten",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-011",
+      "name": "Hütte der Kräuterfrau",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-012",
+      "name": "Steinkreis der Ahnen",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-013",
+      "name": "Mondlichtteich",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-014",
+      "name": "Wildtierzuflucht",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-015",
+      "name": "Pilzhöhlen",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-016",
+      "name": "Bienenhain",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-017",
+      "name": "Obstgärten der Stadt",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-018",
+      "name": "Waldschmiede",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-019",
+      "name": "Pfad der stillen Schritte",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-020",
+      "name": "Wacholderlabyrinth",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-021",
+      "name": "Alter Jagdpavillon",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-022",
+      "name": "Lichtung der Irrlichter",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-023",
+      "name": "Friedhof der Tiere",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-024",
+      "name": "Garten der giftigen Pflanzen",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-025",
+      "name": "Versteinerter Wald",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-026",
+      "name": "Baumhäuser der Druiden",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-027",
+      "name": "Schmetterlingslichtung",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "HAI-028",
+      "name": "Hain der ungeborenen Bäume",
+      "district": "hain",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-001",
+      "name": "Kanalisation",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-002",
+      "name": "Überfluteter Durchgang",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-003",
+      "name": "Unterirdischer Vorraum",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-004",
+      "name": "Gesandtenkammer",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-005",
+      "name": "Unterirdischer Festplatz",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-006",
+      "name": "Tische der Reviere",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-007",
+      "name": "Kassenkammer",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-008",
+      "name": "Seitengang zum Festplatz",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-009",
+      "name": "Aufenthaltsbereich des Blobs",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-010",
+      "name": "Katakomben",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-011",
+      "name": "Ruinen der Alten",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-012",
+      "name": "Alte Straßen unter der Stadt",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-013",
+      "name": "Verschlossene Tunnel",
+      "district": "tiefe",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-014",
+      "name": "Historische Schleusen",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-015",
+      "name": "Grabungszugang",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-016",
+      "name": "Fundamentgang",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-017",
+      "name": "Mechanikkammer",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-018",
+      "name": "Unterirdisches Pumpwerk",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-019",
+      "name": "Große Zisterne",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-020",
+      "name": "Vergessener Bahnsteig",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-021",
+      "name": "Friedhof unter der Stadt",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-022",
+      "name": "Halle der namenlosen Statuen",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-023",
+      "name": "Verlassene Schmugglerstation",
+      "district": "tiefe",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-024",
+      "name": "Unterirdischer Pilzwald",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-025",
+      "name": "Schwarzer See",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-026",
+      "name": "Versunkener Glockenturm",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-027",
+      "name": "Gitter des Namenlosen",
+      "district": "tiefe",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-028",
+      "name": "Kammer der dreizehnten Gottheit",
+      "district": "tiefe",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-029",
+      "name": "Vergessene Kristallmine",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-030",
+      "name": "Archiv der Alten",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-031",
+      "name": "Halle der schlafenden Maschinen",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-032",
+      "name": "Tor ohne Schlüssel",
+      "district": "tiefe",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-033",
+      "name": "Das alte Kronstadt",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-034",
+      "name": "Das Herz unter der Stadt",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-035",
+      "name": "Tor der dreizehn Siegel",
+      "district": "tiefe",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-036",
+      "name": "Brücke ins Nichts",
+      "district": "tiefe",
+      "visibility": "review",
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending"
+    },
+    {
+      "id": "TIE-037",
+      "name": "Geheimgang vom See der sieben Siegel",
+      "district": "tiefe",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": -1,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "notes": "Möglicher Zugang; nicht als bereits passierbar behandeln."
+    },
+    {
+      "id": "TIE-038",
+      "name": "Geheimgang Kirchenbezirk–Hafen",
+      "district": "tiefe",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": -1,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "notes": "Verbindung des geheimen Bordells zum Hafen; Frauenschmuggel. Keine bestätigte Verbindung zu den Grauen."
+    }
+  ],
+  "connections": [
+    {
+      "id": "CON-001",
+      "from": "ARK-001",
+      "via": "TIE-037",
+      "to": "TIE-010",
+      "visibility": "secret",
+      "status": "possible",
+      "requirements": [
+        "magic_seal",
+        "puzzle",
+        "hextech_mechanism"
+      ]
+    },
+    {
+      "id": "CON-002",
+      "from": "KIR-002",
+      "via": "TIE-038",
+      "toDistrict": "hafen",
+      "visibility": "secret",
+      "status": "canonical_unmapped"
+    }
+  ],
+  "questDistrictIndex": [
+    {
+      "id": "K01",
+      "districts": [
+        "kronhuegel"
+      ]
+    },
+    {
+      "id": "K02",
+      "districts": [
+        "kronhuegel"
+      ]
+    },
+    {
+      "id": "K03",
+      "districts": [
+        "kronhuegel",
+        "steinbezirk"
+      ]
+    },
+    {
+      "id": "K04",
+      "districts": [
+        "kronhuegel"
+      ]
+    },
+    {
+      "id": "K05",
+      "districts": [
+        "kronhuegel",
+        "hain"
+      ]
+    },
+    {
+      "id": "K06",
+      "districts": [
+        "kronhuegel"
+      ]
+    },
+    {
+      "id": "K07",
+      "districts": [
+        "kronhuegel"
+      ]
+    },
+    {
+      "id": "K08",
+      "districts": [
+        "kronhuegel",
+        "gildenring"
+      ]
+    },
+    {
+      "id": "K09",
+      "districts": [
+        "hain",
+        "messing"
+      ]
+    },
+    {
+      "id": "K10",
+      "districts": [
+        "kronhuegel"
+      ]
+    },
+    {
+      "id": "G01",
+      "districts": [
+        "gosse"
+      ]
+    },
+    {
+      "id": "G02",
+      "districts": [
+        "gildenring",
+        "steinbezirk"
+      ]
+    },
+    {
+      "id": "R02",
+      "districts": [
+        "hafen"
+      ]
+    },
+    {
+      "id": "G03",
+      "districts": [
+        "gosse",
+        "hafen"
+      ]
+    },
+    {
+      "id": "G04",
+      "districts": [
+        "messing",
+        "gosse"
+      ]
+    },
+    {
+      "id": "G05",
+      "districts": [
+        "gosse"
+      ]
+    },
+    {
+      "id": "G06",
+      "districts": [
+        "gosse"
+      ]
+    },
+    {
+      "id": "G07",
+      "districts": [
+        "gosse",
+        "hafen"
+      ]
+    },
+    {
+      "id": "G08",
+      "districts": [
+        "gosse",
+        "steinbezirk"
+      ]
+    },
+    {
+      "id": "G09",
+      "districts": [
+        "gosse",
+        "tiefe"
+      ]
+    },
+    {
+      "id": "G10",
+      "districts": [
+        "gosse",
+        "steinbezirk"
+      ]
+    },
+    {
+      "id": "M01",
+      "districts": [
+        "arkanum"
+      ]
+    },
+    {
+      "id": "M02",
+      "districts": [
+        "arkanum"
+      ]
+    },
+    {
+      "id": "M03",
+      "districts": [
+        "arkanum"
+      ]
+    },
+    {
+      "id": "M04",
+      "districts": [
+        "arkanum",
+        "messing"
+      ]
+    },
+    {
+      "id": "M05",
+      "districts": [
+        "arkanum"
+      ]
+    },
+    {
+      "id": "M06",
+      "districts": [
+        "messing",
+        "arkanum"
+      ]
+    },
+    {
+      "id": "M07",
+      "districts": [
+        "arkanum"
+      ]
+    },
+    {
+      "id": "M08",
+      "districts": [
+        "arkanum"
+      ]
+    },
+    {
+      "id": "M09",
+      "districts": [
+        "arkanum",
+        "tempel"
+      ]
+    },
+    {
+      "id": "M10",
+      "districts": [
+        "arkanum"
+      ]
+    },
+    {
+      "id": "A01",
+      "districts": [
+        "gildenring",
+        "steinbezirk",
+        "arkanum"
+      ]
+    },
+    {
+      "id": "A02",
+      "districts": [
+        "hafen"
+      ]
+    },
+    {
+      "id": "A03",
+      "districts": [
+        "hafen"
+      ]
+    },
+    {
+      "id": "A04",
+      "districts": [
+        "steinbezirk",
+        "arkanum"
+      ]
+    },
+    {
+      "id": "A05",
+      "districts": [
+        "arkanum",
+        "steinbezirk",
+        "hafen",
+        "hain",
+        "tempel",
+        "messing",
+        "gosse",
+        "gildenring"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Branns Schmiede",
+      "id": "MES-001"
+    },
+    {
+      "name": "Steinstadt",
+      "district": "steinbezirk"
+    },
+    {
+      "name": "Messingstadt",
+      "district": "messing"
+    },
+    {
+      "name": "Tempelbezirk",
+      "district": "tempel"
+    }
+  ],
+  "notes": [
+    "No coordinates guessed. Review visibility is not public until approved. Secret knowledge must be withheld from player output and excluded from ordinary DM retrieval.",
+    "Branns Esse district assignment provisional; ambiguous story places and duplicate candidates require review.",
+    "Public repository: secrets are narrative secrecy, not access control."
+  ]
+}
