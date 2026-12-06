@@ -1,5 +1,5 @@
 {
-  "version": "0.8",
+  "version": "0.9",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -356,7 +356,7 @@
     ],
     "notes": "No inferred passages between sites. Vertical links require terrain and story validation."
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes.",
   "districtBounds": [
     {
       "district": "hain",
@@ -2346,6 +2346,24 @@
               "floor": 0,
               "representation": "building",
               "revealMode": "story"
+            },
+            {
+              "id": "GIL-006",
+              "x": 350,
+              "y": 650,
+              "floor": 0,
+              "representation": "building",
+              "precision": "provisional",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-020",
+              "x": 390,
+              "y": 650,
+              "floor": 0,
+              "representation": "building",
+              "precision": "provisional",
+              "revealMode": "story"
             }
           ]
         },
@@ -2796,6 +2814,15 @@
               "y": 445,
               "floor": 0,
               "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-001",
+              "x": 790,
+              "y": 435,
+              "floor": 0,
+              "representation": "building",
+              "precision": "provisional",
               "revealMode": "story"
             }
           ]
@@ -4471,7 +4498,9 @@
         "y": null,
         "floor": null,
         "representation": "distributed_not_single_point",
-        "precision": "unresolved"
+        "precision": "district_only",
+        "coverageDistrict": "gildenring",
+        "navigable": false
       },
       {
         "id": "GIL-053",
@@ -4575,12 +4604,14 @@
       },
       {
         "id": "TIE-038",
-        "x": null,
-        "y": null,
+        "x": 600,
+        "y": 880,
         "floor": -1,
-        "representation": "connection",
-        "precision": "unresolved",
-        "district": "tiefe"
+        "representation": "passage_anchor",
+        "precision": "provisional",
+        "district": "tiefe",
+        "geometry": null,
+        "navigable": false
       },
       {
         "id": "TIE-013",
@@ -4602,21 +4633,23 @@
       },
       {
         "id": "TIE-028",
-        "x": null,
-        "y": null,
-        "floor": -2,
-        "representation": "room",
-        "precision": "unresolved",
+        "x": 560,
+        "y": 650,
+        "floor": -3,
+        "representation": "hidden_chamber",
+        "precision": "provisional",
         "district": "tiefe"
       },
       {
         "id": "TIE-037",
-        "x": null,
-        "y": null,
-        "floor": -2,
-        "representation": "connection",
-        "precision": "unresolved",
-        "district": "tiefe"
+        "x": 810,
+        "y": 220,
+        "floor": -1,
+        "representation": "passage_anchor",
+        "precision": "provisional",
+        "district": "tiefe",
+        "geometry": null,
+        "navigable": false
       },
       {
         "id": "TIE-032",
@@ -4740,64 +4773,7 @@
       }
     ]
   },
-  "deferredPlacement": [
-    {
-      "id": "GIL-006",
-      "reason": "Diebesgilde is public in registry but exact relationship to existing underground guild needs review"
-    },
-    {
-      "id": "GIL-020",
-      "reason": "Gildenzuflucht lacks confirmed placement"
-    },
-    {
-      "id": "MES-001",
-      "reason": "District ambiguity: Branns Esse may belong to Gosse; no guessed position"
-    },
-    {
-      "id": "MES-012",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "STE-011",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "STE-012",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "STE-013",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "HAI-004",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "HAI-005",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "HAI-006",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "HAI-007",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "HAF-026",
-      "reason": "Offshore submerged abbey; separate maritime map"
-    },
-    {
-      "id": "HAF-027",
-      "reason": "Ship encounter; not fixed city point"
-    },
-    {
-      "id": "HAF-043",
-      "reason": "Offshore ship graveyard; separate maritime map"
-    }
-  ],
+  "deferredPlacement": [],
   "harborTerrainDraft": {
     "waterBand": [
       350,
@@ -4846,5 +4822,153 @@
       "connectionStatus": "draft_not_navigable"
     },
     "status": "schematic; shoreline and bridge endpoints require master terrain alignment"
+  },
+  "reviewPlanning": {
+    "status": "DM planning only; no player markers, no navigation or visibility approval",
+    "sites": [
+      {
+        "id": "MES-012",
+        "x": 790,
+        "y": 555,
+        "floor": 0,
+        "representation": "area",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "messing",
+        "zone": "Schwerindustrie",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "STE-011",
+        "x": 125,
+        "y": 545,
+        "floor": -1,
+        "representation": "area",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "steinbezirk",
+        "zone": "Wohnhöfe und Bildung",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "STE-012",
+        "x": 75,
+        "y": 650,
+        "floor": 0,
+        "representation": "ruin",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "steinbezirk",
+        "zone": "Freizeit und Stadtrand",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "STE-013",
+        "x": 280,
+        "y": 650,
+        "floor": 0,
+        "representation": "outdoor",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "steinbezirk",
+        "zone": "Freizeit und Stadtrand",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "HAI-004",
+        "x": 120,
+        "y": 165,
+        "floor": 0,
+        "representation": "area",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "hain",
+        "zone": "Heiliger Hain",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "HAI-005",
+        "x": 95,
+        "y": 260,
+        "floor": 0,
+        "representation": "area",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "hain",
+        "zone": "Wald und alte Pfade",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "HAI-006",
+        "x": 270,
+        "y": 165,
+        "floor": 0,
+        "representation": "outdoor",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "hain",
+        "zone": "Gärten und Naturpflege",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "HAI-007",
+        "x": 45,
+        "y": 300,
+        "floor": 0,
+        "representation": "route_anchor",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "hain",
+        "zone": "Wald und alte Pfade",
+        "visibility": "review",
+        "navigable": false
+      }
+    ]
+  },
+  "maritimePlanning": {
+    "status": "schematic offshore map; not navigable; independent of city grid",
+    "coordinateSystem": "offshore local normalized 0–1000; coast at y=0",
+    "sites": [
+      {
+        "id": "HAF-026",
+        "x": 250,
+        "y": 650,
+        "floor": -1,
+        "representation": "submerged_site",
+        "precision": "provisional",
+        "revealMode": "story"
+      },
+      {
+        "id": "HAF-027",
+        "x": null,
+        "y": null,
+        "floor": 0,
+        "representation": "mobile_encounter",
+        "area": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "precision": "region_only",
+        "revealMode": "story"
+      },
+      {
+        "id": "HAF-043",
+        "x": 750,
+        "y": 550,
+        "floor": 0,
+        "representation": "offshore_area",
+        "precision": "provisional",
+        "revealMode": "story"
+      }
+    ]
   }
 }
