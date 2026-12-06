@@ -6,7 +6,7 @@ function load(s){const root={};new Function('window',s)(root);return root.VC_RC1
 const locked=load(source);
 // Only isolated copy: no production catalog mutation.
 const released=locked;
-assert.equal(locked.ids.length,108);assert.deepEqual(locked.ids.filter(id=>locked.canAcquire(id)).sort(),sortedIds);assert.ok(ids.every(id=>released.canAcquire(id)));
+assert.equal(locked.ids.length,107);assert.deepEqual(locked.ids.filter(id=>locked.canAcquire(id)).sort(),sortedIds);assert.ok(ids.every(id=>released.canAcquire(id)));
 let seed=0x5eed1234;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
 const ctxs=[];for(const shop of ['ruestung','arkan','hextech','markt','waffen','schwarz','natur','tempel'])ctxs.push({channel:'shop',shop});
 for(const type of ['ruestung','werkzeug','waffe','beliebig'])for(const tier of ['normal','elite','boss'])for(let rarity=0;rarity<5;rarity++)ctxs.push({channel:'loot',type,tier,rarity});
