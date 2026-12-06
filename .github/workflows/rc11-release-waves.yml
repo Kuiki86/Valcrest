@@ -74,6 +74,9 @@ jobs:
       - name: Wave 5C acceptance
         if: always()
         run: node integration/item-expansion/rc11-wave5c.cjs
+      - name: Wave 6A artifact and inventory acceptance
+        if: always()
+        run: node integration/item-expansion/rc11-wave6a.cjs
       - name: Install browser regression dependencies
         run: npm install --no-save playwright && npx playwright install --with-deps chromium
       - name: Browser smoke before merge
