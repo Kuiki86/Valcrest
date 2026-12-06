@@ -1353,6 +1353,8 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/rc11-assets.js" data-vc-release-source></script>
 <script src="data/rc11-item-assets.js" data-vc-release-source></script>
 <script src="data/rc11-rules.js" data-vc-release-source></script>
+<script src="data/combat-narration.js" data-vc-release-source></script>
+<script src="data/combat-host-bridge.js" data-vc-release-source></script>
 <script src="data/sq.js" data-vc-release-source></script>
 <script src="data/pz.js" data-vc-release-source></script>
 <script src="data/dm-v2-shadow.js" data-vc-release-source></script>
@@ -4267,8 +4269,8 @@ function useAbility(){const c=C(),h=H(),sn=subName();if(!c||!sn||c.used)return;c
    case'runenfalle':c.traps.push({raw:{d:[3,8],el:'arkan',name:'Runenfalle'}},{raw:{d:[3,8],el:'arkan',name:'Runenfalle'}});break;
    case'geschuetz':c.persist=c.persist||[];const gt={raw:{d:[2,8],b:0,el:'blitz',name:'Geschützturm'},left:3,mode:'target'};c.persist.push(gt);tickPersist(gt);break}
   return true})}
-function heroAct(fn){const c=C();if(!c||U.busy||U.play)return;U.cmenu=null;const sim=U.sim;const s0=sim?null:cSnap();if(!sim)U.rec=[];let r;try{r=fn()}catch(err){U.rec=null;throw err}
- const take=()=>{const x=U.rec||[];U.rec=null;return x};
+function heroAct(fn){const c=C();if(!c||U.busy||U.play)return;U.cmenu=null;const sim=U.sim;const bridge=globalThis.ValcrestCombatBridge;const cbefore=bridge?.snapshot(c,H());let observed=false;const observeCombat2=()=>{if(observed||!bridge||!cbefore)return;observed=true;try{bridge.observe(c,cbefore,H())}catch(e){console.warn("Combat2 observation",e)}};const s0=sim?null:cSnap();if(!sim)U.rec=[];let r;try{r=fn()}catch(err){U.rec=null;throw err}
+ const take=()=>{observeCombat2();const x=U.rec||[];U.rec=null;return x};
  if(r===false){take();render();return}
  if(!S.combat){take();save();render();return}
  c.bonus=false;
