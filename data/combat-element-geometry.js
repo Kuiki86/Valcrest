@@ -24,7 +24,7 @@ else queue.push({...p,direction:ray.direction,power:ray.power,remaining});
 }
 capped=queue.length>0;return {segments,events,capped};
 }
-const hazards=Object.freeze({fire:{damage:2,status:"burning"},electric:{damage:2,status:"shocked"},arcaneDischarge:{damage:3},ice:{movementCost:1,status:"slippery"},wet:{status:"wet"},smoke:{concealment:true},steam:{concealment:true}});
+const hazards=Object.freeze({fire:{damage:2,status:"burning"},electric:{damage:2,status:"shocked"},arcaneDischarge:{damage:3},ice:{movementCost:1,status:"slippery"},wet:{status:"wet"},oil:{movementCost:1,status:"slippery"},shards:{damage:1,movementCost:1},debris:{movementCost:1},smoke:{concealment:true},steam:{concealment:true}});
 function previewHazards(state,actor){const effects=[];for(const z of state.zones||[]){if(z.duration>0&&key(z)===key(actor)&&Object.hasOwn(hazards,z.type))effects.push({type:z.type,...hazards[z.type]});}return effects.sort((a,b)=>a.type.localeCompare(b.type));}
 return Object.freeze({version:"2.0.3-alpha",traceLight,previewHazards});
 });
