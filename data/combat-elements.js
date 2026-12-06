@@ -1,0 +1,35 @@
+/* Combat 2.0.3: deterministic environmental effects; pure state transitions. */
+(function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory(require("./combat-environment.js"));else root.ValcrestElements=factory(root.ValcrestEnvironment);})(typeof globalThis!=="undefined"?globalThis:this,function(E){
+"use strict";
+const elements=["fire","water","frost","lightning","wind","earth","light","shadow","arcane"];
+const key=o=>o.x+","+o.y;
+const near=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1;
+const alive=o=>!["ash","destroyed"].includes(o.state)&&o.hp!==0;
+const material=o=>E.objects[o.objectId]?.material;
+const has=(o,tag)=>E.materials[material(o)]?.includes(tag);
+function copy(s){return {objects:s.objects.map(o=>({...o})),zones:(s.zones||[]).map(z=>({...z})),round:s.round||0};}
+function zone(s,p,type,duration=2){const z=s.zones.find(z=>key(z)===key(p)&&z.type===type);if(z)z.duration=Math.max(z.duration,duration);else s.zones.push({x:p.x,y:p.y,type,duration});}
+function damage(o,n){if(o.hp===null||o.hp===undefined)return;o.hp=Math.max(0,o.hp-n);if(o.hp===0)o.state=o.state==="burning"?"ash":"destroyed";}
+function apply(input,{element,x,y,power=1,dx=0,dy=0}={}){
+if(!elements.includes(element)||!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||!Number.isFinite(power)||power<=0||power>100)throw Error("Invalid elemental action");
+const s=copy(input),events=[],p={x,y};const emit=(type,o,extra={})=>events.push({type,x:o.x,y:o.y,objectId:o.objectId||null,...extra});
+const targets=s.objects.filter(o=>key(o)===key(p)&&alive(o)).sort((a,b)=>String(a.instanceId).localeCompare(String(b.instanceId)));
+if(element==="water"){const hot=s.zones.some(z=>key(z)===key(p)&&z.type==="fire");s.zones=s.zones.filter(z=>key(z)!==key(p)||!["fire","electric"].includes(z.type));zone(s,p,"wet");if(hot)zone(s,p,"steam");}
+if(element==="fire"){const wet=s.zones.some(z=>key(z)===key(p)&&z.type==="wet");const ice=s.zones.some(z=>key(z)===key(p)&&z.type==="ice");if(wet||ice){s.zones=s.zones.filter(z=>key(z)!==key(p)||!["wet","ice"].includes(z.type));zone(s,p,ice?"wet":"steam");emit("thermalReaction",p);return {state:s,events};}}
+if(element==="frost"){const wet=s.zones.some(z=>key(z)===key(p)&&z.type==="wet");if(wet){s.zones=s.zones.filter(z=>key(z)!==key(p)||z.type!=="wet");zone(s,p,"ice",3);}}
+for(const o of targets){const m=material(o),spec=E.objects[o.objectId];
+if(element==="fire"){if(m==="water"){zone(s,o,"steam");emit("steam",o);}else if(m==="ice"){o.state="destroyed";zone(s,o,"wet");emit("melt",o);}else if(o.state==="wet"||o.state==="frozen"){o.state="intact";zone(s,o,"steam");emit("thermalReaction",o);}else if(has(o,"flammable")){o.state="burning";zone(s,o,"fire",3);emit("ignite",o);if(m==="oil"){o.state="destroyed";zone(s,o,"fire",4);emit("flare",o,{power:power*2});}}else if(m==="metal"){o.state="heated";emit("heat",o);}}
+if(element==="water"){if(o.state==="burning"){o.state="wet";zone(s,o,"steam");emit("extinguish",o);}else if(o.state!=="frozen")o.state="wet";}
+if(element==="frost"&&(m==="water"||o.state==="wet")){o.state="frozen";if(m==="water")zone(s,o,"ice",3);emit("freeze",o);}
+if(element==="light"&&spec?.resonance==="light"){emit(o.objectId==="mirror"?"reflect":"refract",o,{power:power,branches:o.objectId==="mirror"?1:2});}
+if((element==="light"||element==="shadow")&&spec?.resonance==="shadow"){emit(element==="light"?"absorb":"amplify",o,{power:element==="light"?0:power*1.25});}
+if(element==="arcane"&&has(o,"chargeable")){o.charge=(o.charge||0)+power;if(o.charge>=3){o.charge=0;o.state="overloaded";zone(s,o,"arcaneDischarge",1);emit("overload",o);}else emit("charge",o,{charge:o.charge});}
+}
+if(element==="lightning"){const conductive=new Map();for(const o of s.objects.filter(alive))if(has(o,"conductive")||o.state==="wet")conductive.set(key(o),o);for(const z of s.zones)if(z.type==="wet")conductive.set(key(z),z);if(conductive.has(key(p))){const q=[p],seen=new Set([key(p)]);for(let i=0;i<q.length;i++){const t=q[i];zone(s,t,"electric",1);emit("conduct",t,{power});for(const [k,n] of conductive)if(!seen.has(k)&&near(t,n)){seen.add(k);q.push(n);}}}}
+if(element==="wind"){if(!Number.isInteger(dx)||!Number.isInteger(dy)||Math.abs(dx)+Math.abs(dy)!==1)throw Error("Wind direction required");const moving=s.zones.filter(z=>key(z)===key(p)&&["steam","smoke"].includes(z.type));for(const z of moving){const to={x:z.x+dx,y:z.y+dy};if(to.x<0||to.y<0)continue;s.zones=s.zones.filter(a=>a!==z);zone(s,to,z.type,z.duration);emit("disperse",to);}}
+return {state:s,events};
+}
+function tick(input){const s=copy(input),events=[];const burning=s.objects.filter(o=>alive(o)&&o.state==="burning");s.zones=s.zones.map(z=>({...z,duration:z.duration-1})).filter(z=>z.duration>0);const ignite=new Set();for(const o of burning){damage(o,has(o,"fastBurn")?2:1);events.push({type:"burnTick",objectId:o.objectId,x:o.x,y:o.y,state:o.state});zone(s,o,"smoke",2);if(alive(o))zone(s,o,"fire",2);for(const n of s.objects)if(alive(n)&&n.state==="intact"&&has(n,"flammable")&&near(o,n))ignite.add(n);}
+for(const n of ignite){n.state="burning";zone(s,n,"fire",3);events.push({type:"spread",objectId:n.objectId,x:n.x,y:n.y});}s.round++;return {state:s,events};}
+return Object.freeze({version:"2.0.3-alpha",elements,apply,tick});
+});
