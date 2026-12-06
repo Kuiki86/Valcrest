@@ -13,5 +13,8 @@ if(starts[facts.origin])put(starts[facts.origin],'discovered');
 const scene=norm(facts.scene);if(scene){const matches=rows.filter(r=>r.d===facts.district&&norm(r.n)===scene&&r.v==='public'&&r.m!=='event');if(matches.length===1)put(matches[0].id,'visited');}
 return out;}
 function visible(raw,facts={}){const state=sync(raw,facts),blocked=new Set(arr(facts.knowledge?.blocked));return rows.filter(r=>state[r.id]).map(r=>({id:r.id,name:r.n,district:r.d,state:state[r.id],blocked:blocked.has(r.id)}));}
-const api={sync,visible};if(typeof module==='object'&&module.exports)module.exports=api;root.ValcrestMapReveal=api;
+// Explicit host-confirmed visits only. No free-text parsing or secret unlock.
+function recordVisit(raw,id,facts={}){const state=sync(raw,facts),r=byId.get(id);if(!r||r.d!==facts.district||r.v!=='public'||r.m==='event'||(r.adult&&facts.mature!==true)||arr(facts.knowledge?.blocked).includes(id))return state;if(state[id]!=='mapped')state[id]='visited';return sync(state,facts);}
+function districtSummary(raw,facts={}){const out={};for(const r of visible(raw,facts)){const d=out[r.district]||(out[r.district]={known:0,rumored:0,blocked:0});if(r.state==='rumored')d.rumored++;else d.known++;if(r.blocked)d.blocked++;}return out;}
+const api={sync,visible,recordVisit,districtSummary};if(typeof module==='object'&&module.exports)module.exports=api;root.ValcrestMapReveal=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

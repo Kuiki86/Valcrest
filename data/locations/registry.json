@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2.2",
+  "version": "2.3",
   "status": "approved_names_pending_geography_and_audit",
   "districts": [
     {
@@ -6582,7 +6582,8 @@
     "V1.9 DM selection accepts engine-owned locationKnowledge {discovered,granted,blocked}; no DM response may grant these. House membership read from existing academy save. Discovery triggers not yet wired.",
     "V2.0 deterministic saved-state sync: successful bowl opening confirms discovery of the grille; war blocks cistern and grille. No generic DM discovery trigger.",
     "Scene title matches confirm textual reference only, not district. Parent candidates are proposed map groupings, not canonical floor plans. Offshore quest sites are not fixed urban buildings.",
-    "Map reveal V1.0: independent persistent player map knowledge; only six initial landmarks, selected district landmarks, public/restricted completed scene title matches as hints; exact coordinates pending. Existing Goldene Ratte casino is distinct from planned Zum Goldenen Schicksal pending canon decision."
+    "Map reveal V1.0: independent persistent player map knowledge; only six initial landmarks, selected district landmarks, public/restricted completed scene title matches as hints; exact coordinates pending. Existing Goldene Ratte casino is distinct from planned Zum Goldenen Schicksal pending canon decision.",
+    "Map Reveal V1.1: district badges count confirmed known sites, not rumors. Explicit successful Red Lantern visit records visit when local and adult mode. Existing Goldene Ratte is a separate unresolved canon conflict; no alias assumed."
   ],
   "worldStateRules": [
     {
