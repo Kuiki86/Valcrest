@@ -1,5 +1,5 @@
 {
-  "version": "0.11",
+  "version": "0.12",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -356,7 +356,7 @@
     ],
     "notes": "No inferred passages between sites. Vertical links require terrain and story validation."
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open. V0.12 four engineered road alignment proposals meet target design grades; footprint clearance and cut/fill pending. Nine drainage catchments and five distinct water systems defined; no navigable or secret routes added. No engine changes.",
   "districtBounds": [
     {
       "district": "hain",
@@ -1669,7 +1669,142 @@
         281.1
       ]
     },
-    "status": "provisional lake elevation and 30 m depth; basin, drainage and outlet not verified"
+    "status": "catchment and infrastructure concept; hydraulic levels, capacities, treatment and outfall geometry pending",
+    "drainage": {
+      "status": "concept_only_not_navigable",
+      "catchments": [
+        {
+          "district": "kronhuegel",
+          "downstream": "tempel",
+          "status": "proposed_catchment",
+          "mode": "gravity_where_possible"
+        },
+        {
+          "district": "arkanum",
+          "downstream": "messing",
+          "status": "proposed_catchment",
+          "mode": "gravity_where_possible"
+        },
+        {
+          "district": "hain",
+          "downstream": "steinbezirk",
+          "status": "proposed_catchment",
+          "mode": "gravity_where_possible"
+        },
+        {
+          "district": "tempel",
+          "downstream": "gildenring",
+          "status": "proposed_catchment",
+          "mode": "gravity_where_possible"
+        },
+        {
+          "district": "steinbezirk",
+          "downstream": "gosse",
+          "status": "proposed_catchment",
+          "mode": "gravity_where_possible"
+        },
+        {
+          "district": "gildenring",
+          "downstream": "hafen",
+          "status": "proposed_catchment",
+          "mode": "gravity_where_possible"
+        },
+        {
+          "district": "messing",
+          "downstream": "hafen",
+          "status": "proposed_catchment",
+          "mode": "gravity_where_possible"
+        },
+        {
+          "district": "gosse",
+          "downstream": "hafen",
+          "status": "proposed_catchment",
+          "mode": "gravity_where_possible"
+        },
+        {
+          "district": "hafen",
+          "downstream": null,
+          "status": "proposed_catchment",
+          "mode": "controlled_outfall"
+        }
+      ],
+      "systems": [
+        {
+          "id": "HYD-01",
+          "kind": "stormwater",
+          "districts": [
+            "kronhuegel",
+            "tempel",
+            "gildenring",
+            "hafen"
+          ],
+          "outfall": "HAF-023"
+        },
+        {
+          "id": "HYD-02",
+          "kind": "stormwater",
+          "districts": [
+            "hain",
+            "steinbezirk",
+            "gosse",
+            "hafen"
+          ],
+          "outfall": "HAF-023"
+        },
+        {
+          "id": "HYD-03",
+          "kind": "industrial",
+          "districts": [
+            "arkanum",
+            "messing",
+            "hafen"
+          ],
+          "treatmentRequired": true,
+          "pump": "MES-020",
+          "outfall": "HAF-023"
+        },
+        {
+          "id": "HYD-04",
+          "kind": "wastewater",
+          "network": "TIE-001",
+          "pump": "TIE-018",
+          "outfall": null,
+          "treatmentRequired": true
+        },
+        {
+          "id": "HYD-05",
+          "kind": "freshwater",
+          "storage": [
+            "TIE-019",
+            "MES-028"
+          ],
+          "distribution": [
+            "GOS-016"
+          ],
+          "source": null
+        }
+      ],
+      "lakePolicy": {
+        "id": "ARK-001",
+        "outlet": null,
+        "isolatedUntilVerified": true,
+        "sealSite": "ARK-035",
+        "noAutomaticConnection": true
+      },
+      "coastalProtection": {
+        "site": "HAF-023",
+        "backflowPrevention": true,
+        "stormSurgeReview": true,
+        "minimumFreeboard_m": null
+      },
+      "rules": [
+        "No invented public travel connections",
+        "No discharge of untreated industrial or wastewater",
+        "No connection to sealed lake without story approval",
+        "No drainage geometry through building footprints before survey",
+        "Water infrastructure is not automatically traversable"
+      ]
+    }
   },
   "districtLayouts": [
     {
@@ -5551,11 +5686,39 @@
         "road": "RD-001",
         "status": "draft_not_navigable",
         "terrainDraft": {
-          "horizontalDistance_m": 30,
+          "horizontalDistance_m": 90,
           "rise_m": -4.1,
-          "signedGrade_pct": -13.7,
+          "signedGrade_pct": -4.6,
           "targetMaxGrade_pct": 10,
-          "status": "steep_alignment_review"
+          "status": "design_grade_ok_pending_clearance",
+          "originalDirectGrade_pct": -13.7
+        },
+        "alignmentDraft": {
+          "status": "engineered_corridor_proposal_not_surveyed",
+          "points": [
+            {
+              "x": 495,
+              "y": 255,
+              "designElevation_m": 97.3
+            },
+            {
+              "x": 505,
+              "y": 255,
+              "designElevation_m": 95.9
+            },
+            {
+              "x": 505,
+              "y": 265,
+              "designElevation_m": 94.6
+            },
+            {
+              "x": 495,
+              "y": 265,
+              "designElevation_m": 93.2
+            }
+          ],
+          "requiresFootprintClearance": true,
+          "requiresCutFillReview": true
         }
       },
       {
@@ -5776,11 +5939,39 @@
         "road": "RD-005",
         "status": "draft_not_navigable",
         "terrainDraft": {
-          "horizontalDistance_m": 39,
+          "horizontalDistance_m": 189,
           "rise_m": -4.9,
-          "signedGrade_pct": -12.6,
+          "signedGrade_pct": -2.6,
           "targetMaxGrade_pct": 6,
-          "status": "steep_alignment_review"
+          "status": "design_grade_ok_pending_clearance",
+          "originalDirectGrade_pct": -12.6
+        },
+        "alignmentDraft": {
+          "status": "engineered_corridor_proposal_not_surveyed",
+          "points": [
+            {
+              "x": 825,
+              "y": 342,
+              "designElevation_m": 80
+            },
+            {
+              "x": 850,
+              "y": 342,
+              "designElevation_m": 78.1
+            },
+            {
+              "x": 850,
+              "y": 355,
+              "designElevation_m": 77
+            },
+            {
+              "x": 825,
+              "y": 355,
+              "designElevation_m": 75.1
+            }
+          ],
+          "requiresFootprintClearance": true,
+          "requiresCutFillReview": true
         }
       },
       {
@@ -5791,11 +5982,44 @@
         "road": "RD-005",
         "status": "draft_not_navigable",
         "terrainDraft": {
-          "horizontalDistance_m": 690,
+          "horizontalDistance_m": 1140.4,
           "rise_m": -49.1,
-          "signedGrade_pct": -7.1,
+          "signedGrade_pct": -4.3,
           "targetMaxGrade_pct": 6,
-          "status": "steep_alignment_review"
+          "status": "design_grade_ok_pending_clearance",
+          "originalDirectGrade_pct": -7.1
+        },
+        "alignmentDraft": {
+          "status": "engineered_corridor_proposal_not_surveyed",
+          "points": [
+            {
+              "x": 825,
+              "y": 355,
+              "designElevation_m": 75.1
+            },
+            {
+              "x": 875,
+              "y": 400,
+              "designElevation_m": 66.4
+            },
+            {
+              "x": 775,
+              "y": 465,
+              "designElevation_m": 51
+            },
+            {
+              "x": 875,
+              "y": 530,
+              "designElevation_m": 35.6
+            },
+            {
+              "x": 825,
+              "y": 585,
+              "designElevation_m": 26
+            }
+          ],
+          "requiresFootprintClearance": true,
+          "requiresCutFillReview": true
         }
       },
       {
@@ -5881,11 +6105,44 @@
         "road": "RD-006",
         "status": "draft_not_navigable",
         "terrainDraft": {
-          "horizontalDistance_m": 30,
+          "horizontalDistance_m": 210,
           "rise_m": -6,
-          "signedGrade_pct": -20,
+          "signedGrade_pct": -2.9,
           "targetMaxGrade_pct": 8,
-          "status": "steep_alignment_review"
+          "status": "design_grade_ok_pending_clearance",
+          "originalDirectGrade_pct": -20
+        },
+        "alignmentDraft": {
+          "status": "engineered_corridor_proposal_not_surveyed",
+          "points": [
+            {
+              "x": 330,
+              "y": 725,
+              "designElevation_m": 22
+            },
+            {
+              "x": 330,
+              "y": 740,
+              "designElevation_m": 20.7
+            },
+            {
+              "x": 355,
+              "y": 740,
+              "designElevation_m": 18.6
+            },
+            {
+              "x": 355,
+              "y": 725,
+              "designElevation_m": 17.3
+            },
+            {
+              "x": 340,
+              "y": 725,
+              "designElevation_m": 16
+            }
+          ],
+          "requiresFootprintClearance": true,
+          "requiresCutFillReview": true
         }
       },
       {
@@ -8394,31 +8651,28 @@
     "lowestGridPoint_m": 0,
     "designRules": {
       "districtBands": "legacy bands are indicative, transitions may fall outside bands; reconcile during terrain audit",
-      "grade": "endpoint estimate only; curves, intermediate grade and retaining walls not verified",
+      "grade": "Endpoint estimates for direct roads; engineered design profiles for four steep alignments. Actual intermediate terrain grade and construction clearance not verified.",
       "bridge": "flat deck at 22 m provisional; ground clearance requires detailed cross section",
       "water": "sea level 0; inland lake is separate basin",
       "navigation": "disabled"
     },
-    "reviewEdges": [
+    "reviewEdges": [],
+    "alignmentReview": [
       {
         "id": "RD-001-1",
-        "grade": -13.7,
-        "status": "steep_alignment_review"
+        "status": "pending_footprint_and_cut_fill"
       },
       {
         "id": "RD-005-1",
-        "grade": -12.6,
-        "status": "steep_alignment_review"
+        "status": "pending_footprint_and_cut_fill"
       },
       {
         "id": "RD-005-2",
-        "grade": -7.1,
-        "status": "steep_alignment_review"
+        "status": "pending_footprint_and_cut_fill"
       },
       {
         "id": "RD-006-4",
-        "grade": -20,
-        "status": "steep_alignment_review"
+        "status": "pending_footprint_and_cut_fill"
       }
     ]
   }
