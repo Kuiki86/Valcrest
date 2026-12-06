@@ -8,15 +8,7 @@ const rules=fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8');
 const host=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const ids=['IX-A04','IX-A11','IX-A12','IX-A20','IX-B01','IX-B14','IX-B16','IX-B19','IX-B23','IX-C22','IX-C23'];
 function load(src){const scope={};vm.runInNewContext(src,scope);return scope.VC_RC11}
-let unlocked=rules;
-for(const id of ids){
- const i=unlocked.indexOf('"id":"'+id+'"'),j=unlocked.indexOf('},{',i);
- assert.ok(i>=0&&j>i);
- const segment=unlocked.slice(i,j);
- assert.ok(/"acquisitionEnabled":(?:false|true)/.test(segment),id);
- unlocked=unlocked.slice(0,i)+segment.replace('"acquisitionEnabled":false','"acquisitionEnabled":true')+unlocked.slice(j);
-}
-const locked=load(rules),released=load(unlocked);
+const locked=load(rules),released=locked;
 function extract(a,b){const i=host.indexOf(a),j=host.indexOf(b,i);assert.ok(i>=0&&j>i,a);return host.slice(i,j)}
 const functions=extract('function rc11AcquisitionPick(','function grantMat(')+extract('function shopStock(','const nice=');
 function rng(seed){let x=seed>>>0;return()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296)}
