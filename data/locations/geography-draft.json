@@ -1,5 +1,5 @@
 {
-  "version": "0.5",
+  "version": "0.6",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -65,7 +65,7 @@
     ],
     "extent": "beneath city"
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes.",
   "districtBounds": [
     {
       "district": "hain",
@@ -2738,6 +2738,836 @@
           ]
         }
       ]
+    },
+    {
+      "district": "gosse",
+      "coordinateSystem": "city normalized 0–1000",
+      "zones": [
+        {
+          "name": "Kupferbrücke und Brückenmarkt",
+          "rect": [
+            40,
+            700,
+            330,
+            765
+          ],
+          "positions": [
+            {
+              "id": "GOS-050",
+              "x": 185,
+              "y": 725,
+              "floor": 1,
+              "representation": "bridge",
+              "revealMode": "district"
+            },
+            {
+              "id": "GOS-002",
+              "x": 185,
+              "y": 725,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-003",
+              "x": 170,
+              "y": 740,
+              "floor": 0,
+              "representation": "shelter",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-004",
+              "x": 225,
+              "y": 745,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "district"
+            },
+            {
+              "id": "GOS-005",
+              "x": 90,
+              "y": 715,
+              "floor": 1,
+              "representation": "roof",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-048",
+              "x": 280,
+              "y": 715,
+              "floor": 1,
+              "representation": "bridge",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-008",
+              "x": 310,
+              "y": 745,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Wohnhöfe und Versorgung",
+          "rect": [
+            40,
+            775,
+            180,
+            865
+          ],
+          "positions": [
+            {
+              "id": "GOS-001",
+              "x": 65,
+              "y": 800,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-006",
+              "x": 105,
+              "y": 790,
+              "floor": 0,
+              "representation": "courtyard",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-007",
+              "x": 90,
+              "y": 820,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-013",
+              "x": 155,
+              "y": 790,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-014",
+              "x": 140,
+              "y": 820,
+              "floor": 0,
+              "representation": "courtyard",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-016",
+              "x": 65,
+              "y": 845,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-017",
+              "x": 105,
+              "y": 845,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-018",
+              "x": 155,
+              "y": 845,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-019",
+              "x": 105,
+              "y": 860,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-022",
+              "x": 65,
+              "y": 860,
+              "floor": 0,
+              "representation": "courtyard",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-033",
+              "x": 155,
+              "y": 810,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Gassen und Treffpunkte",
+          "rect": [
+            190,
+            775,
+            330,
+            865
+          ],
+          "positions": [
+            {
+              "id": "GOS-009",
+              "x": 205,
+              "y": 790,
+              "floor": 0,
+              "representation": "courtyard",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-010",
+              "x": 245,
+              "y": 790,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-011",
+              "x": 300,
+              "y": 790,
+              "floor": 0,
+              "representation": "courtyard",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-015",
+              "x": 205,
+              "y": 790,
+              "floor": 1,
+              "representation": "interior",
+              "parent": "GOS-009",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-020",
+              "x": 205,
+              "y": 825,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-021",
+              "x": 245,
+              "y": 825,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-024",
+              "x": 300,
+              "y": 825,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-025",
+              "x": 300,
+              "y": 825,
+              "floor": 0,
+              "representation": "interior",
+              "parent": "GOS-024",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-026",
+              "x": 245,
+              "y": 850,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-027",
+              "x": 300,
+              "y": 850,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-029",
+              "x": 205,
+              "y": 850,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-030",
+              "x": 245,
+              "y": 810,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Untere Gassen und Kanalrand",
+          "rect": [
+            40,
+            875,
+            330,
+            950
+          ],
+          "positions": [
+            {
+              "id": "GOS-028",
+              "x": 175,
+              "y": 935,
+              "floor": 0,
+              "representation": "entrance",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-034",
+              "x": 65,
+              "y": 895,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-035",
+              "x": 105,
+              "y": 895,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-036",
+              "x": 145,
+              "y": 895,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-037",
+              "x": 190,
+              "y": 895,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-038",
+              "x": 235,
+              "y": 895,
+              "floor": 0,
+              "representation": "courtyard",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-039",
+              "x": 275,
+              "y": 895,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-040",
+              "x": 65,
+              "y": 935,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-041",
+              "x": 105,
+              "y": 935,
+              "floor": 0,
+              "representation": "tower",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-042",
+              "x": 145,
+              "y": 935,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-043",
+              "x": 205,
+              "y": 935,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-044",
+              "x": 235,
+              "y": 935,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-045",
+              "x": 275,
+              "y": 935,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-046",
+              "x": 310,
+              "y": 935,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GOS-047",
+              "x": 310,
+              "y": 895,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "district": "hafen",
+      "coordinateSystem": "city normalized 0–1000",
+      "zones": [
+        {
+          "name": "Landseitiger Handel",
+          "rect": [
+            350,
+            700,
+            570,
+            795
+          ],
+          "positions": [
+            {
+              "id": "HAF-005",
+              "x": 375,
+              "y": 720,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "district"
+            },
+            {
+              "id": "HAF-006",
+              "x": 430,
+              "y": 720,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-008",
+              "x": 485,
+              "y": 720,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-032",
+              "x": 540,
+              "y": 720,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-033",
+              "x": 375,
+              "y": 770,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-039",
+              "x": 430,
+              "y": 770,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-040",
+              "x": 500,
+              "y": 770,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-012",
+              "x": 550,
+              "y": 770,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Arena und Gaststätten",
+          "rect": [
+            580,
+            700,
+            750,
+            795
+          ],
+          "positions": [
+            {
+              "id": "HAF-007",
+              "x": 665,
+              "y": 730,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "initial"
+            },
+            {
+              "id": "HAF-001",
+              "x": 600,
+              "y": 780,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-009",
+              "x": 635,
+              "y": 780,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-010",
+              "x": 670,
+              "y": 780,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-035",
+              "x": 710,
+              "y": 780,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-037",
+              "x": 735,
+              "y": 730,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Hafenverwaltung und Seefahrt",
+          "rect": [
+            760,
+            700,
+            960,
+            795
+          ],
+          "positions": [
+            {
+              "id": "HAF-030",
+              "x": 780,
+              "y": 725,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-031",
+              "x": 830,
+              "y": 725,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-034",
+              "x": 880,
+              "y": 725,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-044",
+              "x": 930,
+              "y": 725,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-046",
+              "x": 780,
+              "y": 770,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-038",
+              "x": 830,
+              "y": 770,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-002",
+              "x": 900,
+              "y": 770,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-003",
+              "x": 940,
+              "y": 770,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Fracht und Werften",
+          "rect": [
+            350,
+            805,
+            570,
+            885
+          ],
+          "positions": [
+            {
+              "id": "HAF-011",
+              "x": 375,
+              "y": 825,
+              "floor": 0,
+              "representation": "courtyard",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-013",
+              "x": 420,
+              "y": 850,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-014",
+              "x": 460,
+              "y": 825,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-020",
+              "x": 460,
+              "y": 825,
+              "floor": 0,
+              "representation": "interior",
+              "parent": "HAF-014",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-021",
+              "x": 500,
+              "y": 825,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-022",
+              "x": 500,
+              "y": 825,
+              "floor": 1,
+              "representation": "interior",
+              "parent": "HAF-021",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-029",
+              "x": 545,
+              "y": 850,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-023",
+              "x": 375,
+              "y": 875,
+              "floor": 0,
+              "representation": "waterworks",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-024",
+              "x": 410,
+              "y": 875,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Kaianlagen und Ufer",
+          "rect": [
+            580,
+            805,
+            960,
+            885
+          ],
+          "positions": [
+            {
+              "id": "HAF-004",
+              "x": 680,
+              "y": 875,
+              "floor": 0,
+              "representation": "dock_area",
+              "revealMode": "initial"
+            },
+            {
+              "id": "HAF-015",
+              "x": 600,
+              "y": 865,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-016",
+              "x": 645,
+              "y": 880,
+              "floor": 0,
+              "representation": "pier",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-017",
+              "x": 730,
+              "y": 875,
+              "floor": 0,
+              "representation": "quay",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-018",
+              "x": 785,
+              "y": 820,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "district"
+            },
+            {
+              "id": "HAF-019",
+              "x": 805,
+              "y": 875,
+              "floor": 0,
+              "representation": "quay",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-047",
+              "x": 875,
+              "y": 875,
+              "floor": 0,
+              "representation": "quay",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-028",
+              "x": 945,
+              "y": 860,
+              "floor": 0,
+              "representation": "tower",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-045",
+              "x": 945,
+              "y": 835,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Hafenwasser",
+          "rect": [
+            350,
+            895,
+            960,
+            950
+          ],
+          "positions": [
+            {
+              "id": "HAF-025",
+              "x": 700,
+              "y": 930,
+              "floor": 0,
+              "representation": "water",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-041",
+              "x": 500,
+              "y": 915,
+              "floor": 0,
+              "representation": "floating_market",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAF-042",
+              "x": 930,
+              "y": 930,
+              "floor": 0,
+              "representation": "island",
+              "revealMode": "story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "privatePlanning": {
@@ -2787,6 +3617,60 @@
         "floor": -1,
         "representation": "hidden_venue",
         "precision": "provisional"
+      },
+      {
+        "id": "GOS-012",
+        "district": "gosse",
+        "x": 215,
+        "y": 805,
+        "floor": 0,
+        "representation": "hidden_room",
+        "precision": "provisional"
+      },
+      {
+        "id": "GOS-023",
+        "district": "gosse",
+        "x": 150,
+        "y": 840,
+        "floor": 0,
+        "representation": "hidden_cache",
+        "precision": "provisional"
+      },
+      {
+        "id": "GOS-031",
+        "district": "gosse",
+        "x": 140,
+        "y": 820,
+        "floor": 0,
+        "representation": "hidden_feature",
+        "precision": "provisional"
+      },
+      {
+        "id": "GOS-032",
+        "district": "gosse",
+        "x": 95,
+        "y": 715,
+        "floor": 1,
+        "representation": "hidden_roof",
+        "precision": "provisional"
+      },
+      {
+        "id": "GOS-049",
+        "district": "gosse",
+        "x": 275,
+        "y": 935,
+        "floor": -1,
+        "representation": "hidden_room",
+        "precision": "provisional"
+      },
+      {
+        "id": "HAF-036",
+        "district": "hafen",
+        "x": 600,
+        "y": 880,
+        "floor": 0,
+        "representation": "hidden_pier",
+        "precision": "provisional"
       }
     ]
   },
@@ -2834,6 +3718,67 @@
     {
       "id": "HAI-007",
       "reason": "Unverified story placement; no marker"
+    },
+    {
+      "id": "HAF-026",
+      "reason": "Offshore submerged abbey; separate maritime map"
+    },
+    {
+      "id": "HAF-027",
+      "reason": "Ship encounter; not fixed city point"
+    },
+    {
+      "id": "HAF-043",
+      "reason": "Offshore ship graveyard; separate maritime map"
     }
-  ]
+  ],
+  "harborTerrainDraft": {
+    "waterBand": [
+      350,
+      895,
+      960,
+      950
+    ],
+    "shoreline": [
+      [
+        350,
+        885
+      ],
+      [
+        570,
+        885
+      ],
+      [
+        580,
+        890
+      ],
+      [
+        960,
+        885
+      ]
+    ],
+    "bridge": {
+      "id": "GOS-050",
+      "deckLevel": 1,
+      "underpassLevel": 0,
+      "alignment": [
+        [
+          40,
+          725
+        ],
+        [
+          330,
+          725
+        ]
+      ],
+      "absoluteElevation_m": null
+    },
+    "sewerAccess": {
+      "id": "GOS-028",
+      "destinationDistrict": "tiefe",
+      "destinationLevel": -1,
+      "connectionStatus": "draft_not_navigable"
+    },
+    "status": "schematic; shoreline and bridge endpoints require master terrain alignment"
+  }
 }
