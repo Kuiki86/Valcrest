@@ -9,5 +9,24 @@ function sanitizeState(raw){const r=raw&&typeof raw==='object'?raw:{};const vali
 function syncState(raw,facts={}){const s=sanitizeState(raw);const add=(k,id)=>{if(!s[k].includes(id))s[k].push(id);};if(facts.bowlOpened===true)add('discovered','TIE-027');if(facts.casinoKnown===true)add('discovered','GIL-053');if(facts.war===true){add('blocked','GOS-043');add('blocked','TIE-027');}return sanitizeState(s);}
 function select(ctx={}){if(!ctx||typeof ctx.district!=='string')return [];const q=norm(ctx.text).slice(0,2000),s=sanitizeState(ctx.state);return rows.filter(x=>x.d===ctx.district&&(!x.adult||ctx.mature===true)&&(!x.event||list(ctx.activeEvents).includes(x.id))&&(x.v==='public'||(x.v==='restricted'&&(s.granted.includes(x.id)||(x.house&&x.house===ctx.house)))||(x.v==='secret'&&s.discovered.includes(x.id)))).map((x,i)=>({x,i,score:(q.includes(norm(x.n))||q.includes(norm(x.id))?4:0)+(x.v!=='public'?2:0)})).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,12).map(({x})=>({id:x.id,n:x.n,...(x.info?{info:x.info}:{}),...(x.v!=='public'?{known:true}:{}),...(s.blocked.includes(x.id)?{blocked:true}:{})}));}
 function prompt(ctx){const local=select(ctx);if(!local.length)return '';return '\n\nLOKALER ORTSKANON (Auswahl, keine Freigabe für Ortswechsel): '+JSON.stringify(local)+'. Ortsnamen beibehalten. known bedeutet nur bekannt, nicht physisch zugänglich. blocked bedeutet gesperrt: keinen Zutritt behaupten. Keine genaue Lage, Entfernung oder Öffnungszeit ableiten. Keine Geheimnisse erfinden oder enthüllen. Bestehende Orts- und Szenenregeln haben Vorrang.';}
-const api={select,prompt,sanitizeState,syncState};if(typeof module==='object'&&module.exports)module.exports=api;root.ValcrestLocationContext=api;
+
+/* Demand mode: saved map state is authoritative; legacy select remains compatible. */
+function selectDemand(ctx={}){
+ if(!ctx||typeof ctx.district!=='string')return [];
+ const q=norm(ctx.text).slice(0,2000),kind=ctx.kind||'',state=sanitizeState(ctx.state);
+ const map=ctx.mapDiscovery&&typeof ctx.mapDiscovery==='object'?ctx.mapDiscovery:{};
+ const eligible=rows.filter(x=>x.d===ctx.district&&(!x.adult||ctx.mature===true)&&(!x.event||list(ctx.activeEvents).includes(x.id))&&(x.v==='public'||(x.v==='restricted'&&(state.granted.includes(x.id)||(x.house&&x.house===ctx.house)))||(x.v==='secret'&&state.discovered.includes(x.id))));
+ const terms=[[/bibliothek|archiv|lesesaal|bücher/,'bibliothek archiv lesesaal buch'],[/händler|einkauf|kaufen|markt|laden/,'markt handel laden börse passage'],[/taverne|gasthaus|kneipe|schank/,'taverne gasthaus schank'],[/schmied|werkstatt/,'schmied werkstatt manufaktur'],[/heiler|arzt|krankenstation/,'heiler krankenstation'],[/hafen|schiff|boot|kai/,'hafen kai dock steg schiff']];
+ const words=terms.filter(([rx])=>rx.test(q)).flatMap(([,w])=>w.split(' '));
+ const explore=/erkund|umschau|umseh|orientier|wohin|stadtplan|sehenswürd|welche orte|was gibt es hier/.test(q)||kind==='travel';
+ const spatial=/\b(wo|wohin|weg|ort|orte|platz|karte|suche|finde|besuche|gehe|reise|erkunde|betrete)\b/.test(q);
+ const explicit=eligible.filter(x=>q.includes(norm(x.n))||q.includes(norm(x.id)));
+ if(!['free','travel','visit','choice','option'].includes(kind)&&kind!=='')return [];
+ if(!explicit.length&&!words.length&&!explore&&!spatial)return [];
+ const ranked=eligible.map((x,i)=>({x,i,score:explicit.includes(x)?100:words.some(w=>norm(x.n).includes(w))?20:explore&&x.v==='public'&&map[x.id]?5:0})).filter(y=>y.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,4);
+ return ranked.map(({x})=>({id:x.id,n:x.n,k:['rumored','discovered','visited','mapped'].includes(map[x.id])?1:0,...(state.blocked.includes(x.id)?{b:1}:{})}));
+}
+function promptDemand(ctx){const local=selectDemand(ctx);return local.length?'\nORTSKONTEXT '+JSON.stringify(local)+'. k=1 bekannt, k=0 unbekannt; b=1 gesperrt. Bekanntheit ist keine Zutrittsfreigabe. Unbekannte Orte nur plausibel einführen; keine Geheimnisse oder Koordinaten erfinden.':'';}
+
+const api={select,prompt,sanitizeState,syncState,selectDemand,promptDemand};if(typeof module==='object'&&module.exports)module.exports=api;root.ValcrestLocationContext=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
