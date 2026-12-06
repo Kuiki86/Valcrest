@@ -946,7 +946,9 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):focus-visible {
 }
 button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allowed}
 </style>
-<style id="vc-ui-v2-panel-ornaments" data-vc-release-source>
+<style id="vc-ui23-surface-system" data-vc-release-source>
+/* UI 2.3.1: ornaments, surfaces, dividers, dialog and commerce frames, responsive bounds. Original cascade order retained. */
+:root{--vc-frame-rails:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp')}
 /* 04a: pilot the existing ornament on the two outer inventory panels.
    Absolute overlay never participates in layout or intercepts input. */
 .vc-inventory-layout:is(.vc-adaptive-inventory,.vc-standalone-inventory) {
@@ -958,7 +960,7 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
  position:absolute;inset:0;pointer-events:none;z-index:0;
  --corner:clamp(35px,8vw,60px);
  /* Straight, mirrored repeat tiles derived from the approved render. */
- background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp');
+ background-image:var(--vc-frame-rails);
  background-position:center top,center bottom,left center,right center;
  background-size:48px 6px,48px 6px,6px 48px,6px 48px;
  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
@@ -972,8 +974,7 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 .vc-panel-ornaments i:nth-child(3){bottom:0;right:0;transform:scale(-1)}
 .vc-panel-ornaments i:nth-child(4){bottom:0;left:0;transform:scaleY(-1)}
 .vc-inventory-layout:is(.vc-adaptive-inventory,.vc-standalone-inventory)>section{position:relative;z-index:1}
-</style>
-<style id="vc-ui-v2-panel-surfaces" data-vc-release-source>
+
 /* 04c: one surface palette. The existing texture contains ornamental
    corners, so do not tile it into a repeating grid of decorations. */
 :root {
@@ -999,8 +1000,7 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
  border-color:var(--vc-surface-edge);
 }
 /* Keep texture out of nested equipment cards and interactive item slots. */
-</style>
-<style id="vc-ui-v2-modular-dividers" data-vc-release-source>
+
 /* 04d: independently sized crystal and repeating rail from the approved renders. */
 :root{
  --vc-divider-line:url('assets/ui_v2/modular/divider_plain_runtime.webp');
@@ -1029,14 +1029,13 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 .vc-owned-item .tut-h{
  padding-bottom:0;background:none;
 }
-</style>
-<style id="vc-ui-v2-global-panel-frame" data-vc-release-source>
+
 /* 04e: same modular rail on large content cards; nested cards stay quiet.
    Background layers are decorative only, and do not add layout boxes. */
 .wrap > .card:not(.vc-inventory-layout):not(.small):not(.spc),
 .wrap > .card.map,
 #modal:not(.tut) .box {
- background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),var(--vc-surface-veil),var(--vc-surface-art)!important;
+ background-image:var(--vc-frame-rails),var(--vc-surface-veil),var(--vc-surface-art)!important;
  background-position:center top,center bottom,left center,right center,center,center!important;
  background-size:48px 4px,48px 4px,4px 48px,4px 48px,cover,cover!important;
  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y,no-repeat,no-repeat!important;
@@ -1045,8 +1044,7 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 .wrap > .card:not(.vc-inventory-layout):not(.small):not(.spc) {border-color:var(--vc-surface-edge)}
 /* Full crystal corners remain reserved for large inventory frames;
    compact and nested content must not gain additional visual clutter. */
-</style>
-<style id="vc-ui-v2-dialog-frame" data-vc-release-source>
+
 /* 08: share the existing modular rails across standard and tutorial dialogs.
    Preserve modal sizing, scrolling, focus, and all action handlers. */
 #modal:not(.tut) .box {
@@ -1063,14 +1061,13 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
  border:0!important;
  border-image:none!important;
  border-radius:10px;
- background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp');
+ background-image:var(--vc-frame-rails);
  background-position:center top,center bottom,left center,right center;
  background-size:48px 4px,48px 4px,4px 48px,4px 48px;
  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
  pointer-events:none;
 }
-</style>
-<style id="vc-ui-v2-commerce-surfaces" data-vc-release-source>
+
 /* 09: shared commerce palette, without changing item rarity or grid states. */
 .vc-shop-item {
  border:1px solid var(--vc-surface-edge,#927444);
@@ -1086,15 +1083,14 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 .vc-shop-price {flex-shrink:0;font-variant-numeric:tabular-nums}
 .vc-shop-filters {padding:8px 0;border-bottom:1px solid #92744466}
 .vc-shop-preview>div {min-width:min(180px,100%);overflow-wrap:anywhere}
-.vc-inv-fold {border-color:var(--vc-surface-edge,#927444)}
+
 @media(max-width:380px){
  .vc-shop-item {flex-wrap:wrap}
  .vc-shop-item>.row {flex-basis:100%}
  .vc-shop-price {margin-left:auto}
  .vc-shop-preview>.vc-shop-pic {width:96px;height:96px}
 }
-</style>
-<style id="vc-ui-v2-responsive" data-vc-release-source>
+
 /* 10: responsive bounds for dialogs and commerce; preserve inventory grid sizing. */
 #modal:not(.tut) .box {
  max-width:100%;
