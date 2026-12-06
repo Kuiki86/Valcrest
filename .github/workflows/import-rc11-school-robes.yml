@@ -1,0 +1,52 @@
+name: Import two school robe item graphics
+on:
+  push:
+    branches: ['assets/rc11-school-robes']
+    paths: ['.github/workflows/import-rc11-school-robes.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Validate exact school robe assets
+        run: |
+          python - <<'PY'
+          import zipfile, re, json, io
+          from pathlib import Path
+          from PIL import Image
+          html=Path('index.html')
+          s=html.read_text()
+          m=re.search(r'const IMGS=new Set\(/\*IMGS\*/(\[.*?\])/\*END\*/\)',s)
+          assert m
+          keys=json.loads(m[1])
+          assert "['hervor','Hervorrufung'" in s
+          assert "['n','Novizenrobe'" in s and "['a','Adeptenrobe'" in s
+          assert "const id='robe_'+k+'_'+t" in s
+          pending={}
+          with zipfile.ZipFile('Valcrest_RC11_Atlas01-06_24_Items.zip') as z:
+              assert z.testzip() is None
+              for t in ('n','a'):
+                  key='item_robe_hervor_'+t
+                  name=key+'.webp'
+                  matches=[n for n in z.namelist() if n.rsplit('/',1)[-1].lower()==name]
+                  assert len(matches)==1,(name,matches)
+                  b=z.read(matches[0])
+                  with Image.open(io.BytesIO(b)) as im:
+                      assert im.format=='WEBP' and im.width==im.height and im.width>=128
+                      im.load()
+                  dest=Path('img')/name
+                  assert not dest.exists() or dest.read_bytes()==b,dest
+                  pending[dest]=b
+                  if key not in keys: keys.append(key)
+          for dest,b in pending.items(): dest.write_bytes(b)
+          html.write_text(s[:m.start(1)]+json.dumps(keys,separators=(',',':'),ensure_ascii=False)+s[m.end(1):])
+          PY
+      - name: Commit to review branch
+        run: |
+          git add img/item_robe_hervor_*.webp index.html
+          git diff --cached --quiet && exit 0
+          git -c user.name="Valcrest asset importer" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Import two evocation school robe item images"
+          git push origin HEAD:assets/rc11-school-robes
