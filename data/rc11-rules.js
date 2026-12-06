@@ -418,10 +418,10 @@ function narrativeRequest(id,context={}){
 
 /* Acquisition adapter: UI-independent, fail closed until explicit catalog release. */
 const acquisitionRoutes=Object.freeze({
- "IX-C06":{shops:["arkan"],loot:"werkzeug",minTier:3},
  "IX-B14":{shops:["ruestung"],loot:"ruestung",minTier:2},
  "IX-A12":{shops:["hextech"],loot:"werkzeug",minTier:2},
  "IX-B19":{shops:["ruestung","arkan"],loot:"ruestung",minTier:3},
+ "IX-C06":{shops:["arkan"],loot:"werkzeug",minTier:3},
  "IX-B23":{shops:["arkan"],loot:"ruestung",minTier:4},
  "IX-A04":{shops:["hextech"],loot:"werkzeug",minTier:4},
  "IX-C22":{shops:["arkan"],loot:"werkzeug",minTier:3},
