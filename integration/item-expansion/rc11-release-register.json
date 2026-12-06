@@ -80,10 +80,11 @@
     {
       "id": "A11",
       "name": "Phasenanker",
-      "stage": "priority-review",
+      "stage": "release-candidate",
       "requiredEffect": "Einmal/Kampf erzwungene Verschiebung für 1 Mana verhindern, nicht Schaden oder Betäubung.",
       "hostValidated": false,
-      "productionVerified": false
+      "productionVerified": false,
+      "validationNote": "Acquisition enabled on wave 2 branch; final full regression pending."
     },
     {
       "id": "A12",
@@ -152,10 +153,11 @@
     {
       "id": "A20",
       "name": "Alchemistischer Reinigungsfilter",
-      "stage": "priority-review",
+      "stage": "release-candidate",
       "requiredEffect": "Einmal/Kampf neu verursachte Vergiftung um 1 Runde verkürzen.",
       "hostValidated": false,
-      "productionVerified": false
+      "productionVerified": false,
+      "validationNote": "Acquisition enabled on wave 2 branch; final full regression pending."
     },
     {
       "id": "A21",
@@ -192,10 +194,11 @@
     {
       "id": "B01",
       "name": "Lamellenpanzer",
-      "stage": "priority-review",
+      "stage": "release-candidate",
       "requiredEffect": "Feste Grund-RK 4 ohne automatischen Seltenheits-RK-Bonus; +5% physischer Widerstand; +1 Initiative ohne weitere schwere Rüstung.",
       "hostValidated": false,
-      "productionVerified": false
+      "productionVerified": false,
+      "validationNote": "Acquisition enabled on wave 2 branch; final full regression pending."
     },
     {
       "id": "B02",
@@ -312,10 +315,11 @@
     {
       "id": "B16",
       "name": "Rüstung der letzten Bastion",
-      "stage": "priority-review",
+      "stage": "release-candidate",
       "requiredEffect": "+10% physische Resistenz; +1 RK je angrenzender Gegner max3; unter 25% LP weitere +10 Pp physisch; -2 Initiative; +10 Pp alle magischen Elementwiderstände.",
       "hostValidated": false,
-      "productionVerified": false
+      "productionVerified": false,
+      "validationNote": "Acquisition enabled on wave 2 branch; final full regression pending."
     },
     {
       "id": "B17",
@@ -552,20 +556,20 @@
     {
       "id": "C22",
       "name": "Pendel des Gleichgewichts",
-      "stage": "release-candidate",
+      "stage": "released-main",
       "requiredEffect": "Gleiches Element links/rechts gegenüber: +10% Schaden und +10 Pp Resistenz; auch oben/unten passendes Paar: +2 max Mana.",
-      "hostValidated": false,
+      "hostValidated": true,
       "productionVerified": false,
-      "validationNote": "Inventory rule checks passed; acquisition flags staged in PR #43, full economy and browser regression pending."
+      "validationNote": "Merged in PR #43; post-merge host regression passed after PR #47."
     },
     {
       "id": "C23",
       "name": "Schwarze Perle der Einsamkeit",
-      "stage": "release-candidate",
+      "stage": "released-main",
       "requiredEffect": "+5% Schatten; je leeres diagonales Nachbarfeld weitere +3%; alle4 leer +2 Initiative.",
-      "hostValidated": false,
+      "hostValidated": true,
       "productionVerified": false,
-      "validationNote": "Inventory rule checks passed; acquisition flags staged in PR #43, full economy and browser regression pending."
+      "validationNote": "Merged in PR #43; post-merge host regression passed after PR #47."
     },
     {
       "id": "C24",
