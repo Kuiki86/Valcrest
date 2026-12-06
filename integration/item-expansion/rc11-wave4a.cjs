@@ -16,3 +16,10 @@ test('A09 failed payment permits later activation',()=>{const f=fixture({mana:0}
 test('A10 direct enemy ranged guard',()=>assert.ok(src.includes("src?.ranged&&direct&&c.en.includes(src)&&!U.e2in&&!U.hexOn&&(!el||el==='phys')&&n>0")));
 test('A10 direct enemy shield guard',()=>assert.ok(src.includes("c.en.includes(src)&&direct&&!U.e2in&&!U.hexOn&&h.hp>0&&_hb-h.hp>0&&(!el||el==='phys')&&!c.rc11A10")));
 console.log(count+' checks: 16 executed healing scenarios, 2 A10 source assertions.');
+
+test('A18 exactly one poison activation path',()=>{assert.equal((src.match(/rc11Special\('A18',1\)/g)||[]).length,1);assert.ok(src.includes("!pre.poisoned&&e.cond.poisoned&&SR.kind==='spell'&&el==='natur'&&!c.rc11A18"))});
+test('A08 spread excludes hextech chains',()=>assert.ok(src.includes("SR?.manual&&!U.hexOn&&SR.kind==='weapon'&&SR.ammoEl===el")));
+const contracts=require('./rc11-wave4-contracts.json'),scope={};
+require('node:vm').runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../data/rc11-rules.js'),'utf8'),scope);
+for(const c of contracts.items)test(c.id+' canonical definition',()=>{const d=scope.VC_RC11.get('IX-'+c.id);assert.equal(d.name,c.name);assert.equal(d.priceCopper,c.priceCopper);assert.equal(d.rarityIndex,c.rarity);assert.equal(d.effects,c.contract);assert.equal(JSON.stringify(d.rectangularFootprint),JSON.stringify(c.footprint))});
+console.log(count+' total wave 4A checks');
