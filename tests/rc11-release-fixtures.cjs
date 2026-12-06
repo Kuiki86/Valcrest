@@ -487,7 +487,12 @@ const candidates=[
   {"id":"IX-C21","price":47500,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"},
   {"id":"IX-D03","price":40000,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"} ,
   {"id":"IX-D08","price":20000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
-  {"id":"IX-C03","price":45000,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"}
+  {"id":"IX-C03","price":45000,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"},
+  {"id":"IX-C04","price":32500,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"},
+  {"id":"IX-C02","price":14000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-B20","price":15000,"rarity":3,"shops":["ruestung"],"loot":"ruestung","tier":"elite"},
+  {"id":"IX-D02","price":21000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-D05","price":27500,"rarity":3,"shops":["hextech"],"loot":"werkzeug","tier":"elite"}
 ];
 const ids=candidates.map(x=>x.id);
 const sortedIds=[...ids].sort();
