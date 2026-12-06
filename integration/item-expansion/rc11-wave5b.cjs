@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'../..'),ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'),ctx);
+const R=ctx.VC_RC11;
+let n=0;function test(name,fn){fn();n++;console.log('PASS '+name)}
+const it=(def,x,y,extra={})=>({def,uid:def+':'+x+':'+y,placed:true,x,y,cells:[[0,0]],...extra});
+const mod=(id,x,y,extra={})=>it('IX-'+id,x,y,{hexModule:true,...extra});
+const heart=it('IX-D01',2,2,{cells:[[0,0],[1,0],[0,1],[1,1]]});
+test('D01 disconnected module excluded',()=>{const p=R.hexNetwork([heart,mod('A06',7,7)]);assert.equal(p.modules.length,0);assert.equal(p.closed,false);assert.equal(p.distinct,false)});
+test('D01 open connected network',()=>{const p=R.hexNetwork([heart,mod('A06',4,2),mod('A08',5,2)]);assert.equal(p.modules.length,2);assert.equal(p.closed,false);assert.equal(p.distinct,true)});
+test('D01 closed cycle with three modules',()=>{const p=R.hexNetwork([heart,mod('A06',4,2),mod('A08',4,3),mod('A09',4,4)]);assert.equal(p.modules.length,3);assert.equal(p.closed,true);assert.equal(p.distinct,true)});
+test('D01 duplicate definitions lose initiative eligibility',()=>{const p=R.hexNetwork([heart,mod('A06',4,2),mod('A06',4,3)]);assert.equal(p.closed,true);assert.equal(p.distinct,false)});
+test('A02 opposite magic enhances adjacent module only',()=>{const a=mod('A02',2,2),m=mod('A06',3,2),f=it('focus',1,2,{element:'arkan'});assert.equal(R.hexSupport([a,m],m.uid).overload,50);assert.equal(R.hexSupport([a,m,f],m.uid).overload,75);assert.equal(R.hexSupport([a,m,{...f,x:1,y:1}],m.uid).overload,50)});
+const armor=it('IX-B03',2,2,{cells:Array.from({length:9},(_,i)=>[i%3,Math.floor(i/3)])});
+const ports=[[3,1],[5,3],[3,5],[1,3]].map(([x,y],i)=>mod('A0'+(i+5),x,y));
+test('B03 four actual midpoint ports',()=>{assert.equal(R.b03Ports([armor,...ports.slice(0,3)]).pct,10);const p=R.b03Ports([armor,...ports]);assert.equal(p.ports,4);assert.equal(p.pct,20);assert.equal(p.modules.length,4)});
+test('B03 diagonal modules excluded',()=>{assert.equal(R.b03Ports([armor,mod('A06',1,1)]).pct,0)});
+test('B03 adjacent crystal mana cap',()=>{const gems=[[2,1],[3,1],[4,1],[5,2],[5,3]].map(([x,y])=>it('juwel',x,y,{kind:'juwel'}));assert.equal(R.b03Ports([armor,...gems]).mana,4)});
+test('A01 insufficient combined resources fail closed',()=>assert.equal(R.hexManaPlan(4,1,['feuer','frost']),null));
+test('A01 charge consumption preserves remaining order',()=>{const p=R.hexManaPlan(2,0,['feuer','frost','blitz']);assert.equal(p.pay,0);assert.equal(p.remaining.join(','),'blitz')});
+test('A02 cannot consume unaffordable optional boost',()=>{const p=R.hexCostPlan({cost:2,mana:2,overload:75});assert.equal(p.pay,2);assert.equal(p.useOverload,false);assert.equal(p.mul,1)});
+test('Combined network cost transaction never overdraws',()=>{let checks=0;for(let cost=0;cost<=6;cost++)for(let mana=0;mana<=6;mana++)for(let q=0;q<=3;q++)for(let paid=0;paid<6;paid++)for(const closed of [false,true])for(const b03 of [false,true])for(const overload of [0,50,75]){const charges=['feuer','frost','blitz'].slice(0,q),p=R.hexCostPlan({cost,mana,charges,linked:true,closed,networkPaid:paid,b03,overload});if(p){assert.ok(p.pay>=0&&p.pay<=mana);assert.ok(p.used>=0&&p.used<=q);assert.equal(p.remaining.length+p.used,q);assert.ok(p.mul>=1&&p.mul<=2.1875)}checks++}console.log('Resource grid cases: '+checks)});
+console.log(n+' wave 5b tests');
