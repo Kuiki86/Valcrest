@@ -1,5 +1,5 @@
 {
-  "version": "0.10",
+  "version": "0.11",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -356,7 +356,7 @@
     ],
     "notes": "No inferred passages between sites. Vertical links require terrain and story validation."
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open.",
   "districtBounds": [
     {
       "district": "hain",
@@ -1662,9 +1662,14 @@
         135,
         105
       ],
-      "surfaceElevation_m": null
+      "surfaceElevation_m": 95.3,
+      "bottomElevation_m": 65.3,
+      "cityCenter": [
+        809.4,
+        281.1
+      ]
     },
-    "status": "schematic; verify drainage and actual elevations before navigation"
+    "status": "provisional lake elevation and 30 m depth; basin, drainage and outlet not verified"
   },
   "districtLayouts": [
     {
@@ -4813,7 +4818,7 @@
           725
         ]
       ],
-      "absoluteElevation_m": null
+      "absoluteElevation_m": 22
     },
     "sewerAccess": {
       "id": "GOS-028",
@@ -4980,421 +4985,561 @@
         "id": "K",
         "x": 495,
         "y": 255,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 97.3,
+        "elevation_m": 97.3
       },
       {
         "id": "T",
         "x": 500,
         "y": 410,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 63.3,
+        "elevation_m": 63.3
       },
       {
         "id": "G",
         "x": 500,
         "y": 590,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 35.6,
+        "elevation_m": 35.6
       },
       {
         "id": "H",
         "x": 500,
         "y": 690,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 18.6,
+        "elevation_m": 18.6
       },
       {
         "id": "P",
         "x": 500,
         "y": 800,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 5.6,
+        "elevation_m": 5.6
       },
       {
         "id": "A",
         "x": 825,
         "y": 342,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 80,
+        "elevation_m": 80
       },
       {
         "id": "M",
         "x": 825,
         "y": 585,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 26,
+        "elevation_m": 26
       },
       {
         "id": "E",
         "x": 825,
         "y": 690,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 13.7,
+        "elevation_m": 13.7
       },
       {
         "id": "Q",
         "x": 825,
         "y": 875,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 1.1,
+        "elevation_m": 1.1
       },
       {
         "id": "W",
         "x": 310,
         "y": 590,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 38,
+        "elevation_m": 38
       },
       {
         "id": "S",
         "x": 180,
         "y": 590,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 37.1,
+        "elevation_m": 37.1
       },
       {
         "id": "B",
         "x": 40,
         "y": 725,
-        "level": 1
+        "level": 1,
+        "groundElevation_m": 18.3,
+        "elevation_m": 22
       },
       {
         "id": "C",
         "x": 330,
         "y": 725,
-        "level": 1
+        "level": 1,
+        "groundElevation_m": 16.3,
+        "elevation_m": 22
       },
       {
         "id": "L",
         "x": 40,
         "y": 775,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 13.1,
+        "elevation_m": 13.1
       },
       {
         "id": "R",
         "x": 330,
         "y": 775,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 10.7,
+        "elevation_m": 10.7
       },
       {
         "id": "F",
         "x": 310,
         "y": 325,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 72.5,
+        "elevation_m": 72.5
       },
       {
         "id": "I",
         "x": 310,
         "y": 410,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 59.5,
+        "elevation_m": 59.5
       },
       {
         "id": "J",
         "x": 680,
         "y": 250,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 100.1,
+        "elevation_m": 100.1
       },
       {
         "id": "U",
         "x": 680,
         "y": 345,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 76.7,
+        "elevation_m": 76.7
       },
       {
         "id": "V",
         "x": 680,
         "y": 585,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 31.7,
+        "elevation_m": 31.7
       },
       {
         "id": "X",
         "x": 340,
         "y": 775,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 10.4,
+        "elevation_m": 10.4
       },
       {
         "id": "Y",
         "x": 350,
         "y": 875,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 4.2,
+        "elevation_m": 4.2
       },
       {
         "id": "Z",
         "x": 960,
         "y": 875,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 0.9,
+        "elevation_m": 0.9
       },
       {
         "id": "N",
         "x": 315,
         "y": 250,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 86.6,
+        "elevation_m": 86.6
       },
       {
         "id": "O",
         "x": 495,
         "y": 265,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 93.2,
+        "elevation_m": 93.2
       },
       {
         "id": "D",
         "x": 500,
         "y": 275,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 88.9,
+        "elevation_m": 88.9
       },
       {
         "id": "AA",
         "x": 825,
         "y": 355,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 75.1,
+        "elevation_m": 75.1
       },
       {
         "id": "AB",
         "x": 310,
         "y": 690,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 22.4,
+        "elevation_m": 22.4
       },
       {
         "id": "AC",
         "x": 340,
         "y": 725,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 16,
+        "elevation_m": 16
       },
       {
         "id": "AD",
         "x": 500,
         "y": 420,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 61.9,
+        "elevation_m": 61.9
       },
       {
         "id": "Z-tempel-1",
         "x": 435,
         "y": 340,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 73.9,
+        "elevation_m": 73.9
       },
       {
         "id": "Z-tempel-2",
         "x": 575,
         "y": 340,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 71.1,
+        "elevation_m": 71.1
       },
       {
         "id": "Z-tempel-3",
         "x": 325,
         "y": 340,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 70.6,
+        "elevation_m": 70.6
       },
       {
         "id": "Z-tempel-4",
         "x": 325,
         "y": 400,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 61.6,
+        "elevation_m": 61.6
       },
       {
         "id": "Z-tempel-5",
         "x": 575,
         "y": 400,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 62.7,
+        "elevation_m": 62.7
       },
       {
         "id": "Z-gildenring-1",
         "x": 430,
         "y": 590,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 36.8,
+        "elevation_m": 36.8
       },
       {
         "id": "Z-gildenring-2",
         "x": 325,
         "y": 590,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 37.8,
+        "elevation_m": 37.8
       },
       {
         "id": "Z-gildenring-3",
         "x": 575,
         "y": 590,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 34,
+        "elevation_m": 34
       },
       {
         "id": "Z-gildenring-4",
         "x": 325,
         "y": 680,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 23.7,
+        "elevation_m": 23.7
       },
       {
         "id": "Z-gildenring-5",
         "x": 430,
         "y": 455,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 57.4,
+        "elevation_m": 57.4
       },
       {
         "id": "Z-steinbezirk-1",
         "x": 40,
         "y": 445,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 49.3,
+        "elevation_m": 49.3
       },
       {
         "id": "Z-steinbezirk-2",
         "x": 160,
         "y": 445,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 49,
+        "elevation_m": 49
       },
       {
         "id": "Z-steinbezirk-3",
         "x": 40,
         "y": 565,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 39,
+        "elevation_m": 39
       },
       {
         "id": "Z-steinbezirk-4",
         "x": 160,
         "y": 565,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 38.9,
+        "elevation_m": 38.9
       },
       {
         "id": "Z-steinbezirk-5",
         "x": 40,
         "y": 680,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 24.7,
+        "elevation_m": 24.7
       },
       {
         "id": "Z-messing-1",
         "x": 690,
         "y": 460,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 46.6,
+        "elevation_m": 46.6
       },
       {
         "id": "Z-messing-2",
         "x": 830,
         "y": 460,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 37.8,
+        "elevation_m": 37.8
       },
       {
         "id": "Z-messing-3",
         "x": 690,
         "y": 580,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 32,
+        "elevation_m": 32
       },
       {
         "id": "Z-messing-4",
         "x": 830,
         "y": 580,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 26.2,
+        "elevation_m": 26.2
       },
       {
         "id": "Z-messing-5",
         "x": 690,
         "y": 680,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 17.5,
+        "elevation_m": 17.5
       },
       {
         "id": "Z-hain-1",
         "x": 40,
         "y": 190,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 79.5,
+        "elevation_m": 79.5
       },
       {
         "id": "Z-hain-2",
         "x": 165,
         "y": 190,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 84,
+        "elevation_m": 84
       },
       {
         "id": "Z-hain-3",
         "x": 40,
         "y": 315,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 62.8,
+        "elevation_m": 62.8
       },
       {
         "id": "Z-hain-4",
         "x": 165,
         "y": 315,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 66.8,
+        "elevation_m": 66.8
       },
       {
         "id": "Z-gosse-1",
         "x": 40,
         "y": 765,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 13.8,
+        "elevation_m": 13.8
       },
       {
         "id": "Z-gosse-2",
         "x": 40,
         "y": 865,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 7.3,
+        "elevation_m": 7.3
       },
       {
         "id": "Z-gosse-3",
         "x": 190,
         "y": 865,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 6.8,
+        "elevation_m": 6.8
       },
       {
         "id": "Z-gosse-4",
         "x": 40,
         "y": 950,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 4,
+        "elevation_m": 4
       },
       {
         "id": "Z-hafen-1",
         "x": 350,
         "y": 795,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 9,
+        "elevation_m": 9
       },
       {
         "id": "Z-hafen-2",
         "x": 580,
         "y": 795,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 5.1,
+        "elevation_m": 5.1
       },
       {
         "id": "Z-hafen-3",
         "x": 760,
         "y": 795,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 4.9,
+        "elevation_m": 4.9
       },
       {
         "id": "Z-hafen-4",
         "x": 350,
         "y": 885,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 3.6,
+        "elevation_m": 3.6
       },
       {
         "id": "Z-hafen-5",
         "x": 580,
         "y": 885,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 0.7,
+        "elevation_m": 0.7
       },
       {
         "id": "Z-kronhuegel-1",
         "x": 330,
         "y": 207,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 98,
+        "elevation_m": 98
       },
       {
         "id": "Z-kronhuegel-2",
         "x": 330,
         "y": 260,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 85.9,
+        "elevation_m": 85.9
       },
       {
         "id": "Z-kronhuegel-3",
         "x": 450,
         "y": 265,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 94.7,
+        "elevation_m": 94.7
       },
       {
         "id": "Z-kronhuegel-4",
         "x": 556,
         "y": 265,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 91.2,
+        "elevation_m": 91.2
       },
       {
         "id": "Z-kronhuegel-5",
         "x": 315,
         "y": 65,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 112,
+        "elevation_m": 112
       },
       {
         "id": "Z-arkanum-1",
         "x": 695,
         "y": 333,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 81.6,
+        "elevation_m": 81.6
       },
       {
         "id": "Z-arkanum-2",
         "x": 695,
         "y": 355,
-        "level": 0
+        "level": 0,
+        "groundElevation_m": 75.1,
+        "elevation_m": 75.1
       }
     ],
     "edges": [
@@ -5404,7 +5549,14 @@
         "to": "O",
         "kind": "road",
         "road": "RD-001",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 30,
+          "rise_m": -4.1,
+          "signedGrade_pct": -13.7,
+          "targetMaxGrade_pct": 10,
+          "status": "steep_alignment_review"
+        }
       },
       {
         "id": "RD-001-2",
@@ -5412,7 +5564,14 @@
         "to": "D",
         "kind": "stairs",
         "road": "RD-001",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 33.5,
+          "rise_m": -4.3,
+          "signedGrade_pct": -12.8,
+          "targetMaxGrade_pct": 60,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-001-3",
@@ -5420,7 +5579,14 @@
         "to": "T",
         "kind": "road",
         "road": "RD-001",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 405,
+          "rise_m": -25.6,
+          "signedGrade_pct": -6.3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-001-4",
@@ -5428,7 +5594,14 @@
         "to": "AD",
         "kind": "road",
         "road": "RD-001",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 30,
+          "rise_m": -1.4,
+          "signedGrade_pct": -4.7,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-001-5",
@@ -5436,7 +5609,14 @@
         "to": "G",
         "kind": "road",
         "road": "RD-001",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 510,
+          "rise_m": -26.3,
+          "signedGrade_pct": -5.2,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-002-1",
@@ -5444,7 +5624,14 @@
         "to": "J",
         "kind": "road",
         "road": "RD-002",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 555.2,
+          "rise_m": 2.8,
+          "signedGrade_pct": 0.5,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-002-2",
@@ -5452,7 +5639,14 @@
         "to": "U",
         "kind": "terrace_bridge",
         "road": "RD-002",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 285,
+          "rise_m": -23.4,
+          "signedGrade_pct": -8.2,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-002-3",
@@ -5460,7 +5654,14 @@
         "to": "A",
         "kind": "road",
         "road": "RD-002",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 435.1,
+          "rise_m": 3.3,
+          "signedGrade_pct": 0.8,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-003-1",
@@ -5468,7 +5669,14 @@
         "to": "F",
         "kind": "path",
         "road": "RD-003",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 225.5,
+          "rise_m": -14.1,
+          "signedGrade_pct": -6.3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-003-2",
@@ -5476,7 +5684,14 @@
         "to": "I",
         "kind": "road",
         "road": "RD-003",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 255,
+          "rise_m": -13,
+          "signedGrade_pct": -5.1,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-003-3",
@@ -5484,7 +5699,14 @@
         "to": "T",
         "kind": "road",
         "road": "RD-003",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 570,
+          "rise_m": 3.8,
+          "signedGrade_pct": 0.7,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-004-1",
@@ -5492,7 +5714,14 @@
         "to": "W",
         "kind": "road",
         "road": "RD-004",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 390,
+          "rise_m": 0.9,
+          "signedGrade_pct": 0.2,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-004-2",
@@ -5500,7 +5729,14 @@
         "to": "G",
         "kind": "road",
         "road": "RD-004",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 570,
+          "rise_m": -2.4,
+          "signedGrade_pct": -0.4,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-004-3",
@@ -5508,7 +5744,14 @@
         "to": "H",
         "kind": "road",
         "road": "RD-004",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 300,
+          "rise_m": -17,
+          "signedGrade_pct": -5.7,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-004-4",
@@ -5516,7 +5759,14 @@
         "to": "P",
         "kind": "road",
         "road": "RD-004",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 330,
+          "rise_m": -13,
+          "signedGrade_pct": -3.9,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-005-1",
@@ -5524,7 +5774,14 @@
         "to": "AA",
         "kind": "road",
         "road": "RD-005",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 39,
+          "rise_m": -4.9,
+          "signedGrade_pct": -12.6,
+          "targetMaxGrade_pct": 6,
+          "status": "steep_alignment_review"
+        }
       },
       {
         "id": "RD-005-2",
@@ -5532,7 +5789,14 @@
         "to": "M",
         "kind": "road",
         "road": "RD-005",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 690,
+          "rise_m": -49.1,
+          "signedGrade_pct": -7.1,
+          "targetMaxGrade_pct": 6,
+          "status": "steep_alignment_review"
+        }
       },
       {
         "id": "RD-005-3",
@@ -5540,7 +5804,14 @@
         "to": "E",
         "kind": "road",
         "road": "RD-005",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 315,
+          "rise_m": -12.3,
+          "signedGrade_pct": -3.9,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-005-4",
@@ -5548,7 +5819,14 @@
         "to": "Q",
         "kind": "road",
         "road": "RD-005",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 555,
+          "rise_m": -12.6,
+          "signedGrade_pct": -2.3,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-006-1",
@@ -5556,7 +5834,14 @@
         "to": "AB",
         "kind": "road",
         "road": "RD-006",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 492,
+          "rise_m": -14.7,
+          "signedGrade_pct": -3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-006-2",
@@ -5564,7 +5849,14 @@
         "to": "B",
         "kind": "ramp",
         "road": "RD-006",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 816.8,
+          "rise_m": -0.4,
+          "signedGrade_pct": 0,
+          "targetMaxGrade_pct": 8,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-006-3",
@@ -5572,7 +5864,14 @@
         "to": "C",
         "kind": "bridge_deck",
         "road": "RD-006",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 870,
+          "rise_m": 0,
+          "signedGrade_pct": 0,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-006-4",
@@ -5580,7 +5879,14 @@
         "to": "AC",
         "kind": "ramp",
         "road": "RD-006",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 30,
+          "rise_m": -6,
+          "signedGrade_pct": -20,
+          "targetMaxGrade_pct": 8,
+          "status": "steep_alignment_review"
+        }
       },
       {
         "id": "RD-006-5",
@@ -5588,7 +5894,14 @@
         "to": "X",
         "kind": "road",
         "road": "RD-006",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 150,
+          "rise_m": -5.6,
+          "signedGrade_pct": -3.7,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-006-6",
@@ -5596,7 +5909,14 @@
         "to": "P",
         "kind": "road",
         "road": "RD-006",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 485.8,
+          "rise_m": -4.8,
+          "signedGrade_pct": -1,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-007-1",
@@ -5604,7 +5924,14 @@
         "to": "Q",
         "kind": "quay",
         "road": "RD-007",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 1425,
+          "rise_m": -3.1,
+          "signedGrade_pct": -0.2,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "RD-007-2",
@@ -5612,7 +5939,14 @@
         "to": "Z",
         "kind": "quay",
         "road": "RD-007",
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 405,
+          "rise_m": -0.2,
+          "signedGrade_pct": 0,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "LN-01",
@@ -5620,7 +5954,14 @@
         "to": "L",
         "kind": "stairs",
         "road": null,
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 150,
+          "rise_m": -8.9,
+          "signedGrade_pct": -5.9,
+          "targetMaxGrade_pct": 60,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "LN-02",
@@ -5628,7 +5969,14 @@
         "to": "R",
         "kind": "stairs",
         "road": null,
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 150,
+          "rise_m": -11.3,
+          "signedGrade_pct": -7.5,
+          "targetMaxGrade_pct": 60,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "LN-03",
@@ -5636,7 +5984,14 @@
         "to": "R",
         "kind": "alley",
         "road": null,
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 870,
+          "rise_m": -2.4,
+          "signedGrade_pct": -0.3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "LN-04",
@@ -5644,7 +5999,14 @@
         "to": "X",
         "kind": "alley",
         "road": null,
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 30,
+          "rise_m": -0.3,
+          "signedGrade_pct": -1,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "LN-05",
@@ -5652,7 +6014,14 @@
         "to": "Y",
         "kind": "road",
         "road": null,
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 503.1,
+          "rise_m": -1.4,
+          "signedGrade_pct": -0.3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "LN-06",
@@ -5660,7 +6029,14 @@
         "to": "Q",
         "kind": "road",
         "road": null,
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 1000.6,
+          "rise_m": -4.5,
+          "signedGrade_pct": -0.4,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "LN-07",
@@ -5668,7 +6044,14 @@
         "to": "V",
         "kind": "road",
         "road": null,
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 540.2,
+          "rise_m": -3.9,
+          "signedGrade_pct": -0.7,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "LN-08",
@@ -5676,7 +6059,14 @@
         "to": "M",
         "kind": "road",
         "road": null,
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 435,
+          "rise_m": -5.7,
+          "signedGrade_pct": -1.3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "LN-10",
@@ -5684,7 +6074,14 @@
         "to": "N",
         "kind": "road",
         "road": null,
-        "status": "draft_not_navigable"
+        "status": "draft_not_navigable",
+        "terrainDraft": {
+          "horizontalDistance_m": 540.2,
+          "rise_m": -10.7,
+          "signedGrade_pct": -2,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-tempel-1",
@@ -5695,7 +6092,14 @@
         "status": "draft_not_navigable",
         "district": "tempel",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 286.6,
+          "rise_m": 10.6,
+          "signedGrade_pct": 3.7,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-tempel-2",
@@ -5706,7 +6110,14 @@
         "status": "draft_not_navigable",
         "district": "tempel",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 307.8,
+          "rise_m": 7.8,
+          "signedGrade_pct": 2.5,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-tempel-3",
@@ -5717,7 +6128,14 @@
         "status": "draft_not_navigable",
         "district": "tempel",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 565.4,
+          "rise_m": 7.3,
+          "signedGrade_pct": 1.3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-tempel-4",
@@ -5728,7 +6146,14 @@
         "status": "draft_not_navigable",
         "district": "tempel",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 525.9,
+          "rise_m": -1.7,
+          "signedGrade_pct": -0.3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-tempel-5",
@@ -5739,7 +6164,14 @@
         "status": "draft_not_navigable",
         "district": "tempel",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 227,
+          "rise_m": -0.6,
+          "signedGrade_pct": -0.3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-gildenring-1",
@@ -5750,7 +6182,14 @@
         "status": "draft_not_navigable",
         "district": "gildenring",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 210,
+          "rise_m": 1.2,
+          "signedGrade_pct": 0.6,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-gildenring-2",
@@ -5761,7 +6200,14 @@
         "status": "draft_not_navigable",
         "district": "gildenring",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 525,
+          "rise_m": 2.2,
+          "signedGrade_pct": 0.4,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-gildenring-3",
@@ -5772,7 +6218,14 @@
         "status": "draft_not_navigable",
         "district": "gildenring",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 225,
+          "rise_m": -1.6,
+          "signedGrade_pct": -0.7,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-gildenring-4",
@@ -5783,7 +6236,14 @@
         "status": "draft_not_navigable",
         "district": "gildenring",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 590.4,
+          "rise_m": -11.9,
+          "signedGrade_pct": -2,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-gildenring-5",
@@ -5794,7 +6254,14 @@
         "status": "draft_not_navigable",
         "district": "gildenring",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 456.2,
+          "rise_m": 21.8,
+          "signedGrade_pct": 4.8,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-steinbezirk-1",
@@ -5805,7 +6272,14 @@
         "status": "draft_not_navigable",
         "district": "steinbezirk",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 604.7,
+          "rise_m": 12.2,
+          "signedGrade_pct": 2,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-steinbezirk-2",
@@ -5816,7 +6290,14 @@
         "status": "draft_not_navigable",
         "district": "steinbezirk",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 439.1,
+          "rise_m": 11.9,
+          "signedGrade_pct": 2.7,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-steinbezirk-3",
@@ -5827,7 +6308,14 @@
         "status": "draft_not_navigable",
         "district": "steinbezirk",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 426.6,
+          "rise_m": 1.9,
+          "signedGrade_pct": 0.4,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-steinbezirk-4",
@@ -5838,7 +6326,14 @@
         "status": "draft_not_navigable",
         "district": "steinbezirk",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 96,
+          "rise_m": 1.8,
+          "signedGrade_pct": 1.9,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-steinbezirk-5",
@@ -5849,7 +6344,14 @@
         "status": "draft_not_navigable",
         "district": "steinbezirk",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 499.3,
+          "rise_m": -12.4,
+          "signedGrade_pct": -2.5,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-messing-1",
@@ -5860,7 +6362,14 @@
         "status": "draft_not_navigable",
         "district": "messing",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 552,
+          "rise_m": 20.6,
+          "signedGrade_pct": 3.7,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-messing-2",
@@ -5871,7 +6380,14 @@
         "status": "draft_not_navigable",
         "district": "messing",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 375.3,
+          "rise_m": 11.8,
+          "signedGrade_pct": 3.1,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-messing-3",
@@ -5882,7 +6398,14 @@
         "status": "draft_not_navigable",
         "district": "messing",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 405.3,
+          "rise_m": 6,
+          "signedGrade_pct": 1.5,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-messing-4",
@@ -5893,7 +6416,14 @@
         "status": "draft_not_navigable",
         "district": "messing",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 21.2,
+          "rise_m": 0.2,
+          "signedGrade_pct": 0.9,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-messing-5",
@@ -5904,7 +6434,14 @@
         "status": "draft_not_navigable",
         "district": "messing",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 495.2,
+          "rise_m": -8.5,
+          "signedGrade_pct": -1.7,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-hain-1",
@@ -5915,7 +6452,14 @@
         "status": "draft_not_navigable",
         "district": "hain",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 905.6,
+          "rise_m": 7,
+          "signedGrade_pct": 0.8,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-hain-2",
@@ -5926,7 +6470,14 @@
         "status": "draft_not_navigable",
         "district": "hain",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 594.3,
+          "rise_m": 11.5,
+          "signedGrade_pct": 1.9,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-hain-3",
@@ -5937,7 +6488,14 @@
         "status": "draft_not_navigable",
         "district": "hain",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 810.6,
+          "rise_m": -9.7,
+          "signedGrade_pct": -1.2,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-hain-4",
@@ -5948,7 +6506,14 @@
         "status": "draft_not_navigable",
         "district": "hain",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 436,
+          "rise_m": -5.7,
+          "signedGrade_pct": -1.3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-gosse-1",
@@ -5959,7 +6524,14 @@
         "status": "draft_not_navigable",
         "district": "gosse",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 870.5,
+          "rise_m": 3.1,
+          "signedGrade_pct": 0.4,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-gosse-2",
@@ -5970,7 +6542,14 @@
         "status": "draft_not_navigable",
         "district": "gosse",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 910.9,
+          "rise_m": -3.4,
+          "signedGrade_pct": -0.4,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-gosse-3",
@@ -5981,7 +6560,14 @@
         "status": "draft_not_navigable",
         "district": "gosse",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 499.3,
+          "rise_m": -3.9,
+          "signedGrade_pct": -0.8,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-gosse-4",
@@ -5992,7 +6578,14 @@
         "status": "draft_not_navigable",
         "district": "gosse",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 1016.1,
+          "rise_m": -6.7,
+          "signedGrade_pct": -0.7,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-hafen-1",
@@ -6003,7 +6596,14 @@
         "status": "draft_not_navigable",
         "district": "hafen",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 450.2,
+          "rise_m": 3.4,
+          "signedGrade_pct": 0.8,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-hafen-2",
@@ -6014,7 +6614,14 @@
         "status": "draft_not_navigable",
         "district": "hafen",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 240.5,
+          "rise_m": -0.5,
+          "signedGrade_pct": -0.2,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-hafen-3",
@@ -6025,7 +6632,14 @@
         "status": "draft_not_navigable",
         "district": "hafen",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 780.1,
+          "rise_m": -0.7,
+          "signedGrade_pct": -0.1,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-hafen-4",
@@ -6036,7 +6650,14 @@
         "status": "draft_not_navigable",
         "district": "hafen",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 517.2,
+          "rise_m": -2,
+          "signedGrade_pct": -0.4,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-hafen-5",
@@ -6047,7 +6668,14 @@
         "status": "draft_not_navigable",
         "district": "hafen",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 350.2,
+          "rise_m": -4.9,
+          "signedGrade_pct": -1.4,
+          "targetMaxGrade_pct": 6,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-kronhuegel-1",
@@ -6058,7 +6686,14 @@
         "status": "draft_not_navigable",
         "district": "kronhuegel",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 515.5,
+          "rise_m": 0.7,
+          "signedGrade_pct": 0.1,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-kronhuegel-2",
@@ -6069,7 +6704,14 @@
         "status": "draft_not_navigable",
         "district": "kronhuegel",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 495.2,
+          "rise_m": -11.4,
+          "signedGrade_pct": -2.3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-kronhuegel-3",
@@ -6080,7 +6722,14 @@
         "status": "draft_not_navigable",
         "district": "kronhuegel",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 138.3,
+          "rise_m": -2.6,
+          "signedGrade_pct": -1.9,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-kronhuegel-4",
@@ -6091,7 +6740,14 @@
         "status": "draft_not_navigable",
         "district": "kronhuegel",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 185.4,
+          "rise_m": -6.1,
+          "signedGrade_pct": -3.3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-kronhuegel-5",
@@ -6102,7 +6758,14 @@
         "status": "draft_not_navigable",
         "district": "kronhuegel",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 785.2,
+          "rise_m": 14.7,
+          "signedGrade_pct": 1.9,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-arkanum-1",
@@ -6113,7 +6776,14 @@
         "status": "draft_not_navigable",
         "district": "arkanum",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 390.9,
+          "rise_m": 1.6,
+          "signedGrade_pct": 0.4,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       },
       {
         "id": "ZA-arkanum-2",
@@ -6124,7 +6794,14 @@
         "status": "draft_not_navigable",
         "district": "arkanum",
         "geometryStatus": "corridor_only",
-        "requiresFootprintClearance": true
+        "requiresFootprintClearance": true,
+        "terrainDraft": {
+          "horizontalDistance_m": 391.9,
+          "rise_m": -4.9,
+          "signedGrade_pct": -1.3,
+          "targetMaxGrade_pct": 10,
+          "status": "endpoint_grade_ok"
+        }
       }
     ],
     "siteAccess": [
@@ -7601,5 +8278,148 @@
       "campuses": "Internal paths deferred to campus local map",
       "routing": "Disabled pending terrain, building footprints and entrance verification"
     }
+  },
+  "terrainProfile": {
+    "version": "0.1",
+    "status": "schematic_not_surveyed",
+    "scale_m_per_grid_unit": 3,
+    "datum": "harbor mean water level = 0 m",
+    "interpolation": "bilinear",
+    "grid": {
+      "x": [
+        0,
+        150,
+        300,
+        450,
+        600,
+        750,
+        900,
+        1000
+      ],
+      "y": [
+        0,
+        150,
+        300,
+        450,
+        600,
+        750,
+        900,
+        1000
+      ],
+      "elevation_m": [
+        [
+          92,
+          98,
+          112,
+          150,
+          145,
+          120,
+          115,
+          105
+        ],
+        [
+          84,
+          88,
+          103,
+          143,
+          135,
+          112,
+          104,
+          96
+        ],
+        [
+          63,
+          68,
+          76,
+          80,
+          76,
+          100,
+          92,
+          86
+        ],
+        [
+          49,
+          48,
+          53,
+          59,
+          55,
+          43,
+          35,
+          30
+        ],
+        [
+          36,
+          36,
+          37,
+          35,
+          32,
+          28,
+          21,
+          17
+        ],
+        [
+          15,
+          14,
+          13,
+          9,
+          7,
+          7,
+          6,
+          5
+        ],
+        [
+          5,
+          5,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "contourInterval_m": 10,
+    "highestGridPoint_m": 150,
+    "lowestGridPoint_m": 0,
+    "designRules": {
+      "districtBands": "legacy bands are indicative, transitions may fall outside bands; reconcile during terrain audit",
+      "grade": "endpoint estimate only; curves, intermediate grade and retaining walls not verified",
+      "bridge": "flat deck at 22 m provisional; ground clearance requires detailed cross section",
+      "water": "sea level 0; inland lake is separate basin",
+      "navigation": "disabled"
+    },
+    "reviewEdges": [
+      {
+        "id": "RD-001-1",
+        "grade": -13.7,
+        "status": "steep_alignment_review"
+      },
+      {
+        "id": "RD-005-1",
+        "grade": -12.6,
+        "status": "steep_alignment_review"
+      },
+      {
+        "id": "RD-005-2",
+        "grade": -7.1,
+        "status": "steep_alignment_review"
+      },
+      {
+        "id": "RD-006-4",
+        "grade": -20,
+        "status": "steep_alignment_review"
+      }
+    ]
   }
 }
