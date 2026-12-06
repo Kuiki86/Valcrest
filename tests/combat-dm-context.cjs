@@ -1,0 +1,13 @@
+"use strict";
+const A=require("node:assert/strict"), E=require("../data/combat-environment.js"), D=require("../data/combat-dm-context.js");
+const actor={x:1,y:2,actions:2};
+const tiles=Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)}));
+const state={tiles,round:2,objects:[E.instantiate("table",2,2,"table1"),{...E.instantiate("crate",0,2,"secret"),hidden:true}, {...E.instantiate("mirror",4,4,"mirror"),discovered:false}, {...E.instantiate("barrel",1,3,"barrel"),hp:0,state:"destroyed"}],zones:[{x:1,y:2,type:"fire",duration:2},{x:1,y:2,type:"electric",duration:2,hidden:true}]};
+const before=JSON.stringify(state);
+const c=D.build(state,actor);
+A.equal(c.o.length,2);A.ok(c.o.find(o=>o.i==="table1").a.includes("overturn"));A.deepEqual(c.o.find(o=>o.i==="barrel").a,[]);A.equal(c.o.find(o=>o.i==="barrel").c,0);A.equal(c.z.length,1);A.equal(c.h.length,1);A.equal(c.h[0].damage,2);
+A.ok(!D.prompt(state,actor).includes('"secret"'));A.ok(!D.prompt(state,actor).includes('"mirror"'));
+A.equal(D.build(state,{...actor,actions:0}).o.find(o=>o.i==="table1").a.length,0);
+A.deepEqual(D.build(state,actor,{maxObjects:1,maxZones:0}).more,[1,1]);
+A.equal(JSON.stringify(state),before);A.throws(()=>D.build(state,actor,{maxObjects:101}));
+console.log("Combat DM context passed");
