@@ -321,6 +321,16 @@ const candidates=[
     ],
     "loot": "ruestung",
     "tier": "elite"
+  },
+  {
+    "id": "IX-D06",
+    "price": 37500,
+    "rarity": 4,
+    "shops": [
+      "arkan"
+    ],
+    "loot": "werkzeug",
+    "tier": "boss"
   }
 ];
 const ids=candidates.map(x=>x.id);
