@@ -26,7 +26,7 @@ hasAll('R9.4 same-origin cross-tab save safety',[
 ]);
 hasAll('deliberate save loads rebase conflict tracking',[
  'vcSaveBases.delete(lkey(U.slot||1));migrate();',
- 'function migrate(){persistMigrate();vcSaveBaseline('
+ 'function migrate(){persistMigrate();geoKnowledgeSync();vcSaveBaseline('
 ]);
 check('all main-only image assets still available',()=>{
  for(const basename of ['inventory_slot_empty.webp','inventory_slot_synergy.webp']){

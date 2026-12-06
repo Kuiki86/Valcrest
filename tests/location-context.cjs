@@ -47,3 +47,28 @@ assert.equal(reveal.districtSummary({'HAF-001':'rumored'},adult).hafen.rumored,1
 assert(!registry.locations.some(x=>/^GIL-0(4[3-9]|5[0-2])$/.test(x.id)));
 assert(!api.syncState({}, {casinoKnown:'true'}).discovered.includes('GIL-053'));
 assert(!api.select({district:'gildenring',state:api.syncState({}, {casinoKnown:true})}).some(x=>x.id==='GIL-053'));
+
+{
+ const base={district:'arkanum',kind:'free',mapDiscovery:{'ARK-013':'visited'}};
+ const select=(text,extra={})=>api.selectDemand({...base,text,...extra});
+ assert.deepEqual(select('Ich trinke einen Heiltrank'),[]);
+ assert.deepEqual(select('Ich schlafe'),[]);
+ assert.deepEqual(select('Ich greife an',{kind:'combat'}),[]);
+ const libraries=select('Ich suche eine Bibliothek');
+ assert(libraries.length>0&&libraries.length<=4);
+ assert.equal(libraries.find(x=>x.id==='ARK-013').k,1);
+ assert(libraries.some(x=>x.k===0));
+ assert(!select('ARK-042').length);
+ assert(!select('ARK-042',{mapDiscovery:{'ARK-042':'visited'}}).length);
+ assert.equal(select('ARK-042',{state:{discovered:['ARK-042']},mapDiscovery:{'ARK-042':'discovered'}})[0].k,1);
+ assert.equal(select('ARK-013',{state:{blocked:['ARK-013']}})[0].b,1);
+ assert.equal(api.promptDemand({...base,text:'Ich schlafe'}),'');
+ assert(html.includes('api.promptDemand({district:S.loc,kind:a?.kind'));
+}
+
+{
+ const s=(text,extra={})=>api.selectDemand({district:'arkanum',kind:'free',text,...extra});
+ for(const q of ['Ich lese Bücher','Ich repariere meine Werkstatt','Ich kaufe einen Heiltrank','Ich schlafe']) assert.equal(s(q).length,0);
+ assert.equal(s('Ich erkunde die Stadt').length,4);
+ for(const l of registry.locations){const ctx={district:l.district,kind:'free',text:l.id,mature:true,mapDiscovery:{[l.id]:'visited'}};const found=api.selectDemand(ctx).some(x=>x.id===l.id&&x.k===1);assert.equal(found,l.visibility==='public'&&l.revealMode!=='event',l.id);}
+}
