@@ -1,0 +1,20 @@
+name: Combat 2 foundation
+on:
+  pull_request:
+    paths:
+      - 'data/combat-*.js'
+      - 'data/locations/registry.json'
+      - 'tests/combat-*.cjs'
+      - '.github/workflows/combat-2.yml'
+  push:
+    branches: ['combat/**']
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/combat-environment.cjs
+      - run: node tests/combat-tactical.cjs
