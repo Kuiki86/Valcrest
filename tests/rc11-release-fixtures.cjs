@@ -1,0 +1,211 @@
+'use strict';
+// Independent, explicit approval fixture. Never derive allowed IDs from production flags.
+const candidates=[
+  {
+    "id": "IX-A12",
+    "price": 4000,
+    "rarity": 2,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "normal"
+  },
+  {
+    "id": "IX-B14",
+    "price": 8000,
+    "rarity": 2,
+    "shops": [
+      "ruestung"
+    ],
+    "loot": "ruestung",
+    "tier": "normal"
+  },
+  {
+    "id": "IX-B19",
+    "price": 23000,
+    "rarity": 3,
+    "shops": [
+      "ruestung",
+      "arkan"
+    ],
+    "loot": "ruestung",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-A04",
+    "price": 32500,
+    "rarity": 4,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "boss"
+  },
+  {
+    "id": "IX-B23",
+    "price": 55000,
+    "rarity": 4,
+    "shops": [
+      "arkan"
+    ],
+    "loot": "ruestung",
+    "tier": "boss"
+  },
+  {
+    "id": "IX-C22",
+    "price": 16000,
+    "rarity": 3,
+    "shops": [
+      "arkan"
+    ],
+    "loot": "werkzeug",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-C23",
+    "price": 13000,
+    "rarity": 3,
+    "shops": [
+      "arkan"
+    ],
+    "loot": "werkzeug",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-A11",
+    "price": 8500,
+    "rarity": 3,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-A20",
+    "price": 4000,
+    "rarity": 2,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "normal"
+  },
+  {
+    "id": "IX-B01",
+    "price": 6000,
+    "rarity": 2,
+    "shops": [
+      "ruestung"
+    ],
+    "loot": "ruestung",
+    "tier": "normal"
+  },
+  {
+    "id": "IX-B16",
+    "price": 20000,
+    "rarity": 3,
+    "shops": [
+      "ruestung"
+    ],
+    "loot": "ruestung",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-A05",
+    "price": 9000,
+    "rarity": 3,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-A07",
+    "price": 4000,
+    "rarity": 2,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "normal"
+  },
+  {
+    "id": "IX-A15",
+    "price": 5000,
+    "rarity": 2,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "normal"
+  },
+  {
+    "id": "IX-A17",
+    "price": 3500,
+    "rarity": 2,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "normal"
+  },
+  {
+    "id": "IX-B06",
+    "price": 16000,
+    "rarity": 3,
+    "shops": [
+      "ruestung"
+    ],
+    "loot": "ruestung",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-B07",
+    "price": 15000,
+    "rarity": 3,
+    "shops": [
+      "ruestung"
+    ],
+    "loot": "ruestung",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-B12",
+    "price": 17000,
+    "rarity": 3,
+    "shops": [
+      "ruestung"
+    ],
+    "loot": "ruestung",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-B13",
+    "price": 21000,
+    "rarity": 3,
+    "shops": [
+      "ruestung"
+    ],
+    "loot": "ruestung",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-C05",
+    "price": 15000,
+    "rarity": 3,
+    "shops": [
+      "arkan"
+    ],
+    "loot": "werkzeug",
+    "tier": "elite"
+  }
+];
+const ids=candidates.map(x=>x.id);
+const sortedIds=[...ids].sort();
+const shopIds=shop=>candidates.filter(x=>x.shops.includes(shop)).map(x=>x.id).sort();
+const lootIds=type=>candidates.filter(x=>x.loot===type).map(x=>x.id).sort();
+const routes=Object.fromEntries(candidates.map(x=>[x.id,{shops:x.shops,type:x.loot,min:x.rarity,rank:x.rarity-2,price:x.price}]));
+module.exports={candidates,ids,sortedIds,shopIds,lootIds,routes};
