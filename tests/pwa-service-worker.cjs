@@ -50,7 +50,15 @@ async function run(name,engine,options){
   await page.evaluate(async()=>{window.__oldController=navigator.serviceWorker.controller;const r=await navigator.serviceWorker.getRegistration();await r.update();});
   await page.waitForFunction(async key=>(await caches.keys()).includes(key)&&!(await caches.keys()).includes('vc-'+ 'a'.repeat(40)),'vc-'+builds[1]);
   await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration();return r.active?.state==='activated'&&!r.installing&&!r.waiting&&navigator.serviceWorker.controller===r.active&&navigator.serviceWorker.controller!==window.__oldController;});
-  assert.equal(await workerBuild(),'vc-'+builds[1]);
+  // The registration may report activation before the client's message routing settles.
+  const deadline=Date.now()+15000;
+  let observed;
+  do{
+   observed=await workerBuild();
+   if(observed==='vc-'+builds[1])break;
+   await new Promise(resolve=>setTimeout(resolve,150));
+  }while(Date.now()<deadline);
+  assert.equal(observed,'vc-'+builds[1],'Client must communicate with the new worker before loading new media');
   const media=await read('/img/test.webp');
   if(media!=='asset-1')console.error('Media diagnostic',JSON.stringify({media,hits:[...hits],cache:await page.evaluate(async()=>{const out={};for(const key of await caches.keys()){const cache=await caches.open(key);const hit=await cache.match('/img/test.webp');out[key]=hit?await hit.text():null;}return out;})}));
   assert.equal(media,'asset-1');
