@@ -30,4 +30,5 @@ jobs:
       - run: node tests/combat-reaction-bridge.cjs
       - run: node tests/combat-hazards.cjs
       - run: node tests/combat-interaction-bridge.cjs
+      - run: node tests/combat-enemy-tactics.cjs
       - run: node tests/rc11-combat-simulation.cjs 60 --expanded
