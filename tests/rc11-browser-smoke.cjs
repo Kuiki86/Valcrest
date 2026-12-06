@@ -23,7 +23,7 @@ const {chromium}=require('playwright');
    await page.locator('[data-a="create"]').first().waitFor({timeout:30000});
    assert.equal(await page.locator('[data-a="create"]').count(),3);
    assert.equal(await page.evaluate(()=>window.VC_RC11.ids.length),108);
-   assert.deepEqual(await page.evaluate(()=>window.VC_RC11.ids.filter(id=>window.VC_RC11.canAcquire(id)).sort()),['IX-A04','IX-A12','IX-B14','IX-B19','IX-B23','IX-C22','IX-C23']);
+   assert.deepEqual(await page.evaluate(()=>window.VC_RC11.ids.filter(id=>window.VC_RC11.canAcquire(id)).sort()),['IX-A04','IX-A11','IX-A12','IX-A20','IX-B01','IX-B14','IX-B16','IX-B19','IX-B23','IX-C22','IX-C23']);
    await page.locator('[data-a="create"]').first().click();
    await page.getByRole('heading',{name:'Dein Held'}).waitFor();
    assert.deepEqual(errors,[]);
@@ -213,7 +213,7 @@ const {chromium}=require('playwright');
    assert.deepEqual(errors,[]);
    console.log('PASS closed RC11 network preview and placement '+JSON.stringify(viewport));
    // Exercise actual production release; no rules interception.
-   assert.deepEqual(await page.evaluate(()=>VC_RC11.ids.filter(id=>VC_RC11.canAcquire(id)).sort()),['IX-A04','IX-A12','IX-B14','IX-B19','IX-B23','IX-C22','IX-C23']);
+   assert.deepEqual(await page.evaluate(()=>VC_RC11.ids.filter(id=>VC_RC11.canAcquire(id)).sort()),['IX-A04','IX-A11','IX-A12','IX-A20','IX-B01','IX-B14','IX-B16','IX-B19','IX-B23','IX-C22','IX-C23']);
    assert.deepEqual(await page.evaluate(()=>window.__vcTest.releaseB19Routes()),{shop:'IX-B14',wrongShop:'IX-A12',loot:'IX-B14',lowLoot:'IX-B14'});
    await page.evaluate(()=>window.__vcTest.releaseB19Shop());
    const b19Before=await page.evaluate(()=>window.__vcTest.state());
