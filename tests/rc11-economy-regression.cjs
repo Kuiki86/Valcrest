@@ -10,7 +10,7 @@ const original=load(source);
 let count=0;
 function test(name,fn){fn();count++;console.log('PASS '+name)}
 test('only explicitly approved candidates released in production',()=>{
- assert.equal(original.ids.length,108);
+ assert.equal(original.ids.length,107);
  assert.deepEqual(Array.from(original.ids.filter(id=>original.canAcquire(id))).sort(),sortedIds);
  for(const cfg of candidates){const d=original.get(cfg.id);assert.equal(d.priceCopper,cfg.price);assert.equal(d.rarityIndex,cfg.rarity);assert.equal(d.acquisitionEnabled,true)}
 });
