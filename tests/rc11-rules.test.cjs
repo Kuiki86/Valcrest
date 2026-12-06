@@ -6,7 +6,7 @@ const R=globalThis.VC_RC11;
 let n=0;
 function test(name,fn){fn();n++;console.log('PASS '+name)}
 const it=(def,x,y,extra={})=>({def,uid:def+':'+x+':'+y,x,y,placed:true,cells:[[0,0]],...extra});
-test('108 unique entries with explicit release list',()=>{assert.equal(R.ids.length,108);assert.equal(new Set(R.ids).size,108);assert.deepEqual(Array.from(R.ids.filter(id=>R.canAcquire(id))).sort(),sortedIds)});
+test('107 unique base entries with explicit release list and deferred twins',()=>{assert.equal(R.ids.length,107);assert.equal(new Set(R.ids).size,107);assert.ok(!R.ids.includes('IX-D07'));assert.equal(R.canAcquire('IX-D07'),false);assert.deepEqual(Array.from(R.ids.filter(id=>R.canAcquire(id))).sort(),sortedIds)});
 test('B01 canonical armor',()=>{assert.equal(R.lamellar.ac,4);assert.equal(R.lamellar.priceCopper,6000);assert.equal(R.lamellar.automaticRarityAC,0)});
 test('passive deduplication',()=>{const a=it('IX-B07',0,0);assert.equal(R.passiveModifiers([a,a,{...a,uid:'b',placed:false}]).length,1);assert.equal(R.passiveEffects(a.def).elRes.frost,25)});
 test('A19 cooldown',()=>{const ctx={combat:'x',round:1,ownIni:5,enemyIni:10,root:'a',manual:true,legal:true,committed:true};const a=R.doubleAttack(null,ctx);assert.ok(a);assert.equal(R.doubleAttack(a,{...ctx,round:3,root:'b'}),null);assert.ok(R.doubleAttack(a,{...ctx,round:4,root:'b'}))});
