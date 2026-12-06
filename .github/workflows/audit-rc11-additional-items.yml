@@ -1,0 +1,25 @@
+name: Audit additional RC11 item archives
+on:
+  push:
+    branches: ['assets/rc11-additional-item-import']
+    paths: ['.github/workflows/audit-rc11-additional-items.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import zipfile, re, hashlib
+          from pathlib import Path
+          for p in [Path('asset_uploads/Valcrest_RC11_Upload_01_Itemgrafiken.zip'),Path('Valcrest_RC11_Atlas01-06_24_Items.zip')]:
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  print('ARCHIVE',p)
+                  for n in z.namelist():
+                      if n.lower().endswith(('.webp','.png','.jpg')):
+                          b=z.read(n)
+                          print(n,len(b),hashlib.sha256(b).hexdigest())
+          PY
