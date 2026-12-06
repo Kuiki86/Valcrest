@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.6",
+  "version": "1.7",
   "status": "approved_names_pending_geography_and_audit",
   "districts": [
     {
@@ -4564,6 +4564,138 @@
       "source": "approved_conversation",
       "placement": "pending",
       "notes": "Verbindung des geheimen Bordells zum Hafen; Frauenschmuggel. Keine bestätigte Verbindung zu den Grauen."
+    },
+    {
+      "id": "GIL-043",
+      "name": "Zum Goldenen Schicksal",
+      "district": "gildenring",
+      "visibility": "public",
+      "type": "casino",
+      "adult": true,
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "near": "GIL-001",
+      "publicNotes": "Kasino am Großen Platz des Handels; nur fiktive Spielwährung. Glücksspielregeln noch nicht implementiert."
+    },
+    {
+      "id": "GIL-044",
+      "name": "Große Spielhalle",
+      "district": "gildenring",
+      "visibility": "restricted",
+      "type": "room",
+      "adult": true,
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "parent": "GIL-043"
+    },
+    {
+      "id": "GIL-045",
+      "name": "Rad des Schicksals",
+      "district": "gildenring",
+      "visibility": "restricted",
+      "type": "attraction",
+      "adult": true,
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "parent": "GIL-043"
+    },
+    {
+      "id": "GIL-046",
+      "name": "Hextech-Spielautomaten",
+      "district": "gildenring",
+      "visibility": "restricted",
+      "type": "attraction",
+      "adult": true,
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "parent": "GIL-043"
+    },
+    {
+      "id": "GIL-047",
+      "name": "Goldener Salon",
+      "district": "gildenring",
+      "visibility": "restricted",
+      "type": "room",
+      "adult": true,
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "parent": "GIL-043"
+    },
+    {
+      "id": "GIL-048",
+      "name": "Bar des Goldenen Schicksals",
+      "district": "gildenring",
+      "visibility": "restricted",
+      "type": "room",
+      "adult": true,
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "parent": "GIL-043"
+    },
+    {
+      "id": "GIL-049",
+      "name": "Private Spielzimmer",
+      "district": "gildenring",
+      "visibility": "restricted",
+      "type": "room",
+      "adult": true,
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "parent": "GIL-043"
+    },
+    {
+      "id": "GIL-050",
+      "name": "Bühne des Goldenen Schicksals",
+      "district": "gildenring",
+      "visibility": "restricted",
+      "type": "room",
+      "adult": true,
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "parent": "GIL-043"
+    },
+    {
+      "id": "GIL-051",
+      "name": "Schatzgewölbe des Goldenen Schicksals",
+      "district": "gildenring",
+      "visibility": "restricted",
+      "type": "room",
+      "adult": true,
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "parent": "GIL-043"
+    },
+    {
+      "id": "GIL-052",
+      "name": "Geheimes Hinterzimmer des Goldenen Schicksals",
+      "district": "gildenring",
+      "visibility": "secret",
+      "type": "room",
+      "adult": true,
+      "coordinates": null,
+      "level": null,
+      "source": "approved_conversation",
+      "placement": "pending",
+      "parent": "GIL-043",
+      "secretNotes": "Verbotene Wetten auf Arenakämpfe."
     }
   ],
   "connections": [
@@ -4852,6 +4984,7 @@
   "notes": [
     "No coordinates guessed. Review visibility is not public until approved. Secret knowledge must be withheld from player output and excluded from ordinary DM retrieval.",
     "Branns Esse district assignment provisional; ambiguous story places and duplicate candidates require review.",
-    "Public repository: secrets are narrative secrecy, not access control."
+    "Public repository: secrets are narrative secrecy, not access control.",
+    "Casino location approved; subareas restricted by default pending access rules. No gambling mechanics implemented."
   ]
 }

@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const registry=require('../data/locations/registry.json'),api=require('../data/locations/dm-context.js');
+const ids=registry.locations.map(x=>x.id);assert.equal(new Set(ids).size,ids.length);
+const p=(district,text='',mature=false)=>api.prompt({district,text,mature});
+assert(p('gildenring','Zum Goldenen Schicksal',true).includes('GIL-043'));
+assert(!p('gildenring','Zum Goldenen Schicksal').includes('GIL-043'));
+assert(!p('gildenring','Geheimes Hinterzimmer',true).includes('GIL-052'));
+assert(!p('arkanum','See der sieben Siegel',true).includes('Katakomben'));
+assert(p('arkanum','See der sieben Siegel').includes('30 Meter'));
+assert(!p('hafen','Zur Roten Laterne').includes('HAF-001'));
+assert(p('hafen','Zur Roten Laterne',true).includes('HAF-001'));
+assert(!p('gildenring','Midnight Obscura',true).includes('GIL-042'));
+assert(api.prompt({district:'gildenring',text:'Midnight Obscura',activeEvents:['GIL-042']}).includes('GIL-042'));
+for(const d of registry.districts){const selected=api.select({district:d.id,mature:true});assert(selected.length<=12);for(const x of selected){const row=registry.locations.find(y=>y.id===x.id);assert.equal(row.district,d.id);assert.equal(row.visibility,'public');}}
+assert.equal(p('invalid'),'');
+const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+assert(html.includes('src="data/locations/dm-context.js"'));assert(html.includes('+vioDM(a)+geoLocationDM(a)}'));
+assert(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('data/locations/dm-context.js'));
+console.log('Location context tests passed');
