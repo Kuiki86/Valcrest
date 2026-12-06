@@ -357,7 +357,7 @@
           2
         ]
       ],
-      "contract": "Angrenzende Heil-/Manatränke +20% Wirkung; Bomben +15% Schaden; Giftphialen +10 Pp Vergiftung; erster manuell benutzter Trank 10% nicht verbraucht.",
+      "contract": "Angrenzende Heil-/Manatränke +20% Wirkung; Bomben +15% Schaden; Angrenzende Giftphialen: 10% Chance auf einen zusätzlichen Giftstapel bei erfolgreicher Vergiftung; erster manuell benutzter Trank 10% nicht verbraucht.",
       "release": false
     },
     {
