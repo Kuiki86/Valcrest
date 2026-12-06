@@ -724,6 +724,19 @@ button.pri:disabled,.tut-b:disabled{opacity:.5}
 .gt .vc-terrain-wasser{width:96%;height:94%;transform:translate(-50%,-50%);z-index:0}
 .gt:has(.vc-terrain-object:not([hidden])) i{visibility:hidden}
 .gt .vc-ground[hidden],.gt .vc-terrain-object[hidden]{display:none}
+.gt .vc-c2-object{position:absolute;inset:0;pointer-events:none;z-index:3;display:flex;align-items:center;justify-content:center}
+.gt .vc-c2-object .vc-terrain-object{z-index:0}
+.gt .vc-c2-label{position:absolute;bottom:2px;left:2px;right:2px;font-size:clamp(7px,1.8vw,10px);line-height:1.1;color:#ffe4ae;text-shadow:0 1px 3px #000;background:#181514d9;border-radius:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2;text-align:center}
+.gt .vc-c2-fallback{font-size:clamp(10px,2.4vw,16px);font-weight:bold;background:#252b30e6;border:1px solid #aa9365;border-radius:5px;padding:3px;max-width:85%;overflow:hidden;color:#f1ddba}
+.gt .vc-c2-object.is-dead{opacity:.55}
+.gt .vc-c2-object.is-damaged img{filter:saturate(.6) brightness(.8)}
+.gt .vc-c2-object.is-disabled img{filter:grayscale(1) brightness(.6)}
+.gt .vc-c2-object.is-frozen img{filter:sepia(.25) hue-rotate(155deg) saturate(1.7)}
+.gt .vc-c2-effect{position:absolute;inset:3%;z-index:1;pointer-events:none;border-radius:12%;border:1px solid var(--c2-color);background:var(--c2-fill)}
+.gt .vc-c2-effect img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.65}
+.gt .vc-c2-badges{position:absolute;top:2px;right:2px;left:2px;z-index:5;pointer-events:none;display:flex;justify-content:flex-end;gap:2px;flex-wrap:wrap}
+.gt .vc-c2-badges b{font-size:9px;line-height:1.2;padding:1px 2px;background:#151515dc;color:#fff;border:1px solid var(--c2-color);border-radius:3px}
+
 </style>
 <style id="vc-adaptive-inventory-css" data-vc-release-source>
 /* Character and backpack share one gold frame; size against the actual column. */
@@ -1370,6 +1383,7 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/combat-dm-context.js" data-vc-release-source></script>
 <script src="data/combat-creative-context.js" data-vc-release-source></script>
 <script src="data/combat-creative-action.js" data-vc-release-source></script>
+<script src="data/combat-visual.js" data-vc-release-source></script>
 <script src="data/sq.js" data-vc-release-source></script>
 <script src="data/pz.js" data-vc-release-source></script>
 <script src="data/dm-v2-shadow.js" data-vc-release-source></script>
@@ -4096,7 +4110,7 @@ function startCombat(list,lighting=null){list=list.map(x=>{const k=bossKey(x,x.t
  if(ini<foeIni&&!endCheck()){clog('Die Gegner sind schneller.');enemyTurn();if(!endCheck())heroTurnStart()}
  U.view='story'}
 const C=()=>S.combat;
-const cSnap=()=>{const c=C(),h=H();return{hp:h.hp,mp:h.mana,en:Object.fromEntries(c.en.map(e=>[e.id,e.hp])),pos:c.g?{h:[...c.g.h],cp:c.g.cp?[...c.g.cp]:null,e:Object.fromEntries(c.en.map(e=>[e.id,[e.x,e.y]])),t:{...c.g.t}}:null,ec:Object.fromEntries(c.en.map(e=>[e.id,Object.keys(e.cond||{}).filter(k=>e.cond[k]).join(',')])),hc:Object.keys(h.hc||{}).filter(k=>h.hc[k]).join(','),bf:c.buff&&c.buff.r>0?1:0,sh:c.shield||0}};
+const cSnap=()=>{const c=C(),h=H();return{hp:h.hp,mp:h.mana,en:Object.fromEntries(c.en.map(e=>[e.id,e.hp])),pos:c.g?{h:[...c.g.h],cp:c.g.cp?[...c.g.cp]:null,e:Object.fromEntries(c.en.map(e=>[e.id,[e.x,e.y]])),t:{...c.g.t},combat2:c.g.combat2?{objects:c.g.combat2.objects.map(o=>({...o})),zones:c.g.combat2.zones.map(z=>({...z}))}:null}:null,ec:Object.fromEntries(c.en.map(e=>[e.id,Object.keys(e.cond||{}).filter(k=>e.cond[k]).join(',')])),hc:Object.keys(h.hc||{}).filter(k=>h.hc[k]).join(','),bf:c.buff&&c.buff.r>0?1:0,sh:c.shield||0}};
 const cev=o=>{if(U.rec)(U.evq||(U.evq=[])).push(o)};
 const clog=t=>{C().log.push(t);if(C().log.length>60)C().log.shift();if(U.rec){U.rec.push({t,s:cSnap(),ev:U.evq||[]});U.evq=[]}};
 const alive=()=>C().en.filter(e=>e.hp>0&&(!C()._aoe||C()._aoe.has(e.id)));
@@ -5259,20 +5273,26 @@ function vcRoadLayout(raw,terrain){
  }
  return out;
 }
-function vcTerrainVisual(tr,x,y,roads,ground){
+function vcTerrainVisual(tr,x,y,roads,ground,arena){
  const k=x+','+y;const tile=roads?VC_ROADS[roads[k]||0]:ground?VC_TERRAIN.gras:null;
  const obj=tr==='deckung'?VC_TERRAIN.kiste:tr==='fass'?VC_TERRAIN.fass:tr==='wasser'?VC_TERRAIN.wasser:null;
  const img=(path,cls)=>path?'<img class="'+cls+'" src="'+path+'" alt="" draggable="false" aria-hidden="true">':'';
  const fallback=tr==='deckung'?'<i class="gd"></i>':tr==='fass'?'<i class="gf"></i>':'';
- return img(tile,'vc-ground')+fallback+img(obj,'vc-terrain-object vc-terrain-'+tr);
+ const V=globalThis.ValcrestCombatVisual;if(!arena||!V)return img(tile,'vc-ground')+fallback+img(obj,'vc-terrain-object vc-terrain-'+tr);
+ const v=V.cell(arena,x,y),colors={fire:['#ff8b38','#ff682b35','F'],ice:['#9fddff','#61bde83b','E'],electric:['#fff17a','#f7e44735','B'],arcaneDischarge:['#dca5ff','#b66aff35','A'],wet:['#66b8e4','#4697e435','N'],oil:['#e4bc6e','#35291880','Ö'],smoke:['#b8b8b8','#444a5260','R'],steam:['#e5e9ef','#e5e9ef40','D'],shards:['#c4edee','#b0d7e82b','S'],debris:['#ad9477','#68544435','T']};
+ const style=e=>'--c2-color:'+colors[e.type][0]+';--c2-fill:'+colors[e.type][1];
+ const fx=v.effects.map(e=>'<span class="vc-c2-effect" style="'+style(e)+'">'+img(e.asset&&VC_TERRAIN[e.asset],'vc-ground')+'</span>').join('');
+ const objects=v.objects.map(o=>'<span class="vc-c2-object'+(o.dead?' is-dead':'')+(o.damaged?' is-damaged':'')+(o.disabled?' is-disabled':'')+(o.state==='Gefroren'?' is-frozen':'')+'">'+(o.asset&&VC_TERRAIN[o.asset]?img(VC_TERRAIN[o.asset],'vc-terrain-object'+(o.type==='water'?' vc-terrain-wasser':'')):'<span class="vc-c2-fallback">'+esc(o.dead?'×':o.name.slice(0,3))+'</span>')+'<span class="vc-c2-label">'+esc(o.name)+(Number.isFinite(o.hp)?' · '+o.hp:'')+'</span></span>').join('');
+ const badges=v.effects.length?'<span class="vc-c2-badges">'+v.effects.map(e=>'<b style="'+style(e)+'">'+colors[e.type][2]+'</b>').join('')+'</span>':'';
+ return img(tile,'vc-ground')+fx+objects+badges;
 }
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.matches('.vc-ground,.vc-terrain-object'))e.target.hidden=true},true);
 
-function btBoard(c,t,P){const g=c.g,pos=P&&P.cur.pos?P.cur.pos:{h:g.h,cp:g.cp,e:Object.fromEntries(c.en.map(e=>[e.id,[e.x,e.y]])),t:g.t};const[hx,hy]=pos.h;
+function btBoard(c,t,P){const g=c.g,pos=P&&P.cur.pos?P.cur.pos:{h:g.h,cp:g.cp,e:Object.fromEntries(c.en.map(e=>[e.id,[e.x,e.y]])),t:g.t,combat2:g.combat2};const[hx,hy]=pos.h;
  const roads=vcRoadLayout(g.roadMasks,pos.t);const ground=S.loc==='hain';const reach=!P&&!c.moved&&!U.busy&&!c.charging?gReach(hx,hy,rc11MoveBudget(),'hero'):{};const ws=weaponsInBag(),maxReach=ws.some(w=>IT[w.def].tags.some(x=>['Fernwaffe','Feuerwaffe'].includes(x)))?9:ws.some(w=>IT[w.def].tags.includes('Stange'))?2:1;
  const tgtCells=t&&t.x!=null?eCells({x:(pos.e[t.id]||[t.x])[0],y:(pos.e[t.id]||[0,t.y])[1],sz:t.sz}):[];
- let tiles='';for(let y=0;y<GN;y++)for(let x=0;x<GN;x++){const tr=pos.t[gk(x,y)],r=reach[gk(x,y)]!=null,tg=tgtCells.some(([a,b])=>a===x&&b===y);
-  tiles+=`<${r?'button':'span'} class="gt${tr?' t-'+tr:''}${gMk(x,y)}${r?' mv':''}${tg?' tg':''}" style="${gPos(x,y)}"${r?` data-a="gmove" data-x="${x}" data-y="${y}" aria-label="Hierher bewegen (Feld ${x+1}/${y+1})"`:' aria-hidden="true"'}>${vcTerrainVisual(tr,x,y,roads,ground)}</${r?'button':'span'}>`}
+ let tiles='';for(let y=0;y<GN;y++)for(let x=0;x<GN;x++){const tr=pos.t[gk(x,y)],r=reach[gk(x,y)]!=null,tg=tgtCells.some(([a,b])=>a===x&&b===y);const v=pos.combat2&&globalThis.ValcrestCombatVisual?.cell(pos.combat2,x,y);const detail=v?[...v.objects.map(o=>o.name+' '+o.state+(Number.isFinite(o.hp)?' · '+o.hp+' LP':'')),...v.effects.map(e=>e.name+' · '+e.duration+' Runden')].join('; '):'';
+  tiles+=`<${r?'button':'span'} class="gt${tr?' t-'+tr:''}${gMk(x,y)}${r?' mv':''}${tg?' tg':''}" style="${gPos(x,y)}"${r?` data-a="gmove" data-x="${x}" data-y="${y}" aria-label="Hierher bewegen (Feld ${x+1}/${y+1})${detail?' · '+esc(detail):''}"`:detail?` role="img" aria-label="${esc(detail)}"`:' aria-hidden="true"'}${detail?` title="${esc(detail)}"`:''}>${vcTerrainVisual(tr,x,y,roads,ground,pos.combat2)}</${r?'button':'span'}>`}
  const toks=c.en.filter(e=>(e.hp>0||(P&&P.cur.en[e.id]>0))&&e.x!=null).map(e=>{const p=pos.e[e.id]||[e.x,e.y],hp=P?Math.max(0,P.cur.en[e.id]??e.hp):e.hp,pc=clamp(hp/e.max,0,1),img=foeImg(e),inR=dHero(e)<=maxReach;
   return`<button class="bt-tok bt-foe${e.sz>1?' big':''}${t&&e.id===t.id?' tg':''}${inR?' inr':''}" style="${gPos(p[0],p[1],e.sz)};z-index:${10+p[0]+p[1]+(e.sz||1)}" data-a="tgt" data-id="${e.id}" data-max="${e.max}" data-sz="${e.sz||1}" aria-label="${esc(e.name)}, ${hp} von ${e.max} LP, ${dHero(e)} Felder entfernt${t&&e.id===t.id?', Ziel':''}">${img?`<span class="bt-img" style="background-image:url('${img}')"></span>`:`<span class="bt-img bt-ph">${esc(e.name.slice(0,1))}</span>`}<span class="bt-mini" data-hp="${e.id}"><i style="width:${pc*100}%;background:${hpCol(pc)}"></i></span>${e.charging?'<b class="bt-warn-i">⚡</b>':''}<span class="bt-tgt" aria-hidden="true">▼</span></button>`}).join('');
  const por=heroPor(),cpn=COMP()&&pos.cp?`<span class="bt-tok cp" style="${gPos(pos.cp[0],pos.cp[1])};z-index:${10+pos.cp[0]+pos.cp[1]}" id="btCp" aria-label="Begleiter ${esc(COMP().n)}">${avatar(COMP().n,34)}</span>`:'';
