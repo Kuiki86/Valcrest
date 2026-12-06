@@ -1,0 +1,39 @@
+name: Audit new robe uploads
+on:
+  push:
+    branches: ['assets/rc11-new-robes-audit']
+    paths: ['.github/workflows/audit-new-robes.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Inspect archives and existing assets
+        run: |
+          python - <<'PY'
+          import zipfile, hashlib, io
+          from pathlib import Path
+          from PIL import Image
+          paths=[Path('Valcrest_RC11_Roben_Atlas07-11.zip'),Path('Valcrest_Rothaarige_Roben_Atlas07-11.zip'),Path('Valcrest_RC11_Bruenette_Roben_25-40_1024x1536_Lossless_Teil01.zip'),Path('Valcrest_RC11_Bruenette_Roben_41-44_1024x1536_Lossless_Teil02.zip')]
+          existing={}
+          for p in Path('img').glob('*'):
+              if p.is_file(): existing.setdefault(hashlib.sha256(p.read_bytes()).hexdigest(),[]).append(str(p))
+          for p in paths:
+              print('ARCHIVE',p)
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  for n in z.namelist():
+                      if n.endswith('/'): continue
+                      b=z.read(n)
+                      if n.lower().endswith(('.webp','.png','.jpg','.jpeg')):
+                          with Image.open(io.BytesIO(b)) as im:
+                              im.load()
+                              alpha=im.getchannel('A').getextrema() if 'A' in im.getbands() else None
+                              sha=hashlib.sha256(b).hexdigest()
+                              print('IMAGE',n,im.format,im.size,im.mode,'ALPHA',alpha,'SHA',sha,'EXISTING',existing.get(sha,[]))
+                      elif n.lower().endswith(('.md','.csv','.json','.txt')):
+                          print('MANIFEST',n,b.decode('utf-8',errors='replace')[:24000])
+          PY
