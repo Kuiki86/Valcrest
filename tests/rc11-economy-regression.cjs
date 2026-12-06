@@ -4,47 +4,34 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..');
 const source=fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8');
 const host=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const candidates=[
- {id:'IX-B14',price:8000,shop:'ruestung',loot:'ruestung',rarity:2,tier:'normal'},
- {id:'IX-A12',price:4000,shop:'hextech',loot:'werkzeug',rarity:2,tier:'normal'},
- {id:'IX-B19',price:23000,shop:'arkan',loot:'ruestung',rarity:3,tier:'elite'},
- {id:'IX-B23',price:55000,shop:'arkan',loot:'ruestung',rarity:4,tier:'boss'},
- {id:'IX-A04',price:32500,shop:'hextech',loot:'werkzeug',rarity:4,tier:'boss'},
- {id:'IX-C22',price:16000,shop:'arkan',loot:'werkzeug',rarity:3,tier:'elite'},
- {id:'IX-C23',price:13000,shop:'arkan',loot:'werkzeug',rarity:3,tier:'elite'},
- {id:'IX-A11',price:8500,shop:'hextech',loot:'werkzeug',rarity:3,tier:'elite'},
- {id:'IX-A20',price:4000,shop:'hextech',loot:'werkzeug',rarity:2,tier:'normal'},
- {id:'IX-B01',price:6000,shop:'ruestung',loot:'ruestung',rarity:2,tier:'normal'},
- {id:'IX-B16',price:20000,shop:'ruestung',loot:'ruestung',rarity:3,tier:'elite'}
-];
+const {candidates,ids,sortedIds,shopIds,lootIds}=require('./rc11-release-fixtures.cjs');
 function load(src){const scope={};vm.runInNewContext(src,scope,{filename:'rc11-rules.js'});return scope.VC_RC11}
 const original=load(source);
 let count=0;
 function test(name,fn){fn();count++;console.log('PASS '+name)}
-const ids=candidates.map(x=>x.id);
 test('only explicitly approved candidates released in production',()=>{
  assert.equal(original.ids.length,108);
- assert.deepEqual(Array.from(original.ids.filter(id=>original.canAcquire(id))).sort(),['IX-A04','IX-A11','IX-A12','IX-A20','IX-B01','IX-B14','IX-B16','IX-B19','IX-B23','IX-C22','IX-C23']);
+ assert.deepEqual(Array.from(original.ids.filter(id=>original.canAcquire(id))).sort(),sortedIds);
  for(const cfg of candidates){const d=original.get(cfg.id);assert.equal(d.priceCopper,cfg.price);assert.equal(d.rarityIndex,cfg.rarity);assert.equal(d.acquisitionEnabled,true)}
 });
-test('production routes admit only eleven released items',()=>{
+test('production routes admit only twenty released items',()=>{
  for(const cfg of candidates){
-  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'shop',shop:cfg.shop,registered:ids})).sort(),cfg.shop==='hextech'?['IX-A04','IX-A11','IX-A12','IX-A20']:cfg.shop==='ruestung'?['IX-B01','IX-B14','IX-B16','IX-B19']:['IX-B19','IX-B23','IX-C22','IX-C23']);
-  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'loot',type:cfg.loot,rarity:4,tier:'boss',registered:ids})).sort(),cfg.loot==='ruestung'?['IX-B01','IX-B14','IX-B16','IX-B19','IX-B23']:['IX-A04','IX-A11','IX-A12','IX-A20','IX-C22','IX-C23']);
-  assert.equal(original.acquisitionPick({channel:'shop',shop:cfg.shop,registered:ids},()=>0),cfg.shop==='hextech'?'IX-A12':cfg.shop==='ruestung'?'IX-B14':'IX-B19');
+  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'shop',shop:cfg.shops[0],registered:ids})).sort(),shopIds(cfg.shops[0]));
+  assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'loot',type:cfg.loot,rarity:4,tier:'boss',registered:ids})).sort(),lootIds(cfg.loot));
+  assert.equal(original.acquisitionPick({channel:'shop',shop:cfg.shops[0],registered:ids},()=>0),cfg.shops[0]==='hextech'?'IX-A12':cfg.shops[0]==='ruestung'?'IX-B14':'IX-B19');
  }
 });
 // All approved candidates are already enabled; do not mutate source text.
 const R=original;
-test('catalog contains only eleven configured IDs',()=>{
+test('catalog contains only twenty configured IDs',()=>{
  for(const id of original.ids)assert.equal(R.canAcquire(id),ids.includes(id),id);
 });
 test('shop routing enforces merchant type and registration',()=>{
  for(const cfg of candidates){
-  const pool=R.acquisitionCandidates({channel:'shop',shop:cfg.shop,registered:[cfg.id]});
+  const pool=R.acquisitionCandidates({channel:'shop',shop:cfg.shops[0],registered:[cfg.id]});
   assert.equal(pool.length,1);assert.equal(pool[0],cfg.id);
   assert.equal(R.acquisitionCandidates({channel:'shop',shop:'markt',registered:[cfg.id]}).length,0);
-  assert.equal(R.acquisitionCandidates({channel:'shop',shop:cfg.shop,registered:[]}).length,0);
+  assert.equal(R.acquisitionCandidates({channel:'shop',shop:cfg.shops[0],registered:[]}).length,0);
  }
 });
 test('loot rarity and enemy rank restrictions do not leak',()=>{
@@ -135,7 +122,7 @@ function rng(seed){let x=seed>>>0;return()=>((x=(Math.imul(x,1664525)+1013904223
 const N=40000;
 test('shop and loot simulation stays conditional 15% / 10%',()=>{
  for(const cfg of candidates){
-  const shop={channel:'shop',shop:cfg.shop,registered:[cfg.id]};
+  const shop={channel:'shop',shop:cfg.shops[0],registered:[cfg.id]};
   const loot={channel:'loot',type:cfg.loot,rarity:cfg.rarity,tier:cfg.tier,registered:[cfg.id]};
   for(const [channel,ctx,target,seed] of [['shop',shop,.15,113],['loot',loot,.10,907]]){
    const random=rng(seed+cfg.price);let hits=0;

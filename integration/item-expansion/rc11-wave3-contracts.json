@@ -1,0 +1,282 @@
+{
+  "wave": 3,
+  "baseline": "1535b2242075a902394757ab9213f1bfd0e2fbca",
+  "items": [
+    {
+      "id": "A05",
+      "name": "Arkaner Impulshandschuh",
+      "priceCopper": 9000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "contract": "Nach erster eigener Elementarkombination nächster angrenzender Nahkampfwaffentreffer einmalig +1W6 Arkan.",
+      "release": false
+    },
+    {
+      "id": "A07",
+      "name": "Kinetischer Beschleuniger",
+      "priceCopper": 4000,
+      "rarity": 2,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "contract": "Nach freiwilliger Bewegung mindestens 2 Felder nächster angrenzender Nahkampfwaffentreffer +3 Schaden einmal/Kampf.",
+      "release": false
+    },
+    {
+      "id": "A15",
+      "name": "Glutkompressor",
+      "priceCopper": 5000,
+      "rarity": 2,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "contract": "Erster eigener Brennend-Schaden +2.",
+      "release": false
+    },
+    {
+      "id": "A17",
+      "name": "Vitalitätsinjektor",
+      "priceCopper": 3500,
+      "rarity": 2,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "contract": "Erster manuell benutzter angrenzender Heiltrank entfernt Blutung.",
+      "release": false
+    },
+    {
+      "id": "B06",
+      "name": "Panzer des Aschenritters",
+      "priceCopper": 16000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "contract": "+20% Feuerresistenz; +15% Schaden gegen Brennende; Nahkampftreffer erlitten 20% Angreifer brennt; angrenzende magische Feueritems je +5% Brennend max20.",
+      "release": false
+    },
+    {
+      "id": "B07",
+      "name": "Gletscherpanzer",
+      "priceCopper": 15000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "contract": "+25% Frostresistenz; 15% Nahkampfangreifer Nass; Frost gegen Unterkühlte +15%; -1 Initiative.",
+      "release": false
+    },
+    {
+      "id": "B12",
+      "name": "Gewand der Morgenröte",
+      "priceCopper": 17000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "contract": "+20% Schattenresistenz; +15% Lichtschaden; erste eigene Blendung Schild 5; erster gegnerischer LP-Verlust 15% negativen Zustand entfernen.",
+      "release": false
+    },
+    {
+      "id": "B13",
+      "name": "Dornenpanzer des Blutbundes",
+      "priceCopper": 21000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "contract": "+20% Blutresistenz; +15% Blutmagieschaden; unter 50% LP weitere +10%; gegnerischer Nahkampftreffer mit LP-Verlust 20% Blutung beim Angreifer.",
+      "release": false
+    },
+    {
+      "id": "C05",
+      "name": "Flasche der unendlichen Leere",
+      "priceCopper": 15000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "contract": "+10% Leere; 10% +1 Mana bei vollständig abgewehrtem feindlichem Magieangriff; ohne orthogonalen Nachbarn weitere +10% Leere.",
+      "release": false
+    },
+    {
+      "id": "C07",
+      "name": "Niemals erlöschende Glut",
+      "priceCopper": 9000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "contract": "+10% Feuerresistenz und Brennend; entzündet geeignete Dinge außer Kampf, Wärmequelle; angrenzende Feuerwaffen/Feuerfolianten +5% Feuer.",
+      "release": false
+    }
+  ]
+}

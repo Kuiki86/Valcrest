@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [integration/rc11-release-waves, integration/rc11-wave2-candidates]
+    branches: [integration/rc11-release-waves, integration/rc11-wave2-candidates, integration/rc11-wave3]
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,3 +35,10 @@ jobs:
       - name: Economy host regression
         if: always()
         run: node tests/rc11-economy-host-integration.cjs
+
+      - name: Wave 3 acceptance
+        if: always()
+        run: node integration/item-expansion/rc11-wave3-acceptance.cjs
+      - name: Wave 3 combat reaction checks
+        if: always()
+        run: node integration/item-expansion/rc11-wave3-combat.cjs

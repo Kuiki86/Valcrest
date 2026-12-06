@@ -6,7 +6,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..');
 const rules=fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8');
 const host=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const ids=['IX-A04','IX-A11','IX-A12','IX-A20','IX-B01','IX-B14','IX-B16','IX-B19','IX-B23','IX-C22','IX-C23'];
+const {ids,shopIds,lootIds}=require('./rc11-release-fixtures.cjs');
 function load(src){const scope={};vm.runInNewContext(src,scope);return scope.VC_RC11}
 const locked=load(rules),released=locked;
 function extract(a,b){const i=host.indexOf(a),j=host.indexOf(b,i);assert.ok(i>=0&&j>i,a);return host.slice(i,j)}
@@ -31,7 +31,7 @@ test('production stock admits only released explicitly approved items on legal r
   const f=fixture(locked,{shop});
   for(let i=0;i<1000;i++){
    delete f.S.shops.demo;
-   assert.ok(f.shopStock('demo').every(it=>!ids.includes(it.def)||(shop==='hextech'?['IX-A04','IX-A11','IX-A12','IX-A20']:shop==='ruestung'?['IX-B01','IX-B14','IX-B16','IX-B19']:['IX-B19','IX-B23','IX-C22','IX-C23']).includes(it.def)));
+   assert.ok(f.shopStock('demo').every(it=>!ids.includes(it.def)||(shopIds(shop)).includes(it.def)));
   }
  }
 });
@@ -71,6 +71,6 @@ test('loot defaults and rarity gates remain effective',()=>{
 });
 test('production loot route excludes wrong categories',()=>{
  const f=fixture(locked,{rarity:4});
- for(let i=0;i<1000;i++)assert.ok(!['IX-B01','IX-B14','IX-B16','IX-B19','IX-B23'].includes(f.rollLoot('werkzeug','boss').def));
+ for(let i=0;i<1000;i++)assert.ok(!lootIds('ruestung').includes(f.rollLoot('werkzeug','boss').def));
 });
 console.log(n+' host economy integration tests passed');

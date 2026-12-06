@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'../..'),ctx={};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'),ctx);
+const R=ctx.VC_RC11,src=fs.readFileSync(path.join(root,'index.html'),'utf8'),contracts=require('./rc11-wave3-contracts.json');
+let count=0;function test(name,fn){fn();count++;console.log('PASS '+name)}
+const item=id=>({uid:id,def:'IX-'+id,placed:true});
+for(const c of contracts.items)test(c.id+' canonical contract',()=>{const d=R.get('IX-'+c.id);assert.equal(d.name,c.name);assert.equal(d.priceCopper,c.priceCopper);assert.equal(d.rarityIndex,c.rarity);assert.equal(JSON.stringify(d.rectangularFootprint),JSON.stringify(c.footprint));assert.equal(d.effects,c.contract)});
+test('B06 fire resistance',()=>assert.equal(R.passiveEffects('IX-B06').elRes.feuer,20));
+test('B06 burning damage modifier',()=>{assert.equal(R.armorDamageFactor([item('B06')],{element:'phys',conditions:{burning:1}}),1.15);assert.equal(R.armorDamageFactor([item('B06')],{element:'phys',conditions:{}}),1)});
+test('B12 passive light and shadow',()=>{const p=R.passiveEffects('IX-B12');assert.equal(p.elRes.schatten,20);assert.equal(p.elPct.licht,15)});
+test('B07 passive frost and initiative',()=>{const p=R.passiveEffects('IX-B07');assert.equal(p.elRes.frost,25);assert.equal(p.init,-1)});
+test('B13 blood threshold',()=>{assert.equal(R.armorDamageFactor([item('B13')],{element:'blut',spell:true,hp:5,maxHp:10}),1.15);assert.equal(R.armorDamageFactor([item('B13')],{element:'blut',spell:true,hp:4,maxHp:10}),1.25)});
+test('C05 base void modifier',()=>assert.equal(R.passiveEffects('IX-C05').elPct.leere,10));
+test('C07 passive fire and burn',()=>{const p=R.passiveEffects('IX-C07');assert.equal(p.elRes.feuer,10);assert.equal(p.dot.burning,10)});
+test('A05 manual melee and adjacency guard',()=>{assert.ok(src.includes("!rng&&X2.manual&&dHero(t)<=1&&c.rc11A05Ready&&!c.rc11A05"));assert.ok(src.includes("rc11Neighbors('A05').some(i=>i.uid===it.uid)"))});
+test('A07 movement and adjacency guard',()=>{assert.ok(src.includes("cheb(ox,oy,x,y)>=2"));assert.ok(src.includes("rc11Neighbors('A07').some(i=>i.uid===it.uid)"))});
+test('A15 source and once-per-combat guard',()=>assert.ok(src.includes("k==='burning'&&e.rc11OwnBurn&&!c.rc11A15")));
+test('A17 adjacent manual potion guard',()=>assert.ok(src.includes("S.combat&&!U.hexUse&&!C().rc11A17&&rc11Neighbors('A17')")));
+test('B12 first blindness shield guard',()=>assert.ok(src.includes("!pre.blinded&&e.cond.blinded&&!c.rc11B12")));
+console.log(count+' wave 3 checks: canonical contracts, pure rules and source wiring; combat behavior acceptance remains separate.');
