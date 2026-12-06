@@ -1,0 +1,16 @@
+"use strict";
+const A=require("node:assert/strict"),N=require("../data/combat-narration.js");
+const initial=N.create();
+let l=N.append(initial,[{type:"move",actorId:"hero",x:2,y:3},{type:"damage",targetId:"e1",damage:3},{type:"ignite",objectId:"hay"},{type:"damage",targetId:"secret",damage:9,hidden:true}]);
+A.equal(initial.entries.length,0);A.equal(l.entries.length,3);
+let r=N.route(l);A.equal(r.requestAI,false);A.equal(r.delta,null);A.equal(r.local.length,2);A.equal(r.cursor,3);
+A.equal(N.route(l,{after:3}).local.length,0);
+l=N.append(l,[{type:"bossPhase",targetId:"boss"},{type:"spread",objectId:"crate"}]);
+r=N.route(l,{after:3});A.equal(r.requestAI,true);A.deepEqual(r.delta.e.map(e=>e.k),["bph","spr"]);A.ok(!JSON.stringify(r.delta).includes("secret"));A.equal(r.cursor,5);
+A.equal(N.route(l,{after:3,allowAI:false}).requiresStoryFallback,true);
+A.equal(N.route(l,{after:3,allowAI:false}).delta,null);
+A.equal(N.route(l,{maxEvents:1}).delta.e[0].k,"bph");
+A.throws(()=>N.append(l,[{type:"invented"}]));
+let ordinary=N.create();for(let i=0;i<1000;i++)ordinary=N.append(ordinary,[{type:"attack"},{type:"damage",damage:2},{type:"move"}]);
+A.equal(N.route(ordinary).requestAI,false);A.equal(N.route(ordinary).delta,null);A.equal(ordinary.entries.length,3000);
+console.log("Engine-first event routing and 1000 ordinary action cycles passed");
