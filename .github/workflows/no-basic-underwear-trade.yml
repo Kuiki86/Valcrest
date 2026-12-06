@@ -1,0 +1,35 @@
+name: Block basic underwear trade
+on:
+  push:
+    branches: ['fix/no-basic-underwear-trade']
+    paths: ['.github/workflows/no-basic-underwear-trade.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b)
+          replace('function rollShops(){S.shops={}}',"const vcTradeItemAllowed=def=>def!=='uw_standard';\nfunction rollShops(){S.shops={}}")
+          replace('S.shops[d]=st}return S.shops[d]}','S.shops[d]=st}return S.shops[d]=S.shops[d].filter(it=>vcTradeItemAllowed(it.def))}')
+          replace("Object.keys(IT).filter(k=>IT[k]&&typeof IT[k].n==='string')","Object.keys(IT).filter(k=>vcTradeItemAllowed(k)&&IT[k]&&typeof IT[k].n==='string')")
+          replace('return ex.mkt[k]}\nfunction mktBuy','ex.mkt[k].L=ex.mkt[k].L.filter(x=>vcTradeItemAllowed(x.it.def));return ex.mkt[k]}\nfunction mktBuy')
+          replace('if(it.base||IT[it.def].curse&&!it.pure)', 'if(it.base||!vcTradeItemAllowed(it.def)||IT[it.def].curse&&!it.pure)')
+          replace("if(it.base){toast('Dein Grund-Untergewand behältst du.');return}","if(it.base||!vcTradeItemAllowed(it.def)){toast('Dieses Grund-Untergewand ist unverkäuflich.');return}")
+          replace('${shop?`<button class="sm" data-a="vcSellPreview">','${shop&&!it.base&&vcTradeItemAllowed(it.def)?`<button class="sm" data-a="vcSellPreview">')
+          replace('if(!it||IT[it.def]?.rc11&&!globalThis.VC_RC11?.canAcquire(it.def)', 'if(!it||!vcTradeItemAllowed(it.def)||IT[it.def]?.rc11&&!globalThis.VC_RC11?.canAcquire(it.def)')
+          p.write_text(s)
+          PY
+      - run: |
+          git add index.html
+          git -c user.name="Valcrest maintenance" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Exclude Hemdchen und Höschen from every merchant and sale"
+          git push origin HEAD:fix/no-basic-underwear-trade
