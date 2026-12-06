@@ -20,3 +20,5 @@ jobs:
       - run: node tests/combat-tactical.cjs
       - run: node tests/combat-elements.cjs
       - run: node tests/combat-interactions.cjs
+      - run: node tests/combat-extended.cjs
+      - run: node tests/combat-ai.cjs
