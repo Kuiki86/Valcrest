@@ -23,3 +23,14 @@ const fire={...state,zones:[{x:3,y:3,type:"fire",duration:2}]};
 const moves=AI.rank({...args,state:fire,profile:"soldier"}).filter(a=>a.type==="move");
 A.ok(moves.find(a=>a.x===3&&a.y===3).score<moves.find(a=>a.x===2&&a.y===2).score);
 console.log("Tactical AI tests passed");
+
+const barrier=[2,3,4].map(y=>E.instantiate("wall",3,y,"wall"+y));
+const detour=AI.rank({state:{...state,objects:barrier},actor,targets:[enemy],profile:"soldier"});
+A.ok(detour.some(a=>a.type==="move"&&a.x===2&&a.y===2));
+A.ok(!detour.some(a=>a.type==="move"&&a.x===3&&a.y===3));
+const spreadState={...state,objects:[E.instantiate("hay",3,3,"hay"),E.instantiate("crate",4,3,"crate")]};
+const fireAbility={id:"fire",element:"fire",range:4,cost:1,power:1};
+const options=AI.rank({state:spreadState,actor,targets:[enemy],profile:"mage",abilities:[fireAbility]});
+A.ok(options.some(a=>a.type==="element"&&a.action.x===3&&a.action.y===3&&a.score>0));
+A.equal(spreadState.objects[0].state,"intact");
+console.log("Detour and next-round reaction evaluation passed");
