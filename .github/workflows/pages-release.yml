@@ -47,12 +47,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
           for attempt in $(seq 1 12); do
-            if curl --max-time 15 -fsS "${SITE%/}/version.json?verify=$GITHUB_SHA" | python3 -c 'import json,os,sys; sys.exit(json.load(sys.stdin)["build"] != os.environ["GITHUB_SHA"])'; then
-              echo "Published release matches $GITHUB_SHA"
+            if curl --max-time 15 -fsS "${SITE%/}/version.json?verify=$GITHUB_SHA" -o "$tmp/version.json" &&
+               curl --max-time 30 -fsS "${SITE%/}/index.html?verify=$GITHUB_SHA" -o "$tmp/index.html" &&
+               curl --max-time 15 -fsS "${SITE%/}/sw.js?verify=$GITHUB_SHA" -o "$tmp/sw.js" &&
+               python3 -c 'import json,os,sys,pathlib; p=pathlib.Path(sys.argv[1]); s=os.environ["GITHUB_SHA"]; q=chr(39); sys.exit(not (json.loads((p/"version.json").read_text())["build"]==s and ("window.VC_BUILD="+q+s+q) in (p/"index.html").read_text() and ("const V="+q+"vc-"+s+q) in (p/"sw.js").read_text()))' "$tmp"; then
+              echo "All three published release files match $GITHUB_SHA"
               exit 0
             fi
             sleep 10
           done
-          echo "Published version could not be verified"
+          echo "Published release files are inconsistent or unavailable"
           exit 1
