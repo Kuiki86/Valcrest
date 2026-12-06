@@ -30,7 +30,7 @@ async function run(name,engine,options){
   const page=await context.newPage();
   const origin='http://127.0.0.1:'+server.address().port;
   await page.goto(origin+'/index.html');
-  await page.evaluate(async()=>{await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;});
+  await page.evaluate(async()=>{window.__vcRegistration=await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const workerBuild=()=>page.evaluate(()=>new Promise((resolve,reject)=>{const channel=new MessageChannel();const timer=setTimeout(()=>reject(Error('worker build handshake timeout')),5000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};navigator.serviceWorker.controller.postMessage('VC_BUILD_QUERY',[channel.port2]);}));
   assert.equal(await workerBuild(),'vc-'+builds[0]);
@@ -47,9 +47,9 @@ async function run(name,engine,options){
   offline=false;
   release=1;
   assert.equal(JSON.parse(await read('/version.json')).build,builds[1]);
-  await page.evaluate(async()=>{window.__oldController=navigator.serviceWorker.controller;const r=await navigator.serviceWorker.getRegistration();await r.update();});
+  await page.evaluate(async()=>{window.__oldController=navigator.serviceWorker.controller;const r=await navigator.serviceWorker.getRegistration(location.origin+'/')||window.__vcRegistration;await r.update();});
   await page.waitForFunction(async key=>(await caches.keys()).includes(key)&&!(await caches.keys()).includes('vc-'+ 'a'.repeat(40)),'vc-'+builds[1]);
-  await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration();return r.active?.state==='activated'&&!r.installing&&!r.waiting&&navigator.serviceWorker.controller===r.active&&navigator.serviceWorker.controller!==window.__oldController;});
+  await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration(location.origin+'/')||window.__vcRegistration;return r?.active?.state==='activated'&&!r.installing&&!r.waiting&&navigator.serviceWorker.controller===r.active&&navigator.serviceWorker.controller!==window.__oldController;});
   // The registration may report activation before the client's message routing settles.
   const deadline=Date.now()+15000;
   let observed;
