@@ -1118,7 +1118,8 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
  #modal.tut .tut-body {overscroll-behavior:contain}
 }
 </style>
-<style id="vc-ui-v2-inventory-correction" data-vc-release-source>
+<style id="vc-ui23-inventory-and-theme" data-vc-release-source>
+/* UI 2.3.1: inventory layout and approved theme activation. Original cascade order retained. */
 /* Keep the figure and wardrobe controls in one grid column, gear in another. */
 .figwrap {grid-template-columns:minmax(0,300px) minmax(0,1fr)}
 .vc-figure-preview {min-width:0;width:100%;max-width:300px;margin-inline:auto}
@@ -1129,17 +1130,15 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 .figslots {grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
 .figslots .fslot {min-width:0;overflow-wrap:anywhere}
 .vc-inventory-layout .vc-bag-layout {justify-content:center;flex-direction:column;align-items:center!important;gap:10px!important;min-width:0}
-.vc-inventory-layout .vc-selection-actions {flex:0 1 auto;width:100%;justify-content:center}
-.vc-inventory-layout .bag {gap:2.4px;padding:6.4px;box-sizing:border-box;max-width:100%;margin-inline:auto}
+.vc-inventory-layout .vc-selection-actions {flex:0 1 auto;justify-content:center}
+.vc-inventory-layout .bag {box-sizing:border-box;max-width:100%;margin-inline:auto}
 .vc-inventory-layout .bag .cell {box-sizing:border-box;min-width:0;min-height:0}
 .vc-inventory-layout.vc-adaptive-inventory .bag {--cs:calc(.8 * clamp(32px,min(calc((100cqw - 18px - (var(--cols,5) - 1)*3px)/var(--cols,5)),calc((100svh - 220px - (var(--rows,4) - 1)*3px)/var(--rows,4))),64px))}
 .vc-inventory-layout.vc-standalone-inventory .bag {--cs:calc(.8 * clamp(32px,calc((100cqw - 18px - (var(--cols,5) - 1)*3px)/var(--cols,5)),64px))}
 @media(max-width:560px){.figwrap {grid-template-columns:minmax(0,1fr)}}
-</style>
-<style id="vc-ui-v2-wardrobe-outside" data-vc-release-source>
+
 [data-vc-fold="wardrobe"]{margin-top:10px;box-sizing:border-box;min-width:0}
-</style>
-<style id="vc-ui-v2-inventory-final" data-vc-release-source>
+
 /* Keep wardrobe and equipment stacked in the left inventory column. */
 .vc-adaptive-inventory>section:first-of-type .figwrap{grid-template-columns:minmax(0,1fr)}
 .vc-adaptive-inventory>section:first-of-type .figslots{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1147,7 +1146,7 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 .figslots .fslot>.row{min-width:0;align-items:flex-start}
 .figslots .fslot>.row>svg{flex-shrink:0}
 .figslots .fslot>.row>span{min-width:0;overflow-wrap:break-word;word-break:normal}
-.figslots .vc-empty-equip{background-image:url('assets/ui_v2/inventory_slot_empty.webp');background-size:36px 36px;background-position:right 7px center;background-repeat:no-repeat;padding-right:48px}
+.figslots .vc-empty-equip{background-size:36px 36px;background-position:right 7px center;background-repeat:no-repeat;padding-right:48px}
 .vc-inventory-layout .vc-selection-actions{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0}
 .vc-selection-actions:empty{display:none}
 .vc-inline-item{width:100%;min-width:0}
@@ -1163,14 +1162,10 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 .vc-adaptive-inventory>section:nth-of-type(2){container-type:inline-size}
 @media(max-width:700px){.vc-inventory-layout.vc-adaptive-inventory{grid-template-columns:minmax(0,1fr)}}
 button.pri:not([data-a="doReset"]),button.bt-cmd.pri,#modal.tut .tut-act .tut-b.gold{
- border:1px solid #b39760!important;border-image:none!important;border-radius:8px!important;
- background:linear-gradient(180deg,#24565a,#15383f)!important;color:#f7e9ca!important;
- box-shadow:inset 0 0 0 1px #d5b67526!important;text-shadow:none!important;
+ border-radius:8px!important;color:#f7e9ca!important;text-shadow:none!important;
 }
 button.pri:not(:disabled):hover,#modal.tut .tut-act .tut-b.gold:not(:disabled):hover{border-color:#e0c58a!important;color:#fff4d7!important}
-</style>
 
-<style id="vc-ui-v2-filigran-qa2" data-vc-release-source>
 /* QA2 activation: preserve gameplay state, sizing and accessibility. */
 :root{--vc-surface-art:url('assets/ui_v2/imported/filigran-qa2/surface_texture.webp');--vc-divider-line:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp');--vc-divider-crystal:url('assets/ui_v2/imported/filigran-qa2/divider_crystal.webp');--vc-surface-edge:#9a8050}
 .vc-panel-ornaments{--corner:clamp(28px,6vw,48px);background-size:auto 3px,auto 3px,3px auto,3px auto}
@@ -1190,9 +1185,7 @@ button[data-a="doReset"]{background:#351e22 url('assets/ui_v2/imported/filigran-
 button.ibtn,.vc-uw-cycle>button{background:#102b32 url('assets/ui_v2/imported/filigran-qa2/button_square.webp') center/100% 100% no-repeat}
 .vc-active-bonuses{background:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp') center top/auto 2px repeat-x}
 .vc-inventory-layout .bag:focus-within{outline-offset:2px}
-</style>
 
-<style id="vc-ui-v2-filigran-detail" data-vc-release-source>
 /* Detail modules: decorative layers never consume pointer events. */
 .vc-figure-preview .figstage{border:1px solid #9a8050;background-image:url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_h_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp'),url('assets/ui_v2/imported/filigran-qa2/rail_v_repeat.webp');background-position:top,bottom,left,right;background-size:auto 2px,auto 2px,2px auto,2px auto;background-repeat:repeat-x,repeat-x,repeat-y,repeat-y}
 .vc-figure-preview .figstage:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:url('assets/ui_v2/imported/filigran-qa2/inner_corner.webp') left top/36px auto no-repeat}
@@ -1207,9 +1200,7 @@ button.ibtn,.vc-uw-cycle>button{background:#102b32 url('assets/ui_v2/imported/fi
  :is(.wrap,#modal .box,.tut-body,.vc-inventory-layout .bag)::-webkit-scrollbar-thumb{background:#30545a url('assets/ui_v2/imported/filigran-qa2/scroll_thumb.webp') center/100% 100% no-repeat;border:1px solid #9a8050;border-radius:4px;min-height:32px}
 }
 @media(forced-colors:active){.vc-inventory-layout .cell.sel,.vc-inventory-layout .cell.vc-synergy-target{outline:2px solid Highlight}}
-</style>
 
-<style id="vc-ui-v2-filigran-global" data-vc-release-source>
 /* Shared visual language across title, creation, story, map, hero, magic,
    crafting, commerce, combat and dialogs. Preserve semantic rarity/element colours,
    map and portrait art, navigation icons, print layout and game geometry. */
