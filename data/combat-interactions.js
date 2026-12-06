@@ -1,7 +1,7 @@
 /* Combat 2.0.4: transactional environmental actions, isolated from host. */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory(require("./combat-environment.js"));else root.ValcrestInteractions=factory(root.ValcrestEnvironment);})(typeof globalThis!=="undefined"?globalThis:this,function(E){
 "use strict";
-const rules=Object.freeze({overturn:{cost:1,ids:["table"]},push:{cost:1,ids:["crate","barrel","cart","bench"]},rotate:{cost:1,ids:["mirror"]},operate:{cost:1,ids:["valve","sluice"]},strike:{cost:1},extinguish:{cost:1}});
+const rules=Object.freeze({overturn:{cost:1,ids:["table"]},push:{cost:1,ids:["crate","barrel","cart","bench"]},rotate:{cost:1,ids:["mirror"]},operate:{cost:1,ids:["valve","sluice"]},strike:{cost:1},extinguish:{cost:1},drop:{cost:1,ids:["chandelier"]},spill:{cost:1,ids:["barrel"]},breakLantern:{cost:1,ids:["lantern"]},activateRune:{cost:1,ids:["rune"]},sabotage:{cost:1,ids:["generator"]}});
 const key=p=>p.x+","+p.y, distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
 const live=o=>o.hp!==0&&!["ash","destroyed"].includes(o.state);
 function execute(state,actor,action){
@@ -27,6 +27,11 @@ emit("pushed",{from:{x:target.x,y:target.y}});break;}
 case "rotate":o.orientation=o.orientation==="backslash"?"slash":"backslash";emit("rotated",{orientation:o.orientation});break;
 case "operate":if(o.operated)return fail("alreadyOperated");o.operated=true;zone(o.objectId==="valve"?"steam":"wet",3);emit("operated");break;
 case "strike":if(!Number.isFinite(o.hp)||!Number.isInteger(action.damage)||action.damage<1||action.damage>100)return fail("invalidDamage");o.hp=Math.max(0,o.hp-action.damage);if(o.hp===0){o.state="destroyed";zone(E.objects[o.objectId]?.material==="glass"?"shards":"debris",3);}emit("struck",{hp:o.hp,state:o.state});break;
+case "drop":o.hp=0;o.state="destroyed";zone("debris",3);emit("fallingObject",{damage:4});break;
+case "spill":if(o.contents!=="oil"||o.spilled)return fail("noOil");o.spilled=true;zone("oil",4);emit("oilSpilled");break;
+case "breakLantern":if(o.lit!==true)return fail("notLit");o.hp=0;o.state="destroyed";zone("fire",2);emit("lanternBroken");break;
+case "activateRune":if(o.activated||!o.resonanceReady)return fail("runeUnavailable");o.activated=true;zone("arcaneDischarge",1);emit("runeActivated");break;
+case "sabotage":if(o.disabled)return fail("alreadyChanged");o.disabled=true;o.charge=0;emit("machineDisabled");break;
 case "extinguish":if(o.state!=="burning")return fail("notBurning");if(!actor.waterCharges||!Number.isInteger(actor.waterCharges)||actor.waterCharges<1)return fail("requiresWater");o.state="wet";next.zones=next.zones.filter(z=>key(z)!==key(o)||z.type!=="fire");zone("wet",2);emit("extinguished");break;
 }
 return {ok:true,state:next,actor:{...actor,actions:actor.actions-rule.cost,...(action.type==="extinguish"?{waterCharges:actor.waterCharges-1}:{})},events};
