@@ -19,14 +19,15 @@ function selectDemand(ctx={}){
  const terms=[[/bibliothek|archiv|lesesaal|bücher/,'bibliothek archiv lesesaal buch'],[/händler|einkauf|kaufen|markt|laden/,'markt handel laden börse passage'],[/taverne|gasthaus|kneipe|schank/,'taverne gasthaus schank'],[/schmied|werkstatt/,'schmied werkstatt manufaktur'],[/heiler|arzt|krankenstation/,'heiler krankenstation'],[/hafen|schiff|boot|kai/,'hafen kai dock steg schiff']];
  const words=terms.filter(([rx])=>rx.test(q)).flatMap(([,w])=>w.split(' '));
  const explore=/erkund|umschau|umseh|orientier|wohin|stadtplan|sehenswürd|welche orte|was gibt es hier/.test(q)||kind==='travel';
- const spatial=/\b(wo|wohin|weg|ort|orte|platz|karte|suche|finde|besuche|gehe|reise|erkunde|betrete)\b/.test(q);
+ const spatial=/\b(wo|wohin|weg|ort|orte|platz|karte|such\w*|find\w*|besuch\w*|geh\w*|reis\w*|erkund\w*|betret\w*|zeig\w*|führ\w*)\b/.test(q);
  const explicit=eligible.filter(x=>q.includes(norm(x.n))||q.includes(norm(x.id)));
  if(!['free','travel','visit','choice','option'].includes(kind)&&kind!=='')return [];
- if(!explicit.length&&!words.length&&!explore&&!spatial)return [];
- const ranked=eligible.map((x,i)=>({x,i,score:explicit.includes(x)?100:words.some(w=>norm(x.n).includes(w))?20:explore&&x.v==='public'&&map[x.id]?5:0})).filter(y=>y.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,4);
+ if(!explicit.length&&!explore&&!spatial&&kind!=='visit')return [];
+ if(!explicit.length&&!words.length&&!explore)return [];
+ const ranked=eligible.map((x,i)=>({x,i,score:explicit.includes(x)?100:words.some(w=>norm(x.n).includes(w))?(20+(['rumored','discovered','visited','mapped'].includes(map[x.id])?1:0)):explore&&x.v==='public'?(['rumored','discovered','visited','mapped'].includes(map[x.id])?6:5):0})).filter(y=>y.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,4);
  return ranked.map(({x})=>({id:x.id,n:x.n,k:['rumored','discovered','visited','mapped'].includes(map[x.id])?1:0,...(state.blocked.includes(x.id)?{b:1}:{})}));
 }
-function promptDemand(ctx){const local=selectDemand(ctx);return local.length?'\nORTSKONTEXT '+JSON.stringify(local)+'. k=1 bekannt, k=0 unbekannt; b=1 gesperrt. Bekanntheit ist keine Zutrittsfreigabe. Unbekannte Orte nur plausibel einführen; keine Geheimnisse oder Koordinaten erfinden.':'';}
+function promptDemand(ctx){const local=selectDemand(ctx);return local.length?'\nORTSKONTEXT '+JSON.stringify(local)+'. k=1 bekannt (auch Gerücht), k=0 unbekannt; b=1 gesperrt. Keine Zutrittsfreigabe. Ortskanon und Szenenregeln haben Vorrang. Unbekannte Orte nur plausibel einführen; keine Geheimnisse oder Koordinaten erfinden.':'';}
 
 const api={select,prompt,sanitizeState,syncState,selectDemand,promptDemand};if(typeof module==='object'&&module.exports)module.exports=api;root.ValcrestLocationContext=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
