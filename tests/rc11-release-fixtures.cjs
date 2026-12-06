@@ -482,7 +482,10 @@ const candidates=[
     "loot": "ruestung",
     "tier": "boss"
   },
-  {"id":"IX-C06","price":11000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"}
+  {"id":"IX-C06","price":11000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C20","price":17500,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C21","price":47500,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"},
+  {"id":"IX-D03","price":40000,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"}
 ];
 const ids=candidates.map(x=>x.id);
 const sortedIds=[...ids].sort();
