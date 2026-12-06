@@ -26,3 +26,11 @@ assert(api.select({district:'arkanum',state:{granted:['ARK-009']}}).some(x=>x.id
 assert(!api.select({district:'arkanum',state:{granted:['ARK-042']}}).some(x=>x.id==='ARK-042'));
 assert(api.select({district:'arkanum',state:{blocked:['ARK-001']},text:'ARK-001'}).find(x=>x.id==='ARK-001').blocked);
 assert(!api.select({district:'tempel',state:{discovered:['KIR-002']}}).some(x=>x.id==='KIR-002'));
+
+const synced=api.syncState({}, {war:true,bowlOpened:true});
+assert(synced.blocked.includes('GOS-043'));assert(synced.blocked.includes('TIE-027'));assert(synced.discovered.includes('TIE-027'));
+assert.deepEqual(api.syncState(synced,{war:true,bowlOpened:true}),synced);
+assert(!api.syncState({}, {bowlOpened:'true'}).discovered.length);
+assert(!api.syncState({}, {war:true}).discovered.length);
+assert(api.select({district:'tiefe',state:synced,text:'TIE-027'}).find(x=>x.id==='TIE-027').blocked);
+assert(html.includes('function save(){geoKnowledgeSync();'));assert(html.includes('function migrate(){persistMigrate();geoKnowledgeSync();'));

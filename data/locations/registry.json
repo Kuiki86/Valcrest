@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.9",
+  "version": "2.0",
   "status": "approved_names_pending_geography_and_audit",
   "districts": [
     {
@@ -5730,6 +5730,25 @@
     "Public repository: secrets are narrative secrecy, not access control.",
     "Casino location approved; subareas restricted by default pending access rules. No gambling mechanics implemented.",
     "V1.8 visibility classification is a design proposal for access; uncertain geography remains review. Story candidates are literal matches, not verified canonical scene placement.",
-    "V1.9 DM selection accepts engine-owned locationKnowledge {discovered,granted,blocked}; no DM response may grant these. House membership read from existing academy save. Discovery triggers not yet wired."
+    "V1.9 DM selection accepts engine-owned locationKnowledge {discovered,granted,blocked}; no DM response may grant these. House membership read from existing academy save. Discovery triggers not yet wired.",
+    "V2.0 deterministic saved-state sync: successful bowl opening confirms discovery of the grille; war blocks cistern and grille. No generic DM discovery trigger."
+  ],
+  "worldStateRules": [
+    {
+      "id": "WST-001",
+      "when": "srt.war === 1",
+      "blocked": [
+        "GOS-043",
+        "TIE-027"
+      ],
+      "reversible": false
+    },
+    {
+      "id": "WST-002",
+      "when": "exp.bowl.opened === 1",
+      "discovered": [
+        "TIE-027"
+      ]
+    }
   ]
 }
