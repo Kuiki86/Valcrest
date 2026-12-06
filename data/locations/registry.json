@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.7",
+  "version": "1.8",
   "status": "approved_names_pending_geography_and_audit",
   "districts": [
     {
@@ -85,7 +85,10 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "questCandidates": [
+        "K07"
+      ]
     },
     {
       "id": "KRH-004",
@@ -107,7 +110,10 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "sceneCandidates": [
+        "HK01-S01"
+      ]
     },
     {
       "id": "KRH-006",
@@ -124,11 +130,12 @@
       "id": "KRH-007",
       "name": "Waffenkammer",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-008",
@@ -138,47 +145,60 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "questCandidates": [
+        "K01"
+      ]
     },
     {
       "id": "KRH-009",
       "name": "Arrestzellen",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-010",
       "name": "Wachstube",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK03-S01"
+      ]
     },
     {
       "id": "KRH-011",
       "name": "Soldatenquartiere",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-012",
       "name": "Zahlkammer",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK03-S03"
+      ]
     },
     {
       "id": "KRH-013",
@@ -189,427 +209,514 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "sceneCandidates": [
+        "HK05-S01"
+      ]
     },
     {
       "id": "KRH-014",
       "name": "Seitentor des Schlosses",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK06-S03"
+      ]
     },
     {
       "id": "KRH-015",
       "name": "Feststraße",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK01-S02",
+        "HG01-S03",
+        "HG08-S04"
+      ]
     },
     {
       "id": "KRH-016",
       "name": "Turnierplatz",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-017",
       "name": "Bankettsaal",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK01-S03",
+        "HK09-S02"
+      ]
     },
     {
       "id": "KRH-018",
       "name": "Festsaal",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK13-S02"
+      ]
     },
     {
       "id": "KRH-019",
       "name": "Hofarchiv",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK04-S02"
+      ]
     },
     {
       "id": "KRH-020",
       "name": "Siegelwerkstatt",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK04-S03"
+      ]
     },
     {
       "id": "KRH-021",
       "name": "Botenstation",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK04-S01"
+      ]
     },
     {
       "id": "KRH-022",
       "name": "Schlosskapelle",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK08-S03"
+      ]
     },
     {
       "id": "KRH-023",
       "name": "Wintergarten",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK09-S03"
+      ]
     },
     {
       "id": "KRH-024",
       "name": "Rosengarten",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "questCandidates": [
+        "K02"
+      ]
     },
     {
       "id": "KRH-025",
       "name": "Gartenterrassen",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-026",
       "name": "Petitionshalle",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK12-S03"
+      ]
     },
     {
       "id": "KRH-027",
       "name": "Empfangsgalerie",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK13-S01"
+      ]
     },
     {
       "id": "KRH-028",
       "name": "Anwesen Falkenruh",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "questCandidates": [
+        "K06"
+      ]
     },
     {
       "id": "KRH-029",
       "name": "Arbeitszimmer Falkenruh",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-030",
       "name": "Salon Falkenruh",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-031",
       "name": "Freie Kampfschule Viktors",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-032",
       "name": "Unterkunft der Schlammkrähen",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-033",
       "name": "Adelsanwesen",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-034",
       "name": "Garten der sieben Könige",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-035",
       "name": "Königliche Orangerie",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-036",
       "name": "Haus der Genealogie",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-037",
       "name": "Goldene Promenade",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-038",
       "name": "Falknerei der Krone",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-039",
       "name": "Königliche Münzprägerei",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-040",
       "name": "Königliche Schatzkammer",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-041",
       "name": "Königliche Waffenschmiede",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-042",
       "name": "Pavillon der Masken",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-043",
       "name": "Theater der Krone",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-044",
       "name": "Haus der Gesandten",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-045",
       "name": "Gruft der Könige",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-046",
       "name": "Silberbad",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-047",
       "name": "Atelier der Hofschneider",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-048",
       "name": "Aussichtspunkt der Krone",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-049",
       "name": "Kaiserlicher Tiergarten",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-050",
       "name": "Kaiserliches Museum",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-051",
       "name": "Halle der Ahnen",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-052",
       "name": "Kaiserliche Falkentürme",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-053",
       "name": "Kaiserlicher Weinkeller",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-054",
       "name": "Garten der schweigenden Statuen",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KRH-055",
       "name": "Kaiserliches Gästehaus",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-001",
@@ -628,82 +735,111 @@
       "id": "ARK-002",
       "name": "Steinkammer der Gezeiten",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-003",
       "name": "Testlabor für experimentelle Zauberei",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-004",
       "name": "Halle Glutfeder",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "access": {
+        "house": "glut"
+      },
+      "parent": "ARK-010"
     },
     {
       "id": "ARK-005",
       "name": "Halle Tiefenquell",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "access": {
+        "house": "quell"
+      },
+      "parent": "ARK-010"
     },
     {
       "id": "ARK-006",
       "name": "Halle Sturmkrone",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "access": {
+        "house": "sturm"
+      },
+      "parent": "ARK-010"
     },
     {
       "id": "ARK-007",
       "name": "Halle Wurzelstein",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "access": {
+        "house": "wurzel"
+      },
+      "parent": "ARK-010"
     },
     {
       "id": "ARK-008",
       "name": "Halle Nachtspiegel",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "access": {
+        "house": "nacht"
+      },
+      "parent": "ARK-010"
     },
     {
       "id": "ARK-009",
       "name": "Archive der Erinnerungen",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "notes": "Gedanken und Erinnerungen verstorbener Schulleiter und Professoren."
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "publicNotes": "Gedanken und Erinnerungen verstorbener Schulleiter und Professoren.",
+      "parent": "ARK-010"
     },
     {
       "id": "ARK-010",
@@ -725,7 +861,10 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "sceneCandidates": [
+        "HN01-S01"
+      ]
     },
     {
       "id": "ARK-012",
@@ -753,71 +892,99 @@
       "id": "ARK-014",
       "name": "Nachtbibliothek",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN07-S01"
+      ]
     },
     {
       "id": "ARK-015",
       "name": "Bibliotheksgalerie",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN06-S01"
+      ]
     },
     {
       "id": "ARK-016",
       "name": "Lesesaal",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN03-S01"
+      ]
     },
     {
       "id": "ARK-017",
       "name": "Altes Archiv",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN06-S02"
+      ]
     },
     {
       "id": "ARK-018",
       "name": "Katalogkammer",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN03-S02"
+      ]
     },
     {
       "id": "ARK-019",
       "name": "Kopistenraum",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN03-S03"
+      ]
     },
     {
       "id": "ARK-020",
       "name": "Öffentliche Archivstelle",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN08-S03"
+      ]
     },
     {
       "id": "ARK-021",
@@ -828,7 +995,10 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "sceneCandidates": [
+        "HN01-S02"
+      ]
     },
     {
       "id": "ARK-022",
@@ -839,17 +1009,24 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "questCandidates": [
+        "M02"
+      ]
     },
     {
       "id": "ARK-023",
       "name": "Steinbogen im Garten",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "questCandidates": [
+        "M02"
+      ]
     },
     {
       "id": "ARK-024",
@@ -860,127 +1037,174 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "sceneCandidates": [
+        "HN01-S03"
+      ]
     },
     {
       "id": "ARK-025",
       "name": "Demonstrationshof",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK10-S02",
+        "HN10-S01"
+      ]
     },
     {
       "id": "ARK-026",
       "name": "Hörsäle",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-027",
       "name": "Seminarräume",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-028",
       "name": "Werkstatt der Runenmeister",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN02-S01"
+      ]
     },
     {
       "id": "ARK-029",
       "name": "Hextech-Werkstatt",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN09-S03"
+      ]
     },
     {
       "id": "ARK-030",
       "name": "Resonanzlabor",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN05-S01"
+      ]
     },
     {
       "id": "ARK-031",
       "name": "Vergleichslabor",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN04-S02"
+      ]
     },
     {
       "id": "ARK-032",
       "name": "Messraum",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN01-S04"
+      ]
     },
     {
       "id": "ARK-033",
       "name": "Messarchiv",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN10-S05"
+      ]
     },
     {
       "id": "ARK-034",
       "name": "Verteilerraum",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN05-S03"
+      ]
     },
     {
       "id": "ARK-035",
       "name": "Siegelschleuse",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN06-S03"
+      ]
     },
     {
       "id": "ARK-036",
       "name": "Siegelkammer",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN07-S03",
+        "HK18-S02"
+      ]
     },
     {
       "id": "ARK-037",
@@ -991,27 +1215,38 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "sceneCandidates": [
+        "HN08-S02"
+      ],
+      "questCandidates": [
+        "A01"
+      ]
     },
     {
       "id": "ARK-038",
       "name": "Rektorat",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-039",
       "name": "Akademie-Innenhof",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN12-S03"
+      ]
     },
     {
       "id": "ARK-040",
@@ -1043,7 +1278,10 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "questCandidates": [
+        "M01"
+      ]
     },
     {
       "id": "ARK-043",
@@ -1053,7 +1291,10 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "questCandidates": [
+        "M05"
+      ]
     },
     {
       "id": "ARK-044",
@@ -1069,91 +1310,106 @@
       "id": "ARK-045",
       "name": "Bibliothek der ungelebten Geschichten",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "questCandidates": [
+        "M08"
+      ]
     },
     {
       "id": "ARK-046",
       "name": "Ritualbereich der Nekromantie",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-047",
       "name": "Notquartier",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN07-S05"
+      ]
     },
     {
       "id": "ARK-048",
       "name": "Garten der schwebenden Steine",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-049",
       "name": "Halle der tausend Spiegel",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-050",
       "name": "Menagerie der Wunderwesen",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-051",
       "name": "Arkane Krankenstation",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-052",
       "name": "Kristallzuchtlabor",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-053",
       "name": "Observatorium der sieben Monde",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-054",
@@ -1169,71 +1425,78 @@
       "id": "ARK-055",
       "name": "Halle der lebenden Karten",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-056",
       "name": "Duellhof",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-057",
       "name": "Mensa der fünf Häuser",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-058",
       "name": "Arkane Badeanstalt",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-059",
       "name": "Garten der singenden Pflanzen",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-060",
       "name": "Museum der gescheiterten Experimente",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-061",
       "name": "Kammer der Stille",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-062",
@@ -1249,121 +1512,133 @@
       "id": "ARK-063",
       "name": "Schwebende Gärten",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-064",
       "name": "Turm der verlorenen Zeit",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-065",
       "name": "Magisches Kuriositätenkabinett",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-066",
       "name": "Halle der kleinen Welten",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-067",
       "name": "Brunnen der fünf Elemente",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-068",
       "name": "Halle der gescheiterten Zauber",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-069",
       "name": "Traumobservatorium",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-070",
       "name": "Magisches Quarantänehaus",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-071",
       "name": "Kammer der Antimagie",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-072",
       "name": "Portalhalle",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-073",
       "name": "Hof der familiaren Wesen",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-074",
       "name": "Verlassene sechste Halle",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "secret",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "ARK-075",
@@ -1380,11 +1655,12 @@
       "id": "ARK-076",
       "name": "Duellsaal",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-001",
@@ -1394,37 +1670,55 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "sceneCandidates": [
+        "HG01-S05",
+        "HG05-S03",
+        "HG08-S03",
+        "HG12-S01"
+      ]
     },
     {
       "id": "MES-002",
       "name": "Werkstatthof",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG12-S02"
+      ]
     },
     {
       "id": "MES-003",
       "name": "Transportgasse",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG12-S03"
+      ]
     },
     {
       "id": "MES-004",
       "name": "Ersatzwerkstatt",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG12-S04"
+      ]
     },
     {
       "id": "MES-005",
@@ -1452,51 +1746,56 @@
       "id": "MES-007",
       "name": "Vells Hextech-Produktionsanlagen",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-008",
       "name": "Resonatoranlage",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-009",
       "name": "Energie- und Versorgungsanlagen",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-010",
       "name": "Silvans Heiligtum",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-011",
       "name": "Anlagen zur Energieüberwachung",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-012",
@@ -1512,221 +1811,243 @@
       "id": "MES-013",
       "name": "Große Messinggießerei",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-014",
       "name": "Zahnradbörse",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-015",
       "name": "Schrottkathedrale",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-016",
       "name": "Gilde der Uhrmacher",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-017",
       "name": "Hextech-Prüfgelände",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-018",
       "name": "Haus der Erfinder",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-019",
       "name": "Automatenmanufaktur",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-020",
       "name": "Zentrales Pumpwerk",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-021",
       "name": "Kristallraffinerie",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-022",
       "name": "Arbeiterkantine zum Kupferkessel",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-023",
       "name": "Halle der gescheiterten Erfindungen",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-024",
       "name": "Pulverlager",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-025",
       "name": "Arbeiterwohnheime",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-026",
       "name": "Werkstatt der Prothesenmacher",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-027",
       "name": "Große Maschinenhalle",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-028",
       "name": "Großer Wasserturm",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-029",
       "name": "Hextech-Kraftwerk",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-030",
       "name": "Druckerei der Kronstädter Zeitung",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-031",
       "name": "Turm der großen Zahnräder",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-032",
       "name": "Erfinderfriedhof",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-033",
       "name": "Verlassene Waffenfabrik",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "MES-034",
       "name": "Hextech-Verkehrsstation",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-001",
@@ -1813,107 +2134,145 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "sceneCandidates": [
+        "HN12-S01"
+      ]
     },
     {
       "id": "GIL-009",
       "name": "Vertragszimmer",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN12-S02"
+      ]
     },
     {
       "id": "GIL-010",
       "name": "Schankraum am Gildenring",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK06-S01",
+        "HG04-S01"
+      ]
     },
     {
       "id": "GIL-011",
       "name": "Lager am Gildenring",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK05-S03"
+      ]
     },
     {
       "id": "GIL-012",
       "name": "Lagergasse",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG04-S02"
+      ]
     },
     {
       "id": "GIL-013",
       "name": "Lagerbüro",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG04-S03"
+      ]
     },
     {
       "id": "GIL-014",
       "name": "Kontor",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-015",
       "name": "Frachtbüro",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG13-S03"
+      ]
     },
     {
       "id": "GIL-016",
       "name": "Pfandstube",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG13-S01"
+      ]
     },
     {
       "id": "GIL-017",
       "name": "Auktionshaus der Kuriositäten",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-018",
       "name": "Adelsausstellung",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "questCandidates": [
+        "G02"
+      ]
     },
     {
       "id": "GIL-019",
@@ -1929,221 +2288,246 @@
       "id": "GIL-020",
       "name": "Gildenzuflucht",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG15-S03"
+      ]
     },
     {
       "id": "GIL-021",
       "name": "Große Handelsbörse",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-022",
       "name": "Bank der drei Schlüssel",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-023",
       "name": "Haus der Kartografen",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-024",
       "name": "Kontor der Fernhändler",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-025",
       "name": "Halle der Meisterstücke",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-026",
       "name": "Schneiderpassage",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-027",
       "name": "Juweliergasse",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-028",
       "name": "Alchemistenpassage",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-029",
       "name": "Haus der Schreiber",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-030",
       "name": "Maklerhalle",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-031",
       "name": "Gildengericht",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-032",
       "name": "Karawanenhof",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-033",
       "name": "Haus der Kopfgeldjäger",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-034",
       "name": "Gasthaus zur Goldenen Waage",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-035",
       "name": "Gildenmuseum",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-036",
       "name": "Haus der Versicherer",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-037",
       "name": "Halle der verlorenen Waren",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-038",
       "name": "Post- und Kurierstation",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-039",
       "name": "Haus der Übersetzer",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-040",
       "name": "Gasse der Buchhändler",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-041",
       "name": "Halle der Berufsausbildung",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GIL-042",
@@ -2167,7 +2551,10 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "sceneCandidates": [
+        "HG02-S04"
+      ]
     },
     {
       "id": "STE-002",
@@ -2228,41 +2615,45 @@
       "id": "STE-007",
       "name": "Wohnhäuser und Wohnhöfe",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-008",
       "name": "Maras Wohnhaus",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-009",
       "name": "Wohnbereiche der Veteranen",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-010",
       "name": "Erinnerungsort für Gefangene",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-011",
@@ -2298,231 +2689,254 @@
       "id": "STE-014",
       "name": "Platz der vier Brunnen",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-015",
       "name": "Bürgerhaus",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-016",
       "name": "Öffentliche Bibliothek",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-017",
       "name": "Badehaus zum warmen Stein",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-018",
       "name": "Kleine Stadtbühne",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-019",
       "name": "Garten der Bürger",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-020",
       "name": "Alte Stadtmühle",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-021",
       "name": "Bäckerviertel",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-022",
       "name": "Töpfergasse",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-023",
       "name": "Haus der Hebammen",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-024",
       "name": "Veteranenhaus",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-025",
       "name": "Bürgerfriedhof",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-026",
       "name": "Spielplatz am Lindenhof",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-027",
       "name": "Musikschule",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-028",
       "name": "Wanderzirkusplatz",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-029",
       "name": "Stadtwache",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-030",
       "name": "Städtisches Gefängnis",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-031",
       "name": "Öffentliche Feuerwache",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-032",
       "name": "Stadtarchiv",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-033",
       "name": "Großer Kornspeicher",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-034",
       "name": "Platz der Wanderbarden",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-035",
       "name": "Haus der Schachspieler",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "STE-036",
       "name": "Städtischer Tiermarkt",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-001",
@@ -2593,31 +3007,40 @@
       "id": "KIR-007",
       "name": "Gerichtsvorhalle",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK17-S01"
+      ]
     },
     {
       "id": "KIR-008",
       "name": "Gerichtssaal",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK17-S02"
+      ]
     },
     {
       "id": "KIR-009",
       "name": "Beratungsräume des Gerichts",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-010",
@@ -2634,11 +3057,16 @@
       "id": "KIR-011",
       "name": "Hilfsstation",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK05-S04",
+        "HG05-S04"
+      ]
     },
     {
       "id": "KIR-012",
@@ -2649,7 +3077,14 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "sceneCandidates": [
+        "HK05-S04",
+        "HG05-S04",
+        "HN04-S04",
+        "HG10-S04",
+        "HN10-S04"
+      ]
     },
     {
       "id": "KIR-013",
@@ -2688,241 +3123,276 @@
       "id": "KIR-016",
       "name": "Bestattungs- und Ritualbereich",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-017",
       "name": "Aufbewahrungsort des öffentlichen Ritualbuchs",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-018",
       "name": "Waisenhaus der Kirche",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-019",
       "name": "Halle der zwölf Altäre",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-020",
       "name": "Garten der letzten Ruhe",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-021",
       "name": "Haus der Seelsorge",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-022",
       "name": "Reliquienkammer",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-023",
       "name": "Bibliothek der Glaubenslehren",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-024",
       "name": "Armenspeisung",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-025",
       "name": "Hospiz der Barmherzigen",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-026",
       "name": "Glockenturm der Gebete",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-027",
       "name": "Pilgerplatz",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-028",
       "name": "Klosterbrauerei",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-029",
       "name": "Haus der Abschriften",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-030",
       "name": "Kapelle der Verlorenen",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-031",
       "name": "Archiv der Geburten und Toten",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-032",
       "name": "Halle der Glaubensgerichte",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-033",
       "name": "Garten der zwölf Gottheiten",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-034",
       "name": "Inquisitionsgebäude",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-035",
       "name": "Heilige Quelle",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-036",
       "name": "Klosterschule",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-037",
       "name": "Beinhaus",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "KIR-038",
       "name": "Kammer der verbotenen Schriften",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "secret",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-001",
       "name": "Rattennest",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG01-S02",
+        "HG05-S05",
+        "HG06-S05",
+        "HG08-S01",
+        "HG09-S02",
+        "HG18-S03"
+      ],
+      "questCandidates": [
+        "G01"
+      ]
     },
     {
       "id": "GOS-002",
@@ -2933,17 +3403,25 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "sceneCandidates": [
+        "HG01-S01",
+        "HG05-S01"
+      ]
     },
     {
       "id": "GOS-003",
       "name": "Zuflucht unter der Brücke",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG02-S05"
+      ]
     },
     {
       "id": "GOS-004",
@@ -2954,77 +3432,107 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "sceneCandidates": [
+        "HG09-S01",
+        "HG15-S01"
+      ]
     },
     {
       "id": "GOS-005",
       "name": "Dächer über der Feststraße",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG01-S03",
+        "HG08-S04"
+      ]
     },
     {
       "id": "GOS-006",
       "name": "Vorratshof des Händlers",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG01-S04"
+      ]
     },
     {
       "id": "GOS-007",
       "name": "Gassenkreuzungen",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-008",
       "name": "Wachposten der Unterstadt",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG02-S02"
+      ]
     },
     {
       "id": "GOS-009",
       "name": "Hinterhof des Zeugen",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG02-S03"
+      ]
     },
     {
       "id": "GOS-010",
       "name": "Schankraum der Schattenhand",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG09-S03"
+      ]
     },
     {
       "id": "GOS-011",
       "name": "Hof der Stillen Klinge",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG09-S04"
+      ]
     },
     {
       "id": "GOS-012",
@@ -3034,107 +3542,151 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "sceneCandidates": [
+        "HG06-S02"
+      ]
     },
     {
       "id": "GOS-013",
       "name": "Schreiberwerkstatt",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG06-S03"
+      ]
     },
     {
       "id": "GOS-014",
       "name": "Neutraler Brunnenhof",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG09-S05"
+      ]
     },
     {
       "id": "GOS-015",
       "name": "Verlassene Dachkammer",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG08-S02"
+      ]
     },
     {
       "id": "GOS-016",
       "name": "Wasserstelle",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG10-S01"
+      ]
     },
     {
       "id": "GOS-017",
       "name": "Bäckergasse",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG10-S02"
+      ]
     },
     {
       "id": "GOS-018",
       "name": "Versorgungslager",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG10-S03"
+      ]
     },
     {
       "id": "GOS-019",
       "name": "Verteilplatz",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG10-S05"
+      ]
     },
     {
       "id": "GOS-020",
       "name": "Fluchtgasse",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG11-S02"
+      ]
     },
     {
       "id": "GOS-021",
       "name": "Botenstube",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG11-S03",
+        "HN18-S01"
+      ]
     },
     {
       "id": "GOS-022",
       "name": "Wohnhof",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG15-S02"
+      ]
     },
     {
       "id": "GOS-023",
@@ -3144,7 +3696,10 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "sceneCandidates": [
+        "HG15-S04"
+      ]
     },
     {
       "id": "GOS-024",
@@ -3154,7 +3709,10 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "sceneCandidates": [
+        "HG17-S03"
+      ]
     },
     {
       "id": "GOS-025",
@@ -3164,237 +3722,269 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "sceneCandidates": [
+        "HG17-S04"
+      ]
     },
     {
       "id": "GOS-026",
       "name": "Nachrichtenplatz",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG18-S01"
+      ]
     },
     {
       "id": "GOS-027",
       "name": "Barrikadengasse",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG18-S02"
+      ]
     },
     {
       "id": "GOS-028",
       "name": "Kanalzugänge",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-029",
       "name": "Gasse der vergessenen Namen",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-030",
       "name": "Taverne zur Lahmen Ratte",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-031",
       "name": "Flüsterbrunnen",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "secret",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-032",
       "name": "Dachgarten der Kinder",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "secret",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-033",
       "name": "Suppenküche der alten Marga",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-034",
       "name": "Flickermarkt",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-035",
       "name": "Haus der verlorenen Dinge",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-036",
       "name": "Verlassene Färberei",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-037",
       "name": "Gassenarena",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-038",
       "name": "Bettlerhof",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-039",
       "name": "Mitternachtsküche",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-040",
       "name": "Altes Waschhaus",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-041",
       "name": "Schiefes Glockenhaus",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-042",
       "name": "Heilerstube ohne Namen",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-043",
       "name": "Verlassener Wasserspeicher",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-044",
       "name": "Die letzte Laterne",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-045",
       "name": "Haus der ausgestoßenen Magier",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-046",
       "name": "Verlassene Spielzeugwerkstatt",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-047",
       "name": "Platz der gebrochenen Versprechen",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-048",
       "name": "Dachbrücken",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "GOS-049",
@@ -3508,11 +4098,12 @@
       "id": "HAF-009",
       "name": "Taverne Rote Sirene",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-010",
@@ -3529,21 +4120,31 @@
       "id": "HAF-011",
       "name": "Verladehof",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK02-S01",
+        "HG03-S01"
+      ]
     },
     {
       "id": "HAF-012",
       "name": "Brückenweg",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HK02-S02",
+        "HG03-S02"
+      ]
     },
     {
       "id": "HAF-013",
@@ -3553,7 +4154,10 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "sceneCandidates": [
+        "HG03-S03"
+      ]
     },
     {
       "id": "HAF-014",
@@ -3563,7 +4167,11 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "sceneCandidates": [
+        "HK02-S04",
+        "HG03-S04"
+      ]
     },
     {
       "id": "HAF-015",
@@ -3573,17 +4181,24 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "sceneCandidates": [
+        "HG03-S05"
+      ]
     },
     {
       "id": "HAF-016",
       "name": "Hafensteg",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG17-S01"
+      ]
     },
     {
       "id": "HAF-017",
@@ -3594,7 +4209,10 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "sceneCandidates": [
+        "HN13-S01"
+      ]
     },
     {
       "id": "HAF-018",
@@ -3605,77 +4223,99 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "sceneCandidates": [
+        "HN18-S02"
+      ]
     },
     {
       "id": "HAF-019",
       "name": "Abfahrtskai",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN18-S04"
+      ]
     },
     {
       "id": "HAF-020",
       "name": "Packraum",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN18-S03"
+      ]
     },
     {
       "id": "HAF-021",
       "name": "Frachtlager",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-022",
       "name": "Frachtregister",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "questCandidates": [
+        "A05"
+      ]
     },
     {
       "id": "HAF-023",
       "name": "Schleusenanlagen",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-024",
       "name": "Pegelmessstelle",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-025",
       "name": "Ankerboje",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "questCandidates": [
+        "A03"
+      ]
     },
     {
       "id": "HAF-026",
@@ -3685,7 +4325,10 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "questCandidates": [
+        "A02"
+      ]
     },
     {
       "id": "HAF-027",
@@ -3695,87 +4338,98 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "questCandidates": [
+        "A03"
+      ]
     },
     {
       "id": "HAF-028",
       "name": "Alter Leuchtturm",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-029",
       "name": "Werft der drei Masten",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-030",
       "name": "Seemannsgilde",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-031",
       "name": "Zollhaus",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-032",
       "name": "Gewürzmarkt",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-033",
       "name": "Auktionshalle der Meere",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-034",
       "name": "Kartenhaus der Kapitäne",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-035",
       "name": "Taverne zum Ertrunkenen König",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-036",
@@ -3791,111 +4445,122 @@
       "id": "HAF-037",
       "name": "Badehaus der Gezeiten",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-038",
       "name": "Haus der Schiffbrüchigen",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-039",
       "name": "Muschelmarkt",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-040",
       "name": "Fremdenviertel",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-041",
       "name": "Schwimmender Markt",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-042",
       "name": "Quarantäneinsel",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-043",
       "name": "Schiffsfriedhof",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-044",
       "name": "Hafenmeisterei",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-045",
       "name": "Leuchtturmwärterhaus",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-046",
       "name": "Haus der Entdecker",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAF-047",
       "name": "Botschafterkai",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-001",
@@ -3974,211 +4639,232 @@
       "id": "HAI-008",
       "name": "Baum der ersten Wurzeln",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-009",
       "name": "Quelle der Erinnerung",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-010",
       "name": "Garten der Jahreszeiten",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-011",
       "name": "Hütte der Kräuterfrau",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-012",
       "name": "Steinkreis der Ahnen",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-013",
       "name": "Mondlichtteich",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-014",
       "name": "Wildtierzuflucht",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-015",
       "name": "Pilzhöhlen",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-016",
       "name": "Bienenhain",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-017",
       "name": "Obstgärten der Stadt",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-018",
       "name": "Waldschmiede",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-019",
       "name": "Pfad der stillen Schritte",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-020",
       "name": "Wacholderlabyrinth",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-021",
       "name": "Alter Jagdpavillon",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-022",
       "name": "Lichtung der Irrlichter",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-023",
       "name": "Friedhof der Tiere",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-024",
       "name": "Garten der giftigen Pflanzen",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-025",
       "name": "Versteinerter Wald",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-026",
       "name": "Baumhäuser der Druiden",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-027",
       "name": "Schmetterlingslichtung",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "HAI-028",
       "name": "Hain der ungeborenen Bäume",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-001",
@@ -4189,87 +4875,119 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "questCandidates": [
+        "G09"
+      ]
     },
     {
       "id": "TIE-002",
       "name": "Überfluteter Durchgang",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG05-S02"
+      ]
     },
     {
       "id": "TIE-003",
       "name": "Unterirdischer Vorraum",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG16-S02"
+      ]
     },
     {
       "id": "TIE-004",
       "name": "Gesandtenkammer",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "secret",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG16-S03"
+      ]
     },
     {
       "id": "TIE-005",
       "name": "Unterirdischer Festplatz",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG07-S01"
+      ]
     },
     {
       "id": "TIE-006",
       "name": "Tische der Reviere",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG07-S02"
+      ]
     },
     {
       "id": "TIE-007",
       "name": "Kassenkammer",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "secret",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG07-S03"
+      ]
     },
     {
       "id": "TIE-008",
       "name": "Seitengang zum Festplatz",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HG07-S04"
+      ]
     },
     {
       "id": "TIE-009",
       "name": "Aufenthaltsbereich des Blobs",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "secret",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-010",
@@ -4297,11 +5015,12 @@
       "id": "TIE-012",
       "name": "Alte Straßen unter der Stadt",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-013",
@@ -4317,11 +5036,12 @@
       "id": "TIE-014",
       "name": "Historische Schleusen",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-015",
@@ -4331,7 +5051,10 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "sceneCandidates": [
+        "HN11-S01"
+      ]
     },
     {
       "id": "TIE-016",
@@ -4341,7 +5064,10 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "sceneCandidates": [
+        "HN11-S02"
+      ]
     },
     {
       "id": "TIE-017",
@@ -4351,57 +5077,65 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "sceneCandidates": [
+        "HN11-S03"
+      ]
     },
     {
       "id": "TIE-018",
       "name": "Unterirdisches Pumpwerk",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-019",
       "name": "Große Zisterne",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-020",
       "name": "Vergessener Bahnsteig",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-021",
       "name": "Friedhof unter der Stadt",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-022",
       "name": "Halle der namenlosen Statuen",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-023",
@@ -4417,31 +5151,34 @@
       "id": "TIE-024",
       "name": "Unterirdischer Pilzwald",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-025",
       "name": "Schwarzer See",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-026",
       "name": "Versunkener Glockenturm",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-027",
@@ -4467,31 +5204,34 @@
       "id": "TIE-029",
       "name": "Vergessene Kristallmine",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-030",
       "name": "Archiv der Alten",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-031",
       "name": "Halle der schlafenden Maschinen",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-032",
@@ -4507,21 +5247,23 @@
       "id": "TIE-033",
       "name": "Das alte Kronstadt",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-034",
       "name": "Das Herz unter der Stadt",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-035",
@@ -4537,11 +5279,12 @@
       "id": "TIE-036",
       "name": "Brücke ins Nichts",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
     },
     {
       "id": "TIE-037",
@@ -4985,6 +5728,7 @@
     "No coordinates guessed. Review visibility is not public until approved. Secret knowledge must be withheld from player output and excluded from ordinary DM retrieval.",
     "Branns Esse district assignment provisional; ambiguous story places and duplicate candidates require review.",
     "Public repository: secrets are narrative secrecy, not access control.",
-    "Casino location approved; subareas restricted by default pending access rules. No gambling mechanics implemented."
+    "Casino location approved; subareas restricted by default pending access rules. No gambling mechanics implemented.",
+    "V1.8 visibility classification is a design proposal for access; uncertain geography remains review. Story candidates are literal matches, not verified canonical scene placement."
   ]
 }
