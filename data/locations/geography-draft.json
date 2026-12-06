@@ -1,5 +1,5 @@
 {
-  "version": "0.16",
+  "version": "0.17",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -354,9 +354,848 @@
         ]
       }
     ],
-    "notes": "No inferred passages between sites. Vertical links require terrain and story validation."
+    "notes": "No inferred passages between sites. Vertical links require terrain and story validation.",
+    "networkPlanning": {
+      "version": "0.1",
+      "status": "schematic_not_navigable",
+      "nodes": [
+        {
+          "id": "TIE-001",
+          "x": 180,
+          "y": 850,
+          "floor": -1,
+          "kind": "network",
+          "site": "TIE-001",
+          "visibility": "public",
+          "revealMode": "district",
+          "access": "discovery_required"
+        },
+        {
+          "id": "TIE-002",
+          "x": 240,
+          "y": 875,
+          "floor": -1,
+          "kind": "passage",
+          "site": "TIE-002",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-003",
+          "x": 440,
+          "y": 600,
+          "floor": -1,
+          "kind": "room",
+          "site": "TIE-003",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-005",
+          "x": 490,
+          "y": 580,
+          "floor": -1,
+          "kind": "hall",
+          "site": "TIE-005",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-006",
+          "x": 490,
+          "y": 580,
+          "floor": -1,
+          "kind": "interior",
+          "site": "TIE-006",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-008",
+          "x": 460,
+          "y": 590,
+          "floor": -1,
+          "kind": "passage",
+          "site": "TIE-008",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-014",
+          "x": 850,
+          "y": 860,
+          "floor": -1,
+          "kind": "sluice",
+          "site": "TIE-014",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-018",
+          "x": 850,
+          "y": 560,
+          "floor": -1,
+          "kind": "building",
+          "site": "TIE-018",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-019",
+          "x": 180,
+          "y": 810,
+          "floor": -1,
+          "kind": "reservoir",
+          "site": "TIE-019",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-020",
+          "x": 720,
+          "y": 680,
+          "floor": -1,
+          "kind": "station",
+          "site": "TIE-020",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-010",
+          "x": 500,
+          "y": 340,
+          "floor": -2,
+          "kind": "network",
+          "site": "TIE-010",
+          "visibility": "public",
+          "revealMode": "story",
+          "access": "discovery_required"
+        },
+        {
+          "id": "TIE-012",
+          "x": 500,
+          "y": 480,
+          "floor": -2,
+          "kind": "network",
+          "site": "TIE-012",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-015",
+          "x": 810,
+          "y": 220,
+          "floor": -2,
+          "kind": "entrance",
+          "site": "TIE-015",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-016",
+          "x": 810,
+          "y": 250,
+          "floor": -2,
+          "kind": "passage",
+          "site": "TIE-016",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-017",
+          "x": 810,
+          "y": 280,
+          "floor": -2,
+          "kind": "room",
+          "site": "TIE-017",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-021",
+          "x": 500,
+          "y": 380,
+          "floor": -2,
+          "kind": "cemetery",
+          "site": "TIE-021",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-022",
+          "x": 540,
+          "y": 410,
+          "floor": -2,
+          "kind": "hall",
+          "site": "TIE-022",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-024",
+          "x": 180,
+          "y": 260,
+          "floor": -2,
+          "kind": "area",
+          "site": "TIE-024",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-025",
+          "x": 690,
+          "y": 500,
+          "floor": -2,
+          "kind": "water_feature_reference",
+          "site": "TIE-025",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required",
+          "walkable": false
+        },
+        {
+          "id": "TIE-026",
+          "x": 690,
+          "y": 530,
+          "floor": -2,
+          "kind": "tower",
+          "site": "TIE-026",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-011",
+          "x": 500,
+          "y": 500,
+          "floor": -3,
+          "kind": "area",
+          "site": "TIE-011",
+          "visibility": "public",
+          "revealMode": "story",
+          "access": "discovery_required"
+        },
+        {
+          "id": "TIE-029",
+          "x": 810,
+          "y": 460,
+          "floor": -3,
+          "kind": "mine",
+          "site": "TIE-029",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-030",
+          "x": 540,
+          "y": 440,
+          "floor": -3,
+          "kind": "archive",
+          "site": "TIE-030",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-031",
+          "x": 700,
+          "y": 460,
+          "floor": -3,
+          "kind": "hall",
+          "site": "TIE-031",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-033",
+          "x": 500,
+          "y": 580,
+          "floor": -3,
+          "kind": "area",
+          "site": "TIE-033",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-034",
+          "x": 500,
+          "y": 650,
+          "floor": -3,
+          "kind": "chamber",
+          "site": "TIE-034",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "TIE-036",
+          "x": 500,
+          "y": 600,
+          "floor": -3,
+          "kind": "bridge",
+          "site": "TIE-036",
+          "visibility": "restricted",
+          "revealMode": "story",
+          "access": "story_permission_required"
+        },
+        {
+          "id": "DEP-SEWER-W",
+          "x": 180,
+          "y": 850,
+          "floor": -1,
+          "kind": "sewer_junction"
+        },
+        {
+          "id": "DEP-SEWER-C",
+          "x": 440,
+          "y": 680,
+          "floor": -1,
+          "kind": "sewer_junction"
+        },
+        {
+          "id": "DEP-SEWER-E",
+          "x": 850,
+          "y": 680,
+          "floor": -1,
+          "kind": "sewer_junction"
+        },
+        {
+          "id": "DEP-CAT-C",
+          "x": 500,
+          "y": 450,
+          "floor": -2,
+          "kind": "catacomb_junction"
+        },
+        {
+          "id": "DEP-CAT-W",
+          "x": 300,
+          "y": 340,
+          "floor": -2,
+          "kind": "catacomb_junction"
+        },
+        {
+          "id": "DEP-CAT-E",
+          "x": 760,
+          "y": 380,
+          "floor": -2,
+          "kind": "catacomb_junction"
+        },
+        {
+          "id": "DEP-LAKE-BANK",
+          "x": 660,
+          "y": 500,
+          "floor": -2,
+          "kind": "shore_viewpoint"
+        },
+        {
+          "id": "DEP-RUIN-C",
+          "x": 500,
+          "y": 470,
+          "floor": -3,
+          "kind": "ruin_junction"
+        },
+        {
+          "id": "DEP-RUIN-E",
+          "x": 700,
+          "y": 500,
+          "floor": -3,
+          "kind": "ruin_junction"
+        },
+        {
+          "id": "DEP-RUIN-S",
+          "x": 470,
+          "y": 580,
+          "floor": -3,
+          "kind": "ruin_junction"
+        },
+        {
+          "id": "DEP-SHAFT-N-1",
+          "x": 500,
+          "y": 480,
+          "floor": -1,
+          "kind": "sealed_landing"
+        },
+        {
+          "id": "DEP-SHAFT-N-2",
+          "x": 500,
+          "y": 480,
+          "floor": -2,
+          "kind": "sealed_landing"
+        },
+        {
+          "id": "DEP-SHAFT-E-2",
+          "x": 760,
+          "y": 480,
+          "floor": -2,
+          "kind": "sealed_landing"
+        },
+        {
+          "id": "DEP-SHAFT-E-3",
+          "x": 760,
+          "y": 480,
+          "floor": -3,
+          "kind": "sealed_landing"
+        }
+      ],
+      "edges": [
+        {
+          "id": "DEP-E001",
+          "from": "DEP-SHAFT-N-1",
+          "to": "DEP-SHAFT-N-2",
+          "kind": "sealed_vertical_transition",
+          "requirements": [
+            "story_unlock",
+            "structural_clearance"
+          ],
+          "status": "draft_not_navigable",
+          "proposed": true
+        },
+        {
+          "id": "DEP-E002",
+          "from": "DEP-SHAFT-E-2",
+          "to": "DEP-SHAFT-E-3",
+          "kind": "sealed_vertical_transition",
+          "requirements": [
+            "story_unlock",
+            "structural_clearance"
+          ],
+          "status": "draft_not_navigable",
+          "proposed": true
+        },
+        {
+          "id": "DEP-E003",
+          "from": "TIE-001",
+          "to": "DEP-SEWER-W",
+          "kind": "maintenance_walk",
+          "requirements": [],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E004",
+          "from": "DEP-SEWER-W",
+          "to": "TIE-002",
+          "kind": "flooded_passage",
+          "requirements": [
+            "water_level_check"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E005",
+          "from": "DEP-SEWER-W",
+          "to": "TIE-019",
+          "kind": "cistern_approach",
+          "requirements": [
+            "permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E006",
+          "from": "DEP-SEWER-W",
+          "to": "DEP-SEWER-C",
+          "kind": "maintenance_walk",
+          "requirements": [],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E007",
+          "from": "DEP-SEWER-C",
+          "to": "TIE-003",
+          "kind": "door_approach",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E008",
+          "from": "DEP-SEWER-C",
+          "to": "TIE-008",
+          "kind": "side_passage",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E009",
+          "from": "TIE-008",
+          "to": "TIE-005",
+          "kind": "door_approach",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E010",
+          "from": "TIE-005",
+          "to": "TIE-006",
+          "kind": "interior_access",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E011",
+          "from": "DEP-SEWER-C",
+          "to": "DEP-SEWER-E",
+          "kind": "maintenance_walk",
+          "requirements": [],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E012",
+          "from": "DEP-SEWER-E",
+          "to": "TIE-014",
+          "kind": "sluice_approach",
+          "requirements": [
+            "permission",
+            "water_level_check"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E013",
+          "from": "DEP-SEWER-E",
+          "to": "TIE-018",
+          "kind": "service_access",
+          "requirements": [
+            "permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E014",
+          "from": "DEP-SEWER-E",
+          "to": "TIE-020",
+          "kind": "platform_access",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E015",
+          "from": "DEP-SEWER-C",
+          "to": "DEP-SHAFT-N-1",
+          "kind": "sealed_approach",
+          "requirements": [
+            "story_unlock"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E016",
+          "from": "DEP-SHAFT-N-2",
+          "to": "DEP-CAT-C",
+          "kind": "sealed_approach",
+          "requirements": [
+            "story_unlock"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E017",
+          "from": "DEP-CAT-C",
+          "to": "TIE-010",
+          "kind": "catacomb_walk",
+          "requirements": [],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E018",
+          "from": "DEP-CAT-C",
+          "to": "TIE-012",
+          "kind": "old_road",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E019",
+          "from": "DEP-CAT-C",
+          "to": "TIE-021",
+          "kind": "crypt_walk",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E020",
+          "from": "TIE-021",
+          "to": "TIE-022",
+          "kind": "hall_approach",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E021",
+          "from": "DEP-CAT-C",
+          "to": "DEP-CAT-W",
+          "kind": "old_road",
+          "requirements": [],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E022",
+          "from": "DEP-CAT-W",
+          "to": "TIE-024",
+          "kind": "cavern_walk",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E023",
+          "from": "DEP-CAT-C",
+          "to": "DEP-CAT-E",
+          "kind": "old_road",
+          "requirements": [],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E024",
+          "from": "DEP-CAT-E",
+          "to": "TIE-015",
+          "kind": "excavation_approach",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E025",
+          "from": "TIE-015",
+          "to": "TIE-016",
+          "kind": "foundation_passage",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E026",
+          "from": "TIE-016",
+          "to": "TIE-017",
+          "kind": "door_approach",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E027",
+          "from": "DEP-CAT-E",
+          "to": "DEP-LAKE-BANK",
+          "kind": "cavern_walk",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E028",
+          "from": "DEP-LAKE-BANK",
+          "to": "TIE-025",
+          "kind": "viewpoint_access",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E029",
+          "from": "DEP-LAKE-BANK",
+          "to": "TIE-026",
+          "kind": "submerged_approach",
+          "requirements": [
+            "water_level_check",
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E030",
+          "from": "DEP-CAT-E",
+          "to": "DEP-SHAFT-E-2",
+          "kind": "sealed_approach",
+          "requirements": [
+            "story_unlock"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E031",
+          "from": "DEP-SHAFT-E-3",
+          "to": "DEP-RUIN-E",
+          "kind": "sealed_approach",
+          "requirements": [
+            "story_unlock"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E032",
+          "from": "DEP-RUIN-E",
+          "to": "TIE-029",
+          "kind": "mine_approach",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E033",
+          "from": "DEP-RUIN-E",
+          "to": "TIE-031",
+          "kind": "machine_hall_approach",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E034",
+          "from": "DEP-RUIN-E",
+          "to": "DEP-RUIN-C",
+          "kind": "ancient_corridor",
+          "requirements": [],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E035",
+          "from": "DEP-RUIN-C",
+          "to": "TIE-030",
+          "kind": "archive_approach",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E036",
+          "from": "DEP-RUIN-C",
+          "to": "TIE-011",
+          "kind": "ruin_walk",
+          "requirements": [],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E037",
+          "from": "DEP-RUIN-C",
+          "to": "DEP-RUIN-S",
+          "kind": "ancient_corridor",
+          "requirements": [],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E038",
+          "from": "DEP-RUIN-S",
+          "to": "TIE-033",
+          "kind": "ruin_walk",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E039",
+          "from": "DEP-RUIN-S",
+          "to": "TIE-036",
+          "kind": "bridge_approach",
+          "requirements": [
+            "structural_clearance",
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "DEP-E040",
+          "from": "DEP-RUIN-S",
+          "to": "TIE-034",
+          "kind": "chamber_approach",
+          "requirements": [
+            "story_permission"
+          ],
+          "status": "draft_not_navigable"
+        }
+      ],
+      "surfaceInterface": {
+        "from": "GOS-028",
+        "to": "TIE-001",
+        "status": "draft_not_navigable",
+        "requirements": [
+          "discovery",
+          "access_validation"
+        ]
+      },
+      "privateSiteRefs": [
+        "TIE-004",
+        "TIE-007",
+        "TIE-009",
+        "TIE-023",
+        "TIE-038",
+        "TIE-013",
+        "TIE-027",
+        "TIE-028",
+        "TIE-037",
+        "TIE-032",
+        "TIE-035"
+      ],
+      "privateConnectionRefs": [
+        "CON-001",
+        "CON-002"
+      ],
+      "warRuleRefs": [
+        "WST-001",
+        "WST-002"
+      ],
+      "discoveryPolicy": {
+        "initialVisibleSites": [],
+        "revealUnit": "visited_segment_or_explicit_story_discovery",
+        "persistDiscovered": true,
+        "revealAdjacentAutomatically": false,
+        "secretDiscoverySeparate": true,
+        "blockedOverridesDiscovery": true
+      },
+      "rules": [
+        "Topology proposals are not canonical passages until validated",
+        "Flooded passages and water features not automatically traversable",
+        "No access through hydraulic pipes or sealed routes by default",
+        "Secret connections excluded from ordinary graph",
+        "Bowl discovery never overrides permanent wartime blockage",
+        "No absolute underground depths inferred"
+      ]
+    }
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open. V0.12 four engineered road alignment proposals meet target design grades; footprint clearance and cut/fill pending. Nine drainage catchments and five distinct water systems defined; no navigable or secret routes added. No engine changes. V0.13 schematic building footprints, parcel margins, entrance candidates and conflict inventory; campus estate envelopes not treated as solid buildings. No navigation or engine changes. V0.14 local obstacle avoidance for road and entrance planning; remaining geometric conflicts explicitly retained, no site relocation or navigation release. V0.15 palace campus floor topology, schematic room envelopes and controlled vertical links; no travel release or engine changes. V0.16 academy campus floor topology, independent house access, controlled vertical links and lake shore planning; geometry review remains, no travel release or engine changes.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open. V0.12 four engineered road alignment proposals meet target design grades; footprint clearance and cut/fill pending. Nine drainage catchments and five distinct water systems defined; no navigable or secret routes added. No engine changes. V0.13 schematic building footprints, parcel margins, entrance candidates and conflict inventory; campus estate envelopes not treated as solid buildings. No navigation or engine changes. V0.14 local obstacle avoidance for road and entrance planning; remaining geometric conflicts explicitly retained, no site relocation or navigation release. V0.15 palace campus floor topology, schematic room envelopes and controlled vertical links; no travel release or engine changes. V0.16 academy campus floor topology, independent house access, controlled vertical links and lake shore planning; geometry review remains, no travel release or engine changes. V0.17 underground conditional topology across three levels; secret routes remain private, flood and war restrictions retained; no navigation release or engine changes.",
   "districtBounds": [
     {
       "district": "hain",
