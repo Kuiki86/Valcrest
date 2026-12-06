@@ -1,5 +1,5 @@
 {
-  "version": "0.12",
+  "version": "0.13",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -356,7 +356,7 @@
     ],
     "notes": "No inferred passages between sites. Vertical links require terrain and story validation."
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open. V0.12 four engineered road alignment proposals meet target design grades; footprint clearance and cut/fill pending. Nine drainage catchments and five distinct water systems defined; no navigable or secret routes added. No engine changes.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open. V0.12 four engineered road alignment proposals meet target design grades; footprint clearance and cut/fill pending. Nine drainage catchments and five distinct water systems defined; no navigable or secret routes added. No engine changes. V0.13 schematic building footprints, parcel margins, entrance candidates and conflict inventory; campus estate envelopes not treated as solid buildings. No navigation or engine changes.",
   "districtBounds": [
     {
       "district": "hain",
@@ -8675,5 +8675,4710 @@
         "status": "pending_footprint_and_cut_fill"
       }
     ]
+  },
+  "buildingPlanning": {
+    "version": "0.1",
+    "status": "schematic_not_navigable",
+    "coordinateSystem": "city normalized 0–1000",
+    "buildings": [
+      {
+        "site": "KIR-004",
+        "district": "tempel",
+        "rect": [
+          496.5,
+          287,
+          503.5,
+          293
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "KIR-026",
+        "district": "tempel",
+        "rect": [
+          546.5,
+          280,
+          553.5,
+          286
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KIR-005",
+        "district": "tempel",
+        "rect": [
+          596.5,
+          287,
+          603.5,
+          293
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "KIR-006",
+        "district": "tempel",
+        "rect": [
+          641.5,
+          292,
+          648.5,
+          298
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KIR-032",
+        "district": "tempel",
+        "rect": [
+          586.5,
+          317,
+          593.5,
+          323
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "KIR-034",
+        "district": "tempel",
+        "rect": [
+          641.5,
+          322,
+          648.5,
+          328
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KIR-023",
+        "district": "tempel",
+        "rect": [
+          341.5,
+          282,
+          348.5,
+          288
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KIR-028",
+        "district": "tempel",
+        "rect": [
+          391.5,
+          282,
+          398.5,
+          288
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KIR-029",
+        "district": "tempel",
+        "rect": [
+          341.5,
+          307,
+          348.5,
+          313
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KIR-036",
+        "district": "tempel",
+        "rect": [
+          391.5,
+          307,
+          398.5,
+          313
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KIR-001",
+        "district": "tempel",
+        "rect": [
+          341.5,
+          357,
+          348.5,
+          363
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KIR-010",
+        "district": "tempel",
+        "rect": [
+          376.5,
+          357,
+          383.5,
+          363
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "KIR-011",
+        "district": "tempel",
+        "rect": [
+          406.5,
+          357,
+          413.5,
+          363
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KIR-015",
+        "district": "tempel",
+        "rect": [
+          441.5,
+          382,
+          448.5,
+          388
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "KIR-018",
+        "district": "tempel",
+        "rect": [
+          341.5,
+          382,
+          348.5,
+          388
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "KIR-021",
+        "district": "tempel",
+        "rect": [
+          406.5,
+          382,
+          413.5,
+          388
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KIR-024",
+        "district": "tempel",
+        "rect": [
+          441.5,
+          357,
+          448.5,
+          363
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KIR-025",
+        "district": "tempel",
+        "rect": [
+          471.5,
+          382,
+          478.5,
+          388
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "KIR-030",
+        "district": "tempel",
+        "rect": [
+          646.5,
+          357,
+          653.5,
+          363
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-002",
+        "district": "gildenring",
+        "rect": [
+          447,
+          477.5,
+          453,
+          482.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-008",
+        "district": "gildenring",
+        "rect": [
+          547,
+          477.5,
+          553,
+          482.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "GIL-021",
+        "district": "gildenring",
+        "rect": [
+          447,
+          567.5,
+          453,
+          572.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "GIL-003",
+        "district": "gildenring",
+        "rect": [
+          342,
+          437.5,
+          348,
+          442.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-004",
+        "district": "gildenring",
+        "rect": [
+          387,
+          437.5,
+          393,
+          442.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-025",
+        "district": "gildenring",
+        "rect": [
+          342,
+          477.5,
+          348,
+          482.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-035",
+        "district": "gildenring",
+        "rect": [
+          342,
+          557.5,
+          348,
+          562.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-041",
+        "district": "gildenring",
+        "rect": [
+          387,
+          557.5,
+          393,
+          562.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-017",
+        "district": "gildenring",
+        "rect": [
+          592,
+          437.5,
+          598,
+          442.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-022",
+        "district": "gildenring",
+        "rect": [
+          642,
+          437.5,
+          648,
+          442.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-029",
+        "district": "gildenring",
+        "rect": [
+          592,
+          477.5,
+          598,
+          482.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-030",
+        "district": "gildenring",
+        "rect": [
+          642,
+          477.5,
+          648,
+          482.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "GIL-031",
+        "district": "gildenring",
+        "rect": [
+          592,
+          517.5,
+          598,
+          522.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-036",
+        "district": "gildenring",
+        "rect": [
+          642,
+          517.5,
+          648,
+          522.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-039",
+        "district": "gildenring",
+        "rect": [
+          592,
+          557.5,
+          598,
+          562.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "GIL-011",
+        "district": "gildenring",
+        "rect": [
+          342,
+          617.5,
+          348,
+          622.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-014",
+        "district": "gildenring",
+        "rect": [
+          397,
+          617.5,
+          403,
+          622.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-015",
+        "district": "gildenring",
+        "rect": [
+          427,
+          617.5,
+          433,
+          622.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-016",
+        "district": "gildenring",
+        "rect": [
+          457,
+          617.5,
+          463,
+          622.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "GIL-024",
+        "district": "gildenring",
+        "rect": [
+          487,
+          617.5,
+          493,
+          622.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-037",
+        "district": "gildenring",
+        "rect": [
+          567,
+          617.5,
+          573,
+          622.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-038",
+        "district": "gildenring",
+        "rect": [
+          617,
+          617.5,
+          623,
+          622.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-006",
+        "district": "gildenring",
+        "rect": [
+          347,
+          647.5,
+          353,
+          652.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-020",
+        "district": "gildenring",
+        "rect": [
+          387,
+          647.5,
+          393,
+          652.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "GIL-005",
+        "district": "gildenring",
+        "rect": [
+          442,
+          432.5,
+          448,
+          437.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-023",
+        "district": "gildenring",
+        "rect": [
+          477,
+          432.5,
+          483,
+          437.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-033",
+        "district": "gildenring",
+        "rect": [
+          517,
+          432.5,
+          523,
+          437.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GIL-034",
+        "district": "gildenring",
+        "rect": [
+          547,
+          432.5,
+          553,
+          437.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "STE-029",
+        "district": "steinbezirk",
+        "rect": [
+          57,
+          347.5,
+          63,
+          352.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "STE-031",
+        "district": "steinbezirk",
+        "rect": [
+          127,
+          347.5,
+          133,
+          352.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "STE-015",
+        "district": "steinbezirk",
+        "rect": [
+          177,
+          347.5,
+          183,
+          352.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "STE-016",
+        "district": "steinbezirk",
+        "rect": [
+          217,
+          347.5,
+          223,
+          352.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "STE-018",
+        "district": "steinbezirk",
+        "rect": [
+          272,
+          347.5,
+          278,
+          352.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "STE-032",
+        "district": "steinbezirk",
+        "rect": [
+          272,
+          417.5,
+          278,
+          422.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "STE-035",
+        "district": "steinbezirk",
+        "rect": [
+          227,
+          417.5,
+          233,
+          422.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "STE-004",
+        "district": "steinbezirk",
+        "rect": [
+          57,
+          467.5,
+          63,
+          472.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "STE-008",
+        "district": "steinbezirk",
+        "rect": [
+          117,
+          487.5,
+          123,
+          492.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "STE-023",
+        "district": "steinbezirk",
+        "rect": [
+          122,
+          527.5,
+          128,
+          532.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "STE-024",
+        "district": "steinbezirk",
+        "rect": [
+          57,
+          547.5,
+          63,
+          552.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "STE-027",
+        "district": "steinbezirk",
+        "rect": [
+          127,
+          467.5,
+          133,
+          472.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "STE-002",
+        "district": "steinbezirk",
+        "rect": [
+          172,
+          467.5,
+          178,
+          472.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "STE-017",
+        "district": "steinbezirk",
+        "rect": [
+          277,
+          467.5,
+          283,
+          472.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "STE-020",
+        "district": "steinbezirk",
+        "rect": [
+          277,
+          547.5,
+          283,
+          552.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "STE-033",
+        "district": "steinbezirk",
+        "rect": [
+          277,
+          507.5,
+          283,
+          512.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "MES-004",
+        "district": "messing",
+        "rect": [
+          715.5,
+          441.5,
+          724.5,
+          448.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-016",
+        "district": "messing",
+        "rect": [
+          795.5,
+          371.5,
+          804.5,
+          378.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "MES-018",
+        "district": "messing",
+        "rect": [
+          795.5,
+          411.5,
+          804.5,
+          418.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-023",
+        "district": "messing",
+        "rect": [
+          795.5,
+          441.5,
+          804.5,
+          448.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-026",
+        "district": "messing",
+        "rect": [
+          760.5,
+          441.5,
+          769.5,
+          448.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-001",
+        "district": "messing",
+        "rect": [
+          785.5,
+          431.5,
+          794.5,
+          438.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-010",
+        "district": "messing",
+        "rect": [
+          940.5,
+          441.5,
+          949.5,
+          448.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "MES-011",
+        "district": "messing",
+        "rect": [
+          905.5,
+          376.5,
+          914.5,
+          383.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "MES-019",
+        "district": "messing",
+        "rect": [
+          940.5,
+          376.5,
+          949.5,
+          383.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "MES-013",
+        "district": "messing",
+        "rect": [
+          760.5,
+          491.5,
+          769.5,
+          498.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-015",
+        "district": "messing",
+        "rect": [
+          795.5,
+          556.5,
+          804.5,
+          563.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-021",
+        "district": "messing",
+        "rect": [
+          705.5,
+          546.5,
+          714.5,
+          553.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-024",
+        "district": "messing",
+        "rect": [
+          755.5,
+          561.5,
+          764.5,
+          568.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-027",
+        "district": "messing",
+        "rect": [
+          795.5,
+          486.5,
+          804.5,
+          493.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-033",
+        "district": "messing",
+        "rect": [
+          705.5,
+          571.5,
+          714.5,
+          578.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-020",
+        "district": "messing",
+        "rect": [
+          845.5,
+          556.5,
+          854.5,
+          563.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-028",
+        "district": "messing",
+        "rect": [
+          940.5,
+          481.5,
+          949.5,
+          488.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-029",
+        "district": "messing",
+        "rect": [
+          895.5,
+          531.5,
+          904.5,
+          538.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-031",
+        "district": "messing",
+        "rect": [
+          940.5,
+          546.5,
+          949.5,
+          553.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "MES-022",
+        "district": "messing",
+        "rect": [
+          705.5,
+          606.5,
+          714.5,
+          613.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "MES-030",
+        "district": "messing",
+        "rect": [
+          795.5,
+          606.5,
+          804.5,
+          613.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "MES-034",
+        "district": "messing",
+        "rect": [
+          865.5,
+          646.5,
+          874.5,
+          653.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAI-011",
+        "district": "hain",
+        "rect": [
+          172.5,
+          147.5,
+          177.5,
+          152.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAI-018",
+        "district": "hain",
+        "rect": [
+          282.5,
+          287.5,
+          287.5,
+          292.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAI-021",
+        "district": "hain",
+        "rect": [
+          172.5,
+          217.5,
+          177.5,
+          222.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-003",
+        "district": "gosse",
+        "rect": [
+          168,
+          738.5,
+          172,
+          741.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-008",
+        "district": "gosse",
+        "rect": [
+          308,
+          743.5,
+          312,
+          746.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-001",
+        "district": "gosse",
+        "rect": [
+          63,
+          798.5,
+          67,
+          801.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-013",
+        "district": "gosse",
+        "rect": [
+          153,
+          788.5,
+          157,
+          791.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-018",
+        "district": "gosse",
+        "rect": [
+          153,
+          843.5,
+          157,
+          846.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-033",
+        "district": "gosse",
+        "rect": [
+          153,
+          808.5,
+          157,
+          811.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-010",
+        "district": "gosse",
+        "rect": [
+          243,
+          788.5,
+          247,
+          791.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-021",
+        "district": "gosse",
+        "rect": [
+          243,
+          823.5,
+          247,
+          826.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "GOS-024",
+        "district": "gosse",
+        "rect": [
+          298,
+          823.5,
+          302,
+          826.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-030",
+        "district": "gosse",
+        "rect": [
+          243,
+          808.5,
+          247,
+          811.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-035",
+        "district": "gosse",
+        "rect": [
+          103,
+          893.5,
+          107,
+          896.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-036",
+        "district": "gosse",
+        "rect": [
+          143,
+          893.5,
+          147,
+          896.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "GOS-039",
+        "district": "gosse",
+        "rect": [
+          273,
+          893.5,
+          277,
+          896.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "GOS-040",
+        "district": "gosse",
+        "rect": [
+          63,
+          933.5,
+          67,
+          936.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "GOS-041",
+        "district": "gosse",
+        "rect": [
+          103,
+          933.5,
+          107,
+          936.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "GOS-042",
+        "district": "gosse",
+        "rect": [
+          143,
+          933.5,
+          147,
+          936.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-043",
+        "district": "gosse",
+        "rect": [
+          203,
+          933.5,
+          207,
+          936.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-044",
+        "district": "gosse",
+        "rect": [
+          233,
+          933.5,
+          237,
+          936.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-045",
+        "district": "gosse",
+        "rect": [
+          273,
+          933.5,
+          277,
+          936.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "GOS-046",
+        "district": "gosse",
+        "rect": [
+          308,
+          933.5,
+          312,
+          936.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAF-033",
+        "district": "hafen",
+        "rect": [
+          371.5,
+          767.5,
+          378.5,
+          772.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAF-007",
+        "district": "hafen",
+        "rect": [
+          661.5,
+          727.5,
+          668.5,
+          732.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "HAF-001",
+        "district": "hafen",
+        "rect": [
+          596.5,
+          777.5,
+          603.5,
+          782.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "HAF-009",
+        "district": "hafen",
+        "rect": [
+          631.5,
+          777.5,
+          638.5,
+          782.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAF-035",
+        "district": "hafen",
+        "rect": [
+          706.5,
+          777.5,
+          713.5,
+          782.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAF-037",
+        "district": "hafen",
+        "rect": [
+          731.5,
+          727.5,
+          738.5,
+          732.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAF-030",
+        "district": "hafen",
+        "rect": [
+          776.5,
+          722.5,
+          783.5,
+          727.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAF-031",
+        "district": "hafen",
+        "rect": [
+          826.5,
+          722.5,
+          833.5,
+          727.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "HAF-034",
+        "district": "hafen",
+        "rect": [
+          876.5,
+          722.5,
+          883.5,
+          727.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAF-044",
+        "district": "hafen",
+        "rect": [
+          926.5,
+          722.5,
+          933.5,
+          727.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAF-046",
+        "district": "hafen",
+        "rect": [
+          776.5,
+          767.5,
+          783.5,
+          772.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "HAF-038",
+        "district": "hafen",
+        "rect": [
+          826.5,
+          767.5,
+          833.5,
+          772.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "HAF-002",
+        "district": "hafen",
+        "rect": [
+          896.5,
+          767.5,
+          903.5,
+          772.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAF-003",
+        "district": "hafen",
+        "rect": [
+          936.5,
+          767.5,
+          943.5,
+          772.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAF-014",
+        "district": "hafen",
+        "rect": [
+          456.5,
+          822.5,
+          463.5,
+          827.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "HAF-021",
+        "district": "hafen",
+        "rect": [
+          496.5,
+          822.5,
+          503.5,
+          827.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "HAF-023",
+        "district": "hafen",
+        "rect": [
+          371.5,
+          872.5,
+          378.5,
+          877.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "HAF-028",
+        "district": "hafen",
+        "rect": [
+          941.5,
+          857.5,
+          948.5,
+          862.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "HAF-045",
+        "district": "hafen",
+        "rect": [
+          941.5,
+          832.5,
+          948.5,
+          837.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KRH-004",
+        "district": "kronhuegel",
+        "rect": [
+          345.5,
+          226.5,
+          354.5,
+          233.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KRH-028",
+        "district": "kronhuegel",
+        "rect": [
+          560.5,
+          221.5,
+          569.5,
+          228.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KRH-031",
+        "district": "kronhuegel",
+        "rect": [
+          585.5,
+          221.5,
+          594.5,
+          228.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "pending_survey"
+      },
+      {
+        "site": "KRH-033",
+        "district": "kronhuegel",
+        "rect": [
+          615.5,
+          221.5,
+          624.5,
+          228.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "KRH-043",
+        "district": "kronhuegel",
+        "rect": [
+          630.5,
+          241.5,
+          639.5,
+          248.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "KRH-046",
+        "district": "kronhuegel",
+        "rect": [
+          570.5,
+          246.5,
+          579.5,
+          253.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "KRH-047",
+        "district": "kronhuegel",
+        "rect": [
+          595.5,
+          246.5,
+          604.5,
+          253.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      },
+      {
+        "site": "KRH-050",
+        "district": "kronhuegel",
+        "rect": [
+          645.5,
+          246.5,
+          654.5,
+          253.5
+        ],
+        "floor": 0,
+        "precision": "schematic",
+        "status": "conflict_review"
+      }
+    ],
+    "parcels": [
+      {
+        "site": "KIR-004",
+        "rect": [
+          495.5,
+          286,
+          504.5,
+          294
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-026",
+        "rect": [
+          545.5,
+          279,
+          554.5,
+          287
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-005",
+        "rect": [
+          595.5,
+          286,
+          604.5,
+          294
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-006",
+        "rect": [
+          640.5,
+          291,
+          649.5,
+          299
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-032",
+        "rect": [
+          585.5,
+          316,
+          594.5,
+          324
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-034",
+        "rect": [
+          640.5,
+          321,
+          649.5,
+          329
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-023",
+        "rect": [
+          340.5,
+          281,
+          349.5,
+          289
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-028",
+        "rect": [
+          390.5,
+          281,
+          399.5,
+          289
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-029",
+        "rect": [
+          340.5,
+          306,
+          349.5,
+          314
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-036",
+        "rect": [
+          390.5,
+          306,
+          399.5,
+          314
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-001",
+        "rect": [
+          340.5,
+          356,
+          349.5,
+          364
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-010",
+        "rect": [
+          375.5,
+          356,
+          384.5,
+          364
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-011",
+        "rect": [
+          405.5,
+          356,
+          414.5,
+          364
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-015",
+        "rect": [
+          440.5,
+          381,
+          449.5,
+          389
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-018",
+        "rect": [
+          340.5,
+          381,
+          349.5,
+          389
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-021",
+        "rect": [
+          405.5,
+          381,
+          414.5,
+          389
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-024",
+        "rect": [
+          440.5,
+          356,
+          449.5,
+          364
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-025",
+        "rect": [
+          470.5,
+          381,
+          479.5,
+          389
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KIR-030",
+        "rect": [
+          645.5,
+          356,
+          654.5,
+          364
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-002",
+        "rect": [
+          446,
+          476.5,
+          454,
+          483.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-008",
+        "rect": [
+          546,
+          476.5,
+          554,
+          483.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-021",
+        "rect": [
+          446,
+          566.5,
+          454,
+          573.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-003",
+        "rect": [
+          341,
+          436.5,
+          349,
+          443.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-004",
+        "rect": [
+          386,
+          436.5,
+          394,
+          443.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-025",
+        "rect": [
+          341,
+          476.5,
+          349,
+          483.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-035",
+        "rect": [
+          341,
+          556.5,
+          349,
+          563.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-041",
+        "rect": [
+          386,
+          556.5,
+          394,
+          563.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-017",
+        "rect": [
+          591,
+          436.5,
+          599,
+          443.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-022",
+        "rect": [
+          641,
+          436.5,
+          649,
+          443.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-029",
+        "rect": [
+          591,
+          476.5,
+          599,
+          483.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-030",
+        "rect": [
+          641,
+          476.5,
+          649,
+          483.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-031",
+        "rect": [
+          591,
+          516.5,
+          599,
+          523.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-036",
+        "rect": [
+          641,
+          516.5,
+          649,
+          523.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-039",
+        "rect": [
+          591,
+          556.5,
+          599,
+          563.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-011",
+        "rect": [
+          341,
+          616.5,
+          349,
+          623.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-014",
+        "rect": [
+          396,
+          616.5,
+          404,
+          623.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-015",
+        "rect": [
+          426,
+          616.5,
+          434,
+          623.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-016",
+        "rect": [
+          456,
+          616.5,
+          464,
+          623.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-024",
+        "rect": [
+          486,
+          616.5,
+          494,
+          623.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-037",
+        "rect": [
+          566,
+          616.5,
+          574,
+          623.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-038",
+        "rect": [
+          616,
+          616.5,
+          624,
+          623.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-006",
+        "rect": [
+          346,
+          646.5,
+          354,
+          653.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-020",
+        "rect": [
+          386,
+          646.5,
+          394,
+          653.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-005",
+        "rect": [
+          441,
+          431.5,
+          449,
+          438.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-023",
+        "rect": [
+          476,
+          431.5,
+          484,
+          438.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-033",
+        "rect": [
+          516,
+          431.5,
+          524,
+          438.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GIL-034",
+        "rect": [
+          546,
+          431.5,
+          554,
+          438.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-029",
+        "rect": [
+          56,
+          346.5,
+          64,
+          353.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-031",
+        "rect": [
+          126,
+          346.5,
+          134,
+          353.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-015",
+        "rect": [
+          176,
+          346.5,
+          184,
+          353.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-016",
+        "rect": [
+          216,
+          346.5,
+          224,
+          353.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-018",
+        "rect": [
+          271,
+          346.5,
+          279,
+          353.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-032",
+        "rect": [
+          271,
+          416.5,
+          279,
+          423.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-035",
+        "rect": [
+          226,
+          416.5,
+          234,
+          423.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-004",
+        "rect": [
+          56,
+          466.5,
+          64,
+          473.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-008",
+        "rect": [
+          116,
+          486.5,
+          124,
+          493.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-023",
+        "rect": [
+          121,
+          526.5,
+          129,
+          533.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-024",
+        "rect": [
+          56,
+          546.5,
+          64,
+          553.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-027",
+        "rect": [
+          126,
+          466.5,
+          134,
+          473.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-002",
+        "rect": [
+          171,
+          466.5,
+          179,
+          473.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-017",
+        "rect": [
+          276,
+          466.5,
+          284,
+          473.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-020",
+        "rect": [
+          276,
+          546.5,
+          284,
+          553.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "STE-033",
+        "rect": [
+          276,
+          506.5,
+          284,
+          513.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-004",
+        "rect": [
+          714.5,
+          440.5,
+          725.5,
+          449.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-016",
+        "rect": [
+          794.5,
+          370.5,
+          805.5,
+          379.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-018",
+        "rect": [
+          794.5,
+          410.5,
+          805.5,
+          419.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-023",
+        "rect": [
+          794.5,
+          440.5,
+          805.5,
+          449.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-026",
+        "rect": [
+          759.5,
+          440.5,
+          770.5,
+          449.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-001",
+        "rect": [
+          784.5,
+          430.5,
+          795.5,
+          439.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-010",
+        "rect": [
+          939.5,
+          440.5,
+          950.5,
+          449.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-011",
+        "rect": [
+          904.5,
+          375.5,
+          915.5,
+          384.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-019",
+        "rect": [
+          939.5,
+          375.5,
+          950.5,
+          384.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-013",
+        "rect": [
+          759.5,
+          490.5,
+          770.5,
+          499.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-015",
+        "rect": [
+          794.5,
+          555.5,
+          805.5,
+          564.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-021",
+        "rect": [
+          704.5,
+          545.5,
+          715.5,
+          554.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-024",
+        "rect": [
+          754.5,
+          560.5,
+          765.5,
+          569.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-027",
+        "rect": [
+          794.5,
+          485.5,
+          805.5,
+          494.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-033",
+        "rect": [
+          704.5,
+          570.5,
+          715.5,
+          579.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-020",
+        "rect": [
+          844.5,
+          555.5,
+          855.5,
+          564.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-028",
+        "rect": [
+          939.5,
+          480.5,
+          950.5,
+          489.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-029",
+        "rect": [
+          894.5,
+          530.5,
+          905.5,
+          539.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-031",
+        "rect": [
+          939.5,
+          545.5,
+          950.5,
+          554.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-022",
+        "rect": [
+          704.5,
+          605.5,
+          715.5,
+          614.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-030",
+        "rect": [
+          794.5,
+          605.5,
+          805.5,
+          614.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "MES-034",
+        "rect": [
+          864.5,
+          645.5,
+          875.5,
+          654.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAI-011",
+        "rect": [
+          171.5,
+          146.5,
+          178.5,
+          153.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAI-018",
+        "rect": [
+          281.5,
+          286.5,
+          288.5,
+          293.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAI-021",
+        "rect": [
+          171.5,
+          216.5,
+          178.5,
+          223.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-003",
+        "rect": [
+          167,
+          737.5,
+          173,
+          742.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-008",
+        "rect": [
+          307,
+          742.5,
+          313,
+          747.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-001",
+        "rect": [
+          62,
+          797.5,
+          68,
+          802.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-013",
+        "rect": [
+          152,
+          787.5,
+          158,
+          792.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-018",
+        "rect": [
+          152,
+          842.5,
+          158,
+          847.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-033",
+        "rect": [
+          152,
+          807.5,
+          158,
+          812.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-010",
+        "rect": [
+          242,
+          787.5,
+          248,
+          792.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-021",
+        "rect": [
+          242,
+          822.5,
+          248,
+          827.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-024",
+        "rect": [
+          297,
+          822.5,
+          303,
+          827.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-030",
+        "rect": [
+          242,
+          807.5,
+          248,
+          812.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-035",
+        "rect": [
+          102,
+          892.5,
+          108,
+          897.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-036",
+        "rect": [
+          142,
+          892.5,
+          148,
+          897.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-039",
+        "rect": [
+          272,
+          892.5,
+          278,
+          897.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-040",
+        "rect": [
+          62,
+          932.5,
+          68,
+          937.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-041",
+        "rect": [
+          102,
+          932.5,
+          108,
+          937.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-042",
+        "rect": [
+          142,
+          932.5,
+          148,
+          937.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-043",
+        "rect": [
+          202,
+          932.5,
+          208,
+          937.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-044",
+        "rect": [
+          232,
+          932.5,
+          238,
+          937.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-045",
+        "rect": [
+          272,
+          932.5,
+          278,
+          937.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "GOS-046",
+        "rect": [
+          307,
+          932.5,
+          313,
+          937.5
+        ],
+        "yardReserve": "minimal",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-033",
+        "rect": [
+          370.5,
+          766.5,
+          379.5,
+          773.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-007",
+        "rect": [
+          660.5,
+          726.5,
+          669.5,
+          733.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-001",
+        "rect": [
+          595.5,
+          776.5,
+          604.5,
+          783.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-009",
+        "rect": [
+          630.5,
+          776.5,
+          639.5,
+          783.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-035",
+        "rect": [
+          705.5,
+          776.5,
+          714.5,
+          783.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-037",
+        "rect": [
+          730.5,
+          726.5,
+          739.5,
+          733.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-030",
+        "rect": [
+          775.5,
+          721.5,
+          784.5,
+          728.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-031",
+        "rect": [
+          825.5,
+          721.5,
+          834.5,
+          728.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-034",
+        "rect": [
+          875.5,
+          721.5,
+          884.5,
+          728.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-044",
+        "rect": [
+          925.5,
+          721.5,
+          934.5,
+          728.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-046",
+        "rect": [
+          775.5,
+          766.5,
+          784.5,
+          773.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-038",
+        "rect": [
+          825.5,
+          766.5,
+          834.5,
+          773.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-002",
+        "rect": [
+          895.5,
+          766.5,
+          904.5,
+          773.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-003",
+        "rect": [
+          935.5,
+          766.5,
+          944.5,
+          773.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-014",
+        "rect": [
+          455.5,
+          821.5,
+          464.5,
+          828.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-021",
+        "rect": [
+          495.5,
+          821.5,
+          504.5,
+          828.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-023",
+        "rect": [
+          370.5,
+          871.5,
+          379.5,
+          878.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-028",
+        "rect": [
+          940.5,
+          856.5,
+          949.5,
+          863.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "HAF-045",
+        "rect": [
+          940.5,
+          831.5,
+          949.5,
+          838.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KRH-004",
+        "rect": [
+          344.5,
+          225.5,
+          355.5,
+          234.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KRH-028",
+        "rect": [
+          559.5,
+          220.5,
+          570.5,
+          229.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KRH-031",
+        "rect": [
+          584.5,
+          220.5,
+          595.5,
+          229.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KRH-033",
+        "rect": [
+          614.5,
+          220.5,
+          625.5,
+          229.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KRH-043",
+        "rect": [
+          629.5,
+          240.5,
+          640.5,
+          249.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KRH-046",
+        "rect": [
+          569.5,
+          245.5,
+          580.5,
+          254.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KRH-047",
+        "rect": [
+          594.5,
+          245.5,
+          605.5,
+          254.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      },
+      {
+        "site": "KRH-050",
+        "rect": [
+          644.5,
+          245.5,
+          655.5,
+          254.5
+        ],
+        "yardReserve": "unallocated_margin",
+        "status": "proposal"
+      }
+    ],
+    "entrances": [
+      {
+        "site": "KIR-004",
+        "x": 496.5,
+        "y": 290,
+        "side": "west",
+        "via": "Z-tempel-1",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "KIR-026",
+        "x": 546.5,
+        "y": 283,
+        "side": "west",
+        "via": "Z-tempel-1",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KIR-005",
+        "x": 600,
+        "y": 293,
+        "side": "south",
+        "via": "Z-tempel-2",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "KIR-006",
+        "x": 641.5,
+        "y": 295,
+        "side": "west",
+        "via": "Z-tempel-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KIR-032",
+        "x": 590,
+        "y": 323,
+        "side": "south",
+        "via": "Z-tempel-2",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "KIR-034",
+        "x": 641.5,
+        "y": 325,
+        "side": "west",
+        "via": "Z-tempel-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KIR-023",
+        "x": 345,
+        "y": 288,
+        "side": "south",
+        "via": "Z-tempel-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KIR-028",
+        "x": 391.5,
+        "y": 285,
+        "side": "west",
+        "via": "Z-tempel-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KIR-029",
+        "x": 345,
+        "y": 313,
+        "side": "south",
+        "via": "Z-tempel-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KIR-036",
+        "x": 391.5,
+        "y": 310,
+        "side": "west",
+        "via": "Z-tempel-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KIR-001",
+        "x": 345,
+        "y": 363,
+        "side": "south",
+        "via": "Z-tempel-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KIR-010",
+        "x": 376.5,
+        "y": 360,
+        "side": "west",
+        "via": "Z-tempel-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "KIR-011",
+        "x": 406.5,
+        "y": 360,
+        "side": "west",
+        "via": "Z-tempel-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KIR-015",
+        "x": 441.5,
+        "y": 385,
+        "side": "west",
+        "via": "Z-tempel-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "KIR-018",
+        "x": 341.5,
+        "y": 385,
+        "side": "west",
+        "via": "Z-tempel-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "KIR-021",
+        "x": 406.5,
+        "y": 385,
+        "side": "west",
+        "via": "Z-tempel-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KIR-024",
+        "x": 441.5,
+        "y": 360,
+        "side": "west",
+        "via": "Z-tempel-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KIR-025",
+        "x": 471.5,
+        "y": 385,
+        "side": "west",
+        "via": "Z-tempel-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "KIR-030",
+        "x": 646.5,
+        "y": 360,
+        "side": "west",
+        "via": "Z-tempel-5",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-002",
+        "x": 450,
+        "y": 482.5,
+        "side": "south",
+        "via": "Z-gildenring-1",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-008",
+        "x": 547,
+        "y": 480,
+        "side": "west",
+        "via": "Z-gildenring-1",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "GIL-021",
+        "x": 447,
+        "y": 570,
+        "side": "west",
+        "via": "Z-gildenring-1",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "GIL-003",
+        "x": 345,
+        "y": 442.5,
+        "side": "south",
+        "via": "Z-gildenring-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-004",
+        "x": 390,
+        "y": 442.5,
+        "side": "south",
+        "via": "Z-gildenring-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-025",
+        "x": 345,
+        "y": 482.5,
+        "side": "south",
+        "via": "Z-gildenring-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-035",
+        "x": 345,
+        "y": 562.5,
+        "side": "south",
+        "via": "Z-gildenring-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-041",
+        "x": 387,
+        "y": 560,
+        "side": "west",
+        "via": "Z-gildenring-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-017",
+        "x": 595,
+        "y": 442.5,
+        "side": "south",
+        "via": "Z-gildenring-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-022",
+        "x": 645,
+        "y": 442.5,
+        "side": "south",
+        "via": "Z-gildenring-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-029",
+        "x": 595,
+        "y": 482.5,
+        "side": "south",
+        "via": "Z-gildenring-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-030",
+        "x": 645,
+        "y": 482.5,
+        "side": "south",
+        "via": "Z-gildenring-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "GIL-031",
+        "x": 595,
+        "y": 522.5,
+        "side": "south",
+        "via": "Z-gildenring-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-036",
+        "x": 642,
+        "y": 520,
+        "side": "west",
+        "via": "Z-gildenring-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-039",
+        "x": 595,
+        "y": 562.5,
+        "side": "south",
+        "via": "Z-gildenring-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "GIL-011",
+        "x": 345,
+        "y": 622.5,
+        "side": "south",
+        "via": "Z-gildenring-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-014",
+        "x": 397,
+        "y": 620,
+        "side": "west",
+        "via": "Z-gildenring-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-015",
+        "x": 427,
+        "y": 620,
+        "side": "west",
+        "via": "Z-gildenring-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-016",
+        "x": 457,
+        "y": 620,
+        "side": "west",
+        "via": "Z-gildenring-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "GIL-024",
+        "x": 487,
+        "y": 620,
+        "side": "west",
+        "via": "Z-gildenring-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-037",
+        "x": 567,
+        "y": 620,
+        "side": "west",
+        "via": "Z-gildenring-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-038",
+        "x": 617,
+        "y": 620,
+        "side": "west",
+        "via": "Z-gildenring-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-006",
+        "x": 350,
+        "y": 652.5,
+        "side": "south",
+        "via": "Z-gildenring-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-020",
+        "x": 387,
+        "y": 650,
+        "side": "west",
+        "via": "Z-gildenring-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "GIL-005",
+        "x": 445,
+        "y": 437.5,
+        "side": "south",
+        "via": "Z-gildenring-5",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-023",
+        "x": 477,
+        "y": 435,
+        "side": "west",
+        "via": "Z-gildenring-5",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-033",
+        "x": 517,
+        "y": 435,
+        "side": "west",
+        "via": "Z-gildenring-5",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GIL-034",
+        "x": 547,
+        "y": 435,
+        "side": "west",
+        "via": "Z-gildenring-5",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "STE-029",
+        "x": 60,
+        "y": 352.5,
+        "side": "south",
+        "via": "Z-steinbezirk-1",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "STE-031",
+        "x": 127,
+        "y": 350,
+        "side": "west",
+        "via": "Z-steinbezirk-1",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "STE-015",
+        "x": 180,
+        "y": 352.5,
+        "side": "south",
+        "via": "Z-steinbezirk-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "STE-016",
+        "x": 220,
+        "y": 352.5,
+        "side": "south",
+        "via": "Z-steinbezirk-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "STE-018",
+        "x": 272,
+        "y": 350,
+        "side": "west",
+        "via": "Z-steinbezirk-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "STE-032",
+        "x": 272,
+        "y": 420,
+        "side": "west",
+        "via": "Z-steinbezirk-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "STE-035",
+        "x": 227,
+        "y": 420,
+        "side": "west",
+        "via": "Z-steinbezirk-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "STE-004",
+        "x": 60,
+        "y": 472.5,
+        "side": "south",
+        "via": "Z-steinbezirk-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "STE-008",
+        "x": 117,
+        "y": 490,
+        "side": "west",
+        "via": "Z-steinbezirk-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "STE-023",
+        "x": 122,
+        "y": 530,
+        "side": "west",
+        "via": "Z-steinbezirk-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "STE-024",
+        "x": 57,
+        "y": 550,
+        "side": "west",
+        "via": "Z-steinbezirk-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "STE-027",
+        "x": 127,
+        "y": 470,
+        "side": "west",
+        "via": "Z-steinbezirk-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "STE-002",
+        "x": 175,
+        "y": 472.5,
+        "side": "south",
+        "via": "Z-steinbezirk-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "STE-017",
+        "x": 277,
+        "y": 470,
+        "side": "west",
+        "via": "Z-steinbezirk-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "STE-020",
+        "x": 277,
+        "y": 550,
+        "side": "west",
+        "via": "Z-steinbezirk-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "STE-033",
+        "x": 277,
+        "y": 510,
+        "side": "west",
+        "via": "Z-steinbezirk-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "MES-004",
+        "x": 715.5,
+        "y": 445,
+        "side": "west",
+        "via": "Z-messing-1",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-016",
+        "x": 795.5,
+        "y": 375,
+        "side": "west",
+        "via": "Z-messing-1",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "MES-018",
+        "x": 795.5,
+        "y": 415,
+        "side": "west",
+        "via": "Z-messing-1",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-023",
+        "x": 795.5,
+        "y": 445,
+        "side": "west",
+        "via": "Z-messing-1",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-026",
+        "x": 760.5,
+        "y": 445,
+        "side": "west",
+        "via": "Z-messing-1",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-001",
+        "x": 785.5,
+        "y": 435,
+        "side": "west",
+        "via": "Z-messing-1",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-010",
+        "x": 940.5,
+        "y": 445,
+        "side": "west",
+        "via": "Z-messing-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "MES-011",
+        "x": 905.5,
+        "y": 380,
+        "side": "west",
+        "via": "Z-messing-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "MES-019",
+        "x": 940.5,
+        "y": 380,
+        "side": "west",
+        "via": "Z-messing-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "MES-013",
+        "x": 760.5,
+        "y": 495,
+        "side": "west",
+        "via": "Z-messing-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-015",
+        "x": 795.5,
+        "y": 560,
+        "side": "west",
+        "via": "Z-messing-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-021",
+        "x": 710,
+        "y": 553.5,
+        "side": "south",
+        "via": "Z-messing-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-024",
+        "x": 755.5,
+        "y": 565,
+        "side": "west",
+        "via": "Z-messing-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-027",
+        "x": 795.5,
+        "y": 490,
+        "side": "west",
+        "via": "Z-messing-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-033",
+        "x": 705.5,
+        "y": 575,
+        "side": "west",
+        "via": "Z-messing-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-020",
+        "x": 845.5,
+        "y": 560,
+        "side": "west",
+        "via": "Z-messing-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-028",
+        "x": 940.5,
+        "y": 485,
+        "side": "west",
+        "via": "Z-messing-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-029",
+        "x": 895.5,
+        "y": 535,
+        "side": "west",
+        "via": "Z-messing-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-031",
+        "x": 940.5,
+        "y": 550,
+        "side": "west",
+        "via": "Z-messing-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "MES-022",
+        "x": 710,
+        "y": 613.5,
+        "side": "south",
+        "via": "Z-messing-5",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "MES-030",
+        "x": 795.5,
+        "y": 610,
+        "side": "west",
+        "via": "Z-messing-5",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "MES-034",
+        "x": 865.5,
+        "y": 650,
+        "side": "west",
+        "via": "Z-messing-5",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAI-011",
+        "x": 175,
+        "y": 152.5,
+        "side": "south",
+        "via": "Z-hain-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAI-018",
+        "x": 282.5,
+        "y": 290,
+        "side": "west",
+        "via": "Z-hain-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAI-021",
+        "x": 175,
+        "y": 222.5,
+        "side": "south",
+        "via": "Z-hain-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-003",
+        "x": 168,
+        "y": 740,
+        "side": "west",
+        "via": "Z-gosse-1",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-008",
+        "x": 308,
+        "y": 745,
+        "side": "west",
+        "via": "Z-gosse-1",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-001",
+        "x": 65,
+        "y": 801.5,
+        "side": "south",
+        "via": "Z-gosse-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-013",
+        "x": 153,
+        "y": 790,
+        "side": "west",
+        "via": "Z-gosse-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-018",
+        "x": 153,
+        "y": 845,
+        "side": "west",
+        "via": "Z-gosse-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-033",
+        "x": 153,
+        "y": 810,
+        "side": "west",
+        "via": "Z-gosse-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-010",
+        "x": 245,
+        "y": 791.5,
+        "side": "south",
+        "via": "Z-gosse-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-021",
+        "x": 243,
+        "y": 825,
+        "side": "west",
+        "via": "Z-gosse-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "GOS-024",
+        "x": 298,
+        "y": 825,
+        "side": "west",
+        "via": "Z-gosse-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-030",
+        "x": 243,
+        "y": 810,
+        "side": "west",
+        "via": "Z-gosse-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-035",
+        "x": 103,
+        "y": 895,
+        "side": "west",
+        "via": "Z-gosse-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-036",
+        "x": 143,
+        "y": 895,
+        "side": "west",
+        "via": "Z-gosse-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "GOS-039",
+        "x": 273,
+        "y": 895,
+        "side": "west",
+        "via": "Z-gosse-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "GOS-040",
+        "x": 63,
+        "y": 935,
+        "side": "west",
+        "via": "Z-gosse-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "GOS-041",
+        "x": 103,
+        "y": 935,
+        "side": "west",
+        "via": "Z-gosse-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "GOS-042",
+        "x": 143,
+        "y": 935,
+        "side": "west",
+        "via": "Z-gosse-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-043",
+        "x": 203,
+        "y": 935,
+        "side": "west",
+        "via": "Z-gosse-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-044",
+        "x": 233,
+        "y": 935,
+        "side": "west",
+        "via": "Z-gosse-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-045",
+        "x": 273,
+        "y": 935,
+        "side": "west",
+        "via": "Z-gosse-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "GOS-046",
+        "x": 308,
+        "y": 935,
+        "side": "west",
+        "via": "Z-gosse-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAF-033",
+        "x": 371.5,
+        "y": 770,
+        "side": "west",
+        "via": "Z-hafen-1",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAF-007",
+        "x": 661.5,
+        "y": 730,
+        "side": "west",
+        "via": "Z-hafen-2",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "HAF-001",
+        "x": 596.5,
+        "y": 780,
+        "side": "west",
+        "via": "Z-hafen-2",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "HAF-009",
+        "x": 631.5,
+        "y": 780,
+        "side": "west",
+        "via": "Z-hafen-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAF-035",
+        "x": 706.5,
+        "y": 780,
+        "side": "west",
+        "via": "Z-hafen-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAF-037",
+        "x": 731.5,
+        "y": 730,
+        "side": "west",
+        "via": "Z-hafen-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAF-030",
+        "x": 780,
+        "y": 727.5,
+        "side": "south",
+        "via": "Z-hafen-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAF-031",
+        "x": 826.5,
+        "y": 725,
+        "side": "west",
+        "via": "Z-hafen-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "HAF-034",
+        "x": 876.5,
+        "y": 725,
+        "side": "west",
+        "via": "Z-hafen-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAF-044",
+        "x": 926.5,
+        "y": 725,
+        "side": "west",
+        "via": "Z-hafen-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAF-046",
+        "x": 776.5,
+        "y": 770,
+        "side": "west",
+        "via": "Z-hafen-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "HAF-038",
+        "x": 826.5,
+        "y": 770,
+        "side": "west",
+        "via": "Z-hafen-3",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "HAF-002",
+        "x": 896.5,
+        "y": 770,
+        "side": "west",
+        "via": "Z-hafen-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAF-003",
+        "x": 936.5,
+        "y": 770,
+        "side": "west",
+        "via": "Z-hafen-3",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAF-014",
+        "x": 456.5,
+        "y": 825,
+        "side": "west",
+        "via": "Z-hafen-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "HAF-021",
+        "x": 496.5,
+        "y": 825,
+        "side": "west",
+        "via": "Z-hafen-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "HAF-023",
+        "x": 371.5,
+        "y": 875,
+        "side": "west",
+        "via": "Z-hafen-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "HAF-028",
+        "x": 941.5,
+        "y": 860,
+        "side": "west",
+        "via": "Z-hafen-5",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "HAF-045",
+        "x": 941.5,
+        "y": 835,
+        "side": "west",
+        "via": "Z-hafen-5",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KRH-004",
+        "x": 350,
+        "y": 233.5,
+        "side": "south",
+        "via": "Z-kronhuegel-2",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KRH-028",
+        "x": 565,
+        "y": 228.5,
+        "side": "south",
+        "via": "Z-kronhuegel-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KRH-031",
+        "x": 585.5,
+        "y": 225,
+        "side": "west",
+        "via": "Z-kronhuegel-4",
+        "status": "candidate_not_navigable"
+      },
+      {
+        "site": "KRH-033",
+        "x": 615.5,
+        "y": 225,
+        "side": "west",
+        "via": "Z-kronhuegel-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "KRH-043",
+        "x": 630.5,
+        "y": 245,
+        "side": "west",
+        "via": "Z-kronhuegel-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "KRH-046",
+        "x": 570.5,
+        "y": 250,
+        "side": "west",
+        "via": "Z-kronhuegel-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "KRH-047",
+        "x": 595.5,
+        "y": 250,
+        "side": "west",
+        "via": "Z-kronhuegel-4",
+        "status": "conflict_review_not_navigable"
+      },
+      {
+        "site": "KRH-050",
+        "x": 645.5,
+        "y": 250,
+        "side": "west",
+        "via": "Z-kronhuegel-4",
+        "status": "conflict_review_not_navigable"
+      }
+    ],
+    "campusEnvelopes": [
+      {
+        "site": "KRH-002",
+        "rect": [
+          330,
+          48,
+          665,
+          207
+        ],
+        "kind": "estate_envelope_not_solid_building",
+        "status": "local_layout_required"
+      },
+      {
+        "site": "ARK-010",
+        "rect": [
+          695,
+          60,
+          955,
+          333
+        ],
+        "kind": "estate_envelope_not_solid_building",
+        "status": "local_layout_required"
+      }
+    ],
+    "courtyards": [
+      {
+        "site": "KIR-013",
+        "district": "tempel",
+        "center": [
+          544,
+          302
+        ],
+        "status": "open_space_reserve"
+      },
+      {
+        "site": "KIR-016",
+        "district": "tempel",
+        "center": [
+          600,
+          365
+        ],
+        "status": "open_space_reserve"
+      },
+      {
+        "site": "GIL-032",
+        "district": "gildenring",
+        "center": [
+          525,
+          655
+        ],
+        "status": "open_space_reserve"
+      },
+      {
+        "site": "MES-002",
+        "district": "messing",
+        "center": [
+          710,
+          390
+        ],
+        "status": "open_space_reserve"
+      },
+      {
+        "site": "GOS-006",
+        "district": "gosse",
+        "center": [
+          105,
+          790
+        ],
+        "status": "open_space_reserve"
+      },
+      {
+        "site": "GOS-014",
+        "district": "gosse",
+        "center": [
+          140,
+          820
+        ],
+        "status": "open_space_reserve"
+      },
+      {
+        "site": "GOS-022",
+        "district": "gosse",
+        "center": [
+          65,
+          860
+        ],
+        "status": "open_space_reserve"
+      },
+      {
+        "site": "GOS-009",
+        "district": "gosse",
+        "center": [
+          205,
+          790
+        ],
+        "status": "open_space_reserve"
+      },
+      {
+        "site": "GOS-011",
+        "district": "gosse",
+        "center": [
+          300,
+          790
+        ],
+        "status": "open_space_reserve"
+      },
+      {
+        "site": "GOS-038",
+        "district": "gosse",
+        "center": [
+          235,
+          895
+        ],
+        "status": "open_space_reserve"
+      },
+      {
+        "site": "HAF-011",
+        "district": "hafen",
+        "center": [
+          375,
+          825
+        ],
+        "status": "open_space_reserve"
+      },
+      {
+        "site": "KRH-005",
+        "district": "kronhuegel",
+        "center": [
+          370,
+          230
+        ],
+        "status": "open_space_reserve"
+      }
+    ],
+    "conflicts": [
+      {
+        "type": "road_clearance",
+        "site": "KIR-004",
+        "edge": "RD-001-3"
+      },
+      {
+        "type": "road_clearance",
+        "site": "KIR-010",
+        "edge": "ZA-tempel-3"
+      },
+      {
+        "type": "road_clearance",
+        "site": "KIR-015",
+        "edge": "ZA-tempel-3"
+      },
+      {
+        "type": "road_clearance",
+        "site": "KIR-025",
+        "edge": "ZA-tempel-1"
+      },
+      {
+        "type": "road_clearance",
+        "site": "GIL-020",
+        "edge": "ZA-gildenring-4"
+      },
+      {
+        "type": "road_clearance",
+        "site": "STE-004",
+        "edge": "ZA-steinbezirk-1"
+      },
+      {
+        "type": "road_clearance",
+        "site": "STE-023",
+        "edge": "ZA-steinbezirk-1"
+      },
+      {
+        "type": "road_clearance",
+        "site": "MES-023",
+        "edge": "RD-005-2"
+      },
+      {
+        "type": "road_clearance",
+        "site": "MES-015",
+        "edge": "ZA-messing-1"
+      },
+      {
+        "type": "road_clearance",
+        "site": "MES-027",
+        "edge": "RD-005-2"
+      },
+      {
+        "type": "road_clearance",
+        "site": "MES-020",
+        "edge": "RD-005-2"
+      },
+      {
+        "type": "road_clearance",
+        "site": "MES-030",
+        "edge": "ZA-messing-5"
+      },
+      {
+        "type": "road_clearance",
+        "site": "GOS-021",
+        "edge": "ZA-gosse-4"
+      },
+      {
+        "type": "road_clearance",
+        "site": "GOS-040",
+        "edge": "ZA-gosse-4"
+      },
+      {
+        "type": "road_clearance",
+        "site": "HAF-031",
+        "edge": "RD-005-4"
+      },
+      {
+        "type": "road_clearance",
+        "site": "HAF-038",
+        "edge": "RD-005-4"
+      },
+      {
+        "type": "road_clearance",
+        "site": "HAF-014",
+        "edge": "LN-05"
+      },
+      {
+        "type": "road_clearance",
+        "site": "HAF-014",
+        "edge": "ZA-hafen-4"
+      },
+      {
+        "type": "road_clearance",
+        "site": "HAF-023",
+        "edge": "RD-007-1"
+      },
+      {
+        "type": "road_clearance",
+        "site": "HAF-023",
+        "edge": "ZA-hafen-4"
+      },
+      {
+        "type": "road_clearance",
+        "site": "KRH-046",
+        "edge": "RD-002-1"
+      },
+      {
+        "type": "road_clearance",
+        "site": "KRH-047",
+        "edge": "RD-002-1"
+      },
+      {
+        "type": "road_clearance",
+        "site": "KRH-050",
+        "edge": "RD-002-1"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "KIR-005",
+        "other": "KIR-032"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "KIR-010",
+        "other": "KIR-018"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "KIR-025",
+        "other": "KIR-015"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "GIL-008",
+        "other": "GIL-021"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "GIL-030",
+        "other": "GIL-039"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "GIL-016",
+        "other": "GIL-020"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "STE-008",
+        "other": "STE-024"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "MES-018",
+        "other": "MES-004"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "MES-001",
+        "other": "MES-026"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "MES-013",
+        "other": "MES-021"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "MES-015",
+        "other": "MES-024"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "MES-015",
+        "other": "MES-033"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "MES-024",
+        "other": "MES-033"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "MES-028",
+        "other": "MES-020"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "MES-029",
+        "other": "MES-020"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "GOS-036",
+        "other": "GOS-040"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "GOS-039",
+        "other": "GOS-041"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "HAF-007",
+        "other": "HAF-001"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "HAF-031",
+        "other": "HAF-046"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "HAF-014",
+        "other": "HAF-023"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "HAF-021",
+        "other": "HAF-023"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "KRH-033",
+        "other": "KRH-046"
+      },
+      {
+        "type": "entrance_corridor",
+        "site": "KRH-043",
+        "other": "KRH-047"
+      }
+    ],
+    "rules": {
+      "footprints": "rectangular placeholders sized by district; not surveyed or final architecture",
+      "parcels": "margin reserved; no legal or physical boundaries inferred",
+      "entrances": "nearest facing wall toward zone access node; straight connection is audit probe only",
+      "bridge": "deck excluded from ground collision scan; clearance audit separate",
+      "privacy": "private and review sites excluded",
+      "roads": "approximate corridor widths in grid units; no relocation performed"
+    }
   }
 }
