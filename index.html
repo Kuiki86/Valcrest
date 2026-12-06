@@ -1362,6 +1362,9 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/combat-reaction-bridge.js" data-vc-release-source></script>
 <script src="data/combat-element-geometry.js" data-vc-release-source></script>
 <script src="data/combat-hazards.js" data-vc-release-source></script>
+<script src="data/combat-interactions.js" data-vc-release-source></script>
+<script src="data/combat-interaction-bridge.js" data-vc-release-source></script>
+<script src="data/combat-intent.js" data-vc-release-source></script>
 <script src="data/sq.js" data-vc-release-source></script>
 <script src="data/pz.js" data-vc-release-source></script>
 <script src="data/dm-v2-shadow.js" data-vc-release-source></script>
@@ -3351,7 +3354,11 @@ function envFor(hint){const g=s=>/öl|fackel|kerze|feuer|lampe|glut|ofen|pulver/
  return(ENVD[S.loc]||[]).map(([n,el,d,cond,all])=>({n,el,d,cond,all}))}
 function useEnv(i){const c=C(),x=(c.env||[])[i];if(!x||x.used)return false;x.used=1;const t=target();const r=check(x.all?'Athletik':'Akrobatik',x.all?'STR':'GES',12+Math.floor(H().level/4));clog(`Umgebung – ${x.n}: ${r.txt}`);
  if(r.ok){const tg=x.all?alive():[t].filter(Boolean);for(const e of tg)hitEnemy(e,(dice(x.d[0],x.d[1])+Math.floor(H().level/2))*(x.all?.75:1)*(r.n===20?2:1),x.el,{src:x.n,cond:x.cond||undefined})}else clog('Es misslingt – der Moment ist vorbei.');return true}
-function envRow(){const c=C();const l=(c.env||[]).map((x,i)=>[x,i]).filter(([x])=>!x.used);if(!l.length)return'';return`<div class="small mute" style="margin:10px 0 6px">Umgebung nutzen</div><div class="row">${l.map(([x,i])=>`<button class="sm" data-a="envUse" data-i="${i}">${esc(x.n)} <span class="small mute">${x.all?'alle':'Ziel'}${x.cond?' · '+COND[x.cond]:''}</span></button>`).join('')}</div>`}
+function gCombat2Context(){const c=C(),b=globalThis.ValcrestInteractionBridge;if(!c?.g?.combat2||!b||c.charging)return null;return b.context(c.g.combat2,c.g,c.en,0);}
+function gCombat2Action(action){const c=C(),b=globalThis.ValcrestInteractionBridge,ctx=gCombat2Context();if(!ctx||!b)return false;const r=b.execute(ctx,action);if(!r.ok){clog(gCombat2Reason(r.reason));return false;}c.g.combat2=r.state;c.g.t=r.state.terrain;gCombat2Log(r.events);return true;}
+function gCombat2Reason(reason){return ({outOfReach:'Das Objekt ist nicht erreichbar.',missingTarget:'Kein passendes Objekt vorhanden.',noReachableTarget:'Kein passendes Objekt erreichbar.',requiresWater:'Du benötigst Wasser.',blockedDestination:'Das Zielfeld ist blockiert.',blockedRoute:'Der Weg darf nicht versperrt werden.',insufficientActions:'Keine Aktion verfügbar.',noOil:'Das Fass enthält kein verfügbares Öl.'})[reason]||'Diese Aktion ist derzeit nicht möglich.';}
+function gCombat2Buttons(options){return options.map(o=>'<button class="bt-item" data-a="combat2Act" data-v="'+esc(o.action.type)+'" data-id="'+esc(o.action.targetId)+'"><span>'+esc(o.objectName||o.name)+' ('+(o.x+1)+'/'+(o.y+1)+') – '+esc(o.label||globalThis.ValcrestInteractionBridge.labels[o.action.type])+'</span><span class="bt-cost">1 Aktion</span></button>').join('');}
+function envRow(){const c=C();const ctx=gCombat2Context();if(ctx){const options=globalThis.ValcrestInteractionBridge.options(ctx);return '<div class="small mute" style="margin:10px 0 6px">Umgebung nutzen</div><div class="bt-list">'+(options.length?gCombat2Buttons(options):'<span class="small mute">Keine erreichbare Objektaktion.</span>')+'</div>';}const l=(c.env||[]).map((x,i)=>[x,i]).filter(([x])=>!x.used);if(!l.length)return'';return`<div class="small mute" style="margin:10px 0 6px">Umgebung nutzen</div><div class="row">${l.map(([x,i])=>`<button class="sm" data-a="envUse" data-i="${i}">${esc(x.n)} <span class="small mute">${x.all?'alle':'Ziel'}${x.cond?' · '+COND[x.cond]:''}</span></button>`).join('')}</div>`}
 function parley(){const c=C();if(c.parleyR&&c.parleyR>=c.round){clog('Sie hören dir gerade nicht zu. Versuch es in der nächsten Runde.');return false}c.parleyR=c.round+1;const al=alive();const top=Math.max(...al.map(e=>({normal:0,elite:4,boss:10}[e.tier])));const hpR=al.reduce((a,e)=>a+e.hp/e.max,0)/al.length;const dc=Math.round(9+top+hpR*6-(c.en.length-al.length)*2);const h=H(),intim=md(rc11EffectiveStat(h,'STR'))>md(h.st.CHA);const r=check(intim?'Einschüchtern':'Überzeugen','CHA',dc);clog(`${intim?'Drohung':'Verhandlung'}: ${r.txt}`);
  if(r.ok){const names=al.map(e=>e.name).join(', ');const xp=Math.round(al.reduce((a,e)=>a+(15+e.L*5)*({normal:1,elite:4,boss:12}[e.tier]),0)*.5);krEnd(S.combat);shEnd(S.combat);S.combat=null;S.log.push({who:'sys',text:'Kampf durch Worte beendet: '+names+'.',chips:[]});gainXP(xp,S.log[S.log.length-1].chips);save();dm({kind:'parley',text:names+(intim?' (eingeschüchtert, sie ziehen ab)':' (man einigt sich)')});return 'fled'}return true}
 function surrender(){const c=C(),h=H();if(!c||U.busy)return;const lost=Math.floor(h.cu*.3);h.cu-=lost;const names=alive().map(e=>e.name).join(', ');krEnd(S.combat);shEnd(S.combat);S.combat=null;S.log.push({who:'sys',text:`Du ergibst dich. ${fm(lost)} verloren.`});save();dm({kind:'surrender',text:`${names}; abgenommen: ${fm(lost)}`})}
@@ -4362,7 +4369,7 @@ function deathModal(){const d=U.death;return`<h2>${d.ok?'Gerade so':'Du bist ges
 function flee(){const c=C();bestAbort(c);if(c.duel){duelEnd(false);return 'fled'}const top=Math.max(...alive().map(e=>({normal:0,elite:3,boss:8}[e.tier])));const edge=c.g&&(c.g.h[1]===GN-1||c.g.h[0]===0||c.g.h[0]===GN-1)&&!alive().some(e=>dHero(e)<=1);const r=check('Akrobatik','GES',11+top-(edge?4:0));clog('Fluchtversuch'+(edge?' (freie Bahn am Rand, leichter)':'')+': '+r.txt);if(r.ok){krEnd(S.combat);shEnd(S.combat);S.combat=null;S.log.push({who:'roll',text:'Flucht: '+r.txt,ok:true});save();dm({kind:'fled'});return 'fled'}return true}
 
 /* ============ Kreative Kampfaktion ============ */
-async function creative(text){const c=C();if(!text||U.busy)return;U.busy=true;render();
+async function creative(text){const c=C();if(!text||!c||U.busy||U.play)return;const ctx=gCombat2Context(),intent=globalThis.ValcrestCombatIntent;if(ctx&&intent){const p=intent.interpret(text,ctx.state,ctx.actor);if(p.kind==='local'){heroAct(()=>gCombat2Action(p.action));return;}if(p.kind==='blocked'){clog(gCombat2Reason(p.reason));render();return;}if(p.kind==='clarify'){modal('<h2>Welches Objekt?</h2><div class="bt-list">'+gCombat2Buttons(p.options)+'</div><button class="ghost" data-a="close">Abbrechen</button>');return;}}U.busy=true;render();
  const p=`Du bist Dungeonmaster eines Fantasy-Spiels (Deutsch). Im Kampf schreibt der Spieler eine kreative Aktion. Bewerte sie und gib NUR JSON zurück.
 Held: ${heroSheet()}
 Gegner: ${alive().map(e=>`${e.name} (${e.tier}, ${EL[e.el][0]}, LP ${e.hp}/${e.max})`).join('; ')}
@@ -5774,7 +5781,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case 'senchOpen':modal(senchModal());return;
  case 'senchApply':{const h=H(),it=S.inv.items.find(i=>i.uid===U.sel),e=SENCH[ds.v];if(!it||!e||!(h.sench||[]).includes(ds.v)||S.combat||U.busy||!senchHere()||!hasMats(e[3])||h.cu<senchCost(it))return;for(const[k,c]of Object.entries(e[3]))h.mats[k]-=c;h.cu-=senchCost(it);const old=it.sench;it.sench=ds.v;advMin(60);toast(`✦ ${e[0]} auf ${itemName(it)}${old&&SENCH[old]?' (ersetzt '+SENCH[old][0]+')':''}`);closeModal();save();render();return}
  case 'yieldHero':surrender();return;
- case 'envUse':{const i=+ds.i;heroAct(()=>useEnv(i));return}
+ case 'combat2Act':{if(U.busy||U.play||!C())return;closeModal();heroAct(()=>gCombat2Action({type:ds.v,targetId:ds.id}));return}
+ case 'envUse':{const i=+ds.i;heroAct(()=>C()?.g?.combat2?false:useEnv(i));return}
  case 'haggle':haggle();modal(shopModal());save();render();return;
  case 'expPick':U.expM=[];modal(expModal());return;
  case 'expProf':U.expP=ds.v;U.expM=[];modal(expModal());return;
