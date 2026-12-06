@@ -24,3 +24,4 @@ jobs:
       - run: node tests/combat-ai.cjs
       - run: node tests/combat-dm-context.cjs
       - run: node tests/combat-narration.cjs
+      - run: node tests/combat-host-bridge.cjs
