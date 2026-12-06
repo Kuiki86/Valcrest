@@ -298,7 +298,7 @@ function inventorySynergies(items,w,h){
   }
   if(id==="D03"){const n=Math.min(12,emptyNeighbors(i,unique,w,h).length);f.mana+=Math.floor(n/2);if(n>=4)addEl("leere",10);if(n>=8)f.condRes+=10;out.flags.d03Full=n===12;}
   if(id==="D05"){const tools=nb.filter(j=>j.kind==="werkzeug"&&cells(j).length===1&&j.def!=="runenstein");for(const j of nb){const n=cells(j).length;if(j.kind==="waffe")out.weaponFlat[j.uid]=Math.min(4,n);if(j.kind==="ruestung"&&n>=6)f.ac+=1;}out.flags.d05Tools=tools.length;out.flags.d05SmithPct=tools.length&&nb.some(j=>j.kind==="waffe")&&nb.some(j=>j.kind==="ruestung")?10:0;}
-  if(id==="D08"){const n=new Set(nb.map(j=>j.rarity).filter(v=>Number.isInteger(v)&&v>=0&&v<=4)).size;if(n>=1)f.goldPct+=5;if(n>=2)f.lootLuck+=5;if(n>=3)f.init++;if(n>=4)f.mana+=2;}
+  if(id==="D08"){const rarities=nb.map(j=>j.rarity).filter(v=>Number.isInteger(v)&&v>=0&&v<=4),n=new Set(rarities).size;if(rarities.length===nb.length&&rarities.length===4&&n===1){out.flags.d08SaleRarity=rarities[0];}else{if(n>=1)f.goldPct+=5;if(n>=2)f.lootLuck+=5;if(n>=3)f.init++;if(n>=4)f.mana+=2;}}
   if(id==="A06"){const cs=cells(i);const n=unique.filter(j=>j!==i&&j.element==="blitz"&&cells(j).some(([x,y])=>cs.some(([a,b])=>Math.abs(x-a)===2&&Math.abs(y-b)===2))).length;addEl("blitz",Math.min(20,5*n));}
   if(id==="B04")out.flags.b04SpellPct=Math.min(20,5*nb.filter(j=>j.kind==="fokus"&&j.element==="arkan").length);
   if(id==="B18"){
