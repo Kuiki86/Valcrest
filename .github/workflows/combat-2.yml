@@ -33,4 +33,5 @@ jobs:
       - run: node tests/combat-enemy-tactics.cjs
       - run: node tests/combat-creative-context.cjs
       - run: node tests/combat-creative-action.cjs
+      - run: node tests/combat-visual.cjs
       - run: node tests/rc11-combat-simulation.cjs 60 --expanded
