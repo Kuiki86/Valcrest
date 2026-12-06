@@ -34,19 +34,9 @@ test('production routes admit only eleven released items',()=>{
   assert.equal(original.acquisitionPick({channel:'shop',shop:cfg.shop,registered:ids},()=>0),cfg.shop==='hextech'?'IX-A12':cfg.shop==='ruestung'?'IX-B14':'IX-B19');
  }
 });
-// This in-memory copy is *never* written to data/rc11-rules.js.
-let unlocked=source;
-for(const cfg of candidates){
- const start=unlocked.indexOf('"id":"'+cfg.id+'"');
- assert.ok(start>=0,cfg.id);
- const end=unlocked.indexOf('},{',start);
- assert.ok(end>start,cfg.id+' catalog delimiter');
- const segment=unlocked.slice(start,end);
- assert.ok(/"acquisitionEnabled":(?:false|true)/.test(segment),cfg.id);
- unlocked=unlocked.slice(0,start)+segment.replace('"acquisitionEnabled":false','"acquisitionEnabled":true')+unlocked.slice(end);
-}
-const R=load(unlocked);
-test('temporary isolated release contains only eleven configured IDs',()=>{
+// All approved candidates are already enabled; do not mutate source text.
+const R=original;
+test('catalog contains only eleven configured IDs',()=>{
  for(const id of original.ids)assert.equal(R.canAcquire(id),ids.includes(id),id);
 });
 test('shop routing enforces merchant type and registration',()=>{
