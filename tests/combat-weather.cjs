@@ -1,0 +1,7 @@
+"use strict";
+const A=require("node:assert/strict"),E=require("../data/combat-environment.js"),W=require("../data/combat-weather.js");
+const rain=W.select({district:"arkanum",locationId:"ARK-021",weather:"regen"}),inside=W.select({district:"arkanum",locationId:"ARK-009",weather:"regen"});
+A.deepEqual(rain,{exposed:true,weather:"regen"});A.deepEqual(inside,{exposed:false,weather:null});
+A.equal(W.select({district:"tiefe",locationId:"TIE-029",weather:"gewitter"}).exposed,false);A.equal(W.select({district:"hain",weather:"schnee"}).exposed,true);A.equal(W.select({district:"hafen",weather:"regen"}).exposed,false);A.equal(W.select({district:"hain",weather:"invalid"}).weather,null);
+const a={objects:[{...E.instantiate("crate",1,1,"crate"),state:"burning"},E.instantiate("hay",2,1,"hay"),E.instantiate("wall",3,1,"wall"),{...E.instantiate("crate",4,1,"dead"),hp:0,state:"destroyed"}],zones:[{x:1,y:1,type:"fire",duration:2},{x:1,y:1,type:"smoke",duration:2}]};
+const before=JSON.stringify(a),r=W.apply(a,rain);A.equal(r.objects[0].state,"wet");A.equal(r.objects[1].state,"wet");A.equal(r.objects[2].state,"intact");A.equal(r.objects[3].state,"destroyed");A.ok(!r.zones.some(z=>z.type==="fire"));A.ok(r.zones.some(z=>z.type==="smoke"));A.equal(JSON.stringify(a),before);A.equal(W.apply(a,inside),a);A.deepEqual(W.apply(r,rain),r);console.log("Weather exposure, shelter, extinguishing and state invariance passed");
