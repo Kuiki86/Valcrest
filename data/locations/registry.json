@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.8",
+  "version": "1.9",
   "status": "approved_names_pending_geography_and_audit",
   "districts": [
     {
@@ -5729,6 +5729,7 @@
     "Branns Esse district assignment provisional; ambiguous story places and duplicate candidates require review.",
     "Public repository: secrets are narrative secrecy, not access control.",
     "Casino location approved; subareas restricted by default pending access rules. No gambling mechanics implemented.",
-    "V1.8 visibility classification is a design proposal for access; uncertain geography remains review. Story candidates are literal matches, not verified canonical scene placement."
+    "V1.8 visibility classification is a design proposal for access; uncertain geography remains review. Story candidates are literal matches, not verified canonical scene placement.",
+    "V1.9 DM selection accepts engine-owned locationKnowledge {discovered,granted,blocked}; no DM response may grant these. House membership read from existing academy save. Discovery triggers not yet wired."
   ]
 }
