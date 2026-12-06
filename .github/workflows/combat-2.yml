@@ -26,4 +26,5 @@ jobs:
       - run: node tests/combat-narration.cjs
       - run: node tests/combat-host-bridge.cjs
       - run: node tests/combat-intent.cjs
+      - run: node tests/combat-arena-adapter.cjs
       - run: node tests/rc11-combat-simulation.cjs 60 --expanded
