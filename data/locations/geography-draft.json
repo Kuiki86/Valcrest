@@ -1,5 +1,5 @@
 {
-  "version": "0.4",
+  "version": "0.5",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -65,7 +65,7 @@
     ],
     "extent": "beneath city"
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes.",
   "districtBounds": [
     {
       "district": "hain",
@@ -1850,6 +1850,894 @@
           ]
         }
       ]
+    },
+    {
+      "district": "steinbezirk",
+      "coordinateSystem": "city normalized 0–1000",
+      "zones": [
+        {
+          "name": "Wache und Recht",
+          "rect": [
+            40,
+            335,
+            150,
+            445
+          ],
+          "positions": [
+            {
+              "id": "STE-001",
+              "x": 90,
+              "y": 375,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "district"
+            },
+            {
+              "id": "STE-010",
+              "x": 90,
+              "y": 415,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-029",
+              "x": 60,
+              "y": 350,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-030",
+              "x": 60,
+              "y": 350,
+              "floor": -1,
+              "representation": "interior",
+              "parent": "STE-029",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-031",
+              "x": 130,
+              "y": 350,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Bürgerzentrum",
+          "rect": [
+            160,
+            335,
+            305,
+            445
+          ],
+          "positions": [
+            {
+              "id": "STE-003",
+              "x": 230,
+              "y": 380,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "district"
+            },
+            {
+              "id": "STE-014",
+              "x": 190,
+              "y": 420,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-015",
+              "x": 180,
+              "y": 350,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-016",
+              "x": 220,
+              "y": 350,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-018",
+              "x": 275,
+              "y": 350,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-032",
+              "x": 275,
+              "y": 420,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-035",
+              "x": 230,
+              "y": 420,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Wohnhöfe und Bildung",
+          "rect": [
+            40,
+            455,
+            150,
+            565
+          ],
+          "positions": [
+            {
+              "id": "STE-004",
+              "x": 60,
+              "y": 470,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-007",
+              "x": 95,
+              "y": 490,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-008",
+              "x": 120,
+              "y": 490,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-009",
+              "x": 70,
+              "y": 530,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-023",
+              "x": 125,
+              "y": 530,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-024",
+              "x": 60,
+              "y": 550,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-026",
+              "x": 120,
+              "y": 550,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-027",
+              "x": 130,
+              "y": 470,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Handwerk und Versorgung",
+          "rect": [
+            160,
+            455,
+            305,
+            565
+          ],
+          "positions": [
+            {
+              "id": "STE-002",
+              "x": 175,
+              "y": 470,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-005",
+              "x": 220,
+              "y": 480,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-017",
+              "x": 280,
+              "y": 470,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-020",
+              "x": 280,
+              "y": 550,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-021",
+              "x": 175,
+              "y": 510,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-022",
+              "x": 220,
+              "y": 530,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-033",
+              "x": 280,
+              "y": 510,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Freizeit und Stadtrand",
+          "rect": [
+            40,
+            575,
+            305,
+            680
+          ],
+          "positions": [
+            {
+              "id": "STE-006",
+              "x": 95,
+              "y": 610,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-019",
+              "x": 160,
+              "y": 610,
+              "floor": 0,
+              "representation": "garden",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-025",
+              "x": 265,
+              "y": 650,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-028",
+              "x": 95,
+              "y": 610,
+              "floor": 0,
+              "representation": "event_overlay",
+              "parent": "STE-006",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-034",
+              "x": 160,
+              "y": 650,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            },
+            {
+              "id": "STE-036",
+              "x": 240,
+              "y": 610,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "district": "messing",
+      "coordinateSystem": "city normalized 0–1000",
+      "zones": [
+        {
+          "name": "Werkstätten und Erfinder",
+          "rect": [
+            690,
+            365,
+            820,
+            460
+          ],
+          "positions": [
+            {
+              "id": "MES-002",
+              "x": 710,
+              "y": 390,
+              "floor": 0,
+              "representation": "courtyard",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-003",
+              "x": 750,
+              "y": 420,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-004",
+              "x": 720,
+              "y": 445,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-005",
+              "x": 765,
+              "y": 390,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "district"
+            },
+            {
+              "id": "MES-016",
+              "x": 800,
+              "y": 375,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-018",
+              "x": 800,
+              "y": 415,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-023",
+              "x": 800,
+              "y": 445,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-026",
+              "x": 765,
+              "y": 445,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Hextech-Forschung",
+          "rect": [
+            830,
+            365,
+            960,
+            460
+          ],
+          "positions": [
+            {
+              "id": "MES-007",
+              "x": 855,
+              "y": 380,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-008",
+              "x": 855,
+              "y": 380,
+              "floor": 0,
+              "representation": "interior",
+              "parent": "MES-007",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-010",
+              "x": 945,
+              "y": 445,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-011",
+              "x": 910,
+              "y": 380,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-017",
+              "x": 900,
+              "y": 430,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-019",
+              "x": 945,
+              "y": 380,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Schwerindustrie",
+          "rect": [
+            690,
+            470,
+            820,
+            580
+          ],
+          "positions": [
+            {
+              "id": "MES-006",
+              "x": 710,
+              "y": 490,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-013",
+              "x": 765,
+              "y": 495,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-015",
+              "x": 800,
+              "y": 560,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-021",
+              "x": 710,
+              "y": 550,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-024",
+              "x": 760,
+              "y": 565,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-027",
+              "x": 800,
+              "y": 490,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-033",
+              "x": 710,
+              "y": 575,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Energie und Wasser",
+          "rect": [
+            830,
+            470,
+            960,
+            580
+          ],
+          "positions": [
+            {
+              "id": "MES-009",
+              "x": 880,
+              "y": 500,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-020",
+              "x": 850,
+              "y": 560,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-028",
+              "x": 945,
+              "y": 485,
+              "floor": 0,
+              "representation": "tower",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-029",
+              "x": 900,
+              "y": 535,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-031",
+              "x": 945,
+              "y": 550,
+              "floor": 0,
+              "representation": "tower",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Arbeiterviertel und Verkehr",
+          "rect": [
+            690,
+            590,
+            960,
+            680
+          ],
+          "positions": [
+            {
+              "id": "MES-014",
+              "x": 760,
+              "y": 625,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "district"
+            },
+            {
+              "id": "MES-022",
+              "x": 710,
+              "y": 610,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-025",
+              "x": 720,
+              "y": 660,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-030",
+              "x": 800,
+              "y": 610,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-032",
+              "x": 930,
+              "y": 660,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-034",
+              "x": 870,
+              "y": 650,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "district": "hain",
+      "coordinateSystem": "city normalized 0–1000",
+      "zones": [
+        {
+          "name": "Heiliger Hain",
+          "rect": [
+            40,
+            75,
+            155,
+            190
+          ],
+          "positions": [
+            {
+              "id": "HAI-001",
+              "x": 95,
+              "y": 120,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "district"
+            },
+            {
+              "id": "HAI-002",
+              "x": 125,
+              "y": 150,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "district"
+            },
+            {
+              "id": "HAI-008",
+              "x": 95,
+              "y": 120,
+              "floor": 0,
+              "representation": "outdoor",
+              "parent": "HAI-001",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-009",
+              "x": 60,
+              "y": 150,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-012",
+              "x": 125,
+              "y": 95,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-026",
+              "x": 60,
+              "y": 95,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-028",
+              "x": 100,
+              "y": 175,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Gärten und Naturpflege",
+          "rect": [
+            165,
+            75,
+            305,
+            190
+          ],
+          "positions": [
+            {
+              "id": "HAI-010",
+              "x": 190,
+              "y": 100,
+              "floor": 0,
+              "representation": "garden",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-011",
+              "x": 175,
+              "y": 150,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-014",
+              "x": 275,
+              "y": 105,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-016",
+              "x": 235,
+              "y": 95,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-017",
+              "x": 275,
+              "y": 155,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-024",
+              "x": 210,
+              "y": 165,
+              "floor": 0,
+              "representation": "garden",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-027",
+              "x": 245,
+              "y": 135,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Wald und alte Pfade",
+          "rect": [
+            40,
+            200,
+            155,
+            315
+          ],
+          "positions": [
+            {
+              "id": "HAI-003",
+              "x": 55,
+              "y": 220,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-015",
+              "x": 65,
+              "y": 275,
+              "floor": -1,
+              "representation": "cave",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-019",
+              "x": 100,
+              "y": 250,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-020",
+              "x": 120,
+              "y": 220,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-022",
+              "x": 120,
+              "y": 285,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-025",
+              "x": 65,
+              "y": 305,
+              "floor": 0,
+              "representation": "area",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Teich und Waldsiedlung",
+          "rect": [
+            165,
+            200,
+            305,
+            315
+          ],
+          "positions": [
+            {
+              "id": "HAI-013",
+              "x": 235,
+              "y": 245,
+              "floor": 0,
+              "representation": "water",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-018",
+              "x": 285,
+              "y": 290,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-021",
+              "x": 175,
+              "y": 220,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "HAI-023",
+              "x": 175,
+              "y": 295,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "privatePlanning": {
@@ -1910,6 +2798,42 @@
     {
       "id": "GIL-020",
       "reason": "Gildenzuflucht lacks confirmed placement"
+    },
+    {
+      "id": "MES-001",
+      "reason": "District ambiguity: Branns Esse may belong to Gosse; no guessed position"
+    },
+    {
+      "id": "MES-012",
+      "reason": "Unverified story placement; no marker"
+    },
+    {
+      "id": "STE-011",
+      "reason": "Unverified story placement; no marker"
+    },
+    {
+      "id": "STE-012",
+      "reason": "Unverified story placement; no marker"
+    },
+    {
+      "id": "STE-013",
+      "reason": "Unverified story placement; no marker"
+    },
+    {
+      "id": "HAI-004",
+      "reason": "Unverified story placement; no marker"
+    },
+    {
+      "id": "HAI-005",
+      "reason": "Unverified story placement; no marker"
+    },
+    {
+      "id": "HAI-006",
+      "reason": "Unverified story placement; no marker"
+    },
+    {
+      "id": "HAI-007",
+      "reason": "Unverified story placement; no marker"
     }
   ]
 }
