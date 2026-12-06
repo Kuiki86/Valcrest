@@ -1355,6 +1355,8 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/rc11-rules.js" data-vc-release-source></script>
 <script src="data/combat-narration.js" data-vc-release-source></script>
 <script src="data/combat-host-bridge.js" data-vc-release-source></script>
+<script src="data/combat-environment.js" data-vc-release-source></script>
+<script src="data/combat-arena-adapter.js" data-vc-release-source></script>
 <script src="data/sq.js" data-vc-release-source></script>
 <script src="data/pz.js" data-vc-release-source></script>
 <script src="data/dm-v2-shadow.js" data-vc-release-source></script>
@@ -3988,7 +3990,8 @@ function gInit(c,near){const t={};const env=c.env||[];const want=[];for(const x 
  c.g={h:[2,4],t:{}};for(const w of want.slice(0,4)){for(let k=0;k<20;k++){const x=rnd(GN),y=1+rnd(3);if(!c.g.t[gk(x,y)]&&!(x===2&&y===4)&&!(cheb(x,y,2,4)<=1&&w!=='wasser')){c.g.t[gk(x,y)]=w;break}}}
  if(COMP()){c.g.cp=[1,4]}
  const rowsFar=[0,1],rowsNear=[2,1];
- for(const e of c.en){if(e.tier==='boss')e.sz=2;gPlaceEnemy(e,e.ranged?[0]:(near?rowsNear:rowsFar))}}
+ for(const e of c.en){if(e.tier==='boss')e.sz=2;gPlaceEnemy(e,e.ranged?[0]:(near?rowsNear:rowsFar))}
+ try{const adapter=globalThis.ValcrestArenaAdapter;if(adapter){const scene=String(S.scene?.ort||'').trim();const known=globalThis.ValcrestLocationContext?.select({district:S.loc,state:S.locationKnowledge,mature:S.mature===true,text:scene,house:H().origin==='novize'&&S.acad?S.acad.house:null})||[];const place=known.find(p=>!p.blocked&&(p.id===scene||p.n===scene));const arena=adapter.build({grid:c.g,enemies:c.en,size:GN,district:S.loc,locationId:place?.id});if(arena.objects.length){c.g.combat2=arena;c.g.t=arena.terrain;}}}catch(e){console.warn("Combat2 arena fallback",e)}}
 function gEnsure(){const c=C();if(!c)return;if(!c.g)gInit(c,false);for(const e of c.en)if(e.x==null&&e.hp>0){if(e.tier==='boss'&&!e.sz)e.sz=2;gPlaceEnemy(e,[0,1])}}
 function gNb(x,y){const o=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if((dx||dy)&&inG(x+dx,y+dy))o.push([x+dx,y+dy]);return o}
 function gReach(fx,fy,mp,skip){const best={[gk(fx,fy)]:0},q=[[fx,fy]];while(q.length){const[x,y]=q.shift();for(const[a,b]of gNb(x,y)){if(!gFree(a,b,skip))continue;const cost=best[gk(x,y)]+(gTer(a,b)==='wasser'?2:1);if(cost>mp)continue;if(best[gk(a,b)]==null||cost<best[gk(a,b)]){best[gk(a,b)]=cost;q.push([a,b])}}}delete best[gk(fx,fy)];return best}
