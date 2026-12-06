@@ -1,0 +1,58 @@
+name: Valcrest Pages release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: valcrest-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/stamp-release.cjs
+      - name: Stage public runtime
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img _site/
+          node tools/stamp-release.cjs _site "$GITHUB_SHA"
+          node --check _site/sw.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify published release
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 12); do
+            if curl --max-time 15 -fsS "${SITE%/}/version.json?verify=$GITHUB_SHA" | python3 -c 'import json,os,sys; sys.exit(json.load(sys.stdin)["build"] != os.environ["GITHUB_SHA"])'; then
+              echo "Published release matches $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Published version could not be verified"
+          exit 1
