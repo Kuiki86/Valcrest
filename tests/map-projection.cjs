@@ -38,3 +38,18 @@ for(const name of ['map-ui.js','map-projection.js']){assert(host.includes(name))
 assert(host.includes('${geoExplorationPanel()}'));
 for(const m of host.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new Function(m[1]);
 console.log('Exploration map UI regression passed');
+
+const master=require('../data/locations/master-map.js');
+const masterSvg=fs.readFileSync(path.join(__dirname,'../data/locations/master-map.svg'),'utf8');
+assert.equal(masterSvg,'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">'+master.render()+'</svg>\n');
+assert(!masterSvg.includes('class="vc-map-gate"'));
+assert(!/NaN|undefined/.test(masterSvg));
+assert(sw.includes('data/locations/master-map.svg'));
+for(const scope of ['city','KRH-002','ARK-010','depth','sea'])for(const floor of [-3,-2,-1,0,1,2,3])for(const zoom of [1,1.5,2,2.5]){
+ const v=ui.normalize({scope,floor,zoom}),html=ui.render({}, {},v);
+ assert.equal(html.includes('master-map.svg'),v.scope==='city'&&v.floor===0);
+}
+const masterHtml=ui.render({}, {},{});
+for(const p of initial.markers){assert(masterHtml.includes('data-geo-pick="'+p.id+'"'));assert(masterHtml.includes('cx="'+p.x+'" cy="'+p.y+'"'));}
+assert(masterHtml.indexOf('master-map.svg')<masterHtml.indexOf('data-geo-pick='));
+console.log('Master map alignment regression passed');
