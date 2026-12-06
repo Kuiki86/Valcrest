@@ -1,0 +1,50 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'../..'),ctx={};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'),ctx);
+const R=ctx.VC_RC11,src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const item=id=>({def:'IX-'+id,uid:id,placed:true});
+let count=0;function test(name,fn){fn();count++;console.log('PASS '+name)}
+test('B02 light and shadow resistance',()=>{const p=R.passiveEffects('IX-B02');assert.equal(p.elRes.licht,10);assert.equal(p.elRes.schatten,10)});
+test('B02 fear and stun resistance only',()=>{for(const k of ['stunned','feared'])assert.equal(R.armorConditionResistance([item('B02')],k),10);assert.equal(R.armorConditionResistance([item('B02')],'poisoned'),0);assert.equal(R.armorConditionResistance([{...item('B02'),placed:false}],'feared'),0)});
+test('B04 mana bonus',()=>assert.equal(R.passiveEffects('IX-B04').mana,4));
+test('B05 stealth and shadow resistance',()=>{const p=R.passiveEffects('IX-B05');assert.equal(p.check.Heimlichkeit,2);assert.equal(p.elRes.schatten,15)});
+test('B10 nature resistance and healing',()=>{assert.equal(R.passiveEffects('IX-B10').elRes.natur,20);assert.equal(R.armorHealing([item('B10')],20),23);assert.equal(R.armorHealing([],20),20);assert.equal(R.armorHealing([{...item('B10'),placed:false}],20),20)});
+test('B11 wind and initiative',()=>{const p=R.passiveEffects('IX-B11');assert.equal(p.elRes.wind,15);assert.equal(p.init,1)});
+const shieldLine=src.split('\n').find(x=>x.startsWith('function rc11ShieldAmount('));assert.ok(shieldLine);
+function shield(n,el,active=[],neighbors=[]){const defs=Object.fromEntries(neighbors.map((i,k)=>['n'+k,i]));return new Function('globalThis','S','IT','rc11Neighbors','itemEl',shieldLine+';return rc11ShieldAmount')({VC_RC11:{activeArmor:(_,id)=>active.includes(id)}},{inv:{items:[]}},defs,()=>neighbors.map((_,k)=>({def:'n'+k})),()=>null)(n,el)}
+test('B02 shield bonus',()=>assert.equal(shield(20,'licht',['B02']),24));
+test('B02 defensive neighbor cap',()=>{for(const n of [0,1,2,4,8])assert.equal(shield(20,'licht',['B02'],Array.from({length:n},()=>({k:'schild'}))),24+Math.min(n,4))});
+test('B02 unrelated neighbor excluded',()=>assert.equal(shield(20,'licht',['B02'],[{k:'waffe'}]),24));
+test('B04 arcane shield only',()=>{assert.equal(shield(20,'arkan',['B04']),25);assert.equal(shield(20,'licht',['B04']),20)});
+test('B02 B04 additive shield bonuses',()=>assert.equal(shield(20,'arkan',['B02','B04']),29));
+console.log(count+' checks: pure armor rules and extracted shield host function.');
+
+const placed=(id,x,y,cells=[[0,0]],extra={})=>({def:id,uid:id+':'+x+':'+y,placed:true,x,y,cells,...extra});
+const square=[[0,0],[1,0],[0,1],[1,1]];
+const shadow=(x=2,y=2)=>placed('IX-B21',x,y,square);
+test('B21 eight open orthogonal cells',()=>{const p=R.inventorySynergies([shadow()],6,6);assert.equal(p.fx.elPct.schatten,16);assert.equal(p.fx.init,1);assert.equal(p.flags.b21Negate,true)});
+test('B21 corner does not count off-board cells',()=>{const p=R.inventorySynergies([shadow(0,0)],6,6);assert.equal(p.fx.elPct.schatten,8);assert.equal(p.fx.init,1);assert.equal(p.flags.b21Negate,false)});
+test('B21 occupied adjacent cell removes bonus and negation',()=>{const p=R.inventorySynergies([shadow(),placed('block',1,2)],6,6);assert.equal(p.fx.elPct.schatten,14);assert.equal(p.flags.b21Negate,false)});
+test('B21 diagonal neighbor does not occupy orthogonal port',()=>{const p=R.inventorySynergies([shadow(),placed('block',1,1)],6,6);assert.equal(p.fx.elPct.schatten,16);assert.equal(p.flags.b21Negate,true)});
+const matrix=placed('IX-B18',2,2,square);
+const rune=(x,y,element='feuer')=>placed('runenstein',x,y,[[0,0]],{kind:'runenstein',element});
+test('B18 single diagonal rune',()=>{const p=R.inventorySynergies([matrix,rune(1,1)],6,6);assert.equal(p.fx.elPct.feuer,5);assert.equal(p.fx.elRes.feuer,5);assert.equal(p.flags.b18Ports,1)});
+test('B18 four diagonal ports grant mana',()=>{const p=R.inventorySynergies([matrix,rune(1,1),rune(4,1),rune(1,4),rune(4,4)],6,6);assert.equal(p.fx.elPct.feuer,20);assert.equal(p.fx.elRes.feuer,20);assert.equal(p.fx.mana,2);assert.equal(p.flags.b18Ports,4)});
+test('B18 orthogonal rune does not count',()=>{const p=R.inventorySynergies([matrix,rune(1,2)],6,6);assert.equal(p.flags.b18Ports,0)});
+test('B04 shield break once and manual',()=>{assert.equal(R.shieldBreakPlan(4,0,{active:true,manual:true}).mana,2);for(const opts of [{active:false,manual:true},{active:true,manual:false},{active:true,manual:true,used:true}])assert.equal(R.shieldBreakPlan(4,0,opts).mana,0);assert.equal(R.shieldBreakPlan(4,1,{active:true,manual:true}).mana,0)});
+test('B04 own shield nova threshold and guards',()=>{const p={before:5,after:0,enemy:true,active:true,targets:1};assert.equal(R.ownShieldNova(p,()=>.29),true);assert.equal(R.ownShieldNova(p,()=>.3),false);for(const q of [{recursive:true},{enemy:false},{targets:0},{after:1},{active:false}])assert.equal(R.ownShieldNova({...p,...q},()=>0),false)});
+test('B11 extra movement consumed only when needed',()=>{const p={active:true,base:2,legal:true};assert.equal(R.windMovePlan({...p,distance:2}).consume,false);assert.equal(R.windMovePlan({...p,distance:3}).consume,true);assert.equal(R.windMovePlan({...p,distance:4}).consume,false);assert.equal(R.windMovePlan({...p,distance:3,used:true}).consume,false);assert.equal(R.windMovePlan({...p,distance:3,legal:false}).consume,false)});
+console.log(count+' total wave 4B checks');
+
+const gridItem=(def,x,y,extra={})=>({def,uid:def+':'+x+':'+y,placed:true,x,y,cells:[[0,0]],...extra});
+const inv=(items,w=8,h=8)=>R.inventorySynergies(items,w,h);
+test('B21 all eight exterior orthogonal cells empty',()=>{const r=inv([gridItem('IX-B21',2,2,{cells:square})]);assert.equal(r.fx.elPct.schatten,16);assert.equal(r.fx.init,1);assert.equal(r.flags.b21Negate,true)});
+test('B21 corner excludes off-board cells',()=>{const r=inv([gridItem('IX-B21',0,0,{cells:square})]);assert.equal(r.fx.elPct.schatten,8);assert.equal(r.fx.init,1);assert.equal(r.flags.b21Negate,false)});
+test('B21 occupied orthogonal cell removes bonus, diagonal does not',()=>{const b=gridItem('IX-B21',2,2,{cells:square});const r=inv([b,gridItem('other',1,2),gridItem('diagonal',1,1)]);assert.equal(r.fx.elPct.schatten,14);assert.equal(r.flags.b21Negate,false)});
+test('B21 unplaced object does not occupy cell',()=>{const r=inv([gridItem('IX-B21',2,2,{cells:square}),gridItem('other',1,2,{placed:false})]);assert.equal(r.flags.b21Negate,true)});
+test('B10 nature adjacency deduplicates item definitions and caps',()=>{const b=gridItem('IX-B10',2,2,{cells:[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]]});const n=[[1,2],[1,3],[1,4],[4,2],[4,3],[4,4]].map(([x,y],i)=>gridItem('nature'+Math.max(0,i-1),x,y,{element:'natur'}));assert.equal(inv([b,...n.slice(0,2)]).fx.hp,2);assert.equal(inv([b,...n]).fx.hp,8)});
+test('B04 arcane focus adjacency cap',()=>{const b=gridItem('IX-B04',2,2,{cells:[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]]});const n=[[1,2],[1,3],[1,4],[4,2],[4,3]].map(([x,y],i)=>gridItem('focus'+i,x,y,{kind:'fokus',element:'arkan'}));assert.equal(inv([b,...n]).flags.b04SpellPct,20);assert.equal(inv([b,{...n[0],element:'feuer'}]).flags.b04SpellPct,0)});
+test('B18 four distinct corner runestones add mana and elemental bonuses',()=>{const b=gridItem('IX-B18',2,2,{cells:square});const n=[[1,1],[4,1],[1,4],[4,4]].map(([x,y])=>gridItem('runenstein',x,y,{kind:'runenstein',element:'feuer'}));const r=inv([b,...n]);assert.equal(r.flags.b18Ports,4);assert.equal(r.fx.mana,2);assert.ok(r.fx.elPct.feuer>=20);assert.ok(r.fx.elRes.feuer>=20)});
+test('B18 orthogonal and off-board ports do not count',()=>{const b=gridItem('IX-B18',0,0,{cells:square});const r=inv([b,gridItem('runenstein',2,0,{element:'feuer'}),gridItem('runenstein',-1,-1,{element:'feuer'}),gridItem('runenstein',2,2,{element:'feuer'})]);assert.equal(r.flags.b18Ports,1);assert.equal(r.fx.mana,0)});
+console.log(count+' total wave 4B checks');
