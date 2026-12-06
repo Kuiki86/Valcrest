@@ -64,6 +64,20 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   await check('inventory-slot','.vc-inventory-layout .bag .cell:not(.oc):not(.vc-place-blocked)','inventory_slot_empty.webp');
   await page.evaluate(()=>window.__qa2.dialog('shop'));
   await check('shop','#mbox [data-a="vcShopCat"].pri','button_primary.webp');
+  // UI 2.3: ordinary dialogs must contain keyboard focus and expose their title.
+  await page.waitForFunction(()=>document.querySelector('#mbox').contains(document.activeElement));
+  assert.equal(await page.locator('#mbox').getAttribute('role'),'dialog');
+  assert.equal(await page.locator('#mbox').getAttribute('aria-modal'),'true');
+  assert(await page.locator('#mbox').getAttribute('aria-labelledby'));
+  for(const key of ['Tab','Shift+Tab']){
+   await page.locator('#mbox').evaluate(el=>el.focus());
+   await page.keyboard.press(key);
+   assert(await page.locator('#mbox').evaluate(el=>el.contains(document.activeElement)),key+' escaped dialog');
+  }
+  await page.locator('#mbox').evaluate(el=>el.focus());
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#modal').evaluate(el=>el.classList.contains('on')),false,'Escape did not close shop');
+  console.log('PASS dialog keyboard navigation',width,height);
   await page.evaluate(()=>window.__qa2.dialog('dmx'));
   await check('settings','#mbox .pick button.on','button_primary.webp');
   await page.evaluate(()=>window.__qa2.dialog('recipe'));
