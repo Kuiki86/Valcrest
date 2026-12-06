@@ -47,7 +47,20 @@ async function run(name,engine,options){
   offline=false;
   release=1;
   assert.equal(JSON.parse(await read('/version.json')).build,builds[1]);
-  await page.evaluate(async()=>{window.__oldController=navigator.serviceWorker.controller;const r=await navigator.serviceWorker.getRegistration(location.origin+'/')||window.__vcRegistration;await r.update();});
+  // Reacquire the live registration after the simulated network outage.
+  // Some browser engines invalidate the retained registration object.
+  await page.evaluate(async()=>{
+   window.__oldController=navigator.serviceWorker.controller;
+   const sw=navigator.serviceWorker;
+   let r=await sw.getRegistration(location.href);
+   if(!r)r=await sw.register('/sw.js',{updateViaCache:'none'});
+   try{await r.update();}catch(e){
+    if(!/registration|InvalidState/i.test(String(e)))throw e;
+    r=await sw.register('/sw.js',{updateViaCache:'none'});
+    await r.update();
+   }
+   window.__vcRegistration=r;
+  });
   await page.waitForFunction(async key=>(await caches.keys()).includes(key)&&!(await caches.keys()).includes('vc-'+ 'a'.repeat(40)),'vc-'+builds[1]);
   await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration(location.origin+'/')||window.__vcRegistration;return r?.active?.state==='activated'&&!r.installing&&!r.waiting&&navigator.serviceWorker.controller===r.active&&navigator.serviceWorker.controller!==window.__oldController;});
   // The registration may report activation before the client's message routing settles.
