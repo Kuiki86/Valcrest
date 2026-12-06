@@ -52,3 +52,6 @@ jobs:
       - name: Wave 4B armor acceptance
         if: always()
         run: node integration/item-expansion/rc11-wave4b.cjs
+      - name: Wave 4C checkerboard acceptance
+        if: always()
+        run: node integration/item-expansion/rc11-wave4c.cjs
