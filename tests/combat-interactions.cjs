@@ -1,0 +1,17 @@
+"use strict";
+const assert=require("node:assert/strict"), E=require("../data/combat-environment.js"), I=require("../data/combat-interactions.js"), T=require("../data/combat-tactical.js");
+const tiles=Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)}));
+const actor={x:1,y:2,actions:3,waterCharges:1};
+const state=id=>({tiles,objects:[E.instantiate(id,2,2,"obj")],zones:[]});
+const run=(s,type,extra={},a=actor)=>I.execute(s,a,{type,targetId:"obj",...extra});
+let s=state("table"),r=run(s,"overturn");assert.ok(r.ok);assert.equal(r.actor.actions,2);assert.equal(s.objects[0].overturned,undefined);assert.equal(r.state.objects[0].coverOverride,2);assert.equal(T.preview({attacker:actor,target:{x:4,y:2},objects:r.state.objects}).cover,2);
+assert.equal(run(r.state,"overturn").ok,false);
+r=run(state("crate"),"push");assert.ok(r.ok);assert.equal(r.state.objects[0].x,3);
+s=state("crate");s.actors=[{x:3,y:2}];assert.equal(run(s,"push").ok,false);
+r=run(state("mirror"),"rotate");assert.equal(r.state.objects[0].orientation,"backslash");
+r=run(state("valve"),"operate");assert.equal(r.state.zones[0].type,"steam");assert.equal(run(r.state,"operate").ok,false);
+r=run(state("mirror"),"strike",{damage:3});assert.equal(r.state.objects[0].state,"destroyed");assert.equal(r.state.zones[0].type,"shards");
+s=state("hay");s.objects[0].state="burning";r=run(s,"extinguish");assert.equal(r.actor.waterCharges,0);assert.equal(r.state.objects[0].state,"wet");
+assert.equal(run(state("crate"),"push",{}, {...actor,actions:0}).ok,false);
+assert.equal(run(state("crate"),"push",{}, {...actor,x:0}).ok,false);
+console.log("Environmental interactions passed");
