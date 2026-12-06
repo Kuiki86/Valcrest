@@ -55,6 +55,8 @@ function simulate(host,data,count=60,expanded=false){
 
  test("D03 spell discount preview and commit",()=>{const {items}=fixture(["IX-D03"]);Object.assign(items["IX-D03"],{x:2,y:2,rot:0,placed:true});api.startCombat([{name:"Fixture",level:10,tier:"normal"}]);const c=api.C(),h=api.H(),sp={id:"void-test",name:"Test",core:"funke",form:"geschoss",runes:[],traits:[],amp:3};assert(api.M().rc11Flags.d03Full,"full perimeter");const st=api.spellStats(sp);assert(st.rc11VoidDiscount===2&&!c.rc11D03Discount,"preview");h.mana=api.maxMana();const before=h.mana;assert(api.payCost(st,sp)&&c.rc11D03Discount&&h.mana===before-st.mana,"commit");assert(api.spellStats(sp).mana===st.mana+2,"next spell normal");return {discount:2};});
 
+ test("D02 actual spell mana proc requires two distinct pairs",()=>{const {s,items}=fixture(["IX-D02"]);const a=items["IX-D02"];Object.assign(a,{x:2,y:2,rot:0,placed:true});const rs=[["feuer",1,2],["frost",3,2],["erde",2,1],["wind",2,3]].map(([el,x,y])=>Object.assign(api.makeItem("runenstein"),{el,x,y,rot:0,placed:true}));s.inv.items.push(...rs);api.startCombat([{name:"Fixture",level:10,tier:"normal"}]);const c=api.C(),h=api.H(),e=api.target();e.hp=e.max=10000;e.ac=1;assert(api.M().rc11Flags.d02Pairs===2,"two pairs");const sp={id:"balance-test",name:"Test",core:"funke",form:"geschoss",runes:[],traits:[],amp:0};const old=math.random;math.random=()=>.05;try{h.mana=0;api.cast(sp,0);assert(h.mana===1&&c.log.some(x=>x.includes("Waage der Gegensätze: +1 Mana.")),"mana proc");rs[3].placed=false;h.mana=0;api.cast(sp,0);assert(h.mana===0,"single pair");}finally{math.random=old;}return {mana:1};});
+
  return out;
 }
 
