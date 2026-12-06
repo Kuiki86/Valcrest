@@ -1,5 +1,5 @@
 {
-  "version": "0.17",
+  "version": "0.18",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -1195,7 +1195,7 @@
       ]
     }
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open. V0.12 four engineered road alignment proposals meet target design grades; footprint clearance and cut/fill pending. Nine drainage catchments and five distinct water systems defined; no navigable or secret routes added. No engine changes. V0.13 schematic building footprints, parcel margins, entrance candidates and conflict inventory; campus estate envelopes not treated as solid buildings. No navigation or engine changes. V0.14 local obstacle avoidance for road and entrance planning; remaining geometric conflicts explicitly retained, no site relocation or navigation release. V0.15 palace campus floor topology, schematic room envelopes and controlled vertical links; no travel release or engine changes. V0.16 academy campus floor topology, independent house access, controlled vertical links and lake shore planning; geometry review remains, no travel release or engine changes. V0.17 underground conditional topology across three levels; secret routes remain private, flood and war restrictions retained; no navigation release or engine changes.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open. V0.12 four engineered road alignment proposals meet target design grades; footprint clearance and cut/fill pending. Nine drainage catchments and five distinct water systems defined; no navigable or secret routes added. No engine changes. V0.13 schematic building footprints, parcel margins, entrance candidates and conflict inventory; campus estate envelopes not treated as solid buildings. No navigation or engine changes. V0.14 local obstacle avoidance for road and entrance planning; remaining geometric conflicts explicitly retained, no site relocation or navigation release. V0.15 palace campus floor topology, schematic room envelopes and controlled vertical links; no travel release or engine changes. V0.16 academy campus floor topology, independent house access, controlled vertical links and lake shore planning; geometry review remains, no travel release or engine changes. V0.17 underground conditional topology across three levels; secret routes remain private, flood and war restrictions retained; no navigation release or engine changes. V0.18 maritime topology with harbor interface, two fixed offshore destinations and one mobile encounter; no automatic travel or secret links; engine unchanged.",
   "districtBounds": [
     {
       "district": "hain",
@@ -10455,7 +10455,364 @@
         "precision": "provisional",
         "revealMode": "story"
       }
-    ]
+    ],
+    "networkPlanning": {
+      "version": "0.1",
+      "status": "schematic_not_navigable",
+      "nodes": [
+        {
+          "id": "SEA-PORT",
+          "x": 700,
+          "y": 30,
+          "kind": "harbor_interface"
+        },
+        {
+          "id": "SEA-OUTER",
+          "x": 700,
+          "y": 130,
+          "kind": "outer_roadstead"
+        },
+        {
+          "id": "SEA-WEST",
+          "x": 250,
+          "y": 250,
+          "kind": "coastal_lane"
+        },
+        {
+          "id": "SEA-EAST",
+          "x": 850,
+          "y": 250,
+          "kind": "coastal_lane"
+        },
+        {
+          "id": "SEA-CENTRAL",
+          "x": 550,
+          "y": 400,
+          "kind": "open_water"
+        },
+        {
+          "id": "SEA-ABBEY",
+          "x": 250,
+          "y": 650,
+          "kind": "dive_surface"
+        },
+        {
+          "id": "SEA-WRECK",
+          "x": 750,
+          "y": 550,
+          "kind": "wreck_approach"
+        },
+        {
+          "id": "SEA-SOUTH",
+          "x": 550,
+          "y": 850,
+          "kind": "open_water"
+        }
+      ],
+      "edges": [
+        {
+          "id": "SEA-E001",
+          "from": "SEA-PORT",
+          "to": "SEA-OUTER",
+          "kind": "harbor_channel",
+          "requirements": [
+            "vessel",
+            "weather_check",
+            "story_access"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "SEA-E002",
+          "from": "SEA-OUTER",
+          "to": "SEA-WEST",
+          "kind": "coastal_route",
+          "requirements": [
+            "vessel",
+            "weather_check",
+            "story_access"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "SEA-E003",
+          "from": "SEA-OUTER",
+          "to": "SEA-EAST",
+          "kind": "coastal_route",
+          "requirements": [
+            "vessel",
+            "weather_check",
+            "story_access"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "SEA-E004",
+          "from": "SEA-WEST",
+          "to": "SEA-CENTRAL",
+          "kind": "sea_route",
+          "requirements": [
+            "vessel",
+            "weather_check",
+            "story_access"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "SEA-E005",
+          "from": "SEA-EAST",
+          "to": "SEA-CENTRAL",
+          "kind": "sea_route",
+          "requirements": [
+            "vessel",
+            "weather_check",
+            "story_access"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "SEA-E006",
+          "from": "SEA-WEST",
+          "to": "SEA-ABBEY",
+          "kind": "sea_route",
+          "requirements": [
+            "vessel",
+            "weather_check",
+            "story_access"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "SEA-E007",
+          "from": "SEA-CENTRAL",
+          "to": "SEA-WRECK",
+          "kind": "wreck_approach",
+          "requirements": [
+            "vessel",
+            "weather_check",
+            "story_access"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "SEA-E008",
+          "from": "SEA-ABBEY",
+          "to": "SEA-SOUTH",
+          "kind": "sea_route",
+          "requirements": [
+            "vessel",
+            "weather_check",
+            "story_access"
+          ],
+          "status": "draft_not_navigable"
+        },
+        {
+          "id": "SEA-E009",
+          "from": "SEA-WRECK",
+          "to": "SEA-SOUTH",
+          "kind": "sea_route",
+          "requirements": [
+            "vessel",
+            "weather_check",
+            "story_access"
+          ],
+          "status": "draft_not_navigable"
+        }
+      ],
+      "harbor": {
+        "coordinateSystem": "city normalized 0–1000",
+        "nodes": [
+          {
+            "id": "HB-DOCK",
+            "site": "HAF-004",
+            "x": 680,
+            "y": 875,
+            "kind": "embarkation_candidate"
+          },
+          {
+            "id": "HB-DEPART",
+            "site": "HAF-019",
+            "x": 805,
+            "y": 875,
+            "kind": "embarkation_candidate"
+          },
+          {
+            "id": "HB-DIPLO",
+            "site": "HAF-047",
+            "x": 875,
+            "y": 875,
+            "kind": "controlled_embarkation"
+          },
+          {
+            "id": "HB-PIER",
+            "site": "HAF-016",
+            "x": 645,
+            "y": 880,
+            "kind": "small_boat_candidate"
+          },
+          {
+            "id": "HB-BOUY",
+            "site": "HAF-025",
+            "x": 700,
+            "y": 930,
+            "kind": "anchorage"
+          },
+          {
+            "id": "HB-MARKET",
+            "site": "HAF-041",
+            "x": 500,
+            "y": 915,
+            "kind": "floating_market"
+          },
+          {
+            "id": "HB-ISLAND",
+            "site": "HAF-042",
+            "x": 930,
+            "y": 930,
+            "kind": "restricted_island"
+          },
+          {
+            "id": "HB-MOUTH",
+            "x": 805,
+            "y": 950,
+            "kind": "harbor_exit"
+          }
+        ],
+        "edges": [
+          {
+            "from": "HB-DOCK",
+            "to": "HB-BOUY",
+            "kind": "boat",
+            "requirements": [
+              "vessel",
+              "access_validation"
+            ],
+            "status": "draft_not_navigable"
+          },
+          {
+            "from": "HB-DEPART",
+            "to": "HB-BOUY",
+            "kind": "boat",
+            "requirements": [
+              "vessel",
+              "access_validation"
+            ],
+            "status": "draft_not_navigable"
+          },
+          {
+            "from": "HB-DIPLO",
+            "to": "HB-BOUY",
+            "kind": "controlled_boat",
+            "requirements": [
+              "vessel",
+              "access_validation"
+            ],
+            "status": "draft_not_navigable"
+          },
+          {
+            "from": "HB-PIER",
+            "to": "HB-MARKET",
+            "kind": "small_boat",
+            "requirements": [
+              "vessel",
+              "access_validation"
+            ],
+            "status": "draft_not_navigable"
+          },
+          {
+            "from": "HB-MARKET",
+            "to": "HB-BOUY",
+            "kind": "boat",
+            "requirements": [
+              "vessel",
+              "access_validation"
+            ],
+            "status": "draft_not_navigable"
+          },
+          {
+            "from": "HB-BOUY",
+            "to": "HB-ISLAND",
+            "kind": "controlled_boat",
+            "requirements": [
+              "vessel",
+              "access_validation"
+            ],
+            "status": "draft_not_navigable"
+          },
+          {
+            "from": "HB-BOUY",
+            "to": "HB-MOUTH",
+            "kind": "channel",
+            "requirements": [
+              "vessel",
+              "access_validation"
+            ],
+            "status": "draft_not_navigable"
+          }
+        ],
+        "interface": {
+          "from": "HB-MOUTH",
+          "to": "SEA-PORT",
+          "kind": "coordinate_scope_transition",
+          "requirements": [
+            "vessel",
+            "departure_permission"
+          ],
+          "status": "draft_not_navigable"
+        }
+      },
+      "destinations": [
+        {
+          "site": "HAF-026",
+          "via": "SEA-ABBEY",
+          "mode": "dive_or_story_mechanic",
+          "requirements": [
+            "explicit_discovery",
+            "quest_access",
+            "underwater_access"
+          ],
+          "depth_m": null
+        },
+        {
+          "site": "HAF-043",
+          "via": "SEA-WRECK",
+          "mode": "vessel_approach",
+          "requirements": [
+            "explicit_discovery",
+            "hazard_check",
+            "story_access"
+          ]
+        }
+      ],
+      "encounters": [
+        {
+          "site": "HAF-027",
+          "kind": "mobile_story_encounter",
+          "area": [
+            100,
+            100,
+            900,
+            900
+          ],
+          "fixedPin": false,
+          "trigger": "existing_quest_or_explicit_story_event",
+          "probability": null
+        }
+      ],
+      "discoveryPolicy": {
+        "initialOffshoreVisibleSites": [],
+        "persistDiscovered": true,
+        "recordMobileEncounterWithoutFixedPin": true,
+        "secretRoutesExcluded": true
+      },
+      "rules": [
+        "Offshore distances not inferred from city scale",
+        "No automatic travel authorization",
+        "No invented connection to private smuggling routes",
+        "Lighthouse and harbor controls are orientation references, not travel shortcuts",
+        "Weather and tide mechanics require validation"
+      ]
+    }
   },
   "roadNetwork": {
     "version": "0.1",
