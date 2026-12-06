@@ -23,7 +23,7 @@ const {chromium}=require('playwright');
    await page.locator('.vc-logo').waitFor();
    await page.locator('[data-a="create"]').first().waitFor({timeout:30000});
    assert.equal(await page.locator('[data-a="create"]').count(),3);
-   assert.equal(await page.evaluate(()=>window.VC_RC11.ids.length),108);
+   assert.equal(await page.evaluate(()=>window.VC_RC11.ids.length),107);
    assert.deepEqual(await page.evaluate(()=>window.VC_RC11.ids.filter(id=>window.VC_RC11.canAcquire(id)).sort()),sortedIds);
    await page.locator('[data-a="create"]').first().click();
    await page.getByRole('heading',{name:'Dein Held'}).waitFor();

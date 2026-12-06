@@ -1,5 +1,5 @@
 {
-  "version": "0.6",
+  "version": "0.9",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -63,9 +63,300 @@
       -2,
       -3
     ],
-    "extent": "beneath city"
+    "extent": "beneath city",
+    "coordinateSystem": "city normalized 0–1000; floors relative, not absolute elevation",
+    "layouts": [
+      {
+        "level": -1,
+        "name": "Kanalisation und Versorgung",
+        "positions": [
+          {
+            "id": "TIE-001",
+            "x": 180,
+            "y": 850,
+            "floor": -1,
+            "representation": "network",
+            "precision": "provisional",
+            "revealMode": "district"
+          },
+          {
+            "id": "TIE-002",
+            "x": 240,
+            "y": 875,
+            "floor": -1,
+            "representation": "passage",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-003",
+            "x": 440,
+            "y": 600,
+            "floor": -1,
+            "representation": "room",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-005",
+            "x": 490,
+            "y": 580,
+            "floor": -1,
+            "representation": "hall",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-006",
+            "x": 490,
+            "y": 580,
+            "floor": -1,
+            "representation": "interior",
+            "precision": "provisional",
+            "parent": "TIE-005",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-008",
+            "x": 460,
+            "y": 590,
+            "floor": -1,
+            "representation": "passage",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-014",
+            "x": 850,
+            "y": 860,
+            "floor": -1,
+            "representation": "sluice",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-018",
+            "x": 850,
+            "y": 560,
+            "floor": -1,
+            "representation": "building",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-019",
+            "x": 180,
+            "y": 810,
+            "floor": -1,
+            "representation": "reservoir",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-020",
+            "x": 720,
+            "y": 680,
+            "floor": -1,
+            "representation": "station",
+            "precision": "provisional",
+            "revealMode": "story"
+          }
+        ]
+      },
+      {
+        "level": -2,
+        "name": "Katakomben und ältere Bauwerke",
+        "positions": [
+          {
+            "id": "TIE-010",
+            "x": 500,
+            "y": 340,
+            "floor": -2,
+            "representation": "network",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-012",
+            "x": 500,
+            "y": 480,
+            "floor": -2,
+            "representation": "network",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-015",
+            "x": 810,
+            "y": 220,
+            "floor": -2,
+            "representation": "entrance",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-016",
+            "x": 810,
+            "y": 250,
+            "floor": -2,
+            "representation": "passage",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-017",
+            "x": 810,
+            "y": 280,
+            "floor": -2,
+            "representation": "room",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-021",
+            "x": 500,
+            "y": 380,
+            "floor": -2,
+            "representation": "cemetery",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-022",
+            "x": 540,
+            "y": 410,
+            "floor": -2,
+            "representation": "hall",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-024",
+            "x": 180,
+            "y": 260,
+            "floor": -2,
+            "representation": "area",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-025",
+            "x": 690,
+            "y": 500,
+            "floor": -2,
+            "representation": "water",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-026",
+            "x": 690,
+            "y": 530,
+            "floor": -2,
+            "representation": "tower",
+            "precision": "provisional",
+            "revealMode": "story"
+          }
+        ]
+      },
+      {
+        "level": -3,
+        "name": "Ruinen der Alten",
+        "positions": [
+          {
+            "id": "TIE-011",
+            "x": 500,
+            "y": 500,
+            "floor": -3,
+            "representation": "area",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-029",
+            "x": 810,
+            "y": 460,
+            "floor": -3,
+            "representation": "mine",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-030",
+            "x": 540,
+            "y": 440,
+            "floor": -3,
+            "representation": "archive",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-031",
+            "x": 700,
+            "y": 460,
+            "floor": -3,
+            "representation": "hall",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-033",
+            "x": 500,
+            "y": 580,
+            "floor": -3,
+            "representation": "area",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-034",
+            "x": 500,
+            "y": 650,
+            "floor": -3,
+            "representation": "chamber",
+            "precision": "provisional",
+            "revealMode": "story"
+          },
+          {
+            "id": "TIE-036",
+            "x": 500,
+            "y": 600,
+            "floor": -3,
+            "representation": "bridge",
+            "precision": "provisional",
+            "revealMode": "story"
+          }
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "from": "GOS-028",
+        "to": "TIE-001",
+        "status": "draft_not_navigable"
+      }
+    ],
+    "warRules": [
+      {
+        "id": "WST-001",
+        "when": "srt.war === 1",
+        "blocked": [
+          "GOS-043",
+          "TIE-027"
+        ],
+        "reversible": false
+      },
+      {
+        "id": "WST-002",
+        "when": "exp.bowl.opened === 1",
+        "discovered": [
+          "TIE-027"
+        ]
+      }
+    ],
+    "notes": "No inferred passages between sites. Vertical links require terrain and story validation."
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes.",
   "districtBounds": [
     {
       "district": "hain",
@@ -193,7 +484,8 @@
             "KRH-020",
             "KRH-021",
             "KRH-036",
-            "KRH-044"
+            "KRH-044",
+            "KRH-055"
           ]
         },
         {
@@ -204,7 +496,11 @@
             "KRH-024",
             "KRH-025",
             "KRH-034",
-            "KRH-035"
+            "KRH-035",
+            "KRH-038",
+            "KRH-042",
+            "KRH-052",
+            "KRH-054"
           ]
         },
         {
@@ -212,7 +508,10 @@
           "sites": [
             "KRH-001",
             "KRH-040",
-            "KRH-053"
+            "KRH-053",
+            "KRH-039",
+            "KRH-041",
+            "KRH-014"
           ]
         },
         {
@@ -263,7 +562,12 @@
             "ARK-038",
             "ARK-039",
             "ARK-057",
-            "ARK-075"
+            "ARK-075",
+            "ARK-047",
+            "ARK-049",
+            "ARK-051",
+            "ARK-067",
+            "ARK-072"
           ]
         },
         {
@@ -287,7 +591,11 @@
             "ARK-017",
             "ARK-018",
             "ARK-019",
-            "ARK-020"
+            "ARK-020",
+            "ARK-045",
+            "ARK-055",
+            "ARK-061",
+            "ARK-065"
           ]
         },
         {
@@ -304,7 +612,13 @@
             "ARK-034",
             "ARK-035",
             "ARK-036",
-            "ARK-052"
+            "ARK-052",
+            "ARK-046",
+            "ARK-060",
+            "ARK-066",
+            "ARK-068",
+            "ARK-070",
+            "ARK-071"
           ]
         },
         {
@@ -316,7 +630,10 @@
             "ARK-023",
             "ARK-048",
             "ARK-059",
-            "ARK-063"
+            "ARK-063",
+            "ARK-050",
+            "ARK-058",
+            "ARK-073"
           ]
         },
         {
@@ -327,7 +644,9 @@
             "ARK-037",
             "ARK-053",
             "ARK-056",
-            "ARK-076"
+            "ARK-076",
+            "ARK-064",
+            "ARK-069"
           ]
         }
       ]
@@ -627,6 +946,70 @@
           "floor": 0,
           "representation": "interior_or_wing",
           "zone": 5
+        },
+        {
+          "id": "KRH-014",
+          "x": 285,
+          "y": 540,
+          "floor": 0,
+          "representation": "gate",
+          "zone": 4
+        },
+        {
+          "id": "KRH-038",
+          "x": 950,
+          "y": 700,
+          "floor": 0,
+          "representation": "building",
+          "zone": 3
+        },
+        {
+          "id": "KRH-039",
+          "x": 80,
+          "y": 600,
+          "floor": 0,
+          "representation": "building",
+          "zone": 4
+        },
+        {
+          "id": "KRH-041",
+          "x": 220,
+          "y": 600,
+          "floor": 0,
+          "representation": "building",
+          "zone": 4
+        },
+        {
+          "id": "KRH-042",
+          "x": 900,
+          "y": 520,
+          "floor": 0,
+          "representation": "building",
+          "zone": 3
+        },
+        {
+          "id": "KRH-052",
+          "x": 950,
+          "y": 700,
+          "floor": 3,
+          "representation": "tower",
+          "zone": 3
+        },
+        {
+          "id": "KRH-054",
+          "x": 760,
+          "y": 680,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 3
+        },
+        {
+          "id": "KRH-055",
+          "x": 220,
+          "y": 370,
+          "floor": 0,
+          "representation": "building",
+          "zone": 2
         }
       ]
     },
@@ -1065,6 +1448,166 @@
           "floor": 0,
           "representation": "interior_or_wing",
           "zone": 6
+        },
+        {
+          "id": "ARK-045",
+          "x": 105,
+          "y": 400,
+          "floor": 1,
+          "representation": "interior_or_wing",
+          "zone": 3
+        },
+        {
+          "id": "ARK-046",
+          "x": 825,
+          "y": 600,
+          "floor": -2,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-047",
+          "x": 350,
+          "y": 550,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "ARK-049",
+          "x": 650,
+          "y": 550,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "ARK-050",
+          "x": 250,
+          "y": 700,
+          "floor": 0,
+          "representation": "building",
+          "zone": 5
+        },
+        {
+          "id": "ARK-051",
+          "x": 350,
+          "y": 280,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "ARK-055",
+          "x": 240,
+          "y": 580,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 3
+        },
+        {
+          "id": "ARK-058",
+          "x": 100,
+          "y": 950,
+          "floor": 0,
+          "representation": "building",
+          "zone": 5
+        },
+        {
+          "id": "ARK-060",
+          "x": 805,
+          "y": 285,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-061",
+          "x": 105,
+          "y": 460,
+          "floor": -1,
+          "representation": "interior_or_wing",
+          "zone": 3
+        },
+        {
+          "id": "ARK-064",
+          "x": 950,
+          "y": 850,
+          "floor": 3,
+          "representation": "building",
+          "zone": 6
+        },
+        {
+          "id": "ARK-065",
+          "x": 250,
+          "y": 390,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 3
+        },
+        {
+          "id": "ARK-066",
+          "x": 805,
+          "y": 445,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-067",
+          "x": 500,
+          "y": 540,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 1
+        },
+        {
+          "id": "ARK-068",
+          "x": 950,
+          "y": 365,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-069",
+          "x": 805,
+          "y": 810,
+          "floor": 2,
+          "representation": "building",
+          "zone": 6
+        },
+        {
+          "id": "ARK-070",
+          "x": 950,
+          "y": 600,
+          "floor": 0,
+          "representation": "building",
+          "zone": 4
+        },
+        {
+          "id": "ARK-071",
+          "x": 805,
+          "y": 520,
+          "floor": -1,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-072",
+          "x": 650,
+          "y": 300,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "ARK-073",
+          "x": 250,
+          "y": 780,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 5
         }
       ]
     }
@@ -1803,6 +2346,24 @@
               "floor": 0,
               "representation": "building",
               "revealMode": "story"
+            },
+            {
+              "id": "GIL-006",
+              "x": 350,
+              "y": 650,
+              "floor": 0,
+              "representation": "building",
+              "precision": "provisional",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-020",
+              "x": 390,
+              "y": 650,
+              "floor": 0,
+              "representation": "building",
+              "precision": "provisional",
+              "revealMode": "story"
             }
           ]
         },
@@ -2253,6 +2814,15 @@
               "y": 445,
               "floor": 0,
               "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "MES-001",
+              "x": 790,
+              "y": 435,
+              "floor": 0,
+              "representation": "building",
+              "precision": "provisional",
               "revealMode": "story"
             }
           ]
@@ -3568,6 +4138,327 @@
           ]
         }
       ]
+    },
+    {
+      "district": "kronhuegel",
+      "coordinateSystem": "city normalized 0–1000",
+      "zones": [
+        {
+          "name": "Schlossanlage",
+          "rect": [
+            330,
+            48,
+            665,
+            207
+          ],
+          "positions": [
+            {
+              "id": "KRH-002",
+              "x": 498,
+              "y": 127,
+              "floor": 0,
+              "representation": "campus",
+              "revealMode": "initial"
+            }
+          ]
+        },
+        {
+          "name": "Kaserne und Turnier",
+          "rect": [
+            330,
+            208,
+            445,
+            260
+          ],
+          "positions": [
+            {
+              "id": "KRH-004",
+              "x": 350,
+              "y": 230,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-005",
+              "x": 370,
+              "y": 230,
+              "floor": 0,
+              "representation": "courtyard",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-006",
+              "x": 390,
+              "y": 230,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-007",
+              "x": 350,
+              "y": 230,
+              "floor": 1,
+              "representation": "interior",
+              "parent": "KRH-004",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-009",
+              "x": 350,
+              "y": 230,
+              "floor": -1,
+              "representation": "interior",
+              "parent": "KRH-004",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-010",
+              "x": 350,
+              "y": 230,
+              "floor": 0,
+              "representation": "interior",
+              "parent": "KRH-004",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-011",
+              "x": 350,
+              "y": 230,
+              "floor": 2,
+              "representation": "interior",
+              "parent": "KRH-004",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-012",
+              "x": 350,
+              "y": 230,
+              "floor": 0,
+              "representation": "interior",
+              "parent": "KRH-004",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-016",
+              "x": 420,
+              "y": 245,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Feststraße und Königstor",
+          "rect": [
+            450,
+            208,
+            555,
+            265
+          ],
+          "positions": [
+            {
+              "id": "KRH-013",
+              "x": 495,
+              "y": 255,
+              "floor": 0,
+              "representation": "gate",
+              "revealMode": "district"
+            },
+            {
+              "id": "KRH-015",
+              "x": 495,
+              "y": 238,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "district"
+            },
+            {
+              "id": "KRH-037",
+              "x": 550,
+              "y": 250,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Adels- und Kulturviertel",
+          "rect": [
+            556,
+            208,
+            675,
+            265
+          ],
+          "positions": [
+            {
+              "id": "KRH-028",
+              "x": 565,
+              "y": 225,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-029",
+              "x": 565,
+              "y": 225,
+              "floor": 1,
+              "representation": "interior",
+              "parent": "KRH-028",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-030",
+              "x": 565,
+              "y": 225,
+              "floor": 0,
+              "representation": "interior",
+              "parent": "KRH-028",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-031",
+              "x": 590,
+              "y": 225,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-032",
+              "x": 590,
+              "y": 225,
+              "floor": 1,
+              "representation": "interior",
+              "parent": "KRH-031",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-033",
+              "x": 620,
+              "y": 225,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-043",
+              "x": 635,
+              "y": 245,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-046",
+              "x": 575,
+              "y": 250,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-047",
+              "x": 600,
+              "y": 250,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-049",
+              "x": 650,
+              "y": 220,
+              "floor": 0,
+              "representation": "garden",
+              "revealMode": "story"
+            },
+            {
+              "id": "KRH-050",
+              "x": 650,
+              "y": 250,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Aussicht",
+          "rect": [
+            315,
+            30,
+            329,
+            65
+          ],
+          "positions": [
+            {
+              "id": "KRH-048",
+              "x": 325,
+              "y": 42,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "district": "arkanum",
+      "coordinateSystem": "city normalized 0–1000",
+      "zones": [
+        {
+          "name": "Akademieanlage",
+          "rect": [
+            695,
+            60,
+            955,
+            333
+          ],
+          "positions": [
+            {
+              "id": "ARK-010",
+              "x": 825,
+              "y": 196,
+              "floor": 0,
+              "representation": "campus",
+              "revealMode": "initial"
+            }
+          ]
+        },
+        {
+          "name": "Akademiezugang",
+          "rect": [
+            695,
+            333,
+            955,
+            355
+          ],
+          "positions": [
+            {
+              "id": "ARK-040",
+              "x": 825,
+              "y": 342,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "district"
+            },
+            {
+              "id": "ARK-041",
+              "x": 825,
+              "y": 333,
+              "floor": 0,
+              "representation": "gate",
+              "revealMode": "district"
+            }
+          ]
+        }
+      ]
     }
   ],
   "privatePlanning": {
@@ -3607,7 +4498,9 @@
         "y": null,
         "floor": null,
         "representation": "distributed_not_single_point",
-        "precision": "unresolved"
+        "precision": "district_only",
+        "coverageDistrict": "gildenring",
+        "navigable": false
       },
       {
         "id": "GIL-053",
@@ -3671,67 +4564,216 @@
         "floor": 0,
         "representation": "hidden_pier",
         "precision": "provisional"
+      },
+      {
+        "id": "TIE-004",
+        "x": 440,
+        "y": 600,
+        "floor": -1,
+        "representation": "room",
+        "precision": "provisional",
+        "district": "tiefe"
+      },
+      {
+        "id": "TIE-007",
+        "x": 490,
+        "y": 580,
+        "floor": -1,
+        "representation": "interior",
+        "precision": "provisional",
+        "parent": "TIE-005",
+        "district": "tiefe"
+      },
+      {
+        "id": "TIE-009",
+        "x": 230,
+        "y": 900,
+        "floor": -1,
+        "representation": "encounter_area",
+        "precision": "provisional",
+        "district": "tiefe"
+      },
+      {
+        "id": "TIE-023",
+        "x": 600,
+        "y": 880,
+        "floor": -1,
+        "representation": "room",
+        "precision": "provisional",
+        "district": "tiefe"
+      },
+      {
+        "id": "TIE-038",
+        "x": 600,
+        "y": 880,
+        "floor": -1,
+        "representation": "passage_anchor",
+        "precision": "provisional",
+        "district": "tiefe",
+        "geometry": null,
+        "navigable": false
+      },
+      {
+        "id": "TIE-013",
+        "x": 520,
+        "y": 460,
+        "floor": -2,
+        "representation": "passage",
+        "precision": "provisional",
+        "district": "tiefe"
+      },
+      {
+        "id": "TIE-027",
+        "x": 180,
+        "y": 810,
+        "floor": -2,
+        "representation": "gate",
+        "precision": "provisional",
+        "district": "tiefe"
+      },
+      {
+        "id": "TIE-028",
+        "x": 560,
+        "y": 650,
+        "floor": -3,
+        "representation": "hidden_chamber",
+        "precision": "provisional",
+        "district": "tiefe"
+      },
+      {
+        "id": "TIE-037",
+        "x": 810,
+        "y": 220,
+        "floor": -1,
+        "representation": "passage_anchor",
+        "precision": "provisional",
+        "district": "tiefe",
+        "geometry": null,
+        "navigable": false
+      },
+      {
+        "id": "TIE-032",
+        "x": 500,
+        "y": 550,
+        "floor": -3,
+        "representation": "gate",
+        "precision": "provisional",
+        "district": "tiefe"
+      },
+      {
+        "id": "TIE-035",
+        "x": 500,
+        "y": 620,
+        "floor": -3,
+        "representation": "gate",
+        "precision": "provisional",
+        "district": "tiefe"
+      },
+      {
+        "id": "KRH-008",
+        "district": "kronhuegel",
+        "x": 350,
+        "y": 230,
+        "floor": -2,
+        "representation": "hidden_passage",
+        "precision": "provisional"
+      },
+      {
+        "id": "ARK-042",
+        "district": "arkanum",
+        "campus": "ARK-010",
+        "coordinateSystem": "campus_local",
+        "x": 350,
+        "y": 350,
+        "floor": -1,
+        "representation": "hidden_room",
+        "precision": "provisional"
+      },
+      {
+        "id": "ARK-043",
+        "district": "arkanum",
+        "campus": "ARK-010",
+        "coordinateSystem": "campus_local",
+        "x": 625,
+        "y": 350,
+        "floor": -1,
+        "representation": "hidden_room",
+        "precision": "provisional"
+      },
+      {
+        "id": "ARK-044",
+        "district": "arkanum",
+        "campus": "ARK-010",
+        "coordinateSystem": "campus_local",
+        "x": 350,
+        "y": 550,
+        "floor": -1,
+        "representation": "hidden_room",
+        "precision": "provisional"
+      },
+      {
+        "id": "ARK-054",
+        "district": "arkanum",
+        "campus": "ARK-010",
+        "coordinateSystem": "campus_local",
+        "x": 240,
+        "y": 300,
+        "floor": 3,
+        "representation": "hidden_tower",
+        "precision": "provisional"
+      },
+      {
+        "id": "ARK-062",
+        "district": "arkanum",
+        "campus": "ARK-010",
+        "coordinateSystem": "campus_local",
+        "x": 950,
+        "y": 850,
+        "floor": 2,
+        "representation": "sealed_tower",
+        "precision": "provisional"
+      },
+      {
+        "id": "ARK-074",
+        "district": "arkanum",
+        "campus": "ARK-010",
+        "coordinateSystem": "campus_local",
+        "x": 500,
+        "y": 120,
+        "floor": -2,
+        "representation": "hidden_hall",
+        "precision": "provisional"
+      }
+    ],
+    "connections": [
+      {
+        "id": "CON-001",
+        "from": "ARK-001",
+        "via": "TIE-037",
+        "to": "TIE-010",
+        "visibility": "secret",
+        "status": "possible",
+        "requirements": [
+          "magic_seal",
+          "puzzle",
+          "hextech_mechanism"
+        ],
+        "geometry": null,
+        "navigable": false
+      },
+      {
+        "id": "CON-002",
+        "from": "KIR-002",
+        "via": "TIE-038",
+        "toDistrict": "hafen",
+        "visibility": "secret",
+        "status": "canonical_unmapped",
+        "geometry": null,
+        "navigable": false
       }
     ]
   },
-  "deferredPlacement": [
-    {
-      "id": "GIL-006",
-      "reason": "Diebesgilde is public in registry but exact relationship to existing underground guild needs review"
-    },
-    {
-      "id": "GIL-020",
-      "reason": "Gildenzuflucht lacks confirmed placement"
-    },
-    {
-      "id": "MES-001",
-      "reason": "District ambiguity: Branns Esse may belong to Gosse; no guessed position"
-    },
-    {
-      "id": "MES-012",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "STE-011",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "STE-012",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "STE-013",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "HAI-004",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "HAI-005",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "HAI-006",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "HAI-007",
-      "reason": "Unverified story placement; no marker"
-    },
-    {
-      "id": "HAF-026",
-      "reason": "Offshore submerged abbey; separate maritime map"
-    },
-    {
-      "id": "HAF-027",
-      "reason": "Ship encounter; not fixed city point"
-    },
-    {
-      "id": "HAF-043",
-      "reason": "Offshore ship graveyard; separate maritime map"
-    }
-  ],
+  "deferredPlacement": [],
   "harborTerrainDraft": {
     "waterBand": [
       350,
@@ -3780,5 +4822,153 @@
       "connectionStatus": "draft_not_navigable"
     },
     "status": "schematic; shoreline and bridge endpoints require master terrain alignment"
+  },
+  "reviewPlanning": {
+    "status": "DM planning only; no player markers, no navigation or visibility approval",
+    "sites": [
+      {
+        "id": "MES-012",
+        "x": 790,
+        "y": 555,
+        "floor": 0,
+        "representation": "area",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "messing",
+        "zone": "Schwerindustrie",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "STE-011",
+        "x": 125,
+        "y": 545,
+        "floor": -1,
+        "representation": "area",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "steinbezirk",
+        "zone": "Wohnhöfe und Bildung",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "STE-012",
+        "x": 75,
+        "y": 650,
+        "floor": 0,
+        "representation": "ruin",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "steinbezirk",
+        "zone": "Freizeit und Stadtrand",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "STE-013",
+        "x": 280,
+        "y": 650,
+        "floor": 0,
+        "representation": "outdoor",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "steinbezirk",
+        "zone": "Freizeit und Stadtrand",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "HAI-004",
+        "x": 120,
+        "y": 165,
+        "floor": 0,
+        "representation": "area",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "hain",
+        "zone": "Heiliger Hain",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "HAI-005",
+        "x": 95,
+        "y": 260,
+        "floor": 0,
+        "representation": "area",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "hain",
+        "zone": "Wald und alte Pfade",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "HAI-006",
+        "x": 270,
+        "y": 165,
+        "floor": 0,
+        "representation": "outdoor",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "hain",
+        "zone": "Gärten und Naturpflege",
+        "visibility": "review",
+        "navigable": false
+      },
+      {
+        "id": "HAI-007",
+        "x": 45,
+        "y": 300,
+        "floor": 0,
+        "representation": "route_anchor",
+        "precision": "provisional",
+        "revealMode": "pending",
+        "district": "hain",
+        "zone": "Wald und alte Pfade",
+        "visibility": "review",
+        "navigable": false
+      }
+    ]
+  },
+  "maritimePlanning": {
+    "status": "schematic offshore map; not navigable; independent of city grid",
+    "coordinateSystem": "offshore local normalized 0–1000; coast at y=0",
+    "sites": [
+      {
+        "id": "HAF-026",
+        "x": 250,
+        "y": 650,
+        "floor": -1,
+        "representation": "submerged_site",
+        "precision": "provisional",
+        "revealMode": "story"
+      },
+      {
+        "id": "HAF-027",
+        "x": null,
+        "y": null,
+        "floor": 0,
+        "representation": "mobile_encounter",
+        "area": [
+          100,
+          100,
+          900,
+          900
+        ],
+        "precision": "region_only",
+        "revealMode": "story"
+      },
+      {
+        "id": "HAF-043",
+        "x": 750,
+        "y": 550,
+        "floor": 0,
+        "representation": "offshore_area",
+        "precision": "provisional",
+        "revealMode": "story"
+      }
+    ]
   }
 }
