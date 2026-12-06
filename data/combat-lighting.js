@@ -7,7 +7,13 @@ function rgb(value,fallback){const hex=typeof value==="string"&&/^#[0-9a-f]{6}$/
 function mix(samples){const sum=[0,0,0];let total=0;for(const {color,weight} of samples){if(weight<=0)continue;total+=weight;for(let i=0;i<3;i++)sum[i]+=color[i]*weight;}return total?sum.map(v=>Math.round(v/total)): [0,0,0];}
 const key=(x,y)=>x+","+y;
 const live=o=>o.hp!==0&&!["ash","destroyed"].includes(o.state);
+const cache=new WeakMap();
+function signature(arena,dark){return JSON.stringify([dark, (arena.tiles||[]).map(t=>[t.x,t.y,!!t.blocksSight]),(arena.objects||[]).map(o=>[o.objectId,o.x,o.y,o.hp,o.state,o.lit,o.disabled,o.lightColor,o.fireColor]),(arena.zones||[]).map(z=>[z.type,z.x,z.y,z.duration,z.lightColor])]);}
 function calculate(arena,{dark=false}={}){
+const stamp=signature(arena,dark),old=cache.get(arena);if(old?.stamp===stamp)return old.field;
+const field=compute(arena,{dark});for(const v of Object.values(field)){Object.freeze(v.color);Object.freeze(v);}Object.freeze(field);cache.set(arena,{stamp,field});return field;
+}
+function compute(arena,{dark=false}={}){
 const tiles=arena.tiles||[], objects=(arena.objects||[]).filter(live), cells=new Map(tiles.map(t=>[key(t.x,t.y),t])),blocked=new Set(tiles.filter(t=>t.blocksSight).map(t=>key(t.x,t.y)));
 for(const o of objects)if(E.objects[o.objectId]?.cover===4)blocked.add(key(o.x,o.y));
 const sources=[];
