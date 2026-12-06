@@ -55,3 +55,14 @@ jobs:
       - name: Wave 4C checkerboard acceptance
         if: always()
         run: node integration/item-expansion/rc11-wave4c.cjs
+
+      - name: Merchant purchase gate before merge
+        if: always()
+        run: node tests/rc11-shop-purchase-regression.cjs
+      - name: Install browser regression dependencies
+        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Browser smoke before merge
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/rc11-browser-smoke.cjs
