@@ -3,9 +3,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const registry=require('../data/locations/registry.json'),api=require('../data/locations/dm-context.js');
 const ids=registry.locations.map(x=>x.id);assert.equal(new Set(ids).size,ids.length);
 const p=(district,text='',mature=false)=>api.prompt({district,text,mature});
-assert(p('gildenring','Zum Goldenen Schicksal',true).includes('GIL-043'));
-assert(!p('gildenring','Zum Goldenen Schicksal').includes('GIL-043'));
-assert(!p('gildenring','Geheimes Hinterzimmer',true).includes('GIL-052'));
+assert(!p('gildenring','Die Goldene Ratte',true).includes('GIL-053'));
+assert(!p('gildenring','Die Goldene Ratte').includes('GIL-053'));
+assert(api.select({district:'gildenring',mature:true,state:api.syncState({}, {casinoKnown:true}),text:'GIL-053'}).some(x=>x.id==='GIL-053'));
 assert(!p('arkanum','See der sieben Siegel',true).includes('Katakomben'));
 assert(p('arkanum','See der sieben Siegel').includes('30 Meter'));
 assert(!p('hafen','Zur Roten Laterne').includes('HAF-001'));
@@ -43,3 +43,7 @@ assert.equal(reveal.recordVisit({},'HAF-001',{district:'hafen'})['HAF-001'],unde
 assert.equal(reveal.recordVisit({},'TIE-027',{district:'tiefe',mature:true})['TIE-027'],undefined);
 assert.equal(reveal.districtSummary({'HAF-001':'rumored'},adult).hafen.rumored,1);
 }
+
+assert(!registry.locations.some(x=>/^GIL-0(4[3-9]|5[0-2])$/.test(x.id)));
+assert(!api.syncState({}, {casinoKnown:'true'}).discovered.includes('GIL-053'));
+assert(!api.select({district:'gildenring',state:api.syncState({}, {casinoKnown:true})}).some(x=>x.id==='GIL-053'));

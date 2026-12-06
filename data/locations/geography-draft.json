@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -65,7 +65,7 @@
     ],
     "extent": "beneath city"
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins.",
   "districtBounds": [
     {
       "district": "hain",
@@ -1122,5 +1122,794 @@
       "surfaceElevation_m": null
     },
     "status": "schematic; verify drainage and actual elevations before navigation"
-  }
+  },
+  "districtLayouts": [
+    {
+      "district": "tempel",
+      "coordinateSystem": "city normalized 0–1000",
+      "zones": [
+        {
+          "name": "Tempelkomplex",
+          "rect": [
+            435,
+            275,
+            565,
+            340
+          ],
+          "positions": [
+            {
+              "id": "KIR-004",
+              "x": 500,
+              "y": 290,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "initial"
+            },
+            {
+              "id": "KIR-012",
+              "x": 500,
+              "y": 327,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "district"
+            },
+            {
+              "id": "KIR-013",
+              "x": 544,
+              "y": 302,
+              "floor": 0,
+              "representation": "courtyard",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-019",
+              "x": 500,
+              "y": 290,
+              "floor": 0,
+              "representation": "interior",
+              "parent": "KIR-004",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-022",
+              "x": 500,
+              "y": 290,
+              "floor": -1,
+              "representation": "interior",
+              "parent": "KIR-004",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-026",
+              "x": 550,
+              "y": 283,
+              "floor": 0,
+              "representation": "tower",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-033",
+              "x": 455,
+              "y": 300,
+              "floor": 0,
+              "representation": "garden",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Senat und Recht",
+          "rect": [
+            575,
+            275,
+            670,
+            340
+          ],
+          "positions": [
+            {
+              "id": "KIR-005",
+              "x": 600,
+              "y": 290,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-006",
+              "x": 645,
+              "y": 295,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-007",
+              "x": 645,
+              "y": 295,
+              "floor": 0,
+              "representation": "interior",
+              "parent": "KIR-006",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-008",
+              "x": 645,
+              "y": 295,
+              "floor": 1,
+              "representation": "interior",
+              "parent": "KIR-006",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-009",
+              "x": 645,
+              "y": 295,
+              "floor": 2,
+              "representation": "interior",
+              "parent": "KIR-006",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-032",
+              "x": 590,
+              "y": 320,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-034",
+              "x": 645,
+              "y": 325,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Kloster und Bildung",
+          "rect": [
+            325,
+            275,
+            425,
+            340
+          ],
+          "positions": [
+            {
+              "id": "KIR-023",
+              "x": 345,
+              "y": 285,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-028",
+              "x": 395,
+              "y": 285,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-029",
+              "x": 345,
+              "y": 310,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-036",
+              "x": 395,
+              "y": 310,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-031",
+              "x": 345,
+              "y": 310,
+              "floor": 1,
+              "representation": "interior",
+              "parent": "KIR-029",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Pilger und Fürsorge",
+          "rect": [
+            325,
+            345,
+            565,
+            400
+          ],
+          "positions": [
+            {
+              "id": "KIR-001",
+              "x": 345,
+              "y": 360,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-010",
+              "x": 380,
+              "y": 360,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-011",
+              "x": 410,
+              "y": 360,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-014",
+              "x": 380,
+              "y": 385,
+              "floor": 0,
+              "representation": "garden",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-015",
+              "x": 445,
+              "y": 385,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "district"
+            },
+            {
+              "id": "KIR-018",
+              "x": 345,
+              "y": 385,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-021",
+              "x": 410,
+              "y": 385,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-024",
+              "x": 445,
+              "y": 360,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-025",
+              "x": 475,
+              "y": 385,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-027",
+              "x": 500,
+              "y": 350,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-035",
+              "x": 540,
+              "y": 385,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Gedenken und Rituale",
+          "rect": [
+            575,
+            345,
+            670,
+            400
+          ],
+          "positions": [
+            {
+              "id": "KIR-016",
+              "x": 600,
+              "y": 365,
+              "floor": 0,
+              "representation": "courtyard",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-017",
+              "x": 600,
+              "y": 365,
+              "floor": 0,
+              "representation": "interior",
+              "parent": "KIR-016",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-020",
+              "x": 650,
+              "y": 385,
+              "floor": 0,
+              "representation": "garden",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-030",
+              "x": 650,
+              "y": 360,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "KIR-037",
+              "x": 650,
+              "y": 360,
+              "floor": -1,
+              "representation": "interior",
+              "parent": "KIR-030",
+              "revealMode": "story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "district": "gildenring",
+      "coordinateSystem": "city normalized 0–1000",
+      "zones": [
+        {
+          "name": "Handelsplatz und öffentliche Hallen",
+          "rect": [
+            430,
+            460,
+            565,
+            590
+          ],
+          "positions": [
+            {
+              "id": "GIL-001",
+              "x": 500,
+              "y": 525,
+              "floor": 0,
+              "representation": "plaza",
+              "revealMode": "initial"
+            },
+            {
+              "id": "GIL-002",
+              "x": 450,
+              "y": 480,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "district"
+            },
+            {
+              "id": "GIL-007",
+              "x": 480,
+              "y": 510,
+              "floor": 0,
+              "representation": "outdoor",
+              "revealMode": "district"
+            },
+            {
+              "id": "GIL-008",
+              "x": 550,
+              "y": 480,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-009",
+              "x": 550,
+              "y": 480,
+              "floor": 1,
+              "representation": "interior",
+              "parent": "GIL-008",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-010",
+              "x": 550,
+              "y": 480,
+              "floor": 0,
+              "representation": "interior",
+              "parent": "GIL-008",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-021",
+              "x": 450,
+              "y": 570,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-042",
+              "x": 500,
+              "y": 525,
+              "floor": 0,
+              "representation": "event_overlay",
+              "parent": "GIL-001",
+              "revealMode": "event"
+            }
+          ]
+        },
+        {
+          "name": "Handwerk und Ausbildung",
+          "rect": [
+            325,
+            420,
+            420,
+            590
+          ],
+          "positions": [
+            {
+              "id": "GIL-003",
+              "x": 345,
+              "y": 440,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-004",
+              "x": 390,
+              "y": 440,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-025",
+              "x": 345,
+              "y": 480,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-026",
+              "x": 385,
+              "y": 480,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-027",
+              "x": 345,
+              "y": 520,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-028",
+              "x": 390,
+              "y": 520,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-035",
+              "x": 345,
+              "y": 560,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-041",
+              "x": 390,
+              "y": 560,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Finanzen und Verträge",
+          "rect": [
+            575,
+            420,
+            670,
+            590
+          ],
+          "positions": [
+            {
+              "id": "GIL-017",
+              "x": 595,
+              "y": 440,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-018",
+              "x": 595,
+              "y": 440,
+              "floor": 1,
+              "representation": "interior",
+              "parent": "GIL-017",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-022",
+              "x": 645,
+              "y": 440,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-029",
+              "x": 595,
+              "y": 480,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-030",
+              "x": 645,
+              "y": 480,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-031",
+              "x": 595,
+              "y": 520,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-036",
+              "x": 645,
+              "y": 520,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-039",
+              "x": 595,
+              "y": 560,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-040",
+              "x": 645,
+              "y": 560,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Fracht und Karawanen",
+          "rect": [
+            325,
+            600,
+            670,
+            680
+          ],
+          "positions": [
+            {
+              "id": "GIL-011",
+              "x": 345,
+              "y": 620,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-012",
+              "x": 370,
+              "y": 640,
+              "floor": 0,
+              "representation": "street",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-013",
+              "x": 345,
+              "y": 620,
+              "floor": 0,
+              "representation": "interior",
+              "parent": "GIL-011",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-014",
+              "x": 400,
+              "y": 620,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-015",
+              "x": 430,
+              "y": 620,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-016",
+              "x": 460,
+              "y": 620,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-024",
+              "x": 490,
+              "y": 620,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-032",
+              "x": 525,
+              "y": 655,
+              "floor": 0,
+              "representation": "courtyard",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-037",
+              "x": 570,
+              "y": 620,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-038",
+              "x": 620,
+              "y": 620,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        },
+        {
+          "name": "Reisende und Kartografie",
+          "rect": [
+            430,
+            420,
+            565,
+            455
+          ],
+          "positions": [
+            {
+              "id": "GIL-005",
+              "x": 445,
+              "y": 435,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-023",
+              "x": 480,
+              "y": 435,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-033",
+              "x": 520,
+              "y": 435,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            },
+            {
+              "id": "GIL-034",
+              "x": 550,
+              "y": 435,
+              "floor": 0,
+              "representation": "building",
+              "revealMode": "story"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "privatePlanning": {
+    "status": "DM planning only; never load into player map projection",
+    "sites": [
+      {
+        "id": "KIR-002",
+        "district": "tempel",
+        "x": 544,
+        "y": 302,
+        "floor": -1,
+        "representation": "hidden_venue",
+        "precision": "provisional"
+      },
+      {
+        "id": "KIR-003",
+        "district": "tempel",
+        "x": 330,
+        "y": 335,
+        "floor": -1,
+        "representation": "hideout",
+        "precision": "provisional"
+      },
+      {
+        "id": "KIR-038",
+        "district": "tempel",
+        "x": 345,
+        "y": 285,
+        "floor": -1,
+        "representation": "hidden_room",
+        "precision": "provisional"
+      },
+      {
+        "id": "GIL-019",
+        "district": "gildenring",
+        "x": null,
+        "y": null,
+        "floor": null,
+        "representation": "distributed_not_single_point",
+        "precision": "unresolved"
+      },
+      {
+        "id": "GIL-053",
+        "district": "gildenring",
+        "x": 490,
+        "y": 620,
+        "floor": -1,
+        "representation": "hidden_venue",
+        "precision": "provisional"
+      }
+    ]
+  },
+  "deferredPlacement": [
+    {
+      "id": "GIL-006",
+      "reason": "Diebesgilde is public in registry but exact relationship to existing underground guild needs review"
+    },
+    {
+      "id": "GIL-020",
+      "reason": "Gildenzuflucht lacks confirmed placement"
+    }
+  ]
 }
