@@ -1233,8 +1233,6 @@ html{background:linear-gradient(155deg,#102b34ed,#071820ef),var(--vc-qa2-surface
  box-shadow:inset 0 0 0 1px #b5965860!important;color:#f5e6c6!important;
 }
 .htabs button.on{border-width:1px!important}
-nav.tabs button{background:#102b32 var(--vc-qa2-secondary) center/100% 100% no-repeat!important;border:1px solid #806c48!important;border-radius:6px}
-nav.tabs button.on,nav.tabs button[aria-current="page"]{background:#15383f var(--vc-qa2-primary) center/100% 100% no-repeat!important;border-color:#c3a36b!important}
 nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!important}
 .vc-action-group .tb,.wrap .tb{background:#102b32 var(--vc-qa2-secondary) center/100% 100% no-repeat;border-color:#806c48}
 :where(.wrap,#modal) .opt:not(.vc-shop-item){background-image:var(--vc-qa2-corner),linear-gradient(145deg,#17343c,#0c242b);background-position:top left,center;background-size:22px auto,cover;background-repeat:no-repeat;border-color:#806c48}
@@ -1259,16 +1257,17 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
 @media(forced-colors:active){nav.tabs button.on,.htabs button.on,.pick button.on{outline:2px solid Highlight}}
 </style>
 
-<style id="vc-ui-v2-filigran-menu-fixes" data-vc-release-source>
+<style id="vc-ui23-dialog-navigation" data-vc-release-source>
+/* UI 2.3.1: modal filters, connected navigation and icon controls. Cascade order preserved. */
 /* Explicit modal and filter skins; semantic destructive controls stay separate. */
 #modal .box button.pri:not([data-a="doReset"]):not([data-a="doDelSlot"]),
 #mbox .vc-shop-filters button.pri,
 #mbox .pick button.on{
- background-color:#15383f!important;background-image:url('assets/ui_v2/imported/filigran-qa2/button_primary.webp')!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;border-image:none!important;border-color:#9a8050!important;
+ background-color:#15383f!important;background-image:var(--vc-qa2-primary)!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;border-image:none!important;border-color:#9a8050!important;
 }
 #modal .box button.ghost:not([data-a="reset"]),
 #mbox .vc-shop-filters button:not(.pri){
- background-color:#102b32!important;background-image:url('assets/ui_v2/imported/filigran-qa2/button_secondary.webp')!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;border-image:none!important;
+ background-color:#102b32!important;background-image:var(--vc-qa2-secondary)!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;border-image:none!important;
 }
 #mbox .vc-shop-filters button[aria-pressed="true"]{border-color:#e0bd79!important;color:#e0bd79!important}
 #mbox button[data-a="doDelSlot"]{background:#351e22 url('assets/ui_v2/imported/filigran-qa2/button_danger.webp') center/100% 100% no-repeat!important;border-image:none!important;border-color:#95645b!important;color:#ffd0c9!important}
@@ -1277,9 +1276,7 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
 .vc-inventory-layout .bag .cell:not(.oc):not(.vc-place-blocked):not(.vc-synergy-target){background-image:url('assets/ui_v2/inventory_slot_empty.webp')!important}
 .vc-inventory-layout .bag .cell.vc-synergy-target:not(.oc):not(.vc-place-blocked){background-image:url('assets/ui_v2/imported/filigran-qa2/slot_synergy.webp')!important}
 button.ilink{background:none!important;border:0!important}
-</style>
 
-<style id="vc-ui-v2-qa2-connected-navigation" data-vc-release-source>
 /* One shared navigation panel, not six separately framed buttons.
    Keep the existing desktop placement, mobile bottom placement and touch targets. */
 nav.tabs{
@@ -1309,18 +1306,16 @@ nav.tabs button:focus-visible{outline:2px solid #7ad8d8!important;outline-offset
 @media(max-width:899px){
  nav.tabs{left:4px!important;right:4px!important;bottom:0!important;border-radius:8px 8px 0 0;padding-left:max(4px,env(safe-area-inset-left))!important;padding-right:max(4px,env(safe-area-inset-right))!important}
 }
-</style>
 
-<style id="vc-ui-v2-qa2-icon-refinement" data-vc-release-source>
 /* One gold tone for wardrobe switches; borderless info and navigation glyphs. */
 button[data-a="figBare"],button[data-a="figFest"]{
  border:1px solid #927849!important;border-image:none!important;border-radius:6px!important;
- background:#102b32 url('assets/ui_v2/imported/filigran-qa2/button_secondary.webp') center/100% 100% no-repeat!important;
+ background:#102b32 var(--vc-qa2-secondary) center/100% 100% no-repeat!important;
  color:#e7dfce!important;box-shadow:none!important;text-shadow:none!important;
 }
 button[data-a="figBare"].pri,button[data-a="figFest"].pri{
  border-color:#b59658!important;
- background:#15383f url('assets/ui_v2/imported/filigran-qa2/button_primary.webp') center/100% 100% no-repeat!important;
+ background:#15383f var(--vc-qa2-primary) center/100% 100% no-repeat!important;
  color:#f3db9f!important;
 }
 button.ibtn,button.ibtn[aria-expanded="true"],button.ibtn:hover{
@@ -1339,8 +1334,7 @@ nav.tabs button .vc-nav-glyph{width:32px;height:32px;flex:none;color:#bda16b;fil
 nav.tabs button.on .vc-nav-glyph{color:#f3db9f}
 .hdr-home svg{border:0!important;border-radius:0!important;background:none!important}
 .hdr-home:hover svg{background:none!important;color:#f3db9f}
-</style>
-<style id="vc-ui-qa3-approved-art" data-vc-release-source>
+
 .vc-qa3-icon{object-fit:contain;flex:none;pointer-events:none}
 nav.tabs button .vc-qa3-icon{width:36px;height:36px;border:0!important;background:none!important;border-radius:0!important}
 .vc-action-group .vc-qa3-icon{width:36px;height:36px}
