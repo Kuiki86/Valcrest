@@ -1,5 +1,5 @@
 {
-  "version": "0.2",
+  "version": "0.3",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -65,7 +65,7 @@
     ],
     "extent": "beneath city"
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers.",
   "districtBounds": [
     {
       "district": "hain",
@@ -407,5 +407,720 @@
       "kind": "road",
       "status": "draft"
     }
-  ]
+  ],
+  "campusLayouts": [
+    {
+      "campus": "KRH-002",
+      "coordinateSystem": "local 0–1000; not city grid; schematic",
+      "zones": [
+        {
+          "name": "Repräsentationsflügel",
+          "rect": [
+            310,
+            80,
+            690,
+            430
+          ]
+        },
+        {
+          "name": "Verwaltung und Hof",
+          "rect": [
+            40,
+            80,
+            285,
+            510
+          ]
+        },
+        {
+          "name": "Kapelle und Gärten",
+          "rect": [
+            715,
+            80,
+            960,
+            925
+          ]
+        },
+        {
+          "name": "Wirtschafts- und Versorgungshof",
+          "rect": [
+            40,
+            540,
+            285,
+            925
+          ]
+        },
+        {
+          "name": "Dynastische Anlagen",
+          "rect": [
+            310,
+            650,
+            690,
+            925
+          ]
+        }
+      ],
+      "positions": [
+        {
+          "id": "KRH-003",
+          "x": 500,
+          "y": 120,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "KRH-017",
+          "x": 365,
+          "y": 265,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "KRH-018",
+          "x": 635,
+          "y": 265,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "KRH-026",
+          "x": 355,
+          "y": 380,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "KRH-027",
+          "x": 645,
+          "y": 380,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "KRH-019",
+          "x": 95,
+          "y": 145,
+          "floor": 1,
+          "representation": "interior_or_wing",
+          "zone": 2
+        },
+        {
+          "id": "KRH-020",
+          "x": 215,
+          "y": 145,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 2
+        },
+        {
+          "id": "KRH-021",
+          "x": 95,
+          "y": 275,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 2
+        },
+        {
+          "id": "KRH-036",
+          "x": 215,
+          "y": 275,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 2
+        },
+        {
+          "id": "KRH-044",
+          "x": 150,
+          "y": 440,
+          "floor": 0,
+          "representation": "building",
+          "zone": 2
+        },
+        {
+          "id": "KRH-022",
+          "x": 840,
+          "y": 150,
+          "floor": 0,
+          "representation": "building",
+          "zone": 3
+        },
+        {
+          "id": "KRH-023",
+          "x": 780,
+          "y": 320,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 3
+        },
+        {
+          "id": "KRH-024",
+          "x": 890,
+          "y": 455,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 3
+        },
+        {
+          "id": "KRH-025",
+          "x": 840,
+          "y": 610,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 3
+        },
+        {
+          "id": "KRH-034",
+          "x": 790,
+          "y": 810,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 3
+        },
+        {
+          "id": "KRH-035",
+          "x": 900,
+          "y": 810,
+          "floor": 0,
+          "representation": "building",
+          "zone": 3
+        },
+        {
+          "id": "KRH-001",
+          "x": 150,
+          "y": 790,
+          "floor": 0,
+          "representation": "building",
+          "zone": 4
+        },
+        {
+          "id": "KRH-040",
+          "x": 150,
+          "y": 650,
+          "floor": -1,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "KRH-053",
+          "x": 220,
+          "y": 890,
+          "floor": -1,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "KRH-045",
+          "x": 500,
+          "y": 820,
+          "floor": -2,
+          "representation": "interior_or_wing",
+          "zone": 5
+        },
+        {
+          "id": "KRH-051",
+          "x": 500,
+          "y": 710,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 5
+        }
+      ]
+    },
+    {
+      "campus": "ARK-010",
+      "coordinateSystem": "local 0–1000; not city grid; schematic",
+      "zones": [
+        {
+          "name": "Zentraler Akademiekomplex",
+          "rect": [
+            315,
+            240,
+            685,
+            620
+          ]
+        },
+        {
+          "name": "Fünf eigenständige Häuser",
+          "rect": [
+            30,
+            30,
+            970,
+            225
+          ]
+        },
+        {
+          "name": "Bibliotheken und Archive",
+          "rect": [
+            30,
+            240,
+            300,
+            620
+          ]
+        },
+        {
+          "name": "Forschung und Werkstätten",
+          "rect": [
+            700,
+            240,
+            970,
+            620
+          ]
+        },
+        {
+          "name": "Gärten und See",
+          "rect": [
+            30,
+            640,
+            620,
+            970
+          ]
+        },
+        {
+          "name": "Übung und Beobachtung",
+          "rect": [
+            640,
+            640,
+            970,
+            970
+          ]
+        }
+      ],
+      "positions": [
+        {
+          "id": "ARK-011",
+          "x": 500,
+          "y": 300,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "ARK-012",
+          "x": 375,
+          "y": 390,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "ARK-026",
+          "x": 430,
+          "y": 455,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "ARK-027",
+          "x": 570,
+          "y": 455,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "ARK-038",
+          "x": 625,
+          "y": 390,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "ARK-039",
+          "x": 500,
+          "y": 510,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 1
+        },
+        {
+          "id": "ARK-057",
+          "x": 500,
+          "y": 575,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "ARK-075",
+          "x": 500,
+          "y": 390,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 1
+        },
+        {
+          "id": "ARK-004",
+          "x": 115,
+          "y": 120,
+          "floor": 0,
+          "representation": "building",
+          "zone": 2
+        },
+        {
+          "id": "ARK-005",
+          "x": 305,
+          "y": 120,
+          "floor": 0,
+          "representation": "building",
+          "zone": 2
+        },
+        {
+          "id": "ARK-006",
+          "x": 500,
+          "y": 120,
+          "floor": 0,
+          "representation": "building",
+          "zone": 2
+        },
+        {
+          "id": "ARK-007",
+          "x": 695,
+          "y": 120,
+          "floor": 0,
+          "representation": "building",
+          "zone": 2
+        },
+        {
+          "id": "ARK-008",
+          "x": 885,
+          "y": 120,
+          "floor": 0,
+          "representation": "building",
+          "zone": 2
+        },
+        {
+          "id": "ARK-009",
+          "x": 85,
+          "y": 300,
+          "floor": -1,
+          "representation": "interior_or_wing",
+          "zone": 3
+        },
+        {
+          "id": "ARK-013",
+          "x": 170,
+          "y": 300,
+          "floor": 0,
+          "representation": "building",
+          "zone": 3
+        },
+        {
+          "id": "ARK-014",
+          "x": 240,
+          "y": 300,
+          "floor": 0,
+          "representation": "building",
+          "zone": 3
+        },
+        {
+          "id": "ARK-015",
+          "x": 170,
+          "y": 380,
+          "floor": 1,
+          "representation": "interior_or_wing",
+          "zone": 3
+        },
+        {
+          "id": "ARK-016",
+          "x": 170,
+          "y": 460,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 3
+        },
+        {
+          "id": "ARK-017",
+          "x": 85,
+          "y": 530,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 3
+        },
+        {
+          "id": "ARK-018",
+          "x": 240,
+          "y": 460,
+          "floor": 1,
+          "representation": "interior_or_wing",
+          "zone": 3
+        },
+        {
+          "id": "ARK-019",
+          "x": 240,
+          "y": 530,
+          "floor": 1,
+          "representation": "interior_or_wing",
+          "zone": 3
+        },
+        {
+          "id": "ARK-020",
+          "x": 170,
+          "y": 580,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 3
+        },
+        {
+          "id": "ARK-002",
+          "x": 755,
+          "y": 285,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-003",
+          "x": 900,
+          "y": 285,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-028",
+          "x": 755,
+          "y": 365,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-029",
+          "x": 900,
+          "y": 365,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-030",
+          "x": 755,
+          "y": 445,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-031",
+          "x": 900,
+          "y": 445,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-032",
+          "x": 755,
+          "y": 520,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-033",
+          "x": 900,
+          "y": 520,
+          "floor": 1,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-034",
+          "x": 755,
+          "y": 575,
+          "floor": -1,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-035",
+          "x": 825,
+          "y": 575,
+          "floor": -1,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-036",
+          "x": 900,
+          "y": 575,
+          "floor": -1,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-052",
+          "x": 825,
+          "y": 365,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 4
+        },
+        {
+          "id": "ARK-001",
+          "x": 440,
+          "y": 810,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 5
+        },
+        {
+          "id": "ARK-021",
+          "x": 100,
+          "y": 720,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 5
+        },
+        {
+          "id": "ARK-022",
+          "x": 100,
+          "y": 810,
+          "floor": 0,
+          "representation": "building",
+          "zone": 5
+        },
+        {
+          "id": "ARK-023",
+          "x": 180,
+          "y": 810,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 5
+        },
+        {
+          "id": "ARK-048",
+          "x": 180,
+          "y": 720,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 5
+        },
+        {
+          "id": "ARK-059",
+          "x": 100,
+          "y": 905,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 5
+        },
+        {
+          "id": "ARK-063",
+          "x": 260,
+          "y": 900,
+          "floor": 2,
+          "representation": "outdoor_site",
+          "zone": 5
+        },
+        {
+          "id": "ARK-024",
+          "x": 720,
+          "y": 720,
+          "floor": 0,
+          "representation": "building",
+          "zone": 6
+        },
+        {
+          "id": "ARK-025",
+          "x": 885,
+          "y": 720,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 6
+        },
+        {
+          "id": "ARK-037",
+          "x": 720,
+          "y": 810,
+          "floor": 2,
+          "representation": "building",
+          "zone": 6
+        },
+        {
+          "id": "ARK-053",
+          "x": 885,
+          "y": 810,
+          "floor": 3,
+          "representation": "building",
+          "zone": 6
+        },
+        {
+          "id": "ARK-056",
+          "x": 720,
+          "y": 900,
+          "floor": 0,
+          "representation": "outdoor_site",
+          "zone": 6
+        },
+        {
+          "id": "ARK-076",
+          "x": 885,
+          "y": 900,
+          "floor": 0,
+          "representation": "interior_or_wing",
+          "zone": 6
+        }
+      ]
+    }
+  ],
+  "elevationBands": {
+    "kronhuegel": [
+      110,
+      150
+    ],
+    "arkanum": [
+      80,
+      120
+    ],
+    "hain": [
+      60,
+      95
+    ],
+    "tempel": [
+      55,
+      80
+    ],
+    "steinbezirk": [
+      30,
+      60
+    ],
+    "gildenring": [
+      25,
+      45
+    ],
+    "messing": [
+      10,
+      35
+    ],
+    "gosse": [
+      3,
+      20
+    ],
+    "hafen": [
+      0,
+      8
+    ]
+  },
+  "hydrologyDraft": {
+    "lake": {
+      "id": "ARK-001",
+      "depth_m": 30,
+      "localCenter": [
+        440,
+        810
+      ],
+      "localRadius": [
+        135,
+        105
+      ],
+      "surfaceElevation_m": null
+    },
+    "status": "schematic; verify drainage and actual elevations before navigation"
+  }
 }
