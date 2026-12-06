@@ -72,3 +72,5 @@ assert(!api.select({district:'gildenring',state:api.syncState({}, {casinoKnown:t
  assert.equal(s('Ich erkunde die Stadt').length,4);
  for(const l of registry.locations){const ctx={district:l.district,kind:'free',text:l.id,mature:true,mapDiscovery:{[l.id]:'visited'}};const found=api.selectDemand(ctx).some(x=>x.id===l.id&&x.k===1);assert.equal(found,l.visibility==='public'&&l.revealMode!=='event',l.id);}
 }
+
+require('./map-projection.cjs');

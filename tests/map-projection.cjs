@@ -1,0 +1,40 @@
+'use strict';
+const assert=require('node:assert/strict');
+require('../data/locations/map-reveal.js');
+const {project}=require('../data/locations/map-projection.js');
+const registry=require('../data/locations/registry.json');
+const initial=project({},{});
+assert.equal(initial.markers.length,6);
+assert.equal(initial.hints.length,0);
+assert.deepEqual(initial.markers.map(x=>x.id).sort(),registry.locations.filter(x=>x.revealMode==='initial').map(x=>x.id).sort());
+assert(project({'ARK-013':'rumored'},{},{scope:'ARK-010'}).hints.some(x=>x.id==='ARK-013'&&!('x' in x)));
+assert(!project({'ARK-013':'rumored'},{},{scope:'ARK-010'}).markers.some(x=>x.id==='ARK-013'));
+assert(project({'ARK-013':'visited'},{},{scope:'ARK-010'}).markers.some(x=>x.id==='ARK-013'));
+assert(!project({'ARK-013':'visited'},{},{}).markers.some(x=>x.id==='ARK-013'));
+assert(!project({'TIE-027':'visited'},{},{scope:'depth',floor:-2}).markers.length);
+assert(project({'TIE-027':'discovered'},{knowledge:{discovered:['TIE-027'],blocked:['TIE-027']}},{scope:'depth',floor:-2}).markers.some(x=>x.id==='TIE-027'&&x.blocked));
+assert(!project({'HAF-027':'visited'},{},{scope:'sea'}).markers.length);
+assert(project({'HAF-027':'visited'},{},{scope:'sea'}).hints.some(x=>x.id==='HAF-027'));
+assert(!project({'GIL-053':'visited'},{knowledge:{discovered:['GIL-053']}},{scope:'city',floor:-1}).markers.some(x=>x.id==='GIL-053'));
+assert(project({'GIL-053':'visited'},{mature:true,knowledge:{discovered:['GIL-053']}},{scope:'city',floor:-1}).markers.some(x=>x.id==='GIL-053'));
+assert(!project({}, {}, {scope:'invalid'}).markers.length);
+console.log('Map projection regression passed');
+
+const ui=require('../data/locations/map-ui.js');
+const fs=require('node:fs'),path=require('node:path');
+for(const scope of ['city','KRH-002','ARK-010','depth','sea'])for(const floor of [-3,-2,-1,0,1,2,3])for(const zoom of [1,1.5,2,2.5]){
+ const raw=Object.freeze({'ARK-013':'visited','TIE-027':'visited'});
+ const html=ui.render(raw,Object.freeze({}),ui.normalize({scope,floor,zoom}));
+ assert(html.includes('data-geo-panel')&&!html.includes('NaN')&&!html.includes('TIE-027'));
+ assert.equal(raw['ARK-013'],'visited');
+}
+assert.equal((ui.render({}, {},{}).match(/<g data-geo-pick=/g)||[]).length,6);
+assert(!ui.render({'GIL-053':'visited'},{mature:true},{scope:'city',floor:-1}).includes('GIL-053'));
+assert(!ui.render({'ARK-013':'rumored'},{},{scope:'ARK-010'}).includes('<g data-geo-pick="ARK-013"'));
+assert(ui.render({'ARK-013':'rumored'},{},{scope:'ARK-010'}).includes('data-geo-pick="ARK-013"'));
+assert(ui.render({'ARK-013':'visited'},{},{scope:'ARK-010',selected:'ARK-013',zoom:2}).includes('<strong>Turmbibliothek</strong>'));
+const host=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
+for(const name of ['map-ui.js','map-projection.js']){assert(host.includes(name));assert(sw.includes(name));}
+assert(host.includes('${geoExplorationPanel()}'));
+for(const m of host.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new Function(m[1]);
+console.log('Exploration map UI regression passed');
