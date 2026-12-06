@@ -47,14 +47,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
           for attempt in $(seq 1 30); do
-            observed=$(curl --max-time 15 -fsS -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' "${SITE%/}/version.json?verify=$GITHUB_SHA-$attempt" | python3 -c 'import json,sys; print(json.load(sys.stdin)["build"])' 2>/dev/null) || observed=unavailable
-            echo "Attempt $attempt: expected $GITHUB_SHA, observed $observed"
-            if [[ "$observed" == "$GITHUB_SHA" ]]; then
-              echo "Published release matches $GITHUB_SHA"
+            suffix="?verify=$GITHUB_SHA-$attempt"
+            if curl --max-time 15 -fsS -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' "${SITE%/}/version.json$suffix" -o "$tmp/version.json" &&
+               curl --max-time 30 -fsS -H 'Cache-Control: no-cache' "${SITE%/}/index.html$suffix" -o "$tmp/index.html" &&
+               curl --max-time 15 -fsS -H 'Cache-Control: no-cache' "${SITE%/}/sw.js$suffix" -o "$tmp/sw.js" &&
+               python3 -c 'import json,os,sys,pathlib; p=pathlib.Path(sys.argv[1]); s=os.environ["GITHUB_SHA"]; q=chr(39); observed=json.loads((p/"version.json").read_text())["build"]; print("Expected",s,"observed",observed); sys.exit(not (observed==s and ("window.VC_BUILD="+q+s+q) in (p/"index.html").read_text() and ("const V="+q+"vc-"+s+q) in (p/"sw.js").read_text()))' "$tmp"; then
+              echo "All three published release files match $GITHUB_SHA"
               exit 0
             fi
+            echo "Attempt $attempt: release files inconsistent or unavailable"
             sleep 10
           done
-          echo "Published version could not be verified"
+          echo "Published release files could not be verified"
           exit 1
