@@ -1,5 +1,5 @@
 {
-  "version": "0.18",
+  "version": "0.19",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -1195,7 +1195,7 @@
       ]
     }
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open. V0.12 four engineered road alignment proposals meet target design grades; footprint clearance and cut/fill pending. Nine drainage catchments and five distinct water systems defined; no navigable or secret routes added. No engine changes. V0.13 schematic building footprints, parcel margins, entrance candidates and conflict inventory; campus estate envelopes not treated as solid buildings. No navigation or engine changes. V0.14 local obstacle avoidance for road and entrance planning; remaining geometric conflicts explicitly retained, no site relocation or navigation release. V0.15 palace campus floor topology, schematic room envelopes and controlled vertical links; no travel release or engine changes. V0.16 academy campus floor topology, independent house access, controlled vertical links and lake shore planning; geometry review remains, no travel release or engine changes. V0.17 underground conditional topology across three levels; secret routes remain private, flood and war restrictions retained; no navigation release or engine changes. V0.18 maritime topology with harbor interface, two fixed offshore destinations and one mobile encounter; no automatic travel or secret links; engine unchanged.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open. V0.12 four engineered road alignment proposals meet target design grades; footprint clearance and cut/fill pending. Nine drainage catchments and five distinct water systems defined; no navigable or secret routes added. No engine changes. V0.13 schematic building footprints, parcel margins, entrance candidates and conflict inventory; campus estate envelopes not treated as solid buildings. No navigation or engine changes. V0.14 local obstacle avoidance for road and entrance planning; remaining geometric conflicts explicitly retained, no site relocation or navigation release. V0.15 palace campus floor topology, schematic room envelopes and controlled vertical links; no travel release or engine changes. V0.16 academy campus floor topology, independent house access, controlled vertical links and lake shore planning; geometry review remains, no travel release or engine changes. V0.17 underground conditional topology across three levels; secret routes remain private, flood and war restrictions retained; no navigation release or engine changes. V0.18 maritime topology with harbor interface, two fixed offshore destinations and one mobile encounter; no automatic travel or secret links; engine unchanged. V0.19 cross-layer structural audit; release blockers explicit; no engine changes.",
   "districtBounds": [
     {
       "district": "hain",
@@ -19605,6 +19605,288 @@
       "entrancesChanged": 22,
       "method": "obstacle corner visibility graph with bounded local detours; footprint corridor recheck",
       "remaining": []
+    }
+  },
+  "geographyAudit": {
+    "version": "0.1",
+    "registryVersion": "2.4",
+    "sourceGeographyVersion": "0.18",
+    "status": "structural_pass_not_navigation_release",
+    "counts": {
+      "registry": 445,
+      "placements": 445,
+      "ordinary": 408,
+      "secret": 29,
+      "review": 8,
+      "graphs": 6,
+      "nodes": 284,
+      "edges": 293
+    },
+    "checks": [
+      {
+        "name": "registry coverage and uniqueness",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "known site IDs",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "ordinary layer privacy",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "private classifications",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "review classifications",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "finite fixed coordinates",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "surface node uniqueness",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "surface edge references",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "surface connectivity",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "surface graph secrecy",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "surface no navigation release",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "KRH-002 node uniqueness",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "KRH-002 edge references",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "KRH-002 connectivity",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "KRH-002 graph secrecy",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "KRH-002 no navigation release",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "ARK-010 node uniqueness",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "ARK-010 edge references",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "ARK-010 connectivity",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "ARK-010 graph secrecy",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "ARK-010 no navigation release",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "depth node uniqueness",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "depth edge references",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "depth connectivity",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "depth graph secrecy",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "depth no navigation release",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "sea node uniqueness",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "sea edge references",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "sea connectivity",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "sea graph secrecy",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "sea no navigation release",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "harbor node uniqueness",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "harbor edge references",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "harbor connectivity",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "harbor graph secrecy",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "harbor no navigation release",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "building conflicts",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "campus footprint conflicts",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "academy water crossings",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "road design grades",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "private routes not navigable",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "war rule preservation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "initial visibility safe",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "mobile encounter no fixed pin",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "blockers": [
+      {
+        "id": "GEO-01",
+        "issue": "Campus and underground edges are topological proposals, not surveyed corridors."
+      },
+      {
+        "id": "GEO-02",
+        "issue": "Surface intermediate slopes, cut/fill, bridge clearance and hydrology capacities not verified."
+      },
+      {
+        "id": "GEO-03",
+        "issue": "Eight review sites remain unpublished and Branns Esse district provisional."
+      },
+      {
+        "id": "GEO-04",
+        "issue": "Private connections lack approved geometry and travel authorization."
+      },
+      {
+        "id": "GEO-05",
+        "issue": "Player projection and DM access enforcement not implemented or runtime tested."
+      },
+      {
+        "id": "GEO-06",
+        "issue": "Maritime scale, depth, travel time and access rules unresolved."
+      },
+      {
+        "id": "GEO-07",
+        "issue": "Building footprints are placeholders, not final architecture."
+      }
+    ],
+    "initialPublicSiteIds": [
+      "KRH-002",
+      "ARK-010",
+      "GIL-001",
+      "KIR-004",
+      "HAF-004",
+      "HAF-007"
+    ],
+    "release": {
+      "planning": true,
+      "navigation": false,
+      "playerProjection": false,
+      "dmRuntime": false
     }
   }
 }
