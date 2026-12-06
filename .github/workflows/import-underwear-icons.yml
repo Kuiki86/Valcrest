@@ -1,0 +1,61 @@
+name: Import underwear inventory icons
+on:
+  push:
+    branches: ['assets/underwear-item-icons']
+    paths: ['.github/workflows/import-underwear-icons.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - run: |
+          python - <<'PY'
+          import zipfile,re,io,json
+          from pathlib import Path
+          from PIL import Image
+          p=Path('index.html')
+          s=p.read_text()
+          mapping={}
+          with zipfile.ZipFile('asset_uploads/Valcrest_Unterwaesche_Itemrenders_mit_Integrationsprompt.zip') as z:
+              assert z.testzip() is None
+              for n in z.namelist():
+                  if not re.fullmatch(r'item_.*\.png',Path(n).name):continue
+                  k=Path(n).stem[5:]
+                  k=re.sub(r'^g\d_\d+_','',k)
+                  k={'basis_riemen':'riemchen','crop_top_schwarz':'crop'}.get(k,k)
+                  assert re.search(r"\['"+re.escape(k)+r"','",s),k
+                  key='uw_'+k
+                  assert key not in mapping
+                  b=z.read(n)
+                  im=Image.open(io.BytesIO(b))
+                  assert im.format=='PNG' and im.width==im.height
+                  im.load()
+                  dest=Path('assets/clothing/items')/(key+'.webp')
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  assert not dest.exists()
+                  im.save(dest,lossless=True)
+                  mapping[key]=str(dest)
+          assert len(mapping)==24
+          mapping['unter_leinen']=mapping['uw_standard']
+          anchor='function itemPic(def){'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,'const VC_UW_ITEM_ICONS='+json.dumps(mapping,separators=(',',':'))+';\n'+anchor)
+          old="return(g==='w'&&window.VC_ASSETS?.uw[def])"
+          assert s.count(old)==1
+          s=s.replace(old,"return(g==='w'&&VC_UW_ITEM_ICONS[def])||(g==='w'&&window.VC_ASSETS?.uw[def])")
+          old="itemPic(i.def).replace('/clothing/alpha/','/clothing/shop/')"
+          assert s.count(old)==1
+          s=s.replace(old,"itemPic(i.def).replace('/clothing/alpha/','/clothing/shop/')")
+          old="p=uw?uw.replace('/clothing/alpha/','/clothing/shop/'):d.k==='unter'?itemPic(it.def)"
+          assert s.count(old)==1
+          s=s.replace(old,"p=uw?itemPic(it.def)?.replace('/clothing/alpha/','/clothing/shop/'):d.k==='unter'?itemPic(it.def)")
+          p.write_text(s)
+          print(json.dumps(mapping,indent=2))
+          PY
+      - run: |
+          git add assets/clothing/items index.html
+          git -c user.name="Valcrest asset importer" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Use dedicated underwear item icons in inventory and shop"
+          git push origin HEAD:assets/underwear-item-icons
