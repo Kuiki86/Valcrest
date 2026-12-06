@@ -45,9 +45,9 @@ async function run(name,engine,options){
   offline=false;
   release=1;
   assert.equal(JSON.parse(await read('/version.json')).build,builds[1]);
-  await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();});
+  await page.evaluate(async()=>{window.__oldController=navigator.serviceWorker.controller;const r=await navigator.serviceWorker.getRegistration();await r.update();});
   await page.waitForFunction(async key=>(await caches.keys()).includes(key)&&!(await caches.keys()).includes('vc-'+ 'a'.repeat(40)),'vc-'+builds[1]);
-  await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration();return r.active?.state==='activated'&&!r.installing&&!r.waiting;});
+  await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration();return r.active?.state==='activated'&&!r.installing&&!r.waiting&&navigator.serviceWorker.controller===r.active&&navigator.serviceWorker.controller!==window.__oldController;});
   assert.equal(await read('/img/test.webp'),'asset-1');
   assert.equal(await read('/data/pz.js'),'asset-1');
   offline=true;
