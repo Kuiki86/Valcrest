@@ -1344,7 +1344,7 @@ nav.tabs button.on .vc-nav-glyph{color:#f3db9f}
 .vc-qa3-icon{object-fit:contain;flex:none;pointer-events:none}
 nav.tabs button .vc-qa3-icon{width:36px;height:36px;border:0!important;background:none!important;border-radius:0!important}
 .vc-action-group .vc-qa3-icon{width:36px;height:36px}
-.compose button[data-a="free"]{background:transparent url('assets/ui_v2/imported/qa3/button_send.webp') center/100% 100% no-repeat!important;border:0!important;border-image:none!important;box-shadow:none!important;border-radius:0!important;color:#f1d8a2!important;padding:12px 19px!important;min-width:100px;min-height:44px}
+.compose button[data-a="free"]{min-width:100px;min-height:44px}
 .compose button[data-a="free"]:focus-visible{outline:2px solid #79d8d8!important;outline-offset:2px}
 .compose button[data-a="free"]:hover{filter:brightness(1.12)}
 </style>
@@ -1358,25 +1358,23 @@ nav.tabs button .vc-qa3-icon{width:36px;height:36px;border:0!important;backgroun
 @media(forced-colors:active){#modal:not(.tut) .box button:is(.pri,.ghost):focus-visible{outline:2px solid Highlight!important;outline-offset:2px}}
 </style>
 <script defer src="data/ui-frame-glimmer.js" data-vc-release-source></script>
-<style id="vc-qa5-unified-button-skin" data-vc-release-source>
+<style id="vc-ui23-action-system" data-vc-release-source>
+/* UI 2.3.1: action presentation, in existing cascade order. */
 /* QA6: restore restrained QA2 controls; reserve ornament for key actions. */
-:root{--vc-ornate-button:url('assets/ui_v2/imported/qa3/button_send.webp');--vc-qa2-primary:url('assets/ui_v2/imported/filigran-qa2/button_primary.webp');--vc-qa2-secondary:url('assets/ui_v2/imported/filigran-qa2/button_secondary.webp')}
+:root{--vc-ornate-button:url('assets/ui_v2/imported/qa3/button_send.webp')}
 html body #app button:is([data-a="free"],[data-a="editSp"],[data-a="bSave"]){
  background:transparent var(--vc-ornate-button) center/100% 100% no-repeat!important;
  border:0!important;border-image:none!important;box-shadow:none!important;border-radius:0!important;color:#f1dfb8!important;padding:12px 20px;min-height:44px;
 }
 html body #app .compose button[data-a="free"]{min-width:110px;padding:12px 20px!important}
-</style>
-<style id="vc-selection-clear-width" data-vc-release-source>
+
 html body #app .vc-selection-actions button[data-a="vcClearSelection"]{display:block;width:50%;max-width:50%;min-width:0;margin-inline:auto;box-sizing:border-box;align-self:center}
-</style>
-<style id="vc-story-compact-actions" data-vc-release-source>
+
 /* Keep story shortcuts compact even when only one action is available. */
 #app .vc-action-group .tbar2{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
 #app .vc-action-group .tbar2>button.tb{flex:0 1 auto;width:auto;min-width:100px;max-width:100%;min-height:44px;padding:8px 14px;box-sizing:border-box}
 #app .vc-action-group .tbar2>button.tb .vc-qa3-icon{width:28px;height:28px}
-</style>
-<style id="vc-selection-compact-actions" data-vc-release-source>
+
 html body #app .vc-inline-item .row:has(>button){justify-content:center;align-items:center}
 html body #app .vc-inline-item .row>button{flex:0 1 auto!important;width:auto!important;max-width:100%;min-width:0;align-self:center}
 html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
