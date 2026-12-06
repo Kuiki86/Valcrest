@@ -1,0 +1,27 @@
+{
+  "status": "DEFERRED_EXPANSION",
+  "reason": "Excluded from base catalog by project owner; ID reserved. No runtime registration or acquisition.",
+  "item": {
+    "id": "IX-D07",
+    "author_id": "D07",
+    "name": "Zwillingsseelen",
+    "rarity": "Legendär",
+    "size": "2*1x1",
+    "price_gold": "80",
+    "effects": "Zwei individuelle Kristalle als Paar; orthogonal angrenzende magische Items je Zwilling +2% Wirkung je Manhattan-Distanz zwischen Zwillingen max20%; Feuer an einem/Frost am anderen besondere Resonanz (Wirkung offen); einzelner Zwilling inaktiv.",
+    "art_direction": "Zwei identische violette Kristalle mit komplementärem Licht",
+    "asset_id": "item-ix-d07",
+    "filename": "item-ix-d07.webp",
+    "status": "DESIGN_KONSOLIDIERT_HOST_OFFEN",
+    "graphic_status": "VORHANDEN",
+    "rarityIndex": 4,
+    "priceCopper": 40000,
+    "rectangularFootprint": null,
+    "graphic": {
+      "archiveMember": "Assets/item-ix-d07.webp",
+      "source": "canonical-zip"
+    },
+    "runtimeStatus": "BLOCKED_HOST_EFFECTS",
+    "acquisitionEnabled": false
+  }
+}
