@@ -1,0 +1,56 @@
+name: Import verified additional RC11 items
+on:
+  push:
+    branches: ['assets/rc11-additional-item-import']
+    paths: ['.github/workflows/import-rc11-additional-items.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Validate and register 54 exact item IDs
+        run: |
+          python - <<'PY'
+          import zipfile, re, json, io
+          from pathlib import Path
+          from PIL import Image
+          html=Path('index.html')
+          s=html.read_text()
+          m=re.search(r'const IMGS=new Set\(/\*IMGS\*/(\[.*?\])/\*END\*/\)',s)
+          assert m
+          keys=json.loads(m[1])
+          bp=s.split('const BP2={',1)[1].split('const BP2POOL=',1)[0]
+          ua=s.split('const UAB={',1)[1].split('};',1)[0]
+          ids=[f'bp_s{i:02d}' for i in range(5,31)]+[f'bp_h{i:02d}' for i in range(1,13)]+[f'ua{i:02d}' for i in range(1,17)]
+          pending={}
+          for archive,subset in [('asset_uploads/Valcrest_RC11_Upload_01_Itemgrafiken.zip',ids[:32]),('Valcrest_RC11_Atlas01-06_24_Items.zip',ids[32:])]:
+              with zipfile.ZipFile(archive) as z:
+                  assert z.testzip() is None
+                  for id in subset:
+                      assert re.search(r'\b'+(id[3:] if id.startswith('bp_') else id.upper())+r'\s*:',bp if id.startswith('bp_') else ua),id
+                      key='item_'+id
+                      name=key+'.webp'
+                      matches=[n for n in z.namelist() if n.rsplit('/',1)[-1].lower()==name]
+                      assert len(matches)==1,(name,matches)
+                      b=z.read(matches[0])
+                      with Image.open(io.BytesIO(b)) as im:
+                          assert im.format=='WEBP' and im.width==im.height and im.width>=128,(name,im.size)
+                          im.load()
+                      dest=Path('img')/name
+                      assert not dest.exists() or dest.read_bytes()==b,dest
+                      pending[dest]=b
+                      if key not in keys: keys.append(key)
+          assert len(pending)==54
+          for dest,b in pending.items(): dest.write_bytes(b)
+          html.write_text(s[:m.start(1)]+json.dumps(keys,separators=(',',':'),ensure_ascii=False)+s[m.end(1):])
+          print('Validated and registered 54 exact item images; robe variants excluded pending semantic mapping')
+          PY
+      - name: Commit to review branch
+        run: |
+          git add img/item_bp_*.webp img/item_ua*.webp index.html
+          git diff --cached --quiet && exit 0
+          git -c user.name="Valcrest asset importer" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Import 54 verified synergy, hextech and unique item images"
+          git push origin HEAD:assets/rc11-additional-item-import
