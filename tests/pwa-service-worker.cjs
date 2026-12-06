@@ -32,6 +32,8 @@ async function run(name,engine,options){
   await page.goto(origin+'/index.html');
   await page.evaluate(async()=>{await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  const workerBuild=()=>page.evaluate(()=>new Promise((resolve,reject)=>{const channel=new MessageChannel();const timer=setTimeout(()=>reject(Error('worker build handshake timeout')),5000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};navigator.serviceWorker.controller.postMessage('VC_BUILD_QUERY',[channel.port2]);}));
+  assert.equal(await workerBuild(),'vc-'+builds[0]);
   const read=p=>page.evaluate(async p=>{const r=await fetch(p);if(!r.ok)throw Error('HTTP '+r.status);return r.text();},p);
   assert.equal(await read('/data/pz.js'),'asset-0');
   assert.equal(await read('/img/test.webp'),'asset-0');
@@ -48,7 +50,10 @@ async function run(name,engine,options){
   await page.evaluate(async()=>{window.__oldController=navigator.serviceWorker.controller;const r=await navigator.serviceWorker.getRegistration();await r.update();});
   await page.waitForFunction(async key=>(await caches.keys()).includes(key)&&!(await caches.keys()).includes('vc-'+ 'a'.repeat(40)),'vc-'+builds[1]);
   await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration();return r.active?.state==='activated'&&!r.installing&&!r.waiting&&navigator.serviceWorker.controller===r.active&&navigator.serviceWorker.controller!==window.__oldController;});
-  assert.equal(await read('/img/test.webp'),'asset-1');
+  assert.equal(await workerBuild(),'vc-'+builds[1]);
+  const media=await read('/img/test.webp');
+  if(media!=='asset-1')console.error('Media diagnostic',JSON.stringify({media,hits:[...hits],cache:await page.evaluate(async()=>{const out={};for(const key of await caches.keys()){const cache=await caches.open(key);const hit=await cache.match('/img/test.webp');out[key]=hit?await hit.text():null;}return out;})}));
+  assert.equal(media,'asset-1');
   assert.equal(await read('/data/pz.js'),'asset-1');
   offline=true;
   await page.reload({waitUntil:'domcontentloaded'});
