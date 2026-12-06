@@ -1,0 +1,396 @@
+{
+  "wave": 5,
+  "items": [
+    {
+      "id": "A01",
+      "name": "Arkaner Akkumulator",
+      "priceCopper": 6000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "contract": "Elementarkombination erzeugt Ladung (max 3, Element speichern); je Ladung 1 Manaersatz für Hextech; alle 3 gemeinsam entladen: Mehrheitsstatus, bei drei verschiedenen zufällig; Resistenz gilt."
+    },
+    {
+      "id": "A02",
+      "name": "Überlastungsregulator",
+      "priceCopper": 7000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "contract": "Einmal/Kampf angrenzendes Modul +50% numerische Wirkung für +1 Mana; gegenüber magisches Item: +75% statt 50%."
+    },
+    {
+      "id": "A14",
+      "name": "Kryokammer",
+      "priceCopper": 4500,
+      "rarity": 2,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "contract": "Erster geeigneter Frostzauber +15 Pp Nasschance; +5 Pp Frostwiderstand."
+    },
+    {
+      "id": "A16",
+      "name": "Prismatischer Transformator",
+      "priceCopper": 27500,
+      "rarity": 4,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "contract": "Außer Kampf bekanntes Element wählen; einmal/Kampf zulässigen offensiven Hauptzauber darauf umstellen für +2 Mana; keine Fusion oder Freischaltungsumgehung."
+    },
+    {
+      "id": "A19",
+      "name": "Blutdruckgenerator",
+      "priceCopper": 10000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "contract": "Erster gegnerischer Einzelangriff mit >=8 LP Verlust gibt 2 Mana; +1 Initiative; eigene Initiative höchstens Hälfte Gegner: zwei Angriffe möglich; Zusatzangriff frühestens drei Kampfrunden nach letzter Nutzung (erste qualifizierende Runde möglich), keine rekursive Zusatzaktion."
+    },
+    {
+      "id": "A24",
+      "name": "Chronometrischer Kondensator",
+      "priceCopper": 22500,
+      "rarity": 4,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "contract": "Einmal/Kampf positiven zulässigen Effekt um eigenen Zug verlängern für 2 Mana; zusätzlich negativen Effekt um Runde verkürzen; gemeinsame Aktivierung offen, keine Hast/Extraaktionen/Unverwundbarkeit verlängern."
+    },
+    {
+      "id": "B03",
+      "name": "Exoskelett MK IV Messingkoloss",
+      "priceCopper": 42500,
+      "rarity": 4,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "contract": "+2 Stärke; erste kostenpflichtige Hextech-Aktivierung -1 Mana; vier mittige Außenports: Module +10% Wirkung, alle vier Module +20%; Kristalle je +1 max Mana max4."
+    },
+    {
+      "id": "B08",
+      "name": "Gewand des Sturmreiters",
+      "priceCopper": 17000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "contract": "+15% Blitzresistenz; +2 Initiative; nach 2 Feldern freiwilliger Bewegung nächster Blitzangriff +1W4 einmal/Kampf; erster erfolgreicher Angriff 10% +1 Bewegungspunkt."
+    },
+    {
+      "id": "B09",
+      "name": "Gewand des Bergwächters",
+      "priceCopper": 14000,
+      "rarity": 3,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "contract": "+20% Erdresistenz; +1 RK wenn vorheriger Zug ohne Bewegung; +15% Widerstand erzwungene Bewegung; angrenzende Erdfolianten je +10% Erdschilde max20."
+    },
+    {
+      "id": "B15",
+      "name": "Panzer des Falkenauges",
+      "priceCopper": 9000,
+      "rarity": 2,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "contract": "+2 Wahrnehmung; +1 Fernkampftreffer ohne angrenzenden Gegner; +10 Pp Markiert; angrenzende Munition je +1 Schaden erster Fernkampftreffer max4; ab Distanz min(5, Kampffeldseite−1), aktuell 4 auf 5×5 Trefferchance -30%, Schaden +50%."
+    },
+    {
+      "id": "B22",
+      "name": "Die Eiserne Unsterblichkeit",
+      "priceCopper": 50000,
+      "rarity": 4,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "contract": "+15% physisch; je gegnerischem Angriff mit LP-Verlust Erinnerung max5, je +3 Pp physisch; ab4 Kritimmunität, ab5 Stunimmunität und +10 Pp Zustandsresistenz."
+    },
+    {
+      "id": "B24",
+      "name": "Rüstung des ungelebten Augenblicks",
+      "priceCopper": 62500,
+      "rarity": 4,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "contract": "+2 Initiative; +20% Chronomantie; 10% neuen negativen Zustand um1 Runde kürzen; einmal/Kampf Treffer mit >=30% max LP drohendem LP-Schaden halbieren für 3 Mana, kein Weltrollback."
+    },
+    {
+      "id": "C16",
+      "name": "Würfel des unberechenbaren Schicksals",
+      "priceCopper": 30000,
+      "rarity": 4,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "contract": "Einmal/Kampf für2 Mana W6: 1 eigener1W4 Arkan; 2 eine Runde verlangsamt; 3 heilt1W4; 4 +2 Mana; 5 Schild1W6; 6 Ziel2W6 Arkan. Reduzierte Werte Vorschlag."
+    },
+    {
+      "id": "C19",
+      "name": "Kelch des letzten Atemzugs",
+      "priceCopper": 42500,
+      "rarity": 4,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "contract": "+5 max LP; +10% erhaltene Heilung; 15% einmal/Kampf tödlichen Treffer mit1 LP überleben, Ladung verbraucht, erst volle Rast lädt erneut."
+    },
+    {
+      "id": "D01",
+      "name": "Herz der Maschine",
+      "priceCopper": 47500,
+      "rarity": 4,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "contract": "+3 max Mana; verbundene Hextech +10% Wirkung, geschlossener Kreislauf +25%; dann jede dritte kostenpflichtige Aktivierung -1 Mana; nur unterschiedliche Module +2 Initiative; geheim bei direkter Nachbarschaft B03 Startschild 2W6 ohne Mana als eigene Ausnahme vom 6-Punkte-Positionspool; B03 leitet den Ring, zählt nicht als verstärkbares Modul, kein Kreislauf nötig."
+    }
+  ]
+}

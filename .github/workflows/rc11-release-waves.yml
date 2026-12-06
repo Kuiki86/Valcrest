@@ -59,6 +59,12 @@ jobs:
       - name: Merchant purchase gate before merge
         if: always()
         run: node tests/rc11-shop-purchase-regression.cjs
+      - name: Wave 5 acceptance
+        if: always()
+        run: node integration/item-expansion/rc11-wave5-acceptance.cjs
+      - name: Embedded buyer contract before merge
+        if: always()
+        run: node tests/rc11-purchase-regression.cjs
       - name: Install browser regression dependencies
         run: npm install --no-save playwright && npx playwright install --with-deps chromium
       - name: Browser smoke before merge
