@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2.1",
+  "version": "2.3",
   "status": "approved_names_pending_geography_and_audit",
   "districts": [
     {
@@ -63,7 +63,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "story"
     },
     {
       "id": "KRH-002",
@@ -74,7 +75,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "initial"
     },
     {
       "id": "KRH-003",
@@ -89,7 +91,8 @@
       "questCandidates": [
         "K07"
       ],
-      "parentCandidate": "KRH-002"
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
     },
     {
       "id": "KRH-004",
@@ -100,7 +103,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "KRH-005",
@@ -118,7 +122,8 @@
       "sceneTitleMatches": [
         "HK01-S01"
       ],
-      "parentCandidate": "KRH-004"
+      "parentCandidate": "KRH-004",
+      "revealMode": "story"
     },
     {
       "id": "KRH-006",
@@ -130,7 +135,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "parentCandidate": "KRH-004"
+      "parentCandidate": "KRH-004",
+      "revealMode": "story"
     },
     {
       "id": "KRH-007",
@@ -142,7 +148,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "KRH-004"
+      "parentCandidate": "KRH-004",
+      "revealMode": "story"
     },
     {
       "id": "KRH-008",
@@ -156,7 +163,8 @@
       "questCandidates": [
         "K01"
       ],
-      "parentCandidate": "KRH-004"
+      "parentCandidate": "KRH-004",
+      "revealMode": "secret"
     },
     {
       "id": "KRH-009",
@@ -168,7 +176,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "KRH-004"
+      "parentCandidate": "KRH-004",
+      "revealMode": "story"
     },
     {
       "id": "KRH-010",
@@ -186,7 +195,8 @@
       "sceneTitleMatches": [
         "HK03-S01"
       ],
-      "parentCandidate": "KRH-004"
+      "parentCandidate": "KRH-004",
+      "revealMode": "story"
     },
     {
       "id": "KRH-011",
@@ -198,7 +208,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "KRH-004"
+      "parentCandidate": "KRH-004",
+      "revealMode": "story"
     },
     {
       "id": "KRH-012",
@@ -216,7 +227,8 @@
       "sceneTitleMatches": [
         "HK03-S03"
       ],
-      "parentCandidate": "KRH-004"
+      "parentCandidate": "KRH-004",
+      "revealMode": "story"
     },
     {
       "id": "KRH-013",
@@ -233,7 +245,8 @@
       ],
       "sceneTitleMatches": [
         "HK05-S01"
-      ]
+      ],
+      "revealMode": "district"
     },
     {
       "id": "KRH-014",
@@ -251,7 +264,8 @@
       "sceneTitleMatches": [
         "HK06-S03"
       ],
-      "parentCandidate": "KRH-002"
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
     },
     {
       "id": "KRH-015",
@@ -272,7 +286,8 @@
         "HK01-S02",
         "HG01-S03",
         "HG08-S04"
-      ]
+      ],
+      "revealMode": "district"
     },
     {
       "id": "KRH-016",
@@ -283,7 +298,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-017",
@@ -303,7 +319,8 @@
         "HK01-S03",
         "HK09-S02"
       ],
-      "parentCandidate": "KRH-002"
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
     },
     {
       "id": "KRH-018",
@@ -321,7 +338,8 @@
       "sceneTitleMatches": [
         "HK13-S02"
       ],
-      "parentCandidate": "KRH-002"
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
     },
     {
       "id": "KRH-019",
@@ -339,7 +357,8 @@
       "sceneTitleMatches": [
         "HK04-S02"
       ],
-      "parentCandidate": "KRH-002"
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
     },
     {
       "id": "KRH-020",
@@ -356,7 +375,8 @@
       ],
       "sceneTitleMatches": [
         "HK04-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "KRH-021",
@@ -373,7 +393,8 @@
       ],
       "sceneTitleMatches": [
         "HK04-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "KRH-022",
@@ -391,7 +412,8 @@
       "sceneTitleMatches": [
         "HK08-S03"
       ],
-      "parentCandidate": "KRH-002"
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
     },
     {
       "id": "KRH-023",
@@ -409,7 +431,8 @@
       "sceneTitleMatches": [
         "HK09-S03"
       ],
-      "parentCandidate": "KRH-002"
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
     },
     {
       "id": "KRH-024",
@@ -424,7 +447,8 @@
       "questCandidates": [
         "K02"
       ],
-      "parentCandidate": "KRH-002"
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
     },
     {
       "id": "KRH-025",
@@ -436,7 +460,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "KRH-002"
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
     },
     {
       "id": "KRH-026",
@@ -454,7 +479,8 @@
       "sceneTitleMatches": [
         "HK12-S03"
       ],
-      "parentCandidate": "KRH-002"
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
     },
     {
       "id": "KRH-027",
@@ -472,7 +498,8 @@
       "sceneTitleMatches": [
         "HK13-S01"
       ],
-      "parentCandidate": "KRH-002"
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
     },
     {
       "id": "KRH-028",
@@ -486,7 +513,8 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "questCandidates": [
         "K06"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "KRH-029",
@@ -498,7 +526,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "KRH-028"
+      "parentCandidate": "KRH-028",
+      "revealMode": "story"
     },
     {
       "id": "KRH-030",
@@ -510,7 +539,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "KRH-028"
+      "parentCandidate": "KRH-028",
+      "revealMode": "story"
     },
     {
       "id": "KRH-031",
@@ -521,7 +551,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-032",
@@ -532,7 +563,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-033",
@@ -543,7 +575,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-034",
@@ -554,7 +587,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-035",
@@ -565,7 +599,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-036",
@@ -576,7 +611,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-037",
@@ -587,7 +623,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-038",
@@ -598,7 +635,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-039",
@@ -609,7 +647,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-040",
@@ -620,7 +659,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-041",
@@ -631,7 +671,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-042",
@@ -642,7 +683,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-043",
@@ -653,7 +695,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-044",
@@ -664,7 +707,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-045",
@@ -675,7 +719,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-046",
@@ -686,7 +731,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-047",
@@ -697,7 +743,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-048",
@@ -708,7 +755,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-049",
@@ -719,7 +767,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-050",
@@ -730,7 +779,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-051",
@@ -741,7 +791,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-052",
@@ -752,7 +803,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-053",
@@ -763,7 +815,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-054",
@@ -774,7 +827,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KRH-055",
@@ -785,7 +839,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-001",
@@ -798,7 +853,8 @@
       "placement": "pending",
       "depth_m": 30,
       "publicNotes": "30 Meter tiefer See auf dem Akademiegelände.",
-      "secretNotes": "Möglicher Geheimgang am Grund zu den Katakomben; Magie, Rätsel und hextechartige Mechanik."
+      "secretNotes": "Möglicher Geheimgang am Grund zu den Katakomben; Magie, Rätsel und hextechartige Mechanik.",
+      "revealMode": "story"
     },
     {
       "id": "ARK-002",
@@ -810,7 +866,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-003",
@@ -822,7 +879,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-004",
@@ -837,7 +895,8 @@
       "access": {
         "house": "glut"
       },
-      "parent": "ARK-010"
+      "parent": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-005",
@@ -852,7 +911,8 @@
       "access": {
         "house": "quell"
       },
-      "parent": "ARK-010"
+      "parent": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-006",
@@ -867,7 +927,8 @@
       "access": {
         "house": "sturm"
       },
-      "parent": "ARK-010"
+      "parent": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-007",
@@ -882,7 +943,8 @@
       "access": {
         "house": "wurzel"
       },
-      "parent": "ARK-010"
+      "parent": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-008",
@@ -897,7 +959,8 @@
       "access": {
         "house": "nacht"
       },
-      "parent": "ARK-010"
+      "parent": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-009",
@@ -911,7 +974,8 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "publicNotes": "Gedanken und Erinnerungen verstorbener Schulleiter und Professoren.",
       "parent": "ARK-010",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-010",
@@ -922,7 +986,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "initial"
     },
     {
       "id": "ARK-011",
@@ -940,7 +1005,8 @@
       "sceneTitleMatches": [
         "HN01-S01"
       ],
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-012",
@@ -952,7 +1018,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-013",
@@ -964,7 +1031,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-014",
@@ -981,7 +1049,8 @@
       ],
       "sceneTitleMatches": [
         "HN07-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-015",
@@ -999,7 +1068,8 @@
       "sceneTitleMatches": [
         "HN06-S01"
       ],
-      "parentCandidate": "ARK-013"
+      "parentCandidate": "ARK-013",
+      "revealMode": "story"
     },
     {
       "id": "ARK-016",
@@ -1017,7 +1087,8 @@
       "sceneTitleMatches": [
         "HN03-S01"
       ],
-      "parentCandidate": "ARK-013"
+      "parentCandidate": "ARK-013",
+      "revealMode": "story"
     },
     {
       "id": "ARK-017",
@@ -1034,7 +1105,8 @@
       ],
       "sceneTitleMatches": [
         "HN06-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-018",
@@ -1052,7 +1124,8 @@
       "sceneTitleMatches": [
         "HN03-S02"
       ],
-      "parentCandidate": "ARK-013"
+      "parentCandidate": "ARK-013",
+      "revealMode": "story"
     },
     {
       "id": "ARK-019",
@@ -1070,7 +1143,8 @@
       "sceneTitleMatches": [
         "HN03-S03"
       ],
-      "parentCandidate": "ARK-013"
+      "parentCandidate": "ARK-013",
+      "revealMode": "story"
     },
     {
       "id": "ARK-020",
@@ -1087,7 +1161,8 @@
       ],
       "sceneTitleMatches": [
         "HN08-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-021",
@@ -1104,7 +1179,8 @@
       ],
       "sceneTitleMatches": [
         "HN01-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-022",
@@ -1118,7 +1194,8 @@
       "visibility_basis": "existing district or story reference; placement pending",
       "questCandidates": [
         "M02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-023",
@@ -1132,7 +1209,8 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "questCandidates": [
         "M02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-024",
@@ -1150,7 +1228,8 @@
       "sceneTitleMatches": [
         "HN01-S03"
       ],
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-025",
@@ -1170,7 +1249,8 @@
         "HK10-S02",
         "HN10-S01"
       ],
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-026",
@@ -1182,7 +1262,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-027",
@@ -1194,7 +1275,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-028",
@@ -1211,7 +1293,8 @@
       ],
       "sceneTitleMatches": [
         "HN02-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-029",
@@ -1228,7 +1311,8 @@
       ],
       "sceneTitleMatches": [
         "HN09-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-030",
@@ -1245,7 +1329,8 @@
       ],
       "sceneTitleMatches": [
         "HN05-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-031",
@@ -1262,7 +1347,8 @@
       ],
       "sceneTitleMatches": [
         "HN04-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-032",
@@ -1279,7 +1365,8 @@
       ],
       "sceneTitleMatches": [
         "HN01-S04"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-033",
@@ -1296,7 +1383,8 @@
       ],
       "sceneTitleMatches": [
         "HN10-S05"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-034",
@@ -1313,7 +1401,8 @@
       ],
       "sceneTitleMatches": [
         "HN05-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-035",
@@ -1330,7 +1419,8 @@
       ],
       "sceneTitleMatches": [
         "HN06-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-036",
@@ -1349,7 +1439,8 @@
       "sceneTitleMatches": [
         "HN07-S03",
         "HK18-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-037",
@@ -1369,7 +1460,8 @@
       ],
       "sceneTitleMatches": [
         "HN08-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-038",
@@ -1381,7 +1473,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-039",
@@ -1399,7 +1492,8 @@
       "sceneTitleMatches": [
         "HN12-S03"
       ],
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-040",
@@ -1411,7 +1505,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "district"
     },
     {
       "id": "ARK-041",
@@ -1423,7 +1518,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "district"
     },
     {
       "id": "ARK-042",
@@ -1436,7 +1532,8 @@
       "placement": "pending",
       "questCandidates": [
         "M01"
-      ]
+      ],
+      "revealMode": "secret"
     },
     {
       "id": "ARK-043",
@@ -1449,7 +1546,8 @@
       "placement": "pending",
       "questCandidates": [
         "M05"
-      ]
+      ],
+      "revealMode": "secret"
     },
     {
       "id": "ARK-044",
@@ -1459,7 +1557,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "ARK-045",
@@ -1473,7 +1572,8 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "questCandidates": [
         "M08"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-046",
@@ -1484,7 +1584,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-047",
@@ -1501,7 +1602,8 @@
       ],
       "sceneTitleMatches": [
         "HN07-S05"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "ARK-048",
@@ -1512,7 +1614,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-049",
@@ -1523,7 +1626,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-050",
@@ -1534,7 +1638,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-051",
@@ -1545,7 +1650,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-052",
@@ -1556,7 +1662,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-053",
@@ -1567,7 +1674,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-054",
@@ -1577,7 +1685,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "ARK-055",
@@ -1588,7 +1697,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-056",
@@ -1599,7 +1709,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-057",
@@ -1611,7 +1722,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-058",
@@ -1622,7 +1734,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-059",
@@ -1633,7 +1746,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-060",
@@ -1644,7 +1758,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-061",
@@ -1655,7 +1770,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-062",
@@ -1665,7 +1781,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "ARK-063",
@@ -1676,7 +1793,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-064",
@@ -1687,7 +1805,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-065",
@@ -1698,7 +1817,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-066",
@@ -1709,7 +1829,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-067",
@@ -1720,7 +1841,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-068",
@@ -1731,7 +1853,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-069",
@@ -1742,7 +1865,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-070",
@@ -1753,7 +1877,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-071",
@@ -1764,7 +1889,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-072",
@@ -1775,7 +1901,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-073",
@@ -1786,7 +1913,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "ARK-074",
@@ -1797,7 +1925,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "secret"
     },
     {
       "id": "ARK-075",
@@ -1809,7 +1938,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "ARK-076",
@@ -1821,7 +1951,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "ARK-010"
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "MES-001",
@@ -1844,7 +1975,8 @@
         "HG08-S03",
         "HG12-S01"
       ],
-      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
+      "revealMode": "story"
     },
     {
       "id": "MES-002",
@@ -1861,7 +1993,8 @@
       ],
       "sceneTitleMatches": [
         "HG12-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "MES-003",
@@ -1878,7 +2011,8 @@
       ],
       "sceneTitleMatches": [
         "HG12-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "MES-004",
@@ -1895,7 +2029,8 @@
       ],
       "sceneTitleMatches": [
         "HG12-S04"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "MES-005",
@@ -1906,7 +2041,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "district"
     },
     {
       "id": "MES-006",
@@ -1917,7 +2053,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "MES-007",
@@ -1928,7 +2065,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-008",
@@ -1939,7 +2077,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-009",
@@ -1950,7 +2089,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-010",
@@ -1961,7 +2101,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-011",
@@ -1972,7 +2113,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-012",
@@ -1982,7 +2124,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "pending"
     },
     {
       "id": "MES-013",
@@ -1993,7 +2136,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-014",
@@ -2004,7 +2148,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "district"
     },
     {
       "id": "MES-015",
@@ -2015,7 +2160,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-016",
@@ -2026,7 +2172,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-017",
@@ -2037,7 +2184,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-018",
@@ -2048,7 +2196,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-019",
@@ -2059,7 +2208,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-020",
@@ -2070,7 +2220,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-021",
@@ -2081,7 +2232,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-022",
@@ -2092,7 +2244,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-023",
@@ -2103,7 +2256,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-024",
@@ -2114,7 +2268,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-025",
@@ -2125,7 +2280,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-026",
@@ -2136,7 +2292,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-027",
@@ -2147,7 +2304,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-028",
@@ -2158,7 +2316,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-029",
@@ -2169,7 +2328,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-030",
@@ -2180,7 +2340,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-031",
@@ -2191,7 +2352,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-032",
@@ -2202,7 +2364,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-033",
@@ -2213,7 +2376,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "MES-034",
@@ -2224,7 +2388,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-001",
@@ -2234,7 +2399,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "initial"
     },
     {
       "id": "GIL-002",
@@ -2245,7 +2411,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "district"
     },
     {
       "id": "GIL-003",
@@ -2256,7 +2423,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "GIL-004",
@@ -2267,7 +2435,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "GIL-005",
@@ -2278,7 +2447,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "GIL-006",
@@ -2289,7 +2459,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "GIL-007",
@@ -2300,7 +2471,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "district"
     },
     {
       "id": "GIL-008",
@@ -2317,7 +2489,8 @@
       ],
       "sceneTitleMatches": [
         "HN12-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GIL-009",
@@ -2334,7 +2507,8 @@
       ],
       "sceneTitleMatches": [
         "HN12-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GIL-010",
@@ -2353,7 +2527,8 @@
       "sceneTitleMatches": [
         "HK06-S01",
         "HG04-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GIL-011",
@@ -2370,7 +2545,8 @@
       ],
       "sceneTitleMatches": [
         "HK05-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GIL-012",
@@ -2387,7 +2563,8 @@
       ],
       "sceneTitleMatches": [
         "HG04-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GIL-013",
@@ -2404,7 +2581,8 @@
       ],
       "sceneTitleMatches": [
         "HG04-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GIL-014",
@@ -2415,7 +2593,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-015",
@@ -2432,7 +2611,8 @@
       ],
       "sceneTitleMatches": [
         "HG13-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GIL-016",
@@ -2449,7 +2629,8 @@
       ],
       "sceneTitleMatches": [
         "HG13-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GIL-017",
@@ -2460,7 +2641,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-018",
@@ -2474,7 +2656,8 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "questCandidates": [
         "G02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GIL-019",
@@ -2484,7 +2667,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "GIL-020",
@@ -2501,7 +2685,8 @@
       ],
       "sceneTitleMatches": [
         "HG15-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GIL-021",
@@ -2512,7 +2697,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-022",
@@ -2523,7 +2709,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-023",
@@ -2534,7 +2721,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-024",
@@ -2545,7 +2733,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-025",
@@ -2556,7 +2745,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-026",
@@ -2567,7 +2757,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-027",
@@ -2578,7 +2769,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-028",
@@ -2589,7 +2781,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-029",
@@ -2600,7 +2793,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-030",
@@ -2611,7 +2805,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-031",
@@ -2622,7 +2817,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-032",
@@ -2633,7 +2829,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-033",
@@ -2644,7 +2841,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-034",
@@ -2655,7 +2853,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-035",
@@ -2666,7 +2865,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-036",
@@ -2677,7 +2877,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-037",
@@ -2688,7 +2889,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-038",
@@ -2699,7 +2901,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-039",
@@ -2710,7 +2913,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-040",
@@ -2721,7 +2925,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-041",
@@ -2732,7 +2937,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GIL-042",
@@ -2746,7 +2952,8 @@
       "type": "temporary_event",
       "parent": "GIL-001",
       "cadence": "monthly",
-      "notes": "Nachtmarkt mit Feuerwerk, Hextech, wilder Zauberei und Schnaps."
+      "notes": "Nachtmarkt mit Feuerwerk, Hextech, wilder Zauberei und Schnaps.",
+      "revealMode": "event"
     },
     {
       "id": "STE-001",
@@ -2762,7 +2969,8 @@
       ],
       "sceneTitleMatches": [
         "HG02-S04"
-      ]
+      ],
+      "revealMode": "district"
     },
     {
       "id": "STE-002",
@@ -2773,7 +2981,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "STE-003",
@@ -2784,7 +2993,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "district"
     },
     {
       "id": "STE-004",
@@ -2795,7 +3005,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "STE-005",
@@ -2806,7 +3017,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "STE-006",
@@ -2817,7 +3029,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "STE-007",
@@ -2828,7 +3041,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-008",
@@ -2839,7 +3053,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-009",
@@ -2850,7 +3065,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-010",
@@ -2861,7 +3077,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-011",
@@ -2871,7 +3088,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "pending"
     },
     {
       "id": "STE-012",
@@ -2881,7 +3099,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "pending"
     },
     {
       "id": "STE-013",
@@ -2891,7 +3110,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "pending"
     },
     {
       "id": "STE-014",
@@ -2902,7 +3122,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-015",
@@ -2913,7 +3134,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-016",
@@ -2924,7 +3146,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-017",
@@ -2935,7 +3158,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-018",
@@ -2946,7 +3170,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-019",
@@ -2957,7 +3182,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-020",
@@ -2968,7 +3194,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-021",
@@ -2979,7 +3206,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-022",
@@ -2990,7 +3218,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-023",
@@ -3001,7 +3230,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-024",
@@ -3012,7 +3242,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-025",
@@ -3023,7 +3254,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-026",
@@ -3034,7 +3266,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-027",
@@ -3045,7 +3278,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-028",
@@ -3056,7 +3290,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-029",
@@ -3067,7 +3302,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-030",
@@ -3078,7 +3314,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-031",
@@ -3089,7 +3326,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-032",
@@ -3100,7 +3338,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-033",
@@ -3111,7 +3350,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-034",
@@ -3122,7 +3362,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-035",
@@ -3133,7 +3374,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "STE-036",
@@ -3144,7 +3386,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-001",
@@ -3154,7 +3397,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "story"
     },
     {
       "id": "KIR-002",
@@ -3166,7 +3410,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "type": "brothel",
-      "adult": true
+      "adult": true,
+      "revealMode": "secret"
     },
     {
       "id": "KIR-003",
@@ -3176,7 +3421,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "KIR-004",
@@ -3187,7 +3433,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "initial"
     },
     {
       "id": "KIR-005",
@@ -3198,7 +3445,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "KIR-006",
@@ -3209,7 +3457,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "KIR-007",
@@ -3227,7 +3476,8 @@
       "sceneTitleMatches": [
         "HK17-S01"
       ],
-      "parentCandidate": "KIR-006"
+      "parentCandidate": "KIR-006",
+      "revealMode": "story"
     },
     {
       "id": "KIR-008",
@@ -3245,7 +3495,8 @@
       "sceneTitleMatches": [
         "HK17-S02"
       ],
-      "parentCandidate": "KIR-006"
+      "parentCandidate": "KIR-006",
+      "revealMode": "story"
     },
     {
       "id": "KIR-009",
@@ -3257,7 +3508,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "KIR-006"
+      "parentCandidate": "KIR-006",
+      "revealMode": "story"
     },
     {
       "id": "KIR-010",
@@ -3268,7 +3520,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "KIR-011",
@@ -3287,7 +3540,8 @@
       "sceneTitleMatches": [
         "HK05-S04",
         "HG05-S04"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "KIR-012",
@@ -3313,7 +3567,8 @@
         "HG10-S04",
         "HN10-S04"
       ],
-      "parentCandidate": "KIR-004"
+      "parentCandidate": "KIR-004",
+      "revealMode": "district"
     },
     {
       "id": "KIR-013",
@@ -3325,7 +3580,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "parentCandidate": "KIR-004"
+      "parentCandidate": "KIR-004",
+      "revealMode": "story"
     },
     {
       "id": "KIR-014",
@@ -3336,7 +3592,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "KIR-015",
@@ -3347,7 +3604,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "district"
     },
     {
       "id": "KIR-016",
@@ -3358,7 +3616,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-017",
@@ -3369,7 +3628,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-018",
@@ -3380,7 +3640,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-019",
@@ -3392,7 +3653,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "parentCandidate": "KIR-004"
+      "parentCandidate": "KIR-004",
+      "revealMode": "story"
     },
     {
       "id": "KIR-020",
@@ -3403,7 +3665,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-021",
@@ -3414,7 +3677,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-022",
@@ -3425,7 +3689,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-023",
@@ -3436,7 +3701,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-024",
@@ -3447,7 +3713,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-025",
@@ -3458,7 +3725,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-026",
@@ -3469,7 +3737,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-027",
@@ -3480,7 +3749,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-028",
@@ -3491,7 +3761,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-029",
@@ -3502,7 +3773,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-030",
@@ -3513,7 +3785,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-031",
@@ -3524,7 +3797,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-032",
@@ -3535,7 +3809,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-033",
@@ -3546,7 +3821,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-034",
@@ -3557,7 +3833,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-035",
@@ -3568,7 +3845,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-036",
@@ -3579,7 +3857,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-037",
@@ -3590,7 +3869,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "KIR-038",
@@ -3601,7 +3881,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "secret"
     },
     {
       "id": "GOS-001",
@@ -3631,7 +3912,8 @@
         "HG08-S01",
         "HG09-S02",
         "HG18-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-002",
@@ -3650,7 +3932,8 @@
       "sceneTitleMatches": [
         "HG01-S01",
         "HG05-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-003",
@@ -3667,7 +3950,8 @@
       ],
       "sceneTitleMatches": [
         "HG02-S05"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-004",
@@ -3686,7 +3970,8 @@
       "sceneTitleMatches": [
         "HG09-S01",
         "HG15-S01"
-      ]
+      ],
+      "revealMode": "district"
     },
     {
       "id": "GOS-005",
@@ -3705,7 +3990,8 @@
       "sceneTitleMatches": [
         "HG01-S03",
         "HG08-S04"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-006",
@@ -3722,7 +4008,8 @@
       ],
       "sceneTitleMatches": [
         "HG01-S04"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-007",
@@ -3733,7 +4020,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-008",
@@ -3750,7 +4038,8 @@
       ],
       "sceneTitleMatches": [
         "HG02-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-009",
@@ -3767,7 +4056,8 @@
       ],
       "sceneTitleMatches": [
         "HG02-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-010",
@@ -3784,7 +4074,8 @@
       ],
       "sceneTitleMatches": [
         "HG09-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-011",
@@ -3801,7 +4092,8 @@
       ],
       "sceneTitleMatches": [
         "HG09-S04"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-012",
@@ -3817,7 +4109,8 @@
       ],
       "sceneTitleMatches": [
         "HG06-S02"
-      ]
+      ],
+      "revealMode": "secret"
     },
     {
       "id": "GOS-013",
@@ -3834,7 +4127,8 @@
       ],
       "sceneTitleMatches": [
         "HG06-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-014",
@@ -3851,7 +4145,8 @@
       ],
       "sceneTitleMatches": [
         "HG09-S05"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-015",
@@ -3868,7 +4163,8 @@
       ],
       "sceneTitleMatches": [
         "HG08-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-016",
@@ -3885,7 +4181,8 @@
       ],
       "sceneTitleMatches": [
         "HG10-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-017",
@@ -3902,7 +4199,8 @@
       ],
       "sceneTitleMatches": [
         "HG10-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-018",
@@ -3919,7 +4217,8 @@
       ],
       "sceneTitleMatches": [
         "HG10-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-019",
@@ -3936,7 +4235,8 @@
       ],
       "sceneTitleMatches": [
         "HG10-S05"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-020",
@@ -3953,7 +4253,8 @@
       ],
       "sceneTitleMatches": [
         "HG11-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-021",
@@ -3972,7 +4273,8 @@
       "sceneTitleMatches": [
         "HG11-S03",
         "HN18-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-022",
@@ -3989,7 +4291,8 @@
       ],
       "sceneTitleMatches": [
         "HG15-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-023",
@@ -4005,7 +4308,8 @@
       ],
       "sceneTitleMatches": [
         "HG15-S04"
-      ]
+      ],
+      "revealMode": "secret"
     },
     {
       "id": "GOS-024",
@@ -4022,7 +4326,8 @@
       "sceneTitleMatches": [
         "HG17-S03"
       ],
-      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
+      "revealMode": "story"
     },
     {
       "id": "GOS-025",
@@ -4039,7 +4344,8 @@
       "sceneTitleMatches": [
         "HG17-S04"
       ],
-      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
+      "revealMode": "story"
     },
     {
       "id": "GOS-026",
@@ -4056,7 +4362,8 @@
       ],
       "sceneTitleMatches": [
         "HG18-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-027",
@@ -4073,7 +4380,8 @@
       ],
       "sceneTitleMatches": [
         "HG18-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "GOS-028",
@@ -4084,7 +4392,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-029",
@@ -4095,7 +4404,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-030",
@@ -4106,7 +4416,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-031",
@@ -4117,7 +4428,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "secret"
     },
     {
       "id": "GOS-032",
@@ -4128,7 +4440,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "secret"
     },
     {
       "id": "GOS-033",
@@ -4139,7 +4452,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-034",
@@ -4150,7 +4464,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-035",
@@ -4161,7 +4476,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-036",
@@ -4172,7 +4488,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-037",
@@ -4183,7 +4500,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-038",
@@ -4194,7 +4512,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-039",
@@ -4205,7 +4524,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-040",
@@ -4216,7 +4536,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-041",
@@ -4227,7 +4548,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-042",
@@ -4238,7 +4560,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-043",
@@ -4249,7 +4572,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-044",
@@ -4260,7 +4584,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-045",
@@ -4271,7 +4596,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-046",
@@ -4282,7 +4608,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-047",
@@ -4293,7 +4620,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-048",
@@ -4304,7 +4632,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "GOS-049",
@@ -4314,7 +4643,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "GOS-050",
@@ -4325,7 +4655,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "district"
     },
     {
       "id": "HAF-001",
@@ -4337,7 +4668,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "type": "brothel",
-      "adult": true
+      "adult": true,
+      "revealMode": "story"
     },
     {
       "id": "HAF-002",
@@ -4347,7 +4679,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "story"
     },
     {
       "id": "HAF-003",
@@ -4357,7 +4690,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "story"
     },
     {
       "id": "HAF-004",
@@ -4368,7 +4702,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "initial"
     },
     {
       "id": "HAF-005",
@@ -4379,7 +4714,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "district"
     },
     {
       "id": "HAF-006",
@@ -4390,7 +4726,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "HAF-007",
@@ -4401,7 +4738,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "initial"
     },
     {
       "id": "HAF-008",
@@ -4412,7 +4750,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "HAF-009",
@@ -4423,7 +4762,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-010",
@@ -4434,7 +4774,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "HAF-011",
@@ -4453,7 +4794,8 @@
       "sceneTitleMatches": [
         "HK02-S01",
         "HG03-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "HAF-012",
@@ -4472,7 +4814,8 @@
       "sceneTitleMatches": [
         "HK02-S02",
         "HG03-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "HAF-013",
@@ -4489,7 +4832,8 @@
       "sceneTitleMatches": [
         "HG03-S03"
       ],
-      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
+      "revealMode": "story"
     },
     {
       "id": "HAF-014",
@@ -4508,7 +4852,8 @@
         "HK02-S04",
         "HG03-S04"
       ],
-      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
+      "revealMode": "story"
     },
     {
       "id": "HAF-015",
@@ -4525,7 +4870,8 @@
       "sceneTitleMatches": [
         "HG03-S05"
       ],
-      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
+      "revealMode": "story"
     },
     {
       "id": "HAF-016",
@@ -4542,7 +4888,8 @@
       ],
       "sceneTitleMatches": [
         "HG17-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "HAF-017",
@@ -4559,7 +4906,8 @@
       ],
       "sceneTitleMatches": [
         "HN13-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "HAF-018",
@@ -4576,7 +4924,8 @@
       ],
       "sceneTitleMatches": [
         "HN18-S02"
-      ]
+      ],
+      "revealMode": "district"
     },
     {
       "id": "HAF-019",
@@ -4593,7 +4942,8 @@
       ],
       "sceneTitleMatches": [
         "HN18-S04"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "HAF-020",
@@ -4610,7 +4960,8 @@
       ],
       "sceneTitleMatches": [
         "HN18-S03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "HAF-021",
@@ -4621,7 +4972,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-022",
@@ -4635,7 +4987,8 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "questCandidates": [
         "A05"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "HAF-023",
@@ -4646,7 +4999,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-024",
@@ -4657,7 +5011,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-025",
@@ -4671,7 +5026,8 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "questCandidates": [
         "A03"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "HAF-026",
@@ -4687,7 +5043,8 @@
       ],
       "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
       "mapScope": "offshore",
-      "type": "quest_site"
+      "type": "quest_site",
+      "revealMode": "story"
     },
     {
       "id": "HAF-027",
@@ -4703,7 +5060,8 @@
       ],
       "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
       "mapScope": "offshore",
-      "type": "quest_site"
+      "type": "quest_site",
+      "revealMode": "story"
     },
     {
       "id": "HAF-028",
@@ -4714,7 +5072,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-029",
@@ -4725,7 +5084,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-030",
@@ -4736,7 +5096,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-031",
@@ -4747,7 +5108,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-032",
@@ -4758,7 +5120,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-033",
@@ -4769,7 +5132,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-034",
@@ -4780,7 +5144,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-035",
@@ -4791,7 +5156,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-036",
@@ -4801,7 +5167,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "HAF-037",
@@ -4812,7 +5179,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-038",
@@ -4823,7 +5191,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-039",
@@ -4834,7 +5203,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-040",
@@ -4845,7 +5215,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-041",
@@ -4856,7 +5227,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-042",
@@ -4867,7 +5239,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-043",
@@ -4878,7 +5251,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-044",
@@ -4889,7 +5263,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-045",
@@ -4900,7 +5275,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-046",
@@ -4911,7 +5287,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAF-047",
@@ -4922,7 +5299,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-001",
@@ -4933,7 +5311,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "district"
     },
     {
       "id": "HAI-002",
@@ -4944,7 +5323,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "district"
     },
     {
       "id": "HAI-003",
@@ -4955,7 +5335,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "HAI-004",
@@ -4965,7 +5346,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "pending"
     },
     {
       "id": "HAI-005",
@@ -4975,7 +5357,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "pending"
     },
     {
       "id": "HAI-006",
@@ -4985,7 +5368,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "pending"
     },
     {
       "id": "HAI-007",
@@ -4995,7 +5379,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "pending"
     },
     {
       "id": "HAI-008",
@@ -5006,7 +5391,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-009",
@@ -5017,7 +5403,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-010",
@@ -5028,7 +5415,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-011",
@@ -5039,7 +5427,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-012",
@@ -5050,7 +5439,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-013",
@@ -5061,7 +5451,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-014",
@@ -5072,7 +5463,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-015",
@@ -5083,7 +5475,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-016",
@@ -5094,7 +5487,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-017",
@@ -5105,7 +5499,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-018",
@@ -5116,7 +5511,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-019",
@@ -5127,7 +5523,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-020",
@@ -5138,7 +5535,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-021",
@@ -5149,7 +5547,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-022",
@@ -5160,7 +5559,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-023",
@@ -5171,7 +5571,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-024",
@@ -5182,7 +5583,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-025",
@@ -5193,7 +5595,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-026",
@@ -5204,7 +5607,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-027",
@@ -5215,7 +5619,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "HAI-028",
@@ -5226,7 +5631,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-001",
@@ -5240,7 +5646,8 @@
       "visibility_basis": "existing district or story reference; placement pending",
       "questCandidates": [
         "G09"
-      ]
+      ],
+      "revealMode": "district"
     },
     {
       "id": "TIE-002",
@@ -5257,7 +5664,8 @@
       ],
       "sceneTitleMatches": [
         "HG05-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "TIE-003",
@@ -5274,7 +5682,8 @@
       ],
       "sceneTitleMatches": [
         "HG16-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "TIE-004",
@@ -5291,7 +5700,8 @@
       ],
       "sceneTitleMatches": [
         "HG16-S03"
-      ]
+      ],
+      "revealMode": "secret"
     },
     {
       "id": "TIE-005",
@@ -5308,7 +5718,8 @@
       ],
       "sceneTitleMatches": [
         "HG07-S01"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "TIE-006",
@@ -5325,7 +5736,8 @@
       ],
       "sceneTitleMatches": [
         "HG07-S02"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "TIE-007",
@@ -5342,7 +5754,8 @@
       ],
       "sceneTitleMatches": [
         "HG07-S03"
-      ]
+      ],
+      "revealMode": "secret"
     },
     {
       "id": "TIE-008",
@@ -5359,7 +5772,8 @@
       ],
       "sceneTitleMatches": [
         "HG07-S04"
-      ]
+      ],
+      "revealMode": "story"
     },
     {
       "id": "TIE-009",
@@ -5370,7 +5784,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "secret"
     },
     {
       "id": "TIE-010",
@@ -5381,7 +5796,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "TIE-011",
@@ -5392,7 +5808,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "revealMode": "story"
     },
     {
       "id": "TIE-012",
@@ -5403,7 +5820,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-013",
@@ -5413,7 +5831,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "TIE-014",
@@ -5424,7 +5843,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-015",
@@ -5441,7 +5861,8 @@
       "sceneTitleMatches": [
         "HN11-S01"
       ],
-      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
+      "revealMode": "story"
     },
     {
       "id": "TIE-016",
@@ -5458,7 +5879,8 @@
       "sceneTitleMatches": [
         "HN11-S02"
       ],
-      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
+      "revealMode": "story"
     },
     {
       "id": "TIE-017",
@@ -5475,7 +5897,8 @@
       "sceneTitleMatches": [
         "HN11-S03"
       ],
-      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
+      "revealMode": "story"
     },
     {
       "id": "TIE-018",
@@ -5486,7 +5909,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-019",
@@ -5497,7 +5921,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-020",
@@ -5508,7 +5933,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-021",
@@ -5519,7 +5945,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-022",
@@ -5530,7 +5957,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-023",
@@ -5540,7 +5968,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "TIE-024",
@@ -5551,7 +5980,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-025",
@@ -5562,7 +5992,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-026",
@@ -5573,7 +6004,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-027",
@@ -5583,7 +6015,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "TIE-028",
@@ -5593,7 +6026,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "TIE-029",
@@ -5604,7 +6038,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-030",
@@ -5615,7 +6050,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-031",
@@ -5626,7 +6062,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-032",
@@ -5636,7 +6073,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "TIE-033",
@@ -5647,7 +6085,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-034",
@@ -5658,7 +6097,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-035",
@@ -5668,7 +6108,8 @@
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "revealMode": "secret"
     },
     {
       "id": "TIE-036",
@@ -5679,7 +6120,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "revealMode": "story"
     },
     {
       "id": "TIE-037",
@@ -5690,7 +6132,8 @@
       "level": -1,
       "source": "approved_conversation",
       "placement": "pending",
-      "notes": "Möglicher Zugang; nicht als bereits passierbar behandeln."
+      "notes": "Möglicher Zugang; nicht als bereits passierbar behandeln.",
+      "revealMode": "secret"
     },
     {
       "id": "TIE-038",
@@ -5701,7 +6144,8 @@
       "level": -1,
       "source": "approved_conversation",
       "placement": "pending",
-      "notes": "Verbindung des geheimen Bordells zum Hafen; Frauenschmuggel. Keine bestätigte Verbindung zu den Grauen."
+      "notes": "Verbindung des geheimen Bordells zum Hafen; Frauenschmuggel. Keine bestätigte Verbindung zu den Grauen.",
+      "revealMode": "secret"
     },
     {
       "id": "GIL-043",
@@ -5715,7 +6159,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "near": "GIL-001",
-      "publicNotes": "Kasino am Großen Platz des Handels; nur fiktive Spielwährung. Glücksspielregeln noch nicht implementiert."
+      "publicNotes": "Kasino am Großen Platz des Handels; nur fiktive Spielwährung. Glücksspielregeln noch nicht implementiert.",
+      "revealMode": "story"
     },
     {
       "id": "GIL-044",
@@ -5728,7 +6173,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "parent": "GIL-043"
+      "parent": "GIL-043",
+      "revealMode": "story"
     },
     {
       "id": "GIL-045",
@@ -5741,7 +6187,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "parent": "GIL-043"
+      "parent": "GIL-043",
+      "revealMode": "story"
     },
     {
       "id": "GIL-046",
@@ -5754,7 +6201,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "parent": "GIL-043"
+      "parent": "GIL-043",
+      "revealMode": "story"
     },
     {
       "id": "GIL-047",
@@ -5767,7 +6215,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "parent": "GIL-043"
+      "parent": "GIL-043",
+      "revealMode": "story"
     },
     {
       "id": "GIL-048",
@@ -5780,7 +6229,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "parent": "GIL-043"
+      "parent": "GIL-043",
+      "revealMode": "story"
     },
     {
       "id": "GIL-049",
@@ -5793,7 +6243,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "parent": "GIL-043"
+      "parent": "GIL-043",
+      "revealMode": "story"
     },
     {
       "id": "GIL-050",
@@ -5806,7 +6257,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "parent": "GIL-043"
+      "parent": "GIL-043",
+      "revealMode": "story"
     },
     {
       "id": "GIL-051",
@@ -5819,7 +6271,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "parent": "GIL-043"
+      "parent": "GIL-043",
+      "revealMode": "story"
     },
     {
       "id": "GIL-052",
@@ -5833,7 +6286,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "parent": "GIL-043",
-      "secretNotes": "Verbotene Wetten auf Arenakämpfe."
+      "secretNotes": "Verbotene Wetten auf Arenakämpfe.",
+      "revealMode": "secret"
     }
   ],
   "connections": [
@@ -6127,7 +6581,9 @@
     "V1.8 visibility classification is a design proposal for access; uncertain geography remains review. Story candidates are literal matches, not verified canonical scene placement.",
     "V1.9 DM selection accepts engine-owned locationKnowledge {discovered,granted,blocked}; no DM response may grant these. House membership read from existing academy save. Discovery triggers not yet wired.",
     "V2.0 deterministic saved-state sync: successful bowl opening confirms discovery of the grille; war blocks cistern and grille. No generic DM discovery trigger.",
-    "Scene title matches confirm textual reference only, not district. Parent candidates are proposed map groupings, not canonical floor plans. Offshore quest sites are not fixed urban buildings."
+    "Scene title matches confirm textual reference only, not district. Parent candidates are proposed map groupings, not canonical floor plans. Offshore quest sites are not fixed urban buildings.",
+    "Map reveal V1.0: independent persistent player map knowledge; only six initial landmarks, selected district landmarks, public/restricted completed scene title matches as hints; exact coordinates pending. Existing Goldene Ratte casino is distinct from planned Zum Goldenen Schicksal pending canon decision.",
+    "Map Reveal V1.1: district badges count confirmed known sites, not rumors. Explicit successful Red Lantern visit records visit when local and adult mode. Existing Goldene Ratte is a separate unresolved canon conflict; no alias assumed."
   ],
   "worldStateRules": [
     {

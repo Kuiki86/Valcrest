@@ -34,3 +34,12 @@ assert(!api.syncState({}, {bowlOpened:'true'}).discovered.length);
 assert(!api.syncState({}, {war:true}).discovered.length);
 assert(api.select({district:'tiefe',state:synced,text:'TIE-027'}).find(x=>x.id==='TIE-027').blocked);
 assert(html.includes('function save(){geoKnowledgeSync();'));assert(html.includes('function migrate(){persistMigrate();geoKnowledgeSync();'));
+
+{
+const reveal=require('../data/locations/map-reveal.js');
+const adult={district:'hafen',mature:true};
+assert.equal(reveal.recordVisit({},'HAF-001',adult)['HAF-001'],'visited');
+assert.equal(reveal.recordVisit({},'HAF-001',{district:'hafen'})['HAF-001'],undefined);
+assert.equal(reveal.recordVisit({},'TIE-027',{district:'tiefe',mature:true})['TIE-027'],undefined);
+assert.equal(reveal.districtSummary({'HAF-001':'rumored'},adult).hafen.rumored,1);
+}
