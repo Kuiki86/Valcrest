@@ -18,3 +18,19 @@ const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 assert(html.includes('src="data/locations/dm-context.js"'));assert(html.includes('+vioDM(a)+geoLocationDM(a)}'));
 assert(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('data/locations/dm-context.js'));
 console.log('Location context tests passed');
+
+for(const x of registry.locations.filter(x=>x.access?.house)){assert(api.select({district:x.district,house:x.access.house}).some(y=>y.id===x.id));assert(!api.select({district:x.district,text:x.id}).some(y=>y.id===x.id));}
+assert(api.select({district:'arkanum',state:{discovered:['ARK-042']}}).some(x=>x.id==='ARK-042'));
+assert(!api.select({district:'arkanum',text:'ARK-042'}).some(x=>x.id==='ARK-042'));
+assert(api.select({district:'arkanum',state:{granted:['ARK-009']}}).some(x=>x.id==='ARK-009'));
+assert(!api.select({district:'arkanum',state:{granted:['ARK-042']}}).some(x=>x.id==='ARK-042'));
+assert(api.select({district:'arkanum',state:{blocked:['ARK-001']},text:'ARK-001'}).find(x=>x.id==='ARK-001').blocked);
+assert(!api.select({district:'tempel',state:{discovered:['KIR-002']}}).some(x=>x.id==='KIR-002'));
+
+const synced=api.syncState({}, {war:true,bowlOpened:true});
+assert(synced.blocked.includes('GOS-043'));assert(synced.blocked.includes('TIE-027'));assert(synced.discovered.includes('TIE-027'));
+assert.deepEqual(api.syncState(synced,{war:true,bowlOpened:true}),synced);
+assert(!api.syncState({}, {bowlOpened:'true'}).discovered.length);
+assert(!api.syncState({}, {war:true}).discovered.length);
+assert(api.select({district:'tiefe',state:synced,text:'TIE-027'}).find(x=>x.id==='TIE-027').blocked);
+assert(html.includes('function save(){geoKnowledgeSync();'));assert(html.includes('function migrate(){persistMigrate();geoKnowledgeSync();'));

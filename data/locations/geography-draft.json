@@ -1,0 +1,411 @@
+{
+  "version": "0.2",
+  "status": "draft_not_for_navigation",
+  "coordinateSystem": {
+    "x": "west to east",
+    "y": "north to south",
+    "range": [
+      0,
+      1000
+    ]
+  },
+  "districtAnchors": [
+    {
+      "district": "hain",
+      "x": 180,
+      "y": 180
+    },
+    {
+      "district": "kronhuegel",
+      "x": 500,
+      "y": 110
+    },
+    {
+      "district": "arkanum",
+      "x": 810,
+      "y": 180
+    },
+    {
+      "district": "tempel",
+      "x": 500,
+      "y": 340
+    },
+    {
+      "district": "steinbezirk",
+      "x": 180,
+      "y": 460
+    },
+    {
+      "district": "gildenring",
+      "x": 500,
+      "y": 530
+    },
+    {
+      "district": "messing",
+      "x": 810,
+      "y": 460
+    },
+    {
+      "district": "gosse",
+      "x": 180,
+      "y": 790
+    },
+    {
+      "district": "hafen",
+      "x": 810,
+      "y": 790
+    }
+  ],
+  "underground": {
+    "district": "tiefe",
+    "levels": [
+      -1,
+      -2,
+      -3
+    ],
+    "extent": "beneath city"
+  },
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly.",
+  "districtBounds": [
+    {
+      "district": "hain",
+      "rect": [
+        30,
+        65,
+        315,
+        325
+      ]
+    },
+    {
+      "district": "kronhuegel",
+      "rect": [
+        315,
+        30,
+        680,
+        265
+      ]
+    },
+    {
+      "district": "arkanum",
+      "rect": [
+        680,
+        45,
+        970,
+        355
+      ]
+    },
+    {
+      "district": "tempel",
+      "rect": [
+        315,
+        265,
+        680,
+        410
+      ]
+    },
+    {
+      "district": "steinbezirk",
+      "rect": [
+        30,
+        325,
+        315,
+        690
+      ]
+    },
+    {
+      "district": "gildenring",
+      "rect": [
+        315,
+        410,
+        680,
+        690
+      ]
+    },
+    {
+      "district": "messing",
+      "rect": [
+        680,
+        355,
+        970,
+        690
+      ]
+    },
+    {
+      "district": "gosse",
+      "rect": [
+        30,
+        690,
+        340,
+        960
+      ]
+    },
+    {
+      "district": "hafen",
+      "rect": [
+        340,
+        690,
+        970,
+        960
+      ]
+    }
+  ],
+  "campuses": [
+    {
+      "id": "KRH-002",
+      "district": "kronhuegel",
+      "kind": "palace_complex",
+      "scale": "monumental",
+      "rect": [
+        330,
+        48,
+        665,
+        207
+      ],
+      "levels": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "mapLayers": [
+        "estate",
+        "ground_floor",
+        "upper_floors",
+        "cellars"
+      ],
+      "zones": [
+        {
+          "name": "Repräsentationsflügel",
+          "sites": [
+            "KRH-003",
+            "KRH-017",
+            "KRH-018",
+            "KRH-026",
+            "KRH-027"
+          ]
+        },
+        {
+          "name": "Verwaltung und Hof",
+          "sites": [
+            "KRH-019",
+            "KRH-020",
+            "KRH-021",
+            "KRH-036",
+            "KRH-044"
+          ]
+        },
+        {
+          "name": "Kapelle und Gärten",
+          "sites": [
+            "KRH-022",
+            "KRH-023",
+            "KRH-024",
+            "KRH-025",
+            "KRH-034",
+            "KRH-035"
+          ]
+        },
+        {
+          "name": "Wirtschafts- und Versorgungshof",
+          "sites": [
+            "KRH-001",
+            "KRH-040",
+            "KRH-053"
+          ]
+        },
+        {
+          "name": "Dynastische Anlagen",
+          "sites": [
+            "KRH-045",
+            "KRH-051"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ARK-010",
+      "district": "arkanum",
+      "kind": "academy_complex",
+      "scale": "monumental",
+      "rect": [
+        695,
+        60,
+        955,
+        333
+      ],
+      "levels": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "mapLayers": [
+        "campus",
+        "five_houses",
+        "faculty_wings",
+        "library_towers",
+        "laboratories",
+        "gardens_and_lake",
+        "underground"
+      ],
+      "zones": [
+        {
+          "name": "Zentraler Akademiekomplex",
+          "sites": [
+            "ARK-011",
+            "ARK-012",
+            "ARK-026",
+            "ARK-027",
+            "ARK-038",
+            "ARK-039",
+            "ARK-057",
+            "ARK-075"
+          ]
+        },
+        {
+          "name": "Fünf eigenständige Häuser",
+          "sites": [
+            "ARK-004",
+            "ARK-005",
+            "ARK-006",
+            "ARK-007",
+            "ARK-008"
+          ]
+        },
+        {
+          "name": "Bibliotheken und Archive",
+          "sites": [
+            "ARK-009",
+            "ARK-013",
+            "ARK-014",
+            "ARK-015",
+            "ARK-016",
+            "ARK-017",
+            "ARK-018",
+            "ARK-019",
+            "ARK-020"
+          ]
+        },
+        {
+          "name": "Forschung und Werkstätten",
+          "sites": [
+            "ARK-002",
+            "ARK-003",
+            "ARK-028",
+            "ARK-029",
+            "ARK-030",
+            "ARK-031",
+            "ARK-032",
+            "ARK-033",
+            "ARK-034",
+            "ARK-035",
+            "ARK-036",
+            "ARK-052"
+          ]
+        },
+        {
+          "name": "Gärten und See",
+          "sites": [
+            "ARK-001",
+            "ARK-021",
+            "ARK-022",
+            "ARK-023",
+            "ARK-048",
+            "ARK-059",
+            "ARK-063"
+          ]
+        },
+        {
+          "name": "Übung und Beobachtung",
+          "sites": [
+            "ARK-024",
+            "ARK-025",
+            "ARK-037",
+            "ARK-053",
+            "ARK-056",
+            "ARK-076"
+          ]
+        }
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "id": "RD-001",
+      "name": "Kaiserstraße",
+      "districts": [
+        "kronhuegel",
+        "tempel",
+        "gildenring"
+      ],
+      "kind": "stairs_and_road",
+      "status": "draft"
+    },
+    {
+      "id": "RD-002",
+      "name": "Straße der Gelehrten",
+      "districts": [
+        "kronhuegel",
+        "arkanum"
+      ],
+      "kind": "terrace_bridge",
+      "status": "draft"
+    },
+    {
+      "id": "RD-003",
+      "name": "Pilgerstraße",
+      "districts": [
+        "hain",
+        "tempel"
+      ],
+      "kind": "road",
+      "status": "draft"
+    },
+    {
+      "id": "RD-004",
+      "name": "Handelsstraße",
+      "districts": [
+        "steinbezirk",
+        "gildenring",
+        "hafen"
+      ],
+      "kind": "road",
+      "status": "draft"
+    },
+    {
+      "id": "RD-005",
+      "name": "Messingallee",
+      "districts": [
+        "arkanum",
+        "messing",
+        "hafen"
+      ],
+      "kind": "road",
+      "status": "draft"
+    },
+    {
+      "id": "RD-006",
+      "name": "Alte Brückenstraße",
+      "districts": [
+        "steinbezirk",
+        "gosse",
+        "hafen"
+      ],
+      "kind": "bridge_and_road",
+      "status": "draft"
+    },
+    {
+      "id": "RD-007",
+      "name": "Uferpromenade",
+      "districts": [
+        "hafen"
+      ],
+      "kind": "road",
+      "status": "draft"
+    }
+  ]
+}
