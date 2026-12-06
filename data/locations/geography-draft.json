@@ -1,5 +1,5 @@
 {
-  "version": "0.14",
+  "version": "0.15",
   "status": "draft_not_for_navigation",
   "coordinateSystem": {
     "x": "west to east",
@@ -356,7 +356,7 @@
     ],
     "notes": "No inferred passages between sites. Vertical links require terrain and story validation."
   },
-  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open. V0.12 four engineered road alignment proposals meet target design grades; footprint clearance and cut/fill pending. Nine drainage catchments and five distinct water systems defined; no navigable or secret routes added. No engine changes. V0.13 schematic building footprints, parcel margins, entrance candidates and conflict inventory; campus estate envelopes not treated as solid buildings. No navigation or engine changes. V0.14 local obstacle avoidance for road and entrance planning; remaining geometric conflicts explicitly retained, no site relocation or navigation release.",
+  "notes": "Draft planning rectangles only, not precise boundaries or navigable routes. Monumental palace and academy complexes explicitly approved; internal zones, floor counts and road alignments are proposals. No secret sites plotted publicly. V0.3 campus local positions, floor allocations and elevation bands are planning proposals, not measured topography. No navigation or player-facing secret markers. V0.4 church and guild district zone layouts: schematic positions, not surveyed or player-visible. Event overlay shares trade plaza; no retired casino IDs. Restricted interiors are not independent city pins. V0.5 Steinbezirk, Messingviertel, Hainmauer zones and provisional positions. Event overlays are not independent pins. Eight review entries and Branns Esse remain unresolved; no player-facing map changes. V0.6 harbor and Gosse schematic zones; offshore encounters deferred; bridge deck and underpass distinct local levels, not measured elevations. Sewer transition provisional. No engine changes. V0.7 all 38 underground sites assigned planning levels, secret connections kept separate and not navigable. Three secret sites deliberately lack coordinates. No engine changes. V0.8 Kronhuegel and Arkanum registry coverage complete; new coordinates and floors are schematic proposals, not navigable. Seven secret sites isolated. Campus roots are city-level anchors; campus internal positions remain local. No engine changes. V0.9 registry coverage audit: review sites stay isolated; all offshore sites have separate map scope; distributed archive and mobile ship intentionally have no fixed point. Branns Esse remains provisional in registry district. Secret passages have planning anchors only, no route geometry or access grant. All added positions are schematic proposals. No engine changes. V0.10 schematic connected surface road graph and zone access hints; road corridors not surveyed, no travel permission. No engine changes. V0.11 provisional terrain grid, 3 m per city unit, road endpoint grades, bridge deck elevation and lake datum. No navigation release; intermediate slopes, district band reconciliation and footprint clearance remain open. V0.12 four engineered road alignment proposals meet target design grades; footprint clearance and cut/fill pending. Nine drainage catchments and five distinct water systems defined; no navigable or secret routes added. No engine changes. V0.13 schematic building footprints, parcel margins, entrance candidates and conflict inventory; campus estate envelopes not treated as solid buildings. No navigation or engine changes. V0.14 local obstacle avoidance for road and entrance planning; remaining geometric conflicts explicitly retained, no site relocation or navigation release. V0.15 palace campus floor topology, schematic room envelopes and controlled vertical links; no travel release or engine changes.",
   "districtBounds": [
     {
       "district": "hain",
@@ -1011,7 +1011,1406 @@
           "representation": "building",
           "zone": 2
         }
-      ]
+      ],
+      "internalPlanning": {
+        "version": "0.1",
+        "status": "schematic_not_navigable",
+        "levels": [
+          {
+            "floor": -2,
+            "sites": [
+              "KRH-045"
+            ],
+            "landings": [
+              "PAL-CRYPT--2"
+            ]
+          },
+          {
+            "floor": -1,
+            "sites": [
+              "KRH-040",
+              "KRH-053"
+            ],
+            "landings": [
+              "PAL-TREASURY--1",
+              "PAL-CELLAR--1",
+              "PAL-CRYPT--1"
+            ]
+          },
+          {
+            "floor": 0,
+            "sites": [
+              "KRH-003",
+              "KRH-017",
+              "KRH-018",
+              "KRH-026",
+              "KRH-027",
+              "KRH-020",
+              "KRH-021",
+              "KRH-036",
+              "KRH-044",
+              "KRH-022",
+              "KRH-023",
+              "KRH-024",
+              "KRH-025",
+              "KRH-034",
+              "KRH-035",
+              "KRH-001",
+              "KRH-051",
+              "KRH-014",
+              "KRH-038",
+              "KRH-039",
+              "KRH-041",
+              "KRH-042",
+              "KRH-054",
+              "KRH-055"
+            ],
+            "landings": [
+              "PAL-ARCHIVE-0",
+              "PAL-TREASURY-0",
+              "PAL-CELLAR-0",
+              "PAL-CRYPT-0",
+              "PAL-FALCON-0"
+            ]
+          },
+          {
+            "floor": 1,
+            "sites": [
+              "KRH-019"
+            ],
+            "landings": [
+              "PAL-ARCHIVE-1",
+              "PAL-FALCON-1"
+            ]
+          },
+          {
+            "floor": 2,
+            "sites": [],
+            "landings": [
+              "PAL-FALCON-2"
+            ]
+          },
+          {
+            "floor": 3,
+            "sites": [
+              "KRH-052"
+            ],
+            "landings": [
+              "PAL-FALCON-3"
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "PAL-Z1",
+            "x": 500,
+            "y": 450,
+            "floor": 0,
+            "kind": "junction"
+          },
+          {
+            "id": "PAL-Z2",
+            "x": 290,
+            "y": 450,
+            "floor": 0,
+            "kind": "junction"
+          },
+          {
+            "id": "PAL-Z3",
+            "x": 710,
+            "y": 450,
+            "floor": 0,
+            "kind": "junction"
+          },
+          {
+            "id": "PAL-Z4",
+            "x": 290,
+            "y": 735,
+            "floor": 0,
+            "kind": "junction"
+          },
+          {
+            "id": "PAL-Z5",
+            "x": 500,
+            "y": 640,
+            "floor": 0,
+            "kind": "junction"
+          },
+          {
+            "id": "PAL-ENTRY",
+            "x": 500,
+            "y": 965,
+            "floor": 0,
+            "kind": "main_gate_candidate"
+          },
+          {
+            "id": "PAL-COURT",
+            "x": 500,
+            "y": 530,
+            "floor": 0,
+            "kind": "central_courtyard"
+          },
+          {
+            "id": "PAL-SERVICE",
+            "x": 150,
+            "y": 735,
+            "floor": 0,
+            "kind": "service_court"
+          },
+          {
+            "id": "PAL-GARDEN",
+            "x": 710,
+            "y": 735,
+            "floor": 0,
+            "kind": "garden_path"
+          },
+          {
+            "id": "PAL-ARCHIVE-0",
+            "x": 290,
+            "y": 175,
+            "floor": 0,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-ARCHIVE-1",
+            "x": 290,
+            "y": 175,
+            "floor": 1,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-TREASURY--1",
+            "x": 150,
+            "y": 650,
+            "floor": -1,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-TREASURY-0",
+            "x": 150,
+            "y": 650,
+            "floor": 0,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-CELLAR--1",
+            "x": 220,
+            "y": 890,
+            "floor": -1,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-CELLAR-0",
+            "x": 220,
+            "y": 890,
+            "floor": 0,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-CRYPT--2",
+            "x": 500,
+            "y": 770,
+            "floor": -2,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-CRYPT--1",
+            "x": 500,
+            "y": 770,
+            "floor": -1,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-CRYPT-0",
+            "x": 500,
+            "y": 770,
+            "floor": 0,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-FALCON-0",
+            "x": 950,
+            "y": 700,
+            "floor": 0,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-FALCON-1",
+            "x": 950,
+            "y": 700,
+            "floor": 1,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-FALCON-2",
+            "x": 950,
+            "y": 700,
+            "floor": 2,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-FALCON-3",
+            "x": 950,
+            "y": 700,
+            "floor": 3,
+            "kind": "stair_landing"
+          },
+          {
+            "id": "PAL-S-KRH-003",
+            "x": 500,
+            "y": 120,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-003",
+            "visibility": "public",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-017",
+            "x": 365,
+            "y": 265,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-017",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-018",
+            "x": 635,
+            "y": 265,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-018",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-026",
+            "x": 355,
+            "y": 380,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-026",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-027",
+            "x": 645,
+            "y": 380,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-027",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-019",
+            "x": 95,
+            "y": 145,
+            "floor": 1,
+            "kind": "room_destination",
+            "site": "KRH-019",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-020",
+            "x": 215,
+            "y": 145,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-020",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-021",
+            "x": 95,
+            "y": 275,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-021",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-036",
+            "x": 215,
+            "y": 275,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-036",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-044",
+            "x": 150,
+            "y": 440,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-044",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-022",
+            "x": 840,
+            "y": 150,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-022",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-023",
+            "x": 780,
+            "y": 320,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-023",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-024",
+            "x": 890,
+            "y": 455,
+            "floor": 0,
+            "kind": "outdoor_destination",
+            "site": "KRH-024",
+            "visibility": "public",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-025",
+            "x": 840,
+            "y": 610,
+            "floor": 0,
+            "kind": "outdoor_destination",
+            "site": "KRH-025",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-034",
+            "x": 790,
+            "y": 810,
+            "floor": 0,
+            "kind": "outdoor_destination",
+            "site": "KRH-034",
+            "visibility": "public",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-035",
+            "x": 900,
+            "y": 810,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-035",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-001",
+            "x": 150,
+            "y": 790,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-001",
+            "visibility": "public",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-040",
+            "x": 150,
+            "y": 650,
+            "floor": -1,
+            "kind": "room_destination",
+            "site": "KRH-040",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-053",
+            "x": 220,
+            "y": 890,
+            "floor": -1,
+            "kind": "room_destination",
+            "site": "KRH-053",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-045",
+            "x": 500,
+            "y": 820,
+            "floor": -2,
+            "kind": "room_destination",
+            "site": "KRH-045",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-051",
+            "x": 500,
+            "y": 710,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-051",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-014",
+            "x": 285,
+            "y": 540,
+            "floor": 0,
+            "kind": "gate",
+            "site": "KRH-014",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-038",
+            "x": 950,
+            "y": 700,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-038",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-039",
+            "x": 80,
+            "y": 600,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-039",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-041",
+            "x": 220,
+            "y": 600,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-041",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-042",
+            "x": 900,
+            "y": 520,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-042",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-052",
+            "x": 950,
+            "y": 700,
+            "floor": 3,
+            "kind": "room_destination",
+            "site": "KRH-052",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-054",
+            "x": 760,
+            "y": 680,
+            "floor": 0,
+            "kind": "outdoor_destination",
+            "site": "KRH-054",
+            "visibility": "restricted",
+            "revealMode": "story"
+          },
+          {
+            "id": "PAL-S-KRH-055",
+            "x": 220,
+            "y": 370,
+            "floor": 0,
+            "kind": "room_destination",
+            "site": "KRH-055",
+            "visibility": "restricted",
+            "revealMode": "story"
+          }
+        ],
+        "edges": [
+          {
+            "id": "PAL-E001",
+            "from": "PAL-ENTRY",
+            "to": "PAL-Z5",
+            "kind": "approach",
+            "access": "conditional",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E002",
+            "from": "PAL-Z5",
+            "to": "PAL-COURT",
+            "kind": "walkway",
+            "access": "conditional",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E003",
+            "from": "PAL-COURT",
+            "to": "PAL-Z1",
+            "kind": "gallery",
+            "access": "conditional",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E004",
+            "from": "PAL-Z1",
+            "to": "PAL-Z2",
+            "kind": "gallery",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E005",
+            "from": "PAL-Z1",
+            "to": "PAL-Z3",
+            "kind": "gallery",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E006",
+            "from": "PAL-Z2",
+            "to": "PAL-Z4",
+            "kind": "service_walk",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E007",
+            "from": "PAL-Z4",
+            "to": "PAL-SERVICE",
+            "kind": "service_walk",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E008",
+            "from": "PAL-Z5",
+            "to": "PAL-Z4",
+            "kind": "walkway",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E009",
+            "from": "PAL-Z5",
+            "to": "PAL-GARDEN",
+            "kind": "walkway",
+            "access": "conditional",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E010",
+            "from": "PAL-GARDEN",
+            "to": "PAL-Z3",
+            "kind": "garden_path",
+            "access": "conditional",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E011",
+            "from": "PAL-ARCHIVE-0",
+            "to": "PAL-ARCHIVE-1",
+            "kind": "stairs",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E012",
+            "from": "PAL-TREASURY--1",
+            "to": "PAL-TREASURY-0",
+            "kind": "stairs",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E013",
+            "from": "PAL-CELLAR--1",
+            "to": "PAL-CELLAR-0",
+            "kind": "stairs",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E014",
+            "from": "PAL-CRYPT--2",
+            "to": "PAL-CRYPT--1",
+            "kind": "stairs",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E015",
+            "from": "PAL-CRYPT--1",
+            "to": "PAL-CRYPT-0",
+            "kind": "stairs",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E016",
+            "from": "PAL-FALCON-0",
+            "to": "PAL-FALCON-1",
+            "kind": "stairs",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E017",
+            "from": "PAL-FALCON-1",
+            "to": "PAL-FALCON-2",
+            "kind": "stairs",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E018",
+            "from": "PAL-FALCON-2",
+            "to": "PAL-FALCON-3",
+            "kind": "stairs",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E019",
+            "from": "PAL-Z2",
+            "to": "PAL-ARCHIVE-0",
+            "kind": "controlled_corridor",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E020",
+            "from": "PAL-Z4",
+            "to": "PAL-TREASURY-0",
+            "kind": "controlled_corridor",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E021",
+            "from": "PAL-Z4",
+            "to": "PAL-CELLAR-0",
+            "kind": "controlled_corridor",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E022",
+            "from": "PAL-Z5",
+            "to": "PAL-CRYPT-0",
+            "kind": "controlled_corridor",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E023",
+            "from": "PAL-Z3",
+            "to": "PAL-FALCON-0",
+            "kind": "controlled_corridor",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E024",
+            "from": "PAL-Z1",
+            "to": "PAL-S-KRH-003",
+            "kind": "door_approach",
+            "access": "conditional",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E025",
+            "from": "PAL-Z1",
+            "to": "PAL-S-KRH-017",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E026",
+            "from": "PAL-Z1",
+            "to": "PAL-S-KRH-018",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E027",
+            "from": "PAL-Z1",
+            "to": "PAL-S-KRH-026",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E028",
+            "from": "PAL-Z1",
+            "to": "PAL-S-KRH-027",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E029",
+            "from": "PAL-ARCHIVE-1",
+            "to": "PAL-S-KRH-019",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E030",
+            "from": "PAL-Z2",
+            "to": "PAL-S-KRH-020",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E031",
+            "from": "PAL-Z2",
+            "to": "PAL-S-KRH-021",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E032",
+            "from": "PAL-Z2",
+            "to": "PAL-S-KRH-036",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E033",
+            "from": "PAL-Z2",
+            "to": "PAL-S-KRH-044",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E034",
+            "from": "PAL-Z3",
+            "to": "PAL-S-KRH-022",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E035",
+            "from": "PAL-Z3",
+            "to": "PAL-S-KRH-023",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E036",
+            "from": "PAL-Z3",
+            "to": "PAL-S-KRH-024",
+            "kind": "garden_path",
+            "access": "conditional",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E037",
+            "from": "PAL-Z3",
+            "to": "PAL-S-KRH-025",
+            "kind": "garden_path",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E038",
+            "from": "PAL-Z3",
+            "to": "PAL-S-KRH-034",
+            "kind": "garden_path",
+            "access": "conditional",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E039",
+            "from": "PAL-Z3",
+            "to": "PAL-S-KRH-035",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E040",
+            "from": "PAL-Z4",
+            "to": "PAL-S-KRH-001",
+            "kind": "door_approach",
+            "access": "conditional",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E041",
+            "from": "PAL-TREASURY--1",
+            "to": "PAL-S-KRH-040",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E042",
+            "from": "PAL-CELLAR--1",
+            "to": "PAL-S-KRH-053",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E043",
+            "from": "PAL-CRYPT--2",
+            "to": "PAL-S-KRH-045",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E044",
+            "from": "PAL-Z5",
+            "to": "PAL-S-KRH-051",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E045",
+            "from": "PAL-Z4",
+            "to": "PAL-S-KRH-014",
+            "kind": "gate_access",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E046",
+            "from": "PAL-Z3",
+            "to": "PAL-S-KRH-038",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E047",
+            "from": "PAL-Z4",
+            "to": "PAL-S-KRH-039",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E048",
+            "from": "PAL-Z4",
+            "to": "PAL-S-KRH-041",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E049",
+            "from": "PAL-Z3",
+            "to": "PAL-S-KRH-042",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E050",
+            "from": "PAL-FALCON-3",
+            "to": "PAL-S-KRH-052",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E051",
+            "from": "PAL-Z3",
+            "to": "PAL-S-KRH-054",
+            "kind": "garden_path",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          },
+          {
+            "id": "PAL-E052",
+            "from": "PAL-Z2",
+            "to": "PAL-S-KRH-055",
+            "kind": "door_approach",
+            "access": "permission_required",
+            "status": "draft_not_navigable"
+          }
+        ],
+        "rooms": [
+          {
+            "site": "KRH-003",
+            "floor": 0,
+            "rect": [
+              425,
+              82.5,
+              575,
+              157.5
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "public"
+          },
+          {
+            "site": "KRH-017",
+            "floor": 0,
+            "rect": [
+              338,
+              247,
+              392,
+              283
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-018",
+            "floor": 0,
+            "rect": [
+              608,
+              247,
+              662,
+              283
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-026",
+            "floor": 0,
+            "rect": [
+              328,
+              362,
+              382,
+              398
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-027",
+            "floor": 0,
+            "rect": [
+              618,
+              362,
+              672,
+              398
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-019",
+            "floor": 1,
+            "rect": [
+              68,
+              127,
+              122,
+              163
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-020",
+            "floor": 0,
+            "rect": [
+              188,
+              127,
+              242,
+              163
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-021",
+            "floor": 0,
+            "rect": [
+              68,
+              257,
+              122,
+              293
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-036",
+            "floor": 0,
+            "rect": [
+              188,
+              257,
+              242,
+              293
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-044",
+            "floor": 0,
+            "rect": [
+              117.5,
+              417.5,
+              182.5,
+              462.5
+            ],
+            "kind": "building",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-022",
+            "floor": 0,
+            "rect": [
+              807.5,
+              127.5,
+              872.5,
+              172.5
+            ],
+            "kind": "building",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-023",
+            "floor": 0,
+            "rect": [
+              753,
+              302,
+              807,
+              338
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-035",
+            "floor": 0,
+            "rect": [
+              867.5,
+              787.5,
+              932.5,
+              832.5
+            ],
+            "kind": "building",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-001",
+            "floor": 0,
+            "rect": [
+              117.5,
+              767.5,
+              182.5,
+              812.5
+            ],
+            "kind": "building",
+            "status": "schematic_envelope",
+            "visibility": "public"
+          },
+          {
+            "site": "KRH-040",
+            "floor": -1,
+            "rect": [
+              123,
+              632,
+              177,
+              668
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-053",
+            "floor": -1,
+            "rect": [
+              193,
+              872,
+              247,
+              908
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-045",
+            "floor": -2,
+            "rect": [
+              473,
+              802,
+              527,
+              838
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-051",
+            "floor": 0,
+            "rect": [
+              473,
+              692,
+              527,
+              728
+            ],
+            "kind": "interior_or_wing",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-014",
+            "floor": 0,
+            "rect": [
+              279,
+              534,
+              291,
+              546
+            ],
+            "kind": "gate",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-038",
+            "floor": 0,
+            "rect": [
+              917.5,
+              677.5,
+              982.5,
+              722.5
+            ],
+            "kind": "building",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-039",
+            "floor": 0,
+            "rect": [
+              47.5,
+              577.5,
+              112.5,
+              622.5
+            ],
+            "kind": "building",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-041",
+            "floor": 0,
+            "rect": [
+              187.5,
+              577.5,
+              252.5,
+              622.5
+            ],
+            "kind": "building",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-042",
+            "floor": 0,
+            "rect": [
+              867.5,
+              497.5,
+              932.5,
+              542.5
+            ],
+            "kind": "building",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-052",
+            "floor": 3,
+            "rect": [
+              923,
+              682,
+              977,
+              718
+            ],
+            "kind": "tower",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-055",
+            "floor": 0,
+            "rect": [
+              187.5,
+              347.5,
+              252.5,
+              392.5
+            ],
+            "kind": "building",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          }
+        ],
+        "openAreas": [
+          {
+            "site": "KRH-024",
+            "floor": 0,
+            "rect": [
+              857.5,
+              432.5,
+              922.5,
+              477.5
+            ],
+            "kind": "garden",
+            "status": "schematic_envelope",
+            "visibility": "public"
+          },
+          {
+            "site": "KRH-025",
+            "floor": 0,
+            "rect": [
+              807.5,
+              587.5,
+              872.5,
+              632.5
+            ],
+            "kind": "garden",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          },
+          {
+            "site": "KRH-034",
+            "floor": 0,
+            "rect": [
+              757.5,
+              787.5,
+              822.5,
+              832.5
+            ],
+            "kind": "garden",
+            "status": "schematic_envelope",
+            "visibility": "public"
+          },
+          {
+            "site": "KRH-054",
+            "floor": 0,
+            "rect": [
+              727.5,
+              657.5,
+              792.5,
+              702.5
+            ],
+            "kind": "garden",
+            "status": "schematic_envelope",
+            "visibility": "restricted"
+          }
+        ],
+        "shafts": [
+          {
+            "id": "ARCHIVE",
+            "x": 290,
+            "y": 175,
+            "levels": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "TREASURY",
+            "x": 150,
+            "y": 650,
+            "levels": [
+              -1,
+              0
+            ]
+          },
+          {
+            "id": "CELLAR",
+            "x": 220,
+            "y": 890,
+            "levels": [
+              -1,
+              0
+            ]
+          },
+          {
+            "id": "CRYPT",
+            "x": 500,
+            "y": 770,
+            "levels": [
+              -2,
+              -1,
+              0
+            ]
+          },
+          {
+            "id": "FALCON",
+            "x": 950,
+            "y": 700,
+            "levels": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "cityInterface": {
+          "approachSite": "KRH-013",
+          "campus": "KRH-002",
+          "entryNode": "PAL-ENTRY",
+          "sideGate": "KRH-014",
+          "status": "proposed_not_navigable"
+        },
+        "footprintReview": [],
+        "rules": [
+          "No secret locations or routes in ordinary campus graph",
+          "Public classification is not automatic access",
+          "Intermediate floors without registered sites contain only stair landings",
+          "Edges are topology, not final corridor geometry",
+          "All entrances and floors subject to story permissions"
+        ]
+      }
     },
     {
       "campus": "ARK-010",
