@@ -41,7 +41,7 @@ function setup({rc11=true,allowed=true,open=true,money=500,price=100,quoted=100,
  const invoke=()=>buy(...Object.values(deps));
  return {invoke,hero,S,stock,item,events,globalThis,IT,priceOf,H,vcTradeOpen,shopStock,close:()=>{available=false}};
 }
-test('Real catalog remains fail closed',()=>assert.equal(realRC.canAcquire('IX-B04'),false));
+test('Real catalog matches independent release allowlist',()=>{const {sortedIds}=require('./rc11-release-fixtures.cjs');assert.deepEqual(realRC.ids.filter(id=>realRC.canAcquire(id)).sort(),sortedIds);for(const id of realRC.ids.filter(id=>!sortedIds.includes(id)))assert.equal(realRC.canAcquire(id),false)});
 test('Allowed RC11 purchase performs exactly one transfer',()=>{
  const x=setup();x.invoke();assert.equal(x.hero.cu,400);assert.equal(x.S.inv.items[0],x.item);assert.equal(x.stock.length,0);assert.equal(x.events.saved,1);assert.equal(x.events.rendered,1);
 });
