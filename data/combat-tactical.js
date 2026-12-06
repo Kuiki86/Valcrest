@@ -22,7 +22,7 @@ const hit=interval(attacker,target,o.x,o.y);if(!hit)continue;
 const h=o.height??heights[o.objectId]??(spec?.cover?0.65:0);
 const rayLow=Math.min(start+(end-start)*hit[0],start+(end-start)*hit[1]);
 if(ground(o)+h<rayLow-.45)continue;
-let level=spec?.cover??0;if(o.state==="charred")level=Math.max(0,level-1);
+let level=o.coverOverride??spec?.cover??0;if(o.state==="charred")level=Math.max(0,level-1);
 if(level===4&&ground(o)+h<rayLow)level=3;
 if(obscuring.has(o.objectId)){concealment=true;sources.push({id:o.instanceId,kind:"concealment"});}
 if(level){cover=Math.max(cover,level);sources.push({id:o.instanceId,kind:"cover",level});}
