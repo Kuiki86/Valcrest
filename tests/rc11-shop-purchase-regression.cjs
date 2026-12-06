@@ -66,7 +66,9 @@ test('merchant closes while transaction pending',{allowed:true,delay:true,closeD
 test('player changes location while transaction pending',{allowed:true,delay:true,moveLocation:true},false);
 test('bag auto equips',{def:'rucksack',slots:2},true);
 test('fourth bag rejected',{def:'guerteltasche',slots:3},false);
-// Rules currently gate all RC11 entries: catch accidental silent release.
-assert.equal(R.canAcquire('IX-A04'),true);
-assert.equal(R.canAcquire('IX-B23'),true);assert.equal(R.canAcquire('IX-B04'),false);
+// Verify the independent release allowlist and all remaining locked items.
+const {sortedIds}=require('./rc11-release-fixtures.cjs');
+assert.deepEqual(R.ids.filter(id=>R.canAcquire(id)).sort(),sortedIds);
+for(const id of ['IX-A04','IX-B23','IX-B04'])assert.equal(R.canAcquire(id),true);
+assert.equal(R.canAcquire('IX-B05'),false);
 console.log(count+' merchant action regressions passed');
