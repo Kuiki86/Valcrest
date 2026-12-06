@@ -265,7 +265,7 @@ function inventorySynergies(items,w,h){
   const i=unique.find(v=>v.def==="IX-"+id);if(!i)continue;
   const nb=unique.filter(j=>adjacent(i,j));
   const element=j=>j.gemElement||j.element;
-  const magic=j=>magicalElements.includes(element(j))&&["foliant","fokus","runenstein","juwel","waffe","ruestung","schild","schmuck"].includes(j.kind);
+  const magic=j=>magicalElements.includes(element(j))&&(["foliant","fokus","runenstein","juwel","waffe","ruestung","schild","schmuck"].includes(j.kind)||j.def==="runenstein");
   const cs=cells(i),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]),lx=Math.min(...xs),hx=Math.max(...xs),ly=Math.min(...ys),hy=Math.max(...ys);
   const at=(x,y)=>unique.find(j=>j!==i&&cells(j).some(([a,b])=>a===x&&b===y));
   const ports=[[lx-1,ly-1],[hx+1,ly-1],[lx-1,hy+1],[hx+1,hy+1]];
