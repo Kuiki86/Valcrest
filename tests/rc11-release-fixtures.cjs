@@ -201,6 +201,66 @@ const candidates=[
     ],
     "loot": "werkzeug",
     "tier": "elite"
+  },
+  {
+    "id": "IX-A06",
+    "price": 5000,
+    "rarity": 2,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "normal"
+  },
+  {
+    "id": "IX-A08",
+    "price": 11000,
+    "rarity": 3,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-A09",
+    "price": 12500,
+    "rarity": 3,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-A10",
+    "price": 5500,
+    "rarity": 2,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "normal"
+  },
+  {
+    "id": "IX-A13",
+    "price": 8000,
+    "rarity": 3,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "elite"
+  },
+  {
+    "id": "IX-A18",
+    "price": 9500,
+    "rarity": 3,
+    "shops": [
+      "hextech"
+    ],
+    "loot": "werkzeug",
+    "tier": "elite"
   }
 ];
 const ids=candidates.map(x=>x.id);
