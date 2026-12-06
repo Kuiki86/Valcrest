@@ -1,0 +1,8 @@
+/* Host bridge: observe authoritative snapshots; never roll or apply damage. */
+(function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory(require("./combat-narration.js"));else root.ValcrestCombatBridge=factory(root.ValcrestCombatNarration);})(typeof globalThis!=="undefined"?globalThis:this,function(N){
+"use strict";
+function snapshot(c,h){if(!c||!h)return null;return {round:c.round||0,units:[{id:"hero",hp:h.hp,x:c.g?.h?.[0],y:c.g?.h?.[1],conditions:{...h.hc}},...(c.en||[]).map(e=>({id:String(e.id),hp:e.hp,x:e.x,y:e.y,conditions:{...e.cond}}))]};}
+function diff(before,after){if(!before||!after)return [];const events=[],old=new Map(before.units.map(u=>[u.id,u]));for(const u of after.units){const p=old.get(u.id);if(!p)continue;const base={targetId:u.id,round:after.round};if(Number.isFinite(p.hp)&&Number.isFinite(u.hp)){const d=p.hp-u.hp;if(d>0)events.push({...base,type:"damage",damage:d,hp:u.hp});if(d<0)events.push({...base,type:"heal",amount:-d,hp:u.hp});}if(Number.isInteger(u.x)&&Number.isInteger(u.y)&&(u.x!==p.x||u.y!==p.y))events.push({...base,type:"move",x:u.x,y:u.y});for(const k of new Set([...Object.keys(p.conditions),...Object.keys(u.conditions)])){if(!!p.conditions[k]!==!!u.conditions[k])events.push({...base,type:"status",status:k,state:u.conditions[k]?"applied":"removed"});}}return events;}
+function observe(c,before,h){if(!c||!before)return null;const events=diff(before,snapshot(c,h));const b=c.combat2Narration||{ledger:N.create(),cursor:0};const ledger=N.append(b.ledger,events);const route=N.route(ledger,{after:b.cursor});c.combat2Narration={ledger:{next:ledger.next,entries:ledger.entries.slice(-128)},cursor:route.cursor};return route;}
+return Object.freeze({snapshot,diff,observe});
+});
