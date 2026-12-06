@@ -23,3 +23,4 @@ jobs:
       - run: node tests/combat-extended.cjs
       - run: node tests/combat-ai.cjs
       - run: node tests/combat-dm-context.cjs
+      - run: node tests/combat-narration.cjs
