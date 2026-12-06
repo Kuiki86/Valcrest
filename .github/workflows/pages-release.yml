@@ -1,6 +1,8 @@
 name: Valcrest Pages release
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 permissions:
   contents: read
   pages: write
@@ -39,3 +41,18 @@ jobs:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published release
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 12); do
+            if curl --max-time 15 -fsS "${SITE%/}/version.json?verify=$GITHUB_SHA" | python3 -c 'import json,os,sys; sys.exit(json.load(sys.stdin)["build"] != os.environ["GITHUB_SHA"])'; then
+              echo "Published release matches $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Published version could not be verified"
+          exit 1
