@@ -1,0 +1,69 @@
+{
+  "version": "0.1",
+  "status": "draft_not_for_navigation",
+  "coordinateSystem": {
+    "x": "west to east",
+    "y": "north to south",
+    "range": [
+      0,
+      1000
+    ]
+  },
+  "districtAnchors": [
+    {
+      "district": "hain",
+      "x": 180,
+      "y": 180
+    },
+    {
+      "district": "kronhuegel",
+      "x": 500,
+      "y": 110
+    },
+    {
+      "district": "arkanum",
+      "x": 810,
+      "y": 180
+    },
+    {
+      "district": "tempel",
+      "x": 500,
+      "y": 340
+    },
+    {
+      "district": "steinbezirk",
+      "x": 180,
+      "y": 460
+    },
+    {
+      "district": "gildenring",
+      "x": 500,
+      "y": 530
+    },
+    {
+      "district": "messing",
+      "x": 810,
+      "y": 460
+    },
+    {
+      "district": "gosse",
+      "x": 180,
+      "y": 790
+    },
+    {
+      "district": "hafen",
+      "x": 810,
+      "y": 790
+    }
+  ],
+  "underground": {
+    "district": "tiefe",
+    "levels": [
+      -1,
+      -2,
+      -3
+    ],
+    "extent": "beneath city"
+  },
+  "notes": "Conceptual anchors from earlier map audit; no measured distances or paths. No fixed coordinates for individual sites."
+}

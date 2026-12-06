@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2.0",
+  "version": "2.1",
   "status": "approved_names_pending_geography_and_audit",
   "districts": [
     {
@@ -88,7 +88,8 @@
       "visibility_basis": "existing district or story reference; placement pending",
       "questCandidates": [
         "K07"
-      ]
+      ],
+      "parentCandidate": "KRH-002"
     },
     {
       "id": "KRH-004",
@@ -113,7 +114,11 @@
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
         "HK01-S01"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK01-S01"
+      ],
+      "parentCandidate": "KRH-004"
     },
     {
       "id": "KRH-006",
@@ -124,7 +129,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "parentCandidate": "KRH-004"
     },
     {
       "id": "KRH-007",
@@ -135,7 +141,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "KRH-004"
     },
     {
       "id": "KRH-008",
@@ -148,7 +155,8 @@
       "placement": "pending",
       "questCandidates": [
         "K01"
-      ]
+      ],
+      "parentCandidate": "KRH-004"
     },
     {
       "id": "KRH-009",
@@ -159,7 +167,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "KRH-004"
     },
     {
       "id": "KRH-010",
@@ -173,7 +182,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK03-S01"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK03-S01"
+      ],
+      "parentCandidate": "KRH-004"
     },
     {
       "id": "KRH-011",
@@ -184,7 +197,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "KRH-004"
     },
     {
       "id": "KRH-012",
@@ -198,7 +212,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK03-S03"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK03-S03"
+      ],
+      "parentCandidate": "KRH-004"
     },
     {
       "id": "KRH-013",
@@ -211,6 +229,9 @@
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
+        "HK05-S01"
+      ],
+      "sceneTitleMatches": [
         "HK05-S01"
       ]
     },
@@ -226,7 +247,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK06-S03"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK06-S03"
+      ],
+      "parentCandidate": "KRH-002"
     },
     {
       "id": "KRH-015",
@@ -239,6 +264,11 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HK01-S02",
+        "HG01-S03",
+        "HG08-S04"
+      ],
+      "sceneTitleMatches": [
         "HK01-S02",
         "HG01-S03",
         "HG08-S04"
@@ -268,7 +298,12 @@
       "sceneCandidates": [
         "HK01-S03",
         "HK09-S02"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK01-S03",
+        "HK09-S02"
+      ],
+      "parentCandidate": "KRH-002"
     },
     {
       "id": "KRH-018",
@@ -282,7 +317,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK13-S02"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK13-S02"
+      ],
+      "parentCandidate": "KRH-002"
     },
     {
       "id": "KRH-019",
@@ -296,7 +335,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK04-S02"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK04-S02"
+      ],
+      "parentCandidate": "KRH-002"
     },
     {
       "id": "KRH-020",
@@ -309,6 +352,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HK04-S03"
+      ],
+      "sceneTitleMatches": [
         "HK04-S03"
       ]
     },
@@ -324,6 +370,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK04-S01"
+      ],
+      "sceneTitleMatches": [
+        "HK04-S01"
       ]
     },
     {
@@ -338,7 +387,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK08-S03"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK08-S03"
+      ],
+      "parentCandidate": "KRH-002"
     },
     {
       "id": "KRH-023",
@@ -352,7 +405,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK09-S03"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK09-S03"
+      ],
+      "parentCandidate": "KRH-002"
     },
     {
       "id": "KRH-024",
@@ -366,7 +423,8 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "questCandidates": [
         "K02"
-      ]
+      ],
+      "parentCandidate": "KRH-002"
     },
     {
       "id": "KRH-025",
@@ -377,7 +435,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "KRH-002"
     },
     {
       "id": "KRH-026",
@@ -391,7 +450,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK12-S03"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK12-S03"
+      ],
+      "parentCandidate": "KRH-002"
     },
     {
       "id": "KRH-027",
@@ -405,7 +468,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK13-S01"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK13-S01"
+      ],
+      "parentCandidate": "KRH-002"
     },
     {
       "id": "KRH-028",
@@ -430,7 +497,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "KRH-028"
     },
     {
       "id": "KRH-030",
@@ -441,7 +509,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "KRH-028"
     },
     {
       "id": "KRH-031",
@@ -740,7 +809,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-003",
@@ -751,7 +821,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-004",
@@ -839,7 +910,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "publicNotes": "Gedanken und Erinnerungen verstorbener Schulleiter und Professoren.",
-      "parent": "ARK-010"
+      "parent": "ARK-010",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-010",
@@ -864,7 +936,11 @@
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
         "HN01-S01"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HN01-S01"
+      ],
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-012",
@@ -875,7 +951,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-013",
@@ -886,7 +963,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-014",
@@ -899,6 +977,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HN07-S01"
+      ],
+      "sceneTitleMatches": [
         "HN07-S01"
       ]
     },
@@ -914,7 +995,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HN06-S01"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HN06-S01"
+      ],
+      "parentCandidate": "ARK-013"
     },
     {
       "id": "ARK-016",
@@ -928,7 +1013,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HN03-S01"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HN03-S01"
+      ],
+      "parentCandidate": "ARK-013"
     },
     {
       "id": "ARK-017",
@@ -941,6 +1030,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HN06-S02"
+      ],
+      "sceneTitleMatches": [
         "HN06-S02"
       ]
     },
@@ -956,7 +1048,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HN03-S02"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HN03-S02"
+      ],
+      "parentCandidate": "ARK-013"
     },
     {
       "id": "ARK-019",
@@ -970,7 +1066,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HN03-S03"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HN03-S03"
+      ],
+      "parentCandidate": "ARK-013"
     },
     {
       "id": "ARK-020",
@@ -983,6 +1083,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HN08-S03"
+      ],
+      "sceneTitleMatches": [
         "HN08-S03"
       ]
     },
@@ -997,6 +1100,9 @@
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
+        "HN01-S02"
+      ],
+      "sceneTitleMatches": [
         "HN01-S02"
       ]
     },
@@ -1040,7 +1146,11 @@
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
         "HN01-S03"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HN01-S03"
+      ],
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-025",
@@ -1055,7 +1165,12 @@
       "sceneCandidates": [
         "HK10-S02",
         "HN10-S01"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK10-S02",
+        "HN10-S01"
+      ],
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-026",
@@ -1066,7 +1181,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-027",
@@ -1077,7 +1193,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-028",
@@ -1090,6 +1207,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HN02-S01"
+      ],
+      "sceneTitleMatches": [
         "HN02-S01"
       ]
     },
@@ -1105,6 +1225,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HN09-S03"
+      ],
+      "sceneTitleMatches": [
+        "HN09-S03"
       ]
     },
     {
@@ -1118,6 +1241,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HN05-S01"
+      ],
+      "sceneTitleMatches": [
         "HN05-S01"
       ]
     },
@@ -1133,6 +1259,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HN04-S02"
+      ],
+      "sceneTitleMatches": [
+        "HN04-S02"
       ]
     },
     {
@@ -1146,6 +1275,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HN01-S04"
+      ],
+      "sceneTitleMatches": [
         "HN01-S04"
       ]
     },
@@ -1161,6 +1293,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HN10-S05"
+      ],
+      "sceneTitleMatches": [
+        "HN10-S05"
       ]
     },
     {
@@ -1174,6 +1309,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HN05-S03"
+      ],
+      "sceneTitleMatches": [
         "HN05-S03"
       ]
     },
@@ -1189,6 +1327,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HN06-S03"
+      ],
+      "sceneTitleMatches": [
+        "HN06-S03"
       ]
     },
     {
@@ -1202,6 +1343,10 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HN07-S03",
+        "HK18-S02"
+      ],
+      "sceneTitleMatches": [
         "HN07-S03",
         "HK18-S02"
       ]
@@ -1221,6 +1366,9 @@
       ],
       "questCandidates": [
         "A01"
+      ],
+      "sceneTitleMatches": [
+        "HN08-S02"
       ]
     },
     {
@@ -1232,7 +1380,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-039",
@@ -1246,7 +1395,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HN12-S03"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HN12-S03"
+      ],
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-040",
@@ -1257,7 +1410,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-041",
@@ -1268,7 +1422,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-042",
@@ -1342,6 +1497,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HN07-S05"
+      ],
+      "sceneTitleMatches": [
         "HN07-S05"
       ]
     },
@@ -1452,7 +1610,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-058",
@@ -1649,7 +1808,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "ARK-076",
@@ -1660,13 +1820,14 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "ARK-010"
     },
     {
       "id": "MES-001",
       "name": "Branns Esse",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
@@ -1676,7 +1837,14 @@
         "HG05-S03",
         "HG08-S03",
         "HG12-S01"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HG01-S05",
+        "HG05-S03",
+        "HG08-S03",
+        "HG12-S01"
+      ],
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
     },
     {
       "id": "MES-002",
@@ -1689,6 +1857,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG12-S02"
+      ],
+      "sceneTitleMatches": [
         "HG12-S02"
       ]
     },
@@ -1704,6 +1875,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG12-S03"
+      ],
+      "sceneTitleMatches": [
+        "HG12-S03"
       ]
     },
     {
@@ -1717,6 +1891,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG12-S04"
+      ],
+      "sceneTitleMatches": [
         "HG12-S04"
       ]
     },
@@ -2137,6 +2314,9 @@
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
         "HN12-S01"
+      ],
+      "sceneTitleMatches": [
+        "HN12-S01"
       ]
     },
     {
@@ -2150,6 +2330,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HN12-S02"
+      ],
+      "sceneTitleMatches": [
         "HN12-S02"
       ]
     },
@@ -2166,6 +2349,10 @@
       "sceneCandidates": [
         "HK06-S01",
         "HG04-S01"
+      ],
+      "sceneTitleMatches": [
+        "HK06-S01",
+        "HG04-S01"
       ]
     },
     {
@@ -2179,6 +2366,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HK05-S03"
+      ],
+      "sceneTitleMatches": [
         "HK05-S03"
       ]
     },
@@ -2194,6 +2384,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG04-S02"
+      ],
+      "sceneTitleMatches": [
+        "HG04-S02"
       ]
     },
     {
@@ -2207,6 +2400,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG04-S03"
+      ],
+      "sceneTitleMatches": [
         "HG04-S03"
       ]
     },
@@ -2233,6 +2429,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG13-S03"
+      ],
+      "sceneTitleMatches": [
+        "HG13-S03"
       ]
     },
     {
@@ -2246,6 +2445,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG13-S01"
+      ],
+      "sceneTitleMatches": [
         "HG13-S01"
       ]
     },
@@ -2295,6 +2497,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG15-S03"
+      ],
+      "sceneTitleMatches": [
         "HG15-S03"
       ]
     },
@@ -2553,6 +2758,9 @@
       "source": "approved_conversation",
       "placement": "pending",
       "sceneCandidates": [
+        "HG02-S04"
+      ],
+      "sceneTitleMatches": [
         "HG02-S04"
       ]
     },
@@ -3015,7 +3223,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK17-S01"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK17-S01"
+      ],
+      "parentCandidate": "KIR-006"
     },
     {
       "id": "KIR-008",
@@ -3029,7 +3241,11 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK17-S02"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK17-S02"
+      ],
+      "parentCandidate": "KIR-006"
     },
     {
       "id": "KIR-009",
@@ -3040,7 +3256,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "KIR-006"
     },
     {
       "id": "KIR-010",
@@ -3066,6 +3283,10 @@
       "sceneCandidates": [
         "HK05-S04",
         "HG05-S04"
+      ],
+      "sceneTitleMatches": [
+        "HK05-S04",
+        "HG05-S04"
       ]
     },
     {
@@ -3084,7 +3305,15 @@
         "HN04-S04",
         "HG10-S04",
         "HN10-S04"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK05-S04",
+        "HG05-S04",
+        "HN04-S04",
+        "HG10-S04",
+        "HN10-S04"
+      ],
+      "parentCandidate": "KIR-004"
     },
     {
       "id": "KIR-013",
@@ -3095,7 +3324,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "existing district or story reference; placement pending"
+      "visibility_basis": "existing district or story reference; placement pending",
+      "parentCandidate": "KIR-004"
     },
     {
       "id": "KIR-014",
@@ -3161,7 +3391,8 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access"
+      "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "parentCandidate": "KIR-004"
     },
     {
       "id": "KIR-020",
@@ -3392,6 +3623,14 @@
       ],
       "questCandidates": [
         "G01"
+      ],
+      "sceneTitleMatches": [
+        "HG01-S02",
+        "HG05-S05",
+        "HG06-S05",
+        "HG08-S01",
+        "HG09-S02",
+        "HG18-S03"
       ]
     },
     {
@@ -3405,6 +3644,10 @@
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
+        "HG01-S01",
+        "HG05-S01"
+      ],
+      "sceneTitleMatches": [
         "HG01-S01",
         "HG05-S01"
       ]
@@ -3421,6 +3664,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG02-S05"
+      ],
+      "sceneTitleMatches": [
+        "HG02-S05"
       ]
     },
     {
@@ -3434,6 +3680,10 @@
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
+        "HG09-S01",
+        "HG15-S01"
+      ],
+      "sceneTitleMatches": [
         "HG09-S01",
         "HG15-S01"
       ]
@@ -3451,6 +3701,10 @@
       "sceneCandidates": [
         "HG01-S03",
         "HG08-S04"
+      ],
+      "sceneTitleMatches": [
+        "HG01-S03",
+        "HG08-S04"
       ]
     },
     {
@@ -3464,6 +3718,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG01-S04"
+      ],
+      "sceneTitleMatches": [
         "HG01-S04"
       ]
     },
@@ -3490,6 +3747,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG02-S02"
+      ],
+      "sceneTitleMatches": [
+        "HG02-S02"
       ]
     },
     {
@@ -3503,6 +3763,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG02-S03"
+      ],
+      "sceneTitleMatches": [
         "HG02-S03"
       ]
     },
@@ -3518,6 +3781,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG09-S03"
+      ],
+      "sceneTitleMatches": [
+        "HG09-S03"
       ]
     },
     {
@@ -3532,6 +3798,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG09-S04"
+      ],
+      "sceneTitleMatches": [
+        "HG09-S04"
       ]
     },
     {
@@ -3544,6 +3813,9 @@
       "source": "approved_conversation",
       "placement": "pending",
       "sceneCandidates": [
+        "HG06-S02"
+      ],
+      "sceneTitleMatches": [
         "HG06-S02"
       ]
     },
@@ -3559,6 +3831,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG06-S03"
+      ],
+      "sceneTitleMatches": [
+        "HG06-S03"
       ]
     },
     {
@@ -3572,6 +3847,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG09-S05"
+      ],
+      "sceneTitleMatches": [
         "HG09-S05"
       ]
     },
@@ -3587,6 +3865,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG08-S02"
+      ],
+      "sceneTitleMatches": [
+        "HG08-S02"
       ]
     },
     {
@@ -3600,6 +3881,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG10-S01"
+      ],
+      "sceneTitleMatches": [
         "HG10-S01"
       ]
     },
@@ -3615,6 +3899,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG10-S02"
+      ],
+      "sceneTitleMatches": [
+        "HG10-S02"
       ]
     },
     {
@@ -3628,6 +3915,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG10-S03"
+      ],
+      "sceneTitleMatches": [
         "HG10-S03"
       ]
     },
@@ -3643,6 +3933,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG10-S05"
+      ],
+      "sceneTitleMatches": [
+        "HG10-S05"
       ]
     },
     {
@@ -3656,6 +3949,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG11-S02"
+      ],
+      "sceneTitleMatches": [
         "HG11-S02"
       ]
     },
@@ -3672,6 +3968,10 @@
       "sceneCandidates": [
         "HG11-S03",
         "HN18-S01"
+      ],
+      "sceneTitleMatches": [
+        "HG11-S03",
+        "HN18-S01"
       ]
     },
     {
@@ -3686,6 +3986,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG15-S02"
+      ],
+      "sceneTitleMatches": [
+        "HG15-S02"
       ]
     },
     {
@@ -3699,33 +4002,44 @@
       "placement": "pending",
       "sceneCandidates": [
         "HG15-S04"
+      ],
+      "sceneTitleMatches": [
+        "HG15-S04"
       ]
     },
     {
       "id": "GOS-024",
       "name": "Nebelkinder-Treff",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
       "sceneCandidates": [
         "HG17-S03"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HG17-S03"
+      ],
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
     },
     {
       "id": "GOS-025",
       "name": "Versammlungshalle",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
       "sceneCandidates": [
         "HG17-S04"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HG17-S04"
+      ],
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
     },
     {
       "id": "GOS-026",
@@ -3738,6 +4052,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG18-S01"
+      ],
+      "sceneTitleMatches": [
         "HG18-S01"
       ]
     },
@@ -3752,6 +4069,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG18-S02"
+      ],
+      "sceneTitleMatches": [
         "HG18-S02"
       ]
     },
@@ -4129,6 +4449,10 @@
       "sceneCandidates": [
         "HK02-S01",
         "HG03-S01"
+      ],
+      "sceneTitleMatches": [
+        "HK02-S01",
+        "HG03-S01"
       ]
     },
     {
@@ -4144,26 +4468,34 @@
       "sceneCandidates": [
         "HK02-S02",
         "HG03-S02"
+      ],
+      "sceneTitleMatches": [
+        "HK02-S02",
+        "HG03-S02"
       ]
     },
     {
       "id": "HAF-013",
       "name": "Unterer Lieferweg",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
       "sceneCandidates": [
         "HG03-S03"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HG03-S03"
+      ],
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
     },
     {
       "id": "HAF-014",
       "name": "Empfangslager",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
@@ -4171,20 +4503,29 @@
       "sceneCandidates": [
         "HK02-S04",
         "HG03-S04"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HK02-S04",
+        "HG03-S04"
+      ],
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
     },
     {
       "id": "HAF-015",
       "name": "Treffpunkt am Wasser",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
       "sceneCandidates": [
         "HG03-S05"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HG03-S05"
+      ],
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
     },
     {
       "id": "HAF-016",
@@ -4197,6 +4538,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG17-S01"
+      ],
+      "sceneTitleMatches": [
         "HG17-S01"
       ]
     },
@@ -4212,6 +4556,9 @@
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
         "HN13-S01"
+      ],
+      "sceneTitleMatches": [
+        "HN13-S01"
       ]
     },
     {
@@ -4225,6 +4572,9 @@
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
+        "HN18-S02"
+      ],
+      "sceneTitleMatches": [
         "HN18-S02"
       ]
     },
@@ -4240,6 +4590,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HN18-S04"
+      ],
+      "sceneTitleMatches": [
+        "HN18-S04"
       ]
     },
     {
@@ -4253,6 +4606,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HN18-S03"
+      ],
+      "sceneTitleMatches": [
         "HN18-S03"
       ]
     },
@@ -4321,27 +4677,33 @@
       "id": "HAF-026",
       "name": "Versunkene Abtei",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
       "questCandidates": [
         "A02"
-      ]
+      ],
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
+      "mapScope": "offshore",
+      "type": "quest_site"
     },
     {
       "id": "HAF-027",
       "name": "Schiff ohne Morgen",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
       "questCandidates": [
         "A03"
-      ]
+      ],
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
+      "mapScope": "offshore",
+      "type": "quest_site"
     },
     {
       "id": "HAF-028",
@@ -4892,6 +5254,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG05-S02"
+      ],
+      "sceneTitleMatches": [
+        "HG05-S02"
       ]
     },
     {
@@ -4905,6 +5270,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG16-S02"
+      ],
+      "sceneTitleMatches": [
         "HG16-S02"
       ]
     },
@@ -4920,6 +5288,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG16-S03"
+      ],
+      "sceneTitleMatches": [
+        "HG16-S03"
       ]
     },
     {
@@ -4933,6 +5304,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG07-S01"
+      ],
+      "sceneTitleMatches": [
         "HG07-S01"
       ]
     },
@@ -4948,6 +5322,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG07-S02"
+      ],
+      "sceneTitleMatches": [
+        "HG07-S02"
       ]
     },
     {
@@ -4962,6 +5339,9 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HG07-S03"
+      ],
+      "sceneTitleMatches": [
+        "HG07-S03"
       ]
     },
     {
@@ -4975,6 +5355,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
+        "HG07-S04"
+      ],
+      "sceneTitleMatches": [
         "HG07-S04"
       ]
     },
@@ -5047,40 +5430,52 @@
       "id": "TIE-015",
       "name": "Grabungszugang",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
       "sceneCandidates": [
         "HN11-S01"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HN11-S01"
+      ],
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
     },
     {
       "id": "TIE-016",
       "name": "Fundamentgang",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
       "sceneCandidates": [
         "HN11-S02"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HN11-S02"
+      ],
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
     },
     {
       "id": "TIE-017",
       "name": "Mechanikkammer",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "restricted",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
       "sceneCandidates": [
         "HN11-S03"
-      ]
+      ],
+      "sceneTitleMatches": [
+        "HN11-S03"
+      ],
+      "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional."
     },
     {
       "id": "TIE-018",
@@ -5731,7 +6126,8 @@
     "Casino location approved; subareas restricted by default pending access rules. No gambling mechanics implemented.",
     "V1.8 visibility classification is a design proposal for access; uncertain geography remains review. Story candidates are literal matches, not verified canonical scene placement.",
     "V1.9 DM selection accepts engine-owned locationKnowledge {discovered,granted,blocked}; no DM response may grant these. House membership read from existing academy save. Discovery triggers not yet wired.",
-    "V2.0 deterministic saved-state sync: successful bowl opening confirms discovery of the grille; war blocks cistern and grille. No generic DM discovery trigger."
+    "V2.0 deterministic saved-state sync: successful bowl opening confirms discovery of the grille; war blocks cistern and grille. No generic DM discovery trigger.",
+    "Scene title matches confirm textual reference only, not district. Parent candidates are proposed map groupings, not canonical floor plans. Offshore quest sites are not fixed urban buildings."
   ],
   "worldStateRules": [
     {
