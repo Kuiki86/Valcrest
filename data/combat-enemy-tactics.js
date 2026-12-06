@@ -10,13 +10,26 @@ const allies=enemies.filter(e=>e!==enemy&&e.hp>0&&Number.isInteger(e.x)&&Number.
 const state={...ctx.state,objects:ctx.state.objects.filter(o=>!o.hidden&&o.discovered!==false)};
 const ranked=A.rank({state,actor,targets:[target],allies,profile:profile(enemy)});
 const attack=ranked.find(p=>p.type==="attack")?.score??0;
-const best=ranked.find(p=>p.type==="interact"&&p.score>Math.max(3,attack+1)&&p.action.type!=="drop");
+const pref=lightPreference(enemy), lighting=L||(typeof globalThis!=="undefined"?globalThis.ValcrestCombatLighting:null);
+const lightActions=new Set(["breakLantern","sabotage"]);
+const baseline=pref!=="neutral"&&lighting?lighting.calculate(arena,{dark}):null;
+const cell=p=>p.x+","+p.y;
+const level=(map,p)=>map[cell(p)]?.level??0;
+const adjusted=ranked.map(p=>{
+if(p.type!=="interact"||!lightActions.has(p.action.type)||!baseline)return p;
+const r=B.execute({...ctx,actor},p.action);if(!r.ok)return p;
+const after=lighting.calculate(r.state,{dark});
+const sign=pref==="light"?1:-1;
+const gain=sign*(level(after,actor)-level(baseline,actor));
+const team=allies.reduce((sum,a)=>{const preference=lightPreference(a);return sum+(preference==="neutral"?0:(preference==="light"?1:-1)*(level(after,a)-level(baseline,a)));},0);
+return {...p,score:p.score+Math.max(0,gain*8+team*2),lightGain:gain};
+}).sort((a,b)=>b.score-a.score);
+const best=adjusted.find(p=>p.type==="interact"&&p.score>Math.max(3,attack+1)&&p.action.type!=="drop");
 if(best){const r=B.execute({...ctx,actor},best.action);if(r.ok)return {type:"interact",action:best.action,score:best.score,state:r.state,events:r.events};}
 if(enemy.ranged&&typeof legalMove==="function"){
 const objects=[...state.objects,...(state.zones||[]).filter(z=>z.duration>0&&["smoke","steam"].includes(z.type)).map(z=>({...z,objectId:"smoke",height:3}))];
 const line=p=>T.preview({attacker:p,target,objects,tiles:state.tiles,mode:"ranged"});
 const old=line(actor);if(old.blocked){const blocked=new Set(ctx.state.objects.filter(o=>o.hp!==0&&!["ash","destroyed"].includes(o.state)&&ctx.state.terrain?.[o.x+","+o.y]&&ctx.state.terrain[o.x+","+o.y]!=="wasser").map(o=>o.x+","+o.y));const walk=new Map(ctx.state.tiles.filter(t=>!t.blocked&&!t.occupied&&!blocked.has(t.x+","+t.y)).map(t=>[t.x+","+t.y,t]));const key=p=>p.x+","+p.y;const queue=[{x:actor.x,y:actor.y,first:null}],seen=new Set([key(actor)]);for(let i=0;i<queue.length;i++){const q=queue[i];if(q.first&&!line(q).blocked)return {type:"move",...q.first};for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const p={x:q.x+dx,y:q.y+dy};if(seen.has(key(p))||!walk.has(key(p))||(!q.first&&!legalMove(p.x,p.y)))continue;seen.add(key(p));queue.push({...p,first:q.first||p});}}}}
-const pref=lightPreference(enemy), lighting=L||(typeof globalThis!=="undefined"?globalThis.ValcrestCombatLighting:null);
 if(pref!=="neutral"&&lighting&&typeof legalMove==="function"){
 const fields=lighting.calculate(arena,{dark}), key=p=>p.x+","+p.y, current=fields[key(actor)]?.level;
 const dist=p=>Math.max(Math.abs(p.x-target.x),Math.abs(p.y-target.y));
