@@ -23,3 +23,6 @@ jobs:
       - name: Wave 1B armor checks
         if: always()
         run: node integration/item-expansion/rc11-wave1b.cjs
+      - name: Wave 2 acceptance
+        if: always()
+        run: node integration/item-expansion/rc11-wave2-acceptance.cjs
