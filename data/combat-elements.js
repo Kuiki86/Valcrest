@@ -7,12 +7,12 @@ const near=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1;
 const alive=o=>!["ash","destroyed"].includes(o.state)&&o.hp!==0;
 const material=o=>E.objects[o.objectId]?.material;
 const has=(o,tag)=>E.materials[material(o)]?.includes(tag);
-function copy(s){return {objects:s.objects.map(o=>({...o})),zones:(s.zones||[]).map(z=>({...z})),round:s.round||0};}
+function copy(s){return {...s,objects:s.objects.map(o=>({...o})),zones:(s.zones||[]).map(z=>({...z})),round:s.round||0};}
 function zone(s,p,type,duration=2){const z=s.zones.find(z=>key(z)===key(p)&&z.type===type);if(z)z.duration=Math.max(z.duration,duration);else s.zones.push({x:p.x,y:p.y,type,duration});}
 function damage(o,n){if(o.hp===null||o.hp===undefined)return;o.hp=Math.max(0,o.hp-n);if(o.hp===0)o.state=o.state==="burning"?"ash":"destroyed";}
 function apply(input,{element,x,y,power=1,dx=0,dy=0}={}){
 if(!elements.includes(element)||!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||!Number.isFinite(power)||power<=0||power>100)throw Error("Invalid elemental action");
-const s=copy(input),events=[],p={x,y};const emit=(type,o,extra={})=>events.push({type,x:o.x,y:o.y,objectId:o.objectId||null,...extra});
+const s=copy(input),events=[],p={x,y};const inArena=t=>t.x>=0&&t.y>=0&&(!Array.isArray(s.tiles)||s.tiles.some(a=>key(a)===key(t)&&!a.blocked));if(!inArena(p))throw Error("Target outside arena");const emit=(type,o,extra={})=>events.push({type,x:o.x,y:o.y,objectId:o.objectId||null,...extra});
 const targets=s.objects.filter(o=>key(o)===key(p)&&alive(o)).sort((a,b)=>String(a.instanceId).localeCompare(String(b.instanceId)));
 if(element==="water"){const hot=s.zones.some(z=>key(z)===key(p)&&z.type==="fire");s.zones=s.zones.filter(z=>key(z)!==key(p)||!["fire","electric"].includes(z.type));zone(s,p,"wet");if(hot)zone(s,p,"steam");}
 if(element==="fire"){const wet=s.zones.some(z=>key(z)===key(p)&&z.type==="wet");const ice=s.zones.some(z=>key(z)===key(p)&&z.type==="ice");if(wet||ice){s.zones=s.zones.filter(z=>key(z)!==key(p)||!["wet","ice"].includes(z.type));zone(s,p,ice?"wet":"steam");emit("thermalReaction",p);return {state:s,events};}}
@@ -26,10 +26,11 @@ if((element==="light"||element==="shadow")&&spec?.resonance==="shadow"){emit(ele
 if(element==="arcane"&&has(o,"chargeable")){o.charge=(o.charge||0)+power;if(o.charge>=3){o.charge=0;o.state="overloaded";zone(s,o,"arcaneDischarge",1);emit("overload",o);}else emit("charge",o,{charge:o.charge});}
 }
 if(element==="lightning"){const conductive=new Map();for(const o of s.objects.filter(alive))if(has(o,"conductive")||o.state==="wet")conductive.set(key(o),o);for(const z of s.zones)if(z.type==="wet")conductive.set(key(z),z);if(conductive.has(key(p))){const q=[p],seen=new Set([key(p)]);for(let i=0;i<q.length;i++){const t=q[i];zone(s,t,"electric",1);emit("conduct",t,{power});for(const [k,n] of conductive)if(!seen.has(k)&&near(t,n)){seen.add(k);q.push(n);}}}}
-if(element==="wind"){if(!Number.isInteger(dx)||!Number.isInteger(dy)||Math.abs(dx)+Math.abs(dy)!==1)throw Error("Wind direction required");const moving=s.zones.filter(z=>key(z)===key(p)&&["steam","smoke"].includes(z.type));for(const z of moving){const to={x:z.x+dx,y:z.y+dy};if(to.x<0||to.y<0)continue;s.zones=s.zones.filter(a=>a!==z);zone(s,to,z.type,z.duration);emit("disperse",to);}}
+if(element==="wind"){if(!Number.isInteger(dx)||!Number.isInteger(dy)||Math.abs(dx)+Math.abs(dy)!==1)throw Error("Wind direction required");const moving=s.zones.filter(z=>key(z)===key(p)&&["steam","smoke"].includes(z.type));for(const z of moving){const to={x:z.x+dx,y:z.y+dy};if(!inArena(to))continue;s.zones=s.zones.filter(a=>a!==z);zone(s,to,z.type,z.duration);emit("disperse",to);}const to={x:x+dx,y:y+dy};if(inArena(to)&&s.zones.some(z=>key(z)===key(p)&&z.type==="fire")&&!s.zones.some(z=>key(z)===key(to)&&["wet","ice"].includes(z.type))){for(const o of s.objects.filter(o=>key(o)===key(to)&&alive(o)&&o.state==="intact"&&has(o,"flammable"))){o.state="burning";zone(s,o,"fire",3);emit("windIgnite",o);}}}
+if(element==="earth"&&Array.isArray(s.tiles)){const tile=s.tiles.find(t=>key(t)===key(p));if(tile&&!tile.spawn&&!tile.exit&&!tile.road&&!tile.occupied&&!targets.length){const wall=E.instantiate("rock",x,y,"earth:"+key(p));wall.hp=6;wall.temporary=true;wall.duration=3;if(E.preservesConnectivity(E.connectivity(s.tiles,s.objects.filter(alive)),E.connectivity(s.tiles,[...s.objects.filter(alive),wall]))){s.objects.push(wall);emit("earthWall",wall);}}}
 return {state:s,events};
 }
 function tick(input){const s=copy(input),events=[];const burning=s.objects.filter(o=>alive(o)&&o.state==="burning");s.zones=s.zones.map(z=>({...z,duration:z.duration-1})).filter(z=>z.duration>0);const ignite=new Set();for(const o of burning){damage(o,has(o,"fastBurn")?2:1);events.push({type:"burnTick",objectId:o.objectId,x:o.x,y:o.y,state:o.state});zone(s,o,"smoke",2);if(alive(o))zone(s,o,"fire",2);for(const n of s.objects)if(alive(n)&&n.state==="intact"&&has(n,"flammable")&&near(o,n))ignite.add(n);}
-for(const n of ignite){n.state="burning";zone(s,n,"fire",3);events.push({type:"spread",objectId:n.objectId,x:n.x,y:n.y});}s.round++;return {state:s,events};}
+for(const n of ignite){n.state="burning";zone(s,n,"fire",3);events.push({type:"spread",objectId:n.objectId,x:n.x,y:n.y});}s.objects=s.objects.map(o=>o.temporary?{...o,duration:o.duration-1}:o).filter(o=>!o.temporary||o.duration>0);s.round++;return {state:s,events};}
 return Object.freeze({version:"2.0.3-alpha",elements,apply,tick});
 });
