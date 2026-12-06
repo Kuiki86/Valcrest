@@ -53,3 +53,10 @@ const masterHtml=ui.render({}, {},{});
 for(const p of initial.markers){assert(masterHtml.includes('data-geo-pick="'+p.id+'"'));assert(masterHtml.includes('cx="'+p.x+'" cy="'+p.y+'"'));}
 assert(masterHtml.indexOf('master-map.svg')<masterHtml.indexOf('data-geo-pick='));
 console.log('Master map alignment regression passed');
+
+// District framing uses the canonical city coordinates without rescaling pins.
+const geography=require('../data/locations/geography-draft.json');
+for(const b of geography.districtBounds){const v=ui.viewport({district:b.district});assert(v.size<1000);assert(v.x<=b.rect[0]&&v.y<=b.rect[1]&&v.x+v.size>=b.rect[2]&&v.y+v.size>=b.rect[3]);for(const zoom of [1,1.5,2,2.5]){const q=ui.viewport({district:b.district,zoom});assert(q.x>=0&&q.y>=0&&q.x+q.size<=1000.000001&&q.y+q.size<=1000.000001);const x=b.rect[2],y=b.rect[3],s=ui.viewport({district:b.district,zoom},{x,y});assert(s.x<=x&&s.y<=y&&s.x+s.size>=x&&s.y+s.size>=y);}}
+assert.equal(ui.viewport({}).size,1000);
+assert.equal(ui.viewport({scope:'depth',district:'hain'}).size,1000);
+console.log('District viewport regression passed');
