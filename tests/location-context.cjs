@@ -65,3 +65,10 @@ assert(!api.select({district:'gildenring',state:api.syncState({}, {casinoKnown:t
  assert.equal(api.promptDemand({...base,text:'Ich schlafe'}),'');
  assert(html.includes('api.promptDemand({district:S.loc,kind:a?.kind'));
 }
+
+{
+ const s=(text,extra={})=>api.selectDemand({district:'arkanum',kind:'free',text,...extra});
+ for(const q of ['Ich lese Bücher','Ich repariere meine Werkstatt','Ich kaufe einen Heiltrank','Ich schlafe']) assert.equal(s(q).length,0);
+ assert.equal(s('Ich erkunde die Stadt').length,4);
+ for(const l of registry.locations){const ctx={district:l.district,kind:'free',text:l.id,mature:true,mapDiscovery:{[l.id]:'visited'}};const found=api.selectDemand(ctx).some(x=>x.id===l.id&&x.k===1);assert.equal(found,l.visibility==='public'&&l.revealMode!=='event',l.id);}
+}
