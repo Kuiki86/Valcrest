@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.5",
+  "version": "1.6",
   "status": "approved_names_pending_geography_and_audit",
   "districts": [
     {
@@ -69,51 +69,56 @@
       "id": "KRH-002",
       "name": "Schloss Valcrest",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KRH-003",
       "name": "Thronsaal",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KRH-004",
       "name": "Kaserne der Silbernen Lanze",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KRH-005",
       "name": "Kasernenhof",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KRH-006",
       "name": "Übungsplätze",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KRH-007",
@@ -179,11 +184,12 @@
       "id": "KRH-013",
       "name": "Königstor",
       "district": "kronhuegel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KRH-014",
@@ -615,7 +621,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "depth_m": 30,
-      "notes": "Möglicher Geheimgang am Grund zu den Katakomben; Magie, Rätsel und hextechartige Mechanik."
+      "publicNotes": "30 Meter tiefer See auf dem Akademiegelände.",
+      "secretNotes": "Möglicher Geheimgang am Grund zu den Katakomben; Magie, Rätsel und hextechartige Mechanik."
     },
     {
       "id": "ARK-002",
@@ -702,41 +709,45 @@
       "id": "ARK-010",
       "name": "Magierakademie",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "ARK-011",
       "name": "Aula der fünf Häuser",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "ARK-012",
       "name": "Fakultäten der Magieschulen",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "ARK-013",
       "name": "Turmbibliothek",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "ARK-014",
@@ -812,21 +823,23 @@
       "id": "ARK-021",
       "name": "Elementargärten",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "ARK-022",
       "name": "Gewächshaus",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "ARK-023",
@@ -842,11 +855,12 @@
       "id": "ARK-024",
       "name": "Übungsarena",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "ARK-025",
@@ -972,11 +986,12 @@
       "id": "ARK-037",
       "name": "Sternwarte",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "ARK-038",
@@ -1002,21 +1017,23 @@
       "id": "ARK-040",
       "name": "Akademievorplatz",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "ARK-041",
       "name": "Akademietor",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "ARK-042",
@@ -1352,11 +1369,12 @@
       "id": "ARK-075",
       "name": "Großer Saal",
       "district": "arkanum",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "ARK-076",
@@ -1412,21 +1430,23 @@
       "id": "MES-005",
       "name": "Hextech-Werkstätten",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "MES-006",
       "name": "Schusswaffenmanufakturen",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "MES-007",
@@ -1722,71 +1742,78 @@
       "id": "GIL-002",
       "name": "Händlergilde",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "GIL-003",
       "name": "Schmiedegilde",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "GIL-004",
       "name": "Alchemistengilde",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "GIL-005",
       "name": "Abenteurergilde",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "GIL-006",
       "name": "Diebesgilde",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "GIL-007",
       "name": "Schwarzes Brett",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "GIL-008",
       "name": "Gildenhalle",
       "district": "gildenring",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "GIL-009",
@@ -2146,51 +2173,56 @@
       "id": "STE-002",
       "name": "Gasthaus zum Steinkrug",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "STE-003",
       "name": "Wochenmarkt",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "STE-004",
       "name": "Schulen der Kirche",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "STE-005",
       "name": "Handwerkerhöfe",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "STE-006",
       "name": "Jahrmarktplatz",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "STE-007",
@@ -2528,31 +2560,34 @@
       "id": "KIR-004",
       "name": "Tempel der Zwölf Götter",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KIR-005",
       "name": "Senatsgebäude",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KIR-006",
       "name": "Gerichtsgebäude",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KIR-007",
@@ -2588,11 +2623,12 @@
       "id": "KIR-010",
       "name": "Hospital der Kirche",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KIR-011",
@@ -2608,41 +2644,45 @@
       "id": "KIR-012",
       "name": "Tempelvorhof",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KIR-013",
       "name": "Kreuzgang",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KIR-014",
       "name": "Kräutergarten",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KIR-015",
       "name": "Pilgerherberge",
       "district": "tempel",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "KIR-016",
@@ -2888,11 +2928,12 @@
       "id": "GOS-002",
       "name": "Unter den Brücken",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "GOS-003",
@@ -2908,11 +2949,12 @@
       "id": "GOS-004",
       "name": "Brückenmarkt",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "GOS-005",
@@ -3368,11 +3410,12 @@
       "id": "GOS-050",
       "name": "Kupferbrücke",
       "district": "gosse",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "HAF-001",
@@ -3410,51 +3453,56 @@
       "id": "HAF-004",
       "name": "Hafendocks",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "HAF-005",
       "name": "Fischmarkt",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "HAF-006",
       "name": "Marktplatz",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "HAF-007",
       "name": "Arena",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "HAF-008",
       "name": "Schwarzmarkt",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "HAF-009",
@@ -3470,11 +3518,12 @@
       "id": "HAF-010",
       "name": "Weitere Tavernen",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "HAF-011",
@@ -3540,21 +3589,23 @@
       "id": "HAF-017",
       "name": "Hafenkai",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "HAF-018",
       "name": "Hafenpromenade",
       "district": "hafen",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "HAF-019",
@@ -3850,31 +3901,34 @@
       "id": "HAI-001",
       "name": "Heiliger Hain",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "HAI-002",
       "name": "Druidenkreis",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "HAI-003",
       "name": "Schamanenlager",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "HAI-004",
@@ -4130,11 +4184,12 @@
       "id": "TIE-001",
       "name": "Kanalisation",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "TIE-002",
@@ -4220,21 +4275,23 @@
       "id": "TIE-010",
       "name": "Katakomben",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "TIE-011",
       "name": "Ruinen der Alten",
       "district": "tiefe",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
-      "placement": "pending"
+      "placement": "pending",
+      "visibility_basis": "existing district or story reference; placement pending"
     },
     {
       "id": "TIE-012",
