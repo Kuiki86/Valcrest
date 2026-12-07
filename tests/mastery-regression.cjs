@@ -35,3 +35,15 @@ test('older event denied after save reload',()=>{const a=m.advance(d,select(),{e
 test('switch cannot replay same sequence on another path',()=>{const a=select('craft',hit(select()).state);assert.equal(hit(a,'crafted','craft').reason,'duplicate-or-stale')});
 test('invalid event does not consume sequence',()=>{const a=select();assert.equal(hit(a,'crafted').ok,false);assert.equal(hit(a).ok,true)});
 console.log(count+' total mastery regressions passed');
+
+const bd={paths:[{id:'a',events:['hit'],thresholds:[1,2,3],bonuses:[{numeric:{damage:1},capabilities:['first']},{numeric:{damage:2,resist:5},capabilities:['first','second']},{numeric:{damage:2}}]},{id:'b',events:['cast'],thresholds:[1],bonuses:[{numeric:{damage:9}}]}],completeBonus:{numeric:{attr:2},capabilities:['dual']}};
+const opts={eligible:true,allowedStats:['damage','resist','attr']};
+test('rank zero grants nothing',()=>assert.deepEqual(m.bonuses(bd,{active:'a'},opts),{numeric:{},capabilities:[]}));
+test('rank bonuses cumulative and capabilities unique',()=>assert.deepEqual(m.bonuses(bd,{active:'a',progress:{a:2}},opts),{numeric:{damage:3,resist:5},capabilities:['first','second']}));
+test('inactive path excluded',()=>assert.deepEqual(m.bonuses(bd,{active:'b',progress:{a:3,b:1}},opts),{numeric:{damage:9,attr:2},capabilities:['dual']}));
+test('ineligible item grants nothing',()=>assert.deepEqual(m.bonuses(bd,{active:'a',progress:{a:3,b:1}},{...opts,eligible:false}),{numeric:{},capabilities:[]}));
+test('completion requires every path',()=>assert.equal(m.bonuses(bd,{active:'a',progress:{a:3,b:0}},opts).numeric.attr,undefined));
+test('numeric allowlist enforced',()=>assert.deepEqual(m.bonuses(bd,{active:'a',progress:{a:2}},{eligible:true,allowedStats:['resist']}).numeric,{resist:5}));
+test('nonfinite numeric modifiers ignored',()=>{const bad={paths:[{id:'a',events:['hit'],thresholds:[1],bonuses:[{numeric:{damage:Infinity,resist:NaN,attr:'2'}}]}]};assert.deepEqual(m.bonuses(bad,{active:'a',progress:{a:1}},opts).numeric,{})});
+test('projection does not mutate persisted state',()=>{const old={active:'a',progress:{a:2,b:0},lastEventSeq:5},before=JSON.stringify(old);m.bonuses(bd,old,opts);m.bonuses(bd,old,opts);assert.equal(JSON.stringify(old),before)});
+console.log(count+' total mastery regressions passed');
