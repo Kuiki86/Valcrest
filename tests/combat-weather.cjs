@@ -86,3 +86,41 @@ A.equal(sheltered.objects[1].state,"wet");
 A.equal(sheltered.objects[2].hp,2);
 A.equal(sheltered.objects[3].state,"intact");
 console.log("Heat drying, thawing, burn acceleration and shelter passed");
+
+const B=require("../data/combat-reaction-bridge.js");
+const stressTiles=Array.from({length:36},(_,i)=>({x:i%6,y:Math.floor(i/6)}));
+const weatherNames=["klar","bewoelkt","regen","gewitter","nebel","schnee","hitze","sturm"];
+const spellNames=["feuer","wasser","frost","blitz","wind","erde","licht","schatten","arkan"];
+let scenarios=0,transitions=0,maxZones=0;
+const started=Date.now();
+for(let seed=0;seed<100;seed++)for(const name of weatherNames)for(const exposed of [true,false]){
+ const weather={exposed,weather:exposed?name:null};
+ let a={seed,round:0,weather,tiles:stressTiles,objects:E.generate({tiles:stressTiles,context:{district:"hafen"},seed,limit:8}),zones:[]};
+ for(let round=0;round<100;round++){
+  const x=(seed+round)%6,y=(seed+Math.floor(round/6))%6;
+  const before=JSON.stringify(a);
+  const prepared=W.drift(W.apply(a,weather),weather);
+  const reacted=B.react(prepared,{element:spellNames[(seed+round)%spellNames.length],cells:[{x,y}],origin:{x:(x+5)%6,y}}).arena;
+  const next=B.tick(reacted).arena;
+  A.equal(JSON.stringify(a),before);
+  A.equal(next.round,round+1);
+  const seen=new Set();
+  for(const z of next.zones){
+   A.ok(Number.isInteger(z.x)&&Number.isInteger(z.y)&&z.x>=0&&z.x<6&&z.y>=0&&z.y<6);
+   A.ok(Number.isFinite(z.duration)&&z.duration>0);
+   const id=z.x+","+z.y+":"+z.type;A.ok(!seen.has(id),id);seen.add(id);
+  }
+  for(const o of next.objects)A.ok(o.hp===null||Number.isFinite(o.hp)&&o.hp>=0);
+  A.ok(next.zones.length<=36*12);
+  maxZones=Math.max(maxZones,next.zones.length);
+  if(round===49){
+   const restored=JSON.parse(JSON.stringify(next));
+   A.deepEqual(B.tick(W.drift(W.apply(restored,weather),weather)),B.tick(W.drift(W.apply(next,weather),weather)));
+   a=restored;
+  }else a=next;
+  transitions++;
+ }
+ scenarios++;
+}
+A.equal(scenarios,1600);A.equal(transitions,160000);
+console.log("Weather stress: "+scenarios+" scenarios, "+transitions+" rounds, peak "+maxZones+" zones, "+(Date.now()-started)+" ms");
