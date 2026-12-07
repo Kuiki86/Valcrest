@@ -119,3 +119,23 @@ test('Declarative weapon registry preserves F02 and F07 effects',()=>{
  assert.equal(R.weaponEventEffects('constructor',ctx).length,0);
 });
 console.log(count+' total wave 4B checks including declarative weapons');
+
+test('Shared shadow melee negation preserves eligibility and non-stacking',()=>{
+ const b05=item('B05'),b21=item('B21');let calls=0;
+ const pass=()=>{calls++;return .099};
+ assert.equal(R.shadowMeleeNegation([b05],{eligible:true},pass),true);
+ assert.equal(R.shadowMeleeNegation([b21],{eligible:true,b21Negate:true},pass),true);
+ assert.equal(R.shadowMeleeNegation([b05,b21],{eligible:true,b21Negate:true},pass),true);
+ assert.equal(calls,3);
+ assert.equal(R.shadowMeleeNegation([b05],{eligible:true},()=>.1),false);
+ const forbidden=()=>{throw Error('ineligible RNG')};
+ assert.equal(R.shadowMeleeNegation([b05],{eligible:false},forbidden),false);
+ assert.equal(R.shadowMeleeNegation([{...b05,placed:false}],{eligible:true},forbidden),false);
+ assert.equal(R.shadowMeleeNegation([b21],{eligible:true,b21Negate:false},forbidden),false);
+ assert.equal(R.shadowMeleeNegation([],{eligible:true},forbidden),false);
+ const src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const hurt=src.split('\n').find(x=>x.startsWith('function hurtHero('));
+ assert.ok(hurt&&hurt.includes('shadowMeleeNegation(S.inv.items'));
+ assert.ok(hurt.includes('direct&&c.en.includes(src)&&!U.e2in&&!U.hexOn&&n>0&&!src.ranged&&c.g&&dHero(src)<=1'));
+});
+console.log(count+' total wave 4B checks including shared melee defense');
