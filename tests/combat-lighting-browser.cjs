@@ -12,6 +12,19 @@ if(!root){root=document.createElement("div");root.id="light-test";root.style.css
 root.innerHTML='<div class="gb-in"><button id="light-probe" style="position:absolute;left:40%;top:40%;width:30px;height:30px">Test</button>'+vcC2LightMap(arena,true)+'</div>';
 root.querySelector("#light-probe").onclick=()=>root.dataset.clicked="yes";
 return ValcrestCombatLighting.calculate(arena,{dark:true})["2,2"];
+},storeReloadFixture(){
+ const N=ValcrestCombatNarration;
+ const state={hero:{hp:9,mana:3,cu:50,xp:120},inv:{items:[{def:"testReward",uid:"reward-1"}]},combat:null,log:[],opts:[],persist:{ledger:[]},combat2PendingFinale:N.pendingFinale({kind:"combatEnd",text:"Sieg über Wächter",combatFinale:{id:"reload-test",actions:[{kind:"weapon",name:"Langschwert",element:"phys",target:"Wächter",result:"defeated"}],environment:[]}})};
+ localStorage.setItem("vc-test-combat-finale",JSON.stringify(state));
+ return state.combat2PendingFinale.key;
+},recoverReloadFixture(commit=false){
+ const state=JSON.parse(localStorage.getItem("vc-test-combat-finale")),ui={};
+ const source=gCombat2RecoverFinale.toString();
+ const recover=new Function("S","U","globalThis","persistInit","save",source+";return gCombat2RecoverFinale();");
+ const persist=()=>localStorage.setItem("vc-test-combat-finale",JSON.stringify(state));
+ if(commit&&state.combat2PendingFinale){state.persist.ledger.push({id:state.combat2PendingFinale.key});}
+ const result=recover(state,ui,globalThis,()=>state.persist,persist);
+ return {result,key:ui.retry?.a?._eid||null,hero:state.hero,items:state.inv.items,logCount:state.log.length,pending:!!state.combat2PendingFinale,combat:state.combat};
 },finaleProbe(){
  const N=ValcrestCombatNarration;
  const previous=S,previousRetry=U.retry,previousDirty=dirty;
@@ -67,7 +80,36 @@ assert.equal(finale.committed,false);
 assert.equal(finale.pending,false);
 assert.equal(finale.key,"combat-final:browser-test");
 assert.deepEqual(finale.packet.actions[0],["spell","Blitzschlag","blitz","Wächter","hit",""]);
+const reloadKey=await page.evaluate(()=>window.__combatLightTest.storeReloadFixture());
+assert.equal(reloadKey,"combat-final:reload-test");
+await page.reload({waitUntil:"domcontentloaded"});
+await page.waitForFunction(()=>typeof window.__combatLightTest?.recoverReloadFixture==="function");
+const reload=await page.evaluate(()=>window.__combatLightTest.recoverReloadFixture());
+assert.equal(reload.result,true);
+assert.equal(reload.key,reloadKey);
+assert.deepEqual(reload.hero,{hp:9,mana:3,cu:50,xp:120});
+assert.deepEqual(reload.items,[{def:"testReward",uid:"reward-1"}]);
+assert.equal(reload.combat,null);
+assert.equal(reload.logCount,1);
+await page.reload({waitUntil:"domcontentloaded"});
+await page.waitForFunction(()=>typeof window.__combatLightTest?.recoverReloadFixture==="function");
+const again=await page.evaluate(()=>window.__combatLightTest.recoverReloadFixture());
+assert.equal(again.key,reloadKey);
+assert.equal(again.logCount,1);
+const committed=await page.evaluate(()=>window.__combatLightTest.recoverReloadFixture(true));
+assert.equal(committed.result,false);
+assert.equal(committed.pending,false);
+await page.reload({waitUntil:"domcontentloaded"});
+await page.waitForFunction(()=>typeof window.__combatLightTest?.recoverReloadFixture==="function");
+const finalState=await page.evaluate(()=>window.__combatLightTest.recoverReloadFixture());
+assert.equal(finalState.result,false);
+assert.equal(finalState.pending,false);
+assert.equal(finalState.key,null);
+assert.deepEqual(finalState.hero,reload.hero);
+assert.deepEqual(finalState.items,reload.items);
+assert.equal(finalState.logCount,1);
 assert.deepEqual(errors,[]);
+console.log("PASS combat finale real page reload "+name+" "+JSON.stringify(viewport));
 console.log("PASS combat finale host guard and recovery "+name+" "+JSON.stringify(viewport));
 await context.close();
 console.log("PASS combat light overlay "+name+" "+JSON.stringify(viewport));
