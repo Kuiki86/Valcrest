@@ -95,13 +95,22 @@ const {chromium}=require('playwright');
    const cells=page.locator('.vc-inventory-layout .bag .cell');
    assert.ok(await cells.count()>0);
    assert.equal(await page.locator('.vc-synergy-target').count(),0);
-   const cell=(x,y)=>cells.locator('xpath=self::*[@data-x="'+x+'" and @data-y="'+y+'"]');
+   const cell=(x,y)=>page.locator('.vc-inventory-layout .bag .cell[data-x="'+x+'"][data-y="'+y+'"]');
    const emptyCell=cell(0,0);
-   assert.match(await emptyCell.evaluate(e=>getComputedStyle(e).backgroundImage),/\/ui_v2\/inventory_slot_empty\.webp/);
+   await emptyCell.waitFor({state:'visible'});assert.equal(await emptyCell.count(),1);// Rendering may replace a cell between locator resolution and evaluation.
+   // Resolve the current node inside one browser-side operation; retain the exact image assertion.
+   const slotStyle=async(x,y,expected)=>{
+     const selector='.vc-inventory-layout .bag .cell[data-x="'+x+'"][data-y="'+y+'"]';
+     await page.waitForFunction(({selector,source})=>{const e=document.querySelector(selector);return e?.isConnected&&e.getBoundingClientRect().width>0&&getComputedStyle(e).backgroundImage.includes(source);},{selector,source:expected},{timeout:5000});
+     const value=await page.evaluate(selector=>{const e=document.querySelector(selector);if(!e?.isConnected)return null;return getComputedStyle(e).backgroundImage;},selector);
+     assert.ok(value&&value.includes(expected),'Current connected slot must show '+expected);
+     return value;
+   };
+   assert.match(await slotStyle(0,0,'/ui_v2/inventory_slot_empty.webp'),/\/ui_v2\/inventory_slot_empty\.webp/);
    await page.locator('[data-a="selG"][data-u="'+ids.d+'"]').click();
    const target=cell(2,1);
    assert.match(await target.getAttribute('class'),/vc-synergy-target/);
-   assert.match(await target.evaluate(e=>getComputedStyle(e).backgroundImage),/\/filigran-qa2\/slot_synergy\.webp/);
+   assert.match(await slotStyle(2,1,'/filigran-qa2/slot_synergy.webp'),/\/filigran-qa2\/slot_synergy\.webp/);
    for(const [p,size] of [['assets/ui_v2/inventory_slot_empty.webp',[96,96]],['assets/ui_v2/imported/filigran-qa2/slot_synergy.webp',[200,208]]])assert.deepEqual(await page.evaluate(async p=>{const im=new Image();im.src=p;await im.decode();return [im.naturalWidth,im.naturalHeight]},p),size);
    await target.click();
    const placed=await page.evaluate(()=>window.__vcTest.feedbackState());
