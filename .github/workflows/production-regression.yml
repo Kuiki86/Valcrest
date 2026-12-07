@@ -2,7 +2,7 @@ name: Production regression
 on:
   push:
     paths:
-      - 'production-transaction-planner.js'
+      - 'data/engine/production-transaction-planner.js'
       - 'data/rc11-rules.js'
       - 'tests/production-regression.cjs'
       - 'tests/production-browser.cjs'
@@ -10,7 +10,7 @@ on:
       - '.github/workflows/production-regression.yml'
   pull_request:
     paths:
-      - 'production-transaction-planner.js'
+      - 'data/engine/production-transaction-planner.js'
       - 'data/rc11-rules.js'
       - 'tests/production-regression.cjs'
       - 'tests/production-browser.cjs'

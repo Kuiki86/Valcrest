@@ -6,7 +6,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const ctx=vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'),ctx);
-vm.runInContext(fs.readFileSync(path.join(root,'production-transaction-planner.js'),'utf8'),ctx);
+vm.runInContext(fs.readFileSync(path.join(root,'data/engine/production-transaction-planner.js'),'utf8'),ctx);
 const rc=ctx.VC_RC11,p=ctx.VC_PRODUCTION;
 const plain=x=>JSON.parse(JSON.stringify(x));
 let count=0;

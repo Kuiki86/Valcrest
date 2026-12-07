@@ -13,7 +13,7 @@ async function run(browserType){
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.setContent('<main id="app"></main>');
  await page.addScriptTag({path:path.join(root,'data/rc11-rules.js')});
- await page.addScriptTag({path:path.join(root,'production-transaction-planner.js')});
+ await page.addScriptTag({path:path.join(root,'data/engine/production-transaction-planner.js')});
  await page.addScriptTag({content:`
  var S={hero:{mats:{saatgut:2}},inv:{items:[]},combat:false,persist:{revision:0,ledger:[]}};
  var U={busy:false};var MATS={saatgut:'Saatgut',kraeuter:'Kräuter',glutkraut:'Glutkraut',blutkraut:'Blutkraut',nachtkraut:'Nachtkraut',giftkraut:'Giftkraut',daemmerbluete:'Dämmerblüte'};

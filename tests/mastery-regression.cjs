@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const m=require('../mastery-engine.js');
+const m=require('../data/engine/mastery-engine.js');
 const d={paths:[{id:'combat',events:['hit'],thresholds:[20,60,150]},{id:'craft',events:['crafted'],thresholds:[2,4,8]}]};
 let count=0;
 function test(name,fn){fn();count++;console.log('PASS '+name)}
@@ -63,7 +63,7 @@ test('invalid dual state sanitized',()=>{for(const id of ['a','missing'])assert.
 test('primary switch cannot duplicate secondary',()=>{const r=m.select(dual,secondary().state,'b',{eligible:true});assert.equal(r.state.active,'b');assert.equal(r.state.secondary,undefined);assert.equal(r.state.lastEventSeq,12)});
 console.log(count+' total mastery regressions passed');
 
-const events=require('../mastery-event-planner.js');
+const events=require('../data/engine/mastery-event-planner.js');
 const defs={artifact:d};
 const instance=(uid,extra={})=>({uid,def:'artifact',eligible:true,mastery:select(),...extra});
 const eventPlan=(instances,extra={})=>events.plan({engine:m,instances,definitions:defs,event:'hit',seq:1,lastSeq:0,authorized:true,...extra});
