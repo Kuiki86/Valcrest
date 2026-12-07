@@ -46,5 +46,11 @@ function narrativeOnly(j){
  if(Array.isArray(j?.options))out.options=j.options.slice(0,5).map(o=>typeof o==="string"?o:typeof o?.text==="string"?o.text:"").filter(Boolean);
  return out;
 }
-return Object.freeze({version:"2.0-engine-first-alpha",create,append,route,finale,actionHighlights,selectActions,isFinaleAction,narrativeOnly});
+// Internal closure identity never needs to be sent to the storyteller.
+function finaleKey(a){const id=a?.combatFinale?.id;return isFinaleAction(a)&&typeof id==="string"&&/^[a-z0-9:-]{1,80}$/.test(id)?"combat-final:"+id:null;}
+function promptPacket(packet){
+ const p=packet||{};
+ return {actions:(Array.isArray(p.actions)?p.actions:[]).slice(0,12).map(e=>[e.kind,e.name,e.element,e.target,e.result,e.mode||"" ]),environment:(Array.isArray(p.environment)?p.environment:[]).slice(0,12).map(e=>({k:e.k,...(e.o?{o:e.o}:{}),...(e.p?{p:e.p}:{}),...(e.st?{st:e.st}:{}),...(e.t?{t:e.t}:{}),...(e.s?{s:e.s}:{})}))};
+}
+return Object.freeze({version:"2.0-engine-first-alpha",create,append,route,finale,actionHighlights,selectActions,isFinaleAction,narrativeOnly,finaleKey,promptPacket});
 });
