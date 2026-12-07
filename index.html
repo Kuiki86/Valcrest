@@ -1353,6 +1353,7 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/rc11-assets.js" data-vc-release-source></script>
 <script src="data/rc11-item-assets.js" data-vc-release-source></script>
 <script src="data/rc11-rules.js" data-vc-release-source></script>
+<script src="production-transaction-planner.js" data-vc-release-source></script>
 <script src="data/sq.js" data-vc-release-source></script>
 <script src="data/pz.js" data-vc-release-source></script>
 <script src="data/dm-v2-shadow.js" data-vc-release-source></script>
@@ -3292,6 +3293,22 @@ const clock=()=>{const m=Math.round(S.min??420)%1440;return String(Math.floor(m/
 const DPOS={hain:[102,92],kronhuegel:[316,95],arkanum:[541,100],gildenring:[313,240],messing:[534,245],hafen:[527,372],gosse:[120,368],tiefe:[320,372],steinbezirk:[118,228],tempel:[428,168]};
 const travelMin=(a,b)=>{if(a===b)return 0;const p=DPOS[a],q=DPOS[b];if(!p||!q)return 30;const f=1-(S?M().travel:0)/100;return Math.max(5,Math.round((10+Math.hypot(p[0]-q[0],p[1]-q[1])*.18)*f/5)*5)};
 // Production advances only via authoritative elapsed game minutes.
+// Shared production adapter: state and material balances commit in the existing host ledger.
+function vcMaterialProduction(uid,action,definition,outputId){
+ if(!S?.hero||!S.inv||S.combat||U.busy||!definition||!globalThis.VC_PRODUCTION)return {status:'blocked'};
+ const it=S.inv.items.find(i=>i.uid===uid&&i.placed&&i.def===definition.def);
+ if(!it||!MATS[definition.recipe.inputId]||(action==='collect'&&!MATS[outputId]))return {status:'blocked'};
+ const pv=txPreview('material-production',{uid,action,outputId:outputId??null},null);
+ const res=txCommit(pv,()=>{
+  const plan=VC_PRODUCTION.planMaterialProduction({state:it[definition.stateKey]||{},action,recipe:definition.recipe,materials:H().mats,outputId});
+  if(!plan.ok)return plan;
+  H().mats=plan.materials;
+  it[definition.stateKey]=plan.state;
+  return {ok:true};
+ });
+ if(res.status==='ok'){save();render();}
+ return res;
+}
 function rc11GardenTick(mins){
  const rc=globalThis.VC_RC11;if(!rc?.gardenGrowth||!S?.inv||S.combat)return;
  const items=S.inv.items.filter(i=>i.placed&&IT[i.def]).map(i=>({...i,kind:IT[i.def].k,element:i.element||IT[i.def].el,cells:shapeOf(i).cells}));
