@@ -97,7 +97,7 @@ const {chromium}=require('playwright');
    assert.equal(await page.locator('.vc-synergy-target').count(),0);
    const cell=(x,y)=>page.locator('.vc-inventory-layout .bag .cell[data-x="'+x+'"][data-y="'+y+'"]');
    const emptyCell=cell(0,0);
-   await emptyCell.waitFor({state:'visible'});assert.equal(await emptyCell.count(),1);assert.match(await emptyCell.evaluate(e=>getComputedStyle(e).backgroundImage),/\/ui_v2\/inventory_slot_empty\.webp/);
+   await emptyCell.waitFor({state:'visible'});assert.equal(await emptyCell.count(),1);const emptyStyle=await emptyCell.evaluate(e=>{const s=getComputedStyle(e),rules=[];for(const sheet of document.styleSheets){try{for(const r of sheet.cssRules){if(r.selectorText&&r.style?.backgroundImage&&e.matches(r.selectorText))rules.push({selector:r.selectorText,background:r.style.backgroundImage,priority:r.style.getPropertyPriority('background-image')});}}catch(_){} }return {className:e.className,backgroundImage:s.backgroundImage,background:s.background,display:s.display,visibility:s.visibility,rect:e.getBoundingClientRect().toJSON(),rules,ancestor:e.parentElement.className,connected:e.isConnected};});console.log('EMPTY SLOT CSS DIAGNOSTIC',JSON.stringify(emptyStyle));assert.match(emptyStyle.backgroundImage,/\/ui_v2\/inventory_slot_empty\.webp/);
    await page.locator('[data-a="selG"][data-u="'+ids.d+'"]').click();
    const target=cell(2,1);
    assert.match(await target.getAttribute('class'),/vc-synergy-target/);
