@@ -47,3 +47,18 @@ test('numeric allowlist enforced',()=>assert.deepEqual(m.bonuses(bd,{active:'a',
 test('nonfinite numeric modifiers ignored',()=>{const bad={paths:[{id:'a',events:['hit'],thresholds:[1],bonuses:[{numeric:{damage:Infinity,resist:NaN,attr:'2'}}]}]};assert.deepEqual(m.bonuses(bad,{active:'a',progress:{a:1}},opts).numeric,{})});
 test('projection does not mutate persisted state',()=>{const old={active:'a',progress:{a:2,b:0},lastEventSeq:5},before=JSON.stringify(old);m.bonuses(bd,old,opts);m.bonuses(bd,old,opts);assert.equal(JSON.stringify(old),before)});
 console.log(count+' total mastery regressions passed');
+
+const dual={...bd,dualOnComplete:true};
+const complete={active:'a',progress:{a:3,b:1},lastEventSeq:12};
+const secondary=(d=dual,old=complete,path='b',options={eligible:true})=>m.selectSecondary(d,old,path,options);
+test('dual selection denied before every path mastered',()=>assert.equal(secondary(dual,{...complete,progress:{a:3,b:0}}).ok,false));
+test('dual selection requires explicit definition opt-in',()=>assert.equal(secondary(bd).ok,false));
+test('dual selection denied during combat',()=>assert.equal(secondary(dual,complete,'b',{eligible:true,inCombat:true}).ok,false));
+test('dual selection denied when ineligible',()=>assert.equal(secondary(dual,complete,'b',{eligible:false}).ok,false));
+test('dual selection requires primary path',()=>assert.equal(secondary(dual,{...complete,active:null}).ok,false));
+test('dual selection rejects identical and unknown paths',()=>{for(const id of ['a','missing'])assert.equal(secondary(dual,complete,id).ok,false)});
+test('dual selection grants cumulative bonuses once',()=>{const r=secondary();assert.equal(r.ok,true);assert.deepEqual(m.bonuses(dual,r.state,opts),{numeric:{damage:14,resist:5,attr:2},capabilities:['first','second','dual']});assert.equal(complete.secondary,undefined)});
+test('dual path survives serialization',()=>{const s=secondary().state;assert.deepEqual(m.stateOf(dual,JSON.parse(JSON.stringify(s))),s)});
+test('invalid dual state sanitized',()=>{for(const id of ['a','missing'])assert.equal(m.stateOf(dual,{...complete,secondary:id}).secondary,undefined);assert.equal(m.stateOf(dual,{...complete,progress:{a:3,b:0},secondary:'b'}).secondary,undefined)});
+test('primary switch cannot duplicate secondary',()=>{const r=m.select(dual,secondary().state,'b',{eligible:true});assert.equal(r.state.active,'b');assert.equal(r.state.secondary,undefined);assert.equal(r.state.lastEventSeq,12)});
+console.log(count+' total mastery regressions passed');
