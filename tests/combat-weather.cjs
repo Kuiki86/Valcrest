@@ -35,3 +35,18 @@ A.deepEqual(frozen.zones,[zone(0,0,"ice",2)]);
 A.deepEqual(W.apply(frozen,snow),frozen);
 A.equal(W.apply(winter,inside),winter);
 console.log("Snow and storm drift regression passed");
+
+const X=require("../data/combat-elements.js");
+const fireArena={seed:0,round:1,weather:storm,tiles,objects:[{...E.instantiate("crate",0,0,"source"),state:"burning"},E.instantiate("hay",1,0,"near"),E.instantiate("hay",2,0,"far"),E.instantiate("hay",3,0,"later")],zones:[]};
+const states=a=>X.tick(a).state.objects.map(o=>o.state);
+A.deepEqual(states(fireArena).slice(1),["burning","burning","intact"]);
+A.deepEqual(states({...fireArena,weather:inside}).slice(1),["burning","intact","intact"]);
+A.deepEqual(states({...fireArena,zones:[zone(1,0,"wet")]}).slice(1),["intact","intact","intact"]);
+A.deepEqual(states({...fireArena,zones:[zone(1,0,"ice")]}).slice(1),["intact","intact","intact"]);
+A.deepEqual(states({...fireArena,tiles:tiles.map(t=>t.x===1?{...t,blocksSight:true}:t)}).slice(1),["intact","intact","intact"]);
+A.deepEqual(states({...fireArena,objects:[...fireArena.objects,E.instantiate("wall",1,0,"barrier")]}).slice(1,4),["intact","intact","intact"]);
+const fireOnly={...fireArena,objects:fireArena.objects.slice(1),zones:[zone(0,0,"fire")]};
+A.deepEqual(states(fireOnly),["burning","burning","intact"]);
+const wetTarget={...fireArena,objects:fireArena.objects.map((o,i)=>i===2?{...o,state:"wet"}:o)};
+A.equal(states(wetTarget)[2],"wet");
+console.log("Directional storm fire propagation and barriers passed");
