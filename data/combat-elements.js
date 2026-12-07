@@ -38,10 +38,23 @@ if(element==="wind"){if(!Number.isInteger(dx)||!Number.isInteger(dy)||Math.abs(d
 if(element==="earth"&&Array.isArray(s.tiles)){const tile=s.tiles.find(t=>key(t)===key(p));if(tile&&!tile.spawn&&!tile.exit&&!tile.road&&!tile.occupied&&!targets.length){const wall=E.instantiate("rock",x,y,"earth:"+key(p));wall.hp=6;wall.temporary=true;wall.duration=3;if(E.preservesConnectivity(E.connectivity(s.tiles,s.objects.filter(alive)),E.connectivity(s.tiles,[...s.objects.filter(alive),wall]))){s.objects.push(wall);emit("earthWall",wall);}}}
 return {state:s,events};
 }
-function tick(input){const s=copy(input),events=[];const burning=s.objects.filter(o=>alive(o)&&o.state==="burning");s.zones=s.zones.map(z=>({...z,duration:z.duration-1})).filter(z=>z.duration>0);const ignite=new Set();
+function tick(input){const s=copy(input),events=[];
+const heat=s.weather?.exposed&&s.weather.weather==="hitze";
+if(heat){
+ const thawed=new Set();
+ for(const o of s.objects.filter(alive)){
+  if(o.state==="frozen"){o.state=material(o)==="water"?"intact":"wet";thawed.add(key(o));events.push({type:"melt",objectId:o.objectId,x:o.x,y:o.y});}
+  else if(material(o)==="ice"){o.state="destroyed";thawed.add(key(o));events.push({type:"melt",objectId:o.objectId,x:o.x,y:o.y});}
+  else if(o.state==="wet"){o.state="intact";events.push({type:"dry",objectId:o.objectId,x:o.x,y:o.y});}
+ }
+ for(const z of s.zones)if(z.type==="ice"&&z.duration>0)thawed.add(key(z));
+ s.zones=s.zones.filter(z=>z.type!=="ice").map(z=>z.type==="wet"||z.type==="steam"?{...z,duration:z.duration-1}:z);
+ for(const k of thawed){const [x,y]=k.split(",").map(Number);zone(s,{x,y},"wet",3);}
+}
+const burning=s.objects.filter(o=>alive(o)&&o.state==="burning");s.zones=s.zones.map(z=>({...z,duration:z.duration-1})).filter(z=>z.duration>0);const ignite=new Set();
 const tiles=Array.isArray(s.tiles)?new Map(s.tiles.map(t=>[key(t),t])):null;
 const barriers=new Set(s.objects.filter(o=>alive(o)&&E.objects[o.objectId]?.cover===4).map(key));
-const wet=new Set((input.zones||[]).filter(z=>z.duration>0&&["wet","ice"].includes(z.type)).map(key));
+const wet=new Set((heat?s.zones:(input.zones||[])).filter(z=>z.duration>0&&["wet","ice"].includes(z.type)).map(key));
 const canSpread=p=>!wet.has(key(p))&&!barriers.has(key(p))&&(!tiles||(tiles.has(key(p))&&!tiles.get(key(p)).blocked&&!tiles.get(key(p)).blocksSight));
 const storm=s.weather?.exposed&&s.weather.weather==="sturm";
 if(storm){
@@ -53,7 +66,7 @@ if(storm){
  for(const n of s.objects)if(alive(n)&&n.state==="intact"&&has(n,"flammable")&&canSpread(n)&&(key(n)===key(mid)||key(n)===key(end)))ignite.add(n);
  }
 }
-for(const o of burning){damage(o,has(o,"fastBurn")?2:1);events.push({type:"burnTick",objectId:o.objectId,x:o.x,y:o.y,state:o.state});zone(s,o,"smoke",2);if(alive(o))zone(s,o,"fire",2);for(const n of s.objects)if(alive(n)&&n.state==="intact"&&has(n,"flammable")&&near(o,n)&&canSpread(n))ignite.add(n);}
+for(const o of burning){damage(o,(has(o,"fastBurn")?2:1)+(heat?1:0));events.push({type:"burnTick",objectId:o.objectId,x:o.x,y:o.y,state:o.state});zone(s,o,"smoke",2);if(alive(o))zone(s,o,"fire",2);for(const n of s.objects)if(alive(n)&&n.state==="intact"&&has(n,"flammable")&&near(o,n)&&canSpread(n))ignite.add(n);}
 for(const n of ignite){n.state="burning";zone(s,n,"fire",3);events.push({type:"spread",objectId:n.objectId,x:n.x,y:n.y});}s.objects=s.objects.map(o=>o.temporary?{...o,duration:o.duration-1}:o).filter(o=>!o.temporary||o.duration>0);s.round++;return {state:s,events};}
 return Object.freeze({version:"2.0.3-alpha",elements,apply,tick});
 });
