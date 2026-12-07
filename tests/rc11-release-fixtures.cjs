@@ -492,7 +492,10 @@ const candidates=[
   {"id":"IX-C02","price":14000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
   {"id":"IX-B20","price":15000,"rarity":3,"shops":["ruestung"],"loot":"ruestung","tier":"elite"},
   {"id":"IX-D02","price":21000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
-  {"id":"IX-D05","price":27500,"rarity":3,"shops":["hextech"],"loot":"werkzeug","tier":"elite"}
+  {"id":"IX-D05","price":27500,"rarity":3,"shops":["hextech"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C07","price":9000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C08","price":12000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C09","price":37500,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"}
 ];
 const ids=candidates.map(x=>x.id);
 const sortedIds=[...ids].sort();
