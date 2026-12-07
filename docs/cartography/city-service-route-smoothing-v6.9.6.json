@@ -1,0 +1,34 @@
+{
+  "version": "V6.9.6",
+  "status": "candidate_only",
+  "source": "city-service-route-search-v6.9.5.json",
+  "method": "Greedy line of sight simplification of original grid route, sampled at <=0.125 units; same 441 conservative footprint bounds and 0.9-unit padding; district centerline constrained, corridor boundary and exact polygons not verified.",
+  "points": [
+    [
+      575,
+      340
+    ],
+    [
+      688,
+      359
+    ],
+    [
+      688,
+      455
+    ],
+    [
+      690,
+      460
+    ]
+  ],
+  "length_m": 647.9141306765528,
+  "original_length_m": 705,
+  "segmentsClear": true,
+  "parsedBounds": 441,
+  "elevation": {
+    "status": "unresolved",
+    "reason": "No numeric terrain heights located in checked district SVGs; relief and terrace paths are schematic."
+  },
+  "navigationApproved": false,
+  "renderApproved": false
+}
