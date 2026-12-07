@@ -9,6 +9,13 @@ function startShield(prev,{combat,adjacent,roll}){if(!combat||prev?.combat===com
 function shape(size){const m=/^(\d+)x(\d+)$/.exec(size);if(!m)return null;const w=Number(m[1]),h=Number(m[2]);return Array.from({length:w*h},(_,i)=>[i%w,Math.floor(i/w)])}
 function cells(it){if(!it||!Array.isArray(it.cells)||!Number.isInteger(it.x)||!Number.isInteger(it.y))return[];return it.cells.map(([x,y])=>[x+it.x,y+it.y])}
 // Shared inventory geometry; coordinates are supplied by the authoritative host.
+// Shared footprint ports. Order is stable: horizontal before vertical, then ascending axis.
+function footprintPorts(it){
+ const cs=cells(it);if(!cs.length)return {corners:[],horizontal:[],vertical:[]};
+ const xs=[...new Set(cs.map(c=>c[0]))].sort((a,b)=>a-b),ys=[...new Set(cs.map(c=>c[1]))].sort((a,b)=>a-b);
+ const lx=xs[0],hx=xs[xs.length-1],ly=ys[0],hy=ys[ys.length-1];
+ return {corners:[[lx-1,ly-1],[hx+1,ly-1],[lx-1,hy+1],[hx+1,hy+1]],horizontal:ys.map(y=>[[lx-1,y],[hx+1,y]]),vertical:xs.map(x=>[[x,ly-1],[x,hy+1]])};
+}
 function neighborCells(it,{mode="orthogonal",width=Infinity,height=Infinity,includeOwn=false}={}){
  if(!["orthogonal","diagonal","all"].includes(mode)||!(width===Infinity||Number.isInteger(width)&&width>0)||!(height===Infinity||Number.isInteger(height)&&height>0))return [];
  const cs=cells(it),own=new Set(cs.map(([x,y])=>x+","+y)),out=new Set();
@@ -361,7 +368,7 @@ function c24Pair(items,w,h){
  const cs=cells(a),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]),lx=Math.min(...xs),hx=Math.max(...xs),ly=Math.min(...ys),hy=Math.max(...ys);
  const at=(x,y)=>x>=0&&y>=0&&x<w&&y<h?p.find(j=>j!==a&&j.def!=="IX-C24"&&cells(j).some(([u,v])=>u===x&&v===y)):null;
  const category=j=>j.hexModule===true?"hextech":["waffe","foliant","schild","werkzeug"].includes(j.kind)?j.kind:null;
- const ports=[...[...new Set(ys)].sort((a,b)=>a-b).map(y=>[at(lx-1,y),at(hx+1,y)]),...[...new Set(xs)].sort((a,b)=>a-b).map(x=>[at(x,ly-1),at(x,hy+1)])];
+ const geometry=footprintPorts(a),ports=[...geometry.horizontal,...geometry.vertical].map(pair=>pair.map(p=>at(...p)));
  for(const [u,v] of ports){if(!u||!v||u.uid===v.uid)continue;const k=category(u);if(k&&k===category(v))return {category:k,uids:[u.uid,v.uid],pct:k==="werkzeug"?0:10,probe:k==="werkzeug"?1:0};}
  return null;
 }
@@ -380,13 +387,13 @@ function inventorySynergies(items,w,h){
   const magic=j=>magicalElements.includes(element(j))&&(["foliant","fokus","runenstein","juwel","waffe","ruestung","schild","schmuck"].includes(j.kind)||j.def==="runenstein");
   const cs=cells(i),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]),lx=Math.min(...xs),hx=Math.max(...xs),ly=Math.min(...ys),hy=Math.max(...ys);
   const at=(x,y)=>unique.find(j=>j!==i&&cells(j).some(([a,b])=>a===x&&b===y));
-  const ports=[[lx-1,ly-1],[hx+1,ly-1],[lx-1,hy+1],[hx+1,hy+1]];
+  const geometry=footprintPorts(i),ports=geometry.corners;
   if(id==="C05"&&!nb.length)addEl("leere",10);
   if(id==="C07"&&nb.some(j=>["waffe","foliant"].includes(j.kind)&&element(j)==="feuer"))addEl("feuer",5);
   if(id==="C09")f.hp+=Math.min(8,2*new Set(nb.filter(j=>element(j)==="natur").map(j=>j.def)).size);
   if(id==="C18"&&new Set(nb.filter(magic).map(element)).size>=4){f.elRes.arkan=(f.elRes.arkan||0)+10;f.elRes.leere=(f.elRes.leere||0)+10;}
   if(id==="C21"){const js=[...new Set(ports.map(([x,y])=>at(x,y)).filter(j=>j&&magic(j)))];for(const j of js)addEl(element(j),5);if(js.length===4&&new Set(js.map(element)).size===4){f.mana+=3;f.condRes+=5;out.flags.c21Combo=10;}}
-  if(id==="C22"){const match=([a,b])=>a&&b&&a!==b&&magic(a)&&magic(b)&&element(a)===element(b);const horizontal=ys.filter((y,k)=>ys.indexOf(y)===k).sort((a,b)=>a-b).map(y=>[at(lx-1,y),at(hx+1,y)]).find(match);const vertical=xs.filter((x,k)=>xs.indexOf(x)===k).sort((a,b)=>a-b).map(x=>[at(x,ly-1),at(x,hy+1)]).find(match);if(horizontal){const el=element(horizontal[0]);addEl(el,10);f.elRes[el]=(f.elRes[el]||0)+10;if(vertical&&new Set([...horizontal,...vertical]).size===4)f.mana+=2;}}
+  if(id==="C22"){const match=([a,b])=>a&&b&&a!==b&&magic(a)&&magic(b)&&element(a)===element(b);const horizontal=geometry.horizontal.map(pair=>pair.map(p=>at(...p))).find(match);const vertical=geometry.vertical.map(pair=>pair.map(p=>at(...p))).find(match);if(horizontal){const el=element(horizontal[0]);addEl(el,10);f.elRes[el]=(f.elRes[el]||0)+10;if(vertical&&new Set([...horizontal,...vertical]).size===4)f.mana+=2;}}
   if(id==="C23"){const n=ports.filter(([x,y])=>x>=0&&y>=0&&x<w&&y<h&&!occ.has(x+","+y)).length;addEl("schatten",3*n);if(n===4)f.init+=2;}
   if(id==="C25"&&cs.length===1){const x=lx,y=ly,edgeX=x===0||x===w-1,edgeY=y===0||y===h-1,mid=(v,n)=>v===Math.floor((n-1)/2)||v===Math.floor(n/2);if(edgeX&&edgeY)f.condRes+=10;else if(mid(x,w)&&mid(y,h))out.flags.c25Center=true;else if(edgeX||edgeY)f.init+=2;else f.mana+=3;}
   if(id==="D02"){
@@ -743,5 +750,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
