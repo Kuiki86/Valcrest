@@ -48,3 +48,32 @@ test('B04 arcane focus adjacency cap',()=>{const b=gridItem('IX-B04',2,2,{cells:
 test('B18 four distinct corner runestones add mana and elemental bonuses',()=>{const b=gridItem('IX-B18',2,2,{cells:square});const n=[[1,1],[4,1],[1,4],[4,4]].map(([x,y])=>gridItem('runenstein',x,y,{kind:'runenstein',element:'feuer'}));const r=inv([b,...n]);assert.equal(r.flags.b18Ports,4);assert.equal(r.fx.mana,2);assert.ok(r.fx.elPct.feuer>=20);assert.ok(r.fx.elRes.feuer>=20)});
 test('B18 orthogonal and off-board ports do not count',()=>{const b=gridItem('IX-B18',0,0,{cells:square});const r=inv([b,gridItem('runenstein',2,0,{element:'feuer'}),gridItem('runenstein',-1,-1,{element:'feuer'}),gridItem('runenstein',2,2,{element:'feuer'})]);assert.equal(r.flags.b18Ports,1);assert.equal(r.fx.mana,0)});
 console.log(count+' total wave 4B checks');
+
+test('Global mechanics support new definitions without changing resolver',()=>{
+ const defs=[{source:'IX-NEW1',mechanic:'conditionResistance',value:15,when:{key:'poisoned'}},{source:'IX-NEW2',mechanic:'conditionResistance',value:10,when:{key:['poisoned','feared']}}];
+ const both=[item('NEW1'),item('NEW2')];
+ assert.equal(R.itemMechanicValue(both,'conditionResistance',{key:'poisoned'},defs),25);
+ assert.equal(R.itemMechanicValue(both,'conditionResistance',{key:'feared'},defs),10);
+ assert.equal(R.itemMechanicValue(both,'conditionResistance',{key:'burning'},defs),0);
+ assert.equal(R.itemMechanicValue([item('NEW1'),{...item('NEW1'),uid:'copy'}],'conditionResistance',{key:'poisoned'},defs),15);
+ assert.equal(R.itemMechanicValue([{...item('NEW1'),placed:false}],'conditionResistance',{key:'poisoned'},defs),0);
+});
+test('Global mechanics preserve legacy additive bonuses and conditions',()=>{
+ assert.equal(R.armorConditionResistance([item('B02'),item('C29'),item('H08')],'feared'),30);
+ assert.equal(R.armorConditionResistance([item('B02'),item('C29'),item('H08')],'stunned'),10);
+ assert.equal(R.armorHealing([item('B10'),item('C09'),item('C19')],20),27);
+ assert.equal(R.movementResistance([item('B09'),item('C10'),item('C18')],true),50);
+ assert.equal(R.movementResistance([item('B09'),item('C10'),item('C18')],false),30);
+ assert.equal(R.spellDamagePct(['C02','F06','C20','B24','C30','F10','H10'].map(item),'chrono','schatten'),80);
+ assert.equal(R.toolCheckBonus([item('A22'),item('C14')],'Arkanes Wissen','magic-investigation'),4);
+});
+test('Global mechanics reject unknown families and invalid modifiers',()=>{
+ const effects=[{mechanic:'statBonus',value:2,when:{key:'STR'}},{mechanic:'statBonus',value:Infinity},{mechanic:'statBonus',value:'5'},{mechanic:'statBonus',value:9,when:null}];
+ assert.equal(R.sumMechanicEffects(effects,'statBonus',{key:'STR'}),2);
+ assert.equal(R.sumMechanicEffects(effects,'statBonus',{}),0);
+ assert.equal(R.sumMechanicEffects([{mechanic:'unknown',value:8}],'unknown',{}),0);
+ assert.equal(R.sumMechanicEffects([{mechanic:'statBonus',value:3,when:{key:'STR'}}],'statBonus',Object.create({key:'STR'})),0);
+ assert.ok(Object.isFrozen(R.mechanicDefinitions));
+ assert.ok(R.mechanicDefinitions.every(x=>Object.isFrozen(x)&&Object.isFrozen(x.when)));
+});
+console.log(count+' total wave 4B checks including global mechanics');
