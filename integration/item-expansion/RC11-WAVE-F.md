@@ -6,15 +6,10 @@ Stand: 07.12.2026. Freigabe nach bestandenen Tests auf ausdrückliche Anweisung 
 
 Alle elf Waffen: `acquisitionEnabled: true`, `runtimeStatus: RELEASE_CANDIDATE`.
 
-| ID | Läden | Beute |
-|---|---|---|
-| F01, F04, F07, F08 | waffen | waffe, nur Boss (minTier 4) |
-| F02 | waffen, schwarz | waffe, Boss |
-| F03 | waffen, hextech | waffe, Boss |
-| F05, F11 | hextech, waffen | waffe, Boss |
-| F06 | arkan, waffen | waffe, Boss |
-| F09 | waffen, ruestung | waffe, Boss |
-| F10 | waffen, arkan | waffe, Boss |
+**Nur als Bossbeute** (`shops: []`, Beutetyp `waffe`, `minTier 4`), nicht im Laden.
+- Die Erwerbsvorschläge in `v1.5/02_erwerb.csv` sehen eigene Bosse vor (F01, F02, F07, F08) oder Quest-Finale (F03–F06, F09–F11).
+- Diese Bosse und Quests gibt es im Host noch nicht. Allgemeine Bossbeute ist deshalb der Zwischenweg, der dem Entwurf am nächsten kommt.
+- Sobald die Ankerquests existieren, sollte die Route der Quest-Waffen umgestellt werden.
 
 ## In dieser Welle geschlossene Lücken
 
@@ -38,6 +33,11 @@ Alle elf Waffen: `acquisitionEnabled: true`, `runtimeStatus: RELEASE_CANDIDATE`.
   - Jeder Kill gibt eine Seelenladung.
 - **F09 Schild der tausend Gegenschläge:** +10 % physischer Schaden.
 - **F10 Klinge der ungelebten Zukunft:** Mit A24 angrenzend verlängert ein Zeitecho mit 10 % Chance einen negativen Zustand des Ziels um 1 Runde.
+- **F11 Resonanzmunition (Zusatzregister):**
+  - Statuschance je Munitionselement: Feuer +20 % Brennend, Frost +10 Pp Nass, Blitz +10 Pp Betäubt, Erde +10 Pp Verlangsamt, Natur +20 % Gift, Schatten +10 Pp Furcht, Licht +10 Pp Blendung.
+  - Geheim B03: Start jedes Kampfes mit einer Präzisionsladung.
+  - Geheim A22: +15 % Waffenschaden gegen Gegner, deren Zauber das Spektrometer enthüllt.
+  - Geheim A02: bei voller Präzisionsladung +10 % Statuschance.
 - **F11 Horizontbrecher MK IX:**
   - Ab 4 Feldern Entfernung +10 Pp Krit.
   - Angrenzende Hextech-Items geben je +5 % Munitionswirkung, höchstens 20 %.
@@ -49,7 +49,7 @@ Bereits vorher umgesetzt und unverändert: Ladungen, Fokus, Entladungen, Sperrst
 ## Bewusst offen oder ausgelegt
 
 - **F05 + A14, Schattenmunition:** „−1 max. Mana pro Treffer“ wirkt derzeit nicht. Gegner haben im Host keinen Manavorrat. Es wird kein Scheinzustand gesetzt.
-- **F11, „Munition und Geheimsynergien siehe Zusatzregister“:** Das Zusatzregister liegt im Repository nicht vor. Umgesetzt sind nur die Effekte aus dem Katalogtext.
+- **F11 + A22:** „Erfolgreich analysierte Magieschule“ wird so gelesen: Das Spektrometer enthüllt mindestens einen beherrschten Zauber des Gegners.
 - **F03 + D01:** „5 % Betäubung bei Angriff“ wird wie bisher bei einem Treffer geprüft.
 - **F07, „+2 Proben“:** wird als 10 Pp Widerstand abgebildet, weil Verschiebungen keine W20-Probe haben.
 

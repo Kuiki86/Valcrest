@@ -26,7 +26,8 @@ function place(it,x,y,rot=0){const S=api.getState();it.placed=false;it.rot=rot;i
 function adjacentPair(a,b){const S=api.getState();for(const it of S.inv.items)if(it!==a&&it!==b)it.placed=false;for(let y=0;y<S.inv.rows;y++)for(let x=0;x<8;x++){if(!place(a,x,y))continue;for(let y2=0;y2<S.inv.rows;y2++)for(let x2=0;x2<8;x2++){for(let r=0;r<2;r++){if(place(b,x2,y2,r)&&api.rc11AdjTo(a).includes(b))return true;b.placed=false}}a.placed=false}return false}
 const F=['IX-F01','IX-F02','IX-F03','IX-F04','IX-F05','IX-F06','IX-F07','IX-F08','IX-F09','IX-F10','IX-F11'];
 
-test('all eleven weapons are released, routed to shops and boss loot, and placeable',()=>{
+test('all eleven weapons are released as boss loot only (no shop sales), and placeable',()=>{
+ for(const shop of ['markt','waffen','arkan','hextech','ruestung','natur','schwarz'])assert.deepEqual(R.acquisitionCandidates({channel:'shop',shop,registered:F}),[],shop);
  for(const id of F){assert.equal(R.canAcquire(id),true,id);assert.ok(R.acquisitionCandidates({channel:'loot',type:'waffe',rarity:4,tier:'boss',registered:F}).includes(id),id);
   const {items}=fresh([id]);api.autoPlace(items[id]);assert.ok(items[id].placed,'placeable '+id);assert.ok(api.IT[id]&&(api.IT[id].dice||api.IT[id].k==='schild'),'weapon or shield profile '+id);}
  assert.equal(R.acquisitionCandidates({channel:'loot',type:'waffe',rarity:3,tier:'elite',registered:F}).length,0,'legendary only from boss tier');
@@ -80,6 +81,12 @@ test('F11 full aim ignores 25 % elemental resistance; hextech neighbours raise a
  const U=api.U;const hit=ign=>{U.e2src={kind:'weapon',manual:true,rc11ResIgnore:ign};const h0=t.hp;api.hitEnemy(t,100,'feuer');U.e2src=null;return h0-t.hp};
  const a=hit(0),b=hit(.25);assert.ok(b>a,'less resistance applied at full aim: '+a+' vs '+b);
  assert.equal(api.rc11AmmoPct(items['IX-F11'],{def:'kugel_feuer'}),Math.min(20,5*api.rc11AdjTo(items['IX-F11']).filter(i=>api.IT[i.def].tags.includes('Hextech')).length));
+});
+test('F11 resonance ammunition (Zusatzregister): element-specific status chance; A02 adds 10 % only at full aim; B03 starts with a charge',()=>{
+ assert.equal(R.resonanceAmmoBonus('feuer','burning'),.2);assert.equal(R.resonanceAmmoBonus('frost','wet'),.1);assert.equal(R.resonanceAmmoBonus('blitz','stunned'),.1);assert.equal(R.resonanceAmmoBonus('erde','slowed'),.1);assert.equal(R.resonanceAmmoBonus('natur','poisoned'),.2);assert.equal(R.resonanceAmmoBonus('schatten','feared'),.1);assert.equal(R.resonanceAmmoBonus('licht','blinded'),.1);assert.equal(R.resonanceAmmoBonus('feuer','wet'),0);
+ const src=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.match(src,/SR\.it\?\.def==='IX-F11'&&SR\.ammoEl===el\)\{p\+=globalThis\.VC_RC11\?\.resonanceAmmoBonus\?\.\(el,k\)\|\|0;if\(SR\.rc11ResIgnore>0&&rc11AdjTo\(SR\.it\)\.some\(i=>i\.def==='IX-A02'\)\)p\+=\.1;\}/);
+ const {items,start}=fresh(['IX-F11','IX-B03']);assert.ok(adjacentPair(items['IX-F11'],items['IX-B03']),'adjacent');start();assert.equal(api.rc11WeaponState(items['IX-F11']).charge,1,'B03 precision charge at combat start');
+ const g=fresh(['IX-F11']);api.autoPlace(g.items['IX-F11']);g.start();assert.equal(api.rc11WeaponState(g.items['IX-F11']).charge,0,'no charge without B03');
 });
 test('F05 secrets: A14 fire ammunition +25 %, nothing without A14',()=>{
  const {items}=fresh(['IX-F05','IX-A14']);assert.ok(adjacentPair(items['IX-F05'],items['IX-A14']),'adjacent');

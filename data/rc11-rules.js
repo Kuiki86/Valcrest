@@ -366,6 +366,7 @@ const runeFormulas=Object.freeze([
 ].map(([id,name,els])=>Object.freeze({id,name,els:Object.freeze(els)})));
 function runeFormula(elements){if(!Array.isArray(elements)||elements.length!==4)return null;const key=[...elements].sort().join("/");return runeFormulas.find(f=>[...f.els].sort().join("/")===key)||null;}
 function runeDamagePct(id,conditions={}){return id==="blutmond"&&conditions.bleeding?15:id==="sturm"&&conditions.wet?20:0;}
+function resonanceAmmoBonus(element,key){const t={feuer:["burning",.2],frost:["wet",.1],blitz:["stunned",.1],erde:["slowed",.1],natur:["poisoned",.2],schatten:["feared",.1],licht:["blinded",.1]}[element];return t&&t[0]===key?t[1]:0;}
 function runeConditionBonus(id,key){return id==="sonnenfeuer"&&key==="burning"?.2:id==="winter"&&key==="frozen"?.1:0;}
 // B23: distinct main spell elements, spend three points on the next offensive spell.
 // Pure movement/reaction eligibility; no RNG on invalid actions.
@@ -873,22 +874,22 @@ const acquisitionRoutes=Object.freeze({
  "IX-A22":{shops:["hextech"],loot:"werkzeug",minTier:2},
  "IX-A23":{shops:["hextech"],loot:"werkzeug",minTier:3},
  "IX-A21":{shops:["hextech"],loot:"werkzeug",minTier:3},
- "IX-F01":{shops:["waffen"],loot:"waffe",minTier:4},
- "IX-F02":{shops:["waffen", "schwarz"],loot:"waffe",minTier:4},
- "IX-F03":{shops:["waffen", "hextech"],loot:"waffe",minTier:4},
- "IX-F04":{shops:["waffen"],loot:"waffe",minTier:4},
- "IX-F05":{shops:["hextech", "waffen"],loot:"waffe",minTier:4},
- "IX-F06":{shops:["arkan", "waffen"],loot:"waffe",minTier:4},
- "IX-F07":{shops:["waffen"],loot:"waffe",minTier:4},
- "IX-F08":{shops:["waffen"],loot:"waffe",minTier:4},
- "IX-F09":{shops:["waffen", "ruestung"],loot:"waffe",minTier:4},
- "IX-F10":{shops:["waffen", "arkan"],loot:"waffe",minTier:4},
- "IX-F11":{shops:["hextech", "waffen"],loot:"waffe",minTier:4}
+ "IX-F01":{shops:[],loot:"waffe",minTier:4},
+ "IX-F02":{shops:[],loot:"waffe",minTier:4},
+ "IX-F03":{shops:[],loot:"waffe",minTier:4},
+ "IX-F04":{shops:[],loot:"waffe",minTier:4},
+ "IX-F05":{shops:[],loot:"waffe",minTier:4},
+ "IX-F06":{shops:[],loot:"waffe",minTier:4},
+ "IX-F07":{shops:[],loot:"waffe",minTier:4},
+ "IX-F08":{shops:[],loot:"waffe",minTier:4},
+ "IX-F09":{shops:[],loot:"waffe",minTier:4},
+ "IX-F10":{shops:[],loot:"waffe",minTier:4},
+ "IX-F11":{shops:[],loot:"waffe",minTier:4}
 });
 function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registered=[]}={}){
  const known=new Set(registered),rank={normal:0,elite:1,boss:2}[tier]??-1;
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintParity,geometryEffectDefinitions,geometryEffectPlan,timedProduction,gardenSupply,gardenGrowth,gardenPlantDefinitions,gardenHarvest,knowledgeKinds,knowledgeState,knowledgeTransition,hasKnowledge,creatureKnowledgeDefinitions,monsterHunterKnowledge,monsterHunterBonus,inventoryNetwork,inventoryPosition,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,resonanceAmmoBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintParity,geometryEffectDefinitions,geometryEffectPlan,timedProduction,gardenSupply,gardenGrowth,gardenPlantDefinitions,gardenHarvest,knowledgeKinds,knowledgeState,knowledgeTransition,hasKnowledge,creatureKnowledgeDefinitions,monsterHunterKnowledge,monsterHunterBonus,inventoryNetwork,inventoryPosition,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);

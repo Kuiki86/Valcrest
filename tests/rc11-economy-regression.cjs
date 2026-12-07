@@ -16,9 +16,10 @@ test('only explicitly approved candidates released in production',()=>{
 });
 test('production routes admit only twenty released items',()=>{
  for(const cfg of candidates){
+  if(!cfg.shops.length){assert.deepEqual(['markt','waffen','arkan','hextech','ruestung','natur','schwarz'].flatMap(shop=>Array.from(original.acquisitionCandidates({channel:'shop',shop,registered:[cfg.id]}))),[],cfg.id+' loot only');assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'loot',type:cfg.loot,rarity:4,tier:'boss',registered:ids})).sort(),lootIds(cfg.loot));continue;}
   assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'shop',shop:cfg.shops[0],registered:ids})).sort(),shopIds(cfg.shops[0]));
   assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'loot',type:cfg.loot,rarity:4,tier:'boss',registered:ids})).sort(),lootIds(cfg.loot));
-  assert.equal(original.acquisitionPick({channel:'shop',shop:cfg.shops[0],registered:ids},()=>0),cfg.shops[0]==='hextech'?'IX-A12':cfg.shops[0]==='ruestung'?'IX-B14':cfg.shops[0]==='natur'?'IX-D04':cfg.shops[0]==='waffen'?'IX-F01':'IX-B19');
+  assert.equal(original.acquisitionPick({channel:'shop',shop:cfg.shops[0],registered:ids},()=>0),cfg.shops[0]==='hextech'?'IX-A12':cfg.shops[0]==='ruestung'?'IX-B14':cfg.shops[0]==='natur'?'IX-D04':'IX-B19');
  }
 });
 // All approved candidates are already enabled; do not mutate source text.
@@ -28,6 +29,7 @@ test('catalog contains only twenty configured IDs',()=>{
 });
 test('shop routing enforces merchant type and registration',()=>{
  for(const cfg of candidates){
+  if(!cfg.shops.length)continue;
   const pool=R.acquisitionCandidates({channel:'shop',shop:cfg.shops[0],registered:[cfg.id]});
   assert.equal(pool.length,1);assert.equal(pool[0],cfg.id);
   assert.equal(R.acquisitionCandidates({channel:'shop',shop:'markt',registered:[cfg.id]}).length,0);
@@ -124,7 +126,7 @@ test('shop and loot simulation stays conditional 15% / 10%',()=>{
  for(const cfg of candidates){
   const shop={channel:'shop',shop:cfg.shops[0],registered:[cfg.id]};
   const loot={channel:'loot',type:cfg.loot,rarity:cfg.rarity,tier:cfg.tier,registered:[cfg.id]};
-  for(const [channel,ctx,target,seed] of [['shop',shop,.15,113],['loot',loot,.10,907]]){
+  for(const [channel,ctx,target,seed] of (cfg.shops.length?[['shop',shop,.15,113],['loot',loot,.10,907]]:[['loot',loot,.10,907]])){
    const random=rng(seed+cfg.price);let hits=0;
    for(let i=0;i<N;i++)if(R.acquisitionPick(ctx,random))hits++;
    const rate=hits/N;

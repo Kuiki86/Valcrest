@@ -505,17 +505,17 @@ const candidates=[
   {"id":"IX-A22","price":6000,"rarity":2,"shops":["hextech"],"loot":"werkzeug","tier":"normal"},
   {"id":"IX-A23","price":12500,"rarity":3,"shops":["hextech"],"loot":"werkzeug","tier":"elite"},
   {"id":"IX-A21","price":10000,"rarity":3,"shops":["hextech"],"loot":"werkzeug","tier":"elite"},
-  {"id":"IX-F01","price":57500,"rarity":4,"shops":["waffen"],"loot":"waffe","tier":"boss"},
-  {"id":"IX-F02","price":42500,"rarity":4,"shops":["waffen","schwarz"],"loot":"waffe","tier":"boss"},
-  {"id":"IX-F03","price":62500,"rarity":4,"shops":["waffen","hextech"],"loot":"waffe","tier":"boss"},
-  {"id":"IX-F04","price":47500,"rarity":4,"shops":["waffen"],"loot":"waffe","tier":"boss"},
-  {"id":"IX-F05","price":70000,"rarity":4,"shops":["hextech","waffen"],"loot":"waffe","tier":"boss"},
-  {"id":"IX-F06","price":65000,"rarity":4,"shops":["arkan","waffen"],"loot":"waffe","tier":"boss"},
-  {"id":"IX-F07","price":50000,"rarity":4,"shops":["waffen"],"loot":"waffe","tier":"boss"},
-  {"id":"IX-F08","price":55000,"rarity":4,"shops":["waffen"],"loot":"waffe","tier":"boss"},
-  {"id":"IX-F09","price":52500,"rarity":4,"shops":["waffen","ruestung"],"loot":"waffe","tier":"boss"},
-  {"id":"IX-F10","price":75000,"rarity":4,"shops":["waffen","arkan"],"loot":"waffe","tier":"boss"},
-  {"id":"IX-F11","price":82500,"rarity":4,"shops":["hextech","waffen"],"loot":"waffe","tier":"boss"}
+  {"id":"IX-F01","price":57500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F02","price":42500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F03","price":62500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F04","price":47500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F05","price":70000,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F06","price":65000,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F07","price":50000,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F08","price":55000,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F09","price":52500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F10","price":75000,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F11","price":82500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"}
 ];
 const ids=candidates.map(x=>x.id);
 const sortedIds=[...ids].sort();
