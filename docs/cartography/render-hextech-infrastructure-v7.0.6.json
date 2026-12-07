@@ -1,0 +1,238 @@
+{
+  "version": "7.0.6",
+  "status": "infrastructure_visual_plan_only",
+  "sourceBlob": "0f7e48c71e40c0b37f27f42d2f03a97e85dfb65d",
+  "sites": [
+    {
+      "id": "MES-005",
+      "district": "MAP07",
+      "titles": [
+        "MES-005 Hextech-Werkstätten"
+      ],
+      "geometryRefs": [],
+      "status": "existing_site_render_review"
+    },
+    {
+      "id": "MES-007",
+      "district": "MAP07",
+      "titles": [
+        "MES-007 Produktionshalle – V2.8 Entwurf; Höhenentwurf 22 m",
+        "MES-007 Montageflügel – V2.8 Entwurf; Höhenentwurf 14 m",
+        "MES-007 Energiehof – V2.8 Entwurf",
+        "MES-007 Vells Hextech-Produktionsanlagen"
+      ],
+      "geometryRefs": [],
+      "status": "existing_site_render_review"
+    },
+    {
+      "id": "MES-009",
+      "district": "MAP07",
+      "titles": [
+        "MES-009 Energie- und Versorgungsanlagen"
+      ],
+      "geometryRefs": [],
+      "status": "existing_site_render_review"
+    },
+    {
+      "id": "MES-011",
+      "district": "MAP07",
+      "titles": [
+        "MES-011 → Z-messing-2 (candidate)",
+        "MES-011 Anlagen zur Energieüberwachung Kompakter Stadtbau mit Satteldach – Höhenentwurf 14 m",
+        "MES-011 Anlagen zur Energieüberwachung"
+      ],
+      "geometryRefs": [
+        "<g data-site=\"MES-011\" data-height-m=\"14\" data-roof=\"technical\">"
+      ],
+      "status": "existing_site_render_review"
+    },
+    {
+      "id": "MES-017",
+      "district": "MAP07",
+      "titles": [
+        "MES-017 Hextech-Prüfgelände – Flächenentwurf",
+        "MES-017 Hextech-Prüfgelände"
+      ],
+      "geometryRefs": [],
+      "status": "existing_site_render_review"
+    },
+    {
+      "id": "MES-020",
+      "district": "MAP07",
+      "titles": [
+        "MES-020 → Z-messing-4 (candidate)",
+        "MES-020 Pumpenhalle – V2.8 Entwurf; Höhenentwurf 16 m",
+        "MES-020 Wasserbecken – V2.8 Entwurf",
+        "MES-020 Technikhaus – V2.8 Entwurf; Höhenentwurf 8 m",
+        "MES-020 Zentrales Pumpwerk Längshalle mit parallelen Dachsegmenten und technischer Ausstattung – Höhenentwurf 16 m",
+        "MES-020 Zentrales Pumpwerk"
+      ],
+      "geometryRefs": [
+        "<g data-site=\"MES-020\" data-height-m=\"16\" data-roof=\"pump_hall\">"
+      ],
+      "status": "existing_site_render_review"
+    },
+    {
+      "id": "MES-021",
+      "district": "MAP07",
+      "titles": [
+        "MES-021 → Z-messing-3 (candidate)",
+        "MES-021 Kristallraffinerie Kompakter Stadtbau mit Satteldach – Höhenentwurf 22 m",
+        "MES-021 Kristallraffinerie"
+      ],
+      "geometryRefs": [
+        "<g data-site=\"MES-021\" data-height-m=\"22\" data-roof=\"refinery\">"
+      ],
+      "status": "existing_site_render_review"
+    },
+    {
+      "id": "MES-028",
+      "district": "MAP07",
+      "titles": [
+        "MES-028 → Z-messing-4 (existing)",
+        "MES-028 Großer Wasserturm Kompakter Turmsockel, vertikale Silhouette – Höhenentwurf 36 m",
+        "MES-028 Großer Wasserturm"
+      ],
+      "geometryRefs": [
+        "<g data-site=\"MES-028\" data-height-m=\"36\" data-roof=\"water_tower\">"
+      ],
+      "status": "existing_site_render_review"
+    },
+    {
+      "id": "MES-029",
+      "district": "MAP07",
+      "titles": [
+        "MES-029 → Z-messing-4 (existing)",
+        "MES-029 Hextech-Kraftwerk Längshalle mit parallelen Dachsegmenten und technischer Ausstattung – Höhenentwurf 34 m",
+        "MES-029 Hextech-Kraftwerk"
+      ],
+      "geometryRefs": [
+        "<g data-site=\"MES-029\" data-height-m=\"34\" data-roof=\"power_station\">"
+      ],
+      "status": "existing_site_render_review"
+    },
+    {
+      "id": "MES-034",
+      "district": "MAP07",
+      "titles": [
+        "MES-034 → Z-messing-5 (candidate)",
+        "MES-034 Hextech-Verkehrsstation Längshalle mit parallelen Dachsegmenten und technischer Ausstattung – Höhenentwurf 20 m",
+        "MES-034 Hextech-Verkehrsstation"
+      ],
+      "geometryRefs": [
+        "<g data-site=\"MES-034\" data-height-m=\"20\" data-roof=\"station\">"
+      ],
+      "status": "existing_site_render_review"
+    }
+  ],
+  "hexgate": {
+    "district": "MAP07",
+    "sourceLayer": "hexgate-construction-v68",
+    "phase": "part_one_unfinished",
+    "plannedFinalHeightM": 100,
+    "currentHeightM": null,
+    "siteRect": {
+      "x": 877,
+      "y": 566,
+      "width": 50,
+      "height": 40
+    },
+    "foundationRect": {
+      "x": 892,
+      "y": 574,
+      "width": 20,
+      "height": 20
+    },
+    "core": {
+      "cx": 902,
+      "cy": 584,
+      "r": 8
+    },
+    "accessPolyline": [
+      [
+        877,
+        570
+      ],
+      [
+        875,
+        530
+      ]
+    ],
+    "visuals": [
+      "unfinished stone and brass foundation",
+      "temporary scaffolding",
+      "construction cranes",
+      "material yards",
+      "temporary power cables",
+      "airship harbor works in progress"
+    ],
+    "prohibited": [
+      "completed tower",
+      "active portal",
+      "completed airship terminal"
+    ],
+    "status": "existing construction geometry; vertical progress not verified"
+  },
+  "districtProfiles": {
+    "MAP01": {
+      "lighting": "warm ornate lanterns",
+      "network": "concealed supply"
+    },
+    "MAP02": {
+      "lighting": "cool blue globe lamps",
+      "network": "protected academic conduits"
+    },
+    "MAP03": {
+      "lighting": "low warm garden lamps",
+      "network": "minimal visible infrastructure"
+    },
+    "MAP04": {
+      "lighting": "warm votive lanterns",
+      "network": "concealed supply where needed"
+    },
+    "MAP05": {
+      "lighting": "warm iron street lamps",
+      "network": "limited service conduits"
+    },
+    "MAP06": {
+      "lighting": "merchant lanterns with selective hextech accents",
+      "network": "discreet service conduits"
+    },
+    "MAP07": {
+      "lighting": "industrial blue and amber task lighting",
+      "network": "visible brass and iron conduits"
+    },
+    "MAP08": {
+      "lighting": "sparse patched warm lamps",
+      "network": "irregular repair conduits only where justified"
+    },
+    "MAP09": {
+      "lighting": "warm quay lights and selective cool industrial signals",
+      "network": "protected dock services"
+    }
+  },
+  "networkRules": {
+    "noNewGeometry": true,
+    "routePlacementApproved": false,
+    "doNotInventOperationalConnections": true,
+    "avoidProtectedAccess": true,
+    "avoidRoadObstruction": true,
+    "visualOnly": true,
+    "sharedBoundaryContinuity": true
+  },
+  "assetFamilies": [
+    "hextech globe lamp",
+    "industrial lamp",
+    "brass conduit straight",
+    "conduit bend",
+    "conduit junction",
+    "insulator",
+    "crystal generator housing",
+    "distribution cabinet",
+    "inspection hatch",
+    "construction scaffold",
+    "temporary crane",
+    "material stack"
+  ],
+  "notes": "Site references verified in original SVG titles; proposed visual network is not an implemented or validated energy graph. No gameplay changes."
+}

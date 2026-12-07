@@ -1,0 +1,38 @@
+{
+  "version": "V6.9.17",
+  "source": "map06-density-v6.7.2.html",
+  "method": "Local half-unit grid BFS, 0.55-unit padding against first rectangle AABBs and scaled landmark envelopes, samples at 0.125 units; 3 m/unit assumed. Road-center proximity only; no terrain, doorway, protected layers or navigation validation.",
+  "width_m": 3,
+  "parsedBounds": 618,
+  "localBounds": 58,
+  "taggedHouses": 358,
+  "over60mBefore": 5,
+  "over60mAfter": 0,
+  "routes": [
+    {
+      "id": "GIL-V6917-Q01",
+      "points": [
+        [
+          624,
+          429
+        ],
+        [
+          624.0406091370559,
+          421.43147208121826
+        ]
+      ],
+      "link": {
+        "id": "Äußerer Gildenring",
+        "point": [
+          624.0406091370559,
+          421.43147208121826
+        ]
+      },
+      "length_m": 23,
+      "newlyWithin60M": 5,
+      "status": "candidate_only"
+    }
+  ],
+  "navigationApproved": false,
+  "renderApproved": false
+}

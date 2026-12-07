@@ -1,0 +1,55 @@
+{
+  "version": "V6.9.17",
+  "source": "map06-density-v6.7.2.html",
+  "method": "Center-to-centerline distance, 3m per unit, title-matched roads including candidates; no actual doorway or navigation validation.",
+  "taggedBuildings": 358,
+  "roadSegments": 222,
+  "remaining": [
+    {
+      "id": "GIL-V672-B159",
+      "p": [
+        609.93968,
+        442.28658
+      ],
+      "distanceM": 65.4,
+      "nearest": "Äußerer Gildenring"
+    },
+    {
+      "id": "GIL-V672-B160",
+      "p": [
+        616.76134,
+        442.12596
+      ],
+      "distanceM": 63.5,
+      "nearest": "Äußerer Gildenring"
+    },
+    {
+      "id": "GIL-V672-B161",
+      "p": [
+        623.51764,
+        441.55335
+      ],
+      "distanceM": 60.3,
+      "nearest": "Äußerer Gildenring"
+    },
+    {
+      "id": "GIL-V672-B165",
+      "p": [
+        627.20609,
+        445.59082
+      ],
+      "distanceM": 71.6,
+      "nearest": "Äußerer Gildenring"
+    },
+    {
+      "id": "GIL-V672-B166",
+      "p": [
+        634.03951,
+        445.89867
+      ],
+      "distanceM": 71.1,
+      "nearest": "Äußerer Gildenring"
+    }
+  ],
+  "navigationApproved": false
+}

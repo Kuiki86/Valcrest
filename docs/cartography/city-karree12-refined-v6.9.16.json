@@ -1,0 +1,41 @@
+{
+  "version": "V6.9.16",
+  "id": "STE-KARREE-12",
+  "method": "0.25-unit grid BFS in local 95x95 unit search window, first rectangle AABBs and scaled landmark envelopes, samples <=0.125 units; padding reduced only if necessary, no actual doorway or terrain clearance verified.",
+  "start": [
+    128,
+    444.09999999999997
+  ],
+  "localBounds": 81,
+  "attempts": [
+    {
+      "pad": 0.55,
+      "nominalWidthM": 3.3000000000000003,
+      "visited": 1689,
+      "startClear": true,
+      "link": {
+        "id": "STE-V67-R08 Querstraße",
+        "point": [
+          129.6909446723978,
+          453.9002463434063
+        ]
+      },
+      "points": [
+        [
+          128,
+          444.09999999999997
+        ],
+        [
+          129.5,
+          446.5
+        ],
+        [
+          129.6909446723978,
+          453.9002463434063
+        ]
+      ],
+      "length_m": 31
+    }
+  ],
+  "navigationApproved": false
+}

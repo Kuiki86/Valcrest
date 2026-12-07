@@ -1,0 +1,430 @@
+{
+  "version": "7.0.9",
+  "status": "production_specification_draft",
+  "source": {
+    "path": "docs/cartography/render-seam-contract-v7.0.8.json",
+    "blob": "f906a9847f862fb5a3b84917fe623e884fb1a88a",
+    "geometryBlob": "0f7e48c71e40c0b37f27f42d2f03a97e85dfb65d",
+    "overlayBlob": "766f6b61c703e3561eaa66af90be60e4385c49e0"
+  },
+  "master": {
+    "sizePx": [
+      8000,
+      8000
+    ],
+    "scale": 8,
+    "contextPaddingUnits": 8,
+    "contextPaddingPx": 64,
+    "projection": "orthographic top-down",
+    "lightProposal": "northwest, globally fixed",
+    "losslessMaster": true
+  },
+  "rules": [
+    "Render shared edge context in global coordinates before cropping; do not independently invent buildings or road continuations.",
+    "Composite terrain and global shadows before final district masks; never duplicate objects in overlaps.",
+    "Preserve water boundaries, road widths, elevation discontinuities and all protected access.",
+    "Shared roads use continuous stone setts; blend district-specific textures only where geometry permits.",
+    "Keep labels and UI out of artwork.",
+    "Check exact edge pixels on lossless master before encoding WebP; inspect final encoded edges separately.",
+    "No navigation approval implied by seam registration."
+  ],
+  "validation": [
+    "pixel registration",
+    "road and terrain continuity",
+    "bridge and height continuity",
+    "no duplicate landmark or props",
+    "waterline continuity",
+    "whole-city composite visual review"
+  ],
+  "packages": [
+    {
+      "id": "MAP01",
+      "name": "Kronhügel",
+      "sourceRect": {
+        "id": "MAP01",
+        "x": 315,
+        "y": 30,
+        "w": 365,
+        "h": 235
+      },
+      "masterCropPx": [
+        2520,
+        240,
+        2920,
+        1880
+      ],
+      "contextRectUnits": [
+        307,
+        22,
+        381,
+        251
+      ],
+      "contextSizePx": [
+        3048,
+        2008
+      ],
+      "localCropPx": [
+        64,
+        64,
+        2920,
+        1880
+      ],
+      "edges": [
+        "MAP01-MAP02",
+        "MAP01-MAP03",
+        "MAP01-MAP04"
+      ],
+      "materialBrief": "Monumentale Paläste, helle Kalksteinfassaden, Schieferdächer, goldene Details, Terrassen",
+      "prompt": "Orthographic straight top-down fantasy city map, painterly high-detail Valcrest artwork, Kronhügel: Monumentale Paläste, helle Kalksteinfassaden, Schieferdächer, goldene Details, Terrassen. Use supplied authoritative geometry and neighboring context as strict spatial constraints. Preserve every building footprint, road, protected access, waterline and elevation. Shared northwest light, warm lamps and cool blue hextech accents where appropriate. No labels, UI, border, invented roads or duplicate structures. Render context before exact crop.",
+      "status": "awaiting_geometry_reference_and_pilot"
+    },
+    {
+      "id": "MAP02",
+      "name": "Arkanum",
+      "sourceRect": {
+        "id": "MAP02",
+        "x": 680,
+        "y": 45,
+        "w": 290,
+        "h": 310
+      },
+      "masterCropPx": [
+        5440,
+        360,
+        2320,
+        2480
+      ],
+      "contextRectUnits": [
+        672,
+        37,
+        306,
+        326
+      ],
+      "contextSizePx": [
+        2448,
+        2608
+      ],
+      "localCropPx": [
+        64,
+        64,
+        2320,
+        2480
+      ],
+      "edges": [
+        "MAP01-MAP02",
+        "MAP02-MAP04",
+        "MAP02-MAP07"
+      ],
+      "materialBrief": "Arkanische Türme, dunkler Stein, blaues Hextech-Licht, Bibliotheken",
+      "prompt": "Orthographic straight top-down fantasy city map, painterly high-detail Valcrest artwork, Arkanum: Arkanische Türme, dunkler Stein, blaues Hextech-Licht, Bibliotheken. Use supplied authoritative geometry and neighboring context as strict spatial constraints. Preserve every building footprint, road, protected access, waterline and elevation. Shared northwest light, warm lamps and cool blue hextech accents where appropriate. No labels, UI, border, invented roads or duplicate structures. Render context before exact crop.",
+      "status": "awaiting_geometry_reference_and_pilot"
+    },
+    {
+      "id": "MAP03",
+      "name": "Hainmauer",
+      "sourceRect": {
+        "id": "MAP03",
+        "x": 30,
+        "y": 65,
+        "w": 285,
+        "h": 260
+      },
+      "masterCropPx": [
+        240,
+        520,
+        2280,
+        2080
+      ],
+      "contextRectUnits": [
+        22,
+        57,
+        301,
+        276
+      ],
+      "contextSizePx": [
+        2408,
+        2208
+      ],
+      "localCropPx": [
+        64,
+        64,
+        2280,
+        2080
+      ],
+      "edges": [
+        "MAP01-MAP03",
+        "MAP03-MAP04",
+        "MAP03-MAP05"
+      ],
+      "materialBrief": "Gärten, Gewächshäuser, Naturstein, organische Vegetation",
+      "prompt": "Orthographic straight top-down fantasy city map, painterly high-detail Valcrest artwork, Hainmauer: Gärten, Gewächshäuser, Naturstein, organische Vegetation. Use supplied authoritative geometry and neighboring context as strict spatial constraints. Preserve every building footprint, road, protected access, waterline and elevation. Shared northwest light, warm lamps and cool blue hextech accents where appropriate. No labels, UI, border, invented roads or duplicate structures. Render context before exact crop.",
+      "status": "awaiting_geometry_reference_and_pilot"
+    },
+    {
+      "id": "MAP04",
+      "name": "Kirchenbezirk",
+      "sourceRect": {
+        "id": "MAP04",
+        "x": 315,
+        "y": 265,
+        "w": 365,
+        "h": 145
+      },
+      "masterCropPx": [
+        2520,
+        2120,
+        2920,
+        1160
+      ],
+      "contextRectUnits": [
+        307,
+        257,
+        381,
+        161
+      ],
+      "contextSizePx": [
+        3048,
+        1288
+      ],
+      "localCropPx": [
+        64,
+        64,
+        2920,
+        1160
+      ],
+      "edges": [
+        "MAP01-MAP04",
+        "MAP02-MAP04",
+        "MAP03-MAP04",
+        "MAP04-MAP05",
+        "MAP04-MAP06",
+        "MAP04-MAP07"
+      ],
+      "materialBrief": "Sakralbauten, Klosterhöfe, Badehaus, warme Steinflächen",
+      "prompt": "Orthographic straight top-down fantasy city map, painterly high-detail Valcrest artwork, Kirchenbezirk: Sakralbauten, Klosterhöfe, Badehaus, warme Steinflächen. Use supplied authoritative geometry and neighboring context as strict spatial constraints. Preserve every building footprint, road, protected access, waterline and elevation. Shared northwest light, warm lamps and cool blue hextech accents where appropriate. No labels, UI, border, invented roads or duplicate structures. Render context before exact crop.",
+      "status": "awaiting_geometry_reference_and_pilot"
+    },
+    {
+      "id": "MAP05",
+      "name": "Steinbezirk",
+      "sourceRect": {
+        "id": "MAP05",
+        "x": 30,
+        "y": 325,
+        "w": 285,
+        "h": 365
+      },
+      "masterCropPx": [
+        240,
+        2600,
+        2280,
+        2920
+      ],
+      "contextRectUnits": [
+        22,
+        317,
+        301,
+        381
+      ],
+      "contextSizePx": [
+        2408,
+        3048
+      ],
+      "localCropPx": [
+        64,
+        64,
+        2280,
+        2920
+      ],
+      "edges": [
+        "MAP03-MAP05",
+        "MAP04-MAP05",
+        "MAP05-MAP06",
+        "MAP05-MAP08"
+      ],
+      "materialBrief": "Dichte Karrees, Steinbauten, gepflasterte Straßen",
+      "prompt": "Orthographic straight top-down fantasy city map, painterly high-detail Valcrest artwork, Steinbezirk: Dichte Karrees, Steinbauten, gepflasterte Straßen. Use supplied authoritative geometry and neighboring context as strict spatial constraints. Preserve every building footprint, road, protected access, waterline and elevation. Shared northwest light, warm lamps and cool blue hextech accents where appropriate. No labels, UI, border, invented roads or duplicate structures. Render context before exact crop.",
+      "status": "awaiting_geometry_reference_and_pilot"
+    },
+    {
+      "id": "MAP06",
+      "name": "Gildenring",
+      "sourceRect": {
+        "id": "MAP06",
+        "x": 315,
+        "y": 410,
+        "w": 365,
+        "h": 280
+      },
+      "masterCropPx": [
+        2520,
+        3280,
+        2920,
+        2240
+      ],
+      "contextRectUnits": [
+        307,
+        402,
+        381,
+        296
+      ],
+      "contextSizePx": [
+        3048,
+        2368
+      ],
+      "localCropPx": [
+        64,
+        64,
+        2920,
+        2240
+      ],
+      "edges": [
+        "MAP04-MAP06",
+        "MAP05-MAP06",
+        "MAP06-MAP07",
+        "MAP06-MAP08",
+        "MAP06-MAP09"
+      ],
+      "materialBrief": "Dichte Gildenhäuser, innerer und äußerer Straßenring, Werkstätten",
+      "prompt": "Orthographic straight top-down fantasy city map, painterly high-detail Valcrest artwork, Gildenring: Dichte Gildenhäuser, innerer und äußerer Straßenring, Werkstätten. Use supplied authoritative geometry and neighboring context as strict spatial constraints. Preserve every building footprint, road, protected access, waterline and elevation. Shared northwest light, warm lamps and cool blue hextech accents where appropriate. No labels, UI, border, invented roads or duplicate structures. Render context before exact crop.",
+      "status": "awaiting_geometry_reference_and_pilot"
+    },
+    {
+      "id": "MAP07",
+      "name": "Messingviertel",
+      "sourceRect": {
+        "id": "MAP07",
+        "x": 680,
+        "y": 355,
+        "w": 290,
+        "h": 335
+      },
+      "masterCropPx": [
+        5440,
+        2840,
+        2320,
+        2680
+      ],
+      "contextRectUnits": [
+        672,
+        347,
+        306,
+        351
+      ],
+      "contextSizePx": [
+        2448,
+        2808
+      ],
+      "localCropPx": [
+        64,
+        64,
+        2320,
+        2680
+      ],
+      "edges": [
+        "MAP02-MAP07",
+        "MAP04-MAP07",
+        "MAP06-MAP07",
+        "MAP07-MAP09"
+      ],
+      "materialBrief": "Messing, Backstein, Industrie, Hexgate-Baustelle mit unfertigem geplantem 100-m-Turm und Luftschiffhafen",
+      "prompt": "Orthographic straight top-down fantasy city map, painterly high-detail Valcrest artwork, Messingviertel: Messing, Backstein, Industrie, Hexgate-Baustelle mit unfertigem geplantem 100-m-Turm und Luftschiffhafen. Use supplied authoritative geometry and neighboring context as strict spatial constraints. Preserve every building footprint, road, protected access, waterline and elevation. Shared northwest light, warm lamps and cool blue hextech accents where appropriate. No labels, UI, border, invented roads or duplicate structures. Render context before exact crop.",
+      "status": "awaiting_geometry_reference_and_pilot"
+    },
+    {
+      "id": "MAP08",
+      "name": "Gosse",
+      "sourceRect": {
+        "id": "MAP08",
+        "x": 30,
+        "y": 690,
+        "w": 310,
+        "h": 270
+      },
+      "masterCropPx": [
+        240,
+        5520,
+        2480,
+        2160
+      ],
+      "contextRectUnits": [
+        22,
+        682,
+        326,
+        286
+      ],
+      "contextSizePx": [
+        2608,
+        2288
+      ],
+      "localCropPx": [
+        64,
+        64,
+        2480,
+        2160
+      ],
+      "edges": [
+        "MAP05-MAP08",
+        "MAP06-MAP08",
+        "MAP08-MAP09"
+      ],
+      "materialBrief": "Sehr dichte verwinkelte Bebauung, Holz, verwittertes Mauerwerk, enge Gassen",
+      "prompt": "Orthographic straight top-down fantasy city map, painterly high-detail Valcrest artwork, Gosse: Sehr dichte verwinkelte Bebauung, Holz, verwittertes Mauerwerk, enge Gassen. Use supplied authoritative geometry and neighboring context as strict spatial constraints. Preserve every building footprint, road, protected access, waterline and elevation. Shared northwest light, warm lamps and cool blue hextech accents where appropriate. No labels, UI, border, invented roads or duplicate structures. Render context before exact crop.",
+      "status": "awaiting_geometry_reference_and_pilot"
+    },
+    {
+      "id": "MAP09",
+      "name": "Hafen",
+      "sourceRect": {
+        "id": "MAP09",
+        "x": 340,
+        "y": 690,
+        "w": 630,
+        "h": 270
+      },
+      "masterCropPx": [
+        2720,
+        5520,
+        5040,
+        2160
+      ],
+      "contextRectUnits": [
+        332,
+        682,
+        646,
+        286
+      ],
+      "contextSizePx": [
+        5168,
+        2288
+      ],
+      "localCropPx": [
+        64,
+        64,
+        5040,
+        2160
+      ],
+      "edges": [
+        "MAP06-MAP09",
+        "MAP07-MAP09",
+        "MAP08-MAP09"
+      ],
+      "materialBrief": "Kaianlagen, Lagerhallen, maritime Monumentalbauten, Wasser und Brücken",
+      "prompt": "Orthographic straight top-down fantasy city map, painterly high-detail Valcrest artwork, Hafen: Kaianlagen, Lagerhallen, maritime Monumentalbauten, Wasser und Brücken. Use supplied authoritative geometry and neighboring context as strict spatial constraints. Preserve every building footprint, road, protected access, waterline and elevation. Shared northwest light, warm lamps and cool blue hextech accents where appropriate. No labels, UI, border, invented roads or duplicate structures. Render context before exact crop.",
+      "status": "awaiting_geometry_reference_and_pilot"
+    }
+  ],
+  "pilot": {
+    "districts": [
+      "MAP04",
+      "MAP06"
+    ],
+    "edge": "MAP04-MAP06",
+    "reason": "long shared boundary, central district transition",
+    "acceptance": "Geometry overlay and shared context must be supplied before artwork; composite losslessly, inspect boundary and encoded output; no navigation changes."
+  },
+  "integration": {
+    "admin_dev": "Keep existing geometry view; rendered view only when validated artwork exists; same interaction coordinates.",
+    "release": "No artwork or game code changed."
+  }
+}

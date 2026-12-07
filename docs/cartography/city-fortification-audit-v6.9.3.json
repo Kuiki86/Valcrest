@@ -1,0 +1,118 @@
+{
+  "version": "V6.9.3",
+  "method": "Conservative bounds of rect/use/circle/ellipse/polygon in buildings layer only; 3 m per unit assumed from district annotations, wall half-width 1.6 units; path geometry and unsupported transformations unresolved; crossings are local sample strips only, not routes.",
+  "rows": [
+    {
+      "path": "map01-palace-roofscape-v5.5.html",
+      "shapes": 10,
+      "unresolvedShapes": 11,
+      "wallHits": [],
+      "towerHits": []
+    },
+    {
+      "path": "map02-academy-roofscape-v5.5.html",
+      "shapes": 0,
+      "unresolvedShapes": 0,
+      "wallHits": [],
+      "towerHits": []
+    },
+    {
+      "path": "map03-natural-roofscape-v5.5.html",
+      "shapes": 45,
+      "unresolvedShapes": 43,
+      "wallHits": [],
+      "towerHits": []
+    },
+    {
+      "path": "map04-sacred-roofscape-v5.5.html",
+      "shapes": 195,
+      "unresolvedShapes": 154,
+      "wallHits": [],
+      "towerHits": []
+    },
+    {
+      "path": "map05-karree-v6.7.3.html",
+      "shapes": 737,
+      "unresolvedShapes": 643,
+      "wallHits": [],
+      "towerHits": []
+    },
+    {
+      "path": "map06-density-v6.7.2.html",
+      "shapes": 590,
+      "unresolvedShapes": 606,
+      "wallHits": [],
+      "towerHits": []
+    },
+    {
+      "path": "map07-industrial-density-v6.8.2.html",
+      "shapes": 327,
+      "unresolvedShapes": 244,
+      "wallHits": [],
+      "towerHits": []
+    },
+    {
+      "path": "map08-density-v6.7.4.html",
+      "shapes": 893,
+      "unresolvedShapes": 448,
+      "wallHits": [],
+      "towerHits": []
+    },
+    {
+      "path": "map09-maritime-roofscape-v5.4.html",
+      "shapes": 311,
+      "unresolvedShapes": 263,
+      "wallHits": [],
+      "towerHits": []
+    }
+  ],
+  "crossings": [
+    {
+      "a": 2,
+      "b": 3,
+      "axis": "x",
+      "v": 315,
+      "lo": 265,
+      "hi": 325,
+      "type": "pilgrim",
+      "freeSampleIntervals": [
+        [
+          268,
+          322
+        ]
+      ]
+    },
+    {
+      "a": 3,
+      "b": 6,
+      "axis": "x",
+      "v": 680,
+      "lo": 355,
+      "hi": 410,
+      "type": "service",
+      "freeSampleIntervals": [
+        [
+          358,
+          407
+        ]
+      ]
+    },
+    {
+      "a": 5,
+      "b": 7,
+      "axis": "y",
+      "v": 690,
+      "lo": 315,
+      "hi": 340,
+      "type": "stairs",
+      "freeSampleIntervals": [
+        [
+          318,
+          337
+        ]
+      ]
+    }
+  ],
+  "renderApproved": false,
+  "navigationApproved": false
+}

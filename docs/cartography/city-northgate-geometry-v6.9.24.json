@@ -1,0 +1,52 @@
+{
+  "version": "V6.9.24",
+  "status": "candidate_only",
+  "gate": {
+    "road": "ZA-kronhuegel-5",
+    "targetWidthM": 9,
+    "axis": [
+      [
+        306.74706422507063,
+        56.28856779313008
+      ],
+      [
+        323.25293577492937,
+        73.71143220686992
+      ]
+    ],
+    "oldWallEnd": [
+      317,
+      67
+    ],
+    "newWallEnd": [
+      317,
+      62
+    ],
+    "wallShorteningM": 15,
+    "axisToWallEdgeM": [
+      6.089290258587406,
+      5.745417934632007
+    ],
+    "conservativeSymmetricClearWidthM": 11.490835869264014,
+    "flanks": [
+      {
+        "x": 308,
+        "y": 67,
+        "clearanceM": 10.37147424948708
+      },
+      {
+        "x": 317,
+        "y": 57,
+        "clearanceM": 11.861587653293723
+      }
+    ],
+    "towerHits": 0,
+    "screenedUntransformedFirstRectangles": 51,
+    "buildingHits": [],
+    "externalExtensionM": 36,
+    "externalWorldConnectionVerified": false
+  },
+  "limitations": "Straight road-axis extension only; wall clearance calculated against adjacent wall end caps and their receding segments, not full gatehouse geometry. Building screen limited to untransformed first rectangles in two district building layers. No terrain or full navigation verification.",
+  "navigationApproved": false,
+  "renderApproved": false
+}

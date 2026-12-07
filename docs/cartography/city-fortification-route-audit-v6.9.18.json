@@ -1,0 +1,289 @@
+{
+  "version": "V6.9.18",
+  "source": "city-gallery-access-v6.9.18.html",
+  "fortification": "city-fortification-plan-v5.7.json",
+  "method": "Exact segment distances against wall centerlines expanded by 1.6 map units plus route half-width; tower circles expanded by route half-width. Assumes 3m/unit. Maritime special structures, terrain, gate geometry and actual polygon footprints not included.",
+  "routeCount": 46,
+  "wallSegments": 8,
+  "towers": 73,
+  "results": [
+    {
+      "id": "STE-KARREE-06",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 2.7
+    },
+    {
+      "id": "GOS-HOF-01",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 3
+    },
+    {
+      "id": "GOS-HOF-11",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 15
+    },
+    {
+      "id": "STE-KARREE-05",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 18.7
+    },
+    {
+      "id": "GOS-V6913-Q02",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 33
+    },
+    {
+      "id": "GOS-HOF-02",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 33.4
+    },
+    {
+      "id": "GOS-HOF-03",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 36.1
+    },
+    {
+      "id": "GOS-HOF-06",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 40.5
+    },
+    {
+      "id": "STE-KARREE-14",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 41.8
+    },
+    {
+      "id": "GOS-HOF-14",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 102
+    },
+    {
+      "id": "GOS-HOF-04",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 114
+    },
+    {
+      "id": "GOS-HOF-12",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 117.5
+    },
+    {
+      "id": "GOS-HOF-13",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 119.8
+    },
+    {
+      "id": "GOS-V6913-Q01",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 129.6
+    },
+    {
+      "id": "GOS-V6913-Q03",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 132
+    },
+    {
+      "id": "GOS-HOF-07",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 135
+    },
+    {
+      "id": "GOS-HOF-09",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 178.1
+    },
+    {
+      "id": "STE-KARREE-11",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 180.7
+    },
+    {
+      "id": "GOS-V6913-Q06",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 181.8
+    },
+    {
+      "id": "GOS-HOF-08",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 183
+    },
+    {
+      "id": "GOS-HOF-10",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 192
+    },
+    {
+      "id": "MES-V6915-R05",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 209.4
+    },
+    {
+      "id": "MES-V6915-R03",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 209.6
+    },
+    {
+      "id": "STE-KARREE-09",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 229.2
+    },
+    {
+      "id": "MES-V6915-R08",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 249.7
+    },
+    {
+      "id": "GOS-HOF-05",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 281.1
+    },
+    {
+      "id": "STE-KARREE-12",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 281.2
+    },
+    {
+      "id": "GOS-V6913-Q04",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 285.8
+    },
+    {
+      "id": "STE-KARREE-08",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 299.8
+    },
+    {
+      "id": "GOS-V6913-Q05",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 339.3
+    },
+    {
+      "id": "STE-KARREE-10",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 389.4
+    },
+    {
+      "id": "STE-KARREE-03",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 404.7
+    },
+    {
+      "id": "STE-KARREE-13",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 414.3
+    },
+    {
+      "id": "MES-V6915-R06",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 455
+    },
+    {
+      "id": "STE-KARREE-01",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 463.3
+    },
+    {
+      "id": "STE-KARREE-02",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 472.5
+    },
+    {
+      "id": "STE-KARREE-07",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 661.8
+    },
+    {
+      "id": "MES-V6915-R07",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 671.5
+    },
+    {
+      "id": "X-GOS-01",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 692.7
+    },
+    {
+      "id": "STE-KARREE-04",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 698.2
+    },
+    {
+      "id": "X-PIL-01",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 722.7
+    },
+    {
+      "id": "MES-V6915-R02",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 748.6
+    },
+    {
+      "id": "MES-V6915-R01",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 749.4
+    },
+    {
+      "id": "MES-V6915-R04",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 801.8
+    },
+    {
+      "id": "X-MES-01",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 824.1
+    },
+    {
+      "id": "GIL-V6917-Q01",
+      "wallHits": [],
+      "towerHits": [],
+      "minClearanceM": 1022.6
+    }
+  ],
+  "navigationApproved": false,
+  "renderApproved": false
+}
