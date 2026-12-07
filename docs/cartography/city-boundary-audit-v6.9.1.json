@@ -1,0 +1,495 @@
+{
+  "version": "V6.9.1",
+  "source": {
+    "path": "city-gallery-offline-v6.9.html",
+    "blob": "0f7e48c71e40c0b37f27f42d2f03a97e85dfb65d"
+  },
+  "method": "Compare named original road polylines at every shared rectangular boundary, including tangencies and along-boundary spans. Separately test newly authored route centerline vertices against own rectangular district. This is not a navigation graph, wall/gate or elevation clearance audit.",
+  "sharedBoundaries": [
+    {
+      "a": "MAP01",
+      "b": "MAP02",
+      "axis": "x",
+      "v": 680,
+      "lo": 45,
+      "hi": 265,
+      "matched": [
+        {
+          "id": "RD-002-1",
+          "from": 250,
+          "to": 250
+        },
+        {
+          "id": "RD-002-2",
+          "from": 250,
+          "to": 265
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP01",
+      "b": "MAP03",
+      "axis": "x",
+      "v": 315,
+      "lo": 65,
+      "hi": 265,
+      "matched": [
+        {
+          "id": "RD-003-1",
+          "from": 250,
+          "to": 250
+        },
+        {
+          "id": "LN-10",
+          "from": 250,
+          "to": 250
+        },
+        {
+          "id": "ZA-kronhuegel-5",
+          "from": 65,
+          "to": 65
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP01",
+      "b": "MAP04",
+      "axis": "y",
+      "v": 265,
+      "lo": 315,
+      "hi": 680,
+      "matched": [
+        {
+          "id": "RD-001-1",
+          "from": 505,
+          "to": 505
+        },
+        {
+          "id": "RD-001-1",
+          "from": 495,
+          "to": 505
+        },
+        {
+          "id": "RD-001-2",
+          "from": 495,
+          "to": 495
+        },
+        {
+          "id": "RD-002-2",
+          "from": 680,
+          "to": 680
+        },
+        {
+          "id": "ZA-kronhuegel-3",
+          "from": 450,
+          "to": 450
+        },
+        {
+          "id": "ZA-kronhuegel-4",
+          "from": 556,
+          "to": 556
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP02",
+      "b": "MAP04",
+      "axis": "x",
+      "v": 680,
+      "lo": 265,
+      "hi": 355,
+      "matched": [
+        {
+          "id": "RD-002-2",
+          "from": 265,
+          "to": 345
+        },
+        {
+          "id": "RD-002-3",
+          "from": 345,
+          "to": 345
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP02",
+      "b": "MAP07",
+      "axis": "y",
+      "v": 355,
+      "lo": 680,
+      "hi": 970,
+      "matched": [
+        {
+          "id": "RD-005-1",
+          "from": 850,
+          "to": 850
+        },
+        {
+          "id": "RD-005-1",
+          "from": 825,
+          "to": 850
+        },
+        {
+          "id": "RD-005-2",
+          "from": 825,
+          "to": 825
+        },
+        {
+          "id": "ZA-arkanum-2",
+          "from": 695,
+          "to": 695
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP03",
+      "b": "MAP04",
+      "axis": "x",
+      "v": 315,
+      "lo": 265,
+      "hi": 325,
+      "matched": [],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP03",
+      "b": "MAP05",
+      "axis": "y",
+      "v": 325,
+      "lo": 30,
+      "hi": 315,
+      "matched": [
+        {
+          "id": "RD-003-1",
+          "from": 310,
+          "to": 310
+        },
+        {
+          "id": "RD-003-2",
+          "from": 310,
+          "to": 310
+        },
+        {
+          "id": "ZA-hain-1",
+          "from": 310,
+          "to": 310
+        },
+        {
+          "id": "ZA-hain-2",
+          "from": 310,
+          "to": 310
+        },
+        {
+          "id": "ZA-hain-3",
+          "from": 310,
+          "to": 310
+        },
+        {
+          "id": "ZA-hain-4",
+          "from": 310,
+          "to": 310
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP04",
+      "b": "MAP05",
+      "axis": "x",
+      "v": 315,
+      "lo": 325,
+      "hi": 410,
+      "matched": [
+        {
+          "id": "RD-003-3",
+          "from": 410,
+          "to": 410
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP04",
+      "b": "MAP06",
+      "axis": "y",
+      "v": 410,
+      "lo": 315,
+      "hi": 680,
+      "matched": [
+        {
+          "id": "RD-001-3",
+          "from": 500,
+          "to": 500
+        },
+        {
+          "id": "RD-001-4",
+          "from": 500,
+          "to": 500
+        },
+        {
+          "id": "RD-003-3",
+          "from": 315,
+          "to": 500
+        },
+        {
+          "id": "ZA-tempel-1",
+          "from": 500,
+          "to": 500
+        },
+        {
+          "id": "ZA-tempel-2",
+          "from": 500,
+          "to": 500
+        },
+        {
+          "id": "ZA-tempel-3",
+          "from": 500,
+          "to": 500
+        },
+        {
+          "id": "ZA-tempel-4",
+          "from": 500,
+          "to": 500
+        },
+        {
+          "id": "ZA-tempel-5",
+          "from": 500,
+          "to": 500
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP04",
+      "b": "MAP07",
+      "axis": "x",
+      "v": 680,
+      "lo": 355,
+      "hi": 410,
+      "matched": [],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP05",
+      "b": "MAP06",
+      "axis": "x",
+      "v": 315,
+      "lo": 410,
+      "hi": 690,
+      "matched": [
+        {
+          "id": "RD-003-3",
+          "from": 410,
+          "to": 410
+        },
+        {
+          "id": "RD-004-2",
+          "from": 590,
+          "to": 590
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP05",
+      "b": "MAP08",
+      "axis": "y",
+      "v": 690,
+      "lo": 30,
+      "hi": 315,
+      "matched": [
+        {
+          "id": "RD-006-1",
+          "from": 310,
+          "to": 310
+        },
+        {
+          "id": "RD-006-2",
+          "from": 310,
+          "to": 310
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP06",
+      "b": "MAP07",
+      "axis": "x",
+      "v": 680,
+      "lo": 410,
+      "hi": 690,
+      "matched": [
+        {
+          "id": "LN-07",
+          "from": 585,
+          "to": 585
+        },
+        {
+          "id": "LN-08",
+          "from": 585,
+          "to": 585
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP06",
+      "b": "MAP08",
+      "axis": "y",
+      "v": 690,
+      "lo": 315,
+      "hi": 340,
+      "matched": [],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP06",
+      "b": "MAP09",
+      "axis": "y",
+      "v": 690,
+      "lo": 340,
+      "hi": 680,
+      "matched": [
+        {
+          "id": "RD-004-3",
+          "from": 500,
+          "to": 500
+        },
+        {
+          "id": "RD-004-4",
+          "from": 500,
+          "to": 500
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP07",
+      "b": "MAP09",
+      "axis": "y",
+      "v": 690,
+      "lo": 680,
+      "hi": 970,
+      "matched": [
+        {
+          "id": "RD-005-3",
+          "from": 825,
+          "to": 825
+        },
+        {
+          "id": "RD-005-4",
+          "from": 825,
+          "to": 825
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    },
+    {
+      "a": "MAP08",
+      "b": "MAP09",
+      "axis": "x",
+      "v": 340,
+      "lo": 690,
+      "hi": 960,
+      "matched": [
+        {
+          "id": "RD-006-4",
+          "from": 740,
+          "to": 740
+        },
+        {
+          "id": "RD-006-4",
+          "from": 725,
+          "to": 725
+        },
+        {
+          "id": "RD-006-5",
+          "from": 725,
+          "to": 775
+        },
+        {
+          "id": "RD-006-6",
+          "from": 775,
+          "to": 775
+        },
+        {
+          "id": "LN-04",
+          "from": 775,
+          "to": 775
+        }
+      ],
+      "onlyA": [],
+      "onlyB": []
+    }
+  ],
+  "summary": {
+    "boundaries": 17,
+    "matchedRecords": 47,
+    "mismatches": 0,
+    "boundariesWithNoOriginalRoad": [
+      [
+        "MAP03",
+        "MAP04"
+      ],
+      [
+        "MAP04",
+        "MAP07"
+      ],
+      [
+        "MAP06",
+        "MAP08"
+      ]
+    ],
+    "newRoads": [
+      {
+        "id": "MAP05",
+        "count": 26,
+        "exceptions": []
+      },
+      {
+        "id": "MAP06",
+        "count": 34,
+        "exceptions": []
+      },
+      {
+        "id": "MAP07",
+        "count": 25,
+        "exceptions": []
+      },
+      {
+        "id": "MAP08",
+        "count": 23,
+        "exceptions": []
+      }
+    ]
+  },
+  "open": [
+    "Check actual traversability at boundary tangencies, gates and walls",
+    "Check access from karree courtyards and new houses to roads",
+    "Elevation and bridge levels",
+    "Full collision and browser checks"
+  ],
+  "navigationApproved": false,
+  "renderApproved": false
+}
