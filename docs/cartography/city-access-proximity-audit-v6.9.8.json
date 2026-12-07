@@ -1,0 +1,2028 @@
+{
+  "version": "V6.9.8",
+  "status": "proximity_screen_only",
+  "method": "Euclidean center-to-centerline distance from explicitly tagged translated buildings to title-matched SVG road polylines, including unapproved candidate roads and links; not network distance, doorway or collision clearance. 3m per unit assumed. Bands <=15, >15–30, >30–60, >60m; thresholds chosen for review prioritization only. Gateway width is smaller rectangle dimension, not measured clear opening.",
+  "rows": [
+    {
+      "path": "map05-karree-v6.7.3.html",
+      "taggedBuildings": 448,
+      "roadSegments": 70,
+      "bands": [
+        55,
+        29,
+        130,
+        234
+      ],
+      "fartherThan60M": [
+        {
+          "id": "STE-V673-B005",
+          "distanceM": 60.2
+        },
+        {
+          "id": "STE-V673-B007",
+          "distanceM": 68.8
+        },
+        {
+          "id": "STE-V673-B008",
+          "distanceM": 77.9
+        },
+        {
+          "id": "STE-V673-B009",
+          "distanceM": 64.3
+        },
+        {
+          "id": "STE-V673-B010",
+          "distanceM": 87.5
+        },
+        {
+          "id": "STE-V673-B011",
+          "distanceM": 71.7
+        },
+        {
+          "id": "STE-V673-B013",
+          "distanceM": 82.7
+        },
+        {
+          "id": "STE-V673-B015",
+          "distanceM": 79.4
+        },
+        {
+          "id": "STE-V673-B017",
+          "distanceM": 77.6
+        },
+        {
+          "id": "STE-V673-B019",
+          "distanceM": 77.3
+        },
+        {
+          "id": "STE-V673-B021",
+          "distanceM": 78.6
+        },
+        {
+          "id": "STE-V673-B030",
+          "distanceM": 60.5
+        },
+        {
+          "id": "STE-V673-B031",
+          "distanceM": 70.9
+        },
+        {
+          "id": "STE-V673-B032",
+          "distanceM": 72.3
+        },
+        {
+          "id": "STE-V673-B033",
+          "distanceM": 81.5
+        },
+        {
+          "id": "STE-V673-B034",
+          "distanceM": 82.7
+        },
+        {
+          "id": "STE-V673-B035",
+          "distanceM": 92.2
+        },
+        {
+          "id": "STE-V673-B036",
+          "distanceM": 89.7
+        },
+        {
+          "id": "STE-V673-B038",
+          "distanceM": 89.7
+        },
+        {
+          "id": "STE-V673-B040",
+          "distanceM": 88.7
+        },
+        {
+          "id": "STE-V673-B042",
+          "distanceM": 88.9
+        },
+        {
+          "id": "STE-V673-B044",
+          "distanceM": 90.4
+        },
+        {
+          "id": "STE-V673-B045",
+          "distanceM": 90.1
+        },
+        {
+          "id": "STE-V673-B046",
+          "distanceM": 130
+        },
+        {
+          "id": "STE-V673-B047",
+          "distanceM": 92.5
+        },
+        {
+          "id": "STE-V673-B048",
+          "distanceM": 119.6
+        },
+        {
+          "id": "STE-V673-B049",
+          "distanceM": 96.2
+        },
+        {
+          "id": "STE-V673-B050",
+          "distanceM": 109.4
+        },
+        {
+          "id": "STE-V673-B051",
+          "distanceM": 87.1
+        },
+        {
+          "id": "STE-V673-B052",
+          "distanceM": 99.4
+        },
+        {
+          "id": "STE-V673-B053",
+          "distanceM": 75.9
+        },
+        {
+          "id": "STE-V673-B054",
+          "distanceM": 64.7
+        },
+        {
+          "id": "STE-V673-B055",
+          "distanceM": 80.5
+        },
+        {
+          "id": "STE-V673-B057",
+          "distanceM": 71.8
+        },
+        {
+          "id": "STE-V673-B059",
+          "distanceM": 64
+        },
+        {
+          "id": "STE-V673-B060",
+          "distanceM": 101.1
+        },
+        {
+          "id": "STE-V673-B062",
+          "distanceM": 111.8
+        },
+        {
+          "id": "STE-V673-B064",
+          "distanceM": 122.5
+        },
+        {
+          "id": "STE-V673-B066",
+          "distanceM": 126.2
+        },
+        {
+          "id": "STE-V673-B068",
+          "distanceM": 83.7
+        },
+        {
+          "id": "STE-V673-B069",
+          "distanceM": 73
+        },
+        {
+          "id": "STE-V673-B070",
+          "distanceM": 79.5
+        },
+        {
+          "id": "STE-V673-B071",
+          "distanceM": 79.8
+        },
+        {
+          "id": "STE-V673-B072",
+          "distanceM": 69.4
+        },
+        {
+          "id": "STE-V673-B073",
+          "distanceM": 86.6
+        },
+        {
+          "id": "STE-V673-B076",
+          "distanceM": 94.6
+        },
+        {
+          "id": "STE-V673-B078",
+          "distanceM": 90.5
+        },
+        {
+          "id": "STE-V673-B080",
+          "distanceM": 87.6
+        },
+        {
+          "id": "STE-V673-B081",
+          "distanceM": 94.2
+        },
+        {
+          "id": "STE-V673-B083",
+          "distanceM": 99
+        },
+        {
+          "id": "STE-V673-B085",
+          "distanceM": 90.5
+        },
+        {
+          "id": "STE-V673-B086",
+          "distanceM": 66.3
+        },
+        {
+          "id": "STE-V673-B087",
+          "distanceM": 81.9
+        },
+        {
+          "id": "STE-V673-B088",
+          "distanceM": 76.8
+        },
+        {
+          "id": "STE-V673-B097",
+          "distanceM": 62.7
+        },
+        {
+          "id": "STE-V673-B101",
+          "distanceM": 62.7
+        },
+        {
+          "id": "STE-V673-B103",
+          "distanceM": 66.4
+        },
+        {
+          "id": "STE-V673-B107",
+          "distanceM": 94.5
+        },
+        {
+          "id": "STE-V673-B109",
+          "distanceM": 88.7
+        },
+        {
+          "id": "STE-V673-B112",
+          "distanceM": 77
+        },
+        {
+          "id": "STE-V673-B114",
+          "distanceM": 71.2
+        },
+        {
+          "id": "STE-V673-B115",
+          "distanceM": 65.4
+        },
+        {
+          "id": "STE-V673-B117",
+          "distanceM": 73.1
+        },
+        {
+          "id": "STE-V673-B119",
+          "distanceM": 81.5
+        },
+        {
+          "id": "STE-V673-B121",
+          "distanceM": 89.9
+        },
+        {
+          "id": "STE-V673-B122",
+          "distanceM": 63.3
+        },
+        {
+          "id": "STE-V673-B123",
+          "distanceM": 108.3
+        },
+        {
+          "id": "STE-V673-B125",
+          "distanceM": 108.3
+        },
+        {
+          "id": "STE-V673-B127",
+          "distanceM": 108.3
+        },
+        {
+          "id": "STE-V673-B129",
+          "distanceM": 108.3
+        },
+        {
+          "id": "STE-V673-B131",
+          "distanceM": 108.3
+        },
+        {
+          "id": "STE-V673-B132",
+          "distanceM": 104.5
+        },
+        {
+          "id": "STE-V673-B134",
+          "distanceM": 97.3
+        },
+        {
+          "id": "STE-V673-B136",
+          "distanceM": 90.2
+        },
+        {
+          "id": "STE-V673-B138",
+          "distanceM": 97.2
+        },
+        {
+          "id": "STE-V673-B139",
+          "distanceM": 81.7
+        },
+        {
+          "id": "STE-V673-B140",
+          "distanceM": 86.4
+        },
+        {
+          "id": "STE-V673-B141",
+          "distanceM": 73.3
+        },
+        {
+          "id": "STE-V673-B142",
+          "distanceM": 75.6
+        },
+        {
+          "id": "STE-V673-B143",
+          "distanceM": 65
+        },
+        {
+          "id": "STE-V673-B144",
+          "distanceM": 64.8
+        },
+        {
+          "id": "STE-V673-B147",
+          "distanceM": 106
+        },
+        {
+          "id": "STE-V673-B149",
+          "distanceM": 111.9
+        },
+        {
+          "id": "STE-V673-B150",
+          "distanceM": 61.8
+        },
+        {
+          "id": "STE-V673-B151",
+          "distanceM": 117.9
+        },
+        {
+          "id": "STE-V673-B152",
+          "distanceM": 67.8
+        },
+        {
+          "id": "STE-V673-B153",
+          "distanceM": 73.7
+        },
+        {
+          "id": "STE-V673-B154",
+          "distanceM": 129.8
+        },
+        {
+          "id": "STE-V673-B155",
+          "distanceM": 79.7
+        },
+        {
+          "id": "STE-V673-B156",
+          "distanceM": 129.9
+        },
+        {
+          "id": "STE-V673-B158",
+          "distanceM": 89
+        },
+        {
+          "id": "STE-V673-B159",
+          "distanceM": 68.8
+        },
+        {
+          "id": "STE-V673-B160",
+          "distanceM": 98.3
+        },
+        {
+          "id": "STE-V673-B161",
+          "distanceM": 78.1
+        },
+        {
+          "id": "STE-V673-B162",
+          "distanceM": 107.6
+        },
+        {
+          "id": "STE-V673-B163",
+          "distanceM": 87.4
+        },
+        {
+          "id": "STE-V673-B164",
+          "distanceM": 116.9
+        },
+        {
+          "id": "STE-V673-B165",
+          "distanceM": 96.6
+        },
+        {
+          "id": "STE-V673-B166",
+          "distanceM": 126.2
+        },
+        {
+          "id": "STE-V673-B169",
+          "distanceM": 67.5
+        },
+        {
+          "id": "STE-V673-B171",
+          "distanceM": 75.9
+        },
+        {
+          "id": "STE-V673-B173",
+          "distanceM": 84.3
+        },
+        {
+          "id": "STE-V673-B174",
+          "distanceM": 92.7
+        },
+        {
+          "id": "STE-V673-B175",
+          "distanceM": 61.4
+        },
+        {
+          "id": "STE-V673-B176",
+          "distanceM": 88.2
+        },
+        {
+          "id": "STE-V673-B179",
+          "distanceM": 88.8
+        },
+        {
+          "id": "STE-V673-B181",
+          "distanceM": 77.7
+        },
+        {
+          "id": "STE-V673-B183",
+          "distanceM": 67.1
+        },
+        {
+          "id": "STE-V673-B184",
+          "distanceM": 76.3
+        },
+        {
+          "id": "STE-V673-B185",
+          "distanceM": 63.8
+        },
+        {
+          "id": "STE-V673-B186",
+          "distanceM": 88.2
+        },
+        {
+          "id": "STE-V673-B187",
+          "distanceM": 71.8
+        },
+        {
+          "id": "STE-V673-B188",
+          "distanceM": 97.2
+        },
+        {
+          "id": "STE-V673-B189",
+          "distanceM": 106.1
+        },
+        {
+          "id": "STE-V673-B190",
+          "distanceM": 90.1
+        },
+        {
+          "id": "STE-V673-B191",
+          "distanceM": 115.5
+        },
+        {
+          "id": "STE-V673-B192",
+          "distanceM": 99.3
+        },
+        {
+          "id": "STE-V673-B193",
+          "distanceM": 74.1
+        },
+        {
+          "id": "STE-V673-B194",
+          "distanceM": 118.2
+        },
+        {
+          "id": "STE-V673-B195",
+          "distanceM": 72
+        },
+        {
+          "id": "STE-V673-B196",
+          "distanceM": 108.1
+        },
+        {
+          "id": "STE-V673-B198",
+          "distanceM": 64.1
+        },
+        {
+          "id": "STE-V673-B206",
+          "distanceM": 60.6
+        },
+        {
+          "id": "STE-V673-B208",
+          "distanceM": 61
+        },
+        {
+          "id": "STE-V673-B210",
+          "distanceM": 77.3
+        },
+        {
+          "id": "STE-V673-B212",
+          "distanceM": 73.9
+        },
+        {
+          "id": "STE-V673-B214",
+          "distanceM": 70.5
+        },
+        {
+          "id": "STE-V673-B215",
+          "distanceM": 67.1
+        },
+        {
+          "id": "STE-V673-B217",
+          "distanceM": 63.8
+        },
+        {
+          "id": "STE-V673-B219",
+          "distanceM": 64.4
+        },
+        {
+          "id": "STE-V673-B223",
+          "distanceM": 63.8
+        },
+        {
+          "id": "STE-V673-B224",
+          "distanceM": 118.4
+        },
+        {
+          "id": "STE-V673-B225",
+          "distanceM": 63.4
+        },
+        {
+          "id": "STE-V673-B226",
+          "distanceM": 118
+        },
+        {
+          "id": "STE-V673-B227",
+          "distanceM": 63
+        },
+        {
+          "id": "STE-V673-B228",
+          "distanceM": 62.6
+        },
+        {
+          "id": "STE-V673-B229",
+          "distanceM": 117.2
+        },
+        {
+          "id": "STE-V673-B230",
+          "distanceM": 62.2
+        },
+        {
+          "id": "STE-V673-B231",
+          "distanceM": 116.8
+        },
+        {
+          "id": "STE-V673-B232",
+          "distanceM": 74.9
+        },
+        {
+          "id": "STE-V673-B233",
+          "distanceM": 73.3
+        },
+        {
+          "id": "STE-V673-B234",
+          "distanceM": 85.7
+        },
+        {
+          "id": "STE-V673-B235",
+          "distanceM": 84.1
+        },
+        {
+          "id": "STE-V673-B236",
+          "distanceM": 96.5
+        },
+        {
+          "id": "STE-V673-B237",
+          "distanceM": 94.9
+        },
+        {
+          "id": "STE-V673-B238",
+          "distanceM": 107.2
+        },
+        {
+          "id": "STE-V673-B239",
+          "distanceM": 105.7
+        },
+        {
+          "id": "STE-V673-B247",
+          "distanceM": 60.5
+        },
+        {
+          "id": "STE-V673-B248",
+          "distanceM": 65.6
+        },
+        {
+          "id": "STE-V673-B250",
+          "distanceM": 61.9
+        },
+        {
+          "id": "STE-V673-B252",
+          "distanceM": 66.6
+        },
+        {
+          "id": "STE-V67-B063",
+          "distanceM": 68
+        },
+        {
+          "id": "STE-V67-B064",
+          "distanceM": 66.8
+        },
+        {
+          "id": "STE-V67-B065",
+          "distanceM": 61
+        },
+        {
+          "id": "STE-V67-B067",
+          "distanceM": 61.2
+        },
+        {
+          "id": "STE-V67-B068",
+          "distanceM": 63.6
+        },
+        {
+          "id": "STE-V67-B069",
+          "distanceM": 62
+        },
+        {
+          "id": "STE-V67-B090",
+          "distanceM": 83.9
+        },
+        {
+          "id": "STE-V67-B091",
+          "distanceM": 76.9
+        },
+        {
+          "id": "STE-V67-B092",
+          "distanceM": 77.1
+        },
+        {
+          "id": "STE-V67-B093",
+          "distanceM": 78.1
+        },
+        {
+          "id": "STE-V67-B094",
+          "distanceM": 72
+        },
+        {
+          "id": "STE-V67-B095",
+          "distanceM": 73.2
+        },
+        {
+          "id": "STE-V67-B096",
+          "distanceM": 70.3
+        },
+        {
+          "id": "STE-V67-B097",
+          "distanceM": 67.2
+        },
+        {
+          "id": "STE-V67-B099",
+          "distanceM": 63.6
+        },
+        {
+          "id": "STE-V67-B100",
+          "distanceM": 60.6
+        },
+        {
+          "id": "STE-V67-B102",
+          "distanceM": 93
+        },
+        {
+          "id": "STE-V67-B103",
+          "distanceM": 93
+        },
+        {
+          "id": "STE-V67-B104",
+          "distanceM": 94.7
+        },
+        {
+          "id": "STE-V67-B105",
+          "distanceM": 94
+        },
+        {
+          "id": "STE-V67-B106",
+          "distanceM": 91
+        },
+        {
+          "id": "STE-V67-B107",
+          "distanceM": 89.2
+        },
+        {
+          "id": "STE-V67-B108",
+          "distanceM": 86.1
+        },
+        {
+          "id": "STE-V67-B111",
+          "distanceM": 79.4
+        },
+        {
+          "id": "STE-V67-B112",
+          "distanceM": 76.5
+        },
+        {
+          "id": "STE-V67-B113",
+          "distanceM": 71.6
+        },
+        {
+          "id": "STE-V67-B115",
+          "distanceM": 95.7
+        },
+        {
+          "id": "STE-V67-B116",
+          "distanceM": 95.2
+        },
+        {
+          "id": "STE-V67-B117",
+          "distanceM": 87.4
+        },
+        {
+          "id": "STE-V67-B118",
+          "distanceM": 91.2
+        },
+        {
+          "id": "STE-V67-B119",
+          "distanceM": 94.8
+        },
+        {
+          "id": "STE-V67-B120",
+          "distanceM": 97.1
+        },
+        {
+          "id": "STE-V67-B121",
+          "distanceM": 97.8
+        },
+        {
+          "id": "STE-V67-B122",
+          "distanceM": 75.8
+        },
+        {
+          "id": "STE-V67-B123",
+          "distanceM": 78.2
+        },
+        {
+          "id": "STE-V67-B125",
+          "distanceM": 94.2
+        },
+        {
+          "id": "STE-V67-B127",
+          "distanceM": 89.1
+        },
+        {
+          "id": "STE-V67-B128",
+          "distanceM": 85.4
+        },
+        {
+          "id": "STE-V67-B129",
+          "distanceM": 86.4
+        },
+        {
+          "id": "STE-V67-B130",
+          "distanceM": 94.7
+        },
+        {
+          "id": "STE-V67-B131",
+          "distanceM": 81.3
+        },
+        {
+          "id": "STE-V67-B133",
+          "distanceM": 72.4
+        },
+        {
+          "id": "STE-V67-B134",
+          "distanceM": 68.5
+        },
+        {
+          "id": "STE-V67-B135",
+          "distanceM": 76.9
+        },
+        {
+          "id": "STE-V67-B136",
+          "distanceM": 96
+        },
+        {
+          "id": "STE-V67-B137",
+          "distanceM": 92.5
+        },
+        {
+          "id": "STE-V67-B138",
+          "distanceM": 90.8
+        },
+        {
+          "id": "STE-V67-B139",
+          "distanceM": 61.6
+        },
+        {
+          "id": "STE-V67-B144",
+          "distanceM": 71
+        },
+        {
+          "id": "STE-V67-B145",
+          "distanceM": 98.4
+        },
+        {
+          "id": "STE-V67-B146",
+          "distanceM": 73.4
+        },
+        {
+          "id": "STE-V67-B148",
+          "distanceM": 76.3
+        },
+        {
+          "id": "STE-V67-B149",
+          "distanceM": 96.7
+        },
+        {
+          "id": "STE-V67-B150",
+          "distanceM": 90.7
+        },
+        {
+          "id": "STE-V67-B151",
+          "distanceM": 86.9
+        },
+        {
+          "id": "STE-V67-B152",
+          "distanceM": 78.7
+        },
+        {
+          "id": "STE-V67-B153",
+          "distanceM": 66.7
+        },
+        {
+          "id": "STE-V67-B155",
+          "distanceM": 69.6
+        },
+        {
+          "id": "STE-V67-B159",
+          "distanceM": 90.8
+        },
+        {
+          "id": "STE-V67-B160",
+          "distanceM": 95.8
+        },
+        {
+          "id": "STE-V67-B161",
+          "distanceM": 70.1
+        },
+        {
+          "id": "STE-V67-B162",
+          "distanceM": 65
+        },
+        {
+          "id": "STE-V67-B166",
+          "distanceM": 96.1
+        },
+        {
+          "id": "STE-V67-B167",
+          "distanceM": 84.9
+        },
+        {
+          "id": "STE-V67-B168",
+          "distanceM": 81.7
+        },
+        {
+          "id": "STE-V67-B176",
+          "distanceM": 91.1
+        },
+        {
+          "id": "STE-V67-B177",
+          "distanceM": 98.4
+        },
+        {
+          "id": "STE-V67-B178",
+          "distanceM": 75.2
+        },
+        {
+          "id": "STE-V67-B181",
+          "distanceM": 86
+        },
+        {
+          "id": "STE-V67-B182",
+          "distanceM": 74.6
+        },
+        {
+          "id": "STE-V67-B183",
+          "distanceM": 63.2
+        },
+        {
+          "id": "STE-V67-B187",
+          "distanceM": 67.6
+        },
+        {
+          "id": "STE-V67-B188",
+          "distanceM": 89
+        },
+        {
+          "id": "STE-V67-B189",
+          "distanceM": 98.9
+        },
+        {
+          "id": "STE-V67-B190",
+          "distanceM": 79.4
+        },
+        {
+          "id": "STE-V67-B192",
+          "distanceM": 95.9
+        },
+        {
+          "id": "STE-V67-B193",
+          "distanceM": 76.1
+        },
+        {
+          "id": "STE-V67-B199",
+          "distanceM": 89
+        },
+        {
+          "id": "STE-V67-B200",
+          "distanceM": 97.6
+        },
+        {
+          "id": "STE-V67-B203",
+          "distanceM": 82.8
+        },
+        {
+          "id": "STE-V67-B205",
+          "distanceM": 70.7
+        },
+        {
+          "id": "STE-V67-B206",
+          "distanceM": 61.2
+        },
+        {
+          "id": "STE-V67-B209",
+          "distanceM": 93.6
+        }
+      ],
+      "courts": [
+        {
+          "id": "STE-KARREE-01",
+          "gatewayWidthM": 11,
+          "roadCenterDistanceM": 58
+        },
+        {
+          "id": "STE-KARREE-02",
+          "gatewayWidthM": 11.3,
+          "roadCenterDistanceM": 62.2
+        },
+        {
+          "id": "STE-KARREE-03",
+          "gatewayWidthM": 11.3,
+          "roadCenterDistanceM": 89.8
+        },
+        {
+          "id": "STE-KARREE-04",
+          "gatewayWidthM": 11.1,
+          "roadCenterDistanceM": 93.4
+        },
+        {
+          "id": "STE-KARREE-05",
+          "gatewayWidthM": 11,
+          "roadCenterDistanceM": 68
+        },
+        {
+          "id": "STE-KARREE-06",
+          "gatewayWidthM": 10.8,
+          "roadCenterDistanceM": 82.8
+        },
+        {
+          "id": "STE-KARREE-07",
+          "gatewayWidthM": 11.3,
+          "roadCenterDistanceM": 53.7
+        },
+        {
+          "id": "STE-KARREE-08",
+          "gatewayWidthM": 11,
+          "roadCenterDistanceM": 123.8
+        },
+        {
+          "id": "STE-KARREE-09",
+          "gatewayWidthM": 11,
+          "roadCenterDistanceM": 53
+        },
+        {
+          "id": "STE-KARREE-10",
+          "gatewayWidthM": 11.4,
+          "roadCenterDistanceM": 80.8
+        },
+        {
+          "id": "STE-KARREE-11",
+          "gatewayWidthM": 11.4,
+          "roadCenterDistanceM": 42.6
+        },
+        {
+          "id": "STE-KARREE-12",
+          "gatewayWidthM": 11.4,
+          "roadCenterDistanceM": 29.6
+        },
+        {
+          "id": "STE-KARREE-13",
+          "gatewayWidthM": 10.8,
+          "roadCenterDistanceM": 117.6
+        },
+        {
+          "id": "STE-KARREE-14",
+          "gatewayWidthM": 11.4,
+          "roadCenterDistanceM": 49.7
+        }
+      ]
+    },
+    {
+      "path": "map06-density-v6.7.2.html",
+      "taggedBuildings": 358,
+      "roadSegments": 222,
+      "bands": [
+        228,
+        113,
+        12,
+        5
+      ],
+      "fartherThan60M": [
+        {
+          "id": "GIL-V672-B159",
+          "distanceM": 65.4
+        },
+        {
+          "id": "GIL-V672-B160",
+          "distanceM": 63.5
+        },
+        {
+          "id": "GIL-V672-B161",
+          "distanceM": 60.3
+        },
+        {
+          "id": "GIL-V672-B165",
+          "distanceM": 71.6
+        },
+        {
+          "id": "GIL-V672-B166",
+          "distanceM": 71.1
+        }
+      ],
+      "courts": []
+    },
+    {
+      "path": "map07-industrial-density-v6.8.2.html",
+      "taggedBuildings": 134,
+      "roadSegments": 72,
+      "bands": [
+        32,
+        40,
+        19,
+        43
+      ],
+      "fartherThan60M": [
+        {
+          "id": "MES-V681-B001",
+          "distanceM": 60.4
+        },
+        {
+          "id": "MES-V681-B002",
+          "distanceM": 64.3
+        },
+        {
+          "id": "MES-V681-B003",
+          "distanceM": 65.4
+        },
+        {
+          "id": "MES-V681-B004",
+          "distanceM": 72.1
+        },
+        {
+          "id": "MES-V681-B005",
+          "distanceM": 82.6
+        },
+        {
+          "id": "MES-V681-B006",
+          "distanceM": 79.6
+        },
+        {
+          "id": "MES-V681-B007",
+          "distanceM": 88.4
+        },
+        {
+          "id": "MES-V681-B008",
+          "distanceM": 99.4
+        },
+        {
+          "id": "MES-V681-B010",
+          "distanceM": 80.8
+        },
+        {
+          "id": "MES-V681-B011",
+          "distanceM": 71.3
+        },
+        {
+          "id": "MES-V681-B013",
+          "distanceM": 86.6
+        },
+        {
+          "id": "MES-V681-B014",
+          "distanceM": 67.2
+        },
+        {
+          "id": "MES-V681-B015",
+          "distanceM": 96
+        },
+        {
+          "id": "MES-V681-B016",
+          "distanceM": 101.7
+        },
+        {
+          "id": "MES-V681-B019",
+          "distanceM": 81
+        },
+        {
+          "id": "MES-V681-B020",
+          "distanceM": 95.7
+        },
+        {
+          "id": "MES-V681-B021",
+          "distanceM": 93.4
+        },
+        {
+          "id": "MES-V681-B022",
+          "distanceM": 60.7
+        },
+        {
+          "id": "MES-V681-B026",
+          "distanceM": 104.3
+        },
+        {
+          "id": "MES-V681-B029",
+          "distanceM": 84.8
+        },
+        {
+          "id": "MES-V681-B031",
+          "distanceM": 82.2
+        },
+        {
+          "id": "MES-V681-B032",
+          "distanceM": 70.4
+        },
+        {
+          "id": "MES-V681-B034",
+          "distanceM": 80.7
+        },
+        {
+          "id": "MES-V681-B035",
+          "distanceM": 71
+        },
+        {
+          "id": "MES-V681-B036",
+          "distanceM": 96.6
+        },
+        {
+          "id": "MES-V681-B037",
+          "distanceM": 61.7
+        },
+        {
+          "id": "MES-V681-B038",
+          "distanceM": 79.5
+        },
+        {
+          "id": "MES-V681-B039",
+          "distanceM": 80.7
+        },
+        {
+          "id": "MES-V681-B040",
+          "distanceM": 103.2
+        },
+        {
+          "id": "MES-V681-B041",
+          "distanceM": 83.4
+        },
+        {
+          "id": "MES-V681-B043",
+          "distanceM": 89.8
+        },
+        {
+          "id": "MES-V681-B044",
+          "distanceM": 82.6
+        },
+        {
+          "id": "MES-V681-B047",
+          "distanceM": 65.6
+        },
+        {
+          "id": "MES-V681-B054",
+          "distanceM": 61.8
+        },
+        {
+          "id": "MES-V681-B055",
+          "distanceM": 103.1
+        },
+        {
+          "id": "MES-V681-B056",
+          "distanceM": 102.1
+        },
+        {
+          "id": "MES-V681-B057",
+          "distanceM": 75
+        },
+        {
+          "id": "MES-V681-B059",
+          "distanceM": 75.7
+        },
+        {
+          "id": "MES-V681-B060",
+          "distanceM": 88.7
+        },
+        {
+          "id": "MES-V681-B065",
+          "distanceM": 65.6
+        },
+        {
+          "id": "MES-V681-B069",
+          "distanceM": 70.3
+        },
+        {
+          "id": "MES-V681-B076",
+          "distanceM": 87
+        },
+        {
+          "id": "MES-V681-B077",
+          "distanceM": 86
+        }
+      ],
+      "courts": []
+    },
+    {
+      "path": "map08-density-v6.7.4.html",
+      "taggedBuildings": 800,
+      "roadSegments": 66,
+      "bands": [
+        71,
+        238,
+        300,
+        191
+      ],
+      "fartherThan60M": [
+        {
+          "id": "GOS-V674-B325",
+          "distanceM": 61.6
+        },
+        {
+          "id": "GOS-V674-B327",
+          "distanceM": 62.2
+        },
+        {
+          "id": "GOS-V674-B332",
+          "distanceM": 64.1
+        },
+        {
+          "id": "GOS-V674-B335",
+          "distanceM": 60.1
+        },
+        {
+          "id": "GOS-V674-B336",
+          "distanceM": 63.7
+        },
+        {
+          "id": "GOS-V674-B337",
+          "distanceM": 61
+        },
+        {
+          "id": "GOS-V674-B338",
+          "distanceM": 61.6
+        },
+        {
+          "id": "GOS-V674-B339",
+          "distanceM": 62.1
+        },
+        {
+          "id": "GOS-V674-B340",
+          "distanceM": 66.5
+        },
+        {
+          "id": "GOS-V674-B341",
+          "distanceM": 66.5
+        },
+        {
+          "id": "GOS-V674-B342",
+          "distanceM": 66.7
+        },
+        {
+          "id": "GOS-V674-B343",
+          "distanceM": 67
+        },
+        {
+          "id": "GOS-V674-B344",
+          "distanceM": 67
+        },
+        {
+          "id": "GOS-V674-B345",
+          "distanceM": 67
+        },
+        {
+          "id": "GOS-V674-B346",
+          "distanceM": 67.4
+        },
+        {
+          "id": "GOS-V674-B347",
+          "distanceM": 67.4
+        },
+        {
+          "id": "GOS-V674-B348",
+          "distanceM": 68.8
+        },
+        {
+          "id": "GOS-V674-B349",
+          "distanceM": 68.8
+        },
+        {
+          "id": "GOS-V674-B350",
+          "distanceM": 65
+        },
+        {
+          "id": "GOS-V674-B351",
+          "distanceM": 68.5
+        },
+        {
+          "id": "GOS-V674-B352",
+          "distanceM": 68.5
+        },
+        {
+          "id": "GOS-V674-B353",
+          "distanceM": 72.9
+        },
+        {
+          "id": "GOS-V674-B354",
+          "distanceM": 69.2
+        },
+        {
+          "id": "GOS-V674-B355",
+          "distanceM": 69.2
+        },
+        {
+          "id": "GOS-V674-B356",
+          "distanceM": 73.8
+        },
+        {
+          "id": "GOS-V674-B357",
+          "distanceM": 69.5
+        },
+        {
+          "id": "GOS-V674-B358",
+          "distanceM": 73.8
+        },
+        {
+          "id": "GOS-V674-B359",
+          "distanceM": 69.5
+        },
+        {
+          "id": "GOS-V674-B360",
+          "distanceM": 69.8
+        },
+        {
+          "id": "GOS-V674-B361",
+          "distanceM": 70.1
+        },
+        {
+          "id": "GOS-V674-B362",
+          "distanceM": 74.7
+        },
+        {
+          "id": "GOS-V674-B363",
+          "distanceM": 74.9
+        },
+        {
+          "id": "GOS-V674-B364",
+          "distanceM": 75.2
+        },
+        {
+          "id": "GOS-V674-B365",
+          "distanceM": 75.3
+        },
+        {
+          "id": "GOS-V674-B366",
+          "distanceM": 71.3
+        },
+        {
+          "id": "GOS-V674-B367",
+          "distanceM": 75.7
+        },
+        {
+          "id": "GOS-V674-B368",
+          "distanceM": 75.8
+        },
+        {
+          "id": "GOS-V674-B369",
+          "distanceM": 75.9
+        },
+        {
+          "id": "GOS-V674-B370",
+          "distanceM": 72
+        },
+        {
+          "id": "GOS-V674-B371",
+          "distanceM": 72.1
+        },
+        {
+          "id": "GOS-V674-B372",
+          "distanceM": 73.2
+        },
+        {
+          "id": "GOS-V674-B373",
+          "distanceM": 73.5
+        },
+        {
+          "id": "GOS-V674-B374",
+          "distanceM": 73.9
+        },
+        {
+          "id": "GOS-V674-B375",
+          "distanceM": 73.9
+        },
+        {
+          "id": "GOS-V674-B376",
+          "distanceM": 74.6
+        },
+        {
+          "id": "GOS-V674-B377",
+          "distanceM": 75.6
+        },
+        {
+          "id": "GOS-V674-B378",
+          "distanceM": 80.7
+        },
+        {
+          "id": "GOS-V674-B379",
+          "distanceM": 81
+        },
+        {
+          "id": "GOS-V674-B380",
+          "distanceM": 81
+        },
+        {
+          "id": "GOS-V674-B381",
+          "distanceM": 77.4
+        },
+        {
+          "id": "GOS-V674-B382",
+          "distanceM": 82.5
+        },
+        {
+          "id": "GOS-V674-B383",
+          "distanceM": 78.8
+        },
+        {
+          "id": "GOS-V674-B384",
+          "distanceM": 78.9
+        },
+        {
+          "id": "GOS-V674-B385",
+          "distanceM": 82
+        },
+        {
+          "id": "GOS-V674-B386",
+          "distanceM": 84.4
+        },
+        {
+          "id": "GOS-V674-B387",
+          "distanceM": 84.9
+        },
+        {
+          "id": "GOS-V674-B388",
+          "distanceM": 80.6
+        },
+        {
+          "id": "GOS-V674-B389",
+          "distanceM": 80.6
+        },
+        {
+          "id": "GOS-V674-B390",
+          "distanceM": 85
+        },
+        {
+          "id": "GOS-V674-B391",
+          "distanceM": 85.1
+        },
+        {
+          "id": "GOS-V674-B392",
+          "distanceM": 80.8
+        },
+        {
+          "id": "GOS-V674-B393",
+          "distanceM": 85.2
+        },
+        {
+          "id": "GOS-V674-B394",
+          "distanceM": 81
+        },
+        {
+          "id": "GOS-V674-B395",
+          "distanceM": 81.4
+        },
+        {
+          "id": "GOS-V674-B396",
+          "distanceM": 81.4
+        },
+        {
+          "id": "GOS-V674-B397",
+          "distanceM": 86.1
+        },
+        {
+          "id": "GOS-V674-B398",
+          "distanceM": 82
+        },
+        {
+          "id": "GOS-V674-B399",
+          "distanceM": 82.2
+        },
+        {
+          "id": "GOS-V674-B400",
+          "distanceM": 82.3
+        },
+        {
+          "id": "GOS-V674-B401",
+          "distanceM": 82.8
+        },
+        {
+          "id": "GOS-V674-B402",
+          "distanceM": 83.5
+        },
+        {
+          "id": "GOS-V674-B403",
+          "distanceM": 84.7
+        },
+        {
+          "id": "GOS-V674-B404",
+          "distanceM": 85
+        },
+        {
+          "id": "GOS-V66-B138",
+          "distanceM": 60.3
+        },
+        {
+          "id": "GOS-V66-B139",
+          "distanceM": 60.3
+        },
+        {
+          "id": "GOS-V66-B140",
+          "distanceM": 60.9
+        },
+        {
+          "id": "GOS-V66-B141",
+          "distanceM": 61.1
+        },
+        {
+          "id": "GOS-V66-B142",
+          "distanceM": 62.7
+        },
+        {
+          "id": "GOS-V66-B143",
+          "distanceM": 62.8
+        },
+        {
+          "id": "GOS-V66-B144",
+          "distanceM": 63.1
+        },
+        {
+          "id": "GOS-V66-B145",
+          "distanceM": 63.2
+        },
+        {
+          "id": "GOS-V66-B146",
+          "distanceM": 64.3
+        },
+        {
+          "id": "GOS-V66-B147",
+          "distanceM": 64.6
+        },
+        {
+          "id": "GOS-V66-B148",
+          "distanceM": 64.7
+        },
+        {
+          "id": "GOS-V66-B149",
+          "distanceM": 65.4
+        },
+        {
+          "id": "GOS-V66-B150",
+          "distanceM": 65.7
+        },
+        {
+          "id": "GOS-V66-B151",
+          "distanceM": 65.8
+        },
+        {
+          "id": "GOS-V66-B152",
+          "distanceM": 66
+        },
+        {
+          "id": "GOS-V66-B153",
+          "distanceM": 66.3
+        },
+        {
+          "id": "GOS-V66-B154",
+          "distanceM": 67.1
+        },
+        {
+          "id": "GOS-V66-B155",
+          "distanceM": 67.4
+        },
+        {
+          "id": "GOS-V66-B156",
+          "distanceM": 67.4
+        },
+        {
+          "id": "GOS-V66-B157",
+          "distanceM": 67.5
+        },
+        {
+          "id": "GOS-V66-B158",
+          "distanceM": 67.6
+        },
+        {
+          "id": "GOS-V66-B159",
+          "distanceM": 68.5
+        },
+        {
+          "id": "GOS-V66-B160",
+          "distanceM": 68.5
+        },
+        {
+          "id": "GOS-V66-B161",
+          "distanceM": 69.5
+        },
+        {
+          "id": "GOS-V66-B162",
+          "distanceM": 69.7
+        },
+        {
+          "id": "GOS-V66-B163",
+          "distanceM": 69.7
+        },
+        {
+          "id": "GOS-V66-B164",
+          "distanceM": 70.2
+        },
+        {
+          "id": "GOS-V66-B165",
+          "distanceM": 71.8
+        },
+        {
+          "id": "GOS-V66-B166",
+          "distanceM": 72.4
+        },
+        {
+          "id": "GOS-V66-B167",
+          "distanceM": 72.9
+        },
+        {
+          "id": "GOS-V66-B168",
+          "distanceM": 74.8
+        },
+        {
+          "id": "GOS-V66-B169",
+          "distanceM": 75
+        },
+        {
+          "id": "GOS-V66-B170",
+          "distanceM": 75.1
+        },
+        {
+          "id": "GOS-V66-B171",
+          "distanceM": 75.9
+        },
+        {
+          "id": "GOS-V66-B172",
+          "distanceM": 76.1
+        },
+        {
+          "id": "GOS-V66-B173",
+          "distanceM": 76.2
+        },
+        {
+          "id": "GOS-V66-B174",
+          "distanceM": 77
+        },
+        {
+          "id": "GOS-V66-B175",
+          "distanceM": 77.4
+        },
+        {
+          "id": "GOS-V66-B176",
+          "distanceM": 77.7
+        },
+        {
+          "id": "GOS-V66-B177",
+          "distanceM": 77.8
+        },
+        {
+          "id": "GOS-V66-B178",
+          "distanceM": 78
+        },
+        {
+          "id": "GOS-V66-B179",
+          "distanceM": 78.1
+        },
+        {
+          "id": "GOS-V66-B180",
+          "distanceM": 79.8
+        },
+        {
+          "id": "GOS-V66-B181",
+          "distanceM": 80
+        },
+        {
+          "id": "GOS-V66-B182",
+          "distanceM": 80.3
+        },
+        {
+          "id": "GOS-V66-B183",
+          "distanceM": 80.4
+        },
+        {
+          "id": "GOS-V66-B184",
+          "distanceM": 81
+        },
+        {
+          "id": "GOS-V66-B185",
+          "distanceM": 81
+        },
+        {
+          "id": "GOS-V66-B186",
+          "distanceM": 82.7
+        },
+        {
+          "id": "GOS-V66-B187",
+          "distanceM": 83.1
+        },
+        {
+          "id": "GOS-V66-B188",
+          "distanceM": 83.2
+        },
+        {
+          "id": "GOS-V66-B189",
+          "distanceM": 84.2
+        },
+        {
+          "id": "GOS-V66-B190",
+          "distanceM": 84.8
+        },
+        {
+          "id": "GOS-V66-B191",
+          "distanceM": 85.2
+        },
+        {
+          "id": "GOS-V66-B192",
+          "distanceM": 85.3
+        },
+        {
+          "id": "GOS-V66-B193",
+          "distanceM": 85.3
+        },
+        {
+          "id": "GOS-V66-B194",
+          "distanceM": 85.4
+        },
+        {
+          "id": "GOS-V66-B195",
+          "distanceM": 86
+        },
+        {
+          "id": "GOS-V66-B196",
+          "distanceM": 86
+        },
+        {
+          "id": "GOS-V66-B197",
+          "distanceM": 86.2
+        },
+        {
+          "id": "GOS-V66-B198",
+          "distanceM": 87.4
+        },
+        {
+          "id": "GOS-V66-B199",
+          "distanceM": 87.5
+        },
+        {
+          "id": "GOS-V66-B200",
+          "distanceM": 87.9
+        },
+        {
+          "id": "GOS-V66-B201",
+          "distanceM": 88.4
+        },
+        {
+          "id": "GOS-V66-B202",
+          "distanceM": 88.8
+        },
+        {
+          "id": "GOS-V66-B203",
+          "distanceM": 89.3
+        },
+        {
+          "id": "GOS-V66-B204",
+          "distanceM": 89.5
+        },
+        {
+          "id": "GOS-V66-B205",
+          "distanceM": 89.5
+        },
+        {
+          "id": "GOS-B-004",
+          "distanceM": 73.9
+        },
+        {
+          "id": "GOS-B-005",
+          "distanceM": 76
+        },
+        {
+          "id": "GOS-B-011",
+          "distanceM": 76.9
+        },
+        {
+          "id": "GOS-B-014",
+          "distanceM": 117.2
+        },
+        {
+          "id": "GOS-B-015",
+          "distanceM": 115.7
+        },
+        {
+          "id": "GOS-B-016",
+          "distanceM": 116.1
+        },
+        {
+          "id": "GOS-B-017",
+          "distanceM": 76.1
+        },
+        {
+          "id": "GOS-B-018",
+          "distanceM": 98
+        },
+        {
+          "id": "GOS-B-019",
+          "distanceM": 111.7
+        },
+        {
+          "id": "GOS-B-020",
+          "distanceM": 109.3
+        },
+        {
+          "id": "GOS-B-021",
+          "distanceM": 106.8
+        },
+        {
+          "id": "GOS-B-022",
+          "distanceM": 70.2
+        },
+        {
+          "id": "GOS-B-023",
+          "distanceM": 65.4
+        },
+        {
+          "id": "GOS-B-024",
+          "distanceM": 91.9
+        },
+        {
+          "id": "GOS-B-025",
+          "distanceM": 70.2
+        },
+        {
+          "id": "GOS-B-026",
+          "distanceM": 78.3
+        },
+        {
+          "id": "GOS-B-027",
+          "distanceM": 86.5
+        },
+        {
+          "id": "GOS-B-028",
+          "distanceM": 105.6
+        },
+        {
+          "id": "GOS-B-029",
+          "distanceM": 121.8
+        },
+        {
+          "id": "GOS-B-030",
+          "distanceM": 84.6
+        },
+        {
+          "id": "GOS-B-031",
+          "distanceM": 107.4
+        },
+        {
+          "id": "GOS-B-033",
+          "distanceM": 67.4
+        },
+        {
+          "id": "GOS-B-034",
+          "distanceM": 73.1
+        },
+        {
+          "id": "GOS-B-047",
+          "distanceM": 61.1
+        },
+        {
+          "id": "GOS-B-052",
+          "distanceM": 63.7
+        },
+        {
+          "id": "GOS-B-055",
+          "distanceM": 135.8
+        },
+        {
+          "id": "GOS-B-056",
+          "distanceM": 148.9
+        },
+        {
+          "id": "GOS-B-057",
+          "distanceM": 161.3
+        },
+        {
+          "id": "GOS-B-058",
+          "distanceM": 161.7
+        },
+        {
+          "id": "GOS-B-059",
+          "distanceM": 143.2
+        },
+        {
+          "id": "GOS-B-060",
+          "distanceM": 177.5
+        },
+        {
+          "id": "GOS-B-061",
+          "distanceM": 103.5
+        },
+        {
+          "id": "GOS-B-062",
+          "distanceM": 104.8
+        },
+        {
+          "id": "GOS-B-063",
+          "distanceM": 99.8
+        },
+        {
+          "id": "GOS-B-064",
+          "distanceM": 61.5
+        },
+        {
+          "id": "GOS-B-065",
+          "distanceM": 69.1
+        },
+        {
+          "id": "GOS-B-066",
+          "distanceM": 90.6
+        },
+        {
+          "id": "GOS-B-071",
+          "distanceM": 199.4
+        },
+        {
+          "id": "GOS-B-072",
+          "distanceM": 232.2
+        },
+        {
+          "id": "GOS-B-073",
+          "distanceM": 250.8
+        },
+        {
+          "id": "GOS-B-074",
+          "distanceM": 211.7
+        },
+        {
+          "id": "GOS-B-075",
+          "distanceM": 239.5
+        },
+        {
+          "id": "GOS-B-076",
+          "distanceM": 263.7
+        },
+        {
+          "id": "GOS-B-077",
+          "distanceM": 296.2
+        },
+        {
+          "id": "GOS-B-078",
+          "distanceM": 304.9
+        },
+        {
+          "id": "GOS-B-079",
+          "distanceM": 275.9
+        },
+        {
+          "id": "GOS-V674-B025",
+          "distanceM": 65.4
+        },
+        {
+          "id": "GOS-V674-B027",
+          "distanceM": 65.4
+        },
+        {
+          "id": "GOS-V674-B030",
+          "distanceM": 65.4
+        },
+        {
+          "id": "GOS-V674-B032",
+          "distanceM": 65.4
+        }
+      ],
+      "courts": []
+    }
+  ],
+  "navigationApproved": false,
+  "renderApproved": false
+}
