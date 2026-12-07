@@ -52,5 +52,15 @@ function promptPacket(packet){
  const p=packet||{};
  return {actions:(Array.isArray(p.actions)?p.actions:[]).slice(0,12).map(e=>[e.kind,e.name,e.element,e.target,e.result,e.mode||"" ]),environment:(Array.isArray(p.environment)?p.environment:[]).slice(0,12).map(e=>({k:e.k,...(e.o?{o:e.o}:{}),...(e.p?{p:e.p}:{}),...(e.st?{st:e.st}:{}),...(e.t?{t:e.t}:{}),...(e.s?{s:e.s}:{})}))};
 }
-return Object.freeze({version:"2.0-engine-first-alpha",create,append,route,finale,actionHighlights,selectActions,isFinaleAction,narrativeOnly,finaleKey,promptPacket});
+// Persist only the closure action; no API responses or credentials.
+function pendingFinale(a){
+ const key=finaleKey(a);if(!key)return null;
+ return {key,action:{kind:a.kind,text:typeof a.text==="string"?a.text.slice(0,2000):"",boss:!!a.boss,vio:typeof a.vio==="string"?a.vio.slice(0,100):null,combatFinale:JSON.parse(JSON.stringify(a.combatFinale)),_eid:key}};
+}
+function recoverFinale(p,ledger){
+ if(!p||!p.action||p.key!==finaleKey(p.action)||!p.key)return null;
+ if(Array.isArray(ledger)&&ledger.some(e=>e.id===p.key))return null;
+ return p.action;
+}
+return Object.freeze({version:"2.0-engine-first-alpha",create,append,route,finale,actionHighlights,selectActions,isFinaleAction,narrativeOnly,finaleKey,promptPacket,pendingFinale,recoverFinale});
 });
