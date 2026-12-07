@@ -10,7 +10,8 @@ function stateOf(d,old={}){
  const progress={};
  for(const p of d.paths){const n=old?.progress?.[p.id];progress[p.id]=Number.isSafeInteger(n)&&n>=0?Math.min(n,p.thresholds.at(-1)):0;}
  const active=d.paths.some(p=>p.id===old?.active)?old.active:null;
- return {progress,active};
+ const lastEventSeq=Number.isSafeInteger(old?.lastEventSeq)&&old.lastEventSeq>=0?old.lastEventSeq:0;
+ return {progress,active,lastEventSeq};
 }
 function project(d,old){
  const state=stateOf(d,old);if(!state)return null;
@@ -20,10 +21,13 @@ function project(d,old){
 function advance(d,old,evidence){
  const state=stateOf(d,old);if(!state)return {ok:false,reason:'definition'};
  if(!evidence||evidence.authorized!==true||!validId(evidence.event)||!validId(evidence.path)||state.active!==evidence.path)return {ok:false,reason:'evidence'};
+ if(!Number.isSafeInteger(evidence.seq)||evidence.seq<=0)return {ok:false,reason:'sequence'};
+ if(evidence.seq<=state.lastEventSeq)return {ok:false,reason:'duplicate-or-stale'};
  const p=d.paths.find(p=>p.id===evidence.path);
  if(!p||!p.events.includes(evidence.event))return {ok:false,reason:'event'};
  if(state.progress[p.id]>=p.thresholds.at(-1))return {ok:false,reason:'mastered'};
  state.progress[p.id]++;
+ state.lastEventSeq=evidence.seq;
  return {ok:true,...project(d,state)};
 }
 function select(d,old,path,{inCombat=false,eligible=false}={}){
