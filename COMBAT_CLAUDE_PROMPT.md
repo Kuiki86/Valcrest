@@ -1,0 +1,75 @@
+# Valcrest – Claude Engineering Handoff: Combat 2.x
+> Arbeitsauftrag für Claude Code / andere Coding Agents. Branch: `combat/2.0-environment-core`. Dieses Dokument ist eine Arbeitsanweisung, keine Freigabe und kein Ersatz für den tatsächlichen Code.
+
+## 1. Auftrag und Arbeitsweise
+Entwickle Combat 2.x modular, rückwärtskompatibel und testgetrieben weiter. Ziel: lebendige, taktische, ortsabhängige Arenen mit interaktiver Umgebung, Elementreaktionen, Wetter, Licht, Höhen, kreativen Aktionen und dramatischer KI-Erzählung. Der Host entscheidet über Mechanik, die KI erzählt und schlägt ausschließlich validierbare Aktionen vor. Keine parallele zweite Kampfengine.
+- Vor jeder Welle: git status, aktuellen Branch/HEAD, Änderungen anderer Agents, vorhandene Dokumentation und CI prüfen. Dieses Dokument kann veralten; Code und aktuelle Testergebnisse haben Vorrang. Nicht auf historischen SHA zurücksetzen.
+- Kleine zusammenhängende Änderungen, gezielte Tests, dann Gesamtsuite. Keine unnötigen Refactors, keine großen Dateien wiederholt komplett lesen; zuerst rg, git diff und gezielte Zeilenbereiche.
+- Bestehende IDs, Spielstände, öffentliche APIs und Datenverträge erhalten. Neue Mechaniken als wiederverwendbare Registry/Module, keine Einzellösungen pro Objekt.
+- Nur auf dem Combat-Branch arbeiten; kein Merge nach main, kein Deployment und kein Überschreiben fremder Arbeit ohne ausdrückliche Freigabe. Kein force-push. Bei Konflikten stoppen und dokumentieren.
+- Keine Erfolgsbehauptung ohne ausgeführte Tests und tatsächliche Commit-/CI-Ergebnisse. Fehlende Assets, offene CI und Blocker klar benennen.
+
+## 2. Einstieg und Architektur (verifiziert am 07.12.2026)
+| Datei | Aufgabe |
+|---|---|
+| data/combat-environment.js | 46 registrierte Objekttypen, Materialeigenschaften, Bezirks-/Ortsprofile, deterministische Platzierung, Konnektivität |
+| data/combat-environment-persistence.js | Umgebungszustand und Persistenz |
+| data/combat-arena-adapter.js | Arena-Anbindung |
+| data/combat-tactical.js | Taktische Mechanik |
+| data/combat-elements.js, combat-element-geometry.js | Elementinteraktionen und Geometrie |
+| data/combat-reaction-bridge.js, combat-hazards.js | Reaktionen und Gefahren |
+| data/combat-interactions.js, combat-interaction-bridge.js | Objektinteraktionen und Host-Anbindung |
+| data/combat-intent.js, combat-ai.js, combat-enemy-tactics.js | Aktionsabsichten, Gegnerverhalten |
+| data/combat-dm-context.js, combat-creative-context.js, combat-creative-action.js | Kontext und kreative Aktionen |
+| data/combat-narration.js, combat-host-bridge.js | Narrative Verträge, Host, Kampffinale |
+| data/combat-visual.js | Read-only-Projektion cell(arena,x,y), geometry(type) |
+| data/combat-asset-manifest.js | Freigabe und Zuordnung der Grafikdateien |
+| data/combat-atmosphere.js, combat-weather.js, combat-lighting.js | Atmosphäre, Wetter, Beleuchtung |
+| index.html | Bestehender Host; vcTerrainVisual, vcC2LightMap, gCombat2RecoverFinale; Änderungen eng begrenzen |
+
+Dateinamen in Tabellenzellen ohne erneuten data/-Präfix liegen ebenfalls unter data/. Module unterstützen Browser-Globals und CommonJS; dieses Muster beibehalten. Skripte und Release-Stamp-Anbindung bei neuen Modulen prüfen.
+
+## 3. Unverhandelbare Mechanikregeln
+- Host ist einzige Autorität für Positionen, LP, Mana, Aktionen, Würfe, Beute, EP, Zustände, Sicht und Reichweite. KI-Ausgaben niemals direkt als verbindliche Zustandsänderung anwenden.
+- Kein doppeltes Ausführen oder Gewähren von Belohnungen nach Retry, Reload, Fehler oder Kampfende. Kampffinale muss persistent, idempotent und wiederherstellbar bleiben.
+- Verborgene/nicht entdeckte Objekte und Effekte nicht in sichtbare Projektionen oder unzulässigen KI-Kontext leaken.
+- Platzierung deterministisch bei gleichem Seed. Spawn, Ausgang, Wege und Erreichbarkeit schützen. Bäume/Mauern nicht auf Wegen; Ausnahmen ausschließlich über bestehende roadAllowed-/Platzierungsregeln, z.B. Barrikaden.
+- Materialeigenschaften und Reaktionslogik global wiederverwenden. Zustandsübergänge und Zerstörung konsistent mit Deckung, Bewegung, Sicht und Licht behandeln.
+- Boss-Spezialattacken besonders dramatisch erzählen: erkennbare Vorbereitung, Bedrohung, sichtbare Auswirkungen und nachvollziehbare Gegenmaßnahmen. Keine erzählerische Erfindung zusätzlicher Schadenswerte oder Effekte. Host-Ergebnis bleibt verbindlich.
+- Kreative Spieleraktionen validieren (Ziel, Reichweite, Kosten, Zustand, Plausibilität), dann deterministisch ausführen. Ablehnungen nachvollziehbar darstellen.
+
+## 4. Visuals 2.0 – aktueller Vertrag
+Historische Referenzen: 2f46ce0 (Geometrietests), 8c7338e (Host-Anbindung). Prüfe HEAD auf Folgeschritte.
+geometry(type) liefert ein eingefrorenes Objekt: width, height (positive ganzzahlige grafische Grundfläche); anchorX/Y in [0,1]; scale > 0; layer = ground|object|overhead; elevation (derzeit 0). Standard: 1×1, .5/.84, scale 1, object. Wasser/Eis/Öl/Runen sind ground, Kronleuchter overhead; einige Objekte haben 2×1 oder 2×2 Grafikvorschläge.
+- cell() ist reine Projektion, keine Mutation der Arena. Aktuell nur Ursprungsfeld, auch wenn Grafik 2×2 ist. Niemals aus grafischer Größe automatisch mechanische Belegung ableiten.
+- Nur freigegebene Manifestbilder nutzen neue Geometrie-CSS. Alte Bilder und Fallbacks unverändert lassen. Keine Anfragen für pending Assets; keine kaputten Bildpfade.
+- Bei neuen Bildern Bodenanker tatsächlich im Browser überprüfen; die CSS-Implementierung ist noch kein Beweis für korrekte Position. Ebenen, grafische Mehrfeldgröße und Höhe sind noch nicht vollständig umgesetzt.
+- Klickflächen, Auswahl, Labels, Bewegungsmarkierungen und Licht-/Effektüberlagerungen getrennt behandeln. Dekorative Overlays pointer-events:none; keine verdeckten Aktionen. Prüfe Clipping, Z-Order und responsive Darstellung auf Mobilgeräten.
+
+## 5. Grafikpipeline – keine Doppelproduktion
+Manifest enthält am Referenzstand 36 pending Einträge CE-001 bis CE-036 in neun 2×2-Atlanten (Natur, Hafen, Hextech, Mobiliar, Tempel, Adel, Stadt, Untergrund, Besonderheiten). path(type) gibt nur bei ready:true einen Pfad zurück. Sollpfad assets/combat2/objects/<type>.webp. Bestehende Legacy-Zuordnungen stehen in combat-visual.js.
+1. Registry, Manifest und tatsächliche Dateien abgleichen; fehlende Bilder von vorhandenen, aber nicht freigegebenen unterscheiden. Bestehende brauchbare Grafiken wiederverwenden. IDs, Atlasnummern, Zeilen und Spalten nicht umnummerieren.
+2. Nur fehlende Motive produzieren. Einheitlicher Valcrest-Stil: detailreiche Fantasy-/Hextech-Spielgrafik, warme Lampen und kühles magisches Blau, lesbare Silhouette, einheitliche leicht erhöhte isometrische Perspektive, keine Schrift/Wasserzeichen. Objekt vollständig im eigenen 2×2-Atlasfeld, keine Überschneidung; transparenter Hintergrund bzw. sauber freistellbar, keine eingebackenen Bodenkacheln.
+3. Atlas exakt nach Manifest schneiden; Einzelsprites als optimierte WebP mit Alpha ablegen, Inhalt, Ränder, Abmessungen, Dateigröße, Transparenz und Zuordnung überprüfen. Rohatlas und Integrationsdateien nachvollziehbar dokumentieren. Keine Dummybilder als fertig markieren.
+4. Nur tatsächlich vorhandene, geprüfte Sprites auf ready:true setzen; Manifeständerung mit Dateien und Tests zusammen committen. Defekte Bilder sollen Fallback auslösen, ohne Spielmechanik zu verändern.
+5. Wenn kein Bildgenerator/Upload verfügbar ist: Renderbrief mit IDs, Motiven, Atlaspositionen, Dateinamen und Restliste vorbereiten; fehlende Grafik ausdrücklich offen lassen.
+
+Arkanum-Priorität: Bücherregal (bookshelf), Licht-/Hextech-Kugellampen, Generator (generator), Runenkreis (rune), Ritualaltar (altar), Fackelständer. Vor neuer ID bestehende lantern, lightCrystal, candle, rune, altar und generator auf Wiederverwendung prüfen. bookshelf ist derzeit geometrisch Standard 1×1; 2×1 und ein 2×2-Altar/Runenplattform sind Vorschläge, keine freigegebenen Mechanikwerte. Bestehende Manifest-Reihenfolge respektieren, auch wenn Arkanum zuerst getestet wird.
+
+## 6. Roadmap – nächstes Arbeitspaket zuerst
+A. Browser-CI stabilisieren. Run 47917044346 / Combat 2 foundation #190: Foundation erfolgreich; Chromium Desktop/Mobil und WebKit Desktop erfolgreich; WebKit Mobil scheiterte bei tests/combat-lighting-browser.cjs:111 an Fetch-Zugriffskontrolle für index.html?vc_update während Reload. Retry der fehlgeschlagenen Jobs wurde angestoßen. Aktuelles Ergebnis abrufen. HTTP-Server war erreichbar. Nicht blind Fehlerfilter ergänzen, Versionsprüfung deaktivieren oder Assertions entfernen. Bei Reproduktion die Lebensdauer von Update-Fetch/AbortController und Reload-/Routing-Race prüfen; kleinsten sicheren Fix mit gezielter Regression wählen. Unabhängige iPad-Update- und Persistenzschutzregeln erhalten.
+B. Asset-Inventur und erste freigegebene Grafik-Welle; Browser-Test mit echten Sprites, Anchor, Scale, fehlendem Bild und Legacy-Fallback. Bei Bedarf Renderbrief an Bild-Agent.
+C. Visuelle Mehrfeldgrößen, Ebenen und Z-Order als rein grafische Funktion vollständig anwenden; Browser-Hit-Tests auch bei Überhang. Keine Änderung der Spielregeln.
+D. Vertical Warfare separat entwerfen und implementieren. 8×8 Arena als bevorzugte zu prüfende Zielgröße (nicht global hartcodieren). Bestehende Arenagrößen unterstützen; zentrale dimensionsbasierte Koordinaten. Mechanische Footprints, Höhenstufen, begehbare Flächen, Auf-/Abstieg, Sichtlinie, Deckung, Bewegungskosten, Reichweite, Zielwahl und KI als zusammenhängender Vertrag. Vor Implementierung konkrete Regeln/Balance dokumentieren; unbestätigte Zahlen nicht als endgültig festschreiben.
+E. Platzierungs- und Konnektivitätsprüfung auf tatsächlicher mechanischer Belegung, Spawn/Exit, zerstörte Objekte, mehrfeldrige Kollisionen, Kanten, Rückwärtskompatibilität und Persistenz erweitern.
+F. Erweiterte Element-/Höheninteraktionen, Gegner- und Boss-Taktik, dramatische Erzählung mit strukturierten Fakten; anschließend breite Browser-/Simulationsregression und Review zur Freigabe.
+
+## 7. Test- und Freigabevertrag
+- Zuerst gezielte Node-Tests (z.B. node tests/combat-visual.cjs, tests/combat-environment.cjs, tests/combat-environment-persistence.cjs), dann alle im tatsächlichen Combat-Workflow registrierten Tests, einschließlich node tests/rc11-combat-simulation.cjs 60 --expanded.
+- Browser: tests/combat-lighting-browser.cjs mit Playwright Chromium und WebKit, 1280×800 und 390×844; lokalen HTTP-Server und aktuelle Workflow-Anweisungen verwenden. Echte Reloads, Finale-Recovery, Klickflächen, Layout, Assets und unerwartete pageerrors prüfen. Neue Tests in CI einhängen.
+- Geometrietests aktuell: alle 46 Typen, gültige Anker/Skalierung/Layer, eingefrorene Definition, unbekannte Typen, unveränderte Belegung und Arena. Diese Garantien erhalten, bis mechanische Mehrfeldlogik ausdrücklich separat eingeführt ist.
+- Release Stamp Regression sowie relevante Host-/Persistenz-/UI-Regressionen prüfen. Keine Tests deaktivieren, um grüne CI zu erzielen.
+- Commit nur gezielte Dateien; bei fremden Änderungen nicht pauschal git add -A. Nach Push tatsächliche Checks dokumentieren. Main/Live bleiben bis zur Freigabe unverändert.
+
+## 8. Token-effiziente Übergabe nach jeder Welle
+Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Tests mit Ist-Ergebnis (bestanden/fehlgeschlagen/nicht ausgeführt), bekannte Risiken, nächste konkrete Aufgabe. Aktualisiere diese Übergabe oder verlinke eine bereits vorhandene Roadmap statt parallele Statusdokumente zu duplizieren. Keine erfundenen Ergebnisse, keine riesigen Code-Dumps. Wenn eine Information fehlt, zuerst gezielt im Repository suchen; nur bei echten Design-/Zugriffsblockern nachfragen.
