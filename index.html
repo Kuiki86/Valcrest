@@ -4640,6 +4640,16 @@ const RCP=[
  ['Hextech-Feinmechaniker',1,'kugel_feuer',{teile:1,ess_feuer:1}],['Hextech-Feinmechaniker',1,'kugel_frost',{teile:1,ess_frost:1}],['Hextech-Feinmechaniker',1,'kugel_blitz',{teile:1,ess_blitz:1}],['Hextech-Feinmechaniker',2,'zahnrad',{teile:2,erz:1}],['Hextech-Feinmechaniker',2,'pistole',{teile:3,erz:2,holz:1}],['Hextech-Feinmechaniker',2,'@feuerwaffe'],['Hextech-Feinmechaniker',4,'revolver',{teile:4,erz:3}],['Hextech-Feinmechaniker',5,'gewehr',{teile:5,erz:3,holz:2}],['Hextech-Feinmechaniker',8,'kanone',{teile:8,erz:5,splitter:1}],
  ['Koch',1,'feldration',{kraeuter:1}],['Koch',2,'gelehrtentee',{kraeuter:2}],['Koch',3,'feuersuppe',{kraeuter:1,ess_feuer:1}]
 ].map(([p,l,out,mats],i)=>({id:'r'+i,p,l,out,mats:mats||{}}));
+// Stable IDs: do not renumber the existing recipe catalog.
+const VC_GARDEN_RECIPES=[
+ {id:'garden-glut-01',p:'Alchemist',l:3,out:'feuerbombe',mats:{glutkraut:2,staub:1},nm:'Glutkraut-Bombe',x:{n:2}},
+ {id:'garden-blut-01',p:'Alchemist',l:3,out:'heiltrank',mats:{blutkraut:2,ess_natur:1},nm:'Blutkraut-Tinktur',x:{n:2}},
+ {id:'garden-nacht-01',p:'Alchemist',l:4,out:'$ess_schatten',mats:{nachtkraut:3},nm:'Nachtkraut-Destillation'},
+ {id:'garden-gift-01',p:'Alchemist',l:3,out:'giftphiole',mats:{giftkraut:2},nm:'Giftkraut-Extrakt',x:{n:2}},
+ {id:'garden-secret-01',p:'Alchemist',l:5,out:'grheiltrank',mats:{daemmerbluete:2,ess_licht:1},nm:'Dämmerblüten-Elixier',x:{n:3},hid:1}
+];
+RCPX.push(...VC_GARDEN_RECIPES.filter(r=>r.hid));
+RCP.push(...VC_GARDEN_RECIPES.filter(r=>!r.hid));
 RCP.push(...RCPX);
 const sockKind=it=>SOCKK.includes(IT[it.def].k)||IT[it.def].tags.includes('Umhang');
 const profLv=p=>{const x=S&&H().profs[p];return x?x.lvl:0};
