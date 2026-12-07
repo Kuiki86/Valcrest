@@ -90,7 +90,7 @@ function armorContext(items,ctx={}){
  }
  return fx;
 }
-function armorConditionResistance(items,key){return (activeArmor(items,"B02")&&["stunned","feared"].includes(key)?10:0)+(key==="feared"?10*["C29","H08"].filter(id=>activeArmor(items,id)).length:0)}
+function armorConditionResistance(items,key){return (key==="poisoned"&&activeArmor(items,"B05")?15:0)+(activeArmor(items,"B02")&&["stunned","feared"].includes(key)?10:0)+(key==="feared"?10*["C29","H08"].filter(id=>activeArmor(items,id)).length:0)}
 function armorHealing(items,n){return Number.isFinite(n)&&n>0?Math.round(n*(1+(activeArmor(items,"B10")?15:0)/100+(activeArmor(items,"C09")?10:0)/100+(activeArmor(items,"C19")?10:0)/100)):n}
 // B05: explicit host-confirmed concealment, never generic first-attack advantage.
 // Shared concealment state: only a successful host probe with actual concealment grants it.
