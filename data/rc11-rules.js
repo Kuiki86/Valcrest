@@ -93,6 +93,20 @@ function armorContext(items,ctx={}){
 function armorConditionResistance(items,key){return (activeArmor(items,"B02")&&["stunned","feared"].includes(key)?10:0)+(key==="feared"?10*["C29","H08"].filter(id=>activeArmor(items,id)).length:0)}
 function armorHealing(items,n){return Number.isFinite(n)&&n>0?Math.round(n*(1+(activeArmor(items,"B10")?15:0)/100+(activeArmor(items,"C09")?10:0)/100+(activeArmor(items,"C19")?10:0)/100)):n}
 // B05: explicit host-confirmed concealment, never generic first-attack advantage.
+// Shared concealment state: only a successful host probe with actual concealment grants it.
+function combatConcealment(state={},event={}){
+ const old={concealed:state?.concealed===true,b05Used:state?.b05Used===true};
+ if(event.type==="combatStart")return {concealed:false,b05Used:false};
+ if(event.type==="hide")return {...old,concealed:event.manual===true&&event.actionPaid===true&&event.hasConcealment===true&&event.probeOk===true};
+ if(["attack","exposed","damage","combatEnd"].includes(event.type))return {...old,concealed:false};
+ return old;
+}
+function combatConcealedStrike(items,state={},event={}){
+ const old=combatConcealment(state);
+ if(event.type!=="attack"||event.manual!==true||event.secondary===true)return {state:old,bonus:null};
+ const bonus=falseShadowStrike(items,{concealed:old.concealed,manual:true,hit:event.hit===true,used:old.b05Used,secondary:false});
+ return {state:{concealed:false,b05Used:old.b05Used||!!bonus},bonus};
+}
 function falseShadowStrike(items,{concealed=false,manual=false,hit=false,used=false,secondary=false}={}){
  if(!activeArmor(items,"B05")||concealed!==true||manual!==true||hit!==true||used!==false||secondary!==false)return null;
  return {dice:[1,6],element:"schatten",used:true,secondary:true};
@@ -545,5 +559,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,falseShadowStrike,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,combatConcealment,combatConcealedStrike,falseShadowStrike,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
