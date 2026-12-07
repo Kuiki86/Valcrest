@@ -78,3 +78,24 @@ test('rank transition reported',()=>{const r=eventPlan([instance('a',{mastery:se
 test('final mastery transition reported once',()=>{const r=eventPlan([instance('a',{mastery:select('combat',{progress:{combat:149,craft:8}})})]);assert.equal(r.updates[0].completed,true);assert.deepEqual(eventPlan([instance('a',{mastery:r.updates[0].mastery})],{seq:2,lastSeq:1}).updates,[])});
 test('invalid eligible definition rejects whole plan',()=>assert.equal(eventPlan([instance('a')],{definitions:{artifact:{paths:[]}}}).reason,'definition'));
 console.log(count+' total mastery regressions passed');
+
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const host=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const start=host.indexOf('function tx(id,payload,fn,o)'),end=host.indexOf('// UI-Ereignis:',start);
+assert.ok(start>=0&&end>start);
+const source=host.slice(start,end).replace('const VC_MASTERY_DEFINITIONS=Object.freeze({});','const VC_MASTERY_DEFINITIONS=fixtureDefinitions;');
+assert.ok(source.includes('const VC_MASTERY_DEFINITIONS=fixtureDefinitions;'));
+function fixture(items=[instance('a',{placed:true})]){
+ const c=vm.createContext({VC_MASTERY:m,VC_MASTERY_EVENTS:events,fixtureDefinitions:defs,S:{hero:{cu:100},inv:{items:JSON.parse(JSON.stringify(items))},persist:{revision:0,ledger:[]}},LEDMAX:100});
+ vm.runInContext('function persistInit(){return S.persist} function dig(x){return JSON.stringify(x)} function ledFind(id){return S.persist.ledger.find(x=>x.id===id)}'+source,c);
+ return c;
+}
+const plain=x=>JSON.parse(JSON.stringify(x));
+test('host commits gameplay and mastery together',()=>{const c=fixture();const r=vm.runInContext("tx('action1',{event:'hit'},()=>{S.hero.cu--;return vcMasteryApplyEvent('hit')})",c);assert.equal(r.status,'ok');assert.equal(c.S.hero.cu,99);assert.equal(c.S.inv.items[0].mastery.progress.combat,1);assert.equal(c.S.persist.masteryEventSeq,1);assert.equal(c.S.persist.revision,1)});
+test('host transaction retry cannot allocate new mastery sequence',()=>{const c=fixture();const code="tx('action1',{event:'hit'},()=>vcMasteryApplyEvent('hit'))";vm.runInContext(code,c);assert.equal(vm.runInContext(code,c).status,'retry');assert.equal(c.S.inv.items[0].mastery.progress.combat,1);assert.equal(c.S.persist.masteryEventSeq,1)});
+test('host rollback restores gameplay mastery and sequence',()=>{const c=fixture();const before=plain(c.S);const r=vm.runInContext("tx('action1',{},()=>{S.hero.cu--;vcMasteryApplyEvent('hit');throw Error('fixture')})",c);assert.equal(r.status,'rollback');assert.deepEqual(plain(c.S),before)});
+test('host skips unplaced item',()=>{const c=fixture([instance('a',{placed:false})]);const r=vm.runInContext("tx('action1',{},()=>vcMasteryApplyEvent('hit'))",c);assert.equal(r.status,'noop');assert.equal(c.S.persist.masteryEventSeq,undefined)});
+test('host returns only confirmed rank transitions',()=>{const c=fixture([instance('a',{placed:true,mastery:select('combat',{progress:{combat:19}})})]);const r=vm.runInContext("tx('action1',{},()=>vcMasteryApplyEvent('hit'))",c);assert.deepEqual(plain(r.result),[{uid:'a',path:'combat',rankBefore:0,rankAfter:1,completed:false}])});
+test('host invalid sequence rolls back original gameplay',()=>{const c=fixture();c.S.persist.masteryEventSeq=-1;const r=vm.runInContext("tx('action1',{},()=>{S.hero.cu--;return vcMasteryApplyEvent('hit')})",c);assert.equal(r.status,'rollback');assert.equal(c.S.hero.cu,100)});
+test('host persisted sequence survives reload',()=>{const c=fixture();vm.runInContext("tx('action1',{},()=>vcMasteryApplyEvent('hit'))",c);const next=fixture();next.S=plain(c.S);vm.runInContext("tx('action2',{},()=>vcMasteryApplyEvent('hit'))",next);assert.equal(next.S.persist.masteryEventSeq,2);assert.equal(next.S.inv.items[0].mastery.progress.combat,2)});
+console.log(count+' total mastery regressions passed');
