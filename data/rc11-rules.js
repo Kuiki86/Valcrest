@@ -457,6 +457,31 @@ function resonanceLockCommit(items,records,saved,context={},probe=null){
  if(!result)return null;
  return {state:{version:1,opened:result.success?[...state.opened,lock.id].sort():state.opened},result};
 }
+const scoutSpiderTargets=Object.freeze([{"id":"A21-TIE-001-01","district":"tiefe","scene":"Kanalisation","name":"Seitlicher Wartungsschacht","dc":15,"hazardPct":35,"observations":["Der Schacht endet an einem festen Gitter.","Am Boden befindet sich stehendes Wasser."]},{"id":"A21-MES-026-01","district":"messing","scene":"Werkstatt der Prothesenmacher","name":"Inspektionsöffnung am Übungsgehäuse","dc":12,"hazardPct":15,"observations":["Im Gehäuse liegen zwei Zahnradwellen.","Die Wellen sind durch eine Metallstrebe getrennt."]},{"id":"A21-ARK-029-01","district":"arkanum","scene":"Hextech-Werkstatt","name":"Inspektionsöffnung am Resonanzmodell","dc":14,"hazardPct":25,"observations":["Hinter der Öffnung sitzt ein blauer Resonanzkristall.","Ein Kupferleiter verbindet ihn mit einer Messplatte."]}].map(r=>Object.freeze({...r,observations:Object.freeze(r.observations),smallOpening:true,returnPath:true,questProtected:false})));
+function scoutSpiderRecords(district,scene){return scoutSpiderTargets.map(r=>({...r,reachable:r.district===district&&r.scene===scene}));}
+function scoutSpiderPlan(items,target,context={}){
+ if(context.inCombat!==false||!target||typeof target.id!=="string"||!target.id.trim()||target.reachable!==true||target.smallOpening!==true||target.questProtected!==false||target.returnPath!==true)return null;
+ const spider=(items||[]).find(i=>i&&i.def==="IX-A21"&&i.placed===true&&typeof i.uid==="string"&&i.uid.trim()&&i.rc11SpiderDamaged!==true);
+ if(!spider||!Number.isInteger(target.dc)||target.dc<1||target.dc>40||!Number.isInteger(target.hazardPct)||target.hazardPct<0||target.hazardPct>100)return null;
+ return {uid:spider.uid,targetId:target.id,dc:target.dc,hazardPct:target.hazardPct};
+}
+function scoutSpiderResult(items,target,context={},probe=null,random=Math.random){
+ const plan=scoutSpiderPlan(items,target,context);
+ if(!plan||!probe||probe.uid!==plan.uid||probe.targetId!==plan.targetId||probe.dc!==plan.dc||typeof probe.ok!=="boolean")return null;
+ const observations=probe.ok&&Array.isArray(target.observations)?[...new Set(target.observations.filter(x=>typeof x==="string"&&x.trim()))]:[];
+ return {uid:plan.uid,targetId:plan.targetId,detected:!probe.ok,damaged:!probe.ok&&plan.hazardPct>0&&random()*100<plan.hazardPct,observations,questUnlock:false};
+}
+// A21 transitions are per instance; an unsuccessful expedition never invents observations.
+function scoutSpiderCommit(items,target,context={},probe=null,random=Math.random){
+ const result=scoutSpiderResult(items,target,context,probe,random);
+ if(!result||items.filter(i=>i&&i.uid===result.uid).length!==1)return null;
+ return {result,items:items.map(i=>i.uid===result.uid&&result.damaged?{...i,rc11SpiderDamaged:true}:i)};
+}
+function scoutSpiderRepairPlan(items,uid,{inCombat,workshop,copper}={}){
+ const matches=(items||[]).filter(i=>i&&i.uid===uid);
+ if(typeof uid!=="string"||!uid||matches.length!==1||matches[0].def!=="IX-A21"||matches[0].rc11SpiderDamaged!==true||inCombat!==false||workshop!=="hextech"||!Number.isSafeInteger(copper)||copper<1000)return null;
+ return {uid,costCopper:1000,items:items.map(i=>i.uid===uid?{...i,rc11SpiderDamaged:false}:i),copper:copper-1000};
+}
 function narrativeRequest(id,context={}){
  const item=get(id);if(!item||!["H","C","A"].includes(item.author_id[0]))return null;
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
@@ -540,5 +565,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
