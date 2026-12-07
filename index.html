@@ -737,6 +737,8 @@ button.pri:disabled,.tut-b:disabled{opacity:.5}
 .vc-c2-ground .gt.mv{outline:1px solid #65dfc8}
 .gt .vc-c2-object{position:absolute;inset:0;pointer-events:none;z-index:3;display:flex;align-items:center;justify-content:center}
 .gt .vc-c2-object .vc-terrain-object{z-index:0}
+/* Only approved new manifest assets use the new anchor; legacy art is unchanged. */
+.gt .vc-c2-object .vc-c2-manifest-geometry{width:calc(68% * var(--vc-object-scale,1));height:calc(94% * var(--vc-object-scale,1));transform:translate(calc(-1 * var(--vc-object-anchor-x,50%)),calc(-1 * var(--vc-object-anchor-y,84%)))}
 .gt .vc-c2-label{position:absolute;bottom:2px;left:2px;right:2px;font-size:clamp(7px,1.8vw,10px);line-height:1.1;color:#ffe4ae;text-shadow:0 1px 3px #000;background:#181514d9;border-radius:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2;text-align:center}
 .gt .vc-c2-fallback{font-size:clamp(10px,2.4vw,16px);font-weight:bold;background:#252b30e6;border:1px solid #aa9365;border-radius:5px;padding:3px;max-width:85%;overflow:hidden;color:#f1ddba}
 .gt .vc-c2-object.is-dead{opacity:.55}
@@ -5302,13 +5304,13 @@ function vcRoadLayout(raw,terrain){
 function vcTerrainVisual(tr,x,y,roads,ground,arena){
  const k=x+','+y;const tile=roads?VC_ROADS[roads[k]||0]:ground?VC_TERRAIN.gras:null;
  const obj=tr==='deckung'?VC_TERRAIN.kiste:tr==='fass'?VC_TERRAIN.fass:tr==='wasser'?VC_TERRAIN.wasser:null;
- const img=(path,cls)=>path?'<img class="'+cls+'" src="'+path+'" alt="" draggable="false" aria-hidden="true">':'';
+ const img=(path,cls,geometry)=>path?'<img class="'+cls+'" src="'+path+'" alt="" draggable="false" aria-hidden="true"'+(geometry?' style="--vc-object-scale:'+geometry.scale+';--vc-object-anchor-x:'+geometry.anchorX*100+'%;--vc-object-anchor-y:'+geometry.anchorY*100+'%"':'')+'>':'';
  const fallback=tr==='deckung'?'<i class="gd"></i>':tr==='fass'?'<i class="gf"></i>':'';
  const V=globalThis.ValcrestCombatVisual;if(!arena||!V)return img(tile,'vc-ground')+fallback+img(obj,'vc-terrain-object vc-terrain-'+tr);
  const v=V.cell(arena,x,y),colors={fire:['#ff8b38','#ff682b35','F'],ice:['#9fddff','#61bde83b','E'],electric:['#fff17a','#f7e44735','B'],arcaneDischarge:['#dca5ff','#b66aff35','A'],wet:['#66b8e4','#4697e435','N'],oil:['#e4bc6e','#35291880','Ö'],smoke:['#b8b8b8','#444a5260','R'],steam:['#e5e9ef','#e5e9ef40','D'],shards:['#c4edee','#b0d7e82b','S'],debris:['#ad9477','#68544435','T']};
  const style=e=>'--c2-color:'+colors[e.type][0]+';--c2-fill:'+colors[e.type][1];
  const fx=v.effects.map(e=>'<span class="vc-c2-effect" style="'+style(e)+'">'+img(e.asset&&VC_TERRAIN[e.asset],'vc-ground')+'</span>').join('');
- const objects=v.objects.map(o=>'<span class="vc-c2-object'+(o.dead?' is-dead':'')+(o.damaged?' is-damaged':'')+(o.disabled?' is-disabled':'')+(o.state==='Gefroren'?' is-frozen':'')+'">'+((globalThis.ValcrestCombatAssets?.path(o.type)&&!o.dead||o.asset&&VC_TERRAIN[o.asset])?img((!o.dead&&globalThis.ValcrestCombatAssets?.path(o.type))||VC_TERRAIN[o.asset],'vc-terrain-object'+(o.type==='water'?' vc-terrain-wasser':'')):'<span class="vc-c2-fallback">'+esc(o.dead?'×':o.name.slice(0,3))+'</span>')+'<span class="vc-c2-label">'+esc(o.name)+(Number.isFinite(o.hp)?' · '+o.hp:'')+'</span></span>').join('');
+ const objects=v.objects.map(o=>'<span class="vc-c2-object'+(o.dead?' is-dead':'')+(o.damaged?' is-damaged':'')+(o.disabled?' is-disabled':'')+(o.state==='Gefroren'?' is-frozen':'')+'">'+((globalThis.ValcrestCombatAssets?.path(o.type)&&!o.dead||o.asset&&VC_TERRAIN[o.asset])?img((!o.dead&&globalThis.ValcrestCombatAssets?.path(o.type))||VC_TERRAIN[o.asset],'vc-terrain-object'+(o.type==='water'?' vc-terrain-wasser':'')+(!o.dead&&globalThis.ValcrestCombatAssets?.path(o.type)&&o.geometry?' vc-c2-manifest-geometry':''),!o.dead&&globalThis.ValcrestCombatAssets?.path(o.type)?o.geometry:null):'<span class="vc-c2-fallback">'+esc(o.dead?'×':o.name.slice(0,3))+'</span>')+'<span class="vc-c2-label">'+esc(o.name)+(Number.isFinite(o.hp)?' · '+o.hp:'')+'</span></span>').join('');
  const badges=v.effects.length?'<span class="vc-c2-badges">'+v.effects.map(e=>'<b style="'+style(e)+'">'+colors[e.type][2]+'</b>').join('')+'</span>':'';
  return img(tile,'vc-ground')+fx+objects+badges;
 }
