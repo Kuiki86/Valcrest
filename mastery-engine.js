@@ -35,6 +35,23 @@ function select(d,old,path,{inCombat=false,eligible=false}={}){
  if(inCombat||eligible!==true||!d.paths.some(p=>p.id===path))return {ok:false,reason:'selection'};
  state.active=path;return {ok:true,...project(d,state)};
 }
-root.VC_MASTERY=Object.freeze({definitionOK,stateOf,project,advance,select});
+// Each rank contributes incremental, typed numeric modifiers and capability IDs.
+// The host supplies its trusted allowlist and current eligibility; no arbitrary state writes.
+function bonuses(d,old,{eligible=false,allowedStats=[]}={}){
+ const pr=project(d,old);if(!pr||eligible!==true)return {numeric:{},capabilities:[]};
+ const numeric={},caps=new Set(),allowed=new Set(allowedStats.filter(validId));
+ const apply=b=>{
+  for(const [k,v] of Object.entries(b?.numeric||{})){
+   if(!allowed.has(k)||!Number.isFinite(v))continue;
+   const next=(numeric[k]||0)+v;if(Number.isFinite(next))numeric[k]=next;
+  }
+  if(Array.isArray(b?.capabilities))for(const id of b.capabilities)if(validId(id))caps.add(id);
+ };
+ const path=d.paths.find(p=>p.id===pr.state.active),rank=pr.paths.find(p=>p.id===pr.state.active)?.rank||0;
+ if(path&&Array.isArray(path.bonuses))for(let i=0;i<rank;i++)apply(path.bonuses[i]);
+ if(pr.allMastered)apply(d.completeBonus);
+ return {numeric,capabilities:[...caps]};
+}
+root.VC_MASTERY=Object.freeze({definitionOK,stateOf,project,advance,select,bonuses});
 if(typeof module==='object'&&module.exports)module.exports=root.VC_MASTERY;
 })(globalThis);
