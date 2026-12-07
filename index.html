@@ -2167,6 +2167,21 @@ function rc11CreatureIdentity(enemy){
  const c=C();if(!c||!c.en.includes(enemy)||c.bestId!==enemy.mon)return null;
  return {creatureType:enemy.mon,targetId:enemy.id};
 }
+// Explicit combat action: the host selects a live registered target and rolls the probe.
+function rc11CreatureAnalyseAvailable(enemy){
+ const rc=globalThis.VC_RC11,identity=rc11CreatureIdentity(enemy),c=C();
+ return Boolean(rc?.knowledgeTransition&&identity&&enemy.hp>0&&rc.activeArmor(S.inv.items,'B17')&&!c.rc11Analysed?.includes(identity.targetId)&&!rc11Known('weakness',identity.targetId));
+}
+function rc11CreatureAnalyse(){
+ const c=C();if(!c)return false;const enemy=target();
+ if(!rc11CreatureAnalyseAvailable(enemy))return false;
+ const rc=globalThis.VC_RC11,identity=rc11CreatureIdentity(enemy),dc=clamp(12+Math.floor(enemy.L/2),12,25);
+ const p=check('Tierkunde',SK.Tierkunde,dc,'creature-investigation');
+ c.rc11Analysed=[...(c.rc11Analysed||[]),identity.targetId];
+ S.rc11Knowledge=rc.knowledgeTransition(rc11KnowledgeSync(),{...identity,hostConfirmed:true,success:p.ok===true,skill:'Tierkunde',context:'creature-investigation',weaknessConfirmed:p.ok===true},rc.creatureKnowledgeDefinitions);
+ clog(p.txt);clog(p.ok?'Kreaturenanalyse: Schwachstelle von '+enemy.name+' erkannt.':'Kreaturenanalyse: Keine verlässliche Schwachstelle erkannt.');
+ return true;
+}
 function rc11CreatureBonus(enemy){
  const rc=globalThis.VC_RC11,identity=rc11CreatureIdentity(enemy);
  if(!rc?.monsterHunterBonus||!identity)return {conditionResistance:0,damagePct:0};
@@ -2185,7 +2200,7 @@ function monAct(e){const c=C(),h=H();if(e.mon==='MON-02'){const n=(c.anchors||[]
 function monCut(){const c=C();const[hx,hy]=c.g.h;const a=(c.anchors||[]).find(a=>a.on&&cheb(a.x,a.y,hx,hy)<=1);if(!a){clog('Kein Wurzelanker in Reichweite.');return false}a.on=0;clog('Du kappst einen Wurzelanker.'+((c.anchors||[]).some(x=>x.on)?'':' Die Regeneration endet.'));return true}
 function monShut(){const c=C();if(!c.mk){clog('Nichts zum Abschalten.');return false}c.mk=null;c.mk7=1;clog('Notabschaltung: Die markierten Felder erlöschen.');return true}
 function gMk(x,y){const c=C();if(!c)return'';let r='';const m=[...((c.mk||{}).cells||[])];if(c.rc11Storm)m.push([c.rc11Storm.x,c.rc11Storm.y]);for(const e of c.en){if(e.hp<=0)continue;if(e.krampus&&Array.isArray(e.krampus.mark))m.push(...e.krampus.mark);if(e.sh&&Array.isArray(e.sh.mark)&&typeof e.sh.mark[0]==='number')m.push(e.sh.mark)}if(m.some(([a,b])=>a===x&&b===y))r+=' t-mark';if((c.anchors||[]).some(a=>a.on&&a.x===x&&a.y===y))r+=' t-anker';return r}
-const monBtns=()=>{const c=C();if(!c)return'';return((c.anchors||[]).some(a=>a.on)?'<button class="bt-item" data-a="monCut"><span>Wurzelanker kappen</span></button>':'')+(c.mk?'<button class="bt-item" data-a="monShut"><span>Notabschaltung</span></button>':'')};
+const monBtns=()=>{const c=C();if(!c)return'';return (rc11CreatureAnalyseAvailable(target())?'<button class="bt-item" data-a="rc11CreatureAnalyse"><span>Kreatur analysieren</span><span class="bt-cost">Tierkunde · Aktion</span></button>':'')+((c.anchors||[]).some(a=>a.on)?'<button class="bt-item" data-a="monCut"><span>Wurzelanker kappen</span></button>':'')+(c.mk?'<button class="bt-item" data-a="monShut"><span>Notabschaltung</span></button>':'')};
 function bestResolve(id,how){const e=(S.best||{})[id];if(!e||e.out||e.ph<3)return false;e.ph=4;e.hpLeft=0;e.out=how==='kampf'?'besiegt':'friedlich gelöst';
  if(e.auf&&!e.paid){const np=S.npcs&&S.npcs[e.auf.n];if(np){np.resv=Math.max(0,(np.resv||0)-e.auf.pay);if(np.budget!=null)np.budget-=e.auf.pay}H().cu+=e.auf.pay;e.paid=1}return true}
 function bestAbort(c){const id=c&&c.bestId;if(!id)return;const e=(S.best||{})[id];if(!e||e.out)return;const x=c.en.find(z=>z.mon===id);e.hpLeft=x&&x.hp>0?x.hp:0}
@@ -5966,6 +5981,7 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'gemIn':{const host=S.inv.items.find(i=>i.uid===U.sel),gm=S.inv.items.find(i=>i.uid===ds.u);if(!host||!gm||(host.gems||[]).length>=sockCount(host))return;host.gems=host.gems||[];host.gems.push(gm.gem);S.inv.items=S.inv.items.filter(i=>i!==gm);toast(gemName(gm.gem)+' eingesetzt');closeModal();break}
  case 'gemOut':{const host=S.inv.items.find(i=>i.uid===U.sel);const h=H();if(!host||!(host.gems||[]).length)break;const c=GEM_EXT*host.gems.length;if(h.cu<c){toast('Nicht genug Geld.');break}h.cu-=c;for(const g of host.gems){const it=makeItem('juwel',1);it.gem={...g};it.rar=g.t-1;S.inv.items.push(it)}host.gems=[];toast('Juwelen gelöst – sie liegen auf dem Boden');break}
  case 'ordGive':{const r=ordGive(ds.v,ds.u);toast(r.status==='ok'?'Auftrag erfüllt.':'Abgabe nicht möglich.');closeModal();save();render();return}
+ case 'rc11CreatureAnalyse':heroAct(()=>rc11CreatureAnalyse());return;
  case 'monCut':heroAct(()=>monCut());return;
  case 'monShut':heroAct(()=>monShut());return;
  case 'schSalvPv':{const p=schSalvPreview(U.sel);if(p.status!=='ok'){toast('Zerlegen nicht möglich.');return}modal(`<h2>Festkleidung zerlegen</h2><p class="small">Sicher: ${Object.entries(p.safe).map(([k,n])=>n+'× '+MATS[k]).join(', ')||'nichts'}.<br>Bei gelungener Fingerfertigkeitsprobe (SG ${p.dc}): ${Object.entries(p.best).map(([k,n])=>n+'× '+MATS[k]).join(', ')} (${Math.round(p.q*100)} %).<br>Keine Gebührenerstattung. Das Kleidungsstück ist danach verbraucht.</p><button data-a="schSalvOk">Zerlegen</button><button data-a="close">Abbrechen</button>`);return}
