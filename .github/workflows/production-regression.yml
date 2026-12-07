@@ -5,12 +5,16 @@ on:
       - 'production-transaction-planner.js'
       - 'data/rc11-rules.js'
       - 'tests/production-regression.cjs'
+      - 'tests/production-browser.cjs'
+      - 'index.html'
       - '.github/workflows/production-regression.yml'
   pull_request:
     paths:
       - 'production-transaction-planner.js'
       - 'data/rc11-rules.js'
       - 'tests/production-regression.cjs'
+      - 'tests/production-browser.cjs'
+      - 'index.html'
       - '.github/workflows/production-regression.yml'
   workflow_dispatch:
 permissions:
@@ -24,3 +28,14 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/production-regression.cjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/production-browser.cjs
