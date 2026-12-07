@@ -60,3 +60,16 @@ for(const b of geography.districtBounds){const v=ui.viewport({district:b.distric
 assert.equal(ui.viewport({}).size,1000);
 assert.equal(ui.viewport({scope:'depth',district:'hain'}).size,1000);
 console.log('District viewport regression passed');
+
+const campus=require('../data/locations/campus-map.js');
+for(const c of geography.campusLayouts){for(let floor=-2;floor<=3;floor++){const v={scope:c.campus,floor};assert.equal(campus.project({}, {},v).length,0);for(const g of [...c.internalPlanning.rooms,...c.internalPlanning.openAreas].filter(g=>g.floor===floor&&g.visibility!=='secret'&&g.visibility!=='review')){const raw={[g.site]:'visited'},facts={mature:true};assert.equal(campus.project(raw,facts,v).some(q=>q.id===g.site),project(raw,facts,v).markers.some(q=>q.id===g.site));assert(!campus.project(raw,facts,{scope:c.campus,floor:floor+1}).some(q=>q.id===g.site));assert(!campus.project({[g.site]:'rumored'},facts,v).some(q=>q.id===g.site));}}}
+const campusHtml=ui.render({'ARK-013':'visited'},{},{scope:'ARK-010'});
+assert(campusHtml.includes('data-campus-site="ARK-013"'));assert(campusHtml.indexOf('data-campus-site="ARK-013"')<campusHtml.indexOf('data-geo-pick="ARK-013"'));assert(!campusHtml.includes('data-campus-site="ARK-014"'));assert(host.includes('campus-map.js')&&sw.includes('campus-map.js'));
+console.log('Campus floor privacy regression passed');
+
+const special=require('../data/locations/depth-sea-map.js');
+for(const scope of ['depth','sea'])for(const floor of scope==='depth'?[-3,-2,-1]:[-1,0]){const v={scope,floor};assert.equal(special.project({}, {},v).length,0);const sites=scope==='depth'?geography.underground.layouts.flatMap(l=>l.positions):geography.maritimePlanning.sites;for(const p of sites.filter(p=>p.floor===floor)){const raw={[p.id]:'visited'},facts={mature:true};assert.equal(special.project(raw,facts,v).some(m=>m.id===p.id),project(raw,facts,v).markers.some(m=>m.id===p.id));assert(!special.project({[p.id]:'rumored'},facts,v).some(m=>m.id===p.id));assert(!special.project(raw,facts,{scope,floor:floor+1}).some(m=>m.id===p.id));}}
+assert(!special.project({'HAF-027':'visited'},{},{scope:'sea',floor:0}).length);
+assert(!special.project({'TIE-027':'visited'},{},{scope:'depth',floor:-2}).length);
+assert(host.includes('depth-sea-map.js')&&sw.includes('depth-sea-map.js'));
+console.log('Depth and sea map regression passed');
