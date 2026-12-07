@@ -9,21 +9,21 @@ function startShield(prev,{combat,adjacent,roll}){if(!combat||prev?.combat===com
 function shape(size){const m=/^(\d+)x(\d+)$/.exec(size);if(!m)return null;const w=Number(m[1]),h=Number(m[2]);return Array.from({length:w*h},(_,i)=>[i%w,Math.floor(i/w)])}
 function cells(it){if(!it||!Array.isArray(it.cells)||!Number.isInteger(it.x)||!Number.isInteger(it.y))return[];return it.cells.map(([x,y])=>[x+it.x,y+it.y])}
 // Shared inventory geometry; coordinates are supplied by the authoritative host.
-function neighborCells(it,{mode="orthogonal",width=Infinity,height=Infinity}={}){
+function neighborCells(it,{mode="orthogonal",width=Infinity,height=Infinity,includeOwn=false}={}){
  if(!["orthogonal","diagonal","all"].includes(mode)||!(width===Infinity||Number.isInteger(width)&&width>0)||!(height===Infinity||Number.isInteger(height)&&height>0))return [];
  const cs=cells(it),own=new Set(cs.map(([x,y])=>x+","+y)),out=new Set();
  for(const [x,y] of cs)for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
   const d=Math.abs(dx)+Math.abs(dy);
   if(!d||mode==="orthogonal"&&d!==1||mode==="diagonal"&&d!==2)continue;
   const u=x+dx,v=y+dy,k=u+","+v;
-  if((width!==Infinity&&(u<0||u>=width))||(height!==Infinity&&(v<0||v>=height))||own.has(k))continue;
+  if((width!==Infinity&&(u<0||u>=width))||(height!==Infinity&&(v<0||v>=height))||(!includeOwn&&own.has(k)))continue;
   out.add(k);
  }
  return [...out];
 }
 function inventoryAdjacent(a,b,mode="orthogonal"){
  if(!a||!b||a===b||a.uid!=null&&a.uid===b.uid)return false;
- const n=new Set(neighborCells(a,{mode}));
+ const n=new Set(neighborCells(a,{mode,includeOwn:true}));
  return cells(b).some(([x,y])=>n.has(x+","+y));
 }
 function adjacent(a,b){return inventoryAdjacent(a,b,"orthogonal")}
