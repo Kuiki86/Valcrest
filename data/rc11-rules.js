@@ -485,14 +485,29 @@ function lethalArtifactPlan({active=false,charged=false,used=false,lethal=false,
  return mechanicProc({eligible:active&&charged&&!used&&lethal&&enemy,chance:.15},random)?{hp:1,charged:false,used:true}:null;
 }
 // Weapon transitions are per instance; recursive/bonus attacks never earn charges.
+// Declarative weapon events; legacy planner remains the host-facing adapter.
+const weaponEventDefinitions=Object.freeze({
+ "IX-F02":Object.freeze([
+  Object.freeze({trigger:"onHit",when:Object.freeze({poisoned:true,bleeding:true}),effects:Object.freeze([Object.freeze({type:"bonusDamage",element:"schatten",dice:Object.freeze([1,4])})])}),
+  Object.freeze({trigger:"onHit",chance:.1,when:Object.freeze({crit:true,poisoned:true}),effects:Object.freeze([Object.freeze({type:"extendCondition",condition:"poisoned",rounds:1})])})
+ ]),
+ "IX-F07":Object.freeze([
+  Object.freeze({trigger:"onHit",when:Object.freeze({approached:true}),effects:Object.freeze([Object.freeze({type:"bonusDamage",element:"phys",dice:Object.freeze([1,6])})])})
+ ])
+});
+function weaponEventEffects(id,ctx={},random=Math.random){
+ if(!ctx.manual||!ctx.hit)return [];
+ const event={trigger:"onHit",manual:true,legal:true,poisoned:Boolean(ctx.poisoned),bleeding:Boolean(ctx.bleeding),crit:Boolean(ctx.crit),approached:Boolean(ctx.approached),secondary:false};
+ return (Object.prototype.hasOwnProperty.call(weaponEventDefinitions,id)?weaponEventDefinitions[id]:[]).flatMap(d=>mechanicEventPlan(d,event,random)?.effects||[]);
+}
 function legendaryHitPlan(id,state={},ctx={},random=Math.random){
  if(!ctx.manual||!ctx.hit)return null;
  const n=Math.max(0,Math.trunc(Number(state.charge)||0)),out={charge:n,extra:[],condition:null,echo:0};
  if(id==="IX-F01"){out.charge=state.target===ctx.target?Math.min(3,n+1):1;out.target=ctx.target;if(mechanicProc({eligible:state.target===ctx.target&&n===3,chance:.05},random))out.fear=true;}
- if(id==="IX-F02"){if(ctx.poisoned&&ctx.bleeding)out.extra.push({element:"schatten",dice:[1,4]});if(mechanicProc({eligible:ctx.crit&&ctx.poisoned,chance:.1},random))out.extendPoison=true;}
+ if(id==="IX-F02"||id==="IX-F07")for(const e of weaponEventEffects(id,ctx,random)){if(e.type==="bonusDamage")out.extra.push({element:e.element,dice:e.dice});if(e.type==="extendCondition"&&e.condition==="poisoned")out.extendPoison=true;}
  if(id==="IX-F03"){out.charge=Math.min(3,n+(mechanicProc({eligible:ctx.coil,chance:.15},random)?2:1));if(out.charge===3){out.charge=0;out.extra.push({element:"blitz",dice:[2,6]});out.splash={element:"blitz",dice:[1,4]};if(mechanicProc({eligible:true,chance:.2},random))out.condition="stunned";}if(mechanicProc({eligible:ctx.heart,chance:.05},random))out.condition="stunned";}
  if(id==="IX-F04")out.charge=0;
- if(id==="IX-F07"&&ctx.approached)out.extra.push({element:"phys",dice:[1,6]});
+
  if(id==="IX-F08"&&ctx.killed&&ctx.eligible)out.charge=Math.min(5,n+1);
  if(id==="IX-F10"&&mechanicProc({eligible:ctx.loss>0,chance:ctx.chrono?.15:.1},random))out.echo=Math.round(ctx.loss/2);
  if(id==="IX-F11")out.charge=0;
@@ -640,5 +655,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
