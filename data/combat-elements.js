@@ -25,7 +25,15 @@ if(element==="light"&&spec?.resonance==="light"){emit(o.objectId==="mirror"?"ref
 if((element==="light"||element==="shadow")&&spec?.resonance==="shadow"){emit(element==="light"?"absorb":"amplify",o,{power:element==="light"?0:power*1.25});}
 if(element==="arcane"&&has(o,"chargeable")&&!o.disabled){o.charge=(o.charge||0)+power;if(o.charge>=3){o.charge=0;o.state="overloaded";zone(s,o,"arcaneDischarge",1);emit("overload",o);}else emit("charge",o,{charge:o.charge});}
 }
-if(element==="lightning"){const conductive=new Map();for(const o of s.objects.filter(alive))if(has(o,"conductive")||o.state==="wet")conductive.set(key(o),o);for(const z of s.zones)if(z.type==="wet")conductive.set(key(z),z);if(conductive.has(key(p))){const q=[p],seen=new Set([key(p)]);for(let i=0;i<q.length;i++){const t=q[i];zone(s,t,"electric",1);emit("conduct",t,{power});for(const [k,n] of conductive)if(!seen.has(k)&&near(t,n)){seen.add(k);q.push(n);}}}}
+if(element==="lightning"){
+const conductive=new Map(), barriers=new Set(s.objects.filter(o=>alive(o)&&E.objects[o.objectId]?.cover===4).map(key));
+const ice=new Set(s.zones.filter(z=>z.type==="ice"&&z.duration>0).map(key));
+const pass=t=>inArena(t)&&!barriers.has(key(t))&&!ice.has(key(t))&&(!Array.isArray(s.tiles)||!s.tiles.some(a=>key(a)===key(t)&&a.blocksSight));
+for(const o of s.objects.filter(alive))if(o.state!=="frozen"&&pass(o)&&(has(o,"conductive")||o.state==="wet"))conductive.set(key(o),o);
+for(const z of s.zones)if(z.type==="wet"&&z.duration>0&&pass(z))conductive.set(key(z),z);
+const thunder=s.weather?.exposed&&s.weather.weather==="gewitter";
+if(conductive.has(key(p))){const q=[p],seen=new Set([key(p)]);for(let i=0;i<q.length;i++){const t=q[i];zone(s,t,"electric",thunder?2:1);emit("conduct",t,{power:power*(thunder?1.25:1)});for(const [k,n] of conductive)if(!seen.has(k)&&near(t,n)){seen.add(k);q.push(n);}}}
+}
 if(element==="wind"){if(!Number.isInteger(dx)||!Number.isInteger(dy)||Math.abs(dx)+Math.abs(dy)!==1)throw Error("Wind direction required");const moving=s.zones.filter(z=>key(z)===key(p)&&["steam","smoke"].includes(z.type));for(const z of moving){const to={x:z.x+dx,y:z.y+dy};if(!inArena(to))continue;s.zones=s.zones.filter(a=>a!==z);zone(s,to,z.type,z.duration);emit("disperse",to);}const to={x:x+dx,y:y+dy};if(inArena(to)&&s.zones.some(z=>key(z)===key(p)&&z.type==="fire")&&!s.zones.some(z=>key(z)===key(to)&&["wet","ice"].includes(z.type))){for(const o of s.objects.filter(o=>key(o)===key(to)&&alive(o)&&o.state==="intact"&&has(o,"flammable"))){o.state="burning";zone(s,o,"fire",3);emit("windIgnite",o);}}}
 if(element==="earth"&&Array.isArray(s.tiles)){const tile=s.tiles.find(t=>key(t)===key(p));if(tile&&!tile.spawn&&!tile.exit&&!tile.road&&!tile.occupied&&!targets.length){const wall=E.instantiate("rock",x,y,"earth:"+key(p));wall.hp=6;wall.temporary=true;wall.duration=3;if(E.preservesConnectivity(E.connectivity(s.tiles,s.objects.filter(alive)),E.connectivity(s.tiles,[...s.objects.filter(alive),wall]))){s.objects.push(wall);emit("earthWall",wall);}}}
 return {state:s,events};
