@@ -90,8 +90,8 @@ function armorContext(items,ctx={}){
  }
  return fx;
 }
-function armorConditionResistance(items,key){return (activeArmor(items,"B02")&&["stunned","feared"].includes(key)?10:0)+(key==="feared"?10*["C29","H08"].filter(id=>activeArmor(items,id)).length:0)}
-function armorHealing(items,n){return Number.isFinite(n)&&n>0?Math.round(n*(1+(activeArmor(items,"B10")?15:0)/100+(activeArmor(items,"C09")?10:0)/100+(activeArmor(items,"C19")?10:0)/100)):n}
+function armorConditionResistance(items,key){return itemMechanicValue(items,"conditionResistance",{key})}
+function armorHealing(items,n){return Number.isFinite(n)&&n>0?Math.round(n*(1+itemMechanicValue(items,"healingPct")/100)):n}
 function armorDamageFactor(items,{element,conditions={},spell=false,hp,maxHp}={}){
  let pct=0;
  if(activeArmor(items,"B06")&&conditions.burning)pct+=15;
@@ -372,26 +372,76 @@ function spectrometer(items,spells=[]){
  return [...new Map((Array.isArray(spells)?spells:[]).filter(s=>s&&typeof s.id==="string"&&typeof s.name==="string"&&schools.has(s.element)).map(s=>[s.id,{id:s.id,name:s.name,element:s.element}])).values()];
 }
 function situationalInventoryBonus(flags,skill,context){let n=0;if(flags?.d02Pairs>=2&&["trap","balance","knockback"].includes(context)&&["Athletik","Akrobatik","Wahrnehmung"].includes(skill))n+=2;if(flags?.d05Tools>0&&context==="smith-tool"&&["Schmiedekunst","Athletik"].includes(skill))n+=1;return n;}
-function toolCheckBonus(items,skill,context){
- const has=id=>activeArmor(items,id);let n=0;
- const rules=[["A22","magic-investigation","Arkanes Wissen",2],["C14","magic-investigation","Arkanes Wissen",2],["C13","illusion-investigation","Arkanes Wissen",2],["C13","empathy","Einblick",2],["C12","investigation","Nachforschung",2],["C15","acoustic","Wahrnehmung",2],["C15","eavesdrop","Heimlichkeit",1],["C26","orientation","Überleben",2],["C27","magic-traces","Arkanes Wissen",2],["C28","magic-door","Arkanes Wissen",2],["C29","empathy","Einblick",1],["B17","creature-investigation","Tierkunde",2],["H01","negotiation","Überzeugen",2],["H03","tracking","Überleben",2],["H04","orientation","Überleben",2],["H06","negotiation","Überzeugen",2],["H06","trade","Überzeugen",2],["H07","recorded-return","Überleben",2],["H08","deescalation","Überzeugen",2],["F07","forced-movement","Athletik",2]];
- for(const [id,ctx,sk,v] of rules)if(context===ctx&&skill===sk&&has(id))n+=v;
- return n;
+// Global Mechanic Engine V2: additive, declarative modifiers. Values are points or percentage points.
+const mechanicKinds=Object.freeze(["probeBonus","conditionResistance","healingPct","spellDamagePct","statBonus","movementResistance","conditionChance"]);
+const mechanicDefinitions=Object.freeze([
+ {"source":"IX-A22","mechanic":"probeBonus","value":2,"when":{"context":"magic-investigation","skill":"Arkanes Wissen"}},
+ {"source":"IX-C14","mechanic":"probeBonus","value":2,"when":{"context":"magic-investigation","skill":"Arkanes Wissen"}},
+ {"source":"IX-C13","mechanic":"probeBonus","value":2,"when":{"context":"illusion-investigation","skill":"Arkanes Wissen"}},
+ {"source":"IX-C13","mechanic":"probeBonus","value":2,"when":{"context":"empathy","skill":"Einblick"}},
+ {"source":"IX-C12","mechanic":"probeBonus","value":2,"when":{"context":"investigation","skill":"Nachforschung"}},
+ {"source":"IX-C15","mechanic":"probeBonus","value":2,"when":{"context":"acoustic","skill":"Wahrnehmung"}},
+ {"source":"IX-C15","mechanic":"probeBonus","value":1,"when":{"context":"eavesdrop","skill":"Heimlichkeit"}},
+ {"source":"IX-C26","mechanic":"probeBonus","value":2,"when":{"context":"orientation","skill":"Überleben"}},
+ {"source":"IX-C27","mechanic":"probeBonus","value":2,"when":{"context":"magic-traces","skill":"Arkanes Wissen"}},
+ {"source":"IX-C28","mechanic":"probeBonus","value":2,"when":{"context":"magic-door","skill":"Arkanes Wissen"}},
+ {"source":"IX-C29","mechanic":"probeBonus","value":1,"when":{"context":"empathy","skill":"Einblick"}},
+ {"source":"IX-B17","mechanic":"probeBonus","value":2,"when":{"context":"creature-investigation","skill":"Tierkunde"}},
+ {"source":"IX-H01","mechanic":"probeBonus","value":2,"when":{"context":"negotiation","skill":"Überzeugen"}},
+ {"source":"IX-H03","mechanic":"probeBonus","value":2,"when":{"context":"tracking","skill":"Überleben"}},
+ {"source":"IX-H04","mechanic":"probeBonus","value":2,"when":{"context":"orientation","skill":"Überleben"}},
+ {"source":"IX-H06","mechanic":"probeBonus","value":2,"when":{"context":"negotiation","skill":"Überzeugen"}},
+ {"source":"IX-H06","mechanic":"probeBonus","value":2,"when":{"context":"trade","skill":"Überzeugen"}},
+ {"source":"IX-H07","mechanic":"probeBonus","value":2,"when":{"context":"recorded-return","skill":"Überleben"}},
+ {"source":"IX-H08","mechanic":"probeBonus","value":2,"when":{"context":"deescalation","skill":"Überzeugen"}},
+ {"source":"IX-F07","mechanic":"probeBonus","value":2,"when":{"context":"forced-movement","skill":"Athletik"}},
+ {"source":"IX-B02","mechanic":"conditionResistance","value":10,"when":{"key":["stunned","feared"]}},
+ {"source":"IX-C29","mechanic":"conditionResistance","value":10,"when":{"key":"feared"}},
+ {"source":"IX-H08","mechanic":"conditionResistance","value":10,"when":{"key":"feared"}},
+ {"source":"IX-B10","mechanic":"healingPct","value":15,"when":{}},
+ {"source":"IX-C09","mechanic":"healingPct","value":10,"when":{}},
+ {"source":"IX-C19","mechanic":"healingPct","value":10,"when":{}},
+ {"source":"IX-C02","mechanic":"spellDamagePct","value":5,"when":{}},
+ {"source":"IX-F06","mechanic":"spellDamagePct","value":10,"when":{}},
+ {"source":"IX-C20","mechanic":"spellDamagePct","value":10,"when":{"element":["blut","schatten"]}},
+ {"source":"IX-B24","mechanic":"spellDamagePct","value":20,"when":{"school":"chrono"}},
+ {"source":"IX-C30","mechanic":"spellDamagePct","value":15,"when":{"school":"chrono"}},
+ {"source":"IX-F10","mechanic":"spellDamagePct","value":10,"when":{"school":"chrono"}},
+ {"source":"IX-H10","mechanic":"spellDamagePct","value":10,"when":{"school":"chrono"}},
+ {"source":"IX-B03","mechanic":"statBonus","value":2,"when":{"key":"STR"}},
+ {"source":"IX-C30","mechanic":"statBonus","value":2,"when":{"key":"WEI"}},
+ {"source":"IX-B09","mechanic":"movementResistance","value":15,"when":{}},
+ {"source":"IX-C10","mechanic":"movementResistance","value":15,"when":{}},
+ {"source":"IX-C18","mechanic":"movementResistance","value":20,"when":{"magical":true}},
+ {"source":"IX-C08","mechanic":"conditionChance","value":5,"when":{"key":"wet","element":"frost"}}
+].map(e=>Object.freeze({...e,when:Object.freeze(Object.fromEntries(Object.entries(e.when).map(([k,v])=>[k,Array.isArray(v)?Object.freeze(v):v])))})));
+// Generic resolver accepts already authorized effects; callers must resolve source eligibility.
+function sumMechanicEffects(effects,mechanic,context={}){
+ if(!mechanicKinds.includes(mechanic)||!Array.isArray(effects)||!context||typeof context!=="object")return 0;
+ let total=0;
+ for(const e of effects){
+  if(!e||e.mechanic!==mechanic||!Number.isFinite(e.value))continue;
+  const when=e.when===undefined?{}:e.when;
+  if(!when||typeof when!=="object"||Array.isArray(when))continue;
+  if(Object.entries(when).every(([k,v])=>Object.prototype.hasOwnProperty.call(context,k)&&(Array.isArray(v)?v.includes(context[k]):v===context[k])))total+=e.value;
+ }
+ return total;
 }
-function spellDamagePct(items,school,element){
- const has=id=>activeArmor(items,id);let n=(has("C02")?5:0)+(has("F06")?10:0);
- if(has("C20")&&["blut","schatten"].includes(element))n+=10;
- if(school==="chrono")for(const [id,v] of [["B24",20],["C30",15],["F10",10],["H10",10]])if(has(id))n+=v;
- return n;
+// Inventory sources are unique by definition, preserving legacy non-stacking behavior.
+function itemMechanicValue(items,mechanic,context={},definitions=mechanicDefinitions){
+ const sources=new Set((Array.isArray(items)?items:[]).filter(i=>i?.placed===true).map(i=>i.def));
+ return sumMechanicEffects((Array.isArray(definitions)?definitions:[]).filter(e=>e&&sources.has(e.source)),mechanic,context);
 }
-function effectiveStatBonus(items,k){return (k==="STR"&&activeArmor(items,"B03")?2:0)+(k==="WEI"&&activeArmor(items,"C30")?2:0);}
+function toolCheckBonus(items,skill,context){return itemMechanicValue(items,"probeBonus",{skill,context})}
+function spellDamagePct(items,school,element){return itemMechanicValue(items,"spellDamagePct",{school,element})}
+function effectiveStatBonus(items,k){return itemMechanicValue(items,"statBonus",{key:k})}
 // C13 activation gate: C18 silently prevents the vision before RNG is consumed.
 function c13VisionTrigger(items,{activated=false,inVision=false}={},random=Math.random){
  if(!activated||inVision||!activeArmor(items,"C13")||activeArmor(items,"C18"))return false;
  return random()<.02;
 }
-function movementResistance(items,magical=false){return (activeArmor(items,"B09")?15:0)+(activeArmor(items,"C10")?15:0)+(magical&&activeArmor(items,"C18")?20:0);}
-function conditionChanceBonus(items,key,element){return key==="wet"&&element==="frost"&&activeArmor(items,"C08")?.05:0;}
+function movementResistance(items,magical=false){return itemMechanicValue(items,"movementResistance",{magical:Boolean(magical)})}
+function conditionChanceBonus(items,key,element){return itemMechanicValue(items,"conditionChance",{key,element})/100}
 
 // Explicit artifact activation contracts. No mutation during planning.
 function artifactActionPlan(id,{active=false,used=false,mana=0,legal=false,souls=0,full=false,wind=false}={}){
@@ -566,5 +616,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
