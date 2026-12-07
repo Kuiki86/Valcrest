@@ -114,7 +114,7 @@ A.equal(N.finaleKey({kind:"free",combatFinale:packet}),null);
 A.equal(N.finaleKey({kind:"combatEnd",combatFinale:{id:"bad id"}}),null);
 A.equal(N.finaleKey({kind:"combatEnd",combatFinale:JSON.parse(JSON.stringify(packet))}),"combat-final:test-123");
 A.ok(host.includes("if(ledFind(finaleKey))return;a._eid=finaleKey;"));
-A.ok(host.includes("if(finaleKey)e.combatFinaleId=finaleKey;"));
+A.ok(host.includes("if(finaleKey){e.combatFinaleId=finaleKey;"));
 A.ok(host.includes("c.combat2FinaleId||(c.combat2FinaleId=rid())"));
 console.log("Finale packet: "+fullBytes+" bytes -> "+compactBytes+" bytes; stable transaction key checks passed");
 
