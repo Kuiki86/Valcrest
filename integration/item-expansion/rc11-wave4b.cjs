@@ -77,3 +77,30 @@ test('Global mechanics reject unknown families and invalid modifiers',()=>{
  assert.ok(R.mechanicDefinitions.every(x=>Object.isFrozen(x)&&Object.isFrozen(x.when)));
 });
 console.log(count+' total wave 4B checks including global mechanics');
+
+test('Global event planner composes validated damage and duration effects',()=>{
+ const d={trigger:'onCriticalHit',chance:.15,when:{targetPoisoned:true},effects:[{type:'bonusDamage',dice:[2,6],element:'schatten'},{type:'extendCondition',condition:'poisoned',rounds:1}]};
+ const e={trigger:'onCriticalHit',manual:true,legal:true,targetPoisoned:true};let calls=0;
+ const p=R.mechanicEventPlan(d,e,()=>{calls++;return .149});
+ assert.equal(JSON.stringify(p.effects),JSON.stringify(d.effects));assert.equal(calls,1);
+ p.effects[0].dice[0]=9;assert.equal(d.effects[0].dice[0],2);
+ assert.equal(R.mechanicEventPlan(d,e,()=>.15),null);
+ for(const x of [{manual:false},{legal:false},{secondary:true},{targetPoisoned:false},{trigger:'onHit'}])assert.equal(R.mechanicEventPlan(d,{...e,...x},()=>{throw Error('ineligible RNG')}),null);
+});
+test('Global event planner rejects invalid descriptors before RNG',()=>{
+ const e={trigger:'onHit',manual:true,legal:true,hit:true};
+ for(const effect of [{type:'bonusDamage',dice:[0,6],element:'phys'},{type:'bonusDamage',dice:[1,7],element:'phys'},{type:'bonusDamage',dice:[1,6],element:'unknown'},{type:'extendCondition',condition:'poisoned',rounds:6},{type:'extendCondition',condition:'unknown',rounds:1},{type:'negateHit'},{type:'unknown'}])assert.equal(R.mechanicEventPlan({trigger:'onHit',effects:[effect]},e,()=>{throw Error('invalid RNG')}),null);
+ const d={trigger:'onIncomingHit',chance:.1,effects:[{type:'negateHit'}]};
+ assert.equal(R.mechanicEventPlan(d,{...e,trigger:'onIncomingHit'},()=>.09).effects[0].type,'negateHit');
+ assert.equal(R.mechanicEventPlan(d,{...e,trigger:'onIncomingHit',hit:false},()=>{throw Error('miss RNG')}),null);
+});
+test('Global probability gate skips impossible and guaranteed RNG',()=>{
+ const forbidden=()=>{throw Error('unexpected RNG')};
+ assert.equal(R.mechanicProc({eligible:false,chance:.5},forbidden),false);
+ assert.equal(R.mechanicProc({eligible:true,chance:0},forbidden),false);
+ assert.equal(R.mechanicProc({eligible:true,chance:NaN},forbidden),false);
+ assert.equal(R.mechanicProc({eligible:true,chance:1},forbidden),true);
+ assert.equal(R.mechanicProc({eligible:true,chance:.1},()=>.099),true);
+ assert.equal(R.mechanicProc({eligible:true,chance:.1},()=>.1),false);
+});
+console.log(count+' total wave 4B checks including event planner');
