@@ -2182,6 +2182,15 @@ function rc11CreatureAnalyse(){
  clog(p.txt);clog(p.ok?'Kreaturenanalyse: Schwachstelle von '+enemy.name+' erkannt.':'Kreaturenanalyse: Keine verlässliche Schwachstelle erkannt.');
  return true;
 }
+// Read-only rendering projection: the marker never changes save state.
+function rc11CreatureKnowledgeChip(enemy){
+ const rc=globalThis.VC_RC11,identity=rc11CreatureIdentity(enemy);
+ if(!rc?.hasKnowledge||!identity||enemy.hp<=0)return '';
+ const known=rc.hasKnowledge(S.rc11Knowledge,'creature',identity.creatureType),weak=rc.hasKnowledge(S.rc11Knowledge,'weakness',identity.targetId);
+ const active=rc.activeArmor(S.inv.items,'B17');
+ if(weak)return '<span class="chip" style="color:#e8c46a" title="Individuelle Schwachstelle bestätigt">'+(active?'Schwachstelle · +15 % Schaden':'Schwachstelle bekannt')+'</span>';
+ return known?'<span class="chip" title="Kreaturentyp analysiert">'+(active?'Kreatur bekannt · +10 PP Resistenz':'Kreatur bekannt')+'</span>':'';
+}
 function rc11CreatureBonus(enemy){
  const rc=globalThis.VC_RC11,identity=rc11CreatureIdentity(enemy);
  if(!rc?.monsterHunterBonus||!identity)return {conditionResistance:0,damagePct:0};
@@ -5330,7 +5339,7 @@ function combatPanel(){const c=C(),h=H(),m=M(),P=U.play;gEnsure();const t=target
  const bg=IMG[S.loc]?`style="--bg:url('${IMG[S.loc]}')"`:'';
  const last=P?'':(c.log.slice(-1)[0]||'Der Kampf beginnt!');
  const warn=!P&&c.en.some(e=>e.charging&&e.hp>0)?'<p class="bt-warn">⚡ Ein Gegner sammelt Kraft – Betäuben, Einfrieren, Trugbilder, Schildwall oder Abstand mildern den Schlag.</p>':'';
- const tp=t?(()=>{const thp=P?Math.max(0,P.cur.en[t.id]??t.hp):t.hp,pc=clamp(thp/t.max,0,1);return`<span class="bt-plate"><span class="bt-nm"><b>${esc(t.name)}</b>${t.tier!=='normal'?`<i class="bt-tier ${t.tier}">${t.tier==='boss'?'Boss':'Elite'}</i>`:''}</span><span class="bt-lv">St. ${t.L} <span class="sw" style="background:${EL[t.el][1]}" title="${EL[t.el][0]}"></span></span><span class="bt-hp" data-hp="${t.id}"><em>LP</em><span class="bt-bar"><i style="width:${pc*100}%;background:${hpCol(pc)}"></i></span></span><span class="bt-num" data-hpn="${t.id}">${thp}/${t.max}</span><span class="bt-chips"><span class="chip">${dHero(t)<=1?'neben dir':dHero(t)+' Felder'}</span>${t.hp>0?intentChip(t):''}${rc11SpectrometerSpells(t).map(sp=>`<span class="chip">${esc(sp.name)} · ${esc(EL[sp.element][0])}</span>`).join('')}${Object.keys(t.cond).map(k=>`<span class="chip">${COND[k]}</span>`).join('')}${t.cond.poisoned&&t.rc11B20Poison?`<span class="chip">Gift +1 (${t.rc11B20Poison} R.)</span>`:''}${t.veil?'<span class="chip">verschleiert</span>':''}</span></span>`})():'';
+ const tp=t?(()=>{const thp=P?Math.max(0,P.cur.en[t.id]??t.hp):t.hp,pc=clamp(thp/t.max,0,1);return`<span class="bt-plate"><span class="bt-nm"><b>${esc(t.name)}</b>${t.tier!=='normal'?`<i class="bt-tier ${t.tier}">${t.tier==='boss'?'Boss':'Elite'}</i>`:''}</span><span class="bt-lv">St. ${t.L} <span class="sw" style="background:${EL[t.el][1]}" title="${EL[t.el][0]}"></span></span><span class="bt-hp" data-hp="${t.id}"><em>LP</em><span class="bt-bar"><i style="width:${pc*100}%;background:${hpCol(pc)}"></i></span></span><span class="bt-num" data-hpn="${t.id}">${thp}/${t.max}</span><span class="bt-chips"><span class="chip">${dHero(t)<=1?'neben dir':dHero(t)+' Felder'}</span>${t.hp>0?intentChip(t):''}${rc11CreatureKnowledgeChip(t)}${rc11SpectrometerSpells(t).map(sp=>`<span class="chip">${esc(sp.name)} · ${esc(EL[sp.element][0])}</span>`).join('')}${Object.keys(t.cond).map(k=>`<span class="chip">${COND[k]}</span>`).join('')}${t.cond.poisoned&&t.rc11B20Poison?`<span class="chip">Gift +1 (${t.rc11B20Poison} R.)</span>`:''}${t.veil?'<span class="chip">verschleiert</span>':''}</span></span>`})():'';
  return`<section class="bt" aria-label="Kampf">${order}
  <div class="bt-stage" ${bg}>${btBoard(c,t,P)}
  <div class="bt-plates"><span class="bt-plate me"><span class="bt-nm"><b>${esc(h.name)}</b></span><span class="bt-lv">St. ${h.level}</span>
