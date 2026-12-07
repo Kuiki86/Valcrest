@@ -888,8 +888,56 @@ const acquisitionRoutes=Object.freeze({
 });
 function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registered=[]}={}){
  const known=new Set(registered),rank={normal:0,elite:1,boss:2}[tier]??-1;
- return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
+ return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&!isQuestExclusive(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
+
+/* RC11 legendäre Questgegenstände (Quelle: integration/item-expansion/v1.5/05_erwerb_hostabgleich.csv, Spalten quest_kandidat/abschluss_kandidat).
+   Nie Händler- oder Zufallsbeute. Wege: (1) gewählte Belohnung beim vorgesehenen Questabschluss, eine pro Abschluss;
+   (2) extrem seltenes Angebot auf dem Midnight Obscura. q:null = Questzuordnung offen (Designentscheidung). */
+const questExclusive=Object.freeze({"IX-A04":{q:"M06",e:"harmonie",src:"quest"},
+ "IX-A16":{q:"M03",e:"offen",src:"quest"},
+ "IX-A24":{q:"A03",e:"expedition",src:"quest"},
+ "IX-B03":{q:"G04",e:"vereint",src:"quest"},
+ "IX-B22":{q:"K10",e:"alle",src:"quest"},
+ "IX-B23":{q:"M08",e:"frei",src:"quest"},
+ "IX-B24":{q:"A03",e:"expedition",src:"quest"},
+ "IX-C01":{q:null,e:null,src:"quest"},
+ "IX-C03":{q:null,e:null,src:"quest"},
+ "IX-C04":{q:"A03",e:"expedition",src:"quest"},
+ "IX-C09":{q:"K09",e:"gleichgewicht",src:"quest"},
+ "IX-C11":{q:"G03",e:"reform",src:"quest"},
+ "IX-C13":{q:"K06",e:"geloest",src:"quest"},
+ "IX-C16":{q:null,e:null,src:"quest"},
+ "IX-C18":{q:"A04",e:"verbindung",src:"quest"},
+ "IX-C19":{q:"M09",e:"wuerde",src:"quest"},
+ "IX-C21":{q:"M01",e:"vereint",src:"quest"},
+ "IX-C25":{q:null,e:null,src:"quest"},
+ "IX-C28":{q:"A04",e:"verbindung",src:"quest"},
+ "IX-C30":{q:"M08",e:"frei",src:"quest"},
+ "IX-D01":{q:"M06",e:"harmonie",src:"quest"},
+ "IX-D03":{q:"A04",e:"verbindung",src:"quest"},
+ "IX-D06":{q:"K04",e:"versoehnt",src:"quest"},
+ "IX-D09":{q:"M06",e:"harmonie",src:"quest"},
+ "IX-D10":{q:"M08",e:"frei",src:"quest"},
+ "IX-F01":{q:"K04",e:"anerkannt",src:"loot"},
+ "IX-F02":{q:"G03",e:"reform",src:"loot"},
+ "IX-F03":{q:"G04",e:"vereint",src:"quest"},
+ "IX-F04":{q:null,e:null,src:"quest"},
+ "IX-F05":{q:"M04",e:"sicherheitsrat",src:"quest"},
+ "IX-F06":{q:"M07",e:"offengelegt",src:"quest"},
+ "IX-F07":{q:"K09",e:"gleichgewicht",src:"loot"},
+ "IX-F08":{q:null,e:null,src:"loot"},
+ "IX-F09":{q:"K10",e:"alle",src:"quest"},
+ "IX-F10":{q:"M08",e:"frei",src:"quest"},
+ "IX-F11":{q:"G04",e:"vereint",src:"quest"},
+ "IX-H07":{q:"G09",e:"saniert",src:"quest"},
+ "IX-H09":{q:"M07",e:"geschuetzt",src:"quest"},
+ "IX-H10":{q:"A03",e:"expedition",src:"quest"}});
+const OBSCURA_RATE=0.02;
+function isQuestExclusive(id){return Object.prototype.hasOwnProperty.call(questExclusive,id)}
+function questBinding(id){return questExclusive[id]||null}
+function questRewardChoices(quest,end,{claimed=[],owned=[]}={}){const no=new Set([...claimed,...owned]);return Object.entries(questExclusive).filter(([id,b])=>b.q&&b.q===quest&&(b.e===end||b.e==="alle")&&canAcquire(id)&&!no.has(id)).map(([id])=>id)}
+function obscuraPick({claimed=[],owned=[]}={},random=Math.random){const no=new Set([...claimed,...owned]);const a=Object.keys(questExclusive).filter(id=>canAcquire(id)&&!no.has(id));if(!a.length||!(random()<OBSCURA_RATE))return null;return a[Math.min(a.length-1,Math.floor(random()*a.length))]}
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,resonanceAmmoBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintParity,geometryEffectDefinitions,geometryEffectPlan,timedProduction,gardenSupply,gardenGrowth,gardenPlantDefinitions,gardenHarvest,knowledgeKinds,knowledgeState,knowledgeTransition,hasKnowledge,creatureKnowledgeDefinitions,monsterHunterKnowledge,monsterHunterBonus,inventoryNetwork,inventoryPosition,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,questExclusive,isQuestExclusive,questBinding,questRewardChoices,obscuraPick,OBSCURA_RATE,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,resonanceAmmoBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintParity,geometryEffectDefinitions,geometryEffectPlan,timedProduction,gardenSupply,gardenGrowth,gardenPlantDefinitions,gardenHarvest,knowledgeKinds,knowledgeState,knowledgeTransition,hasKnowledge,creatureKnowledgeDefinitions,monsterHunterKnowledge,monsterHunterBonus,inventoryNetwork,inventoryPosition,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);

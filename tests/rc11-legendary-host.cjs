@@ -28,7 +28,7 @@ const F=['IX-F01','IX-F02','IX-F03','IX-F04','IX-F05','IX-F06','IX-F07','IX-F08'
 
 test('all eleven weapons are released as boss loot only (no shop sales), and placeable',()=>{
  for(const shop of ['markt','waffen','arkan','hextech','ruestung','natur','schwarz'])assert.deepEqual(R.acquisitionCandidates({channel:'shop',shop,registered:F}),[],shop);
- for(const id of F){assert.equal(R.canAcquire(id),true,id);assert.ok(R.acquisitionCandidates({channel:'loot',type:'waffe',rarity:4,tier:'boss',registered:F}).includes(id),id);
+ for(const id of F){assert.equal(R.canAcquire(id),true,id);assert.equal(R.isQuestExclusive(id),true,id);assert.ok(!R.acquisitionCandidates({channel:'loot',type:'waffe',rarity:4,tier:'boss',registered:F}).includes(id),id+' no random loot');
   const {items}=fresh([id]);api.autoPlace(items[id]);assert.ok(items[id].placed,'placeable '+id);assert.ok(api.IT[id]&&(api.IT[id].dice||api.IT[id].k==='schild'),'weapon or shield profile '+id);}
  assert.equal(R.acquisitionCandidates({channel:'loot',type:'waffe',rarity:3,tier:'elite',registered:F}).length,0,'legendary only from boss tier');
 });

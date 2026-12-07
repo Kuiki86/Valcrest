@@ -18,10 +18,10 @@ function fixture(R,{shop='hextech',rarity=4,seed=421}={}){
  const DIST={demo:{shop}};
  const SHOPPOOL={hextech:['normal'],ruestung:['normal'],arkan:['normal'],markt:['normal']};
  const IT=Object.fromEntries(ids.map(id=>[id,{rc11:true}]));
- const allNames=['S','DIST','SHOPPOOL','makeItem','pick','Math','ROBES','MARTIAL','mktOn','MKT_PROF','mktLux','BP2POOL','BATTLEM','isFair','UNTERLOC','bodyG','IT','globalThis','rollRar','pickArmor','POOLS','curseRoll','grantRelic'];
+ const allNames=['S','DIST','SHOPPOOL','makeItem','pick','Math','ROBES','MARTIAL','mktOn','MKT_PROF','mktLux','BP2POOL','BATTLEM','isFair','UNTERLOC','bodyG','IT','globalThis','rollRar','pickArmor','POOLS','curseRoll','grantRelic','rc11Excl'];
  const allValues=[S,DIST,SHOPPOOL,(def,rar=0)=>({def,rar,uid:'item-'+S.inv.items.length}),xs=>xs[0],{random},
   {1:['normal'],2:['normal']},{0:['normal'],1:['normal']},()=>false,{},()=>{}, {},['normal'],()=>false,{},()=> 'm',IT,{VC_RC11:R},
-  ()=>rarity,()=> 'normal',{werkzeug:['normal'],ruestung:['normal']},()=>{},()=>{}];
+  ()=>rarity,()=> 'normal',{werkzeug:['normal'],ruestung:['normal']},()=>{},()=>{},id=>!!(R.isQuestExclusive&&R.isQuestExclusive(id))];
  const {shopStock,rollLoot}=new Function(...allNames,functions+'return {shopStock,rollLoot}')( ...allValues);
  return {S,shopStock,rollLoot,random};
 }

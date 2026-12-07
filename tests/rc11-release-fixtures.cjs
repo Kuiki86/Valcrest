@@ -517,9 +517,12 @@ const candidates=[
   {"id":"IX-F10","price":75000,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
   {"id":"IX-F11","price":82500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"}
 ];
+// Legendäre Questgegenstände (05_erwerb_hostabgleich.csv): nie Händler/Zufallsbeute, nur Questwahl oder Midnight Obscura.
+const questOnly=["IX-A04", "IX-A16", "IX-A24", "IX-B03", "IX-B22", "IX-B23", "IX-B24", "IX-C01", "IX-C03", "IX-C04", "IX-C09", "IX-C11", "IX-C13", "IX-C16", "IX-C18", "IX-C19", "IX-C21", "IX-C25", "IX-C28", "IX-C30", "IX-D01", "IX-D03", "IX-D06", "IX-D09", "IX-D10", "IX-F01", "IX-F02", "IX-F03", "IX-F04", "IX-F05", "IX-F06", "IX-F07", "IX-F08", "IX-F09", "IX-F10", "IX-F11", "IX-H07", "IX-H09", "IX-H10"];
+const routed=candidates.filter(x=>!questOnly.includes(x.id));
 const ids=candidates.map(x=>x.id);
 const sortedIds=[...ids].sort();
-const shopIds=shop=>candidates.filter(x=>x.shops.includes(shop)).map(x=>x.id).sort();
-const lootIds=type=>candidates.filter(x=>x.loot===type).map(x=>x.id).sort();
-const routes=Object.fromEntries(candidates.map(x=>[x.id,{shops:x.shops,type:x.loot,min:x.rarity,rank:x.rarity-2,price:x.price}]));
-module.exports={candidates,ids,sortedIds,shopIds,lootIds,routes};
+const shopIds=shop=>routed.filter(x=>x.shops.includes(shop)).map(x=>x.id).sort();
+const lootIds=type=>routed.filter(x=>x.loot===type).map(x=>x.id).sort();
+const routes=Object.fromEntries(routed.map(x=>[x.id,{shops:x.shops,type:x.loot,min:x.rarity,rank:x.rarity-2,price:x.price}]));
+module.exports={candidates,routed,questOnly,ids,sortedIds,shopIds,lootIds,routes};

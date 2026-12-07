@@ -67,6 +67,8 @@ jobs:
         run: node tests/rc11-combat-simulation.cjs
       - name: Legendary weapons host acceptance (wave F)
         run: node tests/rc11-legendary-host.cjs
+      - name: Legendary quest bindings, claims and Midnight Obscura
+        run: node tests/rc11-quest-bindings.cjs
       - name: Wave two mixed loadout stress (600 combats)
         if: github.ref == 'refs/heads/rc11-wave2-host'
         run: node tests/rc11-combat-simulation.cjs 600 --expanded --wave2 --paired
