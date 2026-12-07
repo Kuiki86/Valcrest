@@ -51,7 +51,8 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
 const browser=await engine.launch({headless:true});
 try{for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
 const context=await browser.newContext({viewport,serviceWorkers:"block"});
-await context.route("**/*",route=>new URL(route.request().url()).hostname==="127.0.0.1"?route.continue():route.abort());
+// Do not intercept same-origin background fetches: WebKit can race route.continue() against a document reload.
+await context.route(url=>url.hostname!=="127.0.0.1",route=>route.abort());
 await context.route(u=>u.pathname==="/index.html"&&!u.searchParams.has("vc_update"),route=>{const at=html.lastIndexOf(anchor);return route.fulfill({status:200,contentType:"text/html; charset=utf-8",body:html.slice(0,at)+hook+html.slice(at)});});
 const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(String(e)));
 await page.goto("http://127.0.0.1:8765/index.html",{waitUntil:"domcontentloaded"});
