@@ -459,15 +459,27 @@ function inventorySynergies(items,w,h){
 
 
 // Connected Hextech components: B03 conducts, but is never a module target.
+// Undirected contact network; only the component reachable from the seed is counted.
+// A closed network contains at least one cycle, not necessarily a loop through every member.
+function inventoryNetwork(items,seed,{mode="orthogonal"}={}){
+ const nodes=[...new Set((Array.isArray(items)?items:[]).filter(i=>i&&cells(i).length))];
+ if(!nodes.includes(seed)||!["orthogonal","diagonal","all"].includes(mode))return {members:[],edges:0,closed:false};
+ const links=new Map(nodes.map(i=>[i,[]]));
+ for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++)if(inventoryAdjacent(nodes[i],nodes[j],mode)){
+  links.get(nodes[i]).push(nodes[j]);links.get(nodes[j]).push(nodes[i]);
+ }
+ const visited=new Set(),stack=[seed];
+ while(stack.length){const i=stack.pop();if(visited.has(i))continue;visited.add(i);for(const j of links.get(i))stack.push(j);}
+ const members=[...visited],edges=members.reduce((n,i)=>n+links.get(i).length,0)/2;
+ return {members,edges,closed:edges>=members.length};
+}
 function hexNetwork(items){
  const p=(items||[]).filter(i=>i&&i.placed&&cells(i).length);
  const heart=p.find(i=>i.def==="IX-D01");if(!heart)return {modules:[],closed:false,distinct:false};
  const allowed=p.filter(i=>i===heart||conductor(i)||i.hexModule===true);
- const visited=new Set(),stack=[heart];let edges=0;
- while(stack.length){const i=stack.pop();if(visited.has(i))continue;visited.add(i);for(const j of allowed)if(adjacent(i,j))stack.push(j);}
- for(const i of visited)for(const j of visited)if(adjacent(i,j))edges++;
- const modules=[...visited].filter(i=>i!==heart&&!conductor(i)&&i.hexModule===true);
- return {modules:modules.map(i=>i.uid),closed:edges/2>=visited.size,distinct:modules.length>0&&new Set(modules.map(i=>i.def)).size===modules.length};
+ const graph=inventoryNetwork(allowed,heart);
+ const modules=graph.members.filter(i=>i!==heart&&!conductor(i)&&i.hexModule===true);
+ return {modules:modules.map(i=>i.uid),closed:graph.closed,distinct:modules.length>0&&new Set(modules.map(i=>i.def)).size===modules.length};
 }
 function legendaryWeaponPct(id,{element,poisoned=false,targetAC,ownAC,range}={}){
  let pct=0;
@@ -763,5 +775,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintParity,inventoryPosition,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintParity,inventoryNetwork,inventoryPosition,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
