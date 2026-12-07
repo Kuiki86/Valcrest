@@ -1,0 +1,187 @@
+{
+  "version": "V6.9.13",
+  "source": "map08-density-v6.7.4.html",
+  "prior": "city-gosse-access-v6.9.11.json",
+  "method": "Greedy cluster-targeted candidate endpoints followed by 1-unit grid BFS to road centerline or previous candidate. 0.4-unit padding against titled first rectangle AABBs and scaled landmark envelopes; segment samples at 0.125 units; 3 m/unit assumed. Road-center proximity only; no full footprint, terrain, protected layers, doorway or navigation validation. Search south of bridge. Maximum eight candidates per wave.",
+  "width_m": 2.4,
+  "parsedBounds": 839,
+  "taggedHouses": 800,
+  "over60mBefore": 85,
+  "over60mAfter": 5,
+  "routes": [
+    {
+      "id": "GOS-V6913-Q01",
+      "cell": "1,2",
+      "points": [
+        [
+          117,
+          806
+        ],
+        [
+          79,
+          807
+        ],
+        [
+          78.0232,
+          799.93151
+        ]
+      ],
+      "link": {
+        "id": "GOS-HOF-02",
+        "point": [
+          78.0232,
+          799.93151
+        ]
+      },
+      "length_m": 135,
+      "newlyWithin60M": 36,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-V6913-Q02",
+      "cell": "1,5",
+      "points": [
+        [
+          116,
+          945
+        ],
+        [
+          114,
+          945
+        ],
+        [
+          114,
+          943
+        ],
+        [
+          94,
+          936
+        ],
+        [
+          87.31958497658006,
+          936.5584815213792
+        ]
+      ],
+      "link": {
+        "id": "GOS-V62-11 Stichgasse – 36 m; registrierte Häuser freigehalten",
+        "point": [
+          87.31958497658006,
+          936.5584815213792
+        ]
+      },
+      "length_m": 96,
+      "newlyWithin60M": 12,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-V6913-Q03",
+      "cell": "2,4",
+      "points": [
+        [
+          172,
+          912
+        ],
+        [
+          213,
+          908
+        ],
+        [
+          213,
+          896
+        ]
+      ],
+      "link": {
+        "id": "GOS-HOF-09",
+        "point": [
+          213,
+          896
+        ]
+      },
+      "length_m": 160,
+      "newlyWithin60M": 11,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-V6913-Q04",
+      "cell": "5,2",
+      "points": [
+        [
+          292,
+          832
+        ],
+        [
+          295,
+          832
+        ],
+        [
+          295.0814479638009,
+          859.8280542986425
+        ]
+      ],
+      "link": {
+        "id": "GOS-HOF-05",
+        "point": [
+          295.0814479638009,
+          859.8280542986425
+        ]
+      },
+      "length_m": 92,
+      "newlyWithin60M": 9,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-V6913-Q05",
+      "cell": "2,2",
+      "points": [
+        [
+          148,
+          791
+        ],
+        [
+          149,
+          784
+        ],
+        [
+          149,
+          775
+        ]
+      ],
+      "link": {
+        "id": "LN-03 alley",
+        "point": [
+          149,
+          775
+        ]
+      },
+      "length_m": 48,
+      "newlyWithin60M": 6,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-V6913-Q06",
+      "cell": "4,3",
+      "points": [
+        [
+          233,
+          871
+        ],
+        [
+          233.04880253050158,
+          895.1468594667872
+        ]
+      ],
+      "link": {
+        "id": "GOS-HOF-09",
+        "point": [
+          233.04880253050158,
+          895.1468594667872
+        ]
+      },
+      "length_m": 72,
+      "newlyWithin60M": 6,
+      "status": "candidate_only"
+    }
+  ],
+  "navigationApproved": false,
+  "renderApproved": false
+}
