@@ -183,3 +183,35 @@ test('Global event planner composes condition operations',()=>{
  for(const effect of [{type:'applyCondition',condition:'unknown',rounds:1},{type:'shortenCondition',condition:'bleeding',rounds:0},{type:'applyCondition',condition:'frozen'},{type:'removeCondition',condition:'unknown'}])assert.equal(R.mechanicEventPlan({trigger:'onHit',effects:[effect]},event,()=>{throw Error('invalid RNG')}),null);
 });
 console.log(count+' total wave 4B checks including condition transitions');
+
+test('Global numeric charge transitions enforce capacity and consumption',()=>{
+ const t=(n,opts)=>R.chargeTransition(n,{capacity:3,...opts});
+ assert.equal(t(2,{add:2}).after,3);
+ assert.equal(t(2,{add:1,dischargeAtFull:true}).after,0);
+ assert.equal(t(2,{add:1,dischargeAtFull:true}).discharged,true);
+ assert.equal(t(2,{consume:1}).after,1);
+ assert.equal(t(2,{consume:3}),null);
+ assert.equal(t(2,{reset:true,add:1}).after,1);
+ assert.equal(t(0,{add:-1}),null);
+ assert.equal(R.chargeTransition(0,{capacity:0}),null);
+});
+test('Global typed charge pools preserve order and reject invalid types',()=>{
+ const allowed=['feuer','frost','blitz'];
+ const old=['feuer','frost'];
+ const t=(opts)=>R.typedChargeTransition(old,{capacity:3,allowed,...opts});
+ assert.equal(JSON.stringify(t({add:['blitz','feuer']}).after),JSON.stringify(['feuer','frost','blitz']));
+ assert.equal(JSON.stringify(t({consume:1}).after),JSON.stringify(['frost']));
+ assert.equal(JSON.stringify(t({consume:1}).consumed),JSON.stringify(['feuer']));
+ assert.equal(JSON.stringify(t({reset:true,add:['blitz']}).after),JSON.stringify(['blitz']));
+ assert.equal(t({add:['unknown']}),null);
+ assert.equal(t({consume:3}),null);
+ assert.equal(JSON.stringify(old),JSON.stringify(['feuer','frost']));
+ assert.equal(JSON.stringify(R.hexCharge(old,'blitz')),JSON.stringify(['feuer','frost','blitz']));
+});
+test('Shared soul charge pool preserves chance and capacity',()=>{
+ assert.equal(R.soulCharge(2,{active:true,eligible:true},()=>.199),3);
+ assert.equal(R.soulCharge(2,{active:true,eligible:true},()=>.2),2);
+ assert.equal(R.soulCharge(5,{active:true,eligible:true},()=>{throw Error('full pool RNG')}),5);
+ assert.equal(R.soulCharge(2,{active:false,eligible:true},()=>{throw Error('inactive RNG')}),2);
+});
+console.log(count+' total wave 4B checks including charge pools');
