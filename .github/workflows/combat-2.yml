@@ -38,6 +38,7 @@ jobs:
       - run: node tests/combat-atmosphere.cjs
       - run: node tests/combat-weather.cjs
       - run: node tests/combat-lighting.cjs
+      - run: node tests/combat-spell-sight.cjs
       - run: node tests/rc11-combat-simulation.cjs 60 --expanded
   browser-lighting:
     runs-on: ubuntu-24.04
