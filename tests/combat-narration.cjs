@@ -158,3 +158,18 @@ A.ok(host.includes("Eine bloße Vorbereitung (ambush, chargeAttack) ist keine au
 A.ok(host.includes("Bei blocked, miss oder dodge keinen erlittenen Treffer"));
 for(const name of ["Schattenstich","Sturmfrucht","Kanonensalve","Schleimteilung","Mech-Ausstieg","Raserei"])A.ok(host.includes("'"+name+"'"),name);
 console.log("Cinematic boss attack priority and outcome constraints passed");
+
+let legendary=[];
+legendary=N.actionHighlights(legendary,{kind:"artifact",name:"Phönixfeder",result:"rescue",target:"Held",element:"feuer"});
+legendary=N.actionHighlights(legendary,{kind:"artifact",name:"Magischer Schild",result:"reflect",target:"Boss",element:"blitz"});
+legendary=N.actionHighlights(legendary,{kind:"enemy",name:"Eisenbart",result:"hit",target:"Held",mode:"power",ability:"Sturmfrucht"});
+legendary=N.actionHighlights(legendary,{kind:"weapon",name:"Langschwert",result:"counter",target:"Boss",ability:"Meisterduellant: Konter"});
+for(let i=0;i<100;i++)legendary=N.actionHighlights(legendary,{kind:"weapon",name:"Waffe "+i,target:"Boss",result:"hit"});
+A.equal(N.selectActions(legendary,1)[0].result,"rescue");
+A.deepEqual(N.selectActions(legendary,4).map(e=>e.result),["rescue","reflect","hit","counter"]);
+A.equal(N.promptPacket({actions:N.selectActions(legendary,4)}).actions[3][6],"Meisterduellant: Konter");
+A.ok(host.includes("h.hp=1;gCombat2ArtifactHighlight(c,itemName(it),'rescue')"));
+A.ok(host.includes("h.hp=1;gCombat2ArtifactHighlight(c,'Phönixfeder','rescue'"));
+A.ok(host.includes("if(f.hp<before)gCombat2ArtifactHighlight(c,'Aegis-Nova'"));
+A.ok(host.includes("ARTEFAKT-WENDEPUNKTE:"));
+console.log("Legendary rescue priority and actual defensive outcome integration passed");
