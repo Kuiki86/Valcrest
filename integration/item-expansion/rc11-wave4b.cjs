@@ -305,3 +305,39 @@ test('Global inventory network recognizes connected cycles and isolated nodes',(
  assert.equal(R.inventoryNetwork([a,b],e).members.length,0);
 });
 console.log(count+' total wave 4B checks including declarative geometry and networks');
+
+test('Global knowledge registry requires confirmed successful evidence and preserves categories',()=>{
+ const defs=[{kind:'recipe',field:'recipeId',when:{context:'recipe-discovery'}}];
+ const event={hostConfirmed:true,success:true,context:'recipe-discovery',recipeId:'healing-potion'};
+ const old={recipe:['old','old','',null,' bad '],creature:['wolf']};
+ const next=R.knowledgeTransition(old,event,defs);
+ assert.equal(next.recipe.join(','),'old,healing-potion');
+ assert.equal(next.creature.join(','),'wolf');
+ assert.equal(old.recipe.length,5);
+ assert.equal(R.knowledgeTransition(next,event,defs).recipe.length,2);
+ for(const patch of [{hostConfirmed:false},{success:false},{context:'other'},{recipeId:' '},{recipeId:'x'.repeat(129)}])assert.equal(R.knowledgeTransition({}, {...event,...patch},defs).recipe.length,0);
+ assert.equal(R.knowledgeTransition({},event,[{kind:'unknown',field:'recipeId'}]).recipe.length,0);
+ assert.equal(R.hasKnowledge(next,'recipe','healing-potion'),true);
+ assert.equal(R.hasKnowledge(next,'creature','healing-potion'),false);
+ assert.equal(R.hasKnowledge(next,'unknown','healing-potion'),false);
+ assert.equal(Object.keys(R.knowledgeState()).length,7);
+});
+test('B17 knowledge separates creature type from individual confirmed weakness',()=>{
+ const e={hostConfirmed:true,probeOk:true,skill:'Tierkunde',context:'creature-investigation',creatureType:'wolf',targetId:'wolf-1'};
+ const first=R.monsterHunterKnowledge({},e);
+ assert.equal(first.knownTypes.join(','),'wolf');
+ assert.equal(first.knownWeaknessTargets.length,0);
+ const next=R.monsterHunterKnowledge(first,{...e,weaknessConfirmed:true});
+ assert.equal(next.knownWeaknessTargets.join(','),'wolf-1');
+ assert.equal(first.knownWeaknessTargets.length,0);
+ assert.equal(R.monsterHunterKnowledge({}, {...e,hostConfirmed:false,weaknessConfirmed:true}).knownTypes.length,0);
+ assert.equal(R.monsterHunterKnowledge({}, {...e,probeOk:false,weaknessConfirmed:true}).knownWeaknessTargets.length,0);
+ const ctx={...next,creatureType:'wolf',targetId:'wolf-1'};
+ const p=R.monsterHunterBonus([item('B17')],ctx);
+ assert.equal(p.conditionResistance,10);assert.equal(p.damagePct,15);
+ assert.equal(R.monsterHunterBonus([item('B17')],{...ctx,targetId:'wolf-2'}).damagePct,0);
+ assert.equal(R.monsterHunterBonus([item('B17')],{...ctx,creatureType:'bear'}).conditionResistance,0);
+ assert.equal(R.monsterHunterBonus([{...item('B17'),placed:false}],ctx).damagePct,0);
+ assert.equal(R.monsterHunterBonus([],ctx).conditionResistance,0);
+});
+console.log(count+' total wave 4B checks including global knowledge');
