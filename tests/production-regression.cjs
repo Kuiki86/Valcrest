@@ -77,3 +77,15 @@ test('host prevents duplicate harvest',()=>{assert.equal(ctx.rc11GardenAction('g
 test('host rejects unplaced garden',()=>{hostGarden().placed=false;assert.equal(ctx.rc11GardenAction('g','reserve').status,'blocked');assert.equal(ctx.S.hero.mats.saatgut,1);});
 test('host time entry point calls production tick',()=>{assert.match(html,/function advMin\(mins\)[^\n]*rc11GardenTick\(mins\)/);});
 console.log(count+' total production and host regressions passed');
+
+const recipeStart=html.indexOf('const VC_GARDEN_RECIPES=');
+const recipeEnd=html.indexOf('const sockKind=',recipeStart);
+assert.ok(recipeStart>=0&&recipeEnd>recipeStart);
+vm.runInContext('var RCP=[], RCPX=[];'+html.slice(recipeStart,recipeEnd),ctx);
+const recipes=plain(ctx.RCP);
+test('five unique garden recipes registered',()=>{assert.equal(recipes.length,5);assert.equal(new Set(recipes.map(r=>r.id)).size,5);});
+test('all special plants have a valid material recipe',()=>{for(const id of ['glutkraut','blutkraut','nachtkraut','giftkraut','daemmerbluete'])assert.ok(recipes.some(r=>r.mats[id]>0));});
+test('secret recipe only enters discovery catalog once',()=>{assert.equal(ctx.RCPX.length,1);assert.equal(ctx.RCPX[0].id,'garden-secret-01');assert.equal(recipes.filter(r=>r.hid).length,1);});
+test('recipe costs fit single normal harvest',()=>{for(const r of recipes){const plant=Object.keys(r.mats).find(k=>['glutkraut','blutkraut','nachtkraut','giftkraut','daemmerbluete'].includes(k));assert.ok(r.mats[plant]<=5&&r.mats[plant]>0);}});
+test('recipe outputs use existing crafting routes',()=>{assert.deepEqual(recipes.map(r=>r.out),['feuerbombe','heiltrank','$ess_schatten','giftphiole','grheiltrank']);assert.ok(recipes.every(r=>r.p==='Alchemist'&&Number.isInteger(r.l)&&r.l>=1));});
+console.log(count+' total production, host and recipe regressions passed');
