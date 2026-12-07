@@ -1775,7 +1775,8 @@ const traitOK=(t,co)=>!!((TRAITS[t].el&&TRAITS[t].el.includes(co.el)&&co.k==='dm
 const MATS={staub:'Arkanstaub',tinte:'Runentinte',splitter:'Seelensplitter'};for(const e of['feuer','frost','blitz','erde','wind','natur','licht','schatten','blut','leere','arkan'])MATS['ess_'+e]='Essenz: '+EL[e][0];
 Object.assign(MATS,{erz:'Eisenerz',leder:'Leder',stoff:'Stoff & Garn',holz:'Holz',kraeuter:'Kräuter',edelstein:'Edelstein',teile:'Hextech-Feinteile'});
 const MP={staub:100,tinte:250,splitter:750,erz:50,leder:100,stoff:50,holz:20,kraeuter:30,edelstein:400,teile:200};/*N16*/MATS.arkankristall='Arkankristall';MATS.ess_bindung='Bindungsessenz';MP.arkankristall=750;MP.ess_bindung=200;const MATPRICE=k=>typeof MATPRICE_ECON==='function'&&econOn()?MATPRICE_ECON(k):(MP[k]||200);
-const GATHER={tempel:['kraeuter'],hain:['kraeuter','kraeuter','holz'],tiefe:['erz','erz','edelstein','teile'],messing:['teile','erz'],gosse:['stoff','leder','kraeuter'],hafen:['holz','stoff','leder']};
+MATS.saatgut='Saatgut';MP.saatgut=30;
+const GATHER={tempel:['kraeuter','saatgut'],hain:['kraeuter','kraeuter','holz','saatgut'],tiefe:['erz','erz','edelstein','teile'],messing:['teile','erz'],gosse:['stoff','leder','kraeuter'],hafen:['holz','stoff','leder']};
 const WORKSHOP={arkanum:['*'],hain:['Druidentum','Schamanismus','Verwandlung','Erkenntnis'],messing:['Hextech','Runenmagie','Hervorrufung'],gosse:['Voodoo','Blutmagie','Dunkle Künste','Illusion','Beschwörung','Kraftwirken'],tiefe:['Eldritch','Nekromantie','Runenmagie'],kronhuegel:['Lichtmagie','Bannmagie'],tempel:['Lichtmagie','Bannmagie','Erkenntnis','Schamanismus']};
 const WSN={arkanum:'Werkstätten der Magierakademie (alle Schulen)',hain:'Steinkreis des Druidenkreises',messing:'Hextech-Labor der Messinggilde',gosse:'Schattenzirkel unter der Kupferbrücke',tiefe:'Runenaltar der Alten',kronhuegel:'Kapelle der Silbernen Lanze',tempel:'Weihewerkstatt im Kreuzgang der Zwölf'};
 const UTIL={wahrerblick:['Wahrer Blick','illusion','Illusionen, Unsichtbares, Verkleidungen'],bannlicht:['Bannlicht','fluch','Flüche, magische Siegel, Runenfallen'],geisterauge:['Geisterauge','geist','Geister, Besessene, Gestaltwandler'],leerensicht:['Leerensicht','leere','Risse, Eldritch-Tarnung, Pakte']};
@@ -3309,6 +3310,10 @@ function vcMaterialProduction(uid,action,definition,outputId){
  if(res.status==='ok'){save();render();}
  return res;
 }
+const VC_GARDEN_PRODUCTION=Object.freeze({def:'IX-D04',stateKey:'rc11Garden',recipe:Object.freeze({inputId:'saatgut',inputQty:1,outputIds:Object.freeze(['kraeuter'])})});
+function rc11GardenAction(uid,action){
+ return vcMaterialProduction(uid,action,VC_GARDEN_PRODUCTION,action==='collect'?'kraeuter':undefined);
+}
 function rc11GardenTick(mins){
  const rc=globalThis.VC_RC11;if(!rc?.gardenGrowth||!S?.inv||S.combat)return;
  const items=S.inv.items.filter(i=>i.placed&&IT[i.def]).map(i=>({...i,kind:IT[i.def].k,element:i.element||IT[i.def].el,cells:shapeOf(i).cells}));
@@ -3317,7 +3322,7 @@ function rc11GardenTick(mins){
   const supply=rc.gardenSupply(items,it.uid),old=it.rc11Garden;
   if(!supply)continue;
   const next=rc.gardenGrowth(old,{minutes:mins,supply,seedReserved:true});if(!next)continue;
-  it.rc11Garden={...old,stored:next.stored,progress:next.progress,...(next.produced?{harvestSupply:{yieldPct:supply.yieldPct,variants:[...supply.variants]}}:{})};
+  it.rc11Garden={...old,stored:next.stored,progress:next.progress,...(next.produced?{harvestSupply:{yieldPct:supply.yieldPct,variants:[...supply.variants],outputs:{kraeuter:Math.round(5*supply.yieldPct/100)}}}:{})};
  }
 }
 function advMin(mins){const h=H();mins=Math.max(0,Math.round(mins));if(!mins)return;const mm=maxMana();const rc=globalThis.VC_RC11;const star=!S.combat&&rc?.activeArmor(S.inv.items,'C03');const night=star?rc.c03NightMana(S.min??420,mins,S.rc11C03NightCarry):{gain:0,carry:0};S.rc11C03NightCarry=night.carry;rc11GardenTick(mins);
@@ -5960,6 +5965,8 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'templeHeal':{const h=H();const free=hospFree(),pr=hospPrice();if(!free&&h.cu<pr)return;if(free)h.disFree=h.disCase||1;else h.cu-=pr;h.hp=maxHp();h.hc={};if(h.disease){h.disease=0;S.log.push({who:'sys',text:'Die Krankheit ist ausgeheilt.'})}toast('Die Heilerinnen des Hospitals versorgen dich.');modal(templeModal());save();render();return}
  case 'bless':{const h=H(),k=ds.v;const free=feast()===k;if(!free&&h.cu<BLESS)return;if(!free)h.cu-=BLESS;S.buffs=S.buffs||{};S.buffs.bless=k;S.rep['Kirche der Zwölf']=clamp((S.rep['Kirche der Zwölf']||0)+1,-100,100);toast('Segen von '+GODS[k][0]+' bis zum nächsten Schlaf');closeModal();save();render();return}
  case 'vcRecipe':modal(vcRecipeModal(ds.r));return;
+ case 'gardenReserve':rc11GardenAction(ds.u,'reserve');return;
+ case 'gardenCollect':rc11GardenAction(ds.u,'collect');return;
  case 'craft':txUI('craft',{r:ds.r},()=>doCraft(ds.r));return;
  case 'upPick':modal(upModal(ds.r));return;
  case 'craftUp':txUI('craftUp',{r:ds.r,u:ds.u},()=>doCraft(ds.r,ds.u));return;
