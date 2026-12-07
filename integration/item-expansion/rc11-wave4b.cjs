@@ -248,3 +248,27 @@ test('Global cooldown history prevents replay and preserves legacy activation ru
  assert.equal(R.activationPlan({}, {id:'test',uid:'u',round:1,root:'a',cost:3,mana:2}),null);
 });
 console.log(count+' total wave 4B checks including resource and cooldown projections');
+
+test('Global inventory geometry preserves footprint and boundary rules',()=>{
+ const a={uid:'a',x:1,y:1,cells:[[0,0],[1,0],[0,1],[1,1]]};
+ assert.equal(R.neighborCells(a,{mode:'orthogonal'}).length,8);
+ assert.equal(R.neighborCells(a,{mode:'all'}).length,12);
+ assert.equal(R.freeNeighborCells(a,[a],4,4,'orthogonal').length,8);
+ const corner={uid:'b',x:0,y:0,cells:[[0,0]]};
+ assert.equal(R.inventoryAdjacent(a,corner,'orthogonal'),false);
+ assert.equal(R.inventoryAdjacent(a,corner,'diagonal'),true);
+ assert.equal(R.inventoryAdjacent(a,{...a},'all'),false);
+ assert.equal(R.freeNeighborCells(corner,[corner],4,4,'all').length,3);
+ assert.equal(JSON.stringify(R.footprintPorts(a).corners),JSON.stringify([[0,0],[3,0],[0,3],[3,3]]));
+ assert.equal(R.footprintPorts(a).horizontal.length,2);
+ assert.equal(R.inventoryPosition(2,2,5,5).center,true);
+ assert.equal(R.inventoryPosition(3,3,6,6).center,true);
+ assert.equal(R.inventoryPosition(0,0,6,6).corner,true);
+ assert.equal(R.inventoryPosition(-1,0,6,6),null);
+ assert.equal(R.footprintParity(a).majority,null);
+ const l={x:0,y:0,cells:[[0,0],[1,0],[0,1]]};
+ assert.equal(R.footprintParity(l).majority,1);
+ assert.equal(R.footprintParity({...l,x:1}).majority,0);
+ assert.equal(R.footprintParity({}).majority,null);
+});
+console.log(count+' total wave 4B checks including global inventory geometry');
