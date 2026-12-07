@@ -215,3 +215,36 @@ test('Shared soul charge pool preserves chance and capacity',()=>{
  assert.equal(R.soulCharge(2,{active:false,eligible:true},()=>{throw Error('inactive RNG')}),2);
 });
 console.log(count+' total wave 4B checks including charge pools');
+
+test('Global resource projection preserves bounds and prevents unpaid activation',()=>{
+ assert.equal(R.resourceTransition(7,{cost:3,gain:2,maximum:10}).after,6);
+ assert.equal(R.resourceTransition(9,{gain:4,maximum:10}).gained,1);
+ assert.equal(R.resourceTransition(2,{cost:3,gain:10}),null);
+ assert.equal(R.resourceTransition(3,{cost:3,minimum:1}),null);
+ assert.equal(R.resourceTransition(4,{cost:-1}),null);
+ assert.equal(R.resourceTransition(NaN),null);
+ assert.equal(R.resourceTransition(5,{maximum:4}),null);
+ const p=R.resourceCostPlan({cost:5,available:3,substitutes:2});
+ assert.equal(p.pay,3);assert.equal(p.used,2);assert.equal(p.after,0);
+ assert.equal(R.resourceCostPlan({cost:5,available:2,substitutes:2}),null);
+ assert.equal(R.resourceCostPlan({cost:1,available:0,substitutes:3}).used,1);
+ assert.equal(R.resourceCostPlan({cost:1,available:10,substitutes:-1}),null);
+});
+test('Global cooldown history prevents replay and preserves legacy activation rules',()=>{
+ const first=R.cooldownPlan(null,{round:1,root:'a',cooldown:3});
+ assert.equal(first.round,1);
+ assert.equal(R.cooldownPlan(first,{round:3,root:'b',cooldown:3}),null);
+ const next=R.cooldownPlan(first,{round:4,root:'b',cooldown:3});
+ assert.equal(next.round,4);assert.equal(next.roots.join(','),'a,b');
+ assert.equal(first.roots.join(','),'a');
+ assert.equal(R.cooldownPlan(next,{round:7,root:'a',cooldown:3}),null);
+ assert.equal(R.cooldownPlan(first,{round:99,root:'c'}),null);
+ assert.equal(R.cooldownPlan(null,{round:0,root:'a'}),null);
+ assert.equal(R.cooldownPlan(null,{round:1,root:'a',cooldown:0}),null);
+ assert.equal(R.cooldownPlan({round:1,roots:null},{round:4,root:'b',cooldown:3}),null);
+ const a=R.activationPlan({}, {id:'test',uid:'u',round:1,root:'a',cost:2,mana:2,cooldown:3});
+ assert.equal(a.cost,2);
+ assert.equal(R.activationPlan({[a.key]:a.entry},{id:'test',uid:'u',round:3,root:'b',mana:2,cooldown:3}),null);
+ assert.equal(R.activationPlan({}, {id:'test',uid:'u',round:1,root:'a',cost:3,mana:2}),null);
+});
+console.log(count+' total wave 4B checks including resource and cooldown projections');
