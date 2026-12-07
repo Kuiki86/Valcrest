@@ -1354,6 +1354,8 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/rc11-item-assets.js" data-vc-release-source></script>
 <script src="data/rc11-rules.js" data-vc-release-source></script>
 <script src="production-transaction-planner.js" data-vc-release-source></script>
+<script src="mastery-engine.js" data-vc-release-source></script>
+<script src="mastery-event-planner.js" data-vc-release-source></script>
 <script src="data/sq.js" data-vc-release-source></script>
 <script src="data/pz.js" data-vc-release-source></script>
 <script src="data/dm-v2-shadow.js" data-vc-release-source></script>
@@ -2757,6 +2759,23 @@ function tx(id,payload,fn,o){o=o||{};const P=persistInit(),d=dig(payload),old=le
 // Vorschau/Zustimmung an Digest + Revision binden
 function txPreview(kind,payload,info){const P=persistInit();const pv={kind,payload,info:info||null,revision:P.revision};pv.digest=dig(pv);return pv}
 function txCommit(pv,fn){const P=persistInit();const chk={kind:pv.kind,payload:pv.payload,info:pv.info,revision:pv.revision};if(dig(chk)!==pv.digest)return{status:'conflict',id:pv.kind};if(pv.revision!==P.revision)return{status:'stale',id:pv.kind,revision:P.revision};return tx(pv.kind+':'+pv.digest,chk,fn,{rev:pv.revision})}
+// Mastery definitions are trusted host configuration; empty until individual items are integrated.
+const VC_MASTERY_DEFINITIONS=Object.freeze({});
+function vcMasteryEligible(it){return !!(it&&it.placed===true&&Object.hasOwn(VC_MASTERY_DEFINITIONS,it.def));}
+// Call only within the original successful gameplay transaction, never from DM/UI input.
+// The enclosing transaction owns rollback, revision and persistence.
+function vcMasteryApplyEvent(event){
+ if(!S?.hero||!Array.isArray(S.inv?.items)||!globalThis.VC_MASTERY_EVENTS||!globalThis.VC_MASTERY)return [];
+ const items=S.inv.items.filter(vcMasteryEligible);
+ if(!items.length)return [];
+ const p=persistInit(),lastSeq=p.masteryEventSeq??0;
+ if(!Number.isSafeInteger(lastSeq)||lastSeq<0||lastSeq>=Number.MAX_SAFE_INTEGER)throw new Error('Invalid mastery event sequence');
+ const plan=VC_MASTERY_EVENTS.plan({instances:items.map(it=>({uid:it.uid,def:it.def,eligible:true,mastery:it.mastery})),definitions:VC_MASTERY_DEFINITIONS,event,seq:lastSeq+1,lastSeq,authorized:true});
+ if(!plan.ok)throw new Error('Mastery event rejected: '+plan.reason);
+ for(const u of plan.updates){const it=items.find(i=>i.uid===u.uid);if(!it)throw new Error('Missing mastery instance');it.mastery=u.mastery;}
+ p.masteryEventSeq=plan.lastSeq;
+ return plan.updates.filter(u=>u.rankAfter>u.rankBefore||u.completed).map(({uid,path,rankBefore,rankAfter,completed})=>({uid,path,rankBefore,rankAfter,completed}));
+}
 // UI-Ereignis: ID aus Art + Payload + zuletzt gerenderter Revision (Doppelklick auf veralteten DOM → Wiederholung)
 function txUI(kind,payload,fn){const P=persistInit();const rv=U.viewRev!=null?U.viewRev:P.revision;const res=tx(kind+':'+rv+':'+dig(payload),{kind,payload},fn);if(res.status==='rollback'){toast('Aktion abgebrochen – Zustand unverändert.');render()}return res}
 function migrate(){persistMigrate();geoKnowledgeSync();vcSaveBaseline(lkey(U.slot||1));try{uwPurge()}catch(e){}try{if(S&&S.persist&&!S.combat&&(S.persist.content_versions||{}).echo!=='RC2'){localStorage.setItem('valcrest-backup-pre-rc2-'+(U.slot||1),JSON.stringify(S));S.persist.content_versions=Object.assign({},S.persist.content_versions,{echo:'RC2',backpack:'RC2',weapon:'RC2',ua:'RC2'})}}catch(e){}const h=H();if(!S.prolog)S.prolog={phase:'main'};if(!S.uwStory){S.uwStory=1;const txt=[...(S.kanon||[]),...(S.memory||[])].join('\n');const m=txt.match(/^(?=.*(Untergewand|Unterwäsche|Unterkleid|Wäsche))(?=.*(gekauft|kaufte|erstanden|geschenkt)).*$/im);if(m&&!S.inv.items.some(i=>IT[i.def]&&IT[i.def].k==='unter')){const l=m[0].toLowerCase();const st=/seide/.test(l)?'seide':/leder|riem/.test(l)?'leder':/samt/.test(l)?'samt':/spitze/.test(l)?'spitze':'leinen';const fw=(l.match(/(weiß|weiss|schwarz|rot|blau|lavendel|elfenbein|indigo|nachtblau|weinrot|silber)/)||[])[1];const ch=[];uwGrant(st,fw==='weiß'?'weiss':fw,/trägt/.test(txt),ch);S.log.push({who:'sys',text:'Nachgereicht aus der Geschichte: '+ch.map(c=>c[0].replace('Untergewand: ','')).join(', ')+' liegt jetzt im Kleiderbeutel (Held → Inventar).',chips:ch})}}
