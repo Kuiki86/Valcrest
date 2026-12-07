@@ -66,3 +66,23 @@ A.equal(discharge({...soaked,objects:[...soaked.objects,E.instantiate("wall",1,0
 A.equal(discharge({...circuit,objects:circuit.objects.map((o,i)=>i===0?{...o,state:"frozen"}:o)}).events.filter(e=>e.type==="conduct").length,0);
 A.equal(W.apply(circuit,inside),circuit);
 console.log("Thunderstorm runoff, electrical conduction and insulation passed");
+
+const heat={exposed:true,weather:"hitze"};
+const hotArena={weather:heat,round:1,tiles,objects:[{...E.instantiate("water",0,0,"frozenPool"),state:"frozen"},{...E.instantiate("crate",1,0,"dampCrate"),state:"wet"},{...E.instantiate("hay",3,0,"burningHay"),state:"burning"},E.instantiate("ice",4,0,"iceObject")],zones:[zone(0,0,"ice"),zone(1,0,"wet",2),zone(2,0,"steam",3)]};
+const hotBefore=JSON.stringify(hotArena),hot=X.tick(hotArena).state;
+A.equal(JSON.stringify(hotArena),hotBefore);
+A.equal(hot.round,2);
+A.equal(hot.objects[0].state,"intact");
+A.equal(hot.objects[1].state,"intact");
+A.equal(hot.objects[2].hp,1);
+A.equal(hot.objects[3].state,"destroyed");
+A.ok(!hot.zones.some(z=>z.type==="ice"));
+A.ok(!hot.zones.some(z=>z.type==="wet"&&z.x===1));
+A.equal(hot.zones.find(z=>z.type==="steam").duration,1);
+A.equal(hot.zones.find(z=>z.type==="wet"&&z.x===0).duration,2);
+const sheltered=X.tick({...hotArena,weather:inside}).state;
+A.equal(sheltered.objects[0].state,"frozen");
+A.equal(sheltered.objects[1].state,"wet");
+A.equal(sheltered.objects[2].hp,2);
+A.equal(sheltered.objects[3].state,"intact");
+console.log("Heat drying, thawing, burn acceleration and shelter passed");
