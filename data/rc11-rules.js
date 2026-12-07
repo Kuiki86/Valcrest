@@ -93,11 +93,8 @@ function armorContext(items,ctx={}){
 function armorConditionResistance(items,key){return itemMechanicValue(items,"conditionResistance",{key})}
 function armorHealing(items,n){return Number.isFinite(n)&&n>0?Math.round(n*(1+itemMechanicValue(items,"healingPct")/100)):n}
 function armorDamageFactor(items,{element,conditions={},spell=false,hp,maxHp}={}){
- let pct=0;
- if(activeArmor(items,"B06")&&conditions.burning)pct+=15;
- if(activeArmor(items,"B07")&&element==="frost"&&conditions.chilled)pct+=15;
- if(activeArmor(items,"B13")&&spell&&element==="blut"){pct+=15;if(Number.isFinite(hp)&&maxHp>0&&hp<maxHp*.5)pct+=10}
- return 1+pct/100;
+ const context={element,burning:Boolean(conditions.burning),chilled:Boolean(conditions.chilled),spell:Boolean(spell),belowHalfHp:Number.isFinite(hp)&&maxHp>0&&hp<maxHp*.5};
+ return 1+itemMechanicValue(items,"damagePct",context)/100;
 }
 
 
@@ -373,8 +370,12 @@ function spectrometer(items,spells=[]){
 }
 function situationalInventoryBonus(flags,skill,context){let n=0;if(flags?.d02Pairs>=2&&["trap","balance","knockback"].includes(context)&&["Athletik","Akrobatik","Wahrnehmung"].includes(skill))n+=2;if(flags?.d05Tools>0&&context==="smith-tool"&&["Schmiedekunst","Athletik"].includes(skill))n+=1;return n;}
 // Global Mechanic Engine V2: additive, declarative modifiers. Values are points or percentage points.
-const mechanicKinds=Object.freeze(["probeBonus","conditionResistance","healingPct","spellDamagePct","statBonus","movementResistance","conditionChance"]);
+const mechanicKinds=Object.freeze(["probeBonus","conditionResistance","healingPct","spellDamagePct","statBonus","movementResistance","conditionChance","damagePct"]);
 const mechanicDefinitions=Object.freeze([
+ {"source":"IX-B06","mechanic":"damagePct","value":15,"when":{"burning":true}},
+ {"source":"IX-B07","mechanic":"damagePct","value":15,"when":{"element":"frost","chilled":true}},
+ {"source":"IX-B13","mechanic":"damagePct","value":15,"when":{"element":"blut","spell":true}},
+ {"source":"IX-B13","mechanic":"damagePct","value":10,"when":{"element":"blut","spell":true,"belowHalfHp":true}},
  {"source":"IX-A22","mechanic":"probeBonus","value":2,"when":{"context":"magic-investigation","skill":"Arkanes Wissen"}},
  {"source":"IX-C14","mechanic":"probeBonus","value":2,"when":{"context":"magic-investigation","skill":"Arkanes Wissen"}},
  {"source":"IX-C13","mechanic":"probeBonus","value":2,"when":{"context":"illusion-investigation","skill":"Arkanes Wissen"}},
