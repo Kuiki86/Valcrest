@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tests/dm-json-repair.cjs
       - run: node tests/dm-v2-shadow.cjs
       - run: node tests/dm-v2-usage-report.cjs
       - run: node tests/dm-v2-usage-cost.cjs
