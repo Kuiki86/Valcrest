@@ -412,8 +412,26 @@ function gardenSupply(items,uid){
  const garden=p.find(i=>i.def==="IX-D04"&&i.uid===uid);if(!garden)return null;
  const nearby=p.filter(i=>inventoryAdjacent(garden,i,"orthogonal"));
  const runes=new Set(nearby.filter(i=>i.def==="runenstein"||i.kind==="runenstein").map(i=>i.gemElement||i.element));
- const variants=["normal"];if(runes.has("feuer"))variants.push("heat");if(runes.has("blut"))variants.push("blood");if(runes.has("schatten"))variants.push("night");
+ const variants=["normal"];if(runes.has("feuer"))variants.push("heat");if(runes.has("blut"))variants.push("blood");if(runes.has("schatten"))variants.push("night");if(nearby.some(i=>i.def==="giftphiole"))variants.push("toxic");
  return {enabled:runes.has("natur"),speed:runes.has("licht")?125:100,yieldPct:runes.has("frost")||runes.has("wasser")?120:100,variants};
+}
+// Data-driven plant selection. Only completed-cycle supply is authoritative.
+const gardenPlantDefinitions=Object.freeze([
+ {variant:"normal",id:"kraeuter",base:5},
+ {variant:"heat",id:"glutkraut",base:5},
+ {variant:"blood",id:"blutkraut",base:5},
+ {variant:"night",id:"nachtkraut",base:5},
+ {variant:"toxic",id:"giftkraut",base:5},
+ {variant:"secret",id:"daemmerbluete",base:5,requires:["heat","night","blood"]}
+].map(x=>Object.freeze({...x,...(x.requires?{requires:Object.freeze(x.requires)}:{})})));
+function gardenHarvest(supply){
+ if(!supply?.enabled||![100,120].includes(supply.yieldPct)||!Array.isArray(supply.variants))return null;
+ const variants=new Set(supply.variants);
+ const outputs={};
+ for(const p of gardenPlantDefinitions){
+  if(p.requires?p.requires.every(v=>variants.has(v)):variants.has(p.variant))outputs[p.id]=Math.round(p.base*supply.yieldPct/100);
+ }
+ return {yieldPct:supply.yieldPct,variants:[...variants],outputs};
 }
 // One seed is reserved by the host for the entire growth cycle; harvest is a separate transaction.
 function gardenGrowth(previous={}, {minutes=0,supply,seedReserved=false}={}){
@@ -855,5 +873,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintParity,geometryEffectDefinitions,geometryEffectPlan,timedProduction,gardenSupply,gardenGrowth,knowledgeKinds,knowledgeState,knowledgeTransition,hasKnowledge,creatureKnowledgeDefinitions,monsterHunterKnowledge,monsterHunterBonus,inventoryNetwork,inventoryPosition,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintParity,geometryEffectDefinitions,geometryEffectPlan,timedProduction,gardenSupply,gardenGrowth,gardenPlantDefinitions,gardenHarvest,knowledgeKinds,knowledgeState,knowledgeTransition,hasKnowledge,creatureKnowledgeDefinitions,monsterHunterKnowledge,monsterHunterBonus,inventoryNetwork,inventoryPosition,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
