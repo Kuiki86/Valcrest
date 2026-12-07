@@ -41,3 +41,18 @@ for(const kind of ["combatEnd","fled","duel","parley","surrender"])A.ok(host.inc
 A.ok(host.includes("ENGINE-ERGEBNIS VERBINDLICH"));
 A.ok(host.includes("dm({kind:'survived',combatFinale,text:"));
 console.log("Compact combat finale and host wiring assertions passed");
+
+let highlights=[];
+const sword={kind:"weapon",name:"Langschwert",element:"phys",target:"Wächter",result:"critical"};
+highlights=N.actionHighlights(highlights,sword);
+highlights=N.actionHighlights(highlights,sword);
+A.equal(highlights.length,1);
+for(let i=0;i<100;i++)highlights=N.actionHighlights(highlights,{kind:"spell",name:"Blitz "+i,element:"blitz",target:"Wächter",result:"hit"});
+A.equal(highlights.length,24);
+A.ok(highlights.some(e=>e.result==="critical"));
+A.equal(highlights.at(-1).name,"Blitz 99");
+A.equal(N.actionHighlights(highlights,{kind:"spell",name:"Unbestätigt",result:"invented"}),highlights);
+A.ok(host.includes("combatFinale=U.death?.combatFinale"));
+A.ok(host.includes("dm({kind:'wake',combatFinale,text:"));
+A.ok(host.includes("gCombat2ActionHighlight(c,{kind:SR.kind"));
+console.log("Bounded confirmed action highlights and death rewind wiring passed");
