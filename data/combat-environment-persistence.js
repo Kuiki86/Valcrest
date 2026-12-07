@@ -37,5 +37,24 @@ if(!E.preservesConnectivity(E.connectivity(arena.tiles),E.connectivity(arena.til
 const terrain={};for(const o of live){const spec=E.objects[o.objectId];if(o.objectId==="water")terrain[key(o.x,o.y)]="wasser";else if(o.objectId==="barrel"&&o.contents==="oil")terrain[key(o.x,o.y)]="fass";else if(spec.blocksMove)terrain[key(o.x,o.y)]="deckung";}
 return {...arena,seed:s.seed,objects,terrain,zones:[]};
 }
-return Object.freeze({capture,store,restore});
+// Restore before enemy placement, reserving hero and companion cells.
+function planEncounter(previous,arena,{hero,companion,enemies=[]}={}){
+if(!Array.isArray(hero)||!Array.isArray(arena?.tiles))return null;
+const reserved=new Set([key(...hero),...(Array.isArray(companion)?[key(...companion)]:[])]);
+const candidate={...arena,tiles:arena.tiles.map(t=>({...t,spawn:reserved.has(key(t.x,t.y))}))};
+const restored=restore(previous,candidate);if(restored===candidate)return null;
+const blocked=new Set(restored.objects.filter(o=>o.hp!==0&&!["ash","destroyed","broken"].includes(o.state)&&E.objects[o.objectId].blocksMove).map(o=>key(o.x,o.y)));
+const valid=new Set(restored.tiles.filter(t=>!t.blocked&&!t.occupied).map(t=>key(t.x,t.y)));
+const used=new Set(reserved),positions=[];
+const active=enemies.map((e,i)=>({e,i})).filter(({e})=>e.hp>0).sort((a,b)=>(b.e.sz||1)-(a.e.sz||1)||a.i-b.i);
+for(const {e,i} of active){
+const size=e.sz||1;if(!Number.isInteger(size)||size<1||size>30)return null;
+const choices=restored.tiles.map(t=>({x:t.x,y:t.y})).sort((a,b)=>Math.max(Math.abs(a.x-e.x),Math.abs(a.y-e.y))-Math.max(Math.abs(b.x-e.x),Math.abs(b.y-e.y))||a.y-b.y||a.x-b.x);
+let placed=false;
+for(const p of choices){const cells=[];for(let dx=0;dx<size;dx++)for(let dy=0;dy<size;dy++)cells.push(key(p.x+dx,p.y+dy));if(cells.some(k=>!valid.has(k)||used.has(k)||blocked.has(k)))continue;for(const k of cells)used.add(k);positions.push({index:i,x:p.x,y:p.y});placed=true;break;}
+if(!placed)return null;
+}
+return {arena:{...restored,tiles:restored.tiles.map(t=>({...t,spawn:used.has(key(t.x,t.y))}))},positions};
+}
+return Object.freeze({capture,store,restore,planEncounter});
 });
