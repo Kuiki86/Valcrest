@@ -272,3 +272,36 @@ test('Global inventory geometry preserves footprint and boundary rules',()=>{
  assert.equal(R.footprintParity({}).majority,null);
 });
 console.log(count+' total wave 4B checks including global inventory geometry');
+
+test('Declarative geometry supports synthetic items and preserves distinct capped effects',()=>{
+ const make=(def,uid,x,y,extra={})=>({def,uid,x,y,cells:[[0,0]],placed:true,...extra});
+ const source=make('IX-NEW','s',2,2);
+ const fire=[make('f1','a',1,2,{element:'feuer'}),make('f2','b',3,2,{element:'feuer'}),make('f1','c',2,1,{element:'feuer'}),make('f3','d',2,3,{element:'feuer'})];
+ const d={source:'IX-NEW',mode:'orthogonal',filter:{element:'feuer'},distinctBy:'def',perCount:5,cap:10,stat:'elPct',key:'feuer'};
+ assert.equal(R.geometryEffectPlan([source,...fire],[d])[0].value,10);
+ assert.equal(R.geometryEffectPlan([source,...fire],[{...d,cap:20}])[0].value,15);
+ assert.equal(R.geometryEffectPlan([source,...fire],[{...d,distinctBy:'uid',cap:20}])[0].value,20);
+ assert.equal(R.geometryEffectPlan([source,...fire],[{...d,minCount:4}]).length,0);
+ assert.equal(R.geometryEffectPlan([{...source,placed:false},...fire],[d]).length,0);
+ assert.equal(R.geometryEffectPlan([source,...fire],[{...d,stat:'unknown'}]).length,0);
+ assert.equal(R.geometryEffectPlan([source,...fire],[{...d,filter:{unknown:true}}]).length,0);
+ assert.equal(R.geometryEffectPlan([source,make('f','z',1,1,{element:'feuer'})],[{...d,mode:'diagonal'}])[0].value,5);
+ assert.equal(R.geometryEffectPlan([source,make('f','z',1,1,{element:'feuer'})],[d]).length,0);
+ const isolated=make('IX-C05','iso',4,4);
+ assert.equal(R.inventorySynergies([isolated],6,6).fx.elPct.leere,10);
+ assert.equal(R.inventorySynergies([isolated,make('block','q',4,3)],6,6).fx.elPct.leere||0,0);
+ const c07=make('IX-C07','c07',2,2);
+ assert.equal(R.inventorySynergies([c07,make('sword','sw',1,2,{kind:'waffe',element:'feuer'})],6,6).fx.elPct.feuer,5);
+ const c09=make('IX-C09','c09',2,2);
+ assert.equal(R.inventorySynergies([c09,make('nature','n1',1,2,{element:'natur'}),make('nature','n2',3,2,{element:'natur'})],6,6).fx.hp,2);
+});
+test('Global inventory network recognizes connected cycles and isolated nodes',()=>{
+ const node=(uid,x,y)=>({uid,x,y,cells:[[0,0]]});
+ const a=node('a',0,0),b=node('b',1,0),c=node('c',1,1),d=node('d',0,1),e=node('e',5,5);
+ const open=R.inventoryNetwork([a,b,c,e],a);
+ assert.equal(open.members.length,3);assert.equal(open.edges,2);assert.equal(open.closed,false);
+ const closed=R.inventoryNetwork([a,b,c,d,e],a);
+ assert.equal(closed.members.length,4);assert.equal(closed.edges,4);assert.equal(closed.closed,true);
+ assert.equal(R.inventoryNetwork([a,b],e).members.length,0);
+});
+console.log(count+' total wave 4B checks including declarative geometry and networks');
