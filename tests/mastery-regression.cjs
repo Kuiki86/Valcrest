@@ -5,12 +5,12 @@ const d={paths:[{id:'combat',events:['hit'],thresholds:[20,60,150]},{id:'craft',
 let count=0;
 function test(name,fn){fn();count++;console.log('PASS '+name)}
 const select=(id='combat',old={})=>m.select(d,old,id,{eligible:true}).state;
-const hit=(old,event='hit',path='combat',authorized=true)=>m.advance(d,old,{event,path,authorized});
+const hit=(old,event='hit',path='combat',authorized=true)=>m.advance(d,old,{event,path,authorized,seq:1});
 test('valid definition',()=>assert.equal(m.definitionOK(d),true));
 test('duplicate path rejected',()=>assert.equal(m.definitionOK({paths:[d.paths[0],d.paths[0]]}),false));
 test('invalid thresholds rejected',()=>{for(const thresholds of [[0],[2,2],[3,2],[1.5],[]])assert.equal(m.definitionOK({paths:[{...d.paths[0],thresholds}]}),false)});
 test('unsafe path id rejected',()=>assert.equal(m.definitionOK({paths:[{...d.paths[0],id:'__proto__'}]}),false));
-test('empty state',()=>assert.deepEqual(m.stateOf(d),{progress:{combat:0,craft:0},active:null}));
+test('empty state',()=>assert.deepEqual(m.stateOf(d),{progress:{combat:0,craft:0},active:null,lastEventSeq:0}));
 test('combat selection denied',()=>assert.equal(m.select(d,{},'combat',{eligible:true,inCombat:true}).ok,false));
 test('ineligible selection denied',()=>assert.equal(m.select(d,{},'combat').ok,false));
 test('unknown path denied',()=>assert.equal(m.select(d,{},'missing',{eligible:true}).ok,false));
@@ -24,6 +24,14 @@ test('maximum cannot advance',()=>assert.equal(hit(select('combat',{progress:{co
 test('path switch retains progress',()=>assert.deepEqual(select('craft',hit(select()).state).progress,{combat:1,craft:0}));
 test('instances independent',()=>{const a=select(),b=select();assert.equal(hit(a).state.progress.combat,1);assert.equal(b.progress.combat,0)});
 test('all mastered only at every cap',()=>{assert.equal(m.project(d,{progress:{combat:150,craft:7}}).allMastered,false);assert.equal(m.project(d,{progress:{combat:150,craft:8}}).allMastered,true)});
-test('invalid persisted numbers normalized',()=>assert.deepEqual(m.stateOf(d,{progress:{combat:-1,craft:1.2},active:'bad'}),{progress:{combat:0,craft:0},active:null}));
+test('invalid persisted numbers normalized',()=>assert.deepEqual(m.stateOf(d,{progress:{combat:-1,craft:1.2},active:'bad'}),{progress:{combat:0,craft:0},active:null,lastEventSeq:0}));
 test('serialization preserves progress',()=>{const s=hit(select()).state;assert.deepEqual(m.stateOf(d,JSON.parse(JSON.stringify(s))),s)});
 console.log(count+' mastery regressions passed');
+
+test('missing sequence denied',()=>assert.equal(m.advance(d,select(),{event:'hit',path:'combat',authorized:true}).reason,'sequence'));
+test('same event replay denied',()=>{const a=hit(select());assert.equal(hit(a.state).reason,'duplicate-or-stale')});
+test('new sequence counts once',()=>{const a=hit(select());const b=m.advance(d,a.state,{event:'hit',path:'combat',authorized:true,seq:2});assert.equal(b.state.progress.combat,2);assert.equal(b.state.lastEventSeq,2)});
+test('older event denied after save reload',()=>{const a=m.advance(d,select(),{event:'hit',path:'combat',authorized:true,seq:10});assert.equal(hit(JSON.parse(JSON.stringify(a.state))).reason,'duplicate-or-stale')});
+test('switch cannot replay same sequence on another path',()=>{const a=select('craft',hit(select()).state);assert.equal(hit(a,'crafted','craft').reason,'duplicate-or-stale')});
+test('invalid event does not consume sequence',()=>{const a=select();assert.equal(hit(a,'crafted').ok,false);assert.equal(hit(a).ok,true)});
+console.log(count+' total mastery regressions passed');
