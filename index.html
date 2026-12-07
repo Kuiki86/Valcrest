@@ -2750,7 +2750,10 @@ async function loadSlots(){U.slots=[];for(const n of[1,2,3]){let t=null;try{t=lo
 async function loadSave(n){let t=null;if(DB){try{const s=await Promise.race([sref(n).get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);if(s&&s.exists)t=s.data().json}catch(e){}}if(!t){try{t=localStorage.getItem(lkey(n))}catch(e){}}return t}
 function slotFig(o){try{const pk=o.settings&&o.settings.por;if(pk&&pk!=='fig'&&imgUrl('por_'+pk))return'por_'+pk;const g=(o.settings&&o.settings.body)||(o.hero.gender==='w'?'w':'m');const a=visualArmor(o.inv?.items);return armorImageKey(a,g,o.settings?.look||1)||''}catch(e){return''}}
 function slotMeta(t){try{const o=JSON.parse(t);const c=ORIG[o.hero.origin].cls;return{name:o.hero.name,cls:o.hero.gender==='w'?({Krieger:'Kriegerin',Magier:'Magierin',Streuner:'Streunerin'}[c]||c):c,lv:o.hero.level,day:o.day,loc:DIST[o.loc]?DIST[o.loc].n:'',at:o.savedAt||0,fig:slotFig(o)}}catch(e){return null}}
-function save(){geoKnowledgeSync();if(S?.hero&&S.inv)bagSync();devFund();if(S&&S.persistPending&&!S.combat){delete S.persistPending;persistMigrate()}if(S&&!S.combat)persistInit();dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1200)}
+// Knowledge is save-scoped; no DM response may directly populate this registry.
+function rc11KnowledgeSync(){const rc=globalThis.VC_RC11;if(!S||!rc?.knowledgeState)return null;S.rc11Knowledge=rc.knowledgeState(S.rc11Knowledge);return S.rc11Knowledge;}
+function rc11Known(kind,id){const rc=globalThis.VC_RC11;return Boolean(rc?.hasKnowledge(S?.rc11Knowledge,kind,id));}
+function save(){geoKnowledgeSync();rc11KnowledgeSync();if(S?.hero&&S.inv)bagSync();devFund();if(S&&S.persistPending&&!S.combat){delete S.persistPending;persistMigrate()}if(S&&!S.combat)persistInit();dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1200)}
 function trimState(){S.log=S.log.slice(-40);S.memory=S.memory.slice(-30)}
 async function flush(){if(saving||!dirty||!S)return;saving=true;dirty=false;
  const key=lkey(U.slot||1);
