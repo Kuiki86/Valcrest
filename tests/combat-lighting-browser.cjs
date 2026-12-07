@@ -12,6 +12,25 @@ if(!root){root=document.createElement("div");root.id="light-test";root.style.css
 root.innerHTML='<div class="gb-in"><button id="light-probe" style="position:absolute;left:40%;top:40%;width:30px;height:30px">Test</button>'+vcC2LightMap(arena,true)+'</div>';
 root.querySelector("#light-probe").onclick=()=>root.dataset.clicked="yes";
 return ValcrestCombatLighting.calculate(arena,{dark:true})["2,2"];
+},finaleProbe(){
+ const N=ValcrestCombatNarration;
+ const previous=S,previousRetry=U.retry,previousDirty=dirty;
+ const saved={hero:{hp:9,mana:3,cu:50},inv:{items:[]},combat:null,log:[],opts:[],persist:{ledger:[]},combat2PendingFinale:N.pendingFinale({kind:"combatEnd",text:"Sieg",combatFinale:{id:"browser-test",actions:[{kind:"spell",name:"Blitzschlag",element:"blitz",target:"Wächter",result:"hit"}],environment:[]}})};
+ // Execute actual host guard and recovery against a sandboxed save; replace only the save callback in the extracted recovery function to avoid writing a synthetic slot.
+ const source=gCombat2RecoverFinale.toString();
+ const recover=new Function("S","U","globalThis","persistInit","save",source+";return gCombat2RecoverFinale();");
+ const state=JSON.parse(JSON.stringify(saved)),ui={};
+ try{
+ S=state;
+ applyEffects({narration:"Der Blitz erhellt die Gasse.",options:[{text:"Weitergehen",check:{dc:30}}],hp:99,mana:99,gold:999,loot:[{}],combat:{name:"Neu"}},{chips:[]},{kind:"combatEnd"});
+ const recovered=recover(state,ui,globalThis,()=>state.persist,()=>{});
+ const retry=ui.retry.a;
+ const again=recover(state,ui,globalThis,()=>state.persist,()=>{});
+ const count=state.log.length;
+ state.persist.ledger.push({id:retry._eid});
+ const committed=recover(state,ui,globalThis,()=>state.persist,()=>{});
+ return {hero:state.hero,items:state.inv.items,combat:state.combat,opts:state.opts,recovered,again,count,committed,pending:!!state.combat2PendingFinale,key:retry._eid,packet:N.promptPacket(retry.combatFinale)};
+ }finally{S=previous;U.retry=previousRetry;dirty=previousDirty;}
 }};`;
 (async()=>{
 assert.ok(html.includes(anchor));
@@ -36,7 +55,20 @@ assert.equal(await page.locator("#light-test").getAttribute("data-clicked"),"yes
 const single=await page.evaluate(()=>window.__combatLightTest.draw("destroyed"));
 assert.deepEqual(single.color,[255,0,0]);
 assert.equal(await overlay.locator('polygon[fill="rgb(128,0,128)"]').count(),0);
+const finale=await page.evaluate(()=>window.__combatLightTest.finaleProbe());
+assert.deepEqual(finale.hero,{hp:9,mana:3,cu:50});
+assert.deepEqual(finale.items,[]);
+assert.equal(finale.combat,null);
+assert.deepEqual(finale.opts,[{t:"Weitergehen",c:null,lock:null}]);
+assert.equal(finale.recovered,true);
+assert.equal(finale.again,true);
+assert.equal(finale.count,1);
+assert.equal(finale.committed,false);
+assert.equal(finale.pending,false);
+assert.equal(finale.key,"combat-final:browser-test");
+assert.deepEqual(finale.packet.actions[0],["spell","Blitzschlag","blitz","Wächter","hit",""]);
 assert.deepEqual(errors,[]);
+console.log("PASS combat finale host guard and recovery "+name+" "+JSON.stringify(viewport));
 await context.close();
 console.log("PASS combat light overlay "+name+" "+JSON.stringify(viewport));
 }}finally{await browser.close();}
