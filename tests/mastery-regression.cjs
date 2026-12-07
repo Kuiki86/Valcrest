@@ -62,3 +62,19 @@ test('dual path survives serialization',()=>{const s=secondary().state;assert.de
 test('invalid dual state sanitized',()=>{for(const id of ['a','missing'])assert.equal(m.stateOf(dual,{...complete,secondary:id}).secondary,undefined);assert.equal(m.stateOf(dual,{...complete,progress:{a:3,b:0},secondary:'b'}).secondary,undefined)});
 test('primary switch cannot duplicate secondary',()=>{const r=m.select(dual,secondary().state,'b',{eligible:true});assert.equal(r.state.active,'b');assert.equal(r.state.secondary,undefined);assert.equal(r.state.lastEventSeq,12)});
 console.log(count+' total mastery regressions passed');
+
+const events=require('../mastery-event-planner.js');
+const defs={artifact:d};
+const instance=(uid,extra={})=>({uid,def:'artifact',eligible:true,mastery:select(),...extra});
+const eventPlan=(instances,extra={})=>events.plan({engine:m,instances,definitions:defs,event:'hit',seq:1,lastSeq:0,authorized:true,...extra});
+test('event credits two eligible instances independently',()=>{const items=[instance('a'),instance('b')];const r=eventPlan(items);assert.equal(r.ok,true);assert.equal(r.lastSeq,1);assert.deepEqual(r.updates.map(u=>u.mastery.progress.combat),[1,1]);assert.equal(items[0].mastery.progress.combat,0)});
+test('ineligible and unregistered items skipped',()=>assert.deepEqual(eventPlan([instance('a',{eligible:false}),instance('b',{def:'unknown'})]).updates,[]));
+test('duplicate uid rejects entire plan',()=>assert.equal(eventPlan([instance('a'),instance('a')]).reason,'instance'));
+test('unauthorized event rejected',()=>assert.equal(eventPlan([instance('a')],{authorized:false}).ok,false));
+test('global replay and stale sequence rejected',()=>{for(const seq of [1,2])assert.equal(eventPlan([instance('a')],{seq,lastSeq:2}).ok,false)});
+test('unmatched event advances global watermark only',()=>{const r=eventPlan([instance('a')],{event:'unrelated'});assert.equal(r.lastSeq,1);assert.deepEqual(r.updates,[])});
+test('instance replay rejected independently',()=>assert.deepEqual(eventPlan([instance('a',{mastery:hit(select()).state})]).updates,[]));
+test('rank transition reported',()=>{const r=eventPlan([instance('a',{mastery:select('combat',{progress:{combat:19}})})]);assert.equal(r.updates[0].rankBefore,0);assert.equal(r.updates[0].rankAfter,1)});
+test('final mastery transition reported once',()=>{const r=eventPlan([instance('a',{mastery:select('combat',{progress:{combat:149,craft:8}})})]);assert.equal(r.updates[0].completed,true);assert.deepEqual(eventPlan([instance('a',{mastery:r.updates[0].mastery})],{seq:2,lastSeq:1}).updates,[])});
+test('invalid eligible definition rejects whole plan',()=>assert.equal(eventPlan([instance('a')],{definitions:{artifact:{paths:[]}}}).reason,'definition'));
+console.log(count+' total mastery regressions passed');
