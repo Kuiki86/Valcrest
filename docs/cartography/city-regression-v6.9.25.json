@@ -1,0 +1,66 @@
+{
+  "version": "V6.9.25",
+  "status": "static_regression_only",
+  "checks": {
+    "sourceHashes": [
+      {
+        "id": "MAP01",
+        "match": true
+      },
+      {
+        "id": "MAP02",
+        "match": true
+      },
+      {
+        "id": "MAP03",
+        "match": true
+      },
+      {
+        "id": "MAP04",
+        "match": true
+      },
+      {
+        "id": "MAP05",
+        "match": true
+      },
+      {
+        "id": "MAP06",
+        "match": true
+      },
+      {
+        "id": "MAP07",
+        "match": true
+      },
+      {
+        "id": "MAP08",
+        "match": true
+      },
+      {
+        "id": "MAP09",
+        "match": true
+      }
+    ],
+    "routeCount": 46,
+    "uniqueRouteIds": 46,
+    "routeCheckboxes": 46,
+    "districtCount": 9,
+    "manifestOrdinaryBuildings": 2220,
+    "duplicateIdCandidates": [],
+    "contours": 50,
+    "terraces": 20,
+    "vertical": 6,
+    "timber": 7,
+    "syntaxPassed": true
+  },
+  "fixes": [
+    "Northgate overlay follows fortification toggle",
+    "Export removes hidden candidate overlays and uses current version filename"
+  ],
+  "open": [
+    "Browser rendering and export test",
+    "Exact building polygon and corridor overlaps",
+    "Canonical terrain, bridge clearance, gatehouse and navigation",
+    "Public deployment"
+  ],
+  "renderApproved": false
+}
