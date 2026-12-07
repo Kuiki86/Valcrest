@@ -11,7 +11,9 @@ function stateOf(d,old={}){
  for(const p of d.paths){const n=old?.progress?.[p.id];progress[p.id]=Number.isSafeInteger(n)&&n>=0?Math.min(n,p.thresholds.at(-1)):0;}
  const active=d.paths.some(p=>p.id===old?.active)?old.active:null;
  const lastEventSeq=Number.isSafeInteger(old?.lastEventSeq)&&old.lastEventSeq>=0?old.lastEventSeq:0;
- return {progress,active,lastEventSeq};
+ const complete=d.paths.every(p=>progress[p.id]>=p.thresholds.at(-1));
+ const secondary=complete&&d.dualOnComplete===true&&active&&old?.secondary!==active&&d.paths.some(p=>p.id===old?.secondary)?old.secondary:null;
+ return {progress,active,lastEventSeq,...(secondary?{secondary}:{})};
 }
 function project(d,old){
  const state=stateOf(d,old);if(!state)return null;
@@ -20,7 +22,7 @@ function project(d,old){
 }
 function advance(d,old,evidence){
  const state=stateOf(d,old);if(!state)return {ok:false,reason:'definition'};
- if(!evidence||evidence.authorized!==true||!validId(evidence.event)||!validId(evidence.path)||state.active!==evidence.path)return {ok:false,reason:'evidence'};
+ if(!evidence||evidence.authorized!==true||!validId(evidence.event)||!validId(evidence.path)||state.active!==evidence.path && state.secondary!==evidence.path)return {ok:false,reason:'evidence'};
  if(!Number.isSafeInteger(evidence.seq)||evidence.seq<=0)return {ok:false,reason:'sequence'};
  if(evidence.seq<=state.lastEventSeq)return {ok:false,reason:'duplicate-or-stale'};
  const p=d.paths.find(p=>p.id===evidence.path);
@@ -33,10 +35,17 @@ function advance(d,old,evidence){
 function select(d,old,path,{inCombat=false,eligible=false}={}){
  const state=stateOf(d,old);if(!state)return {ok:false,reason:'definition'};
  if(inCombat||eligible!==true||!d.paths.some(p=>p.id===path))return {ok:false,reason:'selection'};
- state.active=path;return {ok:true,...project(d,state)};
+ state.active=path;if(state.secondary===path)delete state.secondary;
+ return {ok:true,...project(d,state)};
 }
 // Each rank contributes incremental, typed numeric modifiers and capability IDs.
 // The host supplies its trusted allowlist and current eligibility; no arbitrary state writes.
+function selectSecondary(d,old,path,{inCombat=false,eligible=false}={}){
+ const pr=project(d,old);
+ if(!pr||inCombat||eligible!==true||d.dualOnComplete!==true||!pr.allMastered||!pr.state.active||path===pr.state.active||!d.paths.some(p=>p.id===path))return {ok:false,reason:'selection'};
+ pr.state.secondary=path;
+ return {ok:true,...project(d,pr.state)};
+}
 function bonuses(d,old,{eligible=false,allowedStats=[]}={}){
  const pr=project(d,old);if(!pr||eligible!==true)return {numeric:{},capabilities:[]};
  const numeric={},caps=new Set(),allowed=new Set(allowedStats.filter(validId));
@@ -47,11 +56,13 @@ function bonuses(d,old,{eligible=false,allowedStats=[]}={}){
   }
   if(Array.isArray(b?.capabilities))for(const id of b.capabilities)if(validId(id))caps.add(id);
  };
- const path=d.paths.find(p=>p.id===pr.state.active),rank=pr.paths.find(p=>p.id===pr.state.active)?.rank||0;
- if(path&&Array.isArray(path.bonuses))for(let i=0;i<rank;i++)apply(path.bonuses[i]);
+ for(const id of [pr.state.active,pr.state.secondary].filter(Boolean)){
+  const path=d.paths.find(p=>p.id===id),rank=pr.paths.find(p=>p.id===id)?.rank||0;
+  if(path&&Array.isArray(path.bonuses))for(let i=0;i<rank;i++)apply(path.bonuses[i]);
+ }
  if(pr.allMastered)apply(d.completeBonus);
  return {numeric,capabilities:[...caps]};
 }
-root.VC_MASTERY=Object.freeze({definitionOK,stateOf,project,advance,select,bonuses});
+root.VC_MASTERY=Object.freeze({definitionOK,stateOf,project,advance,select,selectSecondary,bonuses});
 if(typeof module==='object'&&module.exports)module.exports=root.VC_MASTERY;
 })(globalThis);
