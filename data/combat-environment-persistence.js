@@ -81,8 +81,10 @@ return changed?{...previous,[locationId]:{...s,objects,changedAt:stamps,updatedA
 }
 const maintainedOverrides=new Set(["STE-003","STE-006","STE-036","GOS-004","GOS-013","GOS-030","GOS-034"]);
 const abandonedOverrides=new Set(["ARK-074","MES-033","GOS-015","GOS-036","GOS-043","GOS-046","TIE-011","TIE-023"]);
+// Local registry-derived protection; DM-facing location selection omits quest metadata.
+const protectedSites=new Set(["KRH-003","KRH-008","KRH-024","KRH-028","ARK-022","ARK-023","ARK-037","ARK-042","ARK-043","ARK-045","GIL-018","GOS-001","HAF-022","HAF-025","HAF-026","HAF-027","TIE-001"]);
 function maintainedSite(place,district){
-if(!validLocation(place?.id)||place.blocked||place.questCandidates?.length)return false;
+if(!validLocation(place?.id)||place.blocked||protectedSites.has(place.id)||place.questCandidates?.length)return false;
 if(abandonedOverrides.has(place.id)||/verlassen|ruine|verschütt|zerstört/i.test(place.n||place.name||""))return false;
 if(maintainedOverrides.has(place.id))return true;
 return ["kronhuegel","arkanum","messing","gildenring","tempel","hafen"].includes(district);
