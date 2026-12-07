@@ -139,3 +139,21 @@ test('Shared shadow melee negation preserves eligibility and non-stacking',()=>{
  assert.ok(hurt.includes('direct&&c.en.includes(src)&&!U.e2in&&!U.hexOn&&n>0&&!src.ranged&&c.g&&dHero(src)<=1'));
 });
 console.log(count+' total wave 4B checks including shared melee defense');
+
+test('Global counter planner preserves B14 chances and damage scales',()=>{
+ const fail=()=>{throw Error('ineligible RNG')};
+ assert.equal(R.counterAttackPlan({eligible:true,chance:.25,damageScale:.75},()=>.249),.75);
+ assert.equal(R.counterAttackPlan({eligible:true,chance:.25,damageScale:.75},()=>.25),0);
+ for(const damageScale of [0,-1,1.1,NaN])assert.equal(R.counterAttackPlan({eligible:true,chance:1,damageScale},fail),0);
+ assert.equal(R.counterAttackPlan({eligible:false,chance:1},fail),0);
+ assert.equal(R.duelistPlan({active:true,legal:true},()=>.149),.5);
+ assert.equal(R.duelistPlan({active:true,legal:true},()=>.15),0);
+ assert.equal(R.duelistPlan({active:true,legal:true,hit:true,approvedHit:true},()=>.099),1);
+ assert.equal(R.duelistPlan({active:true,legal:true,hit:true,approvedHit:true},()=>.1),0);
+ assert.equal(R.duelistPlan({active:true,legal:true,hit:true,approvedHit:false},fail),0);
+ assert.equal(R.duelistPlan({active:false,legal:true},fail),0);
+ const src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ assert.ok(src.includes('const counterScale=rc.duelistPlan('));
+ assert.ok(src.includes('scale=counterScale,wm=m.wpn[w.uid]'));
+});
+console.log(count+' total wave 4B checks including global counter planner');
