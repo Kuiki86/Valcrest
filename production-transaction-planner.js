@@ -16,4 +16,18 @@ function planProduction({state={},action,recipe,available=0,capacity=0,outputId}
  }
  return fail('invalid-action');
 }
-if(typeof module!=='undefined')module.exports={planProduction};
+// Stage both material balances and production state before the host commits either.
+function planMaterialProduction({materials={},...request}={}){
+ const recipe=request.recipe;
+ const plan=planProduction({...request,available:materials[recipe?.inputId]??0,capacity:Number.MAX_SAFE_INTEGER});
+ if(!plan.ok)return plan;
+ const next={...materials};
+ for(const {id,qty} of plan.delta){
+  const before=Object.hasOwn(next,id)?next[id]:0;
+  if(!Number.isSafeInteger(before)||before<0||!Number.isSafeInteger(before+qty)||before+qty<0)return {ok:false,reason:'invalid-balance'};
+  Object.defineProperty(next,id,{value:before+qty,writable:true,enumerable:true,configurable:true});
+ }
+ return {...plan,materials:next};
+}
+if(typeof module!=='undefined')module.exports={planProduction,planMaterialProduction};
+if(typeof globalThis!=='undefined')globalThis.VC_PRODUCTION=Object.freeze({planProduction,planMaterialProduction});
