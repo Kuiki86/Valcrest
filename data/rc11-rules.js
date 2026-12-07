@@ -139,6 +139,23 @@ function mechanicProc({eligible=false,chance=0}={},roll=Math.random){
  if(chance>=1)return true;
  return roll()<chance;
 }
+// Declarative event planning: validated descriptors only; host commits effects.
+function mechanicEventPlan(def,event={},roll=Math.random){
+ if(!def||typeof def.trigger!=="string"||!def.trigger||event.trigger!==def.trigger||event.secondary===true||event.manual!==true||event.legal!==true)return null;
+ const when=def.when===undefined?{}:def.when;
+ if(!when||typeof when!=="object"||Array.isArray(when)||!Object.entries(when).every(([k,v])=>Object.prototype.hasOwnProperty.call(event,k)&&(Array.isArray(v)?v.includes(event[k]):v===event[k])))return null;
+ if(!Array.isArray(def.effects)||!def.effects.length)return null;
+ const effects=[];
+ for(const e of def.effects){
+  if(!e||typeof e!=="object")return null;
+  if(e.type==="bonusDamage"&&Array.isArray(e.dice)&&e.dice.length===2&&Number.isInteger(e.dice[0])&&e.dice[0]>=1&&e.dice[0]<=20&&[4,6,8,10,12,20].includes(e.dice[1])&&["phys",...magicalElements].includes(e.element))effects.push({type:e.type,dice:e.dice.slice(),element:e.element});
+  else if(e.type==="extendCondition"&&Object.values(dischargeConditions).includes(e.condition)&&Number.isInteger(e.rounds)&&e.rounds>=1&&e.rounds<=5)effects.push({type:e.type,condition:e.condition,rounds:e.rounds});
+  else if(e.type==="negateHit"&&event.trigger==="onIncomingHit"&&event.hit===true)effects.push({type:e.type});
+  else return null;
+ }
+ if(!mechanicProc({eligible:true,chance:def.chance===undefined?1:def.chance},roll))return null;
+ return {effects};
+}
 function ownShieldNova({before=0,after=0,enemy=false,active=false,recursive=false,targets=0}={},roll=()=>1){
  return mechanicProc({eligible:before>0&&after===0&&enemy&&active&&!recursive&&targets>0,chance:.3},roll);
 }
@@ -623,5 +640,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
