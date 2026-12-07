@@ -55,6 +55,40 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   assert.ok(!requests.some(p=>p.startsWith("/assets/combat2/objects/")&&p!==MISSING),"no requests for pending sprites");
   assert.deepEqual(errors,[]);
   console.log(`PASS ${name} ${viewport.width}x${viewport.height} anchor box ${m.box.map(v=>v.toFixed(2))} foot ${m.foot.map(v=>v.toFixed(2))}`);
+
+  // Paket C: depth-sorted sprite layer outside clipped tiles (board mode).
+  const lay=await page.evaluate(({SPRITE,MISSING})=>{
+   const prod=globalThis.ValcrestCombatAssets;
+   globalThis.ValcrestCombatAssets={...prod,path:t=>["hay","oil","chandelier"].includes(t)?SPRITE:t==="bench"?MISSING:null};
+   const tiles=Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)}));
+   const arena={tiles,zones:[],objects:[{objectId:"hay",instanceId:"h1",x:1,y:1,hp:4,state:"intact"},{objectId:"bench",instanceId:"b1",x:2,y:2,hp:4,state:"intact"},{objectId:"crate",instanceId:"c1",x:3,y:3,hp:6,state:"intact"},{objectId:"oil",instanceId:"o1",x:0,y:4,hp:1,state:"intact"},{objectId:"chandelier",instanceId:"k1",x:4,y:0,hp:2,state:"intact"}]};
+   const before=JSON.stringify(arena);let cells="";
+   for(let y=0;y<5;y++)for(let x=0;x<5;x++)cells+=`<button class="gt" id="bt-${x}-${y}" data-x="${x}" data-y="${y}" style="left:${50+(x-y)*10}%;top:${(x+y)*9.25+9.25}%">${vcTerrainVisual("",x,y,null,true,arena,true)}</button>`;
+   let root=document.getElementById("layer-test");if(!root){root=document.createElement("div");root.id="layer-test";root.style.cssText="position:fixed;left:10px;top:120px;width:340px;z-index:99999";document.body.appendChild(root)}
+   root.innerHTML=`<div class="gb"><div class="gb-in">${cells}${vcC2SpriteLayer(arena)}</div></div>`;
+   globalThis.ValcrestCombatAssets=prod;
+   return {unchanged:JSON.stringify(arena)===before,sprites:[...root.querySelectorAll(".vc-c2-sprite")].map(e=>[e.dataset.c2Sprite,e.style.zIndex,e.className])};
+  },{SPRITE,MISSING});
+  assert.equal(lay.unchanged,true);
+  const z=Object.fromEntries(lay.sprites.map(([k,v])=>[k,+v]));
+  assert.equal(z["1-1-0"],12,"object depth z = 10+x+y");assert.equal(z["0-4-0"],2,"ground layer below tokens");assert.equal(z["4-0-0"],64,"overhead above tokens");
+  assert.ok(!lay.sprites.some(([k])=>k==="3-3-0"),"legacy crate not in sprite layer");
+  await page.waitForFunction(()=>{const i=document.querySelector('[data-c2-sprite="1-1-0"] img');return i&&i.complete&&i.naturalWidth>0});
+  const L=await page.evaluate(()=>{
+   const sp=document.querySelector('[data-c2-sprite="1-1-0"]'),img=sp.querySelector("img"),cell=document.getElementById("bt-1-1");
+   const r=img.getBoundingClientRect(),c=cell.getBoundingClientRect();const k=Math.min(r.width/img.naturalWidth,r.height/img.naturalHeight),cw=img.naturalWidth*k,ch=img.naturalHeight*k;
+   const foot=[r.left+(r.width-cw)/2+.5*cw-(c.left+c.width/2),r.top+(r.height-ch)/2+.84*ch-(c.top+c.height/2)];
+   const probe=[c.left+c.width/2,r.top+r.height*.3];const hit=document.elementFromPoint(probe[0],probe[1]);
+   const centreHit=document.elementFromPoint(c.left+c.width/2,c.top+c.height/2);
+   return {foot,overhang:r.top<c.top,inCellImg:!!cell.querySelector(".vc-c2-object img"),inCellFbHidden:cell.querySelector(".vc-c2-fallback")?.hidden,hitInLayer:!!hit?.closest(".vc-c2-sprites"),centre:centreHit?.closest(".gt")?.id};
+  });
+  assert.ok(Math.abs(L.foot[0])<1.5&&Math.abs(L.foot[1])<1.5,"layer foot on cell centre "+JSON.stringify(L));
+  assert.equal(L.overhang,true,"sprite may overhang the clipped tile");assert.equal(L.inCellImg,false,JSON.stringify(L));assert.equal(L.inCellFbHidden,true);
+  assert.equal(L.hitInLayer,false,"sprite never captures pointer "+JSON.stringify(L));assert.equal(L.centre,"bt-1-1","tile under sprite stays clickable");
+  await page.waitForFunction(()=>document.querySelector('[data-c2-sprite="2-2-0"]')?.hidden===true);
+  assert.equal(await page.evaluate(()=>{const f=document.querySelector('[data-c2-fb="2-2-0"]');return !!f&&!f.hidden}),true,"missing sprite shows in-cell fallback");
+  assert.deepEqual(errors,[]);
+  console.log(`PASS ${name} ${viewport.width}x${viewport.height} layer foot ${L.foot.map(v=>v.toFixed(2))}`);
   await context.close();
  }}finally{await browser.close()}
 }
