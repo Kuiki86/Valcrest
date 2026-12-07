@@ -108,7 +108,7 @@ function chronometricPlan({positive,negative,used=false,active=false}={}){
  return extend||shorten?{extend,shorten,cost:2}:null;
 }
 function activationPlan(ledger,{id,uid,round,cost=0,mana=0,root,manual=true,legal=true,cooldown=null}={}){
- if(!id||!uid||!root||!Number.isInteger(round)||round<1||!Number.isInteger(cost)||cost<0||!Number.isFinite(mana)||mana<cost||!manual||!legal)return null;
+ if(!id||!uid||!root||!Number.isInteger(round)||round<1||!Number.isInteger(cost)||cost<0||!resourceCostPlan({cost,available:mana})||!manual||!legal)return null;
  if(cooldown!==null&&(!Number.isInteger(cooldown)||cooldown<1))return null;
  const key=id+":"+uid,prev=ledger&&Object.prototype.hasOwnProperty.call(ledger,key)?ledger[key]:null;
  if(prev&&(cooldown===null||round-prev.round<cooldown||prev.roots.includes(root)))return null;
@@ -245,10 +245,24 @@ function hexCostPlan({cost,mana,charges=[],linked=false,closed=false,networkPaid
  };
  return (numeric&&!overloadUsed&&[50,75].includes(overload)&&mana>0?attempt(true):null)||attempt(false);
 }
+// Pure resource projection. Only the authoritative host commits the result.
+function resourceTransition(previous,{cost=0,gain=0,maximum=Infinity,minimum=0}={}){
+ if(!Number.isFinite(previous)||!Number.isFinite(cost)||cost<0||!Number.isFinite(gain)||gain<0||!Number.isFinite(minimum)||minimum<0||!(maximum===Infinity||Number.isFinite(maximum))||maximum<minimum||previous<minimum||previous>maximum||previous-cost<minimum)return null;
+ const paid=previous-cost,after=Math.min(maximum,paid+gain);
+ if(!Number.isFinite(after))return null;
+ return {before:previous,after,cost,gained:after-paid};
+}
+// Substitute charges before paying the residual resource cost.
+function resourceCostPlan({cost,available,substitutes=0,minimum=0}={}){
+ if(!Number.isFinite(cost)||cost<0||!Number.isInteger(substitutes)||substitutes<0)return null;
+ const used=Math.min(cost,substitutes),pay=cost-used;
+ const transition=resourceTransition(available,{cost:pay,minimum});
+ return transition?{pay,used,after:transition.after}:null;
+}
 function hexManaPlan(cost,mana,charges){
  if(!Number.isInteger(cost)||cost<0||!Number.isFinite(mana)||mana<0||!Array.isArray(charges)||charges.length>3||!charges.every(e=>magicalElements.includes(e)))return null;
- const used=Math.min(cost,charges.length),pay=cost-used;
- return mana>=pay?{pay,used,remaining:charges.slice(used)}:null;
+ const p=resourceCostPlan({cost,available:mana,substitutes:charges.length});
+ return p?{pay:p.pay,used:p.used,remaining:charges.slice(p.used)}:null;
 }
 
 
@@ -505,7 +519,7 @@ function conditionChanceBonus(items,key,element){return itemMechanicValue(items,
 // Explicit artifact activation contracts. No mutation during planning.
 function artifactActionPlan(id,{active=false,used=false,mana=0,legal=false,souls=0,full=false,wind=false}={}){
  const rules={C06:{cost:3,rounds:wind?3:2},C16:{cost:2},C17:{cost:3},C20:{cost:0,souls:5},D03:{cost:0}};
- const r=rules[id];if(!r||!active||used||!legal||!Number.isFinite(mana)||mana<r.cost)return null;
+ const r=rules[id];if(!r||!active||used||!legal||!resourceCostPlan({cost:r.cost,available:mana}))return null;
  if(id==="C20"&&souls!==5||id==="D03"&&!full)return null;
  return {...r,id};
 }
@@ -701,5 +715,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
