@@ -11,7 +11,9 @@ function planProduction({state={},action,recipe,available=0,capacity=0,outputId}
  }
  if(action==='collect'){
   if(stored<1||!state.harvestSupply||!outputId||!recipe.outputIds?.includes(outputId))return fail('no-output');
-  const qty=state.harvestSupply.outputs?state.harvestSupply.outputs[outputId]:stored;
+  const outputs=state.harvestSupply.outputs;
+  if(!state.seedReserved||!outputs||!Object.hasOwn(outputs,outputId))return fail('invalid-output');
+  const qty=outputs[outputId];
   if(!Number.isSafeInteger(qty)||qty<1)return fail('invalid-output');
   if(!Number.isSafeInteger(capacity)||capacity<qty)return fail('no-space');
   return {ok:true,state:{...state,stored:0,progress:0,seedReserved:false,harvestSupply:null},delta:[{id:outputId,qty}]};
