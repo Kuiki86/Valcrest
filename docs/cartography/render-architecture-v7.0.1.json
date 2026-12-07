@@ -1,0 +1,215 @@
+{
+  "version": "7.0.1",
+  "status": "design_draft",
+  "geometryReference": "city-gallery-regression-v6.9.25.html",
+  "baseGeometry": "city-gallery-offline-v6.9.html",
+  "rules": {
+    "preserveFootprints": true,
+    "preserveRoads": true,
+    "preserveAnchors": true,
+    "preserveDistrictBoundaries": true,
+    "technicalViewRetained": true,
+    "renderApproval": false,
+    "heights": "Use existing building metadata where available; proposed defaults require validation.",
+    "lighting": "Unified daylight direction across districts; warm windows and restrained cool Hextech accents.",
+    "projection": "Shared orthographic top-down projection and coordinate registration; no perspective distortion.",
+    "spoilers": "Gosse pre-civil-war; Hexgate unfinished."
+  },
+  "districts": [
+    {
+      "id": "MAP01",
+      "name": "Kronhügel",
+      "architecture": "Palaces, villas, formal gardens",
+      "materials": [
+        "light limestone",
+        "slate",
+        "gilded copper"
+      ],
+      "roofs": [
+        "hipped",
+        "mansard",
+        "domes"
+      ],
+      "density": "open",
+      "landmarks": [
+        "royal palace"
+      ],
+      "palette": [
+        "#D3C4A5",
+        "#6D7880",
+        "#B99A58"
+      ]
+    },
+    {
+      "id": "MAP02",
+      "name": "Arkanum",
+      "architecture": "Connected gothic academy, towers, enclosed galleries",
+      "materials": [
+        "dark stone",
+        "slate",
+        "blue glass"
+      ],
+      "roofs": [
+        "steep gables",
+        "spires"
+      ],
+      "density": "connected campus",
+      "landmarks": [
+        "academy complex"
+      ],
+      "palette": [
+        "#6B7484",
+        "#344656",
+        "#5DADC9"
+      ]
+    },
+    {
+      "id": "MAP03",
+      "name": "Hainmauer",
+      "architecture": "Garden buildings, greenhouses, ancient trees",
+      "materials": [
+        "mossy stone",
+        "wood",
+        "glass"
+      ],
+      "roofs": [
+        "gable",
+        "glass"
+      ],
+      "density": "garden-led",
+      "palette": [
+        "#73845C",
+        "#9A937A",
+        "#597C70"
+      ]
+    },
+    {
+      "id": "MAP04",
+      "name": "Kirchenbezirk",
+      "architecture": "Temples, cloisters, enclosed courtyards",
+      "materials": [
+        "sandstone",
+        "slate",
+        "bronze"
+      ],
+      "roofs": [
+        "steep gables",
+        "domes"
+      ],
+      "density": "courtyard clusters",
+      "palette": [
+        "#C4B28C",
+        "#686C75",
+        "#907A54"
+      ]
+    },
+    {
+      "id": "MAP05",
+      "name": "Steinbezirk",
+      "architecture": "Compact masonry perimeter blocks and rear courts",
+      "materials": [
+        "stone",
+        "plaster",
+        "terracotta"
+      ],
+      "roofs": [
+        "gable",
+        "hipped"
+      ],
+      "ordinaryBuildings": 650,
+      "density": "compact",
+      "palette": [
+        "#A89C89",
+        "#9F624A",
+        "#776A5D"
+      ]
+    },
+    {
+      "id": "MAP06",
+      "name": "Gildenring",
+      "architecture": "Merchant houses, guild halls, inner and outer road rings",
+      "materials": [
+        "timber",
+        "plaster",
+        "tile"
+      ],
+      "roofs": [
+        "stepped gables",
+        "gable"
+      ],
+      "ordinaryBuildings": 550,
+      "density": "compact ring blocks",
+      "palette": [
+        "#C5AD82",
+        "#694D3C",
+        "#945E48"
+      ]
+    },
+    {
+      "id": "MAP07",
+      "name": "Messingviertel",
+      "architecture": "Factories, power plants, exposed conduits",
+      "materials": [
+        "brick",
+        "brass",
+        "iron"
+      ],
+      "roofs": [
+        "sawtooth",
+        "industrial gable",
+        "flat"
+      ],
+      "ordinaryBuildings": 220,
+      "density": "industrial",
+      "landmarks": [
+        "unfinished Hexgate tower and airship port; planned final height 100 m, not completed in part one"
+      ],
+      "palette": [
+        "#82564A",
+        "#B08B50",
+        "#4B6269"
+      ]
+    },
+    {
+      "id": "MAP08",
+      "name": "Gosse",
+      "architecture": "Stacked irregular homes, narrow alleys and timber walkways",
+      "materials": [
+        "weathered timber",
+        "patched masonry",
+        "scrap metal"
+      ],
+      "roofs": [
+        "irregular gable",
+        "lean-to"
+      ],
+      "ordinaryBuildings": 800,
+      "density": "very dense",
+      "palette": [
+        "#77634D",
+        "#8C7461",
+        "#56594E"
+      ]
+    },
+    {
+      "id": "MAP09",
+      "name": "Hafen",
+      "architecture": "Royal berths, fishing quays, warehouses and shipyards",
+      "materials": [
+        "stone",
+        "timber",
+        "slate"
+      ],
+      "roofs": [
+        "long gable",
+        "hipped"
+      ],
+      "density": "quay clusters",
+      "palette": [
+        "#8C8372",
+        "#6B5240",
+        "#466D79"
+      ]
+    }
+  ]
+}
