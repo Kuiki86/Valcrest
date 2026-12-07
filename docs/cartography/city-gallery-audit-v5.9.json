@@ -1,0 +1,83 @@
+{
+  "version": "5.9",
+  "status": "static_checks_only",
+  "reports": [
+    {
+      "id": "MAP01",
+      "path": "map01-palace-roofscape-v5.5.html",
+      "sha": "c949d75bba7f3fb64e47b24e96f0294985660d90",
+      "clipVerified": true,
+      "duplicateAttributeTags": 0,
+      "svgChars": 37035
+    },
+    {
+      "id": "MAP02",
+      "path": "map02-academy-roofscape-v5.5.html",
+      "sha": "e0bc0a9fc3f1e3e90f22a6f686aae33050f44723",
+      "clipVerified": true,
+      "duplicateAttributeTags": 0,
+      "svgChars": 38672
+    },
+    {
+      "id": "MAP03",
+      "path": "map03-natural-roofscape-v5.5.html",
+      "sha": "34e19c1263e81e5254b5f5bd47ea51777f439799",
+      "clipVerified": true,
+      "duplicateAttributeTags": 0,
+      "svgChars": 45148
+    },
+    {
+      "id": "MAP04",
+      "path": "map04-sacred-roofscape-v5.5.html",
+      "sha": "001155951748277faa9f95387e08c7f3797eda75",
+      "clipVerified": true,
+      "duplicateAttributeTags": 0,
+      "svgChars": 65557
+    },
+    {
+      "id": "MAP05",
+      "path": "map05-stone-roofscape-v5.2.html",
+      "sha": "5e85c6faac5e700bd08e646af3c4ba58137a1eb9",
+      "clipVerified": true,
+      "duplicateAttributeTags": 0,
+      "svgChars": 358144
+    },
+    {
+      "id": "MAP06",
+      "path": "map06-guild-roofscape-v5.2.html",
+      "sha": "0ce4fbb5f6de96716261fb78a25ce108f66e5ae8",
+      "clipVerified": true,
+      "duplicateAttributeTags": 0,
+      "svgChars": 358443
+    },
+    {
+      "id": "MAP07",
+      "path": "map07-industrial-roofscape-v5.3.html",
+      "sha": "a0b601896a6ecb40c5af10c862e6094581e89f46",
+      "clipVerified": true,
+      "duplicateAttributeTags": 0,
+      "svgChars": 317425
+    },
+    {
+      "id": "MAP08",
+      "path": "map08-slum-roofscape-v5.3.html",
+      "sha": "e12248a0bef70f442118d923bc590bba23a8264e",
+      "clipVerified": true,
+      "duplicateAttributeTags": 0,
+      "svgChars": 364526
+    },
+    {
+      "id": "MAP09",
+      "path": "map09-maritime-roofscape-v5.4.html",
+      "sha": "3a8bdb9e54929e8d980e602653a26466e54d6fab",
+      "clipVerified": true,
+      "duplicateAttributeTags": 0,
+      "svgChars": 538247
+    }
+  ],
+  "notes": [
+    "Original SVG loaded without redraw; anchor layer hidden.",
+    "Browser and Pages deployment not verified.",
+    "Special tower collision screen and removal of old wall candidates still open."
+  ]
+}
