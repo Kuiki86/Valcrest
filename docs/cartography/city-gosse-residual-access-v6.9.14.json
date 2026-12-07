@@ -1,0 +1,52 @@
+{
+  "version": "V6.9.14",
+  "method": "Center-to-centerline distance, 3m per map unit; includes unapproved candidates, not actual walking access.",
+  "remaining": [
+    {
+      "id": "GOS-V66-B149",
+      "p": [
+        166.53139,
+        848.56906
+      ],
+      "distanceM": 65.4,
+      "nearest": "ZA-gosse-2 alley"
+    },
+    {
+      "id": "GOS-V674-B025",
+      "p": [
+        175.86747,
+        845.65993
+      ],
+      "distanceM": 65.4,
+      "nearest": "ZA-gosse-2 alley"
+    },
+    {
+      "id": "GOS-V674-B027",
+      "p": [
+        173.47981,
+        846.40093
+      ],
+      "distanceM": 65.4,
+      "nearest": "ZA-gosse-2 alley"
+    },
+    {
+      "id": "GOS-V674-B030",
+      "p": [
+        184.91094,
+        797.20195
+      ],
+      "distanceM": 65.4,
+      "nearest": "ZA-gosse-2 alley"
+    },
+    {
+      "id": "GOS-V674-B032",
+      "p": [
+        182.52328,
+        797.94295
+      ],
+      "distanceM": 65.4,
+      "nearest": "ZA-gosse-2 alley"
+    }
+  ],
+  "navigationApproved": false
+}
