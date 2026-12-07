@@ -14,16 +14,23 @@ if(out.state==="burning")out.state=out.hp===0?"ash":"charred";
 if(out.state==="wet"||out.state==="frozen")out.state="intact";
 return out;
 }
-function capture(arena){
+function capture(arena,now,previous){
 if(!validLocation(arena?.locationId)||!Number.isInteger(arena.seed)||!Array.isArray(arena.objects)||!Array.isArray(arena.tiles)||!arena.tiles.length)return null;
 const size=Math.max(...arena.tiles.map(t=>Math.max(t.x,t.y)))+1;
 if(!Number.isInteger(size)||size<3||size>30)return null;
 const seen=new Set(),objects=[];
 for(const o of arena.objects){const v=clean(o);if(!v||v.x>=size||v.y>=size||seen.has(v.instanceId))continue;seen.add(v.instanceId);objects.push(v);}
-return {version:1,locationId:arena.locationId,seed:arena.seed,size,objects};
+const result={version:1,locationId:arena.locationId,seed:arena.seed,size,objects};
+if(Number.isFinite(now)&&now>=0){
+result.updatedAt=now;
+const old=new Map((previous?.objects||[]).map(o=>[o.instanceId,o]));
+result.changedAt={};
+for(const o of objects){const prior=old.get(o.instanceId),stamp=previous?.changedAt?.[o.instanceId];result.changedAt[o.instanceId]=prior&&JSON.stringify(prior)===JSON.stringify(o)&&Number.isFinite(stamp)&&stamp<=now?stamp:now;}
 }
-function store(previous,arena){
-const snapshot=capture(arena);if(!snapshot)return previous||{};
+return result;
+}
+function store(previous,arena,now){
+const snapshot=capture(arena,now,previous?.[arena?.locationId]);if(!snapshot)return previous||{};
 return {...previous,[snapshot.locationId]:snapshot};
 }
 function restore(previous,arena){
@@ -56,5 +63,21 @@ if(!placed)return null;
 }
 return {arena:{...restored,tiles:restored.tiles.map(t=>({...t,spawn:used.has(key(t.x,t.y))}))},positions};
 }
-return Object.freeze({capture,store,restore,planEncounter});
+// Only explicitly maintained sites may recover. Natural and quest objects are excluded.
+const repairMinutes=Object.freeze({crate:2880,barrel:2880,lantern:2880,generator:4320,stall:7200,bench:2880,table:2880,cart:4320,workbench:4320});
+function repair(previous,locationId,now,{maintained=false}={}){
+if(!maintained||!validLocation(locationId)||!Number.isFinite(now)||!Object.hasOwn(previous||{},locationId))return previous;
+const s=previous[locationId];if(s?.version!==1||!Array.isArray(s.objects)||!s.changedAt)return previous;
+let changed=false;const stamps={...s.changedAt};
+const objects=s.objects.map(o=>{
+const spec=E.objects[o.objectId],delay=repairMinutes[o.objectId],since=stamps[o.instanceId];
+if(!spec||!Object.hasOwn(repairMinutes,o.objectId)||!Number.isFinite(since)||now-since<delay)return o;
+if(o.state==="intact"&&o.hp===spec.hp&&o.disabled!==true&&o.lit!==false)return o;
+const fixed={...o,hp:spec.hp,state:"intact"};if(o.disabled===true)fixed.disabled=false;if(o.objectId==="lantern")fixed.lit=true;
+if(JSON.stringify(fixed)===JSON.stringify(o))return o;
+changed=true;stamps[o.instanceId]=now;return fixed;
+});
+return changed?{...previous,[locationId]:{...s,objects,changedAt:stamps,updatedAt:now}}:previous;
+}
+return Object.freeze({capture,store,restore,planEncounter,repair,repairMinutes});
 });
