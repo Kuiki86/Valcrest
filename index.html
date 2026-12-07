@@ -2161,6 +2161,18 @@ function bestRumour(){if(!bestOn())return null;S.bestR=S.bestR||{};const w=Math.
  if(Math.random()>=.2){S.bestR.r=0;return null}const id=pool[Math.floor(Math.random()*pool.length)];bestE(id).ph=0;S.bestR.r=id;return id}
 function bestAccept(id,n){const e=(S.best||{})[id];if(!bestOn()||!e||e.out||e.ph<0||e.auf)return'Kein offener Fall.';const np=S.npcs&&S.npcs[n];if(!np)return'Auftraggeber unbekannt.';
  const band=e.band!=null?e.band:monBand(H().level),pay=MONBAND[band][5];if(np.budget!=null&&np.budget-(np.resv||0)<pay)return'Der Auftraggeber kann den Lohn nicht aufbringen.';e.band=band;np.resv=(np.resv||0)+pay;e.auf={n,pay};return null}
+// Only registered bestiary encounters provide an authoritative creature type here.
+function rc11CreatureIdentity(enemy){
+ if(!enemy||typeof enemy.id!=='string'||!enemy.id||typeof enemy.mon!=='string'||!Object.prototype.hasOwnProperty.call(MON,enemy.mon))return null;
+ const c=C();if(!c||!c.en.includes(enemy)||c.bestId!==enemy.mon)return null;
+ return {creatureType:enemy.mon,targetId:enemy.id};
+}
+function rc11CreatureBonus(enemy){
+ const rc=globalThis.VC_RC11,identity=rc11CreatureIdentity(enemy);
+ if(!rc?.monsterHunterBonus||!identity)return {conditionResistance:0,damagePct:0};
+ const state=rc11KnowledgeSync();
+ return rc.monsterHunterBonus(S.inv.items,{...identity,knownTypes:state.creature,knownWeaknessTargets:state.weakness});
+}
 function bestFight(id){const e=(S.best||{})[id];if(!bestOn()||!e||e.out||e.ph<2)return'Die Begegnung steht noch nicht an.';if(C())return'Bereits im Kampf.';if(e.band==null)e.band=monBand(H().level);
  if(e.ph<3)e.ph=3;startCombat([{name:MON[id].n,level:H().level,tier:'elite',element:MONS[id][7]}]);const c=C(),x=c.en[0],st=monStats(id,e.band);
  if(e.hpLeft)x.hp=Math.min(e.hpLeft,st.hp);else x.hp=st.hp;x.max=st.hp;x.ac=st.ac;x.atk=st.atk;x.dmg=st.dmg;x.db=st.db;x.el=st.el;x.mon=id;c.bestId=id;monSetup(c,x,e.band);return null}
