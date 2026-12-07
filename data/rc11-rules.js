@@ -227,7 +227,7 @@ function runeConditionBonus(id,key){return id==="sonnenfeuer"&&key==="burning"?.
 // Pure movement/reaction eligibility; no RNG on invalid actions.
 function forcedMovePlan({legal=false,resist=false,anchor=false,used=false,mana=0}={},roll=()=>1){
  if(!legal)return {move:false,reason:"illegal",cost:0};
- if(resist&&roll()<.15)return {move:false,reason:"resist",cost:0};
+ if(mechanicProc({eligible:resist,chance:.15},roll))return {move:false,reason:"resist",cost:0};
  if(anchor&&!used&&mana>=1)return {move:false,reason:"anchor",cost:1};
  return {move:true,reason:null,cost:0};
 }
@@ -471,13 +471,13 @@ function lethalArtifactPlan({active=false,charged=false,used=false,lethal=false,
 function legendaryHitPlan(id,state={},ctx={},random=Math.random){
  if(!ctx.manual||!ctx.hit)return null;
  const n=Math.max(0,Math.trunc(Number(state.charge)||0)),out={charge:n,extra:[],condition:null,echo:0};
- if(id==="IX-F01"){out.charge=state.target===ctx.target?Math.min(3,n+1):1;out.target=ctx.target;if(state.target===ctx.target&&n===3&&random()<.05)out.fear=true;}
- if(id==="IX-F02"){if(ctx.poisoned&&ctx.bleeding)out.extra.push({element:"schatten",dice:[1,4]});if(ctx.crit&&ctx.poisoned&&random()<.1)out.extendPoison=true;}
- if(id==="IX-F03"){out.charge=Math.min(3,n+(ctx.coil&&random()<.15?2:1));if(out.charge===3){out.charge=0;out.extra.push({element:"blitz",dice:[2,6]});out.splash={element:"blitz",dice:[1,4]};if(random()<.2)out.condition="stunned";}if(ctx.heart&&random()<.05)out.condition="stunned";}
+ if(id==="IX-F01"){out.charge=state.target===ctx.target?Math.min(3,n+1):1;out.target=ctx.target;if(mechanicProc({eligible:state.target===ctx.target&&n===3,chance:.05},random))out.fear=true;}
+ if(id==="IX-F02"){if(ctx.poisoned&&ctx.bleeding)out.extra.push({element:"schatten",dice:[1,4]});if(mechanicProc({eligible:ctx.crit&&ctx.poisoned,chance:.1},random))out.extendPoison=true;}
+ if(id==="IX-F03"){out.charge=Math.min(3,n+(mechanicProc({eligible:ctx.coil,chance:.15},random)?2:1));if(out.charge===3){out.charge=0;out.extra.push({element:"blitz",dice:[2,6]});out.splash={element:"blitz",dice:[1,4]};if(mechanicProc({eligible:true,chance:.2},random))out.condition="stunned";}if(mechanicProc({eligible:ctx.heart,chance:.05},random))out.condition="stunned";}
  if(id==="IX-F04")out.charge=0;
  if(id==="IX-F07"&&ctx.approached)out.extra.push({element:"phys",dice:[1,6]});
  if(id==="IX-F08"&&ctx.killed&&ctx.eligible)out.charge=Math.min(5,n+1);
- if(id==="IX-F10"&&ctx.loss>0&&random()<(ctx.chrono?.15:.1))out.echo=Math.round(ctx.loss/2);
+ if(id==="IX-F10"&&mechanicProc({eligible:ctx.loss>0,chance:ctx.chrono?.15:.1},random))out.echo=Math.round(ctx.loss/2);
  if(id==="IX-F11")out.charge=0;
  return out;
 }
