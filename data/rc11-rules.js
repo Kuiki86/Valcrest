@@ -385,11 +385,34 @@ function c24Pair(items,w,h){
  for(const [u,v] of ports){if(!u||!v||u.uid===v.uid)continue;const k=category(u);if(k&&k===category(v))return {category:k,uids:[u.uid,v.uid],pct:k==="werkzeug"?0:10,probe:k==="werkzeug"?1:0};}
  return null;
 }
+// Declarative geometry effects: placed instances, distinct sources, bounded numeric output.
+const geometryEffectDefinitions=Object.freeze([
+ Object.freeze({source:"IX-C05",mode:"orthogonal",maxCount:0,base:10,stat:"elPct",key:"leere"}),
+ Object.freeze({source:"IX-C07",mode:"orthogonal",filter:Object.freeze({kind:Object.freeze(["waffe","foliant"]),element:"feuer"}),minCount:1,base:5,stat:"elPct",key:"feuer"}),
+ Object.freeze({source:"IX-C09",mode:"orthogonal",filter:Object.freeze({element:"natur"}),distinctBy:"def",perCount:2,cap:8,stat:"hp"})
+]);
+function geometryEffectPlan(items,definitions=geometryEffectDefinitions){
+ const p=[...new Map((Array.isArray(items)?items:[]).filter(i=>i&&i.placed===true&&typeof i.uid==="string"&&cells(i).length).map(i=>[i.uid,i])).values()],out=[];
+ for(const d of Array.isArray(definitions)?definitions:[]){
+  if(!d||!["orthogonal","diagonal","all"].includes(d.mode)||!["elPct","hp","mana","ac","init","condRes"].includes(d.stat))continue;
+  if(d.stat==="elPct"&&!magicalElements.includes(d.key))continue;
+  const source=p.find(i=>i.def===d.source);if(!source)continue;
+  const filter=d.filter??{};if(!filter||typeof filter!=="object"||Array.isArray(filter)||Object.keys(filter).some(k=>!["kind","element","def","rarity"].includes(k)))continue;
+  const matches=p.filter(i=>inventoryAdjacent(source,i,d.mode)&&Object.entries(filter).every(([k,v])=>{const actual=k==="element"?(i.gemElement||i.element):i[k];return Array.isArray(v)?v.includes(actual):v===actual;}));
+  if(d.distinctBy!==undefined&&!["def","uid","element","kind"].includes(d.distinctBy))continue;
+  const count=d.distinctBy?new Set(matches.map(i=>d.distinctBy==="element"?(i.gemElement||i.element):i[d.distinctBy])).size:matches.length;
+  const min=d.minCount??0,max=d.maxCount??Infinity,base=d.base??0,per=d.perCount??0,cap=d.cap??Infinity;
+  if(!Number.isInteger(min)||min<0||!(max===Infinity||Number.isInteger(max)&&max>=min)||!Number.isFinite(base)||!Number.isFinite(per)||!(cap===Infinity||Number.isFinite(cap)&&cap>=0)||count<min||count>max)continue;
+  const value=Math.min(cap,base+per*count);if(Number.isFinite(value)&&value!==0)out.push({source:d.source,stat:d.stat,key:d.key,value});
+ }
+ return out;
+}
 function inventorySynergies(items,w,h){
  const out={fx:{mana:0,init:0,ac:0,hp:0,goldPct:0,lootLuck:0,condRes:0,elPct:{},elRes:{},shieldStart:0},weaponFlat:{},flags:{}};
  const p=(items||[]).filter(i=>i&&i.placed===true&&typeof i.uid==="string"&&cells(i).length);
  const unique=[...new Map(p.map(i=>[i.uid,i])).values()],f=out.fx;
  const addEl=(e,n)=>f.elPct[e]=(f.elPct[e]||0)+n;
+ for(const e of geometryEffectPlan(unique)){if(e.stat==="elPct")addEl(e.key,e.value);else f[e.stat]+=e.value;}
  const b03=b03Ports(unique);f.mana+=b03.mana;out.flags.b03Ports=b03.ports;out.flags.b03Mana=b03.mana;out.flags.b03ModulePct=b03.pct;
  const occ=new Set(unique.flatMap(cells).map(([x,y])=>x+","+y));
  const orthEmpty=i=>freeNeighborCells(i,unique,w,h,"orthogonal").length;
@@ -401,9 +424,9 @@ function inventorySynergies(items,w,h){
   const cs=cells(i),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]),lx=Math.min(...xs),hx=Math.max(...xs),ly=Math.min(...ys),hy=Math.max(...ys);
   const at=(x,y)=>unique.find(j=>j!==i&&cells(j).some(([a,b])=>a===x&&b===y));
   const geometry=footprintPorts(i),ports=geometry.corners;
-  if(id==="C05"&&!nb.length)addEl("leere",10);
-  if(id==="C07"&&nb.some(j=>["waffe","foliant"].includes(j.kind)&&element(j)==="feuer"))addEl("feuer",5);
-  if(id==="C09")f.hp+=Math.min(8,2*new Set(nb.filter(j=>element(j)==="natur").map(j=>j.def)).size);
+
+
+
   if(id==="C18"&&new Set(nb.filter(magic).map(element)).size>=4){f.elRes.arkan=(f.elRes.arkan||0)+10;f.elRes.leere=(f.elRes.leere||0)+10;}
   if(id==="C21"){const js=[...new Set(ports.map(([x,y])=>at(x,y)).filter(j=>j&&magic(j)))];for(const j of js)addEl(element(j),5);if(js.length===4&&new Set(js.map(element)).size===4){f.mana+=3;f.condRes+=5;out.flags.c21Combo=10;}}
   if(id==="C22"){const match=([a,b])=>a&&b&&a!==b&&magic(a)&&magic(b)&&element(a)===element(b);const horizontal=geometry.horizontal.map(pair=>pair.map(p=>at(...p))).find(match);const vertical=geometry.vertical.map(pair=>pair.map(p=>at(...p))).find(match);if(horizontal){const el=element(horizontal[0]);addEl(el,10);f.elRes[el]=(f.elRes[el]||0)+10;if(vertical&&new Set([...horizontal,...vertical]).size===4)f.mana+=2;}}
@@ -775,5 +798,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintParity,inventoryNetwork,inventoryPosition,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintParity,geometryEffectDefinitions,geometryEffectPlan,inventoryNetwork,inventoryPosition,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
