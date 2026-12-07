@@ -14,18 +14,18 @@ function create(){return {next:1,entries:[]};}
 function route(ledger,{after=0,allowAI=true,maxEvents=24}={}){if(!Number.isSafeInteger(after)||after<0||!Number.isInteger(maxEvents)||maxEvents<1||maxEvents>100)throw Error("Invalid narrative options");const fresh=ledger.entries.filter(e=>e.q>after);const story=fresh.some(e=>e.l===2);const local=fresh.filter(e=>e.l===1).map(e=>{const variants=text[e.k]||["Die Umgebung verändert sich."];return {q:e.q,text:variants[e.q%variants.length]};});const relevant=fresh.filter(e=>e.l>0);const selected=relevant.filter(e=>e.l===2).concat(relevant.filter(e=>e.l===1).slice().reverse()).slice(0,maxEvents).sort((a,b)=>a.q-b.q);return {level:story&&allowAI?2:local.length||story?1:0,requestAI:story&&allowAI,local,delta:story&&allowAI?{v:1,e:selected.map(({l,...e})=>e),omitted:relevant.length-selected.length}:null,cursor:fresh.length?fresh[fresh.length-1].q:after,requiresStoryFallback:story&&!allowAI};}
 // Compact, authoritative highlights for a single post-combat narrative request.
 // Resolved action highlights are kept apart from repetitive environment logs.
-function priority(e){if(e.kind==="enemy"&&e.mode==="power"&&e.ability&&["hit","blocked","miss","critical","dodge"].includes(e.result))return 4;return ["defeated","phase","backfire","enemyHeal","reinforce","split","eject","surrender","escape"].includes(e.result)?3:["critical","heal","shield","haste","surge","persist","deflect","levitate","chargeAttack","dodge","rage","corrode","poison","ambush"].includes(e.result)?2:1;}
+function priority(e){if(e.result==="rescue")return 5;if(e.kind==="enemy"&&e.mode==="power"&&e.ability&&["hit","blocked","miss","critical","dodge"].includes(e.result))return 4;return ["defeated","phase","backfire","enemyHeal","reflect","counter","nova","reinforce","split","eject","surrender","escape"].includes(e.result)?3:["critical","heal","shield","haste","surge","persist","deflect","levitate","chargeAttack","dodge","rage","corrode","poison","ambush"].includes(e.result)?2:1;}
 function selectActions(entries,max=12){
  const list=Array.isArray(entries)?entries:[];
  return list.map((e,i)=>({e,i})).sort((a,b)=>priority(b.e)-priority(a.e)||b.i-a.i).slice(0,max).sort((a,b)=>a.i-b.i).map(v=>v.e);
 }
 function actionHighlights(previous,event){
  const list=Array.isArray(previous)?previous:[];
- if(!event||!["weapon","spell","enemy"].includes(event.kind)||!["hit","miss","critical","defeated","blocked","heal","shield","levitate","deflect","haste","coat","trap","persist","delayed","backfire","fizzle","enemyHeal","surge","phase","reinforce","chargeAttack","dodge","split","eject","surrender","escape","rage","corrode","poison","ambush"].includes(event.result))return list;
+ if(!event||!["weapon","spell","enemy","artifact"].includes(event.kind)||!["hit","miss","critical","defeated","blocked","heal","shield","levitate","deflect","haste","coat","trap","persist","delayed","backfire","fizzle","enemyHeal","surge","phase","reinforce","chargeAttack","dodge","split","eject","surrender","escape","rage","corrode","poison","ambush","rescue","reflect","counter","nova","absorb"].includes(event.result))return list;
  const clean=v=>typeof v==="string"?v.replace(/[\u0000-\u001f\u007f]/g," ").slice(0,100):"";
  const e={kind:event.kind,name:clean(event.name),element:clean(event.element),target:clean(event.target),result:event.result};if(event.kind==="enemy"&&["melee","ranged","power"].includes(event.mode))e.mode=event.mode;
  if(!e.name)return list;
- if(event.kind==="enemy"&&typeof event.ability==="string"&&event.ability)e.ability=clean(event.ability);
+ if(["enemy","artifact","weapon"].includes(event.kind)&&typeof event.ability==="string"&&event.ability)e.ability=clean(event.ability);
  const id=v=>JSON.stringify([v.kind,v.name,v.element,v.target,v.result,v.mode,v.ability]);
  const next=list.filter(v=>id(v)!==id(e));
  next.push(e);
