@@ -22,3 +22,25 @@ assert.equal(T.interval({x:0,y:0},{x:2,y:2},1,0),null);
 assert.throws(()=>T.preview({attacker:a,target:a}));
 for(let x=1;x<6;x++)for(let y=0;y<5;y++){const objects=[o("crate",x,y)];assert.equal(p(objects).attackPenalty,T.preview({attacker:b,target:a,objects}).attackPenalty);}
 console.log("Tactical geometry tests passed");
+
+const dark={lighting:{"6,2":{dark:true}}};
+assert.equal(p([],{visibility:dark}).attackPenalty,2);
+assert.equal(p([],{visibility:{...dark,darkvision:true}}).attackPenalty,0);
+assert.equal(p([],{visibility:{lighting:{"6,2":{dark:false}}}}).attackPenalty,0);
+assert.equal(p([],{target:{x:1,y:2},visibility:{lighting:{"1,2":{dark:true}}}}).attackPenalty,0);
+const fog={weather:{exposed:true,weather:"nebel"}};
+assert.equal(p([],{visibility:fog}).attackPenalty,4);
+assert.equal(p([],{target:{x:3,y:2},visibility:fog}).attackPenalty,2);
+assert.equal(p([],{target:{x:2,y:2},visibility:fog}).attackPenalty,0);
+assert.equal(p([],{visibility:{weather:{exposed:false,weather:"nebel"}}}).attackPenalty,0);
+assert.equal(p([],{visibility:{...fog,...dark}}).attackPenalty,4);
+assert.equal(p([o("crate")],{visibility:{...fog,...dark}}).attackPenalty,4);
+assert.equal(p([o("wall")],{visibility:fog}).blocked,true);
+for(const type of ["smoke","steam"]){
+for(const x of [0,3,6])assert.equal(p([],{visibility:{zones:[{x,y:2,type,duration:1}]}}).attackPenalty,2);
+assert.equal(p([],{visibility:{zones:[{x:3,y:2,type,duration:0}]}}).attackPenalty,0);
+}
+assert.equal(p([],{mode:"spell",visibility:dark}).attackPenalty,2);
+assert.equal(p([],{mode:"melee",visibility:dark}).attackPenalty,0);
+assert.equal(p([],{mode:"area",visibility:fog}).attackPenalty,null);
+console.log("Visibility regression: darkness, darkvision, fog, zones and stacking passed");
