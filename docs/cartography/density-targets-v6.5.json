@@ -1,20 +1,22 @@
 {
-  "version": "V6.5",
+  "version": "V6.7.1",
   "status": "planning-targets",
   "districts": [
     {
       "id": "MAP08",
       "name": "Gosse",
-      "source": "map08-street-web-v6.3.html",
+      "source": "map08-density-v6.6.html",
       "baselineGeneric": 206,
-      "targetGeneric": 412
+      "targetGeneric": 800,
+      "previousTargetGeneric": 412,
+      "currentGeneric": 411
     },
     {
       "id": "MAP06",
       "name": "Gildenring",
-      "source": "map06-double-ring-v6.5.html",
+      "source": "map06-double-ring-v6.5.3.html",
       "baselineGeneric": 192,
-      "targetGeneric": 384,
+      "targetGeneric": 550,
       "ringRoads": [
         {
           "id": "GIL-RING-OUTER",
@@ -26,14 +28,18 @@
           "widthM": 7.5,
           "closed": true
         }
-      ]
+      ],
+      "previousTargetGeneric": 384,
+      "currentGeneric": 384
     },
     {
       "id": "MAP05",
       "name": "Steinbezirk",
-      "source": "map05-stone-roofscape-v5.2.html",
+      "source": "map05-density-v6.7.html",
       "baselineGeneric": 216,
-      "targetGeneric": 432
+      "targetGeneric": 650,
+      "previousTargetGeneric": 432,
+      "currentGeneric": 432
     }
   ],
   "constraints": [
@@ -42,7 +48,10 @@
     "Resolve ring collisions before building infill",
     "Use compact irregular street-facing blocks with smaller plots and rear houses",
     "Do not count special buildings toward generic targets",
-    "No navigation or render approval before geometric and visual checks"
+    "No navigation or render approval before geometric and visual checks",
+    "Use full block reparcellation when simple infill cannot achieve target; preserve actual street clearances and named site footprints",
+    "Do not force overlapping footprints or count multiple floors as separate buildings",
+    "Retain both closed Gildenring rings and eight radial links"
   ],
   "reference": "Oldenburg historic core and modern Wallring; two rings are a Valcrest-specific adaptation",
   "scaleMPerUnit": 3
