@@ -70,3 +70,32 @@ A.ok(chosen.some(e=>e.name==="Funke 29"));
 A.deepEqual(N.selectActions(null),[]);
 for(const effect of ["heal","shield","levitate","deflect","haste","coat","trap","persist","delayed","backfire","fizzle","enemyHeal","surge","miss","blocked"])A.ok(host.includes("mark('"+effect+"'"),effect);
 console.log("Resolved magic and priority-based finale selection passed");
+
+const hostile={narration:"Der Kampf ist vorbei.",options:[{text:"Mit dem Wächter sprechen",check:{dc:30},gold:999},"Weitergehen"],gold:1000,geld:{gold:1000},hp:15,mana:5,loot:[{type:"beliebig"}],combat:{name:"Neuer Gegner"},quest:{done:"q"},xp:500,auftrag:{id:"a"},npcs:[{name:"Wächter",rel:20}],loc:"hain",minuten:60,check:{dc:10},unknownEffect:true};
+const hostileSnapshot=JSON.stringify(hostile);
+A.deepEqual(N.narrativeOnly(hostile),{narration:"Der Kampf ist vorbei.",options:["Mit dem Wächter sprechen","Weitergehen"]});
+A.equal(JSON.stringify(hostile),hostileSnapshot);
+A.deepEqual(N.narrativeOnly(null),{narration:"",options:[]});
+for(const kind of ["combatEnd","fled","duel","parley","surrender","survived"])A.equal(N.isFinaleAction({kind}),true);
+A.equal(N.isFinaleAction({kind:"wake",combatFinale:{actions:[]}}),true);
+A.equal(N.isFinaleAction({kind:"wake"}),false);
+A.equal(N.isFinaleAction({kind:"free"}),false);
+let enemyEvents=[];
+for(const mode of ["melee","ranged","power"])enemyEvents=N.actionHighlights(enemyEvents,{kind:"enemy",name:"Wächter",element:"phys",target:"Held",result:"hit",mode});
+A.equal(enemyEvents.length,3);
+enemyEvents=N.actionHighlights(enemyEvents,{kind:"enemy",name:"Wächter",result:"reinforce"});
+A.ok(N.selectActions(enemyEvents,1).some(e=>e.result==="reinforce"));
+const applyStart=host.indexOf("function applyEffects(j,e,a){");
+const applyEnd=host.indexOf("let nclEchoQuest=null;",applyStart);
+A.ok(applyStart>=0&&applyEnd>applyStart);
+const guard=new Function("S","globalThis","j","e","a",host.slice(applyStart,applyEnd)+"throw Error('regular effect path');} return applyEffects(j,e,a);");
+for(const kind of ["combatEnd","fled","duel","parley","surrender","survived","wake"]){
+ const S={hero:{hp:3,mana:2,cu:17},inv:{items:[]},combat:null,pending:{old:true},opts:[]};
+ const before=JSON.stringify({hero:S.hero,inv:S.inv,combat:S.combat});
+ guard(S,{ValcrestCombatNarration:N},hostile,{chips:[]},{kind,combatFinale:{}});
+ A.equal(JSON.stringify({hero:S.hero,inv:S.inv,combat:S.combat}),before);
+ A.equal(S.pending,null);
+ A.deepEqual(S.opts,[{t:"Mit dem Wächter sprechen",c:null,lock:null},{t:"Weitergehen",c:null,lock:null}]);
+}
+A.throws(()=>guard({}, {ValcrestCombatNarration:N},hostile,{}, {kind:"free"}),/regular effect path/);
+console.log("Finale authority guard, malicious effects and enemy mode regression passed");
