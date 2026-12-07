@@ -1,7 +1,7 @@
 /* Compact, versioned location snapshots; never persist transient hazards or combatants. */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory(require("./combat-environment.js"));else root.ValcrestEnvironmentPersistence=factory(root.ValcrestEnvironment);})(typeof globalThis!=="undefined"?globalThis:this,function(E){
 "use strict";
-const fields=["instanceId","objectId","x","y","hp","state","lit","disabled","contents","orientation","lightColor","fireColor","coverOverride"];
+const fields=["hidden","discovered","instanceId","objectId","x","y","hp","state","lit","disabled","contents","orientation","lightColor","fireColor","coverOverride"];
 const states=new Set(["intact","damaged","destroyed","ash","charred","burning","wet","frozen","broken","overturned"]);
 const key=(x,y)=>x+","+y;
 function validLocation(id){return typeof id==="string"&&/^[A-Z]{3}-[0-9]{3}$/.test(id);}
@@ -89,5 +89,18 @@ if(abandonedOverrides.has(place.id)||/verlassen|ruine|verschütt|zerstört/i.tes
 if(maintainedOverrides.has(place.id))return true;
 return ["kronhuegel","arkanum","messing","gildenring","tempel","hafen"].includes(district);
 }
-return Object.freeze({capture,store,restore,planEncounter,repair,repairMinutes,maintainedSite});
+function narrative(previous,locationId,{max=6}={}){
+if(!validLocation(locationId)||!Object.hasOwn(previous||{},locationId))return "";
+const s=previous[locationId];if(s?.version!==1||!Array.isArray(s.objects))return "";
+const counts=new Map();
+for(const o of s.objects){
+if(!o||o.hidden===true||o.discovered===false)continue;
+const spec=Object.hasOwn(E.objects,o.objectId)?E.objects[o.objectId]:null;if(!spec)continue;
+const status=o.hp===0||["destroyed","ash","broken"].includes(o.state)?"zerstört":o.disabled===true?"deaktiviert":o.state==="charred"?"verkohlt":o.state==="overturned"?"umgeworfen":o.lit===false?"erloschen":Number.isFinite(o.hp)&&spec.hp!==null&&o.hp<spec.hp?"beschädigt":null;
+if(!status)continue;
+const label=spec.name+" "+status;counts.set(label,(counts.get(label)||0)+1);
+}
+return [...counts].sort((a,b)=>a[0].localeCompare(b[0],"de")).slice(0,Number.isInteger(max)?Math.max(0,Math.min(10,max)):6).map(([label,n])=>(n>1?n+"× ":"")+label).join("; ");
+}
+return Object.freeze({capture,store,restore,planEncounter,repair,repairMinutes,maintainedSite,narrative});
 });
