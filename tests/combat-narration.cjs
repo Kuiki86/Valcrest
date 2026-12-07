@@ -99,3 +99,21 @@ for(const kind of ["combatEnd","fled","duel","parley","surrender","survived","wa
 }
 A.throws(()=>guard({}, {ValcrestCombatNarration:N},hostile,{}, {kind:"free"}),/regular effect path/);
 console.log("Finale authority guard, malicious effects and enemy mode regression passed");
+
+const packet={id:"test-123",actions:chosen,environment:summary};
+const compact=N.promptPacket(packet);
+A.equal(compact.actions.length,12);
+A.equal(compact.actions[0].length,6);
+A.equal(compact.environment.length,summary.length);
+A.ok(!JSON.stringify(compact).includes("test-123"));
+const fullBytes=Buffer.byteLength(JSON.stringify({actions:packet.actions,environment:packet.environment}));
+const compactBytes=Buffer.byteLength(JSON.stringify(compact));
+A.ok(compactBytes<fullBytes);
+A.equal(N.finaleKey({kind:"combatEnd",combatFinale:packet}),"combat-final:test-123");
+A.equal(N.finaleKey({kind:"free",combatFinale:packet}),null);
+A.equal(N.finaleKey({kind:"combatEnd",combatFinale:{id:"bad id"}}),null);
+A.equal(N.finaleKey({kind:"combatEnd",combatFinale:JSON.parse(JSON.stringify(packet))}),"combat-final:test-123");
+A.ok(host.includes("if(ledFind(finaleKey))return;a._eid=finaleKey;"));
+A.ok(host.includes("if(finaleKey)e.combatFinaleId=finaleKey;"));
+A.ok(host.includes("c.combat2FinaleId||(c.combat2FinaleId=rid())"));
+console.log("Finale packet: "+fullBytes+" bytes -> "+compactBytes+" bytes; stable transaction key checks passed");
