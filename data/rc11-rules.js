@@ -127,14 +127,20 @@ function dischargePlan(charges,{legal=false,resistance=0}={},choose=xs=>xs[0],ro
 }
 function poisonStackPlan({adjacent=false,manual=false,alive=false,poisoned=false}={},roll=()=>1){
  if(!adjacent||!manual||!alive||!poisoned)return null;
- return roll()<.1?{ticks:2}:null;
+ return mechanicProc({eligible:true,chance:.1},roll)?{ticks:2}:null;
 }
 function poisonStackTick(ticks,{alive=false,poisoned=false}={},die=()=>1){
  if(!alive||!poisoned||!Number.isInteger(ticks)||ticks<1)return {remaining:0,damage:0};
  return {remaining:Math.min(2,ticks)-1,damage:Math.max(1,Math.min(4,Math.floor(die())))};
 }
+// Shared probability gate: no RNG consumption for ineligible or guaranteed events.
+function mechanicProc({eligible=false,chance=0}={},roll=Math.random){
+ if(!eligible||!Number.isFinite(chance)||chance<=0)return false;
+ if(chance>=1)return true;
+ return roll()<chance;
+}
 function ownShieldNova({before=0,after=0,enemy=false,active=false,recursive=false,targets=0}={},roll=()=>1){
- return !!(before>0&&after===0&&enemy&&active&&!recursive&&targets>0&&roll()<.3);
+ return mechanicProc({eligible:before>0&&after===0&&enemy&&active&&!recursive&&targets>0,chance:.3},roll);
 }
 function shieldBreakPlan(before,after,{active=false,manual=false,used=false}={}){
  const broken=Number.isFinite(before)&&before>0&&after===0;
@@ -233,7 +239,7 @@ function windMovePlan({active=false,used=false,base=2,bonus=0,distance=0,legal=f
 }
 function duelistPlan({active=false,legal=false,hit=false,approvedHit=false}={},roll=()=>1){
  if(!active||!legal||(hit&&!approvedHit))return 0;
- return roll()<(hit?.1:.15)?(hit?1:.5):0;
+ return mechanicProc({eligible:true,chance:hit?.1:.15},roll)?(hit?1:.5):0;
 }
 function starPlan(previous,{element,offensive=false,manual=true}={}){
  const p=previous||{},seen=Array.isArray(p.seen)?p.seen.slice():[],points=Math.max(0,Number(p.points)||0);
@@ -459,7 +465,7 @@ function soulCharge(count,{active=false,eligible=false}={},random=Math.random){
  const n=Math.max(0,Math.min(5,Math.trunc(Number(count)||0)));return active&&eligible&&n<5&&random()<.2?n+1:n;
 }
 function lethalArtifactPlan({active=false,charged=false,used=false,lethal=false,enemy=false}={},random=Math.random){
- return active&&charged&&!used&&lethal&&enemy&&random()<.15?{hp:1,charged:false,used:true}:null;
+ return mechanicProc({eligible:active&&charged&&!used&&lethal&&enemy,chance:.15},random)?{hp:1,charged:false,used:true}:null;
 }
 // Weapon transitions are per instance; recursive/bonus attacks never earn charges.
 function legendaryHitPlan(id,state={},ctx={},random=Math.random){
@@ -617,5 +623,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
