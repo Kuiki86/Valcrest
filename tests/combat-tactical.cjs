@@ -44,3 +44,49 @@ assert.equal(p([],{mode:"spell",visibility:dark}).attackPenalty,2);
 assert.equal(p([],{mode:"melee",visibility:dark}).attackPenalty,0);
 assert.equal(p([],{mode:"area",visibility:fog}).attackPenalty,null);
 console.log("Visibility regression: darkness, darkvision, fog, zones and stacking passed");
+
+/* Combined lighting / tactical regression: exhaustive bounded combinations. */
+const L=require("../data/combat-lighting.js");
+let combinations=0;
+for(const distance of [1,2,3,4,5,6]){
+ for(const mode of ["ranged","spell","melee","area"]){
+  for(const darkness of [false,true]){
+   for(const darkvision of [false,true]){
+    for(const exposedFog of [false,true]){
+     for(const coverType of ["none","crate","wall","destroyed"]){
+      const target={x:distance,y:2};
+      const hasCover=distance>1&&coverType!=="none"&&coverType!=="destroyed";
+      const objects=distance>1&&coverType!=="none"?[{...o(coverType==="wall"?"wall":"crate",1,2),...(coverType==="destroyed"?{hp:0,state:"destroyed"}:{})}]:[];
+      const visibility={lighting:{[distance+",2"]:{dark:darkness}},darkvision,weather:{exposed:exposedFog,weather:"nebel"}};
+      const input={attacker:a,target,objects,mode,visibility};
+      const snapshot=JSON.stringify(input);
+      const result=T.preview(input);
+      const directSight=mode==="ranged"||mode==="spell";
+      const expectedVisibility=directSight?Math.max(darkness&&!darkvision&&distance>1?2:0,exposedFog&&distance>=3?(distance>=5?4:2):0):0;
+      const blocked=hasCover&&coverType==="wall";
+      assert.equal(result.visibilityPenalty,expectedVisibility);
+      assert.equal(result.blocked,mode!=="area"&&blocked);
+      assert.equal(result.attackPenalty,mode==="area"||blocked?null:Math.max(expectedVisibility,hasCover?4:0));
+      assert.deepEqual(T.preview(input),result);
+      assert.equal(JSON.stringify(input),snapshot);
+      combinations++;
+     }
+    }
+   }
+  }
+ }
+}
+const lightArena={tiles:Array.from({length:7},(_,x)=>({x,y:2})),objects:[{...o("lantern",6,2),lit:true}],zones:[]};
+const checkLight=()=>T.preview({attacker:a,target:b,visibility:{lighting:L.calculate(lightArena,{dark:true})}});
+assert.equal(checkLight().attackPenalty,0);
+lightArena.objects[0].lit=false;
+assert.equal(checkLight().attackPenalty,2);
+lightArena.objects[0].lit=true;
+assert.equal(checkLight().attackPenalty,0);
+lightArena.objects[0].hp=0;
+assert.equal(checkLight().attackPenalty,2);
+lightArena.zones.push({x:6,y:2,type:"fire",duration:1});
+assert.equal(checkLight().attackPenalty,0);
+lightArena.zones[0].duration=0;
+assert.equal(checkLight().attackPenalty,2);
+console.log("Combined tactical regression: "+combinations+" scenarios plus 6 live lighting transitions passed");
