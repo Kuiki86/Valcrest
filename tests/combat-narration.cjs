@@ -145,3 +145,16 @@ A.equal(recoverHost(recoveredState,recoveredUI,{ValcrestCombatNarration:N},()=>(
 A.equal(recoveredState.combat2PendingFinale,undefined);
 A.equal(recoveredUI.retry,null);
 console.log("Pending finale round-trip, recovery and committed duplicate regression passed");
+
+let bossHighlights=[];
+for(const [ability,result] of [["Schattenstich","hit"],["Sturmfrucht","blocked"],["Kanonensalve","hit"],["Kraftangriff","dodge"],["Schattenvorbereitung","ambush"]])bossHighlights=N.actionHighlights(bossHighlights,{kind:"enemy",name:"Boss",target:"Held",element:"blitz",mode:"power",ability,result});
+for(let i=0;i<100;i++)bossHighlights=N.actionHighlights(bossHighlights,{kind:"weapon",name:"Waffe "+i,target:"Boss",result:"hit"});
+const cinematic=N.selectActions(bossHighlights,4);
+A.deepEqual(cinematic.map(e=>e.ability),["Schattenstich","Sturmfrucht","Kanonensalve","Kraftangriff"]);
+A.deepEqual(cinematic.map(e=>e.result),["hit","blocked","hit","dodge"]);
+A.equal(N.promptPacket({actions:cinematic}).actions[1][6],"Sturmfrucht");
+A.ok(host.includes("BOSS-DRAMATURGIE:"));
+A.ok(host.includes("Eine bloße Vorbereitung (ambush, chargeAttack) ist keine ausgeführte Attacke."));
+A.ok(host.includes("Bei blocked, miss oder dodge keinen erlittenen Treffer"));
+for(const name of ["Schattenstich","Sturmfrucht","Kanonensalve","Schleimteilung","Mech-Ausstieg","Raserei"])A.ok(host.includes("'"+name+"'"),name);
+console.log("Cinematic boss attack priority and outcome constraints passed");
