@@ -84,3 +84,21 @@ assert.equal(P.repair(changed,id,start+5320,maintained)[id].objects[1].hp,E.obje
 assert.equal(timed[id].objects[0].hp,0);
 assert.equal(timed[id].objects[1].disabled,true);
 console.log("Time-based repairs: 21 assertions passed");
+
+const registry=require("../data/locations/registry.json");
+for(const row of registry.locations){
+ const place={id:row.id,n:row.name};
+ const actual=P.maintainedSite(place,row.district);
+ assert.equal(typeof actual,"boolean");
+ if(row.questCandidates?.length||/verlassen|ruine|verschütt|zerstört/i.test(row.name))assert.equal(actual,false,row.id);
+ assert.equal(P.maintainedSite({...place,blocked:true},row.district),false,row.id);
+}
+for(const id of ["STE-003","STE-006","STE-036","GOS-004","GOS-013","GOS-030","GOS-034"]){
+ const row=registry.locations.find(r=>r.id===id);
+ assert.ok(row);
+ assert.equal(P.maintainedSite({id,n:row.name},row.district),true,id);
+}
+assert.equal(P.maintainedSite({id:"MES-004",n:"Ersatzwerkstatt"},"messing"),true);
+assert.equal(P.maintainedSite({id:"MES-004",questCandidates:["test"]},"messing"),false);
+assert.equal(P.maintainedSite(null,"messing"),false);
+console.log("Maintenance policy: "+registry.locations.length+" registry sites checked");
