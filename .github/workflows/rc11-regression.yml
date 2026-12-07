@@ -8,6 +8,7 @@ on:
       - integration/r10-unified
       - integration/r11-release-gate
       - main
+      - 'items/**'
       - integration/rc11-r9-3-7-main-assets
       - integration/rc11-r9-3-7-inventory-ui
       - integration/rc11-r9-3-8-economy
@@ -64,6 +65,8 @@ jobs:
         run: node tests/rc11-progression.cjs
       - name: Combat simulation
         run: node tests/rc11-combat-simulation.cjs
+      - name: Legendary weapons host acceptance (wave F)
+        run: node tests/rc11-legendary-host.cjs
       - name: Wave two mixed loadout stress (600 combats)
         if: github.ref == 'refs/heads/rc11-wave2-host'
         run: node tests/rc11-combat-simulation.cjs 600 --expanded --wave2 --paired

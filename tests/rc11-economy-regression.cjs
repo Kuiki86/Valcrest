@@ -18,7 +18,7 @@ test('production routes admit only twenty released items',()=>{
  for(const cfg of candidates){
   assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'shop',shop:cfg.shops[0],registered:ids})).sort(),shopIds(cfg.shops[0]));
   assert.deepEqual(Array.from(original.acquisitionCandidates({channel:'loot',type:cfg.loot,rarity:4,tier:'boss',registered:ids})).sort(),lootIds(cfg.loot));
-  assert.equal(original.acquisitionPick({channel:'shop',shop:cfg.shops[0],registered:ids},()=>0),cfg.shops[0]==='hextech'?'IX-A12':cfg.shops[0]==='ruestung'?'IX-B14':cfg.shops[0]==='natur'?'IX-D04':'IX-B19');
+  assert.equal(original.acquisitionPick({channel:'shop',shop:cfg.shops[0],registered:ids},()=>0),cfg.shops[0]==='hextech'?'IX-A12':cfg.shops[0]==='ruestung'?'IX-B14':cfg.shops[0]==='natur'?'IX-D04':cfg.shops[0]==='waffen'?'IX-F01':'IX-B19');
  }
 });
 // All approved candidates are already enabled; do not mutate source text.
