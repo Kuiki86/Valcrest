@@ -1,0 +1,164 @@
+{
+  "version": "1.0",
+  "status": "source_geometry_locked_render_release_pending",
+  "sourceCommit": "6626587b024cb9f42ffb3ac9e4492597617cb8fe",
+  "sources": {
+    "docs/cartography/district-combined-reference.html": "a93609dda3f4be90fd31b753a22e89a9775d8b10",
+    "data/locations/geography-draft.json": "579602ffc3b9dbc010556e02d48c39f5406d961b",
+    "data/locations/registry.json": "645f812162bd422407986bf1fef99ea407f981e0",
+    "docs/cartography/cartography-quality-audit-v1.12.md": "cb140cc98853dbae3b73aa08b81f4ecd04718012"
+  },
+  "coordinateSystem": {
+    "north": "up",
+    "x": "east",
+    "y": "south",
+    "metersPerUnit": 3,
+    "boundsFormat": "x,y,width,height"
+  },
+  "districts": [
+    {
+      "id": "MAP01",
+      "name": "Kronhügel",
+      "bounds": [
+        315,
+        30,
+        365,
+        235
+      ],
+      "character": "monumental palace terraces"
+    },
+    {
+      "id": "MAP02",
+      "name": "Arkanum",
+      "bounds": [
+        680,
+        45,
+        290,
+        310
+      ],
+      "character": "Hogwarts-inspired original academy, rock plateaus, isolated lake"
+    },
+    {
+      "id": "MAP03",
+      "name": "Hainmauer",
+      "bounds": [
+        30,
+        65,
+        285,
+        260
+      ],
+      "character": "wooded slopes and winding paths"
+    },
+    {
+      "id": "MAP04",
+      "name": "Kirchenbezirk",
+      "bounds": [
+        315,
+        265,
+        365,
+        145
+      ],
+      "character": "sacred architecture and pilgrim plazas"
+    },
+    {
+      "id": "MAP05",
+      "name": "Steinbezirk",
+      "bounds": [
+        30,
+        325,
+        285,
+        365
+      ],
+      "character": "stone workshops and rocky slopes"
+    },
+    {
+      "id": "MAP06",
+      "name": "Gildenring",
+      "bounds": [
+        315,
+        410,
+        365,
+        280
+      ],
+      "character": "guild halls and stepped markets"
+    },
+    {
+      "id": "MAP07",
+      "name": "Messingviertel",
+      "bounds": [
+        680,
+        355,
+        290,
+        335
+      ],
+      "character": "industrial terraces and brass hextech"
+    },
+    {
+      "id": "MAP08",
+      "name": "Gosse",
+      "bounds": [
+        30,
+        690,
+        310,
+        270
+      ],
+      "character": "dense irregular housing and multilevel bridge approaches"
+    },
+    {
+      "id": "MAP09",
+      "name": "Hafen & Markt",
+      "bounds": [
+        340,
+        690,
+        630,
+        270
+      ],
+      "character": "quays, warehouses and harbor water"
+    }
+  ],
+  "locked": [
+    "district bounds",
+    "source road geometry",
+    "registered site coordinates",
+    "terrain source grid",
+    "existing water geometry",
+    "campus extents",
+    "bridge level separation"
+  ],
+  "artDirection": {
+    "projection": "orthographic north-up map, roofs and south-facing facades visible by consistent oblique illustration convention; no perspective vanishing point",
+    "scale": "shared pixels per coordinate unit; preserve native crop ratio; no independent stretching",
+    "lighting": "warm amber lamps, restrained cool hextech blue, coherent daylight and shadow direction",
+    "style": "painterly detailed fantasy cartography matching approved city overview",
+    "output": "nine separate district images; no text, legends, UI, watermarks",
+    "seams": "shared edge roads, terrain and building silhouettes continue consistently"
+  },
+  "constraints": {
+    "lake": {
+      "surface_m": 95.3,
+      "depth_m": 30,
+      "isolated": true
+    },
+    "copperBridge": {
+      "deck_m": 22,
+      "provisional": true,
+      "separateUnderpass": true
+    },
+    "privacy": "surface references must omit secret/review sites, internal floors, hidden access routes and underground geometry; restricted sites only externally visible architecture, no access metadata"
+  },
+  "unlocked": [
+    "36 relief candidates",
+    "unconfirmed piers and wall designs",
+    "roof forms and decorative detail",
+    "complex footprint/cross-layer collision clearance",
+    "physical road grades and bridge clearance"
+  ],
+  "releaseGates": [
+    "verify public-safe visual layers and export inputs",
+    "review complex footprint and relief continuity",
+    "prepare nine individual prompts and seam guide",
+    "check rendered geometry against frozen sources",
+    "no navigation release"
+  ],
+  "mainChanged": false
+}
