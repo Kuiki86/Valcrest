@@ -104,3 +104,18 @@ test('Global probability gate skips impossible and guaranteed RNG',()=>{
  assert.equal(R.mechanicProc({eligible:true,chance:.1},()=>.1),false);
 });
 console.log(count+' total wave 4B checks including event planner');
+
+test('Declarative weapon registry preserves F02 and F07 effects',()=>{
+ const ctx={manual:true,hit:true,poisoned:true,bleeding:true,crit:true,approached:true};
+ const p=R.legendaryHitPlan('IX-F02',{},ctx,()=>.099);
+ assert.equal(JSON.stringify(p.extra),JSON.stringify([{element:'schatten',dice:[1,4]}]));assert.equal(p.extendPoison,true);
+ assert.equal(R.legendaryHitPlan('IX-F02',{},ctx,()=>.1).extendPoison,undefined);
+ assert.equal(R.legendaryHitPlan('IX-F02',{},{...ctx,bleeding:false},()=>.099).extra.length,0);
+ assert.equal(JSON.stringify(R.legendaryHitPlan('IX-F07',{},ctx).extra),JSON.stringify([{element:'phys',dice:[1,6]}]));
+ assert.equal(R.legendaryHitPlan('IX-F07',{},{...ctx,approached:false}).extra.length,0);
+ assert.equal(R.weaponEventEffects('IX-F02',{...ctx,secondary:true},()=>{throw Error('recursive RNG')}).length,0);
+ assert.equal(R.weaponEventEffects('IX-F07',{...ctx,manual:false}).length,0);
+ assert.equal(R.weaponEventEffects('IX-UNKNOWN',ctx).length,0);
+ assert.equal(R.weaponEventEffects('constructor',ctx).length,0);
+});
+console.log(count+' total wave 4B checks including declarative weapons');
