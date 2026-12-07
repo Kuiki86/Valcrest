@@ -1,0 +1,37 @@
+{
+  "version": "V6.9.2",
+  "status": "partial_conservative_screen",
+  "method": "Rotated first SVG rectangle AABB against axis-aligned wall envelopes (assumed 2 map units half-width, pending scale confirmation) and tower bounding squares. Only explicitly tagged building groups in four updated district files. Not exact collision or complete inventory.",
+  "rows": [
+    {
+      "path": "map05-karree-v6.7.3.html",
+      "parsed": 448,
+      "unparsed": 0,
+      "wall": [],
+      "tower": []
+    },
+    {
+      "path": "map06-density-v6.7.2.html",
+      "parsed": 358,
+      "unparsed": 0,
+      "wall": [],
+      "tower": []
+    },
+    {
+      "path": "map07-industrial-density-v6.8.2.html",
+      "parsed": 134,
+      "unparsed": 0,
+      "wall": [],
+      "tower": []
+    },
+    {
+      "path": "map08-density-v6.7.4.html",
+      "parsed": 800,
+      "unparsed": 0,
+      "wall": [],
+      "tower": []
+    }
+  ],
+  "renderApproved": false,
+  "navigationApproved": false
+}
