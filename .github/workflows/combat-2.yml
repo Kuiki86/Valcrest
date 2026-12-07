@@ -19,6 +19,7 @@ jobs:
           node-version: '22'
       - run: node tests/combat-environment.cjs
       - run: node tests/combat-environment-persistence.cjs
+      - run: node tests/combat-environment-persistence-host.cjs
       - run: node tests/combat-tactical.cjs
       - run: node tests/combat-elements.cjs
       - run: node tests/combat-interactions.cjs
