@@ -1,0 +1,28 @@
+name: Mastery regression
+on:
+  push:
+    paths:
+      - 'index.html'
+      - 'data/engine/mastery-engine.js'
+      - 'data/engine/mastery-event-planner.js'
+      - 'tests/mastery-regression.cjs'
+      - '.github/workflows/mastery-regression.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'data/engine/mastery-engine.js'
+      - 'data/engine/mastery-event-planner.js'
+      - 'tests/mastery-regression.cjs'
+      - '.github/workflows/mastery-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mastery:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/mastery-regression.cjs
