@@ -56,3 +56,17 @@ A.ok(host.includes("combatFinale=U.death?.combatFinale"));
 A.ok(host.includes("dm({kind:'wake',combatFinale,text:"));
 A.ok(host.includes("gCombat2ActionHighlight(c,{kind:SR.kind"));
 console.log("Bounded confirmed action highlights and death rewind wiring passed");
+
+let dramatic=N.actionHighlights([],{kind:"spell",name:"Heillicht",element:"licht",target:"Held",result:"heal"});
+dramatic=N.actionHighlights(dramatic,{kind:"spell",name:"Feuersturm",element:"feuer",target:"Held",result:"backfire"});
+dramatic=N.actionHighlights(dramatic,{kind:"weapon",name:"Langschwert",target:"Wächter",result:"defeated"});
+for(let i=0;i<30;i++)dramatic=N.actionHighlights(dramatic,{kind:"spell",name:"Funke "+i,result:"miss"});
+const chosen=N.selectActions(dramatic,12);
+A.equal(chosen.length,12);
+A.ok(chosen.some(e=>e.result==="heal"));
+A.ok(chosen.some(e=>e.result==="backfire"));
+A.ok(chosen.some(e=>e.result==="defeated"));
+A.ok(chosen.some(e=>e.name==="Funke 29"));
+A.deepEqual(N.selectActions(null),[]);
+for(const effect of ["heal","shield","levitate","deflect","haste","coat","trap","persist","delayed","backfire","fizzle","enemyHeal","surge","miss","blocked"])A.ok(host.includes("mark('"+effect+"'"),effect);
+console.log("Resolved magic and priority-based finale selection passed");
