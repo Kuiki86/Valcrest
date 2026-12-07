@@ -1,6 +1,6 @@
 # Combat Visuals 2.0 – Masterkatalog V0.1
 
-Status: Planung, keine Renderfreigabe. IDs stabil; bestehende Assets zuerst inventarisieren. Neun Stadtbezirke plus Tiefe als Untergrund; technische Registry ist maßgeblich.
+Status: Planung, keine Renderfreigabe. **V0.2-Bestandsaudit hat Vorrang:** [Bestand und Restliste](COMBAT_VISUALS_2_BESTAND_RESTLISTE.md). Bestehende CE-IDs und 2:1-Projektion sind verbindlich; der untenstehende Testatlas ist durch CE-001–004 ersetzt. IDs stabil; bestehende Assets zuerst inventarisieren. Neun Stadtbezirke plus Tiefe als Untergrund; technische Registry ist maßgeblich.
 
 ## Renderstandard
 
