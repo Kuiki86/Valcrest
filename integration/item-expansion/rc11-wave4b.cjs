@@ -48,3 +48,8 @@ test('B04 arcane focus adjacency cap',()=>{const b=gridItem('IX-B04',2,2,{cells:
 test('B18 four distinct corner runestones add mana and elemental bonuses',()=>{const b=gridItem('IX-B18',2,2,{cells:square});const n=[[1,1],[4,1],[1,4],[4,4]].map(([x,y])=>gridItem('runenstein',x,y,{kind:'runenstein',element:'feuer'}));const r=inv([b,...n]);assert.equal(r.flags.b18Ports,4);assert.equal(r.fx.mana,2);assert.ok(r.fx.elPct.feuer>=20);assert.ok(r.fx.elRes.feuer>=20)});
 test('B18 orthogonal and off-board ports do not count',()=>{const b=gridItem('IX-B18',0,0,{cells:square});const r=inv([b,gridItem('runenstein',2,0,{element:'feuer'}),gridItem('runenstein',-1,-1,{element:'feuer'}),gridItem('runenstein',2,2,{element:'feuer'})]);assert.equal(r.flags.b18Ports,1);assert.equal(r.fx.mana,0)});
 console.log(count+' total wave 4B checks');
+
+test('B05 poison resistance only while placed',()=>{assert.equal(R.armorConditionResistance([item('B05')],'poisoned'),15);assert.equal(R.armorConditionResistance([],'poisoned'),0);assert.equal(R.armorConditionResistance([{...item('B05'),placed:false}],'poisoned'),0)});
+test('B05 poison resistance does not stack with duplicate armor',()=>assert.equal(R.armorConditionResistance([item('B05'),{...item('B05'),uid:'duplicate'}],'poisoned'),15));
+test('B05 leaves other conditions and B02 resistance unchanged',()=>{for(const k of ['stunned','feared','burning','chilled','blinded'])assert.equal(R.armorConditionResistance([item('B05')],k),0);for(const k of ['stunned','feared'])assert.equal(R.armorConditionResistance([item('B05'),item('B02')],k),10);assert.equal(R.armorConditionResistance([item('B05'),item('B02')],'poisoned'),15)});
+console.log(count+' total wave 4B checks including B05 poison resistance');
