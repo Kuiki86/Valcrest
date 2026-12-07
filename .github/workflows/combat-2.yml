@@ -2,6 +2,7 @@ name: Combat 2 foundation
 on:
   pull_request:
     paths:
+      - 'index.html'
       - 'data/combat-*.js'
       - 'data/locations/registry.json'
       - 'tests/combat-*.cjs'
@@ -38,3 +39,17 @@ jobs:
       - run: node tests/combat-weather.cjs
       - run: node tests/combat-lighting.cjs
       - run: node tests/rc11-combat-simulation.cjs 60 --expanded
+  browser-lighting:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/combat-lighting-browser.cjs
