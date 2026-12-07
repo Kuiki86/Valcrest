@@ -442,6 +442,21 @@ function resonanceLockResult(items,lock,context={},probe=null){
  if(!plan||!Number.isInteger(lock.dc)||lock.dc<1||lock.dc>40||!probe||probe.lockId!==lock.id||probe.dc!==lock.dc||typeof probe.ok!=="boolean")return null;
  return {lockId:lock.id,success:probe.ok,locked:!probe.ok,questUnlock:false};
 }
+// A23: persist only opened IDs, never eligibility supplied by a save or narrative.
+function resonanceLockState(saved,records=[]){
+ const allowed=new Set(records.filter(r=>r&&typeof r.id==="string"&&r.kind==="arcane-mechanical"&&r.questProtected===false&&r.manipulable===true).map(r=>r.id));
+ return {version:1,opened:[...new Set((saved?.version===1&&Array.isArray(saved.opened)?saved.opened:[]).filter(id=>typeof id==="string"&&allowed.has(id)))].sort()};
+}
+function resonanceLockCommit(items,records,saved,context={},probe=null){
+ if(!Array.isArray(records)||!probe)return null;
+ const matches=records.filter(r=>r&&r.id===probe.lockId);
+ if(matches.length!==1)return null;
+ const state=resonanceLockState(saved,records),lock=matches[0];
+ if(state.opened.includes(lock.id))return null;
+ const result=resonanceLockResult(items,lock,context,probe);
+ if(!result)return null;
+ return {state:{version:1,opened:result.success?[...state.opened,lock.id].sort():state.opened},result};
+}
 function narrativeRequest(id,context={}){
  const item=get(id);if(!item||!["H","C","A"].includes(item.author_id[0]))return null;
  return {id,rule:item.effects,context,authority:"HOST_VALIDATION_REQUIRED",mayInventFacts:false,mayOverrideNPC:false,mayBypassQuest:false,mayRollbackWorld:false};
@@ -524,5 +539,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({resonanceLockResult,resonanceLockPlan,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
