@@ -2,7 +2,7 @@
 (function(root){
 "use strict";
 function masterShot(distance,side){return Number.isInteger(side)&&side>=5&&Number.isInteger(distance)&&distance>=Math.min(5,side-1)&&distance<side}
-function doubleAttack(prev,{combat,round,ownIni,enemyIni,root,manual,legal,committed}){if(!combat||!root||!Number.isInteger(round)||round<1||!Number.isFinite(ownIni)||!Number.isFinite(enemyIni)||ownIni<=0||enemyIni<=0||2*ownIni>enemyIni||!manual||!legal||!committed)return null;if(prev&&(prev.combat!==combat||round-prev.round<3||prev.roots.includes(root)))return null;return{combat,round,roots:[...(prev?.roots||[]),root]}}
+function doubleAttack(prev,{combat,round,ownIni,enemyIni,root,manual,legal,committed}){if(!combat||!root||!Number.isInteger(round)||round<1||!Number.isFinite(ownIni)||!Number.isFinite(enemyIni)||ownIni<=0||enemyIni<=0||2*ownIni>enemyIni||!manual||!legal||!committed)return null;if(prev&&prev.combat!==combat)return null;const entry=cooldownPlan(prev,{round,root,cooldown:3});return entry?{combat,...entry}:null}
 function conductor(it){return it.def==="IX-B03"}
 function hammerHeart(neighbors){return neighbors.some(it=>it.def==="IX-D01")}
 function startShield(prev,{combat,adjacent,roll}){if(!combat||prev?.combat===combat||!adjacent)return null;const a=roll(),b=roll();if(![a,b].every(v=>Number.isInteger(v)&&v>=1&&v<=6))throw Error("d6");return{combat,shield:a+b}}
@@ -107,12 +107,18 @@ function chronometricPlan({positive,negative,used=false,active=false}={}){
  const shorten=negative&&["burning","poisoned","bleeding"].includes(negative.key)&&Number.isSafeInteger(negative.turns)&&negative.turns>0?{key:negative.key,turns:negative.turns-1}:null;
  return extend||shorten?{extend,shorten,cost:2}:null;
 }
+// Shared activation history: plans only; caller owns combat scope and commits.
+function cooldownPlan(previous,{round,root,cooldown=null}={}){
+ if(!Number.isInteger(round)||round<1||!root||cooldown!==null&&(!Number.isInteger(cooldown)||cooldown<1))return null;
+ if(previous&&(!Number.isInteger(previous.round)||previous.round<1||!Array.isArray(previous.roots)||cooldown===null||round-previous.round<cooldown||previous.roots.includes(root)))return null;
+ return {round,roots:[...(previous?.roots||[]),root]};
+}
 function activationPlan(ledger,{id,uid,round,cost=0,mana=0,root,manual=true,legal=true,cooldown=null}={}){
  if(!id||!uid||!root||!Number.isInteger(round)||round<1||!Number.isInteger(cost)||cost<0||!resourceCostPlan({cost,available:mana})||!manual||!legal)return null;
  if(cooldown!==null&&(!Number.isInteger(cooldown)||cooldown<1))return null;
  const key=id+":"+uid,prev=ledger&&Object.prototype.hasOwnProperty.call(ledger,key)?ledger[key]:null;
- if(prev&&(cooldown===null||round-prev.round<cooldown||prev.roots.includes(root)))return null;
- return {key,entry:{round,roots:[...(prev?.roots||[]),root]},cost};
+ const entry=cooldownPlan(prev,{round,root,cooldown});
+ return entry?{key,entry,cost}:null;
 }
 // Typed charge pools retain the identity and order of each stored charge.
 function typedChargeTransition(previous,{capacity,allowed,add=[],consume=0,reset=false}={}){
@@ -715,5 +721,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
