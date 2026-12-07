@@ -2,12 +2,14 @@ name: Mastery regression
 on:
   push:
     paths:
+      - 'index.html'
       - 'mastery-engine.js'
       - 'mastery-event-planner.js'
       - 'tests/mastery-regression.cjs'
       - '.github/workflows/mastery-regression.yml'
   pull_request:
     paths:
+      - 'index.html'
       - 'mastery-engine.js'
       - 'mastery-event-planner.js'
       - 'tests/mastery-regression.cjs'
