@@ -157,3 +157,29 @@ test('Global counter planner preserves B14 chances and damage scales',()=>{
  assert.ok(src.includes('scale=counterScale,wm=m.wpn[w.uid]'));
 });
 console.log(count+' total wave 4B checks including global counter planner');
+
+test('Global condition transitions preserve duration and reject invalid changes',()=>{
+ const t=(old,type,rounds=1,condition='poisoned',maxRounds=5)=>R.conditionTransition(old,{type,condition,rounds,maxRounds});
+ assert.equal(t(0,'applyCondition',2).after,2);
+ assert.equal(t(4,'applyCondition',2).after,4);
+ assert.equal(t(4,'extendCondition',2).after,5);
+ assert.equal(t(7,'extendCondition',2).after,7);
+ assert.equal(t(0,'extendCondition',2).after,0);
+ assert.equal(t(4,'shortenCondition',2).after,2);
+ assert.equal(t(1,'shortenCondition',2).after,0);
+ assert.equal(t(3,'removeCondition').after,0);
+ assert.equal(t(0,'removeCondition').changed,false);
+ assert.equal(t(2,'extendCondition',0),null);
+ assert.equal(t(2,'applyCondition',6),null);
+ assert.equal(t(2,'applyCondition',1,'unknown'),null);
+ assert.equal(t(2,'unknown'),null);
+ assert.equal(t(2,'applyCondition',1,'poisoned',0),null);
+});
+test('Global event planner composes condition operations',()=>{
+ const effects=[{type:'applyCondition',condition:'chilled',rounds:2},{type:'shortenCondition',condition:'bleeding',rounds:1},{type:'removeCondition',condition:'poisoned'}];
+ const event={trigger:'onHit',manual:true,legal:true,hit:true};
+ const p=R.mechanicEventPlan({trigger:'onHit',effects},event,()=>{throw Error('guaranteed RNG')});
+ assert.equal(JSON.stringify(p.effects),JSON.stringify(effects));
+ for(const effect of [{type:'applyCondition',condition:'unknown',rounds:1},{type:'shortenCondition',condition:'bleeding',rounds:0},{type:'applyCondition',condition:'frozen'},{type:'removeCondition',condition:'unknown'}])assert.equal(R.mechanicEventPlan({trigger:'onHit',effects:[effect]},event,()=>{throw Error('invalid RNG')}),null);
+});
+console.log(count+' total wave 4B checks including condition transitions');
