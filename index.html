@@ -3317,7 +3317,7 @@ function rc11GardenAction(uid,action,outputId){
  return vcMaterialProduction(uid,action,VC_GARDEN_PRODUCTION,action==='collect'?outputId:undefined);
 }
 function rc11GardenSupplyFor(uid){
- const items=S.inv.items.filter(i=>i.placed&&IT[i.def]).map(i=>({...i,kind:IT[i.def].k,element:i.element||IT[i.def].el,cells:shapeOf(i).cells}));
+ const items=S.inv.items.filter(i=>i.placed&&IT[i.def]).map(vcRC11InventoryItem);
  return globalThis.VC_RC11?.gardenSupply(items,uid);
 }
 function rc11GardenPanel(it){
@@ -3336,7 +3336,7 @@ function rc11GardenPanel(it){
 }
 function rc11GardenTick(mins){
  const rc=globalThis.VC_RC11;if(!rc?.gardenGrowth||!S?.inv||S.combat)return;
- const items=S.inv.items.filter(i=>i.placed&&IT[i.def]).map(i=>({...i,kind:IT[i.def].k,element:i.element||IT[i.def].el,cells:shapeOf(i).cells}));
+ const items=S.inv.items.filter(i=>i.placed&&IT[i.def]).map(vcRC11InventoryItem);
  for(const it of S.inv.items){
   if(it.def!=='IX-D04'||!it.placed||!it.rc11Garden?.seedReserved)continue;
   const supply=rc.gardenSupply(items,it.uid),old=it.rc11Garden;
