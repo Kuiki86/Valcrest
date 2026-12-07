@@ -47,3 +47,33 @@ test('two gardens independent',()=>{const g2=garden('g2',8,8),n2=rune('natur',7,
 test('serialized state retains harvest snapshot',()=>{const r=reserve({saatgut:1});const saved=plain(advance(r.state,1152,full));assert.equal(collect(r.materials,saved,'daemmerbluete').materials.daemmerbluete,6);});
 test('negative elapsed time rejected',()=>{assert.equal(rc.gardenGrowth({},{minutes:-1,supply:normal,seedReserved:true}),null);});
 console.log(count+' production regressions passed');
+
+ // Host integration: evaluate actual host functions in an isolated deterministic fixture.
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const hostStart=html.indexOf('function vcMaterialProduction(');
+const hostEnd=html.indexOf('function advMin(',hostStart);
+assert.ok(hostStart>=0&&hostEnd>hostStart);
+vm.runInContext(`
+ var S={hero:{mats:{saatgut:2}},inv:{items:[]},combat:false,persist:{revision:0,ledger:[]}};
+ var U={busy:false};var MATS={saatgut:'Saatgut',kraeuter:'Kräuter',glutkraut:'Glutkraut',blutkraut:'Blutkraut',nachtkraut:'Nachtkraut',giftkraut:'Giftkraut',daemmerbluete:'Dämmerblüte'};
+ var IT={'IX-D04':{k:'werkzeug'},runenstein:{k:'runenstein'}};
+ var H=()=>S.hero,shapeOf=i=>({cells:i.cells}),esc=s=>String(s),saveCount=0,renderCount=0;
+ var save=()=>saveCount++,render=()=>renderCount++;
+ var persistInit=()=>S.persist,dig=o=>JSON.stringify(o),ledFind=id=>S.persist.ledger.find(x=>x.id===id),LEDMAX=100;
+`,ctx);
+const txStart=html.indexOf('function tx(id,payload,fn,o)');
+const txEnd=html.indexOf('// UI-Ereignis:',txStart);
+assert.ok(txStart>=0&&txEnd>txStart);
+vm.runInContext(html.slice(txStart,txEnd),ctx);
+vm.runInContext(html.slice(hostStart,hostEnd),ctx);
+ctx.S.inv.items=plain([g,nature,light,frost,fire]);
+const hostGarden=()=>ctx.S.inv.items.find(i=>i.uid==='g');
+test('host reserves seed and persists ledger revision',()=>{assert.equal(ctx.rc11GardenAction('g','reserve').status,'ok');assert.equal(ctx.S.hero.mats.saatgut,1);assert.equal(ctx.S.persist.revision,1);assert.equal(ctx.saveCount,1);});
+test('host duplicate reservation is a no-op',()=>{assert.equal(ctx.rc11GardenAction('g','reserve').status,'noop');assert.equal(ctx.S.hero.mats.saatgut,1);assert.equal(ctx.S.persist.revision,1);});
+test('host combat pauses production and blocks collection',()=>{ctx.S.combat=true;ctx.rc11GardenTick(1440);assert.equal(hostGarden().rc11Garden.progress,0);assert.equal(ctx.rc11GardenAction('g','collect','kraeuter').status,'blocked');ctx.S.combat=false;});
+test('host tick completes and panel exposes frozen choices',()=>{ctx.rc11GardenTick(1152);assert.equal(hostGarden().rc11Garden.stored,1);assert.match(ctx.rc11GardenPanel(hostGarden()),/6 × Glutkraut ernten/);});
+test('host frozen yield and collection survive rune removal',()=>{ctx.S.inv.items=ctx.S.inv.items.filter(i=>i.def!=='runenstein');ctx.rc11GardenTick(1440);assert.equal(ctx.rc11GardenAction('g','collect','glutkraut').status,'ok');assert.equal(ctx.S.hero.mats.glutkraut,6);assert.equal(ctx.S.persist.revision,2);});
+test('host prevents duplicate harvest',()=>{assert.equal(ctx.rc11GardenAction('g','collect','glutkraut').status,'noop');assert.equal(ctx.S.hero.mats.glutkraut,6);});
+test('host rejects unplaced garden',()=>{hostGarden().placed=false;assert.equal(ctx.rc11GardenAction('g','reserve').status,'blocked');assert.equal(ctx.S.hero.mats.saatgut,1);});
+test('host time entry point calls production tick',()=>{assert.match(html,/function advMin\(mins\)[^\n]*rc11GardenTick\(mins\)/);});
+console.log(count+' total production and host regressions passed');
