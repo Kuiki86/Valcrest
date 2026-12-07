@@ -1,0 +1,456 @@
+{
+  "version": "V6.9.9",
+  "source": "map05-karree-v6.7.3.html",
+  "method": "1-unit grid BFS from gateway center to existing or candidate road centerline, 0.55-unit padding against titled first rectangle AABBs and scaled landmark envelopes; segment samples at 0.125 units; 3 m/unit assumed; no terrain, protected layers, exact polygon or navigation validation.",
+  "width_m": 3,
+  "parsedBounds": 710,
+  "routes": [
+    {
+      "id": "STE-KARREE-01",
+      "start": [
+        198.83333333333334,
+        508.09999999999997
+      ],
+      "link": {
+        "id": "STE-V67-R19 Wohnpassage",
+        "point": [
+          189.040153136564,
+          524.776650576855
+        ]
+      },
+      "points": [
+        [
+          198.83333333333334,
+          508.09999999999997
+        ],
+        [
+          193,
+          521
+        ],
+        [
+          189.040153136564,
+          524.776650576855
+        ]
+      ],
+      "length_m": 59,
+      "status": "candidate_only"
+    },
+    {
+      "id": "STE-KARREE-02",
+      "start": [
+        210.875,
+        560.1
+      ],
+      "link": {
+        "id": "STE-V67-R14 Wohnpassage",
+        "point": [
+          192.56956490126987,
+          550.3648858709727
+        ]
+      },
+      "points": [
+        [
+          210.875,
+          560.1
+        ],
+        [
+          210,
+          563
+        ],
+        [
+          193,
+          563
+        ],
+        [
+          192.56956490126987,
+          550.3648858709727
+        ]
+      ],
+      "length_m": 98,
+      "status": "candidate_only"
+    },
+    {
+      "id": "STE-KARREE-03",
+      "start": [
+        198.875,
+        660.1
+      ],
+      "link": {
+        "id": "STE-V67-R20 Wohnpassage",
+        "point": [
+          179.24911724835906,
+          612.222644052616
+        ]
+      },
+      "points": [
+        [
+          198.875,
+          660.1
+        ],
+        [
+          198,
+          663
+        ],
+        [
+          170,
+          663
+        ],
+        [
+          170,
+          614
+        ],
+        [
+          179.24911724835906,
+          612.222644052616
+        ]
+      ],
+      "length_m": 268,
+      "status": "candidate_only"
+    },
+    {
+      "id": "STE-KARREE-04",
+      "start": [
+        291,
+        636.1
+      ],
+      "link": {
+        "id": "RD-006-1 Alte Brückenstraße",
+        "point": [
+          267.182156133829,
+          657.0631970260223
+        ]
+      },
+      "points": [
+        [
+          291,
+          636.1
+        ],
+        [
+          290,
+          639
+        ],
+        [
+          268,
+          644
+        ],
+        [
+          267.182156133829,
+          657.0631970260223
+        ]
+      ],
+      "length_m": 116,
+      "status": "candidate_only"
+    },
+    {
+      "id": "STE-KARREE-05",
+      "start": [
+        62.833333333333336,
+        518.1
+      ],
+      "link": {
+        "id": "STE-V67-R10 Querstraße",
+        "point": [
+          40.336752628496896,
+          521.1228015236028
+        ]
+      },
+      "points": [
+        [
+          62.833333333333336,
+          518.1
+        ],
+        [
+          62,
+          521
+        ],
+        [
+          40.336752628496896,
+          521.1228015236028
+        ]
+      ],
+      "length_m": 74,
+      "status": "candidate_only"
+    },
+    {
+      "id": "STE-KARREE-06",
+      "start": [
+        51,
+        640.1
+      ],
+      "link": {
+        "id": "ZA-steinbezirk-5 street",
+        "point": [
+          40,
+          680
+        ]
+      },
+      "points": [
+        [
+          51,
+          640.1
+        ],
+        [
+          50,
+          643
+        ],
+        [
+          35,
+          647
+        ],
+        [
+          35,
+          664
+        ],
+        [
+          40,
+          680
+        ]
+      ],
+      "length_m": 157,
+      "status": "candidate_only"
+    },
+    {
+      "id": "STE-KARREE-07",
+      "start": [
+        254.875,
+        572.1
+      ],
+      "link": {
+        "id": "RD-004-1 Handelsstraße",
+        "point": [
+          269,
+          590
+        ]
+      },
+      "points": [
+        [
+          254.875,
+          572.1
+        ],
+        [
+          256,
+          575
+        ],
+        [
+          269,
+          577
+        ],
+        [
+          269,
+          590
+        ]
+      ],
+      "length_m": 88,
+      "status": "candidate_only"
+    },
+    {
+      "id": "STE-KARREE-08",
+      "start": [
+        134.83333333333334,
+        668.1
+      ],
+      "link": {
+        "id": "ZA-steinbezirk-5 street",
+        "point": [
+          155.28519855595667,
+          605.8880866425993
+        ]
+      },
+      "points": [
+        [
+          134.83333333333334,
+          668.1
+        ],
+        [
+          136,
+          671
+        ],
+        [
+          157,
+          670
+        ],
+        [
+          157,
+          622
+        ],
+        [
+          155.28519855595667,
+          605.8880866425993
+        ]
+      ],
+      "length_m": 265,
+      "status": "candidate_only"
+    },
+    {
+      "id": "STE-KARREE-09",
+      "start": [
+        130.83333333333334,
+        518.1
+      ],
+      "link": {
+        "id": "ZA-steinbezirk-1 street",
+        "point": [
+          110.94281318357787,
+          521.8906759656929
+        ]
+      },
+      "points": [
+        [
+          130.83333333333334,
+          518.1
+        ],
+        [
+          130,
+          521
+        ],
+        [
+          110.94281318357787,
+          521.8906759656929
+        ]
+      ],
+      "length_m": 66,
+      "status": "candidate_only"
+    },
+    {
+      "id": "STE-KARREE-10",
+      "start": [
+        196,
+        476.09999999999997
+      ],
+      "link": {
+        "id": "ZA-steinbezirk-2 street",
+        "point": [
+          164.71411901983663,
+          479.17736289381565
+        ]
+      },
+      "points": [
+        [
+          196,
+          476.09999999999997
+        ],
+        [
+          195,
+          479
+        ],
+        [
+          164.71411901983663,
+          479.17736289381565
+        ]
+      ],
+      "length_m": 100,
+      "status": "candidate_only"
+    },
+    {
+      "id": "STE-KARREE-11",
+      "start": [
+        116,
+        608.1
+      ],
+      "link": {
+        "id": "STE-V67-R09 Querstraße",
+        "point": [
+          95.14944608770037,
+          639.0611888425026
+        ]
+      },
+      "points": [
+        [
+          116,
+          608.1
+        ],
+        [
+          115,
+          611
+        ],
+        [
+          96,
+          627
+        ],
+        [
+          95.14944608770037,
+          639.0611888425026
+        ]
+      ],
+      "length_m": 120,
+      "status": "candidate_only"
+    },
+    {
+      "id": "STE-KARREE-12",
+      "start": [
+        128,
+        444.09999999999997
+      ],
+      "link": null,
+      "points": [],
+      "length_m": null,
+      "status": "no_route_found"
+    },
+    {
+      "id": "STE-KARREE-13",
+      "start": [
+        199,
+        360.09999999999997
+      ],
+      "link": {
+        "id": "STE-V67-R17 Wohnpassage",
+        "point": [
+          173.010850129691,
+          439.055554511855
+        ]
+      },
+      "points": [
+        [
+          199,
+          360.09999999999997
+        ],
+        [
+          174,
+          434
+        ],
+        [
+          173.010850129691,
+          439.055554511855
+        ]
+      ],
+      "length_m": 249,
+      "status": "candidate_only"
+    },
+    {
+      "id": "STE-KARREE-14",
+      "start": [
+        64,
+        444.09999999999997
+      ],
+      "link": {
+        "id": "ZA-steinbezirk-1 street",
+        "point": [
+          48.02912049045037,
+          452.0982079698184
+        ]
+      },
+      "points": [
+        [
+          64,
+          444.09999999999997
+        ],
+        [
+          63,
+          447
+        ],
+        [
+          49,
+          447
+        ],
+        [
+          48.02912049045037,
+          452.0982079698184
+        ]
+      ],
+      "length_m": 67,
+      "status": "candidate_only"
+    }
+  ],
+  "navigationApproved": false,
+  "renderApproved": false
+}
