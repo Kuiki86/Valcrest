@@ -26,5 +26,5 @@ const x=fixture({existing});x.remember(null);assert.equal(JSON.stringify(x.S),JS
 const matches=host.match(/gCombat2Remember\(S\.combat\);krEnd\(S\.combat\);shEnd\(S\.combat\);S\.combat=null;/g)||[];
 assert.equal(matches.length,5);
 assert.ok(host.includes('src="data/combat-environment-persistence.js"'));
-assert.ok(host.includes("if(restored===arena)arena.persistenceConflict=true;else arena=restored;"));
+assert.ok(host.includes("if(!plan)arena.persistenceConflict=true;"));assert.ok(host.includes("P.planEncounter(S.combatEnvironment,arena"));
 console.log("Environment persistence host regression passed");
