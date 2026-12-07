@@ -1,0 +1,41 @@
+/* Compact, versioned location snapshots; never persist transient hazards or combatants. */
+(function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory(require("./combat-environment.js"));else root.ValcrestEnvironmentPersistence=factory(root.ValcrestEnvironment);})(typeof globalThis!=="undefined"?globalThis:this,function(E){
+"use strict";
+const fields=["instanceId","objectId","x","y","hp","state","lit","disabled","contents","orientation","lightColor","fireColor","coverOverride"];
+const states=new Set(["intact","damaged","destroyed","ash","charred","burning","wet","frozen","broken","overturned"]);
+const key=(x,y)=>x+","+y;
+function validLocation(id){return typeof id==="string"&&/^[A-Z]{3}-[0-9]{3}$/.test(id);}
+function clean(o){
+if(!o||!Object.hasOwn(E.objects,o.objectId)||typeof o.instanceId!=="string"||!o.instanceId||o.instanceId.length>100||!Number.isInteger(o.x)||!Number.isInteger(o.y)||o.x<0||o.y<0||o.x>=30||o.y>=30)return null;
+const out={};for(const k of fields){const v=o[k];if(typeof v==="string"&&v.length<=100||typeof v==="boolean"||typeof v==="number"&&Number.isFinite(v)||v===null)out[k]=v;}
+const spec=E.objects[o.objectId];out.hp=spec.hp===null?null:Math.max(0,Math.min(spec.hp,Number.isFinite(out.hp)?out.hp:spec.hp));
+out.state=states.has(out.state)?out.state:"intact";
+if(out.state==="burning")out.state=out.hp===0?"ash":"charred";
+if(out.state==="wet"||out.state==="frozen")out.state="intact";
+return out;
+}
+function capture(arena){
+if(!validLocation(arena?.locationId)||!Number.isInteger(arena.seed)||!Array.isArray(arena.objects)||!Array.isArray(arena.tiles)||!arena.tiles.length)return null;
+const size=Math.max(...arena.tiles.map(t=>Math.max(t.x,t.y)))+1;
+if(!Number.isInteger(size)||size<3||size>30)return null;
+const seen=new Set(),objects=[];
+for(const o of arena.objects){const v=clean(o);if(!v||v.x>=size||v.y>=size||seen.has(v.instanceId))continue;seen.add(v.instanceId);objects.push(v);}
+return {version:1,locationId:arena.locationId,seed:arena.seed,size,objects};
+}
+function store(previous,arena){
+const snapshot=capture(arena);if(!snapshot)return previous||{};
+return {...previous,[snapshot.locationId]:snapshot};
+}
+function restore(previous,arena){
+if(!validLocation(arena?.locationId)||!Object.hasOwn(previous||{},arena.locationId))return arena;
+const s=previous[arena.locationId];if(s?.version!==1||s.locationId!==arena.locationId||!Array.isArray(s.objects)||!Array.isArray(arena.tiles))return arena;
+const size=Math.max(...arena.tiles.map(t=>Math.max(t.x,t.y)))+1;if(s.size!==size)return arena;
+const tiles=new Map(arena.tiles.map(t=>[key(t.x,t.y),t])),used=new Set(),ids=new Set(),objects=[];
+for(const raw of s.objects){const o=clean(raw);if(!o||ids.has(o.instanceId))return arena;const k=key(o.x,o.y),t=tiles.get(k);if(!t||used.has(k)||t.spawn||t.exit||t.blocked||t.occupied)return arena;ids.add(o.instanceId);used.add(k);objects.push(o);}
+const live=objects.filter(o=>o.hp!==0&&!["ash","destroyed","broken"].includes(o.state));
+if(!E.preservesConnectivity(E.connectivity(arena.tiles),E.connectivity(arena.tiles,live)))return arena;
+const terrain={};for(const o of live){const spec=E.objects[o.objectId];if(o.objectId==="water")terrain[key(o.x,o.y)]="wasser";else if(o.objectId==="barrel"&&o.contents==="oil")terrain[key(o.x,o.y)]="fass";else if(spec.blocksMove)terrain[key(o.x,o.y)]="deckung";}
+return {...arena,seed:s.seed,objects,terrain,zones:[]};
+}
+return Object.freeze({capture,store,restore});
+});
