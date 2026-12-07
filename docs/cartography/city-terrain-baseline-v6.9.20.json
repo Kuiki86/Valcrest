@@ -1,0 +1,400 @@
+{
+  "version": "V6.9.20",
+  "status": "proposed_not_canonical",
+  "datum": "provisional harbor water 0m",
+  "model": {
+    "type": "piecewise_linear_north_south_baseline",
+    "anchors": [
+      {
+        "y": 0,
+        "elevationM": 90
+      },
+      {
+        "y": 100,
+        "elevationM": 80
+      },
+      {
+        "y": 250,
+        "elevationM": 66
+      },
+      {
+        "y": 400,
+        "elevationM": 49
+      },
+      {
+        "y": 550,
+        "elevationM": 35
+      },
+      {
+        "y": 690,
+        "elevationM": 24
+      },
+      {
+        "y": 725,
+        "elevationM": 20
+      },
+      {
+        "y": 775,
+        "elevationM": 9
+      },
+      {
+        "y": 850,
+        "elevationM": 5
+      },
+      {
+        "y": 885,
+        "elevationM": 2
+      },
+      {
+        "y": 960,
+        "elevationM": 0
+      },
+      {
+        "y": 1000,
+        "elevationM": 0
+      }
+    ],
+    "scaleMPerUnit": 3,
+    "limitations": "No survey or canonical terrain heights found; chosen elevations are design assumptions. No east-west slope, terrace discontinuities, local drainage, bridge clearance or foundation geometry represented."
+  },
+  "bridge": {
+    "existingRelativeHeightM": 22,
+    "absoluteDeckElevationM": null,
+    "reason": "Lower reference not tied to proposed datum; do not add 22m to ground without validation."
+  },
+  "gate": {
+    "status": "design_only",
+    "targetClearWidthM": 9,
+    "existingWallCapGapM": 5.7,
+    "minimumIncreaseM": 3.3,
+    "proposedTowerHeightM": 24,
+    "geometryChanged": false,
+    "reason": "Actual diagonal approach, wall ends and tower footprints require joint clearance test."
+  },
+  "profiles": [
+    {
+      "id": "X-PIL-01",
+      "startGroundM": 59.2,
+      "endGroundM": 55.8,
+      "maxGradePct": 3.72,
+      "status": "concept_only"
+    },
+    {
+      "id": "X-MES-01",
+      "startGroundM": 55.8,
+      "endGroundM": 43.4,
+      "maxGradePct": 3.4,
+      "status": "concept_only"
+    },
+    {
+      "id": "X-GOS-01",
+      "startGroundM": 24.79,
+      "endGroundM": 20,
+      "maxGradePct": 3.54,
+      "status": "bridge_level_unresolved"
+    },
+    {
+      "id": "STE-KARREE-01",
+      "startGroundM": 38.91,
+      "endGroundM": 37.35,
+      "maxGradePct": 2.83,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-02",
+      "startGroundM": 34.21,
+      "endGroundM": 34.97,
+      "maxGradePct": 2.62,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-03",
+      "startGroundM": 26.35,
+      "endGroundM": 30.11,
+      "maxGradePct": 2.62,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-04",
+      "startGroundM": 28.23,
+      "endGroundM": 26.59,
+      "maxGradePct": 2.61,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-05",
+      "startGroundM": 37.98,
+      "endGroundM": 37.7,
+      "maxGradePct": 2.99,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-06",
+      "startGroundM": 27.92,
+      "endGroundM": 24.79,
+      "maxGradePct": 2.62,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-07",
+      "startGroundM": 33.26,
+      "endGroundM": 31.86,
+      "maxGradePct": 2.62,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-08",
+      "startGroundM": 25.72,
+      "endGroundM": 30.61,
+      "maxGradePct": 2.62,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-09",
+      "startGroundM": 37.98,
+      "endGroundM": 37.62,
+      "maxGradePct": 2.99,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-10",
+      "startGroundM": 41.9,
+      "endGroundM": 41.61,
+      "maxGradePct": 2.94,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-11",
+      "startGroundM": 30.43,
+      "endGroundM": 28,
+      "maxGradePct": 2.61,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-13",
+      "startGroundM": 53.52,
+      "endGroundM": 45.35,
+      "maxGradePct": 3.29,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-14",
+      "startGroundM": 44.88,
+      "endGroundM": 44.14,
+      "maxGradePct": 3.06,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-01",
+      "startGroundM": 7.67,
+      "endGroundM": 9,
+      "maxGradePct": 1.78,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-02",
+      "startGroundM": 7.67,
+      "endGroundM": 7.47,
+      "maxGradePct": 0.63,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-03",
+      "startGroundM": 6.12,
+      "endGroundM": 7.48,
+      "maxGradePct": 1.78,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-04",
+      "startGroundM": 6.12,
+      "endGroundM": 4.63,
+      "maxGradePct": 2.37,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-05",
+      "startGroundM": 4.31,
+      "endGroundM": 9,
+      "maxGradePct": 2.56,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-06",
+      "startGroundM": 1.95,
+      "endGroundM": 1.75,
+      "maxGradePct": 0.89,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-07",
+      "startGroundM": 1.95,
+      "endGroundM": 1.84,
+      "maxGradePct": 0.89,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-08",
+      "startGroundM": 1.95,
+      "endGroundM": 1.95,
+      "maxGradePct": 0,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-09",
+      "startGroundM": 1.95,
+      "endGroundM": 3.97,
+      "maxGradePct": 2.45,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-10",
+      "startGroundM": 1.95,
+      "endGroundM": 1.84,
+      "maxGradePct": 0.83,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-11",
+      "startGroundM": 1.17,
+      "endGroundM": 1.84,
+      "maxGradePct": 0.89,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-12",
+      "startGroundM": 1.18,
+      "endGroundM": 1.44,
+      "maxGradePct": 0.89,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-13",
+      "startGroundM": 1.18,
+      "endGroundM": 1.84,
+      "maxGradePct": 0.89,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-HOF-14",
+      "startGroundM": 1.18,
+      "endGroundM": 1.18,
+      "maxGradePct": 0.87,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-V6913-Q01",
+      "startGroundM": 7.35,
+      "endGroundM": 7.67,
+      "maxGradePct": 1.76,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-V6913-Q02",
+      "startGroundM": 0.4,
+      "endGroundM": 0.63,
+      "maxGradePct": 0.89,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-V6913-Q03",
+      "startGroundM": 1.28,
+      "endGroundM": 1.71,
+      "maxGradePct": 0.89,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-V6913-Q04",
+      "startGroundM": 5.96,
+      "endGroundM": 4.16,
+      "maxGradePct": 2.16,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-V6913-Q05",
+      "startGroundM": 8.15,
+      "endGroundM": 9,
+      "maxGradePct": 1.78,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-V6913-Q06",
+      "startGroundM": 3.2,
+      "endGroundM": 1.73,
+      "maxGradePct": 2.03,
+      "status": "concept_only"
+    },
+    {
+      "id": "MES-V6915-R01",
+      "startGroundM": 52.06,
+      "endGroundM": 44.55,
+      "maxGradePct": 3.47,
+      "status": "concept_only"
+    },
+    {
+      "id": "MES-V6915-R02",
+      "startGroundM": 38.92,
+      "endGroundM": 40.97,
+      "maxGradePct": 3.02,
+      "status": "concept_only"
+    },
+    {
+      "id": "MES-V6915-R03",
+      "startGroundM": 39.57,
+      "endGroundM": 38.34,
+      "maxGradePct": 3.11,
+      "status": "concept_only"
+    },
+    {
+      "id": "MES-V6915-R04",
+      "startGroundM": 29.97,
+      "endGroundM": 32.25,
+      "maxGradePct": 2.62,
+      "status": "concept_only"
+    },
+    {
+      "id": "MES-V6915-R05",
+      "startGroundM": 50.59,
+      "endGroundM": 49.1,
+      "maxGradePct": 3.78,
+      "status": "concept_only"
+    },
+    {
+      "id": "MES-V6915-R06",
+      "startGroundM": 48.81,
+      "endGroundM": 46.31,
+      "maxGradePct": 2.98,
+      "status": "concept_only"
+    },
+    {
+      "id": "MES-V6915-R07",
+      "startGroundM": 46.01,
+      "endGroundM": 46.01,
+      "maxGradePct": 0,
+      "status": "concept_only"
+    },
+    {
+      "id": "MES-V6915-R08",
+      "startGroundM": 44.8,
+      "endGroundM": 47.37,
+      "maxGradePct": 3.11,
+      "status": "concept_only"
+    },
+    {
+      "id": "STE-KARREE-12",
+      "startGroundM": 44.88,
+      "endGroundM": 43.97,
+      "maxGradePct": 3.11,
+      "status": "concept_only"
+    },
+    {
+      "id": "GIL-V6917-Q01",
+      "startGroundM": 46.29,
+      "endGroundM": 47,
+      "maxGradePct": 3.11,
+      "status": "concept_only"
+    }
+  ],
+  "navigationApproved": false,
+  "renderApproved": false
+}
