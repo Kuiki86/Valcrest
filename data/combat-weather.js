@@ -10,5 +10,25 @@ const s={...arena,objects:arena.objects.map(o=>({...o})),zones:(arena.zones||[])
 // Snow freezes existing water only; ordinary ground remains traversable.
 if(snow){for(const o of s.objects){if(o.hp===0||["destroyed","ash"].includes(o.state))continue;if(E.objects[o.objectId]?.material!=="water")continue;o.state="frozen";const ice=s.zones.find(z=>key(z)===key(o)&&z.type==="ice");if(ice)ice.duration=Math.max(ice.duration,2);else s.zones.push({x:o.x,y:o.y,type:"ice",duration:2});}}
 return s;}
-return Object.freeze({select,apply});
+// Wind is applied once per round, separately from idempotent weather preparation.
+function windDirection(arena){const dirs=[[1,0],[0,1],[-1,0],[0,-1]];const seed=Number.isInteger(arena?.seed)?arena.seed:0;const [dx,dy]=dirs[((seed%4)+4)%4];return {dx,dy};}
+function drift(arena,weather){
+if(!arena||!weather?.exposed||weather.weather!=="sturm"||!Array.isArray(arena.tiles)||!Array.isArray(arena.zones))return arena;
+const round=arena.round||0;if(arena.weatherDriftRound===round)return arena;
+const {dx,dy}=windDirection(arena),key=p=>p.x+","+p.y;
+const tiles=new Map(arena.tiles.map(t=>[key(t),t]));
+const barriers=new Set((arena.objects||[]).filter(o=>o.hp!==0&&!["ash","destroyed"].includes(o.state)&&E.objects[o.objectId]?.cover===4).map(key));
+const merged=new Map();
+for(const z of arena.zones){
+let next={...z};
+if(z.duration>0&&["smoke","steam"].includes(z.type)){
+const p={x:z.x+dx,y:z.y+dy},tile=tiles.get(key(p));
+if(tile&&!tile.blocked&&!tile.blocksSight&&!barriers.has(key(p)))next={...next,...p};
+}
+const k=next.type+":"+key(next),prior=merged.get(k);
+if(!prior||prior.duration<next.duration)merged.set(k,next);
+}
+return {...arena,zones:[...merged.values()],weatherDriftRound:round};
+}
+return Object.freeze({select,apply,windDirection,drift});
 });
