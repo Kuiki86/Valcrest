@@ -497,14 +497,14 @@ const weaponEventDefinitions=Object.freeze({
 });
 function weaponEventEffects(id,ctx={},random=Math.random){
  if(!ctx.manual||!ctx.hit)return [];
- const event={trigger:"onHit",manual:true,legal:true,poisoned:Boolean(ctx.poisoned),bleeding:Boolean(ctx.bleeding),crit:Boolean(ctx.crit),approached:Boolean(ctx.approached),secondary:false};
+ const event={trigger:"onHit",manual:true,legal:true,poisoned:Boolean(ctx.poisoned),bleeding:Boolean(ctx.bleeding),crit:Boolean(ctx.crit),approached:Boolean(ctx.approached),secondary:ctx.secondary===true};
  return (Object.prototype.hasOwnProperty.call(weaponEventDefinitions,id)?weaponEventDefinitions[id]:[]).flatMap(d=>mechanicEventPlan(d,event,random)?.effects||[]);
 }
 function legendaryHitPlan(id,state={},ctx={},random=Math.random){
  if(!ctx.manual||!ctx.hit)return null;
  const n=Math.max(0,Math.trunc(Number(state.charge)||0)),out={charge:n,extra:[],condition:null,echo:0};
  if(id==="IX-F01"){out.charge=state.target===ctx.target?Math.min(3,n+1):1;out.target=ctx.target;if(mechanicProc({eligible:state.target===ctx.target&&n===3,chance:.05},random))out.fear=true;}
- if(id==="IX-F02"||id==="IX-F07")for(const e of weaponEventEffects(id,ctx,random)){if(e.type==="bonusDamage")out.extra.push({element:e.element,dice:e.dice});if(e.type==="extendCondition"&&e.condition==="poisoned")out.extendPoison=true;}
+ for(const e of weaponEventEffects(id,ctx,random)){if(e.type==="bonusDamage")out.extra.push({element:e.element,dice:e.dice});if(e.type==="extendCondition"&&e.condition==="poisoned")out.extendPoison=true;}
  if(id==="IX-F03"){out.charge=Math.min(3,n+(mechanicProc({eligible:ctx.coil,chance:.15},random)?2:1));if(out.charge===3){out.charge=0;out.extra.push({element:"blitz",dice:[2,6]});out.splash={element:"blitz",dice:[1,4]};if(mechanicProc({eligible:true,chance:.2},random))out.condition="stunned";}if(mechanicProc({eligible:ctx.heart,chance:.05},random))out.condition="stunned";}
  if(id==="IX-F04")out.charge=0;
 
