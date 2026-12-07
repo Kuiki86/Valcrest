@@ -66,7 +66,14 @@ const txEnd=html.indexOf('// UI-Ereignis:',txStart);
 assert.ok(txStart>=0&&txEnd>txStart);
 vm.runInContext(html.slice(txStart,txEnd),ctx);
 vm.runInContext(html.slice(hostStart,hostEnd),ctx);
-ctx.S.inv.items=plain([g,nature,light,frost,fire]);
+// Use the actual host adapter and item element resolver, not a duplicate implementation.
+const adapter=html.match(/function vcRC11InventoryItem\(i\)\{[^\n]+\}/);
+const resolver=html.match(/const itemEl=it=>[^;]+;/);
+assert.ok(adapter&&resolver);
+vm.runInContext('var GEMS={};'+resolver[0]+'\n'+adapter[0],ctx);
+ctx.S.inv.items=plain([g,nature,light,frost,fire].map(({element,...it})=>({...it,el:element??null,rar:0})));
+test('canonical host adapter reads real rune el field',()=>{const n=ctx.S.inv.items.find(i=>i.el==='natur');assert.equal(n.element,undefined);assert.equal(ctx.vcRC11InventoryItem(n).element,'natur');assert.equal(ctx.rc11GardenSupplyFor('g').enabled,true);});
+test('canonical host adapter retains light and frost modifiers',()=>{const supply=ctx.rc11GardenSupplyFor('g');assert.equal(supply.speed,125);assert.equal(supply.yieldPct,120);assert.ok(supply.variants.includes('heat'));});
 const hostGarden=()=>ctx.S.inv.items.find(i=>i.uid==='g');
 test('host reserves seed and persists ledger revision',()=>{assert.equal(ctx.rc11GardenAction('g','reserve').status,'ok');assert.equal(ctx.S.hero.mats.saatgut,1);assert.equal(ctx.S.persist.revision,1);assert.equal(ctx.saveCount,1);});
 test('host duplicate reservation is a no-op',()=>{assert.equal(ctx.rc11GardenAction('g','reserve').status,'noop');assert.equal(ctx.S.hero.mats.saatgut,1);assert.equal(ctx.S.persist.revision,1);});
