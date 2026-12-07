@@ -14,3 +14,30 @@ A.throws(()=>N.append(l,[{type:"invented"}]));
 let ordinary=N.create();for(let i=0;i<1000;i++)ordinary=N.append(ordinary,[{type:"attack"},{type:"damage",damage:2},{type:"move"}]);
 A.equal(N.route(ordinary).requestAI,false);A.equal(N.route(ordinary).delta,null);A.equal(ordinary.entries.length,3000);
 console.log("Engine-first event routing and 1000 ordinary action cycles passed");
+
+const finaleLedger=N.append(N.create(),[
+ {type:"ignite",objectId:"hay",x:1,y:1},
+ {type:"burnTick",objectId:"hay",x:1,y:1},
+ {type:"ignite",objectId:"hay",x:2,y:1},
+ {type:"conduct",objectId:"pipe",x:3,y:1},
+ {type:"dry",objectId:"crate"},
+ {type:"extinguish",objectId:"crate"},
+ {type:"damage",targetId:"secret",damage:99,hidden:true},
+ {type:"damage",targetId:"undiscovered",damage:99,discovered:false}
+]);
+const snapshot=JSON.stringify(finaleLedger);
+const summary=N.finale(finaleLedger);
+A.deepEqual(summary.map(e=>e.k),["ign","con","dry","ext"]);
+A.deepEqual(summary[0].p,[2,1]);
+A.ok(!JSON.stringify(summary).includes("secret"));
+A.ok(!JSON.stringify(summary).includes("undiscovered"));
+A.equal(JSON.stringify(finaleLedger),snapshot);
+A.equal(N.finale(finaleLedger,{maxEvents:2}).length,2);
+A.deepEqual(N.finale(null),[]);
+A.equal(N.finale(ordinary).length,1);
+A.equal(N.route(ordinary).requestAI,false);
+const host=require("node:fs").readFileSync(require("node:path").join(__dirname,"../index.html"),"utf8");
+for(const kind of ["combatEnd","fled","duel","parley","surrender"])A.ok(host.includes("kind:'"+kind+"'")&&new RegExp("kind:'"+kind+"'[^}]{0,80}combatFinale:gCombat2Finale\\(c\\)").test(host),kind);
+A.ok(host.includes("ENGINE-ERGEBNIS VERBINDLICH"));
+A.ok(host.includes("dm({kind:'survived',combatFinale,text:"));
+console.log("Compact combat finale and host wiring assertions passed");
