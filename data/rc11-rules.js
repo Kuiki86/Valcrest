@@ -121,6 +121,40 @@ function passiveModifiers(items){
 
 
 // Phase 3B context helpers; pure queries, no RNG or save mutation.
+// Persistent knowledge projection. Only host-confirmed evidence may add entries.
+const knowledgeKinds=Object.freeze(["creature","weakness","item","recipe","location","magic","mastery"]);
+function knowledgeId(v){return typeof v==="string"&&v.length>0&&v.length<=128&&v.trim()===v;}
+function knowledgeState(old={}){
+ const out={};
+ for(const k of knowledgeKinds)out[k]=Array.isArray(old?.[k])?[...new Set(old[k].filter(knowledgeId))]:[];
+ return out;
+}
+function knowledgeTransition(old,event={},definitions=[]){
+ const out=knowledgeState(old);
+ if(event?.hostConfirmed!==true||event?.success!==true||!Array.isArray(definitions))return out;
+ for(const d of definitions){
+  if(!d||!knowledgeKinds.includes(d.kind)||typeof d.field!=="string"||!Object.prototype.hasOwnProperty.call(event,d.field)||!knowledgeId(event[d.field]))continue;
+  const when=d.when??{};
+  if(!when||typeof when!=="object"||Array.isArray(when)||!Object.entries(when).every(([k,v])=>Object.prototype.hasOwnProperty.call(event,k)&&event[k]===v))continue;
+  if(!out[d.kind].includes(event[d.field]))out[d.kind].push(event[d.field]);
+ }
+ return out;
+}
+function hasKnowledge(state,kind,id){
+ return knowledgeKinds.includes(kind)&&knowledgeId(id)&&Array.isArray(state?.[kind])&&state[kind].includes(id);
+}
+const creatureKnowledgeDefinitions=Object.freeze([
+ Object.freeze({kind:"creature",field:"creatureType",when:Object.freeze({skill:"Tierkunde",context:"creature-investigation"})}),
+ Object.freeze({kind:"weakness",field:"targetId",when:Object.freeze({skill:"Tierkunde",context:"creature-investigation",weaknessConfirmed:true})})
+]);
+function monsterHunterKnowledge(old={},event={}){
+ const state=knowledgeTransition({creature:old?.knownTypes,weakness:old?.knownWeaknessTargets},{...event,success:event?.probeOk===true},creatureKnowledgeDefinitions);
+ return {knownTypes:state.creature,knownWeaknessTargets:state.weakness};
+}
+function monsterHunterBonus(items,{creatureType,knownTypes=[],targetId,knownWeaknessTargets=[]}={}){
+ const active=activeArmor(items,"B17"),state={creature:knownTypes,weakness:knownWeaknessTargets};
+ return {conditionResistance:active&&hasKnowledge(state,"creature",creatureType)?10:0,damagePct:active&&hasKnowledge(state,"weakness",targetId)?15:0};
+}
 function activeArmor(items,id){return (items||[]).some(i=>i&&i.placed===true&&i.def==="IX-"+id)}
 function armorContext(items,ctx={}){
  const fx={elRes:{},ac:0,init:0};
@@ -798,5 +832,5 @@ function acquisitionCandidates({channel,shop,type,rarity=0,tier="normal",registe
  return Object.entries(acquisitionRoutes).filter(([id,r])=>known.has(id)&&canAcquire(id)&&(channel==="shop"?r.shops.includes(shop):channel==="loot"&&(r.loot===type||type==="beliebig")&&rarity>=r.minTier&&(r.minTier<3||rank>=r.minTier-2))).map(([id])=>id);
 }
 function acquisitionPick(ctx,random=Math.random){const a=acquisitionCandidates(ctx);if(!a.length)return null;const p=ctx.channel==="shop"?.15:.10;return random()<p?a[Math.min(a.length-1,Math.floor(random()*a.length))]:null;}
-root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintParity,geometryEffectDefinitions,geometryEffectPlan,inventoryNetwork,inventoryPosition,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
+root.VC_RC11=Object.freeze({mechanicDefinitions,sumMechanicEffects,itemMechanicValue,mechanicProc,mechanicEventPlan,conditionTransition,chargeTransition,typedChargeTransition,resourceTransition,resourceCostPlan,cooldownPlan,counterAttackPlan,defensiveEventDefinitions,shadowMeleeNegation,weaponEventDefinitions,weaponEventEffects,resonanceLockState,resonanceLockCommit,resonanceLockResult,resonanceLockPlan,scoutSpiderTargets,scoutSpiderRecords,scoutSpiderCommit,scoutSpiderRepairPlan,scoutSpiderPlan,scoutSpiderResult,c13VisionTrigger,c24Pair,c04ChronoPct,c04MovePlan,c02Proc,c03NightMana,situationalInventoryBonus,c25Targets,c25ExtraFx,legendaryHitPlan,legendaryFocus,legendaryChargePct,artifactActionPlan,artifactDie,soulCharge,lethalArtifactPlan,spectrometer,toolCheckBonus,spellDamagePct,effectiveStatBonus,movementResistance,conditionChanceBonus,chronometricPlan,get,canAcquire,acquisitionCandidates,acquisitionPick,runeFormulas,runeFormula,runeDamagePct,runeConditionBonus,runeManaPlan,starPlan,forcedMovePlan,windMovePlan,duelistPlan,hexTriggerPlan,prismElements,prismPlan,hexSupport,b03Ports,hexCostPlan,hexNetwork,legendaryWeaponPct,narrativeRequest,inventorySynergies,activationPlan,hexCharge,hexDischarge,dischargePlan,dischargeConditions,poisonStackPlan,poisonStackTick,ownShieldNova,shieldBreakPlan,hexManaPlan,activeArmor,armorContext,armorConditionResistance,armorHealing,armorDamageFactor,passiveEffects,passiveModifiers,ids:Object.freeze(catalog.map(x=>x.id)),masterShot,doubleAttack,conductor,hammerHeart,startShield,lamellar,shape,cells,footprintParity,geometryEffectDefinitions,geometryEffectPlan,knowledgeKinds,knowledgeState,knowledgeTransition,hasKnowledge,creatureKnowledgeDefinitions,monsterHunterKnowledge,monsterHunterBonus,inventoryNetwork,inventoryPosition,footprintPorts,neighborCells,inventoryAdjacent,freeNeighborCells,adjacent,emptyNeighbors});
 })(typeof window!=="undefined"?window:globalThis);
