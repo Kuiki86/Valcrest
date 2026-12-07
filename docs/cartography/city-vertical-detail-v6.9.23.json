@@ -1,0 +1,414 @@
+{
+  "version": "V6.9.23",
+  "status": "design_candidates_only",
+  "assumptions": "Local rise values are design proposals, not measured elevations or additions to the continuous terrain surface. Ramp length is rise/0.06, excludes landings and existing grade. Timber deck set at mean modeled ground at current building centers plus prior relative level; no doorway geometry or clearance verified.",
+  "transitions": [
+    {
+      "route": "STE-KARREE-03",
+      "terrace": "REL-05-2: Felskante (Entwurf)",
+      "point": [
+        170,
+        641.32
+      ],
+      "proposedTreatment": "passage_or_steps",
+      "heightDifferenceM": null,
+      "id": "VERT-1",
+      "proposedLocalRiseM": 1.8,
+      "type": "stairs_or_cut",
+      "targetGradePct": null,
+      "minimumRampRunM": null,
+      "proposedRisers": 11,
+      "geometryVerified": false
+    },
+    {
+      "route": "STE-KARREE-06",
+      "terrace": "REL-05-3: Felskante (Entwurf)",
+      "point": [
+        50.28,
+        642.19
+      ],
+      "proposedTreatment": "passage_or_steps",
+      "heightDifferenceM": null,
+      "id": "VERT-2",
+      "proposedLocalRiseM": 1.8,
+      "type": "stairs_or_cut",
+      "targetGradePct": null,
+      "minimumRampRunM": null,
+      "proposedRisers": 11,
+      "geometryVerified": false
+    },
+    {
+      "route": "STE-KARREE-04",
+      "terrace": "REL-05-4: Felskante (Entwurf)",
+      "point": [
+        271.33,
+        643.24
+      ],
+      "proposedTreatment": "passage_or_steps",
+      "heightDifferenceM": null,
+      "id": "VERT-3",
+      "proposedLocalRiseM": 1.8,
+      "type": "stairs_or_cut",
+      "targetGradePct": null,
+      "minimumRampRunM": null,
+      "proposedRisers": 11,
+      "geometryVerified": false
+    },
+    {
+      "route": "MES-V6915-R08",
+      "terrace": "REL-07-1: Industrieterrasse (Entwurf)",
+      "point": [
+        879.25,
+        439.75
+      ],
+      "proposedTreatment": "ramp_or_grade_separated",
+      "heightDifferenceM": null,
+      "id": "VERT-4",
+      "proposedLocalRiseM": 1.5,
+      "type": "ramp",
+      "targetGradePct": 6,
+      "minimumRampRunM": 25,
+      "proposedRisers": null,
+      "geometryVerified": false
+    },
+    {
+      "route": "MES-V6915-R01",
+      "terrace": "REL-07-4: Industrieterrasse (Entwurf)",
+      "point": [
+        711.46,
+        406.28
+      ],
+      "proposedTreatment": "ramp_or_grade_separated",
+      "heightDifferenceM": null,
+      "id": "VERT-5",
+      "proposedLocalRiseM": 1.5,
+      "type": "ramp",
+      "targetGradePct": 6,
+      "minimumRampRunM": 25,
+      "proposedRisers": null,
+      "geometryVerified": false
+    },
+    {
+      "route": "X-GOS-01",
+      "terrace": "REL-08-3: Stützmauer (Entwurf)",
+      "point": [
+        321.3,
+        703.25
+      ],
+      "proposedTreatment": "stairs_or_bridge_approach",
+      "heightDifferenceM": null,
+      "id": "VERT-6",
+      "proposedLocalRiseM": 2.4,
+      "type": "bridge_approach_review",
+      "targetGradePct": null,
+      "minimumRampRunM": null,
+      "proposedRisers": 15,
+      "geometryVerified": false
+    }
+  ],
+  "timberBridges": [
+    {
+      "id": "GOS-STEG-1",
+      "a": "GOS-B-085",
+      "b": "GOS-B-138",
+      "points": [
+        [
+          258.7235506147638,
+          807.6663091689416
+        ],
+        [
+          259.14686952357033,
+          808.5746011278743
+        ]
+      ],
+      "gapM": 3.01,
+      "relativeLevelM": 5.4,
+      "anchorsPresent": true,
+      "groundM": [
+        7.48,
+        7.07
+      ],
+      "proposedDeckM": 12.68,
+      "relativeAtEndpointsM": [
+        5.19,
+        5.61
+      ],
+      "currentCenters": [
+        [
+          257.01825,
+          804.00734
+        ],
+        [
+          260.85217,
+          812.23357
+        ]
+      ],
+      "heightMetadata": [
+        12.4,
+        9.7
+      ],
+      "doorwayAlignmentVerified": false,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-STEG-2",
+      "a": "GOS-B-043",
+      "b": "GOS-B-046",
+      "points": [
+        [
+          108.82086558663912,
+          875.3361602981214
+        ],
+        [
+          107.21962129603305,
+          876.7275756422545
+        ]
+      ],
+      "gapM": 6.36,
+      "relativeLevelM": 10.8,
+      "anchorsPresent": true,
+      "groundM": [
+        2.72,
+        2.22
+      ],
+      "proposedDeckM": 13.27,
+      "relativeAtEndpointsM": [
+        10.55,
+        11.05
+      ],
+      "currentCenters": [
+        [
+          111.4896,
+          873.01714
+        ],
+        [
+          104.01714,
+          879.5104
+        ]
+      ],
+      "heightMetadata": [
+        15.1,
+        15.1
+      ],
+      "doorwayAlignmentVerified": false,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-STEG-3",
+      "a": "GOS-B-089",
+      "b": "GOS-B-090",
+      "points": [
+        [
+          182.28133574367777,
+          827.6965158181006
+        ],
+        [
+          179.99645138448335,
+          828.4312812728491
+        ]
+      ],
+      "gapM": 7.2,
+      "relativeLevelM": 8.1,
+      "anchorsPresent": true,
+      "groundM": [
+        5.87,
+        5.73
+      ],
+      "proposedDeckM": 13.9,
+      "relativeAtEndpointsM": [
+        8.03,
+        8.17
+      ],
+      "currentCenters": [
+        [
+          184.18541,
+          827.08421
+        ],
+        [
+          177.14034,
+          829.34974
+        ]
+      ],
+      "heightMetadata": [
+        12.4,
+        12.4
+      ],
+      "doorwayAlignmentVerified": false,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-STEG-4",
+      "a": "GOS-B-096",
+      "b": "GOS-B-097",
+      "points": [
+        [
+          142.7439675354536,
+          839.974801204866
+        ],
+        [
+          140.39625921809176,
+          840.5071409156207
+        ]
+      ],
+      "gapM": 7.22,
+      "relativeLevelM": 5.4,
+      "anchorsPresent": true,
+      "groundM": [
+        5.11,
+        5.01
+      ],
+      "proposedDeckM": 10.46,
+      "relativeAtEndpointsM": [
+        5.35,
+        5.45
+      ],
+      "currentCenters": [
+        [
+          145.1895,
+          839.42028
+        ],
+        [
+          138.19528,
+          841.00621
+        ]
+      ],
+      "heightMetadata": [
+        15.1,
+        9.7
+      ],
+      "doorwayAlignmentVerified": false,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-STEG-5",
+      "a": "GOS-B-131",
+      "b": "GOS-B-132",
+      "points": [
+        [
+          271.4214769017927,
+          820.5379842185968
+        ],
+        [
+          269.23846206547154,
+          821.5803938542688
+        ]
+      ],
+      "gapM": 7.26,
+      "relativeLevelM": 5.4,
+      "anchorsPresent": true,
+      "groundM": [
+        6.78,
+        6.56
+      ],
+      "proposedDeckM": 12.07,
+      "relativeAtEndpointsM": [
+        5.29,
+        5.51
+      ],
+      "currentCenters": [
+        [
+          274.15025,
+          819.23497
+        ],
+        [
+          267.41928,
+          822.44907
+        ]
+      ],
+      "heightMetadata": [
+        15.1,
+        9.7
+      ],
+      "doorwayAlignmentVerified": false,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-STEG-6",
+      "a": "GOS-B-150",
+      "b": "GOS-B-151",
+      "points": [
+        [
+          181.57712753865798,
+          860.4097907835672
+        ],
+        [
+          179.68487497422802,
+          861.9169694776218
+        ]
+      ],
+      "gapM": 7.26,
+      "relativeLevelM": 8.1,
+      "anchorsPresent": true,
+      "groundM": [
+        4.03,
+        3.63
+      ],
+      "proposedDeckM": 11.93,
+      "relativeAtEndpointsM": [
+        7.9,
+        8.3
+      ],
+      "currentCenters": [
+        [
+          183.94244,
+          858.52582
+        ],
+        [
+          178.108,
+          863.17295
+        ]
+      ],
+      "heightMetadata": [
+        11.3,
+        12.4
+      ],
+      "doorwayAlignmentVerified": false,
+      "status": "concept_only"
+    },
+    {
+      "id": "GOS-STEG-7",
+      "a": "GOS-B-032",
+      "b": "GOS-B-100",
+      "points": [
+        [
+          43.909356559184715,
+          871.6634891591477
+        ],
+        [
+          46.55456096371775,
+          869.7756307488057
+        ]
+      ],
+      "gapM": 9.75,
+      "relativeLevelM": 5.4,
+      "anchorsPresent": true,
+      "groundM": [
+        2.63,
+        3.01
+      ],
+      "proposedDeckM": 8.22,
+      "relativeAtEndpointsM": [
+        5.59,
+        5.21
+      ],
+      "currentCenters": [
+        [
+          41.52265,
+          873.36686
+        ],
+        [
+          48.48324,
+          868.39915
+        ]
+      ],
+      "heightMetadata": [
+        9.7,
+        15.1
+      ],
+      "doorwayAlignmentVerified": false,
+      "status": "concept_only"
+    }
+  ],
+  "navigationApproved": false,
+  "renderApproved": false
+}
