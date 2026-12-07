@@ -30,3 +30,42 @@ assert.equal(matches.length,5);
 assert.ok(host.includes('src="data/combat-environment-persistence.js"'));
 assert.ok(host.includes("if(!plan)arena.persistenceConflict=true;"));assert.ok(host.includes("P.planEncounter(repaired,arena"));
 console.log("Environment persistence host regression passed");
+
+const L=require("../data/locations/dm-context.js");
+const narrativeSource=host.match(/^function gCombat2NarrativeDM\([^\n]+/m)?.[0];
+assert.ok(narrativeSource);
+assert.ok(host.includes("+geoLocationDM(a)+gCombat2NarrativeDM(a)"));
+const site={...arena,locationId:"HAF-005",objects:[
+ {...E.instantiate("crate",0,1,"c1"),hp:0,state:"destroyed"},
+ {...E.instantiate("crate",1,1,"c2"),hp:0,state:"destroyed"},
+ {...E.instantiate("generator",2,2,"g1"),disabled:true,hidden:true},
+ {...E.instantiate("hay",3,1,"h1"),hp:0,state:"ash",discovered:false},
+ {...E.instantiate("table",3,2,"t1")}
+]};
+const states=P.store(P.store({},site,1440),{...arena,locationId:"HAF-006",objects:[{...E.instantiate("barrel",1,1,"b1"),hp:0,state:"destroyed"}]},1440);
+function narr(overrides={},sim=false){
+ const S={loc:"hafen",scene:{ort:"Fischmarkt"},day:1,min:0,combatEnvironment:JSON.parse(JSON.stringify(states)),...overrides};
+ const before=JSON.stringify(S);
+ const fn=new Function("S","U","H","globalThis",clock+"\n"+narrativeSource+";return gCombat2NarrativeDM")(S,{sim},()=>({origin:"gosse"}),{ValcrestEnvironmentPersistence:P,ValcrestLocationContext:L});
+ const result=fn({});
+ assert.equal(JSON.stringify(S),before);
+ return result;
+}
+const summary=narr();
+assert.ok(summary.includes("2× Kiste zerstört"));
+for(const token of ["Generator","Strohballen","Tisch","Fass","c1","HAF-005"])assert.ok(!summary.includes(token),token);
+assert.equal(narr({day:3}),"");
+assert.ok(narr({scene:{ort:"Marktplatz"}}).includes("Fass zerstört"));
+assert.ok(!narr({scene:{ort:"Marktplatz"}}).includes("Kiste"));
+assert.equal(narr({loc:"gosse"}),"");
+assert.equal(narr({scene:{ort:"unbekannt"}}),"");
+assert.equal(narr({locationKnowledge:{blocked:["HAF-005"]}}),"");
+assert.equal(narr({},true),"");
+assert.equal(narr({combat:{duel:true}}),"");
+assert.equal(narr({combat:{rc11Vision:true}}),"");
+assert.equal(narr({combat:{g:{combat2:{...site,persistenceConflict:true}}}}),"");
+assert.equal(narr({combat:{g:{combat2:{...site,objects:[]}}}}),"");
+assert.equal(P.narrative(states,"HAF-005",{max:0}),"");
+assert.equal(P.narrative(states,"HAF-007"),"");
+assert.equal(P.narrative(states,"HAF-005"),"2× Kiste zerstört");
+console.log("Compact narrative context: current-site, privacy, repair and read-only tests passed");
