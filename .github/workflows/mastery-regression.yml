@@ -3,11 +3,13 @@ on:
   push:
     paths:
       - 'mastery-engine.js'
+      - 'mastery-event-planner.js'
       - 'tests/mastery-regression.cjs'
       - '.github/workflows/mastery-regression.yml'
   pull_request:
     paths:
       - 'mastery-engine.js'
+      - 'mastery-event-planner.js'
       - 'tests/mastery-regression.cjs'
       - '.github/workflows/mastery-regression.yml'
   workflow_dispatch:
