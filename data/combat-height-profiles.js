@@ -1,6 +1,7 @@
 /* Combat 2: height profiles per place (author decision 08.12.2026). Content only: it chooses where levels and
    connectors lie; the rules (levels 0-2, stairs/ramp +1, ladder ends movement, +1 to hit from above, falls) stay in
    data/combat-elevation.js. Only 5x5 arenas. The hero starts bottom centre (2,4), so row 4 always stays at level 0.
+   Large stairs bridge two levels (Terrassen: Freitreppe in the middle, Burghof: Wehrgang on level 2).
    Places: Hafen/Docks, Burghof/Hof, Markt, Gosse (terraces, dead ends with a raised horseshoe where assassins lurk),
    Messingviertel (factories with catwalks, building site with scaffolding). Indoor places stay flat. */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory(require("./combat-elevation.js"));else root.ValcrestHeightProfiles=factory(root.ValcrestElevation);})(typeof globalThis!=="undefined"?globalThis:this,function(EV){
@@ -15,13 +16,13 @@ const LAYOUTS=f({
   L("kaimauer","Kaimauer",["11111","11111","00000","00000","00000"],[[0,1,0,2,"treppe"],[4,1,4,2,"leiter"]],[[1,0],[3,0]]),
   L("frachtstapel","Frachtstapel",["00012","00011","00000","00000","00000"],[[3,1,3,2,"leiter"],[4,1,4,0,"leiter"]],[[4,0]],"wood")]),
  hof:f([
-  L("wehrgang","Wehrgang",["11000","10000","10000","00000","00000"],[[0,2,0,3,"treppe"]],[[0,0],[1,0]]),
+  L("wehrgang","Wehrgang",["22000","20000","20000","00000","00000"],[[0,2,0,3,"treppe"]],[[0,0],[1,0]]),
   L("freitreppe","Freitreppe",["01110","00100","00000","00000","00000"],[[2,1,2,2,"treppe"]],[[1,0],[3,0]])]),
  markt:f([
   L("buehne","Bühne",["11000","11000","00000","00000","00000"],[[1,1,1,2,"treppe"],[0,1,0,2,"treppe"]],[[0,0]],"wood"),
   L("brunnenrand","Brunnenrand",["00000","00000","00100","00000","00000"],[[2,2,2,3,"rampe"],[2,2,1,2,"rampe"]])]),
  gosse:f([
-  L("terrassen","Terrassen",["22222","11111","00000","00000","00000"],[[0,1,0,0,"leiter"],[3,1,3,0,"treppe"],[1,2,1,1,"treppe"],[4,2,4,1,"leiter"]],[[0,0],[4,0]]),
+  L("terrassen","Terrassen",["22222","11011","00000","00000","00000"],[[0,1,0,0,"leiter"],[3,1,3,0,"treppe"],[1,2,1,1,"treppe"],[4,2,4,1,"leiter"],[2,1,2,0,"treppe"]],[[0,0],[4,0]]),
   L("sackgasse","Sackgasse mit Hufeisen",["01110","01010","01010","00000","00000"],[[0,1,1,1,"leiter"],[4,1,3,1,"leiter"]],[[1,0],[2,0],[3,0],[1,1],[3,1]])]),
  messing:f([
   L("laufsteg","Fabrik mit Laufsteg",["21111","10000","00000","00000","00000"],[[0,1,0,0,"leiter"],[4,0,4,1,"treppe"],[0,2,0,1,"leiter"]],[[0,0],[2,0]],"wood","iron"),

@@ -1,0 +1,104 @@
+{
+  "version": "audit-2026-12-08",
+  "ready_default": false,
+  "tile": {
+    "width_px": 624,
+    "height_px": 312,
+    "footprint": [
+      1,
+      1
+    ],
+    "height_step_px": 156,
+    "projection": {
+      "type": "orthographic_dimetric",
+      "azimuth_deg": 45,
+      "elevation_deg": 30,
+      "screen_axes": {
+        "x": [
+          312,
+          156
+        ],
+        "y": [
+          -312,
+          156
+        ],
+        "z": [
+          0,
+          -156
+        ]
+      }
+    },
+    "anchor": [
+      0.5,
+      0.5
+    ]
+  },
+  "directions_screen": {
+    "NE": [
+      1,
+      -1
+    ],
+    "NW": [
+      -1,
+      -1
+    ],
+    "SE": [
+      1,
+      1
+    ],
+    "SW": [
+      -1,
+      1
+    ]
+  },
+  "height_variant_proposal": {
+    "gross": {
+      "length_tiles": 2,
+      "width_tiles": 1,
+      "height_delta": 2
+    },
+    "klein": {
+      "length_tiles": 1,
+      "width_tiles": 1,
+      "height_delta": 1
+    },
+    "note": "Vorschlag zur neuen Nutzeranforderung, bestehender H-Vertrag bleibt bis Abnahme maßgeblich; Pixelgrößen der KI-Render sind kein Geometrienachweis."
+  },
+  "gossen_buildings": {
+    "height_level": 2,
+    "destructible": false,
+    "district": "Gosse",
+    "footprints": {
+      "G-201": [
+        2,
+        2
+      ],
+      "G-202": [
+        2,
+        2
+      ],
+      "G-203": [
+        2,
+        1
+      ],
+      "G-204": [
+        2,
+        1
+      ],
+      "G-205": [
+        1,
+        1
+      ],
+      "G-206": [
+        1,
+        1
+      ],
+      "G-207": [
+        1,
+        1
+      ]
+    },
+    "rotation_90_swaps_axes": true,
+    "roof_walkable_proposed": true
+  }
+}

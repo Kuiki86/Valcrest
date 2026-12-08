@@ -21,7 +21,7 @@ return f({
  elevation:f({
   // 08.12.2026: levels 0-2, stairs/ramp +1 movement, ladder ends the move (action allowed).
   maxLevel:2,
-  connectors:f({treppe:f({extra:1,ends:false}),rampe:f({extra:1,ends:false}),leiter:f({extra:0,ends:true})}),
+  /* rise: most levels one connector bridges (author 08.12.2026: large stairs/ramps for two levels); extra counts per level */connectors:f({treppe:f({extra:1,ends:false,rise:2}),rampe:f({extra:1,ends:false,rise:2}),leiter:f({extra:0,ends:true,rise:1})}),
   // 08.12.2026: ranged weapon attack from at least one level above: +1 to hit.
   rangedHitFromAbove:1,
   // 08.12.2026: ranged (non-touch) spells from above: +5 % crit chance (d20 steps of 5 %).

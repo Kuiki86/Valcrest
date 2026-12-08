@@ -14,8 +14,12 @@ test('every layout: all fields reachable, connectors valid, hero row flat, room 
 test('height module art exists for every layout material, level and connector kind',()=>{
  const fs=require('node:fs'),path=require('node:path');const has=f=>fs.existsSync(path.join(__dirname,'..','assets/combat2/height',f+'.webp'));
  for(const list of Object.values(P.LAYOUTS))for(const l of list){assert.ok(['stone','wood'].includes(l.material),l.id);assert.ok(['wood','iron'].includes(l.ladder),l.id);
-  for(const lv of [1,2])assert.ok(has(l.material+'-'+lv),l.material+'-'+lv);for(const k of ['stairs','ramp'])assert.ok(has(k+'-'+l.material),k+'-'+l.material);assert.ok(has('ladder-'+l.ladder));}
+  for(const lv of [1,2])assert.ok(has(l.material+'-'+lv),l.material+'-'+lv);for(const k of ['stairs','ramp'])for(const r of [1,2])for(const d of ['ne','nw'])assert.ok(has(k+'-'+l.material+'-'+r+'-'+d),k+'-'+l.material+'-'+r+'-'+d);assert.ok(has('ladder-'+l.ladder));}
  assert.equal(P.build(P.LAYOUTS.messing[0],{random:()=>0}).ladder,'iron');
+});
+test('large stairs bridge two levels in Terrassen and Wehrgang; ladders never do',()=>{
+ for(const [kind,i] of [['gosse',0],['hof',0]]){const g=P.build(P.LAYOUTS[kind][i],{random:()=>0});const big=g.links.filter(l=>Math.abs(EV.level(g,...l.a)-EV.level(g,...l.b))===2);assert.ok(big.length>=1,kind);for(const l of big){assert.notEqual(l.k,'leiter');const st=EV.step(g,l.a,l.b)||EV.step(g,l.b,l.a);assert.equal(st.extra,2,'two levels cost 2')}}
+ for(const list of Object.values(P.LAYOUTS))for(const l of list)for(const k of P.build(l,{random:()=>0}).links.filter(x=>x.k==='leiter'))assert.equal(Math.abs(EV.level(P.build(l,{random:()=>0}),...k.a)-EV.level(P.build(l,{random:()=>0}),...k.b)),1);
 });
 test('places: districts, markets, courtyards; indoor and other districts flat',()=>{
  assert.equal(P.kindFor({district:'hafen'}),'hafen');assert.equal(P.kindFor({district:'gosse'}),'gosse');assert.equal(P.kindFor({district:'messing'}),'messing');
