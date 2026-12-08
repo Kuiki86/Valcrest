@@ -768,8 +768,10 @@ button.pri:disabled,.tut-b:disabled{opacity:.5}
 .gb .gt.gz-mod:not(.mv):not(.tg){background:transparent!important;filter:none}
 .gb .gt.gz-mod.mv,.gb .gt.gz-mod.tg{opacity:.7}
 .gzk{position:absolute;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat}
-.gzk-step{width:var(--gt-w,20%);height:calc(var(--gt-h,18.5%)*1.45);transform:translate(-50%,-34.483%)}
-.gzk-step.gzk-mir{transform:translate(-50%,-34.483%) scaleX(-1)}
+/* The stair/ramp art is rendered at a flatter angle than the board: a 20° shear turns the treads clockwise onto the
+   tile edge while walls stay vertical (author feedback 08.12.2026, compared with rotation 15–30°). */
+.gzk-step{width:var(--gt-w,20%);height:calc(var(--gt-h,18.5%)*1.45);transform:translate(-50%,-34.483%) skewY(-20deg)}
+.gzk-step.gzk-mir{transform:translate(-50%,-34.483%) scaleX(-1) skewY(-20deg)}
 .gzk-ladder{width:calc(var(--gt-w,20%)*.25);height:calc(var(--gt-h,18.5%)*1.1);transform:translate(-50%,-86.4%)}
 .gzc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;font-size:clamp(11px,3vw,16px);line-height:1;font-weight:700;color:#ffe4ae;text-shadow:0 0 3px #000,0 1px 2px #000;pointer-events:none}
 .gzc-leiter{letter-spacing:-1px}
