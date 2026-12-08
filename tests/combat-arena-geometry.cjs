@@ -14,7 +14,11 @@ test("only documented formats accepted",()=>{
  assert.ok(Object.isFrozen(G.FORMATS)&&Object.isFrozen(G.FORMATS[2]));
 });
 test("5x5 projection equals host gPos and light map",()=>{
+ // Flat field: the default host fight is in the Gosse and may get a height profile; raised fields are tested below.
+ const keep=hv.C().g.z;delete hv.C().g.z;
  for(let y=0;y<5;y++)for(let x=0;x<5;x++)assert.equal(hv.gPos(x,y),`left:${50+(x-y)*10}%;top:${(x+y)*9.25+9.25}%`,"host gPos on 5x5 = legacy formula");
+ hv.C().g.z={"1,0":1,"3,3":2};assert.equal(hv.gPos(1,0),"left:60%;top:10.175%","raised 1: lifted by 0.45 tile heights");assert.equal(hv.gPos(3,3),"left:50%;top:48.1%","raised 2");assert.equal(hv.gPos(0,0),"left:50%;top:9.25%","ground unchanged");
+ if(keep)hv.C().g.z=keep;else delete hv.C().g.z;
  { const c8=HB.load(["newGame","startCombat","C","gPos","gDims"]);c8.window.VC_C2_FORCE_ARENA={width:8,height:8};HB.combat(c8);c8.window.VC_C2_FORCE_ARENA=null;const p=G.project(G.dims({width:8,height:8}),3,2);assert.equal(c8.gPos(3,2),`left:${p.left}%;top:${p.top}%`,"host gPos on 8x8 = projection");}
  const d=G.LEGACY;for(let y=0;y<5;y++)for(let x=0;x<5;x++){const p=G.project(d,x,y);assert.ok(Math.abs(p.left-(50+(x-y)*10))<1e-9);assert.ok(Math.abs(p.top-((x+y)*9.25+9.25))<1e-9);assert.equal(p.halfWidth,10);assert.equal(p.halfHeight,9.25)}
  assert.deepEqual(G.tileSize(d),{width:20,height:18.5});assert.ok(host.includes(".gt{position:absolute;width:var(--gt-w,20%);height:var(--gt-h,18.5%)"));

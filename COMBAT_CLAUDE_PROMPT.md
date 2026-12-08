@@ -199,3 +199,9 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Simulation (600 erweitert, Ort erzwungen, Siege): flach (Hain) 72 %, Gosse 69 %, Hafen 66 %, Messing 65 %; keine Fehler. Standard-Simulation unverändert (spielt nicht an diesen Orten).
 - Sichtbarkeit: Höhen sind im Bild bisher nur als Kantenmarken und Kachelton erkennbar (`docs/combat2-hoehen-vorschau.png`); Treppen/Mauern brauchen die Höhenmodul-Grafiken H-001–H-012 (Prompts in `docs/COMBAT_VISUALS_2_PROMPTS.md`).
 - Tests: `tests/combat-height-profiles.cjs` (alle Layouts erreichbar, auch gespiegelt; Zuordnung; Sicherheitsnetz; Host: Gosse mit Profil, Fernkämpfer oben, Boss eben, andere Bezirke flach), in CI.
+
+### Welle U1 (08.12.2026, Claude) – Höhen sichtbar, Feld ohne Beschriftungen
+- Erhöhte Felder werden angehoben gezeichnet (0,45 Kachelhöhen je Ebene, `GZ_LIFT` in `gPos`); Kachel, Figuren, Objekte und Effekte des Feldes wandern gemeinsam. Darunter Seitenwände als CSS-Block (`.gzb1/.gzb2`, Farbe aus dem Boden). Flache Felder: Positionen byte-gleich wie vorher. Brett bekommt bei Höhen mehr Kopfraum (`.gb-z`).
+- Treppe/Rampe (⇡) und Leiter (☷) werden am unteren Ende markiert, bis die Höhen-Grafiken H-001–H-012 da sind.
+- Autorwunsch: keine Namensschilder mehr an Objekten auf dem Feld. Antippen eines Feldes zeigt kurz Objekt(e) mit LP, Effekte, Höhe und Übergang („Fass · 8 LP“); Bewegen per Antippen funktioniert unverändert. Zustand „Intakt“ wird nicht mehr angezeigt.
+- Vorschau: `docs/combat2-hoehen-vorschau.png`, `docs/combat2-antippen.png`. Tests: Geometrie prüft angehobene Positionen, flache unverändert; Browser- und Node-Suite grün.

@@ -671,3 +671,11 @@ document.addEventListener('change',e=>{if(e.target.dataset.geoField){geoMapUpdat
 document.addEventListener('input',e=>{if(e.target.id==='cName'&&U.cr)U.cr.name=e.target.value;if(e.target.id==='bName'&&U.b)U.b.name=e.target.value});
 
 document.addEventListener('keydown',e=>{const g=e.target.closest?.('[data-geo-pick]');if(g&&g.tagName.toLowerCase()!=='button'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();geoMapUpdate('selected',g.dataset.geoPick)}});
+
+/* Combat field: objects carry no labels (author 08.12.2026); tapping a field shows its objects, height and
+   connectors briefly. Does not stop the tap, so moving onto a field works as before. */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.gb .gt[data-tip]');let tip=document.getElementById('gzTip');if(!t){if(tip)tip.remove();return}
+ if(!tip){tip=document.createElement('div');tip.id='gzTip';tip.setAttribute('role','status');document.body.appendChild(tip)}
+ const r=t.getBoundingClientRect();tip.innerHTML=String(t.dataset.tip).split('; ').map(l=>'<div>'+esc(l)+'</div>').join('');
+ tip.style.left=Math.round(r.left+r.width/2)+'px';tip.style.top=Math.round(r.top)+'px';tip.classList.remove('on');void tip.offsetWidth;tip.classList.add('on');
+ clearTimeout(tip._t);tip._t=setTimeout(()=>tip.remove(),2600)},true);
