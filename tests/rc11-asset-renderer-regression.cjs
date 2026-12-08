@@ -17,7 +17,7 @@ let count=0;
 function check(name,fn){fn();count++;console.log('PASS '+name)}
 check('resolver script loads before gameplay script',()=>{
  const script=html.search(/<script\b[^>]*\bsrc="data\/rc11-item-assets\.js"[^>]*><\/script>/);
- const game=script+html.slice(script).search(/<script(?:\s+[^>]*)?>\s*\n\{/);
+ const game=script+html.slice(script).search(/<script data-vc-release-source>/);
  assert.ok(script>=0&&game>script);
 });
 check('every image path is a tracked local file',()=>{

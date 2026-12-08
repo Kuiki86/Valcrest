@@ -6,7 +6,7 @@ const host=require('./helpers/game-source.cjs').html();
 const data=['data/rc11-assets.js','data/rc11-item-assets.js','data/rc11-rules.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8'));
 let s=[...host.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].at(-1)[2];const cut=s.indexOf('/* ============ Start ============ */');assert.ok(cut>0,'startup marker');
 const names='rc11WeaponHit,ST,IT,newGame,startCombat,C,H,M,alive,target,makeItem,autoPlace,fits,attack,rc11WeaponState,rc11WeaponSpecial,rc11WeaponButtons,enemyTurn,spellStats,payCost,rc11StaffN,rc11AmmoPct,rc11LineBehind,rc11AdjTo,hitEnemy,maxMana,dHero,shapeOf,itemEl';
-s=s.slice(0,cut)+'\nreturn {'+names+',getState:()=>S,U,prepare:()=>{save=()=>{};render=()=>{};dm=()=>{};sfx=()=>{};toast=()=>{};U.sim=true;}};\n}';
+s=s.slice(0,cut)+'\nreturn {'+names+',getState:()=>S,U,prepare:()=>{save=()=>{};render=()=>{};dm=()=>{};sfx=()=>{};toast=()=>{};U.sim=true;}};';
 const noop=()=>{},window={addEventListener:noop},node={addEventListener:noop,style:{},classList:{add:noop,remove:noop,toggle:noop,contains:()=>false}},document={addEventListener:noop,querySelector:()=>node,getElementById:()=>node,querySelectorAll:()=>[],body:node,documentElement:{style:{setProperty:noop}}},storage={getItem:()=>null,setItem:noop,removeItem:noop};
 for(const d of data)new Function('window','globalThis',d)(window,window);
 const q=[];let seed=7;const math=Object.create(Math);math.random=()=>q.length?q.shift():((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);

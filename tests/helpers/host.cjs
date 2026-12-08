@@ -16,7 +16,7 @@ function load(names,{seed=7,sim=true}={}){
  for(const f of scripts()){if(apps.has(f))continue;new Function('window','globalThis','Math','module','exports','require',fs.readFileSync(path.join(root,f),'utf8'))(window,window,math,undefined,undefined,undefined);}
  let core=[...apps].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n');
  const stop=core.indexOf('/* ============ Start ============ */');if(stop<0)throw Error('Start marker missing in app scripts');
- core=core.slice(0,stop)+'\nreturn {'+['S:()=>S','U:()=>U','prepare:()=>{save=()=>{};render=()=>{};dm=()=>{};sfx=()=>{};toast=()=>{};'+(sim?'U.sim=true;':'')+'}',...names].join(',')+'};\n}';
+ core=core.slice(0,stop)+'\nreturn {'+['S:()=>S','U:()=>U','prepare:()=>{save=()=>{};render=()=>{};dm=()=>{};sfx=()=>{};toast=()=>{};'+(sim?'U.sim=true;':'')+'}',...names].join(',')+'};';
  const env={module:undefined,exports:undefined,require:undefined,window,globalThis:window,VC_RC11:window.VC_RC11,document,localStorage:storage,sessionStorage:storage,Math:math,addEventListener:noop,setTimeout:noop,clearTimeout:noop,setInterval:noop,requestAnimationFrame:noop,MutationObserver:class{observe(){}},ResizeObserver:class{observe(){}},navigator:{},location:{href:'http://127.0.0.1/',search:''},console:{warn:noop,log:noop,error:noop},innerWidth:1280};
  const api=new Function(...Object.keys(env),core)(...Object.values(env));api.prepare();api.window=window;api.math=math;return api;
 }

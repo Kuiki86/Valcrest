@@ -39,7 +39,7 @@ jobs:
       - run: node tests/combat-visual.cjs
       - run: node tests/combat-arena-geometry.cjs
       - run: node tests/combat-elevation.cjs
-      - run: node tests/combat-dm-rules.cjs
+      - run: node tests/combat-dm-rules.cjs && node tests/app-files.cjs
       - run: node tests/combat-atmosphere.cjs
       - run: node tests/combat-weather.cjs
       - run: node tests/combat-lighting.cjs
