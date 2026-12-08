@@ -768,6 +768,30 @@ button.pri:disabled,.tut-b:disabled{opacity:.5}
 .gb .gt.gz-mod:not(.mv):not(.tg){background:transparent!important;filter:none}
 .gb .gt.gz-mod.mv,.gb .gt.gz-mod.tg{opacity:.7}
 .gzk{position:absolute;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat}
+/* ===== Board shading (08.12.2026): contact shadows, directional shadows (light from the back left), soft floor =====
+   Floor: each field draws its ground 1.2x larger than the field; a four-way mask keeps it opaque inside the field
+   and fades it out across the edge, so neighbours (later ground tiles of different materials) blend softly. The
+   field buttons above become transparent and keep only highlights and taps. */
+.gfloor{position:absolute;inset:0;pointer-events:none;z-index:0}
+.gb:not(.vc-c2-ground) .gfloor{display:none}
+.gf{position:absolute;width:calc(var(--gt-w,20%)*1.2);height:calc(var(--gt-h,18.5%)*1.2);transform:translate(-50%,-50%);
+ background-color:var(--c2-base);background-image:var(--c2-tex,none),linear-gradient(145deg,var(--c2-light),var(--c2-base));background-size:100% 100%,100% 100%;background-repeat:no-repeat;
+ -webkit-mask-image:linear-gradient(to bottom right,transparent 19%,#000 30%),linear-gradient(to bottom left,transparent 19%,#000 30%),linear-gradient(to top right,transparent 19%,#000 30%),linear-gradient(to top left,transparent 19%,#000 30%);
+ mask-image:linear-gradient(to bottom right,transparent 19%,#000 30%),linear-gradient(to bottom left,transparent 19%,#000 30%),linear-gradient(to top right,transparent 19%,#000 30%),linear-gradient(to top left,transparent 19%,#000 30%);
+ -webkit-mask-composite:source-in;mask-composite:intersect}
+.gb.vc-c2-ground .gt:not(.gz-mod){background:transparent!important}
+.gb.vc-c2-ground .gt::after{background:linear-gradient(135deg,#0000,#00000014)!important}
+.vc-c2-ground.c2-dark .gf{filter:brightness(.72)}
+.vc-c2-ground.c2-dark .gt{filter:none}
+/* Contact shadow under every standing object (size from its footprint, --vc-foot) and under figures. */
+.vc-c2-sprite.vc-c2-object::before{content:"";position:absolute;left:var(--vc-object-anchor-x,50%);top:var(--vc-object-anchor-y,84%);width:calc(var(--vc-foot,1) * 92%);aspect-ratio:2/1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#000a,#0005 55%,#0000);z-index:-1;pointer-events:none}
+.vc-c2-sprite.vc-c2-object img{filter:drop-shadow(6px 5px 5px #0007)}
+.vc-c2-sprite.vc-c2-object.is-damaged img{filter:saturate(.6) brightness(.8) drop-shadow(6px 5px 5px #0007)}
+.vc-c2-sprite.vc-c2-object.is-disabled img{filter:grayscale(1) brightness(.6) drop-shadow(6px 5px 5px #0007)}
+.vc-c2-sprite.vc-c2-object.is-frozen img{filter:sepia(.25) hue-rotate(155deg) saturate(1.7) drop-shadow(6px 5px 5px #0007)}
+.bt-tok::before{content:"";position:absolute;left:50%;bottom:-6%;width:86%;height:30%;transform:translate(-50%,0);border-radius:50%;background:radial-gradient(closest-side,#000b,#0004 60%,#0000);z-index:-1;pointer-events:none}
+/* Raised blocks and connectors cast a soft shadow onto the lower ground. */
+.gzb.gzm,.gzk{filter:drop-shadow(8px 6px 6px #0006)}
 /* The stair/ramp art is rendered at a flatter angle than the board: a 20° shear turns the treads clockwise onto the
    tile edge while walls stay vertical (author feedback 08.12.2026, compared with rotation 15–30°). */
 .gzk-step{width:var(--gt-w,20%);height:calc(var(--gt-h,18.5%)*1.45);transform:translate(-50%,-34.483%) skewY(-20deg)}
