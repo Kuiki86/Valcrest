@@ -121,5 +121,6 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Entscheidungen des Autors umgesetzt: 8×8 für große Außenorte (Profile market, arena, forest, garden, farm, cemetery), Gegnerstart relativ zum Helden (Nahkampf 3–4, Fernkampf 5–6 Reihen).
 - `index.html`: `gCombatPlace()` (gemeinsam für Formatwahl und Arena-Adapter), `gArenaFormat(c)`, relative Startreihen, Persistenz nur bei gleicher Größe.
 - Tests: Browsertest prüft Marktplatz → 8×8; Geometrietest prüft Verdrahtung; alle Combat-Node-Tests, Simulation 5×5 und 8×8 bestanden.
-- Befund: 8×8 ist leichter (47/13 gegen 38/22), auch mit nahem Start. Balance-Entscheidung offen (siehe Vertrag Abschnitt 8).
+- Befund: 8×8 ist leichter (47/13 gegen 38/22), auch mit nahem Start. Entscheidung des Autors: so lassen, Schwierigkeit hängt vom Gegner ab.
+- Nächste Aufgabe: Höhenumsetzung (Stufen 0–2, Treppe/Rampe +1, Leiter beendet Bewegung, Fernkampf von oben +1). Vorher klären, woher Höhen kommen (Orte mit Podesten/Treppen); Grafikmodule für Treppen/Kanten fehlen noch.
 - Nicht in main, nicht live.
