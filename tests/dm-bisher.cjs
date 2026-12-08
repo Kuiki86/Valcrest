@@ -11,7 +11,7 @@ const ctx={S:null};vm.createContext(ctx);
 vm.runInContext(src.slice(start,end)+';globalThis.api={bisherPending,bisherBlock,bisherApply,BISHER};',ctx);
 const {bisherBlock,bisherApply,BISHER}=ctx.api;
 const same=(a,b)=>assert.equal(JSON.stringify(a),JSON.stringify(b));
-const mem=n=>Array.from({length:n},(_,i)=>'Tag '+(i+1)+': Ereignis '+(i+1)+'.');
+const mem=n=>Array.from({length:n},(_,i)=>'Tag '+(i+1)+': '+(i%2?'Der Hehler Nix bekam Hilfe vom Helden.':'Brisa verlangt eine Rückzahlung, der Held versprach sie.')+' ('+(i+1)+')');
 const summary='Der Held half dem Hehler Nix und versprach Brisa eine Rückzahlung.';
 
 // Kurzer Verlauf: Prompt bleibt unverändert.
@@ -24,7 +24,7 @@ same(ctx.S.memory,mem(17));
 ctx.S={memory:mem(20)};
 let b=bisherBlock();
 assert.match(b,/^ZUM VERDICHTEN \(ältere Ereignisse\)\n/);
-assert.ok(b.includes('- Tag 10: Ereignis 10.')&&!b.includes('Tag 11:'),'nur ältere Einträge');
+assert.ok(b.includes('- Tag 10: ')&&!b.includes('Tag 11:'),'nur ältere Einträge');
 assert.match(b,/NUR diese älteren Ereignisse/);
 assert.match(b,/Nichts hinzufügen/);
 assert.ok(b.endsWith('\n\n'),'eigener Block vor BISHERIGE EREIGNISSE');
@@ -57,10 +57,25 @@ assert.equal(ctx.S.bisher,undefined);
 // Länge und Anzahl sind begrenzt.
 ctx.S={memory:mem(20),bisher:Array.from({length:BISHER.max},(_,i)=>'Alt '+i+' – frühere Zusammenfassung.')};
 bisherBlock();
-assert.equal(bisherApply({bisher:'x'.repeat(900)}),true);
+assert.equal(bisherApply({bisher:(summary+' ').repeat(15)}),true);
 assert.equal(ctx.S.bisher.length,BISHER.max);
 assert.equal(ctx.S.bisher.at(-1).length,BISHER.len);
 assert.equal(ctx.S.bisher[0],'Alt 1 – frühere Zusammenfassung.');
+
+
+// Erfundene Zusammenfassungen (echter Benchmark-Fall) werden abgelehnt, treue übernommen.
+const bote=Array.from({length:20},(_,i)=>'Erinnerung '+i+': Der Bote kennt einen Zugang zur alten Zisterne.');
+ctx.S={memory:bote.slice()};bisherBlock();
+assert.equal(bisherApply({bisher:'Der Held Benchmark lebt als Gossenkind in der Gosse von Valcrest und gehört zu den Kupferratten. Er bereitet sich auf das harte Leben und kommende Mutproben vor.'}),false);
+assert.equal(ctx.S.memory.length,20);
+bisherBlock();
+assert.equal(bisherApply({bisher:'Der Bote kennt einen Zugang zur alten Zisterne.'}),true);
+assert.equal(ctx.S.memory.length,10);
+
+// Freie, aber treue Umformulierung bleibt erlaubt (Beugung, ge-Präfix).
+const fips=Array.from({length:18},(_,i)=>'Tag '+i+': Du wurdest von Fips vor neugierigen Eisenzähnen gewarnt.');
+ctx.S={memory:fips.slice()};bisherBlock();
+assert.equal(bisherApply({bisher:'Fips warnte den Helden mehrfach vor den neugierigen Eisenzähnen.'}),true);
 
 // Einbindung: Block steht direkt vor BISHERIGE EREIGNISSE, Übernahme vor dem neuen Erinnerungssatz.
 assert.ok(src.includes('\n${bisherBlock()}BISHERIGE EREIGNISSE\n'));
