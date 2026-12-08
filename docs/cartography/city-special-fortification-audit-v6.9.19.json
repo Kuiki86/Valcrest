@@ -1,0 +1,139 @@
+{
+  "version": "V6.9.19",
+  "method": "Exact point-to-segment distance for special tower circles and 46 route half widths; circle-rectangle tests for protected maritime envelopes; northern gate gap between round wall caps and road axis to flank tower edges. 3m/unit assumed; no building or terrain clearance verified.",
+  "specialTowers": [
+    {
+      "type": "corner",
+      "x": 32,
+      "y": 67,
+      "r": 3.5,
+      "height_m": 20,
+      "id": "SP-1",
+      "nearestRoute": "STE-KARREE-13",
+      "routeClearanceM": 1000,
+      "protectedHits": []
+    },
+    {
+      "type": "corner",
+      "x": 317,
+      "y": 32,
+      "r": 3.5,
+      "height_m": 20,
+      "id": "SP-2",
+      "nearestRoute": "X-PIL-01",
+      "routeClearanceM": 822,
+      "protectedHits": []
+    },
+    {
+      "type": "corner",
+      "x": 678,
+      "y": 32,
+      "r": 3.5,
+      "height_m": 20,
+      "id": "SP-3",
+      "nearestRoute": "X-MES-01",
+      "routeClearanceM": 949.7,
+      "protectedHits": []
+    },
+    {
+      "type": "corner",
+      "x": 968,
+      "y": 47,
+      "r": 3.5,
+      "height_m": 20,
+      "id": "SP-4",
+      "nearestRoute": "MES-V6915-R05",
+      "routeClearanceM": 1027.6,
+      "protectedHits": []
+    },
+    {
+      "type": "corner",
+      "x": 32,
+      "y": 958,
+      "r": 3.5,
+      "height_m": 20,
+      "id": "SP-5",
+      "nearestRoute": "GOS-HOF-11",
+      "routeClearanceM": 122.1,
+      "protectedHits": []
+    },
+    {
+      "type": "gate_flank",
+      "x": 308,
+      "y": 67,
+      "r": 3,
+      "height_m": 24,
+      "id": "SP-6",
+      "nearestRoute": "X-PIL-01",
+      "routeClearanceM": 718.6,
+      "protectedHits": []
+    },
+    {
+      "type": "gate_flank",
+      "x": 317,
+      "y": 57,
+      "r": 3,
+      "height_m": 24,
+      "id": "SP-7",
+      "nearestRoute": "X-PIL-01",
+      "routeClearanceM": 748.5,
+      "protectedHits": []
+    },
+    {
+      "type": "harbor",
+      "x": 968,
+      "y": 879,
+      "r": 3.5,
+      "height_m": 22,
+      "id": "SP-8",
+      "nearestRoute": "MES-V6915-R03",
+      "routeClearanceM": 1113.7,
+      "protectedHits": []
+    },
+    {
+      "type": "harbor",
+      "x": 342,
+      "y": 881,
+      "r": 3.5,
+      "height_m": 22,
+      "id": "SP-9",
+      "nearestRoute": "GOS-HOF-05",
+      "routeClearanceM": 67,
+      "protectedHits": []
+    }
+  ],
+  "gate": {
+    "road": "ZA-kronhuegel-5",
+    "point": [
+      316.89473684210526,
+      67
+    ],
+    "roadPoints": [
+      [
+        495,
+        255
+      ],
+      [
+        315,
+        65
+      ]
+    ],
+    "wallEndClearGapM": 5.7,
+    "flankChecks": [
+      {
+        "x": 308,
+        "y": 67,
+        "clearanceToRoadAxisM": 12.8
+      },
+      {
+        "x": 317,
+        "y": 57,
+        "clearanceToRoadAxisM": 15.7
+      }
+    ],
+    "actualClearWidthVerified": false,
+    "externalRoadContinuationVerified": false
+  },
+  "navigationApproved": false,
+  "renderApproved": false
+}

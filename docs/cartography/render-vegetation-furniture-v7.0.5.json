@@ -1,0 +1,1974 @@
+{
+  "version": "7.0.5",
+  "status": "vegetation_furniture_planning",
+  "geometryBlob": "0f7e48c71e40c0b37f27f42d2f03a97e85dfb65d",
+  "notes": "Green layer shape references are not necessarily vegetation or distinct sites. No furniture or trees placed automatically. Require polygon clearance, road and access protection, canopy overlap review, and site-specific approval. IDs are source-version-specific.",
+  "profiles": {
+    "MAP01": {
+      "plants": [
+        "formal hedges",
+        "ornamental trees",
+        "flower beds"
+      ],
+      "furniture": [
+        "gilded lantern",
+        "marble bench",
+        "ornamental fountain"
+      ]
+    },
+    "MAP02": {
+      "plants": [
+        "courtyard trees",
+        "climbing ivy"
+      ],
+      "furniture": [
+        "blue hextech globe lamp",
+        "stone bench",
+        "academic fountain"
+      ]
+    },
+    "MAP03": {
+      "plants": [
+        "ancient trees",
+        "woodland undergrowth",
+        "botanical beds"
+      ],
+      "furniture": [
+        "wooden bench",
+        "garden lantern",
+        "planting pots"
+      ]
+    },
+    "MAP04": {
+      "plants": [
+        "cloister herbs",
+        "cypress",
+        "courtyard trees"
+      ],
+      "furniture": [
+        "votive lantern",
+        "stone bench",
+        "ritual fountain"
+      ]
+    },
+    "MAP05": {
+      "plants": [
+        "linden trees",
+        "small courtyard beds"
+      ],
+      "furniture": [
+        "iron lantern",
+        "public well",
+        "wooden bench",
+        "market stall"
+      ]
+    },
+    "MAP06": {
+      "plants": [
+        "street trees",
+        "decorative planters"
+      ],
+      "furniture": [
+        "merchant lantern",
+        "market stall",
+        "notice board",
+        "stone fountain"
+      ]
+    },
+    "MAP07": {
+      "plants": [
+        "sparse hardy shrubs"
+      ],
+      "furniture": [
+        "industrial hextech lamp",
+        "crates",
+        "bollards",
+        "tool racks"
+      ]
+    },
+    "MAP08": {
+      "plants": [
+        "sparse weeds",
+        "improvised pots"
+      ],
+      "furniture": [
+        "patched lantern",
+        "barrel",
+        "makeshift stall",
+        "water bucket"
+      ]
+    },
+    "MAP09": {
+      "plants": [
+        "salt tolerant shrubs"
+      ],
+      "furniture": [
+        "quay lamp",
+        "mooring bollard",
+        "fish stall",
+        "rope coils",
+        "crates"
+      ]
+    }
+  },
+  "counts": {
+    "MAP01": 2,
+    "MAP02": 2,
+    "MAP03": 87,
+    "MAP04": 10,
+    "MAP05": 6,
+    "MAP06": 2,
+    "MAP07": 3,
+    "MAP08": 8,
+    "MAP09": 8
+  },
+  "rows": [
+    {
+      "id": "MAP01:green:001",
+      "district": "MAP01",
+      "shape": "rect",
+      "geometry": {
+        "x": "330",
+        "y": "48",
+        "width": "335",
+        "height": "159"
+      },
+      "sourceFill": "#b6c497",
+      "title": null,
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP01:green:002",
+      "district": "MAP01",
+      "shape": "rect",
+      "geometry": {
+        "x": "569.525",
+        "y": "111.6",
+        "width": "82.07500000000005",
+        "height": "83.475"
+      },
+      "sourceFill": "#a5b784",
+      "title": null,
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP02:green:001",
+      "district": "MAP02",
+      "shape": "rect",
+      "geometry": {
+        "x": "695",
+        "y": "60",
+        "width": "260",
+        "height": "273"
+      },
+      "sourceFill": "#b6c497",
+      "title": null,
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP02:green:002",
+      "district": "MAP02",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "809.4",
+        "cy": "281.13",
+        "rx": "35.1",
+        "ry": "28.665"
+      },
+      "sourceFill": "#80b4c6",
+      "title": null,
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:001",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "40",
+        "y": "75",
+        "width": "115",
+        "height": "115"
+      },
+      "sourceFill": "#9fb782",
+      "title": "Waldreserve Nordwest",
+      "category": "vegetation_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:002",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "40",
+        "y": "200",
+        "width": "115",
+        "height": "115"
+      },
+      "sourceFill": "#9fb782",
+      "title": "Waldreserve Südwest",
+      "category": "vegetation_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:003",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "83",
+        "y": "108",
+        "width": "24",
+        "height": "24"
+      },
+      "sourceFill": "#9fb782",
+      "title": "HAI-001",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:004",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "118",
+        "y": "143",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#9fb782",
+      "title": "HAI-002",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:005",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "130.04",
+        "cy": "150",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-002",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:006",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "128.5638181771802",
+        "cy": "153.5638181771802",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-002",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:007",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "125",
+        "cy": "155.04",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-002",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:008",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "121.4361818228198",
+        "cy": "153.5638181771802",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-002",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:009",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "119.96",
+        "cy": "150",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-002",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:010",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "121.4361818228198",
+        "cy": "146.4361818228198",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-002",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:011",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "125",
+        "cy": "144.96",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-002",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:012",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "128.5638181771802",
+        "cy": "146.4361818228198",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-002",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:013",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "53",
+        "y": "143",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#9fb782",
+      "title": "HAI-009",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:014",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "118",
+        "y": "88",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#9fb782",
+      "title": "HAI-012",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:015",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "130.04",
+        "cy": "95",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-012",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:016",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "128.5638181771802",
+        "cy": "98.5638181771802",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-012",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:017",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "125",
+        "cy": "100.04",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-012",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:018",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "121.4361818228198",
+        "cy": "98.5638181771802",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-012",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:019",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "119.96",
+        "cy": "95",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-012",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:020",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "121.4361818228198",
+        "cy": "91.4361818228198",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-012",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:021",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "125",
+        "cy": "89.96",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-012",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:022",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "128.5638181771802",
+        "cy": "91.4361818228198",
+        "r": "1"
+      },
+      "sourceFill": "#a8a397",
+      "title": "HAI-012",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:023",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "48",
+        "y": "83",
+        "width": "24",
+        "height": "24"
+      },
+      "sourceFill": "#9fb782",
+      "title": "HAI-026",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:024",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "88",
+        "y": "163",
+        "width": "24",
+        "height": "24"
+      },
+      "sourceFill": "#9fb782",
+      "title": "HAI-028",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:025",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "175",
+        "y": "87.5",
+        "width": "30",
+        "height": "25"
+      },
+      "sourceFill": "#a6bd87",
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:026",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "176",
+        "y": "88.5",
+        "width": "13",
+        "height": "10.5"
+      },
+      "sourceFill": "#b7d4cb",
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:027",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M179.25 88.5v10.5"
+      },
+      "sourceFill": null,
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:028",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M182.5 88.5v10.5"
+      },
+      "sourceFill": null,
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:029",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M185.75 88.5v10.5"
+      },
+      "sourceFill": null,
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:030",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "191",
+        "y": "88.5",
+        "width": "13",
+        "height": "10.5"
+      },
+      "sourceFill": "#b7d4cb",
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:031",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M194.25 88.5v10.5"
+      },
+      "sourceFill": null,
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:032",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M197.5 88.5v10.5"
+      },
+      "sourceFill": null,
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:033",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M200.75 88.5v10.5"
+      },
+      "sourceFill": null,
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:034",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "176",
+        "y": "101",
+        "width": "13",
+        "height": "10.5"
+      },
+      "sourceFill": "#b7d4cb",
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:035",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M179.25 101v10.5"
+      },
+      "sourceFill": null,
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:036",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M182.5 101v10.5"
+      },
+      "sourceFill": null,
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:037",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M185.75 101v10.5"
+      },
+      "sourceFill": null,
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:038",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "191",
+        "y": "101",
+        "width": "13",
+        "height": "10.5"
+      },
+      "sourceFill": "#b7d4cb",
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:039",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M194.25 101v10.5"
+      },
+      "sourceFill": null,
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:040",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M197.5 101v10.5"
+      },
+      "sourceFill": null,
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:041",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M200.75 101v10.5"
+      },
+      "sourceFill": null,
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:042",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "263",
+        "y": "93",
+        "width": "24",
+        "height": "24"
+      },
+      "sourceFill": "#9fb782",
+      "title": "HAI-014",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:043",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "223",
+        "y": "83",
+        "width": "24",
+        "height": "24"
+      },
+      "sourceFill": "#9fb782",
+      "title": "HAI-016",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:044",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "226",
+        "y": "88",
+        "width": "3",
+        "height": "3"
+      },
+      "sourceFill": "#d1ac61",
+      "title": "HAI-016",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:045",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "233",
+        "y": "88",
+        "width": "3",
+        "height": "3"
+      },
+      "sourceFill": "#d1ac61",
+      "title": "HAI-016",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:046",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "240",
+        "y": "88",
+        "width": "3",
+        "height": "3"
+      },
+      "sourceFill": "#d1ac61",
+      "title": "HAI-016",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:047",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "226",
+        "y": "98",
+        "width": "3",
+        "height": "3"
+      },
+      "sourceFill": "#d1ac61",
+      "title": "HAI-016",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:048",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "233",
+        "y": "98",
+        "width": "3",
+        "height": "3"
+      },
+      "sourceFill": "#d1ac61",
+      "title": "HAI-016",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:049",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "240",
+        "y": "98",
+        "width": "3",
+        "height": "3"
+      },
+      "sourceFill": "#d1ac61",
+      "title": "HAI-016",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:050",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "263",
+        "y": "143",
+        "width": "24",
+        "height": "24"
+      },
+      "sourceFill": "#a6bd87",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:051",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "266",
+        "cy": "146",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:052",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "272",
+        "cy": "146",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:053",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "278",
+        "cy": "146",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:054",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "284",
+        "cy": "146",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:055",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "266",
+        "cy": "152",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:056",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "272",
+        "cy": "152",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:057",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "278",
+        "cy": "152",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:058",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "284",
+        "cy": "152",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:059",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "266",
+        "cy": "158",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:060",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "272",
+        "cy": "158",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:061",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "278",
+        "cy": "158",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:062",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "284",
+        "cy": "158",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:063",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "266",
+        "cy": "164",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:064",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "272",
+        "cy": "164",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:065",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "278",
+        "cy": "164",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:066",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "284",
+        "cy": "164",
+        "r": "2"
+      },
+      "sourceFill": "#718d57",
+      "title": "HAI-017",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:067",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "203",
+        "y": "158",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#a6bd87",
+      "title": "HAI-024 – Höhenentwurf 8 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:068",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "204",
+        "y": "160",
+        "width": "5",
+        "height": "10"
+      },
+      "sourceFill": "#b7d4cb",
+      "title": "HAI-024 – Höhenentwurf 8 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:069",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M204 165h5"
+      },
+      "sourceFill": "none",
+      "title": "HAI-024 – Höhenentwurf 8 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:070",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "211",
+        "y": "160",
+        "width": "5",
+        "height": "10"
+      },
+      "sourceFill": "#b7d4cb",
+      "title": "HAI-024 – Höhenentwurf 8 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:071",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M211 165h5"
+      },
+      "sourceFill": "none",
+      "title": "HAI-024 – Höhenentwurf 8 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:072",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "238",
+        "y": "128",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#9fb782",
+      "title": "HAI-027",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:073",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "43",
+        "y": "208",
+        "width": "24",
+        "height": "24"
+      },
+      "sourceFill": "#a6bd87",
+      "title": "HAI-003",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:074",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M46 213l3 -4 3 4v5h-6Z"
+      },
+      "sourceFill": "#b9a17c",
+      "title": "HAI-003",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:075",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M53 213l3 -4 3 4v5h-6Z"
+      },
+      "sourceFill": "#b9a17c",
+      "title": "HAI-003",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:076",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M60 213l3 -4 3 4v5h-6Z"
+      },
+      "sourceFill": "#b9a17c",
+      "title": "HAI-003",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:077",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "55",
+        "cy": "224",
+        "r": "2"
+      },
+      "sourceFill": "#a95f3c",
+      "title": "HAI-003",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:078",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "108",
+        "y": "208",
+        "width": "24",
+        "height": "24"
+      },
+      "sourceFill": "#b8c99a",
+      "title": "HAI-020",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:079",
+      "district": "MAP03",
+      "shape": "path",
+      "geometry": {
+        "d": "M111 211h18v18h-15v-12h9v6h-3"
+      },
+      "sourceFill": "none",
+      "title": "HAI-020",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:080",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "113",
+        "y": "278",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#9fb782",
+      "title": "HAI-022",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:081",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "53",
+        "y": "293",
+        "width": "24",
+        "height": "24"
+      },
+      "sourceFill": "#9fb782",
+      "title": "HAI-025",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:082",
+      "district": "MAP03",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "235",
+        "cy": "245",
+        "rx": "22",
+        "ry": "22"
+      },
+      "sourceFill": "#80b4c6",
+      "title": "HAI-013",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:083",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "168",
+        "y": "288",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#9fb782",
+      "title": "HAI-023",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:084",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "95",
+        "cy": "120",
+        "r": "7.5"
+      },
+      "sourceFill": "#507344",
+      "title": "Baum der ersten Wurzeln – Naturwahrzeichen – Höhenentwurf 36 m",
+      "category": "vegetation_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:085",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "93",
+        "cy": "118",
+        "r": "4"
+      },
+      "sourceFill": "#78965e",
+      "title": "Baum der ersten Wurzeln – Naturwahrzeichen – Höhenentwurf 36 m",
+      "category": "vegetation_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:086",
+      "district": "MAP03",
+      "shape": "circle",
+      "geometry": {
+        "cx": "60",
+        "cy": "95",
+        "r": "5"
+      },
+      "sourceFill": "#64844d",
+      "title": "Baumkronenarchitektur – generische Darstellung – Höhenentwurf 16 m",
+      "category": "vegetation_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP03:green:087",
+      "district": "MAP03",
+      "shape": "rect",
+      "geometry": {
+        "x": "58",
+        "y": "93",
+        "width": "4",
+        "height": "4"
+      },
+      "sourceFill": "#a58c70",
+      "title": "Baumkronenarchitektur – generische Darstellung – Höhenentwurf 16 m",
+      "category": "vegetation_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP04:green:001",
+      "district": "MAP04",
+      "shape": "rect",
+      "geometry": {
+        "x": "490",
+        "y": "317",
+        "width": "20",
+        "height": "20"
+      },
+      "sourceFill": "#d4c6a5",
+      "title": "KIR-012",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP04:green:002",
+      "district": "MAP04",
+      "shape": "rect",
+      "geometry": {
+        "x": "537",
+        "y": "295",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#b7a18a",
+      "title": "KIR-013 – Höhenentwurf 8 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP04:green:003",
+      "district": "MAP04",
+      "shape": "rect",
+      "geometry": {
+        "x": "540",
+        "y": "298",
+        "width": "8",
+        "height": "8"
+      },
+      "sourceFill": "#a8b88b",
+      "title": "KIR-013 – Höhenentwurf 8 m",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP04:green:004",
+      "district": "MAP04",
+      "shape": "rect",
+      "geometry": {
+        "x": "448",
+        "y": "293",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#d4c6a5",
+      "title": "KIR-033",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP04:green:005",
+      "district": "MAP04",
+      "shape": "rect",
+      "geometry": {
+        "x": "373",
+        "y": "378",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#d4c6a5",
+      "title": "KIR-014",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP04:green:006",
+      "district": "MAP04",
+      "shape": "rect",
+      "geometry": {
+        "x": "490",
+        "y": "340",
+        "width": "20",
+        "height": "20"
+      },
+      "sourceFill": "#d4c6a5",
+      "title": "KIR-027",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP04:green:007",
+      "district": "MAP04",
+      "shape": "rect",
+      "geometry": {
+        "x": "533",
+        "y": "378",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#d4c6a5",
+      "title": "KIR-035",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP04:green:008",
+      "district": "MAP04",
+      "shape": "circle",
+      "geometry": {
+        "cx": "540",
+        "cy": "385",
+        "r": "3"
+      },
+      "sourceFill": "#80b4c6",
+      "title": "KIR-035",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP04:green:009",
+      "district": "MAP04",
+      "shape": "rect",
+      "geometry": {
+        "x": "593",
+        "y": "358",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#d4c6a5",
+      "title": "KIR-016",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP04:green:010",
+      "district": "MAP04",
+      "shape": "rect",
+      "geometry": {
+        "x": "643",
+        "y": "378",
+        "width": "14",
+        "height": "14"
+      },
+      "sourceFill": "#d4c6a5",
+      "title": "KIR-020",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP05:green:001",
+      "district": "MAP05",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "90",
+        "cy": "375",
+        "rx": "6",
+        "ry": "4.5"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "STE-001 Galgenplatz – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP05:green:002",
+      "district": "MAP05",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "90",
+        "cy": "415",
+        "rx": "3",
+        "ry": "2.25"
+      },
+      "sourceFill": "#9db17d",
+      "title": "STE-010 Erinnerungsort für Gefangene – Flächenentwurf",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP05:green:003",
+      "district": "MAP05",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "120",
+        "cy": "550",
+        "rx": "3",
+        "ry": "2.25"
+      },
+      "sourceFill": "#9db17d",
+      "title": "STE-026 Spielplatz am Lindenhof – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP05:green:004",
+      "district": "MAP05",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "95",
+        "cy": "610",
+        "rx": "6",
+        "ry": "4.5"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "STE-006 Jahrmarktplatz – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP05:green:005",
+      "district": "MAP05",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "160",
+        "cy": "650",
+        "rx": "6",
+        "ry": "4.5"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "STE-034 Platz der Wanderbarden – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP05:green:006",
+      "district": "MAP05",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "240",
+        "cy": "610",
+        "rx": "6",
+        "ry": "4.5"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "STE-036 Städtischer Tiermarkt – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP06:green:001",
+      "district": "MAP06",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "480",
+        "cy": "510",
+        "rx": "3",
+        "ry": "2.25"
+      },
+      "sourceFill": "#9db17d",
+      "title": "GIL-007 Schwarzes Brett – Flächenentwurf",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP06:green:002",
+      "district": "MAP06",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "525",
+        "cy": "655",
+        "rx": "4",
+        "ry": "3"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "GIL-032 Karawanenhof – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP07:green:001",
+      "district": "MAP07",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "710",
+        "cy": "390",
+        "rx": "4",
+        "ry": "3"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "MES-002 Werkstatthof – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP07:green:002",
+      "district": "MAP07",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "900",
+        "cy": "430",
+        "rx": "3",
+        "ry": "2.25"
+      },
+      "sourceFill": "#9db17d",
+      "title": "MES-017 Hextech-Prüfgelände – Flächenentwurf",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP07:green:003",
+      "district": "MAP07",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "930",
+        "cy": "660",
+        "rx": "3",
+        "ry": "2.25"
+      },
+      "sourceFill": "#9db17d",
+      "title": "MES-032 Erfinderfriedhof – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP08:green:001",
+      "district": "MAP08",
+      "shape": "rect",
+      "geometry": {
+        "x": "172.5",
+        "y": "932.5",
+        "width": "5",
+        "height": "5"
+      },
+      "sourceFill": "#8d8779",
+      "title": "GOS-028 Kanalzugänge – Schutzfläche",
+      "category": "protected",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP08:green:002",
+      "district": "MAP08",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "105",
+        "cy": "790",
+        "rx": "4",
+        "ry": "3"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "GOS-006 Vorratshof des Händlers – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP08:green:003",
+      "district": "MAP08",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "205",
+        "cy": "790",
+        "rx": "4",
+        "ry": "3"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "GOS-009 Hinterhof des Zeugen – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP08:green:004",
+      "district": "MAP08",
+      "shape": "rect",
+      "geometry": {
+        "x": "59",
+        "y": "890.5",
+        "width": "12",
+        "height": "9"
+      },
+      "sourceFill": "#d5c09b",
+      "title": "GOS-034 Flickermarkt – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP08:green:005",
+      "district": "MAP08",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "190",
+        "cy": "895",
+        "rx": "6",
+        "ry": "5"
+      },
+      "sourceFill": "#c5a989",
+      "title": "GOS-037 Gassenarena – Flächenentwurf",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP08:green:006",
+      "district": "MAP08",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "190",
+        "cy": "895",
+        "rx": "4.38",
+        "ry": "3.65"
+      },
+      "sourceFill": "#d5bd98",
+      "title": "GOS-037 Gassenarena – Flächenentwurf",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP08:green:007",
+      "district": "MAP08",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "235",
+        "cy": "895",
+        "rx": "4",
+        "ry": "3"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "GOS-038 Bettlerhof – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP08:green:008",
+      "district": "MAP08",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "310",
+        "cy": "895",
+        "rx": "6",
+        "ry": "4.5"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "GOS-047 Platz der gebrochenen Versprechen – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP09:green:001",
+      "district": "MAP09",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "375",
+        "cy": "720",
+        "rx": "6",
+        "ry": "4.5"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "HAF-005 Fischmarkt – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP09:green:002",
+      "district": "MAP09",
+      "shape": "rect",
+      "geometry": {
+        "x": "410",
+        "y": "705",
+        "width": "40",
+        "height": "30"
+      },
+      "sourceFill": "#e1cfad",
+      "title": "HAF-006 Großmarktplatz – Freiflächenentwurf, Midnight Obscura",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP09:green:003",
+      "district": "MAP09",
+      "shape": "rect",
+      "geometry": {
+        "x": "412",
+        "y": "707",
+        "width": "36",
+        "height": "26"
+      },
+      "sourceFill": "none",
+      "title": "HAF-006 Großmarktplatz – Freiflächenentwurf, Midnight Obscura",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP09:green:004",
+      "district": "MAP09",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "540",
+        "cy": "720",
+        "rx": "6",
+        "ry": "4.5"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "HAF-032 Gewürzmarkt – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP09:green:005",
+      "district": "MAP09",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "430",
+        "cy": "770",
+        "rx": "6",
+        "ry": "4.5"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "HAF-039 Muschelmarkt – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP09:green:006",
+      "district": "MAP09",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "375",
+        "cy": "825",
+        "rx": "4",
+        "ry": "3"
+      },
+      "sourceFill": "#d5c6a9",
+      "title": "HAF-011 Verladehof – Flächenentwurf",
+      "category": "open_space_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP09:green:007",
+      "district": "MAP09",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "600",
+        "cy": "865",
+        "rx": "3",
+        "ry": "2.25"
+      },
+      "sourceFill": "#9db17d",
+      "title": "HAF-015 Treffpunkt am Wasser – Flächenentwurf",
+      "category": "unclassified_review",
+      "status": "review_only"
+    },
+    {
+      "id": "MAP09:green:008",
+      "district": "MAP09",
+      "shape": "ellipse",
+      "geometry": {
+        "cx": "700",
+        "cy": "930",
+        "rx": "8",
+        "ry": "6"
+      },
+      "sourceFill": "#83b6c8",
+      "title": "HAF-025 Ankerboje – Flächenentwurf",
+      "category": "unclassified_review",
+      "status": "review_only"
+    }
+  ],
+  "landmarkRules": [
+    {
+      "site": "HAF-006",
+      "rule": "Keep central festival and Midnight Obscura event area clear; removable perimeter stalls only after event layout approval."
+    },
+    {
+      "site": "GOS-028",
+      "rule": "Protect sewer access; no props or planting over entrances."
+    },
+    {
+      "site": "STE-014",
+      "rule": "Four fountains as site-specific landmark; verify positions against original anchor."
+    },
+    {
+      "site": "MAP03",
+      "rule": "Preserve woodland reserves and ancient tree landmark; no generic tree replacement."
+    }
+  ]
+}

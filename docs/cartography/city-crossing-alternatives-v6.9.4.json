@@ -1,0 +1,115 @@
+{
+  "version": "V6.9.4-alternatives",
+  "status": "candidate_only",
+  "scale_m_per_unit": 3,
+  "method": "Sampled polylines at <=0.25 map units against first rectangles of tagged building groups in five district maps. Coverage differs from original V6.9.4 report. No claim of comparative complete clearance.",
+  "checkedTaggedRectangles": [
+    3,
+    19,
+    358,
+    146,
+    803
+  ],
+  "routes": [
+    {
+      "id": "X-V694-01",
+      "type": "pilgrim",
+      "points": [
+        [
+          312.0132743362832,
+          294.8008849557522
+        ],
+        [
+          315,
+          295
+        ],
+        [
+          320,
+          300
+        ],
+        [
+          325,
+          340
+        ]
+      ],
+      "links": [
+        "RD-003-1",
+        "ZA-tempel-3"
+      ],
+      "width_m": 3,
+      "length_m": 151,
+      "sampledHits": []
+    },
+    {
+      "id": "X-V694-02",
+      "type": "service",
+      "points": [
+        [
+          680,
+          345
+        ],
+        [
+          674,
+          355
+        ],
+        [
+          674,
+          382
+        ],
+        [
+          680,
+          382
+        ],
+        [
+          690,
+          382
+        ],
+        [
+          695,
+          355
+        ]
+      ],
+      "links": [
+        "RD-002-2",
+        "ZA-arkanum-2"
+      ],
+      "width_m": 5,
+      "length_m": 246,
+      "sampledHits": [
+        "MES-V681-B001"
+      ],
+      "notes": "Ends at walkway rather than freight road; not a validated vehicle route."
+    },
+    {
+      "id": "X-V694-03",
+      "type": "stairs",
+      "points": [
+        [
+          327,
+          680
+        ],
+        [
+          327,
+          690
+        ],
+        [
+          327,
+          710
+        ],
+        [
+          327,
+          725
+        ]
+      ],
+      "links": [
+        "GIL-V64-R14",
+        "RD-006-3"
+      ],
+      "width_m": 3,
+      "length_m": 135,
+      "sampledHits": []
+    }
+  ],
+  "navigationApproved": false,
+  "renderApproved": false
+}

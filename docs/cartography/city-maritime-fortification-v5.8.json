@@ -1,0 +1,197 @@
+{
+  "version": "5.8",
+  "status": "candidate_only",
+  "water": {
+    "worldBand": [
+      350,
+      895,
+      960,
+      950
+    ],
+    "shoreline": [
+      [
+        350,
+        885
+      ],
+      [
+        570,
+        885
+      ],
+      [
+        580,
+        890
+      ],
+      [
+        960,
+        885
+      ]
+    ],
+    "displayPolygon": [
+      [
+        340,
+        885
+      ],
+      [
+        570,
+        885
+      ],
+      [
+        580,
+        890
+      ],
+      [
+        960,
+        885
+      ],
+      [
+        970,
+        885
+      ],
+      [
+        970,
+        960
+      ],
+      [
+        340,
+        960
+      ]
+    ],
+    "decision": "Retain display polygon as maritime render extent; worldBand remains unchanged pending terrain semantics and navigation review."
+  },
+  "specialTowers": [
+    {
+      "type": "corner",
+      "x": 32,
+      "y": 67,
+      "r": 3.5,
+      "height_m": 20
+    },
+    {
+      "type": "corner",
+      "x": 317,
+      "y": 32,
+      "r": 3.5,
+      "height_m": 20
+    },
+    {
+      "type": "corner",
+      "x": 678,
+      "y": 32,
+      "r": 3.5,
+      "height_m": 20
+    },
+    {
+      "type": "corner",
+      "x": 968,
+      "y": 47,
+      "r": 3.5,
+      "height_m": 20
+    },
+    {
+      "type": "corner",
+      "x": 32,
+      "y": 958,
+      "r": 3.5,
+      "height_m": 20
+    },
+    {
+      "type": "gate_flank",
+      "x": 308,
+      "y": 67,
+      "r": 3,
+      "height_m": 24
+    },
+    {
+      "type": "gate_flank",
+      "x": 317,
+      "y": 57,
+      "r": 3,
+      "height_m": 24
+    },
+    {
+      "type": "harbor",
+      "x": 968,
+      "y": 879,
+      "r": 3.5,
+      "height_m": 22
+    },
+    {
+      "type": "harbor",
+      "x": 342,
+      "y": 881,
+      "r": 3.5,
+      "height_m": 22
+    }
+  ],
+  "protectedMaritimeEnvelopes": [
+    {
+      "id": "shipyard",
+      "rect": [
+        516,
+        872,
+        589,
+        925
+      ]
+    },
+    {
+      "id": "floating_market",
+      "rect": [
+        480,
+        872,
+        520,
+        930
+      ]
+    },
+    {
+      "id": "fishing",
+      "rect": [
+        596,
+        886,
+        650,
+        911
+      ]
+    },
+    {
+      "id": "cargo",
+      "rect": [
+        675,
+        886,
+        740,
+        915
+      ]
+    },
+    {
+      "id": "public",
+      "rect": [
+        785,
+        886,
+        813,
+        910
+      ]
+    },
+    {
+      "id": "royal_diplomatic",
+      "rect": [
+        857,
+        874,
+        930,
+        924
+      ]
+    },
+    {
+      "id": "quarantine",
+      "rect": [
+        925,
+        927,
+        955,
+        950
+      ]
+    }
+  ],
+  "notes": [
+    "No continuous quay wall added.",
+    "Special towers are candidates, not included in V5.7 standard tower screen.",
+    "No world terrain or navigation change."
+  ],
+  "maritimeEnvelopeConflicts": []
+}

@@ -1,5 +1,7 @@
 const {ids:approvedReleaseIds}=require('./rc11-release-fixtures.cjs');
 const fs = require('node:fs');
+// Combat 2 presentation hooks (action/artifact highlights for the narration ledger) are irrelevant for RC11 mechanics here.
+globalThis.gCombat2ActionHighlight=()=>{};globalThis.gCombat2ArtifactHighlight=()=>{};globalThis.gCombat2EnemyHighlight=()=>{};globalThis.itemName=globalThis.itemName||(it=>String(it?.def||""));
 const path = require('node:path');
 
 function run(host,rules){

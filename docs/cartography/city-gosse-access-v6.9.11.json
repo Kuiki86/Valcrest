@@ -1,0 +1,490 @@
+{
+  "version": "V6.9.11",
+  "source": "map08-density-v6.7.4.html",
+  "method": "1-unit grid BFS from documented courtyard passage centers to existing or candidate road centerlines or earlier new lanes; 0.4-unit padding against titled first rectangle AABBs and scaled landmark envelopes; segment samples at 0.125 units; 3 m/unit assumed. Road-center proximity only, no full footprint, terrain, bridge level, protected layer or navigation validation. Search limited south of bridge (y>=730).",
+  "width_m": 2.4,
+  "parsedBounds": 839,
+  "taggedHouses": 800,
+  "over60mBefore": 191,
+  "over60mAfter": 85,
+  "routes": [
+    {
+      "id": "GOS-HOF-01",
+      "start": [
+        46.5104,
+        799.98286
+      ],
+      "link": {
+        "id": "LN-01 stairs",
+        "point": [
+          40,
+          775
+        ]
+      },
+      "points": [
+        [
+          46.5104,
+          799.98286
+        ],
+        [
+          45,
+          804
+        ],
+        [
+          36,
+          803
+        ],
+        [
+          36,
+          787
+        ],
+        [
+          40,
+          775
+        ]
+      ],
+      "length_m": 126,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-02",
+      "start": [
+        78.0232,
+        799.93151
+      ],
+      "link": {
+        "id": "GOS-HOF-01",
+        "point": [
+          45.12385811390611,
+          803.6705803868533
+        ]
+      },
+      "points": [
+        [
+          78.0232,
+          799.93151
+        ],
+        [
+          67,
+          802
+        ],
+        [
+          54,
+          804
+        ],
+        [
+          46,
+          804
+        ],
+        [
+          45.12385811390611,
+          803.6705803868533
+        ]
+      ],
+      "length_m": 100,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-03",
+      "start": [
+        46.0232,
+        828.93151
+      ],
+      "link": {
+        "id": "GOS-HOF-02",
+        "point": [
+          56.78034682080925,
+          803.5722543352601
+        ]
+      },
+      "points": [
+        [
+          46.0232,
+          828.93151
+        ],
+        [
+          57,
+          819
+        ],
+        [
+          56.78034682080925,
+          803.5722543352601
+        ]
+      ],
+      "length_m": 91,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-04",
+      "start": [
+        79.9768,
+        828.93151
+      ],
+      "link": {
+        "id": "ZA-gosse-2 alley",
+        "point": [
+          74.40997830802601,
+          854.3210412147505
+        ]
+      },
+      "points": [
+        [
+          79.9768,
+          828.93151
+        ],
+        [
+          79,
+          834
+        ],
+        [
+          73,
+          837
+        ],
+        [
+          73,
+          847
+        ],
+        [
+          74.40997830802601,
+          854.3210412147505
+        ]
+      ],
+      "length_m": 88,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-05",
+      "start": [
+        271,
+        858
+      ],
+      "link": {
+        "id": "LN-04 alley",
+        "point": [
+          334,
+          775
+        ]
+      },
+      "points": [
+        [
+          271,
+          858
+        ],
+        [
+          273,
+          862
+        ],
+        [
+          334,
+          856
+        ],
+        [
+          334,
+          775
+        ]
+      ],
+      "length_m": 440,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-06",
+      "start": [
+        47.4896,
+        886.98286
+      ],
+      "link": {
+        "id": "GOS-V62-08 Stichgasse – 36 m; registrierte Häuser freigehalten",
+        "point": [
+          85.23750894113472,
+          894.439644639779
+        ]
+      },
+      "points": [
+        [
+          47.4896,
+          886.98286
+        ],
+        [
+          49,
+          891
+        ],
+        [
+          85,
+          891
+        ],
+        [
+          85.23750894113472,
+          894.439644639779
+        ]
+      ],
+      "length_m": 131,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-07",
+      "start": [
+        79,
+        887
+      ],
+      "link": {
+        "id": "GOS-HOF-06",
+        "point": [
+          79,
+          891
+        ]
+      },
+      "points": [
+        [
+          79,
+          887
+        ],
+        [
+          79,
+          891
+        ]
+      ],
+      "length_m": 12,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-08",
+      "start": [
+        110.5104,
+        886.98286
+      ],
+      "link": {
+        "id": "GOS-V61-Q04 – 210 m; registrierte Häuser freigehalten",
+        "point": [
+          95.20584224569669,
+          887.0592892373779
+        ]
+      },
+      "points": [
+        [
+          110.5104,
+          886.98286
+        ],
+        [
+          95.20584224569669,
+          887.0592892373779
+        ]
+      ],
+      "length_m": 46,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-09",
+      "start": [
+        207.4896,
+        886.98286
+      ],
+      "link": {
+        "id": "GOS-HOF-05",
+        "point": [
+          273,
+          862
+        ]
+      },
+      "points": [
+        [
+          207.4896,
+          886.98286
+        ],
+        [
+          209,
+          891
+        ],
+        [
+          213,
+          894
+        ],
+        [
+          213,
+          896
+        ],
+        [
+          260,
+          894
+        ],
+        [
+          260,
+          874
+        ],
+        [
+          263,
+          869
+        ],
+        [
+          273,
+          862
+        ]
+      ],
+      "length_m": 289,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-10",
+      "start": [
+        270.5104,
+        886.98286
+      ],
+      "link": {
+        "id": "GOS-HOF-09",
+        "point": [
+          260,
+          891
+        ]
+      },
+      "points": [
+        [
+          270.5104,
+          886.98286
+        ],
+        [
+          269,
+          891
+        ],
+        [
+          260,
+          891
+        ]
+      ],
+      "length_m": 40,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-11",
+      "start": [
+        47,
+        916
+      ],
+      "link": {
+        "id": "GOS-HOF-06",
+        "point": [
+          49,
+          891
+        ]
+      },
+      "points": [
+        [
+          47,
+          916
+        ],
+        [
+          45,
+          912
+        ],
+        [
+          39,
+          906
+        ],
+        [
+          39,
+          898
+        ],
+        [
+          48,
+          897
+        ],
+        [
+          49,
+          891
+        ]
+      ],
+      "length_m": 108,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-12",
+      "start": [
+        143.9768,
+        915.93151
+      ],
+      "link": {
+        "id": "GOS-V62-16 Stichgasse – 57 m; registrierte Häuser freigehalten",
+        "point": [
+          143.294,
+          905.816
+        ]
+      },
+      "points": [
+        [
+          143.9768,
+          915.93151
+        ],
+        [
+          143.294,
+          905.816
+        ]
+      ],
+      "length_m": 30,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-13",
+      "start": [
+        270.0232,
+        915.93151
+      ],
+      "link": {
+        "id": "GOS-HOF-10",
+        "point": [
+          269,
+          891
+        ]
+      },
+      "points": [
+        [
+          270.0232,
+          915.93151
+        ],
+        [
+          271,
+          897
+        ],
+        [
+          269,
+          891
+        ]
+      ],
+      "length_m": 76,
+      "status": "candidate_only"
+    },
+    {
+      "id": "GOS-HOF-14",
+      "start": [
+        303.9768,
+        915.93151
+      ],
+      "link": {
+        "id": "GOS-HOF-13",
+        "point": [
+          270.0232,
+          915.93151
+        ]
+      },
+      "points": [
+        [
+          303.9768,
+          915.93151
+        ],
+        [
+          303,
+          921
+        ],
+        [
+          271,
+          921
+        ],
+        [
+          270.0232,
+          915.93151
+        ]
+      ],
+      "length_m": 127,
+      "status": "candidate_only"
+    }
+  ],
+  "navigationApproved": false,
+  "renderApproved": false
+}

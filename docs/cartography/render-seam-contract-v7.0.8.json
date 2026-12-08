@@ -1,0 +1,451 @@
+{
+  "version": "7.0.8",
+  "status": "seam_contract_draft",
+  "geometryBlob": "0f7e48c71e40c0b37f27f42d2f03a97e85dfb65d",
+  "overlayBlob": "766f6b61c703e3561eaa66af90be60e4385c49e0",
+  "coordinateSystem": {
+    "viewBox": [
+      0,
+      0,
+      1000,
+      1000
+    ],
+    "projection": "orthographic top-down",
+    "pixelScaleProposal": 8,
+    "overlapUnitsProposal": 8,
+    "finalCrop": "exact district clip rectangle",
+    "renderSpace": "single global origin",
+    "light": "single shared direction and exposure; no per-district relighting"
+  },
+  "rects": [
+    {
+      "id": "MAP01",
+      "x": 315,
+      "y": 30,
+      "w": 365,
+      "h": 235
+    },
+    {
+      "id": "MAP02",
+      "x": 680,
+      "y": 45,
+      "w": 290,
+      "h": 310
+    },
+    {
+      "id": "MAP03",
+      "x": 30,
+      "y": 65,
+      "w": 285,
+      "h": 260
+    },
+    {
+      "id": "MAP04",
+      "x": 315,
+      "y": 265,
+      "w": 365,
+      "h": 145
+    },
+    {
+      "id": "MAP05",
+      "x": 30,
+      "y": 325,
+      "w": 285,
+      "h": 365
+    },
+    {
+      "id": "MAP06",
+      "x": 315,
+      "y": 410,
+      "w": 365,
+      "h": 280
+    },
+    {
+      "id": "MAP07",
+      "x": 680,
+      "y": 355,
+      "w": 290,
+      "h": 335
+    },
+    {
+      "id": "MAP08",
+      "x": 30,
+      "y": 690,
+      "w": 310,
+      "h": 270
+    },
+    {
+      "id": "MAP09",
+      "x": 340,
+      "y": 690,
+      "w": 630,
+      "h": 270
+    }
+  ],
+  "edges": [
+    {
+      "id": "MAP01-MAP02",
+      "districts": [
+        "MAP01",
+        "MAP02"
+      ],
+      "points": [
+        [
+          680,
+          45
+        ],
+        [
+          680,
+          265
+        ]
+      ],
+      "lengthUnits": 220,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP01-MAP03",
+      "districts": [
+        "MAP01",
+        "MAP03"
+      ],
+      "points": [
+        [
+          315,
+          65
+        ],
+        [
+          315,
+          265
+        ]
+      ],
+      "lengthUnits": 200,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP01-MAP04",
+      "districts": [
+        "MAP01",
+        "MAP04"
+      ],
+      "points": [
+        [
+          315,
+          265
+        ],
+        [
+          680,
+          265
+        ]
+      ],
+      "lengthUnits": 365,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP02-MAP04",
+      "districts": [
+        "MAP02",
+        "MAP04"
+      ],
+      "points": [
+        [
+          680,
+          265
+        ],
+        [
+          680,
+          355
+        ]
+      ],
+      "lengthUnits": 90,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP02-MAP07",
+      "districts": [
+        "MAP02",
+        "MAP07"
+      ],
+      "points": [
+        [
+          680,
+          355
+        ],
+        [
+          970,
+          355
+        ]
+      ],
+      "lengthUnits": 290,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP03-MAP04",
+      "districts": [
+        "MAP03",
+        "MAP04"
+      ],
+      "points": [
+        [
+          315,
+          265
+        ],
+        [
+          315,
+          325
+        ]
+      ],
+      "lengthUnits": 60,
+      "candidateRoutes": [
+        "X-PIL-01"
+      ],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP03-MAP05",
+      "districts": [
+        "MAP03",
+        "MAP05"
+      ],
+      "points": [
+        [
+          30,
+          325
+        ],
+        [
+          315,
+          325
+        ]
+      ],
+      "lengthUnits": 285,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP04-MAP05",
+      "districts": [
+        "MAP04",
+        "MAP05"
+      ],
+      "points": [
+        [
+          315,
+          325
+        ],
+        [
+          315,
+          410
+        ]
+      ],
+      "lengthUnits": 85,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP04-MAP06",
+      "districts": [
+        "MAP04",
+        "MAP06"
+      ],
+      "points": [
+        [
+          315,
+          410
+        ],
+        [
+          680,
+          410
+        ]
+      ],
+      "lengthUnits": 365,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP04-MAP07",
+      "districts": [
+        "MAP04",
+        "MAP07"
+      ],
+      "points": [
+        [
+          680,
+          355
+        ],
+        [
+          680,
+          410
+        ]
+      ],
+      "lengthUnits": 55,
+      "candidateRoutes": [
+        "X-MES-01"
+      ],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP05-MAP06",
+      "districts": [
+        "MAP05",
+        "MAP06"
+      ],
+      "points": [
+        [
+          315,
+          410
+        ],
+        [
+          315,
+          690
+        ]
+      ],
+      "lengthUnits": 280,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP05-MAP08",
+      "districts": [
+        "MAP05",
+        "MAP08"
+      ],
+      "points": [
+        [
+          30,
+          690
+        ],
+        [
+          315,
+          690
+        ]
+      ],
+      "lengthUnits": 285,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP06-MAP07",
+      "districts": [
+        "MAP06",
+        "MAP07"
+      ],
+      "points": [
+        [
+          680,
+          410
+        ],
+        [
+          680,
+          690
+        ]
+      ],
+      "lengthUnits": 280,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP06-MAP08",
+      "districts": [
+        "MAP06",
+        "MAP08"
+      ],
+      "points": [
+        [
+          315,
+          690
+        ],
+        [
+          340,
+          690
+        ]
+      ],
+      "lengthUnits": 25,
+      "candidateRoutes": [
+        "X-GOS-01"
+      ],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP06-MAP09",
+      "districts": [
+        "MAP06",
+        "MAP09"
+      ],
+      "points": [
+        [
+          340,
+          690
+        ],
+        [
+          680,
+          690
+        ]
+      ],
+      "lengthUnits": 340,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP07-MAP09",
+      "districts": [
+        "MAP07",
+        "MAP09"
+      ],
+      "points": [
+        [
+          680,
+          690
+        ],
+        [
+          970,
+          690
+        ]
+      ],
+      "lengthUnits": 290,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    },
+    {
+      "id": "MAP08-MAP09",
+      "districts": [
+        "MAP08",
+        "MAP09"
+      ],
+      "points": [
+        [
+          340,
+          690
+        ],
+        [
+          340,
+          960
+        ]
+      ],
+      "lengthUnits": 270,
+      "candidateRoutes": [],
+      "status": "geometry_registered_visual_seam_unverified"
+    }
+  ],
+  "globalRules": [
+    "Render shared edge context in global coordinates before cropping; do not independently invent buildings or road continuations.",
+    "Composite terrain and global shadows before final district masks; never duplicate objects in overlaps.",
+    "Preserve water boundaries, road widths, elevation discontinuities and all protected access.",
+    "Shared roads use continuous stone setts; blend district-specific textures only where geometry permits.",
+    "Keep labels and UI out of artwork.",
+    "Check exact edge pixels on lossless master before encoding WebP; inspect final encoded edges separately.",
+    "No navigation approval implied by seam registration."
+  ],
+  "validationRequired": [
+    "pixel registration",
+    "road and terrain continuity",
+    "bridge and height continuity",
+    "no duplicate landmark or props",
+    "waterline continuity",
+    "whole-city composite visual review"
+  ],
+  "notes": "Overlap and scale are proposed render settings, not measured output. No actual rendered pixels yet. The 17 edges are positive-length shared clip boundaries, not proof of traversability."
+}

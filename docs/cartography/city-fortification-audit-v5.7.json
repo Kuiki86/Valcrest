@@ -1,0 +1,82 @@
+{
+  "version": "5.7",
+  "status": "conservative_bounds_screen_only",
+  "counts": [
+    [
+      "MAP01",
+      27
+    ],
+    [
+      "MAP02",
+      39
+    ],
+    [
+      "MAP03",
+      44
+    ],
+    [
+      "MAP04",
+      168
+    ],
+    [
+      "MAP05",
+      232
+    ],
+    [
+      "MAP06",
+      220
+    ],
+    [
+      "MAP07",
+      114
+    ],
+    [
+      "MAP08",
+      277
+    ],
+    [
+      "MAP09",
+      256
+    ]
+  ],
+  "wallConflicts": [
+    {
+      "i": 0,
+      "buildings": []
+    },
+    {
+      "i": 1,
+      "buildings": []
+    },
+    {
+      "i": 2,
+      "buildings": []
+    },
+    {
+      "i": 3,
+      "buildings": []
+    },
+    {
+      "i": 4,
+      "buildings": []
+    },
+    {
+      "i": 5,
+      "buildings": []
+    },
+    {
+      "i": 6,
+      "buildings": []
+    },
+    {
+      "i": 7,
+      "buildings": []
+    }
+  ],
+  "towerConflicts": [],
+  "notes": [
+    "Conservative axis-aligned bounds of SVG rectangles and scaled 100x100 landmark envelopes; decorative rectangles may count separately.",
+    "Not exact polygon collision; paths outside scaled symbols and other layers not fully covered.",
+    "No building relocation or wall release."
+  ]
+}

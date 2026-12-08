@@ -1,0 +1,147 @@
+{
+  "version": "V6.9.4",
+  "scale_m_per_unit": 3,
+  "method": "Candidate polylines, sampled every <=0.25 map units against first rectangles in titled building groups; incomplete coverage. Elevation, protected layers and exact joins not validated. No map changes.",
+  "sources": [
+    "map03-natural-roofscape-v5.5.html",
+    "map04-sacred-roofscape-v5.5.html",
+    "map06-density-v6.7.2.html",
+    "map07-industrial-density-v6.8.2.html",
+    "map08-density-v6.7.4.html"
+  ],
+  "parsedRectCounts": [
+    43,
+    160,
+    590,
+    259,
+    847
+  ],
+  "candidates": [
+    {
+      "id": "X-PIL-01",
+      "type": "footpath",
+      "districts": [
+        0,
+        1
+      ],
+      "points": [
+        [
+          311,
+          310
+        ],
+        [
+          315,
+          310
+        ],
+        [
+          321,
+          317
+        ],
+        [
+          325,
+          340
+        ]
+      ],
+      "ends": [
+        "RD-003-1",
+        "ZA-tempel-3"
+      ],
+      "width_m": 3,
+      "length_m": 110,
+      "sampledRectHits": [],
+      "status": "candidate_only"
+    },
+    {
+      "id": "X-MES-01",
+      "type": "service_lane",
+      "districts": [
+        1,
+        3
+      ],
+      "points": [
+        [
+          575,
+          340
+        ],
+        [
+          625,
+          365
+        ],
+        [
+          680,
+          385
+        ],
+        [
+          695,
+          400
+        ],
+        [
+          695,
+          435
+        ],
+        [
+          690,
+          460
+        ]
+      ],
+      "ends": [
+        "ZA-tempel-2",
+        "ZA-messing-1"
+      ],
+      "width_m": 4.5,
+      "length_m": 588,
+      "sampledRectHits": [
+        "Reihenhaus Entwurf 86",
+        "Reihenhaus Entwurf 87",
+        "Reihenhaus Entwurf 88",
+        "Reihenhaus Entwurf 89",
+        "Reihenhaus Entwurf 90",
+        "Reihenhaus Entwurf 91",
+        "MES-V681-B015 – Werkhalle V6.8.1",
+        "MES-V681-B025 – Arbeiterhaus V6.8.1",
+        "MES-V681-B030 – Werkstatthaus V6.8.1"
+      ],
+      "status": "needs_rerouting"
+    },
+    {
+      "id": "X-GOS-01",
+      "type": "stairs",
+      "districts": [
+        2,
+        4
+      ],
+      "points": [
+        [
+          325,
+          680
+        ],
+        [
+          325,
+          690
+        ],
+        [
+          320,
+          700
+        ],
+        [
+          324,
+          710
+        ],
+        [
+          330,
+          725
+        ]
+      ],
+      "ends": [
+        "ZA-gildenring-4",
+        "RD-006-3 / LN-02"
+      ],
+      "width_m": 3,
+      "length_m": 144,
+      "sampledRectHits": [],
+      "status": "candidate_only"
+    }
+  ],
+  "navigationApproved": false,
+  "renderApproved": false
+}

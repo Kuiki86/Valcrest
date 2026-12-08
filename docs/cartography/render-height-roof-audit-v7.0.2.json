@@ -1,0 +1,199 @@
+{
+  "version": "7.0.2",
+  "status": "metadata_audit_not_render_approval",
+  "source": {
+    "path": "city-gallery-offline-v6.9.html",
+    "blobSha": "0f7e48c71e40c0b37f27f42d2f03a97e85dfb65d"
+  },
+  "method": "Count SVG opening tags with data-height-m within each district; counts represent annotated elements, not necessarily distinct buildings. Missing explicit ID means neither data-building-id nor data-site on the annotated tag; parent plot IDs not evaluated.",
+  "totals": {
+    "annotatedElements": 2628,
+    "missingExplicitIds": 728,
+    "invalidHeightOrMissingRoof": 0
+  },
+  "districts": [
+    {
+      "id": "MAP01",
+      "count": 17,
+      "minHeightM": 8,
+      "maxHeightM": 20,
+      "roofs": {
+        "hip": 7,
+        "dome": 3,
+        "glass": 1,
+        "tower": 1,
+        "gable": 5
+      },
+      "missingExplicitBuildingOrSiteId": 0,
+      "invalidHeightOrMissingRoof": 0
+    },
+    {
+      "id": "MAP02",
+      "count": 11,
+      "minHeightM": 10,
+      "maxHeightM": 32,
+      "roofs": {
+        "tower": 2,
+        "dome": 2,
+        "spire": 2,
+        "green": 1,
+        "hip": 1,
+        "arena": 1,
+        "glass": 2
+      },
+      "missingExplicitBuildingOrSiteId": 0,
+      "invalidHeightOrMissingRoof": 0
+    },
+    {
+      "id": "MAP03",
+      "count": 7,
+      "minHeightM": 6,
+      "maxHeightM": 36,
+      "roofs": {
+        "glass_complex": 1,
+        "glass": 1,
+        "tree": 1,
+        "tree_platforms": 1,
+        "gable": 1,
+        "forge": 1,
+        "pavilion": 1
+      },
+      "missingExplicitBuildingOrSiteId": 0,
+      "invalidHeightOrMissingRoof": 0
+    },
+    {
+      "id": "MAP04",
+      "count": 20,
+      "minHeightM": 8,
+      "maxHeightM": 54,
+      "roofs": {
+        "cloister": 1,
+        "central_dome": 1,
+        "spire": 1,
+        "hip": 3,
+        "fortified": 1,
+        "gable": 7,
+        "dome": 2,
+        "courtyard": 4
+      },
+      "missingExplicitBuildingOrSiteId": 0,
+      "invalidHeightOrMissingRoof": 0
+    },
+    {
+      "id": "MAP05",
+      "count": 666,
+      "minHeightM": 7,
+      "maxHeightM": 19,
+      "roofs": {
+        "hip": 140,
+        "gable": 517,
+        "watchtower": 2,
+        "portico": 1,
+        "theatre_gable": 1,
+        "school_courtyard": 1,
+        "steep_gable": 1,
+        "dome": 1,
+        "mill": 1,
+        "granary": 1
+      },
+      "missingExplicitBuildingOrSiteId": 202,
+      "invalidHeightOrMissingRoof": 0
+    },
+    {
+      "id": "MAP06",
+      "count": 578,
+      "minHeightM": 7,
+      "maxHeightM": 24,
+      "roofs": {
+        "hip": 118,
+        "gable": 444,
+        "portico": 8,
+        "exchange": 1,
+        "forge": 1,
+        "laboratory": 1,
+        "fortified": 1,
+        "warehouse": 3,
+        "steep_gable": 1
+      },
+      "missingExplicitBuildingOrSiteId": 192,
+      "invalidHeightOrMissingRoof": 0
+    },
+    {
+      "id": "MAP07",
+      "count": 248,
+      "minHeightM": 6,
+      "maxHeightM": 42,
+      "roofs": {
+        "gable": 122,
+        "industrial_shed": 112,
+        "portico": 2,
+        "forge": 2,
+        "apse": 1,
+        "technical": 1,
+        "cathedral": 1,
+        "refinery": 1,
+        "warehouse": 1,
+        "pump_hall": 1,
+        "water_tower": 1,
+        "power_station": 1,
+        "gear_tower": 1,
+        "station": 1
+      },
+      "missingExplicitBuildingOrSiteId": 92,
+      "invalidHeightOrMissingRoof": 0
+    },
+    {
+      "id": "MAP08",
+      "count": 820,
+      "minHeightM": 3,
+      "maxHeightM": 19,
+      "roofs": {
+        "lean-to": 237,
+        "terrace": 251,
+        "gable": 323,
+        "under_bridge": 1,
+        "warehouse": 1,
+        "steep_gable": 3,
+        "industrial_shed": 1,
+        "dome": 1,
+        "leaning_tower": 1,
+        "cistern": 1
+      },
+      "missingExplicitBuildingOrSiteId": 0,
+      "invalidHeightOrMissingRoof": 0
+    },
+    {
+      "id": "MAP09",
+      "count": 261,
+      "minHeightM": 4,
+      "maxHeightM": 38,
+      "roofs": {
+        "gable": 214,
+        "warehouse": 31,
+        "auction_hall": 1,
+        "open_arena": 1,
+        "steep_gable": 3,
+        "dome": 1,
+        "hip": 2,
+        "industrial_shed": 1,
+        "sluice": 1,
+        "lighthouse": 1,
+        "shipyard_sheds": 1,
+        "removable_canopies": 1,
+        "quarantine_shelter": 1,
+        "ornamental_pavilion": 1,
+        "none": 1
+      },
+      "missingExplicitBuildingOrSiteId": 242,
+      "invalidHeightOrMissingRoof": 0
+    }
+  ],
+  "rules": {
+    "preserveExistingGeometry": true,
+    "preserveExistingHeightAndRoofMetadata": true,
+    "neverInferUniqueBuildingFromTagCount": true,
+    "resolveParentPlotIdentityBeforeNewIds": true,
+    "hexgate": "100 m is planned final height, not current construction height; verify separate landmark geometry before rendering.",
+    "renderApproval": false
+  }
+}

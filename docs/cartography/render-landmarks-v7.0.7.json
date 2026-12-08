@@ -1,0 +1,2815 @@
+{
+  "version": "7.0.7",
+  "status": "landmark_render_briefs_draft",
+  "geometryBlob": "0f7e48c71e40c0b37f27f42d2f03a97e85dfb65d",
+  "locatorBlob": "efd7c734f0a86d7959876da0d0bc7658447fb8a2",
+  "materialsBlob": "c20785ca1f949d61af8d7cacf78638fde2eadb1d",
+  "notes": "165 annotated references, not necessarily distinct buildings or all city landmarks. No added footprints, heights, or game state changes. Source titles with IDs only require name resolution; visual direction based on actual roof metadata. Hexgate construction separately governed by V7.0.6.",
+  "rows": [
+    {
+      "district": "MAP01",
+      "id": "KRH-044",
+      "title": "KRH-044 Haus der Gesandten – Höhenentwurf 15 m",
+      "roof": "hip",
+      "heightM": 15,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "copper",
+        "facadeColor": "#D0C1A2",
+        "roofColor": "#70817F"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-022",
+      "title": "KRH-022 Schlosskapelle – Höhenentwurf 20 m",
+      "roof": "dome",
+      "heightM": 20,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "curved dome with radial seams",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "gilded_copper",
+        "facadeColor": "#DACBAC",
+        "roofColor": "#B99A58"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-035",
+      "title": "KRH-035 Königliche Orangerie – Höhenentwurf 8 m",
+      "roof": "glass",
+      "heightM": 8,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "translucent framed glass roof",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "glass",
+        "facadeColor": "#D8C9AA",
+        "roofColor": "#83B5B0"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-038",
+      "title": "KRH-038 Falknerei der Krone – Höhenentwurf 18 m",
+      "roof": "tower",
+      "heightM": 18,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "readable vertical tower silhouette",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "copper",
+        "facadeColor": "#E0D0B2",
+        "roofColor": "#6D7E7C"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-042",
+      "title": "KRH-042 Pavillon der Masken – Höhenentwurf 10 m",
+      "roof": "dome",
+      "heightM": 10,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "curved dome with radial seams",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "gilded_copper",
+        "facadeColor": "#D6C7A8",
+        "roofColor": "#B99A58"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-039",
+      "title": "KRH-039 Königliche Münzprägerei – Höhenentwurf 10 m",
+      "roof": "gable",
+      "heightM": 10,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#D4C5A6",
+        "roofColor": "#737E86"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-041",
+      "title": "KRH-041 Königliche Waffenschmiede – Höhenentwurf 10 m",
+      "roof": "gable",
+      "heightM": 10,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "copper",
+        "facadeColor": "#E0D0B2",
+        "roofColor": "#647573"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-001",
+      "title": "KRH-001 Kaiserliche Stallungen – Höhenentwurf 9 m",
+      "roof": "gable",
+      "heightM": 9,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "copper",
+        "facadeColor": "#E6D6B8",
+        "roofColor": "#627371"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-055",
+      "title": "KRH-055 Kaiserliches Gästehaus – Höhenentwurf 15 m",
+      "roof": "hip",
+      "heightM": 15,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#D4C5A6",
+        "roofColor": "#758088"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-004",
+      "title": "KRH-004 Kaserne der Silbernen Lanze – Höhenentwurf 12 m",
+      "roof": "hip",
+      "heightM": 12,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#CBBC9D",
+        "roofColor": "#6F7A82"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-028",
+      "title": "KRH-028 Anwesen Falkenruh – Höhenentwurf 15 m",
+      "roof": "hip",
+      "heightM": 15,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "copper",
+        "facadeColor": "#D5C6A7",
+        "roofColor": "#637472"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-031",
+      "title": "KRH-031 Freie Kampfschule Viktors – Höhenentwurf 12 m",
+      "roof": "gable",
+      "heightM": 12,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#DCCDAE",
+        "roofColor": "#707B83"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-033",
+      "title": "KRH-033 Adelsanwesen – Höhenentwurf 15 m",
+      "roof": "hip",
+      "heightM": 15,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "copper",
+        "facadeColor": "#CBBC9D",
+        "roofColor": "#70817F"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-043",
+      "title": "KRH-043 Theater der Krone – Höhenentwurf 18 m",
+      "roof": "hip",
+      "heightM": 18,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "slate",
+        "facadeColor": "#E2D2B4",
+        "roofColor": "#6C777F"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-046",
+      "title": "KRH-046 Silberbad – Höhenentwurf 12 m",
+      "roof": "dome",
+      "heightM": 12,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "curved dome with radial seams",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "gilded_copper",
+        "facadeColor": "#D2C3A4",
+        "roofColor": "#B99A58"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-047",
+      "title": "KRH-047 Atelier der Hofschneider – Höhenentwurf 12 m",
+      "roof": "gable",
+      "heightM": 12,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "slate",
+        "facadeColor": "#DECEB0",
+        "roofColor": "#657078"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP01",
+      "id": "KRH-050",
+      "title": "KRH-050 Kaiserliches Museum – Höhenentwurf 17 m",
+      "roof": "hip",
+      "heightM": 17,
+      "style": "courtly pale masonry and restrained gilded ornament",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "copper",
+        "facadeColor": "#DCCCAE",
+        "roofColor": "#687977"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP02",
+      "id": "ARK-004",
+      "title": "ARK-004 Halle Glutfeder – Höhenentwurf 24 m",
+      "roof": "tower",
+      "heightM": 24,
+      "style": "connected gothic academy, dark stone and subtle magical accents",
+      "formDirection": "readable vertical tower silhouette",
+      "materialDraft": {
+        "facade": "dark_stone",
+        "roof": "slate",
+        "facadeColor": "#6A7383",
+        "roofColor": "#304252"
+      },
+      "specialDirection": "Ember-colored accents confined to Glutfeder hall.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP02",
+      "id": "ARK-005",
+      "title": "ARK-005 Halle Tiefenquell – Höhenentwurf 20 m",
+      "roof": "dome",
+      "heightM": 20,
+      "style": "connected gothic academy, dark stone and subtle magical accents",
+      "formDirection": "curved dome with radial seams",
+      "materialDraft": {
+        "facade": "dark_stone",
+        "roof": "slate",
+        "facadeColor": "#56606F",
+        "roofColor": "#2E4050"
+      },
+      "specialDirection": "Deep blue water-themed accents.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP02",
+      "id": "ARK-006",
+      "title": "ARK-006 Halle Sturmkrone – Höhenentwurf 30 m",
+      "roof": "spire",
+      "heightM": 30,
+      "style": "connected gothic academy, dark stone and subtle magical accents",
+      "formDirection": "pointed spire with restrained finial",
+      "materialDraft": {
+        "facade": "dark_stone",
+        "roof": "slate",
+        "facadeColor": "#687181",
+        "roofColor": "#414E5C"
+      },
+      "specialDirection": "Wind motifs and cool metallic finial.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP02",
+      "id": "ARK-007",
+      "title": "ARK-007 Halle Wurzelstein – Höhenentwurf 18 m",
+      "roof": "green",
+      "heightM": 18,
+      "style": "connected gothic academy, dark stone and subtle magical accents",
+      "formDirection": "vegetated roof without changing footprint",
+      "materialDraft": {
+        "facade": "dark_stone",
+        "roof": "vegetated",
+        "facadeColor": "#545E6D",
+        "roofColor": "#617D4C"
+      },
+      "specialDirection": "Living greenery and rooted stone details.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP02",
+      "id": "ARK-008",
+      "title": "ARK-008 Halle Nachtspiegel – Höhenentwurf 25 m",
+      "roof": "spire",
+      "heightM": 25,
+      "style": "connected gothic academy, dark stone and subtle magical accents",
+      "formDirection": "pointed spire with restrained finial",
+      "materialDraft": {
+        "facade": "dark_stone",
+        "roof": "slate",
+        "facadeColor": "#666F7F",
+        "roofColor": "#3A4C5C"
+      },
+      "specialDirection": "Dark reflective surfaces, muted violet accents.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP02",
+      "id": "ARK-013 ARK-014",
+      "title": "ARK-013 Turmbibliothek / ARK-014 Nachtbibliothek – Höhenentwurf 32 m",
+      "roof": "tower",
+      "heightM": 32,
+      "style": "connected gothic academy, dark stone and subtle magical accents",
+      "formDirection": "readable vertical tower silhouette",
+      "materialDraft": {
+        "facade": "dark_stone",
+        "roof": "slate",
+        "facadeColor": "#666F7F",
+        "roofColor": "#314353"
+      },
+      "specialDirection": "Keep both library identities within the existing shared tower reference.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP02",
+      "id": "ARK-070",
+      "title": "ARK-070 Magisches Quarantänehaus – Höhenentwurf 12 m",
+      "roof": "hip",
+      "heightM": 12,
+      "style": "connected gothic academy, dark stone and subtle magical accents",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "dark_stone",
+        "roof": "slate",
+        "facadeColor": "#606A79",
+        "roofColor": "#2E4050"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP02",
+      "id": "ARK-024",
+      "title": "ARK-024 Übungsarena – Höhenentwurf 12 m",
+      "roof": "arena",
+      "heightM": 12,
+      "style": "connected gothic academy, dark stone and subtle magical accents",
+      "formDirection": "training arena with legible central space",
+      "materialDraft": {
+        "facade": "dark_stone",
+        "roof": "slate",
+        "facadeColor": "#6B7484",
+        "roofColor": "#3A4C5C"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP02",
+      "id": "ARK-022",
+      "title": "ARK-022 Gewächshaus – Höhenentwurf 10 m",
+      "roof": "glass",
+      "heightM": 10,
+      "style": "connected gothic academy, dark stone and subtle magical accents",
+      "formDirection": "translucent framed glass roof",
+      "materialDraft": {
+        "facade": "dark_stone",
+        "roof": "glass",
+        "facadeColor": "#697282",
+        "roofColor": "#83B5B0"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP02",
+      "id": "ARK-050",
+      "title": "ARK-050 Menagerie der Wunderwesen – Höhenentwurf 14 m",
+      "roof": "glass",
+      "heightM": 14,
+      "style": "connected gothic academy, dark stone and subtle magical accents",
+      "formDirection": "translucent framed glass roof",
+      "materialDraft": {
+        "facade": "dark_stone",
+        "roof": "glass",
+        "facadeColor": "#576170",
+        "roofColor": "#83B5B0"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP02",
+      "id": "ARK-058",
+      "title": "ARK-058 Arkane Badeanstalt – Höhenentwurf 14 m",
+      "roof": "dome",
+      "heightM": 14,
+      "style": "connected gothic academy, dark stone and subtle magical accents",
+      "formDirection": "curved dome with radial seams",
+      "materialDraft": {
+        "facade": "dark_stone",
+        "roof": "slate",
+        "facadeColor": "#5E6877",
+        "roofColor": "#334555"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP03",
+      "id": "HAI-010",
+      "title": "HAI-010 – Höhenentwurf 12 m",
+      "roof": "glass_complex",
+      "heightM": 12,
+      "style": "organic woodland architecture, moss and timber",
+      "formDirection": "connected glazed volumes",
+      "materialDraft": {
+        "facade": "moss_stone",
+        "roof": "glass",
+        "facadeColor": "#979077",
+        "roofColor": "#83B5B0"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP03",
+      "id": "HAI-024",
+      "title": "HAI-024 – Höhenentwurf 8 m",
+      "roof": "glass",
+      "heightM": 8,
+      "style": "organic woodland architecture, moss and timber",
+      "formDirection": "translucent framed glass roof",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "glass",
+        "facadeColor": "#798A62",
+        "roofColor": "#83B5B0"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP03",
+      "id": "HAI-008",
+      "title": "Baum der ersten Wurzeln – Naturwahrzeichen – Höhenentwurf 36 m",
+      "roof": "tree",
+      "heightM": 36,
+      "style": "organic woodland architecture, moss and timber",
+      "formDirection": "natural crown and trunk, no building facade",
+      "materialDraft": {
+        "facade": null,
+        "roof": "foliage",
+        "facadeColor": null,
+        "roofColor": "#58754B"
+      },
+      "specialDirection": "Ancient Tree of First Roots, 36 m; unique natural landmark.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP03",
+      "id": "HAI-026",
+      "title": "Baumkronenarchitektur – generische Darstellung – Höhenentwurf 16 m",
+      "roof": "tree_platforms",
+      "heightM": 16,
+      "style": "organic woodland architecture, moss and timber",
+      "formDirection": "timber platforms among tree crowns",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "timber",
+        "facadeColor": "#778860",
+        "roofColor": "#77664C"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP03",
+      "id": "HAI-011",
+      "title": "HAI-011 – Höhenentwurf 6 m",
+      "roof": "gable",
+      "heightM": 6,
+      "style": "organic woodland architecture, moss and timber",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "slate",
+        "facadeColor": "#6F8058",
+        "roofColor": "#74694F"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP03",
+      "id": "HAI-018",
+      "title": "HAI-018 – Höhenentwurf 9 m",
+      "roof": "forge",
+      "heightM": 9,
+      "style": "organic woodland architecture, moss and timber",
+      "formDirection": "workshop roof and contained vent details",
+      "materialDraft": {
+        "facade": "moss_stone",
+        "roof": "wood_shingle",
+        "facadeColor": "#9F987F",
+        "roofColor": "#577A6E"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP03",
+      "id": "HAI-021",
+      "title": "HAI-021 – Höhenentwurf 8 m",
+      "roof": "pavilion",
+      "heightM": 8,
+      "style": "organic woodland architecture, moss and timber",
+      "formDirection": "light pavilion roof",
+      "materialDraft": {
+        "facade": "moss_stone",
+        "roof": "wood_shingle",
+        "facadeColor": "#9D967D",
+        "roofColor": "#56796D"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-013",
+      "title": "KIR-013 – Höhenentwurf 8 m",
+      "roof": "cloister",
+      "heightM": 8,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "covered walk around open court",
+      "materialDraft": {
+        "facade": "sandstone",
+        "roof": "slate",
+        "facadeColor": "#BBA983",
+        "roofColor": "#6A6E77"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-004",
+      "title": "KIR-004 – Höhenentwurf 46 m",
+      "roof": "central_dome",
+      "heightM": 46,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "dominant central dome",
+      "materialDraft": {
+        "facade": "sandstone",
+        "roof": "bronze",
+        "facadeColor": "#BDAB85",
+        "roofColor": "#907A54"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-026",
+      "title": "KIR-026 – Höhenentwurf 54 m",
+      "roof": "spire",
+      "heightM": 54,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "pointed spire with restrained finial",
+      "materialDraft": {
+        "facade": "sandstone",
+        "roof": "bronze",
+        "facadeColor": "#C1AF89",
+        "roofColor": "#907A54"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-005",
+      "title": "KIR-005 – Höhenentwurf 21 m",
+      "roof": "hip",
+      "heightM": 21,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#C8B99B",
+        "roofColor": "#6F747B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-006",
+      "title": "KIR-006 – Höhenentwurf 19 m",
+      "roof": "hip",
+      "heightM": 19,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "sandstone",
+        "roof": "slate",
+        "facadeColor": "#BBA983",
+        "roofColor": "#6F737C"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-032",
+      "title": "KIR-032 – Höhenentwurf 18 m",
+      "roof": "hip",
+      "heightM": 18,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#C8B99B",
+        "roofColor": "#636770"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-034",
+      "title": "KIR-034 – Höhenentwurf 23 m",
+      "roof": "fortified",
+      "heightM": 23,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "defensive massing and restrained openings",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#CEBFA1",
+        "roofColor": "#7D8289"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-023",
+      "title": "KIR-023 – Höhenentwurf 19 m",
+      "roof": "gable",
+      "heightM": 19,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#D0C1A3",
+        "roofColor": "#666A73"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-028",
+      "title": "KIR-028 – Höhenentwurf 12 m",
+      "roof": "gable",
+      "heightM": 12,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "sandstone",
+        "roof": "slate",
+        "facadeColor": "#BBA983",
+        "roofColor": "#767B82"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-029",
+      "title": "KIR-029 – Höhenentwurf 12 m",
+      "roof": "gable",
+      "heightM": 12,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#D9CAAC",
+        "roofColor": "#656972"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-036",
+      "title": "KIR-036 – Höhenentwurf 12 m",
+      "roof": "gable",
+      "heightM": 12,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#CCBD9F",
+        "roofColor": "#6A6E77"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-001",
+      "title": "KIR-001 – Höhenentwurf 18 m",
+      "roof": "dome",
+      "heightM": 18,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "curved dome with radial seams",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "bronze",
+        "facadeColor": "#D7C8AA",
+        "roofColor": "#907A54"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-010",
+      "title": "KIR-010 – Höhenentwurf 16 m",
+      "roof": "courtyard",
+      "heightM": 16,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "preserve open courtyard",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#D7C8AA",
+        "roofColor": "#73787F"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-011",
+      "title": "KIR-011 – Höhenentwurf 10 m",
+      "roof": "gable",
+      "heightM": 10,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "sandstone",
+        "roof": "slate",
+        "facadeColor": "#CCBA94",
+        "roofColor": "#757A81"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-015",
+      "title": "KIR-015 – Höhenentwurf 14 m",
+      "roof": "courtyard",
+      "heightM": 14,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "preserve open courtyard",
+      "materialDraft": {
+        "facade": "sandstone",
+        "roof": "slate",
+        "facadeColor": "#BDAB85",
+        "roofColor": "#6D717A"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-018",
+      "title": "KIR-018 – Höhenentwurf 12 m",
+      "roof": "courtyard",
+      "heightM": 12,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "preserve open courtyard",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#CCBD9F",
+        "roofColor": "#71767D"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-021",
+      "title": "KIR-021 – Höhenentwurf 10 m",
+      "roof": "gable",
+      "heightM": 10,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#CEBFA1",
+        "roofColor": "#71767D"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-024",
+      "title": "KIR-024 – Höhenentwurf 9 m",
+      "roof": "gable",
+      "heightM": 9,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "sandstone",
+        "roof": "slate",
+        "facadeColor": "#BFAD87",
+        "roofColor": "#7D8289"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-025",
+      "title": "KIR-025 – Höhenentwurf 13 m",
+      "roof": "courtyard",
+      "heightM": 13,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "preserve open courtyard",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "slate",
+        "facadeColor": "#CABB9D",
+        "roofColor": "#6C7079"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP04",
+      "id": "KIR-030",
+      "title": "KIR-030 – Höhenentwurf 17 m",
+      "roof": "dome",
+      "heightM": 17,
+      "style": "sacral sandstone, restrained bronze and carved details",
+      "formDirection": "curved dome with radial seams",
+      "materialDraft": {
+        "facade": "limestone",
+        "roof": "bronze",
+        "facadeColor": "#CABB9D",
+        "roofColor": "#907A54"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-029",
+      "title": "STE-029 Stadtwache Kompakter Stadtbau mit Satteldach – Höhenentwurf 15 m",
+      "roof": "watchtower",
+      "heightM": 15,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "watchtower silhouette",
+      "materialDraft": {
+        "facade": "masonry",
+        "roof": "terracotta",
+        "facadeColor": "#ACA08D",
+        "roofColor": "#9A5D45"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-031",
+      "title": "STE-031 Öffentliche Feuerwache Kompakter Stadtbau mit Satteldach – Höhenentwurf 16 m",
+      "roof": "watchtower",
+      "heightM": 16,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "watchtower silhouette",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "terracotta",
+        "facadeColor": "#C0B098",
+        "roofColor": "#AE7355"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-015",
+      "title": "STE-015 Bürgerhaus Kompakter Stadtbau mit Satteldach – Höhenentwurf 15 m",
+      "roof": "hip",
+      "heightM": 15,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "terracotta",
+        "facadeColor": "#C1B199",
+        "roofColor": "#995C44"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-016",
+      "title": "STE-016 Öffentliche Bibliothek Repräsentativer Hallenbau mit Portikus – Höhenentwurf 19 m",
+      "roof": "portico",
+      "heightM": 19,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "columned entrance on existing frontage",
+      "materialDraft": {
+        "facade": "masonry",
+        "roof": "terracotta",
+        "facadeColor": "#A89C89",
+        "roofColor": "#9E6149"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-018",
+      "title": "STE-018 Kleine Stadtbühne Kompakter Stadtbau mit Satteldach – Höhenentwurf 14 m",
+      "roof": "theatre_gable",
+      "heightM": 14,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "theatre gable and decorative frontage",
+      "materialDraft": {
+        "facade": "masonry",
+        "roof": "terracotta",
+        "facadeColor": "#AA9E8B",
+        "roofColor": "#B07557"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-032",
+      "title": "STE-032 Stadtarchiv Kompakter Stadtbau mit Satteldach – Höhenentwurf 14 m",
+      "roof": "hip",
+      "heightM": 14,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "masonry",
+        "roof": "terracotta",
+        "facadeColor": "#A39784",
+        "roofColor": "#9E6149"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-035",
+      "title": "STE-035 Haus der Schachspieler Kompakter Stadtbau mit Satteldach – Höhenentwurf 11 m",
+      "roof": "gable",
+      "heightM": 11,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "terracotta",
+        "facadeColor": "#BCAC94",
+        "roofColor": "#985B43"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-004",
+      "title": "STE-004 Schulen der Kirche U-förmiger Bau um offenen Innenhof – Höhenentwurf 15 m",
+      "roof": "school_courtyard",
+      "heightM": 15,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "retain U-shaped open school court",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "terracotta",
+        "facadeColor": "#CCBCA4",
+        "roofColor": "#B27759"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-008",
+      "title": "STE-008 Maras Wohnhaus Kompakter Stadtbau mit Satteldach – Höhenentwurf 9 m",
+      "roof": "gable",
+      "heightM": 9,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "terracotta",
+        "facadeColor": "#C8B8A0",
+        "roofColor": "#AB7052"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-023",
+      "title": "STE-023 Haus der Hebammen Kompakter Stadtbau mit Satteldach – Höhenentwurf 10 m",
+      "roof": "gable",
+      "heightM": 10,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "masonry",
+        "roof": "terracotta",
+        "facadeColor": "#A69A87",
+        "roofColor": "#AE7355"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-024",
+      "title": "STE-024 Veteranenhaus Kompakter Stadtbau mit Satteldach – Höhenentwurf 12 m",
+      "roof": "gable",
+      "heightM": 12,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "terracotta",
+        "facadeColor": "#BBAB93",
+        "roofColor": "#B27759"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-027",
+      "title": "STE-027 Musikschule Kompakter Stadtbau mit Satteldach – Höhenentwurf 13 m",
+      "roof": "gable",
+      "heightM": 13,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "masonry",
+        "roof": "terracotta",
+        "facadeColor": "#A29683",
+        "roofColor": "#995C44"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-002",
+      "title": "STE-002 Gasthaus zum Steinkrug Winkelbau mit Eingangshof und steilem Dach – Höhenentwurf 12 m",
+      "roof": "steep_gable",
+      "heightM": 12,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "steep roof and existing entrance court",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "terracotta",
+        "facadeColor": "#BBAB93",
+        "roofColor": "#975A42"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-017",
+      "title": "STE-017 Badehaus zum warmen Stein Mehrgliedriger Bau mit zentraler Kuppel – Höhenentwurf 16 m",
+      "roof": "dome",
+      "heightM": 16,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "curved dome with radial seams",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "terracotta",
+        "facadeColor": "#C3B39B",
+        "roofColor": "#9C5F47"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-020",
+      "title": "STE-020 Alte Stadtmühle Kompakter Stadtbau mit Satteldach – Höhenentwurf 16 m",
+      "roof": "mill",
+      "heightM": 16,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "recognizable mill details without invented watercourse",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "terracotta",
+        "facadeColor": "#BFAF97",
+        "roofColor": "#A86D4F"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP05",
+      "id": "STE-033",
+      "title": "STE-033 Großer Kornspeicher Kompakter Stadtbau mit Satteldach – Höhenentwurf 16 m",
+      "roof": "granary",
+      "heightM": 16,
+      "style": "compact civic masonry, practical ornament",
+      "formDirection": "storage vents and robust masonry",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "terracotta",
+        "facadeColor": "#BEAE96",
+        "roofColor": "#AA6F51"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-002",
+      "title": "GIL-002 Händlergilde Kompakter Stadtbau mit Satteldach – Höhenentwurf 16 m",
+      "roof": "gable",
+      "heightM": 16,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "tile",
+        "facadeColor": "#CDB58A",
+        "roofColor": "#8E5842"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-008",
+      "title": "GIL-008 Gildenhalle Repräsentativer Hallenbau mit Portikus – Höhenentwurf 23 m",
+      "roof": "portico",
+      "heightM": 23,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "columned entrance on existing frontage",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "tile",
+        "facadeColor": "#C7AF84",
+        "roofColor": "#945E48"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-021",
+      "title": "GIL-021 Große Handelsbörse Kompakter Stadtbau mit Satteldach – Höhenentwurf 24 m",
+      "roof": "exchange",
+      "heightM": 24,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "formal trading hall roof",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "tile",
+        "facadeColor": "#6C503F",
+        "roofColor": "#9C6650"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-003",
+      "title": "GIL-003 Schmiedegilde L-förmiges Werkstattgebäude mit Wirtschaftshof – Höhenentwurf 12 m",
+      "roof": "forge",
+      "heightM": 12,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "workshop roof and contained vent details",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "slate",
+        "facadeColor": "#705443",
+        "roofColor": "#616062"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-004",
+      "title": "GIL-004 Alchemistengilde Kompakter Stadtbau mit Satteldach – Höhenentwurf 15 m",
+      "roof": "laboratory",
+      "heightM": 15,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "contained laboratory roof vents",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "slate",
+        "facadeColor": "#CBB388",
+        "roofColor": "#706F71"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-025",
+      "title": "GIL-025 Halle der Meisterstücke Repräsentativer Hallenbau mit Portikus – Höhenentwurf 21 m",
+      "roof": "portico",
+      "heightM": 21,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "columned entrance on existing frontage",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "tile",
+        "facadeColor": "#6F5342",
+        "roofColor": "#925C46"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-035",
+      "title": "GIL-035 Gildenmuseum Repräsentativer Hallenbau mit Portikus – Höhenentwurf 20 m",
+      "roof": "portico",
+      "heightM": 20,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "columned entrance on existing frontage",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "tile",
+        "facadeColor": "#C4AC81",
+        "roofColor": "#915B45"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-041",
+      "title": "GIL-041 Halle der Berufsausbildung Repräsentativer Hallenbau mit Portikus – Höhenentwurf 18 m",
+      "roof": "portico",
+      "heightM": 18,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "columned entrance on existing frontage",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "slate",
+        "facadeColor": "#694D3C",
+        "roofColor": "#636264"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-017",
+      "title": "GIL-017 Auktionshaus der Kuriositäten Repräsentativer Hallenbau mit Portikus – Höhenentwurf 19 m",
+      "roof": "portico",
+      "heightM": 19,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "columned entrance on existing frontage",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "tile",
+        "facadeColor": "#CCB489",
+        "roofColor": "#99634D"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-022",
+      "title": "GIL-022 Bank der drei Schlüssel Repräsentativer Hallenbau mit Portikus – Höhenentwurf 20 m",
+      "roof": "fortified",
+      "heightM": 20,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "defensive massing and restrained openings",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "tile",
+        "facadeColor": "#CAB287",
+        "roofColor": "#905A44"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-029",
+      "title": "GIL-029 Haus der Schreiber Kompakter Stadtbau mit Satteldach – Höhenentwurf 12 m",
+      "roof": "gable",
+      "heightM": 12,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "slate",
+        "facadeColor": "#644837",
+        "roofColor": "#626163"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-030",
+      "title": "GIL-030 Maklerhalle Kompakter Stadtbau mit Satteldach – Höhenentwurf 16 m",
+      "roof": "gable",
+      "heightM": 16,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "tile",
+        "facadeColor": "#6B4F3E",
+        "roofColor": "#96604A"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-031",
+      "title": "GIL-031 Gildengericht Repräsentativer Hallenbau mit Portikus – Höhenentwurf 20 m",
+      "roof": "portico",
+      "heightM": 20,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "columned entrance on existing frontage",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "slate",
+        "facadeColor": "#C8B085",
+        "roofColor": "#6D6C6E"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-036",
+      "title": "GIL-036 Haus der Versicherer Kompakter Stadtbau mit Satteldach – Höhenentwurf 14 m",
+      "roof": "gable",
+      "heightM": 14,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "slate",
+        "facadeColor": "#654938",
+        "roofColor": "#616062"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-039",
+      "title": "GIL-039 Haus der Übersetzer Kompakter Stadtbau mit Satteldach – Höhenentwurf 12 m",
+      "roof": "gable",
+      "heightM": 12,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "slate",
+        "facadeColor": "#BDA57A",
+        "roofColor": "#6B6A6C"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-011",
+      "title": "GIL-011 Lager am Gildenring Rechteckiger Speicher mit Längsfirst – Höhenentwurf 13 m",
+      "roof": "warehouse",
+      "heightM": 13,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "long ridge and loading frontage",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "slate",
+        "facadeColor": "#CEB68B",
+        "roofColor": "#616062"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-014",
+      "title": "GIL-014 Kontor Rechteckiger Speicher mit Längsfirst – Höhenentwurf 13 m",
+      "roof": "warehouse",
+      "heightM": 13,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "long ridge and loading frontage",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "tile",
+        "facadeColor": "#6D5140",
+        "roofColor": "#945E48"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-015",
+      "title": "GIL-015 Frachtbüro Kompakter Stadtbau mit Satteldach – Höhenentwurf 11 m",
+      "roof": "gable",
+      "heightM": 11,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "slate",
+        "facadeColor": "#CAB287",
+        "roofColor": "#6B6A6C"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-016",
+      "title": "GIL-016 Pfandstube Kompakter Stadtbau mit Satteldach – Höhenentwurf 11 m",
+      "roof": "gable",
+      "heightM": 11,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "tile",
+        "facadeColor": "#6F5342",
+        "roofColor": "#98624C"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-024",
+      "title": "GIL-024 Kontor der Fernhändler Rechteckiger Speicher mit Längsfirst – Höhenentwurf 15 m",
+      "roof": "warehouse",
+      "heightM": 15,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "long ridge and loading frontage",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "slate",
+        "facadeColor": "#CCB489",
+        "roofColor": "#69686A"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-037",
+      "title": "GIL-037 Halle der verlorenen Waren Repräsentativer Hallenbau mit Portikus – Höhenentwurf 18 m",
+      "roof": "portico",
+      "heightM": 18,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "columned entrance on existing frontage",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "slate",
+        "facadeColor": "#C2AA7F",
+        "roofColor": "#626163"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-038",
+      "title": "GIL-038 Post- und Kurierstation Kompakter Stadtbau mit Satteldach – Höhenentwurf 12 m",
+      "roof": "gable",
+      "heightM": 12,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "slate",
+        "facadeColor": "#604433",
+        "roofColor": "#69686A"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-006",
+      "title": "GIL-006 Diebesgilde Kompakter Stadtbau mit Satteldach – Höhenentwurf 12 m",
+      "roof": "gable",
+      "heightM": 12,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "slate",
+        "facadeColor": "#C9B186",
+        "roofColor": "#6C6B6D"
+      },
+      "specialDirection": "Ordinary merchant facade; do not reveal hidden guild identity through conspicuous signage.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-020",
+      "title": "GIL-020 Gildenzuflucht Repräsentativer Hallenbau mit Portikus – Höhenentwurf 15 m",
+      "roof": "portico",
+      "heightM": 15,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "columned entrance on existing frontage",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "tile",
+        "facadeColor": "#C8B085",
+        "roofColor": "#8C5640"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-005",
+      "title": "GIL-005 Abenteurergilde Kompakter Stadtbau mit Satteldach – Höhenentwurf 16 m",
+      "roof": "gable",
+      "heightM": 16,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "tile",
+        "facadeColor": "#6E5241",
+        "roofColor": "#99634D"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-023",
+      "title": "GIL-023 Haus der Kartografen Kompakter Stadtbau mit Satteldach – Höhenentwurf 14 m",
+      "roof": "gable",
+      "heightM": 14,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "slate",
+        "facadeColor": "#6D5140",
+        "roofColor": "#636264"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-033",
+      "title": "GIL-033 Haus der Kopfgeldjäger Kompakter Stadtbau mit Satteldach – Höhenentwurf 14 m",
+      "roof": "gable",
+      "heightM": 14,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "half_timber",
+        "roof": "tile",
+        "facadeColor": "#C6AE83",
+        "roofColor": "#955F49"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP06",
+      "id": "GIL-034",
+      "title": "GIL-034 Gasthaus zur Goldenen Waage Winkelbau mit Eingangshof und steilem Dach – Höhenentwurf 13 m",
+      "roof": "steep_gable",
+      "heightM": 13,
+      "style": "merchant craftsmanship, timber framing and stone civic facades",
+      "formDirection": "steep roof and existing entrance court",
+      "materialDraft": {
+        "facade": "plaster",
+        "roof": "tile",
+        "facadeColor": "#674B3A",
+        "roofColor": "#8F5943"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-004",
+      "title": "MES-004 Ersatzwerkstatt Kompakter Stadtbau mit Satteldach – Höhenentwurf 9 m",
+      "roof": "gable",
+      "heightM": 9,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "brick",
+        "roof": "iron",
+        "facadeColor": "#7E5246",
+        "roofColor": "#496067"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-016",
+      "title": "MES-016 Gilde der Uhrmacher Repräsentativer Hallenbau mit Portikus – Höhenentwurf 18 m",
+      "roof": "portico",
+      "heightM": 18,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "columned entrance on existing frontage",
+      "materialDraft": {
+        "facade": "iron",
+        "roof": "iron",
+        "facadeColor": "#685F5D",
+        "roofColor": "#606365"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-018",
+      "title": "MES-018 Haus der Erfinder Kompakter Stadtbau mit Satteldach – Höhenentwurf 14 m",
+      "roof": "gable",
+      "heightM": 14,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "iron",
+        "roof": "iron",
+        "facadeColor": "#6D6462",
+        "roofColor": "#686B6D"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-023",
+      "title": "MES-023 Halle der gescheiterten Erfindungen Repräsentativer Hallenbau mit Portikus – Höhenentwurf 18 m",
+      "roof": "portico",
+      "heightM": 18,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "columned entrance on existing frontage",
+      "materialDraft": {
+        "facade": "iron",
+        "roof": "iron",
+        "facadeColor": "#625957",
+        "roofColor": "#475E65"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-026",
+      "title": "MES-026 Werkstatt der Prothesenmacher L-förmiges Werkstattgebäude mit Wirtschaftshof – Höhenentwurf 11 m",
+      "roof": "forge",
+      "heightM": 11,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "workshop roof and contained vent details",
+      "materialDraft": {
+        "facade": "brick",
+        "roof": "iron",
+        "facadeColor": "#895D51",
+        "roofColor": "#526970"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-001",
+      "title": "MES-001 Branns Esse L-förmiges Werkstattgebäude mit Wirtschaftshof – Höhenentwurf 10 m",
+      "roof": "forge",
+      "heightM": 10,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "workshop roof and contained vent details",
+      "materialDraft": {
+        "facade": "iron",
+        "roof": "iron",
+        "facadeColor": "#635A58",
+        "roofColor": "#6B6E70"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-010",
+      "title": "MES-010 Silvans Heiligtum Längsbau mit Apsis, kleiner Turm oder Dachreiter – Höhenentwurf 17 m",
+      "roof": "apse",
+      "heightM": 17,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "retain apse and roof articulation",
+      "materialDraft": {
+        "facade": "iron",
+        "roof": "iron",
+        "facadeColor": "#625957",
+        "roofColor": "#66696B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-011",
+      "title": "MES-011 Anlagen zur Energieüberwachung Kompakter Stadtbau mit Satteldach – Höhenentwurf 14 m",
+      "roof": "technical",
+      "heightM": 14,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "contained technical fixtures",
+      "materialDraft": {
+        "facade": "brick",
+        "roof": "iron",
+        "facadeColor": "#7A4E42",
+        "roofColor": "#56666B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-019",
+      "title": "MES-019 Automatenmanufaktur Kompakter Stadtbau mit Satteldach – Höhenentwurf 22 m",
+      "roof": "industrial_shed",
+      "heightM": 22,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "repeated industrial roof segments",
+      "materialDraft": {
+        "facade": "brick",
+        "roof": "iron",
+        "facadeColor": "#85594D",
+        "roofColor": "#56666B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-013",
+      "title": "MES-013 Große Messinggießerei Kompakter Stadtbau mit Satteldach – Höhenentwurf 24 m",
+      "roof": "industrial_shed",
+      "heightM": 24,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "repeated industrial roof segments",
+      "materialDraft": {
+        "facade": "brick",
+        "roof": "iron",
+        "facadeColor": "#7C5044",
+        "roofColor": "#56666B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-015",
+      "title": "MES-015 Schrottkathedrale Kompakter Stadtbau mit Satteldach – Höhenentwurf 31 m",
+      "roof": "cathedral",
+      "heightM": 31,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "industrial cathedral silhouette",
+      "materialDraft": {
+        "facade": "brick",
+        "roof": "iron",
+        "facadeColor": "#7E5246",
+        "roofColor": "#445B62"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-021",
+      "title": "MES-021 Kristallraffinerie Kompakter Stadtbau mit Satteldach – Höhenentwurf 22 m",
+      "roof": "refinery",
+      "heightM": 22,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "contained refinery apparatus",
+      "materialDraft": {
+        "facade": "iron",
+        "roof": "iron",
+        "facadeColor": "#736A68",
+        "roofColor": "#435A61"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-024",
+      "title": "MES-024 Pulverlager Kompakter Stadtbau mit Satteldach – Höhenentwurf 8 m",
+      "roof": "warehouse",
+      "heightM": 8,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "long ridge and loading frontage",
+      "materialDraft": {
+        "facade": "brick",
+        "roof": "iron",
+        "facadeColor": "#875B4F",
+        "roofColor": "#686B6D"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-027",
+      "title": "MES-027 Große Maschinenhalle Längshalle mit parallelen Dachsegmenten und technischer Ausstattung – Höhenentwurf 25 m",
+      "roof": "industrial_shed",
+      "heightM": 25,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "repeated industrial roof segments",
+      "materialDraft": {
+        "facade": "iron",
+        "roof": "iron",
+        "facadeColor": "#716866",
+        "roofColor": "#56666B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-033",
+      "title": "MES-033 Verlassene Waffenfabrik Kompakter Stadtbau mit Satteldach – Höhenentwurf 19 m",
+      "roof": "industrial_shed",
+      "heightM": 19,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "repeated industrial roof segments",
+      "materialDraft": {
+        "facade": "brick",
+        "roof": "iron",
+        "facadeColor": "#885C50",
+        "roofColor": "#56666B"
+      },
+      "specialDirection": "Abandoned factory: weathered, no active machinery glow.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-020",
+      "title": "MES-020 Zentrales Pumpwerk Längshalle mit parallelen Dachsegmenten und technischer Ausstattung – Höhenentwurf 16 m",
+      "roof": "pump_hall",
+      "heightM": 16,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "pump hall and protected service fixtures",
+      "materialDraft": {
+        "facade": "brick",
+        "roof": "iron",
+        "facadeColor": "#8B5F53",
+        "roofColor": "#5F6264"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-028",
+      "title": "MES-028 Großer Wasserturm Kompakter Turmsockel, vertikale Silhouette – Höhenentwurf 36 m",
+      "roof": "water_tower",
+      "heightM": 36,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "vertical tank and support structure",
+      "materialDraft": {
+        "facade": "brick",
+        "roof": "iron",
+        "facadeColor": "#805448",
+        "roofColor": "#536A71"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-029",
+      "title": "MES-029 Hextech-Kraftwerk Längshalle mit parallelen Dachsegmenten und technischer Ausstattung – Höhenentwurf 34 m",
+      "roof": "power_station",
+      "heightM": 34,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "parallel hall roofs and restrained energy glow",
+      "materialDraft": {
+        "facade": "iron",
+        "roof": "iron",
+        "facadeColor": "#685F5D",
+        "roofColor": "#6B6E70"
+      },
+      "specialDirection": "Power plant: use restrained blue energy accents, no new pipes outside footprint.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-031",
+      "title": "MES-031 Turm der großen Zahnräder Kompakter Turmsockel, vertikale Silhouette – Höhenentwurf 42 m",
+      "roof": "gear_tower",
+      "heightM": 42,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "visible gear motif on tower",
+      "materialDraft": {
+        "facade": "brick",
+        "roof": "iron",
+        "facadeColor": "#8A5E52",
+        "roofColor": "#6B6E70"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-022",
+      "title": "MES-022 Arbeiterkantine zum Kupferkessel Kompakter Stadtbau mit Satteldach – Höhenentwurf 10 m",
+      "roof": "gable",
+      "heightM": 10,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "brick",
+        "roof": "iron",
+        "facadeColor": "#7A4E42",
+        "roofColor": "#485F66"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-030",
+      "title": "MES-030 Druckerei der Kronstädter Zeitung Längshalle mit parallelen Dachsegmenten und technischer Ausstattung – Höhenentwurf 16 m",
+      "roof": "industrial_shed",
+      "heightM": 16,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "repeated industrial roof segments",
+      "materialDraft": {
+        "facade": "iron",
+        "roof": "iron",
+        "facadeColor": "#726967",
+        "roofColor": "#56666B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP07",
+      "id": "MES-034",
+      "title": "MES-034 Hextech-Verkehrsstation Längshalle mit parallelen Dachsegmenten und technischer Ausstattung – Höhenentwurf 20 m",
+      "roof": "station",
+      "heightM": 20,
+      "style": "industrial brick, iron and brass, selective cool Hextech",
+      "formDirection": "long hall and existing circulation",
+      "materialDraft": {
+        "facade": "iron",
+        "roof": "iron",
+        "facadeColor": "#635A58",
+        "roofColor": "#5F6264"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-003",
+      "title": "GOS-003 Zuflucht unter der Brücke Niedrige Zuflucht unter Brückendeck; kein freistehendes Dach oberhalb – Höhenentwurf 3 m",
+      "roof": "under_bridge",
+      "heightM": 3,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "no roof above bridge deck",
+      "materialDraft": {
+        "facade": "weathered_wood",
+        "roof": null,
+        "facadeColor": "#74604A",
+        "roofColor": null
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-008",
+      "title": "GOS-008 Wachposten der Unterstadt Kompakter Stadtbau mit Satteldach – Höhenentwurf 12 m",
+      "roof": "gable",
+      "heightM": 12,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "patched_masonry",
+        "roof": "scrap_metal",
+        "facadeColor": "#8E7663",
+        "roofColor": "#4F5247"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-001",
+      "title": "GOS-001 Rattennest Kompakter Stadtbau mit Satteldach – Höhenentwurf 8 m",
+      "roof": "gable",
+      "heightM": 8,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "weathered_wood",
+        "roof": "scrap_metal",
+        "facadeColor": "#725E48",
+        "roofColor": "#53564B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-013",
+      "title": "GOS-013 Schreiberwerkstatt Kompakter Stadtbau mit Satteldach – Höhenentwurf 8 m",
+      "roof": "gable",
+      "heightM": 8,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "patched_masonry",
+        "roof": "scrap_metal",
+        "facadeColor": "#88705D",
+        "roofColor": "#5B5E53"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-018",
+      "title": "GOS-018 Versorgungslager Kompakter Stadtbau mit Satteldach – Höhenentwurf 9 m",
+      "roof": "warehouse",
+      "heightM": 9,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "long ridge and loading frontage",
+      "materialDraft": {
+        "facade": "weathered_wood",
+        "roof": "scrap_metal",
+        "facadeColor": "#7E6A54",
+        "roofColor": "#5D6055"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-033",
+      "title": "GOS-033 Suppenküche der alten Marga Kompakter Stadtbau mit Satteldach – Höhenentwurf 7 m",
+      "roof": "lean-to",
+      "heightM": 7,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "patched lean-to roof",
+      "materialDraft": {
+        "facade": "patched_masonry",
+        "roof": "scrap_metal",
+        "facadeColor": "#856D5A",
+        "roofColor": "#5D6055"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-010",
+      "title": "GOS-010 Schankraum der Schattenhand Winkelbau mit Eingangshof und steilem Dach – Höhenentwurf 9 m",
+      "roof": "steep_gable",
+      "heightM": 9,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "steep roof and existing entrance court",
+      "materialDraft": {
+        "facade": "weathered_wood",
+        "roof": "scrap_metal",
+        "facadeColor": "#76624C",
+        "roofColor": "#4F5247"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-021",
+      "title": "GOS-021 Botenstube Kompakter Stadtbau mit Satteldach – Höhenentwurf 8 m",
+      "roof": "gable",
+      "heightM": 8,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "weathered_wood",
+        "roof": "scrap_metal",
+        "facadeColor": "#7C6852",
+        "roofColor": "#5D6055"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-024",
+      "title": "GOS-024 Nebelkinder-Treff Kompakter Stadtbau mit Satteldach – Höhenentwurf 7 m",
+      "roof": "gable",
+      "heightM": 7,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "patched_masonry",
+        "roof": "scrap_metal",
+        "facadeColor": "#8C7461",
+        "roofColor": "#54574C"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-030",
+      "title": "GOS-030 Taverne zur Lahmen Ratte Winkelbau mit Eingangshof und steilem Dach – Höhenentwurf 10 m",
+      "roof": "steep_gable",
+      "heightM": 10,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "steep roof and existing entrance court",
+      "materialDraft": {
+        "facade": "weathered_wood",
+        "roof": "wood_shingle",
+        "facadeColor": "#6F5B45",
+        "roofColor": "#857258"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-035",
+      "title": "GOS-035 Haus der verlorenen Dinge Kompakter Stadtbau mit Satteldach – Höhenentwurf 9 m",
+      "roof": "gable",
+      "heightM": 9,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "patched_masonry",
+        "roof": "wood_shingle",
+        "facadeColor": "#876F5C",
+        "roofColor": "#7A674D"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-036",
+      "title": "GOS-036 Verlassene Färberei Kompakter Stadtbau mit Satteldach – Höhenentwurf 11 m",
+      "roof": "industrial_shed",
+      "heightM": 11,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "repeated industrial roof segments",
+      "materialDraft": {
+        "facade": "weathered_wood",
+        "roof": "iron",
+        "facadeColor": "#75614B",
+        "roofColor": "#56666B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-039",
+      "title": "GOS-039 Mitternachtsküche Kompakter Stadtbau mit Satteldach – Höhenentwurf 8 m",
+      "roof": "lean-to",
+      "heightM": 8,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "patched lean-to roof",
+      "materialDraft": {
+        "facade": "patched_masonry",
+        "roof": "wood_shingle",
+        "facadeColor": "#8B7360",
+        "roofColor": "#816E54"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-040",
+      "title": "GOS-040 Altes Waschhaus Mehrgliedriger Bau mit zentraler Kuppel – Höhenentwurf 10 m",
+      "roof": "dome",
+      "heightM": 10,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "curved dome with radial seams",
+      "materialDraft": {
+        "facade": "patched_masonry",
+        "roof": "wood_shingle",
+        "facadeColor": "#937B68",
+        "roofColor": "#7E6B51"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-041",
+      "title": "GOS-041 Schiefes Glockenhaus Kompakter Turmsockel, vertikale Silhouette – Höhenentwurf 19 m",
+      "roof": "leaning_tower",
+      "heightM": 19,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "preserve existing leaning silhouette concept",
+      "materialDraft": {
+        "facade": "weathered_wood",
+        "roof": "scrap_metal",
+        "facadeColor": "#7F6B55",
+        "roofColor": "#56594E"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-042",
+      "title": "GOS-042 Heilerstube ohne Namen Kompakter Stadtbau mit Satteldach – Höhenentwurf 8 m",
+      "roof": "gable",
+      "heightM": 8,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "patched_masonry",
+        "roof": "wood_shingle",
+        "facadeColor": "#957D6A",
+        "roofColor": "#826F55"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-043",
+      "title": "GOS-043 Verlassener Wasserspeicher Runder Speicherbau, Zustand vor Bürgerkrieg; Zerstörung separat – Höhenentwurf 12 m",
+      "roof": "cistern",
+      "heightM": 12,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "round storage volume intact",
+      "materialDraft": {
+        "facade": "weathered_wood",
+        "roof": "wood_shingle",
+        "facadeColor": "#6E5A44",
+        "roofColor": "#847157"
+      },
+      "specialDirection": "Intact before civil war; destroyed state is separate, never bake ruins into initial map.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-044",
+      "title": "GOS-044 Die letzte Laterne Winkelbau mit Eingangshof und steilem Dach – Höhenentwurf 10 m",
+      "roof": "steep_gable",
+      "heightM": 10,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "steep roof and existing entrance court",
+      "materialDraft": {
+        "facade": "patched_masonry",
+        "roof": "scrap_metal",
+        "facadeColor": "#846C59",
+        "roofColor": "#5B5E53"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-045",
+      "title": "GOS-045 Haus der ausgestoßenen Magier Kompakter Stadtbau mit Satteldach – Höhenentwurf 12 m",
+      "roof": "gable",
+      "heightM": 12,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "weathered_wood",
+        "roof": "scrap_metal",
+        "facadeColor": "#705C46",
+        "roofColor": "#5D6055"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP08",
+      "id": "GOS-046",
+      "title": "GOS-046 Verlassene Spielzeugwerkstatt Kompakter Stadtbau mit Satteldach – Höhenentwurf 9 m",
+      "roof": "gable",
+      "heightM": 9,
+      "style": "patched timber and masonry, irregular repairs, pre-civil-war state",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "patched_masonry",
+        "roof": "wood_shingle",
+        "facadeColor": "#866E5B",
+        "roofColor": "#78654B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-033",
+      "title": "HAF-033 Auktionshalle der Meere Kompakter Stadtbau mit Satteldach – Höhenentwurf 19 m",
+      "roof": "auction_hall",
+      "heightM": 19,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "monumental trading hall frontage",
+      "materialDraft": {
+        "facade": "stone",
+        "roof": "slate",
+        "facadeColor": "#928978",
+        "roofColor": "#5A676B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-007",
+      "title": "HAF-007 Arena Ovaler Baukörper mit offenem Innenraum und umlaufenden Rängen – Höhenentwurf 19 m",
+      "roof": "open_arena",
+      "heightM": 19,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "open central arena and seating rings",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": null,
+        "facadeColor": "#6A513F",
+        "roofColor": null
+      },
+      "specialDirection": "Keep arena center open and surrounding seating visible.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-001",
+      "title": "HAF-001 Zur Roten Laterne Winkelbau mit Eingangshof und steilem Dach – Höhenentwurf 13 m",
+      "roof": "steep_gable",
+      "heightM": 13,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "steep roof and existing entrance court",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "wood_shingle",
+        "facadeColor": "#6C5341",
+        "roofColor": "#7A6C57"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-009",
+      "title": "HAF-009 Taverne Rote Sirene Winkelbau mit Eingangshof und steilem Dach – Höhenentwurf 12 m",
+      "roof": "steep_gable",
+      "heightM": 12,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "steep roof and existing entrance court",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "slate",
+        "facadeColor": "#745B49",
+        "roofColor": "#5A676B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-035",
+      "title": "HAF-035 Taverne zum Ertrunkenen König Winkelbau mit Eingangshof und steilem Dach – Höhenentwurf 12 m",
+      "roof": "steep_gable",
+      "heightM": 12,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "steep roof and existing entrance court",
+      "materialDraft": {
+        "facade": "stone",
+        "roof": "wood_shingle",
+        "facadeColor": "#948B7A",
+        "roofColor": "#7B6D58"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-037",
+      "title": "HAF-037 Badehaus der Gezeiten Mehrgliedriger Bau mit zentraler Kuppel – Höhenentwurf 18 m",
+      "roof": "dome",
+      "heightM": 18,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "curved dome with radial seams",
+      "materialDraft": {
+        "facade": "stone",
+        "roof": "slate",
+        "facadeColor": "#837A69",
+        "roofColor": "#616E72"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-030",
+      "title": "HAF-030 Seemannsgilde Kompakter Stadtbau mit Satteldach – Höhenentwurf 17 m",
+      "roof": "gable",
+      "heightM": 17,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "slate",
+        "facadeColor": "#6E5543",
+        "roofColor": "#556266"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-031",
+      "title": "HAF-031 Zollhaus Kompakter Stadtbau mit Satteldach – Höhenentwurf 16 m",
+      "roof": "hip",
+      "heightM": 16,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "stone",
+        "roof": "slate",
+        "facadeColor": "#908776",
+        "roofColor": "#566367"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-034",
+      "title": "HAF-034 Kartenhaus der Kapitäne Kompakter Stadtbau mit Satteldach – Höhenentwurf 15 m",
+      "roof": "gable",
+      "heightM": 15,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "slate",
+        "facadeColor": "#725947",
+        "roofColor": "#5C696D"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-044",
+      "title": "HAF-044 Hafenmeisterei Kompakter Stadtbau mit Satteldach – Höhenentwurf 18 m",
+      "roof": "hip",
+      "heightM": 18,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "hipped roof planes and clear ridges",
+      "materialDraft": {
+        "facade": "stone",
+        "roof": "slate",
+        "facadeColor": "#857C6B",
+        "roofColor": "#525F63"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-046",
+      "title": "HAF-046 Haus der Entdecker Kompakter Stadtbau mit Satteldach – Höhenentwurf 16 m",
+      "roof": "gable",
+      "heightM": 16,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "stone",
+        "roof": "wood_shingle",
+        "facadeColor": "#867D6C",
+        "roofColor": "#72644F"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-038",
+      "title": "HAF-038 Haus der Schiffbrüchigen Kompakter Stadtbau mit Satteldach – Höhenentwurf 10 m",
+      "roof": "gable",
+      "heightM": 10,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "wood_shingle",
+        "facadeColor": "#674E3C",
+        "roofColor": "#746651"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-002",
+      "title": "HAF-002 Leichenschauhaus Kompakter Stadtbau mit Satteldach – Höhenentwurf 9 m",
+      "roof": "gable",
+      "heightM": 9,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "stone",
+        "roof": "wood_shingle",
+        "facadeColor": "#908776",
+        "roofColor": "#6E604B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-003",
+      "title": "HAF-003 Krematorium Längshalle mit parallelen Dachsegmenten und technischer Ausstattung – Höhenentwurf 14 m",
+      "roof": "industrial_shed",
+      "heightM": 14,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "repeated industrial roof segments",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "iron",
+        "facadeColor": "#6E5543",
+        "roofColor": "#56666B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-014",
+      "title": "HAF-014 Empfangslager Kompakter Stadtbau mit Satteldach – Höhenentwurf 13 m",
+      "roof": "warehouse",
+      "heightM": 13,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "long ridge and loading frontage",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "slate",
+        "facadeColor": "#705745",
+        "roofColor": "#5F6C70"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-021",
+      "title": "HAF-021 Frachtlager Kompakter Stadtbau mit Satteldach – Höhenentwurf 15 m",
+      "roof": "warehouse",
+      "heightM": 15,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "long ridge and loading frontage",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "slate",
+        "facadeColor": "#684F3D",
+        "roofColor": "#536064"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-023",
+      "title": "HAF-023 Schleusenanlagen Technischer Schleusenbau am Ufer; Wasserführung separat – Höhenentwurf 10 m",
+      "roof": "sluice",
+      "heightM": 10,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "retain water passage and gate alignment",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "slate",
+        "facadeColor": "#664D3B",
+        "roofColor": "#606D71"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-028",
+      "title": "HAF-028 Alter Leuchtturm Kompakter Turmsockel, vertikale Silhouette – Höhenentwurf 38 m",
+      "roof": "lighthouse",
+      "heightM": 38,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "lantern chamber at tower summit",
+      "materialDraft": {
+        "facade": "stone",
+        "roof": "wood_shingle",
+        "facadeColor": "#958C7B",
+        "roofColor": "#746651"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-045",
+      "title": "HAF-045 Leuchtturmwärterhaus Kompakter Stadtbau mit Satteldach – Höhenentwurf 7 m",
+      "roof": "gable",
+      "heightM": 7,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "distinct gable and ridge",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "wood_shingle",
+        "facadeColor": "#634A38",
+        "roofColor": "#7E705B"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-029",
+      "title": "HAF-029 Werft der drei Masten – Arbeitsplattform mit Anschlusskandidat an Uferpromenade",
+      "roof": "shipyard_sheds",
+      "heightM": 14,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "work platforms and shed roofs",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "wood_shingle",
+        "facadeColor": "#735A48",
+        "roofColor": "#72644F"
+      },
+      "specialDirection": null,
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-041",
+      "title": "HAF-041 Schwimmender Markt – Plattformen und Marktboote",
+      "roof": "removable_canopies",
+      "heightM": 4,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "removable fabric canopies, navigable water kept clear",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "canvas",
+        "facadeColor": "#725947",
+        "roofColor": "#B4A17D"
+      },
+      "specialDirection": "Floating market platforms and boats; preserve water access.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "HAF-042",
+      "title": "HAF-042 Quarantäneinsel – isolierter Bootszugang",
+      "roof": "quarantine_shelter",
+      "heightM": 8,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "isolated shelter, boat access retained",
+      "materialDraft": {
+        "facade": "stone",
+        "roof": "wood_shingle",
+        "facadeColor": "#837A69",
+        "roofColor": "#7C6E59"
+      },
+      "specialDirection": "Quarantine island: isolated boat approach, no invented land bridge.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "royal-reception",
+      "title": "Königlicher Empfang auf bestehendem Anleger",
+      "roof": "ornamental_pavilion",
+      "heightM": 10,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "formal royal reception pavilion",
+      "materialDraft": {
+        "facade": "timber",
+        "roof": "wood_shingle",
+        "facadeColor": "#6C5341",
+        "roofColor": "#6E604B"
+      },
+      "specialDirection": "Keep royal reception on existing pier.",
+      "status": "draft_requires_visual_review"
+    },
+    {
+      "district": "MAP09",
+      "id": "harbor-cranes",
+      "title": "Vier Hafenkräne – Entwurfspositionen",
+      "roof": "none",
+      "heightM": 18,
+      "style": "salt-weathered maritime stone and timber",
+      "formDirection": "no roof; preserve crane group",
+      "materialDraft": {
+        "facade": null,
+        "roof": null,
+        "facadeColor": null,
+        "roofColor": null
+      },
+      "specialDirection": "Four cranes as one grouped reference; no building roof.",
+      "status": "draft_requires_visual_review"
+    }
+  ]
+}

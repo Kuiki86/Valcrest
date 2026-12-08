@@ -1,0 +1,252 @@
+{
+  "version": "V6.9.15",
+  "source": "map07-industrial-density-v6.8.2.html",
+  "method": "Greedy candidate endpoints and 1-unit grid BFS to road centerline or previous candidate. 0.75-unit padding against titled first rectangle AABBs and scaled landmark envelopes plus protected Hexgate rectangle; samples at 0.125 units; 3 m/unit assumed. Walkway excluded. Road-center proximity only; no full footprint, terrain, other protected layers, doorway, vehicle turning radius or navigation validation. Maximum eight candidates.",
+  "width_m": 4.5,
+  "parsedBounds": 281,
+  "taggedHouses": 134,
+  "protectedPlot": {
+    "x": 877,
+    "y": 566,
+    "w": 50,
+    "h": 40
+  },
+  "over60mBefore": 44,
+  "over60mAfter": 11,
+  "routes": [
+    {
+      "id": "MES-V6915-R01",
+      "points": [
+        [
+          715,
+          373
+        ],
+        [
+          710,
+          420
+        ],
+        [
+          711,
+          421
+        ],
+        [
+          713,
+          422
+        ],
+        [
+          713,
+          437
+        ],
+        [
+          699.1501799886197,
+          447.7039645104948
+        ]
+      ],
+      "link": {
+        "id": "MES-V681-R12 Versorgungsgasse",
+        "point": [
+          699.1501799886197,
+          447.7039645104948
+        ]
+      },
+      "length_m": 250,
+      "newlyWithin60M": 9,
+      "status": "candidate_only"
+    },
+    {
+      "id": "MES-V6915-R02",
+      "points": [
+        [
+          685,
+          508
+        ],
+        [
+          690,
+          488
+        ],
+        [
+          715.9640592759933,
+          486.03870439130526
+        ]
+      ],
+      "link": {
+        "id": "ZA-messing-1 freight_lane",
+        "point": [
+          715.9640592759933,
+          486.03870439130526
+        ]
+      },
+      "length_m": 140,
+      "newlyWithin60M": 4,
+      "status": "candidate_only"
+    },
+    {
+      "id": "MES-V6915-R03",
+      "points": [
+        [
+          895,
+          501
+        ],
+        [
+          879,
+          509
+        ],
+        [
+          878.815801947353,
+          514.2524616990094
+        ]
+      ],
+      "link": {
+        "id": "MES-V681-R13 Versorgungsgasse",
+        "point": [
+          878.815801947353,
+          514.2524616990094
+        ]
+      },
+      "length_m": 69,
+      "newlyWithin60M": 4,
+      "status": "candidate_only"
+    },
+    {
+      "id": "MES-V6915-R04",
+      "points": [
+        [
+          698,
+          614
+        ],
+        [
+          696,
+          601
+        ],
+        [
+          694,
+          601
+        ],
+        [
+          694,
+          585
+        ]
+      ],
+      "link": {
+        "id": "LN-08 road",
+        "point": [
+          694,
+          585
+        ]
+      },
+      "length_m": 93,
+      "newlyWithin60M": 4,
+      "status": "candidate_only"
+    },
+    {
+      "id": "MES-V6915-R05",
+      "points": [
+        [
+          895,
+          386
+        ],
+        [
+          884,
+          390
+        ],
+        [
+          884,
+          395
+        ],
+        [
+          874.0055248618785,
+          399.10497237569064
+        ]
+      ],
+      "link": {
+        "id": "RD-005-2 Messingallee",
+        "point": [
+          874.0055248618785,
+          399.10497237569064
+        ]
+      },
+      "length_m": 83,
+      "newlyWithin60M": 3,
+      "status": "candidate_only"
+    },
+    {
+      "id": "MES-V6915-R06",
+      "points": [
+        [
+          814,
+          402
+        ],
+        [
+          805.9742691675829,
+          428.84175118086847
+        ]
+      ],
+      "link": {
+        "id": "MES-V681-R21 Versorgungsgasse",
+        "point": [
+          805.9742691675829,
+          428.84175118086847
+        ]
+      },
+      "length_m": 84,
+      "newlyWithin60M": 3,
+      "status": "candidate_only"
+    },
+    {
+      "id": "MES-V6915-R07",
+      "points": [
+        [
+          741,
+          432
+        ],
+        [
+          713,
+          432
+        ]
+      ],
+      "link": {
+        "id": "MES-V6915-R01",
+        "point": [
+          713,
+          432
+        ]
+      },
+      "length_m": 84,
+      "newlyWithin60M": 3,
+      "status": "candidate_only"
+    },
+    {
+      "id": "MES-V6915-R08",
+      "points": [
+        [
+          880,
+          445
+        ],
+        [
+          878,
+          431
+        ],
+        [
+          878,
+          425
+        ],
+        [
+          881.6175383009906,
+          417.48580194735285
+        ]
+      ],
+      "link": {
+        "id": "MES-V681-R10 Versorgungsgasse",
+        "point": [
+          881.6175383009906,
+          417.48580194735285
+        ]
+      },
+      "length_m": 85,
+      "newlyWithin60M": 3,
+      "status": "candidate_only"
+    }
+  ],
+  "navigationApproved": false,
+  "renderApproved": false
+}

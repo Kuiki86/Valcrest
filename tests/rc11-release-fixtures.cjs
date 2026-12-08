@@ -481,11 +481,48 @@ const candidates=[
     ],
     "loot": "ruestung",
     "tier": "boss"
-  }
+  },
+  {"id":"IX-C06","price":11000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C20","price":17500,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C21","price":47500,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"},
+  {"id":"IX-D03","price":40000,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"} ,
+  {"id":"IX-D08","price":20000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C03","price":45000,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"},
+  {"id":"IX-C04","price":32500,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"},
+  {"id":"IX-C02","price":14000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-B20","price":15000,"rarity":3,"shops":["ruestung"],"loot":"ruestung","tier":"elite"},
+  {"id":"IX-D02","price":21000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-D05","price":27500,"rarity":3,"shops":["hextech"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-D04","price":24000,"rarity":3,"shops":["natur","arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C07","price":9000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C08","price":12000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C09","price":37500,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"},
+  {"id":"IX-C10","price":10000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C17","price":14000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-C25","price":32500,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"} ,
+  {"id":"IX-C18","price":35000,"rarity":4,"shops":["arkan"],"loot":"werkzeug","tier":"boss"},
+  {"id":"IX-C24","price":17000,"rarity":3,"shops":["arkan"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-A22","price":6000,"rarity":2,"shops":["hextech"],"loot":"werkzeug","tier":"normal"},
+  {"id":"IX-A23","price":12500,"rarity":3,"shops":["hextech"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-A21","price":10000,"rarity":3,"shops":["hextech"],"loot":"werkzeug","tier":"elite"},
+  {"id":"IX-F01","price":57500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F02","price":42500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F03","price":62500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F04","price":47500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F05","price":70000,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F06","price":65000,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F07","price":50000,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F08","price":55000,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F09","price":52500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F10","price":75000,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"},
+  {"id":"IX-F11","price":82500,"rarity":4,"shops":[],"loot":"waffe","tier":"boss"}
 ];
+// Legendäre Questgegenstände (05_erwerb_hostabgleich.csv): nie Händler/Zufallsbeute, nur Questwahl oder Midnight Obscura.
+const questOnly=["IX-A04", "IX-A16", "IX-A24", "IX-B03", "IX-B22", "IX-B23", "IX-B24", "IX-C01", "IX-C03", "IX-C04", "IX-C09", "IX-C11", "IX-C13", "IX-C16", "IX-C18", "IX-C19", "IX-C21", "IX-C25", "IX-C28", "IX-C30", "IX-D01", "IX-D03", "IX-D06", "IX-D09", "IX-D10", "IX-F01", "IX-F02", "IX-F03", "IX-F04", "IX-F05", "IX-F06", "IX-F07", "IX-F08", "IX-F09", "IX-F10", "IX-F11", "IX-H07", "IX-H09", "IX-H10"];
+const routed=candidates.filter(x=>!questOnly.includes(x.id));
 const ids=candidates.map(x=>x.id);
 const sortedIds=[...ids].sort();
-const shopIds=shop=>candidates.filter(x=>x.shops.includes(shop)).map(x=>x.id).sort();
-const lootIds=type=>candidates.filter(x=>x.loot===type).map(x=>x.id).sort();
-const routes=Object.fromEntries(candidates.map(x=>[x.id,{shops:x.shops,type:x.loot,min:x.rarity,rank:x.rarity-2,price:x.price}]));
-module.exports={candidates,ids,sortedIds,shopIds,lootIds,routes};
+const shopIds=shop=>routed.filter(x=>x.shops.includes(shop)).map(x=>x.id).sort();
+const lootIds=type=>routed.filter(x=>x.loot===type).map(x=>x.id).sort();
+const routes=Object.fromEntries(routed.map(x=>[x.id,{shops:x.shops,type:x.loot,min:x.rarity,rank:x.rarity-2,price:x.price}]));
+module.exports={candidates,routed,questOnly,ids,sortedIds,shopIds,lootIds,routes};

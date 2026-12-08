@@ -1,0 +1,49 @@
+{
+  "version": "V6.9.5",
+  "status": "candidate_only",
+  "sources": [
+    "map04-sacred-roofscape-v5.5.html",
+    "map07-industrial-density-v6.8.2.html"
+  ],
+  "method": "1-unit orthogonal grid search against titled first rectangle AABBs and scaled 100x100 landmark envelopes; 0.9 units clearance; resampled at 0.25 units; incomplete SVG coverage, no terrain or protected-layer clearance.",
+  "parsedBounds": 441,
+  "points": [
+    [
+      575,
+      340
+    ],
+    [
+      680,
+      340
+    ],
+    [
+      680,
+      355
+    ],
+    [
+      688,
+      355
+    ],
+    [
+      688,
+      455
+    ],
+    [
+      690,
+      455
+    ],
+    [
+      690,
+      460
+    ]
+  ],
+  "length_m": 705,
+  "sampledInvalid": [],
+  "links": [
+    "ZA-tempel-2",
+    "ZA-messing-1"
+  ],
+  "width_m": 4.5,
+  "navigationApproved": false,
+  "renderApproved": false
+}

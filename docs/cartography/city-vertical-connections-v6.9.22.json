@@ -1,0 +1,172 @@
+{
+  "version": "V6.9.22",
+  "status": "proposed_not_canonical",
+  "source": "city-terrain-surface-v6.9.21.json",
+  "method": "Exact centerline intersections with existing terrace line segments; excludes near misses, corridor width and collinear overlap. No local step heights yet. Proposed horizontal bridge deck anchored 22m above modeled market-center ground, an explicit new datum assumption.",
+  "terraceCount": 20,
+  "routeCount": 46,
+  "intersections": [
+    {
+      "route": "STE-KARREE-03",
+      "terrace": "REL-05-2: Felskante (Entwurf)",
+      "point": [
+        170,
+        641.32
+      ],
+      "proposedTreatment": "passage_or_steps",
+      "heightDifferenceM": null
+    },
+    {
+      "route": "STE-KARREE-06",
+      "terrace": "REL-05-3: Felskante (Entwurf)",
+      "point": [
+        50.28,
+        642.19
+      ],
+      "proposedTreatment": "passage_or_steps",
+      "heightDifferenceM": null
+    },
+    {
+      "route": "STE-KARREE-04",
+      "terrace": "REL-05-4: Felskante (Entwurf)",
+      "point": [
+        271.33,
+        643.24
+      ],
+      "proposedTreatment": "passage_or_steps",
+      "heightDifferenceM": null
+    },
+    {
+      "route": "MES-V6915-R08",
+      "terrace": "REL-07-1: Industrieterrasse (Entwurf)",
+      "point": [
+        879.25,
+        439.75
+      ],
+      "proposedTreatment": "ramp_or_grade_separated",
+      "heightDifferenceM": null
+    },
+    {
+      "route": "MES-V6915-R01",
+      "terrace": "REL-07-4: Industrieterrasse (Entwurf)",
+      "point": [
+        711.46,
+        406.28
+      ],
+      "proposedTreatment": "ramp_or_grade_separated",
+      "heightDifferenceM": null
+    },
+    {
+      "route": "X-GOS-01",
+      "terrace": "REL-08-3: Stützmauer (Entwurf)",
+      "point": [
+        321.3,
+        703.25
+      ],
+      "proposedTreatment": "stairs_or_bridge_approach",
+      "heightDifferenceM": null
+    }
+  ],
+  "bridge": {
+    "marketCenter": [
+      225,
+      745
+    ],
+    "lowerReferenceM": 15.22,
+    "relativeHeightM": 22,
+    "proposedDeckM": 37.22,
+    "deckLengthM": 870,
+    "stairs": [
+      {
+        "id": "LN-01",
+        "lowerGroundM": 7.89,
+        "deckM": 37.22,
+        "riseM": 29.33,
+        "planLengthM": 150,
+        "suggestedRisers": 173,
+        "status": "concept_only"
+      },
+      {
+        "id": "LN-02",
+        "lowerGroundM": 9.68,
+        "deckM": 37.22,
+        "riseM": 27.54,
+        "planLengthM": 150,
+        "suggestedRisers": 163,
+        "status": "concept_only"
+      }
+    ],
+    "approach": {
+      "id": "X-GOS-01",
+      "startGroundM": 26.19,
+      "deckM": 37.22,
+      "netRiseM": 11.03,
+      "planLengthM": 144.32
+    },
+    "pierGroundSamples": [
+      {
+        "x": 103,
+        "y": 725,
+        "groundM": 17.92,
+        "deckAboveGroundM": 19.3
+      },
+      {
+        "x": 127,
+        "y": 725,
+        "groundM": 18.15,
+        "deckAboveGroundM": 19.07
+      },
+      {
+        "x": 151,
+        "y": 725,
+        "groundM": 18.42,
+        "deckAboveGroundM": 18.8
+      },
+      {
+        "x": 174,
+        "y": 725,
+        "groundM": 18.72,
+        "deckAboveGroundM": 18.5
+      },
+      {
+        "x": 199,
+        "y": 725,
+        "groundM": 19.09,
+        "deckAboveGroundM": 18.13
+      },
+      {
+        "x": 223,
+        "y": 725,
+        "groundM": 19.48,
+        "deckAboveGroundM": 17.74
+      },
+      {
+        "x": 247,
+        "y": 725,
+        "groundM": 19.9,
+        "deckAboveGroundM": 17.32
+      },
+      {
+        "x": 271,
+        "y": 725,
+        "groundM": 20.35,
+        "deckAboveGroundM": 16.87
+      },
+      {
+        "x": 295,
+        "y": 725,
+        "groundM": 20.81,
+        "deckAboveGroundM": 16.41
+      },
+      {
+        "x": 319,
+        "y": 725,
+        "groundM": 21.29,
+        "deckAboveGroundM": 15.93
+      }
+    ],
+    "clearanceVerified": false
+  },
+  "navigationApproved": false,
+  "renderApproved": false
+}

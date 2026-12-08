@@ -1,0 +1,447 @@
+{
+  "version": "5.5",
+  "status": "audit_only_not_render_approved",
+  "roads": [
+    {
+      "id": "MAP01",
+      "roads": 76,
+      "mismatches": [],
+      "absent": [],
+      "sha": true
+    },
+    {
+      "id": "MAP02",
+      "roads": 76,
+      "mismatches": [],
+      "absent": [],
+      "sha": true
+    },
+    {
+      "id": "MAP03",
+      "roads": 76,
+      "mismatches": [],
+      "absent": [],
+      "sha": true
+    },
+    {
+      "id": "MAP04",
+      "roads": 76,
+      "mismatches": [],
+      "absent": [],
+      "sha": true
+    },
+    {
+      "id": "MAP05",
+      "roads": 16,
+      "mismatches": [],
+      "absent": [],
+      "sha": true
+    },
+    {
+      "id": "MAP06",
+      "roads": 19,
+      "mismatches": [],
+      "absent": [],
+      "sha": true
+    },
+    {
+      "id": "MAP07",
+      "roads": 12,
+      "mismatches": [],
+      "absent": [],
+      "sha": true
+    },
+    {
+      "id": "MAP08",
+      "roads": 14,
+      "mismatches": [],
+      "absent": [],
+      "sha": true
+    },
+    {
+      "id": "MAP09",
+      "roads": 17,
+      "mismatches": [],
+      "absent": [],
+      "sha": true
+    }
+  ],
+  "sharedRoadIds": [
+    {
+      "id": "RD-001-1",
+      "districts": [
+        "MAP01",
+        "MAP04"
+      ]
+    },
+    {
+      "id": "RD-001-2",
+      "districts": [
+        "MAP01",
+        "MAP04"
+      ]
+    },
+    {
+      "id": "RD-002-1",
+      "districts": [
+        "MAP01",
+        "MAP02"
+      ]
+    },
+    {
+      "id": "RD-002-2",
+      "districts": [
+        "MAP01",
+        "MAP02",
+        "MAP04"
+      ]
+    },
+    {
+      "id": "RD-003-1",
+      "districts": [
+        "MAP01",
+        "MAP03",
+        "MAP05"
+      ]
+    },
+    {
+      "id": "LN-10",
+      "districts": [
+        "MAP01",
+        "MAP03"
+      ]
+    },
+    {
+      "id": "ZA-kronhuegel-3",
+      "districts": [
+        "MAP01",
+        "MAP04"
+      ]
+    },
+    {
+      "id": "ZA-kronhuegel-4",
+      "districts": [
+        "MAP01",
+        "MAP04"
+      ]
+    },
+    {
+      "id": "ZA-kronhuegel-5",
+      "districts": [
+        "MAP01",
+        "MAP03"
+      ]
+    },
+    {
+      "id": "RD-002-3",
+      "districts": [
+        "MAP02",
+        "MAP04"
+      ]
+    },
+    {
+      "id": "RD-005-1",
+      "districts": [
+        "MAP02",
+        "MAP07"
+      ]
+    },
+    {
+      "id": "RD-005-2",
+      "districts": [
+        "MAP02",
+        "MAP07"
+      ]
+    },
+    {
+      "id": "ZA-arkanum-2",
+      "districts": [
+        "MAP02",
+        "MAP07"
+      ]
+    },
+    {
+      "id": "RD-003-2",
+      "districts": [
+        "MAP03",
+        "MAP05"
+      ]
+    },
+    {
+      "id": "ZA-hain-1",
+      "districts": [
+        "MAP03",
+        "MAP05"
+      ]
+    },
+    {
+      "id": "ZA-hain-2",
+      "districts": [
+        "MAP03",
+        "MAP05"
+      ]
+    },
+    {
+      "id": "ZA-hain-3",
+      "districts": [
+        "MAP03",
+        "MAP05"
+      ]
+    },
+    {
+      "id": "ZA-hain-4",
+      "districts": [
+        "MAP03",
+        "MAP05"
+      ]
+    },
+    {
+      "id": "RD-001-3",
+      "districts": [
+        "MAP04",
+        "MAP06"
+      ]
+    },
+    {
+      "id": "RD-001-4",
+      "districts": [
+        "MAP04",
+        "MAP06"
+      ]
+    },
+    {
+      "id": "RD-003-3",
+      "districts": [
+        "MAP04",
+        "MAP05",
+        "MAP06"
+      ]
+    },
+    {
+      "id": "ZA-tempel-1",
+      "districts": [
+        "MAP04",
+        "MAP06"
+      ]
+    },
+    {
+      "id": "ZA-tempel-2",
+      "districts": [
+        "MAP04",
+        "MAP06"
+      ]
+    },
+    {
+      "id": "ZA-tempel-3",
+      "districts": [
+        "MAP04",
+        "MAP06"
+      ]
+    },
+    {
+      "id": "ZA-tempel-4",
+      "districts": [
+        "MAP04",
+        "MAP06"
+      ]
+    },
+    {
+      "id": "ZA-tempel-5",
+      "districts": [
+        "MAP04",
+        "MAP06"
+      ]
+    },
+    {
+      "id": "RD-004-2",
+      "districts": [
+        "MAP05",
+        "MAP06"
+      ]
+    },
+    {
+      "id": "RD-006-1",
+      "districts": [
+        "MAP05",
+        "MAP08"
+      ]
+    },
+    {
+      "id": "RD-006-2",
+      "districts": [
+        "MAP05",
+        "MAP08"
+      ]
+    },
+    {
+      "id": "RD-004-3",
+      "districts": [
+        "MAP06",
+        "MAP09"
+      ]
+    },
+    {
+      "id": "RD-004-4",
+      "districts": [
+        "MAP06",
+        "MAP09"
+      ]
+    },
+    {
+      "id": "LN-07",
+      "districts": [
+        "MAP06",
+        "MAP07"
+      ]
+    },
+    {
+      "id": "LN-08",
+      "districts": [
+        "MAP06",
+        "MAP07"
+      ]
+    },
+    {
+      "id": "RD-005-3",
+      "districts": [
+        "MAP07",
+        "MAP09"
+      ]
+    },
+    {
+      "id": "RD-005-4",
+      "districts": [
+        "MAP07",
+        "MAP09"
+      ]
+    },
+    {
+      "id": "RD-006-4",
+      "districts": [
+        "MAP08",
+        "MAP09"
+      ]
+    },
+    {
+      "id": "RD-006-5",
+      "districts": [
+        "MAP08",
+        "MAP09"
+      ]
+    },
+    {
+      "id": "RD-006-6",
+      "districts": [
+        "MAP08",
+        "MAP09"
+      ]
+    },
+    {
+      "id": "LN-04",
+      "districts": [
+        "MAP08",
+        "MAP09"
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "id": "MAP01",
+      "segments": []
+    },
+    {
+      "id": "MAP02",
+      "segments": []
+    },
+    {
+      "id": "MAP03",
+      "segments": []
+    },
+    {
+      "id": "MAP04",
+      "segments": []
+    },
+    {
+      "id": "MAP05",
+      "segments": [
+        {
+          "title": "Äußere Mauer – Entwurf",
+          "start": "32.00,327.00",
+          "end": "32.00,688.00"
+        }
+      ]
+    },
+    {
+      "id": "MAP06",
+      "segments": []
+    },
+    {
+      "id": "MAP07",
+      "segments": [
+        {
+          "title": "Äußere Mauer – Entwurf",
+          "start": "968.00,357.00",
+          "end": "968.00,688.00"
+        }
+      ]
+    },
+    {
+      "id": "MAP08",
+      "segments": [
+        {
+          "title": "Äußere Mauer – Entwurf",
+          "start": "32.00,692.00",
+          "end": "32.00,958.00"
+        },
+        {
+          "title": "Äußere Mauer – Entwurf",
+          "start": "32.00,958.00",
+          "end": "338.00,958.00"
+        }
+      ]
+    },
+    {
+      "id": "MAP09",
+      "segments": []
+    }
+  ],
+  "water": {
+    "worldBand": [
+      350,
+      895,
+      960,
+      950
+    ],
+    "shoreline": [
+      [
+        350,
+        885
+      ],
+      [
+        570,
+        885
+      ],
+      [
+        580,
+        890
+      ],
+      [
+        960,
+        885
+      ]
+    ],
+    "renderExtent": [
+      350,
+      885,
+      960,
+      960
+    ],
+    "status": "reconcile_world_terrain_before_render"
+  },
+  "notes": [
+    "Exact coordinate sequence compared against master road network; boundary touch included.",
+    "Road styling differs between northern and southern maps.",
+    "Existing wall gaps not approved; campus outlines are not fortifications.",
+    "No polygon collision, terrain height or browser tests performed."
+  ]
+}
