@@ -683,9 +683,11 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 /* Combat field: a figure that covers another one behind it (e.g. on a raised field) becomes see-through
    (author 08.12.2026). Runs after each board change; only the front figure of an overlapping pair fades. */
 (()=>{let q=0;const run=()=>{q=0;const toks=[...document.querySelectorAll('.gb .bt-tok')];if(!toks.length)return;
- const info=toks.map(t=>({t,r:t.getBoundingClientRect(),z:+t.style.zIndex||0}));const cover=new Set();
- for(const a of info)for(const b of info){if(a===b||a.z<=b.z)continue;const w=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),h=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);if(w>0&&h>0&&w*h>.2*Math.min(a.r.width*a.r.height,b.r.width*b.r.height))cover.add(a.t)}
- for(const t of toks)t.classList.toggle('bt-cover',cover.has(t))};
+ /* Houses (multi-field scenery) count as covering elements too; figures stay the only ones that get covered. */
+ const scen=[...document.querySelectorAll('.gb .vc-c2-scenery')];
+ const info=toks.map(t=>({t,r:t.getBoundingClientRect(),z:+t.style.zIndex||0})),front=info.concat(scen.map(t=>({t,r:t.getBoundingClientRect(),z:+t.style.zIndex||0})));const cover=new Set();
+ for(const a of front)for(const b of info){if(a===b||a.z<=b.z)continue;const w=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),h=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);if(w>0&&h>0&&w*h>.2*Math.min(a.r.width*a.r.height,b.r.width*b.r.height))cover.add(a.t)}
+ for(const t of toks.concat(scen))t.classList.toggle('bt-cover',cover.has(t))};
  const sched=()=>{if(!q)q=requestAnimationFrame(run)};
  const start=()=>{const app=document.getElementById('app');if(!app)return setTimeout(start,200);new MutationObserver(sched).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});sched()};
  if(typeof document!=='undefined'&&typeof MutationObserver!=='undefined'&&typeof requestAnimationFrame!=='undefined')start();})();

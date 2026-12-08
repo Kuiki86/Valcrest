@@ -602,7 +602,7 @@ button.ibtn:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;bord
 @keyframes gpulse{0%,100%{opacity:.85}50%{opacity:1;filter:brightness(1.25)}}
 @media(prefers-reduced-motion:reduce){.gt.mv::after{animation:none}.bt-tok{transition:none}}
 /* Front figure that covers another one (see 08-oberflaeche.js). */
-.bt-tok.bt-cover{opacity:.55}
+.bt-tok.bt-cover,.vc-c2-sprite.vc-c2-scenery.bt-cover{opacity:.55}
 .bt-tok.bt-hero.hurt{animation:none}.bt-tok.bt-hero.hurt .bt-por{animation:shake .45s,flash .45s}
 .gt{background:#9fe6dc40!important}
 .gt::after{background:linear-gradient(135deg,#06181b2e,#06181b44)!important;inset:1px!important}
@@ -772,6 +772,7 @@ button.pri:disabled,.tut-b:disabled{opacity:.5}
 .gt .vc-c2-object .vc-c2-manifest-geometry{width:calc(68% * var(--vc-object-scale,1));height:calc(94% * var(--vc-object-scale,1));transform:translate(calc(-1 * var(--vc-object-anchor-x,50%)),calc(-1 * var(--vc-object-anchor-y,84%)))}
 .gt .vc-c2-label{position:absolute;bottom:2px;left:2px;right:2px;font-size:clamp(7px,1.8vw,10px);line-height:1.1;color:#ffe4ae;text-shadow:0 1px 3px #000;background:#181514d9;border-radius:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2;text-align:center}
 .gt .vc-c2-fallback{display:inline-grid;place-items:center;width:clamp(18px,5vw,26px);aspect-ratio:1;font-size:clamp(11px,3vw,15px);line-height:1;font-weight:bold;background:#252b30e6;border:1px solid #aa9365;border-radius:50%;padding:0;overflow:hidden;color:#f1ddba;box-shadow:0 1px 3px #000a}
+.vc-c2-fallback[hidden]{display:none}
 .gt .vc-c2-object.is-dead{opacity:.55}
 .gt .vc-c2-object.is-damaged img{filter:saturate(.6) brightness(.8)}
 .gt .vc-c2-object.is-disabled img{filter:grayscale(1) brightness(.6)}
@@ -1417,6 +1418,7 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/combat-arena-geometry.js" data-vc-release-source></script>
 <script src="data/combat-elevation.js" data-vc-release-source></script>
 <script src="data/combat-height-profiles.js" data-vc-release-source></script>
+<script src="data/combat-gosse-houses.js" data-vc-release-source></script>
 <script src="data/combat-environment.js" data-vc-release-source></script>
 <script src="data/combat-environment-persistence.js" data-vc-release-source></script>
 <script src="data/combat-arena-adapter.js" data-vc-release-source></script>

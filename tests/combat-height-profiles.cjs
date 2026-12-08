@@ -35,7 +35,7 @@ test('host: Gosse fights get a profile, every field reachable, ranged lurk above
  for(let i=0;i<60;i++){
   api.newGame({name:'T',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
   api.S().loc='gosse';api.startCombat([{name:'Armbrustschütze',level:2,tier:'normal',fernkampf:true},{name:'Schläger',level:2,tier:'normal'},...(i%3===0?[{name:'Bandenboss',level:3,tier:'boss'}]:[])]);
-  const c=api.C();if(!c.g.z){if(i%3===0)bossFlat++;for(const e of c.en)if((e.sz||1)>1)assert.ok(api.gLv(e.x,e.y)===0);continue;}withZ++;ids.add(c.g.hp);
+  const c=api.C();if(!c)continue;/* the hero can fall in the opening round (enemies may act first) */if(!c.g.z){if(i%3===0)bossFlat++;for(const e of c.en)if((e.sz||1)>1)assert.ok(api.gLv(e.x,e.y)===0);continue;}withZ++;ids.add(c.g.hp);
   const ends=new Set(c.g.links.flatMap(l=>[l.a.join(','),l.b.join(',')]));
   assert.ok(P.reachable(c.g,c.g.h,{blocked:(x,y)=>['deckung','fass'].includes(c.g.t[x+','+y])}),'every open field reachable');
   assert.equal(api.gLv(...c.g.h),0,'hero on ground');
