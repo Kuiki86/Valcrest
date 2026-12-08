@@ -409,7 +409,7 @@ BEGLEITER-REGEL: Bietet eine Figur mit Beziehung Freund, Vertraut oder Romanze a
 FIGUREN
 ${npcs}
 
-BISHERIGE EREIGNISSE
+${bisherBlock()}BISHERIGE EREIGNISSE
 ${S.memory.slice(-10).map(x=>'- '+x).join('\n')||'- Das Abenteuer beginnt.'}
 
 ${sceneBlock()}LETZTE SZENEN (die letzte DM-Szene vollständig)
@@ -449,6 +449,17 @@ lore: null oder {"title":"kurzer Titel","text":"2–4 Sätze Legende oder Weltwi
 learn: null oder {"profession":"${PROFS.join('|')}"}, wenn ein Lehrmeister dem Held einen Beruf beibringt (höchstens ${MAXPROF} Berufe) oder er darin übt. Herstellen, Sammeln und Arbeiten regelt das Spiel.`}
 
 const FALLB={kronhuegel:'Fanfaren wehen vom Schlosshof herüber, Kutschen rollen über poliertes Pflaster, und irgendwo hinter einem Fächer wird über dich getuschelt.',arkanum:'In den Gängen des Arkanums knistert Restmagie, ein Buch blättert sich selbst um, und eine Glocke ruft die Novizen zur nächsten Stunde.',gildenring:'Händler preisen ihre Waren an, Waagen klirren, und ein Ausrufer verkündet neue Zölle.',messing:'Kolben stampfen, Dampf zischt aus den Rohren, und blaues Kristalllicht flackert in den Werkhallen.',hafen:'Möwen kreischen über den Masten, Taue knarren, und es riecht nach Teer, Salz und Fisch.',gosse:'Unter der Kupferbrücke tropft Wasser, Kinder rennen barfuß durch die Pfützen, und aus einer Spelunke dringt grölender Gesang.',tiefe:'Wasser rauscht in fernen Kanälen, deine Schritte hallen, und in der Dunkelheit scharrt etwas.',hain:'Wind geht durch die alten Eichen, Moos dämpft jeden Schritt, und zwischen den Steinen summt etwas Uraltes.',steinbezirk:'Handwerker hämmern, Mägde schwatzen am Brunnen, und der Duft frischen Brots zieht durch die Gasse.',tempel:'Weihrauch hängt zwischen den Säulen, Gebete murmeln, und die Statuen der Zwölf blicken auf dich herab.'};
+/*BISHER*/// Langzeitgedächtnis: ältere Ereignissätze verdichtet der DM im selben Zug (kein Zusatzaufruf).
+const BISHER=Object.freeze({keep:10,min:8,max:10,len:360});let bisherAsk=[];
+function bisherPending(){const m=(S&&S.memory)||[],old=m.length-BISHER.keep;return old>=BISHER.min?m.slice(0,old):[]}
+function bisherBlock(){const c=Array.isArray(S.bisher)?S.bisher:[],p=bisherPending();bisherAsk=p.slice();let s='';
+ if(c.length)s+='BISHER GESCHAH (verdichtete frühere Ereignisse, feststehend)\n'+c.map(x=>'- '+x).join('\n')+'\n\n';
+ if(p.length)s+='ZUM VERDICHTEN (ältere Ereignisse)\n'+p.map(x=>'- '+x).join('\n')+'\nGib zusätzlich im JSON "bisher":"2–3 Sätze" zurück, die NUR diese älteren Ereignisse zusammenfassen: Namen, Entscheidungen, offene Folgen. Nichts hinzufügen, nichts umdeuten, nichts vorwegnehmen.\n\n';
+ return s}
+function bisherApply(j){const ask=bisherAsk;bisherAsk=[];const t=j&&typeof j.bisher==='string'?j.bisher.trim().replace(/\s+/g,' '):'';
+ if(!ask.length||t.length<20||!Array.isArray(S.memory))return false;
+ for(let i=0;i<ask.length;i++)if(S.memory[i]!==ask[i])return false;
+ S.bisher=(Array.isArray(S.bisher)?S.bisher:[]).concat(t.slice(0,BISHER.len)).slice(-BISHER.max);S.memory.splice(0,ask.length);return true}
 const sleepMs=ms=>new Promise(r=>setTimeout(r,ms));
 async function dmSample(a,e){const sample=await getSample();if(!sample)throw{code:'not_granted',message:'Noch kein KI-Dungeonmaster eingerichtet. Im Hauptmenü unter „KI-Dungeonmaster“ einen API-Key für Claude oder ChatGPT hinterlegen.'};let last;
  // DRR is opt-in. The same three-call ceiling covers retries and retrieval.
@@ -536,6 +547,7 @@ function applyEffects(j,e,a){const N=globalThis.ValcrestCombatNarration;const fi
  if(j.verbrechen&&j.verbrechen.gesehen===true){const w=clamp(Math.round(num(j.verbrechen.schwere,1)),1,5)*10;S.wanted=clamp((S.wanted||0)+w,0,100);ch.push(['Fahndung +'+w,0]);S.rep.Krone=clamp((S.rep.Krone||0)-Math.ceil(w/5),-100,100)}
  if(Array.isArray(j.boni))for(const b of j.boni.slice(0,3)){if(!b)continue;const k=SK[b.ziel]?b.ziel:ST.includes(b.ziel)?b.ziel:null;const v=clamp(Math.round(num(b.wert)),-3,3);if(k&&v){S.boni=S.boni||[];S.boni.push({k,v,d:b.dauer==='tag'?'tag':'probe'});ch.push([(v>0?'Bonus ':'Malus ')+k+' '+sg(v)+(b.dauer==='tag'?' (heute)':' (nächste Probe)'),v>0])}}
  if(j.lore&&j.lore.title&&j.lore.text){S.lore=S.lore||[];S.lore.push({t:String(j.lore.title).slice(0,80),x:String(j.lore.text).slice(0,600),d:S.day});S.lore=S.lore.slice(-40);ch.push(['Wissen: '+String(j.lore.title).slice(0,50),1])}
+ try{bisherApply(j)}catch(_){}
  if(j.memory)S.memory.push(`Tag ${S.day}: `+String(j.memory).slice(0,220));
  const xp=clamp(Math.round(num(j.xp)),0,60);if(xp)gainXP(xp,ch);
  if(j.combat&&Array.isArray(j.combat.enemies)&&j.combat.enemies.length&&!S.combat&&!combatOk(a)){dmGuardLog('kampf','Kampf ohne Anlass verhindert ('+j.combat.enemies.length+' Gegner)');j.combat=null}const vio=vioIntent(a)?vioTarget(a):null;if(vio&&!vio.minor&&!(j.combat&&Array.isArray(j.combat.enemies)&&j.combat.enemies.length)){dmGuardLog('kampf','Kampf erzwungen: Angriff auf '+vio.n);j.combat={enemies:[{name:vio.n,tier:'normal',level:H().level,desc:'vom Helden angegriffen'}]};ch.push(['Kampf: '+vio.n,1])}if(vio&&vio.minor&&j.combat){dmGuardLog('kampf','Kampf gegen Minderjährige verhindert');j.combat=null}if(j.combat&&Array.isArray(j.combat.enemies)&&j.combat.enemies.length&&!S.combat){S.opts=[];S.pending=null;U.envHint=j.combat.umgebung;startCombat(j.combat.enemies,j.combat.lighting);U.envHint=null;if(vio&&C())C().vio=vio.n}}
