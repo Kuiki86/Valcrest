@@ -100,3 +100,13 @@ Sturzschaden, Stoßen über Kanten, Levitation/Flug, Wasserabfluss, Rauchaufstie
 - `gArenaFormat(c)`: 8×8, wenn der Kampfort (aus `S.scene.ort`) ein großes Außenprofil hat; Duelle, Visionen, Simulationen und alle anderen Orte 5×5. Testschalter `VC_C2_FORCE_ARENA` bleibt.
 - Gespeicherte Ortsumgebungen anderer Größe werden nicht wiederhergestellt; der Kampf startet frisch und überschreibt den Ortsstand danach.
 - Simulation 60 erweitert: 5×5 unverändert 38/22, 286 Runden. 8×8 mit relativen Startreihen 47/13, 335 Runden; Diagnose mit sehr nahem Start 43/17. 8×8 bleibt also leichter, unabhängig vom Startabstand. Wahrscheinliche Ursache: mehr Platz, weniger Gelände je Feld (4 Geländefelder auf 64 statt 25), weniger Gegner gleichzeitig am Helden. Entscheidung des Autors (08.12.2026): so lassen. Große Plätze dürfen leichter sein; die Schwierigkeit soll vom Gegner abhängen, enge Räume bleiben schwerer.
+
+## 9. Höhenregeln umgesetzt (08.12.2026)
+- Modul `data/combat-elevation.js`: Stufen je Feld in `c.g.z` (0–2), Übergänge in `c.g.links` (`treppe`, `rampe`, `leiter`), `sanitize` für Arena-Erzeugung.
+- Host: `gStepCost` in Heldenreichweite (`gReach`) und Gegnerbewegung (`gMoveEnemyToward`): Treppe/Rampe +1, Leiter beendet die Bewegung, Kante ohne Übergang und zwei Stufen nicht begehbar. Mehrfeldgegner nur auf ebenem Grund.
+- Fernkampf mit Waffe von mindestens einer Stufe über dem Ziel +1 auf Treffer, für Held und Gegner. Zauber unverändert (Entscheidung nennt Fernkampf; bei Bedarf erweitern).
+- Sichtlinie: `combat-tactical.js` bekommt die Stufe je Feld (vorhandene Strahlprüfung, keine zweite Logik).
+- Stoß über eine Stufenkante wird gestoppt, ohne Schaden (Sturz nicht spezifiziert).
+- Brett: Felder mit Stufe heller, Marke ▲1/▲2, „Höhe n“ in der Feldbeschreibung. Eigene Grafiken für Treppen, Rampen, Kanten fehlen.
+- Ohne `c.g.z` verhält sich alles wie vorher (Simulation 5×5 unverändert 38/22, 286 Runden).
+- Noch keine Arena erzeugt Höhen. Nächster Schritt: Höhen je Ortsprofil (z. B. Arena-Tribüne, Friedhof-Gruft, Marktpodest) festlegen und mit `sanitize` in `gInit` erzeugen.

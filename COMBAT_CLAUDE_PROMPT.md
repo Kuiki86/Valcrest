@@ -124,3 +124,8 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Befund: 8×8 ist leichter (47/13 gegen 38/22), auch mit nahem Start. Entscheidung des Autors: so lassen, Schwierigkeit hängt vom Gegner ab.
 - Nächste Aufgabe: Höhenumsetzung (Stufen 0–2, Treppe/Rampe +1, Leiter beendet Bewegung, Fernkampf von oben +1). Vorher klären, woher Höhen kommen (Orte mit Podesten/Treppen); Grafikmodule für Treppen/Kanten fehlen noch.
 - Nicht in main, nicht live.
+
+### Welle D3 (08.12.2026, Claude)
+- Höhenregeln umgesetzt: `data/combat-elevation.js` (neu), Host `gStepCost`, `gHigh`, `gLv`, Bewegung Held/Gegner, Stoß, Fernkampf +1 von oben, Sichtlinie mit Stufen, Stufenmarken auf dem Brett. Details: Vertrag Abschnitt 9.
+- Tests: `tests/combat-elevation.cjs` (neu, 10 Tests, Modul und echte Host-Funktionen), Browsertest um Stufenmarken erweitert; alle Combat-Node-Tests bestanden; Simulation 5×5 unverändert.
+- Höhen erscheinen noch in keiner Arena (nur Tests). Nächste Aufgabe: Höhenprofile je Ort (Entscheidung Autor) und Grafikmodule für Treppe/Rampe/Kante (Renderbrief).

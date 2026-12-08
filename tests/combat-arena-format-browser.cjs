@@ -14,6 +14,7 @@ start(fmt,ort){globalThis.VC_C2_FORCE_ARENA=fmt||null;dm=()=>{};tutOpen=()=>{};
  return {aw:c.g.aw??null,ah:c.g.ah??null,hero:c.g.h,cp:c.g.cp||null,en:c.en.map(e=>[e.x,e.y,e.sz||1]),terrain:Object.keys(c.g.t),objects:(c.g.combat2?.objects||[]).map(o=>[o.x,o.y]),tiles:c.g.combat2?.tiles?.length??null};
 },
 async persist(){save();if(typeof flush==='function')await flush();return lkey(U.slot||1)},
+elev(){const c=S.combat;c.g.z={'1,1':1,'2,1':2};c.g.links=[{a:[1,2],b:[1,1],k:'treppe'}];render();const t=[...document.querySelectorAll('.gb-in > .gt')];return {g1:document.querySelectorAll('.gb-in > .gt.gz1').length,g2:document.querySelectorAll('.gb-in > .gt.gz2').length,marks:[...document.querySelectorAll('.gb-in .gzl')].map(e=>e.textContent),label:t.some(x=>(x.getAttribute('aria-label')||x.getAttribute('title')||'').includes('Höhe 2'))}},
 state(){const c=typeof S!=='undefined'&&S?S.combat:null;return c?{aw:c.g.aw??null,ah:c.g.ah??null,hero:c.g.h}:null},
 restore(){const t=localStorage.getItem(lkey(U.slot||1));if(!t)throw Error('missing save');S=JSON.parse(t);migrate();U.view='story';render();return !!S.combat}
 };`;
@@ -59,6 +60,7 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     console.log(`PASS ${name} ${viewport.width}x${viewport.height} ${W}x${H} reload restored`)}
    else console.log(`PASS ${name} ${viewport.width}x${viewport.height} ${W}x${H}`);
   }
+  const ev=await page.evaluate(()=>window.__arenaTest.elev());assert.equal(ev.g1,1);assert.equal(ev.g2,1);assert.deepEqual(ev.marks.sort(),['▲1','▲2']);assert.equal(ev.label,true,'level in tile label');
   assert.deepEqual(errors,[]);await context.close();
  }}finally{await browser.close()}
 }
