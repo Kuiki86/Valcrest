@@ -187,3 +187,7 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Autorfreigabe 08.12.2026: alle 18 nachbearbeiteten Sprites (`assets/combat2/objects/*.webp`) sind im Manifest `ready` (Liste `approved` in `data/combat-asset-manifest.js`). Typen mit bestehender Altgrafik (Kiste, Fass, Wasser) behalten diese.
 - Browser-Test prüft jetzt: genau 18 freigegeben, jede Datei lädt in 624×624, keine Anfragen für nicht freigegebene Sprites. Vorschau: `docs/combat2-grafiken-eingeschaltet.png` (Hafen, Messingviertel, 390 px).
 - Bodenkacheln (Atlas B): Autor rendert mit ChatGPT; bis zur Lieferung Farbflächen.
+
+### Welle Q1 (08.12.2026, Claude) – Ankerlose legendäre Gegenstände
+- Autorentscheidung: C01, C03, C16, C25, F04, F08 vorerst nur über Midnight Obscura, Wahrscheinlichkeit sinnvoll. Umsetzung `data/rc11-rules.js`: eigener Wurf `OBSCURA_ORPHAN_RATE` 8 % pro Obscura-Nacht (einmal im Spielmonat), danach wie bisher 2 % für verankerte. Vorher teilten sich alle 40 die 2 % (je ankerlosem ≈ 0,05 % pro Monat).
+- IX-C01 bleibt gesperrt (Mechanik offen, `acquisitionEnabled` false). Test `rc11-quest-bindings.cjs` misst beide Raten.
