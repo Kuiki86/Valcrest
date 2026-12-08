@@ -182,3 +182,8 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Reihenfolge: Aktionen tragen Runde (`r`) und Ledger-Position (`at`), Umweltereignisse Runde und `q`; daraus wird je Runde verschränkt. Direkt wiederholte gleiche Aktion → „×n“; eine spätere Wiederholung bleibt ein eigener Schritt (früher wurde sie ans Ende verschoben und die Reihenfolge ging verloren). Stürze stehen im Ablauf (eigene „Verletzungen“-Angabe entfällt). HP-Schnappschuss-Ereignisse (Schaden/Heilung) bleiben aus dem Ablauf heraus, weil sie die Treffer eine Runde später wiederholen; im Datenpaket bleiben sie.
 - Alte Saves ohne Runden: Ablauf in gespeicherter Reihenfolge ohne „R“.
 - Tests: `combat-dm-rules.cjs` (Verschränkung, ×n, unbekannte Codes, alte Saves), `combat-narration.cjs` (Reihenfolge, Zählen), `combat-elevation.cjs` (Sturz im Ablauf). Simulation byte-identisch, Node-Suite und Finale-Browsertests grün.
+
+### Welle G1 (08.12.2026, Claude) – 18 Objektgrafiken eingeschaltet
+- Autorfreigabe 08.12.2026: alle 18 nachbearbeiteten Sprites (`assets/combat2/objects/*.webp`) sind im Manifest `ready` (Liste `approved` in `data/combat-asset-manifest.js`). Typen mit bestehender Altgrafik (Kiste, Fass, Wasser) behalten diese.
+- Browser-Test prüft jetzt: genau 18 freigegeben, jede Datei lädt in 624×624, keine Anfragen für nicht freigegebene Sprites. Vorschau: `docs/combat2-grafiken-eingeschaltet.png` (Hafen, Messingviertel, 390 px).
+- Bodenkacheln (Atlas B): Autor rendert mit ChatGPT; bis zur Lieferung Farbflächen.

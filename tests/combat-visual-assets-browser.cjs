@@ -1,7 +1,7 @@
 "use strict";
 // Combat Visuals 2.0 asset pipeline in a real browser: approved manifest sprite (anchor/scale),
 // approved but missing file (fallback without mechanics change), legacy sprite unchanged.
-// The manifest override is test-only; production manifest entries stay ready:false.
+// The manifest override is test-only. Production: exactly the 18 sprites approved on 08.12.2026, each file loads.
 const assert=require("node:assert/strict");
 const {chromium,webkit}=require("playwright");
 const SPRITE="/assets/kampfgelaende-wege/ux-cand-009.webp",MISSING="/assets/combat2/objects/__missing_test__.webp";
@@ -15,8 +15,11 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   page.on("pageerror",e=>errors.push(String(e)));page.on("request",r=>requests.push(new URL(r.url()).pathname));
   await page.goto("http://127.0.0.1:8765/index.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>typeof vcTerrainVisual==="function"&&!!globalThis.ValcrestCombatAssets&&!!globalThis.ValcrestCombatVisual);
-  // Production manifest: nothing approved, no requests for pending sprites.
-  assert.equal(await page.evaluate(()=>ValcrestCombatAssets.entries.filter(e=>e.ready).length),0);
+  // Production manifest: the 18 approved sprites, every file decodes; pending sprites are not requested.
+  const ready=await page.evaluate(()=>ValcrestCombatAssets.entries.filter(e=>e.ready).map(e=>e.path));
+  assert.equal(ready.length,18);
+  const loaded=await page.evaluate(paths=>Promise.all(paths.map(p=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth===624&&i.naturalHeight===624||[p,i.naturalWidth,i.naturalHeight]);i.onerror=()=>r(p);i.src=p;}))),ready);
+  assert.deepEqual(loaded.filter(x=>x!==true),[],"approved sprites decode at 624x624");
   const res=await page.evaluate(({SPRITE,MISSING})=>{
    const prod=globalThis.ValcrestCombatAssets;
    globalThis.ValcrestCombatAssets={...prod,path:t=>t==="hay"?SPRITE:t==="bench"?MISSING:null};
@@ -52,7 +55,7 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   const legacy=await page.evaluate(()=>{const i=document.querySelector("#cell-3-3 img");return {cls:i?.className,src:i?.getAttribute("src"),style:i?.getAttribute("style")}});
   assert.ok(legacy.cls.includes("vc-terrain-object")&&!legacy.cls.includes("vc-c2-manifest-geometry"),JSON.stringify(legacy));
   assert.equal(legacy.style,null);
-  assert.ok(!requests.some(p=>p.startsWith("/assets/combat2/objects/")&&p!==MISSING&&p!==SPRITE),"board requests no unapproved sprites");
+  assert.ok(!requests.some(p=>p.startsWith("/assets/combat2/objects/")&&p!==MISSING&&p!==SPRITE&&!ready.includes(p.slice(1))),"board requests no unapproved sprites");
 
   // Delivered sprite candidates: format, transparency and foot point (normalised at y=552, ground objects centred).
   const files=await page.evaluate(async()=>{const out=[];for(const e of ValcrestCombatAssets.entries){const r=await fetch("/"+e.path,{method:"HEAD"});if(!r.ok)continue;const im=new Image();im.src="/"+e.path;await im.decode();const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext("2d");g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height).data;let top=1e9,bottom=-1,left=1e9,right=-1,corner=d[3]+d[(c.width-1)*4+3];for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>128){top=Math.min(top,y);bottom=Math.max(bottom,y);left=Math.min(left,x);right=Math.max(right,x)}out.push({type:e.type,w:c.width,h:c.height,top,bottom,cx:(left+right)/2,cy:(top+bottom)/2,corner,ground:ValcrestCombatVisual.geometry(e.type).layer==="ground"})}return out});
