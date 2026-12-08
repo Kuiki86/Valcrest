@@ -52,7 +52,13 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   const legacy=await page.evaluate(()=>{const i=document.querySelector("#cell-3-3 img");return {cls:i?.className,src:i?.getAttribute("src"),style:i?.getAttribute("style")}});
   assert.ok(legacy.cls.includes("vc-terrain-object")&&!legacy.cls.includes("vc-c2-manifest-geometry"),JSON.stringify(legacy));
   assert.equal(legacy.style,null);
-  assert.ok(!requests.some(p=>p.startsWith("/assets/combat2/objects/")&&p!==MISSING),"no requests for pending sprites");
+  assert.ok(!requests.some(p=>p.startsWith("/assets/combat2/objects/")&&p!==MISSING&&p!==SPRITE),"board requests no unapproved sprites");
+
+  // Delivered sprite candidates: format, transparency and foot point (normalised at y=552, ground objects centred).
+  const files=await page.evaluate(async()=>{const out=[];for(const e of ValcrestCombatAssets.entries){const r=await fetch("/"+e.path,{method:"HEAD"});if(!r.ok)continue;const im=new Image();im.src="/"+e.path;await im.decode();const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext("2d");g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height).data;let top=1e9,bottom=-1,left=1e9,right=-1,corner=d[3]+d[(c.width-1)*4+3];for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>128){top=Math.min(top,y);bottom=Math.max(bottom,y);left=Math.min(left,x);right=Math.max(right,x)}out.push({type:e.type,w:c.width,h:c.height,top,bottom,cx:(left+right)/2,cy:(top+bottom)/2,corner,ground:ValcrestCombatVisual.geometry(e.type).layer==="ground"})}return out});
+  assert.ok(files.length>=18,"delivered sprites present: "+files.length);
+  for(const f of files){assert.equal(f.w,624,f.type);assert.equal(f.h,624,f.type);assert.equal(f.corner,0,f.type+" transparent background");assert.ok(Math.abs(f.cx-312)<=3,f.type+" centred "+f.cx);
+   if(f.ground)assert.ok(Math.abs(f.cy-312)<=3,f.type+" ground centred");else assert.ok(Math.abs(f.bottom-552)<=2,f.type+" foot at 552: "+f.bottom);assert.ok(f.top>=4,f.type+" not cut at the top")}
   assert.deepEqual(errors,[]);
   console.log(`PASS ${name} ${viewport.width}x${viewport.height} anchor box ${m.box.map(v=>v.toFixed(2))} foot ${m.foot.map(v=>v.toFixed(2))}`);
 

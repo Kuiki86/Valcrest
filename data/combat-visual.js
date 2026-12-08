@@ -8,7 +8,8 @@ const states={intact:"Intakt",burning:"Brennend",wet:"Nass",frozen:"Gefroren",he
 const baseGeometry=Object.freeze({width:1,height:1,anchorX:.5,anchorY:.84,scale:1,layer:"object",elevation:0});
 const geometryOverrides=Object.freeze(Object.fromEntries(Object.entries({
 water:{layer:"ground",anchorY:.5},ice:{layer:"ground",anchorY:.5},oil:{layer:"ground",anchorY:.5},rune:{layer:"ground",anchorY:.5},
-hay:{scale:.85},bush:{scale:.85},fence:{width:2},cart:{width:2},stall:{width:2,height:2},sluice:{width:2},generator:{width:2,height:2},furnace:{width:2,height:2},pipe:{width:2},bench:{width:2},table:{width:2},workbench:{width:2},curtain:{width:2},scaffold:{width:2,height:2},gallows:{width:2},fountain:{width:2,height:2},chandelier:{layer:"overhead",anchorY:.5}
+/* Scales calibrated 08.12.2026 with the first approved-candidate sprites (sprites fill their canvas, so size comes from here): 2x1 about 1.5 tiles wide, 2x2 about 1.25. */
+hay:{scale:.85},bush:{scale:.85},rock:{scale:.8},valve:{scale:.75},net:{scale:.85},altar:{scale:.9},fence:{width:2,scale:.75},cart:{width:2,scale:.75},stall:{width:2,height:2},sluice:{width:2,scale:.75},generator:{width:2,height:2,scale:.62},furnace:{width:2,height:2,scale:.62},pipe:{width:2,scale:.7},bench:{width:2,scale:.7},table:{width:2,scale:.7},workbench:{width:2,scale:.75},curtain:{width:2},scaffold:{width:2,height:2},gallows:{width:2},fountain:{width:2,height:2},chandelier:{layer:"overhead",anchorY:.5}
 }).map(([k,v])=>[k,Object.freeze(v)])));
 function geometry(type){return Object.freeze({...baseGeometry,...(Object.hasOwn(geometryOverrides,type)?geometryOverrides[type]:{})});}
 const visible=o=>o.hidden!==true&&o.discovered!==false;
