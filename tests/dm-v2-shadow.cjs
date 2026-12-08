@@ -170,7 +170,8 @@ const extendedNCL=ncl.rules+' Zusätzliche unverzichtbare Regel.';
 const unknownNCL=promptV2.compose(fixture,'',extendedNCL,true);
 assert(!unknownNCL.optimized);assert(unknownNCL.prompt.includes(extendedNCL));
 
-assert(html.includes("localStorage.getItem('valcrest.dmV2.prompt')==='1'"));
+// 08.12.2026: prompt optimization (V2 compose with V2.2 wording) is always on; V4.0 stays behind its own flag.
+assert(html.includes("opt=true;"));assert(html.includes("localStorage.getItem('valcrest.dmV40.prompt')==='1'"));
 console.log('Prompt fixture lengths: full='+fullPrompt.prompt.length+', candidate='+shortPrompt.prompt.length+' (UTF-16 characters, not tokens).');
 
 const usageV2=require('../data/dm-v2-usage.js');
