@@ -69,3 +69,4 @@ jobs:
             sleep 1
           done
           node tests/dm-v40-browser.cjs
+          node tests/dm-v40-bundled-browser.cjs

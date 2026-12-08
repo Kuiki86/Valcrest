@@ -25,6 +25,9 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img _site/
+          mkdir -p _site/dm-v40-quality
+          cp dm-v40-quality/requests.jsonl _site/dm-v40-quality/
+          test ! -e _site/dm-v40-quality/private-key.json
           mkdir -p _site/docs/cartography
           cp docs/cartography/*.html _site/docs/cartography/
           cmp docs/cartography/city-gallery-offline-v6.0.html _site/docs/cartography/city-gallery-offline-v6.0.html
