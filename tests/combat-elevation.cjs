@@ -49,11 +49,11 @@ test("host: push up an edge stops, push down falls with 1W6 per level",()=>{
  const one=[];for(let i=0;i<200;i++){c.g.z={"2,2":1};place(c.en[0],2,2);c.en[0].hp=500;c.en[0].cond={};api.gPush(c.en[0],1,"Test");one.push(500-c.en[0].hp)}
  assert.ok(one.every(d=>d>=1)&&Math.max(...one)<=12,"1 level = 1W6 (resistances may modify)");
 });
-test("host: fall is narrated by injury category and reaches the finale with its glossary",()=>{
+test("host: fall is narrated by injury category and reaches the finale in the combat sequence",()=>{
  api.U.sim=false;c.combat2ActionHighlights=[];c.g.z={"2,2":2};c.g.links=[];c.g.h=[2,3];place(c.en[0],2,2);c.en[0].hp=c.en[0].max=40;c.en[0].cond={};
  api.gPush(c.en[0],1,"Test");const h=c.combat2ActionHighlights.at(-1);assert.equal(h.kind,"fall");assert.equal(h.name,"Sturz über 2 Ebenen");
  const D=require("../data/combat-dm-rules.js");assert.equal(h.result,D.severity(40-Math.max(0,c.en[0].hp),40,c.en[0].hp).key);
- const fin=api.gCombat2Finale(c);assert.ok(fin.actions.some(a=>a.kind==="fall"));assert.ok(/Verletzungen: Wache (Kratzer|leichte Verletzung|mittlere Verletzung|schwere Verletzung|tödlich) \(Sturz über 2 Ebenen\)/.test(fin.rules),"injury keyword: "+fin.rules);assert.ok(fin.rules.includes("erhöhte Stellen"),"height keyword");assert.ok(fin.rules.includes("Licht: "),"light keyword");
+ const fin=api.gCombat2Finale(c);assert.ok(fin.actions.some(a=>a.kind==="fall"));assert.ok(/Ablauf: R\d+: Wache stürzt \(Sturz über 2 Ebenen\): (Kratzer|leichte Verletzung|mittlere Verletzung|schwere Verletzung|tödlich)\./.test(fin.rules),"fall in sequence: "+fin.rules);assert.ok(fin.rules.includes("erhöhte Stellen"),"height keyword");assert.ok(fin.rules.includes("Licht: "),"light keyword");
  api.U.sim=true;c.combat2ActionHighlights=undefined;
 });
 test("host: ranged bonus and spell crit chance from above",()=>{

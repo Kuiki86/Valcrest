@@ -52,6 +52,9 @@ A.equal(highlights.length,24);
 A.ok(highlights.some(e=>e.result==="critical"));
 A.equal(highlights.at(-1).name,"Blitz 99");
 A.equal(N.actionHighlights(highlights,{kind:"spell",name:"Unbestätigt",result:"invented"}),highlights);
+// Order is kept: a non-consecutive repeat is a new step, a direct repeat is counted; round and ledger position are kept.
+let order=[];for(const [n,r] of [["A",1],["B",1],["A",2],["A",2]])order=N.actionHighlights(order,{kind:"weapon",name:n,target:"W",result:"hit",round:r,at:r*10});
+A.deepEqual(order.map(e=>[e.name,e.r,e.at,e.x||1]),[["A",1,10,1],["B",1,10,1],["A",2,20,2]]);
 A.ok(host.includes("combatFinale=U.death?.combatFinale"));
 A.ok(host.includes("dm({kind:'wake',combatFinale,text:"));
 A.ok(host.includes("gCombat2ActionHighlight(c,{kind:SR.kind"));

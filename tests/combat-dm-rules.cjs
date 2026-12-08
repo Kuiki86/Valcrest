@@ -14,6 +14,18 @@ A.equal(kw,"Stichworte: Umgebung: Kopfsteinpflaster, Kiste, Ölfass, Wasser, erh
 A.ok(!/Stufe|Treppe|\+1|W6|Regel/.test(kw),"no rule language");A.ok(kw.length<200);
 A.equal(D.keywords({objects:["a;b·c\n"]}),"Stichworte: Umgebung: a b c · Licht: hell.","separators and control characters cleaned");
 A.equal(Object.keys(D.GROUND).length,12);
+// Sequence: rounds in order, environment events interleaved by ledger position, repeats counted, nothing invented.
+const seq=D.sequence({actions:[
+ {kind:"enemy",name:"Eisenbart",target:"Held",result:"hit",mode:"power",ability:"Sturmfrucht",r:2,at:6},
+ {kind:"spell",name:"Feuerball",element:"feuer",target:"Wache",result:"critical",r:1,at:3},
+ {kind:"enemy",name:"Wache",element:"phys",target:"Held",result:"miss",mode:"melee",r:1,at:5,x:2},
+ {kind:"fall",name:"Sturz über 2 Ebenen",target:"Wache",result:"severe",r:2,at:7}],
+ environment:[{k:"ign",o:"barrel",q:3,r:1},{k:"spr",o:"crate",q:4,r:1},{k:"dst",o:"crate",q:7,r:2},{k:"zzz",q:8,r:2},{k:"dmg",t:"hero",q:8,r:2}],names:{barrel:"Ölfass",crate:"Kiste"}});
+A.equal(seq,"Ablauf: R1: Held – Feuerball (feuer) → Wache: kritischer Treffer; Ölfass fängt Feuer; Feuer greift auf Kiste über; Wache – Nahkampf → Held: verfehlt ×2 | R2: Eisenbart – Sturmfrucht, Spezialangriff → Held: trifft; Wache stürzt (Sturz über 2 Ebenen): schwere Verletzung; Kiste zerbricht.");
+A.equal(D.sequence({}),"","no data, no sequence");
+A.equal(D.sequence({actions:[{kind:"weapon",name:"Schwert",target:"X",result:"hit"},{kind:"weapon",name:"Axt",target:"X",result:"miss"}]}),"Ablauf: Held – Schwert → X: trifft; Held – Axt → X: verfehlt.","old saves without rounds keep their order");
+A.ok(D.keywords({sequence:seq}).endsWith(seq));
+
 // Narration accepts fall highlights with a valid category only; fatal ranks high.
 let h=N.actionHighlights([],{kind:"fall",name:"Sturz über 2 Ebenen",element:"phys",target:"Wache",result:"severe"});A.equal(h.length,1);A.equal(h[0].result,"severe");
 A.equal(N.actionHighlights([],{kind:"fall",name:"Sturz",result:"hit"}).length,0,"fall needs an injury category");

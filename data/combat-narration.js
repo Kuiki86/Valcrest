@@ -26,8 +26,12 @@ function actionHighlights(previous,event){
  const e={kind:event.kind,name:clean(event.name),element:clean(event.element),target:clean(event.target),result:event.result};if(event.kind==="enemy"&&["melee","ranged","power"].includes(event.mode))e.mode=event.mode;
  if(!e.name)return list;
  if(["enemy","artifact","weapon"].includes(event.kind)&&typeof event.ability==="string"&&event.ability)e.ability=clean(event.ability);
- const id=v=>JSON.stringify([v.kind,v.name,v.element,v.target,v.result,v.mode,v.ability]);
- const next=list.filter(v=>id(v)!==id(e));
+ // Order matters for the story: a repeat of the immediately preceding action is counted (x), any other action is
+ // appended in sequence. r = combat round, at = ledger position when it happened (to interleave environment events).
+ if(Number.isInteger(event.round)&&event.round>=0)e.r=event.round;if(Number.isInteger(event.at)&&event.at>=0)e.at=event.at;
+ const id=v=>JSON.stringify([v.kind,v.name,v.element,v.target,v.result,v.mode,v.ability,v.r]);
+ const next=list.slice();const last=next[next.length-1];
+ if(last&&id(last)===id(e)){next[next.length-1]={...last,x:(last.x||1)+1};return next;}
  next.push(e);
  // Reserve the most significant outcomes, then recent distinct actions.
  if(next.length>24){let i=0;for(let j=1;j<next.length;j++)if(priority(next[j])<priority(next[i]))i=j;next.splice(i,1);}
@@ -38,7 +42,7 @@ function finale(ledger,{maxEvents=12}={}){
  const candidates=ledger.entries.filter(e=>e.l>0&&e.k!=="brn");
  const unique=new Map();
  for(const e of candidates){const id=[e.k,e.a,e.t,e.o,e.st].join(":");unique.set(id,e);}
- return [...unique.values()].sort((a,b)=>a.q-b.q).slice(-maxEvents).map(({q,l,...e})=>e);
+ return [...unique.values()].sort((a,b)=>a.q-b.q).slice(-maxEvents).map(({l,...e})=>e);
 }
 // Combat closure may only narrate and present future choices, never apply effects.
 function isFinaleAction(a){return !!a&&(["combatEnd","fled","duel","parley","surrender","survived"].includes(a.kind)||(a.kind==="wake"&&!!a.combatFinale));}
