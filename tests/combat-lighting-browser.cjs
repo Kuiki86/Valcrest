@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const {chromium,webkit}=require("playwright");
-const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+const html=require('./helpers/game-source.cjs').html();
 const anchor="U.loading=true;render();";
 const hook=`window.__combatLightTest={draw(mode){
 const tiles=Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)}));

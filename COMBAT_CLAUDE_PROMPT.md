@@ -157,3 +157,10 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Neu: `data/combat-dm-rules.js` – eine Stelle, die dem DM erklärt, was bestätigte Kampfdaten bedeuten; keine Mechanik. Verletzungsschwere relativ zu max. LP: bis 10 % Kratzer, bis 25 % leicht, bis 50 % mittel, darüber schwer, auf 0 LP tödlich. Glossar nur mit den Zeilen, die im Kampf vorkamen (Höhe, Objekte, Wasser, Öl, Dunkelheit, Wetter, Sturz).
 - Sturz: Kampflog „Wache: schwere Verletzung.“ und Highlight `fall` mit Kategorie für das Kampffinale; das Finale trägt sein Glossar (`rules`) mit, auch nach Neuladen.
 - Tests: `tests/combat-dm-rules.cjs` (neu), Host-Test Sturz → Finale; gesamte Node-Suite grün.
+
+### Welle T1 (08.12.2026, Claude) – Monolith Schritt 1 und gemeinsame Testumgebung
+- `index.html` (1,38 MB) → 133 KB; der Spielcode liegt unverändert in `data/app/core.js` (Inhalt byte-gleich, Simulation byte-identisch). Pages kopiert `data/` bereits; Service Worker cached `data/app/core.js`; `tools/stamp-release.cjs` hängt beim Release `?v=<sha>` an alle `data/…` Skripte mit `data-vc-release-source` (kein Mischen alter und neuer Dateien nach dem Update).
+- `tests/helpers/game-source.cjs`: liefert das Spiel als ein Dokument (App-Skripte an Ort und Stelle eingesetzt) – alle 48 Tests, die `index.html` lasen, nutzen es. Browsertests mit Hooks können dieses Dokument ausliefern.
+- `tests/helpers/host.cjs`: gemeinsame Spielumgebung für Verhaltenstests (lädt Module in der Reihenfolge von `index.html`, deterministischer Zufall, `combat()` für einen fertigen Kampf).
+- Umgestellt: `combat-arena-geometry.cjs` prüft Projektion, Heldenstart, Geländereihen, Formatwahl, alte Saves und Gegnerstart jetzt am Verhalten (12 → 3 Textprüfungen, Rest ist Verdrahtung: CSS-Variablen, Skriptreihenfolge, keine GN-Reste); `combat-elevation.cjs` nutzt die gemeinsame Umgebung.
+- Nächster Schritt Monolith: `core.js` an den Abschnittsmarken in Dateien teilen (erfordert Entfernen der Block-Klammer, Prüfung auf Namenskollisionen mit `window`).

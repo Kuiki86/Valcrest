@@ -5,7 +5,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
-const host=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const host=require('./helpers/game-source.cjs').html();
 const from=host.indexOf('function tx(id,payload,fn,o)');
 const to=host.indexOf('function migrate()',from);
 assert.ok(from>=0&&to>from,'transaction implementation missing');

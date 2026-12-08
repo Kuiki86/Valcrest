@@ -3,7 +3,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
-const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const html=require('./helpers/game-source.cjs').html();
 const rules=fs.readFileSync(path.join(__dirname,'..','data','rc11-rules.js'),'utf8');
 const scope={};new Function('window',rules)(scope);
 const R=scope.VC_RC11;

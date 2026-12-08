@@ -2,7 +2,7 @@
 // Wave F: legendary weapons F01–F11 in the real host (functions executed from index.html in an isolated VM-like scope).
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..');
-const host=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const host=require('./helpers/game-source.cjs').html();
 const data=['data/rc11-assets.js','data/rc11-item-assets.js','data/rc11-rules.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8'));
 let s=[...host.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].at(-1)[2];const cut=s.indexOf('/* ============ Start ============ */');assert.ok(cut>0,'startup marker');
 const names='rc11WeaponHit,ST,IT,newGame,startCombat,C,H,M,alive,target,makeItem,autoPlace,fits,attack,rc11WeaponState,rc11WeaponSpecial,rc11WeaponButtons,enemyTurn,spellStats,payCost,rc11StaffN,rc11AmmoPct,rc11LineBehind,rc11AdjTo,hitEnemy,maxMana,dHero,shapeOf,itemEl';
@@ -51,7 +51,7 @@ test('F01 oath fear: retreat, no voluntary approach next turn, 10 pp fumble, the
  rolls(.9,.9,.9,.9,.9,.9,.9,.9,.9,.9);api.enemyTurn();
  assert.equal(t.rc11OathFear,undefined,'flag cleared after its turn');
  if(c.g)assert.ok(api.dHero(t)>=d0,'no voluntary approach while oath-feared');
- const src=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.match(src,/if\(rc11Oath&&Math\.random\(\)<\.1\)\{clog\(`\$\{e\.name\} patzt vor Angst\.`\);continue\}/);
+ const src=require('./helpers/game-source.cjs').html();assert.match(src,/if\(rc11Oath&&Math\.random\(\)<\.1\)\{clog\(`\$\{e\.name\} patzt vor Angst\.`\);continue\}/);
 });
 test('F02 secret: +5 pp crit against blinded only with Gewand der falschen Schatten adjacent',()=>{
  const {items,start}=fresh(['IX-F02','IX-B05']);assert.ok(adjacentPair(items['IX-F02'],items['IX-B05']),'adjacent');start();
@@ -84,7 +84,7 @@ test('F11 full aim ignores 25 % elemental resistance; hextech neighbours raise a
 });
 test('F11 resonance ammunition (Zusatzregister): element-specific status chance; A02 adds 10 % only at full aim; B03 starts with a charge',()=>{
  assert.equal(R.resonanceAmmoBonus('feuer','burning'),.2);assert.equal(R.resonanceAmmoBonus('frost','wet'),.1);assert.equal(R.resonanceAmmoBonus('blitz','stunned'),.1);assert.equal(R.resonanceAmmoBonus('erde','slowed'),.1);assert.equal(R.resonanceAmmoBonus('natur','poisoned'),.2);assert.equal(R.resonanceAmmoBonus('schatten','feared'),.1);assert.equal(R.resonanceAmmoBonus('licht','blinded'),.1);assert.equal(R.resonanceAmmoBonus('feuer','wet'),0);
- const src=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.match(src,/SR\.it\?\.def==='IX-F11'&&SR\.ammoEl===el\)\{p\+=globalThis\.VC_RC11\?\.resonanceAmmoBonus\?\.\(el,k\)\|\|0;if\(SR\.rc11ResIgnore>0&&rc11AdjTo\(SR\.it\)\.some\(i=>i\.def==='IX-A02'\)\)p\+=\.1;\}/);
+ const src=require('./helpers/game-source.cjs').html();assert.match(src,/SR\.it\?\.def==='IX-F11'&&SR\.ammoEl===el\)\{p\+=globalThis\.VC_RC11\?\.resonanceAmmoBonus\?\.\(el,k\)\|\|0;if\(SR\.rc11ResIgnore>0&&rc11AdjTo\(SR\.it\)\.some\(i=>i\.def==='IX-A02'\)\)p\+=\.1;\}/);
  const {items,start}=fresh(['IX-F11','IX-B03']);assert.ok(adjacentPair(items['IX-F11'],items['IX-B03']),'adjacent');start();assert.equal(api.rc11WeaponState(items['IX-F11']).charge,1,'B03 precision charge at combat start');
  const g=fresh(['IX-F11']);api.autoPlace(g.items['IX-F11']);g.start();assert.equal(api.rc11WeaponState(g.items['IX-F11']).charge,0,'no charge without B03');
 });

@@ -2,7 +2,8 @@
 // Vertical Warfare A: dimension contract. 5x5 must equal today's host formulas exactly.
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const G=require("../data/combat-arena-geometry.js");
-const host=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
+const host=require('./helpers/game-source.cjs').html();
+const HB=require("./helpers/host.cjs"),hv=HB.load(["newGame","startCombat","C","gPos","gDims","gArenaFormat"]);HB.combat(hv);
 let n=0;const test=(name,fn)=>{fn();n++;console.log("PASS "+name)};
 test("legacy and missing dimensions are 5x5",()=>{
  for(const s of [undefined,null,{},{tiles:[]},{size:5},{width:5,height:5}])assert.equal(G.dims(s).id,"5x5");
@@ -13,14 +14,14 @@ test("only documented formats accepted",()=>{
  assert.ok(Object.isFrozen(G.FORMATS)&&Object.isFrozen(G.FORMATS[2]));
 });
 test("5x5 projection equals host gPos and light map",()=>{
- assert.ok(host.includes("left:${50+(cx-cy)*10}%;top:${(cx+cy)*9.25+9.25}%"),"host gPos formula changed");
- assert.ok(host.includes("{left:50+(x-y)*10,top:(x+y)*9.25+9.25,halfWidth:10,halfHeight:9.25}"),"host light map 5x5 path changed");
+ for(let y=0;y<5;y++)for(let x=0;x<5;x++)assert.equal(hv.gPos(x,y),`left:${50+(x-y)*10}%;top:${(x+y)*9.25+9.25}%`,"host gPos on 5x5 = legacy formula");
+ { const c8=HB.load(["newGame","startCombat","C","gPos","gDims"]);c8.window.VC_C2_FORCE_ARENA={width:8,height:8};HB.combat(c8);c8.window.VC_C2_FORCE_ARENA=null;const p=G.project(G.dims({width:8,height:8}),3,2);assert.equal(c8.gPos(3,2),`left:${p.left}%;top:${p.top}%`,"host gPos on 8x8 = projection");}
  const d=G.LEGACY;for(let y=0;y<5;y++)for(let x=0;x<5;x++){const p=G.project(d,x,y);assert.ok(Math.abs(p.left-(50+(x-y)*10))<1e-9);assert.ok(Math.abs(p.top-((x+y)*9.25+9.25))<1e-9);assert.equal(p.halfWidth,10);assert.equal(p.halfHeight,9.25)}
  assert.deepEqual(G.tileSize(d),{width:20,height:18.5});assert.ok(host.includes(".gt{position:absolute;width:var(--gt-w,20%);height:var(--gt-h,18.5%)"));
 });
 test("5x5 spawn, terrain rows and exits equal host and adapter",()=>{
- assert.deepEqual(G.heroStart(G.LEGACY),[2,4]);assert.ok(host.includes("heroStart(fmt):[2,4]")&&host.includes("c.g={h:HS.slice(),t:{}}"));
- assert.deepEqual(G.terrainRows(G.LEGACY),[1,2,3]);assert.ok(host.includes("y=1+rnd(AH-2)"),"terrain rows from format (5x5: 1+rnd(3))");
+ assert.deepEqual(G.heroStart(G.LEGACY),[2,4]);{const c=hv.C();assert.deepEqual(c.g.h,[2,4],"host hero start 5x5");assert.equal(c.g.aw,undefined,"5x5 grid keeps its old shape");}
+ assert.deepEqual(G.terrainRows(G.LEGACY),[1,2,3]);for(let seed=1;seed<40;seed++){const h=HB.load(["newGame","startCombat","C"],{seed});const c=HB.combat(h,[{name:"Wache",level:1,tier:"normal"},{name:"Wache",level:1,tier:"normal"}]);for(const o of c.g.combat2.objects.filter(o=>o.instanceId.startsWith("legacy:")))assert.ok(o.y>=1&&o.y<=3,"legacy terrain rows 1..3: "+o.y)}
  assert.deepEqual(G.exits(G.LEGACY),[[0,4],[4,4]]);
  const adapter=fs.readFileSync(path.join(__dirname,"..","data","combat-arena-adapter.js"),"utf8");assert.ok(adapter.includes("exit:y===size-1&&(x===0||x===size-1)"));
 });
@@ -38,15 +39,17 @@ test("every format: tiles inside board, unique centres, 2:1 tiles, hero on botto
  }
 });
 test("host format choice: 5x5 by default, 8x8 for large outdoor places; old grids read as 5x5",()=>{
- assert.ok(host.includes("A.dims(g&&g.aw?{width:g.aw,height:g.ah}:null)"));
+ {const c=hv.C();delete c.g.aw;delete c.g.ah;assert.equal(hv.gDims().id,"5x5","grid without size reads as 5x5 (old saves)");c.g.aw=8;c.g.ah=8;assert.equal(hv.gDims().id,"8x8");delete c.g.aw;delete c.g.ah;}
  const B=require("../data/combat-balance.js");assert.deepEqual([...B.arena.largeOutdoorProfiles],["market","arena","forest","garden","farm","cemetery"],"author decision 08.12.2026");assert.deepEqual({...B.arena.largeFormat},{width:8,height:8});
- assert.ok(host.includes("C2_LARGE_OUTDOOR=new Set(globalThis.ValcrestCombatBalance?.arena.largeOutdoorProfiles"),"host reads the balance table");
+
  assert.equal(B.arena.largeArenasEnabled,false,"08.12.2026: only 5x5 for now");
- assert.ok(host.includes("if(!c||c.duel||c.rc11Vision||U.sim||!C2B()?.arena.largeArenasEnabled)return A.LEGACY"),"5x5 unless large arenas are enabled; duels, visions and simulations always 5x5");
+ {const c=hv.C();assert.equal(hv.gArenaFormat(c).id,"5x5","large arenas disabled: 5x5");hv.window.VC_C2_FORCE_ARENA={width:8,height:8};assert.equal(hv.gArenaFormat(c).id,"8x8","test override");hv.window.VC_C2_FORCE_ARENA=null;assert.equal(hv.gArenaFormat({...c,duel:true}).id,"5x5");}
  assert.deepEqual(JSON.parse(JSON.stringify(B.arena.enemyRows)),{melee:[3,4],meleeFar:[4,5],ranged:[5,6],late:[4,5]},"enemy rows relative to hero (author decision)");
- assert.ok(host.includes("rowsNear=legacy?[2,1]:rel(ER.melee),rowsRanged=legacy?[0]:rel(ER.ranged)"));
+ for(let seed=1;seed<30;seed++){const h=HB.load(["newGame","startCombat","C"],{seed});h.window.VC_C2_FORCE_ARENA={width:8,height:8};const c=HB.combat(h,[{name:"Wache",level:1,tier:"normal"},{name:"Schütze",level:1,tier:"normal",ranged:true}]);const hy=c.g.h[1];
+  // Placement is relative to the hero (melee 3-4 rows); enemies may already have acted once when combat opens.
+  for(const e of c.en){const d=hy-e.y;assert.ok(d>=2&&d<=6,"enemy starts away from the hero row on 8x8: "+d);assert.ok(Math.max(Math.abs(e.x-c.g.h[0]),Math.abs(e.y-hy))>1,"not adjacent at start")}}
  assert.ok(host.includes("(S.combatEnvironment[place.id]?.size??5)===gW()"),"stored environments of another size are not restored");
- assert.ok(host.includes("if(AW!==5||AH!==5){c.g.aw=AW;c.g.ah=AH}"),"5x5 grids keep their old shape (no new fields)");
+
  assert.ok(!/\bGN\b/.test(host.replace(/const GN=5,/,"").replace(/\{width:GN,height:GN(,id:GN\+'x'\+GN)?\}/g,"")),"no remaining GN uses outside the 5x5 fallback");
  assert.ok(host.indexOf('src="data/combat-balance.js"')>0&&host.indexOf('src="data/combat-balance.js"')<host.indexOf('src="data/combat-arena-geometry.js"')&&host.indexOf('src="data/combat-arena-geometry.js"')<host.indexOf('src="data/combat-environment.js"'));
 });

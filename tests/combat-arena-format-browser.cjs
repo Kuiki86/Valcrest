@@ -3,7 +3,7 @@
 // Checks tile count, bounds, unique positions, placement, movement click, save/reload of the format.
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const {chromium,webkit}=require("playwright");
-const host=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
+const host=require('./helpers/game-source.cjs').html();
 const end="\n}\n\n</script>\n</body>\n</html>";
 assert.ok(host.includes(end),"game scope terminator changed");
 const hook=`window.__arenaTest={

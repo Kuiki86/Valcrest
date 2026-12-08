@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
-const host=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+const host=require('./helpers/game-source.cjs').html();
 const start=host.indexOf(" const t0=target();if(!t0)return;let dealt=0;const direct=");
 const end=host.indexOf("\nfunction tickPersist(",start);
 assert.ok(start>=0&&end>start);

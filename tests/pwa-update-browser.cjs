@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {chromium,webkit,devices}=require('playwright');
-const source=fs.readFileSync('index.html','utf8');
+const source=require('./helpers/game-source.cjs').html();
 const script=source.match(/<script>\/\*PWA\*\/[\s\S]*?<\/script>/)[0];
 const build=JSON.parse(fs.readFileSync('version.json','utf8')).build;
 assert(script.includes("window.VC_BUILD='"+build+"'"));

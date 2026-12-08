@@ -49,7 +49,7 @@ test('negative elapsed time rejected',()=>{assert.equal(rc.gardenGrowth({},{minu
 console.log(count+' production regressions passed');
 
  // Host integration: evaluate actual host functions in an isolated deterministic fixture.
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const html=require('./helpers/game-source.cjs').html();
 const hostStart=html.indexOf('function vcMaterialProduction(');
 const hostEnd=html.indexOf('function advMin(',hostStart);
 assert.ok(hostStart>=0&&hostEnd>hostStart);

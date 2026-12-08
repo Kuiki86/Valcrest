@@ -16,7 +16,7 @@ test('A24 positive and negative duration transaction',()=>{const p=R.chronometri
 test('A24 restricted effects and once guard',()=>{assert.equal(R.chronometricPlan({active:true,positive:{key:'haste',turns:1}}),null);assert.equal(R.chronometricPlan({active:true,used:true,positive:{key:'buff',turns:1}}),null)});
 console.log(n+' wave 5 acceptance checks');
 
-const src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const src=require('../../tests/helpers/game-source.cjs').html();
 test('A14 frost resistance',()=>assert.equal(R.passiveEffects('IX-A14').elRes.frost,5));
 test('B08 passive resistance and initiative',()=>{const p=R.passiveEffects('IX-B08');assert.equal(p.elRes.blitz,15);assert.equal(p.init,2)});
 test('B22 base physical resistance',()=>assert.equal(R.passiveEffects('IX-B22').elRes.phys,15));

@@ -5,7 +5,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {inspect,create}=require('../data/dm-v2-shadow.js');
-const html=fs.readFileSync('index.html','utf8');
+const html=require('./helpers/game-source.cjs').html();
 assert.deepEqual(inspect({narration:'OK',options:[],safe:false},{}),[]);
 assert(inspect({narration:'OK',options:[],safe:false,gold:1},{}).includes('legacy_gold'));
 const d=create();d.observe({narration:'OK',options:[],safe:false,loot:[]},{});assert.equal(d.summary().count,1);

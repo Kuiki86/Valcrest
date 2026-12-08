@@ -1,6 +1,6 @@
 // Host extraction tests; execute actual functions from index.html in isolated VM.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const src=fs.readFileSync(path.resolve(__dirname,'../../index.html'),'utf8');
+const src=require('../../tests/helpers/game-source.cjs').html();
 const fn=name=>{const line=src.split('\n').find(s=>s.startsWith('function '+name+'('));assert.ok(line&&line.endsWith('}'),name);return line;};
 let c,h,active,paid,legal,logs,ctx;function reset(){c={g:{h:[1,1]}};h={hc:{}};active=new Set();paid=0;legal=true;logs=[];ctx={rc11CreatureBonus:()=>({conditionResistance:0,damagePct:0}),C:()=>c,H:()=>h,S:{inv:{items:[]}},U:{},M:()=>({condRes:0}),inG:()=>legal,gFree:()=>legal,clog:x=>logs.push(x),COND:{poisoned:'Gift'},e2:()=>{},Math:Object.create(Math),VC_RC11:{movementResistance:()=>0,activeArmor:(_,id)=>active.has(id),armorConditionResistance:()=>0},rc11Special:(id,cost)=>{if(!active.has(id)||h.mana<cost)return false;h.mana-=cost;paid+=cost;return true;}};ctx.Math.random=()=>.99;vm.createContext(ctx);vm.runInContext(fn('rc11ForcedHeroMove')+'\n'+fn('heroCond'),ctx);h.mana=3;}
 let n=0;function test(label,cb){reset();cb();n++;console.log('PASS '+label)}

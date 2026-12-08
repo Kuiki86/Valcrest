@@ -3,7 +3,7 @@
 // the newer UI/inventory behaviors AND the backported browser save guard.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..');
-const src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const src=require('./helpers/game-source.cjs').html();
 let passed=0;
 function check(name,fn){fn();passed++;console.log('PASS '+name)}
 function hasAll(name,words){check(name,()=>words.forEach(w=>assert.ok(src.includes(w),'missing '+w)))}

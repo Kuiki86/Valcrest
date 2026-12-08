@@ -36,7 +36,7 @@ A.equal(N.finale(finaleLedger,{maxEvents:2}).length,2);
 A.deepEqual(N.finale(null),[]);
 A.equal(N.finale(ordinary).length,1);
 A.equal(N.route(ordinary).requestAI,false);
-const host=require("node:fs").readFileSync(require("node:path").join(__dirname,"../index.html"),"utf8");
+const host=require('./helpers/game-source.cjs').html();
 for(const kind of ["combatEnd","fled","duel","parley","surrender"])A.ok(host.includes("kind:'"+kind+"'")&&new RegExp("kind:'"+kind+"'[^}]{0,80}combatFinale:gCombat2Finale\\(c\\)").test(host),kind);
 A.ok(host.includes("ENGINE-ERGEBNIS VERBINDLICH"));
 A.ok(host.includes("dm({kind:'survived',combatFinale,text:"));

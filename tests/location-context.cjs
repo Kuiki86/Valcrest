@@ -14,7 +14,7 @@ assert(!p('gildenring','Midnight Obscura',true).includes('GIL-042'));
 assert(api.prompt({district:'gildenring',text:'Midnight Obscura',activeEvents:['GIL-042']}).includes('GIL-042'));
 for(const d of registry.districts){const selected=api.select({district:d.id,mature:true});assert(selected.length<=12);for(const x of selected){const row=registry.locations.find(y=>y.id===x.id);assert.equal(row.district,d.id);assert.equal(row.visibility,'public');}}
 assert.equal(p('invalid'),'');
-const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const html=require('./helpers/game-source.cjs').html();
 assert(html.includes('src="data/locations/dm-context.js"'));assert(html.includes('+vioDM(a)+geoLocationDM(a)}'));
 assert(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8').includes('data/locations/dm-context.js'));
 console.log('Location context tests passed');

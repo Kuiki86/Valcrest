@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {chromium}=require('playwright');
-const host=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
+const host=require('./helpers/game-source.cjs').html();
 const URL='http://127.0.0.1:8765/index.html';
 const bridge="window.__vcTest={\nready:()=>!U.loading,\nseed:(unlock)=>{\ndm=()=>{};tutOpen=()=>{};\nnewGame({name:'BrowserTest',gender:'m',origin:'gosse',st:{STR:10,GES:14,KON:12,INT:10,WEI:12,CHA:13},skills:[],mature:false,look:1});\nS.loc='messing';S.combat=null;S.flags={};S.min=600;H().cu=100000;\nS.shops={messing:[makeItem('IX-A12'),makeItem('dolch',0)]};\nS.shops.messing[0].uid='offer-rc11';S.shops.messing[1].uid='offer-ordinary';\nglobalThis.VC_RC11={...globalThis.VC_RC11,canAcquire:id=>unlock&&id==='IX-A12'};\nU.view='story';U.vcShopCat='all';U.vcShopSort='stock';render();\nreturn {cu:H().cu,price:priceOf(S.shops.messing[0])};\n},\nstate:()=>({cu:H().cu,items:S.inv.items.map(i=>i.def),stock:S.shops.messing.map(i=>i.def),revision:S.persist?.revision||0}),\nsave:async()=>{save();await flush();return localStorage.getItem(lkey(U.slot||1))},\nrestore:()=>{const t=localStorage.getItem(lkey(U.slot||1));if(!t)throw Error('missing save');S=JSON.parse(t);migrate();render();return {cu:H().cu,items:S.inv.items.map(i=>i.def)}},\nshowInventory:()=>{const it=S.inv.items.find(i=>i.def==='IX-A12');if(!it)return false;if(!it.placed)autoPlace(it);U.view='inv';render();return it.placed},\nshop:()=>modal(shopModal())\n};";
 const end='\n}\n\n</script>\n</body>\n</html>';

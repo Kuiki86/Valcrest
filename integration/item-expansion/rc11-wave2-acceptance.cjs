@@ -1,7 +1,7 @@
 // Wave 2 acceptance: canonical definitions and actual host construction.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
-const src=fs.readFileSync(path.join(root,'index.html'),'utf8'),ctx={};
+const src=require('../../tests/helpers/game-source.cjs').html(),ctx={};
 vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'),ctx);
 const R=ctx.VC_RC11,IT={};
 const line=n=>{const l=src.split('\n').find(x=>x.startsWith('function '+n+'('));assert.ok(l,n);return l;};

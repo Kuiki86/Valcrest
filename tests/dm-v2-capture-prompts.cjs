@@ -1,6 +1,6 @@
 // Offline host prompt capture: executes actual game code, never a provider.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync('index.html','utf8');
+const html=require('./helpers/game-source.cjs').html();
 const modalStub={addEventListener(){},removeEventListener(){}};
 const sandbox={console:{log(){},warn(){},error(){}},localStorage:{getItem(){return null},setItem(){},removeItem(){}},MutationObserver:class{observe(){} disconnect(){}},ResizeObserver:class{observe(){} disconnect(){}},document:{getElementById(){return null},addEventListener(){},removeEventListener(){},querySelector(selector){return selector==='#modal'?modalStub:null},querySelectorAll(){return []}},navigator:{},location:{protocol:'file:',href:'file:///index.html'},addEventListener(){},removeEventListener(){},setTimeout(){return 0},clearTimeout(){},setInterval(){return 0},clearInterval(){},TextEncoder,TextDecoder,URL,structuredClone,fetch(){throw Error('Network forbidden in offline benchmark')}};
 sandbox.window=sandbox; sandbox.self=sandbox;

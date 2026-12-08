@@ -131,7 +131,7 @@ function run(host,rules){
 }
 
 const root=path.resolve(__dirname,'..');
-const results=run(fs.readFileSync(path.join(root,'index.html'),'utf8'),fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'));
+const results=run(require('./helpers/game-source.cjs').html(),fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'));
 for(const r of results) console.log((r.ok?'PASS ':'FAIL ')+r.name+(r.error?' '+r.error:''));
 console.log('Stress cases:',JSON.stringify(results.stress));
 console.log(results.filter(r=>r.ok).length+'/'+results.length);if(results.some(r=>!r.ok))process.exitCode=1;

@@ -1,7 +1,7 @@
 'use strict';
 // Actual dmSample and JSON parser, with simulated model responses.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync('index.html','utf8');
+const html=require('./helpers/game-source.cjs').html();
 function slice(start,end){const a=html.indexOf(start),b=html.indexOf(end,a);assert(a>=0&&b>a);return html.slice(a,b)}
 const DRR=require('../data/dm-v2-drr.js'),Usage=require('../data/dm-v2-usage.js');
 let queue=[],requests=[],waits=[],sessions=[],enabled=false,v22=false,v40=false;

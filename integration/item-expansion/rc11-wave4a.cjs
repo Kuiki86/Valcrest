@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const src=fs.readFileSync(path.resolve(__dirname,'../../index.html'),'utf8');
+const src=require('../../tests/helpers/game-source.cjs').html();
 const line=name=>{const s=src.split('\n').find(x=>x.startsWith('function '+name+'('));assert.ok(s,name);return s};
 let count=0;function test(name,fn){fn();count++;console.log('PASS '+name)}
 function fixture({hp=10,mana=3,active=true,combat=true,used=false,mul=1,korr=0,flags={},guard=false,armor=1}={}){

@@ -6,7 +6,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const host=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const host=require('./helpers/game-source.cjs').html();
 const rules=fs.readFileSync(path.join(__dirname,'..','data','rc11-rules.js'),'utf8');
 const rcRoot={};
 new Function('window',rules)(rcRoot);

@@ -21,14 +21,8 @@ test("ranged from at least one level above: +1",()=>{assert.equal(EV.highGround(
 test("sanitize drops invalid levels and connectors",()=>{const s=EV.sanitize({z:{"0,0":1,"9,9":1,"1,1":3,"2,2":-1,"1,0":2},links:[{a:[0,0],b:[0,1],k:"treppe"},{a:[0,0],b:[2,0],k:"treppe"},{a:[1,0],b:[0,1],k:"leiter"},{a:[0,0],b:[0,1],k:"seil"},{a:[1,0],b:[1,1],k:"leiter"}]},{width:5,height:5});assert.deepEqual(s.z,{"0,0":1,"1,0":2});assert.deepEqual(s.links,[{a:[0,0],b:[0,1],k:"treppe"}])});
 // Host harness (same extraction as rc11-combat-simulation.cjs)
 function host(){
- const html=fs.readFileSync(path.join(root,"index.html"),"utf8");let s=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].at(-1)[2];s=s.slice(0,s.indexOf("/* ============ Start ============ */"))+"\nreturn {newGame,startCombat,C,H,gReach,gMoveEnemyToward,gPush,gHigh,gLv,gSpellCritRange,gRangedHighGround,gCoverPenalty,gLegacyCoverActive,gEnsure,gBlast,gCombat2Finale,getState:()=>S,U,prepare:()=>{save=()=>{};render=()=>{};dm=()=>{};sfx=()=>{};toast=()=>{};U.sim=true;}};\n}";
- const noop=()=>{},window={addEventListener:noop},node={addEventListener:noop,style:{},classList:{add:noop,remove:noop,toggle:noop,contains:()=>false}},document={addEventListener:noop,querySelector:()=>node,getElementById:()=>node,querySelectorAll:()=>[],body:node,documentElement:{style:{setProperty:noop}}},storage={getItem:()=>null,setItem:noop,removeItem:noop};
- for(const f of ["rc11-rules.js","rc11-assets.js","sq.js","pz.js","combat-narration.js","combat-host-bridge.js","combat-balance.js","combat-dm-rules.js","combat-arena-geometry.js","combat-elevation.js","combat-environment.js","combat-arena-adapter.js","combat-tactical.js","combat-elements.js","combat-reaction-bridge.js","combat-element-geometry.js","combat-hazards.js","combat-interactions.js","combat-interaction-bridge.js","combat-intent.js","combat-ai.js","combat-enemy-tactics.js","combat-dm-context.js","combat-creative-context.js"])new Function("window","globalThis",fs.readFileSync(path.join(root,"data",f),"utf8"))(window,window);
- let seed=7;const math=Object.create(Math);math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
- const env={window,globalThis:window,VC_RC11:window.VC_RC11,document,localStorage:storage,sessionStorage:storage,Math:math,addEventListener:noop,setTimeout:noop,clearTimeout:noop,requestAnimationFrame:noop,MutationObserver:class{observe(){}},navigator:{},location:{},console:{warn:noop,log:noop,error:noop}};
- const api=new Function(...Object.keys(env),s)(...Object.values(env));api.prepare();
- api.newGame({name:"Höhe",gender:"m",origin:"gosse",st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
- api.startCombat([{name:"Wache",level:1,tier:"normal"}]);const c=api.C();c.g.t={};c.g.combat2=undefined;c.g.cp=undefined;return {api,c};
+ const HB=require("./helpers/host.cjs");const api=HB.load(["newGame", "startCombat", "C", "H", "gReach", "gMoveEnemyToward", "gPush", "gHigh", "gLv", "gSpellCritRange", "gRangedHighGround", "gCoverPenalty", "gLegacyCoverActive", "gEnsure", "gBlast", "gCombat2Finale"]);api.U=api.U();
+ const c=HB.combat(api);c.g.t={};c.g.combat2=undefined;c.g.cp=undefined;return {api,c};
 }
 const {api,c}=host();
 const place=(e,x,y)=>{e.x=x;e.y=y};
@@ -92,7 +86,7 @@ test("host migration: running combat from an old save gets its legacy terrain as
  Object.assign(c.g,keep);
 });
 test("host wiring: weapon and enemy ranged attacks use the bonus, line of sight gets elevation",()=>{
- const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+ const html=require('./helpers/game-source.cjs').html();
  assert.ok(html.includes("+(rng?(dHero(t)>1?1:-2)+gHigh([c.g.h],eCells(t)):0)+"));
  assert.ok(html.includes("+(c.g&&e.ranged?gHigh(eCells(e),[c.g.h]):0);"));
  assert.ok(html.includes("else if(gRangedHighGround(e))"),"AI hook in the enemy turn");

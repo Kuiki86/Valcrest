@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'../..'),ctx={};
 vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'),ctx);
-const R=ctx.VC_RC11,src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const R=ctx.VC_RC11,src=require('../../tests/helpers/game-source.cjs').html();
 const item=id=>({def:'IX-'+id,uid:id,placed:true});
 let count=0;function test(name,fn){fn();count++;console.log('PASS '+name)}
 test('B02 light and shadow resistance',()=>{const p=R.passiveEffects('IX-B02');assert.equal(p.elRes.licht,10);assert.equal(p.elRes.schatten,10)});
@@ -133,7 +133,7 @@ test('Shared shadow melee negation preserves eligibility and non-stacking',()=>{
  assert.equal(R.shadowMeleeNegation([{...b05,placed:false}],{eligible:true},forbidden),false);
  assert.equal(R.shadowMeleeNegation([b21],{eligible:true,b21Negate:false},forbidden),false);
  assert.equal(R.shadowMeleeNegation([],{eligible:true},forbidden),false);
- const src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const src=require('../../tests/helpers/game-source.cjs').html();
  const hurt=src.split('\n').find(x=>x.startsWith('function hurtHero('));
  assert.ok(hurt&&hurt.includes('shadowMeleeNegation(S.inv.items'));
  assert.ok(hurt.includes('direct&&c.en.includes(src)&&!U.e2in&&!U.hexOn&&n>0&&!src.ranged&&c.g&&dHero(src)<=1'));
@@ -152,7 +152,7 @@ test('Global counter planner preserves B14 chances and damage scales',()=>{
  assert.equal(R.duelistPlan({active:true,legal:true,hit:true,approvedHit:true},()=>.1),0);
  assert.equal(R.duelistPlan({active:true,legal:true,hit:true,approvedHit:false},fail),0);
  assert.equal(R.duelistPlan({active:false,legal:true},fail),0);
- const src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const src=require('../../tests/helpers/game-source.cjs').html();
  assert.ok(src.includes('const counterScale=rc.duelistPlan('));
  assert.ok(src.includes('scale=counterScale,wm=m.wpn[w.uid]'));
 });

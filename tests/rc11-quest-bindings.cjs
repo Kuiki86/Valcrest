@@ -3,7 +3,7 @@
 // keine Doppelvergabe, kein Händler/Zufallsloot, Midnight Obscura extrem selten.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..');
-const host=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const host=require('./helpers/game-source.cjs').html();
 const g={};new Function('window',fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'))(g);const R=g.VC_RC11;
 const {questOnly}=require('./rc11-release-fixtures.cjs');
 let n=0;const test=(name,fn)=>{fn();n++;console.log('PASS '+name)};

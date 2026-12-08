@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const P=require("../data/combat-environment-persistence.js"),E=require("../data/combat-environment.js");
-const host=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+const host=require('./helpers/game-source.cjs').html();
 const source=host.match(/^function gCombat2Remember\([^\n]+/m)?.[0];
 const clock=host.match(/^function gCombat2WorldMinute\([^\n]+/m)?.[0];
 assert.ok(source&&clock);
