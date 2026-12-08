@@ -19,7 +19,7 @@ const GROUND=f({cobble:"Kopfsteinpflaster",marble:"Marmorboden",arcaneStone:"Run
 const clean=v=>String(v??"").replace(/[\u0000-\u001f\u007f;·]/g," ").replace(/\s+/g," ").trim().slice(0,60);
 function keywords({ground=null,objects=[],dark=false,weather=null,height=false,injuries=[],sequence=""}={}){
  const parts=[];const objs=[...new Set(objects.map(clean).filter(Boolean))].slice(0,8);
- const env=[GROUND[ground]||"",...objs].filter(Boolean);if(env.length)parts.push("Umgebung: "+env.join(", ")+(height?", erhöhte Stellen":""));else if(height)parts.push("Umgebung: erhöhte Stellen");
+ const env=[GROUND[ground]||"",...objs].filter(Boolean);const hl=height?(typeof height==="string"&&clean(height)?clean(height)+" (erhöhte Stellen)":"erhöhte Stellen"):"";if(hl)env.push(hl);if(env.length)parts.push("Umgebung: "+env.join(", "));
  parts.push("Licht: "+(dark?"dunkel":"hell"));
  if(weather)parts.push("Wetter: "+clean(weather));
  const inj=injuries.filter(i=>i&&i.target&&RESULT_LABEL[i.result]).slice(0,6).map(i=>clean(i.target)+" "+RESULT_LABEL[i.result]+(i.cause?" ("+clean(i.cause)+")":""));
