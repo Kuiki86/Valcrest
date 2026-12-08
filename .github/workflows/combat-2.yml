@@ -43,6 +43,7 @@ jobs:
       - run: node tests/combat-lighting.cjs
       - run: node tests/combat-spell-sight.cjs
       - run: node tests/rc11-combat-simulation.cjs 60 --expanded
+      - run: node tests/rc11-combat-simulation.cjs 60 --expanded --arena=8x8
   browser-lighting:
     runs-on: ubuntu-24.04
     timeout-minutes: 12

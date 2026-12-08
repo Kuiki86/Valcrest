@@ -86,3 +86,11 @@ Noch offen: Liste der großen Außenorte bestätigen; Gegnerstartreihen für 8×
 ## 6. Schritt B umgesetzt (08.12.2026)
 - `index.html`: `gDims/gW/gH` (Maße je Kampf aus `c.g.aw/ah`, fehlend = 5×5), `gArenaFormat` (5×5, Testüberschreibung), alle `GN`-Stellen ersetzt (Grenzen, Gelände, Gegnerplatzierung, MON-02, Flucht, Meisterschuss, Gewitterzone, Brett, Sprite-Ebene, Lichtkarte, Projektion). Felder und Figuren skalieren über CSS-Variablen `--gt-w/--gt-h/--gt-k` (5×5 ohne Variablen, Werte wie bisher). Arena-Adapter bekommt `size=gW()` (nur quadratische Formate in Gebrauch).
 - 5×5-Kämpfe speichern keine neuen Felder; Zufallsfolge der Geländeplatzierung identisch.
+
+## 7. Regression C, erster Lauf (08.12.2026)
+| Format | Siege | Niederlagen | Timeouts | Runden | Fehler |
+|---|---|---|---|---|---|
+| 5×5 (identisch mit Stand vor Schritt B) | 38 | 22 | 0 | 286 | 0 |
+| 8×8 (erzwungen) | 44 | 16 | 0 | 336 | 0 |
+
+8×8 ist technisch stabil, aber leichter und länger. Ursache vermutlich die Startreihen der Gegner. Vor Freischaltung festlegen.

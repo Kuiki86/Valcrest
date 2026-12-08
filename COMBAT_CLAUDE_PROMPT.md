@@ -110,3 +110,9 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Tests: `combat-arena-geometry.cjs` 6/6 (inkl. Host-Verdrahtung, kein `GN` mehr außerhalb des Fallbacks), neuer `tests/combat-arena-format-browser.cjs` (echter Kampf 5×5 und 8×8: Felderzahl, Grenzen, keine Überlappung, Figurengröße, Bewegungsklick, Speichern/Neuladen mit Format) Chromium Desktop/Mobil bestanden; alle Combat-Node-Tests und Simulation 60 erweitert bestanden; WebKit über CI.
 - Gefundener und behobener Fehler: Figuren-Skalierungsfaktor war doppelt so groß.
 - Nächste Aufgabe: Regression C (Simulation mit 8×8, Gegnerreihen, Fluchtkanten, Mehrfeldboss), dann Liste großer Außenorte bestätigen und 8×8 freischalten; danach Höhenimplementierung.
+
+### Welle C-Regression 1 (08.12.2026, Claude)
+- `tests/rc11-combat-simulation.cjs`: lädt jetzt `combat-arena-geometry.js`, neuer Schalter `--arena=BxH`; CI-Schritt `60 --expanded --arena=8x8` ergänzt.
+- 5×5: Simulationsausgabe byte-identisch mit dem Stand vor Schritt B (2e7fd2a): 38 Siege, 22 Niederlagen, 0 Timeouts, 286 Runden.
+- 8×8 (erzwungen): 44 Siege, 16 Niederlagen, 0 Timeouts, 336 Runden, keine Fehler/Warnungen. Kämpfe dauern ~17 % länger und sind leichter, vermutlich weil Gegner in Reihe 0–2 starten (5–7 Felder vom Helden) und Nahkämpfer länger anlaufen.
+- Offene Entscheidung vor Freischaltung: Gegnerstartreihen für 8×8 (z. B. relativ zum Helden statt vom oberen Rand) und Liste großer Außenorte.
