@@ -1,7 +1,7 @@
 "use strict";
 // Combat Visuals 2.0 asset pipeline in a real browser: approved manifest sprite (anchor/scale),
 // approved but missing file (fallback without mechanics change), legacy sprite unchanged.
-// The manifest override is test-only. Production: the 25 sprites approved on 08.12.2026 (18 objects, 7 Gossenhäuser), each file loads.
+// The manifest override is test-only. Production: all 42 sprites approved on 08.12.2026 (35 objects, 7 Gossenhäuser), each file loads.
 const assert=require("node:assert/strict");
 const {chromium,webkit}=require("playwright");
 const SPRITE="/assets/kampfgelaende-wege/ux-cand-009.webp",MISSING="/assets/combat2/objects/__missing_test__.webp";
@@ -17,7 +17,7 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   await page.waitForFunction(()=>typeof vcTerrainVisual==="function"&&!!globalThis.ValcrestCombatAssets&&!!globalThis.ValcrestCombatVisual);
   // Production manifest: the 18 approved sprites, every file decodes; pending sprites are not requested.
   const ready=await page.evaluate(()=>ValcrestCombatAssets.entries.filter(e=>e.ready).map(e=>e.path));
-  assert.equal(ready.length,25,"18 objects (wave 1) + 7 Gossenhäuser");
+  assert.equal(ready.length,42,"all 35 objects (candle retired) + 7 Gossenhäuser");
   const loaded=await page.evaluate(paths=>Promise.all(paths.map(p=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth===624&&i.naturalHeight===624||[p,i.naturalWidth,i.naturalHeight]);i.onerror=()=>r(p);i.src=p;}))),ready);
   assert.deepEqual(loaded.filter(x=>x!==true),[],"approved sprites decode at 624x624");
   const res=await page.evaluate(({SPRITE,MISSING})=>{
@@ -58,10 +58,10 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   assert.ok(!requests.some(p=>p.startsWith("/assets/combat2/objects/")&&p!==MISSING&&p!==SPRITE&&!ready.includes(p.slice(1))),"board requests no unapproved sprites");
 
   // Delivered sprite candidates: format, transparency and foot point (normalised at y=552, ground objects centred).
-  const files=await page.evaluate(async()=>{const out=[];for(const e of ValcrestCombatAssets.entries){const r=await fetch("/"+e.path,{method:"HEAD"});if(!r.ok)continue;const im=new Image();im.src="/"+e.path;await im.decode();const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext("2d");g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height).data;let top=1e9,bottom=-1,left=1e9,right=-1,corner=d[3]+d[(c.width-1)*4+3];for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>128){top=Math.min(top,y);bottom=Math.max(bottom,y);left=Math.min(left,x);right=Math.max(right,x)}out.push({type:e.type,w:c.width,h:c.height,top,bottom,cx:(left+right)/2,cy:(top+bottom)/2,corner,ground:ValcrestCombatVisual.geometry(e.type).layer==="ground"})}return out});
+  const files=await page.evaluate(async()=>{const out=[];for(const e of ValcrestCombatAssets.entries){const r=await fetch("/"+e.path,{method:"HEAD"});if(!r.ok)continue;const im=new Image();im.src="/"+e.path;await im.decode();const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext("2d");g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height).data;let top=1e9,bottom=-1,left=1e9,right=-1,corner=d[3]+d[(c.width-1)*4+3];for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>128){top=Math.min(top,y);bottom=Math.max(bottom,y);left=Math.min(left,x);right=Math.max(right,x)}out.push({type:e.type,w:c.width,h:c.height,top,bottom,cx:(left+right)/2,cy:(top+bottom)/2,corner,ground:["ground","overhead"].includes(ValcrestCombatVisual.geometry(e.type).layer)})}return out});
   assert.ok(files.length>=18,"delivered sprites present: "+files.length);
   for(const f of files){assert.equal(f.w,624,f.type);assert.equal(f.h,624,f.type);assert.equal(f.corner,0,f.type+" transparent background");assert.ok(Math.abs(f.cx-312)<=3,f.type+" centred "+f.cx);
-   if(f.ground)assert.ok(Math.abs(f.cy-312)<=3,f.type+" ground centred");else assert.ok(Math.abs(f.bottom-552)<=2,f.type+" foot at 552: "+f.bottom);assert.ok(f.top>=4,f.type+" not cut at the top")}
+   if(f.ground)assert.ok(Math.abs(f.cy-312)<=3,f.type+" ground or overhead centred");else assert.ok(Math.abs(f.bottom-552)<=2,f.type+" foot at 552: "+f.bottom);assert.ok(f.top>=4,f.type+" not cut at the top")}
   assert.deepEqual(errors,[]);
   console.log(`PASS ${name} ${viewport.width}x${viewport.height} anchor box ${m.box.map(v=>v.toFixed(2))} foot ${m.foot.map(v=>v.toFixed(2))}`);
 

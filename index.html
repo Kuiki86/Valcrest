@@ -762,6 +762,15 @@ button.pri:disabled,.tut-b:disabled{opacity:.5}
 .gzb{position:absolute;width:var(--gt-w,20%);pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--c2-base,#4a5a55) 62%,#000) 50%,color-mix(in srgb,var(--c2-base,#4a5a55) 42%,#000) 50%);box-shadow:inset 0 -2px 0 #0006}
 .gzb1{height:calc(var(--gt-h,18.5%)*1.45);transform:translate(-50%,-34.483%);clip-path:polygon(0 34.483%,50% 68.966%,100% 34.483%,100% 65.517%,50% 100%,0 65.517%)}
 .gb.gb-z{padding-top:19%}
+/* Height modules: art replaces the drawn side walls; the raised tile becomes see-through so the module top shows
+   (movement/target highlights stay visible). */
+.gzb.gzm{clip-path:none;background-color:transparent;background-size:100% 100%;background-repeat:no-repeat;box-shadow:none}
+.gb .gt.gz-mod:not(.mv):not(.tg){background:transparent!important;filter:none}
+.gb .gt.gz-mod.mv,.gb .gt.gz-mod.tg{opacity:.7}
+.gzk{position:absolute;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat}
+.gzk-step{width:var(--gt-w,20%);height:calc(var(--gt-h,18.5%)*1.45);transform:translate(-50%,-34.483%)}
+.gzk-step.gzk-mir{transform:translate(-50%,-34.483%) scaleX(-1)}
+.gzk-ladder{width:calc(var(--gt-w,20%)*.25);height:calc(var(--gt-h,18.5%)*1.1);transform:translate(-50%,-86.4%)}
 .gzc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;font-size:clamp(11px,3vw,16px);line-height:1;font-weight:700;color:#ffe4ae;text-shadow:0 0 3px #000,0 1px 2px #000;pointer-events:none}
 .gzc-leiter{letter-spacing:-1px}
 #gzTip{position:fixed;z-index:9999;transform:translate(-50%,calc(-100% - 6px));max-width:70vw;padding:5px 9px;border:1px solid #a48b61;border-radius:6px;background:#171c24f2;color:#efe6d2;font-size:13px;line-height:1.35;text-align:center;pointer-events:none;box-shadow:0 4px 14px #0009;opacity:0}

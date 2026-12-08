@@ -11,6 +11,12 @@ test('every layout: all fields reachable, connectors valid, hero row flat, room 
   let flat=false;for(let y=0;y<4;y++)for(let x=0;x<4;x++)if(EV.footprint(g,x,y,2)!==null)flat=true;assert.ok(flat,tag+' 2x2');
   for(const [x,y] of g.lurk)assert.ok(EV.level(g,x,y)>0,tag+' lurk is raised');}
 });
+test('height module art exists for every layout material, level and connector kind',()=>{
+ const fs=require('node:fs'),path=require('node:path');const has=f=>fs.existsSync(path.join(__dirname,'..','assets/combat2/height',f+'.webp'));
+ for(const list of Object.values(P.LAYOUTS))for(const l of list){assert.ok(['stone','wood'].includes(l.material),l.id);assert.ok(['wood','iron'].includes(l.ladder),l.id);
+  for(const lv of [1,2])assert.ok(has(l.material+'-'+lv),l.material+'-'+lv);for(const k of ['stairs','ramp'])assert.ok(has(k+'-'+l.material),k+'-'+l.material);assert.ok(has('ladder-'+l.ladder));}
+ assert.equal(P.build(P.LAYOUTS.messing[0],{random:()=>0}).ladder,'iron');
+});
 test('places: districts, markets, courtyards; indoor and other districts flat',()=>{
  assert.equal(P.kindFor({district:'hafen'}),'hafen');assert.equal(P.kindFor({district:'gosse'}),'gosse');assert.equal(P.kindFor({district:'messing'}),'messing');
  assert.equal(P.kindFor({district:'steinbezirk',placeName:'Wochenmarkt',profile:'market'}),'markt');
