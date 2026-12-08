@@ -21,9 +21,9 @@ test("ranged from at least one level above: +1",()=>{assert.equal(EV.highGround(
 test("sanitize drops invalid levels and connectors",()=>{const s=EV.sanitize({z:{"0,0":1,"9,9":1,"1,1":3,"2,2":-1,"1,0":2},links:[{a:[0,0],b:[0,1],k:"treppe"},{a:[0,0],b:[2,0],k:"treppe"},{a:[1,0],b:[0,1],k:"leiter"},{a:[0,0],b:[0,1],k:"seil"},{a:[1,0],b:[1,1],k:"leiter"}]},{width:5,height:5});assert.deepEqual(s.z,{"0,0":1,"1,0":2});assert.deepEqual(s.links,[{a:[0,0],b:[0,1],k:"treppe"}])});
 // Host harness (same extraction as rc11-combat-simulation.cjs)
 function host(){
- const html=fs.readFileSync(path.join(root,"index.html"),"utf8");let s=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].at(-1)[2];s=s.slice(0,s.indexOf("/* ============ Start ============ */"))+"\nreturn {newGame,startCombat,C,H,gReach,gMoveEnemyToward,gPush,gHigh,gLv,gSpellCritRange,gRangedHighGround,gCoverPenalty,gLegacyCoverActive,gEnsure,gBlast,getState:()=>S,U,prepare:()=>{save=()=>{};render=()=>{};dm=()=>{};sfx=()=>{};toast=()=>{};U.sim=true;}};\n}";
+ const html=fs.readFileSync(path.join(root,"index.html"),"utf8");let s=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].at(-1)[2];s=s.slice(0,s.indexOf("/* ============ Start ============ */"))+"\nreturn {newGame,startCombat,C,H,gReach,gMoveEnemyToward,gPush,gHigh,gLv,gSpellCritRange,gRangedHighGround,gCoverPenalty,gLegacyCoverActive,gEnsure,gBlast,gCombat2Finale,getState:()=>S,U,prepare:()=>{save=()=>{};render=()=>{};dm=()=>{};sfx=()=>{};toast=()=>{};U.sim=true;}};\n}";
  const noop=()=>{},window={addEventListener:noop},node={addEventListener:noop,style:{},classList:{add:noop,remove:noop,toggle:noop,contains:()=>false}},document={addEventListener:noop,querySelector:()=>node,getElementById:()=>node,querySelectorAll:()=>[],body:node,documentElement:{style:{setProperty:noop}}},storage={getItem:()=>null,setItem:noop,removeItem:noop};
- for(const f of ["rc11-rules.js","rc11-assets.js","sq.js","pz.js","combat-narration.js","combat-host-bridge.js","combat-balance.js","combat-arena-geometry.js","combat-elevation.js","combat-environment.js","combat-arena-adapter.js","combat-tactical.js","combat-elements.js","combat-reaction-bridge.js","combat-element-geometry.js","combat-hazards.js","combat-interactions.js","combat-interaction-bridge.js","combat-intent.js","combat-ai.js","combat-enemy-tactics.js","combat-dm-context.js","combat-creative-context.js"])new Function("window","globalThis",fs.readFileSync(path.join(root,"data",f),"utf8"))(window,window);
+ for(const f of ["rc11-rules.js","rc11-assets.js","sq.js","pz.js","combat-narration.js","combat-host-bridge.js","combat-balance.js","combat-dm-rules.js","combat-arena-geometry.js","combat-elevation.js","combat-environment.js","combat-arena-adapter.js","combat-tactical.js","combat-elements.js","combat-reaction-bridge.js","combat-element-geometry.js","combat-hazards.js","combat-interactions.js","combat-interaction-bridge.js","combat-intent.js","combat-ai.js","combat-enemy-tactics.js","combat-dm-context.js","combat-creative-context.js"])new Function("window","globalThis",fs.readFileSync(path.join(root,"data",f),"utf8"))(window,window);
  let seed=7;const math=Object.create(Math);math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
  const env={window,globalThis:window,VC_RC11:window.VC_RC11,document,localStorage:storage,sessionStorage:storage,Math:math,addEventListener:noop,setTimeout:noop,clearTimeout:noop,requestAnimationFrame:noop,MutationObserver:class{observe(){}},navigator:{},location:{},console:{warn:noop,log:noop,error:noop}};
  const api=new Function(...Object.keys(env),s)(...Object.values(env));api.prepare();
@@ -54,6 +54,13 @@ test("host: push up an edge stops, push down falls with 1W6 per level",()=>{
  assert.ok(falls.every(d=>d>=1),"fall always hurts");assert.ok(Math.max(...falls)>6,"2 levels = 2W6 (above 6 possible)");assert.ok(Math.min(...falls)<=12);
  const one=[];for(let i=0;i<200;i++){c.g.z={"2,2":1};place(c.en[0],2,2);c.en[0].hp=500;c.en[0].cond={};api.gPush(c.en[0],1,"Test");one.push(500-c.en[0].hp)}
  assert.ok(one.every(d=>d>=1)&&Math.max(...one)<=12,"1 level = 1W6 (resistances may modify)");
+});
+test("host: fall is narrated by injury category and reaches the finale with its glossary",()=>{
+ api.U.sim=false;c.combat2ActionHighlights=[];c.g.z={"2,2":2};c.g.links=[];c.g.h=[2,3];place(c.en[0],2,2);c.en[0].hp=c.en[0].max=40;c.en[0].cond={};
+ api.gPush(c.en[0],1,"Test");const h=c.combat2ActionHighlights.at(-1);assert.equal(h.kind,"fall");assert.equal(h.name,"Sturz über 2 Ebenen");
+ const D=require("../data/combat-dm-rules.js");assert.equal(h.result,D.severity(40-Math.max(0,c.en[0].hp),40,c.en[0].hp).key);
+ const fin=api.gCombat2Finale(c);assert.ok(fin.actions.some(a=>a.kind==="fall"));assert.ok(fin.rules.includes(D.GLOSSARY.fall),"fall glossary");assert.ok(fin.rules.includes(D.GLOSSARY.height),"height glossary");
+ api.U.sim=true;c.combat2ActionHighlights=undefined;
 });
 test("host: ranged bonus and spell crit chance from above",()=>{
  c.g.h=[2,3];place(c.en[0],2,2);

@@ -147,3 +147,13 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - `largeArenasEnabled:false` in der Balancetabelle: nur 5×5 im Spiel.
 - Tests: Adapter-Migration (200 Seeds), Host-Migration und Fassexplosion, Browser prüft „jeder Kampf hat Arena, Gelände = Projektion“ und Markt = 5×5; alle Node-Tests grün (außer bekannten umgebungsabhängigen), Chromium-Browsertests grün.
 - Simulation 5×5: 41/19, 303 Runden (vorher 38/22, 286) – gewollte Folge der Überführung.
+
+## 10. Projektausrichtung ab 08.12.2026 (Autor)
+- **Regelstopp:** Es kommen keine neuen Kampf- oder Spielregeln mehr hinzu. Einzige Weiterentwicklung: die Karte (wird mit ChatGPT erarbeitet).
+- **Fokus:** Verbessern, Regeln vereinfachen (auch zusammenstreichen), Überarbeitung von UI und UX.
+- Neue Mechaniken in Pull Requests sind damit abzulehnen; Vereinfachungen brauchen Simulation vorher/nachher und Freigabe des Autors.
+
+### Welle E3 (08.12.2026, Claude) – DM-Regelbündel
+- Neu: `data/combat-dm-rules.js` – eine Stelle, die dem DM erklärt, was bestätigte Kampfdaten bedeuten; keine Mechanik. Verletzungsschwere relativ zu max. LP: bis 10 % Kratzer, bis 25 % leicht, bis 50 % mittel, darüber schwer, auf 0 LP tödlich. Glossar nur mit den Zeilen, die im Kampf vorkamen (Höhe, Objekte, Wasser, Öl, Dunkelheit, Wetter, Sturz).
+- Sturz: Kampflog „Wache: schwere Verletzung.“ und Highlight `fall` mit Kategorie für das Kampffinale; das Finale trägt sein Glossar (`rules`) mit, auch nach Neuladen.
+- Tests: `tests/combat-dm-rules.cjs` (neu), Host-Test Sturz → Finale; gesamte Node-Suite grün.
