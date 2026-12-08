@@ -1,0 +1,40 @@
+"use strict";
+// Vertical Warfare A: dimension contract. 5x5 must equal today's host formulas exactly.
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const G=require("../data/combat-arena-geometry.js");
+const host=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
+let n=0;const test=(name,fn)=>{fn();n++;console.log("PASS "+name)};
+test("legacy and missing dimensions are 5x5",()=>{
+ for(const s of [undefined,null,{},{tiles:[]},{size:5},{width:5,height:5}])assert.equal(G.dims(s).id,"5x5");
+});
+test("only documented formats accepted",()=>{
+ assert.deepEqual(G.FORMATS.map(f=>f.id),["5x5","6x6","8x8","8x10","10x10","12x12"]);
+ for(const s of [{size:4},{size:7},{width:10,height:8},{width:5.5,height:5},{width:"8",height:8},{size:30}])assert.throws(()=>G.dims(s));
+ assert.ok(Object.isFrozen(G.FORMATS)&&Object.isFrozen(G.FORMATS[2]));
+});
+test("5x5 projection equals host gPos and light map",()=>{
+ assert.ok(host.includes("left:${50+(cx-cy)*10}%;top:${(cx+cy)*9.25+9.25}%"),"host gPos formula changed");
+ assert.ok(host.includes("cx=50+(x-y)*10,cy=(x+y)*9.25+9.25"),"host light map formula changed");
+ const d=G.LEGACY;for(let y=0;y<5;y++)for(let x=0;x<5;x++){const p=G.project(d,x,y);assert.ok(Math.abs(p.left-(50+(x-y)*10))<1e-9);assert.ok(Math.abs(p.top-((x+y)*9.25+9.25))<1e-9);assert.equal(p.halfWidth,10);assert.equal(p.halfHeight,9.25)}
+ assert.deepEqual(G.tileSize(d),{width:20,height:18.5});assert.ok(host.includes(".gt{position:absolute;width:20%;height:18.5%"));
+});
+test("5x5 spawn, terrain rows and exits equal host and adapter",()=>{
+ assert.deepEqual(G.heroStart(G.LEGACY),[2,4]);assert.ok(host.includes("c.g={h:[2,4],t:{}}"));
+ assert.deepEqual(G.terrainRows(G.LEGACY),[1,2,3]);assert.ok(host.includes("y=1+rnd(3)"));
+ assert.deepEqual(G.exits(G.LEGACY),[[0,4],[4,4]]);
+ const adapter=fs.readFileSync(path.join(__dirname,"..","data","combat-arena-adapter.js"),"utf8");assert.ok(adapter.includes("exit:y===size-1&&(x===0||x===size-1)"));
+});
+test("every format: tiles inside board, unique centres, 2:1 tiles, hero on bottom edge",()=>{
+ for(const d of G.FORMATS){const seen=new Set(),t=G.tileSize(d);
+  assert.ok(Math.abs(t.width/t.height-200/185)<1e-9,"tile ratio constant -> 2:1 on the 2/1.08 board");
+  for(let y=0;y<d.height;y++)for(let x=0;x<d.width;x++){const p=G.project(d,x,y);
+   assert.ok(p.left-p.halfWidth>=-1e-9&&p.left+p.halfWidth<=100+1e-9,d.id+" x "+x+","+y);
+   assert.ok(p.top-p.halfHeight>=-1e-9&&p.top+p.halfHeight<=100+1e-9,d.id+" y "+x+","+y);
+   const k=p.left.toFixed(6)+"|"+p.top.toFixed(6);assert.ok(!seen.has(k),d.id+" overlap");seen.add(k)}
+  const [hx,hy]=G.heroStart(d);assert.ok(G.inBounds(d,hx,hy)&&hy===d.height-1);
+  for(const [x,y] of G.exits(d))assert.ok(G.inBounds(d,x,y));
+  assert.ok(G.terrainRows(d).every(y=>y>0&&y<d.height-1));
+  assert.ok(!G.inBounds(d,d.width,0)&&!G.inBounds(d,0,d.height)&&!G.inBounds(d,-1,0)&&!G.inBounds(d,0.5,0));
+ }
+});
+console.log(n+" arena geometry tests passed");
