@@ -164,3 +164,9 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - `tests/helpers/host.cjs`: gemeinsame Spielumgebung für Verhaltenstests (lädt Module in der Reihenfolge von `index.html`, deterministischer Zufall, `combat()` für einen fertigen Kampf).
 - Umgestellt: `combat-arena-geometry.cjs` prüft Projektion, Heldenstart, Geländereihen, Formatwahl, alte Saves und Gegnerstart jetzt am Verhalten (12 → 3 Textprüfungen, Rest ist Verdrahtung: CSS-Variablen, Skriptreihenfolge, keine GN-Reste); `combat-elevation.cjs` nutzt die gemeinsame Umgebung.
 - Nächster Schritt Monolith: `core.js` an den Abschnittsmarken in Dateien teilen (erfordert Entfernen der Block-Klammer, Prüfung auf Namenskollisionen mit `window`).
+
+### Welle E4 (08.12.2026, Claude) – Stichworte statt Glossar
+- Autorvorgabe: Der DM braucht nur Wetter, Licht und Umgebung als Stichworte und improvisiert den Rest. `combat-dm-rules.js` liefert dafür `keywords()` (Version 2); Glossar und `digest()` entfallen, die Schwere-Kategorien bleiben.
+- Das Kampffinale (`rules`) trägt jetzt die Tupel-Legende plus eine Zeile, z. B. „Stichworte: Umgebung: Kopfsteinpflaster, Kiste, Ölfass, Wasser, erhöhte Stellen · Licht: dunkel · Wetter: Regen · Verletzungen: Wache schwere Verletzung (Sturz über 2 Ebenen).“ Quellen: Bodenmaterial der Atmosphäre, Objekte auf dem Feld, `c.lighting.dark`, Wetter, Höhenkarte, Sturzaktionen.
+- Messung (gleicher Sturz-Kampf): `rules` 556 → 279 Zeichen (−50 %, grob −70 Token je Finale); keine Regelsprache mehr im Prompt.
+- Tests: `combat-dm-rules.cjs` prüft die Stichwortzeile (Inhalt, keine Regelbegriffe, Bereinigung von Trennzeichen), `combat-elevation.cjs` prüft Verletzung, Höhe und Licht im Finale. Combat-Suite grün (lokal nur Chromium, WebKit läuft in CI).

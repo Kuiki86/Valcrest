@@ -1,6 +1,6 @@
 /* Combat DM rule bundle (08.12.2026). One place that explains to the DM what the engine's confirmed combat data means.
-   It adds no mechanics: it only translates engine results (codes, levels, damage) into narrative categories and a compact,
-   situation-dependent glossary. Rule freeze: new combat mechanics are not added here. */
+   It adds no mechanics: it only translates engine results (damage) into narrative categories and builds a short
+   keyword line (surroundings, light, weather, injuries) from which the DM improvises. Rule freeze: new combat mechanics are not added here. */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory(require("./combat-balance.js"));else root.ValcrestCombatDMRules=factory(root.ValcrestCombatBalance);})(typeof globalThis!=="undefined"?globalThis:this,function(B){
 "use strict";
 const f=Object.freeze;
@@ -13,28 +13,18 @@ function severity(damage,maxHp,hpAfter){
  const r=d/m;return SEVERITY.find(s=>r<=s.upTo)||SEVERITY[SEVERITY.length-1];
 }
 const RESULT_LABEL=f(Object.fromEntries([...SEVERITY.map(s=>[s.key,s.label]),[FATAL.key,FATAL.label]]));
-/* Glossary entries; only those relevant to the current combat are sent. */
-const GLOSSARY=f({
- tuple:"actions: [Art, Name, Element, Ziel, Ergebnis, Angriffsmodus, optional Spezialfähigkeit]; environment: k=Ereigniscode, o=Objekt, p=Feld, st=Zustand, t=Ziel, s=Status.",
- fall:"Art fall = Sturz über eine Kante; Ergebnis scratch=Kratzer, light=leichte Verletzung, moderate=mittlere, severe=schwere Verletzung, fatal=tödlich. Erzähle genau diese Schwere, keine schwerere oder leichtere.",
- height:"Das Kampffeld hat Höhenstufen 0 bis 2 (Boden, Podest, hohes Podest), verbunden durch Treppen, Rampen oder Leitern. Wer höher steht, hat Überblick; Kanten ohne Übergang sind Abgründe.",
- objects:"Kisten, Fässer und andere Objekte sind Teil des Schlachtfelds: sie geben Deckung, können brechen, brennen oder umgestoßen werden. Nur bestätigte Zustände erzählen.",
- water:"Wasserflächen bremsen und durchnässen; gefrorenes Wasser ist Eis.",
- oil:"Ölfässer und Öllachen können bei Feuer explodieren oder brennen, aber nur, wenn ein Ereignis das bestätigt.",
- dark:"Teile des Felds liegen im Dunkeln; Sicht und Zielen sind dort erschwert.",
- weather:"Das Wetter wirkt auf den Kampf (z. B. Regen, Wind, Gewitter); nur die bestätigten Folgen erzählen."
-});
-/* Pick the glossary lines that matter for this combat (compact: unused rules never reach the DM). */
-function digest({actions=[],arena=null,grid=null,weather=null,dark=false}={}){
- const keys=["tuple"];const objs=Array.isArray(arena?.objects)?arena.objects:[];
- if(actions.some(a=>(Array.isArray(a)?a[0]:a?.kind)==="fall"))keys.push("fall");
- if(grid?.z&&Object.keys(grid.z).length)keys.push("height");
- if(objs.some(o=>o&&o.objectId!=="water"&&o.objectId!=="oil"))keys.push("objects");
- if(objs.some(o=>o?.objectId==="water"))keys.push("water");
- if(objs.some(o=>o?.objectId==="oil"||(o?.objectId==="barrel"&&o.contents==="oil")))keys.push("oil");
- if(dark)keys.push("dark");
- if(weather)keys.push("weather");
- return keys.map(k=>GLOSSARY[k]).join(" ");
+/* Keyword line (08.12.2026, author): the DM only needs weather, light and surroundings as cues and improvises the
+   story in context. Confirmed injuries are named by category so the DM tells exactly that severity. */
+const GROUND=f({cobble:"Kopfsteinpflaster",marble:"Marmorboden",arcaneStone:"Runenstein",metal:"Metallplatten",mud:"Schlamm",dock:"Hafensteg",grass:"Gras",sewer:"Kanalziegel",earth:"festgetretene Erde",wood:"Holzdielen",rock:"Fels",tile:"Fliesen"});
+const clean=v=>String(v??"").replace(/[\u0000-\u001f\u007f;·]/g," ").replace(/\s+/g," ").trim().slice(0,60);
+function keywords({ground=null,objects=[],dark=false,weather=null,height=false,injuries=[]}={}){
+ const parts=[];const objs=[...new Set(objects.map(clean).filter(Boolean))].slice(0,8);
+ const env=[GROUND[ground]||"",...objs].filter(Boolean);if(env.length)parts.push("Umgebung: "+env.join(", ")+(height?", erhöhte Stellen":""));else if(height)parts.push("Umgebung: erhöhte Stellen");
+ parts.push("Licht: "+(dark?"dunkel":"hell"));
+ if(weather)parts.push("Wetter: "+clean(weather));
+ const inj=injuries.filter(i=>i&&i.target&&RESULT_LABEL[i.result]).slice(0,6).map(i=>clean(i.target)+" "+RESULT_LABEL[i.result]+(i.cause?" ("+clean(i.cause)+")":""));
+ if(inj.length)parts.push("Verletzungen: "+inj.join(", "));
+ return "Stichworte: "+parts.join(" · ")+".";
 }
-return f({version:1,SEVERITY,FATAL,RESULT_LABEL,GLOSSARY,severity,digest,maxLevel:B?.elevation?.maxLevel??2});
+return f({version:2,SEVERITY,FATAL,RESULT_LABEL,GROUND,severity,keywords,maxLevel:B?.elevation?.maxLevel??2});
 });
