@@ -111,3 +111,11 @@ Sturzschaden, Stoßen über Kanten, Levitation/Flug, Wasserabfluss, Rauchaufstie
 - Brett: Felder mit Stufe heller, Marke ▲1/▲2, „Höhe n“ in der Feldbeschreibung. Eigene Grafiken für Treppen, Rampen, Kanten fehlen.
 - Ohne `c.g.z` verhält sich alles wie vorher (Simulation 5×5 unverändert 38/22, 286 Runden).
 - Noch keine Arena erzeugt Höhen. Nächster Schritt: Höhen je Ortsprofil (z. B. Arena-Tribüne, Friedhof-Gruft, Marktpodest) festlegen und mit `sanitize` in `gInit` erzeugen.
+
+## 10. Nachbesserungen nach Review (08.12.2026)
+- **Balancetabelle** `data/combat-balance.js` (eingefroren): Formatwahl, große Außenorte, Startreihen, Zoom, Höhenstufen, Übergangskosten, Fernkampf +1, Zauber-Krit 5 %, Sturz W6, KI-Suchweite, Legacy-Deckung +2. Host und `combat-elevation.js` lesen nur noch dort.
+- **Zoom für große Arenen**: Bis 900 px Bildschirmbreite zeigt 8×8 einen vergrößerten Ausschnitt (Faktor 1,6) in einem scrollbaren Rahmen; Held wird zentriert, die Position bleibt über Neuzeichnen erhalten, Verschieben löst keine Aktion aus; Schalter ⤢/⤡ am Brett. Desktop zeigt das ganze Feld. 5×5 unverändert.
+- **KI und Höhe**: Fernkämpfer ohne erhöhte Position klettern zu einem erreichbaren höheren Feld (Suchweite 2 Bewegungspunkte) mit Abstand und Sichtlinie zum Helden, und schießen danach.
+- **Eine Deckungsregel**: Mit Combat-2-Arena entscheidet die Sichtlinienprüfung, ohne Arena die alte Regel (+2 RK neben Deckungsfeld). Nie beides. Die RK-Anzeige zeigt die alte Deckung nur noch, wenn sie tatsächlich gilt (vorher irreführend bei Combat-2-Arenen).
+- **Branch aktualisiert**: `main` (370 Commits) eingemischt; 5 Tests, die auf dem Branch schon vorher scheiterten, laufen wieder.
+- Offen: viele ältere Tests prüfen weiterhin Quelltext; die neuen Höhen-, Deckungs- und KI-Regeln sind zusätzlich mit Verhaltenstests an den echten Host-Funktionen abgesichert. Legacy-Gelände und Combat-2-Objekte bleiben zwei Datenquellen, aber mit einer eindeutigen Regel.

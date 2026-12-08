@@ -134,3 +134,10 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Entscheidungen: Sturz 1W6 je Ebene; Fernkampfzauber (nicht Berührung) +5 % Kritchance (von oben).
 - Umgesetzt: `gPush` bewegt nach unten mit Sturzschaden, nach oben gestoppt; Zauber-Trefferwurf mit natürlicher 20 von oben = Krit (trifft, doppelter Schaden am Hauptziel). `gSpellCritRange`.
 - Tests: `combat-elevation.cjs` 11/11, `combat-spell-sight.cjs` um Kritfälle erweitert; alle Combat-Node-Tests bestanden; Simulation 5×5 unverändert.
+
+### Welle E1 (08.12.2026, Claude) – Review-Nachbesserungen und Branch-Aktualisierung
+- Merge `main` → Branch (82f3159): 7 Token-Konflikte in `index.html` und 2 im Simulationstest gelöst; vorher scheiternde Tests (dm-v2-capture-prompts, dm-v2-shadow, r9-5-dm-shadow-host, r9-5-main-preservation, rc11-host-regression) grün. Zauberlicht: RC11-Vertrag für kampfweite Dunkelheit, 10 % nur für Arena-Dunkelheit.
+- Neu: `data/combat-balance.js`, Zoom großer Arenen, Fernkampf-KI mit Höhe, `gCoverPenalty`/`gLegacyCoverActive` (eine Deckungsregel, korrigierte RK-Anzeige).
+- Neu: `docs/COMBAT_VISUALS_2_PROMPTS.md` – Prompts für 36 Objekte und 12 Höhenmodule.
+- Tests: alle Node-Tests außer bekannten umgebungsabhängigen (dm-v40-* ohne Argumente, location-context auch auf main rot, WebKit lokal nicht installiert) bestanden; Browser Chromium Desktop/Mobil inkl. Zoom; Simulation 5×5 38/22, 8×8 47/13, keine Fehler.
+- Nächste Aufgabe: Sprites gemäß Prompt-Liste erzeugen und abnehmen; Höhenmodule verdrahten; Höhenprofile je Ort.
