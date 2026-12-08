@@ -326,8 +326,11 @@ function storyView(){const ents=S.log.map((e,i)=>{if(e.who==='you')return`<div c
  [vcWorkshopHere()?'tab:spells':null,'Zauberwerkstatt','⚗',1],
  [PROFS.some(p=>H().profs[p]&&profHere(p))||GATHER[S.loc]?'tab:craft':null,'Handwerk','⚒',1]
  ] )}${canSleep()?'':'<p class="small mute" style="margin:4px 0 0">Schlafen geht nur an einem sicheren Ort.</p>'}`}
- if(U.dmOk===false)ctl=`<p class="err small">Noch kein KI-Dungeonmaster eingerichtet. <button class="sm" data-a="dmxOpen">Jetzt einrichten</button></p>`+ctl;
- const st0=S.settings||{};return`${!S.combat?vcSceneBanner():''}${S.combat?'<details class="bt-story"><summary>Geschichte bis hierher</summary>':''}<div class="story fs-${st0.fs||'m'}${st0.lh?' lh':''}${st0.sans?' sans':''}">${ents||'<p class="mute">…</p>'}</div>${S.combat?'</details>':''}${ctl}`}
+ /* In combat the board and the actions come first so they fit one phone screen (audit 08.12.2026); story recap and
+    the DM setup notice follow below. */
+ const dmw=U.dmOk===false?`<p class="err small">Noch kein KI-Dungeonmaster eingerichtet. <button class="sm" data-a="dmxOpen">Jetzt einrichten</button></p>`:'';
+ const st0=S.settings||{},storyHtml=`${S.combat?'<details class="bt-story"><summary>Geschichte bis hierher</summary>':''}<div class="story fs-${st0.fs||'m'}${st0.lh?' lh':''}${st0.sans?' sans':''}">${ents||'<p class="mute">…</p>'}</div>${S.combat?'</details>':''}`;
+ return S.combat?`${ctl}${storyHtml}${dmw}`:`${vcSceneBanner()}${storyHtml}${dmw}${ctl}`}
 /*Z1*/function avRing(n){const v=S.npcs[n]||{rel:0};return v.rom?'#ff8fb1':v.rel<0?'var(--blood)':v.rel>=40?'var(--gold)':'var(--hex)'}
 function avZoomClose(){const o=document.getElementById('avz');if(o){o.remove();if(U.avzFocus&&document.contains(U.avzFocus))try{U.avzFocus.focus()}catch(e){}U.avzFocus=null}}
 function avZoom(n){const pu=portraitUrl(n);if(!pu)return false;avZoomClose();U.avzFocus=document.activeElement;const o=document.createElement('div');o.id='avz';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Porträt: '+n);

@@ -205,3 +205,12 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Treppe/Rampe (⇡) und Leiter (☷) werden am unteren Ende markiert, bis die Höhen-Grafiken H-001–H-012 da sind.
 - Autorwunsch: keine Namensschilder mehr an Objekten auf dem Feld. Antippen eines Feldes zeigt kurz Objekt(e) mit LP, Effekte, Höhe und Übergang („Fass · 8 LP“); Bewegen per Antippen funktioniert unverändert. Zustand „Intakt“ wird nicht mehr angezeigt.
 - Vorschau: `docs/combat2-hoehen-vorschau.png`, `docs/combat2-antippen.png`. Tests: Geometrie prüft angehobene Positionen, flache unverändert; Browser- und Node-Suite grün.
+
+### Welle U2 (08.12.2026, Claude) – Kampfbildschirm mobil (Audit, Autorentscheidungen)
+- Erzähl-Kasten unter „Fliehen“ war unlesbar (dunkle Schrift auf dunklem Filigran-Rahmen des UI-Skins): Schrift jetzt hell (`#btBox.bt-box`).
+- Im Kampf stehen Brett, Statuskarten, Aktionen und „Fliehen“ zuerst und passen auf 390×844 ohne Scrollen; „Geschichte bis hierher“ und der DM-Einrichtungshinweis folgen darunter. Hinweistext auf eine Zeile gekürzt.
+- Klartext statt Kürzel: „4 Felder entfernt“, „55 % Treffer · ~3 Schaden“, „Rüstung 12“ statt „RK 12“.
+- Objekte ohne Grafik (Laterne, Statue, Brunnen …) als kleines rundes Symbol statt Textkasten (`VC_C2_GLYPH`); Name per Antippen.
+- Legende: veraltete Sätze entfernt (Feldbeschriftungen, alte +2 RK, „Combat 2.0“), neuer Abschnitt „Höhen“ (erhöhtes Feld, Treppe/Rampe ⇡, Leiter ☷, Sturz).
+- Verdeckt eine Figur eine andere dahinter (z. B. vorne erhöht), wird die vordere durchscheinend (`.bt-cover`, Prüfung nach jeder Brettänderung).
+- Vorher/Nachher: `docs/combat2-ui-vorher-nachher.png`. Browser- und Node-Suite grün (lokal ohne WebKit).
