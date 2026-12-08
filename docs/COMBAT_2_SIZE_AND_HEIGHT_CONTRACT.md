@@ -104,9 +104,10 @@ Sturzschaden, Stoßen über Kanten, Levitation/Flug, Wasserabfluss, Rauchaufstie
 ## 9. Höhenregeln umgesetzt (08.12.2026)
 - Modul `data/combat-elevation.js`: Stufen je Feld in `c.g.z` (0–2), Übergänge in `c.g.links` (`treppe`, `rampe`, `leiter`), `sanitize` für Arena-Erzeugung.
 - Host: `gStepCost` in Heldenreichweite (`gReach`) und Gegnerbewegung (`gMoveEnemyToward`): Treppe/Rampe +1, Leiter beendet die Bewegung, Kante ohne Übergang und zwei Stufen nicht begehbar. Mehrfeldgegner nur auf ebenem Grund.
-- Fernkampf mit Waffe von mindestens einer Stufe über dem Ziel +1 auf Treffer, für Held und Gegner. Zauber unverändert (Entscheidung nennt Fernkampf; bei Bedarf erweitern).
+- Fernkampf mit Waffe von mindestens einer Stufe über dem Ziel +1 auf Treffer, für Held und Gegner.
+- Zauber (Entscheidung 08.12.2026): Fernkampfzauber (Geschoss, Strahl, Kegel; nicht Berührung) von mindestens einer Stufe über dem Ziel +5 % Kritchance. Zauber hatten bisher keine Krits; umgesetzt als natürliche 20 auf den Zaubertrefferwurf: trifft unabhängig von der RK und verdoppelt den Schaden am Hauptziel. Flächenzauber ohne Trefferwurf unverändert.
 - Sichtlinie: `combat-tactical.js` bekommt die Stufe je Feld (vorhandene Strahlprüfung, keine zweite Logik).
-- Stoß über eine Stufenkante wird gestoppt, ohne Schaden (Sturz nicht spezifiziert).
+- Sturz (Entscheidung 08.12.2026): 1W6 Schaden je Ebene. Ein Stoß nach unten über eine Kante bewegt das Ziel und verursacht den Sturzschaden; ein Stoß nach oben wird gestoppt.
 - Brett: Felder mit Stufe heller, Marke ▲1/▲2, „Höhe n“ in der Feldbeschreibung. Eigene Grafiken für Treppen, Rampen, Kanten fehlen.
 - Ohne `c.g.z` verhält sich alles wie vorher (Simulation 5×5 unverändert 38/22, 286 Runden).
 - Noch keine Arena erzeugt Höhen. Nächster Schritt: Höhen je Ortsprofil (z. B. Arena-Tribüne, Friedhof-Gruft, Marktpodest) festlegen und mit `sanitize` in `gInit` erzeugen.

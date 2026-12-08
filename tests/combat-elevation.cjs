@@ -20,7 +20,7 @@ test("ranged from at least one level above: +1",()=>{assert.equal(EV.highGround(
 test("sanitize drops invalid levels and connectors",()=>{const s=EV.sanitize({z:{"0,0":1,"9,9":1,"1,1":3,"2,2":-1,"1,0":2},links:[{a:[0,0],b:[0,1],k:"treppe"},{a:[0,0],b:[2,0],k:"treppe"},{a:[1,0],b:[0,1],k:"leiter"},{a:[0,0],b:[0,1],k:"seil"},{a:[1,0],b:[1,1],k:"leiter"}]},{width:5,height:5});assert.deepEqual(s.z,{"0,0":1,"1,0":2});assert.deepEqual(s.links,[{a:[0,0],b:[0,1],k:"treppe"}])});
 // Host harness (same extraction as rc11-combat-simulation.cjs)
 function host(){
- const html=fs.readFileSync(path.join(root,"index.html"),"utf8");let s=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].at(-1)[2];s=s.slice(0,s.indexOf("/* ============ Start ============ */"))+"\nreturn {newGame,startCombat,C,H,gReach,gMoveEnemyToward,gPush,gHigh,gLv,getState:()=>S,U,prepare:()=>{save=()=>{};render=()=>{};dm=()=>{};sfx=()=>{};toast=()=>{};U.sim=true;}};\n}";
+ const html=fs.readFileSync(path.join(root,"index.html"),"utf8");let s=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].at(-1)[2];s=s.slice(0,s.indexOf("/* ============ Start ============ */"))+"\nreturn {newGame,startCombat,C,H,gReach,gMoveEnemyToward,gPush,gHigh,gLv,gSpellCritRange,getState:()=>S,U,prepare:()=>{save=()=>{};render=()=>{};dm=()=>{};sfx=()=>{};toast=()=>{};U.sim=true;}};\n}";
  const noop=()=>{},window={addEventListener:noop},node={addEventListener:noop,style:{},classList:{add:noop,remove:noop,toggle:noop,contains:()=>false}},document={addEventListener:noop,querySelector:()=>node,getElementById:()=>node,querySelectorAll:()=>[],body:node,documentElement:{style:{setProperty:noop}}},storage={getItem:()=>null,setItem:noop,removeItem:noop};
  for(const f of ["rc11-rules.js","rc11-assets.js","sq.js","pz.js","combat-narration.js","combat-host-bridge.js","combat-arena-geometry.js","combat-elevation.js","combat-environment.js","combat-arena-adapter.js","combat-tactical.js","combat-elements.js","combat-reaction-bridge.js","combat-element-geometry.js","combat-hazards.js","combat-interactions.js","combat-interaction-bridge.js","combat-intent.js","combat-ai.js","combat-enemy-tactics.js","combat-dm-context.js","combat-creative-context.js"])new Function("window","globalThis",fs.readFileSync(path.join(root,"data",f),"utf8"))(window,window);
  let seed=7;const math=Object.create(Math);math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -47,9 +47,17 @@ test("host: enemy walks via stairs, not over edges",()=>{
  assert.ok(Math.max(Math.abs(c.en[0].x-2),Math.abs(c.en[0].y-3))<=1,"adjacent to hero");
  c.g.links=[];place(c.en[0],0,0);api.gMoveEnemyToward(c.en[0],6);assert.equal(api.gLv(c.en[0].x,c.en[0].y),0,"no connector: stays below");
 });
-test("host: push stops at a level change, ranged bonus from above",()=>{
- c.g.z={"2,1":1};c.g.links=[];c.g.h=[2,3];place(c.en[0],2,2);const hp=c.en[0].hp;api.gPush(c.en[0],1,"Test");assert.deepEqual([c.en[0].x,c.en[0].y],[2,2],"blocked by edge");assert.equal(c.en[0].hp,hp,"no invented fall damage");
+test("host: push up an edge stops, push down falls with 1W6 per level",()=>{
+ c.g.z={"2,1":1};c.g.links=[];c.g.h=[2,3];place(c.en[0],2,2);c.en[0].hp=c.en[0].max=500;api.gPush(c.en[0],1,"Test");assert.deepEqual([c.en[0].x,c.en[0].y],[2,2],"cannot be pushed up");assert.equal(c.en[0].hp,500,"no damage when blocked upward");
+ const falls=[];for(let i=0;i<200;i++){c.g.z={"2,2":2};place(c.en[0],2,2);c.en[0].hp=500;c.en[0].cond={};api.gPush(c.en[0],1,"Test");assert.deepEqual([c.en[0].x,c.en[0].y],[2,1],"pushed down two levels");falls.push(500-c.en[0].hp)}
+ assert.ok(falls.every(d=>d>=1),"fall always hurts");assert.ok(Math.max(...falls)>6,"2 levels = 2W6 (above 6 possible)");assert.ok(Math.min(...falls)<=12);
+ const one=[];for(let i=0;i<200;i++){c.g.z={"2,2":1};place(c.en[0],2,2);c.en[0].hp=500;c.en[0].cond={};api.gPush(c.en[0],1,"Test");one.push(500-c.en[0].hp)}
+ assert.ok(one.every(d=>d>=1)&&Math.max(...one)<=12,"1 level = 1W6 (resistances may modify)");
+});
+test("host: ranged bonus and spell crit chance from above",()=>{
+ c.g.h=[2,3];place(c.en[0],2,2);
  c.g.z={"2,3":1};assert.equal(api.gHigh([c.g.h],[[2,2]]),1);assert.equal(api.gHigh([[2,2]],[c.g.h]),0);
+ assert.equal(api.gSpellCritRange(c.en[0]),1,"+5 % from above");c.g.z={"2,2":1};assert.equal(api.gSpellCritRange(c.en[0]),0,"no bonus from below");c.g.z=undefined;assert.equal(api.gSpellCritRange(c.en[0]),0,"flat: no spell crits as before");
 });
 test("host wiring: weapon and enemy ranged attacks use the bonus, line of sight gets elevation",()=>{
  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
@@ -57,5 +65,7 @@ test("host wiring: weapon and enemy ranged attacks use the bonus, line of sight 
  assert.ok(html.includes("+(c.g&&e.ranged?gHigh(eCells(e),[c.g.h]):0);"));
  assert.ok(html.includes("tiles:c.g.z?a.tiles.map(t=>({...t,elevation:globalThis.ValcrestElevation?.level(c.g,t.x,t.y)||0})):a.tiles"));
  assert.ok(html.indexOf('src="data/combat-elevation.js"')>0);
+ assert.ok(html.includes("const spCrit=sp.form!=='beruehrung'&&nat>=21-gSpellCritRange(t0)"),"touch spells excluded");
+ assert.ok(html.includes("dealt+=impact(t0,roll()*pw*(spCrit?2:1),opt)"));
 });
 console.log(n+" elevation tests passed");

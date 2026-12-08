@@ -129,3 +129,8 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Höhenregeln umgesetzt: `data/combat-elevation.js` (neu), Host `gStepCost`, `gHigh`, `gLv`, Bewegung Held/Gegner, Stoß, Fernkampf +1 von oben, Sichtlinie mit Stufen, Stufenmarken auf dem Brett. Details: Vertrag Abschnitt 9.
 - Tests: `tests/combat-elevation.cjs` (neu, 10 Tests, Modul und echte Host-Funktionen), Browsertest um Stufenmarken erweitert; alle Combat-Node-Tests bestanden; Simulation 5×5 unverändert.
 - Höhen erscheinen noch in keiner Arena (nur Tests). Nächste Aufgabe: Höhenprofile je Ort (Entscheidung Autor) und Grafikmodule für Treppe/Rampe/Kante (Renderbrief).
+
+### Welle D4 (08.12.2026, Claude)
+- Entscheidungen: Sturz 1W6 je Ebene; Fernkampfzauber (nicht Berührung) +5 % Kritchance (von oben).
+- Umgesetzt: `gPush` bewegt nach unten mit Sturzschaden, nach oben gestoppt; Zauber-Trefferwurf mit natürlicher 20 von oben = Krit (trifft, doppelter Schaden am Hauptziel). `gSpellCritRange`.
+- Tests: `combat-elevation.cjs` 11/11, `combat-spell-sight.cjs` um Kritfälle erweitert; alle Combat-Node-Tests bestanden; Simulation 5×5 unverändert.
