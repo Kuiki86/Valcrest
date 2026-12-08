@@ -73,8 +73,9 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   else{assert.equal(z.on,false,"desktop shows the whole field");assert.equal(z.btn,true,"zoom available")}
   await page.evaluate(()=>window.__arenaTest.start(null));assert.equal((await page.evaluate(()=>window.__arenaTest.zoom())).btn,false,"5x5 has no zoom");
   // Ground material is visible (the UI skin used to force a turquoise tile background over every Combat 2 ground).
-  const gr=await page.evaluate(()=>{const gb=document.querySelector(".gb"),gt=document.querySelector(".gb-in > .gt:not(.mv):not(.tg)");return {atm:gb.classList.contains("vc-c2-ground"),base:getComputedStyle(gb).getPropertyValue("--c2-base").trim(),bg:getComputedStyle(gt).backgroundColor}});
-  if(gr.atm){const hex=gr.base.replace("#","");const rgb=`rgb(${parseInt(hex.slice(0,2),16)}, ${parseInt(hex.slice(2,4),16)}, ${parseInt(hex.slice(4,6),16)})`;assert.equal(gr.bg,rgb,"ground material visible")}
+  // Since 08.12.2026 the ground is drawn by the feathered floor layer (.gf); the field buttons above stay transparent.
+  const gr=await page.evaluate(()=>{const gb=document.querySelector(".gb"),gf=document.querySelector(".gb .gfloor .gf"),gt=document.querySelector(".gb-in > .gt:not(.mv):not(.tg):not(.gz-mod)");return {atm:gb.classList.contains("vc-c2-ground"),base:getComputedStyle(gb).getPropertyValue("--c2-base").trim(),bg:gf&&getComputedStyle(gf).backgroundColor,floorShown:gf&&getComputedStyle(gf.parentNode).display!=="none",tile:getComputedStyle(gt).backgroundColor,fields:document.querySelectorAll(".gb .gfloor .gf").length,cells:document.querySelectorAll(".gb-in > .gt").length}});
+  if(gr.atm){const hex=gr.base.replace("#","");const rgb=`rgb(${parseInt(hex.slice(0,2),16)}, ${parseInt(hex.slice(2,4),16)}, ${parseInt(hex.slice(4,6),16)})`;assert.equal(gr.bg,rgb,"ground material visible");assert.ok(gr.floorShown,"floor layer shown");assert.equal(gr.fields,gr.cells,"one floor patch per field");assert.equal(gr.tile,"rgba(0, 0, 0, 0)","field button transparent above the floor")}
   const ev=await page.evaluate(()=>window.__arenaTest.elev());assert.equal(ev.g1,1);assert.equal(ev.g2,1);assert.deepEqual(ev.marks.sort(),['▲1','▲2']);assert.equal(ev.label,true,'level in tile label');
   assert.deepEqual(errors,[]);await context.close();
  }}finally{await browser.close()}
