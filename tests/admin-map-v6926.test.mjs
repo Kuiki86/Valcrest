@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-const html=fs.readFileSync('index.html','utf8');
+import {createRequire} from 'node:module';
+// The game code lives in data/app/*.js; the helper returns the page with it inlined.
+const html=createRequire(import.meta.url)('./helpers/game-source.cjs').html();
 const read=p=>fs.readFileSync(p,'utf8');
 const start=html.indexOf('function vcAdminMapMode()');
 const end=html.indexOf('function mapView()',start);

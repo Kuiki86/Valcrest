@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..');
 const rules=fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8');
-const host=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const host=require('./helpers/game-source.cjs').html();
 const {ids,shopIds,lootIds}=require('./rc11-release-fixtures.cjs');
 function load(src){const scope={};vm.runInNewContext(src,scope);return scope.VC_RC11}
 const locked=load(rules),released=locked;

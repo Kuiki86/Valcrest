@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const src=fs.readFileSync(path.resolve(__dirname,'../../index.html'),'utf8');
+const src=require('../../tests/helpers/game-source.cjs').html();
 const start=src.indexOf('if(c&&src&&direct&&c.en.includes(src)&&EL11.includes(el)&&rc11BeforeShield>');
 const end=src.indexOf("if(c&&src&&direct&&c.en.includes(src)&&(!el||el==='phys')",start);
 assert.ok(start>=0&&end>start,'C05 host block');

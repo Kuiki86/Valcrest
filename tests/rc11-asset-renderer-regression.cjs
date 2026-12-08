@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const html=require('./helpers/game-source.cjs').html();
 const resolverSource=fs.readFileSync(path.join(root,'data/rc11-item-assets.js'),'utf8');
 const context={};
 vm.runInNewContext(resolverSource,context,{filename:'data/rc11-item-assets.js'});
@@ -17,7 +17,7 @@ let count=0;
 function check(name,fn){fn();count++;console.log('PASS '+name)}
 check('resolver script loads before gameplay script',()=>{
  const script=html.search(/<script\b[^>]*\bsrc="data\/rc11-item-assets\.js"[^>]*><\/script>/);
- const game=script+html.slice(script).search(/<script(?:\s+[^>]*)?>\s*\n\{/);
+ const game=script+html.slice(script).search(/<script data-vc-release-source>/);
  assert.ok(script>=0&&game>script);
 });
 check('every image path is a tracked local file',()=>{

@@ -1,0 +1,5 @@
+"use strict";
+const A=require("node:assert/strict"), H=require("../data/combat-hazards.js");
+const arena={zones:[{x:1,y:1,type:"fire",duration:2},{x:1,y:2,type:"fire",duration:2},{x:1,y:2,type:"electric",duration:1},{x:1,y:1,type:"ice",duration:2},{x:1,y:1,type:"shards",duration:1},{x:2,y:2,type:"smoke",duration:1},{x:3,y:2,type:"steam",duration:2},{x:4,y:4,type:"fire",duration:0}]};
+const before=JSON.stringify(arena);
+const z=H.exposure(arena,[{x:1,y:1},{x:1,y:2}]);A.equal(z.filter(v=>v.type==="fire").length,1);A.equal(z.find(v=>v.type==="fire").element,"feuer");A.equal(z.find(v=>v.type==="electric").element,"blitz");A.equal(z.reduce((n,v)=>n+(v.damage||0),0),5);A.equal(H.movement(arena,1,1),2);A.equal(H.movement(arena,0,0),0);A.equal(H.exposure(arena,[{x:4,y:4}]).length,0);A.equal(H.sightObjects(arena).length,2);A.ok(H.sightObjects(arena).every(o=>o.height===3));A.equal(JSON.stringify(arena),before);console.log("Hazard exposure, multi-cell deduplication, movement and concealment passed");

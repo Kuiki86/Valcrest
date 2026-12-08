@@ -4,7 +4,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const host=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const host=require('./helpers/game-source.cjs').html();
 let passed=0;
 const check=(name,fn)=>{fn();passed++;console.log('PASS '+name)};
 const must=(name,fragments)=>check(name,()=>{for(const fragment of fragments)assert.ok(host.includes(fragment),'Missing '+fragment)});

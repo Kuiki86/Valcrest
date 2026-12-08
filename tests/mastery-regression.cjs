@@ -80,7 +80,7 @@ test('invalid eligible definition rejects whole plan',()=>assert.equal(eventPlan
 console.log(count+' total mastery regressions passed');
 
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const host=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const host=require('./helpers/game-source.cjs').html();
 const start=host.indexOf('function tx(id,payload,fn,o)'),end=host.indexOf('// UI-Ereignis:',start);
 assert.ok(start>=0&&end>start);
 const source=host.slice(start,end).replace('const VC_MASTERY_DEFINITIONS=Object.freeze({});','const VC_MASTERY_DEFINITIONS=fixtureDefinitions;');

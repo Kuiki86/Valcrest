@@ -1,6 +1,6 @@
 // Regression: truncated or slightly broken DM answers must still yield a narration (no restart loop).
 const fs=require('fs'),path=require('path'),assert=require('assert');
-const s=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const s=require('./helpers/game-source.cjs').html();
 const i=s.indexOf('function repairJSON'),j=s.indexOf('function heroSheet');assert(i>0&&j>i,'repairJSON/parseJSON not found');
 const {parseJSON}=new Function(s.slice(i,j)+';return{parseJSON}')();
 const full=JSON.stringify({narration:'Du gehst. „Hallo“, sagt er.\n\nDann Stille.',options:[{text:'Antworten',check:null},{text:'Schleichen',check:{skill:'Heimlichkeit',dc:12}}],effects:{xp:5,flag:true,items:[]},mood:'ruhig',neben:null},null,1);

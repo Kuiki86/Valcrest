@@ -1,7 +1,7 @@
 // Deterministic armor rules and host wiring checks; not full combat acceptance.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../../data/rc11-rules.js'),'utf8'),ctx);
-const rc=ctx.VC_RC11,src=fs.readFileSync(path.resolve(__dirname,'../../index.html'),'utf8');
+const rc=ctx.VC_RC11,src=require('../../tests/helpers/game-source.cjs').html();
 const item=id=>({uid:id,def:'IX-'+id,placed:true});let count=0;
 function test(name,fn){fn();count++;console.log('PASS '+name)}
 test('B01 canonical AC and resistance',()=>{assert.equal(rc.lamellar.ac,4);assert.equal(rc.passiveEffects('IX-B01').elRes.phys,5)});

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'../..'),ctx={};
 vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'),ctx);
-const R=ctx.VC_RC11,src=fs.readFileSync(path.join(root,'index.html'),'utf8'),contracts=require('./rc11-wave3-contracts.json');
+const R=ctx.VC_RC11,src=require('../../tests/helpers/game-source.cjs').html(),contracts=require('./rc11-wave3-contracts.json');
 let count=0;function test(name,fn){fn();count++;console.log('PASS '+name)}
 const item=id=>({uid:id,def:'IX-'+id,placed:true});
 for(const c of contracts.items)test(c.id+' canonical contract',()=>{const d=R.get('IX-'+c.id);assert.equal(d.name,c.name);assert.equal(d.priceCopper,c.priceCopper);assert.equal(d.rarityIndex,c.rarity);assert.equal(JSON.stringify(d.rectangularFootprint),JSON.stringify(c.footprint));assert.equal(d.effects,c.contract)});

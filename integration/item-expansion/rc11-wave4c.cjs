@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'../..'),ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'),ctx);
-const R=ctx.VC_RC11,src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const R=ctx.VC_RC11,src=require('../../tests/helpers/game-source.cjs').html();
 let n=0;function test(name,fn){fn();n++;console.log('PASS '+name)}
 const it=(def,x,y,extra={})=>({def,uid:def+':'+x+':'+y,placed:true,x,y,cells:[[0,0]],...extra});
 const board=it('IX-D06',8,8,{cells:[[0,0],[1,0],[0,1],[1,1]]});

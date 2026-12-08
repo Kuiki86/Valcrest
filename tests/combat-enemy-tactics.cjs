@@ -1,0 +1,37 @@
+"use strict";
+const A=require("node:assert/strict"),E=require("../data/combat-environment.js"),B=require("../data/combat-enemy-tactics.js");
+const tiles=Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)}));const arena={tiles,objects:[E.instantiate("wall",2,2,"wall")],zones:[],terrain:{"2,2":"deckung"}};
+const grid={h:[4,2]},enemy={id:"e",x:0,y:2,hp:20,tier:"normal",ranged:true};const args={arena,grid,enemies:[enemy],enemy,heroHp:20,legalMove:()=>true};
+const before=JSON.stringify(args);const p=B.plan(args);A.ok(p&&p.type==="move","blocked archer finds alternate line");A.deepEqual(B.plan(args),p);A.equal(JSON.stringify(args),before);A.equal(B.plan({...args,legalMove:()=>false}),null);for(const extra of [{tier:"boss"},{charging:1},{summon:1},{sz:2},{hp:0}]){const e={...enemy,...extra};A.equal(B.plan({...args,enemy:e,enemies:[e]}),null);}
+A.equal(B.profile({role:"heiler"}),"mage");A.equal(B.profile({ranged:true}),"archer");A.equal(B.profile({}),"soldier");
+console.log("Enemy tactics: deterministic reposition, legal move gate and special unit exclusions passed");
+
+const L=require("../data/combat-lighting.js");
+A.equal(B.lightPreference({el:"schatten"}),"dark");
+A.equal(B.lightPreference({el:"licht"}),"light");
+A.equal(B.lightPreference({el:"schatten",lightPreference:"neutral"}),"neutral");
+const gen=E.instantiate("generator",1,2,"gen");
+const scene={tiles,objects:[gen],zones:[],terrain:{"1,2":"deckung"}};
+const shadow={...enemy,ranged:false,el:"schatten"};
+const opts={arena:scene,grid:{h:[4,4]},enemies:[shadow],enemy:shadow,heroHp:20,legalMove:()=>false,dark:true};
+const snapshot=JSON.stringify(scene);
+const sabotage=B.plan(opts);
+A.equal(sabotage?.action?.type,"sabotage");
+A.equal(sabotage.state.objects[0].disabled,true);
+A.equal(L.calculate(sabotage.state,{dark:true})["0,2"].level,0);
+A.equal(JSON.stringify(scene),snapshot);
+A.deepEqual(B.plan(opts),sabotage);
+A.equal(B.plan({...opts,dark:false}),null);
+const light={...shadow,el:"licht"};
+A.equal(B.plan({...opts,enemy:light,enemies:[light]}),null);
+A.equal(B.plan({...opts,arena:{...scene,objects:[{...gen,disabled:true}]}}),null);
+const prop={...E.instantiate("lantern",1,2,"prop"),lit:true};
+const moveScene={tiles,objects:[prop],zones:[],terrain:{}};
+const mover={...light,x:0,y:0};
+const moveOpts={...opts,arena:moveScene,enemy:mover,enemies:[mover],legalMove:(x,y)=>x===1&&y===1};
+const move=B.plan(moveOpts);
+A.equal(move?.reason,"lighting");
+A.deepEqual([move.x,move.y],[1,1]);
+A.equal(B.plan({...moveOpts,legalMove:()=>false}),null);
+A.equal(B.plan({...moveOpts,arena:{...moveScene,zones:[{x:1,y:1,type:"oil",duration:2}]}}),null);
+console.log("Enemy lighting preferences, sabotage, hazard and legal movement regression passed");

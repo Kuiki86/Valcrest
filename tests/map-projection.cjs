@@ -33,7 +33,7 @@ assert(!ui.render({'GIL-053':'visited'},{mature:true},{scope:'city',floor:-1}).i
 assert(!ui.render({'ARK-013':'rumored'},{},{scope:'ARK-010'}).includes('<g data-geo-pick="ARK-013"'));
 assert(ui.render({'ARK-013':'rumored'},{},{scope:'ARK-010'}).includes('data-geo-pick="ARK-013"'));
 assert(ui.render({'ARK-013':'visited'},{},{scope:'ARK-010',selected:'ARK-013',zoom:2}).includes('<strong>Turmbibliothek</strong>'));
-const host=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
+const host=require('./helpers/game-source.cjs').html(),sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 for(const name of ['map-ui.js','map-projection.js']){assert(host.includes(name));assert(sw.includes(name));}
 assert(host.includes('${geoExplorationPanel()}'));
 for(const m of host.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new Function(m[1]);

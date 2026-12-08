@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const host=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const host=require('./helpers/game-source.cjs').html();
 const root={};new Function('window',fs.readFileSync(path.join(__dirname,'../data/rc11-rules.js'),'utf8'))(root);
 const prices=['IX-A12','IX-B14','IX-B19','IX-A04','IX-B23'].map(id=>[id,root.VC_RC11.get(id).priceCopper]);
 const fight=host.match(/gold\+=\((dice\(1,6\)\*e\.L\*\(\{normal:1,elite:3,boss:8\}\[e\.tier\]\))\)\*50\+rnd\(50\)/);

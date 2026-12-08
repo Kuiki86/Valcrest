@@ -68,7 +68,7 @@ Stand 07.12.2026. Quelle der Bindungen: `integration/item-expansion/v1.5/05_erwe
 
 ## Offene Designentscheidungen
 
-- Keine Questzuordnung dokumentiert: IX-C01, IX-C03, IX-C16, IX-C25, IX-F04, IX-F08. Diese Gegenstände sind nur über Midnight Obscura erhältlich (sofern ihre Mechanik freigegeben ist), bis ein Questanker festgelegt wird.
+- Keine Questzuordnung dokumentiert: IX-C01, IX-C03, IX-C16, IX-C25, IX-F04, IX-F08. Autorentscheidung 08.12.2026: vorerst nur über Midnight Obscura, mit eigenem Wurf von 8 % pro Obscura-Nacht (einmal im Spielmonat, also etwa einmal im Spieljahr einer von ihnen); verankerte Gegenstände behalten dort ihre 2 %. IX-C01 bleibt gesperrt, bis seine Mechanik umgesetzt ist.
 - F01, F02, F07, F08: Primärweg ist ein bestimmter Boss (Eidbrecher-, Unterwelt-, Bergwächter-, Seelenboss). Diese Gegner gibt es im Host nicht; vergeben wird über die dokumentierte alternative Questauflösung. Die Bossbeute aus Welle F ist zurückgenommen.
 - Ort des Obscura: Ortsregister nennt Gildenring, der Erweiterungstext den Hafen-Zollhof. Umgesetzt nach Ortsregister.
 - Die Questregister (`QUEST_REGISTRY.json` usw.) liegen nicht im Repository (bekannte Lücke T4). Die Bindungen sind deshalb als eigene Tabelle in den RC11-Regeln geführt und nicht in die generierte `data/sq.js` geschrieben.

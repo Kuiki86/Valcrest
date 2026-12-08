@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const host=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const host=require('./helpers/game-source.cjs').html();
 function section(start,end){
  const a=host.indexOf(start),b=host.indexOf(end,a);
  assert.ok(a>=0&&b>a,'missing production section '+start);

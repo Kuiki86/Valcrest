@@ -22,15 +22,15 @@ for(const [r,c,flag] of cases){
 }
 assert.equal(m.summary().count,cases.length);const summary=m.summary();summary.totals.fake=10;assert(!m.summary().totals.fake);
 m.reset();assert.equal(m.summary().count,0);
-const html=fs.readFileSync('index.html','utf8');
+const html=require('./helpers/game-source.cjs').html();
 assert.equal((html.match(/<script\b[^>]*\bsrc="data\/dm-v2-shadow\.js"[^>]*><\/script>/g)||[]).length,1);
 assert.equal(html.split('let j=res.j;dmV2ShadowObserve(j,a);').length,2);
 assert(html.includes("localStorage.getItem('valcrest.dmV2.shadow')!=='1'"));
 console.log('Shadow diagnostics unit tests and static wiring assertions passed. No live engine replay or model calls.');
 
-assert(html.includes('if(U.busy)return;U.busy=true;try{await srtEnsure()}'));
+assert(/async function dm\(a\)\{if\(U\.busy\)return;.{0,400}?U\.busy=true;try\{await srtEnsure\(\)\}/.test(html),'dm busy guard before the first await');
 assert(html.includes('if(S!==dmRun||persistInit().revision!==dmRev)'));
-assert(html.includes('{response:j,action:a.kind||null},()=>{applyEffects(j,e,a)},{rev:dmRev}'));
+assert(/\{response:j,action:a\.kind\|\|null\},\(\)=>\{applyEffects\(j,e,a\)[^}]{0,200}\}\},\{rev:dmRev\}/.test(html),'applyEffects inside the revision-guarded transaction');
 const vm=require('node:vm');
 const start=html.indexOf('const SCHEMA=2,LEDMAX=200;');
 const end=html.indexOf('// UI-Ereignis:',start);

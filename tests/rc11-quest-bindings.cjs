@@ -3,7 +3,7 @@
 // keine Doppelvergabe, kein Händler/Zufallsloot, Midnight Obscura extrem selten.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..');
-const host=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const host=require('./helpers/game-source.cjs').html();
 const g={};new Function('window',fs.readFileSync(path.join(root,'data/rc11-rules.js'),'utf8'))(g);const R=g.VC_RC11;
 const {questOnly}=require('./rc11-release-fixtures.cjs');
 let n=0;const test=(name,fn)=>{fn();n++;console.log('PASS '+name)};
@@ -28,10 +28,16 @@ test('Wahl je Abschluss, nur freigegebene, ohne bereits beanspruchte oder besess
  assert.deepEqual(R.questRewardChoices('K04','gibtsnicht'),[]);
  for(const id of questOnly)if(!R.canAcquire(id))for(const q of ['M08','A03','A04','M06','G09','M07','G03','K06'])assert.ok(!R.questRewardChoices(q,R.questBinding(id).e||'x').includes(id),id+' gesperrt');
 });
-test('Obscura: Rate um 2 %, nie beanspruchte Gegenstände',()=>{
- let x=7;const rnd=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296);let hits=0;const N=200000;
- for(let i=0;i<N;i++){const id=R.obscuraPick({claimed:['IX-F01']},rnd);if(id){hits++;assert.notEqual(id,'IX-F01');assert.ok(R.canAcquire(id)&&R.isQuestExclusive(id))}}
- assert.ok(Math.abs(hits/N-R.OBSCURA_RATE)<.002,hits/N);
+test('Obscura: ankerlose Gegenstände 8 %, verankerte 2 %, nie beanspruchte',()=>{
+ let x=7;const rnd=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296);let orphan=0,anchored=0;const N=200000;
+ const orphans=['IX-C01','IX-C03','IX-C16','IX-C25','IX-F04','IX-F08'].filter(id=>R.canAcquire(id));
+ assert.ok(orphans.length>0);for(const id of orphans)assert.equal(R.questBinding(id).q,null,id+' ohne Questanker');
+ for(let i=0;i<N;i++){const id=R.obscuraPick({claimed:['IX-F01']},rnd);if(id){assert.notEqual(id,'IX-F01');assert.ok(R.canAcquire(id)&&R.isQuestExclusive(id));if(R.questBinding(id).q)anchored++;else orphan++}}
+ assert.ok(Math.abs(orphan/N-R.OBSCURA_ORPHAN_RATE)<.003,'orphan '+orphan/N);
+ assert.ok(Math.abs(anchored/N-(1-R.OBSCURA_ORPHAN_RATE)*R.OBSCURA_RATE)<.002,'anchored '+anchored/N);
+ // Alle ankerlosen schon vergeben: nur noch die 2-%-Rolle
+ let y=3;const r2=()=>((y=(Math.imul(y,1664525)+1013904223)>>>0)/4294967296);let h2=0;for(let i=0;i<N;i++)if(R.obscuraPick({claimed:orphans},r2))h2++;
+ assert.ok(Math.abs(h2/N-R.OBSCURA_RATE)<.002,h2/N);
  assert.equal(R.obscuraPick({claimed:questOnly},()=>0),null);
 });
 // Host-Logik isoliert ausführen

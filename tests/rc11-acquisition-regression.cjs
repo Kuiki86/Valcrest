@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const host=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),source=fs.readFileSync(path.join(__dirname,'../data/rc11-rules.js'),'utf8');
+const host=require('./helpers/game-source.cjs').html(),source=fs.readFileSync(path.join(__dirname,'../data/rc11-rules.js'),'utf8');
 const {ids,sortedIds,routes}=require('./rc11-release-fixtures.cjs');
 function load(s){const root={};new Function('window',s)(root);return root.VC_RC11}
 const locked=load(source);

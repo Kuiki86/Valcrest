@@ -1,0 +1,12 @@
+"use strict";
+const A=require("node:assert/strict"),E=require("../data/combat-environment.js"),B=require("../data/combat-reaction-bridge.js");
+const tiles=Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)}));
+const arena={tiles,objects:[E.instantiate("hay",2,2,"hay"),E.instantiate("crate",3,2,"crate"),E.instantiate("water",0,0,"water")],zones:[],terrain:{}};
+const before=JSON.stringify(arena);
+let r=B.react(arena,{element:"feuer",cells:[{x:2,y:2},{x:2,y:2}]});
+A.equal(r.events.filter(e=>e.type==="ignite").length,1);A.equal(r.arena.objects[0].state,"burning");A.equal(JSON.stringify(arena),before);
+let t=B.tick(r.arena);A.equal(t.arena.objects[1].state,"burning");t=B.tick(t.arena);A.equal(t.arena.objects[0].state,"ash");A.equal(t.arena.terrain["2,2"],undefined);
+r=B.react(arena,{element:"frost",cells:[{x:0,y:0}]});A.equal(r.arena.objects[2].state,"frozen");A.equal(r.arena.terrain["0,0"],undefined);
+r=B.react(arena,{element:"erde",cells:[{x:1,y:1}],occupied:[{x:1,y:1}]});A.ok(!r.arena.objects.some(o=>o.x===1&&o.y===1));
+r=B.react(arena,{element:"erde",cells:[{x:1,y:1}]});A.equal(r.arena.terrain["1,1"],"deckung");for(let i=0;i<3;i++)r=B.tick(r.arena);A.equal(r.arena.terrain["1,1"],undefined);
+console.log("Reaction bridge: ignition, spread, frost, occupancy, expiry passed");
