@@ -1,7 +1,7 @@
 "use strict";
 // Combat Visuals 2.0 asset pipeline in a real browser: approved manifest sprite (anchor/scale),
 // approved but missing file (fallback without mechanics change), legacy sprite unchanged.
-// The manifest override is test-only. Production: exactly the 18 sprites approved on 08.12.2026, each file loads.
+// The manifest override is test-only. Production: the 25 sprites approved on 08.12.2026 (18 objects, 7 Gossenhäuser), each file loads.
 const assert=require("node:assert/strict");
 const {chromium,webkit}=require("playwright");
 const SPRITE="/assets/kampfgelaende-wege/ux-cand-009.webp",MISSING="/assets/combat2/objects/__missing_test__.webp";
@@ -17,7 +17,7 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   await page.waitForFunction(()=>typeof vcTerrainVisual==="function"&&!!globalThis.ValcrestCombatAssets&&!!globalThis.ValcrestCombatVisual);
   // Production manifest: the 18 approved sprites, every file decodes; pending sprites are not requested.
   const ready=await page.evaluate(()=>ValcrestCombatAssets.entries.filter(e=>e.ready).map(e=>e.path));
-  assert.equal(ready.length,18);
+  assert.equal(ready.length,25,"18 objects (wave 1) + 7 Gossenhäuser");
   const loaded=await page.evaluate(paths=>Promise.all(paths.map(p=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth===624&&i.naturalHeight===624||[p,i.naturalWidth,i.naturalHeight]);i.onerror=()=>r(p);i.src=p;}))),ready);
   assert.deepEqual(loaded.filter(x=>x!==true),[],"approved sprites decode at 624x624");
   const res=await page.evaluate(({SPRITE,MISSING})=>{

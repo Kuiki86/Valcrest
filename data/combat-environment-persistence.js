@@ -19,7 +19,7 @@ if(!validLocation(arena?.locationId)||!Number.isInteger(arena.seed)||!Array.isAr
 const size=Math.max(...arena.tiles.map(t=>Math.max(t.x,t.y)))+1;
 if(!Number.isInteger(size)||size<3||size>30)return null;
 const seen=new Set(),objects=[];
-for(const o of arena.objects){const v=clean(o);if(!v||v.x>=size||v.y>=size||seen.has(v.instanceId))continue;seen.add(v.instanceId);objects.push(v);}
+for(const o of arena.objects){if(o?.scenery)continue;/* fixed scenery (Gossenhäuser) is placed per fight, not stored */const v=clean(o);if(!v||v.x>=size||v.y>=size||seen.has(v.instanceId))continue;seen.add(v.instanceId);objects.push(v);}
 const result={version:1,locationId:arena.locationId,seed:arena.seed,size,objects};
 if(Number.isFinite(now)&&now>=0){
 result.updatedAt=now;
