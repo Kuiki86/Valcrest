@@ -81,7 +81,8 @@ Sturzschaden, Stoßen über Kanten, Levitation/Flug, Wasserabfluss, Rauchaufstie
 3. Fernkampf von oben: +1 auf Treffer.
 4. Zuerst 8×8 nur für große Außenorte.
 
-Noch offen: Liste der großen Außenorte bestätigen; Gegnerstartreihen für 8×8 (heute Reihen 0–2 von oben, Abstand zum Helden 5–7 Felder).
+5. Große Außenorte (08.12.2026): Atmosphäre-Profile market, arena, forest, garden, farm, cemetery (derzeit 46 Orte; farm ohne Ort).
+6. Gegnerstart auf 8×8 relativ zum Helden: Nahkämpfer 3–4 Reihen entfernt, Fernkämpfer 5–6, Nachzügler 4–5. 5×5 unverändert.
 
 ## 6. Schritt B umgesetzt (08.12.2026)
 - `index.html`: `gDims/gW/gH` (Maße je Kampf aus `c.g.aw/ah`, fehlend = 5×5), `gArenaFormat` (5×5, Testüberschreibung), alle `GN`-Stellen ersetzt (Grenzen, Gelände, Gegnerplatzierung, MON-02, Flucht, Meisterschuss, Gewitterzone, Brett, Sprite-Ebene, Lichtkarte, Projektion). Felder und Figuren skalieren über CSS-Variablen `--gt-w/--gt-h/--gt-k` (5×5 ohne Variablen, Werte wie bisher). Arena-Adapter bekommt `size=gW()` (nur quadratische Formate in Gebrauch).
@@ -94,3 +95,8 @@ Noch offen: Liste der großen Außenorte bestätigen; Gegnerstartreihen für 8×
 | 8×8 (erzwungen) | 44 | 16 | 0 | 336 | 0 |
 
 8×8 ist technisch stabil, aber leichter und länger. Ursache vermutlich die Startreihen der Gegner. Vor Freischaltung festlegen.
+
+## 8. 8×8 auf dem Branch aktiv (08.12.2026)
+- `gArenaFormat(c)`: 8×8, wenn der Kampfort (aus `S.scene.ort`) ein großes Außenprofil hat; Duelle, Visionen, Simulationen und alle anderen Orte 5×5. Testschalter `VC_C2_FORCE_ARENA` bleibt.
+- Gespeicherte Ortsumgebungen anderer Größe werden nicht wiederhergestellt; der Kampf startet frisch und überschreibt den Ortsstand danach.
+- Simulation 60 erweitert: 5×5 unverändert 38/22, 286 Runden. 8×8 mit relativen Startreihen 47/13, 335 Runden; Diagnose mit sehr nahem Start 43/17. 8×8 bleibt also leichter, unabhängig vom Startabstand. Wahrscheinliche Ursache: mehr Platz, weniger Gelände je Feld (4 Geländefelder auf 64 statt 25), weniger Gegner gleichzeitig am Helden. Ausgleich (mehr Gelände/Objekte, mehr Gegner) ist eine offene Balance-Entscheidung.

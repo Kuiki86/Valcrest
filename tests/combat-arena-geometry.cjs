@@ -37,11 +37,14 @@ test("every format: tiles inside board, unique centres, 2:1 tiles, hero on botto
   assert.ok(!G.inBounds(d,d.width,0)&&!G.inBounds(d,0,d.height)&&!G.inBounds(d,-1,0)&&!G.inBounds(d,0.5,0));
  }
 });
-test("host stays 5x5 unless a format is forced; old grids without size read as 5x5",()=>{
+test("host format choice: 5x5 by default, 8x8 for large outdoor places; old grids read as 5x5",()=>{
  assert.ok(host.includes("A.dims(g&&g.aw?{width:g.aw,height:g.ah}:null)"));
- assert.ok(host.includes("return A?A.LEGACY:{width:GN,height:GN}"),"default format must stay 5x5");
+ assert.ok(host.includes("const C2_LARGE_OUTDOOR=new Set(['market','arena','forest','garden','farm','cemetery'])"),"8x8 only for large outdoor profiles");
+ assert.ok(host.includes("if(!c||c.duel||c.rc11Vision||U.sim)return A.LEGACY"),"duels, visions and simulations stay 5x5");
+ assert.ok(host.includes("rowsNear=legacy?[2,1]:[hy-3,hy-4],rowsRanged=legacy?[0]:[hy-5,hy-6]"),"enemy rows relative to hero (author decision)");
+ assert.ok(host.includes("(S.combatEnvironment[place.id]?.size??5)===gW()"),"stored environments of another size are not restored");
  assert.ok(host.includes("if(AW!==5||AH!==5){c.g.aw=AW;c.g.ah=AH}"),"5x5 grids keep their old shape (no new fields)");
- assert.ok(!/\bGN\b/.test(host.replace(/const GN=5,/,"").replace(/width:GN,height:GN(,id:GN\+'x'\+GN)?/g,"")),"no remaining GN uses outside the 5x5 fallback");
+ assert.ok(!/\bGN\b/.test(host.replace(/const GN=5,/,"").replace(/\{width:GN,height:GN(,id:GN\+'x'\+GN)?\}/g,"")),"no remaining GN uses outside the 5x5 fallback");
  assert.ok(host.indexOf('src="data/combat-arena-geometry.js"')>0&&host.indexOf('src="data/combat-arena-geometry.js"')<host.indexOf('src="data/combat-environment.js"'));
 });
 console.log(n+" arena geometry tests passed");

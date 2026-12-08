@@ -7,9 +7,9 @@ const host=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
 const end="\n}\n\n</script>\n</body>\n</html>";
 assert.ok(host.includes(end),"game scope terminator changed");
 const hook=`window.__arenaTest={
-start(fmt){globalThis.VC_C2_FORCE_ARENA=fmt||null;dm=()=>{};tutOpen=()=>{};
+start(fmt,ort){globalThis.VC_C2_FORCE_ARENA=fmt||null;dm=()=>{};tutOpen=()=>{};
  newGame({name:'ArenaTest',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
- S.loc='gildenring';U.view='story';startCombat([{name:'Wache',level:1,tier:'normal'},{name:'Schütze',level:1,tier:'normal',ranged:true},{name:'Hauptmann',level:2,tier:'boss'}]);
+ S.loc='gildenring';if(ort)S.scene={...(S.scene||{}),ort};U.view='story';startCombat([{name:'Wache',level:1,tier:'normal'},{name:'Schütze',level:1,tier:'normal',ranged:true},{name:'Hauptmann',level:2,tier:'boss'}]);
  globalThis.VC_C2_FORCE_ARENA=null;render();const c=S.combat;
  return {aw:c.g.aw??null,ah:c.g.ah??null,hero:c.g.h,cp:c.g.cp||null,en:c.en.map(e=>[e.x,e.y,e.sz||1]),terrain:Object.keys(c.g.t),objects:(c.g.combat2?.objects||[]).map(o=>[o.x,o.y]),tiles:c.g.combat2?.tiles?.length??null};
 },
@@ -28,6 +28,10 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
   await page.goto("http://127.0.0.1:8765/index.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>typeof window.__arenaTest?.start==="function"&&!!globalThis.ValcrestArenaGeometry);
+  // Format choice by location profile: market (GIL-001, public) -> 8x8.
+  const auto=await page.evaluate(()=>window.__arenaTest.start(null,"Großer Platz des Handels"));
+  assert.equal(auto.aw,8,"large outdoor place selects 8x8");assert.equal(auto.ah,8);
+  assert.ok(auto.en.every(([x,y,z])=>y+z<=8&&y<=7-2),"enemies start away from hero row");
   for(const fmt of [null,{width:8,height:8}]){
    const W=fmt?fmt.width:5,H=fmt?fmt.height:5;
    const r=await page.evaluate(f=>window.__arenaTest.start(f),fmt);

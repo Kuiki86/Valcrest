@@ -116,3 +116,10 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - 5×5: Simulationsausgabe byte-identisch mit dem Stand vor Schritt B (2e7fd2a): 38 Siege, 22 Niederlagen, 0 Timeouts, 286 Runden.
 - 8×8 (erzwungen): 44 Siege, 16 Niederlagen, 0 Timeouts, 336 Runden, keine Fehler/Warnungen. Kämpfe dauern ~17 % länger und sind leichter, vermutlich weil Gegner in Reihe 0–2 starten (5–7 Felder vom Helden) und Nahkämpfer länger anlaufen.
 - Offene Entscheidung vor Freischaltung: Gegnerstartreihen für 8×8 (z. B. relativ zum Helden statt vom oberen Rand) und Liste großer Außenorte.
+
+### Welle C2 (08.12.2026, Claude)
+- Entscheidungen des Autors umgesetzt: 8×8 für große Außenorte (Profile market, arena, forest, garden, farm, cemetery), Gegnerstart relativ zum Helden (Nahkampf 3–4, Fernkampf 5–6 Reihen).
+- `index.html`: `gCombatPlace()` (gemeinsam für Formatwahl und Arena-Adapter), `gArenaFormat(c)`, relative Startreihen, Persistenz nur bei gleicher Größe.
+- Tests: Browsertest prüft Marktplatz → 8×8; Geometrietest prüft Verdrahtung; alle Combat-Node-Tests, Simulation 5×5 und 8×8 bestanden.
+- Befund: 8×8 ist leichter (47/13 gegen 38/22), auch mit nahem Start. Balance-Entscheidung offen (siehe Vertrag Abschnitt 8).
+- Nicht in main, nicht live.
