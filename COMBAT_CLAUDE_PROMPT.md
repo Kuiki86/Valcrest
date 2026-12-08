@@ -103,3 +103,10 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Tests lokal: `combat-arena-geometry.cjs` 5/5; übrige Combat-Tests unverändert (keine Host-Änderung).
 - Offene Entscheidungen (Nutzer): Höhenstufen 0–3 und Treppenkosten, Leiterregel, Höhenvorteil Fernkampf, Formatzuordnung je Ort.
 - Nächste Aufgabe nach Freigabe: Schritt B (Host liest Maße aus dem Modul, 5×5 unverändert), dann Regression C.
+
+### Welle D2 (08.12.2026, Claude)
+- Entscheidungen des Autors: Höhen 0–2, Treppe +1, Leiter beendet Bewegung (Angriff erlaubt), Fernkampf von oben +1 Treffer, zuerst 8×8 nur große Außenorte. Eingetragen in `docs/COMBAT_2_SIZE_AND_HEIGHT_CONTRACT.md`.
+- Schritt B umgesetzt: Host liest Arenamaße pro Kampf (`c.g.aw/ah`, alt = 5×5), alle `GN`-Annahmen ersetzt, Feld-/Figurengröße skaliert; Standard bleibt 5×5 (`gArenaFormat`), 8×8 nur per Testschalter `VC_C2_FORCE_ARENA`.
+- Tests: `combat-arena-geometry.cjs` 6/6 (inkl. Host-Verdrahtung, kein `GN` mehr außerhalb des Fallbacks), neuer `tests/combat-arena-format-browser.cjs` (echter Kampf 5×5 und 8×8: Felderzahl, Grenzen, keine Überlappung, Figurengröße, Bewegungsklick, Speichern/Neuladen mit Format) Chromium Desktop/Mobil bestanden; alle Combat-Node-Tests und Simulation 60 erweitert bestanden; WebKit über CI.
+- Gefundener und behobener Fehler: Figuren-Skalierungsfaktor war doppelt so groß.
+- Nächste Aufgabe: Regression C (Simulation mit 8×8, Gegnerreihen, Fluchtkanten, Mehrfeldboss), dann Liste großer Außenorte bestätigen und 8×8 freischalten; danach Höhenimplementierung.

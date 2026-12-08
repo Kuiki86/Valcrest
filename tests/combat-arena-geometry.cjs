@@ -14,13 +14,13 @@ test("only documented formats accepted",()=>{
 });
 test("5x5 projection equals host gPos and light map",()=>{
  assert.ok(host.includes("left:${50+(cx-cy)*10}%;top:${(cx+cy)*9.25+9.25}%"),"host gPos formula changed");
- assert.ok(host.includes("cx=50+(x-y)*10,cy=(x+y)*9.25+9.25"),"host light map formula changed");
+ assert.ok(host.includes("{left:50+(x-y)*10,top:(x+y)*9.25+9.25,halfWidth:10,halfHeight:9.25}"),"host light map 5x5 path changed");
  const d=G.LEGACY;for(let y=0;y<5;y++)for(let x=0;x<5;x++){const p=G.project(d,x,y);assert.ok(Math.abs(p.left-(50+(x-y)*10))<1e-9);assert.ok(Math.abs(p.top-((x+y)*9.25+9.25))<1e-9);assert.equal(p.halfWidth,10);assert.equal(p.halfHeight,9.25)}
- assert.deepEqual(G.tileSize(d),{width:20,height:18.5});assert.ok(host.includes(".gt{position:absolute;width:20%;height:18.5%"));
+ assert.deepEqual(G.tileSize(d),{width:20,height:18.5});assert.ok(host.includes(".gt{position:absolute;width:var(--gt-w,20%);height:var(--gt-h,18.5%)"));
 });
 test("5x5 spawn, terrain rows and exits equal host and adapter",()=>{
- assert.deepEqual(G.heroStart(G.LEGACY),[2,4]);assert.ok(host.includes("c.g={h:[2,4],t:{}}"));
- assert.deepEqual(G.terrainRows(G.LEGACY),[1,2,3]);assert.ok(host.includes("y=1+rnd(3)"));
+ assert.deepEqual(G.heroStart(G.LEGACY),[2,4]);assert.ok(host.includes("heroStart(fmt):[2,4]")&&host.includes("c.g={h:HS.slice(),t:{}}"));
+ assert.deepEqual(G.terrainRows(G.LEGACY),[1,2,3]);assert.ok(host.includes("y=1+rnd(AH-2)"),"terrain rows from format (5x5: 1+rnd(3))");
  assert.deepEqual(G.exits(G.LEGACY),[[0,4],[4,4]]);
  const adapter=fs.readFileSync(path.join(__dirname,"..","data","combat-arena-adapter.js"),"utf8");assert.ok(adapter.includes("exit:y===size-1&&(x===0||x===size-1)"));
 });
@@ -36,5 +36,12 @@ test("every format: tiles inside board, unique centres, 2:1 tiles, hero on botto
   assert.ok(G.terrainRows(d).every(y=>y>0&&y<d.height-1));
   assert.ok(!G.inBounds(d,d.width,0)&&!G.inBounds(d,0,d.height)&&!G.inBounds(d,-1,0)&&!G.inBounds(d,0.5,0));
  }
+});
+test("host stays 5x5 unless a format is forced; old grids without size read as 5x5",()=>{
+ assert.ok(host.includes("A.dims(g&&g.aw?{width:g.aw,height:g.ah}:null)"));
+ assert.ok(host.includes("return A?A.LEGACY:{width:GN,height:GN}"),"default format must stay 5x5");
+ assert.ok(host.includes("if(AW!==5||AH!==5){c.g.aw=AW;c.g.ah=AH}"),"5x5 grids keep their old shape (no new fields)");
+ assert.ok(!/\bGN\b/.test(host.replace(/const GN=5,/,"").replace(/width:GN,height:GN(,id:GN\+'x'\+GN)?/g,"")),"no remaining GN uses outside the 5x5 fallback");
+ assert.ok(host.indexOf('src="data/combat-arena-geometry.js"')>0&&host.indexOf('src="data/combat-arena-geometry.js"')<host.indexOf('src="data/combat-environment.js"'));
 });
 console.log(n+" arena geometry tests passed");

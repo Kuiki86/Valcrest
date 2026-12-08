@@ -1,6 +1,6 @@
 # Combat 2.0 – Größen- und Höhenvertrag (Vertical Warfare, Schritt A und D)
 
-Status 08.12.2026: **Entwurf zur Freigabe.** Nichts davon ist im Spiel aktiv. Werte mit „Vorschlag“ sind unbestätigt und werden erst nach Freigabe und Regression festgeschrieben. Grundlage: `docs/COMBAT_2_VERTICAL_WARFARE.md`.
+Status 08.12.2026: Größenvertrag im Host verdrahtet (Schritt B, alle Kämpfe weiter 5×5). Höhenregeln nach Entscheidung des Autors (Abschnitt 5) festgelegt, aber noch nicht implementiert. Werte mit „Vorschlag“ sind unbestätigt und werden erst nach Freigabe und Regression festgeschrieben. Grundlage: `docs/COMBAT_2_VERTICAL_WARFARE.md`.
 
 ## 1. Größen-Audit (Ist-Stand Branch `combat/2.0-environment-core`)
 
@@ -32,13 +32,13 @@ Umgesetzt als reines Modul `data/combat-arena-geometry.js` (noch nicht im Host v
 - Alte Spielstände und Arenen ohne Maße gelten als 5×5. Keine globale Umschaltung von `GN`.
 - Projektion: `n=Breite+Höhe`, `left=(x−y+Höhe)·100/n %`, `top=(x+y+1)·92,5/n %`, Feld `200/n % × 185/n %`. Für 5×5 exakt die heutigen Werte; Bühne bleibt 2/1,08, Felder bleiben 2:1.
 - Heldenstart unten Mitte `[⌊(B−1)/2⌋, H−1]`, Geländereihen `1…H−2`, Ausgänge untere Ecken. Für 5×5 identisch mit heute.
-- Formatwahl deterministisch aus Ortsprofil und Begegnung, nie durch die KI. Zuordnungstabelle: **offen**.
+- Formatwahl deterministisch aus Ortsprofil und Begegnung, nie durch die KI. Entschieden: zuerst 8×8 nur für große Außenorte, alles andere 5×5. Vorschlag für „große Außenorte“ über die Atmosphäre-Profile: market, forest, farm, cemetery, garden, arena (Bestätigung offen). Bis zur Freigabe nach Regression C bleibt `gArenaFormat()` 5×5; Tests erzwingen 8×8 über `VC_C2_FORCE_ARENA`.
 - 8×8 wird erst Standard nach Regression (Schritt C) und deiner Freigabe.
 
 ## 3. Höhenvertrag (Vorschlag)
 
 ### 3.1 Datenmodell
-- Jedes Feld hat `elevation` als ganze Stufe 0–3 (Vorschlag), Standard 0. `combat-tactical.js` liest `tile.elevation` bereits; Augenhöhe dort +1,5.
+- Jedes Feld hat `elevation` als ganze Stufe 0–2 (entschieden), Standard 0. `combat-tactical.js` liest `tile.elevation` bereits; Augenhöhe dort +1,5.
 - Brücken/Balkone mit begehbarem Untergrund erst später als Knoten `(x,y,z)`; bis dahin eine Höhe je Feld.
 - Übergänge als Kanten zwischen Nachbarfeldern: `treppe`, `rampe`, `leiter`. Ohne Übergang ist ein Höhenunterschied ≥1 eine Kante (nicht begehbar).
 
@@ -46,15 +46,15 @@ Umgesetzt als reines Modul `data/combat-arena-geometry.js` (noch nicht im Host v
 | Regel | Vorschlag |
 |---|---|
 | Gleiche Höhe | Kosten wie heute (Wasser doppelt) |
-| Treppe/Rampe, ±1 Stufe | +1 Bewegungspunkt |
-| Leiter, ±1 Stufe | gesamte restliche Bewegung, nicht im selben Zug angreifen? **offen** |
+| Treppe/Rampe, ±1 Stufe | +1 Bewegungspunkt (entschieden) |
+| Leiter, ±1 Stufe | beendet die Bewegung; Angriff/Aktion bleibt erlaubt (entschieden) |
 | Kante ohne Übergang | nicht begehbar; Hinunterspringen nur als eigene Aktion (siehe Sturz) |
 | Mehrfeldgegner (2×2) | alle belegten Felder müssen gleiche Höhe haben |
 
 ### 3.3 Sicht, Deckung, Reichweite
 - Sichtlinie und Deckung über die vorhandene Strahlprüfung in `combat-tactical.js` (Augenhöhe + `elevation`, Objekthöhen). Keine zweite Sichtlinienlogik.
 - Kante als Sichthindernis: ein höher liegendes Feld zwischen zwei tieferen blockiert wie ein Objekt mit Höhe = Stufendifferenz (Vorschlag).
-- Höhenvorteil Fernkampf: **offen** (Vorschlag zur Diskussion: +1 Reichweite oder +1 Treffer ab 1 Stufe darüber, nicht beides).
+- Höhenvorteil Fernkampf: +1 auf Treffer, wenn der Schütze mindestens 1 Stufe über dem Ziel steht (entschieden). Keine Reichweitenänderung.
 - Nahkampf über eine Kante nur bei Höhenunterschied ≤1 (Vorschlag).
 - Reichweite bleibt Chebyshev in der Ebene; Höhe zählt nicht zur Distanz (Vorschlag, einfach und lesbar).
 
@@ -75,8 +75,14 @@ Sturzschaden, Stoßen über Kanten, Levitation/Flug, Wasserabfluss, Rauchaufstie
 3. D-Umsetzung: `elevation` in Arena-Erzeugung und Bewegung, Übergänge, Kanten-Sichtlinie.
 4. E: Taktikregeln und Grafikmodule nach freigegebenen Zahlen.
 
-## 5. Entscheidungen, die ich von dir brauche
-1. Höhenstufen 0–3 und Bewegung +1 für Treppe/Rampe: so übernehmen?
-2. Leiter: kostet die restliche Bewegung; darf man danach noch angreifen?
-3. Höhenvorteil Fernkampf: +1 Reichweite, +1 Treffer oder nichts?
-4. Welche Orte bekommen welches Format (oder erst nur 8×8 für große Außenorte)?
+## 5. Entscheidungen des Autors (08.12.2026)
+1. Höhenstufen 0–2, Treppe/Rampe +1 Bewegung.
+2. Leiter beendet die Bewegung, Angriff bleibt erlaubt.
+3. Fernkampf von oben: +1 auf Treffer.
+4. Zuerst 8×8 nur für große Außenorte.
+
+Noch offen: Liste der großen Außenorte bestätigen; Gegnerstartreihen für 8×8 (heute Reihen 0–2 von oben, Abstand zum Helden 5–7 Felder).
+
+## 6. Schritt B umgesetzt (08.12.2026)
+- `index.html`: `gDims/gW/gH` (Maße je Kampf aus `c.g.aw/ah`, fehlend = 5×5), `gArenaFormat` (5×5, Testüberschreibung), alle `GN`-Stellen ersetzt (Grenzen, Gelände, Gegnerplatzierung, MON-02, Flucht, Meisterschuss, Gewitterzone, Brett, Sprite-Ebene, Lichtkarte, Projektion). Felder und Figuren skalieren über CSS-Variablen `--gt-w/--gt-h/--gt-k` (5×5 ohne Variablen, Werte wie bisher). Arena-Adapter bekommt `size=gW()` (nur quadratische Formate in Gebrauch).
+- 5×5-Kämpfe speichern keine neuen Felder; Zufallsfolge der Geländeplatzierung identisch.

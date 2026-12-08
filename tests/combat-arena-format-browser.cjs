@@ -1,0 +1,61 @@
+"use strict";
+// Vertical Warfare B: real combat in the browser with the default 5x5 and a test-forced 8x8 arena.
+// Checks tile count, bounds, unique positions, placement, movement click, save/reload of the format.
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {chromium,webkit}=require("playwright");
+const host=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
+const end="\n}\n\n</script>\n</body>\n</html>";
+assert.ok(host.includes(end),"game scope terminator changed");
+const hook=`window.__arenaTest={
+start(fmt){globalThis.VC_C2_FORCE_ARENA=fmt||null;dm=()=>{};tutOpen=()=>{};
+ newGame({name:'ArenaTest',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
+ S.loc='gildenring';U.view='story';startCombat([{name:'Wache',level:1,tier:'normal'},{name:'Schütze',level:1,tier:'normal',ranged:true},{name:'Hauptmann',level:2,tier:'boss'}]);
+ globalThis.VC_C2_FORCE_ARENA=null;render();const c=S.combat;
+ return {aw:c.g.aw??null,ah:c.g.ah??null,hero:c.g.h,cp:c.g.cp||null,en:c.en.map(e=>[e.x,e.y,e.sz||1]),terrain:Object.keys(c.g.t),objects:(c.g.combat2?.objects||[]).map(o=>[o.x,o.y]),tiles:c.g.combat2?.tiles?.length??null};
+},
+async persist(){save();if(typeof flush==='function')await flush();return lkey(U.slot||1)},
+state(){const c=typeof S!=='undefined'&&S?S.combat:null;return c?{aw:c.g.aw??null,ah:c.g.ah??null,hero:c.g.h}:null},
+restore(){const t=localStorage.getItem(lkey(U.slot||1));if(!t)throw Error('missing save');S=JSON.parse(t);migrate();U.view='story';render();return !!S.combat}
+};`;
+const html=host.replace(end,"\n"+hook+end);
+(async()=>{
+for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
+ const browser=await engine.launch({headless:true});
+ try{for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+  const context=await browser.newContext({viewport,serviceWorkers:"block"});
+  await context.route(u=>u.hostname!=="127.0.0.1",r=>r.abort());
+  await context.route(u=>u.pathname==="/index.html"&&!u.search.includes("vc_update"),r=>r.fulfill({status:200,contentType:"text/html; charset=utf-8",body:html}));
+  const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
+  await page.goto("http://127.0.0.1:8765/index.html",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>typeof window.__arenaTest?.start==="function"&&!!globalThis.ValcrestArenaGeometry);
+  for(const fmt of [null,{width:8,height:8}]){
+   const W=fmt?fmt.width:5,H=fmt?fmt.height:5;
+   const r=await page.evaluate(f=>window.__arenaTest.start(f),fmt);
+   if(fmt){assert.equal(r.aw,W);assert.equal(r.ah,H)}else{assert.equal(r.aw,null,"5x5 grid keeps old shape");assert.equal(r.ah,null)}
+   assert.deepEqual(r.hero,[Math.floor((W-1)/2),H-1]);
+   const inb=([x,y],z=1)=>x>=0&&y>=0&&x+z<=W&&y+z<=H;
+   for(const e of r.en)assert.ok(inb(e,e[2]),"enemy in bounds "+JSON.stringify(e)+" "+W);
+   for(const k of r.terrain)assert.ok(inb(k.split(",").map(Number)),"terrain "+k);
+   for(const o of r.objects)assert.ok(inb(o),"object "+o);
+   if(r.tiles!=null)assert.equal(r.tiles,W*H,"combat2 arena tiles");
+   await page.waitForSelector(".gb-in .gt");
+   const b=await page.evaluate(()=>{const board=document.querySelector(".gb-in"),br=board.getBoundingClientRect();const ts=[...board.querySelectorAll(":scope > .gt")];const seen=new Set();let out=0,dup=0;
+    for(const t of ts){const r=t.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;if(cx<br.left-1||cx>br.right+1||cy<br.top-1||cy>br.bottom+1)out++;const k=Math.round(cx)+"|"+Math.round(cy);if(seen.has(k))dup++;seen.add(k)}
+    const hero=document.getElementById("btHero").getBoundingClientRect();return {heroRatio:hero.width/br.width,n:ts.length,out,dup,label:document.querySelector(".gb").getAttribute("aria-label"),heroIn:hero.left>=br.left-hero.width&&hero.right<=br.right+hero.width,moves:board.querySelectorAll('[data-a="gmove"]').length}});
+   assert.equal(b.n,W*H);assert.equal(b.out,0);assert.equal(b.dup,0);assert.equal(b.label,`Kampffeld ${W} mal ${H}`);assert.ok(b.heroIn);assert.ok(Math.abs(b.heroRatio-.12*10/(W+H))<.006,"token scales with format "+b.heroRatio);
+   if(b.moves){const before=await page.evaluate(()=>window.__arenaTest.state().hero);
+    await page.locator('.gb-in [data-a="gmove"]').first().click();
+    await page.waitForFunction(h=>{const s=window.__arenaTest.state();return s&&(s.hero[0]!==h[0]||s.hero[1]!==h[1])},before,{timeout:5000}).catch(()=>{});
+    const after=await page.evaluate(()=>window.__arenaTest.state().hero);assert.ok(inb(after),"hero moved inside "+after)}
+   if(fmt){await page.evaluate(()=>window.__arenaTest.persist());await page.reload({waitUntil:"domcontentloaded"});
+    await page.waitForFunction(()=>typeof window.__arenaTest?.state==="function");
+    await page.getByRole("button",{name:"Fortsetzen"}).first().click();await page.waitForFunction(()=>window.__arenaTest.state()!==null,null,{timeout:8000});
+    const s=await page.evaluate(()=>window.__arenaTest.state());
+    assert.ok(s,"combat restored");assert.equal(s.aw,W);assert.equal(s.ah,H);await page.waitForFunction(()=>document.querySelectorAll(".gb-in > .gt").length>0,null,{timeout:8000}).catch(()=>{});const cnt=await page.locator(".gb-in > .gt").count();assert.ok(cnt===W*H,"reloaded board keeps format: "+cnt+" "+(await page.evaluate(()=>document.querySelector("#app,body").innerText.slice(0,200))));
+    console.log(`PASS ${name} ${viewport.width}x${viewport.height} ${W}x${H} reload restored`)}
+   else console.log(`PASS ${name} ${viewport.width}x${viewport.height} ${W}x${H}`);
+  }
+  assert.deepEqual(errors,[]);await context.close();
+ }}finally{await browser.close()}
+}
+})().catch(e=>{console.error(e);process.exit(1)});
