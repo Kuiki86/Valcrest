@@ -21,7 +21,7 @@ test("ranged from at least one level above: +1",()=>{assert.equal(EV.highGround(
 test("sanitize drops invalid levels and connectors",()=>{const s=EV.sanitize({z:{"0,0":1,"9,9":1,"1,1":3,"2,2":-1,"1,0":2},links:[{a:[0,0],b:[0,1],k:"treppe"},{a:[0,0],b:[2,0],k:"treppe"},{a:[1,0],b:[0,1],k:"leiter"},{a:[0,0],b:[0,1],k:"seil"},{a:[1,0],b:[1,1],k:"leiter"}]},{width:5,height:5});assert.deepEqual(s.z,{"0,0":1,"1,0":2});assert.deepEqual(s.links,[{a:[0,0],b:[0,1],k:"treppe"}])});
 // Host harness (same extraction as rc11-combat-simulation.cjs)
 function host(){
- const html=fs.readFileSync(path.join(root,"index.html"),"utf8");let s=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].at(-1)[2];s=s.slice(0,s.indexOf("/* ============ Start ============ */"))+"\nreturn {newGame,startCombat,C,H,gReach,gMoveEnemyToward,gPush,gHigh,gLv,gSpellCritRange,gRangedHighGround,gCoverPenalty,gLegacyCoverActive,getState:()=>S,U,prepare:()=>{save=()=>{};render=()=>{};dm=()=>{};sfx=()=>{};toast=()=>{};U.sim=true;}};\n}";
+ const html=fs.readFileSync(path.join(root,"index.html"),"utf8");let s=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].at(-1)[2];s=s.slice(0,s.indexOf("/* ============ Start ============ */"))+"\nreturn {newGame,startCombat,C,H,gReach,gMoveEnemyToward,gPush,gHigh,gLv,gSpellCritRange,gRangedHighGround,gCoverPenalty,gLegacyCoverActive,gEnsure,gBlast,getState:()=>S,U,prepare:()=>{save=()=>{};render=()=>{};dm=()=>{};sfx=()=>{};toast=()=>{};U.sim=true;}};\n}";
  const noop=()=>{},window={addEventListener:noop},node={addEventListener:noop,style:{},classList:{add:noop,remove:noop,toggle:noop,contains:()=>false}},document={addEventListener:noop,querySelector:()=>node,getElementById:()=>node,querySelectorAll:()=>[],body:node,documentElement:{style:{setProperty:noop}}},storage={getItem:()=>null,setItem:noop,removeItem:noop};
  for(const f of ["rc11-rules.js","rc11-assets.js","sq.js","pz.js","combat-narration.js","combat-host-bridge.js","combat-balance.js","combat-arena-geometry.js","combat-elevation.js","combat-environment.js","combat-arena-adapter.js","combat-tactical.js","combat-elements.js","combat-reaction-bridge.js","combat-element-geometry.js","combat-hazards.js","combat-interactions.js","combat-interaction-bridge.js","combat-intent.js","combat-ai.js","combat-enemy-tactics.js","combat-dm-context.js","combat-creative-context.js"])new Function("window","globalThis",fs.readFileSync(path.join(root,"data",f),"utf8"))(window,window);
  let seed=7;const math=Object.create(Math);math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -75,6 +75,14 @@ test("host cover: one rule, never legacy and line-of-sight together",()=>{
  e.ranged=false;assert.equal(api.gCoverPenalty(e,null),0,"melee: no ranged cover");e.ranged=true;
  c.g.combat2={tiles:[],objects:[]};assert.equal(api.gLegacyCoverActive(),false,"arena present: legacy rule off (also in the AC display)");assert.equal(api.gCoverPenalty(e,null),0);
  c.g.combat2=undefined;c.g.t={};assert.equal(api.gCoverPenalty(e,null),0);e.ranged=false;
+});
+test("host migration: running combat from an old save gets its legacy terrain as arena objects",()=>{
+ const keep={...c.g};c.g.combat2=undefined;c.g.z=undefined;c.g.h=[2,4];c.g.t={"1,1":"deckung","3,2":"fass","0,2":"wasser"};place(c.en[0],4,0);
+ api.gEnsure();const a=c.g.combat2;assert.ok(a,"arena created");
+ assert.deepEqual(a.objects.map(o=>o.objectId+"@"+o.x+","+o.y).sort(),["barrel@3,2","crate@1,1","water@0,2"]);assert.deepEqual(c.g.t,{"1,1":"deckung","3,2":"fass","0,2":"wasser"},"same terrain as before");
+ api.gEnsure();assert.equal(c.g.combat2,a,"migration runs once");
+ api.gBlast(3,2,"Test");assert.equal(c.g.t["3,2"],undefined,"exploded barrel leaves the projection");assert.equal(a.objects.find(o=>o.objectId==="barrel").state,"destroyed");
+ Object.assign(c.g,keep);
 });
 test("host wiring: weapon and enemy ranged attacks use the bonus, line of sight gets elevation",()=>{
  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");

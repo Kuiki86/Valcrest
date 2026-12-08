@@ -2,7 +2,7 @@
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory(require("./combat-environment.js"),require("./combat-elements.js"));else root.ValcrestReactionBridge=factory(root.ValcrestEnvironment,root.ValcrestElements);})(typeof globalThis!=="undefined"?globalThis:this,function(E,X){
 "use strict";
 const map=Object.freeze({feuer:"fire",frost:"frost",blitz:"lightning",erde:"earth",wind:"wind",licht:"light",schatten:"shadow",arkan:"arcane",wasser:"water"});
-function sync(arena){const terrain={};for(const o of arena.objects){if(o.hp===0||["destroyed","ash"].includes(o.state))continue;const d=E.objects[o.objectId];if(o.objectId==="water"&&o.state!=="frozen")terrain[o.x+","+o.y]="wasser";else if(o.objectId==="barrel"&&o.contents==="oil")terrain[o.x+","+o.y]="fass";else if(d?.blocksMove)terrain[o.x+","+o.y]="deckung";}return {...arena,terrain};}
+function sync(arena){return {...arena,terrain:E.terrain(arena.objects)};}
 function react(arena,{element,cells,origin,occupied=[]}){
 const el=map[element];if(!arena||!el||!Array.isArray(cells))return {arena,events:[]};
 let state={...arena,tiles:arena.tiles.map(t=>({...t,occupied:occupied.some(p=>p.x===t.x&&p.y===t.y)}))};const events=[],seen=new Set();

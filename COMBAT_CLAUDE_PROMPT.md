@@ -141,3 +141,9 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Neu: `docs/COMBAT_VISUALS_2_PROMPTS.md` – Prompts für 36 Objekte und 12 Höhenmodule.
 - Tests: alle Node-Tests außer bekannten umgebungsabhängigen (dm-v40-* ohne Argumente, location-context auch auf main rot, WebKit lokal nicht installiert) bestanden; Browser Chromium Desktop/Mobil inkl. Zoom; Simulation 5×5 38/22, 8×8 47/13, keine Fehler.
 - Nächste Aufgabe: Sprites gemäß Prompt-Liste erzeugen und abnehmen; Höhenmodule verdrahten; Höhenprofile je Ort.
+
+### Welle E2 (08.12.2026, Claude) – Gelände in einer Quelle, nur 5×5
+- Altes Gelände (deckung/fass/wasser) → `crate`/`barrel` (Öl)/`water` im Arena-Adapter (`legacy`-Parameter), kanonische Projektion `ValcrestEnvironment.terrain` (Adapter, Reaktionsbrücke, Persistenz, `gBlast`), jeder Kampf mit Arena, Migration alter laufender Kämpfe in `gEnsure`.
+- `largeArenasEnabled:false` in der Balancetabelle: nur 5×5 im Spiel.
+- Tests: Adapter-Migration (200 Seeds), Host-Migration und Fassexplosion, Browser prüft „jeder Kampf hat Arena, Gelände = Projektion“ und Markt = 5×5; alle Node-Tests grün (außer bekannten umgebungsabhängigen), Chromium-Browsertests grün.
+- Simulation 5×5: 41/19, 303 Runden (vorher 38/22, 286) – gewollte Folge der Überführung.

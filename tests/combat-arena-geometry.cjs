@@ -41,7 +41,8 @@ test("host format choice: 5x5 by default, 8x8 for large outdoor places; old grid
  assert.ok(host.includes("A.dims(g&&g.aw?{width:g.aw,height:g.ah}:null)"));
  const B=require("../data/combat-balance.js");assert.deepEqual([...B.arena.largeOutdoorProfiles],["market","arena","forest","garden","farm","cemetery"],"author decision 08.12.2026");assert.deepEqual({...B.arena.largeFormat},{width:8,height:8});
  assert.ok(host.includes("C2_LARGE_OUTDOOR=new Set(globalThis.ValcrestCombatBalance?.arena.largeOutdoorProfiles"),"host reads the balance table");
- assert.ok(host.includes("if(!c||c.duel||c.rc11Vision||U.sim)return A.LEGACY"),"duels, visions and simulations stay 5x5");
+ assert.equal(B.arena.largeArenasEnabled,false,"08.12.2026: only 5x5 for now");
+ assert.ok(host.includes("if(!c||c.duel||c.rc11Vision||U.sim||!C2B()?.arena.largeArenasEnabled)return A.LEGACY"),"5x5 unless large arenas are enabled; duels, visions and simulations always 5x5");
  assert.deepEqual(JSON.parse(JSON.stringify(B.arena.enemyRows)),{melee:[3,4],meleeFar:[4,5],ranged:[5,6],late:[4,5]},"enemy rows relative to hero (author decision)");
  assert.ok(host.includes("rowsNear=legacy?[2,1]:rel(ER.melee),rowsRanged=legacy?[0]:rel(ER.ranged)"));
  assert.ok(host.includes("(S.combatEnvironment[place.id]?.size??5)===gW()"),"stored environments of another size are not restored");

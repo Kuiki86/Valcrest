@@ -41,7 +41,7 @@ const tiles=new Map(arena.tiles.map(t=>[key(t.x,t.y),t])),used=new Set(),ids=new
 for(const raw of s.objects){const o=clean(raw);if(!o||ids.has(o.instanceId))return arena;const k=key(o.x,o.y),t=tiles.get(k);if(!t||used.has(k)||t.spawn||t.exit||t.blocked||t.occupied)return arena;ids.add(o.instanceId);used.add(k);objects.push(o);}
 const live=objects.filter(o=>o.hp!==0&&!["ash","destroyed","broken"].includes(o.state));
 if(!E.preservesConnectivity(E.connectivity(arena.tiles),E.connectivity(arena.tiles,live)))return arena;
-const terrain={};for(const o of live){const spec=E.objects[o.objectId];if(o.objectId==="water")terrain[key(o.x,o.y)]="wasser";else if(o.objectId==="barrel"&&o.contents==="oil")terrain[key(o.x,o.y)]="fass";else if(spec.blocksMove)terrain[key(o.x,o.y)]="deckung";}
+const terrain=E.terrain(live);
 return {...arena,seed:s.seed,objects,terrain,zones:[]};
 }
 // Restore before enemy placement, reserving hero and companion cells.

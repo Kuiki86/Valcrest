@@ -11,7 +11,7 @@ start(fmt,ort){globalThis.VC_C2_FORCE_ARENA=fmt||null;dm=()=>{};tutOpen=()=>{};
  newGame({name:'ArenaTest',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
  S.loc='gildenring';if(ort)S.scene={...(S.scene||{}),ort};U.view='story';startCombat([{name:'Wache',level:1,tier:'normal'},{name:'Schütze',level:1,tier:'normal',ranged:true},{name:'Hauptmann',level:2,tier:'boss'}]);
  globalThis.VC_C2_FORCE_ARENA=null;render();const c=S.combat;
- return {aw:c.g.aw??null,ah:c.g.ah??null,hero:c.g.h,cp:c.g.cp||null,en:c.en.map(e=>[e.x,e.y,e.sz||1]),terrain:Object.keys(c.g.t),objects:(c.g.combat2?.objects||[]).map(o=>[o.x,o.y]),tiles:c.g.combat2?.tiles?.length??null};
+ return {legacyOnly:!c.g.combat2,proj:JSON.stringify(c.g.t)===JSON.stringify(globalThis.ValcrestEnvironment.terrain(c.g.combat2?.objects||[])),aw:c.g.aw??null,ah:c.g.ah??null,hero:c.g.h,cp:c.g.cp||null,en:c.en.map(e=>[e.x,e.y,e.sz||1]),terrain:Object.keys(c.g.t),objects:(c.g.combat2?.objects||[]).map(o=>[o.x,o.y]),tiles:c.g.combat2?.tiles?.length??null};
 },
 async persist(){save();if(typeof flush==='function')await flush();return lkey(U.slot||1)},
 zoom(){const sc=document.querySelector('.gb-scroll'),hero=document.getElementById('btHero');if(!sc)return {on:false,btn:!!document.querySelector('.gb-zoombtn')};const r=hero.getBoundingClientRect(),v=sc.getBoundingClientRect();return {on:true,btn:!!document.querySelector('.gb-zoombtn'),overflow:sc.scrollWidth>sc.clientWidth+4,heroVisible:r.left>=v.left&&r.right<=v.right&&r.top>=v.top&&r.bottom<=v.bottom,tile:Math.round(document.querySelector('.gb-in > .gt').getBoundingClientRect().width)}},
@@ -32,13 +32,13 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
   await page.goto("http://127.0.0.1:8765/index.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>typeof window.__arenaTest?.start==="function"&&!!globalThis.ValcrestArenaGeometry);
-  // Format choice by location profile: market (GIL-001, public) -> 8x8.
+  // Format choice: large arenas are disabled (balance.arena.largeArenasEnabled=false), so the market stays 5x5.
   const auto=await page.evaluate(()=>window.__arenaTest.start(null,"Großer Platz des Handels"));
-  assert.equal(auto.aw,8,"large outdoor place selects 8x8");assert.equal(auto.ah,8);
-  assert.ok(auto.en.every(([x,y,z])=>y+z<=8&&y<=7-2),"enemies start away from hero row");
+  assert.equal(auto.aw,null,"08.12.2026: only 5x5 for now, also on the market");assert.equal(auto.ah,null);
   for(const fmt of [null,{width:8,height:8}]){
    const W=fmt?fmt.width:5,H=fmt?fmt.height:5;
    const r=await page.evaluate(f=>window.__arenaTest.start(f),fmt);
+   assert.equal(r.legacyOnly,false,"every combat has a Combat 2 arena");assert.equal(r.proj,true,"legacy terrain is the projection of arena objects");
    if(fmt){assert.equal(r.aw,W);assert.equal(r.ah,H)}else{assert.equal(r.aw,null,"5x5 grid keeps old shape");assert.equal(r.ah,null)}
    assert.deepEqual(r.hero,[Math.floor((W-1)/2),H-1]);
    const inb=([x,y],z=1)=>x>=0&&y>=0&&x+z<=W&&y+z<=H;

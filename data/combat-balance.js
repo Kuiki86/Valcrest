@@ -6,6 +6,8 @@
 const f=o=>Object.freeze(o);
 return f({
  arena:f({
+  // 08.12.2026: for now only 5x5 maps; formats and large arenas are decided later. Infrastructure stays testable via VC_C2_FORCE_ARENA.
+  largeArenasEnabled:false,
   // 08.12.2026: 8x8 only for large outdoor places (atmosphere profiles), everything else 5x5.
   largeOutdoorProfiles:f(["market","arena","forest","garden","farm","cemetery"]),
   largeFormat:f({width:8,height:8}),

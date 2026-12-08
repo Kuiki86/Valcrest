@@ -119,3 +119,11 @@ Sturzschaden, Stoßen über Kanten, Levitation/Flug, Wasserabfluss, Rauchaufstie
 - **Eine Deckungsregel**: Mit Combat-2-Arena entscheidet die Sichtlinienprüfung, ohne Arena die alte Regel (+2 RK neben Deckungsfeld). Nie beides. Die RK-Anzeige zeigt die alte Deckung nur noch, wenn sie tatsächlich gilt (vorher irreführend bei Combat-2-Arenen).
 - **Branch aktualisiert**: `main` (370 Commits) eingemischt; 5 Tests, die auf dem Branch schon vorher scheiterten, laufen wieder.
 - Offen: viele ältere Tests prüfen weiterhin Quelltext; die neuen Höhen-, Deckungs- und KI-Regeln sind zusätzlich mit Verhaltenstests an den echten Host-Funktionen abgesichert. Legacy-Gelände und Combat-2-Objekte bleiben zwei Datenquellen, aber mit einer eindeutigen Regel.
+
+## 11. Eine Datenquelle für Gelände, vorerst nur 5×5 (08.12.2026)
+- **Altes Gelände überführt:** Die drei alten Geländearten werden beim Kampfstart zu typisierten Combat-2-Objekten: Deckung → Kiste (`crate`, Deckung 2, 8 LP, zerstörbar), Fass → Ölfass (`barrel`, `contents:"oil"`), Wasser → Wasserfläche (`water`). Platzierung und Zufallsfolge wie bisher; zusätzliche Objekte werden nur noch bis zur bisherigen Dichte (4) ergänzt und nie auf belegte Felder gelegt.
+- **Einzige Quelle:** `arena.objects`. `c.g.t` ist nur noch die Projektion daraus (`ValcrestEnvironment.terrain`), dieselbe Funktion in Adapter, Reaktionen, Persistenz und Fassexplosion. Tote, zerstörte, zerbrochene Objekte und gefrorenes Wasser projizieren nichts.
+- **Jeder Kampf hat eine Arena**, auch ohne zusätzlich erzeugte Objekte. Laufende Kämpfe aus alten Spielständen werden beim nächsten Zug einmalig überführt (`gMigrateLegacyGrid`, ohne neue Objekte).
+- Die alte +2-Deckungsregel greift damit praktisch nicht mehr; Deckung kommt über die Sichtlinienprüfung (Kiste Deckung 2). Sie bleibt nur als Rückfall, falls die Module fehlen.
+- **Vorerst nur 5×5:** `balance.arena.largeArenasEnabled=false`. Größere Formate, Zoom und Startreihen bleiben getestet, werden aber nicht ausgewählt. Wie andere Arenen aussehen, wird später entschieden.
+- Simulation 60 erweitert 5×5: 41 Siege / 19 Niederlagen, 303 Runden (vorher 38/22, 286). Ursache: Deckung jetzt als zerstörbare Kisten und Sichtlinienregel statt pauschal +2.
