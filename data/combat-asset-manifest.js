@@ -12,8 +12,13 @@ const packs=[
 ["Untergrund",["grate","rubble","mushroom","tombstone"]],
 ["Besonderheiten",["rune","chandelier","gallows","firework"]]
 ];
-const entries=Object.freeze(packs.flatMap(([group,ids],i)=>ids.map((type,j)=>Object.freeze({id:"CE-"+String(i*4+j+1).padStart(3,"0"),type,group,atlas:i+1,row:Math.floor(j/2)+1,column:j%2+1,path:"assets/combat2/objects/"+type+".webp",ready:false}))));
+/* Retired element types keep their CE number unused (08.12.2026: CE-018 candle removed by the author). */
+const retired=new Set(["candle"]);
+const entries=Object.freeze(packs.flatMap(([group,ids],i)=>ids.map((type,j)=>Object.freeze({id:"CE-"+String(i*4+j+1).padStart(3,"0"),type,group,atlas:i+1,row:Math.floor(j/2)+1,column:j%2+1,path:"assets/combat2/objects/"+type+".webp",ready:false}))).filter(e=>!retired.has(e.type)));
 const byType=Object.freeze(Object.fromEntries(entries.map(e=>[e.type,e])));
 function path(type){const e=Object.hasOwn(byType,type)?byType[type]:null;return e?.ready===true?e.path:null;}
-return Object.freeze({version:1,entries,byType,path});
+/* Ground textures per atmosphere material (624x312 rhombus tiles). Only ready textures are requested; others fall back to the material gradient. */
+const grounds=Object.freeze(Object.fromEntries([["grass","assets/kampfgelaende-wege/gras.webp",true],...["cobble","marble","arcaneStone","metal","mud","dock","sewer","earth","wood","rock","tile"].map((m,i)=>[m,"assets/combat2/ground/"+m+".webp",false])].map(([m,p,r],i)=>[m,Object.freeze({id:"G-"+String(i+1).padStart(3,"0"),material:m,path:p,ready:r})])));
+function ground(material){const g=Object.hasOwn(grounds,material)?grounds[material]:null;return g?.ready===true?g.path:null;}
+return Object.freeze({version:2,entries,byType,path,grounds,ground});
 });

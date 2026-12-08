@@ -1,8 +1,8 @@
 /* Deterministic local illumination, independent of DM and combat damage. */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory(require("./combat-environment.js"));else root.ValcrestCombatLighting=factory(root.ValcrestEnvironment);})(typeof globalThis!=="undefined"?globalThis:this,function(E){
 "use strict";
-const radii=Object.freeze({candle:1,lantern:3,chandelier:5,lightCrystal:4,generator:4,furnace:3});
-const colors=Object.freeze({candle:"#ffc477",lantern:"#ffb35c",chandelier:"#ffe0a0",lightCrystal:"#80dfff",generator:"#318cff",furnace:"#ff632a",fire:"#ff4820"});
+const radii=Object.freeze({lantern:3,chandelier:5,lightCrystal:4,generator:4,furnace:3});
+const colors=Object.freeze({lantern:"#ffb35c",chandelier:"#ffe0a0",lightCrystal:"#80dfff",generator:"#318cff",furnace:"#ff632a",fire:"#ff4820"});
 function rgb(value,fallback){const hex=typeof value==="string"&&/^#[0-9a-f]{6}$/i.test(value)?value:fallback;return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));}
 function mix(samples){const sum=[0,0,0];let total=0;for(const {color,weight} of samples){if(weight<=0)continue;total+=weight;for(let i=0;i<3;i++)sum[i]+=color[i]*weight;}return total?sum.map(v=>Math.round(v/total)): [0,0,0];}
 const key=(x,y)=>x+","+y;

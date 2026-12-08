@@ -102,3 +102,9 @@ assert.equal(P.maintainedSite({id:"MES-004",n:"Ersatzwerkstatt"},"messing"),true
 assert.equal(P.maintainedSite({id:"MES-004",questCandidates:["test"]},"messing"),false);
 assert.equal(P.maintainedSite(null,"messing"),false);
 console.log("Maintenance policy: "+registry.locations.length+" registry sites checked");
+
+// Retired element types (candle, 08.12.2026) in old snapshots are dropped; the rest of the place is restored.
+{const P2=require("../data/combat-environment-persistence.js"),E2=require("../data/combat-environment.js");const t=Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)}));
+ const arena={version:1,locationId:"TEM-001",seed:7,tiles:t,objects:[E2.instantiate("altar",1,1,"a1")],zones:[],terrain:{}};const st=P2.store({},arena,100);
+ st["TEM-001"]={...st["TEM-001"],objects:[...st["TEM-001"].objects,{objectId:"candle",instanceId:"c1",x:2,y:2,hp:1,state:"intact"}]};
+ const r=P2.restore(st,{...arena,objects:[]});require("node:assert/strict").deepEqual(r.objects.map(o=>o.objectId),["altar"],"candle dropped, altar kept");console.log("Retired element types in snapshots dropped");}

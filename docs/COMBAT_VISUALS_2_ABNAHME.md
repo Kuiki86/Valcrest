@@ -15,6 +15,11 @@ hay, fence, bush, rock (01) · oil, net, cart, sluice (02) · generator, pipe, v
 Vorschau im echten Brett: `docs/combat2-vorschau-welle1.png`.
 
 ## Offen
-- Atlas 05: candle, holyWater neu (Abweichungen laut Paket). Säule mit Goldornamenten: gestalterische Abweichung, Abnahme durch Autor.
+- CE-018 Kerze gestrichen (Entscheidung 08.12.2026): kein Objekt, kein Licht, keine Grafik mehr; alte Spielstände verlieren sie beim Laden.
+- Atlas 05: holyWater neu (Abweichung laut Paket). Säule mit Goldornamenten: gestalterische Abweichung, Abnahme durch Autor.
 - Generator mit zusätzlichen blauen Akzenten: im Spiel unauffällig, Abnahme durch Autor.
 - Atlas 06–09 und Höhenmodule (Atlas 10–12): offen, Prompts in `docs/COMBAT_VISUALS_2_PROMPTS.md`.
+
+## Boden (08.12.2026)
+- Fehler gefunden: Ein späteres UI-Stylesheet setzte `.gt{background:#9fe6dc40!important}` und überdeckte damit jeden Combat-2-Boden; im Spiel waren alle Felder türkis-transparent. Behoben: Mit Atmosphäre gewinnt das Bodenmaterial, Bewegungs- und Zielmarken bleiben als Überlagerung sichtbar.
+- Bodentexturen: Manifest `grounds` (12 Materialien); nur Gras vorhanden, die übrigen fallen auf den Material-Farbverlauf zurück, bis die Rauten aus der Prompt-Liste (Atlas B) geliefert sind.

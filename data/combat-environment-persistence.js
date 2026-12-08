@@ -38,7 +38,7 @@ if(!validLocation(arena?.locationId)||!Object.hasOwn(previous||{},arena.location
 const s=previous[arena.locationId];if(s?.version!==1||s.locationId!==arena.locationId||!Array.isArray(s.objects)||!Array.isArray(arena.tiles))return arena;
 const size=Math.max(...arena.tiles.map(t=>Math.max(t.x,t.y)))+1;if(s.size!==size)return arena;
 const tiles=new Map(arena.tiles.map(t=>[key(t.x,t.y),t])),used=new Set(),ids=new Set(),objects=[];
-for(const raw of s.objects){const o=clean(raw);if(!o||ids.has(o.instanceId))return arena;const k=key(o.x,o.y),t=tiles.get(k);if(!t||used.has(k)||t.spawn||t.exit||t.blocked||t.occupied)return arena;ids.add(o.instanceId);used.add(k);objects.push(o);}
+for(const raw of s.objects){if(raw&&typeof raw.objectId==="string"&&!Object.hasOwn(E.objects,raw.objectId))continue;/* retired element types (e.g. candle) are dropped, the rest of the place stays */const o=clean(raw);if(!o||ids.has(o.instanceId))return arena;const k=key(o.x,o.y),t=tiles.get(k);if(!t||used.has(k)||t.spawn||t.exit||t.blocked||t.occupied)return arena;ids.add(o.instanceId);used.add(k);objects.push(o);}
 const live=objects.filter(o=>o.hp!==0&&!["ash","destroyed","broken"].includes(o.state));
 if(!E.preservesConnectivity(E.connectivity(arena.tiles),E.connectivity(arena.tiles,live)))return arena;
 const terrain=E.terrain(live);

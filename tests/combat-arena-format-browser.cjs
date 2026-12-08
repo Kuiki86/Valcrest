@@ -72,6 +72,9 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    await page.locator(".gb-zoombtn").click();const z2=await page.evaluate(()=>window.__arenaTest.zoom());assert.equal(z2.on,false,"toggle shows the whole field");await page.locator(".gb-zoombtn").click();}
   else{assert.equal(z.on,false,"desktop shows the whole field");assert.equal(z.btn,true,"zoom available")}
   await page.evaluate(()=>window.__arenaTest.start(null));assert.equal((await page.evaluate(()=>window.__arenaTest.zoom())).btn,false,"5x5 has no zoom");
+  // Ground material is visible (the UI skin used to force a turquoise tile background over every Combat 2 ground).
+  const gr=await page.evaluate(()=>{const gb=document.querySelector(".gb"),gt=document.querySelector(".gb-in > .gt:not(.mv):not(.tg)");return {atm:gb.classList.contains("vc-c2-ground"),base:getComputedStyle(gb).getPropertyValue("--c2-base").trim(),bg:getComputedStyle(gt).backgroundColor}});
+  if(gr.atm){const hex=gr.base.replace("#","");const rgb=`rgb(${parseInt(hex.slice(0,2),16)}, ${parseInt(hex.slice(2,4),16)}, ${parseInt(hex.slice(4,6),16)})`;assert.equal(gr.bg,rgb,"ground material visible")}
   const ev=await page.evaluate(()=>window.__arenaTest.elev());assert.equal(ev.g1,1);assert.equal(ev.g2,1);assert.deepEqual(ev.marks.sort(),['▲1','▲2']);assert.equal(ev.label,true,'level in tile label');
   assert.deepEqual(errors,[]);await context.close();
  }}finally{await browser.close()}

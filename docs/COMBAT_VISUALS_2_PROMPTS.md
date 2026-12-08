@@ -69,11 +69,11 @@ Dateien: `bench.webp`, `table.webp`, `bookshelf.webp`, `workbench.webp`
 ## Atlas 05 · Tempel (Arkanum-Priorität)
 ```
 TL CE-017 altar (1 Feld): Steinaltar aus hellem Sandstein mit eingemeißelten Runen und weißem Tuch, hüfthoch, ohne Opfergaben.
-TR CE-018 candle (1 Feld): Gruppe dicker Kerzen unterschiedlicher Höhe auf einem schmiedeeisernen Ständer, Wachs heruntergelaufen, kleine Flammen ohne Lichtschein drumherum.
+TR CE-018 candle: gestrichen (Entscheidung 08.12.2026), Zelle leer lassen oder Atlas als 3 Motive rendern.
 BL CE-019 holyWater (1 Feld): Weihwasserbecken aus weißem Stein auf einem Fuß, ruhiges klares Wasser in der Schale, hüfthoch.
 BR CE-020 pillar (1 Feld, hoch): klassische Steinsäule mit Kapitell und Basis, leichte Risse, deutlich höher als breit, ohne Dach.
 ```
-Dateien: `altar.webp`, `candle.webp`, `holyWater.webp`, `pillar.webp`
+Dateien: `altar.webp`, `holyWater.webp`, `pillar.webp`
 
 ## Atlas 06 · Adel
 ```
@@ -156,3 +156,30 @@ Dateien: `assets/combat2/height/ladder-wood-1.webp`, `ladder-iron-1.webp`, `edge
 - Kein Leuchten außer dort, wo es im Prompt steht.
 - Freistellung sauber, ohne Farbsaum.
 - Die Höhenmodule (Atlas 10–12) werden erst nach Freigabe im Spiel verdrahtet. Bis dahin zeigt das Brett Höhen über Helligkeit und ▲-Marken.
+
+---
+
+## Bodenfelder (Atlas B) – damit der Kampfboden aussieht wie im Render
+
+Im Spiel gibt es bisher nur Gras als echte Bodentextur, alle anderen Orte zeigen einen Farbverlauf. Pro Boden wird eine Raute gebraucht.
+
+```
+Eine einzelne, nahtlos kachelbare Bodenraute für ein isometrisches Fantasy-Rollenspiel im Stil der beigefügten Valcrest-Grafik gras.webp. Format exakt 624×312 px, die Raute füllt das Bild genau (Ecken oben, rechts, unten, links mittig an den Bildrändern), außerhalb der Raute transparent. Draufsicht in 2:1-Isometrie, keine Objekte, keine Schatten von Objekten, keine Schrift, gleichmäßiges neutrales Licht, gedämpfte Farben, handgemalte Textur mit feinen Details, die Kanten müssen an Nachbarrauten ohne sichtbare Naht anschließen.
+Boden: <MATERIAL>
+```
+
+| ID | Datei | Material (für <MATERIAL>) | Wo im Spiel |
+|---|---|---|---|
+| G-002 | `assets/combat2/ground/cobble.webp` | graues Kopfsteinpflaster mit Fugen und etwas Moos | Gildenring, Steinbezirk, Märkte, Straßen |
+| G-003 | `assets/combat2/ground/marble.webp` | polierte helle Marmorplatten mit feinen Adern | Kronhügel, Tempel, Thronsaal |
+| G-004 | `assets/combat2/ground/arcaneStone.webp` | dunkler blaugrauer Stein mit feinen eingelassenen Runenlinien, ohne Leuchten | Arkanum, Labore |
+| G-005 | `assets/combat2/ground/metal.webp` | genietete Eisen- und Messingplatten, leicht verkratzt | Messingviertel, Werkstätten |
+| G-006 | `assets/combat2/ground/mud.webp` | festgetretener nasser Schlamm mit Pfützenresten und Stroh | Gosse |
+| G-007 | `assets/combat2/ground/dock.webp` | Hafensteg aus breiten nassen Holzplanken mit Eisennägeln | Hafen |
+| G-008 | `assets/combat2/ground/sewer.webp` | feuchte grünliche Kanalziegel mit dunklen Fugen | Tiefe, Kanalisation |
+| G-009 | `assets/combat2/ground/earth.webp` | trockene festgetretene Erde mit kleinen Steinen | Ställe, Friedhof, Arena, Höfe |
+| G-010 | `assets/combat2/ground/wood.webp` | Holzdielen einer Taverne, warm, abgenutzt | Tavernen, Lager, Bibliotheken |
+| G-011 | `assets/combat2/ground/rock.webp` | rauer Höhlenfels, uneben, grau | Höhlen, Minen, Krematorium |
+| G-012 | `assets/combat2/ground/tile.webp` | glasierte helle Badfliesen, quadratisch | Badehäuser, Leichenhalle |
+
+Gras (G-001, `assets/kampfgelaende-wege/gras.webp`) ist vorhanden.
