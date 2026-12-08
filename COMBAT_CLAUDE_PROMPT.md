@@ -242,3 +242,9 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - Regelergänzung (Autor: „klein und groß sind für 1-stufig und 2-stufig“): Treppe und Rampe überbrücken bis zu zwei Ebenen, +1 Bewegung je Ebene (`rise` in `combat-balance.js`); Leiter bleibt eine Ebene. Layouts: Terrassen mit großer Treppe in der Mitte (0→2), Burghof-Wehrgang auf Ebene 2 mit großer Treppe.
 - Nicht übernommen: Objekt-Kandidaten des Pakets (die Objekte sind seit G3 eingebaut), Leitern (nur Einzelgrafik), Gossenhaus-Drehungen (gesperrt).
 - Tests: große Übergänge (Kosten 2, nie Leiter), Dateien je Material/Größe/Richtung; Browser- und Node-Suite grün. Vorschau `docs/combat2-boeden.png`, `docs/combat2-grosse-treppen.png`.
+
+### Welle E6 (08.12.2026, Claude) – DM-Hänger: Verbindungswächter, V2.2 fest an
+- Ursache: Ein hängender Anbieterstream wurde nicht erkannt; 180 s Timeout × 3 Versuche hielten „Der Dungeonmaster schreibt …“ bis ca. 9 min stehen. Die Schalter V2.2/V4.0 waren nicht die Ursache.
+- `dmxOnce` (`data/app/02-speicher-dm.js`): `DMX_WATCH` – erste Daten nach 30 s, Funkstille im Stream 35 s, gesamt 120 s; Abbruch mit Code `stall` und verständlicher Meldung. `dmSample` zeigt nach 12 s „Der Dungeonmaster braucht länger als sonst …“. Gemessen mit gestubbtem Anbieter: klare Fehlermeldung nach ca. 97 s statt 9 min.
+- V2.2-Prompt ist immer aktiv (kein Schalter mehr). V4.0 und der Modellbenchmark liegen eingeklappt unter „Entwicklung: Testengine und Benchmark“, bis der Benchmark gemessen ist (`dm-v40-quality/responses.jsonl` ist leer, 78 Anfragen offen).
+- Offen: V4.0-Benchmark ausführen, dann über Standard entscheiden. WebKit-Teile der Browsertests lokal nicht ausführbar (kein WebKit), CI prüft sie.
