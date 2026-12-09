@@ -609,6 +609,7 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'dmxBenchReset':dmxBenchExclusive(()=>{if(confirm('Bisherige Benchmark-Antworten verwerfen?')){if(globalThis.ValcrestBenchmarkV40.clear(localStorage)){v40bench=dmxBenchEmpty();benchRevision=benchRaw()}else{v40bench.message='Lokaler Zwischenstand konnte nicht gelöscht werden.'}modal(dmxBenchModal())}});return;
  case 'dmxBenchBack':modal(dmxModal());return;
  case 'dmxBenchBundled':{dmxBenchBundled();return}
+ case 'dmxFaultsClear':{try{localStorage.removeItem('valcrest.dmFaults')}catch(_){}U.dmxDev=true;modal(dmxModal());return}
  case 'dmxDevToggle':{U.dmxDev=!U.dmxDev;return}
  case 'dmxV40':{U.dmxDev=true;try{localStorage.setItem('valcrest.dmV40.prompt',dmxV40On()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
  case 'dmxV22':{try{localStorage.setItem('valcrest.dmV22.prompt',dmxV22On()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
