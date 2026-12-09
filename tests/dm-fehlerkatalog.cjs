@@ -49,6 +49,6 @@ delete store['valcrest.dmFaults'];
 assert.match(dmFaultHtml(),/Noch keine Regelbrüche/);
 
 // Einbindung: Aufzeichnung nach erfolgreichem Parsen, Regeln im Prompt-Aufbau.
-assert.ok(src.includes('function buildPrompt0(a){return dmTop(buildPromptCore(a))}'));
+assert.ok(src.includes('function buildPrompt0(a){return dmLangBlock(dmTop(buildPromptCore(a)))}'));
 assert.ok(src.includes("if(j&&typeof j.narration==='string'){try{const ff=dmFaultsRecord(j,pr,"));
 console.log('dm-fehlerkatalog: Regeln vorn, Erkennung, Zählung und Anzeige bestanden');

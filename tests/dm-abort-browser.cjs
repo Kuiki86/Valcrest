@@ -8,7 +8,7 @@ const sse=(txt,cutAt)=>{const src=cutAt==null?txt:txt.slice(0,cutAt);const parts
  // Abbruch mitten im Stream: Anbieter meldet einen Serverfehler.
  if(cutAt!=null)out+='data: '+JSON.stringify({error:{code:503,message:'Der Dienst ist überlastet.'}})+'\n\n';return out};
 const FULL=JSON.stringify(GOOD),AFTER=FULL.indexOf('"options"'),INSIDE=FULL.indexOf('Geduld');
-async function run(browser,replies,probe){
+async function run(browser,replies,probe,pre){
  const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
  const p=await ctx.newPage(),errs=[],reqs=[];p.on("pageerror",e=>errs.push(e.message));
  await ctx.route(u=>u.hostname!=="127.0.0.1"&&!/generativelanguage\.googleapis\.com/.test(u.href),r=>r.abort());
@@ -19,6 +19,7 @@ async function run(browser,replies,probe){
  await p.goto("http://127.0.0.1:8765/index.html");
  await p.waitForFunction(()=>typeof newGame==='function');
  await p.evaluate(()=>{tutOpen=()=>{};newGame({name:'Mira',gender:'w',origin:'gosse',st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});try{closeModal()}catch(e){}});
+ if(pre)await pre(p);
  await p.evaluate(()=>{dm({kind:'free',say:'Nach dem Runentest fragen.',text:'Die Heldin fragt nach dem Runentest.'})});
  const out=await probe(p,reqs);
  const fin=await p.evaluate(()=>{const e=S.log.slice(-1)[0]||{};return {busy:!!U.busy,live:!!e.live,text:e.text||'',err:e.err||'',opts:(S.opts||[]).map(o=>o.t||o.text)}});
@@ -42,6 +43,13 @@ async function run(browser,replies,probe){
   // 3) Gültige Antwort: ein Aufruf, volle Optionen.
   r=await run(browser,[{text:FULL}],async p=>{await p.waitForFunction(()=>!U.busy,null,{timeout:30000})});
   assert.equal(r.reqs.length,1);assert.equal(r.fin.text,NARR);assert.deepEqual(r.fin.opts,['Ich nehme die Tafel.']);
-  console.log('PASS chromium DM-Abbruch: gelesene Erzählung bleibt, unvollständige wird mit Grund neu versucht');
+  // 4) Englisch (experimentell) über das Auswahlfeld: Prompt enthält den Sprachblock, Auswahl bleibt gespeichert.
+  r=await run(browser,[{text:FULL}],async p=>{await p.waitForFunction(()=>!U.busy,null,{timeout:30000});return p.evaluate(()=>localStorage.getItem('valcrest.dmLang'))},async p=>{
+   await p.evaluate(()=>modal(dmxModal()));await p.locator('#dmLangSel').selectOption('en');
+   await p.locator('#mbox').filter({hasText:'Nur der Dungeonmaster erzählt auf Englisch'}).waitFor();await p.evaluate(()=>closeModal())});
+  assert.equal(r.out,'en');assert.ok(r.reqs[0].includes('OUTPUT LANGUAGE: ENGLISH'),'Sprachblock im Prompt');
+  r=await run(browser,[{text:FULL}],async p=>{await p.waitForFunction(()=>!U.busy,null,{timeout:30000})});
+  assert.ok(!r.reqs[0].includes('OUTPUT LANGUAGE'),'Standard bleibt Deutsch');
+  console.log('PASS chromium DM-Abbruch: gelesene Erzählung bleibt, unvollständige wird mit Grund neu versucht; Englisch per Auswahl');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
