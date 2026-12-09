@@ -63,7 +63,7 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   console.log('PASS rotation icon skin in both orientations',width,height);
   await check('inventory-slot','.vc-inventory-layout .bag .cell:not(.oc):not(.vc-place-blocked)','inventory_slot_empty.webp');
   await page.evaluate(()=>window.__qa2.dialog('shop'));
-  await check('shop','#mbox [data-a="vcShopCat"].pri','button_primary.webp');
+  await check('shop','#mbox [data-a="vcShopSort"]','button_secondary.webp');
   // UI 2.3: ordinary dialogs must contain keyboard focus and expose their title.
   await page.waitForFunction(()=>document.querySelector('#mbox').contains(document.activeElement));
   assert.equal(await page.locator('#mbox').getAttribute('role'),'dialog');

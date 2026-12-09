@@ -64,4 +64,5 @@ jobs:
           node tests/combat-spell-buttons-browser.cjs
           node tests/story-speaker-portraits-browser.cjs
           node tests/admin-shop-clothing-browser.cjs
+          node tests/shop-category-icons-browser.cjs
           node tests/combat-arena-format-browser.cjs
