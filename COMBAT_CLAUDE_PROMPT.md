@@ -248,3 +248,8 @@ Berichte knapp auf Deutsch: Ziel, real geänderte Dateien, Commit-SHA/Branch, Te
 - `dmxOnce` (`data/app/02-speicher-dm.js`): `DMX_WATCH` – erste Daten nach 30 s, Funkstille im Stream 35 s, gesamt 120 s; Abbruch mit Code `stall` und verständlicher Meldung. `dmSample` zeigt nach 12 s „Der Dungeonmaster braucht länger als sonst …“. Gemessen mit gestubbtem Anbieter: klare Fehlermeldung nach ca. 97 s statt 9 min.
 - V2.2-Prompt ist immer aktiv (kein Schalter mehr). V4.0 und der Modellbenchmark liegen eingeklappt unter „Entwicklung: Testengine und Benchmark“, bis der Benchmark gemessen ist (`dm-v40-quality/responses.jsonl` ist leer, 78 Anfragen offen).
 - Offen: V4.0-Benchmark ausführen, dann über Standard entscheiden. WebKit-Teile der Browsertests lokal nicht ausführbar (kein WebKit), CI prüft sie.
+
+### Welle A7 (09.12.2026, Claude) – 7×7-Arenen (Entscheidung der Autorin)
+- Plätze (market, arena), Hallen (throne, library, warehouse, chapel), Wiesen/Gärten (garden, farm), Wald und Friedhof: 7×7, aber nur ab 3 lebenden Gegnern (`arena.largeMinEnemies`); sonst 5×5. Duelle, Visionen und Simulation bleiben 5×5.
+- Höhenprofile (H1) gelten weiter nur für 5×5; 7×7-Arenen sind eben.
+- Handy: Zoom ist an (wie bei 8×8), Kacheln bleiben antippbar.

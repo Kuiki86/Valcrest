@@ -5,7 +5,7 @@ const {chromium}=require("playwright");
 const host=require('./helpers/game-source.cjs').html();
 const end=require('./helpers/game-source.cjs').END;
 const hook=`window.__floor={
-run(loc){dm=()=>{};tutOpen=()=>{};
+run(loc){dm=()=>{};tutOpen=()=>{};window.__noPlay=true;U.play=null;
  newGame({name:'Boden',gender:'w',origin:'gosse',st:{STR:12,GES:12,KON:12,INT:10,WEI:10,CHA:10},skills:[],mature:false,look:1});
  try{closeModal()}catch(_){}S.loc=loc;U.view='story';startCombat([{name:'Wache',level:1,tier:'normal'}]);
  const c=S.combat,tex=h=>[...h.matchAll(/class="gf" style="[^"]*--c2-tex:url\\('([^']+)'\\)/g)].map(m=>m[1]);

@@ -7,9 +7,9 @@ const host=require('./helpers/game-source.cjs').html();
 const end=require('./helpers/game-source.cjs').END;
 assert.ok(host.includes(end),"game scope terminator changed");
 const hook=`window.__arenaTest={
-start(fmt,ort){globalThis.VC_C2_FORCE_ARENA=fmt||null;dm=()=>{};tutOpen=()=>{};
+start(fmt,ort,nEn){globalThis.VC_C2_FORCE_ARENA=fmt||null;dm=()=>{};tutOpen=()=>{};
  newGame({name:'ArenaTest',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
- S.loc='gildenring';if(ort)S.scene={...(S.scene||{}),ort};U.view='story';startCombat([{name:'Wache',level:1,tier:'normal'},{name:'Schütze',level:1,tier:'normal',ranged:true},{name:'Hauptmann',level:2,tier:'boss'}]);
+ S.loc='gildenring';if(ort)S.scene={...(S.scene||{}),ort};U.view='story';startCombat([{name:'Wache',level:1,tier:'normal'},{name:'Schütze',level:1,tier:'normal',ranged:true},{name:'Hauptmann',level:2,tier:'boss'}].slice(0,nEn||3));
  globalThis.VC_C2_FORCE_ARENA=null;render();const c=S.combat;
  return {legacyOnly:!c.g.combat2,proj:JSON.stringify(c.g.t)===JSON.stringify(globalThis.ValcrestEnvironment.terrain(c.g.combat2?.objects||[])),aw:c.g.aw??null,ah:c.g.ah??null,hero:c.g.h,cp:c.g.cp||null,en:c.en.map(e=>[e.x,e.y,e.sz||1]),terrain:Object.keys(c.g.t),objects:(c.g.combat2?.objects||[]).map(o=>[o.x,o.y]),tiles:c.g.combat2?.tiles?.length??null};
 },
@@ -32,14 +32,16 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
   await page.goto("http://127.0.0.1:8765/index.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>typeof window.__arenaTest?.start==="function"&&!!globalThis.ValcrestArenaGeometry);
-  // Format choice: large arenas are disabled (balance.arena.largeArenasEnabled=false), so the market stays 5x5.
+  // Format choice (Autorin 09.12.2026): Platz mit 3 Gegnern -> 7x7; wenige Gegner -> 5x5.
   const auto=await page.evaluate(()=>window.__arenaTest.start(null,"Großer Platz des Handels"));
-  assert.equal(auto.aw,null,"08.12.2026: only 5x5 for now, also on the market");assert.equal(auto.ah,null);
-  for(const fmt of [null,{width:8,height:8}]){
-   const W=fmt?fmt.width:5,H=fmt?fmt.height:5;
+  assert.equal(auto.aw,7,"Marktplatz mit 3 Gegnern: 7x7");assert.equal(auto.ah,7);
+  const few=await page.evaluate(()=>window.__arenaTest.start(null,"Großer Platz des Handels",1));
+  assert.equal(few.aw,null,"Marktplatz mit 1 Gegner: 5x5");
+  for(const fmt of [{width:5,height:5},{width:7,height:7},{width:8,height:8}]){
+   const W=fmt.width,H=fmt.height;
    const r=await page.evaluate(f=>window.__arenaTest.start(f),fmt);
    assert.equal(r.legacyOnly,false,"every combat has a Combat 2 arena");assert.equal(r.proj,true,"legacy terrain is the projection of arena objects");
-   if(fmt){assert.equal(r.aw,W);assert.equal(r.ah,H)}else{assert.equal(r.aw,null,"5x5 grid keeps old shape");assert.equal(r.ah,null)}
+   if(W!==5){assert.equal(r.aw,W);assert.equal(r.ah,H)}else{assert.equal(r.aw,null,"5x5 grid keeps old shape");assert.equal(r.ah,null)}
    assert.deepEqual(r.hero,[Math.floor((W-1)/2),H-1]);
    const inb=([x,y],z=1)=>x>=0&&y>=0&&x+z<=W&&y+z<=H;
    for(const e of r.en)assert.ok(inb(e,e[2]),"enemy in bounds "+JSON.stringify(e)+" "+W);
@@ -55,7 +57,7 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     await page.locator('.gb-in [data-a="gmove"]').first().click();
     await page.waitForFunction(h=>{const s=window.__arenaTest.state();return s&&(s.hero[0]!==h[0]||s.hero[1]!==h[1])},before,{timeout:5000}).catch(()=>{});
     const after=await page.evaluate(()=>window.__arenaTest.state().hero);assert.ok(inb(after),"hero moved inside "+after)}
-   if(fmt){await page.evaluate(()=>window.__arenaTest.persist());await page.reload({waitUntil:"domcontentloaded"});
+   if(W!==5){await page.evaluate(()=>window.__arenaTest.persist());await page.reload({waitUntil:"domcontentloaded"});
     await page.waitForFunction(()=>typeof window.__arenaTest?.state==="function");
     await page.getByRole("button",{name:"Fortsetzen"}).first().click();await page.waitForFunction(()=>window.__arenaTest.state()!==null,null,{timeout:8000});
     const s=await page.evaluate(()=>window.__arenaTest.state());
@@ -63,6 +65,8 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     console.log(`PASS ${name} ${viewport.width}x${viewport.height} ${W}x${H} reload restored`)}
    else console.log(`PASS ${name} ${viewport.width}x${viewport.height} ${W}x${H}`);
   }
+  // 7x7 auf dem Handy: Feld bleibt antippbar (Zoom an, Kacheln breit genug).
+  if(viewport.width<=900){await page.evaluate(()=>window.__arenaTest.start({width:7,height:7}));const z7=await page.evaluate(()=>window.__arenaTest.zoom());assert.equal(z7.on,true,'phone zooms 7x7');assert.ok(z7.tile>=36,'7x7 tile wide enough: '+z7.tile);assert.ok(z7.heroVisible,'hero visible on 7x7');}
   // Zoom on large arenas: phones zoom by default, desktop shows the whole field; toggle works; panning is not a move.
   await page.evaluate(()=>window.__arenaTest.start({width:8,height:8}));
   const z=await page.evaluate(()=>window.__arenaTest.zoom());
