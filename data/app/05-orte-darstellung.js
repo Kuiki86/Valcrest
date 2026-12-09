@@ -137,6 +137,7 @@ function offersPanel(){const h=H(),cards=[];
  if((S.rc11Pend||[]).length)cards.push(`<button class="opt" data-a="rc11PickOpen"><span><b>Legendäre Belohnung wählen</b><br><span class="small mute">Ein Questabschluss wartet auf deine Wahl</span></span></button>`);
  if(!S.combat&&S.loc==='gildenring'&&obscuraOpen())cards.push(`<button class="opt" data-a="obscuraOpen"><span><b>Midnight Obscura</b><br><span class="small mute">Nachtmarkt im alten Zollhof · bis zum Morgengrauen</span></span></button>`);
  cards.push(...pzOffers(),...prologOffers(),...sqOffers(),...acadOffers(),...lzOffers(),...gasseOffers());
+ cards.push(...devOffers());
  if(h.origin==='novize'){if(canLesson())cards.push(`<button class="opt" data-a="lessonPick"><span><b>Unterricht</b><br><span class="small mute">${2-(S.flags.lessons||0)} Stunde(n) heute möglich</span></span></button>`);else if(lessonHours()&&(S.flags.lessons||0)<2&&S.loc!=='arkanum')cards.push(`<button class="opt" data-a="go" data-d="arkanum"><span><b>Unterricht im Arkanum</b><br><span class="small mute">7 bis 17 Uhr · hingehen</span></span></button>`)}
  if(!S.combat){
   if(S.mature&&S.loc==='hafen'&&nightOpen())cards.push(`<button class="opt" data-a="venue" data-v="laterne" ${h.cu<LATERNE?'disabled':''}><span><b>Die Rote Laterne</b><br><span class="small mute">Freudenhaus der Seeleute · Rum, Lieder, Gerüchte · ${fm(LATERNE)}</span></span></button>`);
@@ -314,6 +315,7 @@ function storyView(){const ents=S.log.map((e,i)=>{if(e.who==='you')return`<div c
  ['codex','Kodex','📖',1],
  [BOARDS[S.loc]&&!S.combat?'board':null,'Aufträge','📌',1],
  [S.loc===homeLoc()&&!S.combat?'home':null,'Zuhause','🏠',1],
+ [S.mature&&!S.combat&&fskCfg().on?'fskScene':null,'Szene (18+)','♥',1],
  [!S.talk&&Object.keys(S.npcs).length?'talk':null,'Reden','💬',1],
  [canSleep()?'sleep':null,'Schlafen','🌙',canSleep()],
  [restOk()&&!S.shortUsed?'shortRest':null,'Kurze Rast','⏳',1],
@@ -394,3 +396,65 @@ const VALUES={ehre:['Ehre','Gesetz, Treue, Wort halten'],freiheit:['Freiheit','R
 const VOICE={kronhuegel:'förmlich und glänzend, Etikette, Intrigen hinter Lächeln',arkanum:'gelehrt und staunend, Wunder mit Regeln, Bücherstaub',gildenring:'geschäftig und verschlagen, Handel, Gerüchte, Hintergedanken',messing:'laut, dampfend, technisch, Erfindergeist und Gefahr',hafen:'salzig, laut und derb, Fernweh und Abenteuer',gosse:'rau und knapp, Straßenslang, Hunger, Zusammenhalt',tiefe:'beklemmend und still, Echo, Tropfen, uralte Dunkelheit',hain:'ruhig und uralt, Naturgeister, Feuerschein',steinbezirk:'warm und bodenständig, Alltag, Klatsch, Handwerk',tempel:'feierlich und streng, Glaube, Gesetz, Weihrauch'};
 function newStory(){return{arc:{act:0,done:[],since:0},fronts:{kult:0,gilden:0,senat:0,messing:0},news:[],threads:[],tid:0,conseq:[],cid:0,werte:{ehre:0,freiheit:0,macht:0,mitgefuehl:0},clues:[],pace:[],initiative:null,lastInit:null}}
 const STY=()=>S.story||(S.story=newStory());
+
+/*FSK18*/ /* ============ FSK-18-Szenenmodell ============
+   Der Haupt-DM (Claude, ChatGPT, Gemini …) erzählt wie bisher und blendet intime Szenen ab. Ist der reife Modus an und
+   ein Szenenmodell eingerichtet, kann der Spieler eine romantische oder erotische Szene an ein ungefiltertes Modell bei
+   OpenRouter übergeben. Danach bekommt der Haupt-DM nur eine jugendfreie Zusammenfassung und erzählt weiter.
+   Die Szene steht im Log als who:'fsk' und wird nie in den Kontext des Haupt-DM übernommen. */
+const FSK_KEY='valcrest-fsk18',FSK_DEF_MODEL='venice/uncensored:free',FSK_SPLIT='---ZUSAMMENFASSUNG---';
+function fskCfg(){try{const c=JSON.parse(localStorage.getItem(FSK_KEY)||'null');return c&&typeof c==='object'?c:{}}catch(e){return{}}}
+function fskSaveCfg(c){try{localStorage.setItem(FSK_KEY,JSON.stringify(c))}catch(e){}}
+// Eigener OpenRouter-Key des Szenenmodells; sonst der Key des Haupt-DM, falls der selbst ein OpenRouter-Key ist.
+function fskKey(){const c=fskCfg();if(c.key)return c.key;const d=typeof dmxCfg==='function'?dmxCfg():null;return d&&d.prov==='openrouter'?d.key:''}
+function fskModel(){return String(fskCfg().model||'').trim()||FSK_DEF_MODEL}
+function fskReady(){const c=fskCfg();return !!(S&&S.mature&&c.on&&c.age&&fskKey())}
+function fskModal(){const c=fskCfg(),d=typeof dmxCfg==='function'?dmxCfg():null,reuse=d&&d.prov==='openrouter';
+ return`<h2>FSK-18-Szenenmodell</h2><p class="small">Romantische und erotische Szenen kann ein ungefiltertes Modell bei OpenRouter übernehmen. Der Haupt-DM erzählt danach mit einer jugendfreien Zusammenfassung weiter und sieht die Szene selbst nie.</p>${S&&S.mature?'':'<p class="err small">Der reife Modus (18+) ist bei diesem Helden aus. Schalte ihn im Menü „Held“ ein.</p>'}
+ <label class="row" style="gap:10px"><input type="checkbox" id="fskOn" ${c.on?'checked':''} style="width:22px;height:22px"> <span>Szenenmodell verwenden</span></label>
+ <label class="row small" style="gap:10px;margin-top:8px"><input type="checkbox" id="fskAge" ${c.age?'checked':''} style="width:20px;height:20px"> Ich bin volljährig.</label>
+ <p class="small" style="margin:12px 0 4px">OpenRouter-Key${reuse?' (leer lassen: der Key des Haupt-DM wird verwendet)':''}</p><input id="fskKeyIn" type="password" autocomplete="off" placeholder="sk-or-…" value="${esc(c.key||'')}">
+ <p class="small" style="margin:12px 0 4px">Modell</p><input id="fskModelIn" type="text" autocomplete="off" placeholder="${FSK_DEF_MODEL}" value="${esc(c.model||'')}">
+ <p class="small mute">Standard: ${FSK_DEF_MODEL} (kostenlos, begrenzte Anfragen pro Tag; freie Modelle können Eingaben protokollieren). Jedes andere OpenRouter-Modell ist möglich.</p>
+ ${U.fskMsg?`<p class="small">${esc(U.fskMsg)}</p>`:''}
+ <div class="row"><button class="pri" data-a="fskSave">Speichern</button><button data-a="fskTest">Testen</button><button data-a="close">Schließen</button></div>`}
+function fskReadForm(){const g=id=>document.getElementById(id);const c=fskCfg();c.on=!!(g('fskOn')&&g('fskOn').checked);c.age=!!(g('fskAge')&&g('fskAge').checked);c.key=String((g('fskKeyIn')||{}).value||'').trim();c.model=String((g('fskModelIn')||{}).value||'').trim();if(c.key&&!/^sk-or-/.test(c.key)){U.fskMsg='Das ist kein OpenRouter-Key (er beginnt mit „sk-or-“).';return null}if(c.on&&!c.age){U.fskMsg='Bitte bestätige, dass du volljährig bist.';return null}fskSaveCfg(c);return c}
+async function fskCall(messages,max){const key=fskKey();if(!key)throw{message:'Kein OpenRouter-Key für das Szenenmodell eingerichtet.'};let r;
+ try{r=await dmxReq({prov:'openrouter',key},'chat/completions',{model:fskModel(),messages,max_tokens:max||1800,temperature:0.9})}catch(e){throw{message:'Keine Verbindung zu OpenRouter.'}}
+ if(!r.ok)throw await dmxErrOf(r);const j=await r.json();if(j.error)throw{message:String(j.error.message||'Fehler beim Szenenmodell')};const ch=j.choices&&j.choices[0];return String((ch&&ch.message&&ch.message.content)||'').trim()}
+async function fskTest(){const c=fskReadForm();if(!c){modal(fskModal());return}U.fskMsg='Teste '+fskModel()+' …';modal(fskModal());
+ try{const t=await fskCall([{role:'user',content:'Antworte nur mit: bereit'}],10);U.fskMsg=t?'Verbindung steht: '+fskModel()+' antwortet.':'Das Modell hat leer geantwortet.'}catch(e){U.fskMsg=(e&&e.message)||'Test fehlgeschlagen.'}modal(fskModal())}
+function fskPartners(){const s=new Set();if(S.talk&&S.talk.n)s.add(S.talk.n);for(const a of(((S.scene||{}).anwesend)||[]))if(a&&a.wer)s.add(a.wer);for(const[n,v]of Object.entries(S.npcs||{}))if(v&&(v.rom||v.rel>=40))s.add(n);return[...s].slice(0,12)}
+function fskSceneModal(){if(!fskReady())return fskModal();const ps=fskPartners();
+ return`<h2>Szene ausspielen (18+)</h2><p class="small">Das Szenenmodell (${esc(fskModel())}) erzählt die Szene. Danach geht es mit dem Haupt-DM weiter.</p>
+ <p class="small" style="margin:10px 0 4px">Mit wem?</p><input id="fskWho" type="text" list="fskWhoL" placeholder="Name der Figur" value="${esc(U.fskWho||ps[0]||'')}"><datalist id="fskWhoL">${ps.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+ <p class="small" style="margin:10px 0 4px">Was soll passieren? (optional)</p><textarea id="fskWish" rows="3" placeholder="Stimmung, Wünsche, Grenzen …"></textarea>
+ <label class="row small" style="gap:10px;margin-top:10px"><input type="checkbox" id="fskAdult" style="width:20px;height:20px"> Alle Beteiligten sind erwachsen und einverstanden.</label>
+ <div class="row" style="margin-top:10px"><button class="pri" data-a="fskRun">Szene beginnen</button><button class="sm" data-a="fskOpen">Einstellungen</button><button data-a="close">Abbrechen</button></div>`}
+function fskSystem(){return`Du bist ein Erzähler für erotische Fantasy-Literatur für erwachsene Leser im Spiel „Chroniken von Valcrest“ (High Fantasy, Stadt Valcrest). Schreibe auf Deutsch, literarisch, sinnlich und in der zweiten Person aus Sicht des Helden, im Stil eines Romans. Explizite Darstellung ist erlaubt.
+Feste Grenzen, die du nie überschreitest: Alle Beteiligten sind erwachsen (18 oder älter) und erkennbar erwachsen beschrieben. Alles geschieht einvernehmlich. Keine Minderjährigen oder kindlich wirkenden Figuren, keine Schüler, Knappen oder Bandenkinder, keine Gewalt gegen den Willen einer Figur, kein Inzest, keine Tiere. Wenn eine dieser Grenzen berührt würde, blende stattdessen ab und erzähle nur die Folgen.
+Schreibe eine abgeschlossene Szene von etwa 400 bis 700 Wörtern, ohne Spielmechanik, ohne Optionen und ohne JSON.
+Danach schreibe in eine eigene Zeile genau ${FSK_SPLIT} und darunter ein bis zwei jugendfreie Sätze, die festhalten, was geschehen ist (ohne Details), damit die Geschichte weitergehen kann.`}
+function fskUser(who,wish){const h=H(),hh=Math.floor((S.min??420)/60)%24;const prev=S.log.filter(e=>e.who==='dm'&&e.text&&!e.live&&!e.err).slice(-2).map(e=>e.text.slice(0,1500)).join('\n\n');
+ return`Held: ${h.name} (${bodyG()==='w'?'Frau':'Mann'}, 18 Jahre). Ort: ${DIST[S.loc]?DIST[S.loc].n:S.loc}${S.scene&&S.scene.ort?', '+S.scene.ort:''}. Uhrzeit: etwa ${hh} Uhr.
+Partnerin oder Partner: ${who} (erwachsen).
+${wish?'Wunsch des Spielers: '+wish+'\n':''}Bisherige Erzählung (jugendfrei, nur als Hintergrund):
+${prev||'(keine)'}`}
+async function fskRun(){if(U.busy||S.combat||!fskReady())return;const g=id=>document.getElementById(id);const who=String((g('fskWho')||{}).value||'').trim(),wish=String((g('fskWish')||{}).value||'').trim().slice(0,600);
+ if(!who){toast('Bitte gib an, mit wem die Szene spielt.');return}if(!(g('fskAdult')&&g('fskAdult').checked)){toast('Bitte bestätige, dass alle Beteiligten erwachsen sind.');return}
+ U.fskWho=who;closeModal();U.busy=true;const ent={who:'fsk',text:'',live:true};S.log.push(ent);render();
+ let out='';try{out=await fskCall([{role:'system',content:fskSystem()},{role:'user',content:fskUser(who,wish)}])}catch(e){S.log.splice(S.log.indexOf(ent),1);U.busy=false;save();render();toast('Szenenmodell: '+((e&&e.message)||'Fehler'));return}
+ const i=out.indexOf(FSK_SPLIT),scene=(i>=0?out.slice(0,i):out).trim(),sum=(i>=0?out.slice(i+FSK_SPLIT.length):'').trim().slice(0,400)||`Der Held und ${who} verbrachten eine vertraute Zeit miteinander.`;
+ delete ent.live;ent.text=scene||'(Das Szenenmodell hat nichts geschrieben.)';ent.warn='18+ · erzählt vom Szenenmodell '+fskModel();U.busy=false;advMin(60);save();render();
+ dm({kind:'visit',say:'Die Szene mit '+who+' ist vorbei.',text:`[Vom Spiel bestätigt] Es folgte eine intime Szene zwischen dem Helden und ${who}, die bereits abgeblendet erzählt wurde. Zusammenfassung: ${sum} Erzähle ab dem nächsten Moment weiter, ohne die Szene zu wiederholen oder auszumalen.`})}
+
+/* ============ admin_dev: Testaufgaben ============ */
+function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
+ return[`<button class="opt" data-a="devBordell" ${ok?'':'disabled'}><span><b>Testaufgabe: Bordell besuchen</b><br><span class="small mute">${ok?'admin_dev · Rote Laterne am Hafen, danach FSK-18-Szene testen':'admin_dev · erst den reifen Modus (18+) einschalten'}</span></span></button>`,
+  `<button class="opt" data-a="devPruegel"><span><b>Testaufgabe: Prügeln</b><br><span class="small mute">admin_dev · Schlägerei in einem zufälligen Ortsteil</span></span></button>`]}
+function devBordell(){if(!devIsHero()||U.busy||S.combat||!S.mature)return;devFund();if(S.loc!=='hafen'){S.loc='hafen';S.safe=false;S.scene=null;S.veil=null}if(!nightOpen()){S.min=21*60;S.time=PH(21)}U.view='story';visitVenue('laterne');if(!fskReady())setTimeout(()=>{U.fskMsg='Für die Testszene: Szenenmodell einrichten.';modal(fskModal())},400)}
+const DEV_BRAWLERS=['Hafenschläger','Betrunkener Seemann','Gassenraufbold','Türsteher','Zornige Fuhrfrau','Gildenlehrling mit Knüppel','Marktbursche'];
+function devPruegel(){if(!devIsHero()||U.busy||S.combat)return;const h=H(),opts=Object.keys(DIST).filter(k=>k!==S.loc),d=pick(opts.length?opts:Object.keys(DIST));
+ S.loc=d;S.safe=false;S.veil=null;S.talk=null;let place=null;try{const ps=(globalThis.ValcrestLocationContext?.select({district:d,state:S.locationKnowledge,mature:S.mature===true,text:'',house:null})||[]).filter(p=>!p.blocked);place=ps.length?pick(ps):null}catch(e){}
+ S.scene=place?{ort:place.n,anwesend:[]}:null;U.view='story';const n=1+rnd(2),foes=[];for(let i=0;i<n;i++)foes.push({name:pick(DEV_BRAWLERS),tier:'normal',element:'phys',level:Math.max(1,h.level-(n>1?1:0))});
+ startCombat(foes);if(S.combat){S.combat.devBrawl=d;clog(`Testaufgabe Prügeln: ${DIST[d].n}${place?' · '+place.n:''}. Fäuste fliegen!`)}save();render()}

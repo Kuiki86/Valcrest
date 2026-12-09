@@ -26,6 +26,7 @@ jobs:
       - run: node tests/dm-fehlerkatalog.cjs
       - run: node tests/dm-lang.cjs
       - run: node tests/dm-ersatzmodell.cjs
+      - run: node tests/fsk18-szenenmodell.cjs
       - run: node tests/dm-v40-quality-test.cjs
       - run: node tests/dm-v40-response-audit-test.cjs
       - run: node tests/dm-v40-efficiency-test.cjs
