@@ -1,0 +1,45 @@
+"use strict";
+// Händler: Kategorien als goldene, runde Symbolknöpfe (Name als Beschriftung/Tooltip), Filter funktioniert.
+const assert=require("node:assert/strict");
+const {chromium}=require("playwright");
+const host=require('./helpers/game-source.cjs').html();
+const end=require('./helpers/game-source.cjs').END;
+const hook=`window.__shopIco={
+open(name){dm=()=>{};tutOpen=()=>{};
+ newGame({name,gender:'w',origin:'gosse',st:{STR:10,GES:12,KON:12,INT:12,WEI:12,CHA:10},skills:[],mature:false,look:1});
+ try{closeModal()}catch(_){}S.loc=Object.keys(DIST).find(d=>DIST[d].shop==='ruestung')||Object.keys(DIST).find(d=>DIST[d].shop);S.day=2;
+ if(typeof restDay==='function'&&restDay())S.day++;
+ U.vcShopCat='all';modal(name==='admin_dev'?devShopModal():shopModal());return S.loc;
+}};`;
+const html=host.replace(end,"\n"+hook+end);
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block",deviceScaleFactor:2});
+  await context.route(u=>u.hostname!=="127.0.0.1",r=>r.abort());
+  await context.route(u=>u.pathname==="/index.html"&&!u.search.includes("vc_update"),r=>r.fulfill({status:200,contentType:"text/html; charset=utf-8",body:html}));
+  const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
+  await page.goto("http://127.0.0.1:8765/index.html",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>typeof window.__shopIco?.open==="function");
+  for(const name of ['Kaufmann','admin_dev']){
+   await page.evaluate(n=>window.__shopIco.open(n),name);
+   const tabs=page.locator('#mbox .vc-cat');
+   await tabs.first().waitFor();
+   const n=await tabs.count();assert.ok(n>=2,name+': mindestens „Alle“ und eine Kategorie');
+   for(let i=0;i<n;i++){const t=tabs.nth(i);
+    assert.equal((await t.innerText()).trim(),'',name+': nur Symbol, kein Text im Knopf');
+    assert.ok(await t.locator('svg path').count(),name+': goldenes Symbol');
+    assert.ok((await t.getAttribute('aria-label')).length>1);
+    const box=await t.boundingBox();assert.ok(box.width>=44&&Math.abs(box.width-box.height)<1,name+': rund, ≥44 px');}
+   assert.equal(await page.locator('#mbox .vc-cat.on').getAttribute('aria-label'),'Alle');
+   const second=tabs.nth(1),label=await second.getAttribute('aria-label');
+   await second.click();
+   await page.locator('#mbox .vc-cat.on').filter({hasNot:page.locator('text=Alle')}).first().waitFor();
+   assert.equal(await page.locator('#mbox .vc-cat.on').getAttribute('aria-label'),label);
+   assert.equal((await page.locator('#mbox .vc-cat-label').innerText()).trim(),label,'Name der gewählten Kategorie steht darunter');
+   if(process.env.SHOT&&name!=='admin_dev')await page.locator('#mbox').screenshot({path:process.env.SHOT});
+  }
+  assert.deepEqual(errors,[]);
+  console.log("PASS chromium 390x844 Händler-Kategorien als goldene Symbolknöpfe (Händler und Testhändler)");
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});
