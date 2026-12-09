@@ -424,13 +424,21 @@ async function fskCall(messages,max){const key=fskKey();if(!key)throw{message:'K
  if(!r.ok)throw await dmxErrOf(r);const j=await r.json();if(j.error)throw{message:String(j.error.message||'Fehler beim Szenenmodell')};const ch=j.choices&&j.choices[0];return String((ch&&ch.message&&ch.message.content)||'').trim()}
 async function fskTest(){const c=fskReadForm();if(!c){modal(fskModal());return}U.fskMsg='Teste '+fskModel()+' …';modal(fskModal());
  try{const t=await fskCall([{role:'user',content:'Antworte nur mit: bereit'}],10);U.fskMsg=t?'Verbindung steht: '+fskModel()+' antwortet.':'Das Modell hat leer geantwortet.'}catch(e){U.fskMsg=(e&&e.message)||'Test fehlgeschlagen.'}modal(fskModal())}
-function fskPartners(){const s=new Set();if(S.talk&&S.talk.n)s.add(S.talk.n);for(const a of(((S.scene||{}).anwesend)||[]))if(a&&a.wer)s.add(a.wer);for(const[n,v]of Object.entries(S.npcs||{}))if(v&&(v.rom||v.rel>=40))s.add(n);return[...s].slice(0,12)}
+/*FSKMIN*/// Jugendschutz im Code, nicht nur im Prompt: Figuren mit Hinweis auf Minderjährigkeit (Kanon, Rolle, Notiz) sind nie wählbar.
+const FSK_MINOR=/\b(kind|kinder\w*|bandenkind\w*|straßenkind\w*|gossenkind\w*|waise\w*|junge|mädchen|knabe|knappe\w*|schüler\w*|schülerin\w*|lehrling\w*|novizin?|rekrut\w*|minderjährig\w*|teenager|halbwüchsig\w*)\b|\((?:[0-9]|1[0-7])\)|\b(?:[0-9]|1[0-7])[- ]?jährig/i;
+function fskInfo(n){const out=[];const v=(S.npcs||{})[n];if(v)out.push(v.role||'',v.note||'',v.erinnerung||'');for(const a of(((S.scene||{}).anwesend)||[]))if(a&&a.wer===n)out.push(a.zustand||'',a.wo||'');
+ const reg=(globalThis.VSQ&&VSQ.npc)||{};for(const e of Object.values(reg))if(Array.isArray(e)&&(e[0]===n||String(e[0]).split(/\s+/)[0]===n||n.split(/\s+/)[0]===String(e[0]).split(/\s+/)[0]&&e[0].length>2))out.push(e[1]||'');return out.join(' · ')}
+function fskMinor(n){return FSK_MINOR.test(n)||FSK_MINOR.test(fskInfo(n))}
+function fskCandidates(){const s=new Set();if(S.talk&&S.talk.n)s.add(S.talk.n);for(const a of(((S.scene||{}).anwesend)||[]))if(a&&a.wer)s.add(a.wer);for(const[n,v]of Object.entries(S.npcs||{}))if(v&&(v.rom||v.rel>=40))s.add(n);return[...s]}
+function fskPartners(){return fskCandidates().filter(n=>n&&!fskMinor(n)).slice(0,12)}
+// Wunschtext darf keine minderjährige Figur und keine Kinderbegriffe einbringen.
+function fskWishBad(w){if(!w)return false;if(FSK_MINOR.test(w))return true;const lw=w.toLowerCase();const names=new Set([...fskCandidates(),...Object.keys(S.npcs||{}),...Object.values((globalThis.VSQ&&VSQ.npc)||{}).map(e=>Array.isArray(e)?e[0]:'')]);
+ for(const n of names){if(!n||!fskMinor(n))continue;for(const t of String(n).split(/\s+/))if(t.length>=3&&new RegExp('(^|[^\\p{L}])'+t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^\\p{L}]|$)','u').test(lw))return true}return false}
 function fskSceneModal(){if(!fskReady())return fskModal();const ps=fskPartners();
  return`<h2>Szene ausspielen (18+)</h2><p class="small">Das Szenenmodell (${esc(fskModel())}) erzählt die Szene. Danach geht es mit dem Haupt-DM weiter.</p>
- <p class="small" style="margin:10px 0 4px">Mit wem?</p><input id="fskWho" type="text" list="fskWhoL" placeholder="Name der Figur" value="${esc(U.fskWho||ps[0]||'')}"><datalist id="fskWhoL">${ps.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+ <p class="small" style="margin:10px 0 4px">Mit wem?</p>${ps.length?`<select id="fskWho">${ps.map(n=>`<option value="${esc(n)}"${n===U.fskWho?' selected':''}>${esc(n)}</option>`).join('')}</select>`:'<p class="small err">Gerade ist keine passende erwachsene Figur in der Szene.</p>'}
  <p class="small" style="margin:10px 0 4px">Was soll passieren? (optional)</p><textarea id="fskWish" rows="3" placeholder="Stimmung, Wünsche, Grenzen …"></textarea>
- <label class="row small" style="gap:10px;margin-top:10px"><input type="checkbox" id="fskAdult" style="width:20px;height:20px"> Alle Beteiligten sind erwachsen und einverstanden.</label>
- <div class="row" style="margin-top:10px"><button class="pri" data-a="fskRun">Szene beginnen</button><button class="sm" data-a="fskOpen">Einstellungen</button><button data-a="close">Abbrechen</button></div>`}
+ <div class="row" style="margin-top:10px"><button class="pri" data-a="fskRun"${ps.length?'':' disabled'}>Szene beginnen</button><button class="sm" data-a="fskOpen">Einstellungen</button><button data-a="close">Abbrechen</button></div>`}
 function fskSystem(){return`Du bist ein Erzähler für erotische Fantasy-Literatur für erwachsene Leser im Spiel „Chroniken von Valcrest“ (High Fantasy, Stadt Valcrest). Schreibe auf Deutsch, literarisch, sinnlich und in der zweiten Person aus Sicht des Helden, im Stil eines Romans. Explizite Darstellung ist erlaubt.
 Feste Grenzen, die du nie überschreitest: Alle Beteiligten sind erwachsen (18 oder älter) und erkennbar erwachsen beschrieben. Alles geschieht einvernehmlich. Keine Minderjährigen oder kindlich wirkenden Figuren, keine Schüler, Knappen oder Bandenkinder, keine Gewalt gegen den Willen einer Figur, kein Inzest, keine Tiere. Wenn eine dieser Grenzen berührt würde, blende stattdessen ab und erzähle nur die Folgen.
 Schreibe eine abgeschlossene Szene von etwa 400 bis 700 Wörtern, ohne Spielmechanik, ohne Optionen und ohne JSON.
@@ -441,7 +449,7 @@ Partnerin oder Partner: ${who} (erwachsen).
 ${wish?'Wunsch des Spielers: '+wish+'\n':''}Bisherige Erzählung (jugendfrei, nur als Hintergrund):
 ${prev||'(keine)'}`}
 async function fskRun(){if(U.busy||S.combat||!fskReady())return;const g=id=>document.getElementById(id);const who=String((g('fskWho')||{}).value||'').trim(),wish=String((g('fskWish')||{}).value||'').trim().slice(0,600);
- if(!who){toast('Bitte gib an, mit wem die Szene spielt.');return}if(!(g('fskAdult')&&g('fskAdult').checked)){toast('Bitte bestätige, dass alle Beteiligten erwachsen sind.');return}
+ if(!who||!fskPartners().includes(who)){toast('Bitte wähle eine erwachsene Figur aus der Liste.');return}if(fskWishBad(wish)){toast('Der Wunsch nennt eine minderjährige Figur oder Kinder. So wird keine Szene erzählt.');return}
  U.fskWho=who;closeModal();U.busy=true;const ent={who:'fsk',text:'',live:true};S.log.push(ent);render();
  let out='';try{out=await fskCall([{role:'system',content:fskSystem()},{role:'user',content:fskUser(who,wish)}])}catch(e){S.log.splice(S.log.indexOf(ent),1);U.busy=false;save();render();toast('Szenenmodell: '+((e&&e.message)||'Fehler'));return}
  const i=out.indexOf(FSK_SPLIT),scene=(i>=0?out.slice(0,i):out).trim(),sum=(i>=0?out.slice(i+FSK_SPLIT.length):'').trim().slice(0,400)||`Der Held und ${who} verbrachten eine vertraute Zeit miteinander.`;
