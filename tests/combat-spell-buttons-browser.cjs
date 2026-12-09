@@ -6,7 +6,7 @@ const host=require('./helpers/game-source.cjs').html();
 const end=require('./helpers/game-source.cjs').END;
 assert.ok(host.includes(end),"game scope terminator changed");
 const hook=`window.__spellTest={
-start(hourglass){dm=()=>{};tutOpen=()=>{};
+start(hourglass){dm=()=>{};tutOpen=()=>{};window.__noPlay=true;U.play=null;
  newGame({name:'ZauberTest',gender:'w',origin:'gosse',st:{STR:10,GES:12,KON:12,INT:15,WEI:12,CHA:10},skills:[],mature:false,look:1});
  const core=Object.keys(CORES).find(k=>CORES[k].k==='dmg'&&!S.spells.some(s=>s.core===k));if(core)teachSpell(core);
  const h=H();h.mana=maxMana();S.loc='gildenring';U.view='story';startCombat([{name:'Wache',level:1,tier:'normal'}]);
@@ -40,12 +40,12 @@ const html=host.replace(end,"\n"+hook+end);
   // Manche Zauber kosten LP statt Mana: es genügt, dass gewirkt wurde (Kosten oder Kampfprotokoll).
   // Läuft gerade noch die Gegnerphase (Initiative), nimmt der Held den Befehl erst danach an: bis zu 5 Versuche.
   const acted=r0=>{const s=window.__spellTest.state();return s.mana<r0.mana||s.hp<r0.hp||s.cast>r0.cast};
-  let ok=false;for(let i=0;i<5&&!ok;i++){const r0=await page.evaluate(()=>window.__spellTest.state());await page.locator('.bt-spell [data-a="castNow"]').first().click();ok=await page.waitForFunction(acted,r0,{timeout:3000}).then(()=>true,()=>false)}
+  let ok=false;for(let i=0;i<5&&!ok;i++){const r0=await page.evaluate(()=>window.__spellTest.state());await page.locator('.bt-spell [data-a="castNow"]').first().click({timeout:5000}).catch(()=>{});ok=await page.waitForFunction(acted,r0,{timeout:3000}).then(()=>true,()=>false)}
   assert.ok(ok,'Sofort-Knopf wirkt den Zauber');
   assert.equal((await page.evaluate(()=>window.__spellTest.state())).modal,false,"no modal opened");
   await page.evaluate(()=>window.__spellTest.start(false));
-  await page.locator('.bt-spell [data-a="castCharge"]').first().click();
-  await page.waitForFunction(()=>window.__spellTest.state().charging===true,null,{timeout:10000});
+  let ch=false;for(let i=0;i<5&&!ch;i++){await page.locator('.bt-spell [data-a="castCharge"]').first().click({timeout:5000}).catch(()=>{});ch=await page.waitForFunction(()=>window.__spellTest.state().charging===true,null,{timeout:3000}).then(()=>true,()=>false)}
+  assert.ok(ch,'Aufladen beginnt');
   await page.evaluate(()=>window.__spellTest.start(true));
   assert.match(await page.locator('.bt-spell [data-a="castNow"]').first().getAttribute('aria-label'),/Stundenglas/);
   assert.deepEqual(errors,[]);
