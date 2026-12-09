@@ -4,7 +4,7 @@
    width/height are 5x5. Formats other than 5x5 are proposals until regression and approval. */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.ValcrestArenaGeometry=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
-const FORMATS=Object.freeze([[5,5],[6,6],[8,8],[8,10],[10,10],[12,12]].map(([width,height])=>Object.freeze({width,height,id:width+"x"+height})));
+const FORMATS=Object.freeze([[5,5],[6,6],[7,7],[8,8],[8,10],[10,10],[12,12]].map(([width,height])=>Object.freeze({width,height,id:width+"x"+height})));
 const LEGACY=FORMATS[0];
 const ok=(w,h)=>FORMATS.some(f=>f.width===w&&f.height===h);
 function dims(src){

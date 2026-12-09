@@ -6,11 +6,12 @@
 const f=o=>Object.freeze(o);
 return f({
  arena:f({
-  // 08.12.2026: for now only 5x5 maps; formats and large arenas are decided later. Infrastructure stays testable via VC_C2_FORCE_ARENA.
-  largeArenasEnabled:false,
-  // 08.12.2026: 8x8 only for large outdoor places (atmosphere profiles), everything else 5x5.
-  largeOutdoorProfiles:f(["market","arena","forest","garden","farm","cemetery"]),
-  largeFormat:f({width:8,height:8}),
+  // 09.12.2026 (Autorin): 7x7 auf Plätzen, in Hallen, Wiesen/Gärten, Wald und Friedhof – nur bei vielen Gegnern; sonst 5x5.
+  largeArenasEnabled:true,
+  largeOutdoorProfiles:f(["market","arena","throne","library","warehouse","chapel","garden","farm","forest","cemetery"]),
+  largeFormat:f({width:7,height:7}),
+  // Ab so vielen Gegnern wird an diesen Orten groß gekämpft.
+  largeMinEnemies:3,
   // 08.12.2026: enemy start rows relative to the hero row on large arenas (rows above the hero).
   enemyRows:f({melee:f([3,4]),meleeFar:f([4,5]),ranged:f([5,6]),late:f([4,5])}),
   // Zoom for large arenas on narrow screens: board scale and the viewport width below which it applies.

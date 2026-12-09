@@ -44,7 +44,8 @@ const html=host.replace(end,"\n"+hook+end);
   assert.ok(ok,'Sofort-Knopf wirkt den Zauber');
   assert.equal((await page.evaluate(()=>window.__spellTest.state())).modal,false,"no modal opened");
   await page.evaluate(()=>window.__spellTest.start(false));
-  let ch=false;for(let i=0;i<5&&!ch;i++){await page.locator('.bt-spell [data-a="castCharge"]').first().click({timeout:5000}).catch(()=>{});ch=await page.waitForFunction(()=>window.__spellTest.state().charging===true,null,{timeout:3000}).then(()=>true,()=>false)}
+  // Aufladen beginnt: Kosten werden bezahlt und der Zustand gesetzt. Ein Treffer im Gegnerzug kann das Laden per Konzentrationswurf sofort beenden – dann zählen die bezahlten Kosten.
+  let ch=false;for(let i=0;i<5&&!ch;i++){const r0=await page.evaluate(()=>window.__spellTest.state());await page.locator('.bt-spell [data-a="castCharge"]').first().click({timeout:5000}).catch(()=>{});ch=await page.waitForFunction(r0=>{const s=window.__spellTest.state();return s.charging===true||s.mana<r0.mana||s.hp<r0.hp},r0,{timeout:3000}).then(()=>true,()=>false)}
   assert.ok(ch,'Aufladen beginnt');
   await page.evaluate(()=>window.__spellTest.start(true));
   assert.match(await page.locator('.bt-spell [data-a="castNow"]').first().getAttribute('aria-label'),/Stundenglas/);

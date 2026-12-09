@@ -9,8 +9,8 @@ test("legacy and missing dimensions are 5x5",()=>{
  for(const s of [undefined,null,{},{tiles:[]},{size:5},{width:5,height:5}])assert.equal(G.dims(s).id,"5x5");
 });
 test("only documented formats accepted",()=>{
- assert.deepEqual(G.FORMATS.map(f=>f.id),["5x5","6x6","8x8","8x10","10x10","12x12"]);
- for(const s of [{size:4},{size:7},{width:10,height:8},{width:5.5,height:5},{width:"8",height:8},{size:30}])assert.throws(()=>G.dims(s));
+ assert.deepEqual(G.FORMATS.map(f=>f.id),["5x5","6x6","7x7","8x8","8x10","10x10","12x12"]);
+ for(const s of [{size:4},{size:9},{width:10,height:8},{width:5.5,height:5},{width:"8",height:8},{size:30}])assert.throws(()=>G.dims(s));
  assert.ok(Object.isFrozen(G.FORMATS)&&Object.isFrozen(G.FORMATS[2]));
 });
 test("5x5 projection equals host gPos and light map",()=>{
@@ -44,10 +44,10 @@ test("every format: tiles inside board, unique centres, 2:1 tiles, hero on botto
 });
 test("host format choice: 5x5 by default, 8x8 for large outdoor places; old grids read as 5x5",()=>{
  {const c=hv.C();delete c.g.aw;delete c.g.ah;assert.equal(hv.gDims().id,"5x5","grid without size reads as 5x5 (old saves)");c.g.aw=8;c.g.ah=8;assert.equal(hv.gDims().id,"8x8");delete c.g.aw;delete c.g.ah;}
- const B=require("../data/combat-balance.js");assert.deepEqual([...B.arena.largeOutdoorProfiles],["market","arena","forest","garden","farm","cemetery"],"author decision 08.12.2026");assert.deepEqual({...B.arena.largeFormat},{width:8,height:8});
+ const B=require("../data/combat-balance.js");assert.deepEqual([...B.arena.largeOutdoorProfiles],["market","arena","throne","library","warehouse","chapel","garden","farm","forest","cemetery"],"author decision 09.12.2026");assert.deepEqual({...B.arena.largeFormat},{width:7,height:7});assert.equal(B.arena.largeMinEnemies,3);
 
- assert.equal(B.arena.largeArenasEnabled,false,"08.12.2026: only 5x5 for now");
- {const c=hv.C();assert.equal(hv.gArenaFormat(c).id,"5x5","large arenas disabled: 5x5");hv.window.VC_C2_FORCE_ARENA={width:8,height:8};assert.equal(hv.gArenaFormat(c).id,"8x8","test override");hv.window.VC_C2_FORCE_ARENA=null;assert.equal(hv.gArenaFormat({...c,duel:true}).id,"5x5");}
+ assert.equal(B.arena.largeArenasEnabled,true,"09.12.2026: 7x7 an großen Orten bei vielen Gegnern");
+ {const c=hv.C();assert.equal(hv.gArenaFormat(c).id,"5x5","wenige Gegner oder kein großer Ort: 5x5");hv.window.VC_C2_FORCE_ARENA={width:8,height:8};assert.equal(hv.gArenaFormat(c).id,"8x8","test override");hv.window.VC_C2_FORCE_ARENA=null;assert.equal(hv.gArenaFormat({...c,duel:true}).id,"5x5");}
  assert.deepEqual(JSON.parse(JSON.stringify(B.arena.enemyRows)),{melee:[3,4],meleeFar:[4,5],ranged:[5,6],late:[4,5]},"enemy rows relative to hero (author decision)");
  for(let seed=1;seed<30;seed++){const h=HB.load(["newGame","startCombat","C"],{seed});h.window.VC_C2_FORCE_ARENA={width:8,height:8};const c=HB.combat(h,[{name:"Wache",level:1,tier:"normal"},{name:"Schütze",level:1,tier:"normal",ranged:true}]);const hy=c.g.h[1];
   // Placement is relative to the hero (melee 3-4 rows); enemies may already have acted once when combat opens.
