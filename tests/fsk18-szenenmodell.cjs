@@ -65,6 +65,11 @@ const api=ctx.api;
  ctx.S.scene={anwesend:[]};ctx.S.talk=null;const keepN=ctx.S.npcs.Mira;delete ctx.S.npcs.Mira;assert.equal(api.fskAuto('Ich verführe jemanden'),false);ctx.S.npcs.Mira=keepN;
  // Ohne reifen Modus: nie Übergabe.
  ctx.S.mature=false;assert.equal(api.fskAuto('Ich verführe Mira'),false);ctx.S.mature=true;
+ // Erzählweise: Standard bildhaft; Einstellung ändert Anweisung, Länge und Token-Grenze; Grenzen bleiben.
+ store['valcrest-fsk18']=JSON.stringify({on:true,age:true,key:'sk-or-test'});ctx.U.busy=false;ctx.S.scene={anwesend:[{wer:'Mira'}]};form.fskWho={value:'Mira'};form.fskWish={value:''};
+ await api.fskRun();let sys=requests.at(-1).b.messages[0].content;assert.match(sys,/bildhaft und ausführlich mit allen Sinnen/);assert.match(sys,/600 bis 900/);assert.equal(requests.at(-1).b.max_tokens,2400);assert.match(sys,/Feste Grenzen/);
+ store['valcrest-fsk18']=JSON.stringify({on:true,age:true,key:'sk-or-test',int:3});ctx.U.busy=false;await api.fskRun();sys=requests.at(-1).b.messages[0].content;
+ assert.match(sys,/sehr explizit und intensiv/);assert.equal(requests.at(-1).b.max_tokens,3200);assert.match(sys,/Alle Beteiligten sind erwachsen/);
  // Prügeln: zufälliger anderer Ortsteil, Kampf startet.
  ctx.S.combat=null;ctx.S.loc='hafen';api.devPruegel();assert.equal(ctx.S.loc,'gosse');assert.equal(combats.length,1);assert.equal(ctx.S.combat.devBrawl,'gosse');
  // Bordell: Besuch der Roten Laterne.
