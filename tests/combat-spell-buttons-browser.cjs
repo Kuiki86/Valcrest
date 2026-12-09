@@ -11,9 +11,9 @@ start(hourglass){dm=()=>{};tutOpen=()=>{};
  const core=Object.keys(CORES).find(k=>CORES[k].k==='dmg'&&!S.spells.some(s=>s.core===k));if(core)teachSpell(core);
  const h=H();h.mana=maxMana();S.loc='gildenring';U.view='story';startCombat([{name:'Wache',level:1,tier:'normal'}]);
  if(hourglass)S.combat.hourglass=true;try{closeModal()}catch(_){}document.querySelectorAll('.tut-pop,.nfi').forEach(e=>e.remove());U.cmenu='zau';render();
- return {spells:S.spells.length,mana:h.mana};
+ return {spells:S.spells.length,mana:h.mana,hp:h.hp,cast:(S.combat.log||[]).length};
 },
-state(){const c=S.combat;return {mana:H().mana,charging:c?!!c.charging:null,modal:document.getElementById('modal').classList.contains('on'),log:(c&&c.log||[]).slice(-3).join(' | ')}}
+state(){const c=S.combat;return {mana:H().mana,hp:H().hp,cast:c?(c.log||[]).length:0,charging:c?!!c.charging:null,modal:document.getElementById('modal').classList.contains('on'),log:(c&&c.log||[]).slice(-3).join(' | ')}}
 };`;
 const html=host.replace(end,"\n"+hook+end);
 (async()=>{
@@ -37,8 +37,11 @@ const html=host.replace(end,"\n"+hook+end);
    assert.match(await b.getAttribute('aria-label'),/sofort wirken|aufladen beginnen/);
   }
   if(process.env.SHOT)await page.screenshot({path:process.env.SHOT});
-  await now.click();
-  await page.waitForFunction(m=>window.__spellTest.state().mana<m,r.mana,{timeout:10000});
+  // Manche Zauber kosten LP statt Mana: es genügt, dass gewirkt wurde (Kosten oder Kampfprotokoll).
+  // Läuft gerade noch die Gegnerphase (Initiative), nimmt der Held den Befehl erst danach an: bis zu 5 Versuche.
+  const acted=r0=>{const s=window.__spellTest.state();return s.mana<r0.mana||s.hp<r0.hp||s.cast>r0.cast};
+  let ok=false;for(let i=0;i<5&&!ok;i++){const r0=await page.evaluate(()=>window.__spellTest.state());await page.locator('.bt-spell [data-a="castNow"]').first().click();ok=await page.waitForFunction(acted,r0,{timeout:3000}).then(()=>true,()=>false)}
+  assert.ok(ok,'Sofort-Knopf wirkt den Zauber');
   assert.equal((await page.evaluate(()=>window.__spellTest.state())).modal,false,"no modal opened");
   await page.evaluate(()=>window.__spellTest.start(false));
   await page.locator('.bt-spell [data-a="castCharge"]').first().click();
