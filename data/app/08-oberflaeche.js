@@ -567,6 +567,7 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'vol':S.settings=S.settings||{};S.settings.vol=+ds.v;sfx('coin');SND.ambLoc=undefined;ambient();break;
  case 'kraftL':kraftLesson();return;
  case 'venue':visitVenue(ds.v);return;
+ case 'fskCopy':vcCopyText(fskKey(),'OpenRouter-Key');return;
  case 'fskOpen':U.fskMsg='';modal(fskModal());return;
  case 'fskSave':{const c=fskReadForm();if(c){U.fskMsg='';closeModal();toast(c.on?'Szenenmodell gespeichert.':'Szenenmodell ausgeschaltet.');render()}else modal(fskModal());return}
  case 'fskTest':fskTest();return;
@@ -623,6 +624,7 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'dmxV22':{try{localStorage.setItem('valcrest.dmV22.prompt',dmxV22On()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
  case 'dmxUsageReset':if(dmUsage&&confirm('Alle lokal erfassten Tokenmessdaten zurücksetzen? Spielstand und API-Keys bleiben erhalten.')){dmUsage.reset();modal(dmxModal())}return;
  case 'dmxProv':U.dmxProv=DMXP[ds.v]?ds.v:'claude';U.dmxMsg='';modal(dmxModal());return;
+ case 'dmxCopy':{const p=U.dmxProv||(dmxCfg()||{}).prov||'claude',r=dmxRing()[p];vcCopyText(r&&r.key,(DMXP[p]?DMXP[p].n+'-':'')+(DMXP[p]&&DMXP[p].cf?'Worker-Passwort':'Key'));return}
  case 'dmxPaste':{const done=t=>{const i=$('#dmxKey');if(i){i.value=String(t||'').trim();i.focus()}};try{navigator.clipboard.readText().then(done).catch(()=>toast('Einfügen nicht erlaubt – ins Feld tippen und dort einfügen.'))}catch(e){toast('Einfügen nicht erlaubt – ins Feld tippen und dort einfügen.')}return}
  case 'dmxTest':dmxTestRun();return;
  case 'cfwToggle':U.cfwOpen=!U.cfwOpen;return;
