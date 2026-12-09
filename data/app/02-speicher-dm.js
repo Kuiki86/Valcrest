@@ -451,14 +451,18 @@ learn: null oder {"profession":"${PROFS.join('|')}"}, wenn ein Lehrmeister dem H
 
 const FALLB={kronhuegel:'Fanfaren wehen vom Schlosshof herüber, Kutschen rollen über poliertes Pflaster, und irgendwo hinter einem Fächer wird über dich getuschelt.',arkanum:'In den Gängen des Arkanums knistert Restmagie, ein Buch blättert sich selbst um, und eine Glocke ruft die Novizen zur nächsten Stunde.',gildenring:'Händler preisen ihre Waren an, Waagen klirren, und ein Ausrufer verkündet neue Zölle.',messing:'Kolben stampfen, Dampf zischt aus den Rohren, und blaues Kristalllicht flackert in den Werkhallen.',hafen:'Möwen kreischen über den Masten, Taue knarren, und es riecht nach Teer, Salz und Fisch.',gosse:'Unter der Kupferbrücke tropft Wasser, Kinder rennen barfuß durch die Pfützen, und aus einer Spelunke dringt grölender Gesang.',tiefe:'Wasser rauscht in fernen Kanälen, deine Schritte hallen, und in der Dunkelheit scharrt etwas.',hain:'Wind geht durch die alten Eichen, Moos dämpft jeden Schritt, und zwischen den Steinen summt etwas Uraltes.',steinbezirk:'Handwerker hämmern, Mägde schwatzen am Brunnen, und der Duft frischen Brots zieht durch die Gasse.',tempel:'Weihrauch hängt zwischen den Säulen, Gebete murmeln, und die Statuen der Zwölf blicken auf dich herab.'};
 /*BISHER*/// Langzeitgedächtnis: ältere Ereignissätze verdichtet der DM im selben Zug (kein Zusatzaufruf).
-const BISHER=Object.freeze({keep:10,min:8,max:10,len:360});let bisherAsk=[];
+const BISHER=Object.freeze({keep:10,min:8,max:10,len:360,grounded:.5});let bisherAsk=[];
 function bisherPending(){const m=(S&&S.memory)||[],old=m.length-BISHER.keep;return old>=BISHER.min?m.slice(0,old):[]}
 function bisherBlock(){const c=Array.isArray(S.bisher)?S.bisher:[],p=bisherPending();bisherAsk=p.slice();let s='';
  if(c.length)s+='BISHER GESCHAH (verdichtete frühere Ereignisse, feststehend)\n'+c.map(x=>'- '+x).join('\n')+'\n\n';
  if(p.length)s+='ZUM VERDICHTEN (ältere Ereignisse)\n'+p.map(x=>'- '+x).join('\n')+'\nGib zusätzlich im JSON "bisher":"2–3 Sätze" zurück, die NUR diese älteren Ereignisse zusammenfassen: Namen, Entscheidungen, offene Folgen. Nichts hinzufügen, nichts umdeuten, nichts vorwegnehmen.\n\n';
  return s}
+// Schutz gegen erfundene Zusammenfassungen: Die meisten Inhaltswörter müssen in den verdichteten Einträgen vorkommen.
+function bisherGrounded(t,ask){const stem=w=>w.replace(/^ge(?=[a-zäöü]{4})/,'').slice(0,5),words=x=>(String(x).toLowerCase().match(/[a-zäöüß]{4,}/g)||[]).filter(w=>!BISHER_STOP.has(w));
+ const src=new Set(ask.flatMap(words).map(stem)),own=words(t);if(!own.length)return false;return own.filter(w=>src.has(stem(w))).length/own.length>=BISHER.grounded}
+const BISHER_STOP=new Set(['eine','einen','einem','einer','eines','der','die','das','dann','dass','sich','sein','seine','seiner','ihre','ihren','ihrem','auch','aber','noch','nach','wird','wurde','wurden','haben','hatte','hatten','sind','war','waren','ist','und','oder','mit','von','vom','zum','zur','beim','dabei','danach','später','zuvor','bisher','dort','hier','held','heldin','helden','benchmark']);
 function bisherApply(j){const ask=bisherAsk;bisherAsk=[];const t=j&&typeof j.bisher==='string'?j.bisher.trim().replace(/\s+/g,' '):'';
- if(!ask.length||t.length<20||!Array.isArray(S.memory))return false;
+ if(!ask.length||t.length<20||!Array.isArray(S.memory)||!bisherGrounded(t,ask))return false;
  for(let i=0;i<ask.length;i++)if(S.memory[i]!==ask[i])return false;
  S.bisher=(Array.isArray(S.bisher)?S.bisher:[]).concat(t.slice(0,BISHER.len)).slice(-BISHER.max);S.memory.splice(0,ask.length);return true}
 const sleepMs=ms=>new Promise(r=>setTimeout(r,ms));
