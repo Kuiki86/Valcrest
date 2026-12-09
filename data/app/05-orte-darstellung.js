@@ -402,12 +402,14 @@ const STY=()=>S.story||(S.story=newStory());
    ein Szenenmodell eingerichtet, kann der Spieler eine romantische oder erotische Szene an ein ungefiltertes Modell bei
    OpenRouter übergeben. Danach bekommt der Haupt-DM nur eine jugendfreie Zusammenfassung und erzählt weiter.
    Die Szene steht im Log als who:'fsk' und wird nie in den Kontext des Haupt-DM übernommen. */
-const FSK_KEY='valcrest-fsk18',FSK_DEF_MODEL='venice/uncensored:free',FSK_SPLIT='---ZUSAMMENFASSUNG---';
+const FSK_KEY='valcrest-fsk18',FSK_DEF_MODEL='cognitivecomputations/dolphin-mistral-24b-venice-edition:free',FSK_SPLIT='---ZUSAMMENFASSUNG---';
 function fskCfg(){try{const c=JSON.parse(localStorage.getItem(FSK_KEY)||'null');return c&&typeof c==='object'?c:{}}catch(e){return{}}}
 function fskSaveCfg(c){try{localStorage.setItem(FSK_KEY,JSON.stringify(c))}catch(e){}}
 // Eigener OpenRouter-Key des Szenenmodells; sonst der Key des Haupt-DM, falls der selbst ein OpenRouter-Key ist.
 function fskKey(){const c=fskCfg();if(c.key)return c.key;const d=typeof dmxCfg==='function'?dmxCfg():null;return d&&d.prov==='openrouter'?d.key:''}
-function fskModel(){return String(fskCfg().model||'').trim()||FSK_DEF_MODEL}
+// „venice/uncensored“ ist nur der Seitenname bei OpenRouter; die API erwartet die volle Kennung.
+const FSK_ALIAS={'venice/uncensored:free':'cognitivecomputations/dolphin-mistral-24b-venice-edition:free','venice/uncensored':'cognitivecomputations/dolphin-mistral-24b-venice-edition'};
+function fskModel(){const m=String(fskCfg().model||'').trim()||FSK_DEF_MODEL;return FSK_ALIAS[m]||m}
 function fskReady(){const c=fskCfg();return !!(S&&S.mature&&c.on&&c.age&&fskKey())}
 function fskModal(){const c=fskCfg(),d=typeof dmxCfg==='function'?dmxCfg():null,reuse=d&&d.prov==='openrouter';
  return`<h2>FSK-18-Szenenmodell</h2><p class="small">Romantische und erotische Szenen kann ein ungefiltertes Modell bei OpenRouter übernehmen. Der Haupt-DM erzählt danach mit einer jugendfreien Zusammenfassung weiter und sieht die Szene selbst nie.</p>${S&&S.mature?'':'<p class="err small">Der reife Modus (18+) ist bei diesem Helden aus. Schalte ihn im Menü „Held“ ein.</p>'}
