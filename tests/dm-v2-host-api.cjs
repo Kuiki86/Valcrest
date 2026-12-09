@@ -40,5 +40,8 @@ const reply={choices:[{message:{content:'{"narration":"OK"}'}}],usage:{prompt_to
  assert.equal(sandbox.valcrestDMUsage().attempts,10);
  await assert.rejects(sandbox.dmxAuto('JSON',{usageTurn:5,requestBudget:budget}),e=>e.code==='request_budget');
  assert.equal(requests.length-before,2);
+ // Alle Anbieter scheitern: Meldung nennt jeden Anbieter mit Grund, nicht nur den letzten Ersatz.
+ queue.push({ok:false,error:{code:'empty',message:'Der Anbieter hat die Antwort aus Sicherheitsgründen zurückgehalten.'}},{ok:false,error:{code:'overloaded',message:'überlastet'}},{ok:false,error:{code:'model',message:'Modell nicht verfügbar'}});
+ await assert.rejects(sandbox.dmxAuto('JSON',{usageTurn:6,noAlt:true}),e=>e.code==='model'&&/OpenAI: Der Anbieter hat die Antwort aus Sicherheitsgründen zurückgehalten/.test(e.message)&&/Claude: überlastet/.test(e.message)&&/Gemini: Modell nicht verfügbar/.test(e.message));
  console.log('Host adapter: stream fallback, rate-limit failover, network/billing failover, permission stop and usage accounting passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});

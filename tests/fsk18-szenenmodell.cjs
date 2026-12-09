@@ -57,6 +57,8 @@ const api=ctx.api;
  ctx.S.scene={anwesend:[{wer:'Mira',wo:'im Hinterhof'}]};let n=requests.length;
  assert.equal(api.fskAuto('Ich verführe sie im Hinterhof'),true);await new Promise(r=>setTimeout(r,0));await new Promise(r=>setTimeout(r,0));
  assert.equal(requests.length,n+1);assert.match(requests.at(-1).b.messages[1].content,/Partnerin oder Partner: Mira/);
+ const you=ctx.S.log.filter(e=>e.who==='you').at(-1);assert.equal(you.fsk,1,'Freitext der Szene ist markiert');
+ assert.ok(app('02-speicher-dm.js').includes("e.who!=='fsk'&&!e.fsk&&e.text"),'markierter Freitext geht nicht an den Haupt-DM');
  // Kind in der Szene oder im Text: blockiert, nichts geht hinaus (auch nicht an den Haupt-DM).
  ctx.U.busy=false;ctx.S.scene={anwesend:[{wer:'Mira'},{wer:'Fips'}]};n=requests.length;const d0=dms.length;
  assert.equal(api.fskAuto('Ich verführe Mira'),true);assert.equal(requests.length,n);
@@ -75,6 +77,6 @@ const api=ctx.api;
  // Bordell: Besuch der Roten Laterne.
  ctx.S.combat=null;ctx.S.loc='gosse';api.devBordell();assert.equal(ctx.S.loc,'hafen');assert.equal(dms.at(-1).venue,'laterne');
  // Haupt-DM-Kontext übernimmt keine FSK-Einträge.
- assert.ok(app('02-speicher-dm.js').includes("e.who!=='sys'&&e.who!=='fsk'&&e.text&&!e.live"));
+ assert.ok(app('02-speicher-dm.js').includes("e.who!=='sys'&&e.who!=='fsk'&&!e.fsk&&e.text&&!e.live"));
  console.log('fsk18-szenenmodell: Freischaltung, Jugendschutz im Code, Übergabe, Abgrenzung zum Haupt-DM, admin_dev-Testaufgaben');
 })().catch(e=>{console.error(e);process.exit(1)});
