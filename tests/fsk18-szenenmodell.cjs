@@ -44,10 +44,12 @@ const api=ctx.api;
  ctx.S.npcs.Mira=keep;ctx.S.scene.anwesend=[{wer:'Mira'}];
  // Übergabe: Szene als who:'fsk', Haupt-DM bekommt nur die Zusammenfassung.
  form.fskWish={value:''};await api.fskRun();
- assert.equal(requests.length,1);assert.equal(requests[0].b.model,'venice/uncensored:free');assert.equal(requests[0].c.prov,'openrouter');
+ assert.equal(requests.length,1);assert.equal(requests[0].b.model,'cognitivecomputations/dolphin-mistral-24b-venice-edition:free');assert.equal(requests[0].c.prov,'openrouter');
  assert.match(requests[0].b.messages[0].content,/erwachsen/);
  const e=ctx.S.log.at(-1);assert.equal(e.who,'fsk');assert.equal(e.text,'Szenentext.');assert.ok(!e.live);
  const d=dms.at(-1);assert.match(d.text,/Sie verbrachten die Nacht zusammen/);assert.doesNotMatch(d.text,/Szenentext/);
+ // Seitenname als Modell eingetragen -> volle API-Kennung.
+ store['valcrest-fsk18']=JSON.stringify({on:true,age:true,key:'sk-or-test',model:'venice/uncensored:free'});form.fskWish={value:''};form.fskWho={value:'Mira'};ctx.U.busy=false;await api.fskRun();assert.equal(requests.at(-1).b.model,'cognitivecomputations/dolphin-mistral-24b-venice-edition:free');
  // Prügeln: zufälliger anderer Ortsteil, Kampf startet.
  ctx.S.combat=null;ctx.S.loc='hafen';api.devPruegel();assert.equal(ctx.S.loc,'gosse');assert.equal(combats.length,1);assert.equal(ctx.S.combat.devBrawl,'gosse');
  // Bordell: Besuch der Roten Laterne.
