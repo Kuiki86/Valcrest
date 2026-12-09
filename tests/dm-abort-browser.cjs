@@ -12,7 +12,7 @@ async function run(browser,replies,probe,pre){
  const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
  const p=await ctx.newPage(),errs=[],reqs=[];p.on("pageerror",e=>errs.push(e.message));
  await ctx.route(u=>u.hostname!=="127.0.0.1"&&!/generativelanguage\.googleapis\.com/.test(u.href),r=>r.abort());
- await p.route(/generativelanguage\.googleapis\.com/,async route=>{const body=route.request().postData()||'';const n=reqs.length;reqs.push(body);const rep=replies[Math.min(n,replies.length-1)];
+ await p.route(/generativelanguage\.googleapis\.com/,async route=>{const body=route.request().url()+'\n'+(route.request().postData()||'');const n=reqs.length;reqs.push(body);const rep=replies[Math.min(n,replies.length-1)];
   if(rep.delay)await new Promise(r=>setTimeout(r,rep.delay));
   await route.fulfill({status:200,headers:{'content-type':'text/event-stream','access-control-allow-origin':'*'},body:sse(rep.text,rep.cut)})});
  await p.addInitScript(()=>{localStorage.setItem('valcrest-dm',JSON.stringify({prov:'gemini',key:'AIzaTEST',models:{quick:'gemini-3.5-flash-lite',default:'gemini-3.5-flash-lite',complex:'gemini-3.5-flash-lite'}}))});
@@ -32,14 +32,19 @@ async function run(browser,replies,probe,pre){
   let r=await run(browser,[{text:FULL,cut:AFTER}],async p=>{await p.waitForFunction(()=>!U.busy,null,{timeout:30000})});
   assert.equal(r.reqs.length,1);
   assert.equal(r.fin.text,NARR);assert.deepEqual(r.fin.opts,['Weiter']);assert.equal(r.fin.err,'');
-  // 2) Abbruch mitten in der Erzählung -> neuer Versuch, der Grund steht in der Statuszeile.
-  r=await run(browser,[{text:FULL,cut:INSIDE},{text:FULL,delay:3000}],async p=>{
+  // 2) Abbruch mitten in der Erzählung -> Ersatzmodell desselben Anbieters springt im selben Versuch ein.
+  r=await run(browser,[{text:FULL,cut:INSIDE},{text:FULL}],async p=>{await p.waitForFunction(()=>!U.busy,null,{timeout:30000})});
+  assert.equal(r.reqs.length,2);
+    const mdl=x=>(x.match(/models\/([^:]+):/)||[])[1];assert.equal(mdl(r.reqs[0]),'gemini-3.5-flash-lite');assert.ok(/^gemini-2\.5-flash/.test(mdl(r.reqs[1])),'zweiter Aufruf mit Ersatzmodell');
+  assert.equal(r.fin.text,NARR);assert.deepEqual(r.fin.opts,['Ich nehme die Tafel.']);
+  // 2b) Ersatz scheitert auch -> neuer Versuch, der Grund steht in der Statuszeile.
+  r=await run(browser,[{text:FULL,cut:INSIDE},{text:FULL,cut:INSIDE},{text:FULL,delay:3000}],async p=>{
    await p.waitForFunction(()=>/Versuch 2 von 3/.test((S.log.slice(-1)[0]||{}).text||''),null,{timeout:30000});
    const mid=await p.evaluate(()=>(S.log.slice(-1)[0]||{}).text);
    await p.waitForFunction(()=>!U.busy,null,{timeout:40000});return {mid};
   });
   assert.match(r.out.mid,/Versuch 2 von 3 – /,'Grund sichtbar');
-  assert.equal(r.reqs.length,2);assert.equal(r.fin.text,NARR);assert.deepEqual(r.fin.opts,['Ich nehme die Tafel.']);
+  assert.equal(r.fin.text,NARR);
   // 3) Gültige Antwort: ein Aufruf, volle Optionen.
   r=await run(browser,[{text:FULL}],async p=>{await p.waitForFunction(()=>!U.busy,null,{timeout:30000})});
   assert.equal(r.reqs.length,1);assert.equal(r.fin.text,NARR);assert.deepEqual(r.fin.opts,['Ich nehme die Tafel.']);
