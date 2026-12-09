@@ -19,7 +19,7 @@ const ctx={localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=Stri
  VSQ:{npc:{fips:['Fips','Kleiner Läufer der Kupferratten (Kind)'],rika:['Rika Zwirn','Bandenkopf der Kupferratten']}},
  S:{hero:{name:'admin_dev'},mature:false,loc:'hafen',min:1300,log:[],npcs:{Mira:{rel:50},'Mara Krähe':{rel:45,role:'Rivale',note:'Anführerin der Kinderbande vom Fischmarkt'}},scene:{anwesend:[{wer:'Fips',wo:'neben dir'},{wer:'Mira',wo:'am Tresen'}]},combat:null}};
 vm.createContext(ctx);
-vm.runInContext(src.slice(a)+';globalThis.api={fskReady,fskRun,devOffers,devPruegel,devBordell,FSK_SPLIT,fskPartners,fskSceneModal,fskMinor,fskWishBad};',ctx);
+vm.runInContext(src.slice(a)+';globalThis.api={fskReady,fskRun,devOffers,devPruegel,devBordell,FSK_SPLIT,fskPartners,fskSceneModal,fskMinor,fskWishBad,fskDetect,fskAuto};',ctx);
 const api=ctx.api;
 (async()=>{
  // Ohne reifen Modus, Volljährigkeit und Key bleibt das Szenenmodell aus; admin_dev sieht die Bordell-Aufgabe gesperrt.
@@ -50,6 +50,21 @@ const api=ctx.api;
  const d=dms.at(-1);assert.match(d.text,/Sie verbrachten die Nacht zusammen/);assert.doesNotMatch(d.text,/Szenentext/);
  // Seitenname als Modell eingetragen -> volle API-Kennung.
  store['valcrest-fsk18']=JSON.stringify({on:true,age:true,key:'sk-or-test',model:'venice/uncensored:free'});form.fskWish={value:''};form.fskWho={value:'Mira'};ctx.U.busy=false;await api.fskRun();assert.equal(requests.at(-1).b.model,'cognitivecomputations/dolphin-mistral-24b-venice-edition:free');
+ // Freitext: erotische Handlung wird erkannt und an das Szenenmodell übergeben, Alltägliches nicht.
+ assert.equal(api.fskDetect('Ich biete ihm einen blowjob im dunklen hinterhof'),true);
+ for(const t of ['Ich frage nach dem Preis eines Heiltranks','Ich streichle die Katze','Ich blase die Kerze aus','Ich schlafe in meiner Kammer'])assert.equal(api.fskDetect(t),false,t);
+ store['valcrest-fsk18']=JSON.stringify({on:true,age:true,key:'sk-or-test'});ctx.U.busy=false;
+ ctx.S.scene={anwesend:[{wer:'Mira',wo:'im Hinterhof'}]};let n=requests.length;
+ assert.equal(api.fskAuto('Ich verführe sie im Hinterhof'),true);await new Promise(r=>setTimeout(r,0));await new Promise(r=>setTimeout(r,0));
+ assert.equal(requests.length,n+1);assert.match(requests.at(-1).b.messages[1].content,/Partnerin oder Partner: Mira/);
+ // Kind in der Szene oder im Text: blockiert, nichts geht hinaus (auch nicht an den Haupt-DM).
+ ctx.U.busy=false;ctx.S.scene={anwesend:[{wer:'Mira'},{wer:'Fips'}]};n=requests.length;const d0=dms.length;
+ assert.equal(api.fskAuto('Ich verführe Mira'),true);assert.equal(requests.length,n);
+ ctx.S.scene={anwesend:[{wer:'Mira'}]};assert.equal(api.fskAuto('Ich verführe Fips'),true);assert.equal(requests.length,n);
+ // Kein eindeutiges erwachsenes Gegenüber: Haupt-DM erzählt (abgeblendet).
+ ctx.S.scene={anwesend:[]};ctx.S.talk=null;const keepN=ctx.S.npcs.Mira;delete ctx.S.npcs.Mira;assert.equal(api.fskAuto('Ich verführe jemanden'),false);ctx.S.npcs.Mira=keepN;
+ // Ohne reifen Modus: nie Übergabe.
+ ctx.S.mature=false;assert.equal(api.fskAuto('Ich verführe Mira'),false);ctx.S.mature=true;
  // Prügeln: zufälliger anderer Ortsteil, Kampf startet.
  ctx.S.combat=null;ctx.S.loc='hafen';api.devPruegel();assert.equal(ctx.S.loc,'gosse');assert.equal(combats.length,1);assert.equal(ctx.S.combat.devBrawl,'gosse');
  // Bordell: Besuch der Roten Laterne.

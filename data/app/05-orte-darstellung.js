@@ -452,7 +452,19 @@ ${wish?'Wunsch des Spielers: '+wish+'\n':''}Bisherige Erzählung (jugendfrei, nu
 ${prev||'(keine)'}`}
 async function fskRun(){if(U.busy||S.combat||!fskReady())return;const g=id=>document.getElementById(id);const who=String((g('fskWho')||{}).value||'').trim(),wish=String((g('fskWish')||{}).value||'').trim().slice(0,600);
  if(!who||!fskPartners().includes(who)){toast('Bitte wähle eine erwachsene Figur aus der Liste.');return}if(fskWishBad(wish)){toast('Der Wunsch nennt eine minderjährige Figur oder Kinder. So wird keine Szene erzählt.');return}
- U.fskWho=who;closeModal();U.busy=true;const ent={who:'fsk',text:'',live:true};S.log.push(ent);render();
+ closeModal();return fskStart(who,wish)}
+/*FSKAUTO*/// Freitext: erkennt erotische Handlungen und übergibt sie (reifer Modus, Szenenmodell eingerichtet) an das Szenenmodell.
+// Gegenüber: im Text genannte erwachsene Figur, sonst die einzige erwachsene Figur der Szene, sonst der Gesprächspartner. Sonst erzählt der Haupt-DM (abgeblendet).
+const FSK_EROTIC=/\b(sex\w*|blowjob|oralverkehr|oralsex|vögeln|vögle|ficken|fick\w*|bumsen|beischlaf|liebe machen|miteinander schlafen|(?:mit (?:ihr|ihm|dir|euch)|zusammen) schlafen|verführ\w*|entkleid\w*|zieh\w* (?:sie|ihn|mich|dich) aus|erotisch\w*|intim\w*|lustvoll\w*|befriedig\w*|leck\w* (?:sie|ihn)|brüste|knutsch\w*|leidenschaftlich küss\w*)\b/i;
+function fskDetect(t){return FSK_EROTIC.test(String(t||''))}
+function fskPartnerFor(t){const ps=fskPartners(),lt=String(t||'').toLowerCase();const named=ps.filter(n=>String(n).split(/\s+/).some(w=>w.length>=3&&!(typeof SPK_TITLE!=='undefined'&&SPK_TITLE.has(w.toLowerCase()))&&lt.includes(w.toLowerCase())));if(named.length===1)return named[0];if(named.length>1)return null;
+ const here=((((S.scene||{}).anwesend)||[]).map(a=>a&&a.wer).filter(Boolean));const adultsHere=here.filter(n=>ps.includes(n));if(here.length&&adultsHere.length===1&&here.length===1)return adultsHere[0];if(S.talk&&S.talk.n&&ps.includes(S.talk.n))return S.talk.n;return null}
+function fskKidsHere(){return((((S.scene||{}).anwesend)||[]).map(a=>a&&a.wer).filter(Boolean)).some(n=>fskMinor(n))}
+function fskAuto(t){if(!t||S.combat||U.busy||!fskReady()||!fskDetect(t))return false;if(fskWishBad(t)||fskKidsHere()){toast('Das wird nicht erzählt: In Text oder Szene ist eine minderjährige Figur.');return true}
+ const who=fskPartnerFor(t);if(!who){toast('Für eine 18+-Szene: Nenne eine erwachsene Figur aus der Szene oder wähle sie unter „Szene (18+)“.');return false}
+ S.log.push({who:'you',text:t});fskStart(who,t.slice(0,600));return true}
+async function fskStart(who,wish){if(U.busy||S.combat||!fskReady()||!fskPartners().includes(who)||fskWishBad(wish))return;if(fskKidsHere()){toast('Keine 18+-Szene, solange eine minderjährige Figur in der Szene ist.');return}
+ U.fskWho=who;U.busy=true;const ent={who:'fsk',text:'',live:true};S.log.push(ent);render();
  let out='';try{out=await fskCall([{role:'system',content:fskSystem()},{role:'user',content:fskUser(who,wish)}])}catch(e){S.log.splice(S.log.indexOf(ent),1);U.busy=false;save();render();toast('Szenenmodell: '+((e&&e.message)||'Fehler'));return}
  const i=out.indexOf(FSK_SPLIT),scene=(i>=0?out.slice(0,i):out).trim(),sum=(i>=0?out.slice(i+FSK_SPLIT.length):'').trim().slice(0,400)||`Der Held und ${who} verbrachten eine vertraute Zeit miteinander.`;
  delete ent.live;ent.text=scene||'(Das Szenenmodell hat nichts geschrieben.)';ent.warn='18+ · erzählt vom Szenenmodell '+fskModel();U.busy=false;advMin(60);save();render();
