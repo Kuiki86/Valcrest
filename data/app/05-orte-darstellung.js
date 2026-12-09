@@ -467,7 +467,7 @@ function fskPartnerFor(t){const ps=fskPartners(),lt=String(t||'').toLowerCase();
 function fskKidsHere(){return((((S.scene||{}).anwesend)||[]).map(a=>a&&a.wer).filter(Boolean)).some(n=>fskMinor(n))}
 function fskAuto(t){if(!t||S.combat||U.busy||!fskReady()||!fskDetect(t))return false;if(fskWishBad(t)||fskKidsHere()){toast('Das wird nicht erzählt: In Text oder Szene ist eine minderjährige Figur.');return true}
  const who=fskPartnerFor(t);if(!who){toast('Für eine 18+-Szene: Nenne eine erwachsene Figur aus der Szene oder wähle sie unter „Szene (18+)“.');return false}
- S.log.push({who:'you',text:t});fskStart(who,t.slice(0,600));return true}
+ S.log.push({who:'you',text:t,fsk:1});fskStart(who,t.slice(0,600));return true}
 async function fskStart(who,wish){if(U.busy||S.combat||!fskReady()||!fskPartners().includes(who)||fskWishBad(wish))return;if(fskKidsHere()){toast('Keine 18+-Szene, solange eine minderjährige Figur in der Szene ist.');return}
  U.fskWho=who;U.busy=true;const ent={who:'fsk',text:'*Das Szenenmodell übernimmt und schreibt die Szene …*',live:true};S.log.push(ent);render();
  let out='';try{out=await fskCall([{role:'system',content:fskSystem()},{role:'user',content:fskUser(who,wish)}],FSK_INT[fskInt()].t)}catch(e){S.log.splice(S.log.indexOf(ent),1);U.busy=false;save();render();toast('Szenenmodell: '+((e&&e.message)||'Fehler'));return}
