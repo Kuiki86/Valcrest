@@ -70,3 +70,4 @@ jobs:
           done
           node tests/dm-v40-browser.cjs
           node tests/dm-v40-bundled-browser.cjs
+          node tests/dm-abort-browser.cjs
