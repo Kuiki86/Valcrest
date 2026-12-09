@@ -37,6 +37,17 @@ const html=host.replace(end,"\n"+hook+end);
    await page.locator('#mbox .vc-cat.on').filter({hasNot:page.locator('text=Alle')}).first().waitFor();
    assert.equal(await page.locator('#mbox .vc-cat.on').getAttribute('aria-label'),label);
    assert.equal((await page.locator('#mbox .vc-cat-label').innerText()).trim(),label,'Name der gewählten Kategorie steht darunter');
+   if(name!=='admin_dev'){
+    // Materialien: eigener Punkt, nicht unter den anderen Kategorien.
+    const matTab=page.locator('#mbox .vc-cat[aria-label="Materialien"]');assert.equal(await matTab.count(),1,'Materialien-Tab vorhanden');
+    assert.equal(await page.locator('#mbox [data-kind="buyMat"]').count(),0,'keine Materialien unter anderer Kategorie');
+    await page.locator('#mbox .vc-cat[aria-label="Alle"]').click();await page.locator('#mbox .vc-cat.on[aria-label="Alle"]').waitFor();
+    assert.equal(await page.locator('#mbox [data-kind="buyMat"]').count(),0,'auch nicht unter „Alle“');
+    await matTab.click();await page.locator('#mbox .vc-cat.on[aria-label="Materialien"]').waitFor();
+    assert.ok(await page.locator('#mbox [data-kind="buyMat"]').count()>0,'Materialien im eigenen Tab');
+    assert.equal(await page.locator('#mbox .vc-shop-item').count(),0,'keine Waren im Materialien-Tab');
+    assert.equal(await page.locator('#mbox [data-a="vcShopSort"]').count(),0,'kein Sortierknopf bei Materialien');
+   }
    if(process.env.SHOT&&name!=='admin_dev')await page.locator('#mbox').screenshot({path:process.env.SHOT});
   }
   assert.deepEqual(errors,[]);
