@@ -50,6 +50,13 @@ async function open(browser,reduced){
   // Schalter in den Einstellungen vorhanden
   const btn=await page.evaluate(()=>{U.view='hero';U.htab='opt';try{render()}catch(_){}return !!document.querySelector('[data-a="ambBg"]')});
   assert.equal(btn,true,'Schalter „Lebendiger Hintergrund“ in den Einstellungen');
+  // Fremde Herkunftsszene darf nicht als Ortsbild erscheinen (Knappe im Arkanum zeigt das Arkanum).
+  if(!(await page.evaluate(()=>!!window.VC_ASSETS)))await page.addScriptTag({url:'/data/rc11-assets.js'});
+  r=await page.evaluate(async()=>{await srtIndex();const x=window.__ambTest.start('arkanum','knappe');await new Promise(res=>setTimeout(res,300));render();
+   const st=window.__ambTest.state();return {src:st.src,img:IMG.arkanum,strip:[...document.querySelectorAll('.story figure.vc-strip img')].pop()?.getAttribute('src'),banner:document.querySelector('.vc-scene-image')?.getAttribute('src')||null,home:vcSceneHome()}});
+  assert.equal(r.home,'kronhuegel');assert.equal(r.src,r.img,'Hintergrund = Arkanum-Bild');assert.equal(r.strip,r.img,'Streifen = Arkanum-Bild');assert.equal(r.banner,null,'kein fremdes Szenenbild im Banner');
+  r=await page.evaluate(async()=>{const x=window.__ambTest.move('kronhuegel');await new Promise(res=>setTimeout(res,50));return {src:x.src,key:vcSceneKey(),scene:window.VC_ASSETS.scene[vcSceneKey()]||null}});
+  assert.ok(r.key&&r.src===r.scene,'am Heimatort gilt das Szenenbild: '+JSON.stringify(r));
   assert.deepEqual(errors,[]);await context.close();
   const b=await open(browser,true);
   r=await b.page.evaluate(()=>window.__ambTest.start('arkanum','novize'));assert.equal(r.mode,'still','reduzierte Bewegung: Standbild');
