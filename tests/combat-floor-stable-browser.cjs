@@ -19,7 +19,7 @@ const html=host.replace(end,"\n"+hook+end);
   const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
   await context.route(u=>u.hostname!=="127.0.0.1",r=>r.abort());
   await context.route(u=>u.pathname==="/index.html"&&!u.search.includes("vc_update"),r=>r.fulfill({status:200,contentType:"text/html; charset=utf-8",body:html}));
-  const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
+  const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)+(e.stack?"\n"+e.stack:"")));
   await page.goto("http://127.0.0.1:8765/index.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>typeof window.__floor?.run==="function");
   let checked=0;
