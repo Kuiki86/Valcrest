@@ -63,6 +63,7 @@ jobs:
           node tests/combat-visual-assets-browser.cjs
           node tests/combat-spell-buttons-browser.cjs
           node tests/story-speaker-portraits-browser.cjs
+          node tests/story-ambient-strip-browser.cjs
           node tests/admin-shop-clothing-browser.cjs
           node tests/shop-category-icons-browser.cjs
           node tests/combat-floor-stable-browser.cjs
