@@ -6,6 +6,8 @@ on:
       - 'data/combat-*.js'
       - 'data/locations/registry.json'
       - 'tests/combat-*.cjs'
+      - 'data/app/**'
+      - 'tests/story-*.cjs'
       - '.github/workflows/combat-2.yml'
   push:
     branches: ['combat/**']
