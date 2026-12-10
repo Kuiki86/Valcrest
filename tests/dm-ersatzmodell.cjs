@@ -48,6 +48,10 @@ assert.equal(dmxAltModel({prov:'x',models:{}},{}),null);
  assert.deepEqual([...calls],['meta-llama/llama-3.3-70b-instruct:free','deepseek/deepseek-chat-v3:free']);
  assert.match(store['valcrest.dmxBadModels'],/llama-3\.3-70b-instruct:free/);assert.equal(saved.models.default,'deepseek/deepseek-chat-v3:free');
  assert.match(toasts.at(-1),/nicht mehr frei verfügbar/);
+ // Keine Modellliste erreichbar (oder kein bevorzugtes freies Modell): OpenRouters Free-Router übernimmt.
+ const keepModels=ctx.dmxModels;ctx.dmxModels=async()=>{throw{code:'network'}};plan=[{code:'model'}];calls.length=0;
+ const or2={prov:'openrouter',key:'sk-or-k',models:{quick:'qwen/qwen3-32b:free',default:'qwen/qwen3-32b:free',complex:'qwen/qwen3-32b:free'}};
+ assert.equal((await dmxCallAlt(or2,'p',{modelTier:'default'})).text,'ok:openrouter/free');ctx.dmxModels=keepModels;
  // Abschaltbar für Messungen.
  plan=[{code:'stall'}];calls.length=0;await assert.rejects(dmxCallAlt(mixed,'p',{noAlt:true}),e=>e.code==='stall');assert.equal(calls.length,1);
  // Einbindung: Anbieterkette nutzt den Ersatz; Benchmark ruft weiter direkt das gewählte Modell.
