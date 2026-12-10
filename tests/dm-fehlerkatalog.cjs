@@ -36,6 +36,16 @@ assert.equal(kinds(dmFaultsCheck({options:[]},p)),JSON.stringify(['narr:']));
 // Felder, die nur in Erläuterungen ohne Anführungszeichen stehen (z. B. haupt: true), sind bekannt.
 assert.equal(dmFaultsCheck({narration:'„Ja“, sagt er.',haupt:true},p+'\nhaupt: true, wenn …').length,0);
 
+// Ungefragter Szenensprung (Fall vom 10.12.: Probe in der Bibliothek misslingt, DM erzählt die Übungsarena).
+assert.match(DM_TOP,/Nie ungefragt in eine andere Szene/);
+const lib='Am Tresen blickt die Bibliothekarin von ihrem Buch auf.';
+const arena={narration:'Der feine, weiße Sand knirscht, während du den Rand der Übungsarena betrittst.',options:[]};
+assert.equal(kinds(dmFaultsCheck(arena,p,{scene:'Übungsarena',act:'Ich frage die Bibliothekarin nach einem Buch über Runenmechanik.',prev:lib})),JSON.stringify(['sprung:Übungsarena']));
+// Spieler geht selbst hin oder ist schon dort: kein Fehler.
+assert.equal(dmFaultsCheck(arena,p,{scene:'Übungsarena',act:'Ich gehe zur Übungsarena.',prev:lib}).length,0);
+assert.equal(dmFaultsCheck(arena,p,{scene:'Übungsarena',act:'Ich ziehe einen Schutzkreis.',prev:'Du stehst in der Übungsarena.'}).length,0);
+assert.equal(dmFaultsCheck(arena,p,{}).length,0);
+
 // Zählen, begrenzen, anzeigen – ohne Erzähltext zu speichern.
 for(let i=0;i<45;i++)dmFaultsRecord(bad,p,{model:'gemini-3.5-flash-lite'});
 const o=dmFaultsRead();
