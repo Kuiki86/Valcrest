@@ -23,7 +23,7 @@ const html=host.replace(end,"\n"+hook+end);
   await page.goto("http://127.0.0.1:8765/index.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>typeof window.__floor?.run==="function");
   let checked=0;
-  for(const loc of ['hafen','markt','gosse','gildenring','kronhuegel']){
+  for(const loc of ['hafen','steinbezirk','gosse','gildenring','kronhuegel']){
    const r=await page.evaluate(l=>window.__floor.run(l),loc);
    assert.ok(r.live.length>0,loc+': Bodenkacheln vorhanden');
    assert.deepEqual(r.play,r.live,loc+': gleiche Kacheln während der Wiedergabe');
