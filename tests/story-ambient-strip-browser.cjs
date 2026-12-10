@@ -37,12 +37,15 @@ async function open(browser,reduced){
   assert.ok(r.src,'Hintergrundbild gesetzt');assert.ok(r.spark>=10&&r.book===1,'Akademie: Funken und schwebendes Buch');
   assert.equal(r.strips,1);assert.equal(r.dom,1);assert.ok(r.dm.includes('Erzähltext bleibt.'),'Erzähltext unverändert');
   const z=await page.evaluate(()=>getComputedStyle(document.getElementById('vcAmb')).zIndex);assert.equal(z,'-1');
+  const box=await page.evaluate(()=>({on:document.body.classList.contains('amb-on'),bg:getComputedStyle(document.querySelector('.story')).backgroundImage}));
+  assert.equal(box.on,true);const al=[...box.bg.matchAll(/rgba\([^)]*,\s*([0-9.]+)\)/g)].map(m=>+m[1]);
+  assert.ok(al.length>=2&&al.every(a=>a<=0.6),'Textbox durchscheinend: '+box.bg.slice(-90));
   r=await page.evaluate(()=>window.__ambTest.rerender());assert.equal(r.strips,1,'kein doppelter Streifen beim Neuzeichnen');
   r=await page.evaluate(()=>window.__ambTest.move('gildenring'));
   assert.equal(r.loc,'gildenring');assert.ok(r.smoke>=4&&r.dust>=6,'Gildenring: Rauch und Staub');assert.equal(r.strips,2);
   r=await page.evaluate(()=>window.__ambTest.combat(true));assert.equal(r.mode,'off','aus im Kampf');
   r=await page.evaluate(()=>window.__ambTest.combat(false));assert.equal(r.mode,'on');
-  r=await page.evaluate(()=>window.__ambTest.toggle());assert.equal(r.mode,'off','Schalter aus');
+  r=await page.evaluate(()=>window.__ambTest.toggle());assert.equal(r.mode,'off','Schalter aus');assert.equal(await page.evaluate(()=>document.body.classList.contains('amb-on')),false,'Textbox wieder deckend');
   r=await page.evaluate(()=>window.__ambTest.toggle());assert.equal(r.mode,'on','Schalter an');
   // Schalter in den Einstellungen vorhanden
   const btn=await page.evaluate(()=>{U.view='hero';U.htab='opt';try{render()}catch(_){}return !!document.querySelector('[data-a="ambBg"]')});
