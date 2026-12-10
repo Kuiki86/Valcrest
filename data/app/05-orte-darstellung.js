@@ -300,7 +300,7 @@ function vcAmbFx(loc){const n=(k,f)=>Array.from({length:k},(_,i)=>f(i)).join('')
  if(loc==='arkanum')return n(14,i=>`<i class="fx-spark" style="--x:${(i*37+5)%100}%;--d:${10+(i*7)%9}s;--w:-${(i*13)%18}s"></i>`)+'<i class="fx-flash"></i><i class="fx-book"><svg viewBox="0 0 24 24"><path d="M3 5c2.5-1 6-1 8.2.7V20c-2.2-1.6-5.7-1.6-8.2-.6zM21 5c-2.5-1-6-1-8.2.7V20c2.2-1.6 5.7-1.6 8.2-.6z"/></svg></i>';
  if(loc==='gildenring')return n(6,i=>`<i class="fx-smoke" style="--x:${8+i*16}%;--d:${18+i*3}s;--w:-${i*4}s"></i>`)+dust(10);
  return dust(10)}
-function vcAmbUpdate(){let el=document.getElementById('vcAmb');const mode=vcAmbMode();if(mode==='off'){if(el){el.hidden=true;el.dataset.mode='off'}return}
+function vcAmbUpdate(){let el=document.getElementById('vcAmb');const mode=vcAmbMode();try{document.body.classList.toggle('amb-on',mode!=='off')}catch(_){}if(mode==='off'){if(el){el.hidden=true;el.dataset.mode='off'}return}
  if(!el){el=document.createElement('div');el.id='vcAmb';el.setAttribute('aria-hidden','true');el.innerHTML='<div class="amb-img"></div><div class="amb-tint"></div><div class="amb-fx"></div>';document.body.prepend(el)}
  el.hidden=false;el.dataset.mode=mode;const src=vcAmbSrc();if(el.dataset.src!==src){el.dataset.src=src;el.querySelector('.amb-img').style.backgroundImage=src?`url('${src}')`:'none'}
  const fx=mode==='on'?S.loc:'';if(el.dataset.loc!==fx){el.dataset.loc=fx;el.querySelector('.amb-fx').innerHTML=fx?vcAmbFx(fx):''}}
