@@ -595,6 +595,20 @@ function dmValidateProposals(response){
  for(const key of ['xp','hp','mana','minuten','time','gold']){
   if(accepted[key]!=null&&!isNumber(accepted[key])){delete accepted[key];rejected.push(key)}
  }
+ for(const [key,allowed] of [['geld',['krone','gold','silber','kupfer']],['rep',FACTIONS]]){
+  const values=accepted[key];
+  if(values==null)continue;
+  if(typeof values!=='object'||Array.isArray(values)){
+   delete accepted[key];
+   rejected.push(key);
+   continue
+  }
+  accepted[key]=Object.fromEntries(Object.entries(values).filter(([field,value])=>{
+   const valid=allowed.includes(field)&&isNumber(value);
+   if(!valid)rejected.push(key+'.'+(allowed.includes(field)?field:'unbekannt'));
+   return valid
+  }));
+ }
  if(Array.isArray(accepted.options)){
   accepted.options=accepted.options.filter(option=>typeof option==='string'||
    option&&typeof option==='object'&&typeof option.text==='string');
