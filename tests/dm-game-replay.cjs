@@ -37,14 +37,38 @@ function replay(rows) {
   });
 }
 
-module.exports = { replay };
+function compareReplays(baseline, candidate) {
+  const before = replay(baseline);
+  const after = new Map(replay(candidate).map(row => [row.id, row]));
+  const cases = new Map(candidate.map(row => [row.id, row]));
+  if (before.length !== after.size) throw new Error('Unvollständige Replay-Paare');
+  const results = before.map((row, i) => {
+    const next = after.get(row.id);
+    const input = baseline[i];
+    const other = cases.get(row.id);
+    if (!next || ['action', 'previous', 'scene'].some(key => (input[key] ?? '') !== (other[key] ?? ''))
+      || JSON.stringify([...new Set(input.expected)].sort()) !== JSON.stringify([...new Set(other.expected)].sort())) {
+      throw new Error('Abweichender Spielkontext für Fall ' + row.id);
+    }
+    const change = row.pass === next.pass ? 'unverändert' : next.pass ? 'verbessert' : 'verschlechtert';
+    return { id: row.id, before: row.codes, after: next.codes, change, pass: next.pass };
+  });
+  return { results, improved: results.filter(row => row.change === 'verbessert').length,
+    regressed: results.filter(row => row.change === 'verschlechtert').length };
+}
+
+module.exports = { replay, compareReplays };
 
 if (require.main === module) {
-  const filename = process.argv[2];
-  if (!filename) throw new Error('Aufruf: node tests/dm-game-replay.cjs private-faelle.jsonl');
-  const raw = fs.readFileSync(filename, 'utf8').trim();
-  if (!raw) throw new Error('Keine Replay-Fälle');
-  const report = replay(raw.split(/\r?\n/).map(line => JSON.parse(line)));
+  const [filename, comparison] = process.argv.slice(2);
+  if (!filename) throw new Error('Aufruf: node tests/dm-game-replay.cjs basis.jsonl [vergleich.jsonl]');
+  const read = file => {
+    const raw = fs.readFileSync(file, 'utf8').trim();
+    if (!raw) throw new Error('Keine Replay-Fälle');
+    return raw.split(/\r?\n/).map(line => JSON.parse(line));
+  };
+  const rows = read(filename);
+  const report = comparison ? compareReplays(rows, read(comparison)) : replay(rows);
   console.log(JSON.stringify(report, null, 2));
-  if (report.some(row => !row.pass)) process.exitCode = 1;
+  if ((comparison ? report.results : report).some(row => !row.pass)) process.exitCode = 1;
 }
