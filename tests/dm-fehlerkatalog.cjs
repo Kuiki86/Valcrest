@@ -38,6 +38,8 @@ assert.equal(dmFaultsCheck({narration:'„Ja“, sagt er.',haupt:true},p+'\nhaup
 
 // Ungefragter Szenensprung (Fall vom 10.12.: Probe in der Bibliothek misslingt, DM erzählt die Übungsarena).
 assert.match(DM_TOP,/Nie ungefragt in eine andere Szene/);
+assert.match(DM_TOP,/zuerst eine Folge in der Welt, dann greift eine Figur ein, dann mehr Information; nie hart verbieten/);
+assert.match(DM_TOP,/Fassung T3/);
 const lib='Am Tresen blickt die Bibliothekarin von ihrem Buch auf.';
 const arena={narration:'Der feine, weiße Sand knirscht, während du den Rand der Übungsarena betrittst.',options:[]};
 assert.equal(kinds(dmFaultsCheck(arena,p,{scene:'Übungsarena',act:'Ich frage die Bibliothekarin nach einem Buch über Runenmechanik.',prev:lib})),JSON.stringify(['sprung:Übungsarena']));

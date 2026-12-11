@@ -7,7 +7,7 @@ function modular(prompt){
  const lines=prompt.split('\n'),h=lines.indexOf(heading);
  if(h<0||lines.lastIndexOf(heading)!==h)return fallback;
  const i=h+5;
- if(!lines[h+1]?.startsWith('{"narration":')||!lines[h+2]?.startsWith('"options":')||!lines[h+3]?.startsWith('"xp":')||!lines[h+4]?.startsWith('"rep":')||!lines[i]?.startsWith(prefix)||!lines[i+1]?.startsWith('"memory":')||!lines[i+2]?.startsWith('"szene":'))return fallback;
+ if(!/^\{("absicht":"[^"]*",)?"narration":/.test(lines[h+1]||'')||!lines[h+2]?.startsWith('"options":')||!lines[h+3]?.startsWith('"xp":')||!lines[h+4]?.startsWith('"rep":')||!lines[i]?.startsWith(prefix)||!lines[i+1]?.startsWith('"memory":')||!lines[i+2]?.startsWith('"szene":'))return fallback;
  const raw=lines[i].slice(prefix.length);
  if(!/^[a-zA-Z]+(?:, [a-zA-Z]+)*\.$/.test(raw))return fallback;
  const fields=raw.slice(0,-1).split(', ');
