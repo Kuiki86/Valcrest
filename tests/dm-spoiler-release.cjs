@@ -26,3 +26,28 @@ assert.match(courtSecret({ traitor: 'test', traitorRevealed: true }, { done: [] 
 assert.equal(reveal('academyInstigator', 'Akademiegeheimnis', { arc: { act: 1 } }), '');
 assert.equal(reveal('academyInstigator', 'Akademiegeheimnis', { arc: { act: 2 } }), 'Akademiegeheimnis');
 assert.equal(reveal('unknown', 'Akademiegeheimnis', { arc: { act: 2 } }), '');
+
+const civilStart = world.indexOf('function cwLeader(');
+const civilEnd = world.indexOf('/* ============ Bosse', civilStart);
+const arc = { act: 1, done: [] };
+let portal = false;
+const { civil, church, patron } = vm.runInNewContext(
+  world.slice(courtStart, courtEnd) + world.slice(civilStart, civilEnd) +
+  '\n({civil:civilPrompt,church:churchPrompt,patron:civilPatronDM})', {
+    HOUSES: { test: ['Vertrauliches Haus'] }, court: () => ({ traitor: 'test' }), STY: () => ({ arc }),
+    inPrologue: () => false, arcNow: () => ({ a: { id: portal ? 'portal' : 'story' } }),
+    H: () => ({ origin: 'knappe' }), S: { flags: {} },
+  },
+);
+assert.doesNotMatch(civil(), /Vertrauliches Haus/);
+assert.equal(patron(), '');
+assert.doesNotMatch(church(), /Vertrauliches Haus|Großmeister der Grauen Kapuzen ist/);
+arc.act = 2;
+assert.doesNotMatch(civil(), /Vertrauliches Haus/);
+assert.match(church(), /Erste Andeutungen über den Dreizehnten/);
+arc.done.push('k3a');
+assert.match(patron(), /Vertrauliches Haus/);
+assert.match(civil(), /Vertrauliches Haus/);
+assert.match(church(), /Vertrauliches Haus/);
+portal = true;
+assert.match(church(), /Großmeister der Grauen Kapuzen ist/);
