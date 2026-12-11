@@ -23,4 +23,12 @@ function modular(prompt){
  lines[h]='ANTWORTFORMAT (JSON): narration, options Pflicht; leere/null/0/false Felder weglassen, außer explizite Zustandsänderung (z.B. Romanze endet).';
  return {prompt:lines.join('\n'),applied:true,fields};
 }
-module.exports={modular};
+function checkWorldChest(first,again){
+ const assert=require('node:assert/strict');
+ for(const prompt of [first,modular(first).prompt])assert.match(prompt,/"truheninhalt"/);
+ for(const prompt of [again,modular(again).prompt]){
+  assert.match(prompt,/gespeicherter Bestand: \["Testbrief"\]/);
+  assert.doesNotMatch(prompt,/"truheninhalt"/);
+ }
+}
+module.exports={modular,checkWorldChest};

@@ -645,15 +645,24 @@ const NDIM=['vertrauen','respekt','zuneigung','anziehung','loyalitaet','rivalita
 const NEMO={freude:8,trauer:24,wut:4,angst:12,hoffnung:24,enttaeuschung:12,stolz:12,scham:16,schuld:24,erleichterung:4,neugier:8,zuneigung:24};
 const NPRK=['Kleidung','Speisen','Geschenke','Freizeit','Gespraech','Umgebung','Verhalten','Naehe'];
 const gameMin=()=>(S.day||1)*1440+(S.time||0)*0+(S.min!=null?S.min:0);
-function npc2Apply(k,o,n){if(n.minderjaehrig===true)o.minor=1;
+function npcKnowledgeWitnesses(){
+ return new Set([S.talk?.n,S.comp?.n,...(Array.isArray(S.present)?S.present:[])].filter(Boolean))
+}
+function npcKnowledgeUpdate(previous,proposed,reachable){
+ const old=Array.isArray(previous)?previous:[];
+ if(!reachable||!Array.isArray(proposed))return old;
+ const facts=proposed.filter(x=>typeof x==='string').map(x=>x.trim().slice(0,100)).filter(Boolean);
+ return [...new Set([...old,...facts])].slice(-10)
+}
+function npc2Apply(k,o,n,witnesses){if(n.minderjaehrig===true)o.minor=1;
  if(n.dim&&typeof n.dim==='object'){o.dim=o.dim||{};for(const d of NDIM){const v=num(n.dim[d]);if(!v)continue;if(d==='anziehung'&&(o.minor||!S.mature))continue;o.dim[d]=clamp((o.dim[d]==null?50:o.dim[d])+clamp(Math.round(v),-15,15),0,100)}}
  if(n.praef&&typeof n.praef==='object'&&n.praef.wert){const kat=NPRK.includes(n.praef.kategorie)?n.praef.kategorie:'Verhalten';o.praef=(o.praef||[]).filter(p=>!(p.kat===kat&&p.w===String(n.praef.wert).slice(0,40)));o.praef.push({kat,w:String(n.praef.wert).slice(0,40),v:clamp(Math.round(num(n.praef.v)),-2,2),art:['stabil','entwickelbar','situativ'].includes(n.praef.art)?n.praef.art:'stabil',known:n.praef.bekannt===true});o.praef=o.praef.slice(-12)}
  if(n.emo&&typeof n.emo==='object'){o.emo=o.emo||{};for(const[e,h]of Object.entries(NEMO)){const v=num(n.emo[e]);if(v>0)o.emo[e]={v:clamp(Math.round(v),0,100),t:gameMin()}}}
- if(Array.isArray(n.wissen))o.knows=[...(o.knows||[]),...n.wissen.filter(x=>typeof x==='string').map(x=>x.slice(0,100))].slice(-10);
+ if(Array.isArray(n.wissen))o.knows=npcKnowledgeUpdate(o.knows,n.wissen,witnesses.has(k));
  if(o.minor){o.rom=0;if(o.dim)delete o.dim.anziehung}}
 function npcEmoNow(o){const out=[];for(const[e,x]of Object.entries(o.emo||{})){const h=NEMO[e];if(!h)continue;const t=Math.max(0,(gameMin()-x.t)/60);const v=Math.round(x.v*Math.pow(2,-t/h));if(v>=15)out.push([e,v])}return out.sort((a,b)=>b[1]-a[1])}
 const dimWord=v=>v==null?null:v>=85?'sehr hoch':v>=65?'hoch':v>=40?'mittel':v>=20?'gering':'sehr gering';
-function npc2Line(n,v){const L=[];const d=Object.entries(v.dim||{}).map(([k,x])=>k+' '+dimWord(x));if(d.length)L.push('Beziehung zum Helden: '+d.join(', '));const e=npcEmoNow(v);if(e.length)L.push('Stimmung: '+e.slice(0,3).map(([k,x])=>k+(x>=60?' (stark)':'')).join(', '));const p=(v.praef||[]);if(p.length)L.push('Vorlieben: '+p.slice(-4).map(x=>(x.v>0?'mag ':x.v<0?'mag nicht ':'neutral: ')+x.w+(x.known?'':' [dem Helden unbekannt]')).join('; '));if((v.knows||[]).length)L.push('weiß (nur das, sonst nichts Verborgenes): '+v.knows.slice(-3).join(' / '));if(v.minor)L.push('MINDERJÄHRIG: nur altersgerechte, nichtromantische Bindung');const pr=(S.present||[]).includes(n);return L.length||pr?'; '+(pr?'ANWESEND; ':'')+L.join('; '):''}
+function npc2Line(n,v){const L=[];const d=Object.entries(v.dim||{}).map(([k,x])=>k+' '+dimWord(x));if(d.length)L.push('Beziehung zum Helden: '+d.join(', '));const e=npcEmoNow(v);if(e.length)L.push('Stimmung: '+e.slice(0,3).map(([k,x])=>k+(x>=60?' (stark)':'')).join(', '));const p=(v.praef||[]);if(p.length)L.push('Vorlieben: '+p.slice(-4).map(x=>(x.v>0?'mag ':x.v<0?'mag nicht ':'neutral: ')+x.w+(x.known?'':' [dem Helden unbekannt]')).join('; '));if(npcKnowledgeWitnesses().has(n)&&Array.isArray(v.knows)&&v.knows.length)L.push('weiß (nur das, sonst nichts Verborgenes): '+v.knows.slice(-3).join(' / '));if(v.minor)L.push('MINDERJÄHRIG: nur altersgerechte, nichtromantische Bindung');const pr=(S.present||[]).includes(n);return L.length||pr?'; '+(pr?'ANWESEND; ':'')+L.join('; '):''}
 const NOCDM='\n\nNPC-VERTRAG (NOC 1.0): Werte, Stimmungen und Vorlieben sind Orientierung, kein Zwang – Figuren dürfen legal und begründet gegen Stimmung, Beziehung oder Routine handeln; Beziehungen ändern sich nur durch tatsächliche Ereignisse. Weltwahrheit, NPC-Wissen und Spielerwissen trennen: Figuren wissen nur, was sie erlebt, gehört oder erschlossen haben. Private Gespräche nur mit tatsächlich anwesenden, wahrnehmbaren Figuren. Melde Änderungen optional in npcs[]: "dim":{"vertrauen":±n,...}, "praef":{"kategorie":"Speisen","wert":"…","v":-2..2,"bekannt":true|false}, "emo":{"freude":0..100,...}, "wissen":["…"], "minderjaehrig":true; und "anwesend":["Name",...] für die aktuell Anwesenden.';
 /* ============ P3b Story-Laufzeit (hybrid) – Szenen als verbindliches Rückgrat, DM frei in Ausgestaltung ============ */
 /* Quelle: Autorenentscheidung 30.11.2026 + NOC. DM erhält je Zug nur die aktuelle Szene (byteidentischer Szenenabschnitt,
@@ -766,8 +775,39 @@ function expDM(){if(!expOn())return'';return expDM0()+expImgDM()}
 function expDM0(){const ex=S.exp;if(srtTerminal())return'\n\nERWEITERUNG „Was von einem Namen bleibt“: Hauptgeschichte beendet – kein weiterer Fortschritt.';const av=EXPSEC.filter(k=>expSecOk(k)&&ex.sec[k]==='verfuegbar');const head=`\n\nERWEITERUNG „Was von einem Namen bleibt“ (optional, nie Pflicht): Verfügbar zum Anbieten nur bei passendem Ort/Zeit: ${av.join(', ')||'keine'}.${expPend19()?' Der Held hat H19 noch NICHT angenommen (nur Vorschau); der Aufbruch erfolgt erst nach Bestätigung des Spielers.':''} Beginn/Abschluss meldest du als "erweiterung":{"abschnitt":"I","status":"begonnen|abgeschlossen"}. Keine Spoiler, keine Pflichtquest.${''}${moonFull()?' Heute ist Vollmond (Valcrests Mondzyklus: jeder 28. Tag).':''}${xmasDue()?' HEUTE IST DER 25. DEZEMBER: Neben dem Schlafplatz liegt ein Päckchen (Abschnitt VI). Beurteile belegte Taten seit der letzten Vergabe (beim Dieb Überlebensnot ausnehmen) und setze genau einmal "geschenk":{"urteil":"unartig|anstaendig|artig|guetig","notiz":"bei guetig: belegte selbstlose Tat"}; keine sichtbaren Moralpunkte.':''} Tatsächlich erlebte, verkäufliche Momente in einem aktiven Abschnitt meldest du als "moment":{"text":"kurz"}; Preise, Tausch und Öffnen bestätigt der Spieler im Spiel (nicht du).${S.exp.god?' Der Held hat für den Götterhandel bezahlt; zeige die Lücke im Dialog.':''}${(S.exp.names||{}).oren_vahl?' Oren Vahl wird übersehen; Rika wird erkannt.':''}`;
  if(!ex.act||!U.expAll||!U.expAll.sec[ex.act])return head;return head+`\n--- AKTIVER ABSCHNITT ${ex.act} (verbindliche Vorlage, Dialoge wörtlich, Ton bewahren) ---\n${U.expAll.sec[ex.act]}\n--- ENDE ABSCHNITT ---`}
 /*D1*/const srtQn=id=>{const m=/^H(\d+)/.exec(id||'');return m?+m[1]:0};
-function srtNeedEv(id){const t=(U.srtAll||{})[id]||(U.srtTxt||{})[id]||'';return /(zwei|2) (unterschiedliche|verschiedene) (Belegtypen|Typen)/i.test(t)?2:0}
+function srtNeedEv(id){if(id==='H27-S06')return 2;const t=(U.srtAll||{})[id]||(U.srtTxt||{})[id]||'';return /(zwei|2) (unterschiedliche|verschiedene) (Belegtypen|Typen)/i.test(t)?2:0}
 function srtEvTypes(){return[...new Set(((S.srt&&S.srt.ev)||[]).map(e=>e.typ))]}
+// Die Punkte spiegeln die vorhandenen Host-Voraussetzungen der aktuellen Szene.
+function srtStoryPoints(st){
+ const turns=st.turns||0;
+ const need=srtNeedEv(st.cur);
+ const types=need?srtEvTypes().length:0;
+ const points=[{id:'scene-turns',label:'Szenenfortschritt ('+Math.min(turns,2)+'/2 Züge)',status:turns>=2?'erledigt':turns?'läuft':'offen'}];
+ if(need)points.push({id:'evidence',label:'Unterschiedliche Belegtypen ('+Math.min(types,need)+'/'+need+')',status:types>=need?'erledigt':types?'läuft':'offen'});
+ // H27-S06 koppelt den Bericht an vorhandene Befunde und kennt WIIS als einmaliges Ereignis.
+ if(st.cur==='H27-S06')points.push({
+  id:'wiis',
+  label:'WIIS-Aktivierung nach bestehendem Szenenvertrag',
+  status:st.sys?.WIIS?'erledigt':types>=need?'läuft':'offen',
+  informational:true
+ });
+ if(st.cur==='H35-S01')points.push({
+  id:'dbs',
+  label:'Einmalige DBS-Aktivierung im Konzil',
+  status:st.sys?.DBS?'erledigt':'offen',
+  informational:true
+ });
+ const pendingDeparture=!!expPend19();
+ if(pendingDeparture||(srtQ19(st.cur)&&st.acc19===1))points.push({
+  id:'h19-departure',
+  label:'Aufbruch durch den Spieler bestätigt',
+  status:pendingDeparture?'offen':'erledigt'
+ });
+ return points
+}
+function srtCanFinish(st,signal){
+ return signal===st.cur&&!S.combat&&srtStoryPoints(st).every(point=>point.informational||point.status==='erledigt')
+}
 function srtSysOk(k){const st=S.srt;if(!st||!st.on)return false;const q=srtQn(st.cur);return k==='WIIS'?q>=27:k==='DBS'?q>=35:false}
 function srtApply(j,ch){const st=S.srt;if(!st||!st.on)return;if(j.beleg&&typeof j.beleg==='object'){const typ=String(j.beleg.typ||'').toLowerCase().trim().slice(0,24),tx=String(j.beleg.text||'').trim().slice(0,200);if(typ&&tx.length>=4){st.ev=st.ev||[];if(!st.ev.some(e=>e.txt===tx)){st.ev.push({typ,txt:tx,sc:st.cur,d:S.day});if(st.ev.length>60)st.ev.shift();ch.push(['Beleg: '+typ,1])}}}
  if(typeof j.system_aktiv==='string'){const k=j.system_aktiv.toUpperCase();st.sys=st.sys||{};if(!st.sys[k]&&srtSysOk(k)){st.sys[k]={sc:st.cur,d:S.day};ch.push([k+' aktiv',1])}}}
@@ -845,7 +885,7 @@ function bestAbort(c){const id=c&&c.bestId;if(!id)return;const e=(S.best||{})[id
 function bestHtml(){if(!bestOn())return'';const E=Object.entries(S.best||{}).filter(([,e])=>e.ph>=0);if(!E.length)return'';return`<h3>Bestiarium</h3>${E.map(([id,e])=>`<p class="small"><b>${esc(MON[id].n)}</b> – ${e.out?esc(e.out):esc(BPH[e.ph])}${e.bef.length?'<br>'+e.bef.map(b=>`${esc(b.e)}: ${esc(b.t)} <span class="mute">(${esc(b.q)})</span>`).join('<br>'):''}</p>`).join('')}`}
 const bestDM=()=>{if(!bestOn())return'';const run=Object.entries(S.best||{}).filter(([,e])=>e.ph>=0&&!e.out);const free=Object.keys(MON).filter(k=>!(S.best||{})[k]);return'\n\nSELTENE WESEN (Pilot): '+(run.length?'Laufend: '+run.map(([k,e])=>MON[k].n+' ('+BPH[e.ph]+')').join(', ')+'. ':'')+'Neue Gerüchte entstehen nur durch das Spiel, nie durch dich; Untersuchung ist freiwillig; Phasen laufender Fälle in Reihenfolge melden mit "legende":{"id","phase":"spur|untersuchung|begegnung|ausgang","ausgang"}; gesicherte Eigenschaften als "befund_wesen":{"id","eigenschaft","text","quelle"}.'};
 function srtDM(){const st=S&&S.srt;if(!st||!st.on||!st.cur||!U.srt)return'';const t=U.srtTxt[st.cur];if(!t)return'';const sc=U.srt.sc[st.cur],qt=U.srt.qt[sc.q];
- return`\n\nSTORY-RÜCKGRAT (hybrid; aktuelle Szene ${st.cur}${qt?', Quest '+sc.q+' – '+qt:''}):\nVerbindlich: kanonische Ereignisse und Enthüllungen, Figurenidentitäten, tatsächliche Weltzustände, Questvoraussetzungen und notwendige Befunde, freiwillige Spielerentscheidungen, mechanische Resolver, persistente Konsequenzen, festgelegte Täterschaft. Frei: Dialoge, Reaktionen, Atmosphäre, optionale Begegnungen, alternative Lösungswege. Keine Inhalte späterer Szenen vorwegnehmen oder andeuten. Spielertempo: Die Szene beginnt erst, wenn der Spieler sich ihr zuwendet oder ihren Ort aufsucht. Solange er etwas anderes tut, erzählst du seine Handlung weiter und versetzt ihn nie von selbst an den Ort der Szene; höchstens eine Option darf zur Szene führen. Eine misslungene Probe hat Folgen innerhalb der laufenden Handlung, sie ist kein Anlass für einen Szenenwechsel. Regieblöcke (SIRC…) und R-Auswahlhinweise sind Anweisungen an dich, nicht Erzähltext. Wenn die kanonischen Ereignisse dieser Szene tatsächlich geschehen sind, setze im JSON "szene_abgeschlossen": "${st.cur}" (genau diese ID; nie vorher, nie für mehrere Szenen; das Spiel prüft das Signal). Gesicherte Befunde meldest du als \"beleg\":{\"typ\":\"z. B. zeuge|dokument|spur|probe|magisch\",\"text\":\"kurz\"} (nur tatsächlich gefundene, keine Deutungen).${srtNeedEv(st.cur)?` Diese Szene verlangt mindestens ${srtNeedEv(st.cur)} unterschiedliche Belegtypen (bisher: ${srtEvTypes().join(', ')||'keine'}).`:''} Globale Systeme: WIIS ${(st.sys||{}).WIIS?'aktiv':srtQn(st.cur)>=27?'nur nach Szenenvertrag einmalig mit \"system_aktiv\":\"WIIS\" aktivieren':'noch nicht starten'}; DBS ${(st.sys||{}).DBS?'aktiv':srtQn(st.cur)>=35?'nur nach Szenenvertrag mit \"system_aktiv\":\"DBS\"':'noch nicht starten'}; keine passive Eskalation.\n--- SZENE ---\n${t}\n--- ENDE SZENE ---`}
+ return`\n\nSTORY-RÜCKGRAT (hybrid; aktuelle Szene ${st.cur}${qt?', Quest '+sc.q+' – '+qt:''}):\nVerbindlich: kanonische Ereignisse und Enthüllungen, Figurenidentitäten, tatsächliche Weltzustände, Questvoraussetzungen und notwendige Befunde, freiwillige Spielerentscheidungen, mechanische Resolver, persistente Konsequenzen, festgelegte Täterschaft. Frei: Dialoge, Reaktionen, Atmosphäre, optionale Begegnungen, alternative Lösungswege. Keine Inhalte späterer Szenen vorwegnehmen oder andeuten. Spielertempo: Die Szene beginnt erst, wenn der Spieler sich ihr zuwendet oder ihren Ort aufsucht. Solange er etwas anderes tut, erzählst du seine Handlung weiter und versetzt ihn nie von selbst an den Ort der Szene; höchstens eine Option darf zur Szene führen. Eine misslungene Probe hat Folgen innerhalb der laufenden Handlung, sie ist kein Anlass für einen Szenenwechsel. Regieblöcke (SIRC…) und R-Auswahlhinweise sind Anweisungen an dich, nicht Erzähltext. Wenn die kanonischen Ereignisse dieser Szene tatsächlich geschehen sind, setze im JSON "szene_abgeschlossen": "${st.cur}" (genau diese ID; nie vorher, nie für mehrere Szenen; das Spiel prüft das Signal). Gesicherte Befunde meldest du als \"beleg\":{\"typ\":\"z. B. zeuge|dokument|spur|probe|magisch\",\"text\":\"kurz\"} (nur tatsächlich gefundene, keine Deutungen).${srtNeedEv(st.cur)?` Diese Szene verlangt mindestens ${srtNeedEv(st.cur)} unterschiedliche Belegtypen (bisher: ${srtEvTypes().join(', ')||'keine'}).`:''} Globale Systeme: WIIS ${(st.sys||{}).WIIS?'aktiv':srtQn(st.cur)>=27?'nur nach Szenenvertrag einmalig mit \"system_aktiv\":\"WIIS\" aktivieren':'noch nicht starten'}; DBS ${(st.sys||{}).DBS?'aktiv':srtQn(st.cur)>=35?'nur nach Szenenvertrag mit \"system_aktiv\":\"DBS\"':'noch nicht starten'}; keine passive Eskalation.\nSTORY-PUNKTE (vom Spiel ermittelt):\n${srtStoryPoints(st).map(p=>'- '+p.label+': '+p.status).join('\n')}\n--- SZENE ---\n${t}\n--- ENDE SZENE ---`}
 /* ============ P4 NFI 2.0 P0 – Rückkehrvertrag (Textanker, Rückkehrstapel, Entwurf je Kontext, System-Zurück) ============ */
 /* Quelle: basis/NFI_2_0_UI_CUX_RC2.md §4. UI-Zustand getrennt vom Weltzustand (localStorage valcrest-ui-<run_id>); keine Weltmutation. */
 const nfiKey=()=>'valcrest-ui-'+((S&&S.persist&&S.persist.run_id)||'none');

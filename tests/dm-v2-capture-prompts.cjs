@@ -14,9 +14,9 @@ const start=html.indexOf('/* ============ Helfer ============ */');
 const end=html.indexOf('/* ============ Start ============ */',start);
 assert(start>=0&&end>start);
 const originalHost=html.slice(start,end);
-const buildSource="function buildPrompt(a){return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+ordDM(),a)+srtDM()+locDM(a)+inputDM(a)+sleepDM(a)+vioDM(a)+geoLocationDM(a)+gCombat2NarrativeDM(a)+rc11SceneArtifactDM(a)+rc11ContextDM()+rc11ResonanceDM()}";
+const buildSource="function buildPrompt(a){const narrativeOnly=dmNarrativeOnlyTurn(a);return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+(narrativeOnly?'':ordDM()),a)+srtDM()+locDM(a)+dmHomeChestContext(a)+dmWorldChestContext(a)+inputDM(a)+sleepDM(a)+vioDM(a)+geoLocationDM(a)+gCombat2NarrativeDM(a)+(narrativeOnly?'':rc11SceneArtifactDM(a)+rc11ContextDM()+rc11ResonanceDM())}";
 // Instrument only the offline copy, keeping the host's evaluation order and concatenation.
-const tracedSource="function buildPrompt(a){const raw=[['core',buildPrompt0(a)],['echoes',e2DM()],['garments',garDM()],['discovery',DISDM],['narrative_constraints',NOCDM2],['ua',uaDM()],['bestiary',bestDM()],['exploration',expDM()],['curses',curseDM()],['orders',ordDM()]];globalThis.rawCoreTrace=Object.fromEntries(raw);const core=slimPrompt(raw.map(x=>x[1]).join(''),a);const sections=[['core_after_slim',core],['srt',srtDM()],['location',locDM(a)],['input',inputDM(a)],['sleep',sleepDM(a)],['violence',vioDM(a)],['geography',geoLocationDM(a)],['combat_environment',gCombat2NarrativeDM(a)],['artifact_scene',rc11SceneArtifactDM(a)],['artifact_context',rc11ContextDM()],['artifact_resonance',rc11ResonanceDM()]];globalThis.promptTrace=Object.fromEntries(sections);return sections.map(x=>x[1]).join('')}";
+const tracedSource="function buildPrompt(a){const narrativeOnly=dmNarrativeOnlyTurn(a);const raw=[['core',buildPrompt0(a)],['echoes',e2DM()],['garments',garDM()],['discovery',DISDM],['narrative_constraints',NOCDM2],['ua',uaDM()],['bestiary',bestDM()],['exploration',expDM()],['curses',curseDM()],['orders',narrativeOnly?'':ordDM()]];globalThis.rawCoreTrace=Object.fromEntries(raw);const core=slimPrompt(raw.map(x=>x[1]).join(''),a);const sections=[['core_after_slim',core],['srt',srtDM()],['location',locDM(a)],['home_chest',dmHomeChestContext(a)],['world_chest',dmWorldChestContext(a)],['input',inputDM(a)],['sleep',sleepDM(a)],['violence',vioDM(a)],['geography',geoLocationDM(a)],['combat_environment',gCombat2NarrativeDM(a)],['artifact_scene',narrativeOnly?'':rc11SceneArtifactDM(a)],['artifact_context',narrativeOnly?'':rc11ContextDM()],['artifact_resonance',narrativeOnly?'':rc11ResonanceDM()]];globalThis.promptTrace=Object.fromEntries(sections);return sections.map(x=>x[1]).join('')}";
 assert.equal(originalHost.split(buildSource).length,2,'Host prompt composition changed; update benchmark instrumentation');
 const missionSource="${jobsPrompt()}${compPrompt()}${deepPrompt()}${evPrompt()}${courtPrompt()}${novizePrompt()}${civilPrompt()}${churchPrompt()}${bossPrompt()}${halePrompt()}${acadPrompt()}${lanzePrompt()}${gassePrompt()}${portalPrompt()}";
 const tracedMissionSource="${traceMission('jobsPrompt',jobsPrompt())}${traceMission('compPrompt',compPrompt())}${traceMission('deepPrompt',deepPrompt())}${traceMission('evPrompt',evPrompt())}${traceMission('courtPrompt',courtPrompt())}${traceMission('novizePrompt',novizePrompt())}${traceMission('civilPrompt',civilPrompt())}${traceMission('churchPrompt',churchPrompt())}${traceMission('bossPrompt',bossPrompt())}${traceMission('halePrompt',halePrompt())}${traceMission('acadPrompt',acadPrompt())}${traceMission('lanzePrompt',lanzePrompt())}${traceMission('gassePrompt',gassePrompt())}${traceMission('portalPrompt',portalPrompt())}";
@@ -139,10 +139,42 @@ moduleProbe('exploration',()=>{S.exp=expInit();},()=>expDM());
 moduleProbe('curses',()=>{S.exp=expInit();const key=Object.keys(IT).find(k=>IT[k].k==='werkzeug');if(!key)throw Error('No tool');const item=makeItem(key);item.curse={id:1};S.inv.items.push(item);},()=>curseDM());
 S=probeBase;
 globalThis.moduleActivationProbes=probes;
+const finalePrompt=buildPrompt({kind:'combatEnd',text:'Der bestätigte Kampf ist beendet.'});
+const omittedFinaleRules=ordDM()+rc11SceneArtifactDM({kind:'combatEnd'})+rc11ContextDM()+rc11ResonanceDM();
+if(!omittedFinaleRules.length)throw Error('Missing finale comparison modules');
+if(rawCoreTrace.orders||promptTrace.artifact_scene||promptTrace.artifact_context||promptTrace.artifact_resonance)
+ throw Error('Effect modules leaked into an isolated finale');
+if(!finalePrompt.includes('ENGINE-ERGEBNIS VERBINDLICH'))throw Error('Finale lost its narrative contract');
+globalThis.finaleComparison={characters:finalePrompt.length,removedCharacters:omittedFinaleRules.length};
+
+ S.combat=null; S.scene={loc:S.loc,ort:'Testlager',anw:[],lage:''};
+ globalThis.chestProbe=buildPrompt({kind:'free',say:'Ich öffne die rote Truhe.'});
+ dmWorldChestStore(dmWorldChestTarget({say:'Ich öffne die rote Truhe.'}),['Testbrief']);
+ globalThis.chestRecall=buildPrompt({kind:'free',say:'Ich öffne die rote Truhe.'});
+ globalThis.chestGeneric=buildPrompt({kind:'free',say:'Ich öffne die Truhe.'});
+
+// Use the actual inventory placer and transaction ledger, including a stale button after reload.
+ S.pending=null;U.busy=false;
+ const chest=dmWorldChestTarget({say:'Ich öffne die grüne Truhe.'});
+ dmWorldChestStore(chest,['2 × Heiltrank','zwei Briefe']);
+ const beforeItems=S.inv.items.length;
+ const originalRows=S.inv.rows;S.inv.rows=0;
+ const full=dmChestTakeOne(chest.id,0,0);
+ S.inv.rows=originalRows;
+ const afterFull=[S.inv.items.length,dmWorldChestStock(chest).contents[0]];
+ const first=dmChestTakeOne(chest.id,0,0);
+ S=JSON.parse(JSON.stringify(S));
+ const stale=dmChestTakeOne(chest.id,0,0);
+ const panel=dmChestTakePanel();
+ const last=dmChestTakeOne(chest.id,0,1);
+ const unknown=dmChestTakeOne(chest.id,0,2);
+ globalThis.takeProbe={full,afterFull,beforeItems,first,stale,panel,last,unknown,
+  remaining:dmWorldChestStock(chest).contents,added:S.inv.items.slice(beforeItems).map(item=>[item.def,item.placed])};
 globalThis.captureResult=result;
 `;
 vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
 assert.equal(sandbox.captureResult.length,39);
+console.log('Actual finale prompt characters:', sandbox.finaleComparison);
 const policy=require('./dm-v23-module-policy.cjs');
 for(const f of sandbox.captureResult)assert.equal(policy.audit(f.raw_core_sections).length,10);
 assert.equal(Object.keys(sandbox.moduleActivationProbes).length,5);
@@ -599,7 +631,7 @@ for(const f of sandbox.captureResult){
  assert(start>=0&&end>start,'Location/time/reputation resolver anchor changed');
  const source=originalHost.slice(start,end);
  const helpers=['num','clamp','sg','FACTIONS'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1,'Missing or ambiguous helper '+name);return lines[0]}).join('\n');
- const run=vm.runInContext('(function(response,policy){'+helpers+'\nconst j=structuredClone(response),a={},S={loc:"a",veil:{type:"alt"},rep:{Krone:95,Akademie:-95}},U={},ch=[],guards=[];let minutes=0;const DIST={a:{n:"A"},b:{n:"B"}},VEILN={illusion:1},locIntent=()=>policy.allow,travelMin=()=>30,minCap=()=>policy.cap,slpGo=()=>policy.sleep,advMin=n=>{minutes+=n},dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,U,minutes,guards};})',sandbox);
+ const run=vm.runInContext('(function(response,policy){'+helpers+'\nconst j=structuredClone(response),a={},S={loc:"a",veil:{type:"alt"},rep:{Krone:95,Akademie:-95}},U={},ch=[],guards=[],startDistrict=S.loc,witnesses=new Set();let minutes=0;const DIST={a:{n:"A"},b:{n:"B"}},VEILN={illusion:1},locIntent=()=>policy.allow,travelMin=()=>30,minCap=()=>policy.cap,slpGo=()=>policy.sleep,advMin=n=>{minutes+=n},dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,U,minutes,guards};})',sandbox);
  const test=(j,policy={allow:true,cap:180,sleep:false})=>JSON.parse(JSON.stringify(run(j,policy)));
  let r=test({loc:'b',minuten:10});assert.equal(r.S.loc,'b');assert.equal(r.S.veil,null);assert.equal(r.minutes,30);
  r=test({loc:'b',minuten:10},{allow:false,cap:180,sleep:false});assert.equal(r.S.loc,'a');assert.equal(r.minutes,10);assert(r.guards.includes('ort'));
@@ -620,8 +652,8 @@ for(const f of sandbox.captureResult){
  assert(start>=0&&end>start,'NPC/quest resolver anchor changed');
  const source=originalHost.slice(start,end);
  const helpers=['num','clamp'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1);return lines[0]}).join('\n');
- const run=vm.runInContext('(function(response,state,allow){'+helpers+'\nconst j=structuredClone(response),S=structuredClone(state),a={},ch=[],guards=[],mem=[],story={tid:0,threads:[]};const STY=()=>story,stageOf=o=>o.rom?"Romanze":"Bekannt",memAdd=(k,t)=>mem.push([k,t]),jealCheck=()=>{},npc2Apply=()=>{},questOk=()=>allow,uid=()=>"generated",dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,ch,guards,mem,story};})',sandbox);
- const state={day:12,npcs:{Mira:{rel:35,notes:["a","b","c"],geheimnis:"Original"},Kind:{rel:90,minor:true,notes:[]}},quests:[{id:"old",title:"Alt",notes:[],done:false}]};
+ const run=vm.runInContext('(function(response,state,allow){'+helpers+'\nconst j=structuredClone(response),S=structuredClone(state),witnesses=new Set(S.present),a={},ch=[],guards=[],mem=[],story={tid:0,threads:[]};const STY=()=>story,stageOf=o=>o.rom?"Romanze":"Bekannt",memAdd=(k,t)=>mem.push([k,t]),jealCheck=()=>{},npc2Apply=()=>{},questOk=()=>allow,uid=()=>"generated",dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,ch,guards,mem,story};})',sandbox);
+ const state={day:12,present:["Mira"],npcs:{Mira:{rel:35,notes:["a","b","c"],geheimnis:"Original"},Kind:{rel:90,minor:true,notes:[]}},quests:[{id:"old",title:"Alt",notes:[],done:false}]};
  const test=(j,allow=true)=>JSON.parse(JSON.stringify(run(j,state,allow)));
  let r=test({npcs:[{name:"Mira",rel:99,geheimnis:"Neu",note:"d",romanze:true,erinnerung:"x".repeat(150)}]});
  assert.equal(r.S.npcs.Mira.rel,55);assert.equal(r.S.npcs.Mira.geheimnis,"Original");assert.deepEqual(r.S.npcs.Mira.notes,["b","c","d"]);assert.equal(r.S.npcs.Mira.rom,1);assert.equal(r.mem[0][1].length,100);assert.equal(r.story.threads.length,1);
@@ -826,5 +858,13 @@ for(const f of sandbox.captureResult){
  assert.equal(changed,39,'V4 runtime did not improve every fixture');
  console.log('V4.0 actual browser module parity: '+changed+'/39 prompts identical to offline candidate');
 }
+require('./dm-v21-schema.cjs').checkWorldChest(sandbox.chestProbe,sandbox.chestRecall);
+require('./dm-v21-schema.cjs').checkWorldChest(sandbox.chestProbe,sandbox.chestGeneric);
+const take=JSON.parse(JSON.stringify(sandbox.takeProbe));
+assert.deepEqual(take.afterFull,[take.beforeItems,'2 × Heiltrank']);
+assert.deepEqual([take.full,take.first,take.stale,take.last,take.unknown],['full','taken','stale','taken','stale']);
+assert.match(take.panel,/data-a="worldChestTake"/);
+assert.deepEqual(take.remaining,['zwei Briefe']);
+assert.deepEqual(take.added,[['heiltrank',true],['heiltrank',true]]);
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
