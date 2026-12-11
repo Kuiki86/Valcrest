@@ -36,3 +36,19 @@ pending = true;
 assert.equal(canFinish(st, 'pilot'), false);
 st.cur = 'legacy-without-evidence';
 assert.deepEqual(statuses(), ['erledigt']);
+
+// H27-S06 has an authored two-evidence requirement and a host-tracked WIIS event.
+const authored = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/story/scenes.json'), 'utf8'));
+assert.match(authored['H27-S06'], /zwei unterschiedliche Belegtypen/i);
+assert.match(authored['H27-S06'], /WIIS\/N6/i);
+st.cur = 'H27-S06';
+pending = false;
+st.turns = 0;
+st.ev = [];
+assert.deepEqual(statuses(), ['offen', 'offen', 'offen']);
+st.turns = 2;
+st.ev = [{ typ: 'spur' }, { typ: 'zeuge' }];
+assert.deepEqual(statuses(), ['erledigt', 'erledigt', 'läuft']);
+assert.equal(canFinish(st, st.cur), true);
+st.sys = { WIIS: { sc: st.cur, d: 1 } };
+assert.deepEqual(statuses(), ['erledigt', 'erledigt', 'erledigt']);

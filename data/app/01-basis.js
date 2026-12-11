@@ -766,7 +766,7 @@ function expDM(){if(!expOn())return'';return expDM0()+expImgDM()}
 function expDM0(){const ex=S.exp;if(srtTerminal())return'\n\nERWEITERUNG „Was von einem Namen bleibt“: Hauptgeschichte beendet – kein weiterer Fortschritt.';const av=EXPSEC.filter(k=>expSecOk(k)&&ex.sec[k]==='verfuegbar');const head=`\n\nERWEITERUNG „Was von einem Namen bleibt“ (optional, nie Pflicht): Verfügbar zum Anbieten nur bei passendem Ort/Zeit: ${av.join(', ')||'keine'}.${expPend19()?' Der Held hat H19 noch NICHT angenommen (nur Vorschau); der Aufbruch erfolgt erst nach Bestätigung des Spielers.':''} Beginn/Abschluss meldest du als "erweiterung":{"abschnitt":"I","status":"begonnen|abgeschlossen"}. Keine Spoiler, keine Pflichtquest.${''}${moonFull()?' Heute ist Vollmond (Valcrests Mondzyklus: jeder 28. Tag).':''}${xmasDue()?' HEUTE IST DER 25. DEZEMBER: Neben dem Schlafplatz liegt ein Päckchen (Abschnitt VI). Beurteile belegte Taten seit der letzten Vergabe (beim Dieb Überlebensnot ausnehmen) und setze genau einmal "geschenk":{"urteil":"unartig|anstaendig|artig|guetig","notiz":"bei guetig: belegte selbstlose Tat"}; keine sichtbaren Moralpunkte.':''} Tatsächlich erlebte, verkäufliche Momente in einem aktiven Abschnitt meldest du als "moment":{"text":"kurz"}; Preise, Tausch und Öffnen bestätigt der Spieler im Spiel (nicht du).${S.exp.god?' Der Held hat für den Götterhandel bezahlt; zeige die Lücke im Dialog.':''}${(S.exp.names||{}).oren_vahl?' Oren Vahl wird übersehen; Rika wird erkannt.':''}`;
  if(!ex.act||!U.expAll||!U.expAll.sec[ex.act])return head;return head+`\n--- AKTIVER ABSCHNITT ${ex.act} (verbindliche Vorlage, Dialoge wörtlich, Ton bewahren) ---\n${U.expAll.sec[ex.act]}\n--- ENDE ABSCHNITT ---`}
 /*D1*/const srtQn=id=>{const m=/^H(\d+)/.exec(id||'');return m?+m[1]:0};
-function srtNeedEv(id){const t=(U.srtAll||{})[id]||(U.srtTxt||{})[id]||'';return /(zwei|2) (unterschiedliche|verschiedene) (Belegtypen|Typen)/i.test(t)?2:0}
+function srtNeedEv(id){if(id==='H27-S06')return 2;const t=(U.srtAll||{})[id]||(U.srtTxt||{})[id]||'';return /(zwei|2) (unterschiedliche|verschiedene) (Belegtypen|Typen)/i.test(t)?2:0}
 function srtEvTypes(){return[...new Set(((S.srt&&S.srt.ev)||[]).map(e=>e.typ))]}
 // Die Punkte spiegeln die vorhandenen Host-Voraussetzungen der aktuellen Szene.
 function srtStoryPoints(st){
@@ -775,10 +775,17 @@ function srtStoryPoints(st){
  const types=need?srtEvTypes().length:0;
  const points=[{id:'scene-turns',label:'Szenenfortschritt ('+Math.min(turns,2)+'/2 Züge)',status:turns>=2?'erledigt':turns?'läuft':'offen'}];
  if(need)points.push({id:'evidence',label:'Unterschiedliche Belegtypen ('+Math.min(types,need)+'/'+need+')',status:types>=need?'erledigt':types?'läuft':'offen'});
+ // H27-S06 koppelt den Bericht an vorhandene Befunde und kennt WIIS als einmaliges Ereignis.
+ if(st.cur==='H27-S06')points.push({
+  id:'wiis',
+  label:'WIIS-Aktivierung nach bestehendem Szenenvertrag',
+  status:st.sys?.WIIS?'erledigt':types>=need?'läuft':'offen',
+  informational:true
+ });
  return points
 }
 function srtCanFinish(st,signal){
- return signal===st.cur&&!S.combat&&!expPend19()&&srtStoryPoints(st).every(point=>point.status==='erledigt')
+ return signal===st.cur&&!S.combat&&!expPend19()&&srtStoryPoints(st).every(point=>point.informational||point.status==='erledigt')
 }
 function srtSysOk(k){const st=S.srt;if(!st||!st.on)return false;const q=srtQn(st.cur);return k==='WIIS'?q>=27:k==='DBS'?q>=35:false}
 function srtApply(j,ch){const st=S.srt;if(!st||!st.on)return;if(j.beleg&&typeof j.beleg==='object'){const typ=String(j.beleg.typ||'').toLowerCase().trim().slice(0,24),tx=String(j.beleg.text||'').trim().slice(0,200);if(typ&&tx.length>=4){st.ev=st.ev||[];if(!st.ev.some(e=>e.txt===tx)){st.ev.push({typ,txt:tx,sc:st.cur,d:S.day});if(st.ev.length>60)st.ev.shift();ch.push(['Beleg: '+typ,1])}}}
