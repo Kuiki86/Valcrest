@@ -55,7 +55,7 @@ const homeLoc=()=>HOMES[HOME().lv][3]||O().home;
 function homeModal(){const hm=HOME(),h=H(),cur=HOMES[hm.lv],nx=HOMES[hm.lv+1];const inv=S.inv.items;
  return`<h2>${cur[1]}</h2><p class="small mute">${cur[4]}</p>
  <h3>Truhe (${hm.chest.length})</h3><p class="small mute" style="margin:0 0 6px">Hier ist alles sicher, auch wenn du stirbst oder verhaftet wirst.</p>
- <div class="pick">${hm.chest.map((it,i)=>`<button data-a="chestOut" data-v="${i}" title="herausnehmen">⬆ ${esc(itemName(it))}</button>`).join('')||'<span class="small mute">leer</span>'}</div>
+ <div class="pick">${hm.chest.map(it=>`<button data-a="chestOut" data-u="${esc(it.uid)}" title="herausnehmen">⬆ ${esc(itemName(it))}</button>`).join('')||'<span class="small mute">leer</span>'}</div>
  <p class="small" style="margin:10px 0 4px">Einlagern:</p><div class="pick">${inv.filter(i=>!IT[i.def].curse||i.pure).map(i=>`<button data-a="chestIn" data-u="${i.uid}">⬇ ${esc(itemName(i))}</button>`).join('')||'<span class="small mute">Rucksack leer</span>'}</div>
  ${hm.troph.length?`<h3>Trophäen</h3><p class="small">${hm.troph.map(t=>'🏆 '+esc(t)).join('<br>')}</p>`:''}
  <h3>Ausbau</h3>${Object.entries(HUPG).map(([k,[n,c,d,lv]])=>hm.upg[k]?`<p class="small" style="margin:0 0 6px">✔ <b>${n}</b> – ${d}</p>`:hm.lv>=lv?`<p class="small" style="margin:0 0 6px"><b>${n}</b> – ${d} <button class="sm" data-a="homeUpg" data-v="${k}" ${h.cu>=c?'':'disabled'}>${fm(c)}</button></p>`:'').join('')}

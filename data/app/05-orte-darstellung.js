@@ -18,6 +18,17 @@ function dmItemRecord(uid){
  const records=S.dmItemHistory;
  return records&&Object.prototype.hasOwnProperty.call(records,uid)?records[uid]:null
 }
+function homeChestTake(uid){
+ if(typeof uid!=='string'||!uid)return null;
+ const chest=HOME().chest;
+ const index=chest.findIndex(item=>item.uid===uid);
+ if(index<0)return null;
+ const item=chest.splice(index,1)[0];
+ item.placed=false;
+ S.inv.items.push(item);
+ autoPlace(item);
+ return item
+}
 function dmHomeChestContext(action){
  const text=String(action?.say||action?.text||'');
  if(!/\b(?:heimtruhe|(?:mein|unser)(?:e|er) truhe|truhe (?:zu hause|daheim))\b/i.test(text)||S.loc!==homeLoc())return '';

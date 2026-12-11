@@ -652,7 +652,7 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'jobTake':{const j=S.board.jobs.find(x=>x.id===ds.v);S.jobs=S.jobs||[];if(j&&!S.jobs.some(x=>x.id===j.id)&&S.jobs.filter(x=>!x.done).length<3){S.jobs.push(Object.assign({},j));S.log.push({who:'sys',text:`Auftrag angenommen: ${j.t} Lohn: ${fm(j.pay)}.`});toast('Auftrag angenommen')}modal(boardModal());return}
  case 'home':modal(homeModal());return;
  case 'chestIn':{const i=S.inv.items.findIndex(x=>x.uid===ds.u);if(i>=0){const it=S.inv.items.splice(i,1)[0];it.placed=false;HOME().chest.push(it)}modal(homeModal());save();return}
- case 'chestOut':{const it=HOME().chest.splice(+ds.v,1)[0];if(it){it.placed=false;S.inv.items.push(it);autoPlace(it)}modal(homeModal());save();return}
+ case 'chestOut':{homeChestTake(ds.u);modal(homeModal());save();return}
  case 'homeUpg':{const u=HUPG[ds.v];if(u&&H().cu>=u[1]&&!HOME().upg[ds.v]){H().cu-=u[1];HOME().upg[ds.v]=1;sfx('coin');S.log.push({who:'sys',text:`Dein Zuhause hat jetzt: ${u[0]}.`})}modal(homeModal());return}
  case 'homeMove':{const nx=HOMES[HOME().lv+1];if(nx&&H().cu>=nx[2]){H().cu-=nx[2];HOME().lv++;sfx('coin');S.log.push({who:'sys',text:`Du ziehst um: ${nx[1]}. ${nx[4]}`});S.memory.push('Der Held wohnt jetzt: '+nx[1]+'.')}modal(homeModal());return}
  case 'snd':S.settings=S.settings||{};S.settings.snd=!sndOn();if(sndOn())sfx('coin');ambient();break;

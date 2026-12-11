@@ -9,9 +9,11 @@ const source = fs.readFileSync(path.join(__dirname, '../data/app/05-orte-darstel
 const item = { uid: 'i1', def: 'dolch' };
 const state = { inv: { items: [item] }, loc: 'gosse' };
 const context = { S: state, homeLoc: () => 'gosse', IT: { dolch: {} }, itemName: () => 'Dolch' };
-const { record, retire, chest } = vm.runInNewContext(
+context.HOME = () => context.S.home;
+context.autoPlace = item => { item.placed = true; };
+const { record, retire, chest, take } = vm.runInNewContext(
   source.slice(source.indexOf('function dmItemRecord('), source.indexOf('function salvCommit(')) +
-  '\n({record:dmItemRecord,retire:dmItemRetire,chest:dmHomeChestContext})',
+  '\n({record:dmItemRecord,retire:dmItemRetire,chest:dmHomeChestContext,take:homeChestTake})',
   context,
 );
 assert.equal(record('i1').status, 'aktiv');
@@ -34,3 +36,12 @@ assert.equal(chest({ say: 'Ich öffne meine Truhe.' }), '');
 context.S.loc = 'gosse';
 context.S.home.chest = [];
 assert.match(chest({ say: 'Ich öffne die Heimtruhe.' }), /HEIMTRUHE: leer/);
+
+const other = { uid: 'i2', def: 'dolch' };
+context.S.home.chest = [other, item];
+assert.equal(take('i1'), item);
+assert.equal(take('i1'), null);
+assert.equal(take(undefined), null);
+assert.deepEqual(context.S.home.chest, [other]);
+assert.equal(record('i1').place, 'inventar');
+assert.equal(item.placed, true);
