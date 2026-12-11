@@ -614,6 +614,21 @@ function dmValidateProposals(response){
    option&&typeof option==='object'&&typeof option.text==='string');
   if(accepted.options.length!==response.options.length)rejected.push('options');
  }
+ if(accepted.loot!=null){
+  if(!Array.isArray(accepted.loot)){
+   delete accepted.loot;
+   rejected.push('loot');
+  }else{
+   accepted.loot=accepted.loot.filter(entry=>{
+    if(!entry||typeof entry!=='object'||Array.isArray(entry))return false;
+    const {type,tier}=entry;
+    const knownType=typeof type==='string'&&(type==='material'||type==='beliebig'||Object.prototype.hasOwnProperty.call(POOLS,type));
+    const knownTier=['normal','elite','boss'].includes(tier);
+    return (knownType||knownTier)&&(type==null||knownType)&&(tier==null||knownTier)
+   });
+   if(accepted.loot.length!==response.loot.length)rejected.push('loot');
+  }
+ }
  return {accepted,rejected}
 }
 function applyEffects(j,e,a){const N=globalThis.ValcrestCombatNarration;const finale=['combatEnd','fled','duel','parley','surrender','survived'].includes(a?.kind)||(a?.kind==='wake'&&!!a.combatFinale);if(finale){const safe=N?.narrativeOnly?.(j)||{options:[]};S.opts=safe.options.map(t=>({t,c:null,lock:null}));S.pending=null;return;}const proposed=dmValidateProposals(j);j=proposed.accepted;for(const key of proposed.rejected)dmGuardLog('ki','Ungültiger Zustandsvorschlag: '+key);let nclEchoQuest=null;if(globalThis.ValcrestNCL){const checked=globalThis.ValcrestNCL.inspect(j,S);j=checked.response;nclEchoQuest=checked.echoQuest;for(const flag of checked.flags)dmGuardLog('ncl',flag)}if(globalThis.ValcrestSBR){const checked=globalThis.ValcrestSBR.filter(j,a);j=checked.response;for(const flag of checked.flags)dmGuardLog('sbr',flag)}if(j&&Array.isArray(j.npcs)&&globalThis.ValcrestSIP)j={...j,npcs:globalThis.ValcrestSIP.reconcile(j.npcs,S.npcs)};const h=H(),ch=e.chips;if(j&&j.krankheit&&typeof j.krankheit==='string'){if(S.flags.disDay!==S.day){S.flags.disDay=S.day;(h.disease||(h.disCase=(h.disCase||0)+1)),h.disease=Math.min(5,(h.disease||0)+1);ch.push('Erkrankt ('+h.disease+')');S.log.push({who:'sys',text:'Du bist erkrankt ('+j.krankheit.slice(0,80)+'). −1 auf körperliche Fertigkeiten je Stufe; Behandlung im Tempel oder beim Heiler.'})}}if(j)bestApply(j,ch);if(j)expApply(j,ch);/*A4*/if(S.srt&&S.srt.on){if(j)srtApply(j,ch);S.srt.turns=(S.srt.turns||0)+1;const sig=j&&j.szene_abgeschlossen;if(sig){const ok=sig===S.srt.cur&&S.srt.turns>=2&&!S.combat&&srtEvTypes().length>=srtNeedEv(S.srt.cur)&&!expPend19();if(ok){const was=S.srt.cur;if(srtAdvance()){S.srt.turns=0;ch.push('Szene '+was+' abgeschlossen')}}else{S.srt.rej=(S.srt.rej||0)+1}}}try{applyScene(j,ch)}catch(err){}
