@@ -14,9 +14,9 @@ const start=html.indexOf('/* ============ Helfer ============ */');
 const end=html.indexOf('/* ============ Start ============ */',start);
 assert(start>=0&&end>start);
 const originalHost=html.slice(start,end);
-const buildSource="function buildPrompt(a){return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+ordDM(),a)+srtDM()+locDM(a)+dmHomeChestContext(a)+inputDM(a)+sleepDM(a)+vioDM(a)+geoLocationDM(a)+gCombat2NarrativeDM(a)+rc11SceneArtifactDM(a)+rc11ContextDM()+rc11ResonanceDM()}";
+const buildSource="function buildPrompt(a){return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+ordDM(),a)+srtDM()+locDM(a)+dmHomeChestContext(a)+dmWorldChestContext(a)+inputDM(a)+sleepDM(a)+vioDM(a)+geoLocationDM(a)+gCombat2NarrativeDM(a)+rc11SceneArtifactDM(a)+rc11ContextDM()+rc11ResonanceDM()}";
 // Instrument only the offline copy, keeping the host's evaluation order and concatenation.
-const tracedSource="function buildPrompt(a){const raw=[['core',buildPrompt0(a)],['echoes',e2DM()],['garments',garDM()],['discovery',DISDM],['narrative_constraints',NOCDM2],['ua',uaDM()],['bestiary',bestDM()],['exploration',expDM()],['curses',curseDM()],['orders',ordDM()]];globalThis.rawCoreTrace=Object.fromEntries(raw);const core=slimPrompt(raw.map(x=>x[1]).join(''),a);const sections=[['core_after_slim',core],['srt',srtDM()],['location',locDM(a)],['home_chest',dmHomeChestContext(a)],['input',inputDM(a)],['sleep',sleepDM(a)],['violence',vioDM(a)],['geography',geoLocationDM(a)],['combat_environment',gCombat2NarrativeDM(a)],['artifact_scene',rc11SceneArtifactDM(a)],['artifact_context',rc11ContextDM()],['artifact_resonance',rc11ResonanceDM()]];globalThis.promptTrace=Object.fromEntries(sections);return sections.map(x=>x[1]).join('')}";
+const tracedSource="function buildPrompt(a){const raw=[['core',buildPrompt0(a)],['echoes',e2DM()],['garments',garDM()],['discovery',DISDM],['narrative_constraints',NOCDM2],['ua',uaDM()],['bestiary',bestDM()],['exploration',expDM()],['curses',curseDM()],['orders',ordDM()]];globalThis.rawCoreTrace=Object.fromEntries(raw);const core=slimPrompt(raw.map(x=>x[1]).join(''),a);const sections=[['core_after_slim',core],['srt',srtDM()],['location',locDM(a)],['home_chest',dmHomeChestContext(a)],['world_chest',dmWorldChestContext(a)],['input',inputDM(a)],['sleep',sleepDM(a)],['violence',vioDM(a)],['geography',geoLocationDM(a)],['combat_environment',gCombat2NarrativeDM(a)],['artifact_scene',rc11SceneArtifactDM(a)],['artifact_context',rc11ContextDM()],['artifact_resonance',rc11ResonanceDM()]];globalThis.promptTrace=Object.fromEntries(sections);return sections.map(x=>x[1]).join('')}";
 assert.equal(originalHost.split(buildSource).length,2,'Host prompt composition changed; update benchmark instrumentation');
 const missionSource="${jobsPrompt()}${compPrompt()}${deepPrompt()}${evPrompt()}${courtPrompt()}${novizePrompt()}${civilPrompt()}${churchPrompt()}${bossPrompt()}${halePrompt()}${acadPrompt()}${lanzePrompt()}${gassePrompt()}${portalPrompt()}";
 const tracedMissionSource="${traceMission('jobsPrompt',jobsPrompt())}${traceMission('compPrompt',compPrompt())}${traceMission('deepPrompt',deepPrompt())}${traceMission('evPrompt',evPrompt())}${traceMission('courtPrompt',courtPrompt())}${traceMission('novizePrompt',novizePrompt())}${traceMission('civilPrompt',civilPrompt())}${traceMission('churchPrompt',churchPrompt())}${traceMission('bossPrompt',bossPrompt())}${traceMission('halePrompt',halePrompt())}${traceMission('acadPrompt',acadPrompt())}${traceMission('lanzePrompt',lanzePrompt())}${traceMission('gassePrompt',gassePrompt())}${traceMission('portalPrompt',portalPrompt())}";
@@ -139,6 +139,12 @@ moduleProbe('exploration',()=>{S.exp=expInit();},()=>expDM());
 moduleProbe('curses',()=>{S.exp=expInit();const key=Object.keys(IT).find(k=>IT[k].k==='werkzeug');if(!key)throw Error('No tool');const item=makeItem(key);item.curse={id:1};S.inv.items.push(item);},()=>curseDM());
 S=probeBase;
 globalThis.moduleActivationProbes=probes;
+
+ S.combat=null; S.scene={loc:S.loc,ort:'Testlager',anw:[],lage:''};
+ globalThis.chestProbe=buildPrompt({kind:'free',say:'Ich öffne die rote Truhe.'});
+ dmWorldChestStore(dmWorldChestTarget({say:'Ich öffne die rote Truhe.'}),['Testbrief']);
+ globalThis.chestRecall=buildPrompt({kind:'free',say:'Ich öffne die rote Truhe.'});
+
 globalThis.captureResult=result;
 `;
 vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
@@ -826,5 +832,6 @@ for(const f of sandbox.captureResult){
  assert.equal(changed,39,'V4 runtime did not improve every fixture');
  console.log('V4.0 actual browser module parity: '+changed+'/39 prompts identical to offline candidate');
 }
+require('./dm-v21-schema.cjs').checkWorldChest(sandbox.chestProbe,sandbox.chestRecall);
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
