@@ -782,6 +782,12 @@ function srtStoryPoints(st){
   status:st.sys?.WIIS?'erledigt':types>=need?'läuft':'offen',
   informational:true
  });
+ if(st.cur==='H35-S01')points.push({
+  id:'dbs',
+  label:'Einmalige DBS-Aktivierung im Konzil',
+  status:st.sys?.DBS?'erledigt':'offen',
+  informational:true
+ });
  const pendingDeparture=!!expPend19();
  if(pendingDeparture||(srtQ19(st.cur)&&st.acc19===1))points.push({
   id:'h19-departure',

@@ -66,3 +66,32 @@ assert.equal(points(st).at(-1).status, 'erledigt');
 assert.equal(canFinish(st, st.cur), true);
 st.cur = 'HG19-S02';
 assert.equal(points(st).some(p => p.id === 'h19-departure'), false);
+
+// Das Konzil nutzt die einmalige, vom Host gespeicherte DBS-Aktivierung.
+assert.match(authored['H35-S01'], /DBS einmalig aktivieren/);
+const applyStart = source.indexOf('function srtSysOk(');
+const applyEnd = source.indexOf('function srtBoardHtml(', applyStart);
+assert.ok(applyStart >= 0 && applyEnd > applyStart);
+const chapterStart = source.indexOf('const srtQn=');
+assert.ok(chapterStart >= 0 && chapterStart < start);
+const apply = vm.runInNewContext(source.slice(chapterStart, start) +
+  source.slice(applyStart, applyEnd) + '\nsrtApply', { S: state });
+st.on = true;
+st.cur = 'H34-S06';
+delete st.sys;
+const chips = [];
+apply({ system_aktiv: 'DBS' }, chips);
+assert.equal(st.sys.DBS, undefined);
+assert.equal(points(st).some(p => p.id === 'dbs'), false);
+st.cur = 'H35-S01';
+assert.equal(points(st).find(p => p.id === 'dbs').status, 'offen');
+assert.equal(canFinish(st, st.cur), true);
+state.day = 8;
+apply({ system_aktiv: 'dbs' }, chips);
+assert.equal(points(st).find(p => p.id === 'dbs').status, 'erledigt');
+state.day = 9;
+apply({ system_aktiv: 'DBS' }, chips);
+assert.equal(chips.length, 1);
+assert.deepEqual({ ...st.sys.DBS }, { sc: 'H35-S01', d: 8 });
+st.cur = 'H35-S02';
+assert.equal(points(st).some(p => p.id === 'dbs'), false);
