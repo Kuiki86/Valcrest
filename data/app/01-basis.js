@@ -782,10 +782,16 @@ function srtStoryPoints(st){
   status:st.sys?.WIIS?'erledigt':types>=need?'läuft':'offen',
   informational:true
  });
+ const pendingDeparture=!!expPend19();
+ if(pendingDeparture||(srtQ19(st.cur)&&st.acc19===1))points.push({
+  id:'h19-departure',
+  label:'Aufbruch durch den Spieler bestätigt',
+  status:pendingDeparture?'offen':'erledigt'
+ });
  return points
 }
 function srtCanFinish(st,signal){
- return signal===st.cur&&!S.combat&&!expPend19()&&srtStoryPoints(st).every(point=>point.informational||point.status==='erledigt')
+ return signal===st.cur&&!S.combat&&srtStoryPoints(st).every(point=>point.informational||point.status==='erledigt')
 }
 function srtSysOk(k){const st=S.srt;if(!st||!st.on)return false;const q=srtQn(st.cur);return k==='WIIS'?q>=27:k==='DBS'?q>=35:false}
 function srtApply(j,ch){const st=S.srt;if(!st||!st.on)return;if(j.beleg&&typeof j.beleg==='object'){const typ=String(j.beleg.typ||'').toLowerCase().trim().slice(0,24),tx=String(j.beleg.text||'').trim().slice(0,200);if(typ&&tx.length>=4){st.ev=st.ev||[];if(!st.ev.some(e=>e.txt===tx)){st.ev.push({typ,txt:tx,sc:st.cur,d:S.day});if(st.ev.length>60)st.ev.shift();ch.push(['Beleg: '+typ,1])}}}

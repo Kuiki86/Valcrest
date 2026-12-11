@@ -16,7 +16,7 @@ const ui = { srtTxt: { pilot: 'zwei unterschiedliche Belegtypen' } };
 let pending = false;
 const { points, canFinish } = vm.runInNewContext(
   source.slice(start, end) + '\n({points:srtStoryPoints,canFinish:srtCanFinish})',
-  { S: state, U: ui, expPend19: () => pending },
+  { S: state, U: ui, expPend19: () => pending, srtQ19: id => /^H[KGN]19-S01$/.test(id) },
 );
 const statuses = () => Array.from(points(st), p => p.status);
 assert.deepEqual(statuses(), ['offen', 'offen']);
@@ -34,6 +34,7 @@ assert.equal(canFinish(st, 'pilot'), false);
 delete state.combat;
 pending = true;
 assert.equal(canFinish(st, 'pilot'), false);
+pending = false;
 st.cur = 'legacy-without-evidence';
 assert.deepEqual(statuses(), ['erledigt']);
 
@@ -52,3 +53,16 @@ assert.deepEqual(statuses(), ['erledigt', 'erledigt', 'läuft']);
 assert.equal(canFinish(st, st.cur), true);
 st.sys = { WIIS: { sc: st.cur, d: 1 } };
 assert.deepEqual(statuses(), ['erledigt', 'erledigt', 'erledigt']);
+
+st.cur = 'HG19-S01';
+st.acc19 = 0;
+pending = true;
+assert.equal(points(st).at(-1).id, 'h19-departure');
+assert.equal(points(st).at(-1).status, 'offen');
+assert.equal(canFinish(st, st.cur), false);
+st.acc19 = 1;
+pending = false;
+assert.equal(points(st).at(-1).status, 'erledigt');
+assert.equal(canFinish(st, st.cur), true);
+st.cur = 'HG19-S02';
+assert.equal(points(st).some(p => p.id === 'h19-departure'), false);
