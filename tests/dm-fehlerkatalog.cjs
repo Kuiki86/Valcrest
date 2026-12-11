@@ -48,6 +48,11 @@ assert.equal(dmFaultsCheck(arena,p,{scene:'Übungsarena',act:'Ich gehe zur Übun
 assert.equal(dmFaultsCheck(arena,p,{scene:'Übungsarena',act:'Ich ziehe einen Schutzkreis.',prev:'Du stehst in der Übungsarena.'}).length,0);
 assert.equal(dmFaultsCheck(arena,p,{}).length,0);
 
+// Floskeln werden gezählt, nicht verändert; normale Sätze lösen nichts aus.
+const fl={narration:'Ein Schauer läuft dir über den Rücken, und die Luft knistert. „Na gut“, sagt sie mit einer Mischung aus Spott und Neugier.',options:[]};
+assert.equal(kinds(dmFaultsCheck(fl,p)),JSON.stringify(['floskel:Luft knistert','floskel:Mischung aus','floskel:Schauer über den Rücken'].sort()));
+assert.equal(dmFaultsCheck({narration:'Die Bibliothekarin legt das Buch zurück. „Morgen wieder“, sagt sie und löscht die Lampe.',options:[]},p).length,0);
+
 // Zählen, begrenzen, anzeigen – ohne Erzähltext zu speichern.
 for(let i=0;i<45;i++)dmFaultsRecord(bad,p,{model:'gemini-3.5-flash-lite'});
 const o=dmFaultsRead();
