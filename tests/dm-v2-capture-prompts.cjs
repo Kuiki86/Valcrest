@@ -146,6 +146,23 @@ globalThis.moduleActivationProbes=probes;
  globalThis.chestRecall=buildPrompt({kind:'free',say:'Ich öffne die rote Truhe.'});
  globalThis.chestGeneric=buildPrompt({kind:'free',say:'Ich öffne die Truhe.'});
 
+// Use the actual inventory placer and transaction ledger, including a stale button after reload.
+ S.pending=null;U.busy=false;
+ const chest=dmWorldChestTarget({say:'Ich öffne die grüne Truhe.'});
+ dmWorldChestStore(chest,['2 × Heiltrank','zwei Briefe']);
+ const beforeItems=S.inv.items.length;
+ const originalRows=S.inv.rows;S.inv.rows=0;
+ const full=dmChestTakeOne(chest.id,0,0);
+ S.inv.rows=originalRows;
+ const afterFull=[S.inv.items.length,dmWorldChestStock(chest).contents[0]];
+ const first=dmChestTakeOne(chest.id,0,0);
+ S=JSON.parse(JSON.stringify(S));
+ const stale=dmChestTakeOne(chest.id,0,0);
+ const panel=dmChestTakePanel();
+ const last=dmChestTakeOne(chest.id,0,1);
+ const unknown=dmChestTakeOne(chest.id,0,2);
+ globalThis.takeProbe={full,afterFull,beforeItems,first,stale,panel,last,unknown,
+  remaining:dmWorldChestStock(chest).contents,added:S.inv.items.slice(beforeItems).map(item=>[item.def,item.placed])};
 globalThis.captureResult=result;
 `;
 vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
@@ -835,5 +852,11 @@ for(const f of sandbox.captureResult){
 }
 require('./dm-v21-schema.cjs').checkWorldChest(sandbox.chestProbe,sandbox.chestRecall);
 require('./dm-v21-schema.cjs').checkWorldChest(sandbox.chestProbe,sandbox.chestGeneric);
+const take=JSON.parse(JSON.stringify(sandbox.takeProbe));
+assert.deepEqual(take.afterFull,[take.beforeItems,'2 × Heiltrank']);
+assert.deepEqual([take.full,take.first,take.stale,take.last,take.unknown],['full','taken','stale','taken','stale']);
+assert.match(take.panel,/data-a="worldChestTake"/);
+assert.deepEqual(take.remaining,['zwei Briefe']);
+assert.deepEqual(take.added,[['heiltrank',true],['heiltrank',true]]);
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
