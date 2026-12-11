@@ -599,7 +599,7 @@ for(const f of sandbox.captureResult){
  assert(start>=0&&end>start,'Location/time/reputation resolver anchor changed');
  const source=originalHost.slice(start,end);
  const helpers=['num','clamp','sg','FACTIONS'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1,'Missing or ambiguous helper '+name);return lines[0]}).join('\n');
- const run=vm.runInContext('(function(response,policy){'+helpers+'\nconst j=structuredClone(response),a={},S={loc:"a",veil:{type:"alt"},rep:{Krone:95,Akademie:-95}},U={},ch=[],guards=[];let minutes=0;const DIST={a:{n:"A"},b:{n:"B"}},VEILN={illusion:1},locIntent=()=>policy.allow,travelMin=()=>30,minCap=()=>policy.cap,slpGo=()=>policy.sleep,advMin=n=>{minutes+=n},dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,U,minutes,guards};})',sandbox);
+ const run=vm.runInContext('(function(response,policy){'+helpers+'\nconst j=structuredClone(response),a={},S={loc:"a",veil:{type:"alt"},rep:{Krone:95,Akademie:-95}},U={},ch=[],guards=[],startDistrict=S.loc,witnesses=new Set();let minutes=0;const DIST={a:{n:"A"},b:{n:"B"}},VEILN={illusion:1},locIntent=()=>policy.allow,travelMin=()=>30,minCap=()=>policy.cap,slpGo=()=>policy.sleep,advMin=n=>{minutes+=n},dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,U,minutes,guards};})',sandbox);
  const test=(j,policy={allow:true,cap:180,sleep:false})=>JSON.parse(JSON.stringify(run(j,policy)));
  let r=test({loc:'b',minuten:10});assert.equal(r.S.loc,'b');assert.equal(r.S.veil,null);assert.equal(r.minutes,30);
  r=test({loc:'b',minuten:10},{allow:false,cap:180,sleep:false});assert.equal(r.S.loc,'a');assert.equal(r.minutes,10);assert(r.guards.includes('ort'));
@@ -620,8 +620,8 @@ for(const f of sandbox.captureResult){
  assert(start>=0&&end>start,'NPC/quest resolver anchor changed');
  const source=originalHost.slice(start,end);
  const helpers=['num','clamp'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1);return lines[0]}).join('\n');
- const run=vm.runInContext('(function(response,state,allow){'+helpers+'\nconst j=structuredClone(response),S=structuredClone(state),a={},ch=[],guards=[],mem=[],story={tid:0,threads:[]};const STY=()=>story,stageOf=o=>o.rom?"Romanze":"Bekannt",memAdd=(k,t)=>mem.push([k,t]),jealCheck=()=>{},npc2Apply=()=>{},questOk=()=>allow,uid=()=>"generated",dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,ch,guards,mem,story};})',sandbox);
- const state={day:12,npcs:{Mira:{rel:35,notes:["a","b","c"],geheimnis:"Original"},Kind:{rel:90,minor:true,notes:[]}},quests:[{id:"old",title:"Alt",notes:[],done:false}]};
+ const run=vm.runInContext('(function(response,state,allow){'+helpers+'\nconst j=structuredClone(response),S=structuredClone(state),witnesses=new Set(S.present),a={},ch=[],guards=[],mem=[],story={tid:0,threads:[]};const STY=()=>story,stageOf=o=>o.rom?"Romanze":"Bekannt",memAdd=(k,t)=>mem.push([k,t]),jealCheck=()=>{},npc2Apply=()=>{},questOk=()=>allow,uid=()=>"generated",dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,ch,guards,mem,story};})',sandbox);
+ const state={day:12,present:["Mira"],npcs:{Mira:{rel:35,notes:["a","b","c"],geheimnis:"Original"},Kind:{rel:90,minor:true,notes:[]}},quests:[{id:"old",title:"Alt",notes:[],done:false}]};
  const test=(j,allow=true)=>JSON.parse(JSON.stringify(run(j,state,allow)));
  let r=test({npcs:[{name:"Mira",rel:99,geheimnis:"Neu",note:"d",romanze:true,erinnerung:"x".repeat(150)}]});
  assert.equal(r.S.npcs.Mira.rel,55);assert.equal(r.S.npcs.Mira.geheimnis,"Original");assert.deepEqual(r.S.npcs.Mira.notes,["b","c","d"]);assert.equal(r.S.npcs.Mira.rom,1);assert.equal(r.mem[0][1].length,100);assert.equal(r.story.threads.length,1);
