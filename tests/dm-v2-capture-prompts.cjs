@@ -335,7 +335,7 @@ for(const f of sandbox.captureResult){
  assert.equal(m.applied,true,'Schema not recognized: '+f.id);
  const lines=m.prompt.split('\n'),h=lines.findIndex(l=>l.startsWith('ANTWORTFORMAT (JSON):'));
  const example=JSON.parse(lines.slice(h+1,h+7).join('\n'));
- assert.deepEqual(Object.keys(example),['narration','options','xp','geld','hp','mana','minuten','krankheit','anwesend','boni','loc','safe','rep','npcs','memory','szene']);
+ assert.deepEqual(Object.keys(example),['absicht','narration','options','xp','geld','hp','mana','minuten','krankheit','anwesend','boni','loc','safe','rep','npcs','memory','szene']);
  const originalFields=f.contextual.split('\n').find(l=>l.startsWith('Weitere Felder NUR bei Bedarf: ')).slice('Weitere Felder NUR bei Bedarf: '.length,-1).split(', ');
  assert.deepEqual(m.fields,originalFields);
  assert.equal(modular(m.prompt).prompt,m.prompt);

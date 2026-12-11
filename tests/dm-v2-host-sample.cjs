@@ -4,11 +4,11 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const html=require('./helpers/game-source.cjs').html();
 function slice(start,end){const a=html.indexOf(start),b=html.indexOf(end,a);assert(a>=0&&b>a);return html.slice(a,b)}
 const DRR=require('../data/dm-v2-drr.js'),Usage=require('../data/dm-v2-usage.js');
-let queue=[],requests=[],waits=[],sessions=[],enabled=false,v22=false,v40=false;
+let shown=[],queue=[],requests=[],waits=[],sessions=[],enabled=false,v22=false,v40=false;
 const memory=Array.from({length:40},(_,i)=>'Memory '+i);
-const sandbox={setTimeout,clearTimeout,S:{memory,day:1,kanon:[]},STY:()=>({conseq:[]}),ValcrestPromptV22:{compose(p,ctx,on){assert.equal(on,true);assert.equal(ctx.due.length,0);return {prompt:p+' V22'}}},dmUsage:Usage.create({storage:null}),ValcrestDRR:{create(records){const session=DRR.create(records);sessions.push(session);return session}},localStorage:{getItem:k=>((k==='valcrest.dmV2.drr'&&enabled)||(k==='valcrest.dmV22.prompt'&&v22)||(k==='valcrest.dmV40.prompt'&&v40))?'1':null},buildPrompt:()=> 'TEST JSON',dmTier:(a,p,t)=>t?'default':'quick',liveUpdate(){},sleepMs:async n=>waits.push(n),getSample:async()=>async(p,o)=>{requests.push({p,o});assert(queue.length,'Unexpected model request');const next=queue.shift();if(typeof next==='object'&&next.code)throw next;return {text:next}}};
+const sandbox={setTimeout,clearTimeout,S:{memory,day:1,kanon:[]},STY:()=>({conseq:[]}),ValcrestPromptV22:{compose(p,ctx,on){assert.equal(on,true);assert.equal(ctx.due.length,0);return {prompt:p+' V22'}}},dmUsage:Usage.create({storage:null}),ValcrestDRR:{create(records){const session=DRR.create(records);sessions.push(session);return session}},localStorage:{getItem:k=>((k==='valcrest.dmV2.drr'&&enabled)||(k==='valcrest.dmV22.prompt'&&v22)||(k==='valcrest.dmV40.prompt'&&v40))?'1':null},buildPrompt:()=> 'TEST JSON',dmTier:(a,p,t)=>t?'default':'quick',liveUpdate(e){shown.push(e.text)},sleepMs:async n=>waits.push(n),getSample:async()=>async(p,o)=>{requests.push({p,o});assert(queue.length,'Unexpected model request');const next=queue.shift();if(typeof next==='object'&&next.code)throw next;if(o.onText){shown.push(null);o.onText({text:next})}return {text:next}}};
 vm.createContext(sandbox);
-vm.runInContext(slice('function extractNarr(','function heroSheet()')+'\n'+slice('async function dmSample(','/* ============ Erzähler-Modell'),sandbox);
+vm.runInContext(slice('function extractNarr(','function heroSheet()')+'\n'+slice('// Szenensprung: Ort der Story-Szene','function dmFaultsRecord(')+'\n'+slice('// Feststehende Ergebnisse der vorigen Züge','function dmFaultHtml(')+'\n'+slice('async function dmSample(','/* ============ Erzähler-Modell'),sandbox);
 function setup(items,drr=false){queue=items.slice();requests=[];waits=[];sessions=[];enabled=drr}
 const run=()=>sandbox.dmSample({kind:'work'},{text:''});
 const ok='{"narration":"Die Werkstatt ist offen.","options":[]}';
@@ -65,5 +65,31 @@ const ok='{"narration":"Die Werkstatt ist offen.","options":[]}';
  v40=false;setup([ok]);await run();assert.equal(requests[0].p,fixture);
  v40=true;vm.runInContext('globalThis.ValcrestPromptV40=undefined',sandbox);setup([ok]);await run();assert.equal(requests[0].p,fixture);
  v40=false;
+ // Szenensprung vor dem Lesen abfangen (Fall 10.12.: Bibliothek → Übungsarena): Absicht steht vor der Erzählung,
+ // die gesprungene Erzählung wird nie angezeigt, ein einziger Neuversuch mit KORREKTUR folgt.
+ v40=false;sandbox.buildPrompt=()=>'TEST JSON';
+ vm.runInContext(`S.srt={on:true,cur:'HN01-S03'};U={srt:{sc:{'HN01-S03':{t:'Übungsarena'}}}};S.log=[{who:'dm',text:'Am Tresen blickt die Bibliothekarin auf.'},{who:'you',text:'Ich frage nach einem Buch über Runenmechanik.'}];`,sandbox);
+ const jumpA='{"absicht":"Die Novizin zur Übungsarena führen","narration":"Der feine Sand der Übungsarena knirscht unter deinen Stufen.","options":[]}';
+ const stayA='{"absicht":"Die Frage nach dem Buch beantworten","narration":"Die Bibliothekarin schüttelt den Kopf: Das Buch ist verliehen.","options":[]}';
+ const ask=()=>sandbox.dmSample({kind:'free',text:'Ich frage nach einem Buch über Runenmechanik.'},{text:''});
+ setup([jumpA,stayA]);shown=[];let res=await ask();
+ assert.equal(requests.length,2);assert.match(requests[1].p,/KORREKTUR: .*Übungsarena/);assert(!requests[0].p.includes('KORREKTUR'));
+ assert.equal(res.j.narration,'Die Bibliothekarin schüttelt den Kopf: Das Buch ist verliehen.');
+ assert(!shown.some(t=>t&&t.includes('Sand der Übungsarena')),'gesprungene Erzählung nie angezeigt');assert.deepEqual(waits,[],'kein Warten beim Neuversuch');
+ // Höchstens ein Neuversuch: springt auch die zweite Antwort, wird sie übernommen (und nur gezählt).
+ setup([jumpA,jumpA]);res=await ask();assert.equal(requests.length,2);assert(res.j.narration.includes('Übungsarena'));
+ // Spieler geht selbst zur Arena: kein Abfangen.
+ setup([jumpA]);await sandbox.dmSample({kind:'free',text:'Ich gehe zur Übungsarena.'},{text:''});assert.equal(requests.length,1);
+ // Ohne Story-Szene: kein Abfangen.
+ vm.runInContext(`S.srt=null`,sandbox);setup([jumpA]);await ask();assert.equal(requests.length,1);
+ // Feststehende Ergebnisse des vorigen Zugs.
+ vm.runInContext(`S.log=[{who:'you',text:'a'},{who:'dm',text:'x'},{who:'you',text:'Ich frage nach dem Buch.'},{who:'roll',text:'Nachforschung: W20 7 +3 = 10 → Misserfolg',ok:false},{who:'dm',text:'Sie findet nichts.'},{who:'you',text:'Ich gehe.'},{who:'dm',text:'',live:true}]`,sandbox);
+ assert.equal(sandbox.dmLastFact({kind:'free',say:'Ich gehe.'}),'\nFESTSTEHEND (Ergebnisse der vorigen Züge, nicht umdeuten oder wiederholen): Probe Nachforschung: W20 7 +3 = 10 → Misserfolg (misslungen)');
+ assert.equal(sandbox.dmLastFact({kind:'roll'}),'');
+ vm.runInContext(`S.log.splice(-1,0,{who:'roll',text:'Heimlichkeit: W20 12 = 12 → Erfolg',ok:true})`,sandbox);
+ assert(!sandbox.dmLastFact({kind:'option',say:'Ich gehe.',rollTxt:'Heimlichkeit: W20 12 = 12 → Erfolg'}).includes('Heimlichkeit'),'aktuelle Probe nicht als vorige');
+ vm.runInContext(`S.log=[{who:'you',text:'a'},{who:'roll',text:'alt',ok:true},{who:'dm',text:'x'},{who:'you',text:'b'},{who:'dm',text:'y'},{who:'you',text:'c'},{who:'dm',text:'',live:true}]`,sandbox);
+ assert.equal(sandbox.dmLastFact({kind:'free',say:'c'}),'','nur der vorige Zug');
+ assert.equal(sandbox.dmAbsicht('{"absicht":"Zur \\"Arena\\" gehen","narration":"'),'Zur \\"Arena\\" gehen');assert.equal(sandbox.dmAbsicht('{"absicht":"unvollständ'),null);
  console.log('Host DM sample: retry ceiling, backoff, terminal errors, shared usage group and bounded DRR passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
