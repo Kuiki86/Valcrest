@@ -399,9 +399,13 @@ function buildPrompt(a){return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+N
 // Kurze Erinnerung ganz am Ende des Prompts, nach allen Regelblöcken (Community-Erfahrung: wirkt dort am stärksten gegen Handeln für den Spieler).
 var DM_ROLE_END='\nERINNERUNG: Was der Held tut, sagt und entscheidet, bestimmt allein der Spieler. Erzähle nur, was daraus folgt und was andere tun.';
 function buildPrompt0(a){return dmLangBlock(dmTop(buildPromptCore(a)))}
+// Für freie Modell-Geheimnisse gibt es keinen bestätigten Enthüllungszeitpunkt.
+function dmNpcSecret(npc){
+ return typeof npc.geheimnis==='string'&&npc.geheimnis.trim()?'; behält etwas für sich':''
+}
 function buildPromptCore(a){const h=H(),o=O(),dist=DIST[S.loc];
  const mature=S.mature?`REIFER MODUS (18+): härtere Gewalt, Blut, Horror, Sucht, moralische Abgründe, derbere Sprache und Romanzen mit Flirt, Küssen, Verführung und sinnlicher Spannung sind erlaubt. Intime Szenen blendest du vor expliziten Details ab ("Fade to Black") und erzählst danach die Folgen. Keine expliziten sexuellen Beschreibungen. Alle romantischen Figuren sind erwachsen; nie mit Schülern, Knappen oder Bandenkindern unter 18. Verführung in einer intimen Situation mit einer erwachsenen Figur: Option mit "check":{"skill":"Überzeugen","dc":15,"intim":"Name"}; das Spiel verrechnet das Untergewand des Helden (${(()=>{const u=wornUnter();return u?UST[IT[u.def].st]:'keins'})()}) mit der Vorliebe der Figur.`:`JUGENDFREIER MODUS (ab 12): Gewalt ohne drastische Details, Romantik höchstens als zarte Gefühle, kein sexueller Inhalt.`;
- const npcs=npcPick().map(([n,v])=>`- ${n} (${v.role||'?'}), ${stageOf(v)} (${sg(v.rel)})${v.wunsch?'; will: '+v.wunsch:''}${v.angst?'; fürchtet: '+v.angst:''}${v.geheimnis?'; Geheimnis (nur andeuten): '+v.geheimnis:''}${v.notes.length?'; erinnert sich: '+v.notes.slice(-2).join(' / '):''}${npcExtra(n,v,n===tkN())}${npc2Line(n,v)}`).join('\n')||'- noch keine';
+ const npcs=npcPick().map(([n,v])=>`- ${n} (${v.role||'?'}), ${stageOf(v)} (${sg(v.rel)})${v.wunsch?'; will: '+v.wunsch:''}${v.angst?'; fürchtet: '+v.angst:''}${dmNpcSecret(v)}${v.notes.length?'; erinnert sich: '+v.notes.slice(-2).join(' / '):''}${npcExtra(n,v,n===tkN())}${npc2Line(n,v)}`).join('\n')||'- noch keine';
  const quests=S.quests.filter(q=>!q.done).map(q=>`- [${q.id}] ${q.title}: ${q.goal}${q.notes&&q.notes.length?' ('+q.notes.slice(-1)[0]+')':''}`).join('\n')||'- keine';
  const rl=S.log.slice(-8).filter(e=>e.who!=='sys'&&e.who!=='fsk'&&!e.fsk&&e.text&&!e.live);const lastDm=rl.map(e=>e.who).lastIndexOf('dm');const recent=rl.map((e,i)=>e.who==='dm'?'DM: '+(i===lastDm?e.text.slice(0,2600):e.text.slice(0,220)+(e.text.length>220?' …':'')):e.who==='you'?'SPIELER: '+e.text:'WURF: '+e.text).join('\n');
  let act='';const tk=S.talk&&S.npcs[S.talk.n]?S.talk.n:null;const tv=tk?S.npcs[tk]:null;
