@@ -16,7 +16,19 @@ assert.deepEqual(Array.from(update(['Alt'], [' Alt ', 'Neu', 23, ''], true)), ['
 assert.deepEqual(Array.from(update(undefined, ['Erster Fakt'], true)), ['Erster Fakt']);
 assert.equal(update([], Array.from({ length: 11 }, (_, i) => String(i)), true).length, 10);
 
-assert.deepEqual(Array.from(witnesses()), ['Zeugin', 'Kontakt', 'Begleiter']);
+assert.deepEqual(Array.from(witnesses()), ['Kontakt', 'Begleiter', 'Zeugin']);
 S.present = null;
 assert.equal(witnesses().has('Zeugin'), false);
 assert.equal(witnesses().has('Begleiter'), true);
+
+const world = fs.readFileSync(path.join(__dirname, '../data/app/03-fortschritt-welt.js'), 'utf8');
+const read = world.slice(world.indexOf('function npcPick('), world.indexOf('const npcExtra='));
+const pick = vm.runInNewContext(read + '\nnpcPick', { S, npcKnowledgeWitnesses: witnesses, tkN: () => S.talk?.n });
+S.npcs = Object.fromEntries([...Array.from({ length: 10 }, (_, i) => ['Alt' + i, { jeal: true }]),
+  ['Zeugin', {}], ['Kontakt', {}], ['Begleiter', {}]]);
+S.recentNpcs = ['Alt0', 'Alt1'];
+S.present = ['Zeugin', 'Unbekannt'];
+assert.deepEqual(Array.from(pick().slice(0, 3), row => row[0]), ['Kontakt', 'Begleiter', 'Zeugin']);
+assert.equal(pick().length, 9);
+S.present = [];
+assert.equal(pick().some(row => row[0] === 'Zeugin'), false);

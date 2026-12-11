@@ -646,7 +646,7 @@ const NEMO={freude:8,trauer:24,wut:4,angst:12,hoffnung:24,enttaeuschung:12,stolz
 const NPRK=['Kleidung','Speisen','Geschenke','Freizeit','Gespraech','Umgebung','Verhalten','Naehe'];
 const gameMin=()=>(S.day||1)*1440+(S.time||0)*0+(S.min!=null?S.min:0);
 function npcKnowledgeWitnesses(){
- return new Set([...(Array.isArray(S.present)?S.present:[]),S.talk?.n,S.comp?.n].filter(Boolean))
+ return new Set([S.talk?.n,S.comp?.n,...(Array.isArray(S.present)?S.present:[])].filter(Boolean))
 }
 function npcKnowledgeUpdate(previous,proposed,reachable){
  const old=Array.isArray(previous)?previous:[];
