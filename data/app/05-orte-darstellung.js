@@ -11,10 +11,20 @@ const SALV_EX=it=>{const d=IT[it.def]||{};return !!(d.ua||d.fixed||d.k==='quest'
 function salvPreview(uid){const it=S.inv.items.find(i=>i.uid===uid);if(!it||!it.bom)return{status:'nobom'};if(SALV_EX(it))return{status:'excluded'};if(Object.keys(it.bom).some(k=>MATS[k]==null))return{status:'unknownmat'};const q=hasMasterFx('gemPct')||profLv('Schmied')>=10?.65:.5;const out={};for(const[k,c]of Object.entries(it.bom)){const n=Math.floor(c*q);if(n>0)out[k]=n}if(!Object.keys(out).length)return{status:'zero'};return{status:'ok',out,q}}
 // Inventory and chest remain the source of truth for active instances.
 function dmItemRecord(uid){
- const item=S.inv?.items?.find(i=>i.uid===uid)||S.home?.chest?.find(i=>i.uid===uid);
- if(item)return {uid,def:item.def,status:'aktiv'};
+ const carried=S.inv?.items?.find(i=>i.uid===uid);
+ if(carried)return {uid,def:carried.def,status:'aktiv',place:'inventar'};
+ const stored=S.home?.chest?.find(i=>i.uid===uid);
+ if(stored)return {uid,def:stored.def,status:'aktiv',place:'heimtruhe'};
  const records=S.dmItemHistory;
  return records&&Object.prototype.hasOwnProperty.call(records,uid)?records[uid]:null
+}
+function dmHomeChestContext(action){
+ const text=String(action?.say||action?.text||'');
+ if(!/\b(?:heimtruhe|(?:mein|unser)(?:e|er) truhe|truhe (?:zu hause|daheim))\b/i.test(text)||S.loc!==homeLoc())return '';
+ const contents=(S.home?.chest||[]).filter(item=>Object.prototype.hasOwnProperty.call(IT,item.def)).map(itemName);
+ const unique=[...new Set(contents)],names=unique.slice(0,20);
+ return '\nHEIMTRUHE: '+(names.length?names.join(', ')+(names.length<unique.length?' (Auszug)':''):'leer')+
+  '. Der Inhalt wird vom Spiel verwaltet. Ein- und Auslagern erfolgen über das Zuhause-Menü.'
 }
 function dmItemRetire(item,status){
  if(!item||typeof item.uid!=='string'||!item.uid||!['verloren','zerstört'].includes(status))return;
