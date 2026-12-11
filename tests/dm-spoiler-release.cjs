@@ -14,11 +14,15 @@ assert.equal(npcSecret({}), '');
 assert.ok(source.includes('${dmNpcSecret(v)}'));
 
 const world = fs.readFileSync(path.join(__dirname, '../data/app/03-fortschritt-welt.js'), 'utf8');
-const courtStart = world.indexOf('function courtTraitorDM(');
+const courtStart = world.indexOf('function dmRevealStoryFact(');
 const courtEnd = world.indexOf('function courtPrompt(', courtStart);
-const courtSecret = vm.runInNewContext(world.slice(courtStart, courtEnd) + '\ncourtTraitorDM', {
+const { courtSecret, reveal } = vm.runInNewContext(world.slice(courtStart, courtEnd) + '\n({courtSecret:courtTraitorDM,reveal:dmRevealStoryFact})', {
   HOUSES: { test: ['Vertrauliches Haus'] },
 });
 assert.doesNotMatch(courtSecret({ traitor: 'test' }, { done: [] }), /Vertrauliches Haus/);
 assert.match(courtSecret({ traitor: 'test' }, { done: ['k3a'] }), /Vertrauliches Haus/);
 assert.match(courtSecret({ traitor: 'test', traitorRevealed: true }, { done: [] }), /Vertrauliches Haus/);
+
+assert.equal(reveal('academyInstigator', 'Akademiegeheimnis', { arc: { act: 1 } }), '');
+assert.equal(reveal('academyInstigator', 'Akademiegeheimnis', { arc: { act: 2 } }), 'Akademiegeheimnis');
+assert.equal(reveal('unknown', 'Akademiegeheimnis', { arc: { act: 2 } }), '');

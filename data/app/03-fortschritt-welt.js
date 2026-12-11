@@ -462,10 +462,19 @@ const HOUSES={valcrest:['Haus Valcrest','Königshaus, Krone und Löwe','König T
  vell:['Haus Vell','Silberne Lilie; Kirche, Kunst, Spione','Gräfin Odilia Vell; Erben Aurelian (21) und Celestine (23)']};
 const knappe=()=>H().origin==='knappe';
 function court(){const st=STY();if(!st.court)st.court={houses:{valcrest:0,morvaine:0,ashgrove:0,drakemoor:0,vell:0},traitor:pick(['morvaine','ashgrove','drakemoor','vell']),beweise:0,framed:false,cleared:false,finale:null};return st.court}
+function dmRevealStoryFact(id,value,state){
+ if(typeof value!=='string'||!value)return '';
+ const gates={
+  courtTraitor:()=>state.court?.traitorRevealed===true||state.arc?.done?.includes('k3a'),
+  academyInstigator:()=>Number.isInteger(state.arc?.act)&&state.arc.act>=2
+ };
+ if(!Object.prototype.hasOwnProperty.call(gates,id)||!gates[id]())return '';
+ return value
+}
 function courtTraitorDM(c,arc){
- const house=HOUSES[c.traitor];
- if(!house||(!c.traitorRevealed&&!arc.done?.includes('k3a')))return 'Die Täterschaft bleibt offen. Beschreibe belegte Spuren, ohne ein Haus als Drahtzieher festzulegen.';
- return 'Die öffentliche Erhebung hat die Täterschaft offengelegt: '+house[0]+'.'
+ const house=dmRevealStoryFact('courtTraitor',HOUSES[c.traitor]?.[0],{court:c,arc});
+ return house?'Die öffentliche Erhebung hat die Täterschaft offengelegt: '+house+'.':
+  'Die Täterschaft bleibt offen. Beschreibe belegte Spuren, ohne ein Haus als Drahtzieher festzulegen.'
 }
 function courtPrompt(){if(inPrologue())return'';if(!knappe())return'';const c=court(),act=STY().arc.act;
  return`\nADELSHÄUSER (Spiel der Throne bei Hofe, Intrigen, wechselnde Bündnisse; alle Erben sind erwachsen): ${Object.entries(HOUSES).map(([k,v])=>`${v[0]} (${v[1]}; ${v[2]}) – Ansehen ${sg(c.houses[k]||0)}`).join(' | ')}.
@@ -490,9 +499,9 @@ const SCI=['Hebelgesetz','Auftrieb und Dichte (Archimedes)','Lichtbrechung und P
 const novize=()=>H().origin==='novize';
 function myst(){const st=STY();if(!st.myst)st.myst={tafel:0,stadt:0,drahtzieher:pick(Object.values(SUBJ).map(x=>x[1]).filter(n=>!/Corvin Hale/.test(n)).concat(['Rektor Aurelius Fenn','Bibliothekar Thaddeus Grau'])),done:false};return st.myst}
 const studyDone=()=>studyB();
-function novizePrompt(){if(inPrologue())return'';if(!novize())return'';const m=myst(),act=STY().arc.act;
+function novizePrompt(){if(inPrologue())return'';if(!novize())return'';const m=myst(),arc=STY().arc,act=arc.act;const instigator=dmRevealStoryFact('academyInstigator',m.drahtzieher,{arc});
  return`\nMAGIER-HANDLUNG: Eine unbekannte Macht kontrolliert Menschen an der Akademie und anderswo (glasiger Blick, Gedächtnislücken, Runenmal hinter dem Ohr). Gegenspieler: die Gilde der Macht (ehrgeizige Magiergilde, will Wissen und Einfluss monopolisieren) und die Grauen Kapuzen (Graumäntel, ein verborgener Orden der Kirche, beobachten den Helden aus dem Verborgenen; siehe Kirche).
-GEHEIM (nie direkt verraten): Der Drahtzieher ist ${m.drahtzieher}. Lass Spuren zu, aber enthülle ihn frühestens in Akt 3 oder 4.
+${instigator?'Drahtzieher nach Freigabe: '+instigator+'. Enthülle ihn über belegte Spuren.':'Der Drahtzieher bleibt unbekannt. Verwende belegte Spuren, ohne eine Identität festzulegen.'}
 RÄTSEL MIT ECHTEM WISSEN: Baue Rätsel, Fallen und Hextech-Mechanismen auf echten Naturgesetzen und Mathematik auf, sachlich korrekt und in die Magie verwoben, z. B. ${SCI.slice().sort(()=>Math.random()-.5).slice(0,4).join(', ')}. Der Held soll durch Nachdenken lösen können; erkläre das Prinzip nach der Lösung in 1–2 Sätzen in der Welt (z. B. ein Magister erklärt es). Melde es als "wissen":{"thema":"…","fakt":"ein korrekter Satz"}.${act>=2?`
 DREI PFLICHTEN (Akt 3): Stadtschutz ${m.stadt}/5 (melde "stadtschutz":1), Ausbildung ${studyDone()}/${Object.keys(SUBJ).length} Fächer abgeschlossen (Unterricht regelt das Spiel), Tafel ${m.tafel}/5 entschlüsselt (melde "tafel":1). Die Gilde der Macht und die Grauen Kapuzen stören die Entschlüsselung. Wer alles schafft, ist selten; Zeit ist knapp, jede Szene kostet Fortschritt an anderer Stelle.`:''}`}
 function novizeApply(j,ch){if(j.portal&&inPortal()){const v=String(j.portal);const h=H();if(v==='verbannt'&&!S.flags.portal){S.flags.portal='verbannt';addRep('Kirche der Zwölf',20);h.korr=Math.max(0,(h.korr||0)-20);gainXP(500,ch);ch.push(['Der Dreizehnte ist für immer verbannt',1]);S.memory.push('Der Held hat den dreizehnten Gott für immer und ewig in die Leere verbannt.');metaSet({ende:'verbannt'})}else if(v==='kanalisiert'&&!S.flags.portal){S.flags.portal='kanalisiert';ch.push(['Die Macht des Dreizehnten wird kanalisiert',0])}else if(v==='besiegt'&&S.flags.portal==='kanalisiert'){S.flags.portal='besiegt';S.flags.goettersplitter=1;addKorr(15);gainXP(800,ch);ch.push(['Splitter des Dreizehnten: +20 % Leere, +10 max. LP',1]);S.memory.push('Der Held hat das Gefäß der göttlichen Macht besiegt und trägt einen Splitter des Dreizehnten in sich.');metaSet({ende:'besiegt'})}}if(j.wissen&&j.wissen.thema&&j.wissen.fakt){S.wissen=S.wissen||[];S.wissen.push({t:String(j.wissen.thema).slice(0,60),x:String(j.wissen.fakt).slice(0,300),d:S.day});S.wissen=S.wissen.slice(-60);ch.push(['Wissen: '+String(j.wissen.thema).slice(0,40),1]);gainXP(5,ch)}
