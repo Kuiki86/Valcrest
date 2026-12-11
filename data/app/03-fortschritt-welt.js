@@ -259,8 +259,21 @@ function memAdd(n,t){const v=S.npcs[n];if(!v)return;v.mem=v.mem||[];if(v.mem.som
 function jealCheck(n){const v=S.npcs[n];if(!v||v.rel<30)return;for(const[k,o]of Object.entries(S.npcs)){if(k===n||o.jeal||(S.comp&&S.comp.n===n&&!o.rom))continue;const cares=o.rom||(o.rel>=60&&hashS(k)%3===0);if(cares&&Math.random()<(o.rom?.5:.25)){o.jeal={of:n,d:S.day};S.log.push({who:'sys',text:`${k} hat bemerkt, wie nah du ${n} stehst – und schweigt auffällig.`})}}}
 function jealDay(){for(const[k,o]of Object.entries(S.npcs||{}))if(o.jeal){o.rel=clamp(o.rel-1,-100,100);if(S.day-o.jeal.d>7)delete o.jeal}}
 const tkN=()=>S.talk&&S.talk.n;
-function npcPick(){const keep=new Set([...(S.recentNpcs||[]).slice(0,5),tkN(),S.comp&&S.comp.n,S.rival&&S.rival.name].filter(Boolean));for(const[n,v]of Object.entries(S.npcs))if(v.rom||v.jeal)keep.add(n);const all=Object.entries(S.npcs);const picked=all.filter(([n])=>keep.has(n));for(const e of all.slice().reverse()){if(picked.length>=6)break;if(!keep.has(e[0])){picked.push(e);keep.add(e[0])}}return picked.slice(0,9)}
-const npcExtra=(n,v,full)=>{const t=npcTaste(n),ut=npcUnterTaste(n);return`${full||v.rom?`; Geschmack: mag ${GIFTK[t[0]]}, mag nicht ${GIFTK[t[1]]}${S.mature&&(v.rom||v.rel>=40)?`; heimliche Vorliebe beim Untergewand: ${UST[ut[0]]}, nicht ${UST[ut[1]]} (nur andeuten)`:''}`:''}${(v.mem||[]).length?'; gemeinsam erlebt: '+v.mem.slice(full?-2:-1).join(' / '):''}${v.jeal?'; EIFERSÜCHTIG auf '+v.jeal.of+' (zeigt es, spricht es irgendwann an)':''}`};
+function npcPick(){
+ const witnesses=npcKnowledgeWitnesses();
+ const keep=new Set([...(S.recentNpcs||[]).slice(0,5),tkN(),S.comp&&S.comp.n,S.rival&&S.rival.name].filter(Boolean));
+ const all=Object.entries(S.npcs);
+ for(const [name,npc] of all)if(npc.rom||npc.jeal)keep.add(name);
+ const known=new Map(all);
+ const picked=[...witnesses].filter(name=>known.has(name)).map(name=>[name,known.get(name)]);
+ picked.push(...all.filter(([name])=>!witnesses.has(name)&&keep.has(name)));
+ for(const entry of all.slice().reverse()){
+  if(picked.length>=6)break;
+  if(!witnesses.has(entry[0])&&!keep.has(entry[0]))picked.push(entry);
+ }
+ return picked.slice(0,9)
+}
+const npcExtra=(n,v,full)=>{const t=npcTaste(n),ut=npcUnterTaste(n);return`${full||v.rom?`; Geschmack: mag ${GIFTK[t[0]]}, mag nicht ${GIFTK[t[1]]}${S.mature&&(v.rom||v.rel>=40)?`; heimliche Vorliebe beim Untergewand: ${UST[ut[0]]}, nicht ${UST[ut[1]]} (nur andeuten)`:''}`:''}${npcKnowledgeWitnesses().has(n)&&Array.isArray(v.mem)&&v.mem.length?'; gemeinsam erlebt: '+v.mem.slice(full?-2:-1).join(' / '):''}${v.jeal?'; EIFERSÜCHTIG auf '+v.jeal.of+' (zeigt es, spricht es irgendwann an)':''}`};
 
 /* ============ Vertiefung: Magie ============ */
 const SPM=[[0,''],[10,'Geübt'],[30,'Vertraut'],[75,'Meisterhaft'],[150,'Vollendet']];
