@@ -319,9 +319,9 @@ for(const key of Object.keys(eligible)){
  const missing={...eligible};delete missing[key];assert.equal(select(sample,missing).prompt,sample);
  assert.equal(select(sample,{...eligible,[key]:key==='kind'?'free':!eligible[key]}).prompt,sample);
 }
+assert.match(html,/var DM_ROLE_END='\\nERINNERUNG: Was der Held tut, sagt und entscheidet, bestimmt allein der Spieler\. Erzähle nur, was daraus folgt und was andere tun\.';/);
 for(const f of sandbox.captureResult){
  const original=f.candidate;
- assert(/\nAKTUELL\n[\s\S]*\nERINNERUNG: Was der Held tut, sagt und entscheidet, bestimmt allein der Spieler\./.test(original),'Spielerrolle-Erinnerung am Ende des Aktuell-Teils: '+f.id);
  const x=compact(original);
  assert(x.applied.length>0);
  assert.equal(f.candidate,original);

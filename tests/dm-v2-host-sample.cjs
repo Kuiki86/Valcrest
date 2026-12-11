@@ -6,7 +6,7 @@ function slice(start,end){const a=html.indexOf(start),b=html.indexOf(end,a);asse
 const DRR=require('../data/dm-v2-drr.js'),Usage=require('../data/dm-v2-usage.js');
 let shown=[],queue=[],requests=[],waits=[],sessions=[],enabled=false,v22=false,v40=false;
 const memory=Array.from({length:40},(_,i)=>'Memory '+i);
-const sandbox={setTimeout,clearTimeout,S:{memory,day:1,kanon:[]},STY:()=>({conseq:[]}),ValcrestPromptV22:{compose(p,ctx,on){assert.equal(on,true);assert.equal(ctx.due.length,0);return {prompt:p+' V22'}}},dmUsage:Usage.create({storage:null}),ValcrestDRR:{create(records){const session=DRR.create(records);sessions.push(session);return session}},localStorage:{getItem:k=>((k==='valcrest.dmV2.drr'&&enabled)||(k==='valcrest.dmV22.prompt'&&v22)||(k==='valcrest.dmV40.prompt'&&v40))?'1':null},buildPrompt:()=> 'TEST JSON',dmTier:(a,p,t)=>t?'default':'quick',liveUpdate(e){shown.push(e.text)},sleepMs:async n=>waits.push(n),getSample:async()=>async(p,o)=>{requests.push({p,o});assert(queue.length,'Unexpected model request');const next=queue.shift();if(typeof next==='object'&&next.code)throw next;if(o.onText){shown.push(null);o.onText({text:next})}return {text:next}}};
+const sandbox={DM_ROLE_END:'',setTimeout,clearTimeout,S:{memory,day:1,kanon:[]},STY:()=>({conseq:[]}),ValcrestPromptV22:{compose(p,ctx,on){assert.equal(on,true);assert.equal(ctx.due.length,0);return {prompt:p+' V22'}}},dmUsage:Usage.create({storage:null}),ValcrestDRR:{create(records){const session=DRR.create(records);sessions.push(session);return session}},localStorage:{getItem:k=>((k==='valcrest.dmV2.drr'&&enabled)||(k==='valcrest.dmV22.prompt'&&v22)||(k==='valcrest.dmV40.prompt'&&v40))?'1':null},buildPrompt:()=> 'TEST JSON',dmTier:(a,p,t)=>t?'default':'quick',liveUpdate(e){shown.push(e.text)},sleepMs:async n=>waits.push(n),getSample:async()=>async(p,o)=>{requests.push({p,o});assert(queue.length,'Unexpected model request');const next=queue.shift();if(typeof next==='object'&&next.code)throw next;if(o.onText){shown.push(null);o.onText({text:next})}return {text:next}}};
 vm.createContext(sandbox);
 vm.runInContext(slice('function extractNarr(','function heroSheet()')+'\n'+slice('// Szenensprung: Ort der Story-Szene','function dmFaultsRecord(')+'\n'+slice('// Feststehende Ergebnisse der vorigen Züge','function dmFaultHtml(')+'\n'+slice('async function dmSample(','/* ============ Erzähler-Modell'),sandbox);
 function setup(items,drr=false){queue=items.slice();requests=[];waits=[];sessions=[];enabled=drr}
@@ -91,5 +91,9 @@ const ok='{"narration":"Die Werkstatt ist offen.","options":[]}';
  vm.runInContext(`S.log=[{who:'you',text:'a'},{who:'roll',text:'alt',ok:true},{who:'dm',text:'x'},{who:'you',text:'b'},{who:'dm',text:'y'},{who:'you',text:'c'},{who:'dm',text:'',live:true}]`,sandbox);
  assert.equal(sandbox.dmLastFact({kind:'free',say:'c'}),'','nur der vorige Zug');
  assert.equal(sandbox.dmAbsicht('{"absicht":"Zur \\"Arena\\" gehen","narration":"'),'Zur \\"Arena\\" gehen');assert.equal(sandbox.dmAbsicht('{"absicht":"unvollständ'),null);
+ // Spielerrolle-Erinnerung steht als allerletzte Zeile jeder Anfrage, auch nach KORREKTUR.
+ sandbox.DM_ROLE_END='\nERINNERUNG: Spieler bestimmt.';setup([ok]);await run();assert(requests[0].p.endsWith('\nERINNERUNG: Spieler bestimmt.'));
+ vm.runInContext(`S.srt={on:true,cur:'HN01-S03'};S.log=[{who:'dm',text:'Am Tresen.'}]`,sandbox);setup([jumpA,stayA]);await ask();assert(requests[1].p.endsWith('\nERINNERUNG: Spieler bestimmt.'));assert(requests[1].p.includes('KORREKTUR'));
+ sandbox.DM_ROLE_END='';
  console.log('Host DM sample: retry ceiling, backoff, terminal errors, shared usage group and bounded DRR passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
