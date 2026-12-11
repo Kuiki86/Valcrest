@@ -513,7 +513,7 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'talk':modal(talkModal());return;
  case 'talkGo':{const n=ds.n;if(!S.npcs[n]||U.busy)return;closeModal();try{const r=bestRumour();if(r)toast&&toast('Gerücht: '+MON[r].h)}catch(e){}S.talk={n};dm({kind:'talkStart',say:`Ich spreche mit ${n}.`});return}
  case 'talkEnd':{if(!S.talk||U.busy)return;const n=S.talk.n;S.talk=null;if(S.npcs[n]&&S.npcs[n].jeal&&S.npcs[n].jeal.d<S.day)delete S.npcs[n].jeal;dm({kind:'talkEnd',text:n,say:`Ich verabschiede mich von ${n}.`});return}
- case 'trash':{const it0=S.inv.items.find(i=>i.uid===U.sel);if(it0&&it0.base){toast('Dein Grund-Untergewand behältst du.');break}if(it0&&IT[it0.def].curse&&!it0.pure){toast('Der Fluch hält den Gegenstand fest.');break}S.inv.items=S.inv.items.filter(i=>i.uid!==U.sel);U.sel=null;break}
+ case 'trash':{const it0=S.inv.items.find(i=>i.uid===U.sel);if(it0&&it0.base){toast('Dein Grund-Untergewand behältst du.');break}if(it0&&IT[it0.def].curse&&!it0.pure){toast('Der Fluch hält den Gegenstand fest.');break}dmItemRetire(it0,'verloren');S.inv.items=S.inv.items.filter(i=>i.uid!==U.sel);U.sel=null;break}
  case 'tgt':if(S.combat){S.combat.target=ds.id}break;
  case 'atk':{const it=S.inv.items.find(i=>i.uid===ds.u);if(it)heroAct(()=>rc11ManualAttack(it));return}
  case 'wmT':heroAct(()=>wmRun(ds.u,ds.t));return;
