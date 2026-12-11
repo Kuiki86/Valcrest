@@ -645,6 +645,9 @@ const NDIM=['vertrauen','respekt','zuneigung','anziehung','loyalitaet','rivalita
 const NEMO={freude:8,trauer:24,wut:4,angst:12,hoffnung:24,enttaeuschung:12,stolz:12,scham:16,schuld:24,erleichterung:4,neugier:8,zuneigung:24};
 const NPRK=['Kleidung','Speisen','Geschenke','Freizeit','Gespraech','Umgebung','Verhalten','Naehe'];
 const gameMin=()=>(S.day||1)*1440+(S.time||0)*0+(S.min!=null?S.min:0);
+function npcKnowledgeWitnesses(){
+ return new Set([...(Array.isArray(S.present)?S.present:[]),S.talk?.n,S.comp?.n].filter(Boolean))
+}
 function npcKnowledgeUpdate(previous,proposed,reachable){
  const old=Array.isArray(previous)?previous:[];
  if(!reachable||!Array.isArray(proposed))return old;
@@ -659,7 +662,7 @@ function npc2Apply(k,o,n,witnesses){if(n.minderjaehrig===true)o.minor=1;
  if(o.minor){o.rom=0;if(o.dim)delete o.dim.anziehung}}
 function npcEmoNow(o){const out=[];for(const[e,x]of Object.entries(o.emo||{})){const h=NEMO[e];if(!h)continue;const t=Math.max(0,(gameMin()-x.t)/60);const v=Math.round(x.v*Math.pow(2,-t/h));if(v>=15)out.push([e,v])}return out.sort((a,b)=>b[1]-a[1])}
 const dimWord=v=>v==null?null:v>=85?'sehr hoch':v>=65?'hoch':v>=40?'mittel':v>=20?'gering':'sehr gering';
-function npc2Line(n,v){const L=[];const d=Object.entries(v.dim||{}).map(([k,x])=>k+' '+dimWord(x));if(d.length)L.push('Beziehung zum Helden: '+d.join(', '));const e=npcEmoNow(v);if(e.length)L.push('Stimmung: '+e.slice(0,3).map(([k,x])=>k+(x>=60?' (stark)':'')).join(', '));const p=(v.praef||[]);if(p.length)L.push('Vorlieben: '+p.slice(-4).map(x=>(x.v>0?'mag ':x.v<0?'mag nicht ':'neutral: ')+x.w+(x.known?'':' [dem Helden unbekannt]')).join('; '));if((v.knows||[]).length)L.push('weiß (nur das, sonst nichts Verborgenes): '+v.knows.slice(-3).join(' / '));if(v.minor)L.push('MINDERJÄHRIG: nur altersgerechte, nichtromantische Bindung');const pr=(S.present||[]).includes(n);return L.length||pr?'; '+(pr?'ANWESEND; ':'')+L.join('; '):''}
+function npc2Line(n,v){const L=[];const d=Object.entries(v.dim||{}).map(([k,x])=>k+' '+dimWord(x));if(d.length)L.push('Beziehung zum Helden: '+d.join(', '));const e=npcEmoNow(v);if(e.length)L.push('Stimmung: '+e.slice(0,3).map(([k,x])=>k+(x>=60?' (stark)':'')).join(', '));const p=(v.praef||[]);if(p.length)L.push('Vorlieben: '+p.slice(-4).map(x=>(x.v>0?'mag ':x.v<0?'mag nicht ':'neutral: ')+x.w+(x.known?'':' [dem Helden unbekannt]')).join('; '));if(npcKnowledgeWitnesses().has(n)&&Array.isArray(v.knows)&&v.knows.length)L.push('weiß (nur das, sonst nichts Verborgenes): '+v.knows.slice(-3).join(' / '));if(v.minor)L.push('MINDERJÄHRIG: nur altersgerechte, nichtromantische Bindung');const pr=(S.present||[]).includes(n);return L.length||pr?'; '+(pr?'ANWESEND; ':'')+L.join('; '):''}
 const NOCDM='\n\nNPC-VERTRAG (NOC 1.0): Werte, Stimmungen und Vorlieben sind Orientierung, kein Zwang – Figuren dürfen legal und begründet gegen Stimmung, Beziehung oder Routine handeln; Beziehungen ändern sich nur durch tatsächliche Ereignisse. Weltwahrheit, NPC-Wissen und Spielerwissen trennen: Figuren wissen nur, was sie erlebt, gehört oder erschlossen haben. Private Gespräche nur mit tatsächlich anwesenden, wahrnehmbaren Figuren. Melde Änderungen optional in npcs[]: "dim":{"vertrauen":±n,...}, "praef":{"kategorie":"Speisen","wert":"…","v":-2..2,"bekannt":true|false}, "emo":{"freude":0..100,...}, "wissen":["…"], "minderjaehrig":true; und "anwesend":["Name",...] für die aktuell Anwesenden.';
 /* ============ P3b Story-Laufzeit (hybrid) – Szenen als verbindliches Rückgrat, DM frei in Ausgestaltung ============ */
 /* Quelle: Autorenentscheidung 30.11.2026 + NOC. DM erhält je Zug nur die aktuelle Szene (byteidentischer Szenenabschnitt,
