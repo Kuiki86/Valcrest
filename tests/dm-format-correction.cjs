@@ -35,3 +35,7 @@ const options = { requestBudget: { remaining: 2 }, prompt: 'Vertrag' };
   assert.equal((await correct(input, faults, sample, options)).narration, input.narration);
   assert.equal(calls, 1);
 })().catch(error => { console.error(error); process.exitCode = 1; });
+
+// A stalled or partial response must not bypass the stream gate.
+assert.match(source, /if\(jumpHold\|\|dmJump\(dmAbsicht\(raw\),jmeta\)/);
+assert.match(source, /if\(jumpTry\|\|t===2\|\|requestBudget\.remaining<1\)/);
