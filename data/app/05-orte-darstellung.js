@@ -37,8 +37,21 @@ function dmWorldChestTarget(action){
  const mentions=[...text.matchAll(/\bTruhe\b/giu)];
  if(mentions.length!==1||/\b(?:mein|unser)\p{L}*\b|\b(?:daheim|zu Hause)\b/iu.test(text))return null;
  const match=/\b(?:die|der|eine|einer) ([\p{L}-]+e)n? Truhe\b/iu.exec(text);
- if(!match)return null;
  const place=scene.ort.trim().normalize('NFC').toLocaleLowerCase('de');
+ if(!match){
+  // Nur ein bestimmter, unqualifizierter Verweis am aktuellen Ort.
+  if(!/^(?:ich\s+)?(?:öffne|durchsuche|untersuche|inspiziere|durchstöbere) die truhe(?: erneut| wieder)?[.!]?$/iu.test(text))return null;
+  let found=null;
+  for(const row of Array.isArray(S.worldChests)?S.worldChests:[]){
+   if(typeof row?.id!=='string'||!Array.isArray(row.contents))continue;
+   let key;
+   try{key=JSON.parse(row.id)}catch{continue}
+   if(!Array.isArray(key)||key.length!==3||key[0]!==S.loc||key[1]!==place||typeof key[2]!=='string')continue;
+   if(found)return null;
+   found={id:row.id,name:key[2]}
+  }
+  return found
+ }
  const name=match[1].normalize('NFC').toLocaleLowerCase('de')+' truhe';
  return {id:JSON.stringify([S.loc,place,name]),name}
 }

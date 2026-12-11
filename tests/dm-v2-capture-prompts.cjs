@@ -144,6 +144,7 @@ globalThis.moduleActivationProbes=probes;
  globalThis.chestProbe=buildPrompt({kind:'free',say:'Ich öffne die rote Truhe.'});
  dmWorldChestStore(dmWorldChestTarget({say:'Ich öffne die rote Truhe.'}),['Testbrief']);
  globalThis.chestRecall=buildPrompt({kind:'free',say:'Ich öffne die rote Truhe.'});
+ globalThis.chestGeneric=buildPrompt({kind:'free',say:'Ich öffne die Truhe.'});
 
 globalThis.captureResult=result;
 `;
@@ -833,5 +834,6 @@ for(const f of sandbox.captureResult){
  console.log('V4.0 actual browser module parity: '+changed+'/39 prompts identical to offline candidate');
 }
 require('./dm-v21-schema.cjs').checkWorldChest(sandbox.chestProbe,sandbox.chestRecall);
+require('./dm-v21-schema.cjs').checkWorldChest(sandbox.chestProbe,sandbox.chestGeneric);
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
