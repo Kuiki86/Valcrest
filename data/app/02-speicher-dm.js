@@ -370,7 +370,30 @@ const DMF_KEY='valcrest.dmFaults',DMF_LABEL={field:'Unbekanntes Feld',quote:'Red
 // Abgegriffene Wendungen deutscher KI-Erzählungen; werden nur gezählt (Fehlerkatalog), nie verändert.
 const DM_FLOSKELN=[['Schauer über den Rücken',/schauer\S* (läuft|lief|jagt|jagte|rinnt|rann|kriecht|kroch)\S* (dir |ihm |ihr )?(über |den )+rücken/i],['Luft knistert',/luft (knistert|knisterte|vibriert|vibrierte)/i],['Atem anhalten',/(hältst|hielt|halten|hält) (du )?(den|deinen|ihren|seinen) atem an/i],['Herz klopft bis zum Hals',/herz (klopft|schlägt|hämmert|pocht)\S* (dir )?bis zum hals/i],['Stille legt sich',/(stille|schweigen) (legt|senkt|breitet)\S* sich/i],['Augen funkeln',/augen (funkeln|funkelten|blitzen|blitzten) (vor|mit|schelmisch|amüsiert)/i],['ein Lächeln umspielt',/lächeln umspielt/i],['ein Hauch von',/ein hauch (von|des|der)/i],['Mischung aus',/(eine )?mischung aus \S+ und \S+/i],['nicht ganz die Augen erreicht',/(erreicht|erreichte) (nicht ganz )?(seine|ihre|die) augen nicht/i],['Zeit scheint stillzustehen',/zeit scheint (still ?zustehen|stehen zu bleiben)/i],['Gewicht seiner Worte',/gewicht (seiner|ihrer|deiner|der) worte/i]];
 function dmFloskeln(n){return DM_FLOSKELN.filter(([,r])=>r.test(String(n||''))).map(([k])=>k)}
-function dmFaultsRead(){try{const o=JSON.parse(localStorage.getItem(DMF_KEY)||'{}');return o&&typeof o==='object'?{counts:o.counts||{},recent:Array.isArray(o.recent)?o.recent:[]}:{counts:{},recent:[]}}catch(_){return{counts:{},recent:[]}}}
+function dmFaultsRead(){try{const o=JSON.parse(localStorage.getItem(DMF_KEY)||'{}');return o&&typeof o==='object'?{counts:o.counts||{},recent:Array.isArray(o.recent)?o.recent:[],days:Array.isArray(o.days)?o.days:[]}:{counts:{},recent:[],days:[]}}catch(_){return{counts:{},recent:[],days:[]}}}
+function dmFaultsNarration(n,date=new Date()){
+ if(typeof n!=='string'||!n.trim())return;
+ try{
+  const catalog=dmFaultsRead();
+  const day=[date.getFullYear(),date.getMonth()+1,date.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+  let row=catalog.days.find(r=>r.day===day);
+  if(!row){row={day,turns:0,turnsWithPhrase:0,phrases:{}};catalog.days.push(row)}
+  const phrases=dmFloskeln(n);
+  row.turns++;
+  if(phrases.length)row.turnsWithPhrase++;
+  for(const phrase of phrases)row.phrases[phrase]=(row.phrases[phrase]||0)+1;
+  catalog.days=catalog.days.sort((a,b)=>a.day.localeCompare(b.day)).slice(-14);
+  localStorage.setItem(DMF_KEY,JSON.stringify(catalog))
+ }catch(_){}
+}
+function dmFaultsPhraseHtml(days){
+ if(!days.length)return '';
+ return '<h5>Floskeln in fertigen DM-Antworten</h5><ul class="small">'+days.slice(-7).reverse().map(row=>{
+  const top=Object.entries(row.phrases||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  return '<li>'+esc(row.day)+' · '+esc(row.turnsWithPhrase+'/'+row.turns)+' Antworten'+
+   (top.length?' · '+top.map(([phrase,count])=>esc(phrase+' '+count+'×')).join(', '):'')+'</li>'
+ }).join('')+'</ul>'
+}
 function dmFaultsCheck(j,prompt,meta){const out=[];if(!j||typeof j!=='object')return out;const pr=String(prompt||'');
  for(const k of Object.keys(j))if(!pr.includes('"'+k+'"')&&!new RegExp('(^|[\\s{,(])'+k.replace(/[^\w]/g,'')+':').test(pr))out.push(['field',k]);
  const n=typeof j.narration==='string'?j.narration:'';if(!n.trim())out.push(['narr','']);
@@ -394,7 +417,16 @@ function dmMedian(a){const v=(a||[]).slice().sort((x,y)=>x-y);if(!v.length)retur
 function dmSec(ms){return ms==null?'–':(ms/1000).toFixed(1).replace('.',',')+' s'}
 function dmSpeedRows(){const o=dmSpeedRead();return Object.entries(o).map(([k,e])=>{const[prov,...m]=k.split('|');return{prov,model:m.join('|'),first:dmMedian(e.f),total:dmMedian(e.t),n:(e.f||[]).length,fail:e.fail||0}}).sort((a,b)=>(a.first==null)-(b.first==null)||(a.first||0)-(b.first||0))}
 function dmSpeedHtml(){const rows=dmSpeedRows();return '<h4 style="margin:10px 0 4px">Modelltempo (dieses Gerät)</h4>'+(rows.length?'<table class="small" style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">Modell</th><th>erstes Wort</th><th>fertig</th><th>Antw.</th><th>Fehler</th></tr></thead><tbody>'+rows.map(r=>'<tr><td style="text-align:left;overflow-wrap:anywhere">'+esc(((DMXP[r.prov]&&DMXP[r.prov].n)||r.prov)+' · '+r.model)+'</td><td style="text-align:center">'+dmSec(r.first)+'</td><td style="text-align:center">'+dmSec(r.total)+'</td><td style="text-align:center">'+r.n+'</td><td style="text-align:center">'+r.fail+'</td></tr>').join('')+'</tbody></table><p class="small mute" style="margin:4px 0">Mittelwert (Median) der letzten 20 Antworten je Modell.</p><button class="ghost sm" data-a="dmxSpeedClear">Messwerte löschen</button>':'<p class="small mute" style="margin:0">Noch keine Messwerte. Sie entstehen beim Spielen.</p>')}
-function dmFaultHtml(){const o=dmFaultsRead(),rows=Object.entries(o.counts).sort((a,b)=>b[1]-a[1]).slice(0,8);return '<h4 style="margin:10px 0 4px">Fehlerkatalog</h4>'+(rows.length?'<ul class="small" style="margin:0 0 6px 18px;padding:0">'+rows.map(([id,n])=>{const [k,x]=id.split(/:(.*)/);return'<li>'+esc((DMF_LABEL[k]||k)+(x?' „'+x+'“':''))+': '+n+'×</li>'}).join('')+'</ul><button class="ghost sm" data-a="dmxFaultsClear">Fehlerkatalog leeren</button>':'<p class="small mute" style="margin:0">Noch keine Regelbrüche beobachtet.</p>')}
+function dmFaultHtml(){
+ const o=dmFaultsRead(),rows=Object.entries(o.counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const title='<h4 style="margin:10px 0 4px">Fehlerkatalog</h4>';
+ if(!rows.length&&!o.days.length)return title+'<p class="small mute" style="margin:0">Noch keine Regelbrüche beobachtet.</p>';
+ const list=rows.length?'<ul class="small" style="margin:0 0 6px 18px;padding:0">'+rows.map(([id,n])=>{
+  const [k,x]=id.split(/:(.*)/);
+  return '<li>'+esc((DMF_LABEL[k]||k)+(x?' „'+x+'“':''))+': '+n+'×</li>'
+ }).join('')+'</ul>':'';
+ return title+list+dmFaultsPhraseHtml(o.days)+'<button class="ghost sm" data-a="dmxFaultsClear">Fehlerkatalog leeren</button>'
+}
 function buildPrompt(a){return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+ordDM(),a)+srtDM()+locDM(a)+inputDM(a)+sleepDM(a)+vioDM(a)+geoLocationDM(a)+gCombat2NarrativeDM(a)+rc11SceneArtifactDM(a)+rc11ContextDM()+rc11ResonanceDM()}
 // Kurze Erinnerung ganz am Ende des Prompts, nach allen Regelblöcken (Community-Erfahrung: wirkt dort am stärksten gegen Handeln für den Spieler).
 var DM_ROLE_END='\nERINNERUNG: Was der Held tut, sagt und entscheidet, bestimmt allein der Spieler. Erzähle nur, was daraus folgt und was andere tun.';
@@ -581,7 +613,7 @@ async function dm(a){if(U.busy)return;const N=globalThis.ValcrestCombatNarration
  const e={who:'dm',text:'',chips:a._pzch||[],live:true};delete a._pzch;if(finaleKey)e.combatFinalePending=finaleKey;S.log.push(e);S.opts=[];S.pending=null;if(finaleKey){save();await flush();}render();{const ents=document.querySelectorAll('.story .ent');const first=a.say?[...document.querySelectorAll('.story .ent.you')].pop():document.querySelector('.ent.dm.live');if(first&&U.view==='story'){const y=first.getBoundingClientRect().top+scrollY-(($('header')||{}).offsetHeight||0)-8;window.scrollTo({top:Math.max(0,y),behavior:'auto'})}}
  try{
   const dmRun=S,dmRev=persistInit().revision;const res=await dmSample(a,e);if(S!==dmRun||persistInit().revision!==dmRev){const err=new Error('Spielzustand hat sich während der Anfrage geändert.');err.code='stale_dm';throw err}let j=res.j;dmV2ShadowObserve(j,a);if(res.warn)e.warn='Ein Teil der Antwort (Optionen, Belohnungen) war beschädigt. Wähle „Weiter“ oder schreib dem Dungeonmaster frei.';
-  e.text=j.narration;delete e.live;{const li=S.log.indexOf(e);const rr=tx(a._eid||(a._eid='dm:'+rid()),{response:j,action:a.kind||null},()=>{applyEffects(j,e,a);if(finaleKey){e.combatFinaleId=finaleKey;delete e.combatFinalePending;delete S.combat2PendingFinale;}},{rev:dmRev});if(['rollback','stale','conflict','blocked'].includes(rr.status)&&S.log[li])S.log[li].warn='Die Wirkungen dieser Antwort konnten nicht angewendet werden; der Spielstand blieb unverändert.'}if(a.say&&a.kind!=='talk')chrAdd('you',a.say);chrAdd('dm',e.text);if(U.tts&&S.settings&&S.settings.autoread){U.tts.speak(e.text.split(/\n{2,}/).filter(Boolean).map(t=>({text:t.slice(0,1900),voice:S.settings.voice||'buttery',language:'de'}))).catch(()=>{})}}
+  e.text=j.narration;delete e.live;{const li=S.log.indexOf(e);const rr=tx(a._eid||(a._eid='dm:'+rid()),{response:j,action:a.kind||null},()=>{applyEffects(j,e,a);if(finaleKey){e.combatFinaleId=finaleKey;delete e.combatFinalePending;delete S.combat2PendingFinale;}},{rev:dmRev});if(['rollback','stale','conflict','blocked'].includes(rr.status)&&S.log[li])S.log[li].warn='Die Wirkungen dieser Antwort konnten nicht angewendet werden; der Spielstand blieb unverändert.'}dmFaultsNarration(e.text);if(a.say&&a.kind!=='talk')chrAdd('you',a.say);chrAdd('dm',e.text);if(U.tts&&S.settings&&S.settings.autoread){U.tts.speak(e.text.split(/\n{2,}/).filter(Boolean).map(t=>({text:t.slice(0,1900),voice:S.settings.voice||'buttery',language:'de'}))).catch(()=>{})}}
  catch(err){delete e.live;const gone=err&&err.code==='not_granted';e.text=gone?'':`*Der Faden der Geschichte reißt kurz ab.* ${FALLB[S.loc]||''} Die Welt wartet, bis der Dungeonmaster zurück ist – du kannst dich solange umsehen, handeln, reisen oder rasten.`;e.err=(err&&err.code==='rate_limited')?'Zu viele Anfragen. Gleich noch einmal versuchen.':gone?err.message:'Der Dungeonmaster ist gerade nicht erreichbar (3 Versuche).'+(err&&err.message&&err.code!=='parse'?' Grund: '+String(err.message).slice(0,200)+(err.raw?' (Anbieter: „'+String(err.raw).slice(0,160)+'“)':''):err&&err.code==='parse'?' Grund: Die Antwort war kein gültiges Spielformat.':'');U.retry={a:{...a,say:null,rollTxt:null},e}}
  U.busy=false;save();render();if(U.rc11PickNow&&(S.rc11Pend||[]).length&&!S.combat){U.rc11PickNow=0;modal(rc11PickModal())}if(U.slpNext){U.slpNext=0;try{sleep()}catch(_){}}}
 function liveUpdate(e){if(!S||!e.live||S.log.indexOf(e)<0)return;const entries=document.querySelectorAll('.story .ent.dm.live .txt');const el=entries[entries.length-1];if(el){el.innerHTML=fmt(e.text)}}
