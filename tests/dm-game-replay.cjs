@@ -57,18 +57,54 @@ function compareReplays(baseline, candidate) {
     regressed: results.filter(row => row.change === 'verschlechtert').length };
 }
 
-module.exports = { replay, compareReplays };
+function compareBenchmark(cases, exports){
+  const responses=new Map();
+  for(const row of exports){
+    if(!row||typeof row.id!=='string'||responses.has(row.id)||typeof row.response!=='string'
+      ||typeof row.provider!=='string'||!row.provider||typeof row.model!=='string'||!row.model
+      ||!Number.isInteger(row.max)||row.max<1)throw new Error('Ungültiger Benchmark-Export');
+    responses.set(row.id,row);
+  }
+  const baseline=[],candidate=[];
+  const measured=new Map();
+  for(const {id,baselinePrompt,candidatePrompt,action,previous,scene,expected} of cases){
+    if(typeof id!=='string'||!/^[a-f0-9]{16}$/.test(id))throw new Error('Ungültige Benchmark-Fall-ID');
+    const before=responses.get(id+'-1'),after=responses.get(id+'-2');
+    if(!before||!after)throw new Error('Benchmark-Paar fehlt: '+id);
+    if(before.provider!==after.provider||before.model!==after.model||before.max!==after.max){
+      throw new Error('Benchmark-Konfiguration weicht ab: '+id);
+    }
+    const meta={id,action,previous,scene,expected};
+    baseline.push({...meta,prompt:baselinePrompt,response:before.response});
+    candidate.push({...meta,prompt:candidatePrompt,response:after.response});
+    const numbers=row=>{
+      const {input,output}=row.usage||{};
+      return [input,output].every(value=>Number.isSafeInteger(value)&&value>=0)?{input,output}:null
+    };
+    measured.set(id,{before:numbers(before),after:numbers(after)});
+  }
+  if(!cases.length||responses.size!==cases.length*2)throw new Error('Unvollständige Benchmark-Zuordnung');
+  const report=compareReplays(baseline,candidate);
+  for(const row of report.results)row.tokens=measured.get(row.id);
+  return report;
+}
+
+module.exports = { replay, compareReplays, compareBenchmark };
 
 if (require.main === module) {
-  const [filename, comparison] = process.argv.slice(2);
-  if (!filename) throw new Error('Aufruf: node tests/dm-game-replay.cjs basis.jsonl [vergleich.jsonl]');
+  const args=process.argv.slice(2);
+  const benchmark=args[0]==='--benchmark';
+  if(benchmark)args.shift();
+  const [filename, comparison] = args;
+  if (!filename||benchmark&&!comparison) throw new Error('Aufruf: node tests/dm-game-replay.cjs basis.jsonl [vergleich.jsonl] oder --benchmark faelle.jsonl export.jsonl');
   const read = file => {
     const raw = fs.readFileSync(file, 'utf8').trim();
     if (!raw) throw new Error('Keine Replay-Fälle');
     return raw.split(/\r?\n/).map(line => JSON.parse(line));
   };
   const rows = read(filename);
-  const report = comparison ? compareReplays(rows, read(comparison)) : replay(rows);
+  const report = benchmark ? compareBenchmark(rows,read(comparison))
+    : comparison ? compareReplays(rows,read(comparison)) : replay(rows);
   console.log(JSON.stringify(report, null, 2));
   if ((comparison ? report.results : report).some(row => !row.pass)) process.exitCode = 1;
 }

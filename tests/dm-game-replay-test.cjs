@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { replay, compareReplays } = require('./dm-game-replay.cjs');
+const { replay, compareReplays, compareBenchmark } = require('./dm-game-replay.cjs');
 const base = {
   id: 'case-01',
   prompt: '{"narration":"","options":[]}',
@@ -24,3 +24,16 @@ assert.equal(compareReplays([jumping], [clean]).improved, 1);
 assert.equal(compareReplays([clean], [jumping]).regressed, 1);
 assert.throws(() => compareReplays([clean], [{ ...clean, scene: 'Markt' }]), /Abweichender Spielkontext/);
 assert.throws(() => compareReplays([clean], []), /Unvollständige Replay-Paare/);
+
+const id='0000000000000042';
+const fixture={id,scene:base.scene,previous:base.previous,action:base.action,expected:[],
+  baselinePrompt:base.prompt,candidatePrompt:base.prompt};
+const first={id:id+'-1',provider:'gemini',model:'test',max:4096,response:jumping.response,usage:{input:120,output:40}};
+const second={...first,id:id+'-2',response:clean.response,usage:{input:90,output:30}};
+const benchmark=compareBenchmark([fixture],[second,first]);
+assert.equal(benchmark.improved,1);
+assert.deepEqual(benchmark.results[0].tokens,{before:{input:120,output:40},after:{input:90,output:30}});
+assert.equal(compareBenchmark([fixture],[first,{...second,usage:null}]).results[0].tokens.after,null);
+assert.throws(()=>compareBenchmark([fixture],[first,{...second,model:'other'}]),/Konfiguration/);
+assert.throws(()=>compareBenchmark([fixture],[first]),/Paar fehlt/);
+assert.throws(()=>compareBenchmark([fixture],[first,first]),/Ungültiger Benchmark-Export/);
