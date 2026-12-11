@@ -645,11 +645,17 @@ const NDIM=['vertrauen','respekt','zuneigung','anziehung','loyalitaet','rivalita
 const NEMO={freude:8,trauer:24,wut:4,angst:12,hoffnung:24,enttaeuschung:12,stolz:12,scham:16,schuld:24,erleichterung:4,neugier:8,zuneigung:24};
 const NPRK=['Kleidung','Speisen','Geschenke','Freizeit','Gespraech','Umgebung','Verhalten','Naehe'];
 const gameMin=()=>(S.day||1)*1440+(S.time||0)*0+(S.min!=null?S.min:0);
-function npc2Apply(k,o,n){if(n.minderjaehrig===true)o.minor=1;
+function npcKnowledgeUpdate(previous,proposed,reachable){
+ const old=Array.isArray(previous)?previous:[];
+ if(!reachable||!Array.isArray(proposed))return old;
+ const facts=proposed.filter(x=>typeof x==='string').map(x=>x.trim().slice(0,100)).filter(Boolean);
+ return [...new Set([...old,...facts])].slice(-10)
+}
+function npc2Apply(k,o,n,witnesses){if(n.minderjaehrig===true)o.minor=1;
  if(n.dim&&typeof n.dim==='object'){o.dim=o.dim||{};for(const d of NDIM){const v=num(n.dim[d]);if(!v)continue;if(d==='anziehung'&&(o.minor||!S.mature))continue;o.dim[d]=clamp((o.dim[d]==null?50:o.dim[d])+clamp(Math.round(v),-15,15),0,100)}}
  if(n.praef&&typeof n.praef==='object'&&n.praef.wert){const kat=NPRK.includes(n.praef.kategorie)?n.praef.kategorie:'Verhalten';o.praef=(o.praef||[]).filter(p=>!(p.kat===kat&&p.w===String(n.praef.wert).slice(0,40)));o.praef.push({kat,w:String(n.praef.wert).slice(0,40),v:clamp(Math.round(num(n.praef.v)),-2,2),art:['stabil','entwickelbar','situativ'].includes(n.praef.art)?n.praef.art:'stabil',known:n.praef.bekannt===true});o.praef=o.praef.slice(-12)}
  if(n.emo&&typeof n.emo==='object'){o.emo=o.emo||{};for(const[e,h]of Object.entries(NEMO)){const v=num(n.emo[e]);if(v>0)o.emo[e]={v:clamp(Math.round(v),0,100),t:gameMin()}}}
- if(Array.isArray(n.wissen))o.knows=[...(o.knows||[]),...n.wissen.filter(x=>typeof x==='string').map(x=>x.slice(0,100))].slice(-10);
+ if(Array.isArray(n.wissen))o.knows=npcKnowledgeUpdate(o.knows,n.wissen,witnesses.has(k));
  if(o.minor){o.rom=0;if(o.dim)delete o.dim.anziehung}}
 function npcEmoNow(o){const out=[];for(const[e,x]of Object.entries(o.emo||{})){const h=NEMO[e];if(!h)continue;const t=Math.max(0,(gameMin()-x.t)/60);const v=Math.round(x.v*Math.pow(2,-t/h));if(v>=15)out.push([e,v])}return out.sort((a,b)=>b[1]-a[1])}
 const dimWord=v=>v==null?null:v>=85?'sehr hoch':v>=65?'hoch':v>=40?'mittel':v>=20?'gering':'sehr gering';
