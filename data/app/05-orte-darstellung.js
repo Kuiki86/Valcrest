@@ -29,6 +29,29 @@ function homeChestTake(uid){
  autoPlace(item);
  return item
 }
+function dmWorldChestTarget(action){
+ const text=String(action?.say||action?.text||'').trim();
+ const scene=S.scene;
+ if(!scene||scene.loc!==S.loc||!scene.ort?.trim()||S.combat)return null;
+ // Eine eindeutig bezeichnete Truhe pro Aktion, z. B. „die rote Truhe“.
+ const mentions=[...text.matchAll(/\bTruhe\b/giu)];
+ if(mentions.length!==1||/\b(?:mein|unser)\p{L}*\b|\b(?:daheim|zu Hause)\b/iu.test(text))return null;
+ const match=/\b(?:die|der|eine|einer) ([\p{L}-]+e)n? Truhe\b/iu.exec(text);
+ if(!match)return null;
+ const place=scene.ort.trim().normalize('NFC').toLocaleLowerCase('de');
+ const name=match[1].normalize('NFC').toLocaleLowerCase('de')+' truhe';
+ return {id:JSON.stringify([S.loc,place,name]),name}
+}
+function dmWorldChestStock(target){
+ const rows=S.worldChests;
+ return target&&Array.isArray(rows)?rows.find(row=>row?.id===target.id&&Array.isArray(row.contents)):undefined
+}
+function dmWorldChestStore(target,contents){
+ if(!target||dmWorldChestStock(target)||!Array.isArray(contents)||contents.length>20)return;
+ if(contents.some(item=>typeof item!=='string'||!item.trim()||item.length>80||/[\u0000-\u001f]/u.test(item)))return;
+ if(S.worldChests==null)S.worldChests=[];
+ if(Array.isArray(S.worldChests))S.worldChests.push({id:target.id,contents:contents.map(item=>item.trim())})
+}
 function dmHomeChestContext(action){
  const text=String(action?.say||action?.text||'');
  if(!/\b(?:heimtruhe|(?:mein|unser)(?:e|er) truhe|truhe (?:zu hause|daheim))\b/i.test(text)||S.loc!==homeLoc())return '';
