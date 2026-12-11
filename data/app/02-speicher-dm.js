@@ -588,7 +588,50 @@ function liveUpdate(e){if(!S||!e.live||S.log.indexOf(e)<0)return;const entries=d
 function dmRecoverOnLoad(){const log=S.log||[];let changed=false;for(let i=log.length-1;i>=0;i--){const e=log[i];if(e.who!=='dm'||!e.live)continue;changed=true;if(!e.text||!e.text.trim())log.splice(i,1);else{delete e.live;e.warn='Diese Erzählung wurde beim Neustart unterbrochen; ihre Spielwirkungen wurden nicht übernommen.';e.interrupted=true}}if(changed)save();U.retry=null;const initial=!S.combat&&!S.pending&&!(S.opts||[]).length&&!S.flags?.hauswahl&&!log.some(e=>e.who==='dm'&&!e.interrupted&&e.text&&e.text.trim()&&!e.err)&&!log.some(e=>e.who==='you');if(initial){const state=S;setTimeout(()=>{if(S===state&&U.screen==='game'&&!U.busy&&!S.flags?.hauswahl&&H().name!=='Namenlos'&&H().gender)dm({kind:'start'})},0)}}
 const fmt=t=>esc(t).split(/\n{2,}/).map(p=>(p.trim().startsWith('✦')?'<p class="voice">':'<p>')+p.replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>')+'</p>').join('');
 
-function applyEffects(j,e,a){const N=globalThis.ValcrestCombatNarration;const finale=['combatEnd','fled','duel','parley','surrender','survived'].includes(a?.kind)||(a?.kind==='wake'&&!!a.combatFinale);if(finale){const safe=N?.narrativeOnly?.(j)||{options:[]};S.opts=safe.options.map(t=>({t,c:null,lock:null}));S.pending=null;return;}let nclEchoQuest=null;if(globalThis.ValcrestNCL){const checked=globalThis.ValcrestNCL.inspect(j,S);j=checked.response;nclEchoQuest=checked.echoQuest;for(const flag of checked.flags)dmGuardLog('ncl',flag)}if(globalThis.ValcrestSBR){const checked=globalThis.ValcrestSBR.filter(j,a);j=checked.response;for(const flag of checked.flags)dmGuardLog('sbr',flag)}if(j&&Array.isArray(j.npcs)&&globalThis.ValcrestSIP)j={...j,npcs:globalThis.ValcrestSIP.reconcile(j.npcs,S.npcs)};const h=H(),ch=e.chips;if(j&&j.krankheit&&typeof j.krankheit==='string'){if(S.flags.disDay!==S.day){S.flags.disDay=S.day;(h.disease||(h.disCase=(h.disCase||0)+1)),h.disease=Math.min(5,(h.disease||0)+1);ch.push('Erkrankt ('+h.disease+')');S.log.push({who:'sys',text:'Du bist erkrankt ('+j.krankheit.slice(0,80)+'). −1 auf körperliche Fertigkeiten je Stufe; Behandlung im Tempel oder beim Heiler.'})}}if(j)bestApply(j,ch);if(j)expApply(j,ch);/*A4*/if(S.srt&&S.srt.on){if(j)srtApply(j,ch);S.srt.turns=(S.srt.turns||0)+1;const sig=j&&j.szene_abgeschlossen;if(sig){const ok=sig===S.srt.cur&&S.srt.turns>=2&&!S.combat&&srtEvTypes().length>=srtNeedEv(S.srt.cur)&&!expPend19();if(ok){const was=S.srt.cur;if(srtAdvance()){S.srt.turns=0;ch.push('Szene '+was+' abgeschlossen')}}else{S.srt.rej=(S.srt.rej||0)+1}}}try{applyScene(j,ch)}catch(err){}
+function dmValidateProposals(response){
+ const accepted={...response};
+ const rejected=[];
+ const isNumber=value=>(typeof value==='number'||typeof value==='string'&&value.trim()!=='')&&Number.isFinite(Number(value));
+ for(const key of ['xp','hp','mana','minuten','time','gold']){
+  if(accepted[key]!=null&&!isNumber(accepted[key])){delete accepted[key];rejected.push(key)}
+ }
+ for(const [key,allowed] of [['geld',['krone','gold','silber','kupfer']],['rep',FACTIONS]]){
+  const values=accepted[key];
+  if(values==null)continue;
+  if(typeof values!=='object'||Array.isArray(values)){
+   delete accepted[key];
+   rejected.push(key);
+   continue
+  }
+  accepted[key]=Object.fromEntries(Object.entries(values).filter(([field,value])=>{
+   const valid=allowed.includes(field)&&isNumber(value);
+   if(!valid)rejected.push(key+'.'+(allowed.includes(field)?field:'unbekannt'));
+   return valid
+  }));
+ }
+ if(Array.isArray(accepted.options)){
+  accepted.options=accepted.options.filter(option=>typeof option==='string'||
+   option&&typeof option==='object'&&typeof option.text==='string');
+  if(accepted.options.length!==response.options.length)rejected.push('options');
+ }
+ if(accepted.loot!=null){
+  if(!Array.isArray(accepted.loot)){
+   delete accepted.loot;
+   rejected.push('loot');
+  }else{
+   accepted.loot=accepted.loot.filter(entry=>{
+    if(!entry||typeof entry!=='object'||Array.isArray(entry))return false;
+    const {type,tier}=entry;
+    const knownType=typeof type==='string'&&(type==='material'||type==='beliebig'||Object.prototype.hasOwnProperty.call(POOLS,type));
+    const knownTier=['normal','elite','boss'].includes(tier);
+    return (knownType||knownTier)&&(type==null||knownType)&&(tier==null||knownTier)
+   });
+   if(accepted.loot.length!==response.loot.length)rejected.push('loot');
+  }
+ }
+ return {accepted,rejected}
+}
+function applyEffects(j,e,a){const N=globalThis.ValcrestCombatNarration;const finale=['combatEnd','fled','duel','parley','surrender','survived'].includes(a?.kind)||(a?.kind==='wake'&&!!a.combatFinale);if(finale){const safe=N?.narrativeOnly?.(j)||{options:[]};S.opts=safe.options.map(t=>({t,c:null,lock:null}));S.pending=null;return;}const proposed=dmValidateProposals(j);j=proposed.accepted;for(const key of proposed.rejected)dmGuardLog('ki','Ungültiger Zustandsvorschlag: '+key);let nclEchoQuest=null;if(globalThis.ValcrestNCL){const checked=globalThis.ValcrestNCL.inspect(j,S);j=checked.response;nclEchoQuest=checked.echoQuest;for(const flag of checked.flags)dmGuardLog('ncl',flag)}if(globalThis.ValcrestSBR){const checked=globalThis.ValcrestSBR.filter(j,a);j=checked.response;for(const flag of checked.flags)dmGuardLog('sbr',flag)}if(j&&Array.isArray(j.npcs)&&globalThis.ValcrestSIP)j={...j,npcs:globalThis.ValcrestSIP.reconcile(j.npcs,S.npcs)};const h=H(),ch=e.chips;if(j&&j.krankheit&&typeof j.krankheit==='string'){if(S.flags.disDay!==S.day){S.flags.disDay=S.day;(h.disease||(h.disCase=(h.disCase||0)+1)),h.disease=Math.min(5,(h.disease||0)+1);ch.push('Erkrankt ('+h.disease+')');S.log.push({who:'sys',text:'Du bist erkrankt ('+j.krankheit.slice(0,80)+'). −1 auf körperliche Fertigkeiten je Stufe; Behandlung im Tempel oder beim Heiler.'})}}if(j)bestApply(j,ch);if(j)expApply(j,ch);/*A4*/if(S.srt&&S.srt.on){if(j)srtApply(j,ch);S.srt.turns=(S.srt.turns||0)+1;const sig=j&&j.szene_abgeschlossen;if(sig){const ok=sig===S.srt.cur&&S.srt.turns>=2&&!S.combat&&srtEvTypes().length>=srtNeedEv(S.srt.cur)&&!expPend19();if(ok){const was=S.srt.cur;if(srtAdvance()){S.srt.turns=0;ch.push('Szene '+was+' abgeschlossen')}}else{S.srt.rej=(S.srt.rej||0)+1}}}try{applyScene(j,ch)}catch(err){}
  S.opts=(Array.isArray(j.options)?j.options:[]).slice(0,5).map(o=>{const t=typeof o==='string'?o:String(o.text||'');let c=o&&o.check;if(c&&(SK[c.skill]||ST.includes(c.stat)))c={skill:SK[c.skill]?c.skill:null,stat:SK[c.skill]?SK[c.skill]:c.stat,dc:clamp(num(c.dc,15),5,30),context:rc11ProbeContext(c.context),rot:!!(c.rot||c.red),tal:TALENTS[c.talent]&&talRank(c.talent)>=2?c.talent:null,intim:S.mature&&c.intim&&S.npcs[c.intim]?String(c.intim):null,ana:c.analyse&&SK[c.skill]&&c.skill==='Arkanes Wissen'?String(c.analyse):null};else c=null;return{t,c,lock:o&&o.gesperrt?String(o.gesperrt).slice(0,90):null}}).filter(o=>o.t);
  if(j.check&&(SK[j.check.skill]||ST.includes(j.check.stat))){S.pending={skill:SK[j.check.skill]?j.check.skill:null,stat:SK[j.check.skill]?SK[j.check.skill]:j.check.stat,dc:clamp(num(j.check.dc,15),5,30),context:rc11ProbeContext(j.check.context),reason:String(j.check.reason||''),text:a.text||a.say||''};S.opts=[]}
  let cu=0;if(j.geld&&typeof j.geld==='object')cu=Math.round(num(j.geld.krone)*62500+num(j.geld.gold)*500+num(j.geld.silber)*50+num(j.geld.kupfer));else if(j.gold)cu=Math.round(num(j.gold)*500);cu=clamp(cu,-h.cu,1500+500*h.level);if(cu){const g=cu>0?Math.round(cu*(1+M().goldPct/100)):cu;h.cu+=g;ch.push([(g>0?'+':'')+fm(g),g>0])}
