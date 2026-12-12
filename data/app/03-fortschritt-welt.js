@@ -465,7 +465,7 @@ function court(){const st=STY();if(!st.court)st.court={houses:{valcrest:0,morvai
 function dmRevealStoryFact(id,value,state){
  if(typeof value!=='string'||!value)return '';
  const gates={
-  courtTraitor:()=>state.court?.traitorRevealed===true||state.arc?.done?.includes('k3a'),
+  courtTraitor:()=>state.court?.traitorRevealed===true||(Array.isArray(state.arc?.done)&&state.arc.done.includes('k3a')),
   academyInstigator:()=>Number.isInteger(state.arc?.act)&&state.arc.act>=2,
   portalLore:()=>state.portal===true
  };

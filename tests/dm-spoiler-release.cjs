@@ -51,3 +51,32 @@ assert.match(civil(), /Vertrauliches Haus/);
 assert.match(church(), /Vertrauliches Haus/);
 portal = true;
 assert.match(church(), /Großmeister der Grauen Kapuzen ist/);
+
+assert.equal(reveal('courtTraitor','Haus',{arc:{done:'k3a'}}),'');
+assert.equal(reveal('courtTraitor','Haus',{arc:{done:{}}}),'');
+
+const places = fs.readFileSync(path.join(__dirname, '../data/app/05-orte-darstellung.js'), 'utf8');
+const state = {memory:[],log:[]};
+let xp = 0;
+const clues = vm.runInNewContext(
+  places.slice(places.indexOf('const CLUES='), places.indexOf('const VALUES=',places.indexOf('const CLUES='))) +
+  '\n({ids:storyClueIds,reveals:storyClueReveals,record:storyRecordClue,table:CLUES})',
+  {S:state, gainXP:amount=>{xp+=amount}},
+);
+const story = {clues:['m1','m1','constructor',null,'unknown']};
+const chips = [];
+assert.deepEqual(Array.from(clues.ids(story)), ['m1']);
+assert.equal(clues.reveals(clues.ids(story)).length,0);
+for (const id of ['m2','constructor',['m1'],null]) clues.record(story,id,'gosse',chips);
+assert.equal(chips.length,0);
+for (const [id,[district]] of Object.entries(clues.table)) {
+  clues.record(story,id,district,chips);
+  clues.record(story,id,district,chips);
+  const known = clues.ids(story);
+  const thresholds = [3,6,8].filter(n=>n<=known.length);
+  assert.deepEqual(Array.from(clues.reveals(known),row=>row[0]),thresholds);
+  assert.equal(xp,thresholds.length*40);
+}
+assert.equal(chips.length,7);
+assert.equal(state.memory.length,7);
+assert.equal(state.log.length,3);
