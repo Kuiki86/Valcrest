@@ -18,7 +18,17 @@ async function run(browser,replies,probe,pre){
  await p.addInitScript(()=>{localStorage.setItem('valcrest-dm',JSON.stringify({prov:'gemini',key:'AIzaTEST',models:{quick:'gemini-3.5-flash-lite',default:'gemini-3.5-flash-lite',complex:'gemini-3.5-flash-lite'}}))});
  await p.goto("http://127.0.0.1:8765/index.html");
  await p.waitForFunction(()=>typeof newGame==='function');
- await p.evaluate(()=>{tutOpen=()=>{};newGame({name:'Mira',gender:'w',origin:'gosse',st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});try{closeModal()}catch(e){}});
+ // Die automatische Eröffnung würde die erste simulierte Antwort vor der eigentlichen Aktion verbrauchen.
+ await p.evaluate(()=>{
+  tutOpen=()=>{};
+  const startTurn=dm;
+  dm=()=>{};
+  try{
+   newGame({name:'Mira',gender:'w',origin:'gosse',st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
+  }finally{dm=startTurn}
+  closeModal();
+ });
+ assert.equal(reqs.length,0,'Die Testaktion muss die erste Anfrage auslösen');
  if(pre)await pre(p);
  await p.evaluate(()=>{dm({kind:'free',say:'Nach dem Runentest fragen.',text:'Die Heldin fragt nach dem Runentest.'})});
  const out=await probe(p,reqs);
