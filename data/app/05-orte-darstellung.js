@@ -32,7 +32,7 @@ function homeChestTake(uid){
 function dmWorldChestTarget(action){
  const text=String(action?.say||action?.text||'').trim();
  const scene=S.scene;
- if(!scene||scene.loc!==S.loc||!scene.ort?.trim()||S.combat)return null;
+ if(!scene||scene.loc!==S.loc||typeof scene.ort!=='string'||!scene.ort.trim()||S.combat)return null;
  // Eine eindeutig bezeichnete Truhe pro Aktion, z. B. „die rote Truhe“.
  const mentions=[...text.matchAll(/\bTruhe\b/giu)];
  if(mentions.length!==1||/\b(?:mein|unser)\p{L}*\b|\b(?:daheim|zu Hause)\b/iu.test(text))return null;
@@ -59,9 +59,12 @@ function dmWorldChestStock(target){
  const rows=S.worldChests;
  return target&&Array.isArray(rows)?rows.find(row=>row?.id===target.id&&Array.isArray(row.contents)):undefined
 }
+function dmWorldChestValid(contents){
+ return Array.isArray(contents)&&contents.length<=20&&contents.every(item=>
+  typeof item==='string'&&item.trim()&&item.length<=80&&!/[\u0000-\u001f]/u.test(item))
+}
 function dmWorldChestStore(target,contents){
- if(!target||dmWorldChestStock(target)||!Array.isArray(contents)||contents.length>20)return;
- if(contents.some(item=>typeof item!=='string'||!item.trim()||item.length>80||/[\u0000-\u001f]/u.test(item)))return;
+ if(!target||dmWorldChestStock(target)||!dmWorldChestValid(contents))return;
  if(S.worldChests==null)S.worldChests=[];
  if(Array.isArray(S.worldChests))S.worldChests.push({id:target.id,contents:contents.map(item=>item.trim())})
 }
@@ -70,13 +73,69 @@ function dmWorldChestOpen(action){
  return /(?:^|\s)(?:öffne|öffnen|untersuche|durchsuche|inspiziere|durchstöbere)\b/iu.test(text)&&
   !/\b(?:nicht|nie|falls|wenn|würde)\b/iu.test(text)?dmWorldChestTarget(action):null
 }
+function dmChestEffects(action,target,response){
+ // Nur ein reiner Öffnungszug mit bestätigtem Bestand gehört zur Entnahmeoberfläche.
+ if(!target||!Array.isArray(response.loot))return response;
+ if(!dmWorldChestStock(target)&&!dmWorldChestValid(response.truheninhalt))return response;
+ const text=String(action.say||action.text||'').trim();
+ if(!/^(?:ich\s+)?(?:öffne|durchsuche|untersuche|inspiziere|durchstöbere) (?:die|eine) (?:[\p{L}-]+e )?truhe(?: erneut| wieder)?[.!]?$/iu.test(text))return response;
+ const effects={...response};
+ delete effects.loot;
+ return effects
+}
 function dmWorldChestContext(action){
+ const text=String(action?.say||action?.text||'');
+ if(/\b(?:nicht|nie|falls|wenn|würde)\b/iu.test(text))return '';
  const target=dmWorldChestTarget(action);
  const stored=dmWorldChestStock(target);
  if(stored)return '\nWELTTRUHE '+target.name+' – gespeicherter Bestand: '+JSON.stringify(stored.contents)+
-  '. Beschreibe diesen Bestand; [] bedeutet leer.';
+  '. [] bedeutet leer. Entnahme über die Spieloberfläche, keine zusätzliche Beute für die Truhe.';
  if(!dmWorldChestOpen(action))return '';
- return '\nWELTTRUHE '+target.name+': Wird ihr Inhalt tatsächlich sichtbar, melde im JSON "truheninhalt" als Liste kurzer Gegenstandsbezeichnungen ([] für sichtbar leer). Bei verschlossener oder unbekannter Truhe Feld weglassen. Nur szenengerechte Inhalte; keine automatische Beute.'
+ return '\nWELTTRUHE '+target.name+': Wird ihr Inhalt tatsächlich sichtbar, melde im JSON "truheninhalt" als Liste kurzer Gegenstandsbezeichnungen (Mengen als Zahl × Name) ([] für sichtbar leer). Bei verschlossener oder unbekannter Truhe Feld weglassen. Nur szenengerechte Inhalte; keine automatische Beute.'
+}
+function dmChestCollectible(label){
+ if(typeof label!=='string')return null;
+ const match=/^(?:([1-9]\d?)\s*[x×]\s*)?(.+)$/iu.exec(label.trim());
+ if(!match)return null;
+ const name=match[2].toLocaleLowerCase('de');
+ const ids=[...new Set(Object.values(POOLS).flat())].filter(id=>IT[id]?.n.toLocaleLowerCase('de')===name);
+ return ids.length===1?{id:ids[0],count:Number(match[1]||1)}:null
+}
+function dmChestsHere(){
+ if(U.busy||S.combat||S.talk||S.pending||typeof S.scene?.ort!=='string'||!S.scene.ort.trim()||S.scene.loc!==S.loc)return [];
+ const place=S.scene.ort.trim().normalize('NFC').toLocaleLowerCase('de');
+ const local=[];
+ for(const row of Array.isArray(S.worldChests)?S.worldChests:[]){
+  if(!dmWorldChestValid(row?.contents)||!Number.isSafeInteger(row.takeVersion??0)||(row.takeVersion??0)<0)continue;
+  let key;
+  try{key=JSON.parse(row.id)}catch{continue}
+  if(Array.isArray(key)&&key.length===3&&key[0]===S.loc&&key[1]===place&&typeof key[2]==='string')local.push({row,name:key[2]})
+ }
+ return local
+}
+function dmChestTakePanel(){
+ return dmChestsHere().map(({row,name})=>{
+  const buttons=row.contents.map((label,i)=>dmChestCollectible(label)?
+   '<button class="sm" data-a="worldChestTake" data-chest="'+esc(row.id)+'" data-i="'+i+'" data-version="'+(row.takeVersion||0)+'">'+esc(label)+' · 1 entnehmen</button>':'').join('');
+  return buttons?'<section class="card"><strong>'+esc(name)+'</strong><div class="pick">'+buttons+'</div></section>':''
+ }).join('')
+}
+function dmChestTakeOne(id,index,version){
+ const row=dmChestsHere().find(entry=>entry.row.id===id)?.row;
+ if(!row||!Number.isSafeInteger(index)||index<0||version!==(row.takeVersion||0))return 'stale';
+ const entry=dmChestCollectible(row.contents[index]);
+ if(!entry)return 'stale';
+ const result=tx('worldChest:'+JSON.stringify([id,version]),{id,index,version},()=>{
+  const item=makeItem(entry.id);
+  S.inv.items.push(item);
+  if(!autoPlace(item)){S.inv.items.pop();return 'full'}
+  if(entry.count===1)row.contents.splice(index,1);
+  else row.contents[index]=(entry.count-1)+' × '+IT[entry.id].n;
+  row.takeVersion=version+1;
+  S.log.push({who:'sys',text:'Aus der Truhe entnommen: '+IT[entry.id].n});
+  return 'taken'
+ });
+ return result.status==='ok'||result.status==='noop'?result.result:'stale'
 }
 function dmHomeChestContext(action){
  const text=String(action?.say||action?.text||'');
@@ -404,7 +463,7 @@ function storyView(){try{vcStripCheck()}catch(_){}const ents=S.log.map((e,i)=>{i
  let ctl='';
  if(S.combat)ctl=combatPanel();
  else if(!U.busy){
-  if(!S.talk)ctl+=offersPanel();
+  if(!S.talk)ctl+=offersPanel()+dmChestTakePanel();
   if(S.veil&&!S.talk)ctl+=`<div class="card small" style="border-color:var(--xp);margin-bottom:10px">Verschleierung gespürt (${VEILN[S.veil.type]}): ${esc(S.veil.hint||'etwas liegt verborgen')}</div>`;
   if(S.pending){const p=S.pending;ctl+=`<div class="card"><p style="margin:0 0 8px">Probe nötig${p.reason?': '+esc(p.reason):''}</p><div style="margin-bottom:10px">${probeTag(p.skill,p.stat,p.dc,false,p.context)}</div><button class="pri" data-a="rollPending">W20 würfeln</button></div>`}
   else if(S.opts.length)ctl+=(expPend19()?expBanner():'')+`<div class="opts">${S.opts.map((o,i)=>{let pr='';if(o.c)pr=probeTag(o.c.skill,o.c.stat,o.c.dc,o.c.rot,o.c.context);if(o.c&&o.c.intim){const m=intimMod(o.c.intim);pr+=`<span class="probe"><span class="tv" style="color:#ffc2d4">♥ ${esc(m.t)}${m.d?` (SG ${m.d>0?'+':''}${m.d})`:''}</span></span>`}if(o.c&&o.c.tal)pr+=`<span class="probe"><span class="tv">✦ ${TALENTS[o.c.tal].n}: ${talRank(o.c.tal)>=3?'gelingt sicher':'Vorteil (+5)'}</span></span>`;if(o.lock)return`<button class="opt op locked" disabled><span>🔒 ${esc(o.t)}</span><span class="probe"><span>${esc(o.lock)}</span></span></button>`;return`<button class="opt op${o.c&&o.c.rot?' rotopt':''}" data-a="opt" data-i="${i}"><span>${esc(o.t)}</span>${pr}</button>`}).join('')}</div>`;
