@@ -163,6 +163,11 @@ globalThis.moduleActivationProbes=probes;
  const unknown=dmChestTakeOne(chest.id,0,2);
  globalThis.takeProbe={full,afterFull,beforeItems,first,stale,panel,last,unknown,
   remaining:dmWorldChestStock(chest).contents,added:S.inv.items.slice(beforeItems).map(item=>[item.def,item.placed])};
+ const doorAction={kind:'free',say:'Ich untersuche die alte Tür.'};
+ globalThis.doorProbe=buildPrompt(doorAction);
+ dmDoorRecord(dmWorldChestTarget(doorAction),doorAction,'verschlossen');
+ globalThis.doorRecall=buildPrompt(doorAction);
+ globalThis.cupboardProbe=buildPrompt({kind:'free',say:'Ich öffne den alten Schrank.'});
 globalThis.captureResult=result;
 `;
 vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
@@ -858,5 +863,6 @@ assert.deepEqual([take.full,take.first,take.stale,take.last,take.unknown],['full
 assert.match(take.panel,/data-a="worldChestTake"/);
 assert.deepEqual(take.remaining,['zwei Briefe']);
 assert.deepEqual(take.added,[['heiltrank',true],['heiltrank',true]]);
+require('./dm-v21-schema.cjs').checkWorldObjects(sandbox.doorProbe,sandbox.doorRecall,sandbox.cupboardProbe);
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
