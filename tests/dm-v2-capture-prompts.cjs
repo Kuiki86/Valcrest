@@ -170,6 +170,11 @@ globalThis.finaleComparison={characters:finalePrompt.length,removedCharacters:om
  const unknown=dmChestTakeOne(chest.id,0,2);
  globalThis.takeProbe={full,afterFull,beforeItems,first,stale,panel,last,unknown,
   remaining:dmWorldChestStock(chest).contents,added:S.inv.items.slice(beforeItems).map(item=>[item.def,item.placed])};
+ const doorAction={kind:'free',say:'Ich untersuche die alte Tür.'};
+ globalThis.doorProbe=buildPrompt(doorAction);
+ dmDoorRecord(dmWorldChestTarget(doorAction),doorAction,'verschlossen');
+ globalThis.doorRecall=buildPrompt(doorAction);
+ globalThis.cupboardProbe=buildPrompt({kind:'free',say:'Ich öffne den alten Schrank.'});
 globalThis.captureResult=result;
 `;
 vm.runInContext('{'+host+'\n'+harness+'\n}',sandbox,{filename:'offline-host.js',timeout:30000});
@@ -858,6 +863,7 @@ for(const f of sandbox.captureResult){
   assert.equal(runtime.compose(r.prompt,true).prompt,r.prompt);
   if(r.prompt!==before)changed++;
   f.v40_runtime=r.prompt;
+require('./dm-v21-schema.cjs').checkWorldObjects(sandbox.doorProbe,sandbox.doorRecall,sandbox.cupboardProbe);
  }
  assert.equal(changed,39,'V4 runtime did not improve every fixture');
  console.log('V4.0 actual browser module parity: '+changed+'/39 prompts identical to offline candidate');
