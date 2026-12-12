@@ -37,3 +37,14 @@ assert.equal(compareBenchmark([fixture],[first,{...second,usage:null}]).results[
 assert.throws(()=>compareBenchmark([fixture],[first,{...second,model:'other'}]),/Konfiguration/);
 assert.throws(()=>compareBenchmark([fixture],[first]),/Paar fehlt/);
 assert.throws(()=>compareBenchmark([fixture],[first,first]),/Ungültiger Benchmark-Export/);
+
+const switched=compareReplays([jumping],[{...clean,response:'defekt'}]);
+assert.deepEqual(switched.results[0].added,['parse']);
+assert.deepEqual(switched.results[0].removed,['sprung']);
+assert.deepEqual(switched.counts.sprung,{before:1,after:0,added:0,removed:1});
+assert.deepEqual(switched.counts.parse,{before:0,after:1,added:1,removed:0});
+assert.deepEqual(benchmark.tokens,{pairs:1,missing:0,inputDelta:-30,outputDelta:-10});
+const incomplete=compareBenchmark([fixture],[first,{...second,usage:null}]);
+assert.deepEqual(incomplete.tokens,{pairs:0,missing:1,inputDelta:0,outputDelta:0});
+assert.throws(()=>compareReplays([],[]),/Keine Replay/);
+assert.throws(()=>replay([{...base,expected:[['parse']]}]),/Ungültiger/);
