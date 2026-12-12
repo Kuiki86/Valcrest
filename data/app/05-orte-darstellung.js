@@ -32,7 +32,7 @@ function homeChestTake(uid){
 function dmWorldChestTarget(action){
  const text=String(action?.say||action?.text||'').trim();
  const scene=S.scene;
- if(!scene||scene.loc!==S.loc||!scene.ort?.trim()||S.combat)return null;
+ if(!scene||scene.loc!==S.loc||typeof scene.ort!=='string'||!scene.ort.trim()||S.combat)return null;
  // Eine eindeutig bezeichnete Truhe pro Aktion, z. B. „die rote Truhe“.
  const mentions=[...text.matchAll(/\bTruhe\b/giu)];
  if(mentions.length!==1||/\b(?:mein|unser)\p{L}*\b|\b(?:daheim|zu Hause)\b/iu.test(text))return null;
@@ -59,9 +59,12 @@ function dmWorldChestStock(target){
  const rows=S.worldChests;
  return target&&Array.isArray(rows)?rows.find(row=>row?.id===target.id&&Array.isArray(row.contents)):undefined
 }
+function dmWorldChestValid(contents){
+ return Array.isArray(contents)&&contents.length<=20&&contents.every(item=>
+  typeof item==='string'&&item.trim()&&item.length<=80&&!/[\u0000-\u001f]/u.test(item))
+}
 function dmWorldChestStore(target,contents){
- if(!target||dmWorldChestStock(target)||!Array.isArray(contents)||contents.length>20)return;
- if(contents.some(item=>typeof item!=='string'||!item.trim()||item.length>80||/[\u0000-\u001f]/u.test(item)))return;
+ if(!target||dmWorldChestStock(target)||!dmWorldChestValid(contents))return;
  if(S.worldChests==null)S.worldChests=[];
  if(Array.isArray(S.worldChests))S.worldChests.push({id:target.id,contents:contents.map(item=>item.trim())})
 }
@@ -70,13 +73,25 @@ function dmWorldChestOpen(action){
  return /(?:^|\s)(?:öffne|öffnen|untersuche|durchsuche|inspiziere|durchstöbere)\b/iu.test(text)&&
   !/\b(?:nicht|nie|falls|wenn|würde)\b/iu.test(text)?dmWorldChestTarget(action):null
 }
+function dmChestEffects(action,target,response){
+ // Nur ein reiner Öffnungszug mit bestätigtem Bestand gehört zur Entnahmeoberfläche.
+ if(!target||!Array.isArray(response.loot))return response;
+ if(!dmWorldChestStock(target)&&!dmWorldChestValid(response.truheninhalt))return response;
+ const text=String(action.say||action.text||'').trim();
+ if(!/^(?:ich\s+)?(?:öffne|durchsuche|untersuche|inspiziere|durchstöbere) (?:die|eine) (?:[\p{L}-]+e )?truhe(?: erneut| wieder)?[.!]?$/iu.test(text))return response;
+ const effects={...response};
+ delete effects.loot;
+ return effects
+}
 function dmWorldChestContext(action){
+ const text=String(action?.say||action?.text||'');
+ if(/\b(?:nicht|nie|falls|wenn|würde)\b/iu.test(text))return '';
  const target=dmWorldChestTarget(action);
  const stored=dmWorldChestStock(target);
  if(stored)return '\nWELTTRUHE '+target.name+' – gespeicherter Bestand: '+JSON.stringify(stored.contents)+
-  '. Beschreibe diesen Bestand; [] bedeutet leer.';
+  '. [] bedeutet leer. Entnahme über die Spieloberfläche, keine zusätzliche Beute für die Truhe.';
  if(!dmWorldChestOpen(action))return '';
- return '\nWELTTRUHE '+target.name+': Wird ihr Inhalt tatsächlich sichtbar, melde im JSON "truheninhalt" als Liste kurzer Gegenstandsbezeichnungen ([] für sichtbar leer). Bei verschlossener oder unbekannter Truhe Feld weglassen. Nur szenengerechte Inhalte; keine automatische Beute.'
+ return '\nWELTTRUHE '+target.name+': Wird ihr Inhalt tatsächlich sichtbar, melde im JSON "truheninhalt" als Liste kurzer Gegenstandsbezeichnungen (Mengen als Zahl × Name) ([] für sichtbar leer). Bei verschlossener oder unbekannter Truhe Feld weglassen. Nur szenengerechte Inhalte; keine automatische Beute.'
 }
 function dmChestCollectible(label){
  if(typeof label!=='string')return null;
@@ -87,11 +102,11 @@ function dmChestCollectible(label){
  return ids.length===1?{id:ids[0],count:Number(match[1]||1)}:null
 }
 function dmChestsHere(){
- if(U.busy||S.combat||S.pending||!S.scene?.ort||S.scene.loc!==S.loc)return [];
+ if(U.busy||S.combat||S.talk||S.pending||typeof S.scene?.ort!=='string'||!S.scene.ort.trim()||S.scene.loc!==S.loc)return [];
  const place=S.scene.ort.trim().normalize('NFC').toLocaleLowerCase('de');
  const local=[];
  for(const row of Array.isArray(S.worldChests)?S.worldChests:[]){
-  if(!Array.isArray(row?.contents))continue;
+  if(!dmWorldChestValid(row?.contents)||!Number.isSafeInteger(row.takeVersion??0)||(row.takeVersion??0)<0)continue;
   let key;
   try{key=JSON.parse(row.id)}catch{continue}
   if(Array.isArray(key)&&key.length===3&&key[0]===S.loc&&key[1]===place&&typeof key[2]==='string')local.push({row,name:key[2]})
@@ -117,6 +132,7 @@ function dmChestTakeOne(id,index,version){
   if(entry.count===1)row.contents.splice(index,1);
   else row.contents[index]=(entry.count-1)+' × '+IT[entry.id].n;
   row.takeVersion=version+1;
+  S.log.push({who:'sys',text:'Aus der Truhe entnommen: '+IT[entry.id].n});
   return 'taken'
  });
  return result.status==='ok'||result.status==='noop'?result.result:'stale'
