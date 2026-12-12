@@ -648,6 +648,12 @@ const gameMin=()=>(S.day||1)*1440+(S.time||0)*0+(S.min!=null?S.min:0);
 function npcKnowledgeWitnesses(){
  return new Set([S.talk?.n,S.comp?.n,...(Array.isArray(S.present)?S.present:[])].filter(Boolean))
 }
+function npcChangeDistrict(destination){
+ if(S.loc===destination)return;
+ S.present=[];
+ S.talk=null;
+ S.loc=destination
+}
 function npcKnowledgeUpdate(previous,proposed,reachable){
  const old=Array.isArray(previous)?previous:[];
  if(!reachable||!Array.isArray(proposed))return old;

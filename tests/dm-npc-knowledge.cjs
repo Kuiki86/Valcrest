@@ -32,3 +32,15 @@ assert.deepEqual(Array.from(pick().slice(0, 3), row => row[0]), ['Kontakt', 'Beg
 assert.equal(pick().length, 9);
 S.present = [];
 assert.equal(pick().some(row => row[0] === 'Zeugin'), false);
+
+const district = vm.runInNewContext(source.slice(start, end) + '\nnpcChangeDistrict', { S });
+S.loc = 'hafen';
+S.present = ['Zeugin'];
+district('hafen');
+assert.deepEqual(Array.from(witnesses()), ['Kontakt', 'Begleiter', 'Zeugin']);
+district('gosse');
+assert.equal(S.loc, 'gosse');
+assert.equal(S.talk, null);
+assert.deepEqual(Array.from(witnesses()), ['Begleiter']);
+district('hafen');
+assert.equal(witnesses().has('Zeugin'), false);
