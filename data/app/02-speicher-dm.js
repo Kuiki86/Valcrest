@@ -644,7 +644,7 @@ async function dm(a){if(U.busy)return;const N=globalThis.ValcrestCombatNarration
   const dmRun=S,dmRev=persistInit().revision;const res=await dmSample(a,e);if(S!==dmRun||persistInit().revision!==dmRev){const err=new Error('Spielzustand hat sich während der Anfrage geändert.');err.code='stale_dm';throw err}let j=res.j;dmV2ShadowObserve(j,a);if(res.warn)e.warn='Ein Teil der Antwort (Optionen, Belohnungen) war beschädigt. Wähle „Weiter“ oder schreib dem Dungeonmaster frei.';
   e.text=j.narration;delete e.live;{const li=S.log.indexOf(e);const rr=tx(a._eid||(a._eid='dm:'+rid()),{response:j,action:a.kind||null},()=>{
    const chest=finaleKey||res.warn?null:dmWorldChestOpen(a);
-   applyEffects(j,e,a);
+   applyEffects(dmChestEffects(a,chest,j),e,a);
    if(chest&&dmWorldChestTarget(a)?.id===chest.id)dmWorldChestStore(chest,j.truheninhalt);
    if(finaleKey){e.combatFinaleId=finaleKey;delete e.combatFinalePending;delete S.combat2PendingFinale;}},{rev:dmRev});if(['rollback','stale','conflict','blocked'].includes(rr.status)&&S.log[li])S.log[li].warn='Die Wirkungen dieser Antwort konnten nicht angewendet werden; der Spielstand blieb unverändert.'}dmFaultsNarration(e.text);if(a.say&&a.kind!=='talk')chrAdd('you',a.say);chrAdd('dm',e.text);if(U.tts&&S.settings&&S.settings.autoread){U.tts.speak(e.text.split(/\n{2,}/).filter(Boolean).map(t=>({text:t.slice(0,1900),voice:S.settings.voice||'buttery',language:'de'}))).catch(()=>{})}}
  catch(err){delete e.live;const gone=err&&err.code==='not_granted';e.text=gone?'':`*Der Faden der Geschichte reißt kurz ab.* ${FALLB[S.loc]||''} Die Welt wartet, bis der Dungeonmaster zurück ist – du kannst dich solange umsehen, handeln, reisen oder rasten.`;e.err=(err&&err.code==='rate_limited')?'Zu viele Anfragen. Gleich noch einmal versuchen.':gone?err.message:'Der Dungeonmaster ist gerade nicht erreichbar (3 Versuche).'+(err&&err.message&&err.code!=='parse'?' Grund: '+String(err.message).slice(0,200)+(err.raw?' (Anbieter: „'+String(err.raw).slice(0,160)+'“)':''):err&&err.code==='parse'?' Grund: Die Antwort war kein gültiges Spielformat.':'');U.retry={a:{...a,say:null,rollTxt:null},e}}
@@ -678,6 +678,40 @@ function dmValidateProposals(response){
   accepted.options=accepted.options.filter(option=>typeof option==='string'||
    option&&typeof option==='object'&&typeof option.text==='string');
   if(accepted.options.length!==response.options.length)rejected.push('options');
+ }
+ if(accepted.npcs!=null){
+  const valid=[];
+  for(const npc of Array.isArray(accepted.npcs)?accepted.npcs:[]){
+   if(typeof npc?.name!=='string'||!npc.name.trim()||Object.hasOwn(Object.prototype,npc.name.slice(0,40)))continue;
+   const entry={...npc};
+   if(entry.rel!=null&&!isNumber(entry.rel)){
+    delete entry.rel;
+    rejected.push('npcs.rel')
+   }
+   for(const key of ['note','erinnerung','role']){
+    if(entry[key]!=null&&typeof entry[key]!=='string'){
+     delete entry[key];
+     rejected.push('npcs.'+key)
+    }
+   }
+   valid.push(entry)
+  }
+  if(!Array.isArray(accepted.npcs)||valid.length!==accepted.npcs.length)rejected.push('npcs');
+  accepted.npcs=valid
+ }
+ if(accepted.szene!=null){
+  const scene=accepted.szene;
+  if(typeof scene!=='object'||Array.isArray(scene)||typeof scene.ort!=='string'||!scene.ort.trim()){
+   delete accepted.szene;
+   rejected.push('szene')
+  }else if(Array.isArray(scene.anwesend)){
+   const present=scene.anwesend.filter(person=>{
+    const name=typeof person==='string'?person:person?.wer||person?.name;
+    return typeof name==='string'&&name.trim()
+   });
+   if(present.length!==scene.anwesend.length)rejected.push('szene.anwesend');
+   accepted.szene={...scene,anwesend:present}
+  }
  }
  if(accepted.loot!=null){
   if(!Array.isArray(accepted.loot)){

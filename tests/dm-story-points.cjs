@@ -95,3 +95,21 @@ assert.equal(chips.length, 1);
 assert.deepEqual({ ...st.sys.DBS }, { sc: 'H35-S01', d: 8 });
 st.cur = 'H35-S02';
 assert.equal(points(st).some(p => p.id === 'dbs'), false);
+
+// Vorschau, ältere Schreibweisen und beschädigte Einträge.
+const preview = {cur:'H27-S06',turns:2,ev:[null,{}, {typ:' SPUR '}, {typ:'spur'}, {typ:[]}]};
+assert.equal(canFinish(preview, preview.cur), false);
+assert.equal(points(preview)[1].status, 'läuft');
+preview.ev.push({typ:'Dokument'});
+assert.equal(canFinish(preview, preview.cur), true);
+st.cur='H27-S06';
+st.ev={};
+assert.equal(canFinish(st, st.cur), false);
+apply({beleg:{typ:[],text:'Fund'}}, chips);
+assert.equal(Array.isArray(st.ev), false);
+apply({beleg:{typ:'Spur',text:'Fund'}}, chips);
+st.ev.push(null);
+apply({beleg:{typ:'Zeuge',text:'Fund'}}, chips);
+assert.equal(canFinish(st, st.cur), false);
+apply({beleg:{typ:'Zeuge',text:'Aussage'}}, chips);
+assert.equal(canFinish(st, st.cur), true);

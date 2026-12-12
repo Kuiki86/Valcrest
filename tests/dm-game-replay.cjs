@@ -25,7 +25,7 @@ function replay(rows) {
     if (typeof id !== 'string' || !/^[\w-]{1,60}$/.test(id) || seen.has(id)
       || typeof prompt !== 'string' || !prompt.trim() || typeof response !== 'string'
       || [action, previous, scene].some(value => value != null && typeof value !== 'string')
-      || !Array.isArray(expected) || expected.some(code => !/^(field|quote|straight|narr|opts|sprung|floskel|parse)$/.test(code))) {
+      || !Array.isArray(expected) || expected.some(code => typeof code !== 'string' || !/^(field|quote|straight|narr|opts|sprung|floskel|parse)$/.test(code))) {
       throw new Error('Ungültiger Replay-Fall');
     }
     seen.add(id);
@@ -38,6 +38,7 @@ function replay(rows) {
 }
 
 function compareReplays(baseline, candidate) {
+  if (!baseline.length) throw new Error('Keine Replay-Fälle');
   const before = replay(baseline);
   const after = new Map(replay(candidate).map(row => [row.id, row]));
   const cases = new Map(candidate.map(row => [row.id, row]));
@@ -51,9 +52,21 @@ function compareReplays(baseline, candidate) {
       throw new Error('Abweichender Spielkontext für Fall ' + row.id);
     }
     const change = row.pass === next.pass ? 'unverändert' : next.pass ? 'verbessert' : 'verschlechtert';
-    return { id: row.id, before: row.codes, after: next.codes, change, pass: next.pass };
+    const added = next.codes.filter(code => !row.codes.includes(code));
+    const removed = row.codes.filter(code => !next.codes.includes(code));
+    return { id: row.id, before: row.codes, after: next.codes, added, removed, change, pass: next.pass };
   });
-  return { results, improved: results.filter(row => row.change === 'verbessert').length,
+  // Beobachtete Fehler getrennt von der Übereinstimmung mit den Sollwerten zählen.
+  const counts = {};
+  for (const row of results) {
+    for (const code of new Set([...row.before, ...row.after])) {
+      const count = counts[code] ??= {before:0, after:0, added:0, removed:0};
+      for (const field of Object.keys(count)) {
+        if (row[field].includes(code)) count[field]++;
+      }
+    }
+  }
+  return { results, counts, improved: results.filter(row => row.change === 'verbessert').length,
     regressed: results.filter(row => row.change === 'verschlechtert').length };
 }
 
@@ -85,7 +98,19 @@ function compareBenchmark(cases, exports){
   }
   if(!cases.length||responses.size!==cases.length*2)throw new Error('Unvollständige Benchmark-Zuordnung');
   const report=compareReplays(baseline,candidate);
-  for(const row of report.results)row.tokens=measured.get(row.id);
+  const totals={pairs:0, missing:0, inputDelta:0, outputDelta:0};
+  for(const row of report.results){
+    row.tokens=measured.get(row.id);
+    const {before,after}=row.tokens;
+    if(!before||!after){
+      totals.missing++;
+      continue;
+    }
+    totals.pairs++;
+    totals.inputDelta+=after.input-before.input;
+    totals.outputDelta+=after.output-before.output;
+  }
+  report.tokens=totals;
   return report;
 }
 
