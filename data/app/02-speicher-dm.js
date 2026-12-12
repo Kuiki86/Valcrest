@@ -614,6 +614,40 @@ function dmValidateProposals(response){
    option&&typeof option==='object'&&typeof option.text==='string');
   if(accepted.options.length!==response.options.length)rejected.push('options');
  }
+ if(accepted.npcs!=null){
+  const valid=[];
+  for(const npc of Array.isArray(accepted.npcs)?accepted.npcs:[]){
+   if(typeof npc?.name!=='string'||!npc.name.trim()||Object.hasOwn(Object.prototype,npc.name.slice(0,40)))continue;
+   const entry={...npc};
+   if(entry.rel!=null&&!isNumber(entry.rel)){
+    delete entry.rel;
+    rejected.push('npcs.rel')
+   }
+   for(const key of ['note','erinnerung','role']){
+    if(entry[key]!=null&&typeof entry[key]!=='string'){
+     delete entry[key];
+     rejected.push('npcs.'+key)
+    }
+   }
+   valid.push(entry)
+  }
+  if(!Array.isArray(accepted.npcs)||valid.length!==accepted.npcs.length)rejected.push('npcs');
+  accepted.npcs=valid
+ }
+ if(accepted.szene!=null){
+  const scene=accepted.szene;
+  if(typeof scene!=='object'||Array.isArray(scene)||typeof scene.ort!=='string'||!scene.ort.trim()){
+   delete accepted.szene;
+   rejected.push('szene')
+  }else if(Array.isArray(scene.anwesend)){
+   const present=scene.anwesend.filter(person=>{
+    const name=typeof person==='string'?person:person?.wer||person?.name;
+    return typeof name==='string'&&name.trim()
+   });
+   if(present.length!==scene.anwesend.length)rejected.push('szene.anwesend');
+   accepted.szene={...scene,anwesend:present}
+  }
+ }
  if(accepted.loot!=null){
   if(!Array.isArray(accepted.loot)){
    delete accepted.loot;

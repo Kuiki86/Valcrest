@@ -31,3 +31,15 @@ assert.deepEqual(Array.from(loot.accepted.loot), [{ type: 'waffe' }, { type: 'ma
 assert.equal(loot.accepted.hp, -2);
 assert.deepEqual(Array.from(loot.rejected), ['loot']);
 assert.equal(validate({ loot: { type: 'waffe' } }).accepted.loot, undefined);
+
+const scene={ort:'Lager',anwesend:[null,{},'Mira',{wer:'Lev'},{name:'Ada'}]};
+const npc={name:'Mira',role:'Bote',rel:[],note:{},erinnerung:['x']};
+const partial=validate({mana:3,szene:scene,npcs:[null,{name:' '},{name:'constructor'},npc]});
+assert.deepEqual(Array.from(partial.accepted.szene.anwesend),['Mira',{wer:'Lev'},{name:'Ada'}]);
+assert.deepEqual({...partial.accepted.npcs[0]},{name:'Mira',role:'Bote'});
+assert.equal(partial.accepted.npcs.length,1);
+assert.equal(partial.accepted.mana,3);
+assert.equal(scene.anwesend.length,5);
+assert.deepEqual(npc.rel,[]);
+assert.equal(validate({szene:{ort:[]}}).accepted.szene,undefined);
+assert.equal(validate({npcs:[{name:'Ada',rel:'4'}]}).accepted.npcs[0].rel,'4');
