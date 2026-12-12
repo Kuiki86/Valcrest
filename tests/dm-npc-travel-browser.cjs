@@ -24,7 +24,7 @@ const { chromium } = require('playwright');
         S.comp = {n:'Begleitung'};
         S.npcs = {
           Gast:{role:'Gast',rel:0,notes:['TestnotizAlt'],knows:['TestwissenAlt']},
-          Begleitung:{role:'Begleitung',rel:0,notes:['TestnotizReise']},
+          Begleitung:{role:'Begleitung',rel:0,notes:['TestnotizReise'],knows:['gehört: Testbericht','erlebt: Testsichtung','erschlossen: Testschluss']},
         };
         dm = action => { window.travelPrompt = buildPrompt(action); };
         modal(distModal('hafen'));
@@ -40,6 +40,7 @@ const { chromium } = require('playwright');
       assert.deepEqual(result.witnesses,['Begleitung']);
       assert.doesNotMatch(result.prompt,/TestnotizAlt|TestwissenAlt/);
       assert.match(result.prompt,/TestnotizReise/);
+      assert.match(result.prompt,/gehört: Testbericht \/ erlebt: Testsichtung \/ erschlossen: Testschluss/);
       assert.deepEqual(errors,[]);
       console.log('Bezirkswechsel und Figurenwissen bestanden', viewport);
       await page.close();
