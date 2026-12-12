@@ -444,6 +444,27 @@ const CLUES={
  m7:['hain','Die ältesten Bäume des Hains wurzeln nicht in Erde, sondern in etwas Warmem.'],
  m8:['kronhuegel','Das Schloss steht nicht auf einem Hügel, sondern auf einem Deckel: dem Gründungssiegel.']};
 const MYST=[[3,'Erste Ahnung: Unter Valcrest schläft etwas Lebendiges.'],[6,'Der Dreizehnte: Ein vergessener Gott wurde bei der Gründung unter der Stadt eingesperrt.'],[8,'Das Siegel bricht: Wer es öffnet oder erneuert, entscheidet über das Schicksal der Stadt.']];
+function storyClueIds(st){
+ const ids=Array.isArray(st.clues)?st.clues:[];
+ return [...new Set(ids.filter(id=>typeof id==='string'&&Object.hasOwn(CLUES,id)))]
+}
+function storyClueReveals(ids){
+ return MYST.filter(([threshold])=>ids.length>=threshold)
+}
+function storyRecordClue(st,id,district,ch){
+ if(typeof id!=='string'||!Object.hasOwn(CLUES,id)||CLUES[id][0]!==district)return;
+ const ids=storyClueIds(st);
+ if(ids.includes(id))return;
+ ids.push(id);
+ st.clues=ids;
+ ch.push(['Hinweis zum Geheimnis der Tiefe ('+ids.length+'/8)',1]);
+ S.memory.push('Hinweis zum Geheimnis der Tiefe: '+CLUES[id][1]);
+ const milestone=MYST.find(([threshold])=>threshold===ids.length);
+ if(milestone){
+  S.log.push({who:'sys',text:'Das Geheimnis der Tiefe: '+milestone[1]});
+  gainXP(40)
+ }
+}
 const VALUES={ehre:['Ehre','Gesetz, Treue, Wort halten'],freiheit:['Freiheit','Regeln brechen, eigene Wege'],macht:['Macht','Einfluss, Stärke, Ehrgeiz'],mitgefuehl:['Mitgefühl','Schwache schützen, vergeben']};
 const VOICE={kronhuegel:'förmlich und glänzend, Etikette, Intrigen hinter Lächeln',arkanum:'gelehrt und staunend, Wunder mit Regeln, Bücherstaub',gildenring:'geschäftig und verschlagen, Handel, Gerüchte, Hintergedanken',messing:'laut, dampfend, technisch, Erfindergeist und Gefahr',hafen:'salzig, laut und derb, Fernweh und Abenteuer',gosse:'rau und knapp, Straßenslang, Hunger, Zusammenhalt',tiefe:'beklemmend und still, Echo, Tropfen, uralte Dunkelheit',hain:'ruhig und uralt, Naturgeister, Feuerschein',steinbezirk:'warm und bodenständig, Alltag, Klatsch, Handwerk',tempel:'feierlich und streng, Glaube, Gesetz, Weihrauch'};
 function newStory(){return{arc:{act:0,done:[],since:0},fronts:{kult:0,gilden:0,senat:0,messing:0},news:[],threads:[],tid:0,conseq:[],cid:0,werte:{ehre:0,freiheit:0,macht:0,mitgefuehl:0},clues:[],pace:[],initiative:null,lastInit:null}}
