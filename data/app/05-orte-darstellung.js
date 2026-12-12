@@ -33,27 +33,50 @@ function dmWorldChestTarget(action){
  const text=String(action?.say||action?.text||'').trim();
  const scene=S.scene;
  if(!scene||scene.loc!==S.loc||typeof scene.ort!=='string'||!scene.ort.trim()||S.combat)return null;
- // Eine eindeutig bezeichnete Truhe pro Aktion, z. B. „die rote Truhe“.
- const mentions=[...text.matchAll(/\bTruhe\b/giu)];
+ const mentions=[...text.matchAll(/\b(Truhe|Schrank|Versteck|Tür)\b/giu)];
  if(mentions.length!==1||/\b(?:mein|unser)\p{L}*\b|\b(?:daheim|zu Hause)\b/iu.test(text))return null;
- const match=/\b(?:die|der|eine|einer) ([\p{L}-]+e)n? Truhe\b/iu.exec(text);
+ const kind=mentions[0][1].toLocaleLowerCase('de');
+ const match=/\b(?:die|der|das|dem|den|ein|eine|einer|einem|einen) ([\p{L}-]+) (?:Truhe|Schrank|Versteck|Tür)\b/iu.exec(text);
  const place=scene.ort.trim().normalize('NFC').toLocaleLowerCase('de');
  if(!match){
-  // Nur ein bestimmter, unqualifizierter Verweis am aktuellen Ort.
-  if(!/^(?:ich\s+)?(?:öffne|durchsuche|untersuche|inspiziere|durchstöbere) die truhe(?: erneut| wieder)?[.!]?$/iu.test(text))return null;
+  if(!/^(?:ich\s+)?(?:öffne|schließe|durchsuche|untersuche|inspiziere|durchstöbere) (?:die truhe|den schrank|das versteck|die tür)(?: erneut| wieder)?[.!]?$/iu.test(text))return null;
+  const rows=kind==='tür'?S.worldDoors:S.worldChests;
   let found=null;
-  for(const row of Array.isArray(S.worldChests)?S.worldChests:[]){
-   if(typeof row?.id!=='string'||!Array.isArray(row.contents))continue;
+  for(const row of Array.isArray(rows)?rows:[]){
+   if(typeof row?.id!=='string')continue;
    let key;
    try{key=JSON.parse(row.id)}catch{continue}
-   if(!Array.isArray(key)||key.length!==3||key[0]!==S.loc||key[1]!==place||typeof key[2]!=='string')continue;
+   if(!Array.isArray(key)||key.length!==3||key[0]!==S.loc||key[1]!==place||typeof key[2]!=='string'||!key[2].endsWith(' '+kind))continue;
    if(found)return null;
-   found={id:row.id,name:key[2]}
+   found={id:row.id,name:key[2],kind}
   }
   return found
  }
- const name=match[1].normalize('NFC').toLocaleLowerCase('de')+' truhe';
- return {id:JSON.stringify([S.loc,place,name]),name}
+ const adjective=match[1].normalize('NFC').toLocaleLowerCase('de');
+ if(!/e[snrm]?$/.test(adjective))return null;
+ const ending=kind==='schrank'?'er':kind==='versteck'?'es':'e';
+ const name=adjective.replace(/e[snrm]?$/,ending)+' '+kind;
+ return {id:JSON.stringify([S.loc,place,name]),name,kind}
+}
+function dmDoorAction(action){
+ const text=String(action?.say||action?.text||'').trim();
+ const match=/^(?:ich\s+)?(öffne|schließe|untersuche|inspiziere) (?:die|eine) (?:[\p{L}-]+e )?tür(?: erneut| wieder)?[.!]?$/iu.exec(text);
+ return match?.[1].toLocaleLowerCase('de')
+}
+function dmDoorState(target){
+ return Array.isArray(S.worldDoors)?S.worldDoors.find(row=>row?.id===target.id):undefined
+}
+function dmDoorRecord(target,action,status){
+ if(!['offen','geschlossen','verschlossen'].includes(status)||action.rollOk===false)return;
+ const verb=dmDoorAction(action);
+ if(!verb)return;
+ const previous=dmDoorState(target);
+ if(previous){
+  if(verb==='öffne'&&status==='offen'||verb==='schließe'&&status==='geschlossen')previous.status=status;
+  return
+ }
+ if(S.worldDoors==null)S.worldDoors=[];
+ if(Array.isArray(S.worldDoors))S.worldDoors.push({id:target.id,status})
 }
 function dmWorldChestStock(target){
  const rows=S.worldChests;
@@ -69,16 +92,18 @@ function dmWorldChestStore(target,contents){
  if(Array.isArray(S.worldChests))S.worldChests.push({id:target.id,contents:contents.map(item=>item.trim())})
 }
 function dmWorldChestOpen(action){
+ const target=dmWorldChestTarget(action);
+ if(target?.kind==='tür')return dmDoorAction(action)?target:null;
  const text=String(action?.say||action?.text||'');
  return /(?:^|\s)(?:öffne|öffnen|untersuche|durchsuche|inspiziere|durchstöbere)\b/iu.test(text)&&
-  !/\b(?:nicht|nie|falls|wenn|würde)\b/iu.test(text)?dmWorldChestTarget(action):null
+  !/\b(?:nicht|nie|falls|wenn|würde)\b/iu.test(text)?target:null
 }
 function dmChestEffects(action,target,response){
  // Nur ein reiner Öffnungszug mit bestätigtem Bestand gehört zur Entnahmeoberfläche.
- if(!target||!Array.isArray(response.loot))return response;
+ if(!target||target.kind==='tür'||!Array.isArray(response.loot))return response;
  if(!dmWorldChestStock(target)&&!dmWorldChestValid(response.truheninhalt))return response;
  const text=String(action.say||action.text||'').trim();
- if(!/^(?:ich\s+)?(?:öffne|durchsuche|untersuche|inspiziere|durchstöbere) (?:die|eine) (?:[\p{L}-]+e )?truhe(?: erneut| wieder)?[.!]?$/iu.test(text))return response;
+ if(!/^(?:ich\s+)?(?:öffne|durchsuche|untersuche|inspiziere|durchstöbere) (?:die|eine|den|einen|das|ein) (?:[\p{L}-]+e[ns]? )?(?:truhe|schrank|versteck)(?: erneut| wieder)?[.!]?$/iu.test(text))return response;
  const effects={...response};
  delete effects.loot;
  return effects
@@ -87,11 +112,17 @@ function dmWorldChestContext(action){
  const text=String(action?.say||action?.text||'');
  if(/\b(?:nicht|nie|falls|wenn|würde)\b/iu.test(text))return '';
  const target=dmWorldChestTarget(action);
+ if(target?.kind==='tür'){
+  const status=dmDoorState(target)?.status;
+  const instruction=dmDoorAction(action)?' Melde nur einen tatsächlich festgestellten Zustand als "tuerzustand" (offen, geschlossen oder verschlossen).':'';
+  return status||instruction?'\nTÜR '+target.name+' – bisher: '+(status||'unbekannt')+'.'+instruction:''
+ }
  const stored=dmWorldChestStock(target);
- if(stored)return '\nWELTTRUHE '+target.name+' – gespeicherter Bestand: '+JSON.stringify(stored.contents)+
-  '. [] bedeutet leer. Entnahme über die Spieloberfläche, keine zusätzliche Beute für die Truhe.';
+ const label=target?.kind==='truhe'?'WELTTRUHE':'BEHÄLTER';
+ if(stored)return '\n'+label+' '+target.name+' – gespeicherter Bestand: '+JSON.stringify(stored.contents)+
+  '. [] bedeutet leer. Entnahme über die Spieloberfläche, keine zusätzliche Beute für diesen Behälter.';
  if(!dmWorldChestOpen(action))return '';
- return '\nWELTTRUHE '+target.name+': Wird ihr Inhalt tatsächlich sichtbar, melde im JSON "truheninhalt" als Liste kurzer Gegenstandsbezeichnungen (Mengen als Zahl × Name) ([] für sichtbar leer). Bei verschlossener oder unbekannter Truhe Feld weglassen. Nur szenengerechte Inhalte; keine automatische Beute.'
+ return '\n'+label+' '+target.name+': Wird der Inhalt tatsächlich sichtbar, melde im JSON "truheninhalt" als Liste kurzer Gegenstandsbezeichnungen (Mengen als Zahl × Name) ([] für sichtbar leer). Bei verschlossenem oder unbekanntem Behälter Feld weglassen. Nur szenengerechte Inhalte; keine automatische Beute.'
 }
 function dmChestCollectible(label){
  if(typeof label!=='string')return null;
@@ -132,7 +163,7 @@ function dmChestTakeOne(id,index,version){
   if(entry.count===1)row.contents.splice(index,1);
   else row.contents[index]=(entry.count-1)+' × '+IT[entry.id].n;
   row.takeVersion=version+1;
-  S.log.push({who:'sys',text:'Aus der Truhe entnommen: '+IT[entry.id].n});
+  S.log.push({who:'sys',text:'Entnommen: '+IT[entry.id].n});
   return 'taken'
  });
  return result.status==='ok'||result.status==='noop'?result.result:'stale'
