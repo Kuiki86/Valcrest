@@ -16,16 +16,28 @@ assert.ok(red);
 assert.equal(named('Ich suche in der roten Truhe.').id, red.id);
 assert.equal(named('Ich öffne meine rote Truhe.'), null);
 assert.equal(named('Ich öffne die rote Truhe und die blaue Truhe.'), null);
+assert.equal(named('Ich öffne die Truhe.'), null);
 store(red, [null]);
 assert.equal(host.S.worldChests, undefined);
 store(red, ['zwei Briefe']);
 host.S = JSON.parse(JSON.stringify(host.S));
 store(red, ['Gold']);
 assert.deepEqual(stock(red).contents, ['zwei Briefe']);
+const generic = 'Ich öffne die Truhe.';
+assert.equal(named(generic).id, red.id);
+for (const other of ['Ich öffne eine Truhe.', 'Ich öffne die Truhe im Keller.', 'Ich öffne meine Truhe.']) {
+  assert.equal(named(other), null);
+}
 const blue = named('Ich öffne die blaue Truhe.');
 store(blue, []);
 assert.equal(stock(blue).contents.length, 0);
 host.S.scene.ort = 'Keller';
 assert.equal(stock(named('Ich öffne die rote Truhe.')), undefined);
+assert.equal(named(generic), null);
+const cellar = named('Ich öffne die gelbe Truhe.');
+store(cellar, []);
+assert.equal(named(generic).id, cellar.id);
+host.S.scene.ort = 'Lager';
+assert.equal(named(generic), null);
 host.S.loc = 'gosse';
 assert.equal(named('Ich öffne die rote Truhe.'), null);
