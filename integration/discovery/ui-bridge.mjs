@@ -57,7 +57,7 @@ export function makePlayerCommand(screen,{type,requestId,discoveryId,draft,answe
  check(screen?.hostReady===true&&revision(screen.saveRevision)&&id(requestId)&&id(discoveryId),'COMMAND_UNAVAILABLE');
  if(type==='create')check(screen.canCreate===true&&!screen.records.some(r=>r.id===discoveryId),'CREATE_UNAVAILABLE');
  else check(screen.records.some(r=>r.id===discoveryId&&r.actions.includes(type)),'ACTION_UNAVAILABLE');
- const command={type,requestId,discoveryId,expectedSaveRevision:screen.saveRevision};
+ const command={type,requestId,discoveryId,expectedSaveRevision:screen.saveRevision,expectedRunId:screen.runId};
  if(type==='create'||type==='revise')command.draft=validateDraft(draft);
  else check(draft===undefined,'UNEXPECTED_DRAFT');
  if(type==='answer'){
