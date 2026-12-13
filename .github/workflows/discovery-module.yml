@@ -20,7 +20,7 @@ jobs:
       - name: Discovery tests
         run: node --test integration/discovery/*.test.mjs
   discovery-spellcraft-contract:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       SPELLCRAFT_SHA: babb14388538e89abb0e8141562e790f82ec583d
