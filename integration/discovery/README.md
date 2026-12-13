@@ -103,3 +103,6 @@ Der isolierte Funktionsstand ist vollständig ausgearbeitet. Aktueller Einstieg:
 
 ## Host-Integrationsausbau · Native Save/CAS
 [Native Host-Vertrag](NATIVE_HOST.md): bestehende Save-Struktur in Main geprüft (Browser-localStorage, optional window.claude DB/user, Run/Revisionsschutz und Web Locks). Native Save- und Outbox-Adapter implementiert, mit reinem Sealer-Anschluss an bestehendes Ledger und autoritativem Backend-CAS. Keine zweite Save-/Fortschrittsdatenbank. Commands/Receipts an Principal/Owner/Run gebunden; keine Änderung offener Vorschläge/erteilter experimenteller Profile ohne Klärung. 53 neue Save/Outbox-, sieben Workflow- und fünf End-to-End-Fixture-Tests, insgesamt 436 isolierte Fälle kumulativ. Aktueller Lauf der geänderten Module 94/94. Native Ledger-/Backend-Autorisierung, D05 Host, Produktions-CAS und Live-GitHub-App weiterhin offen. Read-only Node-24-PR-CI hinzugefügt; Ergebnis separat prüfen.
+
+## DM/Forschung: Host-Anschluss
+Siehe [DM_RESEARCH_HOST.md](DM_RESEARCH_HOST.md). Vorhandene DM- und UI-Brücken weiterverwendet; autorisierter Werkstattstart und Forschungsbeleg-Komposition ergänzt. 20 neue isolierte Tests und aktualisierter UI-DOM-Test bestanden. Vorheriger Commit 5f0f106: fünf CI-Prüfungen grün, inklusive Node 24. Aktueller CI-Stand separat prüfen. Produktive Werkstatt-/Backend-Anbindung offen.
