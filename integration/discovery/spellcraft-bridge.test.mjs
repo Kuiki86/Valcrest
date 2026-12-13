@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import A from 'node:assert/strict';
-import {prepareSpellcraftRevocation,verifySpellcraftRevocation} from './spellcraft-bridge.mjs';
+import {prepareSpellcraftRevocation,verifySpellcraftRevocation,verifyCommittedSpellcraftRevocation} from './spellcraft-bridge.mjs';
 export function bridgeCases({prepareSpellcraftRevocation,verifySpellcraftRevocation},A){
  const decision={confirmed:true,decisionId:'R1',discoveryId:'D1',ownerId:'P1',profileId:'exp1',discoveryRevision:2,reason:'exploit'};
  const effect={instanceId:'E1',origin:'experimental',ownerId:'P1',discoveryId:'D1',profileId:'exp1',discoveryRevision:2,engineId:'shield',terminationOperationId:'end',active:true,bounded:true};
@@ -30,3 +30,41 @@ export function bridgeCases({prepareSpellcraftRevocation,verifySpellcraftRevocat
  ];
 }
 for(const [name,fn] of bridgeCases({prepareSpellcraftRevocation,verifySpellcraftRevocation},A)) test(name,fn);
+
+test('1.7.22 binds the decision id and rejects epoch overflow',()=>{
+ const decision={confirmed:true,decisionId:'R1',discoveryId:'D1',ownerId:'P1',profileId:'exp1',discoveryRevision:2,reason:'exploit'};
+ const snapshot={saveRevision:7,epoch:3,complete:true,effects:[]};
+ const context={actorId:'P1',requestId:'req1',saveRevision:7,epoch:3,provenanceVerified:true,adapterCoverageVerified:true};
+ A.equal(prepareSpellcraftRevocation({decision,snapshot,context}).order.decisionId,'R1');
+ A.throws(()=>prepareSpellcraftRevocation({decision,snapshot:{...snapshot,epoch:Number.MAX_SAFE_INTEGER},context:{...context,epoch:Number.MAX_SAFE_INTEGER}}));
+});
+const decision1722={confirmed:true,decisionId:'R2',discoveryId:'D1',ownerId:'P1',profileId:'exp1',discoveryRevision:2,reason:'exploit'};
+const effect1722={instanceId:'E1',origin:'experimental',ownerId:'P1',discoveryId:'D1',profileId:'exp1',discoveryRevision:2,engineId:'shield',terminationOperationId:'end',active:true,bounded:true};
+const snapshot1722={saveRevision:7,epoch:3,complete:true,effects:[effect1722]};
+const context1722={actorId:'P1',requestId:'req2',saveRevision:7,epoch:3,provenanceVerified:true,adapterCoverageVerified:true};
+const prepared1722=prepareSpellcraftRevocation({decision:decision1722,snapshot:snapshot1722,context:context1722});
+const result1722={receipt:{kind:'revoke',revision:8,critical:true,digest:'digest2',ended:1,adjusted:0,paused:false}};
+const after1722={verified:true,committed:true,decisionId:'R2',requestId:'req2',ownerId:'P1',discoveryId:'D1',profileId:'exp1',discoveryRevision:2,saveRevision:8,epoch:4,revoked:true,researchPreserved:true,masteryPreserved:true,rewardsGranted:false,complete:true,effects:[],revocation:{decisionId:'R2',epoch:4,critical:true,paused:false,reason:'exploit'}};
+test('post-CAS confirmation requires the incremented epoch and persisted marker',()=>{
+ A.equal(verifySpellcraftRevocation(prepared1722,result1722,after1722).status,'unconfirmed');
+ A.equal(verifyCommittedSpellcraftRevocation(prepared1722,result1722,after1722).committed,true);
+ for(const change of [{epoch:3},{committed:false},{decisionId:'other'},{revocation:null},{revocation:{...after1722.revocation,paused:true}},{complete:false},{effects:[effect1722]}]){
+  A.equal(verifyCommittedSpellcraftRevocation(prepared1722,result1722,{...after1722,...change}).status,'unconfirmed');
+ }
+ A.equal(verifyCommittedSpellcraftRevocation(prepared1722,{receipt:{...result1722.receipt,paused:true}},after1722).status,'unconfirmed');
+});
+test('mixed profile revisions require explicit verified scoped engine coverage',()=>{
+ const snapshot={...snapshot1722,effects:[effect1722,{...effect1722,instanceId:'E2',discoveryRevision:1}]};
+ A.equal(prepareSpellcraftRevocation({decision:decision1722,snapshot,context:context1722}).status,'blocked');
+ const p=prepareSpellcraftRevocation({decision:decision1722,snapshot,context:{...context1722,profileScopedProvenanceVerified:true}});
+ A.equal(p.status,'ready');A.deepEqual(p.plan.actions.map(x=>x.instanceId),['E1']);
+ A.equal(verifyCommittedSpellcraftRevocation(p,result1722,{...after1722,effects:[snapshot.effects[1]]}).committed,true);
+});
+test('routine staged confirmation rejects disappearing or incomplete effect inventory',()=>{
+ const p=prepareSpellcraftRevocation({decision:{...decision1722,reason:'balance'},snapshot:snapshot1722,context:context1722});
+ const r={receipt:{...result1722.receipt,critical:false,ended:0}};
+ const after={...after1722,epoch:3,effects:[effect1722]};
+ A.equal(verifySpellcraftRevocation(p,r,after).status,'confirmed');
+ A.equal(verifySpellcraftRevocation(p,r,{...after,effects:[]}).status,'unconfirmed');
+ A.equal(verifySpellcraftRevocation(p,r,{...after,complete:false}).status,'unconfirmed');
+});

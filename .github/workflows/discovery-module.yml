@@ -19,3 +19,39 @@ jobs:
           node-version: '24'
       - name: Discovery tests
         run: node --test integration/discovery/*.test.mjs
+  discovery-spellcraft-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SPELLCRAFT_SHA: babb14388538e89abb0e8141562e790f82ec583d
+      MAIN_SHA: 26c3aa2282c68842d3d3f7185cc13770e57206a2
+      DISCOVERY_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble pinned temporary integration tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          for sha in "$MAIN_SHA" "$SPELLCRAFT_SHA" "$DISCOVERY_SHA"; do
+            git cat-file -e "$sha^{commit}"
+          done
+          test "$(git rev-parse HEAD)" = "$DISCOVERY_SHA"
+          printf 'Main=%s\nSpellcraft=%s\nDiscovery=%s\n' "$MAIN_SHA" "$SPELLCRAFT_SHA" "$DISCOVERY_SHA"
+          git config user.name "Valcrest integration CI"
+          git config user.email "ci@example.invalid"
+          git merge --no-ff --no-edit "$MAIN_SHA"
+          git merge --no-ff --no-edit "$SPELLCRAFT_SHA"
+          git rev-parse HEAD
+      - name: Combined Discovery and Spellcraft regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test integration/discovery/*.test.mjs
+          bash integration/spellcraft/verify.sh
