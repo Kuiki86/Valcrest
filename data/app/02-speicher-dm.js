@@ -343,11 +343,57 @@ function rc11ScoutRecords(){return globalThis.VC_RC11?.scoutSpiderRecords(S.loc,
 function rc11MapPlaces(list){
  return [...new Set((Array.isArray(list)?list:[]).filter(k=>typeof k==='string'&&Object.hasOwn(DIST,k)))];
 }
+// IX-H07. Nur zusammenhängende, mit dem jeweiligen Faden begangene Bezirkswechsel.
+function rc11RoutePath(uid){
+ const path=S.rc11Narrative?.routes?.[uid]?.path;
+ return Array.isArray(path)&&path.length<=256&&path.every(k=>typeof k==='string'&&Object.hasOwn(DIST,k))?path:[];
+}
+function rc11RouteStart(uid){
+ if(U.busy||U.sim||S.pending||S.combat||!Object.hasOwn(DIST,S.loc)||typeof uid!=='string'||!uid||
+    ['__proto__','constructor','prototype'].includes(uid)||
+    !S.inv.items.some(it=>it.uid===uid&&it.def==='IX-H07'&&it.placed))return;
+ if(!Number.isFinite(H().mana)||H().mana<2){toast('Nicht genug Mana.');return}
+ const res=txUI('rc11RouteStart',{uid},()=>{
+  const n=S.rc11Narrative??={observations:[]};
+  const routes=n.routes??={};
+  if(typeof routes!=='object'||Array.isArray(routes))return;
+  routes[uid]={path:[S.loc],day:S.day,min:S.min};
+  H().mana-=2;
+ });
+ if(res.status==='ok'){closeModal();save();render();toast('Wegaufzeichnung begonnen.')}
+}
+function rc11RouteEligible(){
+ return !U.sim&&S.inv.items.some(it=>{
+  if(!it.placed||it.def!=='IX-H07')return false;
+  const path=rc11RoutePath(it.uid);
+  return path.length>=2&&path.at(-1)===S.loc&&!S.rc11Narrative.routes[it.uid].paused;
+ });
+}
+function rc11ReturnContext(a,skill,context){
+ if(skill==='Überleben'&&!S.combat&&rc11RouteEligible()&&
+   /^(?:ich\s+)?(?:(?:gehe|kehre|laufe)\s+(?:den weg\s+)?zurück|kehre um|(?:suche|nehme|finde|folge)\s+(?:den|dem|meinen|meinem)\s+(?:rückweg|heimweg)|(?:rückweg|heimweg|umkehren))[.!]?$/i.test(String(a.text||a.say||'').trim()))return 'recorded-return';
+ return rc11ProbeContext(context);
+}
+function rc11RoutePanel(it){
+ if(it.def!=='IX-H07')return '';
+ const path=rc11RoutePath(it.uid);
+ const paused=path.length&&(!it.placed||path.at(-1)!==S.loc||S.rc11Narrative.routes[it.uid].paused);
+ return (path.length?'<p>Aufgezeichneter Weg'+(paused?' (unterbrochen)':'')+': '+path.map(k=>esc(DIST[k].n)).join(' → ')+'</p>':'')+
+  (it.placed&&!S.combat&&!S.pending?'<button data-a="rc11RouteStart" data-u="'+esc(it.uid)+'">'+
+   (path.length?'Weg ersetzen':'Start markieren')+' (2 Mana)</button>':'');
+}
 function rc11MapRecord(from,to){
  if(S.combat||U.sim||S.loc!==to||from===to||!Object.hasOwn(DIST,from)||!Object.hasOwn(DIST,to))return;
  const n=S.rc11Narrative??={observations:[]};
  if(typeof n!=='object'||Array.isArray(n))return;
  n.visited=rc11MapPlaces([...rc11MapPlaces(n.visited),from,to]);
+ for(const it of S.inv.items){
+  if(it.def!=='IX-H07')continue;
+  const route=n.routes?.[it.uid],path=rc11RoutePath(it.uid);
+  if(!path.length||route.paused)continue;
+  if(!it.placed||path.at(-1)!==from||path.length>=256)route.paused=true;
+  else path.push(to);
+ }
  const known=S.inv.items.some(it=>it.placed&&it.def==='IX-H04'&&rc11MapPlaces(n.maps?.[it.uid]?.places).includes(to));
  if(known)S.log.push({who:'sys',text:'Die Karte zeigt einen bereits erkundeten Ort: '+DIST[to].n+'.'});
 }
@@ -784,7 +830,7 @@ function dmValidateProposals(response){
 }
 function applyEffects(j,e,a){const N=globalThis.ValcrestCombatNarration;const finale=dmNarrativeOnlyTurn(a);if(finale){const safe=N?.narrativeOnly?.(j)||{options:[]};S.opts=safe.options.map(t=>({t,c:null,lock:null}));S.pending=null;return;}const proposed=dmValidateProposals(j);j=proposed.accepted;for(const key of proposed.rejected)dmGuardLog('ki','Ungültiger Zustandsvorschlag: '+key);let nclEchoQuest=null;if(globalThis.ValcrestNCL){const checked=globalThis.ValcrestNCL.inspect(j,S);j=checked.response;nclEchoQuest=checked.echoQuest;for(const flag of checked.flags)dmGuardLog('ncl',flag)}if(globalThis.ValcrestSBR){const checked=globalThis.ValcrestSBR.filter(j,a);j=checked.response;for(const flag of checked.flags)dmGuardLog('sbr',flag)}if(j&&Array.isArray(j.npcs)&&globalThis.ValcrestSIP)j={...j,npcs:globalThis.ValcrestSIP.reconcile(j.npcs,S.npcs)};const h=H(),ch=e.chips,witnesses=npcKnowledgeWitnesses(),startDistrict=S.loc;if(j&&j.krankheit&&typeof j.krankheit==='string'){if(S.flags.disDay!==S.day){S.flags.disDay=S.day;(h.disease||(h.disCase=(h.disCase||0)+1)),h.disease=Math.min(5,(h.disease||0)+1);ch.push('Erkrankt ('+h.disease+')');S.log.push({who:'sys',text:'Du bist erkrankt ('+j.krankheit.slice(0,80)+'). −1 auf körperliche Fertigkeiten je Stufe; Behandlung im Tempel oder beim Heiler.'})}}if(j)bestApply(j,ch);if(j)expApply(j,ch);/*A4*/if(S.srt&&S.srt.on){if(j)srtApply(j,ch);S.srt.turns=(S.srt.turns||0)+1;const sig=j&&j.szene_abgeschlossen;if(sig){const ok=srtCanFinish(S.srt,sig);if(ok){const was=S.srt.cur;if(srtAdvance()){S.srt.turns=0;ch.push('Szene '+was+' abgeschlossen')}}else{S.srt.rej=(S.srt.rej||0)+1}}}try{applyScene(j,ch)}catch(err){}
  S.opts=(Array.isArray(j.options)?j.options:[]).slice(0,5).map(o=>{const t=typeof o==='string'?o:String(o.text||'');let c=o&&o.check;if(c&&(SK[c.skill]||ST.includes(c.stat)))c={skill:SK[c.skill]?c.skill:null,stat:SK[c.skill]?SK[c.skill]:c.stat,dc:clamp(num(c.dc,15),5,30),context:rc11ProbeContext(c.context),rot:!!(c.rot||c.red),tal:TALENTS[c.talent]&&talRank(c.talent)>=2?c.talent:null,intim:S.mature&&c.intim&&S.npcs[c.intim]?String(c.intim):null,ana:c.analyse&&SK[c.skill]&&c.skill==='Arkanes Wissen'?String(c.analyse):null};else c=null;return{t,c,lock:o&&o.gesperrt?String(o.gesperrt).slice(0,90):null}}).filter(o=>o.t);
- if(j.check&&(SK[j.check.skill]||ST.includes(j.check.stat))){S.pending={skill:SK[j.check.skill]?j.check.skill:null,stat:SK[j.check.skill]?SK[j.check.skill]:j.check.stat,dc:clamp(num(j.check.dc,15),5,30),context:rc11ProbeContext(j.check.context),reason:String(j.check.reason||''),text:a.text||a.say||''};S.opts=[]}
+ if(j.check&&(SK[j.check.skill]||ST.includes(j.check.stat))){S.pending={skill:SK[j.check.skill]?j.check.skill:null,stat:SK[j.check.skill]?SK[j.check.skill]:j.check.stat,dc:clamp(num(j.check.dc,15),5,30),context:rc11ReturnContext(a,j.check.skill,j.check.context),reason:String(j.check.reason||''),text:a.text||a.say||''};S.opts=[]}
  let cu=0;if(j.geld&&typeof j.geld==='object')cu=Math.round(num(j.geld.krone)*62500+num(j.geld.gold)*500+num(j.geld.silber)*50+num(j.geld.kupfer));else if(j.gold)cu=Math.round(num(j.gold)*500);cu=clamp(cu,-h.cu,1500+500*h.level);if(cu){const g=cu>0?Math.round(cu*(1+M().goldPct/100)):cu;h.cu+=g;ch.push([(g>0?'+':'')+fm(g),g>0])}
  const rawHp=clamp(Math.round(num(j.hp)),-15,15);const hp=rawHp<0&&j.hpCause==='fall'&&globalThis.VC_RC11?.activeArmor(S.inv.items,'C10')?Math.ceil(rawHp*.75):rawHp;if(hp){h.hp=clamp(h.hp+hp,1,maxHp());ch.push([sg(hp)+' LP',hp>0])}
  const mn=clamp(Math.round(num(j.mana)),-5,5);if(mn){h.mana=clamp(h.mana+mn,0,maxMana());ch.push([sg(mn)+' Mana',mn>0])}
