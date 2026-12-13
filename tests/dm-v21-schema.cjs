@@ -31,4 +31,14 @@ function checkWorldChest(first,again){
   assert.doesNotMatch(prompt,/"truheninhalt"/);
  }
 }
-module.exports={modular,checkWorldChest};
+function checkWorldObjects(first,again,cupboard){
+ const assert=require('node:assert/strict');
+ for(const prompt of [first,modular(first).prompt]){
+  assert.match(prompt,/"tuerzustand"/);
+  assert.doesNotMatch(prompt,/"truheninhalt"/);
+ }
+ assert.match(again,/bisher: verschlossen/);
+ assert.match(cupboard,/"truheninhalt"/);
+ assert.doesNotMatch(cupboard,/"tuerzustand"/);
+}
+module.exports={modular,checkWorldChest,checkWorldObjects};

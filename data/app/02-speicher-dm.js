@@ -645,7 +645,10 @@ async function dm(a){if(U.busy)return;const N=globalThis.ValcrestCombatNarration
   e.text=j.narration;delete e.live;{const li=S.log.indexOf(e);const rr=tx(a._eid||(a._eid='dm:'+rid()),{response:j,action:a.kind||null},()=>{
    const chest=finaleKey||res.warn?null:dmWorldChestOpen(a);
    applyEffects(dmChestEffects(a,chest,j),e,a);
-   if(chest&&dmWorldChestTarget(a)?.id===chest.id)dmWorldChestStore(chest,j.truheninhalt);
+   if(chest&&dmWorldChestTarget(a)?.id===chest.id){
+    if(chest.kind==='tür')dmDoorRecord(chest,a,j.tuerzustand);
+    else dmWorldChestStore(chest,j.truheninhalt)
+   }
    if(finaleKey){e.combatFinaleId=finaleKey;delete e.combatFinalePending;delete S.combat2PendingFinale;}},{rev:dmRev});if(['rollback','stale','conflict','blocked'].includes(rr.status)&&S.log[li])S.log[li].warn='Die Wirkungen dieser Antwort konnten nicht angewendet werden; der Spielstand blieb unverändert.'}dmFaultsNarration(e.text);if(a.say&&a.kind!=='talk')chrAdd('you',a.say);chrAdd('dm',e.text);if(U.tts&&S.settings&&S.settings.autoread){U.tts.speak(e.text.split(/\n{2,}/).filter(Boolean).map(t=>({text:t.slice(0,1900),voice:S.settings.voice||'buttery',language:'de'}))).catch(()=>{})}}
  catch(err){delete e.live;const gone=err&&err.code==='not_granted';e.text=gone?'':`*Der Faden der Geschichte reißt kurz ab.* ${FALLB[S.loc]||''} Die Welt wartet, bis der Dungeonmaster zurück ist – du kannst dich solange umsehen, handeln, reisen oder rasten.`;e.err=(err&&err.code==='rate_limited')?'Zu viele Anfragen. Gleich noch einmal versuchen.':gone?err.message:'Der Dungeonmaster ist gerade nicht erreichbar (3 Versuche).'+(err&&err.message&&err.code!=='parse'?' Grund: '+String(err.message).slice(0,200)+(err.raw?' (Anbieter: „'+String(err.raw).slice(0,160)+'“)':''):err&&err.code==='parse'?' Grund: Die Antwort war kein gültiges Spielformat.':'');U.retry={a:{...a,say:null,rollTxt:null},e}}
  U.busy=false;save();render();if(U.rc11PickNow&&(S.rc11Pend||[]).length&&!S.combat){U.rc11PickNow=0;modal(rc11PickModal())}if(U.slpNext){U.slpNext=0;try{sleep()}catch(_){}}}
