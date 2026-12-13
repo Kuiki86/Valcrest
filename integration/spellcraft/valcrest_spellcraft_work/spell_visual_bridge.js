@@ -19,6 +19,7 @@ function project(event,{isVisible}={}){
   const w=p.weapons[event.weaponForm];
   p.effectId=w.id;p.palette=w.palette;
   p.impact=w.impact+({1:'-split-left',2:'-split-right'}[event.splitIndex]??'');
+  if(w.special&&event.abilityId===w.special.id&&event.splitIndex==null){p.effectId=w.id+'-special';p.impact=w.special.motif;}
  }
  return {id:event.id,effectId:p.effectId,spellId:event.spellId,phase:event.phase,motif:p[event.phase],palette:p.palette,cells,layer:'spell-effect',renderStatus:'not_integrated'};
 }

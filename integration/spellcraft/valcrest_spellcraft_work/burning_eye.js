@@ -56,6 +56,11 @@ function focus(state,r,host){
   const v=require('./environment_commit').commit(s,{...sub,kind:'action',actionId:sub.id,hostConfirmed:true,
    action:{position:m.xy(p),element:k==='illuminate'?'licht':'feuer',power:h.power}},host);
   const receipt=merge(s,v,send);
+  const arena=s.environmentArena;
+  const applied=k==='illuminate'
+   ?arena.zones.some(v=>g.key(v)===g.key(p)&&v.type==='light'&&v.duration>0)
+   :arena.objects.some(v=>v.instanceId===t&&g.key(v)===g.key(p)&&v.state==='burning');
+  ok(applied,'FOCUS_EFFECT_MISSING');
   m.visual(send,SPELL,'impact',[p]);
   send('action.resolved',{outcome:'performed'});
   return {publicChanges:receipt.publicChanges};

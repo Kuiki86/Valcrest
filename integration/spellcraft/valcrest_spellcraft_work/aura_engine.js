@@ -29,20 +29,13 @@ module.exports={project,planTick};
 // Host supplies eligible, verified sources. Positions, suppression and amounts are resolved locally.
 module.exports.resolve=function(state,r){
  return m.transact(state,r,'aura-resolve',['targetId','sources','trigger','hitSeq','hostCheck'],(s,q,emit)=>{
- const h=q.hostCheck,t=s.actors[q.targetId],round=s.chronicle.round,z=require('./nullzone_engine');
- ok(h?.authorized===true&&h.snapshotConfirmed===true&&h.round===round&&id(q.targetId)&&t&&Array.isArray(q.sources),'AURA_HOST');
- const sources=q.sources.map(v=>{
-  const owner=s.actors[v.ownerId];ok(owner&&id(v.ownerId),'AURA_OWNER');
-  return {...v,position:owner.position,active:v.active===true&&owner.hp>0,suppressed:v.suppressed||z.contains(s,owner.position)};
- });
- const target={id:q.targetId,position:t.position,alive:t.hp>0,suppressed:z.contains(s,t.position)};
- const snap={target,sources,round};
+ const snap=snapshot(s,q),{target,round}=snap,h=q.hostCheck;
  const entries=project(snap),old=s.auraMembership?.[target.id]??[],now=entries.map(v=>v.sourceId);
  for(const k of old)if(!now.includes(k))emit('aura.left',{effectId:k,targetId:target.id,hidden:true});
  for(const k of now)if(!old.includes(k))emit('aura.entered',{effectId:k,targetId:target.id,hidden:true});
  (s.auraMembership??={})[target.id]=now;
  const used=s.auraUsed??={};
- if(q.trigger==='refresh')return {now};
+ if(q.trigger==='refresh')return {now,modifiers:Object.fromEntries(entries.map(v=>[v.category,v.strength]))};
  if(q.trigger==='target-turn')ok(h.turnOwner===target.id,'AURA_TURN');
  const hits=planTick(snap,{usedKeys:Object.keys(used),trigger:q.trigger,origin:h.origin??'normal'});
  const results=[];
@@ -66,3 +59,29 @@ module.exports.resolve=function(state,r){
  return {results,now};
  });
 };
+
+// Re-evaluate the authoritative sources before every query, including after movement.
+function snapshot(s,q){
+ const h=q.hostCheck,t=s.actors[q.targetId],round=s.chronicle.round,z=require('./nullzone_engine');
+ ok(h?.authorized===true&&h.snapshotConfirmed===true&&h.round===round&&id(q.targetId)&&t&&Array.isArray(q.sources),'AURA_HOST');
+ const sources=q.sources.map(v=>{
+  const owner=s.actors[v.ownerId];ok(owner&&id(v.ownerId),'AURA_OWNER');
+  return {...v,position:owner.position,active:v.active===true&&owner.hp>0,suppressed:v.suppressed||z.contains(s,owner.position)};
+ });
+ const target={id:q.targetId,position:t.position,alive:t.hp>0,suppressed:z.contains(s,t.position)};
+ const snap={target,sources,round};
+
+ return snap;
+}
+function modifiers(s,q){
+ const chosen=project(snapshot(s,q));
+ return Object.fromEntries(chosen.map(v=>[v.category,v.strength]));
+}
+function defense(s,q){
+ const bonus=modifiers(s,q).defense??0;
+ const equipment=Object.values(s.equipment??{}).filter(a=>a.ownerId===q.targetId)
+  .reduce((n,a)=>n+require('./equipment_engine').stats(a).ac,0);
+ ok(int(q.baseAC,0,10000),'INVALID_BASE_AC');
+ return {base:q.baseAC,equipment,bonus,total:q.baseAC+equipment+bonus};
+}
+Object.assign(module.exports,{modifiers,defense});

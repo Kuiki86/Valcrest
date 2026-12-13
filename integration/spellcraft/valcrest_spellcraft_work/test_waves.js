@@ -47,7 +47,7 @@ test('11 forms, special rank IV, single action, actual HP loss and equipment evi
  for(const rank of [3,4]){
  const s=cast('010',rank,{units:[{position:{x:5,y:5},form}]});
  s.actors.foe.hp=3;
- const hit={targetId:'foe',path:[{x:5,y:5},{x:6,y:5}],hostCheck:{authorized:true,targetPerceived:true,profileConfirmed:true,weaponRange:1,hitPassed:true,dice:[4,3,3],powerPercent:100,specialConfirmed:true}};
+ const hit={targetId:'foe',path:[{x:5,y:5},{x:6,y:5}],hostCheck:{authorized:true,targetPerceived:true,profileConfirmed:true,weaponRange:1,hitPassed:true,dice:[4,3,3],specialConfirmed:true}};
  if(form==='axe')hit.hostCheck.equipment={committed:true,targetId:'foe',objectId:'coat',before:9,after:7,visible:true};
  const q=ctl(s,{specialId,hits:[hit],hostCheck:{authorized:true,geometryConfirmed:true,form}});
  if(rank===3){bad(x.special,s,q);continue;}

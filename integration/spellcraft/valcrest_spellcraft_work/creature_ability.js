@@ -24,7 +24,7 @@ function store(s,targetId,entry,emit){
  const replaced=!previous||entry.remaining>previous.remaining;
  if(replaced)rows[entry.statusId]=entry;
  const active=rows[entry.statusId];
- emit('status.applied',{status:entry.statusId,targetId,sourceId:active.sourceId,ownerId:active.ownerId,castId:active.castId,...(active.sourceKind?{sourceKind:active.sourceKind,originId:active.originId,spellId:active.spellId??null}:{}),duration:active.remaining,outcome:previous?(replaced?'refreshed':'unchanged'):'applied'});
+ emit('status.applied',{...(active.hidden?{hidden:true}:{}),status:entry.statusId,targetId,sourceId:active.sourceId,ownerId:active.ownerId,castId:active.castId,...(active.sourceKind?{sourceKind:active.sourceKind,originId:active.originId,spellId:active.spellId??null}:{}),duration:active.remaining,outcome:previous?(replaced?'refreshed':'unchanged'):'applied'});
  return replaced;
 }
 function validate(s){

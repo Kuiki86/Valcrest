@@ -166,4 +166,24 @@ test('no neighbouring corpse consumption, no new loot claim',()=>{
  const t=run(s).state;A.deepEqual(t.corpses.other,s.corpses.other);
  bad(r.markLooted,t,{id:'loot',expectedRevision:t.revision,corpseId:'corpse1',hostCheck:{authorized:true,existingLootTaken:true}},'CORPSE_LOOT_UNAVAILABLE');
 });
+test('concurrent consecration and explosion commit only first revision after reload',()=>{
+ const s=scene(),a=s.actors.hero,k='pair:009:heiligeslicht';a.position.x=2;
+ a.learnedFusions.push(k);a.progress.fusionMastery[k]=1;Object.assign(a.progress.coreMastery,{'009':5,heiligeslicht:5});
+ const seal={id:'seal',expectedRevision:s.revision,spellId:k,actorId:'hero',corpseId:'corpse1',rank:1,
+  hostCheck:{authorized:true,bodyPresent:true,placementAllowed:true,visible:true,lineOfSight:true}};
+ const burst=request(s);
+ for(const [first,last] of [[seal,burst],[burst,seal]]){
+  const t=JSON.parse(JSON.stringify(good(c.cast,s,first).state));
+  bad(c.cast,t,last);bad(c.cast,t,{...last,expectedRevision:t.revision});
+  A.equal(t.chronicle.entries.filter(e=>e.type==='corpse.consumed').length,first===burst?1:0);
+ }
+});
+test('cleansed explosion poison cannot tick after reload, disease remains',()=>{
+ const s=run(scene()).state;
+ const q={id:'antidote',expectedRevision:s.revision,targetId:'foe',status:'poisoned',castId:'burst',
+ hostCheck:{authorized:true,paid:true,success:true,targetId:'foe',method:'antidote'}};
+ const t=good(require('./treatment_engine').cleanse,s,q).state;
+ const w=tick(JSON.parse(JSON.stringify(t)));
+ A.equal(w.actors.foe.hp,s.actors.foe.hp);A.ok(w.creatureStatuses.foe.diseased);A.ok(!w.creatureStatuses.foe.poisoned);
+});
 console.log(n+' corpse burst groups passed');

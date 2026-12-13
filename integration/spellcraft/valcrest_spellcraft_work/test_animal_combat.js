@@ -160,4 +160,8 @@ test('speaker identity mismatch cannot receive private observations',()=>{
  const s=cast();s.actors.hero.id='someone';deny(s,talk(s));
 });
 
+test('duplicate identities and mismatched memories cannot reach a dialogue',()=>{
+ const s=cast();s.actors.other={...structuredClone(s.actors.bird),position:{x:6,y:6}};
+ deny(s,talk(s));delete s.actors.other;s.actors.bird.personality.creatureId='other';deny(s,talk(s));
+});
 console.log(n+' animal dialogue groups passed');

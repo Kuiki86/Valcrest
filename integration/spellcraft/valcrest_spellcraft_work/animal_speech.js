@@ -10,7 +10,7 @@ function projectDialogue(actor,creature,{minute,hostCheck,canReveal,options}={})
 
 function dialogue(actor,creature,context){
  const h=context?.hostCheck;
- if(h?.worldMode!==true||h.targetId!==creature?.id||h.perceived!==true||
+ if(!id(actor?.id)||!id(creature?.id)||actor.id===creature.id||creature.personality?.creatureId!==creature.id||h?.worldMode!==true||h.targetId!==creature?.id||h.perceived!==true||
     typeof h.magical!=='boolean'||typeof h.cooperates!=='boolean'||actor?.hp===0||creature?.hp===0)return null;
  return projectDialogue(actor,creature,context);
 }
@@ -90,7 +90,7 @@ function converse(state,r,{canReveal}={}){
      new Set(q.targets).size===q.targets.length&&Array.isArray(h.checks)&&h.checks.length===q.targets.length,'INVALID_ANIMAL_GROUP');
   packets=q.targets.map((key,i)=>{
    const check=h.checks[i],t=require('./combatant').get(s,key);
-   ok(id(key)&&key!==q.actorId&&t?.id===key&&t.personality&&available(s,key,t)&&
+   ok(id(key)&&key!==q.actorId&&t?.id===key&&t.personality?.creatureId===key&&Object.values(s.actors).filter(v=>v.id===key).length===1&&available(s,key,t)&&
       check?.targetId===key&&check.perceived===true&&check.inRange===true&&check.eligibleCreature===true&&
       typeof check.magical==='boolean'&&typeof check.cooperates==='boolean'&&check.audible===true,'INVALID_ANIMAL');
    const sound=require('./acoustic_engine');

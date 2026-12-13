@@ -3,7 +3,7 @@
 // Host remains authoritative for line of sight, real weapon attack resolution, item changes and perception.
 const m=require('./modular_transaction'),f=require('./force_engine'),z=require('./nullzone_engine');
 const {ok,id,int,xy,dist}=m,own=Object.hasOwn,HAND='006',EYE='008',VEIL='pair:008:trugbild',SUN='pair:008:heiligeslicht',WEAPON='010',spells=[HAND,EYE,WEAPON];
-const weapons={sword:'rundumschlag',greatsword:'spaltender-hieb',dagger:'praezisionsstich',axe:'ruestungsspalt',hammer:'wuchtschlag',spear:'durchstoss',mace:'erschuetterung',bow:'faecherpfeile',crossbow:'durchschlagsbolzen',scythe:'sensenbogen',chain:'fesselzug'};
+const specials=require('./special_rules'),{weapons}=specials;
 const eye=id=>id===EYE||id===VEIL||id===SUN;
 function rules(spell,rank){if(eye(spell))spell=EYE;ok(spells.includes(spell)&&int(rank,1,5),'INVALID_CONSTRUCT_RANK');let k=rank-1;if(spell===HAND)return {count:rank===5?2:1,hp:[15,20,25,30,40][k],dice:[3,3,4,4,5][k],sides:8,movement:[3,4,4,5,6][k],range:[5,6,7,8,10][k],duration:[4,4,5,5,6][k],minutes:[5,10,15,20,30][k]};if(spell===EYE)return {count:rank===5?2:1,movement:4,rangeMeters:[25,50,100,200,500][k],radius:5,duration:5,minutes:rank===5?60:15};return {count:rank===5?2:1,dice:[2,3,3,3,4][k],sides:[8,6,8,8,8][k],movement:[3,3,4,4,5][k],range:rank+5,duration:[3,3,4,4,5][k]};}
 const point=(s,p)=>p&&f.inside(s,p)&&(p.z??0)===0;
@@ -80,10 +80,10 @@ function push(state,r){return m.transact(state,r,'construct-push',['actorId','ef
 // Provisional guard window: until the next round starts or the shared construct is commanded again.
 function guard(state,r){return m.transact(state,r,'hand-guard',['actorId','effectId','unitId','targetId','hostCheck'],(s,r,emit)=>{const {e,u,a}=group(s,r),t=s.actors[r.targetId];ok(e.spellId===HAND&&t?.hp>0&&dist(u.position,t.position)<=1&&r.hostCheck?.authorized===true&&(r.targetId===r.actorId||e.rank>=4&&r.hostCheck.allyConfirmed===true),'HAND_GUARD_FORBIDDEN');spend(s,e,a,emit);u.guard={targetId:r.targetId,round:s.chronicle.round};emit('hand.guard',{effectId:e.id,instanceId:u.id,spellId:HAND,actorId:r.actorId,targetId:r.targetId});});}
 function absorb(s,targetId,amount,emit){const target=s.actors[targetId];if(!target||!amount||z.contains(s,target.position))return {remaining:amount,absorbed:0};const pair=groups(s).filter(e=>e.spellId===HAND).flatMap(e=>e.units.map(u=>({e,u}))).filter(({e,u})=>u.guard?.targetId===targetId&&u.guard.round===s.chronicle?.round&&active(s,e,u)&&dist(u.position,target.position)<=1).sort((a,b)=>b.u.hp-a.u.hp||a.u.id.localeCompare(b.u.id))[0];if(!pair)return {remaining:amount,absorbed:0};const {e,u}=pair,n=Math.min(u.hp,amount);u.hp-=n;emit('hand.guardHit',{effectId:e.id,instanceId:u.id,spellId:HAND,actorId:e.ownerId,recipientId:targetId,absorbed:n,points:u.hp});if(!u.hp){e.units=e.units.filter(v=>v.id!==u.id);emit('construct.destroyed',{effectId:e.id,instanceId:u.id,spellId:HAND,actorId:e.ownerId,reason:'shield-depleted'});if(!e.units.length)end(s,e,'shield-depleted',emit);}return {remaining:amount-n,absorbed:n};}
-function options(s,r){const {e,u}=group(s,r);if(e.spellId===SUN)return ['observe',...require('./burning_eye').options(e.fusionRank)];if(eye(e.spellId))return ['observe'];if(e.spellId===HAND)return ['strike','push','grip','guard','manipulate'];return [e.splitRank?'spaltung':'strike',...(e.rank>=4?[weapons[u.form]]:[])];}
+function options(s,r){const {e,u}=group(s,r);if(e.spellId===SUN)return ['observe',...require('./burning_eye').options(e.fusionRank)];if(eye(e.spellId))return ['observe'];if(e.spellId===HAND)return ['strike','push','grip','guard','manipulate'];return [e.splitRank?'spaltung':'strike',...(specials.ready(s,e)?[weapons[u.form]]:[])];}
 // Plan/consume a host action only after the actual action has been validated and executed by the host.
 // No raw damage or object mutation is accepted here; host must use canonical damage/structure/manipulation paths.
-function confirmAction(state,r){return m.transact(state,r,'construct-action',['actorId','effectId','unitId','action','actionSeq','hostCheck'],(s,r,emit)=>{const {e,u,a}=group(s,r);ok(!eye(e.spellId)&&r.action!=='spaltung'&&options(s,r).includes(r.action)&&r.hostCheck?.authorized===true&&int(r.actionSeq,1,s.chronicle.entries.length),'CONSTRUCT_ACTION_FORBIDDEN');const row=s.chronicle.entries[r.actionSeq-1];ok(row.type==='action.resolved'&&row.actorId===e.ownerId&&row.effectId===e.id&&row.instanceId===u.id&&row.abilityId===r.action&&row.outcome==='performed'&&row.round===s.chronicle.round,'CONSTRUCT_ACTION_EVIDENCE_REQUIRED');spend(s,e,a,emit);emit('construct.actionConfirmed',{effectId:e.id,instanceId:u.id,spellId:e.spellId,actorId:e.ownerId,abilityId:r.action,outcome:'performed'});});}
+function confirmAction(state,r){return m.transact(state,r,'construct-action',['actorId','effectId','unitId','action','actionSeq','hostCheck'],(s,r,emit)=>{const {e,u,a}=group(s,r);ok(!eye(e.spellId)&&r.action!=='spaltung'&&r.action!==weapons[u.form]&&options(s,r).includes(r.action)&&r.hostCheck?.authorized===true&&int(r.actionSeq,1,s.chronicle.entries.length),'CONSTRUCT_ACTION_FORBIDDEN');const row=s.chronicle.entries[r.actionSeq-1];ok(row.type==='action.resolved'&&row.actorId===e.ownerId&&row.effectId===e.id&&row.instanceId===u.id&&row.abilityId===r.action&&row.outcome==='performed'&&row.round===s.chronicle.round,'CONSTRUCT_ACTION_EVIDENCE_REQUIRED');spend(s,e,a,emit);emit('construct.actionConfirmed',{effectId:e.id,instanceId:u.id,spellId:e.spellId,actorId:e.ownerId,abilityId:r.action,outcome:'performed'});});}
 // Eye observation uses host visibility, no invented observations, no public event/sample storage.
 function observe(s,r){const {e,u}=group(s,r);const h=r.hostCheck;ok(eye(e.spellId)&&h?.authorized===true&&Array.isArray(h.observations)&&h.observations.length<=128,'EYE_HOST_REQUIRED');return h.observations.filter(v=>v&&v.visible===true&&v.authorized===true&&point(s,v.position)&&dist(u.position,v.position)<=5&&!z.contains(s,v.position)&&['visual','sound','mana'].includes(v.channel)&&(v.channel!=='sound'||e.rank>=3)&&(v.channel!=='mana'||e.rank>=4)&&(v.channel!=='visual'||v.lit===true||e.rank>=2)&&typeof v.description==='string'&&v.description.length<=300).map(v=>({channel:v.channel,position:xy(v.position),description:v.description}));}
 // Caller supplies viewer-specific host evidence. Never expose the observation stream.
@@ -101,18 +101,13 @@ function special(state,r){return m.transact(state,r,'construct-special',['actorI
  const {e,u,a}=group(s,q),h=q.hostCheck;
  ok(e.spellId===WEAPON&&e.rank>=4&&!e.splitRank&&weapons[u.form]===q.specialId&&h?.authorized===true&&h.geometryConfirmed===true&&h.form===u.form&&
  Array.isArray(q.hits)&&q.hits.length>=1&&q.hits.length<=32&&new Set(q.hits.map(v=>v.targetId)).size===q.hits.length,'SPECIAL_DENIED');
- if(!['sword','greatsword','spear','bow','crossbow','scythe'].includes(u.form))ok(q.hits.length===1,'SINGLE_TARGET_REQUIRED');
+ const {powers,p}=specials.plan(s,e,u,q);
  spend(s,e,a,emit);
  const hits=[];
- for(const hit of q.hits){
-  ok(hit&&id(hit.targetId)&&int(hit.hostCheck?.powerPercent,1,100)&&hit.hostCheck?.specialConfirmed===true,'UNVERIFIED_SPECIAL');
-  const result=resolveStrike(s,{...q,targetId:hit.targetId,path:hit.path,hostCheck:hit.hostCheck},emit,hit.hostCheck.powerPercent,'s'+hits.length);
-  hits.push(result);
-  const item=hit.hostCheck.equipment;
-  if(item){
-   ok(result.outcome==='resolved'&&item.committed===true&&id(item.objectId)&&int(item.before)&&int(item.after,0,item.before)&&item.after<item.before&&item.targetId===hit.targetId,'INVALID_EQUIPMENT_RESULT');
-   emit('equipment.changed',{actorId:e.ownerId,targetId:hit.targetId,objectId:item.objectId,abilityId:q.specialId,amount:item.before-item.after,remaining:item.after,hidden:item.visible!==true});
-  }
+ for(const [i,hit] of q.hits.entries()){
+  const result=resolveStrike(s,{...q,targetId:hit.targetId,path:hit.path,hostCheck:hit.hostCheck},emit,powers[i],'s'+i);
+  specials.follow(s,e,u,hit,result,p,emit);
+  hits.push({...result,powerPercent:powers[i]});
  }
- return {hits};
+ return {hits,readyRound:s.specialReady[e.ownerId],manaSpent:0,actionsSpent:1};
 });}

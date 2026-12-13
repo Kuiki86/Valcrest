@@ -99,4 +99,14 @@ test('dispel cancels further focus',()=>{
  const s=eye(),v=good(e.transition,s,{id:'dispel',kind:'dispel',effectId:'construct-c0',succeeded:true,expectedRevision:s.revision});
  bad(b.focus,v,focus(v));
 });
+test('wrong or absent world effect cannot confirm eye focus',()=>{
+ for(const action of ['kindle','illuminate']){
+  const s=env(),q=focus(s,action);s.environmentArena.tiles.push(point(3,2));
+  const v=b.focus(s,q,{isPublic:()=>true,elements:{apply(a){a.zones.push({...point(3,2),type:'light',duration:1});return {state:a,events:[]};}}});
+  A.equal(v.ok,false);A.equal(v.code,'FOCUS_EFFECT_MISSING');A.equal(v.state,s);A.equal(v.events.length,0);
+  const w=b.focus(s,q,host);A.ok(w.ok,w.code);
+  const arena=JSON.parse(JSON.stringify(w.state)).environmentArena;
+  A.equal(action==='kindle'?arena.objects[0].state:arena.zones[0].type,action==='kindle'?'burning':'light');
+ }
+});
 console.log(n+' burning eye groups passed');

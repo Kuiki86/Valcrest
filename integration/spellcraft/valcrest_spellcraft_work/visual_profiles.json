@@ -452,57 +452,101 @@
       "sword": {
         "id": "vfx-010-sword-arcane",
         "palette": "violet-blue",
-        "impact": "narrow-energy-blade-arcane-runes"
+        "impact": "narrow-energy-blade-arcane-runes",
+        "special": {
+          "id": "rundumschlag",
+          "motif": "orbiting-rune-ring"
+        }
       },
       "greatsword": {
         "id": "vfx-010-greatsword-arcane",
         "palette": "violet-blue",
-        "impact": "broad-heavy-energy-blade-arcane-runes"
+        "impact": "broad-heavy-energy-blade-arcane-runes",
+        "special": {
+          "id": "spaltender-hieb",
+          "motif": "twin-cleaving-wave"
+        }
       },
       "dagger": {
         "id": "vfx-010-dagger-arcane",
         "palette": "violet-blue",
-        "impact": "short-precision-blade-arcane-runes"
+        "impact": "short-precision-blade-arcane-runes",
+        "special": {
+          "id": "praezisionsstich",
+          "motif": "pinpoint-star"
+        }
       },
       "axe": {
         "id": "vfx-010-axe-arcane",
         "palette": "violet-blue",
-        "impact": "crescent-axe-head-arcane-runes"
+        "impact": "crescent-axe-head-arcane-runes",
+        "special": {
+          "id": "ruestungsspalt",
+          "motif": "fractured-hex-plates"
+        }
       },
       "hammer": {
         "id": "vfx-010-hammer-arcane",
         "palette": "violet-blue",
-        "impact": "heavy-hammer-head-arcane-runes"
+        "impact": "heavy-hammer-head-arcane-runes",
+        "special": {
+          "id": "wuchtschlag",
+          "motif": "outward-shock-rings"
+        }
       },
       "spear": {
         "id": "vfx-010-spear-arcane",
         "palette": "violet-blue",
-        "impact": "long-spear-trail-arcane-runes"
+        "impact": "long-spear-trail-arcane-runes",
+        "special": {
+          "id": "durchstoss",
+          "motif": "lance-afterimage"
+        }
       },
       "mace": {
         "id": "vfx-010-mace-arcane",
         "palette": "violet-blue",
-        "impact": "spiked-mace-head-arcane-runes"
+        "impact": "spiked-mace-head-arcane-runes",
+        "special": {
+          "id": "erschuetterung",
+          "motif": "pulsing-stone-halo"
+        }
       },
       "bow": {
         "id": "vfx-010-bow-arcane",
         "palette": "violet-blue",
-        "impact": "arc-shaped-energy-bow-arcane-runes"
+        "impact": "arc-shaped-energy-bow-arcane-runes",
+        "special": {
+          "id": "faecherpfeile",
+          "motif": "three-comet-fan"
+        }
       },
       "crossbow": {
         "id": "vfx-010-crossbow-arcane",
         "palette": "violet-blue",
-        "impact": "crossbow-frame-and-bolt-arcane-runes"
+        "impact": "crossbow-frame-and-bolt-arcane-runes",
+        "special": {
+          "id": "durchschlagsbolzen",
+          "motif": "piercing-bolt-trail"
+        }
       },
       "scythe": {
         "id": "vfx-010-scythe-arcane",
         "palette": "violet-blue",
-        "impact": "sweeping-curved-scythe-arcane-runes"
+        "impact": "sweeping-curved-scythe-arcane-runes",
+        "special": {
+          "id": "sensenbogen",
+          "motif": "waning-moon-sweep"
+        }
       },
       "chain": {
         "id": "vfx-010-chain-arcane",
         "palette": "violet-blue",
-        "impact": "segmented-energy-chain-arcane-runes"
+        "impact": "segmented-energy-chain-arcane-runes",
+        "special": {
+          "id": "fesselzug",
+          "motif": "inward-linked-spiral"
+        }
       }
     }
   },

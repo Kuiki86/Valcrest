@@ -20,7 +20,7 @@ function corrosionPreview({itemId,baseAC,durability,maximum,level,remaining,mate
  ok(id(itemId)&&int(baseAC,0,10000)&&int(maximum,1,10000000)&&int(durability,0,maximum)&&
  int(level,1,5)&&int(remaining,0,3)&&typeof materialAllowed==='boolean'&&typeof immune==='boolean','INVALID_EQUIPMENT_PREVIEW');
  const applies=remaining>0&&materialAllowed&&!immune&&durability>0;
- const loss=applies?Math.min(durability,Math.ceil(maximum*level*2/100)):0;
+ const loss=applies?require('./equipment_engine').loss({durability,maximum,material:'normal',corrosion:{level}}):0;
  return {itemId,active:false,loss,after:durability-loss,temporaryPenalty:applies?level:0,
   projectedAC:applies?Math.max(0,baseAC-level):baseAC,
   needsHostRecalculation:durability-loss===0,remaining:Math.max(0,remaining-1)};

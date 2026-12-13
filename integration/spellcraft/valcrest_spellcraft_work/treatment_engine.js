@@ -17,11 +17,26 @@ function heal(s,r){return m.transact(s,r,'treatment-heal',['actorId','targetId',
 function applyHeal(s,targetId,amount,emit,context={}){const a=require('./combatant').get(s,targetId);ok(a&&int(a.maxHp,1)&&int(a.hp,1,a.maxHp)&&!require('./temporal_engine').isStased(s,targetId),'HEAL_TARGET_UNAVAILABLE');const healing=require('./vitality_engine').healAmount(a.hp,a.maxHp,amount);a.hp+=healing;emit('heal.applied',{...context,recipientId:targetId,healing,hpAfter:a.hp});return {healing};}
 module.exports={applyHeal,HEAL,CURSE,VITAL,rules,validateWorld,begin,finish,interrupt,heal};
 
-// A paid host treatment resolves only the status and cast instance it targeted.
-module.exports.cleanse=(state,r)=>require('./modular_transaction').transact(state,r,'cleanse',['targetId','status','castId','hostCheck'],(s,q,emit)=>{
- const h=q.hostCheck,entry=s.creatureStatuses?.[q.targetId]?.[q.status];
- const path={seuchenfluch:'dispel',poisoned:'antidote',diseased:'treat'};
- require('./modular_transaction').ok(Object.hasOwn(path,q.status)&&entry&&entry.castId===q.castId&&h?.authorized===true&&h.paid===true&&h.success===true&&h.method===path[q.status]&&h.targetId===q.targetId,'CLEANSE_DENIED');
- require('./creature_ability').remove(s,q.targetId,q.status,h.method,emit);
- return {removed:q.status};
-});
+// Cost and learned profile are confirmed by the host. Select exact active instances only.
+const paths=Object.freeze({poisoned:'antidote',diseased:'treat',seuchenfluch:'dispel',
+ cursed:'dispel',powerfulCurse:'dispel',magicalInfection:'purify'});
+function cleanse(state,r){
+ return m.transact(state,r,'cleanse',['targetId','status','castId','instances','hostCheck'],(s,q,emit)=>{
+  const h=q.hostCheck,multi=q.instances!=null;
+  ok(id(q.targetId)&&h?.authorized===true&&h.paid===true&&h.success===true&&h.targetId===q.targetId,'CLEANSE_DENIED');
+  const list=multi?q.instances:[{status:q.status,castId:q.castId}];
+  if(multi)ok(q.status==null&&q.castId==null&&Array.isArray(list)&&list.length>=2&&list.length<=Object.keys(paths).length&&
+   h.method==='combined'&&h.profileConfirmed===true&&id(h.profileId)&&Array.isArray(h.methods)&&
+   h.methods.every(k=>Object.values(paths).includes(k))&&new Set(list.map(v=>v.status)).size===list.length,'PROFILE_REQUIRED');
+  for(const {status,castId} of list){
+   const entry=s.creatureStatuses?.[q.targetId]?.[status];
+   ok(own(paths,status)&&id(castId)&&entry?.castId===castId&&
+    (multi?h.methods.includes(paths[status]):h.method===paths[status]),'CLEANSE_DENIED');
+   if(status==='powerfulCurse'||entry.powerful===true)ok(paths[status]==='dispel'&&h.curseBreakConfirmed===true,'CURSE_BREAK_REQUIRED');
+  }
+  for(const {status} of list)require('./creature_ability').remove(s,q.targetId,status,paths[status],emit);
+  return {removed:multi?list.map(v=>v.status):q.status};
+ });
+}
+module.exports.cleanse=cleanse;
+module.exports.paths=paths;
