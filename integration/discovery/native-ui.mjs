@@ -4,9 +4,9 @@ const names={fusion:'Fusion',core:'Zauberkern',variant:'Variante',tactic:'Kampft
 const actions={classify:'Einordnen',startResearch:'Forschung beginnen',researchComplete:'Forschungsabschlüsse prüfen',balanceComplete:'Balancing prüfen',simulationComplete:'Simulation prüfen',review:'Qualitätsprüfung',queueProposal:'Vorschlag vorbereiten',grantExperiment:'Persönliche Freigabe prüfen',reopenInnovation:'Erneut erforschen',finalizeMigration:'Offizielle Integration abgleichen'};
 // Mount in a native modal/view with a host-backed read service and command API.
 // No direct network, localStorage, fake proofs, credentials or HTML rendering.
-export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,onClose}){
+export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,onClose,showHeading=true}){
  if(!root||typeof root.replaceChildren!=='function'||![readScreen,execute,newId].every(f=>typeof f==='function'))throw Error('NATIVE_UI_PORTS');
- const document=root.ownerDocument;let screen=null,selected=null,busy=false,closed=false;
+ const document=root.ownerDocument;let screen=null,selected=null,busy=false,closed=false,readSequence=0;
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);return n;};
  const add=(parent,tag,text)=>{const n=el(tag,text);parent.append(n);return n;};
  const message=el('p');message.setAttribute('role','status');
@@ -14,7 +14,17 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
  const options=(parent,label,items)=>{const wrap=add(parent,'label',label+' '),s=add(wrap,'select');for(const x of items){const o=add(s,'option',x.label);o.value=x.value;}return s;};
  const field=(parent,label,tag='input')=>{const wrap=add(parent,'label',label+' ');return add(wrap,tag);};
  const announce=text=>{message.textContent=text;};
- async function refresh(){if(closed)return;screen=await readScreen();if(!screen||!Array.isArray(screen.records)||!Array.isArray(screen.schools))throw Error('SCREEN_UNAVAILABLE');if(selected&&!screen.records.some(r=>r.id===selected))selected=null;draw();}
+ async function refresh(){
+  if(closed)return;
+  const sequence=++readSequence;
+  try{
+   const next=await readScreen();
+   if(closed||sequence!==readSequence)return;
+   if(!next||!Array.isArray(next.records)||!Array.isArray(next.schools))throw Error('SCREEN_UNAVAILABLE');
+   if(screen?.runId!==next.runId||selected&&!next.records.some(r=>r.id===selected))selected=null;
+   screen=next;draw();
+  }catch(error){if(!closed&&sequence===readSequence){screen=null;selected=null;draw();announce('Entdeckungsansicht derzeit nicht verfügbar.');}throw error;}
+ }
  async function run(fn){
   if(busy||closed)return;busy=true;draw();
   try{await fn();if(!closed){await refresh();announce('Aktueller Spielstand geladen.');}}
@@ -26,14 +36,14 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
   await execute(command);
  }
  function draw(){
-  if(closed)return;root.replaceChildren();const h=add(root,'h2','Liber Inventorum');h.setAttribute('tabindex','-1');
+  if(closed)return;root.replaceChildren();if(showHeading){const h=add(root,'h2','Liber Inventorum');h.setAttribute('tabindex','-1');}
   if(onClose)button(root,'Schließen',()=>{closed=true;root.replaceChildren();onClose();});
   if(!screen){add(root,'p','Entdeckungen werden geladen.');root.append(message);return;}
   if(!screen.hostReady)add(root,'p','Nur Leseansicht: Die autoritative Discovery-Anbindung ist noch nicht verfügbar.');
   button(root,'Aktualisieren',()=>run(async()=>{}));
   const list=add(root,'section');add(list,'h3','Meine Entdeckungen');
   for(const r of screen.records)button(list,r.title+' · '+r.stageLabel,()=>{selected=r.id;draw();});
-  if(screen.canCreate){
+  if(screen.hostReady===true&&screen.canCreate){
    const details=add(root,'details');add(details,'summary','Neue Entdeckung');
    const title=field(details,'Name'),intent=field(details,'Wirkungsidee','textarea'),kind=options(details,'Art',kinds.map(k=>({value:k,label:names[k]??k})));
    const school=options(details,'Hauptschule',[{value:'',label:'Noch offen'},...screen.schools.map(s=>({value:s.id,label:s.name}))]);
@@ -45,13 +55,13 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
    const panel=add(root,'article');add(panel,'h3',r.title);add(panel,'p',r.intent);
    add(panel,'p',(r.schoolName??'Schule offen')+' · '+r.stageLabel);
    if(r.stale)add(panel,'p','Katalog geändert: erneute Prüfung erforderlich.');
-   if(r.experimental)add(panel,'p','Persönlich experimentell freigegeben.');
+   if(screen.hostReady===true&&r.experimental)add(panel,'p','Persönlich experimentell freigegeben.');
    if(r.mentorNames.length)add(panel,'p','Lehrmeister: '+r.mentorNames.join(', '));
    if(r.masteryReserve)add(panel,'p','Meisterschaftsreserve: '+r.masteryReserve.remainingRanks);
    if(r.quality){add(panel,'h4','Qualität: '+r.quality.score+'/100');for(const c of r.quality.criteria)add(panel,'p',c.key+': '+(c.points??'–')+'/'+c.weight);for(const g of r.quality.checks)add(panel,'p',g.key+': '+g.status);}
-   if(r.questions.length){add(panel,'h4','Offene Forschungsfragen');for(const q of r.questions){add(panel,'p',q.reason);if(r.actions.includes('answer')&&q.choices.length){const select=options(panel,'Antwort',q.choices.map(c=>({value:c.id,label:c.label})));button(panel,'Antwort bestätigen',()=>{const answer={field:q.field,choiceId:select.value};return run(()=>submit('answer',r.id,{answer}));});}}}
+   if(r.questions.length){add(panel,'h4','Offene Forschungsfragen');for(const q of r.questions){add(panel,'p',q.reason);if(screen.hostReady===true&&r.actions.includes('answer')&&q.choices.length){const select=options(panel,'Antwort',q.choices.map(c=>({value:c.id,label:c.label})));button(panel,'Antwort bestätigen',()=>{const answer={field:q.field,choiceId:select.value};return run(()=>submit('answer',r.id,{answer}));});}}}
    if(r.research){add(panel,'h4','Forschungswerkstatt');for(const t of r.research.tasks){add(panel,'p',[t.disciplineId,t.taskId,t.mentorName,t.status].filter(Boolean).join(' · '));if(openResearch&&screen.hostReady&&r.stage==='researching'&&t.status==='available')button(panel,'Aufgabe öffnen',()=>run(()=>openResearch({requestId:newId(),discoveryId:r.id,planId:r.research.planId,assignmentId:t.assignmentId,expectedSaveRevision:screen.saveRevision,expectedRunId:screen.runId})));}}
-   for(const a of r.actions)if(actions[a])button(panel,actions[a],()=>run(()=>submit(a,r.id)));
+   for(const a of screen.hostReady===true?r.actions:[])if(actions[a])button(panel,actions[a],()=>run(()=>submit(a,r.id)));
   }
   root.append(message);
  }

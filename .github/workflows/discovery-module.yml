@@ -56,3 +56,14 @@ jobs:
           node --test integration/discovery/*.test.mjs
           bash integration/spellcraft/verify.sh
           node --test integration/discovery/native-ledger.host.mjs
+      - name: Native host browser smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-discovery-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node integration/discovery/host-modal.browser.cjs

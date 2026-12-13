@@ -61,3 +61,56 @@ test('outbox and mastery events use the same native ledger',()=>{
  A.equal(second.persist.ledger.at(-1).r.kind,'mastery-release');
  A.equal(second.persist.revision,base.persist.revision+2);
 });
+
+test('native D05 migration and reserve release share one real ledger transaction per commit',async()=>{
+ const {default:fixtures}=await import('../spellcraft/ports/fixtures.cjs');
+ const {default:catalog}=await import('../spellcraft/ports/catalog.js');
+ const {default:native}=await import('../spellcraft/ports/native.js');
+ const discovery=Object.assign({},...await Promise.all(['inventorum','mastery','integration','revocation','spellcraft-bridge','workflow','save-adapter'].map(x=>import('./'+x+'.mjs'))));
+ const {effect,hostContext}=fixtures,x=hostContext(),base=baseSave('novize');
+ const runId=base.persist.run_id;
+ x.revision=base.persist.revision;
+ x.save={...base,combat:null,spellcraft:x.save.spellcraft};
+ Object.assign(x.save.spellcraft.experimental.trial,{rank:4,lineageId:'line1',progress:{scaleId:'original',xp:37}});
+ function map(cap){
+  const target=catalog.spellSnapshot().entries.find(p=>p.id===effect);
+  const digest=catalog.hash({...target,maxRank:cap}),catalogRevision=cap===4?catalog.revision:'previous';
+  Object.assign(x.deployment,{digest,maxRank:cap,catalogRevision,runtimeRevision:catalog.revision});
+  Object.assign(x.approval,{officialDigest:digest,catalogRevision,compatible:true,masteryMappingDecisionId:'map'+cap});
+  x.mapping={...x.approval,decisionId:'map'+cap,lineageId:'line1',kind:'same-scale',compatibleRank:cap};
+ }
+ map(3);
+ const approved=discovery.recordApproval({stage:'submitted',id:'trial',ownerId:'hero',revision:3},
+  {expectedRevision:3,developerDecision:{...x.approval,action:'approve',decisionId:'review',experimentalRevision:3},official:x.deployment});
+ Object.assign(approved,{schemaVersion:1,catalogRevision:'previous',draft:{kind:'core',title:'Test',intent:'Testidee',primarySchoolId:'water',schoolKind:'magic'}});
+ x.save.discovery={schemaVersion:1,ownerId:'hero',runId,records:[approved],receipts:[],proposals:[]};
+ const before=structuredClone(x.save),firstRevision=x.revision;
+ let commits=0,fail=true;
+ const services={discovery,authenticate:async s=>s,load:async()=>({verified:true,ownerId:'hero',runId,
+  revision:x.revision,epoch:x.epoch,save:structuredClone(x.save)}),
+  resolveEvidence:async()=>({mapping:x.mapping,approval:x.approval,deployment:x.deployment}),
+  sealNativeSave:(save,row)=>sealer(x.save)(save,row),
+  compareAndSwap:async row=>{
+   if(fail||row.expectedRevision!==x.revision||row.epoch!==x.epoch||row.runId!==runId)return false;
+   commits++;x.save=JSON.parse(JSON.stringify(row.save));x.revision=row.revision;return true;
+  }};
+ const req={kind:'migrate',requestId:'import',discoveryId:'trial',expectedRevision:firstRevision,expectedRunId:runId};
+ const api=native.createNativeProgression(services);
+ await A.rejects(api.transact('hero',req),/CAS_CONFLICT/);A.deepEqual(x.save,before);
+ fail=false;
+ const imported=await api.transact('hero',req);
+ A.equal(x.save.discovery.records[0].stage,'integrated');
+ A.equal(x.save.spellcraft.masteryReserves.trial.remainingRanks,1);
+ A.deepEqual(x.save.spellcraft.masteryReserves.trial.sourceProgress,{scaleId:'original',xp:37});
+ A.equal(x.save.persist.ledger.at(-1).r.kind,'discovery');
+ A.equal(x.save.persist.revision,firstRevision+1);
+ const replay=await native.createNativeProgression(services).transact('hero',req);
+ A.equal(replay.replayed,true);A.deepEqual(replay.receipt,imported.receipt);A.equal(commits,1);
+ map(4);x.epoch++;
+ const release={kind:'release',requestId:'extend',discoveryId:'trial',expectedRevision:x.revision,expectedReserveRevision:0,expectedRunId:runId};
+ const restored=await native.createNativeProgression(services).transact('hero',release);
+ A.equal(restored.receipt.rank,4);A.equal(x.save.spellcraft.masteryReserves.trial.remainingRanks,0);
+ A.equal(x.save.persist.ledger.at(-1).r.kind,'mastery-release');
+ A.equal(x.save.persist.revision,firstRevision+2);A.equal(commits,2);
+ A.equal(x.save.discovery.receipts.length,1);A.deepEqual(x.save.hero,before.hero);
+});
