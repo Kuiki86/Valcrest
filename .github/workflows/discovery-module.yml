@@ -60,6 +60,13 @@ jobs:
           bash integration/spellcraft/verify.sh
           node --test integration/discovery/control-protection.host.mjs integration/discovery/committed-turn.host.mjs integration/discovery/host-runtime.host.mjs integration/discovery/research-completion.host.mjs
           node --test integration/discovery/native-ledger.host.mjs
+          DISCOVERY_CATALOG_REPORT="$RUNNER_TEMP/discovery-catalog-audit.json" node --test integration/discovery/catalog-source.host.mjs
+      - name: Catalog integration audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovery-catalog-audit
+          path: ${{ runner.temp }}/discovery-catalog-audit.json
+          if-no-files-found: error
       - name: Native host browser smoke
         shell: bash
         run: |

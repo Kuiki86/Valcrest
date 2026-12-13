@@ -3,7 +3,7 @@ import A from 'node:assert/strict';
 import {inspectSharedCatalog,createDiscoveryRuntime} from './host-runtime.mjs';
 function fixture({complete=false,typed=true}={}){
  const op={capabilityId:'cap',operationId:'damage',parameterProfileId:'p1',targetId:'actor'};
- const snapshot={version:'1',sourceRevision:'r1',complete,schools:[{id:'arc',kind:'magic',assetId:'fx_arc',mentorIds:[]}],capabilities:[{id:'cap',status:'prototype',operations:['damage'],parameterProfileIds:['p1']}]};
+ const snapshot={version:'1',sourceRevision:'r1',complete,schools:[{id:'arc',kind:'magic',assetId:'fx_arc',mentorIds:[]}],capabilities:[{id:'cap',status:'prototype',modes:['combat'],operations:['damage'],parameterProfileIds:['p1']}]};
  const spells={sourceRevision:'r1',revision:'r1',complete,entries:[{id:'p1',revision:'r1',live:false,draft:typed?{coreRoles:['a','b'],profile:{trigger:'cast',target:'actor',operations:[op],contexts:['combat']}}:null}]};
  return {snapshot,spells,shared:{snapshot:()=>snapshot,spellSnapshot:()=>spells}};
 }

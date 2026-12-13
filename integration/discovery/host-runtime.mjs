@@ -1,5 +1,5 @@
 // Server-only composition. Never import this module from the browser bundle.
-import {createRegistry} from './registry.mjs';
+import {inspectSharedCatalog} from './catalog-audit.mjs';
 import {publicPayloadDigest,verifyPublicPreview} from './proposal-consent.mjs';
 import {createNativeSavePorts,createNativeOutboxPorts} from './save-adapter.mjs';
 import {createDiscoveryService} from './workflow.mjs';
@@ -10,41 +10,12 @@ import * as research from './research-launch.mjs';
 import {createResearchCompletionService} from './research-completion.mjs';
 import {createIssueTransport,deliverQueued} from './gateway.mjs';
 import {createIssueLookup,createOutboxRecovery} from './outbox-recovery.mjs';
-import {fingerprint} from './discovery.mjs';
 import {createAdminReviewService} from './admin-review.mjs';
 const check=(x,c)=>{if(!x)throw Error(c);};
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const copy=x=>structuredClone(x);
 function funcs(x,keys){check(x&&keys.every(k=>typeof x[k]==='function'),'RUNTIME_PORTS');}
-// No catalog promotion by Discovery. Typed local profiles and actual live
-// capabilities are counted separately; incompleteness can never mean novelty.
-export function inspectSharedCatalog(shared){
- funcs(shared,['snapshot','spellSnapshot']);
- const raw=copy(shared.snapshot()),spells=copy(shared.spellSnapshot()),registry=createRegistry(raw);
- check(spells?.revision===raw.sourceRevision&&spells.sourceRevision===raw.sourceRevision&&
-  typeof spells.complete==='boolean'&&Array.isArray(spells.entries),'CATALOG_REVISION');
- const caps=new Map(raw.capabilities.map(x=>[x.id,x])),seen=new Set(),typed=[],untyped=[],unmapped=[];
- for(const p of spells.entries){
-  check(id(p?.id)&&!seen.has(p.id)&&p.revision===raw.sourceRevision,'CATALOG_ENTRY');seen.add(p.id);
-  if(!p.draft||!fingerprint(p.draft)){untyped.push(p.id);continue;}
-  typed.push(p.id);
-  for(const o of p.draft.profile.operations){
-   const cap=caps.get(o.capabilityId);
-   if(!cap||!Array.isArray(cap.operations)||!cap.operations.includes(o.operationId)||
-     !Array.isArray(cap.parameterProfileIds)||!cap.parameterProfileIds.includes(o.parameterProfileId))unmapped.push({effectId:p.id,capabilityId:o.capabilityId});
-  }
- }
- const ready=raw.complete===true&&spells.complete===true&&untyped.length===0&&unmapped.length===0;
- // Preserve explicit incomplete state in all projections, even if a future
- // provider accidentally sets one completeness flag without a full mapping.
- const authoritativeRegistry=ready?registry:createRegistry({...raw,complete:false});
- const spellCatalog={...spells,complete:ready};
- const audit=Object.freeze({sourceRevision:raw.sourceRevision,version:raw.version,complete:ready,
-  total:seen.size,typed:typed.length,untyped:untyped.length,live:spells.entries.filter(p=>p.live===true).length,
-  capabilityCount:caps.size,implementedCapabilities:raw.capabilities.filter(c=>c.status==='implemented').length,
-  unmapped:copy(unmapped),untypedIds:[...untyped]});
- return {registry:authoritativeRegistry,spellCatalog,audit};
-}
+export {inspectSharedCatalog} from './catalog-audit.mjs';
 // Deployment must explicitly provide actual backend ports. No localStorage,
 // browser-supplied evidence, synthetic catalog upgrade or implicit transport.
 export function createDiscoveryRuntime({enabled=false,sharedCatalog,backend,createWorkshop,sharedTrials,verifyResearchCompletion,github}){
