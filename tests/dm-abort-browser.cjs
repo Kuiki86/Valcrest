@@ -18,11 +18,21 @@ async function run(browser,replies,probe,pre){
  await p.addInitScript(()=>{localStorage.setItem('valcrest-dm',JSON.stringify({prov:'gemini',key:'AIzaTEST',models:{quick:'gemini-3.5-flash-lite',default:'gemini-3.5-flash-lite',complex:'gemini-3.5-flash-lite'}}))});
  await p.goto("http://127.0.0.1:8765/index.html");
  await p.waitForFunction(()=>typeof newGame==='function');
- await p.evaluate(()=>{tutOpen=()=>{};newGame({name:'Mira',gender:'w',origin:'gosse',st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});try{closeModal()}catch(e){}});
+ // Die automatische Eröffnung würde die erste simulierte Antwort vor der eigentlichen Aktion verbrauchen.
+ await p.evaluate(()=>{
+  tutOpen=()=>{};
+  const startTurn=dm;
+  dm=()=>{};
+  try{
+   newGame({name:'Mira',gender:'w',origin:'gosse',st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
+  }finally{dm=startTurn}
+  closeModal();
+ });
+ assert.equal(reqs.length,0,'Die Testaktion muss die erste Anfrage auslösen');
  if(pre)await pre(p);
  await p.evaluate(()=>{dm({kind:'free',say:'Nach dem Runentest fragen.',text:'Die Heldin fragt nach dem Runentest.'})});
  const out=await probe(p,reqs);
- const fin=await p.evaluate(()=>{const e=S.log.slice(-1)[0]||{};return {busy:!!U.busy,live:!!e.live,text:e.text||'',err:e.err||'',opts:(S.opts||[]).map(o=>o.t||o.text)}});
+ const fin=await p.evaluate(()=>{const e=[...S.log].reverse().find(row=>row.who==='dm')||{};return {busy:!!U.busy,live:!!e.live,text:e.text||'',err:e.err||'',opts:(S.opts||[]).map(o=>o.t||o.text)}});
  assert.deepEqual(errs,[]);await ctx.close();return {fin,reqs,out};
 }
 (async()=>{
@@ -55,6 +65,21 @@ async function run(browser,replies,probe,pre){
   assert.equal(r.out,'en');assert.ok(r.reqs[0].includes('OUTPUT LANGUAGE: ENGLISH'),'Sprachblock im Prompt');
   r=await run(browser,[{text:FULL}],async p=>{await p.waitForFunction(()=>!U.busy,null,{timeout:30000})});
   assert.ok(!r.reqs[0].includes('OUTPUT LANGUAGE'),'Standard bleibt Deutsch');
+  // Recurring scene jumps after the single correction never become story text.
+  const jumped=JSON.stringify({...GOOD,absicht:'Zur Übungsarena wechseln.',narration:'Die Übungsarena öffnet sich vor dir.'});
+  r=await run(browser,[{text:jumped}],async p=>{await p.waitForFunction(()=>!U.busy,null,{timeout:30000})},async p=>{
+   await p.evaluate(async()=>{await srtIndex();S.srt={on:1,fam:'HN',cur:'HN01-S03',done:[]}});
+  });
+  assert.equal(r.reqs.length,2);
+  assert.doesNotMatch(r.fin.text,/öffnet sich vor dir/);
+  assert.match(r.fin.err,/übersprungen/i);
+  // Repair the quote in the actual DM pipeline while retaining original options.
+  const missingQuote=JSON.stringify({...GOOD,narration:'Nimm die Tafel, ruft er.'});
+  const repairedQuote=JSON.stringify({narration:'„Nimm die Tafel“, ruft er.',options:[{text:'Fremde Option'}]});
+  r=await run(browser,[{text:missingQuote},{text:repairedQuote}],async p=>{await p.waitForFunction(()=>!U.busy,null,{timeout:30000})});
+  assert.equal(r.reqs.length,2);
+  assert.equal(r.fin.text,'„Nimm die Tafel“, ruft er.');
+  assert.deepEqual(r.fin.opts,['Ich nehme die Tafel.']);
   console.log('PASS chromium DM-Abbruch: gelesene Erzählung bleibt, unvollständige wird mit Grund neu versucht; Englisch per Auswahl');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
