@@ -4,9 +4,9 @@ import {createDiscovery} from './discovery.mjs';
 import {createRegistry} from './registry.mjs';
 import {createDiscoveryService} from './workflow.mjs';
 import {enqueue,transition} from './outbox.mjs';
-import {readDiscoveryProjection,projectDiscoveryCommit,readOutboxProjection,projectOutboxCommit,createNativeSavePorts} from './save-adapter.mjs';
+import {readDiscoveryProjection,projectDiscoveryCommit,readOutboxProjection,projectOutboxCommit,projectOutboxResolution,createNativeOutboxPorts,createNativeSavePorts} from './save-adapter.mjs';
 
-export function saveCases({createDiscovery,createRegistry,createDiscoveryService,enqueue,transition,readDiscoveryProjection,projectDiscoveryCommit,readOutboxProjection,projectOutboxCommit,createNativeSavePorts},A){
+export function saveCases({createDiscovery,createRegistry,createDiscoveryService,enqueue,transition,readDiscoveryProjection,projectDiscoveryCommit,readOutboxProjection,projectOutboxCommit,projectOutboxResolution,createNativeOutboxPorts,createNativeSavePorts},A){
  const draft={kind:'core',title:'Test',intent:'Testidee',primarySchoolId:'water',schoolKind:'magic'};
  const state=createDiscovery({discoveryId:'D1',ownerId:'P1',draft,catalogRevision:'r1'});
  const registry=createRegistry({version:'1',sourceRevision:'r1',complete:true,schools:[{id:'water',kind:'magic',assetId:'fx_water',mentorIds:[]}],capabilities:[]});
@@ -22,6 +22,10 @@ export function saveCases({createDiscovery,createRegistry,createDiscoveryService
  const proposal={repository:'Kuiki86/Valcrest',idempotencyKey:'public-1',category:'innovation-proposal',payload:{publicId:'DISC-1',category:'innovation-proposal'}};
  const binding={ownerId:'P1',discoveryId:'D1',discoveryRevision:0,catalogRevision:'r1',publicId:'DISC-1',category:'innovation-proposal',idempotencyKey:'public-1'};
  const queue=()=>{const e=initialized(),s={...state,stage:'researching'};return env(apply(e,nextIntent(e,s,{outbox:enqueue(proposal),privateBinding:binding})),e);};
+ const sending=()=>{const e=queue(),o=readOutboxProjection(e,'public-1'),n=transition(o,{type:'claim',expectedRevision:0,leaseId:'L1'});return env(projectOutboxCommit(e,'public-1',0,n,{sealNativeSave}),e);};
+ const resolution=(e,extra)=>({verified:true,ownerId:'P1',runId:'run1',epoch:e.epoch,idempotencyKey:'public-1',expectedRevision:readOutboxProjection(e,'public-1').revision,...extra});
+ const resolve=(e,extra)=>env(projectOutboxResolution(e,'public-1',resolution(e,extra),{sealNativeSave}),e);
+ const ambiguous=()=>{const e=sending(),o=readOutboxProjection(e,'public-1'),n=transition(o,{type:'result',expectedRevision:o.revision,leaseId:'L1',outcome:'ambiguous'});return env(projectOutboxCommit(e,'public-1',o.revision,n,{sealNativeSave}),e);};
  const read=(e=initialized(),over={})=>readDiscoveryProjection(e,{principalId:'P1',discoveryId:'D1',requestId:'req1',...over});
  const grant={ownerId:'P1',discoveryId:'D1',discoveryRevision:0,catalogRevision:'r1',profileId:'exp1'};
  const installEntitlement=(save,g)=>{save.spellcraft={...save.spellcraft,experimental:{[g.discoveryId]:{ownerId:g.ownerId,profileId:g.profileId,discoveryRevision:g.discoveryRevision,rank:1}}};return save;};
@@ -30,6 +34,11 @@ export function saveCases({createDiscovery,createRegistry,createDiscoveryService
   let current=initial,writes=0,keys=new Set();
   const api=createNativeSavePorts({authenticate:async s=>s==='player'?{actorId:'P1',roles:[]}:s==='admin'?{actorId:'A1',roles:['discovery-admin']}:null,locate:async(actor)=>({verified:true,ownerId:'P1',runId:'run1',principalId:actor.actorId,adminAuthorized:actor.actorId==='A1'}),load:async()=>clone(current),resolveEvidence:async()=>({registry,...evidence}),authorizeWrite:async()=>allow,sealNativeSave,installEntitlement,compareAndSwap:async x=>{if(x.expectedRevision!==current.revision||x.epoch!==current.epoch||x.runId!==current.runId||x.uniqueKey&&keys.has(x.uniqueKey))return false;if(x.uniqueKey)keys.add(x.uniqueKey);current={...current,revision:x.revision,save:clone(x.save)};writes++;return true;}});
   return {api,service:createDiscoveryService(api),current:()=>current,writes:()=>writes};
+ }
+ function workerBackend({initial=queue(),allowed=true,publicAllowed=true,changeEpoch=false}={}){
+  let current=initial,writes=0;
+  const worker=createNativeOutboxPorts({locateOutbox:async key=>({verified:true,key,ownerId:'P1',runId:'run1'}),load:async()=>clone(current),compareAndSwap:async x=>{if(x.expectedRevision!==current.revision||x.epoch!==current.epoch)return false;current={...current,revision:x.revision,save:clone(x.save)};writes++;return true;},sealNativeSave,authorizeWorker:async()=>({verified:allowed,principalId:'WORKER'}),authorizePublic:async x=>{if(changeEpoch)current={...current,epoch:current.epoch+1};return {approved:publicAllowed,leaseId:x.leaseId,publicPayload:x.publicPayload};}});
+  return {worker,current:()=>current,writes:()=>writes};
  }
  const command=(type,over={})=>({type,requestId:'req1',discoveryId:'D1',expectedSaveRevision:7,...over});
  return [
@@ -59,6 +68,22 @@ export function saveCases({createDiscovery,createRegistry,createDiscoveryService
  ['outbox claim in same save',()=>{const e=queue(),o=readOutboxProjection(e,'public-1'),n=transition(o,{type:'claim',expectedRevision:0,leaseId:'L1'}),p=projectOutboxCommit(e,'public-1',0,n,{sealNativeSave});A.equal(readOutboxProjection(env(p,e),'public-1').status,'sending');A.equal(p.save.persist.revision,e.revision+1)}],
  ['outbox payload mutation rejected',()=>{const e=queue(),o=readOutboxProjection(e,'public-1'),n=transition(o,{type:'claim',expectedRevision:0,leaseId:'L1'});n.proposal.payload.publicId='other';A.throws(()=>projectOutboxCommit(e,'public-1',0,n,{sealNativeSave}))}],
  ['outbox wrong revision rejected',()=>{const e=queue(),o=readOutboxProjection(e,'public-1');A.throws(()=>projectOutboxCommit(e,'public-1',2,o,{sealNativeSave}))}],
+ ['queued cancellation persisted',()=>{const e=queue(),n=resolve(e,{type:'cancel'});A.equal(readOutboxProjection(n,'public-1').status,'cancelled');A.equal(read(n).pendingProposal,false)}],
+ ['cannot cancel in-flight write',()=>A.throws(()=>resolve(sending(),{type:'cancel'}))],
+ ['expired lease requires verified expiration',()=>A.throws(()=>resolve(sending(),{type:'lease-expired',leaseId:'L1'}))],
+ ['expired lease moves to reconciliation',()=>A.equal(readOutboxProjection(resolve(sending(),{type:'lease-expired',leaseId:'L1',leaseExpiredVerified:true}),'public-1').status,'reconcile')],
+ ['verified issue marker resolves ambiguous write',()=>A.equal(readOutboxProjection(resolve(ambiguous(),{type:'reconcile',issueNumber:4,markerVerified:true,marker:'<!-- valcrest-discovery:public-1 -->'}),'public-1').issueNumber,4)],
+ ['wrong marker rejected',()=>A.throws(()=>resolve(ambiguous(),{type:'reconcile',issueNumber:4,markerVerified:true,marker:'wrong'}))],
+ ['negative search alone not proof of absence',()=>A.throws(()=>resolve(ambiguous(),{type:'reconcile',definitelyAbsent:true}))],
+ ['verified absence permits retry',()=>A.equal(readOutboxProjection(resolve(ambiguous(),{type:'reconcile',definitelyAbsent:true,authoritativeAbsenceVerified:true}),'public-1').status,'queued')],
+ ['resolution epoch bound',()=>A.throws(()=>resolve(ambiguous(),{type:'reconcile',epoch:9,definitelyAbsent:true,authoritativeAbsenceVerified:true}))],
+ ['worker reads by server index',async()=>A.equal((await workerBackend().worker.read('public-1')).status,'queued')],
+ ['worker claim CAS',async()=>{const b=workerBackend(),o=await b.worker.read('public-1'),n=transition(o,{type:'claim',expectedRevision:0,leaseId:'L1'});A.equal(await b.worker.commit('public-1',0,n),true);A.equal(b.writes(),1)}],
+ ['worker permission required',async()=>{const b=workerBackend({allowed:false}),o=await b.worker.read('public-1'),n=transition(o,{type:'claim',expectedRevision:0,leaseId:'L1'});A.equal(await b.worker.commit('public-1',0,n),false)}],
+ ['public permission bound to active lease',async()=>{const b=workerBackend({initial:sending()}),row=await b.worker.read('public-1');A.equal((await b.worker.authorize({key:'public-1',leaseId:'L1',row})).approved,true);A.equal((await b.worker.authorize({key:'public-1',leaseId:'L2',row})).approved,false)}],
+ ['revoked consent blocks send',async()=>{const b=workerBackend({initial:sending(),publicAllowed:false}),row=await b.worker.read('public-1');A.equal((await b.worker.authorize({key:'public-1',leaseId:'L1',row})).approved,false)}],
+ ['epoch change while reviewing blocks send',async()=>{const b=workerBackend({initial:sending(),changeEpoch:true}),row=await b.worker.read('public-1');A.equal((await b.worker.authorize({key:'public-1',leaseId:'L1',row})).approved,false)}],
+ ['changed payload blocks send',async()=>{const b=workerBackend({initial:sending()}),row=await b.worker.read('public-1');row.proposal.payload.publicId='other';A.equal((await b.worker.authorize({key:'public-1',leaseId:'L1',row})).approved,false)}],
  ['grant without shared host installer blocked',()=>A.throws(()=>apply(base,intent(state,{entitlement:grant})))],
  ['grant installed in shared Spellcraft save only',()=>{const p=apply(base,intent(state,{entitlement:grant}),ports);A.equal(p.save.spellcraft.experimental.D1.rank,1);A.equal(p.save.discovery.entitlements,undefined);A.equal(read(env(p)).entitlementExists,true)}],
  ['bad grant profile rejected',()=>A.throws(()=>apply(base,intent(state,{entitlement:grant}),{sealNativeSave,installEntitlement:s=>s}))],
@@ -72,4 +97,4 @@ export function saveCases({createDiscovery,createRegistry,createDiscoveryService
  ['admin cannot create in foreign save',async()=>{const b=backend();await A.rejects(b.service.execute('admin',command('create',{draft})));A.equal(b.writes(),0)}]
  ];
 }
-for(const [name,fn] of saveCases({createDiscovery,createRegistry,createDiscoveryService,enqueue,transition,readDiscoveryProjection,projectDiscoveryCommit,readOutboxProjection,projectOutboxCommit,createNativeSavePorts},A)) test(name,fn);
+for(const [name,fn] of saveCases({createDiscovery,createRegistry,createDiscoveryService,enqueue,transition,readDiscoveryProjection,projectDiscoveryCommit,readOutboxProjection,projectOutboxCommit,projectOutboxResolution,createNativeOutboxPorts,createNativeSavePorts},A)) test(name,fn);
