@@ -67,6 +67,9 @@ function drawDetail(){
  add(root,'p',s.draft.intent);
  add(root,'p','Grafikreferenz: '+(v.school.assetId??'offen')+' · '+(v.school.mentorIds?.length??0)+' Lehrmeister (Demo)','muted');
  $('name').value=s.draft.title;$('kind').value=s.draft.kind;$('school').value=s.draft.primarySchoolId??'';$('idea').value=s.draft.intent;
+ const p=s.draft.profile??{};
+ $('core-a').value=s.draft.coreRoles?.[0]??'';$('core-b').value=s.draft.coreRoles?.[1]??'';$('source-ability').value=s.draft.sourceAbilityId??'';$('trigger').value=p.trigger??'';$('target').value=p.target??'';$('operation').value=p.operations?.length===1?p.operations[0].capabilityId+':'+p.operations[0].operationId:'';$('context').value=p.contexts?.length===2?'both':p.contexts?.[0]??'';$('counter').value=p.counterIds?.[0]??'';
+ $('fusion-fields').hidden=s.draft.kind!=='fusion';
  const editable=['candidate','classified','researching','balancing','simulated','review_ready'].includes(s.stage);
  $('draft-form').hidden=!editable;
  const q=$('questions');q.replaceChildren();add(q,'h3','Offene Fragen');
@@ -102,9 +105,19 @@ for(const k of kinds){const o=el('option',typeNames[k]);o.value=k;$('kind').appe
 const blank=el('option','Bitte zuordnen');blank.value='';$('school').append(blank);
 for(const s of schools){const o=el('option',s.name);o.value=s.id;$('school').append(o);}
 $('player-tab').addEventListener('click',()=>tab(false));$('admin-tab').addEventListener('click',()=>tab(true));
+$('kind').addEventListener('change',()=>{$('fusion-fields').hidden=$('kind').value!=='fusion';});
 $('new').addEventListener('click',()=>{const id='draft-'+(++counter);replace(make(id,{kind:'fusion',title:'Neue Entdeckung',intent:'Wirkung beschreiben'}));selected=id;render();$('name').focus();});
 $('draft-form').addEventListener('submit',e=>{e.preventDefault();try{const s=get(),school=schools.find(x=>x.id===$('school').value);if(!school)throw Error('Bitte eine Schule wählen.');
  const draft={...s.draft,kind:$('kind').value,title:$('name').value.trim(),intent:$('idea').value.trim(),primarySchoolId:school.id,schoolKind:school.kind};
- if(s.draft.kind!==draft.kind||s.draft.primarySchoolId!==draft.primarySchoolId){delete draft.profile;delete draft.coreRoles;delete draft.secondarySchoolIds;delete draft.sourceAbilityId;}
+ if(s.draft.kind!==draft.kind||s.draft.primarySchoolId!==draft.primarySchoolId)delete draft.secondarySchoolIds;
+ // Any edited draft must be rebalanced; never retain earlier numeric evidence.
+ delete draft.coreRoles;delete draft.sourceAbilityId;
+ if(draft.kind==='fusion'){const roles=[$('core-a').value,$('core-b').value].filter(Boolean);if(roles.length)draft.coreRoles=roles;}
+ if(draft.kind==='variant'&&$('source-ability').value.trim())draft.sourceAbilityId=$('source-ability').value.trim();
+ const profile={};if($('trigger').value)profile.trigger=$('trigger').value;if($('target').value)profile.target=$('target').value;
+ const op=$('operation').value;if(op){const [capabilityId,operationId]=op.split(':');profile.operations=[{capabilityId,operationId}];}
+ const mode=$('context').value;if(mode)profile.contexts=mode==='both'?['combat','world']:[mode];
+ if($('counter').value)profile.counterIds=[$('counter').value];
+ draft.profile=profile;
  replace(reviseDiscovery(s,{actorId:owner,expectedRevision:s.revision,draft,catalogRevision:rev}));announce('Entwurf gespeichert. Alte Testnachweise sind ungültig.');render();}catch(err){announce(String(err.message??err));}});
 render();
