@@ -55,3 +55,4 @@ jobs:
           set -euo pipefail
           node --test integration/discovery/*.test.mjs
           bash integration/spellcraft/verify.sh
+          node --test integration/discovery/native-ledger.host.mjs
