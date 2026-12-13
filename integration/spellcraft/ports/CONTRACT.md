@@ -1,4 +1,4 @@
-# Spellcraft 1.7.24 · Vertrag für Discovery #143
+# Spellcraft 1.7.25 · Vertrag für Discovery #143
 
 Stand 13.12.2026. Nur im Entwurf #142. Gemeinsame Prüfung mit Discovery c50e080d1b454d60d44f9fddda33ebd55771da47, Spellcraft-Basis fc8a18cddf74eaec6d35b22a75cf900a36729994 und Host 26c3aa2282c68842d3d3f7185cc13770e57206a2. [Beispiel](example.json) enthält einen Auszug und eine echte Messung auf einem Testzustand.
 
@@ -20,7 +20,7 @@ const review = compareNovelty(draft, spells);
 ```
 
 - snapshot() liefert Schulen, Forschungsdisziplinen und 33 anhand lokaler Module identifizierte Fähigkeiten. Alle sind prototype. Leere Operationen bedeuten keine zugelassene Ausführung über diesen Adapter. Der Vertrag von #143 versteht außerdem implemented und planned. Wir stufen keine lokalen Funktionen eigenmächtig hoch. complete bleibt false. Ein fehlender Eintrag ist unbekannt. Die Katalogrevision bindet Engine, Adapter und Hostdaten. Bei Wechsel alle Belege und Berechtigungen neu prüfen.
-- spellSnapshot() liefert 207 Einträge aus 59 Kernen, 144 Fusionswirkungen, zwei Varianten und zwei Strukturformen. Alle 45 historischen Hosteinträge sind nach ID, Element und Grundmana abgeglichen. Die produktive Ausführung der 35 Basiskerne bleibt ungeprüft. Eintrag ohne vollständig abgebildete Mechanik hat draft=null. Die 25 typisierten Einträge unterstützen einen strukturellen Vergleich. Preis, Grafik und Name ersetzen keine Wirkungsidentität. Beispielsweise bleiben pair:012:018:ALT-029 und pair:012:018:ALT-051 getrennt. coreRoles entspricht der ursprünglichen Reihenfolge. Die exakten Kosten liefert fusion_engine.quote.
+- spellSnapshot() liefert 207 Einträge aus 59 Kernen, 144 Fusionswirkungen, zwei Varianten und zwei Strukturformen. Alle 45 historischen Hosteinträge sind nach ID, Element und Grundmana abgeglichen. Die produktive Ausführung der 35 Basiskerne bleibt ungeprüft. Eintrag ohne vollständig abgebildete Mechanik hat draft=null. Die 47 typisierten Einträge unterstützen einen strukturellen Vergleich. Preis, Grafik und Name ersetzen keine Wirkungsidentität. Beispielsweise bleiben pair:012:018:ALT-029 und pair:012:018:ALT-051 getrennt. coreRoles entspricht der ursprünglichen Reihenfolge. Die exakten Kosten liefert fusion_engine.quote.
 - combatSnapshot() führt die elf Sonderaktionen und Cooldowns aus combat_balance.json. Kein allgemeiner ausführbarer Taktikadapter.
 - resolveEffect(primarySchoolId,effectId) verwendet zuerst die bestehende Schule und ihr Elementmotiv, dann das lokale Effektprofil. assetId ist der Dateistamm unter img mit Endung .webp. Sechs Kampfdisziplinen verwenden das physische Motiv. 19 Magieschulen stammen aus SCHOOLS. Die acht Forschungsdisziplinen stehen separat. Mentor-IDs aus MENTORS oder belegte NPC-Bildkennungen über die in SUBJ unterrichteten Kerne sind unterschiedliche Namensräume. NPC-Bildkennungen sind keine Zugriffsrechte auf Figurenwissen. Wo kein Beleg vorliegt, bleibt die Liste leer. Keine neue Schulleiterfigur angelegt. Zweitschulen ergänzt Discovery.
 - host_index.py erzeugt host.json ohne Ausführung von Hostcode. Im vollständigen Git-Checkout mit python3 host_index.py <geprüfte-Commit-ID> ausführen, Ausgabe vergleichen und vor einer Änderung prüfen.
@@ -34,6 +34,9 @@ runtime.js exportiert run, simulate, balanceCompare und chronicle. run ist inter
 | classic_fusion, status_source_engine | damage und gegebenenfalls apply mit registriertem Element und Zustand. Zehn alte Elementfusionen, ein Ziel. Vorhandene Freischaltung nötig. |
 | shield_engine | elementShield für zehn Schilde, nur Selbstziel |
 | vitality_engine | steadfast, light, bastion, sharing für bestätigte Verbündete innerhalb der bestehenden Ranggrenzen |
+| fusion_rules | Zwölf Erkenntnisse aus ERK-01, ERK-02 und ERK-03 mit Leserbindung |
+| strengthening_engine | STR, GES, KON und INT als fest gebundene Einzelwirkungen |
+| structure_engine | heat, brittle, electrolysis, decouple, sealBreak und decay an einem Strukturziel |
 | equipment_engine | corrosion für einen bestätigten ausgerüsteten Gegenstand |
 
 Nur Kampf, Rang I bis IV, eine Aktion pro Anfrage. parameterProfileId verweist auf die konkrete Wirkung. Profil, Zieltyp und Operationsfolge müssen exakt passen. Keine freien Parameter oder beliebigen Kombinationen. Ein nicht unterstützter Vorgang bleibt gesperrt. Die Fusionsengine prüft Meisterschaft, Mana und Aktion. Die experimentelle Meisterschaft einer konkreten Fusion wird nur auf einer Kopie für einen Aufruf eingesetzt. Keine permanente Kernfreischaltung. Der Host bestätigt Sichtweg, Zielberechtigung, Reichweite, Würfe, Widerstand und Abklingzeit aus dem aktuellen Zustand. Bei aktiver Abklingzeit oder fehlender Unterstützung für deren Fortschreibung kein persönlicher Cast.
@@ -94,13 +97,13 @@ Bei gleicher Skala zählt maximal der offizielle Höchstrang. Der höhere bereit
 | Prüfung | Ergebnis |
 |---|---|
 | verify.sh in gemeinsamer Arbeitskopie | Bestanden, 1.250 Spellcraft-, 35 Forschungs- und 20 Hextech-Gruppen sowie 66 zusätzliche Fusionsprüfungen |
-| revoke.test.cjs | 18/18 bestanden, darunter Eskalation, gemischte Quellen und Ablaufzeiten |
-| ports.test.cjs | 19/19 bestanden, einschließlich aller 25 typisierten Profile, Rollen, deterministischer Seeds, Abbruch, Übernahme und Sichtfilter |
+| revoke.test.cjs | 20/20 bestanden, darunter Eskalation, gemischte Quellen und Ablaufzeiten |
+| ports.test.cjs | 23/23 bestanden, einschließlich aller 47 typisierten Profile, Rollen, deterministischer Seeds, Abbruch, Übernahme und Sichtfilter |
 | discovery.contract.mjs gegen #143 | 46/46 bestanden, einschließlich Ablehnung veralteter oder fremder Berechtigungen und konkurrierender Schreibvorgänge |
 | Discovery-Gesamtlauf unter Node 24 | 573/573 Testausführungen bestanden, einschließlich beider Vorschlagspfade |
 | host.contract.cjs | Bestanden für Gosse, Novize und Knappe, je ein frisch vom Host erzeugter Spielstand vor und während des Kampfes |
-| Discovery-Hosttests | 25/25 auf c50e080 einschließlich nativer Speicherung, Kontrollschutz und Katalogvergleich |
-| Wirkungsabhängige Matrix | 25 von 25 mit D06-Host vollständig, einschließlich Gewitter und Leerenblitz |
+| Discovery-Hosttests | 24/25 unverändert auf c50e080. Der letzte Test besteht separat mit aktualisierten Katalogzahlen (siehe INTEGRATION.md) |
+| Wirkungsabhängige Matrix | 47 von 47 mit D06-Host vollständig, einschließlich Gewitter und Leerenblitz |
 | Aktueller Browserlauf | Chromium bestanden. Arkanum mit Touch, Tastatur, Fokus, Nexus und Waage, Discovery-Prototyp sowie Host-Start bei 385 und 1280 Pixeln auf der Zweigbasis |
 | Private Bestands-Spielstände, produktive Authentifizierung, echte CAS-Persistenz, Live-Gateway | Nicht ausgeführt, keine entsprechenden Eingaben oder Hostdienste angebunden |
 
@@ -118,22 +121,22 @@ const {rules, plan, planId} = simulationPlanner.build(binding, seeds);
 const {receipts, report} = simulationPlanner.execute(binding, seeds, fixturesByScenario);
 ```
 
-scenarios.requirements(effectId) nennt alle elf Prüfarten mit Begründung. [Beispiele](example.json) zeigen den Elementarschild und Gewitter. Die bisherigen 25 typisierten Operationen sind Kampfprofile. Für unbekannte oder unvollständig modellierte Fähigkeiten gilt keine pauschale Ausnahme. Neue Familien und geänderte Mechaniken benötigen eine fachliche Zuordnung vor der Freigabe.
+scenarios.requirements(effectId) nennt alle elf Prüfarten mit Begründung. [Beispiele](example.json) zeigen Elementarschild, Gewitter, Erkenntnis, Stärkung und Strukturwirkung. Die bisherigen 47 typisierten Operationen sind Kampfprofile. Für unbekannte oder unvollständig modellierte Fähigkeiten gilt keine pauschale Ausnahme. Neue Familien und geänderte Mechaniken benötigen eine fachliche Zuordnung vor der Freigabe.
 
 | Prüfart | Gültigkeit im aktuellen Katalog |
 |---|---|
-| Einzelziel oder Gruppe | Selbstschutz und Einzelziel prüfen ein Ziel. Vitalitätsprofile prüfen mehrere Ziele. |
+| Einzelziel oder Gruppe | Selbstschutz und Einzelziel prüfen ein Ziel. Vitalität und Flächenerkenntnis prüfen mehrere Ziele. |
 | Boss | Feindliche Zustände mit möglichen Immunitäten oder Kontrolle. Künftige Boss-Sonderregeln und prozentuale LP-Wirkungen müssen ebenfalls geprüft werden. |
 | Wetter und Umgebung | Elementabhängige Schadensmodifikatoren aus WX und SEAS sowie Brennen. Das Motiv eines Schildes allein erzeugt keine Wetterwirkung. |
 | Niedriger und hoher Rang | Rangabhängige Wirkungen und Kosten. Die zehn klassischen Grundprofile verwenden feste Würfel und Grundkosten. |
-| Widerstand | Schadensresistenz und bei Korrosion der Vergleich zwischen geschütztem und normalem Material über equipment_engine.loss. |
+| Widerstand | Schadensresistenz, bestätigter Strukturwiderstand und bei Korrosion der Vergleich zwischen geschütztem und normalem Material über equipment_engine.loss. |
 | Ausrüstung | Tatsächliche Gegenstandsänderungen durch Korrosion. |
 | Wiederholung und Save/Reload | Immer |
 | Kampf-Welt-Wechsel | Überdauernde Wirkungen in beiden Modi. Kein aktuelles typisiertes Profil ist für beide Modi freigegeben. |
 
 createHost benötigt zusätzlich simulationPlanner. read liefert unter simulation die vom Host festgelegten seeds, authentifizierte receipts und verified=true. Die Freigabe in authorization.proof.simulationPlanId muss zur erneut berechneten planId passen. Die Planbindung umfasst Figur, Entdeckung und Revision, Wirkungsprofil, Policy, Katalog, Szenarien und Seeds. Der Hash ersetzt keine serverseitige Authentifizierung. Der Host gibt die Pflichtfälle niemals dem Client zur Auswahl. Die Auswertung nutzt ausschließlich assessSimulation aus #143. Einzelne Aufrufe von runtime.simulate dienen weiterhin Diagnosezwecken.
 
-Die Vertragstests ohne Spielhost verwenden zwei Seeds pro Profil. Zehn Selbstschutzprofile, vier Vitalitätsprofile, Korrosion und Sternenfall erreichen in den Testzuständen die vollständige Pflichtabdeckung. Die übrigen neun klassischen Wirkungen brauchen den isolierten Spielhost. matrix.contract.cjs prüft diese Fälle zusätzlich. Die lokale Abdeckung ist keine Freigabe für echte Spielstände. Widerruf und Meisterschaft sind in den Entscheidungen 26 und 27 geregelt.
+Die Vertragstests ohne Spielhost verwenden zwei Seeds pro Profil. Zehn Selbstschutzprofile, vier Vitalitätsprofile, Korrosion, Sternenfall, zwölf Erkenntnisprofile, vier Stärkungen und sechs Strukturwirkungen erreichen in den Testzuständen die vollständige Pflichtabdeckung. Die übrigen neun klassischen Wirkungen brauchen den isolierten Spielhost. matrix.contract.cjs prüft diese Fälle zusätzlich. Die lokale Abdeckung ist keine Freigabe für echte Spielstände. Widerruf und Meisterschaft sind in den Entscheidungen 26 und 27 geregelt.
 
 
 ## Entscheidung 28 · Gemeinsame Prüfung
@@ -144,10 +147,20 @@ Für D04 liest der Host nach erfolgreichem Speichern die private Quittung und de
 
 ## Schulzuordnung
 
-72 Einträge haben eine eindeutige schoolId aus Host, Konzept oder übereinstimmenden Quellen. 135 haben schoolId null und einen unverbindlichen schoolProposal mit primarySchoolId und secondarySchoolIds. Die Vorschläge dienen der Prüfung. Sie erteilen weder Zugriff noch eine Mentor- oder Assetfreigabe. Die Zuordnung zu den 207 Einträgen und 876 Kostenvergleiche prüft catalog-source.host.mjs aus #143. 25 Profile besitzen einen typisierten Ausführungspfad. Alle 207 bleiben live false.
+72 Einträge haben eine eindeutige schoolId aus Host, Konzept oder übereinstimmenden Quellen. 135 haben schoolId null und einen unverbindlichen schoolProposal mit primarySchoolId und secondarySchoolIds. Die Vorschläge dienen der Prüfung. Sie erteilen weder Zugriff noch eine Mentor- oder Assetfreigabe. Die Zuordnung zu den 207 Einträgen und 876 Kostenvergleiche prüft catalog-source.host.mjs aus #143. 47 Profile besitzen einen typisierten Ausführungspfad. Alle 207 bleiben live false.
 
 ## Native Standardzauber
 
 spellSnapshot().entries enthält für die 35 Grundzauber und zehn Elementfusionen aus CORES das Feld native mit kind, element, dice und condition. Für alle anderen Einträge ist native null. Die Daten stammen aus host_index.py. Sie beschreiben die Grundwerte vor Form, Runen, Ausrüstung und sonstigen Modifikatoren. Der Host berechnet die tatsächlichen Kosten über spellStats und payCost. Die lesende Schnittstelle vergibt keine Ausführungsberechtigung.
 
 native-spells.contract.cjs verwendet für jede Kennung einen neuen Kampf. Der Test prüft die Standardform aus teachSpell bei zu wenig und genau ausreichendem Mana, die unmittelbare Wirkung vor dem Gegnerzug, direkte Zustände, die JSON-Rundreise und den erneuten Aufruf von fusion.migrate. Diese Prüfung deckt weder sämtliche Formvarianten noch geräteübergreifende Speicherung ab. Die Prüfung des Zugverbrauchs über heroAct bleibt für die zehn Elementfusionen separat in matrix.contract.cjs.
+
+## Entscheidung 29 · Neue Hostdaten ab 1.7.25
+
+Alle folgenden Felder stammen aus dem authentifizierten Aktionskontext. Die Beispiele in fixtures.cjs sind synthetisch. Der Client darf weder Messungen noch Widerstände oder Freigaben festlegen. Es gelten weiterhin die allgemeinen Prüfungen für Kampf, Ziel, Entfernung, Sichtweg, Kosten und persönliche Meisterschaft.
+
+- Erkenntnis verwendet subject oder subjects. action.samples enthält subject, readerId, released, channel, lineOfSight und finding. Der Adapter berechnet die Entfernung aus den Positionen. fusion_rules.insightLimits legt Anzahl und Reichweite fest. Für knownLife müssen knownId und signatureConfirmed zum ausgewählten Ziel passen. Freigegebene Befunde bleiben in privateInsights[actorId] und im privaten Spielstand. Weder DM-Projektion noch Simulationsquittung enthalten Befunde. Eine leere Messung liefert keinen positiven Simulationsnachweis.
+- Stärkung verwendet consentingActor. Bei Fremdzielen sind touchConfirmed und consent erforderlich. Der Effekt bestimmt das Attribut. Der Ursprung wird nur bei erfolgreicher Anwendung vermerkt. Stärkere Fremdwirkungen bleiben erhalten. D04 beendet die betroffene Stärkung über effect_engine.end, auch in suspendedCombat.
+- Struktur verwendet structure. targets enthält genau die Kennung aus objectId. visible und resistanceConfirmed müssen bestätigt sein. amount und resolved sind Zuweisung und tatsächlicher Wert nach Widerstand. materialResponse muss zur Wirkung passen, für sealBreak ist sealConfirmed nötig. fusion_structure prüft Budget, Materialstufe, Schutz und Pfad. structuralDamage misst den tatsächlichen Verlust an Strukturpunkten. Vergleiche benötigen dieselbe Familie und Zielart. Die synthetische Zuweisung von acht Punkten ist keine Balancevorgabe.
+
+Die Planversion 26a.2 und der neue Katalog erfordern neue Nachweise. Für ERK-02 gehört die Gruppenprüfung zum Pflichtumfang. Strukturwirkungen erfordern einen getrennten Widerstandsfall. Kein neuer Boss- oder Wettereffekt entsteht durch die grafische Elementzuordnung.

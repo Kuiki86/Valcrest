@@ -20,6 +20,22 @@ function fixture(effectId='feuersturm',rank=1){
  const action={requestId:'cast1',targets:entry.draft.profile.target==='self'?['hero']:entry.draft.profile.target==='allies'?['hero','foe']:['foe'],range:3,
   consent:true,revision:0,actorId:'hero',effectId,rank,authorized:true,cooldownReady:true,cooldown:0,lineOfSight:true,applied:true,duration:2,
   exposureConfirmed:true,objectId:'mail'};
+ const op=catalog.operation(effectId);
+ if(op?.family==='insight'){
+  if(entry.draft.profile.target==='subjects'){
+   state.actors.other={...structuredClone(foe),position:{x:1,y:2}};
+   action.targets.push('other');
+  }
+  action.samples=action.targets.map(subject=>({subject,readerId:'hero',released:true,channel:op.effect,lineOfSight:true,finding:'privateFact'}));
+  if(op.effect==='knownLife')Object.assign(action,{knownId:'foe',signatureConfirmed:true});
+ }
+ if(entry.draft.profile.target==='structure'){
+  state.structures={box:{id:'box',position:{x:1,y:2},maxPoints:40,points:40,material:'organic-glass',
+   blocking:false,protected:false,quest:false,artifact:false,resonant:false,missingMatter:false,sealStructure:op.effect==='sealBreak'}};
+  Object.assign(action,{targets:['box'],objectId:'box',amount:8,resolved:8,visible:true,materialResponse:op.effect,
+   sealConfirmed:op.effect==='sealBreak',resistanceConfirmed:true});
+ }
+ if(op?.family==='boost')action.touchConfirmed=true;
  return {state,binding,action};
 }
 function hostContext(){

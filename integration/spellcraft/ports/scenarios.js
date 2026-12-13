@@ -6,26 +6,26 @@ const {ok,int,id}=require('../valcrest_spellcraft_work/modular_transaction');
 const {simulate}=require('./runtime');
 const {revision,engineRevision,freeze,hash}=catalog;
 const env=structuredClone(require('./host.json').environment);
-const policy='26a.1';
+const policy='26a.2';
 function requirements(effectId){
  const p=catalog.operation(effectId);
  const entry=catalog.spellSnapshot().entries.find(e=>e.id===effectId);
  ok(p&&entry?.draft,'UNKNOWN_SCENARIO_REQUIREMENTS');
- const damage=!!p.elements,shield=p.family==='elementShield',group=p.family==='vitality',gear=p.effect==='corrosion';
- ok(damage||shield||group||gear,'UNREVIEWED_FAMILY');
+ const damage=!!p.elements,shield=p.family==='elementShield',group=p.family==='vitality'||entry.draft.profile.target==='subjects',gear=p.effect==='corrosion',structure=entry.draft.profile.target==='structure';
+ ok(structure||damage||shield||group||gear||p.family==='insight'||p.family==='boost','UNREVIEWED_FAMILY');
  ok(!damage||typeof p.element==='string'&&[null,'burning','feared','blinded','stunned','slowed','poisoned','bleeding'].includes(p.condition),'UNREVIEWED_STATUS');
  const checks=[];
  function add(scenario,required,yes,no){
   checks.push({scenario,required,reason:required?yes:no});
  }
  add('single-target',!group,'Ein einzelnes Ziel einschließlich Selbstziel.','Gruppenwirkung mit eigenem Test.');
- add('group',group,'Mehrere verbündete Ziele.','Kein Mehrzielprofil.');
+ add('group',group,'Mehrere Ziele im selben Einsatz.','Kein Mehrzielprofil.');
  // Damage spells can encounter status immunities. Raw elemental damage alone is insufficient.
  add('boss',damage&&!!p.condition,'Feindlicher Zustand oder Kontrolle kann auf Immunität treffen.',
   'Keine registrierte Bossregel, gegnerische Kontrolle oder prozentuale LP-Wirkung.');
  for(const scenario of ['low-rank','high-rank'])add(scenario,!damage,
   'Rangabhängige Kosten oder Wirkung.','Klassisches Grundprofil mit festen Würfeln und Kosten.');
- add('resistance',damage||gear,'Schadensresistenz oder Materialschutz.','Keine gegnerische Schadens- oder Materialprobe.');
+ add('resistance',damage||gear||structure,'Schadensresistenz oder Materialschutz.','Keine gegnerische Schadens- oder Materialprobe.');
  const sources=Object.keys(env).filter(k=>env[k].includes(p.element));
  const weather=damage&&(sources.length>0||p.condition==='burning');
  add('environment',weather,'Wetter, Jahreszeit oder Brennen beeinflusst die Wirkung ('+[...sources,p.condition==='burning'?'Brennen':null].filter(Boolean).join(', ')+').',

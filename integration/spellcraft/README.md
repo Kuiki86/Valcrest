@@ -1,8 +1,10 @@
-# Valcrest Spellcraft · Wellen 1–11 · 1.7.24
+# Valcrest Spellcraft · Wellen 1–11 · 1.7.25
 
 Dieser Ordner ist der gemeinsame Arbeitsstand für die elf Wellen. Die produktive Seite lädt ihn derzeit nicht. Alle weiteren Änderungen gehören in denselben Entwurfs-PR. Die älteren Versionsdokumente beschreiben den damaligen Stand.
 
 ## Aktueller Stand
+
+1.7.25 erweitert die typisierten Kampfprofile von 25 auf 47. Die neuen Aufrufe verwenden die vorhandenen Regeln für Erkenntnis, Stärkung und Strukturschaden. Die [Abnahme](INTEGRATION.md) nennt die noch anzupassenden Testwerte in #143.
 
 [Wellen 8–11 · Abnahme und Merge-Anleitung](INTEGRATION.md) beschreibt den isolierten Anschluss an die Spielfunktionen, die Werkstatt und den nativen Spielstand. Gewitter und Leerenblitz bestehen mit dem Kontrollschutz aus #143. Die produktive Autorisierung bleibt offen.
 

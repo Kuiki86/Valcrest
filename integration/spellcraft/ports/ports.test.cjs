@@ -6,7 +6,7 @@ const {fixture,hostContext,services,effect,plan}=require('./fixtures.cjs');
 const q={kind:'migrate',requestId:'req',expectedRevision:7,discoveryId:'trial'};
 test('current immutable 207-entry catalog, distinct roles and assets',()=>{
  const s=c.spellSnapshot();
- A.equal(s.entries.length,207);A.equal(s.entries.filter(x=>x.draft).length,25);
+ A.equal(s.entries.length,207);A.equal(s.entries.filter(x=>x.draft).length,47);
  A.equal(s.complete,false);A.throws(()=>s.entries.pop());
  A.equal(c.snapshot().schools.length,25);A.equal(c.snapshot().disciplines.length,8);
  A.equal(c.combatSnapshot().specials.length,11);
@@ -92,7 +92,7 @@ test('no cross-profile simulation report or migration in active combat',async()=
 test('every typed effect runs through the same casting entry and retains its exact ID',()=>{
  const rows=c.spellSnapshot().entries.filter(p=>p.draft);
  for(const p of rows){
-  const scenario=p.draft.profile.target==='allies'?'group':'single-target';
+  const scenario=['allies','subjects'].includes(p.draft.profile.target)?'group':'single-target';
   const input=fixture(p.id),v=run(scenario,input);
   A.equal(v.status,'pass',p.id+' '+v.error);
   A.equal(v.effectId,p.id);A.equal(v.metrics.resourceCost,f.quote(p.id,50,1));
@@ -127,4 +127,70 @@ test('school proposals preserve ordered roles and never promote unverified entri
  A.equal(byId.get('V-024').schoolId,byId.get('001').schoolId);
  A.deepEqual(byId.get('V-027').schoolProposal,{primarySchoolId:'beschw',secondarySchoolIds:['nekro']});
  A.deepEqual(byId.get('pair:arkanschild:funke').schoolProposal,{primarySchoolId:'bann',secondarySchoolIds:['hervor']});
+});
+test('private observations stay reader-bound and never enter public measurements',()=>{
+ for(const p of f.list().filter(p=>p.family==='insight')){
+  const x=fixture(p.id),{action:a,state:s,binding:b}=x;
+  const sample=a.samples[0];
+  a.samples.unshift(...[{readerId:'foe'},{released:false},{subject:'absent'},{channel:'other'}]
+   .map(change=>({...sample,finding:'forbidden',...change})));
+  sample.secret='forbidden';
+  const before=structuredClone(x);
+  const out=r.run(s,b,a,()=>1);
+  A.deepEqual(x,before);A.ok(!JSON.stringify(out).includes('forbidden'));
+  A.deepEqual(out.state.privateInsights.hero.facts,a.targets.map(subject=>({subject,finding:'privateFact'})));
+  A.ok(!out.state.privateInsights.foe);
+  A.ok(!JSON.stringify([out.events,out.state.chronicle,out.state.outbox,r.chronicle(out.state,()=>true)]).includes('privateFact'));
+  const scenario=a.targets.length>1?'group':'single-target',receipt=run(scenario,x);
+  A.equal(receipt.metrics.affectedTargets,a.targets.length);
+  A.ok(!JSON.stringify(receipt).includes('privateFact'));
+  a.samples=[];A.equal(run(scenario,x).status,'fail');
+  if(p.effect==='knownLife'){
+   a.signatureConfirmed=false;A.throws(()=>r.run(s,b,a,()=>1),/KNOWN_SIGNATURE_REQUIRED/);
+  }
+ }
+});
+test('insight uses measured distance and rejects extra subjects',()=>{
+ const x=fixture('pair:ERK-01:heiligeslicht');
+ x.state.actors.foe.position={x:4,y:1};x.action.samples[0].distance=0;
+ const result=r.run(x.state,x.binding,x.action,()=>1);
+ A.deepEqual(result.state.privateInsights.hero.facts,[]);
+ A.ok(!JSON.stringify(result.state.receipts).includes('privateFact'));
+ x.action.targets.push('hero');A.throws(()=>r.run(x.state,x.binding,x.action,()=>1),/INSIGHT_TARGETS/);
+});
+test('boost needs confirmed touch and consent on others and preserves stronger effects',()=>{
+ for(const p of f.list().filter(p=>p.family==='boost'&&c.operation(p.id))){
+  const {state:s,binding:b,action:a}=fixture(p.id);
+  for(const field of ['consent','touchConfirmed'])A.throws(()=>r.run(s,b,{...a,[field]:false},()=>1),/CONSENT_REQUIRED/);
+  const self=r.run(s,b,{...a,targets:['hero'],consent:false,touchConfirmed:false},()=>1);
+  A.equal(self.state.strengthening.hero.attribute,p.effect);
+  const stronger=r.run(s,{...b,rank:3,profileId:'older'},{...a,rank:3},()=>1);
+  const next=r.run(stronger.state,b,{...a,revision:stronger.state.revision,requestId:'weak'},()=>1);
+  A.deepEqual(next.state.strengthening,stronger.state.strengthening);
+ }
+});
+test('structure casts bind one object, enforce material checks and measure actual loss',()=>{
+ for(const row of c.spellSnapshot().entries.filter(p=>p.draft?.profile.target==='structure')){
+  const x=fixture(row.id),{state:s,action:a,binding:b}=x;
+  const before=structuredClone(x);
+  for(const flag of ['protected','quest','artifact']){
+   const y=structuredClone(x);y.state.structures.box[flag]=true;
+   A.equal(run('single-target',y).status,'fail');
+  }
+  for(const change of [{objectId:'other'},{visible:false},{resistanceConfirmed:false},{resolved:9},
+   {amount:1000},{targets:['foe']},c.operation(row.id).effect==='sealBreak'?{sealConfirmed:false}:{materialResponse:'other'}]){
+   A.throws(()=>r.run(s,b,{...a,...change},()=>1));
+  }
+  A.deepEqual(x,before);
+  A.equal(run('resistance',x).status,'unsupported');
+  a.resolved=3;
+  const result=run('resistance',x);
+  A.equal(result.structuralDamage,3);
+  A.equal(result.metrics.damagePerAction,3);
+  A.equal(result.metrics.affectedTargets,1);
+  A.equal(run('repeat-cast',x).structuralDamage,6);
+  const out=r.run(s,b,a,()=>1);
+  A.equal(out.state.structures.box.points,37);
+  A.equal(out.state.actors.foe.hp,s.actors.foe.hp);
+ }
 });

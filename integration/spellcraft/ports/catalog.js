@@ -10,7 +10,7 @@ const host=structuredClone(require('./host.json'));
 const {createHash}=require('node:crypto');
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const engineRevision='fc8a18cddf74eaec6d35b22a75cf900a36729994';
-const version='1.7.24';
+const version='1.7.25';
 const freeze=o=>{
  if(o&&typeof o==='object'&&!Object.isFrozen(o)){
   for(const value of Object.values(o))freeze(value);
@@ -57,10 +57,12 @@ const entries=raw.map(p=>{
   maxRank,visual:visuals.profile(p.id),modules:old?.modules??[],draft:null};
  // Only expose routes that have a concrete input schema and a local executor below.
  const shield=shields[p.id];
- const capabilityId=shield?'shield_engine':p.elements?'classic_fusion':p.family==='vitality'?'vitality_engine':
+ const insight=p.family==='insight',boost=p.family==='boost'&&['STR','GES','KON','INT'].includes(p.effect);
+ const structure=p.family==='structure'&&['heat','brittle','electrolysis','decouple','sealBreak','decay'].includes(p.effect);
+ const capabilityId=structure?'structure_engine':insight?'fusion_rules':boost?'strengthening_engine':shield?'shield_engine':p.elements?'classic_fusion':p.family==='vitality'?'vitality_engine':
   p.effect==='corrosion'?'equipment_engine':null;
  if(capabilityId){
-  const target=shield?'self':p.elements?'actor':p.effect==='corrosion'?'equipment':'allies';
+  const target=structure?'structure':insight?(p.cores[0]==='ERK-02'?'subjects':'subject'):boost?'consentingActor':shield?'self':p.elements?'actor':p.effect==='corrosion'?'equipment':'allies';
   const operation={capabilityId,operationId:shield?'elementShield':p.effect??'damage',parameterProfileId:p.id,targetId:target};
   if(shield)operation.elementId=shield;
   if(p.elements)operation.elementId=p.element;
@@ -76,7 +78,7 @@ for(const [id,x] of Object.entries(host.cores)){
  const p=sc.inspect(id);
  if(!p||p.mana!==x.mana||p.element!==x.element)throw Error('HOST_DRIFT:'+id);
 }
-for(const id of ['shield_engine','classic_fusion','status_source_engine','equipment_engine','damage_engine','fusion_rules','world_transfer'])modules.add(id);
+for(const id of ['strengthening_engine','shield_engine','classic_fusion','status_source_engine','equipment_engine','damage_engine','fusion_rules','world_transfer'])modules.add(id);
 const capabilities=[...modules].sort().map(id=>{
  const ops=entries.flatMap(x=>x.draft?.profile.operations??[]).filter(o=>o.capabilityId===id);
  return {id,status:'prototype',modes:ops.length?['combat']:[],operations:[...new Set(ops.map(o=>o.operationId))],

@@ -29,6 +29,7 @@ function samples(key){
   if(scenario==='resistance'){
    const p=c.operation(key);
    if(p.effect==='corrosion')fix.state.equipment.mail.material='resistant';
+   else if(fix.binding.profile.target==='structure')fix.action.resolved=4;
    else fix.state.actors.foe.resistances[p.element]=50;
   }
   output[scenario]=fix;

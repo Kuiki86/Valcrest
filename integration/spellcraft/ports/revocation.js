@@ -22,6 +22,7 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
   }
   for(const [actor,a] of Object.entries(s.actors))if(a.elementShield)
    add(a.elementShield.originKey,'shield',[actor,a.elementShield.id],a.elementShield.remaining);
+  for(const e of Object.values(s.strengthening??{}))add(e.originKey,'strengthening',[e.targetId,e.id],e.remaining);
   for(const g of Object.values(s.summons??{}))add(g.originKey,'summon',g.id,g.remaining);
   for(const [target,statuses] of Object.entries(s.creatureStatuses??{}))
    for(const e of Object.values(statuses))add(e.originKey,'status',[target,e.statusId,e.castId],e.remaining);
@@ -42,7 +43,9 @@ function terminate(s,key,requestId){
   const before=life.list(next);
   for(const instance of before){
    const actor=next.actors[instance.ownerId];
-   if(instance.kind==='summon'&&next.summons[instance.instanceId].originKey===key){
+   if(instance.kind==='strengthening'&&next.strengthening[instance.recipientId]?.originKey===key){
+    life.end(next,instance,'revoked',emit);ended++;
+   }else if(instance.kind==='summon'&&next.summons[instance.instanceId].originKey===key){
     life.end(next,instance,'revoked',emit);ended++;
    }else if(instance.kind==='shield'&&actor?.elementShield?.originKey===key){
     life.end(next,instance,'revoked',emit);ended++;

@@ -106,26 +106,31 @@ function blade(s,eid,h){
   case 'decoy':return {illusions:e.fusionRank,realStrikes:1};
  }
 }
+function insightLimits(p,rank){
+ const area=p.cores[0]==='ERK-02';
+ return {remote:p.effect==='knownLife',range:area?2+rank:1,subjects:area?rank+1:1};
+}
 function insight(p,s,r){
- // Filter before fingerprinting. Denied data must never appear in a persisted receipt.
+ const limits=insightLimits(p,r.rank);
+ // Remove denied, unrelated and out-of-range observations before fingerprinting.
  if(Array.isArray(r.hostCheck?.samples)){
-  const samples=r.hostCheck.samples.filter(x=>x?.released===true&&x.readerId===r.actorId&&x.channel===p.effect)
-   .map(({subject,readerId,released,channel,distance,lineOfSight,finding})=>({subject,readerId,released,channel,distance,lineOfSight,finding}));
+  const samples=[],seen=new Set();
+  for(const x of r.hostCheck.samples){
+   if(x?.released!==true||x.readerId!==r.actorId||x.channel!==p.effect||
+    !id(x.subject)||!id(x.finding)||seen.has(x.subject))continue;
+   if(limits.remote?x.subject!==r.hostCheck.knownId:(!int(x.distance,0,limits.range)||x.lineOfSight!==true))continue;
+   const {subject,readerId,released,channel,distance,lineOfSight,finding}=x;
+   samples.push({subject,readerId,released,channel,distance,lineOfSight,finding});
+   seen.add(subject);
+   if(samples.length>=limits.subjects)break;
+  }
   r={...r,hostCheck:{...r.hostCheck,samples}};
  }
  return m.transact(s,r,'insight',['actorId','spellId','rank','hostCheck'],(next,q,emit)=>{
   const h=q.hostCheck,{a,mana}=m.caster(next,q,{concentration:false});
   ok(h?.authorized===true&&h.readerId===q.actorId&&h.effectId===p.id&&Array.isArray(h.samples),'INSIGHT_PERMISSION');
-  const area=p.cores[0]==='ERK-02',remote=p.effect==='knownLife';
-  if(remote)ok(id(h.knownId)&&h.signatureConfirmed===true,'KNOWN_SIGNATURE_REQUIRED');
-  const facts=[];
-  for(const x of h.samples){
-   if(x.released!==true||x.readerId!==q.actorId||!id(x.subject)||x.channel!==p.effect)continue;
-   if(remote?x.subject!==h.knownId:(!int(x.distance,0,area?2+q.rank:1)||x.lineOfSight!==true))continue;
-   if(!id(x.finding)||facts.some(f=>f.subject===x.subject))continue;
-   facts.push({subject:x.subject,finding:x.finding});
-   if(!area||facts.length>=q.rank+1)break;
-  }
+  if(limits.remote)ok(id(h.knownId)&&h.signatureConfirmed===true,'KNOWN_SIGNATURE_REQUIRED');
+  const facts=h.samples.map(({subject,finding})=>({subject,finding}));
   (next.privateInsights??={})[q.actorId]={effectId:p.id,revision:next.revision+1,facts};
   emit('insight.finished',{hidden:true});m.visual(emit,p.id,'cast',[a.position]);
   return {manaSpent:mana};
@@ -144,4 +149,4 @@ function cast(p,s,r){
   default:throw Error('UNKNOWN_PROFILE');
  }
 }
-module.exports={cast,seal,observeSeal,channel,astral,boost,vitality,absorb,modifiers,projection,blade};
+module.exports={cast,insightLimits,seal,observeSeal,channel,astral,boost,vitality,absorb,modifiers,projection,blade};

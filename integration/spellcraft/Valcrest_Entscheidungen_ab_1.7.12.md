@@ -275,3 +275,11 @@ Am 13.12.2026 wurden A und C gemeinsam bestätigt. Das entspricht D05/A der Disc
 Die Vorschläge sind in ports/catalog.js zentral änderbar. Sie ersetzen keine verifizierte Schule und schalten nichts frei. Eine Änderung erzeugt eine neue Katalogrevision und verlangt neue Belege.
 
 **Technische Abgrenzung.** Die 35 nativen Grundzauber und zehn Elementfusionen liefern zusätzlich ihre tatsächlichen Hostparameter. Daraus entsteht keine neue persönliche Zauberberechtigung. Der bisherige Spielpfad bleibt zuständig für Kosten, Würfel und Zustände.
+
+## 29 · Vorläufige Entscheidungen zu 22 weiteren Profilen · 13.12.2026
+
+1. Erkenntnis im Kampf beschränkt sich zunächst auf bestätigte Figuren im aktuellen Kampfzustand. Bereits rechtmäßig gewonnene Erkenntnisse bleiben bei einem Widerruf bestehen. Die persönliche Freigabe endet. Der DM erhält keine privaten Befunde.
+2. Stärkung darf auf die eigene Figur oder mit bestätigter Berührung und Zustimmung auf andere Figuren wirken. Kein automatischer Wechsel einer gleich starken anderen Stärkung. Griffkraft bleibt bis zum Nachweis einer aktiven Ätherischen Hand außerhalb dieses Adapters.
+3. Direkte Strukturwirkungen betreffen eine Struktur pro Auftrag. Strukturpunkte und Lebenspunkte werden getrennt bewertet. Die verzögerte Rune, Konservierung und Flächenformen brauchen eigene Nachweise für Folgeeffekte oder Budgetaufteilung und bleiben gesperrt.
+
+Diese Begrenzungen betreffen ausschließlich die Discovery-Schnittstelle. Bestehende Zauber, Kosten und Meisterschaftsregeln bleiben erhalten.

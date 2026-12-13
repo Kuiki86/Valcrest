@@ -176,3 +176,23 @@ test('D04 persisted receipt and epoch after reload',async()=>{
   A.equal(d.verifyCommittedSpellcraftRevocation(prepared,result,{...after,epoch:x.epoch-1}).status,'unconfirmed');
  }
 });
+test('D04 boost cleanup covers suspended combats and respects unrelated attributes',async()=>{
+ for(const slot of ['combat','suspendedCombat']){
+  const x=active('pair:012:natur_heilung'),s=x.save.combat;
+  const other={...s.strengthening.foe,id:'official',targetId:'hero'};
+  delete other.originKey;s.strengthening.hero=other;
+  if(slot==='suspendedCombat'){x.save.suspendedCombat=s;delete x.save.combat;}
+  const q=revoke(x,'exploit'),api=createHost(services(x));
+  A.equal(x.revocation.inventory.effects.length,1);
+  const result=await api.transact('hero',q);
+  A.equal(result.receipt.ended,1);
+  A.deepEqual(x.save[slot].strengthening,{hero:other});
+  A.equal((await api.transact('hero',q)).replayed,true);
+ }
+});
+test('ordinary boost revocation preserves natural duration',async()=>{
+ const x=active('pair:012:steinhaut');
+ await createHost(services(x)).transact('hero',revoke(x,'routine'));
+ round(x);A.equal(x.save.combat.strengthening.foe.remaining,1);
+ round(x);A.ok(!x.save.combat.strengthening.foe);
+});

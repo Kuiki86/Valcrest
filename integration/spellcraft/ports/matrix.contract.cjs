@@ -21,6 +21,7 @@ for(const p of c.spellSnapshot().entries.filter(x=>x.draft)){
   if(scenario==='resistance'){
    const op=c.operation(p.id);
    if(op.effect==='corrosion')f.state.equipment.mail.material='resistant';
+   else if(f.binding.profile.target==='structure')f.action.resolved=4;
    else f.state.actors.foe.resistances[op.element]=50;
   }
   cases[scenario]=f;
@@ -36,7 +37,7 @@ for(const p of c.spellSnapshot().entries.filter(x=>x.draft)){
  }
  profiles++;
 }
-A.deepEqual([profiles,boss,weather],[25,18,16]);
+A.deepEqual([profiles,boss,weather],[47,18,16]);
 console.log('PASS',profiles,'complete profiles',boss,'boss checks',weather,'weather checks',probe.hostRevision);
 
 const {castKnown,createSealer,installer}=require('./game');
