@@ -1,7 +1,7 @@
 import {createDiscovery,reviseDiscovery,questions,resolveSchool,compareNovelty} from './discovery.mjs';
 import {assessQuality} from './quality.mjs';
 import {routeProposal,preparePublicProposal} from './proposal.mjs';
-import {recordSubmission,recordInnovationDecision,recordApproval,prepareMigration,finalizeMigration} from './integration.mjs';
+import {recordSubmission,reopenInnovation,recordInnovationDecision,recordApproval,finalizeMigration} from './integration.mjs';
 import {evaluateExperimental} from './experimental.mjs';
 import {enqueue} from './outbox.mjs';
 
@@ -96,6 +96,8 @@ export function createDiscoveryService({authenticate,read,commit}){
    }else if(command.type==='finalizeMigration'){
     require(ctx.migrationBinding&&ctx.hostMigrationResult,'MIGRATION_RECEIPT_REQUIRED');
     state=finalizeMigration(state,ctx.migrationBinding,ctx.hostMigrationResult).discovery;
+   }else if(command.type==='reopenInnovation'){
+    state=reopenInnovation(state,{expectedRevision:state.revision,registry:ctx.registry,authorization:ctx.innovationDeployment});
    }else if(command.type==='grantExperiment'){
     const grant=evaluateExperimental(state,ctx.registry,ctx.proof,ctx.experimentalPolicy);
     require(grant.allowed&&ctx.entitlementExists!==true,'EXPERIMENT_BLOCKED');
