@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {recordApproval,prepareMigration,finalizeMigration} from './integration.mjs';
-function cases({recordApproval,prepareMigration,finalizeMigration},a){
+import {recordSubmission,recordApproval,prepareMigration,finalizeMigration} from './integration.mjs';
+function cases({recordSubmission,recordApproval,prepareMigration,finalizeMigration},a){
  const initial={id:"D1",ownerId:"P1",revision:4,stage:"submitted",draft:{title:"Hydroklinge"}};
  const official={id:"pair:001:002",digest:"hash123",catalogRevision:"r2",status:"implemented",kind:"fusion",maxRank:4};
  const decision={confirmed:true,action:"approve",discoveryId:"D1",ownerId:"P1",discoveryRevision:4,decisionId:"decision1",profileId:"exp1",experimentalRevision:3};
@@ -11,8 +11,19 @@ function cases({recordApproval,prepareMigration,finalizeMigration},a){
  const context={actorId:"P1",catalogRevision:"r2",saveRevision:7,inCombat:false,requestId:"mig1"};
  const make=(over={})=>prepareMigration({discovery,experimental,official,approval,context,...over});
  const result={replayed:false,receipt:{kind:"migrate",effectId:official.id,rank:3,revision:8,digest:"receipt1"}};
+ const submissionDraft={...initial,stage:"review_ready",catalogRevision:"r1"};
+ const privateBinding={discoveryId:"D1",ownerId:"P1",discoveryRevision:4,catalogRevision:"r1",publicId:"DISC-1",category:"implementation-proposal",idempotencyKey:"key1"};
+ const sent={status:"sent",issueNumber:3,proposal:{repository:"Kuiki86/Valcrest",category:"implementation-proposal",idempotencyKey:"key1",payload:{publicId:"DISC-1"}}};
+ const submit=(s=submissionDraft,over={})=>recordSubmission(s,{expectedRevision:4,privateBinding,outbox:sent,...over});
  const done=()=>finalizeMigration(discovery,make().binding,result);
  return [
+ ["sent issue moves to submitted",()=>a.equal(submit().discovery.stage,"submitted")],
+ ["submission preserves content revision",()=>a.equal(submit().discovery.revision,4)],
+ ["queued is not submitted",()=>a.throws(()=>submit(submissionDraft,{outbox:{...sent,status:"queued"}}))],
+ ["wrong private binding blocked",()=>a.throws(()=>submit(submissionDraft,{privateBinding:{...privateBinding,ownerId:"P2"}}))],
+ ["wrong issue public ID blocked",()=>a.throws(()=>submit(submissionDraft,{privateBinding:{...privateBinding,publicId:"DISC-2"}}))],
+ ["submission replay",()=>a.equal(submit(submit().discovery).status,"replayed")],
+ ["different issue replay blocked",()=>a.throws(()=>submit(submit().discovery,{outbox:{...sent,issueNumber:9}}))],
  ["approval does not integrate",()=>a.equal(discovery.stage,"approved")],
  ["approval increments revision",()=>a.equal(discovery.revision,5)],
  ["approval leaves original untouched",()=>a.equal(initial.stage,"submitted")],
@@ -44,4 +55,4 @@ function cases({recordApproval,prepareMigration,finalizeMigration},a){
  ["no extra progression fields",()=>a.equal(Object.hasOwn(done().discovery,"xp"),false)]
  ];
 }
-for(const [name,fn] of cases({recordApproval,prepareMigration,finalizeMigration},assert)) test(name,fn);
+for(const [name,fn] of cases({recordSubmission,recordApproval,prepareMigration,finalizeMigration},assert)) test(name,fn);
