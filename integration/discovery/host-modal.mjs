@@ -15,7 +15,7 @@ export function openDiscoveryHostModal({enabled=false,document,openModal,closeMo
   closed=true;observer?.disconnect();panel?.close();
   if(closeHost&&shell.classList.contains('on')&&box.contains(root))closeModal();
  }
- panel=mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,showHeading:false,onClose:()=>dispose(true)});
+ panel=mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,showHeading:false,nativeCloseAction:true,onClose:()=>dispose(true)});
  const Observer=document.defaultView?.MutationObserver;
  if(Observer){
   observer=new Observer(()=>{if(!shell.classList.contains('on')||!box.contains(root))dispose();});

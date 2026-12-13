@@ -1,6 +1,7 @@
 'use strict';
 // Browser acceptance of native modal mounting with read-only fixture services.
 // No deployed authentication, cast, research, GitHub or Save mutation.
+// Test fixture clears the novice house-selection flag to isolate the spellbook UI.
 const A=require('node:assert/strict');
 const {chromium}=require('playwright');
 const source=require('../../tests/helpers/game-source.cjs');
@@ -12,7 +13,7 @@ const source=require('../../tests/helpers/game-source.cjs');
    await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
    await context.route(u=>u.pathname==='/index.html',async route=>{
     const html=source.html(),anchor='U.loading=true;render();',at=html.lastIndexOf(anchor);A.ok(at>=0);
-    const hook=`window.__vcDiscoveryTest={calls:0,init(){newGame({name:'Test',gender:'m',origin:'novize',st:Object.fromEntries(ST.map(k=>[k,14])),skills:[],mature:false,look:1});U.busy=false;U.screen='game';U.view='story';closeModal();render()},async open(enabled){const {openDiscoveryHostModal}=await import('/integration/discovery/host-modal.mjs');const row={id:'D1',title:'<img src=x>',intent:'Forschungsversuch',kind:'core',stage:'candidate',stageLabel:'Entdeckung',schoolName:'Arkana',mentorNames:[],questions:[],actions:['classify'],experimental:true};const result=openDiscoveryHostModal({enabled,document,openModal:modal,closeModal,readScreen:async()=>({runId:S.persist.run_id,saveRevision:S.persist.revision,hostReady:false,canCreate:true,schools:[],records:[row]}),execute:async()=>{this.calls++},newId:()=> 'req1'});await result.ready;return result.status},snapshot(){return {revision:S.persist.revision,hero:JSON.stringify(S.hero),calls:this.calls}}};`;
+    const hook=`window.__vcDiscoveryTest={calls:0,init(){newGame({name:'Test',gender:'m',origin:'novize',st:Object.fromEntries(ST.map(k=>[k,14])),skills:[],mature:false,look:1});delete S.flags.hauswahl;U.hausWahl=0;U.busy=false;U.screen='game';U.view='spells';closeModal();render()},configure(enabled){const row={id:'D1',title:'<img src=x>',intent:'Forschungsversuch',kind:'core',stage:'candidate',stageLabel:'Entdeckung',schoolName:'Arkana',mentorNames:[],questions:[],actions:['classify'],experimental:true};window.ValcrestDiscoveryHost={enabled,readScreen:async()=>({runId:S.persist.run_id,saveRevision:S.persist.revision,hostReady:false,canCreate:true,schools:[],records:[row]}),execute:async()=>{this.calls++},newId:()=> 'req1'};render()},snapshot(){return {revision:S.persist.revision,hero:JSON.stringify(S.hero),calls:this.calls}}};`;
     new (require('node:vm').Script)(hook);
     await route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html.slice(0,at)+hook+html.slice(at)});
    });
@@ -22,8 +23,10 @@ const source=require('../../tests/helpers/game-source.cjs');
    await page.waitForFunction(()=>typeof window.__vcDiscoveryTest?.init==='function');
    await page.evaluate(()=>window.__vcDiscoveryTest.init());
    const before=await page.evaluate(()=>window.__vcDiscoveryTest.snapshot());
-   A.equal(await page.evaluate(()=>window.__vcDiscoveryTest.open(false)),'disabled');
-   A.equal(await page.evaluate(()=>window.__vcDiscoveryTest.open(true)),'mounted');
+   const entry=page.getByRole('button',{name:'Liber Inventorum',exact:true});
+   A.equal(await entry.count(),0);
+   await page.evaluate(()=>window.__vcDiscoveryTest.configure(false));A.equal(await entry.count(),0);
+   await page.evaluate(()=>window.__vcDiscoveryTest.configure(true));await entry.click();
    const panel=page.locator('#vc-discovery-panel');
    await panel.getByText('Nur Leseansicht',{exact:false}).waitFor();
    const row=panel.getByRole('button',{name:'<img src=x> · Entdeckung',exact:true});
@@ -36,7 +39,7 @@ const source=require('../../tests/helpers/game-source.cjs');
    A.equal(await page.locator('#mbox').getAttribute('aria-labelledby'),'vc-discovery-title');
    await page.keyboard.press('Escape');
    await page.locator('#modal.on').waitFor({state:'hidden'});
-   A.equal(await page.evaluate(()=>window.__vcDiscoveryTest.open(true)),'mounted');
+   await entry.click();
    await page.locator('#vc-discovery-panel').getByRole('button',{name:'Schließen',exact:true}).click();
    await page.locator('#modal.on').waitFor({state:'hidden'});
    A.deepEqual(await page.evaluate(()=>window.__vcDiscoveryTest.snapshot()),before);
