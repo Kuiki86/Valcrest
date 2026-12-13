@@ -18,9 +18,9 @@ function createIntegrationModule(){
   if(!Number.isSafeInteger(experimental.rank)||experimental.rank<1||!Number.isSafeInteger(official.maxRank)||official.maxRank<1)return deny("incompatible-mastery");
   if(!id(context.requestId))return deny("request-id");
   let masteryPlan=null;
-  if(mastery!==undefined||approval.compatible!==true||experimental.rank>official.maxRank){
+  if(mastery!==undefined||experimental.progress!=null||approval.compatible!==true||experimental.rank>official.maxRank){
    if(context.reserveMigrationSupported!==true)return deny("reserve-host-not-supported");
-   if(!mastery?.mapping||mastery.mapping.decisionId!==approval.masteryMappingDecisionId)return deny("mastery-mapping");
+   if(!mastery?.mapping||mastery.mapping.decisionId!==approval.masteryMappingDecisionId||typeof approval.compatible!=="boolean"||(approval.compatible===false&&mastery.mapping.kind!=="reviewed-change"))return deny("mastery-mapping");
    masteryPlan=planMasteryMigration({source:experimental,official,mapping:mastery.mapping,currentRank:mastery.currentRank,context:{...context,activeEffects:approval.activeEffects}});
    if(masteryPlan.status!=="ready")return deny(masteryPlan.reason);
   }
@@ -38,7 +38,7 @@ function createIntegrationModule(){
   if(binding.masteryPlan){integrated.masteryReserveRevision=binding.masteryPlan.reserve.revision;integrated.sourceRank=binding.masteryPlan.reserve.sourceRank;integrated.remainingRanks=binding.masteryPlan.reserve.remainingRanks;}
   if(discovery.stage==="integrated"){
    const old=discovery.integrationReceipt;
-   if(!old||Object.keys(integrated).some(k=>old[k]!==integrated[k]))throw Error("different integration receipt");
+   if(!old||Object.keys(old).length!==Object.keys(integrated).length||Object.keys(integrated).some(k=>old[k]!==integrated[k]))throw Error("different integration receipt");
    return {status:"replayed",discovery:copy(discovery)};
   }
   if(discovery.stage!=="approved"||discovery.revision!==binding.discoveryRevision||!rev(discovery.revision)||discovery.integrationApproval?.effectId!==binding.effectId||discovery.integrationApproval?.officialDigest!==binding.officialDigest||discovery.integrationApproval?.catalogRevision!==binding.catalogRevision||discovery.integrationApproval?.experimentalRevision!==binding.experimentalRevision)throw Error("stale discovery approval");
