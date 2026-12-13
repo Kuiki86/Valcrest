@@ -259,8 +259,21 @@ function memAdd(n,t){const v=S.npcs[n];if(!v)return;v.mem=v.mem||[];if(v.mem.som
 function jealCheck(n){const v=S.npcs[n];if(!v||v.rel<30)return;for(const[k,o]of Object.entries(S.npcs)){if(k===n||o.jeal||(S.comp&&S.comp.n===n&&!o.rom))continue;const cares=o.rom||(o.rel>=60&&hashS(k)%3===0);if(cares&&Math.random()<(o.rom?.5:.25)){o.jeal={of:n,d:S.day};S.log.push({who:'sys',text:`${k} hat bemerkt, wie nah du ${n} stehst – und schweigt auffällig.`})}}}
 function jealDay(){for(const[k,o]of Object.entries(S.npcs||{}))if(o.jeal){o.rel=clamp(o.rel-1,-100,100);if(S.day-o.jeal.d>7)delete o.jeal}}
 const tkN=()=>S.talk&&S.talk.n;
-function npcPick(){const keep=new Set([...(S.recentNpcs||[]).slice(0,5),tkN(),S.comp&&S.comp.n,S.rival&&S.rival.name].filter(Boolean));for(const[n,v]of Object.entries(S.npcs))if(v.rom||v.jeal)keep.add(n);const all=Object.entries(S.npcs);const picked=all.filter(([n])=>keep.has(n));for(const e of all.slice().reverse()){if(picked.length>=6)break;if(!keep.has(e[0])){picked.push(e);keep.add(e[0])}}return picked.slice(0,9)}
-const npcExtra=(n,v,full)=>{const t=npcTaste(n),ut=npcUnterTaste(n);return`${full||v.rom?`; Geschmack: mag ${GIFTK[t[0]]}, mag nicht ${GIFTK[t[1]]}${S.mature&&(v.rom||v.rel>=40)?`; heimliche Vorliebe beim Untergewand: ${UST[ut[0]]}, nicht ${UST[ut[1]]} (nur andeuten)`:''}`:''}${(v.mem||[]).length?'; gemeinsam erlebt: '+v.mem.slice(full?-2:-1).join(' / '):''}${v.jeal?'; EIFERSÜCHTIG auf '+v.jeal.of+' (zeigt es, spricht es irgendwann an)':''}`};
+function npcPick(){
+ const witnesses=npcKnowledgeWitnesses();
+ const keep=new Set([...(S.recentNpcs||[]).slice(0,5),tkN(),S.comp&&S.comp.n,S.rival&&S.rival.name].filter(Boolean));
+ const all=Object.entries(S.npcs);
+ for(const [name,npc] of all)if(npc.rom||npc.jeal)keep.add(name);
+ const known=new Map(all);
+ const picked=[...witnesses].filter(name=>known.has(name)).map(name=>[name,known.get(name)]);
+ picked.push(...all.filter(([name])=>!witnesses.has(name)&&keep.has(name)));
+ for(const entry of all.slice().reverse()){
+  if(picked.length>=6)break;
+  if(!witnesses.has(entry[0])&&!keep.has(entry[0]))picked.push(entry);
+ }
+ return picked.slice(0,9)
+}
+const npcExtra=(n,v,full)=>{const t=npcTaste(n),ut=npcUnterTaste(n);return`${full||v.rom?`; Geschmack: mag ${GIFTK[t[0]]}, mag nicht ${GIFTK[t[1]]}${S.mature&&(v.rom||v.rel>=40)?`; heimliche Vorliebe beim Untergewand: ${UST[ut[0]]}, nicht ${UST[ut[1]]} (nur andeuten)`:''}`:''}${npcKnowledgeWitnesses().has(n)&&Array.isArray(v.mem)&&v.mem.length?'; gemeinsam erlebt: '+v.mem.slice(full?-2:-1).join(' / '):''}${v.jeal?'; EIFERSÜCHTIG auf '+v.jeal.of+' (zeigt es, spricht es irgendwann an)':''}`};
 
 /* ============ Vertiefung: Magie ============ */
 const SPM=[[0,''],[10,'Geübt'],[30,'Vertraut'],[75,'Meisterhaft'],[150,'Vollendet']];
@@ -696,13 +709,13 @@ function lzOffers(){if(!knappeL()||S.combat)return[];const L=LZ(),o=[],m=S.min??
 function lzAct(v){const L=LZ(),h=H(),f=S.flags,ms=mySchool();if(U.busy||S.combat)return;
  if(v==='stall'){f.lzStall=S.day;advMin(30);L.horse.bond=Math.min(100,L.horse.bond+5+rnd(4));toast(L.horse.n+': Bindung '+L.horse.bond);save();render();return}
  if(v==='uebung'){f.lzUeb=S.day;const k=ms?LRIV[ms]:pick(Object.keys(KAMERADEN));const n=pick(KAMERADEN[k]);advMin(30);startCombat([{name:n+' ('+schoolName(k)+')',tier:'normal',element:'phys',level:h.level}]);if(S.combat){S.combat.duel={kind:'k_uebung',school:k,name:n};clog('Übungskampf mit stumpfen Waffen: Wer fällt, verliert – niemand stirbt.')}save();render();return}
- if(v==='wache'){f.lzWache=S.day;advMin(180);const k=pick(Object.keys(KAMERADEN));const d=pick(['steinbezirk','hafen','gildenring','gosse','tempel']);S.loc=d;dm({kind:'visit',say:'Ich trete zum Wachdienst an.',text:`Wachdienst der Silbernen Lanze mit Kamerad ${pick(KAMERADEN[k])} in ${DIST[d].n}. Baue eine glaubwürdige Situation mit moralischer Wahl ein (Bestechung, ein Dieb aus Hunger, eine Schlägerei, ein Adliger, der sich über das Gesetz stellt). Je nach Entscheidung "ehre" vergeben.`});return}
+ if(v==='wache'){f.lzWache=S.day;advMin(180);const k=pick(Object.keys(KAMERADEN));const d=pick(['steinbezirk','hafen','gildenring','gosse','tempel']);npcChangeDistrict(d);dm({kind:'visit',say:'Ich trete zum Wachdienst an.',text:`Wachdienst der Silbernen Lanze mit Kamerad ${pick(KAMERADEN[k])} in ${DIST[d].n}. Baue eine glaubwürdige Situation mit moralischer Wahl ein (Bestechung, ein Dieb aus Hunger, eine Schlägerei, ein Adliger, der sich über das Gesetz stellt). Je nach Entscheidung "ehre" vergeben.`});return}
  if(v==='dienst'){f.lzDienst=S.day;advMin(180);dm({kind:'visit',say:`Ich melde mich zum Dienst bei ${L.knight[0]}.`,text:`Knappendienst bei ${L.knight[0]} (${HOUSES[L.knight[1]][0]}, ${L.knight[2]}): Rüstung anlegen, Pferd satteln, Botengänge, Aufwartung bei Hofe. Verknüpfe es mit den Intrigen der Adelshäuser; manchmal erfährt der Held dabei etwas, das er nicht wissen sollte.`});return}
  if(v==='turnier'){const t=S.lturn&&S.lturn.day===S.day?S.lturn:(S.lturn={day:S.day,stage:1});if(t.stage===1){advMin(60);const bon=Math.floor(L.horse.bond/20)+(L.gunst?1:0);let hits=0;const lines=[];for(let i=1;i<=3;i++){const sk=(SK.Tierkunde&&md(h.st.WEI)>md(rc11EffectiveStat(h,'STR')))?'Tierkunde':'Athletik';const r=check(sk,SK[sk],11+i*2-bon);if(r.ok)hits++;lines.push(`Gang ${i}: ${r.txt}`)}S.log.push({who:'roll',text:'Tjost: '+lines.join(' · ')+(bon?` (Pferd und Gunst +${bon})`:''),ok:hits>=2});
    if(hits>=2){t.stage=2;lzPts(ms,10,null);S.log.push({who:'sys',text:`Tjost gewonnen (${hits}/3 Treffer)! Im Finale wartet der Schwertkampf.`});save();render();dm({kind:'visit',say:'Ich reite zur Tjost an.',text:`Lanzenturnier auf dem Kronhügel: Der Held gewinnt die Tjost mit ${hits} von 3 Treffern auf ${L.horse.n}. Beschreibe Tribüne, Adelshäuser, Jubel, vielleicht eine Gunstbezeugung. Kündige das Finale im Schwertkampf an, starte aber keinen Kampf.`})}
    else{t.done=1;lzPts(ms,3,null);save();render();dm({kind:'visit',say:'Ich reite zur Tjost an.',text:`Lanzenturnier: Der Held verliert die Tjost (${hits}/3 Treffer) und landet im Sand. Erzähle Spott, Trost, Lehren.`})}return}
   const k=Object.entries(L.pts).filter(([x])=>x!==ms).sort((a,b)=>b[1]-a[1])[0][0];const n=pick(KAMERADEN[k]);startCombat([{name:n+' ('+schoolName(k)+')',tier:'elite',element:'phys',level:h.level+1}]);if(S.combat){S.combat.duel={kind:'k_turnier',school:k,name:n};clog('Finale des Lanzenturniers! Schwertkampf mit Turnierwaffen vor der ganzen Stadt.')}save();render();return}
- if(v==='feldStart'){L.feld={stage:1,succ:0};S.loc='hain';v='feld'}
+ if(v==='feldStart'){L.feld={stage:1,succ:0};npcChangeDistrict('hain');v='feld'}
  if(v==='feld'){const F=L.feld,top=pick(SURV);const r=check('Überleben','WEI',11+F.stage*2);if(r.ok)F.succ++;advMin(480);const st=F.stage;let tail='';if(st>=3){const g=F.succ>=3?['ausgezeichnet',10,15]:F.succ===2?['bestanden',5,8]:['durchgefallen',-3,2];lzEhre(g[1],null);lzPts(ms,g[2],null);gainXP(30+F.succ*20);L.feld=null;L.lastFeld=S.day;tail=` Ende der Übung, Bewertung des Ausbilders: ${g[0]}.`}else F.stage++;
   dm({kind:'visit',say:`Feldübung, Tag ${st}.`,rollTxt:r.txt,rollOk:r.ok,text:`Survival-Feldübung der Knappen im Wald vor der Hainmauer, Tag ${st} von 3, mit Kameraden und Ausbilder. Thema heute: ${top}. Probe Überleben: ${r.txt}. Erkläre das Survival-Wissen sachlich korrekt und praktisch nachvollziehbar (bei Pflanzen und Erster Hilfe vorsichtig und richtig) und melde es als "wissen". Gefahren sind möglich (Wölfe, Wilderer, Unwetter).${tail}`});return}}
 function kDuelEnd(win){const c=C(),d=c.duel,h=H(),ch=[],L=LZ(),ms=mySchool();S.combat=null;h.hp=Math.max(Math.ceil(maxHp()/2),h.hp);let txt;
