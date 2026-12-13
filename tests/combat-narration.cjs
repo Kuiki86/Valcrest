@@ -89,7 +89,7 @@ A.equal(enemyEvents.length,3);
 enemyEvents=N.actionHighlights(enemyEvents,{kind:"enemy",name:"Wächter",result:"reinforce"});
 A.ok(N.selectActions(enemyEvents,1).some(e=>e.result==="reinforce"));
 const applyStart=host.indexOf("function applyEffects(j,e,a){");
-const applyEnd=host.indexOf("let nclEchoQuest=null;",applyStart);
+const applyEnd=host.indexOf("const proposed=dmValidateProposals(j);",applyStart);
 A.ok(applyStart>=0&&applyEnd>applyStart);
 const guard=new Function("S","globalThis","j","e","a",host.slice(applyStart,applyEnd)+"throw Error('regular effect path');} return applyEffects(j,e,a);");
 for(const kind of ["combatEnd","fled","duel","parley","surrender","survived","wake"]){
