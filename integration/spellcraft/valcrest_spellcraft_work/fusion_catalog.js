@@ -1,6 +1,7 @@
 'use strict';
 // The generated 1.7.15 snapshot is also used for historical regression tests.
 const data=structuredClone(require('./registry.json'));
+for(const p of data.legacyElementFusions)Object.assign(p,require('./classic_profiles.json')[p.id]);
 function compile(source){
  const all=new Map(),index=new Map();
  for(const p of [...source.pairs,...source.legacyElementFusions]){
