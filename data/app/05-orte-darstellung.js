@@ -9,7 +9,39 @@ const rawPrice=it=>nice(mktF(it)*(1+((hag(S.loc)||{}).pct||0)/100)*((1+.25*((it.
 /*EC2*/function craftPool(outs,mats){const tot=Object.entries(mats).reduce((a,[k,c])=>a+(MP[k]!=null?MP[k]:0)*c,0);const n=outs.length;const per=Math.floor(tot/n);outs.forEach((o,i)=>{o.pool=per+(i===0?tot-per*n:0);o.bom=Object.fromEntries(Object.entries(mats).map(([k,c])=>[k,c/n]))})}
 const SALV_EX=it=>{const d=IT[it.def]||{};return !!(d.ua||d.fixed||d.k==='quest'||it.ua||it.noSalv||d.gar||(it.gems||[]).length)};
 function salvPreview(uid){const it=S.inv.items.find(i=>i.uid===uid);if(!it||!it.bom)return{status:'nobom'};if(SALV_EX(it))return{status:'excluded'};if(Object.keys(it.bom).some(k=>MATS[k]==null))return{status:'unknownmat'};const q=hasMasterFx('gemPct')||profLv('Schmied')>=10?.65:.5;const out={};for(const[k,c]of Object.entries(it.bom)){const n=Math.floor(c*q);if(n>0)out[k]=n}if(!Object.keys(out).length)return{status:'zero'};return{status:'ok',out,q}}
-function salvCommit(uid){const p=salvPreview(uid);if(p.status!=='ok')return p;const h=H();S.inv.items=S.inv.items.filter(i=>i.uid!==uid);for(const[k,n]of Object.entries(p.out))h.mats[k]=(h.mats[k]||0)+n;return{status:'ok',out:p.out}}
+// Inventory and chest remain the source of truth for active instances.
+function dmItemRecord(uid){
+ const carried=S.inv?.items?.find(i=>i.uid===uid);
+ if(carried)return {uid,def:carried.def,status:'aktiv',place:'inventar'};
+ const stored=S.home?.chest?.find(i=>i.uid===uid);
+ if(stored)return {uid,def:stored.def,status:'aktiv',place:'heimtruhe'};
+ const records=S.dmItemHistory;
+ return records&&Object.prototype.hasOwnProperty.call(records,uid)?records[uid]:null
+}
+function homeChestTake(uid){
+ if(typeof uid!=='string'||!uid)return null;
+ const chest=HOME().chest;
+ const index=chest.findIndex(item=>item.uid===uid);
+ if(index<0)return null;
+ const item=chest.splice(index,1)[0];
+ item.placed=false;
+ S.inv.items.push(item);
+ autoPlace(item);
+ return item
+}
+function dmHomeChestContext(action){
+ const text=String(action?.say||action?.text||'');
+ if(!/\b(?:heimtruhe|(?:mein|unser)(?:e|er) truhe|truhe (?:zu hause|daheim))\b/i.test(text)||S.loc!==homeLoc())return '';
+ const contents=(S.home?.chest||[]).filter(item=>Object.prototype.hasOwnProperty.call(IT,item.def)).map(itemName);
+ const unique=[...new Set(contents)],names=unique.slice(0,20);
+ return '\nHEIMTRUHE: '+(names.length?names.join(', ')+(names.length<unique.length?' (Auszug)':''):'leer')+
+  '. Der Inhalt wird vom Spiel verwaltet. Ein- und Auslagern erfolgen über das Zuhause-Menü.'
+}
+function dmItemRetire(item,status){
+ if(!item||typeof item.uid!=='string'||!item.uid||!['verloren','zerstört'].includes(status))return;
+ S.dmItemHistory={...S.dmItemHistory,[item.uid]:{uid:item.uid,def:item.def,status,loc:S.loc}};
+}
+function salvCommit(uid){const p=salvPreview(uid);if(p.status!=='ok')return p;const h=H();dmItemRetire(S.inv.items.find(i=>i.uid===uid),'zerstört');S.inv.items=S.inv.items.filter(i=>i.uid!==uid);for(const[k,n]of Object.entries(p.out))h.mats[k]=(h.mats[k]||0)+n;return{status:'ok',out:p.out}}
 const sellOf=it=>{const flags=M().rc11Flags||{};const v=flags.d08SaleRarity===it?.rar&&it?.def!=='IX-D08'?Math.round(sellOf0(it)*1.1):sellOf0(it);let r=it&&it.paid!=null?Math.min(v,it.paid):v;if(it&&it.pool!=null)r=Math.min(r,Math.floor(.8*it.pool));/*EC3*/if(it&&IT[it.def]){const a=priceOf(it);if(a>1)r=Math.min(r,a-1)}return Math.max(0,r)};
 const ECON_PILOT=false;const econOn=()=>ECON_PILOT||!!U.econPilot;
 const econIdx=(D,Sx,T)=>T>0&&Sx>=0&&D>0?Math.min(2.5,Math.max(.5,D*2*T/(Sx+T))):1;
@@ -192,7 +224,7 @@ function schEnsure(){if(!schOn())return false;for(const[k,[n,p]]of Object.entrie
 const SCHSALV_DC=13;/*vorhandene Handwerksprobe: Fingerfertigkeit SG 13 (kraftLesson)*/
 function schSalvPreview(uid){const it=S.inv.items.find(i=>i.uid===uid);if(!it||!it.schBom)return{status:'nobom'};if(S.combat)return{status:'combat'};if(IT[it.def]&&(IT[it.def].ua||IT[it.def].story))return{status:'excluded'};const lv=profLv('Schneider'),q=Math.min(1,.5+.05*Math.max(0,lv-(it.schMin||1)));const safe={},best={};for(const[k,n]of Object.entries(it.schBom)){const a=Math.floor(n*.5),b=Math.floor(n*q);if(a>0)safe[k]=a;if(b>0)best[k]=b}return{status:'ok',safe,best,q,dc:SCHSALV_DC}}
 function schSalvCommit(uid){S.schSalv=S.schSalv||{};if(S.schSalv[uid])return Object.assign({status:'done'},S.schSalv[uid]);const p=schSalvPreview(uid);if(p.status!=='ok')return p;const r=check('Fingerfertigkeit','GES',p.dc);const out=r.ok?p.best:p.safe,h=H();
- S.inv.items=S.inv.items.filter(i=>i.uid!==uid);for(const[k,n]of Object.entries(out))h.mats[k]=(h.mats[k]||0)+n;if(S.uwSel===uid)S.uwSel=null;S.schSalv[uid]={ok:!!r.ok,out};return{status:'ok',ok:!!r.ok,out}}
+ dmItemRetire(S.inv.items.find(i=>i.uid===uid),'zerstört');S.inv.items=S.inv.items.filter(i=>i.uid!==uid);for(const[k,n]of Object.entries(out))h.mats[k]=(h.mats[k]||0)+n;if(S.uwSel===uid)S.uwSel=null;S.schSalv[uid]={ok:!!r.ok,out};return{status:'ok',ok:!!r.ok,out}}
 function schCraft(id){if(!schEnsure())return{status:'inactive'};const r=SCHR.find(x=>x.id===id);if(!r)return{status:'unknown'};if(S.combat)return{status:'combat'};if(!profHere('Schneider'))return{status:'noshop'};if(profLv('Schneider')<SCHST[r.st])return{status:'level'};if(!hasMats(r.ing))return{status:'mats'};const h=H(),fee=SCHFEE[r.st];if(h.cu<fee)return{status:'fee'};
  for(const[k,n]of Object.entries(r.ing))h.mats[k]-=n;h.cu-=fee;advMin(r.min);const it=makeItem(r.out,0);it.pool=Object.entries(r.ing).reduce((a,[k,n])=>a+MP[k]*n,0)+fee;it.noSalv=1;it.schBom=Object.assign({},r.ing);it.schMin=SCHST[r.st];S.inv.items.push(it);autoPlace(it);return{status:'ok',uid:it.uid}}
 function doCraft(rid,tu){const r=RCP.find(x=>x.id===rid),h=H();if(!vcRecipeKnown(r)||!profHere(r.p)||S.combat||U.busy)return;let mats=r.mats,tgt=null,need=r.l;
@@ -412,6 +444,27 @@ const CLUES={
  m7:['hain','Die ältesten Bäume des Hains wurzeln nicht in Erde, sondern in etwas Warmem.'],
  m8:['kronhuegel','Das Schloss steht nicht auf einem Hügel, sondern auf einem Deckel: dem Gründungssiegel.']};
 const MYST=[[3,'Erste Ahnung: Unter Valcrest schläft etwas Lebendiges.'],[6,'Der Dreizehnte: Ein vergessener Gott wurde bei der Gründung unter der Stadt eingesperrt.'],[8,'Das Siegel bricht: Wer es öffnet oder erneuert, entscheidet über das Schicksal der Stadt.']];
+function storyClueIds(st){
+ const ids=Array.isArray(st.clues)?st.clues:[];
+ return [...new Set(ids.filter(id=>typeof id==='string'&&Object.hasOwn(CLUES,id)))]
+}
+function storyClueReveals(ids){
+ return MYST.filter(([threshold])=>ids.length>=threshold)
+}
+function storyRecordClue(st,id,district,ch){
+ if(typeof id!=='string'||!Object.hasOwn(CLUES,id)||CLUES[id][0]!==district)return;
+ const ids=storyClueIds(st);
+ if(ids.includes(id))return;
+ ids.push(id);
+ st.clues=ids;
+ ch.push(['Hinweis zum Geheimnis der Tiefe ('+ids.length+'/8)',1]);
+ S.memory.push('Hinweis zum Geheimnis der Tiefe: '+CLUES[id][1]);
+ const milestone=MYST.find(([threshold])=>threshold===ids.length);
+ if(milestone){
+  S.log.push({who:'sys',text:'Das Geheimnis der Tiefe: '+milestone[1]});
+  gainXP(40)
+ }
+}
 const VALUES={ehre:['Ehre','Gesetz, Treue, Wort halten'],freiheit:['Freiheit','Regeln brechen, eigene Wege'],macht:['Macht','Einfluss, Stärke, Ehrgeiz'],mitgefuehl:['Mitgefühl','Schwache schützen, vergeben']};
 const VOICE={kronhuegel:'förmlich und glänzend, Etikette, Intrigen hinter Lächeln',arkanum:'gelehrt und staunend, Wunder mit Regeln, Bücherstaub',gildenring:'geschäftig und verschlagen, Handel, Gerüchte, Hintergedanken',messing:'laut, dampfend, technisch, Erfindergeist und Gefahr',hafen:'salzig, laut und derb, Fernweh und Abenteuer',gosse:'rau und knapp, Straßenslang, Hunger, Zusammenhalt',tiefe:'beklemmend und still, Echo, Tropfen, uralte Dunkelheit',hain:'ruhig und uralt, Naturgeister, Feuerschein',steinbezirk:'warm und bodenständig, Alltag, Klatsch, Handwerk',tempel:'feierlich und streng, Glaube, Gesetz, Weihrauch'};
 function newStory(){return{arc:{act:0,done:[],since:0},fronts:{kult:0,gilden:0,senat:0,messing:0},news:[],threads:[],tid:0,conseq:[],cid:0,werte:{ehre:0,freiheit:0,macht:0,mitgefuehl:0},clues:[],pace:[],initiative:null,lastInit:null}}
