@@ -1,0 +1,442 @@
+{
+  "revision": "c46ab8b9432612ee90de8580d900cd48de08b3a7",
+  "schools": [
+    {
+      "id": "hervor",
+      "name": "Hervorrufung",
+      "kind": "magic",
+      "assetId": "fx_feuer",
+      "mentorIds": [
+        "npc_magistra-ilvane-sorrel"
+      ]
+    },
+    {
+      "id": "bann",
+      "name": "Bannmagie",
+      "kind": "magic",
+      "assetId": "fx_arkan",
+      "mentorIds": []
+    },
+    {
+      "id": "illu",
+      "name": "Illusion",
+      "kind": "magic",
+      "assetId": "fx_arkan",
+      "mentorIds": [
+        "npc_meisterin-liora-vane"
+      ]
+    },
+    {
+      "id": "verz",
+      "name": "Verzauberung",
+      "kind": "magic",
+      "assetId": "fx_arkan",
+      "mentorIds": [
+        "npc_meisterin-liora-vane"
+      ]
+    },
+    {
+      "id": "nekro",
+      "name": "Nekromantie",
+      "kind": "magic",
+      "assetId": "fx_schatten",
+      "mentorIds": [
+        "npc_magister-varek-dunmoor"
+      ]
+    },
+    {
+      "id": "beschw",
+      "name": "Beschwörung",
+      "kind": "magic",
+      "assetId": "fx_natur",
+      "mentorIds": []
+    },
+    {
+      "id": "erk",
+      "name": "Erkenntnis",
+      "kind": "magic",
+      "assetId": "fx_erde",
+      "mentorIds": []
+    },
+    {
+      "id": "verw",
+      "name": "Verwandlung",
+      "kind": "magic",
+      "assetId": "fx_erde",
+      "mentorIds": [
+        "npc_magister-corvin-hale"
+      ]
+    },
+    {
+      "id": "licht",
+      "name": "Lichtmagie",
+      "kind": "magic",
+      "assetId": "fx_licht",
+      "mentorIds": [
+        "npc_alt-druide-hesper-moos"
+      ]
+    },
+    {
+      "id": "runen",
+      "name": "Runenmagie",
+      "kind": "magic",
+      "assetId": "fx_erde",
+      "mentorIds": [
+        "npc_magister-corvin-hale"
+      ]
+    },
+    {
+      "id": "hex",
+      "name": "Hextech",
+      "kind": "magic",
+      "assetId": "fx_blitz",
+      "mentorIds": [
+        "npc_magistra-ilvane-sorrel"
+      ]
+    },
+    {
+      "id": "blut",
+      "name": "Blutmagie",
+      "kind": "magic",
+      "assetId": "fx_blut",
+      "mentorIds": [
+        "npc_magister-varek-dunmoor"
+      ]
+    },
+    {
+      "id": "dunkel",
+      "name": "Dunkle Künste",
+      "kind": "magic",
+      "assetId": "fx_schatten",
+      "mentorIds": []
+    },
+    {
+      "id": "voodoo",
+      "name": "Voodoo",
+      "kind": "magic",
+      "assetId": "fx_schatten",
+      "mentorIds": []
+    },
+    {
+      "id": "scham",
+      "name": "Schamanismus",
+      "kind": "magic",
+      "assetId": "fx_wind",
+      "mentorIds": [
+        "npc_alt-druide-hesper-moos",
+        "npc_magistra-ilvane-sorrel"
+      ]
+    },
+    {
+      "id": "druide",
+      "name": "Druidentum",
+      "kind": "magic",
+      "assetId": "fx_natur",
+      "mentorIds": [
+        "npc_alt-druide-hesper-moos"
+      ]
+    },
+    {
+      "id": "eldritch",
+      "name": "Eldritch",
+      "kind": "magic",
+      "assetId": "fx_leere",
+      "mentorIds": [
+        "npc_magister-varek-dunmoor"
+      ]
+    },
+    {
+      "id": "chrono",
+      "name": "Chronomantie",
+      "kind": "magic",
+      "assetId": "fx_arkan",
+      "mentorIds": [
+        "npc_hueterin-der-uhr"
+      ]
+    },
+    {
+      "id": "kraft",
+      "name": "Kraftwirken",
+      "kind": "magic",
+      "assetId": "fx_wind",
+      "mentorIds": [
+        "npc_mutter-wispel"
+      ]
+    },
+    {
+      "id": "klinge",
+      "kind": "combat",
+      "assetId": "fx_phys",
+      "mentorIds": [
+        "aldric"
+      ]
+    },
+    {
+      "id": "stange",
+      "kind": "combat",
+      "assetId": "fx_phys",
+      "mentorIds": [
+        "ysolde"
+      ]
+    },
+    {
+      "id": "wucht",
+      "kind": "combat",
+      "assetId": "fx_phys",
+      "mentorIds": [
+        "brakk"
+      ]
+    },
+    {
+      "id": "fern",
+      "kind": "combat",
+      "assetId": "fx_phys",
+      "mentorIds": [
+        "kira"
+      ]
+    },
+    {
+      "id": "schild",
+      "kind": "combat",
+      "assetId": "fx_phys",
+      "mentorIds": [
+        "theron"
+      ]
+    },
+    {
+      "id": "feuer",
+      "kind": "combat",
+      "assetId": "fx_phys",
+      "mentorIds": [
+        "mira"
+      ]
+    }
+  ],
+  "cores": {
+    "funke": {
+      "school": "Hervorrufung",
+      "mana": 2,
+      "element": "feuer"
+    },
+    "frostsplitter": {
+      "school": "Hervorrufung",
+      "mana": 2,
+      "element": "frost"
+    },
+    "arkanschild": {
+      "school": "Bannmagie",
+      "mana": 2,
+      "element": "arkan"
+    },
+    "fluchnadel": {
+      "school": "Voodoo",
+      "mana": 1,
+      "element": "schatten"
+    },
+    "segensklinge": {
+      "school": "Lichtmagie",
+      "mana": 1,
+      "element": "licht"
+    },
+    "giftklinge": {
+      "school": "Dunkle Künste",
+      "mana": 1,
+      "element": "natur"
+    },
+    "funkenkugel": {
+      "school": "Hextech",
+      "mana": 2,
+      "element": "blitz"
+    },
+    "trugbild": {
+      "school": "Illusion",
+      "mana": 1,
+      "element": "arkan"
+    },
+    "blutpakt": {
+      "school": "Blutmagie",
+      "mana": 2,
+      "element": "blut"
+    },
+    "loafluch": {
+      "school": "Voodoo",
+      "mana": 2,
+      "element": "schatten"
+    },
+    "rattenschwarm": {
+      "school": "Beschwörung",
+      "mana": 2,
+      "element": "natur"
+    },
+    "heiligeslicht": {
+      "school": "Lichtmagie",
+      "mana": 2,
+      "element": "licht"
+    },
+    "natur_heilung": {
+      "school": "Druidentum",
+      "mana": 2,
+      "element": "natur"
+    },
+    "klingensturm": {
+      "school": "Hervorrufung",
+      "mana": 2,
+      "element": "wind"
+    },
+    "runenwall": {
+      "school": "Runenmagie",
+      "mana": 2,
+      "element": "erde"
+    },
+    "tiergeist": {
+      "school": "Schamanismus",
+      "mana": 2,
+      "element": "natur"
+    },
+    "jaegermal": {
+      "school": "Erkenntnis",
+      "mana": 1,
+      "element": "erde"
+    },
+    "feuerball": {
+      "school": "Hervorrufung",
+      "mana": 4,
+      "element": "feuer"
+    },
+    "verwirrung": {
+      "school": "Verzauberung",
+      "mana": 2,
+      "element": "arkan"
+    },
+    "todesgriff": {
+      "school": "Nekromantie",
+      "mana": 3,
+      "element": "schatten"
+    },
+    "dornen": {
+      "school": "Druidentum",
+      "mana": 3,
+      "element": "natur"
+    },
+    "hexblitz": {
+      "school": "Hextech",
+      "mana": 3,
+      "element": "blitz"
+    },
+    "leerenblick": {
+      "school": "Eldritch",
+      "mana": 3,
+      "element": "leere"
+    },
+    "lebensband": {
+      "school": "Blutmagie",
+      "mana": 2,
+      "element": "blut"
+    },
+    "sturmruf": {
+      "school": "Schamanismus",
+      "mana": 3,
+      "element": "wind"
+    },
+    "steinhaut": {
+      "school": "Verwandlung",
+      "mana": 2,
+      "element": "erde"
+    },
+    "feuersturm": {
+      "school": "Hervorrufung",
+      "mana": 3,
+      "element": "feuer"
+    },
+    "seelenfrost": {
+      "school": "Nekromantie",
+      "mana": 3,
+      "element": "frost"
+    },
+    "dampfstoss": {
+      "school": "Hervorrufung",
+      "mana": 3,
+      "element": "wind"
+    },
+    "gewitter": {
+      "school": "Schamanismus",
+      "mana": 3,
+      "element": "blitz"
+    },
+    "lavastrom": {
+      "school": "Hervorrufung",
+      "mana": 3,
+      "element": "feuer"
+    },
+    "giftnebel": {
+      "school": "Druidentum",
+      "mana": 2,
+      "element": "natur"
+    },
+    "heiligfeuer": {
+      "school": "Lichtmagie",
+      "mana": 3,
+      "element": "licht"
+    },
+    "leerenblitz": {
+      "school": "Eldritch",
+      "mana": 3,
+      "element": "leere"
+    },
+    "blutdornen": {
+      "school": "Blutmagie",
+      "mana": 2,
+      "element": "blut"
+    },
+    "sternenfall": {
+      "school": "Hervorrufung",
+      "mana": 4,
+      "element": "arkan"
+    },
+    "zeitriss": {
+      "school": "Chronomantie",
+      "mana": 3,
+      "element": "arkan"
+    },
+    "zeitschleife": {
+      "school": "Chronomantie",
+      "mana": 4,
+      "element": "arkan"
+    },
+    "hast": {
+      "school": "Chronomantie",
+      "mana": 4,
+      "element": "arkan"
+    },
+    "kraftstoss": {
+      "school": "Kraftwirken",
+      "mana": 2,
+      "element": "arkan"
+    },
+    "kraftzug": {
+      "school": "Kraftwirken",
+      "mana": 2,
+      "element": "arkan"
+    },
+    "schwebefeld": {
+      "school": "Kraftwirken",
+      "mana": 4,
+      "element": "wind"
+    },
+    "schwerefeld": {
+      "school": "Kraftwirken",
+      "mana": 3,
+      "element": "erde"
+    },
+    "umlenkfeld": {
+      "school": "Kraftwirken",
+      "mana": 3,
+      "element": "wind"
+    },
+    "implosion": {
+      "school": "Kraftwirken",
+      "mana": 4,
+      "element": "erde"
+    }
+  }
+}

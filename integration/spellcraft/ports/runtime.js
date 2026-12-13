@@ -1,0 +1,173 @@
+'use strict';
+// Trusted Node host only. No raw target checks, dice or engine commands from the client.
+const {isDeepStrictEqual:same}=require('node:util');
+const catalog=require('./catalog'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
+const journal=require('../valcrest_spellcraft_work/combat_chronicle');
+const {int,id,ok,dist}=require('../valcrest_spellcraft_work/modular_transaction');
+const {revision,engineRevision,freeze}=catalog;
+const fields=['round','type','actorId','sourceId','targetId','recipientId','spellId','element','hpLoss','healing','status','duration','structuralDamage'];
+const visibleTypes=['damage.applied','heal.applied','status.applied','status.ended','structure.damaged','corrosion.applied','corrosion.ended'];
+function chronicle(s,canSeeEvent){
+ return journal.visibleEntries(s,canSeeEvent).filter(e=>visibleTypes.includes(e.type))
+  .map(e=>Object.fromEntries(fields.filter(k=>Object.hasOwn(e,k)).map(k=>[k,e[k]])));
+}
+function resolve(id,profile){
+ const p=catalog.operation(id);
+ ok(p,'UNSUPPORTED_OPERATION');
+ const entry=catalog.spellSnapshot().entries.find(x=>x.id===id);
+ ok(same(entry.draft.profile,profile),'PROFILE_CHANGED');
+ return p;
+}
+// One call at the server boundary, using the same prerequisites in sandbox and host.
+function run(state,binding,action,random){
+ const {effectId,profile,actorId,rank}=binding,p=resolve(effectId,profile);
+ const {targets,requestId}=action;
+ ok(binding.catalogRevision===revision&&state.mode==='combat'&&id(actorId)&&id(requestId)&&
+  int(rank,1,4)&&action.revision===state.revision&&action.actorId===actorId&&
+  action.effectId===effectId&&action.rank===rank&&action.authorized===true&&action.cooldownReady===true&&
+  action.lineOfSight===true&&int(action.range,0,31),'HOST_ACTION_REQUIRED');
+ const a=state.actors[actorId];
+ ok(a?.hp>0&&Array.isArray(targets)&&targets.length>0&&new Set(targets).size===targets.length&&
+  targets.every(k=>id(k)&&state.actors[k]?.hp>0&&dist(a.position,state.actors[k].position)<=action.range&&
+   !state.arena.protected.some(pos=>dist(pos,state.actors[k].position)===0)&&
+   !require('../valcrest_spellcraft_work/nullzone_engine').contains(state,state.actors[k].position)),'BAD_TARGET');
+ const h={authorized:true,effectId},q={id:requestId,expectedRevision:state.revision,actorId,spellId:effectId,rank,hostCheck:h};
+ if(p.family==='vitality'){
+  ok(action.consent===true,'CONSENT_REQUIRED');q.targetIds=h.eligibleTargetIds=targets;
+ }else{
+  ok(targets.length===1&&targets[0]!==actorId,'ONE_OPPONENT_REQUIRED');
+  q.targetId=targets[0];
+  Object.assign(h,{targetId:q.targetId,inRange:true,lineOfSight:true,visible:true});
+  if(p.elements){
+   h.rolls=Array.from({length:p.dice},()=>random(p.sides));
+   if(p.condition){
+    ok(typeof action.applied==='boolean'&&int(action.duration,1,100),'STATUS_CHECK_REQUIRED');
+    h.applied=action.applied;h.duration=action.duration;
+   }
+  }else{
+   ok(p.effect==='corrosion'&&action.exposureConfirmed===true&&id(action.objectId),'EXPOSURE_REQUIRED');
+   q.objectId=h.objectId=action.objectId;h.exposureConfirmed=true;
+  }
+ }
+ // The adapter can lend only the exact, host-proven rank for this single call.
+ // Restore the persistent progression before handing the result to the host.
+ const input=structuredClone(state),actor=input.actors[actorId];
+ if(!p.elements){
+  ok(int(binding.mastery,rank,4),'MISSING_PERSONAL_MASTERY');
+  if(!actor.learnedFusions.includes(effectId))actor.learnedFusions.push(effectId);
+  (actor.progress.fusionMastery??={})[effectId]=binding.mastery;
+ }
+ const result=fusion.cast(input,q);
+ ok(result.ok&&!result.replayed,result.code||'DUPLICATE_CAST');
+ result.state.actors[actorId].progress=structuredClone(a.progress);
+ result.state.actors[actorId].learnedFusions=structuredClone(a.learnedFusions);
+ return result;
+}
+function dice(seed){
+ ok(int(seed,0,4294967295),'INVALID_SEED');
+ let i=0;
+ return sides=>1+Math.floor(parseInt(catalog.hash([seed,i++]).slice(0,8),16)*sides/4294967296);
+}
+function exercise(scenario,p,s,b,a){
+ const target=s.actors[a.targets[0]];
+ switch(scenario){
+  case 'single-target':return a.targets.length===1;
+  case 'group':return a.targets.length>1&&p.family==='vitality';
+  case 'low-rank':return b.rank===1;
+  case 'high-rank':return b.rank===4;
+  case 'resistance':return p.elements&&target?.resistances?.[p.element]>0;
+  case 'equipment':return p.effect==='corrosion'&&s.equipment?.[a.objectId]?.equipped;
+  case 'repeat-cast':return a.cooldown===0;
+  case 'save-reload':return true;
+  case 'mode-transition':return p.elements&&!p.condition;
+  default:return false;
+ }
+}
+function simulate(plan,fixture){
+ const {discoveryId,discoveryRevision,catalogRevision,runs}=plan;
+ ok(catalogRevision===revision&&id(discoveryId)&&int(discoveryRevision)&&Array.isArray(runs)&&runs.length<=1408,'INVALID_PLAN');
+ // Never combine successes from different effect IDs into one approval.
+ const keys=new Set(runs.map(x=>fixture[x.scenario]?.binding?.effectId).filter(Boolean));
+ ok(keys.size<=1,'MIXED_PROFILES');
+ const receipts=runs.map(({scenario,seed,runId})=>{
+  const out={discoveryId,discoveryRevision,catalogRevision,engineRevision,runId,seed,scenario,
+   status:'unsupported',liveMutation:false,rewardGranted:false};
+  try{
+   ok(runId===scenario+':'+seed,'INVALID_RUN');
+   const input=fixture[scenario];if(!input)return out;
+   const {state,binding,action}=structuredClone(input);
+   ok(binding.discoveryId===discoveryId&&binding.discoveryRevision===discoveryRevision&&binding.catalogRevision===revision,'STALE_SCENARIO');
+   const p=resolve(binding.effectId,binding.profile);
+   out.effectId=p.id;
+   if(!exercise(scenario,p,state,binding,action))return out;
+   const random=dice(seed),before=state.actors[binding.actorId],start=state.chronicle.entries.length;
+   let x=run(state,binding,action,random);
+   if(scenario==='repeat-cast'){
+    x=run(x.state,binding,{...action,requestId:'repeat-'+action.requestId,revision:x.state.revision},random);
+   }
+   if(scenario==='save-reload'){
+    const restored=JSON.parse(JSON.stringify(x.state));
+    require('../valcrest_spellcraft_work/cast_engine').validateState(restored);
+    ok(same(restored.actors,x.state.actors)&&same(restored.receipts,x.state.receipts),'RELOAD_MISMATCH');
+   }
+   if(scenario==='mode-transition'){
+    const world=require('../valcrest_spellcraft_work/world_transfer');
+    const exit=world.leave(x.state,{combatId:x.state.chronicle.combatId,expectedRevision:x.state.revision,
+     worldSecond:0,outcome:'draw',hostCheck:{authorized:true}});
+    ok(exit.ok,exit.code);
+    const fresh=structuredClone(state);
+    fresh.actors=structuredClone(exit.state.actors);
+    delete fresh.chronicle;
+    const back=world.enter(exit.state,journal.start(fresh,'resume-'+seed),{
+     expectedRevision:exit.state.revision,hostCheck:{authorized:true,positionsConfirmed:true}});
+    ok(back.ok&&same(back.state.actors,x.state.actors),'TRANSITION_FAILED');
+   }
+   if(scenario==='equipment'){
+    const tick=require('../valcrest_spellcraft_work/cast_engine').advanceRound(x.state,{expectedRevision:x.state.revision,id:'exposure'});
+    ok(tick.ok,tick.code);
+    out.durabilityLoss=state.equipment[action.objectId].durability-tick.state.equipment[action.objectId].durability;
+    x=tick;
+   }
+   const after=x.state.actors[binding.actorId],resourceCost=before.mana-after.mana,actions=before.actions-after.actions;
+   ok(resourceCost>0&&actions>0,'INVALID_MEASUREMENTS');
+   const events=chronicle(x.state,e=>e.seq>start);
+   const damage=events.reduce((a,e)=>a+(e.hpLoss??0),0);
+   const metrics={resourceCost,actions,damagePerAction:damage/actions,damagePerResource:damage/resourceCost};
+   const touched=new Set(events.map(e=>e.recipientId??e.targetId).filter(Boolean));
+   if(p.family==='vitality')for(const k of action.targets)if(x.state.vitality?.[k]?.spellId===p.id)touched.add(k);
+   metrics.affectedTargets=touched.size;
+   if(scenario==='group')ok(touched.size>1,'GROUP_NOT_EXERCISED');
+   if(scenario==='resistance')ok(x.events.some(e=>e.type==='damage.applied'&&e.resisted>0),'RESISTANCE_NOT_EXERCISED');
+   if(int(action.cooldown))metrics.cooldown=action.cooldown;
+   metrics.range=action.range;
+   const status=events.find(e=>e.type==='status.applied');
+   if(status?.duration)metrics.duration=status.duration;
+   if(status?.status==='stunned')metrics.controlTurns=status.duration;
+   if(p.family==='vitality')metrics.duration=x.state.vitality[action.targets[0]].remaining;
+   return {...out,status:'pass',metrics,events};
+  }catch(e){return {...out,status:e.message==='UNSUPPORTED_OPERATION'?'unsupported':'fail',
+   error:/^[A-Z_]{1,80}$/.test(e.message)?e.message:'INVALID_FIXTURE'};}
+ });
+ return freeze(receipts);
+}
+// Policy and comparator provenance are resolved by the host. Discovery owns scoring.
+function balanceCompare({sample,references,policy,approvedVersion,registry,evaluateBalance}){
+ ok(sample.status==='pass'&&sample.catalogRevision===revision&&sample.engineRevision===engineRevision&&
+  policy?.version===approvedVersion&&typeof approvedVersion==='string'&&registry.sourceRevision===revision&&registry.complete===true,'UNVERIFIED_BALANCE');
+ const category=catalog.operation(sample.effectId);
+ const ready=id=>{
+  const draft=catalog.spellSnapshot().entries.find(x=>x.id===id)?.draft;
+  return !!draft&&registry.checkCapabilities(draft.profile.operations.map(o=>o.capabilityId)).ready;
+ };
+ ok(ready(sample.effectId)&&!sample.rewardGranted&&!sample.liveMutation,'UNVERIFIED_SAMPLE');
+ ok(category&&references.length>0,'NO_COMPARATOR');
+ const comparators=references.map(ref=>{
+  const other=catalog.operation(ref.effectId),draft=catalog.spellSnapshot().entries.find(x=>x.id===ref.effectId)?.draft;
+  ok(other&&!ref.liveMutation&&!ref.rewardGranted&&other.id!==category.id&&other.family===category.family&&ref.status==='pass'&&ref.engineRevision===engineRevision&&
+   ref.catalogRevision===revision&&ref.scenario===sample.scenario&&ref.seed===sample.seed&&
+   registry.checkCapabilities(draft.profile.operations.map(x=>x.capabilityId)).ready,'INVALID_REFERENCE');
+  return {id:ref.effectId,status:'implemented',catalogRevision:revision,metrics:ref.metrics};
+ });
+ return evaluateBalance({discoveryRevision:sample.discoveryRevision,catalogRevision:revision,profile:sample.metrics,comparators,policy});
+}
+module.exports={run,chronicle,simulate,balanceCompare};

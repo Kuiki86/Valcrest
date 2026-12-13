@@ -1,0 +1,90 @@
+'use strict';
+const test=require('node:test'),A=require('node:assert/strict');
+const c=require('./catalog'),r=require('./runtime'),{researchEvidence,createHost}=require('./host');
+const f=require('../valcrest_spellcraft_work/fusion_engine');
+const {fixture,hostContext,services,effect,plan}=require('./fixtures.cjs');
+const q={kind:'migrate',requestId:'req',expectedRevision:7,discoveryId:'trial'};
+test('current immutable 207-entry catalog, distinct roles and assets',()=>{
+ const s=c.spellSnapshot();
+ A.equal(s.entries.length,207);A.equal(s.entries.filter(x=>x.draft).length,15);
+ A.equal(s.complete,false);A.throws(()=>s.entries.pop());
+ A.equal(c.snapshot().schools.length,25);A.equal(c.snapshot().disciplines.length,8);
+ A.equal(c.combatSnapshot().specials.length,11);
+ A.equal(c.resolveEffect('hervor','feuersturm').assetId,'fx_feuer');
+ A.equal(c.resolveEffect('bann',effect).profile.effectId,'spellfx:'+effect);
+ A.throws(()=>c.resolveEffect('fiction',effect));
+ A.deepEqual(f.recipes('012','018'),f.recipes('018','012'));
+ const rows=s.entries.filter(x=>x.id.startsWith('pair:012:018:'));
+ A.equal(rows.length,2);
+ for(const p of rows)A.deepEqual(p.coreRoles,['012','018']);
+ for(const p of f.list().filter(p=>p.cores)){
+  const row=s.entries.find(x=>x.id===p.id);
+  A.deepEqual(row.coreRoles,p.cores);
+  A.equal(f.quote(p.id,75,2),require('../valcrest_spellcraft_work/spellcraft').fusionMana(...row.costs.manaRoles,75,2));
+ }
+});
+test('Nexus verification, no XP and no acceptance of stale/foreign attempts',()=>{
+ const x=hostContext(),before=structuredClone(x);
+ for(let helpLevel=0;helpLevel<=3;helpLevel++)A.equal(researchEvidence({...x.research,helpLevel},x.binding).helpLevel,helpLevel);
+ for(const override of [{answer:3},{seed:-1},{actorId:'other'},{learningGoal:'bad'},{revision:4},{confirmed:false},{helpLevel:5}])
+  A.throws(()=>researchEvidence({...x.research,...override},x.binding));
+ A.deepEqual(x,before);
+});
+function run(scenario,fix,seed=12){
+ return r.simulate({...plan,runs:[{scenario,seed,runId:scenario+':'+seed}]},{[scenario]:fix})[0];
+}
+for(const [scenario,key,level] of [['single-target'],['group',effect],['low-rank'],['high-rank','feuersturm',4],
+ ['resistance'],['equipment','pair:015:giftklinge'],['repeat-cast'],['save-reload'],['mode-transition','sternenfall']]){
+ test('isolated '+scenario,()=>{
+  const fix=fixture(key,level),prev=structuredClone(fix),v=run(scenario,fix);
+  A.equal(v.status,'pass',v.error);A.deepEqual(run(scenario,fix),v);A.deepEqual(fix,prev);
+  A.ok(!v.liveMutation&&!v.rewardGranted);
+  if(scenario==='equipment')A.equal(v.durabilityLoss,2);
+  if(scenario==='repeat-cast')A.equal(v.metrics.actions,2);
+  if(scenario==='single-target'){
+   A.equal(v.metrics.damagePerAction,v.events[0].hpLoss);
+   A.equal(v.events[1].status,'burning');
+  }
+ });
+}
+test('missing scenarios, fabricated operation and insufficient resources fail closed',()=>{
+ for(const key of ['environment','boss'])A.equal(run(key,fixture()).status,'unsupported');
+ const x=fixture();x.binding.profile.operations[0].operationId='invented';A.equal(run('single-target',x).status,'fail');
+ const y=fixture();y.state.actors.hero.mana=0;A.equal(run('single-target',y).status,'fail');
+ const z=fixture();z.binding.effectId='unknown';A.equal(run('single-target',z).status,'unsupported');
+});
+test('D03 preserves compatible rank III or higher, official visuals, no rewards and no duplicate on reload',async()=>{
+ for(const old of [0,4]){
+  const ctx=hostContext(),a=ctx.save.spellcraft;ctx.save.combat=null;
+  if(old){a.learnedFusions.push(effect);a.progress.fusionMastery[effect]=old;}
+  const api=createHost(services(ctx)),first=await api.transact('hero',q);
+  A.equal(first.receipt.rank,Math.max(old,3));A.deepEqual(ctx.save.spellcraft.experimental,{});
+  A.deepEqual(ctx.save.spellcraft.learnedFusions,[effect]);A.deepEqual(ctx.save.hero,{gold:8,xp:17});
+  A.equal(ctx.save.worldTime,12);A.ok(!JSON.stringify(ctx.save).includes('fx_licht'));
+  const saved=structuredClone(ctx.save);
+  A.ok((await api.transact('hero',q)).replayed);
+  await A.rejects(api.transact('hero',{...q,requestId:'again',expectedRevision:8}));
+  A.deepEqual(ctx.save,saved);
+ }
+});
+test('incompatible, excessive, active, stale, unauthenticated and CAS conflicts roll back',async()=>{
+ for(const change of [x=>x.approval.compatible=false,x=>x.approval.activeEffects=true,x=>x.save.spellcraft.experimental.trial.rank=5,
+  x=>x.approval.officialDigest='changed',x=>x.revision++,x=>x.approval.ownerId='other']){
+  const ctx=hostContext();ctx.save.combat=null;change(ctx);const before=structuredClone(ctx.save);
+  await A.rejects(createHost(services(ctx)).transact('hero',q));A.deepEqual(ctx.save,before);
+ }
+ const ctx=hostContext();ctx.save.combat=null;const before=structuredClone(ctx.save),api=createHost({...services(ctx),commit:async()=>false});
+ await A.rejects(api.transact('hero',q),/CAS_CONFLICT/);await A.rejects(api.transact('foe',q));
+ A.deepEqual(ctx.save,before);
+});
+test('default deny, journal projection has no private evidence or transport IDs',()=>{
+ const state=fixture().state,j=require('../valcrest_spellcraft_work/combat_chronicle');
+ j.recordHost(state,'transaction1',[{type:'heal.applied',recipientId:'hero',hpAfter:10,committed:true,healing:2},{type:'heal.applied',recipientId:'hero',hpAfter:10,committed:true,hidden:true,healing:7}]);
+ A.deepEqual(r.chronicle(state),[]);
+ A.deepEqual(r.chronicle(state,()=>true),[{type:'heal.applied',recipientId:'hero',round:1,healing:2}]);
+});
+test('no cross-profile simulation report or migration in active combat',async()=>{
+ const runs=['single-target','group'].map(scenario=>({scenario,seed:1,runId:scenario+':1'}));
+ A.throws(()=>r.simulate({...plan,runs},{'single-target':fixture(),group:fixture(effect)}),/MIXED_PROFILES/);
+ await A.rejects(createHost(services(hostContext())).transact('hero',q),/MIGRATION_OUTSIDE_COMBAT_REQUIRED/);
+});

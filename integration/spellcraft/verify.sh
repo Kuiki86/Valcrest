@@ -25,3 +25,12 @@ python3 build.py
 for f in Valcrest_*.html; do cmp "$f" "$base/Valcrest_Research_1.5/electrica/$f"; done
 for t in test*.js; do node "$t"; done
 if [[ -n "${CHROME:-}" ]]; then python3 focus_test.py; fi
+
+# The Discovery contract is optional until the sibling PR is available.
+node --test "$base/ports/ports.test.cjs"
+if [[ -f "$base/../../tests/helpers/host.cjs" ]]; then
+ node "$base/ports/host.contract.cjs" "$base/../.."
+fi
+if [[ -f "$base/../discovery/registry.mjs" ]]; then
+ node "$base/ports/discovery.contract.mjs" "$base/../discovery"
+fi

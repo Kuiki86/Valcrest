@@ -1,0 +1,77 @@
+'use strict';
+const fusion=require('../valcrest_spellcraft_work/fusion_engine');
+const sc=require('../valcrest_spellcraft_work/spellcraft');
+const visuals=require('../valcrest_spellcraft_work/spell_visual_bridge');
+const {data}=require('../valcrest_spellcraft_work/fusion_catalog');
+const audit=require('../valcrest_spellcraft_work/EXECUTION_AUDIT_1.7.15.json');
+const combat=require('../valcrest_spellcraft_work/combat_balance.json');
+const host=structuredClone(require('./host.json'));
+const {createHash}=require('node:crypto');
+const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const engineRevision='fc8a18cddf74eaec6d35b22a75cf900a36729994';
+const version='1.7.19';
+const freeze=o=>{
+ if(o&&typeof o==='object'&&!Object.isFrozen(o)){
+  for(const value of Object.values(o))freeze(value);
+  Object.freeze(o);
+ }
+ return o;
+};
+const schools=host.schools;
+const disciplines=['Arcana','Mechanica','Electrica','Optica','Alchemica','Thermica','Materia','Vitalis'];
+const schoolOf=p=>schools.find(s=>s.name&&s.name===(host.cores[p.id]?.school??p.school))?.id??null;
+const modules=new Set(audit.entries.flatMap(x=>x.modules));
+const supported=new Map();
+const raw=[...data.cores,...data.variants,...fusion.list(),...fusion.forms()];
+const entries=raw.map(p=>{
+ const old=audit.entries.find(x=>x.id===p.id);
+ const kind=p.form?'form':p.elements?'element':p.cores?'fusion':old?.group==='variants'?'variant':'core';
+ const roles=p.cores??(p.form?[p.core]:[]);
+ const route=p.elements?'classic_fusion':p.family?'fusion_rules':old?.route??null;
+ const evidence=old?.status==='local_positive_test'||p.group==='wave6'||!!p.elements;
+ const maxRank=p.cores||p.elements?4:p.form?5:host.cores[p.id]?20:old?.group==='variants'?null:5;
+ const base=p.form?sc.inspect(p.core):p;
+ const row={id:p.id,name:p.name,kind,route,coreRoles:roles,elementRoles:p.elements??[],
+  schoolId:schoolOf(base),status:evidence?'prototype':'unknown',live:false,
+  costs:p.cores?{formula:'quote',manaRoles:p.cores.map(k=>sc.inspect(k).mana)}:{baseMana:base.mana??null},
+  maxRank,visual:visuals.profile(p.id),modules:old?.modules??[],draft:null};
+ // Only expose routes that have a concrete input schema and a local executor below.
+ const capabilityId=p.elements?'classic_fusion':p.family==='vitality'?'vitality_engine':
+  p.effect==='corrosion'?'equipment_engine':null;
+ if(capabilityId){
+  const target=p.elements?'actor':p.effect==='corrosion'?'equipment':'allies';
+  const operation={capabilityId,operationId:p.effect??'damage',parameterProfileId:p.id,targetId:target};
+  if(p.elements)operation.elementId=p.element;
+  const operations=[operation];
+  if(p.condition)operations.push({capabilityId:'status_source_engine',operationId:'apply',statusId:p.condition,parameterProfileId:p.id,targetId:target});
+  row.draft={coreRoles:roles,profile:{trigger:'cast',target,operations,contexts:['combat']}};
+  supported.set(p.id,p);
+ }
+ return row;
+});
+if(new Set(entries.map(x=>x.id)).size!==entries.length)throw Error('DUPLICATE_CATALOG_ID');
+for(const [id,x] of Object.entries(host.cores)){
+ const p=sc.inspect(id);
+ if(!p||p.mana!==x.mana||p.element!==x.element)throw Error('HOST_DRIFT:'+id);
+}
+for(const id of ['classic_fusion','status_source_engine','equipment_engine','damage_engine','fusion_rules','world_transfer'])modules.add(id);
+const capabilities=[...modules].sort().map(id=>{
+ const ops=entries.flatMap(x=>x.draft?.profile.operations??[]).filter(o=>o.capabilityId===id);
+ return {id,status:'prototype',modes:ops.length?['combat']:[],operations:[...new Set(ops.map(o=>o.operationId))],
+  parameterProfileIds:ops.map(o=>o.parameterProfileId),limits:ops.length?{minRank:1,maxRank:4,castsPerRequest:1}:null};
+});
+const specials=Object.entries(combat.specials).map(([weapon,p])=>({weapon,...p,status:'prototype'}));
+const {readFileSync}=require('node:fs');
+const adapterDigest=hash(['catalog.js','host.js','runtime.js'].map(file=>readFileSync(require('node:path').join(__dirname,file),'utf8')));
+const revision=hash([version,engineRevision,adapterDigest,host,entries,capabilities,specials,combat.cooldown]);
+const meta={version,adapterDigest,sourceRevision:revision,revision,engineRevision,hostRevision:host.revision,complete:false};
+const snapshot=freeze({...meta,schools,disciplines,capabilities});
+const spells=freeze({...meta,entries:entries.map(x=>({...x,revision}))});
+const combatView=freeze({...meta,specials,cooldown:structuredClone(combat.cooldown)});
+function resolveEffect(primarySchoolId,id){
+ const school=schools.find(s=>s.id===primarySchoolId),p=spells.entries.find(e=>e.id===id);
+ if(!school||!p)throw Error('UNKNOWN_EFFECT_OR_SCHOOL');
+ return freeze({schoolId:school.id,assetId:school.assetId,profile:p.visual});
+}
+module.exports={hash,freeze,revision,engineRevision,snapshot:()=>snapshot,spellSnapshot:()=>spells,
+ combatSnapshot:()=>combatView,resolveEffect,operation:id=>structuredClone(supported.get(id))};
