@@ -41,7 +41,16 @@ export function readDiscoveryProjection(envelope,{principalId,discoveryId,reques
 }
 // Projects changes into the EXISTING save. The host owns authentication,
 // authoritative save CAS, global deduplication index and Spellcraft grant.
-export function projectDiscoveryCommit(envelope,intent,{installEntitlement}={}){
+function seal(envelope,save,x,sealNativeSave,event){
+ check(typeof sealNativeSave==='function'&&rev(envelope.revision+1),'NATIVE_LEDGER_REQUIRED');
+ save.discovery=x;
+ // Existing persistence engine advances its own revision/ledger; never just
+ // overwrite persist.revision in production. Sealing must be pure on this copy.
+ const next=sealNativeSave(save,{expectedRevision:envelope.revision,revision:envelope.revision+1,runId:envelope.runId,event});
+ check(next?.persist?.run_id===envelope.runId&&next.persist.revision===envelope.revision+1&&same(next.discovery,x),'NATIVE_LEDGER_RESULT');
+ return next;
+}
+export function projectDiscoveryCommit(envelope,intent,{installEntitlement,sealNativeSave}={}){
  const x=extension(envelope),s=intent?.state,r=intent?.receipt;
  check(intent?.actorId===envelope.ownerId&&intent.runId===envelope.runId&&id(intent.principalId)&&intent.epoch===envelope.epoch&&intent.expectedRevision===envelope.revision&&intent.revision===envelope.revision+1,'STALE_NATIVE_SAVE');
  check(s?.schemaVersion===1&&s.ownerId===envelope.ownerId&&id(s.id)&&id(s.catalogRevision)&&rev(s.revision)&&stages.includes(s.stage),'INVALID_DISCOVERY_STATE');
@@ -50,6 +59,7 @@ export function projectDiscoveryCommit(envelope,intent,{installEntitlement}={}){
  check(!x.receipts.some(old=>old.principalId===r.principalId&&old.requestId===r.requestId),'RECEIPT_EXISTS');
  const i=x.records.findIndex(old=>old.id===s.id),old=x.records[i];
  check(old?s.revision>=old.revision&&s.revision<=old.revision+1:s.stage==='candidate'&&s.revision===0,'CONTENT_REVISION');
+ if(old&&s.revision===old.revision)check(same(s.draft,old.draft)&&s.catalogRevision===old.catalogRevision,'CONTENT_WITHOUT_REVISION');
  if(old&&s.revision!==old.revision){
   const pending=x.proposals.find(p=>p.binding.discoveryId===s.id&&p.binding.discoveryRevision===old.revision&&active.has(p.outbox.status));
   check(!pending||old.stage==='submitted'&&old.innovationDecision?.action==='accept-development'&&s.stage==='candidate'&&s.innovationHistory?.at(-1)?.submission?.idempotencyKey===pending.binding.idempotencyKey||old.stage==='approved'&&s.stage==='integrated','PENDING_PROPOSAL_REVISION');
@@ -73,8 +83,8 @@ export function projectDiscoveryCommit(envelope,intent,{installEntitlement}={}){
   check(entry?.ownerId===s.ownerId&&entry.profileId===g.profileId&&entry.discoveryRevision===s.revision&&Number.isSafeInteger(entry.rank)&&entry.rank>=1&&!entry.revocation,'GRANT_NOT_INSTALLED');
  }
  check(save?.persist?.run_id===envelope.runId&&save.persist.revision===envelope.revision,'GRANT_SAVE_BINDING');
- x.receipts.push(copy(r));save.discovery=x;save.persist.revision=intent.revision;
- return {save,uniqueKey};
+ x.receipts.push(copy(r));
+ return {save:seal(envelope,save,x,sealNativeSave,{kind:'discovery',requestId:r.requestId,discoveryId:s.id}),uniqueKey};
 }
 function outboxRow(e,key){
  const x=extension(e),i=x.proposals.findIndex(p=>p.binding.idempotencyKey===key);
@@ -83,7 +93,7 @@ function outboxRow(e,key){
 export function readOutboxProjection(envelope,key){
  check(id(key),'OUTBOX_KEY');return outboxRow(envelope,key).row?.outbox??null;
 }
-export function projectOutboxCommit(envelope,key,expectedRevision,next){
+export function projectOutboxCommit(envelope,key,expectedRevision,next,{sealNativeSave}={}){
  check(id(key),'OUTBOX_KEY');const {x,i,row}=outboxRow(envelope,key);
  check(row&&row.outbox.revision===expectedRevision,'OUTBOX_CONFLICT');
  const old=row.outbox;
@@ -96,15 +106,14 @@ export function projectOutboxCommit(envelope,key,expectedRevision,next){
  }else throw Error('OUTBOX_TRANSITION');
  const derived=transition(old,{...req,expectedRevision});
  check(same(derived,next),'OUTBOX_MUTATION');
- x.proposals[i].outbox=derived;const save=copy(envelope.save);save.discovery=x;save.persist.revision=envelope.revision+1;
- check(rev(save.persist.revision),'REVISION_OVERFLOW');
- return {save,uniqueKey:null};
+ x.proposals[i].outbox=derived;const save=copy(envelope.save);
+ return {save:seal(envelope,save,x,sealNativeSave,{kind:'discovery-outbox',key,status:derived.status,outboxRevision:derived.revision}),uniqueKey:null};
 }
 // Backend ports MUST be server-owned. A browser save or unverified Firestore
 // client document cannot supply verified=true. CAS compares run, epoch, revision
 // and principal rights, and reserves uniqueKey globally in the same transaction.
-export function createNativeSavePorts({authenticate,locate,load,resolveEvidence,authorizeWrite,compareAndSwap,installEntitlement}){
- check([authenticate,locate,load,resolveEvidence,authorizeWrite,compareAndSwap].every(f=>typeof f==='function'),'BACKEND_PORTS');
+export function createNativeSavePorts({authenticate,locate,load,resolveEvidence,authorizeWrite,compareAndSwap,installEntitlement,sealNativeSave}){
+ check([authenticate,locate,load,resolveEvidence,authorizeWrite,compareAndSwap,sealNativeSave].every(f=>typeof f==='function'),'BACKEND_PORTS');
  async function read(actor,discoveryId,requestId){
   const loc=await locate(actor,discoveryId);
   check(loc?.verified===true&&id(loc.ownerId)&&id(loc.runId)&&loc.principalId===actor.actorId&&(loc.ownerId===actor.actorId||loc.adminAuthorized===true&&actor.roles?.includes('discovery-admin')),'READ_ACCESS');
@@ -118,7 +127,7 @@ export function createNativeSavePorts({authenticate,locate,load,resolveEvidence,
   if(await authorizeWrite({principalId:intent.principalId,ownerId:intent.actorId,runId:intent.runId,epoch:intent.epoch})!==true)return false;
   const e=await load(intent.actorId,intent.runId);validateEnvelope(e);
   if(e.ownerId!==intent.actorId||e.runId!==intent.runId||e.revision!==intent.expectedRevision||e.epoch!==intent.epoch)return false;
-  const p=projectDiscoveryCommit(e,intent,{installEntitlement});
+  const p=projectDiscoveryCommit(e,intent,{installEntitlement,sealNativeSave});
   return await compareAndSwap({principalId:intent.principalId,ownerId:e.ownerId,runId:e.runId,expectedRevision:e.revision,epoch:e.epoch,revision:intent.revision,save:p.save,uniqueKey:p.uniqueKey})===true;
  }
  return Object.freeze({authenticate,read,commit});
