@@ -9,6 +9,7 @@ const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const copy=x=>JSON.parse(JSON.stringify(x));
 const stamp=(x,s)=>x&&x.discoveryId===s.id&&x.ownerId===s.ownerId&&x.discoveryRevision===s.revision&&x.catalogRevision===s.catalogRevision;
 const require=(ok,code)=>{if(!ok)throw Error(code);};
+const commands=new Set(['create','revise','classify','startResearch','researchComplete','balanceComplete','simulationComplete','review','queueProposal','confirmSubmission','developerDecision','finalizeMigration','reopenInnovation','grantExperiment']);
 // Trusted host composition only. Proofs, registries, policies and receipts must be
 // obtained from server adapters, not request payloads. Stage changes use save CAS.
 export function advanceDiscovery(state,action,ctx){
@@ -60,17 +61,19 @@ export function inspectDiscovery(state,ctx){
 // all evidence and admin authority. Host writes the existing save atomically.
 export function createDiscoveryService({authenticate,read,commit}){
  require([authenticate,read,commit].every(f=>typeof f==='function'),'HOST_PORTS');
- async function execute(session,command){
-  require(command&&id(command.requestId)&&id(command.discoveryId)&&Number.isSafeInteger(command.expectedSaveRevision)&&command.expectedSaveRevision>=0,'COMMAND');
+ async function execute(session,input){
+  // Capture the validated command before awaiting external ports.
+  const command=copy(input??null);
+  require(command&&commands.has(command.type)&&id(command.requestId)&&id(command.discoveryId)&&Number.isSafeInteger(command.expectedSaveRevision)&&command.expectedSaveRevision>=0,'COMMAND');
   const fields=['requestId','discoveryId','expectedSaveRevision','type','draft'];
-  require(Object.keys(command).every(k=>fields.includes(k)),'COMMAND_FIELDS');
+  require(Object.keys(command).every(k=>fields.includes(k))&&(['create','revise'].includes(command.type)?!!command.draft:!Object.hasOwn(command,'draft')),'COMMAND_FIELDS');
   const actor=await authenticate(session);
   require(actor&&id(actor.actorId),'AUTH');
   const ctx=await read(actor,command.discoveryId,command.requestId);
   const admin=command.type==='developerDecision';
   require(ctx?.principalId===actor.actorId&&id(ctx.actorId)&&(!admin?ctx.actorId===actor.actorId:actor.roles?.includes('discovery-admin')&&ctx.adminAuthorized===true)&&Number.isSafeInteger(ctx.saveRevision)&&ctx.saveRevision>=0&&Number.isSafeInteger(ctx.epoch)&&ctx.epoch>=0,'HOST_CONTEXT');
   const signature=JSON.stringify([command.type,command.discoveryId,command.expectedSaveRevision,command.draft??null]);
-  if(ctx.priorReceipt){require(ctx.priorReceipt.signature===signature,'REQUEST_REUSED');return {replayed:true,receipt:copy(ctx.priorReceipt)};}
+  if(ctx.priorReceipt){require(ctx.priorReceipt.signature===signature&&ctx.priorReceipt.principalId===actor.actorId&&ctx.priorReceipt.ownerId===ctx.actorId&&ctx.priorReceipt.discoveryId===command.discoveryId&&ctx.priorReceipt.requestId===command.requestId,'REQUEST_REUSED');return {replayed:true,receipt:copy(ctx.priorReceipt)};}
   require(ctx.saveRevision===command.expectedSaveRevision,'STALE_SAVE');
   let state=ctx.state,extra={};
   if(command.type==='create'){
@@ -79,6 +82,8 @@ export function createDiscoveryService({authenticate,read,commit}){
   }else{
    require(state?.id===command.discoveryId&&state.ownerId===ctx.actorId,'OWNER');
    if(command.type==='revise'){
+    require(!ctx.pendingProposal,'PROPOSAL_ALREADY_PENDING');
+    require(ctx.entitlementExists!==true,'EXPERIMENT_REVOCATION_REQUIRED');
     state=reviseDiscovery(state,{actorId:actor.actorId,expectedRevision:state.revision,draft:command.draft,catalogRevision:ctx.registry.sourceRevision});
     delete state.balance;
    }else if(command.type==='queueProposal'){
@@ -106,7 +111,7 @@ export function createDiscoveryService({authenticate,read,commit}){
     state=advanceDiscovery(state,{type:command.type,expectedRevision:state.revision},ctx);
    }
   }
-  const receipt={signature,requestId:command.requestId,discoveryId:state.id,stage:state.stage,discoveryRevision:state.revision,saveRevision:ctx.saveRevision+1};
+  const receipt={signature,principalId:actor.actorId,ownerId:ctx.actorId,requestId:command.requestId,discoveryId:state.id,stage:state.stage,discoveryRevision:state.revision,saveRevision:ctx.saveRevision+1};
   require(Number.isSafeInteger(receipt.saveRevision),'REVISION_OVERFLOW');
   require(await commit({actorId:ctx.actorId,principalId:actor.actorId,epoch:ctx.epoch,expectedRevision:ctx.saveRevision,revision:receipt.saveRevision,state,receipt,...extra})===true,'CAS_CONFLICT');
   return {replayed:false,receipt:copy(receipt)};
