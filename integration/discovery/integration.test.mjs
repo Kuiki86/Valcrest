@@ -15,6 +15,12 @@ function cases({recordSubmission,recordApproval,prepareMigration,finalizeMigrati
  const privateBinding={discoveryId:"D1",ownerId:"P1",discoveryRevision:4,catalogRevision:"r1",publicId:"DISC-1",category:"implementation-proposal",idempotencyKey:"key1"};
  const sent={status:"sent",issueNumber:3,proposal:{repository:"Kuiki86/Valcrest",category:"implementation-proposal",idempotencyKey:"key1",payload:{publicId:"DISC-1"}}};
  const submit=(s=submissionDraft,over={})=>recordSubmission(s,{expectedRevision:4,privateBinding,outbox:sent,...over});
+ const capped={...official,maxRank:3};
+ const source={...experimental,rank:4,lineageId:"line1",progress:{scaleId:"xp1",xp:81}};
+ const mapping={confirmed:true,decisionId:"map1",ownerId:"P1",discoveryId:"D1",profileId:"exp1",lineageId:"line1",discoveryRevision:3,effectId:capped.id,officialDigest:capped.digest,catalogRevision:"r2",kind:"same-scale",compatibleRank:3};
+ const reserveArgs={experimental:source,official:capped,approval:{...approval,masteryMappingDecisionId:"map1"},context:{...context,epoch:1,reserveMigrationSupported:true},mastery:{mapping,currentRank:0}};
+ const reserved=(over={})=>make({...reserveArgs,...over});
+ const reservedResult=()=>{const p=reserved().binding.masteryPlan;return {receipt:{...result.receipt,masteryReceipt:{committed:true,kind:p.kind,requestId:p.requestId,epoch:p.epoch,expectedRevision:p.expectedRevision,revision:p.expectedRevision+1,ownerId:p.reserve.ownerId,effectId:p.reserve.officialEffectId,rank:p.targetRank,rewardsGranted:false,extraXpGranted:false,reserve:JSON.parse(JSON.stringify(p.reserve))}}};};
  const done=()=>finalizeMigration(discovery,make().binding,result);
  return [
  ["sent issue moves to submitted",()=>a.equal(submit().discovery.stage,"submitted")],
@@ -40,7 +46,7 @@ function cases({recordSubmission,recordApproval,prepareMigration,finalizeMigrati
  ["changed official catalog blocked",()=>a.equal(make({context:{...context,catalogRevision:"r3"}}).status,"blocked")],
  ["prototype not deployed",()=>a.equal(make({official:{...official,status:"prototype"}}).status,"blocked")],
  ["nonfusion adapter not supported",()=>a.equal(make({official:{...official,kind:"tactic"}}).status,"blocked")],
- ["incompatible mastery preserved",()=>{const v=make({official:{...official,maxRank:2}});a.equal(v.reason,"incompatible-mastery");a.equal(experimental.rank,3)}],
+ ["incompatible mastery preserved",()=>{const v=make({official:{...official,maxRank:2}});a.equal(v.reason,"reserve-host-not-supported");a.equal(experimental.rank,3)}],
  ["explicit incompatibility blocked",()=>a.equal(make({approval:{...approval,compatible:false}}).status,"blocked")],
  ["unapproved discovery blocked",()=>a.equal(make({discovery:initial}).status,"blocked")],
  ["successful receipt integrates",()=>a.equal(done().discovery.stage,"integrated")],
@@ -52,7 +58,19 @@ function cases({recordSubmission,recordApproval,prepareMigration,finalizeMigrati
  ["replay no additional revision",()=>{const n=done().discovery;const replay=finalizeMigration(n,make().binding,{...result,replayed:true});a.equal(replay.status,"replayed");a.equal(replay.discovery.revision,n.revision)}],
  ["different receipt on replay rejected",()=>a.throws(()=>finalizeMigration(done().discovery,make().binding,{receipt:{...result.receipt,digest:"other"}}))],
  ["new discovery revision rejected",()=>a.throws(()=>finalizeMigration({...discovery,revision:6},make().binding,result))],
- ["no extra progression fields",()=>a.equal(Object.hasOwn(done().discovery,"xp"),false)]
+ ["no extra progression fields",()=>a.equal(Object.hasOwn(done().discovery,"xp"),false)],
+ ["reserve migration uses same host request",()=>a.equal(JSON.stringify(reserved().request),JSON.stringify(make().request))],
+ ["reserve migration rank capped",()=>a.equal(reserved().binding.minimumRank,3)],
+ ["reserve migration stores remaining rank",()=>a.equal(reserved().binding.masteryPlan.reserve.remainingRanks,1)],
+ ["reserve requires supported host",()=>a.equal(reserved({context:{...context,epoch:1}}).reason,"reserve-host-not-supported")],
+ ["recorded XP cannot silently disappear",()=>a.equal(make({experimental:{...experimental,progress:{scaleId:"xp1",xp:5}}}).reason,"reserve-host-not-supported")],
+ ["mapping approval bound",()=>a.equal(reserved({approval:{...approval,masteryMappingDecisionId:"other"}}).reason,"mastery-mapping")],
+ ["semantic incompatibility not treated as cap",()=>a.equal(reserved({approval:{...reserveArgs.approval,compatible:false}}).reason,"mastery-mapping")],
+ ["missing reserve receipt blocks finalization",()=>a.throws(()=>finalizeMigration(discovery,reserved().binding,result))],
+ ["valid reserve receipt finalizes",()=>a.equal(finalizeMigration(discovery,reserved().binding,reservedResult()).discovery.integrationReceipt.remainingRanks,1)],
+ ["reserve finalization replay",()=>{const d=finalizeMigration(discovery,reserved().binding,reservedResult()).discovery;a.equal(finalizeMigration(d,reserved().binding,reservedResult()).status,"replayed")}],
+ ["legacy receipt cannot replay reserve",()=>{const d=finalizeMigration(discovery,reserved().binding,reservedResult()).discovery;a.throws(()=>finalizeMigration(d,make().binding,result))}],
+ ["tampered reserve receipt blocked",()=>{const r=reservedResult();r.receipt.masteryReceipt.reserve.remainingRanks=0;a.throws(()=>finalizeMigration(discovery,reserved().binding,r))}]
  ];
 }
 for(const [name,fn] of cases({recordSubmission,recordApproval,prepareMigration,finalizeMigration},assert)) test(name,fn);
