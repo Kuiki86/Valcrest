@@ -54,6 +54,16 @@ export function bridgeCases(api,A){
  ['changed hint draft rejected',()=>A.throws(()=>confirmed({confirmation:{...confirmation,draft:{...h.draft,title:'Other'}}}))],
  ['school visibility rechecked',()=>A.throws(()=>confirmed({visibleSchools:[]}))],
  ['intake uses authenticated service',async()=>{let q;const intake=createDiscoveryIntake({authenticate:async()=>({actorId:'P1'}),loadConfirmation:async()=>({hint:h,confirmation,current,registry,visibleSchools}),service:{execute:async(s,command)=>{q=command;return {ok:true}}}});await intake('session','C1');A.equal(q.discoveryId,'D1')}],
+ ['DM intake uses stable turn receipt across alternate confirmation IDs',async()=>{
+   let turnId='T1',runId='R1',discoveryId='D1',requestId='req1',saveRevision=7,commits=0;
+   const receipts=new Map(),states=new Map();
+   const service=createDiscoveryService({authenticate:async()=>({actorId:'P1'}),read:async(actor,id,key)=>({actorId:'P1',principalId:'P1',saveRevision,epoch:1,runId,requireRunBinding:true,registry,state:states.get(id),priorReceipt:receipts.get(key)}),commit:async x=>{if(x.expectedRevision!==saveRevision||receipts.has(x.receipt.requestId))return false;commits++;saveRevision=x.revision;receipts.set(x.receipt.requestId,x.receipt);states.set(x.state.id,x.state);return true;}});
+   const intake=createDiscoveryIntake({authenticate:async()=>({actorId:'P1'}),loadConfirmation:async(actor,confirmationId)=>{const hh=hint({turn:{...turn,turnId,runId,saveRevision}});return {hint:hh,confirmation:{...confirmation,...hh.binding,confirmationId,requestId,discoveryId},current:{...current,runId,saveRevision},registry,visibleSchools}},service});
+   await intake('s','C1');A.equal(commits,1);
+   requestId='req2';discoveryId='D2';await A.rejects(intake('s','C2'),/REQUEST_REUSED/);A.equal(commits,1);
+   turnId='T2';await intake('s','C3');A.equal(commits,2);
+   runId='R2';discoveryId='D3';await intake('s','C4');A.equal(commits,3);
+  }],
  ['foreign intake blocked',async()=>{const intake=createDiscoveryIntake({authenticate:async()=>({actorId:'P2'}),loadConfirmation:async()=>({hint:h,confirmation,current,registry,visibleSchools}),service:{execute:async()=>{throw Error('must not execute')}}});await A.rejects(intake('session','C1'))}],
  ['research uses registered task',()=>A.equal(p.tasks[0].taskId,'ARC-001')],
  ['research uses actual school mentor',()=>A.equal(p.tasks[0].mentorId,'M1')],

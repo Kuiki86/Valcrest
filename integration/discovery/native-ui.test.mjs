@@ -33,7 +33,7 @@ export async function nativeUiCases(mount,A){
  await byButton(root,'Aufgabe öffnen').click();A.equal(opened[0].assignmentId,'A1');A.equal(opened[0].expectedRunId,'R1');A.equal(opened[0].requestId,'req-2');
  fail=true;await byButton(root,'Einordnen').click();
  A.equal(commands.length,2);A.ok(root.textContent.includes('Kein automatischer Wiederholungsversuch'));
- data.hostReady=false;data.canCreate=false;data.records[0].actions=[];
+ data.hostReady=false;data.canCreate=true;data.records[0].actions=['answer','classify'];data.records[0].experimental={allowed:true};
  await panel.refresh();A.ok(root.textContent.includes('Nur Leseansicht'));A.equal(byButton(root,'Einordnen'),undefined);A.equal(byButton(root,'Aufgabe öffnen'),undefined);
  await byButton(root,'Schließen').click();A.equal(closed,true);A.equal(root.children.length,0);
  A.ok(reads>=4);

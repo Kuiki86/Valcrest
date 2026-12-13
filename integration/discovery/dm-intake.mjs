@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {validateDraft,kinds,questions} from './discovery.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const rev=x=>Number.isSafeInteger(x)&&x>=0;
@@ -55,7 +56,7 @@ export function prepareDiscoveryHint({turn,visibleSchools,registry,response}){
 export function prepareConfirmedDiscovery({hint,confirmation,current,registry,visibleSchools}){
  check(hint?.schemaVersion===1&&hint.kind==='discovery-hint'&&hint.requiresPlayerConfirmation===true&&confirmation?.verified===true&&confirmation.source==='player-confirmation'&&confirmation.confirmed===true,'PLAYER_CONFIRMATION_REQUIRED');
  const b=hint.binding;
- check(b&&current?.verified===true&&current.mode==='world'&&[current.ownerId,current.runId,current.catalogRevision].every(id)&&rev(current.saveRevision)&&rev(current.epoch),'CURRENT_CONTEXT');
+ check(b&&id(b.turnId)&&current?.verified===true&&current.mode==='world'&&[current.ownerId,current.runId,current.catalogRevision].every(id)&&rev(current.saveRevision)&&rev(current.epoch),'CURRENT_CONTEXT');
  check(confirmation.ownerId===b.ownerId&&confirmation.runId===b.runId&&confirmation.turnId===b.turnId&&confirmation.catalogRevision===b.catalogRevision&&confirmation.epoch===b.epoch&&confirmation.saveRevision===b.saveRevision&&current.ownerId===b.ownerId&&current.runId===b.runId&&current.catalogRevision===b.catalogRevision&&current.epoch===b.epoch&&current.saveRevision===b.saveRevision,'STALE_OR_FOREIGN_HINT');
  check(id(confirmation.requestId)&&id(confirmation.discoveryId)&&same(confirmation.draft,hint.draft),'HINT_CONFIRMATION_MISMATCH');
  const schools=options(visibleSchools),draft=validateDraft(hint.draft);
@@ -74,6 +75,11 @@ export function createDiscoveryIntake({authenticate,loadConfirmation,service}){
   const ctx=await loadConfirmation(actor,confirmationId);
   check(ctx?.current?.ownerId===actor.actorId&&ctx.confirmation?.confirmationId===confirmationId,'CONFIRMATION_OWNER');
   const command=prepareConfirmedDiscovery(ctx);
-  return service.execute(session,command);
+  // One confirmed world turn can create at most one discovery through intake.
+  // Stable owner/run/turn namespace, independent of client confirmation/request IDs.
+  // The existing save receipt and CAS remain the only persistence mechanism.
+  const b=ctx.hint.binding;
+  const requestId='dm-turn:'+createHash('sha256').update(JSON.stringify([b.ownerId,b.runId,b.turnId])).digest('hex');
+  return service.execute(session,{...command,requestId});
  };
 }
