@@ -467,6 +467,27 @@ const CLUES={
  m7:['hain','Die ältesten Bäume des Hains wurzeln nicht in Erde, sondern in etwas Warmem.'],
  m8:['kronhuegel','Das Schloss steht nicht auf einem Hügel, sondern auf einem Deckel: dem Gründungssiegel.']};
 const MYST=[[3,'Erste Ahnung: Unter Valcrest schläft etwas Lebendiges.'],[6,'Der Dreizehnte: Ein vergessener Gott wurde bei der Gründung unter der Stadt eingesperrt.'],[8,'Das Siegel bricht: Wer es öffnet oder erneuert, entscheidet über das Schicksal der Stadt.']];
+function storyClueIds(st){
+ const ids=Array.isArray(st.clues)?st.clues:[];
+ return [...new Set(ids.filter(id=>typeof id==='string'&&Object.hasOwn(CLUES,id)))]
+}
+function storyClueReveals(ids){
+ return MYST.filter(([threshold])=>ids.length>=threshold)
+}
+function storyRecordClue(st,id,district,ch){
+ if(typeof id!=='string'||!Object.hasOwn(CLUES,id)||CLUES[id][0]!==district)return;
+ const ids=storyClueIds(st);
+ if(ids.includes(id))return;
+ ids.push(id);
+ st.clues=ids;
+ ch.push(['Hinweis zum Geheimnis der Tiefe ('+ids.length+'/8)',1]);
+ S.memory.push('Hinweis zum Geheimnis der Tiefe: '+CLUES[id][1]);
+ const milestone=MYST.find(([threshold])=>threshold===ids.length);
+ if(milestone){
+  S.log.push({who:'sys',text:'Das Geheimnis der Tiefe: '+milestone[1]});
+  gainXP(40)
+ }
+}
 const VALUES={ehre:['Ehre','Gesetz, Treue, Wort halten'],freiheit:['Freiheit','Regeln brechen, eigene Wege'],macht:['Macht','Einfluss, Stärke, Ehrgeiz'],mitgefuehl:['Mitgefühl','Schwache schützen, vergeben']};
 const VOICE={kronhuegel:'förmlich und glänzend, Etikette, Intrigen hinter Lächeln',arkanum:'gelehrt und staunend, Wunder mit Regeln, Bücherstaub',gildenring:'geschäftig und verschlagen, Handel, Gerüchte, Hintergedanken',messing:'laut, dampfend, technisch, Erfindergeist und Gefahr',hafen:'salzig, laut und derb, Fernweh und Abenteuer',gosse:'rau und knapp, Straßenslang, Hunger, Zusammenhalt',tiefe:'beklemmend und still, Echo, Tropfen, uralte Dunkelheit',hain:'ruhig und uralt, Naturgeister, Feuerschein',steinbezirk:'warm und bodenständig, Alltag, Klatsch, Handwerk',tempel:'feierlich und streng, Glaube, Gesetz, Weihrauch'};
 function newStory(){return{arc:{act:0,done:[],since:0},fronts:{kult:0,gilden:0,senat:0,messing:0},news:[],threads:[],tid:0,conseq:[],cid:0,werte:{ehre:0,freiheit:0,macht:0,mitgefuehl:0},clues:[],pace:[],initiative:null,lastInit:null}}
@@ -554,9 +575,9 @@ async function fskStart(who,wish){if(U.busy||S.combat||!fskReady()||!fskPartners
 function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
  return[`<button class="opt" data-a="devBordell" ${ok?'':'disabled'}><span><b>Testaufgabe: Bordell besuchen</b><br><span class="small mute">${ok?'admin_dev · Rote Laterne am Hafen, danach FSK-18-Szene testen':'admin_dev · erst den reifen Modus (18+) einschalten'}</span></span></button>`,
   `<button class="opt" data-a="devPruegel"><span><b>Testaufgabe: Prügeln</b><br><span class="small mute">admin_dev · Schlägerei in einem zufälligen Ortsteil</span></span></button>`]}
-function devBordell(){if(!devIsHero()||U.busy||S.combat||!S.mature)return;devFund();if(S.loc!=='hafen'){S.loc='hafen';S.safe=false;S.scene=null;S.veil=null}if(!nightOpen()){S.min=21*60;S.time=PH(21)}U.view='story';visitVenue('laterne');if(!fskReady())setTimeout(()=>{U.fskMsg='Für die Testszene: Szenenmodell einrichten.';modal(fskModal())},400)}
+function devBordell(){if(!devIsHero()||U.busy||S.combat||!S.mature)return;devFund();if(S.loc!=='hafen'){npcChangeDistrict('hafen');S.safe=false;S.scene=null;S.veil=null}if(!nightOpen()){S.min=21*60;S.time=PH(21)}U.view='story';visitVenue('laterne');if(!fskReady())setTimeout(()=>{U.fskMsg='Für die Testszene: Szenenmodell einrichten.';modal(fskModal())},400)}
 const DEV_BRAWLERS=['Hafenschläger','Betrunkener Seemann','Gassenraufbold','Türsteher','Zornige Fuhrfrau','Gildenlehrling mit Knüppel','Marktbursche'];
 function devPruegel(){if(!devIsHero()||U.busy||S.combat)return;const h=H(),opts=Object.keys(DIST).filter(k=>k!==S.loc),d=pick(opts.length?opts:Object.keys(DIST));
- S.loc=d;S.safe=false;S.veil=null;S.talk=null;let place=null;try{const ps=(globalThis.ValcrestLocationContext?.select({district:d,state:S.locationKnowledge,mature:S.mature===true,text:'',house:null})||[]).filter(p=>!p.blocked);place=ps.length?pick(ps):null}catch(e){}
+ npcChangeDistrict(d);S.safe=false;S.veil=null;S.talk=null;let place=null;try{const ps=(globalThis.ValcrestLocationContext?.select({district:d,state:S.locationKnowledge,mature:S.mature===true,text:'',house:null})||[]).filter(p=>!p.blocked);place=ps.length?pick(ps):null}catch(e){}
  S.scene=place?{ort:place.n,anwesend:[]}:null;U.view='story';const n=1+rnd(2),foes=[];for(let i=0;i<n;i++)foes.push({name:pick(DEV_BRAWLERS),tier:'normal',element:'phys',level:Math.max(1,h.level-(n>1?1:0))});
  startCombat(foes);if(S.combat){S.combat.devBrawl=d;clog(`Testaufgabe Prügeln: ${DIST[d].n}${place?' · '+place.n:''}. Fäuste fliegen!`)}save();render()}
