@@ -1,12 +1,13 @@
 import {makePlayerCommand} from './ui-bridge.mjs';
 import {kinds} from './discovery.mjs';
+import {describeResearchPrompt} from './research-prompt.mjs';
 const names={fusion:'Fusion',core:'Zauberkern',variant:'Variante',tactic:'Kampftaktik','special-attack':'Spezialattacke','item-synergy':'Itemsynergie',alchemy:'Alchemie',environment:'Umwelt',craft:'Handwerk',summon:'Beschwörung'};
 const actions={classify:'Einordnen',startResearch:'Forschung beginnen',researchComplete:'Forschungsabschlüsse prüfen',balanceComplete:'Balancing prüfen',simulationComplete:'Simulation prüfen',review:'Qualitätsprüfung',queueProposal:'Vorschlag vorbereiten',grantExperiment:'Persönliche Freigabe prüfen',reopenInnovation:'Erneut erforschen',finalizeMigration:'Offizielle Integration abgleichen'};
 // Mount in a native modal/view with a host-backed read service and command API.
 // No direct network, localStorage, fake proofs, credentials or HTML rendering.
-export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,onClose,showHeading=true,nativeCloseAction=false}){
+export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,completeResearch,onClose,showHeading=true,nativeCloseAction=false}){
  if(!root||typeof root.replaceChildren!=='function'||![readScreen,execute,newId].every(f=>typeof f==='function'))throw Error('NATIVE_UI_PORTS');
- const document=root.ownerDocument;let screen=null,selected=null,busy=false,closed=false,readSequence=0;
+ const document=root.ownerDocument;let screen=null,selected=null,busy=false,closed=false,readSequence=0,activeResearch=null;
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);return n;};
  const add=(parent,tag,text)=>{const n=el(tag,text);parent.append(n);return n;};
  const message=el('p');message.setAttribute('role','status');
@@ -22,12 +23,12 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
    if(closed||sequence!==readSequence)return;
    if(!next||!Array.isArray(next.records)||!Array.isArray(next.schools))throw Error('SCREEN_UNAVAILABLE');
    if(screen?.runId!==next.runId||selected&&!next.records.some(r=>r.id===selected))selected=null;
-   screen=next;draw();
-  }catch(error){if(!closed&&sequence===readSequence){screen=null;selected=null;draw();announce('Entdeckungsansicht derzeit nicht verfügbar.');}throw error;}
+   screen=next;if(activeResearch&&(!next.hostReady||activeResearch.runId!==next.runId||!next.records.some(r=>r.id===activeResearch.discoveryId&&r.revision===activeResearch.discoveryRevision&&r.stage==='researching')))activeResearch=null;draw();
+  }catch(error){if(!closed&&sequence===readSequence){screen=null;selected=null;activeResearch=null;draw();announce('Entdeckungsansicht derzeit nicht verfügbar.');}throw error;}
  }
  async function run(fn){
   if(busy||closed)return;busy=true;draw();
-  try{await fn();if(!closed){await refresh();announce('Aktueller Spielstand geladen.');}}
+  try{const note=await fn();if(!closed){await refresh();announce(typeof note==='string'?note:'Aktueller Spielstand geladen.');}}
   catch{if(!closed){try{await refresh();}catch{}announce('Aktion nicht bestätigt. Bitte aktuellen Stand prüfen. Kein automatischer Wiederholungsversuch.');}}
   finally{busy=false;if(!closed)draw();}
  }
@@ -42,7 +43,7 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
   if(!screen.hostReady)add(root,'p','Nur Leseansicht: Die autoritative Discovery-Anbindung ist noch nicht verfügbar.');
   button(root,'Aktualisieren',()=>run(async()=>{}));
   const list=add(root,'section');add(list,'h3','Meine Entdeckungen');
-  for(const r of screen.records)button(list,r.title+' · '+r.stageLabel,()=>{selected=r.id;draw();});
+  for(const r of screen.records)button(list,r.title+' · '+r.stageLabel,()=>{if(activeResearch?.discoveryId!==r.id)activeResearch=null;selected=r.id;draw();});
   if(screen.hostReady===true&&screen.canCreate){
    const details=add(root,'details');add(details,'summary','Neue Entdeckung');
    const title=field(details,'Name'),intent=field(details,'Wirkungsidee','textarea'),kind=options(details,'Art',kinds.map(k=>({value:k,label:names[k]??k})));
@@ -60,7 +61,20 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
    if(r.masteryReserve)add(panel,'p','Meisterschaftsreserve: '+r.masteryReserve.remainingRanks);
    if(r.quality){add(panel,'h4','Qualität: '+r.quality.score+'/100');for(const c of r.quality.criteria)add(panel,'p',c.key+': '+(c.points??'–')+'/'+c.weight);for(const g of r.quality.checks)add(panel,'p',g.key+': '+g.status);}
    if(r.questions.length){add(panel,'h4','Offene Forschungsfragen');for(const q of r.questions){add(panel,'p',q.reason);if(screen.hostReady===true&&r.actions.includes('answer')&&q.choices.length){const select=options(panel,'Antwort',q.choices.map(c=>({value:c.id,label:c.label})));button(panel,'Antwort bestätigen',()=>{const answer={field:q.field,choiceId:select.value};return run(()=>submit('answer',r.id,{answer}));});}}}
-   if(r.research){add(panel,'h4','Forschungswerkstatt');for(const t of r.research.tasks){add(panel,'p',[t.disciplineId,t.taskId,t.mentorName,t.status].filter(Boolean).join(' · '));if(openResearch&&screen.hostReady===true&&r.stage==='researching'&&t.status==='available')button(panel,'Aufgabe öffnen',()=>run(()=>openResearch({requestId:newId(),discoveryId:r.id,planId:r.research.planId,assignmentId:t.assignmentId,expectedSaveRevision:screen.saveRevision,expectedRunId:screen.runId})));}}
+   if(r.research){add(panel,'h4','Forschungswerkstatt');for(const t of r.research.tasks){add(panel,'p',[t.disciplineId,t.taskId,t.mentorName,t.status].filter(Boolean).join(' · '));if(openResearch&&screen.hostReady===true&&r.stage==='researching'&&t.status==='available')button(panel,'Aufgabe öffnen',()=>run(async()=>{
+      const q={requestId:newId(),discoveryId:r.id,planId:r.research.planId,assignmentId:t.assignmentId,expectedSaveRevision:screen.saveRevision,expectedRunId:screen.runId};
+      const response=await openResearch(q);
+      if(completeResearch){const view=describeResearchPrompt(response);activeResearch={...view,discoveryId:r.id,discoveryRevision:r.revision,runId:q.expectedRunId};}
+     }),!!activeResearch);}}
+   if(activeResearch?.discoveryId===r.id&&screen.hostReady===true&&typeof completeResearch==='function'){
+    const puzzle=activeResearch;add(panel,'h4',puzzle.title);add(panel,'p',puzzle.description);
+    const answer=puzzle.choices?options(panel,'Antwort',puzzle.choices):field(panel,'Antwort');
+    if(!puzzle.choices){answer.type='number';answer.min=String(puzzle.min);answer.max=String(puzzle.max);answer.step='1';}
+    button(panel,'Antwort einreichen',()=>{const n=Number(answer.value);if(!Number.isInteger(n)||(puzzle.choices?!puzzle.choices.some(c=>Number(c.value)===n):n<puzzle.min||n>puzzle.max)){announce('Bitte gültige Antwort wählen.');return;}
+     const q={requestId:newId(),attemptId:puzzle.attemptId,expectedRunId:screen.runId,expectedSaveRevision:screen.saveRevision,answer:n};
+     return run(async()=>{try{const result=await completeResearch(q);if(result?.attemptId!==puzzle.attemptId||typeof result.success!=='boolean'||result.saveRevision!==q.expectedSaveRevision+1)throw Error('WORKSHOP_RESULT');return result.success?'Forschungsantwort bestätigt.':'Antwort geprüft: Versuch nicht erfolgreich.';}finally{activeResearch=null;}});
+    });
+   }
    for(const a of screen.hostReady===true?r.actions:[])if(actions[a])button(panel,actions[a],()=>run(()=>submit(a,r.id)));
   }
   root.append(message);

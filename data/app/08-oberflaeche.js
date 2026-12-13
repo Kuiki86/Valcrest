@@ -239,7 +239,8 @@ async function discoveryOpenFromSpellbook(){
    readScreen:async()=>{requireCurrent();const screen=await host.readScreen();requireCurrent();if(screen?.runId!==run)throw Error('DISCOVERY_RUN_CHANGED');return screen},
    execute:async command=>{requireCurrent();return host.execute(command)},
    newId:()=>host.newId(),
-   openResearch:typeof host.openResearch==='function'?async command=>{requireCurrent();return host.openResearch(command)}:undefined});
+   openResearch:typeof host.openResearch==='function'?async command=>{requireCurrent();const v=await host.openResearch(command);requireCurrent();return v}:undefined,
+   completeResearch:typeof host.completeResearch==='function'?async command=>{requireCurrent();const v=await host.completeResearch(command);requireCurrent();return v}:undefined});
  }catch(e){if(stillCurrent())toast('Liber Inventorum derzeit nicht verfügbar.')}
 }
 function spellView(){const h=H(),slots=runeSlots();

@@ -5,7 +5,7 @@ import host from '../spellcraft/ports/host.js';
 import trials from '../spellcraft/Valcrest_Research_1.5/electrica/trials.js';
 import {createRegistry} from './registry.mjs';
 import {createResearchCompletionService} from './research-completion.mjs';
-import {fixture} from './research-completion.test.mjs';
+import {fixture} from './research-completion.fixture.mjs';
 test('real shared Electrica lever and Spellcraft evidence validate completion, no second solver',async()=>{
  const f=fixture({registry:createRegistry(shared.snapshot()),revision:shared.revision,effect:'gewitter',school:'scham'});
  const api=createResearchCompletionService({...f.ports,trials,verifyCompletion:host.researchEvidence});

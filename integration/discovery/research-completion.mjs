@@ -33,7 +33,8 @@ export function createResearchCompletionService({authenticate,loadAttempt,comple
   const q=copy(input??null);validRequest(q);
   const actor=await authenticate(session);check(id(actor?.actorId),'AUTH');
   const current=await loadAttempt(actor,q);
-  if(current?.priorReceipt){check(receiptMatches(current.priorReceipt,actor.actorId,q),'ATTEMPT_REQUEST_REUSED');return publicResult(current.priorReceipt,true);}
+  check(current?.context?.verified===true&&current.context.ownerId===actor.actorId&&current.context.runId===q.expectedRunId,'ATTEMPT_CONTEXT');
+  if(current?.priorReceipt){check(receiptMatches(current.priorReceipt,actor.actorId,q)&&current.context.saveRevision>=current.priorReceipt.saveRevision,'ATTEMPT_REQUEST_REUSED');return publicResult(current.priorReceipt,true);}
   const order=prepareResearchCompletion({...current,actorId:actor.actorId,request:q});
   const success=evaluateSharedTrial(trials,order,order.answer);
   const expected={...order,success};
