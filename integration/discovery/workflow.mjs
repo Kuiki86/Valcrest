@@ -4,12 +4,13 @@ import {routeProposal,preparePublicProposal} from './proposal.mjs';
 import {recordSubmission,reopenInnovation,recordInnovationDecision,recordApproval,finalizeMigration} from './integration.mjs';
 import {evaluateExperimental} from './experimental.mjs';
 import {enqueue} from './outbox.mjs';
+import {answerPlayerQuestion} from './questions-bridge.mjs';
 
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const copy=x=>JSON.parse(JSON.stringify(x));
 const stamp=(x,s)=>x&&x.discoveryId===s.id&&x.ownerId===s.ownerId&&x.discoveryRevision===s.revision&&x.catalogRevision===s.catalogRevision;
 const require=(ok,code)=>{if(!ok)throw Error(code);};
-const commands=new Set(['create','revise','classify','startResearch','researchComplete','balanceComplete','simulationComplete','review','queueProposal','confirmSubmission','developerDecision','finalizeMigration','reopenInnovation','grantExperiment']);
+const commands=new Set(['create','revise','answer','classify','startResearch','researchComplete','balanceComplete','simulationComplete','review','queueProposal','confirmSubmission','developerDecision','finalizeMigration','reopenInnovation','grantExperiment']);
 // Trusted host composition only. Proofs, registries, policies and receipts must be
 // obtained from server adapters, not request payloads. Stage changes use save CAS.
 export function advanceDiscovery(state,action,ctx){
@@ -65,14 +66,14 @@ export function createDiscoveryService({authenticate,read,commit}){
   // Capture the validated command before awaiting external ports.
   const command=copy(input??null);
   require(command&&commands.has(command.type)&&id(command.requestId)&&id(command.discoveryId)&&Number.isSafeInteger(command.expectedSaveRevision)&&command.expectedSaveRevision>=0,'COMMAND');
-  const fields=['requestId','discoveryId','expectedSaveRevision','type','draft'];
-  require(Object.keys(command).every(k=>fields.includes(k))&&(['create','revise'].includes(command.type)?!!command.draft:!Object.hasOwn(command,'draft')),'COMMAND_FIELDS');
+  const fields=['requestId','discoveryId','expectedSaveRevision','type','draft','answer'];
+  require(Object.keys(command).every(k=>fields.includes(k))&&(['create','revise'].includes(command.type)?!!command.draft:!Object.hasOwn(command,'draft'))&&(command.type==='answer'?command.answer&&Object.keys(command.answer).length===2&&Object.keys(command.answer).every(k=>['field','choiceId'].includes(k))&&id(command.answer.field)&&id(command.answer.choiceId):!Object.hasOwn(command,'answer')),'COMMAND_FIELDS');
   const actor=await authenticate(session);
   require(actor&&id(actor.actorId),'AUTH');
   const ctx=await read(actor,command.discoveryId,command.requestId);
   const admin=command.type==='developerDecision';
   require(ctx?.principalId===actor.actorId&&id(ctx.actorId)&&(!admin?ctx.actorId===actor.actorId:actor.roles?.includes('discovery-admin')&&ctx.adminAuthorized===true)&&Number.isSafeInteger(ctx.saveRevision)&&ctx.saveRevision>=0&&Number.isSafeInteger(ctx.epoch)&&ctx.epoch>=0,'HOST_CONTEXT');
-  const signature=JSON.stringify([command.type,command.discoveryId,command.expectedSaveRevision,command.draft??null]);
+  const signature=JSON.stringify([command.type,command.discoveryId,command.expectedSaveRevision,command.draft??null,...(command.type==='answer'?[command.answer]:[])]);
   if(ctx.priorReceipt){require(ctx.priorReceipt.signature===signature&&ctx.priorReceipt.principalId===actor.actorId&&ctx.priorReceipt.ownerId===ctx.actorId&&ctx.priorReceipt.discoveryId===command.discoveryId&&ctx.priorReceipt.requestId===command.requestId&&ctx.priorReceipt.runId===(ctx.runId??null),'REQUEST_REUSED');return {replayed:true,receipt:copy(ctx.priorReceipt)};}
   require(ctx.saveRevision===command.expectedSaveRevision,'STALE_SAVE');
   let state=ctx.state,extra={};
@@ -86,6 +87,10 @@ export function createDiscoveryService({authenticate,read,commit}){
     require(ctx.entitlementExists!==true,'EXPERIMENT_REVOCATION_REQUIRED');
     state=reviseDiscovery(state,{actorId:actor.actorId,expectedRevision:state.revision,draft:command.draft,catalogRevision:ctx.registry.sourceRevision});
     delete state.balance;
+   }else if(command.type==='answer'){
+    require(!ctx.pendingProposal,'PROPOSAL_ALREADY_PENDING');
+    require(ctx.entitlementExists!==true,'EXPERIMENT_REVOCATION_REQUIRED');
+    state=answerPlayerQuestion(state,{actorId:actor.actorId,expectedRevision:state.revision,field:command.answer.field,choiceId:command.answer.choiceId},ctx.registry,ctx.questionOptions);
    }else if(command.type==='queueProposal'){
     require(!ctx.pendingProposal,'PROPOSAL_ALREADY_PENDING');
     const view=inspectDiscovery(state,ctx);
