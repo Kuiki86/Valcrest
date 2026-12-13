@@ -1,0 +1,575 @@
+=== test ===
+PASS catalog counts
+PASS all concept ids resolve
+PASS legacy fusion stays separate
+PASS rejected spells cannot resolve
+PASS all pending profiles remain pending
+PASS unordered identity
+PASS self pair forbidden
+PASS fusion-as-core forbidden
+PASS unregistered pair forbidden
+PASS cost role asymmetry preserved
+PASS all 52 pairs: exact parity with original formula, all 101 integer harmony values, four ranks and both master-rune flags
+PASS F V rejected
+PASS invalid harmony and fractional base mana rejected
+PASS known pending mana differences not hidden
+PASS legacy rank preview boundaries
+PASS unapproved legacy conversion not automatic
+PASS invalid old levels rejected
+PASS both cores must qualify, every rank
+PASS absent mastery treated as unknown
+PASS counter fusion prerequisites
+PASS null zone character level and shield mastery
+PASS gestalt needs both requirements
+PASS no runtime permission ever emitted
+PASS legacy damage form + elemental trait
+PASS legacy self-only heal/shield
+PASS legacy coating only
+PASS trait mismatches rejected
+PASS duplicate and unknown runes rejected
+PASS rune slots enforced
+PASS master rune not silently added to old host
+PASS invalid list inputs rejected without crashing
+PASS new modifiers fail closed pending full matrix
+PASS fixed form mismatch flagged
+PASS registry copy cannot mutate internal records
+PASS duplicate core id detected
+PASS bad pair reference detected
+PASS cyclic prerequisites detected
+RESULT 37/37 tests passed; 42016 formula comparisons
+=== test_visual ===
+PASS all 121 registered spell entries covered
+PASS unique stable effect IDs
+PASS distinct art direction
+PASS no pending or rejected profiles activated
+PASS sonic boom travel
+PASS no guessed effect for unknown ID
+PASS failed cast does not generate effect
+PASS hidden event excluded
+PASS missing visibility policy fails closed
+PASS hidden cells removed
+PASS fully hidden path excluded
+PASS invalid phase excluded
+PASS absent phase excluded
+PASS malformed geometry excluded
+PASS duplicate cells collapse
+PASS duplicate event IDs collapse
+PASS base environmental projection preserved
+PASS cell elevation respected
+PASS profile copy isolated
+PASS source event never mutated
+PASS all declared phases project
+21/21 visual tests passed
+=== test_cast ===
+PASS atomic successful cast, mana and action exactly once
+PASS all four approved mastery profiles
+PASS retry idempotent including after serialize/reload
+PASS same ID different request rejected
+PASS stale revision rejected
+PASS unknown actor
+PASS unapproved old profile not active
+PASS unknown/rejected spell
+PASS no pretend execution of registered spell
+PASS no unapproved runes or client pricing
+PASS mana insufficient
+PASS actions insufficient
+PASS negative resources rejected
+PASS not learned
+PASS rank unearned
+PASS core mastery requirement
+PASS nullzone source blocked
+PASS no second concentration
+PASS out of range
+PASS occupied cell
+PASS protected, blocked and suppressed target
+PASS segment count and duplicate geometry
+PASS disconnected and angled geometry rejected
+PASS enclosure prevention on flat fixture
+PASS vertical and exploration not falsely supported
+PASS nullzone suppression and occupied reappearance
+PASS effect duration ticks, expires once
+PASS round tick stale or invalid
+PASS tick namespace reserved
+PASS confirmed visual phases and visible cells
+PASS no visibility policy or hidden event means no effects
+PASS DM receives mechanics not render commands, default deny
+PASS event and receipt output copies cannot mutate state
+RESULT 33/33 cast tests passed
+=== test_damage ===
+PASS all 10 shields x 4 ranks cast correctly
+PASS shield replacement not stacking, no concentration conflict
+PASS shield durations tick and expire
+PASS shield target override invalid
+PASS shield blocked in nullzone
+PASS plain hit
+PASS barrier absorbs, stops surplus, actual visual impact
+PASS continuation only when authoritative attack permits
+PASS shared budget, not each segment
+PASS desintegration double structure and first obstacle stops
+PASS nullzone suppressed segment is not hit
+PASS terrain blocks first
+PASS matching shield absorption
+PASS different element 1:1
+PASS physical stone melee and storm projectile factor 1.5
+PASS no accidental stone/storm matching bonus
+PASS resistance only once before personal shield
+PASS shield suppressed but not drained by nullzone
+PASS counter splits damage all ranks without amplification
+PASS counter preserves odd damage budget
+PASS reflected target resistance, own shield, no recursive counter
+PASS counter cannot reflect physical or area damage
+PASS counter cannot reflect without preparation or in nullzone
+PASS barrier blocks before counter; reaction remains available
+PASS no counter effect on failed check
+PASS replay after serialize no duplicate damage or events
+PASS reused ID different packet, stale revision, forged field rejected
+PASS bad path and bad damage rejected atomically
+PASS overkill tracked with no negative hp
+PASS visibility default deny and true impact coordinates
+PASS outbox and receipt results are independent
+PASS damage namespace cannot be used by cast
+PASS exhaustive shield absorption budgets: 10 profiles x 4 ranks x 12 elements x 3 deliveries x 101 damage
+RESULT 33/33 damage tests passed; 145440 shield budget cases
+=== test_effect ===
+PASS canonical combined listing, no duplicate state
+PASS listing isolated from state
+PASS release ends concentrated wall only
+PASS host confirmed loss of concentration
+PASS can cast again after release
+PASS missing concentration and unknown actor reject
+PASS successful dispel on barrier
+PASS successful dispel on shield
+PASS failed dispel preserves state of effect
+PASS unknown target and forged parameters fail closed
+PASS partial suppression preserves barrier budget
+PASS full suppression then restore after reload
+PASS suppressed effect still expires
+PASS shield suppression follows bearer not original cast cell
+PASS occupied segment cannot reappear underneath actor
+PASS no visibility policy or hidden effect leaks
+PASS replacement frame clears dispelled effects
+PASS shield replacement removes previous instance from frame
+PASS replay after save returns no repeated event
+PASS stale revision and changed operation id rejected
+PASS invalid zone coordinates reject; duplicates canonicalized
+PASS defeat automatically breaks concentration in damage transaction
+PASS nonlethal damage does not invent concentration roll
+PASS cast cannot claim reserved effect operation namespace
+RESULT 24/24 effect tests passed
+=== test_chronicle ===
+PASS start before first action, input unchanged
+PASS cast logged once with cost and rank, no VFX pollution
+PASS successful cast replay no duplicate log
+PASS invalid cast does not mutate journal
+PASS attack chronology includes barrier, actual loss, exact identity
+PASS fully intercepted hit does not invent LP damage
+PASS overkill recorded separately
+PASS reflection records actual recipient and original attack
+PASS shield and resistance preserve separate values
+PASS round ticks move chronology once even when empty
+PASS nullzone transitions and dispel logged
+PASS draining outbox cannot erase history
+PASS damage replay after serialization keeps exact chronology
+PASS close is idempotent and blocks new transitions
+PASS packet selected groups stay whole and ordered
+PASS packet retains repeated attacks in exact order
+PASS visibility default deny and hidden excluded
+PASS narrator gets copy and cannot mutate state
+PASS corrupt sequence rejected
+PASS physical attack without spell ID remains valid
+PASS same transaction after save has no new event IDs
+PASS host supplied cast correlation survives into damage events
+PASS reflected damage attributes effective source
+PASS host confirmed heal and move can be recorded in order, replay safe
+PASS host hook rejects uncommitted and invalid events without partial append
+PASS adapter attaches damage after legacy lossy projection
+RESULT 26/26 chronicle tests passed
+=== test_reaction ===
+PASS prepare escrows exact formula cost and action; no mana spent event
+PASS duplicate preparation replay and conflicting ID
+PASS stale revision rejected
+PASS missing fusion prerequisites prevents preparation
+PASS insufficient mana and actions fail without mutation
+PASS concentration shared with barriers
+PASS expiry refunds reservation, not action
+PASS effect break refunds escrow
+PASS dispel prepared reaction refunds escrow
+PASS death refunds prepared reservation
+PASS combat finale refunds unused reservation
+PASS success interrupts open cast; source resources untouched
+PASS interrupted or open managed cast cannot deal damage
+PASS failure spends escrow, host can close and resolve cast
+PASS hard mastery limit before roll
+PASS range, perception and LOS mandatory
+PASS nullzone suppresses prepared reaction; escrow unchanged
+PASS Brillanz triggers on 25 inclusive and only once per registered cast
+PASS Brillanz does not save at roll 26
+PASS one reaction attempt per actor and round
+PASS replay after save restores identical receipt, no duplicate events
+PASS successful redirect and hit commit together, budget conserved
+PASS failed redirect still resolves full damage once
+PASS four redirect ranks, source resistances respected
+PASS barrier intercept leaves reservation untouched
+PASS physical and area attacks cannot be redirected
+PASS redirect replay after saving, no double damage
+PASS chronicle includes confirmed reservation, spend, interruption without VFX duplication
+PASS new reactions require an active chronicle
+PASS physical and protected cast cannot open interruption window
+PASS failed counter does not roll or consume Brillanz
+PASS Brillanz on redirect requires a registered cast and remains single use
+RESULT 32/32 reaction tests passed
+=== test_modular ===
+PASS nullzone casts paid and canonical union
+PASS overlapping zones preserve independent external cells
+PASS stationary mode locked until rank three
+PASS moving zone tracks owner while stationary caster cannot cast elsewhere
+PASS zone expiry leaves external mask intact
+PASS targeted ban costs mana and ends identified shield
+PASS resisted ban paid but effect preserved
+PASS ban protected and overmastery denied
+PASS strict concentration check mandatory after actual loss; no mutation on missing check
+PASS concentration failure releases escrow once and records actual hp loss
+PASS passed concentration retains effect and no fake check on fully absorbed damage
+PASS frost shield special once each round, no arbitrary effects
+PASS light aura visibility defaults deny and suppression follows mask
+PASS stasis cast pays formula and records effect
+PASS stasis pauses physical but not magical clocks and keeps collision
+PASS stasis damage prevented without consuming target shield
+PASS stased actor cannot use ordinary attacks, cast, prepare reaction or open spell window
+PASS stasis target turn count not global round; replay after reload
+PASS boss, elite, protected and self targets fail closed
+PASS resisted stasis spends cost without marking successful use
+PASS nullzone ends stasis, no reappearance
+PASS targeted dispel and concentration release end stasis
+PASS summon learned core: mana and scaled original hp, profile in chronicle
+PASS all four approved animals and durations
+PASS rank 5 shared legacy selection budget
+PASS lower ranks reject two entities and locked profile
+PASS no occupied, blocked, protected, nullzone or out of range spawn
+PASS concentration blocks second summon and barrier
+PASS summon command owner only and costs one action
+PASS summon scheduler and movement validation
+PASS summon actual hp persists, defeat removes effect but reward filter persists
+PASS summon nullzone suppresses action and aura while timer advances
+PASS summon expires on round schedule and combat close
+PASS summon rejects unbalanced elemental profiles rather than inventing stats
+PASS modular replay and stale revision: no costs or outbox duplicates
+PASS original scale exact 60-100 percent, damage roll scaled once
+PASS status rank 3 and special rank 4; only original abilities
+PASS missing or malformed original fails without mana loss
+PASS original snapshot persists without rescaling on catalog update
+PASS scaled attributes and tampered derived stats rejected
+PASS learned core level governs stats even when casting at lower rank
+RESULT 41/41 modular tests passed
+=== test_force ===
+PASS push and pull opposite vectors
+PASS forced movement atomic and recorded with cast id
+PASS wall stops path and emits only one collision without inventing damage
+PASS protected tile cannot be entered and does not trigger collision damage request
+PASS occupied cell prevents displacement through ally
+PASS diagonal cannot cut blocked corner
+PASS resistance and immunity prevent movement
+PASS unconfirmed and multicell movement rejected
+PASS invalid vector and stale revision fail closed
+PASS force replay safe after serialization and changed payload rejected
+PASS boundary collision cannot move outside arena
+PASS same-direction field overlap strongest only
+PASS opposed equal strength cancels
+PASS opposed unequal strength gives difference
+PASS gravity stops at exit and only one global round tick
+PASS null zone suppresses gravity but not ordinary force
+PASS gravity cannot cross null zone and continue on far side
+PASS cross axis and vertical field policy fail closed
+PASS invalid duplicate or out of arena field rejected
+PASS new global round allows next gravity tick after reload
+PASS active arcane barrier prevents force movement; masked barrier does not
+PASS force VFX uses committed destination and viewer filter
+RESULT 22/22 force/gravity tests passed
+=== test_magnetism ===
+PASS approved rank rules exact
+PASS magnetic response distinguishes iron, nonmagnetic steel and copper
+PASS repulsion only equal magnetized poles
+PASS cast consumes correct mana/action, logs and exposes concentration
+PASS cast cannot repeat concentration
+PASS cast refuses unconfirmed anchor, protection and nullzone
+PASS rank I attraction one step, no overshoot
+PASS rank III attraction stops at anchor, logs original cast and UID
+PASS rank I rejects directed movement
+PASS rank II allows directed movement
+PASS repulsion rejects unmagnetized iron, allows matching pole at rank III
+PASS worn, inventory, secured, quest, protected and copper cannot move
+PASS round mass shared across targets and reset only next round
+PASS wall, occupied, protected, nullzone and diagonal corner stop movement
+PASS anchor nullzone disables field and persistent frame
+PASS held weapon cannot be pulled at rank I or II or by ordinary attraction
+PASS strength save preserves weapon, spends mass and cannot repeat
+PASS failed strength check disarms same UID with all custom properties
+PASS disarm with no valid drop is atomic rejection
+PASS unknown or unconfirmed target cannot move
+PASS round receipt prevents replay after serialization and mutation
+PASS expiry and concentration loss remove field, not dropped objects
+PASS combat close removes active field
+RESULT 23/23 magnetism tests passed
+=== test_acoustic ===
+PASS approved sonic ranks
+PASS sonic atomic damage push status and one chronological cast
+PASS shield/resistance damage handled by existing pipeline
+PASS lethal damage skips push and status
+PASS constitution pass prevents status only
+PASS all bodies in cone incl allies require checks
+PASS outside cone unaffected
+PASS wall occludes and blocks damage
+PASS corner blocked
+PASS vacuum rollback
+PASS bad dice rollback
+PASS late invalid force rolls entire cast back
+PASS replay after save no duplicate damage
+PASS silence rank damping 25/50/75/100
+PASS silence nullzone and release
+PASS silence expires
+PASS silence preserves force and physical damage, blocks disorientation
+PASS echo hints contain cells only, wall and range filter
+PASS core non-damaging pulse
+PASS status expires on two target turns, not global round
+PASS close clears both silence and acoustic status
+PASS collision logged once and no invented collision damage
+PASS multi-target late failure does not consume any mana or damage
+PASS damage can break silence concentration inside same cast
+PASS hidden target fails closed rather than leak coordinates
+RESULT 25/25 acoustic tests passed
+=== test_structure ===
+PASS approved dice and range table
+PASS resonance ranks no double multiplier
+PASS disintegration doubles before material resistance
+PASS destroy object once opens movement and sound, no salvage
+PASS destroyed cannot repair or farm
+PASS material rank gates all five classes
+PASS resonance uses actual disintegration mastery
+PASS quest artifact protected fail closed
+PASS protected cell fail closed
+PASS nullzone path and target rejected
+PASS first obstacle stops beam
+PASS creature before target stops beam
+PASS diagonal corner blocked
+PASS resonance requires known material frequency medium and signal
+PASS hidden and unconfirmed targets rollback
+PASS host may reduce but not amplify or negate into healing
+PASS invalid dice rollback
+PASS reconstruction caps at max and preserves identity and properties
+PASS repair missing matter requires inventory adapter
+PASS repair no intact farming and touch range
+PASS shared damage host transaction and idempotence
+PASS bad canonical blocker snapshot rejected
+PASS overlapping magnetic object store rejected instead of duplicate object
+PASS chronicle visibility and VFX bridge
+RESULT 24/24 structure tests passed
+=== test_treatment ===
+PASS approved duration herb and strength tables
+PASS healing ritual pays once, no immediate treatment
+PASS real time gate
+PASS injury treatment is bounded and not LP healing
+PASS disease V reduction at fusion IV requests host completion
+PASS failure consumes costs without worsening
+PASS 24 hour lock shared by target across casters and conditions
+PASS same target cannot run overlapping rituals
+PASS interruption keeps time and resources and blocks completion
+PASS diagnosis, touch and access gates
+PASS no treatment of dead target
+PASS known classified curse removed without changing item metadata
+PASS unknown protected or unclassified curses never removed
+PASS strength above rank is rejected before cost
+PASS failed curse cooldown uses completion time and instance
+PASS ordinary probe contradiction rolls back
+PASS host owns natural roll exceptions
+PASS finish retry is idempotent across save and load
+PASS stale revision and insufficient herbs roll back
+PASS core mastery prerequisites remain binding
+PASS shared healing caps actual LP and records chronicle
+PASS healing cannot resurrect or accept negative amounts
+PASS healing on full HP logs zero actual healing
+RESULT 23/23 treatment tests passed
+=== test_vitality ===
+PASS approved rank tables
+PASS cast grants maximum and current HP, costs 4 mana and one action, no concentration
+PASS multi target distinct per actor effect IDs, single cost
+PASS excess targets and duplicates rejected atomically
+PASS host eligibility mandatory
+PASS cannot revive dead targets; multi target rollback
+PASS mastery and resources gate
+PASS refresh after damage does not refill HP
+PASS cross caster refresh does not stack or refill
+PASS stronger refresh only raises cap, weaker never downgrades
+PASS replay after save is idempotent
+PASS duration expires once and removes bonus from current and maximum
+PASS expiration cannot kill or resurrect
+PASS healing uses increased cap and expiry removes bonus
+PASS nullzone blocks cast into covered target
+PASS suppression removes cap and restore never refills
+PASS suppressed effect expires with no cap restore
+PASS dispel removes only selected target effect
+PASS combat close settles all temporary vitality once
+PASS chronicle captures real before and after HP and maxHP, cast ID
+PASS damage uses actual increased maximum and death stays dead
+PASS invalid persisted maxHP rejected
+PASS curse preview is nonlethal, no effect on immune resisted or dead
+PASS bastion budget uses increased max without choosing rounding
+PASS shared healing amount never resurrects and clamps
+PASS damage sharing preview conserves total and rejects invalid members, duplication and missing damage
+PASS all mastery and damage combinations expire without resurrection, additional LP or lethal expiry
+PASS regeneration adapter uses real healing, authoritative round, replay and distinct ID protection
+PASS regeneration respects healing cap and cannot revive or heal inside nullzone
+PASS regeneration requires authoritative active source and does not invent rates
+RESULT 30/30 vitality tests passed
+=== test_perception ===
+PASS approved tables
+PASS analysis spends mana and action, no concentration
+PASS analysis rejects higher layer atomically
+PASS M5 known curse absence is distinct from unknown
+PASS analysis uses per-field revision not whole item
+PASS no raw item knowledge in events or chronicle
+PASS curse resolution mandatory
+PASS profession bonus only authorized work on same item
+PASS sensor prerequisites checked
+PASS sensor spends 3 mana and is not concentration
+PASS M1 active only no identities or locations
+PASS M2 reveals only school and element
+PASS M3 traces age and magic trap, no mechanical trap
+PASS out of range, blocked detection, other plane excluded
+PASS M4 approximate strength and direction no raw positions
+PASS M5 only previously acquired anchor exposed
+PASS anchor cannot be learned merely by name
+PASS track requires acquired anchor and concentration
+PASS track M1 only direction with uncertainty
+PASS track filters unrelated anchors, min uncertainty
+PASS M3 no exact position even if host supplies one
+PASS M5 exact position only clear signal at approved minimum
+PASS nullzone suppresses sample and target signal
+PASS one sample per effect per round and replay
+PASS sample ownership protected
+PASS expiry and last known after loss
+PASS concentration break stops tracking and leaves history
+PASS combat close removes active perception but keeps knowledge
+PASS persisted state roundtrip and private snapshot
+PASS sensor and track may coexist with independent sample stores
+PASS tampered persisted sensor row rejected
+PASS distance band must not encode exact distance
+32 perception tests passed
+=== test_optics ===
+PASS approved F-036 limits
+PASS reflection angle equality
+PASS Snell 30 degrees air to glass
+PASS normal incidence unchanged
+PASS total internal reflection glass to air
+PASS no TIR entering denser medium
+PASS critical angle tangent
+PASS invalid vector and index rejected
+PASS rank I ray budget four cells
+PASS wall blocks beam
+PASS protected cell blocks beam
+PASS unknown room stops beam without exposing coordinates
+PASS reflection uses bounded traversal
+PASS attenuation energy ledger
+PASS split shares total budget and energy
+PASS split cannot create energy
+PASS dispersion distinct directions
+PASS rank restriction for refraction and dispersion
+PASS magical TIR requires rank IV
+PASS natural TIR is not rank gated
+PASS nullzone disables magical node not natural reflection
+PASS node count gated and duplicate rejected
+PASS closed optical loop terminates
+PASS source and accessibility required
+PASS viewer projection no raw energy or hidden positions
+PASS ray corner lists both side cells
+PASS ray diagonal blocked at corner
+PASS projectile first creature intercepts intended target
+PASS projectile wall first
+PASS projectile active barrier first
+PASS projectile protected cell stops
+PASS projectile range cutoff
+PASS projectile empty target cell
+PASS projectile corner prevents clipping
+PASS projectile private path filter stops at first hidden cell
+PASS projectile authorization and range strict
+PASS planners do not mutate or apply damage
+PASS F-036 cannot cast without active chronicle
+PASS projectile separates obstruction from last traversable cell
+PASS fully absorbing surface conserves energy
+PASS bounded ray reaches edge without off-board visible path
+PASS numerical law checks across 5400 index and angle combinations
+42 optics/projectile tests passed
+=== test_environment ===
+PASS optical cast uses canonical cost across all ranks and harmony
+PASS optical cast atomic and chronicle recorded
+PASS optical cast replay no duplicate mana
+PASS optical source and nodes must be confirmed
+PASS same source cannot have two arrangements
+PASS optical cast blocks unlearned fusion
+PASS optical frame current source and viewer filter
+PASS optical nullzone suppresses node not natural beam
+PASS optical expiration and finale cleanup
+PASS optical concentration loss removes arrangement
+PASS gravity cast uses canonical cost and registered field
+PASS gravity no vertical cast on flat arena
+PASS gravity LOS and protected cells checked
+PASS gravity uses committed field not caller substitute
+PASS gravity concentration prevents optical cast
+PASS gravity duration and no legacy field after removal
+PASS environment dispatch delegates and leaves input unchanged
+PASS environment rejects missing host confirmation or module
+PASS environment rejects protected and nullzone targets
+PASS environment propagation fails closed on protected cell
+PASS environment object identity cannot change
+PASS environment round once with persisted marker
+PASS environment hidden changes not public
+PASS environment light only visible cells
+PASS environment rejects invalid wind direction
+25 environment/cost-unblock tests passed
+=== test_projectile_impact ===
+PASS atomic disarm throw hits from drop cell not caster
+PASS same UID properties and durability preserved
+PASS all confirmed events one journal group and cast
+PASS miss causes no damage and lands safely
+PASS strength resistance prevents launch and keeps weapon
+PASS rank II cannot disarm or throw
+PASS rank IV difficulty respected
+PASS physical resistance is applied once
+PASS wind shield uses projectile absorption factor
+PASS barrier intercepts and loses stability without target damage
+PASS broken barrier stops projectile without overflow damage
+PASS wall stops without actor hit
+PASS protected cell blocks entire transaction
+PASS actual intervening actor must be separately authorized
+PASS empty target cell lands at end
+PASS unconfirmed visible path or landing rolls back
+PASS canonical weapon dice cannot be modified
+PASS no throw for different weapon
+PASS late invalid damage check rolls back ownership and budget
+PASS replay after save is idempotent and changed request rejected
+PASS nullzone anchor prevents disarm and throw
+PASS no hidden event output without viewer policy
+PASS range and followup use budget and actual cast
+PASS projectile summary never duplicates damage accounting
+RESULT 24/24 projectile impact tests passed
+=== test_companion ===
+PASS original attack scaled exactly once on all five core levels
+PASS shared resistance and actual hp loss
+PASS chronicle source owner cast and no double damage
+PASS one attack per round and round refresh
+PASS movement and attack share action budget
+PASS miss spends action without damage
+PASS invalid miss cannot smuggle damage
+PASS host checks mandatory
+PASS only eligible adjacent targets, follow does not attack
+PASS protected target and diagonal corner deny attack
+PASS nullzone suppresses attack
+PASS invalid original rolls rollback
+PASS status gated at three, only original IDs
+PASS status confirmation cannot duplicate or attach to dead target
+PASS specials remain gated at four, not executed by basic attack
+PASS shield and concentration use normal damage path
+PASS public normal hit does not accept companion source
+PASS replay after save reload and mismatched id
+PASS concentration loss from companion damage shares normal lifecycle
+PASS death and overkill retain companion kill attribution
+RESULT 20/20 companion tests passed

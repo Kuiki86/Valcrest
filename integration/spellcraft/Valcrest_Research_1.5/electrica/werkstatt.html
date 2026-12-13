@@ -1,0 +1,64 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Das Geheimnis des Archivs · Valcrest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#19303b,#080e18 75%);color:#f5e7cc;font:18px/1.48 Georgia,'Times New Roman',serif;min-height:100vh}
+main{width:min(1050px,100%);margin:auto;padding:12px 24px 40px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:3px 0 12px;letter-spacing:3px;color:#dab77f;font-size:13px}
+button,select{cursor:pointer;min-height:44px;background:linear-gradient(#1b2b39,#101927);border:1px solid #79603c;color:#f5dfb8;padding:8px 10px;font:inherit;font-size:16px;border-radius:4px;box-shadow:inset 0 0 0 2px #0f1926}
+button:hover:not(:disabled),button[aria-pressed=true]{border-color:#f9d38c;background:linear-gradient(#4c402c,#29231f);color:#ffe7a7}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #71f6fc;outline-offset:3px}
+button:disabled{opacity:.52;cursor:default}#sound{min-height:34px;padding:4px 12px;font-size:14px}
+.banner{height:clamp(115px,20vw,212px);background:linear-gradient(transparent 46%,#08111de8),url('data:image/png;base64,ARTWORK') center 53%/cover;border:1px solid #856436;display:grid;align-content:end;text-align:center;box-shadow:inset 0 0 26px #050910}
+h1{font-size:clamp(26px,4vw,43px);font-weight:normal;margin:0 0 9px;text-shadow:0 2px 6px #000,0 0 12px #000}
+nav{margin:10px 0 16px}nav button{flex:1}
+article{display:grid;grid-template-columns:0.92fr 1.08fr;gap:18px;align-items:start}
+section{padding:22px;border:1px solid #907240;outline:1px solid #84664283;outline-offset:-6px;background:radial-gradient(ellipse at 50% 30%,#16374855,#0c131f 76%);min-width:0}
+.paper{background:radial-gradient(ellipse,#faefd3,#e7cca0);color:#39271d;box-shadow:inset 0 0 32px #73330954;outline-color:#906530}
+p{margin:12px 0}h2{font-size:21px;margin:0;color:#75441c;font-weight:normal}summary{cursor:pointer;color:#deb978;padding:8px 0}details{font-size:16px}
+.paper summary{color:#704218}.goal{border-block:1px solid #ae8254;padding:12px 0;color:#573518}.paper details p{font-style:italic}
+#sigil{max-width:390px;margin:auto}svg{display:block;width:100%;overflow:visible}
+#sigil svg{height:clamp(170px,24vw,240px)}
+#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#choices button{padding:6px 1px;font-size:15px}#choices svg{max-width:66px;margin:auto}
+#choices button[aria-pressed=true] svg,.glow{filter:drop-shadow(0 0 5px #49ddff)}
+.action{width:100%;margin-top:12px;background:linear-gradient(#d3ae6d,#a47536);color:#19110a;border-color:#edc279;font-weight:bold}
+#message:empty{display:none}#message{font-size:17px;color:#bcebf7;margin-top:12px}#message p{margin:6px 0}
+#message button{width:100%;margin-top:7px}#caption{text-align:center;font-size:16px;color:#efd59f;min-height:26px;margin:2px 0 10px}
+#book{border-block:1px solid #76613f;margin-top:18px;padding:5px 8px;color:#dccfb4}a{color:#9edfdc;display:block}
+#view button,#parts button{flex:1;padding:6px 2px}#view{display:flex;gap:6px;flex-wrap:wrap}#view button{flex-basis:21%;font-size:15px}#view button:nth-child(n+5){flex-basis:30%;font-size:14px}#parts{margin:10px 0}select{width:100%;background:#172333}#trace{color:#ace6ef;text-align:center;font-size:16px}#reset{margin:6px 0;width:100%}#trace p{margin:5px 0}
+@media(max-width:720px){main{padding:9px 12px 30px}article{grid-template-columns:1fr;gap:12px}section{padding:16px}nav{gap:4px;margin-bottom:10px}nav button{padding:5px 1px;font-size:14px}header{font-size:11px;letter-spacing:2px}body{font-size:17px}.paper p{margin:8px 0}.goal{padding:7px 0}#sigil svg{height:164px}h2{font-size:19px}#choices button{font-size:14px}}
+
+[hidden]{display:none!important}.group{flex-basis:100%;font-size:15px;color:#debe84;text-align:center;margin:5px 0}
+#view button[data-key]{flex:1 0 20%;min-width:0;font-size:15px}
+#view button[data-key]:nth-child(n+7){flex-basis:29%;font-size:14px}
+#view svg,#parts svg{width:44px;margin:auto}#parts button{min-width:0}
+.tip{font-size:16px;margin:6px 0;color:#e5d7bd}
+#reasons button{width:100%;text-align:left;margin-top:8px;line-height:1.35}
+#trace:not(:empty){border:1px solid #6f6045;padding:6px;margin-bottom:12px}
+#reset{margin-top:14px}#message strong{color:#f6cb82;font-weight:normal}
+.mark{min-height:20px;display:block;font:13px/1.5 Georgia;color:#aff2ed}
+#next{border-color:#e1bd80!important;background:#275052}
+@media(max-width:370px){.mark{font-size:11px}nav button{font-size:12px}#view button[data-key],#parts button{font-size:13px}}
+
+#legend,#guide,#prompt{text-align:center;font-size:16px;line-height:1.28}
+#legend span,.gaugedata span:first-child{color:#93f6ff}#legend em,.gaugedata span:last-child{font-style:normal;color:#ffda88}
+#legend:not([hidden])+#sigil svg{height:clamp(194px,27vw,253px);margin:7px auto}
+#guide,#prompt{color:#eadbc3;margin:6px 0}#guide:empty,#prompt:empty{display:none}
+#prompt{color:#b4d8de;font-style:italic}#choices{margin-top:11px}
+.gaugedata{display:flex;justify-content:space-between;font-size:16px}
+.sparkbar{height:13px;display:grid;grid-template-columns:repeat(var(--cells),1fr);gap:3px;position:relative;margin:10px 0 12px}
+.sparkbar i{background:#243441;border:1px solid #536571;border-radius:2px}.sparkbar .on{background:linear-gradient(#b3fcff,#36a5b7);border-color:#9cedf4;box-shadow:0 0 8px #2bddff4d}
+.sparkbar .stonepart{background:#825c38;border-color:#bc9367}.sparkbar b{position:absolute;height:23px;background:#ffdd85;width:3px;top:-5px;transform:translateX(-50%);box-shadow:0 0 5px #000}
+.sparkbar b:before{content:'';position:absolute;top:-2px;left:-4px;border:6px solid transparent;border-top-color:#ffdd85}
+.cause{color:#f3e4c9;font-size:16px;line-height:1.25}.verdict{margin-top:6px;font-size:18px;color:#ffe0a2}
+#choices button[aria-pressed=true]{border:2px solid #9df9ff;padding:5px 0}
+#choices button[aria-pressed=true] .mark{color:#d5fcff}
+@media(max-width:415px){.gaugedata{font-size:14px}#legend,#guide,#prompt,.cause{font-size:15px}#choices svg{max-width:49px}.verdict{font-size:17px}}
+.pan{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:1;text-align:center}.pan b{grid-column:span 2;color:#edca89}.pan button{padding:4px}#commit,#answerScale{margin-bottom:10px}#ledger{color:#bcebf7;margin-top:8px}#ledger:empty{display:none}
+@media(max-width:540px){nav{flex-wrap:wrap}nav button{flex-basis:28%}.pan{grid-template-columns:1fr}.pan b{grid-column:span 1}}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}nav button{min-width:0;padding:4px 1px;font-size:clamp(12px,3vw,16px)}.trial{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.trial button{flex:1;padding:5px;min-width:40px}#restart{margin-top:12px}button:focus-visible,summary:focus-visible{outline:3px solid #9ff;outline-offset:2px}#progress{color:#ebc789;font-size:15px}</style>
+<main><header><span>VALCREST　✦　ARKANUM</span><button id="sound" aria-pressed="false">Klang aus</button></header>
+<div class="banner"><h1 id="title"></h1></div><nav aria-label="Kapitel"></nav><div id="progress"></div>
+<article><section class="paper"><h2 id="voice"></h2><p id="story"></p><p id="goal" class="goal"></p><details id="hint"><summary>Um Rat bitten</summary><p></p></details></section>
+<section><div id="legend"><span>● Blaue Punkte</span> zeigen die Stärke. Oben ist sie zu groß, unten zu klein. Triff die <em>goldenen Kerben</em>.</div><div id="sigil"></div><div id="caption" aria-live="polite"></div><div id="guide"></div><div id="prompt"></div><div id="controls"></div><div id="message" aria-live="polite"></div></section></article>
+<details id="book"><summary>✧　Liber Arcanum öffnen</summary><div id="notes"></div></details></main>
+<script>/*KIT*/</script><script>/*LESSON*/</script><script>/*DIAG*/</script><script>/*GAUGE*/</script><script>/*SCIENCE*/</script><script>/*WEIGH*/</script><script>/*SCALEUI*/</script><script>/*REFLECT*/</script><script>/*TRIALS*/</script><script>/*NEXUS*/</script><script>/*PLAY*/</script></html>

@@ -1,0 +1,22 @@
+PASS all 121 registered spell entries covered
+PASS unique stable effect IDs
+PASS distinct art direction
+PASS no pending or rejected profiles activated
+PASS sonic boom travel
+PASS no guessed effect for unknown ID
+PASS failed cast does not generate effect
+PASS hidden event excluded
+PASS missing visibility policy fails closed
+PASS hidden cells removed
+PASS fully hidden path excluded
+PASS invalid phase excluded
+PASS absent phase excluded
+PASS malformed geometry excluded
+PASS duplicate cells collapse
+PASS duplicate event IDs collapse
+PASS base environmental projection preserved
+PASS cell elevation respected
+PASS profile copy isolated
+PASS source event never mutated
+PASS all declared phases project
+21/21 visual tests passed

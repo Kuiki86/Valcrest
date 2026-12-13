@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+for t in test test_visual test_cast test_damage test_effect test_chronicle test_reaction test_modular test_force test_magnetism test_acoustic test_structure test_treatment test_vitality test_perception test_optics test_environment test_projectile_impact test_companion test_summon_target test_creature_ability test_periodic test_elemental_companion test_status_source test_environment_commit test_companion_support test_companion_force test_elemental_chain test_companion_nature test_companion_guard test_life_drain test_companion_disruption test_companion_light test_companion_essence test_corpse test_illusion test_knight_hunter test_spatial test_signal_fusion test_behavior test_attributes test_transformation test_perception_fusions test_personality test_strengthening test_imperative test_impulse_field test_rune_permission test_controlled_constructs test_infection_engine test_vfx_extensions test_wave_b test_animal_combat test_corpse_burst test_burning_eye test_waves test_ward12 test_cure12 test_modifiers12 audit_candidates; do
+  echo "=== $t ==="
+  node "$t.js"
+done

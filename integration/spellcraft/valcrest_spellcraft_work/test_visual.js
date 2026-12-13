@@ -1,0 +1,27 @@
+'use strict';
+const assert=require('node:assert/strict'),r=require('./registry.json'),p=require('./visual_profiles.json'),v=require('./spell_visual_bridge.js');
+let count=0;function test(name,fn){fn();count++;console.log('PASS '+name)}
+const active=[...r.cores,...r.legacyElementFusions,...r.pairs,...r.variants];
+test('all 126 registered spell entries covered',()=>assert.deepEqual(Object.keys(p).sort(),active.map(x=>x.id).sort()));
+test('unique stable effect IDs',()=>assert.equal(new Set(Object.values(p).map(x=>x.effectId)).size,active.length));
+test('distinct art direction',()=>assert.equal(new Set(Object.values(p).map(x=>[x.cast,x.travel,x.impact,x.persistent].join('|'))).size,active.length));
+test('no pending or rejected profiles activated',()=>{for(const x of [...r.rejected,...r.pendingProfiles.map(x=>x.audit_id)])assert.equal(v.profile(x),null)});
+const event={id:'cast-1',spellId:'pair:G-034:kraftstoss',committed:true,visible:true,phase:'travel',cells:[{x:1,y:2},{x:2,y:2}]},opts={isVisible:()=>true};
+test('sonic boom travel',()=>assert.equal(v.project(event,opts).motif,'shockwave-cone'));
+test('no guessed effect for unknown ID',()=>assert.equal(v.project({...event,spellId:'unknown'},opts),null));
+test('failed cast does not generate effect',()=>assert.equal(v.project({...event,committed:false},opts),null));
+test('hidden event excluded',()=>assert.equal(v.project({...event,visible:false},opts),null));
+test('missing visibility policy fails closed',()=>assert.equal(v.project(event),null));
+test('hidden cells removed',()=>assert.deepEqual(v.project(event,{isVisible:c=>c.x===1}).cells,[{x:1,y:2,z:0}]));
+test('fully hidden path excluded',()=>assert.equal(v.project(event,{isVisible:()=>false}),null));
+test('invalid phase excluded',()=>assert.equal(v.project({...event,phase:'bogus'},opts),null));
+test('absent phase excluded',()=>assert.equal(v.project({...event,phase:'persistent'},opts),null));
+test('malformed geometry excluded',()=>assert.equal(v.project({...event,cells:[{x:NaN,y:0}]},opts),null));
+test('duplicate cells collapse',()=>assert.equal(v.project({...event,cells:[event.cells[0],event.cells[0]]},opts).cells.length,1));
+test('duplicate event IDs collapse',()=>assert.equal(v.projectFrame([event,event],opts).length,1));
+test('base environmental projection preserved',()=>{const base={objects:[{id:'wall'}],effects:[{type:'fire'}]};const before=JSON.stringify(base);const projected=v.composeCell(base,v.projectFrame([event],opts),1,2);assert.equal(JSON.stringify(base),before);assert.deepEqual(projected.effects,base.effects);assert.deepEqual(projected.objects,base.objects);assert.equal(projected.spellEffects.length,1)});
+test('cell elevation respected',()=>assert.equal(v.composeCell({},v.projectFrame([event],opts),1,2,1).spellEffects.length,0));
+test('profile copy isolated',()=>{v.profile('funke').cast='changed';assert.equal(v.profile('funke').cast,'ember-gather')});
+test('source event never mutated',()=>{const before=JSON.stringify(event);v.project(event,opts);assert.equal(JSON.stringify(event),before)});
+test('all declared phases project',()=>{for(const x of active)for(const phase of ['cast','travel','impact','persistent'])if(p[x.id][phase])assert.ok(v.project({...event,spellId:x.id,phase},opts))});
+console.log(`${count}/${count} visual tests passed`);

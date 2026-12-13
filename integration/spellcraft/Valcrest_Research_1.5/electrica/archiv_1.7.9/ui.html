@@ -1,0 +1,38 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Valcrest · Die Glocke des Arkanums</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 60% 10%,#153331,#091719 74%);min-height:100vh;color:#f4ead3;font:17px/1.48 Georgia,serif}main{max-width:980px;margin:auto;padding:26px 4vw}header,nav,.row{display:flex;align-items:center;gap:8px;justify-content:space-between}header,small,label{font:600 12px/1.6 system-ui;letter-spacing:1.6px;text-transform:uppercase;color:#d9b677}h1{font-size:clamp(28px,5vw,43px);font-weight:400;margin:8px 0 16px}article{display:grid;grid-template-columns:4fr 5fr;gap:22px;margin-top:22px}section{border:1px solid #73664b;border-radius:12px;padding:20px;background:#102426}section:first-child{background:#efe2c4;color:#30251d}section:first-child small{color:#73532b}button,summary{cursor:pointer}button{background:#173439;color:#f7ecd5;border:1px solid #867953;border-radius:7px;min-height:45px;padding:7px;font:600 15px system-ui;flex:1}button[aria-pressed=true],button:hover,#check{background:#e2bf7f;color:#172125}button:disabled{opacity:.5;cursor:default}#check{width:100%;margin-top:12px}nav button{font-size:14px}p{margin:12px 0}summary,a{color:#91dace}details{margin-top:15px}#hint summary{color:#67451b}#meters{font:15px/1.6 system-ui;color:#98e6da;min-height:74px}svg{width:100%;max-height:210px;color:#93d9cb;display:block}svg text{fill:#fff0cf;font:16px Georgia}#answer{border-left:3px solid #cdab6e;padding-left:14px;margin-top:14px}#answer:empty{display:none}#next{width:100%}footer{font:14px/1.6 system-ui;color:#bfd0c5}a{display:block}strong{font-weight:bold} @media(max-width:700px){article{grid-template-columns:1fr;gap:12px;margin-top:12px}main{padding:16px}section{padding:14px}svg{max-height:158px}nav button{font-size:12px}body{font-size:16px}}
+</style>
+<main><header><span>Valcrest ◇ Arkanum</span><span>Electrica</span></header><h1 id="title"></h1><nav></nav><article><section><small id="voice"></small><p id="story"></p><strong id="goal"></strong><details id="hint"><summary>Um einen Hinweis bitten</summary><p></p></details></section>
+<section><label>Prüftisch · Idealmodell</label><div id="diagram"></div><div id="meters"></div><div class="row" id="options"></div><button id="check">Messung starten</button><div id="answer" aria-live="polite"></div></section></article>
+<footer><details open><summary>Aus dem Liber Arcanum</summary><p>Sphärendruck U = Spannung in Volt (V) · Ätherfluss I = Stromstärke in Ampere (A) · Inhibition R = Widerstand in Ohm (Ω).</p>Die Skizze zeigt eine ideale Gleichspannungsquelle und ideale Leitungen. Der Lichtkristall ist hier ein ohmscher Widerstand mit 4 Ω. Glocke und Siegel sind erzählerische Signale ohne zusätzlichen Strombedarf. Das Prüflimit von 3 A ist eine Spielregel. Alle Anzeigen sind auf zwei Nachkommastellen gerundet.</details><details><summary>Fachquellen dieser Prüfung</summary><div id="sources"></div></details></footer></main>
+<script>/*KIT*/</script><script>/*LESSON*/</script>
+<script>
+const $=s=>document.querySelector(s),fmt=x=>x.toLocaleString('de-DE',{maximumFractionDigits:2});
+let index=0,r=null;
+function draw(){
+ const c=chapters[index],y=index===1?52:93;
+ $('#diagram').innerHTML=`<svg viewBox="0 0 340 190" role="img" aria-label="Quelle mit ${index===0?'einem Inhibitor':index===1?'Inhibitor und Kristall in Reihe':'Inhibitor und Kristall parallel'}"><g stroke="currentColor" stroke-width="2.5" fill="none">
+ <path d="M47 85V20H182V${y-15}M182 ${y+15}V${index===1?120:166}H${index===1?182:47}M47 166V101M26 85H68M35 101H59"/>
+ <rect x="169" y="${y-15}" width="26" height="30" fill="#58492d" stroke="#e4bd70"/>
+ ${index===1?'<path d="M182 150V166H47"/>':index===2?'<path d="M182 20H277V78M277 108V166H182"/><circle cx="182" cy="20" r="3" fill="currentColor"/><circle cx="182" cy="166" r="3" fill="currentColor"/>':''}
+ ${index?'<g transform="translate('+(index===1?'182 135':'277 93')+')"><circle r="15"/><path d="M-10 -10L10 10M10 -10L-10 10"/></g>':''}</g>
+ <text x="16" y="71">+</text><text x="16" y="121">−</text><text x="70" y="99">${c.u} V</text><text x="203" y="${y+5}">${r??'?'} Ω</text>${index?'<text x="'+(index===1?205:299)+'" y="'+(index===1?140:98)+'">4 Ω</text>':''}</svg>`;
+ $('#options').innerHTML=choices.map(x=>`<button aria-pressed="${x===r}" onclick="selectR(${x})">${x} Ω</button>`).join('');
+ $('#check').disabled=!r;$('#answer').innerHTML='';$('#meters').textContent=r?'Inhibitor eingesetzt. Bereit zur Messung.':'Wähle einen Inhibitor für die goldene Fassung.';
+}
+function selectR(x){r=x;draw();$('#options button[aria-pressed=true]').focus({preventScroll:true})}
+function openLesson(i){
+ index=i;r=null;const c=chapters[i];$('nav').innerHTML=['I · Inhibitor','II · Reihe','III · Parallel'].map((l,k)=>`<button aria-pressed="${i===k}" onclick="openLesson(${k})">${l}</button>`).join('');
+ for(const k of ['title','voice','story','goal'])$('#'+k).textContent=c[k];
+ $('#hint').open=false;$('#hint p').textContent=c.hint;
+ $('#sources').innerHTML=c.sources.map(k=>`<a href="${books[k][1]}" target="_blank" rel="noopener">${books[k][0]}</a>`).join('');
+ draw();scrollTo(0,0);
+}
+$('#check').onclick=()=>{
+ const m=measure(index,r),c=chapters[index];
+ $('#meters').innerHTML='Quelle · '+fmt(m.total)+' A<br>Inhibitor · '+fmt(m.u)+' V / '+fmt(m.i)+' A'+(index?'<br>Kristall · '+fmt(m.lampU)+' V / '+fmt(m.lampI)+' A':'');
+ $('#answer').innerHTML=(m.limit?'<b>Über 3 A · berechnete Vorschau</b>':'')+'<p>'+c[m.result]+'</p>'+(m.result==='win'?'<small>Prüfung bestanden</small><p>'+c.fact+'</p><button id="next" onclick="openLesson('+((index+1)%3)+')">'+(index===2?'Erneut beginnen':'Weiter zur nächsten Prüfung')+'</button>':'');
+ $('#answer').scrollIntoView({block:'nearest'});
+};
+openLesson(0);
+</script></html>

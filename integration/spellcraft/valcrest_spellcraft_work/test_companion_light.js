@@ -1,0 +1,40 @@
+'use strict';
+const A=require('node:assert/strict'),c=require('./cast_engine'),j=require('./combat_chronicle'),u=require('./summon_engine'),sc=require('./spellcraft'),e=require('./elemental_companion'),ef=require('./effect_engine'),ability=require('./creature_ability');
+let n=0;function test(name,fn){fn();n++;console.log('PASS '+name)}
+const ids=Object.keys(u.elementProfiles),light='pair:G-026:heiligeslicht',shadow='pair:G-026:loafluch',fire='pair:G-026:funke';
+const fixture={creatureId:'fixture',revision:'test',hp:40,movement:5,ac:12,attack:5,shield:4,dice:[2,6],damageBonus:2,statusIds:['blinded','burning'],abilityIds:['net'],statusProfiles:{blinded:{duration:2,blocksMovement:false},burning:{duration:3,blocksMovement:false,periodic:{amount:10,element:'feuer'}}},abilityProfiles:{net:{kind:'contact-status',statusId:'blinded'}}};
+function actor(x,y,core=5){let progress={characterLevel:20,coreMastery:{'G-026':core,rattenschwarm:5},fusionMastery:{}};for(const k of ids){progress.fusionMastery[k]=4;for(const q of sc.inspect(k).cores)if(q!=='G-026')progress.coreMastery[q]=5;}return {hp:100,maxHp:100,mana:100,actions:8,position:{x,y},harmony:75,learnedFusions:ids,progress};}
+function state(core=5){return j.start({originalCreatureCatalog:Object.fromEntries(ids.map(k=>[k,structuredClone(fixture)])),revision:0,mode:'combat',requireConcentrationChecks:true,arena:{width:8,height:8,blocked:[],protected:[],nullzone:[]},actors:{hero:actor(1,3,core),foe:actor(3,3),ally:actor(6,6)},effects:{},receipts:{},outbox:[]},'battle');}
+function req(s,spell=light,rank=2,extra={}){return {id:'sum',expectedRevision:s.revision,actorId:'hero',spellId:spell,rank,units:[{profile:spell,position:{x:2,y:3},command:'attack'}],...extra};}
+function go(fn,s,r){const b=structuredClone(s),x=fn(s,r);A.ok(x.ok,x.code);A.deepEqual(s,b);return x;}
+function no(fn,s,r,code){const b=structuredClone(s),x=fn(s,r);A.equal(x.ok,false);A.equal(x.code,code);A.equal(x.state,s);A.deepEqual(s,b);A.deepEqual(x.events,[]);}
+const cast=(s,spell=light,rank=2,extra={})=>go(c.cast,s,req(s,spell,rank,extra));
+function attackReq(s,extra={}){return {id:'atk',expectedRevision:s.revision,unitId:'sum.1',targetId:'foe',hostCheck:{initiativeConfirmed:true,authorized:true,visible:true,hostile:true,commandAllowed:true,hitPassed:true,rawDamage:10,...extra}};}
+const field={'2,3':{level:.4,dark:false},'3,3':{level:.4,dark:false},'4,3':{level:.4,dark:false},'5,3':{level:.4,dark:false}};
+const view={isVisible:()=>true,canReach:()=>true};
+const l=require('./companion_light');
+function ready(s=cast(state(),light,2).state,targetId='foe'){return go(ability.targetTurn,s,{id:'tick-'+targetId+'-'+s.chronicle.round,expectedRevision:s.revision,targetId,hostCheck:{authorized:true}}).state;}
+function request(s,extra={},targetId='foe'){return {id:'aura',expectedRevision:s.revision,targetId,hostCheck:{authorized:true,turnConfirmed:true,visible:true,completeReachability:true,reachableSources:e.auraSources(s).map(v=>v.unitId),visibleHostileSources:['sum.1'],roll:1,resisted:false,...extra}};}
+function round(s){return go(c.advanceRound,s,{id:'round-'+s.chronicle.round,expectedRevision:s.revision}).state;}
+function run(s,extra={},targetId='foe'){return go(u.auraTurn,s,request(s,extra,targetId));}
+test('all rank chances inclusive and original duration',()=>{for(let rank=1;rank<=4;rank++){for(const diff of [0,1]){let s=ready(cast(state(),light,rank).state),x=run(s,{roll:l.chance[rank-1]+diff});A.equal(x.receipt.outcome,diff?'no-proc':'applied');A.equal(x.state.creatureStatuses?.foe?.blinded?.remaining,diff?undefined:2);}}});
+test('core II does not blind, III does',()=>{for(let core=2;core<=3;core++){let s=ready(cast(state(core),light,1).state);A.equal(run(s).receipt.outcome,core===2?'no-eligible-source':'applied');}});
+test('no additional action or mana consumed',()=>{let s=ready(),x=run(s);A.deepEqual(x.state.actors,s.actors);A.equal(x.state.summons.sum.units['sum.1'].lastActionRound,0);});
+test('source that has already attacked can still emit passive aura',()=>{let s=cast(state()).state;s=go(u.attack,s,attackReq(s)).state;s=ready(s);A.equal(run(s).receipt.outcome,'applied');});
+test('resisted does not store status',()=>{let x=run(ready(),{resisted:true});A.equal(x.receipt.outcome,'resisted');A.equal(x.state.creatureStatuses?.foe,undefined);});
+test('replay after save and different request id cannot reroll',()=>{let s=ready(),r=request(s),x=go(u.auraTurn,s,r);let loaded=JSON.parse(JSON.stringify(x.state)),y=u.auraTurn(loaded,r);A.equal(y.replayed,true);A.deepEqual(y.events,[]);no(u.auraTurn,loaded,{...request(loaded),id:'retry'},'AURA_TURN_USED');});
+test('requires target canonical turn tick',()=>{let s=cast(state()).state;no(u.auraTurn,s,request(s),'AURA_TARGET_TURN_REQUIRED');});
+test('fresh round permits another attempt, status does not stack',()=>{let s=run(ready()).state;s=ready(round(s));let x=go(u.auraTurn,s,{...request(s),id:'aura2'});A.equal(x.state.creatureStatuses.foe.blinded.remaining,2);});
+test('range and LOS respected',()=>{let s=cast(state()).state;s.actors.foe.position={x:7,y:7};s=ready(s);A.equal(run(s).receipt.outcome,'no-net-light');s=ready();A.equal(run(s,{reachableSources:[],visibleHostileSources:[]}).receipt.outcome,'no-net-light');});
+test('equal shadow cancels automatic blind',()=>{let s=cast(state()).state;s=cast(s,shadow,2,{id:'sum2',actorId:'foe',units:[{profile:shadow,position:{x:3,y:4},command:'hold'}]}).state;s=ready(s);A.equal(run(s).receipt.outcome,'no-net-light');});
+test('stronger shadow wins and weaker shadow permits blind',()=>{for(let rank of [1,3]){let s=cast(state()).state;s=cast(s,shadow,rank,{id:'sum2',actorId:'foe',units:[{profile:shadow,position:{x:3,y:4},command:'hold'}]}).state;s=ready(s);A.equal(run(s).receipt.outcome,rank===1?'applied':'no-net-light');}});
+test('source nullzone removes contribution',()=>{let s=cast(state()).state;s.arena.nullzone=[{x:2,y:3}];s=ready(s);A.equal(run(s,{visibleHostileSources:[]}).receipt.outcome,'no-net-light');});
+test('target nullzone or protected suppresses',()=>{for(const k of ['nullzone','protected']){let s=cast(state()).state;s.arena[k]=[{x:3,y:3}];s=ready(s);A.equal(run(s).receipt.outcome,'suppressed');}});
+test('owner never blinded by own aura',()=>{let s=ready(cast(state()).state,'hero');A.equal(run(s,{},'hero').receipt.outcome,'no-eligible-source');});
+test('host excludes friendly and hidden sources, no public events',()=>{let s=ready(),x=run(s,{visibleHostileSources:[]});A.equal(x.receipt.outcome,'no-eligible-source');A.deepEqual(x.events,[]);});
+test('all host flags mandatory and invalid source IDs rejected',()=>{let s=ready();for(const k of ['authorized','turnConfirmed','visible','completeReachability'])no(u.auraTurn,s,request(s,{[k]:false}),'AURA_TURN_HOST_REQUIRED');no(u.auraTurn,s,request(s,{reachableSources:['fake'],visibleHostileSources:[]}),'INVALID_AURA_SOURCES');});
+test('missing original blinded profile does not invent state',()=>{let s=state();delete s.originalCreatureCatalog[light].statusProfiles.blinded;delete s.originalCreatureCatalog[light].abilityProfiles.net;s=ready(cast(s).state);A.equal(run(s).receipt.outcome,'no-eligible-source');});
+test('chronicle includes confirmed provenance; no raw roll or hidden source list',()=>{let x=run(ready());let entry=x.state.chronicle.entries.find(v=>v.type==='status.applied');A.equal(entry.spellId,light);A.equal(entry.sourceId,'sum.1');A.equal(entry.targetId,'foe');A.equal(entry.roll,undefined);A.equal(entry.reachableSources,undefined);A.ok(x.events.some(v=>v.type==='visual'&&v.spellId===light));});
+test('darkvision avoids darkness not actual blindness',()=>{let s=run(ready()).state;A.deepEqual(l.vision(s,'foe',{level:.1},{darkvision:true}),{darkness:false,blinded:true});A.deepEqual(l.vision(s,'foe',{level:.1}),{darkness:true,blinded:true});A.deepEqual(l.vision(s,'hero',{level:.8}),{darkness:false,blinded:false});});
+test('malformed aura ledger rejected',()=>{let s=ready();s.auraTurns={foe:99};A.throws(()=>c.validateState(s),/INVALID_AURA_TURNS/);});
+console.log(`RESULT ${n}/${n} companion light tests passed`);

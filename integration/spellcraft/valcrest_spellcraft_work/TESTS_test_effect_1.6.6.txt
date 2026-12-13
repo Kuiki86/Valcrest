@@ -1,0 +1,25 @@
+PASS canonical combined listing, no duplicate state
+PASS listing isolated from state
+PASS release ends concentrated wall only
+PASS host confirmed loss of concentration
+PASS can cast again after release
+PASS missing concentration and unknown actor reject
+PASS successful dispel on barrier
+PASS successful dispel on shield
+PASS failed dispel preserves state of effect
+PASS unknown target and forged parameters fail closed
+PASS partial suppression preserves barrier budget
+PASS full suppression then restore after reload
+PASS suppressed effect still expires
+PASS shield suppression follows bearer not original cast cell
+PASS occupied segment cannot reappear underneath actor
+PASS no visibility policy or hidden effect leaks
+PASS replacement frame clears dispelled effects
+PASS shield replacement removes previous instance from frame
+PASS replay after save returns no repeated event
+PASS stale revision and changed operation id rejected
+PASS invalid zone coordinates reject; duplicates canonicalized
+PASS defeat automatically breaks concentration in damage transaction
+PASS nonlethal damage does not invent concentration roll
+PASS cast cannot claim reserved effect operation namespace
+RESULT 24/24 effect tests passed

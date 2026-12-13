@@ -1,0 +1,6 @@
+'use strict';
+// Pure modifier layer. Does not mutate base attributes or HP, and does not invent stacking rules.
+const {ok,id,int}=require('./modular_transaction');
+const dict=x=>x&&typeof x==='object'&&!Array.isArray(x);
+function project(base,modifiers,{allowedKeys,stacking}={}){ok(dict(base)&&Array.isArray(allowedKeys)&&allowedKeys.length<=32&&new Set(allowedKeys).size===allowedKeys.length&&allowedKeys.every(id)&&Array.isArray(modifiers)&&modifiers.length<=128&&['sum','strongest-per-category'].includes(stacking),'INVALID_ATTRIBUTE_POLICY');const out={};for(const k of allowedKeys){ok(int(base[k],-100000,100000),'INVALID_BASE_ATTRIBUTE');out[k]=base[k];}const seen=new Set(),groups=new Map();for(const m of modifiers){ok(dict(m)&&id(m.sourceId)&&!seen.has(m.sourceId)&&id(m.category)&&typeof m.active==='boolean'&&dict(m.delta)&&Object.entries(m.delta).every(([k,v])=>allowedKeys.includes(k)&&int(v,-10000,10000)),'INVALID_ATTRIBUTE_MODIFIER');seen.add(m.sourceId);if(!m.active)continue;for(const [k,v] of Object.entries(m.delta)){if(stacking==='sum')out[k]+=v;else{const key=JSON.stringify([m.category,k,v<0?'negative':'positive']),old=groups.get(key);if(!old||Math.abs(v)>Math.abs(old.v))groups.set(key,{k,v});}}}for(const {k,v} of groups.values())out[k]+=v;return out;}
+module.exports={project};

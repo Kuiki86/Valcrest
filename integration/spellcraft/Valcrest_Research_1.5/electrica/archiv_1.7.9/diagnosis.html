@@ -1,0 +1,54 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valcrest · Die erloschene Schrift</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0c1b20;color:#ede2c5;font:17px/1.48 Georgia,serif}main{max-width:870px;margin:auto;padding:22px}small,summary,h2{font:600 14px/1.5 system-ui;letter-spacing:1px;color:#dab877}h1{font-size:clamp(28px,5vw,41px);font-weight:400;margin:8px 0 15px}p{margin:9px 0}article{padding:16px;background:#efe2c4;color:#322518;border-radius:8px}article b{color:#694619}section{padding:16px;background:#12292d;border:1px solid #5b614f;border-radius:8px;margin:16px 0}svg{display:block;width:100%;max-height:200px}svg text{fill:#fff0d4;font:16px Georgia}button,select{min-height:44px;background:#16383c;border:1px solid #957d52;color:#fff4db;font:16px system-ui;border-radius:6px;padding:7px;cursor:pointer}select{width:100%;margin:4px 0 12px}button:hover,button[aria-pressed=true],#repair{background:#e2bf7f;color:#12292d}button:disabled{opacity:.55;cursor:default}#probes,#parts,.row{display:flex;gap:7px;flex-wrap:wrap}button{flex:1}#probes button{min-width:55px}#readout,#feedback,a{color:#9fe2d7}#readout{min-height:30px;font:16px/1.5 system-ui;margin-top:12px}summary{cursor:pointer}details{margin:12px 0}a{display:block}footer{font:14px/1.6 system-ui;color:#b8cfc8}label{display:block;margin-top:14px} @media(max-width:500px){main{padding:13px}section{padding:12px}#probes button{flex-basis:21%}}
+</style>
+<main><small>VALCREST　◇　ELECTRICA　/　ELE-009</small><h1>Die erloschene Schrift</h1>
+<article><b>Mira · Meisterin der Electrica</b><p>„Die Schrift über dem Archivtor ist erloschen. Genau einer der vier Inhibitoren ist innen gebrochen. Jeder hatte 2 Ω. Die Zelle hält ihren Sphärendruck von 12 V, doch der Ätherfluss ist auf 0 A gefallen.“</p><p>„Das Messglas reicht für zwei Ablesungen. Du darfst auch zwei benachbarte Fassungen zusammen prüfen. Zeig mir, welchen Stein du ersetzen würdest und warum.“</p></article>
+<section><small id="meter">MESSGLAS　·　2 VON 2 ÜBRIG</small>
+<svg viewBox="0 0 380 155" role="img" aria-label="Vier Inhibitoren A bis D in Reihe mit einer 12-Volt-Quelle. Messpunkte liegen an den Fassungsenden.">
+<g stroke="#87cfc6" fill="none" stroke-width="2.5"><path d="M22 54V130H183M197 130H358V54H22M183 112V148M197 120V140"/></g><text x="159" y="120">+</text><text x="208" y="120">−</text><text x="222" y="148">12 V</text><g id="slots"></g><g id="leads"></g></svg>
+<div id="probes"></div><div id="readout" aria-live="polite">Wähle einen Messabschnitt.</div>
+<details><summary>Miras Hinweis</summary><p>„Lege die Spitzen des Messglases an die beiden Enden des Abschnitts. Bei 0 A fällt an jedem intakten Inhibitor nach U = R · I genau 0 V ab. Wo bleiben die 12 V?“</p><p>Teile die vier Fassungen zuerst in zwei gleich große Gruppen. Prüfe danach eine Fassung in der verdächtigen Hälfte.</p></details>
+<button id="reset">Messungen neu planen</button></section>
+<section><h2>Welcher Stein ist gebrochen?</h2><div id="parts"></div>
+<label for="reason">Wie begründest du deine Entscheidung?</label>
+<select id="reason"><option value="">Begründung wählen</option><option value="current">0 A bedeutet überall 0 V.</option><option value="gap">An der Lücke liegen die vollen 12 V an.</option><option value="equal">Über jedem Stein liegen genau 3 V.</option></select>
+<div class="row"><button id="repair">Stein ersetzen</button><button id="again" hidden>Neuer Fall</button></div><p id="feedback" aria-live="polite"></p></section>
+<footer>Ideales Gleichstrommodell mit genau einer Unterbrechung, idealen Leitungen und einem idealen Spannungsmesser. Die Schrift gehört zur Erzählung. Das Messlimit gilt nur für diese Aufgabe.
+<details><summary>Fachwissen und Quellen</summary>Ein Spannungsmesser liegt parallel zum untersuchten Abschnitt. Das ideale Messgerät verändert den Stromkreis nicht. Inhibition R entspricht dem Widerstand in Ohm, Sphärendruck U der Spannung in Volt und Ätherfluss I der Stromstärke in Ampere.
+<a href="https://www.leifiphysik.de/elektrizitaetslehre/elektrische-grundgroessen/grundwissen/schaltung-von-messgeraeten">LEIFIphysik · Messgeräte</a>
+<a href="https://bharatskills.gov.in/pdf/E_Books/Electrician_1st_year_%28Volume_I_of_II%29_TT.pdf#page=172">Bharat Skills · Open circuit in series circuit</a></details></footer></main>
+<script>/*KIT*/</script><script>/*DIAG*/</script>
+<script>
+const $=q=>document.querySelector(q);
+let fault=crypto.getRandomValues(new Uint8Array(1))[0]%4,trial,log,choice;
+$('#slots').innerHTML=Array.from(letters,(l,i)=>`<rect x="${44+i*84}" y="41" width="40" height="26" fill="#58492d" stroke="#e4bd70" stroke-width="2"/><text x="${58+i*84}" y="30">${l}</text><text x="${51+i*84}" y="60">2 Ω</text>`).join('');
+function reset(){
+ trial=experiment(fault);log=[];choice=null;
+ $('#reason').value='';$('#reason').disabled=false;$('#feedback').textContent='';$('#again').hidden=true;$('#repair').disabled=false;$('#reset').disabled=false;
+ $('#readout').textContent='Wähle einen Messabschnitt.';$('#leads').innerHTML='';$('#meter').textContent='MESSGLAS · 2 VON 2 ÜBRIG';
+ $('#probes').innerHTML=probes.map(k=>`<button onclick="probe(this,'${k}')">${k}</button>`).join('');
+ $('#parts').innerHTML=Array.from(letters,k=>`<button aria-pressed="false" onclick="choose(this,'${k}')">${k}</button>`).join('');
+}
+function choose(el,k){choice=k;for(const b of $('#parts').children)b.setAttribute('aria-pressed',String(b===el));$('#feedback').textContent=''}
+function probe(el,k){
+ const volts=trial.measure(k);log.push(k+'　'+Math.round(volts)+' V');el.disabled=true;
+ $('#meter').textContent='MESSGLAS · '+(2-log.length)+' VON 2 ÜBRIG';
+ const x=22+84*letters.indexOf(k),y=x+84*k.length;
+ $('#leads').innerHTML=`<path d="M${x} 54V92H${y}V54" stroke="#ffce78" fill="none" stroke-width="2"/><circle cx="${(x+y)/2}" cy="92" r="13" stroke="#ffce78" fill="#173439"/><text x="${(x+y)/2-6}" y="98">V</text>`;
+ $('#readout').textContent=log.join('　·　');$('#feedback').textContent='';
+ if(log.length===2){for(const b of $('#probes').children)b.disabled=true;
+ if(trial.candidates().length>1)$('#readout').textContent+=' · Mehrdeutig. Plane die Messungen neu.'}
+}
+$('#repair').onclick=()=>{
+ if(!choice||!$('#reason').value){$('#feedback').textContent='Wähle einen Stein und eine Begründung.';return}
+ const result=trial.repair(choice,$('#reason').value);
+ if(typeof result==='number'){
+  $('#feedback').textContent='„Die Schrift leuchtet wieder! Viermal 2 Ω ergeben in Reihe 8 Ω. Bei 12 V fließen jetzt '+result.toLocaleString('de-DE')+' A.“';
+  $('#again').hidden=false;$('#repair').disabled=true;$('#reason').disabled=true;$('#reset').disabled=true;
+  for(const b of document.querySelectorAll('#parts button,#probes button'))b.disabled=true;
+ }else $('#feedback').textContent={evidence:'Deine Messungen lassen noch mehrere Fehlerorte zu.',location:'Dieser Stein passt nicht zu den Messwerten. Prüfe die Abschnitte erneut.',physics:'Überlege, wie viel Spannung bei 0 A an einem intakten Widerstand abfällt.'}[result];
+};
+$('#again').onclick=()=>{fault=(fault+1+Math.floor(Math.random()*3))%4;reset();scrollTo(0,0)};
+$('#reset').onclick=reset;reset();
+</script></html>

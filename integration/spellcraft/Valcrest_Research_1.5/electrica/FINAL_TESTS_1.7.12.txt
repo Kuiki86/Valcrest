@@ -1,0 +1,29 @@
+PASS ELE-003 2
+PASS ELE-003 4
+PASS ELE-003 8
+PASS ELE-003 12
+PASS ELE-005 2
+PASS ELE-005 4
+PASS ELE-005 8
+PASS ELE-005 12
+PASS ELE-006 2
+PASS ELE-006 4
+PASS ELE-006 8
+PASS ELE-006 12
+12 Messfälle bestanden, jede Aufgabe eindeutig lösbar
+PASS 28 Messwerte, 168 geordnete Messpaare, 4 Fehlerorte
+PASS 12 Stärken, Zielwerte, Reihenfolge und Widerspruchsschutz
+Runenwaage OK 91 Zustände und 5 ungültige Eingaben
+PASS 9 stages, 15 reflections, balance and Kirchhoff
+PASS 9 stages, persistence 385
+PASS 9 stages, persistence 320
+PASS 9 stages, persistence 820
+PASS 9 stages, persistence 1280
+OK 3 Aufgaben 385
+OK 3 Aufgaben 320
+OK 3 Aufgaben 820
+OK 3 Aufgaben 1280
+PASS Chromium Touch 320 12 Steineinsätze mit Punktpositionen, 4 Wächter, Klang, Hilfen und Buch
+PASS Chromium Touch 385 12 Steineinsätze mit Punktpositionen, 4 Wächter, Klang, Hilfen und Buch
+PASS Chromium Touch 820 12 Steineinsätze mit Punktpositionen, 4 Wächter, Klang, Hilfen und Buch
+PASS Chromium Touch 1280 12 Steineinsätze mit Punktpositionen, 4 Wächter, Klang, Hilfen und Buch

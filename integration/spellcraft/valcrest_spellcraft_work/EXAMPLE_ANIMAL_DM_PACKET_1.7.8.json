@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "creatureId": "raven-42",
+  "species": "raven",
+  "personality": [
+    "neugierig",
+    "friedlich",
+    "futterorientiert",
+    "verspielt"
+  ],
+  "speechStyle": "frech, verspielt",
+  "motivation": "Nahrung und interessante Dinge",
+  "condition": {
+    "hunger": 76,
+    "fear": 20,
+    "injury": 0
+  },
+  "trust": 55,
+  "rank": 3,
+  "effectiveRank": 3,
+  "senses": [
+    "sight",
+    "hearing"
+  ],
+  "cooperates": true,
+  "communication": [
+    "need",
+    "emotion",
+    "question",
+    "observation",
+    "trail",
+    "direction"
+  ],
+  "memories": [
+    {
+      "description": "Eine Gestalt mit rotem Mantel ging zum großen Wasser.",
+      "ageMinutes": 8,
+      "sense": "sight",
+      "certainty": 85,
+      "kind": "observation"
+    }
+  ],
+  "allowedActions": [
+    {
+      "id": "accept-food"
+    }
+  ],
+  "policy": "Animal perspective only. No invented facts, rolls, cooperation or state mutations. Action proposals require host validation."
+}

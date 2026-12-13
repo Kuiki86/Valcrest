@@ -1,0 +1,1 @@
+AUDIT PASS: 121 IDs; 51 observed / 25 approved without cast / 45 legacy; 77 pending; 121 semantic VFX profiles; 1663 observed mana deductions, zero deviations; {'central_cast': 47, 'prepared_reaction': 2, 'world_ritual_begin': 2}

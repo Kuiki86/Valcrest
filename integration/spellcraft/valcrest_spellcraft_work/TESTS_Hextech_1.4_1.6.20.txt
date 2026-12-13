@@ -1,0 +1,21 @@
+PASS 31 orthogonale Kanten
+PASS Leeres Netz
+PASS Reihenschaltung
+PASS Spannungsteiler
+PASS Leistungsbilanz
+PASS Parallelschaltung
+PASS Quellenüberlast
+PASS Rückkopplung
+PASS Offener Schalter
+PASS Unterbrechung messen
+PASS Schwebendes Netz
+PASS Schwebender Widerstand stromlos
+PASS Ungültige Kante
+PASS Ungültiges Bauteil
+PASS Ungültige Spannung
+PASS Aufgabe 1 lösbar
+PASS Aufgabe 2 lösbar
+PASS Aufgabe 3 lösbar
+PASS Null Volt
+PASS Kirchhoff/Brückennetz
+20 Tests bestanden

@@ -1,0 +1,17 @@
+PASS ELE-003 2
+PASS ELE-003 4
+PASS ELE-003 8
+PASS ELE-003 12
+PASS ELE-005 2
+PASS ELE-005 4
+PASS ELE-005 8
+PASS ELE-005 12
+PASS ELE-006 2
+PASS ELE-006 4
+PASS ELE-006 8
+PASS ELE-006 12
+12 Messfälle bestanden, jede Aufgabe eindeutig lösbar
+Runenwaage OK 91 Zustände und 5 ungültige Eingaben
+PASS 28 Messwerte, 168 geordnete Messpaare, 4 Fehlerorte
+PASS 12 Stärken, Zielwerte, Reihenfolge und Widerspruchsschutz
+PASS 9 stages, 15 reflections, balance and Kirchhoff

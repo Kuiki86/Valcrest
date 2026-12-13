@@ -1,0 +1,38 @@
+PASS catalog counts
+PASS all concept ids resolve
+PASS legacy fusion stays separate
+PASS rejected spells cannot resolve
+PASS all pending profiles remain pending
+PASS unordered identity
+PASS self pair forbidden
+PASS fusion-as-core forbidden
+PASS unregistered pair forbidden
+PASS cost role asymmetry preserved
+PASS all 52 pairs: exact parity with original formula, all 101 integer harmony values, four ranks and both master-rune flags
+PASS F V rejected
+PASS invalid harmony and fractional base mana rejected
+PASS known pending mana differences not hidden
+PASS legacy rank preview boundaries
+PASS unapproved legacy conversion not automatic
+PASS invalid old levels rejected
+PASS both cores must qualify, every rank
+PASS absent mastery treated as unknown
+PASS counter fusion prerequisites
+PASS null zone character level and shield mastery
+PASS gestalt needs both requirements
+PASS no runtime permission ever emitted
+PASS legacy damage form + elemental trait
+PASS legacy self-only heal/shield
+PASS legacy coating only
+PASS trait mismatches rejected
+PASS duplicate and unknown runes rejected
+PASS rune slots enforced
+PASS master rune not silently added to old host
+PASS invalid list inputs rejected without crashing
+PASS new modifiers fail closed pending full matrix
+PASS fixed form mismatch flagged
+PASS registry copy cannot mutate internal records
+PASS duplicate core id detected
+PASS bad pair reference detected
+PASS cyclic prerequisites detected
+RESULT 37/37 tests passed; 42016 formula comparisons

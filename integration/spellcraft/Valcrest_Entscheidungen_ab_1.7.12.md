@@ -1,0 +1,251 @@
+# Valcrest · Entscheidungsprotokoll ab 1.7.12
+
+## 01/25 · Zauberdauer beim Wechsel zwischen Kampf und Spielwelt
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Für alle zeitlich begrenzten Zauber, die im Kampf und außerhalb wirken, bleibt der prozentuale Anteil der Restdauer beim Wechsel erhalten. Grundlage ist die jeweilige Gesamtdauer für Zauber, Rang und Modus. Nur die Anzeige rundet angebrochene Kampfrunden auf. Intern bleibt der genaue Restanteil erhalten. Der Wechsel selbst verbraucht keine Zeit und erneuert den Zauber nicht.
+
+Prüfbeispiel für die Ätherische Hand I mit vier Runden oder fünf Spielminuten Gesamtdauer. Nach einer verbrauchten Runde bleiben 75 Prozent, also 3 Minuten und 45 Sekunden. Ein sofortiger Rückwechsel ergibt genau drei Runden. Auch bei mehrfachen Wechseln darf kein Zeitgewinn entstehen.
+
+Der Beschluss gilt systemweit. Die vollständige Umsetzung und Prüfung aller betroffenen Zauber steht noch aus.
+
+## 02/25 · Befreiung aus dem Griff der Ätherischen Hand
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Das festgehaltene Wesen setzt eine Aktion ein und legt über die globale Probenmechanik eine Stärkeprobe gegen den regulären Zauber-Schwierigkeitsgrad des wirkenden Magiers ab. Bei Erfolg endet der Griff. Bei Misserfolg bleibt der Griff bestehen und das Wesen erleidet 1W4−1 Schaden (0 bis 3). Für den Combat Narrator zählt der tatsächlich eingetretene LP-Verlust.
+
+Die technische Umsetzung und die Prüfung des Schadens bei Misserfolg stehen noch aus.
+
+## 03/25 · Handlungsfreiheit im Griff der Ätherischen Hand
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Der Griff verhindert die freiwillige Fortbewegung. Nah- und Fernkampfangriffe, Zauber mit Gesten, mentale Zauber und die Benutzung von Gegenständen bleiben möglich, soweit das Wesen die jeweilige Handlung ausführen kann. Der Griff selbst verursacht keine zusätzliche Erschwernis. Befreiungsversuche richten sich nach Entscheidung 02.
+
+## 04/25 · Bann einer Wächterrune
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Beim Bann der Wächterrune erlischt die magische Bindung. Der verbundene Hextech-Gegenstand bleibt erhalten. Ist er unbeschädigt, kann er wieder ins Inventar aufgenommen werden. Der Bann selbst verursacht keinen Haltbarkeitsverlust.
+
+## 05/25 · Imperativer Impuls und Ablauf des Befehls
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Das Ziel führt den Befehl bei der nächsten regulären Gelegenheit in seinem nächsten regulären Zug aus. Mit der Ausführung endet der Befehl. Bleibt er unausgeführt, verfällt er spätestens am Ende dieses Zuges, auch wenn das Ziel etwa wegen Betäubung nicht handeln konnte. Ein bloßer Rundenwechsel beendet den Befehl nicht. Der Zauber gewährt keine zusätzliche Aktion.
+
+## 06/25 · Sonderattacken der Arkanen Waffenschöpfung
+
+**Verbindlich beschlossen am 12.12.2026 · Variante D**
+
+Jede waffenspezifische Sonderattacke kostet eine reguläre Aktion und kein zusätzliches Mana. Die Abklingzeit beträgt auf Meisterschaft IV zwei Runden und auf Meisterschaft V eine Runde. Auf Meisterschaft V teilen sich beide beschworenen Waffen den Aktionsvorrat. Die Manakosten der Beschwörung bleiben unverändert.
+
+## 07/25 · Korrosion
+
+**Verbindlich beschlossen am 12.12.2026 · Variante D mit einfacher Materialabhängigkeit**
+
+Korrosion wirkt drei Runden. Je Stufe verliert der Gegenstand pro Runde 2 % seiner maximalen Haltbarkeit, aufgerundet auf ganze Punkte. Die Rüstungsklasse sinkt vorübergehend um einen Punkt je Stufe. Erneute Anwendung erhöht die Stufe bis höchstens V. Nach Ablauf entfällt der temporäre Abzug. Der Haltbarkeitsverlust bleibt bis zur Reparatur bestehen. Bei null Haltbarkeit bleibt der Gegenstand erhalten und ist unbrauchbar.
+
+Die Materialabhängigkeit bleibt einfach. Material, Verzauberungen und Schutzzauber können die Wirkung abschwächen. Zauber, Alchemie, Gegnerfähigkeiten und Umwelt nutzen dafür dieselbe globale Ausrüstungs- und Statuslogik. Der Combat Narrator erhält den tatsächlichen Haltbarkeitsverlust.
+
+Umsetzungsvorschlag für das Materialmerkmal sind zwei Kategorien (normal und korrosionsresistent). Konkrete Reduktionswerte sind noch nicht festgelegt.
+
+## 08/25 · Behandlung negativer Zustände
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Vergiftungen werden grundsätzlich mit Gegengiften behandelt, Krankheiten mit Heilmitteln, Flüche mit Fluchbrechung und magische Infektionen mit Läuterung. Höhere Meisterschaften und spezialisierte Fusionen können mehrere Zustandsarten zugleich behandeln, sofern das jeweilige Wirkungsprofil dies vorsieht. Mächtige Flüche erfordern weiterhin eine entsprechende Fluchbrechung. Reine LP-Heilung entfernt keine negativen Zustände automatisch.
+
+Eine gemeinsame Läuterung von Krankheit und Vergiftung ist ein Anwendungsbeispiel. Konkrete Rezepte und Meisterschaftsstufen legt dieser Beschluss nicht fest.
+
+## 09/25 · Überlagerung von Auren
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Pro Ziel und Aurentyp wirkt ausschließlich die stärkste verfügbare Aura. Gleichartige Boni werden nicht addiert. Schwächere Quellen bleiben im Hintergrund aktiv. Sobald die stärkste Aura für das Ziel ausfällt, übernimmt sofort die nächststärkere noch wirksame Quelle. Unterschiedliche Aurentypen können gleichzeitig wirken.
+
+Prüfbeispiel mit zwei Schutzauren von +2 und +4 RK. Im gemeinsamen Bereich gilt +4 RK. Verlässt das Ziel nur den Bereich der stärkeren Aura, gilt unmittelbar +2 RK.
+
+## 10/25 · Ausarbeitung der elf arkanen Sonderattacken
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Alle elf Sonderattacken werden nach einem gemeinsamen Balancingmodell für Schaden und Zusatzeffekte eigenständig ausgearbeitet. Eine Einzelabnahme entfällt. Jede Waffenform erhält eine eigene Wirkung und ein individuelles visuelles Effektprofil. Die Umsetzung nutzt die vorhandenen globalen Engines und übernimmt die Aktionskosten und Abklingzeiten aus Entscheidung 06.
+
+Alle Werte werden zentral konfigurierbar gehalten und vollständig dokumentiert. Automatisierte Balance- und Regressionstests gehören zur Umsetzung.
+
+## 11/25 · Mehrere Fusionen aus demselben Kernpaar
+
+**Beschluss vom 12.12.2026 · A und B**
+
+Dasselbe Kernpaar darf mehrere Wirkungen hervorbringen. Jede wird separat erforscht, trägt einen eigenen Namen und erhält ein eigenes Wirkungs- und Effektprofil. Beim Wirken wählt der Spieler die freigeschaltete Wirkung aus.
+
+**Offene Auslegung der Meisterschaft.** Vorschlag für die Kombination von A und B: Eng verwandte Varianten teilen die Fusionsmeisterschaft. Spielmechanisch eigenständige Fusionen desselben Kernpaars werden getrennt trainiert. Alternativ könnte jede Wirkung sowohl eine gemeinsame Grundmeisterschaft als auch eine eigene Spezialisierung erhalten. Die Zuordnung ist noch zu klären.
+
+## 12/25 · Autoritätsmagie
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Arkane Stärkung (012) und Imperativer Impuls (018) ergeben zwei eigenständige Fusionen. Beide werden separat erforscht und trainiert. Jede besitzt eine eigene Fusionsmeisterschaft und ein eigenes Effektprofil.
+
+- **Aura der Autorität (ALT-029)** unterstützt Einschüchterung und Überzeugung durch magische Präsenz und kann mehrere Personen beeinflussen. Sie gewährt keine dauerhafte Gedankenkontrolle.
+- **Stimme der Autorität (ALT-051)** verstärkt einen gesprochenen Befehl gegenüber einer einzelnen Person. Das Ziel erhält eine Widerstandsprobe. Seine Persönlichkeit bleibt dauerhaft unverändert.
+
+Diese Entscheidung klärt die Meisterschaft für dieses Kernpaar. Die Zuordnung anderer Paare bleibt davon unabhängig.
+
+## 13/25 · Arkane Präzision und Bruchpunktanalyse
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Arkane Desintegration (015) und Arkane Analyse (ERK-01) ergeben zwei eigenständige Fusionen. Beide werden separat erforscht und trainiert. Jede besitzt eine eigene Fusionsmeisterschaft und ein eigenes Effektprofil. Beide sind unabhängig einsetzbar.
+
+- **Arkane Präzision (ALT-036)** löst gezielt einzelne Bestandteile eines Gegenstands auf und schont umliegendes Material. Die Genauigkeit hängt von der Meisterschaft ab.
+- **Bruchpunktanalyse (ALT-066)** erkennt Materialschwächen, macht Schäden sichtbar und kann Schwachstellen für Verbündete markieren. Sie verursacht selbst keinen Schaden.
+
+Optionaler Vorschlag ohne Beschluss: Eine vorherige Bruchpunktanalyse könnte die Wirkung der Arkanen Präzision verbessern.
+
+## 14/25 · Magische Instandsetzung
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Arkane Rekonstruktion (016) und Hextech-Blitz (hexblitz) ergeben zwei eigenständige Fusionen. Beide werden separat erforscht und trainiert. Jede besitzt eine eigene Fusionsmeisterschaft und ein eigenes Effektprofil.
+
+- **Galvanische Rekonstruktion (ALT-043)** repariert metallische Gegenstände, Rüstungen und mechanische Bauteile. Die Wirksamkeit hängt vom Material ab.
+- **Hextech-Instandsetzung (ALT-047)** repariert Hextech-Schaltkreise, Ätherleitungen, Hextech-Konstrukte und beschädigte Energieverbindungen.
+
+Für beide gelten die bestehenden Rekonstruktionsregeln. Fehlende Materie erfordert Ersatzmaterial. Verlorene Verzauberungen werden nicht automatisch wiederhergestellt.
+
+## 15/25 · Sichere Fluchanalyse
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Die Sichere Fluchanalyse (ALT-071) entsteht aus Arkaner Analyse (ERK-01) und Arkaner Nullzone (004). Sie wird unabhängig vom Gezielten Bann (F-020) erforscht und trainiert und erhält eine eigene Fusionsmeisterschaft und ein eigenes Effektprofil.
+
+Die arkane Abschirmung schützt während der Untersuchung vor versehentlicher Aktivierung. Die Analyse untersucht Wirkungsweise und Auslöser eines Fluchs und gibt Hinweise auf Gegenmaßnahmen. Sie entfernt den Fluch nicht. Für die Erkennung verborgener Flüche bleibt Arkane Analyse auf Meisterschaft V erforderlich. Die Untersuchung übernimmt den vorhandenen Fluchzustand ohne erneuten Zufallswurf.
+
+## 16/25 · Elementare Leichenexplosionen
+
+**Verbindlich beschlossen am 12.12.2026 · Variante C**
+
+Beide Fusionen behalten Vergiftung und Krankheit mit jeweils der Hälfte der entsprechenden Auslösewahrscheinlichkeit des Grundzaubers. Beispiel: Aus 40 % werden 20 %. Die Halbierung betrifft weder Stärke noch Dauer der Zustände. Die gewöhnliche Leichenexplosion bleibt unverändert.
+
+- **Methanexplosion** aus Leichenexplosion und Feuerball verursacht zusätzlichen Feuerschaden, kann Brennen auslösen und verstärkt die magische Druckwelle. Die Umweltengine berücksichtigt brennbare Objekte.
+- **Korrosionsexplosion** aus Leichenexplosion und Giftklinge verursacht zusätzlichen Naturschaden und nutzt die globale Korrosionsregel aus Entscheidung 07.
+
+Beide Fusionen erhalten eigene Forschung, Fusionsmeisterschaft und individuelle visuelle Effektprofile. Ein geeigneter Leichnam wird bei erfolgreicher Anwendung einmalig verbraucht. Aktive Totenweihe verhindert die Anwendung und den Verbrauch. Verbündete können getroffen werden. Der Combat Narrator erhält die tatsächlich eingetretenen, sichtbaren Folgen in zeitlicher Reihenfolge.
+
+## 17/25 · Totenbann
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Der Totenbann aus Arkaner Siegelrune (009) und Todesgriff ist ein exklusives Besitzsiegel. Solange es wirkt, darf nur der ursprüngliche Zaubernde den Leichnam nekromantisch nutzen. Andere können ihn weder erwecken noch durch Leichenexplosion oder ihre Varianten magisch verbrauchen.
+
+Der ursprüngliche Zaubernde kann das Siegel freiwillig aufheben. Gegner können versuchen, es zu brechen. Die übrigen Schutz- und Verbrauchsregeln der globalen Leichenverwaltung gelten weiter. Insbesondere gewährt der Totenbann keine Ausnahme von einer wirksamen Totenweihe.
+
+## 18/25 · Selbstständige Umsetzung der Fusionsentwürfe
+
+**Verbindlich beschlossen am 12.12.2026 · Variante C**
+
+Die verbleibenden 69 Altentwürfe und 20 klassenbezogenen Ideen werden eigenständig geprüft und bei Eignung umgesetzt. Die 89 Einträge können sich überschneiden. Doppelungen zusammenführen, Varianten und eigenständige Fusionen sinnvoll unterscheiden und bestehende Einzelentscheidungen beachten. Bereits genehmigte Mechaniken erfordern keine erneute Abnahme.
+
+Die Freigabe umfasst Balancing, Meisterschaften, die Erweiterung vorhandener globaler Engines, individuelle Effektprofile, automatisierte Tests und die Dokumentation der Entscheidungen. Rückfragen sind auf grundlegende neue Spielmechaniken, neue Zauberkerne und echte Regelkonflikte beschränkt. Änderungen an GitHub bedürfen weiterhin einer gesonderten ausdrücklichen Freigabe.
+
+## 19/25 · Forschungsbelohnungen
+
+**Verbindlich beschlossen am 12.12.2026 · A, B und C gemeinsam**
+
+Erfolgreiche Forschungsaufgaben können je nach Inhalt Belohnungen aus allen drei Bereichen gewähren.
+
+- **A · Akademischer Fortschritt.** Forschungs-XP der jeweiligen Disziplin, Wissenseinträge im Liber Arcanum und weitere Forschungsaufgaben.
+- **B · Praktischer Fortschritt.** Fusionsrezepte, Zaubervarianten, Runenbaupläne, alchemistische Rezepturen und Hextech-Konstruktionspläne.
+- **C · Weiterführende Forschung und Anerkennung.** Optimierungsmöglichkeiten für bestehende Zauber, disziplinübergreifende und exklusive Forschungsprojekte, Meisterprüfungen, Ruf bei passenden Akademien und Gilden sowie seltene Titel und Errungenschaften.
+
+Zusätzliche materielle Belohnungen aus D sind nicht vorgesehen. Forschungs-XP werden nur einmal je Aufgabe vergeben. Wiederholungen erlauben keine unbegrenzten Belohnungen. Forschungsqualität, Harmonie und Zaubermeisterschaft bleiben getrennt. Bereits erlernte Fähigkeiten bleiben verfügbar.
+
+## 20/25 · Fehlgeschlagene Forschungen
+
+**Verbindlich beschlossen am 12.12.2026 · Variante E**
+
+Bei einem ausdrücklich gestarteten, fehlgeschlagenen Forschungsversuch verstreicht die volle angesetzte Spielzeit. Der Ressourcenverbrauch richtet sich nach dem Experiment.
+
+| Forschungstyp | Verbrauch bei Fehlschlag zusätzlich zur Spielzeit |
+|---|---|
+| Theoretisches Rätsel oder magische Simulation | Keiner |
+| Alchemistisches Experiment | Eingesetzte Zutaten |
+| Hextech-Konstruktion | Teil der eingesetzten Materialien |
+| Runenexperiment | Verwendete Runentinte |
+| Zauberoptimierung | Eingesetzte Magieressourcen |
+
+Lernen, Üben und Änderungen in der Planung bleiben kostenlos. Die Materialkosten werden vor dem Start angezeigt. Erst der ausdrücklich gestartete Versuch kann Ressourcen verbrauchen. Bereits gewonnenes Wissen bleibt erhalten. Die genaue Verlustquote bei Hextech-Konstruktionen ist noch nicht festgelegt.
+
+## 21/25 · Hilfesystem der Forschungsminispiele
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Jedes Forschungsminispiel bietet drei freiwillig abrufbare, aufeinander aufbauende Hilfestufen als Figurendialog an.
+
+1. **Denkanstoß** – Die Figur lenkt die Aufmerksamkeit auf eine wichtige Beobachtung.
+2. **Erkenntnis** – Die Figur erklärt den Zusammenhang zwischen Handlung und Wirkung.
+3. **Lösungsweg** – Die Figur beschreibt, wie sich die Lösung herleiten lässt, ohne das Ergebnis vorzugeben.
+
+Die Spielenden finden die endgültige Lösung selbst. Es gibt keine vierte, geführte Lösungsstufe und keine automatische Anpassung an wiederkehrende Fehler. Ziel, Bedienung und Bedeutung der grafischen Elemente müssen bereits ohne Hilfen verständlich sein.
+
+## 22/25 · Forschungs-XP und Hilfestufen
+
+**Verbindlich beschlossen am 12.12.2026 · Variante C**
+
+Beim ersten erfolgreichen Abschluss richtet sich die einmalige Vergabe der Forschungs-XP nach der höchsten genutzten Hilfestufe.
+
+| Höchste genutzte Hilfe | Anteil der regulären Forschungs-XP |
+|---|---:|
+| Keine | 120 % |
+| I · Denkanstoß | 110 % |
+| II · Erkenntnis | 105 % |
+| III · Lösungsweg | 100 % |
+
+Die Hilfen beeinflussen weder Rezepte und Freischaltungen noch Forschungsqualität oder spätere Zauberstärke. Wiederholungen gewähren keine weiteren Forschungs-XP. Zusätzliche Auszeichnungen für das Lösen ohne Hilfe aus Variante D sind nicht Teil dieses Beschlusses.
+
+## 23/25 · Wiederholbarkeit der Forschungsminispiele
+
+**Verbindlich beschlossen am 12.12.2026 · Variante C**
+
+Bei einem neuen Versuch wird das Rätsel innerhalb festgelegter Regeln prozedural erzeugt. Anordnung, Ausgangslage, Gegenstände, Werte und Zielbedingungen können variieren. Das Lernziel bleibt gleich. Jede erzeugte Aufgabe muss automatisch auf Lösbarkeit geprüft werden.
+
+Ein gespeicherter Seed macht die Aufgabe reproduzierbar. Beim Laden eines laufenden Versuchs bleiben Aufgabe und Bearbeitungsstand erhalten. Fehlversuche setzen die höchste bereits genutzte Hilfestufe für den XP-Bonus aus Entscheidung 22 nicht zurück. Wiederholungen gewähren keine weiteren regulären Forschungs-XP. Der Übungsmodus bleibt kostenlos. Ein zusätzlicher Herausforderungsmodus ist nicht Teil dieses Beschlusses.
+
+## 24/25 · Forschungsleitung und Lehrfiguren im Arkanum
+
+**Verbindlich beschlossen am 13.12.2026 · Variante C mit bestehendem Lehrkollegium**
+
+Der noch fehlende Schulleiter des Arkanums übernimmt zugleich die Rolle des Forschungsmeisters. Die bestehenden Zaubermeister begleiten die acht Forschungsdisziplinen entsprechend ihrer Fachgebiete. Für diese Aufgabe werden keine acht zusätzlichen Meisterfiguren angelegt.
+
+Persönlichkeiten, Hintergrundgeschichten, Dialoge und Lehrmethoden bauen auf den vorhandenen Figurenprofilen und den globalen Personality- und Behavior-Engines auf. Assistenten, Novizen, Gastgelehrte und Bewohner Kronstadts können praktische Aufträge und fachübergreifende Projekte beisteuern. Jorin und Mira können als wiederkehrende Fachfiguren auftreten.
+
+Name und Profil des Schulleiters sowie die genaue Zuordnung der bestehenden Zaubermeister zu den Disziplinen bleiben in diesem Beschluss offen.
+
+## 25/25 · Umfang der Forschungsminispiele
+
+**Verbindlich beschlossen am 13.12.2026 · Varianten C und D in zwei Ausbaustufen**
+
+### C · Interaktive Forschungswerkstätten
+
+Alle acht Disziplinen erhalten interaktive Werkstätten. Mehrere Aufgaben nutzen dieselben globalen Engines. Die folgenden Beispiele veranschaulichen die Schwerpunkte.
+
+| Disziplin | Spielhandlungen |
+|---|---|
+| Arcana | Magische Netzwerke knüpfen und Runen verknüpfen |
+| Mechanica | Konstruktionen mit Hebeln und Zahnrädern erproben |
+| Electrica | Hextech-Schaltungen frei aufbauen und prüfen |
+| Optica | Licht mit Spiegeln, Linsen und Prismen lenken |
+| Alchemica | Moleküle zusammensetzen und Reaktionsrätsel lösen |
+| Thermica | Wärme übertragen und Zustandsänderungen beobachten |
+| Materia | Materialeigenschaften vergleichen und Legierungen untersuchen |
+| Vitalis | Pflanzenwachstum und Wechselwirkungen in Ökosystemen erforschen |
+
+### D · Vollständige Forschungssimulation
+
+Langfristig lassen sich die Werkstätten frei kombinieren. Spielende entwerfen eigene Konstruktionen und Versuchsanordnungen, führen disziplinübergreifende Experimente durch und speichern selbst entwickelte Lösungen. Forschungsaufträge ermöglichen mehrere gültige Lösungswege. Erfolgreiche Erkenntnisse fließen in Zauber, Herstellung und Spielwelt ein.
+
+Für beide Ausbaustufen gelten die Entscheidungen 19 bis 24 sowie die verbindlichen Gestaltungsregeln. Jedes grafische Element erfüllt eine erkennbare spielmechanische Funktion. Die Figuren vermitteln fachlich geprüftes Wissen in der Sprache Valcrests.

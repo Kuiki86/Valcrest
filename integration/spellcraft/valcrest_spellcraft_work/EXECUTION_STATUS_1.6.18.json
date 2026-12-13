@@ -1,0 +1,855 @@
+{
+  "version": "1.6.18",
+  "scope": "isolated prototype only; optics/projectile pure host planners, no new cast or host integration",
+  "entries": [
+    {
+      "id": "funke",
+      "name": "Funke",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "frostsplitter",
+      "name": "Frostsplitter",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "arkanschild",
+      "name": "Arkaner Schild",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "fluchnadel",
+      "name": "Fluchnadel",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "segensklinge",
+      "name": "Segensklinge",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "giftklinge",
+      "name": "Giftklinge",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "funkenkugel",
+      "name": "Funkenkugel",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "trugbild",
+      "name": "Trugbild",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "blutpakt",
+      "name": "Blutpakt",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "loafluch",
+      "name": "Loa-Fluch",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "rattenschwarm",
+      "name": "Rattenschwarm",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "heiligeslicht",
+      "name": "Heiliges Licht",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "natur_heilung",
+      "name": "Lebenskraft",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "klingensturm",
+      "name": "Klingensturm",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "runenwall",
+      "name": "Runenwall",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "tiergeist",
+      "name": "Tiergeist",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "jaegermal",
+      "name": "Jägermal",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "feuerball",
+      "name": "Feuerball",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "verwirrung",
+      "name": "Verwirrung",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "todesgriff",
+      "name": "Todesgriff",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "dornen",
+      "name": "Dornenranken",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "hexblitz",
+      "name": "Hextech-Blitz",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "leerenblick",
+      "name": "Leerenblick",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "lebensband",
+      "name": "Lebensband",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "sturmruf",
+      "name": "Sturmruf",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "steinhaut",
+      "name": "Steinhaut",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "zeitriss",
+      "name": "Zeitriss",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "zeitschleife",
+      "name": "Zeitschleife",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "hast",
+      "name": "Hast",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "kraftstoss",
+      "name": "Kraftstoß",
+      "status": "host_confirmed_movement_adapter_only",
+      "module": "force_engine.js",
+      "live": false
+    },
+    {
+      "id": "kraftzug",
+      "name": "Kraftzug",
+      "status": "host_confirmed_movement_adapter_only",
+      "module": "force_engine.js",
+      "live": false
+    },
+    {
+      "id": "schwebefeld",
+      "name": "Schwebefeld",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "schwerefeld",
+      "name": "Schwerefeld",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "umlenkfeld",
+      "name": "Umlenkfeld",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "implosion",
+      "name": "Implosion",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "001",
+      "name": "Trugzwilling",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "002",
+      "name": "Wächterrune",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "003",
+      "name": "Seuchenfluch",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "004",
+      "name": "Arkane Nullzone",
+      "status": "isolated_cast_pilot",
+      "module": "control_engine",
+      "live": false
+    },
+    {
+      "id": "005",
+      "name": "Ätherischer Impuls",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "006",
+      "name": "Ätherische Hand",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "007",
+      "name": "Sphärentrug",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "008",
+      "name": "Ätherisches Späherauge",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "009",
+      "name": "Arkane Siegelrune",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "010",
+      "name": "Arkane Klinge",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "011",
+      "name": "Sphärenwanderung",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "012",
+      "name": "Arkane Stärkung",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "015",
+      "name": "Arkane Desintegration",
+      "status": "isolated_inanimate_structure_damage_cast_pilot",
+      "module": "structure_engine.js",
+      "live": false
+    },
+    {
+      "id": "016",
+      "name": "Arkane Rekonstruktion",
+      "status": "isolated_existing_structure_repair_cast_pilot",
+      "module": "structure_engine.js",
+      "live": false
+    },
+    {
+      "id": "018",
+      "name": "Imperativer Impuls",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "019",
+      "name": "Segen der Vitalität",
+      "status": "prototype_combat_cast",
+      "module": "vitality_engine",
+      "live": false
+    },
+    {
+      "id": "ERK-01",
+      "name": "Arkane Analyse",
+      "status": "prototype_combat_cast_host_measurement_required",
+      "module": "perception_engine",
+      "live": false
+    },
+    {
+      "id": "ERK-02",
+      "name": "Sphärensensorik",
+      "status": "prototype_combat_cast_host_measurement_required",
+      "module": "perception_engine",
+      "live": false
+    },
+    {
+      "id": "ERK-03",
+      "name": "Sphärenortung",
+      "status": "prototype_combat_cast_host_measurement_required",
+      "module": "perception_engine",
+      "live": false
+    },
+    {
+      "id": "G-023",
+      "name": "Gestaltwandlung",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "G-026",
+      "name": "Wesenbeschwörung",
+      "status": "isolated_cast_pilot_original_stat_adapter_ability_gates",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "G-034",
+      "name": "Schallweben",
+      "status": "isolated_instant_sound_pulse_only",
+      "module": "acoustic_engine.js",
+      "live": false
+    },
+    {
+      "id": "feuersturm",
+      "name": "Feuersturm",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "seelenfrost",
+      "name": "Seelenfrost",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "dampfstoss",
+      "name": "Dampfstoß",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "gewitter",
+      "name": "Gewitter",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "lavastrom",
+      "name": "Lavastrom",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "giftnebel",
+      "name": "Giftnebel",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "heiligfeuer",
+      "name": "Heiliges Feuer",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "leerenblitz",
+      "name": "Leerenblitz",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "blutdornen",
+      "name": "Blutdornen",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "sternenfall",
+      "name": "Sternenfall",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:004:ERK-01",
+      "name": "Gezielter Bann",
+      "status": "isolated_cast_pilot",
+      "module": "control_engine",
+      "live": false
+    },
+    {
+      "id": "pair:004:ERK-02",
+      "name": "Gegenzauber",
+      "status": "isolated_prepared_reaction_pilot",
+      "module": "reaction_engine",
+      "live": false
+    },
+    {
+      "id": "pair:004:heiligeslicht",
+      "name": "Fluchbrechung",
+      "status": "isolated_world_ritual_prototype",
+      "module": "treatment_engine",
+      "live": false,
+      "limitations": "trusted world snapshot; canonical inventory/time/curse/treatment and VFX adapters pending"
+    },
+    {
+      "id": "pair:011:schwebefeld",
+      "name": "Sphärensprung",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:011:umlenkfeld",
+      "name": "Sphärenkonter",
+      "status": "isolated_prepared_reaction_pilot",
+      "module": "reaction_engine",
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:runenwall",
+      "name": "Arkane Barriere",
+      "status": "isolated_cast_pilot",
+      "module": "cast_engine",
+      "live": false
+    },
+    {
+      "id": "pair:heiligeslicht:natur_heilung",
+      "name": "Heilritual",
+      "status": "isolated_world_ritual_prototype",
+      "module": "treatment_engine",
+      "live": false,
+      "limitations": "trusted world snapshot; canonical inventory/time/curse/treatment and VFX adapters pending"
+    },
+    {
+      "id": "pair:zeitriss:zeitschleife",
+      "name": "Zeitstasis",
+      "status": "isolated_cast_pilot",
+      "module": "temporal_engine",
+      "live": false
+    },
+    {
+      "id": "pair:schwerefeld:umlenkfeld",
+      "name": "Gravitationsfeld",
+      "status": "host_confirmed_horizontal_field_adapter_only_cast_blocked",
+      "module": "gravity_engine.js",
+      "live": false
+    },
+    {
+      "id": "pair:hexblitz:kraftzug",
+      "name": "Polaritätsfeld",
+      "status": "isolated_cast_pilot_object_movement_disarm_throw_induction_pending",
+      "module": "magnetism_engine.js",
+      "live": false,
+      "projectilePlanner": "available; immediate throw still blocked pending transaction, hit and damage adapter"
+    },
+    {
+      "id": "pair:heiligeslicht:umlenkfeld",
+      "name": "Lichtlenkung",
+      "status": "tested_optics_planner_cast_blocked_cost_conflict",
+      "module": "optics_engine.js",
+      "live": false
+    },
+    {
+      "id": "pair:G-023:trugbild",
+      "name": "Schattenpelz",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-023:steinhaut",
+      "name": "Gepanzerte Tiergestalt",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-023:sturmruf",
+      "name": "Sturmflügel",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-023:natur_heilung",
+      "name": "Wildnisgestalt",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:funke",
+      "name": "Feuerelementar",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:frostsplitter",
+      "name": "Frostelementar",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:hexblitz",
+      "name": "Blitzelementar",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:steinhaut",
+      "name": "Erdelementar",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:sturmruf",
+      "name": "Windelementar",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:dornen",
+      "name": "Naturelementar",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:heiligeslicht",
+      "name": "Lichtelementar",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:loafluch",
+      "name": "Schattenelementar",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:blutpakt",
+      "name": "Blutelementar",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:leerenblick",
+      "name": "Leerenelementar",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:kraftstoss",
+      "name": "Arkanelementar",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:tiergeist",
+      "name": "Geistergefährte",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:todesgriff",
+      "name": "Knochenwächter",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:natur_heilung",
+      "name": "Lebenshüter",
+      "status": "registered_profile_not_executable",
+      "module": "summon_engine",
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:funke",
+      "name": "Flammenschild",
+      "status": "isolated_cast_pilot_specials_host_adapter",
+      "module": "shield_engine",
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:frostsplitter",
+      "name": "Frostschild",
+      "status": "isolated_cast_pilot_specials_host_adapter",
+      "module": "shield_engine",
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:funkenkugel",
+      "name": "Donnerschild",
+      "status": "isolated_cast_pilot_specials_host_adapter",
+      "module": "shield_engine",
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:steinhaut",
+      "name": "Steinschild",
+      "status": "isolated_cast_pilot_specials_host_adapter",
+      "module": "shield_engine",
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:klingensturm",
+      "name": "Sturmschild",
+      "status": "isolated_cast_pilot_specials_host_adapter",
+      "module": "shield_engine",
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:dornen",
+      "name": "Naturwall",
+      "status": "isolated_cast_pilot_specials_host_adapter",
+      "module": "shield_engine",
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:heiligeslicht",
+      "name": "Sonnenschild",
+      "status": "isolated_cast_pilot_specials_host_adapter",
+      "module": "shield_engine",
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:loafluch",
+      "name": "Schattenschild",
+      "status": "isolated_cast_pilot_specials_host_adapter",
+      "module": "shield_engine",
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:blutpakt",
+      "name": "Blutschild",
+      "status": "isolated_cast_pilot_specials_host_adapter",
+      "module": "shield_engine",
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:leerenblick",
+      "name": "Leerenschild",
+      "status": "isolated_cast_pilot_specials_host_adapter",
+      "module": "shield_engine",
+      "live": false
+    },
+    {
+      "id": "pair:G-034:arkanschild",
+      "name": "Stillefeld",
+      "status": "isolated_concentration_cast_pilot",
+      "module": "acoustic_engine.js",
+      "live": false
+    },
+    {
+      "id": "pair:ERK-02:G-034",
+      "name": "Echolot",
+      "status": "isolated_echo_host_hint_adapter",
+      "module": "acoustic_engine.js",
+      "live": false
+    },
+    {
+      "id": "pair:015:G-034",
+      "name": "Resonanzbruch",
+      "status": "isolated_resonant_structure_damage_cast_pilot",
+      "module": "structure_engine.js",
+      "live": false
+    },
+    {
+      "id": "pair:G-034:kraftstoss",
+      "name": "Sonic Boom",
+      "status": "isolated_actor_damage_force_status_cast_pilot",
+      "module": "acoustic_engine.js",
+      "live": false
+    },
+    {
+      "id": "pair:ERK-02:jaegermal",
+      "name": "Ätherische Spurensuche",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:002:ERK-02",
+      "name": "Ätherisches Frühwarnsystem",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:ERK-02:ERK-03",
+      "name": "Ätherischer Kompass",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:ERK-03:jaegermal",
+      "name": "Sphärenfährte",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:008:ERK-03",
+      "name": "Auge des Suchenden",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:011:ERK-03",
+      "name": "Sphärenübergreifende Ortung",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:ERK-01:ERK-03",
+      "name": "Artefaktresonanz",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:009:ERK-03",
+      "name": "Ätherischer Peilsender",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "pair:002:ERK-03",
+      "name": "Sphärenpeilnetz",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "V-024",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    },
+    {
+      "id": "V-027",
+      "status": "concept_or_legacy_not_reimplemented",
+      "module": null,
+      "live": false
+    }
+  ],
+  "pendingProfiles": 77
+}
