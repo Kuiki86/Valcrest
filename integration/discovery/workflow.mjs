@@ -73,7 +73,7 @@ export function createDiscoveryService({authenticate,read,commit}){
   const admin=command.type==='developerDecision';
   require(ctx?.principalId===actor.actorId&&id(ctx.actorId)&&(!admin?ctx.actorId===actor.actorId:actor.roles?.includes('discovery-admin')&&ctx.adminAuthorized===true)&&Number.isSafeInteger(ctx.saveRevision)&&ctx.saveRevision>=0&&Number.isSafeInteger(ctx.epoch)&&ctx.epoch>=0,'HOST_CONTEXT');
   const signature=JSON.stringify([command.type,command.discoveryId,command.expectedSaveRevision,command.draft??null]);
-  if(ctx.priorReceipt){require(ctx.priorReceipt.signature===signature&&ctx.priorReceipt.principalId===actor.actorId&&ctx.priorReceipt.ownerId===ctx.actorId&&ctx.priorReceipt.discoveryId===command.discoveryId&&ctx.priorReceipt.requestId===command.requestId,'REQUEST_REUSED');return {replayed:true,receipt:copy(ctx.priorReceipt)};}
+  if(ctx.priorReceipt){require(ctx.priorReceipt.signature===signature&&ctx.priorReceipt.principalId===actor.actorId&&ctx.priorReceipt.ownerId===ctx.actorId&&ctx.priorReceipt.discoveryId===command.discoveryId&&ctx.priorReceipt.requestId===command.requestId&&ctx.priorReceipt.runId===(ctx.runId??null),'REQUEST_REUSED');return {replayed:true,receipt:copy(ctx.priorReceipt)};}
   require(ctx.saveRevision===command.expectedSaveRevision,'STALE_SAVE');
   let state=ctx.state,extra={};
   if(command.type==='create'){
@@ -111,9 +111,9 @@ export function createDiscoveryService({authenticate,read,commit}){
     state=advanceDiscovery(state,{type:command.type,expectedRevision:state.revision},ctx);
    }
   }
-  const receipt={signature,principalId:actor.actorId,ownerId:ctx.actorId,requestId:command.requestId,discoveryId:state.id,stage:state.stage,discoveryRevision:state.revision,saveRevision:ctx.saveRevision+1};
+  const receipt={signature,principalId:actor.actorId,ownerId:ctx.actorId,runId:ctx.runId??null,requestId:command.requestId,discoveryId:state.id,stage:state.stage,discoveryRevision:state.revision,saveRevision:ctx.saveRevision+1};
   require(Number.isSafeInteger(receipt.saveRevision),'REVISION_OVERFLOW');
-  require(await commit({actorId:ctx.actorId,principalId:actor.actorId,epoch:ctx.epoch,expectedRevision:ctx.saveRevision,revision:receipt.saveRevision,state,receipt,...extra})===true,'CAS_CONFLICT');
+  require(await commit({actorId:ctx.actorId,principalId:actor.actorId,runId:ctx.runId??null,epoch:ctx.epoch,expectedRevision:ctx.saveRevision,revision:receipt.saveRevision,state,receipt,...extra})===true,'CAS_CONFLICT');
   return {replayed:false,receipt:copy(receipt)};
  }
  return Object.freeze({execute});
