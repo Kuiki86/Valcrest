@@ -8,7 +8,7 @@ let shown=[],queue=[],requests=[],waits=[],sessions=[],enabled=false,v22=false,v
 const memory=Array.from({length:40},(_,i)=>'Memory '+i);
 const sandbox={DM_ROLE_END:'',setTimeout,clearTimeout,S:{memory,day:1,kanon:[]},STY:()=>({conseq:[]}),ValcrestPromptV22:{compose(p,ctx,on){assert.equal(on,true);assert.equal(ctx.due.length,0);return {prompt:p+' V22'}}},dmUsage:Usage.create({storage:null}),ValcrestDRR:{create(records){const session=DRR.create(records);sessions.push(session);return session}},localStorage:{getItem:k=>((k==='valcrest.dmV2.drr'&&enabled)||(k==='valcrest.dmV22.prompt'&&v22)||(k==='valcrest.dmV40.prompt'&&v40))?'1':null},buildPrompt:()=> 'TEST JSON',dmTier:(a,p,t)=>t?'default':'quick',liveUpdate(e){shown.push(e.text)},sleepMs:async n=>waits.push(n),getSample:async()=>async(p,o)=>{requests.push({p,o});assert(queue.length,'Unexpected model request');const next=queue.shift();if(typeof next==='object'&&next.code)throw next;if(o.onText){shown.push(null);o.onText({text:next})}return {text:next}}};
 vm.createContext(sandbox);
-vm.runInContext(slice('function extractNarr(','function heroSheet()')+'\n'+slice('// Szenensprung: Ort der Story-Szene','function dmFaultsRecord(')+'\n'+slice('// Feststehende Ergebnisse der vorigen Züge','function dmFaultHtml(')+'\n'+slice('async function dmSample(','/* ============ Erzähler-Modell'),sandbox);
+vm.runInContext(slice('function extractNarr(','function heroSheet()')+'\n'+slice('const DM_FLOSKELN=','function dmFaultsRecord(')+'\n'+slice('// Feststehende Ergebnisse der vorigen Züge','function dmFaultHtml(')+'\n'+slice('async function dmSample(','/* ============ Erzähler-Modell'),sandbox);
 function setup(items,drr=false){queue=items.slice();requests=[];waits=[];sessions=[];enabled=drr}
 const run=()=>sandbox.dmSample({kind:'work'},{text:''});
 const ok='{"narration":"Die Werkstatt ist offen.","options":[]}';
@@ -76,8 +76,12 @@ const ok='{"narration":"Die Werkstatt ist offen.","options":[]}';
  assert.equal(requests.length,2);assert.match(requests[1].p,/KORREKTUR: .*Übungsarena/);assert(!requests[0].p.includes('KORREKTUR'));
  assert.equal(res.j.narration,'Die Bibliothekarin schüttelt den Kopf: Das Buch ist verliehen.');
  assert(!shown.some(t=>t&&t.includes('Sand der Übungsarena')),'gesprungene Erzählung nie angezeigt');assert.deepEqual(waits,[],'kein Warten beim Neuversuch');
- // Höchstens ein Neuversuch: springt auch die zweite Antwort, wird sie übernommen (und nur gezählt).
- setup([jumpA,jumpA]);res=await ask();assert.equal(requests.length,2);assert(res.j.narration.includes('Übungsarena'));
+ // Auch der zweite Sprung bleibt unsichtbar. Kein dritter Versuch.
+ setup([jumpA,jumpA]);shown=[];
+ await assert.rejects(ask(),err=>err.code==='sprung');
+ assert.equal(requests.length,2);
+ assert(!shown.some(t=>t&&t.includes('Übungsarena')));
+ assert.deepEqual(waits,[]);
  // Spieler geht selbst zur Arena: kein Abfangen.
  setup([jumpA]);await sandbox.dmSample({kind:'free',text:'Ich gehe zur Übungsarena.'},{text:''});assert.equal(requests.length,1);
  // Ohne Story-Szene: kein Abfangen.

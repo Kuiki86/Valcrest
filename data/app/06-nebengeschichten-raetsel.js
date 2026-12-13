@@ -303,8 +303,9 @@ function storyDay(){jobsDay();if(S.home&&S.home.upg.garten)addMat('kraeuter',2);
 function threadPick(){if(globalThis.ValcrestKOG)return globalThis.ValcrestKOG.pick(STY().threads);const open=STY().threads.filter(t=>!t.done);open.sort((a,b)=>(a.last||0)-(b.last||0));return open.slice(0,2)}
 function storyPrompt(a){const st=STY(),h=H(),pro=inPrologue();const open=st.threads.filter(t=>!t.done);const pickT=threadPick();for(const t of pickT)t.last=S.day*1000+(S.min||0);
  const due=st.conseq.filter(c=>!c.done&&c.due<=S.day);
- const clueHere=Object.entries(CLUES).find(([id,c])=>c[0]===S.loc&&!st.clues.includes(id));
- const ms=MYST.filter(m=>st.clues.length>=m[0]).map(m=>m[1]).join(' ');
+ const clues=storyClueIds(st);
+ const clueHere=Object.entries(CLUES).find(([id,c])=>c[0]===S.loc&&!clues.includes(id));
+ const ms=storyClueReveals(clues).map(m=>m[1]).join(' ');
  const pace=st.pace.slice(-4);const avg3=pace.slice(-3).reduce((x,y)=>x+y,0)/Math.max(1,pace.slice(-3).length);
  let scene='frei wählbar';if(pace.length>=3&&avg3>=2.3)scene='RUHE – eine Atempause: Gespräch, Alltag, Verarbeitung, kleine Freude';else if(pace.length>=4&&pace.every(x=>x<=1))scene='SPANNUNG – bring Bedrohung, Zeitdruck oder eine Überraschung hinein';else if(st.arc.since>=12&&!pro)scene='HANDLUNG – ein Angebot zur Haupthandlung';
  const last=S.log.filter(e=>e.who==='dm'&&e.text).slice(-2).map(e=>'„'+e.text.split(/\s+/).slice(0,8).join(' ')+' …“').join(', ');
@@ -320,7 +321,7 @@ ${pickT.length?'Greife in dieser oder der nächsten Szene auf: '+pickT.map(t=>t.
 ${due.length?'FÄLLIGE FOLGEN (lass sie jetzt eintreten): '+due.map(c=>`[${c.id}] ${c.t}`).join('; '):''}
 ${st.initiative&&a.kind==='wake'?`INITIATIVE HEUTE: ${st.initiative} handelt von sich aus (Besuch, Brief, Bitte, Drohung, Geschenk oder Verrat – passend zu Beziehung, Wunsch und Geheimnis).`:''}
 
-${pro?'':`DAS GEHEIMNIS DER TIEFE (${st.clues.length}/8 Hinweise)${ms?' Der Held weiß: '+ms:''}
+${pro?'':`DAS GEHEIMNIS DER TIEFE (${clues.length}/8 Hinweise)${ms?' Der Held weiß: '+ms:''}
 `}${pro?'':clueHere?`VERBORGENER HINWEIS HIER [${clueHere[0]}]: ${clueHere[1][1]} Untersucht, sucht, fragt oder liest der Held hier, findet er ihn garantiert (keine Probe nötig; eine Probe darf Zusatzwissen geben). Lass sonst nur feine Spuren davon in der Szene. Gefunden: "hinweis":"${clueHere[0]}".`:'Hier liegt kein fester Hinweis.'}
 
 REGIE
@@ -338,9 +339,9 @@ function recapModal(){const st=STY(),{a,act}=arcNow();const ch=(S.chapters||[]).
  ${open.length?`<h3 class="rc-sub">Offen</h3><ul class="rc-list">${open.map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:''}
  ${q?`<figure class="rc-q"><figcaption>Zuletzt</figcaption><blockquote>„${esc(q.slice(0,260))}${q.length>260?' …':''}“</blockquote></figure>`:''}</div>
  <div class="tut-act"><button class="tut-b gold" data-a="close">Weiterlesen</button><button class="tut-b dark" data-a="book">Zur Chronik</button></div>`}
-function storyChronik(){const st=STY(),{a,act}=arcNow();const W=st.werte;
+function storyChronik(){const st=STY(),clues=storyClueIds(st),{a,act}=arcNow();const W=st.werte;
  return`<h3>Hauptgeschichte</h3><p class="small"><b>${esc(a.t)}</b>${act?` · Akt ${st.arc.act+1}/${a.acts.length} „${esc(act.n)}“<br><span class="mute">${esc(act.goal)}</span>`:' · abgeschlossen'}</p>${act?`<ul class="small" style="padding-left:18px;margin:4px 0 8px">${act.beats.map(b=>`<li style="${st.arc.done.includes(b[0])?'':'opacity:.5'}">${st.arc.done.includes(b[0])?'✔ '+esc(b[1]):'…'}</li>`).join('')}</ul>`:''}
  ${unl('stadt')?'':'<!--'}<h3>Lage der Stadt</h3>${Object.entries(FRONTS).map(([k,[n,steps]])=>{const v=st.fronts[k]||0;return`<p class="small" style="margin:0 0 6px"><b>${n}</b> <span class="clock">${'●'.repeat(v)}${'○'.repeat(6-v)}</span>${v?`<br><span class="mute">${esc(steps[v-1])}</span>`:''}</p>`}).join('')}
- <h3>Das Geheimnis der Tiefe (${st.clues.length}/8)</h3>${st.clues.length?`<ul class="small" style="padding-left:18px;margin:4px 0">${st.clues.map(id=>`<li>${esc(CLUES[id][1])} <span class="mute">(${DIST[CLUES[id][0]].n})</span></li>`).join('')}</ul>`:'<p class="small mute">Noch keine Hinweise. Etwas stimmt nicht mit dieser Stadt …</p>'}${MYST.filter(m=>st.clues.length>=m[0]).map(m=>`<p class="small" style="color:var(--gold)">${esc(m[1])}</p>`).join('')}
+ <h3>Das Geheimnis der Tiefe (${clues.length}/8)</h3>${clues.length?`<ul class="small" style="padding-left:18px;margin:4px 0">${clues.map(id=>`<li>${esc(CLUES[id][1])} <span class="mute">(${DIST[CLUES[id][0]].n})</span></li>`).join('')}</ul>`:'<p class="small mute">Noch keine Hinweise. Etwas stimmt nicht mit dieser Stadt …</p>'}${storyClueReveals(clues).map(m=>`<p class="small" style="color:var(--gold)">${esc(m[1])}</p>`).join('')}
 ${unl('stadt')?'':'-->'} <h3>Offene Fäden</h3>${st.threads.filter(t=>!t.done).length?`<ul class="small" style="padding-left:18px;margin:4px 0">${st.threads.filter(t=>!t.done).map(t=>`<li><span class="mute">${esc(t.art)}:</span> ${esc(t.t)}</li>`).join('')}</ul>`:'<p class="small mute">Keine.</p>'}
  <h3>Werte des Helden</h3>${Object.entries(VALUES).map(([k,[n,d]])=>`<p class="small" style="margin:0 0 4px"><b>${n}</b> ${sg(W[k]||0)} <span class="mute">· ${d}</span></p><div class="bar" style="margin:0 0 8px"><i style="margin-left:${(W[k]||0)<0?50+(W[k]||0)*5:50}%;width:${Math.abs(W[k]||0)*5}%;background:${(W[k]||0)<0?'var(--blood)':'var(--gold)'}"></i></div>`).join('')}`}
