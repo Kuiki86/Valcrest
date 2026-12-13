@@ -3,6 +3,7 @@ import test from 'node:test';
 import A from 'node:assert/strict';
 import h from '../../tests/helpers/host.cjs';
 import {createNativeLedgerSealer} from './native-ledger.mjs';
+import shared from '../spellcraft/ports/game.js';
 function game(){
  return h.load(['newGame','startCombat','ST','persistInit','persistValid','tx','replaceSave:(s)=>{S=s}'],{seed:23});
 }
@@ -14,7 +15,7 @@ function baseSave(origin='gosse',combat=false){
  return structuredClone(api.S());
 }
 function sealer(base){
- return createNativeLedgerSealer({openScope:()=>{
+ return createNativeLedgerSealer({createSharedSealer:shared.createSealer,openScope:()=>{
   const api=game();api.replaceSave(structuredClone(base));
   return {read:api.S,replace:api.replaceSave,tx:api.tx,valid:api.persistValid};
  }});
@@ -25,7 +26,7 @@ for(const origin of ['gosse','novize','knappe'])for(const combat of [false,true]
  const base=baseSave(origin,combat),before=structuredClone(base),next=staged(base),input=structuredClone(next);
  const out=sealer(base)(next,options(base));
  A.equal(out.persist.revision,base.persist.revision+1);
- A.equal(out.persist.ledger.at(-1).id,'discovery-native:'+base.persist.revision);
+ A.match(out.persist.ledger.at(-1).id,/^spellcraft-/);A.equal(out.persist.ledger.at(-1).r,true);
  A.deepEqual(out.discovery,next.discovery);
  A.deepEqual({...out,persist:next.persist},next);
  A.deepEqual(base,before);A.deepEqual(next,input);
@@ -38,6 +39,7 @@ test('native tx denies stale, wrong run, changed ledger, unsupported event and n
  A.throws(()=>seal({...next,persist:{...next.persist,ledger:[{id:'forged'}]}},o),/NATIVE_LEDGER_BASE/);
  A.throws(()=>seal(next,{...o,event:{kind:'grant-xp'}}),/NATIVE_LEDGER_CONTEXT/);
  A.throws(()=>seal(base,o),/NATIVE_TRANSACTION_NOT_COMMITTED/);
+ A.throws(()=>seal({...next,hero:{...next.hero,xp:999}},o),/UNRELATED_NATIVE_CHANGE/);
  const latest=seal(next,o);
  A.throws(()=>sealer(latest)(next,o),/NATIVE_LEDGER_BASE/);
 });
@@ -58,7 +60,7 @@ test('outbox and mastery events use the same native ledger',()=>{
  const next={...structuredClone(first),spellcraft:{masteryReserves:{trial:{rank:4}}}};
  const second=sealer(first)(next,options(first,{kind:'mastery-release',requestId:'release1',discoveryId:'trial'}));
  A.deepEqual(second.spellcraft,next.spellcraft);
- A.equal(second.persist.ledger.at(-1).r.kind,'mastery-release');
+ A.equal(second.persist.ledger.at(-1).r,true);A.notEqual(first.persist.ledger.at(-1).id,second.persist.ledger.at(-1).id);
  A.equal(second.persist.revision,base.persist.revision+2);
 });
 
@@ -102,7 +104,7 @@ test('native D05 migration and reserve release share one real ledger transaction
  A.equal(x.save.discovery.records[0].stage,'integrated');
  A.equal(x.save.spellcraft.masteryReserves.trial.remainingRanks,1);
  A.deepEqual(x.save.spellcraft.masteryReserves.trial.sourceProgress,{scaleId:'original',xp:37});
- A.equal(x.save.persist.ledger.at(-1).r.kind,'discovery');
+ A.equal(x.save.persist.ledger.at(-1).r,true);
  A.equal(x.save.persist.revision,firstRevision+1);
  const replay=await native.createNativeProgression(services).transact('hero',req);
  A.equal(replay.replayed,true);A.deepEqual(replay.receipt,imported.receipt);A.equal(commits,1);
@@ -110,7 +112,7 @@ test('native D05 migration and reserve release share one real ledger transaction
  const release={kind:'release',requestId:'extend',discoveryId:'trial',expectedRevision:x.revision,expectedReserveRevision:0,expectedRunId:runId};
  const restored=await native.createNativeProgression(services).transact('hero',release);
  A.equal(restored.receipt.rank,4);A.equal(x.save.spellcraft.masteryReserves.trial.remainingRanks,0);
- A.equal(x.save.persist.ledger.at(-1).r.kind,'mastery-release');
+ A.equal(x.save.persist.ledger.at(-1).r,true);
  A.equal(x.save.persist.revision,firstRevision+2);A.equal(commits,2);
  A.equal(x.save.discovery.receipts.length,1);A.deepEqual(x.save.hero,before.hero);
 });

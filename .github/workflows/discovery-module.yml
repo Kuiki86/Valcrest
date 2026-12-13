@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      SPELLCRAFT_SHA: babb14388538e89abb0e8141562e790f82ec583d
+      SPELLCRAFT_SHA: b1fc1865febc2445c8792052a1da91075b1aa6e3
       MAIN_SHA: 26c3aa2282c68842d3d3f7185cc13770e57206a2
       DISCOVERY_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
