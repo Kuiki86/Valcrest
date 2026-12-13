@@ -32,7 +32,7 @@ export function hostFlowCases({createRegistry,createDiscoveryService,createNativ
   }));
   const worker=createNativeOutboxPorts({locateOutbox:async key=>index.get(key)??null,load,compareAndSwap,sealNativeSave,authorizeWorker:async()=>({verified:true,principalId:'WORKER'}),authorizePublic:async x=>({approved:allow,leaseId:x.leaseId,publicPayload:x.publicPayload})});
   const transport=createIssueTransport({token:async()=>'synthetic-installation-token',fetch:async(url,options)=>{posts++;A.equal(url,'https://api.github.com/repos/Kuiki86/Valcrest/issues');const body=JSON.parse(options.body);A.ok(body.body.includes('nicht spielbar'));A.equal(body.body.includes('P1'),false);if(ambiguous)throw Error('simulated network loss');return {status:201,json:async()=>({number:101})};}});
-  const command=(type,extra={})=>({type,requestId:'request-'+(++request),discoveryId:'D1',expectedSaveRevision:current.revision,...extra});
+  const command=(type,extra={})=>({type,requestId:'request-'+(++request),discoveryId:'D1',expectedSaveRevision:current.revision,expectedRunId:'R1',...extra});
   const exec=(type,extra={},session='player')=>makeService().execute(session,command(type,extra));
   const queue=async()=>{await exec('create',{draft});await exec('classify');await exec('startResearch');await exec('queueProposal');};
   const send=()=>deliverQueued({...worker,transport},'public-1','lease1');
