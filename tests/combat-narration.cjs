@@ -91,7 +91,10 @@ A.ok(N.selectActions(enemyEvents,1).some(e=>e.result==="reinforce"));
 const applyStart=host.indexOf("function applyEffects(j,e,a){");
 const applyEnd=host.indexOf("const proposed=dmValidateProposals(j);",applyStart);
 A.ok(applyStart>=0&&applyEnd>applyStart);
-const guard=new Function("S","globalThis","j","e","a",host.slice(applyStart,applyEnd)+"throw Error('regular effect path');} return applyEffects(j,e,a);");
+const narrativeStart=host.indexOf("function dmNarrativeOnlyTurn(a){");
+const narrativeEnd=host.indexOf("function buildPrompt(a)",narrativeStart);
+A.ok(narrativeStart>=0&&narrativeEnd>narrativeStart);
+const guard=new Function("S","globalThis","j","e","a",host.slice(narrativeStart,narrativeEnd)+host.slice(applyStart,applyEnd)+"throw Error('regular effect path');} return applyEffects(j,e,a);");
 for(const kind of ["combatEnd","fled","duel","parley","surrender","survived","wake"]){
  const S={hero:{hp:3,mana:2,cu:17},inv:{items:[]},combat:null,pending:{old:true},opts:[]};
  const before=JSON.stringify({hero:S.hero,inv:S.inv,combat:S.combat});
