@@ -255,3 +255,7 @@ Für beide Ausbaustufen gelten die Entscheidungen 19 bis 24 sowie die verbindlic
 Am 13.12.2026 wurde Variante C gewählt. Jeder Widerruf sperrt neue Einsätze. Bereits aktive Wirkungen laufen regulär aus. Bei Exploits, kritischen Fehlern oder Sicherheitsrisiken enden die betroffenen Wirkungen sofort. Es gibt keine Rückerstattung. Beiträge anderer Quellen bleiben erhalten.
 
 Die wirkungsabhängigen Simulationspflichten aus 26a und der Hostvertrag für D04 sind im [Schnittstellenvertrag](ports/CONTRACT.md) beschrieben.
+
+## 27 · Offizielle Übernahme und persönliche Meisterschaftsreserve
+
+Am 13.12.2026 wurden A und C gemeinsam bestätigt. Das entspricht D05/A der Discovery-Übergabe. Rang IV wird bei einem offiziellen Limit von III als III aktiv. Der vierte Rang bleibt der Figur und derselben Fähigkeit zugeordnet und kann nach einer kompatiblen, bestätigten Erweiterung wieder aktiv werden. Ränge werden nie addiert. Bei geänderter Wirkung ist eine geprüfte Zuordnung erforderlich. Ist keine Stufe kompatibel, bleibt die Quelle erhalten. Aufgezeichnete XP werden unverändert archiviert. Es gibt keine zusätzlichen Belohnungen.

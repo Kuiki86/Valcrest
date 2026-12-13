@@ -4,7 +4,37 @@ const {ok,int,id,transact}=require('../valcrest_spellcraft_work/modular_transact
 const life=require('../valcrest_spellcraft_work/effect_engine');
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const status=require('../valcrest_spellcraft_work/creature_ability');
-const critical=new Set(['exploit','critical-bug','security']);
+const equipment=require('../valcrest_spellcraft_work/equipment_engine');
+const modes=['combat','suspendedCombat'];
+function originKey({ownerId,discoveryId,profileId,discoveryRevision}){
+ return hash([ownerId,discoveryId,profileId,discoveryRevision]);
+}
+// Project the authoritative engine stores. No private metadata goes into public events.
+function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
+ const provenance={ownerId,discoveryId,profileId,discoveryRevision};
+ const key=originKey(provenance),legacy=hash([ownerId,discoveryId]),rows=[];
+ for(const slot of modes){
+  const s=save[slot];if(!s)continue;
+  function add(tag,engineId,instance,remaining){
+   ok(tag!==legacy,'LEGACY_PROVENANCE_REVIEW');
+   if(tag===key)rows.push({...provenance,origin:'experimental',active:true,bounded:int(remaining,1),
+    instanceId:hash([slot,key,engineId,instance]),engineId,terminationOperationId:engineId+'.end'});
+  }
+  for(const [actor,a] of Object.entries(s.actors))if(a.elementShield)
+   add(a.elementShield.originKey,'shield',[actor,a.elementShield.id],a.elementShield.remaining);
+  for(const g of Object.values(s.summons??{}))add(g.originKey,'summon',g.id,g.remaining);
+  for(const [target,statuses] of Object.entries(s.creatureStatuses??{}))
+   for(const e of Object.values(statuses))add(e.originKey,'status',[target,e.statusId,e.castId],e.remaining);
+  for(const e of Object.values(s.vitality??{}))
+   for(const part of e.contributions??[])add(part.key,'vitality',[e.id,e.targetId,part.ownerId],part.remaining||e.remaining);
+  for(const [item,a] of Object.entries(s.equipment??{})){
+   const c=a.corrosion;if(!c)continue;
+   const tags=new Set([...(c.layers??[]),...(c.timers??[])].map(v=>v.key));
+   for(const tag of tags)add(tag,'corrosion',item,c.remaining);
+  }
+ }
+ return rows;
+}
 
 function terminate(s,key,requestId){
  return transact(s,{id:requestId,expectedRevision:s.revision,key},'revoke',['key'],(next,q,emit)=>{
@@ -12,7 +42,9 @@ function terminate(s,key,requestId){
   const before=life.list(next);
   for(const instance of before){
    const actor=next.actors[instance.ownerId];
-   if(instance.kind==='shield'&&actor?.elementShield?.originKey===key){
+   if(instance.kind==='summon'&&next.summons[instance.instanceId].originKey===key){
+    life.end(next,instance,'revoked',emit);ended++;
+   }else if(instance.kind==='shield'&&actor?.elementShield?.originKey===key){
     life.end(next,instance,'revoked',emit);ended++;
    }
   }
@@ -42,39 +74,61 @@ function terminate(s,key,requestId){
   for(const [objectId,item] of Object.entries(next.equipment??{})){
    const c=item.corrosion;
    if(!c?.layers?.some(p=>p.key===key)&&!c?.timers?.some(t=>t.key===key))continue;
-   const timers=c.timers.filter(t=>t.key!==key&&t.remaining>0);
-   const keep=timers.length?c.layers.filter(p=>p.key!==key):[];
-   if(!keep.length){delete item.corrosion;ended++;}
-   else{
-    c.layers=keep;c.level=keep.length;c.timers=timers;c.source=timers.at(-1).source;
-    c.remaining=Math.max(...timers.map(t=>t.remaining));adjusted++;
-   }
-   emit(keep.length?'corrosion.reduced':'corrosion.ended',{objectId,targetId:item.ownerId,
-    hidden:!item.visible,reason:'revoked',rank:keep.length});
+   if(equipment.withdrawCorrosion(item,objectId,key,emit))adjusted++;else ended++;
   }
   if(ended||adjusted)life.visibilityChanges(before,next,emit);
   return {ended,adjusted};
  });
 }
-// Only the authenticated host can choose the reason. No client-supplied severity.
-function apply(save,actorId,q,ctx){
+function apply(save,actorId,q,ctx,discovery,receipt){
  const order=ctx.revocation,e=save.spellcraft?.experimental?.[q.discoveryId];
  ok(order?.verified===true&&order.actorId===actorId&&order.discoveryId===q.discoveryId&&
   order.epoch===ctx.epoch&&order.requestId===q.requestId&&e?.ownerId===actorId&&
-  order.profileId===e.profileId&&order.discoveryRevision===e.discoveryRevision&&
-  id(order.reason)&&(critical.has(order.reason)||['routine','stale'].includes(order.reason)),'INVALID_REVOCATION');
- const urgent=critical.has(order.reason);
- ok(!e.revocation||(!e.revocation.critical&&urgent),'ALREADY_REVOKED');
- const result={critical:urgent,ended:0,adjusted:0};
- if(urgent&&save.combat){
-  const x=terminate(save.combat,hash([actorId,q.discoveryId]),q.requestId);
-  ok(x.ok&&!x.replayed,x.code||'REPEATED_REVOCATION');
-  save.combat=x.state;
-  result.ended=x.receipt.ended;result.adjusted=x.receipt.adjusted;
+  order.profileId===e.profileId&&order.discoveryRevision===e.discoveryRevision&&id(order.reason),'INVALID_REVOCATION');
+ ok(discovery&&int(ctx.epoch+1),'DISCOVERY_REQUIRED');
+ const aliases={routine:'balance',stale:'balance','critical-bug':'critical-error',security:'critical-error'};
+ const decision={confirmed:true,decisionId:order.decisionId,ownerId:actorId,discoveryId:q.discoveryId,
+  profileId:e.profileId,discoveryRevision:e.discoveryRevision,reason:aliases[order.reason]??order.reason};
+ const policy=discovery.classifyRevocation(decision),urgent=policy.mode==='terminate';
+ ok(!e.revocation||(!e.revocation.critical&&urgent)||(e.revocation.paused&&(!e.revocation.critical||urgent)),'ALREADY_REVOKED');
+ const snapshot=order.inventory;
+ let rows;
+ try{rows=inventory(save,decision);}
+ catch(err){if(err.message!=='LEGACY_PROVENANCE_REVIEW')throw err;}
+ const valid=rows&&snapshot?.epoch===ctx.epoch&&snapshot.saveRevision===ctx.revision&&snapshot.complete===true&&
+  Array.isArray(snapshot.effects)&&rows.every(row=>snapshot.effects.some(r=>require('node:util').isDeepStrictEqual(row,r)));
+ const context={actorId,epoch:ctx.epoch,requestId:q.requestId,saveRevision:ctx.revision,
+  provenanceVerified:order.provenanceVerified,adapterCoverageVerified:order.adapterCoverageVerified};
+ const prepared=valid?discovery.prepareSpellcraftRevocation({decision,snapshot,context}):null;
+ const plan=prepared?.plan;
+ const paused=!plan||plan.actions.some(a=>!rows.some(r=>r.instanceId===a.instanceId));
+ const result={critical:urgent,ended:0,adjusted:0,paused,status:paused?'review-required':plan.status};
+ if(!paused&&plan.status==='cleanup-required'){
+  for(const slot of modes){
+   if(!save[slot]||!inventory({[slot]:save[slot]},decision).length)continue;
+   const x=terminate(save[slot],originKey(decision),q.requestId);
+   ok(x.ok&&!x.replayed,x.code||'REPEATED_REVOCATION');
+   save[slot]=x.state;
+   result.ended+=x.receipt.ended;result.adjusted+=x.receipt.adjusted;
+  }
+  const effects=inventory(save,decision);
+  ok(!effects.length,'INCOMPLETE_CLEANUP');
+  const after={...decision,verified:true,complete:true,requestId:q.requestId,epoch:ctx.epoch,saveRevision:ctx.revision+1,
+   revoked:true,researchPreserved:true,masteryPreserved:true,rewardsGranted:false,effects};
+  const verified=discovery.verifySpellcraftRevocation(prepared,{receipt:{...receipt,...result}},after);
+  ok(verified.status==='confirmed','UNCONFIRMED_CLEANUP');
+  // Only confirm operations whose bound source was present before and absent after the engine transaction.
+  const results=rows.filter(row=>!effects.some(e=>e.instanceId===row.instanceId))
+   .map(row=>({instanceId:row.instanceId,engineId:row.engineId,operationId:row.terminationOperationId,status:'terminated'}));
+  const cleanup={...after,expectedRevision:ctx.revision,committedRevision:receipt.revision,committed:true,
+   inventoryDigest:hash(snapshot),results};
+  ok(discovery.checkCleanup(plan,cleanup).status==='confirmed','INCOMPLETE_RECEIPT');
+  result.cleanupReceipt=cleanup;
+  result.status=verified.status;
  }
  ok(int(save.spellcraft.revision)&&int(save.spellcraft.revision+1),'INVALID_REVISION');
- e.revocation={critical:urgent,epoch:ctx.epoch,reason:order.reason};
+ e.revocation={critical:urgent,epoch:ctx.epoch+1,reason:order.reason,paused,decisionId:policy.decisionId};
  save.spellcraft.revision++;
  return result;
 }
-module.exports={apply};
+module.exports={apply,inventory,originKey};

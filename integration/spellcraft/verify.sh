@@ -27,10 +27,11 @@ for t in test*.js; do node "$t"; done
 if [[ -n "${CHROME:-}" ]]; then python3 focus_test.py; fi
 
 # The Discovery contract is optional until the sibling PR is available.
-node --test "$base/ports/ports.test.cjs" "$base/ports/revoke.test.cjs"
+node --test "$base/ports/ports.test.cjs"
 if [[ -f "$base/../../tests/helpers/host.cjs" ]]; then
  node "$base/ports/host.contract.cjs" "$base/../.."
 fi
 if [[ -f "$base/../discovery/registry.mjs" ]]; then
+ node --test "$base/ports/revoke.test.cjs"
  node "$base/ports/discovery.contract.mjs" "$base/../discovery"
 fi

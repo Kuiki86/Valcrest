@@ -37,7 +37,7 @@ function services(ctx){
  return {authenticate:async session=>session,read:async()=>({...ctx,save:structuredClone(ctx.save)}),random:()=>2,
   commit:async x=>{
    if(ctx.revision!==x.expectedRevision||ctx.epoch!==x.epoch)return false;
-   ctx.save=JSON.parse(JSON.stringify(x.save));ctx.revision=x.revision;return true;
+   ctx.save=JSON.parse(JSON.stringify(x.save));ctx.revision=x.revision;ctx.epoch=x.nextEpoch;return true;
   }};
 }
 module.exports={plan,fixture,hostContext,services,effect};

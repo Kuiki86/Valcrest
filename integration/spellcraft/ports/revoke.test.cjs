@@ -1,8 +1,9 @@
 'use strict';
 const test=require('node:test'),A=require('node:assert/strict');
-const {hostContext,services,fixture,effect}=require('./fixtures.cjs');
+const {hostContext,services:baseServices,fixture,effect}=require('./fixtures.cjs');
 const {createHost}=require('./host'),{run}=require('./runtime');
 const cast=require('../valcrest_spellcraft_work/cast_engine'),equipment=require('../valcrest_spellcraft_work/equipment_engine');
+const services=x=>({...baseServices(x),discovery:{...require('../../discovery/revocation.mjs'),...require('../../discovery/spellcraft-bridge.mjs')}});
 function active(key,rank=1){
  const ctx=hostContext(),{state,binding,action}=fixture(key,rank);
  const result=run(state,binding,action,()=>2);
@@ -10,7 +11,8 @@ function active(key,rank=1){
  return ctx;
 }
 function revoke(ctx,reason,requestId='stop'){
- ctx.revocation={verified:true,actorId:'hero',discoveryId:'trial',epoch:ctx.epoch,profileId:'experiment1',discoveryRevision:3,reason,requestId};
+ ctx.revocation={decisionId:requestId,adapterCoverageVerified:true,provenanceVerified:true,verified:true,actorId:'hero',discoveryId:'trial',epoch:ctx.epoch,profileId:'experiment1',discoveryRevision:3,reason,requestId};
+ ctx.revocation.inventory={complete:true,epoch:ctx.epoch,saveRevision:ctx.revision,effects:require('./revocation').inventory(ctx.save,{...ctx.revocation,ownerId:'hero'})};
  return {kind:'revoke',expectedRevision:ctx.revision,requestId,discoveryId:'trial'};
 }
 function round(ctx){
@@ -105,4 +107,59 @@ test('revocation works without an active combat',async()=>{
  const result=await createHost(services(x)).transact('hero',revoke(x,'exploit'));
  A.equal(result.receipt.ended,0);A.equal(x.save.combat,null);
  A.equal(x.save.spellcraft.experimental.trial.revocation.critical,true);
+});
+test('incomplete inventory blocks resume, persists across reload and permits a verified retry',async()=>{
+ const x=active(shield),q=revoke(x,'critical-error');
+ x.revocation.inventory.effects=[];
+ const r=await createHost(services(x)).transact('hero',q);
+ A.equal(r.receipt.paused,true);A.equal(x.epoch,2);
+ A.throws(()=>require('./host').assertCanAdvance(x.save),/REVOCATION_PENDING/);
+ A.ok(x.save.combat.actors.hero.elementShield);
+ const done=await createHost(services(x)).transact('hero',revoke(x,'critical-error','retry'));
+ A.equal(done.receipt.status,'confirmed');A.equal(x.epoch,3);
+ require('./host').assertCanAdvance(x.save);
+});
+test('unbounded external effect requires review and stale snapshot cannot confirm cleanup',async()=>{
+ for(const reason of ['balance','exploit']){
+  const x=active(shield),q=revoke(x,reason),inv=x.revocation.inventory;
+  if(reason==='balance')inv.effects.push({...inv.effects[0],instanceId:'external',bounded:false});
+  else inv.saveRevision--;
+  const r=await createHost(services(x)).transact('hero',q);
+  A.equal(r.receipt.paused,true);A.ok(x.save.combat.actors.hero.elementShield);
+ }
+});
+test('summon, aura and dependent blindness end after mode change, official aura survives',async()=>{
+ const x=hostContext(),light='pair:G-026:heiligeslicht';
+ const aura=require('../valcrest_spellcraft_work/elemental_companion'),summon=require('../valcrest_spellcraft_work/summon_engine');
+ const ability=require('../valcrest_spellcraft_work/creature_ability');
+ let s=x.save.combat;
+ s.originalCreatureCatalog={[light]:{creatureId:'fixture',revision:'test',hp:40,movement:5,ac:12,attack:5,shield:4,
+  dice:[2,6],damageBonus:2,statusIds:['blinded'],abilityIds:[],statusProfiles:{blinded:{duration:2,blocksMovement:false}}}};
+ for(const [actorId,id,y] of [['hero','sum',2],['foe','official',3]]){
+  const a=s.actors[actorId];a.progress.coreMastery['G-026']=5;a.progress.coreMastery.rattenschwarm=5;
+  a.progress.fusionMastery[light]=4;a.learnedFusions.push(light);
+  const result=cast.cast(s,{id,actorId,expectedRevision:s.revision,spellId:light,rank:2,
+   units:[{profile:light,position:{x:2,y,z:0},command:'attack'}]});
+  A.ok(result.ok,result.code);s=result.state;
+ }
+ s.summons.sum.originKey=require('./revocation').originKey({...x.save.spellcraft.experimental.trial,discoveryId:'trial'});
+ s=ability.targetTurn(s,{id:'turn',expectedRevision:s.revision,targetId:'foe',hostCheck:{authorized:true}}).state;
+ const turn=summon.auraTurn(s,{id:'aura',expectedRevision:s.revision,targetId:'foe',hostCheck:{authorized:true,
+  turnConfirmed:true,visible:true,completeReachability:true,reachableSources:aura.auraSources(s).map(v=>v.unitId),
+  visibleHostileSources:['sum.1'],roll:1,resisted:false}});
+ A.ok(turn.ok,turn.code);A.ok(turn.state.creatureStatuses.foe.blinded);
+ x.save.suspendedCombat=JSON.parse(JSON.stringify(turn.state));x.save.combat=null;
+ const q=revoke(x,'exploit'),api=createHost(services(x)),r=await api.transact('hero',q);
+ A.equal(r.receipt.cleanupReceipt.results.length,2);
+ A.deepEqual(aura.auraSources(x.save.suspendedCombat).map(v=>v.unitId),['official.1']);
+ A.ok(!x.save.suspendedCombat.creatureStatuses.foe);
+ A.equal((await api.transact('hero',q)).replayed,true);
+ A.equal(x.save.suspendedCombat.outbox.filter(e=>e.type==='summon.ended').length,1);
+});
+test('legacy provenance requires review before any further use',async()=>{
+ const x=active(shield),q=revoke(x,'exploit');
+ x.save.combat.actors.hero.elementShield.originKey=require('./catalog').hash(['hero','trial']);
+ const r=await createHost(services(x)).transact('hero',q);
+ A.ok(r.receipt.paused);A.ok(x.save.combat.actors.hero.elementShield);
+ A.throws(()=>require('./host').assertCanAdvance(x.save),/REVOCATION_PENDING/);
 });

@@ -31,7 +31,7 @@ function run(state,binding,action,random){
   targets.every(k=>id(k)&&state.actors[k]?.hp>0&&dist(a.position,state.actors[k].position)<=action.range&&
    !state.arena.protected.some(pos=>dist(pos,state.actors[k].position)===0)&&
    !require('../valcrest_spellcraft_work/nullzone_engine').contains(state,state.actors[k].position)),'BAD_TARGET');
- const originKey=catalog.hash([actorId,binding.discoveryId]);
+ const originKey=require('./revocation').originKey({...binding,ownerId:actorId});
  const h={authorized:true,effectId,originKey},q={id:requestId,expectedRevision:state.revision,actorId,spellId:effectId,rank,hostCheck:h};
  if(p.family==='elementShield'){
   ok(targets.length===1&&targets[0]===actorId,'SELF_ONLY');

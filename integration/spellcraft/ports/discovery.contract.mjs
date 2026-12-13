@@ -1,3 +1,5 @@
+import native from "./native.js";
+import lifecycle from './revocation.js';
 // Optional integration test. Imports only from an explicitly provided sibling checkout.
 import test from 'node:test';
 import A from 'node:assert/strict';
@@ -11,6 +13,7 @@ import fixtures from './fixtures.cjs';
 const {fixture,services,hostContext,plan,effect}=fixtures;
 const dir=process.argv[2];if(!dir)throw Error('Provide integration/discovery checkout');
 const load=name=>import(pathToFileURL(resolve(dir,name+'.mjs')));
+const discoveryPorts={...await load("inventorum"),...await load("mastery"),...await load("integration"),...await load("revocation"),...await load("spellcraft-bridge")};
 const {createRegistry}=await load('registry');
 const {resolveSchool,compareNovelty,validateDraft}=await load('discovery');
 const {authorizeExperimentalUse,evaluateExperimental}=await load('experimental');
@@ -54,7 +57,7 @@ function experiment(){
  const seeds=[71],result=simulationPlanner.execute(ctx.binding,seeds,samples(effect));
  proof.simulationPlanId=result.report.planId;
  ctx.simulation={verified:true,seeds,receipts:structuredClone(result.receipts)};
- const api=host.createHost({...services(ctx),authorizeExperimentalUse,simulationPlanner});
+ const api=host.createHost({...services(ctx),discovery:discoveryPorts,authorizeExperimentalUse,simulationPlanner});
  return {ctx,api};
 }
 const request={kind:'cast',requestId:'cast1',expectedRevision:7,discoveryId:'trial'};
@@ -176,7 +179,8 @@ test('D04 / a verified host order blocks casts and cleans up only when critical'
  const paid=ctx.save.combat.actors.hero.mana;
  async function revoke(reason,requestId){
   ctx.epoch++;
-  ctx.revocation={verified:true,actorId:'hero',discoveryId:'trial',epoch:ctx.epoch,profileId:'experiment1',discoveryRevision:3,reason,requestId};
+  ctx.revocation={decisionId:requestId,adapterCoverageVerified:true,provenanceVerified:true,verified:true,actorId:'hero',discoveryId:'trial',epoch:ctx.epoch,profileId:'experiment1',discoveryRevision:3,reason,requestId};
+  ctx.revocation.inventory={complete:true,epoch:ctx.epoch,saveRevision:ctx.revision,effects:lifecycle.inventory(ctx.save,{...ctx.revocation,ownerId:'hero'})};
   return api.transact('hero',{...request,kind:'revoke',requestId,expectedRevision:ctx.revision});
  }
  await revoke('routine','hold');
@@ -203,4 +207,141 @@ test('Discovery W11 approval, deployed digest, one migration and receipt project
  A.equal(done.status,'integrated');A.equal(done.discovery.integrationReceipt.rank,3);
  A.equal(finalizeMigration(done.discovery,prepared.binding,await api.transact('hero',prepared.request)).status,'replayed');
  A.deepEqual(ctx.save.spellcraft.learnedFusions,[effect]);
+});
+
+function mapped(cap=3,rank=cap,old=0,changed=false){
+ const x=hostContext(),a=x.save.spellcraft;
+ x.save.combat=null;
+ Object.assign(a.experimental.trial,{rank:4,lineageId:'line1',progress:{scaleId:'original',xp:37}});
+ if(old){a.learnedFusions.push(effect);a.progress.fusionMastery[effect]=old;}
+ const target=c.spellSnapshot().entries.find(p=>p.id===effect);
+ const digest=c.hash({...target,maxRank:cap}),catalogRevision=cap===4?c.revision:'previous';
+ Object.assign(x.deployment,{digest,maxRank:cap,catalogRevision,runtimeRevision:c.revision});
+ Object.assign(x.approval,{officialDigest:digest,catalogRevision,compatible:!changed,masteryMappingDecisionId:'map'+cap});
+ x.mapping={...x.approval,decisionId:'map'+cap,lineageId:'line1',kind:changed?'reviewed-change':'same-scale',compatibleRank:rank};
+ return x;
+}
+function prepare(x){
+ const approval=x.approval,official=x.deployment;
+ const discovery=discoveryPorts.recordApproval({stage:'submitted',id:'trial',ownerId:'hero',revision:3},
+  {expectedRevision:3,developerDecision:{...approval,action:'approve',decisionId:'review',experimentalRevision:3},official});
+ x.discovery=discovery;
+ const experimental={...x.save.spellcraft.experimental.trial,discoveryId:'trial'};
+ const context={actorId:'hero',catalogRevision:official.catalogRevision,saveRevision:x.revision,inCombat:false,
+  epoch:x.epoch,requestId:'import',reserveMigrationSupported:true};
+ return {discovery,...discoveryPorts.prepareMigration({discovery,experimental,official,approval,context,
+  mastery:{mapping:x.mapping,currentRank:x.save.spellcraft.progress.fusionMastery[effect]??0}})};
+}
+const service=(x,override)=>host.createHost({...services(x),discovery:discoveryPorts,...override});
+const release={kind:'release',requestId:'extend',discoveryId:'trial',expectedRevision:8,expectedReserveRevision:0};
+function upgrade(x){
+ const {mapping,approval,deployment}=mapped(4);
+ Object.assign(x,{mapping,approval,deployment,epoch:x.epoch+1});
+}
+test('D05 IV to III and approved IV extension persist across crash and replay',async()=>{
+ const x=mapped(),p=prepare(x);
+ A.equal(p.status,'ready');
+ const r=await service(x).transact('hero',p.request);
+ const a=x.save.spellcraft;
+ A.deepEqual(a.experimental,{});A.deepEqual(a.learnedFusions,[effect]);
+ A.equal(a.progress.fusionMastery[effect],3);A.equal(a.masteryReserves.trial.remainingRanks,1);
+ A.deepEqual(a.masteryReserves.trial.sourceProgress,{scaleId:'original',xp:37});
+ const recovered=await service(x).transact('hero',p.request);
+ A.deepEqual(recovered.receipt.migrationBinding,p.binding);
+ A.equal(recovered.replayed,true);A.deepEqual(recovered.receipt,r.receipt);
+ A.equal(discoveryPorts.finalizeMigration(p.discovery,p.binding,recovered).status,'integrated');
+ r.receipt.masteryReceipt.reserve.sourceProgress.xp++;
+ A.throws(()=>discoveryPorts.finalizeMigration(p.discovery,p.binding,r),/mastery/);
+ await A.rejects(service(x).transact('hero',release),/no-new-approved-release/);
+ upgrade(x);
+ const result=await service(x).transact('hero',release);
+ A.equal(result.receipt.rank,4);A.equal(x.save.spellcraft.masteryReserves.trial.remainingRanks,0);
+ A.equal(x.save.spellcraft.masteryReserves.trial.sourceProgress.xp,37);
+ A.equal((await service(x).transact('hero',release)).replayed,true);
+ await A.rejects(service(x).transact('hero',{...release,requestId:'again',expectedRevision:9,expectedReserveRevision:1}),/fully-credited/);
+ A.deepEqual(x.save.hero,{gold:8,xp:17});
+});
+for(const old of [0,4])test('D05 reviewed change preserves greater learned rank '+old,async()=>{
+ const x=mapped(4,2,old,true);delete x.save.spellcraft.experimental.trial.progress;
+ const p=prepare(x),r=await service(x).transact('hero',p.request);
+ A.equal(r.receipt.rank,old||2);A.equal(r.receipt.masteryReceipt.reserve.sourceProgress,null);
+ A.equal(discoveryPorts.finalizeMigration(p.discovery,p.binding,r).status,'integrated');
+ A.deepEqual(x.save.spellcraft.learnedFusions,[effect]);
+});
+test('D05 zero compatible rank waits and CAS failure cannot consume source',async()=>{
+ const x=mapped(4,0,0,true),y=mapped(),before=structuredClone(x.save),original=structuredClone(y.save);
+ A.equal(prepare(x).status,'blocked');
+ await A.rejects(service(x).transact('hero',prepare(y).request),/no-compatible-rank/);
+ await A.rejects(service(y,{commit:async()=>false}).transact('hero',prepare(y).request),/CAS_CONFLICT/);
+ A.deepEqual(x.save,before);A.deepEqual(y.save,original);
+});
+for(const field of ['profileId','ownerId','lineageId','effectId','decisionId'])test('D05 rejects foreign '+field+' on import and release',async()=>{
+ const x=mapped(),p=prepare(x),before=structuredClone(x.save),value=x.mapping[field];
+ x.mapping[field]='wrong';
+ await A.rejects(service(x).transact('hero',p.request));A.deepEqual(x.save,before);
+ x.mapping[field]=value;
+ await service(x).transact('hero',p.request);upgrade(x);
+ await A.rejects(service(x).transact('hero',{...release,expectedReserveRevision:1}),/STALE_RESERVE/);
+ x.mapping[field]='wrong';await A.rejects(service(x).transact('hero',release));
+ A.equal(x.save.spellcraft.masteryReserves.trial.remainingRanks,1);
+});
+test('D05 private reserve reaches Inventorum through the persisted workflow binding',async()=>{
+ const {createDiscoveryService}=await load('workflow');
+ const x=mapped(),p=prepare(x);
+ x.discovery.draft={title:'Test',kind:'fusion'};
+ await service(x).transact('hero',p.request);
+ const receipt=x.save.spellcraft.portReceipts[c.hash(['hero',p.request.requestId])];
+ const before=structuredClone(x.save.spellcraft);
+ const api=createDiscoveryService({
+  authenticate:async actorId=>({actorId}),
+  read:async actor=>({principalId:actor.actorId,actorId:x.actorId,epoch:x.epoch,saveRevision:x.revision,
+   state:x.discovery,migrationBinding:receipt.migrationBinding,hostMigrationResult:{replayed:true,receipt}}),
+  commit:async row=>{
+   if(row.epoch!==x.epoch||row.expectedRevision!==x.revision)return false;
+   x.revision=row.revision;x.discovery=row.state;return true;
+  }
+ });
+ const done=await api.execute('hero',{type:'finalizeMigration',discoveryId:'trial',requestId:'project',expectedSaveRevision:8});
+ A.equal(done.receipt.stage,'integrated');
+ x.registry={sourceRevision:x.deployment.catalogRevision};
+ const view=await service(x).register('hero','trial');
+ A.deepEqual(view.masteryReserve,{sourceRank:4,creditedRank:3,remainingRanks:1,revision:0,hasRecordedProgress:true});
+ A.ok(!JSON.stringify(view).includes('sourceProgress'));
+ await A.rejects(service(x).register('foe','trial'),/UNAUTHENTICATED/);
+ A.deepEqual(x.save.spellcraft,before);
+});
+
+test('D05 native save commits Discovery and mastery once, with owner/run/ledger guards',async()=>{
+ const x=mapped(),p=prepare(x),runId='run1';
+ const discovery={...discoveryPorts,...await load('workflow'),...await load('save-adapter')};
+ Object.assign(x.discovery,{schemaVersion:1,catalogRevision:'previous',
+  draft:{kind:'core',title:'Test',intent:'Testidee',primarySchoolId:'water',schoolKind:'magic'}});
+ x.save.discovery={schemaVersion:1,ownerId:'hero',runId,records:[x.discovery],receipts:[],proposals:[]};
+ x.save.persist={run_id:runId,revision:7};
+ let commits=0,fail=true;
+ const services={discovery,authenticate:async s=>s,load:async()=>({verified:true,ownerId:'hero',runId,
+  revision:x.revision,epoch:x.epoch,save:structuredClone(x.save)}),
+  resolveEvidence:async()=>({mapping:x.mapping,approval:x.approval,deployment:x.deployment}),
+  sealNativeSave:(save,row)=>{save.persist.revision=row.revision;return save;},
+  compareAndSwap:async row=>{
+   if(fail||row.expectedRevision!==x.revision||row.epoch!==x.epoch||row.runId!==runId)return false;
+   commits++;x.save=JSON.parse(JSON.stringify(row.save));x.revision=row.revision;return true;
+  }};
+ const api=native.createNativeProgression(services),request={...p.request,expectedRunId:runId};
+ const before=structuredClone(x.save);
+ await A.rejects(api.transact('foe',request),/SAVE_RUN_CHANGED/);
+ await A.rejects(api.transact('hero',{...request,expectedRunId:'other'}),/SAVE_RUN_CHANGED/);
+ await A.rejects(api.transact('hero',request),/CAS_CONFLICT/);
+ await A.rejects(native.createNativeProgression({...services,sealNativeSave:s=>s}).transact('hero',request),/NATIVE_LEDGER_RESULT/);
+ A.deepEqual(x.save,before);
+ fail=false;
+ const first=await api.transact('hero',request);
+ A.equal(x.save.discovery.records[0].stage,'integrated');
+ A.equal(x.save.spellcraft.masteryReserves.trial.remainingRanks,1);
+ A.deepEqual((await api.transact('hero',request)).receipt,first.receipt);
+ A.equal(commits,1);upgrade(x);
+ const restored=await api.transact('hero',{...release,expectedRunId:runId});
+ A.equal(restored.receipt.rank,4);A.equal(commits,2);A.equal(x.save.persist.revision,9);
+ A.equal(x.save.spellcraft.masteryReserves.trial.remainingRanks,0);
+ A.equal(x.save.discovery.receipts.length,1);
 });

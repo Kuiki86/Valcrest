@@ -10,7 +10,7 @@ const host=structuredClone(require('./host.json'));
 const {createHash}=require('node:crypto');
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const engineRevision='fc8a18cddf74eaec6d35b22a75cf900a36729994';
-const version='1.7.21';
+const version='1.7.22';
 const freeze=o=>{
  if(o&&typeof o==='object'&&!Object.isFrozen(o)){
   for(const value of Object.values(o))freeze(value);
@@ -69,7 +69,7 @@ const path=require('node:path');
 const root=path.join(__dirname,'../valcrest_spellcraft_work');
 const engineDigest=hash(readdirSync(root).filter(name=>/\.(js|json)$/.test(name)&&!name.startsWith('test')).sort()
  .map(file=>[file,hash(readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n'))]));
-const adapterDigest=hash(['catalog.js','host.js','runtime.js','scenarios.js','revocation.js'].map(file=>readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n')));
+const adapterDigest=hash(['catalog.js','host.js','runtime.js','scenarios.js','revocation.js','progression.js','native.js'].map(file=>readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n')));
 const revision=hash([version,engineRevision,engineDigest,adapterDigest,host,entries,capabilities,specials,combat.cooldown]);
 const meta={version,engineDigest,adapterDigest,sourceRevision:revision,revision,engineRevision,hostRevision:host.revision,complete:false};
 const snapshot=freeze({...meta,schools,disciplines,capabilities});

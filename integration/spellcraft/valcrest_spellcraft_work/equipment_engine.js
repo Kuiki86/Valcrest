@@ -56,4 +56,17 @@ function tick(s,emit){
   }
  }
 }
-module.exports={corrode,stats,wear,loss,tick,validate};
+function withdrawCorrosion(item,objectId,key,emit){
+   const c=item.corrosion;
+   const timers=c.timers.filter(t=>t.key!==key&&t.remaining>0);
+   const keep=timers.length?c.layers.filter(p=>p.key!==key):[];
+   if(!keep.length){delete item.corrosion;}
+   else{
+    c.layers=keep;c.level=keep.length;c.timers=timers;c.source=timers.at(-1).source;
+    c.remaining=Math.max(...timers.map(t=>t.remaining));
+   }
+   emit(keep.length?'corrosion.reduced':'corrosion.ended',{objectId,targetId:item.ownerId,
+    hidden:!item.visible,reason:'revoked',rank:keep.length});
+   return keep.length>0;
+}
+module.exports={withdrawCorrosion,corrode,stats,wear,loss,tick,validate};

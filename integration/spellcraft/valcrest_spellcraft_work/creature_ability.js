@@ -38,7 +38,7 @@ function apply(s,{unit,group,targetId,statusId,applied},emit){const target=units
  if(!profile){emit(applied?'status.hostConfirmed':'status.hostResisted',{status:statusId});return;}
  if(!applied){emit('status.hostResisted',{status:statusId});return;}
  ok(!require('./temporal_engine').isStased(s,targetId),'CREATURE_STATUS_TARGET_STASED');
- store(s,targetId,{statusId,sourceId:unit.id,ownerId:group.ownerId,castId:group.id,...(group.spellId==='G-026'?{}:{spellId:group.spellId}),remaining:profile.duration,blocksMovement:profile.blocksMovement,...(profile.periodic?{periodic:{amount:require('./summon_scaling').scale(profile.periodic.amount,group.coreLevel),element:profile.periodic.element}}:{})},emit);
+ store(s,targetId,{...(group.originKey?{originKey:group.originKey}:{}),statusId,sourceId:unit.id,ownerId:group.ownerId,castId:group.id,...(group.spellId==='G-026'?{}:{spellId:group.spellId}),remaining:profile.duration,blocksMovement:profile.blocksMovement,...(profile.periodic?{periodic:{amount:require('./summon_scaling').scale(profile.periodic.amount,group.coreLevel),element:profile.periodic.element}}:{})},emit);
 }
 function remove(s,targetId,statusId,reason,emit){const rows=s.creatureStatuses?.[targetId],e=rows?.[statusId];if(!e)return;delete rows[statusId];if(!Object.keys(rows).length)delete s.creatureStatuses[targetId];emit('status.ended',{...(e.hidden?{hidden:true}:{}),targetId,status:statusId,sourceId:e.sourceId,ownerId:e.ownerId,castId:e.castId,...(e.spellId?{spellId:e.spellId}:{}),...(e.sourceKind?{sourceKind:e.sourceKind,originId:e.originId}:{}),reason});}
 function clear(s,targetId,reason,emit){for(const k of Object.keys(s.creatureStatuses?.[targetId]??{}))remove(s,targetId,k,reason,emit);}
