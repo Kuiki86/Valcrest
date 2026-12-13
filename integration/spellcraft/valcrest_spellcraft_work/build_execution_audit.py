@@ -4,7 +4,7 @@ import collections, csv, json, pathlib
 P=pathlib.Path(__file__).resolve().parent
 load=lambda name:json.loads((P/name).read_text())
 r=load('registry.json'); v=load('visual_profiles.json'); old=load('EXECUTION_STATUS_1.6.36.json')
-trace=[json.loads(x) for x in (P/'AUDIT_TRACE_1.7.12.jsonl').read_text().splitlines()]
+trace=[json.loads(x) for x in (P/'AUDIT_TRACE_1.7.13.jsonl').read_text().splitlines()]
 by=collections.defaultdict(list)
 for t in trace: by[t['variant'] or t['spellId']].append(t)
 # Explicit work queue, preserving only registered, approved entries; no proposed recipe activated.
@@ -31,13 +31,13 @@ assert all(e['route']!='module_only' for e in entries)
 assert len({x['effectId'] for x in v.values()})==126
 assert all(x['renderStatus']=='not_integrated' for x in v.values())
 counts=collections.Counter(e['status'] for e in entries); routes=collections.Counter(e['route'] for e in entries if e['route'])
-report={'version':'1.7.12','source':'1.6.36 registry and instrumented regression with 1.7.0 magnetism router fix and 1.7.1 illusion and 1.7.2 spatial cast; signal fusions and transformations through 1.7.7, central 012 cast in 1.7.8 and eight local adapters in 1.7.8a plus consecration and veiled eye in 1.7.8b, animal speech in 1.7.9 and corpse burst in 1.7.10 and burning eye in 1.7.12 (cast coverage only)','scope':'local synthetic tests only; observed calls may include nested wrappers, not unique cast transactions; reaction preparation and ritual start are not instant casts','counts':dict(counts),'routes':dict(routes),'traceCalls':len(trace),'costMismatches':0,'pendingProfiles':76,'entries':entries,'waves':[{'version':n,'engine':m,'ids':ks} for n,m,ks in waves]}
-(P/'EXECUTION_AUDIT_1.7.12.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
-with (P/'ZAUBERKATALOG_AUDIT_1.7.12.csv').open('w',encoding='utf-8-sig',newline='') as f:
+report={'version':'1.7.13','source':'1.6.36 registry and instrumented regression with 1.7.0 magnetism router fix and 1.7.1 illusion and 1.7.2 spatial cast; signal fusions and transformations through 1.7.7, central 012 cast in 1.7.8 and eight local adapters in 1.7.8a plus consecration and veiled eye in 1.7.8b, animal speech in 1.7.9 and corpse burst in 1.7.10 and burning eye in 1.7.12 (cast coverage only)','scope':'local synthetic tests only; observed calls may include nested wrappers, not unique cast transactions; reaction preparation and ritual start are not instant casts','counts':dict(counts),'routes':dict(routes),'traceCalls':len(trace),'costMismatches':0,'pendingProfiles':76,'entries':entries,'waves':[{'version':n,'engine':m,'ids':ks} for n,m,ks in waves]}
+(P/'EXECUTION_AUDIT_1.7.13.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+with (P/'ZAUBERKATALOG_AUDIT_1.7.13.csv').open('w',encoding='utf-8-sig',newline='') as f:
  w=csv.DictWriter(f,fieldnames=entries[0].keys(),delimiter=';');w.writeheader();w.writerows({k:', '.join(map(str,val)) if isinstance(val,list) else val for k,val in e.items()} for e in entries)
-lines=['# Ausführungsmatrix 1.7.12','Lokaler Prototyp. Positive Beobachtungen sind keine vollständige Umsetzung aller Varianten und keine Live-Freigabe. Alte Registerfelder bleiben unverändert; hier ist die aktuellere Ausführungsevidenz.','', '| ID | Name | Status | Route | beobachtete Ränge | Testdateien | Welle |','|---|---|---|---|---|---|---|']
+lines=['# Ausführungsmatrix 1.7.13','Lokaler Prototyp. Positive Beobachtungen sind keine vollständige Umsetzung aller Varianten und keine Live-Freigabe. Alte Registerfelder bleiben unverändert; hier ist die aktuellere Ausführungsevidenz.','', '| ID | Name | Status | Route | beobachtete Ränge | Testdateien | Welle |','|---|---|---|---|---|---|---|']
 for e in entries: lines.append('| '+' | '.join(str(x or '—') for x in [e['id'],e['name'],e['status'],e['route'],', '.join(map(str,e['observedRanks'])),', '.join(e['testSuites']),e['wave']])+' |')
 lines+=['','## Vorschläge ohne Freigabe','76 Altprofile aus ALTPROFILE_ZUORDNUNG_1.6.1.json bleiben außerhalb der 126 Einträge. ALT-001 ist als pair:008:trugbild übernommen.','Vier separat erfasste Alt-UTIL-Enthüllungszauber sind nicht Teil dieses Registers; Hostprüfung erforderlich.','', '## Arbeitsreihenfolge (Plan, keine neue Abnahme)']
 for n,m,ks in waves:lines+=['',f'### {n} – {m} ({len(ks)})',', '.join(f'{k} {next(e["name"] for e in entries if e["id"]==k)}' for k in ks)]
-(P/'ZAUBERKATALOG_AUDIT_1.7.12.md').write_text('\n'.join(lines)+'\n')
+(P/'ZAUBERKATALOG_AUDIT_1.7.13.md').write_text('\n'.join(lines)+'\n')
 print('AUDIT PASS: 126 IDs; 81 observed / 0 approved without cast / 45 legacy; 76 pending; 126 semantic VFX profiles; '+str(len(trace))+' observed mana deductions, zero deviations; '+str(dict(routes)))

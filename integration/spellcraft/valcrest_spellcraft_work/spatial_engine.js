@@ -12,7 +12,7 @@ function validate(s){if(s.astral==null)return;ok(s.astral&&typeof s.astral==='ob
 function effects(s){return Object.values(s.astral??{}).map(e=>{const p=xy(s.actors[e.ownerId].position);return {instanceId:e.id,spellId:CORE,ownerId:e.ownerId,kind:'astral',concentration:true,remaining:e.remaining,mastery:e.rank,cells:[p],activeCells:z.contains(s,p)?[]:[p]};});}
 function end(s,e,reason,emit){const a=s.astral?.[e.instanceId??e.id];if(!a)return;delete s.astral[a.id];emit('astral.ended',{effectId:a.id,actorId:a.ownerId,spellId:CORE,reason});}
 function reconcile(s,emit){for(const e of Object.values(s.astral??{}))if(s.actors[e.ownerId].hp<=0||z.contains(s,s.actors[e.ownerId].position)||z.contains(s,e.position))end(s,e,s.actors[e.ownerId].hp<=0?'owner-defeated':'nullzone',emit);}
-function tick(s,emit){for(const e of Object.values(s.astral??{}))if(--e.remaining===0)end(s,e,'duration',emit);reconcile(s,emit);}
+function tick(s,emit){for(const e of Object.values(s.astral??{}))if(require('./spell_time').round('astral',e)===0)end(s,e,'duration',emit);reconcile(s,emit);}
 // All cells intersected by the segment, including both corner-adjacent cells on ties.
 function segment(a,b){let x=a.x,y=a.y,ix=0,iy=0;const dx=Math.abs(b.x-x),dy=Math.abs(b.y-y),sx=Math.sign(b.x-x),sy=Math.sign(b.y-y),out=[];const add=(x,y)=>out.push({x,y,z:0});while(ix<dx||iy<dy){const u=(1+2*ix)*dy,v=(1+2*iy)*dx;if(u===v){add(x+sx,y);add(x,y+sy);x+=sx;y+=sy;ix++;iy++;}else if(u<v){x+=sx;ix++;}else{y+=sy;iy++;}add(x,y);}return out;}
 const flags=['authorized','visible','lineOfSight','localTransition','sameMap','explored','supported','movementAllowed','singleCell'];

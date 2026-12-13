@@ -27,7 +27,20 @@ function hand(state,r){return transact(state,r,'hand-command',['actorId','unitId
  if(escape){
   ok(t===q.actorId&&u.grip===t&&h.turnConfirmed===true&&a.actions>0&&typeof h.strengthPassed==='boolean'&&!require('./temporal_engine').isStased(s,t)&&require('./spatial_engine').policy(s,t).physicalAction,'INVALID_ESCAPE');
   a.actions--;emit('hand.escape',{...ctx,outcome:h.strengthPassed?'success':'failed'});
-  if(h.strengthPassed)release(e,u,emit,'escaped');return {escaped:h.strengthPassed};
+  ok(h.checkAttribute==='STR'&&h.dcSource==='spell'&&h.casterId===e.ownerId&&h.checkConfirmed===true,'STRENGTH_CHECK_REQUIRED');
+  if(h.strengthPassed){release(e,u,emit,'escaped');return {escaped:true,hpLoss:0};}
+  ok(int(h.d4,1,4),'ESCAPE_ROLL_REQUIRED');
+  if(h.d4===1)return {escaped:false,hpLoss:0};
+  const result=require('./damage_engine').hit(s,{id:q.id,expectedRevision:s.revision,
+   sourceId:e.ownerId,targetId:t,spellId:e.spellId,castId:e.id.slice(10),damage:h.d4-1,
+   element:'arkan',delivery:'direct',magical:true,canContinue:false,counterSucceeded:false,
+   concentrationChecks:h.concentrationChecks,shieldConfirmation:h.shieldConfirmation},u.position);
+  ok(result.ok&&!result.replayed,result.code??'ESCAPE_DAMAGE_REPLAY');
+  const hpLoss=a.hp-result.state.actors[t].hp;
+  for(const [key,value] of Object.entries(result.state))
+   if(!['revision','receipts','outbox','chronicle'].includes(key))s[key]=value;
+  for(const {id,type,committed,...detail} of result.events)emit(type,detail);
+  return {escaped:false,hpLoss};
  }
  if(q.action==='release'){ok(u.grip===t,'NO_GRIP');release(e,u,emit,'released');return;}
  ok(!u.grip&&h.pathClear===true,'HAND_OCCUPIED');
@@ -47,13 +60,6 @@ function clock(state,r){return transact(state,r,'construct-clock',['from','to','
  (h.phase!=='paused'||q.to===q.from),'INVALID_CLOCK');
  s.constructMinute=q.to;
  if(h.phase!=='world')return;
- for(const e of Object.values(s.controlledConstructs??{})){
-  const rule=x.rules(e.spellId,e.rank);
-  if(!rule.minutes)continue;
-  const ticks=(e.ticks??e.remaining*3600/rule.duration)-Math.min(rule.minutes,q.to-q.from)*3600/rule.minutes;
-  if(ticks<=0||s.actors[e.ownerId].hp<=0)x.end(s,e,'world-expired',emit);
-  else {e.ticks=ticks;e.remaining=Math.ceil(ticks*rule.duration/3600);}
- }
- reconcile(s,emit);
+ require('./spell_time').world(s,(q.to-q.from)*60,emit);
 });}
 module.exports={clock,hand,reconcile,held,release};

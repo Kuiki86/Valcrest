@@ -44,7 +44,7 @@ function validateState(s){
  require('./imperative_engine').validate(s);
  require('./impulse_field').validate(s);
  require('./rune_permission').validate(s);
- require('./controlled_constructs').validate(s);
+ require('./controlled_constructs').validate(s); require('./spell_time').validate(s);
  require('./animal_speech').validate(s);
  require('./infection_engine').validate(s);
  require('./illusion_engine').validate(s);

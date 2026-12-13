@@ -15,7 +15,7 @@ function grab(){
 test('grip and strength with actual action, save/reload and replay',()=>{
  let s=JSON.parse(JSON.stringify(grab()));A.equal(require('./spatial_engine').policy(s,'foe').physicalMovement,false);
  for(const pass of [false,true]){
- const r=ctl(s,{actorId:'foe',targetId:'foe',action:'escape',hostCheck:{authorized:true,targetId:'foe',turnConfirmed:true,strengthPassed:pass}});
+ const r=ctl(s,{actorId:'foe',targetId:'foe',action:'escape',hostCheck:{authorized:true,targetId:'foe',turnConfirmed:true,strengthPassed:pass,checkConfirmed:true,checkAttribute:"STR",dcSource:"spell",casterId:"hero",d4:2}});
  s=good(act.hand,s,r);A.equal(act.held(s,'foe'),!pass);A.ok(act.hand(s,r).replayed);
  } A.equal(s.actors.foe.actions,8);
 });
@@ -31,7 +31,7 @@ test('world clock every hand and eye rank, pause, replay, combat and expiry',()=
 });
 test('partial world time, round tick and forced grip release',()=>{
  let s=grab();s=good(act.clock,s,clock(s,0,2));s.actors.foe.position.x=8;
- x.tick(s,()=>{});A.equal(s.controlledConstructs['construct-c0'].ticks,2760);A.equal(act.held(s,'foe'),false);
+ x.tick(s,()=>{});A.equal(s.controlledConstructs['construct-c0'].timeUnits,2760*24);A.equal(act.held(s,'foe'),false);
 });
 test('precision threshold and protected mechanism',()=>{
  for(const rank of [2,3]){
@@ -89,4 +89,74 @@ test('release on dispel and voluntary release',()=>{
  A.ok(!act.held(v,'foe'));A.equal(v.chronicle.entries.filter(e=>e.type==='hand.released').length,1);
  const r=ctl(s,{targetId:'foe',action:'release',hostCheck:{authorized:true,targetId:'foe'}});
  A.ok(!act.held(good(act.hand,s,r),'foe'));
+});
+test('failed STR escape d4 1–4, actual HP, lethal release, rollback and replay',()=>{
+ for(const d4 of [1,2,3,4]){
+  const s=grab();s.actors.foe.hp=2;
+  const h={authorized:true,targetId:'foe',turnConfirmed:true,strengthPassed:false,checkConfirmed:true,checkAttribute:'STR',dcSource:'spell',casterId:'hero',d4};
+  const r=ctl(s,{actorId:'foe',targetId:'foe',action:'escape',hostCheck:h});
+  for(const change of [{d4:5},{d4:0},{dcSource:'fixed'},{casterId:'foe'},{checkConfirmed:false}]){
+   bad(act.hand,s,{...r,hostCheck:{...h,...change}});
+  }
+  const v=act.hand(s,r);A.ok(v.ok,v.code);const loss=Math.min(2,d4-1);
+  A.equal(v.receipt.hpLoss,loss);A.equal(v.state.actors.foe.actions,9);
+  A.equal(v.state.actors.foe.hp,2-loss);A.ok(act.hand(v.state,r).replayed);
+  A.equal(v.state.chronicle.entries.find(x=>x.type==='damage.applied')?.hpLoss??0,loss);
+  A.equal(act.held(v.state,'foe'),loss<2);
+ }
+});
+test('held actor retains actions and interaction',()=>{
+ const s=grab(),p=require('./spatial_engine').policy(s,'foe');
+ A.ok(!p.physicalMovement&&p.physicalAction&&p.physicalInteraction);
+});
+test('real local close, save, pause, world interval, new combat and exact expiry',()=>{
+ const w=require('./world_transfer'),time=require('./spell_time');
+ let s=cast('006',1);
+ s=good(c.advanceRound,s,{id:'round',expectedRevision:s.revision});
+ const h={authorized:true,clockConfirmed:true,positionsConfirmed:true};
+ s=good(w.leave,s,{expectedRevision:s.revision,combatId:'construct-test',outcome:'victory',worldSecond:40,hostCheck:h});
+ const get=s=>s.worldSpells.effects.controlledConstructs['construct-c0'];
+ A.equal(time.read('controlledConstructs',get(s)).secondsLeft,225);
+ const step=(s,to)=>({expectedRevision:s.revision,from:s.worldSpells.second,to,hostCheck:h});
+ for(let k=0;k<50;k++)s=good(w.advance,JSON.parse(JSON.stringify(s)),step(s,40));
+ const q=step(s,41);bad(w.advance,s,{...q,hostCheck:{...h,paused:true}});
+ s=good(w.advance,s,q);bad(w.advance,s,q);
+ const fresh=state();fresh.chronicle.combatId='new';
+ const enter=w.enter(s,fresh,{expectedRevision:s.revision,hostCheck:h});A.ok(enter.ok,enter.code);
+ const unit=enter.state.controlledConstructs['construct-c0'];
+ A.equal(unit.remaining,3);A.equal(time.read('controlledConstructs',unit).secondsLeft,224);
+ s=good(w.advance,s,step(s,265));A.deepEqual(s.worldSpells.effects.controlledConstructs,{});
+});
+test('all dual time profiles, one second retained across round boundaries',()=>{
+ const t=require('./spell_time'),i=require('./illusion_engine'),p=require('./perception_engine');
+ for(const [key,ids] of Object.entries({controlledConstructs:['006','008'],strengthening:['012'],astral:['011'],illusions:[i.DOUBLE,i.VEIL,i.SCENE],perceptionEffects:[p.SENSOR,p.TRACK],transformations:['G-023']}))
+ for(const spellId of ids)for(let rank=1;rank<=5;rank++){
+  const e={spellId,rank,remaining:1,units:[]};const v=t.read(key,e);
+  e.remaining=v.rounds;
+  t.world({[key]:{x:e},actors:{},arena:{}},1,()=>{});
+  A.equal(t.read(key,e).secondsLeft,v.seconds-1);
+  t.round(key,e);A.equal(e.timeUnits,86400-86400/v.seconds-86400/v.rounds);
+ }
+});
+test('round trip of real casts in six stores and legacy tick conversion',()=>{
+ const w=require('./world_transfer'),time=require('./spell_time');
+ const h={authorized:true,clockConfirmed:true,positionsConfirmed:true};
+ function arena(){
+  const s=state();s.actors.hero.progress={coreMastery:Object.fromEntries(require('./registry.json').cores.map(x=>[x.id,5])),characterLevel:20};
+  return s;
+ }
+ for(const [spellId,extra] of [['006',{units:[{position:{x:2,y:2}}],hostCheck:{authorized:true,placementAllowed:true,distanceMeters:[5]}}],
+ ['012',{targetId:'hero',attribute:'STR',hostCheck:{authorized:true,touchConfirmed:true}}],
+ ['001',{variant:'V-024'}],['011',{}],['ERK-02',{}],['G-023',{form:'wolf',hostCheck:{authorized:true,formFits:true,returnFits:true,questAllowed:true,singleCell:true}}]]){
+  let s=good(c.cast,arena(),{id:'src',expectedRevision:0,actorId:'hero',spellId,rank:3,hostCheck:{authorized:true},...extra});
+  if(spellId==='006'){const e=s.controlledConstructs['construct-src'];e.ticks=1800;e.remaining=3;}
+  let seconds;time.each(s,(k,e,p)=>seconds=p.secondsLeft);A.ok(seconds>1);
+  s=good(w.leave,s,{expectedRevision:s.revision,combatId:s.chronicle.combatId,outcome:'victory',worldSecond:0,hostCheck:h});
+  s=good(w.advance,s,{expectedRevision:s.revision,from:0,to:1,hostCheck:h});
+  const fresh=arena();fresh.chronicle.combatId='next';
+  const v=w.enter(s,fresh,{expectedRevision:s.revision,hostCheck:h});A.ok(v.ok,v.code);
+  let left;time.each(v.state,(k,e,p)=>left=p.secondsLeft);A.equal(left,seconds-1);
+  const end=good(w.advance,s,{expectedRevision:s.revision,from:1,to:seconds,hostCheck:h});
+  A.ok(Object.values(end.worldSpells.effects).every(o=>!Object.keys(o).length));
+ }
 });

@@ -23,3 +23,27 @@ test('linked object and ward retire together, no orphan or double use',()=>{
  const w=good(r.remove,s,remove);A.equal(w.spentRuneObjects.linked.outcome,'disarmed');
  bad(r.trigger,w,{...t,expectedRevision:w.revision});
 });
+test('dispel preserves intact and damaged linked objects, no duplicate pickup',()=>{
+ for(const undamaged of [true,false]){
+  const q=req(state());Object.assign(q.hostCheck,{mineId:'linked',mineBound:true});
+  const s=good(c.cast,state(),q),r1={id:'ban',actorId:'hero',expectedRevision:1,effectId:'rune-c0',reason:'dispelled',
+   hostCheck:{authorized:true,dispelSucceeded:true,mineId:'linked',mineConfirmed:true,objectId:'chest0',undamaged}};
+  const t=good(r.remove,s,r1);A.ok(!t.spentRuneObjects?.linked);
+  const a=t.runeRetirements['rune-c0'];A.equal(a.recoverable,undamaged);A.equal(a.durabilityLoss,0);
+  A.ok(r.remove(JSON.parse(JSON.stringify(t)),r1).replayed);
+  bad(r.trigger,t,trigger(t));A.ok(s.wardRunes['rune-c0']);
+  if(undamaged)A.ok(good(c.cast,t,{...req(t),hostCheck:q.hostCheck}).wardRunes['rune-c2']);
+ }
+});
+test('simulated failed persistence and two competing revisions',()=>{
+ const q=req(state());Object.assign(q.hostCheck,{mineId:'linked',mineBound:true});
+ let saved=good(c.cast,state(),q);
+ const t=trigger(saved);Object.assign(t.hostCheck,{mineId:'linked',mineConfirmed:true,objectId:'chest0'});
+ const ban={id:'ban2',actorId:'hero',expectedRevision:1,effectId:'rune-c0',reason:'dispelled',
+ hostCheck:{...t.hostCheck,dispelSucceeded:true,undamaged:true}};
+ const first=good(r.trigger,saved,t),second=good(r.remove,saved,ban);
+ function commit(v,failed){if(failed||saved.revision!==v.revision-1)return false;saved=JSON.parse(JSON.stringify(v));return true;}
+ A.equal(commit(first,true),false);A.ok(saved.wardRunes['rune-c0']);A.equal(saved.spentRuneObjects,undefined);
+ A.ok(commit(second,false));A.equal(commit(first,false),false);
+ A.ok(saved.runeRetirements['rune-c0'].recoverable);A.equal(saved.spentRuneObjects,undefined);
+});
