@@ -6,7 +6,14 @@ const {chromium,webkit}=require("playwright");
 const host=require('./helpers/game-source.cjs').html();
 const end=require('./helpers/game-source.cjs').END;
 assert.ok(host.includes(end),"game scope terminator changed");
-const hook=`window.__arenaTest={
+// Do not navigate away while the host's automatic version check is fetching.
+const hook=`const arenaVersionCheck=window.vcCheck;
+window.vcCheck=async function(...args){
+ const pending=arenaVersionCheck.apply(this,args);
+ window.__arenaVersionCheck=pending;
+ return pending;
+};
+window.__arenaTest={
 start(fmt,ort,nEn){globalThis.VC_C2_FORCE_ARENA=fmt||null;dm=()=>{};tutOpen=()=>{};
  newGame({name:'ArenaTest',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
  S.loc='gildenring';if(ort)S.scene={...(S.scene||{}),ort};U.view='story';startCombat([{name:'Wache',level:1,tier:'normal'},{name:'Schütze',level:1,tier:'normal',ranged:true},{name:'Hauptmann',level:2,tier:'boss'}].slice(0,nEn||3));
@@ -54,10 +61,16 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     const hero=document.getElementById("btHero").getBoundingClientRect();return {heroRatio:hero.width/br.width,n:ts.length,out,dup,label:document.querySelector(".gb").getAttribute("aria-label"),heroIn:hero.left>=br.left-hero.width&&hero.right<=br.right+hero.width,moves:board.querySelectorAll('[data-a="gmove"]').length}});
    assert.equal(b.n,W*H);assert.equal(b.out,0);assert.equal(b.dup,0);assert.equal(b.label,`Kampffeld ${W} mal ${H}`);assert.ok(b.heroIn);assert.ok(Math.abs(b.heroRatio-.12*10/(W+H))<.006,"token scales with format "+b.heroRatio);
    if(b.moves){const before=await page.evaluate(()=>window.__arenaTest.state().hero);
-    await page.locator('.gb-in [data-a="gmove"]').first().click();
+    const move=page.locator('.gb-in [data-a="gmove"]').first();
+    await move.evaluate(el=>el.scrollIntoView({block:"center",inline:"center",behavior:"instant"}));
+    await move.click();
     await page.waitForFunction(h=>{const s=window.__arenaTest.state();return s&&(s.hero[0]!==h[0]||s.hero[1]!==h[1])},before,{timeout:5000}).catch(()=>{});
     const after=await page.evaluate(()=>window.__arenaTest.state().hero);assert.ok(inb(after),"hero moved inside "+after)}
-   if(W!==5){await page.evaluate(()=>window.__arenaTest.persist());await page.reload({waitUntil:"domcontentloaded"});
+   if(W!==5){
+    await page.waitForFunction(()=>!!window.__arenaVersionCheck);
+    await page.evaluate(()=>window.__arenaVersionCheck);
+    await page.evaluate(()=>window.__arenaTest.persist());
+    await page.reload({waitUntil:"domcontentloaded"});
     await page.waitForFunction(()=>typeof window.__arenaTest?.state==="function");
     await page.getByRole("button",{name:"Fortsetzen"}).first().click();await page.waitForFunction(()=>window.__arenaTest.state()!==null,null,{timeout:8000});
     const s=await page.evaluate(()=>window.__arenaTest.state());
