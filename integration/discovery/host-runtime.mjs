@@ -8,6 +8,7 @@ import {createCommittedTurnIntake} from './committed-turn.mjs';
 import * as research from './research-launch.mjs';
 import {createIssueTransport,deliverQueued} from './gateway.mjs';
 import {fingerprint} from './discovery.mjs';
+import {createAdminReviewService} from './admin-review.mjs';
 const check=(x,c)=>{if(!x)throw Error(c);};
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const copy=x=>structuredClone(x);
@@ -88,7 +89,8 @@ export function createDiscoveryRuntime({enabled=false,sharedCatalog,backend,crea
    return deliverQueued({...p,transport},key,leaseId);
   }});
  }
- return Object.freeze({ready,audit,player,worker,adminPorts:ports,
+ const admin=typeof backend.listAuthorized==='function'?createAdminReviewService({ports,listAuthorized:backend.listAuthorized}):null;
+ return Object.freeze({ready,audit,player,worker,admin,
   // Internal, authenticated evidence resolver only. Never expose to browser.
   verifyResearch:(input,attempts)=>shop.evidence(withRegistry(input),attempts)});
 }
