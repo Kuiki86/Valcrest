@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {recordSubmission,recordApproval,prepareMigration,finalizeMigration} from './integration.mjs';
-function cases({recordSubmission,recordApproval,prepareMigration,finalizeMigration},a){
+import {recordSubmission,reopenInnovation,recordInnovationDecision,recordApproval,prepareMigration,finalizeMigration} from './integration.mjs';
+function cases({recordSubmission,reopenInnovation,recordInnovationDecision,recordApproval,prepareMigration,finalizeMigration},a){
  const initial={id:"D1",ownerId:"P1",revision:4,stage:"submitted",draft:{title:"Hydroklinge"}};
  const official={id:"pair:001:002",digest:"hash123",catalogRevision:"r2",status:"implemented",kind:"fusion",maxRank:4};
  const decision={confirmed:true,action:"approve",discoveryId:"D1",ownerId:"P1",discoveryRevision:4,decisionId:"decision1",profileId:"exp1",experimentalRevision:3};
@@ -21,8 +21,24 @@ function cases({recordSubmission,recordApproval,prepareMigration,finalizeMigrati
  const reserveArgs={experimental:source,official:capped,approval:{...approval,masteryMappingDecisionId:"map1"},context:{...context,epoch:1,reserveMigrationSupported:true},mastery:{mapping,currentRank:0}};
  const reserved=(over={})=>make({...reserveArgs,...over});
  const reservedResult=()=>{const p=reserved().binding.masteryPlan;return {receipt:{...result.receipt,masteryReceipt:{committed:true,kind:p.kind,requestId:p.requestId,epoch:p.epoch,expectedRevision:p.expectedRevision,revision:p.expectedRevision+1,ownerId:p.reserve.ownerId,effectId:p.reserve.officialEffectId,rank:p.targetRank,rewardsGranted:false,extraXpGranted:false,reserve:JSON.parse(JSON.stringify(p.reserve))}}};};
+ const innovation={...initial,catalogRevision:'r1',submission:{category:'innovation-proposal',issueNumber:2},draft:{...initial.draft,profile:{operations:[{capabilityId:'new'}]}}};
+ const innovationDecision={...decision,action:'accept-development'};
+ const accept=()=>recordInnovationDecision(innovation,{expectedRevision:4,developerDecision:innovationDecision});
+ const registry={complete:true,sourceRevision:'r2',checkCapabilities:()=>({ready:true})};
+ const authorization={confirmed:true,ownerId:'P1',discoveryId:'D1',discoveryRevision:4,decisionId:'decision1',catalogRevision:'r2'};
+ const reopen=(over={})=>reopenInnovation(accept(),{expectedRevision:4,registry,authorization,...over});
  const done=()=>finalizeMigration(discovery,make().binding,result);
  return [
+ ["innovation accepted only as development",()=>a.equal(accept().stage,"submitted")],
+ ["innovation never directly playable",()=>a.equal(accept().innovationDecision.action,"accept-development")],
+ ["innovation cannot use official approval shortcut",()=>a.throws(()=>recordApproval(innovation,{expectedRevision:4,developerDecision:decision,official}))],
+ ["innovation rejects unauthorized decision",()=>a.throws(()=>recordInnovationDecision(innovation,{expectedRevision:4,developerDecision:{...innovationDecision,confirmed:false}}))],
+ ["reopen on verified deployment",()=>a.equal(reopen().stage,"candidate")],
+ ["reopen preserves issue history",()=>a.equal(reopen().innovationHistory[0].submission.issueNumber,2)],
+ ["reopen advances content revision",()=>a.equal(reopen().revision,5)],
+ ["reopen clears prior submission",()=>a.equal(reopen().submission,undefined)],
+ ["reopen requires all capabilities",()=>a.throws(()=>reopen({registry:{...registry,checkCapabilities:()=>({ready:false})}}))],
+ ["reopen requires confirmed mapping",()=>a.throws(()=>reopen({authorization:{...authorization,confirmed:false}}))],
  ["sent issue moves to submitted",()=>a.equal(submit().discovery.stage,"submitted")],
  ["submission preserves content revision",()=>a.equal(submit().discovery.revision,4)],
  ["queued is not submitted",()=>a.throws(()=>submit(submissionDraft,{outbox:{...sent,status:"queued"}}))],
@@ -73,4 +89,4 @@ function cases({recordSubmission,recordApproval,prepareMigration,finalizeMigrati
  ["tampered reserve receipt blocked",()=>{const r=reservedResult();r.receipt.masteryReceipt.reserve.remainingRanks=0;a.throws(()=>finalizeMigration(discovery,reserved().binding,r))}]
  ];
 }
-for(const [name,fn] of cases({recordSubmission,recordApproval,prepareMigration,finalizeMigration},assert)) test(name,fn);
+for(const [name,fn] of cases({recordSubmission,reopenInnovation,recordInnovationDecision,recordApproval,prepareMigration,finalizeMigration},assert)) test(name,fn);
