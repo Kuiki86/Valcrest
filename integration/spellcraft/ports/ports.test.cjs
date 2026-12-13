@@ -68,7 +68,8 @@ test('D03 preserves compatible rank III or higher, official visuals, no rewards 
  }
 });
 test('incompatible, excessive, active, stale, unauthenticated and CAS conflicts roll back',async()=>{
- for(const change of [x=>x.approval.compatible=false,x=>x.approval.activeEffects=true,x=>x.save.spellcraft.experimental.trial.rank=5,
+ for(const change of [x=>delete x.deployment,x=>x.deployment.status='prototype',x=>x.deployment.verified=false,
+  x=>x.deployment.digest='different',x=>x.deployment.catalogRevision='old',x=>x.approval.compatible=false,x=>x.approval.activeEffects=true,x=>x.save.spellcraft.experimental.trial.rank=5,
   x=>x.approval.officialDigest='changed',x=>x.revision++,x=>x.approval.ownerId='other']){
   const ctx=hostContext();ctx.save.combat=null;change(ctx);const before=structuredClone(ctx.save);
   await A.rejects(createHost(services(ctx)).transact('hero',q));A.deepEqual(ctx.save,before);

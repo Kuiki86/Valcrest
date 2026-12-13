@@ -249,3 +249,9 @@ Alle acht Disziplinen erhalten interaktive Werkstätten. Mehrere Aufgaben nutzen
 Langfristig lassen sich die Werkstätten frei kombinieren. Spielende entwerfen eigene Konstruktionen und Versuchsanordnungen, führen disziplinübergreifende Experimente durch und speichern selbst entwickelte Lösungen. Forschungsaufträge ermöglichen mehrere gültige Lösungswege. Erfolgreiche Erkenntnisse fließen in Zauber, Herstellung und Spielwelt ein.
 
 Für beide Ausbaustufen gelten die Entscheidungen 19 bis 24 sowie die verbindlichen Gestaltungsregeln. Jedes grafische Element erfüllt eine erkennbare spielmechanische Funktion. Die Figuren vermitteln fachlich geprüftes Wissen in der Sprache Valcrests.
+
+## 26 · Widerruf persönlicher Entdeckungen
+
+Am 13.12.2026 wurde Variante C gewählt. Jeder Widerruf sperrt neue Einsätze. Bereits aktive Wirkungen laufen regulär aus. Bei Exploits, kritischen Fehlern oder Sicherheitsrisiken enden die betroffenen Wirkungen sofort. Es gibt keine Rückerstattung. Beiträge anderer Quellen bleiben erhalten.
+
+Die wirkungsabhängigen Simulationspflichten aus 26a und der Hostvertrag für D04 sind im [Schnittstellenvertrag](ports/CONTRACT.md) beschrieben.

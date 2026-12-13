@@ -31,7 +31,8 @@ function run(state,binding,action,random){
   targets.every(k=>id(k)&&state.actors[k]?.hp>0&&dist(a.position,state.actors[k].position)<=action.range&&
    !state.arena.protected.some(pos=>dist(pos,state.actors[k].position)===0)&&
    !require('../valcrest_spellcraft_work/nullzone_engine').contains(state,state.actors[k].position)),'BAD_TARGET');
- const h={authorized:true,effectId},q={id:requestId,expectedRevision:state.revision,actorId,spellId:effectId,rank,hostCheck:h};
+ const originKey=catalog.hash([actorId,binding.discoveryId]);
+ const h={authorized:true,effectId,originKey},q={id:requestId,expectedRevision:state.revision,actorId,spellId:effectId,rank,hostCheck:h};
  if(p.family==='elementShield'){
   ok(targets.length===1&&targets[0]===actorId,'SELF_ONLY');
   delete q.hostCheck;
@@ -62,6 +63,11 @@ function run(state,binding,action,random){
  }
  const result=fusion.cast(input,q);
  ok(result.ok&&!result.replayed,result.code||'DUPLICATE_CAST');
+ if(p.family==='elementShield')result.state.actors[actorId].elementShield.originKey=originKey;
+ if(p.condition){
+  const status=result.state.creatureStatuses?.[q.targetId]?.[p.condition];
+  if(status?.castId===requestId&&status.sourceId===actorId&&status.spellId===effectId)status.originKey=originKey;
+ }
  result.state.actors[actorId].progress=structuredClone(a.progress);
  result.state.actors[actorId].learnedFusions=structuredClone(a.learnedFusions);
  return result;

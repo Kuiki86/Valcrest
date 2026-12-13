@@ -1,6 +1,6 @@
-# Spellcraft 1.7.20 · Vertrag für Discovery #143
+# Spellcraft 1.7.21 · Vertrag für Discovery #143
 
-Stand 13.12.2026. Nur im Entwurf #142. Gemeinsame Prüfung mit Discovery 91850df27f0cdb52b449389b6b28f353c1f2605b, Spellcraft-Basis fc8a18cddf74eaec6d35b22a75cf900a36729994 und Host c46ab8b9432612ee90de8580d900cd48de08b3a7. [Beispiel](example.json) enthält einen Auszug und eine echte Messung auf einem Testzustand.
+Stand 13.12.2026. Nur im Entwurf #142. Gemeinsame Prüfung mit Discovery 4518b3dded53d6bc8e9e5fdeb59a79893d50532a, Spellcraft-Basis fc8a18cddf74eaec6d35b22a75cf900a36729994 und Host c46ab8b9432612ee90de8580d900cd48de08b3a7. [Beispiel](example.json) enthält einen Auszug und eine echte Messung auf einem Testzustand.
 
 ## Zuständigkeiten
 
@@ -46,7 +46,7 @@ balanceCompare({sample,references,policy,approvedVersion,registry,evaluateBalanc
 
 host.js exportiert researchEvidence(record,binding) und createHost({authenticate,read,commit,authorizeExperimentalUse,random}). Die Forschung prüft Entdecker, Ziel, Wirkung, Abschluss-ID und Revisionen sowie Seed und höchste Hilfestufe 0–3. Die vorhandenen Übungen weigh, mirror und nodeRead werden bei übergebener Übung nachgerechnet. Der Host muss den Abschluss und die Zuordnung von Seed und Aufgabe belegen. Keine XP-Vergabe durch diesen Adapter.
 
-transact(session,{requestId,discoveryId,expectedRevision,kind}) akzeptiert ausschließlich cast oder migrate. authenticate(session) liefert die Figuren-ID. read(actorId,discoveryId,requestId) liefert eine konsistente Kopie mit save, actorId, epoch, revision und je nach Pfad binding, bindingDigest, research, action, securityVerified, authorization oder approval. Nur serverseitig verifizierte Profile, Nachweise und Freigaben verwenden. Der Digest prüft auf Veränderung, er ist keine Signatur. authorizeExperimentalUse stammt aus experimental.mjs und wird bei jedem neuen Versuch nach der Sicherheitsprüfung aufgerufen. random(sides) ist die Würfelquelle des Hosts.
+transact(session,{requestId,discoveryId,expectedRevision,kind}) akzeptiert ausschließlich cast, migrate oder revoke. authenticate(session) liefert die Figuren-ID. read(actorId,discoveryId,requestId) liefert eine konsistente Kopie mit save, actorId, epoch, revision und je nach Pfad binding, bindingDigest, research, action, securityVerified, authorization, approval, deployment oder revocation. Nur serverseitig verifizierte Profile, Nachweise und Freigaben verwenden. Der Digest prüft auf Veränderung, er ist keine Signatur. authorizeExperimentalUse stammt aus experimental.mjs und wird bei jedem neuen Versuch nach der Sicherheitsprüfung aufgerufen. random(sides) ist die Würfelquelle des Hosts.
 
 commit({actorId,epoch,expectedRevision,revision,save,key}) muss Berechtigungsstand und Spielstand atomar vergleichen, beim Erfolg die ganze Kopie einschließlich Kampf-Outbox und Quittung speichern und true liefern. Bei Widerruf, bearbeitetem Profil oder neuen Regeln muss sich epoch ändern. Ein Replay liefert nur die bisherige Quittung. Gleichzeitige Aufrufe dürfen nur einmal speichern. Die vorhandene Spielseite liefert diesen Serververtrag noch nicht. save.combat benötigt die autorisierte Spellcraft-Kampfprojektion. Kein direktes Überschreiben des nativen Kampfformats. Keine zusätzliche Spielstanddatenbank.
 
@@ -65,19 +65,30 @@ node integration/spellcraft/ports/host.contract.cjs .
 
 Die letzten beiden Prüfungen laufen auch automatisch in verify.sh, wenn die jeweiligen Nachbarverzeichnisse vorliegen. Für die Integrationstests wird ein vollständiges Testverzeichnis benötigt. Der Positivtest der Freigabe verwendet ausdrücklich eine simulierte vollständige Registry und simulierte Sicherheitsprüfung.
 
+Für D03/A liefert der Host zusätzlich deployment mit verified=true und status=implemented. kind, id, maxRank, catalogRevision und digest müssen zur konkreten Fusion im aktuellen Katalog passen. approval.officialDigest muss denselben Digest enthalten. Ein lokaler Prototyp genügt nicht. Der Vertragstest verwendet eine künstliche Hostbestätigung und prüft recordApproval → prepareMigration → transact → finalizeMigration sowie die Wiederholung.
+
+## Entscheidung 26 · Widerruf (C, D04)
+
+Der Host erhöht epoch und ruft transact mit kind=revoke sofort oder beim Laden vor Fortschreibung des Spielstands auf. Nur read liefert revocation mit verified=true, actorId, discoveryId, profileId, discoveryRevision, epoch, requestId und reason. Die Zuordnung muss zum persönlichen Eintrag und Auftrag passen. Der Client bestimmt keinen Schweregrad.
+
+- routine und stale sperren neue Einsätze. Laufende Wirkungen enden regulär.
+- exploit, critical-bug und security beenden zusätzlich die betroffenen Wirkungen sofort. Eine spätere Eskalation benötigt einen neuen Auftrag. Bereits verbrauchte Ressourcen und eingetretene Schäden bleiben unverändert.
+
+Der Adapter kennzeichnet die Herkunft anhand von Figur und Entdeckung. Die bestehenden Engines entfernen zugeordnete Schilde, Zustände und Beiträge zu Vitalität und Korrosion. Fremde Anteile behalten ihre Restlaufzeit. Ohne Herkunftskennung lassen sich Altdaten nicht zuverlässig zuordnen. Vor der produktiven Übernahme müssen solche Bestände gesondert geprüft werden. Der Host speichert Widerruf, Kampfänderung, Ereignisse und Quittung gemeinsam.
+
 ## Offene Spielentscheidungen
 
-1. Neue Nutzungen sind nach Widerruf gesperrt. Ob bereits laufende Effekte regulär auslaufen oder sofort enden, entscheidet die Spielleitung. Dieser Adapter entfernt sie nicht eigenmächtig.
-2. Inkompatible Meisterschaft oder Rang oberhalb des offiziellen Limits bleibt bis zur Entscheidung vollständig erhalten. Keine Umwandlung, Kürzung oder Entschädigung ohne Beschluss.
+27. Inkompatible Meisterschaft oder Rang oberhalb des offiziellen Limits bleibt bis zur Entscheidung vollständig erhalten. Keine Umwandlung, Kürzung oder Entschädigung ohne Beschluss.
 
 ## Testprotokoll · 13.12.2026
 
 | Prüfung | Ergebnis |
 |---|---|
 | verify.sh in gemeinsamer Arbeitskopie | Bestanden, 1.250 Spellcraft-, 35 Forschungs- und 20 Hextech-Gruppen sowie 66 zusätzliche Fusionsprüfungen |
+| revoke.test.cjs | 13/13 bestanden, darunter Eskalation, gemischte Quellen und Ablaufzeiten |
 | ports.test.cjs | 18/18 bestanden, einschließlich aller 25 typisierten Profile, Rollen, deterministischer Seeds, Abbruch, Übernahme und Sichtfilter |
-| discovery.contract.mjs gegen #143 | 32/32 bestanden, einschließlich Ablehnung veralteter oder fremder Berechtigungen und konkurrierender Schreibvorgänge |
-| Discovery-Gesamtlauf unter Node 24 | 154/154 bestanden, einschließlich beider Vorschlagspfade |
+| discovery.contract.mjs gegen #143 | 34/34 bestanden, einschließlich Ablehnung veralteter oder fremder Berechtigungen und konkurrierender Schreibvorgänge |
+| Discovery-Gesamtlauf unter Node 24 | 195/195 bestanden, einschließlich beider Vorschlagspfade |
 | host.contract.cjs | Bestanden für Gosse, Novize und Knappe, je ein frisch vom Host erzeugter Spielstand vor und während des Kampfes |
 | DM- und Kampfbrückentests | 12 DM-Skripte und combat-host-bridge.cjs bestanden |
 | Wirkungsabhängige Matrix | 16 von 25 Profilen im lokalen Test vollständig. Bei neun bleiben Boss- oder Umweltfälle offen |

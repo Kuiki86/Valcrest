@@ -32,9 +32,11 @@ function corrode(state,r){
   const a=s.equipment?.[q.objectId],h=q.hostCheck;
   ok(id(q.objectId)&&a?.ownerId===q.targetId&&a?.durability>0&&sources.includes(q.source)&&
     h?.authorized===true&&h.exposureConfirmed===true&&h.objectId===q.objectId,'INVALID_EXPOSURE');
+  const prior=a.corrosion;
   a.corrosion={level:Math.min(cfg.cap,(a.corrosion?.level??0)+1),remaining:cfg.rounds,source:q.source};
+  require('./effect_sources').corrosion(prior,a.corrosion,h.originKey);
   emit('corrosion.applied',{objectId:q.objectId,targetId:q.targetId,sourceKind:q.source,rank:a.corrosion.level,duration:cfg.rounds,hidden:!a.visible});
-  return {...a.corrosion};
+  return {source:q.source,level:a.corrosion.level,remaining:a.corrosion.remaining};
  });
 }
 function loss(a){
@@ -47,6 +49,7 @@ function tick(s,emit){
   if(!a.corrosion)continue;
   const context={targetId:a.ownerId,sourceKind:a.corrosion.source,abilityId:'corrosion'};
   wear(s,key,loss(a),context,emit);
+  for(const t of a.corrosion.timers??[])t.remaining=Math.max(0,t.remaining-1);
   if(--a.corrosion.remaining===0){
    delete a.corrosion;
    emit('corrosion.ended',{...context,objectId:key,hidden:!a.visible});

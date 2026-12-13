@@ -28,6 +28,7 @@ function hostContext(){
  const official=catalog.spellSnapshot().entries.find(x=>x.id===effect);
  const save={hero:{gold:8,xp:17},spells:[],worldTime:12,combat,spellcraft:{revision:1,experimental:{trial:exp},learnedFusions:[],progress:{fusionMastery:{}}}};
  return {save,actorId:'hero',revision:7,epoch:1,securityVerified:true,binding,bindingDigest:hash(binding),action,
+  deployment:{verified:true,status:'implemented',kind:official.kind,id:effect,maxRank:official.maxRank,catalogRevision:revision,digest:hash(official)},
   approval:{...plan,...exp,confirmed:true,compatible:true,activeEffects:false,effectId:effect,officialDigest:hash(official)},
   research:{...plan,confirmed:true,success:true,actorId:'hero',effectId:effect,seed:9,helpLevel:1,revision:8,completionId:'c1',
    learningGoal:'lever',trial:'weigh',stage:0,answer:4}};

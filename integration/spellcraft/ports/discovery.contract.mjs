@@ -170,3 +170,37 @@ test('26a / unsupported, tampered, stale and selectively deleted receipts cannot
  A.throws(()=>simulationPlanner.assess(b,[7],[{...subset[0],effectId:'gewitter'}]));
  A.equal(simulationPlanner.assess(b,[7],[{...subset[0],status:'fail'}]).status,'failed');
 });
+test('D04 / a verified host order blocks casts and cleans up only when critical',async()=>{
+ const {ctx,api}=experiment();
+ await api.transact('hero',request);
+ const paid=ctx.save.combat.actors.hero.mana;
+ async function revoke(reason,requestId){
+  ctx.epoch++;
+  ctx.revocation={verified:true,actorId:'hero',discoveryId:'trial',epoch:ctx.epoch,profileId:'experiment1',discoveryRevision:3,reason,requestId};
+  return api.transact('hero',{...request,kind:'revoke',requestId,expectedRevision:ctx.revision});
+ }
+ await revoke('routine','hold');
+ A.ok(ctx.save.combat.vitality.hero);
+ await A.rejects(api.transact('hero',{...request,requestId:'next',expectedRevision:ctx.revision}),/PERSONAL_ACCESS_REVOKED/);
+ await revoke('exploit','end');
+ A.deepEqual(ctx.save.combat.vitality,{});
+ A.equal(ctx.save.combat.actors.hero.mana,paid);
+});
+test('Discovery W11 approval, deployed digest, one migration and receipt projection',async()=>{
+ const {recordApproval,prepareMigration,finalizeMigration}=await load('integration');
+ const ctx=hostContext();ctx.save.combat=null;
+ const official=ctx.deployment,approval=ctx.approval;
+ const experimental={...ctx.save.spellcraft.experimental.trial,discoveryId:'trial'};
+ const decision={...approval,action:'approve',decisionId:'review',experimentalRevision:3};
+ const discovery=recordApproval({stage:'submitted',id:'trial',ownerId:'hero',revision:3},
+  {expectedRevision:3,developerDecision:decision,official});
+ const context={actorId:'hero',catalogRevision:c.revision,saveRevision:7,inCombat:false,requestId:'migration1'};
+ const input={discovery,experimental,official,approval,context};
+ A.equal(prepareMigration({...input,official:{...official,status:'prototype'}}).status,'blocked');
+ const prepared=prepareMigration(input);A.equal(prepared.status,'ready');
+ const api=host.createHost(services(ctx)),result=await api.transact('hero',prepared.request);
+ const done=finalizeMigration(discovery,prepared.binding,result);
+ A.equal(done.status,'integrated');A.equal(done.discovery.integrationReceipt.rank,3);
+ A.equal(finalizeMigration(done.discovery,prepared.binding,await api.transact('hero',prepared.request)).status,'replayed');
+ A.deepEqual(ctx.save.spellcraft.learnedFusions,[effect]);
+});

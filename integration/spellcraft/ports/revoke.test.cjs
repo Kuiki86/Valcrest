@@ -1,0 +1,108 @@
+'use strict';
+const test=require('node:test'),A=require('node:assert/strict');
+const {hostContext,services,fixture,effect}=require('./fixtures.cjs');
+const {createHost}=require('./host'),{run}=require('./runtime');
+const cast=require('../valcrest_spellcraft_work/cast_engine'),equipment=require('../valcrest_spellcraft_work/equipment_engine');
+function active(key,rank=1){
+ const ctx=hostContext(),{state,binding,action}=fixture(key,rank);
+ const result=run(state,binding,action,()=>2);
+ ctx.save.combat=JSON.parse(JSON.stringify(result.state));
+ return ctx;
+}
+function revoke(ctx,reason,requestId='stop'){
+ ctx.revocation={verified:true,actorId:'hero',discoveryId:'trial',epoch:ctx.epoch,profileId:'experiment1',discoveryRevision:3,reason,requestId};
+ return {kind:'revoke',expectedRevision:ctx.revision,requestId,discoveryId:'trial'};
+}
+function round(ctx){
+ const x=cast.advanceRound(ctx.save.combat,{id:'t'+ctx.save.combat.revision,expectedRevision:ctx.save.combat.revision});
+ A.ok(x.ok,x.code);ctx.save.combat=x.state;
+}
+const shield='pair:arkanschild:funke',acid='pair:015:giftklinge';
+for(const reason of ['routine','stale'])test(reason+' blocks new uses and preserves natural expiry',async()=>{
+ const x=active(shield),api=createHost(services(x)),before=structuredClone(x.save.combat);
+ const q=revoke(x,reason);
+ A.equal((await api.transact('hero',q)).receipt.ended,0);
+ A.deepEqual(x.save.combat,before);
+ await A.rejects(api.transact('hero',{...q,expectedRevision:8,kind:'cast',requestId:'another'}),/PERSONAL_ACCESS_REVOKED/);
+ round(x);A.equal(x.save.combat.actors.hero.elementShield.remaining,1);
+ round(x);A.ok(!x.save.combat.actors.hero.elementShield);
+});
+for(const [key,reason,expected] of [[shield,'exploit',1],[effect,'security',2],['feuersturm','critical-bug',1],[acid,'exploit',1]]){
+ test(reason+' terminates '+key+' once without refund',async()=>{
+  const x=active(key),api=createHost(services(x)),q=revoke(x,reason);
+  const old=x.save.combat;
+  const receipt=(await api.transact('hero',q)).receipt;
+  A.equal(receipt.ended,expected);
+  const after=x.save.combat;
+  A.equal(after.actors.hero.mana,old.actors.hero.mana);A.equal(after.actors.hero.actions,old.actors.hero.actions);
+  A.deepEqual(x.save.hero,{xp:17,gold:8});A.equal(x.save.worldTime,12);
+  A.equal(x.save.spellcraft.experimental.trial.rank,3);
+  A.ok(!after.actors.hero.elementShield&&!after.vitality?.hero&&!after.vitality?.foe&&!after.creatureStatuses?.foe&&!after.equipment.mail.corrosion);
+  if(key===effect)A.equal(after.actors.hero.maxHp,150);
+  if(key==='feuersturm')A.equal(after.actors.foe.hp,old.actors.foe.hp);
+  const saved=structuredClone(x.save);
+  A.ok((await api.transact('hero',q)).replayed);A.deepEqual(x.save,saved);
+  A.ok(!JSON.stringify(after.outbox).includes('originKey'));
+  round(x);
+ });
+}
+test('ordinary revocation can escalate before expiry',async()=>{
+ const x=active(effect),api=createHost(services(x));
+ await api.transact('hero',revoke(x,'routine'));
+ A.ok(x.save.combat.vitality.hero);x.epoch++;
+ const res=await api.transact('hero',revoke(x,'security','urgent'));
+ A.equal(res.receipt.ended,2);
+});
+test('unrelated refresh and hero from a different discovery survive',async()=>{
+ const x=active(effect,3),y=fixture(effect);
+ y.binding.discoveryId='independent';y.action.requestId='fresh';y.action.revision=x.save.combat.revision;
+ x.save.combat=run(x.save.combat,y.binding,y.action,()=>1).state;
+ const out=await createHost(services(x)).transact('hero',revoke(x,'security'));
+ A.equal(out.receipt.adjusted,2);
+ A.equal(x.save.combat.vitality.hero.rank,1);
+ A.equal(x.save.combat.actors.hero.maxHp,155);
+ A.equal(x.save.combat.vitality.hero.pool,38);
+});
+test('independent shield on same caster remains intact',async()=>{
+ const x=active(shield),y=fixture(shield);
+ y.binding.discoveryId='second';y.action.requestId='new';y.action.revision=x.save.combat.revision;
+ x.save.combat=run(x.save.combat,y.binding,y.action,()=>1).state;
+ const out=await createHost(services(x)).transact('hero',revoke(x,'critical-bug'));
+ A.equal(out.receipt.ended,0);A.equal(x.save.combat.actors.hero.elementShield.id,'new');
+});
+test('alchemy layer and durability loss survive critical revocation',async()=>{
+ const x=active(acid);round(x);
+ const v=equipment.corrode(x.save.combat,{id:'other',expectedRevision:x.save.combat.revision,objectId:'mail',targetId:'foe',source:'alchemy',
+  hostCheck:{authorized:true,exposureConfirmed:true,objectId:'mail'}});
+ A.ok(v.ok,v.code);x.save.combat=v.state;
+ const result=await createHost(services(x)).transact('hero',revoke(x,'security'));
+ A.equal(result.receipt.adjusted,1);
+ const item=x.save.combat.equipment.mail;
+ A.equal(item.durability,98);A.equal(item.corrosion.source,'alchemy');A.equal(item.corrosion.level,1);
+});
+test('no client severity, stale order, foreign actor or partial commit',async()=>{
+ for(const bad of [{verified:false},{actorId:'other'},{reason:'other'},{epoch:0},{profileId:'other'},{discoveryRevision:4}]){
+  const x=active(shield),before=structuredClone(x.save),api=createHost(services(x)),q=revoke(x,'routine');
+  Object.assign(x.revocation,bad);await A.rejects(api.transact('hero',q));
+  A.deepEqual(x.save,before);
+ }
+ const x=active(shield),before=structuredClone(x.save),api=createHost({...services(x),commit:async()=>false}),q=revoke(x,'security');
+ await A.rejects(api.transact('hero',{...q,reason:'security'}),/INVALID_REQUEST/);
+ await A.rejects(api.transact('hero',q),/CAS_CONFLICT/);A.deepEqual(x.save,before);
+});
+test('critical cleanup also retracts timer refresh at the corrosion cap',async()=>{
+ const x=hostContext(),y=fixture(acid);
+ y.state.equipment.mail.corrosion={level:5,remaining:1,source:'alchemy'};
+ x.save.combat=run(y.state,y.binding,y.action,()=>1).state;
+ A.equal(x.save.combat.equipment.mail.corrosion.remaining,3);
+ await createHost(services(x)).transact('hero',revoke(x,'critical-bug'));
+ const c=x.save.combat.equipment.mail.corrosion;
+ A.equal(c.remaining,1);A.equal(c.level,5);A.equal(c.source,'alchemy');
+ round(x);A.ok(!x.save.combat.equipment.mail.corrosion);
+});
+test('revocation works without an active combat',async()=>{
+ const x=hostContext();x.save.combat=null;
+ const result=await createHost(services(x)).transact('hero',revoke(x,'exploit'));
+ A.equal(result.receipt.ended,0);A.equal(x.save.combat,null);
+ A.equal(x.save.spellcraft.experimental.trial.revocation.critical,true);
+});

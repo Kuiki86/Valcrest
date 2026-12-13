@@ -1,8 +1,10 @@
-# Valcrest Spellcraft · Wellen 1–7 · 1.7.20
+# Valcrest Spellcraft · Wellen 1–7 · 1.7.21
 
 Dieser Ordner ist der gemeinsame Arbeitsstand für die sieben Wellen. Die produktive Seite lädt ihn derzeit nicht. Alle weiteren Änderungen gehören in denselben Entwurfs-PR. Die älteren Versionsdokumente beschreiben den damaligen Stand.
 
 ## Aktueller Stand
+
+[Entscheidung 26 · Widerruf](ports/CONTRACT.md#entscheidung-26--widerruf-c-d04) sperrt neue Einsätze. Bei kritischen Gründen beendet der Host zusätzlich die betroffenen laufenden Wirkungen. Die offizielle Übernahme erfordert eine verifizierte Implementierung.
 
 [Entscheidung 26a · Wirkungsabhängige Simulation](ports/CONTRACT.md#entscheidung-26a) ergänzt Welle 7. Der Host prüft bei jedem experimentellen Einsatz die Pflichtfälle des aktuellen Profils. Boss und Umwelt sind nur bei zutreffender Mechanik erforderlich.
 

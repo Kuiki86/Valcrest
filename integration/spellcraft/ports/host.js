@@ -26,7 +26,7 @@ function researchEvidence(record,b){
  return freeze({completionId,actorId,learningGoal,effectId,seed,helpLevel,discoveryId,discoveryRevision,
   catalogRevision:revision,researchRevision:record.revision,success:true});
 }
-function official(save,actorId,key,approval){
+function official(save,actorId,key,approval,deployment){
  const a=save.spellcraft,owned=a?.experimental;
  const e=Object.hasOwn(owned??{},key)?owned[key]:null;
  ok(!save.combat,'MIGRATION_OUTSIDE_COMBAT_REQUIRED');
@@ -34,7 +34,11 @@ function official(save,actorId,key,approval){
   approval.confirmed===true&&approval.discoveryRevision===e.discoveryRevision&&approval.profileId===e.profileId&&
   approval.catalogRevision===revision&&approval.compatible===true&&approval.activeEffects===false,'MIGRATION_REVIEW_REQUIRED');
  const target=catalog.spellSnapshot().entries.find(p=>p.id===approval.effectId);
- ok(target?.kind==='fusion'&&target.status==='prototype'&&approval.officialDigest===hash(target)&&
+ ok(target?.kind==='fusion'&&deployment?.verified===true&&deployment.status==='implemented'&&
+  deployment.kind===target.kind&&deployment.id===target.id&&deployment.maxRank===target.maxRank&&
+  deployment.catalogRevision===revision&&deployment.digest===hash(target)&&approval.officialDigest===deployment.digest,
+  'OFFICIAL_DEPLOYMENT_REQUIRED');
+ ok(
   int(e.rank,1,target.maxRank)&&int(a.revision)&&Array.isArray(a.learnedFusions),'INCOMPATIBLE_MASTERY');
  const levels=a.progress.fusionMastery,k=target.id,old=levels[k]??0;
  ok(int(old,0,target.maxRank)&&a.learnedFusions.includes(k)===(old>0),'INVALID_OFFICIAL_PROGRESS');
@@ -48,7 +52,7 @@ function createHost({authenticate,read,commit,authorizeExperimentalUse,random,si
  async function transact(session,request){
   const q=structuredClone(request),actorId=await authenticate(session);
   ok(id(actorId)&&id(q?.requestId)&&id(q.discoveryId)&&int(q.expectedRevision)&&
-   ['cast','migrate'].includes(q.kind)&&Object.keys(q).every(k=>['requestId','discoveryId','expectedRevision','kind'].includes(k)),'INVALID_REQUEST');
+   ['cast','migrate','revoke'].includes(q.kind)&&Object.keys(q).every(k=>['requestId','discoveryId','expectedRevision','kind'].includes(k)),'INVALID_REQUEST');
   const key=hash([actorId,q.requestId]),digest=hash([actorId,q.kind,q.discoveryId,q.expectedRevision]);
   const ctx=await read(actorId,q.discoveryId,q.requestId);
   ok(ctx?.actorId===actorId&&int(ctx.epoch)&&int(ctx.revision),'UNAUTHENTICATED');
@@ -56,11 +60,14 @@ function createHost({authenticate,read,commit,authorizeExperimentalUse,random,si
   if(prior){ok(prior.digest===digest,'REQUEST_REUSED');return {replayed:true,receipt:structuredClone(prior)};}
   ok(ctx.revision===q.expectedRevision&&int(ctx.revision+1),'STALE_REVISION');
   const receipt={digest,revision:ctx.revision+1,kind:q.kind};
-  if(q.kind==='migrate'){
-   Object.assign(receipt,official(save,actorId,q.discoveryId,ctx.approval));
+  if(q.kind==='revoke'){
+   Object.assign(receipt,require('./revocation').apply(save,actorId,q,ctx));
+  }else if(q.kind==='migrate'){
+   Object.assign(receipt,official(save,actorId,q.discoveryId,ctx.approval,ctx.deployment));
   }else{
    const {binding:b,authorization:auth,action}=ctx;
    const e=save.spellcraft?.experimental?.[q.discoveryId];
+   ok(e&&!e.revocation,'PERSONAL_ACCESS_REVOKED');
    ok(ctx.securityVerified===true&&auth?.registry?.complete===true&&auth.registry.sourceRevision===revision&&
     auth.revoked===false&&auth.state?.ownerId===actorId&&auth.state.id===q.discoveryId&&
     auth.state.catalogRevision===revision&&int(auth.state.revision)&&b?.actorId===actorId&&b.discoveryId===q.discoveryId&&
