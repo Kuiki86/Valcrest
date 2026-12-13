@@ -1,0 +1,67 @@
+# Discovery & Innovation 1.0 – Abnahme und Integrationsauftrag
+Stand 13.12.2026. PR #143 ist der isolierte Entwicklungsstand, PR #142 Spellcraft 1.7.21 (abfc782d0b4754ee99ab774a6f098244e45a1ec8) ist der geprüfte Gegenstand des Schnittstellenabgleichs. Kein Merge, keine Live-Freigabe.
+
+## Verbindliche Entscheidungen
+D01/B persönliche experimentelle Nutzung nach Prüfungen; D02/B Implementation und Innovation getrennt; D03/A kompatible Meisterschaft erhalten; D04/C normales Auslaufen bzw. kritische Beendigung; D05/A überschüssige Meisterschaft reservieren. Hauptschule vor vorhandener Schulgrafik; bestehende Lehrmeister, sekundäre Schulen; gemeinsamer Kernpaar-Katalog mit mehreren Wirkungen. Keine neue Engine oder zweite Progress-/Save-Datenbank. Entscheidung 26a aus Spellcraft: nur nachgewiesen nicht anwendbare Szenarien auslassen; technische Fehler bleiben offen.
+
+## Lokale Module und Abnahme
+| Modul | Testfälle |
+|---|---:|
+| Registry | 19 |
+| Discovery, Fragen, Qualität, Neuheit | 34 |
+| Balance und Simulation | 18 |
+| Experiment | 27 |
+| Inventorum | 27 |
+| Proposal | 26 |
+| Outbox | 17 |
+| Revocation | 33 |
+| Mastery | 42 |
+| Integration einschließlich Innovation-Entscheid/erneuter Prüfung | 58 |
+| Workflow und Host-CAS-Vertrag | 29 |
+| GitHub-Transport/Worker | 23 |
+| Spellcraft-Revocation-Bridge | 17 |
+| UI-DOM-Vertrag (23 Assertions) | 1 |
+| Gesamt | 371 |
+
+Alle 371 Fälle wurden anhand der jeweiligen aktuellen Git-Quelltexte in einer isolierten JS-Umgebung in Gruppen erfolgreich ausgeführt (Module durch explizites Laden der Exporte, kein echter Node-Runner und keine Host-/Netzwerkfreigabe). Der DOM-Vertrag ist ein simulierter DOM-Test, kein Browserlauf. Node/CI/Chromium und gemeinsame Host-Regressionsprüfung dieses Stands sind offen. Spellcraft dokumentiert frühere 34 gemeinsame Schnittstellentests gegen einen älteren Discovery-Stand und 16/25 lokal vollständig simulierte Profile; dies ist kein Nachweis der aktuellen Integration. Die 85-Punkte-Schwelle und Vergleichsgrenzen sind vorläufige Implementierungsvorgaben, keine produktiv abgenommene Spielbalance.
+
+## Start und Prüfung
+Aus der Repository-Wurzel:
+```bash
+node --test integration/discovery/*.test.mjs
+python3 -m http.server 8765
+```
+Danach http://127.0.0.1:8765/integration/discovery/prototype.html öffnen. Der Prototyp enthält absichtlich nur synthetische Register und Beispielnachweise. Neue/überarbeitete Ideen erhalten keine bestandenen Fake-Nachweise. Admin-Beispielaktionen haben keinen externen Seiteneffekt. Kein localStorage, keine Serververbindung, keine GitHub-Token. 
+Optional echter Browserlauf (Python Playwright + Chromium erforderlich):
+```bash
+python3 integration/discovery/verify_browser.py
+```
+Gemeinsame Arbeitskopie mit #142 und #143, erst nach dokumentierter Vorgängerreihenfolge:
+```bash
+bash integration/spellcraft/verify.sh
+node --test integration/discovery/*.test.mjs
+node integration/spellcraft/ports/discovery.contract.mjs integration/discovery
+node integration/spellcraft/ports/host.contract.cjs .
+```
+
+## Produktions-Gates (alle zwingend)
+| Gate | Aufgabe / Akzeptanz |
+|---|---|
+| G1 Katalog | Vollständiges autoritatives Capability-/Spell-/School-Register; eindeutige Wirkung/Profilrevision; keine Prototyp-Umetikettierung. 207 lokale Einträge sind nicht automatisch vollständig typisiert. |
+| G2 Speicherung | Host authentifiziert getrennt Principal/Charakter, liest konsistent, CAS auf Save-Revision und Autorisierungs-Epoch; atomar Discovery, Quittung, Entitlement, Outbox und privaten Dedupe-Index speichern. Kein zweiter Fortschrittsstore. Replays an Principal/Owner/Request binden; Client übergibt keine Beweise. |
+| G3 Spielintegration | Werkstätten, DM, native UI und reale Charakterdaten anbinden; bestehende Proben/Kosten/Meisterschaft/Chronik verwenden. Keine Fake-Scores; konkrete Schul-/Asset-IDs; Filter auf Sichtwissen. |
+| G4 Experiment | Aktuelle vollständige Pflichtsimulationsmatrix, fachliche Bewertung, bestätigtes Profil, technische Host-Prüfung; Default Feature deaktiviert. Spellcraft deckt lokal nur 16/25 typisierte Profile vollständig ab; übrige Fälle bleiben blockiert. |
+| G5 D04 | Bestehenden Spellcraft revoke-Port nutzen. Provenance pro Besitzer/Entdeckung/Profil/Revision und Instanz verifizieren. Aktueller Port verwendet Actor+Discovery-Key und nur bestimmte Kampfeffekte; bei geteilter Herkunft oder fehlender Engine-Abdeckung blockieren. Post-Cleanup-Inventar, nicht bloß aggregierte Zähler, erforderlich. Welt-/Save-Reload-Effekte und andere Familien prüfen. |
+| G6 D05 | Spellcraft 1.7.21 lehnt überschüssigen Rang noch ab. Gemeinsame Host-Migration mit Reserve, originalem Fortschritt und masteryReceipt in einer Save-CAS-Transaktion erweitern; keine doppelte Progression. Teil-XP nur aus echten Skalen umrechnen. Nicht-Fusionsmigration noch anbinden. |
+| G7 GitHub | Serveronly GitHub App mit minimalem Issues-Schreibrecht, feste Repo-Allowlist. Echte Einwilligung, Freitext-Redaktion, Geheimwissenfilter, genaue öffentliche Nutzlast, Rate-Limit, unique index und exklusive Lease. Unklares Ergebnis nur nach autoritativem Marker-Abgleich erneut senden, niemals nach bloßem negativen Suchtreffer. Transport ist implementiert aber nicht konfiguriert oder live aufgerufen. |
+| G8 Admin | Produktive Admin-Rolle, erlaubte Zielcharaktere, revisionsgebundene Entscheidungen/Deployment, Audit; Innovation-Annahme nur Entwicklung, nach verifizierter Bereitstellung erneute komplette Prüfung. Kein direkter Cast aus Admin-Entscheidung. |
+| G9 Release | Aktuellen Main und Vorgänger-PRs prüfen, Konflikte lösen, gemeinsame Node-/Host-/Browserregression, Migration echter anonymisierter Bestands-Saves, Feature-Flag kontrolliert aktivieren. Keine Main-Änderung in #143. |
+
+## Neue öffentliche Schnittstellen
+workflow.mjs: advanceDiscovery / inspectDiscovery / createDiscoveryService({authenticate,read,commit}). Command: type,requestId,discoveryId,expectedSaveRevision,optional draft. Host read liefert principalId, actorId (Owner), adminAuthorized bei Admin, saveRevision, epoch, state, registry, serverseitig geprüfte Nachweise, priorReceipt. commit enthält actorId,principalId,epoch,expectedRevision,revision,state,receipt und ggf. outbox/privateBinding/entitlement. Belege nie aus Command. Idempotente Quittung und atomare unique constraints im Host zwingend.
+gateway.mjs: formatIssue, createIssueTransport({fetch,token}), deliverQueued({read,commit,authorize,transport},key,leaseId). authorize muss aktive exklusive Lease und den aktuellen unveränderten öffentlichen Payload unmittelbar vor Versand prüfen. Die Lease darf während eines Schreibversuchs nicht parallel erneut vergeben werden; nach Ablauf nur reconciliation. Kein automatischer Retry bei unklarem Resultat. Kein echter Token im Repository.
+integration.mjs: recordInnovationDecision / reopenInnovation: akzeptiertes Konzept bleibt nicht spielbar. Nach verifizierter neuer Katalogrevision und Implementierung aller Capabilities Entwurf neu prüfen; vorherigen Issue/Entscheid historisch erhalten, Belege invalidieren.
+spellcraft-bridge.mjs: prepareSpellcraftRevocation / verifySpellcraftRevocation, Abbildung balance→routine, critical-error→critical-bug, exploit→exploit. Authentifizierter Host erzeugt order, ruft vorhandenen transact({kind:'revoke'}) auf; vollständiges Nachinventar belegt Erfolg. Kein zweites Cleanup.
+
+## Abschlussdefinition
+Der isolierte Funktionsstand einschließlich UI-Prototyp und Transportcode ist implementiert. Die Produktions-Gates sind nicht erfüllt. PR #143 bleibt Draft, bis #142 und Host die genannten Gates erfüllen und gemeinsame Abnahme erfolgt. Kein Auto-Merge. 
