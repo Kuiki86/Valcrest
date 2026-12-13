@@ -60,6 +60,17 @@ function createIntegrationModule(){
   // Submission changes workflow, not ability content. Keep proof revision valid; host CAS uses save revision.
   return {status:"submitted",discovery:next};
  }
+ function reopenInnovation(discovery,{expectedRevision,registry,authorization}){
+  if(discovery?.stage!=="submitted"||discovery.submission?.category!=="innovation-proposal"||discovery.innovationDecision?.action!=="accept-development"||discovery.revision!==expectedRevision||!rev(expectedRevision))throw Error("innovation not accepted");
+  const a=authorization;
+  if(!a||a.confirmed!==true||a.ownerId!==discovery.ownerId||a.discoveryId!==discovery.id||a.discoveryRevision!==discovery.revision||a.decisionId!==discovery.innovationDecision.decisionId||a.catalogRevision!==registry?.sourceRevision||registry.complete!==true||registry.sourceRevision===discovery.catalogRevision||!id(registry.sourceRevision))throw Error("innovation deployment not verified");
+  const ops=discovery.draft?.profile?.operations;
+  if(!Array.isArray(ops)||!ops.length||!registry.checkCapabilities(ops.map(o=>o.capabilityId)).ready)throw Error("innovation capabilities missing");
+  const next=copy(discovery);next.innovationHistory=[...(next.innovationHistory??[]),{submission:next.submission,decision:next.innovationDecision,catalogRevision:next.catalogRevision,discoveryRevision:next.revision}];
+  next.revision++;next.catalogRevision=registry.sourceRevision;next.stage="candidate";next.researchEvidence=[];next.assessment=null;next.simulation=null;
+  delete next.balance;delete next.submission;delete next.innovationDecision;delete next.integrationApproval;
+  return next;
+ }
  function recordInnovationDecision(discovery,{expectedRevision,developerDecision}){
   if(discovery?.stage!=="submitted"||discovery.submission?.category!=="innovation-proposal"||discovery.revision!==expectedRevision||!rev(expectedRevision)||!id(discovery.id)||!id(discovery.ownerId))throw Error("innovation state");
   const d=developerDecision;
@@ -82,6 +93,6 @@ function createIntegrationModule(){
   }else next.integrationApproval=null;
   return next;
  }
- return {recordSubmission,recordInnovationDecision,recordApproval,prepareMigration,finalizeMigration};
+ return {recordSubmission,reopenInnovation,recordInnovationDecision,recordApproval,prepareMigration,finalizeMigration};
 }
-export const {recordSubmission,recordInnovationDecision,recordApproval,prepareMigration,finalizeMigration}=createIntegrationModule();
+export const {recordSubmission,reopenInnovation,recordInnovationDecision,recordApproval,prepareMigration,finalizeMigration}=createIntegrationModule();
