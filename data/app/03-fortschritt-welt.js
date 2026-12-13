@@ -143,6 +143,7 @@ function chkBonus(skill,stat,consume,context){
  if(context==='recorded-return'&&(S.combat||!rc11RouteEligible()))context=undefined;
  const h=H(),m=M();stat=stat||SK[skill];let bonus=md(rc11EffectiveStat(h,stat))+(skill&&h.skills.includes(skill)?prof():0)+(skill?(m.checks[skill]||0):0)-h.exh-(skill&&PHYSK.includes(skill)?Math.min(5,h.disease||0):0)+(skill==='Etikette'?garMod(U.garCtx):0);bonus+=(m.statChk[stat]||0)+(globalThis.VC_RC11?.toolCheckBonus(S.inv.items,skill,context)||0)+(globalThis.VC_RC11?.situationalInventoryBonus(m.rc11Flags,skill,context)||0);if(m.rc11C24?.category==='werkzeug'&&skill){for(const it of S.inv.items.filter(i=>i.placed&&m.rc11C24.uids.includes(i.uid))){const d=IT[it.def];if([d.fx,m.posOk?.[it.uid]?d.pfx:null,it.prop?PROPS[it.prop][1]:null,...(it.aff||[]).map(a=>a.fx),it.qfx,it.ench!=null?ENCH[it.ench][1]:null].some(fx=>Number(fx?.check?.[skill])>0)||globalThis.VC_RC11?.toolCheckBonus([it],skill,context)>0)bonus+=1;}}if(S.heist&&S.heist.on){bonus+=S.heist.intel+S.heist.friends.length;for(const sp of S.heist.specs)bonus+=(SPECS[sp][1][skill]||0)}if(skill&&PSK[skill]&&h.profs[PSK[skill]])bonus+=prof()+Math.floor(profLv(PSK[skill])/2);
  const bs=(S.boni||[]).filter(b=>b.k===skill||b.k===stat);
+ if(skill==='Einblick'&&S.rc11Narrative?.keepsakes&&rc11KeepsakeBonus(skill))bs.push({k:'Andenken',v:1});
  if(context==='rc11-route-flee'&&skill==='Akrobatik'&&S.combat&&!S.combat.duel&&rc11RouteEligible()&&S.rc11Narrative.routeFleeDay!==S.day){
   bs.push({k:'Heimwegfaden',v:2});
   if(consume)S.rc11Narrative.routeFleeDay=S.day;
