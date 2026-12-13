@@ -8,6 +8,7 @@ import {createCommittedTurnIntake} from './committed-turn.mjs';
 import * as research from './research-launch.mjs';
 import {createResearchCompletionService} from './research-completion.mjs';
 import {createIssueTransport,deliverQueued} from './gateway.mjs';
+import {createIssueLookup,createOutboxRecovery} from './outbox-recovery.mjs';
 import {fingerprint} from './discovery.mjs';
 import {createAdminReviewService} from './admin-review.mjs';
 const check=(x,c)=>{if(!x)throw Error(c);};
@@ -83,7 +84,8 @@ export function createDiscoveryRuntime({enabled=false,sharedCatalog,backend,crea
  if(github?.enabled===true){
   funcs(github,['fetch','token']);funcs(backend,['authenticateWorker','locateOutbox','authorizeWorker','authorizePublic']);
   const transport=createIssueTransport({fetch:github.fetch,token:github.token});
-  worker=Object.freeze({deliver:async(session,key,leaseId)=>{
+  const recovery=createOutboxRecovery({...backend,lookupIssue:createIssueLookup({fetch:github.fetch,token:github.token,appBotId:github.appBotId})});
+  worker=Object.freeze({resolve:recovery.resolve,deliver:async(session,key,leaseId)=>{
    needReady();const principal=await backend.authenticateWorker(session);
    check(principal?.verified===true&&id(principal.principalId),'WORKER_AUTH');
    const p=createNativeOutboxPorts({...backend,authorizeWorker:async args=>{
