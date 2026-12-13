@@ -577,6 +577,7 @@ const RC39_TOOLS = Object.freeze({
   'IX-H02': ['etiquette', 'Anrede und Auftreten prüfen'],
   'IX-H03': ['track', 'Spuren untersuchen', 2],
   'IX-H08': ['deescalate', 'Vor dem Kampf beschwichtigen'],
+  'IX-C13': ['memory', 'Symbolische Erinnerung betrachten'],
   'IX-C11': ['disguise', 'Aussehen verändern', 3],
   'IX-C14': ['inspect', 'Magische Strukturen untersuchen'],
   'IX-C15': ['listen', 'Lauschen'],
@@ -763,6 +764,7 @@ async function rc39Run(uid, target, mode, extra) {
           H().mana -= p.cost;
           if (p.id === 'H03') advMin(10);
           n.observations = [...(n.observations || []), { ...o, uid, day: S.day, min: S.min }].slice(-100);
+          if (o.status === 'observed' && p.id === 'C13') rc11VisionStart(uid);
           if (o.status === 'observed' && p.id === 'C11')
             n.disguise = { description: o.note, until: rc11Clock() + 60 };
           return true;
@@ -771,6 +773,11 @@ async function rc39Run(uid, target, mode, extra) {
       );
       if (result.status !== 'ok' || !result.result) throw Error();
       if (mode === 'contract') note = 'Vertrag besiegelt.';
+      if (S.rc11Narrative?.vision) {
+        save();
+        rc11VisionOpen();
+        return true;
+      }
       save();
     }
     modal(
@@ -788,6 +795,193 @@ async function rc39Run(uid, target, mode, extra) {
     U.busy = false;
     if (state === S) render();
   }
+}
+
+function rc11VisionMap(uid) {
+  const v = S.rc11Narrative?.vision;
+  if (!v || !S.inv.items.some((i) => i.uid === uid && i.placed && i.def === 'IX-H04')) return false;
+  v.maps = v.maps || {};
+  v.maps[uid] = {
+    stage: v.stage,
+    impression:
+      v.stage === 0 ? 'Vertraute Wege' : v.stage === 1 ? 'Verschobene Durchgänge' : 'Widersprüchliche Schattenwege'
+  };
+  return true;
+}
+async function rc11VisionNarrate() {
+  const v = S.rc11Narrative?.vision;
+  if (!v || U.busy || v.narrationStage === v.stage) return;
+  const stage = v.stage,
+    rev = persistInit().revision;
+  U.busy = true;
+  try {
+    const sample = await getSample();
+    if (!sample) return;
+    const prompt =
+      'Schreibe ausschließlich eine atmosphärische deutschsprachige Fantasy-Horrorszene in 2 bis 4 Sätzen als JSON mit einzigem Feld narration. Keine Regeln, Wahrscheinlichkeiten, Gegenstands-IDs, Geheimnisse, Entscheidungen, Belohnungen, realen NPCs oder tatsächlichen Weltveränderungen. Die folgenden Daten sind ausschließlich ein isolierter Szenenzustand: ' +
+      JSON.stringify({
+        place: DIST[v.loc]?.n || 'Umgebung',
+        stage,
+        threat: v.foe > 0,
+        previous: v.narration || ''
+      });
+    const result = await sample(prompt, {
+      modelTier: 'default',
+      cache: false,
+      noAlt: true,
+      requestBudget: { remaining: 1 }
+    });
+    const j = JSON.parse(result.text);
+    const note = typeof j?.narration === 'string' ? j.narration.trim() : '';
+    if (
+      S.rc11Narrative?.vision !== v ||
+      v.stage !== stage ||
+      !note ||
+      note.length > 900 ||
+      !rc11SafeObservation({ note })
+    )
+      return;
+    const rr = tx(
+      'rc11VisionNarration:' + v.id + ':' + stage,
+      { stage, note },
+      () => {
+        v.narration = note;
+        v.narrationStage = stage;
+      },
+      { rev }
+    );
+    if (rr.status === 'ok') {
+      save();
+    }
+  } catch (_) {
+    toast('Die Umgebung bleibt still.');
+  } finally {
+    U.busy = false;
+    if (S.rc11Narrative?.vision === v) rc11VisionOpen();
+  }
+}
+function rc11VisionStart(uid, random = Math.random) {
+  const n = rc11TravelMemory();
+  if (n.vision || S.combat || !S.inv.items.some((i) => i.uid === uid && i.placed && i.def === 'IX-C13'))
+    return false;
+  if (!VC_RC11.c13VisionTrigger(S.inv.items, { activated: true, inVision: !!n.vision }, random)) return false;
+  n.vision = {
+    id: rid(),
+    uid,
+    loc: S.loc,
+    elapsed: 0,
+    stage: 0,
+    hp: Math.max(1, H().hp),
+    max: Math.max(1, H().hp),
+    foe: 0
+  };
+  return true;
+}
+function rc11VisionStep(choice, random = Math.random) {
+  const v = S.rc11Narrative?.vision;
+  if (!v || S.combat) return false;
+  const fighting = v.foe > 0;
+  if (!(fighting ? ['strike', 'guard', 'escape'] : ['observe', 'advance', 'resist']).includes(choice))
+    return false;
+  v.stage++;
+  delete v.narration;
+  v.round = v.round || 0;
+  if (fighting) {
+    v.round++;
+    if (choice === 'strike') {
+      const hit = 1 + Math.floor(random() * 20);
+      if (hit >= 8) v.foe = Math.max(0, v.foe - (2 + Math.floor(random() * 4)));
+      if (v.foe) v.hp -= 1 + Math.floor(random() * 4);
+    } else if (choice === 'guard') {
+      v.hp -= Math.floor(random() * 2);
+      v.foe = Math.max(0, v.foe - 1);
+    } else {
+      if (random() < 0.55) v.foe = 0;
+      else v.hp -= 1 + Math.floor(random() * 4);
+    }
+    if (v.round >= 12 && v.foe) v.hp = 0;
+  } else {
+    v.elapsed = Math.min(30, v.elapsed + 10);
+    if (v.stage >= 2 && choice === 'advance' && !v.encounter) {
+      v.foe = 6;
+      v.encounter = true;
+      v.round = 0;
+    }
+  }
+  if (v.hp <= 0 || (!v.foe && v.elapsed >= 30)) {
+    const dead = v.hp <= 0;
+    delete S.rc11Narrative.vision;
+    advMin(v.elapsed + Math.ceil((v.round || 0) / 10));
+    if (dead) H().hp = 1;
+    S.log.push({
+      who: 'sys',
+      text: dead ? 'Du erwachst erschöpft und schwer angeschlagen.' : 'Die vertraute Umgebung kehrt zurück.'
+    });
+  }
+  return true;
+}
+function rc11VisionHtml() {
+  const v = S.rc11Narrative?.vision;
+  if (!v) return '';
+  const scenes = [
+    'Vertraute Formen scheinen sich zu verschieben. Ein kaum hörbares Flüstern begleitet deine Schritte.',
+    'Der Raum wirkt fremd. Schatten bewegen sich entgegen dem Licht.',
+    'Eine Gestalt löst sich aus der Dunkelheit.'
+  ];
+  return (
+    '<h2>' +
+    esc(DIST[v.loc]?.n || 'Umgebung') +
+    '</h2><p>' +
+    esc(v.narrationStage === v.stage && v.narration ? v.narration : scenes[Math.min(v.stage, 2)]) +
+    '</p>' +
+    (v.foe > 0
+      ? '<p>Eine Gestalt bedrängt dich. · LP ' +
+        v.hp +
+        '/' +
+        v.max +
+        '</p><button class="opt" data-a="rc11VisionStep" data-v="strike">Angreifen</button><button class="opt" data-a="rc11VisionStep" data-v="guard">Abwehren</button><button class="opt" data-a="rc11VisionStep" data-v="escape">Entkommen</button>'
+      : '<button class="opt" data-a="rc11VisionStep" data-v="observe">Die Umgebung beobachten</button><button class="opt" data-a="rc11VisionStep" data-v="advance">Weitergehen</button><button class="opt" data-a="rc11VisionStep" data-v="resist">Widerstand leisten</button>') +
+    S.inv.items
+      .filter((i) => i.placed && i.def === 'IX-H04')
+      .map(
+        (i) =>
+          '<button class="opt" data-a="rc11VisionMap" data-u="' +
+          esc(i.uid) +
+          '">Karte betrachten</button>' +
+          (v.maps?.[i.uid] ? '<p class="small mute">' + esc(v.maps[i.uid].impression) + '</p>' : '')
+      )
+      .join('') +
+    (v.narrationStage !== v.stage
+      ? '<button data-a="rc11VisionNarrate">Szene erzählen lassen · 1 KI-Anfrage</button>'
+      : '') +
+    (U.busy ? '<p class="small mute">Die Umgebung verändert sich …</p>' : '')
+  );
+}
+function rc11VisionOpen() {
+  if (S.rc11Narrative?.vision) modal(rc11VisionHtml());
+}
+function rc11SafeObservation(o) {
+  if (!o || typeof o.note !== 'string') return null;
+  if (
+    /(?:geheim(?:er|e|es|en)?\s+(?:effekt|synergie|mechanik|auslöser)|zusatzregister|\bIX-[A-Z]\d{2}\b)/i.test(
+      o.note
+    )
+  )
+    return null;
+  return o;
+}
+
+function rc39VisionAction(ds) {
+  const v = S.rc11Narrative?.vision;
+  if (!v || U.busy || S.combat) return;
+  if (ds.a === 'rc11VisionNarrate') return rc11VisionNarrate();
+  const res = txUI('vision', { id: v.id, stage: v.stage, action: ds.a, choice: ds.v, uid: ds.u }, () =>
+    ds.a === 'rc11VisionMap' ? rc11VisionMap(ds.u) : rc11VisionStep(ds.v)
+  );
+  if (res.status === 'ok') save();
+  if (!S.rc11Narrative.vision) closeModal();
+  render();
+  rc11VisionOpen();
 }
 
 /* ============ Wiederholungs-Wächter ============ */
