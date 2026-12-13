@@ -3,7 +3,7 @@ import {createDiscovery,reviseDiscovery,kinds,questions} from './discovery.mjs';
 import {weights,gates} from './quality.mjs';
 import {advanceDiscovery,inspectDiscovery} from './workflow.mjs';
 import {buildInventorum} from './inventorum.mjs';
-import {recordApproval} from './integration.mjs';
+import {recordApproval,recordInnovationDecision} from './integration.mjs';
 
 const $=id=>document.getElementById(id);
 const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n;};
@@ -85,12 +85,13 @@ function drawAdmin(){
  for(const s of entries){
   const box=add(root,'article',null,'record');add(box,'h3',s.draft.title);add(box,'p',s.submission?.category+' · '+s.stage,'tag');
   add(box,'p',s.draft.intent);add(box,'p',s.submission?.category==='innovation-proposal'?'Konzept: fehlende Engine-Funktion; nicht spielbar.':'Testprofil: keine produktive Freigabe.','warn');
-  if(s.stage==='submitted'){
+  if(s.innovationDecision?.action==='accept-development')add(box,'p','Zur Entwicklung angenommen · weiterhin nicht spielbar.','good');
+  if(s.stage==='submitted'&&!s.innovationDecision){
    const decide=action=>{const decision={confirmed:true,action,decisionId:'fixture-decision-'+s.id,discoveryId:s.id,ownerId:owner,discoveryRevision:s.revision,profileId:'fixture-profile',experimentalRevision:s.revision};
-    const updated=recordApproval(s,{expectedRevision:s.revision,developerDecision:decision,official:{id:'fixture-official',digest:'fixture-digest',catalogRevision:rev}});
+    const updated=s.submission?.category==='innovation-proposal'?recordInnovationDecision(s,{expectedRevision:s.revision,developerDecision:decision}):recordApproval(s,{expectedRevision:s.revision,developerDecision:decision,official:{id:'fixture-official',digest:'fixture-digest',catalogRevision:rev}});
     replace(updated);announce('Nur lokale Beispielentscheidung.');render();};
    if(s.submission?.category==='implementation-proposal')button(box,'Beispiel genehmigen',()=>decide('approve'));
-   else add(box,'p','Konzeptfreigabe erfordert einen getrennten Entwicklungsentscheid; keine offizielle Fähigkeit wird erzeugt.','muted');
+   else button(box,'Konzept zur Entwicklung annehmen',()=>decide('accept-development'));
    button(box,'Beispiel ablehnen',()=>decide('reject'));
   }
  }
