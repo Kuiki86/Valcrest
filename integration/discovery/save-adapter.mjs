@@ -43,11 +43,12 @@ export function readDiscoveryProjection(envelope,{principalId,discoveryId,reques
 // authoritative save CAS, global deduplication index and Spellcraft grant.
 function seal(envelope,save,x,sealNativeSave,event){
  check(typeof sealNativeSave==='function'&&rev(envelope.revision+1),'NATIVE_LEDGER_REQUIRED');
+ const expectedExtension=copy(x);
  save.discovery=x;
  // Existing persistence engine advances its own revision/ledger; never just
  // overwrite persist.revision in production. Sealing must be pure on this copy.
  const next=sealNativeSave(save,{expectedRevision:envelope.revision,revision:envelope.revision+1,runId:envelope.runId,event});
- check(next?.persist?.run_id===envelope.runId&&next.persist.revision===envelope.revision+1&&same(next.discovery,x),'NATIVE_LEDGER_RESULT');
+ check(next?.persist?.run_id===envelope.runId&&next.persist.revision===envelope.revision+1&&same(next.discovery,expectedExtension),'NATIVE_LEDGER_RESULT');
  return next;
 }
 export function projectDiscoveryCommit(envelope,intent,{installEntitlement,sealNativeSave}={}){
@@ -112,6 +113,61 @@ export function projectOutboxCommit(envelope,key,expectedRevision,next,{sealNati
 // Backend ports MUST be server-owned. A browser save or unverified Firestore
 // client document cannot supply verified=true. CAS compares run, epoch, revision
 // and principal rights, and reserves uniqueKey globally in the same transaction.
+// Administrative/worker reconciliation is separately authorized by the host.
+// A missing search result is NOT proof that a remote issue was never created.
+export function projectOutboxResolution(envelope,key,request,{sealNativeSave}={}){
+ check(id(key),'OUTBOX_KEY');
+ const {x,i,row}=outboxRow(envelope,key);
+ check(row&&request?.verified===true&&request.ownerId===envelope.ownerId&&request.runId===envelope.runId&&request.epoch===envelope.epoch&&request.idempotencyKey===key&&request.expectedRevision===row.outbox.revision,'OUTBOX_RESOLUTION_BINDING');
+ check(['cancel','lease-expired','reconcile'].includes(request.type),'OUTBOX_RESOLUTION_TYPE');
+ if(request.type==='reconcile'){
+  if(request.issueNumber!=null)check(request.markerVerified===true&&request.marker==='<!-- valcrest-discovery:'+key+' -->','ISSUE_MARKER_UNVERIFIED');
+  else check(request.definitelyAbsent===true&&request.authoritativeAbsenceVerified===true,'ABSENCE_UNVERIFIED');
+ }
+ if(request.type==='lease-expired')check(request.leaseExpiredVerified===true,'LEASE_NOT_EXPIRED');
+ const next=transition(row.outbox,request);
+ x.proposals[i].outbox=next;
+ return {save:seal(envelope,copy(envelope.save),x,sealNativeSave,{kind:'discovery-outbox-resolution',key,status:next.status,outboxRevision:next.revision}),uniqueKey:null};
+}
+// Backend lookup uses a unique, transactional index from public dedupe key to
+// owner+run; it does not duplicate the outbox or player state.
+export function createNativeOutboxPorts({locateOutbox,load,compareAndSwap,sealNativeSave,authorizeWorker,authorizePublic}){
+ check([locateOutbox,load,compareAndSwap,sealNativeSave,authorizeWorker,authorizePublic].every(f=>typeof f==='function'),'OUTBOX_BACKEND_PORTS');
+ async function lookup(key){
+  check(id(key),'OUTBOX_KEY');
+  const loc=await locateOutbox(key);
+  if(!loc)return null;
+  check(loc.verified===true&&loc.key===key&&id(loc.ownerId)&&id(loc.runId),'OUTBOX_INDEX');
+  const e=await load(loc.ownerId,loc.runId);validateEnvelope(e);
+  check(e.ownerId===loc.ownerId&&e.runId===loc.runId,'OUTBOX_INDEX_MISMATCH');
+  const {row}=outboxRow(e,key);check(row,'OUTBOX_INDEX_MISSING_ROW');
+  return {e,row};
+ }
+ async function read(key){const v=await lookup(key);return v?.row.outbox??null;}
+ async function commit(key,expectedRevision,next){
+  const v=await lookup(key);if(!v||v.row.outbox.revision!==expectedRevision)return false;
+  const {e,row}=v;
+  const permission=await authorizeWorker({key,ownerId:e.ownerId,runId:e.runId,epoch:e.epoch,old:copy(row.outbox),next:copy(next)});
+  if(permission?.verified!==true||!id(permission.principalId))return false;
+  const p=projectOutboxCommit(e,key,expectedRevision,next,{sealNativeSave});
+  return await compareAndSwap({principalId:permission.principalId,ownerId:e.ownerId,runId:e.runId,epoch:e.epoch,expectedRevision:e.revision,revision:e.revision+1,save:p.save,uniqueKey:null})===true;
+ }
+ async function authorize({key,leaseId,row}){
+  const v=await lookup(key);if(!v)return {approved:false};
+  const {e,row:stored}=v,b=stored.binding;
+  if(stored.outbox.status!=='sending'||stored.outbox.leaseId!==leaseId||!same(stored.outbox,row))return {approved:false};
+  const state=readDiscoveryProjection(e,{principalId:e.ownerId,discoveryId:b.discoveryId,requestId:'outbox-check'}).state;
+  if(!state||state.revision!==b.discoveryRevision||state.catalogRevision!==b.catalogRevision||['rejected','integrated'].includes(state.stage))return {approved:false};
+  // Backend authorization must atomically validate consent, redaction, policy,
+  // current epoch, rate limit and active exclusive lease for this exact payload.
+  const permit=await authorizePublic({key,leaseId,ownerId:e.ownerId,runId:e.runId,epoch:e.epoch,saveRevision:e.revision,privateBinding:copy(b),publicPayload:JSON.stringify(row.proposal.payload),outboxRevision:row.revision});
+  if(permit?.approved!==true||permit.leaseId!==leaseId||permit.publicPayload!==JSON.stringify(row.proposal.payload))return {approved:false};
+  const latest=await lookup(key);
+  if(!latest||latest.e.epoch!==e.epoch||latest.e.revision!==e.revision||!same(latest.row.outbox,row))return {approved:false};
+  return {approved:true,leaseId,publicPayload:permit.publicPayload};
+ }
+ return Object.freeze({read,commit,authorize});
+}
 export function createNativeSavePorts({authenticate,locate,load,resolveEvidence,authorizeWrite,compareAndSwap,installEntitlement,sealNativeSave}){
  check([authenticate,locate,load,resolveEvidence,authorizeWrite,compareAndSwap,sealNativeSave].every(f=>typeof f==='function'),'BACKEND_PORTS');
  async function read(actor,discoveryId,requestId){
