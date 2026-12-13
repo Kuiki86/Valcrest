@@ -59,11 +59,12 @@ export function prepareConfirmedDiscovery({hint,confirmation,current,registry,vi
  check(confirmation.ownerId===b.ownerId&&confirmation.runId===b.runId&&confirmation.turnId===b.turnId&&confirmation.catalogRevision===b.catalogRevision&&confirmation.epoch===b.epoch&&confirmation.saveRevision===b.saveRevision&&current.ownerId===b.ownerId&&current.runId===b.runId&&current.catalogRevision===b.catalogRevision&&current.epoch===b.epoch&&current.saveRevision===b.saveRevision,'STALE_OR_FOREIGN_HINT');
  check(id(confirmation.requestId)&&id(confirmation.discoveryId)&&same(confirmation.draft,hint.draft),'HINT_CONFIRMATION_MISMATCH');
  const schools=options(visibleSchools),draft=validateDraft(hint.draft);
+ check(Object.keys(draft).every(k=>['kind','title','intent','primarySchoolId','schoolKind','secondarySchoolIds'].includes(k)),'HINT_DRAFT_FIELDS');
  // Revalidate the selected school visibility at confirmation time.
  check(registry?.sourceRevision===b.catalogRevision,'CATALOG_CHANGED');
  if(draft.primarySchoolId)check(schools.get(draft.primarySchoolId)?.kind===draft.schoolKind&&['resolved','missing-asset'].includes(registry.resolveSchool(draft.primarySchoolId,draft.schoolKind).status),'SCHOOL_NOT_VISIBLE');
  for(const s of draft.secondarySchoolIds??[])check(schools.get(s)?.kind===draft.schoolKind&&['resolved','missing-asset'].includes(registry.resolveSchool(s,draft.schoolKind).status),'SECONDARY_NOT_VISIBLE');
- return {type:'create',requestId:confirmation.requestId,discoveryId:confirmation.discoveryId,expectedSaveRevision:b.saveRevision,draft:copy(draft)};
+ return {type:'create',requestId:confirmation.requestId,discoveryId:confirmation.discoveryId,expectedSaveRevision:b.saveRevision,expectedRunId:b.runId,draft:copy(draft)};
 }
 export function createDiscoveryIntake({authenticate,loadConfirmation,service}){
  check(typeof authenticate==='function'&&typeof loadConfirmation==='function'&&typeof service?.execute==='function','INTAKE_PORTS');
