@@ -6,6 +6,12 @@ def git(*args):
  return subprocess.check_output(['git','-C',str(base),*args],text=True)
 ref=sys.argv[1]
 src=git('show',ref+':data/app/01-basis.js')
+world=git('show',ref+':data/app/03-fortschritt-welt.js')
+environment={}
+for table in ['WX','SEAS']:
+ line=re.search(r'^const '+table+r'=(.*);$',world,re.M)[1]
+ environment[table]=sorted(set(re.findall(r'(\w+):-?\d+',line)))
+ assert environment[table]
 files=set(git('ls-tree','-r','--name-only',ref).splitlines())
 schools=ast.literal_eval(re.search(r'^const SCHOOLS=(.*);$',src,re.M)[1])
 cores=src.split('const CORES={')[1].split('};')[0]
@@ -33,4 +39,4 @@ rows=[dict(id=k,name=name,kind='magic',assetId=graphic(el),mentorIds=sorted(ment
 for k,disc in re.findall(r"(\w+):\['[^']+','[^']+','(\w+)'\]",src.split('const MENTORS={')[1].split('};')[0]):
  rows.append(dict(id=disc,kind='combat',assetId=graphic('phys'),mentorIds=[k]))
 assert len(rows)==25
-print(json.dumps(dict(revision=git('rev-parse',ref).strip(),schools=rows,cores=host),ensure_ascii=False,indent=2))
+print(json.dumps(dict(revision=git('rev-parse',ref).strip(),schools=rows,cores=host,environment=environment),ensure_ascii=False,indent=2))

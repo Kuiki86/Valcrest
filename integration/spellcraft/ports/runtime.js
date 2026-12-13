@@ -78,7 +78,8 @@ function exercise(scenario,p,s,b,a){
   case 'group':return a.targets.length>1&&p.family==='vitality';
   case 'low-rank':return b.rank===1;
   case 'high-rank':return b.rank===4;
-  case 'resistance':return p.elements&&target?.resistances?.[p.element]>0;
+  case 'resistance':return p.effect==='corrosion'?s.equipment?.[a.objectId]?.material==='resistant':
+   p.elements&&target?.resistances?.[p.element]>0;
   case 'equipment':return p.effect==='corrosion'&&s.equipment?.[a.objectId]?.equipped;
   case 'repeat-cast':return a.cooldown===0;
   case 'save-reload':return true;
@@ -126,10 +127,13 @@ function simulate(plan,fixture){
      expectedRevision:exit.state.revision,hostCheck:{authorized:true,positionsConfirmed:true}});
     ok(back.ok&&same(back.state.actors,x.state.actors),'TRANSITION_FAILED');
    }
-   if(scenario==='equipment'){
+   if(scenario==='equipment'||scenario==='resistance'&&p.effect==='corrosion'){
+    const affected=x.state.equipment[action.objectId];
+    const normalLoss=require('../valcrest_spellcraft_work/equipment_engine').loss({...affected,material:'normal'});
     const tick=require('../valcrest_spellcraft_work/cast_engine').advanceRound(x.state,{expectedRevision:x.state.revision,id:'exposure'});
     ok(tick.ok,tick.code);
     out.durabilityLoss=state.equipment[action.objectId].durability-tick.state.equipment[action.objectId].durability;
+    if(scenario==='resistance')ok(out.durabilityLoss<normalLoss,'PROTECTION_NOT_EXERCISED');
     x=tick;
    }
    const after=x.state.actors[binding.actorId],resourceCost=before.mana-after.mana,actions=before.actions-after.actions;
@@ -144,7 +148,7 @@ function simulate(plan,fixture){
    if(p.family==='vitality')for(const k of action.targets)if(x.state.vitality?.[k]?.spellId===p.id)touched.add(k);
    metrics.affectedTargets=touched.size;
    if(scenario==='group')ok(touched.size>1,'GROUP_NOT_EXERCISED');
-   if(scenario==='resistance')ok(x.events.some(e=>e.type==='damage.applied'&&e.resisted>0),'RESISTANCE_NOT_EXERCISED');
+   if(scenario==='resistance'&&p.elements)ok(x.events.some(e=>e.type==='damage.applied'&&e.resisted>0),'RESISTANCE_NOT_EXERCISED');
    if(int(action.cooldown))metrics.cooldown=action.cooldown;
    metrics.range=action.range;
    const status=events.find(e=>e.type==='status.applied');

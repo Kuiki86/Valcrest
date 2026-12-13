@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 import c from './catalog.js';
 import runtime from './runtime.js';
 import host from './host.js';
+import scenarioPort from './scenarios.js';
 import fixtures from './fixtures.cjs';
 const {fixture,services,hostContext,plan,effect}=fixtures;
 const dir=process.argv[2];if(!dir)throw Error('Provide integration/discovery checkout');
@@ -13,7 +14,23 @@ const load=name=>import(pathToFileURL(resolve(dir,name+'.mjs')));
 const {createRegistry}=await load('registry');
 const {resolveSchool,compareNovelty,validateDraft}=await load('discovery');
 const {authorizeExperimentalUse,evaluateExperimental}=await load('experimental');
-const {planSimulation,assessSimulation,evaluateBalance}=await load('validation');
+const validation=await load('validation');
+const {planSimulation,assessSimulation,evaluateBalance}=validation;
+const simulationPlanner=scenarioPort.createPlanner(validation);
+function samples(key){
+ const output={};
+ for(const scenario of scenarioPort.requirements(key).requiredScenarios){
+  const fix=fixture(key,scenario==='high-rank'?4:1);
+  if(scenario==='high-rank')fix.binding.mastery=4;
+  if(scenario==='resistance'){
+   const p=c.operation(key);
+   if(p.effect==='corrosion')fix.state.equipment.mail.material='resistant';
+   else fix.state.actors.foe.resistances[p.element]=50;
+  }
+  output[scenario]=fix;
+ }
+ return output;
+}
 const snapshot=c.snapshot(),local=createRegistry(snapshot);
 const entry=c.spellSnapshot().entries.find(p=>p.id===effect);
 const draft={...entry.draft,kind:'fusion',title:'Test',intent:'Test',primarySchoolId:'bann',schoolKind:'magic',secondarySchoolIds:['illu']};
@@ -34,7 +51,10 @@ function experiment(){
  const policy={enabled:true,version:'test1',allowedModes:['combat']};
  const {entitlement}=evaluateExperimental(state,registry,proof,policy);A.ok(entitlement);
  ctx.authorization={state,registry,proof,policy,entitlement,revoked:false};
- const api=host.createHost({...services(ctx),authorizeExperimentalUse});
+ const seeds=[71],result=simulationPlanner.execute(ctx.binding,seeds,samples(effect));
+ proof.simulationPlanId=result.report.planId;
+ ctx.simulation={verified:true,seeds,receipts:structuredClone(result.receipts)};
+ const api=host.createHost({...services(ctx),authorizeExperimentalUse,simulationPlanner});
  return {ctx,api};
 }
 const request={kind:'cast',requestId:'cast1',expectedRevision:7,discoveryId:'trial'};
@@ -73,6 +93,10 @@ for(const [label,change] of Object.entries({
  'resources':x=>x.save.combat.actors.hero.mana=0,
  'mastery':x=>x.save.combat.actors.hero.progress.coreMastery['019']=0,
  'actions':x=>x.save.combat.actors.hero.actions=0,
+ 'missing repeat evidence':x=>x.simulation.receipts=x.simulation.receipts.filter(r=>r.scenario!=='repeat-cast'),
+ 'unverified simulation':x=>x.simulation.verified=false,
+ 'policy substitution':x=>x.authorization.proof.simulationPlanId='old',
+ 'scenario changed':x=>x.simulation.receipts[0].scenario='boss',
  'revoked':x=>x.authorization.revoked=true
 })){
  test('transaction rollback / '+label,async()=>{
@@ -103,4 +127,46 @@ test('test policy uses measured references, unverified catalog blocked',()=>{
  A.equal(runtime.balanceCompare(args).status,'within-configured-bounds');
  A.throws(()=>runtime.balanceCompare({...args,registry:local}));
  A.throws(()=>runtime.balanceCompare({...args,approvedVersion:'stale'}));
+});
+test('26a / full typed catalog with actual Discovery planning and assessment',()=>{
+ const rows=c.spellSnapshot().entries.filter(p=>p.draft);
+ const partial=[];
+ for(const p of rows){
+  const binding=fixture(p.id).binding;
+  const {rules,plan}=simulationPlanner.build(binding,[7,9]);
+  A.equal(rules.checks.length,11);A.ok(rules.checks.every(r=>typeof r.required==='boolean'&&r.reason));
+  A.equal(plan.runs.length,rules.requiredScenarios.length*2);
+  for(const key of ['save-reload','repeat-cast'])A.ok(rules.requiredScenarios.includes(key));
+  const result=simulationPlanner.execute(binding,[7,9],samples(p.id));
+  const blocked=rules.requiredScenarios.some(key=>['environment','boss'].includes(key));
+  if(blocked)partial.push(p.id);
+  A.equal(result.report.status,blocked?'incomplete':'passed',p.id+' '+JSON.stringify(result.receipts.filter(x=>x.status==='fail')));
+  A.ok(result.receipts.every(x=>x.status!=='fail'));
+ }
+ A.equal(partial.length,9);
+});
+test('26a / no automatic exemptions for unknown operations or new Discovery scenarios',()=>{
+ A.throws(()=>scenarioPort.requirements('unknown'));
+ A.throws(()=>scenarioPort.requirements('pair:012:018:ALT-029'));
+ A.throws(()=>scenarioPort.createPlanner({...validation,scenarios:[...validation.scenarios,'new-case']}).build(fixture().binding,[7]));
+});
+test('26a / weather, control, material protection and self targets',()=>{
+ const req=k=>scenarioPort.requirements(k).requiredScenarios;
+ A.ok(req('gewitter').includes('environment')&&req('gewitter').includes('boss'));
+ A.ok(req('blutdornen').includes('environment'));
+ A.ok(req('leerenblitz').includes('boss')&&!req('leerenblitz').includes('environment'));
+ A.deepEqual(req('pair:arkanschild:funke'),['single-target','low-rank','high-rank','repeat-cast','save-reload']);
+ A.ok(req('pair:015:giftklinge').includes('equipment'));
+ const v=simulationPlanner.execute(fixture('pair:015:giftklinge').binding,[7],samples('pair:015:giftklinge'));
+ A.equal(v.receipts.find(x=>x.scenario==='resistance').durabilityLoss,1);
+});
+test('26a / unsupported, tampered, stale and selectively deleted receipts cannot pass',()=>{
+ const b=fixture().binding;
+ const result=simulationPlanner.execute(b,[7],samples('feuersturm'));
+ const subset=result.receipts.filter(x=>x.status==='pass');
+ A.equal(simulationPlanner.assess(b,[7],subset).status,'incomplete');
+ A.throws(()=>simulationPlanner.assess({...b,actorId:'other'},[7],subset));
+ A.throws(()=>simulationPlanner.assess(b,[8],subset));
+ A.throws(()=>simulationPlanner.assess(b,[7],[{...subset[0],effectId:'gewitter'}]));
+ A.equal(simulationPlanner.assess(b,[7],[{...subset[0],status:'fail'}]).status,'failed');
 });

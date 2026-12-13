@@ -44,7 +44,7 @@ function official(save,actorId,key,approval){
  // References only. Values and art come from the official catalog on the next lookup.
  return {effectId:k,rank:levels[k]};
 }
-function createHost({authenticate,read,commit,authorizeExperimentalUse,random}){
+function createHost({authenticate,read,commit,authorizeExperimentalUse,random,simulationPlanner}){
  async function transact(session,request){
   const q=structuredClone(request),actorId=await authenticate(session);
   ok(id(actorId)&&id(q?.requestId)&&id(q.discoveryId)&&int(q.expectedRevision)&&
@@ -76,6 +76,11 @@ function createHost({authenticate,read,commit,authorizeExperimentalUse,random}){
    ok(school.assetId&&auth.registry.resolveSchool(b.primarySchoolId,auth.state.draft.schoolKind).assetId===school.assetId,'SCHOOL_MISMATCH');
    const evidence=researchEvidence(ctx.research,b);
    ok(evidence.completionId===b.completionId,'RESEARCH_CHANGED');
+   // The trusted host supplies the approved seed list and authenticated receipts.
+   // A previous summary flag cannot stand in for the current complete plan.
+   ok(simulationPlanner&&ctx.simulation?.verified===true,'MISSING_SIMULATION');
+   const report=simulationPlanner.assess(b,ctx.simulation.seeds,ctx.simulation.receipts);
+   ok(report.status==='passed'&&report.planId===auth.proof.simulationPlanId,'INCOMPLETE_SIMULATION');
    const grant=authorizeExperimentalUse({...auth,actorId,mode:'combat'});
    ok(grant?.allowed===true&&grant.experimental===true&&grant.profileId===b.profileId,'DISCOVERY_DENIED');
    ok(action.requestId===q.requestId&&action.cooldown===0&&save.combat?.actors?.[actorId],'HOST_ACTION_REQUIRED');

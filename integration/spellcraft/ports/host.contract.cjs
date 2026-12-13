@@ -5,7 +5,10 @@ const h=require(resolve(process.argv[2]||'../../..','tests/helpers/host.cjs'));
 const c=require('./catalog'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
 const hostIndex=require('./host.json');
 for(const [i,origin] of ['gosse','novize','knappe'].entries()){
- const game=h.load(['newGame','startCombat','C','H','CORES','MENTORS','SCHOOLS','FUSION','ST'],{seed:7+i});
+ const game=h.load(['newGame','startCombat','C','H','CORES','MENTORS','SCHOOLS','FUSION','ST','WX','SEAS'],{seed:7+i});
+ for(const [name,table] of [['WX',game.WX],['SEAS',game.SEAS]]){
+  A.deepEqual([...new Set(Object.values(table).flatMap(row=>Object.keys(row.at(-1))))].sort(),hostIndex.environment[name]);
+ }
  game.newGame({name:'Test',gender:'m',origin,st:Object.fromEntries(game.ST.map(k=>[k,14])),skills:[],mature:false,look:1});
  function roundTrip(){
   const before=JSON.stringify(game.S()),saved=JSON.parse(before);

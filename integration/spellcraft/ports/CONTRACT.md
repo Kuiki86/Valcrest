@@ -1,4 +1,4 @@
-# Spellcraft 1.7.19 · Vertrag für Discovery #143
+# Spellcraft 1.7.20 · Vertrag für Discovery #143
 
 Stand 13.12.2026. Nur im Entwurf #142. Gemeinsame Prüfung mit Discovery 91850df27f0cdb52b449389b6b28f353c1f2605b, Spellcraft-Basis fc8a18cddf74eaec6d35b22a75cf900a36729994 und Host c46ab8b9432612ee90de8580d900cd48de08b3a7. [Beispiel](example.json) enthält einen Auszug und eine echte Messung auf einem Testzustand.
 
@@ -38,7 +38,7 @@ runtime.js exportiert run, simulate, balanceCompare und chronicle. run ist inter
 
 Nur Kampf, Rang I bis IV, eine Aktion pro Anfrage. parameterProfileId verweist auf die konkrete Wirkung. Profil, Zieltyp und Operationsfolge müssen exakt passen. Keine freien Parameter oder beliebigen Kombinationen. Ein nicht unterstützter Vorgang bleibt gesperrt. Die Fusionsengine prüft Meisterschaft, Mana und Aktion. Die experimentelle Meisterschaft einer konkreten Fusion wird nur auf einer Kopie für einen Aufruf eingesetzt. Keine permanente Kernfreischaltung. Der Host bestätigt Sichtweg, Zielberechtigung, Reichweite, Würfe, Widerstand und Abklingzeit aus dem aktuellen Zustand. Bei aktiver Abklingzeit oder fehlender Unterstützung für deren Fortschreibung kein persönlicher Cast.
 
-simulate(plan, fixturesByScenario) nimmt einen von #143 erzeugten Plan und je Szenario einen frischen isolierten Kampf mit binding und action. Gleiche Wirkung pro Plan, deterministische Würfel, keine Speicherung. Gemessen werden tatsächliche LP-Verluste, Ressourcen, Aktionen, Ziele, Status und gegebenenfalls Haltbarkeitsverlust. Reichweite und Cooldown sind Hostvorgaben. Fehlende Messwerte bleiben offen. Neun Szenarioarten sind profilabhängig erprobt. Kampf-Welt-Wechsel bisher nur für eine sofortige Wirkung ohne Folgeeffekt. Boss und Umwelt/Wetter sind unsupported. Die volle Matrix bleibt unvollständig. Kein Zusammenrechnen von Teilprüfungen verschiedener Zauber.
+simulate(plan, fixturesByScenario) nimmt einen von #143 erzeugten Plan und je Szenario einen frischen isolierten Kampf mit binding und action. Gleiche Wirkung pro Plan, deterministische Würfel, keine Speicherung. Gemessen werden tatsächliche LP-Verluste, Ressourcen, Aktionen, Ziele, Status und gegebenenfalls Haltbarkeitsverlust. Reichweite und Cooldown sind Hostvorgaben. Fehlende Messwerte bleiben offen. Neun Szenarioarten sind profilabhängig erprobt. Kampf-Welt-Wechsel bisher nur für eine sofortige Wirkung ohne Folgeeffekt. Boss und Umwelt/Wetter sind unsupported. Die ungefilterte Matrix bleibt unvollständig. Für die persönliche Nutzung gilt Entscheidung 26a. Kein Zusammenrechnen von Teilprüfungen verschiedener Zauber.
 
 balanceCompare({sample,references,policy,approvedVersion,registry,evaluateBalance}) übergibt nur passende, revisionsgleiche Messungen für denselben Rang, Seed und Fall an #143. Der Host muss Herkunft, Vergleichbarkeit und Policy authentifizieren. Lokale Prototypen erhalten keinen produktiven Vergleich. chronicle(state,canSeeEvent) gibt nur freigegebene Schadens-, Heilungs-, Schild- und Zustandsfelder in Chronikreihenfolge aus. Ohne Sichtprüfung keine Ausgabe. Keine Quittungen, Forschungsdaten oder ungefilterten Ereignisse an den DM.
 
@@ -76,12 +76,41 @@ Die letzten beiden Prüfungen laufen auch automatisch in verify.sh, wenn die jew
 |---|---|
 | verify.sh in gemeinsamer Arbeitskopie | Bestanden, 1.250 Spellcraft-, 35 Forschungs- und 20 Hextech-Gruppen sowie 66 zusätzliche Fusionsprüfungen |
 | ports.test.cjs | 18/18 bestanden, einschließlich aller 25 typisierten Profile, Rollen, deterministischer Seeds, Abbruch, Übernahme und Sichtfilter |
-| discovery.contract.mjs gegen #143 | 24/24 bestanden, einschließlich Ablehnung veralteter oder fremder Berechtigungen und konkurrierender Schreibvorgänge |
+| discovery.contract.mjs gegen #143 | 32/32 bestanden, einschließlich Ablehnung veralteter oder fremder Berechtigungen und konkurrierender Schreibvorgänge |
 | Discovery-Gesamtlauf unter Node 24 | 154/154 bestanden, einschließlich beider Vorschlagspfade |
 | host.contract.cjs | Bestanden für Gosse, Novize und Knappe, je ein frisch vom Host erzeugter Spielstand vor und während des Kampfes |
 | DM- und Kampfbrückentests | 12 DM-Skripte und combat-host-bridge.cjs bestanden |
-| Volle Szenariomatrix | Absichtlich unvollständig. Boss und Umwelt nicht unterstützt. Fehlende Messungen sperren die Freigabe |
+| Wirkungsabhängige Matrix | 16 von 25 Profilen im lokalen Test vollständig. Bei neun bleiben Boss- oder Umweltfälle offen |
 | Aktueller Browserlauf | Nicht ausführbar, Chromium-Programm fehlt |
 | Private Bestands-Spielstände, produktive Authentifizierung, echte CAS-Persistenz, Live-Gateway | Nicht ausgeführt, keine entsprechenden Eingaben oder Hostdienste angebunden |
 
 In der Entwicklung schlugen zunächst Tests mit unvollständigem Heilungsereignis, falschem erwarteten Widerrufscode, geteilter Testkopie und fehlender historischer Freischaltung fehl. Nach Korrektur der Testdaten und der isolierten Hostkopie gab es im abschließenden Lauf keine fehlerhaften Testfälle. Der historische Audit aus 1.7.15 läuft weiterhin separat.
+
+## Entscheidung 26a
+
+Am 13.12.2026 freigegeben. Eine Simulation wird nur dann übersprungen, wenn das registrierte Wirkungsprofil sie ausschließt. Die Auswahl erfolgt im vertrauenswürdigen Host vor der Ausführung. Ein Testfehler bleibt ein Fehler. Fehlende oder technisch unmögliche Pflichtfälle bleiben unvollständig. Unbekannte Profile oder abweichende Szenarienkataloge werden abgewiesen.
+
+```js
+import scenarios from './scenarios.js';
+import * as validation from '../../discovery/validation.mjs';
+const simulationPlanner = scenarios.createPlanner(validation);
+const {rules, plan, planId} = simulationPlanner.build(binding, seeds);
+const {receipts, report} = simulationPlanner.execute(binding, seeds, fixturesByScenario);
+```
+
+scenarios.requirements(effectId) nennt alle elf Prüfarten mit Begründung. [Beispiele](example.json) zeigen den Elementarschild und Gewitter. Die bisherigen 25 typisierten Operationen sind Kampfprofile. Für unbekannte oder unvollständig modellierte Fähigkeiten gilt keine pauschale Ausnahme. Neue Familien und geänderte Mechaniken benötigen eine fachliche Zuordnung vor der Freigabe.
+
+| Prüfart | Gültigkeit im aktuellen Katalog |
+|---|---|
+| Einzelziel oder Gruppe | Selbstschutz und Einzelziel prüfen ein Ziel. Vitalitätsprofile prüfen mehrere Ziele. |
+| Boss | Feindliche Zustände mit möglichen Immunitäten oder Kontrolle. Künftige Boss-Sonderregeln und prozentuale LP-Wirkungen müssen ebenfalls geprüft werden. |
+| Wetter und Umgebung | Elementabhängige Schadensmodifikatoren aus WX und SEAS sowie Brennen. Das Motiv eines Schildes allein erzeugt keine Wetterwirkung. |
+| Niedriger und hoher Rang | Rangabhängige Wirkungen und Kosten. Die zehn klassischen Grundprofile verwenden feste Würfel und Grundkosten. |
+| Widerstand | Schadensresistenz und bei Korrosion der Vergleich zwischen geschütztem und normalem Material über equipment_engine.loss. |
+| Ausrüstung | Tatsächliche Gegenstandsänderungen durch Korrosion. |
+| Wiederholung und Save/Reload | Immer |
+| Kampf-Welt-Wechsel | Überdauernde Wirkungen in beiden Modi. Kein aktuelles typisiertes Profil ist für beide Modi freigegeben. |
+
+createHost benötigt zusätzlich simulationPlanner. read liefert unter simulation die vom Host festgelegten seeds, authentifizierte receipts und verified=true. Die Freigabe in authorization.proof.simulationPlanId muss zur erneut berechneten planId passen. Die Planbindung umfasst Figur, Entdeckung und Revision, Wirkungsprofil, Policy, Katalog, Szenarien und Seeds. Der Hash ersetzt keine serverseitige Authentifizierung. Der Host gibt die Pflichtfälle niemals dem Client zur Auswahl. Die Auswertung nutzt ausschließlich assessSimulation aus #143. Einzelne Aufrufe von runtime.simulate dienen weiterhin Diagnosezwecken.
+
+Die Vertragstests verwenden zwei Seeds pro Profil. Zehn Selbstschutzprofile, vier Vitalitätsprofile, Korrosion und Sternenfall erreichen in den Testzuständen die vollständige Pflichtabdeckung. Die übrigen neun klassischen Wirkungen benötigen offene Prüfungen. Die lokale Abdeckung ist keine Freigabe für echte Spielstände. Die getrennten Entscheidungen über Widerruf und inkompatible Meisterschaft bleiben offen.

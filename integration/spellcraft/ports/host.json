@@ -438,5 +438,24 @@
       "mana": 4,
       "element": "erde"
     }
+  },
+  "environment": {
+    "WX": [
+      "blitz",
+      "feuer",
+      "frost",
+      "licht",
+      "schatten",
+      "wind"
+    ],
+    "SEAS": [
+      "blut",
+      "feuer",
+      "frost",
+      "licht",
+      "natur",
+      "schatten",
+      "wind"
+    ]
   }
 }
