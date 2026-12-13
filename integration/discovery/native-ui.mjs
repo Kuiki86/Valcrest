@@ -38,7 +38,7 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
    const title=field(details,'Name'),intent=field(details,'Wirkungsidee','textarea'),kind=options(details,'Art',kinds.map(k=>({value:k,label:names[k]??k})));
    const school=options(details,'Hauptschule',[{value:'',label:'Noch offen'},...screen.schools.map(s=>({value:s.id,label:s.name}))]);
    title.maxLength=120;intent.maxLength=2000;
-   button(details,'Entwurf anlegen',()=>{const row=screen.schools.find(s=>s.id===school.value),draft={kind:kind.value,title:title.value.trim(),intent:intent.value.trim(),...(row?{primarySchoolId:row.id,schoolKind:row.kind}:{})};const id=newId();run(async()=>{await submit('create',id,{draft});selected=id;});});
+   button(details,'Entwurf anlegen',()=>{const row=screen.schools.find(s=>s.id===school.value),draft={kind:kind.value,title:title.value.trim(),intent:intent.value.trim(),...(row?{primarySchoolId:row.id,schoolKind:row.kind}:{})};const id=newId();return run(async()=>{await submit('create',id,{draft});selected=id;});});
   }
   const r=screen.records.find(x=>x.id===selected);
   if(r){
@@ -49,8 +49,8 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
    if(r.mentorNames.length)add(panel,'p','Lehrmeister: '+r.mentorNames.join(', '));
    if(r.masteryReserve)add(panel,'p','Meisterschaftsreserve: '+r.masteryReserve.remainingRanks);
    if(r.quality){add(panel,'h4','Qualität: '+r.quality.score+'/100');for(const c of r.quality.criteria)add(panel,'p',c.key+': '+(c.points??'–')+'/'+c.weight);for(const g of r.quality.checks)add(panel,'p',g.key+': '+g.status);}
-   if(r.questions.length){add(panel,'h4','Offene Forschungsfragen');for(const q of r.questions){add(panel,'p',q.reason);if(r.actions.includes('answer')&&q.choices.length){const select=options(panel,'Antwort',q.choices.map(c=>({value:c.id,label:c.label})));button(panel,'Antwort bestätigen',()=>{const answer={field:q.field,choiceId:select.value};run(()=>submit('answer',r.id,{answer}));});}}}
-   if(r.research){add(panel,'h4','Forschungswerkstatt');for(const t of r.research.tasks){add(panel,'p',[t.disciplineId,t.taskId,t.mentorName,t.status].filter(Boolean).join(' · '));if(openResearch&&screen.hostReady&&t.status==='available')button(panel,'Aufgabe öffnen',()=>run(()=>openResearch({discoveryId:r.id,planId:r.research.planId,assignmentId:t.assignmentId,expectedSaveRevision:screen.saveRevision})));}}
+   if(r.questions.length){add(panel,'h4','Offene Forschungsfragen');for(const q of r.questions){add(panel,'p',q.reason);if(r.actions.includes('answer')&&q.choices.length){const select=options(panel,'Antwort',q.choices.map(c=>({value:c.id,label:c.label})));button(panel,'Antwort bestätigen',()=>{const answer={field:q.field,choiceId:select.value};return run(()=>submit('answer',r.id,{answer}));});}}}
+   if(r.research){add(panel,'h4','Forschungswerkstatt');for(const t of r.research.tasks){add(panel,'p',[t.disciplineId,t.taskId,t.mentorName,t.status].filter(Boolean).join(' · '));if(openResearch&&screen.hostReady&&t.status==='available')button(panel,'Aufgabe öffnen',()=>run(()=>openResearch({discoveryId:r.id,planId:r.research.planId,assignmentId:t.assignmentId,expectedSaveRevision:screen.saveRevision,expectedRunId:screen.runId})));}}
    for(const a of r.actions)if(actions[a])button(panel,actions[a],()=>run(()=>submit(a,r.id)));
   }
   root.append(message);
