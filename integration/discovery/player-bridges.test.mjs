@@ -46,7 +46,7 @@ export function bridgeCases(api,A){
  ['hidden school rejected',()=>A.throws(()=>hint({response:{...response,primarySchoolId:'hex'}}))],
  ['wrong secondary discipline rejected',()=>A.throws(()=>hint({response:{...response,secondarySchoolIds:['sword']}}))],
  ['unassigned school allowed as idea',()=>A.equal(hint({response:{type:'discovery-hint',kind:'core',title:'Offen',intent:'Idee'}}).draft.primarySchoolId,undefined)],
- ['explicit confirm creates normal command',()=>{const q=confirmed();A.equal(q.type,'create');A.equal(q.expectedSaveRevision,7);A.equal(q.draft.title,'Kraftfeld')}],
+ ['explicit confirm creates normal command',()=>{const q=confirmed();A.equal(q.type,'create');A.equal(q.expectedSaveRevision,7);A.equal(q.expectedRunId,'R1');A.equal(q.draft.title,'Kraftfeld')}],
  ['no implied player consent',()=>A.throws(()=>confirmed({confirmation:{...confirmation,confirmed:false}}))],
  ['DM cannot confirm',()=>A.throws(()=>confirmed({confirmation:{...confirmation,source:'dm'}}))],
  ['stale save confirmation rejected',()=>A.throws(()=>confirmed({current:{...current,saveRevision:8}}))],
@@ -86,12 +86,12 @@ export function bridgeCases(api,A){
  ['no admin action in player view',()=>A.equal(view.records[0].actions.includes('developerDecision'),false)],
  ['no stage-inappropriate grant',()=>A.equal(view.records[0].actions.includes('grantExperiment'),false)],
  ['host disabled gives read-only view',()=>{const v=screen({context:{...context,hostReady:false}});A.equal(v.canCreate,false);A.equal(v.records[0].actions.length,0)}],
- ['choice command uses expected revision',()=>{const q=makePlayerCommand(view,{type:'answer',requestId:'R2',discoveryId:'D1',answer:{field:'trigger',choiceId:'cast'}});A.equal(q.expectedSaveRevision,7);A.equal(q.answer.choiceId,'cast')}],
+ ['choice command uses expected revision',()=>{const q=makePlayerCommand(view,{type:'answer',requestId:'R2',discoveryId:'D1',answer:{field:'trigger',choiceId:'cast'}});A.equal(q.expectedSaveRevision,7);A.equal(q.expectedRunId,'R1');A.equal(q.answer.choiceId,'cast')}],
  ['unknown UI choice blocked',()=>A.throws(()=>makePlayerCommand(view,{type:'answer',requestId:'R2',discoveryId:'D1',answer:{field:'trigger',choiceId:'bad'}}))],
  ['unavailable UI action blocked',()=>A.throws(()=>makePlayerCommand(view,{type:'grantExperiment',requestId:'R2',discoveryId:'D1'}))],
  ['stale grants not rendered',()=>A.equal(screen({actionGrants:[{...wrapper,saveRevision:6,actions:['classify']}]}).records[0].actions.length,0)],
  ['authenticated read service',async()=>{const read=createDiscoveryReadService({authenticate:async()=>({actorId:'P2'}),loadScreen:async()=>({context})});await A.rejects(read('session'))}],
- ['actual workflow accepts scoped answer',async()=>{let stored;const service=createDiscoveryService({authenticate:async()=>({actorId:'P1'}),read:async()=>({actorId:'P1',principalId:'P1',saveRevision:7,epoch:1,runId:'R1',state,registry,questionOptions:qopts}),commit:async x=>{stored=x.state;return true}});await service.execute('s',makePlayerCommand(view,{type:'answer',requestId:'R2',discoveryId:'D1',answer:{field:'trigger',choiceId:'cast'}}));A.equal(stored.draft.profile.trigger,'cast')}],
+ ['actual workflow accepts scoped answer',async()=>{let stored;const service=createDiscoveryService({authenticate:async()=>({actorId:'P1'}),read:async()=>({actorId:'P1',principalId:'P1',saveRevision:7,epoch:1,runId:'R1',state,registry,questionOptions:{...qopts,saveRevision:7,epoch:1}}),commit:async x=>{stored=x.state;return true}});await service.execute('s',makePlayerCommand(view,{type:'answer',requestId:'R2',discoveryId:'D1',answer:{field:'trigger',choiceId:'cast'}}));A.equal(stored.draft.profile.trigger,'cast')}],
  ['answer command cannot carry arbitrary value',async()=>{const service=createDiscoveryService({authenticate:async()=>({actorId:'P1'}),read:async()=>{throw Error('must not read')},commit:async()=>false});await A.rejects(service.execute('s',{type:'answer',requestId:'R2',discoveryId:'D1',expectedSaveRevision:7,answer:{field:'trigger',choiceId:'cast',value:'hack'}}))}]
  ];
 }
