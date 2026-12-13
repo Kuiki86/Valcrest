@@ -1,0 +1,60 @@
+import {makePlayerCommand} from './ui-bridge.mjs';
+import {kinds} from './discovery.mjs';
+const names={fusion:'Fusion',core:'Zauberkern',variant:'Variante',tactic:'Kampftaktik','special-attack':'Spezialattacke','item-synergy':'Itemsynergie',alchemy:'Alchemie',environment:'Umwelt',craft:'Handwerk',summon:'Beschwörung'};
+const actions={classify:'Einordnen',startResearch:'Forschung beginnen',researchComplete:'Forschungsabschlüsse prüfen',balanceComplete:'Balancing prüfen',simulationComplete:'Simulation prüfen',review:'Qualitätsprüfung',queueProposal:'Vorschlag vorbereiten',grantExperiment:'Persönliche Freigabe prüfen',reopenInnovation:'Erneut erforschen',finalizeMigration:'Offizielle Integration abgleichen'};
+// Mount in a native modal/view with a host-backed read service and command API.
+// No direct network, localStorage, fake proofs, credentials or HTML rendering.
+export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,onClose}){
+ if(!root||typeof root.replaceChildren!=='function'||![readScreen,execute,newId].every(f=>typeof f==='function'))throw Error('NATIVE_UI_PORTS');
+ const document=root.ownerDocument;let screen=null,selected=null,busy=false,closed=false;
+ const el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);return n;};
+ const add=(parent,tag,text)=>{const n=el(tag,text);parent.append(n);return n;};
+ const message=el('p');message.setAttribute('role','status');
+ const button=(parent,label,fn,disabled=false)=>{const b=add(parent,'button',label);b.type='button';b.disabled=busy||disabled;b.addEventListener('click',fn);return b;};
+ const options=(parent,label,items)=>{const wrap=add(parent,'label',label+' '),s=add(wrap,'select');for(const x of items){const o=add(s,'option',x.label);o.value=x.value;}return s;};
+ const field=(parent,label,tag='input')=>{const wrap=add(parent,'label',label+' ');return add(wrap,tag);};
+ const announce=text=>{message.textContent=text;};
+ async function refresh(){if(closed)return;screen=await readScreen();if(!screen||!Array.isArray(screen.records)||!Array.isArray(screen.schools))throw Error('SCREEN_UNAVAILABLE');if(selected&&!screen.records.some(r=>r.id===selected))selected=null;draw();}
+ async function run(fn){
+  if(busy||closed)return;busy=true;draw();
+  try{await fn();if(!closed){await refresh();announce('Aktueller Spielstand geladen.');}}
+  catch{if(!closed){try{await refresh();}catch{}announce('Aktion nicht bestätigt. Bitte aktuellen Stand prüfen. Kein automatischer Wiederholungsversuch.');}}
+  finally{busy=false;if(!closed)draw();}
+ }
+ async function submit(type,discoveryId,extra={}){
+  const command=makePlayerCommand(screen,{type,requestId:newId(),discoveryId,...extra});
+  await execute(command);
+ }
+ function draw(){
+  if(closed)return;root.replaceChildren();const h=add(root,'h2','Liber Inventorum');h.setAttribute('tabindex','-1');
+  if(onClose)button(root,'Schließen',()=>{closed=true;root.replaceChildren();onClose();});
+  if(!screen){add(root,'p','Entdeckungen werden geladen.');root.append(message);return;}
+  if(!screen.hostReady)add(root,'p','Nur Leseansicht: Die autoritative Discovery-Anbindung ist noch nicht verfügbar.');
+  button(root,'Aktualisieren',()=>run(async()=>{}));
+  const list=add(root,'section');add(list,'h3','Meine Entdeckungen');
+  for(const r of screen.records)button(list,r.title+' · '+r.stageLabel,()=>{selected=r.id;draw();});
+  if(screen.canCreate){
+   const details=add(root,'details');add(details,'summary','Neue Entdeckung');
+   const title=field(details,'Name'),intent=field(details,'Wirkungsidee','textarea'),kind=options(details,'Art',kinds.map(k=>({value:k,label:names[k]??k})));
+   const school=options(details,'Hauptschule',[{value:'',label:'Noch offen'},...screen.schools.map(s=>({value:s.id,label:s.name}))]);
+   title.maxLength=120;intent.maxLength=2000;
+   button(details,'Entwurf anlegen',()=>{const row=screen.schools.find(s=>s.id===school.value),draft={kind:kind.value,title:title.value.trim(),intent:intent.value.trim(),...(row?{primarySchoolId:row.id,schoolKind:row.kind}:{})};const id=newId();run(async()=>{await submit('create',id,{draft});selected=id;});});
+  }
+  const r=screen.records.find(x=>x.id===selected);
+  if(r){
+   const panel=add(root,'article');add(panel,'h3',r.title);add(panel,'p',r.intent);
+   add(panel,'p',(r.schoolName??'Schule offen')+' · '+r.stageLabel);
+   if(r.stale)add(panel,'p','Katalog geändert: erneute Prüfung erforderlich.');
+   if(r.experimental)add(panel,'p','Persönlich experimentell freigegeben.');
+   if(r.mentorNames.length)add(panel,'p','Lehrmeister: '+r.mentorNames.join(', '));
+   if(r.masteryReserve)add(panel,'p','Meisterschaftsreserve: '+r.masteryReserve.remainingRanks);
+   if(r.quality){add(panel,'h4','Qualität: '+r.quality.score+'/100');for(const c of r.quality.criteria)add(panel,'p',c.key+': '+(c.points??'–')+'/'+c.weight);for(const g of r.quality.checks)add(panel,'p',g.key+': '+g.status);}
+   if(r.questions.length){add(panel,'h4','Offene Forschungsfragen');for(const q of r.questions){add(panel,'p',q.reason);if(r.actions.includes('answer')&&q.choices.length){const select=options(panel,'Antwort',q.choices.map(c=>({value:c.id,label:c.label})));button(panel,'Antwort bestätigen',()=>{const answer={field:q.field,choiceId:select.value};run(()=>submit('answer',r.id,{answer}));});}}}
+   if(r.research){add(panel,'h4','Forschungswerkstatt');for(const t of r.research.tasks){add(panel,'p',[t.disciplineId,t.taskId,t.mentorName,t.status].filter(Boolean).join(' · '));if(openResearch&&screen.hostReady&&t.status==='available')button(panel,'Aufgabe öffnen',()=>run(()=>openResearch({discoveryId:r.id,planId:r.research.planId,assignmentId:t.assignmentId,expectedSaveRevision:screen.saveRevision})));}}
+   for(const a of r.actions)if(actions[a])button(panel,actions[a],()=>run(()=>submit(a,r.id)));
+  }
+  root.append(message);
+ }
+ draw();const ready=refresh().catch(()=>{announce('Entdeckungsansicht derzeit nicht verfügbar.');});
+ return Object.freeze({ready,refresh,close(){closed=true;root.replaceChildren();}});
+}
