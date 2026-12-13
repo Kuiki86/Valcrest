@@ -51,7 +51,14 @@ export function workflowCases({createRegistry,createDiscovery,weights,gates,adva
  ['ordinary player cannot approve',async()=>{const h=host({...original,stage:'submitted'});await A.rejects(h.service.execute('valid',cmd('developerDecision')))}],
  ['admin acts on owner via trusted context',async()=>{const h=host({...original,stage:'submitted'});h.extra({developerDecision:{...stamp,confirmed:true,decisionId:'A1',action:'reject'}});await h.service.execute('admin',cmd('developerDecision'));A.equal(h.record().stage,'rejected')}],
  ['proposal duplicate pending blocked',async()=>{const h=host(stages().review);h.extra({pendingProposal:true});await A.rejects(h.service.execute('valid',cmd('queueProposal')))}],
- ['unverified migration cannot finalize',async()=>{const h=host({...original,stage:'approved'});await A.rejects(h.service.execute('valid',cmd('finalizeMigration')))}]
+ ['unverified migration cannot finalize',async()=>{const h=host({...original,stage:'approved'});await A.rejects(h.service.execute('valid',cmd('finalizeMigration')))}],
+ ['unknown command rejected',async()=>{const h=host();await A.rejects(h.service.execute('valid',cmd('constructor')));A.equal(h.commits(),0)}],
+ ['irrelevant draft payload rejected',async()=>{const h=host();await A.rejects(h.service.execute('valid',cmd('classify',{draft})));A.equal(h.commits(),0)}],
+ ['command mutation during auth does not change action',async()=>{const h=host(),q=cmd('classify');const promise=h.service.execute('valid',q);q.type='developerDecision';await promise;A.equal(h.record().stage,'classified')}],
+ ['foreign principal replay denied',async()=>{const h=host();h.extra({priorReceipt:{signature:JSON.stringify(['classify','D1',7,null]),principalId:'P2',ownerId:'P1',runId:null,requestId:'req1',discoveryId:'D1'}});await A.rejects(h.service.execute('valid',cmd('classify')))}],
+ ['other save run replay denied',async()=>{const h=host();h.extra({runId:'new-run',priorReceipt:{signature:JSON.stringify(['classify','D1',7,null]),principalId:'P1',ownerId:'P1',runId:'old-run',requestId:'req1',discoveryId:'D1'}});await A.rejects(h.service.execute('valid',cmd('classify')))}],
+ ['pending proposal protects draft revision',async()=>{const h=host(stages().review);h.extra({pendingProposal:true});await A.rejects(h.service.execute('valid',cmd('revise',{draft})));A.equal(h.commits(),0)}],
+ ['existing entitlement prevents silent revision replacement',async()=>{const h=host(stages().review);h.extra({entitlementExists:true});await A.rejects(h.service.execute('valid',cmd('revise',{draft})));A.equal(h.commits(),0)}]
  ];
 }
 for(const [name,fn] of workflowCases({createRegistry,createDiscovery,weights,gates,advanceDiscovery,inspectDiscovery,createDiscoveryService},A)) test(name,fn);
