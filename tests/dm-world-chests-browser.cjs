@@ -39,9 +39,14 @@ const { chromium } = require('playwright');
       const take = page.locator('[data-a="worldChestTake"]');
       await take.click({timeout:5000});
       await page.evaluate(() => flush());
+      // flush kehrt sofort zurück, wenn ein anderer Speichervorgang läuft.
+      await page.waitForFunction(() => !saving && !dirty);
+      const persisted = await page.evaluate(() => JSON.parse(localStorage.getItem(lkey(U.slot || 1))).inv.items.length);
+      assert.equal(persisted, initial.before + 1, 'Entnahme vor dem Neuladen gespeichert');
       await page.reload();
       await page.locator('[data-a="continue"][data-n="'+initial.slot+'"]').first().click({timeout:5000});
-      await page.getByRole('button',{name:'Weiterlesen',exact:true}).click({timeout:5000});
+      await page.waitForFunction(() => U.screen === 'game' && S.log.filter(e => e.who === 'dm').length > 2);
+      await page.getByRole('button',{name:'Weiterlesen',exact:true}).click({timeout:12000});
       const saved = await page.evaluate(() => {
         return {items:S.inv.items.length, contents:dmWorldChestStock(dmWorldChestTarget({say:'Ich öffne die Truhe.'})).contents,
           door:dmWorldChestContext({say:'Ich untersuche die Tür.'}),
