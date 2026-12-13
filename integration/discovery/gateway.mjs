@@ -11,6 +11,7 @@ export function formatIssue(proposal){
  const title='['+(concept?'Innovation':'Implementation')+'] '+c.title.replace(/[\r\n\t]/g,' ').replace(/@/g,'＠');
  const marker='<!-- valcrest-discovery:'+proposal.idempotencyKey+' -->';
  const body=[marker,'**Entdeckung:** '+safe(p.publicId),'**Schule:** '+safe(c.school),'**Status:** '+(concept?'Konzept; nicht spielbar, keine vollständige Simulation oder finales Balancing.':'Vorhandene Engines validiert; keine automatische globale Freigabe.'),concept?'**Fehlende Fähigkeiten:** '+p.missingCapabilities.map(safe).join(', '):'**Qualitätswert:** '+p.score+'/100',safe(c.summary),section('Wirkung',c.mechanics),section('Technische Anforderungen',c.requirements),section('Offene Fragen',c.openQuestions),section('Akzeptanzkriterien',c.acceptanceCriteria),section('Grafik / Effekte',c.visualRequirements)].join('\n\n');
+ if(body.length>60000)throw Error('ISSUE_TOO_LONG');
  return {title,body,marker};
 }
 // Server-only injected transport. Credentials come from a short-lived GitHub App
@@ -47,7 +48,7 @@ export async function deliverQueued({read,commit,authorize,transport},key,leaseI
   else{try{result=await transport(claimed.proposal);}catch{result={outcome:'ambiguous'};}}
  }catch{result={outcome:'permanent-failure'};}
  if(!['created','definitely-not-created','ambiguous','permanent-failure'].includes(result?.outcome)||result.outcome==='created'&&(!Number.isSafeInteger(result.issueNumber)||result.issueNumber<1))result={outcome:'ambiguous'};
- const next=transition(claimed,{type:'result',expectedRevision:claimed.revision,leaseId,...result});
- if(await commit(key,claimed.revision,next)!==true)return {status:'reconciliation-required'};
+ const next=transition(claimed,{type:'result',expectedRevision:claimed.revision,leaseId,outcome:result.outcome,issueNumber:result.issueNumber});
+ try{if(await commit(key,claimed.revision,next)!==true)return {status:'reconciliation-required'};}catch{return {status:'reconciliation-required'};}
  return {status:next.status,issueNumber:next.issueNumber};
 }
