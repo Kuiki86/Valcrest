@@ -19,6 +19,9 @@ const ctx={localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=Stri
  VSQ:{npc:{fips:['Fips','Kleiner Läufer der Kupferratten (Kind)'],rika:['Rika Zwirn','Bandenkopf der Kupferratten']}},
  S:{hero:{name:'admin_dev'},mature:false,loc:'hafen',min:1300,log:[],npcs:{Mira:{rel:50},'Mara Krähe':{rel:45,role:'Rivale',note:'Anführerin der Kinderbande vom Fischmarkt'}},scene:{anwesend:[{wer:'Fips',wo:'neben dir'},{wer:'Mira',wo:'am Tresen'}]},combat:null}};
 vm.createContext(ctx);
+const district=app('01-basis.js').match(/function npcChangeDistrict\(destination\)\{[^}]*\}/);
+assert.ok(district,'Bezirkswechsel aus dem Spielcode laden');
+vm.runInContext(district[0],ctx);
 vm.runInContext(src.slice(a)+';globalThis.api={fskReady,fskRun,devOffers,devPruegel,devBordell,FSK_SPLIT,fskPartners,fskSceneModal,fskMinor,fskWishBad,fskDetect,fskAuto};',ctx);
 const api=ctx.api;
 (async()=>{
