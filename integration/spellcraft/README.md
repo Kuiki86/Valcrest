@@ -1,10 +1,10 @@
-# Valcrest Spellcraft · Wellen 1–11 · 1.7.23
+# Valcrest Spellcraft · Wellen 1–11 · 1.7.24
 
 Dieser Ordner ist der gemeinsame Arbeitsstand für die elf Wellen. Die produktive Seite lädt ihn derzeit nicht. Alle weiteren Änderungen gehören in denselben Entwurfs-PR. Die älteren Versionsdokumente beschreiben den damaligen Stand.
 
 ## Aktueller Stand
 
-[Wellen 8–11 · Abnahme und Merge-Anleitung](INTEGRATION.md) beschreibt den isolierten Anschluss an die Spielfunktionen, die Werkstatt und den nativen Spielstand. Die beiden Kontrollzauber und die produktive Autorisierung sind noch offen.
+[Wellen 8–11 · Abnahme und Merge-Anleitung](INTEGRATION.md) beschreibt den isolierten Anschluss an die Spielfunktionen, die Werkstatt und den nativen Spielstand. Gewitter und Leerenblitz bestehen mit dem Kontrollschutz aus #143. Die produktive Autorisierung bleibt offen.
 
 [Entscheidung 27 · Meisterschaft](ports/CONTRACT.md#entscheidung-27--meisterschaft-a-und-c-discovery-d05a) begrenzt den aktiven Rang und sichert überschüssigen Fortschritt in einer persönlichen Reserve. Der native Adapter prüft Übernahme und spätere Freigabe mit den Modulen aus #143.
 
@@ -34,10 +34,10 @@ Der aktuelle Quellstand liegt direkt in valcrest_spellcraft_work. Die Git-Histor
 
 ## Reihenfolge vor der Übernahme ins Hauptspiel
 
-1. #126–141 sind inzwischen gemergt. Der isolierte Abnahmestand ist 84a3d42. Die frühere DM-Sammelfassung und Einzeländerungen nicht erneut einspielen.
+1. #126–141 sind inzwischen gemergt. Der isolierte Abnahmestand ist 26c3aa2 mit #143 bei c50e080. Die frühere DM-Sammelfassung und Einzeländerungen nicht erneut einspielen.
 2. #39 und #76 vor dem Merge auf neue Überschneidungen prüfen. Discovery #143 bleibt ein separater Zweig. Den gemeinsamen Test mit den beiden freigegebenen Ständen wiederholen.
 3. Der Host bleibt zuständig für Weltobjekte, erlaubte Figurenbeobachtungen, Proben, Ausrüstung, Weltzeit und persistente Speicherung. Spellcraft-Aufrufe nur aus bestätigten Aktionen ableiten. Die Endchronik vor der DM-Übergabe filtern. Keine zweite Inventar- oder Wissensdatenbank im Hauptspiel anlegen.
 
 ## Nächste Arbeiten
 
-Die Ausführungsfreigabe erfordert einen authentifizierten Host mit atomarer Speicherung, einen geprüften Katalog und die Entscheidung zum Kontrollschutz. Die einzelnen Schritte stehen in der [Merge-Anleitung](INTEGRATION.md).
+Die Ausführungsfreigabe erfordert einen authentifizierten Host mit atomarer Speicherung, einen geprüften Katalog und die gemeinsame Hostregel aus #143. Die einzelnen Schritte stehen in der [Merge-Anleitung](INTEGRATION.md).

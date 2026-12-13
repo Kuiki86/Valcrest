@@ -13,7 +13,7 @@ function apply(state,r){return m.transact(state,r,'status-source',['source','tar
  // Canonical source action + target + status: a new transport request ID cannot repeat the same application.
  reserve(s,src.castId,r.targetId,r.statusId);
  const detail={...src,targetId:r.targetId,status:r.statusId};
- if(!h.applied){emit('status.hostResisted',detail);return {applied:false};}
+ if(!h.applied||a.blocksControl(t,r.statusId)){emit('status.hostResisted',detail);return {applied:false};}
  const entry={...src,statusId:r.statusId,remaining:p.duration,blocksMovement:p.blocksMovement,...(p.periodic?{periodic:p.periodic}:{})};
  const replaced=a.store(s,r.targetId,entry,emit);return {applied:true,replaced};
  });}

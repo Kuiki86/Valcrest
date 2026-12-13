@@ -259,3 +259,17 @@ Die wirkungsabhängigen Simulationspflichten aus 26a und der Hostvertrag für D0
 ## 27 · Offizielle Übernahme und persönliche Meisterschaftsreserve
 
 Am 13.12.2026 wurden A und C gemeinsam bestätigt. Das entspricht D05/A der Discovery-Übergabe. Rang IV wird bei einem offiziellen Limit von III als III aktiv. Der vierte Rang bleibt der Figur und derselben Fähigkeit zugeordnet und kann nach einer kompatiblen, bestätigten Erweiterung wieder aktiv werden. Ränge werden nie addiert. Bei geänderter Wirkung ist eine geprüfte Zuordnung erforderlich. Ist keine Stufe kompatibel, bleibt die Quelle erhalten. Aufgezeichnete XP werden unverändert archiviert. Es gibt keine zusätzlichen Belohnungen.
+
+## 28 · Kontrollschutz und Schulzuordnung · 13.12.2026
+
+**Vom Nutzer gewählt, Variante A.** Aktiver Kontrollschutz verhindert erneute Betäubung bei allen Gegnerstufen. Gewitter, Leerenblitz und Nass plus Blitz verursachen weiterhin Schaden. Keine dauerhafte Bossimmunität.
+
+**Umsetzung in 1.7.24.** Die native Kontrollregel bleibt allein in Discovery #143 (D06/C). Spellcraft berücksichtigt denselben Schutz bei Betäubung und Einfrieren im isolierten Kampf. Die Dauer kommt aus dem Spielhost. Es ist kein Durchbrechen des Schutzes zugelassen. Bei einem blockierten Effekt meldet die Beschwörung einen Widerstand.
+
+**Vorläufige Entscheidungen zur Nachprüfung.** Bei eindeutiger gemeinsamer Schule übernehmen Formen, Varianten und Fusionen diese Schule. 019 folgt dem Konzept 1.5 (Lichtmagie), G-034 dem genehmigten Entwurf (Kraftwirken). Bei unterschiedlichen Schulen schlägt der Katalog die Schule des ersten Kerns als Hauptschule vor. Weitere Schulen folgen in Rollenreihenfolge ohne Dopplungen. Kosten und Meisterschaft bleiben unverändert.
+
+- ERK-01 bis ERK-03 erhalten Erkenntnis als Vorschlag, G-026 Beschwörung und Tiersprache Druidentum.
+- G-023 erhält Druidentum vor Verwandlung. Für 003 und Leichenexplosion steht Nekromantie vor Voodoo.
+- V-024 folgt 001. Bei V-027 bleiben Wesenbeschwörung und Todesgriff getrennte Quellen.
+
+Die Vorschläge sind in ports/catalog.js zentral änderbar. Sie ersetzen keine verifizierte Schule und schalten nichts frei. Eine Änderung erzeugt eine neue Katalogrevision und verlangt neue Belege.

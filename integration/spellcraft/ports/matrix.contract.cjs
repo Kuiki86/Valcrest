@@ -11,7 +11,7 @@ const probe=createCombatProbe((seed,tier)=>{
  return game;
 },process.argv[4]);
 const planner=scenarios.createPlanner(validation,probe);
-const pending=[];
+
 let profiles=0,boss=0,weather=0;
 for(const p of c.spellSnapshot().entries.filter(x=>x.draft)){
  const {binding}=fixture(p.id),cases={};
@@ -27,13 +27,7 @@ for(const p of c.spellSnapshot().entries.filter(x=>x.draft)){
  }
  const before=structuredClone(cases),seeds=[7,9],{receipts,report}=planner.execute(binding,seeds,cases);
  A.deepEqual(cases,before);
- const review=receipts.filter(r=>r.error==='CONTROL_PROTECTION_REVIEW');
- if(review.length){
-  A.equal(review.length,seeds.length);
-  A.ok(review.every(x=>x.scenario==='boss'&&x.probe.guarded.conditions.stunned>0));
-  pending.push(p.id);
- }
- A.equal(report.status,review.length?'incomplete':'passed',p.id+JSON.stringify(receipts.filter(x=>x.status!=='pass')));
+ A.equal(report.status,'passed',p.id+JSON.stringify(receipts.filter(x=>x.status!=='pass')));
  for(const r of receipts.filter(x=>x.probe)){
   if(r.scenario==='boss')boss++;else weather++;
   const bad=structuredClone(receipts);const forged=bad.find(x=>x.runId===r.runId);
@@ -43,8 +37,7 @@ for(const p of c.spellSnapshot().entries.filter(x=>x.draft)){
  profiles++;
 }
 A.deepEqual([profiles,boss,weather],[25,18,16]);
-A.deepEqual(pending.sort(),['gewitter','leerenblitz']);
-console.log('PASS',profiles-pending.length,'complete profiles, review:',pending.join(','),boss,'boss checks',weather,'weather checks',probe.hostRevision);
+console.log('PASS',profiles,'complete profiles',boss,'boss checks',weather,'weather checks',probe.hostRevision);
 
 const {castKnown,createSealer,installer}=require('./game');
 const fusion=require('../valcrest_spellcraft_work/fusion_engine');
@@ -73,6 +66,7 @@ const fresh=open();
 fresh.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
 fresh.persistInit();
 const base=JSON.parse(JSON.stringify(fresh.S()));
+
 const seal=createSealer(()=>{
  const g=open();
  g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
@@ -84,7 +78,7 @@ const stamp={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discover
 const install=installer({...stamp,verified:true,rank:3,lineageId:'line1'});
 const grant={...stamp,schemaVersion:1,kind:'experimental',allowedModes:['combat']};
 install(draft,grant);A.throws(()=>install(draft,grant),/UNVERIFIED_ENTITLEMENT/);
-const args={expectedRevision:base.persist.revision,revision:base.persist.revision+1,runId:base.persist.run_id,event:{kind:'discovery',requestId:'trial'}};
+const args={expectedRevision:base.persist.revision,revision:base.persist.revision+1,runId:base.persist.run_id,event:{kind:'discovery',requestId:'trial',discoveryId:'trial'}};
 const sealed=seal(draft,args);
 A.equal(sealed.persist.revision,args.revision);
 A.equal(sealed.spellcraft.experimental.trial.rank,3);

@@ -41,6 +41,7 @@ if [[ -f "$base/../discovery/registry.mjs" ]]; then
  fi
  if [[ -f "$host/tests/helpers/host.cjs" ]]; then
   revision=${SPELLCRAFT_HOST_REVISION:-$(git -C "$host" rev-parse HEAD)}
+  node "$base/ports/control.contract.cjs" "$host"
   node "$base/ports/matrix.contract.cjs" "$host" "$base/../discovery" "$revision"
   if [[ -n "${CHROME:-}" ]]; then python3 "$base/ports/views.contract.py" "$host"; fi
  fi

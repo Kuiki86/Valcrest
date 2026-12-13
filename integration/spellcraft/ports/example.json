@@ -1,12 +1,12 @@
 {
   "snapshotExcerpt": {
-    "version": "1.7.23",
-    "engineDigest": "cbed58d25d60be5f36f19ed2bf3b643819343b2498400c33107c6af2f5c8227e",
-    "adapterDigest": "b4adc569f8a5a3d00cfabf439a3d28c67b724796d54f883701aadd3a6d9849d3",
-    "sourceRevision": "7e7a49adaaea7dac6b4f7b8b35680156a5b9988f83a39dfcd99f0467b9859c5c",
-    "revision": "7e7a49adaaea7dac6b4f7b8b35680156a5b9988f83a39dfcd99f0467b9859c5c",
+    "version": "1.7.24",
+    "engineDigest": "932b3a832deebf23c00cbc0d1d5781a25bfa36cab7256522a4a192a474015140",
+    "adapterDigest": "1137c74008651f87e11a48e7a910d4658161576ed94630ab1e6c9078cb1b7e79",
+    "sourceRevision": "3ffe98c51f99fefd9ebd7c3b92ec48fe5a07987165e3cc6fe4f7779452d1aa52",
+    "revision": "3ffe98c51f99fefd9ebd7c3b92ec48fe5a07987165e3cc6fe4f7779452d1aa52",
     "engineRevision": "fc8a18cddf74eaec6d35b22a75cf900a36729994",
-    "hostRevision": "84a3d42cb170d474b63b72fa0e9caadd270aedd4",
+    "hostRevision": "26c3aa2282c68842d3d3f7185cc13770e57206a2",
     "complete": false,
     "schools": [
       {
@@ -82,6 +82,12 @@
     ],
     "elementRoles": [],
     "schoolId": null,
+    "schoolProposal": {
+      "primarySchoolId": "licht",
+      "secondarySchoolIds": [
+        "bann"
+      ]
+    },
     "status": "prototype",
     "live": false,
     "costs": {
@@ -124,12 +130,12 @@
         ]
       }
     },
-    "revision": "7e7a49adaaea7dac6b4f7b8b35680156a5b9988f83a39dfcd99f0467b9859c5c"
+    "revision": "3ffe98c51f99fefd9ebd7c3b92ec48fe5a07987165e3cc6fe4f7779452d1aa52"
   },
   "receipt": {
     "discoveryId": "trial",
     "discoveryRevision": 3,
-    "catalogRevision": "7e7a49adaaea7dac6b4f7b8b35680156a5b9988f83a39dfcd99f0467b9859c5c",
+    "catalogRevision": "3ffe98c51f99fefd9ebd7c3b92ec48fe5a07987165e3cc6fe4f7779452d1aa52",
     "engineRevision": "fc8a18cddf74eaec6d35b22a75cf900a36729994",
     "runId": "single-target:1",
     "seed": 1,
@@ -176,7 +182,7 @@
     {
       "policy": "26a.1",
       "effectId": "pair:arkanschild:funke",
-      "catalogRevision": "7e7a49adaaea7dac6b4f7b8b35680156a5b9988f83a39dfcd99f0467b9859c5c",
+      "catalogRevision": "3ffe98c51f99fefd9ebd7c3b92ec48fe5a07987165e3cc6fe4f7779452d1aa52",
       "profileDigest": "8d6e94288f29cb19cdc4f6d6d3d27f2b065baa0bbfb2c911bb3ab0e6c007a4ec",
       "checks": [
         {
@@ -246,7 +252,7 @@
     {
       "policy": "26a.1",
       "effectId": "gewitter",
-      "catalogRevision": "7e7a49adaaea7dac6b4f7b8b35680156a5b9988f83a39dfcd99f0467b9859c5c",
+      "catalogRevision": "3ffe98c51f99fefd9ebd7c3b92ec48fe5a07987165e3cc6fe4f7779452d1aa52",
       "profileDigest": "f5c32d962f212fe9eabc49fa65e25266e34446727a6d69478adb44fd0d9d5f92",
       "checks": [
         {

@@ -35,8 +35,8 @@ function createCombatProbe(open,hostRevision){
    }
    const guarded=hit({control:1});
    ok(normal.conditions[p.condition]>0,'FUSION_CONDITION_MISSING');
-   // The current host can force a stun after its proc guard. Never certify this as protected.
-   const needsReview=control&&guarded.conditions.stunned>0;
+   // Decision 28 A also covers guaranteed and bound stuns.
+   const needsReview=control&&(!!guarded.conditions.stunned||guarded.loss!==normal.loss);
    return {...common,tier:e.tier,normal,immune,control,guarded,needsReview};
   }
   const weather=Object.keys(game.WX).filter(k=>game.WX[k][2][el]);
@@ -61,7 +61,7 @@ function validProbe(r,revision){
  const v=r.probe;
  return !!v&&v.hostRevision===revision&&v.effectId===r.effectId&&v.seed===r.seed&&
   v.scenario===r.scenario&&int(v.amount,1)&&r.probeDigest===hash(v)&&
-  (r.scenario==='boss'?v.needsReview===false&&v.tier==='boss'&&v.normal?.loss>0&&v.immune?.loss===0:
+  (r.scenario==='boss'?v.needsReview===false&&(!v.control||(v.guarded?.loss===v.normal?.loss&&!v.guarded?.conditions?.stunned))&&v.tier==='boss'&&v.normal?.loss>0&&v.immune?.loss===0:
    Array.isArray(v.variants)&&v.variants.some(x=>x.pct!==0)&&v.variants.some(x=>x.pct===0));
 }
 module.exports={createCombatProbe,validProbe};

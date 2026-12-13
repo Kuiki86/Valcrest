@@ -108,3 +108,23 @@ test('a different character never receives a personal unlock',async()=>{
  await A.rejects(createHost(services(x)).transact('foe',q));
  A.deepEqual(x.save,before);
 });
+test('school proposals preserve ordered roles and never promote unverified entries',()=>{
+ const rows=c.spellSnapshot().entries,byId=new Map(rows.map(row=>[row.id,row]));
+ const schools=new Set(c.snapshot().schools.filter(s=>s.kind==='magic').map(s=>s.id));
+ for(const row of rows){
+  A.equal(row.live,false);
+  if(row.schoolId){
+   A.ok(schools.has(row.schoolId));A.equal(row.schoolProposal,null);
+   for(const core of row.coreRoles)A.equal(byId.get(core).schoolId,row.schoolId);
+  }else{
+   const {primarySchoolId,secondarySchoolIds}=row.schoolProposal;
+   const ids=[primarySchoolId,...secondarySchoolIds];
+   A.ok(ids.every(id=>schools.has(id)));A.equal(new Set(ids).size,ids.length);
+   A.ok(Object.isFrozen(secondarySchoolIds));
+  }
+ }
+ A.equal(byId.get('019').schoolId,'licht');
+ A.equal(byId.get('V-024').schoolId,byId.get('001').schoolId);
+ A.deepEqual(byId.get('V-027').schoolProposal,{primarySchoolId:'beschw',secondarySchoolIds:['nekro']});
+ A.deepEqual(byId.get('pair:arkanschild:funke').schoolProposal,{primarySchoolId:'bann',secondarySchoolIds:['hervor']});
+});

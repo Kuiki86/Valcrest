@@ -1,6 +1,6 @@
-# Spellcraft 1.7.23 · Abnahme und Anschluss an das Spiel
+# Spellcraft 1.7.24 · Abnahme und Anschluss an das Spiel
 
-Stand 13.12.2026. Nur der Entwurfszweig #142 wurde geändert. Der Spielhost 84a3d42cb170d474b63b72fa0e9caadd270aedd4 und Discovery 30f83d5255d6718e484b71e49d1f174c4aa017d8 wurden in einer getrennten Arbeitskopie geprüft. Die gemeinsame Katalogrevision steht im [Beispiel](ports/example.json). Die Basis für Entscheidungen 26 und 27 ist der [Schnittstellenvertrag](ports/CONTRACT.md).
+Stand 13.12.2026. Nur der Entwurfszweig #142 wurde geändert. Die Hostbasis 26c3aa2282c68842d3d3f7185cc13770e57206a2 und Discovery mit Hoständerungen bei c50e080d1b454d60d44f9fddda33ebd55771da47 wurden in einer getrennten Arbeitskopie geprüft. Die gemeinsame Katalogrevision steht im [Beispiel](ports/example.json). Die Basis für Entscheidungen 26 und 27 ist der [Schnittstellenvertrag](ports/CONTRACT.md).
 
 ## Welle 8 · Wirkungsprüfung
 
@@ -10,12 +10,12 @@ Die gemeinsame Fusionsengine würfelt und führt den Grundzauber auf einer Kopie
 
 | Prüfung | Ergebnis |
 |---|---|
-| Zwei Seeds je Profil | 23 von 25 Profilen vollständig, ohne Host 16 von 25 |
+| Zwei Seeds je Profil | 25 von 25 Profilen vollständig, ohne Host 16 von 25 |
 | Umgebung | 16 Prüfungen für acht Wirkungen, alle vier Jahreszeiten und elementrelevante WX-Einträge |
-| Boss | 18 Prüfungen für neun Wirkungen, davon vier mit offenem Kontrollschutz |
+| Boss | 18 Prüfungen für neun Wirkungen, einschließlich Kontrollschutz |
 | Wiederholung | Fehlende oder veränderte Hostbelege können keinen erfolgreichen Plan ersetzen |
 
-**Offene Spielentscheidung** Bei aktivem cprot verhindert hitEnemy die zufällige Betäubung durch Blitz. Der nachfolgende explizite Zustand aus o.cond kann die Betäubung trotzdem setzen. Das betrifft Gewitter und Leerenblitz. Diese Profile bleiben mit CONTROL_PROTECTION_REVIEW unvollständig. Der Test unterscheidet den Elementeffekt vom garantierten Zustand. Bei einer Änderung der Regel die Erwartung in matrix.contract.cjs und die Prüfung am zentralen hitEnemy gemeinsam aktualisieren. Auch Nass plus Blitz und das Binden von Zuständen separat berücksichtigen. Keine der Messungen ersetzt eine produktive Freigabe.
+**Entscheidung 28 A und D06/C**. Der Spielhost aus #143 führt enemyControlAllowed und enemyApplyControlAware. Der gemeinsame Statuspfad in Spellcraft prüft den vom Host gelieferten Wert cprot für stunned und frozen. Bei aktivem Schutz bleiben Schaden, Manakosten und andere zulässige Zustände erhalten. Es gibt keine Ausnahmen. Der Host verwaltet die Schutzdauer. control.contract.cjs vergleicht beide Pfade und prüft normale, Elite- und Bossgegner, Echos, gebundene Treffer, Nass plus Blitz und den Ablauf. Ohne D06 darf der gemeinsame Prüflauf nicht grün werden.
 
 ## Welle 9 · Spiel und Forschung
 
@@ -33,14 +33,15 @@ Der jetzige Host speichert über localStorage, Web Locks und optional window.cla
 ## Welle 11 · Ablauf für die Zusammenführung
 
 1. #126–141 sind bereits integriert. #39 und #76 erneut auf Überschneidungen prüfen. Die Zielrevision dokumentieren. Keine alten DM-Sammelstände zusätzlich übernehmen.
-2. In einer temporären Arbeitskopie integration/spellcraft aus #142 und integration/discovery aus #143 nebeneinander bereitstellen. SPELLCRAFT_HOST auf einen vollständigen, unveränderten Checkout des Spielhosts setzen. Beide Zweige bleiben getrennt.
+2. In einer temporären Arbeitskopie integration/spellcraft aus #142 und integration/discovery aus #143 nebeneinander bereitstellen. SPELLCRAFT_HOST auf den Host einschließlich der Änderungen aus #143 setzen. In dessen Workflow beim Wechsel auf 1.7.24 die temporäre Ersetzung der alten Matrixerwartung entfernen und SPELLCRAFT_SHA aktualisieren. Beide Zweige bleiben getrennt.
 3. Mit Node 24, Python, Playwright und Chromium aus der Repository-Wurzel prüfen. Bei einem Host ohne Git-Metadaten zusätzlich SPELLCRAFT_HOST_REVISION auf den vollständigen geprüften Commit setzen.
 
 ```bash
 node --test integration/discovery/*.test.mjs
+node --test integration/discovery/*.host.mjs
 CHROME=/pfad/zu/chromium python3 integration/discovery/verify_browser.py
 CHROME=/pfad/zu/chromium SPELLCRAFT_HOST=/pfad/zum/spielhost bash integration/spellcraft/verify.sh
 ```
 
-4. Die Referenz umfasst 517 Discovery-Testausführungen, 18 Porttests, 17 Widerrufstests, 46 gemeinsame Vertragstests, sechs Spielstandvergleiche, 13 DM-/Orts-/Kampfprüfungen und vier Ansichtsprüfungen. Der historische Audit und die Fusionsregression laufen zusätzlich. Ein grüner Prüflauf bestätigt auch, dass die beiden offenen Profile gesperrt bleiben.
-5. Nach Freigabe zuerst #142 und dann #143 integrieren. Die Hostaufrufe und den produktiven Schalter erst anschließen, wenn Zugriff, Echtbestände, Transaktionsdienst, Katalog und Kontrollregel geprüft sind. Bei einem Fehler den Schalter deaktivieren und gespeicherte Reserven und Quittungen erhalten. Kein automatischer Merge oder Versand von Spielerinhalten.
+4. Die Referenz umfasst 573 Discovery-Testausführungen, 19 Porttests, 18 Widerrufstests, 46 gemeinsame Vertragstests, sechs Spielstandvergleiche, 25 gemeinsame Hosttests und vier Ansichtsprüfungen. Der historische Audit und die Fusionsregression laufen zusätzlich. Die 25 typisierten Profile sind ein Teil des Katalogs. 182 Einträge besitzen noch keinen typisierten Discovery-Aufruf.
+5. Nach Freigabe #142 vor #143 integrieren und vor Aktivierung gemeinsam testen. Die Hostaufrufe und den produktiven Schalter erst anschließen, wenn Zugriff, Echtbestände, Transaktionsdienst, Katalog und Kontrollregel geprüft sind. Bei einem Fehler den Schalter deaktivieren und gespeicherte Reserven und Quittungen erhalten. Kein automatischer Merge oder Versand von Spielerinhalten.

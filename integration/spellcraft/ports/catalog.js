@@ -10,7 +10,7 @@ const host=structuredClone(require('./host.json'));
 const {createHash}=require('node:crypto');
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const engineRevision='fc8a18cddf74eaec6d35b22a75cf900a36729994';
-const version='1.7.23';
+const version='1.7.24';
 const freeze=o=>{
  if(o&&typeof o==='object'&&!Object.isFrozen(o)){
   for(const value of Object.values(o))freeze(value);
@@ -20,7 +20,25 @@ const freeze=o=>{
 };
 const schools=host.schools;
 const disciplines=['Arcana','Mechanica','Electrica','Optica','Alchemica','Thermica','Materia','Vitalis'];
-const schoolOf=p=>schools.find(s=>s.name&&s.name===(host.cores[p.id]?.school??p.school))?.id??null;
+// Source labels are authoritative. Suggestions never supply a verified school or permission.
+const concepts={'019':'licht','G-034':'kraft'};
+const proposals={'003':['nekro','voodoo'],'leichenexplosion':['nekro','voodoo'],tiersprache:['druide'],
+ 'ERK-01':['erk'],'ERK-02':['erk'],'ERK-03':['erk'],'G-023':['druide','verw'],'G-026':['beschw']};
+const coreSchools=new Map([...data.cores,...fusion.list().filter(p=>p.elements)].map(p=>{
+ const label=host.cores[p.id]?.school??p.school;
+ const exact=schools.find(s=>s.name&&s.name===label)?.id??concepts[p.id]??null;
+ return [p.id,{exact,choices:exact?[exact]:proposals[p.id]??[]}];
+}));
+function schoolBinding(p){
+ const parent=data.variants.find(v=>v.id===p.id)?.parent;
+ const ids=p.cores??(parent?parent.split(' + '):[p.core??p.id]);
+ const sources=ids.map(id=>coreSchools.get(id));
+ if(sources.some(s=>!s))throw Error('UNKNOWN_SCHOOL_SOURCE:'+p.id);
+ const choices=[...new Set(sources.flatMap(s=>s.choices))];
+ if(choices.some(id=>!schools.some(s=>s.kind==='magic'&&s.id===id)))throw Error('UNKNOWN_SCHOOL:'+p.id);
+ const schoolId=sources.every(s=>s.exact&&s.exact===sources[0].exact)?sources[0].exact:null;
+ return {schoolId,schoolProposal:schoolId||!choices.length?null:{primarySchoolId:choices[0],secondarySchoolIds:choices.slice(1)}};
+}
 const modules=new Set(audit.entries.flatMap(x=>x.modules));
 const supported=new Map();
 const raw=[...data.cores,...data.variants,...fusion.list(),...fusion.forms()];
@@ -33,7 +51,7 @@ const entries=raw.map(p=>{
  const maxRank=p.cores||p.elements?4:p.form?5:host.cores[p.id]?20:old?.group==='variants'?null:5;
  const base=p.form?sc.inspect(p.core):p;
  const row={id:p.id,name:p.name,kind,route,coreRoles:roles,elementRoles:p.elements??[],
-  schoolId:schoolOf(base),status:evidence?'prototype':'unknown',live:false,
+  ...schoolBinding(p),status:evidence?'prototype':'unknown',live:false,
   costs:p.cores?{formula:'quote',manaRoles:p.cores.map(k=>sc.inspect(k).mana)}:{baseMana:base.mana??null},
   maxRank,visual:visuals.profile(p.id),modules:old?.modules??[],draft:null};
  // Only expose routes that have a concrete input schema and a local executor below.

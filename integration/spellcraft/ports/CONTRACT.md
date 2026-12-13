@@ -1,6 +1,6 @@
-# Spellcraft 1.7.23 · Vertrag für Discovery #143
+# Spellcraft 1.7.24 · Vertrag für Discovery #143
 
-Stand 13.12.2026. Nur im Entwurf #142. Gemeinsame Prüfung mit Discovery 30f83d5255d6718e484b71e49d1f174c4aa017d8, Spellcraft-Basis fc8a18cddf74eaec6d35b22a75cf900a36729994 und Host 84a3d42cb170d474b63b72fa0e9caadd270aedd4. [Beispiel](example.json) enthält einen Auszug und eine echte Messung auf einem Testzustand.
+Stand 13.12.2026. Nur im Entwurf #142. Gemeinsame Prüfung mit Discovery c50e080d1b454d60d44f9fddda33ebd55771da47, Spellcraft-Basis fc8a18cddf74eaec6d35b22a75cf900a36729994 und Host 26c3aa2282c68842d3d3f7185cc13770e57206a2. [Beispiel](example.json) enthält einen Auszug und eine echte Messung auf einem Testzustand.
 
 ## Zuständigkeiten
 
@@ -87,20 +87,20 @@ Bei gleicher Skala zählt maximal der offizielle Höchstrang. Der höhere bereit
 - read liefert discovery, mapping, approval und deployment aus dem authentifizierten Kontext. approval.masteryMappingDecisionId bindet die Entscheidung. Bei einem abweichenden Freigabekatalog bindet runtimeRevision den lokalen Katalog, digest das vollständige Profil mit dem freigegebenen maxRank. Das Limit darf die Implementierung nicht überschreiten.
 - migrate lädt den persönlichen Eintrag mit lineageId und den aktuellen offiziellen Rang. prepareMigration mit reserveMigrationSupported und planMasteryMigration aus #143 müssen denselben Plan liefern. Die private Quittung enthält migrationBinding und masteryReceipt. Reserve, Rang, Freischaltung, Entfernung des Experiments und Quittung werden gemeinsam gespeichert. Kein XP- oder Gegenstandsbonus.
 - release benötigt zusätzlich expectedReserveRevision, eine neue Katalogfreigabe und eine neue passende Entscheidung. planMasteryRelease und verifyMasteryReceipt verhindern die mehrfache Anrechnung. save.spellcraft.masteryReserves[discoveryId] enthält den aktuellen Stand. Die privaten portReceipts erhalten die Historie. register(session,discoveryId) ruft buildInventorum mit dem autorisierten Datensatz auf. Der Lesezugriff verwendet read(actorId,discoveryId,null).
-- native.js exportiert createNativeProgression({authenticate,load,resolveEvidence,compareAndSwap,sealNativeSave,discovery}). Für discovery zusätzlich workflow.mjs und save-adapter.mjs einbinden. transact(session,request) erwartet zusätzlich expectedRunId. load(actorId,runId) liefert den verifizierten nativen Spielstand nach NATIVE_HOST.md aus #143. resolveEvidence(envelope,request) liefert serverseitige Freigaben. Der Adapter nutzt readDiscoveryProjection, createDiscoveryService und projectDiscoveryCommit. Erst der äußere compareAndSwap speichert den gemeinsam versiegelten Stand. Der Test verwendet einen synthetischen Sealer und Speicher. Produktive Authentifizierung, native Ledger-Anbindung, Sperre während offener Widerrufe und geräteübergreifende Speicherung bleiben Hostaufgaben. Keine privaten Quittungen an Client, DM oder GitHub senden.
+- native.js exportiert createNativeProgression({authenticate,load,resolveEvidence,compareAndSwap,sealNativeSave,discovery}). Für discovery zusätzlich workflow.mjs und save-adapter.mjs einbinden. transact(session,request) erwartet zusätzlich expectedRunId. load(actorId,runId) liefert den verifizierten nativen Spielstand nach NATIVE_HOST.md aus #143. resolveEvidence(envelope,request) liefert serverseitige Freigaben. Der Adapter nutzt readDiscoveryProjection, createDiscoveryService und projectDiscoveryCommit. Erst der äußere compareAndSwap speichert den gemeinsam versiegelten Stand. Discovery nutzt createNativeLedgerSealer({openScope,createSharedSealer:game.createSealer}) aus native-ledger.mjs. Nur game.createSealer(open) ruft tx auf. Der gemeinsame Test verwendet ein simuliertes Backend und den echten Spielhost in einer Arbeitskopie. Produktive Authentifizierung, Sperre während offener Widerrufe und geräteübergreifende Speicherung bleiben Hostaufgaben. Keine privaten Quittungen an Client, DM oder GitHub senden.
 
 ## Testprotokoll · 13.12.2026
 
 | Prüfung | Ergebnis |
 |---|---|
 | verify.sh in gemeinsamer Arbeitskopie | Bestanden, 1.250 Spellcraft-, 35 Forschungs- und 20 Hextech-Gruppen sowie 66 zusätzliche Fusionsprüfungen |
-| revoke.test.cjs | 17/17 bestanden, darunter Eskalation, gemischte Quellen und Ablaufzeiten |
-| ports.test.cjs | 18/18 bestanden, einschließlich aller 25 typisierten Profile, Rollen, deterministischer Seeds, Abbruch, Übernahme und Sichtfilter |
+| revoke.test.cjs | 18/18 bestanden, darunter Eskalation, gemischte Quellen und Ablaufzeiten |
+| ports.test.cjs | 19/19 bestanden, einschließlich aller 25 typisierten Profile, Rollen, deterministischer Seeds, Abbruch, Übernahme und Sichtfilter |
 | discovery.contract.mjs gegen #143 | 46/46 bestanden, einschließlich Ablehnung veralteter oder fremder Berechtigungen und konkurrierender Schreibvorgänge |
-| Discovery-Gesamtlauf unter Node 24 | 517/517 Testausführungen bestanden, einschließlich beider Vorschlagspfade |
+| Discovery-Gesamtlauf unter Node 24 | 573/573 Testausführungen bestanden, einschließlich beider Vorschlagspfade |
 | host.contract.cjs | Bestanden für Gosse, Novize und Knappe, je ein frisch vom Host erzeugter Spielstand vor und während des Kampfes |
-| DM- und Kampfbrückentests | 12 Skripte für Ortskontext und DM sowie combat-host-bridge.cjs auf 84a3d42 bestanden |
-| Wirkungsabhängige Matrix | 23 von 25 mit Host vollständig. Gewitter und Leerenblitz warten auf die Entscheidung über Kontrollschutz |
+| Discovery-Hosttests | 25/25 auf c50e080 einschließlich nativer Speicherung, Kontrollschutz und Katalogvergleich |
+| Wirkungsabhängige Matrix | 25 von 25 mit D06-Host vollständig, einschließlich Gewitter und Leerenblitz |
 | Aktueller Browserlauf | Chromium bestanden. Arkanum mit Touch, Tastatur, Fokus, Nexus und Waage, Discovery-Prototyp sowie Host-Start bei 385 und 1280 Pixeln auf der Zweigbasis |
 | Private Bestands-Spielstände, produktive Authentifizierung, echte CAS-Persistenz, Live-Gateway | Nicht ausgeführt, keine entsprechenden Eingaben oder Hostdienste angebunden |
 
@@ -134,3 +134,14 @@ scenarios.requirements(effectId) nennt alle elf Prüfarten mit Begründung. [Bei
 createHost benötigt zusätzlich simulationPlanner. read liefert unter simulation die vom Host festgelegten seeds, authentifizierte receipts und verified=true. Die Freigabe in authorization.proof.simulationPlanId muss zur erneut berechneten planId passen. Die Planbindung umfasst Figur, Entdeckung und Revision, Wirkungsprofil, Policy, Katalog, Szenarien und Seeds. Der Hash ersetzt keine serverseitige Authentifizierung. Der Host gibt die Pflichtfälle niemals dem Client zur Auswahl. Die Auswertung nutzt ausschließlich assessSimulation aus #143. Einzelne Aufrufe von runtime.simulate dienen weiterhin Diagnosezwecken.
 
 Die Vertragstests ohne Spielhost verwenden zwei Seeds pro Profil. Zehn Selbstschutzprofile, vier Vitalitätsprofile, Korrosion und Sternenfall erreichen in den Testzuständen die vollständige Pflichtabdeckung. Die übrigen neun klassischen Wirkungen brauchen den isolierten Spielhost. matrix.contract.cjs prüft diese Fälle zusätzlich. Die lokale Abdeckung ist keine Freigabe für echte Spielstände. Widerruf und Meisterschaft sind in den Entscheidungen 26 und 27 geregelt.
+
+
+## Entscheidung 28 · Gemeinsame Prüfung
+
+Der Host stellt cprot je Ziel aus der laufenden Begegnung bereit. Keine Eingaben aus Entwurf oder DM übernehmen. Der isolierte Statuspfad berücksichtigt Betäubung und Einfrieren. Die Kontrolle läuft beim Host aus. Bei später genehmigten Ausnahmen ist die Gleichheit beider Pfade erneut zu prüfen.
+
+Für D04 liest der Host nach erfolgreichem Speichern die private Quittung und den Bestand erneut. verifyCommittedSpellcraftRevocation aus #143 muss die aktuelle Epoche bestätigen. Der Test deckt reguläre und kritische Widerrufe einschließlich eines veralteten Nachweises ab.
+
+## Schulzuordnung
+
+72 Einträge haben eine eindeutige schoolId aus Host, Konzept oder übereinstimmenden Quellen. 135 haben schoolId null und einen unverbindlichen schoolProposal mit primarySchoolId und secondarySchoolIds. Die Vorschläge dienen der Prüfung. Sie erteilen weder Zugriff noch eine Mentor- oder Assetfreigabe. Die Zuordnung zu den 207 Einträgen und 876 Kostenvergleiche prüft catalog-source.host.mjs aus #143. 25 Profile besitzen einen typisierten Ausführungspfad. Alle 207 bleiben live false.

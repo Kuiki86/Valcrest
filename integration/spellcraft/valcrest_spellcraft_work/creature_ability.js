@@ -17,6 +17,7 @@ function validSource(s,e){
  return sourceKinds.has(e.sourceKind)&&id(e.sourceId)&&id(e.originId)&&id(e.castId)&&(e.ownerId===null||id(e.ownerId))&&!own(s.summonProvenance??{},e.sourceId)&&(e.sourceKind==='spell'?typeof e.spellId==='string'&&!!require('./spellcraft').inspect(e.spellId)&&require('./spellcraft').inspect(e.spellId).status!=='proposal_pending_approval':e.spellId==null);
 }
 function spellFor(e){return e.sourceKind?e.spellId??null:e.spellId??'G-026';}
+function blocksControl(target,statusId){return ['stunned','frozen'].includes(statusId)&&!!target.cprot;}
 function store(s,targetId,entry,emit){
  ok(!require('./companion_essence').immune(s,targetId,entry.statusId),'CREATURE_STATUS_IMMUNE');
  s.creatureStatuses??={};const rows=s.creatureStatuses[targetId]??={};const previous=rows[entry.statusId];
@@ -35,8 +36,8 @@ function validate(s){
 function apply(s,{unit,group,targetId,statusId,applied},emit){const target=units.get(s,targetId),profile=unit.original.statusProfiles?.[statusId];
  ok(target?.hp>0,'CREATURE_STATUS_TARGET_UNAVAILABLE');
  ok(!applied||!require('./companion_essence').immune(s,targetId,statusId),'CREATURE_STATUS_IMMUNE');
- if(!profile){emit(applied?'status.hostConfirmed':'status.hostResisted',{status:statusId});return;}
- if(!applied){emit('status.hostResisted',{status:statusId});return;}
+ if(!applied||blocksControl(target,statusId)){emit('status.hostResisted',{status:statusId});return;}
+ if(!profile){emit('status.hostConfirmed',{status:statusId});return;}
  ok(!require('./temporal_engine').isStased(s,targetId),'CREATURE_STATUS_TARGET_STASED');
  store(s,targetId,{...(group.originKey?{originKey:group.originKey}:{}),statusId,sourceId:unit.id,ownerId:group.ownerId,castId:group.id,...(group.spellId==='G-026'?{}:{spellId:group.spellId}),remaining:profile.duration,blocksMovement:profile.blocksMovement,...(profile.periodic?{periodic:{amount:require('./summon_scaling').scale(profile.periodic.amount,group.coreLevel),element:profile.periodic.element}}:{})},emit);
 }
@@ -92,6 +93,11 @@ function special(state,r){return m.transact(state,r,'creature-special',['unitId'
  ok(h&&Object.keys(h).every(k=>['initiativeConfirmed','authorized','visible','hostile','commandAllowed','hitPassed','statusApplied'].includes(k))&&['initiativeConfirmed','authorized','visible','hostile','commandAllowed'].every(k=>h[k]===true)&&typeof h.hitPassed==='boolean'&&typeof h.statusApplied==='boolean'&&(h.hitPassed||!h.statusApplied),'CREATURE_SPECIAL_HOST_REQUIRED');
  ok(policy.available&&require('./companion_combat').options(s,r.unitId,[r.targetId]).includes(r.targetId)&&!require('./temporal_engine').isStased(s,r.targetId),'CREATURE_SPECIAL_ACTION_UNAVAILABLE');
  unit.lastActionRound=s.chronicle.round;const ctx={sourceId:unit.id,ownerId:group.ownerId,targetId:r.targetId,castId:group.id,spellId:group.spellId,abilityId:r.abilityId};const ev=(type,detail)=>emit(type,{...ctx,...detail});
- ev('summon.specialResolved',{outcome:!h.hitPassed?'miss':h.statusApplied?'applied':'resisted',position:xy(units.get(s,r.targetId).position)});if(h.hitPassed)apply(s,{unit,group,targetId:r.targetId,statusId:p.statusId,applied:h.statusApplied},ev);if(h.hitPassed&&h.statusApplied)m.visual(emit,group.spellId,'impact',[units.get(s,r.targetId).position]);return {outcome:!h.hitPassed?'miss':h.statusApplied?'applied':'resisted'};
+ const target=units.get(s,r.targetId),applied=h.statusApplied&&!blocksControl(target,p.statusId);
+ const outcome=!h.hitPassed?'miss':applied?'applied':'resisted';
+ ev('summon.specialResolved',{outcome,position:xy(target.position)});
+ if(h.hitPassed)apply(s,{unit,group,targetId:r.targetId,statusId:p.statusId,applied},ev);
+ if(applied)m.visual(emit,group.spellId,'impact',[target.position]);
+ return {outcome};
  });}
-module.exports={remove,resolveStatusDamage,validSource,spellFor,store,validPeriodic,isPeriodicResolution,validateProfiles,validate,apply,clear,policy,targetTurn,special};
+module.exports={blocksControl,remove,resolveStatusDamage,validSource,spellFor,store,validPeriodic,isPeriodicResolution,validateProfiles,validate,apply,clear,policy,targetTurn,special};

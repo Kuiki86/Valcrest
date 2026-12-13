@@ -163,3 +163,16 @@ test('legacy provenance requires review before any further use',async()=>{
  A.ok(r.receipt.paused);A.ok(x.save.combat.actors.hero.elementShield);
  A.throws(()=>require('./host').assertCanAdvance(x.save),/REVOCATION_PENDING/);
 });
+test('D04 persisted receipt and epoch after reload',async()=>{
+ for(const [reason,canonical] of [['routine','balance'],['exploit','exploit']]){
+  const x=active(shield),q=revoke(x,reason),d=services(x).discovery;
+  const decision={confirmed:true,decisionId:q.requestId,ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3,reason:canonical};
+  const prepared=d.prepareSpellcraftRevocation({decision,snapshot:x.revocation.inventory,context:{actorId:'hero',requestId:q.requestId,saveRevision:x.revision,epoch:x.epoch,provenanceVerified:true,adapterCoverageVerified:true}});
+  await createHost(services(x)).transact('hero',q);
+  const loaded=JSON.parse(JSON.stringify(x.save));
+  const result={receipt:loaded.spellcraft.portReceipts[require('./catalog').hash(['hero',q.requestId])]};
+  const after={...decision,verified:true,committed:true,complete:true,requestId:q.requestId,saveRevision:x.revision,epoch:x.epoch,revoked:true,researchPreserved:true,masteryPreserved:true,rewardsGranted:false,revocation:loaded.spellcraft.experimental.trial.revocation,effects:require('./revocation').inventory(loaded,decision)};
+  A.equal(d.verifyCommittedSpellcraftRevocation(prepared,result,after).status,'confirmed');
+  A.equal(d.verifyCommittedSpellcraftRevocation(prepared,result,{...after,epoch:x.epoch-1}).status,'unconfirmed');
+ }
+});
