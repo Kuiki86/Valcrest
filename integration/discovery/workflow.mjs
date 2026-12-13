@@ -67,7 +67,8 @@ export function createDiscoveryService({authenticate,read,commit}){
   const actor=await authenticate(session);
   require(actor&&id(actor.actorId),'AUTH');
   const ctx=await read(actor,command.discoveryId,command.requestId);
-  require(ctx?.actorId===actor.actorId&&Number.isSafeInteger(ctx.saveRevision)&&Number.isSafeInteger(ctx.epoch),'HOST_CONTEXT');
+  const admin=command.type==='developerDecision';
+  require(ctx?.principalId===actor.actorId&&id(ctx.actorId)&&(!admin?ctx.actorId===actor.actorId:actor.roles?.includes('discovery-admin')&&ctx.adminAuthorized===true)&&Number.isSafeInteger(ctx.saveRevision)&&ctx.saveRevision>=0&&Number.isSafeInteger(ctx.epoch)&&ctx.epoch>=0,'HOST_CONTEXT');
   const signature=JSON.stringify([command.type,command.discoveryId,command.expectedSaveRevision,command.draft??null]);
   if(ctx.priorReceipt){require(ctx.priorReceipt.signature===signature,'REQUEST_REUSED');return {replayed:true,receipt:copy(ctx.priorReceipt)};}
   require(ctx.saveRevision===command.expectedSaveRevision,'STALE_SAVE');
@@ -76,11 +77,12 @@ export function createDiscoveryService({authenticate,read,commit}){
    require(!state,'EXISTING_DISCOVERY');
    state=createDiscovery({discoveryId:command.discoveryId,ownerId:actor.actorId,draft:command.draft,catalogRevision:ctx.registry.sourceRevision});
   }else{
-   require(state?.id===command.discoveryId&&state.ownerId===actor.actorId,'OWNER');
+   require(state?.id===command.discoveryId&&state.ownerId===ctx.actorId,'OWNER');
    if(command.type==='revise'){
     state=reviseDiscovery(state,{actorId:actor.actorId,expectedRevision:state.revision,draft:command.draft,catalogRevision:ctx.registry.sourceRevision});
     delete state.balance;
    }else if(command.type==='queueProposal'){
+    require(!ctx.pendingProposal,'PROPOSAL_ALREADY_PENDING');
     const view=inspectDiscovery(state,ctx);
     require(view.route.status==='eligible','PROPOSAL_INELIGIBLE');
     const proposal=preparePublicProposal({route:view.route,publicId:ctx.publicId,publicContent:ctx.publicContent,review:ctx.publicReview,policy:ctx.gatewayPolicy});
@@ -96,7 +98,7 @@ export function createDiscoveryService({authenticate,read,commit}){
     state=finalizeMigration(state,ctx.migrationBinding,ctx.hostMigrationResult).discovery;
    }else if(command.type==='grantExperiment'){
     const grant=evaluateExperimental(state,ctx.registry,ctx.proof,ctx.experimentalPolicy);
-    require(grant.allowed,'EXPERIMENT_BLOCKED');
+    require(grant.allowed&&ctx.entitlementExists!==true,'EXPERIMENT_BLOCKED');
     extra.entitlement=grant.entitlement;
    }else{
     state=advanceDiscovery(state,{type:command.type,expectedRevision:state.revision},ctx);
@@ -104,7 +106,7 @@ export function createDiscoveryService({authenticate,read,commit}){
   }
   const receipt={signature,requestId:command.requestId,discoveryId:state.id,stage:state.stage,discoveryRevision:state.revision,saveRevision:ctx.saveRevision+1};
   require(Number.isSafeInteger(receipt.saveRevision),'REVISION_OVERFLOW');
-  require(await commit({actorId:actor.actorId,epoch:ctx.epoch,expectedRevision:ctx.saveRevision,revision:receipt.saveRevision,state,receipt,...extra})===true,'CAS_CONFLICT');
+  require(await commit({actorId:ctx.actorId,principalId:actor.actorId,epoch:ctx.epoch,expectedRevision:ctx.saveRevision,revision:receipt.saveRevision,state,receipt,...extra})===true,'CAS_CONFLICT');
   return {replayed:false,receipt:copy(receipt)};
  }
  return Object.freeze({execute});
