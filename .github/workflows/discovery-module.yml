@@ -1,0 +1,21 @@
+name: Discovery module CI
+on:
+  pull_request:
+    paths:
+      - 'integration/discovery/**'
+      - '.github/workflows/discovery-module.yml'
+permissions:
+  contents: read
+jobs:
+  discovery-node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Discovery tests
+        run: node --test integration/discovery/*.test.mjs
