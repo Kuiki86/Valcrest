@@ -8,15 +8,16 @@ const effect='pair:019:arkanschild';
 function fixture(effectId='feuersturm',rank=1){
  const entry=catalog.spellSnapshot().entries.find(p=>p.id===effectId);
  const a={hp:150,maxHp:150,mana:100,actions:4,position:{x:1,y:1},harmony:50,
-  ...fusion.migrate({hero:{cores:['feuersturm','sternenfall','gewitter'],coreXp:{feuersturm:150,sternenfall:150,gewitter:150}},spells:[]}).spellcraft};
+  ...fusion.migrate({hero:{cores:fusion.list().filter(x=>x.elements).map(x=>x.id),coreXp:{feuersturm:150,sternenfall:150,gewitter:150}},spells:[]}).spellcraft};
  a.progress.coreMastery={'015':5,'019':5,arkanschild:5,giftklinge:5,steinhaut:5,heiligeslicht:5,lebensband:5};
+ for(const k of entry.coreRoles)a.progress.coreMastery[k]=5;
  const foe={...structuredClone(a),position:{x:2,y:1},resistances:{feuer:50}};
  const state=journal.start({mode:'combat',revision:0,arena:{width:10,height:10,blocked:[],protected:[],nullzone:[]},
   actors:{hero:a,foe},effects:{},receipts:{},outbox:[],
   equipment:{mail:{ownerId:'foe',maximum:100,durability:100,baseAC:5,equipped:true,visible:true,material:'normal'}}},'trial');
  const binding={...plan,effectId,profile:structuredClone(entry.draft.profile),rank,actorId:'hero',mastery:3,policyVersion:'test1',
   primarySchoolId:'bann',profileId:'experiment1',researchRevision:8,learningGoal:'lever',completionId:'c1'};
- const action={requestId:'cast1',targets:entry.draft.profile.target==='allies'?['hero','foe']:['foe'],range:3,
+ const action={requestId:'cast1',targets:entry.draft.profile.target==='self'?['hero']:entry.draft.profile.target==='allies'?['hero','foe']:['foe'],range:3,
   consent:true,revision:0,actorId:'hero',effectId,rank,authorized:true,cooldownReady:true,cooldown:0,lineOfSight:true,applied:true,duration:2,
   exposureConfirmed:true,objectId:'mail'};
  return {state,binding,action};

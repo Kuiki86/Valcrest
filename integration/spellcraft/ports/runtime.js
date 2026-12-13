@@ -5,8 +5,8 @@ const catalog=require('./catalog'),fusion=require('../valcrest_spellcraft_work/f
 const journal=require('../valcrest_spellcraft_work/combat_chronicle');
 const {int,id,ok,dist}=require('../valcrest_spellcraft_work/modular_transaction');
 const {revision,engineRevision,freeze}=catalog;
-const fields=['round','type','actorId','sourceId','targetId','recipientId','spellId','element','hpLoss','healing','status','duration','structuralDamage'];
-const visibleTypes=['damage.applied','heal.applied','status.applied','status.ended','structure.damaged','corrosion.applied','corrosion.ended'];
+const fields=['round','type','actorId','sourceId','targetId','recipientId','spellId','element','hpLoss','points','remaining','healing','status','duration','structuralDamage'];
+const visibleTypes=['shield.created','shield.ended','damage.applied','heal.applied','status.applied','status.ended','structure.damaged','corrosion.applied','corrosion.ended'];
 function chronicle(s,canSeeEvent){
  return journal.visibleEntries(s,canSeeEvent).filter(e=>visibleTypes.includes(e.type))
   .map(e=>Object.fromEntries(fields.filter(k=>Object.hasOwn(e,k)).map(k=>[k,e[k]])));
@@ -32,7 +32,10 @@ function run(state,binding,action,random){
    !state.arena.protected.some(pos=>dist(pos,state.actors[k].position)===0)&&
    !require('../valcrest_spellcraft_work/nullzone_engine').contains(state,state.actors[k].position)),'BAD_TARGET');
  const h={authorized:true,effectId},q={id:requestId,expectedRevision:state.revision,actorId,spellId:effectId,rank,hostCheck:h};
- if(p.family==='vitality'){
+ if(p.family==='elementShield'){
+  ok(targets.length===1&&targets[0]===actorId,'SELF_ONLY');
+  delete q.hostCheck;
+ }else if(p.family==='vitality'){
   ok(action.consent===true,'CONSENT_REQUIRED');q.targetIds=h.eligibleTargetIds=targets;
  }else{
   ok(targets.length===1&&targets[0]!==actorId,'ONE_OPPONENT_REQUIRED');
@@ -96,9 +99,10 @@ function simulate(plan,fixture){
    ok(runId===scenario+':'+seed,'INVALID_RUN');
    const input=fixture[scenario];if(!input)return out;
    const {state,binding,action}=structuredClone(input);
+   ok(!state.chronicle?.entries?.length&&state.chronicle?.round===1,'FRESH_FIXTURE_REQUIRED');
    ok(binding.discoveryId===discoveryId&&binding.discoveryRevision===discoveryRevision&&binding.catalogRevision===revision,'STALE_SCENARIO');
    const p=resolve(binding.effectId,binding.profile);
-   out.effectId=p.id;
+   out.effectId=p.id;out.rank=binding.rank;out.profileDigest=catalog.hash(binding.profile);
    if(!exercise(scenario,p,state,binding,action))return out;
    const random=dice(seed),before=state.actors[binding.actorId],start=state.chronicle.entries.length;
    let x=run(state,binding,action,random);
@@ -134,6 +138,9 @@ function simulate(plan,fixture){
    const damage=events.reduce((a,e)=>a+(e.hpLoss??0),0);
    const metrics={resourceCost,actions,damagePerAction:damage/actions,damagePerResource:damage/resourceCost};
    const touched=new Set(events.map(e=>e.recipientId??e.targetId).filter(Boolean));
+   if(p.family==='elementShield'&&after.elementShield?.spellId===p.id){
+    touched.add(binding.actorId);metrics.duration=after.elementShield.remaining;
+   }
    if(p.family==='vitality')for(const k of action.targets)if(x.state.vitality?.[k]?.spellId===p.id)touched.add(k);
    metrics.affectedTargets=touched.size;
    if(scenario==='group')ok(touched.size>1,'GROUP_NOT_EXERCISED');
@@ -142,6 +149,8 @@ function simulate(plan,fixture){
    metrics.range=action.range;
    const status=events.find(e=>e.type==='status.applied');
    if(status?.duration)metrics.duration=status.duration;
+   const corrosion=events.find(e=>e.type==='corrosion.applied');
+   if(corrosion?.duration)metrics.duration=corrosion.duration;
    if(status?.status==='stunned')metrics.controlTurns=status.duration;
    if(p.family==='vitality')metrics.duration=x.state.vitality[action.targets[0]].remaining;
    return {...out,status:'pass',metrics,events};
@@ -155,6 +164,8 @@ function balanceCompare({sample,references,policy,approvedVersion,registry,evalu
  ok(sample.status==='pass'&&sample.catalogRevision===revision&&sample.engineRevision===engineRevision&&
   policy?.version===approvedVersion&&typeof approvedVersion==='string'&&registry.sourceRevision===revision&&registry.complete===true,'UNVERIFIED_BALANCE');
  const category=catalog.operation(sample.effectId);
+ const authentic=s=>s.profileDigest===catalog.hash(catalog.spellSnapshot().entries.find(p=>p.id===s.effectId)?.draft?.profile??null);
+ ok(authentic(sample),'PROFILE_CHANGED');
  const ready=id=>{
   const draft=catalog.spellSnapshot().entries.find(x=>x.id===id)?.draft;
   return !!draft&&registry.checkCapabilities(draft.profile.operations.map(o=>o.capabilityId)).ready;
@@ -163,7 +174,7 @@ function balanceCompare({sample,references,policy,approvedVersion,registry,evalu
  ok(category&&references.length>0,'NO_COMPARATOR');
  const comparators=references.map(ref=>{
   const other=catalog.operation(ref.effectId),draft=catalog.spellSnapshot().entries.find(x=>x.id===ref.effectId)?.draft;
-  ok(other&&!ref.liveMutation&&!ref.rewardGranted&&other.id!==category.id&&other.family===category.family&&ref.status==='pass'&&ref.engineRevision===engineRevision&&
+  ok(other&&authentic(ref)&&ref.rank===sample.rank&&!ref.liveMutation&&!ref.rewardGranted&&other.id!==category.id&&other.family===category.family&&ref.status==='pass'&&ref.engineRevision===engineRevision&&
    ref.catalogRevision===revision&&ref.scenario===sample.scenario&&ref.seed===sample.seed&&
    registry.checkCapabilities(draft.profile.operations.map(x=>x.capabilityId)).ready,'INVALID_REFERENCE');
   return {id:ref.effectId,status:'implemented',catalogRevision:revision,metrics:ref.metrics};

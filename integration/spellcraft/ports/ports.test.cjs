@@ -6,7 +6,7 @@ const {fixture,hostContext,services,effect,plan}=require('./fixtures.cjs');
 const q={kind:'migrate',requestId:'req',expectedRevision:7,discoveryId:'trial'};
 test('current immutable 207-entry catalog, distinct roles and assets',()=>{
  const s=c.spellSnapshot();
- A.equal(s.entries.length,207);A.equal(s.entries.filter(x=>x.draft).length,15);
+ A.equal(s.entries.length,207);A.equal(s.entries.filter(x=>x.draft).length,25);
  A.equal(s.complete,false);A.throws(()=>s.entries.pop());
  A.equal(c.snapshot().schools.length,25);A.equal(c.snapshot().disciplines.length,8);
  A.equal(c.combatSnapshot().specials.length,11);
@@ -87,4 +87,23 @@ test('no cross-profile simulation report or migration in active combat',async()=
  const runs=['single-target','group'].map(scenario=>({scenario,seed:1,runId:scenario+':1'}));
  A.throws(()=>r.simulate({...plan,runs},{'single-target':fixture(),group:fixture(effect)}),/MIXED_PROFILES/);
  await A.rejects(createHost(services(hostContext())).transact('hero',q),/MIGRATION_OUTSIDE_COMBAT_REQUIRED/);
+});
+test('every typed effect runs through the same casting entry and retains its exact ID',()=>{
+ const rows=c.spellSnapshot().entries.filter(p=>p.draft);
+ for(const p of rows){
+  const scenario=p.draft.profile.target==='allies'?'group':'single-target';
+  const input=fixture(p.id),v=run(scenario,input);
+  A.equal(v.status,'pass',p.id+' '+v.error);
+  A.equal(v.effectId,p.id);A.equal(v.metrics.resourceCost,f.quote(p.id,50,1));
+  if(p.draft.profile.target==='self'){
+   A.equal(v.events[0].type,'shield.created');A.equal(v.events[0].element,p.draft.profile.operations[0].elementId);
+   input.action.targets=['foe'];A.equal(run(scenario,input).status,'fail');
+  }
+ }
+});
+test('a different character never receives a personal unlock',async()=>{
+ const x=hostContext();x.actorId='foe';x.save.combat=null;
+ const before=structuredClone(x.save);
+ await A.rejects(createHost(services(x)).transact('foe',q));
+ A.deepEqual(x.save,before);
 });

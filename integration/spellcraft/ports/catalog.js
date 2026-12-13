@@ -3,6 +3,7 @@ const fusion=require('../valcrest_spellcraft_work/fusion_engine');
 const sc=require('../valcrest_spellcraft_work/spellcraft');
 const visuals=require('../valcrest_spellcraft_work/spell_visual_bridge');
 const {data}=require('../valcrest_spellcraft_work/fusion_catalog');
+const shields=require('../valcrest_spellcraft_work/shield_engine').profiles;
 const audit=require('../valcrest_spellcraft_work/EXECUTION_AUDIT_1.7.15.json');
 const combat=require('../valcrest_spellcraft_work/combat_balance.json');
 const host=structuredClone(require('./host.json'));
@@ -36,16 +37,18 @@ const entries=raw.map(p=>{
   costs:p.cores?{formula:'quote',manaRoles:p.cores.map(k=>sc.inspect(k).mana)}:{baseMana:base.mana??null},
   maxRank,visual:visuals.profile(p.id),modules:old?.modules??[],draft:null};
  // Only expose routes that have a concrete input schema and a local executor below.
- const capabilityId=p.elements?'classic_fusion':p.family==='vitality'?'vitality_engine':
+ const shield=shields[p.id];
+ const capabilityId=shield?'shield_engine':p.elements?'classic_fusion':p.family==='vitality'?'vitality_engine':
   p.effect==='corrosion'?'equipment_engine':null;
  if(capabilityId){
-  const target=p.elements?'actor':p.effect==='corrosion'?'equipment':'allies';
-  const operation={capabilityId,operationId:p.effect??'damage',parameterProfileId:p.id,targetId:target};
+  const target=shield?'self':p.elements?'actor':p.effect==='corrosion'?'equipment':'allies';
+  const operation={capabilityId,operationId:shield?'elementShield':p.effect??'damage',parameterProfileId:p.id,targetId:target};
+  if(shield)operation.elementId=shield;
   if(p.elements)operation.elementId=p.element;
   const operations=[operation];
   if(p.condition)operations.push({capabilityId:'status_source_engine',operationId:'apply',statusId:p.condition,parameterProfileId:p.id,targetId:target});
   row.draft={coreRoles:roles,profile:{trigger:'cast',target,operations,contexts:['combat']}};
-  supported.set(p.id,p);
+  supported.set(p.id,shield?{...p,family:"elementShield"}:p);
  }
  return row;
 });
@@ -54,17 +57,21 @@ for(const [id,x] of Object.entries(host.cores)){
  const p=sc.inspect(id);
  if(!p||p.mana!==x.mana||p.element!==x.element)throw Error('HOST_DRIFT:'+id);
 }
-for(const id of ['classic_fusion','status_source_engine','equipment_engine','damage_engine','fusion_rules','world_transfer'])modules.add(id);
+for(const id of ['shield_engine','classic_fusion','status_source_engine','equipment_engine','damage_engine','fusion_rules','world_transfer'])modules.add(id);
 const capabilities=[...modules].sort().map(id=>{
  const ops=entries.flatMap(x=>x.draft?.profile.operations??[]).filter(o=>o.capabilityId===id);
  return {id,status:'prototype',modes:ops.length?['combat']:[],operations:[...new Set(ops.map(o=>o.operationId))],
   parameterProfileIds:ops.map(o=>o.parameterProfileId),limits:ops.length?{minRank:1,maxRank:4,castsPerRequest:1}:null};
 });
 const specials=Object.entries(combat.specials).map(([weapon,p])=>({weapon,...p,status:'prototype'}));
-const {readFileSync}=require('node:fs');
-const adapterDigest=hash(['catalog.js','host.js','runtime.js'].map(file=>readFileSync(require('node:path').join(__dirname,file),'utf8')));
-const revision=hash([version,engineRevision,adapterDigest,host,entries,capabilities,specials,combat.cooldown]);
-const meta={version,adapterDigest,sourceRevision:revision,revision,engineRevision,hostRevision:host.revision,complete:false};
+const {readFileSync,readdirSync}=require('node:fs');
+const path=require('node:path');
+const root=path.join(__dirname,'../valcrest_spellcraft_work');
+const engineDigest=hash(readdirSync(root).filter(name=>/\.(js|json)$/.test(name)&&!name.startsWith('test')).sort()
+ .map(file=>[file,hash(readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n'))]));
+const adapterDigest=hash(['catalog.js','host.js','runtime.js'].map(file=>readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n')));
+const revision=hash([version,engineRevision,engineDigest,adapterDigest,host,entries,capabilities,specials,combat.cooldown]);
+const meta={version,engineDigest,adapterDigest,sourceRevision:revision,revision,engineRevision,hostRevision:host.revision,complete:false};
 const snapshot=freeze({...meta,schools,disciplines,capabilities});
 const spells=freeze({...meta,entries:entries.map(x=>({...x,revision}))});
 const combatView=freeze({...meta,specials,cooldown:structuredClone(combat.cooldown)});

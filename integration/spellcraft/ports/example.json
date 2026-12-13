@@ -1,0 +1,175 @@
+{
+  "snapshotExcerpt": {
+    "version": "1.7.19",
+    "engineDigest": "c23509299d5ed201c9b09b11540079de89329995546f985fe4c4758e2dacb8f7",
+    "adapterDigest": "5a8b798589673cf40b34a1b695b8010d107d8cd194020bc03733438b5e64ac9f",
+    "sourceRevision": "8fc5e8cce1d8d4d2ec696570f163054cca21e44f74a54c3d01e7548ff0fef503",
+    "revision": "8fc5e8cce1d8d4d2ec696570f163054cca21e44f74a54c3d01e7548ff0fef503",
+    "engineRevision": "fc8a18cddf74eaec6d35b22a75cf900a36729994",
+    "hostRevision": "c46ab8b9432612ee90de8580d900cd48de08b3a7",
+    "complete": false,
+    "schools": [
+      {
+        "id": "hervor",
+        "name": "Hervorrufung",
+        "kind": "magic",
+        "assetId": "fx_feuer",
+        "mentorIds": [
+          "npc_magistra-ilvane-sorrel"
+        ]
+      },
+      {
+        "id": "bann",
+        "name": "Bannmagie",
+        "kind": "magic",
+        "assetId": "fx_arkan",
+        "mentorIds": []
+      },
+      {
+        "id": "klinge",
+        "kind": "combat",
+        "assetId": "fx_phys",
+        "mentorIds": [
+          "aldric"
+        ]
+      }
+    ],
+    "disciplines": [
+      "Arcana",
+      "Mechanica",
+      "Electrica",
+      "Optica",
+      "Alchemica",
+      "Thermica",
+      "Materia",
+      "Vitalis"
+    ],
+    "capabilities": [
+      {
+        "id": "vitality_engine",
+        "status": "prototype",
+        "modes": [
+          "combat"
+        ],
+        "operations": [
+          "steadfast",
+          "light",
+          "bastion",
+          "sharing"
+        ],
+        "parameterProfileIds": [
+          "pair:019:steinhaut",
+          "pair:019:heiligeslicht",
+          "pair:019:arkanschild",
+          "pair:019:lebensband"
+        ],
+        "limits": {
+          "minRank": 1,
+          "maxRank": 4,
+          "castsPerRequest": 1
+        }
+      }
+    ]
+  },
+  "entry": {
+    "id": "pair:019:arkanschild",
+    "name": "Lebensbastion",
+    "kind": "fusion",
+    "route": "fusion_rules",
+    "coreRoles": [
+      "019",
+      "arkanschild"
+    ],
+    "elementRoles": [],
+    "schoolId": null,
+    "status": "prototype",
+    "live": false,
+    "costs": {
+      "formula": "quote",
+      "manaRoles": [
+        4,
+        2
+      ]
+    },
+    "maxRank": 4,
+    "visual": {
+      "effectId": "spellfx:pair:019:arkanschild",
+      "palette": "light",
+      "cast": "vitality-bastion-cast",
+      "travel": null,
+      "impact": "vitality-bastion-impact",
+      "persistent": "vital-aura",
+      "artStatus": "direction_only",
+      "renderStatus": "not_integrated"
+    },
+    "modules": [],
+    "draft": {
+      "coreRoles": [
+        "019",
+        "arkanschild"
+      ],
+      "profile": {
+        "trigger": "cast",
+        "target": "allies",
+        "operations": [
+          {
+            "capabilityId": "vitality_engine",
+            "operationId": "bastion",
+            "parameterProfileId": "pair:019:arkanschild",
+            "targetId": "allies"
+          }
+        ],
+        "contexts": [
+          "combat"
+        ]
+      }
+    },
+    "revision": "8fc5e8cce1d8d4d2ec696570f163054cca21e44f74a54c3d01e7548ff0fef503"
+  },
+  "receipt": {
+    "discoveryId": "trial",
+    "discoveryRevision": 3,
+    "catalogRevision": "8fc5e8cce1d8d4d2ec696570f163054cca21e44f74a54c3d01e7548ff0fef503",
+    "engineRevision": "fc8a18cddf74eaec6d35b22a75cf900a36729994",
+    "runId": "single-target:1",
+    "seed": 1,
+    "scenario": "single-target",
+    "status": "pass",
+    "liveMutation": false,
+    "rewardGranted": false,
+    "effectId": "feuersturm",
+    "rank": 1,
+    "profileDigest": "98a65343d291e2e7beba2608558be9e0dcc9f225c2cb2f033dc635cb73acb5a0",
+    "metrics": {
+      "resourceCost": 3,
+      "actions": 1,
+      "damagePerAction": 6,
+      "damagePerResource": 2,
+      "affectedTargets": 1,
+      "cooldown": 0,
+      "range": 3,
+      "duration": 2
+    },
+    "events": [
+      {
+        "round": 1,
+        "type": "damage.applied",
+        "sourceId": "hero",
+        "targetId": "foe",
+        "recipientId": "foe",
+        "spellId": "feuersturm",
+        "element": "feuer",
+        "hpLoss": 6
+      },
+      {
+        "round": 1,
+        "type": "status.applied",
+        "sourceId": "hero",
+        "targetId": "foe",
+        "spellId": "feuersturm",
+        "status": "burning",
+        "duration": 2
+      }
+    ]
+  }
+}
