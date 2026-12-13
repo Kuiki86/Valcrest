@@ -1,5 +1,5 @@
 /* Renderer-neutral projection; never mutates arena or gameplay state. */
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./visual_profiles.json'));else root.ValcrestSpellVisualBridge=factory(root.ValcrestSpellVisualProfiles);})(typeof globalThis!=='undefined'?globalThis:this,function(profiles){
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./fusion_visuals'));else root.ValcrestSpellVisualBridge=factory(root.ValcrestSpellVisualProfiles);})(typeof globalThis!=='undefined'?globalThis:this,function(profiles){
 'use strict';
 const phases=new Set(['cast','travel','impact','persistent']);
 const id=x=>typeof x==='string'&&x.length>0&&x.length<=200;

@@ -2,11 +2,11 @@
 const assert=require('node:assert/strict');const e=require('./spellcraft');const old=require('./reference_core_1.5');const data=require('./registry.json');let passed=0;
 function test(name,fn){fn();passed++;console.log('PASS '+name)}
 const id=(a,b)=>e.pairKey(a,b), all=Object.fromEntries(data.cores.map(x=>[x.id,5]));
-test('catalog counts',()=>assert.deepEqual(e.inventory(),{cores:59,legacyElementFusions:10,concretePairs:82,pendingProfiles:54,variants:2,rejected:4}));
+test('catalog counts',()=>assert.deepEqual(e.inventory(),{cores:59,legacyElementFusions:10,concretePairs:134,pendingProfiles:0,variants:2,rejected:4}));
 test('all concept ids resolve',()=>data.cores.forEach(x=>assert.equal(e.inspect(x.id).name,x.name)));
 test('legacy fusion stays separate',()=>assert.equal(e.inspect('feuersturm').status,'legacy'));
 test('rejected spells cannot resolve',()=>data.rejected.forEach(x=>assert.equal(e.inspect(x),null)));
-test('all pending profiles remain pending',()=>data.pendingProfiles.forEach(x=>assert.equal(e.inspect(x.audit_id).status,'proposal_pending_approval')));
+test('all historical proposals resolve by stable origin',()=>data.pendingProfiles.forEach(x=>assert.equal(e.inspect(x.audit_id).origin,x.audit_id)));
 test('unordered identity',()=>assert.equal(id('004','ERK-01'),id('ERK-01','004')));
 test('self pair forbidden',()=>assert.throws(()=>id('004','004')));
 test('fusion-as-core forbidden',()=>assert.throws(()=>id('004','pair:011:schwebefeld')));

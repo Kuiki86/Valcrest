@@ -8,7 +8,7 @@ const auras=['presence','healing','fear-resistance','retaliation','status-resist
 function learn(actor,{effectId,rank,expectedRevision,hostCheck:h}){
  try{
   const a=structuredClone(actor),p=require("./fusion_catalog").get(effectId);
-  ok(p&&id(a.id)&&h?.authorized===true&&h.actorId===a.id&&h.effectId===effectId&&
+  ok(p&&!p.form&&id(a.id)&&h?.authorized===true&&h.actorId===a.id&&h.effectId===effectId&&
    h.completed===true&&h.rank===rank&&int(expectedRevision)&&a.revision===expectedRevision,'UNCONFIRMED_PROGRESS');
   const levels=a.progress.fusionMastery??={},old=levels[effectId]??0;
   ok(int(rank,1,4)&&rank===old+1&&a.learnedFusions.includes(effectId)===(old>0)&&

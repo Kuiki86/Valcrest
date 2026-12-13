@@ -12,7 +12,7 @@ test('retry idempotent including after serialize/reload',()=>{const x=result(),s
 test('same ID different request rejected',()=>{const x=result();reject(x.state,req({rank:1,cells:[{x:3,y:2}]}),'REQUEST_ID_REUSED')});
 test('stale revision rejected',()=>reject(fixture(),req({expectedRevision:1}),'STALE_REVISION'));
 test('unknown actor',()=>reject(fixture(),req({actorId:'ghost'}),'UNKNOWN_ACTOR'));
-test('unapproved old profile not active',()=>reject(fixture(),req({spellId:'ALT-002'}),'UNAPPROVED_SPELL'));
+test('audit alias cannot bypass canonical recipe',()=>reject(fixture(),req({spellId:'ALT-002'}),'EXECUTION_NOT_IMPLEMENTED'));
 test('retired audit ID is never a cast alias',()=>reject(fixture(),req({spellId:'ALT-001'}),'UNKNOWN_SPELL'));
 test('unknown/rejected spell',()=>reject(fixture(),req({spellId:'F-025'}),'UNKNOWN_SPELL'));
 test('no pretend execution of registered spell',()=>reject(fixture(),req({spellId:'funke'}),'EXECUTION_NOT_IMPLEMENTED'));

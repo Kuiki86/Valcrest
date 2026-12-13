@@ -4,7 +4,7 @@
 const m=require('./modular_transaction'),f=require('./force_engine'),z=require('./nullzone_engine');
 const {ok,id,int,xy,dist}=m,own=Object.hasOwn,HAND='006',EYE='008',VEIL='pair:008:trugbild',SUN='pair:008:heiligeslicht',WEAPON='010',spells=[HAND,EYE,WEAPON];
 const specials=require('./special_rules'),{weapons}=specials;
-const hybrids=new Map(require('./registry.json').pairs.filter(v=>v.route==='weapon').map(v=>[v.id,v.element]));
+const hybrids=new Map(require('./fusion_catalog').list().filter(v=>v.route==='weapon'||v.family==='blade').map(v=>[v.id,v.element??'arkan']));
 const weapon=k=>k===WEAPON||hybrids.has(k);
 const eye=id=>id===EYE||id===VEIL||id===SUN;
 function rules(spell,rank){if(hybrids.has(spell))spell=WEAPON;if(eye(spell))spell=EYE;ok(spells.includes(spell)&&int(rank,1,5),'INVALID_CONSTRUCT_RANK');let k=rank-1;if(spell===HAND)return {count:rank===5?2:1,hp:[15,20,25,30,40][k],dice:[3,3,4,4,5][k],sides:8,movement:[3,4,4,5,6][k],range:[5,6,7,8,10][k],duration:[4,4,5,5,6][k],minutes:[5,10,15,20,30][k]};if(spell===EYE)return {count:rank===5?2:1,movement:4,rangeMeters:[25,50,100,200,500][k],radius:5,duration:5,minutes:rank===5?60:15};return {count:rank===5?2:1,dice:[2,3,3,3,4][k],sides:[8,6,8,8,8][k],movement:[3,3,4,4,5][k],range:rank+5,duration:[3,3,4,4,5][k]};}
@@ -97,7 +97,7 @@ function veilFrame(s,{effectId,unitId,viewerId,hostCheck:h}={}){
     (viewerId!==e.ownerId&&h.magicDetected!==true))return null;
  return {id:u.id,spellId:VEIL,phase:'persistent',committed:true,visible:true,cells:[xy(u.position)]};
 }
-module.exports={special,group,spend,splitStrike,veilFrame,spells,weapons,rules,validate,effects,end,tick,cast,move,strike,push,guard,absorb,options,confirmAction,observe};
+module.exports={active,special,group,spend,splitStrike,veilFrame,spells,weapons,rules,validate,effects,end,tick,cast,move,strike,push,guard,absorb,options,confirmAction,observe};
 
 // Validated target list from host. Every hit traverses the same damage and chronicle paths.
 function special(state,r){return m.transact(state,r,'construct-special',['actorId','unitId','effectId','specialId','hits','hostCheck'],(s,q,emit)=>{

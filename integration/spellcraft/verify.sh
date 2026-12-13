@@ -13,6 +13,7 @@ node audit_balance14.js --write
 : > AUDIT_TRACE_1.7.15.jsonl
 VALCREST_AUDIT_TRACE="$PWD/AUDIT_TRACE_1.7.15.jsonl" NODE_OPTIONS="--require=$PWD/audit_trace.js" bash run_tests.sh > TESTS_ALL_1.7.15.txt || { tail -20 TESTS_ALL_1.7.15.txt; exit 1; }
 python3 build_execution_audit.py
+node test_fusion_runtime.js
 node ../Valcrest_Research_1.5/test.js > TESTS_RESEARCH_1.7.15.txt
 node ../Valcrest_Research_1.5/hextech/test.js > TESTS_HEXTECH_1.7.15.txt
 for f in TESTS_{ALL,RESEARCH,HEXTECH}_1.7.15.txt; do echo "$f $(grep -c PASS "$f")"; done

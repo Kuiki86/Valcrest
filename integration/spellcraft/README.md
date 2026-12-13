@@ -1,6 +1,10 @@
-# Valcrest Spellcraft · Wellen 1–3 · 1.7.15
+# Valcrest Spellcraft · Wellen 1–6 · 1.7.18
 
-Dieser Ordner ist der gemeinsame Arbeitsstand für die drei Wellen. Die produktive Seite lädt ihn derzeit nicht. Alle weiteren Änderungen gehören in denselben Entwurfs-PR. Die älteren Versionsdokumente beschreiben den damaligen Stand.
+Dieser Ordner ist der gemeinsame Arbeitsstand für die sechs Wellen. Die produktive Seite lädt ihn derzeit nicht. Alle weiteren Änderungen gehören in denselben Entwurfs-PR. Die älteren Versionsdokumente beschreiben den damaligen Stand.
+
+## Aktueller Stand
+
+[Gemeinsame Fusionsengine und Migration](valcrest_spellcraft_work/FUSIONEN_1.7.18.md) dokumentiert die Wellen 4 bis 6. Für den aktuellen Katalog fusion_engine.js verwenden. Die historischen Berichte bis 1.7.15 und registry.json bilden den reproduzierbaren Ausgangsstand. Ihre 54 offenen Profile sind inzwischen im Laufzeitkatalog aufgelöst.
 
 ## Einstieg
 
@@ -27,4 +31,4 @@ Der aktuelle Quellstand liegt direkt in valcrest_spellcraft_work. Die Git-Histor
 
 ## Nächste Arbeiten
 
-Die Forschungswerkstätten aus Welle 4 folgen den Entscheidungen 19–25. Die lokale Fortschrittsschnittstelle setzt bereits bestätigte Forschungsabschlüsse voraus. Reale Spielerprobung, Browser außerhalb Chromium, die eigentliche Einbindung ins Hauptspiel, Migration und gerenderte Effekte stehen aus. Die 45 historischen Hostprofile und die offenen Rezepte sind im Audit getrennt ausgewiesen.
+Welle 7 bindet den geprüften lokalen Stand an echte Spielstände und Aktionen an. Danach folgen Werkstätten, DM, Oberfläche und Freigabeprüfung. Die Vorgänger-PRs vor der Übernahme erneut prüfen.

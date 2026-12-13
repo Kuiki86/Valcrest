@@ -34,3 +34,34 @@ function migrate(save){
  return out;
 }
 module.exports={migrate,level};
+
+// Same academy fee, materials, XP curve and failure roll as the old workshop.
+// Roll and workshop eligibility must come from the trusted game.
+function research(save,k,h){
+ try{
+  const p=catalog.get(k),hero=save.hero;
+  ok(p?.elements&&h?.authorized===true&&h.academy===true&&h.workshop===true&&
+   h.effectId===k&&int(h.roll,0,9999)&&h.revision===(save.spellcraft?.revision??0),'ACADEMY_REQUIRED');
+  ok(!hero.cores.includes(k)&&hero.level>=4&&int(hero.cu,1500),'RESEARCH_UNAVAILABLE');
+  const costs={splitter:1},levels=[];
+  for(const el of p.elements){
+   costs['ess_'+el]=2;
+   const available=catalog.data.cores.filter(c=>c.element===el&&hero.cores.includes(c.id));
+   levels.push(Math.max(0,...available.map(c=>level((hero.coreXp?.[c.id]??0)+
+    save.spells.filter(sp=>sp.core===c.id).reduce((a,b)=>a+(b.uses??0),0)))));
+  }
+  const lo=Math.min(...levels),hi=Math.max(...levels);
+  ok(lo>=5,'ELEMENT_LEVEL_REQUIRED');
+  const chance=Math.min(100,50+4*(lo-5)+2*(hi-5));
+  const next=structuredClone(save);
+  for(const [id,n] of Object.entries(costs)){
+   ok(int(hero.mats?.[id],n),'MATERIAL_REQUIRED');next.hero.mats[id]-=n;
+  }
+  next.hero.cu-=1500;
+  const success=h.roll<chance*100;
+  if(success)next.hero.cores.push(k);
+  const updated=migrate(next);updated.spellcraft.revision++;
+  return {ok:true,success,save:updated,chance,corruption:success&&['seelenfrost','leerenblitz','blutdornen'].includes(k)?3:0};
+ }catch(e){return {ok:false,save,code:e.message};}
+}
+module.exports.research=research;
