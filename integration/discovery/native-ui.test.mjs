@@ -28,7 +28,9 @@ export async function nativeUiCases(mount,A){
  const choice=find(root,n=>n.tagName==='select');choice.value='cast';
  await byButton(root,'Antwort bestätigen').click();
  A.equal(commands[0].type,'answer');A.equal(commands[0].answer.choiceId,'cast');A.equal(commands[0].expectedRunId,'R1');A.equal(commands[0].expectedSaveRevision,7);
- await byButton(root,'Aufgabe öffnen').click();A.equal(opened[0].assignmentId,'A1');A.equal(opened[0].expectedRunId,'R1');
+ A.equal(byButton(root,'Aufgabe öffnen'),undefined);
+ data.records[0].stage='researching';await panel.refresh();
+ await byButton(root,'Aufgabe öffnen').click();A.equal(opened[0].assignmentId,'A1');A.equal(opened[0].expectedRunId,'R1');A.equal(opened[0].requestId,'req-2');
  fail=true;await byButton(root,'Einordnen').click();
  A.equal(commands.length,2);A.ok(root.textContent.includes('Kein automatischer Wiederholungsversuch'));
  data.hostReady=false;data.canCreate=false;data.records[0].actions=[];
