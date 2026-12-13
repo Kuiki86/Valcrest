@@ -52,6 +52,19 @@ function dmWorldChestStore(target,contents){
  if(S.worldChests==null)S.worldChests=[];
  if(Array.isArray(S.worldChests))S.worldChests.push({id:target.id,contents:contents.map(item=>item.trim())})
 }
+function dmWorldChestOpen(action){
+ const text=String(action?.say||action?.text||'');
+ return /(?:^|\s)(?:öffne|öffnen|untersuche|durchsuche|inspiziere|durchstöbere)\b/iu.test(text)&&
+  !/\b(?:nicht|nie|falls|wenn|würde)\b/iu.test(text)?dmWorldChestTarget(action):null
+}
+function dmWorldChestContext(action){
+ const target=dmWorldChestTarget(action);
+ const stored=dmWorldChestStock(target);
+ if(stored)return '\nWELTTRUHE '+target.name+' – gespeicherter Bestand: '+JSON.stringify(stored.contents)+
+  '. Beschreibe diesen Bestand; [] bedeutet leer.';
+ if(!dmWorldChestOpen(action))return '';
+ return '\nWELTTRUHE '+target.name+': Wird ihr Inhalt tatsächlich sichtbar, melde im JSON "truheninhalt" als Liste kurzer Gegenstandsbezeichnungen ([] für sichtbar leer). Bei verschlossener oder unbekannter Truhe Feld weglassen. Nur szenengerechte Inhalte; keine automatische Beute.'
+}
 function dmHomeChestContext(action){
  const text=String(action?.say||action?.text||'');
  if(!/\b(?:heimtruhe|(?:mein|unser)(?:e|er) truhe|truhe (?:zu hause|daheim))\b/i.test(text)||S.loc!==homeLoc())return '';
