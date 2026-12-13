@@ -40,7 +40,7 @@ export function saveCases({createDiscovery,createRegistry,createDiscoveryService
   const worker=createNativeOutboxPorts({locateOutbox:async key=>({verified:true,key,ownerId:'P1',runId:'run1'}),load:async()=>clone(current),compareAndSwap:async x=>{if(x.expectedRevision!==current.revision||x.epoch!==current.epoch)return false;current={...current,revision:x.revision,save:clone(x.save)};writes++;return true;},sealNativeSave,authorizeWorker:async()=>({verified:allowed,principalId:'WORKER'}),authorizePublic:async x=>{if(changeEpoch)current={...current,epoch:current.epoch+1};return {approved:publicAllowed,leaseId:x.leaseId,publicPayload:x.publicPayload};}});
   return {worker,current:()=>current,writes:()=>writes};
  }
- const command=(type,over={})=>({type,requestId:'req1',discoveryId:'D1',expectedSaveRevision:7,...over});
+ const command=(type,over={})=>({type,requestId:'req1',discoveryId:'D1',expectedSaveRevision:7,expectedRunId:'run1',...over});
  return [
  ['old save opens with empty discovery extension',()=>A.equal(read(base).state,null)],
  ['legacy fields remain intact',()=>{const p=apply();A.deepEqual(p.save.hero,base.save.hero);A.deepEqual(p.save.inv,base.save.inv);A.deepEqual(p.save.unknown,base.save.unknown)}],
