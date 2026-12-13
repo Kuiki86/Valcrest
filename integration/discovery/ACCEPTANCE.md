@@ -65,3 +65,6 @@ spellcraft-bridge.mjs: prepareSpellcraftRevocation / verifySpellcraftRevocation,
 
 ## Abschlussdefinition
 Der isolierte Funktionsstand einschließlich UI-Prototyp und Transportcode ist implementiert. Die Produktions-Gates sind nicht erfüllt. PR #143 bleibt Draft, bis #142 und Host die genannten Gates erfüllen und gemeinsame Abnahme erfolgt. Kein Auto-Merge. 
+
+## Nachtrag: Native Host/CAS
+[NATIVE_HOST.md](NATIVE_HOST.md) konkretisiert G2 und G7; reine Save-Projektion, bestehender Ledger-Sealer, authentifizierte Ports, transaktionaler Unique-Key-Index, Lease-Abgleich, persistierter Replay und fünf E2E-Fixture-Fälle. 65 weitere Testfälle seit 371 = 436 kumulativ; 94/94 aktuelle geänderte Module in isolierter JS-Ausführung. Native Backend-/Ledger-Anbindung und echte CAS-Verifikation bleiben offen. Neue PR-CI führt node --test integration/discovery/*.test.mjs unter Node 24 aus; kein Live-GitHub-Versand. Node/CI/Host-/Browser-Ergebnis nicht aus Fixture ableiten.
