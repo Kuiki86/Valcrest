@@ -20,7 +20,7 @@ for(const [i,origin] of ['gosse','novize','knappe'].entries()){
  game.startCombat([{name:'Wache',tier:'normal',level:1}]);A.ok(game.C());roundTrip();
  A.equal(Object.keys(game.CORES).length,45);
  for(const [id,p] of Object.entries(game.CORES)){
-  A.deepEqual(hostIndex.cores[id],{school:p.sc,mana:p.m,element:p.el});
+  A.deepEqual(hostIndex.cores[id],{school:p.sc,mana:p.m,element:p.el,native:{kind:p.k,element:p.el,dice:p.dc??null,condition:p.cond??null}});
   if(p.fus)A.deepEqual(fusion.list().find(x=>x.id===id).elements,game.FUSION[id]);
  }
  for(const [id,label,el] of game.SCHOOLS){

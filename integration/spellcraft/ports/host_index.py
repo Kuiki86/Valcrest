@@ -19,6 +19,10 @@ host={}
 for key,body in re.findall(r"(\w+):\{n:([^{}]+?)\}",cores):
  school=re.search(r"sc:'([^']+)'",body)[1]
  host[key]=dict(school=school,mana=int(re.search(r'\bm:(\d+)',body)[1]),element=re.search(r"el:'([^']+)'",body)[1])
+ condition=re.search(r"\bcond:'([^']+)'",body)
+ dice=re.search(r"\bdc:(\[[0-9, ]+\])",body)
+ host[key]['native']=dict(kind=re.search(r"\bk:'([^']+)'",body)[1],element=host[key]['element'],
+  dice=ast.literal_eval(dice[1]) if dice else None,condition=condition[1] if condition else None)
 assert len(host)==45,len(host)
 # Only subjects with an explicit core from this school are mapped.
 mentors={}

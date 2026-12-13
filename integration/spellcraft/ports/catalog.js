@@ -51,6 +51,7 @@ const entries=raw.map(p=>{
  const maxRank=p.cores||p.elements?4:p.form?5:host.cores[p.id]?20:old?.group==='variants'?null:5;
  const base=p.form?sc.inspect(p.core):p;
  const row={id:p.id,name:p.name,kind,route,coreRoles:roles,elementRoles:p.elements??[],
+  native:host.cores[p.id]?.native??null,
   ...schoolBinding(p),status:evidence?'prototype':'unknown',live:false,
   costs:p.cores?{formula:'quote',manaRoles:p.cores.map(k=>sc.inspect(k).mana)}:{baseMana:base.mana??null},
   maxRank,visual:visuals.profile(p.id),modules:old?.modules??[],draft:null};

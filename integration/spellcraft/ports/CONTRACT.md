@@ -145,3 +145,9 @@ Für D04 liest der Host nach erfolgreichem Speichern die private Quittung und de
 ## Schulzuordnung
 
 72 Einträge haben eine eindeutige schoolId aus Host, Konzept oder übereinstimmenden Quellen. 135 haben schoolId null und einen unverbindlichen schoolProposal mit primarySchoolId und secondarySchoolIds. Die Vorschläge dienen der Prüfung. Sie erteilen weder Zugriff noch eine Mentor- oder Assetfreigabe. Die Zuordnung zu den 207 Einträgen und 876 Kostenvergleiche prüft catalog-source.host.mjs aus #143. 25 Profile besitzen einen typisierten Ausführungspfad. Alle 207 bleiben live false.
+
+## Native Standardzauber
+
+spellSnapshot().entries enthält für die 35 Grundzauber und zehn Elementfusionen aus CORES das Feld native mit kind, element, dice und condition. Für alle anderen Einträge ist native null. Die Daten stammen aus host_index.py. Sie beschreiben die Grundwerte vor Form, Runen, Ausrüstung und sonstigen Modifikatoren. Der Host berechnet die tatsächlichen Kosten über spellStats und payCost. Die lesende Schnittstelle vergibt keine Ausführungsberechtigung.
+
+native-spells.contract.cjs verwendet für jede Kennung einen neuen Kampf. Der Test prüft die Standardform aus teachSpell bei zu wenig und genau ausreichendem Mana, die unmittelbare Wirkung vor dem Gegnerzug, direkte Zustände, die JSON-Rundreise und den erneuten Aufruf von fusion.migrate. Diese Prüfung deckt weder sämtliche Formvarianten noch geräteübergreifende Speicherung ab. Die Prüfung des Zugverbrauchs über heroAct bleibt für die zehn Elementfusionen separat in matrix.contract.cjs.

@@ -31,6 +31,7 @@ node --test "$base/ports/ports.test.cjs"
 host=$(cd "${SPELLCRAFT_HOST:-$base/../..}" && pwd)
 if [[ -f "$host/tests/helpers/host.cjs" ]]; then
  node "$base/ports/host.contract.cjs" "$host"
+ node "$base/ports/native-spells.contract.cjs" "$host"
 fi
 if [[ -f "$base/../discovery/registry.mjs" ]]; then
  node --test "$base/ports/revoke.test.cjs"

@@ -216,227 +216,632 @@
     "funke": {
       "school": "Hervorrufung",
       "mana": 2,
-      "element": "feuer"
+      "element": "feuer",
+      "native": {
+        "kind": "dmg",
+        "element": "feuer",
+        "dice": [
+          2,
+          6
+        ],
+        "condition": null
+      }
     },
     "frostsplitter": {
       "school": "Hervorrufung",
       "mana": 2,
-      "element": "frost"
+      "element": "frost",
+      "native": {
+        "kind": "dmg",
+        "element": "frost",
+        "dice": [
+          2,
+          6
+        ],
+        "condition": null
+      }
     },
     "arkanschild": {
       "school": "Bannmagie",
       "mana": 2,
-      "element": "arkan"
+      "element": "arkan",
+      "native": {
+        "kind": "shield",
+        "element": "arkan",
+        "dice": [
+          2,
+          6
+        ],
+        "condition": null
+      }
     },
     "fluchnadel": {
       "school": "Voodoo",
       "mana": 1,
-      "element": "schatten"
+      "element": "schatten",
+      "native": {
+        "kind": "dmg",
+        "element": "schatten",
+        "dice": [
+          1,
+          8
+        ],
+        "condition": "cursed"
+      }
     },
     "segensklinge": {
       "school": "Lichtmagie",
       "mana": 1,
-      "element": "licht"
+      "element": "licht",
+      "native": {
+        "kind": "coat",
+        "element": "licht",
+        "dice": [
+          1,
+          6
+        ],
+        "condition": null
+      }
     },
     "giftklinge": {
       "school": "Dunkle Künste",
       "mana": 1,
-      "element": "natur"
+      "element": "natur",
+      "native": {
+        "kind": "coat",
+        "element": "natur",
+        "dice": [
+          1,
+          6
+        ],
+        "condition": null
+      }
     },
     "funkenkugel": {
       "school": "Hextech",
       "mana": 2,
-      "element": "blitz"
+      "element": "blitz",
+      "native": {
+        "kind": "dmg",
+        "element": "blitz",
+        "dice": [
+          2,
+          6
+        ],
+        "condition": null
+      }
     },
     "trugbild": {
       "school": "Illusion",
       "mana": 1,
-      "element": "arkan"
+      "element": "arkan",
+      "native": {
+        "kind": "dmg",
+        "element": "arkan",
+        "dice": [
+          1,
+          4
+        ],
+        "condition": "blinded"
+      }
     },
     "blutpakt": {
       "school": "Blutmagie",
       "mana": 2,
-      "element": "blut"
+      "element": "blut",
+      "native": {
+        "kind": "dmg",
+        "element": "blut",
+        "dice": [
+          2,
+          8
+        ],
+        "condition": null
+      }
     },
     "loafluch": {
       "school": "Voodoo",
       "mana": 2,
-      "element": "schatten"
+      "element": "schatten",
+      "native": {
+        "kind": "dmg",
+        "element": "schatten",
+        "dice": [
+          2,
+          6
+        ],
+        "condition": "cursed"
+      }
     },
     "rattenschwarm": {
       "school": "Beschwörung",
       "mana": 2,
-      "element": "natur"
+      "element": "natur",
+      "native": {
+        "kind": "dmg",
+        "element": "natur",
+        "dice": [
+          3,
+          4
+        ],
+        "condition": null
+      }
     },
     "heiligeslicht": {
       "school": "Lichtmagie",
       "mana": 2,
-      "element": "licht"
+      "element": "licht",
+      "native": {
+        "kind": "heal",
+        "element": "licht",
+        "dice": [
+          2,
+          8
+        ],
+        "condition": null
+      }
     },
     "natur_heilung": {
       "school": "Druidentum",
       "mana": 2,
-      "element": "natur"
+      "element": "natur",
+      "native": {
+        "kind": "heal",
+        "element": "natur",
+        "dice": [
+          2,
+          8
+        ],
+        "condition": null
+      }
     },
     "klingensturm": {
       "school": "Hervorrufung",
       "mana": 2,
-      "element": "wind"
+      "element": "wind",
+      "native": {
+        "kind": "dmg",
+        "element": "wind",
+        "dice": [
+          2,
+          6
+        ],
+        "condition": null
+      }
     },
     "runenwall": {
       "school": "Runenmagie",
       "mana": 2,
-      "element": "erde"
+      "element": "erde",
+      "native": {
+        "kind": "shield",
+        "element": "erde",
+        "dice": [
+          3,
+          6
+        ],
+        "condition": null
+      }
     },
     "tiergeist": {
       "school": "Schamanismus",
       "mana": 2,
-      "element": "natur"
+      "element": "natur",
+      "native": {
+        "kind": "dmg",
+        "element": "natur",
+        "dice": [
+          2,
+          6
+        ],
+        "condition": null
+      }
     },
     "jaegermal": {
       "school": "Erkenntnis",
       "mana": 1,
-      "element": "erde"
+      "element": "erde",
+      "native": {
+        "kind": "dmg",
+        "element": "erde",
+        "dice": [
+          1,
+          8
+        ],
+        "condition": "slowed"
+      }
     },
     "feuerball": {
       "school": "Hervorrufung",
       "mana": 4,
-      "element": "feuer"
+      "element": "feuer",
+      "native": {
+        "kind": "dmg",
+        "element": "feuer",
+        "dice": [
+          4,
+          6
+        ],
+        "condition": null
+      }
     },
     "verwirrung": {
       "school": "Verzauberung",
       "mana": 2,
-      "element": "arkan"
+      "element": "arkan",
+      "native": {
+        "kind": "dmg",
+        "element": "arkan",
+        "dice": [
+          1,
+          6
+        ],
+        "condition": "feared"
+      }
     },
     "todesgriff": {
       "school": "Nekromantie",
       "mana": 3,
-      "element": "schatten"
+      "element": "schatten",
+      "native": {
+        "kind": "dmg",
+        "element": "schatten",
+        "dice": [
+          3,
+          6
+        ],
+        "condition": null
+      }
     },
     "dornen": {
       "school": "Druidentum",
       "mana": 3,
-      "element": "natur"
+      "element": "natur",
+      "native": {
+        "kind": "dmg",
+        "element": "natur",
+        "dice": [
+          2,
+          8
+        ],
+        "condition": null
+      }
     },
     "hexblitz": {
       "school": "Hextech",
       "mana": 3,
-      "element": "blitz"
+      "element": "blitz",
+      "native": {
+        "kind": "dmg",
+        "element": "blitz",
+        "dice": [
+          3,
+          6
+        ],
+        "condition": null
+      }
     },
     "leerenblick": {
       "school": "Eldritch",
       "mana": 3,
-      "element": "leere"
+      "element": "leere",
+      "native": {
+        "kind": "dmg",
+        "element": "leere",
+        "dice": [
+          2,
+          10
+        ],
+        "condition": null
+      }
     },
     "lebensband": {
       "school": "Blutmagie",
       "mana": 2,
-      "element": "blut"
+      "element": "blut",
+      "native": {
+        "kind": "heal",
+        "element": "blut",
+        "dice": [
+          2,
+          6
+        ],
+        "condition": null
+      }
     },
     "sturmruf": {
       "school": "Schamanismus",
       "mana": 3,
-      "element": "wind"
+      "element": "wind",
+      "native": {
+        "kind": "dmg",
+        "element": "wind",
+        "dice": [
+          3,
+          6
+        ],
+        "condition": null
+      }
     },
     "steinhaut": {
       "school": "Verwandlung",
       "mana": 2,
-      "element": "erde"
+      "element": "erde",
+      "native": {
+        "kind": "shield",
+        "element": "erde",
+        "dice": [
+          2,
+          8
+        ],
+        "condition": null
+      }
     },
     "feuersturm": {
       "school": "Hervorrufung",
       "mana": 3,
-      "element": "feuer"
+      "element": "feuer",
+      "native": {
+        "kind": "dmg",
+        "element": "feuer",
+        "dice": [
+          4,
+          6
+        ],
+        "condition": "burning"
+      }
     },
     "seelenfrost": {
       "school": "Nekromantie",
       "mana": 3,
-      "element": "frost"
+      "element": "frost",
+      "native": {
+        "kind": "dmg",
+        "element": "frost",
+        "dice": [
+          3,
+          8
+        ],
+        "condition": "feared"
+      }
     },
     "dampfstoss": {
       "school": "Hervorrufung",
       "mana": 3,
-      "element": "wind"
+      "element": "wind",
+      "native": {
+        "kind": "dmg",
+        "element": "wind",
+        "dice": [
+          3,
+          8
+        ],
+        "condition": "blinded"
+      }
     },
     "gewitter": {
       "school": "Schamanismus",
       "mana": 3,
-      "element": "blitz"
+      "element": "blitz",
+      "native": {
+        "kind": "dmg",
+        "element": "blitz",
+        "dice": [
+          4,
+          6
+        ],
+        "condition": "stunned"
+      }
     },
     "lavastrom": {
       "school": "Hervorrufung",
       "mana": 3,
-      "element": "feuer"
+      "element": "feuer",
+      "native": {
+        "kind": "dmg",
+        "element": "feuer",
+        "dice": [
+          4,
+          6
+        ],
+        "condition": "slowed"
+      }
     },
     "giftnebel": {
       "school": "Druidentum",
       "mana": 2,
-      "element": "natur"
+      "element": "natur",
+      "native": {
+        "kind": "dmg",
+        "element": "natur",
+        "dice": [
+          3,
+          6
+        ],
+        "condition": "poisoned"
+      }
     },
     "heiligfeuer": {
       "school": "Lichtmagie",
       "mana": 3,
-      "element": "licht"
+      "element": "licht",
+      "native": {
+        "kind": "dmg",
+        "element": "licht",
+        "dice": [
+          3,
+          8
+        ],
+        "condition": "burning"
+      }
     },
     "leerenblitz": {
       "school": "Eldritch",
       "mana": 3,
-      "element": "leere"
+      "element": "leere",
+      "native": {
+        "kind": "dmg",
+        "element": "leere",
+        "dice": [
+          3,
+          8
+        ],
+        "condition": "stunned"
+      }
     },
     "blutdornen": {
       "school": "Blutmagie",
       "mana": 2,
-      "element": "blut"
+      "element": "blut",
+      "native": {
+        "kind": "dmg",
+        "element": "blut",
+        "dice": [
+          3,
+          6
+        ],
+        "condition": "bleeding"
+      }
     },
     "sternenfall": {
       "school": "Hervorrufung",
       "mana": 4,
-      "element": "arkan"
+      "element": "arkan",
+      "native": {
+        "kind": "dmg",
+        "element": "arkan",
+        "dice": [
+          5,
+          6
+        ],
+        "condition": null
+      }
     },
     "zeitriss": {
       "school": "Chronomantie",
       "mana": 3,
-      "element": "arkan"
+      "element": "arkan",
+      "native": {
+        "kind": "dmg",
+        "element": "arkan",
+        "dice": [
+          2,
+          8
+        ],
+        "condition": "stunned"
+      }
     },
     "zeitschleife": {
       "school": "Chronomantie",
       "mana": 4,
-      "element": "arkan"
+      "element": "arkan",
+      "native": {
+        "kind": "heal",
+        "element": "arkan",
+        "dice": [
+          4,
+          8
+        ],
+        "condition": null
+      }
     },
     "hast": {
       "school": "Chronomantie",
       "mana": 4,
-      "element": "arkan"
+      "element": "arkan",
+      "native": {
+        "kind": "haste",
+        "element": "arkan",
+        "dice": [
+          1,
+          4
+        ],
+        "condition": null
+      }
     },
     "kraftstoss": {
       "school": "Kraftwirken",
       "mana": 2,
-      "element": "arkan"
+      "element": "arkan",
+      "native": {
+        "kind": "dmg",
+        "element": "arkan",
+        "dice": [
+          2,
+          6
+        ],
+        "condition": null
+      }
     },
     "kraftzug": {
       "school": "Kraftwirken",
       "mana": 2,
-      "element": "arkan"
+      "element": "arkan",
+      "native": {
+        "kind": "dmg",
+        "element": "arkan",
+        "dice": [
+          2,
+          6
+        ],
+        "condition": null
+      }
     },
     "schwebefeld": {
       "school": "Kraftwirken",
       "mana": 4,
-      "element": "wind"
+      "element": "wind",
+      "native": {
+        "kind": "levit",
+        "element": "wind",
+        "dice": [
+          1,
+          4
+        ],
+        "condition": null
+      }
     },
     "schwerefeld": {
       "school": "Kraftwirken",
       "mana": 3,
-      "element": "erde"
+      "element": "erde",
+      "native": {
+        "kind": "dmg",
+        "element": "erde",
+        "dice": [
+          2,
+          8
+        ],
+        "condition": "slowed"
+      }
     },
     "umlenkfeld": {
       "school": "Kraftwirken",
       "mana": 3,
-      "element": "wind"
+      "element": "wind",
+      "native": {
+        "kind": "deflect",
+        "element": "wind",
+        "dice": [
+          1,
+          4
+        ],
+        "condition": null
+      }
     },
     "implosion": {
       "school": "Kraftwirken",
       "mana": 4,
-      "element": "erde"
+      "element": "erde",
+      "native": {
+        "kind": "dmg",
+        "element": "erde",
+        "dice": [
+          4,
+          6
+        ],
+        "condition": "stunned"
+      }
     }
   },
   "environment": {

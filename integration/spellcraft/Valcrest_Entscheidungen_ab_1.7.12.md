@@ -273,3 +273,5 @@ Am 13.12.2026 wurden A und C gemeinsam bestätigt. Das entspricht D05/A der Disc
 - V-024 folgt 001. Bei V-027 bleiben Wesenbeschwörung und Todesgriff getrennte Quellen.
 
 Die Vorschläge sind in ports/catalog.js zentral änderbar. Sie ersetzen keine verifizierte Schule und schalten nichts frei. Eine Änderung erzeugt eine neue Katalogrevision und verlangt neue Belege.
+
+**Technische Abgrenzung.** Die 35 nativen Grundzauber und zehn Elementfusionen liefern zusätzlich ihre tatsächlichen Hostparameter. Daraus entsteht keine neue persönliche Zauberberechtigung. Der bisherige Spielpfad bleibt zuständig für Kosten, Würfel und Zustände.
