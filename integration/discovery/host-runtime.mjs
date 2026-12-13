@@ -6,6 +6,7 @@ import {createDiscoveryReadService} from './ui-bridge.mjs';
 import {createDiscoveryIntake} from './dm-intake.mjs';
 import {createCommittedTurnIntake} from './committed-turn.mjs';
 import * as research from './research-launch.mjs';
+import {createResearchCompletionService} from './research-completion.mjs';
 import {createIssueTransport,deliverQueued} from './gateway.mjs';
 import {fingerprint} from './discovery.mjs';
 import {createAdminReviewService} from './admin-review.mjs';
@@ -44,7 +45,7 @@ export function inspectSharedCatalog(shared){
 }
 // Deployment must explicitly provide actual backend ports. No localStorage,
 // browser-supplied evidence, synthetic catalog upgrade or implicit transport.
-export function createDiscoveryRuntime({enabled=false,sharedCatalog,backend,createWorkshop,github}){
+export function createDiscoveryRuntime({enabled=false,sharedCatalog,backend,createWorkshop,sharedTrials,verifyResearchCompletion,github}){
  const {registry,spellCatalog,audit}=inspectSharedCatalog(sharedCatalog);
  const ready=enabled===true&&audit.complete===true;
  const needReady=()=>check(ready,'DISCOVERY_NOT_READY');
@@ -57,11 +58,14 @@ export function createDiscoveryRuntime({enabled=false,sharedCatalog,backend,crea
  // Until all gates are satisfied, expose only read-side services.
  if(!ready)return Object.freeze({ready:false,audit,player:Object.freeze({readScreen})});
  funcs(backend,['locate','load','resolveEvidence','authorizeWrite','compareAndSwap','installEntitlement','sealNativeSave',
-  'loadCommittedTurn','classify','loadConfirmation','loadResearch','resolveTrial','commitLaunch']);
+  'loadCommittedTurn','classify','loadConfirmation','loadResearch','resolveTrial','commitLaunch','loadResearchAttempt','completeExistingResearch']);
  check(typeof createWorkshop==='function','SHARED_WORKSHOP_REQUIRED');
  const withRegistry=x=>{check(x?.context?.catalogRevision===registry.sourceRevision,'RESEARCH_CATALOG_CHANGED');return {...x,registry};};
  const shop=createWorkshop({discovery:research,authenticate:backend.authenticate,
   load:async(a,q)=>withRegistry(await backend.loadResearch(a,q)),resolveTrial:backend.resolveTrial,commitLaunch:backend.commitLaunch});
+ const completeResearch=createResearchCompletionService({authenticate:backend.authenticate,
+  loadAttempt:async(a,q)=>({...await backend.loadResearchAttempt(a,q),registry}),
+  completeExisting:backend.completeExistingResearch,trials:sharedTrials,verifyCompletion:verifyResearchCompletion});
  const ports=createNativeSavePorts({...backend,resolveEvidence:async x=>{
   const evidence=await backend.resolveEvidence(x);
   check(evidence&&(!evidence.registry||evidence.registry.sourceRevision===registry.sourceRevision),'EVIDENCE_CATALOG_CHANGED');
@@ -73,7 +77,7 @@ export function createDiscoveryRuntime({enabled=false,sharedCatalog,backend,crea
  const confirm=createDiscoveryIntake({authenticate:backend.authenticate,
   loadConfirmation:async(a,q)=>({...await backend.loadConfirmation(a,q),registry}),service});
  const player=Object.freeze({readScreen,execute:(session,command)=>{needReady();check(command?.type!=='developerDecision','ADMIN_ROUTE_REQUIRED');return service.execute(session,command);},
-  openResearch:(session,q)=>{needReady();return shop.launch(session,q);},observeCommittedTurn:turn.observe,confirmHint:confirm});
+  openResearch:(session,q)=>{needReady();return shop.launch(session,q);},completeResearch,observeCommittedTurn:turn.observe,confirmHint:confirm});
  // Worker is private server API, never returned as part of player services.
  let worker=null;
  if(github?.enabled===true){

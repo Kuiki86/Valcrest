@@ -58,7 +58,7 @@ jobs:
           # Adapt only the old assertion on the disposable combined checkout.
           node -e "const fs=require('node:fs'),p='integration/spellcraft/ports/matrix.contract.cjs',s=fs.readFileSync(p,'utf8'),a=\"A.deepEqual(pending.sort(),['gewitter','leerenblitz']);\",b=\"A.deepEqual(pending.sort(),[]);\";if(!s.includes(a)&&!s.includes(b))throw Error('matrix expectation changed');fs.writeFileSync(p,s.replace(a,b));"
           bash integration/spellcraft/verify.sh
-          node --test integration/discovery/control-protection.host.mjs integration/discovery/committed-turn.host.mjs integration/discovery/host-runtime.host.mjs
+          node --test integration/discovery/control-protection.host.mjs integration/discovery/committed-turn.host.mjs integration/discovery/host-runtime.host.mjs integration/discovery/research-completion.host.mjs
           node --test integration/discovery/native-ledger.host.mjs
       - name: Native host browser smoke
         shell: bash
