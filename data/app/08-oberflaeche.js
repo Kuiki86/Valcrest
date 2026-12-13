@@ -347,7 +347,7 @@ function castOutside(sp,how){const st=spellStats(sp),h=H();if(st.hpCost?h.hp<=st
 function sendFree(){const t=U.draft.trim();if(!t||U.busy)return;if(S.combat){U.draft='';creative(t);return}
  const f=spellInText(t);if(f&&f.sp){if(castOutside(f.sp,t))U.draft='';else render();return}if(f&&f.u){U.draft='';reveal(f.u);return}
  if(typeof fskAuto==='function'&&fskAuto(t)){U.draft='';nfiDraftSet('');return}
- U.draft='';nfiDraftSet('');dm({kind:'free',text:t,say:t})}
+ U.draft='';nfiDraftSet('');dm({kind:'free',text:t,say:t,_discoveryInput:true})}
 function castModal(){const h=H();return`<h2>Zauber wirken</h2><p class="small mute">Mana ${h.mana}/${maxMana()}. Es regeneriert mit der Spielzeit (voll in etwa 12 Stunden).${h.origin==='novize'?' An der Manaquelle im Arkanum füllst du es zweimal am Tag sofort auf.':''}</p><label class="small mute">Worauf oder wie? (optional)<input id="castHow" placeholder="z. B. auf das verschlossene Tor"></label><div class="opts" style="margin-top:10px">${S.spells.map(sp=>{const st=spellStats(sp),ok=st.hpCost?h.hp>st.hpCost:h.mana>=st.mana;return`<button class="opt" data-a="castOut" data-id="${sp.id}" ${ok?'':'disabled'}><span>${esc(sp.name)}<br><span class="small mute">${FORMS[sp.form].n} · ~${st.avg}</span></span><span class="chk">${st.hpCost?st.hpCost+' LP':st.mana+' Mana'}</span></button>`}).join('')||'<p class="mute">Keine Zauber im Zauberbuch.</p>'}<button class="ghost" data-a="close">Abbrechen</button></div>`}
 /*SHOPICO*/// Goldene Kategorie-Symbole für Händler-Tabs (Name als Beschriftung für Vorleser und Tooltip).
 const VC_CAT_ICO={all:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
