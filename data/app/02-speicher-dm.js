@@ -339,6 +339,55 @@ function rc11ResonanceAttempt(id,requestId,revision){const rc=globalThis.VC_RC11
 function rc11ResonanceModal(){const options=rc11ResonanceOptions(),revision=persistInit().revision;return '<h2>Resonanzschlüssel</h2><p class="small mute">Nur erreichbare, geeignete Schlösser. Die Engine wertet die Probe aus.</p><div class="opts">'+(options.map(o=>'<button class="opt" data-a="rc11ResonanceUse" data-v="'+esc(o.id)+'" data-req="'+esc(rid())+'" data-rev="'+revision+'">'+esc(o.name)+'</button>').join('')||'<p class="small mute">Kein geeignetes Schloss erreichbar.</p>')+'</div><button data-a="close">Schließen</button>';}
 function rc11ResonanceDM(){const rc=globalThis.VC_RC11;if(!rc||!S?.inv||S.combat)return '';const records=rc11ResonanceRecords(),state=rc.resonanceLockState(S.rc11Locks,records),active=rc.activeArmor(S.inv.items,'A23');const rows=records.filter(r=>r.reachable&&(active||state.opened.includes(r.id)));if(!rows.length)return '';return '\nVERBINDLICHE RESONANZVERSCHLÜSSE (Host): '+rows.map(r=>r.name+': '+(state.opened.includes(r.id)?'geöffnet':'verschlossen')).join('; ')+'. Nur diese Zustände erzählen; keine eigenmächtige Öffnung, Questfreigabe oder weitere Zugänge.';}
 function rc11ScoutRecords(){return globalThis.VC_RC11?.scoutSpiderRecords(S.loc,S.scene?.loc===S.loc?S.scene.ort:null)||[];}
+// IX-H04: Der Spielstand liefert besuchte Bezirke und beobachtete Türen.
+function rc11MapPlaces(list){
+ return [...new Set((Array.isArray(list)?list:[]).filter(k=>typeof k==='string'&&Object.hasOwn(DIST,k)))];
+}
+function rc11MapRecord(from,to){
+ if(S.combat||U.sim||S.loc!==to||from===to||!Object.hasOwn(DIST,from)||!Object.hasOwn(DIST,to))return;
+ const n=S.rc11Narrative??={observations:[]};
+ if(typeof n!=='object'||Array.isArray(n))return;
+ n.visited=rc11MapPlaces([...rc11MapPlaces(n.visited),from,to]);
+ const known=S.inv.items.some(it=>it.placed&&it.def==='IX-H04'&&rc11MapPlaces(n.maps?.[it.uid]?.places).includes(to));
+ if(known)S.log.push({who:'sys',text:'Die Karte zeigt einen bereits erkundeten Ort: '+DIST[to].n+'.'});
+}
+function rc11MapDoors(rows,places){
+ const doors=new Map();
+ for(const row of Array.isArray(rows)?rows:[]){
+  if(typeof row?.id!=='string'||!['offen','geschlossen','verschlossen'].includes(row.status))continue;
+  let key;
+  try{key=JSON.parse(row.id)}catch{continue}
+  if(!Array.isArray(key)||key.length!==3||!places.includes(key[0])||typeof key[1]!=='string'||!key[1].trim()||
+     typeof key[2]!=='string'||!key[2].endsWith(' tür'))continue;
+  doors.set(row.id,{id:row.id,status:row.status});
+ }
+ return [...doors.values()];
+}
+function rc11MapCopy(uid){
+ if(U.busy||S.pending||S.combat||U.sim||!Object.hasOwn(DIST,S.loc)||typeof uid!=='string'||!uid||
+    ['__proto__','constructor','prototype'].includes(uid)||
+    !S.inv.items.some(it=>it.uid===uid&&it.def==='IX-H04'&&it.placed))return;
+ const result=txUI('rc11MapCopy',{uid},()=>{
+  const n=S.rc11Narrative??={observations:[]};
+  const maps=n.maps??={};
+  if(typeof maps!=='object'||Array.isArray(maps))return;
+  const places=rc11MapPlaces([...rc11MapPlaces(n.visited),S.loc]);
+  maps[uid]={places,doors:rc11MapDoors(S.worldDoors,places),day:S.day,min:S.min};
+ });
+ if(result.status==='ok'){closeModal();save();render();toast('Erkundete Bezirke auf Pergament übertragen.')}
+}
+function rc11MapPanel(it){
+ if(it.def!=='IX-H04')return '';
+ const map=S.rc11Narrative?.maps?.[it.uid],places=rc11MapPlaces(map?.places);
+ const doors=rc11MapDoors(map?.doors,places);
+ const list=doors.map(row=>{
+  const [district,room,name]=JSON.parse(row.id);
+  return '<li>'+esc(DIST[district].n)+' · '+esc(room)+' · '+esc(name)+' ('+row.status+')</li>';
+ }).join('');
+ const copy=it.placed&&!S.combat&&!S.pending?'<button data-a="rc11MapCopy" data-u="'+esc(it.uid)+'">Pergament aktualisieren</button>':'';
+ return (places.length?'<h3>Pergament · Tag '+esc(String(map.day))+'</h3><p>'+places.map(k=>esc(DIST[k].n)).join(' · ')+'</p>'+
+  (list?'<details><summary>Beobachtete Türen</summary><ul>'+list+'</ul></details>':''):'')+copy;
+}
 function rc11ScoutOptions(uid){const rc=globalThis.VC_RC11;if(!rc||S.combat)return [];return rc11ScoutRecords().filter(t=>rc.scoutSpiderPlan(S.inv.items.filter(i=>i.uid===uid),t,{inCombat:false})).map(t=>({id:t.id,name:t.name}));}
 function rc11ScoutAttempt(uid,id,req,rev){const rc=globalThis.VC_RC11;if(!rc||S.combat||typeof req!=='string'||!req||!Number.isInteger(rev))return null;const t=rc11ScoutRecords().find(t=>t.id===id),p=rc.scoutSpiderPlan(S.inv.items.filter(i=>i.uid===uid),t,{inCombat:false});if(!p||S.inv.items.filter(i=>i.uid===uid).length!==1)return null;const out=tx('rc11-a21:'+req,{uid,id,rev},()=>{const roll=check('Heimlichkeit','GES',p.dc);const chosen=S.inv.items.filter(i=>i.uid===uid);const x=rc.scoutSpiderCommit(chosen,t,{inCombat:false},{uid,targetId:id,dc:p.dc,ok:roll.ok});if(!x)throw Error('A21 validation');S.inv.items=S.inv.items.map(i=>i.uid===uid?x.items[0]:i);S.log.push({who:'sys',text:'Späherspinne: '+(x.result.detected?'entdeckt':'Erkundung gelungen')+(x.result.damaged?' · beschädigt':'')});return {...x.result,probe:roll.txt};},{rev});if(out.status==='ok')save();return out;}
 function rc11ScoutWorkshop(){return S.scene?.loc===S.loc&&((S.loc==='messing'&&S.scene.ort==='Werkstatt der Prothesenmacher')||(S.loc==='arkanum'&&S.scene.ort==='Hextech-Werkstatt'))?'hextech':null;}
@@ -739,7 +788,7 @@ function applyEffects(j,e,a){const N=globalThis.ValcrestCombatNarration;const fi
  let cu=0;if(j.geld&&typeof j.geld==='object')cu=Math.round(num(j.geld.krone)*62500+num(j.geld.gold)*500+num(j.geld.silber)*50+num(j.geld.kupfer));else if(j.gold)cu=Math.round(num(j.gold)*500);cu=clamp(cu,-h.cu,1500+500*h.level);if(cu){const g=cu>0?Math.round(cu*(1+M().goldPct/100)):cu;h.cu+=g;ch.push([(g>0?'+':'')+fm(g),g>0])}
  const rawHp=clamp(Math.round(num(j.hp)),-15,15);const hp=rawHp<0&&j.hpCause==='fall'&&globalThis.VC_RC11?.activeArmor(S.inv.items,'C10')?Math.ceil(rawHp*.75):rawHp;if(hp){h.hp=clamp(h.hp+hp,1,maxHp());ch.push([sg(hp)+' LP',hp>0])}
  const mn=clamp(Math.round(num(j.mana)),-5,5);if(mn){h.mana=clamp(h.mana+mn,0,maxMana());ch.push([sg(mn)+' Mana',mn>0])}
- /*LOC1*/if(j.loc&&DIST[j.loc]&&j.loc!==S.loc&&!locIntent(a,j.loc)){dmGuardLog('ort','Ortswechsel nach '+DIST[j.loc].n+' verhindert');j.loc=null}if(j.loc&&DIST[j.loc]&&j.loc!==S.loc){const tm=travelMin(S.loc,j.loc);if(num(j.minuten)<tm)advMin(tm-Math.max(0,num(j.minuten)));S.loc=j.loc;if(S.loc!==startDistrict){S.present=[];S.talk=null;witnesses.clear();if(S.comp?.n)witnesses.add(S.comp.n)}if(j.szene&&S.scene)S.scene.loc=S.loc;else S.scene=null;S.veil=null;ch.push(['Ort: '+DIST[j.loc].n,1])}
+ /*LOC1*/if(j.loc&&DIST[j.loc]&&j.loc!==S.loc&&!locIntent(a,j.loc)){dmGuardLog('ort','Ortswechsel nach '+DIST[j.loc].n+' verhindert');j.loc=null}if(j.loc&&DIST[j.loc]&&j.loc!==S.loc){const tm=travelMin(S.loc,j.loc);if(num(j.minuten)<tm)advMin(tm-Math.max(0,num(j.minuten)));S.loc=j.loc;if(S.loc!==startDistrict){rc11MapRecord(startDistrict,S.loc);S.present=[];S.talk=null;witnesses.clear();if(S.comp?.n)witnesses.add(S.comp.n)}if(j.szene&&S.scene)S.scene.loc=S.loc;else S.scene=null;S.veil=null;ch.push(['Ort: '+DIST[j.loc].n,1])}
  if(j.veil&&VEILN[j.veil.type]){S.veil={type:j.veil.type,level:clamp(Math.round(num(j.veil.level,1)),1,5),hint:String(j.veil.hint||'').slice(0,160)};ch.push(['Verschleierung gespürt',1])}
  S.safe=!!j.safe;
  {const mc=minCap(a);if(num(j.minuten)>mc)dmGuardLog('zeit','Zeitsprung '+Math.round(num(j.minuten))+' → '+mc+' Min. gekürzt');const mi=j.minuten!==undefined?clamp(Math.round(num(j.minuten)),0,mc):clamp(Math.round(num(j.time)),0,2)*240;if(slpGo(a)){U.slpNext=1;ch.push(['Nachtruhe',1])}else if(mi)advMin(mi)}
