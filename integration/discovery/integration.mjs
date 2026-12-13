@@ -34,6 +34,20 @@ function createIntegrationModule(){
   // No XP, unlock or mastery writes. Host already performed all character changes.
   return {status:"integrated",discovery:next};
  }
+ function recordSubmission(discovery,{expectedRevision,privateBinding,outbox}){
+  if(!discovery||discovery.revision!==expectedRevision||!rev(expectedRevision)||!id(discovery.id)||!id(discovery.ownerId))throw Error("stale submission");
+  const p=outbox?.proposal,b=privateBinding;
+  if(!b||b.discoveryId!==discovery.id||b.ownerId!==discovery.ownerId||b.discoveryRevision!==discovery.revision||b.catalogRevision!==discovery.catalogRevision||outbox?.status!=="sent"||!Number.isSafeInteger(outbox.issueNumber)||outbox.issueNumber<=0||p?.repository!=="Kuiki86/Valcrest"||p.idempotencyKey!==b.idempotencyKey||p.payload?.publicId!==b.publicId||p.category!==b.category||!id(b.publicId)||!id(b.idempotencyKey)||!["implementation-proposal","innovation-proposal"].includes(b.category))throw Error("submission binding");
+  const submission={publicId:b.publicId,category:b.category,issueNumber:outbox.issueNumber,idempotencyKey:b.idempotencyKey};
+  if(discovery.stage==="submitted"){
+   if(!discovery.submission||Object.keys(submission).some(k=>submission[k]!==discovery.submission[k]))throw Error("different submission");
+   return {status:"replayed",discovery:copy(discovery)};
+  }
+  if(b.category==="implementation-proposal"?discovery.stage!=="review_ready":!["classified","researching","balancing","simulated","review_ready"].includes(discovery.stage))throw Error("submission stage");
+  const next=copy(discovery);next.stage="submitted";next.submission=submission;
+  // Submission changes workflow, not ability content. Keep proof revision valid; host CAS uses save revision.
+  return {status:"submitted",discovery:next};
+ }
  function recordApproval(discovery,{expectedRevision,developerDecision,official}){
   if(!discovery||discovery.stage!=="submitted"||discovery.revision!==expectedRevision||!rev(expectedRevision)||!id(discovery.id)||!id(discovery.ownerId))throw Error("stale approval");
   if(!developerDecision||developerDecision.confirmed!==true||developerDecision.discoveryId!==discovery.id||developerDecision.discoveryRevision!==discovery.revision||developerDecision.ownerId!==discovery.ownerId||!id(developerDecision.decisionId)||!["approve","reject"].includes(developerDecision.action))throw Error("developer authority");
@@ -44,6 +58,6 @@ function createIntegrationModule(){
   }else next.integrationApproval=null;
   return next;
  }
- return {recordApproval,prepareMigration,finalizeMigration};
+ return {recordSubmission,recordApproval,prepareMigration,finalizeMigration};
 }
-export const {recordApproval,prepareMigration,finalizeMigration}=createIntegrationModule();
+export const {recordSubmission,recordApproval,prepareMigration,finalizeMigration}=createIntegrationModule();
