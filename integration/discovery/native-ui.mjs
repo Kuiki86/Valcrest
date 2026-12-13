@@ -2,7 +2,7 @@ import {makePlayerCommand} from './ui-bridge.mjs';
 import {kinds} from './discovery.mjs';
 import {describeResearchPrompt} from './research-prompt.mjs';
 const names={fusion:'Fusion',core:'Zauberkern',variant:'Variante',tactic:'Kampftaktik','special-attack':'Spezialattacke','item-synergy':'Itemsynergie',alchemy:'Alchemie',environment:'Umwelt',craft:'Handwerk',summon:'Beschwörung'};
-const actions={classify:'Einordnen',startResearch:'Forschung beginnen',researchComplete:'Forschungsabschlüsse prüfen',balanceComplete:'Balancing prüfen',simulationComplete:'Simulation prüfen',review:'Qualitätsprüfung',queueProposal:'Vorschlag vorbereiten',grantExperiment:'Persönliche Freigabe prüfen',reopenInnovation:'Erneut erforschen',finalizeMigration:'Offizielle Integration abgleichen'};
+const actions={classify:'Einordnen',startResearch:'Forschung beginnen',researchComplete:'Forschungsabschlüsse prüfen',balanceComplete:'Balancing prüfen',simulationComplete:'Simulation prüfen',review:'Qualitätsprüfung',confirmSubmission:'Versand im Spielstand bestätigen',grantExperiment:'Persönliche Freigabe prüfen',reopenInnovation:'Erneut erforschen',finalizeMigration:'Offizielle Integration abgleichen'};
 // Mount in a native modal/view with a host-backed read service and command API.
 // No direct network, localStorage, fake proofs, credentials or HTML rendering.
 export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,completeResearch,onClose,showHeading=true,nativeCloseAction=false}){
@@ -74,6 +74,20 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
      const q={requestId:newId(),attemptId:puzzle.attemptId,expectedRunId:screen.runId,expectedSaveRevision:screen.saveRevision,answer:n};
      return run(async()=>{try{const result=await completeResearch(q);if(result?.attemptId!==puzzle.attemptId||typeof result.success!=='boolean'||result.saveRevision!==q.expectedSaveRevision+1)throw Error('WORKSHOP_RESULT');return result.success?'Forschungsantwort bestätigt.':'Antwort geprüft: Versuch nicht erfolgreich.';}finally{activeResearch=null;}});
     });
+   }
+   if(r.proposal){
+    const p=r.proposal;add(panel,'h4','Entwicklungsvorschlag');add(panel,'p',({preview:'Redigierter Vorschauentwurf',queued:'Versand vorgemerkt',sending:'Versand läuft',reconcile:'Versand ungeklärt – kein erneuter Versand',sent:'Versendet',failed:'Versand fehlgeschlagen',cancelled:'Versand abgebrochen',unavailable:'Versandstatus nicht eindeutig'})[p.status]??'Unbekannt');
+    if(p.category)add(panel,'p',p.category==='innovation-proposal'?'Innovation · nicht spielbar':'Implementierung · keine automatische globale Freigabe');
+    if(p.content){
+     const details=add(panel,'details');add(details,'summary','Öffentliche Vorschlagsdaten anzeigen');
+     add(details,'h4',p.content.title);add(details,'p',p.content.summary);add(details,'p',p.content.school);
+     for(const [key,label] of [['mechanics','Wirkung'],['requirements','Technische Anforderungen'],['openQuestions','Offene Fragen'],['acceptanceCriteria','Akzeptanz'],['visualRequirements','Grafik']])if(p.content[key]?.length){add(details,'h5',label);const ul=add(details,'ul');for(const line of p.content[key])add(ul,'li',line);}
+    }
+    if(p.issueNumber)add(panel,'p','GitHub-Issue #'+p.issueNumber);
+    if(p.status==='preview'&&screen.hostReady===true&&r.actions.includes('queueProposal')){
+     const label=add(panel,'label'),consent=add(label,'input');consent.type='checkbox';add(label,'span',' Ich bestätige die angezeigte redigierte öffentliche Nutzlast.');
+     const send=button(panel,'Vorschlag zum Versand vormerken',()=>{if(consent.checked)return run(()=>submit('queueProposal',r.id));},true);consent.addEventListener('change',()=>{send.disabled=busy||!consent.checked;});
+    }
    }
    for(const a of screen.hostReady===true?r.actions:[])if(actions[a])button(panel,actions[a],()=>run(()=>submit(a,r.id)));
   }

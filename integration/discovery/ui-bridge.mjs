@@ -2,19 +2,20 @@ import {buildInventorum} from './inventorum.mjs';
 import {questions,validateDraft} from './discovery.mjs';
 import {visibleResearchPlan} from './research-bridge.mjs';
 import {playerQuestionOptions} from './questions-bridge.mjs';
+import {projectProposalView} from './proposal-view.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const copy=x=>JSON.parse(JSON.stringify(x));
 const check=(x,c)=>{if(!x)throw Error(c);};
 const revision=x=>Number.isSafeInteger(x)&&x>=0;
 const allowed={
- candidate:['classify','revise','answer'],classified:['startResearch','revise','answer','queueProposal'],researching:['researchComplete','revise','answer','queueProposal'],
- balancing:['balanceComplete','simulationComplete','revise','answer','queueProposal'],simulated:['review','revise','answer','queueProposal','grantExperiment'],
- review_ready:['queueProposal','grantExperiment','revise'],submitted:['grantExperiment','reopenInnovation'],approved:['grantExperiment','finalizeMigration'],rejected:[],integrated:[]
+ candidate:['classify','revise','answer'],classified:['startResearch','revise','answer','queueProposal','confirmSubmission'],researching:['researchComplete','revise','answer','queueProposal','confirmSubmission'],
+ balancing:['balanceComplete','simulationComplete','revise','answer','queueProposal','confirmSubmission'],simulated:['review','revise','answer','queueProposal','confirmSubmission','grantExperiment'],
+ review_ready:['queueProposal','confirmSubmission','grantExperiment','revise'],submitted:['grantExperiment','reopenInnovation'],approved:['grantExperiment','finalizeMigration'],rejected:[],integrated:[]
 };
 // This view is generated inside the authenticated host, not from a raw browser save.
-export function buildDiscoveryScreen({context,registry,discoveries,visibleSchools,visibleMentors,permissions=[],officialAssets=[],masteryReserves=[],researchPlans=[],actionGrants=[],questionOptions=[]}){
+export function buildDiscoveryScreen({context,registry,discoveries,visibleSchools,visibleMentors,permissions=[],officialAssets=[],masteryReserves=[],researchPlans=[],actionGrants=[],questionOptions=[],proposalRows=[],proposalPreviews=[]}){
  check(context?.verified===true&&id(context.ownerId)&&id(context.runId)&&revision(context.saveRevision)&&revision(context.epoch)&&registry?.sourceRevision===context.catalogRevision,'SCREEN_CONTEXT');
- check([discoveries,visibleSchools,visibleMentors,permissions,officialAssets,masteryReserves,researchPlans,actionGrants,questionOptions].every(Array.isArray),'SCREEN_INPUT');
+ check([discoveries,visibleSchools,visibleMentors,permissions,officialAssets,masteryReserves,researchPlans,actionGrants,questionOptions,proposalRows,proposalPreviews].every(Array.isArray),'SCREEN_INPUT');
  const owner=context.ownerId;
  const stamp=(x,d)=>x?.ownerId===owner&&x.discoveryId===d.id&&x.discoveryRevision===d.revision&&x.catalogRevision===d.catalogRevision&&x.epoch===context.epoch&&x.saveRevision===context.saveRevision;
  const schools=visibleSchools.filter(s=>id(s?.id)&&typeof s.name==='string'&&['magic','combat','craft'].includes(s.kind)&&['resolved','missing-asset'].includes(registry.resolveSchool(s.id,s.kind).status)).map(s=>({id:s.id,name:s.name.slice(0,100),kind:s.kind}));
@@ -31,7 +32,8 @@ export function buildDiscoveryScreen({context,registry,discoveries,visibleSchool
   const grants=actionGrants.find(g=>g.verified===true&&stamp(g,d));
   const options=questionOptions.find(p=>p.verified===true&&stamp(p,d));
   const choices=options&&d.catalogRevision===context.catalogRevision?playerQuestionOptions(d,registry,options):[];
-  const actions=context.hostReady===true&&Array.isArray(grants?.actions)?(allowed[d.stage]??[]).filter(a=>grants.actions.includes(a)&&(d.catalogRevision===context.catalogRevision||['revise','reopenInnovation'].includes(a))&&(a!=='answer'||choices.some(c=>c.choices.length))):[];
+  const proposal=projectProposalView({context,state:d,rows:proposalRows,preview:proposalPreviews.find(p=>p?.discoveryId===d.id)});
+  const actions=context.hostReady===true&&Array.isArray(grants?.actions)?(allowed[d.stage]??[]).filter(a=>grants.actions.includes(a)&&(d.catalogRevision===context.catalogRevision||['revise','reopenInnovation'].includes(a))&&(a!=='answer'||choices.some(c=>c.choices.length))&&(a!=='queueProposal'||proposal?.status==='preview')&&(a!=='confirmSubmission'||proposal?.status==='sent')):[];
   // Never send raw assessment reasons, operation parameters, proof, private
   // issue binding, or an undiscovered mentor's identity to the browser.
   const assessment=d.assessment;
@@ -40,7 +42,7 @@ export function buildDiscoveryScreen({context,registry,discoveries,visibleSchool
   }:null;
   return {id:row.id,title:row.title,kind:row.kind,stage:row.stage,stageLabel:row.stageLabel,revision:row.revision,stale:row.stale,score:row.score,experimental:row.experimental,official:row.official,masteryReserve:row.masteryReserve,
    intent:d.draft.intent,schoolId:known?school.id:null,schoolName:known?school.name:null,assetId:known?row.assetId:null,mentorNames:[...(schoolRow?.mentorIds??[])].filter(x=>mentors.has(x)).map(x=>mentors.get(x)),
-   questions:questions(d.draft,registry).filter(q=>q.owner==='player').map(q=>({field:q.field,reason:q.reason,choices:choices.find(c=>c.field===q.field)?.choices??[]})),research:planView?{...planView,tasks:planView.tasks.map(t=>{const {mentorId,...rest}=t;return {...rest,mentorName:mentors.get(mentorId)??null}})}:null,quality,actions};
+   questions:questions(d.draft,registry).filter(q=>q.owner==='player').map(q=>({field:q.field,reason:q.reason,choices:choices.find(c=>c.field===q.field)?.choices??[]})),research:planView?{...planView,tasks:planView.tasks.map(t=>{const {mentorId,...rest}=t;return {...rest,mentorName:mentors.get(mentorId)??null}})}:null,quality,proposal,actions};
  });
  return copy({runId:context.runId,saveRevision:context.saveRevision,catalogRevision:context.catalogRevision,hostReady:context.hostReady===true,canCreate:context.hostReady===true&&context.canCreate===true,schools,records});
 }

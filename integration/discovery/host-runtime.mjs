@@ -54,7 +54,14 @@ export function createDiscoveryRuntime({enabled=false,sharedCatalog,backend,crea
  const readScreen=createDiscoveryReadService({authenticate:backend.authenticate,loadScreen:async actor=>{
   const x=await backend.loadScreen(actor);
   check(x?.context?.catalogRevision===registry.sourceRevision,'SCREEN_CATALOG_CHANGED');
-  return {...x,registry,context:{...x.context,hostReady:ready&&x.context.hostReady===true}};
+  let proposalRows=[];
+  if(ready){
+   const e=await backend.load(actor.actorId,x.context.runId);
+   check(e?.verified===true&&e.ownerId===actor.actorId&&e.runId===x.context.runId&&e.revision===x.context.saveRevision&&e.epoch===x.context.epoch,'SCREEN_SAVE_CHANGED');
+   const ext=e.save?.discovery;
+   if(ext){check(ext.ownerId===actor.actorId&&ext.runId===e.runId&&Array.isArray(ext.proposals),'SCREEN_SAVE_EXTENSION');proposalRows=ext.proposals;}
+  }
+  return {...x,proposalRows,registry,context:{...x.context,hostReady:ready&&x.context.hostReady===true}};
  }});
  // Until all gates are satisfied, expose only read-side services.
  if(!ready)return Object.freeze({ready:false,audit,player:Object.freeze({readScreen})});
