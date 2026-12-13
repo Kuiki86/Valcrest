@@ -22,6 +22,9 @@ export function verifySpellcraftRevocation(prepared,hostResult,after){
  if(!r||r.kind!=='revoke'||r.revision!==prepared.request.expectedRevision+1||r.critical!==critical||!id(r.digest)||!Number.isSafeInteger(r.ended)||r.ended<0||!Number.isSafeInteger(r.adjusted)||r.adjusted<0)return {status:'unconfirmed',blockNewUses:true};
  if(!critical&&(r.ended!==0||r.adjusted!==0))return {status:'unconfirmed',blockNewUses:true};
  if(!after||after.verified!==true||after.requestId!==prepared.request.requestId||after.ownerId!==p.ownerId||after.discoveryId!==p.discoveryId||after.profileId!==p.profileId||after.discoveryRevision!==p.discoveryRevision||after.saveRevision!==r.revision||after.epoch!==prepared.order.epoch||after.revoked!==true||after.researchPreserved!==true||after.masteryPreserved!==true||after.rewardsGranted!==false)return {status:'unconfirmed',blockNewUses:true};
- if(critical&&(!after.complete||!Array.isArray(after.effects)||after.effects.some(e=>e.active&&sameOrigin(e,p))))return {status:'cleanup-pending',blockNewUses:true,pauseAffectedProcessing:true};
+ if(critical){
+  try{const remaining=planRevocation({...p,confirmed:true},after);if(remaining.status!=='no-cleanup-required'||remaining.actions.length!==0)return {status:'cleanup-pending',blockNewUses:true,pauseAffectedProcessing:true};}
+  catch{return {status:'cleanup-pending',blockNewUses:true,pauseAffectedProcessing:true};}
+ }
  return {status:'confirmed',blockNewUses:true,pauseAffectedProcessing:false};
 }
