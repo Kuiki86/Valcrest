@@ -10,7 +10,7 @@ export function planDiscoveryResearch({state,registry,assignment,catalog,access}
  check(state?.schemaVersion===1&&id(state.id)&&id(state.ownerId)&&rev(state.revision)&&id(state.catalogRevision)&&registry?.sourceRevision===state.catalogRevision,'RESEARCH_STATE');
  check(sameStamp(assignment,state)&&assignment.verified===true&&id(assignment.planId)&&typeof assignment.complete==='boolean'&&Array.isArray(assignment.tasks)&&assignment.tasks.length<=64,'RESEARCH_ASSIGNMENT');
  check(catalog?.verified===true&&id(catalog.revision)&&catalog.revision===assignment.researchCatalogRevision&&Array.isArray(catalog.tasks)&&Array.isArray(catalog.disciplines),'RESEARCH_CATALOG');
- check(access?.verified===true&&access.ownerId===state.ownerId&&access.discoveryId===state.id&&Array.isArray(access.visibleMentorIds)&&Array.isArray(access.reachableMentorIds)&&Array.isArray(access.availableTaskIds),'RESEARCH_ACCESS');
+ check(access?.verified===true&&sameStamp(access,state)&&access.researchCatalogRevision===catalog.revision&&Array.isArray(access.visibleMentorIds)&&Array.isArray(access.reachableMentorIds)&&Array.isArray(access.visibleTaskIds)&&Array.isArray(access.availableTaskIds),'RESEARCH_ACCESS');
  const disciplineSet=new Set(catalog.disciplines),byId=new Map(),seen=new Set(),school=resolveSchool(state.draft,registry);
  for(const t of catalog.tasks){
   check(t&&id(t.id)&&!byId.has(t.id)&&disciplineSet.has(t.disciplineId)&&['implemented','prototype','catalogued','planned'].includes(t.status),'RESEARCH_TASK');
@@ -28,10 +28,12 @@ export function planDiscoveryResearch({state,registry,assignment,catalog,access}
   if(a.mentorId!=null)check(id(a.mentorId)&&allowedMentors.has(a.mentorId),'MENTOR_ASSIGNMENT');
   const mentorVisible=a.mentorId==null||access.visibleMentorIds.includes(a.mentorId);
   const mentorReachable=a.mentorId==null||access.reachableMentorIds.includes(a.mentorId);
-  const available=mentorVisible&&mentorReachable&&access.availableTaskIds.includes(t.id)&&t.status==='implemented';
-  const status=available?'available':t.status!=='implemented'?'not-implemented':!mentorVisible?'mentor-undiscovered':!mentorReachable?'mentor-unreachable':'workshop-unavailable';
+  const taskVisible=access.visibleTaskIds.includes(t.id);
+  const executable=t.status==='implemented';
+  const available=mentorVisible&&taskVisible&&mentorReachable&&access.availableTaskIds.includes(t.id)&&executable;
+  const status=available?'available':!mentorVisible?'mentor-undiscovered':!taskVisible?'workshop-undiscovered':!executable?'not-implemented':!mentorReachable?'mentor-unreachable':'workshop-unavailable';
   if(a.required&&!available)missing.push({assignmentId:a.assignmentId,status});
-  tasks.push({assignmentId:a.assignmentId,taskId:a.taskId,learningGoal:a.learningGoal,effectId:a.effectId,mentorId:a.mentorId??null,disciplineId:t.disciplineId,required:a.required,purpose:a.purpose,researchRevision:a.researchRevision,status});
+  tasks.push({assignmentId:a.assignmentId,taskId:a.taskId,learningGoal:a.learningGoal,effectId:a.effectId,mentorId:a.mentorId??null,disciplineId:t.disciplineId,required:a.required,purpose:a.purpose,researchRevision:a.researchRevision,executable,status});
  }
  const schoolResolved=['resolved','missing-asset'].includes(school.status)&&school.secondary.every(s=>['resolved','missing-asset'].includes(s.status));
  return {schemaVersion:1,planId:assignment.planId,ownerId:state.ownerId,discoveryId:state.id,discoveryRevision:state.revision,catalogRevision:state.catalogRevision,researchCatalogRevision:catalog.revision,complete:assignment.complete&&registry.complete===true&&schoolResolved&&tasks.some(t=>t.required),tasks,missing};
@@ -40,7 +42,7 @@ export function planDiscoveryResearch({state,registry,assignment,catalog,access}
 // exact puzzle solutions, private effect mappings, or completion evidence.
 export function visibleResearchPlan(plan){
  check(plan?.schemaVersion===1&&Array.isArray(plan.tasks),'PLAN');
- return {planId:plan.planId,complete:plan.complete,tasks:plan.tasks.map(t=>t.status==='mentor-undiscovered'?{assignmentId:t.assignmentId,required:t.required,status:t.status}:{assignmentId:t.assignmentId,taskId:t.taskId,disciplineId:t.disciplineId,mentorId:t.mentorId,required:t.required,status:t.status})};
+ return {planId:plan.planId,complete:plan.complete,tasks:plan.tasks.map(t=>['mentor-undiscovered','workshop-undiscovered'].includes(t.status)?{assignmentId:t.assignmentId,required:t.required,status:t.status}:{assignmentId:t.assignmentId,taskId:t.taskId,disciplineId:t.disciplineId,mentorId:t.mentorId,required:t.required,status:t.status})};
 }
 // verifyCompletion is Spellcraft host.researchEvidence or a compatible
 // authenticated adapter; the original solver verifies the answer and seed.
@@ -51,7 +53,7 @@ export function assessDiscoveryResearch({state,plan,records,verifyCompletion}){
  const tasks=new Map(plan.tasks.map(t=>[t.assignmentId,t]));
  for(const r of records){
   const t=tasks.get(r?.assignmentId),raw=r?.record;
-  if(!t||r.verified!==true||r.planId!==plan.planId||r.taskId!==t.taskId||t.status!=='available'||!raw||!id(raw.completionId)||used.has(raw.completionId)||matched.has(t.assignmentId)){issues.push('INVALID_OR_DUPLICATE_COMPLETION');continue;}
+  if(!t||r.verified!==true||r.planId!==plan.planId||r.taskId!==t.taskId||t.executable!==true||!raw||!id(raw.completionId)||used.has(raw.completionId)||matched.has(t.assignmentId)){issues.push('INVALID_OR_DUPLICATE_COMPLETION');continue;}
   const binding={actorId:state.ownerId,discoveryId:state.id,discoveryRevision:state.revision,catalogRevision:state.catalogRevision,learningGoal:t.learningGoal,effectId:t.effectId,researchRevision:t.researchRevision};
   let verified;
   try{verified=verifyCompletion(copy(raw),binding);}catch{issues.push('COMPLETION_REJECTED');continue;}
