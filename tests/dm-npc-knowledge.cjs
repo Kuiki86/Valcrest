@@ -44,3 +44,12 @@ assert.equal(S.talk, null);
 assert.deepEqual(Array.from(witnesses()), ['Begleiter']);
 district('hafen');
 assert.equal(witnesses().has('Zeugin'), false);
+
+const describe = vm.runInNewContext(source.slice(start,end)+'\nnpcKnowledgePrompt', { S });
+const observed = update([], ['gehört: A', 'erschlossen: B', 'erlebt: C', 'früher'], true);
+assert.equal(describe(observed),'erschlossen: B / erlebt: C / Quelle unbekannt: früher');
+const restored = JSON.parse(JSON.stringify(observed));
+assert.deepEqual(Array.from(update(restored,['erlebt: A','gehört: C','erlebt: '],true)),
+  ['erlebt: A','erschlossen: B','erlebt: C','früher']);
+assert.deepEqual(Array.from(update(restored,['erlebt: D'],false)), restored);
+assert.equal(describe(['gehört: A', 'erlebt: B']), 'gehört: A / erlebt: B');
