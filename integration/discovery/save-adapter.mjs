@@ -177,7 +177,7 @@ export function createNativeSavePorts({authenticate,locate,load,resolveEvidence,
   check(e.ownerId===loc.ownerId&&e.runId===loc.runId,'READ_SAVE_MISMATCH');
   const projected=readDiscoveryProjection(e,{principalId:actor.actorId,discoveryId,requestId});
   const evidence=await resolveEvidence({actor:copy(actor),envelope:copy(e),state:copy(projected.state),discoveryId,requestId});
-  return {...evidence,...projected,actorId:e.ownerId,principalId:actor.actorId,adminAuthorized:loc.adminAuthorized===true,runId:e.runId,saveRevision:e.revision,epoch:e.epoch};
+  return {...evidence,...projected,actorId:e.ownerId,principalId:actor.actorId,adminAuthorized:loc.adminAuthorized===true,runId:e.runId,requireRunBinding:true,saveRevision:e.revision,epoch:e.epoch};
  }
  async function commit(intent){
   if(await authorizeWrite({principalId:intent.principalId,ownerId:intent.actorId,runId:intent.runId,epoch:intent.epoch})!==true)return false;
