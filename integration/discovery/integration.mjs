@@ -60,17 +60,28 @@ function createIntegrationModule(){
   // Submission changes workflow, not ability content. Keep proof revision valid; host CAS uses save revision.
   return {status:"submitted",discovery:next};
  }
+ function recordInnovationDecision(discovery,{expectedRevision,developerDecision}){
+  if(discovery?.stage!=="submitted"||discovery.submission?.category!=="innovation-proposal"||discovery.revision!==expectedRevision||!rev(expectedRevision)||!id(discovery.id)||!id(discovery.ownerId))throw Error("innovation state");
+  const d=developerDecision;
+  if(!d||d.confirmed!==true||d.discoveryId!==discovery.id||d.ownerId!==discovery.ownerId||d.discoveryRevision!==discovery.revision||!id(d.decisionId)||!["accept-development","reject"].includes(d.action))throw Error("innovation authority");
+  if(discovery.innovationDecision){if(discovery.innovationDecision.decisionId!==d.decisionId||discovery.innovationDecision.action!==d.action)throw Error("innovation already decided");return copy(discovery);}
+  const next=copy(discovery);next.innovationDecision={decisionId:d.decisionId,action:d.action};
+  if(d.action==="reject")next.stage="rejected";
+  // Acceptance authorizes a development backlog item only, not a spell, cast or mastery.
+  return next;
+ }
  function recordApproval(discovery,{expectedRevision,developerDecision,official}){
   if(!discovery||discovery.stage!=="submitted"||discovery.revision!==expectedRevision||!rev(expectedRevision)||!id(discovery.id)||!id(discovery.ownerId))throw Error("stale approval");
   if(!developerDecision||developerDecision.confirmed!==true||developerDecision.discoveryId!==discovery.id||developerDecision.discoveryRevision!==discovery.revision||developerDecision.ownerId!==discovery.ownerId||!id(developerDecision.decisionId)||!["approve","reject"].includes(developerDecision.action))throw Error("developer authority");
   // Approval does not edit the ability; preserve content-revision evidence. Host CAS guards workflow changes.
   const next=copy(discovery);next.stage=developerDecision.action==="approve"?"approved":"rejected";
   if(next.stage==="approved"){
+   if(discovery.submission?.category==="innovation-proposal")throw Error("innovation requires new implementation review");
    if(!official||!id(official.id)||!id(official.digest)||!id(official.catalogRevision)||!id(developerDecision.profileId)||!rev(developerDecision.experimentalRevision))throw Error("official mapping");
    next.integrationApproval={decisionId:developerDecision.decisionId,effectId:official.id,officialDigest:official.digest,catalogRevision:official.catalogRevision,experimentalRevision:developerDecision.experimentalRevision,profileId:developerDecision.profileId};
   }else next.integrationApproval=null;
   return next;
  }
- return {recordSubmission,recordApproval,prepareMigration,finalizeMigration};
+ return {recordSubmission,recordInnovationDecision,recordApproval,prepareMigration,finalizeMigration};
 }
-export const {recordSubmission,recordApproval,prepareMigration,finalizeMigration}=createIntegrationModule();
+export const {recordSubmission,recordInnovationDecision,recordApproval,prepareMigration,finalizeMigration}=createIntegrationModule();
