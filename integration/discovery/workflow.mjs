@@ -1,7 +1,7 @@
 import {createDiscovery,reviseDiscovery,questions,resolveSchool,compareNovelty} from './discovery.mjs';
 import {assessQuality} from './quality.mjs';
 import {routeProposal,preparePublicProposal} from './proposal.mjs';
-import {recordSubmission,recordApproval,prepareMigration,finalizeMigration} from './integration.mjs';
+import {recordSubmission,recordInnovationDecision,recordApproval,prepareMigration,finalizeMigration} from './integration.mjs';
 import {evaluateExperimental} from './experimental.mjs';
 import {enqueue} from './outbox.mjs';
 
@@ -92,7 +92,7 @@ export function createDiscoveryService({authenticate,read,commit}){
     state=recordSubmission(state,{expectedRevision:state.revision,privateBinding:ctx.privateBinding,outbox:ctx.outbox}).discovery;
    }else if(command.type==='developerDecision'){
     require(actor.roles?.includes('discovery-admin')&&ctx.developerDecision?.confirmed===true,'ADMIN_REQUIRED');
-    state=recordApproval(state,{expectedRevision:state.revision,developerDecision:ctx.developerDecision,official:ctx.official});
+    state=state.submission?.category==='innovation-proposal'?recordInnovationDecision(state,{expectedRevision:state.revision,developerDecision:ctx.developerDecision}):recordApproval(state,{expectedRevision:state.revision,developerDecision:ctx.developerDecision,official:ctx.official});
    }else if(command.type==='finalizeMigration'){
     require(ctx.migrationBinding&&ctx.hostMigrationResult,'MIGRATION_RECEIPT_REQUIRED');
     state=finalizeMigration(state,ctx.migrationBinding,ctx.hostMigrationResult).discovery;
