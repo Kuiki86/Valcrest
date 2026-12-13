@@ -7,7 +7,7 @@ const auras=['presence','healing','fear-resistance','retaliation','status-resist
 // Called by the host after it validates a completed research task or training step.
 function learn(actor,{effectId,rank,expectedRevision,hostCheck:h}){
  try{
-  const a=structuredClone(actor),p=table.get(effectId);
+  const a=structuredClone(actor),p=require("./fusion_catalog").get(effectId);
   ok(p&&id(a.id)&&h?.authorized===true&&h.actorId===a.id&&h.effectId===effectId&&
    h.completed===true&&h.rank===rank&&int(expectedRevision)&&a.revision===expectedRevision,'UNCONFIRMED_PROGRESS');
   const levels=a.progress.fusionMastery??={},old=levels[effectId]??0;

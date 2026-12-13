@@ -78,6 +78,11 @@ function event(r,suffix,type,detail){return {id:`${r.id}:${suffix}`,castId:r.id,
 function visual(r,phase,cells){return event(r,'vfx:'+phase,'visual',{phase,cells:cells.map(xy)});}
 function fingerprint(r){return JSON.stringify([r.actorId,r.spellId,r.rank,r.cells?.map(p=>[p?.x,p?.y,p?.z??0])]);}
 function cast(state,request,host){
+ const recipe=require('./fusion_catalog').get(request?.spellId);
+ if(recipe)return require('./fusion_engine').execute(recipe,state,request,host,dispatch);
+ return dispatch(state,request,host);
+}
+function dispatch(state,request,host){
  if(require('./fusion_effects').route(request?.spellId))return require('./fusion_effects').cast(state,request,host);
  if(request?.spellId==='leichenexplosion')return require('./corpse_burst').cast(state,request);
  if(request?.spellId==='tiersprache')return require('./animal_speech').cast(state,request);
