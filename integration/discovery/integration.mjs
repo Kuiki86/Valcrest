@@ -51,7 +51,8 @@ function createIntegrationModule(){
  function recordApproval(discovery,{expectedRevision,developerDecision,official}){
   if(!discovery||discovery.stage!=="submitted"||discovery.revision!==expectedRevision||!rev(expectedRevision)||!id(discovery.id)||!id(discovery.ownerId))throw Error("stale approval");
   if(!developerDecision||developerDecision.confirmed!==true||developerDecision.discoveryId!==discovery.id||developerDecision.discoveryRevision!==discovery.revision||developerDecision.ownerId!==discovery.ownerId||!id(developerDecision.decisionId)||!["approve","reject"].includes(developerDecision.action))throw Error("developer authority");
-  const next=copy(discovery);next.revision++;next.stage=developerDecision.action==="approve"?"approved":"rejected";
+  // Approval does not edit the ability; preserve content-revision evidence. Host CAS guards workflow changes.
+  const next=copy(discovery);next.stage=developerDecision.action==="approve"?"approved":"rejected";
   if(next.stage==="approved"){
    if(!official||!id(official.id)||!id(official.digest)||!id(official.catalogRevision)||!id(developerDecision.profileId)||!rev(developerDecision.experimentalRevision))throw Error("official mapping");
    next.integrationApproval={decisionId:developerDecision.decisionId,effectId:official.id,officialDigest:official.digest,catalogRevision:official.catalogRevision,experimentalRevision:developerDecision.experimentalRevision,profileId:developerDecision.profileId};
