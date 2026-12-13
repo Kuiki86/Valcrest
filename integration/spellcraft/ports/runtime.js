@@ -93,7 +93,7 @@ function exercise(scenario,p,s,b,a){
   default:return false;
  }
 }
-function simulate(plan,fixture){
+function simulate(plan,fixture,probe){
  const {discoveryId,discoveryRevision,catalogRevision,runs}=plan;
  ok(catalogRevision===revision&&id(discoveryId)&&int(discoveryRevision)&&Array.isArray(runs)&&runs.length<=1408,'INVALID_PLAN');
  // Never combine successes from different effect IDs into one approval.
@@ -110,9 +110,15 @@ function simulate(plan,fixture){
    ok(binding.discoveryId===discoveryId&&binding.discoveryRevision===discoveryRevision&&binding.catalogRevision===revision,'STALE_SCENARIO');
    const p=resolve(binding.effectId,binding.profile);
    out.effectId=p.id;out.rank=binding.rank;out.profileDigest=catalog.hash(binding.profile);
-   if(!exercise(scenario,p,state,binding,action))return out;
+   const special=scenario==='boss'||scenario==='environment';
+   if(special?!probe:!exercise(scenario,p,state,binding,action))return out;
    const random=dice(seed),before=state.actors[binding.actorId],start=state.chronicle.entries.length;
    let x=run(state,binding,action,random);
+   if(special){
+    out.probe=probe.measure(p,scenario,seed,x.receipt.amount);
+    out.probeDigest=catalog.hash(out.probe);
+    if(out.probe.needsReview)return {...out,error:'CONTROL_PROTECTION_REVIEW'};
+   }
    if(scenario==='repeat-cast'){
     x=run(x.state,binding,{...action,requestId:'repeat-'+action.requestId,revision:x.state.revision},random);
    }

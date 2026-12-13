@@ -1,8 +1,10 @@
-# Valcrest Spellcraft · Wellen 1–7 · 1.7.22
+# Valcrest Spellcraft · Wellen 1–11 · 1.7.23
 
-Dieser Ordner ist der gemeinsame Arbeitsstand für die sieben Wellen. Die produktive Seite lädt ihn derzeit nicht. Alle weiteren Änderungen gehören in denselben Entwurfs-PR. Die älteren Versionsdokumente beschreiben den damaligen Stand.
+Dieser Ordner ist der gemeinsame Arbeitsstand für die elf Wellen. Die produktive Seite lädt ihn derzeit nicht. Alle weiteren Änderungen gehören in denselben Entwurfs-PR. Die älteren Versionsdokumente beschreiben den damaligen Stand.
 
 ## Aktueller Stand
+
+[Wellen 8–11 · Abnahme und Merge-Anleitung](INTEGRATION.md) beschreibt den isolierten Anschluss an die Spielfunktionen, die Werkstatt und den nativen Spielstand. Die beiden Kontrollzauber und die produktive Autorisierung sind noch offen.
 
 [Entscheidung 27 · Meisterschaft](ports/CONTRACT.md#entscheidung-27--meisterschaft-a-und-c-discovery-d05a) begrenzt den aktiven Rang und sichert überschüssigen Fortschritt in einer persönlichen Reserve. Der native Adapter prüft Übernahme und spätere Freigabe mit den Modulen aus #143.
 
@@ -32,11 +34,10 @@ Der aktuelle Quellstand liegt direkt in valcrest_spellcraft_work. Die Git-Histor
 
 ## Reihenfolge vor der Übernahme ins Hauptspiel
 
-1. Beim Abgleich am 13.12.2026 waren #126–130 und #141 bereits gemergt. Bereits integrierte Änderungen auslassen. Die DM-Reihe #126–134 hat Vorrang. Beim direkten Zusammenführen trifft #131 auf zwei Konfliktstellen in data/app/02-speicher-dm.js. Die Fassung aus codex/dm-reihenfolge-126-140 enthält die Auflösung für Figurenwissen und Verarbeitung der Folgen. Geheimnisfreigabe und Zeugenfilter gemeinsam erhalten.
-2. #135 baut auf #129 auf. Danach folgen #136, #137, #138 und #139. #140 setzt #131 voraus. #141 prüft die Ortskontext-Reihenfolge unabhängig davon. Die vorherigen PRs bleiben eigenständig. Den Sammelstand und dieselben Einzeländerungen nicht doppelt einspielen.
-3. Der lokale Vergleich umfasst die ursprünglich 18 offenen Vorgänger einschließlich #39 und #76. Keiner bearbeitet diese Verzeichnisstruktur. #39 und #76 betreffen Erzählung und Karte und wurden nur auf Dateipfade geprüft. Die gemeinsame Testbasis für #126–140 war 3a46dd7 mit #141 b20da24. Vor Freigabe den echten aktuellen main übernehmen und die Tests erneut ausführen.
-4. Der Host bleibt zuständig für Weltobjekte, erlaubte Figurenbeobachtungen, Proben, Ausrüstung, Weltzeit und persistente Speicherung. Spellcraft-Aufrufe nur aus bestätigten Aktionen ableiten. Die Endchronik vor der DM-Übergabe filtern. Keine zweite Inventar- oder Wissensdatenbank im Hauptspiel anlegen.
+1. #126–141 sind inzwischen gemergt. Der isolierte Abnahmestand ist 84a3d42. Die frühere DM-Sammelfassung und Einzeländerungen nicht erneut einspielen.
+2. #39 und #76 vor dem Merge auf neue Überschneidungen prüfen. Discovery #143 bleibt ein separater Zweig. Den gemeinsamen Test mit den beiden freigegebenen Ständen wiederholen.
+3. Der Host bleibt zuständig für Weltobjekte, erlaubte Figurenbeobachtungen, Proben, Ausrüstung, Weltzeit und persistente Speicherung. Spellcraft-Aufrufe nur aus bestätigten Aktionen ableiten. Die Endchronik vor der DM-Übergabe filtern. Keine zweite Inventar- oder Wissensdatenbank im Hauptspiel anlegen.
 
 ## Nächste Arbeiten
 
-Die produktive Anbindung benötigt eine authentifizierte Hosttransaktion und vollständige Katalogdaten. Danach folgen Werkstätten, DM, Oberfläche und Freigabeprüfung. Die Vorgänger-PRs vor der Übernahme erneut prüfen.
+Die Ausführungsfreigabe erfordert einen authentifizierten Host mit atomarer Speicherung, einen geprüften Katalog und die Entscheidung zum Kontrollschutz. Die einzelnen Schritte stehen in der [Merge-Anleitung](INTEGRATION.md).

@@ -28,10 +28,20 @@ if [[ -n "${CHROME:-}" ]]; then python3 focus_test.py; fi
 
 # The Discovery contract is optional until the sibling PR is available.
 node --test "$base/ports/ports.test.cjs"
-if [[ -f "$base/../../tests/helpers/host.cjs" ]]; then
- node "$base/ports/host.contract.cjs" "$base/../.."
+host=$(cd "${SPELLCRAFT_HOST:-$base/../..}" && pwd)
+if [[ -f "$host/tests/helpers/host.cjs" ]]; then
+ node "$base/ports/host.contract.cjs" "$host"
 fi
 if [[ -f "$base/../discovery/registry.mjs" ]]; then
  node --test "$base/ports/revoke.test.cjs"
- node "$base/ports/discovery.contract.mjs" "$base/../discovery"
+ if [[ -f "$host/tests/helpers/host.cjs" ]]; then
+  node "$base/ports/discovery.contract.mjs" "$base/../discovery" "$host"
+ else
+  node "$base/ports/discovery.contract.mjs" "$base/../discovery"
+ fi
+ if [[ -f "$host/tests/helpers/host.cjs" ]]; then
+  revision=${SPELLCRAFT_HOST_REVISION:-$(git -C "$host" rev-parse HEAD)}
+  node "$base/ports/matrix.contract.cjs" "$host" "$base/../discovery" "$revision"
+  if [[ -n "${CHROME:-}" ]]; then python3 "$base/ports/views.contract.py" "$host"; fi
+ fi
 fi

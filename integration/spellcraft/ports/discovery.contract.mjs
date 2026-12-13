@@ -1,3 +1,4 @@
+import gamePort from './game.js';
 import native from "./native.js";
 import lifecycle from './revocation.js';
 // Optional integration test. Imports only from an explicitly provided sibling checkout.
@@ -327,6 +328,22 @@ test('D05 native save commits Discovery and mastery once, with owner/run/ledger 
    if(fail||row.expectedRevision!==x.revision||row.epoch!==x.epoch||row.runId!==runId)return false;
    commits++;x.save=JSON.parse(JSON.stringify(row.save));x.revision=row.revision;return true;
   }};
+ if(process.argv[3]){
+  const harness=(await import(pathToFileURL(resolve(process.argv[3],'tests/helpers/host.cjs')))).default;
+  const open=()=>{
+   const g=harness.load(['newGame','persistInit','persistValid','tx']);
+   g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
+   g.persistInit();return g;
+  };
+  const initial=JSON.parse(JSON.stringify(open().S()));
+  Object.assign(initial.persist,x.save.persist);
+  x.save={...initial,spellcraft:x.save.spellcraft,discovery:x.save.discovery};
+  services.sealNativeSave=gamePort.createSealer(()=>{
+   const g=open(),s=g.S();
+   for(const k of Object.keys(s))delete s[k];
+   Object.assign(s,structuredClone(x.save));return g;
+  });
+ }
  const api=native.createNativeProgression(services),request={...p.request,expectedRunId:runId};
  const before=structuredClone(x.save);
  await A.rejects(api.transact('foe',request),/SAVE_RUN_CHANGED/);
@@ -344,4 +361,38 @@ test('D05 native save commits Discovery and mastery once, with owner/run/ledger 
  A.equal(restored.receipt.rank,4);A.equal(commits,2);A.equal(x.save.persist.revision,9);
  A.equal(x.save.spellcraft.masteryReserves.trial.remainingRanks,0);
  A.equal(x.save.discovery.receipts.length,1);
+ if(process.argv[3])A.deepEqual(x.save.persist.ledger.slice(-2).map(row=>row.rev),[8,9]);
+});
+
+test('Arkanum: real workshop, visible mentor, launch recheck and sealed completion',async()=>{
+ const discovery=await load('research-launch');
+ const {createWorkshop}=await import('./workshop.js');
+ const mentorId=c.snapshot().schools.find(s=>s.id==='hervor').mentorIds[0],taskId='weigh';
+ const stamp={ownerId:'hero',discoveryId:'trial',discoveryRevision:3,catalogRevision:c.revision};
+ const state={schemaVersion:1,ownerId:'hero',id:'trial',revision:3,catalogRevision:c.revision,stage:'researching',
+  draft:{kind:'core',title:'Test',intent:'Testidee',primarySchoolId:'hervor',schoolKind:'magic'}};
+ const task={assignmentId:'A1',taskId,mentorId,learningGoal:'lever',effectId:effect,required:true,purpose:'principle',researchRevision:8};
+ const assignment={...stamp,verified:true,planId:'P1',researchCatalogRevision:'R1',complete:true,tasks:[task]};
+ const catalog={verified:true,revision:'R1',disciplines:['Electrica'],tasks:[{id:taskId,disciplineId:'Electrica',
+  status:'implemented',learningGoals:['lever'],effectIds:[effect]}]};
+ const access={...stamp,verified:true,researchCatalogRevision:'R1',visibleMentorIds:[mentorId],reachableMentorIds:[mentorId],
+  visibleTaskIds:[taskId],availableTaskIds:[taskId]};
+ const context={...stamp,verified:true,runId:'save1',saveRevision:7,epoch:1,mode:'world',hostReady:true};
+ const request={requestId:'req1',discoveryId:'trial',planId:'P1',assignmentId:'A1',expectedSaveRevision:7,expectedRunId:'save1'};
+ const input={context,state,registry,assignment,catalog,access};
+ let attempt,calls=0;
+ const shop=createWorkshop({discovery,authenticate:async actorId=>({actorId}),load:async()=>input,
+  resolveTrial:async()=>({taskId,verified:true,researchCatalogRevision:'R1',trial:'weigh',stage:0,seed:9}),
+  commitLaunch:async x=>{calls++;attempt=x;return {committed:true,attempt:x,attemptId:'T1'};}});
+ await A.rejects(shop.launch('foe',request));
+ access.reachableMentorIds=[];await A.rejects(shop.launch('hero',request));access.reachableMentorIds=[mentorId];
+ const puzzle=await shop.launch('hero',request);
+ A.deepEqual(puzzle.prompt,{left:2,arm:2,right:1});A.equal(calls,1);
+ const record=hostContext().research,attempts=[{...attempt,completionId:record.completionId,verified:true}];
+ const records=[{planId:'P1',verified:true,assignmentId:'A1',taskId,record}];
+ const review=()=>shop.evidence({...input,records},attempts).proof;
+ A.equal(review().researchComplete,true);
+ A.equal(review().castAllowed,undefined);
+ record.seed++;A.equal(review().researchComplete,false);
+ record.seed--;record.answer=3;A.equal(review().researchComplete,false);
 });

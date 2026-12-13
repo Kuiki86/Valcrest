@@ -1,12 +1,12 @@
 {
   "snapshotExcerpt": {
-    "version": "1.7.22",
+    "version": "1.7.23",
     "engineDigest": "cbed58d25d60be5f36f19ed2bf3b643819343b2498400c33107c6af2f5c8227e",
-    "adapterDigest": "ca658b8cf2c08df7f832a2c381a7f5f02cd4e8dfbe1d8fe0cee855d0ae42abdc",
-    "sourceRevision": "564ca891cecfb879c0bea90518780d93cc1a55e40e6cef3058f48a410015fbed",
-    "revision": "564ca891cecfb879c0bea90518780d93cc1a55e40e6cef3058f48a410015fbed",
+    "adapterDigest": "b4adc569f8a5a3d00cfabf439a3d28c67b724796d54f883701aadd3a6d9849d3",
+    "sourceRevision": "7e7a49adaaea7dac6b4f7b8b35680156a5b9988f83a39dfcd99f0467b9859c5c",
+    "revision": "7e7a49adaaea7dac6b4f7b8b35680156a5b9988f83a39dfcd99f0467b9859c5c",
     "engineRevision": "fc8a18cddf74eaec6d35b22a75cf900a36729994",
-    "hostRevision": "c46ab8b9432612ee90de8580d900cd48de08b3a7",
+    "hostRevision": "84a3d42cb170d474b63b72fa0e9caadd270aedd4",
     "complete": false,
     "schools": [
       {
@@ -124,12 +124,12 @@
         ]
       }
     },
-    "revision": "564ca891cecfb879c0bea90518780d93cc1a55e40e6cef3058f48a410015fbed"
+    "revision": "7e7a49adaaea7dac6b4f7b8b35680156a5b9988f83a39dfcd99f0467b9859c5c"
   },
   "receipt": {
     "discoveryId": "trial",
     "discoveryRevision": 3,
-    "catalogRevision": "564ca891cecfb879c0bea90518780d93cc1a55e40e6cef3058f48a410015fbed",
+    "catalogRevision": "7e7a49adaaea7dac6b4f7b8b35680156a5b9988f83a39dfcd99f0467b9859c5c",
     "engineRevision": "fc8a18cddf74eaec6d35b22a75cf900a36729994",
     "runId": "single-target:1",
     "seed": 1,
@@ -176,7 +176,7 @@
     {
       "policy": "26a.1",
       "effectId": "pair:arkanschild:funke",
-      "catalogRevision": "564ca891cecfb879c0bea90518780d93cc1a55e40e6cef3058f48a410015fbed",
+      "catalogRevision": "7e7a49adaaea7dac6b4f7b8b35680156a5b9988f83a39dfcd99f0467b9859c5c",
       "profileDigest": "8d6e94288f29cb19cdc4f6d6d3d27f2b065baa0bbfb2c911bb3ab0e6c007a4ec",
       "checks": [
         {
@@ -246,7 +246,7 @@
     {
       "policy": "26a.1",
       "effectId": "gewitter",
-      "catalogRevision": "564ca891cecfb879c0bea90518780d93cc1a55e40e6cef3058f48a410015fbed",
+      "catalogRevision": "7e7a49adaaea7dac6b4f7b8b35680156a5b9988f83a39dfcd99f0467b9859c5c",
       "profileDigest": "f5c32d962f212fe9eabc49fa65e25266e34446727a6d69478adb44fd0d9d5f92",
       "checks": [
         {

@@ -1,6 +1,6 @@
-# Spellcraft 1.7.22 · Vertrag für Discovery #143
+# Spellcraft 1.7.23 · Vertrag für Discovery #143
 
-Stand 13.12.2026. Nur im Entwurf #142. Gemeinsame Prüfung mit Discovery 30f83d5255d6718e484b71e49d1f174c4aa017d8, Spellcraft-Basis fc8a18cddf74eaec6d35b22a75cf900a36729994 und Host c46ab8b9432612ee90de8580d900cd48de08b3a7. [Beispiel](example.json) enthält einen Auszug und eine echte Messung auf einem Testzustand.
+Stand 13.12.2026. Nur im Entwurf #142. Gemeinsame Prüfung mit Discovery 30f83d5255d6718e484b71e49d1f174c4aa017d8, Spellcraft-Basis fc8a18cddf74eaec6d35b22a75cf900a36729994 und Host 84a3d42cb170d474b63b72fa0e9caadd270aedd4. [Beispiel](example.json) enthält einen Auszug und eine echte Messung auf einem Testzustand.
 
 ## Zuständigkeiten
 
@@ -38,7 +38,7 @@ runtime.js exportiert run, simulate, balanceCompare und chronicle. run ist inter
 
 Nur Kampf, Rang I bis IV, eine Aktion pro Anfrage. parameterProfileId verweist auf die konkrete Wirkung. Profil, Zieltyp und Operationsfolge müssen exakt passen. Keine freien Parameter oder beliebigen Kombinationen. Ein nicht unterstützter Vorgang bleibt gesperrt. Die Fusionsengine prüft Meisterschaft, Mana und Aktion. Die experimentelle Meisterschaft einer konkreten Fusion wird nur auf einer Kopie für einen Aufruf eingesetzt. Keine permanente Kernfreischaltung. Der Host bestätigt Sichtweg, Zielberechtigung, Reichweite, Würfe, Widerstand und Abklingzeit aus dem aktuellen Zustand. Bei aktiver Abklingzeit oder fehlender Unterstützung für deren Fortschreibung kein persönlicher Cast.
 
-simulate(plan, fixturesByScenario) nimmt einen von #143 erzeugten Plan und je Szenario einen frischen isolierten Kampf mit binding und action. Gleiche Wirkung pro Plan, deterministische Würfel, keine Speicherung. Gemessen werden tatsächliche LP-Verluste, Ressourcen, Aktionen, Ziele, Status und gegebenenfalls Haltbarkeitsverlust. Reichweite und Cooldown sind Hostvorgaben. Fehlende Messwerte bleiben offen. Neun Szenarioarten sind profilabhängig erprobt. Kampf-Welt-Wechsel bisher nur für eine sofortige Wirkung ohne Folgeeffekt. Boss und Umwelt/Wetter sind unsupported. Die ungefilterte Matrix bleibt unvollständig. Für die persönliche Nutzung gilt Entscheidung 26a. Kein Zusammenrechnen von Teilprüfungen verschiedener Zauber.
+simulate(plan, fixturesByScenario, probe) nimmt einen von #143 erzeugten Plan und je Szenario einen frischen isolierten Kampf mit binding und action. Gleiche Wirkung pro Plan, deterministische Würfel, keine Speicherung. Gemessen werden tatsächliche LP-Verluste, Ressourcen, Aktionen, Ziele, Status und gegebenenfalls Haltbarkeitsverlust. Reichweite und Cooldown sind Hostvorgaben. Fehlende Messwerte bleiben offen. Neun Szenarioarten sind profilabhängig erprobt. Kampf-Welt-Wechsel bisher nur für eine sofortige Wirkung ohne Folgeeffekt. Ohne isolierten Spielhost bleiben Boss und Umwelt unsupported. Mit Host gelten die Ergebnisse aus [Wellen 8–11](../INTEGRATION.md). Für die persönliche Nutzung gilt Entscheidung 26a. Kein Zusammenrechnen von Teilprüfungen verschiedener Zauber.
 
 balanceCompare({sample,references,policy,approvedVersion,registry,evaluateBalance}) übergibt nur passende, revisionsgleiche Messungen für denselben Rang, Seed und Fall an #143. Der Host muss Herkunft, Vergleichbarkeit und Policy authentifizieren. Lokale Prototypen erhalten keinen produktiven Vergleich. chronicle(state,canSeeEvent) gibt nur freigegebene Schadens-, Heilungs-, Schild- und Zustandsfelder in Chronikreihenfolge aus. Ohne Sichtprüfung keine Ausgabe. Keine Quittungen, Forschungsdaten oder ungefilterten Ereignisse an den DM.
 
@@ -54,7 +54,7 @@ D03/A gilt hier für kompatible konkrete Fusionen außerhalb des Kampfes, ohne l
 
 ## Prüfung und Reihenfolge
 
-Zuerst #126–134, dann #135 über #129 bis #139, #140 über #131 und #141 berücksichtigen. #131 hat beim direkten Einspielen zwei bekannte Konfliktstellen. Für den lokalen Vergleich wurde der bereits aufgelöste Sammelstand 3a46dd7 plus #141 b20da24 verwendet. Einzel- und Sammeländerungen niemals doppelt einspielen. #39 und #76 nur auf Pfade geprüft. Beim erneuten Abgleich waren #126–130 und #141 bereits integriert. Die früheren Konflikte beziehen sich auf die damalige Vergleichsbasis. Vor dem Merge den jeweils aktuellen Stand überprüfen. #143 bleibt eigenständig.
+Die Vorgänger #126–141 sind gemergt. Der aufgelöste Sammelstand und frühere Einzelstände dürfen nicht erneut eingespielt werden. #39 und #76 sind offen, #143 bleibt eigenständig. Vor der Übernahme den Zielstand und die gemeinsame Prüfung erneut abgleichen.
 
 ```bash
 bash integration/spellcraft/verify.sh
@@ -96,11 +96,11 @@ Bei gleicher Skala zählt maximal der offizielle Höchstrang. Der höhere bereit
 | verify.sh in gemeinsamer Arbeitskopie | Bestanden, 1.250 Spellcraft-, 35 Forschungs- und 20 Hextech-Gruppen sowie 66 zusätzliche Fusionsprüfungen |
 | revoke.test.cjs | 17/17 bestanden, darunter Eskalation, gemischte Quellen und Ablaufzeiten |
 | ports.test.cjs | 18/18 bestanden, einschließlich aller 25 typisierten Profile, Rollen, deterministischer Seeds, Abbruch, Übernahme und Sichtfilter |
-| discovery.contract.mjs gegen #143 | 45/45 bestanden, einschließlich Ablehnung veralteter oder fremder Berechtigungen und konkurrierender Schreibvorgänge |
+| discovery.contract.mjs gegen #143 | 46/46 bestanden, einschließlich Ablehnung veralteter oder fremder Berechtigungen und konkurrierender Schreibvorgänge |
 | Discovery-Gesamtlauf unter Node 24 | 517/517 Testausführungen bestanden, einschließlich beider Vorschlagspfade |
 | host.contract.cjs | Bestanden für Gosse, Novize und Knappe, je ein frisch vom Host erzeugter Spielstand vor und während des Kampfes |
-| DM- und Kampfbrückentests | Früherer Vergleichsstand mit 12 DM-Skripten und combat-host-bridge.cjs bestanden |
-| Wirkungsabhängige Matrix | 16 von 25 Profilen im lokalen Test vollständig. Bei neun bleiben Boss- oder Umweltfälle offen |
+| DM- und Kampfbrückentests | 12 Skripte für Ortskontext und DM sowie combat-host-bridge.cjs auf 84a3d42 bestanden |
+| Wirkungsabhängige Matrix | 23 von 25 mit Host vollständig. Gewitter und Leerenblitz warten auf die Entscheidung über Kontrollschutz |
 | Aktueller Browserlauf | Chromium bestanden. Arkanum mit Touch, Tastatur, Fokus, Nexus und Waage, Discovery-Prototyp sowie Host-Start bei 385 und 1280 Pixeln auf der Zweigbasis |
 | Private Bestands-Spielstände, produktive Authentifizierung, echte CAS-Persistenz, Live-Gateway | Nicht ausgeführt, keine entsprechenden Eingaben oder Hostdienste angebunden |
 
@@ -133,4 +133,4 @@ scenarios.requirements(effectId) nennt alle elf Prüfarten mit Begründung. [Bei
 
 createHost benötigt zusätzlich simulationPlanner. read liefert unter simulation die vom Host festgelegten seeds, authentifizierte receipts und verified=true. Die Freigabe in authorization.proof.simulationPlanId muss zur erneut berechneten planId passen. Die Planbindung umfasst Figur, Entdeckung und Revision, Wirkungsprofil, Policy, Katalog, Szenarien und Seeds. Der Hash ersetzt keine serverseitige Authentifizierung. Der Host gibt die Pflichtfälle niemals dem Client zur Auswahl. Die Auswertung nutzt ausschließlich assessSimulation aus #143. Einzelne Aufrufe von runtime.simulate dienen weiterhin Diagnosezwecken.
 
-Die Vertragstests verwenden zwei Seeds pro Profil. Zehn Selbstschutzprofile, vier Vitalitätsprofile, Korrosion und Sternenfall erreichen in den Testzuständen die vollständige Pflichtabdeckung. Die übrigen neun klassischen Wirkungen benötigen offene Prüfungen. Die lokale Abdeckung ist keine Freigabe für echte Spielstände. Widerruf und Meisterschaft sind in den Entscheidungen 26 und 27 geregelt.
+Die Vertragstests ohne Spielhost verwenden zwei Seeds pro Profil. Zehn Selbstschutzprofile, vier Vitalitätsprofile, Korrosion und Sternenfall erreichen in den Testzuständen die vollständige Pflichtabdeckung. Die übrigen neun klassischen Wirkungen brauchen den isolierten Spielhost. matrix.contract.cjs prüft diese Fälle zusätzlich. Die lokale Abdeckung ist keine Freigabe für echte Spielstände. Widerruf und Meisterschaft sind in den Entscheidungen 26 und 27 geregelt.

@@ -38,7 +38,7 @@ function requirements(effectId){
  return freeze({policy,effectId,catalogRevision:revision,profileDigest:hash(entry.draft.profile),checks,
   requiredScenarios:checks.filter(x=>x.required).map(x=>x.scenario)});
 }
-function createPlanner({scenarios,planSimulation,assessSimulation}){
+function createPlanner({scenarios,planSimulation,assessSimulation},probe){
  function build(binding,seeds){
   const {effectId,discoveryId,discoveryRevision,catalogRevision}=binding;
   const rules=requirements(effectId);
@@ -46,12 +46,14 @@ function createPlanner({scenarios,planSimulation,assessSimulation}){
    rules.profileDigest===hash(binding.profile),'STALE_PROFILE');
   ok(same([...scenarios].sort(),rules.checks.map(x=>x.scenario).sort()),'SCENARIO_CONTRACT_CHANGED');
   const plan=planSimulation({discoveryId,discoveryRevision,catalogRevision,seeds,requiredScenarios:rules.requiredScenarios});
-  return freeze({rules,plan,planId:hash([rules,plan,binding.policyVersion,binding.actorId,binding.profileId])});
+  return freeze({rules,plan,planId:hash([rules,plan,probe?.hostRevision??null,binding.policyVersion,binding.actorId,binding.profileId])});
  }
  function assess(binding,seeds,receipts){
   const {rules,plan,planId}=build(binding,seeds);
   for(const x of receipts){
    const run=plan.runs.find(y=>y.runId===x.runId);
+   if(x.status==='pass'&&['boss','environment'].includes(x.scenario))
+    ok(probe&&require('./combat_probe').validProbe(x,probe.hostRevision),'INVALID_HOST_MEASUREMENT');
    ok(run&&x.planId===planId&&x.engineRevision===engineRevision&&run.seed===x.seed&&run.scenario===x.scenario&&
     (x.status!=='pass'||(x.effectId===rules.effectId&&x.profileDigest===rules.profileDigest&&
      int(x.rank,1,4)&&int(x.metrics?.actions,1)&&int(x.metrics?.resourceCost,1)&&
@@ -66,7 +68,7 @@ function createPlanner({scenarios,planSimulation,assessSimulation}){
    if(b)ok(b.effectId===binding.effectId&&b.actorId===binding.actorId&&b.profileId===binding.profileId&&
     b.policyVersion===binding.policyVersion,'DIFFERENT_SIMULATION_SUBJECT');
   }
-  const receipts=simulate(plan,fixtures).map(x=>({...x,planId}));
+  const receipts=simulate(plan,fixtures,probe).map(x=>({...x,planId}));
   return freeze({receipts,report:assess(binding,seeds,receipts)});
  }
  return Object.freeze({build,assess,execute});
