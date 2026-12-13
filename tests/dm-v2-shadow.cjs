@@ -30,7 +30,7 @@ console.log('Shadow diagnostics unit tests and static wiring assertions passed. 
 
 assert(/async function dm\(a\)\{if\(U\.busy\)return;.{0,400}?U\.busy=true;try\{await srtEnsure\(\)\}/.test(html),'dm busy guard before the first await');
 assert(html.includes('if(S!==dmRun||persistInit().revision!==dmRev)'));
-assert(/\{response:j,action:a\.kind\|\|null\},\(\)=>\{applyEffects\(j,e,a\)[^}]{0,200}\}\},\{rev:dmRev\}/.test(html),'applyEffects inside the revision-guarded transaction');
+require('./helpers/dm-transaction.cjs')(html);
 const vm=require('node:vm');
 const start=html.indexOf('const SCHEMA=2,LEDMAX=200;');
 const end=html.indexOf('// UI-Ereignis:',start);
