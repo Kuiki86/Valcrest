@@ -60,14 +60,15 @@ export function inspectDiscovery(state,ctx){
 }
 // Commands contain only player-editable draft or action selector. Server owns
 // all evidence and admin authority. Host writes the existing save atomically.
-export function createDiscoveryService({authenticate,read,commit}){
+export function createDiscoveryService({authenticate,read,commit,verifyPublicPreview}){
  require([authenticate,read,commit].every(f=>typeof f==='function'),'HOST_PORTS');
  async function execute(session,input){
   // Capture the validated command before awaiting external ports.
   const command=copy(input??null);
   require(command&&commands.has(command.type)&&id(command.requestId)&&id(command.discoveryId)&&Number.isSafeInteger(command.expectedSaveRevision)&&command.expectedSaveRevision>=0,'COMMAND');
-  const fields=['requestId','discoveryId','expectedSaveRevision','expectedRunId','type','draft','answer'];
+  const fields=['requestId','discoveryId','expectedSaveRevision','expectedRunId','type','draft','answer','publicPreviewDigest'];
   require(Object.keys(command).every(k=>fields.includes(k))&&(['create','revise'].includes(command.type)?!!command.draft:!Object.hasOwn(command,'draft'))&&(command.type==='answer'?command.answer&&Object.keys(command.answer).length===2&&Object.keys(command.answer).every(k=>['field','choiceId'].includes(k))&&id(command.answer.field)&&id(command.answer.choiceId):!Object.hasOwn(command,'answer')),'COMMAND_FIELDS');
+  require(command.type==='queueProposal'?(!Object.hasOwn(command,'publicPreviewDigest')&&typeof verifyPublicPreview!=='function'||typeof command.publicPreviewDigest==='string'&&/^[a-f0-9]{64}$/.test(command.publicPreviewDigest)):!Object.hasOwn(command,'publicPreviewDigest'),'PUBLIC_PREVIEW_COMMAND');
   require(!Object.hasOwn(command,'expectedRunId')||id(command.expectedRunId),'RUN_ID');
   const actor=await authenticate(session);
   require(actor&&id(actor.actorId),'AUTH');
@@ -75,7 +76,7 @@ export function createDiscoveryService({authenticate,read,commit}){
   const admin=command.type==='developerDecision';
   require(ctx?.principalId===actor.actorId&&id(ctx.actorId)&&(!admin?ctx.actorId===actor.actorId:actor.roles?.includes('discovery-admin')&&ctx.adminAuthorized===true)&&Number.isSafeInteger(ctx.saveRevision)&&ctx.saveRevision>=0&&Number.isSafeInteger(ctx.epoch)&&ctx.epoch>=0,'HOST_CONTEXT');
   require((ctx.requireRunBinding!==true&&!Object.hasOwn(command,'expectedRunId'))||command.expectedRunId===ctx.runId,'SAVE_RUN_CHANGED');
-  const signature=JSON.stringify([command.type,command.discoveryId,command.expectedSaveRevision,command.draft??null,...(command.type==='answer'?[command.answer]:[]),...(Object.hasOwn(command,'expectedRunId')?[command.expectedRunId]:[])]);
+  const signature=JSON.stringify([command.type,command.discoveryId,command.expectedSaveRevision,command.draft??null,...(command.type==='answer'?[command.answer]:[]),...(Object.hasOwn(command,'expectedRunId')?[command.expectedRunId]:[]),...(Object.hasOwn(command,'publicPreviewDigest')?[command.publicPreviewDigest]:[])]);
   if(ctx.priorReceipt){require(ctx.priorReceipt.signature===signature&&ctx.priorReceipt.principalId===actor.actorId&&ctx.priorReceipt.ownerId===ctx.actorId&&ctx.priorReceipt.discoveryId===command.discoveryId&&ctx.priorReceipt.requestId===command.requestId&&ctx.priorReceipt.runId===(ctx.runId??null),'REQUEST_REUSED');return {replayed:true,receipt:copy(ctx.priorReceipt)};}
   require(ctx.saveRevision===command.expectedSaveRevision,'STALE_SAVE');
   let state=ctx.state,extra={};
@@ -99,6 +100,7 @@ export function createDiscoveryService({authenticate,read,commit}){
     const view=inspectDiscovery(state,ctx);
     require(view.route.status==='eligible','PROPOSAL_INELIGIBLE');
     const proposal=preparePublicProposal({route:view.route,publicId:ctx.publicId,publicContent:ctx.publicContent,review:ctx.publicReview,policy:ctx.gatewayPolicy});
+    if(typeof verifyPublicPreview==='function')require(verifyPublicPreview(command.publicPreviewDigest,proposal.payload)===true,'PUBLIC_PREVIEW_CHANGED');
     extra.outbox=enqueue(proposal);
     extra.privateBinding={discoveryId:state.id,ownerId:state.ownerId,discoveryRevision:state.revision,catalogRevision:state.catalogRevision,publicId:proposal.payload.publicId,category:proposal.category,idempotencyKey:proposal.idempotencyKey};
    }else if(command.type==='confirmSubmission'){

@@ -9,12 +9,12 @@ function content(c){
  return Object.fromEntries(fields.map(k=>[k,Array.isArray(c[k])?[...c[k]]:c[k]]));
 }
 function summary(p){
- if(!p||p.schemaVersion!==1||!categories.includes(p.category))return null;
+ if(!p||p.schemaVersion!==1||!id(p.publicId)||!categories.includes(p.category)||!Array.isArray(p.missingCapabilities)||!p.missingCapabilities.every(id))return null;
  const c=content(p.content);if(!c)return null;
  if(p.category==='innovation-proposal'){
   if(p.playability!=='not-playable'||p.simulation!=='not-fully-simulatable'||p.balance!=='not-finalized'||p.score!==null)return null;
  }else if(p.playability!=='existing-engines-validated'||p.simulation!=='passed'||p.balance!=='validated'||!Number.isFinite(p.score)||p.score<85||p.score>100)return null;
- return {category:p.category,content:c,score:p.score,playability:p.playability};
+ return {category:p.category,publicId:p.publicId,content:c,score:p.score,playability:p.playability,missingCapabilities:[...p.missingCapabilities]};
 }
 export function projectProposalView({context,state,rows=[],preview=null}){
  const stamp=x=>x?.ownerId===context.ownerId&&x.discoveryId===state.id&&x.discoveryRevision===state.revision&&x.catalogRevision===state.catalogRevision;
@@ -28,9 +28,9 @@ export function projectProposalView({context,state,rows=[],preview=null}){
   if(!p||!id(o.proposal.payload.publicId)||o.status==='sent'&&(!Number.isSafeInteger(o.issueNumber)||o.issueNumber<1))return {status:'unavailable'};
   return {status:o.status,...p,issueNumber:o.status==='sent'?o.issueNumber:null};
  }
- if(preview?.verified===true&&stamp(preview)&&preview.epoch===context.epoch&&preview.saveRevision===context.saveRevision&&preview.privacyPassed===true){
+ if(preview?.verified===true&&stamp(preview)&&preview.epoch===context.epoch&&preview.saveRevision===context.saveRevision&&preview.privacyPassed===true&&typeof preview.publicPreviewDigest==='string'&&/^[a-f0-9]{64}$/.test(preview.publicPreviewDigest)){
   const p=summary(preview.publicPayload);
-  if(p)return {status:'preview',...p,issueNumber:null};
+  if(p)return {status:'preview',...p,publicPreviewDigest:preview.publicPreviewDigest,issueNumber:null};
  }
  return null;
 }

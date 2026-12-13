@@ -62,6 +62,11 @@ export function makePlayerCommand(screen,{type,requestId,discoveryId,draft,answe
  const command={type,requestId,discoveryId,expectedSaveRevision:screen.saveRevision,expectedRunId:screen.runId};
  if(type==='create'||type==='revise')command.draft=validateDraft(draft);
  else check(draft===undefined,'UNEXPECTED_DRAFT');
+ if(type==='queueProposal'){
+  const p=screen.records.find(r=>r.id===discoveryId)?.proposal;
+  check(p?.status==='preview'&&typeof p.publicPreviewDigest==='string'&&/^[a-f0-9]{64}$/.test(p.publicPreviewDigest),'PUBLIC_PREVIEW_UNAVAILABLE');
+  command.publicPreviewDigest=p.publicPreviewDigest;
+ }
  if(type==='answer'){
   const q=screen.records.find(r=>r.id===discoveryId)?.questions.find(q=>q.field===answer?.field);
   check(q?.choices.some(c=>c.id===answer.choiceId),'CHOICE_UNAVAILABLE');

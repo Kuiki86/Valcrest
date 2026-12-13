@@ -77,9 +77,12 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
    }
    if(r.proposal){
     const p=r.proposal;add(panel,'h4','Entwicklungsvorschlag');add(panel,'p',({preview:'Redigierter Vorschauentwurf',queued:'Versand vorgemerkt',sending:'Versand läuft',reconcile:'Versand ungeklärt – kein erneuter Versand',sent:'Versendet',failed:'Versand fehlgeschlagen',cancelled:'Versand abgebrochen',unavailable:'Versandstatus nicht eindeutig'})[p.status]??'Unbekannt');
+    if(p.publicId)add(panel,'p','Öffentliche Referenz: '+p.publicId);
+    if(p.missingCapabilities?.length)add(panel,'p','Fehlende Fähigkeiten: '+p.missingCapabilities.join(', '));
+    if(typeof p.score==='number')add(panel,'p','Qualitätswert: '+p.score+'/100');
     if(p.category)add(panel,'p',p.category==='innovation-proposal'?'Innovation · nicht spielbar':'Implementierung · keine automatische globale Freigabe');
     if(p.content){
-     const details=add(panel,'details');add(details,'summary','Öffentliche Vorschlagsdaten anzeigen');
+     const details=add(panel,'details');if(p.status==='preview')details.open=true;add(details,'summary','Öffentliche Vorschlagsdaten anzeigen');
      add(details,'h4',p.content.title);add(details,'p',p.content.summary);add(details,'p',p.content.school);
      for(const [key,label] of [['mechanics','Wirkung'],['requirements','Technische Anforderungen'],['openQuestions','Offene Fragen'],['acceptanceCriteria','Akzeptanz'],['visualRequirements','Grafik']])if(p.content[key]?.length){add(details,'h5',label);const ul=add(details,'ul');for(const line of p.content[key])add(ul,'li',line);}
     }

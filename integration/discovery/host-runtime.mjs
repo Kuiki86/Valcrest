@@ -1,5 +1,6 @@
 // Server-only composition. Never import this module from the browser bundle.
 import {createRegistry} from './registry.mjs';
+import {publicPayloadDigest,verifyPublicPreview} from './proposal-consent.mjs';
 import {createNativeSavePorts,createNativeOutboxPorts} from './save-adapter.mjs';
 import {createDiscoveryService} from './workflow.mjs';
 import {createDiscoveryReadService} from './ui-bridge.mjs';
@@ -61,7 +62,8 @@ export function createDiscoveryRuntime({enabled=false,sharedCatalog,backend,crea
    const ext=e.save?.discovery;
    if(ext){check(ext.ownerId===actor.actorId&&ext.runId===e.runId&&Array.isArray(ext.proposals),'SCREEN_SAVE_EXTENSION');proposalRows=ext.proposals;}
   }
-  return {...x,proposalRows,registry,context:{...x.context,hostReady:ready&&x.context.hostReady===true}};
+  const proposalPreviews=ready&&Array.isArray(x.proposalPreviews)?x.proposalPreviews.map(p=>({...p,publicPreviewDigest:p?.publicPayload?publicPayloadDigest(p.publicPayload):null})):[];
+  return {...x,proposalRows,proposalPreviews,registry,context:{...x.context,hostReady:ready&&x.context.hostReady===true}};
  }});
  // Until all gates are satisfied, expose only read-side services.
  if(!ready)return Object.freeze({ready:false,audit,player:Object.freeze({readScreen})});
@@ -79,7 +81,7 @@ export function createDiscoveryRuntime({enabled=false,sharedCatalog,backend,crea
   check(evidence&&(!evidence.registry||evidence.registry.sourceRevision===registry.sourceRevision),'EVIDENCE_CATALOG_CHANGED');
   return {...evidence,registry,spellCatalog};
  }});
- const service=createDiscoveryService(ports);
+ const service=createDiscoveryService({...ports,verifyPublicPreview});
  const turn=createCommittedTurnIntake({authenticate:backend.authenticate,
   loadCommittedTurn:async(a,q)=>({...await backend.loadCommittedTurn(a,q),registry}),classify:backend.classify});
  const confirm=createDiscoveryIntake({authenticate:backend.authenticate,
