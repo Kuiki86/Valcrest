@@ -66,14 +66,16 @@ export function createDiscoveryService({authenticate,read,commit}){
   // Capture the validated command before awaiting external ports.
   const command=copy(input??null);
   require(command&&commands.has(command.type)&&id(command.requestId)&&id(command.discoveryId)&&Number.isSafeInteger(command.expectedSaveRevision)&&command.expectedSaveRevision>=0,'COMMAND');
-  const fields=['requestId','discoveryId','expectedSaveRevision','type','draft','answer'];
+  const fields=['requestId','discoveryId','expectedSaveRevision','expectedRunId','type','draft','answer'];
   require(Object.keys(command).every(k=>fields.includes(k))&&(['create','revise'].includes(command.type)?!!command.draft:!Object.hasOwn(command,'draft'))&&(command.type==='answer'?command.answer&&Object.keys(command.answer).length===2&&Object.keys(command.answer).every(k=>['field','choiceId'].includes(k))&&id(command.answer.field)&&id(command.answer.choiceId):!Object.hasOwn(command,'answer')),'COMMAND_FIELDS');
+  require(!Object.hasOwn(command,'expectedRunId')||id(command.expectedRunId),'RUN_ID');
   const actor=await authenticate(session);
   require(actor&&id(actor.actorId),'AUTH');
   const ctx=await read(actor,command.discoveryId,command.requestId);
   const admin=command.type==='developerDecision';
   require(ctx?.principalId===actor.actorId&&id(ctx.actorId)&&(!admin?ctx.actorId===actor.actorId:actor.roles?.includes('discovery-admin')&&ctx.adminAuthorized===true)&&Number.isSafeInteger(ctx.saveRevision)&&ctx.saveRevision>=0&&Number.isSafeInteger(ctx.epoch)&&ctx.epoch>=0,'HOST_CONTEXT');
-  const signature=JSON.stringify([command.type,command.discoveryId,command.expectedSaveRevision,command.draft??null,...(command.type==='answer'?[command.answer]:[])]);
+  require((ctx.requireRunBinding!==true&&!Object.hasOwn(command,'expectedRunId'))||command.expectedRunId===ctx.runId,'SAVE_RUN_CHANGED');
+  const signature=JSON.stringify([command.type,command.discoveryId,command.expectedSaveRevision,command.draft??null,...(command.type==='answer'?[command.answer]:[]),...(Object.hasOwn(command,'expectedRunId')?[command.expectedRunId]:[])]);
   if(ctx.priorReceipt){require(ctx.priorReceipt.signature===signature&&ctx.priorReceipt.principalId===actor.actorId&&ctx.priorReceipt.ownerId===ctx.actorId&&ctx.priorReceipt.discoveryId===command.discoveryId&&ctx.priorReceipt.requestId===command.requestId&&ctx.priorReceipt.runId===(ctx.runId??null),'REQUEST_REUSED');return {replayed:true,receipt:copy(ctx.priorReceipt)};}
   require(ctx.saveRevision===command.expectedSaveRevision,'STALE_SAVE');
   let state=ctx.state,extra={};
@@ -90,6 +92,7 @@ export function createDiscoveryService({authenticate,read,commit}){
    }else if(command.type==='answer'){
     require(!ctx.pendingProposal,'PROPOSAL_ALREADY_PENDING');
     require(ctx.entitlementExists!==true,'EXPERIMENT_REVOCATION_REQUIRED');
+    require(ctx.questionOptions?.saveRevision===ctx.saveRevision&&ctx.questionOptions?.epoch===ctx.epoch,'STALE_QUESTION_OPTIONS');
     state=answerPlayerQuestion(state,{actorId:actor.actorId,expectedRevision:state.revision,field:command.answer.field,choiceId:command.answer.choiceId},ctx.registry,ctx.questionOptions);
    }else if(command.type==='queueProposal'){
     require(!ctx.pendingProposal,'PROPOSAL_ALREADY_PENDING');
