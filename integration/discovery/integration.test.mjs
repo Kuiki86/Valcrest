@@ -25,7 +25,7 @@ function cases({recordSubmission,recordApproval,prepareMigration,finalizeMigrati
  ["submission replay",()=>a.equal(submit(submit().discovery).status,"replayed")],
  ["different issue replay blocked",()=>a.throws(()=>submit(submit().discovery,{outbox:{...sent,issueNumber:9}}))],
  ["approval does not integrate",()=>a.equal(discovery.stage,"approved")],
- ["approval increments revision",()=>a.equal(discovery.revision,5)],
+ ["approval preserves content revision",()=>a.equal(discovery.revision,4)],
  ["approval leaves original untouched",()=>a.equal(initial.stage,"submitted")],
  ["reject is separate",()=>a.equal(recordApproval(initial,{expectedRevision:4,developerDecision:{...decision,action:"reject"}}).stage,"rejected")],
  ["foreign approval blocked",()=>a.throws(()=>recordApproval(initial,{expectedRevision:4,developerDecision:{...decision,ownerId:"P2"},official}))],
