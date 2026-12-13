@@ -60,7 +60,9 @@ export function inspectSharedCatalog(shared){
  }
  const ready=raw.complete===true&&spells.complete===true&&rows.length>0&&rows.every(r=>!r.gaps.length);
  const authoritativeRegistry=ready?registry:createRegistry({...raw,complete:false});
- const spellCatalog=freeze({...spells,complete:ready});
+ // Invalid profile material must not leak into structural comparison.
+ const invalid=new Set(untyped);
+ const spellCatalog=freeze({...spells,complete:ready,entries:spells.entries.map(p=>invalid.has(p.id)?{...p,draft:null}:p)});
  const audit=freeze({sourceRevision:raw.sourceRevision,version:raw.version,complete:ready,
   providerComplete:raw.complete&&spells.complete,total:seen.size,typed:typed.length,untyped:untyped.length,live:rows.filter(r=>r.live).length,
   capabilityCount:caps.size,implementedCapabilities:raw.capabilities.filter(c=>c.status==='implemented').length,

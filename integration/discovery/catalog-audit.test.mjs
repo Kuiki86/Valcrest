@@ -14,7 +14,7 @@ test('separate completeness, typed profiles, and deployment status',()=>{
 });
 test('malformed structured profile and missing parameter mapping stay incomplete',()=>{
  const f=fixture();f.p.draft.profile.operations[0].parameterProfileId=null;
- A.equal(inspectSharedCatalog(f.shared).audit.rows[0].gaps[0],'PROFILE_INVALID');
+ const first=inspectSharedCatalog(f.shared);A.equal(first.audit.rows[0].gaps[0],'PROFILE_INVALID');A.equal(first.spellCatalog.entries[0].draft,null);
  const g=fixture();delete g.p.draft.profile.operations[0].parameterProfileId;
  const a=inspectSharedCatalog(g.shared).audit;A.equal(a.complete,false);A.equal(a.typed,1);A.ok(a.rows[0].gaps.includes('PARAMETER_PROFILE_UNREGISTERED'));
 });

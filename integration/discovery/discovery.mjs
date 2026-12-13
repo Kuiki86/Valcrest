@@ -72,22 +72,31 @@ function createDiscoveryModule(){
  }
  function canonical(x){if(Array.isArray(x))return "["+x.map(canonical).join(",")+"]";if(plain(x))return "{"+Object.keys(x).sort().map(k=>JSON.stringify(k)+":"+canonical(x[k])).join(",")+"}";return JSON.stringify(x);}
  function fingerprint(draft){
-  const p=draft.profile;
-  if(!p?.trigger||!p.target||!p.operations?.length||!p.contexts?.length)return null;
+  const p=draft?.profile;
+  // Treat invalid imported catalog profiles as unmapped, not as novelty.
+  if(!p?.trigger||!p.target||!Array.isArray(p.operations)||!p.operations.length||!Array.isArray(p.contexts)||!p.contexts.length)return null;
+  try{validateProfile(p);if(draft.coreRoles!==undefined&&!uniqueIds(draft.coreRoles,2))return null;}catch{return null;}
   // Cost-role order is deliberately retained in draft but not in novelty grouping.
   return canonical({trigger:p.trigger,target:p.target,contexts:[...p.contexts].sort(),operations:p.operations.map(({parameterProfileId,...o})=>o),corePair:[...(draft.coreRoles??[])].sort()});
  }
  function compareNovelty(draft,catalog){
   if(!catalog||!id(catalog.revision)||typeof catalog.complete!=="boolean"||!Array.isArray(catalog.entries))throw Error("catalog");
   const fp=fingerprint(draft);if(!fp)return {status:"unknown",matches:[],revision:catalog.revision};
-  const matches=[],related=[],pair=canonical([...(draft.coreRoles??[])].sort());let unmapped=false;
+  const matches=[],related=[],untypedRelated=[],pair=canonical([...(draft.coreRoles??[])].sort());let unmapped=false;
+  const seen=new Set();
   for(const e of catalog.entries){
-   if(!e||!id(e.id))throw Error("catalog entry");
-   const other=e.draft&&fingerprint(e.draft);if(!other){unmapped=true;continue;}
+   if(!e||!id(e.id)||seen.has(e.id))throw Error("catalog entry");
+   seen.add(e.id);
+   const other=e.draft&&fingerprint(e.draft);
+   // An explicit identity-only pair from the shared registry is useful to
+   // the reviewer even without an executable profile. Never guess its effect.
+   const roles=other?e.draft.coreRoles:e.coreRoles;
+   const samePair=draft.coreRoles?.length===2&&uniqueIds(roles,2)&&roles.length===2&&canonical([...roles].sort())===pair;
+   if(!other){unmapped=true;if(samePair)untypedRelated.push(e.id);continue;}
    if(other===fp)matches.push(e.id);
-   else if(draft.coreRoles?.length===2&&canonical([...(e.draft.coreRoles??[])].sort())===pair)related.push(e.id);
+   else if(samePair)related.push(e.id);
   }
-  return {status:matches.length?"same-mechanism-review":!catalog.complete||unmapped?"unknown":related.length?"same-pair-distinct-effect":"no-structural-match",matches,related,revision:catalog.revision};
+  return {status:matches.length?"same-mechanism-review":!catalog.complete||unmapped?"unknown":related.length?"same-pair-distinct-effect":"no-structural-match",matches,related,untypedRelated,revision:catalog.revision};
  }
  return {kinds,stages,validateDraft,createDiscovery,reviseDiscovery,resolveSchool,questions,fingerprint,compareNovelty};
 }
