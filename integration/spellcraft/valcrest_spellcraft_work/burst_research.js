@@ -10,7 +10,7 @@ const proposals={
 function preview(partner,harmony,rank,{master=false}={}){
  ok(Object.hasOwn(proposals,partner),'UNKNOWN_RESEARCH_PARTNER');
  const key=sc.pairKey(core,partner),catalog=require('./registry.json');
- ok(!sc.inspect(key)&&!catalog.pendingProfiles.some(p=>p.suggested_cores?.length===2&&
+ ok(sc.inspect(key)?.name===proposals[partner].name&&!catalog.pendingProfiles.some(p=>p.suggested_cores?.length===2&&
  p.suggested_cores.includes(core)&&p.suggested_cores.includes(partner)),'RESEARCH_PAIR_CONFLICT');
  const mana=sc.fusionMana(sc.inspect(core).mana,sc.inspect(partner).mana,harmony,rank,{master});
  return {key,...structuredClone(proposals[partner]),cores:[core,partner],mana,rank,active:false,rendered:false};

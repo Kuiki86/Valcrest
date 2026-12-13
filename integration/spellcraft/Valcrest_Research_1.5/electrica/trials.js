@@ -1,6 +1,6 @@
 'use strict';
 // The same pure optics functions run in browser and combat. See build.py.
-const reflected=typeof module==='object'?require('../../valcrest_spellcraft_work/engine_1.7.12/optics_engine').reflect:globalThis.valcrestReflect;
+const reflected=typeof module==='object'?require('../../valcrest_spellcraft_work/optics_engine').reflect:globalThis.valcrestReflect;
 const fulcrum=typeof module==='object'?require('../core').models.lever:science.models.lever;
 const circuitReading=typeof module==='object'?require('./lesson').measure:measure;
 const loads=[[2,2,1],[3,2,2],[2,3,3]];

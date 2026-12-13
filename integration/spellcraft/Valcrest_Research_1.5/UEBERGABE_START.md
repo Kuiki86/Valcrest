@@ -3,7 +3,7 @@
 Diese Datei zuerst lesen. Weiterentwicklung lokal, Hauptrepository nicht verändern, bis Matthias ausdrücklich Integration verlangt. Bestehende Engine-IDs vor Integration prüfen. Keine Tests oder Implementierung behaupten, die nicht tatsächlich ausgeführt wurden.
 ## Status
 15 neue Zauber genehmigt: 001–012, 015,016,018. Abgelehnt: 013 Sphärentritt, 014 Seelenrückkehr, 017 Sphärenspiegel. 019 Segen der Vitalität und ERK-01 Arkane Analyse noch nicht endgültig abgenommen. ERK-02 Sphärensensorik, ERK-03 Sphärenortung geplant. Nach Forschungsarbeit Zauberentwicklung nach Schulen fortsetzen.
-Arcane Research 1.0,1.1,1.2 sowie Nexus 1.3 explizit vollständig abgenommen. Hextech 1.4: Entwicklung beauftragt, alle Checkboxen ausgewählt, aber keine ausdrückliche vollständige Abnahme abgeschickt; als Konzept zur Abnahme kennzeichnen. 
+Arcane Research 1.0,1.1,1.2 sowie Nexus 1.3 explizit vollständig abgenommen. Hextech 1.4: Entwicklung beauftragt, alle Checkboxen ausgewählt, aber keine ausdrückliche vollständige Abnahme abgeschickt; als Konzept zur Abnahme kennzeichnen.
 ## Paketinhalte
 - core.js: ausführbare Teilmechaniken, 15 Zauber im Register (keine vollständige Kampfsimulation), Runenmatrix, Fusion, Nullzone, Reparatur, Befehl, Cataclym, Modelle, Hexgrid, Nexus-Verbindungsprüfung, Optik-Strahlverfolgung.
 - Valcrest_Forschungswerkstatt.html: offline UI mit acht Disziplinen (Arcana über Nexus), Register und Fusionsrechner. Kein vollständiger 24-Engine-Katalog. Electrica-Schalteditor separat unter hextech/.

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),r=require('./registry.json'),p=require('./visual_profiles.json'),v=require('./spell_visual_bridge.js');
 let count=0;function test(name,fn){fn();count++;console.log('PASS '+name)}
 const active=[...r.cores,...r.legacyElementFusions,...r.pairs,...r.variants];
-test('all 126 registered spell entries covered',()=>assert.deepEqual(Object.keys(p).sort(),active.map(x=>x.id).sort()));
+test('all 153 registered spell entries covered',()=>assert.deepEqual(Object.keys(p).sort(),active.map(x=>x.id).sort()));
 test('unique stable effect IDs',()=>assert.equal(new Set(Object.values(p).map(x=>x.effectId)).size,active.length));
 test('distinct art direction',()=>assert.equal(new Set(Object.values(p).map(x=>[x.cast,x.travel,x.impact,x.persistent].join('|'))).size,active.length));
 test('no pending or rejected profiles activated',()=>{for(const x of [...r.rejected,...r.pendingProfiles.map(x=>x.audit_id)])assert.equal(v.profile(x),null)});

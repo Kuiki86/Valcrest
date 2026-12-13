@@ -8,13 +8,14 @@ function unique(rows){const m=new Map();for(const x of rows){assert(typeof x.id=
 function validateRegistry(data){
  const c=unique(data.cores), l=unique(data.legacyElementFusions), p=unique(data.pairs);
  for(const x of c.values()){assert(int(x.mana,1,1000)&&!l.has(x.id)&&!p.has(x.id)&&!data.rejected.includes(x.id),'INVALID_CORE');for(const [id,m] of x.requirements||[])assert(c.has(id)&&int(m,1,5)&&id!==x.id,'INVALID_REQUIREMENT')}
- for(const x of p.values()){assert(x.cores.length===2&&x.id===pairKey(...x.cores)&&x.cores.every(id=>c.has(id)),'INVALID_PAIR_REFERENCE');for(const id of x.requiredFusions||[])assert(p.has(id)&&id!==x.id,'INVALID_FUSION_REQUIREMENT')}
+ for(const x of p.values()){assert(x.cores.length===2&&(x.id===pairKey(...x.cores)||x.group==='wave15'&&/^ALT-[0-9]{3}$/.test(x.origin)&&x.id===pairKey(...x.cores)+':'+x.origin)&&x.cores.every(id=>c.has(id)),'INVALID_PAIR_REFERENCE');for(const id of x.requiredFusions||[])assert(p.has(id)&&id!==x.id,'INVALID_FUSION_REQUIREMENT')}
  const seen=new Set(),stack=new Set();function visit(id,map,edges){if(seen.has(id))return;assert(!stack.has(id),'CYCLIC_REQUIREMENT');stack.add(id);for(const n of edges(map.get(id)))visit(n,map,edges);stack.delete(id);seen.add(id)}
  for(const id of c.keys())visit(id,c,x=>(x.requirements||[]).map(r=>r[0]));seen.clear();for(const id of p.keys())visit(id,p,x=>x.requiredFusions||[]);
  for(const x of data.pendingProfiles){assert(x.status==='proposal_pending_approval','UNAPPROVED_PROFILE_STATUS');assert((x.suggested_cores||[]).every(id=>c.has(id)),'INVALID_PENDING_REFERENCE')}
  return {cores:c,legacy:l,pairs:p};
 }
 const {cores,legacy,pairs}=validateRegistry(source);
+const origins=new Map(source.pairs.filter(p=>p.group==='wave15').map(p=>[p.origin,p]));
 function legacyMastery(level,{preview=false}={}){assert(preview,'MASTERY_MAPPING_PENDING');assert(int(level,1,20),'INVALID_LEGACY_LEVEL');return level===20?5:level>=15?4:level>=10?3:level>=5?2:1}
 function fusionMana(a,b,h,t,{master=false}={}){assert(int(a,1,1000)&&int(b,1,1000)&&Number.isFinite(h)&&h>=0&&h<=100&&int(t,1,4)&&typeof master==='boolean','INVALID_FUSION_COST');const f=h>=90?.4:h>=75?.5:h>=50?.75:h>=25?1:1.5;const cost=a+Math.max(1,Math.ceil(b*f*(1-(t-1)*.05)));return master?Math.max(1,Math.ceil(cost*.75)):cost}
 function quoteFusion(id,h,t,options){const p=pairs.get(id);assert(p,'PAIR_NOT_REGISTERED');return fusionMana(...p.cores.map(k=>cores.get(k).mana),h,t,options)}
@@ -26,6 +27,12 @@ function checkModifiers(id,{form,runes=[],traits=[],runeSlots,masterRunes=[]}={}
  else {if(x.fixedForm&&form!==x.fixedForm)errors.push('FIXED_FORM');errors.push('NEW_MODIFIER_POLICY_PENDING')}
  return {valid:errors.length===0,errors,executionReady:false,scope:'structural_preview_only; host ownership, rune unlocks and spell execution not validated'};
 }
-function inspect(id){const x=cores.get(id)||legacy.get(id)||pairs.get(id)||source.pendingProfiles.find(x=>x.audit_id===id)||source.variants.find(x=>x.id===id);return x?structuredClone(x):null}
+function inspect(id){const x=cores.get(id)||legacy.get(id)||pairs.get(id)||origins.get(id)||source.pendingProfiles.find(x=>x.audit_id===id)||source.variants.find(x=>x.id===id);return x?structuredClone(x):null}
 function inventory(){return {cores:cores.size,legacyElementFusions:legacy.size,concretePairs:pairs.size,pendingProfiles:source.pendingProfiles.length,variants:source.variants.length,rejected:source.rejected.length}}
-module.exports={pairKey,validateRegistry,legacyMastery,fusionMana,quoteFusion,fusionEligibility,coreEligibility,checkModifiers,inspect,inventory};
+function choices(a,b,actor){
+ const key=pairKey(a,b);
+ return [...pairs.values()].filter(p=>pairKey(...p.cores)===key&&actor.learnedFusions.includes(p.id))
+  .map(p=>({id:p.id,name:p.name,rank:rankOf(actor.progress.fusionMastery,p.id,4)}))
+  .filter(p=>p.rank>0&&fusionEligibility(p.id,1,actor.progress).eligible);
+}
+module.exports={choices,pairKey,validateRegistry,legacyMastery,fusionMana,quoteFusion,fusionEligibility,coreEligibility,checkModifiers,inspect,inventory};

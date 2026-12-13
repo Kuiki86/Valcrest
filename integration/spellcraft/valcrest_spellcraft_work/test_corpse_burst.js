@@ -128,7 +128,7 @@ test('caster self damage only through authorized burst and scheduled ticks',()=>
  bad(d.hit,s,{id:'bypass',expectedRevision:s.revision,spellId:b.SPELL,sourceId:'hero',targetId:'hero',damage:7,
  element:'schatten',delivery:'area',magical:true,canContinue:false,counterSucceeded:false},'INVALID_ATTACK');
 });
-test('two unique unregistered fusion candidates, formula parity and no casts',()=>{
+test('two fusion previews, formula parity and unlearned casts denied',()=>{
  const research=require('./burst_research'),s=scene();
  const motifs=new Set();
  for(const k of ['feuerball','giftklinge']){

@@ -15,7 +15,7 @@ function project(event,{isVisible}={}){
  const seen=new Set(),cells=coords.filter(x=>{const k=`${x.x}:${x.y}:${x.z}`;if(seen.has(k)||isVisible(x)!==true)return false;seen.add(k);return true;});
  if(!cells.length)return null;
  // Concealed entities/targets cannot leak through actor IDs, paths, or text.
- if(event.spellId==='010'&&event.phase==='impact'&&Object.hasOwn(p.weapons??{},event.weaponForm)){
+ if(event.phase==='impact'&&Object.hasOwn(p.weapons??{},event.weaponForm)){
   const w=p.weapons[event.weaponForm];
   p.effectId=w.id;p.palette=w.palette;
   p.impact=w.impact+({1:'-split-left',2:'-split-right'}[event.splitIndex]??'');

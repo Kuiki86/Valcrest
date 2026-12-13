@@ -32,7 +32,7 @@ const symbol=[
 ];
 function indicators(angle,lit){
  return [-1,1].map(n=>{
-  
+
   return `<g transform="scale(${n} 1)">
    <path d="M37 -80 A88 88 0 0 1 37 80" stroke="#071727" stroke-width="15"/>
    <path d="M37 -80 A88 88 0 0 1 37 80" stroke="#47727e" stroke-width="1.5"/>
@@ -106,7 +106,7 @@ function openChapter(i){
  chosen=2;reading=measure(i,chosen);
  $('#legend').hidden=false;
  put('#prompt','Versuche einen anderen Stein.');
- 
+
  html('#controls','<div id="choices">'+choices.map((x,k)=>`<button aria-label="${x} Ringe" aria-pressed="${x===chosen}" onclick="chooseStone(this,${x})">${stone(k)}${x} Ringe<span class="mark">${attempts[i][x]??''}</span></button>`).join('')+'</div>');
  }
  showBook();seal();scrollTo(0,0);

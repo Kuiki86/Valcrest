@@ -16,6 +16,7 @@ function checkProfile(c){scaling.derive(c.original,5);if(c.animation!==null){sca
 function eligible(c,rank){return c.consecration==null&&c.approved&&!c.boss&&!c.elite&&!c.quest&&!c.protected&&classes.indexOf(c.bodyClass)>=0&&classes.indexOf(c.bodyClass)<rank&&c.animation!==null&&c.original.hp<=hpLimits[rank-1]&&c.animation.hp<=hpLimits[rank-1];}
 function validate(s){if(s.consecrationActions!=null)ok(s.consecrationActions&&typeof s.consecrationActions==='object'&&!Array.isArray(s.consecrationActions)&&Object.entries(s.consecrationActions).every(([k,v])=>id(k)&&v===true),'INVALID_CONSECRATION_ACTIONS');if(s.corpseSiteId!=null)ok(id(s.corpseSiteId),'INVALID_CORPSE_SITE');const reg=s.corpses??{};ok(typeof reg==='object'&&!Array.isArray(reg),'INVALID_CORPSE_REGISTRY');const entities=new Set(),deaths=new Set(),bindings=new Set();for(const [k,c] of Object.entries(reg)){
  ok(c&&id(k)&&c.id===k&&id(c.entityId)&&id(c.deathId)&&id(c.siteId)&&!entities.has(c.entityId)&&!deaths.has(c.deathId)&&pos(c.position)&&typeof c.looted==='boolean'&&bools.every(b=>typeof c[b]==='boolean')&&[...classes,'other'].includes(c.bodyClass)&&statuses.includes(c.status),'INVALID_CORPSE');entities.add(c.entityId);deaths.add(c.deathId);checkProfile(c);
+ if(c.claim!=null)ok(c.status==='available'&&id(c.claim.id)&&id(c.claim.ownerId)&&int(c.claim.rank,1,4),'INVALID_CLAIM');
  if(c.consecration!=null)ok(c.status==='available'&&c.consecration&&id(c.consecration.id)&&id(c.consecration.ownerId)&&int(c.consecration.rank,1,4),'INVALID_CORPSE_CONSECRATION');
  if(c.status==='animated'){ok(id(c.binding)&&!bindings.has(c.binding),'INVALID_CORPSE_BINDING');bindings.add(c.binding);const g=s.summons?.[c.binding];ok(g&&g.corpseId===k&&g.spellId===SPELL&&c.siteId===site(s)&&eligible(c,g.rank)&&Object.keys(g.units).length===1&&JSON.stringify(Object.values(g.units)[0].original)===JSON.stringify(c.animation)&&c.endReason==null,'INVALID_CORPSE_BINDING');}
  else {ok(c.binding==null,'INVALID_CORPSE_BINDING');if(c.status==='spent')ok(typeof c.endReason==='string'&&c.endReason.length>0&&int(c.lastHp,0,c.animation?.hp??0),'INVALID_SPENT_CORPSE');else ok(c.endReason==null&&c.lastHp==null,'INVALID_CORPSE');}
@@ -34,13 +35,13 @@ function register(state,r){return m.transact(state,r,'corpse-register',['corpseI
 function cast(state,r){return m.transact(state,r,'corpse-cast',['actorId','spellId','rank','variant','corpseId','position','command','hostCheck'],(s,r,emit)=>{
  const u=require('./summon_engine'),h=r.hostCheck;ok(r.spellId===SPELL&&r.variant===VARIANT,'INVALID_CORPSE_VARIANT');
  ok(h&&Object.keys(h).every(k=>['authorized','visible','lineOfSight','bodyPresent','profileApproved'].includes(k))&&['authorized','visible','lineOfSight','bodyPresent','profileApproved'].every(k=>h[k]===true),'CORPSE_HOST_REQUIRED');
- ok(id(r.corpseId)&&own(s.corpses??{},r.corpseId),'UNKNOWN_CORPSE');const c=s.corpses[r.corpseId];ok(c.status==='available'&&c.binding==null,'CORPSE_UNAVAILABLE');ok(c.consecration==null,'CORPSE_CONSECRATED');ok(c.siteId===site(s)&&local(s,c.position)&&!z.contains(s,c.position)&&!s.arena.protected.some(p=>dist(p,c.position)===0)&&!s.arena.blocked.some(p=>dist(p,c.position)===0)&&!require('./cast_engine').activeBarriers(s).some(p=>dist(p,c.position)===0),'CORPSE_PROTECTED_OR_REMOTE');
+ ok(id(r.corpseId)&&own(s.corpses??{},r.corpseId),'UNKNOWN_CORPSE');const c=s.corpses[r.corpseId];ok(c.status==='available'&&c.binding==null,'CORPSE_UNAVAILABLE');ok(c.consecration==null,'CORPSE_CONSECRATED');ok(!c.claim||c.claim.ownerId===r.actorId,'CLAIM_RESERVED');ok(c.siteId===site(s)&&local(s,c.position)&&!z.contains(s,c.position)&&!s.arena.protected.some(p=>dist(p,c.position)===0)&&!s.arena.blocked.some(p=>dist(p,c.position)===0)&&!require('./cast_engine').activeBarriers(s).some(p=>dist(p,c.position)===0),'CORPSE_PROTECTED_OR_REMOTE');
  const {a,mana}=m.caster(s,r,{core:false});ok(eligible(c,r.rank),'CORPSE_NOT_ELIGIBLE');
  // The body remains at its registered site; use its own cell or one adjacent free cell
  // (the defeated host actor may still occupy the body cell).
  ok(local(s,r.position)&&u.free(s,r.position)&&dist(c.position,a.position)<=3&&dist(a.position,r.position)<=3&&dist(c.position,r.position)<=1&&u.commands.includes(r.command),'INVALID_CORPSE_POSITION');
  const uid=r.id+'.1',unit=u.makeUnit(s,r.actorId,uid,SPELL,structuredClone(c.animation),a.progress.coreMastery[u.CORE],r.position,r.command);
- c.status='animated';c.binding=r.id;u.installGroup(s,r,a,{[uid]:unit},emit,c.id);
+ delete c.claim;c.status='animated';c.binding=r.id;u.installGroup(s,r,a,{[uid]:unit},emit,c.id);
  emit('corpse.animated',{effectId:r.id,instanceId:uid,ownerId:r.actorId,spellId:SPELL,mode:VARIANT,position:xy(r.position)});return {manaSpent:mana};
  },{cast:true});}
 // Called by the existing summon lifecycle on every termination, never by a separate timer.
@@ -74,16 +75,44 @@ function castConsecration(state,r){
    (s,r,emit)=>sealBody(s,{...r,actionId:r.id},emit,false),{cast:true});
 }
 function dispelConsecration(state,r){return m.transact(state,r,'corpse-dispel',['corpseId','effectId','hostCheck'],(s,r,emit)=>{const c=s.corpses?.[r.corpseId];ok(c?.consecration?.id===r.effectId&&c.siteId===site(s)&&r.hostCheck?.authorized===true&&r.hostCheck.dispelSucceeded===true,'CORPSE_DISPEL_FORBIDDEN');delete c.consecration;emit('corpse.consecrationEnded',{effectId:r.effectId,hidden:true});});}
-function necromancyAllowed(s,corpseId){const c=s.corpses?.[corpseId];return !!c&&c.status==='available'&&c.consecration==null&&c.approved&&!c.protected&&!c.quest&&!c.boss&&!c.elite;}
+function necromancyAllowed(s,corpseId,actorId){const c=s.corpses?.[corpseId];return !!c&&(!c.claim||c.claim.ownerId===actorId)&&c.status==='available'&&c.consecration==null&&c.approved&&!c.protected&&!c.quest&&!c.boss&&!c.elite;}
 // Internal mutation helper for the transaction-local clone only.
-function burstBody(s,key,consume=false){
+function burstBody(s,key,consume=false,actorId){
  ok(id(key)&&own(s.corpses??{},key),'UNKNOWN_CORPSE');
  const c=s.corpses[key];
  ok(!c.consecration,'CORPSE_CONSECRATED');
- ok(necromancyAllowed(s,key)&&classes.includes(c.bodyClass)&&c.binding==null&&
+ ok(necromancyAllowed(s,key,actorId)&&classes.includes(c.bodyClass)&&c.binding==null&&
     c.siteId===site(s)&&local(s,c.position)&&!z.contains(s,c.position)&&
     ![...s.arena.protected,...s.arena.blocked,...require('./cast_engine').activeBarriers(s)].some(p=>dist(p,c.position)===0),'CORPSE_UNAVAILABLE');
- if(consume){c.status='spent';c.endReason='leichenexplosion';c.lastHp=0;}
+ if(consume){delete c.claim;c.status='spent';c.endReason='leichenexplosion';c.lastHp=0;}
  return xy(c.position);
 }
 module.exports={burstBody,castConsecration,consecrate,dispelConsecration,necromancyAllowed,SPELL,VARIANT,register,cast,release,markLooted,validate,eligible};
+
+// Ownership is part of the existing corpse record. Consecration always wins.
+function claim(state,r){
+ return m.transact(state,r,'corpse-claim',['spellId','actorId','rank','corpseId','hostCheck'],(s,q,emit)=>{
+  const h=q.hostCheck,c=s.corpses?.[q.corpseId];
+  ok(q.spellId==='pair:009:todesgriff'&&c&&!c.claim&&h?.authorized===true&&h.bodyPresent===true&&
+     h.lineOfSight===true&&h.visible===true&&h.placementAllowed===true,'CLAIM_FORBIDDEN');
+  const p=burstBody(s,q.corpseId,false,q.actorId);
+  const {a,mana}=m.caster(s,q,{concentration:false});
+  ok(dist(a.position,p)<=1,'CLAIM_RANGE');
+  c.claim={id:q.id,ownerId:q.actorId,rank:q.rank};
+  emit('corpse.claimed',{hidden:true,effectId:q.id});
+  m.visual(emit,q.spellId,'impact',[p]);return {manaSpent:mana,effectId:q.id};
+ },{cast:true});
+}
+function unbind(state,r){
+ return m.transact(state,r,'corpse-unbind',['actorId','corpseId','effectId','hostCheck'],(s,q,emit)=>{
+  const h=q.hostCheck,c=s.corpses?.[q.corpseId],a=s.actors[q.actorId];
+  ok(c?.claim&&c.claim.id===q.effectId&&id(q.actorId)&&a?.hp>0&&c.siteId===site(s)&&
+    h?.authorized===true&&h.bodyPresent===true,'INVALID_CLAIM');
+  if(q.actorId!==c.claim.ownerId){
+   ok(h.breakConfirmed===true&&h.costPaid===true&&typeof h.succeeded==='boolean','BREAK_REQUIRED');
+   if(!h.succeeded)return {released:false};
+  }
+  delete c.claim;emit('corpse.unbound',{effectId:q.effectId,hidden:true});return {released:true};
+ });
+}
+Object.assign(module.exports,{claim,unbind});

@@ -1,3 +1,5 @@
+> Historischer Stand. Für die aktuelle Übergabe siehe [Spellcraft 1.7.15](../README.md).
+
 # Global Spellcraft Engine 1.6.2 – isolierter Registerprototyp
 
 ## Status

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),p=require('./fusion_plan'),a=require('./aura_engine'),plan=require('./knight_hunter_fusion_plan.json'),r=require('./registry.json');let count=0;
 function test(name,fn){fn();count++;console.log('PASS '+name)}
 const result=p.audit(plan);const clone=structuredClone;
-test('all 20 designs, no core or register mutation',()=>{let before=JSON.stringify(r);assert.equal(result.length,20);p.audit(plan,r);assert.equal(JSON.stringify(r),before);assert.equal(r.cores.length,59);assert.equal(r.pairs.length,55)});
+test('all 20 designs, no core or register mutation',()=>{let before=JSON.stringify(r);assert.equal(result.length,20);p.audit(plan,r);assert.equal(JSON.stringify(r),before);assert.equal(r.cores.length,59);assert.equal(r.pairs.length,82)});
 test('unique recipe candidates and canonical previews',()=>{const f=result.filter(x=>x.pair);assert.equal(f.length,10);assert.equal(new Set(f.map(x=>x.pair)).size,f.length);for(const x of f){assert.equal(x.previewMana.length,5);assert.equal(x.previewMana[0].ranks.length,4);assert.equal(x.executionReady,false)}});
 for(const [name,mut,pattern] of [
  ['unknown core',x=>x[1].recipe=['fake','kraftstoss'],/UNKNOWN_CORE/],['registered collision',x=>x[1].recipe=['heiligeslicht','arkanschild'],/PAIR_COLLISION/],['pending collision',x=>x[1].recipe=['019','natur_heilung'],/PAIR_COLLISION/],['reverse collision',x=>x[4].recipe=[...x[1].recipe].reverse(),/PAIR_COLLISION/],['unknown reference',x=>x[0].references=['fake'],/INVALID_REFERENCE/],['duplicate visual',x=>x[1].visual.id=x[0].visual.id,/INVALID_CONCEPT/],['accidental activation',x=>x[1].executionReady=true,/INVALID_CONCEPT/]])test(name,()=>{let c=clone(plan);mut(c);assert.throws(()=>p.audit(c),pattern)});

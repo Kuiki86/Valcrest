@@ -1,5 +1,5 @@
 {
-  "version": "1.7.11",
+  "version": "1.7.15",
   "snapshot": "c46ab8b9432612ee90de8580d900cd48de08b3a7",
   "cores": [
     {
@@ -1451,6 +1451,392 @@
       "status": "concept_approved",
       "execution": "local_combat",
       "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:012:018:ALT-029",
+      "cores": [
+        "012",
+        "018"
+      ],
+      "origin": "ALT-029",
+      "name": "Aura der Autorität",
+      "group": "wave15",
+      "route": "presence",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:012:018:ALT-051",
+      "cores": [
+        "012",
+        "018"
+      ],
+      "origin": "ALT-051",
+      "name": "Stimme der Autorität",
+      "group": "wave15",
+      "route": "voice",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:015:ERK-01:ALT-036",
+      "cores": [
+        "015",
+        "ERK-01"
+      ],
+      "origin": "ALT-036",
+      "name": "Arkane Präzision",
+      "group": "wave15",
+      "route": "precision",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:015:ERK-01:ALT-066",
+      "cores": [
+        "015",
+        "ERK-01"
+      ],
+      "origin": "ALT-066",
+      "name": "Bruchpunktanalyse",
+      "group": "wave15",
+      "route": "fracture",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:016:hexblitz:ALT-043",
+      "cores": [
+        "016",
+        "hexblitz"
+      ],
+      "origin": "ALT-043",
+      "name": "Galvanische Rekonstruktion",
+      "group": "wave15",
+      "route": "metal",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:016:hexblitz:ALT-047",
+      "cores": [
+        "016",
+        "hexblitz"
+      ],
+      "origin": "ALT-047",
+      "name": "Hextech-Instandsetzung",
+      "group": "wave15",
+      "route": "circuit",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:004:ERK-01:ALT-071",
+      "cores": [
+        "004",
+        "ERK-01"
+      ],
+      "origin": "ALT-071",
+      "name": "Sichere Fluchanalyse",
+      "group": "wave15",
+      "route": "curse",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:019:natur_heilung",
+      "cores": [
+        "019",
+        "natur_heilung"
+      ],
+      "origin": "ALT-061",
+      "name": "Segen der Erneuerung",
+      "group": "wave15",
+      "route": "healing",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:019:verwirrung",
+      "cores": [
+        "019",
+        "verwirrung"
+      ],
+      "origin": "ALT-062",
+      "name": "Segen der Entschlossenheit",
+      "group": "wave15",
+      "route": "fear-resistance",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:010:funke",
+      "cores": [
+        "010",
+        "funke"
+      ],
+      "origin": "ALT-007",
+      "name": "Flamme (Hybrid)",
+      "group": "wave15",
+      "route": "weapon",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending",
+      "element": "feuer"
+    },
+    {
+      "id": "pair:010:frostsplitter",
+      "cores": [
+        "010",
+        "frostsplitter"
+      ],
+      "origin": "ALT-008",
+      "name": "Frost (Hybrid)",
+      "group": "wave15",
+      "route": "weapon",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending",
+      "element": "frost"
+    },
+    {
+      "id": "pair:010:hexblitz",
+      "cores": [
+        "010",
+        "hexblitz"
+      ],
+      "origin": "ALT-009",
+      "name": "Donner (Hybrid)",
+      "group": "wave15",
+      "route": "weapon",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending",
+      "element": "blitz"
+    },
+    {
+      "id": "pair:010:dornen",
+      "cores": [
+        "010",
+        "dornen"
+      ],
+      "origin": "ALT-010",
+      "name": "Dornen (Hybrid)",
+      "group": "wave15",
+      "route": "weapon",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending",
+      "element": "natur"
+    },
+    {
+      "id": "pair:010:heiligeslicht",
+      "cores": [
+        "010",
+        "heiligeslicht"
+      ],
+      "origin": "ALT-011",
+      "name": "Sonne (Hybrid)",
+      "group": "wave15",
+      "route": "weapon",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending",
+      "element": "licht"
+    },
+    {
+      "id": "pair:010:loafluch",
+      "cores": [
+        "010",
+        "loafluch"
+      ],
+      "origin": "ALT-012",
+      "name": "Schatten (Hybrid)",
+      "group": "wave15",
+      "route": "weapon",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending",
+      "element": "schatten"
+    },
+    {
+      "id": "pair:010:blutpakt",
+      "cores": [
+        "010",
+        "blutpakt"
+      ],
+      "origin": "ALT-013",
+      "name": "Blut (Hybrid)",
+      "group": "wave15",
+      "route": "weapon",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending",
+      "element": "blut"
+    },
+    {
+      "id": "pair:010:leerenblick",
+      "cores": [
+        "010",
+        "leerenblick"
+      ],
+      "origin": "ALT-014",
+      "name": "Leere (Hybrid)",
+      "group": "wave15",
+      "route": "weapon",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending",
+      "element": "leere"
+    },
+    {
+      "id": "pair:feuerball:leichenexplosion",
+      "cores": [
+        "leichenexplosion",
+        "feuerball"
+      ],
+      "origin": "BURST-F",
+      "name": "Methanexplosion",
+      "group": "wave15",
+      "route": "methane",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:giftklinge:leichenexplosion",
+      "cores": [
+        "leichenexplosion",
+        "giftklinge"
+      ],
+      "origin": "BURST-N",
+      "name": "Korrosionsexplosion",
+      "group": "wave15",
+      "route": "corrosive",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:009:todesgriff",
+      "cores": [
+        "009",
+        "todesgriff"
+      ],
+      "origin": "BAN-01",
+      "name": "Totenbann",
+      "group": "wave15",
+      "route": "claim",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:016:funke",
+      "cores": [
+        "016",
+        "funke"
+      ],
+      "origin": "ALT-041",
+      "name": "Arkane Schweißung",
+      "group": "wave15",
+      "route": "weld",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:016:steinhaut",
+      "cores": [
+        "016",
+        "steinhaut"
+      ],
+      "origin": "ALT-042",
+      "name": "Kristallrekonstruktion",
+      "group": "wave15",
+      "route": "crystal",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:016:natur_heilung",
+      "cores": [
+        "016",
+        "natur_heilung"
+      ],
+      "origin": "ALT-044",
+      "name": "Organische Regeneration",
+      "group": "wave15",
+      "route": "organic",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:006:016",
+      "cores": [
+        "016",
+        "006"
+      ],
+      "origin": "ALT-045",
+      "name": "Arkane Feinmechanik",
+      "group": "wave15",
+      "route": "mechanism",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:009:016",
+      "cores": [
+        "016",
+        "009"
+      ],
+      "origin": "ALT-046",
+      "name": "Runenrekonstruktion",
+      "group": "wave15",
+      "route": "substrate",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:004:019",
+      "cores": [
+        "019",
+        "004"
+      ],
+      "origin": "KPJ-05",
+      "name": "Aura der Läuterung",
+      "group": "wave15",
+      "route": "status-resistance",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
+    },
+    {
+      "id": "pair:arkanschild:segensklinge",
+      "cores": [
+        "arkanschild",
+        "segensklinge"
+      ],
+      "origin": "KPJ-06",
+      "name": "Aura der Vergeltung",
+      "group": "wave15",
+      "route": "retaliation",
+      "status": "concept_approved",
+      "execution": "local_combat",
+      "modifierPolicy": "pending"
     }
   ],
   "variants": [
@@ -1529,102 +1915,6 @@
         "ERK-02"
       ],
       "note": "Erkennen einer Signatur am Siegel; keine automatische Berechtigung."
-    },
-    {
-      "group": "010",
-      "name": "Flamme (Hybrid)",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-007",
-      "suggested_kind": "hybrid_candidate",
-      "suggested_cores": [
-        "010",
-        "funke"
-      ],
-      "note": "Feuerprofil."
-    },
-    {
-      "group": "010",
-      "name": "Frost (Hybrid)",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-008",
-      "suggested_kind": "hybrid_candidate",
-      "suggested_cores": [
-        "010",
-        "frostsplitter"
-      ],
-      "note": "Frostprofil."
-    },
-    {
-      "group": "010",
-      "name": "Donner (Hybrid)",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-009",
-      "suggested_kind": "hybrid_candidate",
-      "suggested_cores": [
-        "010",
-        "hexblitz"
-      ],
-      "note": "Blitzprofil."
-    },
-    {
-      "group": "010",
-      "name": "Dornen (Hybrid)",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-010",
-      "suggested_kind": "hybrid_candidate",
-      "suggested_cores": [
-        "010",
-        "dornen"
-      ],
-      "note": "Naturprofil."
-    },
-    {
-      "group": "010",
-      "name": "Sonne (Hybrid)",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-011",
-      "suggested_kind": "hybrid_candidate",
-      "suggested_cores": [
-        "010",
-        "heiligeslicht"
-      ],
-      "note": "Lichtprofil; vorhandenen Untotenbonus bewahren."
-    },
-    {
-      "group": "010",
-      "name": "Schatten (Hybrid)",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-012",
-      "suggested_kind": "hybrid_candidate",
-      "suggested_cores": [
-        "010",
-        "loafluch"
-      ],
-      "note": "Schattenprofil."
-    },
-    {
-      "group": "010",
-      "name": "Blut (Hybrid)",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-013",
-      "suggested_kind": "hybrid_candidate",
-      "suggested_cores": [
-        "010",
-        "blutpakt"
-      ],
-      "note": "Blutprofil."
-    },
-    {
-      "group": "010",
-      "name": "Leere (Hybrid)",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-014",
-      "suggested_kind": "hybrid_candidate",
-      "suggested_cores": [
-        "010",
-        "leerenblick"
-      ],
-      "note": "Leerenprofil."
     },
     {
       "group": "010",
@@ -1796,18 +2086,6 @@
     },
     {
       "group": "012",
-      "name": "Aura der Autorität",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-029",
-      "suggested_kind": "fusion_candidate",
-      "suggested_cores": [
-        "012",
-        "018"
-      ],
-      "note": "Soziale Autorität; keine dauerhafte Kontrolle."
-    },
-    {
-      "group": "012",
       "name": "Titanenhand",
       "status": "proposal_pending_approval",
       "audit_id": "ALT-030",
@@ -1877,18 +2155,6 @@
     },
     {
       "group": "015",
-      "name": "Arkane Präzision",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-036",
-      "suggested_kind": "fusion_candidate",
-      "suggested_cores": [
-        "015",
-        "ERK-01"
-      ],
-      "note": "Präzisionsabbau auf Basis der Analyse."
-    },
-    {
-      "group": "015",
       "name": "Erosionsfeld",
       "status": "proposal_pending_approval",
       "audit_id": "ALT-037",
@@ -1934,90 +2200,6 @@
     },
     {
       "group": "016",
-      "name": "Arkane Schweißung",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-041",
-      "suggested_kind": "hybrid_candidate",
-      "suggested_cores": [
-        "016",
-        "funke"
-      ],
-      "note": "Thermische Verbindung; Ersatzmaterial und Berufsgrenzen bleiben."
-    },
-    {
-      "group": "016",
-      "name": "Kristallrekonstruktion",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-042",
-      "suggested_kind": "hybrid_candidate",
-      "suggested_cores": [
-        "016",
-        "steinhaut"
-      ],
-      "note": "Kristallstruktur wiederherstellen, nicht aufwerten."
-    },
-    {
-      "group": "016",
-      "name": "Galvanische Rekonstruktion",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-043",
-      "suggested_kind": "hybrid_candidate",
-      "suggested_cores": [
-        "016",
-        "hexblitz"
-      ],
-      "note": "Elektrisch unterstützte Reparatur."
-    },
-    {
-      "group": "016",
-      "name": "Organische Regeneration",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-044",
-      "suggested_kind": "hybrid_candidate",
-      "suggested_cores": [
-        "016",
-        "natur_heilung"
-      ],
-      "note": "Nur unbelebte organische Stoffe."
-    },
-    {
-      "group": "016",
-      "name": "Arkane Feinmechanik",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-045",
-      "suggested_kind": "fusion_candidate",
-      "suggested_cores": [
-        "016",
-        "006"
-      ],
-      "note": "Präzise mechanische Reparatur."
-    },
-    {
-      "group": "016",
-      "name": "Runenrekonstruktion",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-046",
-      "suggested_kind": "fusion_candidate",
-      "suggested_cores": [
-        "016",
-        "009"
-      ],
-      "note": "Materielle Runenträger reparieren; verlorene Magie bleibt verloren."
-    },
-    {
-      "group": "016",
-      "name": "Hextech-Instandsetzung",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-047",
-      "suggested_kind": "shared_pair_variant_candidate",
-      "suggested_cores": [
-        "016",
-        "hexblitz"
-      ],
-      "note": "Gemeinsames Paar mit Galvanischer Rekonstruktion; zwei Profile, nicht zwei Kernfreigaben."
-    },
-    {
-      "group": "016",
       "name": "Regenerierender Schild",
       "status": "proposal_pending_approval",
       "audit_id": "ALT-048",
@@ -2048,18 +2230,6 @@
         "zeitschleife"
       ],
       "note": "Erhalt einer reparierten Struktur; keine Zeitreise/keine Wiederherstellung verlorener Magie."
-    },
-    {
-      "group": "018",
-      "name": "Stimme der Autorität",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-051",
-      "suggested_kind": "shared_pair_variant_candidate",
-      "suggested_cores": [
-        "018",
-        "012"
-      ],
-      "note": "Autoritätsstimme; Konflikt mit Aura der Autorität: ein Paar, zwei Profile möglich."
     },
     {
       "group": "018",
@@ -2171,30 +2341,6 @@
     },
     {
       "group": "019",
-      "name": "Segen der Erneuerung",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-061",
-      "suggested_kind": "fusion_candidate",
-      "suggested_cores": [
-        "019",
-        "natur_heilung"
-      ],
-      "note": "Echte LP-Regeneration ohne erneutes Max-LP-Auffüllen."
-    },
-    {
-      "group": "019",
-      "name": "Segen der Entschlossenheit",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-062",
-      "suggested_kind": "fusion_candidate",
-      "suggested_cores": [
-        "019",
-        "verwirrung"
-      ],
-      "note": "Schutz gegen Angst und Beeinflussung; Kernwahl als Gegenwirkung zu bestätigen."
-    },
-    {
-      "group": "019",
       "name": "Gemeinschaft des Lebens",
       "status": "proposal_pending_approval",
       "audit_id": "ALT-063",
@@ -2228,18 +2374,6 @@
         "steinhaut"
       ],
       "note": "Struktur und Materialermüdung."
-    },
-    {
-      "group": "ERK-01",
-      "name": "Bruchpunktanalyse",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-066",
-      "suggested_kind": "shared_pair_variant_candidate",
-      "suggested_cores": [
-        "ERK-01",
-        "015"
-      ],
-      "note": "Gemeinsames Paar mit Arkaner Präzision; Diagnose/Angriffsprofil getrennt."
     },
     {
       "group": "ERK-01",
@@ -2288,18 +2422,6 @@
         "trugbild"
       ],
       "note": "Analyse und Erkennung einer Illusion."
-    },
-    {
-      "group": "ERK-01",
-      "name": "Sichere Fluchanalyse",
-      "status": "proposal_pending_approval",
-      "audit_id": "ALT-071",
-      "suggested_kind": "shared_pair_variant_candidate",
-      "suggested_cores": [
-        "ERK-01",
-        "004"
-      ],
-      "note": "Gemeinsames Paar mit Gezielter Bann, Diagnosemodus ohne Bannung; M5 bleibt nötig."
     },
     {
       "group": "ERK-02",

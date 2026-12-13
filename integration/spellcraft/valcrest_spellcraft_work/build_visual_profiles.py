@@ -133,6 +133,19 @@ for line in rows.splitlines()+[byname[x.split('|')[0]]+'|'+x.split('|',1)[1] for
  profiles[id]={'effectId':'spellfx:'+id,'palette':palette,'cast':cast,'travel':None if travel=='-' else travel,'impact':impact,'persistent':None if persist=='-' else persist,'artStatus':'direction_only','renderStatus':'not_integrated'}
 variants=json.loads(Path('VFX_VARIANT_PROFILES_1.7.8a.json').read_text())['010']
 profiles['010']['weapons']={k.split('.')[0]:dict(id=x['id'],palette=x['palette'],impact=x['shape']+'-'+x['motion']) for k,x in variants.items() if k.endswith('.arcane')}
+for form,spec in json.loads(Path('combat_balance.json').read_text())['specials'].items():
+ profiles['010']['weapons'][form]['special']={k:spec[k] for k in ('id','motif')}
+for origin,route,palette,motif,*_ in json.loads(Path('wave15.json').read_text()):
+ row=next(x for x in r['pairs'] if x.get('origin')==origin)
+ key=row['id']
+ profiles[key]=dict(effectId='spellfx:'+key,palette=palette,cast=motif+'-gather',travel=None,
+  impact=motif,persistent=motif+'-linger' if route in ['weapon','claim','healing','fear-resistance','presence'] else None,
+  artStatus='direction_only',renderStatus='not_integrated')
+ if route=='weapon':
+  profiles[key]['weapons']={k.split('.')[0]:dict(id=x['id'],palette=x['palette'],impact=x['shape']+'-'+x['motion']) for k,x in variants.items() if k.endswith('.'+palette)}
+  for form,w in profiles[key]['weapons'].items():
+   special=profiles['010']['weapons'][form]['special']
+   w['special']=dict(id=special['id'],motif=palette+'-'+special['motif'])
 Path('visual_profiles.browser.js').write_text('globalThis.ValcrestSpellVisualProfiles = '+json.dumps(profiles,ensure_ascii=False,indent=2)+';\n')
 assert set(profiles)=={x['id'] for k in ('cores','legacyElementFusions','pairs','variants') for x in r[k]}
 Path('visual_profiles.json').write_text(json.dumps(profiles,ensure_ascii=False,indent=2)+'\n')

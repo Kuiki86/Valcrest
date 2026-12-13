@@ -140,4 +140,3 @@
 - Bestand: Bannklinge (ALT-018), Gezielter Bann (pair:004:ERK-01)
 - Mechanik: Bannklinge zunächst Waffen-/Projektilkompatibilität prüfen; Gezielter Bann bleibt getrennt.
 - VFX: Silbervioletter Pfeilschweif und zerfallende Runen
-

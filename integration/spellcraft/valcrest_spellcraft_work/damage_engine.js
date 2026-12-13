@@ -17,7 +17,7 @@ function strikeBarrier(next,p,amount,spellId,emit){const e=Object.values(next.ef
 // originOverride is an internal trusted-host argument, never a request field.
 function hit(state,request,originOverride=null,companionSource=false,periodicStatus=null,naturalForm=null){try{
  validateCombat(state);const r=cl(request);ok(r&&id(r.id)&&int(r.expectedRevision,0,Number.MAX_SAFE_INTEGER)&&typeof r.sourceId==='string'&&typeof r.targetId==='string'&&(r.sourceId!==r.targetId||periodicStatus==='seuchenfluch'||
- (r.spellId==='leichenexplosion'&&(periodicStatus!==null||require('./corpse_burst').resolving(state,r)))),'INVALID_ATTACK');
+ (require('./corpse_burst').isBurst(r.spellId)&&(periodicStatus!==null||require('./corpse_burst').resolving(state,r)))),'INVALID_ATTACK');
  ok(Object.keys(r).every(k=>['id','expectedRevision','sourceId','targetId','spellId','damage','element','delivery','magical','path','canContinue','counterSucceeded','castId','concentrationChecks','shieldConfirmation'].includes(k)),'INVALID_ATTACK_FIELD');
  ok(r.castId==null||id(r.castId),'INVALID_CAST_ID');
  ok(int(r.damage,1)&&elements.has(r.element)&&deliveries.has(r.delivery)&&typeof r.magical==='boolean'&&typeof r.canContinue==='boolean'&&typeof r.counterSucceeded==='boolean','INVALID_DAMAGE');

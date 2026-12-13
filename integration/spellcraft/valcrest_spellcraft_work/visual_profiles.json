@@ -1359,5 +1359,1083 @@
     "persistent": "quiet-sun-sigil",
     "artStatus": "direction_only",
     "renderStatus": "not_integrated"
+  },
+  "pair:012:018:ALT-029": {
+    "effectId": "spellfx:pair:012:018:ALT-029",
+    "palette": "amber-gold",
+    "cast": "crown-ripples-gather",
+    "travel": null,
+    "impact": "crown-ripples",
+    "persistent": "crown-ripples-linger",
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:012:018:ALT-051": {
+    "effectId": "spellfx:pair:012:018:ALT-051",
+    "palette": "copper",
+    "cast": "single-command-ring-gather",
+    "travel": null,
+    "impact": "single-command-ring",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:015:ERK-01:ALT-036": {
+    "effectId": "spellfx:pair:015:ERK-01:ALT-036",
+    "palette": "indigo",
+    "cast": "needle-lattice-gather",
+    "travel": null,
+    "impact": "needle-lattice",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:015:ERK-01:ALT-066": {
+    "effectId": "spellfx:pair:015:ERK-01:ALT-066",
+    "palette": "silver",
+    "cast": "fault-lines-gather",
+    "travel": null,
+    "impact": "fault-lines",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:016:hexblitz:ALT-043": {
+    "effectId": "spellfx:pair:016:hexblitz:ALT-043",
+    "palette": "blue-brass",
+    "cast": "braided-metal-gather",
+    "travel": null,
+    "impact": "braided-metal",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:016:hexblitz:ALT-047": {
+    "effectId": "spellfx:pair:016:hexblitz:ALT-047",
+    "palette": "cyan",
+    "cast": "circuit-stitch-gather",
+    "travel": null,
+    "impact": "circuit-stitch",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:004:ERK-01:ALT-071": {
+    "effectId": "spellfx:pair:004:ERK-01:ALT-071",
+    "palette": "ivory-violet",
+    "cast": "sealed-lens-gather",
+    "travel": null,
+    "impact": "sealed-lens",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:019:natur_heilung": {
+    "effectId": "spellfx:pair:019:natur_heilung",
+    "palette": "emerald",
+    "cast": "leaf-pulses-gather",
+    "travel": null,
+    "impact": "leaf-pulses",
+    "persistent": "leaf-pulses-linger",
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:019:verwirrung": {
+    "effectId": "spellfx:pair:019:verwirrung",
+    "palette": "sun-gold",
+    "cast": "lion-sigil-gather",
+    "travel": null,
+    "impact": "lion-sigil",
+    "persistent": "lion-sigil-linger",
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:010:funke": {
+    "effectId": "spellfx:pair:010:funke",
+    "palette": "fire",
+    "cast": "flame-edge-gather",
+    "travel": null,
+    "impact": "flame-edge",
+    "persistent": "flame-edge-linger",
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated",
+    "weapons": {
+      "sword": {
+        "id": "vfx-010-sword-fire",
+        "palette": "orange-red",
+        "impact": "narrow-energy-blade-embers",
+        "special": {
+          "id": "rundumschlag",
+          "motif": "fire-orbiting-rune-ring"
+        }
+      },
+      "greatsword": {
+        "id": "vfx-010-greatsword-fire",
+        "palette": "orange-red",
+        "impact": "broad-heavy-energy-blade-embers",
+        "special": {
+          "id": "spaltender-hieb",
+          "motif": "fire-twin-cleaving-wave"
+        }
+      },
+      "dagger": {
+        "id": "vfx-010-dagger-fire",
+        "palette": "orange-red",
+        "impact": "short-precision-blade-embers",
+        "special": {
+          "id": "praezisionsstich",
+          "motif": "fire-pinpoint-star"
+        }
+      },
+      "axe": {
+        "id": "vfx-010-axe-fire",
+        "palette": "orange-red",
+        "impact": "crescent-axe-head-embers",
+        "special": {
+          "id": "ruestungsspalt",
+          "motif": "fire-fractured-hex-plates"
+        }
+      },
+      "hammer": {
+        "id": "vfx-010-hammer-fire",
+        "palette": "orange-red",
+        "impact": "heavy-hammer-head-embers",
+        "special": {
+          "id": "wuchtschlag",
+          "motif": "fire-outward-shock-rings"
+        }
+      },
+      "spear": {
+        "id": "vfx-010-spear-fire",
+        "palette": "orange-red",
+        "impact": "long-spear-trail-embers",
+        "special": {
+          "id": "durchstoss",
+          "motif": "fire-lance-afterimage"
+        }
+      },
+      "mace": {
+        "id": "vfx-010-mace-fire",
+        "palette": "orange-red",
+        "impact": "spiked-mace-head-embers",
+        "special": {
+          "id": "erschuetterung",
+          "motif": "fire-pulsing-stone-halo"
+        }
+      },
+      "bow": {
+        "id": "vfx-010-bow-fire",
+        "palette": "orange-red",
+        "impact": "arc-shaped-energy-bow-embers",
+        "special": {
+          "id": "faecherpfeile",
+          "motif": "fire-three-comet-fan"
+        }
+      },
+      "crossbow": {
+        "id": "vfx-010-crossbow-fire",
+        "palette": "orange-red",
+        "impact": "crossbow-frame-and-bolt-embers",
+        "special": {
+          "id": "durchschlagsbolzen",
+          "motif": "fire-piercing-bolt-trail"
+        }
+      },
+      "scythe": {
+        "id": "vfx-010-scythe-fire",
+        "palette": "orange-red",
+        "impact": "sweeping-curved-scythe-embers",
+        "special": {
+          "id": "sensenbogen",
+          "motif": "fire-waning-moon-sweep"
+        }
+      },
+      "chain": {
+        "id": "vfx-010-chain-fire",
+        "palette": "orange-red",
+        "impact": "segmented-energy-chain-embers",
+        "special": {
+          "id": "fesselzug",
+          "motif": "fire-inward-linked-spiral"
+        }
+      }
+    }
+  },
+  "pair:010:frostsplitter": {
+    "effectId": "spellfx:pair:010:frostsplitter",
+    "palette": "frost",
+    "cast": "ice-edge-gather",
+    "travel": null,
+    "impact": "ice-edge",
+    "persistent": "ice-edge-linger",
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated",
+    "weapons": {
+      "sword": {
+        "id": "vfx-010-sword-frost",
+        "palette": "ice-blue",
+        "impact": "narrow-energy-blade-ice-crystals",
+        "special": {
+          "id": "rundumschlag",
+          "motif": "frost-orbiting-rune-ring"
+        }
+      },
+      "greatsword": {
+        "id": "vfx-010-greatsword-frost",
+        "palette": "ice-blue",
+        "impact": "broad-heavy-energy-blade-ice-crystals",
+        "special": {
+          "id": "spaltender-hieb",
+          "motif": "frost-twin-cleaving-wave"
+        }
+      },
+      "dagger": {
+        "id": "vfx-010-dagger-frost",
+        "palette": "ice-blue",
+        "impact": "short-precision-blade-ice-crystals",
+        "special": {
+          "id": "praezisionsstich",
+          "motif": "frost-pinpoint-star"
+        }
+      },
+      "axe": {
+        "id": "vfx-010-axe-frost",
+        "palette": "ice-blue",
+        "impact": "crescent-axe-head-ice-crystals",
+        "special": {
+          "id": "ruestungsspalt",
+          "motif": "frost-fractured-hex-plates"
+        }
+      },
+      "hammer": {
+        "id": "vfx-010-hammer-frost",
+        "palette": "ice-blue",
+        "impact": "heavy-hammer-head-ice-crystals",
+        "special": {
+          "id": "wuchtschlag",
+          "motif": "frost-outward-shock-rings"
+        }
+      },
+      "spear": {
+        "id": "vfx-010-spear-frost",
+        "palette": "ice-blue",
+        "impact": "long-spear-trail-ice-crystals",
+        "special": {
+          "id": "durchstoss",
+          "motif": "frost-lance-afterimage"
+        }
+      },
+      "mace": {
+        "id": "vfx-010-mace-frost",
+        "palette": "ice-blue",
+        "impact": "spiked-mace-head-ice-crystals",
+        "special": {
+          "id": "erschuetterung",
+          "motif": "frost-pulsing-stone-halo"
+        }
+      },
+      "bow": {
+        "id": "vfx-010-bow-frost",
+        "palette": "ice-blue",
+        "impact": "arc-shaped-energy-bow-ice-crystals",
+        "special": {
+          "id": "faecherpfeile",
+          "motif": "frost-three-comet-fan"
+        }
+      },
+      "crossbow": {
+        "id": "vfx-010-crossbow-frost",
+        "palette": "ice-blue",
+        "impact": "crossbow-frame-and-bolt-ice-crystals",
+        "special": {
+          "id": "durchschlagsbolzen",
+          "motif": "frost-piercing-bolt-trail"
+        }
+      },
+      "scythe": {
+        "id": "vfx-010-scythe-frost",
+        "palette": "ice-blue",
+        "impact": "sweeping-curved-scythe-ice-crystals",
+        "special": {
+          "id": "sensenbogen",
+          "motif": "frost-waning-moon-sweep"
+        }
+      },
+      "chain": {
+        "id": "vfx-010-chain-frost",
+        "palette": "ice-blue",
+        "impact": "segmented-energy-chain-ice-crystals",
+        "special": {
+          "id": "fesselzug",
+          "motif": "frost-inward-linked-spiral"
+        }
+      }
+    }
+  },
+  "pair:010:hexblitz": {
+    "effectId": "spellfx:pair:010:hexblitz",
+    "palette": "lightning",
+    "cast": "spark-edge-gather",
+    "travel": null,
+    "impact": "spark-edge",
+    "persistent": "spark-edge-linger",
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated",
+    "weapons": {
+      "sword": {
+        "id": "vfx-010-sword-lightning",
+        "palette": "hextech-blue",
+        "impact": "narrow-energy-blade-electric-arcs",
+        "special": {
+          "id": "rundumschlag",
+          "motif": "lightning-orbiting-rune-ring"
+        }
+      },
+      "greatsword": {
+        "id": "vfx-010-greatsword-lightning",
+        "palette": "hextech-blue",
+        "impact": "broad-heavy-energy-blade-electric-arcs",
+        "special": {
+          "id": "spaltender-hieb",
+          "motif": "lightning-twin-cleaving-wave"
+        }
+      },
+      "dagger": {
+        "id": "vfx-010-dagger-lightning",
+        "palette": "hextech-blue",
+        "impact": "short-precision-blade-electric-arcs",
+        "special": {
+          "id": "praezisionsstich",
+          "motif": "lightning-pinpoint-star"
+        }
+      },
+      "axe": {
+        "id": "vfx-010-axe-lightning",
+        "palette": "hextech-blue",
+        "impact": "crescent-axe-head-electric-arcs",
+        "special": {
+          "id": "ruestungsspalt",
+          "motif": "lightning-fractured-hex-plates"
+        }
+      },
+      "hammer": {
+        "id": "vfx-010-hammer-lightning",
+        "palette": "hextech-blue",
+        "impact": "heavy-hammer-head-electric-arcs",
+        "special": {
+          "id": "wuchtschlag",
+          "motif": "lightning-outward-shock-rings"
+        }
+      },
+      "spear": {
+        "id": "vfx-010-spear-lightning",
+        "palette": "hextech-blue",
+        "impact": "long-spear-trail-electric-arcs",
+        "special": {
+          "id": "durchstoss",
+          "motif": "lightning-lance-afterimage"
+        }
+      },
+      "mace": {
+        "id": "vfx-010-mace-lightning",
+        "palette": "hextech-blue",
+        "impact": "spiked-mace-head-electric-arcs",
+        "special": {
+          "id": "erschuetterung",
+          "motif": "lightning-pulsing-stone-halo"
+        }
+      },
+      "bow": {
+        "id": "vfx-010-bow-lightning",
+        "palette": "hextech-blue",
+        "impact": "arc-shaped-energy-bow-electric-arcs",
+        "special": {
+          "id": "faecherpfeile",
+          "motif": "lightning-three-comet-fan"
+        }
+      },
+      "crossbow": {
+        "id": "vfx-010-crossbow-lightning",
+        "palette": "hextech-blue",
+        "impact": "crossbow-frame-and-bolt-electric-arcs",
+        "special": {
+          "id": "durchschlagsbolzen",
+          "motif": "lightning-piercing-bolt-trail"
+        }
+      },
+      "scythe": {
+        "id": "vfx-010-scythe-lightning",
+        "palette": "hextech-blue",
+        "impact": "sweeping-curved-scythe-electric-arcs",
+        "special": {
+          "id": "sensenbogen",
+          "motif": "lightning-waning-moon-sweep"
+        }
+      },
+      "chain": {
+        "id": "vfx-010-chain-lightning",
+        "palette": "hextech-blue",
+        "impact": "segmented-energy-chain-electric-arcs",
+        "special": {
+          "id": "fesselzug",
+          "motif": "lightning-inward-linked-spiral"
+        }
+      }
+    }
+  },
+  "pair:010:dornen": {
+    "effectId": "spellfx:pair:010:dornen",
+    "palette": "nature",
+    "cast": "thorn-edge-gather",
+    "travel": null,
+    "impact": "thorn-edge",
+    "persistent": "thorn-edge-linger",
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated",
+    "weapons": {
+      "sword": {
+        "id": "vfx-010-sword-nature",
+        "palette": "forest-green",
+        "impact": "narrow-energy-blade-thorn-trails",
+        "special": {
+          "id": "rundumschlag",
+          "motif": "nature-orbiting-rune-ring"
+        }
+      },
+      "greatsword": {
+        "id": "vfx-010-greatsword-nature",
+        "palette": "forest-green",
+        "impact": "broad-heavy-energy-blade-thorn-trails",
+        "special": {
+          "id": "spaltender-hieb",
+          "motif": "nature-twin-cleaving-wave"
+        }
+      },
+      "dagger": {
+        "id": "vfx-010-dagger-nature",
+        "palette": "forest-green",
+        "impact": "short-precision-blade-thorn-trails",
+        "special": {
+          "id": "praezisionsstich",
+          "motif": "nature-pinpoint-star"
+        }
+      },
+      "axe": {
+        "id": "vfx-010-axe-nature",
+        "palette": "forest-green",
+        "impact": "crescent-axe-head-thorn-trails",
+        "special": {
+          "id": "ruestungsspalt",
+          "motif": "nature-fractured-hex-plates"
+        }
+      },
+      "hammer": {
+        "id": "vfx-010-hammer-nature",
+        "palette": "forest-green",
+        "impact": "heavy-hammer-head-thorn-trails",
+        "special": {
+          "id": "wuchtschlag",
+          "motif": "nature-outward-shock-rings"
+        }
+      },
+      "spear": {
+        "id": "vfx-010-spear-nature",
+        "palette": "forest-green",
+        "impact": "long-spear-trail-thorn-trails",
+        "special": {
+          "id": "durchstoss",
+          "motif": "nature-lance-afterimage"
+        }
+      },
+      "mace": {
+        "id": "vfx-010-mace-nature",
+        "palette": "forest-green",
+        "impact": "spiked-mace-head-thorn-trails",
+        "special": {
+          "id": "erschuetterung",
+          "motif": "nature-pulsing-stone-halo"
+        }
+      },
+      "bow": {
+        "id": "vfx-010-bow-nature",
+        "palette": "forest-green",
+        "impact": "arc-shaped-energy-bow-thorn-trails",
+        "special": {
+          "id": "faecherpfeile",
+          "motif": "nature-three-comet-fan"
+        }
+      },
+      "crossbow": {
+        "id": "vfx-010-crossbow-nature",
+        "palette": "forest-green",
+        "impact": "crossbow-frame-and-bolt-thorn-trails",
+        "special": {
+          "id": "durchschlagsbolzen",
+          "motif": "nature-piercing-bolt-trail"
+        }
+      },
+      "scythe": {
+        "id": "vfx-010-scythe-nature",
+        "palette": "forest-green",
+        "impact": "sweeping-curved-scythe-thorn-trails",
+        "special": {
+          "id": "sensenbogen",
+          "motif": "nature-waning-moon-sweep"
+        }
+      },
+      "chain": {
+        "id": "vfx-010-chain-nature",
+        "palette": "forest-green",
+        "impact": "segmented-energy-chain-thorn-trails",
+        "special": {
+          "id": "fesselzug",
+          "motif": "nature-inward-linked-spiral"
+        }
+      }
+    }
+  },
+  "pair:010:heiligeslicht": {
+    "effectId": "spellfx:pair:010:heiligeslicht",
+    "palette": "holy",
+    "cast": "dawn-edge-gather",
+    "travel": null,
+    "impact": "dawn-edge",
+    "persistent": "dawn-edge-linger",
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated",
+    "weapons": {
+      "sword": {
+        "id": "vfx-010-sword-holy",
+        "palette": "gold-white",
+        "impact": "narrow-energy-blade-radiant-motes",
+        "special": {
+          "id": "rundumschlag",
+          "motif": "holy-orbiting-rune-ring"
+        }
+      },
+      "greatsword": {
+        "id": "vfx-010-greatsword-holy",
+        "palette": "gold-white",
+        "impact": "broad-heavy-energy-blade-radiant-motes",
+        "special": {
+          "id": "spaltender-hieb",
+          "motif": "holy-twin-cleaving-wave"
+        }
+      },
+      "dagger": {
+        "id": "vfx-010-dagger-holy",
+        "palette": "gold-white",
+        "impact": "short-precision-blade-radiant-motes",
+        "special": {
+          "id": "praezisionsstich",
+          "motif": "holy-pinpoint-star"
+        }
+      },
+      "axe": {
+        "id": "vfx-010-axe-holy",
+        "palette": "gold-white",
+        "impact": "crescent-axe-head-radiant-motes",
+        "special": {
+          "id": "ruestungsspalt",
+          "motif": "holy-fractured-hex-plates"
+        }
+      },
+      "hammer": {
+        "id": "vfx-010-hammer-holy",
+        "palette": "gold-white",
+        "impact": "heavy-hammer-head-radiant-motes",
+        "special": {
+          "id": "wuchtschlag",
+          "motif": "holy-outward-shock-rings"
+        }
+      },
+      "spear": {
+        "id": "vfx-010-spear-holy",
+        "palette": "gold-white",
+        "impact": "long-spear-trail-radiant-motes",
+        "special": {
+          "id": "durchstoss",
+          "motif": "holy-lance-afterimage"
+        }
+      },
+      "mace": {
+        "id": "vfx-010-mace-holy",
+        "palette": "gold-white",
+        "impact": "spiked-mace-head-radiant-motes",
+        "special": {
+          "id": "erschuetterung",
+          "motif": "holy-pulsing-stone-halo"
+        }
+      },
+      "bow": {
+        "id": "vfx-010-bow-holy",
+        "palette": "gold-white",
+        "impact": "arc-shaped-energy-bow-radiant-motes",
+        "special": {
+          "id": "faecherpfeile",
+          "motif": "holy-three-comet-fan"
+        }
+      },
+      "crossbow": {
+        "id": "vfx-010-crossbow-holy",
+        "palette": "gold-white",
+        "impact": "crossbow-frame-and-bolt-radiant-motes",
+        "special": {
+          "id": "durchschlagsbolzen",
+          "motif": "holy-piercing-bolt-trail"
+        }
+      },
+      "scythe": {
+        "id": "vfx-010-scythe-holy",
+        "palette": "gold-white",
+        "impact": "sweeping-curved-scythe-radiant-motes",
+        "special": {
+          "id": "sensenbogen",
+          "motif": "holy-waning-moon-sweep"
+        }
+      },
+      "chain": {
+        "id": "vfx-010-chain-holy",
+        "palette": "gold-white",
+        "impact": "segmented-energy-chain-radiant-motes",
+        "special": {
+          "id": "fesselzug",
+          "motif": "holy-inward-linked-spiral"
+        }
+      }
+    }
+  },
+  "pair:010:loafluch": {
+    "effectId": "spellfx:pair:010:loafluch",
+    "palette": "shadow",
+    "cast": "night-edge-gather",
+    "travel": null,
+    "impact": "night-edge",
+    "persistent": "night-edge-linger",
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated",
+    "weapons": {
+      "sword": {
+        "id": "vfx-010-sword-shadow",
+        "palette": "violet-black",
+        "impact": "narrow-energy-blade-shadow-smoke",
+        "special": {
+          "id": "rundumschlag",
+          "motif": "shadow-orbiting-rune-ring"
+        }
+      },
+      "greatsword": {
+        "id": "vfx-010-greatsword-shadow",
+        "palette": "violet-black",
+        "impact": "broad-heavy-energy-blade-shadow-smoke",
+        "special": {
+          "id": "spaltender-hieb",
+          "motif": "shadow-twin-cleaving-wave"
+        }
+      },
+      "dagger": {
+        "id": "vfx-010-dagger-shadow",
+        "palette": "violet-black",
+        "impact": "short-precision-blade-shadow-smoke",
+        "special": {
+          "id": "praezisionsstich",
+          "motif": "shadow-pinpoint-star"
+        }
+      },
+      "axe": {
+        "id": "vfx-010-axe-shadow",
+        "palette": "violet-black",
+        "impact": "crescent-axe-head-shadow-smoke",
+        "special": {
+          "id": "ruestungsspalt",
+          "motif": "shadow-fractured-hex-plates"
+        }
+      },
+      "hammer": {
+        "id": "vfx-010-hammer-shadow",
+        "palette": "violet-black",
+        "impact": "heavy-hammer-head-shadow-smoke",
+        "special": {
+          "id": "wuchtschlag",
+          "motif": "shadow-outward-shock-rings"
+        }
+      },
+      "spear": {
+        "id": "vfx-010-spear-shadow",
+        "palette": "violet-black",
+        "impact": "long-spear-trail-shadow-smoke",
+        "special": {
+          "id": "durchstoss",
+          "motif": "shadow-lance-afterimage"
+        }
+      },
+      "mace": {
+        "id": "vfx-010-mace-shadow",
+        "palette": "violet-black",
+        "impact": "spiked-mace-head-shadow-smoke",
+        "special": {
+          "id": "erschuetterung",
+          "motif": "shadow-pulsing-stone-halo"
+        }
+      },
+      "bow": {
+        "id": "vfx-010-bow-shadow",
+        "palette": "violet-black",
+        "impact": "arc-shaped-energy-bow-shadow-smoke",
+        "special": {
+          "id": "faecherpfeile",
+          "motif": "shadow-three-comet-fan"
+        }
+      },
+      "crossbow": {
+        "id": "vfx-010-crossbow-shadow",
+        "palette": "violet-black",
+        "impact": "crossbow-frame-and-bolt-shadow-smoke",
+        "special": {
+          "id": "durchschlagsbolzen",
+          "motif": "shadow-piercing-bolt-trail"
+        }
+      },
+      "scythe": {
+        "id": "vfx-010-scythe-shadow",
+        "palette": "violet-black",
+        "impact": "sweeping-curved-scythe-shadow-smoke",
+        "special": {
+          "id": "sensenbogen",
+          "motif": "shadow-waning-moon-sweep"
+        }
+      },
+      "chain": {
+        "id": "vfx-010-chain-shadow",
+        "palette": "violet-black",
+        "impact": "segmented-energy-chain-shadow-smoke",
+        "special": {
+          "id": "fesselzug",
+          "motif": "shadow-inward-linked-spiral"
+        }
+      }
+    }
+  },
+  "pair:010:blutpakt": {
+    "effectId": "spellfx:pair:010:blutpakt",
+    "palette": "blood",
+    "cast": "pulse-edge-gather",
+    "travel": null,
+    "impact": "pulse-edge",
+    "persistent": "pulse-edge-linger",
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated",
+    "weapons": {
+      "sword": {
+        "id": "vfx-010-sword-blood",
+        "palette": "crimson",
+        "impact": "narrow-energy-blade-red-energy-filaments",
+        "special": {
+          "id": "rundumschlag",
+          "motif": "blood-orbiting-rune-ring"
+        }
+      },
+      "greatsword": {
+        "id": "vfx-010-greatsword-blood",
+        "palette": "crimson",
+        "impact": "broad-heavy-energy-blade-red-energy-filaments",
+        "special": {
+          "id": "spaltender-hieb",
+          "motif": "blood-twin-cleaving-wave"
+        }
+      },
+      "dagger": {
+        "id": "vfx-010-dagger-blood",
+        "palette": "crimson",
+        "impact": "short-precision-blade-red-energy-filaments",
+        "special": {
+          "id": "praezisionsstich",
+          "motif": "blood-pinpoint-star"
+        }
+      },
+      "axe": {
+        "id": "vfx-010-axe-blood",
+        "palette": "crimson",
+        "impact": "crescent-axe-head-red-energy-filaments",
+        "special": {
+          "id": "ruestungsspalt",
+          "motif": "blood-fractured-hex-plates"
+        }
+      },
+      "hammer": {
+        "id": "vfx-010-hammer-blood",
+        "palette": "crimson",
+        "impact": "heavy-hammer-head-red-energy-filaments",
+        "special": {
+          "id": "wuchtschlag",
+          "motif": "blood-outward-shock-rings"
+        }
+      },
+      "spear": {
+        "id": "vfx-010-spear-blood",
+        "palette": "crimson",
+        "impact": "long-spear-trail-red-energy-filaments",
+        "special": {
+          "id": "durchstoss",
+          "motif": "blood-lance-afterimage"
+        }
+      },
+      "mace": {
+        "id": "vfx-010-mace-blood",
+        "palette": "crimson",
+        "impact": "spiked-mace-head-red-energy-filaments",
+        "special": {
+          "id": "erschuetterung",
+          "motif": "blood-pulsing-stone-halo"
+        }
+      },
+      "bow": {
+        "id": "vfx-010-bow-blood",
+        "palette": "crimson",
+        "impact": "arc-shaped-energy-bow-red-energy-filaments",
+        "special": {
+          "id": "faecherpfeile",
+          "motif": "blood-three-comet-fan"
+        }
+      },
+      "crossbow": {
+        "id": "vfx-010-crossbow-blood",
+        "palette": "crimson",
+        "impact": "crossbow-frame-and-bolt-red-energy-filaments",
+        "special": {
+          "id": "durchschlagsbolzen",
+          "motif": "blood-piercing-bolt-trail"
+        }
+      },
+      "scythe": {
+        "id": "vfx-010-scythe-blood",
+        "palette": "crimson",
+        "impact": "sweeping-curved-scythe-red-energy-filaments",
+        "special": {
+          "id": "sensenbogen",
+          "motif": "blood-waning-moon-sweep"
+        }
+      },
+      "chain": {
+        "id": "vfx-010-chain-blood",
+        "palette": "crimson",
+        "impact": "segmented-energy-chain-red-energy-filaments",
+        "special": {
+          "id": "fesselzug",
+          "motif": "blood-inward-linked-spiral"
+        }
+      }
+    }
+  },
+  "pair:010:leerenblick": {
+    "effectId": "spellfx:pair:010:leerenblick",
+    "palette": "void",
+    "cast": "rift-edge-gather",
+    "travel": null,
+    "impact": "rift-edge",
+    "persistent": "rift-edge-linger",
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated",
+    "weapons": {
+      "sword": {
+        "id": "vfx-010-sword-void",
+        "palette": "indigo-black",
+        "impact": "narrow-energy-blade-distorted-space",
+        "special": {
+          "id": "rundumschlag",
+          "motif": "void-orbiting-rune-ring"
+        }
+      },
+      "greatsword": {
+        "id": "vfx-010-greatsword-void",
+        "palette": "indigo-black",
+        "impact": "broad-heavy-energy-blade-distorted-space",
+        "special": {
+          "id": "spaltender-hieb",
+          "motif": "void-twin-cleaving-wave"
+        }
+      },
+      "dagger": {
+        "id": "vfx-010-dagger-void",
+        "palette": "indigo-black",
+        "impact": "short-precision-blade-distorted-space",
+        "special": {
+          "id": "praezisionsstich",
+          "motif": "void-pinpoint-star"
+        }
+      },
+      "axe": {
+        "id": "vfx-010-axe-void",
+        "palette": "indigo-black",
+        "impact": "crescent-axe-head-distorted-space",
+        "special": {
+          "id": "ruestungsspalt",
+          "motif": "void-fractured-hex-plates"
+        }
+      },
+      "hammer": {
+        "id": "vfx-010-hammer-void",
+        "palette": "indigo-black",
+        "impact": "heavy-hammer-head-distorted-space",
+        "special": {
+          "id": "wuchtschlag",
+          "motif": "void-outward-shock-rings"
+        }
+      },
+      "spear": {
+        "id": "vfx-010-spear-void",
+        "palette": "indigo-black",
+        "impact": "long-spear-trail-distorted-space",
+        "special": {
+          "id": "durchstoss",
+          "motif": "void-lance-afterimage"
+        }
+      },
+      "mace": {
+        "id": "vfx-010-mace-void",
+        "palette": "indigo-black",
+        "impact": "spiked-mace-head-distorted-space",
+        "special": {
+          "id": "erschuetterung",
+          "motif": "void-pulsing-stone-halo"
+        }
+      },
+      "bow": {
+        "id": "vfx-010-bow-void",
+        "palette": "indigo-black",
+        "impact": "arc-shaped-energy-bow-distorted-space",
+        "special": {
+          "id": "faecherpfeile",
+          "motif": "void-three-comet-fan"
+        }
+      },
+      "crossbow": {
+        "id": "vfx-010-crossbow-void",
+        "palette": "indigo-black",
+        "impact": "crossbow-frame-and-bolt-distorted-space",
+        "special": {
+          "id": "durchschlagsbolzen",
+          "motif": "void-piercing-bolt-trail"
+        }
+      },
+      "scythe": {
+        "id": "vfx-010-scythe-void",
+        "palette": "indigo-black",
+        "impact": "sweeping-curved-scythe-distorted-space",
+        "special": {
+          "id": "sensenbogen",
+          "motif": "void-waning-moon-sweep"
+        }
+      },
+      "chain": {
+        "id": "vfx-010-chain-void",
+        "palette": "indigo-black",
+        "impact": "segmented-energy-chain-distorted-space",
+        "special": {
+          "id": "fesselzug",
+          "motif": "void-inward-linked-spiral"
+        }
+      }
+    }
+  },
+  "pair:feuerball:leichenexplosion": {
+    "effectId": "spellfx:pair:feuerball:leichenexplosion",
+    "palette": "flame-amber",
+    "cast": "ember-pressure-gather",
+    "travel": null,
+    "impact": "ember-pressure",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:giftklinge:leichenexplosion": {
+    "effectId": "spellfx:pair:giftklinge:leichenexplosion",
+    "palette": "olive-green",
+    "cast": "acid-halo-gather",
+    "travel": null,
+    "impact": "acid-halo",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:009:todesgriff": {
+    "effectId": "spellfx:pair:009:todesgriff",
+    "palette": "amethyst",
+    "cast": "owner-knot-gather",
+    "travel": null,
+    "impact": "owner-knot",
+    "persistent": "owner-knot-linger",
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:016:funke": {
+    "effectId": "spellfx:pair:016:funke",
+    "palette": "copper",
+    "cast": "seam-sparks-gather",
+    "travel": null,
+    "impact": "seam-sparks",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:016:steinhaut": {
+    "effectId": "spellfx:pair:016:steinhaut",
+    "palette": "violet",
+    "cast": "prism-mend-gather",
+    "travel": null,
+    "impact": "prism-mend",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:016:natur_heilung": {
+    "effectId": "spellfx:pair:016:natur_heilung",
+    "palette": "forest",
+    "cast": "living-grain-gather",
+    "travel": null,
+    "impact": "living-grain",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:006:016": {
+    "effectId": "spellfx:pair:006:016",
+    "palette": "brass",
+    "cast": "gear-alignment-gather",
+    "travel": null,
+    "impact": "gear-alignment",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:009:016": {
+    "effectId": "spellfx:pair:009:016",
+    "palette": "ochre",
+    "cast": "rune-inlay-gather",
+    "travel": null,
+    "impact": "rune-inlay",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:004:019": {
+    "effectId": "spellfx:pair:004:019",
+    "palette": "pearl",
+    "cast": "cleanse-rings-gather",
+    "travel": null,
+    "impact": "cleanse-rings",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
+  },
+  "pair:arkanschild:segensklinge": {
+    "effectId": "spellfx:pair:arkanschild:segensklinge",
+    "palette": "gold",
+    "cast": "reflected-halo-gather",
+    "travel": null,
+    "impact": "reflected-halo",
+    "persistent": null,
+    "artStatus": "direction_only",
+    "renderStatus": "not_integrated"
   }
 }

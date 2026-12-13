@@ -2,7 +2,7 @@
 // Trusted host planning primitive. No new timers, casts, mutations, status effects or VFX events.
 // Host adapts canonical effect sources; untrusted client or DM data must never reach this interface.
 const m=require('./modular_transaction');const {ok,id,int,dist}=m;
-const categories=new Set(['fear-resistance','status-resistance','defense','healing','retaliation','holy-ground']);
+const categories=new Set(['presence','fear-resistance','status-resistance','defense','healing','retaliation','holy-ground']);
 const point=p=>p&&int(p.x,0,10000)&&int(p.y,0,10000)&&(p.z==null||p.z===0);
 function project({target,sources,round}){
  ok(target&&id(target.id)&&point(target.position)&&typeof target.alive==='boolean'&&typeof target.suppressed==='boolean'&&int(round,1)&&Array.isArray(sources)&&sources.length<=1024,'INVALID_AURA_SNAPSHOT');
@@ -64,7 +64,8 @@ module.exports.resolve=function(state,r){
 function snapshot(s,q){
  const h=q.hostCheck,t=s.actors[q.targetId],round=s.chronicle.round,z=require('./nullzone_engine');
  ok(h?.authorized===true&&h.snapshotConfirmed===true&&h.round===round&&id(q.targetId)&&t&&Array.isArray(q.sources),'AURA_HOST');
- const sources=q.sources.map(v=>{
+ const local=require('./fusion_effects').sources(s,q.targetId,h.auraChecks);
+ const sources=[...q.sources,...local].map(v=>{
   const owner=s.actors[v.ownerId];ok(owner&&id(v.ownerId),'AURA_OWNER');
   return {...v,position:owner.position,active:v.active===true&&owner.hp>0,suppressed:v.suppressed||z.contains(s,owner.position)};
  });
@@ -84,4 +85,9 @@ function defense(s,q){
  ok(int(q.baseAC,0,10000),'INVALID_BASE_AC');
  return {base:q.baseAC,equipment,bonus,total:q.baseAC+equipment+bonus};
 }
-Object.assign(module.exports,{modifiers,defense});
+function socialBonus(s,q,actorId,skill){
+ if(!['persuasion','intimidation'].includes(skill))return 0;
+ const snap=snapshot(s,q);snap.sources=snap.sources.filter(v=>v.ownerId===actorId&&v.category==='presence');
+ return project(snap)[0]?.strength??0;
+}
+Object.assign(module.exports,{modifiers,defense,socialBonus});

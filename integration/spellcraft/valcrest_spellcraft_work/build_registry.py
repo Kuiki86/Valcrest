@@ -1,8 +1,7 @@
-import json, pathlib, zipfile, re
+import json, pathlib, re
 here=pathlib.Path(__file__).parent
-p=here.parent
-z=zipfile.ZipFile(p.parent/'Valcrest_Spellcraft_Research_1.5.zip')
-core=z.read('Valcrest_Research_1.5/core.js').decode()
+p=here if (here/'FUSIONSREGISTER_AUDIT_1.6.json').exists() else here.parent
+core=(p.parent/'Valcrest_Research_1.5/core.js').read_text()
 a=json.loads((p/'FUSIONSREGISTER_AUDIT_1.6.json').read_text()); b=json.loads((p/'ALTPROFILE_ZUORDNUNG_1.6.1.json').read_text())
 # Transcribed from fixed host snapshot CORES, 01-basis.js L323–369.
 rows='''funke|Funke|2|dmg|feuer
@@ -89,4 +88,19 @@ for name,cores,extra in [('Brennauge',['008','heiligeslicht'],{}),(old['name'],o
  key='pair:'+':'.join(sorted(cores))
  assert not any(set(x['cores'])==set(cores) for x in data['pairs'])
  data['pairs'].append(dict(id=key,name=name,cores=cores,group=cores[0],status='concept_approved',execution='local_combat',modifierPolicy='pending',**extra))
+data['version']='1.7.15'
+for origin,route,palette,motif,*details in json.loads((here/'wave15.json').read_text()):
+ if origin.startswith('ALT'):
+  candidate=next(x for x in data['pendingProfiles'] if x['audit_id']==origin)
+  data['pendingProfiles'].remove(candidate)
+  name=candidate['name']
+  cores=candidate['suggested_cores']
+  if origin in ['ALT-051','ALT-066','ALT-071']: cores=list(reversed(cores))
+ else: _,name,cores=details
+ key='pair:'+':'.join(sorted(cores))
+ shared=origin in ['ALT-029','ALT-051','ALT-036','ALT-066','ALT-043','ALT-047','ALT-071']
+ code=key+':'+origin if shared else key
+ data['pairs'].append(dict(id=code,cores=cores,origin=origin,name=name,group='wave15',
+  route=route,status='concept_approved',execution='local_combat',modifierPolicy='pending',
+  **({'element':details[0]} if route=='weapon' else {})))
 (here/'registry.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')

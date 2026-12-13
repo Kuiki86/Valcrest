@@ -1,0 +1,30 @@
+# Valcrest Spellcraft · Wellen 1–3 · 1.7.15
+
+Dieser Ordner ist der gemeinsame Arbeitsstand für die drei Wellen. Die produktive Seite lädt ihn derzeit nicht. Alle weiteren Änderungen gehören in denselben Entwurfs-PR. Die älteren Versionsdokumente beschreiben den damaligen Stand.
+
+## Einstieg
+
+- [Entscheidungen 01–25](Valcrest_Entscheidungen_ab_1.7.12.md) und [Prüfliste 1.7.15](Valcrest_Pruefliste_1.7.15.csv)
+- [Welle 1 · Zeit, Griff und Zugfenster](valcrest_spellcraft_work/LOCAL_COMPLETION_CONTRACT_1.7.13.md)
+- [Welle 2 · Kampf und Folgen](valcrest_spellcraft_work/LOCAL_COMPLETION_CONTRACT_1.7.14.md) und [Balance](valcrest_spellcraft_work/BALANCE_1.7.14.md)
+- [Welle 3 · Fusionen](valcrest_spellcraft_work/LOCAL_COMPLETION_CONTRACT_1.7.15.md), [Entwurfsabgleich](valcrest_spellcraft_work/FUSIONSABGLEICH_1.7.15.md) und [Ausführungsnachweise](valcrest_spellcraft_work/ZAUBERKATALOG_AUDIT_1.7.15.md)
+- [Arkanum](Valcrest_Research_1.5/electrica/Valcrest_Arkanum.html) mit acht spielbaren Kapiteln, [Gestaltungsregeln](Valcrest_Research_1.5/Valcrest_Gestaltungsregeln.md) und [Forschungsstand](Valcrest_Research_1.5/electrica/FORSCHUNG.md)
+
+Aus der Repository-Wurzel mit Bash, Node 24 und Python 3 ausführen. Die Prüfung läuft in einer temporären Kopie. Für zusätzliche Fokus- und Tastaturtests benötigt Python Playwright und die Umgebungsvariable CHROME den Pfad zur Chromium-Anwendung.
+
+```bash
+bash integration/spellcraft/verify.sh
+```
+
+Der aktuelle Quellstand liegt direkt in valcrest_spellcraft_work. Die Git-Historie enthält den Ausgangsstand sowie die Wellen einzeln. Frühere Anweisungen zu versionierten Engine-Unterordnern und Prüfdateien beziehen sich auf die damaligen ZIP-Pakete. Der Testlauf erzeugt die Rohspur für das Audit neu.
+
+## Reihenfolge vor der Übernahme ins Hauptspiel
+
+1. Die DM-Reihe #126–134 hat Vorrang. Beim direkten Zusammenführen trifft #131 auf zwei Konfliktstellen in data/app/02-speicher-dm.js. Die Fassung aus codex/dm-reihenfolge-126-140 enthält die Auflösung für Figurenwissen und Verarbeitung der Folgen. Geheimnisfreigabe und Zeugenfilter gemeinsam erhalten.
+2. #135 baut auf #129 auf. Danach folgen #136, #137, #138 und #139. #140 setzt #131 voraus. #141 prüft die Ortskontext-Reihenfolge unabhängig davon. Die vorherigen PRs bleiben eigenständig. Den Sammelstand und dieselben Einzeländerungen nicht doppelt einspielen.
+3. Der lokale Vergleich umfasst die 18 offenen Vorgänger einschließlich #39 und #76. Keiner bearbeitet diese Verzeichnisstruktur. #39 und #76 betreffen Erzählung und Karte und wurden nur auf Dateipfade geprüft. Die gemeinsame Testbasis für #126–140 war 3a46dd7 mit #141 b20da24. Vor Freigabe den echten aktuellen main übernehmen und die Tests erneut ausführen.
+4. Der Host bleibt zuständig für Weltobjekte, erlaubte Figurenbeobachtungen, Proben, Ausrüstung, Weltzeit und persistente Speicherung. Spellcraft-Aufrufe nur aus bestätigten Aktionen ableiten. Die Endchronik vor der DM-Übergabe filtern. Keine zweite Inventar- oder Wissensdatenbank im Hauptspiel anlegen.
+
+## Nächste Arbeiten
+
+Die Forschungswerkstätten aus Welle 4 folgen den Entscheidungen 19–25. Die lokale Fortschrittsschnittstelle setzt bereits bestätigte Forschungsabschlüsse voraus. Reale Spielerprobung, Browser außerhalb Chromium, die eigentliche Einbindung ins Hauptspiel, Migration und gerenderte Effekte stehen aus. Die 45 historischen Hostprofile und die offenen Rezepte sind im Audit getrennt ausgewiesen.

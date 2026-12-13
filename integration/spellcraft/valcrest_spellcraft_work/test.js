@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');const e=require('./spellcraft');const old=require('./reference_core_1.5');const data=require('./registry.json');let passed=0;
 function test(name,fn){fn();passed++;console.log('PASS '+name)}
 const id=(a,b)=>e.pairKey(a,b), all=Object.fromEntries(data.cores.map(x=>[x.id,5]));
-test('catalog counts',()=>assert.deepEqual(e.inventory(),{cores:59,legacyElementFusions:10,concretePairs:55,pendingProfiles:76,variants:2,rejected:4}));
+test('catalog counts',()=>assert.deepEqual(e.inventory(),{cores:59,legacyElementFusions:10,concretePairs:82,pendingProfiles:54,variants:2,rejected:4}));
 test('all concept ids resolve',()=>data.cores.forEach(x=>assert.equal(e.inspect(x.id).name,x.name)));
 test('legacy fusion stays separate',()=>assert.equal(e.inspect('feuersturm').status,'legacy'));
 test('rejected spells cannot resolve',()=>data.rejected.forEach(x=>assert.equal(e.inspect(x),null)));
@@ -13,7 +13,7 @@ test('fusion-as-core forbidden',()=>assert.throws(()=>id('004','pair:011:schwebe
 test('unregistered pair forbidden',()=>assert.throws(()=>e.quoteFusion(id('funke','frostsplitter'),50,1)));
 test('cost role asymmetry preserved',()=>assert.notEqual(e.fusionMana(8,2,100,4),e.fusionMana(2,8,100,4)));
 let comparisons=0;
-test('all 55 pairs: exact parity with original formula, all 101 integer harmony values, four ranks and both master-rune flags',()=>{for(const p of data.pairs)for(let t=1;t<=4;t++)for(let h=0;h<=100;h++)for(const master of [false,true]){const [a,b]=p.cores.map(k=>e.inspect(k).mana);assert.equal(e.quoteFusion(p.id,h,t,{master}),old.fusion(a,b,h,t,master));comparisons++}});
+test('all 82 fusion effects: exact parity with original formula, all 101 integer harmony values, four ranks and both master-rune flags',()=>{for(const p of data.pairs)for(let t=1;t<=4;t++)for(let h=0;h<=100;h++)for(const master of [false,true]){const [a,b]=p.cores.map(k=>e.inspect(k).mana);assert.equal(e.quoteFusion(p.id,h,t,{master}),old.fusion(a,b,h,t,master));comparisons++}});
 test('F V rejected',()=>assert.throws(()=>e.fusionMana(2,3,50,5)));
 test('invalid harmony and fractional base mana rejected',()=>{for(const h of [-1,101,NaN,Infinity])assert.throws(()=>e.fusionMana(2,3,h,1));assert.throws(()=>e.fusionMana(2.5,3,10,1))});
 test('known pending mana differences not hidden',()=>{assert.equal(e.quoteFusion(id('schwerefeld','umlenkfeld'),100,4),5);assert.equal(e.quoteFusion(id('heiligeslicht','umlenkfeld'),100,4),4)});

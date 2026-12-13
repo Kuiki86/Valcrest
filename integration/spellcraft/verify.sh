@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Run in a temporary copy so regenerated evidence never overwrites a developer's files.
+set -euo pipefail
+base=$(cd "$(dirname "$0")" && pwd)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+cp -R "$base/valcrest_spellcraft_work" "$base/Valcrest_Research_1.5" "$tmp/"
+cd "$tmp/valcrest_spellcraft_work"
+python3 build_registry.py
+python3 build_visual_profiles.py
+node audit_candidates.js --write
+node audit_balance14.js --write
+: > AUDIT_TRACE_1.7.15.jsonl
+VALCREST_AUDIT_TRACE="$PWD/AUDIT_TRACE_1.7.15.jsonl" NODE_OPTIONS="--require=$PWD/audit_trace.js" bash run_tests.sh > TESTS_ALL_1.7.15.txt || { tail -20 TESTS_ALL_1.7.15.txt; exit 1; }
+python3 build_execution_audit.py
+node ../Valcrest_Research_1.5/test.js > TESTS_RESEARCH_1.7.15.txt
+node ../Valcrest_Research_1.5/hextech/test.js > TESTS_HEXTECH_1.7.15.txt
+for f in TESTS_{ALL,RESEARCH,HEXTECH}_1.7.15.txt; do echo "$f $(grep -c PASS "$f")"; done
+for f in registry.json visual_profiles.json visual_profiles.browser.js EXECUTION_AUDIT_1.7.15.json ZAUBERKATALOG_AUDIT_1.7.15.csv FUSIONSABGLEICH_1.7.15.md BALANCE_1.7.14.md; do
+ cmp "$f" "$base/valcrest_spellcraft_work/$f"
+done
+cd ../Valcrest_Research_1.5/electrica
+python3 build.py
+for f in Valcrest_*.html; do cmp "$f" "$base/Valcrest_Research_1.5/electrica/$f"; done
+for t in test*.js; do node "$t"; done
+if [[ -n "${CHROME:-}" ]]; then python3 focus_test.py; fi
