@@ -156,3 +156,43 @@ test('W15b decision 46: complete design coverage with no runtime authorization',
  A.ok(d.schools.every(s=>s.designFinal&&s.leadMentorId&&!s.accessVerified));
  A.throws(()=>d.tasks[0].relatedEffectIds.push('fake'));
 });
+
+test('W15c: design projection is complete but only verified installed trials are executable',()=>{
+ const {projectCatalog}=require('./research-source'),d=research.designSnapshot();
+ const base={verified:true,catalogRevision:c.revision,designRevision:d.revision,installationRevision:'i1',trials:[]};
+ const empty=projectCatalog(base);
+ A.equal(empty.tasks.length,123);A.equal(empty.complete,false);A.equal(empty.verified,true);
+ A.equal(empty.tasks.filter(t=>t.status==='implemented').length,0);
+ A.equal(empty.tasks.filter(t=>t.status==='prototype').length,3);
+ const trials=[{taskId:'MEC-001',trial:'weigh',verified:true},{taskId:'OPT-001',trial:'mirror',verified:true},{taskId:'ELE-006',trial:'nodeRead',verified:true}];
+ const installed=projectCatalog({...base,trials});
+ A.equal(installed.tasks.filter(t=>t.status==='implemented').length,3);
+ A.equal(installed.tasks.filter(t=>t.status==='catalogued').length,120);
+ A.notEqual(empty.revision,installed.revision);A.deepEqual(installed,projectCatalog({...base,trials:[...trials].reverse()}));
+ for(const [id,effect] of [['MEC-001','006'],['OPT-001','pair:heiligeslicht:umlenkfeld'],['ELE-006','hexblitz']]){
+  const t=installed.tasks.find(t=>t.id===id);A.ok(t.effectIds.includes(effect));A.deepEqual(t.learningGoals,[id+'-goal']);
+ }
+ A.deepEqual(installed.tasks.find(t=>t.id==='ALC-001').effectIds,[]);
+ for(const bad of [{verified:false},{catalogRevision:'stale'},{designRevision:'stale'},{trials:[{taskId:'ALC-001',trial:'weigh',verified:true}]},{trials:[{...trials[0],trial:'mirror'}]},{trials:[trials[0],trials[0]]},{trials:[{...trials[0],verified:false}]}])
+  A.throws(()=>projectCatalog({...base,...bad}),/RESEARCH_(INSTALLATION|TRIAL_INSTALLATION)/);
+ A.throws(()=>installed.tasks[0].effectIds.push('fake'));
+});
+test('W16b: host-bound research trial allocation rejects stale or substituted assignments',async()=>{
+ const {createResearchSource}=require('./research-source'),d=research.designSnapshot();
+ const context={verified:true,ownerId:'hero',runId:'save1',epoch:1,catalogRevision:c.revision};
+ const installation={...context,designRevision:d.revision,installationRevision:'i1',trials:[{taskId:'MEC-001',trial:'weigh',verified:true}]};
+ let calls=0,patch={};
+ const source=createResearchSource({readInstallation:async()=>installation,allocateTrial:async(b,trial)=>{
+  calls++;return {verified:true,taskId:b.taskId,trial,researchCatalogRevision:b.researchCatalogRevision,stage:0,seed:9,...patch};
+ }});
+ const cat=await source.catalog(context),b={actorId:'hero',runId:'save1',epoch:1,catalogRevision:c.revision,researchCatalogRevision:cat.revision,taskId:'MEC-001',learningGoal:'MEC-001-goal',effectId:'006'};
+ A.deepEqual(await source.resolveTrial(b),{verified:true,taskId:'MEC-001',trial:'weigh',researchCatalogRevision:cat.revision,stage:0,seed:9});
+ A.equal(calls,1);
+ for(const bad of [{actorId:'foe'},{runId:'other'},{epoch:2},{catalogRevision:'stale'},{researchCatalogRevision:'stale'},{taskId:'OPT-001'},{learningGoal:'other'},{effectId:'015'}])
+  await A.rejects(source.resolveTrial({...b,...bad}),/RESEARCH_(SOURCE|INSTALLATION)_CONTEXT|DESIGN_TRIAL_UNAVAILABLE/);
+ A.equal(calls,1);
+ for(const invalid of [{verified:false},{trial:'mirror'},{taskId:'other'},{researchCatalogRevision:'other'},{stage:3},{seed:-1}]){
+  patch=invalid;await A.rejects(source.resolveTrial(b),/DESIGN_TRIAL_ALLOCATION/);
+ }
+ installation.trials=[];await A.rejects(source.resolveTrial(b),/DESIGN_TRIAL_UNAVAILABLE/);
+});
