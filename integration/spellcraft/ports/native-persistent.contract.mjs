@@ -140,6 +140,7 @@ test('critical replay checks actual effect inventory and marker again',()=>{
  g.C().persist.pop();
  A.throws(()=>connect(g,'exploit',{readCoverage:()=>({verified:false})}).api.transact(q),/NATIVE_EFFECT_COVERAGE_REQUIRED/);
  g.S().spellcraft.experimental.trial.revocation.decisionId='other';
+ A.equal(g.S().spellcraft.portReceipts[catalog.hash(['hero',q.requestId])].marker.decisionId,'stop');
  A.throws(()=>a.api.transact(q),/NATIVE_REVOCATION_UNCONFIRMED/);
  A.equal(a.saves(),1);A.equal(g.S().persist.revision,stored.persist.revision);
 });

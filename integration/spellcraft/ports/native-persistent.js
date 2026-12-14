@@ -117,7 +117,11 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
     prior.revision<=base.persist.revision&&matches(prior.revocationBinding,scope),'REQUEST_REUSED');
    if(prior.revision===base.persist.revision){
     requireCoverage(base,binding);
-    ok(same(entry.revocation,prior.marker)&&(!prior.critical||inventory(base,scope).length===0),'NATIVE_REVOCATION_UNCONFIRMED');
+    const reason={balance:'routine',exploit:'exploit','critical-error':'critical-bug'}[decision.reason];
+    ok(reason&&prior.marker?.decisionId===decision.decisionId&&prior.marker.reason===reason&&
+     prior.marker.critical===(decision.reason!=='balance')&&prior.critical===prior.marker.critical&&
+     prior.marker.paused===false&&prior.marker.epoch===base.spellcraft.revision&&
+     same(entry.revocation,prior.marker)&&(!prior.critical||inventory(base,scope).length===0),'NATIVE_REVOCATION_UNCONFIRMED');
    }
    // With a later native revision this is only the historical receipt.
    return {replayed:true,receipt:clone(prior),persistence:'existing-save'};
@@ -138,7 +142,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   const staged=prepared.plan.status==='cleanup-required'?project(base,prepared.plan):{save:clone(base),results:[]};
   const marker={critical,epoch:epoch+1,reason:prepared.order.reason,paused:false,decisionId:decision.decisionId};
   const receipt={kind:'revoke',digest,runId:binding.runId,revision:q.expectedRevision+1,critical,paused:false,
-   ended:staged.results.length,adjusted:0,status:'confirmed',revocationBinding:scope,marker};
+   ended:staged.results.length,adjusted:0,status:'confirmed',revocationBinding:scope,marker:clone(marker)};
   const after={...scope,verified:true,complete:true,requestId:q.requestId,saveRevision:receipt.revision,epoch,revoked:true,
    researchPreserved:same(staged.save.discovery,base.discovery),masteryPreserved:same(staged.save.spellcraft.progress,base.spellcraft.progress),
    rewardsGranted:false,effects:inventory(staged.save,scope)};
@@ -151,7 +155,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
    receipt.cleanupResults=staged.results;
   }
   const next=staged.save;
-  next.spellcraft.experimental[q.discoveryId].revocation=marker;
+  next.spellcraft.experimental[q.discoveryId].revocation=clone(marker);
   next.spellcraft.revision++;
   (next.spellcraft.portReceipts??={})[key]=receipt;
   ok(game.S()===live&&same(live,base)&&game.U()===u&&!u.busy&&!u.play&&!u.saveConflict,'STALE_NATIVE_SAVE');

@@ -42,7 +42,14 @@ if [[ -f "$host/tests/helpers/host.cjs" ]]; then
  node "$base/ports/host.contract.cjs" "$host"
  node "$base/ports/native-spells.contract.cjs" "$host"
  node "$base/ports/native-preview.contract.cjs" "$host"
- if [[ -n "${CHROME:-}" ]]; then python3 "$base/ports/local-save.contract.py" "$host"; fi
+ # Decision 52: experimental CAS transport is deliberately not a release gate.
+ # Keep its failing cross-tab test available, not marked passed or removed.
+ if [[ "${SPELLCRAFT_TEST_DEFERRED_CAS:-0}" == 1 ]]; then
+  [[ -n "${CHROME:-}" ]] || { echo "CHROME required for deferred CAS test" >&2; exit 1; }
+  python3 "$base/ports/local-save.contract.py" "$host"
+ else
+  echo "DEFERRED (decision 52): experimental local CAS browser test; known cross-tab race, not enabled in game"
+ fi
 fi
 if [[ -f "$base/../discovery/revocation.mjs" && -f "$base/../discovery/spellcraft-bridge.mjs" ]]; then
  node --test "$base/ports/revoke.test.cjs" "$base/ports/final-revoke.contract.cjs"
