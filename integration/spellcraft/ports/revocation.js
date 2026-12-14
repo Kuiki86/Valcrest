@@ -20,6 +20,12 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
    if(tag===key)rows.push({...provenance,origin:'experimental',active:true,bounded:int(remaining,1),
     instanceId:hash([slot,key,engineId,instance]),engineId,terminationOperationId:engineId+'.end'});
   }
+  for(const [store,kind] of [[s.nullzones,'nullzone'],[s.effects,'barrier'],[s.impulseFields,'impulseField']]){
+   for(const e of Object.values(store??{})){
+    if(e.originKey===key)ok(e.ownerId===ownerId,'CONTROL_ORIGIN_OWNER_MISMATCH');
+    add(e.originKey,kind,e.id,e.remaining);
+   }
+  }
   for(const e of Object.values(s.opticalFields??{})){
    if(e.originKey===key)ok(e.ownerId===ownerId,'OPTICAL_ORIGIN_OWNER_MISMATCH');
    add(e.originKey,'opticalField',e.id,e.remaining);
@@ -111,6 +117,9 @@ function terminate(s,key,requestId){
    const source=instance.kind==='transformation'?next.transformations[instance.ownerId]:
     instance.kind==='controlledConstruct'?next.controlledConstructs[instance.instanceId]:
     instance.kind==='astral'?next.astral[instance.instanceId]:
+    instance.kind==='nullzone'?next.nullzones[instance.instanceId]:
+    instance.kind==='barrier'?next.effects[instance.instanceId]:
+    instance.kind==='impulseField'?next.impulseFields[instance.instanceId]:
     instance.kind==='opticalField'?next.opticalFields[instance.instanceId]:
     instance.kind==='stasis'?next.temporal.active[instance.instanceId]:
     instance.kind==='gravityField'?next.gravityFields[instance.instanceId]:
