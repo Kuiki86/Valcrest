@@ -451,6 +451,14 @@ test('W15c/W16b: actual design task identities pass through original Discovery l
   else if(taskId==='ELE-006'){A.ok(Number.isInteger(puzzle.prompt.all));A.ok(puzzle.prompt.all>puzzle.prompt.lamp);}
   else A.deepEqual(puzzle.prompt,expected);
   A.equal(Object.hasOwn(puzzle,'answer'),false);A.equal(Object.hasOwn(puzzle,'seed'),false);
+  // Discovery uses qualified fusion IDs. Syntax alone cannot grant access:
+  // the exact effect must still be a member of this installed task.
+  for(const effectId of ['pair:unknown:unknown','constructor','__proto__','bad id','pair:'+ 'x'.repeat(124),null]){
+   await A.rejects(source.resolveTrial({...attempt,effectId}),/DESIGN_TRIAL_BINDING|DESIGN_TRIAL_UNAVAILABLE/);
+  }
+  const foreignEffect=taskId==='MEC-001'?'pair:heiligeslicht:umlenkfeld':'006';
+  if(!catalog.tasks.find(t=>t.id===taskId).effectIds.includes(foreignEffect))
+   await A.rejects(source.resolveTrial({...attempt,effectId:foreignEffect}),/DESIGN_TRIAL_UNAVAILABLE/);
  }
  A.equal(allocated,3);A.equal(committed,3);
 });

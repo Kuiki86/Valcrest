@@ -48,7 +48,8 @@ function createResearchSource({readInstallation,allocateTrial}){
  }
  async function resolveTrial(binding){
   binding=structuredClone(binding);
-  ok(binding&&id(binding.actorId)&&id(binding.runId)&&int(binding.epoch)&&id(binding.taskId)&&id(binding.learningGoal)&&id(binding.effectId),'DESIGN_TRIAL_BINDING');
+  ok(binding&&id(binding.actorId)&&id(binding.runId)&&int(binding.epoch)&&id(binding.taskId)&&id(binding.learningGoal)&&
+   typeof binding.effectId==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(binding.effectId),'DESIGN_TRIAL_BINDING');
   const x=await catalog({verified:true,ownerId:binding.actorId,runId:binding.runId,epoch:binding.epoch,catalogRevision:binding.catalogRevision});
   const t=x.tasks.find(t=>t.id===binding.taskId);
   ok(binding.researchCatalogRevision===x.revision&&t?.status==='implemented'&&
