@@ -51,7 +51,13 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
    if(e.originKey===key)ok(e.sourceId===ownerId,'ACOUSTIC_ORIGIN_OWNER_MISMATCH');
    add(e.originKey,'acousticStatus',[target,e.castId],e.remaining);
   }
-  for(const [store,kind] of [['transformations','transformation'],['controlledConstructs','controlledConstruct'],['astral','astral'],['imperatives','imperative'],['sealRunes','seal']]){
+  for(const [store,kind] of [['wardRunes','ward'],['sealRunes','seal']]){
+   for(const e of Object.values(s[store]??{})){
+    if(e.originKey===key)ok(e.ownerId===ownerId,'RUNE_ORIGIN_OWNER_MISMATCH');
+    add(e.originKey,kind,e.id,undefined);
+   }
+  }
+  for(const [store,kind] of [['transformations','transformation'],['controlledConstructs','controlledConstruct'],['astral','astral'],['imperatives','imperative']]){
    for(const e of Object.values(s[store]??{}))add(e.originKey,kind,e.id,kind==='imperative'?1:e.remaining);
   }
   for(const o of Object.values(s.structures??{})){
@@ -163,12 +169,13 @@ function apply(save,actorId,q,ctx,discovery,receipt){
   for(const slot of modes){
    if(!save[slot]||!inventory({[slot]:save[slot]},decision).length)continue;
    const sourceKey=originKey(decision);
-   for(const rune of Object.values(save[slot].sealRunes??{})){
+   for(const rune of [...Object.values(save[slot].sealRunes??{}),...Object.values(save[slot].wardRunes??{})]){
     if(rune.originKey!==sourceKey)continue;
+    ok(rune.mineId==null,'PERSONAL_MINE_REVIEW');
     const release=require('../valcrest_spellcraft_work/rune_permission').remove(save[slot],{
      id:hash([q.requestId,rune.id]).slice(0,48),expectedRevision:save[slot].revision,
      effectId:rune.id,actorId,reason:'released',hostCheck:{authorized:true}});
-    ok(release.ok&&!release.replayed,release.code||'SEAL_RELEASE_FAILED');
+    ok(release.ok&&!release.replayed,release.code||'RUNE_RELEASE_FAILED');
     save[slot]=release.state;result.ended++;
    }
    if(!inventory({[slot]:save[slot]},decision).length)continue;
