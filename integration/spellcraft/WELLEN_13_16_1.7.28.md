@@ -45,3 +45,7 @@ Fünf Aurafusionen I–IV isoliert geprüft; 31/65 Profile, 34 offen. 273/273 Po
 ## Fortschreibung W13k (14.12.2026)
 
 Sphärenwanderung und Sphärensprung I–IV isoliert geprüft, 33/65 Profile, 32 offen. 281/281 Porttests und separat 132/132 D04-Tests. Kritischer Widerruf endet bei laufender Astralprojektion; abgeschlossene Ortsänderung bleibt bestehen. Entscheidung 37. Native Welt-/Vertikalprojektion, Astralaktionen und Hostgesamtprüfung offen, keine Freigabe. Weiter mit Zeit, Gravitation und Magnetismus.
+
+## Fortschreibung W13l (14.12.2026)
+
+Stasis, Gravitationsfeld und Polaritätsfeld I–IV isoliert geprüft; 36/65 Profile, 29 offen. 293/293 Porttests, separat 144/144 D04-Tests. Herkunftsgenaue Entfernung laufender Felder, bereits ausgeführte Bewegungen und Verbrauchssperren bleiben erhalten. Entscheidung 38. Native Scheduler-/Vertikal-/Entwaffnungsintegration und kreuzachsige Gravitationsregel offen. Alle bleiben previewOnly. Weiter mit Optik und Strukturwirkungen.
