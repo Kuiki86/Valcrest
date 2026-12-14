@@ -705,6 +705,36 @@ function observeArenaTick(before,after,{slot='combat'}={}){
  n.spellcraftArena=clone(next);n.spellcraftArenaGuards=clone(guards);
  return {tracked:next.length,review:guards.length,events:clone(result.events)};
 }
+// Single adapter for the exact gCombat2Tick boundary: native weather apply,
+// drift, then reaction tick. Intermediate replays are isolated and never
+// written to the game. Commit metadata only after the actual final arena
+// and terrain are verified, without re-running damage or game actions.
+function observeArenaRound(before,after,{slot='combat'}={}){
+ ok(slots.includes(slot),'NATIVE_ARENA_ROUND_CONTEXT');
+ const c=before[slot],n=after[slot],a=c?.g?.combat2,b=n?.g?.combat2;
+ ok(a&&b&&before.persist?.run_id===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
+  same(arenaRows(c),arenaRows(n))&&same(arenaGuards(c),arenaGuards(n))&&
+  same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_ARENA_ROUND_CONTEXT');
+ const W=require('../../../data/combat-weather.js'),B=require('../../../data/combat-reaction-bridge.js');
+ let stage=clone(before);
+ for(const kind of ['apply','drift']){
+  const next=clone(stage),arena=next[slot].g.combat2;
+  next[slot].g.combat2=W[kind](arena,arena.weather);
+  observeArenaWeather(stage,next,kind,{slot});stage=next;
+ }
+ const next=clone(stage);
+ next[slot].g.combat2=B.tick(next[slot].g.combat2).arena;
+ next[slot].g.t=clone(next[slot].g.combat2.terrain);
+ ok(same(next[slot].g.combat2,b)&&same(next[slot].g.t,n.g.t),'NATIVE_ARENA_ROUND_RESULT');
+ const result=observeArenaTick(stage,next,{slot});
+ const candidate=clone(after);
+ candidate[slot].spellcraftArena=clone(arenaRows(next[slot]));
+ candidate[slot].spellcraftArenaGuards=clone(arenaGuards(next[slot]));
+ all(candidate);
+ n.spellcraftArena=clone(candidate[slot].spellcraftArena);
+ n.spellcraftArenaGuards=clone(candidate[slot].spellcraftArenaGuards);
+ return result;
+}
 function removeArena(c,ids){
  if(arenaGuards(c).some(g=>ids.has(g.tag.instanceId)))throw Error('NATIVE_SHARED_ALLOCATION_REVIEW');
  if(c.spellcraftArena===undefined)return;
@@ -919,11 +949,20 @@ function bind(before,after,scope,requestId,legacy){
 // Bind its *observed* children to the exact consumed row/tick, never to a
 // new cast request. The host supplies the exact per-row execution boundary;
 // no routine continuation after a critical or paused marker.
+// Preflight at the native row execution boundary, before any cost/damage.
+// This grants no new cast and is not a substitute for host authorization.
+function assertDeferredContinuationAllowed(save,parentId){
+ const p=all(save).find(x=>x.origin.instanceId===parentId);
+ ok(p&&p.slot==='combat'&&stores.includes(p.store),'NATIVE_CONTINUATION_PARENT');
+ const scope=scopeOf(p.origin),entry=save.spellcraft?.experimental?.[scope.discoveryId];
+ ok(entry&&matches({...entry,discoveryId:scope.discoveryId},scope)&&!entry.revocation?.critical&&!entry.revocation?.paused,'PERSONAL_ACCESS_REVOKED');
+ return clone(p.origin);
+}
 function observeDeferredContinuation(before,after,parentId,steps=[]){
  ok(Array.isArray(steps)&&before.combat&&after.combat&&before.persist?.run_id===after.persist?.run_id&&
   before.persist.revision===after.persist.revision&&same(before.suspendedCombat,after.suspendedCombat),'NATIVE_CONTINUATION_CONTEXT');
+ assertDeferredContinuationAllowed(before,parentId);
  const known=all(before),p=known.find(x=>x.origin.instanceId===parentId);
- ok(p&&p.slot==='combat'&&stores.includes(p.store),'NATIVE_CONTINUATION_PARENT');
  const scope=scopeOf(p.origin),a=before.spellcraft?.experimental?.[scope.discoveryId],b=after.spellcraft?.experimental?.[scope.discoveryId];
  ok(a&&b&&same(a,b)&&matches({...a,discoveryId:scope.discoveryId},scope)&&!a.revocation?.critical&&!a.revocation?.paused,'PERSONAL_ACCESS_REVOKED');
  const staged=clone(after),added=[];
@@ -1182,4 +1221,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,observeDeferredContinuation,observeArenaEffect,observeArenaWeather,observeArenaTick,observeWorldHealth,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,assertDeferredContinuationAllowed,observeDeferredContinuation,observeArenaEffect,observeArenaWeather,observeArenaTick,observeArenaRound,observeWorldHealth,inventory,project,createLocalPersistentRevocation};

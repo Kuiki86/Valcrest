@@ -1004,3 +1004,31 @@ test('native tick mismatch cannot discard tracked provenance',()=>{
  c.g.combat2.zones[0].duration++;
  const after=cp(s);A.throws(()=>port.observeArenaTick(before,s),/NATIVE_ARENA_TICK_RESULT/);A.deepEqual(s,after);
 });
+
+test('actual native gCombat2Tick composes storm drift and countdown in one atomic observer',()=>{
+ const x=stormFixture(),{s,c,g}=x,a=c.g.combat2;
+ a.tiles.find(t=>t.x===3&&t.y===1).blocked=true;
+ a.zones=[{x:2,y:1,type:'smoke',duration:2}];
+ let b=cp(s);a.zones.push({x:1,y:1,type:'smoke',duration:3});
+ port.observeArenaEffect(b,s,{kind:'zone',type:'smoke',x:1,y:1},{kind:'max',amount:3,scope,requestId:'smoke'});
+ b=cp(s);g.gCombat2Tick();const t=port.observeArenaRound(b,s);
+ A.equal(t.tracked,1);A.equal(t.review,0);A.deepEqual(c.g.combat2.zones,[{x:2,y:1,type:'smoke',duration:2}]);
+ const r=arenaCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,2);A.deepEqual(c.g.combat2.zones,[{x:2,y:1,type:'smoke',duration:1}]);
+});
+test('actual native gCombat2Tick rejects tampered final terrain without partial metadata commit',()=>{
+ const x=arenaFixture(),{s,c,g}=x;let b=cp(s);
+ g.gCombat2Reaction('wasser',[{x:1,y:1}]);
+ port.observeArenaEffect(b,s,{kind:'zone',type:'wet',x:1,y:1},{kind:'max',amount:2,scope,requestId:'wet'});
+ b=cp(s);g.gCombat2Tick();c.g.t['0,0']='deckung';
+ const after=cp(s);A.throws(()=>port.observeArenaRound(b,s),/NATIVE_ARENA_ROUND_RESULT/);A.deepEqual(s,after);
+});
+test('native continuation preflight rejects paused/critical parent before original tick can damage',()=>{
+ const x=fixture(),{s,g,c}=x;
+ A.equal(port.assertDeferredContinuationAllowed(s,x.tag.instanceId).instanceId,x.tag.instanceId);
+ covered(g,'balance').api.transact(request(g));
+ A.equal(port.assertDeferredContinuationAllowed(s,x.tag.instanceId).instanceId,x.tag.instanceId);
+ s.spellcraft.experimental.trial.revocation.paused=true;const b=cp(s);
+ A.throws(()=>{port.assertDeferredContinuationAllowed(s,x.tag.instanceId);g.tickPersist(c.persist[1]);},/PERSONAL_ACCESS_REVOKED/);
+ A.deepEqual(s,b);
+});
