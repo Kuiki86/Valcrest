@@ -99,15 +99,14 @@ test('routine may escalate without a second effect cost or reward',()=>{
  A.equal(port.inventory(g.S(),scope).length,0);A.deepEqual(g.S().hero,before.hero);A.equal(g.S().persist.revision,before.persist.revision+2);
 });
 
-test('T1b uses actual old save()/flush()/loadSave() on existing slot; replay after readback',async()=>{
+for(const slot of [1,2,3])test('T1b old save()/flush()/loadSave() slot '+slot+'; replay after readback',async()=>{
  const x=fixture(),data=new Map(),storage={
   getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)
  };
  const g=reload(x.s,storage),s=g.S(),q=request(g),before=cp(s);
- g.U().slot=2;
- data.set(g.lkey(1),'unrelated-slot');
- data.set(g.lkey(2),JSON.stringify(s));
- g.vcSaveBaseline(g.lkey(2),true);
+ g.U().slot=slot;
+ for(const n of [1,2,3])data.set(g.lkey(n),n===slot?JSON.stringify(s):'unrelated-slot-'+n);
+ g.vcSaveBaseline(g.lkey(slot),true);
  // The existing native newGame/migrate path may create legacy backup keys.
  // Freeze the actual pre-transaction storage, not an invented key whitelist.
  const originalStorage=new Map(data);
@@ -115,9 +114,9 @@ test('T1b uses actual old save()/flush()/loadSave() on existing slot; replay aft
   resolveDecision:(state,req,b)=>({...scope,confirmed:true,decisionId:req.requestId,requestId:req.requestId,runId:b.runId,reason:'exploit'}),
   readCoverage:(state,b)=>({verified:true,complete:true,nativePersistentOnly:true,binding:b})});
  const r=a.transact(q);
- A.equal(JSON.parse(data.get(g.lkey(2))).persist.revision,before.persist.revision);
+ A.equal(JSON.parse(data.get(g.lkey(slot))).persist.revision,before.persist.revision);
  await g.flush();
- const persisted=JSON.parse(await g.loadSave(2));
+ const persisted=JSON.parse(await g.loadSave(slot));
  A.equal(persisted.persist.revision,r.receipt.revision);
  A.equal(persisted.spellcraft.experimental.trial.revocation.critical,true);
  A.deepEqual(persisted.spellcraft.portReceipts[catalog.hash(['hero',q.requestId])],r.receipt);
@@ -126,8 +125,7 @@ test('T1b uses actual old save()/flush()/loadSave() on existing slot; replay aft
  A.equal(persisted.hero.xp,before.hero.xp);
  A.equal(persisted.hero.mana,before.hero.mana);
  A.deepEqual([...data.keys()].sort(),[...originalStorage.keys()].sort());
- for(const [k,v] of originalStorage)if(k!==g.lkey(2))A.equal(data.get(k),v,k);
- A.equal(data.get(g.lkey(1)),'unrelated-slot');
+ for(const [k,v] of originalStorage)if(k!==g.lkey(slot))A.equal(data.get(k),v,k);
  const restored=reload(persisted,storage),b=connect(restored,'exploit');
  A.ok(b.api.transact(q).replayed);A.equal(b.saves(),0);
 });
@@ -154,4 +152,34 @@ test('native termination plan cannot be changed or replayed on another revision'
  A.deepEqual(s,before);
  const result=port.project(s,plan);A.equal(result.results.length,1);A.equal(port.inventory(result.save,scope).length,0);
  A.deepEqual(s,before);
+});
+
+for(const failure of ['fork','quota'])test('old flush refuses '+failure+'; no durable receipt falsely created',async()=>{
+ const x=fixture(),data=new Map();let rejectWrites=false;
+ const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>{if(rejectWrites)throw Error('quota');data.set(k,String(v));},removeItem:k=>data.delete(k)};
+ const g=reload(x.s,storage),s=g.S(),q=request(g),before=cp(s);
+ g.U().slot=3;
+ const key=g.lkey(3);
+ data.set(key,JSON.stringify(before));g.vcSaveBaseline(key,true);
+ const a=port.createLocalPersistentRevocation({game:{...g,save:g.saveOriginal},discovery,
+  resolveDecision:(state,req,b)=>({...scope,confirmed:true,decisionId:req.requestId,requestId:req.requestId,runId:b.runId,reason:'exploit'}),
+  readCoverage:(state,b)=>({verified:true,complete:true,nativePersistentOnly:true,binding:b})});
+ const r=a.transact(q);
+ A.equal(r.persistence,'existing-save-scheduled');A.equal(s.persist.revision,before.persist.revision+1);
+ if(failure==='fork'){
+  const newer=cp(before);newer.hero.name='Other checkpoint';
+  data.set(key,JSON.stringify(newer)); // same revision, divergent history
+ }else rejectWrites=true;
+ const preserved=data.get(key);
+ await g.flush();
+ A.equal(data.get(key),preserved); // legacy native guard or quota failure
+ const loaded=JSON.parse(await g.loadSave(3));
+ A.equal(loaded.persist.revision,before.persist.revision);
+ A.equal(loaded.spellcraft.portReceipts?.[catalog.hash(['hero',q.requestId])],undefined);
+ A.equal(port.inventory(loaded,scope).length,1);
+ if(failure==='fork'){
+  A.ok(g.U().saveConflict);
+  A.throws(()=>a.transact(q),/NATIVE_REVOCATION_CONTEXT/);
+ }else A.equal(g.U().saveConflict,undefined);
+ rejectWrites=false;
 });
