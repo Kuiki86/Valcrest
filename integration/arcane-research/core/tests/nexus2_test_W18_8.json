@@ -1,0 +1,33 @@
+{
+  "cases": 205,
+  "enumerated": 1124129,
+  "multiple": 57,
+  "invalid": 820,
+  "aspectCoverage": 58,
+  "fieldTypes": [
+    "anchor",
+    "blocked",
+    "bridge",
+    "fault",
+    "filter",
+    "fixed",
+    "free",
+    "junction",
+    "source",
+    "target"
+  ],
+  "relations": 78,
+  "counts": {
+    "Wissenspfad": 25,
+    "Wissensnetz": 20,
+    "Aspektvervollständigung": 25,
+    "Stabilisierung": 20,
+    "Aspektbudget": 20,
+    "Fehlerdiagnose": 20,
+    "Kausalkette": 20,
+    "Kreislauf": 20,
+    "Runenkonstruktion": 20,
+    "Meisterkonstruktion": 15
+  },
+  "status": "PASS"
+}

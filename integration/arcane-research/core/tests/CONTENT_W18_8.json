@@ -1,0 +1,16 @@
+{
+  "lessons": 123,
+  "levels": {
+    "1": 26,
+    "2": 30,
+    "3": 29,
+    "4": 25,
+    "5": 13
+  },
+  "uniqueIntroductions": 123,
+  "lectureParagraphs": 369,
+  "hints": 369,
+  "foundationWithoutEffect": 53,
+  "assetPlanningRecords": 231,
+  "status": "PASS"
+}

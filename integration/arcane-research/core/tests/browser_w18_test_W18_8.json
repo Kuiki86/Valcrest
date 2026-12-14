@@ -1,0 +1,202 @@
+[
+  {
+    "type": 0,
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "type": 1,
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "type": 2,
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "type": 3,
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "type": 4,
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "type": 5,
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "type": 6,
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "type": 7,
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "type": 8,
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "type": 9,
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "type": "undo/touch/zoom",
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "task": "OPT-002",
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "task": "OPT-014",
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "task": "MEC-014",
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "task": "MEC-015",
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "task": "ELE-005",
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "task": "ELE-008",
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "task": "ELE-016",
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "construction": "optics",
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "construction": "circuit",
+    "width": 385,
+    "status": "PASS"
+  },
+  {
+    "type": 0,
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "type": 1,
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "type": 2,
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "type": 3,
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "type": 4,
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "type": 5,
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "type": 6,
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "type": 7,
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "type": 8,
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "type": 9,
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "type": "undo/touch/zoom",
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "task": "OPT-002",
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "task": "OPT-014",
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "task": "MEC-014",
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "task": "MEC-015",
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "task": "ELE-005",
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "task": "ELE-008",
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "task": "ELE-016",
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "construction": "optics",
+    "width": 1280,
+    "status": "PASS"
+  },
+  {
+    "construction": "circuit",
+    "width": 1280,
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "cases": 9,
+  "scope": "Historical scalar contract vectors; live host installation and save binding not exercised",
+  "rows": [
+    {
+      "id": "MEC-001",
+      "stage": 1,
+      "seed": 0,
+      "actual": [
+        3,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "MEC-001",
+      "stage": 0,
+      "seed": 1,
+      "actual": [
+        2,
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "MEC-001",
+      "stage": 2,
+      "seed": 3,
+      "actual": [
+        2,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "OPT-001",
+      "stage": 1,
+      "seed": 0,
+      "actual": [
+        -30,
+        5
+      ]
+    },
+    {
+      "id": "OPT-001",
+      "stage": 0,
+      "seed": 1,
+      "actual": [
+        -90,
+        3
+      ]
+    },
+    {
+      "id": "OPT-001",
+      "stage": 2,
+      "seed": 3,
+      "actual": [
+        -120,
+        2
+      ]
+    },
+    {
+      "id": "ELE-006",
+      "stage": 1,
+      "seed": 0,
+      "actual": [
+        8,
+        6,
+        2
+      ]
+    },
+    {
+      "id": "ELE-006",
+      "stage": 0,
+      "seed": 1,
+      "actual": [
+        9,
+        6,
+        3
+      ]
+    },
+    {
+      "id": "ELE-006",
+      "stage": 2,
+      "seed": 3,
+      "actual": [
+        12,
+        6,
+        6
+      ]
+    }
+  ],
+  "status": "PASS"
+}
