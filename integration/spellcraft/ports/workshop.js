@@ -85,4 +85,45 @@ function createSubmission({authenticate,loadAttempt,commitSubmission}){
   return {attemptId:q.attemptId,status:success?'completed':'incorrect',retryAllowed:receipt.retryAllowed};
  };
 }
-module.exports={createWorkshop,createSubmission};
+
+// Design-bound facade: both launch and completion use the original Discovery
+// services and the existing Spellcraft solver. No secondary submission/XP path.
+function createDesignWorkshop({discovery,authenticate,load,readInstallation,allocateTrial,commitLaunch,loadAttempt,completeExisting}){
+ ok([authenticate,load,readInstallation,allocateTrial,commitLaunch,loadAttempt,completeExisting].every(f=>typeof f==='function')&&
+  typeof discovery?.createResearchCompletionService==='function','DESIGN_WORKSHOP_PORTS');
+ const source=require('./research-source').createResearchSource({readInstallation,allocateTrial});
+ async function withCatalogue(actor,current){
+  ok(current?.context?.verified===true&&current.context.ownerId===actor.actorId,'DESIGN_WORKSHOP_CONTEXT');
+  const catalogue=await source.catalog(current.context);
+  ok(!current.catalog||current.catalog.revision===catalogue.revision,'DESIGN_WORKSHOP_CATALOGUE');
+  return {...current,catalog:catalogue};
+ }
+ const existing=createWorkshop({discovery,authenticate,load:async(actor,q)=>withCatalogue(actor,await load(actor,q)),
+  resolveTrial:source.resolveTrial,commitLaunch});
+ // Scope persisted receipts beyond the baseline Discovery transport contract.
+ const scope=['epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
+ function checkReceipt(r,a){
+  ok(r?.verified===true&&r.ownerId===a.actorId&&r.runId===a.runId&&r.attemptId===a.attemptId&&
+   scope.every(k=>r[k]===a[k]),'DESIGN_COMPLETION_SCOPE');
+ }
+ const complete=discovery.createResearchCompletionService({authenticate,trials,verifyCompletion:researchEvidence,
+  loadAttempt:async(actor,q)=>{
+   const current=await withCatalogue(actor,await loadAttempt(actor,q)),a=current.attempt;
+   const t=current.catalog.tasks.find(t=>t.id===a?.taskId);
+   ok(a?.verified===true&&a.attemptId===q.attemptId&&a.actorId===actor.actorId&&a.runId===current.context.runId&&
+    a.epoch===current.context.epoch&&a.catalogRevision===revision&&a.researchCatalogRevision===current.catalog.revision&&
+    a.discoveryId===current.state?.id&&a.discoveryRevision===current.state?.revision&&current.state.ownerId===actor.actorId&&
+    t?.status==='implemented'&&t.trial===a.trial&&t.learningGoals.includes(a.learningGoal)&&t.effectIds.includes(a.effectId),'DESIGN_COMPLETION_ATTEMPT');
+   if(current.priorReceipt)checkReceipt(current.priorReceipt,a);
+   return current;
+  },
+  completeExisting:async(session,order,validate)=>{
+   // The existing host owns the single CAS and must persist the exact scoped
+   // receipt with its effect. The original service validates the result/record.
+   const result=await completeExisting(session,structuredClone(order),validate);
+   if(result?.committed===true)checkReceipt(result.receipt,order);
+   return result;
+  }});
+ return Object.freeze({launch:existing.launch,evidence:existing.evidence,complete});
+}
+module.exports={createWorkshop,createSubmission,createDesignWorkshop};
