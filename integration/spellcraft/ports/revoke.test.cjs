@@ -196,3 +196,41 @@ test('ordinary boost revocation preserves natural duration',async()=>{
  round(x);A.equal(x.save.combat.strengthening.foe.remaining,1);
  round(x);A.ok(!x.save.combat.strengthening.foe);
 });
+for(const [key,store] of [
+ ['pair:002:009','sealRunes'],['pair:001:010','controlledConstructs'],['pair:009:011','astral'],
+ ['pair:018:hast','imperatives'],['pair:006:012','strengthening'],
+ ['pair:009:015','decayRune'],['pair:016:zeitschleife','preservation']
+])test('critical withdrawal after reload only ends '+store,async()=>{
+ const x=active(key),api=createHost(services(x)),s=x.save.combat;
+ const before=structuredClone(s),q=revoke(x,'exploit');
+ A.equal(x.revocation.inventory.effects.length,1);
+ const result=await api.transact('hero',q);
+ A.equal(result.receipt.ended,1);
+ const after=x.save.combat;
+ A.equal(after.actors.hero.mana,before.actors.hero.mana);
+ A.equal(after.actors.hero.actions,before.actors.hero.actions);
+ if(s.structures){
+  A.ok(!after.structures.box[store]);A.equal(after.structures.box.points,before.structures.box.points);
+  round(x);A.equal(x.save.combat.structures.box.points,before.structures.box.points);
+ }else A.equal(Object.keys(after[store]).length,0);
+ if(store==='astral')A.deepEqual(after.sealRunes,before.sealRunes);
+ if(store==='strengthening')A.deepEqual(after.controlledConstructs,before.controlledConstructs);
+ if(store==='imperatives')A.deepEqual(after.imperativeImmunity,before.imperativeImmunity);
+ A.ok((await api.transact('hero',q)).replayed);
+});
+test('routine withdrawal of a permanent seal needs review',async()=>{
+ const x=active('pair:009:zeitriss'),q=revoke(x,'routine');
+ A.equal(x.revocation.inventory.effects[0].bounded,false);
+ const y=await createHost(services(x)).transact('hero',q);
+ A.equal(y.receipt.status,'review-required');
+ A.equal(y.receipt.paused,true);
+ A.ok(x.save.combat.sealRunes['rune-cast1']);
+});
+test('original constructs also use the existing termination path',async()=>{
+ for(const id of ['006','008','010','pair:008:trugbild','pair:010:funke']){
+  const x=active(id),q=revoke(x,'security');
+  const r=await createHost(services(x)).transact('hero',q);
+  A.equal(r.receipt.ended,1);
+  A.deepEqual(x.save.combat.controlledConstructs,{});
+ }
+});

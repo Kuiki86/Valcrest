@@ -64,4 +64,15 @@ function tick(s,emit){
    u.applyDamage(s,o,r.raw,r.loss,emit,{cause:'disintegration',magical:true});
  }
 }
-module.exports={cast,tick};
+// Withdraw only pending contributions. Damage and repairs already applied remain.
+function withdraw(s,key){
+ ok(typeof key==='string'&&key.length>0,'ORIGIN_REQUIRED');
+ let ended=0;
+ for(const o of Object.values(s.structures??{})){
+  for(const field of ['decayRune','preservation'])if(o[field]?.originKey===key){
+   delete o[field];ended++;
+  }
+ }
+ return ended;
+}
+module.exports={cast,tick,withdraw};

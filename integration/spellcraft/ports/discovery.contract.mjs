@@ -29,6 +29,8 @@ function samples(key){
   if(scenario==='resistance'){
    const p=c.operation(key);
    if(p.effect==='corrosion')fix.state.equipment.mail.material='resistant';
+   else if(p.family==='command')fix.action.commandCheck.resisted=true;
+   else if(p.form)fix.action.allocations[0].resolved=1;
    else if(fix.binding.profile.target==='structure')fix.action.resolved=4;
    else fix.state.actors.foe.resistances[p.element]=50;
   }
@@ -148,7 +150,7 @@ test('26a / full typed catalog with actual Discovery planning and assessment',()
   A.equal(result.report.status,blocked?'incomplete':'passed',p.id+' '+JSON.stringify(result.receipts.filter(x=>x.status==='fail')));
   A.ok(result.receipts.every(x=>x.status!=='fail'));
  }
- A.equal(partial.length,9);
+ A.equal(partial.length,15);
 });
 test('26a / no automatic exemptions for unknown operations or new Discovery scenarios',()=>{
  A.throws(()=>scenarioPort.requirements('unknown'));

@@ -22,6 +22,13 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
   }
   for(const [actor,a] of Object.entries(s.actors))if(a.elementShield)
    add(a.elementShield.originKey,'shield',[actor,a.elementShield.id],a.elementShield.remaining);
+  for(const [store,kind] of [['controlledConstructs','controlledConstruct'],['astral','astral'],['imperatives','imperative'],['sealRunes','seal']]){
+   for(const e of Object.values(s[store]??{}))add(e.originKey,kind,e.id,kind==='imperative'?1:e.remaining);
+  }
+  for(const o of Object.values(s.structures??{})){
+   if(o.preservation)add(o.preservation.originKey,'preservation',o.id,o.preservation.remaining);
+   if(o.decayRune)add(o.decayRune.originKey,'decayRune',o.id,1);
+  }
   for(const e of Object.values(s.strengthening??{}))add(e.originKey,'strengthening',[e.targetId,e.id],e.remaining);
   for(const g of Object.values(s.summons??{}))add(g.originKey,'summon',g.id,g.remaining);
   for(const [target,statuses] of Object.entries(s.creatureStatuses??{}))
@@ -43,7 +50,12 @@ function terminate(s,key,requestId){
   const before=life.list(next);
   for(const instance of before){
    const actor=next.actors[instance.ownerId];
-   if(instance.kind==='strengthening'&&next.strengthening[instance.recipientId]?.originKey===key){
+   const source=instance.kind==='controlledConstruct'?next.controlledConstructs[instance.instanceId]:
+    instance.kind==='astral'?next.astral[instance.instanceId]:
+    instance.kind==='imperative'?next.imperatives[instance.recipientId]:null;
+   if(source?.originKey===key){
+    life.end(next,instance,'revoked',emit);ended++;
+   }else if(instance.kind==='strengthening'&&next.strengthening[instance.recipientId]?.originKey===key){
     life.end(next,instance,'revoked',emit);ended++;
    }else if(instance.kind==='summon'&&next.summons[instance.instanceId].originKey===key){
     life.end(next,instance,'revoked',emit);ended++;
@@ -51,6 +63,7 @@ function terminate(s,key,requestId){
     life.end(next,instance,'revoked',emit);ended++;
    }
   }
+  ended+=require('../valcrest_spellcraft_work/fusion_structure').withdraw(next,key);
   for(const [target,rows] of Object.entries(next.creatureStatuses??{})){
    for(const [name,e] of Object.entries(rows)){
     if(e.originKey!==key)continue;
@@ -104,12 +117,22 @@ function apply(save,actorId,q,ctx,discovery,receipt){
   provenanceVerified:order.provenanceVerified,adapterCoverageVerified:order.adapterCoverageVerified};
  const prepared=valid?discovery.prepareSpellcraftRevocation({decision,snapshot,context}):null;
  const plan=prepared?.plan;
- const paused=!plan||plan.actions.some(a=>!rows.some(r=>r.instanceId===a.instanceId));
+ const paused=!plan||plan.status==='review-required'||plan.actions.some(a=>!rows.some(r=>r.instanceId===a.instanceId));
  const result={critical:urgent,ended:0,adjusted:0,paused,status:paused?'review-required':plan.status};
  if(!paused&&plan.status==='cleanup-required'){
   for(const slot of modes){
    if(!save[slot]||!inventory({[slot]:save[slot]},decision).length)continue;
-   const x=terminate(save[slot],originKey(decision),q.requestId);
+   const sourceKey=originKey(decision);
+   for(const rune of Object.values(save[slot].sealRunes??{})){
+    if(rune.originKey!==sourceKey)continue;
+    const release=require('../valcrest_spellcraft_work/rune_permission').remove(save[slot],{
+     id:hash([q.requestId,rune.id]).slice(0,48),expectedRevision:save[slot].revision,
+     effectId:rune.id,actorId,reason:'released',hostCheck:{authorized:true}});
+    ok(release.ok&&!release.replayed,release.code||'SEAL_RELEASE_FAILED');
+    save[slot]=release.state;result.ended++;
+   }
+   if(!inventory({[slot]:save[slot]},decision).length)continue;
+   const x=terminate(save[slot],sourceKey,q.requestId);
    ok(x.ok&&!x.replayed,x.code||'REPEATED_REVOCATION');
    save[slot]=x.state;
    result.ended+=x.receipt.ended;result.adjusted+=x.receipt.adjusted;

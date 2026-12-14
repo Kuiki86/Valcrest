@@ -6,7 +6,7 @@ const {fixture,hostContext,services,effect,plan}=require('./fixtures.cjs');
 const q={kind:'migrate',requestId:'req',expectedRevision:7,discoveryId:'trial'};
 test('current immutable 207-entry catalog, distinct roles and assets',()=>{
  const s=c.spellSnapshot();
- A.equal(s.entries.length,207);A.equal(s.entries.filter(x=>x.draft).length,47);
+ A.equal(s.entries.length,207);A.equal(s.entries.filter(x=>x.draft).length,87);
  A.equal(s.complete,false);A.throws(()=>s.entries.pop());
  A.equal(c.snapshot().schools.length,25);A.equal(c.snapshot().disciplines.length,8);
  A.equal(c.combatSnapshot().specials.length,11);
@@ -92,10 +92,10 @@ test('no cross-profile simulation report or migration in active combat',async()=
 test('every typed effect runs through the same casting entry and retains its exact ID',()=>{
  const rows=c.spellSnapshot().entries.filter(p=>p.draft);
  for(const p of rows){
-  const scenario=['allies','subjects'].includes(p.draft.profile.target)?'group':'single-target';
+  const scenario=['allies','subjects','structures'].includes(p.draft.profile.target)?'group':'single-target';
   const input=fixture(p.id),v=run(scenario,input);
   A.equal(v.status,'pass',p.id+' '+v.error);
-  A.equal(v.effectId,p.id);A.equal(v.metrics.resourceCost,f.quote(p.id,50,1));
+  A.equal(v.effectId,p.id);A.equal(v.metrics.resourceCost,p.kind==='core'?p.costs.baseMana:f.quote(p.id,50,1));
   if(p.draft.profile.target==='self'){
    A.equal(v.events[0].type,'shield.created');A.equal(v.events[0].element,p.draft.profile.operations[0].elementId);
    input.action.targets=['foe'];A.equal(run(scenario,input).status,'fail');
@@ -159,7 +159,7 @@ test('insight uses measured distance and rejects extra subjects',()=>{
  x.action.targets.push('hero');A.throws(()=>r.run(x.state,x.binding,x.action,()=>1),/INSIGHT_TARGETS/);
 });
 test('boost needs confirmed touch and consent on others and preserves stronger effects',()=>{
- for(const p of f.list().filter(p=>p.family==='boost'&&c.operation(p.id))){
+ for(const p of f.list().filter(p=>p.family==='boost'&&p.effect!=='grip'&&c.operation(p.id))){
   const {state:s,binding:b,action:a}=fixture(p.id);
   for(const field of ['consent','touchConfirmed'])A.throws(()=>r.run(s,b,{...a,[field]:false},()=>1),/CONSENT_REQUIRED/);
   const self=r.run(s,b,{...a,targets:['hero'],consent:false,touchConfirmed:false},()=>1);
@@ -170,7 +170,7 @@ test('boost needs confirmed touch and consent on others and preserves stronger e
  }
 });
 test('structure casts bind one object, enforce material checks and measure actual loss',()=>{
- for(const row of c.spellSnapshot().entries.filter(p=>p.draft?.profile.target==='structure')){
+ for(const row of c.spellSnapshot().entries.filter(p=>p.draft?.profile.target==='structure'&&!['delayed','preserve'].includes(c.operation(p.id).effect))){
   const x=fixture(row.id),{state:s,action:a,binding:b}=x;
   const before=structuredClone(x);
   for(const flag of ['protected','quest','artifact']){
@@ -192,5 +192,88 @@ test('structure casts bind one object, enforce material checks and measure actua
   const out=r.run(s,b,a,()=>1);
   A.equal(out.state.structures.box.points,37);
   A.equal(out.state.actors.foe.hp,s.actors.foe.hp);
+ }
+});
+test('seal, construct and projection are still functional after reload',()=>{
+ const rules=require('../valcrest_spellcraft_work/fusion_rules');
+ for(const p of f.list().filter(p=>['seal','blade','astral'].includes(p.family))){
+  const {state,binding,action}=fixture(p.id);
+  const x=r.run(state,binding,action,()=>2);
+  const s=JSON.parse(JSON.stringify(x.state));
+  const h={authorized:true,actorId:'hero',objectPresent:true};
+  if(p.family==='seal'){
+   A.equal(rules.observeSeal(s,'box',h).visible,p.effect!=='veil');
+   const bad={...action,canInscribe:false};
+   A.throws(()=>r.run(state,binding,bad,()=>2),/RUNE_HOST_REQUIRED/);
+  }else if(p.family==='blade'){
+   A.ok(Object.keys(rules.blade(s,'construct-cast1',h)).length);
+   A.throws(()=>r.run(state,binding,{...action,placementAllowed:false},()=>2));
+  }else{
+   A.ok(Object.keys(rules.projection(s,'astral-cast1',h)).length);
+   A.throws(()=>rules.projection(s,'astral-cast1',{...h,actorId:'foe'}));
+   if(p.effect==='anchor'){
+    A.equal(rules.projection(s,'astral-cast1',{...h,anchorConfirmed:true}).canReturn,true);
+    A.throws(()=>r.run(state,binding,{...action,anchorConfirmed:false},()=>2));
+   }
+  }
+  A.ok(run('repeat-cast',fixture(p.id)).repeatBlocked);
+ }
+});
+test('imperatives honor host immunity, channel, scope and permitted choices',()=>{
+ for(const p of f.list().filter(p=>p.family==='command')){
+  const {state,binding,action}=fixture(p.id);
+  const cast=change=>r.run(state,binding,{...action,commandCheck:{...action.commandCheck,...change}},()=>1);
+  for(const deny of [{immune:true},{resisted:true}]){
+   const out=cast(deny);A.equal(out.receipt.applied,false);A.ok(!out.state.imperatives?.foe);
+  }
+  for(const bad of [{targetId:'hero'},{[p.effect+'Confirmed']:false},{options:[]},{resistanceConfirmed:false}])
+   A.throws(()=>cast(bad));
+  A.ok(run('repeat-cast',fixture(p.id)).repeatBlocked);
+ }
+});
+test('grip and shield repair need their actual source',()=>{
+ for(const [key,field] of [['pair:006:012','controlledConstructs'],['pair:016:arkanschild','elementShield']]){
+  const x=fixture(key);
+  if(field==='elementShield')delete x.state.actors.hero[field];else delete x.state[field];
+  A.equal(run('single-target',x).status,'fail');
+ }
+});
+test('area forms share one budget, enforce mastery and roll back all changes',()=>{
+ for(const p of f.forms()){
+  const x=fixture(p.id),{state,binding,action}=x,before=structuredClone(state);
+  A.equal(run('group',x).metrics.affectedTargets,2);
+  A.throws(()=>r.run(state,{...binding,mastery:0},action,()=>1),/MISSING_PERSONAL_MASTERY/);
+  action.allocations[1].amount=1000;
+  A.throws(()=>r.run(state,binding,action,()=>1),/SHARED_BUDGET_EXCEEDED/);
+  A.deepEqual(state,before);
+  action.allocations[1].amount=1;state.structures.gate.quest=true;
+  A.throws(()=>r.run(state,binding,action,()=>2),/STRUCTURE_PROTECTED/);
+ }
+});
+test('delayed rune rechecks protection at the actual tick',()=>{
+ const {state,binding,action}=fixture('pair:009:015');
+ const s=r.run(state,binding,action,()=>2).state;
+ const points=s.structures.box.points;
+ s.structures.box.quest=true;
+ const tick=require('../valcrest_spellcraft_work/cast_engine').advanceRound(s,{expectedRevision:s.revision,id:'wait'});
+ A.ok(tick.ok);A.equal(tick.state.structures.box.points,points);A.ok(!tick.state.structures.box.decayRune);
+});
+test('13 original constructs use real progression and preserve the spellbook',()=>{
+ const rows=c.spellSnapshot().entries.filter(e=>e.draft&&require('./extended').construct(c.operation(e.id)));
+ A.equal(rows.length,13);
+ for(const row of rows){
+  const {state,binding,action}=fixture(row.id);
+  const x=r.run(state,binding,action,()=>2);
+  const group=x.state.controlledConstructs['construct-cast1'];
+  A.equal(group.spellId,row.id);
+  A.equal(group.units.length,1);
+  A.deepEqual(x.state.actors.hero.progress,state.actors.hero.progress);
+  A.deepEqual(x.state.actors.hero.learnedFusions,state.actors.hero.learnedFusions);
+  A.throws(()=>r.run(state,binding,{...action,placementAllowed:false},()=>1));
+  A.throws(()=>r.run(state,binding,{...action,form:'unregistered'},()=>1));
+  if(row.kind==='core'){
+   delete state.actors.hero.progress.coreMastery[row.id];
+   A.throws(()=>r.run(state,binding,action,()=>1),/NOT_LEARNED_OR_MASTERED/);
+  }
  }
 });

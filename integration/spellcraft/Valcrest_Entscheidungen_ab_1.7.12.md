@@ -283,3 +283,11 @@ Die Vorschläge sind in ports/catalog.js zentral änderbar. Sie ersetzen keine v
 3. Direkte Strukturwirkungen betreffen eine Struktur pro Auftrag. Strukturpunkte und Lebenspunkte werden getrennt bewertet. Die verzögerte Rune, Konservierung und Flächenformen brauchen eigene Nachweise für Folgeeffekte oder Budgetaufteilung und bleiben gesperrt.
 
 Diese Begrenzungen betreffen ausschließlich die Discovery-Schnittstelle. Bestehende Zauber, Kosten und Meisterschaftsregeln bleiben erhalten.
+
+## 30 · Wellen 12 und 13a · Vorläufige Entscheidungen vom 14.12.2026
+
+- Dauerhafte Siegel bleiben bei einem gewöhnlichen Widerruf zur Prüfung erhalten. Nur die betroffene Herkunft wird bei kritischen Gründen entfernt. Der Anker einer Projektion verleiht keine zusätzlichen Zugriffsrechte.
+- Die Bestätigung einer Befehlsoption erlaubt ausschließlich die geprüfte Auswahl. Für Bossgegner fehlen verbindliche Hostdaten zur Willens- und Widerstandsprobe. Keine neue Immunität oder frei erfundene Erfolgsquote.
+- Die Entdeckungsprüfung beschränkt sich auf Rang I bis IV, eine Platzierung je Konstruktaufruf und die vorhandenen Kernvoraussetzungen. Bestehende Rang-V-Regeln im Spiel bleiben bestehen.
+- Bei verzögerter Strukturwirkung gilt der Schutz im Zeitpunkt der Auslösung. Ein Widerruf entfernt nur ausstehende Beiträge. Die beiden Flächenformen teilen ihr Budget über alle bestätigten Ziele.
+- Die in Entscheidung 29 zurückgestellten Fälle für Griffkraft, verzögerte Rune, Konservierung und Flächenformen sind nun für die isolierten Kampfprüfungen angebunden.

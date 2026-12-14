@@ -1,10 +1,10 @@
 {
   "snapshotExcerpt": {
-    "version": "1.7.25",
-    "engineDigest": "c336624cec6eb3bddf624d76c24419d3411ae84c2df4588e7d4426fbf909fff0",
-    "adapterDigest": "bf0e2a113ab7dfd10ccbe43e6f4a8b5b02de17fc2a30f8751b6a53c20c809785",
-    "sourceRevision": "5452ca64dea3b5e35d26200243989734dda66c7da8ee4974939b7a5e810ed30c",
-    "revision": "5452ca64dea3b5e35d26200243989734dda66c7da8ee4974939b7a5e810ed30c",
+    "version": "1.7.26",
+    "engineDigest": "7cf2ffd5dec8b188e16c5cb2f75ae1155192d7f986b92bc8afd825fbff62439f",
+    "adapterDigest": "754245720b1e2c126d3601280f34b4a037b1d9ef93ab3e727fcd637a82aa5990",
+    "sourceRevision": "ba961c1560d43dbb6fcf46b781aeb2768b56006b82fbd693d7ebbe6d0fd5d674",
+    "revision": "ba961c1560d43dbb6fcf46b781aeb2768b56006b82fbd693d7ebbe6d0fd5d674",
     "engineRevision": "fc8a18cddf74eaec6d35b22a75cf900a36729994",
     "hostRevision": "26c3aa2282c68842d3d3f7185cc13770e57206a2",
     "complete": false,
@@ -131,12 +131,12 @@
         ]
       }
     },
-    "revision": "5452ca64dea3b5e35d26200243989734dda66c7da8ee4974939b7a5e810ed30c"
+    "revision": "ba961c1560d43dbb6fcf46b781aeb2768b56006b82fbd693d7ebbe6d0fd5d674"
   },
   "receipt": {
     "discoveryId": "trial",
     "discoveryRevision": 3,
-    "catalogRevision": "5452ca64dea3b5e35d26200243989734dda66c7da8ee4974939b7a5e810ed30c",
+    "catalogRevision": "ba961c1560d43dbb6fcf46b781aeb2768b56006b82fbd693d7ebbe6d0fd5d674",
     "engineRevision": "fc8a18cddf74eaec6d35b22a75cf900a36729994",
     "runId": "single-target:1",
     "seed": 1,
@@ -181,9 +181,9 @@
   },
   "requirements": [
     {
-      "policy": "26a.2",
+      "policy": "26a.3",
       "effectId": "pair:arkanschild:funke",
-      "catalogRevision": "5452ca64dea3b5e35d26200243989734dda66c7da8ee4974939b7a5e810ed30c",
+      "catalogRevision": "ba961c1560d43dbb6fcf46b781aeb2768b56006b82fbd693d7ebbe6d0fd5d674",
       "profileDigest": "8d6e94288f29cb19cdc4f6d6d3d27f2b065baa0bbfb2c911bb3ab0e6c007a4ec",
       "checks": [
         {
@@ -251,9 +251,9 @@
       ]
     },
     {
-      "policy": "26a.2",
+      "policy": "26a.3",
       "effectId": "gewitter",
-      "catalogRevision": "5452ca64dea3b5e35d26200243989734dda66c7da8ee4974939b7a5e810ed30c",
+      "catalogRevision": "ba961c1560d43dbb6fcf46b781aeb2768b56006b82fbd693d7ebbe6d0fd5d674",
       "profileDigest": "f5c32d962f212fe9eabc49fa65e25266e34446727a6d69478adb44fd0d9d5f92",
       "checks": [
         {
@@ -322,9 +322,9 @@
       ]
     },
     {
-      "policy": "26a.2",
+      "policy": "26a.3",
       "effectId": "pair:ERK-01:ERK-02",
-      "catalogRevision": "5452ca64dea3b5e35d26200243989734dda66c7da8ee4974939b7a5e810ed30c",
+      "catalogRevision": "ba961c1560d43dbb6fcf46b781aeb2768b56006b82fbd693d7ebbe6d0fd5d674",
       "profileDigest": "dc85401ad76defb62386f992636b5a36ab68f655641dd6b36407a68071d70ae5",
       "checks": [
         {
@@ -392,9 +392,9 @@
       ]
     },
     {
-      "policy": "26a.2",
+      "policy": "26a.3",
       "effectId": "pair:012:steinhaut",
-      "catalogRevision": "5452ca64dea3b5e35d26200243989734dda66c7da8ee4974939b7a5e810ed30c",
+      "catalogRevision": "ba961c1560d43dbb6fcf46b781aeb2768b56006b82fbd693d7ebbe6d0fd5d674",
       "profileDigest": "16e7b8c35294cefdeb1451d6a7e117a19880804af26a6c6b30bd15d01916db00",
       "checks": [
         {
@@ -462,9 +462,9 @@
       ]
     },
     {
-      "policy": "26a.2",
+      "policy": "26a.3",
       "effectId": "pair:015:funke",
-      "catalogRevision": "5452ca64dea3b5e35d26200243989734dda66c7da8ee4974939b7a5e810ed30c",
+      "catalogRevision": "ba961c1560d43dbb6fcf46b781aeb2768b56006b82fbd693d7ebbe6d0fd5d674",
       "profileDigest": "feb188f60765f485a5828ef8d94ea7b4c64ee30354f70d9428da94fb1cc934cf",
       "checks": [
         {
@@ -525,6 +525,149 @@
       ],
       "requiredScenarios": [
         "single-target",
+        "low-rank",
+        "high-rank",
+        "resistance",
+        "repeat-cast",
+        "save-reload"
+      ]
+    },
+    {
+      "policy": "26a.3",
+      "effectId": "pair:018:hast",
+      "catalogRevision": "ba961c1560d43dbb6fcf46b781aeb2768b56006b82fbd693d7ebbe6d0fd5d674",
+      "profileDigest": "1dd537f92cdbaf7464feec7d9afdd69ad8c438f5e517e9fd7ef2b7f2d890e731",
+      "checks": [
+        {
+          "scenario": "single-target",
+          "required": true,
+          "reason": "Ein einzelnes Ziel einschließlich Selbstziel."
+        },
+        {
+          "scenario": "group",
+          "required": false,
+          "reason": "Kein Mehrzielprofil."
+        },
+        {
+          "scenario": "boss",
+          "required": true,
+          "reason": "Feindlicher Zustand oder Kontrolle kann auf Immunität treffen."
+        },
+        {
+          "scenario": "low-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "high-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "resistance",
+          "required": true,
+          "reason": "Schadensresistenz oder Materialschutz."
+        },
+        {
+          "scenario": "environment",
+          "required": false,
+          "reason": "Kein Wetter- oder Geländeeinfluss auf diese Operation."
+        },
+        {
+          "scenario": "equipment",
+          "required": false,
+          "reason": "Kein Gegenstand wird verändert."
+        },
+        {
+          "scenario": "repeat-cast",
+          "required": true,
+          "reason": "Kosten, Überlagerung und Wiederholung prüfen."
+        },
+        {
+          "scenario": "save-reload",
+          "required": true,
+          "reason": "Zustand und Quittung nach erneutem Laden prüfen."
+        },
+        {
+          "scenario": "mode-transition",
+          "required": false,
+          "reason": "Nur innerhalb des Kampfes registriert."
+        }
+      ],
+      "requiredScenarios": [
+        "single-target",
+        "boss",
+        "low-rank",
+        "high-rank",
+        "resistance",
+        "repeat-cast",
+        "save-reload"
+      ]
+    },
+    {
+      "policy": "26a.3",
+      "effectId": "form:015:flaeche",
+      "catalogRevision": "ba961c1560d43dbb6fcf46b781aeb2768b56006b82fbd693d7ebbe6d0fd5d674",
+      "profileDigest": "61e0e532968b9f3f3e11096be9e84c2e4f0dd05f8bed9d31af750f7b14f8f24c",
+      "checks": [
+        {
+          "scenario": "single-target",
+          "required": false,
+          "reason": "Gruppenwirkung mit eigenem Test."
+        },
+        {
+          "scenario": "group",
+          "required": true,
+          "reason": "Mehrere Ziele im selben Einsatz."
+        },
+        {
+          "scenario": "boss",
+          "required": false,
+          "reason": "Keine registrierte Bossregel, gegnerische Kontrolle oder prozentuale LP-Wirkung."
+        },
+        {
+          "scenario": "low-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "high-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "resistance",
+          "required": true,
+          "reason": "Schadensresistenz oder Materialschutz."
+        },
+        {
+          "scenario": "environment",
+          "required": false,
+          "reason": "Kein Wetter- oder Geländeeinfluss auf diese Operation."
+        },
+        {
+          "scenario": "equipment",
+          "required": false,
+          "reason": "Kein Gegenstand wird verändert."
+        },
+        {
+          "scenario": "repeat-cast",
+          "required": true,
+          "reason": "Kosten, Überlagerung und Wiederholung prüfen."
+        },
+        {
+          "scenario": "save-reload",
+          "required": true,
+          "reason": "Zustand und Quittung nach erneutem Laden prüfen."
+        },
+        {
+          "scenario": "mode-transition",
+          "required": false,
+          "reason": "Nur innerhalb des Kampfes registriert."
+        }
+      ],
+      "requiredScenarios": [
+        "group",
         "low-rank",
         "high-rank",
         "resistance",

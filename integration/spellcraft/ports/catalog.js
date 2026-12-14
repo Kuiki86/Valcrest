@@ -10,7 +10,7 @@ const host=structuredClone(require('./host.json'));
 const {createHash}=require('node:crypto');
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const engineRevision='fc8a18cddf74eaec6d35b22a75cf900a36729994';
-const version='1.7.25';
+const version='1.7.26';
 const freeze=o=>{
  if(o&&typeof o==='object'&&!Object.isFrozen(o)){
   for(const value of Object.values(o))freeze(value);
@@ -57,15 +57,15 @@ const entries=raw.map(p=>{
   maxRank,visual:visuals.profile(p.id),modules:old?.modules??[],draft:null};
  // Only expose routes that have a concrete input schema and a local executor below.
  const shield=shields[p.id];
- const insight=p.family==='insight',boost=p.family==='boost'&&['STR','GES','KON','INT'].includes(p.effect);
- const structure=p.family==='structure'&&['heat','brittle','electrolysis','decouple','sealBreak','decay'].includes(p.effect);
- const capabilityId=structure?'structure_engine':insight?'fusion_rules':boost?'strengthening_engine':shield?'shield_engine':p.elements?'classic_fusion':p.family==='vitality'?'vitality_engine':
+ const insight=p.family==='insight',boost=p.family==='boost'&&['STR','GES','KON','INT','grip'].includes(p.effect);
+ const extended=require('./extended').describe(p);
+ const capabilityId=extended?extended[0]:insight?'fusion_rules':boost?'strengthening_engine':shield?'shield_engine':p.elements?'classic_fusion':p.family==='vitality'?'vitality_engine':
   p.effect==='corrosion'?'equipment_engine':null;
  if(capabilityId){
-  const target=structure?'structure':insight?(p.cores[0]==='ERK-02'?'subjects':'subject'):boost?'consentingActor':shield?'self':p.elements?'actor':p.effect==='corrosion'?'equipment':'allies';
-  const operation={capabilityId,operationId:shield?'elementShield':p.effect??'damage',parameterProfileId:p.id,targetId:target};
+  const target=extended?extended[1]:insight?(p.cores[0]==='ERK-02'?'subjects':'subject'):boost?'consentingActor':shield?'self':p.elements?'actor':p.effect==='corrosion'?'equipment':'allies';
+  const operation={capabilityId,operationId:shield?'elementShield':extended?.[2]??p.effect??'damage',parameterProfileId:p.id,targetId:target};
   if(shield)operation.elementId=shield;
-  if(p.elements)operation.elementId=p.element;
+  if(p.elements||p.route==='weapon')operation.elementId=p.element;
   const operations=[operation];
   if(p.condition)operations.push({capabilityId:'status_source_engine',operationId:'apply',statusId:p.condition,parameterProfileId:p.id,targetId:target});
   row.draft={coreRoles:roles,profile:{trigger:'cast',target,operations,contexts:['combat']}};
@@ -90,7 +90,7 @@ const path=require('node:path');
 const root=path.join(__dirname,'../valcrest_spellcraft_work');
 const engineDigest=hash(readdirSync(root).filter(name=>/\.(js|json)$/.test(name)&&!name.startsWith('test')).sort()
  .map(file=>[file,hash(readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n'))]));
-const adapterDigest=hash(['catalog.js','host.js','runtime.js','scenarios.js','revocation.js','progression.js','native.js','combat_probe.js','game.js','workshop.js'].map(file=>readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n')));
+const adapterDigest=hash(['catalog.js','extended.js','host.js','runtime.js','scenarios.js','revocation.js','progression.js','native.js','combat_probe.js','game.js','workshop.js'].map(file=>readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n')));
 const revision=hash([version,engineRevision,engineDigest,adapterDigest,host,entries,capabilities,specials,combat.cooldown]);
 const meta={version,engineDigest,adapterDigest,sourceRevision:revision,revision,engineRevision,hostRevision:host.revision,complete:false};
 const snapshot=freeze({...meta,schools,disciplines,capabilities});

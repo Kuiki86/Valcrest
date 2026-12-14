@@ -2,6 +2,7 @@
 // Trusted Node host only. No raw target checks, dice or engine commands from the client.
 const {isDeepStrictEqual:same}=require('node:util');
 const catalog=require('./catalog'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
+const extended=require('./extended');
 const journal=require('../valcrest_spellcraft_work/combat_chronicle');
 const {int,id,ok,dist}=require('../valcrest_spellcraft_work/modular_transaction');
 const {revision,engineRevision,freeze}=catalog;
@@ -26,10 +27,10 @@ function run(state,binding,action,random){
   int(rank,1,4)&&action.revision===state.revision&&action.actorId===actorId&&
   action.effectId===effectId&&action.rank===rank&&action.authorized===true&&action.cooldownReady===true&&
   action.lineOfSight===true&&int(action.range,0,31),'HOST_ACTION_REQUIRED');
- const a=state.actors[actorId],structure=profile.target==='structure';
+ const a=state.actors[actorId],custom=extended.describe(p);
  ok(a?.hp>0&&Array.isArray(targets)&&targets.length>0&&new Set(targets).size===targets.length&&
-  targets.every(k=>structure?id(k)&&Object.hasOwn(state.structures??{},k)&&
-   dist(a.position,state.structures[k].position)<=action.range:id(k)&&state.actors[k]?.hp>0&&dist(a.position,state.actors[k].position)<=action.range&&
+  targets.every(k=>extended.material(p)||p.family==='seal'||id(k)&&Object.hasOwn(state.actors,k)&&
+   state.actors[k].hp>0&&dist(a.position,state.actors[k].position)<=action.range&&
    !state.arena.protected.some(pos=>dist(pos,state.actors[k].position)===0)&&
    !require('../valcrest_spellcraft_work/nullzone_engine').contains(state,state.actors[k].position)),'BAD_TARGET');
  const originKey=require('./revocation').originKey({...binding,ownerId:actorId});
@@ -37,14 +38,8 @@ function run(state,binding,action,random){
  if(p.family==='elementShield'){
   ok(targets.length===1&&targets[0]===actorId,'SELF_ONLY');
   delete q.hostCheck;
- }else if(structure){
-  const [key]=targets;
-  ok(targets.length===1&&action.objectId===key&&action.visible===true&&action.resistanceConfirmed===true,
-   'STRUCTURE_CONFIRMATION_REQUIRED');
-  const rule=require('../valcrest_spellcraft_work/structure_engine').rule('015',rank);
-  Object.assign(h,{visible:true,lineOfSight:true,materialResponse:action.materialResponse,
-   sealConfirmed:action.sealConfirmed===true,rolls:Array.from({length:rule.dice},()=>random(rule.sides)),
-   allocations:[{id:key,amount:action.amount,resolved:action.resolved}]});
+ }else if(custom){
+  extended.bind(p,state,q,action,random);
  }else if(p.family==='insight'){
   const {remote,subjects}=require('../valcrest_spellcraft_work/fusion_rules').insightLimits(p,rank);
   ok(targets.length<=subjects&&Array.isArray(action.samples),'INSIGHT_TARGETS');
@@ -59,7 +54,7 @@ function run(state,binding,action,random){
    distance:dist(a.position,state.actors[x.subject].position),lineOfSight:x.lineOfSight===true}));
  }else if(p.family==='boost'){
   ok(targets.length===1,'ONE_TARGET_REQUIRED');
-  q.targetId=targets[0];q.attribute=p.effect;
+  q.targetId=targets[0];q.attribute=p.effect==='grip'?'STR':p.effect;
   if(q.targetId!==actorId){
    ok(action.consent===true&&action.touchConfirmed===true,'CONSENT_REQUIRED');
    h.touchConfirmed=true;h.targetConsents=true;
@@ -84,13 +79,14 @@ function run(state,binding,action,random){
  // The adapter can lend only the exact, host-proven rank for this single call.
  // Restore the persistent progression before handing the result to the host.
  const input=structuredClone(state),actor=input.actors[actorId];
- if(!p.elements){
-  ok(int(binding.mastery,rank,4),'MISSING_PERSONAL_MASTERY');
+ if(!p.elements)ok(int(binding.mastery,rank,4),'MISSING_PERSONAL_MASTERY');
+ if(p.cores){
   if(!actor.learnedFusions.includes(effectId))actor.learnedFusions.push(effectId);
   (actor.progress.fusionMastery??={})[effectId]=binding.mastery;
  }
  const result=fusion.cast(input,q);
  ok(result.ok&&!result.replayed,result.code||'DUPLICATE_CAST');
+ if(custom)extended.tag(p,result,q);
  if(p.family==='boost'){
   const e=result.state.strengthening?.[q.targetId];
   if(e?.id==='strength-'+requestId&&e.ownerId===actorId&&e.spellId===effectId&&
@@ -114,10 +110,10 @@ function exercise(scenario,p,s,b,a){
  const target=s.actors[a.targets[0]];
  switch(scenario){
   case 'single-target':return a.targets.length===1;
-  case 'group':return a.targets.length>1&&(p.family==='vitality'||p.family==='insight'&&p.cores[0]==='ERK-02');
+  case 'group':return a.targets.length>1&&(p.form||p.family==='vitality'||p.family==='insight'&&p.cores[0]==='ERK-02');
   case 'low-rank':return b.rank===1;
   case 'high-rank':return b.rank===4;
-  case 'resistance':return b.profile.target==='structure'?a.resolved<a.amount:p.effect==='corrosion'?s.equipment?.[a.objectId]?.material==='resistant':
+  case 'resistance':return p.family==='command'?a.commandCheck?.resisted===true:extended.material(p)?(p.form?a.allocations.some(v=>v.resolved<v.amount):a.resolved<a.amount):p.effect==='corrosion'?s.equipment?.[a.objectId]?.material==='resistant':
    p.elements&&target?.resistances?.[p.element]>0;
   case 'equipment':return p.effect==='corrosion'&&s.equipment?.[a.objectId]?.equipped;
   case 'repeat-cast':return a.cooldown===0;
@@ -144,7 +140,7 @@ function simulate(plan,fixture,probe){
    const p=resolve(binding.effectId,binding.profile);
    out.effectId=p.id;out.rank=binding.rank;out.profileDigest=catalog.hash(binding.profile);
    const special=scenario==='boss'||scenario==='environment';
-   if(special?!probe:!exercise(scenario,p,state,binding,action))return out;
+   if(special?!probe||p.family==='command':!exercise(scenario,p,state,binding,action))return out;
    const random=dice(seed),before=state.actors[binding.actorId],start=state.chronicle.entries.length;
    let x=run(state,binding,action,random);
    if(special){
@@ -153,11 +149,22 @@ function simulate(plan,fixture,probe){
     if(out.probe.needsReview)return {...out,error:'CONTROL_PROTECTION_REVIEW'};
    }
    if(scenario==='repeat-cast'){
-    x=run(x.state,binding,{...action,requestId:'repeat-'+action.requestId,revision:x.state.revision},random);
+    const blocked=extended.construct(p)?'CONCENTRATION_OCCUPIED':{seal:'OBJECT_ALREADY_SEALED',command:p.effect==='alarm'?'ALARM_CONSUMED':'IMPERATIVE_ALREADY_ACTIVE',
+     astral:'ACTOR_UNAVAILABLE',blade:'CONCENTRATION_OCCUPIED'}[p.family]??(p.effect==='delayed'?'RUNE_ALREADY_BOUND':null);
+    const repeat={...action,requestId:'repeat-'+action.requestId,revision:x.state.revision};
+    try{
+     const again=run(x.state,binding,repeat,random);
+     ok(!blocked,'REPEAT_GUARD_MISSING');x=again;
+    }catch(error){
+     if(!blocked||blocked!==error.message)throw error;
+     out.repeatBlocked=blocked;
+    }
    }
    if(scenario==='save-reload'){
     const restored=JSON.parse(JSON.stringify(x.state));
     require('../valcrest_spellcraft_work/cast_engine').validateState(restored);
+    for(const key of ['controlledConstructs','astral','sealRunes','imperatives','imperativeImmunity','imperativeAlarms'])
+     ok(same(restored[key],x.state[key]),'RELOAD_MISMATCH');
     ok(same(restored.actors,x.state.actors)&&same(restored.receipts,x.state.receipts)&&same(restored.structures,x.state.structures)&&same(restored.privateInsights,x.state.privateInsights)&&same(restored.strengthening,x.state.strengthening),'RELOAD_MISMATCH');
    }
    if(scenario==='mode-transition'){
@@ -181,6 +188,11 @@ function simulate(plan,fixture,probe){
     if(scenario==='resistance')ok(out.durabilityLoss<normalLoss,'PROTECTION_NOT_EXERCISED');
     x=tick;
    }
+   if(p.effect==='delayed'){
+    const tick=require('../valcrest_spellcraft_work/cast_engine').advanceRound(x.state,{expectedRevision:x.state.revision,id:'delayed'});
+    ok(tick.ok&&!tick.state.structures[action.objectId].decayRune,'DELAY_FAILED');
+    x=tick;
+   }
    const after=x.state.actors[binding.actorId],resourceCost=before.mana-after.mana,actions=before.actions-after.actions;
    ok(resourceCost>0&&actions>0,'INVALID_MEASUREMENTS');
    const events=chronicle(x.state,e=>e.seq>start);
@@ -199,16 +211,10 @@ function simulate(plan,fixture,probe){
    }
    if(p.family==='boost'){
     const e=x.state.strengthening?.[action.targets[0]];
-    ok(e?.spellId===p.id&&e.attribute===p.effect&&e.id==='strength-'+x.events.find(v=>v.type==='attribute.applied')?.castId,'BOOST_NOT_EXERCISED');
+    ok(e?.spellId===p.id&&e.effect===p.effect&&e.id==='strength-'+x.events.find(v=>v.type==='attribute.applied')?.castId,'BOOST_NOT_EXERCISED');
     metrics.duration=e.remaining;touched.add(e.targetId);
    }
-   if(structure){
-    const key=action.objectId;
-    ok(damage===state.structures[key].points-x.state.structures[key].points&&
-     events.filter(e=>e.type==='structure.damaged').length===actions,'STRUCTURE_NOT_EXERCISED');
-    if(scenario==='resistance')ok(x.events.some(e=>e.type==='structure.damaged'&&e.resisted>0),'RESISTANCE_NOT_EXERCISED');
-    out.structuralDamage=damage;touched.add(key);
-   }
+   if(extended.describe(p))extended.measure(p,state,x,action,binding,metrics,touched,out);
    metrics.affectedTargets=touched.size;
    if(scenario==='group')ok(touched.size>1,'GROUP_NOT_EXERCISED');
    if(scenario==='resistance'&&p.elements)ok(x.events.some(e=>e.type==='damage.applied'&&e.resisted>0),'RESISTANCE_NOT_EXERCISED');

@@ -12,7 +12,7 @@ const probe=createCombatProbe((seed,tier)=>{
 },process.argv[4]);
 const planner=scenarios.createPlanner(validation,probe);
 
-let profiles=0,boss=0,weather=0;
+let pending=0,profiles=0,boss=0,weather=0;
 for(const p of c.spellSnapshot().entries.filter(x=>x.draft)){
  const {binding}=fixture(p.id),cases={};
  for(const scenario of scenarios.requirements(p.id).requiredScenarios){
@@ -21,6 +21,8 @@ for(const p of c.spellSnapshot().entries.filter(x=>x.draft)){
   if(scenario==='resistance'){
    const op=c.operation(p.id);
    if(op.effect==='corrosion')f.state.equipment.mail.material='resistant';
+   else if(op.family==='command')f.action.commandCheck.resisted=true;
+   else if(op.form)f.action.allocations[0].resolved=1;
    else if(f.binding.profile.target==='structure')f.action.resolved=4;
    else f.state.actors.foe.resistances[op.element]=50;
   }
@@ -28,6 +30,11 @@ for(const p of c.spellSnapshot().entries.filter(x=>x.draft)){
  }
  const before=structuredClone(cases),seeds=[7,9],{receipts,report}=planner.execute(binding,seeds,cases);
  A.deepEqual(cases,before);
+ if(c.operation(p.id).family==='command'){
+  A.equal(report.status,'incomplete');
+  A.deepEqual(receipts.filter(x=>x.status!=='pass').map(x=>[x.scenario,x.status]),seeds.map(()=>['boss','unsupported']));
+  pending++;continue;
+ }
  A.equal(report.status,'passed',p.id+JSON.stringify(receipts.filter(x=>x.status!=='pass')));
  for(const r of receipts.filter(x=>x.probe)){
   if(r.scenario==='boss')boss++;else weather++;
@@ -37,8 +44,8 @@ for(const p of c.spellSnapshot().entries.filter(x=>x.draft)){
  }
  profiles++;
 }
-A.deepEqual([profiles,boss,weather],[47,18,16]);
-console.log('PASS',profiles,'complete profiles',boss,'boss checks',weather,'weather checks',probe.hostRevision);
+A.deepEqual([profiles,pending,boss,weather],[81,6,18,16]);
+console.log('PASS',profiles,'complete profiles',pending,'pending command profiles',boss,'boss checks',weather,'weather checks',probe.hostRevision);
 
 const {castKnown,createSealer,installer}=require('./game');
 const fusion=require('../valcrest_spellcraft_work/fusion_engine');

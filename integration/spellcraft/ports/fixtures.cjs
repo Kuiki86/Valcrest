@@ -36,6 +36,48 @@ function fixture(effectId='feuersturm',rank=1){
    sealConfirmed:op.effect==='sealBreak',resistanceConfirmed:true});
  }
  if(op?.family==='boost')action.touchConfirmed=true;
+ if(op?.family==='command'){
+  action.command='halt';action.choiceId='option';
+  action.commandCheck={targetId:'foe',channel:op.effect,[op.effect+'Confirmed']:true,pathClear:true,registered:true,
+   eventId:'alarm1',nextRegularTurn:true,resistanceConfirmed:true,targetPerceived:true,understands:true,hasWill:true,
+   targetHostile:true,resisted:false,immune:false,hidden:false,
+   options:[{id:'option',command:'halt',safe:true,accessAuthorized:true,allowed:true,available:true}]};
+ }
+ if(op?.family==='seal'||op?.effect==='anchor'){
+  state.corpseSiteId='hall';
+  Object.assign(action,{objectId:'box',position:{x:1,y:2},objectPresent:true,canInscribe:true,touchConfirmed:true,
+   gameMinute:1,lockMinutes:3,anchorConfirmed:true,targets:['box']});
+ }
+ if(op&&require('./extended').construct(op)){
+  Object.assign(state.actors.hero.progress.coreMastery,{kraftstoss:5,kraftzug:5,jaegermal:5});
+  if(!op.cores)state.actors.hero.progress.coreMastery[op.id]=5;
+  Object.assign(action,{position:{x:1,y:2},distanceMeters:5,placementAllowed:true,targets:['hero']});
+  if(op.route==='weapon'||op.id==='010')action.form='sword';
+ }
+ if(op?.family==='blade')Object.assign(action,{position:{x:1,y:2},distanceMeters:5,form:'sword',placementAllowed:true});
+ if(op?.effect==='anchor'||op?.effect==='grip'){
+  const hand=op.effect==='grip';
+  state.actors.hero.progress.characterLevel=20;Object.assign(state.actors.hero.progress.coreMastery,{runenwall:5,kraftstoss:5,kraftzug:5});
+  const setup=fusion.cast(state,{id:'prerequisite',expectedRevision:0,actorId:'hero',spellId:hand?'006':'009',rank:1,
+   ...(hand?{units:[{position:{x:1,y:2}}]}:{position:action.position,objectId:'box'}),
+   hostCheck:{authorized:true,objectPresent:true,canInscribe:true,touchConfirmed:true,gameMinute:1,placementAllowed:true,distanceMeters:[5]}});
+  if(!setup.ok)throw Error(setup.code);
+  for(const key of ['controlledConstructs','sealRunes'])if(setup.state[key])state[key]=setup.state[key];
+ }
+ if(op?.effect==='shield'){
+  state.actors.hero.elementShield=require('../valcrest_spellcraft_work/shield_engine').make('pair:arkanschild:funke',4,'shield');
+  state.actors.hero.elementShield.points=1;action.shieldId='shield';action.visible=true;
+ }
+ if(['blade','astral'].includes(op?.family)||['grip','shield'].includes(op?.effect))action.targets=['hero'];
+ if(op?.form){
+  state.actors.hero.progress.characterLevel=20;
+  const base={maxPoints:40,points:20,material:'organic-glass',blocking:false,protected:false,quest:false,artifact:false,resonant:false,missingMatter:false};
+  state.structures={box:{...base,id:'box',position:{x:1,y:2}},gate:{...base,id:'gate',position:{x:0,y:1}}};
+  Object.assign(action,{targets:['box','gate'],visible:true,resistanceConfirmed:true,
+   allocations:['box','gate'].map(id=>({id,amount:op.effect==='repair'?1:2,resolved:2}))});
+ }
+ if(op?.effect==='preserve'){state.structures.box.points=10;action.amount=2;}
+
  return {state,binding,action};
 }
 function hostContext(){
