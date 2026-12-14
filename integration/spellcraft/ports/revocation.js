@@ -31,6 +31,10 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
     add(a.reaction.originKey,'reaction',[actor,a.reaction.id],1);
    }
   }
+  for(const e of Object.values(s.illusions??{})){
+   if(e.originKey===key)ok(e.ownerId===ownerId,'ILLUSION_ORIGIN_OWNER_MISMATCH');
+   add(e.originKey,'illusion',e.id,e.remaining);
+  }
   for(const e of Object.values(s.signalFusions??{})){
    if(e.originKey===key)ok(e.ownerId===ownerId,'SIGNAL_ORIGIN_OWNER_MISMATCH');
    add(e.originKey,'signalFusion',e.id,e.remaining);
@@ -81,6 +85,7 @@ function terminate(s,key,requestId){
     instance.kind==='imperative'?next.imperatives[instance.recipientId]:
     instance.kind==='animalSpeech'?actor?.animalSpeech:
     instance.kind==='signalFusion'?next.signalFusions[instance.instanceId]:
+    instance.kind==='illusion'?next.illusions[instance.instanceId]:
     instance.kind==='reaction'?actor?.reaction:
     instance.kind==='perception'?next.perceptionEffects[instance.instanceId]:
     instance.kind==='silenceField'?next.silenceFields[instance.instanceId]:null;
