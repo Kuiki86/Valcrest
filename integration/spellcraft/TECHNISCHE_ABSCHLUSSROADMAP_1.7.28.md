@@ -231,3 +231,6 @@ Der Lesebericht profile-qualification.js führt jeden Katalogeintrag mit Profilh
 
 ### T7 – Archivbereinigung
 Vier historische Prüflisten und fünf generierte HTML-Ausgaben sind anhand des unveränderlichen Archivstandes und ihrer Blob-IDs dokumentiert. CI regeneriert die HTML-Dateien und prüft identische Bytes; alle operativen Quellen und Audits bleiben. Keine History-Umschreibung. Freigabe und Merge bleiben gesperrt.
+
+### T5 – Integrationskorrektur
+CI 49407134692 fand die unterschiedliche ID-Syntax des Discovery-DM-Turn-Receipts (dm-turn: + SHA-256). Der native Boundary akzeptiert jetzt genau diesen Namensraum ausschließlich bei discovery-private, ohne allgemeine Lockerung der Engine-ID-Regel. Der Schlüssel bleibt deterministisch und die ursprüngliche Quittung erhalten. Erneute CI erforderlich.
