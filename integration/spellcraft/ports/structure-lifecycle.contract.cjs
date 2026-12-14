@@ -50,3 +50,10 @@ for(const entry of entries)for(let rank=1;rank<=4;rank++)test(`${entry.id} rank 
  }
  A.throws(()=>spec.stagePersonalLifecycle(s,binding,{...action,authorized:false}),/INVALID_SPECIALIST_CONTEXT/);
 });
+for(const shield of [1,3,5])test(`precision respects ${shield} remaining preservation points`,()=>{
+ const entry=entries.find(e=>spec.describe(e.id).operation==='precision'),{s,binding,action}=fixture(entry,2);
+ s.structures.gate.preservation={points:shield,remaining:2};
+ const before=clone(s),x=spec.stagePersonalLifecycle(s,binding,action),loss=Math.max(0,3-shield),gate=x.state.structures.gate;
+ A.deepEqual(s,before);A.equal(x.receipt.structuralDamage,loss);A.equal(gate.points,20-loss);A.equal(gate.parts.pin.points,3-loss);A.equal(gate.parts.frame.points,17);
+ A.equal(gate.preservation?.points,shield>3?shield-3:undefined);
+});
