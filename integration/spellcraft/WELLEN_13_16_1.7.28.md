@@ -61,3 +61,19 @@ Stasis, Gravitationsfeld und Polaritätsfeld I–IV isoliert geprüft; 36/65 Pro
 ## Fortschreibung W13o – Bannmagie und Kraftfelder (14.12.2026)
 
 Vier weitere Profile I–IV im isolierten Aufbau geprüft; 56/65 mit isolierten Nachweisen unterschiedlicher Prüftiefe, neun verbleibend. Lokal 16/16 neue Rangfälle; 34/34 Cast, 24/24 Effect, 8/8 Impuls-Testgruppen auf Basis des Quellpakets 1.7.27 mit isoliertem Patch. Drei Engine-Dateien und zwei neue Dateien SHA-identisch zum Branch. Katalog-Digest erfasst jetzt alle drei ausgelagerten Lebenszyklusadapter; Discovery-Sollwerte erst beim gemeinsamen Integrationslauf aktualisieren. Entscheidung 41. Kumulative Branch-Regression sowie insgesamt 40 zusätzliche D04-Hostfälle aus W13m–o noch ausstehend. Keine native Freigabe. Nächste Familie: Imperativer Impuls, Stimme der Autorität, Seuchenfluch; danach sechs Leichenprofile.
+
+## Abschluss der isolierten Profilentwicklung W13p–q (14.12.2026)
+
+Alle 65/65 Vorschauprofile besitzen einen persönlichen Staging-Pfad; keine weitere Profilimplementierung dieser 65 offen. Letzte neun I–IV lokal 36/36, D04 36/36 mit beiden unveränderten Originalmodulen von #143, kombinierter lokaler Teiltestlauf 118/118 und historische Engine-Regression 1250 PASS-Gruppen. Lokaler Aufbau: Originalquellpaket 1.7.27 plus Teilpatches; nicht vollständiger exakter aktueller Branch. Der statische Katalogabgleich findet 65 eindeutige Vorschauzeilen, keine fehlende Route. Neue wave13-coverage-Prüfung in verify.sh; Branchlauf noch erforderlich. Entscheidung 42.
+
+**Nicht gleichbedeutend mit W13-Spielfreigabe:** Alle 65 bleiben previewOnly. Der komplette exakte #142-Branchlauf inkl. 40 bisher nicht ausgeführter D04-Fälle aus W13m–o, vollständige #143-Integration, native Host-/Save-/Scheduler-/Weltprojektion und Sicherheits-/CAS-Gates fehlen. Vor Freigabe muss der gemeinsame persönliche Prüfplan für runtime/scenarios/host umgesetzt und mit Discovery abgeglichen werden. Native Regeln für sechs Befehls-/Bossprofile nur anhand realer erforderlicher Hostdaten, keine pauschalen Boss-/Wettersimulationen.
+
+## Verbindliche nächste Abnahme und Roadmap 14–16
+
+1. Isolierter Checkout von #142 und unveränderter #143-Snapshot, native Hostbasis separat festlegen. Vollständigen Lauf mit `SPELLCRAFT_REQUIRE_DISCOVERY=1 SPELLCRAFT_REQUIRE_HOST=1 bash integration/spellcraft/verify.sh` durchführen; Browserprüfungen mit CHROME setzen. Vorher kein Merge in Main. Katalog-Digest und Discovery-Sollwerte im gemeinsamen Integrationslauf aktualisieren, nicht durch erfundene Hashes. Alle Fehlschläge und Lücken dokumentieren.
+2. W13 persönliche Runtime-Freigabe: echte autorisierte, persistente Bindung und Szenarien; Welt-/Kampfmoduswechsel, Quellenüberlagerung und kontrollierte D04-Bereinigung; produktive Host-Authentifizierung und atomare Save-/Epoch-CAS. Kein paralleler Spielstand.
+3. W14: 35 native Kernadapter mit echtem Host, Rangmapping und Modifier-Ausführung vollständig prüfen.
+4. W15: echte Forschungs-/Mentor-/Aufgaben-Zuordnung statt Vorschlagszuordnung bestätigen.
+5. W16: Werkstatt in bestehenden Modal- und Save-Workflow einhängen; atomare Autorisierung und Quittung nach Antwortverlust/Konkurrenz nachweisen.
+
+W14–16 wurden in W13p–q nicht als erledigt markiert; vorhandene Teilimplementierungen bleiben bestehen. Main und #143 unverändert.
