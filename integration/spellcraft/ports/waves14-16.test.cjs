@@ -136,3 +136,23 @@ test('W15: review backlog covers all schools and tasks without authorizing propo
  A.ok(b.tasks.filter(t=>t.reviewStatus==='unassigned').every(t=>!t.candidateEffectIds.length&&t.reason===null));
  A.throws(()=>b.tasks.find(t=>t.taskId==='MAT-009').candidateEffectIds.push('fake'));
 });
+
+test('W15b decision 46: complete design coverage with no runtime authorization',()=>{
+ const d=research.designSnapshot(),r=research.reviewSnapshot();
+ A.equal(d.decision,46);A.equal(d.designComplete,true);A.equal(d.complete,false);A.equal(d.verified,false);
+ A.equal(d.summary.schools,19);A.equal(d.summary.schoolAssignments,19);A.equal(d.summary.newMentorResponsibilities,5);
+ A.equal(d.summary.disciplines,8);A.equal(d.summary.effects,207);A.equal(d.summary.sourceBoundEffects,72);A.equal(d.summary.delegatedEffectAssignments,135);
+ A.equal(d.summary.tasks,123);A.equal(d.summary.unassigned,0);A.equal(d.summary.verifiedRuntimeAssignments,0);
+ A.equal(d.summary.spellApplications+d.summary.foundationsOrProjects,123);
+ A.deepEqual(d,research.designSnapshot());A.equal(d.catalogRevision,c.revision);
+ A.equal(new Set(d.effects.map(e=>e.effectId)).size,207);A.equal(new Set(d.tasks.map(t=>t.id)).size,123);
+ A.ok(d.effects.every(e=>e.designFinal&&!e.accessVerified&&!e.mentorAssignmentVerified&&e.leadMentorId&&e.assetId));
+ A.ok(d.tasks.every(t=>t.designFinal&&!t.assignmentVerified&&!t.accessVerified&&t.designLearningGoal&&t.leadMentorId&&t.deputyMentorId&&t.relatedEffectIds.every(id=>rows.some(row=>row.id===id))));
+ A.ok(d.tasks.every(t=>t.learningGoals.length===0&&t.effectIds.length===0));
+ for(const e of r.entries.filter(e=>e.schoolId))A.equal(d.effects.find(x=>x.effectId===e.effectId).primarySchoolId,e.schoolId);
+ A.equal(d.effects.find(e=>e.effectId==='V-027').primarySchoolId,'nekro');
+ A.equal(d.tasks.find(t=>t.id==='MEC-001').assignmentKind,'foundations-or-project');
+ A.equal(d.tasks.find(t=>t.id==='MAT-009').relatedEffectIds[0],'016');
+ A.ok(d.schools.every(s=>s.designFinal&&s.leadMentorId&&!s.accessVerified));
+ A.throws(()=>d.tasks[0].relatedEffectIds.push('fake'));
+});
