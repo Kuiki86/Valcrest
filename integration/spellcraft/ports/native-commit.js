@@ -28,6 +28,9 @@ function createCommitBoundary({authenticate,load,authorizeWrite,compareAndSwap,v
    validateSave(e.save)===true&&validateSave(x.save)===true&&
    x.save.persist.ledger?.at(-1)?.rev===x.revision&&typeof x.save.persist.ledger.at(-1).id==='string'&&
    (x.uniqueKey===null||typeof x.uniqueKey==='string'&&x.uniqueKey.length>0),'NATIVE_COMMIT_SCOPE');
+  // Reject a stale or fabricated base before requesting write authorization.
+  const current=await read(actor,e.runId);
+  if(current.revision!==e.revision||current.epoch!==e.epoch||!same(current.save,e.save))return false;
   const permission=await authorizeWrite(copy({principalId:actor.principalId,ownerId:actor.ownerId,runId:e.runId,epoch:e.epoch,
    nextEpoch:x.nextEpoch,expectedRevision:e.revision,revision:x.revision,uniqueKey:x.uniqueKey,save:x.save}));
   ok(permission?.verified===true&&permission.allowed===true&&['principalId','ownerId','runId','epoch','nextEpoch','expectedRevision','revision'].every(k=>permission[k]===x[k]),'NATIVE_WRITE_DENIED');
