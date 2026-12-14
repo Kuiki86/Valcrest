@@ -9,8 +9,8 @@ const combat=require('../valcrest_spellcraft_work/combat_balance.json');
 const host=structuredClone(require('./host.json'));
 const {createHash}=require('node:crypto');
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
-const engineRevision='fc8a18cddf74eaec6d35b22a75cf900a36729994';
-const version='1.7.27';
+const engineRevision='e292932b36efea2da198b1bbbc29dde8017654e3';
+const version='1.7.28';
 const freeze=o=>{
  if(o&&typeof o==='object'&&!Object.isFrozen(o)){
   for(const value of Object.values(o))freeze(value);
@@ -55,6 +55,8 @@ const entries=raw.map(p=>{
   ...schoolBinding(p),status:evidence?'prototype':'unknown',live:false,
   costs:p.cores?{formula:'quote',manaRoles:p.cores.map(k=>sc.inspect(k).mana)}:{baseMana:base.mana??null},
   maxRank,visual:visuals.profile(p.id),modules:old?.modules??[],draft:null};
+ const nativeProfile=require('./native-standard').describe(row);
+ if(nativeProfile)row.nativeProfile=nativeProfile;
  const spec=require('./specialist').describe(p.id);
  if(spec){
   if(!old?.observedCalls||route!==({cast:'central_cast',begin:'world_ritual_begin',prepare:'prepared_reaction'})[spec.trigger])
@@ -105,8 +107,9 @@ const path=require('node:path');
 const root=path.join(__dirname,'../valcrest_spellcraft_work');
 const engineDigest=hash(readdirSync(root).filter(name=>/\.(js|json)$/.test(name)&&!name.startsWith('test')).sort()
  .map(file=>[file,hash(readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n'))]));
-const adapterDigest=hash(['catalog.js','specialist.js','extended.js','host.js','runtime.js','scenarios.js','revocation.js','progression.js','native.js','combat_probe.js','game.js','workshop.js'].map(file=>readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n')));
-const revision=hash([version,engineRevision,engineDigest,adapterDigest,host,entries,capabilities,specials,combat.cooldown]);
+const adapterDigest=hash(['catalog.js','native-standard.js','research-index.js','specialist.js','extended.js','host.js','runtime.js','scenarios.js','revocation.js','progression.js','native.js','combat_probe.js','game.js','workshop.js'].map(file=>readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n')));
+const researchDigest=hash(require('../Valcrest_Research_1.5/catalog.json'));
+const revision=hash([version,engineRevision,engineDigest,adapterDigest,researchDigest,host,entries,capabilities,specials,combat.cooldown]);
 const meta={version,engineDigest,adapterDigest,sourceRevision:revision,revision,engineRevision,hostRevision:host.revision,complete:false};
 const snapshot=freeze({...meta,schools,disciplines,capabilities});
 const spells=freeze({...meta,entries:entries.map(x=>({...x,revision}))});
