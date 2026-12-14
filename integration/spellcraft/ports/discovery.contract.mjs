@@ -454,3 +454,63 @@ test('W15c/W16b: actual design task identities pass through original Discovery l
  }
  A.equal(allocated,3);A.equal(committed,3);
 });
+
+test('W16b: shared design-bound launch and completion use one receipt transaction, not two',async()=>{
+ const discovery={...await load('research-launch'),...await load('research-completion')};
+ const {createDesignWorkshop}=await import('./workshop.js');
+ const {projectCatalog}=await import('./research-source.js');
+ const {designSnapshot}=await import('./research-index.js');
+ const stamp={ownerId:'hero',discoveryId:'trial',discoveryRevision:3,catalogRevision:c.revision};
+ for(const [taskId,effectId,schoolId,trial,answer,wrong] of [
+  ['MEC-001','006','kraft','weigh',4,1],['OPT-001','pair:heiligeslicht:umlenkfeld','illu','mirror',3,1],
+  ['ELE-006','hexblitz','hex','nodeRead',3,1]
+ ]){
+  const context={...stamp,verified:true,runId:'save1',saveRevision:7,epoch:1,mode:'world',hostReady:true};
+  const installation={...context,designRevision:designSnapshot().revision,installationRevision:'i1',trials:[{taskId,trial,verified:true}]};
+  const catalogue=projectCatalog(installation);
+  const state={schemaVersion:1,ownerId:'hero',id:'trial',revision:3,catalogRevision:c.revision,stage:'researching',
+   draft:{kind:'core',title:'Test',intent:'Testidee',primarySchoolId:schoolId,schoolKind:'magic'}};
+  const mentorId=c.snapshot().schools.find(s=>s.id===schoolId).mentorIds[0],learningGoal=taskId+'-goal';
+  const assignment={...stamp,verified:true,planId:'P1',researchCatalogRevision:catalogue.revision,complete:true,tasks:[
+   {assignmentId:'A1',taskId,mentorId,learningGoal,effectId,required:true,purpose:'principle',researchRevision:8}]};
+  const access={...stamp,verified:true,researchCatalogRevision:catalogue.revision,visibleMentorIds:[mentorId],reachableMentorIds:[mentorId],visibleTaskIds:[taskId],availableTaskIds:[taskId]};
+  const base={context,state,registry:local,assignment,access};
+  let attempt,launches=0,commits=0,lose=false,patch={};
+  const receipts=new Map();
+  const ports={discovery,authenticate:async actorId=>({actorId}),load:async()=>base,readInstallation:async()=>installation,
+   allocateTrial:async(b,t)=>({verified:true,taskId:b.taskId,trial:t,researchCatalogRevision:b.researchCatalogRevision,stage:0,seed:9}),
+   commitLaunch:async a=>{launches++;attempt={...a,verified:true,status:'open',attemptId:'T1',helpLevel:0};context.saveRevision++;return {committed:true,attempt:a,attemptId:'T1'};},
+   loadAttempt:async(actor,q)=>({...base,attempt:{...attempt,...patch},priorReceipt:receipts.get(q.requestId)}),
+   completeExisting:async(session,o,validate)=>{
+    A.equal(session,'hero');A.equal(o.expectedSaveRevision,context.saveRevision);A.equal(attempt.status,'open');A.ok(!receipts.has(o.requestId));
+    const record=o.success?{...o,confirmed:true,success:true,completionId:'C1',revision:o.researchRevision}:null;
+    validate(record);
+    const receipt={...o,verified:true,ownerId:o.actorId,saveRevision:o.expectedSaveRevision+1};
+    receipts.set(o.requestId,structuredClone(receipt));context.saveRevision=receipt.saveRevision;commits++;
+    if(o.success)attempt.status='completed';
+    if(lose)throw Error('response lost');
+    return {committed:true,receipt,record};
+   }};
+  const shop=createDesignWorkshop(ports);
+  await shop.launch('hero',{requestId:'launch1',discoveryId:'trial',planId:'P1',assignmentId:'A1',expectedSaveRevision:7,expectedRunId:'save1'});
+  A.equal(launches,1);
+  const bad={requestId:'wrong1',attemptId:'T1',expectedRunId:'save1',expectedSaveRevision:8,answer:wrong};
+  A.deepEqual(await shop.complete('hero',bad),{attemptId:'T1',success:false,saveRevision:9,replayed:false});
+  A.deepEqual(await shop.complete('hero',bad),{attemptId:'T1',success:false,saveRevision:9,replayed:true});
+  A.equal(commits,1);
+  const q={...bad,requestId:'correct1',expectedSaveRevision:9,answer};
+  patch={trial:trial==='weigh'?'mirror':'weigh'};
+  await A.rejects(shop.complete('hero',q),/DESIGN_COMPLETION_ATTEMPT/);patch={};
+  access.reachableMentorIds=[];await A.rejects(shop.complete('hero',q),/TASK_UNAVAILABLE/);access.reachableMentorIds=[mentorId];
+  A.equal(commits,1);lose=true;
+  await A.rejects(shop.complete('hero',q),/response lost/);lose=false;
+  A.equal(commits,2);A.equal(attempt.status,'completed');
+  A.deepEqual(await createDesignWorkshop(ports).complete('hero',q),{attemptId:'T1',success:true,saveRevision:10,replayed:true});
+  A.equal(commits,2);
+  const receipt=receipts.get(q.requestId);receipt.epoch++;
+  await A.rejects(shop.complete('hero',q),/DESIGN_COMPLETION_SCOPE/);receipt.epoch--;
+  await A.rejects(shop.complete('foe',q));
+  await A.rejects(shop.complete('hero',{...q,answer:wrong}),/ATTEMPT_REQUEST_REUSED/);
+  A.equal(commits,2);
+ }
+});
