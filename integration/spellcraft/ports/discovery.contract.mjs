@@ -551,6 +551,8 @@ for(const reason of ['routine','exploit','critical-bug'])test('T1 native zero-ef
  A.deepEqual(x.save.hero,old.hero);A.deepEqual(x.save.discovery,old.discovery);A.deepEqual(x.save.spellcraft.progress,old.spellcraft.progress);
  A.deepEqual((await native.createVerifiedWorldRevocation(ports).transact('hero',q)).receipt,result.receipt);
  A.equal(x.commits,1);await A.rejects(api.transact('hero',{...q,expectedEpoch:2}),/REQUEST_REUSED/);
+ const marker=x.save.spellcraft.experimental.trial.revocation,decision=marker.decisionId;marker.decisionId='wrong';
+ await A.rejects(api.transact('hero',q),/NATIVE_REVOCATION_UNCONFIRMED/);marker.decisionId=decision;A.equal(x.commits,1);
 });
 test('T1 native D04 requires actual scoped complete effect coverage and does not retry unknown commits',{skip:!process.argv[3]},async()=>{
  const {x,ports,q}=await nativeWorldFixture(),old=structuredClone(x.save),read=ports.readWorldInventory;
@@ -579,4 +581,17 @@ test('T1 verified native progression uses native ledger and shared CAS boundary'
  A.equal(result.receipt.rank,3);A.equal(x.commits,1);A.equal(x.epoch,1);
  A.equal(x.save.discovery.records[0].stage,'integrated');A.deepEqual(x.save.hero,before.hero);
  A.equal((await api.transact('hero',{...next.request,expectedRunId:request.expectedRunId})).replayed,true);A.equal(x.commits,1);
+});
+
+test('T1 simultaneous native D04 requests share one CAS, no duplicate ledger or epoch',{skip:!process.argv[3]},async()=>{
+ const {x,ports,q}=await nativeWorldFixture(),cas=ports.compareAndSwap;
+ let arrivals=0,release;
+ const barrier=new Promise(r=>release=r);
+ const api=native.createVerifiedWorldRevocation({...ports,compareAndSwap:async row=>{
+  if(++arrivals===2)release();await barrier;return cas(row);
+ }});
+ const outcomes=await Promise.allSettled([api.transact('hero',q),api.transact('hero',q)]);
+ A.equal(outcomes.filter(v=>v.status==='fulfilled').length,1);A.equal(x.commits,1);A.equal(x.epoch,2);
+ A.equal(x.save.persist.revision,q.expectedRevision+1);
+ A.equal((await api.transact('hero',q)).replayed,true);A.equal(x.commits,1);
 });
