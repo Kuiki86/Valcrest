@@ -8,6 +8,7 @@ const effects=require('../valcrest_spellcraft_work/fusion_effects');
 const structureLifecycle=require('./structure-lifecycle');
 const attributeLifecycle=require('./attribute-lifecycle');
 const controlLifecycle=require('./control-lifecycle');
+const finalLifecycle=require('./final-lifecycle');
 const profiles=new Map();
 function group(engine,target,fields,entries,trigger='cast'){
  for(const [key,operation] of Object.entries(entries)){
@@ -83,7 +84,7 @@ function invoke(snapshot,binding,action,environment,personal=false){
  const state=structuredClone(snapshot);
  const source=snapshot.actors[actorId];
  if(personal){
-  ok((['prepare','begin'].includes(spec.trigger)||['perception_engine','acoustic_engine','animal_speech','signal_fusion_engine','illusion_engine','rune_permission','fusion_effects','spatial_engine','temporal_engine','gravity_engine','magnetism_engine'].includes(spec.engine)||structureLifecycle.supports(spec)||attributeLifecycle.supports(spec)||controlLifecycle.supports(spec))&&(spec.parent===entry.id||entry.id==='V-024')&&int(binding.mastery,rank,4)&&
+  ok((['prepare','begin'].includes(spec.trigger)||['perception_engine','acoustic_engine','animal_speech','signal_fusion_engine','illusion_engine','rune_permission','fusion_effects','spatial_engine','temporal_engine','gravity_engine','magnetism_engine'].includes(spec.engine)||structureLifecycle.supports(spec)||attributeLifecycle.supports(spec)||controlLifecycle.supports(spec)||finalLifecycle.supports(spec))&&(spec.parent===entry.id||entry.id==='V-024'||entry.id==='V-027')&&int(binding.mastery,rank,4)&&
    id(binding.discoveryId)&&id(binding.profileId)&&int(binding.discoveryRevision),'INVALID_PERSONAL_LIFECYCLE');
   // Lend exactly the host-proven rank on the isolated copy. No new unlock or XP.
   const actor=state.actors[actorId];
@@ -91,9 +92,12 @@ function invoke(snapshot,binding,action,environment,personal=false){
   if(spec.engine==='fusion_effects')ok(spec.target==='aura'||structureLifecycle.supports(spec),'INVALID_PERSONAL_LIFECYCLE');
   if(structureLifecycle.supports(spec))structureLifecycle.preflight(snapshot,spec,args);
   if(attributeLifecycle.supports(spec))attributeLifecycle.prepare(snapshot,spec,request,require('./revocation').originKey({...binding,ownerId:actorId}));
-  if(entry.id==='V-024'){
+  if(finalLifecycle.supports(spec))finalLifecycle.prepare(snapshot,spec,request,require('./revocation').originKey({...binding,ownerId:actorId}));
+  if(entry.id==='V-027'){
+   ok(source.learnedFusions.includes(spec.parent)&&int(source.progress.fusionMastery?.[spec.parent],rank,4),'RAISE_PARENT_MASTERY_REQUIRED');
+  }else if(entry.id==='V-024'){
    ok(rank>=2&&int(source.progress.coreMastery?.[spec.parent],rank,5),'VEIL_PARENT_MASTERY_REQUIRED');
-  }else if(['perception_engine','acoustic_engine','animal_speech','illusion_engine','rune_permission','spatial_engine','structure_engine','strengthening_engine','vitality_engine','control_engine','impulse_field'].includes(spec.engine)&&entry.kind==='core'){
+  }else if(['perception_engine','acoustic_engine','animal_speech','illusion_engine','rune_permission','spatial_engine','structure_engine','strengthening_engine','vitality_engine','control_engine','impulse_field','imperative_engine','infection_engine','corpse_burst'].includes(spec.engine)&&entry.kind==='core'){
    (actor.progress.coreMastery??={})[spec.parent]=binding.mastery;
   }else{
    if(!actor.learnedFusions.includes(spec.parent))actor.learnedFusions.push(spec.parent);
@@ -113,7 +117,9 @@ function invoke(snapshot,binding,action,environment,personal=false){
   actor.learnedFusions=structuredClone(source.learnedFusions);
   const perception=spec.engine==='perception_engine',acoustic=spec.engine==='acoustic_engine';
   const key=require('./revocation').originKey({...binding,ownerId:actorId});
-  if(controlLifecycle.supports(spec)){
+  if(finalLifecycle.supports(spec)){
+   finalLifecycle.settle(snapshot,result,spec,binding,action,key);
+  }else if(controlLifecycle.supports(spec)){
    controlLifecycle.settle(snapshot,result,spec,binding,action,key);
   }else if(attributeLifecycle.supports(spec)){
    attributeLifecycle.settle(result,spec,binding,action,key);
