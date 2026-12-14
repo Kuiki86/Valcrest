@@ -8,7 +8,7 @@ const {hash}=require('./catalog');
 const ritual=require('./revocation');
 const slots=['combat','suspendedCombat'];
 const stores=['persist','queue','traps'];
-const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition',nativeSlot:'nativeSlot',decoy:'nativeDecoy',heroCondition:'nativeHeroCondition',arenaEffect:'nativeArenaEffect',worldHealth:'nativeWorldHealth'};
+const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition',nativeSlot:'nativeSlot',decoy:'nativeDecoy',heroCondition:'nativeHeroCondition',arenaEffect:'nativeArenaEffect',worldHealth:'nativeWorldHealth',arenaGuard:'nativeArenaGuard'};
 // Only simple native enemy countdown states; DOT stacks, control protection,
 // oath/wet/frozen interactions and world disease require their own projection.
 const dotConditions=['bleeding','poisoned','burning'];
@@ -33,7 +33,7 @@ function list(s,slot,store='persist'){
 function instanceId(tag,store){
  const parts=[tag.runId,...scopeKeys.map(k=>tag[k]),tag.requestId];
  // Existing persist-only tags remain valid; new tags are bound to store/index.
- return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal,...(store==='condition'?[tag.targetId,tag.conditionId]:['nativeSlot','heroCondition','arenaEffect','worldHealth'].includes(store)?[tag.field]:[])]);
+ return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal,...(store==='condition'?[tag.targetId,tag.conditionId]:['nativeSlot','heroCondition','arenaEffect','worldHealth','arenaGuard'].includes(store)?[tag.field]:[])]);
 }
 function validateTag(tag,runId,store){
  validScope(tag);
@@ -521,7 +521,7 @@ function observeArenaEffect(before,after,location,{kind,amount,scope=null,reques
  ok(slots.includes(slot)&&['max','create','tick','clear'].includes(kind),'NATIVE_ARENA_OPERATION');
  const c=before[slot],n=after[slot],runId=before.persist?.run_id;
  ok(c&&n&&runId===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
-  same(arenaRows(c),arenaRows(n))&&same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_ARENA_CONTEXT');
+  same(arenaRows(c),arenaRows(n))&&same(arenaGuards(c),arenaGuards(n))&&same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_ARENA_CONTEXT');
  const old=arenaValue(c,location),now=arenaValue(n,location),known=all(before),groups=clone(arenaRows(c));
  const idx=groups.findIndex(g=>arenaKey(g.location)===key);
  let parts=idx>=0?groups[idx].parts:old?[{tag:null,duration:old.duration}]:[],tag=null;
@@ -550,8 +550,9 @@ function observeArenaEffect(before,after,location,{kind,amount,scope=null,reques
  }
  if(idx>=0)groups.splice(idx,1);
  if(parts.some(p=>p.tag))groups.push({location:clone(location),parts,current:now});
- const staged=clone(after);staged[slot].spellcraftArena=groups;all(staged);
- n.spellcraftArena=clone(groups);return clone(tag);
+ const guards=retainGuards(arenaGuards(c),n);
+ const staged=clone(after);staged[slot].spellcraftArena=groups;staged[slot].spellcraftArenaGuards=guards;all(staged);
+ n.spellcraftArena=clone(groups);n.spellcraftArenaGuards=clone(guards);return clone(tag);
 }
 // Weather preparation and wind drift have deterministic native transitions.
 // Replay the original global engine on an isolated copy and compare the
@@ -560,7 +561,7 @@ function observeArenaWeather(before,after,kind,{slot='combat'}={}){
  ok(slots.includes(slot)&&['apply','drift'].includes(kind),'NATIVE_WEATHER_OPERATION');
  const c=before[slot],n=after[slot],a=c?.g?.combat2,b=n?.g?.combat2;
  ok(a&&b&&before.persist?.run_id===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
-  same(arenaRows(c),arenaRows(n))&&same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_WEATHER_CONTEXT');
+  same(arenaRows(c),arenaRows(n))&&same(arenaGuards(c),arenaGuards(n))&&same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_WEATHER_CONTEXT');
  all(before);
  const W=require('../../../data/combat-weather.js');
  const predicted=W[kind](clone(a),a.weather);
@@ -609,11 +610,103 @@ function observeArenaWeather(before,after,kind,{slot='combat'}={}){
   }
  }
  const next=[...objects,...[...out.values()].filter(g=>g.parts.some(p=>p.tag))];
- const staged=clone(after);staged[slot].spellcraftArena=next;
+ const guards=retainGuards(arenaGuards(c),n);
+ const staged=clone(after);staged[slot].spellcraftArena=next;staged[slot].spellcraftArenaGuards=guards;
  all(staged);
- n.spellcraftArena=clone(next);return next.map(g=>clone(g.location));
+ n.spellcraftArena=clone(next);n.spellcraftArenaGuards=clone(guards);return next.map(g=>clone(g.location));
+}
+// The global element engine does not expose a source ID on physical
+// burn/spread events. Preserve a conservative dependency guard rather than
+// invent an extinguisher, assign foreign fire to a caster, or silently forget
+// descendants. Guards cannot directly delete physical material changes.
+function arenaGuards(c){
+ if(c==null||c.spellcraftArenaGuards===undefined)return [];
+ ok(Array.isArray(c.spellcraftArenaGuards),'NATIVE_ARENA_GUARD_SHAPE');return c.spellcraftArenaGuards;
+}
+function guardActive(c,g){
+ const a=c?.g?.combat2;
+ ok(a&&Array.isArray(a.objects)&&Array.isArray(a.zones),'NATIVE_ARENA_SHAPE');
+ if(g.kind==='fire')return a.objects.some(o=>o.state==='burning'&&o.hp!==0)||
+  a.zones.some(z=>['fire','smoke'].includes(z.type)&&z.duration>0);
+ ok(g.kind==='thaw'&&int(g.x)&&int(g.y),'NATIVE_ARENA_GUARD_SHAPE');
+ return a.zones.some(z=>z.type==='wet'&&z.x===g.x&&z.y===g.y&&z.duration>0);
+}
+function guardTag(source,kind,x,y){
+ const field=JSON.stringify([source.instanceId,kind,x??null,y??null]);
+ const t={...scopeOf(source),runId:source.runId,requestId:hash(['arena-guard',field]).slice(0,48),store:'arenaGuard',field,ordinal:0};
+ t.instanceId=instanceId(t,t.store);return t;
+}
+function addArenaGuard(rows,c,source,kind,l={}){
+ const t=guardTag(source,kind,l.x,l.y),g={tag:t,kind,...(kind==='thaw'?{x:l.x,y:l.y}:{})};
+ if(guardActive(c,g)&&!rows.some(r=>r.tag.instanceId===t.instanceId))rows.push(g);
+}
+function retainGuards(old,c){return clone(old).filter(g=>guardActive(c,g));}
+function validateGuards(c,runId){
+ const rows=arenaGuards(c),tags=[];
+ for(const g of rows){
+  const t=g?.tag;validateTag(t,runId,'arenaGuard');
+  ok(t.ordinal===0&&guardActive(c,g),'NATIVE_ARENA_GUARD_UNOBSERVED');
+  const tuple=JSON.parse(t.field);
+  ok(Array.isArray(tuple)&&tuple.length===4&&tuple[1]===g.kind&&
+   (g.kind==='fire'?tuple[2]===null&&tuple[3]===null:tuple[2]===g.x&&tuple[3]===g.y),'NATIVE_ARENA_GUARD_SHAPE');
+  tags.push(t);
+ }
+ ok(new Set(tags.map(t=>t.instanceId)).size===tags.length,'NATIVE_ARENA_GUARD_ORIGIN');return tags;
+}
+// A complete original element tick can change multiple zones at once. Replay
+// the original pure engine and reconcile all tracked rows atomically. For
+// ambiguous regeneration, preserve review evidence until physical effects
+// are gone. This is not an alternate weather or damage engine.
+function observeArenaTick(before,after,{slot='combat'}={}){
+ ok(slots.includes(slot),'NATIVE_ARENA_TICK_CONTEXT');
+ const c=before[slot],n=after[slot],a=c?.g?.combat2,b=n?.g?.combat2;
+ ok(a&&b&&before.persist?.run_id===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
+  same(arenaRows(c),arenaRows(n))&&same(arenaGuards(c),arenaGuards(n))&&
+  same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_ARENA_TICK_CONTEXT');
+ all(before);
+ const B=require('../../../data/combat-reaction-bridge.js'),result=B.tick(clone(a));
+ ok(same(result.arena,b),'NATIVE_ARENA_TICK_RESULT');
+ const guards=retainGuards(arenaGuards(c),n),next=[],heat=a.weather?.exposed&&a.weather.weather==='hitze';
+ const sourceTags=g=>g.parts.filter(p=>p.tag).map(p=>p.tag);
+ const zoneLoc=z=>({kind:'zone',type:z.type,x:z.x,y:z.y});
+ const anySpread=result.events.some(e=>e.type==='spread'||e.type==='burnTick');
+ for(const g of clone(arenaRows(c))){
+  const l=g.location,old=arenaValue(c,l),now=arenaValue(n,l),tags=sourceTags(g);
+  if(l.kind==='object'){
+   ok((now?.duration??0)===Math.max(0,old.duration-1),'NATIVE_ARENA_TICK_RESULT');
+   if(now){ok(now.hp<=old.hp,'NATIVE_ARENA_TICK_RESULT');g.current=now;g.parts[0].duration=now.duration;next.push(g);}
+   continue;
+  }
+  if(l.type==='ice'&&heat){
+   ok(!now,'NATIVE_ARENA_TICK_RESULT');
+   for(const t of tags)addArenaGuard(guards,n,t,'thaw',l);
+   continue;
+  }
+  // Fire sources may drive storm spread, including when their original
+  // zone expires during the same native tick. Retain all possible physical
+  // descendants conservatively until fire/smoke actually disappears.
+  if(['fire','smoke'].includes(l.type)&&anySpread)
+   for(const t of tags)addArenaGuard(guards,n,t,'fire');
+  const decrement=heat&&['wet','steam'].includes(l.type)?2:1;
+  const parts=g.parts.map(p=>({...p,duration:p.duration-decrement})).filter(p=>p.duration>0);
+  const expected=Math.max(0,...parts.map(p=>p.duration));
+  const probe=B.tick({...clone(a),zones:a.zones.filter(z=>arenaKey(zoneLoc(z))!==arenaKey(l)).map(clone)}).arena;
+  const recreated=probe.zones.some(z=>arenaKey(zoneLoc(z))===arenaKey(l)&&z.duration>0);
+  if(recreated||expected!==(now?.duration??0)){
+   // The original engine may refresh a zone using physical object states.
+   // No source allocation is claimed when its events don't prove ownership.
+   ok(['fire','smoke','wet'].includes(l.type),'NATIVE_ARENA_TICK_UNEXPLAINED');
+   for(const t of tags)addArenaGuard(guards,n,t,l.type==='wet'?'thaw':'fire',l.type==='wet'?l:{});
+   continue;
+  }
+  if(now&&parts.some(p=>p.tag))next.push({...g,parts,current:now});
+ }
+ const staged=clone(after);staged[slot].spellcraftArena=next;staged[slot].spellcraftArenaGuards=guards;all(staged);
+ n.spellcraftArena=clone(next);n.spellcraftArenaGuards=clone(guards);
+ return {tracked:next.length,review:guards.length,events:clone(result.events)};
 }
 function removeArena(c,ids){
+ if(arenaGuards(c).some(g=>ids.has(g.tag.instanceId)))throw Error('NATIVE_SHARED_ALLOCATION_REVIEW');
  if(c.spellcraftArena===undefined)return;
  const kept=[],a=c.g?.combat2;let geometry=false;
  for(const g of arenaRows(c)){
@@ -757,6 +850,9 @@ function all(s){
    const p=validateExclusive(c,row,runId),key=locator(p);
    ok(!seen.has(p.instanceId)&&!locs.has(key),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);locs.add(key);
    out.push({slot,store:p.store,row,origin:p});
+  }
+  for(const p of validateGuards(c,runId)){
+   ok(!seen.has(p.instanceId),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);out.push({slot,store:'arenaGuard',origin:p});
   }
   for(const group of arenaRows(c)){
    const key='arena:'+arenaKey(group.location);ok(!locs.has(key),'NATIVE_EFFECT_PROVENANCE');locs.add(key);
@@ -939,7 +1035,7 @@ function inventory(save,scope){
  validScope(scope);
  return [...all(save).filter(x=>matches(x.origin,scope)).map(x=>({...scopeOf(scope),origin:'experimental',active:true,
   // Traps have no native round limit. Existing D04 review policy applies.
-  bounded:!['traps','shield','decoy','worldHealth'].includes(x.store)&&!(x.store==='heroCondition'&&(!save.combat||![...dotConditions,'stunned'].includes(x.origin.field)))&&x.origin.conditionId!=='diseased'&&!(x.store==='nativeSlot'&&['coat','decoy','haste'].includes(x.origin.field))&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'})),...worldInventory(save,scope)];
+  bounded:!['traps','shield','decoy','worldHealth','arenaGuard'].includes(x.store)&&!(x.store==='heroCondition'&&(!save.combat||![...dotConditions,'stunned'].includes(x.origin.field)))&&x.origin.conditionId!=='diseased'&&!(x.store==='nativeSlot'&&['coat','decoy','haste'].includes(x.origin.field))&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'})),...worldInventory(save,scope)];
 }
 // Exact pending native rows only. Secondary effects created by execution, shared
 // statuses, shields, and world effects still require their own host projection.
@@ -995,7 +1091,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   ok((base.spellcraft?.treatmentWorld===undefined&&world.length===0)||coverage?.nativeTreatmentWorld===true,'NATIVE_WORLD_COVERAGE_REQUIRED');
   ok(!active.some(x=>x.store==='nativeSlot'||x.store==='decoy')||coverage?.nativeReplacementSlots===true,'NATIVE_SLOT_COVERAGE_REQUIRED');
   ok(!active.some(x=>x.store==='heroCondition')||coverage?.nativeHeroConditions===true,'NATIVE_HERO_COVERAGE_REQUIRED');
-  ok(!active.some(x=>x.store==='arenaEffect')||coverage?.nativeArenaEffects===true,'NATIVE_ARENA_COVERAGE_REQUIRED');
+  ok(!active.some(x=>(x.store==='arenaEffect'||x.store==='arenaGuard'))||coverage?.nativeArenaEffects===true,'NATIVE_ARENA_COVERAGE_REQUIRED');
   ok(!active.some(x=>x.store==='worldHealth')||coverage?.nativeWorldHealth===true,'NATIVE_WORLD_HEALTH_COVERAGE_REQUIRED');
   const extended=active.some(x=>x.store!=='persist'),exclusive=active.some(x=>['shield','condition'].includes(x.store)),mixed=active.some(x=>x.shared);
   ok(coverage?.verified===true&&coverage.complete===true&&
@@ -1071,7 +1167,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   (next.spellcraft.portReceipts??={})[key]=receipt;
   ok(game.S()===live&&same(live,base)&&game.U()===u&&!u.busy&&!u.play&&!u.saveConflict,'STALE_NATIVE_SAVE');
   const result=game.tx('spellcraft-'+key,{kind:'spellcraft-revoke',digest},()=>{
-   for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive','spellcraftShared','spellcraftSlots','spellcraftDecoys','spellcraftArena','g',...nativeFields])
+   for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive','spellcraftShared','spellcraftSlots','spellcraftDecoys','spellcraftArena','spellcraftArenaGuards','g',...nativeFields])
     if(!same(next[slot][store],base[slot][store]))live[slot][store]=clone(next[slot][store]);
    for(const field of ['hc','disease','inj'])if(!same(next.hero[field],base.hero[field]))live.hero[field]=clone(next.hero[field]);
    live.spellcraft=clone(next.spellcraft);
@@ -1086,4 +1182,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,observeDeferredContinuation,observeArenaEffect,observeArenaWeather,observeWorldHealth,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,observeDeferredContinuation,observeArenaEffect,observeArenaWeather,observeArenaTick,observeWorldHealth,inventory,project,createLocalPersistentRevocation};

@@ -950,3 +950,57 @@ test('native injury cure and later same-kind injury never resurrect old provenan
  const saved=cp(s),r=healthCovered(g,'exploit').api.transact(request(g));
  A.equal(r.receipt.ended,0);A.deepEqual(g.H(),saved.hero);
 });
+
+function elementTick(x){
+ const {g,c}=x,b=cp(x.s);const B=g.window.ValcrestReactionBridge;
+ c.g.combat2=B.tick(c.g.combat2).arena;c.g.t=cp(c.g.combat2.terrain);
+ return port.observeArenaTick(b,x.s);
+}
+test('native tick projects multiple independent zone and wall countdowns atomically',()=>{
+ const x=arenaFixture(),{s,c,g}=x;let b=cp(s);
+ g.gCombat2Reaction('wasser',[{x:1,y:1}]);port.observeArenaEffect(b,s,{kind:'zone',type:'wet',x:1,y:1},{kind:'max',amount:2,scope,requestId:'wet'});
+ b=cp(s);g.gCombat2Reaction('erde',[{x:3,y:1}]);
+ const wall=c.g.combat2.objects.find(o=>o.temporary);
+ port.observeArenaEffect(b,s,{kind:'object',id:wall.instanceId},{kind:'create',amount:3,scope,requestId:'wall'});
+ const t=elementTick(x);A.equal(t.tracked,2);A.equal(t.review,0);
+ A.equal(c.g.combat2.zones[0].duration,1);
+ A.equal(c.g.combat2.objects.find(o=>o.temporary).duration,2);
+ const r=arenaCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,3);A.equal(c.g.combat2.zones.length,0);A.equal(c.g.combat2.objects.some(o=>o.temporary),false);
+});
+test('native physical spread retains dependency guard after original fire zone expires',()=>{
+ const x=arenaFixture(),{g,s,c}=x,E=g.window.ValcrestEnvironment;
+ c.g.combat2.objects.push(E.instantiate('crate',3,2,'crate'));
+ let b=cp(s);g.gCombat2Reaction('feuer',[{x:2,y:2}]);
+ port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:2,y:2},{kind:'max',amount:3,scope,requestId:'fire'});
+ const tick=elementTick(x);A.ok(tick.events.some(e=>e.type==='spread'));A.ok(tick.review>0);
+ A.ok(c.g.combat2.objects.find(o=>o.instanceId==='crate').state==='burning');
+ const q=request(g),before=cp(s),r=arenaCovered(g,'exploit').api.transact(q);
+ A.equal(r.receipt.paused,true);A.equal(r.receipt.ended,0);A.deepEqual(c.g,before.combat.g);
+ A.ok(arenaCovered(reload(s),'exploit').api.transact(q).replayed);
+ // Native rain removes the fires. Existing smoke may persist and must
+ // finish naturally before a new critical request can be confirmed.
+ c.g.combat2.weather={exposed:true,weather:'regen'};weatherStep(x,'apply');
+ for(let i=0;i<5;i++)elementTick(x);
+ A.equal(port.inventory(s,scope).some(r=>r.engineId==='nativeArenaGuard'),false);
+ const done=arenaCovered(g,'exploit').api.transact(request(g,'retryFire'));
+ A.equal(done.receipt.paused,false);A.equal(done.receipt.ended,1);
+ A.equal(c.g.combat2.objects.find(o=>o.instanceId==='crate').state,'wet');
+});
+test('native heat thaw dependency survives the ice zone itself without reversing physical change',()=>{
+ const x=arenaFixture(),{s,c,g}=x,a=c.g.combat2;a.weather={exposed:true,weather:'hitze'};
+ const b=cp(s);a.zones.push({x:1,y:1,type:'ice',duration:2});
+ port.observeArenaEffect(b,s,{kind:'zone',type:'ice',x:1,y:1},{kind:'max',amount:2,scope,requestId:'ice'});
+ const t=elementTick(x);A.equal(t.review,1);A.ok(c.g.combat2.zones.some(z=>z.type==='wet'));
+ const q=request(g),r=arenaCovered(g,'exploit').api.transact(q);A.equal(r.receipt.paused,true);
+ for(let i=0;i<4;i++)elementTick(x);
+ A.equal(port.inventory(s,scope).some(r=>r.engineId==='nativeArenaGuard'),false);
+ A.equal(arenaCovered(g,'exploit').api.transact(request(g,'retryThaw')).receipt.paused,false);
+});
+test('native tick mismatch cannot discard tracked provenance',()=>{
+ const x=arenaFixture(),{g,s,c}=x,b=cp(s);
+ g.gCombat2Reaction('wasser',[{x:1,y:1}]);port.observeArenaEffect(b,s,{kind:'zone',type:'wet',x:1,y:1},{kind:'max',amount:2,scope,requestId:'wet'});
+ const before=cp(s);c.g.combat2=g.window.ValcrestReactionBridge.tick(c.g.combat2).arena;
+ c.g.combat2.zones[0].duration++;
+ const after=cp(s);A.throws(()=>port.observeArenaTick(before,s),/NATIVE_ARENA_TICK_RESULT/);A.deepEqual(s,after);
+});
