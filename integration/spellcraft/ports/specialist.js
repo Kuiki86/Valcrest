@@ -65,7 +65,7 @@ for(const p of fusion.list()){
 function describe(key){return structuredClone(profiles.get(key));}
 // Bind only inside the server after resolving a trusted, isolated snapshot.
 // Caller supplies engine evidence, never a request object from a player or DM.
-function preview(snapshot,binding,action,environment){
+function invoke(snapshot,binding,action,environment,personal=false){
  const c=require('./catalog'),spec=profiles.get(binding.effectId);
  const entry=c.spellSnapshot().entries.find(p=>p.id===binding.effectId);
  ok(spec&&entry?.specialist&&binding.catalogRevision===c.revision&&same(binding.profile,entry.draft.profile),'STALE_SPECIALIST');
@@ -78,6 +78,15 @@ function preview(snapshot,binding,action,environment){
  const request={...structuredClone(args),actorId,rank,id:action.requestId,expectedRevision:action.revision,spellId:spec.parent};
  if(spec.parent!==entry.id)request.variant=entry.id;
  const state=structuredClone(snapshot);
+ const source=snapshot.actors[actorId];
+ if(personal){
+  ok(['prepare','begin'].includes(spec.trigger)&&spec.parent===entry.id&&int(binding.mastery,rank,4)&&
+   id(binding.discoveryId)&&id(binding.profileId)&&int(binding.discoveryRevision),'INVALID_PERSONAL_LIFECYCLE');
+  // Lend exactly the host-proven rank on the isolated copy. No new unlock or XP.
+  const actor=state.actors[actorId];
+  if(!actor.learnedFusions.includes(spec.parent))actor.learnedFusions.push(spec.parent);
+  (actor.progress.fusionMastery??={})[spec.parent]=binding.mastery;
+ }
  const result=spec.trigger==='prepare'?require('../valcrest_spellcraft_work/reaction_engine').prepare(state,request):
   spec.trigger==='begin'?require('../valcrest_spellcraft_work/treatment_engine').begin(state,request):
   fusion.cast(state,request,environment);
@@ -85,9 +94,28 @@ function preview(snapshot,binding,action,environment){
  const cost=snapshot.actors[actorId].mana-result.state.actors[actorId].mana;
  const reserved=spec.trigger==='prepare';
  ok(int(cost,1)&&cost===(reserved?result.receipt.manaReserved:result.receipt.manaSpent),'SPECIALIST_COST_MISMATCH');
- // Only report non-private measurements. The mutated copy never leaves this function.
- return c.freeze({effectId:entry.id,catalogRevision:c.revision,rank,mode:spec.mode,trigger:spec.trigger,
+ if(personal){
+  const actor=result.state.actors[actorId];
+  actor.progress=structuredClone(source.progress);
+  actor.learnedFusions=structuredClone(source.learnedFusions);
+  const instance=reserved?actor.reaction:result.state.rituals[action.requestId];
+  ok(instance?.id===action.requestId&&instance.spellId===entry.id,'MISSING_LIFECYCLE_INSTANCE');
+  instance.originKey=require('./revocation').originKey({...binding,ownerId:actorId});
+  if(reserved)require('../valcrest_spellcraft_work/cast_engine').validateState(result.state);
+  else require('../valcrest_spellcraft_work/treatment_engine').validateWorld(result.state);
+ }
+ return {entry,spec,result,cost,reserved};
+}
+function preview(snapshot,binding,action,environment){
+ const c=require('./catalog'),{entry,spec,result,cost,reserved}=invoke(snapshot,binding,action,environment);
+ // Only report non-private measurements. The mutated copy never leaves preview.
+ return c.freeze({effectId:entry.id,catalogRevision:c.revision,rank:binding.rank,mode:spec.mode,trigger:spec.trigger,
   manaSpent:reserved?0:cost,manaReserved:reserved?cost:0,revision:result.state.revision,
   stateDigest:c.hash(result.state),eventDigest:c.hash(result.events),receiptDigest:c.hash(result.receipt)});
 }
-module.exports={describe,preview};
+// Staging seam for trusted isolated lifecycle verification only. Not connected to
+// runtime.run, createHost, Discovery grants, the native save, or the client.
+function stagePersonalLifecycle(snapshot,binding,action){
+ return invoke(snapshot,binding,action,undefined,true).result;
+}
+module.exports={describe,preview,stagePersonalLifecycle};
