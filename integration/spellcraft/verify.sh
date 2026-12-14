@@ -50,6 +50,7 @@ fi
 if [[ -f "$base/../discovery/registry.mjs" ]]; then
  if [[ -f "$host/tests/helpers/host.cjs" ]]; then
   node "$base/ports/discovery.contract.mjs" "$base/../discovery" "$host"
+  node "$base/ports/native-persistent.contract.mjs" "$base/../discovery" "$host"
  else
   node "$base/ports/discovery.contract.mjs" "$base/../discovery"
  fi
