@@ -116,3 +116,7 @@ Geprüfter Code-Stand 679a1b63, [CI 49294437245](https://github.com/Kuiki86/Valc
 ## Entscheidung 48 – Technische Abschlussphase T0–T7
 
 Die [technische Abschlussroadmap](TECHNISCHE_ABSCHLUSSROADMAP_1.7.28.md) konkretisiert die verbleibenden Arbeiten der Wellen 13–16 und gemeinsamen Discovery-Gates. T0 geprüft; T1 beginnt als nächstes. W17 / Arcane Research 2.0 bewusst zurückgestellt: die 123 Designaufgaben und drei Referenzmodelle dienen als Schnittstellenbasis, 120 weitere Unterrichtsmodelle bleiben catalogued. Neue grundlegende Spielentscheidungen erfordern Nutzerfreigabe. Nach tatsächlicher technischer Abnahme Übergabepaket für neuen Research-Chat erstellen. Main/#143 unverändert. Kein neuer Implementierungsnachweis aus dieser Planungswelle.
+
+## T1a · Gemeinsame native Transaktionsgrenze (Entscheidung 49)
+
+Code-Stand 4752978e, [CI 49305597631](https://github.com/Kuiki86/Valcrest/actions/runs/49305597631) vollständig grün. Neue `native-commit.js`-Grenze; verified progression und eng begrenzter D04-Native-Pfad ohne laufende Effekte; sechs zusätzliche gemeinsame Verträge, jetzt 55/55. Tatsächlicher nativer Ledger, injizierter CAS/Inventarport. Produktiver Backend-/Auth-/CAS-Nachweis, aktive native Effekte und Workshop-Persistenz offen; keine neue Live-Freigabe. Details: Entscheidung 49 und technische Abschlussroadmap.
