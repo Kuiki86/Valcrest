@@ -333,3 +333,13 @@ for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','e
  if(reason==='exploit'){A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,ward?'ward':'seal');A.equal(after.runeRetirements['rune-cast1'].reason,'released');if(!ward)A.equal(f.structureMax(after,'door',100),100);}else A.deepEqual(after,before);
  A.ok((await api.transact('hero',q)).replayed);
 });
+for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','exploit'])for(const effectId of require('./catalog').spellSnapshot().entries.filter(e=>e.specialist?.target==='aura').map(e=>e.id))test(`${slot}: aura ${effectId} ${reason}, independent source and spent tick`,async()=>{
+ const rev=require('./revocation'),{stagePersonalLifecycle}=require('./specialist'),aura=require('../valcrest_spellcraft_work/aura_engine'),effects=require('../valcrest_spellcraft_work/fusion_effects');
+ const x=hostContext(),{state,binding,action}=fixture(effectId,3);state.actors.hero.progress.characterLevel=20;
+ const staged=stagePersonalLifecycle(state,binding,{...action,inputs:{hostCheck:{authorized:true,effectId}}});x.save[slot]=JSON.parse(JSON.stringify(staged.state));if(slot==='suspendedCombat')delete x.save.combat;
+ const s=x.save[slot],key='aura-cast1',category=effects.route(effectId);s.fusionAuras.official={id:'official',spellId:effectId,rank:1,ownerId:'hero',remaining:3};s.auraMembership={foe:[key]};s.auraUsed={[`1:foe:${category}`]:true};
+ const before=structuredClone(s),q=revoke(x,reason),api=createHost(services(x));A.equal(x.revocation.inventory.effects.length,1);A.equal(x.revocation.inventory.effects[0].bounded,true);
+ const result=await api.transact('hero',q),after=x.save[slot];A.equal(result.receipt.paused,false);A.equal(result.receipt.ended,reason==='exploit'?1:0);A.deepEqual(after.actors,before.actors);A.deepEqual(after.fusionAuras.official,before.fusionAuras.official);A.deepEqual(after.auraUsed,before.auraUsed);
+ if(reason==='exploit'){A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,'fusionAura');A.deepEqual(after.auraMembership.foe,[]);A.equal(aura.modifiers(after,{targetId:'foe',sources:[],hostCheck:{authorized:true,snapshotConfirmed:true,round:1,auraChecks:{official:{targetId:'foe',confirmed:true,eligible:true,relation:'ally',reachable:true}}}})[category],1);}else A.deepEqual(after,before);
+ A.ok((await api.transact('hero',q)).replayed);
+});
