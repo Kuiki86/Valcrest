@@ -310,3 +310,15 @@ for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','e
  if(reason==='exploit'){A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,effectId==='tiersprache'?'animalSpeech':'signalFusion');}else A.deepEqual(after,before);
  A.ok((await api.transact('hero',q)).replayed);
 });
+for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','exploit'])for(const effectId of ['001','007','V-024'])test(`${slot}: illusion ${effectId} D04 ${reason} and independent scene`,async()=>{
+ const f=require('../valcrest_spellcraft_work/illusion_engine'),rev=require('./revocation'),{stagePersonalLifecycle}=require('./specialist');
+ const x=hostContext(),{state,binding,action}=fixture(effectId,3);state.actors.hero.position={x:3,y:3};state.actors.hero.progress.coreMastery.trugbild=4;
+ if(effectId===f.VEIL)state.actors.hero.progress.coreMastery[f.DOUBLE]=3;
+ const inputs={hostCheck:{authorized:true,decoyPlacement:true},...(effectId===f.DOUBLE?{decoys:[{x:3,y:4}]}:effectId===f.SCENE?{center:{x:4,y:4}}:{})};
+ const staged=stagePersonalLifecycle(state,binding,{...action,inputs});x.save[slot]=JSON.parse(JSON.stringify(staged.state));if(slot==='suspendedCombat')delete x.save.combat;
+ x.save[slot].illusions['illusion-official']={id:'illusion-official',spellId:f.SCENE,ownerId:'hero',rank:1,remaining:2,decoys:[],center:{x:5,y:5,z:0}};
+ const before=structuredClone(x.save[slot]),q=revoke(x,reason),api=createHost(services(x));A.equal(x.revocation.inventory.effects.length,1);
+ const result=await api.transact('hero',q),after=x.save[slot];A.equal(result.receipt.paused,false);A.equal(result.receipt.ended,reason==='exploit'?1:0);A.deepEqual(after.actors,before.actors);A.deepEqual(after.illusions['illusion-official'],before.illusions['illusion-official']);
+ if(reason==='exploit'){A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,'illusion');}else A.deepEqual(after,before);
+ A.ok((await api.transact('hero',q)).replayed);
+});
