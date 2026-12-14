@@ -236,3 +236,27 @@ for(const effectId of spatial.spells)for(let rank=1;rank<=4;rank++)test(`${effec
   const ended=copy(v.state);life.end(ended,life.list(ended).find(e=>e.instanceId===key),'revoked',()=>{});A.equal(rev.inventory({combat:ended},origin).length,0);A.equal(spatial.policy(ended,'hero').physicalAction,true);A.deepEqual(ended.actors.hero,saved.actors.hero);
  }
 });
+const temporal=engine('temporal_engine'),gravity=engine('gravity_engine'),magnetism=engine('magnetism_engine');
+for(const effectId of [temporal.STASIS,gravity.SPELL,magnetism.SPELL])for(let rank=1;rank<=4;rank++)test(`${effectId} rank ${rank}: personal field lifecycle and retained consequences`,()=>{
+ const s=combat(),hero=s.actors.hero;Object.assign(hero.progress.coreMastery,Object.fromEntries(sc.inspect(effectId).cores.map(k=>[k,5])));
+ hero.position={x:1,y:1};s.actors.foe.position={x:2,y:2};
+ s.magneticObjects={iron:{uid:'iron',massGrams:3000,location:'loose',position:{x:4,y:3},protected:false,quest:false,material:{kind:'iron',ferromagnetic:true,conductive:true,pole:'none'}}};
+ const entry=c.spellSnapshot().entries.find(e=>e.id===effectId),origin={ownerId:'hero',discoveryId:'trial',profileId:'experiment',discoveryRevision:3},binding={...origin,actorId:'hero',effectId,rank,mastery:rank,catalogRevision:c.revision,profile:entry.draft.profile};
+ const inputs=effectId===temporal.STASIS?{targetId:'foe',hostCheck:{lineOfSight:true,protected:false,immune:false,resisted:false}}:effectId===gravity.SPELL?{origin:{x:2,y:2},direction:'east',hostCheck:{authorized:true,lineOfSight:true}}:{anchor:{x:2,y:2},hostCheck:{authorized:true,lineOfSight:true}};
+ const action={actorId:'hero',effectId,rank,requestId:'field',revision:s.revision,authorized:true,inputs},before=copy(s),x=specialist.stagePersonalLifecycle(s,binding,action),saved=copy(x.state);
+ A.deepEqual(s,before);A.deepEqual(saved.actors.hero.progress,hero.progress);A.deepEqual(saved.actors.hero.learnedFusions,hero.learnedFusions);A.equal(saved.actors.hero.mana,100-sc.quoteFusion(effectId,hero.harmony,rank));A.equal(saved.actors.hero.actions,2);
+ const rows=rev.inventory({combat:saved},origin);A.equal(rows.length,1);A.equal(rows[0].bounded,true);A.equal(rev.inventory({suspendedCombat:saved},origin).length,1);A.equal(rev.inventory({combat:saved},{...origin,discoveryRevision:4}).length,0);
+ let active=saved;
+ if(effectId===temporal.STASIS){
+  A.equal(temporal.policy(saved,'foe').action,false);A.equal(temporal.policy(saved,'foe').cooldownTick,true);
+  const resisted=specialist.stagePersonalLifecycle(s,binding,{...action,inputs:{...inputs,hostCheck:{...inputs.hostCheck,resisted:true}}});A.equal(rev.inventory({combat:resisted.state},origin).length,0);A.equal(resisted.state.actors.hero.mana,saved.actors.hero.mana);A.deepEqual(resisted.state.temporal.used,[]);
+  const tick=call(cast.advanceRound,saved,q(saved,'round',{})).state;A.equal(tick.temporal.active.field.remaining,rank>=3?2:1);
+  let t=copy(saved);for(let n=0;n<(rank>=3?2:1);n++){const req=q(t,'skip'+n,{targetId:'foe'}),v=call(temporal.skipTurn,t,req);replay(temporal.skipTurn,v,req);t=v.state;}A.equal(rev.inventory({combat:t},origin).length,0);A.deepEqual(t.temporal.used,['foe']);
+ }else if(effectId===gravity.SPELL){
+  const req=q(saved,'force',{targetId:'foe',fields:[],hostCheck:{authorized:true,resisted:false,immune:false,protected:false,singleCell:true}}),v=call(gravity.resolve,saved,req);replay(gravity.resolve,v,req);active=copy(v.state);A.equal(active.gravityTicks.foe,1);deny(gravity.resolve,active,q(active,'again',{...req,id:'again',expectedRevision:active.revision}),'GRAVITY_ALREADY_TICKED');
+ }else{
+  const req=q(saved,'move',{fieldId:'field',objectId:'iron',mode:'attract',hostCheck:{authorized:true,identified:true,visible:true}}),v=call(magnetism.resolve,saved,req);replay(magnetism.resolve,v,req);active=v.state;A.ok(v.receipt.distance>0);A.equal(active.magneticFields.field.massUsed,3000);deny(magnetism.resolve,active,q(active,'again',{...req,id:'again',expectedRevision:active.revision}),'MAGNETIC_OBJECT_ALREADY_USED');
+ }
+ if(effectId!==temporal.STASIS){let t=copy(saved);for(let n=0;n<rank+1;n++)t=call(cast.advanceRound,t,q(t,'round'+n,{})).state;A.equal(rev.inventory({combat:t},origin).length,0);}
+ const ended=copy(active),events=[];life.end(ended,life.list(ended).find(e=>e.instanceId==='field'),'revoked',(type,detail)=>events.push({type,...detail}));A.equal(rev.inventory({combat:ended},origin).length,0);A.deepEqual(ended.actors,active.actors);A.deepEqual(ended.magneticObjects,active.magneticObjects);A.deepEqual(ended.gravityTicks,active.gravityTicks);A.deepEqual(ended.temporal?.used,active.temporal?.used);A.equal(JSON.stringify(events).includes(rev.originKey(origin)),false);
+});
