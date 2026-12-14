@@ -1,0 +1,29 @@
+'use strict';
+// W15: reviewable, read-only catalogue; no Discovery assignments, grants or XP.
+const raw=require('../Valcrest_Research_1.5/catalog.json');
+const {ok,int}=require('../valcrest_spellcraft_work/modular_transaction');
+const discipline={ARC:'Arcana',MEC:'Mechanica',ELE:'Electrica',OPT:'Optica',ALC:'Alchemica',THE:'Thermica',MAT:'Materia',VIT:'Vitalis'};
+// Proposed discipline mentors are existing school mentors, not new NPCs.
+const disciplineSchools={Arcana:['bann','runen','verw','erk'],Mechanica:['kraft','hex'],Electrica:['hex'],Optica:['illu','licht'],Alchemica:['verw','druide'],Thermica:['hervor','hex'],Materia:['verw','runen'],Vitalis:['druide','licht','blut']};
+// Reviewed exceptions to the original ordered role suggestion. Neither this
+// review nor the original schoolProposal changes schoolId or grants access.
+const preferred={'V-027':'nekro','pair:ERK-02:G-034':'erk','pair:009:heiligeslicht':'licht'};
+const trialHints={'MEC-001':'weigh','OPT-001':'mirror','ELE-006':'nodeRead'};
+function reviewSnapshot(){
+ const c=require('./catalog'),snapshot=c.snapshot(),schools=new Map(snapshot.schools.filter(s=>s.kind==='magic').map(s=>[s.id,s]));
+ const entries=c.spellSnapshot().entries.map(e=>{
+  const proposed=e.schoolProposal,choices=e.schoolId?[e.schoolId]:[proposed?.primarySchoolId,...proposed?.secondarySchoolIds??[]].filter(Boolean);
+  const primary=e.schoolId??preferred[e.id]??choices[0];
+  ok(choices.includes(primary)&&choices.every(k=>schools.has(k)),'RESEARCH_SCHOOL_DRIFT');
+  const school=schools.get(primary);
+  return {effectId:e.id,schoolId:e.schoolId,reviewStatus:e.schoolId?'source-bound':'proposed',primarySchoolId:primary,secondarySchoolIds:choices.filter(k=>k!==primary),assetId:school.assetId,mentorCandidates:school.mentorIds,mentorAssignmentVerified:false};
+ });
+ const disciplines=snapshot.disciplines.map(id=>({id,schoolCandidates:disciplineSchools[id],mentorCandidates:[...new Set(disciplineSchools[id].flatMap(k=>schools.get(k).mentorIds))],assignmentVerified:false}));
+ const ids=new Set(),tasks=raw.map(t=>{
+  const disciplineId=discipline[t.id.split('-')[0]];
+  ok(disciplineId&&!ids.has(t.id)&&int(t.level,1,5)&&t.status==='catalogued','RESEARCH_TASK_DRIFT');ids.add(t.id);
+  return {id:t.id,name:t.name,disciplineId,level:t.level,status:t.status,trialHint:trialHints[t.id]??null,learningGoals:[],effectIds:[],accessVerified:false};
+ });
+ return c.freeze({catalogRevision:c.revision,revision:c.hash([c.revision,entries,disciplines,tasks]),complete:false,verified:false,directorId:null,entries,disciplines,tasks});
+}
+module.exports={reviewSnapshot};
