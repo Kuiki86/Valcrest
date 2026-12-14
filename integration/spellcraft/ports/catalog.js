@@ -107,7 +107,7 @@ const path=require('node:path');
 const root=path.join(__dirname,'../valcrest_spellcraft_work');
 const engineDigest=hash(readdirSync(root).filter(name=>/\.(js|json)$/.test(name)&&!name.startsWith('test')).sort()
  .map(file=>[file,hash(readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n'))]));
-const adapterDigest=hash(['catalog.js','native-standard.js','research-index.js','specialist.js','structure-lifecycle.js','attribute-lifecycle.js','control-lifecycle.js','final-lifecycle.js','extended.js','host.js','runtime.js','scenarios.js','revocation.js','progression.js','native.js','combat_probe.js','game.js','workshop.js'].map(file=>readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n')));
+const adapterDigest=hash(['catalog.js','native-standard.js','research-index.js','research-decisions.js','specialist.js','structure-lifecycle.js','attribute-lifecycle.js','control-lifecycle.js','final-lifecycle.js','extended.js','host.js','runtime.js','scenarios.js','revocation.js','progression.js','native.js','combat_probe.js','game.js','workshop.js'].map(file=>readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n')));
 const researchDigest=hash(require('../Valcrest_Research_1.5/catalog.json'));
 const revision=hash([version,engineRevision,engineDigest,adapterDigest,researchDigest,host,entries,capabilities,specials,combat.cooldown]);
 const meta={version,engineDigest,adapterDigest,sourceRevision:revision,revision,engineRevision,hostRevision:host.revision,complete:false};
