@@ -27,6 +27,10 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
     add(a.reaction.originKey,'reaction',[actor,a.reaction.id],1);
    }
   }
+  for(const e of Object.values(s.perceptionEffects??{})){
+   if(e.originKey===key)ok(e.ownerId===ownerId,'PERCEPTION_ORIGIN_OWNER_MISMATCH');
+   add(e.originKey,'perception',e.id,e.remaining);
+  }
   for(const [store,kind] of [['transformations','transformation'],['controlledConstructs','controlledConstruct'],['astral','astral'],['imperatives','imperative'],['sealRunes','seal']]){
    for(const e of Object.values(s[store]??{}))add(e.originKey,kind,e.id,kind==='imperative'?1:e.remaining);
   }
@@ -59,7 +63,8 @@ function terminate(s,key,requestId){
     instance.kind==='controlledConstruct'?next.controlledConstructs[instance.instanceId]:
     instance.kind==='astral'?next.astral[instance.instanceId]:
     instance.kind==='imperative'?next.imperatives[instance.recipientId]:
-    instance.kind==='reaction'?actor?.reaction:null;
+    instance.kind==='reaction'?actor?.reaction:
+    instance.kind==='perception'?next.perceptionEffects[instance.instanceId]:null;
    if(source?.originKey===key){
     life.end(next,instance,'revoked',emit);ended++;
    }else if(instance.kind==='strengthening'&&next.strengthening[instance.recipientId]?.originKey===key){
