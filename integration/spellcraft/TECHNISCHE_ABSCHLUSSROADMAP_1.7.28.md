@@ -186,3 +186,6 @@ Native Echo-/Verzögerungs-/Fallen-/Dauereffektzeilen können an ihrem tatsächl
 
 ### T1b – Hast
 Der native einmalige Bonuszug (haste) ist als beobachteter Verbrauchsslot ergänzt. Kritischer Widerruf entfernt nur den noch nicht verbrauchten Bonus; hasteUsed und bereits gespielte Züge bleiben unverändert. Kein zweiter Bonus durch Widerruf. Test mit echtem native cast und erneutem Castversuch.
+
+### T1b – aktueller Nachweis Folgeeffekte
+[CI 49396216292](https://github.com/Kuiki86/Valcrest/actions/runs/49396216292) da594724: alle fünf Workflows grün, 94/94 native Verträge. [CI 49396650842](https://github.com/Kuiki86/Valcrest/actions/runs/49396650842) 9e4982d6: 96/97; die beiden echten Folgeeffekt-Verträge bestanden, ein Negativtest wies ab, aber mit CHILD statt PROGRESS. Explizite Prüfung auf nicht verbrauchte Queue-/Fallen-Elternzeile ergänzt. Kein Lockern der Negativprüfung; erneute CI.

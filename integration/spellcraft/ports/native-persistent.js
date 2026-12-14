@@ -570,7 +570,10 @@ function observeDeferredContinuation(before,after,parentId,steps=[]){
    if(store==='persist'){
     expected[i].left--;
     if(expected[i].left===0&&!now.some(e=>e.spellcraftOrigin?.instanceId===parentId))expected.splice(i,1);
-   }else expected.splice(i,1);
+   }else{
+    ok(!now.some(e=>e.spellcraftOrigin?.instanceId===parentId),'NATIVE_CONTINUATION_PROGRESS');
+    expected.splice(i,1);
+   }
   }
   ok(now.length>=expected.length&&same(now.slice(0,expected.length),expected),'NATIVE_CONTINUATION_PROGRESS');
   for(const [ordinal,e] of now.slice(expected.length).entries()){
