@@ -209,3 +209,30 @@ for(const effectId of auraIds)for(let rank=1;rank<=4;rank++)test(`${effectId} ra
  const fallback=call(auraEngine.resolve,ended,query(ended,'fallback','target-turn'));A.equal(fallback.state.actors.foe.hp,resolved.state.actors.foe.hp);A.deepEqual(fallback.receipt.now,['zz-official']);A.equal(JSON.stringify(events).includes(rev.originKey(origin)),false);
  let tick=copy(saved);for(let n=0;n<2+rank;n++)tick=call(cast.advanceRound,tick,q(tick,'round'+n,{})).state;A.equal(rev.inventory({combat:tick},origin).length,0);
 });
+const spatial=engine('spatial_engine');
+const spatialChecks={authorized:true,visible:true,lineOfSight:true,localTransition:true,sameMap:true,explored:true,supported:true,movementAllowed:true,singleCell:true};
+for(const effectId of spatial.spells)for(let rank=1;rank<=4;rank++)test(`${effectId} rank ${rank}: personal spatial resolution and lifecycle`,()=>{
+ const s=combat(),hero=s.actors.hero;hero.position={x:1,y:3};hero.progress.coreMastery.leerenblick=5;hero.progress.coreMastery.schwebefeld=5;
+ const isJump=effectId===spatial.JUMP;if(isJump)hero.progress.coreMastery[spatial.CORE]=5;
+ const entry=c.spellSnapshot().entries.find(e=>e.id===effectId),origin={ownerId:'hero',discoveryId:'trial',profileId:'experiment',discoveryRevision:3},binding={...origin,actorId:'hero',effectId,rank,mastery:rank,catalogRevision:c.revision,profile:entry.draft.profile};
+ const inputs=isJump?{destination:{x:rank+2,y:3},hostCheck:spatialChecks,resolution:{authorized:true,interrupted:false,postCheck:spatialChecks}}:{hostCheck:{authorized:true}};
+ const action={actorId:'hero',effectId,rank,requestId:'spatial',revision:s.revision,authorized:true,inputs},before=copy(s),x=specialist.stagePersonalLifecycle(s,binding,action),saved=copy(x.state);
+ A.deepEqual(s,before);A.deepEqual(saved.actors.hero.progress,hero.progress);A.deepEqual(saved.actors.hero.learnedFusions,hero.learnedFusions);A.equal(saved.actors.hero.actions,2);A.equal(saved.actors.hero.mana,100-(isJump?sc.quoteFusion(effectId,hero.harmony,rank):sc.inspect(effectId).mana));
+ A.deepEqual(saved.actors.foe,s.actors.foe);A.equal(JSON.stringify(x.events).includes(rev.originKey(origin)),false);
+ if(isJump){
+  A.equal(x.receipt.moved,true);A.equal(saved.actors.hero.position.x,rank+2);A.equal(rev.inventory({combat:saved},origin).length,0);
+  for(const resolution of [{...inputs.resolution,interrupted:true},{...inputs.resolution,postCheck:{...spatialChecks,supported:false}}]){
+   const failed=specialist.stagePersonalLifecycle(s,binding,{...action,inputs:{...inputs,resolution}});A.equal(failed.receipt.moved,false);A.deepEqual(failed.state.actors.hero.position,hero.position);A.equal(failed.state.actors.hero.mana,saved.actors.hero.mana);
+  }
+  for(const field of ['blocked','protected','nullzone']){const blocked=copy(s);blocked.arena[field]=[{x:2,y:3}];A.throws(()=>specialist.stagePersonalLifecycle(blocked,binding,action),/INVALID_SPATIAL_DESTINATION/);}
+  A.throws(()=>specialist.stagePersonalLifecycle(s,binding,{...action,inputs:{...inputs,hostCheck:{...spatialChecks,sameMap:false}}}),/INVALID_SPATIAL_DESTINATION/);
+ }else{
+  const key='astral-spatial',e=saved.astral[key];A.equal(e.stability,spatial.rules(rank).stability);A.equal(saved.actors.hero.hp,hero.hp);A.equal(spatial.policy(saved,'hero').physicalAction,false);
+  A.equal(rev.inventory({combat:saved},origin).length,1);A.equal(rev.inventory({suspendedCombat:saved},origin).length,1);A.equal(rev.inventory({combat:saved},{...origin,discoveryRevision:4}).length,0);
+  const move=q(saved,'move',{actorId:'hero',position:{x:4,y:4},hostCheck:{authorized:true,samePlane:true,routeAllowed:true,distanceMeters:50}}),v=call(spatial.moveProjection,saved,move);replay(spatial.moveProjection,v,move);
+  A.deepEqual(v.state.actors.hero.position,hero.position);A.equal(spatial.projection(v.state,'foe','hero',{authorized:true}),null);A.equal(spatial.projection(v.state,'hero','hero',{authorized:true}).position.x,4);
+  const z=call(life.transition,v.state,q(v.state,'zone',{kind:'nullzone',cells:[{x:4,y:4}]})).state;A.equal(rev.inventory({combat:z},origin).length,0);
+  let tick=copy(saved);for(let n=0;n<5;n++)tick=call(cast.advanceRound,tick,q(tick,'round'+n,{})).state;A.equal(rev.inventory({combat:tick},origin).length,0);
+  const ended=copy(v.state);life.end(ended,life.list(ended).find(e=>e.instanceId===key),'revoked',()=>{});A.equal(rev.inventory({combat:ended},origin).length,0);A.equal(spatial.policy(ended,'hero').physicalAction,true);A.deepEqual(ended.actors.hero,saved.actors.hero);
+ }
+});
