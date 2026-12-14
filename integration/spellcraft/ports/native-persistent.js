@@ -8,7 +8,7 @@ const {hash}=require('./catalog');
 const ritual=require('./revocation');
 const slots=['combat','suspendedCombat'];
 const stores=['persist','queue','traps'];
-const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition',nativeSlot:'nativeSlot'};
+const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition',nativeSlot:'nativeSlot',decoy:'nativeDecoy',heroCondition:'nativeHeroCondition'};
 // Only simple native enemy countdown states; DOT stacks, control protection,
 // oath/wet/frozen interactions and world disease require their own projection.
 const dotConditions=['bleeding','poisoned','burning'];
@@ -33,7 +33,7 @@ function list(s,slot,store='persist'){
 function instanceId(tag,store){
  const parts=[tag.runId,...scopeKeys.map(k=>tag[k]),tag.requestId];
  // Existing persist-only tags remain valid; new tags are bound to store/index.
- return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal,...(store==='condition'?[tag.targetId,tag.conditionId]:store==='nativeSlot'?[tag.field]:[])]);
+ return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal,...(store==='condition'?[tag.targetId,tag.conditionId]:['nativeSlot','heroCondition'].includes(store)?[tag.field]:[])]);
 }
 function validateTag(tag,runId,store){
  validScope(tag);
@@ -361,6 +361,120 @@ function observeNativeSlot(before,after,field,{kind,scope=null,requestId,slot='c
  const staged=clone(after);staged[slot].spellcraftSlots=rows;all(staged);
  n.spellcraftSlots=clone(rows);return clone(tag);
 }
+// Additive native illusion pool: identical ambiguity rules to shield points,
+// without shield traits. No invented priority among consumed images.
+function decoyRows(c){
+ if(c==null||c.spellcraftDecoys===undefined)return [];
+ ok(Array.isArray(c.spellcraftDecoys),'NATIVE_DECOY_SHAPE');return c.spellcraftDecoys;
+}
+function validateDecoys(c,runId){
+ const rows=decoyRows(c),total=fieldValue(c,'decoy');
+ if(!rows.length)return [];
+ ok(rows.every(p=>p&&(p.tag===null||p.tag&&typeof p.tag==='object')&&int(p.lo)&&int(p.hi,p.lo)&&p.hi>0&&p.hi<=total)&&
+  sum(rows,p=>p.lo)<=total&&sum(rows,p=>p.hi)>=total,'NATIVE_DECOY_BOUNDS');
+ const tags=rows.filter(r=>r.tag).map(r=>r.tag);
+ ok(tags.length&&new Set(tags.map(t=>t.instanceId)).size===tags.length,'NATIVE_DECOY_ORIGIN');
+ for(const t of tags){validateTag(t,runId,'decoy');ok(t.ordinal===0,'NATIVE_DECOY_ORIGIN');}
+ return tags;
+}
+function observeDecoys(before,after,{kind,amount,scope=null,requestId,slot='combat'}={}){
+ ok(slots.includes(slot)&&['add','consume','clear'].includes(kind),'NATIVE_DECOY_OPERATION');
+ const c=before[slot],n=after[slot],runId=before.persist?.run_id;
+ ok(c&&n&&runId===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
+  same(decoyRows(c),decoyRows(n))&&same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_DECOY_CONTEXT');
+ const old=fieldValue(c,'decoy'),now=fieldValue(n,'decoy'),known=all(before);
+ let parts=clone(decoyRows(c)),tag=null;
+ if(!parts.length&&old>0)parts=[{tag:null,lo:old,hi:old}];
+ if(kind==='add'){
+  ok(int(amount,1)&&now===old+amount,'NATIVE_DECOY_OPERATION');
+  if(scope){
+   validScope(scope);ok(id(requestId)&&slot==='combat'&&c.round===n.round,'NATIVE_DECOY_CONTEXT');
+   const a=before.spellcraft?.experimental?.[scope.discoveryId],b=after.spellcraft?.experimental?.[scope.discoveryId];
+   ok(a&&!a.revocation&&matches({...a,discoveryId:scope.discoveryId},scope)&&b&&!b.revocation&&
+    matches({...b,discoveryId:scope.discoveryId},scope),'PERSONAL_ACCESS_REVOKED');
+   tag={...scopeOf(scope),runId,requestId,store:'decoy',ordinal:0};tag.instanceId=instanceId(tag,tag.store);
+   ok(!known.some(r=>r.origin.instanceId===tag.instanceId),'NATIVE_EFFECT_DUPLICATE');
+  }
+  parts.push({tag,lo:amount,hi:amount});
+ }else{
+  ok(scope===null,'NATIVE_DECOY_CONTEXT');
+  if(kind==='clear'){ok(now===0,'NATIVE_DECOY_OPERATION');parts=[];}
+  else{
+   ok(int(amount,1)&&now===old-amount,'NATIVE_DECOY_OPERATION');
+   parts=parts.map(p=>({...p,lo:Math.max(0,p.lo-amount),hi:Math.min(p.hi,now)})).filter(p=>p.hi>0);
+  }
+ }
+ parts=tighten(parts,now);if(!parts.some(p=>p.tag))parts=[];
+ const staged=clone(after);staged[slot].spellcraftDecoys=parts;all(staged);
+ n.spellcraftDecoys=clone(parts);return clone(tag);
+}
+function removeDecoys(c,ids){
+ if(c.spellcraftDecoys===undefined)return;
+ const rows=decoyRows(c),chosen=p=>!!p.tag&&ids.has(p.tag.instanceId);
+ if(!rows.some(chosen))return;
+ const [lo,hi]=bounds(rows,c.decoy,chosen);
+ ok(lo===hi,'NATIVE_SHARED_ALLOCATION_REVIEW');
+ c.decoy-=lo;
+ const rest=tighten(rows.filter(p=>!chosen(p)),c.decoy);
+ c.spellcraftDecoys=rest.some(p=>p.tag)?rest:[];
+}
+// Hero hc belongs to the save, not to any particular combat snapshot.
+// The original heroCond is SET, not MAX; its resisted/failed calls do not
+// produce a source. Persist only exact observed, authorized replacements.
+function heroRows(save){
+ const rows=save.spellcraft?.heroConditions;
+ if(rows===undefined)return [];
+ ok(Array.isArray(rows),'NATIVE_HERO_CONDITION_SHAPE');return rows;
+}
+function heroValue(save,field){
+ ok(supportedConditions.includes(field)&&save.hero?.hc&&typeof save.hero.hc==='object','NATIVE_HERO_CONDITION_SCOPE');
+ const v=save.hero.hc[field]??0;ok(int(v),'NATIVE_HERO_CONDITION_VALUE');return v;
+}
+function validateHeroRow(save,r){
+ const t=r?.tag;ok(t&&supportedConditions.includes(t.field)&&t.ordinal===0,'NATIVE_HERO_CONDITION_SHAPE');
+ validateTag(t,save.persist.run_id,'heroCondition');
+ ok(int(r.current,1)&&heroValue(save,t.field)===r.current,'NATIVE_HERO_CONDITION_UNOBSERVED');
+ return t;
+}
+function observeHeroCondition(before,after,field,{kind,scope=null,requestId,amount}={}){
+ ok(['set','tick','clear'].includes(kind)&&before.persist?.run_id===after.persist?.run_id&&
+  before.persist.revision===after.persist.revision&&same(heroRows(before),heroRows(after)),'NATIVE_HERO_CONDITION_CONTEXT');
+ const old=heroValue(before,field),now=heroValue(after,field),known=all(before),rows=clone(heroRows(before));
+ const idx=rows.findIndex(r=>r.tag.field===field);let tag=null;
+ if(kind==='set'){
+  ok(int(amount,1)&&now===amount,'NATIVE_HERO_CONDITION_WRITE');
+  if(scope){
+   validScope(scope);ok(id(requestId),'NATIVE_HERO_CONDITION_CONTEXT');
+   const a=before.spellcraft?.experimental?.[scope.discoveryId],b=after.spellcraft?.experimental?.[scope.discoveryId];
+   ok(a&&!a.revocation&&matches({...a,discoveryId:scope.discoveryId},scope)&&b&&!b.revocation&&
+    matches({...b,discoveryId:scope.discoveryId},scope),'PERSONAL_ACCESS_REVOKED');
+   tag={...scopeOf(scope),runId:before.persist.run_id,requestId,store:'heroCondition',field,ordinal:0};tag.instanceId=instanceId(tag,tag.store);
+   ok(!known.some(r=>r.origin.instanceId===tag.instanceId),'NATIVE_EFFECT_DUPLICATE');
+  }
+ }else{
+  ok(scope===null,'NATIVE_HERO_CONDITION_CONTEXT');
+  if(kind==='clear')ok(now===0,'NATIVE_HERO_CONDITION_WRITE');
+  else{
+   ok(dotConditions.includes(field)&&int(amount,1)&&now===Math.max(0,old-amount),'NATIVE_HERO_CONDITION_WRITE');
+   if(idx>=0&&now>0)tag=rows[idx].tag;
+  }
+ }
+ if(idx>=0)rows.splice(idx,1);
+ if(tag)rows.push({tag:clone(tag),current:now});
+ const staged=clone(after);staged.spellcraft.heroConditions=rows;all(staged);
+ after.spellcraft.heroConditions=clone(rows);return clone(tag);
+}
+function removeHeroConditions(save,ids){
+ if(save.spellcraft?.heroConditions===undefined)return;
+ const kept=[];
+ for(const r of heroRows(save)){
+  if(!ids.has(r.tag.instanceId)){kept.push(r);continue;}
+  // Existing artifact-owned absolute slow deadline is an independent source.
+  if(r.tag.field==='slowed'&&slots.some(slot=>save[slot]?.rc11SlowUntil!=null))throw Error('NATIVE_SHARED_ALLOCATION_REVIEW');
+  delete save.hero.hc[r.tag.field];
+ }
+ save.spellcraft.heroConditions=kept;
+}
 function all(s){
  const out=[],seen=new Set(),runId=s.persist?.run_id;
  ok(typeof runId==='string'&&runId.length>0,'NATIVE_RUN_REQUIRED');
@@ -379,6 +493,9 @@ function all(s){
    ok(!seen.has(p.instanceId)&&!locs.has(key),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);locs.add(key);
    out.push({slot,store:p.store,row,origin:p});
   }
+  for(const p of validateDecoys(c,runId)){
+   ok(!seen.has(p.instanceId),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);out.push({slot,store:'decoy',origin:p});
+  }
   for(const row of fieldRows(c)){
    const p=validateField(c,row,runId),key='nativeSlot:'+p.field;
    ok(!seen.has(p.instanceId)&&!locs.has(key),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);locs.add(key);
@@ -391,6 +508,11 @@ function all(s){
     out.push({slot,store:p.store,row:g,origin:p,shared:true});
    }
   }
+ }
+ const heroFields=new Set();
+ for(const row of heroRows(s)){
+  const p=validateHeroRow(s,row);ok(!seen.has(p.instanceId)&&!heroFields.has(p.field),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);heroFields.add(p.field);
+  out.push({store:'heroCondition',row,origin:p});
  }
  return out;
 }
@@ -485,7 +607,7 @@ function inventory(save,scope){
  validScope(scope);
  return [...all(save).filter(x=>matches(x.origin,scope)).map(x=>({...scopeOf(scope),origin:'experimental',active:true,
   // Traps have no native round limit. Existing D04 review policy applies.
-  bounded:!['traps','shield'].includes(x.store)&&x.origin.conditionId!=='diseased'&&!(x.store==='nativeSlot'&&['coat','decoy'].includes(x.origin.field))&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'})),...worldInventory(save,scope)];
+  bounded:!['traps','shield','decoy'].includes(x.store)&&!(x.store==='heroCondition'&&(!save.combat||![...dotConditions,'stunned'].includes(x.origin.field)))&&x.origin.conditionId!=='diseased'&&!(x.store==='nativeSlot'&&['coat','decoy'].includes(x.origin.field))&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'})),...worldInventory(save,scope)];
 }
 // Exact pending native rows only. Secondary effects created by execution, shared
 // statuses, shields, and world effects still require their own host projection.
@@ -500,7 +622,7 @@ function project(save,plan){
  const next=clone(save),ids=new Set(actions.map(a=>a.instanceId));
  for(const slot of slots)if(next[slot]){
   const c=next[slot];for(const store of stores)c[store]=c[store].filter(e=>!ids.has(e.spellcraftOrigin?.instanceId));
-  removeShared(c,ids);
+  removeShared(c,ids);removeDecoys(c,ids);
   if(c.spellcraftSlots!==undefined){
    for(const r of fieldRows(c))if(ids.has(r.tag.instanceId)){
     const field=r.tag.field;c[field]=['buff','coat'].includes(field)?null:0;
@@ -516,6 +638,7 @@ function project(save,plan){
    c.spellcraftExclusive=c.spellcraftExclusive.filter(r=>!ids.has(r.tag.instanceId));
   }
  }
+ removeHeroConditions(next,ids);
  for(const action of actions.filter(a=>a.engineId==='ritual')){
   const world=next.spellcraft.treatmentWorld;
   const result=ritual.stageRitualTermination(world,plan,action,hash(['native-ritual-end',plan.decisionId,action.instanceId,plan.saveRevision]).slice(0,48),world.revision);
@@ -538,7 +661,8 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   const active=all(base).filter(x=>matches(x.origin,binding));
   const world=worldInventory(base,binding);
   ok((base.spellcraft?.treatmentWorld===undefined&&world.length===0)||coverage?.nativeTreatmentWorld===true,'NATIVE_WORLD_COVERAGE_REQUIRED');
-  ok(!active.some(x=>x.store==='nativeSlot')||coverage?.nativeReplacementSlots===true,'NATIVE_SLOT_COVERAGE_REQUIRED');
+  ok(!active.some(x=>x.store==='nativeSlot'||x.store==='decoy')||coverage?.nativeReplacementSlots===true,'NATIVE_SLOT_COVERAGE_REQUIRED');
+  ok(!active.some(x=>x.store==='heroCondition')||coverage?.nativeHeroConditions===true,'NATIVE_HERO_COVERAGE_REQUIRED');
   const extended=active.some(x=>x.store!=='persist'),exclusive=active.some(x=>['shield','condition'].includes(x.store)),mixed=active.some(x=>x.shared);
   ok(coverage?.verified===true&&coverage.complete===true&&
    (coverage.nativeSharedOnly===true||(!mixed&&(coverage.nativeExclusiveOnly===true||(!exclusive&&(coverage.nativeDeferredOnly===true||(!extended&&coverage.nativePersistentOnly===true))))))&&
@@ -613,8 +737,9 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   (next.spellcraft.portReceipts??={})[key]=receipt;
   ok(game.S()===live&&same(live,base)&&game.U()===u&&!u.busy&&!u.play&&!u.saveConflict,'STALE_NATIVE_SAVE');
   const result=game.tx('spellcraft-'+key,{kind:'spellcraft-revoke',digest},()=>{
-   for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive','spellcraftShared','spellcraftSlots',...nativeFields])
+   for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive','spellcraftShared','spellcraftSlots','spellcraftDecoys',...nativeFields])
     if(!same(next[slot][store],base[slot][store]))live[slot][store]=clone(next[slot][store]);
+   if(!same(next.hero.hc,base.hero.hc))live.hero.hc=clone(next.hero.hc);
    live.spellcraft=clone(next.spellcraft);
    return true;
   },{rev:q.expectedRevision});
@@ -627,4 +752,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,inventory,project,createLocalPersistentRevocation};

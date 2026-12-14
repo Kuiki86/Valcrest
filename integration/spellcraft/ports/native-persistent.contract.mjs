@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','heroCond','heroCleanse','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -699,4 +699,50 @@ test('native buff withdrawal does not resurrect overwritten previous buff',()=>{
  port.observeNativeSlot(b,s,'buff',{kind:'set',scope,requestId:'buff'});
  const r=slotsCovered(g,'exploit').api.transact(request(g));
  A.equal(r.receipt.ended,2);A.equal(c.buff,null);
+});
+
+test('native illusion pool preserves exact official images and refuses ambiguous consumption',()=>{
+ const x=fixture(),{g,s,c}=x;c.decoy=2;let b=cp(s);c.decoy+=3;
+ port.observeDecoys(b,s,{kind:'add',amount:3,scope,requestId:'illusion'});
+ const clean=reload(s),r=slotsCovered(clean,'exploit').api.transact(request(clean));
+ A.equal(r.receipt.ended,2);A.equal(clean.C().decoy,2);
+ b=cp(s);c.decoy--;port.observeDecoys(b,s,{kind:'consume',amount:1});
+ const review=slotsCovered(g,'exploit').api.transact(request(g));
+ A.equal(review.receipt.paused,true);A.equal(c.decoy,4);
+ b=cp(s);c.decoy=0;port.observeDecoys(b,s,{kind:'clear'});
+ const done=slotsCovered(g,'exploit').api.transact(request(g,'retryIllusion'));
+ A.equal(done.receipt.ended,1);A.equal(done.receipt.paused,false);
+});
+function heroCovered(g,reason){
+ return connect(g,reason,{readCoverage:(s,b)=>({verified:true,complete:true,nativeSharedOnly:true,nativeHeroConditions:true,binding:b})});
+}
+for(const field of ['poisoned','burning','bleeding'])test('native hero '+field+' SET, countdown and critical revoke via same save',()=>{
+ const x=fixture(),{g,s}=x;g.H().hp=10000;g.math.random=()=>0.99;g.H().hc[field]=1;
+ const b=cp(s);A.equal(g.heroCond(field,4),true);
+ port.observeHeroCondition(b,s,field,{kind:'set',amount:4,scope,requestId:'heroDot'});
+ const before=cp(s);g.heroTurnStart();
+ A.equal(g.H().hc[field],3);A.ok(g.H().hp<before.hero.hp);
+ port.observeHeroCondition(before,s,field,{kind:'tick',amount:1});
+ const n=reload(s),saved=cp(n.S()),q=request(n);
+ A.throws(()=>mixed(n,'exploit').api.transact(q),/NATIVE_HERO_COVERAGE_REQUIRED/);
+ const r=heroCovered(n,'exploit').api.transact(q);
+ A.equal(r.receipt.ended,2);A.equal(n.H().hc[field],undefined);A.equal(n.H().hp,saved.hero.hp);
+ A.deepEqual(n.H(),{...saved.hero,hc:Object.fromEntries(Object.entries(saved.hero.hc).filter(([k])=>k!==field))});
+ A.ok(heroCovered(reload(n.S()),'exploit').api.transact(q).replayed);
+});
+test('native hero cleanse expires personal source and preserves later official SET',()=>{
+ const x=fixture(),{g,s}=x;g.math.random=()=>0.99;let b=cp(s);
+ A.equal(g.heroCond('poisoned',3),true);port.observeHeroCondition(b,s,'poisoned',{kind:'set',amount:3,scope,requestId:'heroDot'});
+ b=cp(s);A.equal(g.heroCleanse('poisoned'),true);port.observeHeroCondition(b,s,'poisoned',{kind:'clear'});
+ b=cp(s);A.equal(g.heroCond('poisoned',2),true);port.observeHeroCondition(b,s,'poisoned',{kind:'set',amount:2});
+ const r=heroCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,1);A.equal(g.H().hc.poisoned,2);
+});
+test('native hero hc persists out of combat without fabricated turn expiry',()=>{
+ const x=fixture(),{g,s}=x;s.combat=null;g.H().hc.poisoned=0;const b=cp(s);
+ g.H().hc.poisoned=4;port.observeHeroCondition(b,s,'poisoned',{kind:'set',amount:4,scope,requestId:'worldDot'});
+ const n=reload(s);A.equal(port.inventory(n.S(),scope)[0].bounded,false);
+ const r=heroCovered(n,'balance').api.transact(request(n));A.equal(r.receipt.paused,true);
+ const done=heroCovered(n,'exploit').api.transact(request(n,'urgent'));
+ A.equal(done.receipt.ended,1);A.equal(n.H().hc.poisoned,undefined);
 });
