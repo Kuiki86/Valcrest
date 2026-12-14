@@ -190,3 +190,22 @@ for(const effectId of rune.spells)for(let rank=1;rank<=4;rank++)test(`${effectId
  }else{const access=(principalId,nativeAccess=true,gameMinute=100)=>rune.access(saved,{objectId:'door',principalId,gameMinute,hostCheck:{authorized:true,suppressed:false,nativeAccess}});A.equal(access('hero').allowed,true);A.equal(access('hero',false).allowed,false);A.equal(access('foe').allowed,rank>=2);if(rank>=4)A.equal(access('foe',true,110).allowed,false);A.equal(rune.structureMax(saved,'door',100),100+rank*10);}
  const remove=q(saved,'remove',{effectId:key,actorId:'hero',reason:'released',hostCheck:{authorized:true}}),ended=call(rune.remove,saved,remove);replay(rune.remove,ended,remove);A.equal(rev.inventory({combat:ended.state},origin).length,0);A.equal(ended.state.actors.hero.mana,saved.actors.hero.mana);A.equal(JSON.stringify(x.events).includes(rev.originKey(origin)),false);
 });
+const auraEffects=engine('fusion_effects'),auraEngine=engine('aura_engine');
+const auraIds=c.spellSnapshot().entries.filter(e=>e.specialist?.target==='aura').map(e=>e.id);
+A.equal(auraIds.length,5);
+for(const effectId of auraIds)for(let rank=1;rank<=4;rank++)test(`${effectId} rank ${rank}: personal aura, fallback and expiry`,()=>{
+ const s=combat(),hero=s.actors.hero;Object.assign(hero.progress.coreMastery,Object.fromEntries(sc.inspect(effectId).cores.map(k=>[k,5])));s.actors.foe.hp=60;
+ const entry=c.spellSnapshot().entries.find(e=>e.id===effectId),origin={ownerId:'hero',discoveryId:'trial',profileId:'experiment',discoveryRevision:3},binding={...origin,actorId:'hero',effectId,rank,mastery:rank,catalogRevision:c.revision,profile:entry.draft.profile};
+ const action={actorId:'hero',effectId,rank,requestId:'aura',revision:s.revision,authorized:true,inputs:{hostCheck:{authorized:true,effectId}}},before=copy(s),x=specialist.stagePersonalLifecycle(s,binding,action),saved=copy(x.state),key='aura-aura',category=auraEffects.route(effectId);
+ A.deepEqual(s,before);A.deepEqual(saved.actors.hero.progress,hero.progress);A.deepEqual(saved.actors.hero.learnedFusions,hero.learnedFusions);A.equal(saved.actors.hero.mana,100-sc.quoteFusion(effectId,hero.harmony,rank));A.equal(saved.actors.hero.actions,2);
+ const rows=rev.inventory({combat:saved},origin);A.equal(rows.length,1);A.equal(rows[0].engineId,'fusionAura');A.equal(rows[0].bounded,true);A.equal(rev.inventory({suspendedCombat:saved},origin).length,1);A.equal(rev.inventory({combat:saved},{...origin,discoveryRevision:4}).length,0);
+ const query=(state,id='refresh',trigger='refresh')=>q(state,id,{targetId:'foe',sources:[],trigger,hostCheck:{authorized:true,snapshotConfirmed:true,round:state.chronicle.round,turnOwner:'foe',auraChecks:Object.fromEntries(Object.keys(state.fusionAuras??{}).map(k=>[k,{targetId:'foe',confirmed:true,eligible:true,relation:'ally',reachable:true}]))}});
+ A.equal(auraEngine.modifiers(saved,query(saved))[category],rank);
+ const masked=call(life.transition,saved,q(saved,'zone',{kind:'nullzone',cells:[hero.position]})).state;A.equal(auraEngine.modifiers(masked,query(masked))[category],undefined);
+ const distant=copy(saved);distant.actors.foe.position={x:7,y:7};A.equal(auraEngine.modifiers(distant,query(distant))[category],undefined);
+ const active=copy(saved);active.fusionAuras['zz-official']={id:'zz-official',spellId:effectId,rank:1,ownerId:'hero',remaining:3};
+ const resolved=call(auraEngine.resolve,active,query(active,'tick','target-turn'));replay(auraEngine.resolve,resolved,query(active,'tick','target-turn'));A.deepEqual(resolved.receipt.now,[key]);A.equal(resolved.state.actors.foe.hp,60+(category==='healing'?rank:0));
+ const ended=copy(resolved.state),events=[];A.equal(auraEffects.endAura(ended,key,'revoked',(type,detail)=>events.push({type,...detail})),true);A.equal(auraEffects.endAura(ended,key,'revoked',()=>{}),false);A.equal(rev.inventory({combat:ended},origin).length,0);A.deepEqual(ended.auraMembership.foe,[]);A.deepEqual(ended.auraUsed,resolved.state.auraUsed);A.equal(auraEngine.modifiers(ended,query(ended))[category],1);
+ const fallback=call(auraEngine.resolve,ended,query(ended,'fallback','target-turn'));A.equal(fallback.state.actors.foe.hp,resolved.state.actors.foe.hp);A.deepEqual(fallback.receipt.now,['zz-official']);A.equal(JSON.stringify(events).includes(rev.originKey(origin)),false);
+ let tick=copy(saved);for(let n=0;n<2+rank;n++)tick=call(cast.advanceRound,tick,q(tick,'round'+n,{})).state;A.equal(rev.inventory({combat:tick},origin).length,0);
+});
