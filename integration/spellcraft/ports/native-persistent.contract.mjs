@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','heroCond','heroCleanse','gCombat2Reaction','gCombat2Tick','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','heroCond','heroCleanse','maybeInjure','injTick','gCombat2Reaction','gCombat2Tick','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -891,4 +891,62 @@ test('native weather observer rejects different arena result atomically',()=>{
  const before=cp(s);c.g.combat2=g.window.ValcrestCombatWeather.drift(c.g.combat2,c.g.combat2.weather);
  c.g.combat2.zones[0].duration++;
  const after=cp(s);A.throws(()=>port.observeArenaWeather(before,s,'drift'),/NATIVE_WEATHER_RESULT/);A.deepEqual(s,after);
+});
+
+function healthCovered(g,reason){
+ return connect(g,reason,{readCoverage:(s,b)=>({verified:true,complete:true,nativeSharedOnly:true,nativeWorldHealth:true,binding:b})});
+}
+function diseaseAdd(x,personal=false,requestId='ill'){
+ const {g,s}=x,b=cp(s),h=g.H();
+ if(!h.disease)h.disCase=(h.disCase||0)+1;
+ h.disease=Math.min(5,(h.disease||0)+1);
+ return port.observeWorldHealth(b,s,{kind:'disease-add',scope:personal?scope:null,requestId,ongoing:personal});
+}
+test('native disease contributions retain official stacks, case and hospital guards at cap',()=>{
+ const x=fixture(),{s,g}=x;s.combat=null;g.H().disease=0;
+ diseaseAdd(x);diseaseAdd(x,true);diseaseAdd(x);diseaseAdd(x);diseaseAdd(x);
+ A.equal(g.H().disease,5);
+ A.equal(diseaseAdd(x,true,'capped'),null);
+ g.H().disFree=g.H().disCase;s.flags.disDay=s.day;
+ const n=reload(s),saved=cp(n.S()),q=request(n);
+ A.throws(()=>mixed(n,'exploit').api.transact(q),/NATIVE_WORLD_HEALTH_COVERAGE_REQUIRED/);
+ const r=healthCovered(n,'exploit').api.transact(q);
+ A.equal(r.receipt.ended,1);A.equal(n.H().disease,4);
+ A.equal(n.H().disCase,saved.hero.disCase);A.equal(n.H().disFree,saved.hero.disFree);A.deepEqual(n.S().flags,saved.flags);
+ A.deepEqual(n.H(),{...saved.hero,disease:4});A.ok(healthCovered(reload(n.S()),'exploit').api.transact(q).replayed);
+});
+test('native disease actual full cure expires provenance without restoring fees or prior case',()=>{
+ const x=fixture(),{s,g}=x;s.combat=null;g.H().disease=0;
+ diseaseAdd(x,true);const b=cp(s);g.H().disease=0;g.H().cu-=10;
+ port.observeWorldHealth(b,s,{kind:'disease-clear'});
+ const r=healthCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,0);A.equal(g.H().cu,b.hero.cu-10);A.equal(g.H().disease,0);A.equal(g.H().disCase,b.hero.disCase);
+});
+test('native illness consequences cannot be reclassified as refundable personal effects',()=>{
+ const x=fixture(),{s,g}=x;s.combat=null;g.H().disease=0;const b=cp(s);
+ g.H().disease=1;g.H().disCase=(g.H().disCase||0)+1;const after=cp(s);
+ A.throws(()=>port.observeWorldHealth(b,s,{kind:'disease-add',scope,requestId:'bloodTax'}),/NATIVE_WORLD_HEALTH_CONSEQUENCE/);A.deepEqual(s,after);
+ port.observeWorldHealth(b,s,{kind:'disease-add'});
+ A.equal(port.inventory(s,scope).length,0);
+});
+test('native injuries use original maybeInjure and injTick; remove only attributed ongoing row',()=>{
+ const x=fixture(),{g,s}=x;s.combat=null;g.U().sim=false;g.H().inj=[];g.math.random=()=>0;
+ let b=cp(s);g.maybeInjure(1);port.observeWorldHealth(b,s,{kind:'injury-add'});
+ b=cp(s);g.maybeInjure(1);port.observeWorldHealth(b,s,{kind:'injury-add',scope,requestId:'injury',ongoing:true});
+ A.equal(g.H().inj.length,2);
+ const official=g.H().inj[0].k,personal=g.H().inj[1].k;A.notEqual(official,personal);
+ g.U().sim=true;g.math.random=()=>0;
+ b=cp(s);g.injTick();A.equal(g.H().inj[0].d,b.hero.inj[0].d-1);
+ port.observeWorldHealth(b,s,{kind:'injury-tick',days:1});
+ const n=reload(s),old=cp(n.S()),r=healthCovered(n,'exploit').api.transact(request(n));
+ A.equal(r.receipt.ended,1);A.deepEqual(n.H().inj,old.hero.inj.filter(i=>i.k===official));
+ A.deepEqual(n.H().scars,old.hero.scars);A.equal(n.H().hp,old.hero.hp);
+});
+test('native injury cure and later same-kind injury never resurrect old provenance',()=>{
+ const x=fixture(),{g,s}=x;s.combat=null;g.H().inj=[];g.U().sim=false;g.math.random=()=>0;
+ let b=cp(s);g.maybeInjure(1);port.observeWorldHealth(b,s,{kind:'injury-add',scope,requestId:'injury',ongoing:true});
+ const k=g.H().inj[0].k;b=cp(s);g.H().inj=[];g.H().cu-=200;port.observeWorldHealth(b,s,{kind:'injury-clear'});
+ b=cp(s);g.maybeInjure(1);A.equal(g.H().inj[0].k,k);port.observeWorldHealth(b,s,{kind:'injury-add'});
+ const saved=cp(s),r=healthCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,0);A.deepEqual(g.H(),saved.hero);
 });

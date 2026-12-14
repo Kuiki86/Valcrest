@@ -8,7 +8,7 @@ const {hash}=require('./catalog');
 const ritual=require('./revocation');
 const slots=['combat','suspendedCombat'];
 const stores=['persist','queue','traps'];
-const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition',nativeSlot:'nativeSlot',decoy:'nativeDecoy',heroCondition:'nativeHeroCondition',arenaEffect:'nativeArenaEffect'};
+const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition',nativeSlot:'nativeSlot',decoy:'nativeDecoy',heroCondition:'nativeHeroCondition',arenaEffect:'nativeArenaEffect',worldHealth:'nativeWorldHealth'};
 // Only simple native enemy countdown states; DOT stacks, control protection,
 // oath/wet/frozen interactions and world disease require their own projection.
 const dotConditions=['bleeding','poisoned','burning'];
@@ -33,7 +33,7 @@ function list(s,slot,store='persist'){
 function instanceId(tag,store){
  const parts=[tag.runId,...scopeKeys.map(k=>tag[k]),tag.requestId];
  // Existing persist-only tags remain valid; new tags are bound to store/index.
- return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal,...(store==='condition'?[tag.targetId,tag.conditionId]:['nativeSlot','heroCondition','arenaEffect'].includes(store)?[tag.field]:[])]);
+ return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal,...(store==='condition'?[tag.targetId,tag.conditionId]:['nativeSlot','heroCondition','arenaEffect','worldHealth'].includes(store)?[tag.field]:[])]);
 }
 function validateTag(tag,runId,store){
  validScope(tag);
@@ -642,6 +642,104 @@ function removeArena(c,ids){
   a.terrain=E.terrain(a.objects);c.g.t=clone(a.terrain);
  }
 }
+// Native world health has its own existing counters, separate from hero.hc
+// and the optional treatment engine. Never convert injury days to combat
+// rounds or refund blood cost / previously lost HP / hospital payments.
+function healthRows(s){
+ const v=s.spellcraft?.worldHealth;
+ if(v===undefined)return {disease:null,injuries:[]};
+ ok(v&&Array.isArray(v.injuries)&&(v.disease===null||typeof v.disease==='object'),'NATIVE_WORLD_HEALTH_SHAPE');
+ return v;
+}
+function diseaseValue(s){
+ const n=s.hero?.disease??0,c=s.hero?.disCase??0;
+ ok(int(n)&&n<=5&&int(c),'NATIVE_DISEASE_SHAPE');return {n,c};
+}
+function injuries(s){
+ const v=s.hero?.inj??[];
+ ok(Array.isArray(v)&&v.every(r=>r&&id(r.k)&&int(r.d,1))&&new Set(v.map(r=>r.k)).size===v.length,'NATIVE_INJURY_SHAPE');
+ return v;
+}
+function validateHealth(s){
+ const h=healthRows(s),tags=[],runId=s.persist.run_id;
+ if(h.disease){
+  const v=diseaseValue(s),d=h.disease;
+  ok(d.caseId===v.c&&Array.isArray(d.parts)&&d.parts.length&&d.parts.every(p=>p&&(p.tag===null||p.tag&&typeof p.tag==='object')&&int(p.count,1))&&
+   sum(d.parts,p=>p.count)===v.n&&d.parts.some(p=>p.tag),'NATIVE_DISEASE_UNOBSERVED');
+  for(const p of d.parts)if(p.tag){
+   validateTag(p.tag,runId,'worldHealth');ok(p.tag.field==='disease:'+v.c&&p.tag.ordinal===0,'NATIVE_DISEASE_ORIGIN');tags.push(p.tag);
+  }
+ }
+ if(h.injuries.length){
+  const live=injuries(s);
+  for(const r of h.injuries){
+   const t=r?.tag;validateTag(t,runId,'worldHealth');
+   ok(id(r.k)&&t.field==='injury:'+r.k&&t.ordinal===0&&int(r.days,1)&&live.some(x=>x.k===r.k&&x.d===r.days),'NATIVE_INJURY_UNOBSERVED');
+   tags.push(t);
+  }
+  ok(new Set(h.injuries.map(r=>r.k)).size===h.injuries.length,'NATIVE_INJURY_ORIGIN');
+ }
+ ok(new Set(tags.map(t=>t.instanceId)).size===tags.length,'NATIVE_WORLD_HEALTH_ORIGIN');
+ return tags;
+}
+function healthTag(before,after,scope,requestId,field,known){
+ validScope(scope);ok(id(requestId),'NATIVE_WORLD_HEALTH_SCOPE');
+ const a=before.spellcraft?.experimental?.[scope.discoveryId],b=after.spellcraft?.experimental?.[scope.discoveryId];
+ ok(a&&!a.revocation&&matches({...a,discoveryId:scope.discoveryId},scope)&&b&&!b.revocation&&
+  matches({...b,discoveryId:scope.discoveryId},scope),'PERSONAL_ACCESS_REVOKED');
+ const t={...scopeOf(scope),runId:before.persist.run_id,requestId,store:'worldHealth',field,ordinal:0};
+ t.instanceId=instanceId(t,t.store);
+ ok(!known.some(r=>r.origin.instanceId===t.instanceId),'NATIVE_EFFECT_DUPLICATE');return t;
+}
+// Only host-classified ongoing effects may be attributed. Ordinary injuries,
+// blood-tax disease, DM consequences and other one-shot outcomes are official
+// writes, NOT refundable/revocable personal effects.
+function observeWorldHealth(before,after,{kind,scope=null,requestId,ongoing=false,days}={}){
+ ok(['disease-add','disease-clear','injury-add','injury-tick','injury-clear'].includes(kind)&&
+  typeof ongoing==='boolean'&&before.persist?.run_id===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
+  same(healthRows(before),healthRows(after)),'NATIVE_WORLD_HEALTH_CONTEXT');
+ ok(!scope||(ongoing&&['disease-add','injury-add'].includes(kind)),'NATIVE_WORLD_HEALTH_CONSEQUENCE');
+ const known=all(before),h=clone(healthRows(before));let tag=null;
+ if(kind.startsWith('disease')){
+  const old=diseaseValue(before),now=diseaseValue(after);
+  if(kind==='disease-add'){
+   ok(now.n===Math.min(5,old.n+1)&&now.c===old.c+(old.n===0?1:0),'NATIVE_DISEASE_WRITE');
+   if(now.n>old.n){
+    if(scope)tag=healthTag(before,after,scope,requestId,'disease:'+now.c,known);
+    const parts=h.disease?.parts??(old.n?[{tag:null,count:old.n}]:[]);
+    parts.push({tag,count:1});h.disease=parts.some(p=>p.tag)?{caseId:now.c,parts}:null;
+   }
+  }else{
+   ok(scope===null&&now.n===0&&now.c===old.c,'NATIVE_DISEASE_WRITE');h.disease=null;
+  }
+ }else{
+  const old=injuries(before),now=injuries(after);
+  if(kind==='injury-add'){
+   ok(now.length===old.length+1&&same(now.slice(0,old.length),old),'NATIVE_INJURY_WRITE');
+   const r=now.at(-1);
+   if(scope){tag=healthTag(before,after,scope,requestId,'injury:'+r.k,known);h.injuries.push({tag,k:r.k,days:r.d});}
+  }else if(kind==='injury-tick'){
+   ok(scope===null&&[1,2].includes(days)&&same(now,old.map(r=>({...r,d:r.d-days})).filter(r=>r.d>0)),'NATIVE_INJURY_WRITE');
+   h.injuries=h.injuries.map(r=>({...r,days:r.days-days})).filter(r=>r.days>0);
+  }else{
+   ok(scope===null&&now.length===0,'NATIVE_INJURY_WRITE');h.injuries=[];
+  }
+ }
+ const staged=clone(after);staged.spellcraft.worldHealth=h;all(staged);
+ after.spellcraft.worldHealth=clone(h);return clone(tag);
+}
+function removeWorldHealth(s,ids){
+ if(s.spellcraft?.worldHealth===undefined)return;
+ const h=healthRows(s),chosen=p=>!!p.tag&&ids.has(p.tag.instanceId);
+ if(h.disease&&h.disease.parts.some(chosen)){
+  const parts=h.disease.parts.filter(p=>!chosen(p));
+  s.hero.disease=sum(parts,p=>p.count);
+  // disCase, disFree, daily guards, historical penalties stay untouched.
+  h.disease=parts.some(p=>p.tag)?{...h.disease,parts}:null;
+ }
+ const keys=new Set(h.injuries.filter(chosen).map(r=>r.k));
+ if(keys.size){s.hero.inj=injuries(s).filter(r=>!keys.has(r.k));h.injuries=h.injuries.filter(r=>!chosen(r));}
+}
 function all(s){
  const out=[],seen=new Set(),runId=s.persist?.run_id;
  ok(typeof runId==='string'&&runId.length>0,'NATIVE_RUN_REQUIRED');
@@ -681,6 +779,9 @@ function all(s){
     out.push({slot,store:p.store,row:g,origin:p,shared:true});
    }
   }
+ }
+ for(const p of validateHealth(s)){
+  ok(!seen.has(p.instanceId),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);out.push({store:'worldHealth',origin:p});
  }
  const heroFields=new Set();
  for(const row of heroRows(s)){
@@ -838,7 +939,7 @@ function inventory(save,scope){
  validScope(scope);
  return [...all(save).filter(x=>matches(x.origin,scope)).map(x=>({...scopeOf(scope),origin:'experimental',active:true,
   // Traps have no native round limit. Existing D04 review policy applies.
-  bounded:!['traps','shield','decoy'].includes(x.store)&&!(x.store==='heroCondition'&&(!save.combat||![...dotConditions,'stunned'].includes(x.origin.field)))&&x.origin.conditionId!=='diseased'&&!(x.store==='nativeSlot'&&['coat','decoy','haste'].includes(x.origin.field))&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'})),...worldInventory(save,scope)];
+  bounded:!['traps','shield','decoy','worldHealth'].includes(x.store)&&!(x.store==='heroCondition'&&(!save.combat||![...dotConditions,'stunned'].includes(x.origin.field)))&&x.origin.conditionId!=='diseased'&&!(x.store==='nativeSlot'&&['coat','decoy','haste'].includes(x.origin.field))&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'})),...worldInventory(save,scope)];
 }
 // Exact pending native rows only. Secondary effects created by execution, shared
 // statuses, shields, and world effects still require their own host projection.
@@ -869,7 +970,7 @@ function project(save,plan){
    c.spellcraftExclusive=c.spellcraftExclusive.filter(r=>!ids.has(r.tag.instanceId));
   }
  }
- removeHeroConditions(next,ids);
+ removeHeroConditions(next,ids);removeWorldHealth(next,ids);
  for(const action of actions.filter(a=>a.engineId==='ritual')){
   const world=next.spellcraft.treatmentWorld;
   const result=ritual.stageRitualTermination(world,plan,action,hash(['native-ritual-end',plan.decisionId,action.instanceId,plan.saveRevision]).slice(0,48),world.revision);
@@ -895,6 +996,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   ok(!active.some(x=>x.store==='nativeSlot'||x.store==='decoy')||coverage?.nativeReplacementSlots===true,'NATIVE_SLOT_COVERAGE_REQUIRED');
   ok(!active.some(x=>x.store==='heroCondition')||coverage?.nativeHeroConditions===true,'NATIVE_HERO_COVERAGE_REQUIRED');
   ok(!active.some(x=>x.store==='arenaEffect')||coverage?.nativeArenaEffects===true,'NATIVE_ARENA_COVERAGE_REQUIRED');
+  ok(!active.some(x=>x.store==='worldHealth')||coverage?.nativeWorldHealth===true,'NATIVE_WORLD_HEALTH_COVERAGE_REQUIRED');
   const extended=active.some(x=>x.store!=='persist'),exclusive=active.some(x=>['shield','condition'].includes(x.store)),mixed=active.some(x=>x.shared);
   ok(coverage?.verified===true&&coverage.complete===true&&
    (coverage.nativeSharedOnly===true||(!mixed&&(coverage.nativeExclusiveOnly===true||(!exclusive&&(coverage.nativeDeferredOnly===true||(!extended&&coverage.nativePersistentOnly===true))))))&&
@@ -971,7 +1073,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   const result=game.tx('spellcraft-'+key,{kind:'spellcraft-revoke',digest},()=>{
    for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive','spellcraftShared','spellcraftSlots','spellcraftDecoys','spellcraftArena','g',...nativeFields])
     if(!same(next[slot][store],base[slot][store]))live[slot][store]=clone(next[slot][store]);
-   if(!same(next.hero.hc,base.hero.hc))live.hero.hc=clone(next.hero.hc);
+   for(const field of ['hc','disease','inj'])if(!same(next.hero[field],base.hero[field]))live.hero[field]=clone(next.hero[field]);
    live.spellcraft=clone(next.spellcraft);
    return true;
   },{rev:q.expectedRevision});
@@ -984,4 +1086,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,observeDeferredContinuation,observeArenaEffect,observeArenaWeather,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,observeDeferredContinuation,observeArenaEffect,observeArenaWeather,observeWorldHealth,inventory,project,createLocalPersistentRevocation};
