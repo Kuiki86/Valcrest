@@ -22,7 +22,7 @@ function fixture(effectId,rank){let s=state(),entry=c.spellSnapshot().entries.fi
  }
  const binding={...origin,actorId:'hero',effectId,rank,mastery:rank,catalogRevision:c.revision,profile:entry.draft.profile};return {s,p,binding,action:{actorId:'hero',effectId,rank,requestId:'trial-cast',revision:s.revision,authorized:true,inputs}};
 }
-for(const effectId of ids)for(let rank=1;rank<=4;rank++)test(effectId+' rank '+rank,()=>{
+if(require.main===module)for(const effectId of ids)for(let rank=1;rank<=4;rank++)test(effectId+' rank '+rank,()=>{
  const {s,p,binding,action}=fixture(effectId,rank),before=clone(s),x=spec.stagePersonalLifecycle(s,binding,action),saved=JSON.parse(JSON.stringify(x.state)),rows=rev.inventory({combat:saved},origin);
  A.deepEqual(s,before);A.deepEqual(saved.actors.hero.progress,s.actors.hero.progress);A.deepEqual(saved.actors.hero.learnedFusions,s.actors.hero.learnedFusions);A.equal(saved.actors.hero.actions,s.actors.hero.actions-1);A.equal(s.actors.hero.mana-saved.actors.hero.mana,x.receipt.manaSpent);A.equal(rev.inventory({suspendedCombat:saved},origin).length,rows.length);A.equal(rev.inventory({combat:saved},{...origin,discoveryRevision:4}).length,0);A.equal(JSON.stringify(x.events).includes(key),false);
  if(p.engine==='imperative_engine'){
@@ -47,3 +47,5 @@ for(const effectId of ids)for(let rank=1;rank<=4;rank++)test(effectId+' rank '+r
   A.equal(rev.inventory({combat:ended},origin).length,0);A.deepEqual(ended.actors,saved.actors);A.deepEqual(ended.corpses,saved.corpses);A.deepEqual(ended.statusApplications,saved.statusApplications);
  }
 });
+
+module.exports={fixture,ids,origin};
