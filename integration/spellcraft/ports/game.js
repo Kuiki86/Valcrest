@@ -48,6 +48,9 @@ function createSealer(open){
   ok(transaction.status==='ok'&&transaction.revision===revision&&game.persistValid(s)&&
    s.persist.ledger.at(-1)?.rev===revision,'LEDGER_REJECTED');
   ok(changed.every(k=>same(s[k],draft[k])),'NATIVE_PROJECTION_MISMATCH');
+  // The ledger itself is expected to change; unrelated gameplay state is not.
+  const gameplay=x=>Object.fromEntries(Object.entries(rest(x)).filter(([k])=>k!=='persist'));
+  ok(same(gameplay(s),gameplay(draft)),'UNRELATED_NATIVE_PROJECTION');
   return structuredClone(s);
  };
 }
