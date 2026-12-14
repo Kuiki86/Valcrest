@@ -323,3 +323,11 @@ Diese Begrenzungen betreffen ausschließlich die Discovery-Schnittstelle. Besteh
 - Sichtbarkeit und Antimagie werden durch die Originalengine bestimmt; keine zusätzlichen Darstellungs- oder Wahrnehmungsregister. Aktive Handlung beendet Schleier gemäß bestehender Regel; Konzentrationssperren unverändert. Kein Eingriff in native Weltillusionen.
 - verify.sh lokal ohne CHROME: 245/245 Porttests (12 neu, einschließlich negativer Rangprüfung); historische PASS-Gruppen 1250/35/20. Separat 96/96 D04-Tests mit den zwei Original-Discovery-Modulen (12 neu). Vier hochgeladene Quell-/Testdateien per Git-Blob-SHA mit lokaler getesteter Version identisch. Keine vollständige native Hostabnahme.
 - 24/65 Vorschauprofile mit isolierter Lebenszyklusprüfung, 41 offen. Alle bleiben previewOnly. Rang V und native Weltprojektion sind nicht Teil dieser persönlichen I–IV-Prüfung. Nächste Familie: Runen/Siegel.
+
+## 35 · Welle 13i · Runen und Siegel (14.12.2026)
+
+- Wächterrune 002 und Arkane Siegelrune 009 nutzen rune_permission unverändert; Runenwall II bleibt Voraussetzung für 009. Herkunft an konkreter Rune mit Eigentümerprüfung. Keine zweite Rechteverwaltung.
+- Runen sind unbefristet, auch wenn sie einmalig auslösen können. Gewöhnlicher D04-Widerruf ergibt review-required, nicht eine erfundene Ablaufdauer. Kritischer Widerruf entfernt ausschließlich die zugehörigen Runen über die bestehende remove-Operation, ohne Manaerstattung; unabhängige Runen bleiben erhalten.
+- Persönliche Minenbindungen bleiben gesperrt (PERSONAL_MINE_REVIEW), bis native Objekt-/Inventartransaktion und Entschärfung atomar geprüft sind. Offizielle Minenregeln unverändert. Keine Freigabe der Welt-/Standortprojektion. Native Sperre und Objektberechtigung sind weiterhin zwingend.
+- Lokal verify.sh ohne CHROME: 253/253 Porttests; separat 104/104 D04-Tests mit Original-Discovery-Modulen. Je acht neue Fälle. Git-Blob-SHAs aller vier geänderten Dateien entsprechen den lokal getesteten Dateien. Kein nativer Gesamtprüflauf.
+- 26/65 isolierte persönliche Lebenszyklusnachweise, 39 offen. Alle bleiben previewOnly. Nächste Familie: Auren.
