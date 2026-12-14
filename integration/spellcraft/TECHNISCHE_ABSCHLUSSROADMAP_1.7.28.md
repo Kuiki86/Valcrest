@@ -119,3 +119,6 @@ Der native Testharness kann optional eine vorhandene Storage-Implementierung inj
 
 ### T1b – Replay-/Planbindung
 Der sofortige D04-Replay verlangt erneut vollständige native Herkunftsabdeckung, identischen Marker und bei kritischem Widerruf ein leeres gebundenes Nachinventar. Spätere native Revisionen liefern nur historische Quittungen. Plan muss an bestehende native Revision und spellcraft.revision gebunden sein; unerlaubte Planaktionen und Änderung der Herkunft während Cast-Anhängung werden abgewiesen. Keine neue Speicherarchitektur.
+
+### T1b – CI-Nachtrag zum vorhandenen Save
+[49364105773](https://github.com/Kuiki86/Valcrest/actions/runs/49364105773), Head ebaa0e5e: isolated/combined grün, 8/8 neue native Dauereffektverträge. [49364419317](https://github.com/Kuiki86/Valcrest/actions/runs/49364419317), Head 0519e08c: isolated grün, combined 8/9 neue Verträge; tatsächlicher alter Save-/Flush-/Load-Pfad hat Quittung/Marker/Ledger korrekt gespeichert, der Test scheiterte ausschließlich an seiner Key-Erwartung (native newGame/migrate erzeugt bereits vorhandene Backup-Keys valcrest-backup-pre-rc2-1 und valcrest-backup-v1-1). Test korrigiert: vollständiger Storage-Snapshot unmittelbar vor Widerruf, keine zusätzlichen Keys und alle nicht betroffenen Werte identisch. Keine Änderung oder Entfernung der ursprünglichen Backups. Erneute CI erforderlich.

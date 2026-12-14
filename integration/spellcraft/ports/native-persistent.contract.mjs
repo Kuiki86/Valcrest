@@ -108,6 +108,9 @@ test('T1b uses actual old save()/flush()/loadSave() on existing slot; replay aft
  data.set(g.lkey(1),'unrelated-slot');
  data.set(g.lkey(2),JSON.stringify(s));
  g.vcSaveBaseline(g.lkey(2),true);
+ // The existing native newGame/migrate path may create legacy backup keys.
+ // Freeze the actual pre-transaction storage, not an invented key whitelist.
+ const originalStorage=new Map(data);
  const a=port.createLocalPersistentRevocation({game:{...g,save:g.saveOriginal},discovery,
   resolveDecision:(state,req,b)=>({...scope,confirmed:true,decisionId:req.requestId,requestId:req.requestId,runId:b.runId,reason:'exploit'}),
   readCoverage:(state,b)=>({verified:true,complete:true,nativePersistentOnly:true,binding:b})});
@@ -122,7 +125,8 @@ test('T1b uses actual old save()/flush()/loadSave() on existing slot; replay aft
  A.deepEqual(persisted.combat.en,before.combat.en);
  A.equal(persisted.hero.xp,before.hero.xp);
  A.equal(persisted.hero.mana,before.hero.mana);
- A.deepEqual([...data.keys()].sort(),[g.lkey(1),g.lkey(2)].sort());
+ A.deepEqual([...data.keys()].sort(),[...originalStorage.keys()].sort());
+ for(const [k,v] of originalStorage)if(k!==g.lkey(2))A.equal(data.get(k),v,k);
  A.equal(data.get(g.lkey(1)),'unrelated-slot');
  const restored=reload(persisted,storage),b=connect(restored,'exploit');
  A.ok(b.api.transact(q).replayed);A.equal(b.saves(),0);
