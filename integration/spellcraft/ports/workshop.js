@@ -94,7 +94,7 @@ function createDesignWorkshop({discovery,authenticate,load,readInstallation,allo
   typeof discovery?.createResearchCompletionService==='function','DESIGN_WORKSHOP_PORTS');
  const source=require('./research-source').createResearchSource({readInstallation,allocateTrial});
  async function withCatalogue(actor,current){
-  ok(current?.context?.verified===true&&current.context.ownerId===actor.actorId,'DESIGN_WORKSHOP_CONTEXT');
+  ok(id(actor?.actorId)&&current?.context?.verified===true&&current.context.ownerId===actor.actorId&&id(current.context.runId)&&int(current.context.epoch),'DESIGN_WORKSHOP_CONTEXT');
   const catalogue=await source.catalog(current.context);
   ok(!current.catalog||current.catalog.revision===catalogue.revision,'DESIGN_WORKSHOP_CATALOGUE');
   return {...current,catalog:catalogue};
