@@ -45,8 +45,9 @@ function bindAppended(before,after,scope,requestId){
  validScope(scope);ok(id(requestId),'NATIVE_ORIGIN_REQUEST');
  const runId=before.persist?.run_id;
  ok(runId&&runId===after.persist?.run_id&&before.persist.revision===after.persist.revision,'NATIVE_ORIGIN_RUN');
- const entry=before.spellcraft?.experimental?.[scope.discoveryId];
- ok(entry&&!entry.revocation&&matches({...entry,discoveryId:scope.discoveryId},scope),'PERSONAL_ACCESS_REVOKED');
+ const entry=before.spellcraft?.experimental?.[scope.discoveryId],afterEntry=after.spellcraft?.experimental?.[scope.discoveryId];
+ ok(entry&&!entry.revocation&&matches({...entry,discoveryId:scope.discoveryId},scope)&&afterEntry&&!afterEntry.revocation&&
+  matches({...afterEntry,discoveryId:scope.discoveryId},scope),'PERSONAL_ACCESS_REVOKED');
  const a=list(before,'combat'),b=list(after,'combat');
  ok(before.combat&&after.combat&&before.combat.round===after.combat.round&&
   b.length===a.length+1&&same(b.slice(0,-1),a),'NATIVE_EFFECT_NOT_APPENDED');
@@ -89,6 +90,11 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  ok(game&&['S','U','persistValid','tx','save'].every(k=>typeof game[k]==='function')&&
   discovery&&['prepareSpellcraftRevocation','verifySpellcraftRevocation','checkCleanup'].every(k=>typeof discovery[k]==='function')&&
   typeof resolveDecision==='function'&&typeof readCoverage==='function','NATIVE_REVOCATION_PORTS');
+ function requireCoverage(base,binding){
+  const coverage=readCoverage(clone(base),clone(binding));
+  ok(coverage?.verified===true&&coverage.complete===true&&coverage.nativePersistentOnly===true&&
+   same(coverage.binding,binding),'NATIVE_EFFECT_COVERAGE_REQUIRED');
+ }
  function transact(request){
   const q=clone(request);
   ok(q&&Object.keys(q).sort().join(',')==='discoveryId,expectedRevision,expectedRunId,kind,requestId'&&
@@ -109,16 +115,18 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   if(prior){
    ok(prior.digest===digest&&prior.runId===binding.runId&&prior.kind==='revoke'&&prior.revision===q.expectedRevision+1&&
     prior.revision<=base.persist.revision&&matches(prior.revocationBinding,scope),'REQUEST_REUSED');
-   if(prior.revision===base.persist.revision)ok(same(entry.revocation,prior.marker),'NATIVE_REVOCATION_UNCONFIRMED');
+   if(prior.revision===base.persist.revision){
+    requireCoverage(base,binding);
+    ok(same(entry.revocation,prior.marker)&&(!prior.critical||inventory(base,scope).length===0),'NATIVE_REVOCATION_UNCONFIRMED');
+   }
+   // With a later native revision this is only the historical receipt.
    return {replayed:true,receipt:clone(prior),persistence:'existing-save'};
   }
   ok(base.persist.revision===q.expectedRevision&&int(q.expectedRevision+1),'STALE_REVISION');
   // Local revision of the existing spellcraft section serves as the bridge's
   // staging epoch. It is not a new persisted epoch counter or authentication.
   const epoch=base.spellcraft.revision;
-  const coverage=readCoverage(clone(base),clone(binding));
-  ok(coverage?.verified===true&&coverage.complete===true&&coverage.nativePersistentOnly===true&&
-   same(coverage.binding,binding),'NATIVE_EFFECT_COVERAGE_REQUIRED');
+  requireCoverage(base,binding);
   const effects=inventory(base,scope);
   const snapshot={complete:true,saveRevision:q.expectedRevision,epoch,effects};
   const prepared=discovery.prepareSpellcraftRevocation({decision,snapshot,context:{

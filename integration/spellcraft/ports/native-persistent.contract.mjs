@@ -127,3 +127,26 @@ test('T1b uses actual old save()/flush()/loadSave() on existing slot; replay aft
  const restored=reload(persisted,storage),b=connect(restored,'exploit');
  A.ok(b.api.transact(q).replayed);A.equal(b.saves(),0);
 });
+
+test('critical replay checks actual effect inventory and marker again',()=>{
+ const x=fixture(),g=reload(x.s),q=request(g),a=connect(g,'exploit'),effect=cp(g.C().persist[1]);
+ a.api.transact(q);const stored=cp(g.S());
+ g.C().persist.push(effect);
+ A.throws(()=>a.api.transact(q),/NATIVE_REVOCATION_UNCONFIRMED/);
+ g.C().persist.pop();
+ A.throws(()=>connect(g,'exploit',{readCoverage:()=>({verified:false})}).api.transact(q),/NATIVE_EFFECT_COVERAGE_REQUIRED/);
+ g.S().spellcraft.experimental.trial.revocation.decisionId='other';
+ A.throws(()=>a.api.transact(q),/NATIVE_REVOCATION_UNCONFIRMED/);
+ A.equal(a.saves(),1);A.equal(g.S().persist.revision,stored.persist.revision);
+});
+test('native termination plan cannot be changed or replayed on another revision',()=>{
+ const x=fixture(),s=x.s,epoch=s.spellcraft.revision,saveRevision=s.persist.revision;
+ const plan=discovery.planRevocation({...scope,confirmed:true,decisionId:'stop',reason:'exploit'},
+  {complete:true,epoch,saveRevision,effects:port.inventory(s,scope)});
+ const before=cp(s);
+ A.throws(()=>port.project(s,{...plan,saveRevision:saveRevision+1}),/NATIVE_CLEANUP_PLAN/);
+ A.throws(()=>port.project(s,{...plan,actions:[{...plan.actions[0],instanceId:'other'}]}),/NATIVE_CLEANUP_SCOPE/);
+ A.deepEqual(s,before);
+ const result=port.project(s,plan);A.equal(result.results.length,1);A.equal(port.inventory(result.save,scope).length,0);
+ A.deepEqual(s,before);
+});

@@ -116,3 +116,6 @@ Nicht behaupten, dass alle Speicherfälle oder T1–T7 bereits bestanden sind. D
 
 ### T1b – Alt-Speicherpfad im Hosttest
 Der native Testharness kann optional eine vorhandene Storage-Implementierung injizieren; bestehende Standardtests behalten ihr bisheriges Verhalten. Ein zusätzlicher Vertrag ruft die unveränderten nativen save()/flush()/loadSave() auf, prüft vor/ nach flush die bestehende Slot-2-Datei, Quittung/Marker/Ledger, nicht betroffene Slot-1-Daten und Replay nach tatsächlichem Storage-Readback. Kein neuer Speicher-Key, keine Änderungen an den produktiven Speicherfunktionen. Storage/Host-Freigabe im Test injiziert; echter Browser- und vollständiger nativer Herkunftsnachweis bleiben offen.
+
+### T1b – Replay-/Planbindung
+Der sofortige D04-Replay verlangt erneut vollständige native Herkunftsabdeckung, identischen Marker und bei kritischem Widerruf ein leeres gebundenes Nachinventar. Spätere native Revisionen liefern nur historische Quittungen. Plan muss an bestehende native Revision und spellcraft.revision gebunden sein; unerlaubte Planaktionen und Änderung der Herkunft während Cast-Anhängung werden abgewiesen. Keine neue Speicherarchitektur.
