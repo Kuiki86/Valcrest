@@ -28,3 +28,46 @@ export function attachInventorum(root,view,{mountDiscoveryPanel,readScreen,execu
  section.addEventListener('keydown',e=>{if(instance&&e.key==='Escape'){e.preventDefault();close();}});
  return section;
 }
+
+// W16: host mounts this in the existing research modal via openResearch.
+// The puzzle is never solved or scored in the browser. The callback invokes
+// the authenticated existing-save submission service.
+export function mountWorkshopTrial(root,launch,{submitAnswer,newId,onClose=()=>{}}){
+ const id=x=>typeof x==='string'&&/^[A-Za-z0-9_.-]{1,60}$/.test(x);
+ const integer=x=>Number.isSafeInteger(x)&&x>=0;
+ if(!id(launch?.attemptId)||typeof submitAnswer!=='function'||typeof newId!=='function'||!launch.prompt)throw Error('WORKSHOP_VIEW');
+ const p=launch.prompt,t=launch.trial;
+ let title,description,max;
+ if(t==='weigh'&&[p.left,p.arm,p.right].every(x=>integer(x)&&x>0)){
+  title='Runenwaage';description=`Links: Gewicht ${p.left}, Hebelarm ${p.arm}. Rechts: Gewicht ${p.right}. Wähle den rechten Haken (1–4).`;max=4;
+ }else if(t==='mirror'&&Number.isFinite(p.target?.x)&&Number.isFinite(p.target?.y)&&Math.abs(Math.hypot(p.target.x,p.target.y)-1)<1e-6){
+  title='Lichtlenkung';description=`Zielrichtung: x ${p.target.x.toFixed(2)}, y ${p.target.y.toFixed(2)}. Wähle die Spiegelstellung (1–5).`;max=5;
+ }else if(t==='nodeRead'&&integer(p.all)&&integer(p.lamp)&&p.all>=p.lamp){
+  title='Hextech-Knoten';description=`Gesamtstrom: ${p.all} Skalenstriche, Lampenstrom: ${p.lamp}. Wie viele Skalenstriche fließen im anderen Zweig?`;max=100;
+ }else throw Error('WORKSHOP_PROMPT');
+ if(root.querySelector('[data-spellcraft-trial]'))throw Error('WORKSHOP_ALREADY_OPEN');
+ const doc=root.ownerDocument,previous=doc.activeElement,section=doc.createElement('section'),heading=doc.createElement('h2'),text=doc.createElement('p'),form=doc.createElement('form'),label=doc.createElement('label'),input=doc.createElement('input'),send=doc.createElement('button'),close=doc.createElement('button'),status=doc.createElement('p');
+ section.dataset.spellcraftTrial=t;heading.textContent=title;heading.tabIndex=-1;text.textContent=description;
+ input.type='number';input.inputMode='numeric';input.min='1';input.max=String(max);input.step='1';input.required=true;label.textContent='Antwort ';label.append(input);
+ send.type='submit';send.textContent='Prüfen';close.type='button';close.textContent='Schließen';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.tabIndex=-1;
+ form.append(label,send);section.append(heading,text,form,status,close);root.append(section);heading.focus();
+ let pending=false,finished=false,closed=false;
+ function dismiss(){if(closed)return;closed=true;section.remove();if(previous?.isConnected)previous.focus();onClose();}
+ close.addEventListener('click',dismiss);section.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dismiss();}});
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const answer=input.valueAsNumber;
+  if(pending||finished||!integer(answer)||answer<1||answer>max)return;
+  pending=true;send.disabled=input.disabled=true;status.textContent='Antwort wird geprüft.';status.focus();
+  try{
+   const requestId=newId();if(!id(requestId))throw Error('WORKSHOP_REQUEST');
+   const receipt=await submitAnswer({requestId,attemptId:launch.attemptId,answer});
+   if(closed)return;
+   if(receipt?.attemptId!==launch.attemptId||!['completed','incorrect'].includes(receipt.status)||typeof receipt.retryAllowed!=='boolean'||receipt.status==='completed'&&receipt.retryAllowed)throw Error('WORKSHOP_RECEIPT');
+   finished=receipt.status==='completed'||!receipt.retryAllowed;
+   status.textContent=receipt.status==='completed'?'Aufgabe abgeschlossen.':finished?'Antwort nicht richtig. Kein weiterer Versuch verfügbar.':'Antwort nicht richtig. Du kannst es erneut versuchen.';
+   if(!finished){send.disabled=input.disabled=false;input.focus();}else close.focus();
+  }catch{if(!closed){finished=true;status.textContent='Prüfstatus unklar. Bitte Werkstatt neu laden.';close.focus();}}
+  finally{pending=false;}
+ });
+ return {close:dismiss};
+}
