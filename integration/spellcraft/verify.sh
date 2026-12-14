@@ -39,7 +39,7 @@ if [[ -f "$host/tests/helpers/host.cjs" ]]; then
  node "$base/ports/native-spells.contract.cjs" "$host"
 fi
 if [[ -f "$base/../discovery/registry.mjs" ]]; then
- node --test "$base/ports/revoke.test.cjs"
+ node --test "$base/ports/revoke.test.cjs" "$base/ports/final-revoke.contract.cjs"
  if [[ -f "$host/tests/helpers/host.cjs" ]]; then
   node "$base/ports/discovery.contract.mjs" "$base/../discovery" "$host"
  else
