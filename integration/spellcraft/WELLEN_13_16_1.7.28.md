@@ -1,0 +1,27 @@
+# Spellcraft 1.7.28 · Wellen 13–16 · Teilstand 14.12.2026
+
+Basis 99d4e62e3535dca007faadae60630952a0bc91ae. Nur integration/spellcraft auf codex/spellcraft-wellen-1-3. #126–141 gemergt, #39 und #76 offen; #143 unverändert bei c50e080d1b454d60d44f9fddda33ebd55771da47. Keine Live-Freigabe.
+
+## W13 – 65 Vorschauprofile
+11 von 65 mit zusätzlicher isolierter persönlicher Staging-Prüfung, nicht mit vollständiger runtime/scenarios/host-Freigabe. 54 ohne diese Prüfung. Alle 65 bleiben previewOnly.
+- 13c: Gegenzauber, Sphärenkonter, Fluchbrechung, Heilritual. Rang I–IV, Reservierung, Auslösen, gewöhnlicher Abbruch, Abschluss, Reload, kritischer Widerruf. Weltprojektion noch kein nativer Weltzustand.
+- 13d: Analyse, Magiesinn, Ortung. Rang I–IV, private Befunde, Ablauf und Herkunft; vollständige Hostprojektion offen.
+- 13e: Schallweben, Stillefeld, Echolot, Sonic Boom. Rang I–IV, Medium, Dauer, D04 für Stillefeld und Benommenheit, unabhängige offizielle Wirkungen. ACOUSTIC_OVERLAP_REVIEW bei untrennbaren Beiträgen. Spätere offizielle Auffrischung und gemischte Herkunft vor Live-Nutzung prüfen.
+
+## W14–16 – Teilimplementierungen
+- W14: native-standard.js klassifiziert 35 native Kerne und delegiert eine isolierte Vorschau an spellStats/payCost/cast. 35 Adapter-Tests mit künstlichem Host beweisen Aufrufvertrag, nicht echte native Abnahme. 172 typisierte Discovery-Einträge unverändert; Rangmapping und Vollständigkeit offen.
+- W15: research-index.js erfasst 207 Zuordnungen (72 quellengebunden, 135 Vorschläge), 8 Disziplinen, 123 katalogisierte Aufgaben. 3 unverbindliche Werkstatthinweise. Keine erfundene Mentor- oder Aufgabenfreigabe. Host muss echte Aufgaben, Lernziele, Effekte und Zugang bestätigen.
+- W16: createSubmission nutzt vorhandene Solver und injizierten authentifizierten Commit-Port, mountWorkshopTrial ist ein isoliertes UI-Modul. Native Montage, persistente Quittungen bei Antwortverlust und konkurrierenden Aufrufen, echte Backend-CAS und Zugriffskontrolle fehlen. Kein zweiter Solver oder Speicher.
+
+## Nachweise
+Lokale Quellkopie: bash verify.sh ohne CHROME: 1250 historische Spellcraft-, 35 Forschungs- und 20 Hextech-PASS-Gruppen, zusätzlich 193/193 Porttests. Separat node --test ports/revoke.test.cjs mit exakt den beiden Original-Discovery-Modulen revocation.mjs und spellcraft-bridge.mjs: 44/44. Sechs isolierte Werkstatt-Chromium-Prüfungen bei 385/1280 px; alter Arkanum-Dateibrowserlauf durch lokale Zugriffsbeschränkung nicht abgeschlossen. Kein erneuter vollständiger nativer Host-/Discovery-Kombinationslauf, keine Aussage über neue CI. Reproduzierbar mit verify.sh; bei vollständigem Discovery-Verzeichnis wird der Widerrufslauf automatisch einbezogen.
+
+## Weiter in dieser Reihenfolge
+1. W13: Tiersprache, Signal-/Ortungsfusionen, Illusionen, Runen und Auren; dann räumliche Wirkungen, Struktur, Zeit, Schwerkraft, Magnetismus, Optik, Leichen und sonstige Spezialprofile. Jeweils positive und negative persönliche Lebenszyklusprüfung, Herkunft und D04; Dauer/Moduswechsel wo relevant. Keine pauschalen Boss- oder Wettertests.
+2. Gemeinsamen persönlichen Prüfplan mit runtime/scenarios/host und Discovery integrieren, erst danach previewOnly ändern. Sechs Befehle brauchen Host-Bossdaten. Keine künstliche Erfolgsquote.
+3. W14: native 35 Profile mit echtem Host prüfen, Rangmapping und Modifier-Ausführung klären.
+4. W15: tatsächliche Schul-/Mentor-/Aufgaben-Zuordnung mit Discovery abgleichen.
+5. W16: Werkstatt in vorhandenen Modal- und Save-Workflow einhängen; atomare Autorisierung und Quittungen prüfen.
+6. Isolierter Kombinationslauf gegen aktuellen Main, #142 und #143. Discovery-Sollwerte anhand des tatsächlichen Katalogs aktualisieren nur in #143. Bestandsprüfung und produktive Authentifizierung separat. Keine Änderung an Main.
+
+Entscheidung 32 dokumentiert die bewusst konservativen Grenzen. Katalog bleibt live=false und complete=false.
