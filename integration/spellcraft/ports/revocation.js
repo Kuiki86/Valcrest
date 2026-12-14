@@ -79,9 +79,14 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
   }
   for(const [store,kind] of [['transformations','transformation'],['controlledConstructs','controlledConstruct'],['astral','astral'],['imperatives','imperative']]){
    for(const e of Object.values(s[store]??{})){
-    if(kind==='astral'&&e.originKey===key)ok(e.ownerId===ownerId,'ASTRAL_ORIGIN_OWNER_MISMATCH');
+    if(['astral','imperative'].includes(kind)&&e.originKey===key)ok(e.ownerId===ownerId,'EFFECT_ORIGIN_OWNER_MISMATCH');
     add(e.originKey,kind,e.id,kind==='imperative'?1:e.remaining);
    }
+  }
+  for(const c of Object.values(s.corpses??{}))for(const [field,kind] of [['claim','corpseClaim'],['consecration','corpseConsecration']]){
+   const e=c[field];if(!e)continue;
+   if(e.originKey===key)ok(e.ownerId===ownerId,'CORPSE_ORIGIN_OWNER_MISMATCH');
+   add(e.originKey,kind,[c.id,e.id],undefined);
   }
   for(const o of Object.values(s.structures??{})){
    if(o.preservation)add(o.preservation.originKey,'preservation',o.id,o.preservation.remaining);
@@ -91,9 +96,9 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
    if(e.originKey===key)ok(e.ownerId===ownerId,'STRENGTHENING_ORIGIN_OWNER_MISMATCH');
    add(e.originKey,'strengthening',[e.targetId,e.id],e.remaining);
   }
-  for(const g of Object.values(s.summons??{}))add(g.originKey,'summon',g.id,g.remaining);
+  for(const g of Object.values(s.summons??{})){if(g.originKey===key)ok(g.ownerId===ownerId,'SUMMON_ORIGIN_OWNER_MISMATCH');add(g.originKey,'summon',g.id,g.remaining);}
   for(const [target,statuses] of Object.entries(s.creatureStatuses??{}))
-   for(const e of Object.values(statuses))add(e.originKey,'status',[target,e.statusId,e.castId],e.remaining);
+   for(const e of Object.values(statuses)){if(e.originKey===key)ok(e.ownerId===ownerId,'STATUS_ORIGIN_OWNER_MISMATCH');add(e.originKey,'status',[target,e.statusId,e.castId],e.remaining);}
   for(const e of Object.values(s.vitality??{}))
    for(const part of e.contributions??[]){
     if(part.key===key)ok(part.ownerId===ownerId,'VITALITY_ORIGIN_OWNER_MISMATCH');
@@ -149,6 +154,7 @@ function terminate(s,key,requestId){
    if(e.originKey!==key)continue;
    require('../valcrest_spellcraft_work/acoustic_engine').clearStatus(next,target,'revoked',emit);ended++;
   }
+  ended+=require('../valcrest_spellcraft_work/corpse_registry').withdrawExperimental(next,key,emit);
   ended+=require('../valcrest_spellcraft_work/fusion_structure').withdraw(next,key);
   for(const [target,rows] of Object.entries(next.creatureStatuses??{})){
    for(const [name,e] of Object.entries(rows)){
