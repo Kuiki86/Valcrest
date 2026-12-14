@@ -225,3 +225,6 @@ createLocalDiscovery nutzt die originalen #143-Workflow-/Save-Adapter, bestehend
 
 ### T4 – native Mentor-/Werkstattprojektion
 19 Schulen, 8 Disziplinen und 123 Aufgaben bleiben Designregister. Der neue Leseadapter bindet Mentor-IDs an die vorhandenen SUBJ/KRAFTSCHULE-Namen, aktuelle Szene/Anwesenheit und native Werkstatt-/Geheimzugangsregeln. Nur nachgewiesen installierte Referenzaufgaben können verfügbar sein; keine neuen NPCs, Ortspläne, XP oder Freigaben. Autoritative Host-Kontext-/Assignment-Bindung und produktive Installation bleiben erforderlich.
+
+### T2 – vollständige Qualifikationsmatrix
+Der Lesebericht profile-qualification.js führt jeden Katalogeintrag mit Profilhash, vorhandenem Ausführungspfad, Pflichtszenarien bzw. beobachteten Spezialrängen und tatsächlichen Freigabesperren. 35 native Vorschauen, 65 Spezialprofile mit Staging und 6 Befehlsprofile mit fehlendem nativem Bossnachweis werden automatisch überprüft. Keine Freigabe aus isoliertem Testnachweis, keine erfundenen Immunitäts- oder Rangregeln. Der produktive native Lebenszyklus bleibt offen.

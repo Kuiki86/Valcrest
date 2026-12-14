@@ -1,9 +1,9 @@
 'use strict';
 const assert=require('node:assert/strict'),{load}=require(process.argv[2]+'/tests/helpers/host.cjs');
 const c=require('./catalog'),d=require('./research-index').designSnapshot(),{projectCatalog}=require('./research-source'),{projectAccess}=require('./native-research-access');
-const g=load(['newGame','SUBJ','KRAFTSCHULE','vcWorkshopHere','chronoOpen','kraftOpen','canKraft']);
+const g=load(['newGame','persistInit','SUBJ','KRAFTSCHULE','vcWorkshopHere','chronoOpen','kraftOpen','canKraft']);
 g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
-const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.present=[g.SUBJ.elementar[1]];
+g.persistInit();const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.present=[g.SUBJ.elementar[1]];
 const context={verified:true,ownerId:'hero',runId:s.persist.run_id,saveRevision:s.persist.revision,epoch:1,catalogRevision:c.revision};
 const installation={verified:true,ownerId:'hero',runId:context.runId,epoch:1,catalogRevision:c.revision,designRevision:d.revision,installationRevision:'test',trials:[{verified:true,taskId:'ELE-006',trial:'nodeRead'}]};
 const catalogue=projectCatalog(installation),assignment={verified:true,ownerId:'hero',discoveryId:'trial',discoveryRevision:0,catalogRevision:c.revision,researchCatalogRevision:catalogue.revision,tasks:[{taskId:'ELE-006',mentorId:'npc_magistra-ilvane-sorrel',learningGoal:'ELE-006-goal',effectId:'hexblitz'}]};
