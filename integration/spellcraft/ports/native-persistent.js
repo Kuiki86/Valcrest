@@ -553,6 +553,66 @@ function observeArenaEffect(before,after,location,{kind,amount,scope=null,reques
  const staged=clone(after);staged[slot].spellcraftArena=groups;all(staged);
  n.spellcraftArena=clone(groups);return clone(tag);
 }
+// Weather preparation and wind drift have deterministic native transitions.
+// Replay the original global engine on an isolated copy and compare the
+// complete arena, not just selected zone values. Drift can merge sources.
+function observeArenaWeather(before,after,kind,{slot='combat'}={}){
+ ok(slots.includes(slot)&&['apply','drift'].includes(kind),'NATIVE_WEATHER_OPERATION');
+ const c=before[slot],n=after[slot],a=c?.g?.combat2,b=n?.g?.combat2;
+ ok(a&&b&&before.persist?.run_id===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
+  same(arenaRows(c),arenaRows(n))&&same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_WEATHER_CONTEXT');
+ all(before);
+ const W=require('../../../data/combat-weather.js');
+ const predicted=W[kind](clone(a),a.weather);
+ ok(same(predicted,b),'NATIVE_WEATHER_RESULT');
+ if(same(a,b)) {
+  // Idempotent drift is a no-op. Weather apply may still refresh an equal
+  // duration, so process it even when the visible arena hasn't changed.
+  if(kind==='drift')return [];
+ }
+ const groups=clone(arenaRows(c)),objects=groups.filter(g=>g.location.kind==='object');
+ const zones=groups.filter(g=>g.location.kind==='zone'),out=new Map();
+ const zoneLoc=z=>({kind:'zone',type:z.type,x:z.x,y:z.y});
+ const add=(l,parts)=>{
+  const key=arenaKey(l),g=out.get(key)||{location:clone(l),parts:[],current:arenaValue(n,l)};
+  ok(g.current,'NATIVE_WEATHER_RESULT');g.parts.push(...parts);out.set(key,g);
+ };
+ if(kind==='drift'){
+  // Map each original zone through the same engine, with the original
+  // tiles, barriers and seed, before merging its contributors.
+  for(const z of a.zones){
+   const old=zoneLoc(z),key=arenaKey(old),g=zones.find(g=>arenaKey(g.location)===key);
+   const one=W.drift({...clone(a),zones:[clone(z)]},a.weather);
+   ok(one.zones.length===1,'NATIVE_WEATHER_RESULT');
+   const l=zoneLoc(one.zones[0]),dest=arenaKey(l);
+   const parts=g?g.parts:[{tag:null,duration:z.duration}];
+   add(l,parts.map(p=>{
+    if(!p.tag||key===dest)return clone(p);
+    const t={...p.tag,field:dest,requestId:hash(['arena-drift',p.tag.instanceId,a.round||0,dest]).slice(0,48)};
+    t.instanceId=instanceId(t,'arenaEffect');return {...p,tag:t};
+   }));
+  }
+ }else{
+  for(const g of zones){
+   const l=g.location,current=arenaValue(n,l);
+   if(!current)continue; // actual native rain extinguished this zone
+   const key=arenaKey(l);
+   // Probe the same weather preparation without just this zone. An
+   // independently recreated wet/ice zone is an official contribution.
+   // Preserve the rest of the original arena, including ice barriers.
+   const probe=W.apply({...clone(a),zones:a.zones.filter(z=>arenaKey(zoneLoc(z))!==key).map(clone)},a.weather);
+   const generated=probe.zones.find(z=>arenaKey(zoneLoc(z))===key);
+   const parts=clone(g.parts);
+   if(generated)parts.push({tag:null,duration:generated.duration});
+   ok(Math.max(...parts.map(p=>p.duration))===current.duration,'NATIVE_WEATHER_UNEXPLAINED');
+   add(l,parts);
+  }
+ }
+ const next=[...objects,...[...out.values()].filter(g=>g.parts.some(p=>p.tag))];
+ const staged=clone(after);staged[slot].spellcraftArena=next;
+ all(staged);
+ n.spellcraftArena=clone(next);return next.map(g=>clone(g.location));
+}
 function removeArena(c,ids){
  if(c.spellcraftArena===undefined)return;
  const kept=[],a=c.g?.combat2;let geometry=false;
@@ -924,4 +984,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,observeDeferredContinuation,observeArenaEffect,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,observeDeferredContinuation,observeArenaEffect,observeArenaWeather,inventory,project,createLocalPersistentRevocation};

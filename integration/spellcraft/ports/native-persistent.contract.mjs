@@ -842,3 +842,53 @@ test('native burning scenery blocks destructive zone-only cleanup',()=>{
  const saved=cp(s),r=arenaCovered(g,'exploit').api.transact(request(g));
  A.equal(r.receipt.paused,true);A.deepEqual(c.g,saved.combat.g);A.equal(r.receipt.ended,0);
 });
+
+function stormFixture(){
+ const x=arenaFixture(),a=x.c.g.combat2;
+ a.seed=0;a.weather={exposed:true,weather:'sturm'};
+ return x;
+}
+function weatherStep(x,kind){
+ const {g,c}=x,b=cp(x.s),W=g.window.ValcrestCombatWeather;
+ c.g.combat2=W[kind](c.g.combat2,c.g.combat2.weather);
+ port.observeArenaWeather(b,x.s,kind);
+}
+test('native storm drift merges personal smoke with blocked official smoke and retains official duration',()=>{
+ const x=stormFixture(),{s,c,g}=x,a=c.g.combat2;
+ a.tiles.find(t=>t.x===3&&t.y===1).blocked=true;
+ a.zones=[{x:2,y:1,type:'smoke',duration:1}];
+ const b=cp(s);a.zones.push({x:1,y:1,type:'smoke',duration:3});
+ const old=port.observeArenaEffect(b,s,{kind:'zone',type:'smoke',x:1,y:1},{kind:'max',amount:3,scope,requestId:'smoke'});
+ weatherStep(x,'drift');
+ A.deepEqual(c.g.combat2.zones,[{x:2,y:1,type:'smoke',duration:3}]);
+ const moved=port.inventory(s,scope).find(r=>r.engineId==='nativeArenaEffect');
+ A.ok(moved);A.notEqual(moved.instanceId,old.instanceId);
+ const check=cp(s);weatherStep(x,'drift');A.deepEqual(s,check);
+ const n=reload(s),r=arenaCovered(n,'exploit').api.transact(request(n));
+ A.equal(r.receipt.ended,2);A.deepEqual(n.C().g.combat2.zones,[{x:2,y:1,type:'smoke',duration:1}]);
+});
+test('native weather snow refresh adds official ice contribution even if duration unchanged',()=>{
+ const x=arenaFixture(),{s,c,g}=x,a=c.g.combat2,E=g.window.ValcrestEnvironment;
+ a.objects.push(E.instantiate('water',1,1,'pool'));a.weather={exposed:true,weather:'schnee'};
+ const b=cp(s);a.zones.push({x:1,y:1,type:'ice',duration:2});
+ port.observeArenaEffect(b,s,{kind:'zone',type:'ice',x:1,y:1},{kind:'max',amount:2,scope,requestId:'ice'});
+ weatherStep(x,'apply');A.equal(c.g.combat2.objects.find(o=>o.instanceId==='pool').state,'frozen');
+ const r=arenaCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,2);A.deepEqual(c.g.combat2.zones,[{x:1,y:1,type:'ice',duration:2}]);
+});
+test('native rain extinguishes tracked fire and preserves actual physical change',()=>{
+ const x=arenaFixture(),{s,c,g}=x,a=c.g.combat2;a.weather={exposed:true,weather:'regen'};
+ const b=cp(s);g.gCombat2Reaction('feuer',[{x:2,y:2}]);
+ port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:2,y:2},{kind:'max',amount:3,scope,requestId:'fire'});
+ weatherStep(x,'apply');A.equal(c.g.combat2.objects[0].state,'wet');
+ A.equal(c.g.combat2.zones.some(z=>z.type==='fire'),false);
+ const r=arenaCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,1);A.equal(c.g.combat2.objects[0].state,'wet');
+});
+test('native weather observer rejects different arena result atomically',()=>{
+ const x=stormFixture(),{s,c,g}=x,b=cp(s);c.g.combat2.zones.push({x:1,y:1,type:'smoke',duration:3});
+ port.observeArenaEffect(b,s,{kind:'zone',type:'smoke',x:1,y:1},{kind:'max',amount:3,scope,requestId:'smoke'});
+ const before=cp(s);c.g.combat2=g.window.ValcrestCombatWeather.drift(c.g.combat2,c.g.combat2.weather);
+ c.g.combat2.zones[0].duration++;
+ const after=cp(s);A.throws(()=>port.observeArenaWeather(before,s,'drift'),/NATIVE_WEATHER_RESULT/);A.deepEqual(s,after);
+});
