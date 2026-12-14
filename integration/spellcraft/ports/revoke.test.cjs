@@ -294,3 +294,19 @@ for(const slot of ['combat','suspendedCombat'])for(const kind of ['SILENCE','BOO
  if(reason==='exploit')A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);else A.deepEqual(after,before);
  A.ok((await api.transact('hero',q)).replayed);
 });
+for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','exploit'])for(const effectId of ['tiersprache',...require('../valcrest_spellcraft_work/signal_fusion_engine').spells])test(`${slot}: ${effectId} D04 ${reason} and reload`,async()=>{
+ const f=require('../valcrest_spellcraft_work/signal_fusion_engine'),p=require('../valcrest_spellcraft_work/perception_engine'),rev=require('./revocation'),{stagePersonalLifecycle}=require('./specialist');
+ const x=hostContext(),{state,binding,action}=fixture(effectId,3);let s=state;
+ s.actors.hero.progress.characterLevel=20;s.actors.hero.progress.coreMastery.tiergeist=2;s.actors.hero.progress.coreMastery['ERK-01']=5;
+ if(effectId!=='tiersprache'){
+  for(const [anchorId,kind] of [['sig','mark'],['itemSig','object']]){const v=p.learnAnchor(s,{id:'learn-'+anchorId,expectedRevision:s.revision,actorId:'hero',anchorId,kind,hostCheck:{authorized:true,actuallyAcquired:true}});A.ok(v.ok,v.code);s=v.state;}
+  const v=cast.cast(s,{id:'analysis',expectedRevision:s.revision,actorId:'hero',spellId:p.ANALYSIS,rank:1,targetId:'ring',hostCheck:{authorized:true,targetAccessible:true,safeResolution:true,fields:{material:{value:'iron',revision:'r1'}}}});A.ok(v.ok,v.code);s=v.state;
+ }
+ const inputs=effectId==='tiersprache'?{minute:100,hostCheck:{authorized:true,clockConfirmed:true}}:{stations:effectId===f.EARLY||effectId===f.EYE?[{x:1,y:2}]:effectId===f.NET?[{x:1,y:2},{x:2,y:2}]:[],anchorId:effectId===f.EARLY?null:effectId===f.ARTIFACT?'itemSig':'sig',hostCheck:{authorized:true,placementAllowed:true,targetAccessible:true,resisted:false,eyeAuthorized:true,crossPlaneAuthorized:true,materialAnchorConfirmed:true,itemId:'ring',materialRevision:'r1'}};
+ const staged=stagePersonalLifecycle(s,binding,{...action,revision:s.revision,inputs});x.save[slot]=JSON.parse(JSON.stringify(staged.state));if(slot==='suspendedCombat')delete x.save.combat;
+ const before=structuredClone(x.save[slot]),q=revoke(x,reason),api=createHost(services(x));A.equal(x.revocation.inventory.effects.length,1);
+ const result=await api.transact('hero',q),after=x.save[slot];A.equal(result.receipt.paused,false);A.equal(result.receipt.ended,reason==='exploit'?1:0);
+ A.equal(after.actors.hero.mana,before.actors.hero.mana);A.equal(after.actors.hero.actions,before.actors.hero.actions);A.deepEqual(after.actors.foe,before.actors.foe);A.deepEqual(after.perceptionKnowledge,before.perceptionKnowledge);
+ if(reason==='exploit'){A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,effectId==='tiersprache'?'animalSpeech':'signalFusion');}else A.deepEqual(after,before);
+ A.ok((await api.transact('hero',q)).replayed);
+});
