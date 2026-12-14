@@ -71,3 +71,7 @@ Je Welle actual diff, tatsächliche Testergebnisse, betroffene PR/Commits, verbl
 ## Entscheidung 50 – genehmigter Speicherweg B
 
 Bestehendes Speichersystem beibehalten und um eine autoritative Serverschnittstelle erweitern, sofern technisch möglich. T1: zuerst vorhandene Backend-/Auth-/CAS-Fähigkeiten belegen, vorhandene Ledger-/Save-Ports wiederverwenden. Fehlende konkrete Infrastruktur bleibt ein Produktionsblocker; keine neue Datenbank oder eigenmächtige Serverbereitstellung. T1b (aktive native Effekte), T1c (gemeinsame Werkstattpersistenz) und unabhängige technische Arbeiten fortsetzen. T2–T7 gemäß Roadmap. Übergabe an neuen technischen Chat, nicht an die noch zurückgestellte Inhaltsentwicklung Research 2.0. Keine neue Runtime-Implementierung mit dieser Dokumentation.
+
+## Verbindliche Änderung des Abnahmeumfangs – Entscheidung 51
+
+Entscheidung 51 ersetzt die Serverpflicht aus 50. Für T1–T6 gilt der lokale native Speicherweg als Zielbetrieb. Server-CAS/Auth-Nachweise sind nicht mehr Pflicht für lokale Funktionen; serverabhängige Funktionen bleiben deaktiviert. Alle übrigen profilbezogenen, nativen Ledger-, Replay-, Kosten-, XP-, Reload- und Regressionstests bleiben Pflicht. Lokale Identitätsbindung ist keine serverseitige Authentifizierung. Geräteübergreifende Parallelität ist nicht garantiert; Konflikte dürfen nicht als sichere Zusammenführung ausgegeben werden. T1b/T1c bleiben bis zur tatsächlichen lokalen Implementierung offen. Keine automatische Aktivierung persönlicher Profile. T7 erst nach lokaler Endabnahme; Main und #143 unverändert.
