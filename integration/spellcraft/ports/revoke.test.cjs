@@ -355,3 +355,18 @@ for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','e
  if(!isJump&&reason==='exploit'){A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,'astral');A.equal(spatial.policy(after,'hero').physicalAction,true);}else A.deepEqual(after,before);
  A.ok((await api.transact('hero',q)).replayed);
 });
+for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','exploit'])for(const effectId of ['pair:zeitriss:zeitschleife','pair:schwerefeld:umlenkfeld','pair:hexblitz:kraftzug'])test(`${slot}: ${effectId} D04 ${reason} and retained consequences`,async()=>{
+ const t=require('../valcrest_spellcraft_work/temporal_engine'),g=require('../valcrest_spellcraft_work/gravity_engine'),m=require('../valcrest_spellcraft_work/magnetism_engine'),rev=require('./revocation'),{stagePersonalLifecycle}=require('./specialist');
+ const x=hostContext(),{state,binding,action}=fixture(effectId,3);state.actors.hero.position={x:1,y:1};state.actors.foe.position={x:2,y:2};state.actors.hero.progress.characterLevel=20;
+ const inputs=effectId===t.STASIS?{targetId:'foe',hostCheck:{lineOfSight:true,protected:false,immune:false,resisted:false}}:effectId===g.SPELL?{origin:{x:2,y:2},direction:'east',hostCheck:{authorized:true,lineOfSight:true}}:{anchor:{x:2,y:2},hostCheck:{authorized:true,lineOfSight:true}};
+ state.magneticObjects={iron:{uid:'iron',massGrams:3000,location:'loose',position:{x:4,y:3},protected:false,quest:false,material:{kind:'iron',ferromagnetic:true,conductive:true,pole:'none'}}};
+ let staged=stagePersonalLifecycle(state,binding,{...action,inputs});
+ if(effectId===g.SPELL)staged=g.resolve(staged.state,{id:'move',expectedRevision:staged.state.revision,targetId:'foe',fields:[],hostCheck:{authorized:true,resisted:false,immune:false,protected:false,singleCell:true}});
+ if(effectId===m.SPELL)staged=m.resolve(staged.state,{id:'move',expectedRevision:staged.state.revision,fieldId:'cast1',objectId:'iron',mode:'attract',hostCheck:{authorized:true,identified:true,visible:true}});
+ A.ok(staged.ok,staged.code);x.save[slot]=JSON.parse(JSON.stringify(staged.state));if(slot==='suspendedCombat')delete x.save.combat;
+ const s=x.save[slot];const independent={id:'official',ownerId:'foe',rank:1,remaining:2,origin:{x:6,y:6,z:0},direction:'west'};(s.gravityFields??={}).official=independent;
+ const before=structuredClone(s),q=revoke(x,reason),api=createHost(services(x));A.equal(x.revocation.inventory.effects.length,1);
+ const result=await api.transact('hero',q),after=x.save[slot];A.equal(result.receipt.paused,false);A.equal(result.receipt.ended,reason==='exploit'?1:0);A.deepEqual(after.actors,before.actors);A.deepEqual(after.magneticObjects,before.magneticObjects);A.deepEqual(after.gravityTicks,before.gravityTicks);A.deepEqual(after.temporal?.used,before.temporal?.used);A.deepEqual(after.gravityFields.official,independent);
+ if(reason==='exploit'){A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,effectId===t.STASIS?'stasis':effectId===g.SPELL?'gravityField':'magneticField');}else A.deepEqual(after,before);
+ A.ok((await api.transact('hero',q)).replayed);
+});
