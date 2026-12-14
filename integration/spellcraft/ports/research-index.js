@@ -74,4 +74,56 @@ function reviewBacklog(){
   taskUnassigned:tasks.filter(t=>!t.candidateEffectIds.length).length,verifiedAssignments:0};
  return c.freeze({catalogRevision:c.revision,reviewRevision:r.revision,revision:c.hash([r.revision,schools,tasks,summary]),complete:false,verified:false,schools,tasks,summary});
 }
-module.exports={reviewSnapshot,reviewBacklog};
+// Final design register under the delegated decision 46. Source facts and
+// runtime authorization remain separate; this is never a Discovery grant.
+function designSnapshot(){
+ const c=require('./catalog'),r=reviewSnapshot(),b=reviewBacklog(),d=require('./research-decisions');
+ const existing=new Set(c.snapshot().schools.flatMap(s=>s.mentorIds));
+ const schools=b.schools.map(s=>{
+  const lead=d.mentors[s.schoolId];
+  ok(existing.has(lead)&&(!s.existingMentorIds.length||s.existingMentorIds.includes(lead)),'DESIGN_MENTOR_INVALID');
+  return {...s,leadMentorId:lead,assignmentSource:s.existingMentorIds.includes(lead)?'existing-school-mentor':'decision-46-extension',designFinal:true,accessVerified:false};
+ });
+ const schoolById=new Map(schools.map(s=>[s.schoolId,s]));
+ ok(Object.keys(d.mentors).length===schools.length&&existing.has(d.directorId),'DESIGN_SCHOOL_COVERAGE');
+ const disciplines=r.disciplines.map(s=>{
+  const ids=d.disciplines[s.id];ok(ids?.length===2&&new Set(ids).size===2&&ids.every(id=>existing.has(id)),'DESIGN_DISCIPLINE_MENTOR');
+  return {...s,leadMentorId:ids[0],deputyMentorId:ids[1],designFinal:true,assignmentVerified:false};
+ });
+ ok(Object.keys(d.disciplines).length===disciplines.length,'DESIGN_DISCIPLINE_COVERAGE');
+ const byDiscipline=new Map(disciplines.map(s=>[s.id,s])),effectSet=new Set(r.entries.map(e=>e.effectId));
+ ok(Object.keys(d.functionalLead).every(id=>effectSet.has(id)),'UNKNOWN_DESIGN_EFFECT');
+ const effects=r.entries.map(e=>{
+  const choices=[e.primarySchoolId,...e.secondarySchoolIds],override=d.functionalLead[e.effectId];
+  // Every source choice is preserved; a delegated design selection does not
+  // rewrite a source-bound school or an immutable recipe.
+  const selected=e.schoolId??override??choices[0];
+  ok(choices.includes(selected)&&schoolById.has(selected),'DESIGN_SCHOOL_CHOICE:'+e.effectId);
+  const school=schoolById.get(selected);
+  return {...e,primarySchoolId:selected,secondarySchoolIds:choices.filter(id=>id!==selected),assetId:school.assetId,
+   leadMentorId:school.leadMentorId,designFinal:true,designSource:e.schoolId?'source-bound':override?'decision-46-functional-lead':'decision-46-first-recipe-school',accessVerified:false};
+ });
+ const rows=new Map();
+ for(const [prefix,list] of Object.entries(d.blocks))for(const [i,[focus,refs]] of list.entries()){
+  const id=prefix+'-'+String(i+1).padStart(3,'0'),ids=refs?refs.split(','):[];
+  ok(!rows.has(id)&&typeof focus==='string'&&focus.length>0&&new Set(ids).size===ids.length&&ids.every(id=>effectSet.has(id)),'DESIGN_TASK_INVALID:'+id);
+  rows.set(id,{focus,ids});
+ }
+ ok(rows.size===r.tasks.length&&r.tasks.every(t=>rows.has(t.id)),'DESIGN_TASK_COVERAGE');
+ const tasks=r.tasks.map(t=>{
+  const row=rows.get(t.id),mentor=byDiscipline.get(t.disciplineId);
+  return {...t,designLearningGoal:row.focus,relatedEffectIds:row.ids,
+   assignmentKind:row.ids.length?'spell-application':'foundations-or-project',
+   leadMentorId:mentor.leadMentorId,deputyMentorId:mentor.deputyMentorId,
+   designFinal:true,assignmentVerified:false,accessVerified:false};
+ });
+ const summary={schools:schools.length,schoolAssignments:schools.filter(s=>s.designFinal).length,
+  newMentorResponsibilities:schools.filter(s=>s.assignmentSource==='decision-46-extension').length,
+  disciplines:disciplines.length,effects:effects.length,sourceBoundEffects:effects.filter(e=>e.designSource==='source-bound').length,
+  delegatedEffectAssignments:effects.filter(e=>e.designSource!=='source-bound').length,
+  tasks:tasks.length,spellApplications:tasks.filter(t=>t.assignmentKind==='spell-application').length,
+  foundationsOrProjects:tasks.filter(t=>t.assignmentKind==='foundations-or-project').length,unassigned:0,verifiedRuntimeAssignments:0};
+ return c.freeze({decision:46,designComplete:true,complete:false,verified:false,catalogRevision:c.revision,
+  revision:c.hash([c.revision,schools,disciplines,effects,tasks,d.directorId]),directorId:d.directorId,schools,disciplines,effects,tasks,summary});
+}
+module.exports={reviewSnapshot,reviewBacklog,designSnapshot};
