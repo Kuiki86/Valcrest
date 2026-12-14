@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','hurtHero','hitEnemy','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -244,4 +244,83 @@ test('native pending row cannot be relabelled, moved to another store or duplica
  const duplicate=cp(x.s);duplicate.combat.queue.push(cp(duplicate.combat.queue[0]));
  A.throws(()=>port.inventory(duplicate,scope),/NATIVE_EFFECT_PROVENANCE/);
  A.deepEqual(x.s,before);
+});
+
+function shieldFixture(){
+ const x=fixture(),{g,s,c}=x;
+ g.H().mana=100;g.math.random=()=>0.99;
+ A.equal(c.shield,0);if(!g.H().cores.includes('arkanschild'))g.H().cores.push('arkanschild');
+ g.teachSpell('arkanschild');
+ const sp=s.spells.find(x=>x.core==='arkanschild');sp.runes=[];sp.traits=['refl_mag'];
+ const before=cp(s);A.ok(g.payCost(g.spellStats(sp),sp));g.cast(sp,0);
+ const shield=port.bindExclusive(before,s,scope,'shieldCast',{store:'shield'});
+ return {...x,shield,sp};
+}
+function exclusive(g,reason){
+ return connect(g,reason,{readCoverage:(s,b)=>({verified:true,complete:true,nativeExclusiveOnly:true,binding:b})});
+}
+for(const slot of ['combat','suspendedCombat'])test('exclusive native shield '+slot+' partial native absorption and critical withdrawal',()=>{
+ const x=shieldFixture(),{g,s,c,shield}=x,original=c.shield;
+ A.ok(original>1);const before=cp(s);g.hurtHero(1,'phys');
+ A.ok(c.shield<original&&c.shield>0);
+ A.equal(port.observeExclusive(before,s,{instanceId:shield.instanceId,kind:'consume'}).status,'active');
+ if(slot==='suspendedCombat'){s.suspendedCombat=c;s.combat=null;}
+ const n=reload(s),saved=cp(n.S()),q=request(n);
+ A.throws(()=>covered(n,'exploit').api.transact(q),/NATIVE_EFFECT_COVERAGE_REQUIRED/);
+ const result=exclusive(n,'exploit').api.transact(q);
+ A.equal(result.receipt.ended,2);A.equal(n.S()[slot].shield,0);
+ A.deepEqual(n.S()[slot].shieldTr,before.combat.spellcraftExclusive[0].priorTraits);
+ A.deepEqual(n.S().hero,saved.hero);A.deepEqual(n.S()[slot].en,saved[slot].en);
+ A.ok(exclusive(reload(n.S()),'exploit').api.transact(q).replayed);
+});
+test('native shield with no turn limit follows review policy and can escalate',()=>{
+ const x=shieldFixture(),g=reload(x.s),q=request(g),before=cp(g.S());
+ const r=exclusive(g,'balance').api.transact(q);
+ A.equal(r.receipt.paused,true);A.equal(r.receipt.status,'review-required');A.deepEqual(g.C(),before.combat);
+ const done=exclusive(g,'exploit').api.transact(request(g,'urgent'));
+ A.equal(done.receipt.ended,2);A.equal(g.C().shield,0);A.deepEqual(g.S().hero,before.hero);
+});
+test('complete native shield consumption removes only tracking, not damage or traits',()=>{
+ const x=shieldFixture(),before=cp(x.s);x.g.H().hp=10000;
+ x.g.hurtHero(x.c.shield+1,'phys');
+ A.equal(x.c.shield,0);const h=cp(x.g.H()),traits=cp(x.c.shieldTr);
+ A.equal(port.observeExclusive(before,x.s,{instanceId:x.shield.instanceId,kind:'consume'}).status,'expired');
+ A.deepEqual(x.g.H(),h);A.deepEqual(x.c.shieldTr,traits);
+ A.equal(port.inventory(x.s,scope).some(r=>r.engineId==='nativeShield'),false);
+});
+test('shared shield pool and equal-value outside writes never imply ownership',()=>{
+ const x=shieldFixture(),{s,c,shield}=x;
+ const before=cp(s);c.shield+=4;
+ const after=cp(s);
+ A.throws(()=>port.bindExclusive(before,s,scope,'other',{store:'shield'}),/NATIVE_EXCLUSIVE_OVERLAP/);
+ A.deepEqual(s,after);
+ A.equal(port.observeExclusive(before,s,{instanceId:shield.instanceId,kind:'other-write'}).status,'review-required');
+ A.throws(()=>port.inventory(s,scope),/NATIVE_EXCLUSIVE_UNCERTAIN/);
+ const y=shieldFixture(),b=cp(y.s);
+ A.equal(port.observeExclusive(b,y.s,{instanceId:y.shield.instanceId,kind:'other-write'}).status,'review-required');
+ A.throws(()=>exclusive(y.g,'exploit').api.transact(request(y.g)),/NATIVE_EXCLUSIVE_UNCERTAIN/);
+ A.equal(y.c.shield,b.combat.shield);
+});
+for(const conditionId of ['slowed','blinded'])test('native '+conditionId+' isolated condition, native countdown and targeted revoke',()=>{
+ const x=fixture(),{g,s,c}=x,e=c.en[0];e.cond={poisoned:2};
+ const before=cp(s);g.hitEnemy(e,1,'phys',{cond:conditionId,src:'Test'});
+ A.ok(e.cond[conditionId]>0);
+ const tag=port.bindExclusive(before,s,scope,'condCast',{store:'condition',targetId:e.id,conditionId});
+ const b=cp(s); // original enemyTurn decrements the conditions listed in _dec
+ e._dec=[conditionId];g.H().hp=10000;
+ g.enemyTurn();
+ A.ok(e.cond[conditionId]<b.combat.en[0].cond[conditionId]);
+ A.equal(port.observeExclusive(b,s,{instanceId:tag.instanceId,kind:'consume'}).status,'active');
+ const n=reload(s),old=cp(n.S()),q=request(n),r=exclusive(n,'exploit').api.transact(q);
+ A.equal(r.receipt.ended,2);A.equal(n.C().en[0].cond[conditionId],undefined);
+ A.equal(n.C().en[0].cond.poisoned,old.combat.en[0].cond.poisoned);
+ A.equal(n.C().en[0].hp,old.combat.en[0].hp);
+ A.deepEqual(n.S().hero,old.hero);
+});
+test('native condition source overlap and unsupported state rejected without mutation',()=>{
+ const x=fixture(),e=x.c.en[0];e.cond.blinded=1;
+ const b=cp(x.s);x.g.hitEnemy(e,1,'phys',{cond:'blinded',src:'Test'});const a=cp(x.s);
+ A.throws(()=>port.bindExclusive(b,x.s,scope,'same',{store:'condition',targetId:e.id,conditionId:'blinded'}),/NATIVE_EXCLUSIVE_OVERLAP/);
+ A.throws(()=>port.bindExclusive(b,x.s,scope,'other',{store:'condition',targetId:e.id,conditionId:'burning'}),/NATIVE_CONDITION_SCOPE/);
+ A.deepEqual(x.s,a);
 });

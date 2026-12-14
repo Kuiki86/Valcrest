@@ -7,7 +7,8 @@ const {ok,id,int}=require('../valcrest_spellcraft_work/modular_transaction');
 const {hash}=require('./catalog');
 const slots=['combat','suspendedCombat'];
 const stores=['persist','queue','traps'];
-const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap'};
+const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition'};
+const supportedConditions=['blinded','slowed'];
 const scopeKeys=['ownerId','discoveryId','profileId','discoveryRevision'];
 const scopeOf=v=>Object.fromEntries(scopeKeys.map(k=>[k,v[k]]));
 const matches=(a,b)=>a&&scopeKeys.every(k=>a[k]===b[k]);
@@ -26,7 +27,7 @@ function list(s,slot,store='persist'){
 function instanceId(tag,store){
  const parts=[tag.runId,...scopeKeys.map(k=>tag[k]),tag.requestId];
  // Existing persist-only tags remain valid; new tags are bound to store/index.
- return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal]);
+ return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal,...(store==='condition'?[tag.targetId,tag.conditionId]:[])]);
 }
 function validateTag(tag,runId,store){
  validScope(tag);
@@ -39,6 +40,31 @@ function validRow(e,store,appended=false){
  if(store==='queue')return e.sp&&['Echo','Verzögerung'].includes(e.label)&&Number.isFinite(e.mult)&&e.mult>0;
  return (e.sp&&Number.isFinite(e.pw)&&e.pw>0)||e.raw;
 }
+// The old game pools shields and overwrites status durations. Only exclusive
+// ownership can be proven without choosing a new source priority rule.
+function exclusiveRows(c){
+ if(c==null||c.spellcraftExclusive===undefined)return [];
+ ok(Array.isArray(c.spellcraftExclusive),'NATIVE_EXCLUSIVE_SHAPE');return c.spellcraftExclusive;
+}
+function locator(tag){return tag.store==='shield'?'shield':JSON.stringify([tag.targetId,tag.conditionId]);}
+function value(c,tag){
+ if(tag.store==='shield'){
+  ok(int(c.shield)&&Array.isArray(c.shieldTr)&&c.shieldTr.every(x=>typeof x==='string'),'NATIVE_SHIELD_SHAPE');
+  return {amount:c.shield,traits:clone(c.shieldTr)};
+ }
+ ok(tag.store==='condition'&&id(tag.targetId)&&supportedConditions.includes(tag.conditionId),'NATIVE_CONDITION_SCOPE');
+ const targets=c.en.filter(e=>e.id===tag.targetId);
+ ok(targets.length===1&&targets[0].cond&&typeof targets[0].cond==='object','NATIVE_CONDITION_TARGET');
+ const amount=targets[0].cond[tag.conditionId]??0;
+ ok(int(amount),'NATIVE_CONDITION_SHAPE');return {amount};
+}
+function validateExclusive(c,r,runId){
+ const t=r?.tag;ok(t&&['shield','condition'].includes(t.store),'NATIVE_EXCLUSIVE_SHAPE');
+ validateTag(t,runId,t.store);
+ ok(t.ordinal===0&&int(r.current?.amount,1)&&r.uncertain!==true&&same(value(c,t),r.current),'NATIVE_EXCLUSIVE_UNCERTAIN');
+ if(t.store==='shield')ok(Array.isArray(r.priorTraits)&&r.priorTraits.every(x=>typeof x==='string'),'NATIVE_SHIELD_SHAPE');
+ return t;
+}
 function all(s){
  const out=[],seen=new Set(),runId=s.persist?.run_id;
  ok(typeof runId==='string'&&runId.length>0,'NATIVE_RUN_REQUIRED');
@@ -49,6 +75,14 @@ function all(s){
   ok(validRow(e,store)&&!seen.has(p.instanceId),'NATIVE_EFFECT_PROVENANCE');
   seen.add(p.instanceId);
   if(store!=='persist'||e.left>0)out.push({slot,store,row:e,origin:p});
+ }
+ for(const slot of slots){
+  const c=s[slot],locs=new Set();
+  for(const row of exclusiveRows(c)){
+   const p=validateExclusive(c,row,runId),key=locator(p);
+   ok(!seen.has(p.instanceId)&&!locs.has(key),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);locs.add(key);
+   out.push({slot,store:p.store,row,origin:p});
+  }
  }
  return out;
 }
@@ -83,11 +117,56 @@ function bind(before,after,scope,requestId,legacy){
 }
 function bindAppended(before,after,scope,requestId){return bind(before,after,scope,requestId,true)[0];}
 function bindCastAppended(before,after,scope,requestId){return bind(before,after,scope,requestId,false);}
+// Host-only, on the isolated result of an authorized native write. Existing
+// nonzero shield/status is never relabelled; a mixed source requires review.
+// The host must observe every subsequent write, even equal-value refreshes.
+function bindExclusive(before,after,scope,requestId,location){
+ validScope(scope);ok(id(requestId),'NATIVE_ORIGIN_REQUEST');
+ const runId=before.persist?.run_id,c=before.combat,n=after.combat;
+ ok(runId&&runId===after.persist?.run_id&&before.persist.revision===after.persist.revision&&c&&n&&
+  c.round===n.round&&same(before.suspendedCombat,after.suspendedCombat),'NATIVE_ORIGIN_RUN');
+ const a=before.spellcraft?.experimental?.[scope.discoveryId],b=after.spellcraft?.experimental?.[scope.discoveryId];
+ ok(a&&!a.revocation&&matches({...a,discoveryId:scope.discoveryId},scope)&&b&&!b.revocation&&
+  matches({...b,discoveryId:scope.discoveryId},scope),'PERSONAL_ACCESS_REVOKED');
+ ok(location&&['shield','condition'].includes(location.store)&&
+  Object.keys(location).every(k=>location.store==='shield'?k==='store':['store','targetId','conditionId'].includes(k)),'NATIVE_EXCLUSIVE_SCOPE');
+ const tag={...scopeOf(scope),runId,requestId,store:location.store,ordinal:0,
+  ...(location.store==='condition'?{targetId:location.targetId,conditionId:location.conditionId}:{})};
+ tag.instanceId=instanceId(tag,tag.store);
+ const old=value(c,tag),now=value(n,tag);
+ ok(old.amount===0&&now.amount>0&&!exclusiveRows(c).some(r=>locator(r.tag)===locator(tag))&&
+  same(exclusiveRows(c),exclusiveRows(n)),'NATIVE_EXCLUSIVE_OVERLAP');
+ const known=all(before);ok(!known.some(r=>r.origin.instanceId===tag.instanceId),'NATIVE_EFFECT_DUPLICATE');
+ const row={tag,current:now,...(tag.store==='shield'?{priorTraits:old.traits}:{})};
+ const staged=clone(after);(staged.combat.spellcraftExclusive??=[]).push(clone(row));all(staged);
+ (n.spellcraftExclusive??=[]).push(clone(row));return clone(tag);
+}
+// Trusted observer at the exact native write boundary. A decrease from a
+// known exclusive consumption/countdown is safe. Unknown writes and refreshes
+// (including equal-value replacements) invalidate proof, never invent a
+// distribution of the remaining pool among sources.
+function observeExclusive(before,after,{slot='combat',instanceId,kind}){
+ ok(slots.includes(slot)&&['consume','other-write'].includes(kind),'NATIVE_EXCLUSIVE_OBSERVATION');
+ const c=before[slot],n=after[slot],runId=before.persist?.run_id;
+ ok(c&&n&&runId===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
+  same(exclusiveRows(c),exclusiveRows(n)),'NATIVE_EXCLUSIVE_OBSERVATION');
+ const rows=exclusiveRows(c),i=rows.findIndex(r=>r.tag?.instanceId===instanceId);
+ ok(i>=0,'NATIVE_EXCLUSIVE_OBSERVATION');
+ const row=rows[i],tag=validateExclusive(c,row,runId),now=value(n,tag);
+ const next=clone(rows);
+ const clean=kind==='consume'&&now.amount<=row.current.amount&&
+  (tag.store!=='shield'||same(now.traits,row.current.traits));
+ if(!clean)next[i].uncertain=true;
+ else if(now.amount===0)next.splice(i,1);
+ else next[i].current=now;
+ n.spellcraftExclusive=next;
+ return {status:!clean?'review-required':now.amount===0?'expired':'active'};
+}
 function inventory(save,scope){
  validScope(scope);
  return all(save).filter(x=>matches(x.origin,scope)).map(x=>({...scopeOf(scope),origin:'experimental',active:true,
   // Traps have no native round limit. Existing D04 review policy applies.
-  bounded:x.store!=='traps',instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'}));
+  bounded:!['traps','shield'].includes(x.store),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'}));
 }
 // Exact pending native rows only. Secondary effects created by execution, shared
 // statuses, shields, and world effects still require their own host projection.
@@ -100,8 +179,17 @@ function project(save,plan){
   actions.every(a=>a.action==='terminate'&&rows.some(r=>r.instanceId===a.instanceId&&r.engineId===a.engineId&&r.terminationOperationId===a.operationId)),
   'NATIVE_CLEANUP_SCOPE');
  const next=clone(save),ids=new Set(actions.map(a=>a.instanceId));
- for(const slot of slots)if(next[slot])for(const store of stores)
-  next[slot][store]=next[slot][store].filter(e=>!ids.has(e.spellcraftOrigin?.instanceId));
+ for(const slot of slots)if(next[slot]){
+  const c=next[slot];for(const store of stores)c[store]=c[store].filter(e=>!ids.has(e.spellcraftOrigin?.instanceId));
+  if(c.spellcraftExclusive!==undefined){
+   for(const r of exclusiveRows(c))if(ids.has(r.tag.instanceId)){
+    const t=r.tag;
+    if(t.store==='shield'){c.shield=0;c.shieldTr=clone(r.priorTraits);}
+    else delete c.en.find(e=>e.id===t.targetId).cond[t.conditionId];
+   }
+   c.spellcraftExclusive=c.spellcraftExclusive.filter(r=>!ids.has(r.tag.instanceId));
+  }
+ }
  ok(inventory(next,plan).length===0,'NATIVE_CLEANUP_INCOMPLETE');
  return {save:next,results:actions.map(a=>({instanceId:a.instanceId,engineId:a.engineId,operationId:a.operationId,status:'terminated'}))};
 }
@@ -116,9 +204,10 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   typeof resolveDecision==='function'&&typeof readCoverage==='function','NATIVE_REVOCATION_PORTS');
  function requireCoverage(base,binding){
   const coverage=readCoverage(clone(base),clone(binding));
-  const extended=all(base).some(x=>matches(x.origin,binding)&&x.store!=='persist');
+  const active=all(base).filter(x=>matches(x.origin,binding));
+  const extended=active.some(x=>x.store!=='persist'),exclusive=active.some(x=>['shield','condition'].includes(x.store));
   ok(coverage?.verified===true&&coverage.complete===true&&
-   (coverage.nativeDeferredOnly===true||(!extended&&coverage.nativePersistentOnly===true))&&
+   (coverage.nativeExclusiveOnly===true||(!exclusive&&(coverage.nativeDeferredOnly===true||(!extended&&coverage.nativePersistentOnly===true))))&&
    same(coverage.binding,binding),'NATIVE_EFFECT_COVERAGE_REQUIRED');
  }
  function transact(request){
@@ -187,7 +276,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   (next.spellcraft.portReceipts??={})[key]=receipt;
   ok(game.S()===live&&same(live,base)&&game.U()===u&&!u.busy&&!u.play&&!u.saveConflict,'STALE_NATIVE_SAVE');
   const result=game.tx('spellcraft-'+key,{kind:'spellcraft-revoke',digest},()=>{
-   for(const slot of slots)if(next[slot])for(const store of stores)
+   for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive'])
     if(!same(next[slot][store],base[slot][store]))live[slot][store]=clone(next[slot][store]);
    live.spellcraft=clone(next.spellcraft);
    return true;
@@ -201,4 +290,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,bindCastAppended,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,inventory,project,createLocalPersistentRevocation};
