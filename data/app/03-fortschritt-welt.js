@@ -57,7 +57,7 @@ function rc11GardenTick(mins){
 function advMin(mins){const h=H();mins=Math.max(0,Math.round(mins));if(!mins)return;const mm=maxMana();const rc=globalThis.VC_RC11;const star=!S.combat&&rc?.activeArmor(S.inv.items,'C03');const night=star?rc.c03NightMana(S.min??420,mins,S.rc11C03NightCarry):{gain:0,carry:0};S.rc11C03NightCarry=night.carry;rc11GardenTick(mins);
  S.min=(S.min??420)+mins;while(S.min>=1440){S.min-=1440;S.day++;S.wanted=Math.max(0,(S.wanted||0)-3-(S.hero?M().wantedDecay:0));rollShops();S.boni=(S.boni||[]).filter(b=>b.d!=='tag')}S.time=PH(Math.floor(S.min/60));
  S.awake=(S.awake||0)+mins/60;talTick(mins);h.exh=S.awake>18?clamp(Math.floor((S.awake-18)/4)+1,0,6):0;
- if(h.mana<mm){S.manaAcc=(S.manaAcc||0)+mins*mm/720;const g=Math.floor(S.manaAcc);if(g){S.manaAcc-=g;h.mana=Math.min(mm,h.mana+g)}}else S.manaAcc=0;if(night.gain)h.mana=Math.min(mm,h.mana+night.gain)}
+ if(h.mana<mm){S.manaAcc=(S.manaAcc||0)+mins*mm/720;const g=Math.floor(S.manaAcc);if(g){S.manaAcc-=g;h.mana=Math.min(mm,h.mana+g)}}else S.manaAcc=0;if(night.gain)h.mana=Math.min(mm,h.mana+night.gain);if(S.rc11Narrative)rc11TimeTick()}
 
 const vcPlace=()=>S.scene?.loc===S.loc?String(S.scene.ort||'').toLowerCase():'';
 const vcHomeHere=()=>S.loc===homeLoc()&&(!vcPlace()?S.safe===true:/\b(eigene[snr]?|deine[snr]?|mein[e]?|gemietet[e]?|schlafkammer|unterkunft|verschlag)\b/.test(vcPlace())&&/zimmer|kammer|haus|anwesen|unterkunft|verschlag/.test(vcPlace()));
