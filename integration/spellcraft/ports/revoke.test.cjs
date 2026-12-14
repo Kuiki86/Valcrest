@@ -322,3 +322,14 @@ for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','e
  if(reason==='exploit'){A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,'illusion');}else A.deepEqual(after,before);
  A.ok((await api.transact('hero',q)).replayed);
 });
+for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','exploit'])for(const effectId of ['002','009'])test(`${slot}: permanent rune ${effectId} ${reason}, scope and native access`,async()=>{
+ const f=require('../valcrest_spellcraft_work/rune_permission'),rev=require('./revocation'),{stagePersonalLifecycle}=require('./specialist');
+ const x=hostContext(),{state,binding,action}=fixture(effectId,3);state.actors.hero.progress.coreMastery.runenwall=2;
+ const ward=effectId==='002',inputs={objectId:'door',position:{x:1,y:2},hostCheck:{authorized:true,objectPresent:true,canInscribe:true,touchConfirmed:true,gameMinute:100,reusable:true},...(ward?{filter:'hostile'}:{grants:[{kind:'person',subject:'foe'}]})};
+ const staged=stagePersonalLifecycle(state,binding,{...action,inputs});x.save[slot]=JSON.parse(JSON.stringify(staged.state));if(slot==='suspendedCombat')delete x.save.combat;
+ const store=ward?'wardRunes':'sealRunes',independent={...structuredClone(x.save[slot][store]['rune-cast1']),id:'official',objectId:'other'};delete independent.originKey;x.save[slot][store].official=independent;
+ const before=structuredClone(x.save[slot]),q=revoke(x,reason),api=createHost(services(x));A.equal(x.revocation.inventory.effects.length,1);A.equal(x.revocation.inventory.effects[0].bounded,false);
+ const result=await api.transact('hero',q),after=x.save[slot];A.equal(result.receipt.paused,reason==='routine');A.equal(result.receipt.ended,reason==='exploit'?1:0);A.deepEqual(after.actors,before.actors);A.deepEqual(after[store].official,independent);
+ if(reason==='exploit'){A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,ward?'ward':'seal');A.equal(after.runeRetirements['rune-cast1'].reason,'released');if(!ward)A.equal(f.structureMax(after,'door',100),100);}else A.deepEqual(after,before);
+ A.ok((await api.transact('hero',q)).replayed);
+});
