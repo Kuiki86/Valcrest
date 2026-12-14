@@ -1,0 +1,44 @@
+'use strict';
+// W14: read-only classification and isolated existing native cast preview.
+// This is not a personal Discovery executor, and accepts no client spell objects.
+const {ok,int,id}=require('../valcrest_spellcraft_work/modular_transaction');
+const {isDeepStrictEqual:same}=require('node:util');
+const sc=require('../valcrest_spellcraft_work/spellcraft');
+const registry=require('../valcrest_spellcraft_work/registry.json');
+const kinds={dmg:'actor',heal:'self',shield:'self',coat:'weapon',haste:'self',levit:'self',deflect:'self'};
+function describe(row){
+ if(row.kind!=='core'||!row.native)return null;
+ const n=row.native,target=kinds[n.kind];
+ ok(target&&int(row.costs.baseMana,1)&&row.maxRank===20,'NATIVE_PROFILE_DRIFT');
+ const forms=registry.forms.filter(form=>sc.checkModifiers(row.id,{form,runeSlots:0}).valid);
+ const traits=Object.keys(registry.traits).filter(trait=>forms.some(form=>sc.checkModifiers(row.id,{form,traits:[trait],runeSlots:0}).valid));
+ return {capabilityId:'native_standard',operationId:n.kind,target,trigger:'cast',contexts:['combat'],
+  nativeMaxRank:20,personalRankMapping:null,forms,traits,modifierValidation:'structural-only',
+  costAuthority:'spellStats/payCost',eligibilityAuthority:'native-host',previewOnly:true};
+}
+function modifiers(effectId,selection){
+ const c=require('./catalog'),row=c.spellSnapshot().entries.find(e=>e.id===effectId);
+ ok(row?.nativeProfile,'UNKNOWN_NATIVE_STANDARD');
+ return sc.checkModifiers(effectId,selection);
+}
+// Caller supplies a trusted, disposable native host, with I/O disabled, already
+// containing a legitimately learned native spell and verified target/turn.
+function preview(open,binding){
+ const c=require('./catalog'),row=c.spellSnapshot().entries.find(e=>e.id===binding?.effectId);
+ ok(row?.nativeProfile&&binding.catalogRevision===c.revision&&binding.verified===true&&binding.turnAllowed===true&&id(binding.spellId)&&typeof open==='function','NATIVE_PREVIEW_CONTEXT');
+ const game=open(),s=game.S(),combat=game.C(),hero=game.H();
+ ok(s.combat===combat&&combat&&game.persistValid(s)&&s.persist?.run_id===binding.runId&&s.persist.revision===binding.saveRevision&&combat.round===binding.round,'NATIVE_PREVIEW_STALE');
+ const spell=s.spells.find(e=>e.id===binding.spellId),native=game.CORES[row.id];
+ ok(spell?.core===row.id&&hero.cores.includes(row.id)&&native&&!native.fus&&native.k===row.native.kind&&native.el===row.native.element&&native.m===row.costs.baseMana&&same(native.dc??null,row.native.dice)&&(native.cond??null)===row.native.condition,'NATIVE_PREVIEW_PROFILE');
+ if(row.nativeProfile.target==='actor')ok(combat.target===binding.targetId&&combat.en.some(e=>e.id===binding.targetId&&e.hp>0),'NATIVE_PREVIEW_TARGET');
+ const before=structuredClone(s),mana=hero.mana,hp=hero.hp,stats=game.spellStats(spell);
+ ok(int(stats.mana)&&int(stats.hpCost),'INVALID_NATIVE_QUOTE');
+ const paid=game.payCost(stats,spell);
+ if(!paid){ok(same(s,before),'NATIVE_FAILED_PAYMENT_MUTATED');return c.freeze({effectId:row.id,status:'insufficient-resources',catalogRevision:c.revision,quotedMana:stats.mana,quotedHp:stats.hpCost});}
+ const manaSpent=mana-hero.mana,hpSpent=hp-hero.hp;
+ ok(int(manaSpent)&&int(hpSpent),'INVALID_NATIVE_PAYMENT');
+ game.cast(spell,0);
+ const restored=JSON.parse(JSON.stringify(s));ok(game.persistValid(restored),'INVALID_NATIVE_PREVIEW_SAVE');
+ return c.freeze({effectId:row.id,status:'preview',catalogRevision:c.revision,quotedMana:stats.mana,quotedHp:stats.hpCost,manaSpent,hpSpent,stateDigest:c.hash(restored)});
+}
+module.exports={describe,modifiers,preview};
