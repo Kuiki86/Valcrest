@@ -41,3 +41,7 @@ Wächterrune und Arkane Siegelrune I–IV: 26/65 Profile isoliert geprüft, 39 o
 ## Fortschreibung W13j (14.12.2026)
 
 Fünf Aurafusionen I–IV isoliert geprüft; 31/65 Profile, 34 offen. 273/273 Porttests, separat 124/124 D04-Tests. Gemeinsames endAura entfernt Herkunft und betroffene Cache-Zugehörigkeiten ohne verbrauchte Tick-Schlüssel zu löschen. Unabhängige Quellen bleiben, Fallback durch Originalprojektor. Entscheidung 36. Vitalität 019 gesondert prüfen; räumliche Magie als nächstes. Kein nativer Gesamtprüflauf, keine Freigabe.
+
+## Fortschreibung W13k (14.12.2026)
+
+Sphärenwanderung und Sphärensprung I–IV isoliert geprüft, 33/65 Profile, 32 offen. 281/281 Porttests und separat 132/132 D04-Tests. Kritischer Widerruf endet bei laufender Astralprojektion; abgeschlossene Ortsänderung bleibt bestehen. Entscheidung 37. Native Welt-/Vertikalprojektion, Astralaktionen und Hostgesamtprüfung offen, keine Freigabe. Weiter mit Zeit, Gravitation und Magnetismus.
