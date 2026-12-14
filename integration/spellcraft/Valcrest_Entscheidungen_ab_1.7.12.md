@@ -629,3 +629,10 @@ Verbindlicher Arbeitsplan: [TECHNISCHE_ABSCHLUSSROADMAP_1.7.28.md](TECHNISCHE_AB
 Nutzerfreigabe wörtlich: „B – Bestehendes Speichersystem beibehalten und um eine autoritative Serverschnittstelle erweitern, sofern technisch möglich.“
 
 Bestehende native Saves, Slots, Ledger und Fortschrittsfelder erhalten. Autoritative Serverschnittstelle für authentifizierten Owner/Run, Revision/Epoch und atomaren CAS an den bestehenden Speicherweg anbinden, sofern dessen tatsächliche Infrastruktur dies ermöglicht. Kein zweiter Fortschrittsstore, keine neue XP-Engine, kein blindes Überschreiben neuerer Saves. Browser-localStorage, Web Locks und DB.set allein nicht als serverseitigen CAS behandeln. Zuerst konkrete Backend-Fähigkeiten und Autorisierung nachweisen; bei fehlender Unterstützung eine begründete Alternative zur Freigabe vorlegen. Keine eigenmächtige Infrastrukturwahl oder Bereitstellung. Technische Arbeiten an T1b/T1c und weiteren unabhängigen Gates fortsetzen. Neue grundlegende Spiel-/Designentscheidungen beim Nutzer erfragen. T1a zuletzt getestet auf 4752978e (CI 49305597631); Phase 1 nicht abgeschlossen. Arcane Research 2.0 erst nach tatsächlichem technischen Abschluss. In diesem Schritt nur Nutzerentscheidung und Übergabe dokumentiert.
+
+### Technischer Nachtrag zu 50 – native Transaktionsgrenze
+
+- 8e2f97cc: Reload verlangt verifizierten Principal und Owner-Gleichheit; Commit validiert Run-ID, Revision und Epoch.
+- 978fc3c8: Vor Schreibautorisierung autoritativen Basissave erneut lesen und bei abweichender Revision, Epoch oder Save-Inhalt ohne Retry ablehnen. Der atomare Backend-CAS bleibt zwingend; zusätzlicher Read ersetzt ihn nicht.
+- CI-Abfrage für 978fc3c8: RC11 incremental release checks: in_progress/offen; R9.5 latest-main reconciliation gated regression: in_progress/offen; Admin map regression: completed/success; Spellcraft integration qualification: in_progress/offen; Release stamp regression: completed/success.
+- Keine neue Spielregel. T1b aktive Effektprojektion, T1c Workshop-Persistenz, produktiver CAS und T2/T3 bleiben offen. Keine Freischaltung oder Merge.
