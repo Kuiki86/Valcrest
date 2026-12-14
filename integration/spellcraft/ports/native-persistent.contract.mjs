@@ -746,3 +746,9 @@ test('native hero hc persists out of combat without fabricated turn expiry',()=>
  const done=heroCovered(n,'exploit').api.transact(request(n,'urgent'));
  A.equal(done.receipt.ended,1);A.equal(n.H().hc.poisoned,undefined);
 });
+
+test('native inventory keeps absent combat slots and legacy saves readable without synthetic illusion fields',()=>{
+ const x=fixture();x.s.combat=null;delete x.s.suspendedCombat;
+ A.deepEqual(port.inventory(x.s,scope),[]);
+ A.equal(port.inventory(reload(x.s).S(),scope).length,0);
+});

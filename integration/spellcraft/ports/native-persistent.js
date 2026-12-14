@@ -368,8 +368,9 @@ function decoyRows(c){
  ok(Array.isArray(c.spellcraftDecoys),'NATIVE_DECOY_SHAPE');return c.spellcraftDecoys;
 }
 function validateDecoys(c,runId){
- const rows=decoyRows(c),total=fieldValue(c,'decoy');
+ const rows=decoyRows(c);
  if(!rows.length)return [];
+ const total=fieldValue(c,'decoy');
  ok(rows.every(p=>p&&(p.tag===null||p.tag&&typeof p.tag==='object')&&int(p.lo)&&int(p.hi,p.lo)&&p.hi>0&&p.hi<=total)&&
   sum(rows,p=>p.lo)<=total&&sum(rows,p=>p.hi)>=total,'NATIVE_DECOY_BOUNDS');
  const tags=rows.filter(r=>r.tag).map(r=>r.tag);
