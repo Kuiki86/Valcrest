@@ -6,6 +6,8 @@ const {isDeepStrictEqual:same}=require('node:util');
 const {ok,id,int}=require('../valcrest_spellcraft_work/modular_transaction');
 const {hash}=require('./catalog');
 const slots=['combat','suspendedCombat'];
+const stores=['persist','queue','traps'];
+const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap'};
 const scopeKeys=['ownerId','discoveryId','profileId','discoveryRevision'];
 const scopeOf=v=>Object.fromEntries(scopeKeys.map(k=>[k,v[k]]));
 const matches=(a,b)=>a&&scopeKeys.every(k=>a[k]===b[k]);
@@ -13,71 +15,93 @@ const clone=structuredClone;
 function validScope(p){
  ok(p&&id(p.ownerId)&&id(p.discoveryId)&&id(p.profileId)&&int(p.discoveryRevision),'NATIVE_ORIGIN_SCOPE');
 }
-function list(s,slot){
- ok(slots.includes(slot),'NATIVE_EFFECT_SLOT');
+function list(s,slot,store='persist'){
+ ok(slots.includes(slot)&&stores.includes(store),'NATIVE_EFFECT_SLOT');
  const c=s[slot];
  if(c==null)return [];
- // Never silently treat a modular snapshot or an unknown native shape as empty.
- ok(Array.isArray(c.en)&&!c.actors&&Array.isArray(c.persist),'NATIVE_EFFECT_SHAPE');
- return c.persist;
+ // Missing native stores are not a complete effect inventory.
+ ok(Array.isArray(c.en)&&!c.actors&&Array.isArray(c[store]),'NATIVE_EFFECT_SHAPE');
+ return c[store];
 }
-function validateTag(tag,runId){
+function instanceId(tag,store){
+ const parts=[tag.runId,...scopeKeys.map(k=>tag[k]),tag.requestId];
+ // Existing persist-only tags remain valid; new tags are bound to store/index.
+ return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal]);
+}
+function validateTag(tag,runId,store){
  validScope(tag);
- ok(tag.runId===runId&&id(tag.requestId)&&tag.instanceId===hash([runId,...scopeKeys.map(k=>tag[k]),tag.requestId]),'NATIVE_EFFECT_PROVENANCE');
+ ok(tag.runId===runId&&id(tag.requestId)&&
+  (tag.store===undefined?store==='persist'&&tag.ordinal===undefined:tag.store===store&&int(tag.ordinal))&&
+  tag.instanceId===instanceId(tag,store),'NATIVE_EFFECT_PROVENANCE');
+}
+function validRow(e,store,appended=false){
+ if(store==='persist')return int(e.left,appended?1:0)&&['all','hunt','dragon','target'].includes(e.mode)&&(e.sp||e.raw);
+ if(store==='queue')return e.sp&&['Echo','Verzögerung'].includes(e.label)&&Number.isFinite(e.mult)&&e.mult>0;
+ return (e.sp&&Number.isFinite(e.pw)&&e.pw>0)||e.raw;
 }
 function all(s){
  const out=[],seen=new Set(),runId=s.persist?.run_id;
  ok(typeof runId==='string'&&runId.length>0,'NATIVE_RUN_REQUIRED');
- for(const slot of slots)for(const e of list(s,slot)){
-  if(!Object.hasOwn(e,'spellcraftOrigin'))continue; // existing official native rows
+ for(const slot of slots)for(const store of stores)for(const e of list(s,slot,store)){
+  if(!Object.hasOwn(e,'spellcraftOrigin'))continue;
   const p=e.spellcraftOrigin;
-  validateTag(p,runId);
-  ok(int(e.left,0)&&!seen.has(p.instanceId),'NATIVE_EFFECT_PROVENANCE');
+  validateTag(p,runId,store);
+  ok(validRow(e,store)&&!seen.has(p.instanceId),'NATIVE_EFFECT_PROVENANCE');
   seen.add(p.instanceId);
-  if(e.left>0)out.push({slot,row:e,origin:p});
+  if(store!=='persist'||e.left>0)out.push({slot,store,row:e,origin:p});
  }
  return out;
 }
-// Called by the installed host only, within the originating cast transaction.
-// A row must have actually been appended by the existing native cast engine.
-// No client may label an old official effect as experimental.
-function bindAppended(before,after,scope,requestId){
+function bind(before,after,scope,requestId,legacy){
  validScope(scope);ok(id(requestId),'NATIVE_ORIGIN_REQUEST');
  const runId=before.persist?.run_id;
  ok(runId&&runId===after.persist?.run_id&&before.persist.revision===after.persist.revision,'NATIVE_ORIGIN_RUN');
  const entry=before.spellcraft?.experimental?.[scope.discoveryId],afterEntry=after.spellcraft?.experimental?.[scope.discoveryId];
  ok(entry&&!entry.revocation&&matches({...entry,discoveryId:scope.discoveryId},scope)&&afterEntry&&!afterEntry.revocation&&
   matches({...afterEntry,discoveryId:scope.discoveryId},scope),'PERSONAL_ACCESS_REVOKED');
- const a=list(before,'combat'),b=list(after,'combat');
  ok(before.combat&&after.combat&&before.combat.round===after.combat.round&&
-  b.length===a.length+1&&same(b.slice(0,-1),a),'NATIVE_EFFECT_NOT_APPENDED');
- const e=b.at(-1);
- ok(e&&!Object.hasOwn(e,'spellcraftOrigin')&&int(e.left,1)&&
-  ['all','hunt','dragon','target'].includes(e.mode)&&(e.sp||e.raw),'NATIVE_EFFECT_NOT_APPENDED');
- const tag={...scopeOf(scope),runId,requestId,instanceId:hash([runId,...scopeKeys.map(k=>scope[k]),requestId])};
- ok(!all(before).some(x=>x.origin.instanceId===tag.instanceId),'NATIVE_EFFECT_DUPLICATE');
- e.spellcraftOrigin=tag;
- all(after);
- return clone(tag);
+  same(before.suspendedCombat,after.suspendedCombat),'NATIVE_EFFECT_NOT_APPENDED');
+ const known=all(before),added=[];
+ for(const store of stores){
+  const a=list(before,'combat',store),b=list(after,'combat',store);
+  ok(b.length>=a.length&&same(b.slice(0,a.length),a),'NATIVE_EFFECT_NOT_APPENDED');
+  for(const [ordinal,e] of b.slice(a.length).entries()){
+   ok(e&&!Object.hasOwn(e,'spellcraftOrigin')&&validRow(e,store,true),'NATIVE_EFFECT_NOT_APPENDED');
+   const tag={...scopeOf(scope),runId,requestId,...(legacy?{}:{store,ordinal})};
+   tag.instanceId=instanceId(tag,store);
+   ok(!known.some(x=>x.origin.instanceId===tag.instanceId)&&!added.some(x=>x.tag.instanceId===tag.instanceId),'NATIVE_EFFECT_DUPLICATE');
+   added.push({store,index:a.length+ordinal,tag});
+  }
+ }
+ ok(added.length>0&&(!legacy||(added.length===1&&added[0].store==='persist')),'NATIVE_EFFECT_NOT_APPENDED');
+ // Check the whole candidate before touching the supplied after-state.
+ const staged=clone(after);
+ for(const a of added)staged.combat[a.store][a.index].spellcraftOrigin=clone(a.tag);
+ all(staged);
+ for(const a of added)after.combat[a.store][a.index].spellcraftOrigin=clone(a.tag);
+ return added.map(a=>clone(a.tag));
 }
+function bindAppended(before,after,scope,requestId){return bind(before,after,scope,requestId,true)[0];}
+function bindCastAppended(before,after,scope,requestId){return bind(before,after,scope,requestId,false);}
 function inventory(save,scope){
  validScope(scope);
  return all(save).filter(x=>matches(x.origin,scope)).map(x=>({...scopeOf(scope),origin:'experimental',active:true,
-  bounded:true,instanceId:x.origin.instanceId,engineId:'nativePersistent',terminationOperationId:'nativePersistent.end'}));
+  // Traps have no native round limit. Existing D04 review policy applies.
+  bounded:x.store!=='traps',instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'}));
 }
-// An exact projection of the native rows only. A complete D04 inventory must
-// additionally cover other native effects (conditions, queues, shields, etc.).
+// Exact pending native rows only. Secondary effects created by execution, shared
+// statuses, shields, and world effects still require their own host projection.
 function project(save,plan){
  validScope(plan);
  ok(plan?.mode==='terminate'&&plan.status==='cleanup-required'&&Array.isArray(plan.actions)&&
   plan.saveRevision===save.persist?.revision&&plan.epoch===save.spellcraft?.revision,'NATIVE_CLEANUP_PLAN');
- const rows=inventory(save,plan);
- const actions=plan.actions;
+ const rows=inventory(save,plan),actions=plan.actions;
  ok(actions.length===rows.length&&new Set(actions.map(x=>x.instanceId)).size===actions.length&&
-  actions.every(a=>a.action==='terminate'&&a.engineId==='nativePersistent'&&a.operationId==='nativePersistent.end'&&rows.some(r=>r.instanceId===a.instanceId)),
+  actions.every(a=>a.action==='terminate'&&rows.some(r=>r.instanceId===a.instanceId&&r.engineId===a.engineId&&r.terminationOperationId===a.operationId)),
   'NATIVE_CLEANUP_SCOPE');
  const next=clone(save),ids=new Set(actions.map(a=>a.instanceId));
- for(const slot of slots)if(next[slot])next[slot].persist=next[slot].persist.filter(e=>!ids.has(e.spellcraftOrigin?.instanceId));
+ for(const slot of slots)if(next[slot])for(const store of stores)
+  next[slot][store]=next[slot][store].filter(e=>!ids.has(e.spellcraftOrigin?.instanceId));
  ok(inventory(next,plan).length===0,'NATIVE_CLEANUP_INCOMPLETE');
  return {save:next,results:actions.map(a=>({instanceId:a.instanceId,engineId:a.engineId,operationId:a.operationId,status:'terminated'}))};
 }
@@ -92,7 +116,9 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   typeof resolveDecision==='function'&&typeof readCoverage==='function','NATIVE_REVOCATION_PORTS');
  function requireCoverage(base,binding){
   const coverage=readCoverage(clone(base),clone(binding));
-  ok(coverage?.verified===true&&coverage.complete===true&&coverage.nativePersistentOnly===true&&
+  const extended=all(base).some(x=>matches(x.origin,binding)&&x.store!=='persist');
+  ok(coverage?.verified===true&&coverage.complete===true&&
+   (coverage.nativeDeferredOnly===true||(!extended&&coverage.nativePersistentOnly===true))&&
    same(coverage.binding,binding),'NATIVE_EFFECT_COVERAGE_REQUIRED');
  }
  function transact(request){
@@ -120,8 +146,8 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
     const reason={balance:'routine',exploit:'exploit','critical-error':'critical-bug'}[decision.reason];
     ok(reason&&prior.marker?.decisionId===decision.decisionId&&prior.marker.reason===reason&&
      prior.marker.critical===(decision.reason!=='balance')&&prior.critical===prior.marker.critical&&
-     prior.marker.paused===false&&prior.marker.epoch===base.spellcraft.revision&&
-     same(entry.revocation,prior.marker)&&(!prior.critical||inventory(base,scope).length===0),'NATIVE_REVOCATION_UNCONFIRMED');
+     prior.marker.paused===prior.paused&&prior.marker.epoch===base.spellcraft.revision&&
+     same(entry.revocation,prior.marker)&&(!prior.critical||prior.paused||inventory(base,scope).length===0),'NATIVE_REVOCATION_UNCONFIRMED');
    }
    // With a later native revision this is only the historical receipt.
    return {replayed:true,receipt:clone(prior),persistence:'existing-save'};
@@ -136,17 +162,18 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   const prepared=discovery.prepareSpellcraftRevocation({decision,snapshot,context:{
    actorId:scope.ownerId,requestId:q.requestId,saveRevision:q.expectedRevision,epoch,
    provenanceVerified:true,adapterCoverageVerified:true,profileScopedProvenanceVerified:true}});
-  ok(prepared.status==='ready','NATIVE_REVOCATION_REVIEW');
-  const critical=prepared.plan.mode==='terminate';
-  ok(!entry.revocation||(!entry.revocation.critical&&critical),'ALREADY_REVOKED');
-  const staged=prepared.plan.status==='cleanup-required'?project(base,prepared.plan):{save:clone(base),results:[]};
-  const marker={critical,epoch:epoch+1,reason:prepared.order.reason,paused:false,decisionId:decision.decisionId};
-  const receipt={kind:'revoke',digest,runId:binding.runId,revision:q.expectedRevision+1,critical,paused:false,
-   ended:staged.results.length,adjusted:0,status:'confirmed',revocationBinding:scope,marker:clone(marker)};
+  const review=prepared.status==='blocked'&&prepared.reason==='review-required'&&decision.reason==='balance'&&effects.some(e=>!e.bounded);
+  ok(prepared.status==='ready'||review,'NATIVE_REVOCATION_REVIEW');
+  const critical=!review&&prepared.plan.mode==='terminate';
+  ok(!entry.revocation||(!entry.revocation.critical&&critical)||(entry.revocation.paused&&!review),'ALREADY_REVOKED');
+  const staged=!review&&prepared.plan.status==='cleanup-required'?project(base,prepared.plan):{save:clone(base),results:[]};
+  const marker={critical,epoch:epoch+1,reason:review?'routine':prepared.order.reason,paused:review,decisionId:decision.decisionId};
+  const receipt={kind:'revoke',digest,runId:binding.runId,revision:q.expectedRevision+1,critical,paused:review,
+   ended:staged.results.length,adjusted:0,status:review?'review-required':'confirmed',revocationBinding:scope,marker:clone(marker)};
   const after={...scope,verified:true,complete:true,requestId:q.requestId,saveRevision:receipt.revision,epoch,revoked:true,
    researchPreserved:same(staged.save.discovery,base.discovery),masteryPreserved:same(staged.save.spellcraft.progress,base.spellcraft.progress),
    rewardsGranted:false,effects:inventory(staged.save,scope)};
-  ok(discovery.verifySpellcraftRevocation(prepared,{receipt},after).status==='confirmed','NATIVE_REVOCATION_UNCONFIRMED');
+  if(!review)ok(discovery.verifySpellcraftRevocation(prepared,{receipt},after).status==='confirmed','NATIVE_REVOCATION_UNCONFIRMED');
   if(staged.results.length){
    const cleanup={...after,decisionId:decision.decisionId,expectedRevision:q.expectedRevision,committedRevision:receipt.revision,
     committed:true,results:staged.results};
@@ -160,7 +187,8 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   (next.spellcraft.portReceipts??={})[key]=receipt;
   ok(game.S()===live&&same(live,base)&&game.U()===u&&!u.busy&&!u.play&&!u.saveConflict,'STALE_NATIVE_SAVE');
   const result=game.tx('spellcraft-'+key,{kind:'spellcraft-revoke',digest},()=>{
-   for(const slot of slots)if(next[slot]&&!same(next[slot].persist,base[slot].persist))live[slot].persist=clone(next[slot].persist);
+   for(const slot of slots)if(next[slot])for(const store of stores)
+    if(!same(next[slot][store],base[slot][store]))live[slot][store]=clone(next[slot][store]);
    live.spellcraft=clone(next.spellcraft);
    return true;
   },{rev:q.expectedRevision});
@@ -173,4 +201,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,inventory,project,createLocalPersistentRevocation};

@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -182,4 +182,66 @@ for(const failure of ['fork','quota'])test('old flush refuses '+failure+'; no du
   A.throws(()=>a.transact(q),/NATIVE_REVOCATION_CONTEXT/);
  }else A.equal(g.U().saveConflict,undefined);
  rejectWrites=false;
+});
+
+function deferredFixture(form,runes){
+ const x=fixture(),{g,s,c}=x;
+ const sp=s.spells.find(x=>x.core==='funke');
+ sp.form=form;sp.runes=runes;g.H().mana=100;
+ for(const rune of runes)if(!g.H().runes.includes(rune))g.H().runes.push(rune);
+ const before=cp(s);A.ok(g.payCost(g.spellStats(sp),sp));g.cast(sp,0);
+ const tags=port.bindCastAppended(before,s,scope,'deferred');
+ return {...x,tags};
+}
+function covered(g,reason){
+ return connect(g,reason,{readCoverage:(s,b)=>({verified:true,complete:true,nativeDeferredOnly:true,binding:b})});
+}
+for(const [form,runes,expected] of [
+ ['geschoss',['echo'],['nativeQueued']],
+ ['geschoss',['verzoegerung'],['nativeQueued']],
+ ['falle',[],['nativeTrap']],
+ ['wirbel',['echo'],['nativePersistent','nativeQueued']],
+ ['falle',['echo'],['nativeQueued','nativeTrap']]
+])for(const slot of ['combat','suspendedCombat'])test('native '+form+' '+runes.join('+')+' '+slot+' critical pending effect cleanup',()=>{
+ const x=deferredFixture(form,runes);
+ A.equal(x.tags.length,expected.length);
+ A.deepEqual(port.inventory(x.s,scope).filter(r=>r.instanceId!==x.tag.instanceId).map(r=>r.engineId).sort(),expected.sort());
+ if(slot==='suspendedCombat'){x.s.suspendedCombat=x.c;x.s.combat=null;}
+ const g=reload(x.s),s=g.S(),q=request(g),before=cp(s);
+ // Old persist-only coverage cannot certify the newly added stores.
+ A.throws(()=>connect(g,'exploit').api.transact(q),/NATIVE_EFFECT_COVERAGE_REQUIRED/);
+ A.deepEqual(s,before);
+ const a=covered(g,'exploit'),r=a.api.transact(q);
+ A.equal(r.receipt.ended,expected.length+1);A.equal(port.inventory(s,scope).length,0);
+ A.deepEqual(s.hero,before.hero);A.deepEqual(s[slot].en,before[slot].en);
+ A.deepEqual(s[slot].persist,[before[slot].persist[0]]);
+ A.equal(s[slot].queue.length,0);A.equal(s[slot].traps.length,0);
+ const restored=reload(s);A.ok(covered(restored,'exploit').api.transact(q).replayed);
+});
+test('routine pending echo remains until existing native heroTurnStart consumes it',()=>{
+ const x=deferredFixture('geschoss',['echo']),g=reload(x.s),s=g.S(),q=request(g),before=cp(s);
+ const a=covered(g,'balance'),r=a.api.transact(q);
+ A.equal(r.receipt.paused,false);A.equal(r.receipt.ended,0);A.deepEqual(s.combat,before.combat);
+ g.math.random=()=>0.99;g.H().hp=10000;
+ g.heroTurnStart();
+ A.equal(g.C().queue.length,0);A.equal(port.inventory(s,scope).some(r=>r.engineId==='nativeQueued'),false);
+});
+test('native trap has no round countdown; existing review policy blocks new use and supports escalation',()=>{
+ const x=deferredFixture('falle',[]),g=reload(x.s),s=g.S(),q=request(g),before=cp(s);
+ const a=covered(g,'balance'),r=a.api.transact(q);
+ A.equal(r.receipt.status,'review-required');A.equal(r.receipt.paused,true);A.deepEqual(s.combat,before.combat);
+ A.equal(s.spellcraft.experimental.trial.revocation.paused,true);
+ A.ok(covered(reload(s),'balance').api.transact(q).replayed);
+ const b=covered(g,'exploit'),done=b.api.transact(request(g,'urgent'));
+ A.equal(done.receipt.paused,false);A.equal(done.receipt.ended,2);
+ A.equal(s.combat.traps.length,0);A.deepEqual(s.hero,before.hero);
+});
+test('native pending row cannot be relabelled, moved to another store or duplicated',()=>{
+ const x=deferredFixture('falle',['echo']),before=cp(x.s);
+ A.throws(()=>port.bindCastAppended(x.s,x.s,scope,'again'),/NATIVE_EFFECT_NOT_APPENDED/);
+ const moved=cp(x.s);moved.combat.traps.push(moved.combat.queue.pop());
+ A.throws(()=>port.inventory(moved,scope),/NATIVE_EFFECT_PROVENANCE/);
+ const duplicate=cp(x.s);duplicate.combat.queue.push(cp(duplicate.combat.queue[0]));
+ A.throws(()=>port.inventory(duplicate,scope),/NATIVE_EFFECT_PROVENANCE/);
+ A.deepEqual(x.s,before);
 });
