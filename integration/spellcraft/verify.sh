@@ -26,7 +26,7 @@ for f in registry.json visual_profiles.json visual_profiles.browser.js EXECUTION
 done
 cd ../Valcrest_Research_1.5/electrica
 python3 build.py
-for f in Valcrest_*.html; do cmp "$f" "$base/Valcrest_Research_1.5/electrica/$f"; done
+python3 "$base/verify-generated.py" "$base/ARCHIV_T7.json" "$PWD"
 for t in test*.js; do node "$t"; done
 if [[ -n "${CHROME:-}" ]]; then python3 focus_test.py; fi
 

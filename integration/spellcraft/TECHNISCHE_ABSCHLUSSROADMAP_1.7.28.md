@@ -228,3 +228,6 @@ createLocalDiscovery nutzt die originalen #143-Workflow-/Save-Adapter, bestehend
 
 ### T2 – vollständige Qualifikationsmatrix
 Der Lesebericht profile-qualification.js führt jeden Katalogeintrag mit Profilhash, vorhandenem Ausführungspfad, Pflichtszenarien bzw. beobachteten Spezialrängen und tatsächlichen Freigabesperren. 35 native Vorschauen, 65 Spezialprofile mit Staging und 6 Befehlsprofile mit fehlendem nativem Bossnachweis werden automatisch überprüft. Keine Freigabe aus isoliertem Testnachweis, keine erfundenen Immunitäts- oder Rangregeln. Der produktive native Lebenszyklus bleibt offen.
+
+### T7 – Archivbereinigung
+Vier historische Prüflisten und fünf generierte HTML-Ausgaben sind anhand des unveränderlichen Archivstandes und ihrer Blob-IDs dokumentiert. CI regeneriert die HTML-Dateien und prüft identische Bytes; alle operativen Quellen und Audits bleiben. Keine History-Umschreibung. Freigabe und Merge bleiben gesperrt.
