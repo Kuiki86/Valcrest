@@ -113,6 +113,7 @@ for(const effectId of acoustic.spells)for(let rank=1;rank<=4;rank++)test(`${effe
 const speech=engine('animal_speech');
 for(let rank=1;rank<=4;rank++)test('animal speech rank '+rank+': personal staging, clock expiry and scoped end',()=>{
  const s=combat(),entry=c.spellSnapshot().entries.find(e=>e.id===speech.SPELL);
+ s.actors.hero.progress.coreMastery.tiergeist=2;
  const origin={ownerId:'hero',discoveryId:'trial',profileId:'experiment',discoveryRevision:3};
  const binding={...origin,actorId:'hero',effectId:speech.SPELL,rank,mastery:rank,catalogRevision:c.revision,profile:entry.draft.profile};
  const action={actorId:'hero',effectId:speech.SPELL,rank,requestId:'speech',revision:s.revision,authorized:true,inputs:{minute:100,hostCheck:{authorized:true,clockConfirmed:true}}};
@@ -127,4 +128,27 @@ for(let rank=1;rank<=4;rank++)test('animal speech rank '+rank+': personal stagin
  A.equal(ended.actors.hero.animalSpeech,undefined);A.equal(ended.actors.hero.mana,saved.actors.hero.mana);
  A.equal(JSON.stringify(events).includes(rev.originKey(origin)),false);
  A.throws(()=>specialist.stagePersonalLifecycle(saved,binding,{...action,requestId:'overlap',revision:saved.revision}),/SPEECH_OVERLAP_REVIEW/);
+});
+const signalFusion=engine('signal_fusion_engine');
+for(const effectId of signalFusion.spells)for(let rank=1;rank<=4;rank++)test(`${effectId} rank ${rank}: personal signal, private samples and expiry`,()=>{
+ const f=signalFusion,p=perception,origin={ownerId:'hero',discoveryId:'trial',profileId:'experiment',discoveryRevision:3};
+ let s=combat();s.actors.hero.position={x:2,y:2};s.actors.foe.position={x:4,y:4};
+ Object.assign(s.actors.hero.progress.coreMastery,Object.fromEntries(sc.inspect(effectId).cores.map(k=>[k,5])),{'ERK-01':5});
+ for(const [anchorId,kind] of [['sig','mark'],['itemSig','object']])s=call(p.learnAnchor,s,q(s,'learn-'+anchorId,{actorId:'hero',anchorId,kind,hostCheck:{authorized:true,actuallyAcquired:true}})).state;
+ s=call(cast.cast,s,q(s,'analysis',{actorId:'hero',spellId:p.ANALYSIS,rank:1,targetId:'ring',hostCheck:{authorized:true,targetAccessible:true,safeResolution:true,fields:{material:{value:'iron',revision:'r1'}}}})).state;
+ const entry=c.spellSnapshot().entries.find(e=>e.id===effectId),binding={...origin,actorId:'hero',effectId,rank,mastery:rank,catalogRevision:c.revision,profile:entry.draft.profile};
+ const inputs={stations:effectId===f.EARLY||effectId===f.EYE?[{x:3,y:2}]:effectId===f.NET?[{x:2,y:2},{x:4,y:2}]:[],anchorId:effectId===f.EARLY?null:effectId===f.ARTIFACT?'itemSig':'sig',hostCheck:{authorized:true,placementAllowed:true,targetAccessible:true,resisted:false,eyeAuthorized:true,crossPlaneAuthorized:true,materialAnchorConfirmed:true,itemId:'ring',materialRevision:'r1'}};
+ const action={actorId:'hero',effectId,rank,requestId:'signal',revision:s.revision,authorized:true,inputs},before=copy(s),x=specialist.stagePersonalLifecycle(s,binding,action),saved=copy(x.state),key='signal-signal';
+ A.deepEqual(s,before);A.deepEqual(saved.actors.hero.progress,s.actors.hero.progress);A.deepEqual(saved.actors.hero.learnedFusions,s.actors.hero.learnedFusions);
+ A.equal(saved.actors.hero.mana,s.actors.hero.mana-sc.quoteFusion(effectId,s.actors.hero.harmony,rank));A.equal(saved.actors.hero.actions,s.actors.hero.actions-1);
+ A.equal(rev.inventory({combat:saved},origin).length,1);A.equal(rev.inventory({suspendedCombat:saved},origin).length,1);A.equal(rev.inventory({combat:saved},{...origin,discoveryRevision:4}).length,0);
+ const rule=f.rules(effectId,rank),signal={signalId:'s1',kind:[f.TRAIL,f.PATH].includes(effectId)?'trace':'active',ageMinutes:0,position:{x:3,y:3},anchorId:inputs.anchorId??'sig',detected:true,samePlane:true,bearing:135,uncertainty:rule.angle,magical:true,entered:true,tagStillAttached:true,bothStationsDetected:true,measurements:[{bearing:135,uncertainty:rule.angle},{bearing:225,uncertainty:rule.angle}],eyeDetected:true,materialMatch:true,secret:'SECRET'};
+ const req=q(saved,'sample',{actorId:'hero',effectId:key,hostCheck:{authorized:true,signals:[signal],eyeAuthorized:true,crossPlaneAuthorized:true,materialRevision:'r1'}});
+ const sample=call(f.sample,saved,req);replay(f.sample,sample,req);A.ok(f.read(sample.state,'hero',key).length);A.equal(f.read(sample.state,'foe',key),null);
+ A.equal(JSON.stringify([sample.events,sample.state.chronicle,f.read(sample.state,'hero',key)]).includes('SECRET'),false);A.ok(f.read(sample.state,'hero',key).every(row=>!Object.hasOwn(row,'position')));
+ deny(f.sample,sample.state,q(sample.state,'foreign',{...req,actorId:'foe',id:'foreign',expectedRevision:sample.state.revision}),'SIGNAL_SAMPLE_UNAUTHORIZED');
+ const ended=copy(sample.state);life.end(ended,life.list(ended).find(e=>e.instanceId===key),'revoked',()=>{});A.equal(f.read(ended,'hero',key),null);A.equal(rev.inventory({combat:ended},origin).length,0);A.equal(ended.actors.hero.mana,saved.actors.hero.mana);
+ let tick=copy(sample.state);for(let n=0;n<rule.duration;n++)tick=call(cast.advanceRound,tick,q(tick,'round'+n,{})).state;A.equal(rev.inventory({combat:tick},origin).length,0);
+ if(effectId===f.TAG){const resisted=specialist.stagePersonalLifecycle(s,binding,{...action,inputs:{...inputs,hostCheck:{...inputs.hostCheck,resisted:true}}});A.equal(resisted.receipt.applied,false);A.equal(rev.inventory({combat:resisted.state},origin).length,0);A.equal(resisted.state.actors.hero.mana,saved.actors.hero.mana);}
+ if(effectId===f.EARLY)A.throws(()=>specialist.stagePersonalLifecycle(saved,binding,{...action,requestId:'overlap',revision:saved.revision}),/SIGNAL_OVERLAP_REVIEW/);
 });
