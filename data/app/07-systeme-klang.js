@@ -1048,7 +1048,7 @@ function rc39StoreOffer(c, offer) {
   });
   if (result.status !== 'ok') return false;
   save();
-  modal(shopModal());
+  if (!offer.lesson) modal(shopModal());
   return true;
 }
 function rc39Alternatives() {
