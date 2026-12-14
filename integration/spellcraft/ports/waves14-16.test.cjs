@@ -45,3 +45,79 @@ for(const [trial,answers] of [['weigh',[4,3,2]],['mirror',[3,5,2]],['nodeRead',[
 test('unconfirmed CAS cannot show completed',async()=>{
  const x=submission('weigh',0),api=createSubmission({authenticate:async()=>({actorId:'hero'}),loadAttempt:async()=>x.current,commitSubmission:async()=>({committed:false})});await A.rejects(api('hero',{attemptId:'a1',requestId:'q1',answer:4}),/WORKSHOP_SUBMISSION_CONFLICT/);
 });
+
+test('W16: lost response recovers the exact stored receipt after reload, without a second commit',async()=>{
+ const x=submission('weigh',0),current=structuredClone(x.current);
+ let stored=structuredClone(current),commits=0,loads=0,loseResponse=true;
+ const ports={authenticate:async s=>({actorId:s}),loadAttempt:async(actor,q)=>{loads++;return structuredClone(stored);},
+  commitSubmission:async command=>{
+   if(command.expectedRevision!==stored.saveRevision||stored.status!=='active')return {committed:false};
+   commits++;
+   const r={...command,verified:true,committed:true,revision:stored.saveRevision+1,retryAllowed:!command.success};
+   stored={...stored,saveRevision:r.revision,status:command.success?'completed':'active',priorReceipt:r};
+   if(loseResponse){loseResponse=false;throw Error('response lost');}
+   return structuredClone(r);
+  }};
+ const q={attemptId:'a1',requestId:'q1',answer:4};
+ await A.rejects(createSubmission(ports)('hero',q),/response lost/);
+ A.equal(commits,1);A.equal(stored.status,'completed');
+ const expected={attemptId:'a1',status:'completed',retryAllowed:false};
+ A.deepEqual(await createSubmission(ports)('hero',q),expected);
+ A.equal(commits,1);A.equal(loads,2);
+ for(const [actor,request] of [['other',q],['hero',{...q,answer:3}],['hero',{...q,attemptId:'other'}],['hero',{...q,requestId:'other'}]])
+  await A.rejects(createSubmission(ports)(actor,request),/WORKSHOP_REQUEST_REUSED/);
+ for(const mutate of [s=>s.epoch++,s=>s.runId='other',s=>s.discoveryRevision++,s=>s.researchCatalogRevision='other',s=>s.attempt.catalogRevision='stale',s=>s.priorReceipt.verified=false,s=>s.priorReceipt.committed=false,s=>s.priorReceipt.revision++,s=>s.priorReceipt.catalogRevision='stale',s=>s.saveRevision--]){
+  const original=structuredClone(stored);mutate(stored);
+  await A.rejects(createSubmission(ports)('hero',q),/WORKSHOP_REQUEST_REUSED/);
+  stored=original;
+ }
+ A.equal(commits,1);
+});
+test('W16: incorrect answer replays without consuming another attempt; a new request can complete',async()=>{
+ const x=submission('weigh',0);
+ let saved=structuredClone(x.current),commits=0;
+ const receipts=new Map();
+ const ports={authenticate:async s=>({actorId:s}),loadAttempt:async(actor,q)=>({...structuredClone(saved),priorReceipt:receipts.has(q.requestId)?structuredClone(receipts.get(q.requestId)):null}),
+  commitSubmission:async command=>{
+   A.equal(command.expectedRevision,saved.saveRevision);
+   A.ok(!receipts.has(command.requestId));
+   commits++;
+   const r={...command,verified:true,committed:true,revision:saved.saveRevision+1,retryAllowed:!command.success};
+   receipts.set(command.requestId,structuredClone(r));
+   saved={...saved,saveRevision:r.revision,status:command.success?'completed':'active'};
+   return r;
+  }};
+ const q={attemptId:'a1',requestId:'q1',answer:3};
+ const incorrect={attemptId:'a1',status:'incorrect',retryAllowed:true};
+ A.deepEqual(await createSubmission(ports)('hero',q),incorrect);
+ A.deepEqual(await createSubmission(ports)('hero',q),incorrect);
+ A.equal(commits,1);
+ A.deepEqual(await createSubmission(ports)('hero',{...q,requestId:'q2',answer:4}),{attemptId:'a1',status:'completed',retryAllowed:false});
+ A.deepEqual(await createSubmission(ports)('hero',q),incorrect);
+ A.equal(commits,2);
+});
+test('W16: concurrent workshop answers share one host CAS and the winning receipt is recoverable',async()=>{
+ const x=submission('weigh',0);let saved=structuredClone(x.current),commits=0,arrivals=0,release;
+ const barrier=new Promise(r=>release=r);
+ const receipts=new Map();
+ const ports={authenticate:async s=>({actorId:s}),loadAttempt:async(actor,q)=>{
+   const copy={...structuredClone(saved),priorReceipt:receipts.has(q.requestId)?structuredClone(receipts.get(q.requestId)):null};
+   if(++arrivals===2)release();await barrier;return copy;
+  },commitSubmission:async command=>{
+   if(saved.saveRevision!==command.expectedRevision||saved.status!=='active')return {committed:false};
+   commits++;const r={...command,verified:true,committed:true,revision:saved.saveRevision+1,retryAllowed:!command.success};
+   receipts.set(command.requestId,structuredClone(r));saved={...saved,saveRevision:r.revision,status:command.success?'completed':'active'};return r;
+  }};
+ const q={attemptId:'a1',requestId:'q1',answer:4};
+ const results=await Promise.allSettled([createSubmission(ports)('hero',q),createSubmission(ports)('hero',q)]);
+ A.equal(results.filter(r=>r.status==='fulfilled').length,1);A.equal(commits,1);
+ A.deepEqual(await createSubmission(ports)('hero',q),{attemptId:'a1',status:'completed',retryAllowed:false});A.equal(commits,1);
+ await A.rejects(createSubmission(ports)('hero',{...q,requestId:'q2'}),/WORKSHOP_ATTEMPT_STALE/);
+});
+test('W16: a receipt for a different answer or catalogue cannot confirm completion',async()=>{
+ const x=submission('weigh',0),q={attemptId:'a1',requestId:'q1',answer:4};
+ for(const patch of [{answer:3},{catalogRevision:'other'},{requestId:'other'}]){
+  const api=createSubmission({authenticate:async()=>({actorId:'hero'}),loadAttempt:async()=>x.current,commitSubmission:async c=>({...c,committed:true,revision:8,retryAllowed:false,...patch})});
+  await A.rejects(api('hero',q),/WORKSHOP_SUBMISSION_CONFLICT/);
+ }
+});
