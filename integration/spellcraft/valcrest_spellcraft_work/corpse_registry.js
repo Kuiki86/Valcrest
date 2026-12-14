@@ -116,3 +116,14 @@ function unbind(state,r){
  });
 }
 Object.assign(module.exports,{claim,unbind});
+
+// Internal D04 mutation on a transaction-local snapshot. No body, loot or action is recreated.
+function withdrawExperimental(s,key,emit){
+ let ended=0;
+ for(const c of Object.values(s.corpses??{}))for(const [field,type] of [['claim','corpse.unbound'],['consecration','corpse.consecrationEnded']]){
+  const e=c[field];if(e?.originKey!==key)continue;
+  delete c[field];emit(type,{effectId:e.id,reason:'revoked',hidden:true});ended++;
+ }
+ return ended;
+}
+module.exports.withdrawExperimental=withdrawExperimental;
