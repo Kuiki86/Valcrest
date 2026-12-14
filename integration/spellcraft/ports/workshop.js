@@ -26,13 +26,15 @@ function createWorkshop({discovery,authenticate,load,resolveTrial,commitLaunch})
   }else{
    const {target}=trials.mirror(spec.stage,1);prompt={target};
   }
-  const attempt={...binding,trial:spec.trial,stage:spec.stage,seed:spec.seed};
+  const attempt={...structuredClone(binding),trial:spec.trial,stage:spec.stage,seed:spec.seed};
   // This port checks current access, resource costs and prior request under the same CAS.
   const committed=await commitLaunch(structuredClone(attempt));
   ok(committed?.committed===true&&same(committed.attempt,attempt)&&id(committed.attemptId),'LAUNCH_CONFLICT');
   return {attemptId:committed.attemptId,trial:attempt.trial,prompt};
  }});
  function evidence(input,attempts){
+  ok(Array.isArray(attempts),'ATTEMPT_REQUIRED');
+  input=structuredClone(input);attempts=structuredClone(attempts);
   return discovery.composeResearchEvidence({...input,verifyCompletion:(record,b)=>{
    const matches=attempts.filter(x=>x.verified===true&&x.completionId===record.completionId);
    ok(matches.length===1,'ATTEMPT_REQUIRED');
