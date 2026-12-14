@@ -787,3 +787,16 @@ test('deferred continuation rejects missing progress or critical/paused access',
  const before=cp(s);c.queue.shift();const after=cp(s);
  A.throws(()=>port.observeDeferredContinuation(before,s,id),/PERSONAL_ACCESS_REVOKED/);A.deepEqual(s,after);
 });
+
+test('native Hast revokes only pending extra action, never resets once-per-fight usage',()=>{
+ const x=fixture(),{g,s,c}=x,core='hast';
+ if(!g.H().cores.includes(core))g.H().cores.push(core);g.teachSpell(core);
+ const sp=s.spells.find(x=>x.core===core);sp.runes=[];sp.traits=[];g.H().mana=100;
+ const b=cp(s);A.ok(g.payCost(g.spellStats(sp),sp));g.cast(sp,0);
+ A.equal(c.haste,1);A.equal(c.hasteUsed,1);
+ port.observeNativeSlot(b,s,'haste',{kind:'set',scope,requestId:'haste'});
+ const before=cp(s),r=slotsCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,2);A.equal(c.haste,0);A.equal(c.hasteUsed,1);
+ A.deepEqual(s.hero,before.hero);
+ g.cast(sp,0);A.equal(c.haste,0);A.equal(c.hasteUsed,1);
+});

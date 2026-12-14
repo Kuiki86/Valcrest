@@ -183,3 +183,6 @@ Native additive Trugbilder nutzen die bestehende Intervallprüfung wie Schildpun
 
 ### T1b – Herkunft laufender Folgeeffekte
 Native Echo-/Verzögerungs-/Fallen-/Dauereffektzeilen können an ihrem tatsächlichen einzelnen Ausführungsrand die Herkunft an neu erzeugte Zeilen und beobachtete Feindzustände weitergeben. Ein bestehender regulär widerrufener endlicher Effekt darf auslaufen; ein kritischer/pausierter Ursprung darf keine neue Folgeprojektion erzeugen. Identität basiert auf Elterninstanz und tatsächlich verbrauchtem Tick/Queue-Eintrag, nicht auf einem neuen Spielercast. Originalzeilen und tatsächlicher Verbrauch müssen exakt nachgewiesen sein. Tests mit nativer Echo-Wirbel-Ausführung, tickPersist/Blendung und negativer Fortschritts-/Freigabeprüfung. Noch kein Nachweis vollständiger Folgeprojektion für sämtliche Slot-/Schild-/Weltwirkungen oder einer produktiven Unterbindung vor dem nativen Aufruf; diese Hook-Integration ist weiterhin ein Abnahmegate.
+
+### T1b – Hast
+Der native einmalige Bonuszug (haste) ist als beobachteter Verbrauchsslot ergänzt. Kritischer Widerruf entfernt nur den noch nicht verbrauchten Bonus; hasteUsed und bereits gespielte Züge bleiben unverändert. Kein zweiter Bonus durch Widerruf. Test mit echtem native cast und erneutem Castversuch.

@@ -296,7 +296,7 @@ function removeShared(c,ids){
 }
 // Native replacement slots: preserve the old engine's SET and consumption
 // semantics. Never resurrect a replaced buff or undo prior movement/damage.
-const nativeFields=['buff','coat','levR','deflR','counter','halve','decoy'];
+const nativeFields=['buff','coat','levR','deflR','counter','halve','decoy','haste'];
 function fieldRows(c){
  if(c==null||c.spellcraftSlots===undefined)return [];
  ok(Array.isArray(c.spellcraftSlots),'NATIVE_SLOT_SHAPE');return c.spellcraftSlots;
@@ -312,7 +312,8 @@ function fieldValue(c,field){
     int(v.n)&&int(v.d,1)&&int(v.s,1)&&typeof v.el==='string'),'NATIVE_SLOT_VALUE');
   return clone(v);
  }
- ok(v===undefined||int(v),'NATIVE_SLOT_VALUE');return v??0;
+ ok(v===undefined||int(v),'NATIVE_SLOT_VALUE');
+ if(field==='haste')ok(v===undefined||v<=1,'NATIVE_SLOT_VALUE');return v??0;
 }
 function remaining(c,field,v){
  if(v===null)return 0;
@@ -664,7 +665,7 @@ function inventory(save,scope){
  validScope(scope);
  return [...all(save).filter(x=>matches(x.origin,scope)).map(x=>({...scopeOf(scope),origin:'experimental',active:true,
   // Traps have no native round limit. Existing D04 review policy applies.
-  bounded:!['traps','shield','decoy'].includes(x.store)&&!(x.store==='heroCondition'&&(!save.combat||![...dotConditions,'stunned'].includes(x.origin.field)))&&x.origin.conditionId!=='diseased'&&!(x.store==='nativeSlot'&&['coat','decoy'].includes(x.origin.field))&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'})),...worldInventory(save,scope)];
+  bounded:!['traps','shield','decoy'].includes(x.store)&&!(x.store==='heroCondition'&&(!save.combat||![...dotConditions,'stunned'].includes(x.origin.field)))&&x.origin.conditionId!=='diseased'&&!(x.store==='nativeSlot'&&['coat','decoy','haste'].includes(x.origin.field))&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'})),...worldInventory(save,scope)];
 }
 // Exact pending native rows only. Secondary effects created by execution, shared
 // statuses, shields, and world effects still require their own host projection.
