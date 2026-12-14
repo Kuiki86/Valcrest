@@ -109,3 +109,22 @@ for(const effectId of acoustic.spells)for(let rank=1;rank<=4;rank++)test(`${effe
   const overlap=copy(s);overlap.acousticStatuses={foe:{castId:'official',sourceId:'foe',remaining:2}};const old=copy(overlap);A.throws(()=>specialist.stagePersonalLifecycle(overlap,binding,action),/ACOUSTIC_OVERLAP_REVIEW/);A.deepEqual(overlap,old);
  }else{A.equal(rows.length,0);A.equal(saved.actors.foe.hp,100);}
 });
+
+const speech=engine('animal_speech');
+for(let rank=1;rank<=4;rank++)test('animal speech rank '+rank+': personal staging, clock expiry and scoped end',()=>{
+ const s=combat(),entry=c.spellSnapshot().entries.find(e=>e.id===speech.SPELL);
+ const origin={ownerId:'hero',discoveryId:'trial',profileId:'experiment',discoveryRevision:3};
+ const binding={...origin,actorId:'hero',effectId:speech.SPELL,rank,mastery:rank,catalogRevision:c.revision,profile:entry.draft.profile};
+ const action={actorId:'hero',effectId:speech.SPELL,rank,requestId:'speech',revision:s.revision,authorized:true,inputs:{minute:100,hostCheck:{authorized:true,clockConfirmed:true}}};
+ const before=copy(s),x=specialist.stagePersonalLifecycle(s,binding,action),saved=copy(x.state);
+ A.deepEqual(s,before);A.deepEqual(saved.actors.hero.progress,s.actors.hero.progress);
+ A.equal(saved.actors.hero.mana,100-speech.MANA);A.equal(saved.actors.hero.animalSpeech.endsAt,100+speech.duration(rank));
+ A.equal(rev.inventory({combat:saved},origin).length,1);A.equal(rev.inventory({suspendedCombat:saved},origin).length,1);
+ A.equal(rev.inventory({combat:saved},{...origin,discoveryRevision:4}).length,0);
+ const expiry=call(speech.advance,saved,q(saved,'expiry',{minute:100+speech.duration(rank),hostCheck:{authorized:true,clockConfirmed:true}}));
+ A.equal(expiry.state.actors.hero.animalSpeech,undefined);A.equal(rev.inventory({combat:expiry.state},origin).length,0);
+ const ended=copy(saved),events=[];life.end(ended,life.list(ended).find(e=>e.kind==='animalSpeech'),'revoked',(type,detail)=>events.push({type,...detail}));
+ A.equal(ended.actors.hero.animalSpeech,undefined);A.equal(ended.actors.hero.mana,saved.actors.hero.mana);
+ A.equal(JSON.stringify(events).includes(rev.originKey(origin)),false);
+ A.throws(()=>specialist.stagePersonalLifecycle(saved,binding,{...action,requestId:'overlap',revision:saved.revision}),/SPEECH_OVERLAP_REVIEW/);
+});
