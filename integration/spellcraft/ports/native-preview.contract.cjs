@@ -3,7 +3,7 @@
 const A=require('node:assert/strict'),test=require('node:test');
 const h=require(require('node:path').resolve(process.argv[2],'tests/helpers/host.cjs'));
 const c=require('./catalog'),native=require('./native-standard');
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','persistInit','persistValid'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','persistInit','persistValid','coreLv','coreRank','spellRank','coreXP'];
 const rows=c.spellSnapshot().entries.filter(row=>row.nativeProfile);
 A.equal(rows.length,35);
 const copy=s=>JSON.parse(JSON.stringify(s));
@@ -46,4 +46,29 @@ for(const row of rows)test(row.id+': actual native adapter cost, effect, isolati
  const stale=from(original),staleBefore=copy(stale.S());
  A.throws(()=>native.preview(()=>stale,{...q,saveRevision:q.saveRevision+1}),/NATIVE_PREVIEW_STALE/);A.deepEqual(copy(stale.S()),staleBefore);
  A.equal(row.nativeProfile.personalRankMapping,null);A.equal(row.nativeProfile.previewOnly,true);
+});
+
+for(const row of rows)test(row.id+': native mastery thresholds and existing modifier quotes are read-only',()=>{
+ const x=open(row),q=binding(row,x);
+ x.hero.coreXp??={};
+ for(const sp of x.s.spells.filter(s=>s.core===row.id))sp.uses=0;
+ for(const [xp,rank] of [[0,0],[9,0],[10,1],[29,1],[30,2],[74,2],[75,3],[149,3],[150,4]]){
+  x.hero.coreXp[row.id]=xp;
+  const before=copy(x.s),stats=x.g.spellStats(x.spell),r=native.inspectExisting(()=>x.g,q);
+  A.equal(r.status,'native-read-only');A.equal(r.coreXP,xp);A.equal(r.masteryRank,rank);A.equal(r.coreLevel,x.g.coreLv(row.id));
+  A.deepEqual(r.quote,{mana:stats.mana,hpCost:stats.hpCost,dice:stats.d,sides:stats.s,multiplier:stats.x,target:stats.t});
+  A.equal(r.personalRankMapping,null);A.ok(Object.isFrozen(r.quote));A.deepEqual(copy(x.s),before);
+ }
+ for(const rune of ['echo','blutzoll']){
+  if(!x.hero.runes.includes(rune))x.hero.runes.push(rune);
+  x.spell.runes=[rune];
+  const before=copy(x.s),stats=x.g.spellStats(x.spell),r=native.inspectExisting(()=>x.g,q);
+  A.deepEqual(r.runes,[rune]);A.equal(r.quote.mana,stats.mana);A.equal(r.quote.hpCost,stats.hpCost);
+  if(rune==='blutzoll'){A.equal(r.quote.mana,0);A.ok(r.quote.hpCost>0);}
+  A.deepEqual(copy(x.s),before);
+ }
+ const before=copy(x.s);
+ A.throws(()=>native.inspectExisting(()=>x.g,{...q,saveRevision:q.saveRevision+1}),/NATIVE_PREVIEW_STALE/);
+ A.throws(()=>native.inspectExisting(()=>x.g,{...q,verified:false}),/NATIVE_PREVIEW_CONTEXT/);
+ A.deepEqual(copy(x.s),before);
 });
