@@ -40,3 +40,33 @@ A.equal(pending.length,65);
 for(const e of pending)test(`${e.id}: preview cannot authorize a personal cast or simulation`,()=>{
  A.equal(e.live,false);A.throws(()=>runtime.run({}, {effectId:e.id,profile:e.draft.profile},{},()=>1),/UNSUPPORTED_OPERATION/);A.throws(()=>scenarios.requirements(e.id),/UNKNOWN_SCENARIO_REQUIREMENTS/);
 });
+for(const slot of ['combat','suspendedCombat'])test(`${slot}: reaction inventory binds exact origin and critical end never refunds`,()=>{
+ const s=combat(),p=q(s,'prep',{actorId:'hero',spellId:r.COUNTER,rank:3}),x=preview(s,p,r.prepare),active=copy(x.state);
+ const rev=require('./revocation'),life=engine('effect_engine'),origin={ownerId:'hero',discoveryId:'trial',profileId:'experiment',discoveryRevision:3},key=rev.originKey(origin);
+ active.actors.hero.reaction.originKey=key;
+ const foe=call(r.prepare,active,q(active,'otherPrep',{actorId:'foe',spellId:r.REDIRECT,rank:3})).state;
+ const rows=rev.inventory({[slot]:foe},origin);A.equal(rows.length,1);A.equal(rows[0].engineId,'reaction');A.equal(rows[0].bounded,true);
+ A.equal(rev.inventory({[slot]:foe},{...origin,discoveryRevision:4}).length,0);
+ const before=copy(foe),next=copy(foe),events=[];
+ life.end(next,life.list(next).find(e=>e.kind==='reaction'&&e.ownerId==='hero'),'revoked',(type,detail)=>events.push({type,...detail}));
+ A.equal(next.actors.hero.mana,before.actors.hero.mana);A.equal(next.actors.hero.actions,before.actors.hero.actions);
+ A.equal(next.actors.hero.reaction,undefined);A.deepEqual(next.actors.foe,before.actors.foe);
+ A.equal(events[0].manaRefunded,0);A.equal(rev.inventory({[slot]:next},origin).length,0);
+ A.equal(JSON.stringify(events).includes(key),false);
+ A.throws(()=>life.end(next,life.list(next).find(e=>e.kind==='reaction'&&e.ownerId==='foe'),'revoked',()=>{}),/REACTION_ORIGIN_REQUIRED/);
+ A.deepEqual(next.actors.foe,before.actors.foe);
+});
+for(const effectId of [r.COUNTER,r.REDIRECT,t.HEAL,t.CURSE])test(`${effectId}: personal lifecycle staging lends rank only and binds source`,()=>{
+ const entry=c.spellSnapshot().entries.find(e=>e.id===effectId),isWorld=entry.specialist.mode==='world',s=isWorld?world():combat(),actor=s.actors.hero;
+ actor.learnedFusions=actor.learnedFusions.filter(x=>x!==effectId);delete actor.progress.fusionMastery[effectId];
+ const before=copy(s),binding={actorId:'hero',effectId,rank:2,mastery:2,catalogRevision:c.revision,profile:entry.draft.profile,discoveryId:'trial',profileId:'experiment',discoveryRevision:3};
+ const action={actorId:'hero',effectId,rank:2,requestId:'stage',revision:s.revision,authorized:true,inputs:isWorld?{instanceId:effectId===t.HEAL?'wound':'hex',hostCheck:host}:{}};
+ const x=specialist.stagePersonalLifecycle(s,binding,action);A.deepEqual(s,before);
+ A.deepEqual(x.state.actors.hero.progress,actor.progress);A.deepEqual(x.state.actors.hero.learnedFusions,actor.learnedFusions);
+ const key=require('./revocation').originKey({...binding,ownerId:'hero'}),instance=isWorld?x.state.rituals.stage:x.state.actors.hero.reaction;
+ A.equal(instance.originKey,key);A.equal(JSON.stringify(x.events).includes(key),false);
+ A.throws(()=>specialist.stagePersonalLifecycle(s,{...binding,mastery:1},action),/INVALID_PERSONAL_LIFECYCLE/);
+ A.throws(()=>specialist.stagePersonalLifecycle(s,{...binding,profileId:'bad key'},action),/INVALID_PERSONAL_LIFECYCLE/);
+ A.throws(()=>specialist.stagePersonalLifecycle(s,binding,{...action,authorized:false}),/INVALID_SPECIALIST_CONTEXT/);
+ A.deepEqual(s,before);
+});
