@@ -1,8 +1,10 @@
-# Valcrest Spellcraft · Wellen 1–12 und 13b · 1.7.27
+# Valcrest Spellcraft · Wellen 13c–e und 14–16 (Teilstand) · 1.7.28
 
-Dieser Ordner ist der gemeinsame Arbeitsstand bis einschließlich Welle 13b. Die produktive Seite lädt ihn derzeit nicht. Alle weiteren Änderungen gehören in denselben Entwurfs-PR. Die älteren Versionsdokumente beschreiben den damaligen Stand.
+Dieser Ordner enthält die bisherigen Wellen und den Teilstand der Wellen 13c–e sowie 14–16. Die produktive Seite lädt ihn derzeit nicht. Alle weiteren Änderungen gehören in denselben Entwurfs-PR. Die älteren Versionsdokumente beschreiben den damaligen Stand.
 
 ## Aktueller Stand
+
+1.7.28: [Fortschritt und Restarbeiten](WELLEN_13_16_1.7.28.md). Elf der 65 Vorschauprofile besitzen zusätzliche isolierte Lebenszyklusnachweise. 35 native Kerne sind klassifiziert, jedoch nicht für Discovery ausführbar. W15 enthält Schul-/Forschungsvorschläge, W16 einen Werkstattdialog mit Host-Submission-Port. Lokaler Stand: 193/193 Porttests und separat 44/44 Widerrufstests mit den Originalmodulen aus #143; sechs isolierte Chromium-Werkstattprüfungen. Kein neuer gemeinsamer nativer Hostlauf und keine produktive Freigabe.
 
 1.7.27 ergänzt [85 Spezialprofile](ports/SPEZIALPROFILE.md). Von 172 typisierten Einträgen haben 107 einen isolierten Kampfplan. 101 bestehen alle Pflichtfälle mit dem Spielhost. Sechs Befehle warten auf Bossnachweise, 65 Spezialprofile bleiben auf die Vorschau beschränkt. Weitere 35 native Kerne benötigen noch einen Discovery-Aufruf.
 
