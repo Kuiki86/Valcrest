@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','persistInit','persistValid','tx'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -27,8 +27,8 @@ function fixture(){
  A.equal(c.persist[0].spellcraftOrigin,undefined);
  return {g,s,c,tag};
 }
-function reload(s){
- const g=h.load(names,{seed:7});h.combat(g);
+function reload(s,storage){
+ const g=h.load(names,{seed:7,storage});h.combat(g);
  const to=g.S();for(const k of Object.keys(to))delete to[k];Object.assign(to,JSON.parse(JSON.stringify(s)));
  A.ok(g.persistValid(to));return g;
 }
@@ -97,4 +97,33 @@ test('routine may escalate without a second effect cost or reward',()=>{
  a.api.transact(request(g));A.equal(port.inventory(g.S(),scope).length,1);
  const b=connect(g,'exploit');b.api.transact(request(g,'urgent'));
  A.equal(port.inventory(g.S(),scope).length,0);A.deepEqual(g.S().hero,before.hero);A.equal(g.S().persist.revision,before.persist.revision+2);
+});
+
+test('T1b uses actual old save()/flush()/loadSave() on existing slot; replay after readback',async()=>{
+ const x=fixture(),data=new Map(),storage={
+  getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)
+ };
+ const g=reload(x.s,storage),s=g.S(),q=request(g),before=cp(s);
+ g.U().slot=2;
+ data.set(g.lkey(1),'unrelated-slot');
+ data.set(g.lkey(2),JSON.stringify(s));
+ g.vcSaveBaseline(g.lkey(2),true);
+ const a=port.createLocalPersistentRevocation({game:{...g,save:g.saveOriginal},discovery,
+  resolveDecision:(state,req,b)=>({...scope,confirmed:true,decisionId:req.requestId,requestId:req.requestId,runId:b.runId,reason:'exploit'}),
+  readCoverage:(state,b)=>({verified:true,complete:true,nativePersistentOnly:true,binding:b})});
+ const r=a.transact(q);
+ A.equal(JSON.parse(data.get(g.lkey(2))).persist.revision,before.persist.revision);
+ await g.flush();
+ const persisted=JSON.parse(await g.loadSave(2));
+ A.equal(persisted.persist.revision,r.receipt.revision);
+ A.equal(persisted.spellcraft.experimental.trial.revocation.critical,true);
+ A.deepEqual(persisted.spellcraft.portReceipts[catalog.hash(['hero',q.requestId])],r.receipt);
+ A.equal(port.inventory(persisted,scope).length,0);
+ A.deepEqual(persisted.combat.en,before.combat.en);
+ A.equal(persisted.hero.xp,before.hero.xp);
+ A.equal(persisted.hero.mana,before.hero.mana);
+ A.deepEqual([...data.keys()].sort(),[g.lkey(1),g.lkey(2)].sort());
+ A.equal(data.get(g.lkey(1)),'unrelated-slot');
+ const restored=reload(persisted,storage),b=connect(restored,'exploit');
+ A.ok(b.api.transact(q).replayed);A.equal(b.saves(),0);
 });

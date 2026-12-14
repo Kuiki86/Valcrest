@@ -5,12 +5,12 @@
 const fs=require('node:fs'),path=require('node:path');
 const {root,html,appFiles}=require('./game-source.cjs');
 function scripts(){return [...fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"[^>]*><\/script>/g)].map(m=>m[1]);}
-function load(names,{seed=7,sim=true}={}){
+function load(names,{seed=7,sim=true,storage:providedStorage}={}){
  const noop=()=>{};
  const node={addEventListener:noop,removeEventListener:noop,style:{setProperty:noop},classList:{add:noop,remove:noop,toggle:noop,contains:()=>false},setAttribute:noop,getAttribute:()=>null,appendChild:noop,append:noop,querySelector:()=>null,querySelectorAll:()=>[],innerHTML:'',textContent:''};
  const window={addEventListener:noop,removeEventListener:noop,matchMedia:()=>({matches:false,addEventListener:noop}),innerWidth:1280,innerHeight:800};
  const document={addEventListener:noop,querySelector:()=>node,getElementById:()=>node,querySelectorAll:()=>[],createElement:()=>({...node}),body:node,documentElement:{style:{setProperty:noop},classList:node.classList},head:node};
- const storage={getItem:()=>null,setItem:noop,removeItem:noop};
+ const storage=providedStorage??{getItem:()=>null,setItem:noop,removeItem:noop};
  let s=seed>>>0;const math=Object.create(Math);math.random=()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296);
  const apps=new Set(appFiles());
  for(const f of scripts()){if(apps.has(f))continue;new Function('window','globalThis','Math','module','exports','require',fs.readFileSync(path.join(root,f),'utf8'))(window,window,math,undefined,undefined,undefined);}
