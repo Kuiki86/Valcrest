@@ -37,6 +37,8 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
    plan.expectedRevision===e.base.persist.revision&&plan.hero&&plan.inv&&typeof plan.costApplied==='boolean'&&typeof plan.rewardApplied==='boolean','WORKSHOP_IMPACT');
   // Explicit no reward outside successful completion, no second mutation.
   ok(kind==='complete-success'||!plan.rewardApplied,'WORKSHOP_IMPACT');
+  // With neither cost nor reward a gameplay mutation is not authorized.
+  if(!plan.costApplied&&!plan.rewardApplied)ok(same(plan.hero,e.base.hero)&&same(plan.inv,e.base.inv),'WORKSHOP_IMPACT');
   const draft=copy(e.base);draft.hero=copy(plan.hero);draft.inv=copy(plan.inv);return {draft,impact:{costApplied:plan.costApplied,rewardApplied:plan.rewardApplied}};
  }
  function save(e,draft,w,order,kind){
@@ -54,7 +56,8 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
     boundary.check(e);
     ok(order.actorId===a.actorId&&order.runId===q.expectedRunId&&order.expectedSaveRevision===q.expectedSaveRevision&&order.requestId===q.requestId,'WORKSHOP_LAUNCH_BINDING');
     const w=copy(store(e.base)),k=key(a.actorId,q.requestId),attemptId='attempt-'+k.slice(0,40);
-    ok(!w.receipts[k]&&!w.attempts[attemptId]&&!Object.values(w.attempts).some(t=>t.status==='open'&&t.actorId===a.actorId&&t.assignmentId===order.assignmentId&&t.discoveryId===order.discoveryId),'WORKSHOP_ATTEMPT_EXISTS');
+    ok(!w.receipts[k]&&!w.attempts[attemptId]&&!Object.values(w.attempts).some(t=>t.actorId===a.actorId&&t.assignmentId===order.assignmentId&&t.discoveryId===order.discoveryId&&
+     (t.status==='open'||(t.status==='completed'&&['planId','discoveryRevision','researchRevision'].every(f=>t[f]===order[f])))),'WORKSHOP_ATTEMPT_EXISTS');
     const {draft,impact:proof}=impact(e,order,'launch');
     w.attempts[attemptId]={...copy(order),verified:true,attemptId,status:'open',helpLevel:0};
     w.receipts[k]={kind:'launch',actorId:a.actorId,runId:order.runId,request:copy(q),revision:q.expectedSaveRevision+1,attemptId,impact:proof};
@@ -109,6 +112,8 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
   ok(e.base.persist.revision===q.expectedSaveRevision,'STALE_NATIVE_SAVE');
   const w=copy(store(e.base)),t=w.attempts[q.attemptId];
   ok(t?.status==='open'&&t.actorId===a.actorId&&t.runId===q.expectedRunId,'WORKSHOP_ATTEMPT_STALE');
+  const current=await read(e,a,q);
+  ok(current.context.epoch===t.epoch&&current.state.id===t.discoveryId,'WORKSHOP_ATTEMPT_STALE');
   const order={...copy(t),requestId:q.requestId,expectedSaveRevision:q.expectedSaveRevision};
   const {draft,impact:proof}=impact(e,order,'abort');
   t.status='aborted';w.receipts[key(a.actorId,q.requestId)]={kind:'abort',actorId:a.actorId,runId:t.runId,request:q,revision:q.expectedSaveRevision+1,impact:proof};
