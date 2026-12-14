@@ -49,3 +49,7 @@ Sphärenwanderung und Sphärensprung I–IV isoliert geprüft, 33/65 Profile, 32
 ## Fortschreibung W13l (14.12.2026)
 
 Stasis, Gravitationsfeld und Polaritätsfeld I–IV isoliert geprüft; 36/65 Profile, 29 offen. 293/293 Porttests, separat 144/144 D04-Tests. Herkunftsgenaue Entfernung laufender Felder, bereits ausgeführte Bewegungen und Verbrauchssperren bleiben erhalten. Entscheidung 38. Native Scheduler-/Vertikal-/Entwaffnungsintegration und kreuzachsige Gravitationsregel offen. Alle bleiben previewOnly. Weiter mit Optik und Strukturwirkungen.
+
+## Fortschreibung W13m (14.12.2026)
+
+14 Optik-/Strukturprofile I–IV vorbereitet; 50/65 mit isolierten Nachweisen unterschiedlicher Prüftiefe (36 vorherige laut W13l, 14 neue auf lokaler Quellpaketbasis), 15 verbleibend. Lokal 59/59 neue Tests, zusätzlich 42/42 Optik, 24/24 Struktur, 25/25 Umwelt/Kosten und 31/31 Wave15. Der exakte aktuelle Branch wurde nicht lokal ausgecheckt; Gesamtregression und 16 neue D04-Hosttests ausstehend. Neue Testdatei in verify.sh aufgenommen. Strukturschutz-Bugfix für Präzision; abgeschlossene Strukturänderungen und erworbene Erkenntnisse nicht zurückrollen. Ersatzmaterial/Inventar-Transaktion bleibt Gate. Entscheidung 39. Weiter mit Vitalität und verbleibenden Spezialprofilen. Alle 65 previewOnly.
