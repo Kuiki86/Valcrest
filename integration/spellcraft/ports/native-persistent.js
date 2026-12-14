@@ -68,7 +68,8 @@ function inventory(save,scope){
 // additionally cover other native effects (conditions, queues, shields, etc.).
 function project(save,plan){
  validScope(plan);
- ok(plan?.mode==='terminate'&&plan.status==='cleanup-required'&&Array.isArray(plan.actions),'NATIVE_CLEANUP_PLAN');
+ ok(plan?.mode==='terminate'&&plan.status==='cleanup-required'&&Array.isArray(plan.actions)&&
+  plan.saveRevision===save.persist?.revision&&plan.epoch===save.spellcraft?.revision,'NATIVE_CLEANUP_PLAN');
  const rows=inventory(save,plan);
  const actions=plan.actions;
  ok(actions.length===rows.length&&new Set(actions.map(x=>x.instanceId)).size===actions.length&&

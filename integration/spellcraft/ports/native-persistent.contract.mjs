@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','persistInit','persistValid','tx','U'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','persistInit','persistValid','tx'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -19,6 +19,7 @@ function fixture(){
  g.teachSpell(core);
  const sp=s.spells.find(x=>x.core===core);A.ok(sp);sp.form='wirbel';sp.runes=[];sp.traits=[];
  // The actual native cast appends and ticks the native effect.
+ g.math.random=()=>0.99;
  const cast=()=>{g.H().mana=100;A.ok(g.payCost(g.spellStats(sp),sp));g.cast(sp,0);};
  cast();A.equal(c.persist.length,1);
  const before=cp(s);cast();A.equal(c.persist.length,2);
@@ -56,9 +57,13 @@ for(const slot of ['combat','suspendedCombat'])for(const reason of ['balance','e
  const active=restored.C(),hp=active.en[0].hp;
  // No terminated effect ever ticks again; an ordinary revocation leaves its
  // native countdown intact. The original official row still ticks.
- for(const row of active.persist)restored.tickPersist(row);
+ for(let i=0;i<2;i++){
+  for(const row of active.persist)if(row.left>0)restored.tickPersist(row);
+  active.persist=active.persist.filter(row=>row.left>0);
+  if(i===0)A.equal(port.inventory(restored.S(),scope).length,critical?0:1);
+ }
  A.ok(active.en[0].hp<hp);
- A.equal(port.inventory(restored.S(),scope).length,critical?0:0);
+ A.equal(port.inventory(restored.S(),scope).length,0);
 });
 test('native coverage, stale run and foreign decision fail before mutation',()=>{
  const x=fixture(),g=reload(x.s),before=cp(g.S()),q=request(g);
