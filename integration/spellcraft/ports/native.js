@@ -68,4 +68,82 @@ function createNativeProgression({authenticate,load,resolveEvidence,compareAndSw
  }
  return Object.freeze({transact});
 }
-module.exports={createNativeProgression};
+
+// T1 verified wrapper around the existing progression path. The same backend
+// commit boundary will serve cast/revoke/workshop, never another progression store.
+function createVerifiedNativeProgression(ports){
+ const boundary=require('./native-commit').createCommitBoundary(ports);
+ ok(typeof ports.resolveEvidence==='function'&&typeof ports.sealNativeSave==='function'&&ports.discovery,'NATIVE_PROGRESSION_PORTS');
+ return Object.freeze({transact:async(session,request)=>{
+  const q=structuredClone(request);
+  const {actor,envelope}=await boundary.open(session,q.expectedRunId);
+  return createNativeProgression({discovery:ports.discovery,authenticate:async()=>actor.ownerId,
+   load:async()=>structuredClone(envelope),resolveEvidence:ports.resolveEvidence,sealNativeSave:ports.sealNativeSave,
+   compareAndSwap:change=>boundary.commit(actor,envelope,{...change,nextEpoch:envelope.epoch})}).transact(session,q);
+ }});
+}
+// Native D04 with no live effects: existing revoke port + one native tx + CAS.
+// Active combat, suspended combat and world effects need their genuine native
+// projection adapters. Fail closed instead of treating absent stores as empty.
+function createVerifiedWorldRevocation(ports){
+ const boundary=require('./native-commit').createCommitBoundary(ports),d=ports.discovery;
+ ok(d&&typeof d.prepareSpellcraftRevocation==='function'&&typeof d.verifyCommittedSpellcraftRevocation==='function'&&
+  [ports.resolveEvidence,ports.readWorldInventory,ports.sealNativeSave].every(f=>typeof f==='function'),'NATIVE_REVOCATION_PORTS');
+ async function inventory(e,p){
+  const v=await ports.readWorldInventory(structuredClone(e),structuredClone(p));
+  ok(!e.save.combat&&!e.save.suspendedCombat&&v?.verified===true&&v.complete===true&&v.runId===e.runId&&
+   v.ownerId===p.ownerId&&v.discoveryId===p.discoveryId&&v.profileId===p.profileId&&v.discoveryRevision===p.discoveryRevision&&
+   v.epoch===e.epoch&&v.saveRevision===e.revision&&Array.isArray(v.effects)&&v.effects.length===0,'NATIVE_EFFECT_PROJECTION_REQUIRED');
+  return v;
+ }
+ return Object.freeze({transact:async(session,request)=>{
+  const q0=structuredClone(request),{expectedRunId,expectedEpoch,...q}=q0;
+  ok(q.kind==='revoke'&&Object.keys(q).sort().join(',')==='discoveryId,expectedRevision,kind,requestId'&&
+   id(q.discoveryId)&&id(q.requestId)&&int(q.expectedRevision)&&int(expectedEpoch),'INVALID_REQUEST');
+  const {actor,envelope:e}=await boundary.open(session,expectedRunId),actorId=actor.ownerId;
+  const key=hash([actorId,q.requestId]),prior=e.save.spellcraft?.portReceipts?.[key];
+  if(prior){
+   ok(prior.runId===e.runId&&prior.requestEpoch===expectedEpoch,'REQUEST_REUSED');
+   return createHost({authenticate:async()=>actorId,read:async()=>({actorId,revision:e.revision,epoch:e.epoch,save:e.save}),
+    commit:async()=>{throw Error('REPLAY_WRITE');},discovery:d}).transact(session,q);
+  }
+  ok(e.revision===q.expectedRevision&&e.epoch===expectedEpoch,'STALE_NATIVE_SAVE');
+  const p=d.readDiscoveryProjection(e,{principalId:actor.principalId,discoveryId:q.discoveryId,requestId:q.requestId});
+  const entry=e.save.spellcraft?.experimental?.[q.discoveryId];
+  ok(p.state?.ownerId===actorId&&entry?.ownerId===actorId&&p.state.revision===entry.discoveryRevision,'UNKNOWN_DISCOVERY');
+  const scope={ownerId:actorId,discoveryId:q.discoveryId,profileId:entry.profileId,discoveryRevision:entry.discoveryRevision};
+  const snapshot=await inventory(e,scope),evidence=await ports.resolveEvidence(structuredClone(e),structuredClone(q));
+  const order=evidence?.revocation;
+  ok(order?.verified===true&&order.actorId===actorId&&order.discoveryId===q.discoveryId&&order.profileId===entry.profileId&&
+   order.discoveryRevision===entry.discoveryRevision&&order.epoch===e.epoch&&order.requestId===q.requestId&&
+   order.provenanceVerified===true&&order.adapterCoverageVerified===true,'INVALID_REVOCATION');
+  const reasons={routine:'balance',exploit:'exploit','critical-bug':'critical-error'};
+  ok(Object.hasOwn(reasons,order.reason),'INVALID_REVOCATION');
+  const prepared=d.prepareSpellcraftRevocation({decision:{...scope,confirmed:true,decisionId:order.decisionId,reason:reasons[order.reason]},
+   snapshot,context:{actorId,epoch:e.epoch,saveRevision:e.revision,requestId:q.requestId,provenanceVerified:true,adapterCoverageVerified:true}});
+  ok(prepared.status==='ready'&&prepared.plan.status==='no-cleanup-required','NATIVE_EFFECT_PROJECTION_REQUIRED');
+  let committedReceipt;
+  const result=await createHost({authenticate:async()=>actorId,discovery:d,
+   read:async()=>({actorId,revision:e.revision,epoch:e.epoch,save:e.save,discovery:p.state,revocation:{...order,inventory:snapshot}}),
+   commit:async change=>{
+    const receipt=change.save.spellcraft.portReceipts[key];ok(receipt.paused===false&&receipt.ended===0&&receipt.adjusted===0,'NATIVE_EFFECT_PROJECTION_REQUIRED');
+    receipt.runId=e.runId;receipt.requestEpoch=e.epoch;
+    const save=ports.sealNativeSave(structuredClone(change.save),{runId:e.runId,expectedRevision:e.revision,revision:change.revision,
+     event:{kind:'spellcraft-revoke',requestId:q.requestId,discoveryId:q.discoveryId}});
+    ok(same({...save,persist:change.save.persist},change.save),'NATIVE_STAGED_SAVE_CHANGED');
+    const written=await boundary.commit(actor,e,{principalId:actor.principalId,ownerId:actorId,runId:e.runId,epoch:e.epoch,nextEpoch:change.nextEpoch,
+     expectedRevision:e.revision,revision:change.revision,save,uniqueKey:null});
+    if(written)committedReceipt=structuredClone(receipt);
+    return written;
+   }}).transact(session,q);
+  const after=await boundary.read(actor,e.runId),marker=after.save.spellcraft?.experimental?.[q.discoveryId]?.revocation;
+  const post=await inventory(after,scope);
+  ok(same(after.save.spellcraft?.portReceipts?.[key],committedReceipt)&&same(result.receipt,committedReceipt),'NATIVE_COMMIT_UNCONFIRMED');
+  const confirmation=d.verifyCommittedSpellcraftRevocation(prepared,result,{...post,committed:true,decisionId:order.decisionId,revocation:marker,
+   requestId:q.requestId,revoked:true,researchPreserved:same(after.save.discovery,e.save.discovery),
+   masteryPreserved:same(after.save.spellcraft.progress,e.save.spellcraft.progress),rewardsGranted:false});
+  ok(confirmation.status==='confirmed','NATIVE_REVOCATION_UNCONFIRMED');
+  return result;
+ }});
+}
+module.exports={createNativeProgression,createVerifiedNativeProgression,createVerifiedWorldRevocation};
