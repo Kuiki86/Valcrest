@@ -406,3 +406,23 @@ for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','e
  else A.deepEqual(after,before);
  A.ok((await api.transact('hero',q)).replayed);
 });
+for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','exploit'])for(const effectId of ['004','005','pair:004:ERK-01','pair:arkanschild:runenwall'])test(`${slot}: control ${effectId} D04 ${reason} without rollback`,async()=>{
+ const rev=require('./revocation'),{stagePersonalLifecycle}=require('./specialist'),impulse=require('../valcrest_spellcraft_work/impulse_field'),control=require('../valcrest_spellcraft_work/control_engine');
+ const ctx=hostContext(),{state,binding,action}=fixture(effectId,3);
+ state.actors.hero.position={x:2,y:2};state.actors.foe.position={x:5,y:3};state.actors.hero.progress.characterLevel=20;
+ Object.assign(state.actors.hero.progress.coreMastery,{arkanschild:5,runenwall:5,verwirrung:5,'004':5,'ERK-01':5});
+ const ban=effectId===control.BAN;
+ if(ban)state.effects.target={id:'target',kind:'barrier',spellId:cast.BARRIER,ownerId:'foe',cells:[{x:3,y:2,z:0}],stability:12,remaining:2,concentration:true};
+ state.effects.independent={id:'independent',kind:'barrier',spellId:cast.BARRIER,ownerId:'foe',cells:[{x:8,y:8,z:0}],stability:12,remaining:2,concentration:true};
+ const inputs=effectId==='004'?{stationary:true}:ban?{effectId:'target',hostCheck:{identified:true,lineOfSight:true,bannable:true,protected:false,resisted:false}}:effectId===cast.BARRIER?{cells:[{x:3,y:2},{x:4,y:2},{x:5,y:2}]}:{center:{x:4,y:3},mode:'pull',hostCheck:{authorized:true,lineOfSight:true}};
+ let staged=stagePersonalLifecycle(state,binding,{...action,inputs});
+ if(effectId==='005'){staged=impulse.resolve(staged.state,{id:'pull',expectedRevision:staged.state.revision,targetId:'foe',hostCheck:{authorized:true,singleCell:true,resisted:false,immune:false,protected:false}});A.ok(staged.ok,staged.code);}
+ ctx.save[slot]=JSON.parse(JSON.stringify(staged.state));if(slot==='suspendedCombat')delete ctx.save.combat;
+ const before=structuredClone(ctx.save[slot]),q=revoke(ctx,reason),api=createHost(services(ctx));
+ A.equal(ctx.revocation.inventory.effects.length,ban?0:1);
+ const result=await api.transact('hero',q),after=ctx.save[slot];A.equal(result.receipt.paused,false);A.equal(result.receipt.ended,!ban&&reason==='exploit'?1:0);
+ A.deepEqual(after.actors,before.actors);A.deepEqual(after.effects.independent,before.effects.independent);A.deepEqual(after.impulseTicks,before.impulseTicks);
+ if(!ban&&reason==='exploit'){A.equal(rev.inventory(ctx.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,effectId==='004'?'nullzone':effectId==='005'?'impulseField':'barrier');}else A.deepEqual(after,before);
+ if(ban)A.equal(after.effects.target,undefined);
+ A.ok((await api.transact('hero',q)).replayed);
+});
