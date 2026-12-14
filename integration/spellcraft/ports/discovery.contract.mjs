@@ -408,3 +408,49 @@ test('Discovery identifies each specialist by its original operation and roles',
   A.ok(compareNovelty(d,spells).matches.includes(e.id),e.id);
  }
 });
+
+test('W15c/W16b: actual design task identities pass through original Discovery launch and existing workshop',async()=>{
+ const discovery=await load('research-launch'),bridge=await load('research-bridge');
+ const {createWorkshop}=await import('./workshop.js');
+ const {createResearchSource}=await import('./research-source.js');
+ const {designSnapshot}=await import('./research-index.js');
+ const stamp={ownerId:'hero',discoveryId:'trial',discoveryRevision:3,catalogRevision:c.revision};
+ const context={...stamp,verified:true,runId:'save1',saveRevision:7,epoch:1,mode:'world',hostReady:true};
+ const installation={...context,designRevision:designSnapshot().revision,installationRevision:'i1',trials:[
+  {taskId:'MEC-001',trial:'weigh',verified:true},{taskId:'OPT-001',trial:'mirror',verified:true},{taskId:'ELE-006',trial:'nodeRead',verified:true}]};
+ let allocated=0,committed=0;
+ const source=createResearchSource({readInstallation:async()=>installation,allocateTrial:async(b,trial)=>{
+  allocated++;return {verified:true,taskId:b.taskId,trial,researchCatalogRevision:b.researchCatalogRevision,stage:0,seed:9};
+ }});
+ const catalog=await source.catalog(context);
+ for(const [taskId,effectId,schoolId,expected] of [
+  ['MEC-001','006','kraft',{left:2,arm:2,right:1}],
+  ['OPT-001','pair:heiligeslicht:umlenkfeld','illu',{target:{x:Math.cos(-Math.PI/2),y:-1}}],
+  ['ELE-006','hexblitz','hex',{all:6,lamp:3}]
+ ]){
+  const mentorId=c.snapshot().schools.find(s=>s.id===schoolId).mentorIds[0];
+  const state={schemaVersion:1,ownerId:'hero',id:'trial',revision:3,catalogRevision:c.revision,stage:'researching',
+   draft:{kind:'core',title:'Test',intent:'Testidee',primarySchoolId:schoolId,schoolKind:'magic'}};
+  const task={assignmentId:'A1',taskId,mentorId,learningGoal:taskId+'-goal',effectId,required:true,purpose:'principle',researchRevision:8};
+  const assignment={...stamp,verified:true,planId:'P1',researchCatalogRevision:catalog.revision,complete:true,tasks:[task]};
+  const access={...stamp,verified:true,researchCatalogRevision:catalog.revision,visibleMentorIds:[mentorId],reachableMentorIds:[mentorId],
+   visibleTaskIds:[taskId],availableTaskIds:[taskId]};
+  const request={requestId:'req1',discoveryId:'trial',planId:'P1',assignmentId:'A1',expectedSaveRevision:7,expectedRunId:'save1'};
+  const input={context,state,registry:local,assignment,catalog,access};
+  let attempt;
+  const shop=createWorkshop({discovery,authenticate:async actorId=>({actorId}),load:async()=>input,resolveTrial:source.resolveTrial,
+   commitLaunch:async x=>{committed++;attempt=x;return {committed:true,attempt:x,attemptId:'T1'};}});
+  const plan=bridge.planDiscoveryResearch(input);
+  A.equal(plan.complete,false);A.equal(plan.tasks[0].status,'available'); // real registry remains incomplete
+  access.reachableMentorIds=[];await A.rejects(shop.launch('hero',request),/TASK_UNAVAILABLE/);access.reachableMentorIds=[mentorId];
+  access.visibleMentorIds=[];await A.rejects(shop.launch('hero',request),/TASK_UNAVAILABLE/);access.visibleMentorIds=[mentorId];
+  await A.rejects(shop.launch('foe',request));
+  const puzzle=await shop.launch('hero',request);
+  A.equal(puzzle.attemptId,'T1');A.equal(attempt.taskId,taskId);A.equal(attempt.learningGoal,taskId+'-goal');
+  if(taskId==='OPT-001'){A.ok(Math.abs(puzzle.prompt.target.x-expected.target.x)<1e-8);A.equal(puzzle.prompt.target.y,-1);}
+  else if(taskId==='ELE-006'){A.ok(Number.isInteger(puzzle.prompt.all));A.ok(puzzle.prompt.all>puzzle.prompt.lamp);}
+  else A.deepEqual(puzzle.prompt,expected);
+  A.equal(Object.hasOwn(puzzle,'answer'),false);A.equal(Object.hasOwn(puzzle,'seed'),false);
+ }
+ A.equal(allocated,3);A.equal(committed,3);
+});
