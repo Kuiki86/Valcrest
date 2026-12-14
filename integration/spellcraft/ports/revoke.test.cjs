@@ -343,3 +343,15 @@ for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','e
  if(reason==='exploit'){A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,'fusionAura');A.deepEqual(after.auraMembership.foe,[]);A.equal(aura.modifiers(after,{targetId:'foe',sources:[],hostCheck:{authorized:true,snapshotConfirmed:true,round:1,auraChecks:{official:{targetId:'foe',confirmed:true,eligible:true,relation:'ally',reachable:true}}}})[category],1);}else A.deepEqual(after,before);
  A.ok((await api.transact('hero',q)).replayed);
 });
+for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','exploit'])for(const effectId of ['011','pair:011:schwebefeld'])test(`${slot}: spatial ${effectId} ${reason}, no movement rollback`,async()=>{
+ const spatial=require('../valcrest_spellcraft_work/spatial_engine'),rev=require('./revocation'),{stagePersonalLifecycle}=require('./specialist');
+ const x=hostContext(),{state,binding,action}=fixture(effectId,3);state.actors.hero.progress.characterLevel=20;state.actors.hero.progress.coreMastery.leerenblick=5;state.actors.hero.position={x:1,y:3};
+ const isJump=effectId===spatial.JUMP,h={authorized:true,visible:true,lineOfSight:true,localTransition:true,sameMap:true,explored:true,supported:true,movementAllowed:true,singleCell:true};
+ const inputs=isJump?{destination:{x:4,y:3},hostCheck:h,resolution:{authorized:true,interrupted:false,postCheck:h}}:{hostCheck:{authorized:true}};
+ const staged=stagePersonalLifecycle(state,binding,{...action,inputs});x.save[slot]=JSON.parse(JSON.stringify(staged.state));if(slot==='suspendedCombat')delete x.save.combat;
+ const s=x.save[slot];(s.astral??={})['astral-official']={id:'astral-official',ownerId:'foe',rank:1,remaining:3,stability:15,origin:{x:2,y:1,z:0},position:{x:2,y:2,z:0}};
+ const before=structuredClone(s),q=revoke(x,reason),api=createHost(services(x));A.equal(x.revocation.inventory.effects.length,isJump?0:1);
+ const result=await api.transact('hero',q),after=x.save[slot];A.equal(result.receipt.paused,false);A.equal(result.receipt.ended,!isJump&&reason==='exploit'?1:0);A.deepEqual(after.actors,before.actors);A.deepEqual(after.astral['astral-official'],before.astral['astral-official']);
+ if(!isJump&&reason==='exploit'){A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,'astral');A.equal(spatial.policy(after,'hero').physicalAction,true);}else A.deepEqual(after,before);
+ A.ok((await api.transact('hero',q)).replayed);
+});
