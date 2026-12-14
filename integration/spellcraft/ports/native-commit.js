@@ -20,7 +20,8 @@ function createCommitBoundary({authenticate,load,authorizeWrite,compareAndSwap,v
  }
  async function commit(actor,base,change){
   const e=copy(base),x=copy(change);
-  ok(e.verified===true&&e.ownerId===actor.ownerId&&x.ownerId===actor.ownerId&&x.principalId===actor.principalId&&
+  ok(actor?.verified===true&&id(actor.principalId)&&actor.principalId===actor.ownerId&&e.verified===true&&e.ownerId===actor.ownerId&&
+   e.save?.persist?.run_id===e.runId&&e.save.persist.revision===e.revision&&x.ownerId===actor.ownerId&&x.principalId===actor.principalId&&
    x.runId===e.runId&&x.epoch===e.epoch&&x.expectedRevision===e.revision&&int(e.revision+1)&&x.revision===e.revision+1&&
    int(x.nextEpoch,e.epoch,e.epoch+1)&&x.save?.persist?.run_id===e.runId&&x.save.persist.revision===x.revision&&
    validateSave(e.save)===true&&validateSave(x.save)===true&&
