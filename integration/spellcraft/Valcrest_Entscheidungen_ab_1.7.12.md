@@ -331,3 +331,11 @@ Diese Begrenzungen betreffen ausschließlich die Discovery-Schnittstelle. Besteh
 - Persönliche Minenbindungen bleiben gesperrt (PERSONAL_MINE_REVIEW), bis native Objekt-/Inventartransaktion und Entschärfung atomar geprüft sind. Offizielle Minenregeln unverändert. Keine Freigabe der Welt-/Standortprojektion. Native Sperre und Objektberechtigung sind weiterhin zwingend.
 - Lokal verify.sh ohne CHROME: 253/253 Porttests; separat 104/104 D04-Tests mit Original-Discovery-Modulen. Je acht neue Fälle. Git-Blob-SHAs aller vier geänderten Dateien entsprechen den lokal getesteten Dateien. Kein nativer Gesamtprüflauf.
 - 26/65 isolierte persönliche Lebenszyklusnachweise, 39 offen. Alle bleiben previewOnly. Nächste Familie: Auren.
+
+## 36 · Welle 13j · Auren (14.12.2026)
+
+- Fünf Aurafusionen nutzen fusion_effects und aura_engine unverändert in Reichweite, Dauer, Kategorien und Stärke. Herkunft pro konkreter Aura, Eigentümerprüfung und D04-Inventar für combat/suspendedCombat. Kein zweiter Timer.
+- Gemeinsames endAura entfernt nur die betreffende Quelle und ihre zwischengespeicherten Zugehörigkeiten bei Ablauf oder kritischem Widerruf. Bereits verwendete Tick-Schlüssel und Kampfhistorie bleiben erhalten. Unabhängige Quellen derselben Kategorie bleiben bestehen, der vorhandene Projektor wählt beim nächsten Abruf den stärksten verbleibenden Kandidaten. Keine Rückabwicklung abgeschlossener Wirkungen.
+- Persönlicher Staging-Zugang für fusion_effects ist ausdrücklich auf target=aura beschränkt. Struktur-/Reparaturprofile weiterhin gesperrt. Segen der Vitalität 019 ist eine separate Lebenszyklusprüfung (Vitalitätsbeiträge), nicht eine der fünf Aurafusionen. Native Vergeltungs-/Statusereignisse, Kampfabschluss mit Host-Cache und Weltprojektion vor Freigabe prüfen.
+- Lokales verify.sh ohne CHROME: 273/273 Porttests, separat 124/124 D04-Tests mit Original-Discovery-Modulen, jeweils 20 neue Fälle. Fünf geänderte Dateien anhand Git-Blob-SHA exakt abgeglichen. Rangtests prüfen Projektion, Antimagie, Entfernung, Fallback, Heilung und Tick-Replay; kein neuer Nachweis eines vollständigen nativen Vergeltungstreffers.
+- 31/65 isolierte persönliche Lebenszyklusnachweise, 34 offen. Alle bleiben previewOnly. Nächste Familie: räumliche Magie, Vitalität 019 gesondert einplanen.
