@@ -390,3 +390,19 @@ for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','e
  if(curse)A.equal(f.readCurse(after,'hero','gate').trigger,'secret-trigger');
  A.ok((await api.transact('hero',q)).replayed);
 });
+for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','exploit'])for(const effectId of ['012','019'])test(`${slot}: ${effectId} D04 ${reason}, preserve independent buffs and defeated targets`,async()=>{
+ const rev=require('./revocation'),{stagePersonalLifecycle}=require('./specialist'),v=require('../valcrest_spellcraft_work/vitality_engine'),b=require('../valcrest_spellcraft_work/strengthening_engine');
+ const ctx=hostContext(),{state,binding,action}=fixture(effectId,3),vital=effectId==='019';
+ const inputs=vital?{targetIds:['hero','foe'],hostCheck:{authorized:true,eligibleTargetIds:['hero','foe']}}:{targetId:'foe',attribute:'STR',hostCheck:{authorized:true,touchConfirmed:true,targetConsents:true}};
+ const staged=stagePersonalLifecycle(state,binding,{...action,inputs});ctx.save[slot]=JSON.parse(JSON.stringify(staged.state));if(slot==='suspendedCombat')delete ctx.save.combat;
+ const s=ctx.save[slot];
+ if(vital){s.actors.foe.hp=0;s.strengthening={hero:{id:'strength-official',ownerId:'hero',targetId:'hero',rank:1,attribute:'INT',remaining:2}};}
+ else{s.strengthening.hero={id:'strength-official',ownerId:'hero',targetId:'hero',rank:1,attribute:'INT',remaining:2};}
+ const before=structuredClone(s),q=revoke(ctx,reason),api=createHost(services(ctx));
+ A.equal(ctx.revocation.inventory.effects.length,vital?2:1);
+ const result=await api.transact('hero',q),after=ctx.save[slot];A.equal(result.receipt.paused,false);A.equal(result.receipt.ended,reason==='exploit'?(vital?2:1):0);
+ A.deepEqual(after.strengthening.hero,before.strengthening.hero);A.equal(after.actors.hero.mana,before.actors.hero.mana);A.equal(after.actors.hero.actions,before.actors.hero.actions);
+ if(reason==='exploit'){A.equal(rev.inventory(ctx.save,{...binding,ownerId:'hero'}).length,0);if(vital){A.equal(after.actors.hero.maxHp,150);A.equal(after.actors.hero.hp,150);A.equal(after.actors.foe.maxHp,150);A.equal(after.actors.foe.hp,0);}else{A.deepEqual(after.actors,before.actors);A.equal(b.modifier(after,'foe'),null);}}
+ else A.deepEqual(after,before);
+ A.ok((await api.transact('hero',q)).replayed);
+});
