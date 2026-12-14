@@ -25,3 +25,7 @@ Lokale Quellkopie: bash verify.sh ohne CHROME: 1250 historische Spellcraft-, 35 
 6. Isolierter Kombinationslauf gegen aktuellen Main, #142 und #143. Discovery-Sollwerte anhand des tatsächlichen Katalogs aktualisieren nur in #143. Bestandsprüfung und produktive Authentifizierung separat. Keine Änderung an Main.
 
 Entscheidung 32 dokumentiert die bewusst konservativen Grenzen. Katalog bleibt live=false und complete=false.
+
+## Fortschreibung W13f–g (14.12.2026)
+
+Tiersprache und die neun Signal-/Ortungsfusionen besitzen isolierte persönliche Rangprüfungen I–IV; damit 21/65 (44 offen). 233/233 Porttests, 84/84 separate D04-Tests (40 neu). Tiergeist II bleibt Voraussetzung. Laufende Tiersprache bzw. gleichartige Signale werden nicht experimentell überschrieben. Persönliche Messwerte und bereits vorhandenes Wissen bleiben geschützt. Widerstand gegen Markierung erzeugt keinen aktiven Effekt. Siehe Entscheidung 33. Native Weltprojektion, echte Host-/Discovery-Gesamtprüfung und persönliche Freigabe bleiben offen. Nächste Familie: Illusion.
