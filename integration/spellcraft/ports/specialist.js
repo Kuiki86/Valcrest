@@ -80,11 +80,11 @@ function invoke(snapshot,binding,action,environment,personal=false){
  const state=structuredClone(snapshot);
  const source=snapshot.actors[actorId];
  if(personal){
-  ok((['prepare','begin'].includes(spec.trigger)||spec.engine==='perception_engine')&&spec.parent===entry.id&&int(binding.mastery,rank,4)&&
+  ok((['prepare','begin'].includes(spec.trigger)||['perception_engine','acoustic_engine'].includes(spec.engine))&&spec.parent===entry.id&&int(binding.mastery,rank,4)&&
    id(binding.discoveryId)&&id(binding.profileId)&&int(binding.discoveryRevision),'INVALID_PERSONAL_LIFECYCLE');
   // Lend exactly the host-proven rank on the isolated copy. No new unlock or XP.
   const actor=state.actors[actorId];
-  if(spec.engine==='perception_engine'){
+  if(['perception_engine','acoustic_engine'].includes(spec.engine)&&entry.kind==='core'){
    (actor.progress.coreMastery??={})[spec.parent]=binding.mastery;
   }else{
    if(!actor.learnedFusions.includes(spec.parent))actor.learnedFusions.push(spec.parent);
@@ -102,12 +102,26 @@ function invoke(snapshot,binding,action,environment,personal=false){
   const actor=result.state.actors[actorId];
   actor.progress=structuredClone(source.progress);
   actor.learnedFusions=structuredClone(source.learnedFusions);
-  const perception=spec.engine==='perception_engine';
-  const instance=perception?result.state.perceptionEffects?.['percept-'+action.requestId]:reserved?actor.reaction:result.state.rituals[action.requestId];
-  // Analysis is instantaneous: its private findings are not a running effect.
-  if(!perception||spec.operation!=='analyse'){
+  const perception=spec.engine==='perception_engine',acoustic=spec.engine==='acoustic_engine';
+  const key=require('./revocation').originKey({...binding,ownerId:actorId});
+  if(acoustic){
+   if(spec.operation==='silence'){
+    const field=result.state.silenceFields?.[action.requestId];
+    ok(field?.id===action.requestId&&field.ownerId===actorId,'MISSING_LIFECYCLE_INSTANCE');
+    field.originKey=key;
+   }else if(spec.operation==='sonicBoom'){
+    for(const [target,e] of Object.entries(result.state.acousticStatuses??{})){
+     if(e.castId!==action.requestId||e.sourceId!==actorId)continue;
+     // Existing refresh is max-duration and replaces the source. It cannot
+     // distinguish mixed contributions. Refuse rather than borrow duration.
+     ok(!snapshot.acousticStatuses?.[target],'ACOUSTIC_OVERLAP_REVIEW');
+     e.originKey=key;
+    }
+   }
+  }else if(!perception||spec.operation!=='analyse'){
+   const instance=perception?result.state.perceptionEffects?.['percept-'+action.requestId]:reserved?actor.reaction:result.state.rituals[action.requestId];
    ok(instance?.id===(perception?'percept-':'')+action.requestId&&instance.spellId===entry.id,'MISSING_LIFECYCLE_INSTANCE');
-   instance.originKey=require('./revocation').originKey({...binding,ownerId:actorId});
+   instance.originKey=key;
   }
   if(spec.mode==='combat')require('../valcrest_spellcraft_work/cast_engine').validateState(result.state);
   else require('../valcrest_spellcraft_work/treatment_engine').validateWorld(result.state);
