@@ -36,7 +36,9 @@ function createCommitBoundary({authenticate,load,authorizeWrite,compareAndSwap,v
   ok(permission?.verified===true&&permission.allowed===true&&['principalId','ownerId','runId','epoch','nextEpoch','expectedRevision','revision'].every(k=>permission[k]===x[k]),'NATIVE_WRITE_DENIED');
   // The actual CAS MUST independently recheck permissions and bind nextEpoch
   // atomically with the save and unique key. No retry on uncertain response.
-  if(await compareAndSwap(copy(x))!==true)return false;
+  // Optional second argument is the exact read envelope, for the local slot lock.
+  // Existing server ports may ignore it; their original independent CAS remains required.
+  if(await compareAndSwap(copy(x),copy(e))!==true)return false;
   const after=await read(actor,e.runId);
   // A concurrent newer commit is not proof of failure; require caller reload
   // the exact persisted request receipt rather than retry the mutation blindly.

@@ -612,3 +612,39 @@ test('T1 simultaneous native D04 requests share one CAS, no duplicate ledger or 
  A.equal(x.save.persist.revision,q.expectedRevision+1);
  A.equal((await api.transact('hero',q)).replayed,true);A.equal(x.commits,1);
 });
+
+test('T1a local slot port: actual native D04 ledger, no second store, reload and replay',{skip:!process.argv[3]},async()=>{
+ const {x,ports,q}=await nativeWorldFixture();
+ const {createLocalSavePorts,localEpoch}=await import('./local-save.mjs');
+ const key='valcrest-save-2',data=new Map([[key,JSON.stringify(x.save)],['valcrest-save','untouched']]);
+ let ready=true,slot=2,deny=false,writes=0,adoptions=0,lose=false,failWrite=false,locked=false;
+ const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>{A.equal(locked,true);if(failWrite)throw Error('quota');writes++;data.set(k,v);}};
+ const locks={request:async(k,o,fn)=>{A.equal(k,'valcrest-save:'+key);A.equal(o.mode,'exclusive');A.equal(locked,false);locked=true;try{return await fn();}finally{locked=false;}}};
+ const config={storage,locks,active:()=>({slot,ownerId:'hero',ready,save:x.save}),validateSave:ports.validateSave,
+  authorizeMutation:()=>!deny,adopt:({slot:s,key:k,save})=>{A.equal(s,2);A.equal(k,key);if(lose)throw Error('adopt lost');x.save=save;adoptions++;}};
+ let local=createLocalSavePorts(config);
+ const api=()=>native.createVerifiedWorldRevocation({...ports,...local});
+ const request={...q,expectedEpoch:0},initial=structuredClone(x.save);
+ A.equal(localEpoch(x.save,'hero'),0);
+ await A.rejects(api().transact({},request),/NATIVE_AUTH/);
+ deny=true;await A.rejects(api().transact(local.session,request),/NATIVE_WRITE_DENIED/);deny=false;
+ ready=false;await A.rejects(api().transact(local.session,request),/LOCAL_SAVE_CONTEXT/);ready=true;
+ slot=1;await A.rejects(api().transact(local.session,request),/LOCAL_CHECKPOINT_STALE/);slot=2;
+ failWrite=true;await A.rejects(api().transact(local.session,request),/CAS_CONFLICT/);failWrite=false;
+ A.equal(writes,0);A.equal(adoptions,0);A.deepEqual(x.save,initial);
+ lose=true;await A.rejects(api().transact(local.session,request),/LOCAL_COMMIT_UNCONFIRMED/);lose=false;
+ A.equal(writes,1);A.equal(adoptions,0);A.deepEqual(x.save,initial);
+ // Simulate native reload from the same existing slot, with a fresh host-local
+ // binding. A lost response must not debit or write a second transaction.
+ x.save=JSON.parse(data.get(key));local=createLocalSavePorts(config);
+ const replay=await api().transact(local.session,request);
+ A.equal(replay.replayed,true);A.equal(writes,1);A.equal(localEpoch(x.save,'hero'),1);
+ A.equal(x.save.persist.revision,request.expectedRevision+1);
+ A.equal(x.save.persist.ledger.at(-1).rev,x.save.persist.revision);
+ A.deepEqual(x.save.hero,initial.hero);A.deepEqual(x.save.discovery,initial.discovery);
+ A.equal(data.get('valcrest-save'),'untouched');A.equal(data.size,2);
+ const corrupt=structuredClone(x.save);corrupt.spellcraft.experimental.trial.revocation.epoch=2;
+ A.throws(()=>localEpoch(corrupt,'hero'),/LOCAL_EPOCH_MARKER/);
+ const lost=structuredClone(x.save);lost.spellcraft.portReceipts={};
+ A.throws(()=>localEpoch(lost,'hero'),/LOCAL_EPOCH_MARKER/);
+});
