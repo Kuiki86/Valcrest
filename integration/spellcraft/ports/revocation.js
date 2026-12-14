@@ -81,12 +81,18 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
    if(o.preservation)add(o.preservation.originKey,'preservation',o.id,o.preservation.remaining);
    if(o.decayRune)add(o.decayRune.originKey,'decayRune',o.id,1);
   }
-  for(const e of Object.values(s.strengthening??{}))add(e.originKey,'strengthening',[e.targetId,e.id],e.remaining);
+  for(const e of Object.values(s.strengthening??{})){
+   if(e.originKey===key)ok(e.ownerId===ownerId,'STRENGTHENING_ORIGIN_OWNER_MISMATCH');
+   add(e.originKey,'strengthening',[e.targetId,e.id],e.remaining);
+  }
   for(const g of Object.values(s.summons??{}))add(g.originKey,'summon',g.id,g.remaining);
   for(const [target,statuses] of Object.entries(s.creatureStatuses??{}))
    for(const e of Object.values(statuses))add(e.originKey,'status',[target,e.statusId,e.castId],e.remaining);
   for(const e of Object.values(s.vitality??{}))
-   for(const part of e.contributions??[])add(part.key,'vitality',[e.id,e.targetId,part.ownerId],part.remaining||e.remaining);
+   for(const part of e.contributions??[]){
+    if(part.key===key)ok(part.ownerId===ownerId,'VITALITY_ORIGIN_OWNER_MISMATCH');
+    add(part.key,'vitality',[e.id,e.targetId,part.ownerId],part.remaining||e.remaining);
+   }
   for(const [item,a] of Object.entries(s.equipment??{})){
    const c=a.corrosion;if(!c)continue;
    const tags=new Set([...(c.layers??[]),...(c.timers??[])].map(v=>v.key));
