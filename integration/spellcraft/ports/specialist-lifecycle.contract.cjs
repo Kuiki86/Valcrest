@@ -89,3 +89,23 @@ for(const effectId of [perception.ANALYSIS,perception.SENSOR,perception.TRACK])f
  }
  A.throws(()=>specialist.stagePersonalLifecycle(s,binding,{...action,actorId:'foe'}),/INVALID_SPECIALIST_CONTEXT/);
 });
+const acoustic=engine('acoustic_engine');
+for(const effectId of acoustic.spells)for(let rank=1;rank<=4;rank++)test(`${effectId} rank ${rank}: acoustic staging, expiry and provenance`,()=>{
+ const s=combat();s.actors.hero.position={x:1,y:3};s.actors.foe.position={x:3,y:3};
+ const hero=s.actors.hero;Object.assign(hero.progress.coreMastery,{'G-034':5,'ERK-02':5,kraftstoss:5,arkanschild:5});
+ const entry=c.spellSnapshot().entries.find(e=>e.id===effectId),origin={ownerId:'hero',discoveryId:'trial',profileId:'experiment',discoveryRevision:3},binding={actorId:'hero',effectId,rank,mastery:rank,catalogRevision:c.revision,profile:entry.draft.profile,...origin};
+ if(entry.kind==='core')delete hero.progress.coreMastery[effectId];
+ const inputs=effectId===acoustic.BOOM?{direction:{x:1,y:0},hostCheck:{authorized:true,medium:true,rolls:Array(rank+1).fill(3),targets:{foe:{authorized:true,visible:true,constitutionPassed:false,force:{authorized:true,resisted:false,immune:false,protected:false,singleCell:true}}}}}:effectId===acoustic.ECHO?{direction:{x:1,y:0},hostCheck:{authorized:true,medium:true,echoCells:[{x:1,y:4}]}}:{anchor:{x:2,y:3},hostCheck:{authorized:true,medium:true,lineOfSight:true}};
+ const action={actorId:'hero',effectId,rank,requestId:'acoustic',revision:s.revision,authorized:true,inputs},before=copy(s),x=specialist.stagePersonalLifecycle(s,binding,action),saved=copy(x.state);
+ A.deepEqual(s,before);A.deepEqual(saved.actors.hero.progress,hero.progress);A.deepEqual(saved.actors.hero.learnedFusions,hero.learnedFusions);A.equal(saved.actors.hero.actions,2);A.equal(100-saved.actors.hero.mana,x.receipt.manaSpent);
+ A.throws(()=>specialist.stagePersonalLifecycle(s,binding,{...action,inputs:{...inputs,hostCheck:{...inputs.hostCheck,medium:false}}}),/NO_SOUND_MEDIUM/);A.deepEqual(s,before);
+ const rows=rev.inventory({combat:saved},origin);A.equal(rev.inventory({combat:saved},{...origin,discoveryRevision:4}).length,0);A.equal(JSON.stringify(x.events).includes(rev.originKey(origin)),false);
+ if(effectId===acoustic.SILENCE){
+  A.equal(rows.length,1);A.equal(rows[0].engineId,'silenceField');A.equal(acoustic.propagation(saved,{x:1,y:3},{x:3,y:3},{medium:true}).strength,100-25*rank);
+  let tick=copy(saved);for(let n=0;n<rank+1;n++)tick=call(cast.advanceRound,tick,q(tick,'round'+n,{})).state;A.equal(rev.inventory({combat:tick},origin).length,0);
+ }else if(effectId===acoustic.BOOM){
+  A.equal(rows.length,1);A.equal(rows[0].engineId,'acousticStatus');A.equal(saved.actors.foe.hp,100-3*(rank+1));A.equal(acoustic.modifier(saved,'foe').remaining,acoustic.boomRules(rank).duration);
+  let tick=copy(saved);for(let n=0;n<acoustic.boomRules(rank).duration;n++)tick=call(acoustic.targetTurn,tick,q(tick,'turn'+n,{targetId:'foe',hostCheck:{authorized:true}})).state;A.equal(rev.inventory({combat:tick},origin).length,0);
+  const overlap=copy(s);overlap.acousticStatuses={foe:{castId:'official',sourceId:'foe',remaining:2}};const old=copy(overlap);A.throws(()=>specialist.stagePersonalLifecycle(overlap,binding,action),/ACOUSTIC_OVERLAP_REVIEW/);A.deepEqual(overlap,old);
+ }else{A.equal(rows.length,0);A.equal(saved.actors.foe.hp,100);}
+});
