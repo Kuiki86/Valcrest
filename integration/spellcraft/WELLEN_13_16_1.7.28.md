@@ -77,3 +77,10 @@ Alle 65/65 Vorschauprofile besitzen einen persönlichen Staging-Pfad; keine weit
 5. W16: Werkstatt in bestehenden Modal- und Save-Workflow einhängen; atomare Autorisierung und Quittung nach Antwortverlust/Konkurrenz nachweisen.
 
 W14–16 wurden in W13p–q nicht als erledigt markiert; vorhandene Teilimplementierungen bleiben bestehen. Main und #143 unverändert.
+
+## Gemeinsame Integrationsphase / Entscheidung 43 (14.12.2026)
+
+- Vollständige isolierte und gemeinsame CI-Regression auf 97bde21d grün: [Lauf 49276866349](https://github.com/Kuiki86/Valcrest/actions/runs/49276866349). Exakte Quellstände und temporäre Merge-SHA protokolliert. 433/433 Porttests, 220/220 D04-Tests (einschließlich der zuvor offenen 40), 47/47 gemeinsame Verträge, 573/573 Discovery-Modultests, 25/25 native Discovery-Hosttests, 1250/35/20 historische Engine-/Forschungs-/Hextech-Gruppen, 45/45 native Standardzauber. Browserprüfungen Werkstatt 6/6, Ansichten 4/4. Eine alte, per Blob-SHA abgesicherte Discovery-Katalog-Zählwertassertion (25/182 → 172/35) nur im temporären Testbaum angepasst; alle Sicherheitsassertionen unverändert.
+- W14: 35/35 direkte reale Native-Preview-Adaptertests im erweiterten [Lauf 49277128142](https://github.com/Kuiki86/Valcrest/actions/runs/49277128142) auf df7b8d86. Weiterhin 0 Live-Profile, 0 implementierte Discovery-Capabilities. Rangmapping und Modifier-Ausführung nicht freigegeben.
+- Katalogaudit 207/207 Quellidentitäten, 876 Kostenabfragen, 172 typisierte und 35 native untypisierte Profile; 135 unverifizierte Schulen. 101/107 bisher ausführbare Szenarioprofile vollständig, sechs Befehlsprofile noch unvollständig; 65 zusätzliche persönliche Vorschauprofile bleiben für Runtime gesperrt.
+- Nächste Arbeit: W13 echte serverseitig gebundene persönliche Runtime-/Szenario-Pfade in kleinen verifizierbaren Familien integrieren (keine pauschale Freigabe); W14 verbindliche Rank-/Modifier-Abbildung; W15 Quellenprüfung Schule/Lehrmeister/Aufgaben; W16 bestehender Modal-/Save-Pfad mit authentifizierten Commit-Quittungen, Wiederholung, Konflikt und Antwortverlust. Produktive Backend-Gates bleiben erforderlich. Main und #143 unverändert.
