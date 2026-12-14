@@ -20,6 +20,10 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
    if(tag===key)rows.push({...provenance,origin:'experimental',active:true,bounded:int(remaining,1),
     instanceId:hash([slot,key,engineId,instance]),engineId,terminationOperationId:engineId+'.end'});
   }
+  for(const e of Object.values(s.opticalFields??{})){
+   if(e.originKey===key)ok(e.ownerId===ownerId,'OPTICAL_ORIGIN_OWNER_MISMATCH');
+   add(e.originKey,'opticalField',e.id,e.remaining);
+  }
   for(const [actor,a] of Object.entries(s.actors)){
    if(a.elementShield)add(a.elementShield.originKey,'shield',[actor,a.elementShield.id],a.elementShield.remaining);
    if(a.animalSpeech){
@@ -101,6 +105,7 @@ function terminate(s,key,requestId){
    const source=instance.kind==='transformation'?next.transformations[instance.ownerId]:
     instance.kind==='controlledConstruct'?next.controlledConstructs[instance.instanceId]:
     instance.kind==='astral'?next.astral[instance.instanceId]:
+    instance.kind==='opticalField'?next.opticalFields[instance.instanceId]:
     instance.kind==='stasis'?next.temporal.active[instance.instanceId]:
     instance.kind==='gravityField'?next.gravityFields[instance.instanceId]:
     instance.kind==='magneticField'?next.magneticFields[instance.instanceId]:
