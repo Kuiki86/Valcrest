@@ -41,6 +41,7 @@ if [[ "${SPELLCRAFT_REQUIRE_HOST:-0}" == 1 && ! -f "$host/tests/helpers/host.cjs
 if [[ -f "$host/tests/helpers/host.cjs" ]]; then
  node "$base/ports/host.contract.cjs" "$host"
  node "$base/ports/native-spells.contract.cjs" "$host"
+ node "$base/ports/native-preview.contract.cjs" "$host"
 fi
 if [[ -f "$base/../discovery/revocation.mjs" && -f "$base/../discovery/spellcraft-bridge.mjs" ]]; then
  node --test "$base/ports/revoke.test.cjs" "$base/ports/final-revoke.contract.cjs"
