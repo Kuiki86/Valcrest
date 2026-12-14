@@ -62,7 +62,10 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
    }
   }
   for(const [store,kind] of [['transformations','transformation'],['controlledConstructs','controlledConstruct'],['astral','astral'],['imperatives','imperative']]){
-   for(const e of Object.values(s[store]??{}))add(e.originKey,kind,e.id,kind==='imperative'?1:e.remaining);
+   for(const e of Object.values(s[store]??{})){
+    if(kind==='astral'&&e.originKey===key)ok(e.ownerId===ownerId,'ASTRAL_ORIGIN_OWNER_MISMATCH');
+    add(e.originKey,kind,e.id,kind==='imperative'?1:e.remaining);
+   }
   }
   for(const o of Object.values(s.structures??{})){
    if(o.preservation)add(o.preservation.originKey,'preservation',o.id,o.preservation.remaining);
