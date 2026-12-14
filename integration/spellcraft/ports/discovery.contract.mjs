@@ -395,8 +395,17 @@ test('Arkanum: real workshop, visible mentor, launch recheck and sealed completi
  const record=hostContext().research,attempts=[{...attempt,completionId:record.completionId,verified:true}];
  const records=[{planId:'P1',verified:true,assignmentId:'A1',taskId,record}];
  const review=()=>shop.evidence({...input,records},attempts).proof;
+ const before=structuredClone({context,state,assignment,catalog,access,records,attempts});
  A.equal(review().researchComplete,true);
  A.equal(review().castAllowed,undefined);
+ A.deepEqual({context,state,assignment,catalog,access,records,attempts},before);
+ A.equal(input.registry,registry);
+ // A saved attempt from another run/plan/catalogue must not qualify even
+ // when the original solver accepts the numerical answer.
+ for(const patch of [{runId:'other'},{planId:'other'},{researchCatalogRevision:'other'},{completionId:'other'}]){
+  const original=attempts[0];attempts[0]={...original,...patch};
+  A.equal(review().researchComplete,false);attempts[0]=original;
+ }
  record.seed++;A.equal(review().researchComplete,false);
  record.seed--;record.answer=3;A.equal(review().researchComplete,false);
 });

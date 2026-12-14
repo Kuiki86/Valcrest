@@ -34,7 +34,12 @@ function createWorkshop({discovery,authenticate,load,resolveTrial,commitLaunch})
  }});
  function evidence(input,attempts){
   ok(Array.isArray(attempts),'ATTEMPT_REQUIRED');
-  input=structuredClone(input);attempts=structuredClone(attempts);
+  // The trusted read-only Discovery registry is a callable service, not
+  // serializable player data. Preserve it; isolate only the review payload.
+  ok(input&&typeof input.registry?.resolveSchool==='function','RESEARCH_REGISTRY');
+  const {registry,context,state,assignment,catalog,access,records}=input;
+  input={...structuredClone({context,state,assignment,catalog,access,records}),registry};
+  attempts=structuredClone(attempts);
   return discovery.composeResearchEvidence({...input,verifyCompletion:(record,b)=>{
    const matches=attempts.filter(x=>x.verified===true&&x.completionId===record.completionId);
    ok(matches.length===1,'ATTEMPT_REQUIRED');
