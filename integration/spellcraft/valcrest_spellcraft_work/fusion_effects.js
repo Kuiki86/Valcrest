@@ -24,10 +24,22 @@ function validate(s){
    int(v.rank,1,4)&&int(v.remaining,1,2+v.rank),'INVALID_FUSION_AURA');
  }
 }
+// Remove only the source and its cached memberships; keep spent tick keys and history.
+function endAura(s,key,reason,emit){
+ const v=s.fusionAuras?.[key];if(!v)return false;
+ delete s.fusionAuras[key];
+ for(const [target,ids] of Object.entries(s.auraMembership??{})){
+  if(!ids.includes(key))continue;
+  s.auraMembership[target]=ids.filter(id=>id!==key);
+  emit('aura.left',{effectId:key,targetId:target,hidden:true});
+ }
+ emit('aura.ended',{effectId:key,spellId:v.spellId,actorId:v.ownerId,reason});
+ return true;
+}
 function tick(s,emit){
  for(const v of Object.values(s.fusionAuras??{})){
   if(--v.remaining&&s.actors[v.ownerId].hp>0)continue;
-  delete s.fusionAuras[v.id];emit('aura.ended',{effectId:v.id,spellId:v.spellId,actorId:v.ownerId});
+  endAura(s,v.id,v.remaining===0?'duration':'owner-defeated',emit);
  }
 }
 function sources(s,targetId,checks){
@@ -129,4 +141,4 @@ function readCurse(s,viewer,key){
  if(!c?.active||!id(c.revision)||c.hidden&&a?.progress?.coreMastery?.['ERK-01']!==5||a?.curseStudies?.[key]?.revision!==c.revision)return null;
  return {effect:c.effect,trigger:c.trigger,countermeasure:c.countermeasure};
 }
-module.exports={cast,learn,route,validate,sources,tick,readCurse};
+module.exports={cast,learn,route,validate,sources,tick,endAura,readCurse};
