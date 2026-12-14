@@ -3,7 +3,7 @@
 const A=require('node:assert/strict'),test=require('node:test');
 const h=require(require('node:path').resolve(process.argv[2],'tests/helpers/host.cjs'));
 const c=require('./catalog'),native=require('./native-standard');
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','persistInit','persistValid','coreLv','coreRank','spellRank','coreXP'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','persistInit','persistValid','coreLv','coreRank','spellRank','coreXP','heroAct'];
 const rows=c.spellSnapshot().entries.filter(row=>row.nativeProfile);
 A.equal(rows.length,35);
 const copy=s=>JSON.parse(JSON.stringify(s));
@@ -71,4 +71,19 @@ for(const row of rows)test(row.id+': native mastery thresholds and existing modi
  A.throws(()=>native.inspectExisting(()=>x.g,{...q,saveRevision:q.saveRevision+1}),/NATIVE_PREVIEW_STALE/);
  A.throws(()=>native.inspectExisting(()=>x.g,{...q,verified:false}),/NATIVE_PREVIEW_CONTEXT/);
  A.deepEqual(copy(x.s),before);
+});
+
+for(const row of rows)test(row.id+': isolated original complete native turn, payment and busy/revocation guards',()=>{
+ const x=open(row),original=copy(x.s),q=binding(row,x),g=from(original);
+ g.H().hp=1000;g.H().mana=100;g.C().en[0].hp=g.C().en[0].max=1000;
+ const r=native.previewTurn(()=>g,q),after=copy(g.S());
+ A.equal(r.status,'turn-preview');A.equal(r.paid.mana,r.quote.mana);A.equal(r.paid.hp,r.quote.hp);
+ A.equal(r.stateDigest,c.hash(after));A.equal(r.personalRankMapping,null);A.ok(g.persistValid(after));A.deepEqual(copy(x.s),original);
+ A.ok(r.combatEnded||r.roundAfter>=r.roundBefore);
+ const poor=from(original);poor.H().mana=0;const before=copy(poor.S());
+ A.equal(native.previewTurn(()=>poor,q).status,'insufficient-resources');A.deepEqual(copy(poor.S()),before);
+ const busy=from(original);busy.U().busy=true;
+ A.throws(()=>native.previewTurn(()=>busy,q),/NATIVE_TURN_CONTEXT/);A.deepEqual(copy(busy.S()),original);
+ const paused=from(original);paused.S().spellcraft={experimental:{trial:{revocation:{paused:true}}}};
+ const prior=copy(paused.S());A.throws(()=>native.previewTurn(()=>paused,q),/REVOCATION_PENDING/);A.deepEqual(copy(paused.S()),prior);
 });

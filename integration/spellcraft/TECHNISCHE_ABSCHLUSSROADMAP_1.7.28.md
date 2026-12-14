@@ -234,3 +234,6 @@ Vier historische Prüflisten und fünf generierte HTML-Ausgaben sind anhand des 
 
 ### T5 – Integrationskorrektur
 CI 49407134692 fand die unterschiedliche ID-Syntax des Discovery-DM-Turn-Receipts (dm-turn: + SHA-256). Der native Boundary akzeptiert jetzt genau diesen Namensraum ausschließlich bei discovery-private, ohne allgemeine Lockerung der Engine-ID-Regel. Der Schlüssel bleibt deterministisch und die ursprüngliche Quittung erhalten. Erneute CI erforderlich.
+
+### T2 – vollständiger nativer Zug im isolierten Host
+35 zusätzliche native Kernverträge verwenden den tatsächlichen heroAct/castNow-Ablauf inklusive einmaliger Zahlung, Sanduhr, Gegnerzug und Rundenbeginn. Busy-, fehlende Ressourcen- und Widerrufspause-Guards geprüft; keine persönliche Rangabbildung, kein produktiver Cast oder XP-Freigabe. Der isolierte Host bleibt zwingend.

@@ -59,4 +59,35 @@ function preview(open,binding){
  const restored=JSON.parse(JSON.stringify(s));ok(game.persistValid(restored),'INVALID_NATIVE_PREVIEW_SAVE');
  return c.freeze({effectId:row.id,status:'preview',catalogRevision:c.revision,quotedMana:stats.mana,quotedHp:stats.hpCost,manaSpent,hpSpent,stateDigest:c.hash(restored)});
 }
-module.exports={describe,modifiers,inspectExisting,preview};
+// T2: isolated *whole native turn*, not merely the cast primitive. Reuse
+// the exact castNow path including hourglass, enemy turn and heroTurnStart.
+// The caller owns isolation; this is never personal entitlement or live UI.
+function previewTurn(open,binding){
+ const {c,row,game,s,combat,hero,spell}=context(open,binding),u=game.U();
+ require('./host').assertCanAdvance(s);
+ ok(u&&!u.busy&&!u.play&&u.sim===true&&typeof game.heroAct==='function','NATIVE_TURN_CONTEXT');
+ const before=structuredClone(s),round=combat.round;
+ let acted=false,invocations=0,quote,paid,charge;
+ game.heroAct(()=>{
+  ok(++invocations===1,'NATIVE_TURN_REPEATED');
+  const st=game.spellStats(spell),mana=hero.mana,hp=hero.hp;
+  ok(int(st.mana)&&int(st.hpCost),'INVALID_NATIVE_QUOTE');
+  quote={mana:st.mana,hp:st.hpCost};
+  if(!game.payCost(st,spell))return false;
+  paid={mana:mana-hero.mana,hp:hp-hero.hp};
+  ok(int(paid.mana)&&int(paid.hp),'INVALID_NATIVE_PAYMENT');
+  charge=combat.hourglass?1:0;combat.hourglass=false;
+  game.cast(spell,charge);acted=true;
+  return true;
+ });
+ ok(invocations===1,'NATIVE_TURN_NOT_EXECUTED');
+ if(!acted){
+  ok(same(s,before),'NATIVE_FAILED_PAYMENT_MUTATED');
+  return c.freeze({effectId:row.id,status:'insufficient-resources',catalogRevision:c.revision,quote});
+ }
+ const restored=JSON.parse(JSON.stringify(s));ok(game.persistValid(restored),'INVALID_NATIVE_PREVIEW_SAVE');
+ return c.freeze({effectId:row.id,status:'turn-preview',catalogRevision:c.revision,quote,paid,charge,
+  roundBefore:round,roundAfter:restored.combat?.round??null,combatEnded:!restored.combat,
+  stateDigest:c.hash(restored),personalRankMapping:null});
+}
+module.exports={describe,modifiers,inspectExisting,preview,previewTurn};
