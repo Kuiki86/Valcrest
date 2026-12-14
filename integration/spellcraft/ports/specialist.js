@@ -80,7 +80,7 @@ function invoke(snapshot,binding,action,environment,personal=false){
  const state=structuredClone(snapshot);
  const source=snapshot.actors[actorId];
  if(personal){
-  ok((['prepare','begin'].includes(spec.trigger)||['perception_engine','acoustic_engine','animal_speech'].includes(spec.engine))&&spec.parent===entry.id&&int(binding.mastery,rank,4)&&
+  ok((['prepare','begin'].includes(spec.trigger)||['perception_engine','acoustic_engine','animal_speech','signal_fusion_engine'].includes(spec.engine))&&spec.parent===entry.id&&int(binding.mastery,rank,4)&&
    id(binding.discoveryId)&&id(binding.profileId)&&int(binding.discoveryRevision),'INVALID_PERSONAL_LIFECYCLE');
   // Lend exactly the host-proven rank on the isolated copy. No new unlock or XP.
   const actor=state.actors[actorId];
@@ -104,7 +104,16 @@ function invoke(snapshot,binding,action,environment,personal=false){
   actor.learnedFusions=structuredClone(source.learnedFusions);
   const perception=spec.engine==='perception_engine',acoustic=spec.engine==='acoustic_engine';
   const key=require('./revocation').originKey({...binding,ownerId:actorId});
-  if(spec.engine==='animal_speech'){
+  if(spec.engine==='signal_fusion_engine'){
+   const instance=result.state.signalFusions?.['signal-'+action.requestId];
+   if(result.receipt.applied===false){
+    ok(spec.operation==='tag'&&!instance,'MISSING_LIFECYCLE_INSTANCE');
+   }else{
+    ok(instance?.ownerId===actorId&&instance.spellId===entry.id&&result.receipt.applied===true,'MISSING_LIFECYCLE_INSTANCE');
+    ok(!Object.values(snapshot.signalFusions??{}).some(e=>e.ownerId===actorId&&e.spellId===entry.id),'SIGNAL_OVERLAP_REVIEW');
+    instance.originKey=key;
+   }
+  }else if(spec.engine==='animal_speech'){
    const speech=actor.animalSpeech;
    ok(speech?.castId===action.requestId,'MISSING_LIFECYCLE_INSTANCE');
    ok(!snapshot.actors[actorId].animalSpeech||snapshot.actors[actorId].animalSpeech.endsAt<=args.minute,'SPEECH_OVERLAP_REVIEW');
