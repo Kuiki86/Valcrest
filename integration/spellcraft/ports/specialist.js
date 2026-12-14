@@ -80,11 +80,12 @@ function invoke(snapshot,binding,action,environment,personal=false){
  const state=structuredClone(snapshot);
  const source=snapshot.actors[actorId];
  if(personal){
-  ok((['prepare','begin'].includes(spec.trigger)||['perception_engine','acoustic_engine','animal_speech','signal_fusion_engine','illusion_engine','rune_permission'].includes(spec.engine))&&(spec.parent===entry.id||entry.id==='V-024')&&int(binding.mastery,rank,4)&&
+  ok((['prepare','begin'].includes(spec.trigger)||['perception_engine','acoustic_engine','animal_speech','signal_fusion_engine','illusion_engine','rune_permission','fusion_effects'].includes(spec.engine))&&(spec.parent===entry.id||entry.id==='V-024')&&int(binding.mastery,rank,4)&&
    id(binding.discoveryId)&&id(binding.profileId)&&int(binding.discoveryRevision),'INVALID_PERSONAL_LIFECYCLE');
   // Lend exactly the host-proven rank on the isolated copy. No new unlock or XP.
   const actor=state.actors[actorId];
   if(spec.engine==='rune_permission')ok(args.hostCheck?.mineId==null,'PERSONAL_MINE_REVIEW');
+  if(spec.engine==='fusion_effects')ok(spec.target==='aura','INVALID_PERSONAL_LIFECYCLE');
   if(entry.id==='V-024'){
    ok(rank>=2&&int(source.progress.coreMastery?.[spec.parent],rank,5),'VEIL_PARENT_MASTERY_REQUIRED');
   }else if(['perception_engine','acoustic_engine','animal_speech','illusion_engine','rune_permission'].includes(spec.engine)&&entry.kind==='core'){
@@ -107,7 +108,11 @@ function invoke(snapshot,binding,action,environment,personal=false){
   actor.learnedFusions=structuredClone(source.learnedFusions);
   const perception=spec.engine==='perception_engine',acoustic=spec.engine==='acoustic_engine';
   const key=require('./revocation').originKey({...binding,ownerId:actorId});
-  if(spec.engine==='rune_permission'){
+  if(spec.engine==='fusion_effects'){
+   const instance=result.state.fusionAuras?.['aura-'+action.requestId];
+   ok(instance?.ownerId===actorId&&instance.spellId===entry.id,'MISSING_LIFECYCLE_INSTANCE');
+   instance.originKey=key;
+  }else if(spec.engine==='rune_permission'){
    const store=spec.operation==='ward'?'wardRunes':'sealRunes';
    const instance=result.state[store]?.['rune-'+action.requestId];
    ok(instance?.ownerId===actorId&&instance.objectId===args.objectId,'MISSING_LIFECYCLE_INSTANCE');
