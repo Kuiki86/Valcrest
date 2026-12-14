@@ -57,3 +57,7 @@ Stasis, Gravitationsfeld und Polaritätsfeld I–IV isoliert geprüft; 36/65 Pro
 ## Fortschreibung W13n – Vitalität und Stärkung (14.12.2026)
 
 52/65 Profile mit isolierten Nachweisen unterschiedlicher Prüftiefe, 13 verbleibend. Lokal 28/28 neue Rangfälle, 87/87 zusammen mit W13m, zusätzlich 30/30 Vitalität und 8/8 Stärkung. Zwei neue Test-/Helperdateien und beide verwendeten Engine-Dateien SHA-identisch zum Branch. Kumulative Branch-Regression und nun 24 neue D04-Hostfälle aus W13m/n noch offen; keine native Freigabe. Entscheidung 40: bestehende Verstärkung nicht persönlich überschreiben, Herkunft ausschließlich über gebundene Quelle, Originalregeln erhalten. Nächstes Paket Nullzone/Bann/Barriere/Impuls, danach Befehle und Leichenmagie.
+
+## Fortschreibung W13o – Bannmagie und Kraftfelder (14.12.2026)
+
+Vier weitere Profile I–IV im isolierten Aufbau geprüft; 56/65 mit isolierten Nachweisen unterschiedlicher Prüftiefe, neun verbleibend. Lokal 16/16 neue Rangfälle; 34/34 Cast, 24/24 Effect, 8/8 Impuls-Testgruppen auf Basis des Quellpakets 1.7.27 mit isoliertem Patch. Drei Engine-Dateien und zwei neue Dateien SHA-identisch zum Branch. Katalog-Digest erfasst jetzt alle drei ausgelagerten Lebenszyklusadapter; Discovery-Sollwerte erst beim gemeinsamen Integrationslauf aktualisieren. Entscheidung 41. Kumulative Branch-Regression sowie insgesamt 40 zusätzliche D04-Hostfälle aus W13m–o noch ausstehend. Keine native Freigabe. Nächste Familie: Imperativer Impuls, Stimme der Autorität, Seuchenfluch; danach sechs Leichenprofile.
