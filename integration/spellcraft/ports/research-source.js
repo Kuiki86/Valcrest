@@ -16,10 +16,12 @@ function projectCatalog(installation){
   Array.isArray(installation.trials)&&installation.trials.length<=Object.keys(models).length,'RESEARCH_INSTALLATION');
  const installed=new Map();
  for(const x of installation.trials){
+  ok(x&&typeof x==='object','RESEARCH_TRIAL_INSTALLATION');
   ok(Object.hasOwn(models,x?.taskId)&&x.trial===models[x.taskId].trial&&x.verified===true&&
    !installed.has(x.taskId),'RESEARCH_TRIAL_INSTALLATION');
   installed.set(x.taskId,x.trial);
  }
+ ok([...installed.keys()].every(id=>d.tasks.some(t=>t.id===id)),'RESEARCH_UNKNOWN_TASK');
  const entries=d.tasks.map(t=>{
   const model=Object.hasOwn(models,t.id)?models[t.id]:null;
   const effectIds=[...new Set([...t.relatedEffectIds,...(model?.comparators??[])])];
@@ -37,6 +39,7 @@ function projectCatalog(installation){
 function createResearchSource({readInstallation,allocateTrial}){
  ok(typeof readInstallation==='function'&&typeof allocateTrial==='function','RESEARCH_SOURCE_PORTS');
  async function catalog(context){
+  context=structuredClone(context);
   ok(context?.verified===true&&id(context.ownerId)&&id(context.runId)&&int(context.epoch)&&
    context.catalogRevision===c.revision,'RESEARCH_SOURCE_CONTEXT');
   const installation=await readInstallation({actorId:context.ownerId,runId:context.runId,epoch:context.epoch});
