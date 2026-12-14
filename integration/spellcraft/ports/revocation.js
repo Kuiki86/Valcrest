@@ -31,6 +31,12 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
     add(a.reaction.originKey,'reaction',[actor,a.reaction.id],1);
    }
   }
+  for(const [store,kind] of [[s.temporal?.active,'stasis'],[s.gravityFields,'gravityField'],[s.magneticFields,'magneticField']]){
+   for(const e of Object.values(store??{})){
+    if(e.originKey===key)ok(e.ownerId===ownerId,'FIELD_ORIGIN_OWNER_MISMATCH');
+    add(e.originKey,kind,e.id,e.remaining);
+   }
+  }
   for(const e of Object.values(s.fusionAuras??{})){
    if(e.originKey===key)ok(e.ownerId===ownerId,'AURA_ORIGIN_OWNER_MISMATCH');
    add(e.originKey,'fusionAura',e.id,e.remaining);
@@ -95,6 +101,9 @@ function terminate(s,key,requestId){
    const source=instance.kind==='transformation'?next.transformations[instance.ownerId]:
     instance.kind==='controlledConstruct'?next.controlledConstructs[instance.instanceId]:
     instance.kind==='astral'?next.astral[instance.instanceId]:
+    instance.kind==='stasis'?next.temporal.active[instance.instanceId]:
+    instance.kind==='gravityField'?next.gravityFields[instance.instanceId]:
+    instance.kind==='magneticField'?next.magneticFields[instance.instanceId]:
     instance.kind==='imperative'?next.imperatives[instance.recipientId]:
     instance.kind==='animalSpeech'?actor?.animalSpeech:
     instance.kind==='signalFusion'?next.signalFusions[instance.instanceId]:
