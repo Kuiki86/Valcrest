@@ -61,3 +61,9 @@ Abhängigkeit T6; explizite Freigabe vor Main-Merge und Aktivierung. #142/#143 D
 
 ## Arbeitsweise
 Je Welle actual diff, tatsächliche Testergebnisse, betroffene PR/Commits, verbleibende Gate-Lücken und Entscheidungen im bestehenden Protokoll festhalten. Keine neue grundlegende Spielentscheidung ohne Rückfrage. Rein technische Fehlerbehebung selbstständig. Startpunkt nach T0: T1, Audit des bestehenden nativen Save- und Transaktionswegs und konkrete Implementierung fehlender Cast-/Revoke-/Workshop-Verträge, soweit die vorhandene Hostumgebung dies ermöglicht.
+
+## Fortschritt T1a · Entscheidung 49
+
+**T1a: implementiert und auf exaktem Code-Stand 4752978e getestet**. Gemeinsamer nativer Auth-/CAS-/Reload-Vertrag, vorhandener Progressionsweg und D04 außerhalb des Kampfes ohne verifizierte laufende Effekte. Sechs zusätzliche gemeinsame native Ledger-Verträge, [CI 49305597631](https://github.com/Kuiki86/Valcrest/actions/runs/49305597631) beide Jobs grün, 55/55 gemeinsame Verträge, übrige Suite unverändert. Tests mit injiziertem CAS und World-Inventarport.
+
+**T1 Produktions-Gate weiterhin offen:** aktueller browserbasierter Save-Pfad weist keinen serverseitigen geräteübergreifenden atomaren CAS nach. Keine automatische neue Infrastruktur. Nächste technische Pakete T1b (bestehenden nativen Scope/aktiven Effektpfad abbilden) und T1c (gemeinsame Werkstatt-Transaktion) auf vorhandenem Vertrag; Backend-/Hostingentscheidung getrennt vom Nutzer freigeben lassen. T2–T7 weiterhin offen bzw. teilimplementiert, keine Phase-1-Fertigmeldung. Arcane Research 2.0 nicht begonnen.
