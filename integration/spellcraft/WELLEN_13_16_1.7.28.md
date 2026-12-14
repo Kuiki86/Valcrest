@@ -29,3 +29,7 @@ Entscheidung 32 dokumentiert die bewusst konservativen Grenzen. Katalog bleibt l
 ## Fortschreibung W13f–g (14.12.2026)
 
 Tiersprache und die neun Signal-/Ortungsfusionen besitzen isolierte persönliche Rangprüfungen I–IV; damit 21/65 (44 offen). 233/233 Porttests, 84/84 separate D04-Tests (40 neu). Tiergeist II bleibt Voraussetzung. Laufende Tiersprache bzw. gleichartige Signale werden nicht experimentell überschrieben. Persönliche Messwerte und bereits vorhandenes Wissen bleiben geschützt. Widerstand gegen Markierung erzeugt keinen aktiven Effekt. Siehe Entscheidung 33. Native Weltprojektion, echte Host-/Discovery-Gesamtprüfung und persönliche Freigabe bleiben offen. Nächste Familie: Illusion.
+
+## Fortschreibung W13h (14.12.2026)
+
+Trugzwilling und Sphärentrug I–IV, Schleier II–IV sowie korrekte Sperre I; 24/65 Vorschauprofile besitzen isolierte persönliche Lebenszyklusnachweise (41 offen). 245/245 Porttests, separat 96/96 D04-Tests mit zwei unveränderten Discovery-Modulen. Herkunftsgenaue Beendigung, unabhängige Szenen bleiben erhalten, keine Elternkern-Leihe für Schleier. Entscheidung 34. Weiter mit Runen/Siegeln; W14–16 unverändert. Keine Freigabe und kein nativer Gesamtprüflauf.
