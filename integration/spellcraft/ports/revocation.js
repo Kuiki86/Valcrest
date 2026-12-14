@@ -22,6 +22,7 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
   }
   for(const [actor,a] of Object.entries(s.actors)){
    if(a.elementShield)add(a.elementShield.originKey,'shield',[actor,a.elementShield.id],a.elementShield.remaining);
+   if(a.animalSpeech)add(a.animalSpeech.originKey,'animalSpeech',[actor,a.animalSpeech.castId],a.animalSpeech.endsAt-a.animalSpeechMinute);
    if(a.reaction){
     if(a.reaction.originKey===key)ok(actor===ownerId,'REACTION_ORIGIN_OWNER_MISMATCH');
     add(a.reaction.originKey,'reaction',[actor,a.reaction.id],1);
@@ -71,6 +72,7 @@ function terminate(s,key,requestId){
     instance.kind==='controlledConstruct'?next.controlledConstructs[instance.instanceId]:
     instance.kind==='astral'?next.astral[instance.instanceId]:
     instance.kind==='imperative'?next.imperatives[instance.recipientId]:
+    instance.kind==='animalSpeech'?actor?.animalSpeech:
     instance.kind==='reaction'?actor?.reaction:
     instance.kind==='perception'?next.perceptionEffects[instance.instanceId]:
     instance.kind==='silenceField'?next.silenceFields[instance.instanceId]:null;
