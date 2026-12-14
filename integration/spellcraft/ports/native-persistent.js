@@ -5,6 +5,7 @@
 const {isDeepStrictEqual:same}=require('node:util');
 const {ok,id,int}=require('../valcrest_spellcraft_work/modular_transaction');
 const {hash}=require('./catalog');
+const ritual=require('./revocation');
 const slots=['combat','suspendedCombat'];
 const stores=['persist','queue','traps'];
 const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition'};
@@ -398,11 +399,20 @@ function observeExclusive(before,after,{slot='combat',instanceId,kind}){
  n.spellcraftExclusive=next;
  return {status:!clean?'review-required':now.amount===0?'expired':'active'};
 }
+// Optional existing treatment-engine snapshot in the same native save. No
+// new storage key, clock or duplicate treatment implementation. Host must
+// attest that this is the complete, current world snapshot (not a mirror).
+function worldInventory(save,scope){
+ const world=save.spellcraft?.treatmentWorld;
+ if(world===undefined)return [];
+ ok(world!==null,'NATIVE_WORLD_SNAPSHOT');
+ return ritual.ritualInventory(world,scope);
+}
 function inventory(save,scope){
  validScope(scope);
- return all(save).filter(x=>matches(x.origin,scope)).map(x=>({...scopeOf(scope),origin:'experimental',active:true,
+ return [...all(save).filter(x=>matches(x.origin,scope)).map(x=>({...scopeOf(scope),origin:'experimental',active:true,
   // Traps have no native round limit. Existing D04 review policy applies.
-  bounded:!['traps','shield'].includes(x.store)&&x.origin.conditionId!=='diseased'&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'}));
+  bounded:!['traps','shield'].includes(x.store)&&x.origin.conditionId!=='diseased'&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'})),...worldInventory(save,scope)];
 }
 // Exact pending native rows only. Secondary effects created by execution, shared
 // statuses, shields, and world effects still require their own host projection.
@@ -427,6 +437,11 @@ function project(save,plan){
    c.spellcraftExclusive=c.spellcraftExclusive.filter(r=>!ids.has(r.tag.instanceId));
   }
  }
+ for(const action of actions.filter(a=>a.engineId==='ritual')){
+  const world=next.spellcraft.treatmentWorld;
+  const result=ritual.stageRitualTermination(world,plan,action,hash(['native-ritual-end',plan.decisionId,action.instanceId,plan.saveRevision]).slice(0,48),world.revision);
+  next.spellcraft.treatmentWorld=result.state;
+ }
  ok(inventory(next,plan).length===0,'NATIVE_CLEANUP_INCOMPLETE');
  return {save:next,results:actions.map(a=>({instanceId:a.instanceId,engineId:a.engineId,operationId:a.operationId,status:'terminated'}))};
 }
@@ -442,6 +457,8 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  function requireCoverage(base,binding){
   const coverage=readCoverage(clone(base),clone(binding));
   const active=all(base).filter(x=>matches(x.origin,binding));
+  const world=worldInventory(base,binding);
+  ok((base.spellcraft?.treatmentWorld===undefined&&world.length===0)||coverage?.nativeTreatmentWorld===true,'NATIVE_WORLD_COVERAGE_REQUIRED');
   const extended=active.some(x=>x.store!=='persist'),exclusive=active.some(x=>['shield','condition'].includes(x.store)),mixed=active.some(x=>x.shared);
   ok(coverage?.verified===true&&coverage.complete===true&&
    (coverage.nativeSharedOnly===true||(!mixed&&(coverage.nativeExclusiveOnly===true||(!exclusive&&(coverage.nativeDeferredOnly===true||(!extended&&coverage.nativePersistentOnly===true))))))&&

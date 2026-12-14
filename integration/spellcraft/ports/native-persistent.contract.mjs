@@ -624,3 +624,46 @@ test('native fear preserves official oath marker and refuses destructive depende
  const r=mixed(g,'exploit').api.transact(request(g));A.equal(r.receipt.paused,true);A.equal(e.rc11OathFear,1);
  A.equal(e.cond.feared,3);
 });
+
+function ritualFixture(effectId){
+ const x=fixture(),{s}=x;
+ const t=require('../valcrest_spellcraft_work/treatment_engine'),c=catalog;
+ const actor=()=>({mana:100,herbs:8,living:true,learnedFusions:[],progress:{coreMastery:{'004':5,heiligeslicht:5,natur_heilung:5},fusionMastery:{},characterLevel:20},harmony:50});
+ const w={mode:'world',revision:0,minute:100,actors:{hero:actor(),other:actor()},conditions:{wound:{id:'wound',targetId:'hero',kind:'injury',original:4,remaining:4}},curses:{hex:{id:'hex',targetId:'sword',active:true,known:true,removable:true,protected:false,quest:false,boss:false,kind:'item',strength:2}},rituals:{},receipts:{},cooldowns:{},events:[]};
+ const entry=c.spellSnapshot().entries.find(e=>e.id===effectId);
+ const binding={actorId:'hero',effectId,rank:2,mastery:2,catalogRevision:c.revision,profile:entry.draft.profile,discoveryId:scope.discoveryId,profileId:scope.profileId,discoveryRevision:scope.discoveryRevision};
+ const action={actorId:'hero',effectId,rank:2,requestId:'ritual',revision:0,authorized:true,inputs:{instanceId:effectId===t.HEAL?'wound':'hex',hostCheck:{authorized:true,touch:true,accessible:true,concentration:true,diagnosed:true}}};
+ const result=require('./specialist').stagePersonalLifecycle(w,binding,action);
+ s.spellcraft.treatmentWorld=cp(result.state);
+ return x;
+}
+function worldCovered(g,reason){
+ return connect(g,reason,{readCoverage:(s,b)=>({verified:true,complete:true,nativeSharedOnly:true,nativeTreatmentWorld:true,binding:b})});
+}
+for(const effectId of ['pair:004:heiligeslicht','pair:heiligeslicht:natur_heilung'])for(const reason of ['balance','exploit'])test('same-save ritual '+effectId+' '+reason+' via original treatment engine and native tx',()=>{
+ const x=ritualFixture(effectId);x.s.combat=null;
+ const g=reload(x.s),s=g.S(),before=cp(s),q=request(g),a=worldCovered(g,reason);
+ A.throws(()=>mixed(g,reason).api.transact(q),/NATIVE_WORLD_COVERAGE_REQUIRED/);
+ A.deepEqual(s,before);
+ const result=a.api.transact(q),w=s.spellcraft.treatmentWorld,b=before.spellcraft.treatmentWorld;
+ A.equal(w.rituals.ritual.state,reason==='exploit'?'interrupted':'running');
+ A.equal(result.receipt.ended,reason==='exploit'?1:0);
+ A.deepEqual(w.actors,b.actors);A.deepEqual(w.conditions,b.conditions);A.deepEqual(w.curses,b.curses);A.deepEqual(w.cooldowns,b.cooldowns);
+ A.deepEqual(s.hero,before.hero);A.equal(s.persist.revision,before.persist.revision+1);
+ A.equal(w.revision,b.revision+(reason==='exploit'?1:0));
+ A.ok(worldCovered(reload(s),reason).api.transact(q).replayed);
+});
+test('native combat and running ritual cleanup share one ledger transaction and preserve foreign ritual',()=>{
+ const x=ritualFixture('pair:004:heiligeslicht'),w=x.s.spellcraft.treatmentWorld;
+ const foreign=cp(w.rituals.ritual);foreign.id='foreign';foreign.actorId='other';delete foreign.originKey;
+ w.rituals.foreign=foreign;
+ const g=reload(x.s),q=request(g),before=cp(g.S()),r=worldCovered(g,'exploit').api.transact(q);
+ A.equal(r.receipt.ended,2);A.equal(g.S().persist.revision,before.persist.revision+1);
+ A.equal(g.S().spellcraft.treatmentWorld.rituals.ritual.state,'interrupted');
+ A.deepEqual(g.S().spellcraft.treatmentWorld.rituals.foreign,foreign);
+ A.equal(port.inventory(g.S(),scope).length,0);
+});
+test('native malformed world snapshot cannot be read as no effects',()=>{
+ const x=fixture();x.s.spellcraft.treatmentWorld={rituals:{}};
+ const b=cp(x.s);A.throws(()=>worldCovered(x.g,'exploit').api.transact(request(x.g)),/INVALID_WORLD/);A.deepEqual(x.s,b);
+});
