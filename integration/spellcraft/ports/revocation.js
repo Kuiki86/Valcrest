@@ -31,6 +31,14 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
    if(e.originKey===key)ok(e.ownerId===ownerId,'PERCEPTION_ORIGIN_OWNER_MISMATCH');
    add(e.originKey,'perception',e.id,e.remaining);
   }
+  for(const e of Object.values(s.silenceFields??{})){
+   if(e.originKey===key)ok(e.ownerId===ownerId,'ACOUSTIC_ORIGIN_OWNER_MISMATCH');
+   add(e.originKey,'silenceField',e.id,e.remaining);
+  }
+  for(const [target,e] of Object.entries(s.acousticStatuses??{})){
+   if(e.originKey===key)ok(e.sourceId===ownerId,'ACOUSTIC_ORIGIN_OWNER_MISMATCH');
+   add(e.originKey,'acousticStatus',[target,e.castId],e.remaining);
+  }
   for(const [store,kind] of [['transformations','transformation'],['controlledConstructs','controlledConstruct'],['astral','astral'],['imperatives','imperative'],['sealRunes','seal']]){
    for(const e of Object.values(s[store]??{}))add(e.originKey,kind,e.id,kind==='imperative'?1:e.remaining);
   }
@@ -64,7 +72,8 @@ function terminate(s,key,requestId){
     instance.kind==='astral'?next.astral[instance.instanceId]:
     instance.kind==='imperative'?next.imperatives[instance.recipientId]:
     instance.kind==='reaction'?actor?.reaction:
-    instance.kind==='perception'?next.perceptionEffects[instance.instanceId]:null;
+    instance.kind==='perception'?next.perceptionEffects[instance.instanceId]:
+    instance.kind==='silenceField'?next.silenceFields[instance.instanceId]:null;
    if(source?.originKey===key){
     life.end(next,instance,'revoked',emit);ended++;
    }else if(instance.kind==='strengthening'&&next.strengthening[instance.recipientId]?.originKey===key){
@@ -74,6 +83,10 @@ function terminate(s,key,requestId){
    }else if(instance.kind==='shield'&&actor?.elementShield?.originKey===key){
     life.end(next,instance,'revoked',emit);ended++;
    }
+  }
+  for(const [target,e] of Object.entries(next.acousticStatuses??{})){
+   if(e.originKey!==key)continue;
+   require('../valcrest_spellcraft_work/acoustic_engine').clearStatus(next,target,'revoked',emit);ended++;
   }
   ended+=require('../valcrest_spellcraft_work/fusion_structure').withdraw(next,key);
   for(const [target,rows] of Object.entries(next.creatureStatuses??{})){
