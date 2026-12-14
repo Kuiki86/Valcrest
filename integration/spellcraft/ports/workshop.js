@@ -6,9 +6,10 @@ const {researchEvidence}=require('./host');
 const {revision}=require('./catalog');
 const trials=require('../Valcrest_Research_1.5/electrica/trials');
 function createWorkshop({discovery,authenticate,load,resolveTrial,commitLaunch}){
+ ok(typeof discovery?.createResearchLaunchService==='function'&&[authenticate,load,resolveTrial,commitLaunch].every(f=>typeof f==='function'),'WORKSHOP_LAUNCH_PORTS');
  const launch=discovery.createResearchLaunchService({authenticate,load,launchExisting:async(session,binding)=>{
   const actor=await authenticate(session);
-  ok(actor?.actorId===binding.actorId&&binding.catalogRevision===revision,'WORKSHOP_AUTH');
+  ok(id(actor?.actorId)&&actor.actorId===binding.actorId&&binding.catalogRevision===revision,'WORKSHOP_AUTH');
   const current=await load(actor,{...binding,expectedRunId:binding.runId});
   const request=Object.fromEntries(['requestId','discoveryId','assignmentId','planId','expectedSaveRevision'].map(k=>[k,binding[k]]));
   request.expectedRunId=binding.runId;
