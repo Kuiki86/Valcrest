@@ -8,7 +8,7 @@ const {hash}=require('./catalog');
 const ritual=require('./revocation');
 const slots=['combat','suspendedCombat'];
 const stores=['persist','queue','traps'];
-const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition',nativeSlot:'nativeSlot',decoy:'nativeDecoy',heroCondition:'nativeHeroCondition'};
+const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition',nativeSlot:'nativeSlot',decoy:'nativeDecoy',heroCondition:'nativeHeroCondition',arenaEffect:'nativeArenaEffect'};
 // Only simple native enemy countdown states; DOT stacks, control protection,
 // oath/wet/frozen interactions and world disease require their own projection.
 const dotConditions=['bleeding','poisoned','burning'];
@@ -33,7 +33,7 @@ function list(s,slot,store='persist'){
 function instanceId(tag,store){
  const parts=[tag.runId,...scopeKeys.map(k=>tag[k]),tag.requestId];
  // Existing persist-only tags remain valid; new tags are bound to store/index.
- return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal,...(store==='condition'?[tag.targetId,tag.conditionId]:['nativeSlot','heroCondition'].includes(store)?[tag.field]:[])]);
+ return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal,...(store==='condition'?[tag.targetId,tag.conditionId]:['nativeSlot','heroCondition','arenaEffect'].includes(store)?[tag.field]:[])]);
 }
 function validateTag(tag,runId,store){
  validScope(tag);
@@ -478,6 +478,110 @@ function removeHeroConditions(save,ids){
  }
  save.spellcraft.heroConditions=kept;
 }
+// Existing environmental reaction engine owns geometry and actual material
+// transformations. Track only temporary zone durations and magical walls.
+// No rollback of burnt HP, destroyed objects, thawing or moved characters.
+const zoneTypes=['fire','wet','ice','steam','smoke','electric','arcaneDischarge','shards','oil'];
+function arenaRows(c){
+ if(c==null||c.spellcraftArena===undefined)return [];
+ ok(Array.isArray(c.spellcraftArena),'NATIVE_ARENA_SHAPE');return c.spellcraftArena;
+}
+function arenaKey(l){
+ ok(l&&['zone','object'].includes(l.kind),'NATIVE_ARENA_LOCATION');
+ if(l.kind==='zone'){
+  ok(zoneTypes.includes(l.type)&&int(l.x)&&int(l.y),'NATIVE_ARENA_LOCATION');
+  return JSON.stringify(['zone',l.type,l.x,l.y]);
+ }
+ ok(typeof l.id==='string'&&l.id.length>0&&l.id.length<=100,'NATIVE_ARENA_LOCATION');
+ return JSON.stringify(['object',l.id]);
+}
+function arenaValue(c,l){
+ arenaKey(l);const a=c?.g?.combat2;
+ ok(a&&Array.isArray(a.objects)&&Array.isArray(a.zones),'NATIVE_ARENA_SHAPE');
+ const rows=l.kind==='zone'?a.zones.filter(z=>z.type===l.type&&z.x===l.x&&z.y===l.y):a.objects.filter(o=>o.instanceId===l.id);
+ ok(rows.length<=1,'NATIVE_ARENA_LOCATION');
+ if(!rows.length)return null;
+ const r=rows[0];ok(int(r.duration,1),'NATIVE_ARENA_DURATION');
+ if(l.kind==='object')ok(r.temporary===true&&r.objectId==='rock'&&int(r.hp)&&int(r.x)&&int(r.y),'NATIVE_ARENA_TEMPORARY_ONLY');
+ return clone(r);
+}
+function validateArena(c,g,runId){
+ const l=g?.location,key=arenaKey(l),current=arenaValue(c,l);
+ ok(current&&same(g.current,current)&&Array.isArray(g.parts)&&g.parts.length>0&&
+  g.parts.every(p=>p&&(p.tag===null||p.tag&&typeof p.tag==='object')&&int(p.duration,1))&&
+  Math.max(...g.parts.map(p=>p.duration))===current.duration,'NATIVE_ARENA_UNOBSERVED');
+ const tags=g.parts.filter(p=>p.tag).map(p=>p.tag);
+ ok(tags.length&&new Set(tags.map(t=>t.instanceId)).size===tags.length,'NATIVE_ARENA_ORIGIN');
+ for(const t of tags){validateTag(t,runId,'arenaEffect');ok(t.field===key&&t.ordinal===0,'NATIVE_ARENA_ORIGIN');}
+ if(l.kind==='object')ok(g.parts.length===1&&tags.length===1,'NATIVE_ARENA_TEMPORARY_ONLY');
+ return tags;
+}
+function observeArenaEffect(before,after,location,{kind,amount,scope=null,requestId,slot='combat'}={}){
+ const key=arenaKey(location);
+ ok(slots.includes(slot)&&['max','create','tick','clear'].includes(kind),'NATIVE_ARENA_OPERATION');
+ const c=before[slot],n=after[slot],runId=before.persist?.run_id;
+ ok(c&&n&&runId===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
+  same(arenaRows(c),arenaRows(n))&&same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_ARENA_CONTEXT');
+ const old=arenaValue(c,location),now=arenaValue(n,location),known=all(before),groups=clone(arenaRows(c));
+ const idx=groups.findIndex(g=>arenaKey(g.location)===key);
+ let parts=idx>=0?groups[idx].parts:old?[{tag:null,duration:old.duration}]:[],tag=null;
+ if(kind==='max'||kind==='create'){
+  ok(int(amount,1)&&now&&now.duration===Math.max(old?.duration??0,amount)&&
+   (location.kind==='zone'?kind==='max':kind==='create'&&!old&&now.duration===amount&&scope!==null),'NATIVE_ARENA_OPERATION');
+  if(scope){
+   validScope(scope);ok(id(requestId)&&slot==='combat'&&c.round===n.round,'NATIVE_ARENA_CONTEXT');
+   const a=before.spellcraft?.experimental?.[scope.discoveryId],b=after.spellcraft?.experimental?.[scope.discoveryId];
+   ok(a&&!a.revocation&&matches({...a,discoveryId:scope.discoveryId},scope)&&b&&!b.revocation&&
+    matches({...b,discoveryId:scope.discoveryId},scope),'PERSONAL_ACCESS_REVOKED');
+   tag={...scopeOf(scope),runId,requestId,store:'arenaEffect',field:key,ordinal:0};
+   tag.instanceId=instanceId(tag,tag.store);ok(!known.some(r=>r.origin.instanceId===tag.instanceId),'NATIVE_EFFECT_DUPLICATE');
+  }
+  parts.push({tag,duration:amount});
+ }else{
+  ok(scope===null&&old,'NATIVE_ARENA_OPERATION');
+  if(kind==='clear'){ok(!now,'NATIVE_ARENA_OPERATION');parts=[];}
+  else{
+   ok(int(amount,1)&&(now?.duration??0)===Math.max(0,old.duration-amount),'NATIVE_ARENA_OPERATION');
+   // Wall HP may be reduced by the native environment, never increased by a
+   // countdown or restored by D04. All other physical fields stay native.
+   if(location.kind==='object'&&now)ok(now.hp<=old.hp&&same({...now,hp:0,duration:0},{...old,hp:0,duration:0}),'NATIVE_ARENA_OPERATION');
+   parts=parts.map(p=>({...p,duration:p.duration-amount})).filter(p=>p.duration>0);
+  }
+ }
+ if(idx>=0)groups.splice(idx,1);
+ if(parts.some(p=>p.tag))groups.push({location:clone(location),parts,current:now});
+ const staged=clone(after);staged[slot].spellcraftArena=groups;all(staged);
+ n.spellcraftArena=clone(groups);return clone(tag);
+}
+function removeArena(c,ids){
+ if(c.spellcraftArena===undefined)return;
+ const kept=[],a=c.g?.combat2;let geometry=false;
+ for(const g of arenaRows(c)){
+  const chosen=p=>!!p.tag&&ids.has(p.tag.instanceId);
+  if(!g.parts.some(chosen)){kept.push(g);continue;}
+  const l=g.location,old=arenaValue(c,l);
+  g.parts=g.parts.filter(p=>!chosen(p));const duration=Math.max(0,...g.parts.map(p=>p.duration));
+  if(l.kind==='object'){
+   ok(!duration,'NATIVE_ARENA_TEMPORARY_ONLY');
+   // Never remove a nonmagical original object or rewind a physical change.
+   a.objects=a.objects.filter(o=>o.instanceId!==l.id);geometry=true;
+  }else{
+   // Burning objects can independently regenerate fire/smoke; their physical
+   // transformations are not proven by a temporary-zone duration tag.
+   if(!duration&&['fire','smoke'].includes(l.type)&&a.objects.some(o=>o.x===l.x&&o.y===l.y&&o.state==='burning'&&o.hp!==0))
+    throw Error('NATIVE_SHARED_ALLOCATION_REVIEW');
+   const i=a.zones.findIndex(z=>z.type===l.type&&z.x===l.x&&z.y===l.y);
+   if(duration)a.zones[i]={...old,duration};else a.zones.splice(i,1);
+  }
+  if(g.parts.some(p=>p.tag)){g.current=arenaValue(c,l);kept.push(g);}
+ }
+ c.spellcraftArena=kept;
+ if(geometry){
+  // Use the original global environment terrain projection.
+  const E=require('../../../data/combat-environment.js');
+  a.terrain=E.terrain(a.objects);c.g.t=clone(a.terrain);
+ }
+}
 function all(s){
  const out=[],seen=new Set(),runId=s.persist?.run_id;
  ok(typeof runId==='string'&&runId.length>0,'NATIVE_RUN_REQUIRED');
@@ -495,6 +599,12 @@ function all(s){
    const p=validateExclusive(c,row,runId),key=locator(p);
    ok(!seen.has(p.instanceId)&&!locs.has(key),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);locs.add(key);
    out.push({slot,store:p.store,row,origin:p});
+  }
+  for(const group of arenaRows(c)){
+   const key='arena:'+arenaKey(group.location);ok(!locs.has(key),'NATIVE_EFFECT_PROVENANCE');locs.add(key);
+   for(const p of validateArena(c,group,runId)){
+    ok(!seen.has(p.instanceId),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);out.push({slot,store:'arenaEffect',row:group,origin:p});
+   }
   }
   for(const p of validateDecoys(c,runId)){
    ok(!seen.has(p.instanceId),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);out.push({slot,store:'decoy',origin:p});
@@ -683,7 +793,7 @@ function project(save,plan){
  const next=clone(save),ids=new Set(actions.map(a=>a.instanceId));
  for(const slot of slots)if(next[slot]){
   const c=next[slot];for(const store of stores)c[store]=c[store].filter(e=>!ids.has(e.spellcraftOrigin?.instanceId));
-  removeShared(c,ids);removeDecoys(c,ids);
+  removeShared(c,ids);removeDecoys(c,ids);removeArena(c,ids);
   if(c.spellcraftSlots!==undefined){
    for(const r of fieldRows(c))if(ids.has(r.tag.instanceId)){
     const field=r.tag.field;c[field]=['buff','coat'].includes(field)?null:0;
@@ -724,6 +834,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   ok((base.spellcraft?.treatmentWorld===undefined&&world.length===0)||coverage?.nativeTreatmentWorld===true,'NATIVE_WORLD_COVERAGE_REQUIRED');
   ok(!active.some(x=>x.store==='nativeSlot'||x.store==='decoy')||coverage?.nativeReplacementSlots===true,'NATIVE_SLOT_COVERAGE_REQUIRED');
   ok(!active.some(x=>x.store==='heroCondition')||coverage?.nativeHeroConditions===true,'NATIVE_HERO_COVERAGE_REQUIRED');
+  ok(!active.some(x=>x.store==='arenaEffect')||coverage?.nativeArenaEffects===true,'NATIVE_ARENA_COVERAGE_REQUIRED');
   const extended=active.some(x=>x.store!=='persist'),exclusive=active.some(x=>['shield','condition'].includes(x.store)),mixed=active.some(x=>x.shared);
   ok(coverage?.verified===true&&coverage.complete===true&&
    (coverage.nativeSharedOnly===true||(!mixed&&(coverage.nativeExclusiveOnly===true||(!exclusive&&(coverage.nativeDeferredOnly===true||(!extended&&coverage.nativePersistentOnly===true))))))&&
@@ -798,7 +909,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   (next.spellcraft.portReceipts??={})[key]=receipt;
   ok(game.S()===live&&same(live,base)&&game.U()===u&&!u.busy&&!u.play&&!u.saveConflict,'STALE_NATIVE_SAVE');
   const result=game.tx('spellcraft-'+key,{kind:'spellcraft-revoke',digest},()=>{
-   for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive','spellcraftShared','spellcraftSlots','spellcraftDecoys',...nativeFields])
+   for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive','spellcraftShared','spellcraftSlots','spellcraftDecoys','spellcraftArena','g',...nativeFields])
     if(!same(next[slot][store],base[slot][store]))live[slot][store]=clone(next[slot][store]);
    if(!same(next.hero.hc,base.hero.hc))live.hero.hc=clone(next.hero.hc);
    live.spellcraft=clone(next.spellcraft);
@@ -813,4 +924,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,observeDeferredContinuation,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,observeDeferredContinuation,observeArenaEffect,inventory,project,createLocalPersistentRevocation};

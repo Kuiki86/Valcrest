@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','heroCond','heroCleanse','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','heroCond','heroCleanse','gCombat2Reaction','gCombat2Tick','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -799,4 +799,46 @@ test('native Hast revokes only pending extra action, never resets once-per-fight
  A.equal(r.receipt.ended,2);A.equal(c.haste,0);A.equal(c.hasteUsed,1);
  A.deepEqual(s.hero,before.hero);
  g.cast(sp,0);A.equal(c.haste,0);A.equal(c.hasteUsed,1);
+});
+
+function arenaFixture(){
+ const x=fixture(),{g,c}=x;
+ const E=g.window.ValcrestEnvironment;
+ const tiles=Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)}));
+ const a={tiles,objects:[E.instantiate('hay',2,2,'hay')],zones:[],terrain:{},round:0,weather:{exposed:false}};
+ a.terrain=E.terrain(a.objects);c.g.combat2=a;c.g.t=cp(a.terrain);c.g.h=[0,0];
+ for(const e of c.en){e.x=4;e.y=4;}
+ return x;
+}
+function arenaCovered(g,reason){
+ return connect(g,reason,{readCoverage:(s,b)=>({verified:true,complete:true,nativeSharedOnly:true,nativeArenaEffects:true,binding:b})});
+}
+test('native environmental wet MAX and countdown preserve official zone duration',()=>{
+ const x=arenaFixture(),{g,s,c}=x,l={kind:'zone',type:'wet',x:1,y:1};let b=cp(s);
+ g.gCombat2Reaction('wasser',[{x:1,y:1}]);
+ port.observeArenaEffect(b,s,l,{kind:'max',amount:2});
+ b=cp(s);g.gCombat2Tick();A.equal(c.g.combat2.zones[0].duration,1);
+ b=cp(s);g.gCombat2Reaction('wasser',[{x:1,y:1}]);
+ port.observeArenaEffect(b,s,l,{kind:'max',amount:2,scope,requestId:'wet'});
+ const n=reload(s),q=request(n);
+ A.throws(()=>mixed(n,'exploit').api.transact(q),/NATIVE_ARENA_COVERAGE_REQUIRED/);
+ const r=arenaCovered(n,'exploit').api.transact(q);
+ A.equal(r.receipt.ended,2);A.equal(n.C().g.combat2.zones[0].duration,1);
+});
+test('native temporary earth wall removal recomputes original terrain without destroying scenery',()=>{
+ const x=arenaFixture(),{g,s,c}=x,b=cp(s);
+ g.gCombat2Reaction('erde',[{x:1,y:1}]);
+ const o=c.g.combat2.objects.find(o=>o.temporary);A.ok(o);A.equal(c.g.t['1,1'],'deckung');
+ const l={kind:'object',id:o.instanceId};port.observeArenaEffect(b,s,l,{kind:'create',amount:o.duration,scope,requestId:'wall'});
+ const old=cp(s),r=arenaCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,2);A.equal(c.g.combat2.objects.some(o=>o.temporary),false);A.equal(c.g.t['1,1'],undefined);
+ A.deepEqual(c.g.combat2.objects,old.combat.g.combat2.objects.filter(o=>!o.temporary));
+ A.deepEqual(s.hero,old.hero);
+});
+test('native burning scenery blocks destructive zone-only cleanup',()=>{
+ const x=arenaFixture(),{g,s,c}=x,b=cp(s);
+ g.gCombat2Reaction('feuer',[{x:2,y:2}]);A.equal(c.g.combat2.objects[0].state,'burning');
+ port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:2,y:2},{kind:'max',amount:3,scope,requestId:'fire'});
+ const saved=cp(s),r=arenaCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.paused,true);A.deepEqual(c.g,saved.combat.g);A.equal(r.receipt.ended,0);
 });
