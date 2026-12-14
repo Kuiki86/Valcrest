@@ -10,11 +10,11 @@ function createWorkshop({discovery,authenticate,load,resolveTrial,commitLaunch})
  const launch=discovery.createResearchLaunchService({authenticate,load,launchExisting:async(session,binding)=>{
   const actor=await authenticate(session);
   ok(id(actor?.actorId)&&actor.actorId===binding.actorId&&binding.catalogRevision===revision,'WORKSHOP_AUTH');
-  const current=await load(actor,{...binding,expectedRunId:binding.runId});
+  const current=await load(structuredClone(actor),{...structuredClone(binding),expectedRunId:binding.runId});
   const request=Object.fromEntries(['requestId','discoveryId','assignmentId','planId','expectedSaveRevision'].map(k=>[k,binding[k]]));
   request.expectedRunId=binding.runId;
   ok(same(discovery.prepareResearchLaunch({...current,actorId:actor.actorId,request}),binding),'WORKSHOP_STALE');
-  const spec=await resolveTrial(binding);
+  const spec=await resolveTrial(structuredClone(binding));
   ok(spec?.verified===true&&spec.taskId===binding.taskId&&spec.researchCatalogRevision===binding.researchCatalogRevision&&
    ['weigh','mirror','nodeRead'].includes(spec.trial)&&int(spec.stage,0,2)&&int(spec.seed,0,4294967295),'TRIAL_UNAVAILABLE');
   // Invoke the existing workshop model. Return only the puzzle prompt, never its result.
@@ -55,7 +55,7 @@ function createSubmission({authenticate,loadAttempt,commitSubmission}){
   const q=structuredClone(input);
   ok(q&&Object.keys(q).sort().join(',')==='answer,attemptId,requestId'&&id(q.requestId)&&id(q.attemptId)&&int(q.answer,1,100),'WORKSHOP_ANSWER');
   const actor=await authenticate(session);ok(id(actor?.actorId),'WORKSHOP_AUTH');
-  const current=await loadAttempt(actor,q),a=current?.attempt;
+  const current=await loadAttempt(structuredClone(actor),structuredClone(q)),a=current?.attempt;
   // Only authenticated, current-run evidence may return a persisted receipt.
   // Replay is a read, not another attempt, charge or completion.
   if(current?.priorReceipt){
