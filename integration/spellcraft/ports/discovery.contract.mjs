@@ -731,3 +731,48 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   A.equal(impacts,5);A.equal(s.persist.ledger.length,5);
  }
 });
+
+if(process.argv[3])test('T3 existing-save D05 migration and reserve release with real native tx, save and reload',async()=>{
+ const {createLocalProgression}=await import('./local-progression.js');
+ const x=mapped(),p=prepare(x),runId='run1';
+ const discovery={...discoveryPorts,...await load('workflow'),...await load('save-adapter')};
+ Object.assign(x.discovery,{schemaVersion:1,catalogRevision:'previous',draft:{kind:'core',title:'Test',intent:'Testidee',primarySchoolId:'water',schoolKind:'magic'}});
+ const h=(await import(pathToFileURL(resolve(process.argv[3],'tests/helpers/host.cjs')))).default;
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
+ const names=['newGame','persistInit','persistValid','tx','coreXP','coreLv','coreRank','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+ function open(store){
+  const g=h.load(names,{storage:store});
+  g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();return g;
+ }
+ function adopt(g,s){const to=g.S();for(const k of Object.keys(to))delete to[k];Object.assign(to,structuredClone(s));return g;}
+ let g=open(storage),s=g.S();
+ s.persist.run_id=runId;s.persist.revision=7;
+ s.spellcraft=structuredClone(x.save.spellcraft);
+ s.discovery={schemaVersion:1,ownerId:'hero',runId,records:[x.discovery],receipts:[],proposals:[]};
+ g.U().slot=2;storage.setItem(g.lkey(2),JSON.stringify(s));g.vcSaveBaseline(g.lkey(2),true);
+ const original=structuredClone(s),q={...p.request,expectedRunId:runId};
+ let covered=false,stale=false;
+ const api=()=>createLocalProgression({game:{...g,save:g.saveOriginal},discovery,authenticate:async s=>s,readEpoch:()=>x.epoch,
+  openIsolated:base=>adopt(open(),base),readCoverage:async(base,binding)=>({verified:true,complete:covered,binding}),
+  resolveEvidence:async()=>{if(stale)g.U().slot=3;return {mapping:x.mapping,approval:x.approval,deployment:x.deployment};}});
+ await A.rejects(api().transact('hero',q),/MIGRATION_ACTIVE_EFFECTS/);A.deepEqual(s,original);
+ covered=true;await A.rejects(api().transact('foe',q));
+ stale=true;await A.rejects(api().transact('hero',q),/STALE_NATIVE_SAVE/);stale=false;g.U().slot=2;A.deepEqual(s,original);
+ const r=await api().transact('hero',q);
+ A.equal(r.receipt.rank,3);A.equal(s.persist.revision,8);A.equal(s.persist.ledger.length,1);
+ A.deepEqual(s.hero,original.hero);A.deepEqual(s.spells,original.spells);
+ A.equal(s.discovery.records[0].stage,'integrated');
+ A.equal(s.spellcraft.masteryReserves.trial.remainingRanks,1);A.equal(s.spellcraft.masteryReserves.trial.sourceProgress.xp,37);
+ await g.flush();
+ const restored=JSON.parse(await g.loadSave(2));g=adopt(open(storage),restored);s=g.S();g.U().slot=2;g.vcSaveBaseline(g.lkey(2),true);
+ A.equal((await api().transact('hero',q)).replayed,true);A.equal(s.persist.ledger.length,1);
+ await A.rejects(api().transact('hero',{...release,expectedRunId:runId}),/no-new-approved-release/);
+ upgrade(x);
+ const rr=await api().transact('hero',{...release,expectedRunId:runId});
+ A.equal(rr.receipt.rank,4);A.equal(s.persist.revision,9);A.equal(s.persist.ledger.length,2);
+ A.equal(s.spellcraft.masteryReserves.trial.remainingRanks,0);
+ A.equal(s.spellcraft.masteryReserves.trial.sourceProgress.xp,37);
+ A.equal((await api().transact('hero',{...release,expectedRunId:runId})).replayed,true);
+ A.deepEqual(s.hero,original.hero);A.deepEqual(s.spells,original.spells);A.equal(s.discovery.receipts.length,1);
+ await g.flush();A.equal(JSON.parse(await g.loadSave(2)).persist.revision,9);
+});
