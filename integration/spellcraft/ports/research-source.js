@@ -41,9 +41,11 @@ function createResearchSource({readInstallation,allocateTrial}){
    context.catalogRevision===c.revision,'RESEARCH_SOURCE_CONTEXT');
   const installation=await readInstallation({actorId:context.ownerId,runId:context.runId,epoch:context.epoch});
   ok(installation?.ownerId===context.ownerId&&installation.runId===context.runId&&installation.epoch===context.epoch,'RESEARCH_INSTALLATION_CONTEXT');
-  return projectCatalog(installation);
+  return projectCatalog(structuredClone(installation));
  }
  async function resolveTrial(binding){
+  binding=structuredClone(binding);
+  ok(binding&&id(binding.actorId)&&id(binding.runId)&&int(binding.epoch)&&id(binding.taskId)&&id(binding.learningGoal)&&id(binding.effectId),'DESIGN_TRIAL_BINDING');
   const x=await catalog({verified:true,ownerId:binding.actorId,runId:binding.runId,epoch:binding.epoch,catalogRevision:binding.catalogRevision});
   const t=x.tasks.find(t=>t.id===binding.taskId);
   ok(binding.researchCatalogRevision===x.revision&&t?.status==='implemented'&&
