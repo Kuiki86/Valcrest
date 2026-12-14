@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','hurtHero','hitEnemy','condDur','M','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -504,7 +504,9 @@ test('B20 coupled to sole personal poison pauses critical review rather than sil
 test('B20 native tick uses existing rule and unobserved auxiliary mutation is rejected',()=>{
  const x=statusFixture('poisoned'),{g,s,e,loc}=x;e.rc11B20Poison=2;
  let b=cp(s);e.cond.poisoned=4;port.sharedWrite(b,s,loc,{kind:'max',amount:4,scope,requestId:'personalPoison'});
- const before=cp(s);e.rc11B20Poison=1;
+ e._dec=[];g.H().hp=10000;g.math.random=()=>0.99;
+ const before=cp(s);g.enemyTurn();
+ A.equal(e.rc11B20Poison,1);A.equal(e.cond.poisoned,4);A.ok(e.hp<before.combat.en[0].hp);
  A.throws(()=>port.inventory(s,scope),/NATIVE_DOT_AUX_UNOBSERVED/);
  port.sharedWrite(before,s,loc,{kind:'aux'});
  A.equal(port.inventory(s,scope).length,2);
@@ -539,4 +541,37 @@ test('native DOT extension follows existing duration, no invented new independen
  let b=cp(s);e.cond.bleeding=4;port.sharedWrite(b,s,loc,{kind:'max',amount:4,scope,requestId:'bleed'});
  b=cp(s);e.cond.bleeding++;port.sharedWrite(b,s,loc,{kind:'extend',amount:1});
  const r=mixed(g,'exploit').api.transact(request(g));A.equal(r.receipt.ended,2);A.equal(g.C().en[0].cond.bleeding,3);
+});
+
+test('B20 native proc expiry permits a later critical review resolution',()=>{
+ const x=statusFixture('poisoned'),{g,s,e,loc}=x;
+ let b=cp(s);e.cond.poisoned=4;port.sharedWrite(b,s,loc,{kind:'set',amount:4,scope,requestId:'poison'});
+ b=cp(s);
+ const plan=g.window.VC_RC11.poisonStackPlan({adjacent:true,manual:true,alive:true,poisoned:true},()=>0);
+ A.equal(plan.ticks,2);e.rc11B20Poison=plan.ticks;
+ port.sharedWrite(b,s,loc,{kind:'aux'});
+ const review=mixed(g,'exploit').api.transact(request(g));
+ A.equal(review.receipt.paused,true);
+ g.H().hp=10000;g.math.random=()=>0.99;
+ for(let ticks=1;ticks>=0;ticks--){
+  const live=g.C().en[0];live._dec=[];
+  b=cp(s);g.enemyTurn();A.equal(live.rc11B20Poison,ticks);
+  port.sharedWrite(b,s,loc,{kind:'aux'});
+ }
+ const hp=g.C().en[0].hp,done=mixed(g,'exploit').api.transact(request(g,'retryReview'));
+ A.equal(done.receipt.paused,false);A.equal(done.receipt.ended,2);
+ A.equal(g.C().en[0].cond.poisoned,undefined);A.equal(g.C().en[0].hp,hp);
+});
+test('native A15 burn bonus no longer fires on official burn after personal OwnBurn removal',()=>{
+ const x=statusFixture('burning'),{g,s,e,loc}=x;
+ s.inv.rows=12;s.inv.items=[];const it=g.makeItem('IX-A15',4);s.inv.items.push(it);
+ g.autoPlace(it);A.ok(it.placed);A.ok(g.window.VC_RC11.activeArmor(s.inv.items,'A15'));
+ let b=cp(s);e.cond.burning=4;e.rc11OwnBurn=true;
+ port.sharedWrite(b,s,loc,{kind:'max',amount:4,scope,requestId:'ownBurn',burnWrite:true});
+ const ctrl=reload(s);ctrl.H().hp=10000;ctrl.math.random=()=>0.99;ctrl.C().en[0]._dec=[];ctrl.enemyTurn();
+ A.equal(ctrl.C().rc11A15,true);
+ const result=mixed(g,'exploit').api.transact(request(g));A.equal(result.receipt.ended,2);
+ A.equal(g.C().en[0].cond.burning,2);A.equal(g.C().en[0].rc11OwnBurn,undefined);
+ g.H().hp=10000;g.math.random=()=>0.99;g.C().en[0]._dec=[];g.enemyTurn();
+ A.ok(!g.C().rc11A15);A.ok(g.C().en[0].cond.burning>0);
 });
