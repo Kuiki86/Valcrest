@@ -21,9 +21,9 @@ function modifiers(effectId,selection){
  ok(row?.nativeProfile,'UNKNOWN_NATIVE_STANDARD');
  return sc.checkModifiers(effectId,selection);
 }
-// Caller supplies a trusted, disposable native host, with I/O disabled, already
-// containing a legitimately learned native spell and verified target/turn.
-function preview(open,binding){
+// Existing native progression and modifier quotes. A read does not lend rank,
+// grant mastery, change the spellbook, or execute a personal Discovery profile.
+function context(open,binding){
  const c=require('./catalog'),row=c.spellSnapshot().entries.find(e=>e.id===binding?.effectId);
  ok(row?.nativeProfile&&binding.catalogRevision===c.revision&&binding.verified===true&&binding.turnAllowed===true&&id(binding.spellId)&&typeof open==='function','NATIVE_PREVIEW_CONTEXT');
  const game=open(),s=game.S(),combat=game.C(),hero=game.H();
@@ -31,6 +31,24 @@ function preview(open,binding){
  const spell=s.spells.find(e=>e.id===binding.spellId),native=game.CORES[row.id];
  ok(spell?.core===row.id&&hero.cores.includes(row.id)&&native&&!native.fus&&native.k===row.native.kind&&native.el===row.native.element&&native.m===row.costs.baseMana&&same(native.dc??null,row.native.dice)&&(native.cond??null)===row.native.condition,'NATIVE_PREVIEW_PROFILE');
  if(row.nativeProfile.target==='actor')ok(combat.target===binding.targetId&&combat.en.some(e=>e.id===binding.targetId&&e.hp>0),'NATIVE_PREVIEW_TARGET');
+ return {c,row,game,s,combat,hero,spell,native};
+}
+function inspectExisting(open,binding){
+ const {c,row,game,s,spell}=context(open,binding);
+ ok(['coreLv','coreRank','spellRank','coreXP','spellStats'].every(k=>typeof game[k]==='function'),'NATIVE_PROGRESSION_PORTS');
+ const before=structuredClone(s),level=game.coreLv(row.id),rank=game.coreRank(row.id),xp=game.coreXP(row.id);
+ ok(int(level,1,20)&&int(rank,0,4)&&int(xp)&&game.spellRank(spell)===rank,'NATIVE_PROGRESSION_DRIFT');
+ const stats=game.spellStats(spell);
+ ok(int(stats.mana)&&int(stats.hpCost)&&int(stats.d,0)&&int(stats.s,1)&&Number.isFinite(stats.x)&&stats.x>=0&&typeof stats.t==='string','INVALID_NATIVE_QUOTE');
+ ok(same(s,before),'NATIVE_QUOTE_MUTATED');
+ return c.freeze({effectId:row.id,status:'native-read-only',catalogRevision:c.revision,coreLevel:level,coreXP:xp,masteryRank:rank,
+  form:spell.form,runes:structuredClone(spell.runes??[]),traits:structuredClone(spell.traits??[]),amplification:spell.amp??0,
+  quote:{mana:stats.mana,hpCost:stats.hpCost,dice:stats.d,sides:stats.s,multiplier:stats.x,target:stats.t},personalRankMapping:null});
+}
+// Caller supplies a trusted, disposable native host, with I/O disabled, already
+// containing a legitimately learned native spell and verified target/turn.
+function preview(open,binding){
+ const {c,row,game,s,hero,spell}=context(open,binding);
  const before=structuredClone(s),mana=hero.mana,hp=hero.hp,stats=game.spellStats(spell);
  ok(int(stats.mana)&&int(stats.hpCost),'INVALID_NATIVE_QUOTE');
  const paid=game.payCost(stats,spell);
@@ -41,4 +59,4 @@ function preview(open,binding){
  const restored=JSON.parse(JSON.stringify(s));ok(game.persistValid(restored),'INVALID_NATIVE_PREVIEW_SAVE');
  return c.freeze({effectId:row.id,status:'preview',catalogRevision:c.revision,quotedMana:stats.mana,quotedHp:stats.hpCost,manaSpent,hpSpent,stateDigest:c.hash(restored)});
 }
-module.exports={describe,modifiers,preview};
+module.exports={describe,modifiers,inspectExisting,preview};
