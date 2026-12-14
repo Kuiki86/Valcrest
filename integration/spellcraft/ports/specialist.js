@@ -80,7 +80,7 @@ function invoke(snapshot,binding,action,environment,personal=false){
  const state=structuredClone(snapshot);
  const source=snapshot.actors[actorId];
  if(personal){
-  ok((['prepare','begin'].includes(spec.trigger)||['perception_engine','acoustic_engine','animal_speech','signal_fusion_engine','illusion_engine','rune_permission','fusion_effects','spatial_engine'].includes(spec.engine))&&(spec.parent===entry.id||entry.id==='V-024')&&int(binding.mastery,rank,4)&&
+  ok((['prepare','begin'].includes(spec.trigger)||['perception_engine','acoustic_engine','animal_speech','signal_fusion_engine','illusion_engine','rune_permission','fusion_effects','spatial_engine','temporal_engine','gravity_engine','magnetism_engine'].includes(spec.engine))&&(spec.parent===entry.id||entry.id==='V-024')&&int(binding.mastery,rank,4)&&
    id(binding.discoveryId)&&id(binding.profileId)&&int(binding.discoveryRevision),'INVALID_PERSONAL_LIFECYCLE');
   // Lend exactly the host-proven rank on the isolated copy. No new unlock or XP.
   const actor=state.actors[actorId];
@@ -108,7 +108,17 @@ function invoke(snapshot,binding,action,environment,personal=false){
   actor.learnedFusions=structuredClone(source.learnedFusions);
   const perception=spec.engine==='perception_engine',acoustic=spec.engine==='acoustic_engine';
   const key=require('./revocation').originKey({...binding,ownerId:actorId});
-  if(spec.engine==='spatial_engine'){
+  if(['temporal_engine','gravity_engine','magnetism_engine'].includes(spec.engine)){
+   const temporal=spec.engine==='temporal_engine';
+   const store=temporal?result.state.temporal?.active:spec.engine==='gravity_engine'?result.state.gravityFields:result.state.magneticFields;
+   const instance=store?.[action.requestId];
+   if(temporal&&args.hostCheck.resisted){
+    ok(!instance&&!result.state.temporal.used.includes(args.targetId),'STASIS_RESISTANCE_MISMATCH');
+   }else{
+    ok(instance?.ownerId===actorId&&instance.id===action.requestId,'MISSING_LIFECYCLE_INSTANCE');
+    instance.originKey=key;
+   }
+  }else if(spec.engine==='spatial_engine'){
    if(spec.operation==='projection'){
     const instance=result.state.astral?.['astral-'+action.requestId];
     ok(instance?.ownerId===actorId,'MISSING_LIFECYCLE_INSTANCE');
