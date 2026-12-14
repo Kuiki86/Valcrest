@@ -347,3 +347,11 @@ Diese Begrenzungen betreffen ausschließlich die Discovery-Schnittstelle. Besteh
 - Leerenblick V und Charakterlevel 10 bleiben Voraussetzungen der Sphärenwanderung. Fusionseignung unverändert. Astrale Spezialaktionen, Weltkartenwechsel, vertikale und native Weltprojektion werden durch diesen flachen lokalen Test nicht freigegeben.
 - verify.sh lokal ohne CHROME: 281/281 Porttests; historische PASS-Gruppen 1250/35/20. Separat 132/132 D04-Tests mit zwei vorhandenen Original-Discovery-Modulen, jeweils acht neue Fälle. Git-Blob-SHAs aller vier geänderten Dateien exakt mit lokal getesteten Dateien abgeglichen. Kein nativer Gesamtprüflauf.
 - 33/65 isolierte persönliche Lebenszyklusnachweise, 32 offen, alle previewOnly. Nächste Familie: Zeit, Gravitation, Magnetismus.
+
+## 38 · Welle 13l · Zeit, Gravitation, Magnetismus (14.12.2026)
+
+- Stasis, Gravitationsfeld und Polaritätsfeld verwenden bestehende Engine-Instanzen. Herkunft pro konkretem Feld, Eigentümerprüfung und D04-Inventar für combat/suspendedCombat. Widerstand gegen Stasis verbraucht Mana, erzeugt aber keinen aktiven Effekt und keinen erfolgreichen Stasis-Eintrag.
+- Kritischer Widerruf entfernt nur laufende Instanzen über effect_engine.end. Bereits abgeschlossene Bewegungen und Stasis-Verbrauch bleiben erhalten; gravityTicks bleiben unverändert. Keine Erstattung, keine Rückabwicklung oder neue Kraftengine. Gewöhnlicher Widerruf lässt zeitlich begrenzte Effekte auslaufen.
+- Bestehende Regeln unverändert: Stasis zählt Zielzüge statt globaler Runden; einmalige erfolgreiche Stasis je Ziel/Kampf. Gravitationsfelder verwenden das vorhandene Kräftebudget; kreuzachsige Auflösung bleibt bis zur Hostregel gesperrt. Polaritätsfelder verwenden Material-, Massen- und Rundenregeln der Originalengine. Entwaffnungs-/Wurf-, vertikale Bewegung und native Scheduler-Anbindung benötigen gesonderte Integrationsnachweise.
+- Lokales verify.sh ohne CHROME: 293/293 Porttests; separat 144/144 D04-Tests mit Original-Discovery-Modulen, jeweils 12 neue Fälle. Vier Git-Blob-SHAs exakt abgeglichen. Der Gravitations-Test berücksichtigt das Wegfallen undefinierter optionaler Ereignisfelder im JSON-Spielstand. Keine vollständige native Hostabnahme.
+- 36/65 isolierte persönliche Lebenszyklusnachweise, 29 offen, alle previewOnly. Nächste Familie: Optik und Strukturwirkungen.
