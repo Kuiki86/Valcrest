@@ -65,6 +65,131 @@ function validateExclusive(c,r,runId){
  if(t.store==='shield')ok(Array.isArray(r.priorTraits)&&r.priorTraits.every(x=>typeof x==='string'),'NATIVE_SHIELD_SHAPE');
  return t;
 }
+// Mixed-source projection follows the native writes, not a second damage or
+// status engine. Shield allocation after pooled consumption is an interval:
+// do not choose FIFO/LIFO/proportional consumption without a design decision.
+function sharedRows(c){
+ if(c==null||c.spellcraftShared===undefined)return [];
+ ok(Array.isArray(c.spellcraftShared),'NATIVE_SHARED_SHAPE');return c.spellcraftShared;
+}
+const sum=(xs,f)=>xs.reduce((n,x)=>n+f(x),0);
+function bounds(parts,total,selected){
+ const yes=parts.filter(selected),no=parts.filter(p=>!selected(p));
+ return [Math.max(sum(yes,p=>p.lo),total-sum(no,p=>p.hi)),
+  Math.min(sum(yes,p=>p.hi),total-sum(no,p=>p.lo))];
+}
+function tighten(parts,total){
+ const next=parts.map(p=>{const [lo,hi]=bounds(parts,total,x=>x===p);return {...p,lo,hi};});
+ ok(next.every(p=>int(p.lo)&&int(p.hi,p.lo)),'NATIVE_SHARED_BOUNDS');
+ return next.filter(p=>p.hi>0);
+}
+function sharedTags(g){
+ const found=new Map();
+ for(const p of [...g.parts,...(g.traits??[])]){
+  if(p.tag){const old=found.get(p.tag.instanceId);ok(!old||same(old,p.tag),'NATIVE_SHARED_ORIGIN');found.set(p.tag.instanceId,p.tag);}
+ }
+ return [...found.values()];
+}
+function validateShared(c,g,runId){
+ const l=g?.location;
+ ok(l&&['shield','condition'].includes(l.store)&&Array.isArray(g.parts),'NATIVE_SHARED_SHAPE');
+ const now=value(c,l),shield=l.store==='shield';
+ ok(g.parts.every(p=>p&&int(p.lo)&&int(p.hi,p.lo)&&p.hi>0&&(shield||p.lo===p.hi)),'NATIVE_SHARED_BOUNDS');
+ const ids=new Set();
+ for(const p of g.parts)if(p.tag){ok(!ids.has(p.tag.instanceId),'NATIVE_SHARED_ORIGIN');ids.add(p.tag.instanceId);}
+ if(shield){
+  ok(sum(g.parts,p=>p.lo)<=now.amount&&sum(g.parts,p=>p.hi)>=now.amount&&
+   g.parts.every(p=>p.hi<=now.amount)&&Array.isArray(g.traits)&&g.traits.length>0&&
+   g.traits[0].tag===null&&g.traits.every(p=>Array.isArray(p.value)&&p.value.every(t=>typeof t==='string'))&&
+   same(g.traits.at(-1).value,now.traits),'NATIVE_SHARED_SHIELD');
+  const traitIds=g.traits.filter(p=>p.tag).map(p=>p.tag.instanceId);
+  ok(new Set(traitIds).size===traitIds.length,'NATIVE_SHARED_ORIGIN');
+ }else ok(g.traits===undefined&&Math.max(0,...g.parts.map(p=>p.hi))===now.amount,'NATIVE_SHARED_CONDITION');
+ const tags=sharedTags(g);
+ ok(tags.length>0,'NATIVE_SHARED_EMPTY');
+ for(const t of tags){validateTag(t,runId,l.store);ok(locator(t)===locator(l)&&[0,1].includes(t.ordinal),'NATIVE_SHARED_ORIGIN');}
+ return tags;
+}
+function sharedWrite(before,after,location,operation){
+ const {kind,scope=null,requestId,amount,traitsWritten=false,slot='combat'}=operation??{};
+ ok(slots.includes(slot)&&location&&['shield','condition'].includes(location.store)&&
+  Object.keys(location).every(k=>location.store==='shield'?k==='store':['store','targetId','conditionId'].includes(k)),'NATIVE_SHARED_SCOPE');
+ const shield=location.store==='shield',c=before[slot],n=after[slot],runId=before.persist?.run_id;
+ ok(c&&n&&runId===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
+  same(sharedRows(c),sharedRows(n))&&same(exclusiveRows(c),exclusiveRows(n))&&
+  same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_SHARED_OBSERVATION');
+ const old=value(c,location),now=value(n,location),key=locator(location),known=all(before);
+ const groups=clone(sharedRows(c)),idx=groups.findIndex(g=>locator(g.location)===key);
+ const exclusive=clone(exclusiveRows(c)),ei=exclusive.findIndex(r=>locator(r.tag)===key),prior=exclusive[ei];
+ ok(idx<0||ei<0,'NATIVE_SHARED_ORIGIN');
+ let group=groups[idx];
+ if(!group){
+  group={location:clone(location),parts:old.amount?[{tag:prior?.tag??null,lo:old.amount,hi:old.amount}]:[]};
+  if(shield)group.traits=prior?[{tag:null,value:clone(prior.priorTraits)},{tag:clone(prior.tag),value:clone(old.traits)}]:
+   [{tag:null,value:clone(old.traits)}];
+ }
+ const writing=shield?kind==='add':['set','max'].includes(kind);
+ let tag=null;
+ if(writing&&scope!==null){
+  validScope(scope);ok(id(requestId)&&slot==='combat'&&c.round===n.round,'NATIVE_SHARED_SCOPE');
+  const a=before.spellcraft?.experimental?.[scope.discoveryId],b=after.spellcraft?.experimental?.[scope.discoveryId];
+  ok(a&&!a.revocation&&matches({...a,discoveryId:scope.discoveryId},scope)&&b&&!b.revocation&&
+   matches({...b,discoveryId:scope.discoveryId},scope),'PERSONAL_ACCESS_REVOKED');
+  tag={...scopeOf(scope),runId,requestId,...location,ordinal:1};tag.instanceId=instanceId(tag,location.store);
+  ok(!known.some(r=>r.origin.instanceId===tag.instanceId),'NATIVE_EFFECT_DUPLICATE');
+ }else ok(scope===null,'NATIVE_SHARED_SCOPE');
+ const part=(n)=>({tag:clone(tag),lo:n,hi:n});
+ if(shield){
+  if(kind==='add'){
+   ok(int(amount)&&now.amount===old.amount+amount&&(amount>0||traitsWritten)&&
+    (traitsWritten===true||same(old.traits,now.traits)),'NATIVE_SHARED_WRITE');
+   if(amount)group.parts.push(part(amount));
+   if(traitsWritten)group.traits=tag?[...group.traits,{tag:clone(tag),value:clone(now.traits)}]:[{tag:null,value:clone(now.traits)}];
+  }else{
+   ok(kind==='consume'&&int(amount,1)&&now.amount===old.amount-amount&&same(old.traits,now.traits),'NATIVE_SHARED_WRITE');
+   group.parts=group.parts.map(p=>({...p,lo:Math.max(0,p.lo-amount),hi:Math.min(p.hi,now.amount)})).filter(p=>p.hi>0);
+  }
+  group.parts=tighten(group.parts,now.amount);
+ }else{
+  ok(!traitsWritten,'NATIVE_SHARED_WRITE');
+  if(kind==='set'||kind==='max'){
+   ok(int(amount,1)&&now.amount===(kind==='set'?amount:Math.max(old.amount,amount)),'NATIVE_SHARED_WRITE');
+   if(kind==='set')group.parts=[part(amount)];else group.parts.push(part(amount));
+  }else if(kind==='tick'){
+   ok(int(amount,1)&&now.amount===Math.max(0,old.amount-amount),'NATIVE_SHARED_WRITE');
+   group.parts=group.parts.map(p=>({...p,lo:Math.max(0,p.lo-amount),hi:Math.max(0,p.hi-amount)})).filter(p=>p.hi>0);
+  }else{
+   ok(kind==='clear'&&now.amount===0,'NATIVE_SHARED_WRITE');group.parts=[];
+  }
+ }
+ if(ei>=0)exclusive.splice(ei,1);
+ if(idx>=0)groups.splice(idx,1);
+ if(sharedTags(group).length)groups.push(group);
+ const staged=clone(after);staged[slot].spellcraftShared=groups;staged[slot].spellcraftExclusive=exclusive;all(staged);
+ n.spellcraftShared=clone(groups);n.spellcraftExclusive=clone(exclusive);
+ return {tag:clone(tag),tracked:sharedTags(group).length};
+}
+function removeShared(c,ids){
+ if(c.spellcraftShared===undefined)return;
+ const kept=[];
+ for(const g of sharedRows(c)){
+  const chosen=p=>!!p.tag&&ids.has(p.tag.instanceId);
+  if(!sharedTags(g).some(t=>ids.has(t.instanceId))){kept.push(g);continue;}
+  const l=g.location,now=value(c,l);
+  if(l.store==='shield'){
+   const [lo,hi]=bounds(g.parts,now.amount,chosen);
+   ok(lo===hi,'NATIVE_SHARED_ALLOCATION_REVIEW');
+   c.shield=now.amount-lo;g.parts=tighten(g.parts.filter(p=>!chosen(p)),c.shield);
+   g.traits=g.traits.filter(p=>!chosen(p));c.shieldTr=clone(g.traits.at(-1).value);
+  }else{
+   g.parts=g.parts.filter(p=>!chosen(p));const amount=Math.max(0,...g.parts.map(p=>p.hi));
+   const e=c.en.find(e=>e.id===l.targetId);
+   if(amount)e.cond[l.conditionId]=amount;else delete e.cond[l.conditionId];
+  }
+  if(sharedTags(g).length)kept.push(g);
+ }
+ c.spellcraftShared=kept;
+}
 function all(s){
  const out=[],seen=new Set(),runId=s.persist?.run_id;
  ok(typeof runId==='string'&&runId.length>0,'NATIVE_RUN_REQUIRED');
@@ -82,6 +207,13 @@ function all(s){
    const p=validateExclusive(c,row,runId),key=locator(p);
    ok(!seen.has(p.instanceId)&&!locs.has(key),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);locs.add(key);
    out.push({slot,store:p.store,row,origin:p});
+  }
+  for(const g of sharedRows(c)){
+   const key=locator(g.location);ok(!locs.has(key),'NATIVE_EFFECT_PROVENANCE');locs.add(key);
+   for(const p of validateShared(c,g,runId)){
+    ok(!seen.has(p.instanceId),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);
+    out.push({slot,store:p.store,row:g,origin:p,shared:true});
+   }
   }
  }
  return out;
@@ -135,6 +267,7 @@ function bindExclusive(before,after,scope,requestId,location){
  tag.instanceId=instanceId(tag,tag.store);
  const old=value(c,tag),now=value(n,tag);
  ok(old.amount===0&&now.amount>0&&!exclusiveRows(c).some(r=>locator(r.tag)===locator(tag))&&
+  !sharedRows(c).some(r=>locator(r.location)===locator(tag))&&same(sharedRows(c),sharedRows(n))&&
   same(exclusiveRows(c),exclusiveRows(n)),'NATIVE_EXCLUSIVE_OVERLAP');
  const known=all(before);ok(!known.some(r=>r.origin.instanceId===tag.instanceId),'NATIVE_EFFECT_DUPLICATE');
  const row={tag,current:now,...(tag.store==='shield'?{priorTraits:old.traits}:{})};
@@ -181,6 +314,7 @@ function project(save,plan){
  const next=clone(save),ids=new Set(actions.map(a=>a.instanceId));
  for(const slot of slots)if(next[slot]){
   const c=next[slot];for(const store of stores)c[store]=c[store].filter(e=>!ids.has(e.spellcraftOrigin?.instanceId));
+  removeShared(c,ids);
   if(c.spellcraftExclusive!==undefined){
    for(const r of exclusiveRows(c))if(ids.has(r.tag.instanceId)){
     const t=r.tag;
@@ -205,9 +339,9 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  function requireCoverage(base,binding){
   const coverage=readCoverage(clone(base),clone(binding));
   const active=all(base).filter(x=>matches(x.origin,binding));
-  const extended=active.some(x=>x.store!=='persist'),exclusive=active.some(x=>['shield','condition'].includes(x.store));
+  const extended=active.some(x=>x.store!=='persist'),exclusive=active.some(x=>['shield','condition'].includes(x.store)),mixed=active.some(x=>x.shared);
   ok(coverage?.verified===true&&coverage.complete===true&&
-   (coverage.nativeExclusiveOnly===true||(!exclusive&&(coverage.nativeDeferredOnly===true||(!extended&&coverage.nativePersistentOnly===true))))&&
+   (coverage.nativeSharedOnly===true||(!mixed&&(coverage.nativeExclusiveOnly===true||(!exclusive&&(coverage.nativeDeferredOnly===true||(!extended&&coverage.nativePersistentOnly===true))))))&&
    same(coverage.binding,binding),'NATIVE_EFFECT_COVERAGE_REQUIRED');
  }
  function transact(request){
@@ -251,12 +385,15 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   const prepared=discovery.prepareSpellcraftRevocation({decision,snapshot,context:{
    actorId:scope.ownerId,requestId:q.requestId,saveRevision:q.expectedRevision,epoch,
    provenanceVerified:true,adapterCoverageVerified:true,profileScopedProvenanceVerified:true}});
-  const review=prepared.status==='blocked'&&prepared.reason==='review-required'&&decision.reason==='balance'&&effects.some(e=>!e.bounded);
+  let review=prepared.status==='blocked'&&prepared.reason==='review-required'&&decision.reason==='balance'&&effects.some(e=>!e.bounded);
   ok(prepared.status==='ready'||review,'NATIVE_REVOCATION_REVIEW');
   const critical=!review&&prepared.plan.mode==='terminate';
-  ok(!entry.revocation||(!entry.revocation.critical&&critical)||(entry.revocation.paused&&!review),'ALREADY_REVOKED');
-  const staged=!review&&prepared.plan.status==='cleanup-required'?project(base,prepared.plan):{save:clone(base),results:[]};
-  const marker={critical,epoch:epoch+1,reason:review?'routine':prepared.order.reason,paused:review,decisionId:decision.decisionId};
+  ok(!entry.revocation||(!entry.revocation.critical&&critical)||(entry.revocation.paused&&critical),'ALREADY_REVOKED');
+  let staged={save:clone(base),results:[]};
+  if(!review&&prepared.plan.status==='cleanup-required'){
+   try{staged=project(base,prepared.plan);}catch(e){if(e.message!=='NATIVE_SHARED_ALLOCATION_REVIEW')throw e;review=true;}
+  }
+  const marker={critical,epoch:epoch+1,reason:critical?prepared.order.reason:review?'routine':prepared.order.reason,paused:review,decisionId:decision.decisionId};
   const receipt={kind:'revoke',digest,runId:binding.runId,revision:q.expectedRevision+1,critical,paused:review,
    ended:staged.results.length,adjusted:0,status:review?'review-required':'confirmed',revocationBinding:scope,marker:clone(marker)};
   const after={...scope,verified:true,complete:true,requestId:q.requestId,saveRevision:receipt.revision,epoch,revoked:true,
@@ -276,7 +413,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   (next.spellcraft.portReceipts??={})[key]=receipt;
   ok(game.S()===live&&same(live,base)&&game.U()===u&&!u.busy&&!u.play&&!u.saveConflict,'STALE_NATIVE_SAVE');
   const result=game.tx('spellcraft-'+key,{kind:'spellcraft-revoke',digest},()=>{
-   for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive'])
+   for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive','spellcraftShared'])
     if(!same(next[slot][store],base[slot][store]))live[slot][store]=clone(next[slot][store]);
    live.spellcraft=clone(next.spellcraft);
    return true;
@@ -290,4 +427,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,inventory,project,createLocalPersistentRevocation};

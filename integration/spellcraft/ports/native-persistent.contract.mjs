@@ -324,3 +324,97 @@ test('native condition source overlap and unsupported state rejected without mut
  A.throws(()=>port.bindExclusive(b,x.s,scope,'other',{store:'condition',targetId:e.id,conditionId:'burning'}),/NATIVE_CONDITION_SCOPE/);
  A.deepEqual(x.s,a);
 });
+
+function mixed(g,reason){
+ return connect(g,reason,{readCoverage:(s,b)=>({verified:true,complete:true,nativeSharedOnly:true,binding:b})});
+}
+const shieldLoc={store:'shield'};
+function addShield(x,scopeArg=null,requestId='shield2',traits=['dornen']){
+ const {g,s,c,sp}=x,b=cp(s);g.H().mana=100;sp.traits=traits;
+ A.ok(g.payCost(g.spellStats(sp),sp));g.cast(sp,0);
+ const delta=c.shield-b.combat.shield;A.ok(delta>0);
+ const r=port.sharedWrite(b,s,shieldLoc,{kind:'add',scope:scopeArg,requestId,amount:delta,traitsWritten:true});
+ return {delta,tag:r.tag};
+}
+for(const slot of ['combat','suspendedCombat'])test('mixed native shield '+slot+' exact additions preserve official amount and traits',()=>{
+ const x=shieldFixture(),{s,c}=x,personal=c.shield;
+ const official=addShield(x);A.equal(c.shield,personal+official.delta);
+ if(slot==='suspendedCombat'){s.suspendedCombat=c;s.combat=null;}
+ const g=reload(s),q=request(g),before=cp(g.S());
+ A.throws(()=>exclusive(g,'exploit').api.transact(q),/NATIVE_EFFECT_COVERAGE_REQUIRED/);
+ const r=mixed(g,'exploit').api.transact(q);
+ A.equal(r.receipt.ended,2);A.equal(g.S()[slot].shield,official.delta);
+ A.deepEqual(g.S()[slot].shieldTr,['dornen']);A.deepEqual(g.S().hero,before.hero);
+ A.deepEqual(g.S()[slot].en,before[slot].en);
+ A.ok(mixed(reload(g.S()),'exploit').api.transact(q).replayed);
+});
+test('mixed native shield official baseline and experimental addition restore prior traits',()=>{
+ const x=shieldFixture(),{g,s,c}=x;
+ // Existing shield is made an official baseline in this fixture.
+ delete c.spellcraftExclusive;
+ const old=c.shield,traits=cp(c.shieldTr);
+ const added=addShield(x,scope);A.equal(c.shield,old+added.delta);
+ const r=mixed(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,2);A.equal(c.shield,old);A.deepEqual(c.shieldTr,traits);
+});
+test('mixed pooled absorption with ambiguous ownership persists critical review, not destructive cleanup',()=>{
+ const x=shieldFixture(),{g,s,c}=x;addShield(x);
+ const b=cp(s);g.hurtHero(1,'phys');
+ const loss=b.combat.shield-c.shield;A.ok(loss>0);
+ port.sharedWrite(b,s,shieldLoc,{kind:'consume',amount:loss});
+ const q=request(g),before=cp(s),r=mixed(g,'exploit').api.transact(q);
+ A.equal(r.receipt.status,'review-required');A.equal(r.receipt.paused,true);A.equal(r.receipt.critical,true);
+ A.equal(r.receipt.ended,0);A.deepEqual(c,before.combat);A.deepEqual(s.hero,before.hero);
+ A.ok(mixed(reload(s),'exploit').api.transact(q).replayed);
+});
+test('all pooled contributions of one experimental scope can be removed after native absorption',()=>{
+ const x=shieldFixture(),{g,s,c}=x;
+ addShield(x,scope);
+ const b=cp(s);g.hurtHero(1,'phys');port.sharedWrite(b,s,shieldLoc,{kind:'consume',amount:b.combat.shield-c.shield});
+ const r=mixed(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,3);A.equal(c.shield,0);A.deepEqual(c.shieldTr,[]);
+});
+test('official additive shield after ambiguous historical consumption stays protected',()=>{
+ const x=shieldFixture(),{g,s,c}=x;addShield(x);
+ const b=cp(s);g.hurtHero(1,'phys');port.sharedWrite(b,s,shieldLoc,{kind:'consume',amount:b.combat.shield-c.shield});
+ const extra=addShield(x);A.ok(extra.delta>0);
+ const r=mixed(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.paused,true);A.ok(c.shield>=extra.delta);
+});
+function statusFixture(conditionId='blinded'){
+ const x=fixture(),{g,s,c}=x,e=c.en[0];e.cond={poisoned:2,[conditionId]:2};
+ const loc={store:'condition',targetId:e.id,conditionId};
+ return {...x,e,loc};
+}
+for(const mode of ['set','max'])test('native overlapping '+mode+' status follows actual write semantics',()=>{
+ const x=statusFixture(),{g,s,e,loc}=x;
+ const b=cp(s);e.cond.blinded=mode==='set'?4:Math.max(e.cond.blinded,4);
+ port.sharedWrite(b,s,loc,{kind:mode,amount:4,scope,requestId:'status'});
+ const before=cp(s),q=request(g),r=mixed(g,'exploit').api.transact(q);
+ A.equal(r.receipt.ended,2);
+ A.equal(g.C().en[0].cond.blinded,mode==='set'?undefined:2);
+ A.equal(g.C().en[0].cond.poisoned,2);A.equal(g.C().en[0].hp,before.combat.en[0].hp);
+ A.deepEqual(g.H(),before.hero);
+});
+test('native max refresh retains weaker official source through countdown and reload',()=>{
+ const x=statusFixture('slowed'),{s,e,loc}=x;
+ let b=cp(s);e.cond.slowed=Math.max(e.cond.slowed,4);
+ port.sharedWrite(b,s,loc,{kind:'max',amount:4,scope,requestId:'status'});
+ b=cp(s);e.cond.slowed--;port.sharedWrite(b,s,loc,{kind:'tick',amount:1});
+ const g=reload(s),r=mixed(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,2);A.equal(g.C().en[0].cond.slowed,1);
+});
+test('equal-value official overwrite removes prior experimental status provenance',()=>{
+ const x=statusFixture(),{g,s,e,loc}=x;
+ let b=cp(s);e.cond.blinded=3;port.sharedWrite(b,s,loc,{kind:'set',amount:3,scope,requestId:'status'});
+ b=cp(s);port.sharedWrite(b,s,loc,{kind:'set',amount:3});
+ A.equal(port.inventory(s,scope).some(r=>r.engineId==='nativeCondition'),false);
+ const r=mixed(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,1);A.equal(g.C().en[0].cond.blinded,3);
+});
+test('invalid shared observation fails before provenance mutation',()=>{
+ const x=statusFixture(),{s,e,loc}=x,b=cp(s);e.cond.blinded=4;
+ const after=cp(s);
+ A.throws(()=>port.sharedWrite(b,s,loc,{kind:'max',amount:3,scope,requestId:'bad'}),/NATIVE_SHARED_WRITE/);
+ A.deepEqual(s,after);
+});
