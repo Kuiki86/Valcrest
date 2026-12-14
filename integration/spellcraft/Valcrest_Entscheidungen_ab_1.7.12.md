@@ -339,3 +339,11 @@ Diese Begrenzungen betreffen ausschließlich die Discovery-Schnittstelle. Besteh
 - Persönlicher Staging-Zugang für fusion_effects ist ausdrücklich auf target=aura beschränkt. Struktur-/Reparaturprofile weiterhin gesperrt. Segen der Vitalität 019 ist eine separate Lebenszyklusprüfung (Vitalitätsbeiträge), nicht eine der fünf Aurafusionen. Native Vergeltungs-/Statusereignisse, Kampfabschluss mit Host-Cache und Weltprojektion vor Freigabe prüfen.
 - Lokales verify.sh ohne CHROME: 273/273 Porttests, separat 124/124 D04-Tests mit Original-Discovery-Modulen, jeweils 20 neue Fälle. Fünf geänderte Dateien anhand Git-Blob-SHA exakt abgeglichen. Rangtests prüfen Projektion, Antimagie, Entfernung, Fallback, Heilung und Tick-Replay; kein neuer Nachweis eines vollständigen nativen Vergeltungstreffers.
 - 31/65 isolierte persönliche Lebenszyklusnachweise, 34 offen. Alle bleiben previewOnly. Nächste Familie: räumliche Magie, Vitalität 019 gesondert einplanen.
+
+## 37 · Welle 13k · Räumliche Magie (14.12.2026)
+
+- Sphärenwanderung 011 und Sphärensprung pair:011:schwebefeld verwenden die bestehende spatial_engine. Persönliche Projektion bindet die Herkunft an die konkrete Astralinstanz. Eigentümerprüfung im D04-Inventar; kritischer Widerruf beendet nur diese Instanz über die gemeinsame Effektengine. Körperposition, LP, Mana, Aktionen und fremde Projektionen bleiben erhalten.
+- Sphärensprung ist eine abgeschlossene Zustandsänderung, kein laufender Effekt. Bei Widerruf keine rückwirkende Teleportation; bei Unterbrechung bzw. nach Beginn ungültigem Ziel regulärer Manaverbrauch ohne Bewegung. Bestehende Host-Prä-/Postchecks, Kollisionen und Schutzfelder unverändert.
+- Leerenblick V und Charakterlevel 10 bleiben Voraussetzungen der Sphärenwanderung. Fusionseignung unverändert. Astrale Spezialaktionen, Weltkartenwechsel, vertikale und native Weltprojektion werden durch diesen flachen lokalen Test nicht freigegeben.
+- verify.sh lokal ohne CHROME: 281/281 Porttests; historische PASS-Gruppen 1250/35/20. Separat 132/132 D04-Tests mit zwei vorhandenen Original-Discovery-Modulen, jeweils acht neue Fälle. Git-Blob-SHAs aller vier geänderten Dateien exakt mit lokal getesteten Dateien abgeglichen. Kein nativer Gesamtprüflauf.
+- 33/65 isolierte persönliche Lebenszyklusnachweise, 32 offen, alle previewOnly. Nächste Familie: Zeit, Gravitation, Magnetismus.
