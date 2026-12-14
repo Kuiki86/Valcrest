@@ -280,3 +280,17 @@ for(const effectId of ['pair:004:heiligeslicht','pair:heiligeslicht:natur_heilun
  A.equal(x.state.rituals.ritual.state,'interrupted');A.equal(rev.ritualInventory(x.state,decision).length,0);
  A.throws(()=>rev.stageRitualTermination(x.state,plan,plan.actions[0],'end',x.state.revision),/RITUAL_CLEANUP_SCOPE/);
 });
+for(const slot of ['combat','suspendedCombat'])for(const kind of ['SILENCE','BOOM'])for(const reason of ['routine','exploit'])test(`${slot}: acoustic ${kind} D04 ${reason} and reload`,async()=>{
+ const acoustic=require('../valcrest_spellcraft_work/acoustic_engine'),{stagePersonalLifecycle}=require('./specialist'),rev=require('./revocation');
+ const x=hostContext(),{state,binding,action}=fixture(acoustic[kind],3);state.actors.hero.progress.characterLevel=20;
+ const inputs=kind==='SILENCE'?{anchor:{x:1,y:2},hostCheck:{authorized:true,medium:true,lineOfSight:true}}:{direction:{x:1,y:0},hostCheck:{authorized:true,medium:true,rolls:[3,3,3,3],targets:{foe:{authorized:true,visible:true,constitutionPassed:false,force:{authorized:true,resisted:false,immune:false,protected:false,singleCell:true}}}}};
+ const staged=stagePersonalLifecycle(state,binding,{...action,inputs});x.save[slot]=JSON.parse(JSON.stringify(staged.state));if(slot==='suspendedCombat')delete x.save.combat;
+ // A separate, official field or status must remain unchanged.
+ if(kind==='SILENCE'){x.save[slot].silenceFields.official={id:'official',ownerId:'foe',rank:1,remaining:2,anchor:{x:2,y:2,z:0}};}
+ else{x.save[slot].acousticStatuses.hero={castId:'official',sourceId:'foe',remaining:2};}
+ const before=structuredClone(x.save[slot]),q=revoke(x,reason),api=createHost(services(x));A.equal(x.revocation.inventory.effects.length,1);
+ const result=await api.transact('hero',q),after=x.save[slot];A.equal(result.receipt.paused,false);A.equal(result.receipt.ended,reason==='exploit'?1:0);A.deepEqual(after.actors,before.actors);
+ if(kind==='SILENCE')A.deepEqual(after.silenceFields.official,before.silenceFields.official);else A.deepEqual(after.acousticStatuses.hero,before.acousticStatuses.hero);
+ if(reason==='exploit')A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);else A.deepEqual(after,before);
+ A.ok((await api.transact('hero',q)).replayed);
+});
