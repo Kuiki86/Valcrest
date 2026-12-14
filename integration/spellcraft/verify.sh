@@ -42,6 +42,7 @@ if [[ -f "$host/tests/helpers/host.cjs" ]]; then
  node "$base/ports/host.contract.cjs" "$host"
  node "$base/ports/native-spells.contract.cjs" "$host"
  node "$base/ports/native-preview.contract.cjs" "$host"
+ node "$base/ports/native-research-access.contract.cjs" "$host"
  # Decision 52: experimental CAS transport is deliberately not a release gate.
  # Keep its failing cross-tab test available, not marked passed or removed.
  if [[ "${SPELLCRAFT_TEST_DEFERRED_CAS:-0}" == 1 ]]; then
