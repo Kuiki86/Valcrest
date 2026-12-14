@@ -111,8 +111,8 @@ function cast(state,r,host){
    ok(id(h.partId)&&int(part?.difficulty,1,q.rank)&&int(part.points,1,o.points-1)&&
     part.protected===false&&h.partConfirmed===true,'INVALID_COMPONENT');
    const loss=part.points;
-   u.applyDamage(s,o,loss,loss,emit,{cause:'disintegration',magical:true});
-   part.points=0;return {...result,structuralDamage:loss};
+   const dealt=u.applyDamage(s,o,loss,loss,emit,{cause:'disintegration',magical:true});
+   part.points-=dealt.structuralDamage;return {...result,structuralDamage:dealt.structuralDamage};
   }
   const metal=['steel-forcefield','alloy'].includes(o.material)&&h.metal===true;
   const valid={
