@@ -33,3 +33,7 @@ Tiersprache und die neun Signal-/Ortungsfusionen besitzen isolierte persönliche
 ## Fortschreibung W13h (14.12.2026)
 
 Trugzwilling und Sphärentrug I–IV, Schleier II–IV sowie korrekte Sperre I; 24/65 Vorschauprofile besitzen isolierte persönliche Lebenszyklusnachweise (41 offen). 245/245 Porttests, separat 96/96 D04-Tests mit zwei unveränderten Discovery-Modulen. Herkunftsgenaue Beendigung, unabhängige Szenen bleiben erhalten, keine Elternkern-Leihe für Schleier. Entscheidung 34. Weiter mit Runen/Siegeln; W14–16 unverändert. Keine Freigabe und kein nativer Gesamtprüflauf.
+
+## Fortschreibung W13i (14.12.2026)
+
+Wächterrune und Arkane Siegelrune I–IV: 26/65 Profile isoliert geprüft, 39 offen. 253/253 Porttests und separat 104/104 D04-Tests. Permanente Runen bei gewöhnlichem Widerruf review-required; kritische Entfernung über rune_permission.remove, unabhängige Runen geschützt. Persönliche Minenbindung und native Weltprojektion weiterhin gesperrt. Entscheidung 35. Nächste Familie Auren; W14–16 unverändert. Keine Freigabe.
