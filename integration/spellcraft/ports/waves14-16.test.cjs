@@ -121,3 +121,18 @@ test('W16: a receipt for a different answer or catalogue cannot confirm completi
   await A.rejects(api('hero',q),/WORKSHOP_SUBMISSION_CONFLICT/);
  }
 });
+
+test('W15: review backlog covers all schools and tasks without authorizing proposals',()=>{
+ const b=research.reviewBacklog(),r=research.reviewSnapshot();
+ A.deepEqual(b.summary,{schools:19,schoolsWithoutMentor:5,sourceBoundEffects:72,proposedEffects:135,taskCount:123,taskProposals:19,taskUnassigned:104,verifiedAssignments:0});
+ A.equal(b.complete,false);A.equal(b.verified,false);A.equal(b.reviewRevision,r.revision);A.equal(b.catalogRevision,c.revision);
+ A.deepEqual(b,research.reviewBacklog());A.equal(new Set(b.tasks.map(t=>t.taskId)).size,123);
+ A.deepEqual(b.schools.filter(s=>s.mentorReview==='missing-candidate').map(s=>s.schoolId).sort(),['bann','beschw','dunkel','erk','voodoo']);
+ A.equal(b.schools.flatMap(s=>s.sourceBoundEffects).length,72);A.equal(b.schools.flatMap(s=>s.proposedEffects).length,135);
+ A.deepEqual(b.tasks.find(t=>t.taskId==='MEC-013').candidateEffectIds,['pair:schwerefeld:umlenkfeld']);
+ A.deepEqual(b.tasks.find(t=>t.taskId==='MAT-009').candidateEffectIds,['016']);
+ A.ok(b.tasks.every(t=>!t.assignmentVerified&&!t.accessVerified&&t.candidateEffectIds.every(id=>rows.some(row=>row.id===id))));
+ A.ok(r.tasks.every(t=>!t.accessVerified&&t.learningGoals.length===0&&t.effectIds.length===0));
+ A.ok(b.tasks.filter(t=>t.reviewStatus==='unassigned').every(t=>!t.candidateEffectIds.length&&t.reason===null));
+ A.throws(()=>b.tasks.find(t=>t.taskId==='MAT-009').candidateEffectIds.push('fake'));
+});
