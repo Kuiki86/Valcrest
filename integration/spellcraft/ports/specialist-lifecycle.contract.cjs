@@ -70,3 +70,22 @@ for(const effectId of [r.COUNTER,r.REDIRECT,t.HEAL,t.CURSE])test(`${effectId}: p
  A.throws(()=>specialist.stagePersonalLifecycle(s,binding,{...action,authorized:false}),/INVALID_SPECIALIST_CONTEXT/);
  A.deepEqual(s,before);
 });
+const perception=engine('perception_engine'),cast=engine('cast_engine'),life=engine('effect_engine'),rev=require('./revocation');
+for(const effectId of [perception.ANALYSIS,perception.SENSOR,perception.TRACK])for(let rank=1;rank<=4;rank++)test(`${effectId} rank ${rank}: personal perception, private knowledge and lifecycle`,()=>{
+ let s=combat();s.actors.hero.progress.coreMastery={'ERK-01':5,'ERK-02':5,'ERK-03':5};delete s.actors.hero.progress.coreMastery[effectId];
+ if(effectId===perception.TRACK)s=call(perception.learnAnchor,s,q(s,'learn',{actorId:'hero',anchorId:'sig1',kind:'encounter',hostCheck:{authorized:true,actuallyAcquired:true}})).state;
+ const entry=c.spellSnapshot().entries.find(e=>e.id===effectId),origin={ownerId:'hero',discoveryId:'trial',profileId:'experiment',discoveryRevision:3},binding={actorId:'hero',effectId,rank,mastery:rank,catalogRevision:c.revision,profile:entry.draft.profile,...origin};
+ const inputs=effectId===perception.ANALYSIS?{targetId:'ring',hostCheck:{authorized:true,targetAccessible:true,safeResolution:true,fields:{material:{value:'SECRET',revision:'r1'}}}}:effectId===perception.TRACK?{anchorId:'sig1',hostCheck:{authorized:true}}:{hostCheck:{authorized:true}};
+ const action={actorId:'hero',effectId,rank,requestId:'perceive',revision:s.revision,authorized:true,inputs},before=copy(s),x=specialist.stagePersonalLifecycle(s,binding,action),saved=copy(x.state);
+ A.deepEqual(s,before);A.deepEqual(saved.actors.hero.progress,s.actors.hero.progress);A.deepEqual(saved.actors.hero.learnedFusions,s.actors.hero.learnedFusions);A.equal(saved.actors.hero.mana,100-sc.inspect(effectId).mana);A.equal(saved.actors.hero.actions,2);
+ cast.validateState(saved);A.equal(JSON.stringify([x.events,saved.chronicle]).includes('SECRET'),false);
+ if(effectId===perception.ANALYSIS){A.deepEqual(perception.readItem(saved,'hero','ring',{material:'r1'}),{material:'SECRET'});A.deepEqual(perception.readItem(saved,'foe','ring',{material:'r1'}),{});A.deepEqual(perception.readItem(saved,'hero','ring',{material:'r2'}),{});A.equal(rev.inventory({combat:saved},origin).length,0);}
+ else{
+  const instanceId='percept-perceive',row=rev.inventory({combat:saved},origin);A.equal(row.length,1);A.equal(row[0].engineId,'perception');A.equal(rev.inventory({suspendedCombat:saved},origin).length,1);A.equal(rev.inventory({combat:saved},{...origin,discoveryRevision:4}).length,0);
+  const measurement={signalId:'signal1',position:{x:2,y:1},ageMinutes:0,kind:'active',detected:true,samePlane:true,school:'arcana',element:'fire',bearing:90,strength:'strong',anchorId:'sig1',uncertainty:90,secret:'SECRET'};
+  const req=q(saved,'sample',{actorId:'hero',effectId:instanceId,hostCheck:{authorized:true,signals:[measurement]}}),sample=call(perception.sample,saved,req);replay(perception.sample,sample,req);
+  A.ok(perception.readSample(sample.state,'hero',instanceId).length);A.equal(perception.readSample(sample.state,'foe',instanceId),null);A.equal(JSON.stringify([sample.events,sample.state.chronicle,perception.readSample(sample.state,'hero',instanceId)]).includes('SECRET'),false);
+  const ended=copy(sample.state),events=[];life.end(ended,life.list(ended).find(e=>e.instanceId===instanceId),'revoked',(type,detail)=>events.push({type,...detail}));A.equal(perception.readSample(ended,'hero',instanceId),null);A.equal(rev.inventory({combat:ended},origin).length,0);A.equal(ended.actors.hero.mana,saved.actors.hero.mana);A.equal(JSON.stringify(events).includes('sig1'),false);
+ }
+ A.throws(()=>specialist.stagePersonalLifecycle(s,binding,{...action,actorId:'foe'}),/INVALID_SPECIALIST_CONTEXT/);
+});
