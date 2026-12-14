@@ -6,6 +6,7 @@ const catalog=require('./catalog'),{preview}=require('./specialist');
 const entries=catalog.spellSnapshot().entries.filter(e=>e.specialist);
 const index=new Map(entries.map(e=>[e.id,e]));
 const output=process.env.SPECIALIST_TRACE;
+const rejected=new Set();
 if(require.main===module){
  const evidence=fs.readFileSync(output,'utf8').trim().split('\n').map(line=>JSON.parse(line));
  assert.equal(entries.length,85);
@@ -28,6 +29,21 @@ if(require.main===module){
    const before=catalog.hash(state);
    const run=()=>preview(state,binding,action,rest[0]);
    const report=run();
+   if(!rejected.has(key)){
+    const reject=(b,a,code)=>{
+     assert.throws(()=>preview(state,b,a,rest[0]),new RegExp(code),key);
+     assert.equal(catalog.hash(state),before,key);
+    };
+    reject({...binding,catalogRevision:'stale'},action,'STALE_SPECIALIST');
+    reject({...binding,profile:{}},action,'STALE_SPECIALIST');
+    reject(binding,{...action,authorized:false},'INVALID_SPECIALIST_CONTEXT');
+    reject(binding,{...action,revision:revision+1},'INVALID_SPECIALIST_CONTEXT');
+    reject(binding,{...action,actorId:'foreign'},'INVALID_SPECIALIST_CONTEXT');
+    reject(binding,{...action,rank:rank+1},'INVALID_SPECIALIST_CONTEXT');
+    reject(binding,{...action,inputs:{...inputs,unregisteredField:true}},'INVALID_SPECIALIST_FIELDS');
+    assert.deepEqual(Object.keys(report).sort(),['effectId','catalogRevision','rank','mode','trigger','manaSpent','manaReserved','revision','stateDigest','eventDigest','receiptDigest'].sort());
+    rejected.add(key);
+   }
    const restored=JSON.parse(JSON.stringify(result.state));
    if(e.specialist.mode==='world')require('../valcrest_spellcraft_work/treatment_engine').validateWorld(restored);
    else require('../valcrest_spellcraft_work/cast_engine').validateState(restored);
