@@ -321,7 +321,7 @@ test('native condition source overlap and unsupported state rejected without mut
  const x=fixture(),e=x.c.en[0];e.cond.blinded=1;
  const b=cp(x.s);x.g.hitEnemy(e,1,'phys',{cond:'blinded',src:'Test'});const a=cp(x.s);
  A.throws(()=>port.bindExclusive(b,x.s,scope,'same',{store:'condition',targetId:e.id,conditionId:'blinded'}),/NATIVE_EXCLUSIVE_OVERLAP/);
- A.throws(()=>port.bindExclusive(b,x.s,scope,'other',{store:'condition',targetId:e.id,conditionId:'burning'}),/NATIVE_CONDITION_SCOPE/);
+ A.throws(()=>port.bindExclusive(b,x.s,scope,'other',{store:'condition',targetId:e.id,conditionId:'burning'}),/NATIVE_DOT_SHARED_REQUIRED/);
  A.deepEqual(x.s,a);
 });
 
@@ -471,4 +471,72 @@ test('pooled shield attribution bounds protect official points for every small c
   }else A.throws(()=>port.project(s,plan),/NATIVE_SHARED_ALLOCATION_REVIEW/);
   A.deepEqual(s,old);
  }
+});
+
+for(const conditionId of ['bleeding','poisoned','burning'])test('native '+conditionId+' explicit DOT and critical revoke do not reverse damage',()=>{
+ const x=statusFixture(conditionId),{g,s,e,loc}=x;g.math.random=()=>0.99;
+ e.cond[conditionId]=1;const b=cp(s);
+ g.hitEnemy(e,1,'phys',{cond:conditionId,bind:true,src:'DOT Test'});
+ port.sharedWrite(b,s,loc,{kind:'set',amount:g.condDur(true),scope,requestId:'dot'});
+ e._dec=[conditionId];g.H().hp=10000;
+ const before=cp(s);g.enemyTurn();
+ A.ok(e.hp<before.combat.en[0].hp);
+ port.sharedWrite(before,s,loc,{kind:'tick',amount:1});
+ const restored=reload(s),saved=cp(restored.S()),r=mixed(restored,'exploit').api.transact(request(restored));
+ A.equal(r.receipt.ended,2);A.equal(restored.C().en[0].cond[conditionId],undefined);
+ A.equal(restored.C().en[0].hp,saved.combat.en[0].hp);A.deepEqual(restored.H(),saved.hero);
+});
+test('native B20 official item poison survives removal of personal MAX contribution',()=>{
+ const x=statusFixture('poisoned'),{g,s,e,loc}=x;
+ e.rc11B20Poison=2;const b=cp(s);e.cond.poisoned=4;
+ port.sharedWrite(b,s,loc,{kind:'max',amount:4,scope,requestId:'personalPoison'});
+ const r=mixed(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,2);A.equal(g.C().en[0].cond.poisoned,2);A.equal(g.C().en[0].rc11B20Poison,2);
+});
+test('B20 coupled to sole personal poison pauses critical review rather than silently erase official stack',()=>{
+ const x=statusFixture('poisoned'),{g,s,e,loc}=x;e.cond.poisoned=1;
+ let b=cp(s);e.cond.poisoned=4;port.sharedWrite(b,s,loc,{kind:'set',amount:4,scope,requestId:'personalPoison'});
+ b=cp(s);e.rc11B20Poison=2;port.sharedWrite(b,s,loc,{kind:'aux'});
+ const saved=cp(s),r=mixed(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.status,'review-required');A.equal(r.receipt.paused,true);A.equal(r.receipt.ended,0);
+ A.deepEqual(g.C(),saved.combat);
+});
+test('B20 native tick uses existing rule and unobserved auxiliary mutation is rejected',()=>{
+ const x=statusFixture('poisoned'),{g,s,e,loc}=x;e.rc11B20Poison=2;
+ let b=cp(s);e.cond.poisoned=4;port.sharedWrite(b,s,loc,{kind:'max',amount:4,scope,requestId:'personalPoison'});
+ const before=cp(s);e.rc11B20Poison=1;
+ A.throws(()=>port.inventory(s,scope),/NATIVE_DOT_AUX_UNOBSERVED/);
+ port.sharedWrite(before,s,loc,{kind:'aux'});
+ A.equal(port.inventory(s,scope).length,2);
+ const r=mixed(g,'exploit').api.transact(request(g));A.equal(r.receipt.ended,2);A.equal(g.C().en[0].rc11B20Poison,1);
+});
+test('personal OwnBurn provenance removed without erasing official remaining burn',()=>{
+ const x=statusFixture('burning'),{g,s,e,loc}=x;delete e.rc11OwnBurn;
+ const b=cp(s);e.cond.burning=4;e.rc11OwnBurn=true;
+ port.sharedWrite(b,s,loc,{kind:'max',amount:4,scope,requestId:'ownBurn',burnWrite:true});
+ const r=mixed(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,2);A.equal(g.C().en[0].cond.burning,2);A.equal(g.C().en[0].rc11OwnBurn,undefined);
+});
+test('official same-value OwnBurn refresh survives experimental removal',()=>{
+ const x=statusFixture('burning'),{g,s,e,loc}=x;let b=cp(s);
+ e.cond.burning=4;e.rc11OwnBurn=true;
+ port.sharedWrite(b,s,loc,{kind:'max',amount:4,scope,requestId:'ownBurn',burnWrite:true});
+ b=cp(s);port.sharedWrite(b,s,loc,{kind:'max',amount:2,burnWrite:true});
+ const r=mixed(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,2);A.equal(g.C().en[0].cond.burning,2);A.equal(g.C().en[0].rc11OwnBurn,true);
+});
+test('native OwnBurn expiration clears marker without restoring prior damage',()=>{
+ const x=statusFixture('burning'),{g,s,e,loc}=x;let b=cp(s);
+ e.cond.burning=1;e.rc11OwnBurn=true;
+ port.sharedWrite(b,s,loc,{kind:'set',amount:1,scope,requestId:'ownBurn',burnWrite:true});
+ b=cp(s);e._dec=['burning'];g.H().hp=10000;g.math.random=()=>0.99;g.enemyTurn();
+ A.equal(e.cond.burning,undefined);A.equal(e.rc11OwnBurn,undefined);
+ port.sharedWrite(b,s,loc,{kind:'tick',amount:1});
+ A.equal(port.inventory(s,scope).some(r=>r.origin==='experimental'&&r.engineId==='nativeCondition'),false);
+});
+test('native DOT extension follows existing duration, no invented new independent stack',()=>{
+ const x=statusFixture('bleeding'),{g,s,e,loc}=x;
+ let b=cp(s);e.cond.bleeding=4;port.sharedWrite(b,s,loc,{kind:'max',amount:4,scope,requestId:'bleed'});
+ b=cp(s);e.cond.bleeding++;port.sharedWrite(b,s,loc,{kind:'extend',amount:1});
+ const r=mixed(g,'exploit').api.transact(request(g));A.equal(r.receipt.ended,2);A.equal(g.C().en[0].cond.bleeding,3);
 });

@@ -10,7 +10,8 @@ const stores=['persist','queue','traps'];
 const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition'};
 // Only simple native enemy countdown states; DOT stacks, control protection,
 // oath/wet/frozen interactions and world disease require their own projection.
-const supportedConditions=['blinded','slowed','marked','chilled','cursed','madness'];
+const dotConditions=['bleeding','poisoned','burning'];
+const supportedConditions=['blinded','slowed','marked','chilled','cursed','madness',...dotConditions];
 const scopeKeys=['ownerId','discoveryId','profileId','discoveryRevision'];
 const scopeOf=v=>Object.fromEntries(scopeKeys.map(k=>[k,v[k]]));
 const matches=(a,b)=>a&&scopeKeys.every(k=>a[k]===b[k]);
@@ -60,10 +61,18 @@ function value(c,tag){
  const amount=targets[0].cond[tag.conditionId]??0;
  ok(int(amount),'NATIVE_CONDITION_SHAPE');return {amount};
 }
+function dotAux(c,l){
+ if(l.store!=='condition'||!dotConditions.includes(l.conditionId))return null;
+ const e=c.en.find(e=>e.id===l.targetId);ok(e,'NATIVE_CONDITION_TARGET');
+ if(l.conditionId==='burning')return {ownBurn:!!e.rc11OwnBurn};
+ if(l.conditionId==='poisoned'){const stack=e.rc11B20Poison??0;ok(int(stack,0)&&stack<=2,'NATIVE_DOT_AUX');return {itemPoison:stack};}
+ return {};
+}
 function validateExclusive(c,r,runId){
  const t=r?.tag;ok(t&&['shield','condition'].includes(t.store),'NATIVE_EXCLUSIVE_SHAPE');
  validateTag(t,runId,t.store);
  ok(t.ordinal===0&&int(r.current?.amount,1)&&r.uncertain!==true&&same(value(c,t),r.current),'NATIVE_EXCLUSIVE_UNCERTAIN');
+ ok(t.store!=='condition'||!dotConditions.includes(t.conditionId),'NATIVE_DOT_SHARED_REQUIRED');
  if(t.store==='shield')ok(Array.isArray(r.priorTraits)&&r.priorTraits.every(x=>typeof x==='string'),'NATIVE_SHIELD_SHAPE');
  return t;
 }
@@ -87,7 +96,7 @@ function tighten(parts,total){
 }
 function sharedTags(g){
  const found=new Map();
- for(const p of [...g.parts,...(g.traits??[])]){
+ for(const p of [...g.parts,...(g.traits??[]),...(g.burnOwners??[])]){
   if(p.tag){const old=found.get(p.tag.instanceId);ok(!old||same(old,p.tag),'NATIVE_SHARED_ORIGIN');found.set(p.tag.instanceId,p.tag);}
  }
  return [...found.values()];
@@ -107,13 +116,22 @@ function validateShared(c,g,runId){
   const traitIds=g.traits.filter(p=>p.tag).map(p=>p.tag.instanceId);
   ok(new Set(traitIds).size===traitIds.length,'NATIVE_SHARED_ORIGIN');
  }else ok(g.traits===undefined&&Math.max(0,...g.parts.map(p=>p.hi))===now.amount,'NATIVE_SHARED_CONDITION');
+ const aux=dotAux(c,l);
+ if(aux!==null){
+  ok(same(g.dotAux,aux),'NATIVE_DOT_AUX_UNOBSERVED');
+  if(l.conditionId==='burning'){
+   ok(Array.isArray(g.burnOwners)&&g.burnOwners.every(p=>p&&(p.tag===null||p.tag&&typeof p.tag==='object'))&&
+    Boolean(g.burnOwners.length)===aux.ownBurn&&new Set(g.burnOwners.map(p=>p.tag?.instanceId??null)).size===g.burnOwners.length,'NATIVE_DOT_BURN_ORIGIN');
+  }else ok(g.burnOwners===undefined,'NATIVE_DOT_BURN_ORIGIN');
+ }else ok(g.dotAux===undefined&&g.burnOwners===undefined,'NATIVE_DOT_AUX');
  const tags=sharedTags(g);
  ok(tags.length>0,'NATIVE_SHARED_EMPTY');
  for(const t of tags){validateTag(t,runId,l.store);ok(locator(t)===locator(l)&&[0,1].includes(t.ordinal),'NATIVE_SHARED_ORIGIN');}
  return tags;
 }
 function sharedWrite(before,after,location,operation){
- const {kind,scope=null,requestId,amount,traitsWritten=false,slot='combat'}=operation??{};
+ const {kind,scope=null,requestId,amount,traitsWritten=false,burnWrite=false,slot='combat'}=operation??{};
+ ok(typeof burnWrite==='boolean','NATIVE_DOT_AUX');
  ok(typeof traitsWritten==='boolean'&&slots.includes(slot)&&location&&['shield','condition'].includes(location.store)&&
   Object.keys(location).every(k=>location.store==='shield'?k==='store':['store','targetId','conditionId'].includes(k)),'NATIVE_SHARED_SCOPE');
  const shield=location.store==='shield',c=before[slot],n=after[slot],runId=before.persist?.run_id;
@@ -121,12 +139,15 @@ function sharedWrite(before,after,location,operation){
   same(sharedRows(c),sharedRows(n))&&same(exclusiveRows(c),exclusiveRows(n))&&
   same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_SHARED_OBSERVATION');
  const old=value(c,location),now=value(n,location),key=locator(location),known=all(before);
+ const oldAux=dotAux(c,location),newAux=dotAux(n,location),burn=location.store==='condition'&&location.conditionId==='burning';
+ ok(burn||!burnWrite,'NATIVE_DOT_AUX');
  const groups=clone(sharedRows(c)),idx=groups.findIndex(g=>locator(g.location)===key);
  const exclusive=clone(exclusiveRows(c)),ei=exclusive.findIndex(r=>locator(r.tag)===key),prior=exclusive[ei];
  ok(idx<0||ei<0,'NATIVE_SHARED_ORIGIN');
  let group=groups[idx];
  if(!group){
   group={location:clone(location),parts:old.amount?[{tag:prior?.tag??null,lo:old.amount,hi:old.amount}]:[]};
+  if(oldAux!==null){group.dotAux=oldAux;if(burn)group.burnOwners=oldAux.ownBurn?[{tag:null}]:[];}
   if(shield)group.traits=prior?[{tag:null,value:clone(prior.priorTraits)},{tag:clone(prior.tag),value:clone(old.traits)}]:
    [{tag:null,value:clone(old.traits)}];
  }
@@ -157,12 +178,34 @@ function sharedWrite(before,after,location,operation){
   if(kind==='set'||kind==='max'){
    ok(int(amount,1)&&now.amount===(kind==='set'?amount:Math.max(old.amount,amount)),'NATIVE_SHARED_WRITE');
    if(kind==='set')group.parts=[part(amount)];else group.parts.push(part(amount));
+  }else if(kind==='extend'){
+   // Native extensions apply to the currently running duration. The host
+   // must identify an official extension of existing sources, not a new cast.
+   ok(scope===null&&dotConditions.includes(location.conditionId)&&int(amount,1)&&old.amount>0&&now.amount===old.amount+amount,'NATIVE_SHARED_WRITE');
+   group.parts=group.parts.map(p=>({...p,lo:p.lo+amount,hi:p.hi+amount}));
+  }else if(kind==='aux'){
+   ok(location.conditionId==='poisoned'&&scope===null&&now.amount===old.amount,'NATIVE_DOT_AUX');
   }else if(kind==='tick'){
    ok(int(amount,1)&&now.amount===Math.max(0,old.amount-amount),'NATIVE_SHARED_WRITE');
    group.parts=group.parts.map(p=>({...p,lo:Math.max(0,p.lo-amount),hi:Math.max(0,p.hi-amount)})).filter(p=>p.hi>0);
   }else{
    ok(kind==='clear'&&now.amount===0,'NATIVE_SHARED_WRITE');group.parts=[];
   }
+ }
+ if(oldAux!==null){
+  if(burn){
+   // Native OwnBurn is sticky until cleared; observe actual set/clear writes,
+   // including true -> true. Never infer ownership from a duration snapshot.
+   if(burnWrite){ok(writing&&newAux.ownBurn,'NATIVE_DOT_AUX');group.burnOwners.push({tag:clone(tag)});}
+   else if(!newAux.ownBurn&&oldAux.ownBurn){ok(['tick','clear'].includes(kind)&&now.amount===0,'NATIVE_DOT_AUX');group.burnOwners=[];}
+   else ok(same(oldAux,newAux),'NATIVE_DOT_AUX');
+   group.burnOwners=group.burnOwners.filter((p,i,a)=>a.findIndex(q=>(q.tag?.instanceId??null)===(p.tag?.instanceId??null))===i);
+  }else if(location.conditionId==='poisoned'){
+   // B20 is an existing item-throw-only proc. Observe the native item update
+   // separately; do not treat its extra ticks as a personal spell duration.
+   if(kind==='aux')ok(scope===null,'NATIVE_DOT_AUX');else ok(same(oldAux,newAux),'NATIVE_DOT_AUX');
+  }
+  group.dotAux=newAux;
  }
  if(ei>=0)exclusive.splice(ei,1);
  if(idx>=0)groups.splice(idx,1);
@@ -186,6 +229,16 @@ function removeShared(c,ids){
   }else{
    g.parts=g.parts.filter(p=>!chosen(p));const amount=Math.max(0,...g.parts.map(p=>p.hi));
    const e=c.en.find(e=>e.id===l.targetId);
+   // An official B20 stack needs base poison to tick. Do not silently destroy
+   // that item effect by revoking its sole remaining enabling source.
+   if(l.conditionId==='poisoned'&&!amount&&g.dotAux.itemPoison>0)throw Error('NATIVE_SHARED_ALLOCATION_REVIEW');
+   if(l.conditionId==='burning'){
+    g.burnOwners=g.burnOwners.filter(p=>!chosen(p));
+    const ownBurn=g.burnOwners.length>0;
+    if(!amount&&ownBurn)throw Error('NATIVE_SHARED_ALLOCATION_REVIEW');
+    if(ownBurn)e.rc11OwnBurn=true;else delete e.rc11OwnBurn;
+    g.dotAux={ownBurn};
+   }
    if(amount)e.cond[l.conditionId]=amount;else delete e.cond[l.conditionId];
   }
   if(sharedTags(g).length)kept.push(g);
@@ -267,6 +320,7 @@ function bindExclusive(before,after,scope,requestId,location){
  const tag={...scopeOf(scope),runId,requestId,store:location.store,ordinal:0,
   ...(location.store==='condition'?{targetId:location.targetId,conditionId:location.conditionId}:{})};
  tag.instanceId=instanceId(tag,tag.store);
+ ok(tag.store!=='condition'||!dotConditions.includes(tag.conditionId),'NATIVE_DOT_SHARED_REQUIRED');
  const old=value(c,tag),now=value(n,tag);
  ok(old.amount===0&&now.amount>0&&!exclusiveRows(c).some(r=>locator(r.tag)===locator(tag))&&
   !sharedRows(c).some(r=>locator(r.location)===locator(tag))&&same(sharedRows(c),sharedRows(n))&&
@@ -301,7 +355,7 @@ function inventory(save,scope){
  validScope(scope);
  return all(save).filter(x=>matches(x.origin,scope)).map(x=>({...scopeOf(scope),origin:'experimental',active:true,
   // Traps have no native round limit. Existing D04 review policy applies.
-  bounded:!['traps','shield'].includes(x.store),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'}));
+  bounded:!['traps','shield'].includes(x.store)&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'}));
 }
 // Exact pending native rows only. Secondary effects created by execution, shared
 // statuses, shields, and world effects still require their own host projection.
