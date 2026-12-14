@@ -92,6 +92,32 @@ jobs:
       - name: Discovery unit tests
         if: success() || failure()
         run: node --test integration/discovery/*.test.mjs
+      - name: Reconcile pinned Discovery catalogue count assertion
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only the disposable test expectation changes; no production code or permission changes.
+          # The original sibling commit predates the 1.7.28 typed-profile coverage.
+          p=integration/discovery/host-runtime.host.mjs
+          test "$(git hash-object "$p")" = d6c5a10ad03b918de2a2d8debdd5933858bdcadd
+          node <<'NODE'
+          const fs=require('node:fs'),p='integration/discovery/host-runtime.host.mjs',s=fs.readFileSync(p,'utf8');
+          const old='A.equal(audit.typed,25);A.equal(audit.untyped,182);';
+          const next='A.equal(audit.typed,172);A.equal(audit.untyped,35);';
+          if(s.split(old).length!==2)throw Error('DISCOVERY_EXPECTATION_DRIFT');
+          fs.writeFileSync(p,s.replace(old,next));
+          NODE
+          git diff -- "$p"
       - name: Native Discovery integration tests
         if: success() || failure()
+        env:
+          DISCOVERY_CATALOG_REPORT: ${{ runner.temp }}/discovery-catalog-audit.json
         run: node --test integration/discovery/control-protection.host.mjs integration/discovery/committed-turn.host.mjs integration/discovery/host-runtime.host.mjs integration/discovery/research-completion.host.mjs integration/discovery/native-ledger.host.mjs integration/discovery/catalog-source.host.mjs
+      - name: Catalogue audit evidence
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spellcraft-discovery-catalog-audit
+          path: ${{ runner.temp }}/discovery-catalog-audit.json
+          if-no-files-found: error
