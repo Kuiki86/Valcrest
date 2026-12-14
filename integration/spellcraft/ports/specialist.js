@@ -80,12 +80,16 @@ function invoke(snapshot,binding,action,environment,personal=false){
  const state=structuredClone(snapshot);
  const source=snapshot.actors[actorId];
  if(personal){
-  ok(['prepare','begin'].includes(spec.trigger)&&spec.parent===entry.id&&int(binding.mastery,rank,4)&&
+  ok((['prepare','begin'].includes(spec.trigger)||spec.engine==='perception_engine')&&spec.parent===entry.id&&int(binding.mastery,rank,4)&&
    id(binding.discoveryId)&&id(binding.profileId)&&int(binding.discoveryRevision),'INVALID_PERSONAL_LIFECYCLE');
   // Lend exactly the host-proven rank on the isolated copy. No new unlock or XP.
   const actor=state.actors[actorId];
-  if(!actor.learnedFusions.includes(spec.parent))actor.learnedFusions.push(spec.parent);
-  (actor.progress.fusionMastery??={})[spec.parent]=binding.mastery;
+  if(spec.engine==='perception_engine'){
+   (actor.progress.coreMastery??={})[spec.parent]=binding.mastery;
+  }else{
+   if(!actor.learnedFusions.includes(spec.parent))actor.learnedFusions.push(spec.parent);
+   (actor.progress.fusionMastery??={})[spec.parent]=binding.mastery;
+  }
  }
  const result=spec.trigger==='prepare'?require('../valcrest_spellcraft_work/reaction_engine').prepare(state,request):
   spec.trigger==='begin'?require('../valcrest_spellcraft_work/treatment_engine').begin(state,request):
@@ -98,10 +102,14 @@ function invoke(snapshot,binding,action,environment,personal=false){
   const actor=result.state.actors[actorId];
   actor.progress=structuredClone(source.progress);
   actor.learnedFusions=structuredClone(source.learnedFusions);
-  const instance=reserved?actor.reaction:result.state.rituals[action.requestId];
-  ok(instance?.id===action.requestId&&instance.spellId===entry.id,'MISSING_LIFECYCLE_INSTANCE');
-  instance.originKey=require('./revocation').originKey({...binding,ownerId:actorId});
-  if(reserved)require('../valcrest_spellcraft_work/cast_engine').validateState(result.state);
+  const perception=spec.engine==='perception_engine';
+  const instance=perception?result.state.perceptionEffects?.['percept-'+action.requestId]:reserved?actor.reaction:result.state.rituals[action.requestId];
+  // Analysis is instantaneous: its private findings are not a running effect.
+  if(!perception||spec.operation!=='analyse'){
+   ok(instance?.id===(perception?'percept-':'')+action.requestId&&instance.spellId===entry.id,'MISSING_LIFECYCLE_INSTANCE');
+   instance.originKey=require('./revocation').originKey({...binding,ownerId:actorId});
+  }
+  if(spec.mode==='combat')require('../valcrest_spellcraft_work/cast_engine').validateState(result.state);
   else require('../valcrest_spellcraft_work/treatment_engine').validateWorld(result.state);
  }
  return {entry,spec,result,cost,reserved};
