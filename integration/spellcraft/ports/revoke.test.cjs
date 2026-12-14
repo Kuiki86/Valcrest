@@ -370,3 +370,23 @@ for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','e
  if(reason==='exploit'){A.equal(rev.inventory(x.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,effectId===t.STASIS?'stasis':effectId===g.SPELL?'gravityField':'magneticField');}else A.deepEqual(after,before);
  A.ok((await api.transact('hero',q)).replayed);
 });
+for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','exploit'])for(const effectId of ['pair:heiligeslicht:umlenkfeld','015','016','pair:004:ERK-01:ALT-071'])test(`${slot}: optics or settled structure ${effectId} D04 ${reason}`,async()=>{
+ const rev=require('./revocation'),{stagePersonalLifecycle}=require('./specialist'),u=require('../valcrest_spellcraft_work/structure_engine'),optic=require('../valcrest_spellcraft_work/optical_cast'),f=require('../valcrest_spellcraft_work/fusion_effects');
+ const ctx=hostContext(),{state,binding,action}=fixture(effectId,3);
+ state.actors.hero.position={x:1,y:3};state.actors.foe.position={x:6,y:6};state.actors.hero.progress.characterLevel=20;
+ Object.assign(state.actors.hero.progress.coreMastery,Object.fromEntries(require('../valcrest_spellcraft_work/registry.json').cores.map(e=>[e.id,5])));
+ const p=(x,y)=>({x,y,z:0}),light=effectId===optic.SPELL,curse=effectId==='pair:004:ERK-01:ALT-071';
+ const source={id:'lamp',position:p(1,3),direction:{x:1,y:0},energy:100};
+ const oh={authorized:true,sourceConfirmed:true,nodesConfirmed:true,accessibleCells:Array.from({length:state.arena.width*state.arena.height},(_,i)=>p(i%state.arena.width,Math.floor(i/state.arena.width)))};
+ const inputs=light?{source,nodes:[{id:'mirror',position:p(3,3),kind:'reflect',magical:true,normal:{x:-1,y:0},transmission:1}],hostCheck:oh}:{objectId:'gate',hostCheck:{authorized:true,effectId,accessible:true,objectId:'gate',visible:true,lineOfSight:true,rolls:Array(u.rule(effectId==='015'?'015':'016',3).dice).fill(2),resolvedDamage:28,professionBonus:0,safeInspection:true,revision:'rev'}};
+ if(!light)state.structures={gate:{id:'gate',position:p(2,3),points:20,maxPoints:100,material:'organic-glass',blocking:false,protected:false,quest:false,artifact:false,resonant:true,missingMatter:false}};
+ if(curse)state.curses={gate:{active:true,hidden:true,revision:'rev',trigger:'secret-trigger',effect:'weakness',countermeasure:'break'}};
+ const staged=stagePersonalLifecycle(state,binding,{...action,inputs});ctx.save[slot]=JSON.parse(JSON.stringify(staged.state));if(slot==='suspendedCombat')delete ctx.save.combat;
+ const s=ctx.save[slot],before=structuredClone(s),q=revoke(ctx,reason),api=createHost(services(ctx));
+ A.equal(ctx.revocation.inventory.effects.length,light?1:0);
+ const result=await api.transact('hero',q),after=ctx.save[slot];A.equal(result.receipt.paused,false);A.equal(result.receipt.ended,light&&reason==='exploit'?1:0);
+ A.deepEqual(after.actors,before.actors);A.deepEqual(after.structures,before.structures);A.deepEqual(after.curses,before.curses);
+ if(light&&reason==='exploit'){A.equal(rev.inventory(ctx.save,{...binding,ownerId:'hero'}).length,0);A.equal(result.receipt.cleanupReceipt.results[0].engineId,'opticalField');}else A.deepEqual(after,before);
+ if(curse)A.equal(f.readCurse(after,'hero','gate').trigger,'secret-trigger');
+ A.ok((await api.transact('hero',q)).replayed);
+});
