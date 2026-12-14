@@ -37,3 +37,7 @@ Trugzwilling und Sphärentrug I–IV, Schleier II–IV sowie korrekte Sperre I; 
 ## Fortschreibung W13i (14.12.2026)
 
 Wächterrune und Arkane Siegelrune I–IV: 26/65 Profile isoliert geprüft, 39 offen. 253/253 Porttests und separat 104/104 D04-Tests. Permanente Runen bei gewöhnlichem Widerruf review-required; kritische Entfernung über rune_permission.remove, unabhängige Runen geschützt. Persönliche Minenbindung und native Weltprojektion weiterhin gesperrt. Entscheidung 35. Nächste Familie Auren; W14–16 unverändert. Keine Freigabe.
+
+## Fortschreibung W13j (14.12.2026)
+
+Fünf Aurafusionen I–IV isoliert geprüft; 31/65 Profile, 34 offen. 273/273 Porttests, separat 124/124 D04-Tests. Gemeinsames endAura entfernt Herkunft und betroffene Cache-Zugehörigkeiten ohne verbrauchte Tick-Schlüssel zu löschen. Unabhängige Quellen bleiben, Fallback durch Originalprojektor. Entscheidung 36. Vitalität 019 gesondert prüfen; räumliche Magie als nächstes. Kein nativer Gesamtprüflauf, keine Freigabe.
