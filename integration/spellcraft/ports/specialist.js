@@ -67,6 +67,12 @@ for(const p of fusion.list()){
   group('fusion_effects',op==='metal'?'equipmentOrStructure':op==='curse'?'subject':'structure','objectId hostCheck',{[p.id]:op});
 }
 function describe(key){return structuredClone(profiles.get(key));}
+// Structural coverage only; this does not attest entitlement, host input or execution.
+function personalLifecycleAvailable(effectId){
+ const spec=profiles.get(effectId);
+ return !!spec&&(['prepare','begin'].includes(spec.trigger)||['perception_engine','acoustic_engine','animal_speech','signal_fusion_engine','illusion_engine','rune_permission','fusion_effects','spatial_engine','temporal_engine','gravity_engine','magnetism_engine'].includes(spec.engine)||structureLifecycle.supports(spec)||attributeLifecycle.supports(spec)||controlLifecycle.supports(spec)||finalLifecycle.supports(spec))&&(spec.parent===effectId||effectId==='V-024'||effectId==='V-027')&&
+  (spec.engine!=='fusion_effects'||spec.target==='aura'||structureLifecycle.supports(spec));
+}
 // Bind only inside the server after resolving a trusted, isolated snapshot.
 // Caller supplies engine evidence, never a request object from a player or DM.
 function invoke(snapshot,binding,action,environment,personal=false){
@@ -84,7 +90,7 @@ function invoke(snapshot,binding,action,environment,personal=false){
  const state=structuredClone(snapshot);
  const source=snapshot.actors[actorId];
  if(personal){
-  ok((['prepare','begin'].includes(spec.trigger)||['perception_engine','acoustic_engine','animal_speech','signal_fusion_engine','illusion_engine','rune_permission','fusion_effects','spatial_engine','temporal_engine','gravity_engine','magnetism_engine'].includes(spec.engine)||structureLifecycle.supports(spec)||attributeLifecycle.supports(spec)||controlLifecycle.supports(spec)||finalLifecycle.supports(spec))&&(spec.parent===entry.id||entry.id==='V-024'||entry.id==='V-027')&&int(binding.mastery,rank,4)&&
+  ok(personalLifecycleAvailable(entry.id)&&int(binding.mastery,rank,4)&&
    id(binding.discoveryId)&&id(binding.profileId)&&int(binding.discoveryRevision),'INVALID_PERSONAL_LIFECYCLE');
   // Lend exactly the host-proven rank on the isolated copy. No new unlock or XP.
   const actor=state.actors[actorId];
@@ -208,4 +214,4 @@ function preview(snapshot,binding,action,environment){
 function stagePersonalLifecycle(snapshot,binding,action){
  return invoke(snapshot,binding,action,undefined,true).result;
 }
-module.exports={describe,preview,stagePersonalLifecycle};
+module.exports={describe,preview,stagePersonalLifecycle,personalLifecycleAvailable};
