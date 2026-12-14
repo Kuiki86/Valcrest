@@ -103,7 +103,21 @@ function createVerifiedWorldRevocation(ports){
   const {actor,envelope:e}=await boundary.open(session,expectedRunId),actorId=actor.ownerId;
   const key=hash([actorId,q.requestId]),prior=e.save.spellcraft?.portReceipts?.[key];
   if(prior){
-   ok(prior.runId===e.runId&&prior.requestEpoch===expectedEpoch,'REQUEST_REUSED');
+   ok(prior.kind==='revoke'&&prior.runId===e.runId&&prior.requestEpoch===expectedEpoch&&
+    prior.revision===q.expectedRevision+1&&prior.revision<=e.revision&&e.epoch>=expectedEpoch+1&&
+    prior.revocationBinding?.ownerId===actorId&&prior.revocationBinding.discoveryId===q.discoveryId&&prior.paused===false&&
+    prior.ended===0&&prior.adjusted===0,'REQUEST_REUSED');
+   // Immediately after the uncertain commit, verify the actual marker and
+   // exact no-effect scope again. A later receipt is historical, not a new
+   // statement about currently active effects or authorization.
+   if(e.revision===prior.revision){
+    const b=prior.revocationBinding,entry=e.save.spellcraft.experimental?.[q.discoveryId];
+    const marker=entry?.revocation;
+    ok(entry?.ownerId===actorId&&entry.profileId===b.profileId&&entry.discoveryRevision===b.discoveryRevision&&
+     marker?.epoch===expectedEpoch+1&&marker.decisionId===b.decisionId&&marker.reason===b.reason&&marker.critical===prior.critical&&marker.paused===false,
+     'NATIVE_REVOCATION_UNCONFIRMED');
+    await inventory(e,b);
+   }
    return createHost({authenticate:async()=>actorId,read:async()=>({actorId,revision:e.revision,epoch:e.epoch,save:e.save}),
     commit:async()=>{throw Error('REPLAY_WRITE');},discovery:d}).transact(session,q);
   }
@@ -128,6 +142,7 @@ function createVerifiedWorldRevocation(ports){
    commit:async change=>{
     const receipt=change.save.spellcraft.portReceipts[key];ok(receipt.paused===false&&receipt.ended===0&&receipt.adjusted===0,'NATIVE_EFFECT_PROJECTION_REQUIRED');
     receipt.runId=e.runId;receipt.requestEpoch=e.epoch;
+    receipt.revocationBinding={...scope,decisionId:order.decisionId,reason:order.reason};
     const save=ports.sealNativeSave(structuredClone(change.save),{runId:e.runId,expectedRevision:e.revision,revision:change.revision,
      event:{kind:'spellcraft-revoke',requestId:q.requestId,discoveryId:q.discoveryId}});
     ok(same({...save,persist:change.save.persist},change.save),'NATIVE_STAGED_SAVE_CHANGED');
