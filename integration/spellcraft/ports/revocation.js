@@ -20,8 +20,13 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
    if(tag===key)rows.push({...provenance,origin:'experimental',active:true,bounded:int(remaining,1),
     instanceId:hash([slot,key,engineId,instance]),engineId,terminationOperationId:engineId+'.end'});
   }
-  for(const [actor,a] of Object.entries(s.actors))if(a.elementShield)
-   add(a.elementShield.originKey,'shield',[actor,a.elementShield.id],a.elementShield.remaining);
+  for(const [actor,a] of Object.entries(s.actors)){
+   if(a.elementShield)add(a.elementShield.originKey,'shield',[actor,a.elementShield.id],a.elementShield.remaining);
+   if(a.reaction){
+    if(a.reaction.originKey===key)ok(actor===ownerId,'REACTION_ORIGIN_OWNER_MISMATCH');
+    add(a.reaction.originKey,'reaction',[actor,a.reaction.id],1);
+   }
+  }
   for(const [store,kind] of [['transformations','transformation'],['controlledConstructs','controlledConstruct'],['astral','astral'],['imperatives','imperative'],['sealRunes','seal']]){
    for(const e of Object.values(s[store]??{}))add(e.originKey,kind,e.id,kind==='imperative'?1:e.remaining);
   }
@@ -53,7 +58,8 @@ function terminate(s,key,requestId){
    const source=instance.kind==='transformation'?next.transformations[instance.ownerId]:
     instance.kind==='controlledConstruct'?next.controlledConstructs[instance.instanceId]:
     instance.kind==='astral'?next.astral[instance.instanceId]:
-    instance.kind==='imperative'?next.imperatives[instance.recipientId]:null;
+    instance.kind==='imperative'?next.imperatives[instance.recipientId]:
+    instance.kind==='reaction'?actor?.reaction:null;
    if(source?.originKey===key){
     life.end(next,instance,'revoked',emit);ended++;
    }else if(instance.kind==='strengthening'&&next.strengthening[instance.recipientId]?.originKey===key){
@@ -158,4 +164,38 @@ function apply(save,actorId,q,ctx,discovery,receipt){
  save.spellcraft.revision++;
  return result;
 }
-module.exports={apply,inventory,originKey};
+// World ritual projection: the authenticated native host must supply the
+// existing treatment snapshot and commit its replacement with the same save.
+// This helper owns no storage and must not be used as a second save path.
+function ritualInventory(world,decision){
+ const treatment=require('../valcrest_spellcraft_work/treatment_engine');
+ treatment.validateWorld(world);
+ const provenance={ownerId:decision.ownerId,discoveryId:decision.discoveryId,profileId:decision.profileId,discoveryRevision:decision.discoveryRevision};
+ const key=originKey(provenance),legacy=hash([decision.ownerId,decision.discoveryId]),rows=[];
+ for(const t of Object.values(world.rituals)){
+  if(t.state!=='running')continue;
+  ok(t.originKey!==legacy,'LEGACY_PROVENANCE_REVIEW');
+  if(t.originKey===key){
+   ok(t.actorId===decision.ownerId,'RITUAL_ORIGIN_OWNER_MISMATCH');
+   rows.push({...provenance,origin:'experimental',active:true,bounded:true,
+    instanceId:hash(['world-ritual',key,t.id]),engineId:'ritual',terminationOperationId:'ritual.end'});
+  }
+ }
+ return rows;
+}
+function stageRitualTermination(world,plan,action,requestId,expectedWorldRevision){
+ ok(plan?.mode==='terminate'&&plan.status==='cleanup-required'&&id(requestId)&&
+  int(expectedWorldRevision)&&world.revision===expectedWorldRevision,'INVALID_RITUAL_CLEANUP');
+ const same=require('node:util').isDeepStrictEqual;
+ ok(plan.actions.some(a=>same(a,action))&&action.action==='terminate'&&action.engineId==='ritual'&&
+  action.operationId==='ritual.end'&&ritualInventory(world,plan).some(e=>e.instanceId===action.instanceId),'RITUAL_CLEANUP_SCOPE');
+ const key=originKey(plan),t=Object.values(world.rituals).find(t=>t.state==='running'&&t.originKey===key&&
+  hash(['world-ritual',key,t.id])===action.instanceId);
+ ok(t,'RITUAL_CLEANUP_SCOPE');
+ const x=require('../valcrest_spellcraft_work/treatment_engine').interrupt(world,{
+  id:requestId,expectedRevision:expectedWorldRevision,ritualId:t.id,hostCheck:{authorized:true}});
+ ok(x.ok&&!x.replayed,x.code||'REPEATED_RITUAL_CLEANUP');
+ ok(!ritualInventory(x.state,plan).some(e=>e.instanceId===action.instanceId),'INCOMPLETE_RITUAL_CLEANUP');
+ return x;
+}
+module.exports={apply,inventory,originKey,ritualInventory,stageRitualTermination};
