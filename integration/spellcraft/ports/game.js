@@ -37,6 +37,8 @@ function createSealer(open){
   const game=open(),s=game.S();
   ok(game.persistValid(s)&&s!==draft&&same(s.persist,draft.persist),'INVALID_LEDGER_BASE');
   const changed=['spellcraft','discovery'];
+  // Missing fields must not silently turn a requested deletion into a no-op.
+  for(const k of changed)ok(!Object.hasOwn(s,k)||Object.hasOwn(draft,k),'NATIVE_FIELD_REMOVED');
   const rest=x=>Object.fromEntries(Object.entries(x).filter(([k])=>!changed.includes(k)));
   ok(same(rest(s),rest(draft)),'UNRELATED_NATIVE_CHANGE');
   const transaction=game.tx('spellcraft-'+hash([runId,expectedRevision,event]),event,()=>{
@@ -45,6 +47,7 @@ function createSealer(open){
   },{rev:expectedRevision});
   ok(transaction.status==='ok'&&transaction.revision===revision&&game.persistValid(s)&&
    s.persist.ledger.at(-1)?.rev===revision,'LEDGER_REJECTED');
+  ok(changed.every(k=>same(s[k],draft[k])),'NATIVE_PROJECTION_MISMATCH');
   return structuredClone(s);
  };
 }
