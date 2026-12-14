@@ -55,6 +55,20 @@ function createSubmission({authenticate,loadAttempt,commitSubmission}){
   ok(q&&Object.keys(q).sort().join(',')==='answer,attemptId,requestId'&&id(q.requestId)&&id(q.attemptId)&&int(q.answer,1,100),'WORKSHOP_ANSWER');
   const actor=await authenticate(session);ok(id(actor?.actorId),'WORKSHOP_AUTH');
   const current=await loadAttempt(actor,q),a=current?.attempt;
+  // Only authenticated, current-run evidence may return a persisted receipt.
+  // Replay is a read, not another attempt, charge or completion.
+  if(current?.priorReceipt){
+   const r=current.priorReceipt;
+   ok(current.verified===true&&current.attemptId===q.attemptId&&a?.actorId===actor.actorId&&
+    a.runId===current.runId&&a.epoch===current.epoch&&a.catalogRevision===revision&&
+    a.discoveryRevision===current.discoveryRevision&&a.researchCatalogRevision===current.researchCatalogRevision&&
+    r.verified===true&&r.committed===true&&r.actorId===actor.actorId&&r.runId===a.runId&&r.epoch===a.epoch&&
+    r.catalogRevision===revision&&r.attemptId===q.attemptId&&r.requestId===q.requestId&&r.answer===q.answer&&
+    int(r.expectedRevision)&&r.revision===r.expectedRevision+1&&int(current.saveRevision,r.revision)&&
+    typeof r.success==='boolean'&&typeof r.retryAllowed==='boolean'&&(!r.success||r.retryAllowed===false),
+    'WORKSHOP_REQUEST_REUSED');
+   return {attemptId:q.attemptId,status:r.success?'completed':'incorrect',retryAllowed:r.retryAllowed};
+  }
   ok(current?.verified===true&&current.accessVerified===true&&current.status==='active'&&current.attemptId===q.attemptId&&
    a?.actorId===actor.actorId&&a.runId===current.runId&&a.epoch===current.epoch&&a.catalogRevision===revision&&
    a.discoveryRevision===current.discoveryRevision&&a.researchCatalogRevision===current.researchCatalogRevision&&
@@ -64,9 +78,9 @@ function createSubmission({authenticate,loadAttempt,commitSubmission}){
   const record={...a,completionId:current.completionId,confirmed:true,success:true,revision:a.researchRevision,helpLevel:current.helpLevel,answer:q.answer};
   let success=true;
   try{researchEvidence(record,a);}catch(err){if(err.message!=='FAILED_TRIAL')throw err;success=false;}
-  const command={requestId:q.requestId,attemptId:q.attemptId,actorId:actor.actorId,runId:a.runId,epoch:a.epoch,expectedRevision:current.saveRevision,success,answer:q.answer,record:success?record:null};
+  const command={requestId:q.requestId,attemptId:q.attemptId,actorId:actor.actorId,runId:a.runId,epoch:a.epoch,catalogRevision:revision,expectedRevision:current.saveRevision,success,answer:q.answer,record:success?record:null};
   const receipt=await commitSubmission(structuredClone(command));
-  ok(receipt?.committed===true&&['requestId','attemptId','actorId','runId','epoch','expectedRevision','success'].every(k=>receipt[k]===command[k])&&
+  ok(receipt?.committed===true&&['requestId','attemptId','actorId','runId','epoch','catalogRevision','expectedRevision','success','answer'].every(k=>receipt[k]===command[k])&&
    receipt.revision===current.saveRevision+1&&typeof receipt.retryAllowed==='boolean'&&(!success||receipt.retryAllowed===false),'WORKSHOP_SUBMISSION_CONFLICT');
   return {attemptId:q.attemptId,status:success?'completed':'incorrect',retryAllowed:receipt.retryAllowed};
  };
