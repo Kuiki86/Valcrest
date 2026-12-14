@@ -210,3 +210,6 @@ observeArenaRound prüft den vollständigen realen gCombat2Tick-Ausgang (Origina
 
 ### T1b – CI-Korrektur
 CI 49401614300: 116/117; nativer Rundengrenzenvertrag scheiterte an map(structuredClone), da der Array-Index als Optionsargument weitergereicht wurde. Expliziter einstelliger Aufruf korrigiert, erneute CI. Keine Änderung der Spielregeln.
+
+### T1c – vorhandene Spielstandtransaktion, Forschungswerkstatt
+Neuer ExistingSaveBoundary für native tx/ledger/save ohne CAS-Transport: prüft Run, Slot, Revision, gesamten Live-Checkpoint und zugelassene Felder unmittelbar vor genau einer Mutation. save() plant Speicherung, keine Server-/Durability-Zusage. LocalWorkshop verwendet ausschließlich die vorhandenen Discovery-Launch-/Completion-Services und die drei Referenzsolver. Persistiert Versuch, Seed, Status, gebundene Quittung, Fehlversuch/Erfolg und Abbruch im bestehenden spellcraft-Abschnitt; Wiederholung liest Quittung ohne erneute Kosten/XP. Host muss autorisierte Zugänglichkeit, Installation und bestehende Ressourcen-/XP-Projektion aus isoliertem Originalspiel liefern (keine neue Belohnungsformel). Keine Produktivaktivierung, tatsächliche Hostkosten/XP und UI-Verbindung weiterhin nachzuweisen. T1b-Restprüfung parallel.
