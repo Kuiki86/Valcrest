@@ -152,3 +152,27 @@ for(const effectId of signalFusion.spells)for(let rank=1;rank<=4;rank++)test(`${
  if(effectId===f.TAG){const resisted=specialist.stagePersonalLifecycle(s,binding,{...action,inputs:{...inputs,hostCheck:{...inputs.hostCheck,resisted:true}}});A.equal(resisted.receipt.applied,false);A.equal(rev.inventory({combat:resisted.state},origin).length,0);A.equal(resisted.state.actors.hero.mana,saved.actors.hero.mana);}
  if(effectId===f.EARLY)A.throws(()=>specialist.stagePersonalLifecycle(saved,binding,{...action,requestId:'overlap',revision:saved.revision}),/SIGNAL_OVERLAP_REVIEW/);
 });
+const illusion=engine('illusion_engine');
+for(const effectId of [illusion.DOUBLE,illusion.SCENE,illusion.VEIL])for(let rank=1;rank<=4;rank++)test(`${effectId} rank ${rank}: personal illusion, visibility and expiry`,()=>{
+ const s=combat(),parent=effectId===illusion.VEIL?illusion.DOUBLE:effectId,hero=s.actors.hero;
+ hero.position={x:3,y:3};hero.progress.coreMastery.trugbild=4;
+ if(effectId===illusion.VEIL)hero.progress.coreMastery[parent]=rank;
+ const entry=c.spellSnapshot().entries.find(e=>e.id===effectId),origin={ownerId:'hero',discoveryId:'trial',profileId:'experiment',discoveryRevision:3},binding={...origin,actorId:'hero',effectId,rank,mastery:rank,catalogRevision:c.revision,profile:entry.draft.profile};
+ const inputs={hostCheck:{authorized:true,decoyPlacement:true},...(effectId===illusion.DOUBLE?{decoys:[{x:3,y:4}]}:effectId===illusion.SCENE?{center:{x:4,y:4}}:{})};
+ const action={actorId:'hero',effectId,rank,requestId:'illusion',revision:s.revision,authorized:true,inputs},before=copy(s);
+ if(effectId===illusion.VEIL&&rank===1){A.throws(()=>specialist.stagePersonalLifecycle(s,binding,action),/VEIL_PARENT_MASTERY_REQUIRED/);A.deepEqual(s,before);return;}
+ if(effectId===illusion.VEIL){const unlearned=copy(s);delete unlearned.actors.hero.progress.coreMastery[parent];A.throws(()=>specialist.stagePersonalLifecycle(unlearned,binding,action),/VEIL_PARENT_MASTERY_REQUIRED/);}
+ const x=specialist.stagePersonalLifecycle(s,binding,action),saved=copy(x.state),key='illusion-illusion';
+ A.deepEqual(s,before);A.deepEqual(saved.actors.hero.progress,hero.progress);A.deepEqual(saved.actors.hero.learnedFusions,hero.learnedFusions);A.equal(saved.actors.hero.mana,100-sc.inspect(parent).mana);A.equal(saved.actors.hero.actions,2);
+ const rows=rev.inventory({combat:saved},origin);A.equal(rows.length,1);A.equal(rows[0].engineId,'illusion');A.equal(rev.inventory({suspendedCombat:saved},origin).length,1);A.equal(rev.inventory({combat:saved},{...origin,discoveryRevision:4}).length,0);
+ const view={authorized:true,recognized:false,isVisible:()=>true};const own=illusion.projection(saved,'hero',key,view),other=illusion.projection(saved,'foe',key,view);
+ A.equal(own.appearance,'recognized-illusion');A.equal(own.nonmaterial,true);A.equal(JSON.stringify(x.events).includes(rev.originKey(origin)),false);
+ if(effectId===illusion.VEIL){A.equal(other,null);A.equal(illusion.visibility(saved,'foe','hero',{authorized:true,lineOfSight:true,detected:false}).opticalStealthBonus,rank);const active=copy(saved);illusion.beforeAction(active,'hero',()=>{});A.equal(rev.inventory({combat:active},origin).length,0);}
+ else{A.equal(other.appearance,'apparent-scene');A.equal(other.spellId,undefined);}
+ A.equal(illusion.projection(saved,'hero',key,{...view,isVisible:()=>false}),null);
+ const cells=life.list(saved).find(e=>e.instanceId===key).cells;
+ const suppressed=call(life.transition,saved,q(saved,'zone',{kind:'nullzone',cells})).state;A.equal(illusion.projection(suppressed,'hero',key,view),null);
+ if(effectId===illusion.DOUBLE){const move=q(saved,'move',{actorId:'hero',effectId:key,index:0,position:{x:4,y:3},hostCheck:{authorized:true,decoyPlacement:true}});if(rank===1)deny(illusion.moveDecoy,saved,move,'DECOY_MOVE_NOT_ALLOWED');else{const moved=call(illusion.moveDecoy,saved,move);A.equal(rev.inventory({combat:moved.state},origin).length,1);replay(illusion.moveDecoy,moved,move);}}
+ let tick=copy(saved);for(let n=0;n<illusion.rules(effectId,rank).rounds;n++)tick=call(cast.advanceRound,tick,q(tick,'round'+n,{})).state;A.equal(rev.inventory({combat:tick},origin).length,0);
+ const ended=copy(saved);life.end(ended,life.list(ended).find(e=>e.instanceId===key),'revoked',()=>{});A.equal(rev.inventory({combat:ended},origin).length,0);A.equal(ended.actors.hero.mana,saved.actors.hero.mana);
+});
