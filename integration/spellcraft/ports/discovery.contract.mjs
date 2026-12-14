@@ -776,3 +776,54 @@ if(process.argv[3])test('T3 existing-save D05 migration and reserve release with
  A.deepEqual(s.hero,original.hero);A.deepEqual(s.spells,original.spells);A.equal(s.discovery.receipts.length,1);
  await g.flush();A.equal(JSON.parse(await g.loadSave(2)).persist.revision,9);
 });
+
+if(process.argv[3])test('T5 private Discovery uses real local ledger; DM hints read only and confirmed turn creates once',async()=>{
+ const {createLocalDiscovery}=await import('./local-discovery.js');
+ const d={...await load('workflow'),...await load('save-adapter'),...await load('registry'),...await load('committed-turn'),...await load('dm-intake')};
+ const h=(await import(pathToFileURL(resolve(process.argv[3],'tests/helpers/host.cjs')))).default;
+ const copy=x=>structuredClone(x),names=['newGame','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
+ function open(store){
+  const g=h.load(names,{storage:store});
+  g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();return g;
+ }
+ function adopt(g,s){const to=g.S();for(const k of Object.keys(to))delete to[k];Object.assign(to,copy(s));return g;}
+ let g=open(storage),s=g.S(),runId=s.persist.run_id,epoch=1,stale=false,seenPrompt=null,hint,confirmation;
+ const school=c.snapshot().schools.find(x=>x.id==='hervor'),visibleSchools=[{id:school.id,name:school.name,kind:school.kind}];
+ const context=base=>({verified:true,ownerId:'hero',runId,saveRevision:base.persist.revision,epoch,catalogRevision:c.revision,mode:'world'});
+ const api=()=>createLocalDiscovery({game:{...g,save:g.saveOriginal},discovery:d,authenticate:async actorId=>({actorId}),
+  authorize:async(base,a)=>({verified:a.actorId==='hero',ownerId:'hero',runId:base.persist.run_id}),readEpoch:()=>epoch,
+  openIsolated:base=>adopt(open(),base),resolveEvidence:async()=>{if(stale)g.U().slot=2;return {actorId:'forged',saveRevision:999,registry:local};},
+  loadCommittedTurn:async(base,a,q)=>({verified:true,turn:{...context(base),turnId:q.turnId,committed:true,playerInitiated:true,actionKind:'free'},
+   current:context(base),ledger:{verified:true,id:q.turnId,rev:q.saveRevision},visibleSchools,playerText:'Ich möchte eine neue Flamme erforschen.'}),
+  classify:async prompt=>{seenPrompt=copy(prompt);return {type:'discovery-hint',kind:'core',title:'Flamme',intent:'Neue Flamme',primarySchoolId:school.id};},
+  loadConfirmation:async(base,a,id)=>({hint,confirmation,current:context(base),visibleSchools})});
+ g.U().slot=1;storage.setItem(g.lkey(1),JSON.stringify(s));g.vcSaveBaseline(g.lkey(1),true);
+ const original=copy(s),q={type:'create',requestId:'create1',discoveryId:'trial',expectedSaveRevision:s.persist.revision,expectedRunId:runId,
+  draft:{kind:'core',title:'Test',intent:'Testidee',primarySchoolId:school.id,schoolKind:school.kind}};
+ await A.rejects(api().execute('foe',q),/DISCOVERY_OWNER/);
+ stale=true;await A.rejects(api().execute('hero',q),/STALE_NATIVE_SAVE/);stale=false;g.U().slot=1;A.deepEqual(s,original);
+ for(const type of ['queueProposal','developerDecision','grantExperiment','finalizeMigration','confirmSubmission','reopenInnovation'])
+  await A.rejects(api().execute('hero',{...q,type}),/LOCAL_DISCOVERY_ACTION_DISABLED/);
+ const first=await api().execute('hero',q);A.equal(first.receipt.stage,'candidate');
+ A.equal((await api().execute('hero',q)).replayed,true);A.equal(s.persist.ledger.length,1);
+ for(const type of ['classify','startResearch']){
+  const r=await api().execute('hero',{type,requestId:type,discoveryId:'trial',expectedSaveRevision:s.persist.revision,expectedRunId:runId});
+  A.equal(r.receipt.stage,type==='classify'?'classified':'researching');
+ }
+ const before=copy(s);await A.rejects(api().execute('hero',{type:'researchComplete',requestId:'fake',discoveryId:'trial',expectedSaveRevision:s.persist.revision,expectedRunId:runId}),/RESEARCH/);A.deepEqual(s,before);
+ await A.rejects(api().observe('hero',{runId,turnId:'dm:missing',saveRevision:s.persist.revision}),/TURN_NOT_AUTHORITATIVE/);
+ const dm=g.tx('dm:turn1',{kind:'free'},()=>{s.log.push({who:'sys',text:'Turn'});return true;},{rev:s.persist.revision});
+ A.equal(dm.status,'ok');const turn={runId,turnId:'dm:turn1',saveRevision:s.persist.revision};
+ const dmBefore=copy(s);hint=await api().observe('hero',turn);
+ A.deepEqual(s,dmBefore);A.deepEqual(seenPrompt.data.schools,visibleSchools);A.ok(!JSON.stringify(seenPrompt).includes('npcs'));
+ confirmation={...hint.binding,verified:true,source:'player-confirmation',confirmed:false,confirmationId:'ok',requestId:'hint1',discoveryId:'hinted',draft:hint.draft};
+ await A.rejects(api().confirm('hero','ok',runId),/PLAYER_CONFIRMATION_REQUIRED/);A.deepEqual(s,dmBefore);
+ confirmation.confirmed=true;
+ const r=await api().confirm('hero','ok',runId);A.equal(r.receipt.stage,'candidate');
+ A.equal(s.discovery.records.length,2);A.equal(s.discovery.proposals.length,0);
+ A.deepEqual(s.hero,original.hero);A.ok(!s.spellcraft);
+ await g.flush();const saved=JSON.parse(await g.loadSave(1));g=adopt(open(storage),saved);s=g.S();g.U().slot=1;g.vcSaveBaseline(g.lkey(1),true);
+ A.equal((await api().execute('hero',q)).replayed,true);A.equal(s.persist.ledger.length,5);
+ await A.rejects(api().confirm('hero','ok',runId),/STALE_OR_FOREIGN_HINT/);
+});
