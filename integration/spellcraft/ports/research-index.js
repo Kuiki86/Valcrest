@@ -26,4 +26,52 @@ function reviewSnapshot(){
  });
  return c.freeze({catalogRevision:c.revision,revision:c.hash([c.revision,entries,disciplines,tasks]),complete:false,verified:false,directorId:null,entries,disciplines,tasks});
 }
-module.exports={reviewSnapshot};
+// W15 review candidates: explicit task IDs from KATALOG.md and effect IDs from
+// the canonical spell catalog. These are thematic suggestions, NOT learning goals,
+// entitlement, prerequisites, completion evidence or approved mentor assignments.
+const topicCandidates={
+ 'ARC-009':{effectIds:['trugbild','001','007'],reason:'Stabiles Trugbild und Illusionsformen'},
+ 'ARC-010':{effectIds:['011'],reason:'Wanderndes Bewusstsein und Sphärenwanderung'},
+ 'ARC-011':{effectIds:['002','009','runenwall'],reason:'Runen und Siegel'},
+ 'ARC-015':{effectIds:['004'],reason:'Nullzone'},
+ 'MEC-009':{effectIds:['kraftstoss','005'],reason:'Stoß und Impuls'},
+ 'MEC-012':{effectIds:['006'],reason:'Ätherische Hand'},
+ 'MEC-013':{effectIds:['pair:schwerefeld:umlenkfeld'],reason:'Gravitationsfeld'},
+ 'ELE-012':{effectIds:['pair:hexblitz:kraftzug'],reason:'Polaritätsfeld'},
+ 'OPT-001':{effectIds:['pair:heiligeslicht:umlenkfeld'],reason:'Reflexion und Lichtlenkung'},
+ 'OPT-004':{effectIds:['pair:heiligeslicht:umlenkfeld'],reason:'Brechung und Lichtlenkung'},
+ 'OPT-011':{effectIds:['pair:heiligeslicht:umlenkfeld'],reason:'Totalreflexion und Lichtlenkung'},
+ 'OPT-013':{effectIds:['001','007'],reason:'Illusionsschleier'},
+ 'ALC-011':{effectIds:['pair:016:hexblitz:ALT-043'],reason:'Galvanische Rekonstruktion'},
+ 'MAT-008':{effectIds:['pair:015:ERK-01:ALT-066'],reason:'Innere Risse und Bruchpunktanalyse'},
+ 'MAT-009':{effectIds:['016'],reason:'Arkane Rekonstruktion'},
+ 'MAT-010':{effectIds:['015'],reason:'Arkane Desintegration'},
+ 'MAT-013':{effectIds:['pair:016:steinhaut'],reason:'Kristallrekonstruktion'},
+ 'VIT-002':{effectIds:['heiligeslicht','019'],reason:'Licht und Vitalität'},
+ 'VIT-016':{effectIds:['019'],reason:'Ätherische Vitalität'}
+};
+function reviewBacklog(){
+ const c=require('./catalog'),r=reviewSnapshot(),entries=new Map(r.entries.map(e=>[e.effectId,e]));
+ const schools=c.snapshot().schools.filter(s=>s.kind==='magic').map(s=>({
+  schoolId:s.id,assetId:s.assetId,existingMentorIds:[...s.mentorIds],
+  sourceBoundEffects:r.entries.filter(e=>e.schoolId===s.id).map(e=>e.effectId),
+  proposedEffects:r.entries.filter(e=>e.reviewStatus==='proposed'&&e.primarySchoolId===s.id).map(e=>e.effectId),
+  mentorReview:s.mentorIds.length?'existing-candidates':'missing-candidate'
+ }));
+ const ids=new Set(r.tasks.map(t=>t.id));
+ ok(Object.keys(topicCandidates).every(id=>ids.has(id)),'UNKNOWN_RESEARCH_TASK_CANDIDATE');
+ const tasks=r.tasks.map(t=>{
+  const p=topicCandidates[t.id];
+  ok(!p||p.effectIds.length&&new Set(p.effectIds).size===p.effectIds.length&&p.effectIds.every(id=>entries.has(id)),'UNKNOWN_RESEARCH_EFFECT_CANDIDATE');
+  return {taskId:t.id,disciplineId:t.disciplineId,level:t.level,name:t.name,trialHint:t.trialHint,
+   candidateEffectIds:p?[...p.effectIds]:[],reason:p?.reason??null,
+   reviewStatus:p?'thematic-proposal':'unassigned',assignmentVerified:false,accessVerified:false};
+ });
+ const summary={schools:schools.length,schoolsWithoutMentor:schools.filter(s=>!s.existingMentorIds.length).length,
+  sourceBoundEffects:r.entries.filter(e=>e.reviewStatus==='source-bound').length,
+  proposedEffects:r.entries.filter(e=>e.reviewStatus==='proposed').length,
+  taskCount:tasks.length,taskProposals:tasks.filter(t=>t.candidateEffectIds.length).length,
+  taskUnassigned:tasks.filter(t=>!t.candidateEffectIds.length).length,verifiedAssignments:0};
+ return c.freeze({catalogRevision:c.revision,reviewRevision:r.revision,revision:c.hash([r.revision,schools,tasks,summary]),complete:false,verified:false,schools,tasks,summary});
+}
+module.exports={reviewSnapshot,reviewBacklog};
