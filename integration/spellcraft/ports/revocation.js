@@ -31,6 +31,10 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
     add(a.reaction.originKey,'reaction',[actor,a.reaction.id],1);
    }
   }
+  for(const e of Object.values(s.fusionAuras??{})){
+   if(e.originKey===key)ok(e.ownerId===ownerId,'AURA_ORIGIN_OWNER_MISMATCH');
+   add(e.originKey,'fusionAura',e.id,e.remaining);
+  }
   for(const e of Object.values(s.illusions??{})){
    if(e.originKey===key)ok(e.ownerId===ownerId,'ILLUSION_ORIGIN_OWNER_MISMATCH');
    add(e.originKey,'illusion',e.id,e.remaining);
@@ -104,6 +108,10 @@ function terminate(s,key,requestId){
    }else if(instance.kind==='shield'&&actor?.elementShield?.originKey===key){
     life.end(next,instance,'revoked',emit);ended++;
    }
+  }
+  for(const e of Object.values(next.fusionAuras??{})){
+   if(e.originKey!==key)continue;
+   if(require('../valcrest_spellcraft_work/fusion_effects').endAura(next,e.id,'revoked',emit))ended++;
   }
   for(const [target,e] of Object.entries(next.acousticStatuses??{})){
    if(e.originKey!==key)continue;
