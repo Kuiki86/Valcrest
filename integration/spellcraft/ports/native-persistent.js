@@ -601,7 +601,7 @@ function observeArenaWeather(before,after,kind,{slot='combat'}={}){
    // Probe the same weather preparation without just this zone. An
    // independently recreated wet/ice zone is an official contribution.
    // Preserve the rest of the original arena, including ice barriers.
-   const probe=W.apply({...clone(a),zones:a.zones.filter(z=>arenaKey(zoneLoc(z))!==key).map(clone)},a.weather);
+   const probe=W.apply({...clone(a),zones:a.zones.filter(z=>arenaKey(zoneLoc(z))!==key).map(x=>clone(x))},a.weather);
    const generated=probe.zones.find(z=>arenaKey(zoneLoc(z))===key);
    const parts=clone(g.parts);
    if(generated)parts.push({tag:null,duration:generated.duration});
@@ -690,7 +690,7 @@ function observeArenaTick(before,after,{slot='combat'}={}){
   const decrement=heat&&['wet','steam'].includes(l.type)?2:1;
   const parts=g.parts.map(p=>({...p,duration:p.duration-decrement})).filter(p=>p.duration>0);
   const expected=Math.max(0,...parts.map(p=>p.duration));
-  const probe=B.tick({...clone(a),zones:a.zones.filter(z=>arenaKey(zoneLoc(z))!==arenaKey(l)).map(clone)}).arena;
+  const probe=B.tick({...clone(a),zones:a.zones.filter(z=>arenaKey(zoneLoc(z))!==arenaKey(l)).map(x=>clone(x))}).arena;
   const recreated=probe.zones.some(z=>arenaKey(zoneLoc(z))===arenaKey(l)&&z.duration>0);
   if(recreated||expected!==(now?.duration??0)){
    // The original engine may refresh a zone using physical object states.

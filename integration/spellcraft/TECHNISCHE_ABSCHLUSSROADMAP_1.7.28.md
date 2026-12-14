@@ -207,3 +207,6 @@ observeArenaTick validiert den kompletten Original-ReactionBridge.tick-Zustand u
 
 ### T1b – zusammengesetzter nativer Rundengrenzenvertrag
 observeArenaRound prüft den vollständigen realen gCombat2Tick-Ausgang (Original-Wetter apply, Drift, Element-Tick, Terrain) atomar und übernimmt nur die Herkunftsmetadaten. Keine erneute Gameplay-/Schadensausführung. Originaler Host-Aufruf und manipulierter Terrain-Endzustand als Regression. assertDeferredContinuationAllowed prüft die tatsächliche aktive Elternzeile und Widerrufsmarker vor einer Folgeausführung; kein neuer Cast-Grant. Ein Test zeigt, dass die vorgeschaltete Prüfung einen nativen tickPersist-Aufruf bei Pause verhindert. Der Aufruf wird aktuell im Testhost explizit vorgeschaltet, nicht in der produktiven Kampfdatei installiert. Für tatsächliche Aktivierung bleiben vollständige browserfähige Host-Komposition, Berechtigungsprüfung, alle relevanten Schreibgrenzen und sichere Transaktionsabgrenzung erforderlich. Keine allgemeine Freigabe aus diesen Verträgen.
+
+### T1b – CI-Korrektur
+CI 49401614300: 116/117; nativer Rundengrenzenvertrag scheiterte an map(structuredClone), da der Array-Index als Optionsargument weitergereicht wurde. Expliziter einstelliger Aufruf korrigiert, erneute CI. Keine Änderung der Spielregeln.
