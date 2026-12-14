@@ -291,3 +291,9 @@ Diese Begrenzungen betreffen ausschließlich die Discovery-Schnittstelle. Besteh
 - Die Entdeckungsprüfung beschränkt sich auf Rang I bis IV, eine Platzierung je Konstruktaufruf und die vorhandenen Kernvoraussetzungen. Bestehende Rang-V-Regeln im Spiel bleiben bestehen.
 - Bei verzögerter Strukturwirkung gilt der Schutz im Zeitpunkt der Auslösung. Ein Widerruf entfernt nur ausstehende Beiträge. Die beiden Flächenformen teilen ihr Budget über alle bestätigten Ziele.
 - Die in Entscheidung 29 zurückgestellten Fälle für Griffkraft, verzögerte Rune, Konservierung und Flächenformen sind nun für die isolierten Kampfprüfungen angebunden.
+
+## 31 · Welle 13b · Vorläufige Entscheidungen vom 14.12.2026
+
+- Die [85 Spezialprofile](ports/SPEZIALPROFILE.md) dürfen isoliert mit Originaldaten aus den Tests geprüft werden. Der Vorschauvergleich nutzt auch historisch belegte höhere Ränge. Die Beschränkung für persönliche Kampfprüfungen bleibt I bis IV.
+- Für 15 Beschwörungen gilt eine Platzierung je persönlicher Prüfung aus dem vorhandenen Kreaturenkatalog. Fünf Gestaltwandlungen erfordern Platz für Gestalt und Rückkehr sowie die bestehenden Questregeln. Kritischer Widerruf beendet nur die zugehörige Wirkung.
+- Für 65 weitere Profile bleibt der persönliche Einsatz gesperrt. Eine vorbereitete Reaktion reserviert Mana. Ein Ritualbeginn belegt keinen Abschluss. Keine zusätzlichen Boss- oder Wetterregeln.

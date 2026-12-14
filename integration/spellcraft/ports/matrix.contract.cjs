@@ -13,7 +13,7 @@ const probe=createCombatProbe((seed,tier)=>{
 const planner=scenarios.createPlanner(validation,probe);
 
 let pending=0,profiles=0,boss=0,weather=0;
-for(const p of c.spellSnapshot().entries.filter(x=>x.draft)){
+for(const p of c.spellSnapshot().entries.filter(x=>x.draft&&!x.specialist?.previewOnly)){
  const {binding}=fixture(p.id),cases={};
  for(const scenario of scenarios.requirements(p.id).requiredScenarios){
   const f=fixture(p.id,scenario==='high-rank'?4:1);
@@ -44,7 +44,7 @@ for(const p of c.spellSnapshot().entries.filter(x=>x.draft)){
  }
  profiles++;
 }
-A.deepEqual([profiles,pending,boss,weather],[81,6,18,16]);
+A.deepEqual([profiles,pending,boss,weather],[101,6,18,16]);
 console.log('PASS',profiles,'complete profiles',pending,'pending command profiles',boss,'boss checks',weather,'weather checks',probe.hostRevision);
 
 const {castKnown,createSealer,installer}=require('./game');

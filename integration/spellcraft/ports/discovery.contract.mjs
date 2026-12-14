@@ -135,8 +135,9 @@ test('test policy uses measured references, unverified catalog blocked',()=>{
  A.throws(()=>runtime.balanceCompare({...args,registry:local}));
  A.throws(()=>runtime.balanceCompare({...args,approvedVersion:'stale'}));
 });
-test('26a / full typed catalog with actual Discovery planning and assessment',()=>{
- const rows=c.spellSnapshot().entries.filter(p=>p.draft);
+test('26a / combat adapters with actual Discovery planning and assessment',()=>{
+ const rows=c.spellSnapshot().entries.filter(p=>p.draft&&!p.specialist?.previewOnly);
+ A.equal(rows.length,107);
  const partial=[];
  for(const p of rows){
   const binding=fixture(p.id).binding;
@@ -398,4 +399,12 @@ test('Arkanum: real workshop, visible mentor, launch recheck and sealed completi
  A.equal(review().castAllowed,undefined);
  record.seed++;A.equal(review().researchComplete,false);
  record.seed--;record.answer=3;A.equal(review().researchComplete,false);
+});
+test('Discovery identifies each specialist by its original operation and roles',()=>{
+ const spells=c.spellSnapshot(),entries=spells.entries.filter(e=>e.specialist);
+ A.equal(entries.length,85);
+ for(const e of entries){
+  const d=validateDraft({...draft,...e.draft,kind:e.kind==='fusion'?'fusion':'core'});
+  A.ok(compareNovelty(d,spells).matches.includes(e.id),e.id);
+ }
 });

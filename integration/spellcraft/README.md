@@ -1,12 +1,12 @@
-# Valcrest Spellcraft · Wellen 1–12 und 13a · 1.7.26
+# Valcrest Spellcraft · Wellen 1–12 und 13b · 1.7.27
 
-Dieser Ordner ist der gemeinsame Arbeitsstand bis einschließlich Welle 13a. Die produktive Seite lädt ihn derzeit nicht. Alle weiteren Änderungen gehören in denselben Entwurfs-PR. Die älteren Versionsdokumente beschreiben den damaligen Stand.
+Dieser Ordner ist der gemeinsame Arbeitsstand bis einschließlich Welle 13b. Die produktive Seite lädt ihn derzeit nicht. Alle weiteren Änderungen gehören in denselben Entwurfs-PR. Die älteren Versionsdokumente beschreiben den damaligen Stand.
 
 ## Aktueller Stand
 
-1.7.26 erweitert die typisierten Kampfprofile von 47 auf 87. 81 bestehen mit dem Spielhost alle Pflichtfälle. Sechs Befehlsprofile bleiben wegen fehlender Bossnachweise gesperrt. Die [Abnahme](INTEGRATION.md) nennt die noch anzupassenden Testwerte in #143.
+1.7.27 ergänzt [85 Spezialprofile](ports/SPEZIALPROFILE.md). Von 172 typisierten Einträgen haben 107 einen isolierten Kampfplan. 101 bestehen alle Pflichtfälle mit dem Spielhost. Sechs Befehle warten auf Bossnachweise, 65 Spezialprofile bleiben auf die Vorschau beschränkt. Weitere 35 native Kerne benötigen noch einen Discovery-Aufruf.
 
-[Wellen 8–11 · Abnahme und Merge-Anleitung](INTEGRATION.md) beschreibt den isolierten Anschluss an die Spielfunktionen, die Werkstatt und den nativen Spielstand. Gewitter und Leerenblitz bestehen mit dem Kontrollschutz aus #143. Die produktive Autorisierung bleibt offen.
+[Wellen 8–13b · Abnahme und Merge-Anleitung](INTEGRATION.md) beschreibt den isolierten Anschluss an die Spielfunktionen, die Werkstatt und den nativen Spielstand. Gewitter und Leerenblitz bestehen mit dem Kontrollschutz aus #143. Die produktive Autorisierung bleibt offen.
 
 [Entscheidung 27 · Meisterschaft](ports/CONTRACT.md#entscheidung-27--meisterschaft-a-und-c-discovery-d05a) begrenzt den aktiven Rang und sichert überschüssigen Fortschritt in einer persönlichen Reserve. Der native Adapter prüft Übernahme und spätere Freigabe mit den Modulen aus #143.
 

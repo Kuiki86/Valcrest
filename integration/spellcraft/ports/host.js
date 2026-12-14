@@ -58,7 +58,7 @@ function createHost({authenticate,read,commit,authorizeExperimentalUse,random,si
     auth.proof.hostExecutionValidated===true&&auth.state.draft?.primarySchoolId===b.primarySchoolId&&
     same(auth.state.draft?.profile,b.profile)&&ctx.bindingDigest===hash(b),'INVALID_AUTHORITY');
    const row=catalog.spellSnapshot().entries.find(x=>x.id===b.effectId);
-   ok(row?.draft&&same(row.coreRoles,auth.state.draft.coreRoles??[])&&
+   ok(row?.draft&&!row.specialist?.previewOnly&&same(row.coreRoles,auth.state.draft.coreRoles??[])&&
     auth.registry.checkCapabilities(b.profile.operations.map(o=>o.capabilityId)).ready,'MISSING_OPERATION');
    const school=catalog.resolveEffect(b.primarySchoolId,b.effectId);
    ok(school.assetId&&auth.registry.resolveSchool(b.primarySchoolId,auth.state.draft.schoolKind).assetId===school.assetId,'SCHOOL_MISMATCH');

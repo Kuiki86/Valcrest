@@ -1,0 +1,93 @@
+'use strict';
+// Trusted host only. Operation identity and accepted request fields are fixed in
+// code. All costs, permissions and mutations are resolved by the original engine.
+const {ok,int,id}=require('../valcrest_spellcraft_work/modular_transaction');
+const {isDeepStrictEqual:same}=require('node:util');
+const fusion=require('../valcrest_spellcraft_work/fusion_engine');
+const effects=require('../valcrest_spellcraft_work/fusion_effects');
+const profiles=new Map();
+function group(engine,target,fields,entries,trigger='cast'){
+ for(const [key,operation] of Object.entries(entries)){
+  if(profiles.has(key))throw Error('DUPLICATE_SPECIALIST:'+key);
+  const parent=key==='V-024'?'001':key==='V-027'?'pair:G-026:todesgriff':key;
+  const mode=trigger==='begin'?'world':'combat';
+  profiles.set(key,{engine,target,operation,trigger,mode,parent,maxRank:parent.startsWith('pair:')?4:5,
+   fields:fields?fields.split(' '):[]});
+ }
+}
+group('illusion_engine','decoys','decoys hostCheck',{'001':'double'});
+group('illusion_engine','area','center hostCheck',{'007':'scene'});
+group('illusion_engine','self','hostCheck',{'V-024':'veil'});
+group('rune_permission','inscription','objectId position filter networkId conditionId delayMinutes hostCheck',{'002':'ward'});
+group('rune_permission','inscription','objectId position grants hostCheck',{'009':'seal'});
+group('infection_engine','actor','targetId hostCheck',{'003':'infect'});
+group('control_engine','area','stationary',{'004':'nullzone'});
+group('control_engine','effect','effectId hostCheck',{'pair:004:ERK-01':'dispel'});
+group('impulse_field','area','center mode hostCheck',{'005':'impulse'});
+group('spatial_engine','projection','hostCheck',{'011':'projection'});
+group('spatial_engine','cell','destination resolution hostCheck',{'pair:011:schwebefeld':'jump'});
+group('strengthening_engine','consentingActor','targetId attribute hostCheck',{'012':'strengthen'});
+group('structure_engine','structure','objectId hostCheck',{'015':'disintegrate','016':'reconstruct','pair:015:G-034':'resonance'});
+group('imperative_engine','opponent','targetId choiceId command hostCheck',{'018':'command','pair:012:018:ALT-051':'voice'});
+group('vitality_engine','allies','targetIds hostCheck',{'019':'blessing'});
+group('perception_engine','subject','targetId hostCheck',{'ERK-01':'analyse'});
+group('perception_engine','subjects','hostCheck',{'ERK-02':'sense'});
+group('perception_engine','anchor','anchorId hostCheck',{'ERK-03':'locate'});
+group('transformation_engine','self','form hostCheck',{'G-023':'transform','pair:G-023:trugbild':'shadowFur',
+ 'pair:G-023:steinhaut':'armouredForm','pair:G-023:sturmruf':'stormWing','pair:G-023:natur_heilung':'wildForm'});
+group('summon_engine','placement','units',{'G-026':'summon'});
+group('summon_engine','corpse','corpseId position command hostCheck',{'V-027':'raise'});
+group('corpse_burst','corpse','corpseId hostCheck',{leichenexplosion:'burst','pair:feuerball:leichenexplosion':'methane','pair:giftklinge:leichenexplosion':'corrosive'});
+group('corpse_registry','corpse','corpseId hostCheck',{'pair:009:heiligeslicht':'consecrate','pair:009:todesgriff':'claim'});
+group('animal_speech','self','minute hostCheck',{tiersprache:'animalSpeech'});
+group('acoustic_engine','area','direction anchor hostCheck',{'G-034':'sound','pair:G-034:arkanschild':'silence'});
+group('acoustic_engine','direction','direction hostCheck',{'pair:ERK-02:G-034':'echo','pair:G-034:kraftstoss':'sonicBoom'});
+group('reaction_engine','self','',{'pair:004:ERK-02':'counter','pair:011:umlenkfeld':'redirect'},'prepare');
+group('treatment_engine','condition','instanceId hostCheck',{'pair:004:heiligeslicht':'breakCurse','pair:heiligeslicht:natur_heilung':'healRitual'},'begin');
+group('cast_engine','cells','cells',{'pair:arkanschild:runenwall':'barrier'});
+group('temporal_engine','actor','targetId hostCheck',{'pair:zeitriss:zeitschleife':'stasis'});
+group('gravity_engine','area','origin direction hostCheck',{'pair:schwerefeld:umlenkfeld':'gravity'});
+group('magnetism_engine','anchor','anchor hostCheck',{'pair:hexblitz:kraftzug':'polarity'});
+group('optical_cast','cells','source nodes hostCheck',{'pair:heiligeslicht:umlenkfeld':'lightPath'});
+group('signal_fusion_engine','stations','stations anchorId excluded hostCheck',{'pair:002:ERK-02':'warning'});
+group('signal_fusion_engine','stations','stations anchorId hostCheck',{
+ 'pair:ERK-02:jaegermal':'trail','pair:ERK-02:ERK-03':'compass','pair:ERK-03:jaegermal':'path',
+ 'pair:008:ERK-03':'eye','pair:011:ERK-03':'crossPlane','pair:ERK-01:ERK-03':'artifact',
+ 'pair:009:ERK-03':'tag','pair:002:ERK-03':'network'});
+for(const p of fusion.list()){
+ if(p.group==='G-026')group('summon_engine','placement','units',{[p.id]:'summon-'+p.cores.find(k=>k!=='G-026')});
+ const op=effects.route(p.id);
+ if(['presence','healing','fear-resistance','retaliation','status-resistance'].includes(op))
+  group('fusion_effects','aura','hostCheck',{[p.id]:op});
+ if(['precision','fracture','metal','circuit','curse','weld','crystal','organic','mechanism','substrate'].includes(op))
+  group('fusion_effects',op==='metal'?'equipmentOrStructure':op==='curse'?'subject':'structure','objectId hostCheck',{[p.id]:op});
+}
+function describe(key){return structuredClone(profiles.get(key));}
+// Bind only inside the server after resolving a trusted, isolated snapshot.
+// Caller supplies engine evidence, never a request object from a player or DM.
+function preview(snapshot,binding,action,environment){
+ const c=require('./catalog'),spec=profiles.get(binding.effectId);
+ const entry=c.spellSnapshot().entries.find(p=>p.id===binding.effectId);
+ ok(spec&&entry?.specialist&&binding.catalogRevision===c.revision&&same(binding.profile,entry.draft.profile),'STALE_SPECIALIST');
+ const {actorId,rank}=binding;
+ ok(snapshot.mode===spec.mode&&id(actorId)&&Object.hasOwn(snapshot.actors,actorId)&&
+  action.authorized===true&&action.actorId===actorId&&action.effectId===entry.id&&action.rank===rank&&
+  int(rank,1,spec.maxRank)&&id(action.requestId)&&int(action.revision)&&action.revision===snapshot.revision,'INVALID_SPECIALIST_CONTEXT');
+ const args=action.inputs;
+ ok(args&&Object.getPrototypeOf(args)===Object.prototype&&Object.keys(args).every(k=>spec.fields.includes(k)),'INVALID_SPECIALIST_FIELDS');
+ const request={...structuredClone(args),actorId,rank,id:action.requestId,expectedRevision:action.revision,spellId:spec.parent};
+ if(spec.parent!==entry.id)request.variant=entry.id;
+ const state=structuredClone(snapshot);
+ const result=spec.trigger==='prepare'?require('../valcrest_spellcraft_work/reaction_engine').prepare(state,request):
+  spec.trigger==='begin'?require('../valcrest_spellcraft_work/treatment_engine').begin(state,request):
+  fusion.cast(state,request,environment);
+ ok(result.ok&&!result.replayed,result.code||'SPECIALIST_REPLAY');
+ const cost=snapshot.actors[actorId].mana-result.state.actors[actorId].mana;
+ const reserved=spec.trigger==='prepare';
+ ok(int(cost,1)&&cost===(reserved?result.receipt.manaReserved:result.receipt.manaSpent),'SPECIALIST_COST_MISMATCH');
+ // Only report non-private measurements. The mutated copy never leaves this function.
+ return c.freeze({effectId:entry.id,catalogRevision:c.revision,rank,mode:spec.mode,trigger:spec.trigger,
+  manaSpent:reserved?0:cost,manaReserved:reserved?cost:0,revision:result.state.revision,
+  stateDigest:c.hash(result.state),eventDigest:c.hash(result.events),receiptDigest:c.hash(result.receipt)});
+}
+module.exports={describe,preview};

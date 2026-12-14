@@ -21,6 +21,20 @@ function fixture(effectId='feuersturm',rank=1){
   consent:true,revision:0,actorId:'hero',effectId,rank,authorized:true,cooldownReady:true,cooldown:0,lineOfSight:true,applied:true,duration:2,
   exposureConfirmed:true,objectId:'mail'};
  const op=catalog.operation(effectId);
+ if(op?.family==='summon'){
+  const profile=op.id==='G-026'?'rat':op.id;
+  Object.assign(state.actors.hero.progress.coreMastery,{'G-026':5,rattenschwarm:5});
+  state.actors.hero.progress.characterLevel=20;
+  state.originalCreatureCatalog={[profile]:{creatureId:'fixture',revision:'test',hp:40,movement:5,ac:12,attack:5,
+   shield:4,dice:[2,6],damageBonus:2,statusIds:[],abilityIds:[]}};
+  Object.assign(action,{targets:['hero'],creatureProfile:profile,position:{x:1,y:2},placementAllowed:true,command:'hold'});
+ }
+ if(op?.family==='transform'){
+  Object.assign(state.actors.hero.progress.coreMastery,{'G-023':5,tiergeist:5,steinhaut:5});
+  state.actors.hero.progress.characterLevel=20;
+  Object.assign(action,{form:op.id==='G-023'?'cat':op.id==='pair:G-023:sturmruf'?'raven':'wolf',
+   targets:['hero'],formFits:true,returnFits:true,questAllowed:true,singleCell:true});
+ }
  if(op?.family==='insight'){
   if(entry.draft.profile.target==='subjects'){
    state.actors.other={...structuredClone(foe),position:{x:1,y:2}};

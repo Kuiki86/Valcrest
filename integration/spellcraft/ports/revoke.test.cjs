@@ -234,3 +234,13 @@ test('original constructs also use the existing termination path',async()=>{
   A.deepEqual(x.save.combat.controlledConstructs,{});
  }
 });
+test('revoke all 15 summon and 5 transformation profiles after reload',async()=>{
+ const entries=require('./catalog').spellSnapshot().entries.filter(e=>e.specialist&&!e.specialist.previewOnly);
+ A.equal(entries.length,20);
+ for(const e of entries){
+  const x=active(e.id),q=revoke(x,'security');
+  const r=await createHost(services(x)).transact('hero',q);
+  A.equal(r.receipt.ended,1,e.id);
+  A.deepEqual(x.save.combat[e.specialist.target==='placement'?'summons':'transformations'],{},e.id);
+ }
+});

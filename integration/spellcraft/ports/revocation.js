@@ -22,7 +22,7 @@ function inventory(save,{ownerId,discoveryId,profileId,discoveryRevision}){
   }
   for(const [actor,a] of Object.entries(s.actors))if(a.elementShield)
    add(a.elementShield.originKey,'shield',[actor,a.elementShield.id],a.elementShield.remaining);
-  for(const [store,kind] of [['controlledConstructs','controlledConstruct'],['astral','astral'],['imperatives','imperative'],['sealRunes','seal']]){
+  for(const [store,kind] of [['transformations','transformation'],['controlledConstructs','controlledConstruct'],['astral','astral'],['imperatives','imperative'],['sealRunes','seal']]){
    for(const e of Object.values(s[store]??{}))add(e.originKey,kind,e.id,kind==='imperative'?1:e.remaining);
   }
   for(const o of Object.values(s.structures??{})){
@@ -50,7 +50,8 @@ function terminate(s,key,requestId){
   const before=life.list(next);
   for(const instance of before){
    const actor=next.actors[instance.ownerId];
-   const source=instance.kind==='controlledConstruct'?next.controlledConstructs[instance.instanceId]:
+   const source=instance.kind==='transformation'?next.transformations[instance.ownerId]:
+    instance.kind==='controlledConstruct'?next.controlledConstructs[instance.instanceId]:
     instance.kind==='astral'?next.astral[instance.instanceId]:
     instance.kind==='imperative'?next.imperatives[instance.recipientId]:null;
    if(source?.originKey===key){

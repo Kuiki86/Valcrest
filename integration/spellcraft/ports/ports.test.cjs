@@ -6,7 +6,7 @@ const {fixture,hostContext,services,effect,plan}=require('./fixtures.cjs');
 const q={kind:'migrate',requestId:'req',expectedRevision:7,discoveryId:'trial'};
 test('current immutable 207-entry catalog, distinct roles and assets',()=>{
  const s=c.spellSnapshot();
- A.equal(s.entries.length,207);A.equal(s.entries.filter(x=>x.draft).length,87);
+ A.equal(s.entries.length,207);A.equal(s.entries.filter(x=>x.draft).length,172);
  A.equal(s.complete,false);A.throws(()=>s.entries.pop());
  A.equal(c.snapshot().schools.length,25);A.equal(c.snapshot().disciplines.length,8);
  A.equal(c.combatSnapshot().specials.length,11);
@@ -89,14 +89,15 @@ test('no cross-profile simulation report or migration in active combat',async()=
  A.throws(()=>r.simulate({...plan,runs},{'single-target':fixture(),group:fixture(effect)}),/MIXED_PROFILES/);
  await A.rejects(createHost(services(hostContext())).transact('hero',q),/MIGRATION_OUTSIDE_COMBAT_REQUIRED/);
 });
-test('every typed effect runs through the same casting entry and retains its exact ID',()=>{
- const rows=c.spellSnapshot().entries.filter(p=>p.draft);
+test('every combat adapter runs through the same casting entry and retains its exact ID',()=>{
+ const rows=c.spellSnapshot().entries.filter(p=>p.draft&&!p.specialist?.previewOnly);
+ A.equal(rows.length,107);
  for(const p of rows){
   const scenario=['allies','subjects','structures'].includes(p.draft.profile.target)?'group':'single-target';
   const input=fixture(p.id),v=run(scenario,input);
   A.equal(v.status,'pass',p.id+' '+v.error);
   A.equal(v.effectId,p.id);A.equal(v.metrics.resourceCost,p.kind==='core'?p.costs.baseMana:f.quote(p.id,50,1));
-  if(p.draft.profile.target==='self'){
+  if(p.draft.profile.target==='self'&&!p.specialist){
    A.equal(v.events[0].type,'shield.created');A.equal(v.events[0].element,p.draft.profile.operations[0].elementId);
    input.action.targets=['foe'];A.equal(run(scenario,input).status,'fail');
   }
@@ -170,7 +171,7 @@ test('boost needs confirmed touch and consent on others and preserves stronger e
  }
 });
 test('structure casts bind one object, enforce material checks and measure actual loss',()=>{
- for(const row of c.spellSnapshot().entries.filter(p=>p.draft?.profile.target==='structure'&&!['delayed','preserve'].includes(c.operation(p.id).effect))){
+ for(const row of c.spellSnapshot().entries.filter(p=>!p.specialist?.previewOnly&&p.draft?.profile.target==='structure'&&!['delayed','preserve'].includes(c.operation(p.id).effect))){
   const x=fixture(row.id),{state:s,action:a,binding:b}=x;
   const before=structuredClone(x);
   for(const flag of ['protected','quest','artifact']){
@@ -275,5 +276,32 @@ test('13 original constructs use real progression and preserve the spellbook',()
    delete state.actors.hero.progress.coreMastery[row.id];
    A.throws(()=>r.run(state,binding,action,()=>1),/NOT_LEARNED_OR_MASTERED/);
   }
+ }
+});
+test('specialist previews reject stale profiles, forged inputs and unauthorized actors',()=>{
+ const {preview}=require('./specialist'),entries=c.spellSnapshot().entries.filter(e=>e.specialist);
+ A.equal(entries.length,85);
+ A.deepEqual(['cast','prepare','begin'].map(t=>entries.filter(e=>e.specialist.trigger===t).length),[81,2,2]);
+ A.equal(entries.filter(e=>e.specialist.previewOnly).length,65);
+ for(const e of entries){
+  const s={mode:e.specialist.mode,actors:{hero:{}},revision:0};
+  const b={effectId:e.id,actorId:'hero',rank:1,catalogRevision:c.revision,profile:e.draft.profile};
+  const a={actorId:'hero',effectId:e.id,rank:1,revision:0,requestId:'bad',authorized:true,inputs:{spellId:'other'}};
+  A.throws(()=>preview(s,b,a),/INVALID_SPECIALIST_FIELDS/);
+  A.throws(()=>preview(s,{...b,profile:{}},a),/STALE_SPECIALIST/);
+  for(const change of [{actorId:'other'},{authorized:false},{revision:1},{rank:2}]){
+   A.throws(()=>preview(s,b,{...a,...change}),/INVALID_SPECIALIST_CONTEXT/);
+  }
+  if(e.specialist.previewOnly){
+   A.throws(()=>r.run(s,b,a),/UNSUPPORTED_OPERATION/);
+   A.throws(()=>require('./scenarios').requirements(e.id),/UNKNOWN_SCENARIO_REQUIREMENTS/);
+  }
+ }
+});
+test('summons require placement and transformations require space',()=>{
+ for(const e of c.spellSnapshot().entries.filter(p=>p.specialist&&!p.specialist.previewOnly)){
+  const {state,binding,action}=fixture(e.id,1),before=c.hash(state);
+  A.throws(()=>r.run(state,binding,{...action,placementAllowed:false,formFits:false},()=>2),e.id);
+  A.equal(c.hash(state),before);
  }
 });

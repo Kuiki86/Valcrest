@@ -4,6 +4,7 @@
 const {ok,id,int,dist}=require('../valcrest_spellcraft_work/modular_transaction');
 const structures=require('../valcrest_spellcraft_work/structure_engine');
 const definitions={
+ summon:['summon_engine','placement'],transform:['transformation_engine','self'],
  seal:['rune_permission','inscription'],blade:['controlled_constructs','placement'],
  astral:['spatial_engine','projection'],command:['imperative_engine','opponent']
 };
@@ -64,7 +65,14 @@ function bind(p,s,q,a,random){
   return;
  }
  ok(first===q.actorId,'SELF_ONLY');
- if(p.family==='blade'||construct(p)){
+ if(p.family==='summon'){
+  ok(a.placementAllowed===true&&a.position&&dist(actor.position,a.position)<=a.range,'BAD_PLACEMENT');
+  delete q.hostCheck;
+  q.units=[{profile:a.creatureProfile,command:a.command,position:{x:a.position.x,y:a.position.y}}];
+ }else if(p.family==='transform'){
+  q.form=a.form;
+  for(const key of ['formFits','returnFits','questAllowed','singleCell'])h[key]=a[key];
+ }else if(p.family==='blade'||construct(p)){
   ok(a.position&&dist(actor.position,a.position)<=a.range&&int(a.distanceMeters,0),'BAD_PLACEMENT');
   const weapon=p.family==='blade'||['blade','elementalBlade'].includes(construct(p));
   ok(weapon?typeof a.form==='string':a.form==null,'INVALID_CONSTRUCT_FORM');
@@ -77,6 +85,8 @@ function bind(p,s,q,a,random){
 function created(p,s,q){
  if(construct(p))return s.controlledConstructs?.['construct-'+q.id];
  switch(p.family){
+  case 'summon':return s.summons?.[q.id];
+  case 'transform':return s.transformations?.[q.actorId];
   case 'seal':return s.sealRunes?.['rune-'+q.id];
   case 'blade':return s.controlledConstructs?.['construct-'+q.id];
   case 'astral':return s.astral?.['astral-'+q.id];
@@ -85,9 +95,9 @@ function created(p,s,q){
    p.effect==='preserve'?s.structures[q.hostCheck.allocations[0].id].preservation:null;
  }
 }
-function tag(p,result,q){
+function tag(p,result,q,originKey){
  const e=created(p,result.state,q);
- if(e&&!(p.family==='command'&&!result.receipt.applied))e.originKey=q.hostCheck.originKey;
+ if(e&&!(p.family==='command'&&!result.receipt.applied))e.originKey=originKey;
 }
 function measure(p,start,x,a,b,metrics,touched,out){
  const s=x.state,who=b.actorId;
@@ -110,7 +120,7 @@ function measure(p,start,x,a,b,metrics,touched,out){
   out.repairedPoints=s.actors[who].elementShield.points-start.actors[who].elementShield.points;
   ok(out.repairedPoints>0,'SHIELD_NOT_EXERCISED');touched.add(who);return;
  }
- const e=created(p,s,{id:a.requestId,targetId:a.targets[0]});
+ const e=created(p,s,{id:a.requestId,actorId:who,targetId:a.targets[0]});
  if(p.family==='command'&&out.scenario==='resistance'){
   ok(!e&&x.receipt.applied===false,'RESISTANCE_NOT_EXERCISED');return;
  }

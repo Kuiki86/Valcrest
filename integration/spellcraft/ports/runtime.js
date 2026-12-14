@@ -14,7 +14,7 @@ function chronicle(s,canSeeEvent){
 }
 function resolve(id,profile){
  const p=catalog.operation(id);
- ok(p,'UNSUPPORTED_OPERATION');
+ ok(p&&!p.specialist?.previewOnly,'UNSUPPORTED_OPERATION');
  const entry=catalog.spellSnapshot().entries.find(x=>x.id===id);
  ok(same(entry.draft.profile,profile),'PROFILE_CHANGED');
  return p;
@@ -86,7 +86,7 @@ function run(state,binding,action,random){
  }
  const result=fusion.cast(input,q);
  ok(result.ok&&!result.replayed,result.code||'DUPLICATE_CAST');
- if(custom)extended.tag(p,result,q);
+ if(custom)extended.tag(p,result,q,originKey);
  if(p.family==='boost'){
   const e=result.state.strengthening?.[q.targetId];
   if(e?.id==='strength-'+requestId&&e.ownerId===actorId&&e.spellId===effectId&&
@@ -149,7 +149,7 @@ function simulate(plan,fixture,probe){
     if(out.probe.needsReview)return {...out,error:'CONTROL_PROTECTION_REVIEW'};
    }
    if(scenario==='repeat-cast'){
-    const blocked=extended.construct(p)?'CONCENTRATION_OCCUPIED':{seal:'OBJECT_ALREADY_SEALED',command:p.effect==='alarm'?'ALARM_CONSUMED':'IMPERATIVE_ALREADY_ACTIVE',
+    const blocked=extended.construct(p)||p.family==='summon'?'CONCENTRATION_OCCUPIED':{transform:'ACTOR_UNAVAILABLE',seal:'OBJECT_ALREADY_SEALED',command:p.effect==='alarm'?'ALARM_CONSUMED':'IMPERATIVE_ALREADY_ACTIVE',
      astral:'ACTOR_UNAVAILABLE',blade:'CONCENTRATION_OCCUPIED'}[p.family]??(p.effect==='delayed'?'RUNE_ALREADY_BOUND':null);
     const repeat={...action,requestId:'repeat-'+action.requestId,revision:x.state.revision};
     try{
@@ -163,7 +163,7 @@ function simulate(plan,fixture,probe){
    if(scenario==='save-reload'){
     const restored=JSON.parse(JSON.stringify(x.state));
     require('../valcrest_spellcraft_work/cast_engine').validateState(restored);
-    for(const key of ['controlledConstructs','astral','sealRunes','imperatives','imperativeImmunity','imperativeAlarms'])
+    for(const key of ['summons','summonProvenance','transformations','controlledConstructs','astral','sealRunes','imperatives','imperativeImmunity','imperativeAlarms'])
      ok(same(restored[key],x.state[key]),'RELOAD_MISMATCH');
     ok(same(restored.actors,x.state.actors)&&same(restored.receipts,x.state.receipts)&&same(restored.structures,x.state.structures)&&same(restored.privateInsights,x.state.privateInsights)&&same(restored.strengthening,x.state.strengthening),'RELOAD_MISMATCH');
    }
@@ -242,13 +242,13 @@ function balanceCompare({sample,references,policy,approvedVersion,registry,evalu
  ok(authentic(sample),'PROFILE_CHANGED');
  const ready=id=>{
   const draft=catalog.spellSnapshot().entries.find(x=>x.id===id)?.draft;
-  return !!draft&&registry.checkCapabilities(draft.profile.operations.map(o=>o.capabilityId)).ready;
+  return !catalog.operation(id)?.specialist?.previewOnly&&!!draft&&registry.checkCapabilities(draft.profile.operations.map(o=>o.capabilityId)).ready;
  };
  ok(ready(sample.effectId)&&!sample.rewardGranted&&!sample.liveMutation,'UNVERIFIED_SAMPLE');
  ok(category&&references.length>0,'NO_COMPARATOR');
  const comparators=references.map(ref=>{
   const other=catalog.operation(ref.effectId),draft=catalog.spellSnapshot().entries.find(x=>x.id===ref.effectId)?.draft;
-  ok(other&&authentic(ref)&&ref.rank===sample.rank&&!ref.liveMutation&&!ref.rewardGranted&&other.id!==category.id&&other.family===category.family&&
+  ok(other&&!other.specialist?.previewOnly&&authentic(ref)&&ref.rank===sample.rank&&!ref.liveMutation&&!ref.rewardGranted&&other.id!==category.id&&other.family===category.family&&
    draft?.profile.target===target&&ref.status==='pass'&&ref.engineRevision===engineRevision&&
    ref.catalogRevision===revision&&ref.scenario===sample.scenario&&ref.seed===sample.seed&&
    registry.checkCapabilities(draft.profile.operations.map(x=>x.capabilityId)).ready,'INVALID_REFERENCE');

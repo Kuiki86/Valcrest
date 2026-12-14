@@ -10,7 +10,7 @@ const host=structuredClone(require('./host.json'));
 const {createHash}=require('node:crypto');
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const engineRevision='fc8a18cddf74eaec6d35b22a75cf900a36729994';
-const version='1.7.26';
+const version='1.7.27';
 const freeze=o=>{
  if(o&&typeof o==='object'&&!Object.isFrozen(o)){
   for(const value of Object.values(o))freeze(value);
@@ -50,11 +50,24 @@ const entries=raw.map(p=>{
  const evidence=old?.status==='local_positive_test'||p.group==='wave6'||!!p.elements;
  const maxRank=p.cores||p.elements?4:p.form?5:host.cores[p.id]?20:old?.group==='variants'?null:5;
  const base=p.form?sc.inspect(p.core):p;
- const row={id:p.id,name:p.name,kind,route,coreRoles:roles,elementRoles:p.elements??[],
+ const row={id:p.id,name:p.name??old?.name,kind,route,coreRoles:roles,elementRoles:p.elements??[],
   native:host.cores[p.id]?.native??null,
   ...schoolBinding(p),status:evidence?'prototype':'unknown',live:false,
   costs:p.cores?{formula:'quote',manaRoles:p.cores.map(k=>sc.inspect(k).mana)}:{baseMana:base.mana??null},
   maxRank,visual:visuals.profile(p.id),modules:old?.modules??[],draft:null};
+ const spec=require('./specialist').describe(p.id);
+ if(spec){
+  if(!old?.observedCalls||route!==({cast:'central_cast',begin:'world_ritual_begin',prepare:'prepared_reaction'})[spec.trigger])
+   throw Error('SPECIALIST_ROUTE_DRIFT:'+p.id);
+  modules.add(spec.engine);
+  const op={capabilityId:spec.engine,operationId:spec.operation,targetId:spec.target,parameterProfileId:p.id};
+  const family=spec.engine==='transformation_engine'?'transform':
+   spec.engine==='summon_engine'&&spec.target==='placement'?'summon':null;
+  row.specialist={...spec,previewOnly:!family};
+  row.draft={coreRoles:roles,profile:{trigger:spec.trigger,target:spec.target,operations:[op],contexts:[spec.mode]}};
+  supported.set(p.id,{...p,family,specialist:row.specialist});
+  return row;
+ }
  // Only expose routes that have a concrete input schema and a local executor below.
  const shield=shields[p.id];
  const insight=p.family==='insight',boost=p.family==='boost'&&['STR','GES','KON','INT','grip'].includes(p.effect);
@@ -80,9 +93,11 @@ for(const [id,x] of Object.entries(host.cores)){
 }
 for(const id of ['strengthening_engine','shield_engine','classic_fusion','status_source_engine','equipment_engine','damage_engine','fusion_rules','world_transfer'])modules.add(id);
 const capabilities=[...modules].sort().map(id=>{
+ const owners=entries.filter(e=>e.draft?.profile.operations.some(o=>o.capabilityId===id));
+ const modes=[...new Set(owners.flatMap(e=>e.draft.profile.contexts))];
  const ops=entries.flatMap(x=>x.draft?.profile.operations??[]).filter(o=>o.capabilityId===id);
- return {id,status:'prototype',modes:ops.length?['combat']:[],operations:[...new Set(ops.map(o=>o.operationId))],
-  parameterProfileIds:ops.map(o=>o.parameterProfileId),limits:ops.length?{minRank:1,maxRank:4,castsPerRequest:1}:null};
+ return {id,status:'prototype',modes,operations:[...new Set(ops.map(o=>o.operationId))],
+  parameterProfileIds:ops.map(o=>o.parameterProfileId),limits:ops.length?{minRank:1,maxRank:Math.max(...owners.map(e=>e.specialist?.maxRank??4)),castsPerRequest:1}:null};
 });
 const specials=Object.entries(combat.specials).map(([weapon,p])=>({weapon,...p,status:'prototype'}));
 const {readFileSync,readdirSync}=require('node:fs');
@@ -90,7 +105,7 @@ const path=require('node:path');
 const root=path.join(__dirname,'../valcrest_spellcraft_work');
 const engineDigest=hash(readdirSync(root).filter(name=>/\.(js|json)$/.test(name)&&!name.startsWith('test')).sort()
  .map(file=>[file,hash(readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n'))]));
-const adapterDigest=hash(['catalog.js','extended.js','host.js','runtime.js','scenarios.js','revocation.js','progression.js','native.js','combat_probe.js','game.js','workshop.js'].map(file=>readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n')));
+const adapterDigest=hash(['catalog.js','specialist.js','extended.js','host.js','runtime.js','scenarios.js','revocation.js','progression.js','native.js','combat_probe.js','game.js','workshop.js'].map(file=>readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n')));
 const revision=hash([version,engineRevision,engineDigest,adapterDigest,host,entries,capabilities,specials,combat.cooldown]);
 const meta={version,engineDigest,adapterDigest,sourceRevision:revision,revision,engineRevision,hostRevision:host.revision,complete:false};
 const snapshot=freeze({...meta,schools,disciplines,capabilities});
