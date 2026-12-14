@@ -514,3 +514,69 @@ test('W16b: shared design-bound launch and completion use one receipt transactio
   A.equal(commits,2);
  }
 });
+
+async function nativeWorldFixture(){
+ const h=(await import(pathToFileURL(resolve(process.argv[3],'tests/helpers/host.cjs')))).default;
+ const open=()=>{const g=h.load(['newGame','persistInit','persistValid','tx']);g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();return g;};
+ const g=open(),initial=JSON.parse(JSON.stringify(g.S())),runId=initial.persist.run_id;
+ const x=hostContext();x.save={...initial,spellcraft:x.save.spellcraft,discovery:{schemaVersion:1,ownerId:'hero',runId,records:[{schemaVersion:1,id:'trial',ownerId:'hero',revision:3,catalogRevision:c.revision,stage:'simulated',draft:structuredClone(draft)}],receipts:[],proposals:[]}};
+ x.revision=x.save.persist.revision;x.epoch=1;x.commits=0;
+ const discovery={...discoveryPorts,...await load('workflow'),...await load('save-adapter')};
+ const scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
+ const ports={discovery,authenticate:async s=>({verified:true,principalId:s,ownerId:s}),validateSave:s=>g.persistValid(s),
+  load:async()=>({verified:true,ownerId:'hero',runId,revision:x.revision,epoch:x.epoch,save:structuredClone(x.save)}),
+  authorizeWrite:async row=>({...row,verified:true,allowed:true}),
+  sealNativeSave:gamePort.createSealer(()=>{const n=open(),s=n.S();for(const k of Object.keys(s))delete s[k];Object.assign(s,structuredClone(x.save));return n;}),
+  compareAndSwap:async row=>{
+   if(row.ownerId!=='hero'||row.principalId!=='hero'||row.runId!==runId||row.expectedRevision!==x.revision||row.epoch!==x.epoch)return false;
+   x.commits++;x.save=structuredClone(row.save);x.revision=row.revision;x.epoch=row.nextEpoch;return true;
+  },
+  readWorldInventory:async e=>({verified:true,complete:true,runId,...scope,epoch:e.epoch,saveRevision:e.revision,effects:[]}),
+  resolveEvidence:async(e,q)=>({revocation:{...scope,actorId:'hero',verified:true,epoch:e.epoch,requestId:q.requestId,decisionId:'review1',reason:'routine',provenanceVerified:true,adapterCoverageVerified:true}})};
+ return {x,ports,scope,q:{kind:'revoke',discoveryId:'trial',requestId:'stop1',expectedRunId:runId,expectedRevision:x.revision,expectedEpoch:x.epoch}};
+}
+for(const reason of ['routine','exploit','critical-bug'])test('T1 native zero-effect D04: '+reason,{skip:!process.argv[3]},async()=>{
+ const {x,ports,q}=await nativeWorldFixture(),old=structuredClone(x.save),baseEvidence=ports.resolveEvidence;
+ ports.resolveEvidence=async(...a)=>{const e=await baseEvidence(...a);e.revocation.reason=reason;return e;};
+ const api=native.createVerifiedWorldRevocation(ports);
+ await A.rejects(api.transact('foe',q),/NATIVE_SAVE_BINDING/);
+ await A.rejects(api.transact('hero',{...q,expectedRunId:'other'}),/NATIVE_SAVE_BINDING/);
+ await A.rejects(api.transact('hero',{...q,expectedEpoch:2}),/STALE_NATIVE_SAVE/);
+ await A.rejects(native.createVerifiedWorldRevocation({...ports,authorizeWrite:async()=>({verified:true,allowed:false})}).transact('hero',q),/NATIVE_WRITE_DENIED/);
+ await A.rejects(native.createVerifiedWorldRevocation({...ports,compareAndSwap:async()=>false}).transact('hero',q),/CAS_CONFLICT/);
+ A.deepEqual(x.save,old);A.equal(x.commits,0);
+ const result=await api.transact('hero',q);
+ A.equal(result.receipt.paused,false);A.equal(result.receipt.ended,0);A.equal(x.epoch,2);A.equal(x.commits,1);
+ A.equal(x.save.persist.revision,q.expectedRevision+1);A.equal(x.save.persist.ledger.at(-1).rev,x.revision);
+ A.deepEqual(x.save.hero,old.hero);A.deepEqual(x.save.discovery,old.discovery);A.deepEqual(x.save.spellcraft.progress,old.spellcraft.progress);
+ A.deepEqual((await native.createVerifiedWorldRevocation(ports).transact('hero',q)).receipt,result.receipt);
+ A.equal(x.commits,1);await A.rejects(api.transact('hero',{...q,expectedEpoch:2}),/REQUEST_REUSED/);
+});
+test('T1 native D04 requires actual scoped complete effect coverage and does not retry unknown commits',{skip:!process.argv[3]},async()=>{
+ const {x,ports,q}=await nativeWorldFixture(),old=structuredClone(x.save),read=ports.readWorldInventory;
+ for(const patch of [{complete:false},{profileId:'wrong'},{epoch:9},{effects:[{instanceId:'world-effect'}]}]){
+  await A.rejects(native.createVerifiedWorldRevocation({...ports,readWorldInventory:async e=>({...await read(e),...patch})}).transact('hero',q),/NATIVE_EFFECT_PROJECTION_REQUIRED/);
+ }
+ A.equal(x.commits,0);A.deepEqual(x.save,old);
+ const cas=ports.compareAndSwap;
+ const api=native.createVerifiedWorldRevocation({...ports,compareAndSwap:async row=>{await cas(row);throw Error('response lost');}});
+ await A.rejects(api.transact('hero',q),/response lost/);A.equal(x.commits,1);
+ A.equal((await native.createVerifiedWorldRevocation(ports).transact('hero',q)).replayed,true);A.equal(x.commits,1);
+});
+test('T1 verified native progression uses native ledger and shared CAS boundary',{skip:!process.argv[3]},async()=>{
+ const {x,ports,q}=await nativeWorldFixture(),m=mapped(),p=prepare(m);
+ x.save.spellcraft=structuredClone(m.save.spellcraft);
+ Object.assign(m.discovery,{schemaVersion:1,catalogRevision:'previous',draft:{kind:'core',title:'Test',intent:'Testidee',primarySchoolId:'water',schoolKind:'magic'}});
+ x.save.discovery.records=[m.discovery];
+ const request={...p.request,expectedRevision:x.revision,expectedRunId:q.expectedRunId};
+ // prepare() binds the original fixture revision, so rebuild with actual native revision.
+ m.revision=x.revision;m.epoch=x.epoch;const next=prepare(m);
+ Object.assign(m.discovery,{schemaVersion:1,catalogRevision:'previous',draft:{kind:'core',title:'Test',intent:'Testidee',primarySchoolId:'water',schoolKind:'magic'}});
+ x.save.discovery.records=[m.discovery];
+ const api=native.createVerifiedNativeProgression({...ports,resolveEvidence:async()=>({mapping:m.mapping,approval:m.approval,deployment:m.deployment})});
+ const before=structuredClone(x.save);
+ const result=await api.transact('hero',{...next.request,expectedRunId:request.expectedRunId});
+ A.equal(result.receipt.rank,3);A.equal(x.commits,1);A.equal(x.epoch,1);
+ A.equal(x.save.discovery.records[0].stage,'integrated');A.deepEqual(x.save.hero,before.hero);
+ A.equal((await api.transact('hero',{...next.request,expectedRunId:request.expectedRunId})).replayed,true);A.equal(x.commits,1);
+});
