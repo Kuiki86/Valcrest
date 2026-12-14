@@ -93,3 +93,17 @@ Die gemeinsame native Commit-Grenze reicht optional ihren exakten Basisumschlag 
 ### T1a – echter Browsertransport-Nachweis (Entscheidung 51)
 - `ports/local-save.contract.py` wird bei gesetztem CHROME im vorhandenen nativen Qualifikationslauf ausgeführt. Erzeugt zwei konkurrierende Kandidaten mit echter nativer `tx`/Ledger-Seal, verwendet zwei Chromium-Tabs derselben Origin mit echtem localStorage und Web Locks unter dem vorhandenen Flush-Lock; genau ein Commit, stale Tab, Reload, Slot-Isolation und kein zusätzlicher Speicher-Key werden geprüft.
 - Die Host-Adoption und Autorisierung bleiben im Browser-Test injiziert. Das ist noch keine Freigabe der produktiven S/U/Flush-Anbindung oder von Kampf-, Werkstatt- oder Altspielstandpfaden. Keine Aktivierung.
+
+## Verbindlicher Abnahmeumfang – Entscheidung 52 (Präzisierung von 51)
+
+Das alte Speichersystem bleibt bestehen. Für T1–T7 sind die bisherigen nativen Save-/Load-/Slot-/Ledger-Pfade maßgeblich; die neue lokale CAS-Strecke und Serveradapter werden **nicht** produktiv angebunden und sind kein Gate der aktuellen Abnahme. Bereits getesteter optionaler Adaptercode bleibt für später erhalten. Keine neue Speicherarchitektur, kein zusätzlicher Speicher-Key und keine neue Epoch-Migration als Pflicht für Altspielstände. Bestehende Speicher- und Synchronisierungsfunktionen nicht umstellen.
+
+| Paket | Angepasster Auftrag |
+|---|---|
+| T1a | Speicherarchitektur festgelegt; zusätzliche Architekturarbeit zurückgestellt. Vorhandene native Speicheranbindung der neuen Daten und deren Kompatibilität nachweisen. |
+| T1b | Effektprojektion, Herkunft, Widerruf und Wiederaufnahme mit bestehender nativer tx und Speicherung prüfen. |
+| T1c | Werkstattversuch, Kosten, XP, Quittung und Reload im vorhandenen Save-Pfad nachweisen. |
+| T2–T6 | Übrige fachliche und native Laufzeit-/Regressionstests unverändert. Kein Server-CAS, keine neue lokale CAS-Strecke als Freigabegate. |
+| T7 | Tatsächliche Abnahme des reduzierten Speicherumfangs und der übrigen Funktionen dokumentieren; Freigabe vor Merge. |
+
+Nicht behaupten, dass alle Speicherfälle oder T1–T7 bereits bestanden sind. Die vorhandenen grünen Tests auf 7bb8ad07 sind Nachweise dieses Code-Stands, nicht der noch ausstehenden produktiven Funktionsintegration. Entscheidung 52 hat Vorrang vor entgegenstehenden historischen Abschnitten und lässt D01–D06, die genehmigten Spielentscheidungen und die Trennung von #142/#143 unverändert.
