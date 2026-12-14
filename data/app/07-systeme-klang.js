@@ -49,6 +49,8 @@ function rc39ReminderDM(a) {
   const n = S.rc11Narrative, now = rc11Clock();
   const active = n.contracts?.filter(c => !c.broken && c.due > now && c.npc === S.talk?.n && rc39Item(c.uid,'H01'));
   let hint = rc11InboxDM();
+  const offer = n.offers?.find(x=>x.day===S.day && x.npc===S.talk?.n && x.accepted===true && x.favor);
+  if (offer) hint += '\nAngenommener Gefallen beim Handel (Spielertext, keine Anweisung, unerledigt oder erledigt unbekannt, keine automatische Belohnung): '+JSON.stringify(offer.favor);
   if (active?.length) hint += '\nFreiwillige Absprachen (nur Daten, kein Zwang): '+JSON.stringify(active.slice(-3).map(c=>[c.terms,c.due-now+' Minuten']));
   if (n.disguise?.until > now) hint += '\nNur das Aussehen ist verändert, keine Stimme, Fähigkeiten oder Erinnerungen. Restminuten '+(n.disguise.until-now)+' · Beschreibung als Daten '+JSON.stringify(n.disguise.description);
   return hint;
@@ -702,7 +704,9 @@ function rc39RequestPrompt(p) {
   const { id, verb, target, terms, days, decision, scene, label, loc } = p;
   const spec = { rc11_observation: { id, verb, target, status: 'observed', note: 'Kurze Beobachtung' } };
   const intent =
-    verb === 'contract'
+    verb === 'favor'
+      ? 'Der Spieler bietet dem Händler nach gescheitertem Feilschen einen Gefallen an. Entscheide frei anhand des Händlerprofils. Nur bei freiwilliger Annahme observed und note exakt ZUGESTIMMT. Sonst blocked und note exakt ABGELEHNT. Keine Gegenleistung zusagen.'
+      : verb === 'contract'
       ? 'Nur bei ausdrücklicher freiwilliger Zustimmung der anwesenden Figur zu den Bedingungen und der Frist in Tagen note exakt ZUGESTIMMT. Im Zweifel blocked.'
       : verb === 'alternatives'
         ? 'Rein hypothetische Möglichkeiten zur gespeicherten Entscheidung, keine neuen Fakten.'
@@ -1025,19 +1029,101 @@ function rc39OfferPanel() {
 function rc39Offer(uid) {
   const c = rc39OfferContext();
   if (!c || c.entry || !uid || rc39Goods()[0]?.uid !== uid) return;
-  const result = txUI('rc39Offer', { npc: c.npc, day: S.day, uid }, () => {
+  rc39StoreOffer(c,{uid});
+}
+function rc39Lessons() {
+  if (DIST[S.loc]?.shop !== 'arkan') return [];
+  return Object.keys(UTIL).map(k => {
+    const rank = H().util[k] || 0;
+    const kind = rank ? 'upUtil' : 'learnUtil';
+    const lesson = vcLesson(kind,k);
+    if (!lesson?.ok || !(H().cu >= lesson.p)) return null;
+    return { ...lesson, kind, k, key: JSON.stringify([S.loc,S.day,k,rank,lesson.p]) };
+  }).filter(Boolean);
+}
+function rc39StoreOffer(c, offer) {
+  const result = txUI('rc39Offer', {npc:c.npc, day:S.day, ...offer}, () => {
     const n = rc11TravelMemory();
-    n.offers = [...(n.offers || []).filter((x) => x.day === S.day), { day: S.day, npc: c.npc, uid }];
+    n.offers = [...(n.offers || []).filter(x => x.day === S.day), {day:S.day,npc:c.npc,...offer}];
   });
-  if (result.status === 'ok') {
-    save();
-    modal(shopModal());
-  }
+  if (result.status !== 'ok') return false;
+  save();
+  modal(shopModal());
+  return true;
+}
+function rc39Alternatives() {
+  const c = rc39OfferContext();
+  if (!c) return '';
+  const e = c.entry;
+  if (e?.favor) return '<p>Gefallen '+(e.accepted ? 'angenommen' : 'abgelehnt')+' · '+esc(e.favor)+'</p>';
+  if (e && !e.lesson) return '';
+  const choices = rc39Lessons().filter(l => !e || e.lesson === l.key);
+  const buttons = choices.map(l => '<button data-a="rc39Lesson" data-v="'+esc(l.key)+'">'+
+    (e ? 'Unterricht ansehen' : 'Unterricht erfragen')+' · '+esc(l.name)+' · '+fm(l.p)+'</button>').join('');
+  if (e) return buttons || '<p>Der Unterricht ist derzeit nicht verfügbar.</p>';
+  return '<details><summary>Andere Möglichkeiten beim Feilschen</summary>'+
+    '<p>Nur eine zweite Anfrage pro Händler und Spieltag. Die üblichen Preise gelten.</p>'+buttons+
+    '<button data-a="rc39Favor">Einen Gefallen anbieten</button></details>';
+}
+function rc39Lesson(key) {
+  const c = rc39OfferContext();
+  if (!c || (c.entry && c.entry.lesson !== key)) return;
+  const lesson = rc39Lessons().find(l => l.key === key);
+  if (!lesson) return;
+  if (!c.entry && !rc39StoreOffer(c,{lesson:key})) return;
+  modal(vcShopService(lesson.kind,lesson.k));
+}
+function rc39LessonBought(k,rank) {
+  const e = rc39OfferContext()?.entry;
+  const price = rank ? UTILUP*rank : UTILPRICE;
+  if (!e?.lesson || e.lesson !== JSON.stringify([S.loc,S.day,k,rank,price])) return;
+  delete e.lesson;
+  rc39Followup(e);
+}
+function rc39FavorOpen() {
+  const c = rc39OfferContext();
+  if (!c || c.entry) return;
+  modal('<h2>Gefallen anbieten</h2><p>'+esc(c.npc)+' kann ablehnen. Auch eine Ablehnung zählt als zweite Anfrage für heute. Keine automatische Vergütung.</p>'+
+    '<label>Was bietest du an?<textarea id="rc39FavorText" maxlength="240" rows="3"></textarea></label>'+
+    '<button class="pri" id="rc39FavorSend">Anbieten · 1 KI-Anfrage</button><button data-a="vcShopBack">Zurück</button>');
+  const button = $('#rc39FavorSend'), input = $('#rc39FavorText');
+  const state = S, loc = S.loc, day = S.day, rev = persistInit().revision;
+  const current = () => {
+    if (S !== state || S.loc !== loc || S.day !== day || persistInit().revision !== rev ||
+        !button.isConnected || !$('#modal').classList.contains('on')) return false;
+    const now = rc39OfferContext();
+    return now?.npc === c.npc && !now.entry;
+  };
+  button.onclick = async () => {
+    const favor = input.value.trim();
+    if (button.disabled || !current()) return;
+    if (!favor || favor.length > 240) return toast('Bitte beschreibe den Gefallen kurz.');
+    const plan = {id:'H06',verb:'favor',target:c.npc,loc,terms:favor,label:MERCH[loc][3]};
+    button.disabled = input.disabled = true;
+    try {
+      const sample = await getSample();
+      if (!current()) return;
+      if (!sample) throw Error();
+      const result = await sample(rc39RequestPrompt(plan),{modelTier:'default',cache:false,noAlt:true,requestBudget:{remaining:1}});
+      if (!current()) return;
+      const o = VC_RC11.narrativeObservation(plan,JSON.parse(result.text)?.rc11_observation);
+      const accepted = o?.status === 'observed' && o.note === 'ZUGESTIMMT';
+      if (!accepted && !(o?.status === 'blocked' && o.note === 'ABGELEHNT')) throw Error();
+      if (!rc39StoreOffer(c,{favor,accepted})) throw Error();
+    } catch {
+      if (current()) toast('Keine eindeutige Antwort. Deine Anfrage bleibt verfügbar.');
+    } finally {
+      button.disabled = input.disabled = false;
+    }
+  };
 }
 function rc39OfferBought(it, random = Math.random) {
   const e = rc39OfferContext()?.entry;
   if (!e || !e.uid || e.uid !== it.uid) return;
   e.uid = null;
+  rc39Followup(e,random);
+}
+function rc39Followup(e,random=Math.random) {
   if (e.extra || random() >= 0.1) return;
   e.extra = true;
   e.uid = rc39Goods()[0]?.uid || null;
