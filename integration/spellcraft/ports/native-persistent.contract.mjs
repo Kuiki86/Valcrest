@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','hurtHero','hitEnemy','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','hurtHero','hitEnemy','condDur','M','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -417,4 +417,58 @@ test('invalid shared observation fails before provenance mutation',()=>{
  const after=cp(s);
  A.throws(()=>port.sharedWrite(b,s,loc,{kind:'max',amount:3,scope,requestId:'bad'}),/NATIVE_SHARED_WRITE/);
  A.deepEqual(s,after);
+});
+
+for(const conditionId of ['blinded','slowed','marked','chilled','cursed','madness'])test('mixed native explicit '+conditionId+' write preserves original SET semantics',()=>{
+ const x=statusFixture(conditionId),{g,s,e,loc}=x;g.math.random=()=>0.99;
+ e.cond[conditionId]=1;const before=cp(s);
+ g.hitEnemy(e,1,'phys',{cond:conditionId,bind:true,src:'Test'});
+ A.equal(e.cond[conditionId],g.condDur(true));
+ port.sharedWrite(before,s,loc,{kind:'set',amount:g.condDur(true),scope,requestId:'setActual'});
+ const hp=e.hp,r=mixed(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,2);A.equal(g.C().en[0].cond[conditionId],undefined);
+ A.equal(g.C().en[0].hp,hp);A.equal(g.C().en[0].cond.poisoned,2);
+});
+test('native elemental MAX and enemyTurn countdown keep independent status contribution',()=>{
+ const x=statusFixture('slowed'),{g,s,e,loc}=x;
+ const amount=Math.min(5,g.condDur(false)+(g.M().durPlus?.slowed||0));
+ A.ok(amount>=2);
+ // Existing official source lasts longer than the personal elemental proc.
+ e.cond.slowed=amount+2;const before=cp(s);g.math.random=()=>0;
+ g.hitEnemy(e,1,'erde',{src:'Test'});
+ A.equal(e.cond.slowed,amount+2);
+ port.sharedWrite(before,s,loc,{kind:'max',amount,scope,requestId:'maxActual'});
+ A.equal(port.inventory(s,scope).some(r=>r.engineId==='nativeCondition'),true);
+ e._dec=['slowed'];g.H().hp=10000;g.math.random=()=>0.99;const b=cp(s);g.enemyTurn();
+ A.equal(e.cond.slowed,amount+1);
+ port.sharedWrite(b,s,loc,{kind:'tick',amount:1});
+ const n=reload(s),r=mixed(n,'exploit').api.transact(request(n));
+ A.equal(r.receipt.ended,2);A.equal(n.C().en[0].cond.slowed,amount+1);
+});
+test('native elemental removal of chilled clears all tracked sources without undoing damage',()=>{
+ const x=statusFixture('chilled'),{g,s,e,loc}=x;
+ let b=cp(s);e.cond.chilled=4;port.sharedWrite(b,s,loc,{kind:'max',amount:4,scope,requestId:'chill'});
+ b=cp(s);g.math.random=()=>0.99;g.hitEnemy(e,1,'feuer',{src:'Test'});
+ A.equal(e.cond.chilled,undefined);
+ port.sharedWrite(b,s,loc,{kind:'clear'});
+ const hp=e.hp,r=mixed(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,1);A.equal(g.C().en[0].cond.chilled,undefined);A.equal(g.C().en[0].hp,hp);
+});
+test('pooled shield attribution bounds protect official points for every small consumption amount',()=>{
+ for(let loss=0;loss<=5;loss++){
+  const x=fixture(),{s,c}=x;
+  c.shield=2;c.shieldTr=['refl_phys'];let before=cp(s);
+  c.shield+=3;c.shieldTr=['dornen'];
+  port.sharedWrite(before,s,shieldLoc,{kind:'add',scope,requestId:'personal',amount:3,traitsWritten:true});
+  if(loss){before=cp(s);c.shield-=loss;port.sharedWrite(before,s,shieldLoc,{kind:'consume',amount:loss});}
+  before=cp(s);c.shield+=1;port.sharedWrite(before,s,shieldLoc,{kind:'add',amount:1});
+  const old=cp(s),plan=discovery.planRevocation({...scope,confirmed:true,decisionId:'stop',reason:'exploit'},
+   {complete:true,epoch:s.spellcraft.revision,saveRevision:s.persist.revision,effects:port.inventory(s,scope)});
+  const min=Math.max(0,3-loss),max=Math.min(3,5-loss);
+  if(min===max){
+   const result=port.project(s,plan);A.equal(result.save.combat.shield,old.combat.shield-min);
+   A.deepEqual(result.save.combat.shieldTr,['refl_phys']);
+  }else A.throws(()=>port.project(s,plan),/NATIVE_SHARED_ALLOCATION_REVIEW/);
+  A.deepEqual(s,old);
+ }
 });

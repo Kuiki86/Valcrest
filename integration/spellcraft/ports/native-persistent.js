@@ -8,7 +8,9 @@ const {hash}=require('./catalog');
 const slots=['combat','suspendedCombat'];
 const stores=['persist','queue','traps'];
 const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition'};
-const supportedConditions=['blinded','slowed'];
+// Only simple native enemy countdown states; DOT stacks, control protection,
+// oath/wet/frozen interactions and world disease require their own projection.
+const supportedConditions=['blinded','slowed','marked','chilled','cursed','madness'];
 const scopeKeys=['ownerId','discoveryId','profileId','discoveryRevision'];
 const scopeOf=v=>Object.fromEntries(scopeKeys.map(k=>[k,v[k]]));
 const matches=(a,b)=>a&&scopeKeys.every(k=>a[k]===b[k]);
@@ -94,13 +96,13 @@ function validateShared(c,g,runId){
  const l=g?.location;
  ok(l&&['shield','condition'].includes(l.store)&&Array.isArray(g.parts),'NATIVE_SHARED_SHAPE');
  const now=value(c,l),shield=l.store==='shield';
- ok(g.parts.every(p=>p&&int(p.lo)&&int(p.hi,p.lo)&&p.hi>0&&(shield||p.lo===p.hi)),'NATIVE_SHARED_BOUNDS');
+ ok(g.parts.every(p=>p&&(p.tag===null||p.tag&&typeof p.tag==='object')&&int(p.lo)&&int(p.hi,p.lo)&&p.hi>0&&(shield||p.lo===p.hi)),'NATIVE_SHARED_BOUNDS');
  const ids=new Set();
  for(const p of g.parts)if(p.tag){ok(!ids.has(p.tag.instanceId),'NATIVE_SHARED_ORIGIN');ids.add(p.tag.instanceId);}
  if(shield){
   ok(sum(g.parts,p=>p.lo)<=now.amount&&sum(g.parts,p=>p.hi)>=now.amount&&
    g.parts.every(p=>p.hi<=now.amount)&&Array.isArray(g.traits)&&g.traits.length>0&&
-   g.traits[0].tag===null&&g.traits.every(p=>Array.isArray(p.value)&&p.value.every(t=>typeof t==='string'))&&
+   g.traits[0].tag===null&&g.traits.every(p=>p&&(p.tag===null||p.tag&&typeof p.tag==='object')&&Array.isArray(p.value)&&p.value.every(t=>typeof t==='string'))&&
    same(g.traits.at(-1).value,now.traits),'NATIVE_SHARED_SHIELD');
   const traitIds=g.traits.filter(p=>p.tag).map(p=>p.tag.instanceId);
   ok(new Set(traitIds).size===traitIds.length,'NATIVE_SHARED_ORIGIN');
@@ -112,7 +114,7 @@ function validateShared(c,g,runId){
 }
 function sharedWrite(before,after,location,operation){
  const {kind,scope=null,requestId,amount,traitsWritten=false,slot='combat'}=operation??{};
- ok(slots.includes(slot)&&location&&['shield','condition'].includes(location.store)&&
+ ok(typeof traitsWritten==='boolean'&&slots.includes(slot)&&location&&['shield','condition'].includes(location.store)&&
   Object.keys(location).every(k=>location.store==='shield'?k==='store':['store','targetId','conditionId'].includes(k)),'NATIVE_SHARED_SCOPE');
  const shield=location.store==='shield',c=before[slot],n=after[slot],runId=before.persist?.run_id;
  ok(c&&n&&runId===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
