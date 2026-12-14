@@ -31,7 +31,7 @@ for t in test*.js; do node "$t"; done
 if [[ -n "${CHROME:-}" ]]; then python3 focus_test.py; fi
 
 # The Discovery contract is optional until the sibling PR is available.
-node --test "$base/ports/ports.test.cjs" "$base/ports/specialist-lifecycle.contract.cjs" "$base/ports/waves14-16.test.cjs" "$base/ports/structure-lifecycle.contract.cjs" "$base/ports/attribute-lifecycle.contract.cjs" "$base/ports/control-lifecycle.contract.cjs"
+node --test "$base/ports/ports.test.cjs" "$base/ports/specialist-lifecycle.contract.cjs" "$base/ports/waves14-16.test.cjs" "$base/ports/structure-lifecycle.contract.cjs" "$base/ports/attribute-lifecycle.contract.cjs" "$base/ports/control-lifecycle.contract.cjs" "$base/ports/final-lifecycle.contract.cjs"
 if [[ -n "${CHROME:-}" ]]; then python3 "$base/ports/workshop-view.contract.py"; fi
 host=$(cd "${SPELLCRAFT_HOST:-$base/../..}" && pwd)
 if [[ -f "$host/tests/helpers/host.cjs" ]]; then
