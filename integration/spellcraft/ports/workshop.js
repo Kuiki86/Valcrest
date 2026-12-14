@@ -46,4 +46,29 @@ function createWorkshop({discovery,authenticate,load,resolveTrial,commitLaunch})
  }
  return Object.freeze({launch,evidence});
 }
-module.exports={createWorkshop};
+// Existing host save transaction owns attempt counters, costs, completion IDs,
+// persistence and replay receipts. Never accept a client supplied seed or result.
+function createSubmission({authenticate,loadAttempt,commitSubmission}){
+ ok([authenticate,loadAttempt,commitSubmission].every(f=>typeof f==='function'),'WORKSHOP_SUBMISSION_PORTS');
+ return async(session,input)=>{
+  const q=structuredClone(input);
+  ok(q&&Object.keys(q).sort().join(',')==='answer,attemptId,requestId'&&id(q.requestId)&&id(q.attemptId)&&int(q.answer,1,100),'WORKSHOP_ANSWER');
+  const actor=await authenticate(session);ok(id(actor?.actorId),'WORKSHOP_AUTH');
+  const current=await loadAttempt(actor,q),a=current?.attempt;
+  ok(current?.verified===true&&current.accessVerified===true&&current.status==='active'&&current.attemptId===q.attemptId&&
+   a?.actorId===actor.actorId&&a.runId===current.runId&&a.epoch===current.epoch&&a.catalogRevision===revision&&
+   a.discoveryRevision===current.discoveryRevision&&a.researchCatalogRevision===current.researchCatalogRevision&&
+   int(current.saveRevision)&&int(current.saveRevision+1)&&id(current.completionId)&&int(current.helpLevel,0,3)&&
+   ['weigh','mirror','nodeRead'].includes(a.trial)&&int(a.stage,0,2)&&int(a.seed,0,4294967295),'WORKSHOP_ATTEMPT_STALE');
+  ok(q.answer<=(a.trial==='weigh'?4:a.trial==='mirror'?5:100),'WORKSHOP_ANSWER');
+  const record={...a,completionId:current.completionId,confirmed:true,success:true,revision:a.researchRevision,helpLevel:current.helpLevel,answer:q.answer};
+  let success=true;
+  try{researchEvidence(record,a);}catch(err){if(err.message!=='FAILED_TRIAL')throw err;success=false;}
+  const command={requestId:q.requestId,attemptId:q.attemptId,actorId:actor.actorId,runId:a.runId,epoch:a.epoch,expectedRevision:current.saveRevision,success,answer:q.answer,record:success?record:null};
+  const receipt=await commitSubmission(structuredClone(command));
+  ok(receipt?.committed===true&&['requestId','attemptId','actorId','runId','epoch','expectedRevision','success'].every(k=>receipt[k]===command[k])&&
+   receipt.revision===current.saveRevision+1&&typeof receipt.retryAllowed==='boolean'&&(!success||receipt.retryAllowed===false),'WORKSHOP_SUBMISSION_CONFLICT');
+  return {attemptId:q.attemptId,status:success?'completed':'incorrect',retryAllowed:receipt.retryAllowed};
+ };
+}
+module.exports={createWorkshop,createSubmission};
