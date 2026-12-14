@@ -1,0 +1,58 @@
+'use strict';
+// W15c/W16b: translate the delegated design into the existing Discovery
+// research contract. Installation evidence and access are independent.
+// This module neither stores attempts nor grants research/XP/spell access.
+const {ok,int,id}=require('../valcrest_spellcraft_work/modular_transaction');
+const c=require('./catalog'),research=require('./research-index');
+const models=Object.freeze({
+ 'MEC-001':Object.freeze({trial:'weigh',comparators:Object.freeze(['006'])}),
+ 'OPT-001':Object.freeze({trial:'mirror',comparators:Object.freeze([])}),
+ 'ELE-006':Object.freeze({trial:'nodeRead',comparators:Object.freeze(['hexblitz'])})
+});
+function projectCatalog(installation){
+ const d=research.designSnapshot();
+ ok(installation?.verified===true&&installation.catalogRevision===c.revision&&
+  installation.designRevision===d.revision&&id(installation.installationRevision)&&
+  Array.isArray(installation.trials)&&installation.trials.length<=Object.keys(models).length,'RESEARCH_INSTALLATION');
+ const installed=new Map();
+ for(const x of installation.trials){
+  ok(Object.hasOwn(models,x?.taskId)&&x.trial===models[x.taskId].trial&&x.verified===true&&
+   !installed.has(x.taskId),'RESEARCH_TRIAL_INSTALLATION');
+  installed.set(x.taskId,x.trial);
+ }
+ const entries=d.tasks.map(t=>{
+  const model=Object.hasOwn(models,t.id)?models[t.id]:null;
+  const effectIds=[...new Set([...t.relatedEffectIds,...(model?.comparators??[])])];
+  ok(effectIds.every(id=>d.effects.some(e=>e.effectId===id)),'RESEARCH_COMPARATOR');
+  return {id:t.id,disciplineId:t.disciplineId,status:installed.has(t.id)?'implemented':model?'prototype':'catalogued',
+   learningGoals:[t.id+'-goal'],effectIds,designLearningGoal:t.designLearningGoal,
+   trial:model?.trial??null};
+ });
+ // A verified catalogue is not a verified assignment, access or completeness.
+ return c.freeze({verified:true,complete:false,designRevision:d.revision,catalogRevision:c.revision,
+  revision:c.hash([d.revision,installation.installationRevision,entries]),disciplines:d.disciplines.map(x=>x.id),tasks:entries});
+}
+// Trusted host callbacks; no request parameters from the client can install
+// a solver or choose a seed. Use these ports in the existing createWorkshop.
+function createResearchSource({readInstallation,allocateTrial}){
+ ok(typeof readInstallation==='function'&&typeof allocateTrial==='function','RESEARCH_SOURCE_PORTS');
+ async function catalog(context){
+  ok(context?.verified===true&&id(context.ownerId)&&id(context.runId)&&int(context.epoch)&&
+   context.catalogRevision===c.revision,'RESEARCH_SOURCE_CONTEXT');
+  const installation=await readInstallation({actorId:context.ownerId,runId:context.runId,epoch:context.epoch});
+  ok(installation?.ownerId===context.ownerId&&installation.runId===context.runId&&installation.epoch===context.epoch,'RESEARCH_INSTALLATION_CONTEXT');
+  return projectCatalog(installation);
+ }
+ async function resolveTrial(binding){
+  const x=await catalog({verified:true,ownerId:binding.actorId,runId:binding.runId,epoch:binding.epoch,catalogRevision:binding.catalogRevision});
+  const t=x.tasks.find(t=>t.id===binding.taskId);
+  ok(binding.researchCatalogRevision===x.revision&&t?.status==='implemented'&&
+   t.learningGoals.includes(binding.learningGoal)&&t.effectIds.includes(binding.effectId),'DESIGN_TRIAL_UNAVAILABLE');
+  const spec=await allocateTrial(structuredClone(binding),t.trial);
+  ok(spec?.verified===true&&spec.taskId===t.id&&spec.trial===t.trial&&spec.researchCatalogRevision===x.revision&&
+   int(spec.stage,0,2)&&int(spec.seed,0,4294967295),'DESIGN_TRIAL_ALLOCATION');
+  return c.freeze({taskId:t.id,verified:true,researchCatalogRevision:x.revision,trial:t.trial,stage:spec.stage,seed:spec.seed});
+ }
+ return Object.freeze({catalog,resolveTrial});
+}
+module.exports={projectCatalog,createResearchSource};
