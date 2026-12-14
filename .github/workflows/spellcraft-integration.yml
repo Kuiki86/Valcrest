@@ -117,6 +117,16 @@ jobs:
       - name: Generate research review evidence (non-authorizing)
         if: success() || failure()
         run: node -e "const fs=require('node:fs'),r=require('./integration/spellcraft/ports/research-index').reviewBacklog();fs.writeFileSync(process.env.RUNNER_TEMP+'/spellcraft-research-review.json',JSON.stringify(r,null,2)+'\\n');console.log(JSON.stringify(r.summary))"
+      - name: Generate complete delegated research design (non-authorizing)
+        if: success() || failure()
+        run: node -e "const fs=require('node:fs'),r=require('./integration/spellcraft/ports/research-index').designSnapshot();fs.writeFileSync(process.env.RUNNER_TEMP+'/spellcraft-research-design.json',JSON.stringify(r,null,2)+'\\n');console.log(JSON.stringify(r.summary))"
+      - name: Research design evidence
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spellcraft-research-design
+          path: ${{ runner.temp }}/spellcraft-research-design.json
+          if-no-files-found: error
       - name: Research review evidence
         if: success() || failure()
         uses: actions/upload-artifact@v4
