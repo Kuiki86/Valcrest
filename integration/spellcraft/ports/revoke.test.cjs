@@ -244,3 +244,39 @@ test('revoke all 15 summon and 5 transformation profiles after reload',async()=>
   A.deepEqual(x.save.combat[e.specialist.target==='placement'?'summons':'transformations'],{},e.id);
  }
 });
+for(const slot of ['combat','suspendedCombat'])for(const reason of ['routine','exploit'])test(`${slot}: prepared reaction D04 ${reason} and reload`,async()=>{
+ const reaction=require('../valcrest_spellcraft_work/reaction_engine'),sc=require('../valcrest_spellcraft_work/spellcraft'),{stagePersonalLifecycle}=require('./specialist');
+ const x=hostContext(),{state,binding,action}=fixture(reaction.COUNTER,2);
+ const a=state.actors.hero;a.progress.characterLevel=20;binding.mastery=3;
+ const staged=stagePersonalLifecycle(state,binding,{...action,inputs:{}});
+ const foe=staged.state.actors.foe;foe.progress.coreMastery={'004':5,'ERK-02':5};foe.progress.fusionMastery[reaction.COUNTER]=4;foe.learnedFusions.push(reaction.COUNTER);foe.progress.characterLevel=20;
+ const other=reaction.prepare(staged.state,{id:'official',expectedRevision:staged.state.revision,actorId:'foe',spellId:reaction.COUNTER,rank:2});
+ A.ok(other.ok,other.code);x.save[slot]=JSON.parse(JSON.stringify(other.state));if(slot==='suspendedCombat')delete x.save.combat;
+ const before=structuredClone(x.save[slot]),q=revoke(x,reason),api=createHost(services(x));
+ A.equal(x.revocation.inventory.effects.length,1);
+ const result=await api.transact('hero',q);A.equal(result.receipt.paused,false);
+ A.equal(result.receipt.ended,reason==='exploit'?1:0);
+ const after=x.save[slot];A.equal(after.actors.hero.mana,before.actors.hero.mana);A.equal(after.actors.hero.actions,before.actors.hero.actions);A.deepEqual(after.actors.foe,before.actors.foe);
+ if(reason==='exploit'){A.equal(after.actors.hero.reaction,undefined);A.equal(result.receipt.status,'confirmed');A.equal(result.receipt.cleanupReceipt.results[0].engineId,'reaction');}
+ else {A.deepEqual(after,before);const cancel=reaction.cancel(after,{id:'expiry',expectedRevision:after.revision,actorId:'hero',reason:'next-own-turn'});A.ok(cancel.ok,cancel.code);A.equal(cancel.state.actors.hero.mana,100);}
+ A.ok((await api.transact('hero',q)).replayed);
+});
+for(const effectId of ['pair:004:heiligeslicht','pair:heiligeslicht:natur_heilung'])test(`${effectId}: world ritual D04 projection, no storage or refund`,()=>{
+ const t=require('../valcrest_spellcraft_work/treatment_engine'),c=require('./catalog'),rev=require('./revocation'),discovery=require('../../discovery/revocation.mjs');
+ const isHeal=effectId===t.HEAL,actor=()=>({mana:100,herbs:8,living:true,learnedFusions:[],progress:{coreMastery:{'004':5,heiligeslicht:5,natur_heilung:5},fusionMastery:{},characterLevel:20},harmony:50});
+ const w={mode:'world',revision:0,minute:100,actors:{hero:actor(),other:actor()},conditions:{wound:{id:'wound',targetId:'hero',kind:'injury',original:4,remaining:4}},curses:{hex:{id:'hex',targetId:'sword',active:true,known:true,removable:true,protected:false,quest:false,boss:false,kind:'item',strength:2}},rituals:{},receipts:{},cooldowns:{},events:[]};
+ const entry=c.spellSnapshot().entries.find(e=>e.id===effectId),binding={actorId:'hero',effectId,rank:2,mastery:2,catalogRevision:c.revision,profile:entry.draft.profile,discoveryId:'trial',profileId:'experiment',discoveryRevision:3};
+ const action={actorId:'hero',effectId,rank:2,requestId:'ritual',revision:0,authorized:true,inputs:{instanceId:isHeal?'wound':'hex',hostCheck:{authorized:true,touch:true,accessible:true,concentration:true,diagnosed:true}}};
+ const result=require('./specialist').stagePersonalLifecycle(w,binding,action),world=JSON.parse(JSON.stringify(result.state)),before=structuredClone(world);
+ const decision={confirmed:true,decisionId:'stop',ownerId:'hero',discoveryId:'trial',profileId:'experiment',discoveryRevision:3,reason:'exploit'};
+ const inventory=rev.ritualInventory(world,decision),snapshot={complete:true,saveRevision:7,epoch:1,effects:inventory};
+ A.equal(inventory.length,1);A.equal(rev.ritualInventory(world,{...decision,discoveryRevision:4}).length,0);
+ const plan=discovery.planRevocation(decision,snapshot),routine=discovery.planRevocation({...decision,reason:'balance'},snapshot);
+ A.equal(routine.actions[0].action,'expire');A.throws(()=>rev.stageRitualTermination(world,routine,routine.actions[0],'end',world.revision),/INVALID_RITUAL_CLEANUP/);
+ A.throws(()=>rev.stageRitualTermination(world,plan,plan.actions[0],'end',world.revision+1),/INVALID_RITUAL_CLEANUP/);
+ A.throws(()=>rev.stageRitualTermination(world,plan,{...plan.actions[0],instanceId:'foreign'},'end',world.revision),/RITUAL_CLEANUP_SCOPE/);
+ const x=rev.stageRitualTermination(world,plan,plan.actions[0],'end',world.revision);
+ A.deepEqual(world,before);A.deepEqual(x.state.actors,world.actors);A.deepEqual(x.state.conditions,world.conditions);A.deepEqual(x.state.curses,world.curses);A.deepEqual(x.state.cooldowns,world.cooldowns);
+ A.equal(x.state.rituals.ritual.state,'interrupted');A.equal(rev.ritualInventory(x.state,decision).length,0);
+ A.throws(()=>rev.stageRitualTermination(x.state,plan,plan.actions[0],'end',x.state.revision),/RITUAL_CLEANUP_SCOPE/);
+});
