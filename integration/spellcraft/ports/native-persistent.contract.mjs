@@ -752,3 +752,38 @@ test('native inventory keeps absent combat slots and legacy saves readable witho
  A.deepEqual(port.inventory(x.s,scope),[]);
  A.equal(port.inventory(reload(x.s).S(),scope).length,0);
 });
+
+test('native echo creates inherited persistent child after routine revocation, then critical cleanup removes it',()=>{
+ const x=deferredFixture('wirbel',['echo']),{g,s,c}=x;
+ const q=request(g),a=covered(g,'balance');a.api.transact(q);
+ const parent=c.queue[0],parentId=parent.spellcraftOrigin.instanceId,b=cp(s);
+ c.queue.shift();g.U().qSnap=parent.snap;try{g.cast(parent.sp,0,parent.mult,true)}finally{g.U().qSnap=null;}
+ const added=port.observeDeferredContinuation(b,s,parentId);
+ A.equal(added.length,1);A.equal(added[0].store,'persist');
+ A.equal(c.queue.length,0);A.equal(port.inventory(s,scope).length,3);
+ const r=covered(g,'exploit').api.transact(request(g,'urgent'));
+ A.equal(r.receipt.ended,3);A.equal(c.persist.length,1);
+});
+test('native persistent tick inherits its status origin after ordinary revocation, preserving damage',()=>{
+ const x=fixture(),{g,s,c}=x,e=c.en[0];g.math.random=()=>0.99;
+ if(!g.H().cores.includes('trugbild'))g.H().cores.push('trugbild');g.teachSpell('trugbild');
+ const sp=s.spells.find(x=>x.core==='trugbild');sp.form='wirbel';sp.runes=[];sp.traits=[];g.H().mana=100;
+ const initial=cp(s);A.ok(g.payCost(g.spellStats(sp),sp));g.cast(sp,0);
+ const [tag]=port.bindCastAppended(initial,s,scope,'persistentCast');
+ // Existing status from the initial cast is treated as an official baseline in this fixture.
+ e.cond.blinded=1;covered(g,'balance').api.transact(request(g));
+ const b=cp(s),row=c.persist.find(r=>r.spellcraftOrigin?.instanceId===tag.instanceId);
+ g.tickPersist(row);A.ok(e.cond.blinded>1);A.ok(e.hp<b.combat.en[0].hp);
+ port.observeDeferredContinuation(b,s,tag.instanceId,[{location:loc(e,'blinded'),operation:{kind:'set',amount:e.cond.blinded},value:{amount:e.cond.blinded},inherited:true}]);
+ const r=mixed(g,'exploit').api.transact(request(g,'urgent'));
+ A.equal(r.receipt.ended,3);A.equal(g.C().en[0].cond.blinded,undefined);A.equal(g.C().en[0].hp,e.hp);
+});
+test('deferred continuation rejects missing progress or critical/paused access',()=>{
+ const x=deferredFixture('wirbel',['echo']),{g,s,c}=x,id=c.queue[0].spellcraftOrigin.instanceId;
+ const b=cp(s);
+ A.throws(()=>port.observeDeferredContinuation(b,s,id),/NATIVE_CONTINUATION_PROGRESS/);
+ A.deepEqual(s,b);
+ s.spellcraft.experimental.trial.revocation={critical:true,paused:true};
+ const before=cp(s);c.queue.shift();const after=cp(s);
+ A.throws(()=>port.observeDeferredContinuation(before,s,id),/PERSONAL_ACCESS_REVOKED/);A.deepEqual(s,after);
+});

@@ -132,7 +132,8 @@ function validateShared(c,g,runId){
  for(const t of tags){validateTag(t,runId,l.store);ok(locator(t)===locator(l)&&[0,1].includes(t.ordinal),'NATIVE_SHARED_ORIGIN');}
  return tags;
 }
-function sharedWrite(before,after,location,operation){
+const continuationToken=Symbol('native-deferred-continuation');
+function sharedWrite(before,after,location,operation,token){
  const {kind,scope=null,requestId,amount,traitsWritten=false,burnWrite=false,slot='combat'}=operation??{};
  ok(typeof burnWrite==='boolean','NATIVE_DOT_AUX');
  ok(typeof traitsWritten==='boolean'&&slots.includes(slot)&&location&&['shield','condition'].includes(location.store)&&
@@ -159,8 +160,8 @@ function sharedWrite(before,after,location,operation){
  if(writing&&scope!==null){
   validScope(scope);ok(id(requestId)&&slot==='combat'&&c.round===n.round,'NATIVE_SHARED_SCOPE');
   const a=before.spellcraft?.experimental?.[scope.discoveryId],b=after.spellcraft?.experimental?.[scope.discoveryId];
-  ok(a&&!a.revocation&&matches({...a,discoveryId:scope.discoveryId},scope)&&b&&!b.revocation&&
-   matches({...b,discoveryId:scope.discoveryId},scope),'PERSONAL_ACCESS_REVOKED');
+  ok(a&&b&&matches({...a,discoveryId:scope.discoveryId},scope)&&matches({...b,discoveryId:scope.discoveryId},scope)&&
+   ((!a.revocation&&!b.revocation)||(token===continuationToken&&same(a.revocation,b.revocation)&&!a.revocation?.critical&&!a.revocation?.paused)),'PERSONAL_ACCESS_REVOKED');
   tag={...scopeOf(scope),runId,requestId,...location,ordinal:1};tag.instanceId=instanceId(tag,location.store);
   ok(!known.some(r=>r.origin.instanceId===tag.instanceId),'NATIVE_EFFECT_DUPLICATE');
  }else ok(scope===null,'NATIVE_SHARED_SCOPE');
@@ -223,7 +224,7 @@ function sharedWrite(before,after,location,operation){
 // Each step describes the exact actual write, not a guessed diff. The shadow
 // is metadata staging only; HP, charging, cprot, terrain and all side effects
 // stay in the original native result.
-function observeConditionBatch(before,after,steps){
+function observeConditionBatch(before,after,steps,token){
  ok(Array.isArray(steps)&&steps.length>0&&steps.length<=128&&
   before.persist?.run_id===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
   before.combat&&after.combat&&same(before.suspendedCombat,after.suspendedCombat)&&
@@ -236,7 +237,7 @@ function observeConditionBatch(before,after,steps){
   // No new personal origin may be inferred after a turn transition or a
   // changed access record. A genuine delayed continuation needs its own
   // authorized origin path.
-  if(op.scope){const d=op.scope.discoveryId;ok(before.combat.round===after.combat.round&&
+  if(op.scope){const d=op.scope.discoveryId;ok((before.combat.round===after.combat.round||token===continuationToken)&&
    same(before.spellcraft?.experimental?.[d],after.spellcraft?.experimental?.[d]),'NATIVE_BATCH_CONTEXT');}
   const prior=clone(staged),e=staged.combat.en.find(e=>e.id===l.targetId);
   ok(e&&supportedConditions.includes(l.conditionId),'NATIVE_BATCH_STEP');
@@ -248,7 +249,7 @@ function observeConditionBatch(before,after,steps){
   if(l.conditionId==='poisoned'){
    ok(int(observed.itemPoison)&&observed.itemPoison<=2,'NATIVE_BATCH_STEP');e.rc11B20Poison=observed.itemPoison;
   }
-  outputs.push(sharedWrite(prior,staged,l,op));seen.set(locator(l),clone(l));
+  outputs.push(sharedWrite(prior,staged,l,op,token));seen.set(locator(l),clone(l));
  }
  const candidate=clone(after);
  candidate.combat.spellcraftShared=clone(sharedRows(staged.combat));
@@ -546,6 +547,61 @@ function bind(before,after,scope,requestId,legacy){
  for(const a of added)after.combat[a.store][a.index].spellcraftOrigin=clone(a.tag);
  return added.map(a=>clone(a.tag));
 }
+// A prior authorized native row may execute during ordinary revocation.
+// Bind its *observed* children to the exact consumed row/tick, never to a
+// new cast request. The host supplies the exact per-row execution boundary;
+// no routine continuation after a critical or paused marker.
+function observeDeferredContinuation(before,after,parentId,steps=[]){
+ ok(Array.isArray(steps)&&before.combat&&after.combat&&before.persist?.run_id===after.persist?.run_id&&
+  before.persist.revision===after.persist.revision&&same(before.suspendedCombat,after.suspendedCombat),'NATIVE_CONTINUATION_CONTEXT');
+ const known=all(before),p=known.find(x=>x.origin.instanceId===parentId);
+ ok(p&&p.slot==='combat'&&stores.includes(p.store),'NATIVE_CONTINUATION_PARENT');
+ const scope=scopeOf(p.origin),a=before.spellcraft?.experimental?.[scope.discoveryId],b=after.spellcraft?.experimental?.[scope.discoveryId];
+ ok(a&&b&&same(a,b)&&matches({...a,discoveryId:scope.discoveryId},scope)&&!a.revocation?.critical&&!a.revocation?.paused,'PERSONAL_ACCESS_REVOKED');
+ const staged=clone(after),added=[];
+ const root=hash(['native-continuation',parentId,p.store,p.store==='persist'?p.row.left:0]).slice(0,40);
+ for(const store of stores){
+  const old=list(before,'combat',store),now=list(after,'combat',store);
+  let expected=clone(old);
+  if(store===p.store){
+   const i=expected.findIndex(e=>e.spellcraftOrigin?.instanceId===parentId);
+   ok(i>=0,'NATIVE_CONTINUATION_PARENT');
+   if(store==='persist'){
+    expected[i].left--;
+    if(expected[i].left===0&&!now.some(e=>e.spellcraftOrigin?.instanceId===parentId))expected.splice(i,1);
+   }else expected.splice(i,1);
+  }
+  ok(now.length>=expected.length&&same(now.slice(0,expected.length),expected),'NATIVE_CONTINUATION_PROGRESS');
+  for(const [ordinal,e] of now.slice(expected.length).entries()){
+   ok(e&&!Object.hasOwn(e,'spellcraftOrigin')&&validRow(e,store,true),'NATIVE_CONTINUATION_CHILD');
+   const tag={...scope,runId:p.origin.runId,requestId:root,store,ordinal};
+   tag.instanceId=instanceId(tag,store);
+   ok(!known.some(r=>r.origin.instanceId===tag.instanceId)&&!added.some(t=>t.instanceId===tag.instanceId),'NATIVE_EFFECT_DUPLICATE');
+   staged.combat[store][expected.length+ordinal].spellcraftOrigin=clone(tag);added.push(tag);
+  }
+ }
+ if(steps.length){
+  // The trusted caller marks which native writes derive from the parent.
+  // Official operations remain official; arbitrary scope override is rejected.
+  const projected=steps.map((s,i)=>{
+   ok(s&&s.operation&&!s.operation.scope&&!s.operation.requestId&&typeof s.inherited==='boolean','NATIVE_CONTINUATION_STEP');
+   const op={...s.operation};
+   if(s.inherited){
+    ok(['set','max'].includes(op.kind),'NATIVE_CONTINUATION_STEP');
+    op.scope=scope;op.requestId=root+'-'+i;
+   }
+   return {location:s.location,operation:op,value:s.value};
+  });
+  observeConditionBatch(before,staged,projected,continuationToken);
+ }
+ all(staged);
+ for(const store of stores)after.combat[store]=clone(staged.combat[store]);
+ if(steps.length){
+  after.combat.spellcraftShared=clone(staged.combat.spellcraftShared);
+  after.combat.spellcraftExclusive=clone(staged.combat.spellcraftExclusive);
+ }
+ return clone(added);
+}
 function bindAppended(before,after,scope,requestId){return bind(before,after,scope,requestId,true)[0];}
 function bindCastAppended(before,after,scope,requestId){return bind(before,after,scope,requestId,false);}
 // Host-only, on the isolated result of an authorized native write. Existing
@@ -753,4 +809,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,observeDeferredContinuation,inventory,project,createLocalPersistentRevocation};
