@@ -420,3 +420,182 @@ Diese Begrenzungen betreffen ausschließlich die Discovery-Schnittstelle. Besteh
 - W15a reviewBacklog() ist nicht autorisierende, eingefrorene Prüfliste. 19 Magieschulen; vorhandene host.json-Kandidaten für 14, kein Lehrmeisterkandidat für Bannmagie, Beschwörung, Erkenntnis, Dunkle Künste, Voodoo. Keine neuen NPCs. 72 quellengebundene und 135 vorgeschlagene Schulzuordnungen bleiben getrennt. 123 genehmigte Aufgaben laut KATALOG.md; 19 explizite thematische Vorschläge mit echten Zauber-IDs und Begründung, 104 ohne Vorschlag; kein neues Lernziel, keine bestätigte Zuordnung oder Freischaltung. Das bisherige reviewSnapshot bleibt unverändert. CI erzeugt die vollständige JSON-Prüfliste spellcraft-research-review als Artefakt.
 - Nachweis: exakter Code-Stand e0e744dc4fb398c5006943987e656de9157037c3, Run 49287294881, beide Jobs erfolgreich. 438/438 Porttests, 70/70 native Adapter, 45 native Standardzauber, 220/220 D04, 47/47 gemeinsame Verträge, 573/573 Discovery, 25/25 native Discovery. W15-Review bestätigt 19 Schulen/5 fehlende Mentor-Kandidaten/123 Aufgaben/19 Vorschläge/104 offen/0 bestätigte Aufgabenbindungen. Keine Main- oder #143-Änderung.
 - Nächste Schritte: weitere fachlich begründete Aufgaben-/Schulvorschläge und tatsächliche Lehrmeisterzuständigkeiten aus genehmigten Quellen prüfen; gemeinsame produktive Werkstatt-Completion und natives Save/Auth/CAS vorbereiten. 65 Spezialprofile bleiben previewOnly.
+
+## 46 · W15b · Abschließende Forschungs-, Schul- und Lehrmeisterzuordnungen (14.12.2026)
+
+Auf ausdrücklichen Auftrag des Nutzers werden die zuvor offenen Zuordnungen eigenständig als endgültige **Designentscheidungen** getroffen. Alle 207 Zauber-/Form-/Fusionsprofile, 19 Magieschulen, acht Forschungsdisziplinen und 123 Aufgaben sind zugeordnet. Keine weitere fachliche Zuordnungsentscheidung ist für diese Bestände offen.
+
+- 72 quellengebundene Schulzuordnungen bleiben unverändert. Die 135 übrigen erhalten eine verbindliche Design-Hauptschule aus ihren vorhandenen Rezept-/Kernschulen. Explizite funktionale Ausnahmen stehen in `ports/research-decisions.js` (functionalLead); im übrigen führt die zuerst benannte Rezept-/Kernschule. Weitere Rezeptschulen bleiben sekundär. Das zur Hauptschule vorhandene Grafik-Asset wird übernommen. Keine neue Schule oder Grafik-ID.
+- 19 Schulverantwortliche, acht Disziplinleitungen und acht Stellvertretungen sind festgelegt. Forschungsdirektion: Magistra Ilvane Sorrel (Entscheidung 46, zusätzliche Designzuständigkeit, keine Behauptung bestehender Amtsfunktion). Bestehende NPC-IDs werden wiederverwendet; kein neuer NPC.
+- Die 123 genehmigten Aufgaben erhalten die unten aufgeführten Lernziele, einen verantwortlichen Lehrmeister und eine Stellvertretung aus ihrer Disziplin. 70 Aufgaben haben thematisch konkrete Zauberbezüge; 53 sind Grundlagen oder Meisterprojekte ohne erzwungenen Zauberbezug. Die Zuordnung ist kein automatischer Freischaltbaum: keine Retro-Gates, keine erfundenen Kosten, Belohnungen, XP, Lösungen, Versuche oder Zugriffsberechtigungen.
+- Maschinell verbindliches Designregister: [research-decisions.js](ports/research-decisions.js) und [research-index.js](ports/research-index.js) (`designSnapshot()`). CI-Artefakt `spellcraft-research-design` enthält den vollständigen aufgelösten Stand einschließlich aller 207 einzelnen Schul- und Grafikzuordnungen. `designComplete:true` ist strikt von `complete:false`, `verified:false`, `accessVerified:false` getrennt. Bestehende Source-Fakten und Runtime-Sicherheitsgates bleiben erhalten; Discovery darf die Designzuordnung nicht als tatsächliche Berechtigung behandeln.
+- CI-Nachweis: Code-Stand 8c934d6b84ded594c7e25fb314d4032e96451ba6, [Run 49290496514](https://github.com/Kuiki86/Valcrest/actions/runs/49290496514), beide Jobs erfolgreich. 439/439 Porttests, 70/70 native Adapter, 45 native Standardzauber, 220/220 D04, 47/47 gemeinsame Verträge, 573/573 Discovery, 25/25 native Discovery. 0 nicht zugeordnete Aufgaben, 0 verifizierte Runtime-Zuweisungen (bewusst gesperrt). Main und PR #143 unverändert.
+
+### Schulverantwortung
+
+| Schule | Leitung | Entscheidung |
+|---|---|---|
+| Hervorrufung | Ilvane Sorrel | bestehend |
+| Bannmagie | Corvin Hale | neu: Runen, Schutz und Aufhebung |
+| Illusion | Liora Vane | bestehend |
+| Verzauberung | Liora Vane | bestehend |
+| Nekromantie | Varek Dunmoor | bestehend |
+| Beschwörung | Varek Dunmoor | neu: Wesen- und Sphärenbindung |
+| Erkenntnis | Liora Vane | neu: Wahrnehmung und Analyse |
+| Verwandlung | Corvin Hale | bestehend |
+| Lichtmagie | Hesper Moos | bestehend |
+| Runenmagie | Corvin Hale | bestehend |
+| Hextech | Ilvane Sorrel | bestehend |
+| Blutmagie | Varek Dunmoor | bestehend |
+| Dunkle Künste | Varek Dunmoor | neu: Schatten und Flüche |
+| Voodoo | Hesper Moos | neu: Geist, Natur und Ritual; eigenständige Schule |
+| Schamanismus | Hesper Moos | aus bestehenden Kandidaten; Ilvane bleibt Kandidatin |
+| Druidentum | Hesper Moos | bestehend |
+| Eldritch | Varek Dunmoor | bestehend |
+| Chronomantie | Hüterin der Uhr | bestehend |
+| Kraftwirken | Mutter Wispel | bestehend |
+
+### Forschungsdisziplinen
+
+| Disziplin | Leitung | Stellvertretung |
+|---|---|---|
+| Arcana | Corvin Hale | Liora Vane |
+| Mechanica | Mutter Wispel | Corvin Hale |
+| Electrica | Ilvane Sorrel | Corvin Hale |
+| Optica | Liora Vane | Ilvane Sorrel |
+| Alchemica | Corvin Hale | Hesper Moos |
+| Thermica | Ilvane Sorrel | Corvin Hale |
+| Materia | Corvin Hale | Mutter Wispel |
+| Vitalis | Hesper Moos | Varek Dunmoor |
+
+### Vollständige Aufgabenentscheidungen (123/123)
+
+Die Lehrmeister jeder Aufgabe ergeben sich eindeutig aus der obigen Disziplin. Die folgenden IDs sind thematische Bezüge, keine Freischaltbedingungen.
+
+| ID | Genehmigte Aufgabe | Festgelegtes Lernziel | Zugeordnete Zauber-ID(s) |
+|---|---|---|---|
+| ARC-001 | Die erste Sphärenwelle | Wellenlänge, Frequenz und Schwingung | `G-034` |
+| ARC-002 | Arkane Potenz | Amplitude und Wellenenergie | `G-034` |
+| ARC-003 | Das Netzwerk der Elemente | Elementbeziehungen und unterschiedliche Wirkprinzipien | Grundlage/Projekt |
+| ARC-004 | Sphärenverschiebung | Phasenverschiebung zweier Wellen | Grundlage/Projekt |
+| ARC-005 | Konstruktive Inkursion | Konstruktive Interferenz und Verstärkung | `pair:015:G-034` |
+| ARC-006 | Destruktive Inkursion | Destruktive Interferenz und Auslöschung | `pair:G-034:arkanschild` |
+| ARC-007 | Sphärenspektroskopie | Spektrale Unterscheidung von Signalen | `ERK-01`, `ERK-02` |
+| ARC-008 | Ätherische Harmonie | Resonanz und ätherische Harmonie | `pair:ERK-01:ERK-03` |
+| ARC-009 | Das stabile Trugbild | Stabilität und Grenzen optischer Täuschung | `trugbild`, `001`, `007` |
+| ARC-010 | Das wandernde Bewusstsein | Bewusstsein und Trennung von Körper und Projektion | `011` |
+| ARC-011 | Die Sprache der Runen | Symbol, Auslöser und Berechtigung einer Rune | `002`, `009`, `runenwall` |
+| ARC-012 | Elementare Verschmelzung | Elementkombination und Wechselwirkung | `dampfstoss`, `feuersturm` |
+| ARC-013 | Funktionsfusion | Funktionale Kombination von zwei Wirkprinzipien | `pair:heiligeslicht:umlenkfeld`, `pair:arkanschild:runenwall` |
+| ARC-014 | Störung des Äthers | Störung und Unterbrechung magischer Wirkungen | `pair:004:ERK-02`, `004` |
+| ARC-015 | Die perfekte Nullzone | Räumliche Begrenzung und Unterdrückung von Magie | `004` |
+| ARC-016 | Meisterprüfung der Verbindung | Meisterprüfung: Sphärische Verbindung und Kostenoptimierung | Grundlage/Projekt |
+| ARC-017 | Meisterprüfung der Brillanz | Meisterprüfung: Brillanz und begrenzte Durchdringung | Grundlage/Projekt |
+| ARC-018 | Meisterprüfung des Cataclym | Meisterprüfung: Cataclym und Überschussschaden | Grundlage/Projekt |
+| MEC-001 | Die Waage des Händlers | Drehmoment und Gleichgewicht einer Waage | Grundlage/Projekt |
+| MEC-002 | Der Hebel des Titanen | Hebelgesetz, Kraft und Hebelarm | `kraftstoss`, `006` |
+| MEC-003 | Der Weg des geringsten Widerstands | Reibung, Bewegung und mechanische Arbeit | Grundlage/Projekt |
+| MEC-004 | Der Hafenkran | Flaschenzug, Last und Weg | `006`, `kraftzug` |
+| MEC-005 | Die Last des Riesen | Last, Gewichtskraft und Tragfähigkeit | `006`, `schwebefeld` |
+| MEC-006 | Die Zahnräder des Uhrmachers | Zahnradübersetzung und Drehzahl | `pair:006:016` |
+| MEC-007 | Der fallende Stein | Freier Fall und Schwerebeschleunigung | `schwerefeld` |
+| MEC-008 | Die Flugbahn des Geschosses | Geschossbahn und Richtungsänderung | `umlenkfeld` |
+| MEC-009 | Der Stoß des Titanen | Impulsübertragung und Rückstoß | `kraftstoss`, `005` |
+| MEC-010 | Die Brücke der Ingenieure | Statische Lastverteilung und Stabilität | `pair:arkanschild:runenwall` |
+| MEC-011 | Mechanische Kettenreaktion | Energieübertragung in mechanischen Ketten | Grundlage/Projekt |
+| MEC-012 | Die Ätherische Hand | Kraft, Reichweite und Präzision der Ätherischen Hand | `006` |
+| MEC-013 | Das Gravitationsfeld | Kräftefelder und Überlagerung | `pair:schwerefeld:umlenkfeld` |
+| MEC-014 | Die Maschine der Gilden | Maschinenelemente und Funktion einer Baugruppe | `pair:006:016` |
+| MEC-015 | Das mechanische Meisterwerk | Meisterprojekt: effiziente und sichere Mechanik | Grundlage/Projekt |
+| ELE-001 | Die erste Ätherzelle | Quelle, Potentialdifferenz und geschlossener Stromkreis | Grundlage/Projekt |
+| ELE-002 | Das Gesetz des Sphärendrucks | Spannung, Stromstärke und Widerstand | Grundlage/Projekt |
+| ELE-003 | Der Inhibitor | Ohmsches Modell und Gültigkeitsgrenzen | Grundlage/Projekt |
+| ELE-004 | Der verborgene Ätherfluss | Strommessung und Ladungstransport | Grundlage/Projekt |
+| ELE-005 | Die Reihenschaltung | Reihenschaltung: gleicher Strom und Teilspannungen | Grundlage/Projekt |
+| ELE-006 | Die Parallelschaltung | Parallelschaltung: gleiche Spannung und Teilströme | Grundlage/Projekt |
+| ELE-007 | Das Herz des Messingwächters | Elektrische Leistung und Energieversorgung | `pair:016:hexblitz:ALT-047` |
+| ELE-008 | Die Rückkopplung | Kurzschluss und Überlast im idealisierten Modell | Grundlage/Projekt |
+| ELE-009 | Die Suche nach dem Fehler | Fehlerdiagnose durch unterscheidende Messungen | `pair:016:hexblitz:ALT-047` |
+| ELE-010 | Das unsichtbare Hexfeld | Feldlinien und Wirkung eines elektrischen Feldes | `hexblitz` |
+| ELE-011 | Der gespeicherte Hexstrom | Ladungsspeicherung und Entladung | Grundlage/Projekt |
+| ELE-012 | Die Kraft der Polarität | Magnetische Polarität und Materialeigenschaften | `pair:hexblitz:kraftzug` |
+| ELE-013 | Sphäreninduktion | Induktion und Änderung des magnetischen Flusses | Grundlage/Projekt |
+| ELE-014 | Der Sphärenwandler | Transformator und Spannungsübersetzung | Grundlage/Projekt |
+| ELE-015 | Das abgeschirmte Sphärenfeld | Abschirmung und Feldgrenzen | `pair:arkanschild:funkenkugel` |
+| ELE-016 | Der perfekte Hextech-Kern | Meisterprojekt: Hextech-Energieversorgung und Fehlersicherheit | `pair:016:hexblitz:ALT-047` |
+| OPT-001 | Der Spiegel des Lichts | Reflexionsgesetz und Spiegelstellung | `pair:heiligeslicht:umlenkfeld` |
+| OPT-002 | Die verborgene Lichtkammer | Lichtweg und Sichtbarkeit | `008`, `pair:heiligeslicht:umlenkfeld` |
+| OPT-003 | Schatten und Halbschatten | Schattenbildung und mehrere Lichtquellen | `trugbild`, `007` |
+| OPT-004 | Der gebrochene Lichtstrahl | Brechung beim Medienwechsel | `pair:heiligeslicht:umlenkfeld` |
+| OPT-005 | Das Auge der Farben | Lichtfarbe und Spektrum | Grundlage/Projekt |
+| OPT-006 | Das Prisma des Arkanums | Dispersion und Prisma | `pair:heiligeslicht:umlenkfeld` |
+| OPT-007 | Der Brennpunkt | Bündelung und Brennpunkt | `pair:heiligeslicht:umlenkfeld`, `pair:008:heiligeslicht` |
+| OPT-008 | Das vergrößerte Geheimnis | Vergrößerung und Bildentstehung | Grundlage/Projekt |
+| OPT-009 | Der Blick in die Ferne | Fernsicht und Grenzen der Auflösung | `008` |
+| OPT-010 | Der geteilte Lichtstrahl | Strahlteilung und Energieerhaltung | `pair:heiligeslicht:umlenkfeld` |
+| OPT-011 | Das Labyrinth der Totalreflexion | Totalreflexion und Lichtführung | `pair:heiligeslicht:umlenkfeld` |
+| OPT-012 | Das Licht der Inkursion | Interferenz von Lichtwellen | Grundlage/Projekt |
+| OPT-013 | Der Schleier der Illusion | Illusionsschleier und Wahrnehmung | `001`, `007` |
+| OPT-014 | Die vollkommene Lichtkammer | Meisterprojekt: mehrstufige Lichtführung | `pair:heiligeslicht:umlenkfeld` |
+| ALC-001 | Die Bausteine der Materie | Teilchenmodell und Stoffeigenschaften | Grundlage/Projekt |
+| ALC-002 | Das Gemisch der Alchemistin | Gemische und Trennverfahren | Grundlage/Projekt |
+| ALC-003 | Das Gesetz der Materie | Massenerhaltung im geschlossenen System | Grundlage/Projekt |
+| ALC-004 | Die geheime Lösung | Löslichkeit und Lösungsmittel | Grundlage/Projekt |
+| ALC-005 | Alchemistische Balance | Stöchiometrische Bilanz | Grundlage/Projekt |
+| ALC-006 | Die Kraft der Konzentration | Stoffmengenkonzentration und Verdünnung | Grundlage/Projekt |
+| ALC-007 | Das Kristallgefäß | Kristallbildung aus einer Lösung | `pair:016:steinhaut` |
+| ALC-008 | Die flüchtige Essenz | Verdampfung und Kondensation | Grundlage/Projekt |
+| ALC-009 | Die Sprache der Ionen | Ionen und Ladungsausgleich | Grundlage/Projekt |
+| ALC-010 | Der Austausch der Elektronen | Oxidation und Reduktion | Grundlage/Projekt |
+| ALC-011 | Das galvanische Geheimnis | Galvanisches Prinzip und Materialrekonstruktion als Magieanwendung | `pair:016:hexblitz:ALT-043` |
+| ALC-012 | Arkane Elektrolyse | Elektrolyse als erzwungene Redoxreaktion | Grundlage/Projekt |
+| ALC-013 | Die Korrosion des Messings | Korrosion, Materialverlust und Schutz | `pair:giftklinge:leichenexplosion` |
+| ALC-014 | Der alchemistische Katalysator | Katalyse und Aktivierungsenergie | Grundlage/Projekt |
+| ALC-015 | Die Kette der Reaktionen | Reaktionsketten und Stoffbilanz | Grundlage/Projekt |
+| ALC-016 | Die Reinheit der Essenz | Reinheit und analytische Trennung | `ERK-01` |
+| ALC-017 | Die vollkommene Transmutation | Meisterprojekt: Stoffumwandlung und Erhaltungsgrößen | `015`, `016` |
+| ALC-018 | Das Meisterwerk der Alchemistin | Meisterprojekt: alchemistische Prozesskontrolle | Grundlage/Projekt |
+| THE-001 | Wärme oder Temperatur? | Unterschied zwischen Temperatur und Wärmeübertragung | Grundlage/Projekt |
+| THE-002 | Die schmelzende Eisrune | Schmelzen und Phasenwechsel | `frostsplitter` |
+| THE-003 | Thermische Balance | Thermisches Gleichgewicht | Grundlage/Projekt |
+| THE-004 | Die verlorene Wärme | Wärmeverluste und Isolierung | Grundlage/Projekt |
+| THE-005 | Die wachsende Metallstange | Thermische Ausdehnung von Festkörpern | Grundlage/Projekt |
+| THE-006 | Der Strom der Wärme | Wärmeleitung und Materialabhängigkeit | Grundlage/Projekt |
+| THE-007 | Die tanzende Luft | Konvektion und Auftrieb | `sturmruf` |
+| THE-008 | Das Feuer ohne Berührung | Wärmestrahlung und Energieaufnahme | `feuerball` |
+| THE-009 | Die Kunst des Dampfes | Verdampfung, Kondensation und Druck | `dampfstoss` |
+| THE-010 | Feuer und Frost | Gegensätzliche Temperaturwirkungen und Phasenwechsel | `funke`, `frostsplitter`, `dampfstoss` |
+| THE-011 | Das alchemistische Wärmenetz | Wärmetransport im gekoppelten System | Grundlage/Projekt |
+| THE-012 | Die thermische Meistermaschine | Meisterprojekt: Wärmebilanz und Wirkungsgrad | Grundlage/Projekt |
+| MAT-001 | Das Gewicht der Materie | Masse, Volumen und Dichte | Grundlage/Projekt |
+| MAT-002 | Die Ordnung der Kristalle | Kristallgitter und Struktur | `pair:016:steinhaut` |
+| MAT-003 | Hart oder zäh? | Härte, Zähigkeit und Sprödigkeit | `steinhaut` |
+| MAT-004 | Die Bindung der Materie | Materialbindung und strukturelle Integrität | `016` |
+| MAT-005 | Die Belastung des Stahls | Spannung, Dehnung und Belastungsgrenzen | Grundlage/Projekt |
+| MAT-006 | Das spröde Glas | Sprödbruch und Kerbwirkung | `pair:015:ERK-01:ALT-066` |
+| MAT-007 | Die Legierung des Schmieds | Legierungen und Werkstoffeigenschaften | `pair:016:funke` |
+| MAT-008 | Der innere Riss | Risse und strukturelle Schwachstellen | `pair:015:ERK-01:ALT-066` |
+| MAT-009 | Die Arkane Rekonstruktion | Reparatur, Materialersatz und Erhalt der Objektidentität | `016` |
+| MAT-010 | Arkane Desintegration | Zerfall, Materialgrenzen und Energieeintrag | `015` |
+| MAT-011 | Thermische Werkstoffbehandlung | Wärmebehandlung und Eigenschaftsänderung | `pair:016:funke` |
+| MAT-012 | Der Hextech-Verbundstoff | Verbundwerkstoff und Hextech-Instandsetzung | `pair:016:hexblitz:ALT-047` |
+| MAT-013 | Die perfekte Kristallstruktur | Kristallstruktur und Rekonstruktion | `pair:016:steinhaut` |
+| MAT-014 | Das Werkstoffmeisterstück | Meisterprojekt: Werkstoffauswahl, Prüfung und Reparatur | `016`, `pair:006:016` |
+| VIT-001 | Die erste Heilpflanze | Pflanzenwirkstoffe und Heilpflanzenbestimmung | Grundlage/Projekt |
+| VIT-002 | Das Licht des Lebens | Licht und Lebensprozesse | `heiligeslicht`, `019` |
+| VIT-003 | Die Wurzeln der Erde | Wasseraufnahme und Wurzelfunktion | `dornen` |
+| VIT-004 | Das Gewächshauslabor | Wachstumsbedingungen im Gewächshaus | Grundlage/Projekt |
+| VIT-005 | Der Kreislauf der Natur | Stoffkreisläufe und Ökosysteme | Grundlage/Projekt |
+| VIT-006 | Der unsichtbare Stofftransport | Diffusion, Osmose und Stofftransport | Grundlage/Projekt |
+| VIT-007 | Die Zelle des Lebens | Zellstruktur und Abgrenzung lebender Materie | Grundlage/Projekt |
+| VIT-008 | Der Atem der Lebenskraft | Atmung und Energieversorgung | Grundlage/Projekt |
+| VIT-009 | Das Gleichgewicht des Körpers | Homöostase und Erholung | `natur_heilung` |
+| VIT-010 | Die Sprache der Nerven | Signalübertragung in Nervenzellen | Grundlage/Projekt |
+| VIT-011 | Die Kraft der Muskeln | Muskelarbeit und Kraftentwicklung | `012` |
+| VIT-012 | Neuroätherische Inkursion | Neuronale Signale und Grenzen magischer Beeinflussung | `018` |
+| VIT-013 | Das Netzwerk der Heilpflanzen | Pflanzengemeinschaften und Wechselwirkungen | Grundlage/Projekt |
+| VIT-014 | Die widerstandsfähige Pflanze | Anpassung an Umweltstress | `pair:019:natur_heilung` |
+| VIT-015 | Der Garten der Alchemistin | Meisterprojekt: Pflanzenkultur und nachhaltige Ernte | Grundlage/Projekt |
+| VIT-016 | Die ätherische Vitalität | Meisterprojekt: Vitalität, Heilung und Belastungsgrenzen | `019` |
+
+**Technische Restarbeit:** produktive Anbindung des Designregisters an Discovery/Host, native NPC-Erreichbarkeit, Aufgabenimplementierung und autoritative Versuchs-/Quittungsbindung. Das fachliche Zuordnungsdesign selbst ist abgeschlossen.
