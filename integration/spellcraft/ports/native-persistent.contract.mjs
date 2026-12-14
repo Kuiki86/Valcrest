@@ -575,3 +575,52 @@ test('native A15 burn bonus no longer fires on official burn after personal OwnB
  g.H().hp=10000;g.math.random=()=>0.99;g.C().en[0]._dec=[];g.enemyTurn();
  A.ok(!g.C().rc11A15);A.ok(g.C().en[0].cond.burning>0);
 });
+
+function loc(e,conditionId){return {store:'condition',targetId:e.id,conditionId};}
+function step(e,conditionId,kind,amount,scopeArg=null,requestId='coupled'){
+ return {location:loc(e,conditionId),operation:{kind,amount,scope:scopeArg,requestId},value:{amount:e.cond[conditionId]??0}};
+}
+for(const [el,result] of [['blitz','stunned'],['frost','frozen']])test('native '+el+' consumes wet and binds '+result+' atomically',()=>{
+ const x=statusFixture('wet'),{g,s,e}=x;
+ let b=cp(s);e.cond.wet=4;port.sharedWrite(b,s,loc(e,'wet'),{kind:'set',amount:4,scope,requestId:'wet'});
+ b=cp(s);g.math.random=()=>el==='frost'?0:0.99;g.hitEnemy(e,1,el,{src:'Coupled'});
+ A.equal(e.cond.wet,undefined);A.equal(e.cond[result],1);
+ const hp=e.hp;
+ port.observeConditionBatch(b,s,[step(e,'wet','clear'),step(e,result,'set',1,scope)]);
+ A.equal(port.inventory(s,scope).filter(r=>r.engineId==='nativeCondition').length,1);
+ const n=reload(s),r=mixed(n,'exploit').api.transact(request(n));
+ A.equal(r.receipt.ended,2);A.equal(n.C().en[0].cond[result],undefined);A.equal(n.C().en[0].cond.wet,undefined);A.equal(n.C().en[0].hp,hp);
+});
+test('native double control expiry consumes both rows and preserves already applied turn skip',()=>{
+ const x=fixture(),{g,s,c}=x,e=c.en[0];let b=cp(s);
+ e.cond.stunned=1;e.cond.frozen=1;e.charging=1;
+ port.observeConditionBatch(b,s,[step(e,'stunned','set',1,scope),step(e,'frozen','set',1,scope)]);
+ b=cp(s);g.H().hp=10000;g.math.random=()=>0.99;g.enemyTurn();
+ A.equal(e.cond.stunned,undefined);A.equal(e.cond.frozen,undefined);A.equal(e.cprot,1);A.equal(e.charging,0);
+ port.observeConditionBatch(b,s,[step(e,'stunned','clear'),step(e,'frozen','clear')]);
+ A.equal(port.inventory(s,scope).length,1);
+ const r=mixed(g,'exploit').api.transact(request(g));A.equal(r.receipt.ended,1);
+ A.equal(g.C().en[0].cprot,1);A.equal(g.C().en[0].charging,0);
+});
+test('incomplete coupled batch cannot remove the wet origin while leaving an unvalidated tracked state',()=>{
+ const x=fixture(),{s,c}=x,e=c.en[0];let b=cp(s);e.cond.wet=2;e.cond.stunned=1;
+ port.observeConditionBatch(b,s,[step(e,'wet','set',2,scope),step(e,'stunned','set',1,scope)]);
+ b=cp(s);delete e.cond.wet;delete e.cond.stunned;const after=cp(s);
+ A.throws(()=>port.observeConditionBatch(b,s,[step(e,'wet','clear')]),/NATIVE_SHARED_CONDITION/);
+ A.deepEqual(s,after);
+});
+test('native disease has no combat countdown and follows existing D04 review',()=>{
+ const x=fixture(),{g,s,c}=x,e=c.en[0],b=cp(s);e.cond.diseased=2;
+ port.sharedWrite(b,s,loc(e,'diseased'),{kind:'set',amount:2,scope,requestId:'disease'});
+ A.equal(port.inventory(s,scope).find(r=>r.engineId==='nativeCondition').bounded,false);
+ const r=mixed(g,'balance').api.transact(request(g));A.equal(r.receipt.paused,true);
+ const done=mixed(g,'exploit').api.transact(request(g,'criticalDisease'));A.equal(done.receipt.ended,2);
+ A.equal(g.C().en[0].cond.diseased,undefined);
+});
+test('native fear preserves official oath marker and refuses destructive dependency removal',()=>{
+ const x=fixture(),{g,s,c}=x,e=c.en[0],b=cp(s);e.cond.feared=3;
+ port.sharedWrite(b,s,loc(e,'feared'),{kind:'set',amount:3,scope,requestId:'fear'});
+ e.rc11OathFear=1;
+ const r=mixed(g,'exploit').api.transact(request(g));A.equal(r.receipt.paused,true);A.equal(e.rc11OathFear,1);
+ A.equal(e.cond.feared,3);
+});

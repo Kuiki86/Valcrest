@@ -11,7 +11,9 @@ const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap
 // Only simple native enemy countdown states; DOT stacks, control protection,
 // oath/wet/frozen interactions and world disease require their own projection.
 const dotConditions=['bleeding','poisoned','burning'];
-const supportedConditions=['blinded','slowed','marked','chilled','cursed','madness',...dotConditions];
+const controlConditions=['wet','frozen','stunned','feared','diseased'];
+const supportedConditions=['blinded','slowed','marked','chilled','cursed','madness',...dotConditions,...controlConditions];
+const sharedRequired=[...dotConditions,...controlConditions];
 const scopeKeys=['ownerId','discoveryId','profileId','discoveryRevision'];
 const scopeOf=v=>Object.fromEntries(scopeKeys.map(k=>[k,v[k]]));
 const matches=(a,b)=>a&&scopeKeys.every(k=>a[k]===b[k]);
@@ -72,7 +74,7 @@ function validateExclusive(c,r,runId){
  const t=r?.tag;ok(t&&['shield','condition'].includes(t.store),'NATIVE_EXCLUSIVE_SHAPE');
  validateTag(t,runId,t.store);
  ok(t.ordinal===0&&int(r.current?.amount,1)&&r.uncertain!==true&&same(value(c,t),r.current),'NATIVE_EXCLUSIVE_UNCERTAIN');
- ok(t.store!=='condition'||!dotConditions.includes(t.conditionId),'NATIVE_DOT_SHARED_REQUIRED');
+ ok(t.store!=='condition'||!sharedRequired.includes(t.conditionId),'NATIVE_DOT_SHARED_REQUIRED');
  if(t.store==='shield')ok(Array.isArray(r.priorTraits)&&r.priorTraits.every(x=>typeof x==='string'),'NATIVE_SHIELD_SHAPE');
  return t;
 }
@@ -181,12 +183,12 @@ function sharedWrite(before,after,location,operation){
   }else if(kind==='extend'){
    // Native extensions apply to the currently running duration. The host
    // must identify an official extension of existing sources, not a new cast.
-   ok(scope===null&&dotConditions.includes(location.conditionId)&&int(amount,1)&&old.amount>0&&now.amount===old.amount+amount,'NATIVE_SHARED_WRITE');
+   ok(scope===null&&[...dotConditions,'wet','marked','chilled','blinded','slowed','cursed','madness','feared'].includes(location.conditionId)&&int(amount,1)&&old.amount>0&&now.amount===old.amount+amount,'NATIVE_SHARED_WRITE');
    group.parts=group.parts.map(p=>({...p,lo:p.lo+amount,hi:p.hi+amount}));
   }else if(kind==='aux'){
    ok(location.conditionId==='poisoned'&&scope===null&&now.amount===old.amount,'NATIVE_DOT_AUX');
   }else if(kind==='tick'){
-   ok(int(amount,1)&&now.amount===Math.max(0,old.amount-amount),'NATIVE_SHARED_WRITE');
+   ok(!['frozen','stunned','diseased'].includes(location.conditionId)&&int(amount,1)&&now.amount===Math.max(0,old.amount-amount),'NATIVE_SHARED_WRITE');
    group.parts=group.parts.map(p=>({...p,lo:Math.max(0,p.lo-amount),hi:Math.max(0,p.hi-amount)})).filter(p=>p.hi>0);
   }else{
    ok(kind==='clear'&&now.amount===0,'NATIVE_SHARED_WRITE');group.parts=[];
@@ -214,6 +216,50 @@ function sharedWrite(before,after,location,operation){
  n.spellcraftShared=clone(groups);n.spellcraftExclusive=clone(exclusive);
  return {tag:clone(tag),tracked:sharedTags(group).length};
 }
+// Ordered host-observed writes of a single native action. Coupled native
+// operations (wet->stunned, wet->frozen, double control clear) must be
+// reconciled together: a partial projection of a multi-write hit is invalid.
+// Each step describes the exact actual write, not a guessed diff. The shadow
+// is metadata staging only; HP, charging, cprot, terrain and all side effects
+// stay in the original native result.
+function observeConditionBatch(before,after,steps){
+ ok(Array.isArray(steps)&&steps.length>0&&steps.length<=128&&
+  before.persist?.run_id===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
+  before.combat&&after.combat&&same(before.suspendedCombat,after.suspendedCombat)&&
+  same(sharedRows(before.combat),sharedRows(after.combat))&&same(exclusiveRows(before.combat),exclusiveRows(after.combat)),
+  'NATIVE_BATCH_CONTEXT');
+ const staged=clone(before),seen=new Map(),outputs=[];
+ for(const step of steps){
+  const l=step?.location,op=step?.operation,observed=step?.value;
+  ok(l?.store==='condition'&&op&&(!op.slot||op.slot==='combat')&&int(observed?.amount),'NATIVE_BATCH_STEP');
+  // No new personal origin may be inferred after a turn transition or a
+  // changed access record. A genuine delayed continuation needs its own
+  // authorized origin path.
+  if(op.scope){const d=op.scope.discoveryId;ok(before.combat.round===after.combat.round&&
+   same(before.spellcraft?.experimental?.[d],after.spellcraft?.experimental?.[d]),'NATIVE_BATCH_CONTEXT');}
+  const prior=clone(staged),e=staged.combat.en.find(e=>e.id===l.targetId);
+  ok(e&&supportedConditions.includes(l.conditionId),'NATIVE_BATCH_STEP');
+  if(observed.amount)e.cond[l.conditionId]=observed.amount;else delete e.cond[l.conditionId];
+  if(l.conditionId==='burning'){
+   ok(typeof observed.ownBurn==='boolean','NATIVE_BATCH_STEP');
+   if(observed.ownBurn)e.rc11OwnBurn=true;else delete e.rc11OwnBurn;
+  }
+  if(l.conditionId==='poisoned'){
+   ok(int(observed.itemPoison)&&observed.itemPoison<=2,'NATIVE_BATCH_STEP');e.rc11B20Poison=observed.itemPoison;
+  }
+  outputs.push(sharedWrite(prior,staged,l,op));seen.set(locator(l),clone(l));
+ }
+ const candidate=clone(after);
+ candidate.combat.spellcraftShared=clone(sharedRows(staged.combat));
+ candidate.combat.spellcraftExclusive=clone(exclusiveRows(staged.combat));
+ for(const l of seen.values())ok(same(value(candidate.combat,l),value(staged.combat,l))&&
+  same(dotAux(candidate.combat,l),dotAux(staged.combat,l)),'NATIVE_BATCH_MISMATCH');
+ // Also reject omitted updates to previously tracked conditions.
+ all(candidate);
+ after.combat.spellcraftShared=clone(candidate.combat.spellcraftShared);
+ after.combat.spellcraftExclusive=clone(candidate.combat.spellcraftExclusive);
+ return outputs;
+}
 function removeShared(c,ids){
  if(c.spellcraftShared===undefined)return;
  const kept=[];
@@ -231,6 +277,7 @@ function removeShared(c,ids){
    const e=c.en.find(e=>e.id===l.targetId);
    // An official B20 stack needs base poison to tick. Do not silently destroy
    // that item effect by revoking its sole remaining enabling source.
+   if(l.conditionId==='feared'&&!amount&&e.rc11OathFear)throw Error('NATIVE_SHARED_ALLOCATION_REVIEW');
    if(l.conditionId==='poisoned'&&!amount&&g.dotAux.itemPoison>0)throw Error('NATIVE_SHARED_ALLOCATION_REVIEW');
    if(l.conditionId==='burning'){
     g.burnOwners=g.burnOwners.filter(p=>!chosen(p));
@@ -320,7 +367,7 @@ function bindExclusive(before,after,scope,requestId,location){
  const tag={...scopeOf(scope),runId,requestId,store:location.store,ordinal:0,
   ...(location.store==='condition'?{targetId:location.targetId,conditionId:location.conditionId}:{})};
  tag.instanceId=instanceId(tag,tag.store);
- ok(tag.store!=='condition'||!dotConditions.includes(tag.conditionId),'NATIVE_DOT_SHARED_REQUIRED');
+ ok(tag.store!=='condition'||!sharedRequired.includes(tag.conditionId),'NATIVE_DOT_SHARED_REQUIRED');
  const old=value(c,tag),now=value(n,tag);
  ok(old.amount===0&&now.amount>0&&!exclusiveRows(c).some(r=>locator(r.tag)===locator(tag))&&
   !sharedRows(c).some(r=>locator(r.location)===locator(tag))&&same(sharedRows(c),sharedRows(n))&&
@@ -355,7 +402,7 @@ function inventory(save,scope){
  validScope(scope);
  return all(save).filter(x=>matches(x.origin,scope)).map(x=>({...scopeOf(scope),origin:'experimental',active:true,
   // Traps have no native round limit. Existing D04 review policy applies.
-  bounded:!['traps','shield'].includes(x.store)&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'}));
+  bounded:!['traps','shield'].includes(x.store)&&x.origin.conditionId!=='diseased'&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'}));
 }
 // Exact pending native rows only. Secondary effects created by execution, shared
 // statuses, shields, and world effects still require their own host projection.
@@ -483,4 +530,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,inventory,project,createLocalPersistentRevocation};
