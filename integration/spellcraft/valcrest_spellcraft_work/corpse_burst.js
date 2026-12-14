@@ -107,7 +107,7 @@ function follow(s,q,key,h,center,element,send){
   if(!armor.length){ok(h.itemId==null,'WRONG_ITEM');return;}
   ok(armor.some(([k])=>k===h.itemId),'WRONG_ITEM');
   const v=require('./equipment_engine').corrode(s,{id:q.id+'.acid',expectedRevision:s.revision,
-   objectId:h.itemId,targetId:key,source:'spell',hostCheck:{authorized:true,exposureConfirmed:true,objectId:h.itemId}});
+   objectId:h.itemId,targetId:key,source:'spell',hostCheck:{authorized:true,exposureConfirmed:true,objectId:h.itemId,...(q.hostCheck.originKey?{originKey:q.hostCheck.originKey}:{})}});
   ok(v.ok&&!v.replayed,v.code??'REPLAYED_CORROSION');s.equipment=v.state.equipment;
   for(const {id,type,committed,...detail} of v.events)send(type,detail);
   return;
