@@ -53,3 +53,7 @@ Stasis, Gravitationsfeld und Polaritätsfeld I–IV isoliert geprüft; 36/65 Pro
 ## Fortschreibung W13m (14.12.2026)
 
 14 Optik-/Strukturprofile I–IV vorbereitet; 50/65 mit isolierten Nachweisen unterschiedlicher Prüftiefe (36 vorherige laut W13l, 14 neue auf lokaler Quellpaketbasis), 15 verbleibend. Lokal 59/59 neue Tests, zusätzlich 42/42 Optik, 24/24 Struktur, 25/25 Umwelt/Kosten und 31/31 Wave15. Der exakte aktuelle Branch wurde nicht lokal ausgecheckt; Gesamtregression und 16 neue D04-Hosttests ausstehend. Neue Testdatei in verify.sh aufgenommen. Strukturschutz-Bugfix für Präzision; abgeschlossene Strukturänderungen und erworbene Erkenntnisse nicht zurückrollen. Ersatzmaterial/Inventar-Transaktion bleibt Gate. Entscheidung 39. Weiter mit Vitalität und verbleibenden Spezialprofilen. Alle 65 previewOnly.
+
+## Fortschreibung W13n – Vitalität und Stärkung (14.12.2026)
+
+52/65 Profile mit isolierten Nachweisen unterschiedlicher Prüftiefe, 13 verbleibend. Lokal 28/28 neue Rangfälle, 87/87 zusammen mit W13m, zusätzlich 30/30 Vitalität und 8/8 Stärkung. Zwei neue Test-/Helperdateien und beide verwendeten Engine-Dateien SHA-identisch zum Branch. Kumulative Branch-Regression und nun 24 neue D04-Hostfälle aus W13m/n noch offen; keine native Freigabe. Entscheidung 40: bestehende Verstärkung nicht persönlich überschreiben, Herkunft ausschließlich über gebundene Quelle, Originalregeln erhalten. Nächstes Paket Nullzone/Bann/Barriere/Impuls, danach Befehle und Leichenmagie.
