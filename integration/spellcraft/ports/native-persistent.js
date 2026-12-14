@@ -8,7 +8,7 @@ const {hash}=require('./catalog');
 const ritual=require('./revocation');
 const slots=['combat','suspendedCombat'];
 const stores=['persist','queue','traps'];
-const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition'};
+const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition',nativeSlot:'nativeSlot'};
 // Only simple native enemy countdown states; DOT stacks, control protection,
 // oath/wet/frozen interactions and world disease require their own projection.
 const dotConditions=['bleeding','poisoned','burning'];
@@ -33,7 +33,7 @@ function list(s,slot,store='persist'){
 function instanceId(tag,store){
  const parts=[tag.runId,...scopeKeys.map(k=>tag[k]),tag.requestId];
  // Existing persist-only tags remain valid; new tags are bound to store/index.
- return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal,...(store==='condition'?[tag.targetId,tag.conditionId]:[])]);
+ return hash(tag.store===undefined?parts:[...parts,store,tag.ordinal,...(store==='condition'?[tag.targetId,tag.conditionId]:store==='nativeSlot'?[tag.field]:[])]);
 }
 function validateTag(tag,runId,store){
  validScope(tag);
@@ -293,6 +293,74 @@ function removeShared(c,ids){
  }
  c.spellcraftShared=kept;
 }
+// Native replacement slots: preserve the old engine's SET and consumption
+// semantics. Never resurrect a replaced buff or undo prior movement/damage.
+const nativeFields=['buff','coat','levR','deflR','counter','halve','decoy'];
+function fieldRows(c){
+ if(c==null||c.spellcraftSlots===undefined)return [];
+ ok(Array.isArray(c.spellcraftSlots),'NATIVE_SLOT_SHAPE');return c.spellcraftSlots;
+}
+function fieldValue(c,field){
+ ok(nativeFields.includes(field),'NATIVE_SLOT_FIELD');
+ const v=c[field];
+ if(field==='buff'||field==='coat'){
+  if(v==null)return null;
+  const keys=field==='buff'?['dmg','ac','r']:['n','d','s','el'];
+  ok(Object.keys(v).sort().join(',')===keys.sort().join(',')&&
+   (field==='buff'?Number.isSafeInteger(v.dmg)&&Number.isSafeInteger(v.ac)&&int(v.r):
+    int(v.n)&&int(v.d,1)&&int(v.s,1)&&typeof v.el==='string'),'NATIVE_SLOT_VALUE');
+  return clone(v);
+ }
+ ok(v===undefined||int(v),'NATIVE_SLOT_VALUE');return v??0;
+}
+function remaining(c,field,v){
+ if(v===null)return 0;
+ if(field==='buff')return v.r;
+ if(field==='coat')return v.n;
+ if(field==='levR'||field==='deflR')return Math.max(0,v-c.round);
+ return v;
+}
+function validateField(c,row,runId){
+ const t=row?.tag,field=t?.field;
+ ok(t&&nativeFields.includes(field)&&t.ordinal===0,'NATIVE_SLOT_SHAPE');
+ validateTag(t,runId,'nativeSlot');
+ ok(same(fieldValue(c,field),row.current),'NATIVE_SLOT_UNOBSERVED');
+ return t;
+}
+function observeNativeSlot(before,after,field,{kind,scope=null,requestId,slot='combat',amount}={}){
+ ok(slots.includes(slot)&&nativeFields.includes(field)&&['set','consume','extend','clear'].includes(kind),'NATIVE_SLOT_OPERATION');
+ const c=before[slot],n=after[slot],runId=before.persist?.run_id;
+ ok(c&&n&&runId===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
+  same(fieldRows(c),fieldRows(n))&&same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_SLOT_OBSERVATION');
+ const old=fieldValue(c,field),now=fieldValue(n,field),oldN=remaining(c,field,old),newN=remaining(n,field,now);
+ const rows=clone(fieldRows(c)),idx=rows.findIndex(r=>r.tag.field===field);
+ const known=all(before);let tag=null;
+ if(kind==='set'&&scope){
+  validScope(scope);ok(field!=='decoy'&&id(requestId)&&slot==='combat'&&c.round===n.round&&newN>0,'NATIVE_SLOT_SCOPE');
+  const a=before.spellcraft?.experimental?.[scope.discoveryId],b=after.spellcraft?.experimental?.[scope.discoveryId];
+  ok(a&&!a.revocation&&matches({...a,discoveryId:scope.discoveryId},scope)&&b&&!b.revocation&&
+   matches({...b,discoveryId:scope.discoveryId},scope),'PERSONAL_ACCESS_REVOKED');
+  tag={...scopeOf(scope),runId,requestId,store:'nativeSlot',field,ordinal:0};tag.instanceId=instanceId(tag,tag.store);
+  ok(!known.some(r=>r.origin.instanceId===tag.instanceId),'NATIVE_EFFECT_DUPLICATE');
+ }else ok(scope===null,'NATIVE_SLOT_SCOPE');
+ if(kind==='set'){
+  // decoy is additive, not a replacement. Only an observed reset can clear
+  // an old tracked source; no new mixed decoy attribution is assumed.
+  ok(field!=='decoy','NATIVE_SLOT_OPERATION');
+ }else if(kind==='clear')ok(newN===0,'NATIVE_SLOT_OPERATION');
+ else{
+  ok(int(amount,1)&&newN===(kind==='consume'?Math.max(0,oldN-amount):oldN+amount),'NATIVE_SLOT_OPERATION');
+  if((field==='buff'||field==='coat')&&newN>0){
+   const key=field==='buff'?'r':'n';ok(old&&now&&same({...old,[key]:0},{...now,[key]:0}),'NATIVE_SLOT_OPERATION');
+  }
+  if(kind==='extend')ok(field==='buff'||field==='halve','NATIVE_SLOT_OPERATION');
+  if(idx>=0&&newN>0)tag=rows[idx].tag;
+ }
+ if(idx>=0)rows.splice(idx,1);
+ if(tag)rows.push({tag:clone(tag),current:now});
+ const staged=clone(after);staged[slot].spellcraftSlots=rows;all(staged);
+ n.spellcraftSlots=clone(rows);return clone(tag);
+}
 function all(s){
  const out=[],seen=new Set(),runId=s.persist?.run_id;
  ok(typeof runId==='string'&&runId.length>0,'NATIVE_RUN_REQUIRED');
@@ -310,6 +378,11 @@ function all(s){
    const p=validateExclusive(c,row,runId),key=locator(p);
    ok(!seen.has(p.instanceId)&&!locs.has(key),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);locs.add(key);
    out.push({slot,store:p.store,row,origin:p});
+  }
+  for(const row of fieldRows(c)){
+   const p=validateField(c,row,runId),key='nativeSlot:'+p.field;
+   ok(!seen.has(p.instanceId)&&!locs.has(key),'NATIVE_EFFECT_PROVENANCE');seen.add(p.instanceId);locs.add(key);
+   if(remaining(c,p.field,row.current)>0)out.push({slot,store:'nativeSlot',row,origin:p});
   }
   for(const g of sharedRows(c)){
    const key=locator(g.location);ok(!locs.has(key),'NATIVE_EFFECT_PROVENANCE');locs.add(key);
@@ -412,7 +485,7 @@ function inventory(save,scope){
  validScope(scope);
  return [...all(save).filter(x=>matches(x.origin,scope)).map(x=>({...scopeOf(scope),origin:'experimental',active:true,
   // Traps have no native round limit. Existing D04 review policy applies.
-  bounded:!['traps','shield'].includes(x.store)&&x.origin.conditionId!=='diseased'&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'})),...worldInventory(save,scope)];
+  bounded:!['traps','shield'].includes(x.store)&&x.origin.conditionId!=='diseased'&&!(x.store==='nativeSlot'&&['coat','decoy'].includes(x.origin.field))&&!(x.shared&&x.origin.conditionId==='burning'&&x.row.burnOwners?.some(p=>p.tag?.instanceId===x.origin.instanceId)&&!x.row.parts.some(p=>p.tag?.instanceId===x.origin.instanceId)),instanceId:x.origin.instanceId,engineId:engines[x.store],terminationOperationId:engines[x.store]+'.end'})),...worldInventory(save,scope)];
 }
 // Exact pending native rows only. Secondary effects created by execution, shared
 // statuses, shields, and world effects still require their own host projection.
@@ -428,6 +501,12 @@ function project(save,plan){
  for(const slot of slots)if(next[slot]){
   const c=next[slot];for(const store of stores)c[store]=c[store].filter(e=>!ids.has(e.spellcraftOrigin?.instanceId));
   removeShared(c,ids);
+  if(c.spellcraftSlots!==undefined){
+   for(const r of fieldRows(c))if(ids.has(r.tag.instanceId)){
+    const field=r.tag.field;c[field]=['buff','coat'].includes(field)?null:0;
+   }
+   c.spellcraftSlots=c.spellcraftSlots.filter(r=>!ids.has(r.tag.instanceId));
+  }
   if(c.spellcraftExclusive!==undefined){
    for(const r of exclusiveRows(c))if(ids.has(r.tag.instanceId)){
     const t=r.tag;
@@ -459,6 +538,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   const active=all(base).filter(x=>matches(x.origin,binding));
   const world=worldInventory(base,binding);
   ok((base.spellcraft?.treatmentWorld===undefined&&world.length===0)||coverage?.nativeTreatmentWorld===true,'NATIVE_WORLD_COVERAGE_REQUIRED');
+  ok(!active.some(x=>x.store==='nativeSlot')||coverage?.nativeReplacementSlots===true,'NATIVE_SLOT_COVERAGE_REQUIRED');
   const extended=active.some(x=>x.store!=='persist'),exclusive=active.some(x=>['shield','condition'].includes(x.store)),mixed=active.some(x=>x.shared);
   ok(coverage?.verified===true&&coverage.complete===true&&
    (coverage.nativeSharedOnly===true||(!mixed&&(coverage.nativeExclusiveOnly===true||(!exclusive&&(coverage.nativeDeferredOnly===true||(!extended&&coverage.nativePersistentOnly===true))))))&&
@@ -533,7 +613,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   (next.spellcraft.portReceipts??={})[key]=receipt;
   ok(game.S()===live&&same(live,base)&&game.U()===u&&!u.busy&&!u.play&&!u.saveConflict,'STALE_NATIVE_SAVE');
   const result=game.tx('spellcraft-'+key,{kind:'spellcraft-revoke',digest},()=>{
-   for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive','spellcraftShared'])
+   for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive','spellcraftShared','spellcraftSlots',...nativeFields])
     if(!same(next[slot][store],base[slot][store]))live[slot][store]=clone(next[slot][store]);
    live.spellcraft=clone(next.spellcraft);
    return true;
@@ -547,4 +627,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,inventory,project,createLocalPersistentRevocation};

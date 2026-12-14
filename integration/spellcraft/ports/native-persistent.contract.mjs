@@ -667,3 +667,36 @@ test('native malformed world snapshot cannot be read as no effects',()=>{
  const x=fixture();x.s.spellcraft.treatmentWorld={rituals:{}};
  const b=cp(x.s);A.throws(()=>worldCovered(x.g,'exploit').api.transact(request(x.g)),/INVALID_WORLD/);A.deepEqual(x.s,b);
 });
+
+function slotsCovered(g,reason){
+ return connect(g,reason,{readCoverage:(s,b)=>({verified:true,complete:true,nativeSharedOnly:true,nativeReplacementSlots:true,binding:b})});
+}
+for(const [core,field] of [['schwebefeld','levR'],['umlenkfeld','deflR'],['giftklinge','coat']])test('native '+core+' replacement slot critical revoke after actual cast',()=>{
+ const x=fixture(),{g,s,c}=x;
+ if(!g.H().cores.includes(core))g.H().cores.push(core);g.teachSpell(core);
+ const sp=s.spells.find(x=>x.core===core);sp.runes=[];sp.traits=[];g.H().mana=100;
+ const b=cp(s);A.ok(g.payCost(g.spellStats(sp),sp));g.cast(sp,0);
+ port.observeNativeSlot(b,s,field,{kind:'set',scope,requestId:'slotCast'});
+ const before=cp(s),q=request(g);
+ A.throws(()=>mixed(g,'exploit').api.transact(q),/NATIVE_SLOT_COVERAGE_REQUIRED/);
+ const n=reload(s),r=slotsCovered(n,'exploit').api.transact(q);
+ A.equal(r.receipt.ended,2);A.equal(n.C()[field],field==='coat'?null:0);
+ A.deepEqual(n.S().hero,before.hero);A.deepEqual(n.C().en,before.combat.en);A.equal(n.C().range,before.combat.range);
+ A.ok(slotsCovered(reload(n.S()),'exploit').api.transact(q).replayed);
+});
+for(const [field,val] of [['buff',{dmg:4,ac:-2,r:3}],['counter',2],['halve',2]])test('native '+field+' replacement countdown and official overwrite',()=>{
+ const x=fixture(),{g,s,c}=x;let b=cp(s);c[field]=cp(val);
+ port.observeNativeSlot(b,s,field,{kind:'set',scope,requestId:'nativeSlot'});
+ b=cp(s);g.H().hp=10000;g.math.random=()=>0.99;g.heroTurnStart();
+ port.observeNativeSlot(b,s,field,{kind:'consume',amount:1});
+ b=cp(s);c[field]=cp(val);port.observeNativeSlot(b,s,field,{kind:'set'});
+ const r=slotsCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,1);A.deepEqual(c[field],val);
+});
+test('native buff withdrawal does not resurrect overwritten previous buff',()=>{
+ const x=fixture(),{g,s,c}=x;c.buff={dmg:1,ac:1,r:2};
+ const b=cp(s);c.buff={dmg:4,ac:-2,r:3};
+ port.observeNativeSlot(b,s,'buff',{kind:'set',scope,requestId:'buff'});
+ const r=slotsCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.ended,2);A.equal(c.buff,null);
+});
