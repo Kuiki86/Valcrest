@@ -27,6 +27,7 @@ require('./helpers/rc39-browser.cjs')('H08',async(page,click)=>{
  });
  assert.deepEqual(gates,[false,true,...Array(10).fill(false)]);
  const ask=async()=>{
+  for(let k=0;k<4;k++){console.log('DEBUG',JSON.stringify(await page.evaluate(()=>{const b=document.querySelector('[data-a="rc39Pause"]');const out={play:!!U.play,busy:!!U.busy,n:document.querySelectorAll('[data-a="rc39Pause"]').length};if(!b)return out;const r=b.getBoundingClientRect();out.rect=[r.x,r.y,r.width,r.height].map(Math.round);out.vw=[innerWidth,innerHeight];const chain=[];let e=b;while(e&&e!==document.body){const cs=getComputedStyle(e);chain.push([e.tagName+'.'+String(e.className).slice(0,30),cs.display,cs.visibility,cs.opacity,cs.animationName,cs.transform.slice(0,30),cs.overflow].join('|'));e=e.parentElement}out.chain=chain;const p=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);out.top=p&&(p.tagName+'.'+String(p.className).slice(0,40));return out})));await page.waitForTimeout(400)}
   await page.locator('[data-a="rc39Pause"]').first().click();
   await page.fill('#rc39Words','Halt!');
   await page.click('#rc39Ask');
