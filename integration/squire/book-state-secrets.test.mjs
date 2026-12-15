@@ -18,3 +18,17 @@ function runTests(create){
  return n;
 }
 console.log(`${runTests(createBookStateSecrets)} state secret assertions passed`);
+
+import {createBookCatalog} from './book-catalog.mjs';
+import assert from 'node:assert/strict';
+const realCatalog=createBookCatalog({titles:[{id:"folio",name:"Folio",pages:[{id:"p",text:"Ordinary text"}],secrets:[{id:"ordinary",pageId:"p",text:"Known"}]}],editions:[{id:"rare",titleId:"folio",name:"Rare copy",pages:[],secrets:[{id:"echo",pageId:"p",text:"Hidden echo",reward:{kind:"echo",id:"echo-1"}}]}]});
+const real=createBookStateSecrets(realCatalog,[{secretId:"echo",curseId:"curse",states:["active"],requiresControl:false,requiresResearch:false}]);
+const rare={uid:"copy-1",def:"folio",editionId:"rare"},ordinary={uid:"copy-2",def:"folio"};
+const ctx={verified:true,itemUid:"copy-1",curseId:"curse",curseInstanceId:"instance-1",status:"active"};
+assert.equal(real.eligible(rare,"echo",ctx),true);
+assert.equal(real.eligible(ordinary,"echo",{...ctx,itemUid:"copy-2"}),false);
+assert.equal(real.eligible(rare,"echo",{...ctx,status:"cleansed"}),false);
+assert.equal(real.project(rare,[]).pages[0].annotations.length,0);
+assert.deepEqual(real.project(rare,["echo"]).pages[0].annotations,[{text:"Hidden echo"}]);
+assert.equal(real.project(ordinary,["echo"]).pages[0].annotations.length,0);
+console.log("6 real catalog composition assertions passed");
