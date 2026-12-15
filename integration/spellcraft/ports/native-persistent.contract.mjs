@@ -1211,3 +1211,54 @@ test('direct native reaction trace does not change original arena or event resul
   A.equal(steps.length,2);
  }
 });
+
+test('browser native identity primitives match existing Node hashes and exact data comparison',()=>{
+ const x=arenaFixture(),p=x.g.window.ValcrestSpellcraftNativePrimitives;
+ const native=require('node:util').isDeepStrictEqual;
+ for(const v of [[],[null,1,'Überschwemmung 🔥'],{x:'a'.repeat(10000),y:'ä'},x.s,Array.from({length:200},(_,i)=>'z'.repeat(i))])
+  A.equal(p.hash(v),catalog.hash(v));
+ for(const [a,b] of [[{x:undefined},{}],[[,1],[undefined,1]],[0,-0],[NaN,NaN],[x.s,cp(x.s)],[{a:1,b:2},{b:2,a:1}]])
+  A.equal(p.same(a,b),native(a,b));
+});
+test('installed arena host follows native wind and round without externally injected observation',()=>{
+ const x=arenaFixture(),{s,c,g}=x,a=c.g.combat2;
+ a.zones.push({x:2,y:0,type:'smoke',duration:1});
+ const b=cp(s);a.zones.push({x:1,y:0,type:'smoke',duration:4});
+ port.observeArenaEffect(b,s,{kind:'zone',type:'smoke',x:1,y:0},{kind:'max',amount:4,scope,requestId:'smoke'});
+ s.spellcraft.nativeArenaHostVersion=1;
+ g.gCombat2Reaction('wind',[{x:1,y:0}]);
+ A.equal(c.spellcraftArena[0].location.x,2);A.equal(c.g.combat2.zones[0].duration,4);
+ A.deepEqual(g.window.ValcrestSpellcraftNativeEffects.inventory(s,scope),port.inventory(s,scope));
+ g.gCombat2Tick();A.equal(c.spellcraftArena[0].current.duration,3);
+ A.deepEqual(g.window.ValcrestSpellcraftNativeEffects.inventory(s,scope),port.inventory(s,scope));
+ const n=reload(s);n.gCombat2Tick();A.equal(n.C().spellcraftArena[0].current.duration,2);
+ A.deepEqual(n.window.ValcrestSpellcraftNativeEffects.inventory(n.S(),scope),port.inventory(n.S(),scope));
+});
+test('installed arena host refuses invalid provenance before changing arena or narration',()=>{
+ const x=arenaFixture(),{s,c,g}=x,b=cp(s);
+ g.gCombat2Reaction('wasser',[{x:1,y:1}]);
+ port.observeArenaEffect(b,s,{kind:'zone',type:'wet',x:1,y:1},{kind:'max',amount:2,scope,requestId:'wet'});
+ s.spellcraft.nativeArenaHostVersion=1;c.spellcraftArena[0].parts[0].tag.instanceId='invalid';
+ const before=cp(s);
+ A.throws(()=>g.gCombat2Reaction('frost',[{x:1,y:1}]),/NATIVE_EFFECT_PROVENANCE/);
+ A.deepEqual(s,before);
+ A.throws(()=>g.gCombat2Tick(),/NATIVE_EFFECT_PROVENANCE/);A.deepEqual(s,before);
+});
+test('installed arena host preserves real existing save and reload lifecycle for tracked arena',async()=>{
+ const x=arenaFixture(),{s,c,g}=x,b=cp(s);
+ g.gCombat2Reaction('wasser',[{x:1,y:1}]);
+ port.observeArenaEffect(b,s,{kind:'zone',type:'wet',x:1,y:1},{kind:'max',amount:2,scope,requestId:'wet'});
+ s.spellcraft.nativeArenaHostVersion=1;
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
+ const n=reload(s,storage);n.U().slot=2;
+ for(const i of [1,2,3])data.set(n.lkey(i),i===2?JSON.stringify(n.S()):'other-'+i);
+ n.vcSaveBaseline(n.lkey(2),true);const initial=new Map(data);
+ n.gCombat2Tick();n.saveOriginal();await n.flush();
+ const persisted=JSON.parse(await n.loadSave(2));
+ A.equal(persisted.spellcraft.nativeArenaHostVersion,1);
+ A.equal(persisted.combat.spellcraftArena[0].current.duration,1);
+ const restored=reload(persisted,storage);restored.gCombat2Tick();
+ A.equal(restored.C().spellcraftArena.length,0);
+ A.deepEqual([...data.keys()].sort(),[...initial.keys()].sort());
+ for(const [k,v] of initial)if(k!==n.lkey(2))A.equal(data.get(k),v);
+});
