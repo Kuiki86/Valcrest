@@ -41,7 +41,7 @@ function createDiscoveryModule(){
   if(!["candidate","classified","researching","balancing","simulated","review_ready"].includes(state.stage)||!id(catalogRevision)||!Number.isSafeInteger(state.revision)||state.revision>=Number.MAX_SAFE_INTEGER)throw Error("not editable");
   const next=copy(state);
   next.draft=validateDraft(draft);next.revision++;next.catalogRevision=catalogRevision;next.stage="candidate";
-  next.researchEvidence=[];next.assessment=null;next.simulation=null;
+  next.researchEvidence=[];next.assessment=null;next.simulation=null;delete next.researchAssignment;
   return next;
  }
  function resolveSchool(draft,registry){

@@ -71,3 +71,25 @@ export function assessDiscoveryResearch({state,plan,records,verifyCompletion}){
  // checked by Spellcraft but does not influence this research completion result.
  return {ownerId:state.ownerId,discoveryId:state.id,discoveryRevision:state.revision,catalogRevision:state.catalogRevision,researchComplete,evidence,pending,issues};
 }
+
+// Decision 52: persist the host-approved assignment in the existing Discovery
+// record, within startResearch's original native transaction. The plan is
+// not regenerated from a draft title or from a player's request on reload.
+export function bindResearchAssignment({state,registry,assignment,catalog,access,context}){
+ check(state?.stage==='classified'&&context?.ownerId===state.ownerId&&id(context.runId)&&rev(context.epoch)&&rev(context.saveRevision)&&rev(context.saveRevision+1),'SAVED_RESEARCH_CONTEXT');
+ const plan=planDiscoveryResearch({state,registry,assignment,catalog,access});
+ check(plan.tasks.length>0&&plan.tasks.some(t=>t.required)&&plan.tasks.every(t=>id(t.mentorId)),'SAVED_RESEARCH_PLAN');
+ const normalized={verified:true,ownerId:state.ownerId,discoveryId:state.id,discoveryRevision:state.revision,catalogRevision:state.catalogRevision,
+  planId:plan.planId,researchCatalogRevision:plan.researchCatalogRevision,complete:assignment.complete,tasks:plan.tasks.map(t=>Object.fromEntries(['assignmentId','taskId','learningGoal','effectId','mentorId','required','purpose','researchRevision'].map(k=>[k,t[k]])))};
+ return copy({schemaVersion:1,runId:context.runId,epoch:context.epoch,assignedAtSaveRevision:context.saveRevision+1,assignment:normalized});
+}
+export function readSavedResearchAssignment({state,context,catalog}){
+ const x=state?.researchAssignment,a=x?.assignment;
+ check(state?.stage==='researching'&&context?.verified===true&&context.ownerId===state.ownerId&&x?.schemaVersion===1&&id(context.runId)&&x.runId===context.runId&&
+  rev(context.epoch)&&x.epoch===context.epoch&&rev(context.saveRevision)&&rev(x.assignedAtSaveRevision)&&x.assignedAtSaveRevision>0&&x.assignedAtSaveRevision<=context.saveRevision&&
+  context.catalogRevision===state.catalogRevision&&a?.verified===true&&sameStamp(a,state)&&catalog?.verified===true&&a.researchCatalogRevision===catalog.revision&&id(a.planId)&&
+  typeof a.complete==='boolean'&&Array.isArray(a.tasks)&&a.tasks.length>0&&a.tasks.length<=64,'SAVED_RESEARCH_ASSIGNMENT');
+ // No access is persisted: current mentor/room/slot and original plan
+ // validation are mandatory again at launch, help, complete and resume.
+ return copy(a);
+}

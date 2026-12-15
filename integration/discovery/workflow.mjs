@@ -5,6 +5,7 @@ import {recordSubmission,reopenInnovation,recordInnovationDecision,recordApprova
 import {evaluateExperimental} from './experimental.mjs';
 import {enqueue} from './outbox.mjs';
 import {answerPlayerQuestion} from './questions-bridge.mjs';
+import {bindResearchAssignment} from './research-bridge.mjs';
 
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const copy=x=>JSON.parse(JSON.stringify(x));
@@ -26,6 +27,12 @@ export function advanceDiscovery(state,action,ctx){
   require(['resolved','missing-asset'].includes(school.status)&&school.secondary.every(s=>['resolved','missing-asset'].includes(s.status)),'SCHOOL');
   next.stage='classified';
  }else if(action.type==='startResearch'){
+  // Backward-compatible legacy workflow can remain uninstalled; the native
+  // workshop only accepts a plan explicitly provided by trusted host evidence.
+  if(ctx.researchAssignment!==undefined||ctx.researchCatalog!==undefined||ctx.researchAccess!==undefined){
+   next.researchAssignment=bindResearchAssignment({state,registry:ctx.registry,assignment:ctx.researchAssignment,catalog:ctx.researchCatalog,access:ctx.researchAccess,
+    context:{ownerId:ctx.actorId,runId:ctx.runId,epoch:ctx.epoch,saveRevision:ctx.saveRevision}});
+  }else delete next.researchAssignment;
   next.stage='researching';
  }else if(action.type==='researchComplete'){
   require(stamp(proof,state)&&proof.researchComplete===true&&Array.isArray(ctx.researchEvidence)&&ctx.researchEvidence.length>0&&ctx.researchEvidence.every(e=>stamp(e,state)&&id(e.completionId)&&e.success===true),'RESEARCH');
