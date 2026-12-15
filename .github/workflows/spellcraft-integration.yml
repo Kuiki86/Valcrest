@@ -92,6 +92,9 @@ jobs:
         run: |
           set -euo pipefail
           SPELLCRAFT_REQUIRE_DISCOVERY=1 SPELLCRAFT_REQUIRE_HOST=1 bash integration/spellcraft/verify.sh
+      - name: Original Arcane Research hosted laboratory view qualification
+        if: success() || failure()
+        run: python integration/spellcraft/ports/hosted-arcane-browser.contract.py
       - name: Discovery unit tests
         if: success() || failure()
         run: node --test integration/discovery/*.test.mjs
