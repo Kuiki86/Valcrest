@@ -16,3 +16,6 @@ Darstellungsentscheidungen: nicht belegbare Zellen erhalten abgedunkelte Versieg
 Hintergründe (8) und Instrumentenkits (123 + 12 gemeinsame Kits) bleiben offen; produktiver Host noch nicht geprüft.
 
 Prüfung W18.7b.2: Grafik-Node-Test bestanden; Browserprüfung 385/1280 px mit je 72 Registergrafiken, 7 Atlanten, 6 Effektsheets und 4 gelösten Netzen ohne JS-Fehler bestanden. Erster Gesamtlauf nach 7 erfolgreichen Programmen durch Zeitlimit beim Nexus-Audit abgebrochen. Keine erneute vollständige Regression oder Host-Freigabe.
+
+## W18.7b.3 – Laborgrafikbestand
+Das separate Register `lab-art/manifest.json` enthält die acht Laborhintergründe, vier Werkbank-Grundgrafiken, 16 UI-Bausteine und 17 statische Reservemotive. Herkunft und Auswahl sind in `lab-art/AUDIT.csv` dokumentiert. Die Freigabe bezieht sich auf den Grafikbestand, nicht auf montierte Instrumente oder die Laufzeitintegration. Nexus-Grafiken und V5-Effekte bleiben unverändert. Vier Werkbänke und 123 lehrbezogene Kits sind offen. Test: `node visuals/lab-art/test.js`.

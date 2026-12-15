@@ -1,5 +1,5 @@
 {
-  "status": "W18.7b.2: 64 Aspekte, 10 Feldtypen, 8 Disziplinen, 6 Effekte in der lokalen Rastervorschau. Hintergründe und Instrumente offen.",
+  "status": "W18.7b.3: Nexus-Rastervorschau unverändert; 8 Laborhintergründe, 4 Werkbank-Grundgrafiken und 4 UI-Bausteinkits im separaten Lab-Art-Register. 4 Werkbänke und 123 aufgabenspezifische Instrumentenkits offen; produktiver Host nicht geprüft.",
   "counts": {
     "lab-instrument-kit": 123,
     "aspect": 64,
@@ -2722,89 +2722,97 @@
       "id": "n2-background-ARC",
       "kind": "background",
       "label": "Arcana · Labor",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-background",
       "format": "WebP, opak",
       "canvas": "1920×1080",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/lab-art/manifest.json#n2-background-ARC"
     },
     {
       "id": "n2-background-MEC",
       "kind": "background",
       "label": "Mechanica · Labor",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-background",
       "format": "WebP, opak",
       "canvas": "1920×1080",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/lab-art/manifest.json#n2-background-MEC"
     },
     {
       "id": "n2-background-ELE",
       "kind": "background",
       "label": "Electrica · Labor",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-background",
       "format": "WebP, opak",
       "canvas": "1920×1080",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/lab-art/manifest.json#n2-background-ELE"
     },
     {
       "id": "n2-background-OPT",
       "kind": "background",
       "label": "Optica · Labor",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-background",
       "format": "WebP, opak",
       "canvas": "1920×1080",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/lab-art/manifest.json#n2-background-OPT"
     },
     {
       "id": "n2-background-ALC",
       "kind": "background",
       "label": "Alchemica · Labor",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-background",
       "format": "WebP, opak",
       "canvas": "1920×1080",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/lab-art/manifest.json#n2-background-ALC"
     },
     {
       "id": "n2-background-THE",
       "kind": "background",
       "label": "Thermica · Labor",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-background",
       "format": "WebP, opak",
       "canvas": "1920×1080",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/lab-art/manifest.json#n2-background-THE"
     },
     {
       "id": "n2-background-MAT",
       "kind": "background",
       "label": "Materia · Labor",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-background",
       "format": "WebP, opak",
       "canvas": "1920×1080",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/lab-art/manifest.json#n2-background-MAT"
     },
     {
       "id": "n2-background-VIT",
       "kind": "background",
       "label": "Vitalis · Labor",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-background",
       "format": "WebP, opak",
       "canvas": "1920×1080",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/lab-art/manifest.json#n2-background-VIT"
     },
     {
       "id": "shared-arc-bench",
@@ -2814,7 +2822,8 @@
       "canvas": "1024×512 Bank; UI-Teile 128–256 px",
       "states": "Neutral, Fokus, aktiv, Warnung; lesbar ohne Farbe",
       "priority": "P0",
-      "status": "Vorschlag, auf vorhandene Assets prüfen"
+      "status": "audited-static-base",
+      "visualRef": "visuals/lab-art/manifest.json#shared-arc-bench"
     },
     {
       "id": "shared-mec-bench",
@@ -2824,7 +2833,8 @@
       "canvas": "1024×512 Bank; UI-Teile 128–256 px",
       "states": "Neutral, Fokus, aktiv, Warnung; lesbar ohne Farbe",
       "priority": "P0",
-      "status": "Vorschlag, auf vorhandene Assets prüfen"
+      "status": "audited-static-base",
+      "visualRef": "visuals/lab-art/manifest.json#shared-mec-bench"
     },
     {
       "id": "shared-ele-bench",
@@ -2834,7 +2844,8 @@
       "canvas": "1024×512 Bank; UI-Teile 128–256 px",
       "states": "Neutral, Fokus, aktiv, Warnung; lesbar ohne Farbe",
       "priority": "P0",
-      "status": "Vorschlag, auf vorhandene Assets prüfen"
+      "status": "audited-static-base",
+      "visualRef": "visuals/lab-art/manifest.json#shared-ele-bench"
     },
     {
       "id": "shared-opt-bench",
@@ -2844,7 +2855,8 @@
       "canvas": "1024×512 Bank; UI-Teile 128–256 px",
       "states": "Neutral, Fokus, aktiv, Warnung; lesbar ohne Farbe",
       "priority": "P0",
-      "status": "Vorschlag, auf vorhandene Assets prüfen"
+      "status": "audited-static-base",
+      "visualRef": "visuals/lab-art/manifest.json#shared-opt-bench"
     },
     {
       "id": "shared-alc-bench",
@@ -2894,7 +2906,8 @@
       "canvas": "1024×512 Bank; UI-Teile 128–256 px",
       "states": "Neutral, Fokus, aktiv, Warnung; lesbar ohne Farbe",
       "priority": "P0",
-      "status": "Vorschlag, auf vorhandene Assets prüfen"
+      "status": "audited-static-parts",
+      "visualRef": "visuals/lab-art/manifest.json#shared-ui-frame"
     },
     {
       "id": "shared-ui-controls",
@@ -2904,7 +2917,8 @@
       "canvas": "1024×512 Bank; UI-Teile 128–256 px",
       "states": "Neutral, Fokus, aktiv, Warnung; lesbar ohne Farbe",
       "priority": "P0",
-      "status": "Vorschlag, auf vorhandene Assets prüfen"
+      "status": "audited-static-parts",
+      "visualRef": "visuals/lab-art/manifest.json#shared-ui-controls"
     },
     {
       "id": "shared-ui-meter",
@@ -2914,7 +2928,8 @@
       "canvas": "1024×512 Bank; UI-Teile 128–256 px",
       "states": "Neutral, Fokus, aktiv, Warnung; lesbar ohne Farbe",
       "priority": "P0",
-      "status": "Vorschlag, auf vorhandene Assets prüfen"
+      "status": "audited-static-parts",
+      "visualRef": "visuals/lab-art/manifest.json#shared-ui-meter"
     },
     {
       "id": "shared-ui-feedback",
@@ -2924,7 +2939,8 @@
       "canvas": "1024×512 Bank; UI-Teile 128–256 px",
       "states": "Neutral, Fokus, aktiv, Warnung; lesbar ohne Farbe",
       "priority": "P0",
-      "status": "Vorschlag, auf vorhandene Assets prüfen"
+      "status": "audited-static-parts",
+      "visualRef": "visuals/lab-art/manifest.json#shared-ui-feedback"
     }
   ]
 }

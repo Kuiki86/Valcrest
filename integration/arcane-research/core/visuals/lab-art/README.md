@@ -1,0 +1,7 @@
+# W18.7b.3 – Laborgrafiken
+
+8 Fachlabore, 4 freigestellte Werkbank-Grundgrafiken, 16 UI-Bausteine in 4 gemeinsamen Kits und 17 ungebundene statische Motivreserven. Alchemica ist das Kellerlabor; Vitalis das botanisch-anatomische Labor. Optica und Thermica wurden aus den früheren konkreten Dateiversionen wiederhergestellt. Die Arcana-Auswahl ist eine unbeschriftete Einzelansicht.
+
+Hintergründe 1440 × 810 WebP (Original 1672 × 941), Werkbänke 768 × 512, UI 256 × 256 und Reserven 320 × 256; Proportionen erhalten, native Alphamaske benutzt, sehr schwache Alphareste entfernt, transparent gepolstert. Keine generative Neugestaltung. Einige ursprüngliche UI-Motive (Drehknopf, Schalter, Fokusrahmen) sind statische Grafiken, keine vollständigen interaktiven Zustandsmodelle; Messzeiger benötigt den projektspezifischen Drehpunkt. Keine Messwerte im Bild. Reservegruppen können nicht ohne weitere Zerlegung physikalisch animiert werden.
+
+Vier Werkbänke (ALC/THE/MAT/VIT) fehlen. Die 123 konkreten Lehrinstrumentenkits sind nicht als fertig markiert. Duplikate, Beschriftungen und ungeeignete Katalogbilder bleiben außerhalb des PR. `manifest.json` enthält Quellenprüfsummen, Ausschnitt, Ausgabedimensionen und Status. `AUDIT.csv` protokolliert die Auswahl. `preview.html` ist eine unabhängige Assetvorschau; keine Änderung am Nexus-Laufzeitregister oder am Spielstand-/XP-/Solver-System. Host- und Interaktionsintegration offen.

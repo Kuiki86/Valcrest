@@ -42,3 +42,6 @@ W18.7: 96 finale Nexus-Grafiken und fachbezogene finale Laborassets, visuelle Ab
 
 ## W18.7b.2 · Nexus-Grafik und V5-Effekte
 64/64 Aspekte, 10/10 Hexfelder, 8/8 Disziplinembleme, 6/6 V5-Verbindungseffekte in der lokalen Vorschau. Die Spielmodelle bleiben unverändert. Details: `visuals/README.md`. Hintergründe und Instrumente offen.
+
+## W18.7b.3 · Laborgrafik-Audit
+8 freigegebene Laborhintergründe, 4 freigestellte Werkbank-Grundgrafiken, 16 Bedien-/Messbausteine in 4 gemeinsamen UI-Kits und 17 zusätzliche statische Reservemotive wurden zugeschnitten und als WebP bereitgestellt. Siehe `visuals/lab-art/manifest.json`, `AUDIT.csv` und `preview.html`. Die fehlenden vier Werkbänke (ALC/THE/MAT/VIT) und alle 123 lehrbezogenen Instrumentenkits bleiben offen. Die Grafikregistrierung ist unabhängig von der bestehenden Nexus-Laufzeit; Host- und Interaktionsintegration sind nicht abgenommen.
