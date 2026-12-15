@@ -65,14 +65,27 @@ try:
          return {attemptId:launch.attemptId,minutes,help:hint.helpLevel,ledger:S.persist.ledger.length};}""")
         assert first['minutes']==45 and first['help']==1 and first['ledger']==2,first
         page.reload(wait_until='domcontentloaded');continue_slot();install()
-        result=page.evaluate("""async first=>{
+        page.evaluate("""async first=>{
          const launch=await workshop.call('openResearch',{requestId:'resume1',discoveryId:'trial',planId:'P1',assignmentId:'A1'});
          if(launch.attemptId!==first.attemptId||launch.helpLevel!==1||S.persist.ledger.length!==2)throw Error('RELOAD');
-         const r=await workshop.call('completeResearch',{requestId:'answer1',attemptId:launch.attemptId,answer:3});
-         save();await flush();const p=JSON.parse(await loadSave(2));
-         return {success:r.success,xp:p.spellcraft.workshop.research.awards['ELE-006'].xpHundredths,ledger:p.persist.ledger.length,slot:U.slot};
+         const {mountWorkshopTrial}=await import('/integration/spellcraft/ports/views.mjs');
+         modal('<div id="workshop-real-test"></div>');
+         let sequence=0;
+         mountWorkshopTrial(document.getElementById('workshop-real-test'),launch,{
+          newId:()=> 'browser'+(++sequence),
+          requestHelp:q=>workshop.call('helpResearch',q),
+          submitAnswer:async q=>{const r=await workshop.call('completeResearch',q);return {attemptId:r.attemptId,status:r.success?'completed':'incorrect',retryAllowed:!r.success};},
+          onClose:closeModal});
         }""",first)
-        assert result=={'success':True,'xp':2200,'ledger':3,'slot':2},result
+        from playwright.sync_api import expect
+        section=page.locator('[data-spellcraft-trial]')
+        section.get_by_role('button',name='II · Erkenntnis').click()
+        expect(section.get_by_role('button',name='III · Lösungsweg')).to_be_enabled()
+        section.get_by_role('spinbutton').fill('3')
+        section.get_by_role('button',name='Prüfen').click()
+        expect(section.get_by_role('status')).to_have_text('Aufgabe abgeschlossen.')
+        result=page.evaluate("""async()=>{save();await flush();const p=JSON.parse(await loadSave(2));return {success:p.spellcraft.workshop.research.awards['ELE-006']!==undefined,xp:p.spellcraft.workshop.research.awards['ELE-006'].xpHundredths,ledger:p.persist.ledger.length,slot:U.slot};}""")
+        assert result=={'success':True,'xp':2100,'ledger':4,'slot':2},result
         context.close();browser.close()
     print('PASS real mobile native workshop, canonical time/discipline XP/help, slot 2 reload')
 finally:

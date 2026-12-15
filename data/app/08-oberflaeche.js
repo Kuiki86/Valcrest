@@ -458,7 +458,7 @@ function respawn(){if(!spellcraftWorldActionAllowed())return;const combatFinale=
 document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick]');if(geo){geoMapUpdate('selected',geo.dataset.geoPick);return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,ds=b.dataset;
  // A review is a gameplay pause, not a save/inspection lock. Block unknown
  // gameplay actions before dispatch rather than letting costs precede advMin.
- if(spellcraftReviewPaused()&&!['tab','close','homeAsk','menu','create','continue','slotMenu','delSlot','doDelSlot','cBack','cOrig','cSt','cSk','cGen','cLook','cBody','cRandName','cGo','chronik','itemInfo','vcItemDetails','infoTgl','spView','heroWerte','htab','export','copyExp','avZoom','distInfo'].includes(a)){spellcraftWorldActionAllowed();return;}
+ if(spellcraftReviewPaused()&&!['tab','close','homeAsk','menu','create','continue','slotMenu','delSlot','doDelSlot','cBack','cOrig','cSt','cSk','cGen','cLook','cBody','cRandName','cGo','chronik','itemInfo','vcItemDetails','infoTgl','spView','heroWerte','htab','export','copyExp','avZoom','distInfo','discoveryOpen','discoveryAdmin'].includes(a)){spellcraftWorldActionAllowed();return;}
  if(a==='avZoom'){e.preventDefault();avZoom(ds.n);return}
  const nm=$('#cName');if(nm&&U.cr)U.cr.name=nm.value;const mt=$('#cMat');if(mt&&U.cr)U.cr.mature=mt.checked;const ag=$('#cAge');if(ag&&U.cr)U.cr.age=ag.checked;const bn=$('#bName');if(bn&&U.b)U.b.name=bn.value;
  if($('#mbox').querySelector('.vc-owned-item')&&['rot','drop','auto','use','sell','purify','trash','garWear','gemPick','gemOut','gemMerge','senchOpen','salvPv','schSalvPv','audiOpen'].includes(a))closeModal();

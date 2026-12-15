@@ -868,7 +868,7 @@ function dmV2ShadowObserve(j,a){try{
 }catch(_){}}
 globalThis.valcrestDMV2Diagnostics=()=>dmV2ShadowMonitor?dmV2ShadowMonitor.summary():{count:0,last:[],totals:{}};
 function gCombat2RecoverFinale(){U.retry=null;const N=globalThis.ValcrestCombatNarration,p=S?.combat2PendingFinale;if(!p)return false;const a=N?.recoverFinale?.(p,persistInit().ledger);if(!a){delete S.combat2PendingFinale;save();return false;}if(S.combat)return false;let e=S.log.find(x=>x.combatFinalePending===p.key);if(!e){e={who:'dm',text:'',chips:[],combatFinalePending:p.key};S.log.push(e);}delete e.live;e.text='Der Kampf ist entschieden. Seine Geschichte wartet noch darauf, erzählt zu werden.';e.err='Kampferzählung ausstehend – erneut versuchen.';U.retry={a,e};save();return true;}
-async function dm(a){if(U.busy||!spellcraftWorldActionAllowed())return;if(S?.rc11Narrative?.vision)return;const N=globalThis.ValcrestCombatNarration;const finaleKey=N?.finaleKey?.(a);if(finaleKey){if(ledFind(finaleKey))return;a._eid=finaleKey;S.combat2PendingFinale=N.pendingFinale(a);}else if(S.combat2PendingFinale){if(gCombat2RecoverFinale()){render();toast('Bitte zuerst die ausstehende Kampferzählung abschließen.');return;}}U.busy=true;try{await srtEnsure()}catch(e){}try{await expEnsure()}catch(e){}if(a.kind==='free'&&a.text)a=pzFree(a);U.busy=true;U.retry=null;
+async function dm(a){if(U.busy)return;if(S?.rc11Narrative?.vision)return;const N=globalThis.ValcrestCombatNarration;const finaleKey=N?.finaleKey?.(a);if(finaleKey){if(ledFind(finaleKey))return;a._eid=finaleKey;S.combat2PendingFinale=N.pendingFinale(a);}else if(S.combat2PendingFinale){if(gCombat2RecoverFinale()){render();toast('Bitte zuerst die ausstehende Kampferzählung abschließen.');return;}}U.busy=true;try{await srtEnsure()}catch(e){}try{await expEnsure()}catch(e){}if(a.kind==='free'&&a.text)a=pzFree(a);U.busy=true;U.retry=null;
  if(['free','option'].includes(a.kind)&&!a.rc11PriorOptions)a.rc11PriorOptions=(S.opts||[]).map(({t,lock})=>({t,lock}));
  if(a.say)S.log.push({who:'you',text:a.say});
  if(a.rollTxt)S.log.push({who:'roll',text:a.rollTxt,ok:a.rollOk});
@@ -888,6 +888,11 @@ async function dm(a){if(U.busy||!spellcraftWorldActionAllowed())return;if(S?.rc1
 function liveUpdate(e){if(!S||!e.live||S.log.indexOf(e)<0)return;const entries=document.querySelectorAll('.story .ent.dm.live .txt');const el=entries[entries.length-1];if(el){el.innerHTML=fmt(e.text)}}
 function dmRecoverOnLoad(){const log=S.log||[];let changed=false;for(let i=log.length-1;i>=0;i--){const e=log[i];if(e.who!=='dm'||!e.live)continue;changed=true;if(!e.text||!e.text.trim())log.splice(i,1);else{delete e.live;e.warn='Diese Erzählung wurde beim Neustart unterbrochen; ihre Spielwirkungen wurden nicht übernommen.';e.interrupted=true}}if(changed)save();U.retry=null;const initial=!S.combat&&!S.pending&&!(S.opts||[]).length&&!S.flags?.hauswahl&&!log.some(e=>e.who==='dm'&&!e.interrupted&&e.text&&e.text.trim()&&!e.err)&&!log.some(e=>e.who==='you');if(initial){const state=S;setTimeout(()=>{if(S===state&&U.screen==='game'&&!U.busy&&!S.flags?.hauswahl&&H().name!=='Namenlos'&&H().gender)dm({kind:'start'})},0)}}
 const fmt=t=>esc(t).split(/\n{2,}/).map(p=>(p.trim().startsWith('✦')?'<p class="voice">':'<p>')+p.replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>')+'</p>').join('');
+
+// Native D04 review preflight around the original DM entry; preserve the
+// existing busy guard and Discovery's committed-turn hooks unchanged.
+const spellcraftDmOriginal=dm;
+dm=async function(a){if(!spellcraftWorldActionAllowed())return;return spellcraftDmOriginal(a);};
 
 function dmValidateProposals(response){
  const accepted={...response};
