@@ -1,0 +1,80 @@
+"""Real native app + generated local workshop service, original slot 2.
+Only the assignment/installation authority is a test fixture. No fake solver,
+cost rules, time writer, ledger, storage or help persistence."""
+import json, os, subprocess, sys, threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ports=Path(__file__).resolve().parent
+host=Path(sys.argv[1]).resolve()
+bundle=host/'data/spellcraft-workshop-runtime.mjs'
+subprocess.check_call(['node',str(ports/'build-workshop-browser.cjs'),str(bundle)])
+source=r"""
+const g=require(process.argv[1]).load(['newGame','persistInit','lkey','SUBJ']);
+const c=require(process.argv[2]),d=require(process.argv[3]),rs=require(process.argv[4]);
+g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
+g.persistInit();const s=g.S();s.combat=null;s.spellcraft={revision:0};s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;
+const taskId='ELE-006',trial='nodeRead',schoolId='hex',runId=s.persist.run_id,stamp={ownerId:'hero',discoveryId:'trial',discoveryRevision:3,catalogRevision:c.revision};
+const mentorId=c.snapshot().schools.find(x=>x.id===schoolId).mentorIds[0];
+s.present=[g.SUBJ.elementar[1]];
+const installation={...stamp,verified:true,runId,epoch:0,designRevision:d.designSnapshot().revision,installationRevision:'i1',trials:[{taskId,trial,verified:true}]};
+const catalogue=rs.projectCatalog(installation);
+const state={schemaVersion:1,ownerId:'hero',id:'trial',revision:3,catalogRevision:c.revision,stage:'researching',draft:{kind:'core',title:'Test',intent:'Testidee',primarySchoolId:schoolId,schoolKind:'magic'}};
+s.discovery={schemaVersion:1,ownerId:'hero',runId,records:[state],receipts:[],proposals:[]};
+const assignment={...stamp,verified:true,planId:'P1',researchCatalogRevision:catalogue.revision,complete:true,tasks:[{assignmentId:'A1',taskId,mentorId,learningGoal:taskId+'-goal',effectId:'hexblitz',required:true,purpose:'principle',researchRevision:8}]};
+s.log.push({who:'dm',text:'Die Magistra erwartet dich in der Werkstatt.'});
+console.log(JSON.stringify({save:s,key:g.lkey(2),installation,assignment,catalogueRevision:catalogue.revision}));
+"""
+fixture=json.loads(subprocess.check_output(['node','-e',source,str(host/'tests/helpers/host.cjs'),str(ports/'catalog.js'),str(ports/'research-index.js'),str(ports/'research-source.js')]))
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(host)))
+thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+origin=f'http://127.0.0.1:{server.server_port}'
+try:
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--no-sandbox'])
+        context=browser.new_context(viewport={'width':390,'height':844},service_workers='block',has_touch=True,is_mobile=True)
+        context.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else route.abort())
+        page=context.new_page()
+        page.add_init_script(script='''(()=>{const f='''+json.dumps(fixture)+''';if(!sessionStorage.getItem('workshop-fixture')){localStorage.setItem(f.key,JSON.stringify(f.save));sessionStorage.setItem('workshop-fixture','1');}})()''')
+        def continue_slot():
+            page.wait_for_function("typeof U!=='undefined'&&!U.loading&&!!U.slots?.[2]?.t")
+            page.evaluate("()=>{const b=document.createElement('button');b.dataset.a='continue';b.dataset.n='2';document.body.appendChild(b);b.click();b.remove();}")
+            page.wait_for_function("U.screen==='game'&&S?.discovery?.records?.length===1")
+        def install():
+            page.evaluate("""async f=>{
+             const bundle=await import('/data/spellcraft-workshop-runtime.mjs');
+             if(bundle.projectCatalog(f.installation).revision!==f.catalogueRevision)throw Error('CATALOGUE_PARITY');
+             const session=Object.freeze({});
+             const cfg={enabled:true,authenticate:async token=>token===session?{actorId:'hero'}:null,
+              authorize:async(base,a)=>({verified:base.discovery.ownerId===a.actorId,ownerId:a.actorId,runId:base.persist.run_id}),
+              readInstallation:async()=>f.installation,readAssignment:async()=>f.assignment,
+              allocateTrial:async(b,t)=>({verified:true,taskId:b.taskId,trial:t,researchCatalogRevision:b.researchCatalogRevision,stage:0,seed:9})};
+             if((await spellcraftInstallWorkshopHost({})).enabled)throw Error('IMPLICIT_ACTIVATION');
+             const api=await spellcraftInstallWorkshopHost(cfg);
+             window.workshop=Object.freeze({call:(method,extra)=>api[method](session,{expectedRunId:S.persist.run_id,expectedSaveRevision:S.persist.revision,...extra})});
+            }""",fixture)
+        page.goto(origin+'/index.html',wait_until='domcontentloaded');continue_slot();install()
+        first=page.evaluate("""async()=>{const before=S.day*1440+S.min;
+         const launch=await workshop.call('openResearch',{requestId:'launch1',discoveryId:'trial',planId:'P1',assignmentId:'A1'});
+         const minutes=S.day*1440+S.min-before;
+         const hint=await workshop.call('helpResearch',{requestId:'help1',attemptId:launch.attemptId,level:1});
+         save();await flush();
+         return {attemptId:launch.attemptId,minutes,help:hint.helpLevel,ledger:S.persist.ledger.length};}""")
+        assert first['minutes']==45 and first['help']==1 and first['ledger']==2,first
+        page.reload(wait_until='domcontentloaded');continue_slot();install()
+        result=page.evaluate("""async first=>{
+         const launch=await workshop.call('openResearch',{requestId:'resume1',discoveryId:'trial',planId:'P1',assignmentId:'A1'});
+         if(launch.attemptId!==first.attemptId||launch.helpLevel!==1||S.persist.ledger.length!==2)throw Error('RELOAD');
+         const r=await workshop.call('completeResearch',{requestId:'answer1',attemptId:launch.attemptId,answer:3});
+         save();await flush();const p=JSON.parse(await loadSave(2));
+         return {success:r.success,xp:p.spellcraft.workshop.research.awards['ELE-006'].xpHundredths,ledger:p.persist.ledger.length,slot:U.slot};
+        }""",first)
+        assert result=={'success':True,'xp':2200,'ledger':3,'slot':2},result
+        context.close();browser.close()
+    print('PASS real mobile native workshop, canonical time/discipline XP/help, slot 2 reload')
+finally:
+    server.shutdown();server.server_close();thread.join()
+    bundle.unlink(missing_ok=True)

@@ -2,7 +2,7 @@
 // Discovery selects accessible tasks. Only the authenticated host resolves each task to a trial.
 const {ok,int,id}=require('../valcrest_spellcraft_work/modular_transaction');
 const {isDeepStrictEqual:same}=require('node:util');
-const {researchEvidence}=require('./host');
+const {researchEvidence}=require('./research-evidence');
 const {revision}=require('./catalog');
 const trials=require('../Valcrest_Research_1.5/electrica/trials');
 function createWorkshop({discovery,authenticate,load,resolveTrial,commitLaunch}){

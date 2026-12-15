@@ -30,6 +30,13 @@ function spellcraftNativeWorkshopPorts(){
  return Object.freeze({game:Object.freeze({S:()=>S,U:()=>U,persistValid,tx,save,SUBJ,KRAFTSCHULE,
   vcWorkshopHere,chronoOpen,kraftOpen,canKraft,advanceWorkshopTime:minutes=>{if(!Number.isSafeInteger(minutes)||minutes<=0||minutes>1440)throw Error('RESEARCH_TIME_RULE');advMin(minutes);}}),openIsolated:spellcraftOpenWorkshopDraft});
 }
+// Explicit local-only installation. The deployment supplies verified assignment and
+// identity ports; nothing is installed merely because this source is loaded.
+async function spellcraftInstallWorkshopHost(config){
+ if(config?.enabled!==true)return Object.freeze({enabled:false});
+ const {createBrowserWorkshop}=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
+ return createBrowserWorkshop({...config,...spellcraftNativeWorkshopPorts()});
+}
 const PH=hr=>hr>=6&&hr<11?0:hr>=11&&hr<17?1:hr>=17&&hr<22?2:3;
 const clock=()=>{const m=Math.round(S.min??420)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const DPOS={hain:[102,92],kronhuegel:[316,95],arkanum:[541,100],gildenring:[313,240],messing:[534,245],hafen:[527,372],gosse:[120,368],tiefe:[320,372],steinbezirk:[118,228],tempel:[428,168]};
