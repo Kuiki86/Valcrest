@@ -898,7 +898,7 @@ function ambient(){let want=sndOn()&&(S.settings||{}).amb!==false&&S.hero&&U.scr
  const t=setInterval(()=>{if(document.hidden)return;tone(pick(cfg[0])*(Math.random()<.3?2:1),cfg[1]/1000*1.6,cfg[2],vol*1.6)},cfg[1]);SND.amb={t,drone:o}}
 
 function srtPickModal(){const ix=U.srt,fam=ix&&ix.origin[H().origin];if(!fam)return'<h2>Story-Rückgrat</h2><p>Für diese Herkunft gibt es keinen Szenenstrang.</p><button data-a="close">Schließen</button>';const qs=[...new Set(ix.fam[fam].map(x=>x.split('-')[0]))];return`<h2>Story-Rückgrat aktivieren</h2><p class="small mute">Wähle das Kapitel, an dem deine bisherige Geschichte gerade steht. Nichts wird übersprungen oder automatisch nachgeholt; frühere Kapitel gelten nur als erzählerischer Hintergrund.</p><div class="opts">${qs.map(q=>`<button class="opt" data-a="srtPick" data-v="${q}"><span>${q} – ${esc(ix.qt[q]||'')}</span></button>`).join('')}</div><button data-a="close">Abbrechen</button>`}
-function chronikModal(){const h=H();const q=S.quests||[];const srtB=(!S.srt||!S.srt.on)&&U.srt&&U.srt.origin[h.origin]?'<button class="sm" data-a="srtOpen">Story-Rückgrat aktivieren (Beta)</button>':S.srt&&S.srt.on?`<p class="small mute">Story-Rückgrat: Szene ${S.srt.cur}</p>`:'';/*E1*/return`<h2>Chronik von ${esc(h.name)}</h2><button class="sm" data-a="recapOpen">Rückblick anzeigen</button> ${srtB}${Object.entries(S.orders||{}).filter(([,o])=>o.st==='offen').length?'<h3>Aufträge</h3>'+Object.entries(S.orders).filter(([,o])=>o.st==='offen').map(([id,o])=>{const it=S.inv.items.find(i=>i.def===o.def&&!(i.gems||[]).length);return`<p class="small">${esc(o.who)}: ${esc(IT[o.def].n)} – ${fm(o.rw)} ${it&&!S.combat?`<button class="sm" data-a="ordGive" data-v="${esc(id)}" data-u="${it.uid}">Abgeben</button>`:''}</p>`}).join(''):''}${srtBoardHtml()}${bestHtml()}${S.exp?`<h3>Was von einem Namen bleibt</h3><p class="small">${EXPSEC.filter(k=>S.exp.sec[k]!=='gesperrt'&&S.exp.sec[k]!=='verfuegbar').map(k=>k+': '+({begonnen:'laufend',abgeschlossen:'abgeschlossen',krieg:'Durch den Bürgerkrieg geschlossen'}[S.exp.sec[k]]||S.exp.sec[k])).join(' · ')||'Noch nichts begonnen.'}</p><button class="sm" data-a="expOpen">Handel und Gitter</button>`:''}<p class="small mute">Tag ${S.day} · Stufe ${h.level} · ${(S.lore||[]).length} Legenden · ${Object.values(h.talents||{}).filter(Boolean).length} Talente</p>
+function chronikModal(){const h=H();const q=S.quests||[];const srtB=(!S.srt||!S.srt.on)&&U.srt&&U.srt.origin[h.origin]?'<button class="sm" data-a="srtOpen">Story-Rückgrat aktivieren (Beta)</button>':S.srt&&S.srt.on?`<p class="small mute">Story-Rückgrat: Szene ${S.srt.cur}</p>`:'';/*E1*/return`<h2>Chronik von ${esc(h.name)}</h2><button class="sm" data-a="recapOpen">Rückblick anzeigen</button> ${srtB}${Object.entries(S.orders||{}).filter(([,o])=>o.st==='offen').length?'<h3>Aufträge</h3>'+Object.entries(S.orders).filter(([,o])=>o.st==='offen').map(([id,o])=>{const it=S.inv.items.find(i=>i.def===o.def&&!(i.gems||[]).length);return`<p class="small">${esc(o.who)}: ${esc(IT[o.def].n)} – ${fm(o.rw)} ${it&&!S.combat?`<button class="sm" data-a="ordGive" data-v="${esc(id)}" data-u="${it.uid}">Abgeben</button>`:''}</p>`}).join(''):''}${srtBoardHtml()}${rc11DiaryBoard()}${bestHtml()}${S.exp?`<h3>Was von einem Namen bleibt</h3><p class="small">${EXPSEC.filter(k=>S.exp.sec[k]!=='gesperrt'&&S.exp.sec[k]!=='verfuegbar').map(k=>k+': '+({begonnen:'laufend',abgeschlossen:'abgeschlossen',krieg:'Durch den Bürgerkrieg geschlossen'}[S.exp.sec[k]]||S.exp.sec[k])).join(' · ')||'Noch nichts begonnen.'}</p><button class="sm" data-a="expOpen">Handel und Gitter</button>`:''}<p class="small mute">Tag ${S.day} · Stufe ${h.level} · ${(S.lore||[]).length} Legenden · ${Object.values(h.talents||{}).filter(Boolean).length} Talente</p>
  ${(S.chapters||[]).length?`<h3>Kapitel</h3><ol class="chron">${S.chapters.map(c=>`<li><b>${esc(c.t)}</b> <span class="mute">ab Tag ${c.day}</span></li>`).join('')}</ol>`:''}${storyChronik()}${(S.jobs||[]).filter(j=>!j.done).length?`<h3>Aufträge</h3>${S.jobs.filter(j=>!j.done).map(j=>`<p class="small" style="margin:0 0 6px"><b>${esc(j.tn)}</b> · ${DIST[j.loc].n} · bis Tag ${j.due}<br><span class="mute">${esc(j.t)}</span></p>`).join('')}`:''}<h3>Wichtige Ereignisse</h3><ol class="chron">${S.memory.slice().reverse().map(x=>`<li class="${/^Rote Probe/.test(x)?'red':''}">${esc(x)}</li>`).join('')||'<li class="mute">Noch nichts Wichtiges.</li>'}</ol>
  ${q.length?`<h3>Missionen</h3>${q.map(x=>`<p class="small" style="margin:0 0 6px"><b>${esc(x.title||x.id)}</b> ${x.done?'✔':''}<br><span class="mute">${esc(x.goal||'')}</span></p>`).join('')}`:''}
  ${(S.lore||[]).length?`<h3>Legenden</h3>${S.lore.slice().reverse().map(l=>`<details><summary>${esc(l.t)} <span class="small mute">Tag ${l.d}</span></summary><p class="small">${esc(l.x)}</p></details>`).join('')}`:''}
@@ -1011,6 +1011,94 @@ function btBoard(c,t,P){const g=c.g,pos=P&&P.cur.pos?P.cur.pos:{h:g.h,cp:g.cp,e:
   return`<button class="bt-tok bt-foe${e.sz>1?' big':''}${t&&e.id===t.id?' tg':''}${inR?' inr':''}" style="${gPos(p[0],p[1],e.sz)};z-index:${10+p[0]+p[1]+(e.sz||1)}" data-a="tgt" data-id="${e.id}" data-max="${e.max}" data-sz="${e.sz||1}" aria-label="${esc(e.name)}, ${hp} von ${e.max} LP, ${dHero(e)} Felder entfernt${t&&e.id===t.id?', Ziel':''}">${img?`<span class="bt-img" style="background-image:url('${img}')"></span>`:`<span class="bt-img bt-ph">${esc(e.name.slice(0,1))}</span>`}<span class="bt-mini" data-hp="${e.id}"><i style="width:${pc*100}%;background:${hpCol(pc)}"></i></span>${e.charging?'<b class="bt-warn-i">⚡</b>':''}<span class="bt-tgt" aria-hidden="true">▼</span></button>`}).join('');
  const por=heroPor(),cpn=COMP()&&pos.cp?`<span class="bt-tok cp" style="${gPos(pos.cp[0],pos.cp[1])};z-index:${10+pos.cp[0]+pos.cp[1]}" id="btCp" aria-label="Begleiter ${esc(COMP().n)}">${avatar(COMP().n,34)}</span>`:'';
  return`<div class="gb foes${C()?.g?.z&&Object.keys(C().g.z).length?' gb-z':''}${atmosphere?' vc-c2-ground c2-ground-'+atmosphere.ground+(atmosphere.dark?' c2-dark':''):''}${weather?.weather?' c2-wx-'+esc(weather.weather):''}" ${atmosphere?`style="--c2-base:${atmosphere.colors[0]};--c2-light:${atmosphere.colors[1]}${atmosphere.ground!=='grass'&&globalThis.ValcrestCombatAssets?.ground?.(atmosphere.ground)?`;--c2-tex:url('${globalThis.ValcrestCombatAssets.ground(atmosphere.ground)}')`:''}"`:''} role="group" aria-label="Kampffeld ${GD.width} mal ${GD.height}">${weather?.weather?`<span class="vc-c2-weather">${esc(WX[weather.weather]?.[0]||"")}</span>`:""}<button class="gb-info" data-a="gLegend" aria-label="Legende: Felder, Hindernisse und Markierungen">i</button>${GD.width!==5||GD.height!==5?`<button class="gb-zoombtn" data-a="gZoom" aria-pressed="${ZO}" aria-label="${ZO?'Ganzes Kampffeld zeigen':'Kampffeld vergrößern'}">${ZO?'⤡':'⤢'}</button>`:''}${ZO?'<div class="gb-scroll">':''}<div class="gb-in"${GD.width!==5||GD.height!==5?` style="--gt-w:${GT.width}%;--gt-h:${GT.height}%;--gt-k:${10/(GD.width+GD.height)}${ZO?`;width:${(globalThis.ValcrestCombatBalance?.arena.zoom.scale||1.6)*100}%`:''}"`:""}><span class="gfloor" aria-hidden="true">${GZF}</span>${tiles}${GZK}${vcC2SpriteLayer(pos.combat2)}${vcC2LightMap(pos.combat2,c.lighting?.dark===true)}${cpn}<span class="bt-tok bt-hero" id="btHero" style="${gPos(hx,hy)};z-index:${10+hx+hy}" aria-label="Du"><span class="bt-por${por&&por.fit?' fit':''}"${por?` style="background-image:url('${por.u}')"`:''}></span></span>${toks}</div>${ZO?'</div>':''}</div>`}
+// IX-C12 aus #39. Nur bereits angezeigte Gesprächszüge, keine DM-Metadaten.
+function rc11DiaryItem(uid){
+ if(typeof uid!=='string'||!uid||['__proto__','constructor','prototype'].includes(uid))return null;
+ return S.inv.items.find(it=>it.uid===uid&&it.def==='IX-C12');
+}
+function rc11DiaryState(uid){
+ const records=S.rc11Narrative?.recorders;
+ const r=records&&Object.hasOwn(records,uid)?records[uid]:null;
+ return Array.isArray(r?.entries)?r:null;
+}
+function rc11DiaryEntries(uid){
+ return (rc11DiaryState(uid)?.entries||[]).filter(x=>typeof x?.id==='string'&&typeof x.npc==='string'&&typeof x.scene==='string');
+}
+function rc11RecordConversation(a,e){
+ const npc=e?.talk;
+ if(!S.rc11Narrative?.recorders||S.combat||!npc||!Object.hasOwn(S.npcs||{},npc)||!a._eid||
+    !['talkStart','talk','free','option','check'].includes(a.kind)||e.warn||e.err||e.live||
+    typeof e.text!=='string'||!e.text.trim())return;
+ for(const it of S.inv.items){
+  if(!it.placed||it.def!=='IX-C12'||!rc11DiaryItem(it.uid))continue;
+  const r=rc11DiaryState(it.uid);
+  if(r?.active!==true||r.entries.some(x=>x?.id===a._eid))continue;
+  r.entries.push({id:a._eid,npc,loc:S.loc,day:S.day,min:S.min,
+   hero:String(a.say||a.text||'').slice(0,2000),scene:e.text.slice(0,8000)});
+  r.entries=r.entries.slice(-100);
+ }
+}
+function rc11DiaryPins(){
+ const pins=S.rc11Narrative?.pinnedEvidence;
+ return Array.isArray(pins)?pins.filter(x=>x&&typeof x.scene==='string'&&typeof x.npc==='string'):[];
+}
+function rc11DiaryChange(uid,id){
+ const it=rc11DiaryItem(uid);
+ if(!it||U.busy||S.pending||S.combat||(!id&&!it.placed))return;
+ const row=id&&rc11DiaryEntries(uid).find(x=>x.id===id);
+ if(id&&!row)return;
+ const pins=rc11DiaryPins(),index=pins.findIndex(x=>x.uid===uid&&x.id===id);
+ if(id&&index<0&&pins.length>=100){toast('Das Beweisbrett ist voll.');return}
+ const res=txUI(id?'rc11Evidence':'rc11Recorder',{uid,id},()=>{
+  const n=S.rc11Narrative??={observations:[]};
+  if(id){
+   if(index<0)pins.push({...row,uid});else pins.splice(index,1);
+   n.pinnedEvidence=pins;
+  }else{
+   const records=n.recorders??={};
+   const r=rc11DiaryState(uid)||{entries:[]};
+   r.active=r.active!==true;
+   records[uid]=r;
+  }
+ });
+ if(res.status!=='ok')return;
+ closeModal();save();render();
+ if(id)rc11DiaryRead(uid);
+ else toast(rc11DiaryState(uid).active?'Aufzeichnung aktiviert.':'Aufzeichnung beendet.');
+}
+function rc11DiaryPanel(it){
+ if(it.def!=='IX-C12'||!rc11DiaryItem(it.uid))return '';
+ const u=esc(it.uid),active=rc11DiaryState(it.uid)?.active===true,count=rc11DiaryEntries(it.uid).length;
+ const status=active?(it.placed?'aktiv':'pausiert'):'aus';
+ return '<p class="small">Gesprächsaufzeichnung '+status+' · '+count+' von 100 Abschnitten</p>'+
+  (it.placed&&!S.combat&&!S.pending?'<button data-a="rc11RecordToggle" data-u="'+u+'">'+(active?'Aufzeichnung beenden':'Aufzeichnung starten')+'</button>':'')+
+  (count?'<button data-a="rc11RecordRead" data-u="'+u+'">Aufzeichnungen lesen</button>':'');
+}
+function rc11DiaryText(x){
+ return '<b>'+esc(x.npc)+'</b><p class="small mute">Tag '+esc(String(x.day))+' · '+esc(String(DIST[x.loc]?.n||x.loc||''))+'</p>'+
+  '<p>'+esc(String(x.hero||''))+'</p><p>'+esc(x.scene)+'</p>';
+}
+function rc11DiaryRead(uid){
+ if(!rc11DiaryItem(uid))return;
+ const pins=rc11DiaryPins();
+ modal('<h2>Gesprächsaufzeichnungen</h2>'+rc11DiaryEntries(uid).reverse().map(x=>{
+  const pinned=pins.some(p=>p.uid===uid&&p.id===x.id);
+  return '<div class="card">'+rc11DiaryText(x)+(S.combat||S.pending?'':'<button data-a="rc11EvidencePin" data-u="'+esc(uid)+'" data-v="'+esc(x.id)+'">'+(pinned?'Vom Beweisbrett lösen':'Ans Beweisbrett heften')+'</button>')+'</div>';
+ }).join('')+'<button data-a="close">Schließen</button>');
+}
+function rc11DiaryUnpin(uid,id){
+ if(!uid||!id||S.combat||S.pending||U.busy)return;
+ const pins=rc11DiaryPins(),next=pins.filter(x=>x.uid!==uid||x.id!==id);
+ if(next.length===pins.length)return;
+ const res=txUI('rc11Unpin',{uid,id},()=>{S.rc11Narrative.pinnedEvidence=next});
+ if(res.status==='ok'){save();render();modal(chronikModal())}
+}
+function rc11DiaryBoard(){
+ const pins=rc11DiaryPins();
+ return pins.length?'<h3>Eigene Gesprächsbelege</h3><p class="small mute">Diese Notizen zählen nicht als bestätigte Questbeweise.</p>'+
+  pins.slice().reverse().map(x=>'<details class="card"><summary>'+esc(x.npc)+'</summary>'+rc11DiaryText(x)+
+   (S.combat||S.pending?'':'<button data-a="rc11Unpin" data-u="'+esc(String(x.uid))+'" data-v="'+esc(String(x.id))+'">Vom Beweisbrett lösen</button>')+'</details>').join(''):'';
+}
 function rc11InventoryInfo(it){const rc=globalThis.VC_RC11;if(!rc||!it.placed||!/^IX-/.test(it.def))return '';const m=M(),f=m.rc11Flags||{},parts=[];if(it.def==='IX-B18'){parts.push('Runenanschlüsse: '+(f.b18Ports||0)+'/4');const recipe=rc.runeFormulas.find(q=>q.id===f.b18Formula);if(recipe&&(S.rc11RuneKnowledge||[]).includes(recipe.id))parts.push('Aktive Formel: '+recipe.name);else if(recipe)parts.push('Unbekannte Resonanz');parts.push('Entdeckte Formeln: '+(S.rc11RuneKnowledge||[]).length+'/12');}if(it.def==='IX-D01'||it.def==='IX-B03'||/^IX-A/.test(it.def)){const n=m.rc11Network;if(n&&(it.def==='IX-D01'||it.def==='IX-B03'||n.modules.includes(it.uid)))parts.push('Hextech-Netz: '+n.modules.length+' Module · '+(n.closed?'geschlossen':'offen'));const q=rc.hexSupport(m.rc11HexItems||[],it.uid);if(q.overload)parts.push('Überlastung: +'+q.overload+' %');if(q.zero)parts.push('Nullpunktanschluss aktiv');}if(it.def==='IX-B19'){parts.push('Edelsteinelemente: '+(f.b19Elements||0));if(m.rc11GemElements?.size)parts.push('Kristallresonanz +15 %: '+[...m.rc11GemElements].map(e=>EL[e]?.[0]||e).join(', '));}if(it.def==='IX-B23')parts.push('Immun gegen Dunkelheitsabzüge beim Zaubern');if(it.def==='IX-B04')parts.push('Arkanfokusbonus: '+(f.b04SpellPct||0)+' %');return parts.length?`<div class="small mute" style="margin:6px 0">${parts.map(esc).join(' · ')}</div>`:'';}
 function rc11ArtifactPlan(id,x,y){const rc=globalThis.VC_RC11,c=C(),h=H();if(!rc||!c)return null;const nearby=c.en.filter(e=>e.hp>0&&dHero(e)<=1);const it=S.inv.items.find(i=>i.placed&&i.def==='IX-'+id);return rc.artifactActionPlan(id,{active:!!it,used:id==='C20'?false:!!c['rc11Artifact'+id],mana:h.mana,legal:id==='C06'?Number.isInteger(x)&&Number.isInteger(y)&&inG(x,y):id==='C17'?nearby.length>0:id==='C16'?!!target():true,souls:it?.rc11Souls||0,full:!!M().rc11Flags?.d03Full,wind:rc11Neighbors('C06').some(i=>i.def==='runenstein'&&itemEl(i)==='wind')});}
 function rc11ArtifactUse(id,x,y){const p=rc11ArtifactPlan(id,x,y);if(!p)return false;const c=C(),h=H(),rc=globalThis.VC_RC11;h.mana-=p.cost;if(id!=='C20')c['rc11Artifact'+id]=true;
