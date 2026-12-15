@@ -59,6 +59,7 @@ if [[ -f "$base/../discovery/registry.mjs" ]]; then
  if [[ -f "$host/tests/helpers/host.cjs" ]]; then
   node "$base/ports/discovery.contract.mjs" "$base/../discovery" "$host"
   node "$base/ports/native-persistent.contract.mjs" "$base/../discovery" "$host"
+  if [[ -n "${CHROME:-}" ]]; then python3 "$base/ports/native-arena-browser.contract.py" "$host"; fi
  else
   node "$base/ports/discovery.contract.mjs" "$base/../discovery"
  fi

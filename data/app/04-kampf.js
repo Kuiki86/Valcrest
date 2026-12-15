@@ -73,7 +73,20 @@ function gStepAway(e){const c=C(),[hx,hy]=c.g.h;let bestP=null,bd=dHero(e);for(c
 // The arena-only host is opt-in while the rest of the personal-cast host
 // is not qualified. This marker is not a spell grant or coverage attestation.
 // Existing untagged games keep the exact original path and incur no clones.
-function spellcraftArenaInstalled(){return S.spellcraft?.nativeArenaHostVersion===1;}
+function spellcraftArenaInstalled(){return S?.spellcraft?.nativeArenaHostVersion===1;}
+// Refuse a denied delayed action while its native source is still present,
+// before any cost, damage, queue shift or round counter is changed.
+function spellcraftDeferredPreflight(row){
+ if(!spellcraftArenaInstalled()||!row?.spellcraftOrigin)return;
+ const port=globalThis.ValcrestSpellcraftNativeEffects;
+ if(!port)throw Error("NATIVE_EFFECT_HOST_REQUIRED");
+ port.assertDeferredContinuationAllowed(S,row.spellcraftOrigin.instanceId);
+}
+function spellcraftTurnPreflight(c){
+ if(!spellcraftArenaInstalled()||!c)return;
+ for(const store of ['persist','queue','traps'])for(const row of c[store]||[])
+  if(store!=='persist'||row.left>0)spellcraftDeferredPreflight(row);
+}
 function spellcraftArenaCommit(c,r,action){
  if(spellcraftArenaInstalled()&&(c.spellcraftArena!==undefined||c.spellcraftArenaGuards!==undefined)){
   const port=globalThis.ValcrestSpellcraftNativeEffects;
@@ -319,7 +332,7 @@ function cast0(sp,charged,mult=1,queued=false){sfx('spell');if(!queued&&!U.sim)s
  if(co.heavy)for(const e of alive())if((!direct||reached.has(e))&&e.cond.slowed&&e.charging&&Math.random()<.5){e.charging=0;clog(`${e.name} wird bleischwer zu Boden gedrückt – der Kraftangriff erstickt.`)}
  if(co.implode)for(const e of alive())if((!direct||reached.has(e))&&e.charging){e.charging=0;clog(`Die Implosion reißt ${e.name} aus dem Aufladen!`)}}
 
-function tickPersist(pz){if(pz.raw){const al=alive();pz.left--;if(!al.length)return;const r=pz.raw;const roll=()=>dice(r.d[0],r.d[1])+(r.b||0);if(pz.mode==='all')for(const e of al)hitEnemy(e,roll(),r.el,{src:r.name,cond:r.cond});else if(pz.mode==='hunt'){const e=al.slice().sort((a,b)=>a.hp-b.hp)[0];hitEnemy(e,roll(),r.el,{src:r.name+' jagt '+e.name})}else{const t=target()||al[0];hitEnemy(t,roll(),r.el,{src:r.name})}return}
+function tickPersist(pz){spellcraftDeferredPreflight(pz);if(pz.raw){const al=alive();pz.left--;if(!al.length)return;const r=pz.raw;const roll=()=>dice(r.d[0],r.d[1])+(r.b||0);if(pz.mode==='all')for(const e of al)hitEnemy(e,roll(),r.el,{src:r.name,cond:r.cond});else if(pz.mode==='hunt'){const e=al.slice().sort((a,b)=>a.hp-b.hp)[0];hitEnemy(e,roll(),r.el,{src:r.name+' jagt '+e.name})}else{const t=target()||al[0];hitEnemy(t,roll(),r.el,{src:r.name})}return}
  const co=CORES[pz.sp.core],st=spellStats(pz.sp),m=M(),al=alive();pz.left--;if(!al.length)return;const roll=()=>dice(st.d,st.s)+m.spellDmg;const fn=FORMS[pz.sp.form].n.split(' ')[0];const opt={cond:co.cond,src:pz.sp.name+' ('+fn+')',tr:pz.sp.traits||[],bind:(pz.sp.runes||[]).includes('bindung')};
  if(pz.mode==='all')for(const e of al)hitEnemy(e,roll()*pz.pw,co.el,opt);
  else if(pz.mode==='hunt'){const e=al.slice().sort((a,b)=>a.hp-b.hp)[0];hitEnemy(e,roll()*pz.pw,co.el,{...opt,src:opt.src+' jagt '+e.name})}
@@ -373,7 +386,7 @@ function useAbility(){const c=C(),h=H(),sn=subName();if(!c||!sn||c.used)return;c
    case'runenfalle':c.traps.push({raw:{d:[3,8],el:'arkan',name:'Runenfalle'}},{raw:{d:[3,8],el:'arkan',name:'Runenfalle'}});break;
    case'geschuetz':c.persist=c.persist||[];const gt={raw:{d:[2,8],b:0,el:'blitz',name:'Geschützturm'},left:3,mode:'target'};c.persist.push(gt);tickPersist(gt);break}
   return true})}
-function heroAct(fn){const c=C();if(!c||U.busy||U.play)return;U.cmenu=null;const sim=U.sim;const bridge=globalThis.ValcrestCombatBridge;const cbefore=bridge?.snapshot(c,H());let observed=false;const observeCombat2=()=>{if(observed||!bridge||!cbefore)return;observed=true;try{bridge.observe(c,cbefore,H())}catch(e){console.warn("Combat2 observation",e)}};const s0=sim?null:cSnap();if(!sim)U.rec=[];let r;try{r=fn()}catch(err){U.rec=null;throw err}
+function heroAct(fn){const c=C();if(!c||U.busy||U.play)return;spellcraftTurnPreflight(c);U.cmenu=null;const sim=U.sim;const bridge=globalThis.ValcrestCombatBridge;const cbefore=bridge?.snapshot(c,H());let observed=false;const observeCombat2=()=>{if(observed||!bridge||!cbefore)return;observed=true;try{bridge.observe(c,cbefore,H())}catch(e){console.warn("Combat2 observation",e)}};const s0=sim?null:cSnap();if(!sim)U.rec=[];let r;try{r=fn()}catch(err){U.rec=null;throw err}
  const take=()=>{observeCombat2();const x=U.rec||[];U.rec=null;return x};
  if(r===false){take();render();return}
  if(!S.combat){take();save();render();return}
@@ -386,7 +399,7 @@ function heroAct(fn){const c=C();if(!c||U.busy||U.play)return;U.cmenu=null;const
  enemyTurn();if(over()){finish();return}
  heroTurnStart();if(over()){finish();return}
  if(!play(null)){save();render()}}
-function heroTurnStart(){const c=C(),h=H();c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){delete h.hc.slowed;delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
+function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){delete h.hc.slowed;delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
  for(const k of['burning','poisoned','bleeding'])if(h.hc[k]){const n=dice(1,k==='burning'?6:4);h.hp-=n;clog(`Du leidest unter ${COND[k]}: ${n} Schaden.`);h.hc[k]--;if(!h.hc[k])delete h.hc[k]}
  gCombat2Exposure();gCombat2Tick();if(h.hp<=0)return;
  {const m=M();if(m.regen&&h.hp>0){healHero(m.regen)}if(m.manaRegen)h.mana=Math.min(maxMana(),h.mana+m.manaRegen)}fireProcs('turn');e2('turn',{});
@@ -394,7 +407,7 @@ function heroTurnStart(){const c=C(),h=H();c.moved0=!!c.moved;for(const it of S.
  const q=c.queue;c.queue=[];for(const x of q){clog(`${x.label}: ${x.sp.name} entfaltet sich erneut.`);U.qSnap=x.snap||{pct:0,flat:0,dice:0,cpp:0};try{cast(x.sp,0,x.mult,true)}finally{U.qSnap=null}}
  if(h.hc.stunned&&h.hp>0){delete h.hc.stunned;clog('Du bist betäubt und verlierst deinen Zug.');if(!endCheck()){enemyTurn();if(!endCheck())heroTurnStart()}}}
 function rc11StormTick(){const c=C();if(!c?.rc11Storm)return false;const z=c.rc11Storm;for(const e of alive().filter(e=>eCells(e).some(([x,y])=>x===z.x&&y===z.y)))e2x(e,dice(1,4),'blitz','Gewitterzone');if(--z.left<=0)delete c.rc11Storm;return true;}
-function enemyTurn(){const c=C(),h=H(),m=M();gEnsure();const echoes=c.rc11Echoes||[];c.rc11Echoes=[];for(const q of echoes){const e=c.en.find(e=>e.id===q.id&&e.hp>0);if(e){const n=Math.min(e.hp,q.n);e.hp-=n;clog('Zeitecho: '+n+' Schaden an '+e.name);}}compAct();wardTick();gWetTick();rc11StormTick();
+function enemyTurn(){const c=C(),h=H();spellcraftTurnPreflight(c);const m=M();gEnsure();const echoes=c.rc11Echoes||[];c.rc11Echoes=[];for(const q of echoes){const e=c.en.find(e=>e.id===q.id&&e.hp>0);if(e){const n=Math.min(e.hp,q.n);e.hp-=n;clog('Zeitecho: '+n+' Schaden an '+e.name);}}compAct();wardTick();gWetTick();rc11StormTick();
  for(const e of c.en){if(e.hp<=0||h.hp<=0)continue;const rc11Oath=!!e.rc11OathFear;delete e.rc11OathFear;
   /*P2h*/for(const k of(e._dec||[])){if(!(k in e.cond)||k==='frozen'||k==='stunned'||k==='diseased')continue;e.cond[k]--;if(e.cond[k]<=0){delete e.cond[k];if(k==='burning')delete e.rc11OwnBurn;}}
   for(const k of['burning','poisoned','bleeding'])if(e.cond[k]){let n=Math.round(dice(1,k==='burning'?6:4)*(1+((m.dot||{})[k]||0)/100))+e2v('dotAdd',{k,e,own:1});if(k==='burning'&&e.rc11OwnBurn&&!c.rc11A15&&globalThis.VC_RC11?.activeArmor(S.inv.items,'A15')){c.rc11A15=true;n+=2;clog('Glutkompressor: +2 Brennend-Schaden.');}e.hp=Math.max(0,e.hp-n);e2('dotTick',{k,e,own:1});clog(`${e.name} leidet unter ${COND[k]}: ${n}.${e.hp<=0?' '+e.name+' fällt!':''}`)}
@@ -408,8 +421,8 @@ function enemyTurn(){const c=C(),h=H(),m=M();gEnsure();const echoes=c.rc11Echoes
   if(e.cond.bleeding){e.hp=Math.max(0,e.hp-1);clog(`${e.name} blutet bei der Bewegung (1).`);if(e.hp<=0)continue}
   if(e.mon&&monAct(e))continue;if(e.krampus&&krampusAct(e))continue;if(e.sh&&shAct(e))continue;if(bossAct(e))continue;
   if(roleAct(e))continue;
-  if(c.traps.length&&c.traps[0].raw){const tr=c.traps.shift();clog(`Falle! ${tr.raw.name} schnappt zu.`);hitEnemy(e,dice(tr.raw.d[0],tr.raw.d[1]),tr.raw.el,{src:tr.raw.name});if(e.hp<=0)continue}
-  if(c.traps.length){const tr=c.traps.shift();clog(`Falle! ${tr.sp.name} schnappt zu.`);const co=CORES[tr.sp.core];hitEnemy(e,(dice(spellStats(tr.sp).d,co.dc[1])+m.spellDmg)*tr.pw,co.el,{cond:co.cond,src:tr.sp.name});if(e.hp<=0)continue}
+  if(c.traps.length&&c.traps[0].raw){spellcraftDeferredPreflight(c.traps[0]);const tr=c.traps.shift();clog(`Falle! ${tr.raw.name} schnappt zu.`);hitEnemy(e,dice(tr.raw.d[0],tr.raw.d[1]),tr.raw.el,{src:tr.raw.name});if(e.hp<=0)continue}
+  if(c.traps.length){spellcraftDeferredPreflight(c.traps[0]);const tr=c.traps.shift();clog(`Falle! ${tr.sp.name} schnappt zu.`);const co=CORES[tr.sp.core];hitEnemy(e,(dice(spellStats(tr.sp).d,co.dc[1])+m.spellDmg)*tr.pw,co.el,{cond:co.cond,src:tr.sp.name});if(e.hp<=0)continue}
   if(c.levR>c.round&&!e.ranged&&(e.tier==='normal'||Math.random()<.5)){clog(`${e.name} kommt nicht an dich heran – du schwebst außer Reichweite.`);continue}
   if(c.deflR>c.round&&!e.charging&&(e.ranged||Math.random()<.3)){const o=alive().find(x=>x.id!==e.id)||e;const n=dice(e.dmg[0],e.dmg[1])+e.db;clog(`Umlenkfeld: ${e.name}s Angriff wird abgelenkt${o===e?' und prallt zurück':' auf '+o.name}!`);hitEnemy(o,n,'phys',{src:'Umlenkfeld'});continue}
   if(gCombat2EnemyTactic(e))continue;

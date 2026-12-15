@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','heroCond','heroCleanse','maybeInjure','injTick','gCombat2Reaction','gCombat2Tick','eCells','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroAct','heroTurnStart','enemyTurn','heroCond','heroCleanse','maybeInjure','injTick','gCombat2Reaction','gCombat2Tick','eCells','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -1261,4 +1261,26 @@ test('installed arena host preserves real existing save and reload lifecycle for
  A.equal(restored.C().spellcraftArena.length,0);
  A.deepEqual([...data.keys()].sort(),[...initial.keys()].sort());
  for(const [k,v] of initial)if(k!==n.lkey(2))A.equal(data.get(k),v);
+});
+
+test('installed host preflights a denied native persistent source before action, enemy turn or round mutations',()=>{
+ const x=arenaFixture(),{s,c,g}=x;
+ s.spellcraft.nativeArenaHostVersion=1;s.spellcraft.experimental.trial.revocation={critical:true,paused:true};
+ const before=cp(s);let ran=false;
+ for(const f of [()=>g.heroAct(()=>{ran=true;g.H().mana--;return true;}),()=>g.heroTurnStart(),()=>g.enemyTurn(),()=>g.tickPersist(c.persist[1])]){
+  A.throws(f,/PERSONAL_ACCESS_REVOKED/);A.deepEqual(s,before);
+ }
+ A.equal(ran,false);
+});
+test('installed host preflight rejects denied queue and trap before original arrays are consumed',()=>{
+ for(const store of ['queue','traps']){
+  const x=arenaFixture(),{s,c,g}=x;const sp=cp(c.persist[1].sp);
+  delete c.persist[1].spellcraftOrigin;const before=cp(s);
+  c[store].push(store==='queue'?{sp,mult:.5,label:'Echo'}:{sp,pw:1});
+  port.bindCastAppended(before,s,scope,'pending-'+store);
+  s.spellcraft.nativeArenaHostVersion=1;s.spellcraft.experimental.trial.revocation={critical:true,paused:true};
+  const snapshot=cp(s);
+  A.throws(()=>store==='queue'?g.heroTurnStart():g.enemyTurn(),/PERSONAL_ACCESS_REVOKED/);
+  A.deepEqual(s,snapshot);
+ }
 });
