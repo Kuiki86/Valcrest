@@ -1,5 +1,5 @@
 {
-  "status": "W18.7b.1: geprüfte Rastervorschau teilweise vorhanden; keine finale Grafik-/Spielabnahme. Statische Reserve separat.",
+  "status": "W18.7b.2: 64 Aspekte, 10 Feldtypen, 8 Disziplinen, 6 Effekte in der lokalen Rastervorschau. Hintergründe und Instrumente offen.",
   "counts": {
     "lab-instrument-kit": 123,
     "aspect": 64,
@@ -1626,56 +1626,61 @@
       "id": "n2-aspect-ARC2",
       "kind": "aspect",
       "label": "Taktsiegel",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ARC2"
     },
     {
       "id": "n2-aspect-ARC3",
       "kind": "aspect",
       "label": "Wellenschritt",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ARC3"
     },
     {
       "id": "n2-aspect-ARC4",
       "kind": "aspect",
       "label": "Sphärenversatz",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ARC4"
     },
     {
       "id": "n2-aspect-ARC5",
       "kind": "aspect",
       "label": "Inkursion",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ARC5"
     },
     {
       "id": "n2-aspect-ARC6",
       "kind": "aspect",
       "label": "Potenz",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ARC6"
     },
     {
       "id": "n2-aspect-ARC7",
@@ -1694,12 +1699,13 @@
       "id": "n2-aspect-ARC8",
       "kind": "aspect",
       "label": "Dämpfung",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ARC8"
     },
     {
       "id": "n2-aspect-MEC1",
@@ -1809,45 +1815,49 @@
       "id": "n2-aspect-ELE1",
       "kind": "aspect",
       "label": "Ätherladung",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ELE1"
     },
     {
       "id": "n2-aspect-ELE2",
       "kind": "aspect",
       "label": "Ätherfluss",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ELE2"
     },
     {
       "id": "n2-aspect-ELE3",
       "kind": "aspect",
       "label": "Sphärendruck",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ELE3"
     },
     {
       "id": "n2-aspect-ELE4",
       "kind": "aspect",
       "label": "Inhibition",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ELE4"
     },
     {
       "id": "n2-aspect-ELE5",
@@ -1866,23 +1876,25 @@
       "id": "n2-aspect-ELE6",
       "kind": "aspect",
       "label": "Polaritätsfeld",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ELE6"
     },
     {
       "id": "n2-aspect-ELE7",
       "kind": "aspect",
       "label": "Sphäreninduktion",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ELE7"
     },
     {
       "id": "n2-aspect-ELE8",
@@ -1901,34 +1913,37 @@
       "id": "n2-aspect-OPT1",
       "kind": "aspect",
       "label": "Licht",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-OPT1"
     },
     {
       "id": "n2-aspect-OPT2",
       "kind": "aspect",
       "label": "Reflexion",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-OPT2"
     },
     {
       "id": "n2-aspect-OPT3",
       "kind": "aspect",
       "label": "Brechung",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-OPT3"
     },
     {
       "id": "n2-aspect-OPT4",
@@ -1947,45 +1962,49 @@
       "id": "n2-aspect-OPT5",
       "kind": "aspect",
       "label": "Spektrum",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-OPT5"
     },
     {
       "id": "n2-aspect-OPT6",
       "kind": "aspect",
       "label": "Brennpunkt",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-OPT6"
     },
     {
       "id": "n2-aspect-OPT7",
       "kind": "aspect",
       "label": "Bild",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-OPT7"
     },
     {
       "id": "n2-aspect-OPT8",
       "kind": "aspect",
       "label": "Schatten",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-OPT8"
     },
     {
       "id": "n2-aspect-ALC1",
@@ -2407,111 +2426,121 @@
       "id": "n2-field-source",
       "kind": "field",
       "label": "Ursiegel",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-field-source"
     },
     {
       "id": "n2-field-target",
       "kind": "field",
       "label": "Zielsiegel",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-field-target"
     },
     {
       "id": "n2-field-free",
       "kind": "field",
       "label": "Leertafel",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-field-free"
     },
     {
       "id": "n2-field-blocked",
       "kind": "field",
       "label": "Versiegelter Stein",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-field-blocked"
     },
     {
       "id": "n2-field-fixed",
       "kind": "field",
       "label": "Gebundene Tafel",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-field-fixed"
     },
     {
       "id": "n2-field-filter",
       "kind": "field",
       "label": "Fachschleuse",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-field-filter"
     },
     {
       "id": "n2-field-bridge",
       "kind": "field",
       "label": "Wegetafel",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-field-bridge"
     },
     {
       "id": "n2-field-anchor",
       "kind": "field",
       "label": "Stabilitätsanker",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-field-anchor"
     },
     {
       "id": "n2-field-fault",
       "kind": "field",
       "label": "Fehltafel",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-field-fault"
     },
     {
       "id": "n2-field-junction",
       "kind": "field",
       "label": "Knotensiegel",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-field-junction"
     },
     {
       "id": "n2-discipline-ARC",
@@ -2621,67 +2650,73 @@
       "id": "n2-effect-0",
       "kind": "effect",
       "label": "Beziehung",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "512×128",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-effect-0"
     },
     {
       "id": "n2-effect-1",
       "kind": "effect",
       "label": "Kausalpfeil",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "512×128",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-effect-1"
     },
     {
       "id": "n2-effect-2",
       "kind": "effect",
       "label": "Aktiver Pfad",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "512×128",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-effect-2"
     },
     {
       "id": "n2-effect-3",
       "kind": "effect",
       "label": "Unbekannte Kante",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "512×128",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-effect-3"
     },
     {
       "id": "n2-effect-4",
       "kind": "effect",
       "label": "Konflikt",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "512×128",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-effect-4"
     },
     {
       "id": "n2-effect-5",
       "kind": "effect",
       "label": "Hervorhebung",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "512×128",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-effect-5"
     },
     {
       "id": "n2-background-ARC",

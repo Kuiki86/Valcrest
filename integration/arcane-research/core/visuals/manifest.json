@@ -1,5 +1,5 @@
 {
-  "revision": "W18.7b.1",
+  "revision": "W18.7b.2",
   "tileSize": 256,
   "atlas": {
     "aspects-arc-mec.webp": {
@@ -25,6 +25,10 @@
     "reserve.webp": {
       "width": 1024,
       "height": 2048
+    },
+    "fields.webp": {
+      "width": 1280,
+      "height": 512
     }
   },
   "assets": {
@@ -962,6 +966,325 @@
       "x": 768,
       "y": 1792,
       "size": 256
+    },
+    "n2-aspect-ARC2": {
+      "id": "n2-aspect-ARC2",
+      "kind": "aspect",
+      "source": "S15",
+      "sourceCell": 1,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-arc-mec.webp",
+      "x": 256,
+      "y": 0,
+      "size": 256
+    },
+    "n2-aspect-ARC3": {
+      "id": "n2-aspect-ARC3",
+      "kind": "aspect",
+      "source": "S15",
+      "sourceCell": 2,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-arc-mec.webp",
+      "x": 512,
+      "y": 0,
+      "size": 256
+    },
+    "n2-aspect-ARC4": {
+      "id": "n2-aspect-ARC4",
+      "kind": "aspect",
+      "source": "S14",
+      "sourceCell": 3,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-arc-mec.webp",
+      "x": 768,
+      "y": 0,
+      "size": 256
+    },
+    "n2-aspect-ARC5": {
+      "id": "n2-aspect-ARC5",
+      "kind": "aspect",
+      "source": "S14",
+      "sourceCell": 4,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-arc-mec.webp",
+      "x": 0,
+      "y": 256,
+      "size": 256
+    },
+    "n2-aspect-ARC6": {
+      "id": "n2-aspect-ARC6",
+      "kind": "aspect",
+      "source": "S14",
+      "sourceCell": 5,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-arc-mec.webp",
+      "x": 256,
+      "y": 256,
+      "size": 256
+    },
+    "n2-aspect-ARC8": {
+      "id": "n2-aspect-ARC8",
+      "kind": "aspect",
+      "source": "S14",
+      "sourceCell": 6,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-arc-mec.webp",
+      "x": 768,
+      "y": 256,
+      "size": 256
+    },
+    "n2-aspect-ELE1": {
+      "id": "n2-aspect-ELE1",
+      "kind": "aspect",
+      "source": "S14",
+      "sourceCell": 7,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 0,
+      "y": 0,
+      "size": 256
+    },
+    "n2-aspect-ELE2": {
+      "id": "n2-aspect-ELE2",
+      "kind": "aspect",
+      "source": "S14",
+      "sourceCell": 8,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 256,
+      "y": 0,
+      "size": 256
+    },
+    "n2-aspect-ELE3": {
+      "id": "n2-aspect-ELE3",
+      "kind": "aspect",
+      "source": "S14",
+      "sourceCell": 9,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 512,
+      "y": 0,
+      "size": 256
+    },
+    "n2-aspect-ELE4": {
+      "id": "n2-aspect-ELE4",
+      "kind": "aspect",
+      "source": "S14",
+      "sourceCell": 10,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 768,
+      "y": 0,
+      "size": 256
+    },
+    "n2-aspect-ELE6": {
+      "id": "n2-aspect-ELE6",
+      "kind": "aspect",
+      "source": "S14",
+      "sourceCell": 11,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 256,
+      "y": 256,
+      "size": 256
+    },
+    "n2-aspect-ELE7": {
+      "id": "n2-aspect-ELE7",
+      "kind": "aspect",
+      "source": "S14",
+      "sourceCell": 12,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 512,
+      "y": 256,
+      "size": 256
+    },
+    "n2-aspect-OPT1": {
+      "id": "n2-aspect-OPT1",
+      "kind": "aspect",
+      "source": "S14",
+      "sourceCell": 13,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 0,
+      "y": 512,
+      "size": 256
+    },
+    "n2-aspect-OPT2": {
+      "id": "n2-aspect-OPT2",
+      "kind": "aspect",
+      "source": "S15",
+      "sourceCell": 3,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 256,
+      "y": 512,
+      "size": 256
+    },
+    "n2-aspect-OPT3": {
+      "id": "n2-aspect-OPT3",
+      "kind": "aspect",
+      "source": "S14",
+      "sourceCell": 15,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 512,
+      "y": 512,
+      "size": 256
+    },
+    "n2-aspect-OPT5": {
+      "id": "n2-aspect-OPT5",
+      "kind": "aspect",
+      "source": "S15",
+      "sourceCell": 4,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 0,
+      "y": 768,
+      "size": 256
+    },
+    "n2-aspect-OPT6": {
+      "id": "n2-aspect-OPT6",
+      "kind": "aspect",
+      "source": "S16",
+      "sourceCell": 1,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 256,
+      "y": 768,
+      "size": 256
+    },
+    "n2-aspect-OPT7": {
+      "id": "n2-aspect-OPT7",
+      "kind": "aspect",
+      "source": "S16",
+      "sourceCell": 2,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 512,
+      "y": 768,
+      "size": 256
+    },
+    "n2-aspect-OPT8": {
+      "id": "n2-aspect-OPT8",
+      "kind": "aspect",
+      "source": "S16",
+      "sourceCell": 3,
+      "note": "Symbolisches Motiv; kein Messmodell.",
+      "atlas": "aspects-ele-opt.webp",
+      "x": 768,
+      "y": 768,
+      "size": 256
+    },
+    "n2-field-source": {
+      "id": "n2-field-source",
+      "kind": "field",
+      "source": "S17",
+      "sourceCell": 1,
+      "note": "Freigegebene Hexfeldgrafik, Alpha und Ketten erhalten.",
+      "atlas": "fields.webp",
+      "x": 0,
+      "y": 0,
+      "size": 256
+    },
+    "n2-field-target": {
+      "id": "n2-field-target",
+      "kind": "field",
+      "source": "S17",
+      "sourceCell": 2,
+      "note": "Freigegebene Hexfeldgrafik, Alpha und Ketten erhalten.",
+      "atlas": "fields.webp",
+      "x": 256,
+      "y": 0,
+      "size": 256
+    },
+    "n2-field-free": {
+      "id": "n2-field-free",
+      "kind": "field",
+      "source": "S17",
+      "sourceCell": 3,
+      "note": "Freigegebene Hexfeldgrafik, Alpha und Ketten erhalten.",
+      "atlas": "fields.webp",
+      "x": 512,
+      "y": 0,
+      "size": 256
+    },
+    "n2-field-blocked": {
+      "id": "n2-field-blocked",
+      "kind": "field",
+      "source": "S17",
+      "sourceCell": 4,
+      "note": "Freigegebene Hexfeldgrafik, Alpha und Ketten erhalten.",
+      "atlas": "fields.webp",
+      "x": 768,
+      "y": 0,
+      "size": 256
+    },
+    "n2-field-fixed": {
+      "id": "n2-field-fixed",
+      "kind": "field",
+      "source": "S17",
+      "sourceCell": 5,
+      "note": "Freigegebene Hexfeldgrafik, Alpha und Ketten erhalten.",
+      "atlas": "fields.webp",
+      "x": 1024,
+      "y": 0,
+      "size": 256
+    },
+    "n2-field-filter": {
+      "id": "n2-field-filter",
+      "kind": "field",
+      "source": "S17",
+      "sourceCell": 6,
+      "note": "Freigegebene Hexfeldgrafik, Alpha und Ketten erhalten.",
+      "atlas": "fields.webp",
+      "x": 0,
+      "y": 256,
+      "size": 256
+    },
+    "n2-field-bridge": {
+      "id": "n2-field-bridge",
+      "kind": "field",
+      "source": "S17",
+      "sourceCell": 7,
+      "note": "Freigegebene Hexfeldgrafik, Alpha und Ketten erhalten.",
+      "atlas": "fields.webp",
+      "x": 256,
+      "y": 256,
+      "size": 256
+    },
+    "n2-field-anchor": {
+      "id": "n2-field-anchor",
+      "kind": "field",
+      "source": "S17",
+      "sourceCell": 8,
+      "note": "Freigegebene Hexfeldgrafik, Alpha und Ketten erhalten.",
+      "atlas": "fields.webp",
+      "x": 512,
+      "y": 256,
+      "size": 256
+    },
+    "n2-field-fault": {
+      "id": "n2-field-fault",
+      "kind": "field",
+      "source": "S17",
+      "sourceCell": 9,
+      "note": "Freigegebene Hexfeldgrafik, Alpha und Ketten erhalten.",
+      "atlas": "fields.webp",
+      "x": 768,
+      "y": 256,
+      "size": 256
+    },
+    "n2-field-junction": {
+      "id": "n2-field-junction",
+      "kind": "field",
+      "source": "S17",
+      "sourceCell": 10,
+      "note": "Freigegebene Hexfeldgrafik, Alpha und Ketten erhalten.",
+      "atlas": "fields.webp",
+      "x": 1024,
+      "y": 256,
+      "size": 256
     }
   },
   "sources": {
@@ -1016,6 +1339,120 @@
     "C03": {
       "filename": "a_detailed_highly_detailed_fantasy_steampunk_arc.png",
       "sha256": "e2390bc258384f0bdce0b9e29b7ea553d51f58dc45c710e6e7ac525b70dc425c"
+    },
+    "S14": {
+      "filename": "imagegen.png",
+      "sha256": "0a9ce3af4a0b60243a51ade6ec8fc90aae918bbfeca598ed34035a831416342f"
+    },
+    "S15": {
+      "filename": "a_crisp_high_detail_digital_fantasy_style_illustr.png",
+      "sha256": "d915886905f25783b82ac6b48fe40c70c0fe5203f85980179b7f238790488e74"
+    },
+    "S16": {
+      "filename": "optik_ikonenatlas_brennpunkt_bild_schatten.png",
+      "sha256": "69ef3a2a9d5835c68de96c306624b9b0bbc3f446bc53891a76337f9789c61eb1"
+    },
+    "S17": {
+      "filename": "a_highly_detailed_fantasy_ui_asset_sheet_on_a_tra.png",
+      "sha256": "a3e6fca01dbb92aad8a959c013b87ca3f4b46f414ebe7b8c814257f847fe9fba"
+    }
+  },
+  "effects": {
+    "n2-effect-0": {
+      "id": "n2-effect-0",
+      "label": "Beziehung",
+      "file": "n2-effect-0.webp",
+      "direction": "opposed",
+      "sourceSha256": "81a56dff5ce0cce525e4ede643e38e83f9d73bc6de7566723a7414747c345544",
+      "width": 2048,
+      "height": 384,
+      "frameWidth": 256,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 20,
+      "loop": true
+    },
+    "n2-effect-1": {
+      "id": "n2-effect-1",
+      "label": "Kausalpfeil",
+      "file": "n2-effect-1.webp",
+      "direction": "left-to-right",
+      "sourceSha256": "83a4a2b9f8cb02f4b099eeb3869626ab143cf73e807a06249dbd88b2e74fbe32",
+      "width": 2048,
+      "height": 384,
+      "frameWidth": 256,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 20,
+      "loop": true
+    },
+    "n2-effect-2": {
+      "id": "n2-effect-2",
+      "label": "Aktiver Pfad",
+      "file": "n2-effect-2.webp",
+      "direction": "left-to-right",
+      "sourceSha256": "8248ec22a4c4fa9754b564dd5f20c091567798bc91ec25f1b9638ccd0f56b976",
+      "width": 2048,
+      "height": 384,
+      "frameWidth": 256,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 20,
+      "loop": true
+    },
+    "n2-effect-3": {
+      "id": "n2-effect-3",
+      "label": "Unbekannte Kante",
+      "file": "n2-effect-3.webp",
+      "direction": "opposed",
+      "sourceSha256": "40299787c244d2ad3ce0aec2be111f147c12610203ef5f60dd5f1c4beef1ca76",
+      "width": 2048,
+      "height": 384,
+      "frameWidth": 256,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 20,
+      "loop": true
+    },
+    "n2-effect-4": {
+      "id": "n2-effect-4",
+      "label": "Konflikt",
+      "file": "n2-effect-4.webp",
+      "direction": "flicker",
+      "sourceSha256": "f0842e2b761b868a3c5b368311468e2e5d806350430fd688737e1cd8ea87f68e",
+      "width": 2048,
+      "height": 384,
+      "frameWidth": 256,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 20,
+      "loop": true
+    },
+    "n2-effect-5": {
+      "id": "n2-effect-5",
+      "label": "Hervorhebung",
+      "file": "n2-effect-5.webp",
+      "direction": "opposed",
+      "sourceSha256": "1fa0fe70b4b51faa61770d289595f7ee20508d5547ba97360649a9879f349bbd",
+      "width": 2048,
+      "height": 384,
+      "frameWidth": 256,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 20,
+      "loop": true
     }
   }
 }

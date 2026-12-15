@@ -7,3 +7,12 @@ Die Grafiken wurden rasterweise zugeschnitten (2px Randbeschnitt), proportional 
 `manifest.json`/`.js` enthalten stabile IDs, Herkunftsposition, Quellen-SHA256 und Spritekoordinaten. `runtime.js` integriert die Grafiken in Nexus-Felder und Aspektbuch; vorhandene SVG-Symbole sind der Rückfallpfad. Die Statusdateien für Nexus/Assetbedarf unterscheiden Rastervorschau von finaler Grafikfreigabe. Die 123 Instrumentenkits und 12 gemeinsamen Kits bleiben offen. Bestehende Modelle, Speicher- und XP-Systeme sind unverändert.
 
 Prüfstand: 12/12 Node-Testprogramme bestanden. Erster Browserlauf mit eingebetteten Rasterdaten: 53 Grafikzuordnungen im Register, 6 dekodierte Atlanten und vier gelöste Nexus-Typen je Bildschirmbreite (385/1280 px). Nach der anschließenden Anpassung des Laufzeitstatus wurde der wiederholte Browsertest durch ein Zeitlimit abgebrochen; Ergebnisdatei dokumentiert den ersten Lauf. Keine produktive Browser-/CI-Freigabe.
+
+## W18.7b.2 – Freigegebene Nexus-Grafiken
+Alle 64 Aspektmotive, 10 Hexfeldtypen, 8 Disziplinembleme und 6 animierte V5-Effekte sind in der lokalen Vorschau eingebunden. Die Kettentafel und freigegebenen Farbcodes stammen aus S17. Die 6 Sprite-Sheets werden verlustfrei als WebP gespeichert: 256×64 pro Frame, 48 Frames, 20 FPS. Quellmanifest und Generator bleiben verfügbar. 32 Reserveobjekte bleiben unverändert.
+
+Darstellungsentscheidungen: nicht belegbare Zellen erhalten abgedunkelte Versiegelte-Steine-Grafik; bestätigte gerichtete Beziehungen behalten statische Pfeile als Rückfallpfad. Gegenläufig gültige Beziehungen erscheinen blau, gerichtete Beziehungen violett, vollständig gelöste Netze türkis. Noch unbelegte benachbarte Forschungsfelder zeigen die unbekannte Kante; fehlende Beziehungen zwischen belegten Nachbarfeldern zeigen den Konflikt (nur in diesem Lehrmodell, kein physikalischer Widerspruch). Zieltafeln eines gelösten Netzes erhalten den Sonnenimpuls. `prefers-reduced-motion` zeigt einen statischen Frame. Kein Modell-, Solver-, Speicher- oder XP-Eingriff.
+
+Hintergründe (8) und Instrumentenkits (123 + 12 gemeinsame Kits) bleiben offen; produktiver Host noch nicht geprüft.
+
+Prüfung W18.7b.2: Grafik-Node-Test bestanden; Browserprüfung 385/1280 px mit je 72 Registergrafiken, 7 Atlanten, 6 Effektsheets und 4 gelösten Netzen ohne JS-Fehler bestanden. Erster Gesamtlauf nach 7 erfolgreichen Programmen durch Zeitlimit beim Nexus-Audit abgebrochen. Keine erneute vollständige Regression oder Host-Freigabe.

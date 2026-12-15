@@ -39,3 +39,6 @@ W18.7: 96 finale Nexus-Grafiken und fachbezogene finale Laborassets, visuelle Ab
 
 ## W18.7b.1 · Grafikaudit (15.12.2026)
 45/64 Aspekte und 8/8 Disziplinembleme als geprüfte Rastervorschau; 19 Aspekte behalten SVG-Rückfallgrafiken. 32 statische Reserveobjekte, keine fertig montierten Instrumentenkits. Siehe `visuals/README.md`, `visuals/AUDIT.csv` und `visuals/manifest.json`. Das Spielmodell, NPC-Zuordnungen und Host-Gates sind unverändert. Neue Tests: `node visuals/test.js`, `python visuals/browser_test.py`.
+
+## W18.7b.2 · Nexus-Grafik und V5-Effekte
+64/64 Aspekte, 10/10 Hexfelder, 8/8 Disziplinembleme, 6/6 V5-Verbindungseffekte in der lokalen Vorschau. Die Spielmodelle bleiben unverändert. Details: `visuals/README.md`. Hintergründe und Instrumente offen.

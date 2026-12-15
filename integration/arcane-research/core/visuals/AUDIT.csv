@@ -162,3 +162,38 @@ S10;leuchtende_materia_forschung_16_fantasy_icons.png;4/4;Waldökosystem;n2-aspe
 C01;a_highly_detailed_cinematic_game_asset_concept_sh.png;Katalog;Gemischte Szenen, UI, Instrumente, Aspekte;nicht importiert;"Uneinheitliche Raster/zu geringe Einzelauflösung; vorhandene Motive im normierten Atlas bevorzugt. Original bleibt erhalten."
 C02;a_highly_detailed_cinematic_game_asset_sheet.png;Katalog;Gemischte Szenen, UI, Instrumente, Aspekte;nicht importiert;"Uneinheitliche Raster/zu geringe Einzelauflösung; vorhandene Motive im normierten Atlas bevorzugt. Original bleibt erhalten."
 C03;a_detailed_highly_detailed_fantasy_steampunk_arc.png;Katalog;Gemischte Szenen, UI, Instrumente, Aspekte;nicht importiert;"Uneinheitliche Raster/zu geringe Einzelauflösung; vorhandene Motive im normierten Atlas bevorzugt. Original bleibt erhalten."
+S15;a_crisp_high_detail_digital_fantasy_style_illustr.png;1;Taktsiegel;n2-aspect-ARC2;Importiert
+S15;a_crisp_high_detail_digital_fantasy_style_illustr.png;2;Wellenschritt;n2-aspect-ARC3;Importiert
+S14;imagegen.png;3;Sphärenversatz;n2-aspect-ARC4;Importiert
+S14;imagegen.png;4;Inkursion;n2-aspect-ARC5;Importiert
+S14;imagegen.png;5;Potenz;n2-aspect-ARC6;Importiert
+S14;imagegen.png;6;Dämpfung;n2-aspect-ARC8;Importiert
+S14;imagegen.png;7;Ätherladung;n2-aspect-ELE1;Importiert
+S14;imagegen.png;8;Ätherfluss;n2-aspect-ELE2;Importiert
+S14;imagegen.png;9;Sphärendruck;n2-aspect-ELE3;Importiert
+S14;imagegen.png;10;Inhibition;n2-aspect-ELE4;Importiert
+S14;imagegen.png;11;Polaritätsfeld;n2-aspect-ELE6;Importiert
+S14;imagegen.png;12;Sphäreninduktion;n2-aspect-ELE7;Importiert
+S14;imagegen.png;13;Licht;n2-aspect-OPT1;Importiert
+S15;a_crisp_high_detail_digital_fantasy_style_illustr.png;3;Reflexion;n2-aspect-OPT2;Importiert
+S14;imagegen.png;15;Brechung;n2-aspect-OPT3;Importiert
+S15;a_crisp_high_detail_digital_fantasy_style_illustr.png;4;Spektrum;n2-aspect-OPT5;Importiert
+S16;optik_ikonenatlas_brennpunkt_bild_schatten.png;1;Brennpunkt;n2-aspect-OPT6;Importiert
+S16;optik_ikonenatlas_brennpunkt_bild_schatten.png;2;Bild;n2-aspect-OPT7;Importiert
+S16;optik_ikonenatlas_brennpunkt_bild_schatten.png;3;Schatten;n2-aspect-OPT8;Importiert
+S17;a_highly_detailed_fantasy_ui_asset_sheet_on_a_tra.png;1;Ursiegel;n2-field-source;Importiert
+S17;a_highly_detailed_fantasy_ui_asset_sheet_on_a_tra.png;2;Zielsiegel;n2-field-target;Importiert
+S17;a_highly_detailed_fantasy_ui_asset_sheet_on_a_tra.png;3;Leertafel;n2-field-free;Importiert
+S17;a_highly_detailed_fantasy_ui_asset_sheet_on_a_tra.png;4;Versiegelter Stein;n2-field-blocked;Importiert
+S17;a_highly_detailed_fantasy_ui_asset_sheet_on_a_tra.png;5;Gebundene Tafel;n2-field-fixed;Importiert
+S17;a_highly_detailed_fantasy_ui_asset_sheet_on_a_tra.png;6;Fachschleuse;n2-field-filter;Importiert
+S17;a_highly_detailed_fantasy_ui_asset_sheet_on_a_tra.png;7;Wegetafel;n2-field-bridge;Importiert
+S17;a_highly_detailed_fantasy_ui_asset_sheet_on_a_tra.png;8;Stabilitätsanker;n2-field-anchor;Importiert
+S17;a_highly_detailed_fantasy_ui_asset_sheet_on_a_tra.png;9;Fehltafel;n2-field-fault;Importiert
+S17;a_highly_detailed_fantasy_ui_asset_sheet_on_a_tra.png;10;Knotensiegel;n2-field-junction;Importiert
+V5;n2-effect-0.png;48 Frames;Beziehung;n2-effect-0;Freigegeben, pixelidentisch
+V5;n2-effect-1.png;48 Frames;Kausalpfeil;n2-effect-1;Freigegeben, pixelidentisch
+V5;n2-effect-2.png;48 Frames;Aktiver Pfad;n2-effect-2;Freigegeben, pixelidentisch
+V5;n2-effect-3.png;48 Frames;Unbekannte Kante;n2-effect-3;Freigegeben, pixelidentisch
+V5;n2-effect-4.png;48 Frames;Konflikt;n2-effect-4;Freigegeben, pixelidentisch
+V5;n2-effect-5.png;48 Frames;Hervorhebung;n2-effect-5;Freigegeben, pixelidentisch

@@ -1,0 +1,60 @@
+{
+  "revision": "W18.7b-effects-v5",
+  "frameWidth": 256,
+  "frameHeight": 64,
+  "columns": 8,
+  "rows": 6,
+  "frames": 48,
+  "fps": 20,
+  "loop": true,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "effects": [
+    {
+      "id": "n2-effect-0",
+      "label": "Beziehung",
+      "file": "n2-effect-0.png",
+      "direction": "opposed"
+    },
+    {
+      "id": "n2-effect-1",
+      "label": "Kausalpfeil",
+      "file": "n2-effect-1.png",
+      "direction": "left-to-right"
+    },
+    {
+      "id": "n2-effect-2",
+      "label": "Aktiver Pfad",
+      "file": "n2-effect-2.png",
+      "direction": "left-to-right"
+    },
+    {
+      "id": "n2-effect-3",
+      "label": "Unbekannte Kante",
+      "file": "n2-effect-3.png",
+      "direction": "opposed"
+    },
+    {
+      "id": "n2-effect-4",
+      "label": "Konflikt",
+      "file": "n2-effect-4.png",
+      "direction": "flicker"
+    },
+    {
+      "id": "n2-effect-5",
+      "label": "Hervorhebung",
+      "file": "n2-effect-5.png",
+      "direction": "opposed"
+    }
+  ],
+  "changes": {
+    "n2-effect-0": "V2 unverändert",
+    "n2-effect-1": "72 px maximaler Pfeilschaft (V2: 39 px); wächst und schrumpft",
+    "n2-effect-2": "V2 unverändert",
+    "n2-effect-3": "Violette, weich auslaufende Rauchpartikel; gegenläufige Entladungen unverändert",
+    "n2-effect-4": "Dauerhaft sichtbarer Flare folgt exakt der wandernden Kontaktstelle zweier roter Blitze; drei größere Explosionen mit radialen Funken, kein Pluszeichen",
+    "n2-effect-5": "Runder pulsierender Sonnenkern, konzentrische auslaufende Wellen, einlaufende Längswellen"
+  }
+}
