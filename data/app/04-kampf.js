@@ -74,6 +74,53 @@ function gStepAway(e){const c=C(),[hx,hy]=c.g.h;let bestP=null,bd=dHero(e);for(c
 // is not qualified. This marker is not a spell grant or coverage attestation.
 // Existing untagged games keep the exact original path and incur no clones.
 function spellcraftArenaInstalled(){return S?.spellcraft?.nativeArenaHostVersion===1;}
+// Native host observers run only on the opt-in partial host and on an
+// already tracked save. Ordinary writes keep the original behavior.
+function spellcraftEffectPort(){
+ const p=globalThis.ValcrestSpellcraftNativeEffects;
+ if(!p)throw Error("NATIVE_EFFECT_HOST_REQUIRED");return p;
+}
+function spellcraftHeroStatusWrite(k,kind,value){
+ const h=H(),rows=spellcraftArenaInstalled()?S.spellcraft.heroConditions:undefined;
+ let meta;
+ const apply=target=>{if(kind==='clear'||kind!=='set'&&value<=0)delete target.hc[k];else target.hc[k]=value;};
+ if(rows!==undefined){
+  if(!Array.isArray(rows))throw Error("NATIVE_HERO_CONDITION_SHAPE");
+  if(rows.some(r=>r.tag?.field===k)){
+   const before=structuredClone(S),next=structuredClone(before);apply(next.hero);
+   spellcraftEffectPort().observeHeroCondition(before,next,k,{kind,amount:kind==='set'?value:kind==='clear'?undefined:(h.hc[k]||0)-value});
+   meta=next.spellcraft.heroConditions;
+  }
+ }
+ apply(h);if(meta!==undefined)S.spellcraft.heroConditions=meta;
+}
+function spellcraftHeroClearStage(){
+ const rows=spellcraftArenaInstalled()?S.spellcraft.heroConditions:undefined;
+ if(rows===undefined)return undefined;
+ if(!Array.isArray(rows))throw Error("NATIVE_HERO_CONDITION_SHAPE");
+ let next=structuredClone(S);
+ for(const r of rows){
+  const before=structuredClone(next);delete next.hero.hc[r.tag.field];
+  spellcraftEffectPort().observeHeroCondition(before,next,r.tag.field,{kind:'clear'});
+ }
+ return next.spellcraft.heroConditions;
+}
+function spellcraftHeroClearCommit(meta){H().hc={};if(meta!==undefined)S.spellcraft.heroConditions=meta;}
+function spellcraftWorldHealthStage(kind,fields,options={}){
+ if(!spellcraftArenaInstalled()||S.spellcraft.worldHealth===undefined)return undefined;
+ const before=structuredClone(S),next=structuredClone(before);Object.assign(next.hero,structuredClone(fields));
+ spellcraftEffectPort().observeWorldHealth(before,next,{kind,...options});
+ return next.spellcraft.worldHealth;
+}
+function spellcraftWorldHealthCommit(meta){if(meta!==undefined)S.spellcraft.worldHealth=meta;}
+function spellcraftDiseaseAdd(){
+ const h=H(),fields={...(!h.disease?{disCase:(h.disCase||0)+1}:{}),disease:Math.min(5,(h.disease||0)+1)};
+ const meta=spellcraftWorldHealthStage('disease-add',fields);Object.assign(h,fields);spellcraftWorldHealthCommit(meta);
+}
+function spellcraftInjuryAdd(entry){
+ const h=H(),meta=spellcraftWorldHealthStage('injury-add',{inj:[...h.inj,entry]});
+ h.inj.push(entry);spellcraftWorldHealthCommit(meta);
+}
 // Refuse a denied delayed action while its native source is still present,
 // before any cost, damage, queue shift or round counter is changed.
 function spellcraftDeferredPreflight(row){
@@ -171,7 +218,7 @@ function mkEnemy(e){const L=clamp(Math.round(num(e.level,H().level)),1,H().level
  return{id:uid(),name:String(e.name||'Gegner').slice(0,40),ranged:!!e.fernkampf,darkvision:e.darkvision===true||(e.darkvision!==false&&e.element==='schatten'),tier,el:EL[e.element]?e.element:'phys',L,hp,max:hp,ac:11+Math.floor(L/3)+(tier==='elite'?1:tier==='boss'?2:0),atk:2+Math.floor(L/3)+(tier!=='normal'?1:0),dmg:[1+Math.floor(L/6)+(tier==='boss'?1:0),(tier==='normal'?(L<3?4:6):tier==='boss'&&L<5?6:8)],db:Math.floor(L/3),role:ROLES[e.rolle]?e.rolle:autoRole(e.name,tier),boss:bossKey(e,tier),cond:{},sig:tier!=='normal'?pickSig(EL[e.element]?e.element:'phys',tier):null,phase:1,/*B1*/shield:clamp(Math.round(num(e.schild,0)),0,10+L*3),undead:!!e.untot||UNDEAD_RE.test(String(e.name||'')),desc:String(e.desc||''),veil:e.veil&&VEILN[e.veil.type]?{type:e.veil.type,level:clamp(Math.round(num(e.veil.level,1)),1,5)}:null}}
 function rc11CombatLighting(value){return {dark:value==='dark',spellPenaltyPct:value==='dark'?10:0};}
 function startCombat(list,lighting=null){list=list.map(x=>{const k=bossKey(x,x.tier);return k?Object.assign({},x,{tier:'boss',element:x.element||BOSSDEF[k].el}):x});S.talk=null;const m=M(),h=H();const c={en:list.slice(0,5).map(mkEnemy),round:1,log:[],target:null,charging:null,queue:[],traps:[],coat:null,castEls:{},first:true,shield:0,hc:{},sw:!S.flags.secondWind,hourglass:hasRelic('stundenglas'),lastEl:null,persist:[],shieldTr:[],range:'nah'};S.combat=c;c.rc11C04Start=!!globalThis.VC_RC11?.activeArmor(S.inv.items,'C04')&&Math.random()<.1;c.lighting=rc11CombatLighting(lighting);{const id=m.rc11Flags?.b18Formula;const f=globalThis.VC_RC11?.runeFormulas.find(f=>f.id===id);if(f){if(rc11DiscoverRune(id)){clog('Runenformel entdeckt: '+f.name);}}}c.env=envFor(U.envHint);wardTick();
- for(const e of c.en){if(m.fearStart&&Math.random()<.5)e.cond.feared=1;if(m.poisonStart)e.cond.poisoned=2;if(e.sig==='seuchenatem')h.hc.poisoned=2}
+ for(const e of c.en){if(m.fearStart&&Math.random()<.5)e.cond.feared=1;if(m.poisonStart)e.cond.poisoned=2;if(e.sig==='seuchenatem')spellcraftHeroStatusWrite('poisoned','set',2)}
  if(m.shieldStart){const sh=rc11ShieldAmount(m.shieldStart,null);c.shield+=sh;clog(`Ein Schild von ${sh} umgibt dich.`)}
  {const rc=globalThis.VC_RC11;if(rc){const p=S.inv.items.filter(i=>i.placed&&IT[i.def]).map(i=>({uid:i.uid,def:i.def,x:i.x,y:i.y,cells:shapeOf(i).cells}));const linked=p.some(i=>i.def==='IX-D01'&&p.some(j=>j.def==='IX-B03'&&rc.adjacent(i,j)));const sh=rc.startShield(c.rc11D01,{combat:'current',adjacent:linked,roll:()=>dice(1,6)});if(sh){c.rc11D01=sh;c.shield+=sh.shield;clog('Herz der Maschine: Startschild '+sh.shield+'.')}}}
  const ini=1+rnd(20)+md(h.st.GES)+m.init;const foeIni=10+Math.max(...c.en.map(e=>Math.floor(e.L/2)));c.rc11Initiative={own:ini,enemy:foeIni};clog(`Kampfbeginn! Initiative ${ini} gegen ${foeIni}.`);
@@ -218,7 +265,7 @@ function rc11EnemySpells(e){if(!e)return [];const out=[];if(e.role==='heiler')ou
 function rc11SpectrometerSpells(e){const rc=globalThis.VC_RC11;if(!rc||!e)return [];return rc.spectrometer(S.inv.items.filter(i=>i.placed&&IT[i.def]).map(vcRC11InventoryItem),rc11EnemySpells(e));}
 function rc11EnemySpellBlocked(e,id){const c=C();if(!c||!rc11EnemySpells(e).some(s=>s.id===id))return false;if(!c.rc11NullWard)return false;c.rc11NullWard=false;clog('Leerenartefakt: gegnerischer Zauber neutralisiert.');return true;}
 function rc11ChronometricOptions(){const c=C(),h=H(),rc=globalThis.VC_RC11;if(!c||!rc?.activeArmor(S.inv.items,'A24')||c.rc11SpecialA24)return {positive:[],negative:[]};return {positive:[{key:'buff',turns:c.buff?.r},{key:'halve',turns:c.halve}].filter(p=>rc.chronometricPlan({positive:p,active:true})),negative:['burning','poisoned','bleeding'].map(key=>({key,turns:h.hc?.[key]})).filter(n=>rc.chronometricPlan({negative:n,active:true}))};}
-function rc11ChronometricAction(pk,nk){const c=C(),h=H(),rc=globalThis.VC_RC11,o=rc11ChronometricOptions();if(!c||!rc||pk&&!o.positive.some(p=>p.key===pk)||nk&&!o.negative.some(n=>n.key===nk))return false;const plan=rc.chronometricPlan({active:rc.activeArmor(S.inv.items,'A24'),used:!!c.rc11SpecialA24,positive:o.positive.find(p=>p.key===pk),negative:o.negative.find(n=>n.key===nk)});if(!plan||!rc11Special('A24',plan.cost,{numeric:false}))return false;if(plan.extend){if(plan.extend.key==='buff')c.buff.r=plan.extend.turns;else c.halve=plan.extend.turns;}if(plan.shorten){if(plan.shorten.turns)h.hc[plan.shorten.key]=plan.shorten.turns;else delete h.hc[plan.shorten.key];}clog('Chronometrischer Kondensator: Zustandsdauer verändert.');return true;}
+function rc11ChronometricAction(pk,nk){const c=C(),h=H(),rc=globalThis.VC_RC11,o=rc11ChronometricOptions();if(!c||!rc||pk&&!o.positive.some(p=>p.key===pk)||nk&&!o.negative.some(n=>n.key===nk))return false;const plan=rc.chronometricPlan({active:rc.activeArmor(S.inv.items,'A24'),used:!!c.rc11SpecialA24,positive:o.positive.find(p=>p.key===pk),negative:o.negative.find(n=>n.key===nk)});if(!plan||!rc11Special('A24',plan.cost,{numeric:false}))return false;if(plan.extend){if(plan.extend.key==='buff')c.buff.r=plan.extend.turns;else c.halve=plan.extend.turns;}if(plan.shorten){if(plan.shorten.turns)spellcraftHeroStatusWrite(plan.shorten.key,'shorten',plan.shorten.turns);else spellcraftHeroStatusWrite(plan.shorten.key,'clear');}clog('Chronometrischer Kondensator: Zustandsdauer verändert.');return true;}
 function rc11DischargeAction(){const c=C(),e=target(),rc=globalThis.VC_RC11;if(!c||!e||!rc?.activeArmor(S.inv.items,'A01'))return false;const p=rc.dischargePlan(c.rc11Charges,{legal:e.hp>0,resistance:0},xs=>pick(xs),()=>1);if(!p)return false;const res=clamp(e.res?.[p.element]||0,0,100);c.rc11Charges=p.remaining;if(Math.random()*100<res||(['stunned','frozen'].includes(p.condition)&&e.cprot)){clog('Akkumulator: '+e.name+' widersteht der Entladung.');return true;}e.cond[p.condition]=Math.max(e.cond[p.condition]||0,['stunned','frozen'].includes(p.condition)?1:condDur());if(p.condition==='burning')e.rc11OwnBurn=true;clog('Akkumulator: '+e.name+' – '+COND[p.condition]+'.');return true}
 function rc11ShieldAmount(n,el){const rc=globalThis.VC_RC11,items=S.inv.items;let pct=0;if(rc?.activeArmor(items,'B02'))pct+=20+Math.min(20,5*rc11Neighbors('B02').filter(i=>IT[i.def].k==='schild'||(IT[i.def].tags||[]).includes('Defensiv')).length);if(el==='arkan'&&rc?.activeArmor(items,'B04'))pct+=25;if(el==='erde'&&rc?.activeArmor(items,'B09'))pct+=Math.min(20,10*rc11Neighbors('B09').filter(i=>IT[i.def].k==='foliant'&&itemEl(i)==='erde').length);return pct?Math.round(n*(1+pct/100)):n}
 function healHero(n){const h=H();if(globalThis.VC_RC11?.armorHealing)n=VC_RC11.armorHealing(S.inv.items,n);const flags=M().rc11Flags||{};const rcHeal=(flags.d02Heal||0)+(flags.b18Formula==='leben'?20:0);if(rcHeal&&n>0)n=Math.round(n*(1+rcHeal/100));if((h.korr||0)>=50)n=Math.ceil(n*.8);const c=C(),mx=maxHp(),over=Math.max(0,h.hp+n-mx);h.hp=Math.min(mx,h.hp+n);if(c&&h.hp>0&&over>=2&&!c.rc11A09){const sh=Math.min(6,Math.floor(over/2)),p=rc11Special('A09',1,{legal:sh>0});if(p){c.rc11A09=true;c.shield+=Math.min(6,Math.round(sh*p.mul));clog('Hextech-Herz: Schild erzeugt.');}}}
@@ -346,10 +393,10 @@ function reveal(id){const h=H(),r=h.util[id],[n,type]=UTIL[id];if(h.mana<2){toas
 function revealModal(){const h=H();return`<h2>Enthüllungszauber</h2><p class="small mute">Kostet 2 Mana. Gelingt, wenn die Art passt und der Rang mindestens die Stufe der Verschleierung erreicht.${S.veil&&!S.combat?' Gespürt: '+esc(S.veil.hint||'eine Verschleierung')+'.':''}</p><div class="opts">${Object.entries(h.util).map(([k,r])=>`<button class="opt" data-a="reveal" data-v="${k}" ${h.mana<2?'disabled':''}><span>${UTIL[k][0]} · Rang ${r}<br><span class="small mute">${UTIL[k][2]}</span></span><span class="chk">2 Mana</span></button>`).join('')||'<p class="mute">Du kennst noch keinen. Lerne sie im Arkanum.</p>'}<button class="ghost" data-a="close">Abbrechen</button></div>`}
 function fireProcs(on){if(U.inProc||!S.combat)return;const m=M();for(const pr of m.procs){if(pr.on!==on||Math.random()>pr.p||!S.combat)continue;const co=CORES[pr.core];if(!co)continue;const pk=pr.src+'|'+pr.core;S.combat.procR=S.combat.procR||{};if(S.combat.procR[pk]===S.combat.round)continue;S.combat.procR[pk]=S.combat.round;if(['dmg'].includes(co.k)&&!alive().length)continue;U.inProc=1;try{clog(`✦ ${pr.src} löst ${co.n} aus!`);cast({id:'proc',name:co.n+' ✦',core:pr.core,form:pr.form||(['heal','shield','haste','levit','deflect'].includes(co.k)?'selbst':co.k==='coat'?'waffe':'geschoss'),runes:[],traits:[],amp:0},0,1,true)}finally{U.inProc=0}}}
 /*B3*/const NEGC=['poisoned','burning','bleeding','stunned','slowed','blinded','cursed','feared','frozen','chilled','wet','marked','madness'];
-function heroCleanse(k,o={}){const h=H();if(!h.hc||!h.hc[k]||k==='disease'||!NEGC.includes(k))return false;delete h.hc[k];if(S.combat){clog(`${o.src||'Reinigung'}: ${COND[k]||k} entfernt.`);e2('cleanse',{k,manual:!!o.manual,spell:!!o.spell,el:o.el||null})}return true}
+function heroCleanse(k,o={}){const h=H();if(!h.hc||!h.hc[k]||k==='disease'||!NEGC.includes(k))return false;spellcraftHeroStatusWrite(k,'clear');if(S.combat){clog(`${o.src||'Reinigung'}: ${COND[k]||k} entfernt.`);e2('cleanse',{k,manual:!!o.manual,spell:!!o.spell,el:o.el||null})}return true}
 const CLEANSE_PILOT=true;const HEALCL={licht:['poisoned','bleeding'],natur:['poisoned','burning']};const RB_PILOT=true;/*M5C*/
 function rbTake(owner,root,kind){const c=C();if(!c)return false;c.rb=c.rb||{};const key=owner+'|'+root+'|'+(kind==='hex'?'hex':'fx');if(c.rb[key])return false;if(kind==='hex'){const rk='hexR|'+owner+'|'+c.round;if((c.rb[rk]||0)>=2)return false;c.rb[rk]=(c.rb[rk]||0)+1}c.rb[key]=1;return true}
-function heroCond(k,n,source=null){const m=M(),c0=C();if(k==='stunned'&&c0?.rc11B22Memory>=5&&globalThis.VC_RC11?.activeArmor(S.inv.items,'B22')){clog('Eiserne Unsterblichkeit: Betäubung verhindert.');return false;}e2('condHero',{k});if(Math.random()*100<Math.min(100,m.condRes+(source==='illusion'&&globalThis.VC_RC11?.activeArmor(S.inv.items,'C18')?15:0)+(globalThis.VC_RC11?.armorConditionResistance(S.inv.items,k)||0)+rc11CreatureBonus(source).conditionResistance+(c0?.rc11B22Memory>=5&&globalThis.VC_RC11?.activeArmor(S.inv.items,'B22')?10:0))){clog('Du widerstehst: '+COND[k]+'.');e2('condResisted',{k,hero:1});return false}{const c=C(),a=globalThis.VC_RC11,items=S.inv.items;if(c&&k==='poisoned'&&n>0&&!c.rc11A20&&a?.activeArmor(items,'A20')){c.rc11A20=true;n--;}if(c&&a?.activeArmor(items,'B24')&&n>0&&Math.random()<.1)n--;if(n<=0)return false;H().hc[k]=n;}return true}
+function heroCond(k,n,source=null){const m=M(),c0=C();if(k==='stunned'&&c0?.rc11B22Memory>=5&&globalThis.VC_RC11?.activeArmor(S.inv.items,'B22')){clog('Eiserne Unsterblichkeit: Betäubung verhindert.');return false;}e2('condHero',{k});if(Math.random()*100<Math.min(100,m.condRes+(source==='illusion'&&globalThis.VC_RC11?.activeArmor(S.inv.items,'C18')?15:0)+(globalThis.VC_RC11?.armorConditionResistance(S.inv.items,k)||0)+rc11CreatureBonus(source).conditionResistance+(c0?.rc11B22Memory>=5&&globalThis.VC_RC11?.activeArmor(S.inv.items,'B22')?10:0))){clog('Du widerstehst: '+COND[k]+'.');e2('condResisted',{k,hero:1});return false}{const c=C(),a=globalThis.VC_RC11,items=S.inv.items;if(c&&k==='poisoned'&&n>0&&!c.rc11A20&&a?.activeArmor(items,'A20')){c.rc11A20=true;n--;}if(c&&a?.activeArmor(items,'B24')&&n>0&&Math.random()<.1)n--;if(n<=0)return false;spellcraftHeroStatusWrite(k,'set',n);}return true}
 function bestWeapon(ranged){const m=M();const ws=weaponsInBag().filter(w=>!IT[w.def].ammo||m.ammo[w.uid]);if(ranged){const r=ws.find(w=>IT[w.def].tags.includes('Feuerwaffe')||IT[w.def].tags.includes('Fernwaffe'));if(r)return r}return ws[0]||null}
 function useAbility(){const c=C(),h=H(),sn=subName();if(!c||!sn||c.used)return;const id=SUBAB[sn][2],nm=SUBAB[sn][3],L=h.level;
  heroAct(()=>{const t=target(),w=bestWeapon(['kugelhagel','zielschuss','doppelschuss'].includes(id));c.used=1;clog(`Fähigkeit: ${nm}!`);if(FORBAB.includes(id))addKorr(1);
@@ -399,13 +446,13 @@ function heroAct(fn){const c=C();if(!c||U.busy||U.play)return;spellcraftTurnPref
  enemyTurn();if(over()){finish();return}
  heroTurnStart();if(over()){finish();return}
  if(!play(null)){save();render()}}
-function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){delete h.hc.slowed;delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
- for(const k of['burning','poisoned','bleeding'])if(h.hc[k]){const n=dice(1,k==='burning'?6:4);h.hp-=n;clog(`Du leidest unter ${COND[k]}: ${n} Schaden.`);h.hc[k]--;if(!h.hc[k])delete h.hc[k]}
+function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){spellcraftHeroStatusWrite('slowed','clear');delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
+ for(const k of['burning','poisoned','bleeding'])if(h.hc[k]){const n=dice(1,k==='burning'?6:4);h.hp-=n;clog(`Du leidest unter ${COND[k]}: ${n} Schaden.`);spellcraftHeroStatusWrite(k,'tick',h.hc[k]-1)}
  gCombat2Exposure();gCombat2Tick();if(h.hp<=0)return;
  {const m=M();if(m.regen&&h.hp>0){healHero(m.regen)}if(m.manaRegen)h.mana=Math.min(maxMana(),h.mana+m.manaRegen)}fireProcs('turn');e2('turn',{});
  c.persist=(c.persist||[]);for(const pz of c.persist)tickPersist(pz);c.persist=c.persist.filter(pz=>pz.left>0);
  const q=c.queue;c.queue=[];for(const x of q){clog(`${x.label}: ${x.sp.name} entfaltet sich erneut.`);U.qSnap=x.snap||{pct:0,flat:0,dice:0,cpp:0};try{cast(x.sp,0,x.mult,true)}finally{U.qSnap=null}}
- if(h.hc.stunned&&h.hp>0){delete h.hc.stunned;clog('Du bist betäubt und verlierst deinen Zug.');if(!endCheck()){enemyTurn();if(!endCheck())heroTurnStart()}}}
+ if(h.hc.stunned&&h.hp>0){spellcraftHeroStatusWrite('stunned','clear');clog('Du bist betäubt und verlierst deinen Zug.');if(!endCheck()){enemyTurn();if(!endCheck())heroTurnStart()}}}
 function rc11StormTick(){const c=C();if(!c?.rc11Storm)return false;const z=c.rc11Storm;for(const e of alive().filter(e=>eCells(e).some(([x,y])=>x===z.x&&y===z.y)))e2x(e,dice(1,4),'blitz','Gewitterzone');if(--z.left<=0)delete c.rc11Storm;return true;}
 function enemyTurn(){const c=C(),h=H();spellcraftTurnPreflight(c);const m=M();gEnsure();const echoes=c.rc11Echoes||[];c.rc11Echoes=[];for(const q of echoes){const e=c.en.find(e=>e.id===q.id&&e.hp>0);if(e){const n=Math.min(e.hp,q.n);e.hp-=n;clog('Zeitecho: '+n+' Schaden an '+e.name);}}compAct();wardTick();gWetTick();rc11StormTick();
  for(const e of c.en){if(e.hp<=0||h.hp<=0)continue;const rc11Oath=!!e.rc11OathFear;delete e.rc11OathFear;

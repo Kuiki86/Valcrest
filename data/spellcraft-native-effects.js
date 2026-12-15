@@ -6,8 +6,8 @@
    bridge:root.ValcrestReactionBridge,environment:root.ValcrestEnvironment,ritual:null});
   // No personal cast grant or unverified revocation service is installed in
   // the browser. The existing game uses these exact observers at its boundaries.
-  const {observeArenaReaction,observeArenaRound,assertDeferredContinuationAllowed,inventory}=full;
-  root.ValcrestSpellcraftNativeEffects=Object.freeze({observeArenaReaction,observeArenaRound,assertDeferredContinuationAllowed,inventory});
+  const {observeArenaReaction,observeArenaRound,observeHeroCondition,observeWorldHealth,assertDeferredContinuationAllowed,inventory}=full;
+  root.ValcrestSpellcraftNativeEffects=Object.freeze({observeArenaReaction,observeArenaRound,observeHeroCondition,observeWorldHealth,assertDeferredContinuationAllowed,inventory});
  }
 })(typeof globalThis!=="undefined"?globalThis:this,function(deps){
 'use strict';
@@ -446,7 +446,7 @@ function validateHeroRow(save,r){
  return t;
 }
 function observeHeroCondition(before,after,field,{kind,scope=null,requestId,amount}={}){
- ok(['set','tick','clear'].includes(kind)&&before.persist?.run_id===after.persist?.run_id&&
+ ok(['set','tick','shorten','clear'].includes(kind)&&before.persist?.run_id===after.persist?.run_id&&
   before.persist.revision===after.persist.revision&&same(heroRows(before),heroRows(after)),'NATIVE_HERO_CONDITION_CONTEXT');
  const old=heroValue(before,field),now=heroValue(after,field),known=all(before),rows=clone(heroRows(before));
  const idx=rows.findIndex(r=>r.tag.field===field);let tag=null;
@@ -464,7 +464,7 @@ function observeHeroCondition(before,after,field,{kind,scope=null,requestId,amou
   ok(scope===null,'NATIVE_HERO_CONDITION_CONTEXT');
   if(kind==='clear')ok(now===0,'NATIVE_HERO_CONDITION_WRITE');
   else{
-   ok(dotConditions.includes(field)&&int(amount,1)&&now===Math.max(0,old-amount),'NATIVE_HERO_CONDITION_WRITE');
+   ok((kind==='shorten'||dotConditions.includes(field))&&int(amount,1)&&now===Math.max(0,old-amount),'NATIVE_HERO_CONDITION_WRITE');
    if(idx>=0&&now>0)tag=rows[idx].tag;
   }
  }

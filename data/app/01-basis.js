@@ -607,7 +607,7 @@ function mgChargeCheck(c,sp){const h=H(),m=M(),ch=c.charging,n=ch.n+1,N=1;const 
 // B05: Blutrisiko nach tatsächlicher Zahlung
 const BLOODB=[[.10,0,0],[.20,5,0],[.30,10,2],[.40,20,5],[.50,30,10],[.75,40,15],[1,50,25],[Infinity,60,35]];
 function mgBlood(sp,paid){const c=C();if(!c||!paid)return;c.bloodPaid=(c.bloodPaid||0)+paid;const ref=c.hpStart||maxHp();const f=c.bloodPaid/ref;const b=BLOODB.find(x=>f<=x[0]);const red=1-mgRed(sp.core);const pP=b[1]*red/100,pD=b[2]*red/100;const u=Math.random();
- if(u<pP){if(heroCond('poisoned',condDur()))clog('Blutzoll: Das Blut wird giftig – du bist vergiftet.')}else if(u<pP+pD){const h=H();(h.disease||(h.disCase=(h.disCase||0)+1)),h.disease=Math.min(5,(h.disease||0)+1);clog(`Blutzoll: Eine Krankheit setzt sich fest (Stapel ${h.disease}).`)}}
+ if(u<pP){if(heroCond('poisoned',condDur()))clog('Blutzoll: Das Blut wird giftig – du bist vergiftet.')}else if(u<pP+pD){const h=H();spellcraftDiseaseAdd();clog(`Blutzoll: Eine Krankheit setzt sich fest (Stapel ${h.disease}).`)}}
 // B01: Kontrollverlust bei Korruption
 function mgCorrupt(sp){const k=H().korr||0;const base=k>=100?25:k>=80?20:k>=60?10:k>=40?5:0;if(!base)return false;const p=base*(1-mgRed(sp.core))/100;if(Math.random()<p){const t=`Kontrollverlust (Korruption ${k}): ${sp.name} verpufft. Die Kosten bleiben.`;S.combat?clog(t):toast(t);return true}return false}
 // A03: Fusionsforschung
@@ -1231,7 +1231,7 @@ const E2D={
 '051':{s:{init:2},on:{pre(x,s){if(isW(x)){x.pct+=s.b||0;if(s.adv){x.adv=1;x.dmgDice+=1;s.adv=0}}},hit(x,s){if(isW(x)&&x.manual)s.b=Math.min(30,(s.b||0)+5)},miss(x,s){if(isW(x))s.b=Math.max(0,(s.b||0)-10)},kill(x,s){if(x.kind==='weapon'&&x.manual&&R1(s,'k'))s.adv=1}}},
 '052':{s:{spellDmg:2,manaRegen:1},on:{spellPre(x,s){if(s.last&&s.last!==x.sc)x.pct+=15;s.last=x.sc;if(s.die){x.dice+=1;s.die=0}},spell(x,s){if(!x.manual)return;s.paid=(s.paid||0)+(x.cost||0);if(s.paid>=12&&K1(s,'m')){H().mana=Math.min(maxMana(),H().mana+4);s.die=1;clog('Echo Magierfürst: +4 Mana.')}}}},
 '053':{on:{kill(x,s){if(!x.manual||x.grip)return;healHero(2);s.l=Math.min(3,(s.l||0)+1)},hit(x,s){if(s.l>=3&&x.manual&&x.primary&&(x.el==='schatten'||x.el==='blut')&&x.e.hp>0){s.l=0;clog('Echo Todesbote: Todesgriff!');const was=U.e2grip;U.e2grip=1;try{e2core('todesgriff',[x.e],'Todesbote')}finally{U.e2grip=was}}}}},
-'054':{s:{elPct:{feuer:10}},on:{lethal(x){const d=S.day;if(S.flags.e2phoenix!==d){S.flags.e2phoenix=d;H().hp=1;delete H().hc.burning;e2sh(6,'Phönixseele');clog('Echo Phönixseele: Du bleibst mit 1 LP stehen!')}}}},
+'054':{s:{elPct:{feuer:10}},on:{lethal(x){const d=S.day;if(S.flags.e2phoenix!==d){S.flags.e2phoenix=d;H().hp=1;spellcraftHeroStatusWrite('burning','clear');e2sh(6,'Phönixseele');clog('Echo Phönixseele: Du bleibst mit 1 LP stehen!')}}}},
 // ---- Familie C ----
 '055':herz('feuer',{pctAdd(x){if(x.el==='feuer')x.v+=Math.min(15,alive().filter(e=>e.cond.burning).length*5)}}),
 '056':klaue('feuer',{spell(x,s){if(x.manual&&x.el==='feuer')s.b=Math.min(6,(s.b||0)+2)},hit(x,s){if(isW(x)&&x.manual&&x.primary&&s.b){const b=s.b;s.b=0;e2x(x.e,b,'feuer','Glutklaue')}}}),

@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroAct','heroTurnStart','enemyTurn','heroCond','heroCleanse','maybeInjure','injTick','gCombat2Reaction','gCombat2Tick','eCells','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroAct','heroTurnStart','enemyTurn','heroCond','heroCleanse','maybeInjure','injTick','spellcraftDiseaseAdd','spellcraftHeroStatusWrite','spellcraftHeroClearStage','spellcraftHeroClearCommit','gCombat2Reaction','gCombat2Tick','eCells','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -1287,4 +1287,43 @@ test('installed host preflight rejects denied queue and trap before original arr
   A.throws(()=>store==='queue'?g.heroTurnStart():g.enemyTurn(),/PERSONAL_ACCESS_REVOKED/);
   A.deepEqual(s,snapshot);
  }
+});
+
+test('installed native hero status writes observe equal official replacement and native cleansing',()=>{
+ const x=fixture(),{s,g}=x;s.combat=null;
+ g.math.random=()=>0.99;let b=cp(s);A.ok(g.heroCond('poisoned',3));
+ port.observeHeroCondition(b,s,'poisoned',{kind:'set',amount:3,scope,requestId:'poison'});
+ s.spellcraft.nativeArenaHostVersion=1;A.ok(g.heroCond('poisoned',3));
+ A.equal(s.hero.hc.poisoned,3);A.equal(s.spellcraft.heroConditions.length,0);
+ s.spellcraft.nativeArenaHostVersion=0;b=cp(s);A.ok(g.heroCond('burning',2));
+ port.observeHeroCondition(b,s,'burning',{kind:'set',amount:2,scope,requestId:'burn'});
+ s.spellcraft.nativeArenaHostVersion=1;A.ok(g.heroCleanse('burning'));
+ A.equal(s.hero.hc.burning,undefined);A.equal(s.spellcraft.heroConditions.length,0);
+});
+test('installed native hero duration shortening retains origin and bulk clear removes only active conditions',()=>{
+ const x=fixture(),{s,g}=x;s.combat=null;g.math.random=()=>0.99;
+ for(const [k,n] of [['slowed',3],['poisoned',4]]){
+  const b=cp(s);A.ok(g.heroCond(k,n));port.observeHeroCondition(b,s,k,{kind:'set',amount:n,scope,requestId:k});
+ }
+ s.spellcraft.nativeArenaHostVersion=1;g.spellcraftHeroStatusWrite('slowed','shorten',2);
+ A.equal(s.hero.hc.slowed,2);A.equal(s.spellcraft.heroConditions.find(r=>r.tag.field==='slowed').current,2);
+ g.spellcraftHeroClearCommit(g.spellcraftHeroClearStage());A.deepEqual(s.hero.hc,{});A.deepEqual(s.spellcraft.heroConditions,[]);
+});
+test('installed native disease addition preserves independent official stack, case and prior personal origin',()=>{
+ const x=fixture(),{s,g}=x;s.combat=null;g.H().disease=0;
+ diseaseAdd(x,true);const old=g.H().disCase;s.spellcraft.nativeArenaHostVersion=1;
+ g.spellcraftDiseaseAdd();A.equal(g.H().disease,2);A.equal(g.H().disCase,old);
+ const n=reload(s),q=healthCovered(n,'exploit').api.transact(request(n));
+ A.equal(q.receipt.paused,false);A.equal(n.H().disease,1);A.equal(n.H().disCase,old);
+});
+test('installed native injury countdown updates tracked world health through original injTick',()=>{
+ const x=fixture(),{s,g}=x;s.combat=null;g.U().sim=false;g.math.random=()=>0;
+ const b=cp(s);g.maybeInjure(1);
+ const first=g.H().inj[0];A.ok(first&&first.d>0);
+ port.observeWorldHealth(b,s,{kind:'injury-add',scope,requestId:'injury',ongoing:true});
+ s.spellcraft.nativeArenaHostVersion=1;
+ const n=reload(s);n.math.random=()=>0;n.injTick();
+ const current=n.H().inj.find(r=>r.k===first.k);
+ A.equal(n.S().spellcraft.worldHealth.injuries[0]?.days,current?.d);
+ A.deepEqual(n.window.ValcrestSpellcraftNativeEffects.inventory(n.S(),scope),port.inventory(n.S(),scope));
 });
