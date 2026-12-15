@@ -13,7 +13,7 @@ add(path.join(engine,'modular_transaction.js'),'module.exports=p;');
 const json=JSON.stringify;
 const freeze=c.freeze.toString();
 add(path.join(ports,'catalog.js'),'const freeze='+freeze+';const snapshot=freeze('+json(c.snapshot())+'),spells=freeze('+json(c.spellSnapshot())+');module.exports={freeze,hash:p.hash,revision:'+json(c.revision)+',snapshot:()=>snapshot,spellSnapshot:()=>spells};');
-add(path.join(ports,'research-index.js'),'const design=load('+json(path.join(ports,'catalog.js'))+').freeze('+json(d.designSnapshot())+');module.exports={designSnapshot:()=>design};');
+add(path.join(ports,'research-index.js'),'const design=__vcWorkshopRequire('+json(path.join(ports,'catalog.js'))+').freeze('+json(d.designSnapshot())+');module.exports={designSnapshot:()=>design};');
 const select=(file,starts)=>{
  const lines=fs.readFileSync(path.join(engine,file),'utf8').split(/\r?\n/);
  return starts.map(prefix=>{const m=lines.filter(x=>x.startsWith(prefix));if(m.length!==1)throw Error('WORKSHOP_OPTICS_SOURCE:'+prefix);return m[0];}).join('\n');
@@ -33,12 +33,12 @@ for(const [file,source] of modules){
  let code=source.replace(/\brequire\((['"])([^'"]+)\1\)/g,(_m,_q,s)=>{
   const target=s.startsWith('node:')?s:require.resolve(path.resolve(path.dirname(file),s));
   if(!modules.has(target))throw Error('WORKSHOP_BROWSER_DEPENDENCY:'+key(file)+':'+s);
-  return 'load('+json(target)+')';
+  return '__vcWorkshopRequire('+json(target)+')';
  });
  if(/\brequire\s*\(/.test(code))throw Error('WORKSHOP_DYNAMIC_REQUIRE:'+key(file));
  // Rewrite generated static loader arguments (including synthetic snapshots).
- code=code.replace(/\bload\(("(?:[^"\\]|\\.)*")\)/g,(_m,s)=>'load('+json(key(JSON.parse(s)))+')');
- factories.push(json(key(file))+':(module,load)=>{\n'+code+'\n}');
+ code=code.replace(/\b__vcWorkshopRequire\(("(?:[^"\\]|\\.)*")\)/g,(_m,s)=>'__vcWorkshopRequire('+json(key(JSON.parse(s)))+')');
+ factories.push(json(key(file))+':(module,__vcWorkshopRequire)=>{\n'+code+'\n}');
 }
 const output='// Generated from original Spellcraft modules; do not edit.\n'+
  "import * as launch from '../integration/discovery/research-launch.mjs';\n"+
