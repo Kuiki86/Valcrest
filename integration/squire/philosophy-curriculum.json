@@ -1,0 +1,500 @@
+{
+  "version": "0.1.0",
+  "decision": "K-E06/C",
+  "status": "draft",
+  "references": [
+    {
+      "id": "plato",
+      "author": "Platon",
+      "work": "Politeia, Bücher I–IV",
+      "url": "https://plato.stanford.edu/entries/plato-ethics-politics/",
+      "focus": "Gerechtigkeit als Ordnung und Frage nach dem guten Leben; Positionen des Dialogs nicht gleichsetzen.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "rawls",
+      "author": "John Rawls",
+      "work": "Eine Theorie der Gerechtigkeit",
+      "url": "https://plato.stanford.edu/archives/sum2021/entries/rawls/",
+      "focus": "Faire Regeln unter Unwissen über die eigene spätere Position.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "aristotle5",
+      "author": "Aristoteles",
+      "work": "Nikomachische Ethik, V",
+      "url": "https://plato.stanford.edu/entries/justice-virtue/",
+      "focus": "Verteilung und Ausgleich nach unterschiedlichen Maßstäben.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "schopenhauer",
+      "author": "Arthur Schopenhauer",
+      "work": "Über die Grundlage der Moral",
+      "url": "https://plato.stanford.edu/entries/schopenhauer/",
+      "focus": "Mitgefühl als moralische Motivation.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "nussbaum",
+      "author": "Martha C. Nussbaum",
+      "work": "Politische Emotionen",
+      "url": "https://chicagounbound.uchicago.edu/books/428/",
+      "focus": "Mitgefühl und emotionale Voraussetzungen gerechter Institutionen.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "seneca",
+      "author": "Seneca",
+      "work": "De clementia",
+      "url": "https://plato.stanford.edu/archives/fall2025/entries/seneca/",
+      "focus": "Milde als verantwortliche Begrenzung von Macht, nicht identisch mit Mitleid.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "marcus",
+      "author": "Mark Aurel",
+      "work": "Selbstbetrachtungen",
+      "url": "https://plato.stanford.edu/entries/marcus-aurelius/",
+      "focus": "Stoische Selbstprüfung und Handeln unter wechselnden Umständen.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "epictetus",
+      "author": "Epiktet",
+      "work": "Handbüchlein der Moral",
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "focus": "Unterscheidung eigener Entscheidungen von äußeren Umständen.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "tillich",
+      "author": "Paul Tillich",
+      "work": "Der Mut zum Sein",
+      "url": "https://yalebooks.yale.edu/book/9780300188790/the-courage-to-be/",
+      "focus": "Mut und Selbstbejahung angesichts existenzieller Angst.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "aristotle6",
+      "author": "Aristoteles",
+      "work": "Nikomachische Ethik, VI",
+      "url": "https://plato.stanford.edu/entries/aristotle-ethics/",
+      "focus": "Theoretische Weisheit und situationsbezogene praktische Klugheit.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "montaigne",
+      "author": "Michel de Montaigne",
+      "work": "Essais",
+      "url": "https://plato.stanford.edu/entries/montaigne/",
+      "focus": "Selbstprüfung, skeptische Haltung und Grenzen des Wissens.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "laozi",
+      "author": "Laotse",
+      "work": "Tao Te King",
+      "url": "https://plato.stanford.edu/entries/laozi/",
+      "focus": "Nicht-erzwingendes Handeln, Bescheidenheit und Zurückhaltung; mehrere Deutungstraditionen.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "levinas",
+      "author": "Emmanuel Lévinas",
+      "work": "Totalität und Unendlichkeit",
+      "url": "https://plato.stanford.edu/entries/levinas/",
+      "focus": "Verantwortung gegenüber dem Anderen; keine vereinfachte Pflicht zur Selbstvernichtung.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "kierkegaard",
+      "author": "Søren Kierkegaard",
+      "work": "Furcht und Zittern",
+      "url": "https://plato.stanford.edu/entries/kierkegaard/",
+      "focus": "Spannung zwischen Glauben und allgemeiner Ethik; keine Anleitung zu schädigenden Opfern.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "singer",
+      "author": "Peter Singer",
+      "work": "Leben retten / The Life You Can Save",
+      "url": "https://www.thelifeyoucansave.org/book/",
+      "focus": "Wirksame Hilfe und die moralischen Kosten unterlassener Hilfe.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "pieper",
+      "author": "Josef Pieper",
+      "work": "Das Viergespann",
+      "url": "https://books.google.com/books/about/Das_Viergespann.html?id=Bf8QAQAAIAAJ",
+      "focus": "Vier Kardinaltugenden: Klugheit, Gerechtigkeit, Tapferkeit und Maß.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "macintyre",
+      "author": "Alasdair MacIntyre",
+      "work": "Der Verlust der Tugend / After Virtue",
+      "url": "https://iep.utm.edu/p-macint/",
+      "focus": "Tugenden als erworbene Fähigkeiten innerhalb gemeinsamer Praktiken und Traditionen.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "aristotle3",
+      "author": "Aristoteles",
+      "work": "Nikomachische Ethik, III",
+      "url": "https://plato.stanford.edu/archives/fall2025/entries/ethics-ancient/",
+      "focus": "Tapferkeit zwischen Feigheit und Tollkühnheit.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    },
+    {
+      "id": "aquinas",
+      "author": "Thomas von Aquin",
+      "work": "Summa theologiae, II-II (Tugenden)",
+      "url": "https://plato.stanford.edu/entries/aquinas-moral-political/",
+      "focus": "Praktische Vernunft, Zusammenwirken der Tugenden und Maß.",
+      "verification": "secondary-reference-or-publisher; not full-text review"
+    }
+  ],
+  "virtues": [
+    {
+      "id": "justice",
+      "name": "Gerechtigkeit"
+    },
+    {
+      "id": "mercy",
+      "name": "Barmherzigkeit"
+    },
+    {
+      "id": "steadfastness",
+      "name": "Standhaftigkeit"
+    },
+    {
+      "id": "courage",
+      "name": "Tapferkeit"
+    },
+    {
+      "id": "wisdom",
+      "name": "Weisheit"
+    },
+    {
+      "id": "sacrifice",
+      "name": "Opferbereitschaft"
+    }
+  ],
+  "books": [
+    {
+      "conceptId": "folio-ph-justice",
+      "virtue": "justice",
+      "title": "Liber Aequitas – Die Waage ohne Namen",
+      "status": "draft",
+      "lessonIds": [
+        "PH-justice-1",
+        "PH-justice-2",
+        "PH-justice-3"
+      ],
+      "grants": []
+    },
+    {
+      "conceptId": "folio-ph-mercy",
+      "virtue": "mercy",
+      "title": "Liber Misericordiae – Die offene Hand",
+      "status": "draft",
+      "lessonIds": [
+        "PH-mercy-1",
+        "PH-mercy-2",
+        "PH-mercy-3"
+      ],
+      "grants": []
+    },
+    {
+      "conceptId": "folio-ph-steadfastness",
+      "virtue": "steadfastness",
+      "title": "Liber Constantiae – Der unbewegte Anker",
+      "status": "draft",
+      "lessonIds": [
+        "PH-steadfastness-1",
+        "PH-steadfastness-2",
+        "PH-steadfastness-3"
+      ],
+      "grants": []
+    },
+    {
+      "conceptId": "folio-ph-courage",
+      "virtue": "courage",
+      "title": "Liber Fortitudinis – Mut ohne Ruhmsucht",
+      "status": "draft",
+      "lessonIds": [
+        "PH-courage-1",
+        "PH-courage-2",
+        "PH-courage-3"
+      ],
+      "grants": []
+    },
+    {
+      "conceptId": "folio-ph-wisdom",
+      "virtue": "wisdom",
+      "title": "Liber Sapientiae – Die unvollendete Antwort",
+      "status": "draft",
+      "lessonIds": [
+        "PH-wisdom-1",
+        "PH-wisdom-2",
+        "PH-wisdom-3"
+      ],
+      "grants": []
+    },
+    {
+      "conceptId": "folio-ph-sacrifice",
+      "virtue": "sacrifice",
+      "title": "Liber Devotionis – Die geteilte Last",
+      "status": "draft",
+      "lessonIds": [
+        "PH-sacrifice-1",
+        "PH-sacrifice-2",
+        "PH-sacrifice-3"
+      ],
+      "grants": []
+    }
+  ],
+  "lessons": [
+    {
+      "id": "PH-justice-1",
+      "virtue": "justice",
+      "title": "Das Urteil ohne Namen",
+      "sourceIds": [
+        "rawls"
+      ],
+      "mentorText": "Im Kornspeicher wartet die Stadt auf ein Urteil. Bevor du weißt, ob du Händler, Arbeiter oder Hungernder bist, entwirf die Regeln der Verteilung.",
+      "question": "Welche Regel würdest du auch akzeptieren, wenn du auf der schwächsten Seite stündest?",
+      "rubric": "Trenne Regel, eigene Stellung und Folgen; begründe eine Alternative.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-justice-2",
+      "virtue": "justice",
+      "title": "Was jedem zusteht",
+      "sourceIds": [
+        "aristotle5"
+      ],
+      "mentorText": "Eine Werkstatt hat ungleiche Beiträge geleistet; ein beschädigter Wagen muss ersetzt werden. Beide Fälle verlangen nicht denselben Maßstab.",
+      "question": "Welche Entscheidung verteilt Güter, welche gleicht einen Schaden aus?",
+      "rubric": "Unterscheide Verteilung und Ausgleich; beachte Betroffene.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-justice-3",
+      "virtue": "justice",
+      "title": "Das gerechte Schwert",
+      "sourceIds": [
+        "plato"
+      ],
+      "mentorText": "Ein Hauptmann verlangt Gehorsam, obwohl die Anordnung einem Unschuldigen schadet. Ordnung und Recht sind nicht automatisch dasselbe.",
+      "question": "Wie kannst du die Ordnung bewahren, ohne das Unrecht zu übersehen?",
+      "rubric": "Benenne Konflikt zwischen Ordnung und Gerechtigkeit; prüfe Handlungsalternativen.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-mercy-1",
+      "virtue": "mercy",
+      "title": "Der fremde Schmerz",
+      "sourceIds": [
+        "schopenhauer"
+      ],
+      "mentorText": "Du findest einen erschöpften Fremden, der dir keinen Lohn versprechen kann. Sein Leid ist ein Grund, den du auch ohne persönlichen Vorteil prüfen kannst.",
+      "question": "Was schuldet ihm der Knappe, und wie kann er tatsächlich helfen?",
+      "rubric": "Berücksichtige Not, mögliche Hilfe und Grenzen.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-mercy-2",
+      "virtue": "mercy",
+      "title": "Milde in der Macht",
+      "sourceIds": [
+        "seneca"
+      ],
+      "mentorText": "Ein entwaffneter Gegner hat sich ergeben. Macht zeigt sich nicht nur darin, ein Urteil vollstrecken zu können, sondern auch darin, unnötige Härte zu vermeiden.",
+      "question": "Welche Sanktion schützt die Geschädigten, ohne Vergeltung um ihrer selbst willen?",
+      "rubric": "Unterscheide Schutz, gerechte Konsequenz und Grausamkeit.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-mercy-3",
+      "virtue": "mercy",
+      "title": "Die Stadt der offenen Türen",
+      "sourceIds": [
+        "nussbaum"
+      ],
+      "mentorText": "Ein Viertel meidet die Kranken aus Angst. Hilfe für Einzelne und gemeinsame Regeln können beide notwendig sein.",
+      "question": "Wie kann ein Tempel helfen, ohne die Betroffenen zu beschämen oder andere zu gefährden?",
+      "rubric": "Prüfe individuelle und gemeinschaftliche Folgen.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-steadfastness-1",
+      "virtue": "steadfastness",
+      "title": "Was in deiner Hand liegt",
+      "sourceIds": [
+        "epictetus"
+      ],
+      "mentorText": "Der Sturm zerstört die Brücke. Nicht der Sturm, sondern deine nächste Entscheidung liegt in deiner Hand.",
+      "question": "Was kannst du verändern, was musst du akzeptieren?",
+      "rubric": "Trenne Kontrolle, Einfluss und äußere Umstände.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-steadfastness-2",
+      "virtue": "steadfastness",
+      "title": "Die Pflicht im Sturm",
+      "sourceIds": [
+        "marcus"
+      ],
+      "mentorText": "Nach einem Fehlschlag fordert der Orden eine neue Wache. Verdränge den Fehler nicht, aber lass ihn nicht jede weitere Entscheidung bestimmen.",
+      "question": "Welche Pflicht ist jetzt sinnvoll, und wann ist Erholung nötig?",
+      "rubric": "Benennbare Verantwortung ohne Verleugnung eigener Grenzen.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-steadfastness-3",
+      "virtue": "steadfastness",
+      "title": "Der Anker im Zweifel",
+      "sourceIds": [
+        "tillich"
+      ],
+      "mentorText": "Ein Gebet bleibt ohne spürbare Antwort. Zweifel und Furcht müssen nicht jede sinnvolle Handlung verhindern.",
+      "question": "Wie handelst du verantwortlich, obwohl du Gewissheit vermisst?",
+      "rubric": "Begründe eine Handlung ohne falsche Gewissheit.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-courage-1",
+      "virtue": "courage",
+      "title": "Zwischen Flucht und Tollkühnheit",
+      "sourceIds": [
+        "aristotle3"
+      ],
+      "mentorText": "Eine Kreatur bedroht die Eskorte. Ein unüberlegter Angriff kann die Schutzbefohlenen zusätzlich gefährden.",
+      "question": "Vergleiche Angriff, Rückzug und Hilfeholen.",
+      "rubric": "Wäge Gefahr, Ziel und Verhältnismäßigkeit ab.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-courage-2",
+      "virtue": "courage",
+      "title": "Furcht und Verantwortung",
+      "sourceIds": [
+        "epictetus"
+      ],
+      "mentorText": "Der Knappe fürchtet den Verlust seines Ansehens. Die Entscheidung soll sich trotzdem am Auftrag und an den Schutzbedürftigen orientieren.",
+      "question": "Welche Furcht beeinflusst dein Urteil, und welche Handlung bleibt möglich?",
+      "rubric": "Furcht anerkennen; nicht automatisch Angriff bevorzugen.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-courage-3",
+      "virtue": "courage",
+      "title": "Mut zum Widerspruch",
+      "sourceIds": [
+        "pieper"
+      ],
+      "mentorText": "Der Waffenmeister irrt. Widerspruch kann unbequem sein, aber Gehorsam allein ist kein Beweis von Tapferkeit.",
+      "question": "Wie sprichst du den Fehler an, ohne unnötig zu demütigen?",
+      "rubric": "Erkläre verantwortlichen Widerspruch und Risiken.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-wisdom-1",
+      "virtue": "wisdom",
+      "title": "Wissen und Handeln",
+      "sourceIds": [
+        "aristotle6"
+      ],
+      "mentorText": "Zwei Gelehrte kennen dasselbe Gesetz der Magie, doch nur einer erkennt, wann es sinnvoll angewendet werden kann.",
+      "question": "Worin unterscheiden sich theoretisches Wissen und praktische Klugheit?",
+      "rubric": "Beziehe Wissen, Umstände und Folgen ein.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-wisdom-2",
+      "virtue": "wisdom",
+      "title": "Was weiß ich wirklich?",
+      "sourceIds": [
+        "montaigne"
+      ],
+      "mentorText": "Drei Zeugen erzählen unterschiedliche Geschichten. Auch deine erste Vermutung kann falsch sein.",
+      "question": "Welche Aussage ist bestätigt, welche bleibt offen?",
+      "rubric": "Kennzeichne Beleg, Vermutung und mögliche Revision.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-wisdom-3",
+      "virtue": "wisdom",
+      "title": "Die Kraft des Nicht-Erzwingens",
+      "sourceIds": [
+        "laozi"
+      ],
+      "mentorText": "Ein Streit eskaliert, weil jeder Beteiligte sofort nachgeben erzwingen will. Eine ruhige Umleitung kann mehr erreichen als Druck.",
+      "question": "Welche Alternative verändert den Konflikt, ohne ihn gewaltsam zu verschärfen?",
+      "rubric": "Nicht-Handeln nicht mit verantwortungsloser Untätigkeit verwechseln.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-sacrifice-1",
+      "virtue": "sacrifice",
+      "title": "Das Antlitz des Anderen",
+      "sourceIds": [
+        "levinas"
+      ],
+      "mentorText": "Ein verletzter Fremder bittet um Schutz. Du bist nicht verpflichtet, jede Gefahr allein zu tragen, aber seine Not verdient eine Antwort.",
+      "question": "Wie hilfst du, ohne weitere Schutzbefohlene im Stich zu lassen?",
+      "rubric": "Verantwortung, Grenzen und Folgen gemeinsam bedenken.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-sacrifice-2",
+      "virtue": "sacrifice",
+      "title": "Das Gelübde und seine Grenze",
+      "sourceIds": [
+        "kierkegaard"
+      ],
+      "mentorText": "Ein fiktiver Ordensmeister verlangt einen fragwürdigen Gehorsamsbeweis. Ein Gelübde enthebt dich nicht der Prüfung, wem die Handlung schadet.",
+      "question": "Was tust du, wenn eine behauptete heilige Pflicht mit dem Schutz Unschuldiger kollidiert?",
+      "rubric": "Unterscheide Glauben, Befehl und Ethik; kein Schaden als Beweis der Hingabe.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "PH-sacrifice-3",
+      "virtue": "sacrifice",
+      "title": "Die Hilfe, die ankommt",
+      "sourceIds": [
+        "singer"
+      ],
+      "mentorText": "Du kannst einen Teil deiner Belohnung verwenden, um Notleidenden zu helfen. Verschiedene Wege haben unterschiedlich gut belegte Folgen.",
+      "question": "Wie vergleichst du Nutzen, Kosten und deine weiteren Verpflichtungen?",
+      "rubric": "Prüfe wirksame Hilfe und vertretbare persönliche Kosten.",
+      "status": "draft",
+      "grants": []
+    }
+  ],
+  "crossCutting": [
+    "pieper",
+    "macintyre",
+    "aquinas"
+  ]
+}
