@@ -10,3 +10,36 @@ r=B.react(arena,{element:"frost",cells:[{x:0,y:0}]});A.equal(r.arena.objects[2].
 r=B.react(arena,{element:"erde",cells:[{x:1,y:1}],occupied:[{x:1,y:1}]});A.ok(!r.arena.objects.some(o=>o.x===1&&o.y===1));
 r=B.react(arena,{element:"erde",cells:[{x:1,y:1}]});A.equal(r.arena.terrain["1,1"],"deckung");for(let i=0;i<3;i++)r=B.tick(r.arena);A.equal(r.arena.terrain["1,1"],undefined);
 console.log("Reaction bridge: ignition, spread, frost, occupancy, expiry passed");
+
+// Trusted observation has no Spellcraft, Discovery or save dependency.
+const trace=(state,action)=>{
+ const steps=[],snapshot=structuredClone(state);
+ const actual=B.react(state,action,x=>steps.push(structuredClone(x)));
+ A.deepEqual(actual,B.react(state,action));A.deepEqual(state,snapshot);
+ return {actual,steps};
+};
+const field={...arena,objects:[],zones:[]};
+for(const element of ['feuer','wasser','frost','blitz','wind','erde','licht','schatten','arkan']){
+ const {steps}=trace(arena,{element,cells:[{x:1,y:1},{x:2,y:2},{x:1,y:1}],origin:{x:0,y:0}});
+ A.equal(steps.length,2,element);
+}
+const wet={...field,zones:[{x:1,y:1,type:'wet',duration:4}]};
+let q=trace(wet,{element:'wasser',cells:[{x:1,y:1}]});
+A.deepEqual(q.steps[0].writes,[{kind:'max',location:{kind:'zone',type:'wet',x:1,y:1},duration:2,parents:[]}]);
+A.equal(q.actual.arena.zones[0].duration,4);
+q=trace(wet,{element:'frost',cells:[{x:1,y:1}]});
+A.deepEqual(q.steps[0].writes,[{kind:'clear',location:{kind:'zone',type:'wet',x:1,y:1}},{kind:'max',location:{kind:'zone',type:'ice',x:1,y:1},duration:3,parents:[{kind:'zone',type:'wet',x:1,y:1}]}]);
+const smoky={...field,zones:[{x:1,y:1,type:'smoke',duration:3},{x:2,y:1,type:'smoke',duration:1}]};
+q=trace(smoky,{element:'wind',cells:[{x:1,y:1}],origin:{x:0,y:1}});
+A.deepEqual(q.steps[0].writes,[{kind:'move',from:{kind:'zone',type:'smoke',x:1,y:1},location:{kind:'zone',type:'smoke',x:2,y:1}}]);
+A.deepEqual(q.actual.arena.zones,[{x:2,y:1,type:'smoke',duration:3}]);
+const burning={...arena,zones:[{x:2,y:2,type:'fire',duration:2}]};
+q=trace(burning,{element:'wind',cells:[{x:2,y:2}],origin:{x:1,y:2}});
+A.ok(q.steps[0].writes.some(w=>w.location.type==='fire'&&w.location.x===3&&w.parents.some(p=>p.x===2&&p.type==='fire')));
+A.ok(q.actual.events.some(e=>e.type==='windIgnite'));
+const conductive={...field,zones:[{x:1,y:1,type:'wet',duration:2},{x:2,y:1,type:'wet',duration:2},{x:4,y:4,type:'wet',duration:2}]};
+q=trace(conductive,{element:'blitz',cells:[{x:1,y:1}]});
+A.equal(q.steps[0].writes.length,2);A.ok(q.steps[0].writes.every(w=>w.location.type==='electric'&&w.parents.length===2));
+q=trace(field,{element:'erde',cells:[{x:1,y:1},{x:1,y:2}],occupied:[{x:1,y:1}]});
+A.deepEqual(q.steps[0].writes,[]);A.ok(q.steps[1].writes.some(w=>w.kind==='create'&&w.location.id==='earth:1,2'));
+console.log('Element trace: nine elements, equal MAX, clear, move, conductivity, wind ignition, wall and immutable input passed');
