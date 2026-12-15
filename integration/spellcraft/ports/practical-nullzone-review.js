@@ -8,7 +8,7 @@ const {ok,int}=require('../valcrest_spellcraft_work/modular_transaction');
 const pt=(x,y=2)=>({x,y,z:0});
 function measure(spec,answer){
  ok(spec?.taskId==='ARC-015'&&spec.practice===false&&int(answer?.center,0,7)&&int(answer?.tier,1,5),'PRACTICAL_ZONE_INPUT');
- const a={hp:20,maxHp:20,mana:40,actions:10,position:pt(answer.center),progress:{coreMastery:{'004':5},characterLevel:20},learnedFusions:[],harmony:50};
+ const a={hp:20,maxHp:20,mana:40,actions:10,position:pt(answer.center),progress:{coreMastery:{'004':5,arkanschild:5},characterLevel:20},learnedFusions:[],harmony:50};
  const s=journal.start({mode:'combat',revision:0,arena:{width:8,height:5,blocked:[],protected:[],nullzone:[]},actors:{instrument:a},effects:{},receipts:{},outbox:[]},'arc015-review');
  const r=cast.cast(s,{id:'zone',expectedRevision:0,actorId:'instrument',spellId:'004',rank:answer.tier,stationary:answer.tier>=3});
  ok(r.ok,'PRACTICAL_ZONE_CAST:'+r.code);

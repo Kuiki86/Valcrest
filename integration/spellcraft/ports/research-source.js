@@ -22,7 +22,7 @@ function projectCatalog(installation,structuredTrials){
    const r=require('./research-rules');
    if(t.executionMode==='practical'){
     const q=r.practicalRequirement(t.taskId);
-    ok(({'OPT-007':'opt007-rack-v1','OPT-014':'opt014-chamber-v1','ARC-011':'arc011-ward-bench-v1'})[t.taskId]===t.practicalRevision&&typeof t.practicalRevision==='string'&&t.recipeDecision===q.decision&&t.sourceCommit===q.sourceCommit,'PRACTICAL_INSTALLATION');
+    ok(({'OPT-007':'opt007-rack-v1','OPT-014':'opt014-chamber-v1','ARC-011':'arc011-ward-bench-v1','ELE-007':'ele007-dc-bench-v1','ELE-009':'ele009-diagnostic-bench-v1','ELE-016':'ele016-core-bench-v1'})[t.taskId]===t.practicalRevision&&typeof t.practicalRevision==='string'&&t.recipeDecision===q.decision&&t.sourceCommit===q.sourceCommit,'PRACTICAL_INSTALLATION');
     structured.set(t.taskId,t);
    }else if(r.createStructuredSimulationRules().quote(t.taskId).status==='structured-simulation-rule')structured.set(t.taskId,t);
   }
