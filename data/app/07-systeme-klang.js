@@ -149,7 +149,7 @@ function rc11TimeTick() {
     }
   }
   for (const c of n.contracts || []) {
-    if (c.reminded || now < c.due || !S.inv.items.some((i) => i.uid === c.uid && i.placed && i.def === 'IX-H01'))
+    if (c.broken || c.reminded || now < c.due || !S.inv.items.some((i) => i.uid === c.uid && i.placed && i.def === 'IX-H01'))
       continue;
     c.reminded = true;
     S.log.push({ who: 'sys', text: 'Vertragsfrist erreicht: ' + c.npc + ' – ' + c.terms });
@@ -166,7 +166,7 @@ function rc11DeadlineOpen(uid) {
   if (!it) return;
   const n = S.rc11Narrative,
     now = rc11Clock(),
-    entries = (n?.contracts || []).filter((c) => c.due > now);
+    entries = (n?.contracts || []).filter((c) => !c.broken && c.due > now);
   modal(
     '<h2>Bekannte Fristen</h2>' +
       entries
@@ -194,7 +194,7 @@ function rc11DeadlineAdd(uid, index, label, days) {
   if (!rc39Available() || !S.inv.items.some((i) => i.uid === uid && i.placed && i.def === 'IX-H10')) return false;
   const now = rc11Clock(),
     c = index === null ? null : S.rc11Narrative?.contracts?.[index];
-  if (index !== null && !c) return false;
+  if (index !== null && (!c || c.broken)) return false;
   days = Number(days);
   label = c ? c.npc + ': ' + c.terms : String(label || '').trim();
   const due = c ? c.due : now + days * 1440;
@@ -553,12 +553,11 @@ function rc11AlternativeOpen(uid) {
 }
 function rc11ContractRecord(p) {
   for (const it of rc11AdjacentInstance(p.uid, 'IX-C12')) {
-    const n = rc11TravelMemory();
-    n.recorders = n.recorders || {};
-    const r = n.recorders[it.uid];
-    if (!r?.active) continue;
+    const records = S.rc11Narrative?.recorders;
+    const r = records && Object.hasOwn(records,it.uid) ? records[it.uid] : null;
+    if (r?.active !== true || !Array.isArray(r.entries)) continue;
     const id = 'contract:' + rid();
-    if (r.entries.some((x) => x.id === id)) continue;
+    if (r.entries.some((x) => x?.id === id)) continue;
     r.entries.push({
       id,
       npc: p.target,
