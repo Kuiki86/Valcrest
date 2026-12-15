@@ -34,7 +34,7 @@ if [[ -n "${CHROME:-}" ]]; then python3 focus_test.py; fi
 if [[ "${SPELLCRAFT_REQUIRE_DISCOVERY:-0}" == 1 ]]; then
  [[ -f "$base/../discovery/registry.mjs" && -f "$base/../discovery/revocation.mjs" && -f "$base/../discovery/spellcraft-bridge.mjs" ]] || { echo "Required Discovery checkout missing" >&2; exit 1; }
 fi
-node --test "$base/ports/ports.test.cjs" "$base/ports/specialist-lifecycle.contract.cjs" "$base/ports/waves14-16.test.cjs" "$base/ports/structure-lifecycle.contract.cjs" "$base/ports/attribute-lifecycle.contract.cjs" "$base/ports/control-lifecycle.contract.cjs" "$base/ports/final-lifecycle.contract.cjs" "$base/ports/wave13-coverage.contract.cjs" "$base/ports/profile-qualification.contract.cjs" "$base/ports/research-progress.contract.cjs"
+node --test "$base/ports/ports.test.cjs" "$base/ports/specialist-lifecycle.contract.cjs" "$base/ports/waves14-16.test.cjs" "$base/ports/structure-lifecycle.contract.cjs" "$base/ports/attribute-lifecycle.contract.cjs" "$base/ports/control-lifecycle.contract.cjs" "$base/ports/final-lifecycle.contract.cjs" "$base/ports/wave13-coverage.contract.cjs" "$base/ports/profile-qualification.contract.cjs" "$base/ports/research-progress.contract.cjs" "$base/ports/research-rules.contract.cjs"
 if [[ -n "${CHROME:-}" ]]; then python3 "$base/ports/workshop-view.contract.py"; fi
 host=$(cd "${SPELLCRAFT_HOST:-$base/../..}" && pwd)
 if [[ "${SPELLCRAFT_REQUIRE_HOST:-0}" == 1 && ! -f "$host/tests/helpers/host.cjs" ]]; then echo "Required native host checkout missing" >&2; exit 1; fi

@@ -27,14 +27,24 @@ function createExistingSaveBoundary(game){
   ok(game.persistValid(draft)&&same(draft.persist,e.base.persist)&&fields.every(k=>Object.hasOwn(draft,k)),'LOCAL_NATIVE_MUTATION');
   const rest=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!fields.includes(k)));
   ok(same(rest(draft),rest(e.base)),'UNRELATED_NATIVE_CHANGE');
+  const minutes=event.minutes??0;
+  ok(int(minutes,0,1440)&&(!minutes||event.kind==='workshop-launch'&&typeof game.advanceWorkshopTime==='function'),'RESEARCH_TIME_RULE');
   const key='spellcraft-local-'+hash([e.base.persist.run_id,event.kind,event.requestId,event.actorId]);
+  let expected=draft;
   const r=game.tx(key,event,()=>{
    for(const k of fields)e.live[k]=copy(draft[k]);
+   if(minutes){
+    const clock=s=>s.day*1440+(s.min??420),before=clock(e.live);
+    ok(Number.isFinite(before),'RESEARCH_TIME_RULE');
+    game.advanceWorkshopTime(minutes);
+    ok(clock(e.live)===before+minutes&&same(e.live.persist,e.base.persist)&&same(e.live.spellcraft,draft.spellcraft)&&same(e.live.discovery,draft.discovery)&&!e.live.combat&&!e.live.suspendedCombat,'RESEARCH_TIME_RESULT');
+    expected=copy(e.live);
+   }
    if(!game.persistValid(e.live))throw Error('INVALID_NATIVE_SAVE');
    return true;
   },{rev:e.base.persist.revision});
   ok(r.status==='ok'&&r.revision===e.base.persist.revision+1&&game.S()===e.live&&
-   game.persistValid(e.live)&&fields.every(k=>same(e.live[k],draft[k]))&&e.live.persist.ledger.at(-1)?.rev===r.revision,'NATIVE_LEDGER_REJECTED');
+   game.persistValid(e.live)&&fields.every(k=>same(e.live[k],expected[k]))&&e.live.persist.ledger.at(-1)?.rev===r.revision,'NATIVE_LEDGER_REJECTED');
   game.save();
   return {revision:r.revision,persistence:'existing-save-scheduled'};
  }

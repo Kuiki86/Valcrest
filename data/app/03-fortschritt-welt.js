@@ -28,7 +28,7 @@ function spellcraftOpenWorkshopDraft(base){
 // permission is inferred from this function or from the current save alone.
 function spellcraftNativeWorkshopPorts(){
  return Object.freeze({game:Object.freeze({S:()=>S,U:()=>U,persistValid,tx,save,SUBJ,KRAFTSCHULE,
-  vcWorkshopHere,chronoOpen,kraftOpen,canKraft}),openIsolated:spellcraftOpenWorkshopDraft});
+  vcWorkshopHere,chronoOpen,kraftOpen,canKraft,advanceWorkshopTime:minutes=>{if(!Number.isSafeInteger(minutes)||minutes<=0||minutes>1440)throw Error('RESEARCH_TIME_RULE');advMin(minutes);}}),openIsolated:spellcraftOpenWorkshopDraft});
 }
 const PH=hr=>hr>=6&&hr<11?0:hr>=11&&hr<17?1:hr>=17&&hr<22?2:3;
 const clock=()=>{const m=Math.round(S.min??420)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};

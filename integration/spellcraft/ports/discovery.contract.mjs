@@ -653,6 +653,7 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
  const {createNativeWorkshopHost}=await import('./native-workshop-host.js');
  const {nativeName}=await import('./native-research-access.js');
  const {readProgress}=await import('./research-progress.js');
+ const {readRule:canonicalRule,quote}=await import('./research-rules.js');
  const {projectCatalog}=await import('./research-source.js');
  const {designSnapshot}=await import('./research-index.js');
  const d={...await load('research-launch'),...await load('research-completion'),...await load('save-adapter'),...await load('registry')};
@@ -698,7 +699,8 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
      taskId:o.taskId,expectedSaveRevision:o.expectedSaveRevision,
      mana:kind==='launch'?(ruleMode==='insufficient'?200:2):0,
      materials:kind==='launch'?{[ruleMode==='unknown-material'?'unknown-material':'staub']:1}:{},
-     xp:ruleMode==='illegal-xp'?3:0,researchXP:kind==='complete-success'?10:undefined};
+     xp:ruleMode==='illegal-xp'?3:0,researchXP:kind==='complete-success'?10:undefined,
+     minutes:kind==='launch'?quote(taskId).minutes:0};
    };
   const mk=()=>{
    const ports=g.spellcraftNativeWorkshopPorts();
@@ -736,9 +738,12 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
    const before=copy(s);ruleMode=mode;await A.rejects(mk().launch('hero',launch),error);A.deepEqual(s,before);A.equal(impacts,0);
   }
   ruleMode='valid';
+  const nativeMinute=s.day*1440+s.min;
   const first=await mk().launch('hero',launch);
-  A.equal(s.hero.mana,18);A.equal(s.hero.mats.staub,2);A.equal(impacts,1);
+  A.equal(s.day*1440+s.min,nativeMinute+quote(taskId).minutes);
+  A.ok(s.hero.mana>=18);A.equal(s.hero.mats.staub,2);A.equal(impacts,1);
   A.deepEqual(await mk().launch('hero',launch),first);A.equal(impacts,1);A.equal(s.hero.mats.staub,2);
+  A.equal(s.day*1440+s.min,nativeMinute+quote(taskId).minutes);
   const bad={requestId:'wrong1',attemptId:first.attemptId,expectedRunId:runId,expectedSaveRevision:s.persist.revision,answer:wrong};
   const xp=s.hero.xp;
   A.equal((await mk().complete('hero',bad)).success,false);A.equal(s.hero.xp,xp);
@@ -753,6 +758,7 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   g.U().slot=1;g.vcSaveBaseline(g.lkey(1),true);
   A.deepEqual(await mk().launch('hero',{...resume,requestId:'resumeAfterReload'}),first);
   A.equal(s.hero.mats.staub,2);A.equal(s.persist.ledger.length,2);A.equal(impacts,2);
+  A.equal(s.day*1440+s.min,nativeMinute+quote(taskId).minutes);
   const good={...bad,requestId:'good1',answer,expectedSaveRevision:s.persist.revision};
   s.present=[];await A.rejects(mk().complete('hero',good),/TASK_UNAVAILABLE/);s.present=[tutorName];
   const passed=await mk().complete('hero',good);A.equal(passed.success,true);A.equal(s.hero.xp,xp);A.equal(impacts,3);

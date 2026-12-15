@@ -9,8 +9,10 @@ const {createLocalWorkshop}=require('./local-workshop');
 const {createNativeWorkshopImpact}=require('./native-workshop-impact');
 const {projectAccess}=require('./native-research-access');
 const {projectCatalog}=require('./research-source');
+const rules=require('./research-rules');
+const {localEpoch}=require('../../../data/spellcraft-native-primitives.js');
 const copy=structuredClone;
-function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,authorize,readEpoch,readAssignment,readInstallation,allocateTrial,readRule,openIsolated}={}){
+function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,authorize,readEpoch=localEpoch,readAssignment,readInstallation,allocateTrial,readRule=rules.readRule,openIsolated}={}){
  if(enabled!==true)return Object.freeze({enabled:false});
  ok([authenticate,authorize,readEpoch,readAssignment,readInstallation,allocateTrial,readRule,openIsolated].every(f=>typeof f==='function')&&
   ['createRegistry','readDiscoveryProjection','createResearchLaunchService','createResearchCompletionService'].every(k=>typeof discovery?.[k]==='function'),'WORKSHOP_HOST_PORTS');
@@ -62,6 +64,8 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
     const n=openIsolated(checkpoint);ok(n!==game&&n?.S?.()!==e.live,'WORKSHOP_NATIVE_ISOLATION');return n;
    }});
    const result=stage(base,order,phase);
+   ok(rule.minutes===undefined||int(rule.minutes,0,1440)&&(!rule.minutes||phase==='launch'),'RESEARCH_TIME_RULE');
+   result.minutes=rule.minutes??0;
    if(phase==='complete-success'){
     const task=catalog.tasks.find(t=>t.id===order.taskId);ok(task,'RESEARCH_XP_DISCIPLINE');
     result.researchReward={...rule,disciplineId:task.disciplineId};

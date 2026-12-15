@@ -42,13 +42,14 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
   // With neither cost nor reward a gameplay mutation is not authorized.
   if(!plan.costApplied&&!plan.rewardApplied)ok(same(plan.hero,e.base.hero)&&same(plan.inv,e.base.inv),'WORKSHOP_IMPACT');
   ok(plan.researchReward===undefined||kind==='complete-success','WORKSHOP_IMPACT');
-  const draft=copy(e.base);draft.hero=copy(plan.hero);draft.inv=copy(plan.inv);return {draft,impact:{costApplied:plan.costApplied,rewardApplied:plan.rewardApplied},researchReward:plan.researchReward};
+  ok(plan.minutes===undefined||int(plan.minutes,0,1440)&&(!plan.minutes||kind==='launch'),'RESEARCH_TIME_RULE');
+  const draft=copy(e.base);draft.hero=copy(plan.hero);draft.inv=copy(plan.inv);return {draft,impact:{costApplied:plan.costApplied,rewardApplied:plan.rewardApplied},researchReward:plan.researchReward,minutes:plan.minutes??0};
  }
- function save(e,draft,w,order,kind){
+ function save(e,draft,w,order,kind,minutes=0){
   draft.spellcraft??={revision:0};draft.spellcraft.workshop=w;
   ok(int(draft.spellcraft.revision)&&int(draft.spellcraft.revision+1),'WORKSHOP_SAVE_SHAPE');
   draft.spellcraft.revision++;
-  return boundary.commit(e,draft,['spellcraft','hero','inv'],{kind:'workshop-'+kind,actorId:order.actorId,requestId:order.requestId,digest:hash(order)});
+  return boundary.commit(e,draft,['spellcraft','hero','inv'],{kind:'workshop-'+kind,actorId:order.actorId,requestId:order.requestId,digest:hash(order),...(minutes?{minutes}: {})});
  }
  // A per-invocation closure keeps trusted context and input out of mutable
  // shared session globals, including overlapping async UI requests.
@@ -61,10 +62,11 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
     const w=copy(store(e.base)),k=key(a.actorId,q.requestId),attemptId='attempt-'+k.slice(0,40);
     ok(!w.receipts[k]&&!w.attempts[attemptId]&&!Object.values(w.attempts).some(t=>t.actorId===a.actorId&&t.assignmentId===order.assignmentId&&t.discoveryId===order.discoveryId&&
      (t.status==='open'||(t.status==='completed'&&['planId','discoveryRevision','researchRevision'].every(f=>t[f]===order[f])))),'WORKSHOP_ATTEMPT_EXISTS');
-    const {draft,impact:proof}=impact(e,order,'launch');
+    const {draft,impact:proof,minutes}=impact(e,order,'launch');
+    if(minutes)proof.minutes=minutes;
     w.attempts[attemptId]={...copy(order),verified:true,attemptId,status:'open',helpLevel:taskHelpLevel(w,order)};
     w.receipts[k]={kind:'launch',actorId:a.actorId,runId:order.runId,request:copy(q),revision:q.expectedSaveRevision+1,attemptId,impact:proof};
-    save(e,draft,w,order,'launch');
+    save(e,draft,w,order,'launch',minutes);
     return {committed:true,attempt:copy(order),attemptId};
    },
    loadAttempt:async(_actor,input)=>{
