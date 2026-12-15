@@ -1,0 +1,21 @@
+name: Spellcraft native provenance library
+on:
+  pull_request:
+    paths:
+      - 'data/spellcraft-native-*.js'
+      - 'data/combat-elements.js'
+      - 'data/combat-reaction-bridge.js'
+      - 'tests/spellcraft-native-provenance.cjs'
+      - '.github/workflows/spellcraft-provenance-module.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-provenance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/spellcraft-native-provenance.cjs

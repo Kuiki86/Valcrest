@@ -1,0 +1,3 @@
+# Native provenance library – isolated module
+
+Source #142 at 4d74ea59b08fb425efa97cd0ce2de9738b4fff84. Both native-effect library blobs are copied unchanged; no app scripts, index, save, installation marker, access grant or Discovery changes. Depends on elemental trace #165. Eight focused tests exercise the standalone projection only: crypto parity, supported data equality, status, disease, shield bounds, deferred identity and fail-closed ritual dependency. Production integration (all native host writers, D04 authorization, canonical treatment and complete browser/native contracts) stays in #142. This draft must not be interpreted as T1b acceptance or merged without renewed source parity and combined qualification. No new game rule or storage system.
