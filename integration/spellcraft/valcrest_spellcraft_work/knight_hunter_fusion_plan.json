@@ -1,0 +1,369 @@
+[
+  {
+    "conceptId": "KPJ-01",
+    "name": "Geweihte Klinge",
+    "route": "reuse",
+    "references": [
+      "segensklinge",
+      "ALT-011"
+    ],
+    "recipe": null,
+    "mechanic": "Licht-Waffenbeschichtung; ALT-011 ist die separate manifestierte Klinge, kein Ersatz.",
+    "visual": {
+      "id": "concept-kpj-01",
+      "description": "Goldene Lichtader entlang der echten Schneide",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-02",
+    "name": "Heiliger Schmetterschlag",
+    "route": "fusion",
+    "references": [],
+    "recipe": [
+      "segensklinge",
+      "kraftstoss"
+    ],
+    "mechanic": "Bestätigter Nahkampftreffer mit Licht und optional hostgeprüftem Impuls; kein doppelter Grundtreffer.",
+    "visual": {
+      "id": "concept-kpj-02",
+      "description": "Goldener Fächer am Trefferpunkt",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-03",
+    "name": "Aura des Mutes",
+    "route": "pending",
+    "references": [
+      "ALT-062"
+    ],
+    "recipe": null,
+    "mechanic": "Segen der Entschlossenheit als Quelle für Angstresistenz; Rezept mit Verwirrung fachlich prüfen.",
+    "visual": {
+      "id": "concept-kpj-03",
+      "description": "Warmer goldener Puls mit aufsteigenden Funken",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-04",
+    "name": "Aura des Schutzes",
+    "route": "pending",
+    "references": [
+      "ALT-060",
+      "pair:arkanschild:heiligeslicht"
+    ],
+    "recipe": null,
+    "mechanic": "Lebensbastion als Gruppenprojektion, Sonnenschild bleibt persönlicher Schild; kein Schildpool je Eintritt.",
+    "visual": {
+      "id": "concept-kpj-04",
+      "description": "Überlappende feine goldene Schildbögen",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-05",
+    "name": "Aura der Läuterung",
+    "route": "fusion",
+    "references": [
+      "pair:004:heiligeslicht"
+    ],
+    "recipe": [
+      "019",
+      "004"
+    ],
+    "mechanic": "Zeitlich begrenzte Statusresistenz; keine automatische Entfernung von Flüchen oder Nullzonenwirkung.",
+    "visual": {
+      "id": "concept-kpj-05",
+      "description": "Weißgoldene Wellen mit sich auflösenden violetten Partikeln",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-06",
+    "name": "Aura der Vergeltung",
+    "route": "fusion",
+    "references": [],
+    "recipe": [
+      "arkanschild",
+      "segensklinge"
+    ],
+    "mechanic": "Reaktion auf bestätigten feindlichen Treffer; kein Trigger auf Gegenschaden, kein erfundener Schaden.",
+    "visual": {
+      "id": "concept-kpj-06",
+      "description": "Kurzer goldener Rückstrahl zum Angreifer",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-07",
+    "name": "Aura der Erneuerung",
+    "route": "pending",
+    "references": [
+      "ALT-061"
+    ],
+    "recipe": null,
+    "mechanic": "Segen der Erneuerung als Gruppenprojektion, tatsächliche LP-Heilung begrenzen; kein Wiedereintrittstick.",
+    "visual": {
+      "id": "concept-kpj-07",
+      "description": "Grüngoldene Bodenringe und Lichtblätter",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-08",
+    "name": "Geweihter Boden",
+    "route": "fusion",
+    "references": [],
+    "recipe": [
+      "heiligeslicht",
+      "runenwall"
+    ],
+    "mechanic": "Stationäre Lichtzone mit hostbestätigten Speziesfiltern; kein automatischer Untotenschaden ohne Regel.",
+    "visual": {
+      "id": "concept-kpj-08",
+      "description": "Goldene Runen in einem stationären Bodenmuster",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-09",
+    "name": "Letztes Aufgebot",
+    "route": "fusion",
+    "references": [],
+    "recipe": [
+      "019",
+      "012"
+    ],
+    "mechanic": "Defensiver Effekt unter Lebensschwelle, ohne HP-Schwellen-Pingpong oder neue Lebenspunkte.",
+    "visual": {
+      "id": "concept-kpj-09",
+      "description": "Verdichteter weißgoldener Körperumriss",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-10",
+    "name": "Lichturteil",
+    "route": "fusion",
+    "references": [],
+    "recipe": [
+      "heiligeslicht",
+      "jaegermal"
+    ],
+    "mechanic": "Gezielter heiliger Angriff mit Jagdmarkierung; Schadensart und Trefferregel noch festzulegen.",
+    "visual": {
+      "id": "concept-kpj-10",
+      "description": "Senkrechter goldener Lichtimpuls mit Zielzeichen",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-11",
+    "name": "Jägermal",
+    "route": "reuse",
+    "references": [
+      "jaegermal"
+    ],
+    "recipe": null,
+    "mechanic": "Vorhandenes Hostprofil erhalten; Markierung nicht aus Legacy-Schadensmetadaten ableiten.",
+    "visual": {
+      "id": "concept-kpj-11",
+      "description": "Bernsteinfarbenes Zielzeichen",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-12",
+    "name": "Adlerauge",
+    "route": "variant",
+    "references": [
+      "008",
+      "ERK-01"
+    ],
+    "recipe": null,
+    "mechanic": "Fernwahrnehmung ohne automatisches Treffen; Späherauge bleibt eigenes Erkundungsobjekt.",
+    "visual": {
+      "id": "concept-kpj-12",
+      "description": "Bernsteinfarbene Iris mit feinem Fokusrahmen",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-13",
+    "name": "Meisterfährte",
+    "route": "reuse",
+    "references": [
+      "pair:ERK-02:jaegermal",
+      "pair:ERK-03:jaegermal"
+    ],
+    "recipe": null,
+    "mechanic": "Bestehende Ätherische Spurensuche und Sphärenfährte, keine neue parallele Peilung.",
+    "visual": {
+      "id": "concept-kpj-13",
+      "description": "Verblasste goldene Spurpartikel",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-14",
+    "name": "Schwachstellenblick",
+    "route": "fusion",
+    "references": [
+      "ERK-01"
+    ],
+    "recipe": [
+      "jaegermal",
+      "ERK-01"
+    ],
+    "mechanic": "Nur bestätigte körperliche Schwachstellen; kein automatischer Trefferbonus oder private Gegnerdaten.",
+    "visual": {
+      "id": "concept-kpj-14",
+      "description": "Kurzer punktueller bernsteinfarbener Fokus",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-15",
+    "name": "Elementarpfeil",
+    "route": "variant",
+    "references": [
+      "segensklinge",
+      "giftklinge",
+      "funke",
+      "frostsplitter",
+      "hexblitz"
+    ],
+    "recipe": null,
+    "mechanic": "Waffen-/Projektilform mit passendem Element; Host-Munitionsregeln und Modifier-Matrix zuerst prüfen.",
+    "visual": {
+      "id": "concept-kpj-15",
+      "description": "Elementabhängige Lichtspur am realen Projektil",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-16",
+    "name": "Fesselgeschoss",
+    "route": "fusion",
+    "references": [],
+    "recipe": [
+      "jaegermal",
+      "dornen"
+    ],
+    "mechanic": "Bestätigter Projektiltreffer kann Ranken-Kontrolle auslösen; keine garantierte Bewegungsblockade.",
+    "visual": {
+      "id": "concept-kpj-16",
+      "description": "Ranken wachsen am tatsächlichen Einschlag",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-17",
+    "name": "Geisterfalle",
+    "route": "fusion",
+    "references": [],
+    "recipe": [
+      "002",
+      "tiergeist"
+    ],
+    "mechanic": "Wächterrune mit Kreaturenfilter und bestätigter Auslösung; keine gratis Beschwörung.",
+    "visual": {
+      "id": "concept-kpj-17",
+      "description": "Blassgrüne Pfotenrune und geisterhafter Ring",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-18",
+    "name": "Lautloser Schritt",
+    "route": "fusion",
+    "references": [
+      "pair:G-034:arkanschild"
+    ],
+    "recipe": [
+      "G-034",
+      "trugbild"
+    ],
+    "mechanic": "Bewegungsgeräusch maskieren, nicht Stillefeld duplizieren; keine optische Unsichtbarkeit ohne Regel.",
+    "visual": {
+      "id": "concept-kpj-18",
+      "description": "Dezente graublaue Schallwellen, die an den Füßen auslaufen",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-19",
+    "name": "Ruf der Wildnis",
+    "route": "reuse",
+    "references": [
+      "tiergeist",
+      "pair:G-026:tiergeist",
+      "pair:G-026:dornen"
+    ],
+    "recipe": null,
+    "mechanic": "Gefährten über Originalwerte und Companion Engine; keine zweite Beschwörungsskalierung.",
+    "visual": {
+      "id": "concept-kpj-19",
+      "description": "Naturgrüner Ruf mit geisterhafter Silhouette",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  },
+  {
+    "conceptId": "KPJ-20",
+    "name": "Bannpfeil",
+    "route": "pending",
+    "references": [
+      "ALT-018",
+      "pair:004:ERK-01"
+    ],
+    "recipe": null,
+    "mechanic": "Bannklinge zunächst Waffen-/Projektilkompatibilität prüfen; Gezielter Bann bleibt getrennt.",
+    "visual": {
+      "id": "concept-kpj-20",
+      "description": "Silbervioletter Pfeilschweif und zerfallende Runen",
+      "renderStatus": "concept_only"
+    },
+    "status": "development_scope_accepted_design_pending",
+    "executionReady": false
+  }
+]

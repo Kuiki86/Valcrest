@@ -1,0 +1,12 @@
+{
+  "scope": "semantic art directions only; variant rendering not integrated",
+  "tiersprache": {"cast":"nature-dialogue-ripples","persistent":"subtle-leaf-sound-waves","palette":"nature-green"},
+  "012": {
+    "STR":{"motif":"crimson-strength-runes","palette":"red-gold"},
+    "GES":{"motif":"silver-motion-threads","palette":"silver-teal"},
+    "KON":{"motif":"amber-vitality-shell","palette":"amber"},
+    "INT":{"motif":"blue-geometric-clarity","palette":"arcane-blue"},
+    "WEI":{"motif":"violet-perception-halo","palette":"violet"},
+    "CHA":{"motif":"golden-presence-radiance","palette":"gold"}
+  }
+}

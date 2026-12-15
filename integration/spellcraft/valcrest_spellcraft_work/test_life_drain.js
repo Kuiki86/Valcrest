@@ -1,0 +1,40 @@
+'use strict';
+const A=require('node:assert/strict'),c=require('./cast_engine'),j=require('./combat_chronicle'),u=require('./summon_engine'),sc=require('./spellcraft'),ld=require('./life_drain'),units=require('./combatant');
+let n=0;function test(name,fn){fn();n++;console.log('PASS '+name)}
+const S=ld.BLOOD,F='pair:G-026:funke';
+const fixture={creatureId:'fixture',revision:'test',hp:40,movement:5,ac:12,attack:5,shield:4,dice:[2,6],damageBonus:2,statusIds:[],abilityIds:['drain'],abilityProfiles:{drain:{kind:'life-drain',percent:50}}};
+function actor(x,y,core=5){let progress={characterLevel:20,coreMastery:{'G-026':core},fusionMastery:{}};for(const k of [S,F]){progress.fusionMastery[k]=4;for(const q of sc.inspect(k).cores)if(q!=='G-026')progress.coreMastery[q]=5;}return {hp:40,maxHp:100,mana:100,actions:8,position:{x,y},harmony:75,learnedFusions:[S,F],progress};}
+function state(core=5){return j.start({originalCreatureCatalog:{[S]:structuredClone(fixture),[F]:structuredClone(fixture)},revision:0,mode:'combat',arena:{width:8,height:8,blocked:[],protected:[],nullzone:[]},actors:{hero:actor(1,3,core),foe:actor(3,3),ally:actor(4,4)},effects:{},receipts:{},outbox:[]},'battle');}
+function good(fn,s,r){const b=structuredClone(s),x=fn(s,r);A.ok(x.ok,x.code);A.deepEqual(s,b);return x;}
+function bad(fn,s,r,code){const b=structuredClone(s),x=fn(s,r);A.equal(x.ok,false);A.equal(x.code,code);A.equal(x.state,s);A.deepEqual(s,b);A.deepEqual(x.events,[]);}
+function cast(s=state(),spell=S){s=good(c.cast,s,{id:'sum',expectedRevision:s.revision,actorId:'hero',spellId:spell,rank:2,units:[{profile:spell,position:{x:2,y:3},command:'attack'}]}).state;s.summons.sum.units['sum.1'].hp=10;return s;}
+const hc={initiativeConfirmed:true,authorized:true,visible:true,hostile:true,commandAllowed:true,hitPassed:true,rawDamage:10,drainEligible:true};
+function req(s,extra={}){return {id:'drain',expectedRevision:s.revision,unitId:'sum.1',targetId:'foe',abilityId:'drain',hostCheck:hc,...extra};}
+function drain(s,extra={}){return good(u.lifeDrain,s,req(s,extra));}
+function hp(s){return units.get(s,'sum.1').hp;}
+test('IV and V scale the damage exactly once, then apply original drain ratio',()=>{for(const r of [4,5]){const s=cast(state(r)),x=drain(s);A.equal(x.receipt.hpLoss,r===4?9:10);A.equal(x.receipt.healing,r===4?4:5);A.equal(hp(x.state),r===4?14:15);A.equal(x.state.actors.hero.hp,40);A.equal(x.state.actors.hero.mana,s.actors.hero.mana);A.equal(x.state.actors.hero.actions,s.actors.hero.actions);}});
+test('III rejects special',()=>{let s=cast(state(3));bad(u.lifeDrain,s,req(s),'DRAIN_NOT_ALLOWED');});
+test('wrong elemental profile rejected',()=>{let s=cast(state(),F);bad(u.lifeDrain,s,req(s),'DRAIN_WRONG_PROFILE');});
+test('unknown original ability denied',()=>{let s=cast();bad(u.lifeDrain,s,req(s,{abilityId:'fake'}),'DRAIN_NOT_ALLOWED');});
+test('malformed drain profiles rejected before summon',()=>{for(const percent of [0,101,-1,1.5,NaN]){let s=state();s.originalCreatureCatalog[S].abilityProfiles.drain.percent=percent;bad(c.cast,s,{id:'sum',expectedRevision:0,actorId:'hero',spellId:S,rank:2,units:[{profile:S,position:{x:2,y:3},command:'attack'}]},'INVALID_ORIGINAL_ABILITY_PROFILE');}});
+test('host eligibility mandatory and not supplied by client amounts',()=>{let s=cast();bad(u.lifeDrain,s,req(s,{hostCheck:{...hc,drainEligible:undefined}}),'DRAIN_HOST_REQUIRED');bad(u.lifeDrain,s,req(s,{percent:100}),'INVALID_MODULE_REQUEST');});
+test('resistance reduces actual healing',()=>{let s=cast();s.actors.foe.resistances={blut:50};let x=drain(s);A.equal(x.receipt.hpLoss,5);A.equal(x.receipt.healing,2);});
+test('complete resistance prevents drain',()=>{let s=cast();s.actors.foe.resistances={blut:100};let x=drain(s);A.equal(x.receipt.hpLoss,0);A.equal(hp(x.state),10);A.equal(x.receipt.healing,0);});
+test('partial shield reduces drain',()=>{let s=cast();s.actors.foe.elementShield=require('./shield_engine').make(sc.pairKey('arkanschild','funke'),1,'ordinary');let x=drain(s);A.ok(x.events.some(e=>e.type==='shield.hit'));A.equal(x.receipt.healing,Math.floor(x.receipt.hpLoss/2));A.ok(x.receipt.hpLoss<10);});
+test('overkill counts only real hp loss, dead target still allows drain',()=>{let s=cast();s.actors.foe.hp=3;let x=drain(s);A.equal(x.receipt.hpLoss,3);A.equal(x.receipt.healing,1);A.equal(x.state.actors.foe.hp,0);});
+test('cannot overheal',()=>{let s=cast();s.summons.sum.units['sum.1'].hp=39;let x=drain(s);A.equal(x.receipt.healing,1);A.equal(hp(x.state),40);});
+test('full hp gives no duplicate heal event',()=>{let s=cast();s.summons.sum.units['sum.1'].hp=40;let x=drain(s);A.equal(x.receipt.healing,0);A.ok(!x.events.some(e=>e.type==='heal.applied'));});
+test('ineligible target still takes normal damage',()=>{let x=drain(cast(),{hostCheck:{...hc,drainEligible:false}});A.equal(x.receipt.hpLoss,10);A.equal(x.receipt.healing,0);});
+test('miss spends action with no heal',()=>{let s=cast(),x=drain(s,{hostCheck:{...hc,hitPassed:false,rawDamage:undefined}});A.equal(x.receipt.healing,0);A.equal(x.state.actors.foe.hp,40);A.equal(x.state.summons.sum.units['sum.1'].lastActionRound,1);});
+test('target nullzone suppresses drain only',()=>{let s=cast();s.arena.nullzone=[{x:3,y:3}];let x=drain(s);A.equal(x.receipt.hpLoss,10);A.equal(x.receipt.healing,0);});
+test('source and owner nullzone suppress action',()=>{for(const p of [{x:2,y:3},{x:1,y:3}]){let s=cast();s.arena.nullzone=[p];bad(u.lifeDrain,s,req(s),'COMPANION_ACTION_UNAVAILABLE');}});
+test('shared action budget prevents ordinary follow-up attack',()=>{let s=drain(cast()).state;let {drainEligible,...h}=hc;bad(u.attack,s,{id:'normal',expectedRevision:s.revision,unitId:'sum.1',targetId:'foe',hostCheck:h},'COMPANION_ACTION_UNAVAILABLE');});
+test('ordinary attacks do not automatically heal',()=>{let s=cast();let {drainEligible,...h}=hc;let x=good(u.attack,s,{id:'normal',expectedRevision:s.revision,unitId:'sum.1',targetId:'foe',hostCheck:h});A.equal(hp(x.state),10);});
+test('save replay cannot heal or damage twice',()=>{let s=cast(),r=req(s),x=drain(s),saved=JSON.parse(JSON.stringify(x.state)),y=u.lifeDrain(saved,r);A.ok(y.replayed);A.equal(y.events.length,0);A.equal(hp(y.state),15);A.equal(y.state.actors.foe.hp,30);});
+test('ordinary attack cannot reuse drain transaction id',()=>{let s=drain(cast()).state;let {drainEligible,...h}=hc;bad(u.attack,s,{id:'drain',expectedRevision:s.revision,unitId:'sum.1',targetId:'foe',hostCheck:h},'REQUEST_ID_REUSED');});
+test('same transaction records damage before actual heal with ownership',()=>{let x=drain(cast());let a=x.state.chronicle.entries.filter(e=>['damage.applied','heal.applied'].includes(e.type));A.equal(a.length,2);A.equal(a[0].transactionId,a[1].transactionId);A.equal(a[1].healing,5);A.equal(a[1].sourceId,'sum.1');A.equal(a[1].recipientId,'sum.1');A.equal(a[1].ownerId,'hero');});
+test('invalid concentration check rolls back both damage and healing',()=>{let s=cast();bad(u.lifeDrain,s,req(s,{hostCheck:{...hc,concentrationChecks:{foe:true}}}),'UNUSED_CONCENTRATION_CHECK');});
+test('pure drain arithmetic bounds and floor',()=>{for(let loss=0;loss<=100;loss++)for(let pct=1;pct<=100;pct++){let n=ld.amount(loss,pct);A.equal(n,Math.floor(loss*pct/100));A.ok(n<=loss);}A.throws(()=>ld.amount(5,101));});
+test('target summon native shield is excluded from drain',()=>{let s=cast();s.actors.foe.position={x:4,y:3};s=good(c.cast,s,{id:'foesum',expectedRevision:s.revision,actorId:'foe',spellId:F,rank:2,units:[{profile:F,position:{x:3,y:3},command:'attack'}]}).state;let x=drain(s,{targetId:'foesum.1'});A.equal(x.receipt.hpLoss,6);A.equal(x.receipt.healing,3);A.equal(units.get(x.state,'foesum.1').nativeShield,0);});
+test('full shield absorption yields zero healing',()=>{let s=cast();s.actors.foe.elementShield=require('./shield_engine').make(sc.pairKey('arkanschild','steinhaut'),4,'ordinary');let x=drain(s);A.equal(x.receipt.hpLoss,0);A.equal(x.receipt.healing,0);A.equal(hp(x.state),10);});
+console.log(`RESULT ${n}/${n} life drain tests passed`);
