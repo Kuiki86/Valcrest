@@ -36,3 +36,6 @@ Node 22+ und Python Playwright mit Chromium `/usr/bin/chromium`. Modelltests: `n
 
 ## Verbleibende Arbeit
 W18.7: 96 finale Nexus-Grafiken und fachbezogene finale Laborassets, visuelle Abnahme, konsistente Immersionssprache für neue UI-Texte. W18.8: unabhängige fachliche Validierung, menschliche Spielabnahme, weitere Spezialtyp-Varianten und optional freie Baukästen, Abstimmung der tatsächlichen Hostinstallation/Save-/Replay-/NPC-Anbindung. Weder produktive Freischaltung noch Änderungen in parallel laufenden PRs. Die aktuelle Fassung ist eine lokale, funktionsfähige Vertiefungsstufe; nicht als Produktionsabnahme kennzeichnen.
+
+## W18.7b.1 · Grafikaudit (15.12.2026)
+45/64 Aspekte und 8/8 Disziplinembleme als geprüfte Rastervorschau; 19 Aspekte behalten SVG-Rückfallgrafiken. 32 statische Reserveobjekte, keine fertig montierten Instrumentenkits. Siehe `visuals/README.md`, `visuals/AUDIT.csv` und `visuals/manifest.json`. Das Spielmodell, NPC-Zuordnungen und Host-Gates sind unverändert. Neue Tests: `node visuals/test.js`, `python visuals/browser_test.py`.

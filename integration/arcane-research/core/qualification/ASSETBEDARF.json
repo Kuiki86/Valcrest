@@ -1,5 +1,5 @@
 {
-  "status": "Designbedarf, kein Rendering; keine Freigabe neuer Spielregeln",
+  "status": "W18.7b.1: geprüfte Rastervorschau teilweise vorhanden; keine finale Grafik-/Spielabnahme. Statische Reserve separat.",
   "counts": {
     "lab-instrument-kit": 123,
     "aspect": 64,
@@ -1613,12 +1613,14 @@
       "id": "n2-aspect-ARC1",
       "kind": "aspect",
       "label": "Schwingung",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ARC1",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-ARC2",
@@ -1679,12 +1681,14 @@
       "id": "n2-aspect-ARC7",
       "kind": "aspect",
       "label": "Resonanz",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ARC7",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-ARC8",
@@ -1701,89 +1705,105 @@
       "id": "n2-aspect-MEC1",
       "kind": "aspect",
       "label": "Masse",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MEC1",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MEC2",
       "kind": "aspect",
       "label": "Erdzug",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MEC2",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MEC3",
       "kind": "aspect",
       "label": "Kraft",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MEC3",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MEC4",
       "kind": "aspect",
       "label": "Drehwucht",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MEC4",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MEC5",
       "kind": "aspect",
       "label": "Hebelarm",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MEC5",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MEC6",
       "kind": "aspect",
       "label": "Werk",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MEC6",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MEC7",
       "kind": "aspect",
       "label": "Energie",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MEC7",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MEC8",
       "kind": "aspect",
       "label": "Güte",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MEC8",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-ELE1",
@@ -1833,12 +1853,14 @@
       "id": "n2-aspect-ELE5",
       "kind": "aspect",
       "label": "Hexstrom",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ELE5",
+      "visualNote": "Blitz als Symbol für Hexstrom, keine quantitative Darstellung."
     },
     {
       "id": "n2-aspect-ELE6",
@@ -1866,12 +1888,14 @@
       "id": "n2-aspect-ELE8",
       "kind": "aspect",
       "label": "Abschirmung",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ELE8",
+      "visualNote": "Stilisiertes Schutzschild als Symbol für Abschirmung; keine physikalische Feldvisualisierung."
     },
     {
       "id": "n2-aspect-OPT1",
@@ -1910,12 +1934,14 @@
       "id": "n2-aspect-OPT4",
       "kind": "aspect",
       "label": "Dispersion",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-OPT4",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-OPT5",
@@ -1965,353 +1991,417 @@
       "id": "n2-aspect-ALC1",
       "kind": "aspect",
       "label": "Teilchen",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ALC1",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-ALC2",
       "kind": "aspect",
       "label": "Gemisch",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ALC2",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-ALC3",
       "kind": "aspect",
       "label": "Lösung",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ALC3",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-ALC4",
       "kind": "aspect",
       "label": "Konzentration",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ALC4",
+      "visualNote": "Teilchen im Gefäß als symbolische Konzentration; keine quantitative Messung, spätere Überarbeitung empfohlen."
     },
     {
       "id": "n2-aspect-ALC5",
       "kind": "aspect",
       "label": "Ionen",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ALC5",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-ALC6",
       "kind": "aspect",
       "label": "Redox",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ALC6",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-ALC7",
       "kind": "aspect",
       "label": "Katalyse",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ALC7",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-ALC8",
       "kind": "aspect",
       "label": "Stoffbilanz",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-ALC8",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-THE1",
       "kind": "aspect",
       "label": "Feuer",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-THE1",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-THE2",
       "kind": "aspect",
       "label": "Wärme",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-THE2",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-THE3",
       "kind": "aspect",
       "label": "Temperatur",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-THE3",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-THE4",
       "kind": "aspect",
       "label": "Frost",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-THE4",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-THE5",
       "kind": "aspect",
       "label": "Zustand",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-THE5",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-THE6",
       "kind": "aspect",
       "label": "Flüssigkeit",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-THE6",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-THE7",
       "kind": "aspect",
       "label": "Dampf",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-THE7",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-THE8",
       "kind": "aspect",
       "label": "Kondensation",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-THE8",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MAT1",
       "kind": "aspect",
       "label": "Materie",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MAT1",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MAT2",
       "kind": "aspect",
       "label": "Volumen",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MAT2",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MAT3",
       "kind": "aspect",
       "label": "Dichte",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MAT3",
+      "visualNote": "Teilchenpackung als Dichtesymbol; kein Vergleich bei variabler Teilchenmasse."
     },
     {
       "id": "n2-aspect-MAT4",
       "kind": "aspect",
       "label": "Kristall",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MAT4",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MAT5",
       "kind": "aspect",
       "label": "Bindung",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MAT5",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MAT6",
       "kind": "aspect",
       "label": "Härte",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MAT6",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MAT7",
       "kind": "aspect",
       "label": "Riss",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MAT7",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-MAT8",
       "kind": "aspect",
       "label": "Rekonstruktion",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-MAT8",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-VIT1",
       "kind": "aspect",
       "label": "Lichtnahrung",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-VIT1",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-VIT2",
       "kind": "aspect",
       "label": "Zelle",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-VIT2",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-VIT3",
       "kind": "aspect",
       "label": "Wasseraufnahme",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-VIT3",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-VIT4",
       "kind": "aspect",
       "label": "Osmose",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-VIT4",
+      "visualNote": "Schematisch-magische Membrangrafik; Wassertransportkanäle und Gradienten nicht erklärt."
     },
     {
       "id": "n2-aspect-VIT5",
       "kind": "aspect",
       "label": "Stofftransport",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-VIT5",
+      "visualNote": "Gegenläufige Leitbahnen sind symbolisch, kein allgemeines Modell der Phloem-Flussrichtung."
     },
     {
       "id": "n2-aspect-VIT6",
       "kind": "aspect",
       "label": "Atmung",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-VIT6",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-VIT7",
       "kind": "aspect",
       "label": "Lebenskraft",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-VIT7",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-aspect-VIT8",
       "kind": "aspect",
       "label": "Ökosystem",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-aspect-VIT8",
+      "visualNote": "Eindeutig als symbolisches Motiv nutzbar; kein Messmodell."
     },
     {
       "id": "n2-field-source",
@@ -2427,89 +2517,105 @@
       "id": "n2-discipline-ARC",
       "kind": "discipline",
       "label": "Arcana",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-discipline-ARC",
+      "visualNote": "Disziplinemblem, nicht einzelner Forschungsaspekt."
     },
     {
       "id": "n2-discipline-MEC",
       "kind": "discipline",
       "label": "Mechanica",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-discipline-MEC",
+      "visualNote": "Disziplinemblem, nicht einzelner Forschungsaspekt."
     },
     {
       "id": "n2-discipline-ELE",
       "kind": "discipline",
       "label": "Electrica",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-discipline-ELE",
+      "visualNote": "Disziplinemblem, nicht einzelner Forschungsaspekt."
     },
     {
       "id": "n2-discipline-OPT",
       "kind": "discipline",
       "label": "Optica",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-discipline-OPT",
+      "visualNote": "Disziplinemblem, nicht einzelner Forschungsaspekt."
     },
     {
       "id": "n2-discipline-ALC",
       "kind": "discipline",
       "label": "Alchemica",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-discipline-ALC",
+      "visualNote": "Disziplinemblem, nicht einzelner Forschungsaspekt."
     },
     {
       "id": "n2-discipline-THE",
       "kind": "discipline",
       "label": "Thermica",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-discipline-THE",
+      "visualNote": "Disziplinemblem, nicht einzelner Forschungsaspekt."
     },
     {
       "id": "n2-discipline-MAT",
       "kind": "discipline",
       "label": "Materia",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-discipline-MAT",
+      "visualNote": "Disziplinemblem, nicht einzelner Forschungsaspekt."
     },
     {
       "id": "n2-discipline-VIT",
       "kind": "discipline",
       "label": "Vitalis",
-      "status": "vorhandener schematischer Platzhalter; finales Rendering offen",
+      "status": "audited-raster-preview",
       "format": "WebP/PNG transparent; SVG für geometrische Felder und Pfeile",
       "canvas": "256×256",
       "states": "neutral; aktive/gesperrte/gewählte Zustände als Laufzeit-Overlay",
       "reuse": "Nexus und Labor-UI",
-      "priority": "P0"
+      "priority": "P0",
+      "visualRef": "visuals/manifest.json#n2-discipline-VIT",
+      "visualNote": "Disziplinemblem, nicht einzelner Forschungsaspekt."
     },
     {
       "id": "n2-effect-0",

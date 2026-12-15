@@ -1,6 +1,7 @@
 (function(root){'use strict';
 // 96 lightweight SVG schematic placeholders. Art direction / painted assets are not final.
 const C=typeof module==='object'?require('./catalog'):root.NexusCatalog;
+const painted=typeof module==='object'?require('../visuals/manifest'):root.ResearchVisualManifest;
 const palette={ARC:'#c7a6fa',MEC:'#d9b677',ELE:'#80e0f0',OPT:'#fff2a1',ALC:'#99d7ab',THE:'#f39b87',MAT:'#b3bdcc',VIT:'#8ed19a'};
 const shapes={
  ARC:['M3 16Q7 3 12 16T21 16','M3 16H7V7H12V16H17V7H21','M3 17Q7 5 12 17T21 17M3 22H21','M3 10Q7 2 11 10T19 10M5 18Q9 10 13 18T21 18','M3 6L21 18M3 18L21 6M3 12H21','M3 20V4M3 12Q8 2 13 12T21 12','M3 15L7 12L10 4L13 12L21 15','M3 8Q5 1 8 8T13 8T18 8L21 8M3 18H21'],
@@ -13,7 +14,7 @@ const shapes={
  VIT:['M12 3Q4 6 4 17Q14 20 20 5ZM6 17L17 8M3 3L7 7','M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2ZM12 7A5 5 0 1 0 12 17A5 5 0 1 0 12 7','M12 2V13M12 9L5 15M12 9L19 15M5 15L3 21M19 15L21 21','M12 2V22M3 6H9M3 12H9M3 18H9M15 12H21','M3 6H21M16 2L21 6L16 10M21 18H3M8 14L3 18L8 22','M12 3V12M12 8L5 5Q0 15 5 20Q9 20 12 12M12 8L19 5Q24 15 19 20Q15 20 12 12','M3 13H8L10 6L14 18L16 13H21','M12 2L19 8L22 16L12 22L2 16L5 8ZM12 2V22M2 16L19 8M22 16L5 8']
 };
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');const hex='M12 2L21 7V17L12 22L3 17V7Z';
-const entries=[];function add(id,kind,label,body){entries.push({id,kind,label,status:'schematic-placeholder',svg:`<symbol id="${id}" viewBox="0 0 24 24"><title>${esc(label)}</title>${body}</symbol>`});}const path=(d,c,w=1.5)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+const entries=[];function add(id,kind,label,body){entries.push({id,kind,label,status:painted?.assets[id]?'audited-raster-preview':'schematic-placeholder',svg:`<symbol id="${id}" viewBox="0 0 24 24"><title>${esc(label)}</title>${body}</symbol>`});}const path=(d,c,w=1.5)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
 for(const a of C.aspects)add('n2-aspect-'+a.id,'aspect',a.name,path(shapes[a.discipline][+a.id.slice(3)-1],palette[a.discipline]));
 Object.entries(C.fieldTypes).forEach(([id,label],i)=>add('n2-field-'+id,'field',label,path(hex,'#c9b184')+path(['M12 5V19M5 12H19','M12 5L19 12L12 19L5 12Z','M7 12H17','M5 5L19 19M19 5L5 19','M7 7H17V17H7Z','M5 12H19M12 5V19','M3 12H21M9 8L15 12L9 16','M12 4V20M6 8H18M6 16H18','M4 4L20 20','M12 3V21M3 12H21'][i],'#82e4de')));
 Object.entries(C.disciplines).forEach(([id,label])=>add('n2-discipline-'+id,'discipline',label,path(hex,palette[id])+`<g transform="translate(4 4) scale(.67)">${path(shapes[id][0],palette[id],2)}</g>`));
