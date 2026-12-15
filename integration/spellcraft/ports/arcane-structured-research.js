@@ -5,7 +5,7 @@
 // independently rechecked binding, never a descriptor from the client.
 const scalar=new Set(['MEC-001','OPT-001','ELE-006']);
 const qualifiedPromptIds=Object.freeze(['ARC-004']);
-const practicalStamps=Object.freeze({'OPT-007':'opt007-rack-v1','OPT-014':'opt014-chamber-v1'});
+const practicalStamps=Object.freeze({'OPT-007':'opt007-rack-v1','OPT-014':'opt014-chamber-v1','ARC-011':'arc011-ward-bench-v1'});
 const fields=['actorId','runId','epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
 const validId=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const rev=x=>Number.isSafeInteger(x)&&x>=0;
@@ -124,7 +124,9 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models,pr
  function publicPrompt(saved,binding){
   const {m,p,controls,practical}=recheck(saved,binding);
   if(practical){
-   ok(Object.hasOwn(practicalStamps,p.taskId)&&typeof m.goal==='function','PRACTICAL_PROMPT');
+   ok(Object.hasOwn(practicalStamps,p.taskId),'PRACTICAL_PROMPT');
+   if(p.taskId==='ARC-011')return freeze({taskId:p.taskId,title:'Praktischer Runenprüfstand',description:'Programmiere die Lehrlaterne: Alle acht Fälle müssen mit der Sollspalte übereinstimmen.',cases:p.cases.map(c=>({touch:c.touch,signal:c.signal,authorized:c.authorized,expected:c.expected})),controls:controls.map(f=>({...f,label:f.key==='rule'?'Sensorregel':'Personfilter'}))});
+   ok(typeof m.goal==='function','PRACTICAL_PROMPT');
    const title=p.taskId==='OPT-007'?'Praktischer Fokussierungsprüfstand':'Praktische Lichtkammer';
    return freeze({taskId:p.taskId,title,description:m.goal(p)+' Prüfe die Strahlpfade im instrumentierten Prüfstand.',controls:copy(controls)});
   }
