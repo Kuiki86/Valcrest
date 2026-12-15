@@ -11,7 +11,7 @@ host=Path(sys.argv[1]).resolve()
 bundle=host/'data/spellcraft-workshop-runtime.mjs'
 subprocess.check_call(['node',str(ports/'build-workshop-browser.cjs'),str(bundle)])
 source=r"""
-const g=require(process.argv[1]).load(['newGame','persistInit','lkey','SUBJ','tx','persistValid']);
+const g=require(process.argv[1]).load(['newGame','persistInit','lkey','SUBJ','tx','persistValid','save']);
 const c=require(process.argv[2]),d=require(process.argv[3]),rs=require(process.argv[4]);
 g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
 g.persistInit();const s=g.S();s.combat=null;s.spellcraft={revision:0};s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;
