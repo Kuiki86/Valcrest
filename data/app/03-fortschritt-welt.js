@@ -22,6 +22,7 @@ function spellcraftOpenWorkshopDraft(base){
   payCost:st=>run(()=>{ok(st&&Object.keys(st).join(',')==='mana'&&p.int(st.mana),'WORKSHOP_NATIVE_COST');return payCost(st,null);}),
   hasMats:cost=>run(()=>hasMats(cost)),
   addMat:(key,n)=>run(()=>{ok(Object.hasOwn(MATS,key)&&p.int(-n,1),'WORKSHOP_NATIVE_MATERIAL');return addMat(key,n);}),
+  releaseMat:(key,n)=>run(()=>{ok(Object.hasOwn(MATS,key)&&p.int(n,1)&&p.int((H().mats[key]||0)+n),'WORKSHOP_NATIVE_RELEASE');return addMat(key,n);}),
   gainXP:(n,ch)=>run(()=>{ok(p.int(n),'WORKSHOP_NATIVE_XP');return gainXP(n,ch,true);})});
 }
 // Native ports for an explicitly installed private host. No registration or

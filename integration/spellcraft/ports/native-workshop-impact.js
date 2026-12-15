@@ -21,14 +21,14 @@ function createNativeWorkshopImpact({openIsolated,readRule}){
   const mats=Object.entries(rule.materials),refund=rule.releaseMaterials??{};
   ok(refund&&Object.getPrototypeOf(refund)===Object.prototype&&(kind!=='launch'||Object.keys(refund).length===0),'WORKSHOP_NATIVE_RELEASE');
   const returned=Object.entries(refund);
-  ok(returned.every(([k,n])=>Object.hasOwn(g.MATS,k)&&int(n,1)&&int((s.hero.mats[k]||0)+n)),'WORKSHOP_NATIVE_RELEASE');
+  ok((!returned.length||typeof g.releaseMat==='function')&&returned.every(([k,n])=>Object.hasOwn(g.MATS,k)&&int(n,1)&&int((s.hero.mats[k]||0)+n)),'WORKSHOP_NATIVE_RELEASE');
   ok(mats.every(([k,n])=>Object.hasOwn(g.MATS,k)&&int(n,1)),'WORKSHOP_NATIVE_MATERIAL');
   // Preflight every cost before executing any native writer. Materials live
   // in hero.mats; use the existing inventory helpers, not a second balance.
   ok(Number.isFinite(s.hero.mana)&&s.hero.mana>=rule.mana&&g.hasMats(rule.materials),'WORKSHOP_NATIVE_RESOURCES');
   if(rule.mana)ok(g.payCost({mana:rule.mana},null)===true,'WORKSHOP_NATIVE_RESOURCES');
   for(const [k,n] of mats)g.addMat(k,-n);
-  for(const [k,n] of returned)g.addMat(k,n);
+  for(const [k,n] of returned)g.releaseMat(k,n);
   // A level-up can legitimately refill HP/mana and change pending choices.
   // Check resource deductions before calling the canonical XP writer.
   ok(s.hero.mana===base.hero.mana-rule.mana&&mats.every(([k,n])=>s.hero.mats[k]===(base.hero.mats[k]||0)-n+(refund[k]??0)),'WORKSHOP_NATIVE_COST_MISMATCH');
