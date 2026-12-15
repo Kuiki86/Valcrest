@@ -1,0 +1,36 @@
+# Valcrest – Squire & Martial Arts 2.0
+Stand: 2026-12-15 · K01/K02 · Design, keine produktive Freischaltung
+
+## Entscheidungsprotokoll
+### K-E01 – Ausbildung und Spezialisierung
+Status: GENEHMIGT (Nutzerantwort C, 15.12.2026).
+Freies Grundwissen mit exklusiver Meisterschaft. Jeder Knappe darf grundsätzlich in allen drei Ausbildungsbereichen lernen. Fortgeschrittene spezialisierungsspezifische Fähigkeiten, besonders mächtige Zauber/Rituale und Meistertechniken bleiben den jeweiligen Spezialisierungen vorbehalten. Keine Änderung der bestehenden Klassenwahl oder gespeicherten Pfadindizes. Welche konkreten Inhalte exklusiv sind, wird je Fach separat abgestimmt. Die drei Institutionen sind Arbeitsbezeichnungen, keine neuen verbindlichen Lore-Namen.
+
+## K01 – geprüfter Bestand
+- data/app/01-basis.js: PATHS.knappe enthält fünf Pfade mit zehn Subklassen in gespeicherter Reihenfolge:
+  0 Ritterschaft: Paladin, Bannerträger (heiligeslicht)
+  1 Waffenmeister: Klingenmeister, Kampfschmied (klingensturm)
+  2 Wächter: Bollwerk, Runenschild (runenwall)
+  3 Wildes Blut: Berserker, Totemkrieger (tiergeist)
+  4 Jagd: Waldläufer, Monsterjäger (jaegermal)
+- SUBAB enthält u.a. Göttlicher Schlag, Kriegsbanner, Klingenwirbel, Glühende Klinge, Schildwall, Runenreflexion, Kampfrausch, Bärengeist, Doppelschuss, Schwachstelle. Nicht duplizieren.
+- mast/mastXP und wclass: vorhandene Waffenfamilien und XP-Progression; keine konkurrierende Waffen-XP-Datenbank. data/engine/mastery-engine.js: autorisierte Ereignisse, Sequenzschutz, Fähigkeiten-IDs. Erst Integrationsvertrag klären.
+- Bestehende Folianten in IT, u.a. f_lucis Liber Lucis, f_herbar Herbarium Arcanum, f_geduld Codex der Geduld, f_wiederkehr Grimoire der Wiederkehr. Werte, Slots, Synergien unverändert.
+- Spellcraft registry.json und knight_hunter_fusion_plan.json: 20 KPJ-Entwürfe, existierende Zauber/Fusionen und Status explizit berücksichtigen; nicht als produktiv verfügbar behandeln.
+- Discovery PR #143 bleibt eigenständig; bei Prüfung Head dbc5b77e. Kein paralleler Discovery- oder Save-Store. Spellcraft #142 ebenfalls unabhängig.
+- Chronik-Buchansicht (openBook/bookView) ist nicht automatisch ein Folianten-Inspektor. Nicht überschreiben.
+
+## K02 – vorläufiger technischer Vertrag
+- Bestehende Pfad-/Subklassen-IDs und passive Boni unverändert lassen. Curriculum-Zugriff und tatsächliche Ausführungsberechtigung trennen.
+- Grundwissen: für alle Knappen unabhängig von Pfadwahl, fachliche Voraussetzungen weiterhin möglich.
+- Exklusive Meisterschaft: hostgeprüfte Spezialisierung und Lernnachweis. Keine Freischaltung durch reine DM-Erzählung. Bestehende Rechte aus Altspielständen nicht entfernen.
+- Haupt-/Ergänzungsausbildung in Kirche, Lanze, Wildnis als didaktische Zuordnung, nicht als zusätzlicher Charakterpfad.
+- Keine festen XP-, Gold-, Zeit- oder Mana-Werte vor Abstimmung der entsprechenden Mechanik; keine Änderung an Main, #142 oder #143.
+
+## K03 – Buchengine (Entwurfsstand)
+Vorhandene Folianten-ID und individuelle Inventar-UID trennen; Text/Seiten, sichtbares Wissen, verborgene Entdeckungsdefinitionen und Besitzkontext referenzieren. Discovery soll die autorisierte Entdeckung und Einmalvergabe übernehmen. UI darf keine unbekannten Geheimnisnamen, Anzahl oder Belohnungen offenlegen. Belohnungstypen: Hinweis, Echo, Talent, Zauber, Rezept, Forschungsaufgabe; nur gültige registrierte IDs. Untersuchung nutzt vorhandene Zauber/Kompetenzen. Lesen verändert keine Ausrüstungsboni. Beibehaltung des nativen Spielstands; kein eigener Save.
+### K-E02 – Geheimnisse bei mehreren Exemplaren
+OFFEN. A: alle Exemplare gleichen Titels identisch; B: jedes Exemplar individuell; C: gemeinsame Titelgeheimnisse plus ausgewählte einzigartige Exemplargeheimnisse. Empfehlung C. Entdeckung/Belohnung derselben Geheimnis-ID höchstens einmal pro Charakter; bei C individuelle Geheimnis-IDs nur für ausdrücklich definierte besondere Exemplare, keine zufällige Neuwürfelung durch Kauf/Verkauf. Keine Umsetzung der Option vor Freigabe.
+
+## Nächste Pakete
+K03 Buchsystem; K04 Kirche/Philosophie; K05 heilige Zauber; K06 Rituale; K07 Naturkunde; K08 Survival/Bestiarium; K09 Bogen; K10 Kriegskunst; K11 Waffenmeisterschaft; K12 Minispiele; K13 Lehrer/Prüfungen; K14 Assets; K15 Integration/Tests.
