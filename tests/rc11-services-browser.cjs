@@ -5,6 +5,8 @@ require('./helpers/rc39-browser.cjs')('H06 Unterricht und Gefallen',async(page,c
  await page.waitForFunction(()=>!U.expAutoP);
  const setup=await page.evaluate(()=>{
   S.inv.items=[];give('H06');S.loc='arkanum';S.day=3;
+  // Keine zufälligen Waren. Unterricht muss auch bei leerem Laden funktionieren.
+  S.shops.arkanum=[];
   S.haggle={arkanum:{day:S.day,pct:10}};
   const h=H();h.util={};h.cu=UTILPRICE;h.mats.staub=1;
   const blocked=rc39Lessons().length;
@@ -16,7 +18,14 @@ require('./helpers/rc39-browser.cjs')('H06 Unterricht und Gefallen',async(page,c
  });
  assert.deepEqual(setup,[0,false]);
  const expand=()=>page.locator('#mbox summary').filter({hasText:'Andere Möglichkeiten'}).click();
- await expand();await click('rc39Lesson');
+ await expand();
+ await page.evaluate(()=>{
+  const original=shopModal;
+  window.previewRenders=0;
+  shopModal=(...args)=>{window.previewRenders++;return original(...args)};
+ });
+ await click('rc39Lesson');
+ assert.equal(await page.evaluate(()=>window.previewRenders),0);
  assert.equal(await page.evaluate(()=>rc39OfferPanel()),'');
  await click('learnUtil');
  assert.deepEqual(await page.evaluate(()=>[H().cu,H().mats.staub,H().util[skill],!!rc39OfferContext().entry.lesson]),[0,0,1,false]);
