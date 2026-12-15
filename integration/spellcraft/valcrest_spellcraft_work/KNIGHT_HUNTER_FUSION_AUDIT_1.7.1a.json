@@ -1,0 +1,576 @@
+{
+  "version": "1.7.1a",
+  "scope": "design-only; no active spell registration",
+  "entries": [
+    {
+      "id": "KPJ-01",
+      "route": "reuse"
+    },
+    {
+      "id": "KPJ-02",
+      "route": "fusion",
+      "pair": "pair:kraftstoss:segensklinge",
+      "previewMana": [
+        {
+          "harmony": 0,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "harmony": 25,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 50,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 75,
+          "ranks": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "harmony": 90,
+          "ranks": [
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "executionReady": false
+    },
+    {
+      "id": "KPJ-03",
+      "route": "pending"
+    },
+    {
+      "id": "KPJ-04",
+      "route": "pending"
+    },
+    {
+      "id": "KPJ-05",
+      "route": "fusion",
+      "pair": "pair:004:019",
+      "previewMana": [
+        {
+          "harmony": 0,
+          "ranks": [
+            16,
+            16,
+            15,
+            15
+          ]
+        },
+        {
+          "harmony": 25,
+          "ranks": [
+            12,
+            12,
+            12,
+            11
+          ]
+        },
+        {
+          "harmony": 50,
+          "ranks": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        {
+          "harmony": 75,
+          "ranks": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "harmony": 90,
+          "ranks": [
+            8,
+            8,
+            7,
+            7
+          ]
+        }
+      ],
+      "executionReady": false
+    },
+    {
+      "id": "KPJ-06",
+      "route": "fusion",
+      "pair": "pair:arkanschild:segensklinge",
+      "previewMana": [
+        {
+          "harmony": 0,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "harmony": 25,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 50,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 75,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 90,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "executionReady": false
+    },
+    {
+      "id": "KPJ-07",
+      "route": "pending"
+    },
+    {
+      "id": "KPJ-08",
+      "route": "fusion",
+      "pair": "pair:heiligeslicht:runenwall",
+      "previewMana": [
+        {
+          "harmony": 0,
+          "ranks": [
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "harmony": 25,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "harmony": 50,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "harmony": 75,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 90,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "executionReady": false
+    },
+    {
+      "id": "KPJ-09",
+      "route": "fusion",
+      "pair": "pair:012:019",
+      "previewMana": [
+        {
+          "harmony": 0,
+          "ranks": [
+            9,
+            9,
+            9,
+            8
+          ]
+        },
+        {
+          "harmony": 25,
+          "ranks": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        {
+          "harmony": 50,
+          "ranks": [
+            7,
+            7,
+            7,
+            6
+          ]
+        },
+        {
+          "harmony": 75,
+          "ranks": [
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        {
+          "harmony": 90,
+          "ranks": [
+            6,
+            6,
+            6,
+            6
+          ]
+        }
+      ],
+      "executionReady": false
+    },
+    {
+      "id": "KPJ-10",
+      "route": "fusion",
+      "pair": "pair:heiligeslicht:jaegermal",
+      "previewMana": [
+        {
+          "harmony": 0,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "harmony": 25,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 50,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 75,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 90,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "executionReady": false
+    },
+    {
+      "id": "KPJ-11",
+      "route": "reuse"
+    },
+    {
+      "id": "KPJ-12",
+      "route": "variant"
+    },
+    {
+      "id": "KPJ-13",
+      "route": "reuse"
+    },
+    {
+      "id": "KPJ-14",
+      "route": "fusion",
+      "pair": "pair:ERK-01:jaegermal",
+      "previewMana": [
+        {
+          "harmony": 0,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "harmony": 25,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 50,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 75,
+          "ranks": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "harmony": 90,
+          "ranks": [
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "executionReady": false
+    },
+    {
+      "id": "KPJ-15",
+      "route": "variant"
+    },
+    {
+      "id": "KPJ-16",
+      "route": "fusion",
+      "pair": "pair:dornen:jaegermal",
+      "previewMana": [
+        {
+          "harmony": 0,
+          "ranks": [
+            6,
+            6,
+            6,
+            5
+          ]
+        },
+        {
+          "harmony": 25,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "harmony": 50,
+          "ranks": [
+            4,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "harmony": 75,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 90,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "executionReady": false
+    },
+    {
+      "id": "KPJ-17",
+      "route": "fusion",
+      "pair": "pair:002:tiergeist",
+      "previewMana": [
+        {
+          "harmony": 0,
+          "ranks": [
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "harmony": 25,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "harmony": 50,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "harmony": 75,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "harmony": 90,
+          "ranks": [
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "executionReady": false
+    },
+    {
+      "id": "KPJ-18",
+      "route": "fusion",
+      "pair": "pair:G-034:trugbild",
+      "previewMana": [
+        {
+          "harmony": 0,
+          "ranks": [
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "harmony": 25,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "harmony": 50,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "harmony": 75,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "harmony": 90,
+          "ranks": [
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      ],
+      "executionReady": false
+    },
+    {
+      "id": "KPJ-19",
+      "route": "reuse"
+    },
+    {
+      "id": "KPJ-20",
+      "route": "pending"
+    }
+  ]
+}

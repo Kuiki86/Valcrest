@@ -1,0 +1,30 @@
+name: Spellcraft modular engines
+on:
+  pull_request:
+    paths:
+      - 'integration/spellcraft/valcrest_spellcraft_work/**'
+      - '.github/workflows/spellcraft-engine-module.yml'
+permissions:
+  contents: read
+jobs:
+  engines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Standalone shared runtime contracts
+        run: |
+          cd integration/spellcraft/valcrest_spellcraft_work
+          bash run_tests.sh
+          node test_fusion_runtime.js
+      - name: Reproduce generated balance and fusion audit
+        run: |
+          cd integration/spellcraft/valcrest_spellcraft_work
+          python3 build_registry.py
+          python3 build_visual_profiles.py
+          node audit_candidates.js --write
+          node audit_balance14.js --write
+          git diff --exit-code -- registry.json visual_profiles.json visual_profiles.browser.js BALANCE_1.7.14.md FUSIONSABGLEICH_1.7.15.md
