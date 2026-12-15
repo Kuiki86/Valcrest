@@ -21,7 +21,7 @@ function setup(){
 test('original startResearch stores only the exact host assignment in its existing transaction',async()=>{
  const f=setup();let intent;
  const service=createDiscoveryService({authenticate:async()=>({actorId:'P1'}),read:async()=>f.ctx,commit:async x=>{intent=x;return true;}});
- await service('P1',{type:'startResearch',requestId:'req1',discoveryId:'D1',expectedSaveRevision:7,expectedRunId:'R1'});
+ await service.execute('P1',{type:'startResearch',requestId:'req1',discoveryId:'D1',expectedSaveRevision:7,expectedRunId:'R1'});
  A.equal(intent.state.stage,'researching');A.equal(intent.revision,8);A.equal(intent.state.researchAssignment.assignedAtSaveRevision,8);
  A.equal(intent.state.researchAssignment.assignment.tasks[0].privateExtra,undefined);
  const context={...f.context,saveRevision:8};
@@ -46,5 +46,5 @@ test('no UI-supplied plan, no fabricated mentor, no implicit legacy assignment',
  A.throws(()=>readSavedResearchAssignment({state:legacy,context:{...f.context,saveRevision:8},catalog:f.catalog}),/SAVED_RESEARCH_ASSIGNMENT/);
  A.throws(()=>advanceDiscovery(f.state,f.action,{...f.ctx,researchAssignment:{...f.assignment,tasks:[{...f.assignment.tasks[0],mentorId:null}]}}),/SAVED_RESEARCH_PLAN/);
  const service=createDiscoveryService({authenticate:async()=>({actorId:'P1'}),read:async()=>ctx,commit:async()=>{throw Error('must not commit');}});
- await A.rejects(service('P1',{type:'startResearch',requestId:'req1',discoveryId:'D1',expectedSaveRevision:7,expectedRunId:'R1',assignment:f.assignment}),/COMMAND_FIELDS/);
+ await A.rejects(service.execute('P1',{type:'startResearch',requestId:'req1',discoveryId:'D1',expectedSaveRevision:7,expectedRunId:'R1',assignment:f.assignment}),/COMMAND_FIELDS/);
 });
