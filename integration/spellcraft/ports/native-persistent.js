@@ -616,7 +616,7 @@ function observeArenaWeather(before,after,kind,{slot='combat'}={}){
  const guards=retainGuards(arenaGuards(c).map(g=>{
   if(kind!=='drift'||g.kind!=='fire'||g.frontier===undefined)return g;
   return {...g,frontier:g.frontier.map(l=>{
-   if(l.kind!=='zone'||l.type!=='smoke')return l;
+   if(l.kind!=='zone'||!['smoke','steam'].includes(l.type))return l;
    const z=a.zones.find(z=>z.type===l.type&&z.x===l.x&&z.y===l.y);
    ok(z,'NATIVE_ARENA_GUARD_UNOBSERVED');
    const one=W.drift({...clone(a),zones:[clone(z)]},a.weather);
@@ -665,7 +665,7 @@ function activeFireLocations(c,locations){
  const a=c.g.combat2,out=new Map();
  for(const l of locations){
   const k=arenaKey(l);
-  ok(l.kind==='object'||['fire','smoke'].includes(l.type),'NATIVE_ARENA_GUARD_SHAPE');
+  ok(l.kind==='object'||['fire','smoke','steam'].includes(l.type),'NATIVE_ARENA_GUARD_SHAPE');
   const active=l.kind==='object'?a.objects.some(o=>o.instanceId===l.id&&o.state==='burning'&&o.hp!==0):
    a.zones.some(z=>z.type===l.type&&z.x===l.x&&z.y===l.y&&z.duration>0);
   if(active)out.set(k,clone(l));
@@ -827,6 +827,112 @@ function observeArenaRound(before,after,{slot='combat'}={}){
  n.spellcraftArena=clone(candidate[slot].spellcraftArena);
  n.spellcraftArenaGuards=clone(candidate[slot].spellcraftArenaGuards);
  return result;
+}
+// Observe the exact original multi-cell reaction, including equal MAX
+// writes, moves and source-dependent transformations. The trace is produced
+// by replaying the native engine, never accepted from a client.
+function observeArenaReaction(before,after,action,{slot='combat',scope=null,requestId}={}){
+ ok(slots.includes(slot),'NATIVE_ARENA_REACTION_CONTEXT');
+ const c=before[slot],n=after[slot],a=c?.g?.combat2,b=n?.g?.combat2,runId=before.persist?.run_id;
+ ok(a&&b&&runId===after.persist?.run_id&&before.persist.revision===after.persist.revision&&
+  same(arenaRows(c),arenaRows(n))&&same(arenaGuards(c),arenaGuards(n))&&
+  same(before[slots.find(k=>k!==slot)],after[slots.find(k=>k!==slot)]),'NATIVE_ARENA_REACTION_CONTEXT');
+ const known=all(before),used=new Set(known.map(r=>r.origin.instanceId));
+ if(scope){
+  validScope(scope);ok(id(requestId)&&slot==='combat'&&c.round===n.round,'NATIVE_ARENA_REACTION_CONTEXT');
+  const x=before.spellcraft?.experimental?.[scope.discoveryId],y=after.spellcraft?.experimental?.[scope.discoveryId];
+  ok(x&&!x.revocation&&matches({...x,discoveryId:scope.discoveryId},scope)&&y&&!y.revocation&&
+   matches({...y,discoveryId:scope.discoveryId},scope),'PERSONAL_ACCESS_REVOKED');
+ }
+ const B=require('../../../data/combat-reaction-bridge.js'),steps=[];
+ const result=B.react(clone(a),clone(action),step=>steps.push(clone(step)));
+ ok(same(result.arena,b)&&same(b.terrain,n.g.t),'NATIVE_ARENA_REACTION_RESULT');
+ const loc=z=>({kind:'zone',type:z.type,x:z.x,y:z.y});
+ const rows=new Map(a.zones.map(z=>[arenaKey(loc(z)),{location:loc(z),parts:[{tag:null,duration:z.duration}]}]));
+ for(const g of clone(arenaRows(c)))rows.set(arenaKey(g.location),g);
+ let guards=clone(arenaGuards(c));
+ function derived(source,location,step,kind){
+  const field=arenaKey(location),t={...scopeOf(source),runId,store:'arenaEffect',field,ordinal:0,
+   requestId:hash(['arena-reaction',kind,source.instanceId??requestId,step,field]).slice(0,48)};
+  t.instanceId=instanceId(t,'arenaEffect');return t;
+ }
+ function add(location,part){
+  const key=arenaKey(location),g=rows.get(key)||{location:clone(location),parts:[]};
+  const existing=g.parts.find(p=>p.tag?.instanceId===part.tag?.instanceId);
+  if(existing)existing.duration=Math.max(existing.duration,part.duration);
+  else g.parts.push(clone(part));
+  rows.set(key,g);
+ }
+ function putTag(source,location,step,kind,duration){
+  const tag=derived(source,location,step,kind);
+  ok(!used.has(tag.instanceId),'NATIVE_EFFECT_DUPLICATE');
+  add(location,{tag,duration});
+ }
+ for(const [i,step] of steps.entries()){
+  const start=new Map([...rows].map(([k,v])=>[k,clone(v)])),oldGuards=clone(guards);
+  const cstep={g:{combat2:step.arena}};
+  for(const w of step.writes){
+   const key=arenaKey(w.location);
+   if(w.kind==='clear'){ok(rows.has(key),'NATIVE_ARENA_REACTION_TRACE');rows.delete(key);continue;}
+   if(w.kind==='move'){
+    const from=arenaKey(w.from),g=rows.get(from);ok(g,'NATIVE_ARENA_REACTION_TRACE');rows.delete(from);
+    for(const part of g.parts){
+     if(part.tag)putTag(part.tag,w.location,i,'move',part.duration);
+     else add(w.location,part);
+    }
+    for(const g of guards)if(g.kind==='fire'&&g.frontier!==undefined)
+     g.frontier=g.frontier.map(l=>arenaKey(l)===from?clone(w.location):l);
+    continue;
+   }
+   ok(['max','create'].includes(w.kind)&&int(w.duration,1),'NATIVE_ARENA_REACTION_TRACE');
+   if(w.kind==='create'){
+    ok(!rows.has(key),'NATIVE_ARENA_REACTION_TRACE');
+    if(scope)putTag(scope,w.location,i,'cast',w.duration);
+    continue;
+   }
+   // Ordinary spell contributions remain independent even if a previous
+   // personal effect supplied one of the conditions for the reaction.
+   if(scope)putTag(scope,w.location,i,'cast',w.duration);else add(w.location,{tag:null,duration:w.duration});
+   const parents=(w.parents||[]).map(arenaKey);
+   for(const parent of parents){
+    for(const part of start.get(parent)?.parts||[])if(part.tag)
+     putTag(part.tag,w.location,i,'parent',w.duration);
+    for(const g of oldGuards){
+     if(g.kind==='thaw'&&parent===arenaKey({kind:'zone',type:'wet',x:g.x,y:g.y}))
+      putTag(g.tag,w.location,i,'thaw',w.duration);
+     if(g.kind==='fire'&&g.frontier?.some(l=>arenaKey(l)===parent)&&['fire','smoke','steam'].includes(w.location.type)){
+      const current=guards.find(h=>h.tag.instanceId===g.tag.instanceId);
+      if(current?.frontier)current.frontier.push(...fireLocationsAt(cstep,w.location),clone(w.location));
+     }
+    }
+   }
+  }
+  // Fire on physical objects is never reversible by removing a zone.
+  // Capture newly ignited instances, including wind-induced descendants.
+  for(const event of step.events){
+   const l={kind:'zone',type:'fire',x:event.x,y:event.y};
+   if(['ignite','windIgnite','flare'].includes(event.type)){
+    const physical=step.arena.objects.some(o=>o.x===event.x&&o.y===event.y&&o.state==='burning'&&o.hp!==0);
+    if(physical)for(const part of rows.get(arenaKey(l))?.parts||[])if(part.tag)
+     addArenaGuard(guards,cstep,part.tag,'fire',{},fireLocationsAt(cstep,event));
+   }
+   if(event.type==='extinguish'){
+    const steam={kind:'zone',type:'steam',x:event.x,y:event.y};
+    for(const g of guards)if(g.kind==='fire'&&g.frontier?.some(l=>l.kind==='object'&&a.objects.some(o=>o.instanceId===l.id&&o.x===event.x&&o.y===event.y)))
+     g.frontier.push(steam);
+   }
+  }
+  guards=retainGuards(guards,cstep);
+  for(const g of rows.values()){
+   const value=arenaValue(cstep,g.location);
+   ok(value&&Math.max(...g.parts.map(p=>p.duration))===value.duration,'NATIVE_ARENA_REACTION_TRACE');
+  }
+  for(const z of step.arena.zones)ok(rows.has(arenaKey(loc(z))),'NATIVE_ARENA_REACTION_TRACE');
+ }
+ const next=[...rows.values()].filter(g=>g.parts.some(p=>p.tag)).map(g=>({...g,current:arenaValue(n,g.location)}));
+ const staged=clone(after);staged[slot].spellcraftArena=next;staged[slot].spellcraftArenaGuards=guards;all(staged);
+ n.spellcraftArena=clone(next);n.spellcraftArenaGuards=clone(guards);
+ return {tracked:next.length,review:guards.length,events:clone(result.events)};
 }
 function removeArena(c,ids){
  if(arenaGuards(c).some(g=>ids.has(g.tag.instanceId)))throw Error('NATIVE_SHARED_ALLOCATION_REVIEW');
@@ -1314,4 +1420,4 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
  }
  return Object.freeze({transact});
 }
-module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,assertDeferredContinuationAllowed,observeDeferredContinuation,observeArenaEffect,observeArenaWeather,observeArenaTick,observeArenaRound,observeWorldHealth,inventory,project,createLocalPersistentRevocation};
+module.exports={bindAppended,bindCastAppended,bindExclusive,observeExclusive,sharedWrite,observeConditionBatch,observeNativeSlot,observeDecoys,observeHeroCondition,assertDeferredContinuationAllowed,observeDeferredContinuation,observeArenaEffect,observeArenaWeather,observeArenaTick,observeArenaRound,observeArenaReaction,observeWorldHealth,inventory,project,createLocalPersistentRevocation};

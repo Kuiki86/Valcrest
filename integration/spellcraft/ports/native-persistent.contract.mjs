@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','heroCond','heroCleanse','maybeInjure','injTick','gCombat2Reaction','gCombat2Tick','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroTurnStart','enemyTurn','heroCond','heroCleanse','maybeInjure','injTick','gCombat2Reaction','gCombat2Tick','eCells','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -1141,4 +1141,73 @@ test('native single-zone reaction without full provenance conservatively widens 
  port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:4,y:4},{kind:'max',amount:3});
  A.equal(c.spellcraftArenaGuards[0].frontier,undefined);
  A.equal(arenaCovered(g,'exploit').api.transact(request(g)).receipt.paused,true);
+});
+
+function directReaction(x,element,cells,options={}){
+ const {g,c,s}=x,b=cp(s),[hx,hy]=c.g.h;
+ const occupied=[{x:hx,y:hy},...(c.g.cp?[{x:c.g.cp[0],y:c.g.cp[1]}]:[]),...c.en.filter(e=>e.hp>0).flatMap(e=>g.eCells(e).map(([x,y])=>({x,y})))];
+ g.gCombat2Reaction(element,cells);
+ return port.observeArenaReaction(b,s,{element,cells,origin:{x:hx,y:hy},occupied},options);
+}
+test('direct native wind carries personal smoke duration into an independently owned destination',()=>{
+ const x=arenaFixture(),{s,c,g}=x,a=c.g.combat2;
+ a.zones.push({x:2,y:0,type:'smoke',duration:1});
+ const b=cp(s);a.zones.push({x:1,y:0,type:'smoke',duration:3});
+ port.observeArenaEffect(b,s,{kind:'zone',type:'smoke',x:1,y:0},{kind:'max',amount:3,scope,requestId:'smoke'});
+ const r=directReaction(x,'wind',[{x:1,y:0}]);A.equal(r.tracked,1);
+ A.deepEqual(c.g.combat2.zones,[{x:2,y:0,type:'smoke',duration:3}]);
+ const n=reload(s),q=arenaCovered(n,'exploit').api.transact(request(n));
+ A.equal(q.receipt.paused,false);A.deepEqual(n.C().g.combat2.zones,[{x:2,y:0,type:'smoke',duration:1}]);
+});
+test('direct native wind ignition tracks the personal fire source and physical descendant',()=>{
+ const x=arenaFixture(),{s,c,g}=x,E=g.window.ValcrestEnvironment;
+ c.g.combat2.objects.push(E.instantiate('crate',2,0,'windCrate'));
+ const b=cp(s);c.g.combat2.zones.push({x:1,y:0,type:'fire',duration:1});
+ port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:1,y:0},{kind:'max',amount:1,scope,requestId:'fire'});
+ const r=directReaction(x,'wind',[{x:1,y:0}]);A.ok(r.events.some(e=>e.type==='windIgnite'));A.ok(r.review>0);
+ A.ok(c.spellcraftArenaGuards.some(g=>g.frontier?.some(l=>l.id==='windCrate')));
+ elementTick(x);A.ok(c.g.combat2.objects.some(o=>o.instanceId==='windCrate'&&o.state==='burning'));
+ const n=reload(s),before=cp(n.C().g),q=arenaCovered(n,'exploit').api.transact(request(n));
+ A.equal(q.receipt.paused,true);A.deepEqual(n.C().g,before);
+});
+test('direct native official frost preserves its ice contribution when personal wetness is consumed',()=>{
+ const x=arenaFixture(),{s,c,g}=x;
+ directReaction(x,'wasser',[{x:1,y:1}],{scope,requestId:'wet'});
+ const r=directReaction(x,'frost',[{x:1,y:1}]);A.equal(r.tracked,1);
+ A.deepEqual(c.g.combat2.zones,[{x:1,y:1,type:'ice',duration:3}]);
+ const n=reload(s),q=arenaCovered(n,'exploit').api.transact(request(n));
+ A.equal(q.receipt.paused,false);A.deepEqual(n.C().g.combat2.zones,[{x:1,y:1,type:'ice',duration:3}]);
+});
+test('direct native personal earth reaction binds actual temporary walls without removing scenery',()=>{
+ const x=arenaFixture(),{s,c,g}=x;
+ const r=directReaction(x,'erde',[{x:1,y:1},{x:1,y:1}],{scope,requestId:'wall'});
+ A.equal(r.tracked,1);A.equal(c.g.combat2.objects.filter(o=>o.temporary).length,1);
+ const q=arenaCovered(g,'exploit').api.transact(request(g));
+ A.equal(q.receipt.paused,false);A.equal(c.g.combat2.objects.some(o=>o.temporary),false);
+ A.ok(c.g.combat2.objects.some(o=>o.instanceId==='hay'));
+});
+test('direct native electrical propagation retains official duration across connected wet cells',()=>{
+ const x=arenaFixture(),{s,c,g}=x;
+ directReaction(x,'wasser',[{x:1,y:1}],{scope,requestId:'wet'});
+ directReaction(x,'wasser',[{x:2,y:1}]);
+ const r=directReaction(x,'blitz',[{x:1,y:1}]);A.equal(r.tracked,3);
+ A.equal(c.g.combat2.zones.filter(z=>z.type==='electric').length,2);
+ const q=arenaCovered(g,'exploit').api.transact(request(g));A.equal(q.receipt.paused,false);
+ A.equal(c.g.combat2.zones.filter(z=>z.type==='electric').length,2);
+ A.ok(!c.g.combat2.zones.some(z=>z.type==='wet'&&z.x===1));
+});
+test('direct native reaction mismatch rejects before committing any provenance',()=>{
+ const x=arenaFixture(),{s,c,g}=x,b=cp(s);
+ g.gCombat2Reaction('wasser',[{x:1,y:1}]);c.g.combat2.zones[0].duration++;
+ const after=cp(s);
+ A.throws(()=>port.observeArenaReaction(b,s,{element:'wasser',cells:[{x:1,y:1}],origin:{x:0,y:0},occupied:[]},{scope,requestId:'wrong'}),/NATIVE_ARENA_REACTION_RESULT/);
+ A.deepEqual(s,after);
+});
+test('direct native reaction trace does not change original arena or event results',()=>{
+ const x=arenaFixture(),B=x.g.window.ValcrestReactionBridge,a=x.c.g.combat2;
+ for(const element of ['feuer','wasser','frost','blitz','wind','erde','licht','schatten','arkan']){
+  const action={element,cells:[{x:1,y:1},{x:2,y:2},{x:1,y:1}],origin:{x:0,y:0},occupied:[]},steps=[];
+  A.deepEqual(B.react(a,action,step=>steps.push(step)),B.react(a,action));
+  A.equal(steps.length,2);
+ }
 });
