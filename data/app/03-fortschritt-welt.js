@@ -1,5 +1,35 @@
 /* ============ Fortschritt ============ */
-function gainXP(n,ch){const h=H();n=Math.round(n*(1+M().xpPct/100));h.xp+=n;ch&&ch.push(['+'+n+' EP',1]);while(h.xp>=xpNeed(h.level)){h.xp-=xpNeed(h.level);h.level++;const L=h.level;if(L%2===0)h.pend.attr++;if(L%4===0)h.pend.core++;if(L===2)h.pend.path=1;if(L===5)h.pend.sub=1;h.hp=maxHp();h.mana=maxMana();ch&&ch.push(['Stufe '+L+'!',1]);toast('Stufenaufstieg: Stufe '+L);sfx('level')}}
+function gainXP(n,ch,quiet=false){const h=H();n=Math.round(n*(1+M().xpPct/100));h.xp+=n;ch&&ch.push(['+'+n+' EP',1]);while(h.xp>=xpNeed(h.level)){h.xp-=xpNeed(h.level);h.level++;const L=h.level;if(L%2===0)h.pend.attr++;if(L%4===0)h.pend.core++;if(L===2)h.pend.path=1;if(L===5)h.pend.sub=1;h.hp=maxHp();h.mana=maxMana();ch&&ch.push(['Stufe '+L+'!',1]);if(!quiet){toast('Stufenaufstieg: Stufe '+L);sfx('level')}}}
+// Synchronous native staging for the trusted research workshop. No iframe,
+// extra save slot, localStorage, transaction, timer, or alternate XP formula.
+// Only the existing resource writers are exposed. A throw always restores S.
+function spellcraftOpenWorkshopDraft(base){
+ const p=globalThis.ValcrestSpellcraftNativePrimitives,live=S,slot=U.slot;
+ if(!p)throw Error('WORKSHOP_NATIVE_PRIMITIVES');
+ const {ok,same}=p;
+ const current=()=>ok(S===live&&U.slot===slot&&persistValid(live)&&same(live,base)&&
+  !live.combat&&!live.suspendedCombat&&!live.persistPending&&!U.busy&&!U.play&&!U.saveConflict&&!U.inR,'STALE_NATIVE_SAVE');
+ current();const draft=structuredClone(base);
+ // The adapter runs synchronous native writers only. Do not expose a caller-
+ // supplied callback or let asynchronous work outlive the isolated checkpoint.
+ function run(fn){
+  current();const oldMC=U.mc,hadMC=Object.hasOwn(U,'mc');
+  S=draft;
+  try{return fn();}
+  finally{S=live;if(hadMC)U.mc=oldMC;else delete U.mc;}
+ }
+ return Object.freeze({S:()=>draft,persistValid,MATS:Object.freeze({...MATS}),
+  payCost:st=>run(()=>{ok(st&&Object.keys(st).join(',')==='mana'&&p.int(st.mana),'WORKSHOP_NATIVE_COST');return payCost(st,null);}),
+  hasMats:cost=>run(()=>hasMats(cost)),
+  addMat:(key,n)=>run(()=>{ok(Object.hasOwn(MATS,key)&&p.int(-n,1),'WORKSHOP_NATIVE_MATERIAL');return addMat(key,n);}),
+  gainXP:(n,ch)=>run(()=>{ok(p.int(n),'WORKSHOP_NATIVE_XP');return gainXP(n,ch,true);})});
+}
+// Native ports for an explicitly installed private host. No registration or
+// permission is inferred from this function or from the current save alone.
+function spellcraftNativeWorkshopPorts(){
+ return Object.freeze({game:Object.freeze({S:()=>S,U:()=>U,persistValid,tx,save,SUBJ,KRAFTSCHULE,
+  vcWorkshopHere,chronoOpen,kraftOpen,canKraft}),openIsolated:spellcraftOpenWorkshopDraft});
+}
 const PH=hr=>hr>=6&&hr<11?0:hr>=11&&hr<17?1:hr>=17&&hr<22?2:3;
 const clock=()=>{const m=Math.round(S.min??420)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const DPOS={hain:[102,92],kronhuegel:[316,95],arkanum:[541,100],gildenring:[313,240],messing:[534,245],hafen:[527,372],gosse:[120,368],tiefe:[320,372],steinbezirk:[118,228],tempel:[428,168]};

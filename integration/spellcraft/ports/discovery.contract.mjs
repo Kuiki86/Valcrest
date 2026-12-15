@@ -659,7 +659,7 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
  A.throws(()=>createNativeWorkshopHost({enabled:true}),/WORKSHOP_HOST_PORTS/);
  const harness=(await import(pathToFileURL(resolve(process.argv[3],'tests/helpers/host.cjs')))).default;
  const copy=x=>structuredClone(x);
- const names=['newGame','persistInit','persistValid','tx','gainXP','payCost','hasMats','addMat','MATS','SUBJ','KRAFTSCHULE','vcWorkshopHere','chronoOpen','kraftOpen','canKraft','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+ const names=['newGame','persistInit','persistValid','tx','gainXP','payCost','hasMats','addMat','MATS','SUBJ','KRAFTSCHULE','vcWorkshopHere','chronoOpen','kraftOpen','canKraft','spellcraftNativeWorkshopPorts','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
  function open(storage){
   const g=harness.load(names,{storage});
   g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
@@ -700,7 +700,8 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
      xp:kind==='complete-success'?3:ruleMode==='illegal-xp'?3:0};
    };
   const mk=()=>{
-   const api=createNativeWorkshopHost({enabled:true,game:{...g,save:g.saveOriginal,tx:(...args)=>{
+   const ports=g.spellcraftNativeWorkshopPorts();
+   const api=createNativeWorkshopHost({enabled:true,game:{...ports.game,save:g.saveOriginal,tx:(...args)=>{
     const result=g.tx(...args);if(result.status==='ok')impacts++;return result;
    }},discovery:d,authenticate:async actorId=>({actorId}),
    authorize:async(base,a)=>({verified:a.actorId==='hero',ownerId:'hero',runId:base.persist.run_id}),
@@ -711,7 +712,7 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
    },
    readInstallation:async()=>({...installation,runId:installationMode==='foreign'?'wrong-run':runId}),
    allocateTrial:async(b,t)=>{if(stale)g.U().slot=2;return {verified:true,taskId:b.taskId,trial:t,researchCatalogRevision:b.researchCatalogRevision,stage:0,seed:9};},
-   readRule,openIsolated:base=>adopt(open(),base)});
+   readRule,openIsolated:ports.openIsolated});
    return {launch:api.openResearch,complete:api.completeResearch,abort:api.abortResearch};
   };
   g.U().slot=1;storage.setItem(g.lkey(1),JSON.stringify(s));g.vcSaveBaseline(g.lkey(1),true);
