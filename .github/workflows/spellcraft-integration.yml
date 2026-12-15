@@ -7,6 +7,7 @@ on:
 permissions:
   contents: read
 env:
+  ARCANE_RESEARCH_SHA: 8187d369fb033b9bbe06f6e5c77f4600357364e5
   DISCOVERY_SHA: dbc5b77e8515e7a29e3fcdc2d46693c28dbddb8d
   MAIN_SHA: ${{ github.event.pull_request.base.sha }}
   SPELLCRAFT_SHA: ${{ github.event.pull_request.head.sha }}
@@ -124,3 +125,29 @@ jobs:
           name: spellcraft-discovery-catalog-audit
           path: ${{ runner.temp }}/discovery-catalog-audit.json
           if-no-files-found: error
+  arcane-content:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble pinned three-module checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SPELLCRAFT_SHA"
+          git config user.name "Valcrest integration CI"
+          git config user.email "ci@example.invalid"
+          for sha in "$MAIN_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA"; do
+            git cat-file -e "$sha^{commit}"
+            git merge --no-ff --no-edit "$sha"
+          done
+          printf 'Main=%s\nSpellcraft=%s\nDiscovery=%s\nArcaneResearch=%s\n' "$MAIN_SHA" "$SPELLCRAFT_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA"
+      - name: Canonical lesson projection and original reference solver parity
+        run: node --test integration/spellcraft/ports/arcane-lesson-projection.contract.cjs
