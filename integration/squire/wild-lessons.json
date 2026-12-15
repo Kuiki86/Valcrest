@@ -1,0 +1,96 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "WILD-L01",
+      "skill": "Tierkunde",
+      "title": "Die Sprache der Spuren",
+      "mentorText": "Eine Spur ist eine Frage, noch keine Antwort. Ein tiefer Abdruck kann von schwerer Last, weichem Boden oder rascher Bewegung stammen. Vergleiche mehrere Zeichen, ehe du ein Tier bestimmst. Ein Waldläufer kennt nicht jede Fährte; er weiß, wann er genauer hinsehen muss.",
+      "exercise": "Vergleiche drei bestätigte Fährten und unterscheide Beobachtung, Schluss und Unsicherheit.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WILD-L02",
+      "skill": "Tierkunde",
+      "title": "Das Revier des Tieres",
+      "mentorText": "Ein Tier, das sein Revier verteidigt, ist nicht notwendig auf der Jagd. Hunger, Furcht und der Schutz seiner Jungen können sein Verhalten verändern. Achte auf die bestätigten Zeichen seiner Verfassung, statt ihm allein nach seiner Art einen Charakter zuzuschreiben.",
+      "exercise": "Wähle anhand dreier Kreaturenprofile eine angemessene Annäherung oder einen Rückzug.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WILD-L03",
+      "skill": "Tierkunde",
+      "title": "Die Schwachstelle der Bestie",
+      "mentorText": "Was du über die Art gelernt hast, ist ein Anfang. Eine Narbe, eine beschädigte Schuppe oder ein ungewöhnlicher Gang kann dir mehr über dieses eine Wesen verraten. Erst die Untersuchung bestätigt, ob das Zeichen wirklich eine Schwachstelle ist.",
+      "exercise": "Trenne allgemeines Artenwissen von bestätigten individuellen Befunden im Bestiarium.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WILD-L04",
+      "skill": "Überleben",
+      "title": "Die Quelle des Lebens",
+      "mentorText": "Ein Bach kann klar erscheinen und dennoch eine verborgene Gefahr bergen. Im Feldbuch hältst du fest, welche Eigenschaften der Quelle tatsächlich bekannt sind. Wähle erst danach ein Verfahren. Was du nicht bestimmen kannst, bleibt ungeklärt.",
+      "exercise": "Ordne fiktiven Wasserproben bestätigte Gefahren und geeignete Spielaktionen zu.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WILD-L05",
+      "skill": "Überleben",
+      "title": "Das reine Wasser",
+      "mentorText": "Ein Filter und ein Kessel erfüllen nicht dieselbe Aufgabe; auch ein Reinigungszauber besitzt Grenzen. Der Lehrmeister beurteilt, welche Gefahren eine Spielhandlung nachweislich beseitigt hat. Ein gelungenes Verfahren ist nicht dasselbe wie die Gewissheit, dass alle Gefahren verschwunden sind.",
+      "exercise": "Kombiniere freigegebene Aufbereitungsmethoden für eine simulierte Probe und prüfe verbleibende Gefahren.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WILD-L06",
+      "skill": "Überleben",
+      "title": "Die Speisekammer der Natur",
+      "mentorText": "Der kundige Sammler verwechselt vertraute Formen nicht mit gesicherten Bestimmungen. In der Wildnisprüfung zählt nur, was im Spiel als Nahrung erkannt wurde. Ein unbekannter Fund ist kein Vorrat, bis seine Eigenschaften geprüft sind.",
+      "exercise": "Untersuche fiktive Funde und entscheide, welche zur weiteren Zubereitung geeignet sind.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WILD-L07",
+      "skill": "Überleben",
+      "title": "Die verborgene Gefahr",
+      "mentorText": "Ein Mahl kann nahrhaft sein und zugleich eine Gefahr enthalten. Prüfe den Zustand des Vorrats. Eine erfolgreiche Zubereitung entfernt nur die Gefahren, gegen die das Verfahren tatsächlich wirkt. Schone deine Gefährten vor einem unbegründeten Versprechen der Sicherheit.",
+      "exercise": "Prüfe simulierte Vorräte und wähle eine passende Behandlung oder das Verwerfen des Fundes.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WILD-L08",
+      "skill": "Überleben",
+      "title": "Schutz vor den Elementen",
+      "mentorText": "Der beste Unterschlupf ist wertlos, wenn sein Standort gefährlich ist. Der Waldläufer prüft das Gelände, die Wetterzeichen und mögliche Begegnungen, bevor er seine Ausrüstung einsetzt. Ein Lager ist erst dann ein Ruheort, wenn die Umgebung es erlaubt.",
+      "exercise": "Vergleiche drei fiktive Lagerplätze und begründe die Reihenfolge von Untersuchung und Aufbau.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WILD-L09",
+      "skill": "Überleben",
+      "title": "Die Zeichen des Himmels",
+      "mentorText": "Wolken und Wind erzählen vom Wandel, aber sie geben kein unfehlbares Versprechen. Vermerke die bekannten Zeichen und prüfe, welche Wege dir bei verändertem Wetter offenbleiben. Wer rechtzeitig umkehrt, hat nicht notwendig versagt.",
+      "exercise": "Beurteile ein simuliertes Wetterprotokoll und wähle eine begründete Route oder Rast.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WILD-L10",
+      "skill": "Überleben",
+      "title": "Die große Feldprüfung",
+      "mentorText": "In der Feldübung hilft dir nicht allein das Wissen aus einem Buch. Du musst beobachten, entscheiden, Werkzeuge wählen und die Spielzeit im Auge behalten. Erkläre deinem Ausbilder, welche Gefahren du erkannt hast und welche noch nicht gelöst sind.",
+      "exercise": "Verbinde bestätigte Fährten, Wasseraufbereitung, Vorratsprüfung und Lagerwahl in einer dreitägigen Spielübung.",
+      "status": "draft",
+      "grants": []
+    }
+  ]
+}
