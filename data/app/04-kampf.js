@@ -172,9 +172,17 @@ function spellcraftDeferredPreflight(row){
 }
 // Match the existing host assertCanAdvance rule: an unresolved D04 review
 // must not advance native effects or time. Normal bounded revocation may tick.
+function spellcraftReviewPaused(){
+ return spellcraftArenaInstalled()&&Object.values(S.spellcraft.experimental??{}).some(e=>e.revocation?.paused===true);
+}
 function spellcraftAdvancePreflight(){
- if(spellcraftArenaInstalled()&&Object.values(S.spellcraft.experimental??{}).some(e=>e.revocation?.paused))
-  throw Error('REVOCATION_PENDING');
+ if(spellcraftReviewPaused())throw Error('REVOCATION_PENDING');
+}
+// UI paths must stop before their first mutation, not at a later advMin().
+function spellcraftWorldActionAllowed(){
+ if(!spellcraftReviewPaused())return true;
+ toast('Eine magische Wirkung wird noch geprüft. Bitte zuerst den Widerruf klären.');
+ return false;
 }
 function spellcraftTurnPreflight(c){
  if(!spellcraftArenaInstalled()||!c)return;
@@ -432,7 +440,7 @@ function tickPersist(pz){spellcraftDeferredPreflight(pz);spellcraftAdvancePrefli
  if(pz.mode==='all')for(const e of al)hitEnemy(e,roll()*pz.pw,co.el,opt);
  else if(pz.mode==='hunt'){const e=al.slice().sort((a,b)=>a.hp-b.hp)[0];hitEnemy(e,roll()*pz.pw,co.el,{...opt,src:opt.src+' jagt '+e.name})}
  else{const t=target()||al[0];hitEnemy(t,roll()*pz.pw,co.el,opt);const o=alive().find(e=>e.id!==t.id);if(o)hitEnemy(o,roll()*pz.pw*.55,co.el,{...opt,src:pz.sp.name+' (Odem)'})}}
-function reveal(id){const h=H(),r=h.util[id],[n,type]=UTIL[id];if(h.mana<2){toast('Nicht genug Mana (2 nötig).');return}
+function reveal(id){if(!spellcraftWorldActionAllowed())return;const h=H(),r=h.util[id],[n,type]=UTIL[id];if(h.mana<2){toast('Nicht genug Mana (2 nötig).');return}
  if(S.combat){heroAct(()=>{h.mana-=2;let any=false;for(const e of alive())if(e.veil){if(e.veil.type===type&&r>=e.veil.level){clog(`${n} (Rang ${r}) enthüllt ${e.name}!`);e.veil=null;any=true}else clog(`${n} (Rang ${r}) prallt an ${e.name} ab${e.veil.type===type?' – die Verschleierung ist zu stark':' – falsche Art von Verschleierung'}.`)}if(!any&&!alive().some(e=>e.veil))clog(`${n}: Hier ist nichts verschleiert.`);return true});closeModal();return}
  h.mana-=2;const v=S.veil;let txt;
  if(v&&v.type===type){if(r>=v.level){txt=`${n} (Rang ${r}) durchdringt die Verschleierung der Stufe ${v.level}. Sie ist enthüllt.`;S.veil=null}else txt=`${n} (Rang ${r}) prallt an der Verschleierung ab: Sie ist stärker (Stufe ${v.level}).`}

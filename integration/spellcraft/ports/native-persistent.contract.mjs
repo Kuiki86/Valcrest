@@ -1409,3 +1409,15 @@ test('native D04 uses the same durable revocation epoch as local world transport
  const broken=cp(n.S());delete broken.spellcraft.portReceipts[catalog.hash(['hero',q.requestId])];
  A.throws(()=>localEpoch(broken,'hero'),/LOCAL_EPOCH_HISTORY/);
 });
+
+test('native review pause guards direct world entry points before resources, sleep or draft changes',()=>{
+ const g=harness.load(['newGame','persistInit','castOutside','sleep','respawn','sendFree','reveal','spellcraftWorldActionAllowed','spellcraftReviewPaused']);
+ g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
+ const s=g.S();g.persistInit();s.combat=null;s.spellcraft={revision:1,nativeArenaHostVersion:1,experimental:{trial:{revocation:{paused:true}}}};
+ g.U().draft='Ein Schritt weiter';const before=cp(s);
+ A.equal(g.spellcraftReviewPaused(),true);A.equal(g.spellcraftWorldActionAllowed(),false);
+ A.equal(g.castOutside(null,'Test'),false);g.sleep();g.respawn();g.reveal('unknown');g.sendFree();
+ A.deepEqual(s,before);A.equal(g.U().draft,'Ein Schritt weiter');
+ s.spellcraft.experimental.trial.revocation.paused=false;
+ A.equal(g.spellcraftReviewPaused(),false);A.equal(g.spellcraftWorldActionAllowed(),true);
+});
