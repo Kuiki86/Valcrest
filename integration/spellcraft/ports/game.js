@@ -71,7 +71,8 @@ function installer(earned){
  return (save,grant)=>{
   const a=save.spellcraft;
   ok(a&&int(a.revision)&&int(a.revision+1)&&earned?.verified===true&&grant?.kind==='experimental'&&
-   grant.schemaVersion===1&&grant.catalogRevision===revision&&grant.allowedModes?.includes('combat')&&
+   grant.schemaVersion===1&&grant.catalogRevision===revision&&Array.isArray(grant.allowedModes)&&grant.allowedModes.length>0&&
+   grant.allowedModes.every(m=>m==='combat'||m==='world'&&earned.nativeWorldQualified===true)&&new Set(grant.allowedModes).size===grant.allowedModes.length&&
    id(grant.discoveryId)&&id(grant.ownerId)&&id(grant.profileId)&&id(earned.lineageId)&&
    int(earned.rank,1,4)&&int(grant.discoveryRevision)&&
    ['ownerId','discoveryId','discoveryRevision','profileId','catalogRevision'].every(k=>grant[k]===earned[k])&&

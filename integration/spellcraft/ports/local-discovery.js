@@ -1,15 +1,16 @@
 'use strict';
 // Private Discovery research workflow on the old native save. No external
-// proposal dispatch, developer decisions, grants, or live cast authorization.
+// proposal dispatch or developer decisions. Personal grants require a separate,
+// explicitly installed, current native execution and revocation qualification.
 const {isDeepStrictEqual:same}=require('node:util');
 const {ok,id,int}=require('../valcrest_spellcraft_work/modular_transaction');
 const c=require('./catalog');
 const {createExistingSaveBoundary}=require('./existing-save');
-const {createSealer}=require('./game');
+const {createSealer,installer}=require('./game');
 const copy=x=>structuredClone(x);
 const privateCommands=new Set(['create','revise','answer','classify','startResearch','researchComplete','balanceComplete','simulationComplete','review']);
 function createLocalDiscovery({game,discovery,authenticate,authorize,readEpoch,resolveEvidence,openIsolated,
- loadCommittedTurn,loadConfirmation,classify}){
+ loadCommittedTurn,loadConfirmation,classify,readPersonalQualification}){
  ok([authenticate,authorize,readEpoch,resolveEvidence,openIsolated].every(f=>typeof f==='function')&&
   ['createRegistry','createDiscoveryService','readDiscoveryProjection','projectDiscoveryCommit'].every(k=>typeof discovery?.[k]==='function'),'LOCAL_DISCOVERY_PORTS');
  const boundary=createExistingSaveBoundary(game),registry=discovery.createRegistry(c.snapshot()),spellCatalog=c.spellSnapshot();
@@ -27,9 +28,11 @@ function createLocalDiscovery({game,discovery,authenticate,authorize,readEpoch,r
  }
  async function execute(session,input){
   const q=copy(input);
-  ok(q&&privateCommands.has(q.type)&&id(q.expectedRunId),'LOCAL_DISCOVERY_ACTION_DISABLED');
+  const granting=q?.type==='grantExperiment';
+  ok(q&&(privateCommands.has(q.type)||granting&&typeof readPersonalQualification==='function')&&id(q.expectedRunId),'LOCAL_DISCOVERY_ACTION_DISABLED');
   const opened=await open(session,q.expectedRunId),{actor,e,env}=opened;
   const a=actor.actorId;
+  let qualification=null;
   const service=discovery.createDiscoveryService({
    authenticate:async()=>actor,
    read:async(_actor,discoveryId,requestId)=>{
@@ -37,19 +40,44 @@ function createLocalDiscovery({game,discovery,authenticate,authorize,readEpoch,r
     const projection=discovery.readDiscoveryProjection(env,{principalId:a,discoveryId,requestId});
     const evidence=projection.priorReceipt?{}:await resolveEvidence(copy(env),copy(q),copy(projection));
     current(opened);
+    if(granting&&!projection.priorReceipt){
+     // The actual shared catalogue remains incomplete at present. An injected
+     // proof flag must not promote it to a released registry.
+     ok(registry.complete===true,'PERSONAL_CATALOG_UNQUALIFIED');
+     const state=projection.state,proof=evidence?.proof;
+     ok(state?.ownerId===a&&state.id===q.discoveryId&&state.catalogRevision===c.revision&&id(proof?.profileId),'PERSONAL_GRANT_BINDING');
+     const binding={ownerId:a,discoveryId:state.id,discoveryRevision:state.revision,catalogRevision:c.revision,profileId:proof.profileId,
+      runId:env.runId,epoch:env.epoch,saveRevision:env.revision,requestId:q.requestId};
+     const v=copy(await readPersonalQualification(copy(env),copy(binding)));current(opened);
+     const row=c.spellSnapshot().entries.find(r=>r.id===v?.effectId);
+     ok(v?.verified===true&&same(v.binding,binding)&&v.nativeExecutionValidated===true&&v.nativeRevocationValidated===true&&
+      row?.draft&&v.profileDigest===c.hash(row.draft.profile)&&same(state.draft.profile,row.draft.profile)&&
+      same(state.draft.coreRoles??[],row.coreRoles)&&Array.isArray(v.allowedModes)&&v.allowedModes.length>0&&
+      new Set(v.allowedModes).size===v.allowedModes.length&&v.allowedModes.every(m=>row.draft.profile.contexts.includes(m))&&
+      same(v.allowedModes,proof.allowedModes)&&registry.checkCapabilities(row.draft.profile.operations.map(o=>o.capabilityId)).ready,'PERSONAL_PROFILE_UNQUALIFIED');
+     const earned=v.earned;
+     ok(earned?.verified===true&&['ownerId','discoveryId','discoveryRevision','catalogRevision','profileId'].every(k=>earned[k]===binding[k])&&
+      int(earned.rank,1,Math.min(4,row.maxRank??4))&&id(earned.lineageId),'PERSONAL_RANK_UNQUALIFIED');
+     qualification={binding,allowedModes:copy(v.allowedModes),earned:{...copy(earned),nativeWorldQualified:v.allowedModes.includes('world')}};
+    }
     // Host evidence cannot overwrite identity, revision, receipt or registry.
     return {...evidence,...projection,registry,spellCatalog,principalId:a,actorId:a,runId:env.runId,
      epoch:env.epoch,saveRevision:env.revision,requireRunBinding:true,adminAuthorized:false};
    },
    commit:async intent=>{
     current(opened);
-    ok(intent.principalId===a&&intent.actorId===a&&!intent.entitlement&&!intent.outbox&&!intent.privateBinding,'LOCAL_DISCOVERY_ACTION_DISABLED');
-    const sealed=discovery.projectDiscoveryCommit(env,intent,{sealNativeSave:createSealer(()=>{
+    ok(intent.principalId===a&&intent.actorId===a&&!intent.outbox&&!intent.privateBinding&&
+     (granting?intent.entitlement&&qualification:!intent.entitlement),'LOCAL_DISCOVERY_ACTION_DISABLED');
+    if(granting){
+     ok(['ownerId','discoveryId','discoveryRevision','catalogRevision','profileId'].every(k=>intent.entitlement[k]===qualification.binding[k])&&
+      same(intent.entitlement.allowedModes,qualification.allowedModes),'PERSONAL_GRANT_BINDING');
+    }
+    const sealed=discovery.projectDiscoveryCommit(env,intent,{...(granting?{installEntitlement:installer(qualification.earned)}:{}),sealNativeSave:createSealer(()=>{
      const n=openIsolated(copy(e.base));ok(n!==game&&n.S()!==e.live&&same(n.S(),e.base),'LOCAL_DISCOVERY_ISOLATION');return n;
     })});
     ok(sealed.uniqueKey===null&&sealed.save.persist.ledger.at(-1)?.rev===env.revision+1,'LOCAL_DISCOVERY_COMMIT');
     const draft=copy(sealed.save);draft.persist=copy(e.base.persist);
-    boundary.commit(e,draft,['discovery'],{kind:'discovery-private',actorId:a,requestId:q.requestId,digest:c.hash(q)});
+    boundary.commit(e,draft,granting?['discovery','spellcraft']:['discovery'],{kind:'discovery-private',actorId:a,requestId:q.requestId,digest:c.hash(q)});
     return true;
    }});
   const result=await service.execute(session,q);
