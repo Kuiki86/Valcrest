@@ -52,9 +52,22 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
   ok(assignment?.verified===true&&assignment.ownerId===ownerId&&assignment.discoveryId===state.id&&
    assignment.discoveryRevision===state.revision&&assignment.catalogRevision===c.revision&&
    assignment.researchCatalogRevision===catalog.revision,'WORKSHOP_HOST_ASSIGNMENT');
-  const impact=createNativeWorkshopImpact({readRule,openIsolated:base=>{
-   const n=openIsolated(base);ok(n!==game&&n?.S?.()!==e.live,'WORKSHOP_NATIVE_ISOLATION');return n;
-  }});
+  function impact(base,order,phase){
+   const rule=copy(readRule(copy(base),copy(order),phase));
+   // Decision 19: this workshop awards academic discipline XP only. The
+   // generic resource adapter can stage hero XP, but it is not authorized here.
+   ok(rule?.xp===0,'WORKSHOP_HERO_XP_NOT_AUTHORIZED');
+   ok(phase==='complete-success'?int(rule.researchXP):rule.researchXP===undefined||rule.researchXP===0,'RESEARCH_XP_RULE');
+   const stage=createNativeWorkshopImpact({readRule:()=>rule,openIsolated:checkpoint=>{
+    const n=openIsolated(checkpoint);ok(n!==game&&n?.S?.()!==e.live,'WORKSHOP_NATIVE_ISOLATION');return n;
+   }});
+   const result=stage(base,order,phase);
+   if(phase==='complete-success'){
+    const task=catalog.tasks.find(t=>t.id===order.taskId);ok(task,'RESEARCH_XP_DISCIPLINE');
+    result.researchReward={...rule,disciplineId:task.disciplineId};
+   }
+   return result;
+  }
   const shop=createLocalWorkshop({game,discovery,authenticate:async()=>a,
    readContext:async(base,actor)=>{
     current();ok(same(base,e.base)&&actor.actorId===ownerId,'WORKSHOP_HOST_CONTEXT');

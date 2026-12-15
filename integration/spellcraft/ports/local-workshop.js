@@ -7,6 +7,7 @@ const {ok,id,int}=require('../valcrest_spellcraft_work/modular_transaction');
 const {hash,revision}=require('./catalog');
 const {createDesignWorkshop}=require('./workshop');
 const {createExistingSaveBoundary}=require('./existing-save');
+const {taskHelpLevel,awardResearchXP}=require('./research-progress');
 const copy=x=>structuredClone(x);
 const key=(actor,req)=>hash([actor,req]);
 function store(s){const w=s.spellcraft?.workshop;if(w===undefined)return {attempts:{},receipts:{}};ok(w&&w.attempts&&w.receipts&&!Array.isArray(w.attempts)&&!Array.isArray(w.receipts),'WORKSHOP_SAVE_SHAPE');return w;}
@@ -39,7 +40,8 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
   ok(kind==='complete-success'||!plan.rewardApplied,'WORKSHOP_IMPACT');
   // With neither cost nor reward a gameplay mutation is not authorized.
   if(!plan.costApplied&&!plan.rewardApplied)ok(same(plan.hero,e.base.hero)&&same(plan.inv,e.base.inv),'WORKSHOP_IMPACT');
-  const draft=copy(e.base);draft.hero=copy(plan.hero);draft.inv=copy(plan.inv);return {draft,impact:{costApplied:plan.costApplied,rewardApplied:plan.rewardApplied}};
+  ok(plan.researchReward===undefined||kind==='complete-success','WORKSHOP_IMPACT');
+  const draft=copy(e.base);draft.hero=copy(plan.hero);draft.inv=copy(plan.inv);return {draft,impact:{costApplied:plan.costApplied,rewardApplied:plan.rewardApplied},researchReward:plan.researchReward};
  }
  function save(e,draft,w,order,kind){
   draft.spellcraft??={revision:0};draft.spellcraft.workshop=w;
@@ -59,7 +61,7 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
     ok(!w.receipts[k]&&!w.attempts[attemptId]&&!Object.values(w.attempts).some(t=>t.actorId===a.actorId&&t.assignmentId===order.assignmentId&&t.discoveryId===order.discoveryId&&
      (t.status==='open'||(t.status==='completed'&&['planId','discoveryRevision','researchRevision'].every(f=>t[f]===order[f])))),'WORKSHOP_ATTEMPT_EXISTS');
     const {draft,impact:proof}=impact(e,order,'launch');
-    w.attempts[attemptId]={...copy(order),verified:true,attemptId,status:'open',helpLevel:0};
+    w.attempts[attemptId]={...copy(order),verified:true,attemptId,status:'open',helpLevel:taskHelpLevel(w,order)};
     w.receipts[k]={kind:'launch',actorId:a.actorId,runId:order.runId,request:copy(q),revision:q.expectedSaveRevision+1,attemptId,impact:proof};
     save(e,draft,w,order,'launch');
     return {committed:true,attempt:copy(order),attemptId};
@@ -77,7 +79,8 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
      ['trial','stage','seed','helpLevel'].every(f=>t[f]===order[f]),'WORKSHOP_ATTEMPT_STALE');
     const record=order.success?{...copy(order),confirmed:true,success:true,completionId:'completion-'+k.slice(0,40),revision:order.researchRevision}:null;
     validate(record);
-    const {draft,impact:proof}=impact(e,order,order.success?'complete-success':'complete-incorrect');
+    const {draft,impact:proof,researchReward}=impact(e,order,order.success?'complete-success':'complete-incorrect');
+    if(researchReward!==undefined){ok(order.success,'RESEARCH_XP_RULE');proof.research=awardResearchXP(w,record,researchReward);}
     const receipt={...copy(order),verified:true,ownerId:a.actorId,saveRevision:order.expectedSaveRevision+1};
     if(order.success){t.status='completed';t.record=copy(record);}
     w.receipts[k]={kind:'complete',actorId:a.actorId,runId:order.runId,request:copy(q),revision:receipt.saveRevision,receipt:copy(receipt),impact:proof};

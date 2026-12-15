@@ -652,6 +652,7 @@ test('T1a local slot port: actual native D04 ledger, no second store, reload and
 if(process.argv[3])test('T1c local workshop: three reference trials, actual native ledger, reload, abort, no duplicate impact',async()=>{
  const {createNativeWorkshopHost}=await import('./native-workshop-host.js');
  const {nativeName}=await import('./native-research-access.js');
+ const {readProgress}=await import('./research-progress.js');
  const {projectCatalog}=await import('./research-source.js');
  const {designSnapshot}=await import('./research-index.js');
  const d={...await load('research-launch'),...await load('research-completion'),...await load('save-adapter'),...await load('registry')};
@@ -697,7 +698,7 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
      taskId:o.taskId,expectedSaveRevision:o.expectedSaveRevision,
      mana:kind==='launch'?(ruleMode==='insufficient'?200:2):0,
      materials:kind==='launch'?{[ruleMode==='unknown-material'?'unknown-material':'staub']:1}:{},
-     xp:kind==='complete-success'?3:ruleMode==='illegal-xp'?3:0};
+     xp:ruleMode==='illegal-xp'?3:0,researchXP:kind==='complete-success'?10:undefined};
    };
   const mk=()=>{
    const ports=g.spellcraftNativeWorkshopPorts();
@@ -731,7 +732,7 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   A.equal(impacts,0);
   fail=true;await A.rejects(mk().launch('hero',launch),/host resources unavailable/);fail=false;
   A.equal(s.hero.mana,20);A.equal(s.persist.revision,launch.expectedSaveRevision);
-  for(const [mode,error] of [['missing',/WORKSHOP_NATIVE_RULE/],['insufficient',/WORKSHOP_NATIVE_RESOURCES/],['unknown-material',/WORKSHOP_NATIVE_MATERIAL/],['illegal-xp',/WORKSHOP_NATIVE_RULE/]]){
+  for(const [mode,error] of [['missing',/WORKSHOP_NATIVE_RULE/],['insufficient',/WORKSHOP_NATIVE_RESOURCES/],['unknown-material',/WORKSHOP_NATIVE_MATERIAL/],['illegal-xp',/WORKSHOP_HERO_XP_NOT_AUTHORIZED/]]){
    const before=copy(s);ruleMode=mode;await A.rejects(mk().launch('hero',launch),error);A.deepEqual(s,before);A.equal(impacts,0);
   }
   ruleMode='valid';
@@ -744,9 +745,12 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   A.equal((await mk().complete('hero',bad)).replayed,true);A.equal(impacts,2);
   const good={...bad,requestId:'good1',answer,expectedSaveRevision:s.persist.revision};
   s.present=[];await A.rejects(mk().complete('hero',good),/TASK_UNAVAILABLE/);s.present=[tutorName];
-  const passed=await mk().complete('hero',good);A.equal(passed.success,true);A.equal(s.hero.xp,xp+3);A.equal(impacts,3);
+  const passed=await mk().complete('hero',good);A.equal(passed.success,true);A.equal(s.hero.xp,xp);A.equal(impacts,3);
+  const discipline=catalogue.tasks.find(t=>t.id===taskId).disciplineId;
+  A.equal(readProgress(s.spellcraft.workshop,'hero',runId).totalsHundredths[discipline],1200);
   await g.flush();
-  const persisted=JSON.parse(await g.loadSave(1));A.equal(persisted.hero.xp,xp+3);
+  const persisted=JSON.parse(await g.loadSave(1));A.equal(persisted.hero.xp,xp);
+  A.equal(readProgress(persisted.spellcraft.workshop,'hero',runId).awards[taskId].xpHundredths,1200);
   A.equal(persisted.spellcraft.workshop.attempts[first.attemptId].status,'completed');A.equal(persisted.hero.mats.staub,2);
   g=adopt(open(storage),persisted);s=g.S();g.U().slot=1;g.vcSaveBaseline(g.lkey(1),true);
   A.deepEqual(await mk().complete('hero',good),{...passed,replayed:true});
@@ -759,10 +763,11 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   assignment.tasks[0].researchRevision++;
   const second=await mk().launch('hero',{...launch,requestId:'launch2',expectedSaveRevision:s.persist.revision});
   const abort={requestId:'abort',attemptId:second.attemptId,expectedRunId:runId,expectedSaveRevision:s.persist.revision};
-  const r=await mk().abort('hero',abort);A.equal(r.status,'aborted');A.equal(s.hero.xp,xp+3);
+  const r=await mk().abort('hero',abort);A.equal(r.status,'aborted');A.equal(s.hero.xp,xp);
   A.equal((await mk().abort('hero',abort)).replayed,true);
   await A.rejects(mk().complete('hero',{...good,attemptId:second.attemptId,requestId:'afterAbort',expectedSaveRevision:s.persist.revision}),/ATTEMPT_BINDING/);
   A.equal(impacts,5);A.equal(s.persist.ledger.length,5);A.equal(s.hero.mats.staub,1);
+  A.equal(readProgress(s.spellcraft.workshop,'hero',runId).totalsHundredths[discipline],1200);
  }
 });
 
