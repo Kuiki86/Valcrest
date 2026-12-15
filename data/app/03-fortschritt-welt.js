@@ -37,6 +37,9 @@ async function spellcraftInstallWorkshopHost(config){
  if(config?.enabled!==true)return Object.freeze({enabled:false});
  const {createBrowserWorkshop,createNativeBrowserWorkshop}=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
  if(config.mode==='native-reference')return createNativeBrowserWorkshop({enabled:true,...spellcraftNativeWorkshopPorts()});
+ if(config.mode==='native-research'){const m=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
+  if(typeof m.createNativeResearchWorkshop!=='function')throw Error('WORKSHOP_RESEARCH_RUNTIME');
+  return m.createNativeResearchWorkshop({enabled:true,...spellcraftNativeWorkshopPorts()});}
  return createBrowserWorkshop({...config,...spellcraftNativeWorkshopPorts()});
 }
 // Research workshop entry: the saved approved assignment is only a visibility
@@ -48,6 +51,37 @@ function spellcraftResearchEntryAvailable(){
   Array.isArray(S.discovery.records)&&(S.discovery.records.some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1)||
   Object.values(S.spellcraft?.workshop?.attempts??{}).some(t=>t.status==='open'&&t.resourceReservation?.status==='reserved'));
 }
+// Original #163 laboratory for a structured attempt, same-origin frame. The
+// seed and model revision come from the saved attempt, never from the view;
+// the presenter only forwards the player's answer and help requests to the
+// native host, which re-checks everything against the save.
+function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId,onClose}){
+ const t=S.spellcraft?.workshop?.attempts?.[launch?.attemptId];
+ if(!t||t.trial!=='arcane-structured-v1'||t.status!=='open'||t.structured?.seed!==t.seed||typeof t.structured.modelRevision!=='string')throw Error('WORKSHOP_STRUCTURED_ATTEMPT');
+ const doc=root.ownerDocument,frame=doc.createElement('iframe');let mounted=null,closed=false;
+ frame.title='Forschungslabor';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+ frame.style.cssText='width:100%;height:min(78vh,900px);border:0;border-radius:8px;background:#1b140e';
+ const status=doc.createElement('p');status.setAttribute('role','status');status.textContent='Das Labor wird vorbereitet …';
+ root.replaceChildren(status,frame);
+ function dispose(){if(closed)return;closed=true;try{mounted?.dispose();}catch(_){}frame.remove();status.remove();onClose();}
+ frame.addEventListener('load',()=>{
+  if(closed)return;
+  const w=frame.contentWindow,d=frame.contentDocument,script=d.createElement('script');
+  script.src=new URL('integration/spellcraft/ports/hosted-arcane-presenter.js',document.baseURI).href;
+  script.onload=()=>{
+   if(closed)return;
+   try{
+    mounted=w.ValcrestHostedArcanePresenter.mount({launch:{attemptId:t.attemptId,taskId:t.taskId,seed:t.seed,modelRevision:t.structured.modelRevision,helpLevel:t.helpLevel},
+     submitAnswer,requestHelp,newId,onClose:()=>{mounted=null;dispose();}});
+    status.textContent='';
+   }catch(_){status.textContent='Labor nicht verfügbar. Bitte Werkstatt neu öffnen.';}
+  };
+  script.onerror=()=>{if(!closed)status.textContent='Labor nicht verfügbar. Bitte Werkstatt neu öffnen.';};
+  d.head.append(script);
+ },{once:true});
+ frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;
+ return Object.freeze({dispose});
+}
 let spellcraftResearchOpening=false;
 async function spellcraftOpenResearchWorkshop(){
  if(spellcraftResearchOpening||!spellcraftResearchEntryAvailable()||$('#modal').classList.contains('on'))return;
@@ -55,7 +89,8 @@ async function spellcraftOpenResearchWorkshop(){
  const current=()=>spellcraftResearchEntryAvailable()&&U.slot===slot&&S.persist.run_id===run&&S.loc===loc&&S.scene===scene;
  spellcraftResearchOpening=true;
  try{
-  const api=await spellcraftInstallWorkshopHost({enabled:true,mode:'native-reference'});
+  const runtime=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
+  const api=await spellcraftInstallWorkshopHost({enabled:true,mode:typeof runtime.createNativeResearchWorkshop==='function'?'native-research':'native-reference'});
   const {mountWorkshopSelection}=await import(new URL('integration/spellcraft/ports/views.mjs',document.baseURI).href);
   if(!current()||$('#modal').classList.contains('on'))return;
   const initial=api.listResearch();
@@ -66,7 +101,7 @@ async function spellcraftOpenResearchWorkshop(){
   let observer,panel,disposed=false;
   const active=()=>!disposed&&current()&&shell.classList.contains('on')&&box.contains(root);
   const close=()=>{if(disposed)return;disposed=true;observer?.disconnect();panel?.dispose();if(shell.classList.contains('on')&&box.contains(root)){closeModal();render();}};
-  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,
+  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,mountStructured:spellcraftMountHostedArcane,
    revision:()=>{if(!active())throw Error('WORKSHOP_CONTEXT');return S.persist.revision;}});
   observer=new MutationObserver(()=>{if(!active()){observer.disconnect();panel.dispose();disposed=true;}});
   observer.observe(shell,{attributes:true,attributeFilter:['class']});observer.observe(box,{childList:true});

@@ -22,6 +22,9 @@ const virtual=full.virtualTaskIds(),simulation=rules.createStructuredSimulationR
 const install=s=>({verified:true,ownerId:'hero',runId:'run',epoch:0,catalogRevision:c.revision,designRevision:design.revision,installationRevision:'all-structured',
  trials:s.list().map(t=>({verified:true,taskId:t.taskId,trial,modelRevision:t.modelRevision,sourceCommit:t.sourceCommit,...(t.executionMode==='practical'?{executionMode:'practical',practicalRevision:t.practicalRevision,recipeDecision:54}:{})}))});
 
+test('release pin file equals the CI-pinned Arcane Research source',()=>{
+ A.equal(require('node:fs').readFileSync(path.join(__dirname,'ARCANE_RESEARCH_PIN'),'utf8').trim(),sourceCommit);
+});
 test('content: 123 attempt-safe lesson rows from the pinned source, no demo or lecture answer in a prompt',()=>{
  A.equal(content.sourceCommit,sourceCommit);A.equal(Object.keys(content.lessons).length,123);
  for(const [id,l] of Object.entries(content.lessons)){

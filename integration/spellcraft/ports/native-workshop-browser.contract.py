@@ -23,11 +23,17 @@ const state={schemaVersion:1,ownerId:'hero',id:'trial',revision:3,catalogRevisio
 s.discovery={schemaVersion:1,ownerId:'hero',runId,records:[state],receipts:[],proposals:[]};
 g.U().slot=2;
 const discovery={...require(process.argv[6]+'/research-bridge.mjs'),...require(process.argv[6]+'/research-launch.mjs'),...require(process.argv[6]+'/research-completion.mjs'),...require(process.argv[6]+'/registry.mjs'),...require(process.argv[6]+'/save-adapter.mjs')};
-const api=require(process.argv[5]).createNativeReferenceWorkshop({enabled:true,game:g,discovery,openIsolated:()=>{throw Error('fixture must not launch');},randomSeed:()=>9,lessonContent:require(process.argv[7]).loadReferenceContent()});
-const installation=api.installation(),catalogue=rs.projectCatalog(installation);
-const assignment={...stamp,verified:true,planId:'P1',researchCatalogRevision:catalogue.revision,complete:true,tasks:[{assignmentId:'A1',taskId,mentorId,learningGoal:taskId+'-goal',effectId:'hexblitz',required:true,purpose:'principle',researchRevision:8}]};
+const research=process.env.ARCANE_RESEARCH_SHA?(()=>{const path=require('node:path'),arc=path.resolve(process.argv[2],'../../../arcane-research/core'),P=path.dirname(process.argv[2]);
+ const models=[require(arc+'/arcana/model'),require(arc+'/mechanica/model'),require(arc+'/labs/core')];for(const n of ['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'])require(arc+'/labs/'+n);
+ const practical=['practical-arcana-applications','practical-arcana-masters','practical-thermal','practical-transmutation','practical-master-connection','practical-reconstruction','practical-rune-bench','practical-optics','practical-optics-chamber','practical-hextech'].map(n=>require(P+'/'+n)).flat();
+ const L=require(process.argv[7]).loadLessonContent().lessons,lessons=id=>L[id];
+ const structuredTrials=require(P+'/arcane-structured-research').createStructuredResearch({sourceCommit:process.env.ARCANE_RESEARCH_SHA,design:d.designSnapshot(),catalogRevision:c.revision,models,practical,teachingPractical:require(P+'/practical-research-policy').teachingIds,lessons});
+ return {structuredTrials,structuredRules:require(P+'/research-rules').createStructuredSimulationRules(structuredTrials.virtualTaskIds()),lessons};})():{};
+const api=require(process.argv[5]).createNativeReferenceWorkshop({enabled:true,game:g,discovery,openIsolated:()=>{throw Error('fixture must not launch');},randomSeed:()=>9,lessonContent:require(process.argv[7]).loadReferenceContent(),...research});
+const installation=api.installation(),catalogue=api.catalog();
+const assignment={...stamp,verified:true,planId:'P1',researchCatalogRevision:catalogue.revision,complete:true,tasks:[{assignmentId:'A1',taskId,mentorId,learningGoal:taskId+'-goal',effectId:'hexblitz',required:true,purpose:'principle',researchRevision:8},...(process.env.ARCANE_RESEARCH_SHA?[{assignmentId:'A2',taskId:'ELE-001',mentorId,learningGoal:'ELE-001-goal',effectId:null,required:true,purpose:'principle',researchRevision:1}]:[])]};
 const context={verified:true,ownerId:'hero',runId,epoch:0,saveRevision:s.persist.revision,catalogRevision:c.revision};
-const access={...stamp,verified:true,researchCatalogRevision:catalogue.revision,visibleMentorIds:[mentorId],reachableMentorIds:[mentorId],visibleTaskIds:[taskId],availableTaskIds:[taskId]};
+const access={...stamp,verified:true,researchCatalogRevision:catalogue.revision,visibleMentorIds:[mentorId],reachableMentorIds:[mentorId],visibleTaskIds:[taskId,...(process.env.ARCANE_RESEARCH_SHA?['ELE-001']:[])],availableTaskIds:[taskId,...(process.env.ARCANE_RESEARCH_SHA?['ELE-001']:[])]};
 const plan=discovery.bindResearchAssignment({state,registry:discovery.createRegistry(c.snapshot()),assignment,catalog:catalogue,access,context});
 const tx=g.tx('initial-approved-plan',{kind:'test-approved-plan'},()=>{state.stage='researching';state.researchAssignment=plan;return true;},{rev:s.persist.revision});
 if(tx.status!=='ok')throw Error('FIXTURE_PLAN_TX');
@@ -54,10 +60,10 @@ try:
         def install():
             page.evaluate("""async f=>{
              const bundle=await import('/data/spellcraft-workshop-runtime.mjs');
-             if(bundle.projectCatalog(f.installation).revision!==f.catalogueRevision)throw Error('CATALOGUE_PARITY');
+             if(typeof bundle.createNativeResearchWorkshop!=='function'&&bundle.projectCatalog(f.installation).revision!==f.catalogueRevision)throw Error('CATALOGUE_PARITY');
              if((await spellcraftInstallWorkshopHost({})).enabled)throw Error('IMPLICIT_ACTIVATION');
-             const api=await spellcraftInstallWorkshopHost({enabled:true,mode:'native-reference'});
-             if(bundle.projectCatalog(api.installation()).revision!==f.catalogueRevision)throw Error('NATIVE_INSTALLATION_PARITY');
+             const api=await spellcraftInstallWorkshopHost({enabled:true,mode:typeof bundle.createNativeResearchWorkshop==='function'?'native-research':'native-reference'});
+             if(api.catalog().revision!==f.catalogueRevision||JSON.stringify(api.installation())!==JSON.stringify(f.installation))throw Error('NATIVE_INSTALLATION_PARITY');
              window.workshop=Object.freeze({call:(method,extra)=>api[method]({expectedRunId:S.persist.run_id,expectedSaveRevision:S.persist.revision,...extra})});
             }""",fixture)
         page.goto(origin+'/index.html',wait_until='domcontentloaded');continue_slot();install()
@@ -90,6 +96,29 @@ try:
         result=page.evaluate("""async()=>{save();await flush();const p=JSON.parse(await loadSave(2));return {success:p.spellcraft.workshop.research.awards['ELE-006']!==undefined,xp:p.spellcraft.workshop.research.awards['ELE-006'].xpHundredths,ledger:p.persist.ledger.length,slot:U.slot};}""")
         assert result=={'success':True,'xp':2100,'ledger':5,'slot':2},result
         section.get_by_role('button',name='Schließen').click()
+        if os.environ.get('ARCANE_RESEARCH_SHA'):
+            # Original #163 laboratory bound to the saved attempt (virtual model ELE-001).
+            expect(page.locator('#vc-native-research-workshop section.card')).to_have_count(1)
+            card=page.locator('#vc-native-research-workshop section.card')
+            expect(card).to_contain_text('keine Materialien')
+            card.get_by_role('button',name='Aufgabe öffnen').click()
+            frame=page.frame_locator('#vc-native-research-workshop iframe')
+            expect(frame.locator('#mode')).to_contain_text('gebundener Versuch')
+            lab=page.frames[-1]
+            lab.wait_for_function("typeof p!=='undefined'&&p.taskId==='ELE-001'")
+            attempt=page.evaluate("()=>{const t=Object.values(S.spellcraft.workshop.attempts).find(x=>x.taskId==='ELE-001');return {seed:t.seed,status:t.status};}")
+            assert lab.evaluate("()=>p.seed")==attempt['seed'],attempt
+            solution=lab.evaluate("()=>{const a=ResearchLab.solve(p)[0];return ResearchLab.fields(p).map(([k])=>String(a[k]))}")
+            for i,value in enumerate(solution):
+                frame.locator('#controls select').nth(i).select_option(value.lower() if value in ('true','false') else value)
+            frame.get_by_role('button',name='I · Denkanstoß').click()
+            expect(frame.locator('#hints')).to_contain_text(json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require(process.argv[1]).loadLessonContent().lessons['ELE-001'].hints[0]))",str(ports/'arcane-reference-content.cjs')])))
+            frame.locator('#submit').click()
+            expect(frame.locator('#notice')).to_have_text('Forschungsprüfung bestätigt.')
+            done=page.evaluate("async()=>{save();await flush();const p=JSON.parse(await loadSave(2));return {xp:p.spellcraft.workshop.research.awards['ELE-001']?.xpHundredths,minutes:null};}")
+            assert done['xp']==1100,done
+            frame.get_by_role('button',name='Versuch schließen').click()
+            print('PASS original #163 laboratory in game: bound seed, lesson help, native completion and research XP (ELE-001)')
         expect(page.get_by_text('Hier ist aktuell keine offene Forschungsaufgabe verfügbar.')).to_be_visible()
         context.close();browser.close()
     print('PASS real mobile native workshop, canonical time/discipline XP/help, slot 2 reload')

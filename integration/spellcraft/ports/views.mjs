@@ -98,7 +98,9 @@ export function mountWorkshopTrial(root,launch,{submitAnswer,requestHelp,newId,o
 
 // Native workshop selector. Reuses the existing scalar trial UI and the
 // authoritative API; no raw saved assignment, costs, solutions, or solver.
-export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,revision}){
+// mountStructured (optional): host-supplied view for 'arcane-structured-v1'
+// attempts, e.g. the original #163 laboratory bound to the saved attempt.
+export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,revision,mountStructured}){
  if(!root||![active,newId,onClose,revision].every(f=>typeof f==='function')||!['listResearch','openResearch','completeResearch','helpResearch'].every(k=>typeof api?.[k]==='function'))throw Error('WORKSHOP_SELECTION_PORTS');
  const doc=root.ownerDocument;let closed=false,pending=false,trial=null,view=initial,expected=initial?.saveRevision;
  const ok=()=>!closed&&active()&&revision()===expected;
@@ -139,7 +141,9 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
       if(!active()||closed||r?.attemptId!==response.attemptId||!Number.isSafeInteger(r.saveRevision)||r.saveRevision>expected+1||r.saveRevision!==revision())throw Error('WORKSHOP_RECEIPT');
       expected=r.saveRevision;return r;
      }
-     trial=mountWorkshopTrial(root,response,{newId,requestHelp:q=>call('helpResearch',q),submitAnswer:async q=>{const r=await call('completeResearch',q);return {attemptId:r.attemptId,status:r.success?'completed':'incorrect',retryAllowed:r.retryAllowed??!r.success};},onClose:()=>{trial=null;if(!closed){try{refresh();}catch{dispose();onClose();}}}});
+     const ports={newId,requestHelp:q=>call('helpResearch',q),submitAnswer:async q=>{const r=await call('completeResearch',q);return {attemptId:r.attemptId,status:r.success?'completed':'incorrect',retryAllowed:r.retryAllowed??!r.success};},onClose:()=>{trial=null;if(!closed){try{refresh();}catch{dispose();onClose();}}}};
+     if(response.trial==='arcane-structured-v1'){if(typeof mountStructured!=='function')throw Error('WORKSHOP_STRUCTURED_VIEW');trial=mountStructured(root,response,ports);}
+     else trial=mountWorkshopTrial(root,response,ports);
     }catch{if(!closed&&active()){root.replaceChildren();el(root,'p','Aktion nicht bestätigt. Bitte Werkstatt neu öffnen.');button(root,'Schließen',onClose);}}
     finally{pending=false;}
    });
