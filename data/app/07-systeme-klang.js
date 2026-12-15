@@ -984,6 +984,67 @@ function rc39VisionAction(ds) {
   rc11VisionOpen();
 }
 
+function rc39OfferContext() {
+  if (!rc39Available() || !vcTradeOpen() || !S.inv.items.some((i) => i.placed && i.def === 'IX-H06')) return null;
+  const npc = MERCH[S.loc]?.[0];
+  if (!npc || !(hag(S.loc)?.pct > 0)) return null;
+  const list = S.rc11Narrative?.offers;
+  return { npc, entry: list?.find((x) => x.day === S.day && x.npc === npc) };
+}
+function rc39Goods() {
+  return (S.shops[S.loc] || []).filter(
+    (it) =>
+      it.uid &&
+      IT[it.def] &&
+      (!IT[it.def].rc11 || globalThis.VC_RC11?.canAcquire(it.def)) &&
+      (!vcBagBonus(it) || vcBagSlots().length < 3) &&
+      priceOf(it) <= H().cu
+  );
+}
+function rc39OfferPanel() {
+  const c = rc39OfferContext();
+  if (!c) return '';
+  const goods = rc39Goods();
+  if (!c.entry)
+    return goods.length
+      ? '<button data-a="rc39Offer" data-u="' + esc(goods[0].uid) + '">Zweites Angebot erfragen</button>'
+      : '';
+  const it = goods.find((it) => it.uid === c.entry.uid);
+  if (!it) return '';
+  return (
+    '<button data-a="vcShopPreview" data-i="' +
+    S.shops[S.loc].indexOf(it) +
+    '">' +
+    (c.entry.extra ? 'Weiteres Angebot' : 'Zweites Angebot') +
+    ' · ' +
+    esc(itemName(it)) +
+    ' · ' +
+    fm(priceOf(it)) +
+    '</button>'
+  );
+}
+function rc39Offer(uid) {
+  const c = rc39OfferContext();
+  if (!c || c.entry || !uid || rc39Goods()[0]?.uid !== uid) return;
+  const result = txUI('rc39Offer', { npc: c.npc, day: S.day, uid }, () => {
+    const n = rc11TravelMemory();
+    n.offers = [...(n.offers || []).filter((x) => x.day === S.day), { day: S.day, npc: c.npc, uid }];
+  });
+  if (result.status === 'ok') {
+    save();
+    modal(shopModal());
+  }
+}
+function rc39OfferBought(it, random = Math.random) {
+  if (!S.rc11Narrative?.offers?.length) return;
+  const e = rc39OfferContext()?.entry;
+  if (!e || !e.uid || e.uid !== it.uid) return;
+  e.uid = null;
+  if (e.extra || random() >= 0.1) return;
+  e.extra = true;
+  e.uid = rc39Goods()[0]?.uid || null;
+}
+
 /* ============ Wiederholungs-Wächter ============ */
 const STOPW=new Set('der die das und ein eine einen einem einer eines du dich dir dein deine ist sind war wird werden mit von zu im in am an auf aus für nicht nur noch schon sich sie er es den dem des als wie so dass ob oder aber doch auch mehr sehr hier dort dann jetzt bei nach über unter vor hinter zwischen um durch ihr ihre ihren seine seinen sein'.split(' '));
 function grams(t,n){const w=String(t).toLowerCase().replace(/[^a-zäöüß\s]/g,' ').split(/\s+/).filter(Boolean);const g=new Set();for(let i=0;i+n<=w.length;i++){const sl=w.slice(i,i+n);if(sl.filter(x=>!STOPW.has(x)).length>=2)g.add(sl.join(' '))}return g}
