@@ -8,7 +8,7 @@ permissions:
   contents: read
 env:
   ARCANE_RESEARCH_SHA: 8187d369fb033b9bbe06f6e5c77f4600357364e5
-  DISCOVERY_SHA: dbc5b77e8515e7a29e3fcdc2d46693c28dbddb8d
+  DISCOVERY_SHA: 1aedb400cd7f0402fb61b3781bad6e7ef95db248
   MAIN_SHA: ${{ github.event.pull_request.base.sha }}
   SPELLCRAFT_SHA: ${{ github.event.pull_request.head.sha }}
 jobs:

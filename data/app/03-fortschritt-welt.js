@@ -34,7 +34,8 @@ function spellcraftNativeWorkshopPorts(){
 // identity ports; nothing is installed merely because this source is loaded.
 async function spellcraftInstallWorkshopHost(config){
  if(config?.enabled!==true)return Object.freeze({enabled:false});
- const {createBrowserWorkshop}=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
+ const {createBrowserWorkshop,createNativeBrowserWorkshop}=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
+ if(config.mode==='native-reference')return createNativeBrowserWorkshop({enabled:true,...spellcraftNativeWorkshopPorts()});
  return createBrowserWorkshop({...config,...spellcraftNativeWorkshopPorts()});
 }
 const PH=hr=>hr>=6&&hr<11?0:hr>=11&&hr<17?1:hr>=17&&hr<22?2:3;

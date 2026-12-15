@@ -45,6 +45,7 @@ const output='// Generated from original Spellcraft modules; do not edit.\n'+
  "import * as completion from '../integration/discovery/research-completion.mjs';\n"+
  "import * as save from '../integration/discovery/save-adapter.mjs';\n"+
  "import * as registry from '../integration/discovery/registry.mjs';\n"+
+ "import * as assignments from '../integration/discovery/research-bridge.mjs';\n"+
  "const p=globalThis.ValcrestSpellcraftNativePrimitives;if(!p)throw Error('WORKSHOP_NATIVE_PRIMITIVES');\n"+
  'const factories={'+factories.join(',\n')+'};const cache=new Map();\n'+
  "function load(id){if(cache.has(id))return cache.get(id).exports;if(!Object.hasOwn(factories,id))throw Error('WORKSHOP_BROWSER_DEPENDENCY:'+id);const m={exports:{}};cache.set(id,m);factories[id](m,load);return m.exports;}\n"+
@@ -54,7 +55,8 @@ const output='// Generated from original Spellcraft modules; do not edit.\n'+
  'const source=load('+json(key(path.join(ports,'research-source.js')))+');\n'+
  'const rules=load('+json(key(path.join(ports,'research-rules.js')))+');\n'+
  'export const revision=catalogue.revision,designSnapshot=design.designSnapshot,projectCatalog=source.projectCatalog,quote=rules.quote;\n'+
- 'export function createBrowserWorkshop(config){return host.createNativeWorkshopHost({...config,discovery:{...launch,...completion,...save,...registry}});}\n';
+ 'export function createBrowserWorkshop(config){return host.createNativeWorkshopHost({...config,discovery:{...launch,...completion,...save,...registry}});}\n'+
+ 'export function createNativeBrowserWorkshop(config){return host.createNativeReferenceWorkshop({...config,discovery:{...launch,...completion,...save,...registry,...assignments},randomSeed:()=>globalThis.crypto.getRandomValues(new Uint32Array(1))[0]});}\n';
 const target=process.argv[2];if(!target)throw Error('OUTPUT_PATH_REQUIRED');
 fs.writeFileSync(target,output);
 console.log('Native workshop browser bundle',c.revision,Buffer.byteLength(output),'bytes');
