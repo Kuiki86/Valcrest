@@ -5,7 +5,7 @@
 // independently rechecked binding, never a descriptor from the client.
 const scalar=new Set(['MEC-001','OPT-001','ELE-006']);
 const qualifiedPromptIds=Object.freeze(['ARC-004']);
-const practicalStamps=Object.freeze({'OPT-007':'opt007-rack-v1','OPT-014':'opt014-chamber-v1','ARC-011':'arc011-ward-bench-v1','ELE-007':'ele007-dc-bench-v1','ELE-009':'ele009-diagnostic-bench-v1','ELE-016':'ele016-core-bench-v1'});
+const practicalStamps=Object.freeze({'OPT-007':'opt007-rack-v1','OPT-014':'opt014-chamber-v1','ARC-011':'arc011-ward-bench-v1','ELE-007':'ele007-dc-bench-v1','ELE-009':'ele009-diagnostic-bench-v1','ELE-016':'ele016-core-bench-v1','MAT-009':'mat009-reconstruction-bench-v1'});
 const fields=['actorId','runId','epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
 const validId=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const rev=x=>Number.isSafeInteger(x)&&x>=0;
@@ -127,8 +127,8 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models,pr
    ok(Object.hasOwn(practicalStamps,p.taskId),'PRACTICAL_PROMPT');
    if(p.taskId==='ARC-011')return freeze({taskId:p.taskId,title:'Praktischer Runenprüfstand',description:'Programmiere die Lehrlaterne: Alle acht Fälle müssen mit der Sollspalte übereinstimmen.',cases:p.cases.map(c=>({touch:c.touch,signal:c.signal,authorized:c.authorized,expected:c.expected})),controls:controls.map(f=>({...f,label:f.key==='rule'?'Sensorregel':'Personfilter'}))});
    ok(typeof m.goal==='function','PRACTICAL_PROMPT');
-   const title=({'OPT-007':'Praktischer Fokussierungsprüfstand','OPT-014':'Praktische Lichtkammer','ELE-007':'Hextech-Versorgungsprüfstand','ELE-009':'Hextech-Diagnoseprüfstand','ELE-016':'Hextech-Kernprüfstand'})[p.taskId];
-   return freeze({taskId:p.taskId,title,description:m.goal(p)+(p.taskId.startsWith('OPT-')?' Prüfe die Strahlpfade im instrumentierten Prüfstand.':' Prüfe den Aufbau am instrumentierten Hextech-Prüfstand.'),controls:copy(controls)});
+   const title=({'OPT-007':'Praktischer Fokussierungsprüfstand','OPT-014':'Praktische Lichtkammer','ELE-007':'Hextech-Versorgungsprüfstand','ELE-009':'Hextech-Diagnoseprüfstand','ELE-016':'Hextech-Kernprüfstand','MAT-009':'Praktischer Rekonstruktionsprüfstand'})[p.taskId];
+   return freeze({taskId:p.taskId,title,description:m.goal(p)+(p.taskId.startsWith('OPT-')?' Prüfe die Strahlpfade im instrumentierten Prüfstand.':p.taskId==='MAT-009'?' Prüfe Ersatz, Bindung und Originalsiegel am kontrollierten Prüfstück.':' Prüfe den Aufbau am instrumentierten Hextech-Prüfstand.'),controls:copy(controls)});
   }
   ok(qualifiedPromptIds.includes(p.taskId),'PROMPT_UNQUALIFIED');
   ok(p.taskId==='ARC-004'&&rev(p.targetEighth)&&p.targetEighth<8,'PROMPT_SPEC');
