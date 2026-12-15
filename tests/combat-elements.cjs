@@ -21,3 +21,17 @@ assert.equal(cast(s(o("generator")),"arcane",1,1,{power:3}).state.objects[0].sta
 assert.ok(cast(cast(s(o("water")),"fire").state,"wind",1,1,{dx:1,dy:0}).state.zones.some(z=>z.type==="steam"&&z.x===2));
 assert.throws(()=>cast(s(),"unknown"));assert.throws(()=>cast(s(),"fire",1,1,{power:Infinity}));
 console.log("Elemental reactions passed");
+
+ // Optional provenance is observational: same native output, including equal MAX.
+ const traceState=cast(s(o("hay")),"fire").state;
+ const writes=[],action={element:"fire",x:1,y:1};
+ assert.deepEqual(X.apply(traceState,action,w=>writes.push(w)),X.apply(traceState,action));
+ assert.ok(writes.some(w=>w.kind==="max"&&w.location.type==="fire"&&w.duration===3));
+ const wetWrites=[];
+ X.apply(traceState,{element:"water",x:1,y:1},w=>wetWrites.push(w));
+ assert.ok(wetWrites.some(w=>w.kind==="clear"&&w.location.type==="fire"));
+ assert.ok(wetWrites.some(w=>w.location.type==="steam"&&w.parents.some(p=>p.type==="fire")));
+ const driftWrites=[],steam=cast(s(o("water")),"fire").state;
+ X.apply(steam,{element:"wind",x:1,y:1,dx:1,dy:0},w=>driftWrites.push(w));
+ assert.ok(driftWrites.some(w=>w.kind==="move"&&w.from.x===1&&w.location.x===2));
+ console.log("Elemental optional write evidence passed");

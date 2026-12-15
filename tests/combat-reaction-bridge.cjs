@@ -10,3 +10,13 @@ r=B.react(arena,{element:"frost",cells:[{x:0,y:0}]});A.equal(r.arena.objects[2].
 r=B.react(arena,{element:"erde",cells:[{x:1,y:1}],occupied:[{x:1,y:1}]});A.ok(!r.arena.objects.some(o=>o.x===1&&o.y===1));
 r=B.react(arena,{element:"erde",cells:[{x:1,y:1}]});A.equal(r.arena.terrain["1,1"],"deckung");for(let i=0;i<3;i++)r=B.tick(r.arena);A.equal(r.arena.terrain["1,1"],undefined);
 console.log("Reaction bridge: ignition, spread, frost, occupancy, expiry passed");
+
+ const trace=[],action={element:"feuer",cells:[{x:2,y:2},{x:2,y:2},{x:3,y:2}]};
+ const traced=B.react(arena,action,w=>trace.push(w));
+ A.deepEqual(traced,B.react(arena,action));
+ A.equal(trace.length,2);
+ A.ok(trace.every(w=>w.writes.some(x=>x.kind==="max"&&x.location.type==="fire")));
+ A.equal(trace[0].arena.objects[1].state,"intact");
+ A.equal(trace[1].arena.objects[1].state,"burning");
+ A.equal(JSON.stringify(arena),before);
+ console.log("Reaction bridge optional per-cell evidence passed");
