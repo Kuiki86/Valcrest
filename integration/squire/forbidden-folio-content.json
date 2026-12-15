@@ -1,0 +1,339 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "catalog": {
+    "titles": [
+      {
+        "id": "folio-draft-umbrae",
+        "name": "Liber Umbrae",
+        "pages": [
+          {
+            "id": "p1",
+            "text": "Vom Wesen des Schattens\n\nWer einen Schatten sieht, kennt noch nicht dessen Ursprung. Wo Licht auf einen Körper fällt, folgt die Dunkelheit dem Hindernis. Wo ein Magier die sichtbare Welt verhüllt, ist der Schatten womöglich nur ein Trugbild. Und wo ein Wesen selbst aus der Dunkelheit hervortritt, bedarf es einer anderen Prüfung. Verwechsle diese Erscheinungen nicht, nur weil sie dem Auge gleichen. Ein kundiger Untersucher verzeichnet zuerst, was sich mit dem Licht verändert, was auf Bewegung antwortet und was sich der Beobachtung entzieht."
+          },
+          {
+            "id": "p2",
+            "text": "Von der Macht der Furcht\n\nDie Furcht eines Gegners kann eine Waffe sein, doch wer sie unterschiedslos verbreitet, erschafft Feinde unter denen, die er zu beschützen versprach. Der Schattenkundige lernt deshalb nicht allein die Verdunkelung, sondern auch ihre Grenzen. Prüfe, ob die Deckung einen Rückzug ermöglicht, einen Angriff verbirgt oder Unschuldige in Gefahr bringt. Dieselbe Kunst kann den Verfolgten schützen und dem Verfolger dienen."
+          },
+          {
+            "id": "p3",
+            "text": "Die Prüfung der verhüllten Schrift\n\nLege zwei widersprüchliche Beschreibungen einer Erscheinung nebeneinander. Was belegen die Zeugen, was setzen sie lediglich voraus? Erst wenn deine Erklärung auch die Abweichungen berücksichtigt, hast du den Schatten des Irrtums erkannt. Eine unbekannte Rune ist kein Beweis für einen Fluch. Ein bestätigtes Echo ist noch kein Beweis für eine gefangene Seele."
+          }
+        ],
+        "secrets": [
+          {
+            "id": "phfolio.umbrae.gloss",
+            "pageId": "p3",
+            "text": "Randbemerkung eines anonymen Ordensschreibers\n\nNicht jedes verbotene Werkzeug widerspricht einem Gelübde. Prüfe die Tat und ihren Zweck, ehe du über den Träger richtest."
+          }
+        ]
+      },
+      {
+        "id": "folio-draft-sanguinis",
+        "name": "Codex Sanguinis",
+        "pages": [
+          {
+            "id": "p1",
+            "text": "Die geliehene Kraft\n\nLebenskraft ist in den Aufzeichnungen der Blutkundigen weder Münze noch gewöhnlicher Brennstoff. Sie gehört zu einem lebenden Wesen und jede Bindung verändert den Zustand ihres Trägers. Unterscheide eine magische Übertragung von einem tatsächlichen Verlust. Ohne verlässliche Beobachtung bleibt die Behauptung, eine Kraft sei zurückgegeben worden, unbewiesen."
+          },
+          {
+            "id": "p2",
+            "text": "Vom Pakt und seinem Preis\n\nEin Pakt enthält Versprechen, Bedingungen und Folgen. Wer nur das Versprechen liest, hat noch keinen Pakt verstanden. Bestimme, welche Bindung angeblich entsteht, welche Verpflichtung fortbesteht und wodurch sie enden soll. Ein Schriftstück zu untersuchen ist etwas anderes, als die darin genannte Bindung einzugehen. Eine Formel ist noch kein vollendetes Ritual."
+          },
+          {
+            "id": "p3",
+            "text": "Das Maß der Hingabe\n\nEine Gabe ist nicht allein deshalb ehrenvoll, weil ihr Preis hoch ist. Frage vielmehr, wem sie hilft, ob eine weniger gefährliche Möglichkeit besteht und ob andere Schutzbefohlene darunter leiden. Auch ein Blutkundiger muss zwischen freiwilliger Hingabe, unbedachter Selbstgefährdung und der Ausbeutung anderer unterscheiden."
+          }
+        ],
+        "secrets": [
+          {
+            "id": "phfolio.sanguinis.gloss",
+            "pageId": "p3",
+            "text": "Vermerk zur Paktanalyse\n\nVergleiche bei jeder überlieferten Bindung die versprochene Kraft mit der beschriebenen Beendigung. Fehlt Letztere, ist das Wissen unvollständig."
+          }
+        ]
+      },
+      {
+        "id": "folio-draft-nihilum",
+        "name": "Liber Nihilum",
+        "pages": [
+          {
+            "id": "p1",
+            "text": "Die Schwelle\n\nEin Blick über die Grenzen unserer Sphäre ist nicht dasselbe wie eine Öffnung. Ein Echo kann aus der Ferne stammen, eine Erscheinung aus einem Trugbild, eine Bindung aus einem tatsächlich bestehenden Kontakt. Jede dieser Deutungen verlangt andere Belege. Ein Forscher, der sie vermischt, hält am Ende seine eigene Vermutung für eine Entdeckung."
+          },
+          {
+            "id": "p2",
+            "text": "Von fremden Antworten\n\nNicht alles, was antwortet, versteht unsere Worte; nicht alles, was schweigt, ist abwesend. Halte die beobachtete Antwort fest, ohne ihrem Ursprung Absichten zuzuschreiben, die du nicht prüfen kannst. Wer ein fremdes Wesen anruft, muss seine Verantwortung für die Folgen von jener des bloßen Beobachters unterscheiden."
+          },
+          {
+            "id": "p3",
+            "text": "Der geschlossene Kreis\n\nEine gute Untersuchung besitzt einen Anfang und ein Ende. Vor jeder magischen Verbindung ist zu klären, wie sie erkannt, begrenzt und beendet werden kann. Eine Abbruchmöglichkeit ist kein Zeichen mangelnden Mutes. Sie ist Teil der Erkenntnis, dass der Forscher nicht alle Umstände beherrscht."
+          }
+        ],
+        "secrets": [
+          {
+            "id": "phfolio.nihilum.gloss",
+            "pageId": "p3",
+            "text": "Verlorene Glosse zur Schwelle\n\nEine bestätigte Wahrnehmung einer fremden Sphäre begründet keine Erlaubnis, sie zu öffnen. Halte Beobachtung, Kontakt und Bindung getrennt."
+          }
+        ]
+      },
+      {
+        "id": "folio-draft-apostatae",
+        "name": "Codex Apostatae",
+        "pages": [
+          {
+            "id": "p1",
+            "text": "Vom ersten Zweifel\n\nDer Bruch eines Gelübdes beginnt nicht notwendig mit einer großen Tat. Zweifel können den Menschen zur Prüfung seiner eigenen Überzeugung führen. Wer einen Fehler erkennt und ihn eingesteht, ist nicht deshalb unwürdig. Entscheidend ist, ob er Verantwortung übernimmt oder dieselbe Verletzung wiederholt, obwohl er ihre Folgen kennt."
+          },
+          {
+            "id": "p2",
+            "text": "Vom Urteil des Ordens\n\nEin Orden kann seine Mitglieder zur Rechenschaft ziehen. Er darf aber nicht mit Gewissheit über Absichten sprechen, die ihm verborgen bleiben. Eine Niederlage, eine vergebliche Rettung und eine absichtliche Schädigung sind verschiedene Ereignisse. Ihre Unterschiede müssen im Urteil erkennbar bleiben."
+          },
+          {
+            "id": "p3",
+            "text": "Der Scheideweg\n\nManche suchen nach einem Bruch die Rückkehr, andere einen eigenen Kodex, wieder andere eine neue Quelle der Kraft. Keine Bezeichnung macht die Entscheidung richtig. Frage nach den Folgen und danach, ob der gewählte Weg tatsächlich zu den Überzeugungen des Handelnden passt."
+          }
+        ],
+        "secrets": [
+          {
+            "id": "phfolio.apostatae.gloss",
+            "pageId": "p3",
+            "text": "Getilgter Eintrag\n\nDie Geschichte eines gefallenen Ritters endet nicht mit seinem Fall. Ein neuer Weg muss durch Taten und Entscheidungen begründet werden, nicht durch einen neuen Namen."
+          }
+        ]
+      },
+      {
+        "id": "folio-draft-poenitentiae",
+        "name": "Liber Poenitentiae",
+        "pages": [
+          {
+            "id": "p1",
+            "text": "Das Eingeständnis\n\nWer um Vergebung bittet, muss zunächst benennen, was geschehen ist. Nicht jede Entschuldigung stellt den früheren Zustand wieder her. Frage die Betroffenen, soweit dies möglich ist, was tatsächlich verloren ging. Ein Versprechen, das Unrecht nicht zu wiederholen, bleibt ohne entsprechende Handlung unvollständig."
+          },
+          {
+            "id": "p2",
+            "text": "Die Prüfung der Umkehr\n\nWiedergutmachung ist nicht das Sammeln beliebiger guter Taten. Sie muss mit dem erkannten Konflikt in Verbindung stehen. Ein Schüler, der seine Lehre auswendig kennt, kann dennoch scheitern, sie anzuwenden. Der Lehrmeister prüft daher die Gründe, die Handlung und ihre nachweisbaren Folgen."
+          },
+          {
+            "id": "p3",
+            "text": "Von der erneuten Weihe\n\nEine erneute Weihe ist kein Löschen der Vergangenheit. Wissen bleibt Wissen, und auch schmerzliche Erkenntnis kann zum späteren Schutz anderer beitragen. Erst wenn die Voraussetzungen einer Rückkehr erfüllt sind, kann die Gemeinschaft über eine erneuerte Bindung entscheiden."
+          }
+        ],
+        "secrets": [
+          {
+            "id": "phfolio.poenitentiae.gloss",
+            "pageId": "p3",
+            "text": "Notiz einer unbekannten Lehrmeisterin\n\nNicht der Preis einer Opfergabe belegt die Umkehr, sondern eine überprüfbare Veränderung des Handelns."
+          }
+        ]
+      },
+      {
+        "id": "folio-draft-libertatis",
+        "name": "Liber Libertatis",
+        "pages": [
+          {
+            "id": "p1",
+            "text": "Der eigene Maßstab\n\nWer einen Orden verlässt, verliert dadurch nicht notwendig seine Vorstellung von Gerechtigkeit. Er muss jedoch begründen können, welche Pflichten er weiterhin anerkennt. Ein selbstgewählter Kodex ist mehr als der Wunsch, von anderen nicht beurteilt zu werden."
+          },
+          {
+            "id": "p2",
+            "text": "Von der freien Verpflichtung\n\nSchutz und Treue können auch ohne kirchliches Gelübde bestehen. Ein Versprechen gegenüber einem Gefährten, die Verantwortung für einen Verwundeten und der Schutz eines Unschuldigen verlangen keine gemeinsame Lehre, wohl aber glaubwürdige Handlungen."
+          },
+          {
+            "id": "p3",
+            "text": "Die Last der Entscheidung\n\nEin freier Ritter kann sich nicht hinter dem Befehl seines Lehrers verbergen. Er muss erklären, weshalb er eine Handlung für notwendig hält, welche Alternativen er geprüft hat und wie er mit den Folgen umgeht. Freiheit ohne Verantwortung ist keine neue Form der Meisterschaft."
+          }
+        ],
+        "secrets": [
+          {
+            "id": "phfolio.libertatis.gloss",
+            "pageId": "p3",
+            "text": "Marginalie über den Eidlosen\n\nEin verlorenes Gelübde und ein verlorenes Gewissen sind nicht dasselbe. Richte nach der Tat, nicht nach der Zugehörigkeit."
+          }
+        ]
+      }
+    ],
+    "editions": [
+      {
+        "id": "edition-draft-umbrae",
+        "titleId": "folio-draft-umbrae",
+        "name": "Exemplar mit dem schwarzen Siegel",
+        "pages": [
+          {
+            "id": "extra",
+            "text": "Unter dem Einband liegt ein schmaler Streifen dunklen Pergaments. Der Schreiber spricht von einer Erinnerung, die nur in der Nähe ihrer ursprünglichen Bindung wahrnehmbar sei."
+          }
+        ],
+        "secrets": [
+          {
+            "id": "phfolio.umbrae.echo",
+            "pageId": "extra",
+            "text": "Ich verbarg mich, um jene zu retten, die mein Orden nicht mehr sehen wollte. Als das Licht zurückkehrte, war ich allein."
+          },
+          {
+            "id": "phfolio.umbrae.original",
+            "pageId": "extra",
+            "text": "Unter der ehemals dunklen Zeile steht eine ältere Notiz: Ein Schatten kann Licht verbergen, aber nicht die Verantwortung des Handelnden."
+          }
+        ]
+      },
+      {
+        "id": "edition-draft-sanguinis",
+        "titleId": "folio-draft-sanguinis",
+        "name": "Exemplar mit der roten Bindungsrune",
+        "pages": [
+          {
+            "id": "extra",
+            "text": "Ein später Besitzer kennzeichnete die Schrift als Träger einer magischen Bindung. Ob sie noch wirksam ist, lässt sich dem Eintrag allein nicht entnehmen."
+          }
+        ],
+        "secrets": [
+          {
+            "id": "phfolio.sanguinis.echo",
+            "pageId": "extra",
+            "text": "Ich hielt den Preis für eine Zahl. Erst als ich den Pakt lösen wollte, begriff ich, dass eine Verpflichtung geblieben war."
+          },
+          {
+            "id": "phfolio.sanguinis.original",
+            "pageId": "extra",
+            "text": "Der ursprüngliche Text mahnt: Keine Lehre über Lebenskraft ist vollständig, solange ihr Ende und ihre Rückgabe ungeklärt sind."
+          }
+        ]
+      },
+      {
+        "id": "edition-draft-nihilum",
+        "titleId": "folio-draft-nihilum",
+        "name": "Exemplar mit der sternlosen Seite",
+        "pages": [
+          {
+            "id": "extra",
+            "text": "Der letzte Bogen besitzt keine sichtbare Tinte. Der Einband trägt die Warnung eines früheren Besitzers, dass sich nicht jede Erscheinung mit gewöhnlichem Licht untersuchen lasse."
+          }
+        ],
+        "secrets": [
+          {
+            "id": "phfolio.nihilum.echo",
+            "pageId": "extra",
+            "text": "Ich suchte eine Antwort und verwechselte die Antwort mit einer Einladung. Darin lag mein Irrtum."
+          },
+          {
+            "id": "phfolio.nihilum.original",
+            "pageId": "extra",
+            "text": "Die nun lesbare Zeile lautet: Schließe, was du geöffnet hast; hinterlasse keine Verbindung, deren Ende du nicht kennst."
+          }
+        ]
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "titleId": "folio-draft-umbrae",
+      "subtitle": "Vom Schatten und seinem Träger",
+      "relatedRoute": "shadow",
+      "status": "draft",
+      "grants": [],
+      "secretConcepts": [
+        {
+          "secretId": "phfolio.umbrae.gloss",
+          "access": "ordinary-investigation"
+        },
+        {
+          "secretId": "phfolio.umbrae.echo",
+          "access": "active-curse",
+          "effectRef": null
+        },
+        {
+          "secretId": "phfolio.umbrae.original",
+          "access": "cleansed-curse",
+          "effectRef": null
+        }
+      ]
+    },
+    {
+      "titleId": "folio-draft-sanguinis",
+      "subtitle": "Über Bindung und Lebenskraft",
+      "relatedRoute": "blood",
+      "status": "draft",
+      "grants": [],
+      "secretConcepts": [
+        {
+          "secretId": "phfolio.sanguinis.gloss",
+          "access": "ordinary-investigation"
+        },
+        {
+          "secretId": "phfolio.sanguinis.echo",
+          "access": "active-curse",
+          "effectRef": null
+        },
+        {
+          "secretId": "phfolio.sanguinis.original",
+          "access": "cleansed-curse",
+          "effectRef": null
+        }
+      ]
+    },
+    {
+      "titleId": "folio-draft-nihilum",
+      "subtitle": "Über die Grenzen der Sphären",
+      "relatedRoute": "void",
+      "status": "draft",
+      "grants": [],
+      "secretConcepts": [
+        {
+          "secretId": "phfolio.nihilum.gloss",
+          "access": "ordinary-investigation"
+        },
+        {
+          "secretId": "phfolio.nihilum.echo",
+          "access": "active-curse",
+          "effectRef": null
+        },
+        {
+          "secretId": "phfolio.nihilum.original",
+          "access": "cleansed-curse",
+          "effectRef": null
+        }
+      ]
+    },
+    {
+      "titleId": "folio-draft-apostatae",
+      "subtitle": "Aufzeichnungen über gebrochene Gelübde",
+      "relatedRoute": null,
+      "status": "draft",
+      "grants": [],
+      "secretConcepts": [
+        {
+          "secretId": "phfolio.apostatae.gloss",
+          "access": "ordinary-investigation"
+        }
+      ]
+    },
+    {
+      "titleId": "folio-draft-poenitentiae",
+      "subtitle": "Von Wiedergutmachung und Wiederkehr",
+      "relatedRoute": "penitent",
+      "status": "draft",
+      "grants": [],
+      "secretConcepts": [
+        {
+          "secretId": "phfolio.poenitentiae.gloss",
+          "access": "ordinary-investigation"
+        }
+      ]
+    },
+    {
+      "titleId": "folio-draft-libertatis",
+      "subtitle": "Vom selbstgewählten Kodex",
+      "relatedRoute": "oathless",
+      "status": "draft",
+      "grants": [],
+      "secretConcepts": [
+        {
+          "secretId": "phfolio.libertatis.gloss",
+          "access": "ordinary-investigation"
+        }
+      ]
+    }
+  ]
+}
