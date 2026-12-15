@@ -23,4 +23,35 @@ function modular(prompt){
  lines[h]='ANTWORTFORMAT (JSON): narration, options Pflicht; leere/null/0/false Felder weglassen, außer explizite Zustandsänderung (z.B. Romanze endet).';
  return {prompt:lines.join('\n'),applied:true,fields};
 }
-module.exports={modular};
+function checkWorldChest(first,again){
+ const assert=require('node:assert/strict');
+ for(const prompt of [first,modular(first).prompt])assert.match(prompt,/"truheninhalt"/);
+ for(const prompt of [again,modular(again).prompt]){
+  assert.match(prompt,/gespeicherter Bestand: \["Testbrief"\]/);
+  assert.doesNotMatch(prompt,/"truheninhalt"/);
+ }
+}
+function checkWorldObjects(first,again,cupboard){
+ const assert=require('node:assert/strict');
+ for(const prompt of [first,modular(first).prompt]){
+  assert.match(prompt,/"tuerzustand"/);
+  assert.doesNotMatch(prompt,/"truheninhalt"/);
+ }
+ assert.match(again,/bisher: verschlossen/);
+ assert.match(cupboard,/"truheninhalt"/);
+ assert.doesNotMatch(cupboard,/"tuerzustand"/);
+}
+module.exports={modular,checkWorldChest,checkWorldObjects};
+module.exports.checkRC39=function(prompt){
+ const assert=require('node:assert/strict');
+ const schema=JSON.parse(prompt.split('\nSchema ')[1].split('\nDaten ')[0]);
+ assert.deepEqual(schema,{rc11_observation:{id:'H01',verb:'contract',target:'Gast',status:'observed',note:'Kurze Beobachtung'}});
+ assert.match(prompt,/ZUGESTIMMT/);
+ assert.match(prompt,/blocked/);
+};
+module.exports.checkH08=function(prompt){
+ const assert=require('node:assert/strict');
+ const schema=JSON.parse(prompt.split('\nSchema ')[1].split('\n')[0]);
+ assert.deepEqual(schema,{replies:[{name:'Gast',agreed:false,note:''},{name:'Wache',agreed:false,note:''}]});
+ assert.match(prompt,/Worte der Spielfigur "Halt!"/);
+};

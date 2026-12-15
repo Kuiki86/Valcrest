@@ -1,0 +1,42 @@
+'use strict';
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const source=require('./helpers/game-source.cjs').html();
+const start=source.indexOf('function rc11DiaryItem('),end=source.indexOf('function rc11InventoryInfo(',start);
+assert(start>=0&&end>start);
+const item={def:'IX-C12',placed:true,uid:'own'};
+const S={npcs:{A:{}},inv:{items:[item,{...item,uid:'other'}]},loc:'gosse',day:2,min:80};
+const U={};let writes=0;
+const ctx=vm.createContext({S,U,txUI:(_k,_p,f)=>{f();writes++;return {status:'ok'}},
+ closeModal(){},save(){},render(){},toast(){},chronikModal(){},modal(){},esc:String,DIST:{}});
+vm.runInContext(source.slice(start,end),ctx);
+const toggle=()=>ctx.rc11DiaryChange('own');
+const record=(id,extra={},kind='talk')=>ctx.rc11RecordConversation({_eid:id,kind,say:'Frage'},{text:'Antwort',talk:'A',...extra});
+const rows=()=>ctx.rc11DiaryEntries('own');
+record('off');assert(!S.rc11Narrative);
+for(const [obj,k] of [[S,'combat'],[S,'pending'],[U,'busy']]){
+ obj[k]=true;toggle();delete obj[k];
+}
+ctx.rc11DiaryChange('__proto__');ctx.rc11DiaryChange('missing');
+assert.equal(writes,0);
+toggle();assert.equal(writes,1);
+for(const extra of [{live:true},{warn:'x'},{err:true},{talk:'B'},{text:' '},{talk:null}])record('bad',extra);
+record('work',{},'work');record(null);
+S.combat={};record('battle');delete S.combat;
+item.placed=false;record('inactive');item.placed=true;
+assert.equal(rows().length,0);
+record('one');record('one');assert.equal(rows().length,1);
+assert.equal(ctx.rc11DiaryEntries('other').length,0);
+assert.deepEqual(Object.keys(rows()[0]).sort(),['day','hero','id','loc','min','npc','scene']);
+ctx.rc11DiaryChange('own','one');assert.equal(ctx.rc11DiaryPins().length,1);
+toggle();record('paused');assert.equal(rows().length,1);toggle();
+for(let i=0;i<101;i++)record('turn'+i);
+assert.equal(rows().length,100);assert.equal(rows()[0].id,'turn1');
+assert.equal(ctx.rc11DiaryPins()[0].id,'one');
+S.inv.items=[];record('lost');ctx.rc11DiaryChange('own','turn1');
+assert.equal(rows().at(-1).id,'turn100');
+ctx.rc11DiaryUnpin('own','one');assert.equal(ctx.rc11DiaryPins().length,0);
+assert.equal(S.srt,undefined);
+require('../data/rc11-rules.js');
+assert.equal(VC_RC11.canAcquire('IX-C12'),false);
+console.log('C12 activation, scope, retention, pins and release gate passed');
