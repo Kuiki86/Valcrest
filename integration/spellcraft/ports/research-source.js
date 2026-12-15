@@ -18,12 +18,21 @@ function projectCatalog(installation,structuredTrials){
  const installed=new Map(),structured=new Map();
  if(structuredTrials!==undefined){
   ok(['list','descriptor','check','publicPrompt','promptTaskIds'].every(k=>typeof structuredTrials[k]==='function'),'STRUCTURED_RESEARCH_PORTS');
-  for(const t of structuredTrials.list())if(structuredTrials.promptTaskIds().includes(t.taskId)&&require('./research-rules').createStructuredSimulationRules().quote(t.taskId).status==='structured-simulation-rule')structured.set(t.taskId,t);
+  for(const t of structuredTrials.list())if(structuredTrials.promptTaskIds().includes(t.taskId)){
+   const r=require('./research-rules');
+   if(t.executionMode==='practical'){
+    const q=r.practicalRequirement(t.taskId);
+    ok(t.taskId==='OPT-007'&&t.practicalRevision==='opt007-rack-v1'&&t.recipeDecision===q.decision&&t.sourceCommit===q.sourceCommit,'PRACTICAL_INSTALLATION');
+    structured.set(t.taskId,t);
+   }else if(r.createStructuredSimulationRules().quote(t.taskId).status==='structured-simulation-rule')structured.set(t.taskId,t);
+  }
  }
  for(const x of installation.trials){
   ok(x&&typeof x==='object','RESEARCH_TRIAL_INSTALLATION');
   const scalar=Object.hasOwn(models,x.taskId)&&x.trial===models[x.taskId].trial;
-  const model=structured.get(x.taskId),extended=x.trial===structuredKind&&model&&model.modelRevision===x.modelRevision&&model.sourceCommit===x.sourceCommit;
+  const model=structured.get(x.taskId),extended=x.trial===structuredKind&&model&&model.modelRevision===x.modelRevision&&model.sourceCommit===x.sourceCommit&&
+   (model.executionMode==='practical'?x.executionMode==='practical'&&x.practicalRevision===model.practicalRevision&&x.recipeDecision===model.recipeDecision:
+    x.executionMode===undefined&&x.practicalRevision===undefined&&x.recipeDecision===undefined);
   ok((scalar||extended)&&x.verified===true&&!installed.has(x.taskId),'RESEARCH_TRIAL_INSTALLATION');
   installed.set(x.taskId,x.trial);
  }
@@ -35,7 +44,7 @@ function projectCatalog(installation,structuredTrials){
   const extended=installed.get(t.id)===structuredKind;
   return {id:t.id,disciplineId:t.disciplineId,status:installed.has(t.id)?'implemented':model?'prototype':'catalogued',
    learningGoals:[t.id+'-goal'],effectIds,designLearningGoal:t.designLearningGoal,
-   trial:extended?structuredKind:model?.trial??null,...(extended?{researchKind:effectIds.length?'application':'foundation',modelRevision:structured.get(t.id).modelRevision,sourceCommit:structured.get(t.id).sourceCommit}:{})};
+   trial:extended?structuredKind:model?.trial??null,...(extended?{researchKind:effectIds.length?'application':'foundation',modelRevision:structured.get(t.id).modelRevision,sourceCommit:structured.get(t.id).sourceCommit,...(structured.get(t.id).executionMode==='practical'?{executionMode:'practical',practicalRevision:structured.get(t.id).practicalRevision,recipeDecision:54}:{})}:{})};
  });
  // A verified catalogue is not a verified assignment, access or completeness.
  return c.freeze({verified:true,complete:false,designRevision:d.revision,catalogRevision:c.revision,

@@ -35,10 +35,15 @@ const arcana=Object.freeze({
  'ARC-017':[['resistance','resistances'],['tickets','tickets'],['immunity','bounds'],['mastery','bounds']],
  'ARC-018':[['target','choices'],['total','totals']]
 });
-function createStructuredResearch({sourceCommit,design,catalogRevision,models}){
+function createStructuredResearch({sourceCommit,design,catalogRevision,models,practical=[]}){
  ok(typeof sourceCommit==='string'&&/^[a-f0-9]{40}$/.test(sourceCommit)&&validId(catalogRevision)&&validId(design?.revision),'SOURCE');
  ok(Array.isArray(design.tasks)&&design.tasks.length===123&&Array.isArray(models)&&models.length===3,'COVERAGE');
- const designRevision=design.revision,tasks=new Map(),byId=new Map();
+ const designRevision=design.revision,tasks=new Map(),byId=new Map(),practicalById=new Map();
+ ok(Array.isArray(practical)&&practical.length<=1,'PRACTICAL_ADAPTERS');
+ for(const p of practical){
+  ok(p?.taskId==='OPT-007'&&p.revision==='opt007-rack-v1'&&typeof p.execute==='function'&&!practicalById.has(p.taskId),'PRACTICAL_ADAPTER');
+  practicalById.set(p.taskId,Object.freeze({revision:p.revision,execute:p.execute}));
+ }
  for(const t of design.tasks){
   ok(validId(t.id)&&!tasks.has(t.id)&&Array.isArray(t.relatedEffectIds)&&t.relatedEffectIds.every(validId),'DESIGN');
   tasks.set(t.id,freeze(copy({taskId:t.id,learningGoal:t.id+'-goal',disciplineId:t.disciplineId,effectIds:t.relatedEffectIds})));
@@ -47,7 +52,7 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models}){
   ok(validId(m?.revision)&&Array.isArray(m.ids)&&typeof m.generate==='function'&&typeof m.check==='function','MODEL');
   for(const id of m.ids){
    ok(tasks.has(id)&&!byId.has(id)&&(Object.hasOwn(arcana,id)||typeof m.fields==='function'),'MODEL_TASK');
-   byId.set(id,Object.freeze({revision:m.revision,generate:m.generate,check:m.check,fields:m.fields}));
+   byId.set(id,Object.freeze({revision:m.revision,generate:m.generate,check:m.check,fields:m.fields,goal:m.goal}));
   }
  }
  ok(byId.size===123&&[...tasks.keys()].every(id=>byId.has(id)),'COVERAGE');
@@ -82,17 +87,21 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models}){
  }
  function descriptor(binding,seed){
   const b=scope(binding),t=task(b.taskId),m=modelFor(t),p=specFor(t,seed);
-  return freeze({kind:'arcane-structured-v1',sourceCommit,designRevision,modelRevision:m.revision,seed,binding:copy(b),controls:schema(t,p),authorizing:false});
+  const practical=practicalById.get(t.taskId);
+  return freeze({kind:'arcane-structured-v1',sourceCommit,designRevision,modelRevision:m.revision,seed,binding:copy(b),controls:schema(t,p),authorizing:false,
+   ...(practical?{executionMode:'practical',practicalRevision:practical.revision}: {})});
  }
  function recheck(saved,binding){
   ok(saved?.kind==='arcane-structured-v1'&&saved.sourceCommit===sourceCommit&&saved.designRevision===designRevision&&uint(saved.seed),'ATTEMPT');
   const b=scope(binding),t=task(b.taskId),m=modelFor(t);
   ok(saved.modelRevision===m.revision&&saved.binding&&fields.every(k=>Object.hasOwn(saved.binding,k)&&saved.binding[k]===b[k]),'ATTEMPT_STALE');
-  const p=specFor(t,saved.seed);
-  return {m,p,controls:schema(t,p)};
+  const p=specFor(t,saved.seed),practical=practicalById.get(t.taskId);
+  ok(practical?saved.executionMode==='practical'&&saved.practicalRevision===practical.revision:
+   !Object.hasOwn(saved,'executionMode')&&!Object.hasOwn(saved,'practicalRevision'),'PRACTICAL_ATTEMPT');
+  return {m,p,controls:schema(t,p),practical};
  }
  function check(saved,binding,answer){
-  const {m,p,controls}=recheck(saved,binding);
+  const {m,p,controls,practical}=recheck(saved,binding);
   // Exact declared controls only; no client success, practice switch,
   // measurement, help level, seed or completion ID.
   const plain=answer&&typeof answer==='object'&&!Array.isArray(answer)&&[Object.prototype,null].includes(Object.getPrototypeOf(answer));
@@ -103,19 +112,25 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models}){
   }))return Object.freeze({valid:false,success:false});
   const result=m.check(p,copy(answer));
   ok(typeof result?.valid==='boolean'&&typeof result.ok==='boolean'&&(!result.ok||result.valid),'MODEL_RESULT');
-  return Object.freeze({valid:result.valid,success:result.valid&&result.ok});
+  const execution=result.valid&&practical?practical.execute(copy(p),copy(answer)):null;
+  if(execution)ok(typeof execution.passed==='boolean'&&execution.revision===practical.revision,'PRACTICAL_RESULT');
+  return Object.freeze({valid:result.valid,success:result.valid&&result.ok&&(!practical||execution?.passed===true)});
  }
- const list=()=>freeze([...tasks.values()].filter(t=>!scalar.has(t.taskId)).map(t=>({...copy(t),modelRevision:byId.get(t.taskId).revision,sourceCommit,status:'model-bound',authorizing:false})));
+ const list=()=>freeze([...tasks.values()].filter(t=>!scalar.has(t.taskId)).map(t=>({...copy(t),modelRevision:byId.get(t.taskId).revision,sourceCommit,status:'model-bound',authorizing:false,...(practicalById.has(t.taskId)?{executionMode:'practical',practicalRevision:practicalById.get(t.taskId).revision,recipeDecision:54}:{})})));
  // The first native structured prompt is a pure virtual phase experiment.
  // Whitelist only the public target and legal controls, never the seed,
  // private spec or solver result. Text and label follow #163 presenter.js.
  function publicPrompt(saved,binding){
-  const {p,controls}=recheck(saved,binding);
+  const {m,p,controls,practical}=recheck(saved,binding);
+  if(practical){
+   ok(p.taskId==='OPT-007'&&typeof m.goal==='function','PRACTICAL_PROMPT');
+   return freeze({taskId:p.taskId,title:'Praktischer Fokussierungsprüfstand',description:m.goal(p)+' Prüfe die beiden Strahlpfade im Prüfstand.',controls:copy(controls)});
+  }
   ok(qualifiedPromptIds.includes(p.taskId),'PROMPT_UNQUALIFIED');
   ok(p.taskId==='ARC-004'&&rev(p.targetEighth)&&p.targetEighth<8,'PROMPT_SPEC');
   return freeze({taskId:p.taskId,title:'Sphärenverschiebung',description:'Verschiebe die zweite Welle: Ihr erster Berg in [0,T) soll bei '+p.targetEighth+'/8 der Periode liegen.',
    controls:controls.map(f=>({...f,label:'Versatzsiegel φ · Verzögerungswinkel (°)'}))});
  }
- return Object.freeze({list,descriptor,check,publicPrompt,promptTaskIds:()=>[...qualifiedPromptIds]});
+ return Object.freeze({list,descriptor,check,publicPrompt,promptTaskIds:()=>[...qualifiedPromptIds,...practicalById.keys()]});
 }
 module.exports={createStructuredResearch};

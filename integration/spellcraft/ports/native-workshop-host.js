@@ -57,7 +57,8 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
    assignment.discoveryRevision===state.revision&&assignment.catalogRevision===c.revision&&
    assignment.researchCatalogRevision===catalog.revision,'WORKSHOP_HOST_ASSIGNMENT');
   function impact(base,order,phase){
-   const rule=copy(readRule(copy(base),copy(order),phase));
+   const task=catalog.tasks.find(t=>t.id===order.taskId);
+   const rule=copy(task?.executionMode==='practical'?rules.readPracticalRule(copy(base),copy(order),phase,task):readRule(copy(base),copy(order),phase));
    // Decision 19: this workshop awards academic discipline XP only. The
    // generic resource adapter can stage hero XP, but it is not authorized here.
    ok(rule?.xp===0,'WORKSHOP_HERO_XP_NOT_AUTHORIZED');
