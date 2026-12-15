@@ -22,7 +22,7 @@ assert.match(action,/priceOf\(it\)!==Number\(ds\.price\)/,'stale price gate');
 assert.match(action,/H\(\)\.cu<priceOf\(it\)/,'funds gate');
 assert.match(action,/S\.loc!==purchaseLoc\|\|!vcTradeOpen\(\)/,'revalidate location and merchant inside tx');
 
-const run=new Function('ds','state','globalThis','vcTradeOpen','txUI','shopStock','S','IT','priceOf','H','toast','modal','shopModal','save','render','itemName','vcBagBonus','vcBagSlots','vcBagEquip',
+const run=new Function('ds','state','globalThis','vcTradeOpen','txUI','shopStock','S','IT','priceOf','H','toast','modal','shopModal','save','render','itemName','vcBagBonus','vcBagSlots','vcBagEquip','rc39OfferBought',
  "switch('buy'){"+action+"}");
 // No mocked purchase implementation: run executes the actual production switch case.
 let count=0;
@@ -33,16 +33,16 @@ function test(name,options,expected){
  hero.cu=opt.cu;
  const it={...stock[0],def:opt.def||stock[0].def};
  stock[0]=it;
- const S={loc:'market',inv:{items}};
+ const S={loc:'market',inv:{items},...(opt.offers?{rc11Narrative:{offers:[{uid:'offer-1'}]}}:{})};
  const IT={'IX-A04':{rc11:true},ordinary:{rc11:false}};
  const ds={i:'0',uid:opt.uid,price:String(opt.price)};
  const globals={VC_RC11:opt.missingRC?undefined:{canAcquire:()=>opt.allowed}};
  const bagBonus=new Function('return '+html.match(/const vcBagBonus=(.*?);/)[1])();
  const slots=Array.from({length:opt.slots||0},()=>({def:'rucksack'}));
- let pending=null,open=opt.tradeOpen;
+ let pending=null,open=opt.tradeOpen;const offerBought=[];
  const txUI=(key,identity,cb)=>{transactions++;if(opt.delay)pending=cb;else cb()};
  run(ds,{},globals,()=>open,txUI,()=>stock,S,IT,x=>x.price,()=>hero,
-  x=>notifications.push(x),()=>{modalCount++},()=>'',()=>{saves++},()=>{renders++},x=>x.def,bagBonus,()=>slots,x=>{slots.push(x);return true});
+  x=>notifications.push(x),()=>{modalCount++},()=>'',()=>{saves++},()=>{renders++},x=>x.def,bagBonus,()=>slots,x=>{slots.push(x);return true},x=>offerBought.push(x));
  if(pending){if(opt.moveLocation)S.loc='different-market';if(opt.closeDuringTx)open=false;pending()}
  const bought=items.length===1;
  assert.equal(bought,expected,name+' acquisition result');
@@ -52,11 +52,15 @@ function test(name,options,expected){
  assert.equal(saves,expected?1:0,name+' save count');
  assert.equal(renders,expected?1:0,name+' render count');
  assert.equal(transactions,opt.tradeOpen?1:0,name+' transaction wrapper');
+ // RC39-Zweitangebot wird nur nach tatsächlichem Kauf und genau mit dem gekauften Exemplar fortgeschrieben.
+ assert.deepEqual(offerBought,expected&&opt.offers?[it]:[],name+' offer follow-up only after purchase with stored offer');
  count++;console.log('PASS '+name);
 }
 test('RC11 forbidden acquisition',{allowed:false},false);
 test('RC11 missing rules fail closed',{missingRC:true},false);
 test('RC11 allowed acquisition',{allowed:true},true);
+test('RC39 stored offer follows purchase',{allowed:true,offers:true},true);
+test('RC39 stored offer untouched by rejected sale',{allowed:false,offers:true},false);
 test('stale offer identity',{allowed:true,uid:'stale'},false);
 test('stale price',{allowed:true,price:119},false);
 test('insufficient funds',{allowed:true,cu:119},false);
