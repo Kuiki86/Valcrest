@@ -75,16 +75,12 @@ try:
          const launch=await workshop.call('openResearch',{requestId:'resume1',discoveryId:'trial',planId:'P1',assignmentId:'A1'});
          if(launch.attemptId!==first.attemptId||launch.helpLevel!==1||S.persist.ledger.length!==3)throw Error('RELOAD');
          window.nativeAnswer=launch.prompt.all-launch.prompt.lamp;
-         const {mountWorkshopTrial}=await import('/integration/spellcraft/ports/views.mjs');
-         modal('<div id="workshop-real-test"></div>');
-         let sequence=0;
-         mountWorkshopTrial(document.getElementById('workshop-real-test'),launch,{
-          newId:()=> 'browser'+(++sequence),
-          requestHelp:q=>workshop.call('helpResearch',q),
-          submitAnswer:async q=>{const r=await workshop.call('completeResearch',q);return {attemptId:r.attemptId,status:r.success?'completed':'incorrect',retryAllowed:!r.success};},
-          onClose:closeModal});
+         U.view='spells';render();
         }""",first)
+        page.locator('[data-a="spellcraftResearchOpen"]').click()
         from playwright.sync_api import expect
+        expect(page.get_by_role('button',name='Versuch fortsetzen')).to_be_visible()
+        page.get_by_role('button',name='Versuch fortsetzen').click()
         section=page.locator('[data-spellcraft-trial]')
         section.get_by_role('button',name='II · Erkenntnis').click()
         expect(section.get_by_role('button',name='III · Lösungsweg')).to_be_enabled()
@@ -93,6 +89,8 @@ try:
         expect(section.get_by_role('status')).to_have_text('Aufgabe abgeschlossen.')
         result=page.evaluate("""async()=>{save();await flush();const p=JSON.parse(await loadSave(2));return {success:p.spellcraft.workshop.research.awards['ELE-006']!==undefined,xp:p.spellcraft.workshop.research.awards['ELE-006'].xpHundredths,ledger:p.persist.ledger.length,slot:U.slot};}""")
         assert result=={'success':True,'xp':2100,'ledger':5,'slot':2},result
+        section.get_by_role('button',name='Schließen').click()
+        expect(page.get_by_text('Hier ist aktuell keine offene Forschungsaufgabe verfügbar.')).to_be_visible()
         context.close();browser.close()
     print('PASS real mobile native workshop, canonical time/discipline XP/help, slot 2 reload')
 finally:

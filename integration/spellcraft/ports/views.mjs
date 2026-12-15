@@ -95,3 +95,49 @@ export function mountWorkshopTrial(root,launch,{submitAnswer,requestHelp,newId,o
  });
  return {close:dismiss};
 }
+
+// Native workshop selector. Reuses the existing scalar trial UI and the
+// authoritative API; no raw saved assignment, costs, solutions, or solver.
+export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,revision}){
+ if(!root||![active,newId,onClose,revision].every(f=>typeof f==='function')||!['listResearch','openResearch','completeResearch','helpResearch'].every(k=>typeof api?.[k]==='function'))throw Error('WORKSHOP_SELECTION_PORTS');
+ const doc=root.ownerDocument;let closed=false,pending=false,trial=null,view=initial,expected=initial?.saveRevision;
+ const ok=()=>!closed&&active()&&revision()===expected;
+ const el=(parent,tag,text)=>{const n=doc.createElement(tag);if(text!=null)n.textContent=text;parent.append(n);return n;};
+ const button=(parent,text,fn)=>{const b=el(parent,'button',text);b.type='button';b.addEventListener('click',fn);return b;};
+ const status=doc.createElement('p');status.setAttribute('role','status');
+ function dispose(){if(closed)return;closed=true;root.replaceChildren();}
+ function refresh(){if(closed||!active())return;const next=api.listResearch();if(next.runId!==initial.runId||next.saveRevision!==revision())throw Error('WORKSHOP_CONTEXT');view=next;expected=next.saveRevision;draw();}
+ function draw(){
+  if(closed)return;root.replaceChildren();
+  if(!Array.isArray(view?.rows)||view.runId!==initial.runId||!Number.isSafeInteger(view.saveRevision)||view.saveRevision!==expected)throw Error('WORKSHOP_SELECTION');
+  el(root,'p','Verfügbare Forschungsaufträge');
+  if(!view.rows.length)el(root,'p','Hier ist aktuell keine offene Forschungsaufgabe verfügbar.');
+  for(const row of view.rows){
+   const box=el(root,'section');box.className='card';el(box,'h3',row.name);el(box,'p',row.mentorName);
+   el(box,'p',row.resume?'Begonnen · ohne erneute Kosten':row.minutes+' Minuten Spielzeit');
+   const b=button(box,row.resume?'Versuch fortsetzen':'Aufgabe öffnen',async()=>{
+    if(pending||closed)return;
+    try{
+     if(!ok())throw Error('WORKSHOP_CONTEXT');
+     pending=true;for(const x of root.querySelectorAll('button'))x.disabled=true;
+     const response=await api.openResearch({requestId:newId(),discoveryId:row.discoveryId,assignmentId:row.assignmentId,planId:row.planId,expectedRunId:view.runId,expectedSaveRevision:expected});
+     if(closed||!active())return;
+     const next=revision();
+     if(next!==expected+(row.resume?0:1))throw Error('WORKSHOP_LAUNCH_REVISION');expected=next;
+     root.replaceChildren();
+     async function call(method,q){
+      if(!ok())throw Error('WORKSHOP_CONTEXT');
+      const r=await api[method]({...q,expectedRunId:view.runId,expectedSaveRevision:expected});
+      if(!active()||closed||r?.attemptId!==response.attemptId||!Number.isSafeInteger(r.saveRevision)||r.saveRevision>expected+1||r.saveRevision!==revision())throw Error('WORKSHOP_RECEIPT');
+      expected=r.saveRevision;return r;
+     }
+     trial=mountWorkshopTrial(root,response,{newId,requestHelp:q=>call('helpResearch',q),submitAnswer:async q=>{const r=await call('completeResearch',q);return {attemptId:r.attemptId,status:r.success?'completed':'incorrect',retryAllowed:!r.success};},onClose:()=>{trial=null;if(!closed){try{refresh();}catch{dispose();onClose();}}}});
+    }catch{if(!closed&&active()){root.replaceChildren();el(root,'p','Aktion nicht bestätigt. Bitte Werkstatt neu öffnen.');button(root,'Schließen',onClose);}}
+    finally{pending=false;}
+   });
+   b.disabled=pending;
+  }
+  button(root,'Schließen',onClose);root.append(status);
+ }
+ draw();return Object.freeze({dispose});
+}
