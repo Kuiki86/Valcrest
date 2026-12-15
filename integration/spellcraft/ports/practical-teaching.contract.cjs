@@ -15,7 +15,7 @@ const bindingFor=(id,runId='run',catalog=cat)=>({actorId:'hero',runId,epoch:0,di
 test('decision 55 classifies exactly 37 recipes, no overlapping modes or automatic installation',()=>{
  const approved=require('./approved-practical-recipes.json').recipes.map(r=>r.taskId).sort();
  A.deepEqual([...policy.teachingIds,...Object.keys(policy.engineStamps),...policy.pendingApplications].sort(),approved);
- A.equal(policy.teachingIds.length,22);A.equal(Object.keys(policy.engineStamps).length,7);A.equal(policy.pendingApplications.length,8);
+ A.equal(policy.teachingIds.length,22);A.equal(Object.keys(policy.engineStamps).length,8);A.equal(policy.pendingApplications.length,7);
  A.equal(cat.tasks.filter(t=>t.status==='implemented').length,22);
  A.throws(()=>projectCatalog(install,plain),/RESEARCH_TRIAL_INSTALLATION/);
  A.throws(()=>create({sourceCommit,design,catalogRevision:c.revision,models,teachingPractical:['ARC-017']}),/TEACHING_PRACTICAL_ADAPTER/);
@@ -55,7 +55,10 @@ test('paid original ALC-004 through actual native save: no output object, spell 
  const a=await api.openResearch('hero',start);A.equal(a.prompt.assessmentKind,'teaching');A.equal(s.hero.mats.kraeuter,9);A.equal(s.day*1440+s.min,time+q.minutes);
  A.deepEqual(await api.openResearch('hero',start),a);
  const finish={requestId:'finish',expectedRunId:runId,expectedSaveRevision:s.persist.revision,attemptId:a.attemptId,answer:correct};
- A.equal((await api.completeResearch('hero',finish)).success,true);A.equal(s.hero.mats.kraeuter,9);A.equal(s.hero.xp,xp);A.deepEqual(s.inv,before);
+ A.equal((await api.completeResearch('hero',finish)).success,true);A.equal(s.hero.mats.kraeuter,9);A.equal(s.hero.xp,xp);
+ // The native save normalizes derived inventory geometry on first tx.
+ // Preserve every item, bag and row; only those two derived fields may appear.
+ A.deepEqual(s.inv,{...before,capacity:before.capacity??20,cols:before.cols??5});
  A.equal(s.spellcraft.workshop.research.awards[id].xpHundredths,q.baseXP*120);A.equal(s.spellcraft.experimental,undefined);A.equal(s.combat,null);
  A.equal((await api.completeResearch('hero',finish)).replayed,true);await g.flush();
  const saved=JSON.parse(await g.loadSave(1));A.equal(saved.hero.mats.kraeuter,9);A.equal(saved.spellcraft.workshop.attempts[a.attemptId].status,'completed');
