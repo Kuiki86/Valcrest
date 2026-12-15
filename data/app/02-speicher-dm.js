@@ -888,7 +888,7 @@ function applyEffects(j,e,a){const N=globalThis.ValcrestCombatNarration;const fi
  if(j.learn&&PROFS.includes(j.learn.profession)&&!learnOk(a)){dmGuardLog('beruf','Beruf „'+j.learn.profession+'“ nicht ohne Lehre gelernt');j.learn=null}if(j.learn&&PROFS.includes(j.learn.profession)){const p=j.learn.profession;if(h.profs[p])profXP(p,10,ch);else if(Object.keys(h.profs).length<MAXPROF){h.profs[p]={lvl:1,xp:0};ch.push(['Beruf gelernt: '+p,1])}}
  if(j.kapitel&&typeof j.kapitel==='string'){S.chapters=S.chapters||[];const last=S.chapters[S.chapters.length-1];if(!last||last.day<S.day||a.kind==='start'){const c={n:S.chapters.length+1,t:j.kapitel.slice(0,60),day:S.day};S.chapters.push(c);if(e)e.chap={n:c.n,t:c.t};ch.push(['Kapitel '+c.n+': '+c.t,1])}}
  if(Array.isArray(j.npcs)){S.recentNpcs=[...new Set([...j.npcs.map(n=>n&&String(n.name||'').slice(0,40)).filter(Boolean),...(S.recentNpcs||[])])].slice(0,6)}
- if(S.talk&&e)e.talk=S.talk.n;
+ if(S.talk&&e){e.talk=S.talk.n;rc11RecordConversation(a,e)}
  if(j.ereignis&&typeof j.ereignis==='object')evApply(j.ereignis,ch);
  prologApply(j,ch);if(PRO().fresh&&!j.tutorial)delete PRO().fresh;try{sqApply(j,ch)}catch(err){console.warn('sq',err)}try{pzApply(j,ch)}catch(err){console.warn('pz',err)}courtApply(j,ch);novizeApply(j,ch);lanzeApply(j,ch);gasseApply(j,ch);if(novize()&&j.hauspunkte){const v=clamp(Math.round(num(j.hauspunkte)),-20,20);if(v)acadPts(ACAD().house,v,ch)}
  if(j.geheimformel===true){const k=senchLearn(null,'aus der Geschichte');if(k)ch.push(['Formel: '+SENCH[k][0],1])}
