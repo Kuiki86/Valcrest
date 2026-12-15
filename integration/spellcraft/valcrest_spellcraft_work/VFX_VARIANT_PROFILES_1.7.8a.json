@@ -1,0 +1,803 @@
+{
+  "scope": "Semantic art directions only; not rendered, not new registered spells. Elemental weapon combinations are modular candidates; no activation implied.",
+  "tiersprache": {
+    "cast": "nature-dialogue-ripples",
+    "persistent": "subtle-leaf-sound-waves",
+    "palette": "nature-green"
+  },
+  "012": {
+    "STR": {
+      "motif": "crimson-strength-runes",
+      "palette": "red-gold"
+    },
+    "GES": {
+      "motif": "silver-motion-threads",
+      "palette": "silver-teal"
+    },
+    "KON": {
+      "motif": "amber-vitality-shell",
+      "palette": "amber"
+    },
+    "INT": {
+      "motif": "blue-geometric-clarity",
+      "palette": "arcane-blue"
+    },
+    "WEI": {
+      "motif": "violet-perception-halo",
+      "palette": "violet"
+    },
+    "CHA": {
+      "motif": "golden-presence-radiance",
+      "palette": "gold"
+    }
+  },
+  "010": {
+    "sword.arcane": {
+      "id": "vfx-010-sword-arcane",
+      "shape": "narrow-energy-blade",
+      "palette": "violet-blue",
+      "motion": "arcane-runes",
+      "status": "base_semantic"
+    },
+    "sword.fire": {
+      "id": "vfx-010-sword-fire",
+      "shape": "narrow-energy-blade",
+      "palette": "orange-red",
+      "motion": "embers",
+      "status": "fusion_candidate_semantic"
+    },
+    "sword.frost": {
+      "id": "vfx-010-sword-frost",
+      "shape": "narrow-energy-blade",
+      "palette": "ice-blue",
+      "motion": "ice-crystals",
+      "status": "fusion_candidate_semantic"
+    },
+    "sword.lightning": {
+      "id": "vfx-010-sword-lightning",
+      "shape": "narrow-energy-blade",
+      "palette": "hextech-blue",
+      "motion": "electric-arcs",
+      "status": "fusion_candidate_semantic"
+    },
+    "sword.nature": {
+      "id": "vfx-010-sword-nature",
+      "shape": "narrow-energy-blade",
+      "palette": "forest-green",
+      "motion": "thorn-trails",
+      "status": "fusion_candidate_semantic"
+    },
+    "sword.holy": {
+      "id": "vfx-010-sword-holy",
+      "shape": "narrow-energy-blade",
+      "palette": "gold-white",
+      "motion": "radiant-motes",
+      "status": "fusion_candidate_semantic"
+    },
+    "sword.shadow": {
+      "id": "vfx-010-sword-shadow",
+      "shape": "narrow-energy-blade",
+      "palette": "violet-black",
+      "motion": "shadow-smoke",
+      "status": "fusion_candidate_semantic"
+    },
+    "sword.blood": {
+      "id": "vfx-010-sword-blood",
+      "shape": "narrow-energy-blade",
+      "palette": "crimson",
+      "motion": "red-energy-filaments",
+      "status": "fusion_candidate_semantic"
+    },
+    "sword.void": {
+      "id": "vfx-010-sword-void",
+      "shape": "narrow-energy-blade",
+      "palette": "indigo-black",
+      "motion": "distorted-space",
+      "status": "fusion_candidate_semantic"
+    },
+    "greatsword.arcane": {
+      "id": "vfx-010-greatsword-arcane",
+      "shape": "broad-heavy-energy-blade",
+      "palette": "violet-blue",
+      "motion": "arcane-runes",
+      "status": "base_semantic"
+    },
+    "greatsword.fire": {
+      "id": "vfx-010-greatsword-fire",
+      "shape": "broad-heavy-energy-blade",
+      "palette": "orange-red",
+      "motion": "embers",
+      "status": "fusion_candidate_semantic"
+    },
+    "greatsword.frost": {
+      "id": "vfx-010-greatsword-frost",
+      "shape": "broad-heavy-energy-blade",
+      "palette": "ice-blue",
+      "motion": "ice-crystals",
+      "status": "fusion_candidate_semantic"
+    },
+    "greatsword.lightning": {
+      "id": "vfx-010-greatsword-lightning",
+      "shape": "broad-heavy-energy-blade",
+      "palette": "hextech-blue",
+      "motion": "electric-arcs",
+      "status": "fusion_candidate_semantic"
+    },
+    "greatsword.nature": {
+      "id": "vfx-010-greatsword-nature",
+      "shape": "broad-heavy-energy-blade",
+      "palette": "forest-green",
+      "motion": "thorn-trails",
+      "status": "fusion_candidate_semantic"
+    },
+    "greatsword.holy": {
+      "id": "vfx-010-greatsword-holy",
+      "shape": "broad-heavy-energy-blade",
+      "palette": "gold-white",
+      "motion": "radiant-motes",
+      "status": "fusion_candidate_semantic"
+    },
+    "greatsword.shadow": {
+      "id": "vfx-010-greatsword-shadow",
+      "shape": "broad-heavy-energy-blade",
+      "palette": "violet-black",
+      "motion": "shadow-smoke",
+      "status": "fusion_candidate_semantic"
+    },
+    "greatsword.blood": {
+      "id": "vfx-010-greatsword-blood",
+      "shape": "broad-heavy-energy-blade",
+      "palette": "crimson",
+      "motion": "red-energy-filaments",
+      "status": "fusion_candidate_semantic"
+    },
+    "greatsword.void": {
+      "id": "vfx-010-greatsword-void",
+      "shape": "broad-heavy-energy-blade",
+      "palette": "indigo-black",
+      "motion": "distorted-space",
+      "status": "fusion_candidate_semantic"
+    },
+    "dagger.arcane": {
+      "id": "vfx-010-dagger-arcane",
+      "shape": "short-precision-blade",
+      "palette": "violet-blue",
+      "motion": "arcane-runes",
+      "status": "base_semantic"
+    },
+    "dagger.fire": {
+      "id": "vfx-010-dagger-fire",
+      "shape": "short-precision-blade",
+      "palette": "orange-red",
+      "motion": "embers",
+      "status": "fusion_candidate_semantic"
+    },
+    "dagger.frost": {
+      "id": "vfx-010-dagger-frost",
+      "shape": "short-precision-blade",
+      "palette": "ice-blue",
+      "motion": "ice-crystals",
+      "status": "fusion_candidate_semantic"
+    },
+    "dagger.lightning": {
+      "id": "vfx-010-dagger-lightning",
+      "shape": "short-precision-blade",
+      "palette": "hextech-blue",
+      "motion": "electric-arcs",
+      "status": "fusion_candidate_semantic"
+    },
+    "dagger.nature": {
+      "id": "vfx-010-dagger-nature",
+      "shape": "short-precision-blade",
+      "palette": "forest-green",
+      "motion": "thorn-trails",
+      "status": "fusion_candidate_semantic"
+    },
+    "dagger.holy": {
+      "id": "vfx-010-dagger-holy",
+      "shape": "short-precision-blade",
+      "palette": "gold-white",
+      "motion": "radiant-motes",
+      "status": "fusion_candidate_semantic"
+    },
+    "dagger.shadow": {
+      "id": "vfx-010-dagger-shadow",
+      "shape": "short-precision-blade",
+      "palette": "violet-black",
+      "motion": "shadow-smoke",
+      "status": "fusion_candidate_semantic"
+    },
+    "dagger.blood": {
+      "id": "vfx-010-dagger-blood",
+      "shape": "short-precision-blade",
+      "palette": "crimson",
+      "motion": "red-energy-filaments",
+      "status": "fusion_candidate_semantic"
+    },
+    "dagger.void": {
+      "id": "vfx-010-dagger-void",
+      "shape": "short-precision-blade",
+      "palette": "indigo-black",
+      "motion": "distorted-space",
+      "status": "fusion_candidate_semantic"
+    },
+    "axe.arcane": {
+      "id": "vfx-010-axe-arcane",
+      "shape": "crescent-axe-head",
+      "palette": "violet-blue",
+      "motion": "arcane-runes",
+      "status": "base_semantic"
+    },
+    "axe.fire": {
+      "id": "vfx-010-axe-fire",
+      "shape": "crescent-axe-head",
+      "palette": "orange-red",
+      "motion": "embers",
+      "status": "fusion_candidate_semantic"
+    },
+    "axe.frost": {
+      "id": "vfx-010-axe-frost",
+      "shape": "crescent-axe-head",
+      "palette": "ice-blue",
+      "motion": "ice-crystals",
+      "status": "fusion_candidate_semantic"
+    },
+    "axe.lightning": {
+      "id": "vfx-010-axe-lightning",
+      "shape": "crescent-axe-head",
+      "palette": "hextech-blue",
+      "motion": "electric-arcs",
+      "status": "fusion_candidate_semantic"
+    },
+    "axe.nature": {
+      "id": "vfx-010-axe-nature",
+      "shape": "crescent-axe-head",
+      "palette": "forest-green",
+      "motion": "thorn-trails",
+      "status": "fusion_candidate_semantic"
+    },
+    "axe.holy": {
+      "id": "vfx-010-axe-holy",
+      "shape": "crescent-axe-head",
+      "palette": "gold-white",
+      "motion": "radiant-motes",
+      "status": "fusion_candidate_semantic"
+    },
+    "axe.shadow": {
+      "id": "vfx-010-axe-shadow",
+      "shape": "crescent-axe-head",
+      "palette": "violet-black",
+      "motion": "shadow-smoke",
+      "status": "fusion_candidate_semantic"
+    },
+    "axe.blood": {
+      "id": "vfx-010-axe-blood",
+      "shape": "crescent-axe-head",
+      "palette": "crimson",
+      "motion": "red-energy-filaments",
+      "status": "fusion_candidate_semantic"
+    },
+    "axe.void": {
+      "id": "vfx-010-axe-void",
+      "shape": "crescent-axe-head",
+      "palette": "indigo-black",
+      "motion": "distorted-space",
+      "status": "fusion_candidate_semantic"
+    },
+    "hammer.arcane": {
+      "id": "vfx-010-hammer-arcane",
+      "shape": "heavy-hammer-head",
+      "palette": "violet-blue",
+      "motion": "arcane-runes",
+      "status": "base_semantic"
+    },
+    "hammer.fire": {
+      "id": "vfx-010-hammer-fire",
+      "shape": "heavy-hammer-head",
+      "palette": "orange-red",
+      "motion": "embers",
+      "status": "fusion_candidate_semantic"
+    },
+    "hammer.frost": {
+      "id": "vfx-010-hammer-frost",
+      "shape": "heavy-hammer-head",
+      "palette": "ice-blue",
+      "motion": "ice-crystals",
+      "status": "fusion_candidate_semantic"
+    },
+    "hammer.lightning": {
+      "id": "vfx-010-hammer-lightning",
+      "shape": "heavy-hammer-head",
+      "palette": "hextech-blue",
+      "motion": "electric-arcs",
+      "status": "fusion_candidate_semantic"
+    },
+    "hammer.nature": {
+      "id": "vfx-010-hammer-nature",
+      "shape": "heavy-hammer-head",
+      "palette": "forest-green",
+      "motion": "thorn-trails",
+      "status": "fusion_candidate_semantic"
+    },
+    "hammer.holy": {
+      "id": "vfx-010-hammer-holy",
+      "shape": "heavy-hammer-head",
+      "palette": "gold-white",
+      "motion": "radiant-motes",
+      "status": "fusion_candidate_semantic"
+    },
+    "hammer.shadow": {
+      "id": "vfx-010-hammer-shadow",
+      "shape": "heavy-hammer-head",
+      "palette": "violet-black",
+      "motion": "shadow-smoke",
+      "status": "fusion_candidate_semantic"
+    },
+    "hammer.blood": {
+      "id": "vfx-010-hammer-blood",
+      "shape": "heavy-hammer-head",
+      "palette": "crimson",
+      "motion": "red-energy-filaments",
+      "status": "fusion_candidate_semantic"
+    },
+    "hammer.void": {
+      "id": "vfx-010-hammer-void",
+      "shape": "heavy-hammer-head",
+      "palette": "indigo-black",
+      "motion": "distorted-space",
+      "status": "fusion_candidate_semantic"
+    },
+    "spear.arcane": {
+      "id": "vfx-010-spear-arcane",
+      "shape": "long-spear-trail",
+      "palette": "violet-blue",
+      "motion": "arcane-runes",
+      "status": "base_semantic"
+    },
+    "spear.fire": {
+      "id": "vfx-010-spear-fire",
+      "shape": "long-spear-trail",
+      "palette": "orange-red",
+      "motion": "embers",
+      "status": "fusion_candidate_semantic"
+    },
+    "spear.frost": {
+      "id": "vfx-010-spear-frost",
+      "shape": "long-spear-trail",
+      "palette": "ice-blue",
+      "motion": "ice-crystals",
+      "status": "fusion_candidate_semantic"
+    },
+    "spear.lightning": {
+      "id": "vfx-010-spear-lightning",
+      "shape": "long-spear-trail",
+      "palette": "hextech-blue",
+      "motion": "electric-arcs",
+      "status": "fusion_candidate_semantic"
+    },
+    "spear.nature": {
+      "id": "vfx-010-spear-nature",
+      "shape": "long-spear-trail",
+      "palette": "forest-green",
+      "motion": "thorn-trails",
+      "status": "fusion_candidate_semantic"
+    },
+    "spear.holy": {
+      "id": "vfx-010-spear-holy",
+      "shape": "long-spear-trail",
+      "palette": "gold-white",
+      "motion": "radiant-motes",
+      "status": "fusion_candidate_semantic"
+    },
+    "spear.shadow": {
+      "id": "vfx-010-spear-shadow",
+      "shape": "long-spear-trail",
+      "palette": "violet-black",
+      "motion": "shadow-smoke",
+      "status": "fusion_candidate_semantic"
+    },
+    "spear.blood": {
+      "id": "vfx-010-spear-blood",
+      "shape": "long-spear-trail",
+      "palette": "crimson",
+      "motion": "red-energy-filaments",
+      "status": "fusion_candidate_semantic"
+    },
+    "spear.void": {
+      "id": "vfx-010-spear-void",
+      "shape": "long-spear-trail",
+      "palette": "indigo-black",
+      "motion": "distorted-space",
+      "status": "fusion_candidate_semantic"
+    },
+    "mace.arcane": {
+      "id": "vfx-010-mace-arcane",
+      "shape": "spiked-mace-head",
+      "palette": "violet-blue",
+      "motion": "arcane-runes",
+      "status": "base_semantic"
+    },
+    "mace.fire": {
+      "id": "vfx-010-mace-fire",
+      "shape": "spiked-mace-head",
+      "palette": "orange-red",
+      "motion": "embers",
+      "status": "fusion_candidate_semantic"
+    },
+    "mace.frost": {
+      "id": "vfx-010-mace-frost",
+      "shape": "spiked-mace-head",
+      "palette": "ice-blue",
+      "motion": "ice-crystals",
+      "status": "fusion_candidate_semantic"
+    },
+    "mace.lightning": {
+      "id": "vfx-010-mace-lightning",
+      "shape": "spiked-mace-head",
+      "palette": "hextech-blue",
+      "motion": "electric-arcs",
+      "status": "fusion_candidate_semantic"
+    },
+    "mace.nature": {
+      "id": "vfx-010-mace-nature",
+      "shape": "spiked-mace-head",
+      "palette": "forest-green",
+      "motion": "thorn-trails",
+      "status": "fusion_candidate_semantic"
+    },
+    "mace.holy": {
+      "id": "vfx-010-mace-holy",
+      "shape": "spiked-mace-head",
+      "palette": "gold-white",
+      "motion": "radiant-motes",
+      "status": "fusion_candidate_semantic"
+    },
+    "mace.shadow": {
+      "id": "vfx-010-mace-shadow",
+      "shape": "spiked-mace-head",
+      "palette": "violet-black",
+      "motion": "shadow-smoke",
+      "status": "fusion_candidate_semantic"
+    },
+    "mace.blood": {
+      "id": "vfx-010-mace-blood",
+      "shape": "spiked-mace-head",
+      "palette": "crimson",
+      "motion": "red-energy-filaments",
+      "status": "fusion_candidate_semantic"
+    },
+    "mace.void": {
+      "id": "vfx-010-mace-void",
+      "shape": "spiked-mace-head",
+      "palette": "indigo-black",
+      "motion": "distorted-space",
+      "status": "fusion_candidate_semantic"
+    },
+    "bow.arcane": {
+      "id": "vfx-010-bow-arcane",
+      "shape": "arc-shaped-energy-bow",
+      "palette": "violet-blue",
+      "motion": "arcane-runes",
+      "status": "base_semantic"
+    },
+    "bow.fire": {
+      "id": "vfx-010-bow-fire",
+      "shape": "arc-shaped-energy-bow",
+      "palette": "orange-red",
+      "motion": "embers",
+      "status": "fusion_candidate_semantic"
+    },
+    "bow.frost": {
+      "id": "vfx-010-bow-frost",
+      "shape": "arc-shaped-energy-bow",
+      "palette": "ice-blue",
+      "motion": "ice-crystals",
+      "status": "fusion_candidate_semantic"
+    },
+    "bow.lightning": {
+      "id": "vfx-010-bow-lightning",
+      "shape": "arc-shaped-energy-bow",
+      "palette": "hextech-blue",
+      "motion": "electric-arcs",
+      "status": "fusion_candidate_semantic"
+    },
+    "bow.nature": {
+      "id": "vfx-010-bow-nature",
+      "shape": "arc-shaped-energy-bow",
+      "palette": "forest-green",
+      "motion": "thorn-trails",
+      "status": "fusion_candidate_semantic"
+    },
+    "bow.holy": {
+      "id": "vfx-010-bow-holy",
+      "shape": "arc-shaped-energy-bow",
+      "palette": "gold-white",
+      "motion": "radiant-motes",
+      "status": "fusion_candidate_semantic"
+    },
+    "bow.shadow": {
+      "id": "vfx-010-bow-shadow",
+      "shape": "arc-shaped-energy-bow",
+      "palette": "violet-black",
+      "motion": "shadow-smoke",
+      "status": "fusion_candidate_semantic"
+    },
+    "bow.blood": {
+      "id": "vfx-010-bow-blood",
+      "shape": "arc-shaped-energy-bow",
+      "palette": "crimson",
+      "motion": "red-energy-filaments",
+      "status": "fusion_candidate_semantic"
+    },
+    "bow.void": {
+      "id": "vfx-010-bow-void",
+      "shape": "arc-shaped-energy-bow",
+      "palette": "indigo-black",
+      "motion": "distorted-space",
+      "status": "fusion_candidate_semantic"
+    },
+    "crossbow.arcane": {
+      "id": "vfx-010-crossbow-arcane",
+      "shape": "crossbow-frame-and-bolt",
+      "palette": "violet-blue",
+      "motion": "arcane-runes",
+      "status": "base_semantic"
+    },
+    "crossbow.fire": {
+      "id": "vfx-010-crossbow-fire",
+      "shape": "crossbow-frame-and-bolt",
+      "palette": "orange-red",
+      "motion": "embers",
+      "status": "fusion_candidate_semantic"
+    },
+    "crossbow.frost": {
+      "id": "vfx-010-crossbow-frost",
+      "shape": "crossbow-frame-and-bolt",
+      "palette": "ice-blue",
+      "motion": "ice-crystals",
+      "status": "fusion_candidate_semantic"
+    },
+    "crossbow.lightning": {
+      "id": "vfx-010-crossbow-lightning",
+      "shape": "crossbow-frame-and-bolt",
+      "palette": "hextech-blue",
+      "motion": "electric-arcs",
+      "status": "fusion_candidate_semantic"
+    },
+    "crossbow.nature": {
+      "id": "vfx-010-crossbow-nature",
+      "shape": "crossbow-frame-and-bolt",
+      "palette": "forest-green",
+      "motion": "thorn-trails",
+      "status": "fusion_candidate_semantic"
+    },
+    "crossbow.holy": {
+      "id": "vfx-010-crossbow-holy",
+      "shape": "crossbow-frame-and-bolt",
+      "palette": "gold-white",
+      "motion": "radiant-motes",
+      "status": "fusion_candidate_semantic"
+    },
+    "crossbow.shadow": {
+      "id": "vfx-010-crossbow-shadow",
+      "shape": "crossbow-frame-and-bolt",
+      "palette": "violet-black",
+      "motion": "shadow-smoke",
+      "status": "fusion_candidate_semantic"
+    },
+    "crossbow.blood": {
+      "id": "vfx-010-crossbow-blood",
+      "shape": "crossbow-frame-and-bolt",
+      "palette": "crimson",
+      "motion": "red-energy-filaments",
+      "status": "fusion_candidate_semantic"
+    },
+    "crossbow.void": {
+      "id": "vfx-010-crossbow-void",
+      "shape": "crossbow-frame-and-bolt",
+      "palette": "indigo-black",
+      "motion": "distorted-space",
+      "status": "fusion_candidate_semantic"
+    },
+    "scythe.arcane": {
+      "id": "vfx-010-scythe-arcane",
+      "shape": "sweeping-curved-scythe",
+      "palette": "violet-blue",
+      "motion": "arcane-runes",
+      "status": "base_semantic"
+    },
+    "scythe.fire": {
+      "id": "vfx-010-scythe-fire",
+      "shape": "sweeping-curved-scythe",
+      "palette": "orange-red",
+      "motion": "embers",
+      "status": "fusion_candidate_semantic"
+    },
+    "scythe.frost": {
+      "id": "vfx-010-scythe-frost",
+      "shape": "sweeping-curved-scythe",
+      "palette": "ice-blue",
+      "motion": "ice-crystals",
+      "status": "fusion_candidate_semantic"
+    },
+    "scythe.lightning": {
+      "id": "vfx-010-scythe-lightning",
+      "shape": "sweeping-curved-scythe",
+      "palette": "hextech-blue",
+      "motion": "electric-arcs",
+      "status": "fusion_candidate_semantic"
+    },
+    "scythe.nature": {
+      "id": "vfx-010-scythe-nature",
+      "shape": "sweeping-curved-scythe",
+      "palette": "forest-green",
+      "motion": "thorn-trails",
+      "status": "fusion_candidate_semantic"
+    },
+    "scythe.holy": {
+      "id": "vfx-010-scythe-holy",
+      "shape": "sweeping-curved-scythe",
+      "palette": "gold-white",
+      "motion": "radiant-motes",
+      "status": "fusion_candidate_semantic"
+    },
+    "scythe.shadow": {
+      "id": "vfx-010-scythe-shadow",
+      "shape": "sweeping-curved-scythe",
+      "palette": "violet-black",
+      "motion": "shadow-smoke",
+      "status": "fusion_candidate_semantic"
+    },
+    "scythe.blood": {
+      "id": "vfx-010-scythe-blood",
+      "shape": "sweeping-curved-scythe",
+      "palette": "crimson",
+      "motion": "red-energy-filaments",
+      "status": "fusion_candidate_semantic"
+    },
+    "scythe.void": {
+      "id": "vfx-010-scythe-void",
+      "shape": "sweeping-curved-scythe",
+      "palette": "indigo-black",
+      "motion": "distorted-space",
+      "status": "fusion_candidate_semantic"
+    },
+    "chain.arcane": {
+      "id": "vfx-010-chain-arcane",
+      "shape": "segmented-energy-chain",
+      "palette": "violet-blue",
+      "motion": "arcane-runes",
+      "status": "base_semantic"
+    },
+    "chain.fire": {
+      "id": "vfx-010-chain-fire",
+      "shape": "segmented-energy-chain",
+      "palette": "orange-red",
+      "motion": "embers",
+      "status": "fusion_candidate_semantic"
+    },
+    "chain.frost": {
+      "id": "vfx-010-chain-frost",
+      "shape": "segmented-energy-chain",
+      "palette": "ice-blue",
+      "motion": "ice-crystals",
+      "status": "fusion_candidate_semantic"
+    },
+    "chain.lightning": {
+      "id": "vfx-010-chain-lightning",
+      "shape": "segmented-energy-chain",
+      "palette": "hextech-blue",
+      "motion": "electric-arcs",
+      "status": "fusion_candidate_semantic"
+    },
+    "chain.nature": {
+      "id": "vfx-010-chain-nature",
+      "shape": "segmented-energy-chain",
+      "palette": "forest-green",
+      "motion": "thorn-trails",
+      "status": "fusion_candidate_semantic"
+    },
+    "chain.holy": {
+      "id": "vfx-010-chain-holy",
+      "shape": "segmented-energy-chain",
+      "palette": "gold-white",
+      "motion": "radiant-motes",
+      "status": "fusion_candidate_semantic"
+    },
+    "chain.shadow": {
+      "id": "vfx-010-chain-shadow",
+      "shape": "segmented-energy-chain",
+      "palette": "violet-black",
+      "motion": "shadow-smoke",
+      "status": "fusion_candidate_semantic"
+    },
+    "chain.blood": {
+      "id": "vfx-010-chain-blood",
+      "shape": "segmented-energy-chain",
+      "palette": "crimson",
+      "motion": "red-energy-filaments",
+      "status": "fusion_candidate_semantic"
+    },
+    "chain.void": {
+      "id": "vfx-010-chain-void",
+      "shape": "segmented-energy-chain",
+      "palette": "indigo-black",
+      "motion": "distorted-space",
+      "status": "fusion_candidate_semantic"
+    }
+  },
+  "002": {
+    "spreng": {
+      "id": "vfx-002-spreng",
+      "motif": "brass-pressure-ring",
+      "status": "semantic_host_mine_variant"
+    },
+    "glut": {
+      "id": "vfx-002-glut",
+      "motif": "orange-ember-burst",
+      "status": "semantic_host_mine_variant"
+    },
+    "frost": {
+      "id": "vfx-002-frost",
+      "motif": "ice-shard-halo",
+      "status": "semantic_host_mine_variant"
+    },
+    "blitz": {
+      "id": "vfx-002-blitz",
+      "motif": "blue-electric-branches",
+      "status": "semantic_host_mine_variant"
+    },
+    "gift": {
+      "id": "vfx-002-gift",
+      "motif": "green-toxic-motes",
+      "status": "semantic_host_mine_variant"
+    },
+    "druck": {
+      "id": "vfx-002-druck",
+      "motif": "air-distortion-ring",
+      "status": "semantic_host_mine_variant"
+    },
+    "splitter": {
+      "id": "vfx-002-splitter",
+      "motif": "metal-shard-sparks",
+      "status": "semantic_host_mine_variant"
+    },
+    "licht": {
+      "id": "vfx-002-licht",
+      "motif": "gold-white-flash",
+      "status": "semantic_host_mine_variant"
+    },
+    "schatten": {
+      "id": "vfx-002-schatten",
+      "motif": "violet-darkness-cloud",
+      "status": "semantic_host_mine_variant"
+    }
+  },
+  "additionalConcepts": {
+    "totenweihe": {
+      "id": "vfx-concept-totenweihe",
+      "motif": "golden-seal-on-body",
+      "status": "semantic_not_registered"
+    },
+    "brennauge": {
+      "id": "vfx-concept-brennauge",
+      "motif": "focused-light-ray-and-glow",
+      "status": "semantic_not_registered"
+    },
+    "leichenexplosion": {
+      "id": "vfx-concept-leichenexplosion",
+      "motif": "violet-green-magic-wave",
+      "status": "semantic_not_registered"
+    },
+    "methanexplosion": {
+      "id": "vfx-concept-methanexplosion",
+      "motif": "orange-magical-fireburst",
+      "status": "semantic_not_registered"
+    },
+    "korrosionsexplosion": {
+      "id": "vfx-concept-korrosionsexplosion",
+      "motif": "emerald-corrosive-magic-motes",
+      "status": "semantic_not_registered"
+    }
+  }
+}

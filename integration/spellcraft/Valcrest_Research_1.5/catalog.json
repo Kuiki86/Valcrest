@@ -1,0 +1,740 @@
+[
+  {
+    "id": "ARC-001",
+    "name": "Die erste Sphärenwelle",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-002",
+    "name": "Arkane Potenz",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-003",
+    "name": "Das Netzwerk der Elemente",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-004",
+    "name": "Sphärenverschiebung",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-005",
+    "name": "Konstruktive Inkursion",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-006",
+    "name": "Destruktive Inkursion",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-007",
+    "name": "Sphärenspektroskopie",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-008",
+    "name": "Ätherische Harmonie",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-009",
+    "name": "Das stabile Trugbild",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-010",
+    "name": "Das wandernde Bewusstsein",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-011",
+    "name": "Die Sprache der Runen",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-012",
+    "name": "Elementare Verschmelzung",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-013",
+    "name": "Funktionsfusion",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-014",
+    "name": "Störung des Äthers",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-015",
+    "name": "Die perfekte Nullzone",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-016",
+    "name": "Meisterprüfung der Verbindung",
+    "level": 5,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-017",
+    "name": "Meisterprüfung der Brillanz",
+    "level": 5,
+    "status": "catalogued"
+  },
+  {
+    "id": "ARC-018",
+    "name": "Meisterprüfung des Cataclym",
+    "level": 5,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-001",
+    "name": "Die Waage des Händlers",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-002",
+    "name": "Der Hebel des Titanen",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-003",
+    "name": "Der Weg des geringsten Widerstands",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-004",
+    "name": "Der Hafenkran",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-005",
+    "name": "Die Last des Riesen",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-006",
+    "name": "Die Zahnräder des Uhrmachers",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-007",
+    "name": "Der fallende Stein",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-008",
+    "name": "Die Flugbahn des Geschosses",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-009",
+    "name": "Der Stoß des Titanen",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-010",
+    "name": "Die Brücke der Ingenieure",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-011",
+    "name": "Mechanische Kettenreaktion",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-012",
+    "name": "Die Ätherische Hand",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-013",
+    "name": "Das Gravitationsfeld",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-014",
+    "name": "Die Maschine der Gilden",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "MEC-015",
+    "name": "Das mechanische Meisterwerk",
+    "level": 5,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-001",
+    "name": "Die erste Ätherzelle",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-002",
+    "name": "Das Gesetz des Sphärendrucks",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-003",
+    "name": "Der Inhibitor",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-004",
+    "name": "Der verborgene Ätherfluss",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-005",
+    "name": "Die Reihenschaltung",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-006",
+    "name": "Die Parallelschaltung",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-007",
+    "name": "Das Herz des Messingwächters",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-008",
+    "name": "Die Rückkopplung",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-009",
+    "name": "Die Suche nach dem Fehler",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-010",
+    "name": "Das unsichtbare Hexfeld",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-011",
+    "name": "Der gespeicherte Hexstrom",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-012",
+    "name": "Die Kraft der Polarität",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-013",
+    "name": "Sphäreninduktion",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-014",
+    "name": "Der Sphärenwandler",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-015",
+    "name": "Das abgeschirmte Sphärenfeld",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "ELE-016",
+    "name": "Der perfekte Hextech-Kern",
+    "level": 5,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-001",
+    "name": "Der Spiegel des Lichts",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-002",
+    "name": "Die verborgene Lichtkammer",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-003",
+    "name": "Schatten und Halbschatten",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-004",
+    "name": "Der gebrochene Lichtstrahl",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-005",
+    "name": "Das Auge der Farben",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-006",
+    "name": "Das Prisma des Arkanums",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-007",
+    "name": "Der Brennpunkt",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-008",
+    "name": "Das vergrößerte Geheimnis",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-009",
+    "name": "Der Blick in die Ferne",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-010",
+    "name": "Der geteilte Lichtstrahl",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-011",
+    "name": "Das Labyrinth der Totalreflexion",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-012",
+    "name": "Das Licht der Inkursion",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-013",
+    "name": "Der Schleier der Illusion",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "OPT-014",
+    "name": "Die vollkommene Lichtkammer",
+    "level": 5,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-001",
+    "name": "Die Bausteine der Materie",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-002",
+    "name": "Das Gemisch der Alchemistin",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-003",
+    "name": "Das Gesetz der Materie",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-004",
+    "name": "Die geheime Lösung",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-005",
+    "name": "Alchemistische Balance",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-006",
+    "name": "Die Kraft der Konzentration",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-007",
+    "name": "Das Kristallgefäß",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-008",
+    "name": "Die flüchtige Essenz",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-009",
+    "name": "Die Sprache der Ionen",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-010",
+    "name": "Der Austausch der Elektronen",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-011",
+    "name": "Das galvanische Geheimnis",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-012",
+    "name": "Arkane Elektrolyse",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-013",
+    "name": "Die Korrosion des Messings",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-014",
+    "name": "Der alchemistische Katalysator",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-015",
+    "name": "Die Kette der Reaktionen",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-016",
+    "name": "Die Reinheit der Essenz",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-017",
+    "name": "Die vollkommene Transmutation",
+    "level": 5,
+    "status": "catalogued"
+  },
+  {
+    "id": "ALC-018",
+    "name": "Das Meisterwerk der Alchemistin",
+    "level": 5,
+    "status": "catalogued"
+  },
+  {
+    "id": "THE-001",
+    "name": "Wärme oder Temperatur?",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "THE-002",
+    "name": "Die schmelzende Eisrune",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "THE-003",
+    "name": "Thermische Balance",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "THE-004",
+    "name": "Die verlorene Wärme",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "THE-005",
+    "name": "Die wachsende Metallstange",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "THE-006",
+    "name": "Der Strom der Wärme",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "THE-007",
+    "name": "Die tanzende Luft",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "THE-008",
+    "name": "Das Feuer ohne Berührung",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "THE-009",
+    "name": "Die Kunst des Dampfes",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "THE-010",
+    "name": "Feuer und Frost",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "THE-011",
+    "name": "Das alchemistische Wärmenetz",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "THE-012",
+    "name": "Die thermische Meistermaschine",
+    "level": 5,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-001",
+    "name": "Das Gewicht der Materie",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-002",
+    "name": "Die Ordnung der Kristalle",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-003",
+    "name": "Hart oder zäh?",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-004",
+    "name": "Die Bindung der Materie",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-005",
+    "name": "Die Belastung des Stahls",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-006",
+    "name": "Das spröde Glas",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-007",
+    "name": "Die Legierung des Schmieds",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-008",
+    "name": "Der innere Riss",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-009",
+    "name": "Die Arkane Rekonstruktion",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-010",
+    "name": "Arkane Desintegration",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-011",
+    "name": "Thermische Werkstoffbehandlung",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-012",
+    "name": "Der Hextech-Verbundstoff",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-013",
+    "name": "Die perfekte Kristallstruktur",
+    "level": 5,
+    "status": "catalogued"
+  },
+  {
+    "id": "MAT-014",
+    "name": "Das Werkstoffmeisterstück",
+    "level": 5,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-001",
+    "name": "Die erste Heilpflanze",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-002",
+    "name": "Das Licht des Lebens",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-003",
+    "name": "Die Wurzeln der Erde",
+    "level": 1,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-004",
+    "name": "Das Gewächshauslabor",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-005",
+    "name": "Der Kreislauf der Natur",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-006",
+    "name": "Der unsichtbare Stofftransport",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-007",
+    "name": "Die Zelle des Lebens",
+    "level": 2,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-008",
+    "name": "Der Atem der Lebenskraft",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-009",
+    "name": "Das Gleichgewicht des Körpers",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-010",
+    "name": "Die Sprache der Nerven",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-011",
+    "name": "Die Kraft der Muskeln",
+    "level": 3,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-012",
+    "name": "Neuroätherische Inkursion",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-013",
+    "name": "Das Netzwerk der Heilpflanzen",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-014",
+    "name": "Die widerstandsfähige Pflanze",
+    "level": 4,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-015",
+    "name": "Der Garten der Alchemistin",
+    "level": 5,
+    "status": "catalogued"
+  },
+  {
+    "id": "VIT-016",
+    "name": "Die ätherische Vitalität",
+    "level": 5,
+    "status": "catalogued"
+  }
+]
