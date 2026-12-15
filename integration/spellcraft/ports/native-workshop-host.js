@@ -155,15 +155,20 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
   const s=live(),i=installation(),catalog=projectCatalog(i),context={verified:true,ownerId,runId,epoch:i.epoch,saveRevision:s.persist.revision,mode:'world',hostReady:true,catalogRevision:c.revision};
   const env={verified:true,ownerId,runId,epoch:i.epoch,revision:s.persist.revision,save:copy(s)},registry=discovery.createRegistry(c.snapshot()),rows=[];
   for(const record of s.discovery.records){
-   if(record.stage!=='researching'||!record.researchAssignment||record.catalogRevision!==c.revision||record.researchAssignment.epoch!==i.epoch)continue;
+   if(record.stage!=='researching'||!record.researchAssignment||record.catalogRevision!==c.revision||record.researchAssignment.epoch!==i.epoch||record.researchAssignment.assignment?.researchCatalogRevision!==catalog.revision)continue;
    const state=discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:record.id,requestId:'native-reference-list'}).state;
    const a=readAssignment(env,state,catalog),access=projectAccess(game,context,a,i);
    const plan=discovery.planDiscoveryResearch({state,registry,assignment:a,catalog,access});
    for(const t of plan.tasks.filter(t=>t.status==='available'&&Object.hasOwn(content.rows,t.taskId))){
     const attempts=Object.values(s.spellcraft?.workshop?.attempts??{}).filter(x=>x.actorId===ownerId&&x.runId===runId&&x.epoch===i.epoch&&x.discoveryId===state.id&&x.discoveryRevision===state.revision&&x.planId===plan.planId&&x.assignmentId===t.assignmentId&&x.researchRevision===t.researchRevision);
     if(attempts.some(x=>x.status==='completed'))continue;
-    const teaching=content.rows[t.taskId].teaching;
-    rows.push({discoveryId:state.id,planId:plan.planId,assignmentId:t.assignmentId,taskId:t.taskId,name:teaching.name,mentorName:nativeName(game,t.mentorId)[0],resume:attempts.some(x=>x.status==='open'),minutes:rules.quote(t.taskId).minutes});
+    const teaching=content.rows[t.taskId].teaching,q=rules.quote(t.taskId),resume=attempts.some(x=>x.status==='open');
+    // Only installed reference rules are quoted here. Design proposals are
+    // deliberately not an authoritative price or an invitation to start.
+    ok(q.status==='reference-rule'&&q.mana===0&&Object.keys(q.materials).length===0,'RESEARCH_RULE_UNAVAILABLE');
+    const policy=rules.resourcePolicy(q.type);
+    rows.push({discoveryId:state.id,planId:plan.planId,assignmentId:t.assignmentId,taskId:t.taskId,name:teaching.name,mentorName:nativeName(game,t.mentorId)[0],resume,minutes:q.minutes,
+     costs:{mana:q.mana,materials:[],failurePercent:policy.failurePercent,abortPercent:policy.abortPercent,baseResearchXP:q.baseXP}});
    }
   }
   return c.freeze({runId,saveRevision:s.persist.revision,rows});

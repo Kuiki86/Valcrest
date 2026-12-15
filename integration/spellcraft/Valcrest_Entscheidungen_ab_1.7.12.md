@@ -695,3 +695,5 @@ Nutzerentscheidung wörtlich: „Beim Speichern bleiben wir beim alten Speichers
 - Die praktische Installation bleibt gesperrt, bis reales Experiment, Kostenanzeige und Wiederherstellung veralteter Reservierungen (z. B. Katalogwechsel/Widerruf) abgenommen sind. Keine automatische Produktivfreischaltung.
 
 - CI 49636885730: isoliert und kombiniert grün; Arcane-Content 145/148. Drei Rückgabefälle scheiterten am absichtlich nur negative Materialänderungen erlaubenden nativen Draft-Writer. Separater positiver `releaseMat`-Port mit Material-, Ganzzahl- und Überlaufprüfung ergänzt; der bisherige Abzugsport bleibt unverändert. Nur der gebundene Settlement-Pfad verwendet Rückgaben; erneute CI erforderlich.
+
+- Native Auswahl zeigt vor Start die tatsächliche installierte Referenzregel (Mana, Material, Zeit, Fehlschlag-/Abbruchquote und Basis-XP), beim Fortsetzen keine erneute Startzahlung. Veraltete Forschungs-Katalogstempel werden in der Referenzliste übersprungen; keine automatische Wiederzuordnung. Praktische Vorschläge werden nicht als verbindliche Preise angezeigt. Die UI für strukturierte/praktische Modelle und ihre tatsächliche Installation bleiben offen.

@@ -115,6 +115,14 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
   for(const row of view.rows){
    const box=el(root,'section');box.className='card';el(box,'h3',row.name);el(box,'p',row.mentorName);
    el(box,'p',row.resume?'Begonnen · ohne erneute Kosten':row.minutes+' Minuten Spielzeit');
+   const cost=row.costs,integer=n=>Number.isSafeInteger(n)&&n>=0;
+   if(!cost||!integer(cost.mana)||!integer(cost.baseResearchXP)||!Array.isArray(cost.materials)||
+    !cost.materials.every(m=>typeof m.name==='string'&&integer(m.amount)&&m.amount>0)||
+    ![cost.failurePercent,cost.abortPercent].every(n=>integer(n)&&n<=100))throw Error('WORKSHOP_COST_QUOTE');
+   const materials=cost.materials.map(m=>m.amount+' × '+m.name).join(', ');
+   el(box,'p',row.resume?'Für diesen Versuch fallen keine neuen Startkosten an.':'Ressourcen beim Start: '+cost.mana+' Mana · '+(materials||'keine Materialien'));
+   el(box,'p','Verlust bei Fehlschlag: '+cost.failurePercent+' % · bei Abbruch: '+cost.abortPercent+' %');
+   el(box,'p','Basis-Forschungs-XP beim ersten Erfolg: '+cost.baseResearchXP+' (zuzüglich möglichem Hilfebonus)');
    const b=button(box,row.resume?'Versuch fortsetzen':'Aufgabe öffnen',async()=>{
     if(pending||closed)return;
     try{
