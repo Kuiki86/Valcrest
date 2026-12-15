@@ -650,12 +650,13 @@ test('T1a local slot port: actual native D04 ledger, no second store, reload and
 });
 
 if(process.argv[3])test('T1c local workshop: three reference trials, actual native ledger, reload, abort, no duplicate impact',async()=>{
- const {createLocalWorkshop}=await import('./local-workshop.js');
- const {createNativeWorkshopImpact}=await import('./native-workshop-impact.js');
- const {projectAccess,nativeName}=await import('./native-research-access.js');
+ const {createNativeWorkshopHost}=await import('./native-workshop-host.js');
+ const {nativeName}=await import('./native-research-access.js');
  const {projectCatalog}=await import('./research-source.js');
  const {designSnapshot}=await import('./research-index.js');
- const d={...await load('research-launch'),...await load('research-completion')};
+ const d={...await load('research-launch'),...await load('research-completion'),...await load('save-adapter'),...await load('registry')};
+ A.deepEqual(createNativeWorkshopHost(),{enabled:false});
+ A.throws(()=>createNativeWorkshopHost({enabled:true}),/WORKSHOP_HOST_PORTS/);
  const harness=(await import(pathToFileURL(resolve(process.argv[3],'tests/helpers/host.cjs')))).default;
  const copy=x=>structuredClone(x);
  const names=['newGame','persistInit','persistValid','tx','gainXP','payCost','hasMats','addMat','MATS','SUBJ','KRAFTSCHULE','vcWorkshopHere','chronoOpen','kraftOpen','canKraft','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
@@ -677,6 +678,7 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   const catalogue=projectCatalog(installation);
   const state={schemaVersion:1,ownerId:'hero',id:'trial',revision:3,catalogRevision:c.revision,stage:'researching',
    draft:{kind:'core',title:'Test',intent:'Testidee',primarySchoolId:schoolId,schoolKind:'magic'}};
+  s.discovery={schemaVersion:1,ownerId:'hero',runId,records:[state],receipts:[],proposals:[]};
   const mentorId=c.snapshot().schools.find(s=>s.id===schoolId).mentorIds[0],learningGoal=taskId+'-goal';
   const assignment={...stamp,verified:true,planId:'P1',researchCatalogRevision:catalogue.revision,complete:true,tasks:[
    {assignmentId:'A1',taskId,mentorId,learningGoal,effectId,required:true,purpose:'principle',researchRevision:8}]};
@@ -687,10 +689,8 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   if(schoolId==='kraft'){s.rep.Schattenhand=40;s.min=1200;}
   const tutorName=nativeName(g,mentorId)[0];A.ok(tutorName);
   s.present=[tutorName];
-  let impacts=0,stale=false,fail=false,ruleMode='valid';
-  const nativeImpact=createNativeWorkshopImpact({
-   openIsolated:base=>adopt(open(),base),
-   readRule:(_base,o,kind)=>{
+  let impacts=0,stale=false,fail=false,ruleMode='valid',epoch=1,installationMode='valid',assignmentMode='valid';
+  const readRule=(_base,o,kind)=>{
     if(fail)throw Error('host resources unavailable');
     // Explicit fixture-only policy. Native game writers apply it, not test arithmetic.
     return {verified:ruleMode!=='missing',kind,actorId:o.actorId,runId:o.runId,requestId:o.requestId,
@@ -698,19 +698,29 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
      mana:kind==='launch'?(ruleMode==='insufficient'?200:2):0,
      materials:kind==='launch'?{[ruleMode==='unknown-material'?'unknown-material':'staub']:1}:{},
      xp:kind==='complete-success'?3:ruleMode==='illegal-xp'?3:0};
-   }});
-  const mk=()=>createLocalWorkshop({game:{...g,save:g.saveOriginal},discovery:d,authenticate:async actorId=>({actorId}),
-   readContext:async(base,a,q)=>{
-    const current={...context,saveRevision:base.persist.revision};
-    return {context:current,state,registry:local,assignment,access:projectAccess(g,current,assignment,installation)};
+   };
+  const mk=()=>{
+   const api=createNativeWorkshopHost({enabled:true,game:{...g,save:g.saveOriginal,tx:(...args)=>{
+    const result=g.tx(...args);if(result.status==='ok')impacts++;return result;
+   }},discovery:d,authenticate:async actorId=>({actorId}),
+   authorize:async(base,a)=>({verified:a.actorId==='hero',ownerId:'hero',runId:base.persist.run_id}),
+   readEpoch:()=>epoch,
+   readAssignment:async(env,current,cat)=>{
+    A.equal(current.id,state.id);A.equal(env.revision,g.S().persist.revision);A.equal(cat.revision,catalogue.revision);
+    return {...assignment,ownerId:assignmentMode==='foreign'?'foe':'hero'};
    },
-   readInstallation:async()=>installation,
+   readInstallation:async()=>({...installation,runId:installationMode==='foreign'?'wrong-run':runId}),
    allocateTrial:async(b,t)=>{if(stale)g.U().slot=2;return {verified:true,taskId:b.taskId,trial:t,researchCatalogRevision:b.researchCatalogRevision,stage:0,seed:9};},
-   stageImpact:(base,o,kind)=>{
-    const staged=nativeImpact(base,o,kind);impacts++;return staged;
-   }});
+   readRule,openIsolated:base=>adopt(open(),base)});
+   return {launch:api.openResearch,complete:api.completeResearch,abort:api.abortResearch};
+  };
   g.U().slot=1;storage.setItem(g.lkey(1),JSON.stringify(s));g.vcSaveBaseline(g.lkey(1),true);
   const launch={requestId:'launch1',discoveryId:'trial',planId:'P1',assignmentId:'A1',expectedSaveRevision:s.persist.revision,expectedRunId:runId};
+  const beforeHost=copy(s);
+  await A.rejects(mk().launch('foe',launch),/WORKSHOP_HOST_OWNER/);
+  installationMode='foreign';await A.rejects(mk().launch('hero',launch),/WORKSHOP_HOST_INSTALLATION/);installationMode='valid';
+  assignmentMode='foreign';await A.rejects(mk().launch('hero',launch),/WORKSHOP_HOST_ASSIGNMENT/);assignmentMode='valid';
+  A.deepEqual(s,beforeHost);
   const oldPlace=s.scene.ort;s.scene.ort='geschlossene Zauberwerkstatt';
   await A.rejects(mk().launch('hero',launch),/TASK_UNAVAILABLE/);s.scene.ort=oldPlace;
   if(schoolId==='kraft'){
