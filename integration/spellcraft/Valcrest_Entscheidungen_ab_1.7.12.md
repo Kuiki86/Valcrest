@@ -660,3 +660,27 @@ Nutzerentscheidung wörtlich: „Beim Speichern bleiben wir beim alten Speichers
 - c718f37/127f9e7: deterministischer statischer Browser-Build aus den bestehenden Werkstattmodulen, originalen Research-Evidence- und Reflect-Funktionen; nur erlaubte statische Importe, kein eval oder neuer Solver. Expliziter nativer Installationsport, standardmäßig deaktiviert. Reales mobiles Chromium-Qualifikationsszenario mit nativer Modalbedienung, Originalslot 2, Zeit, Hilfe, XP und Reload; nur Installations-/Aufgabenautorität als Testfixture. Noch kein Freigabenachweis, keine Pages-Veröffentlichung und kein automatisches Einschalten.
 - #170 wurde separat gemergt (Main aaac2b0). c29a543 synchronisiert #142 mit diesem Main; Adapterblob identisch, ursprünglicher eigenständiger Test und Workflow übernommen, keine Doppelung. #143 bleibt dbc5b77.
 - Offen bleiben produktive Zuordnungs-/Installationsautorität im Browser, öffentliche Staging-/Release-Integration, vollständige Herkunft realer erlaubter Folgeeffekte und kanonische Ritualverwaltung, Materialregeln für spätere Aufgaben, abschließende T1–T7-Qualifikation. ReleaseReady=false; persönliche Grants und D04-Produktivaktivierung bleiben gesperrt.
+
+
+## 53 · Forschungsressourcen – ausgewogenes Balancing B (15.12.2026)
+
+**Verbindlich bestätigt durch den Nutzer: „B“.** Konkretisiert Entscheidung 20; Speicherentscheidung 52 und Entscheidungen 19/21/22/23 bleiben unverändert.
+
+| Forschungstyp | Erfolg | Fehlschlag / Abbruch |
+|---|---:|---:|
+| Theoretische Forschung | 0 % | 0 % |
+| Magische Simulation | 0 % | 0 % |
+| Mechanischer Messversuch | 0 % | 0 % |
+| Alchemistisches Experiment | 100 % | 100 % |
+| Hextech-Konstruktion | 100 % | 30 % |
+| Materia-Werkstoffexperiment | 100 % | 25 % |
+| Praktisches Runenexperiment | 100 % | 50 % |
+| Praktische Zauberoptimierung | 100 % | 100 % |
+| Reine Planung / Übung | 0 % | 0 % |
+
+- Die volle angesetzte Spielzeit fällt beim ausdrücklich bestätigten Start an, unabhängig von Erfolg oder Fehlschlag. Lernen, Planung und Übung bleiben kostenlos. Stufen 1–5: 30/45/60/90/120 Minuten; Basis-Forschungs-XP 10/20/30/45/60; einmalige Vergabe und Hilfeboni unverändert. Kein Helden-XP.
+- Vor Start vollständige konkrete Kosten und die Verlustquote anzeigen; Ressourcen des verbindlichen Versuchs reservieren. Beim verbindlichen Abschluss Verbrauch nach Ergebnis berechnen, Rest der Reservierung freigeben. Bei Abbruch gelten dieselben Quoten wie bei Fehlschlag. Erfolgreich eingesetzte Konstruktionsmaterialien gehen gegebenenfalls in das tatsächlich hergestellte Werkstück über; kein automatischer zusätzlicher Materialreward.
+- Unteilbare Materialeinheiten abrunden (beispielsweise 3 Hextech-Teile × 30 % = 0 Teile). Technische Konkretisierung: auch ganzzahlige Manaeinheiten werden ohne Bruchteile berechnet. Keine Mindestverlustregel zusätzlich eingeführt.
+- Die Quoten beziehen sich auf die für genau diesen Versuch reservierte Rezeptmenge, nicht auf den gesamten Rucksack. Fehlereingaben ohne endgültigen Versuchsabschluss, erneutes Öffnen, Reload oder Replay lösen keine zusätzliche Abrechnung aus. Persistierte Reservierung, Abschluss und Freigabe müssen dieselbe bestehende native Transaktionsgrenze verwenden; keine zusätzliche Speicherarchitektur.
+- Die konkreten Rezeptmengen, Material-IDs und Einstufungen der weiteren Aufgaben müssen aus ihren tatsächlichen #163-Modellen und den kanonischen vorhandenen Rezepten abgeleitet und geprüft werden. Keine pauschale Zuordnung nach Disziplin, keine automatische Freischaltung von 120 Aufgaben durch diese Entscheidung.
+- Implementiert: zentrale, versionsgebundene Quoten- und Abrechnungsberechnung in `ports/research-rules.js` mit Tests. Noch nicht produktiv angeschlossen: Reservierungsverwaltung im nativen Spielstand, individuelle Rezepte und materialverbrauchende Versuche. Die bereits qualifizierten kostenfreien Referenzen bleiben unverändert.

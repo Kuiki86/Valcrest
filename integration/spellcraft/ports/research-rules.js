@@ -1,11 +1,47 @@
 'use strict';
-// Research balancing, 15.12.2026. Decision 19/20/22/23: only the three
-// already implemented non-consuming reference measurements are executable.
-// Time/base XP are explicit balance defaults per level. Remaining task types,
-// recipes and Hextech loss fractions await their implemented experiment.
+// Research balancing, decision 53 (variant B), 15.12.2026.
+// The resource policy is approved; it is not evidence that a specific task,
+// recipe, reservation or material-consuming native attempt is installed.
 const raw=require('../Valcrest_Research_1.5/catalog.json');
 const {ok,int,id}=require('../valcrest_spellcraft_work/modular_transaction');
 const levels=Object.freeze([null,[30,10],[45,20],[60,30],[90,45],[120,60]]);
+// Percentages apply to the exact trusted recipe reserved for the attempt.
+// Keep calculation independent from native resource mutation and grants.
+const resourcePolicyVersion='research-resource-B-53';
+const policies=Object.freeze(Object.fromEntries(Object.entries({
+ theory:[0,0],simulation:[0,0],measurement:[0,0],
+ alchemy:[100,100],hextech:[100,30],materia:[100,25],
+ rune:[100,50],optimization:[100,100],practice:[0,0],planning:[0,0]
+}).map(([type,[success,failure]])=>[type,Object.freeze({type,successPercent:success,failurePercent:failure,abortPercent:failure,policyVersion:resourcePolicyVersion})])));
+function resourcePolicy(type){
+ ok(typeof type==='string'&&Object.hasOwn(policies,type),'RESEARCH_RESOURCE_TYPE');
+ return structuredClone(policies[type]);
+}
+const dangerous=new Set(['__proto__','constructor','prototype']);
+function normalizedRecipe(recipe){
+ ok(recipe&&Object.getPrototypeOf(recipe)===Object.prototype&&Object.keys(recipe).sort().join(',')==='mana,materials'&&
+  int(recipe.mana)&&recipe.materials&&Object.getPrototypeOf(recipe.materials)===Object.prototype&&
+  Reflect.ownKeys(recipe.materials).length===Object.keys(recipe.materials).length,'RESEARCH_RESOURCE_RECIPE');
+ const entries=Object.entries(recipe.materials);
+ ok(entries.every(([key,n])=>id(key)&&!dangerous.has(key)&&int(n,1)),'RESEARCH_RESOURCE_RECIPE');
+ return {mana:recipe.mana,materials:Object.fromEntries(entries.sort(([a],[b])=>a<b?-1:a>b?1:0))};
+}
+// Exact integer flooring, even near Number.MAX_SAFE_INTEGER. Avoid floating
+// point roundoff and do not invent a minimum loss for a one-item experiment.
+const fraction=(n,p)=>Number(BigInt(n)*BigInt(p)/100n);
+function splitResearchResources(type,recipe,outcome){
+ const policy=resourcePolicy(type),full=normalizedRecipe(recipe);
+ ok(['success','failure','abort'].includes(outcome),'RESEARCH_RESOURCE_OUTCOME');
+ const percent=policy[outcome+'Percent'];
+ const reserved=policy.successPercent===0?{mana:0,materials:{}}:full;
+ const consumed={mana:fraction(reserved.mana,percent),materials:{}},released={mana:reserved.mana-consumed.mana,materials:{}};
+ for(const [key,n] of Object.entries(reserved.materials)){
+  const used=fraction(n,percent);
+  if(used)consumed.materials[key]=used;
+  if(n-used)released.materials[key]=n-used;
+ }
+ return {policyVersion:resourcePolicyVersion,type,outcome,percent,reserved,consumed,released};
+}
 const references=Object.freeze({'MEC-001':'measurement','OPT-001':'simulation','ELE-006':'simulation'});
 const records=Object.freeze(Object.fromEntries(raw.map(t=>{
  const [minutes,baseXP]=levels[t.level]??[];
@@ -41,4 +77,4 @@ function createStructuredSimulationRules(){
  }
  return Object.freeze({quote:simulationQuote,readRule:(base,order,phase)=>ruleFor(simulationQuote(order.taskId),base,order,phase)});
 }
-module.exports={quote,readRule,createStructuredSimulationRules,list:()=>Object.keys(records).map(quote)};
+module.exports={quote,readRule,createStructuredSimulationRules,resourcePolicy,splitResearchResources,listResourcePolicies:()=>Object.keys(policies).map(resourcePolicy),list:()=>Object.keys(records).map(quote)};

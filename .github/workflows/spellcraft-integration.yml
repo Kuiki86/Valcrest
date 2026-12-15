@@ -9,7 +9,8 @@ permissions:
 env:
   ARCANE_RESEARCH_SHA: 8187d369fb033b9bbe06f6e5c77f4600357364e5
   DISCOVERY_SHA: 1aedb400cd7f0402fb61b3781bad6e7ef95db248
-  MAIN_SHA: ${{ github.event.pull_request.base.sha }}
+  # Exact current main reviewed for decision 53; keep integration runs reproducible.
+  MAIN_SHA: 720be0cf27549e790015335c940701e68935fb9c
   SPELLCRAFT_SHA: ${{ github.event.pull_request.head.sha }}
 jobs:
   isolated:
@@ -151,4 +152,4 @@ jobs:
           done
           printf 'Main=%s\nSpellcraft=%s\nDiscovery=%s\nArcaneResearch=%s\n' "$MAIN_SHA" "$SPELLCRAFT_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA"
       - name: Canonical lesson projection and original reference solver parity
-        run: node --test integration/spellcraft/ports/arcane-lesson-projection.contract.cjs integration/spellcraft/ports/arcane-structured-research.contract.cjs integration/spellcraft/ports/structured-native.contract.cjs integration/spellcraft/ports/local-rituals.contract.cjs integration/spellcraft/ports/local-grant.contract.cjs
+        run: node --test integration/spellcraft/ports/arcane-lesson-projection.contract.cjs integration/spellcraft/ports/arcane-structured-research.contract.cjs integration/spellcraft/ports/structured-native.contract.cjs integration/spellcraft/ports/local-rituals.contract.cjs integration/spellcraft/ports/local-grant.contract.cjs integration/spellcraft/ports/research-rules.contract.cjs
