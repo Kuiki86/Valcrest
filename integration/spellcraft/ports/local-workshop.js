@@ -14,9 +14,9 @@ const copy=x=>structuredClone(x);
 const key=(actor,req)=>hash([actor,req]);
 function store(s){const w=s.spellcraft?.workshop;if(w===undefined)return {attempts:{},receipts:{}};ok(w&&w.attempts&&w.receipts&&!Array.isArray(w.attempts)&&!Array.isArray(w.receipts),'WORKSHOP_SAVE_SHAPE');return w;}
 const fields=['actorId','runId','epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
-function createLocalWorkshop({game,discovery,authenticate,readContext,readInstallation,allocateTrial,stageImpact,readMentorName,readLessonHint}){
+function createLocalWorkshop({game,discovery,authenticate,readContext,readInstallation,allocateTrial,stageImpact,readMentorName,readLessonHint,structuredTrials}){
  ok([authenticate,readContext,readInstallation,allocateTrial,stageImpact].every(f=>typeof f==='function'),'LOCAL_WORKSHOP_PORTS');
- const boundary=createExistingSaveBoundary(game),source=createResearchSource({readInstallation,allocateTrial});
+ const boundary=createExistingSaveBoundary(game),source=createResearchSource({readInstallation,allocateTrial,structuredTrials});
  async function actor(session){const a=await authenticate(session);ok(id(a?.actorId),'WORKSHOP_AUTH');return a;}
  async function read(e,a,q){
   const v=await readContext(copy(e.base),copy(a),copy(q));
@@ -56,7 +56,7 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
  // shared session globals, including overlapping async UI requests.
  function facade(e,a,q){
   const load=()=>read(e,a,q);
-  return createDesignWorkshop({discovery,authenticate:async()=>a,load,readInstallation,allocateTrial,
+  return createDesignWorkshop({discovery,authenticate:async()=>a,load,readInstallation,allocateTrial,structuredTrials,
    commitLaunch:async order=>{
     boundary.check(e);
     ok(order.actorId===a.actorId&&order.runId===q.expectedRunId&&order.expectedSaveRevision===q.expectedSaveRevision&&order.requestId===q.requestId,'WORKSHOP_LAUNCH_BINDING');
@@ -80,7 +80,7 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
     const w=copy(store(e.base)),t=w.attempts[q.attemptId],k=key(a.actorId,q.requestId);
     ok(t?.status==='open'&&!w.receipts[k]&&order.expectedSaveRevision===e.base.persist.revision&&
      order.attemptId===q.attemptId&&order.requestId===q.requestId&&fields.every(f=>t[f]===order[f])&&
-     ['trial','stage','seed','helpLevel'].every(f=>t[f]===order[f]),'WORKSHOP_ATTEMPT_STALE');
+     ['trial','stage','seed','helpLevel'].every(f=>t[f]===order[f])&&same(t.structured,order.structured),'WORKSHOP_ATTEMPT_STALE');
     const record=order.success?{...copy(order),confirmed:true,success:true,completionId:'completion-'+k.slice(0,40),revision:order.researchRevision}:null;
     validate(record);
     const {draft,impact:proof,researchReward}=impact(e,order,order.success?'complete-success':'complete-incorrect');
@@ -93,6 +93,7 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
    }});
  }
  function prompt(t){
+  if(t.trial==='arcane-structured-v1')return structuredTrials.publicPrompt(t.structured,t);
   const trials=require('../Valcrest_Research_1.5/electrica/trials');
   if(t.trial==='weigh'){const {left,arm,right}=trials.weigh(t.stage,1);return {left,arm,right};}
   if(t.trial==='mirror'){const {target}=trials.mirror(t.stage,1);return {target};}
@@ -116,7 +117,7 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
    ok(!current.catalog||current.catalog.revision===catalog.revision,'DESIGN_WORKSHOP_CATALOGUE');
    const binding=discovery.prepareResearchLaunch({...current,catalog,actorId:a.actorId,request:q});
    ok(t.verified===true&&id(t.attemptId)&&int(t.expectedSaveRevision)&&t.expectedSaveRevision<q.expectedSaveRevision&&
-    fields.every(f=>t[f]===binding[f])&&int(t.stage,0,2)&&int(t.seed,0,4294967295)&&int(t.helpLevel,0,3),'WORKSHOP_ATTEMPT_STALE');
+    fields.every(f=>t[f]===binding[f])&&(t.trial==='arcane-structured-v1'?t.structured?.seed===t.seed:int(t.stage,0,2))&&int(t.seed,0,4294967295)&&int(t.helpLevel,0,3),'WORKSHOP_ATTEMPT_STALE');
    return {attemptId:t.attemptId,trial:t.trial,prompt:prompt(t),helpLevel:t.helpLevel};
   }
   const result=await facade(e,a,q).launch(session,q);
@@ -159,7 +160,8 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
   ok(q.level<=t.helpLevel+1,'WORKSHOP_HELP_SEQUENCE');
   const mentor=current.assignment.tasks.find(x=>x.assignmentId===t.assignmentId);
   ok(mentor&&current.access.reachableMentorIds.includes(mentor.mentorId),'TASK_UNAVAILABLE');
-  const hint=dialogue(t.trial,q.level,readMentorName(mentor.mentorId));
+  const hint=t.trial==='arcane-structured-v1'?{level:q.level,title:['Denkanstoß','Erkenntnis','Lösungsweg'][q.level-1],mentorName:readMentorName(mentor.mentorId),text:null}:dialogue(t.trial,q.level,readMentorName(mentor.mentorId));
+  if(t.trial==='arcane-structured-v1')ok(typeof readLessonHint==='function','WORKSHOP_HELP_SOURCE');
   if(readLessonHint!==undefined){
    ok(typeof readLessonHint==='function','WORKSHOP_HELP_SOURCE');
    hint.text=readLessonHint(t.taskId,q.level);

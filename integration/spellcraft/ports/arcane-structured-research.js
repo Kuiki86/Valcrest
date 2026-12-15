@@ -4,6 +4,7 @@
 // UI, solver or store here. Host must supply its persisted attempt and
 // independently rechecked binding, never a descriptor from the client.
 const scalar=new Set(['MEC-001','OPT-001','ELE-006']);
+const qualifiedPromptIds=Object.freeze(['ARC-004']);
 const fields=['actorId','runId','epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
 const validId=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const rev=x=>Number.isSafeInteger(x)&&x>=0;
@@ -105,6 +106,16 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models}){
   return Object.freeze({valid:result.valid,success:result.valid&&result.ok});
  }
  const list=()=>freeze([...tasks.values()].filter(t=>!scalar.has(t.taskId)).map(t=>({...copy(t),modelRevision:byId.get(t.taskId).revision,sourceCommit,status:'model-bound',authorizing:false})));
- return Object.freeze({list,descriptor,check});
+ // The first native structured prompt is a pure virtual phase experiment.
+ // Whitelist only the public target and legal controls, never the seed,
+ // private spec or solver result. Text and label follow #163 presenter.js.
+ function publicPrompt(saved,binding){
+  const {p,controls}=recheck(saved,binding);
+  ok(qualifiedPromptIds.includes(p.taskId),'PROMPT_UNQUALIFIED');
+  ok(p.taskId==='ARC-004'&&rev(p.targetEighth)&&p.targetEighth<8,'PROMPT_SPEC');
+  return freeze({taskId:p.taskId,title:'Sphärenverschiebung',description:'Verschiebe die zweite Welle: Ihr erster Berg in [0,T) soll bei '+p.targetEighth+'/8 der Periode liegen.',
+   controls:controls.map(f=>({...f,label:'Versatzsiegel φ · Verzögerungswinkel (°)'}))});
+ }
+ return Object.freeze({list,descriptor,check,publicPrompt,promptTaskIds:()=>[...qualifiedPromptIds]});
 }
 module.exports={createStructuredResearch};

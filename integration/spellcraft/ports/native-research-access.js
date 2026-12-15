@@ -20,13 +20,13 @@ function nativeName(game,key){
  // Native display strings contain article or descriptive suffix.
  return [...new Set([value,value.slice(0,40),value.replace(/^die /,'').split(',')[0]])];
 }
-function projectAccess(game,context,assignment,installation){
+function projectAccess(game,context,assignment,installation,structuredTrials){
  const s=game.S(),u=game.U(),d=design.designSnapshot();
  ok(context?.verified===true&&id(context.ownerId)&&id(context.runId)&&int(context.epoch)&&
   context.catalogRevision===c.revision&&context.runId===s.persist?.run_id&&context.saveRevision===s.persist?.revision,'NATIVE_RESEARCH_CONTEXT');
  ok(assignment?.verified===true&&assignment.ownerId===context.ownerId&&id(assignment.discoveryId)&&int(assignment.discoveryRevision)&&
   assignment.catalogRevision===c.revision&&Array.isArray(assignment.tasks),'NATIVE_RESEARCH_ASSIGNMENT');
- const catalogue=projectCatalog(installation);
+ const catalogue=projectCatalog(installation,structuredTrials);
  ok(installation.ownerId===context.ownerId&&installation.runId===context.runId&&installation.epoch===context.epoch&&
   assignment.researchCatalogRevision===catalogue.revision,'NATIVE_RESEARCH_INSTALLATION');
  const seen=new Set(),reachable=new Set(),visibleTaskIds=new Set(),availableTaskIds=new Set();
@@ -44,7 +44,7 @@ function projectAccess(game,context,assignment,installation){
  for(const a of assignment.tasks){
   const task=d.tasks.find(t=>t.id===a.taskId),entry=catalogue.tasks.find(t=>t.id===a.taskId);
   ok(task&&entry&&[task.leadMentorId,task.deputyMentorId].includes(a.mentorId)&&
-   entry.learningGoals.includes(a.learningGoal)&&entry.effectIds.includes(a.effectId),'NATIVE_RESEARCH_TASK');
+   entry.learningGoals.includes(a.learningGoal)&&(entry.researchKind==='foundation'?a.effectId===null&&entry.effectIds.length===0:entry.effectIds.includes(a.effectId)),'NATIVE_RESEARCH_TASK');
   if(seen.has(a.mentorId))visibleTaskIds.add(a.taskId);
   if(reachable.has(a.mentorId)&&entry.status==='implemented')availableTaskIds.add(a.taskId);
  }

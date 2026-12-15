@@ -17,8 +17,10 @@ const records=Object.freeze(Object.fromEntries(raw.map(t=>{
 })));
 function quote(taskId){ok(Object.hasOwn(records,taskId),'RESEARCH_RULE_TASK');return structuredClone(records[taskId]);}
 function readRule(base,order,phase){
- const r=quote(order.taskId);
- ok(r.status==='reference-rule'&&['launch','complete-success','complete-incorrect','abort'].includes(phase)&&
+ return ruleFor(quote(order.taskId),base,order,phase);
+}
+function ruleFor(r,base,order,phase){
+ ok(['reference-rule','structured-simulation-rule'].includes(r.status)&&['launch','complete-success','complete-incorrect','abort'].includes(phase)&&
   order.runId===base.persist?.run_id&&order.expectedSaveRevision===base.persist.revision,'RESEARCH_RULE_UNAVAILABLE');
  // Full planned time is incurred at explicit launch, not on reload or
  // multiple submissions of the same already-started trial. No refund.
@@ -27,4 +29,16 @@ function readRule(base,order,phase){
   materials:phase==='launch'?r.materials:{},xp:0,minutes:phase==='launch'?r.minutes:0,
   researchXP:phase==='complete-success'?r.baseXP:0};
 }
-module.exports={quote,readRule,list:()=>Object.keys(records).map(quote)};
+// Decision 20: this is an explicitly simulated Lehrwelle, not a spell
+// optimization or a material experiment. Reuse the already recorded
+// level-1 time/XP defaults. All other resource profiles stay blocked until
+// their actual approved recipes or non-consuming type are established.
+function createStructuredSimulationRules(){
+ const permitted=new Set(['ARC-004']);
+ function simulationQuote(taskId){
+  const r=quote(taskId);
+  return permitted.has(taskId)?{...r,type:'simulation',mana:0,materials:{},status:'structured-simulation-rule'}:r;
+ }
+ return Object.freeze({quote:simulationQuote,readRule:(base,order,phase)=>ruleFor(simulationQuote(order.taskId),base,order,phase)});
+}
+module.exports={quote,readRule,createStructuredSimulationRules,list:()=>Object.keys(records).map(quote)};

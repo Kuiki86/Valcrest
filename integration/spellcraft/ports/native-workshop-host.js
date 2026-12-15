@@ -12,7 +12,7 @@ const {projectCatalog}=require('./research-source');
 const rules=require('./research-rules');
 const {localEpoch}=require('../../../data/spellcraft-native-primitives.js');
 const copy=structuredClone;
-function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,authorize,readEpoch=localEpoch,readAssignment,readInstallation,allocateTrial,readRule=rules.readRule,readLessonHint,openIsolated}={}){
+function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,authorize,readEpoch=localEpoch,readAssignment,readInstallation,allocateTrial,readRule=rules.readRule,readLessonHint,structuredTrials,openIsolated}={}){
  if(enabled!==true)return Object.freeze({enabled:false});
  ok([authenticate,authorize,readEpoch,readAssignment,readInstallation,allocateTrial,readRule,openIsolated].every(f=>typeof f==='function')&&
   ['createRegistry','readDiscoveryProjection','createResearchLaunchService','createResearchCompletionService'].every(k=>typeof discovery?.[k]==='function'),'WORKSHOP_HOST_PORTS');
@@ -47,7 +47,7 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
   // projected again on every read, and canonical Discovery checks the plan.
   const installation=copy(await readInstallation({actorId:ownerId,runId,epoch}));
   current();
-  const catalog=projectCatalog(installation);
+  const catalog=projectCatalog(installation,structuredTrials);
   ok(installation.ownerId===ownerId&&installation.runId===runId&&installation.epoch===epoch,'WORKSHOP_HOST_INSTALLATION');
   const assignment=copy(await readAssignment(copy(env),copy(state),copy(catalog)));
   current();
@@ -73,10 +73,10 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
    return result;
   }
   const shop=createLocalWorkshop({game,discovery,authenticate:async()=>a,
-   readMentorName:key=>nativeName(game,key)[0],readLessonHint,
+   readMentorName:key=>nativeName(game,key)[0],readLessonHint,structuredTrials,
    readContext:async(base,actor)=>{
     current();ok(same(base,e.base)&&actor.actorId===ownerId,'WORKSHOP_HOST_CONTEXT');
-    const access=projectAccess(game,context,assignment,installation);
+    const access=projectAccess(game,context,assignment,installation,structuredTrials);
     return {context:copy(context),state:copy(state),registry,assignment:copy(assignment),catalog,access};
    },
    readInstallation:async binding=>{

@@ -23,4 +23,18 @@ function researchEvidence(record,b){
  return freeze({completionId,actorId,learningGoal,effectId,seed,helpLevel,discoveryId,discoveryRevision,
   catalogRevision:revision,researchRevision:record.revision,success:true});
 }
-module.exports={researchEvidence};
+// The existing scalar verifier remains unchanged. Structured evidence uses
+// the same record semantics and the original model adapter. In particular
+// effectless research is not proof of any spell entitlement.
+const structuredFields=['actorId','runId','epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
+function structuredEvidence(record,b,structuredTrials){
+ ok(record?.confirmed===true&&record.success===true&&record.trial==='arcane-structured-v1'&&id(record.completionId)&&id(record.actorId)&&
+  id(record.discoveryId)&&record.catalogRevision===revision&&record.revision===record.researchRevision&&int(record.helpLevel,0,3)&&
+  int(record.seed,0,4294967295)&&record.structured?.seed===record.seed&&structuredFields.every(k=>Object.hasOwn(record,k)&&(!Object.hasOwn(b,k)||b[k]===record[k]))&&
+  (record.effectId===null||cEffect(record.effectId))&&typeof structuredTrials?.check==='function','RESEARCH_BINDING');
+ const scope=Object.fromEntries(structuredFields.map(k=>[k,record[k]]));
+ const result=structuredTrials.check(record.structured,scope,record.answer);
+ ok(result?.valid===true&&result.success===true,'FAILED_TRIAL');
+ return freeze({...scope,completionId:record.completionId,seed:record.seed,helpLevel:record.helpLevel,success:true});
+}
+module.exports={researchEvidence,structuredEvidence};
