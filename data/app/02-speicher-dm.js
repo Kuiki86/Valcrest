@@ -351,7 +351,7 @@ function rc39Room(){
 function rc39Rooms(rows){
  return (Array.isArray(rows)?rows:[]).slice(-256).filter(r=>r&&Object.hasOwn(DIST,r.loc)&&typeof r.name==='string'&&r.name.trim());
 }
-function rc39RecordRoom(){
+function rc39RecordRoom(from,a){
  const room=rc39Room();
  if(!room||S.combat||U.sim||S.rc11Narrative?.vision)return;
  for(const it of S.inv.items){
@@ -361,7 +361,7 @@ function rc39RecordRoom(){
    const rooms=rc39Rooms(r.rooms),last=rooms.at(-1);
    if(last?.loc===room.loc&&last.name===room.name)continue;
    if(!it.placed||rooms.length>=256)r.paused=true;
-   else r.rooms=[...rooms,room];
+   else {rc39RememberWalk(r,last,room,from,a);r.rooms=[...rooms,room]}
   }else if(it.placed&&it.def==='IX-H04'){
    const n=S.rc11Narrative??={observations:[]};
    const rooms=rc39Rooms(n.rooms);
@@ -392,7 +392,9 @@ function rc11RouteStart(uid){
   const n=S.rc11Narrative??={observations:[]};
   const routes=n.routes??={};
   if(typeof routes!=='object'||Array.isArray(routes))return;
-  routes[uid]={path:[S.loc],day:S.day,min:S.min,rooms:[rc39Room()].filter(Boolean)};
+  const room=rc39Room(),prior=routes[uid]?.walks;
+  routes[uid]={path:[S.loc],day:S.day,min:S.min,rooms:[room].filter(Boolean),
+   origin:rc39WalkStop(room),walks:Array.isArray(prior)?prior:[],walkBreak:true};
   H().mana-=2;
  });
  if(res.status==='ok'){closeModal();save();render();toast('Wegaufzeichnung begonnen.')}
@@ -431,19 +433,85 @@ function rc39BlockedStops(it){
  }
  return [...found];
 }
+// H07 remembers ordered walks, never an inferred reverse edge or a map shortcut.
+function rc39WalkStop(room){
+ const api=globalThis.ValcrestMapReveal;
+ if(!room||!api||typeof geoRevealFacts!=='function')return null;
+ const facts={...geoRevealFacts(),district:room.loc,scene:room.name};
+ const hits=api.visible({},facts).filter(x=>x.state==='visited'&&!x.blocked&&x.district===room.loc);
+ return hits.length===1 ? hits[0].id : null;
+}
+function rc39RememberWalk(route,last,room,from,a){
+ const walks=route.walks;
+ if(!Array.isArray(walks))return;
+ const words=String(a?.say||a?.text||'').trim();
+ const moved=['free','option','roll'].includes(a?.kind)&&a.rollOk!==false&&
+  /^(?:ich\s+)?(?:gehe|laufe|wandere|schlendere|kehre|folge|betrete|verlasse|steige|ziehe)\b/i.test(words)&&
+  !/\b(?:nicht|nie|falls|wenn|würde|teleport\w*|portal|vision|traum)\b/i.test(words);
+ const start=moved&&last&&from&&from.loc===last.loc&&from.name===last.name&&rc39WalkStop(from);
+ const end=start&&rc39WalkStop(room);
+ if(!end||start===end){route.walkBreak=true;return}
+ const prior=walks.at(-1);
+ if(!route.walkBreak&&Array.isArray(prior)&&prior.at(-1)===start&&prior.length<256)prior.push(end);
+ else walks.push([start,end]);
+ route.walkBreak=false;
+ while(walks.length>1&&walks.reduce((n,w)=>n+(Array.isArray(w)?w.length:0),0)>256)walks.shift();
+}
+function rc39Detour(it){
+ const api=globalThis.ValcrestMapReveal;
+ if(!api||S.combat||U.sim||S.rc11Narrative?.vision||!rc39BlockedStops(it).length)return [];
+ const route=S.rc11Narrative.routes[it.uid],current=rc39Room();
+ const start=rc39WalkStop(current),goal=route.origin;
+ if(!start||!goal||start===goal||!Array.isArray(route.walks))return [];
+ const facts={...geoRevealFacts(),scene:null};
+ const known=new Map(api.visible(S.mapDiscovery,facts)
+  .filter(x=>!x.blocked&&['visited','mapped'].includes(x.state)).map(x=>[x.id,x]));
+ const closed=new Set(rc11MapDoors(S.worldDoors,Object.keys(DIST))
+  .filter(d=>d.status==='verschlossen').map(d=>JSON.stringify(JSON.parse(d.id).slice(0,2))));
+ const valid=new Map();
+ function usable(id){
+  if(valid.has(id))return valid.get(id);
+  const x=known.get(id);
+  const ok=!!x&&Object.hasOwn(DIST,x.district)&&
+   !closed.has(JSON.stringify([x.district,x.name.normalize('NFC').trim().toLowerCase()]))&&
+   rc39WalkStop({loc:x.district,name:x.name})===id;
+  valid.set(id,ok);
+  return ok;
+ }
+ let best=[];
+ for(const walk of route.walks.slice(-128)){
+  if(!Array.isArray(walk)||walk.length>256)continue;
+  let begin=-1;
+  for(let i=0;i<walk.length;i++){
+   const id=walk[i];
+   if(id===start)begin=i;
+   if(begin<0)continue;
+   if(!usable(id)){begin=-1;continue}
+   if(id!==goal)continue;
+   const segment=walk.slice(begin,i+1);
+   if(new Set(segment).size===segment.length&&(!best.length||segment.length<best.length))best=segment;
+   begin=-1;
+  }
+ }
+ return best.map(id=>{const x=known.get(id);return DIST[x.district].n+' · '+x.name});
+}
 function rc39RouteWarning(a){
  if(!['free','option','roll'].includes(a?.kind)||S.combat||U.sim||!S.locationKnowledge?.blocked?.length||!rc39ReturnIntent(a))return '';
  const stops=[...new Set(S.inv.items.flatMap(rc39BlockedStops))];
- return stops.length?'\nHEIMWEGFADEN – bestätigte Ortssperren auf dem Rückweg: '+JSON.stringify(stops)+
-  '. Warne vor dem Betreten. Keine automatische Passage, keine erfundene Umleitung oder Sperre des ganzen Bezirks.':'';
+ if(!stops.length)return '';
+ const alternative=S.inv.items.map(rc39Detour).find(path=>path.length);
+ return '\nHEIMWEGFADEN – bestätigte Ortssperren auf dem Rückweg: '+JSON.stringify(stops)+
+  '. Warne vor dem Betreten. Keine automatische Passage, keine erfundene Umleitung oder Sperre des ganzen Bezirks.'+
+  (alternative?' Bereits in dieser Richtung begangene Alternative, heutige Passierbarkeit ungeprüft. Nur vorschlagen, nicht losgehen: '+JSON.stringify(alternative):'');
 }
 function rc11RoutePanel(it){
  if(it.def!=='IX-H07')return '';
  const path=rc11RoutePath(it.uid);
- const blocked=rc39BlockedStops(it);
+ const blocked=rc39BlockedStops(it),alternative=blocked.length?rc39Detour(it):[];
  const paused=path.length&&(!it.placed||path.at(-1)!==S.loc||S.rc11Narrative.routes[it.uid].paused);
  return (path.length?'<p>Aufgezeichneter Weg'+(paused?' (unterbrochen)':'')+': '+path.map(k=>esc(DIST[k].n)).join(' → ')+'</p>':'')+
   (blocked.length?'<p role="status"><strong>Auf dem Rückweg gesperrt</strong> · '+blocked.map(esc).join(', ')+'</p>':'')+
+  (blocked.length?(alternative.length?'<p><strong>Bekannter Umweg zum Start</strong><br>'+alternative.map(esc).join(' → ')+'</p><p class="small">Schon einmal gegangen. Ob der Weg noch frei ist, bleibt zu prüfen.</p>':'<p>Kein durchgehend bekannter Umweg zum Start.</p>'):'')+
   (path.length?rc39RoomList(S.rc11Narrative.routes[it.uid].rooms,true):'')+
   (it.placed&&!S.combat&&!S.pending?'<button data-a="rc11RouteStart" data-u="'+esc(it.uid)+'">'+
    (path.length?'Weg ersetzen':'Start markieren')+' (2 Mana)</button>':'');
@@ -898,7 +966,7 @@ function dmValidateProposals(response){
  }
  return {accepted,rejected}
 }
-function applyEffects(j,e,a){const N=globalThis.ValcrestCombatNarration;const finale=dmNarrativeOnlyTurn(a);if(finale){const safe=N?.narrativeOnly?.(j)||{options:[]};S.opts=safe.options.map(t=>({t,c:null,lock:null}));S.pending=null;return;}const proposed=dmValidateProposals(j);j=proposed.accepted;for(const key of proposed.rejected)dmGuardLog('ki','Ungültiger Zustandsvorschlag: '+key);let nclEchoQuest=null;if(globalThis.ValcrestNCL){const checked=globalThis.ValcrestNCL.inspect(j,S);j=checked.response;nclEchoQuest=checked.echoQuest;for(const flag of checked.flags)dmGuardLog('ncl',flag)}if(globalThis.ValcrestSBR){const checked=globalThis.ValcrestSBR.filter(j,a);j=checked.response;for(const flag of checked.flags)dmGuardLog('sbr',flag)}if(j&&Array.isArray(j.npcs)&&globalThis.ValcrestSIP)j={...j,npcs:globalThis.ValcrestSIP.reconcile(j.npcs,S.npcs)};const h=H(),ch=e.chips,witnesses=npcKnowledgeWitnesses(),startDistrict=S.loc;if(j&&j.krankheit&&typeof j.krankheit==='string'){if(S.flags.disDay!==S.day){S.flags.disDay=S.day;(h.disease||(h.disCase=(h.disCase||0)+1)),h.disease=Math.min(5,(h.disease||0)+1);ch.push('Erkrankt ('+h.disease+')');S.log.push({who:'sys',text:'Du bist erkrankt ('+j.krankheit.slice(0,80)+'). −1 auf körperliche Fertigkeiten je Stufe; Behandlung im Tempel oder beim Heiler.'})}}if(j)bestApply(j,ch);if(j)expApply(j,ch);/*A4*/if(S.srt&&S.srt.on){if(j)srtApply(j,ch);S.srt.turns=(S.srt.turns||0)+1;const sig=j&&j.szene_abgeschlossen;if(sig){const ok=srtCanFinish(S.srt,sig);if(ok){const was=S.srt.cur;if(srtAdvance()){S.srt.turns=0;ch.push('Szene '+was+' abgeschlossen')}}else{S.srt.rej=(S.srt.rej||0)+1}}}try{applyScene(j,ch)}catch(err){}
+function applyEffects(j,e,a){const N=globalThis.ValcrestCombatNarration;const finale=dmNarrativeOnlyTurn(a);if(finale){const safe=N?.narrativeOnly?.(j)||{options:[]};S.opts=safe.options.map(t=>({t,c:null,lock:null}));S.pending=null;return;}const proposed=dmValidateProposals(j);j=proposed.accepted;for(const key of proposed.rejected)dmGuardLog('ki','Ungültiger Zustandsvorschlag: '+key);let nclEchoQuest=null;if(globalThis.ValcrestNCL){const checked=globalThis.ValcrestNCL.inspect(j,S);j=checked.response;nclEchoQuest=checked.echoQuest;for(const flag of checked.flags)dmGuardLog('ncl',flag)}if(globalThis.ValcrestSBR){const checked=globalThis.ValcrestSBR.filter(j,a);j=checked.response;for(const flag of checked.flags)dmGuardLog('sbr',flag)}if(j&&Array.isArray(j.npcs)&&globalThis.ValcrestSIP)j={...j,npcs:globalThis.ValcrestSIP.reconcile(j.npcs,S.npcs)};const h=H(),ch=e.chips,witnesses=npcKnowledgeWitnesses(),startDistrict=S.loc;if(j&&j.krankheit&&typeof j.krankheit==='string'){if(S.flags.disDay!==S.day){S.flags.disDay=S.day;(h.disease||(h.disCase=(h.disCase||0)+1)),h.disease=Math.min(5,(h.disease||0)+1);ch.push('Erkrankt ('+h.disease+')');S.log.push({who:'sys',text:'Du bist erkrankt ('+j.krankheit.slice(0,80)+'). −1 auf körperliche Fertigkeiten je Stufe; Behandlung im Tempel oder beim Heiler.'})}}if(j)bestApply(j,ch);if(j)expApply(j,ch);/*A4*/if(S.srt&&S.srt.on){if(j)srtApply(j,ch);S.srt.turns=(S.srt.turns||0)+1;const sig=j&&j.szene_abgeschlossen;if(sig){const ok=srtCanFinish(S.srt,sig);if(ok){const was=S.srt.cur;if(srtAdvance()){S.srt.turns=0;ch.push('Szene '+was+' abgeschlossen')}}else{S.srt.rej=(S.srt.rej||0)+1}}}const rc39From=rc39Room();try{applyScene(j,ch)}catch(err){}
  S.opts=(Array.isArray(j.options)?j.options:[]).slice(0,5).map(o=>{const t=typeof o==='string'?o:String(o.text||'');let c=o&&o.check;if(c&&(SK[c.skill]||ST.includes(c.stat)))c={skill:SK[c.skill]?c.skill:null,stat:SK[c.skill]?SK[c.skill]:c.stat,dc:clamp(num(c.dc,15),5,30),context:rc11ProbeContext(c.context),rot:!!(c.rot||c.red),tal:TALENTS[c.talent]&&talRank(c.talent)>=2?c.talent:null,intim:S.mature&&c.intim&&S.npcs[c.intim]?String(c.intim):null,ana:c.analyse&&SK[c.skill]&&c.skill==='Arkanes Wissen'?String(c.analyse):null};else c=null;return{t,c,lock:o&&o.gesperrt?String(o.gesperrt).slice(0,90):null}}).filter(o=>o.t);
  if(j.check&&(SK[j.check.skill]||ST.includes(j.check.stat))){S.pending={skill:SK[j.check.skill]?j.check.skill:null,stat:SK[j.check.skill]?SK[j.check.skill]:j.check.stat,dc:clamp(num(j.check.dc,15),5,30),context:rc11ReturnContext(a,j.check.skill,j.check.context),reason:String(j.check.reason||''),text:a.text||a.say||''};S.opts=[]}
  let cu=0;if(j.geld&&typeof j.geld==='object')cu=Math.round(num(j.geld.krone)*62500+num(j.geld.gold)*500+num(j.geld.silber)*50+num(j.geld.kupfer));else if(j.gold)cu=Math.round(num(j.gold)*500);cu=clamp(cu,-h.cu,1500+500*h.level);if(cu){const g=cu>0?Math.round(cu*(1+M().goldPct/100)):cu;h.cu+=g;ch.push([(g>0?'+':'')+fm(g),g>0])}
@@ -942,7 +1010,7 @@ function applyEffects(j,e,a){const N=globalThis.ValcrestCombatNarration;const fi
  if(Array.isArray(j.boni))for(const b of j.boni.slice(0,3)){if(!b)continue;const k=SK[b.ziel]?b.ziel:ST.includes(b.ziel)?b.ziel:null;const v=clamp(Math.round(num(b.wert)),-3,3);if(k&&v){S.boni=S.boni||[];S.boni.push({k,v,d:b.dauer==='tag'?'tag':'probe'});ch.push([(v>0?'Bonus ':'Malus ')+k+' '+sg(v)+(b.dauer==='tag'?' (heute)':' (nächste Probe)'),v>0])}}
  if(j.lore&&j.lore.title&&j.lore.text){S.lore=S.lore||[];S.lore.push({t:String(j.lore.title).slice(0,80),x:String(j.lore.text).slice(0,600),d:S.day});S.lore=S.lore.slice(-40);ch.push(['Wissen: '+String(j.lore.title).slice(0,50),1])}
  try{bisherApply(j)}catch(_){}
- if(j.szene&&!e.warn)rc39RecordRoom();
+ if(j.szene&&!e.warn)rc39RecordRoom(rc39From,a);
  rc39Observe();rc11DecisionCapture(a,e);
  if(j.memory)S.memory.push(`Tag ${S.day}: `+String(j.memory).slice(0,220));
  const xp=clamp(Math.round(num(j.xp)),0,60);if(xp)gainXP(xp,ch);

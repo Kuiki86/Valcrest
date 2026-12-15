@@ -5,7 +5,7 @@
 // Each script starts its own browser and uses isolated local saves.
 const {spawnSync}=require('node:child_process');
 const path=require('node:path');
-const cases=['rotation','services','offer','blocks','rooms','messages','memory','contract','tools','vision','pause'];
+const cases=['rotation','services','offer','blocks','detour','rooms','messages','memory','contract','tools','vision','pause'];
 const failures=[];
 for(const name of cases){
  const file=path.join(__dirname,'rc11-'+name+'-browser.cjs');
