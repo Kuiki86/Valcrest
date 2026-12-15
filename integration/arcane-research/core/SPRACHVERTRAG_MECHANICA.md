@@ -20,7 +20,7 @@
 | l | Hebelarmsiegel | senkrechter Abstand zur Wirkungslinie | m |
 | M | Drehwuchtsiegel | Drehmoment | N·m |
 | s | Wegsiegel | Weg entlang der Wirkungslinie (bei Arbeit) | m |
-| v | Wandersiegel | Geschwindigkeit | m/s |
+| v | Drift | Geschwindigkeit | m/s |
 | t | Zeitsiegel | Zeit | s |
 | A | Flächensiegel | wirksame Fläche | m² |
 | p | Drucksiegel | Druck | Pa (N/m²) |

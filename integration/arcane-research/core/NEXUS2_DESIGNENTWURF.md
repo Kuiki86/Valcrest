@@ -20,7 +20,7 @@ Pfeile gelten nur in der angegebenen Richtung. „Kausal“ bezeichnet den ausdr
 | Ausgang → Ziel | Art | Begründung |
 |---|---|---|
 | Schwingung → Taktsiegel | Fachbezug | wiederholte Schwingung besitzt einen Takt |
-| Taktsiegel → Wellenschritt | Fachbezug | bei fester Ausbreitungsgeschwindigkeit bestimmt der Takt den Wellenschritt |
+| Taktsiegel → Wellenschritt | Fachbezug | bei fester Ausbreitungsdrift bestimmt der Takt den Wellenschritt |
 | Wellenschritt → Sphärenversatz | Fachbezug | ein Wegunterschied bestimmt bei gleicher Wellenlänge den Versatz |
 | Sphärenversatz → Inkursion | Kausal im Lehrkontext | der Versatz beeinflusst die Überlagerung |
 | Inkursion → Potenz | Kausal im Lehrkontext | Überlagerung verändert die resultierende Potenz |

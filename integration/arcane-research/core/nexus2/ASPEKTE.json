@@ -396,7 +396,7 @@
     {
       "from": "ARC2",
       "to": "ARC3",
-      "label": "bei fester Ausbreitungsgeschwindigkeit bestimmt der Takt den Wellenschritt",
+      "label": "bei fester Ausbreitungsdrift bestimmt der Takt den Wellenschritt",
       "causal": false
     },
     {

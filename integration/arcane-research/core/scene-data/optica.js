@@ -196,7 +196,7 @@ const data={
       "deputyMentorId": "npc_magistra-ilvane-sorrel",
       "mentorDisplay": "Liora Vane · Vertretung: Ilvane Sorrel",
       "intro": "In einer kristallenen Schale schwimmt ein silberner Stab. Liora stellt eine schmale Leuchtquelle so auf, dass ihr Strahl schräg durch die Wasseroberfläche tritt. Im Glas erscheint ein Knick; eine Messrune bildet das Lot an der Grenze ab. Als sie Wasser gegen einen klaren Kristall tauscht, wandert der Sternfleck am Boden weiter. „Das Licht hat seinen Weg geändert, weil sich seine Wanderweise geändert hat. Seht euch die Grenze genau an.“",
-      "theory": "Das Brechsiegel n=c₀/v beschreibt das Verhältnis der Lichtgeschwindigkeit im Vakuum zur Geschwindigkeit im Medium. Snells Gesetz lautet n₁ sin α=n₂ sin β, Winkel zum Lot. Bei senkrechtem Einfall ändert sich die Richtung nicht.",
+      "theory": "Das Brechsiegel n=c₀/v beschreibt das Verhältnis der Lichtdrift im Vakuum zur Drift im Medium. Snells Gesetz lautet n₁ sin α=n₂ sin β, Winkel zum Lot. Bei senkrechtem Einfall ändert sich die Richtung nicht.",
       "demo": "Der Knick liegt an der Stoffgrenze. Tritt ein Strahl vom optisch dünneren ins dichtere Medium, biegt er zum Lot; beim umgekehrten Übergang vom Lot weg, sofern Transmission möglich ist.",
       "exercise": "Stellt Grenzstoff und Einfallswinkel so ein, dass der Lichtfleck eine vorgegebene Marke erreicht. Vergleicht vorher, auf welcher Seite des Lots er landen sollte.",
       "hints": [
@@ -204,7 +204,7 @@ const data={
         "Schreibe n₁ sin α=n₂ sin β.",
         "Löse nach β auf und prüfe, ob ein transmittierter Strahl möglich ist."
       ],
-      "book": "Brechung folgt aus unterschiedlicher Ausbreitungsgeschwindigkeit und dem Winkelgesetz. Bei senkrechtem Einfall kein Richtungswechsel.",
+      "book": "Brechung folgt aus unterschiedlicher Ausbreitungsdrift und dem Winkelgesetz. Bei senkrechtem Einfall kein Richtungswechsel.",
       "source": "Kanonischer Katalog, Entscheidung 46; fachliches Lehrmodell. Externe Fachabnahme offen.",
       "limit": "Ebene Grenzfläche, monochromatisches Licht; bei Totalreflexion kein transmittierter Strahl.",
       "runeKey": [
@@ -236,7 +236,7 @@ const data={
         ],
         [
           "Ilvane Sorrel",
-          "Das Brechsiegel n=c₀/v beschreibt das Verhältnis der Lichtgeschwindigkeit im Vakuum zur Geschwindigkeit im Medium. Snells Gesetz lautet n₁ sin α=n₂ sin β, Winkel zum Lot. Bei senkrechtem Einfall ändert sich die Richtung nicht."
+          "Das Brechsiegel n=c₀/v beschreibt das Verhältnis der Lichtdrift im Vakuum zur Drift im Medium. Snells Gesetz lautet n₁ sin α=n₂ sin β, Winkel zum Lot. Bei senkrechtem Einfall ändert sich die Richtung nicht."
         ],
         [
           "Liora Vane",
@@ -374,7 +374,7 @@ const data={
       "choices": [
         "Verschiedene Wellenlängen besitzen unterschiedliche Brechungsindizes.",
         "Der Kristall färbt jeden Strahl durch Reibung.",
-        "Die Lichtgeschwindigkeit im Vakuum ist für jede Farbe verschieden."
+        "Die Lichtdrift im Vakuum ist für jede Farbe verschieden."
       ],
       "correct": 0,
       "explanation": "Verschiedene Wellenlängen besitzen unterschiedliche Brechungsindizes."

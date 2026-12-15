@@ -108,7 +108,7 @@ const data={
       "Kraft allein genügt nicht: multipliziere für jeden übrigen Weg Kraft und Weglänge.",
       "Vergleiche die Produkte F·s und wähle den kleinsten zulässigen Wert. Gleiche kleinste Werte sind gleichwertig."
     ],
-    "book": "W = F·s gilt für konstante Kraft parallel zum Weg; 1 J = 1 N·m. Reibung wandelt mechanische Energie in innere Energie um. Bei konstanter Geschwindigkeit und gleicher Höhe ändert sich die kinetische bzw. potenzielle Energie der Last nicht; die Zug-Arbeit gleicht die dissipierte Energie aus. An einer Rampe kommt bei Höhengewinn Lageenergie hinzu. Daraus folgt keine neue Ausdauer- oder Bewegungsregel des Spiels.",
+    "book": "W = F·s gilt für konstante Kraft parallel zum Weg; 1 J = 1 N·m. Reibung wandelt mechanische Energie in innere Energie um. Bei konstanter Drift und gleicher Höhe ändert sich die kinetische bzw. potenzielle Energie der Last nicht; die Zug-Arbeit gleicht die dissipierte Energie aus. An einer Rampe kommt bei Höhengewinn Lageenergie hinzu. Daraus folgt keine neue Ausdauer- oder Bewegungsregel des Spiels.",
     "source": "Fachlicher Bezugsrahmen: Mechanica-Sprachvertrag und Hydraulik-Designnachtrag; klassische Statik und Mechanik (Lehrmodell). Externe Fachprüfung noch offen.",
     "limit": "Konstante gemessene Zugkräfte auf waagerechten Bahnen, gleichförmige Bewegung, Anfahren und Bremsen nicht bilanziert. Keine neue Bewegungsengine; Rampen nur in der Theorie als Abgrenzung.",
     "disciplineId": "Mechanica",
@@ -314,16 +314,16 @@ const data={
   },
   "MEC-007": {
     "name": "Der fallende Stein",
-    "intro": "Im Treppenturm des Arkanums zieht ein schmaler Lichtschacht über mehrere Stockwerke hinab. An seinen Wänden schweben silberne Marken, die jede Sekunde gemeinsam aufglimmen. Am oberen Sims hält eine blasse Rune zwei kleine Steine fest, einen aus schwarzem Schiefer und einen aus hellem Marmor. Mutter Wispel legt zwei Finger auf das Freigabesiegel. Beide Steine lösen sich im gleichen Augenblick. Erst wandern sie gemächlich an den Marken vorüber, dann immer schneller, bis zwei weiche Fanglichter am Fuß des Schachtes aufleuchten. Kein Stein erreicht sein Licht vor dem anderen. Aus dem Halbdunkel tritt Corvin Hale an das Geländer. „Die Erde ruft beide mit derselben Änderung ihres Falltempos, sofern kein Wind und kein Widerstand dazwischenreden. Seht euch die Abstände der Lichtmarken an: Sie erzählen, wie lange die Erde bereits gerufen hat.“",
-    "theory": "Beim freien Fall aus der Ruhe in konstantem Erdzug gilt s = ½·g·t² und v = g·t. Das Zeitsiegel t misst die Dauer seit dem Loslassen. Das Fallwegsiegel s wächst quadratisch, das Falltempo v linear. In der Lehrbank gilt g = 10 m/s², ohne Luftwiderstand.",
+    "intro": "Im Treppenturm des Arkanums zieht ein schmaler Lichtschacht über mehrere Stockwerke hinab. An seinen Wänden schweben silberne Marken, die jede Sekunde gemeinsam aufglimmen. Am oberen Sims hält eine blasse Rune zwei kleine Steine fest, einen aus schwarzem Schiefer und einen aus hellem Marmor. Mutter Wispel legt zwei Finger auf das Freigabesiegel. Beide Steine lösen sich im gleichen Augenblick. Erst wandern sie gemächlich an den Marken vorüber, dann immer schneller, bis zwei weiche Fanglichter am Fuß des Schachtes aufleuchten. Kein Stein erreicht sein Licht vor dem anderen. Aus dem Halbdunkel tritt Corvin Hale an das Geländer. „Die Erde ruft beide mit derselben Änderung ihrer Falldrift, sofern kein Wind und kein Widerstand dazwischenreden. Seht euch die Abstände der Lichtmarken an: Sie erzählen, wie lange die Erde bereits gerufen hat.“",
+    "theory": "Beim freien Fall aus der Ruhe in konstantem Erdzug gilt s = ½·g·t² und v = g·t. Das Zeitsiegel t misst die Dauer seit dem Loslassen. Das Fallwegsiegel s wächst quadratisch, die Falldrift v linear. In der Lehrbank gilt g = 10 m/s², ohne Luftwiderstand.",
     "demo": "Der Fangring liegt 20 m tiefer. Nach einer Sekunde sind 5 m durchfallen; nach zwei Sekunden 20 m. Vergleiche die unterschiedlich langen Wege in gleichen Zeitabschnitten.",
-    "exercise": "Stimme die Fangrune auf die richtige Fallzeit und das Falltempo beim Erreichen der Tiefenmarke ab. Die Zeitwahl beschreibt den Versuch; sie verändert nicht den Erdzug.",
+    "exercise": "Stimme die Fangrune auf die richtige Fallzeit und die Falldrift beim Erreichen der Tiefenmarke ab. Die Zeitwahl beschreibt den Versuch; sie verändert nicht den Erdzug.",
     "hints": [
       "Die Fallstrecke wächst nicht gleichmäßig mit der Zeit.",
       "Multipliziere das Quadrat des Zeitsiegels mit der Hälfte des Erdzugmaßes.",
-      "Aus s=5·t² folgt t=√(s/5). Das Falltempo ist dann v=10·t."
+      "Aus s=5·t² folgt t=√(s/5). Die Falldrift ist dann v=10·t."
     ],
-    "book": "Freier Fall aus Ruhe: s=½gt², v=gt. Ohne Luftwiderstand ist die Fallbeschleunigung bei gleichem Ort unabhängig von der Masse. Bei konstantem g wächst der Weg quadratisch in der Zeit; Fallgeschwindigkeit wächst linear. Das Schwerefeld steht thematisch mit der Veränderung von Kräften in Verbindung; diese Lehrbank verändert keine Zauberparameter.",
+    "book": "Freier Fall aus Ruhe: s=½gt², v=gt. Ohne Luftwiderstand ist die Fallbeschleunigung bei gleichem Ort unabhängig von der Masse. Bei konstantem g wächst der Weg quadratisch in der Zeit; die Falldrift wächst linear. Das Schwerefeld steht thematisch mit der Veränderung von Kräften in Verbindung; diese Lehrbank verändert keine Zauberparameter.",
     "limit": "Homogenes Schwerefeld, Start aus Ruhe, keine Luftreibung. Vereinfachtes Lehrmaß g=10 m/s². Nach Erreichen des Fangrings endet der Fall; berechnete größere Wege sind nur hypothetische freie Fallwerte.",
     "level": 2,
     "designLearningGoal": "Freier Fall und Schwerebeschleunigung",
@@ -355,7 +355,7 @@ const data={
       ],
       [
         "v",
-        "Falltempo",
+        "Falldrift",
         "Geschwindigkeit nach unten (m/s)"
       ]
     ]
@@ -363,15 +363,15 @@ const data={
   "MEC-008": {
     "name": "Die Flugbahn des Geschosses",
     "intro": "Über der kreisrunden Übungsarena des Arkanums spannt sich eine Kuppel aus mattem Glas. In der Mitte schweben kleine Lichtkörner über einer bronzenen Startschale, und aus dem Boden wachsen dünne Messstäbe wie Schilf. Liora Vane hat ihnen für heute eine harmlose Lichtspur verliehen: Jede Bewegung hinterlässt einen goldenen Faden, ehe das Korn im Bodenlicht verlischt. Mutter Wispel lässt eines seitwärts treiben; sofort senkt sich sein Faden in einem Bogen. Ein zweites erhält vor dem Loslösen einen aufwärts gerichteten Impuls. Es steigt über die ersten Marken hinweg, wendet sich in stiller Höhe und sinkt wieder. Corvin Hale schiebt einen leuchtenden Ring auf einen Messstab. „Wir suchen keinen stärkeren Zauber. Wir suchen eine Bahn, die durch diese Öffnung führt. Lest ihren Seitenschritt und ihren Aufstieg getrennt, und ihr werdet sehen, wie beide vom selben Zeitsiegel geführt werden.“",
-    "theory": "Das Lichtkorn ist ein idealisiertes frei fliegendes Lehrteilchen. Nach der einmaligen Startumlenkung gilt x=vₓ·t, y=y₀+vᵧ·t−½·g·t². Der Seitenschritt bleibt gleichmäßig, während der Erdzug das Aufwärtstempo fortlaufend verringert. Am höchsten Punkt ist nur das senkrechte Tempo null. Die Lehrbank nutzt g=10 m/s² und endet am Bodenlicht.",
-    "demo": "Lass das Korn aus 5 m Höhe mit 4 m/s seitwärts und 10 m/s aufwärts starten. Nach einer Sekunde befindet es sich bei x=4 m und y=10 m. Variiere nur das Seitentempo, dann nur das Aufwärtstempo und beobachte den Lichtfaden.",
+    "theory": "Das Lichtkorn ist ein idealisiertes frei fliegendes Lehrteilchen. Nach der einmaligen Startumlenkung gilt x=vₓ·t, y=y₀+vᵧ·t−½·g·t². Der Seitenschritt bleibt gleichmäßig, während der Erdzug die Aufwärtsdrift fortlaufend verringert. Am höchsten Punkt ist nur die senkrechte Drift null. Die Lehrbank nutzt g=10 m/s² und endet am Bodenlicht.",
+    "demo": "Lass das Korn aus 5 m Höhe mit 4 m/s seitwärts und 10 m/s aufwärts starten. Nach einer Sekunde befindet es sich bei x=4 m und y=10 m. Variiere nur die Seitendrift, dann nur die Aufwärtsdrift und beobachte den Lichtfaden.",
     "exercise": "Führe das harmlose Lichtkorn durch die Ringtafel. Wähle die beiden Anfangstempi. Die Ringöffnung reicht einen Meter über und unter die Zielhöhe; das Korn darf vorher nicht den Boden berühren.",
     "hints": [
-      "Seitentempo und Aufwärtstempo erfüllen unterschiedliche Aufgaben.",
-      "Bestimme zuerst die Zeit bis zur Ringtafel aus ihrer seitlichen Entfernung und dem Seitentempo.",
+      "Seitendrift und Aufwärtsdrift erfüllen unterschiedliche Aufgaben.",
+      "Bestimme zuerst die Zeit bis zur Ringtafel aus ihrer seitlichen Entfernung und der Seitendrift.",
       "Setze t=x/vₓ in y=y₀+vᵧ·t−5·t² ein. Vergleiche die Höhe mit der Öffnung; akzeptiert werden auch andere passende Bahnen."
     ],
-    "book": "Die idealisierte Wurfbewegung ist eine Überlagerung gleichförmiger horizontaler und gleichmäßig beschleunigter vertikaler Bewegung. Ohne Luftwiderstand ergibt sich bei nichtverschwindendem horizontalem Tempo eine Parabel. Ein einmaliger Impuls kann die Anfangsgeschwindigkeit ändern, danach bestimmt das Schwerefeld die Bahn. Die Übung erläutert das Prinzip einer Umlenkung, ohne reale Kampfdaten, Reichweiten oder Zauberregeln festzulegen.",
+    "book": "Die idealisierte Wurfbewegung ist eine Überlagerung gleichförmiger horizontaler und gleichmäßig beschleunigter vertikaler Bewegung. Ohne Luftwiderstand ergibt sich bei nichtverschwindender horizontaler Drift eine Parabel. Ein einmaliger Impuls kann die Anfangsdrift ändern, danach bestimmt das Schwerefeld die Bahn. Die Übung erläutert das Prinzip einer Umlenkung, ohne reale Kampfdaten, Reichweiten oder Zauberregeln festzulegen.",
     "limit": "Harmloses Lichtteilchen im Lehrmodell; gleichförmiger Erdzug, kein Wind, keine Luftreibung, keine weiteren Impulse nach dem Start, keine Kollisionen außer Boden und Prüföffnung. Schematische Darstellung, keine Kampf- oder Zielerfassungsengine.",
     "level": 3,
     "designLearningGoal": "Geschossbahn und Richtungsänderung",
@@ -403,12 +403,12 @@ const data={
       ],
       [
         "vₓ",
-        "Seitentempo",
+        "Seitendrift",
         "Horizontale Geschwindigkeit (m/s)"
       ],
       [
         "vᵧ",
-        "Aufwärtstempo",
+        "Aufwärtsdrift",
         "Vertikale Anfangsgeschwindigkeit (m/s)"
       ],
       [
@@ -431,15 +431,15 @@ const data={
       "005"
     ],
     "intro": "Durch die Fenster der Lehrhalle fällt ein Streifen Abendgold auf zwei blank polierte Messingschienen. Mutter Wispel hat darauf einen kleinen Wagen mit einem Kopf aus schwarzem Basalt gesetzt. Sein Gegenstück trägt einen silbernen Fangring. Mit einem dumpfen Klacken rasten beide Wagen aneinander, als Wispel den ersten losschickt. Blaue Lichtfäden ziehen hinter ihnen her; die vereinten Wagen rollen gemächlicher weiter. Auf einer zweiten Schiene ruht ein Sockel mit einer federnden Kugel. Die Meisterin löst die Halterune: Die Kugel gleitet nach rechts, der Sockel weicht nach links. „Ein Stoß hinterlässt immer eine Geschichte auf beiden Seiten“, murmelt sie und hält euch die Messrolle hin. Corvin Hale zieht einen goldenen Pfeil in jede Bewegungsrichtung.",
-    "theory": "Das Schwungsiegel I (in den Scholien Impuls p) ist Masse mal Tempo mit Richtung. Auf der abgeschlossenen Lehrschiene bleibt die Summe der Schwungsiegel erhalten. Beim Zusammenrasten wird ein Teil der Bewegungsenergie in innere Energie umgewandelt; beim Abstoßen aus der Ruhe zeigen beide Schwungsiegel in Gegenrichtung.",
+    "theory": "Das Schwungsiegel I (in den Scholien Impuls p) ist Masse mal Drift mit Richtung. Auf der abgeschlossenen Lehrschiene bleibt die Summe der Schwungsiegel erhalten. Beim Zusammenrasten wird ein Teil der Bewegungsenergie in innere Energie umgewandelt; beim Abstoßen aus der Ruhe zeigen beide Schwungsiegel in Gegenrichtung.",
     "demo": "Kopple einen Wagen von 2 kg bei 6 m/s an einen ruhenden Wagen von 2 kg. Gemeinsam rollen sie mit 3 m/s. An der Abstoßbank gleitet eine Kugel von 2 kg mit 6 m/s nach rechts; ein Sockel von 1 kg muss mit 12 m/s nach links laufen.",
-    "exercise": "Wähle Masse und Anlauftempo für das geforderte gemeinsame Tempo. Stelle anschließend den Rücklauf des Sockels so ein, dass die Schwungsiegel an der zweiten Bank einander aufheben.",
+    "exercise": "Wähle Masse und Anlaufdrift für die geforderte gemeinsame Drift. Stelle anschließend den Rücklauf des Sockels so ein, dass die Schwungsiegel an der zweiten Bank einander aufheben.",
     "hints": [
       "Betrachte beide Wagen gemeinsam. Die ruhende Last trägt vor dem Stoß kein Schwungsiegel.",
       "Die vereinten Wagen teilen sich das ursprüngliche Schwungsiegel; an der Abstoßbank müssen die Pfeile entgegengesetzt sein.",
       "Berechne v = m₁v₁/(m₁+m₂) und v_Sockel = −m_Kugel v_Kugel/m_Sockel. Prüfe beide Werte."
     ],
-    "book": "Die Summe der Impulse bleibt in einem abgeschlossenen System erhalten. Ein vollkommen unelastischer Stoß führt zu gemeinsamer Geschwindigkeit; kinetische Energie bleibt dabei nicht vollständig erhalten. Rückstoß folgt aus derselben Bilanz. Die Lehrbank verdeutlicht Kraftstoß und Ätherischen Impuls, ohne ihre Kampfdaten zu ändern.",
+    "book": "Die Summe der Impulse bleibt in einem abgeschlossenen System erhalten. Ein vollkommen unelastischer Stoß führt zu gemeinsamer Drift; kinetische Energie bleibt dabei nicht vollständig erhalten. Rückstoß folgt aus derselben Bilanz. Die Lehrbank verdeutlicht Kraftstoß und Ätherischen Impuls, ohne ihre Kampfdaten zu ändern.",
     "source": "Fachlicher Bezugsrahmen: klassische Mechanik; genehmigte Forschungszuordnung 46. Externe Fachprüfung ausstehend.",
     "limit": "Eindimensionale reibungsfreie Lehrschienen, keine äußeren Kräfte längs der Bahn. Abstoßbank und Kopplungsbank sind unabhängige Versuche. Kein tatsächlicher Kampfimpuls.",
     "disciplineId": "Mechanica",
@@ -462,7 +462,7 @@ const data={
       ],
       [
         "v",
-        "Temposiegel",
+        "Drift",
         "Geschwindigkeit mit Richtung (m/s)"
       ]
     ]

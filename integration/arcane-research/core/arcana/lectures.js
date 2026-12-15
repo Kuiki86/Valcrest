@@ -14,10 +14,10 @@ const data={
       ],
       [
         "Corvin Hale",
-        "Nun enthülle ich die ganze Reihe. Das Wellenschrittsiegel λ bezeichnet den Abstand benachbarter Wellenberge. Hält das Wandersiegel v, die Ausbreitungsgeschwindigkeit, seinen Wert, so verkürzt ein rascherer Takt den Wellenschritt. Bei zwölf Metern je Sekunde und zwei Schwingungen je Sekunde liegen die Berge sechs Meter auseinander. Zeichnet Zeit und Raum getrennt auf eure Messrollen."
+        "Nun enthülle ich die ganze Reihe. Das Wellenschrittsiegel λ bezeichnet den Abstand benachbarter Wellenberge. Behält die Drift v, die Ausbreitungsgeschwindigkeit, ihren Wert, so verkürzt ein rascherer Takt den Wellenschritt. Bei zwölf Metern je Sekunde und zwei Schwingungen je Sekunde liegen die Berge sechs Meter auseinander. Zeichnet Zeit und Raum getrennt auf eure Messrollen."
       ]
     ],
-    "question": "Die Frequenz verdoppelt sich bei unveränderter Ausbreitungsgeschwindigkeit. Was passiert mit dem Bergabstand?",
+    "question": "Die Frequenz verdoppelt sich bei unveränderter Ausbreitungsdrift. Was passiert mit dem Bergabstand?",
     "choices": [
       "Er verdoppelt sich.",
       "Er halbiert sich.",

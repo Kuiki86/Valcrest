@@ -8,15 +8,15 @@ const data={
       "G-034"
     ],
     "intro": "Hinter den hohen Fenstern des Arkanums liegt Kronstadt noch im blassen Morgenlicht. Im Lehrsaal brennen nur die blauen Kugellampen über einem langen Tisch aus dunklem Eichenholz. Darauf stehen silberne Ringe in einer geraden Reihe, jeder von einer feinen Rune gehalten. Corvin Hale streift mit seinem Stab den ersten Ring. Ein zarter Ton erklingt; nacheinander beginnen die Ringe zu schwingen, und ein Lichtbogen scheint über die Tischplatte zu wandern. Kein Ring verlässt seinen Platz. Der Magister wartet, bis das letzte Leuchten erloschen ist. „Merkt euch dieses Bild. Was ist durch den Saal gewandert, wenn doch jeder Ring an seinem Ort geblieben ist? Heute lernt ihr, den Schritt und den Takt einer Sphärenwelle zu lesen.“",
-    "theory": "Das Umlaufsiegel T misst die Dauer einer vollen Schwingung; das Taktsiegel f zählt volle Schwingungen pro Sekunde. Das Wellenschrittsiegel λ misst den räumlichen Abstand benachbarter Wellenberge. Bei unverändertem Wandersiegel v (Ausbreitungsgeschwindigkeit) gilt λ = v/f. Die Auslenkung einer Rune ist nicht die Geschwindigkeit, mit der sich die Welle ausbreitet.",
+    "theory": "Das Umlaufsiegel T misst die Dauer einer vollen Schwingung; das Taktsiegel f zählt volle Schwingungen pro Sekunde. Das Wellenschrittsiegel λ misst den räumlichen Abstand benachbarter Wellenberge. Bei unveränderter Drift v (Ausbreitungsgeschwindigkeit) gilt λ = v/f. Die Auslenkung einer Rune ist nicht die Drift, mit der sich die Welle ausbreitet.",
     "demo": "Ändere die Frequenz im Übungsversuch und vergleiche die Anzahl der Berge auf der Zeitachse. Bei f = 2 Hz entstehen in einer Sekunde zwei Schwingungen. Bei v = 12 m/s liegen die Wellenberge 6 m auseinander.",
     "exercise": "Stelle im angeleiteten Versuch f = 2 Hz und λ = 6 m ein. Ziel ist eine Welle mit zwei Schwingungen pro Sekunde bei 12 m/s.",
     "hints": [
       "Welche Größe zählt die vollständigen Schwingungen in einer Sekunde?",
       "Die Frequenz ergibt sich aus der Schwingungszahl geteilt durch die Beobachtungszeit.",
-      "Teile die gemessene Schwingungszahl durch die Zeit und anschließend die Geschwindigkeit durch diese Frequenz."
+      "Teile die gemessene Schwingungszahl durch die Zeit und anschließend die Drift durch diese Frequenz."
     ],
-    "book": "Eine Schwingung wiederholt ihren Zustand nach T Sekunden. f = 1/T (Hz); λ = vT = v/f (m). Im Zeitdiagramm ist der Bergabstand T, im Ortsdiagramm λ. Die Lehrwelle hat feste Geschwindigkeit und ist sinusförmig; daraus folgt keine allgemeine Eigenschaft des Äthers. Das Prinzip lässt sich auf Sphärenmagie beziehen; Erkenntnis allein verleiht keinen Zauber.",
+    "book": "Eine Schwingung wiederholt ihren Zustand nach T Sekunden. f = 1/T (Hz); λ = vT = v/f (m). Im Zeitdiagramm ist der Bergabstand T, im Ortsdiagramm λ. Die Lehrwelle hat eine konstante Drift und ist sinusförmig; daraus folgt keine allgemeine Eigenschaft des Äthers. Das Prinzip lässt sich auf Sphärenmagie beziehen; Erkenntnis allein verleiht keinen Zauber.",
     "source": "OpenStax University Physics, Vol. 1, §16.2 Mathematics of Waves.",
     "limit": "Idealisierte harmonische Welle, keine Dämpfung oder Dispersion; 12 m/s ist ein Laborparameter, keine Spielweltkonstante.",
     "disciplineId": "Arcana",
@@ -44,7 +44,7 @@ const data={
       ],
       [
         "v",
-        "Wandersiegel",
+        "Drift",
         "Ausbreitungsgeschwindigkeit (m/s)"
       ]
     ]

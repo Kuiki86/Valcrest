@@ -167,20 +167,20 @@ const data={
       ],
       [
         "Corvin Hale",
-        "Im ersten Augenblick ist das Falltempo null. Jede Sekunde kommt im Lehrmaß ein Tempo von zehn Metern pro Sekunde hinzu. Deshalb gilt v = g·t. Über die gesamte Fallzeit beträgt das mittlere Tempo bei diesem gleichmäßigen Zuwachs die Hälfte des Endtempos. Multipliziert es mit dem Zeitsiegel: s = ½·g·t². Verdoppelt ihr die Zeit, so vervierfacht sich der Fallweg."
+        "Im ersten Augenblick ist die Falldrift null. Jede Sekunde kommt im Lehrmaß eine Drift von zehn Metern pro Sekunde hinzu. Deshalb gilt v = g·t. Über die gesamte Fallzeit beträgt die mittlere Drift bei diesem gleichmäßigen Zuwachs die Hälfte der Enddrift. Multipliziert es mit dem Zeitsiegel: s = ½·g·t². Verdoppelt ihr die Zeit, so vervierfacht sich der Fallweg."
       ],
       [
         "Mutter Wispel",
-        "Die Fangrune soll genau dann hell werden, wenn der Stein ihre Marke erreicht. Wählt nicht bloß ein hohes Tempo, sondern ein Paar aus Zeit und Tempo, das zum Schacht passt. Die Marken bleiben euch als Messrolle erhalten. Wenn eure Rune zu früh oder zu spät antwortet, könnt ihr an ihr ablesen, warum."
+        "Die Fangrune soll genau dann hell werden, wenn der Stein ihre Marke erreicht. Wählt nicht bloß eine hohe Drift, sondern ein Paar aus Zeit und Drift, das zum Schacht passt. Die Marken bleiben euch als Messrolle erhalten. Wenn eure Rune zu früh oder zu spät antwortet, könnt ihr an ihr ablesen, warum."
       ]
     ]
   },
   "MEC-008": {
     "method": "Zwei Bewegungsanteile trennen – Spur vergleichen – alternative Lösungen begründen",
-    "question": "Am höchsten Punkt seiner freien Bahn hat das Korn noch ein Seitentempo. Was gilt für sein senkrechtes Tempo?",
+    "question": "Am höchsten Punkt seiner freien Bahn hat das Korn noch eine Seitendrift. Was gilt für seine senkrechte Drift?",
     "choices": [
       "Es ist dort null.",
-      "Es ist gleich dem Seitentempo.",
+      "Es ist gleich der Seitendrift.",
       "Es ist dort am größten."
     ],
     "correct": 0,
@@ -188,15 +188,15 @@ const data={
     "paragraphs": [
       [
         "Mutter Wispel",
-        "Seht den goldenen Faden. Das Korn wandert seitwärts immer gleich schnell, solange keine weitere Rune an ihm zieht. Sein Aufstieg erzählt eine andere Geschichte: Die Erde nimmt ihm nach und nach das Aufwärtstempo, bis es sich umkehrt. Am Scheitelpunkt ruht es nicht; es wandert weiterhin zur Seite."
+        "Seht den goldenen Faden. Das Korn wandert seitwärts immer gleich schnell, solange keine weitere Rune an ihm zieht. Sein Aufstieg erzählt eine andere Geschichte: Die Erde nimmt ihm nach und nach die Aufwärtsdrift, bis es sich umkehrt. Am Scheitelpunkt ruht es nicht; es wandert weiterhin zur Seite."
       ],
       [
         "Corvin Hale",
-        "Beide Bewegungen teilen dasselbe Zeitsiegel. Für die Seite genügt x=vₓ·t. Für die Höhe schreibt ihr y=y₀+vᵧ·t−½·g·t². Addiert die Ursprungshöhe und den anfänglichen Aufstieg; zieht dann den Fallweg ab. Eine Umlenkung zu Beginn ändert das Anfangstempo, nicht automatisch das Gesetz der anschließenden Bahn."
+        "Beide Bewegungen teilen dasselbe Zeitsiegel. Für die Seite genügt x=vₓ·t. Für die Höhe schreibt ihr y=y₀+vᵧ·t−½·g·t². Addiert die Ursprungshöhe und den anfänglichen Aufstieg; zieht dann den Fallweg ab. Eine Umlenkung zu Beginn ändert die Anfangsdrift, nicht automatisch das Gesetz der anschließenden Bahn."
       ],
       [
         "Mutter Wispel",
-        "Ich habe den Ring nicht auf eine einzige Spur festgelegt. Vielleicht erreicht ihn ein Korn schneller und mit weniger Aufwärtstempo, vielleicht führt ein höherer Bogen zum selben Ort. Probiert beide Möglichkeiten. Wichtig ist, dass das Korn noch im freien Flug ist und die Öffnung wirklich durchquert. Lasst die Messrolle entscheiden, nicht die Schönheit des Bogens."
+        "Ich habe den Ring nicht auf eine einzige Spur festgelegt. Vielleicht erreicht ihn ein Korn schneller und mit weniger Aufwärtsdrift, vielleicht führt ein höherer Bogen zum selben Ort. Probiert beide Möglichkeiten. Wichtig ist, dass das Korn noch im freien Flug ist und die Öffnung wirklich durchquert. Lasst die Messrolle entscheiden, nicht die Schönheit des Bogens."
       ]
     ]
   },
@@ -219,7 +219,7 @@ const data={
     "question": "Zwei Wagen rasten zusammen. Welche Größe bleibt auf der abgeschlossenen Bahn stets erhalten?",
     "choices": [
       "Die Summe der gerichteten Schwungsiegel.",
-      "Die Geschwindigkeit jedes einzelnen Wagens.",
+      "Die Drift jedes einzelnen Wagens.",
       "Die gesamte Bewegungsenergie."
     ],
     "correct": 0,
