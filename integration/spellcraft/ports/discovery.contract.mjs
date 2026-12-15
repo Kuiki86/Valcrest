@@ -651,12 +651,13 @@ test('T1a local slot port: actual native D04 ledger, no second store, reload and
 
 if(process.argv[3])test('T1c local workshop: three reference trials, actual native ledger, reload, abort, no duplicate impact',async()=>{
  const {createLocalWorkshop}=await import('./local-workshop.js');
+ const {createNativeWorkshopImpact}=await import('./native-workshop-impact.js');
  const {projectCatalog}=await import('./research-source.js');
  const {designSnapshot}=await import('./research-index.js');
  const d={...await load('research-launch'),...await load('research-completion')};
  const harness=(await import(pathToFileURL(resolve(process.argv[3],'tests/helpers/host.cjs')))).default;
  const copy=x=>structuredClone(x);
- const names=['newGame','persistInit','persistValid','tx','gainXP','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+ const names=['newGame','persistInit','persistValid','tx','gainXP','payCost','hasMats','addMat','MATS','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
  function open(storage){
   const g=harness.load(names,{storage});
   g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
@@ -668,7 +669,7 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   ['ELE-006','hexblitz','hex','nodeRead',3,1]
  ]){
   const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
-  let g=open(storage),s=g.S();s.combat=null;s.spellcraft={revision:0};s.hero.mana=20;
+  let g=open(storage),s=g.S();s.combat=null;s.spellcraft={revision:0};s.hero.mana=20;s.hero.mats.staub=3;
   const runId=s.persist.run_id,stamp={ownerId:'hero',discoveryId:'trial',discoveryRevision:3,catalogRevision:c.revision};
   const context={...stamp,verified:true,runId,saveRevision:s.persist.revision,epoch:1,mode:'world',hostReady:true};
   const installation={...context,designRevision:designSnapshot().revision,installationRevision:'i1',trials:[{taskId,trial,verified:true}]};
@@ -679,21 +680,24 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   const assignment={...stamp,verified:true,planId:'P1',researchCatalogRevision:catalogue.revision,complete:true,tasks:[
    {assignmentId:'A1',taskId,mentorId,learningGoal,effectId,required:true,purpose:'principle',researchRevision:8}]};
   const access={...stamp,verified:true,researchCatalogRevision:catalogue.revision,visibleMentorIds:[mentorId],reachableMentorIds:[mentorId],visibleTaskIds:[taskId],availableTaskIds:[taskId]};
-  let impacts=0,stale=false,fail=false;
+  let impacts=0,stale=false,fail=false,ruleMode='valid';
+  const nativeImpact=createNativeWorkshopImpact({
+   openIsolated:base=>adopt(open(),base),
+   readRule:(_base,o,kind)=>{
+    if(fail)throw Error('host resources unavailable');
+    // Explicit fixture-only policy. Native game writers apply it, not test arithmetic.
+    return {verified:ruleMode!=='missing',kind,actorId:o.actorId,runId:o.runId,requestId:o.requestId,
+     taskId:o.taskId,expectedSaveRevision:o.expectedSaveRevision,
+     mana:kind==='launch'?(ruleMode==='insufficient'?200:2):0,
+     materials:kind==='launch'?{[ruleMode==='unknown-material'?'unknown-material':'staub']:1}:{},
+     xp:kind==='complete-success'?3:ruleMode==='illegal-xp'?3:0};
+   }});
   const mk=()=>createLocalWorkshop({game:{...g,save:g.saveOriginal},discovery:d,authenticate:async actorId=>({actorId}),
    readContext:async(base,a,q)=>({context:{...context,saveRevision:base.persist.revision},state,registry:local,assignment,access}),
    readInstallation:async()=>installation,
    allocateTrial:async(b,t)=>{if(stale)g.U().slot=2;return {verified:true,taskId:b.taskId,trial:t,researchCatalogRevision:b.researchCatalogRevision,stage:0,seed:9};},
    stageImpact:(base,o,kind)=>{
-    if(fail)throw Error('host resources unavailable');
-    impacts++;
-    // Fixture-only costs and awards, not a new game balance rule. Actual
-    // gainXP runs in the isolated native host; commit copies only hero/inv.
-    const n=adopt(open(),base),h=n.S().hero;
-    if(kind==='launch'){A.ok(h.mana>=2);h.mana-=2;}
-    if(kind==='complete-success')n.gainXP(3,[]);
-    return {verified:true,kind,runId:o.runId,requestId:o.requestId,expectedRevision:base.persist.revision,hero:h,inv:n.S().inv,
-     costApplied:kind==='launch',rewardApplied:kind==='complete-success'};
+    const staged=nativeImpact(base,o,kind);impacts++;return staged;
    }});
   g.U().slot=1;storage.setItem(g.lkey(1),JSON.stringify(s));g.vcSaveBaseline(g.lkey(1),true);
   const launch={requestId:'launch1',discoveryId:'trial',planId:'P1',assignmentId:'A1',expectedSaveRevision:s.persist.revision,expectedRunId:runId};
@@ -701,9 +705,13 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   A.equal(impacts,0);
   fail=true;await A.rejects(mk().launch('hero',launch),/host resources unavailable/);fail=false;
   A.equal(s.hero.mana,20);A.equal(s.persist.revision,launch.expectedSaveRevision);
+  for(const [mode,error] of [['missing',/WORKSHOP_NATIVE_RULE/],['insufficient',/WORKSHOP_NATIVE_RESOURCES/],['unknown-material',/WORKSHOP_NATIVE_MATERIAL/],['illegal-xp',/WORKSHOP_NATIVE_RULE/]]){
+   const before=copy(s);ruleMode=mode;await A.rejects(mk().launch('hero',launch),error);A.deepEqual(s,before);A.equal(impacts,0);
+  }
+  ruleMode='valid';
   const first=await mk().launch('hero',launch);
-  A.equal(s.hero.mana,18);A.equal(impacts,1);
-  A.deepEqual(await mk().launch('hero',launch),first);A.equal(impacts,1);
+  A.equal(s.hero.mana,18);A.equal(s.hero.mats.staub,2);A.equal(impacts,1);
+  A.deepEqual(await mk().launch('hero',launch),first);A.equal(impacts,1);A.equal(s.hero.mats.staub,2);
   const bad={requestId:'wrong1',attemptId:first.attemptId,expectedRunId:runId,expectedSaveRevision:s.persist.revision,answer:wrong};
   const xp=s.hero.xp;
   A.equal((await mk().complete('hero',bad)).success,false);A.equal(s.hero.xp,xp);
@@ -713,7 +721,7 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   const passed=await mk().complete('hero',good);A.equal(passed.success,true);A.equal(s.hero.xp,xp+3);A.equal(impacts,3);
   await g.flush();
   const persisted=JSON.parse(await g.loadSave(1));A.equal(persisted.hero.xp,xp+3);
-  A.equal(persisted.spellcraft.workshop.attempts[first.attemptId].status,'completed');
+  A.equal(persisted.spellcraft.workshop.attempts[first.attemptId].status,'completed');A.equal(persisted.hero.mats.staub,2);
   g=adopt(open(storage),persisted);s=g.S();g.U().slot=1;g.vcSaveBaseline(g.lkey(1),true);
   A.deepEqual(await mk().complete('hero',good),{...passed,replayed:true});
   await A.rejects(mk().complete('hero',{...good,answer:wrong}),/WORKSHOP_REQUEST_REUSED/);
@@ -728,7 +736,7 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   const r=await mk().abort('hero',abort);A.equal(r.status,'aborted');A.equal(s.hero.xp,xp+3);
   A.equal((await mk().abort('hero',abort)).replayed,true);
   await A.rejects(mk().complete('hero',{...good,attemptId:second.attemptId,requestId:'afterAbort',expectedSaveRevision:s.persist.revision}),/ATTEMPT_BINDING/);
-  A.equal(impacts,5);A.equal(s.persist.ledger.length,5);
+  A.equal(impacts,5);A.equal(s.persist.ledger.length,5);A.equal(s.hero.mats.staub,1);
  }
 });
 
