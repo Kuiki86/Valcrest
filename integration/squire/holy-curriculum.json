@@ -1,0 +1,370 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "sourceRegistryVersion": "1.7.15",
+  "entries": [
+    {
+      "id": "holy-01",
+      "name": "Geweihte Klinge",
+      "registryRefs": [
+        "segensklinge"
+      ],
+      "conceptRefs": [
+        "KPJ-01"
+      ],
+      "route": "reuse",
+      "subject": "Theologie",
+      "lesson": "Segen und Verantwortung",
+      "mechanic": "Beschichtung der vorhandenen Waffe mit Licht; keine zusätzliche manifestierte Waffe.",
+      "visual": "Goldene Lichtader entlang der Schneide",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-02",
+      "name": "Heiliger Schmetterschlag",
+      "registryRefs": [
+        "segensklinge",
+        "kraftstoss"
+      ],
+      "conceptRefs": [
+        "KPJ-02"
+      ],
+      "route": "recipe-proposal",
+      "subject": "Tapferkeit",
+      "lesson": "Mut ohne Tollkühnheit",
+      "mechanic": "Bestätigter Nahkampftreffer als Grundlage; Licht und Impuls nur über vorhandene Treffer- und Reaktionslogik.",
+      "visual": "Goldener Fächer am Trefferpunkt",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-03",
+      "name": "Aura des Mutes",
+      "registryRefs": [
+        "pair:019:verwirrung"
+      ],
+      "conceptRefs": [
+        "KPJ-03"
+      ],
+      "route": "variant-proposal",
+      "subject": "Tapferkeit",
+      "lesson": "Furcht und Verantwortung",
+      "mechanic": "Gruppenprojektion aus Segen der Entschlossenheit prüfen; keine pauschale Angstimmunität.",
+      "visual": "Warmer goldener Puls",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-04",
+      "name": "Aura des Schutzes",
+      "registryRefs": [
+        "pair:arkanschild:heiligeslicht"
+      ],
+      "conceptRefs": [
+        "KPJ-04"
+      ],
+      "route": "variant-proposal",
+      "subject": "Opferbereitschaft",
+      "lesson": "Schutz anderer",
+      "mechanic": "Gruppenschutz von persönlichem Sonnenschild trennen; kein neuer Schildpool beim Wiedereintritt.",
+      "visual": "Überlappende goldene Schildbögen",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-05",
+      "name": "Aura der Läuterung",
+      "registryRefs": [
+        "pair:004:019"
+      ],
+      "conceptRefs": [
+        "KPJ-05"
+      ],
+      "route": "reuse",
+      "subject": "Barmherzigkeit",
+      "lesson": "Läuterung",
+      "mechanic": "Bereits katalogisierte Fusion; Statusresistenz und Fluchentfernung getrennt halten.",
+      "visual": "Weißgoldene Wellen",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-06",
+      "name": "Aura der Vergeltung",
+      "registryRefs": [
+        "pair:arkanschild:segensklinge"
+      ],
+      "conceptRefs": [
+        "KPJ-06"
+      ],
+      "route": "reuse",
+      "subject": "Gerechtigkeit",
+      "lesson": "Verhältnismäßige Abwehr",
+      "mechanic": "Bereits katalogisierte Reaktion; bestätigter feindlicher Treffer, keine rekursive Vergeltung.",
+      "visual": "Goldener Rückstrahl zum Angreifer",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-07",
+      "name": "Aura der Erneuerung",
+      "registryRefs": [
+        "pair:019:natur_heilung"
+      ],
+      "conceptRefs": [
+        "KPJ-07"
+      ],
+      "route": "variant-proposal",
+      "subject": "Barmherzigkeit",
+      "lesson": "Hilfe und Grenzen",
+      "mechanic": "Gruppenprojektion des bestehenden Segens prüfen; keine Mehrfachheilung durch Eintrittswechsel.",
+      "visual": "Grüngoldene Bodenringe",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-08",
+      "name": "Geweihter Boden",
+      "registryRefs": [
+        "heiligeslicht",
+        "runenwall"
+      ],
+      "conceptRefs": [
+        "KPJ-08"
+      ],
+      "route": "recipe-proposal",
+      "subject": "Liturgie",
+      "lesson": "Schutz und Raum",
+      "mechanic": "Stationäre Zone über vorhandene Flächenmechanik; Speziesfilter und Wirkung pro Runde noch offen.",
+      "visual": "Goldene Bodenrunen",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-09",
+      "name": "Letztes Aufgebot",
+      "registryRefs": [
+        "019",
+        "012"
+      ],
+      "conceptRefs": [
+        "KPJ-09"
+      ],
+      "route": "recipe-proposal",
+      "subject": "Standhaftigkeit",
+      "lesson": "Die Pflicht im Sturm",
+      "mechanic": "Defensiver Effekt bei niedriger Lebensenergie; keine automatische Heilung oder Schwellenwiederholung.",
+      "visual": "Weißgoldener Körperumriss",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-10",
+      "name": "Lichturteil",
+      "registryRefs": [
+        "heiligeslicht",
+        "jaegermal"
+      ],
+      "conceptRefs": [
+        "KPJ-10"
+      ],
+      "route": "recipe-proposal",
+      "subject": "Gerechtigkeit",
+      "lesson": "Das gerechte Schwert",
+      "mechanic": "Gezielter heiliger Angriff mit Markierung; Treffer- und Schadensregel offen.",
+      "visual": "Senkrechter goldener Impuls",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-11",
+      "name": "Heiliges Licht",
+      "registryRefs": [
+        "heiligeslicht"
+      ],
+      "conceptRefs": [],
+      "route": "reuse",
+      "subject": "Theologie",
+      "lesson": "Licht und Glaube",
+      "mechanic": "Vorhandenen Heilungskern erhalten; keine neue Grundmagie.",
+      "visual": "Weißgoldener Lichtschein",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-12",
+      "name": "Segen der Vitalität",
+      "registryRefs": [
+        "019"
+      ],
+      "conceptRefs": [],
+      "route": "reuse",
+      "subject": "Seelenkunde",
+      "lesson": "Körper und Seele",
+      "mechanic": "Vorhandenen Konzeptkern erhalten, keine neue Grundmagie.",
+      "visual": "Warmer goldgrüner Schein",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-13",
+      "name": "Gezielter Bann",
+      "registryRefs": [
+        "pair:004:ERK-01"
+      ],
+      "conceptRefs": [],
+      "route": "reuse",
+      "subject": "Ritualkunde",
+      "lesson": "Diagnose vor Eingriff",
+      "mechanic": "Bestehenden Bann nutzen; nicht mit flächiger Nullzone gleichsetzen.",
+      "visual": "Silberner Runenzerfall",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-14",
+      "name": "Fluchbrechung",
+      "registryRefs": [
+        "pair:004:heiligeslicht"
+      ],
+      "conceptRefs": [],
+      "route": "reuse",
+      "subject": "Ritualkunde",
+      "lesson": "Flüche erkennen",
+      "mechanic": "Bestehende Fusion nutzen; Fluchauflösung nur nach bestätigter Regel.",
+      "visual": "Aufbrechendes violettes Siegel",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-15",
+      "name": "Heilritual",
+      "registryRefs": [
+        "pair:heiligeslicht:natur_heilung"
+      ],
+      "conceptRefs": [],
+      "route": "reuse",
+      "subject": "Liturgie",
+      "lesson": "Gebet und Segen",
+      "mechanic": "Bestehende Fusion; Ritualabschluss und Heilung getrennt prüfen.",
+      "visual": "Lichtkreis mit grünen Fäden",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-16",
+      "name": "Sonnenschild",
+      "registryRefs": [
+        "pair:arkanschild:heiligeslicht"
+      ],
+      "conceptRefs": [],
+      "route": "reuse",
+      "subject": "Liturgie",
+      "lesson": "Persönlicher Schutz",
+      "mechanic": "Bestehende persönliche Schildfusion; nicht als Gruppenaura ausgeben.",
+      "visual": "Goldene Schildscheibe",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-17",
+      "name": "Totenweihe",
+      "registryRefs": [
+        "pair:009:heiligeslicht"
+      ],
+      "conceptRefs": [],
+      "route": "reuse",
+      "subject": "Untotenkunde",
+      "lesson": "Schutz der Totenruhe",
+      "mechanic": "Bestehende Fusion zur Leichenversiegelung berücksichtigen; keine neue Wiedererweckungslogik.",
+      "visual": "Goldenes Siegel am Leichnam",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-18",
+      "name": "Totenbann",
+      "registryRefs": [
+        "pair:009:todesgriff"
+      ],
+      "conceptRefs": [],
+      "route": "reuse",
+      "subject": "Untotenkunde",
+      "lesson": "Bindung und Bann",
+      "mechanic": "Bestehende Fusion getrennt von Totenweihe und Exorzismus führen.",
+      "visual": "Dunkles Siegel mit Lichtsaum",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-19",
+      "name": "Heiliges Feuer",
+      "registryRefs": [
+        "heiligfeuer"
+      ],
+      "conceptRefs": [],
+      "route": "reuse",
+      "subject": "Theologie",
+      "lesson": "Licht und Flamme",
+      "mechanic": "Bestehende Elementfusion verwenden; keine zusätzliche Verbrennungsregel erfinden.",
+      "visual": "Goldweiße Flamme",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-20",
+      "name": "Wasserweihe",
+      "registryRefs": [
+        "heiligeslicht",
+        "pair:heiligeslicht:natur_heilung"
+      ],
+      "conceptRefs": [],
+      "route": "ritual-proposal",
+      "subject": "Ritualkunde",
+      "lesson": "Wasserweihe",
+      "mechanic": "Wasser als Spielgegenstand weihen; bestätigter Untotentreffer verursacht Verbrennung und Säureschaden gemäß Nutzerauftrag. Säureschaden-Port und Verbrauch noch offen.",
+      "visual": "Goldene Tropfen, Dampf am Untoten",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    },
+    {
+      "id": "holy-21",
+      "name": "Exorzismus",
+      "registryRefs": [
+        "pair:004:ERK-01",
+        "pair:004:heiligeslicht",
+        "pair:009:todesgriff"
+      ],
+      "conceptRefs": [],
+      "route": "ritual-proposal",
+      "subject": "Dämonologie",
+      "lesson": "Besessenheit und Austreibung",
+      "mechanic": "Bestätigte magische Fremdbindung untersuchen, Wirt schützen, Bindung gezielt lösen; keine pauschale Vernichtung oder automatische Heilung.",
+      "visual": "Weißgoldene Bannrunen und gelöste Schattenfäden",
+      "status": "draft",
+      "executionReady": false,
+      "grants": []
+    }
+  ]
+}
