@@ -343,6 +343,41 @@ function rc11ScoutRecords(){return globalThis.VC_RC11?.scoutSpiderRecords(S.loc,
 function rc11MapPlaces(list){
  return [...new Set((Array.isArray(list)?list:[]).filter(k=>typeof k==='string'&&Object.hasOwn(DIST,k)))];
 }
+function rc39Room(){
+ const name=S.scene?.ort;
+ if(S.scene?.loc!==S.loc||!Object.hasOwn(DIST,S.loc)||typeof name!=='string'||!name.trim())return null;
+ return {loc:S.loc,name:name.trim().slice(0,90).normalize('NFC').toLocaleLowerCase('de')};
+}
+function rc39Rooms(rows){
+ return (Array.isArray(rows)?rows:[]).slice(-256).filter(r=>r&&Object.hasOwn(DIST,r.loc)&&typeof r.name==='string'&&r.name.trim());
+}
+function rc39RecordRoom(){
+ const room=rc39Room();
+ if(!room||S.combat||U.sim||S.rc11Narrative?.vision)return;
+ for(const it of S.inv.items){
+  if(it.def==='IX-H07'){
+   const r=S.rc11Narrative?.routes?.[it.uid];
+   if(!r||r.paused||rc11RoutePath(it.uid).at(-1)!==room.loc)continue;
+   const rooms=rc39Rooms(r.rooms),last=rooms.at(-1);
+   if(last?.loc===room.loc&&last.name===room.name)continue;
+   if(!it.placed||rooms.length>=256)r.paused=true;
+   else r.rooms=[...rooms,room];
+  }else if(it.placed&&it.def==='IX-H04'){
+   const n=S.rc11Narrative??={observations:[]};
+   const rooms=rc39Rooms(n.rooms);
+   if(!rooms.some(r=>r.loc===room.loc&&r.name===room.name))n.rooms=[...rooms.slice(-255),room];
+  }
+ }
+}
+function rc39RoomList(rows,warn){
+ const rooms=rc39Rooms(rows);
+ if(!rooms.length)return '';
+ const locks=warn?rc11MapDoors(S.worldDoors,rc11MapPlaces(rooms.map(r=>r.loc))).filter(d=>d.status==='verschlossen').map(d=>JSON.parse(d.id)):[];
+ return '<details><summary>Besuchte Orte ('+rooms.length+')</summary><ol>'+rooms.map(r=>{
+  const doors=locks.filter(([loc,name])=>loc===r.loc&&name===r.name).map(d=>esc(d[2]));
+  return '<li>'+esc(DIST[r.loc].n)+' · '+esc(r.name)+(doors.length?' · Zuletzt verschlossen: '+doors.join(', '):'')+'</li>';
+ }).join('')+'</ol></details>';
+}
 // IX-H07. Nur zusammenhängende, mit dem jeweiligen Faden begangene Bezirkswechsel.
 function rc11RoutePath(uid){
  const path=S.rc11Narrative?.routes?.[uid]?.path;
@@ -357,7 +392,7 @@ function rc11RouteStart(uid){
   const n=S.rc11Narrative??={observations:[]};
   const routes=n.routes??={};
   if(typeof routes!=='object'||Array.isArray(routes))return;
-  routes[uid]={path:[S.loc],day:S.day,min:S.min};
+  routes[uid]={path:[S.loc],day:S.day,min:S.min,rooms:[rc39Room()].filter(Boolean)};
   H().mana-=2;
  });
  if(res.status==='ok'){closeModal();save();render();toast('Wegaufzeichnung begonnen.')}
@@ -379,6 +414,7 @@ function rc11RoutePanel(it){
  const path=rc11RoutePath(it.uid);
  const paused=path.length&&(!it.placed||path.at(-1)!==S.loc||S.rc11Narrative.routes[it.uid].paused);
  return (path.length?'<p>Aufgezeichneter Weg'+(paused?' (unterbrochen)':'')+': '+path.map(k=>esc(DIST[k].n)).join(' → ')+'</p>':'')+
+  (path.length?rc39RoomList(S.rc11Narrative.routes[it.uid].rooms,true):'')+
   (it.placed&&!S.combat&&!S.pending?'<button data-a="rc11RouteStart" data-u="'+esc(it.uid)+'">'+
    (path.length?'Weg ersetzen':'Start markieren')+' (2 Mana)</button>':'');
 }
@@ -418,7 +454,9 @@ function rc11MapCopy(uid){
   const maps=n.maps??={};
   if(typeof maps!=='object'||Array.isArray(maps))return;
   const places=rc11MapPlaces([...rc11MapPlaces(n.visited),S.loc]);
-  maps[uid]={places,doors:rc11MapDoors(S.worldDoors,places),day:S.day,min:S.min};
+  const rooms=rc39Rooms(n.rooms).filter(r=>places.includes(r.loc)),current=rc39Room();
+  if(current&&!rooms.some(r=>r.loc===current.loc&&r.name===current.name))rooms.push(current);
+  maps[uid]={places,rooms:rooms.slice(-256),doors:rc11MapDoors(S.worldDoors,places),day:S.day,min:S.min};
  });
  if(result.status==='ok'){closeModal();save();render();toast('Erkundete Bezirke auf Pergament übertragen.')}
 }
@@ -432,7 +470,7 @@ function rc11MapPanel(it){
  }).join('');
  const copy=it.placed&&!S.combat&&!S.pending?'<button data-a="rc11MapCopy" data-u="'+esc(it.uid)+'">Pergament aktualisieren</button>':'';
  return (places.length?'<h3>Pergament · Tag '+esc(String(map.day))+'</h3><p>'+places.map(k=>esc(DIST[k].n)).join(' · ')+'</p>'+
-  (list?'<details><summary>Beobachtete Türen</summary><ul>'+list+'</ul></details>':''):'')+copy;
+  rc39RoomList(map.rooms,false)+(list?'<details><summary>Beobachtete Türen</summary><ul>'+list+'</ul></details>':''):'')+copy;
 }
 function rc11ScoutOptions(uid){const rc=globalThis.VC_RC11;if(!rc||S.combat)return [];return rc11ScoutRecords().filter(t=>rc.scoutSpiderPlan(S.inv.items.filter(i=>i.uid===uid),t,{inCombat:false})).map(t=>({id:t.id,name:t.name}));}
 function rc11ScoutAttempt(uid,id,req,rev){const rc=globalThis.VC_RC11;if(!rc||S.combat||typeof req!=='string'||!req||!Number.isInteger(rev))return null;const t=rc11ScoutRecords().find(t=>t.id===id),p=rc.scoutSpiderPlan(S.inv.items.filter(i=>i.uid===uid),t,{inCombat:false});if(!p||S.inv.items.filter(i=>i.uid===uid).length!==1)return null;const out=tx('rc11-a21:'+req,{uid,id,rev},()=>{const roll=check('Heimlichkeit','GES',p.dc);const chosen=S.inv.items.filter(i=>i.uid===uid);const x=rc.scoutSpiderCommit(chosen,t,{inCombat:false},{uid,targetId:id,dc:p.dc,ok:roll.ok});if(!x)throw Error('A21 validation');S.inv.items=S.inv.items.map(i=>i.uid===uid?x.items[0]:i);S.log.push({who:'sys',text:'Späherspinne: '+(x.result.detected?'entdeckt':'Erkundung gelungen')+(x.result.damaged?' · beschädigt':'')});return {...x.result,probe:roll.txt};},{rev});if(out.status==='ok')save();return out;}
@@ -874,6 +912,7 @@ function applyEffects(j,e,a){const N=globalThis.ValcrestCombatNarration;const fi
  if(Array.isArray(j.boni))for(const b of j.boni.slice(0,3)){if(!b)continue;const k=SK[b.ziel]?b.ziel:ST.includes(b.ziel)?b.ziel:null;const v=clamp(Math.round(num(b.wert)),-3,3);if(k&&v){S.boni=S.boni||[];S.boni.push({k,v,d:b.dauer==='tag'?'tag':'probe'});ch.push([(v>0?'Bonus ':'Malus ')+k+' '+sg(v)+(b.dauer==='tag'?' (heute)':' (nächste Probe)'),v>0])}}
  if(j.lore&&j.lore.title&&j.lore.text){S.lore=S.lore||[];S.lore.push({t:String(j.lore.title).slice(0,80),x:String(j.lore.text).slice(0,600),d:S.day});S.lore=S.lore.slice(-40);ch.push(['Wissen: '+String(j.lore.title).slice(0,50),1])}
  try{bisherApply(j)}catch(_){}
+ if(j.szene&&!e.warn)rc39RecordRoom();
  rc39Observe();rc11DecisionCapture(a,e);
  if(j.memory)S.memory.push(`Tag ${S.day}: `+String(j.memory).slice(0,220));
  const xp=clamp(Math.round(num(j.xp)),0,60);if(xp)gainXP(xp,ch);
