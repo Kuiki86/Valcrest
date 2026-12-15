@@ -550,7 +550,10 @@ function observeArenaEffect(before,after,location,{kind,amount,scope=null,reques
  }
  if(idx>=0)groups.splice(idx,1);
  if(parts.some(p=>p.tag))groups.push({location:clone(location),parts,current:now});
- const guards=retainGuards(arenaGuards(c),n);
+ // Single-zone observation does not attest the complete native reaction.
+ // A physical fire change can include an unobserved wind descendant.
+ const changed=!same(physicalFireSignature(c),physicalFireSignature(n));
+ const guards=retainGuards(arenaGuards(c).map(g=>changed&&g.kind==='fire'?withoutFrontier(g):g),n);
  const staged=clone(after);staged[slot].spellcraftArena=groups;staged[slot].spellcraftArenaGuards=guards;all(staged);
  n.spellcraftArena=clone(groups);n.spellcraftArenaGuards=clone(guards);return clone(tag);
 }
@@ -610,7 +613,16 @@ function observeArenaWeather(before,after,kind,{slot='combat'}={}){
   }
  }
  const next=[...objects,...[...out.values()].filter(g=>g.parts.some(p=>p.tag))];
- const guards=retainGuards(arenaGuards(c),n);
+ const guards=retainGuards(arenaGuards(c).map(g=>{
+  if(kind!=='drift'||g.kind!=='fire'||g.frontier===undefined)return g;
+  return {...g,frontier:g.frontier.map(l=>{
+   if(l.kind!=='zone'||l.type!=='smoke')return l;
+   const z=a.zones.find(z=>z.type===l.type&&z.x===l.x&&z.y===l.y);
+   ok(z,'NATIVE_ARENA_GUARD_UNOBSERVED');
+   const one=W.drift({...clone(a),zones:[clone(z)]},a.weather);
+   ok(one.zones.length===1,'NATIVE_WEATHER_RESULT');return zoneLoc(one.zones[0]);
+  })};
+ }),n);
  const staged=clone(after);staged[slot].spellcraftArena=next;staged[slot].spellcraftArenaGuards=guards;
  all(staged);
  n.spellcraftArena=clone(next);n.spellcraftArenaGuards=clone(guards);return next.map(g=>clone(g.location));
@@ -626,8 +638,12 @@ function arenaGuards(c){
 function guardActive(c,g){
  const a=c?.g?.combat2;
  ok(a&&Array.isArray(a.objects)&&Array.isArray(a.zones),'NATIVE_ARENA_SHAPE');
- if(g.kind==='fire')return a.objects.some(o=>o.state==='burning'&&o.hp!==0)||
-  a.zones.some(z=>['fire','smoke'].includes(z.type)&&z.duration>0);
+ if(g.kind==='fire'){
+  if(g.frontier!==undefined)return activeFireLocations(c,g.frontier).length>0;
+  // Old saves had only an arena-wide witness. Do not narrow it retroactively.
+  return a.objects.some(o=>o.state==='burning'&&o.hp!==0)||
+   a.zones.some(z=>['fire','smoke'].includes(z.type)&&z.duration>0);
+ }
  ok(g.kind==='thaw'&&int(g.x)&&int(g.y),'NATIVE_ARENA_GUARD_SHAPE');
  return a.zones.some(z=>z.type==='wet'&&z.x===g.x&&z.y===g.y&&z.duration>0);
 }
@@ -636,16 +652,55 @@ function guardTag(source,kind,x,y){
  const t={...scopeOf(source),runId:source.runId,requestId:hash(['arena-guard',field]).slice(0,48),store:'arenaGuard',field,ordinal:0};
  t.instanceId=instanceId(t,t.store);return t;
 }
-function addArenaGuard(rows,c,source,kind,l={}){
- const t=guardTag(source,kind,l.x,l.y),g={tag:t,kind,...(kind==='thaw'?{x:l.x,y:l.y}:{})};
- if(guardActive(c,g)&&!rows.some(r=>r.tag.instanceId===t.instanceId))rows.push(g);
+// A frontier is evidence of possible dependency, not ownership or permission
+// to extinguish. Track physical instances and typed zones.
+function withoutFrontier(g){const {frontier,...legacy}=g;return legacy;}
+function physicalFireSignature(c){
+ const a=c.g.combat2;
+ return {objects:a.objects.filter(o=>o.state==='burning'&&o.hp!==0),
+  zones:a.zones.filter(z=>['fire','smoke'].includes(z.type)&&z.duration>0)};
 }
-function retainGuards(old,c){return clone(old).filter(g=>guardActive(c,g));}
+function activeFireLocations(c,locations){
+ ok(Array.isArray(locations),'NATIVE_ARENA_GUARD_SHAPE');
+ const a=c.g.combat2,out=new Map();
+ for(const l of locations){
+  const k=arenaKey(l);
+  ok(l.kind==='object'||['fire','smoke'].includes(l.type),'NATIVE_ARENA_GUARD_SHAPE');
+  const active=l.kind==='object'?a.objects.some(o=>o.instanceId===l.id&&o.state==='burning'&&o.hp!==0):
+   a.zones.some(z=>z.type===l.type&&z.x===l.x&&z.y===l.y&&z.duration>0);
+  if(active)out.set(k,clone(l));
+ }
+ return [...out.values()];
+}
+function fireLocationsAt(c,p){
+ const a=c.g.combat2,at=q=>q.x===p.x&&q.y===p.y;
+ return activeFireLocations(c,[
+  ...a.objects.filter(o=>at(o)&&o.state==='burning'&&o.hp!==0).map(o=>({kind:'object',id:o.instanceId})),
+  ...a.zones.filter(z=>at(z)&&['fire','smoke'].includes(z.type)&&z.duration>0).map(z=>({kind:'zone',type:z.type,x:z.x,y:z.y}))
+ ]);
+}
+function addArenaGuard(rows,c,source,kind,l={},frontier){
+ const t=guardTag(source,kind,l.x,l.y),g={tag:t,kind,...(kind==='thaw'?{x:l.x,y:l.y}:{})};
+ if(kind==='fire'&&frontier!==undefined)g.frontier=activeFireLocations(c,frontier);
+ if(!guardActive(c,g))return;
+ const prev=rows.find(r=>r.tag.instanceId===t.instanceId);
+ if(!prev)rows.push(g);
+ else if(prev.frontier!==undefined){
+  if(g.frontier===undefined)delete prev.frontier;
+  else prev.frontier=activeFireLocations(c,[...prev.frontier,...g.frontier]);
+ }
+}
+function retainGuards(old,c){
+ return clone(old).map(g=>g.kind==='fire'&&g.frontier!==undefined?
+  {...g,frontier:activeFireLocations(c,g.frontier)}:g).filter(g=>guardActive(c,g));
+}
 function validateGuards(c,runId){
  const rows=arenaGuards(c),tags=[];
  for(const g of rows){
   const t=g?.tag;validateTag(t,runId,'arenaGuard');
   ok(t.ordinal===0&&guardActive(c,g),'NATIVE_ARENA_GUARD_UNOBSERVED');
+  if(g.frontier!==undefined)ok(g.kind==='fire'&&Array.isArray(g.frontier)&&g.frontier.length>0&&
+   activeFireLocations(c,g.frontier).length===g.frontier.length,'NATIVE_ARENA_GUARD_SHAPE');
   const tuple=JSON.parse(t.field);
   ok(Array.isArray(tuple)&&tuple.length===4&&tuple[1]===g.kind&&
    (g.kind==='fire'?tuple[2]===null&&tuple[3]===null:tuple[2]===g.x&&tuple[3]===g.y),'NATIVE_ARENA_GUARD_SHAPE');
@@ -662,17 +717,35 @@ function validateGuards(c,runId){
 // target. Other burning objects are neutralized only in the isolated
 // probe (not made intact/ignitable); native terrain, barriers, wetness,
 // seed and weather remain authoritative. Never write probe state back.
-function fireCellContributed(a,l,events,B){
- if(l.type!=='fire')return false;
+function fireCellEvents(a,l,events,B){
  const at=p=>p.x===l.x&&p.y===l.y;
- if(events.some(e=>e.type==='burnTick'&&at(e)))return true;
+ const local=events.filter(e=>e.type==='burnTick'&&at(e));
  const spread=events.filter(e=>e.type==='spread');
- if(!spread.length)return false;
+ if(!spread.length)return local;
  const probe=clone(a);
  probe.objects=probe.objects.map(o=>o.state==='burning'&&!at(o)?{...o,state:'heated'}:o);
  probe.zones=probe.zones.filter(z=>z.type!=='fire'||at(z));
- const observed=new Set(spread.map(e=>JSON.stringify([e.x,e.y,e.objectId])));
- return B.tick(probe).events.some(e=>e.type==='spread'&&observed.has(JSON.stringify([e.x,e.y,e.objectId])));
+ const eventKey=e=>JSON.stringify([e.x,e.y,e.objectId]);
+ const possible=new Set(B.tick(probe).events.filter(e=>e.type==='spread').map(eventKey));
+ return [...local,...spread.filter(e=>possible.has(eventKey(e)))];
+}
+function traceFireCell(a,n,l,events,B){
+ const related=fireCellEvents(a,l,events,B);
+ if(!related.length)return [];
+ return activeFireLocations(n,[...fireLocationsAt(n,l),...related.flatMap(e=>fireLocationsAt(n,e))]);
+}
+function advanceFireGuards(c,n,events,B){
+ const a=c.g.combat2;
+ const next=arenaGuards(c).map(g=>{
+  if(g.kind!=='fire'||g.frontier===undefined)return g;
+  const cells=new Map();
+  for(const l of g.frontier){
+   const p=l.kind==='object'?a.objects.find(o=>o.instanceId===l.id):l.type==='fire'?l:null;
+   if(p)cells.set(JSON.stringify([p.x,p.y]),p);
+  }
+  return {...g,frontier:[...g.frontier,...[...cells.values()].flatMap(p=>traceFireCell(a,n,p,events,B))]};
+ });
+ return retainGuards(next,n);
 }
 function observeArenaTick(before,after,{slot='combat'}={}){
  ok(slots.includes(slot),'NATIVE_ARENA_TICK_CONTEXT');
@@ -683,7 +756,7 @@ function observeArenaTick(before,after,{slot='combat'}={}){
  all(before);
  const B=require('../../../data/combat-reaction-bridge.js'),result=B.tick(clone(a));
  ok(same(result.arena,b),'NATIVE_ARENA_TICK_RESULT');
- const guards=retainGuards(arenaGuards(c),n),next=[],heat=a.weather?.exposed&&a.weather.weather==='hitze';
+ const guards=advanceFireGuards(c,n,result.events,B),next=[],heat=a.weather?.exposed&&a.weather.weather==='hitze';
  const sourceTags=g=>g.parts.filter(p=>p.tag).map(p=>p.tag);
  const zoneLoc=z=>({kind:'zone',type:z.type,x:z.x,y:z.y});
  for(const g of clone(arenaRows(c))){
@@ -702,8 +775,10 @@ function observeArenaTick(before,after,{slot='combat'}={}){
   // this dependency guard. Independent fires elsewhere do not implicate
   // a countdown-only flame or smoke. Multiple possible sources remain
   // guarded; never assign an exclusive origin from a replay.
-  if(fireCellContributed(a,l,result.events,B))
-   for(const t of tags)addArenaGuard(guards,n,t,'fire');
+  if(l.type==='fire'){
+   const frontier=traceFireCell(a,n,l,result.events,B);
+   for(const t of tags)addArenaGuard(guards,n,t,'fire',{},frontier);
+  }
   const decrement=heat&&['wet','steam'].includes(l.type)?2:1;
   const parts=g.parts.map(p=>({...p,duration:p.duration-decrement})).filter(p=>p.duration>0);
   const expected=Math.max(0,...parts.map(p=>p.duration));
@@ -713,7 +788,8 @@ function observeArenaTick(before,after,{slot='combat'}={}){
    // The original engine may refresh a zone using physical object states.
    // No source allocation is claimed when its events don't prove ownership.
    ok(['fire','smoke','wet'].includes(l.type),'NATIVE_ARENA_TICK_UNEXPLAINED');
-   for(const t of tags)addArenaGuard(guards,n,t,l.type==='wet'?'thaw':'fire',l.type==='wet'?l:{});
+   for(const t of tags)addArenaGuard(guards,n,t,l.type==='wet'?'thaw':'fire',l.type==='wet'?l:{},
+    l.type==='wet'?undefined:fireLocationsAt(n,l));
    continue;
   }
   if(now&&parts.some(p=>p.tag))next.push({...g,parts,current:now});

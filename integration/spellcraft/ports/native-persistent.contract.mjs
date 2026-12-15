@@ -1054,8 +1054,8 @@ test('native storm source is tracked even when the originating flame expires in 
  port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:0,y:0},{kind:'max',amount:1,scope,requestId:'stormFire'});
  const tick=elementTick(x);A.equal(tick.review,1);A.ok(tick.events.some(e=>e.type==='spread'&&e.x===2&&e.y===0));
  A.ok(!c.g.combat2.zones.some(z=>z.type==='fire'&&z.x===0&&z.y===0));
- const saved=cp(s),r=arenaCovered(reload(s),'exploit').api.transact(request(g));
- A.equal(r.receipt.paused,true);A.equal(r.receipt.ended,0);A.deepEqual(c.g,saved.combat.g);
+ const saved=cp(s),n=reload(s),r=arenaCovered(n,'exploit').api.transact(request(n));
+ A.equal(r.receipt.paused,true);A.equal(r.receipt.ended,0);A.deepEqual(n.C().g,saved.combat.g);
 });
 test('native blocked storm source is not implicated by a remote burn tick',()=>{
  const x=stormFixture(),{g,s,c}=x,E=g.window.ValcrestEnvironment,a=c.g.combat2;
@@ -1078,4 +1078,67 @@ test('native redundant storm sources both retain review without inventing exclus
  const tick=elementTick(x);A.equal(tick.review,2);
  A.equal(tick.events.filter(e=>e.type==='spread'&&e.x===2&&e.y===0).length,1);
  const r=arenaCovered(reload(s),'exploit').api.transact(request(g));A.equal(r.receipt.paused,true);A.equal(r.receipt.ended,0);
+});
+
+test('native local fire dependency expires while unrelated official tree still burns',()=>{
+ const x=arenaFixture(),{g,s,c}=x,E=g.window.ValcrestEnvironment;
+ c.g.combat2.objects.push(E.instantiate('tree',4,4,'remoteTree'));
+ g.gCombat2Reaction('feuer',[{x:4,y:4}]);
+ const b=cp(s);g.gCombat2Reaction('feuer',[{x:2,y:2}]);
+ port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:2,y:2},{kind:'max',amount:3,scope,requestId:'hayFire'});
+ const tick=elementTick(x);A.equal(tick.review,1);
+ A.ok(c.spellcraftArenaGuards[0].frontier.some(l=>l.kind==='object'&&l.id==='hay'));
+ A.ok(!c.spellcraftArenaGuards[0].frontier.some(l=>l.kind==='object'&&l.id==='remoteTree'));
+ for(let i=0;i<4;i++)elementTick(x);
+ A.equal(c.g.combat2.objects.find(o=>o.instanceId==='hay').state,'ash');
+ A.equal(c.g.combat2.objects.find(o=>o.instanceId==='remoteTree').state,'burning');
+ A.equal(port.inventory(s,scope).some(r=>r.engineId==='nativeArenaGuard'),false);
+ const n=reload(s),before=cp(n.C().g.combat2),r=arenaCovered(n,'exploit').api.transact(request(n));
+ A.equal(r.receipt.paused,false);A.deepEqual(n.C().g.combat2,before);
+});
+test('native fire frontier follows a second generation after its original object burns out',()=>{
+ const x=arenaFixture(),{g,s,c}=x,E=g.window.ValcrestEnvironment;
+ c.g.combat2.objects.push(E.instantiate('crate',3,2,'firstCrate'),E.instantiate('tree',4,2,'nextTree'));
+ const b=cp(s);g.gCombat2Reaction('feuer',[{x:2,y:2}]);
+ port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:2,y:2},{kind:'max',amount:3,scope,requestId:'chainFire'});
+ elementTick(x);A.ok(c.spellcraftArenaGuards[0].frontier.some(l=>l.id==='firstCrate'));
+ elementTick(x);A.equal(c.g.combat2.objects.find(o=>o.instanceId==='hay').state,'ash');
+ A.ok(c.spellcraftArenaGuards[0].frontier.some(l=>l.id==='nextTree'));
+ const n=reload(s),before=cp(n.C().g),r=arenaCovered(n,'exploit').api.transact(request(n));
+ A.equal(r.receipt.paused,true);A.deepEqual(n.C().g,before);
+});
+test('native fire frontier follows smoke through original storm drift after the source turns to ash',()=>{
+ const x=arenaFixture(),{g,s,c}=x,b=cp(s);
+ g.gCombat2Reaction('feuer',[{x:2,y:2}]);
+ port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:2,y:2},{kind:'max',amount:3,scope,requestId:'smokeSource'});
+ elementTick(x);elementTick(x);A.equal(c.g.combat2.objects[0].state,'ash');
+ c.g.combat2.seed=0;c.g.combat2.weather={exposed:true,weather:'sturm'};
+ weatherStep(x,'drift');
+ const frontier=c.spellcraftArenaGuards[0].frontier;
+ A.ok(frontier.some(l=>l.kind==='zone'&&l.type==='smoke'&&l.x===3&&l.y===2));
+ A.ok(!frontier.some(l=>l.kind==='zone'&&l.type==='smoke'&&l.x===2&&l.y===2));
+ const n=reload(s);A.deepEqual(n.C().spellcraftArenaGuards[0].frontier,frontier);
+});
+test('native legacy fire witness is not narrowed retroactively after loading old metadata',()=>{
+ const x=arenaFixture(),{g,s,c}=x,E=g.window.ValcrestEnvironment;
+ c.g.combat2.objects.push(E.instantiate('tree',4,4,'remoteTree'));
+ g.gCombat2Reaction('feuer',[{x:4,y:4}]);
+ const b=cp(s);g.gCombat2Reaction('feuer',[{x:2,y:2}]);
+ port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:2,y:2},{kind:'max',amount:3,scope,requestId:'oldFire'});
+ elementTick(x);delete c.spellcraftArenaGuards[0].frontier;
+ const n=reload(s);A.equal(n.C().spellcraftArenaGuards[0].frontier,undefined);
+ for(let i=0;i<4;i++)elementTick(x);
+ A.equal(c.spellcraftArenaGuards.length,1);A.equal(c.spellcraftArenaGuards[0].frontier,undefined);
+ A.equal(arenaCovered(g,'exploit').api.transact(request(g)).receipt.paused,true);
+});
+test('native single-zone reaction without full provenance conservatively widens an existing fire witness',()=>{
+ const x=arenaFixture(),{g,s,c}=x,E=g.window.ValcrestEnvironment;
+ c.g.combat2.objects.push(E.instantiate('tree',4,4,'remoteTree'));
+ let b=cp(s);g.gCombat2Reaction('feuer',[{x:2,y:2}]);
+ port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:2,y:2},{kind:'max',amount:3,scope,requestId:'fire'});
+ elementTick(x);A.ok(c.spellcraftArenaGuards[0].frontier);
+ b=cp(s);g.gCombat2Reaction('feuer',[{x:4,y:4}]);
+ port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:4,y:4},{kind:'max',amount:3});
+ A.equal(c.spellcraftArenaGuards[0].frontier,undefined);
+ A.equal(arenaCovered(g,'exploit').api.transact(request(g)).receipt.paused,true);
 });
