@@ -1,0 +1,938 @@
+{
+  "scope": "Concept audit, not a runtime registry. IDs for new entries are concept IDs, not approved host keys.",
+  "legacy_snapshot": "c46ab8b9432612ee90de8580d900cd48de08b3a7",
+  "legacy_base": [
+    "funke",
+    "frostsplitter",
+    "arkanschild",
+    "fluchnadel",
+    "segensklinge",
+    "giftklinge",
+    "funkenkugel",
+    "trugbild",
+    "blutpakt",
+    "loafluch",
+    "rattenschwarm",
+    "heiligeslicht",
+    "natur_heilung",
+    "klingensturm",
+    "runenwall",
+    "tiergeist",
+    "jaegermal",
+    "feuerball",
+    "verwirrung",
+    "todesgriff",
+    "dornen",
+    "hexblitz",
+    "leerenblick",
+    "lebensband",
+    "sturmruf",
+    "steinhaut",
+    "zeitriss",
+    "zeitschleife",
+    "hast",
+    "kraftstoss",
+    "kraftzug",
+    "schwebefeld",
+    "schwerefeld",
+    "umlenkfeld",
+    "implosion"
+  ],
+  "new_base": [
+    "001",
+    "002",
+    "003",
+    "004",
+    "005",
+    "006",
+    "007",
+    "008",
+    "009",
+    "010",
+    "011",
+    "012",
+    "015",
+    "016",
+    "018",
+    "019",
+    "ERK-01",
+    "ERK-02",
+    "ERK-03",
+    "G-023",
+    "G-026",
+    "G-034"
+  ],
+  "explicit_pairs": [
+    {
+      "group": "F-020",
+      "name": "Gezielter Bann",
+      "cores": [
+        "004",
+        "ERK-01"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-021",
+      "name": "Gegenzauber",
+      "cores": [
+        "004",
+        "ERK-02"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-022",
+      "name": "Fluchbrechung",
+      "cores": [
+        "004",
+        "heiligeslicht"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-028",
+      "name": "Sphärensprung",
+      "cores": [
+        "011",
+        "schwebefeld"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-028 Zusatz",
+      "name": "Sphärenkonter",
+      "cores": [
+        "011",
+        "umlenkfeld"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-029",
+      "name": "Arkane Barriere",
+      "cores": [
+        "arkanschild",
+        "runenwall"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-031",
+      "name": "Heilritual",
+      "cores": [
+        "heiligeslicht",
+        "natur_heilung"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-032",
+      "name": "Zeitstasis",
+      "cores": [
+        "zeitriss",
+        "zeitschleife"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-033",
+      "name": "Gravitationsfeld",
+      "cores": [
+        "schwerefeld",
+        "umlenkfeld"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-035",
+      "name": "Polaritätsfeld",
+      "cores": [
+        "hexblitz",
+        "kraftzug"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-036",
+      "name": "Lichtlenkung",
+      "cores": [
+        "heiligeslicht",
+        "umlenkfeld"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-023",
+      "name": "Schattenpelz",
+      "cores": [
+        "G-023",
+        "trugbild"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-023",
+      "name": "Gepanzerte Tiergestalt",
+      "cores": [
+        "G-023",
+        "steinhaut"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-023",
+      "name": "Sturmflügel",
+      "cores": [
+        "G-023",
+        "sturmruf"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-023",
+      "name": "Wildnisgestalt",
+      "cores": [
+        "G-023",
+        "natur_heilung"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Feuerelementar",
+      "cores": [
+        "G-026",
+        "funke"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Frostelementar",
+      "cores": [
+        "G-026",
+        "frostsplitter"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Blitzelementar",
+      "cores": [
+        "G-026",
+        "hexblitz"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Erdelementar",
+      "cores": [
+        "G-026",
+        "steinhaut"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Windelementar",
+      "cores": [
+        "G-026",
+        "sturmruf"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Naturelementar",
+      "cores": [
+        "G-026",
+        "dornen"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Lichtelementar",
+      "cores": [
+        "G-026",
+        "heiligeslicht"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Schattenelementar",
+      "cores": [
+        "G-026",
+        "loafluch"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Blutelementar",
+      "cores": [
+        "G-026",
+        "blutpakt"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Leerenelementar",
+      "cores": [
+        "G-026",
+        "leerenblick"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Arkanelementar",
+      "cores": [
+        "G-026",
+        "kraftstoss"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Geistergefährte",
+      "cores": [
+        "G-026",
+        "tiergeist"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Knochenwächter",
+      "cores": [
+        "G-026",
+        "todesgriff"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-026",
+      "name": "Lebenshüter",
+      "cores": [
+        "G-026",
+        "natur_heilung"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-030",
+      "name": "Flammenschild",
+      "cores": [
+        "arkanschild",
+        "funke"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-030",
+      "name": "Frostschild",
+      "cores": [
+        "arkanschild",
+        "frostsplitter"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-030",
+      "name": "Donnerschild",
+      "cores": [
+        "arkanschild",
+        "funkenkugel"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-030",
+      "name": "Steinschild",
+      "cores": [
+        "arkanschild",
+        "steinhaut"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-030",
+      "name": "Sturmschild",
+      "cores": [
+        "arkanschild",
+        "klingensturm"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-030",
+      "name": "Naturwall",
+      "cores": [
+        "arkanschild",
+        "dornen"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-030",
+      "name": "Sonnenschild",
+      "cores": [
+        "arkanschild",
+        "heiligeslicht"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-030",
+      "name": "Schattenschild",
+      "cores": [
+        "arkanschild",
+        "loafluch"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-030",
+      "name": "Blutschild",
+      "cores": [
+        "arkanschild",
+        "blutpakt"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "F-030",
+      "name": "Leerenschild",
+      "cores": [
+        "arkanschild",
+        "leerenblick"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-034",
+      "name": "Stillefeld",
+      "cores": [
+        "G-034",
+        "arkanschild"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-034",
+      "name": "Echolot",
+      "cores": [
+        "G-034",
+        "ERK-02"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-034",
+      "name": "Resonanzbruch",
+      "cores": [
+        "G-034",
+        "015"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "G-034",
+      "name": "Sonic Boom",
+      "cores": [
+        "G-034",
+        "kraftstoss"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "ERK-02",
+      "name": "Ätherische Spurensuche",
+      "cores": [
+        "ERK-02",
+        "jaegermal"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "ERK-02",
+      "name": "Ätherisches Frühwarnsystem",
+      "cores": [
+        "ERK-02",
+        "002"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "ERK-03",
+      "name": "Ätherischer Kompass",
+      "cores": [
+        "ERK-03",
+        "ERK-02"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "ERK-03",
+      "name": "Sphärenfährte",
+      "cores": [
+        "ERK-03",
+        "jaegermal"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "ERK-03",
+      "name": "Auge des Suchenden",
+      "cores": [
+        "ERK-03",
+        "008"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "ERK-03",
+      "name": "Sphärenübergreifende Ortung",
+      "cores": [
+        "ERK-03",
+        "011"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "ERK-03",
+      "name": "Artefaktresonanz",
+      "cores": [
+        "ERK-03",
+        "ERK-01"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "ERK-03",
+      "name": "Ätherischer Peilsender",
+      "cores": [
+        "ERK-03",
+        "009"
+      ],
+      "status": "concept_approved"
+    },
+    {
+      "group": "ERK-03",
+      "name": "Sphärenpeilnetz",
+      "cores": [
+        "ERK-03",
+        "002"
+      ],
+      "status": "concept_approved"
+    }
+  ],
+  "unresolved_older_profiles": [
+    {
+      "group": "008",
+      "name": "Verschleiertes Späherauge",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "009",
+      "name": "Wächtersiegel",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "009",
+      "name": "Verborgenes Siegel",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "009",
+      "name": "Zeitschloss",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "009",
+      "name": "Bannsiegel",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "009",
+      "name": "Erkennungssiegel",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Flamme (Hybrid)",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Frost (Hybrid)",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Donner (Hybrid)",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Dornen (Hybrid)",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Sonne (Hybrid)",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Schatten (Hybrid)",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Blut (Hybrid)",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Leere (Hybrid)",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Unsichtbare Klinge",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Wächterklinge",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Zeitklinge",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Bannklinge",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "010",
+      "name": "Trugklingen",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "011",
+      "name": "Schleierwanderung",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "011",
+      "name": "Seelenwanderung",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "011",
+      "name": "Sphärenanker",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "011",
+      "name": "Wächterwanderung",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "011",
+      "name": "Zeitwanderung",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "012",
+      "name": "Titanengestalt",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "012",
+      "name": "Schnelligkeit des Sturms",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "012",
+      "name": "Segen der Lebenskraft",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "012",
+      "name": "Arkane Erleuchtung",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "012",
+      "name": "Aura der Autorität",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "012",
+      "name": "Titanenhand",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "015",
+      "name": "Thermolyse",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "015",
+      "name": "Kryofraktur",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "015",
+      "name": "Elektrolyse",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "015",
+      "name": "Korrosion",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "015",
+      "name": "Materieentkopplung",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "015",
+      "name": "Arkane Präzision",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "015",
+      "name": "Erosionsfeld",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "015",
+      "name": "Siegelbrecher",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "015",
+      "name": "Zerfallsrune",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "015",
+      "name": "Beschleunigter Verfall",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "016",
+      "name": "Arkane Schweißung",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "016",
+      "name": "Kristallrekonstruktion",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "016",
+      "name": "Galvanische Rekonstruktion",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "016",
+      "name": "Organische Regeneration",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "016",
+      "name": "Arkane Feinmechanik",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "016",
+      "name": "Runenrekonstruktion",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "016",
+      "name": "Hextech-Instandsetzung",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "016",
+      "name": "Regenerierender Schild",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "016",
+      "name": "Rekonstruktionsfeld",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "016",
+      "name": "Bewahrende Rekonstruktion",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "018",
+      "name": "Stimme der Autorität",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "018",
+      "name": "Flüsterbefehl",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "018",
+      "name": "Schreckensbefehl",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "018",
+      "name": "Zeitgebot",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "018",
+      "name": "Instinktbefehl",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "018",
+      "name": "Imperative Wächterrune",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "018",
+      "name": "Sphärenflüstern",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "019",
+      "name": "Segen der Standhaftigkeit",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "019",
+      "name": "Segen des Lichts",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "019",
+      "name": "Lebensbastion",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "019",
+      "name": "Segen der Erneuerung",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "019",
+      "name": "Segen der Entschlossenheit",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "019",
+      "name": "Gemeinschaft des Lebens",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-01",
+      "name": "Spektralanalyse",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-01",
+      "name": "Struktursicht",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-01",
+      "name": "Bruchpunktanalyse",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-01",
+      "name": "Entschlüsselung",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-01",
+      "name": "Sphärenmikroskopie",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-01",
+      "name": "Vitalanalyse",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-01",
+      "name": "Illusionsanalyse",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-01",
+      "name": "Sichere Fluchanalyse",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-02",
+      "name": "Sphärenradar",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-02",
+      "name": "Blick durch den Schleier",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-02",
+      "name": "Lebenssinn",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-02",
+      "name": "Hextech-Sensorik",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-02",
+      "name": "Sphärenblick",
+      "status": "pair_or_classification_unresolved"
+    },
+    {
+      "group": "ERK-03",
+      "name": "Ruf des Lebens",
+      "status": "pair_or_classification_unresolved"
+    }
+  ],
+  "variants": [
+    {
+      "id": "V-024",
+      "parent": "001"
+    },
+    {
+      "id": "V-027",
+      "parent": "G-026 + todesgriff"
+    }
+  ],
+  "rejected": [
+    "013",
+    "014",
+    "017",
+    "F-025"
+  ]
+}

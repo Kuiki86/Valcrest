@@ -876,5 +876,7 @@ assert.deepEqual([take.full,take.first,take.stale,take.last,take.unknown],['full
 assert.match(take.panel,/data-a="worldChestTake"/);
 assert.deepEqual(take.remaining,['zwei Briefe']);
 assert.deepEqual(take.added,[['heiltrank',true],['heiltrank',true]]);
+require('./dm-v21-schema.cjs').checkRC39(vm.runInContext("rc39RequestPrompt({id:'H01',verb:'contract',target:'Gast'})",sandbox));
+require('./dm-v21-schema.cjs').checkH08(vm.runInContext("rc39PausePrompt(['Gast','Wache'],'Halt!')",sandbox));
 fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
 console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');

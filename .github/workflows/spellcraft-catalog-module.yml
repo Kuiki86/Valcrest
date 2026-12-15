@@ -1,0 +1,34 @@
+name: Spellcraft catalog module
+on:
+  pull_request:
+    paths:
+      - 'integration/spellcraft/valcrest_spellcraft_work/**'
+      - 'integration/spellcraft/Valcrest_Research_1.5/core.js'
+      - 'integration/spellcraft/Valcrest_Research_1.5/catalog.json'
+      - 'integration/spellcraft/Valcrest_Research_1.5/test.js'
+      - '.github/workflows/spellcraft-catalog-module.yml'
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Catalog and renderer-neutral contract
+        run: |
+          cd integration/spellcraft/valcrest_spellcraft_work
+          node test.js
+          node test_visual.js
+          node -e "require('./fusion_plan'); const a=require('node:assert/strict'),u=require('./combatant'); const actor={},unit={};const s={actors:{a:actor},summons:{g:{units:{b:unit}}}};a.equal(u.get(s,'a'),actor);a.equal(u.get(s,'b'),unit);a.equal(u.get(s,'missing'),undefined);a.equal(u.entries(s).length,2)"
+      - name: Legacy research reference checks
+        run: node integration/spellcraft/Valcrest_Research_1.5/test.js
+      - name: Reproduce generated registry and visual definitions
+        run: |
+          cd integration/spellcraft/valcrest_spellcraft_work
+          python3 build_registry.py
+          python3 build_visual_profiles.py
+          git diff --exit-code -- registry.json visual_profiles.json visual_profiles.browser.js

@@ -1,0 +1,34 @@
+'use strict';
+const assert=require('node:assert/strict'),f=require('./force_engine'),g=require('./gravity_engine'),j=require('./combat_chronicle'),c=require('./cast_engine');
+let n=0;function test(name,fn){fn();n++;console.log('PASS '+name)}
+const actor=(x,y)=>({hp:40,maxHp:40,mana:20,actions:3,position:{x,y},learnedFusions:[],progress:{},harmony:50});
+const state=()=>j.start({mode:'combat',revision:0,arena:{width:8,height:8,blocked:[],protected:[],nullzone:[]},actors:{hero:actor(0,0),foe:actor(2,2),ally:actor(6,6)},effects:{},receipts:{},outbox:[]},'battle');
+const hc={authorized:true,resisted:false,immune:false,protected:false,singleCell:true};
+const req=(s,extra={})=>({id:'push1',expectedRevision:s.revision,targetId:'foe',sourceId:'hero',castId:'cast1',spellId:'kraftstoss',vector:{x:1,y:0},budget:3,hostCheck:hc,...extra});
+const field=(extra={})=>({id:'field1',ownerId:'hero',rank:3,remaining:4,origin:{x:1,y:1},direction:'east',...extra});
+const gr=(s,extra={})=>({id:'grav1',expectedRevision:s.revision,targetId:'foe',fields:[field()],hostCheck:hc,...extra});
+function good(fn,s,r){const before=structuredClone(s),x=fn(s,r);assert.ok(x.ok,x.code);assert.deepEqual(s,before);return x;}
+function bad(fn,s,r,code){const x=fn(s,r);assert.equal(x.ok,false);assert.equal(x.code,code);assert.equal(x.state,s);assert.deepEqual(x.events,[]);}
+test('push and pull opposite vectors',()=>{assert.deepEqual(f.direction({x:1,y:2},{x:3,y:2},'push'),{x:1,y:0,z:0});assert.deepEqual(f.direction({x:1,y:2},{x:3,y:2},'pull'),{x:-1,y:0,z:0});});
+test('forced movement atomic and recorded with cast id',()=>{const s=state(),x=good(f.resolve,s,req(s));assert.equal(x.state.actors.foe.position.x,5);assert.equal(x.receipt.distance,3);assert.equal(x.state.actors.foe.hp,40);assert.equal(x.state.chronicle.entries.at(-1).castId,'cast1');});
+test('wall stops path and emits only one collision without inventing damage',()=>{let s=state();s.arena.blocked=[{x:4,y:2}];let x=good(f.resolve,s,req(s));assert.equal(x.state.actors.foe.position.x,3);assert.equal(x.events.filter(e=>e.type==='collision').length,1);assert.equal(x.events.find(e=>e.type==='collision').position.x,3);assert.equal(x.state.actors.foe.hp,40);});
+test('protected tile cannot be entered and does not trigger collision damage request',()=>{let s=state();s.arena.protected=[{x:3,y:2}];let x=good(f.resolve,s,req(s));assert.equal(x.receipt.distance,0);assert.equal(x.receipt.collision,null);});
+test('occupied cell prevents displacement through ally',()=>{let s=state();s.actors.ally.position={x:3,y:2};let x=good(f.resolve,s,req(s));assert.equal(x.receipt.reason,'occupied');});
+test('diagonal cannot cut blocked corner',()=>{let s=state();s.arena.blocked=[{x:3,y:2}];let x=good(f.resolve,s,req(s,{vector:{x:1,y:1}}));assert.equal(x.receipt.reason,'corner');assert.equal(x.receipt.distance,0);});
+test('resistance and immunity prevent movement',()=>{for(const k of ['resisted','immune','protected']){let s=state(),x=good(f.resolve,s,req(s,{hostCheck:{...hc,[k]:true}}));assert.equal(x.receipt.distance,0);}});
+test('unconfirmed and multicell movement rejected',()=>{let s=state();for(const k of ['authorized','singleCell'])bad(f.resolve,s,req(s,{hostCheck:{...hc,[k]:false}}),'FORCE_HOST_CHECK_REQUIRED');});
+test('invalid vector and stale revision fail closed',()=>{let s=state();bad(f.resolve,s,req(s,{vector:{x:2,y:0}}),'INVALID_FORCE_PLAN');bad(f.resolve,s,req(s,{expectedRevision:1}),'STALE_REVISION');});
+test('force replay safe after serialization and changed payload rejected',()=>{let s=state(),r=req(s),x=good(f.resolve,s,r);s=JSON.parse(JSON.stringify(x.state));assert.equal(f.resolve(s,r).replayed,true);bad(f.resolve,s,{...r,budget:2},'REQUEST_ID_REUSED');});
+test('boundary collision cannot move outside arena',()=>{let s=state();s.actors.foe.position={x:7,y:2};let x=good(f.resolve,s,req(s));assert.equal(x.receipt.reason,'boundary');assert.equal(x.receipt.distance,0);});
+test('same-direction field overlap strongest only',()=>{let s=state();assert.deepEqual(g.fieldAt(s,[field(),field({id:'f2',rank:2,remaining:3})],s.actors.foe.position),{x:3,y:0});});
+test('opposed equal strength cancels',()=>{let s=state();assert.equal(g.fieldAt(s,[field(),field({id:'f2',direction:'west'})],s.actors.foe.position),null);});
+test('opposed unequal strength gives difference',()=>{let s=state();assert.deepEqual(g.fieldAt(s,[field(),field({id:'f2',direction:'west',rank:2,remaining:3})],s.actors.foe.position),{x:1,y:0});});
+test('gravity stops at exit and only one global round tick',()=>{let s=state(),r=gr(s),x=good(g.resolve,s,r);assert.equal(x.receipt.distance,2);assert.equal(x.state.actors.foe.position.x,4);s=x.state;assert.equal(g.resolve(s,r).replayed,true);bad(g.resolve,s,gr(s,{id:'different'}),'GRAVITY_ALREADY_TICKED');});
+test('null zone suppresses gravity but not ordinary force',()=>{let s=state();s.arena.nullzone=[{x:2,y:2}];assert.equal(good(g.resolve,s,gr(s)).receipt.distance,0);assert.equal(good(f.resolve,s,req(s)).receipt.distance,3);});
+test('gravity cannot cross null zone and continue on far side',()=>{let s=state();s.arena.nullzone=[{x:3,y:2}];let x=good(g.resolve,s,gr(s));assert.equal(x.receipt.distance,1);});
+test('cross axis and vertical field policy fail closed',()=>{let s=state();bad(g.resolve,s,gr(s,{fields:[field(),field({id:'f2',direction:'north'})]}),'GRAVITY_CROSS_AXIS_HOST_POLICY_PENDING');bad(g.resolve,s,gr(s,{fields:[field({direction:'up'})]}),'INVALID_GRAVITY_FIELD');});
+test('invalid duplicate or out of arena field rejected',()=>{let s=state();bad(g.resolve,s,gr(s,{fields:[field(),field()]}),'INVALID_GRAVITY_FIELD');bad(g.resolve,s,gr(s,{fields:[field({origin:{x:7,y:7}})]}),'INVALID_GRAVITY_FIELD');});
+test('new global round allows next gravity tick after reload',()=>{let s=state(),x=good(g.resolve,s,gr(s));s=JSON.parse(JSON.stringify(x.state));s=good(c.advanceRound,s,{id:'r2',expectedRevision:s.revision}).state;assert.ok(good(g.resolve,s,gr(s,{id:'grav2'})).ok);});
+test('active arcane barrier prevents force movement; masked barrier does not',()=>{let s=state();s.effects.wall={id:'wall',kind:'barrier',spellId:c.BARRIER,ownerId:'hero',cells:[{x:3,y:2}],stability:12,remaining:2,concentration:true};let x=good(f.resolve,s,req(s));assert.equal(x.receipt.reason,'barrier');assert.equal(x.state.effects.wall.stability,12);s.arena.nullzone=[{x:3,y:2}];assert.equal(good(f.resolve,s,req(s)).receipt.distance,3);});
+test('force VFX uses committed destination and viewer filter',()=>{let s=state(),x=good(f.resolve,s,req(s));const v=x.events.find(e=>e.type==='visual');assert.equal(v.cells[0].x,5);assert.equal(c.projectVisual(x.events,{canSeeEvent:()=>false,isVisible:()=>true}).length,0);assert.equal(c.projectVisual(x.events,{canSeeEvent:()=>true,isVisible:()=>true}).length,1);});
+console.log(`RESULT ${n}/${n} force/gravity tests passed`);

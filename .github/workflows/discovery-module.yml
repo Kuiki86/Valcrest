@@ -23,8 +23,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      SPELLCRAFT_SHA: b1fc1865febc2445c8792052a1da91075b1aa6e3
-      MAIN_SHA: 26c3aa2282c68842d3d3f7185cc13770e57206a2
+      SPELLCRAFT_SHA: 74e30060dbc83afe359199f97616350636471401
+      MAIN_SHA: c4d4483f2c2b3ecd1d12ffe0a815afc6c9a300d7
       DISCOVERY_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
       - uses: actions/checkout@v4
@@ -54,10 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           node --test integration/discovery/*.test.mjs
-          # D06/C supersedes the pinned 1.7.23 expected failure for two profiles.
-          # Adapt only the old assertion on the disposable combined checkout.
-          node -e "const fs=require('node:fs'),p='integration/spellcraft/ports/matrix.contract.cjs',s=fs.readFileSync(p,'utf8'),a=\"A.deepEqual(pending.sort(),['gewitter','leerenblitz']);\",b=\"A.deepEqual(pending.sort(),[]);\";if(!s.includes(a)&&!s.includes(b))throw Error('matrix expectation changed');fs.writeFileSync(p,s.replace(a,b));"
-          bash integration/spellcraft/verify.sh
+          SPELLCRAFT_REQUIRE_DISCOVERY=1 SPELLCRAFT_REQUIRE_HOST=1 bash integration/spellcraft/verify.sh
           node --test integration/discovery/control-protection.host.mjs integration/discovery/committed-turn.host.mjs integration/discovery/host-runtime.host.mjs integration/discovery/research-completion.host.mjs
           node --test integration/discovery/native-ledger.host.mjs
           DISCOVERY_CATALOG_REPORT="$RUNNER_TEMP/discovery-catalog-audit.json" node --test integration/discovery/catalog-source.host.mjs

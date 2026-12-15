@@ -1,0 +1,199 @@
+{
+  "v": 1,
+  "combatId": "example-battle",
+  "chronicle": [
+    {
+      "seq": 1,
+      "round": 1,
+      "revision": 1,
+      "transactionId": "cast:wall",
+      "type": "spell.cast",
+      "actorId": "hero",
+      "spellId": "pair:arkanschild:runenwall",
+      "castId": "wall",
+      "manaSpent": 3,
+      "rank": 3,
+      "spellName": "Arkane Barriere"
+    },
+    {
+      "seq": 2,
+      "round": 1,
+      "revision": 1,
+      "transactionId": "cast:wall",
+      "type": "barrier.created",
+      "actorId": "hero",
+      "spellId": "pair:arkanschild:runenwall",
+      "effectId": "wall",
+      "castId": "wall",
+      "manaSpent": 3,
+      "stability": 24,
+      "remaining": 4,
+      "cells": [
+        {
+          "x": 3,
+          "y": 2,
+          "z": 0
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "z": 0
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "z": 0
+        }
+      ],
+      "spellName": "Arkane Barriere"
+    },
+    {
+      "seq": 3,
+      "round": 1,
+      "revision": 2,
+      "transactionId": "damage:attack1",
+      "type": "attack.resolved",
+      "sourceId": "foe",
+      "targetId": "hero",
+      "spellId": "funke",
+      "attackId": "attack1",
+      "element": "feuer",
+      "delivery": "projectile",
+      "damage": 40,
+      "barrierAbsorbed": 24,
+      "stopped": 0,
+      "reflected": 0,
+      "magical": true,
+      "spellName": "Funke"
+    },
+    {
+      "seq": 4,
+      "round": 1,
+      "revision": 2,
+      "transactionId": "damage:attack1",
+      "type": "barrier.hit",
+      "sourceId": "foe",
+      "targetId": "hero",
+      "spellId": "funke",
+      "effectId": "wall",
+      "attackId": "attack1",
+      "stability": 0,
+      "absorbed": 24,
+      "structuralDamage": 24,
+      "position": {
+        "x": 3,
+        "y": 3,
+        "z": 0
+      },
+      "spellName": "Funke"
+    },
+    {
+      "seq": 5,
+      "round": 1,
+      "revision": 2,
+      "transactionId": "damage:attack1",
+      "type": "barrier.ended",
+      "sourceId": "foe",
+      "targetId": "hero",
+      "spellId": "pair:arkanschild:runenwall",
+      "effectId": "wall",
+      "attackId": "attack1",
+      "reason": "destroyed",
+      "spellName": "Arkane Barriere"
+    },
+    {
+      "seq": 6,
+      "round": 1,
+      "revision": 2,
+      "transactionId": "damage:attack1",
+      "type": "damage.applied",
+      "sourceId": "foe",
+      "effectiveSourceId": "foe",
+      "targetId": "hero",
+      "recipientId": "hero",
+      "spellId": "funke",
+      "attackId": "attack1",
+      "element": "feuer",
+      "incoming": 16,
+      "resisted": 0,
+      "shieldAbsorbed": 0,
+      "hpLoss": 16,
+      "overkill": 0,
+      "hpAfter": 84,
+      "redirected": false,
+      "position": {
+        "x": 1,
+        "y": 3,
+        "z": 0
+      },
+      "spellName": "Funke"
+    },
+    {
+      "seq": 7,
+      "round": 1,
+      "revision": 3,
+      "transactionId": "round:round1",
+      "type": "round.ended"
+    },
+    {
+      "seq": 8,
+      "round": 2,
+      "revision": 3,
+      "transactionId": "round:round1",
+      "type": "round.started"
+    },
+    {
+      "seq": 9,
+      "round": 2,
+      "revision": 4,
+      "transactionId": "damage:attack2",
+      "type": "attack.resolved",
+      "sourceId": "hero",
+      "targetId": "foe",
+      "attackId": "attack2",
+      "element": "phys",
+      "delivery": "direct",
+      "damage": 100,
+      "barrierAbsorbed": 0,
+      "stopped": 0,
+      "reflected": 0,
+      "magical": false
+    },
+    {
+      "seq": 10,
+      "round": 2,
+      "revision": 4,
+      "transactionId": "damage:attack2",
+      "type": "damage.applied",
+      "sourceId": "hero",
+      "effectiveSourceId": "hero",
+      "targetId": "foe",
+      "recipientId": "foe",
+      "attackId": "attack2",
+      "element": "phys",
+      "incoming": 100,
+      "resisted": 0,
+      "shieldAbsorbed": 0,
+      "hpLoss": 100,
+      "overkill": 0,
+      "hpAfter": 0,
+      "redirected": false,
+      "position": {
+        "x": 6,
+        "y": 3,
+        "z": 0
+      }
+    },
+    {
+      "seq": 11,
+      "round": 2,
+      "revision": 5,
+      "transactionId": "final:example-battle",
+      "type": "combat.ended",
+      "outcome": "victory"
+    }
+  ],
+  "omittedVisibleGroups": 0,
+  "visibleGroupCount": 5,
+  "policy": "Resolved facts only; no invented damage, death, healing or state changes. Missing events are not evidence of absence."
+}

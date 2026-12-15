@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),p=require('./fusion_plan'),a=require('./aura_engine'),plan=require('./knight_hunter_fusion_plan.json'),r=require('./registry.json');let count=0;
+function test(name,fn){fn();count++;console.log('PASS '+name)}
+const result=p.audit(plan);const clone=structuredClone;
+test('all 20 designs, no core or register mutation',()=>{let before=JSON.stringify(r);assert.equal(result.length,20);p.audit(plan,r);assert.equal(JSON.stringify(r),before);assert.equal(r.cores.length,59);assert.equal(r.pairs.length,82)});
+test('unique recipe candidates and canonical previews',()=>{const f=result.filter(x=>x.pair);assert.equal(f.length,10);assert.equal(new Set(f.map(x=>x.pair)).size,f.length);for(const x of f){assert.equal(x.previewMana.length,5);assert.equal(x.previewMana[0].ranks.length,4);assert.equal(x.executionReady,false)}});
+for(const [name,mut,pattern] of [
+ ['unknown core',x=>x[1].recipe=['fake','kraftstoss'],/UNKNOWN_CORE/],['registered collision',x=>x[1].recipe=['heiligeslicht','arkanschild'],/PAIR_COLLISION/],['pending collision',x=>x[1].recipe=['019','natur_heilung'],/PAIR_COLLISION/],['reverse collision',x=>x[4].recipe=[...x[1].recipe].reverse(),/PAIR_COLLISION/],['unknown reference',x=>x[0].references=['fake'],/INVALID_REFERENCE/],['duplicate visual',x=>x[1].visual.id=x[0].visual.id,/INVALID_CONCEPT/],['accidental activation',x=>x[1].executionReady=true,/INVALID_CONCEPT/]])test(name,()=>{let c=clone(plan);mut(c);assert.throws(()=>p.audit(c),pattern)});
+const target={id:'knight',position:{x:3,y:3},alive:true,suppressed:false};const source={id:'a',ownerId:'paladin',position:{x:2,y:2},category:'healing',radius:2,strength:4,remaining:2,filter:'ally',relation:'ally',reachable:true,active:true,suppressed:false,eligible:true};const s=(sources=[source],over={})=>({target,sources,round:2,...over});
+test('friendly radius and immutable projection',()=>{let v=s(),before=JSON.stringify(v);assert.equal(a.project(v)[0].strength,4);assert.equal(JSON.stringify(v),before)});
+test('strongest and deterministic tie',()=>assert.equal(a.project(s([{...source,id:'b',strength:5},{...source,id:'c',strength:5},source]))[0].sourceId,'b'));
+test('separate categories',()=>assert.equal(a.project(s([source,{...source,id:'b',category:'defense'}])).length,2));
+for(const [name,change] of [['outside',{radius:0}],['expired',{remaining:0}],['source suppression',{suppressed:true}],['inactive',{active:false}],['blocked path',{reachable:false}],['ineligible target',{eligible:false}],['enemy excluded',{relation:'enemy'}]])test(name,()=>assert.deepEqual(a.project(s([{...source,...change}])),[]));
+test('target suppression and death',()=>{for(const t of [{...target,alive:false},{...target,suppressed:true}])assert.deepEqual(a.project(s([source],{target:t})),[])});
+test('self included in ally but no spoofed relation',()=>{assert.equal(a.project(s([{...source,ownerId:'knight',relation:'self'}])).length,1);assert.throws(()=>a.project(s([{...source,relation:'self'}])),/INVALID_AURA_SOURCE/)});
+test('duplicates rejected even when inactive',()=>assert.throws(()=>a.project(s([source,{...source,active:false}])),/INVALID_AURA_SOURCE/));
+test('tick key stable across source switches and reentry',()=>{const x=a.planTick(s())[0];assert.deepEqual(a.planTick(s([{...source,id:'b'}]),{usedKeys:[x.tickKey]}),[]);assert.equal(a.planTick(s([source],{round:3}),{usedKeys:[x.tickKey]}).length,1)});
+test('retaliation no recursion or periodic trigger',()=>{let v=s([{...source,category:'retaliation'}]);assert.equal(a.planTick(v,{trigger:'confirmed-hit'}).length,1);for(const origin of ['retaliation','periodic'])assert.deepEqual(a.planTick(v,{trigger:'confirmed-hit',origin}),[]);assert.deepEqual(a.planTick(v),[])});
+test('invalid strength and coordinate rejected',()=>{assert.throws(()=>a.project(s([{...source,strength:NaN}])),/INVALID_AURA_SOURCE/);assert.throws(()=>a.project(s([{...source,position:{x:1,y:1,z:2}}])),/INVALID_AURA_SOURCE/)});
+console.log(`${count} knight/hunter test groups passed`);

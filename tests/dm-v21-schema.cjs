@@ -42,3 +42,16 @@ function checkWorldObjects(first,again,cupboard){
  assert.doesNotMatch(cupboard,/"tuerzustand"/);
 }
 module.exports={modular,checkWorldChest,checkWorldObjects};
+module.exports.checkRC39=function(prompt){
+ const assert=require('node:assert/strict');
+ const schema=JSON.parse(prompt.split('\nSchema ')[1].split('\nDaten ')[0]);
+ assert.deepEqual(schema,{rc11_observation:{id:'H01',verb:'contract',target:'Gast',status:'observed',note:'Kurze Beobachtung'}});
+ assert.match(prompt,/ZUGESTIMMT/);
+ assert.match(prompt,/blocked/);
+};
+module.exports.checkH08=function(prompt){
+ const assert=require('node:assert/strict');
+ const schema=JSON.parse(prompt.split('\nSchema ')[1].split('\n')[0]);
+ assert.deepEqual(schema,{replies:[{name:'Gast',agreed:false,note:''},{name:'Wache',agreed:false,note:''}]});
+ assert.match(prompt,/Worte der Spielfigur "Halt!"/);
+};

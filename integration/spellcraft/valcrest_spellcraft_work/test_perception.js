@@ -1,0 +1,51 @@
+'use strict';
+const A=require('node:assert/strict'),p=require('./perception_engine'),c=require('./cast_engine'),j=require('./combat_chronicle'),e=require('./effect_engine');let count=0;
+function test(n,f){f();count++;console.log('PASS '+n);}
+function actor(x,y){return {hp:20,maxHp:20,mana:100,actions:20,position:{x,y},progress:{coreMastery:{'ERK-01':5,'ERK-02':5,'ERK-03':5},fusionMastery:{},characterLevel:20},harmony:50,learnedFusions:[]};}
+function state(){return j.start({mode:'combat',revision:0,arena:{width:16,height:16,blocked:[],protected:[],nullzone:[]},actors:{hero:actor(1,1),ally:actor(2,1)},effects:{},receipts:{},outbox:[]},'battle');}
+function good(f,s,r){const b=structuredClone(s),x=f(s,r);A.ok(x.ok,x.code);A.deepEqual(s,b);return x;}
+function bad(f,s,r,code){const b=structuredClone(s),x=f(s,r);A.equal(x.ok,false);A.equal(x.code,code);A.equal(x.state,s);A.deepEqual(s,b);A.deepEqual(x.events,[]);}
+const req=(s,spell,rank=3,more={})=>({id:'cast1',expectedRevision:s.revision,actorId:'hero',spellId:spell,rank,hostCheck:{authorized:true},...more});
+const item=(s,rank,fields,more={})=>req(s,p.ANALYSIS,rank,{targetId:'ring',hostCheck:{authorized:true,targetAccessible:true,safeResolution:true,fields},...more});
+const field=(value,revision='r1')=>({value,revision});
+const learn=(s,more={})=>good(p.learnAnchor,s,{id:'learn1',expectedRevision:s.revision,actorId:'hero',anchorId:'sig1',kind:'encounter',hostCheck:{authorized:true,actuallyAcquired:true},...more}).state;
+const sensor=(s=state(),rank=3)=>good(c.cast,s,req(s,p.SENSOR,rank)).state;
+const track=(rank=3)=>{let s=learn(state());return good(c.cast,s,req(s,p.TRACK,rank,{anchorId:'sig1'})).state;};
+const signal=(more={})=>({signalId:'signal1',position:{x:3,y:1},ageMinutes:0,kind:'active',detected:true,samePlane:true,school:'arcana',element:'fire',bearing:90,strength:'strong',anchorId:'sig1',uncertainty:45,distanceBand:[1,3],region:[{x:2,y:0},{x:4,y:2}],movement:90,height:0,clear:true,secret:'SECRET',...more});
+const sr=(s,signals,more={})=>({id:'sample1',expectedRevision:s.revision,actorId:'hero',effectId:'percept-cast1',hostCheck:{authorized:true,signals},...more});
+const sample=(s,signals,more={})=>good(p.sample,s,sr(s,signals,more));
+const round=(s,i)=>good(c.advanceRound,s,{id:'round'+i,expectedRevision:s.revision}).state;
+const zone=(s,i,cells)=>good(e.transition,s,{id:'zone'+i,expectedRevision:s.revision,kind:'nullzone',cells}).state;
+test('approved tables',()=>{A.deepEqual([1,2,3,4,5].map(x=>p.rules(x).sensorRadius),[3,4,5,6,8]);A.deepEqual([1,2,3,4,5].map(x=>p.rules(x).trackWorld),[50,150,500,2000,10000]);});
+test('analysis spends mana and action, no concentration',()=>{let x=good(c.cast,state(),item(state(),1,{material:field('iron')}));A.equal(x.state.actors.hero.mana,98);A.equal(x.state.actors.hero.actions,19);A.equal(e.concentration(x.state,'hero').length,0);});
+test('analysis rejects higher layer atomically',()=>{let s=state();bad(c.cast,s,item(s,4,{curse:field('secret')}),'INVALID_ANALYSIS_FIELDS');});
+test('M5 known curse absence is distinct from unknown',()=>{let s=state();s=good(c.cast,s,item(s,5,{curse:field(null)})).state;A.deepEqual(p.readItem(s,'hero','ring',{curse:'r1'}),{curse:null});A.deepEqual(p.readItem(s,'ally','ring',{curse:'r1'}),{});});
+test('analysis uses per-field revision not whole item',()=>{let s=state();s=good(c.cast,s,item(s,3,{material:field('iron'),structure:field('crack')})).state;A.deepEqual(p.readItem(s,'hero','ring',{material:'r1',structure:'r2'}),{material:'iron'});s=good(c.cast,s,item(s,3,{structure:field('fixed','r2')},{id:'cast2'})).state;A.deepEqual(p.readItem(s,'hero','ring',{material:'r1',structure:'r2'}),{material:'iron',structure:'fixed'});});
+test('no raw item knowledge in events or chronicle',()=>{let s=state();const x=good(c.cast,s,item(s,5,{curse:field('SECRET')}));A.ok(!JSON.stringify([x.events,x.state.chronicle]).includes('SECRET'));A.ok(!JSON.stringify(x.state.chronicle).includes('ring'));});
+test('curse resolution mandatory',()=>{let s=state();bad(c.cast,s,item(s,5,{}, {hostCheck:{authorized:true,targetAccessible:true,fields:{curse:field('curse')}}}),'ANALYSIS_HOST_CURSE_RESOLUTION_REQUIRED');});
+test('profession bonus only authorized work on same item',()=>{A.equal(p.professionBonus(5,{sameItem:true,currentlyWorking:true,authorized:true}),5);A.equal(p.professionBonus(5,{sameItem:false,currentlyWorking:true,authorized:true}),0);});
+test('sensor prerequisites checked',()=>{let s=state();delete s.actors.hero.progress.coreMastery['ERK-01'];bad(c.cast,s,req(s,p.SENSOR),'NOT_LEARNED_OR_MASTERED');});
+test('sensor spends 3 mana and is not concentration',()=>{let s=sensor();A.equal(s.actors.hero.mana,97);A.equal(e.concentration(s,'hero').length,0);});
+test('M1 active only no identities or locations',()=>{let s=sensor(state(),1);let x=sample(s,[signal(),signal({signalId:'s2',kind:'trace'})]);A.deepEqual(p.readSample(x.state,'hero'),[{kind:'active'}]);A.equal(p.readSample(x.state,'ally'),null);A.deepEqual(x.events,[]);});
+test('M2 reveals only school and element',()=>{let s=sensor(state(),2);s=sample(s,[signal()]).state;A.deepEqual(p.readSample(s,'hero'),[{kind:'active',school:'arcana',element:'fire'}]);});
+test('M3 traces age and magic trap, no mechanical trap',()=>{let s=sensor();s=sample(s,[signal({kind:'trace',ageMinutes:30}),signal({signalId:'s2',kind:'trace',ageMinutes:31}),signal({signalId:'s3',kind:'mechanicalTrap'}),signal({signalId:'s4',kind:'magicTrap'})]).state;A.deepEqual(p.readSample(s,'hero').map(x=>x.kind),['trace','magicTrap']);});
+test('out of range, blocked detection, other plane excluded',()=>{let s=sensor();s=sample(s,[signal({position:{x:10,y:1}}),signal({signalId:'s2',detected:false}),signal({signalId:'s3',samePlane:false})]).state;A.deepEqual(p.readSample(s,'hero'),[]);});
+test('M4 approximate strength and direction no raw positions',()=>{let s=sensor(state(),4);s=sample(s,[signal()]).state;A.deepEqual(p.readSample(s,'hero'),[{kind:'active',school:'arcana',element:'fire',bearing:90,strength:'strong'}]);});
+test('M5 only previously acquired anchor exposed',()=>{let s=sensor(learn(state()),5);s=sample(s,[signal(),signal({signalId:'s2',anchorId:'unknown'})]).state;const rows=p.readSample(s,'hero');A.equal(rows[0].anchorId,'sig1');A.equal(rows[1].anchorId,undefined);});
+test('anchor cannot be learned merely by name',()=>{let s=state();bad(p.learnAnchor,s,{id:'learn1',expectedRevision:0,actorId:'hero',anchorId:'sig1',kind:'encounter',hostCheck:{authorized:true,actuallyAcquired:false}},'ANCHOR_NOT_ACQUIRED');});
+test('track requires acquired anchor and concentration',()=>{let s=state();bad(c.cast,s,req(s,p.TRACK,3,{anchorId:'sig1'}),'KNOWN_ANCHOR_REQUIRED');s=track();A.equal(s.actors.hero.mana,96);A.equal(e.concentration(s,'hero').length,1);});
+test('track M1 only direction with uncertainty',()=>{let s=track(1);s=sample(s,[signal()]).state;A.deepEqual(p.readSample(s,'hero'),[{bearing:90,uncertainty:45}]);});
+test('track filters unrelated anchors, min uncertainty',()=>{let s=track(3);bad(p.sample,s,sr(s,[signal({uncertainty:9})]),'INVALID_TRACK_MEASUREMENT');s=sample(s,[signal({anchorId:'other'})]).state;A.deepEqual(p.readSample(s,'hero'),[]);});
+test('M3 no exact position even if host supplies one',()=>{let s=track(3);s=sample(s,[signal({uncertainty:10})]).state;A.equal(p.readSample(s,'hero')[0].position,undefined);A.equal(p.readSample(s,'hero')[0].region.length,2);});
+test('M5 exact position only clear signal at approved minimum',()=>{let s=track(5);s=sample(s,[signal({uncertainty:1,clear:false})]).state;A.equal(p.readSample(s,'hero')[0].position,undefined);s=round(s,1);s=sample(s,[signal({uncertainty:1})],{id:'sample2'}).state;A.deepEqual(p.readSample(s,'hero')[0].position,{x:3,y:1,z:0});});
+test('nullzone suppresses sample and target signal',()=>{let s=zone(sensor(),1,[{x:1,y:1}]);bad(p.sample,s,sr(s,[signal()]),'PERCEPTION_SUPPRESSED');s=zone(s,2,[{x:3,y:1}]);s=sample(s,[signal()]).state;A.deepEqual(p.readSample(s,'hero'),[]);});
+test('one sample per effect per round and replay',()=>{let s=sensor(),r=sr(s,[signal()]),x=good(p.sample,s,r);A.ok(good(p.sample,x.state,r).replayed);bad(p.sample,x.state,sr(x.state,[signal()],{id:'sample2'}),'PERCEPTION_ALREADY_SAMPLED');});
+test('sample ownership protected',()=>{let s=sensor();bad(p.sample,s,sr(s,[signal()],{actorId:'ally'}),'PERCEPTION_SAMPLE_UNAUTHORIZED');});
+test('expiry and last known after loss',()=>{let s=track(1);s=sample(s,[signal()]).state;s=round(s,1);A.equal(p.readSample(s,'hero'),null);s=round(s,2);A.equal(e.concentration(s,'hero').length,0);A.equal(p.lastKnown(s,'hero','sig1').round,1);A.equal(p.lastKnown(s,'ally','sig1'),null);});
+test('concentration break stops tracking and leaves history',()=>{let s=track();s=sample(s,[signal()]).state;s=good(e.transition,s,{id:'break1',expectedRevision:s.revision,kind:'break',ownerId:'hero'}).state;A.equal(p.readSample(s,'hero'),null);A.ok(p.lastKnown(s,'hero','sig1'));});
+test('combat close removes active perception but keeps knowledge',()=>{let s=track();s=sample(s,[signal()]).state;s=good(j.close,s,{combatId:'battle',outcome:'victory',expectedRevision:s.revision}).state;A.equal(Object.keys(s.perceptionEffects).length,0);A.ok(p.lastKnown(s,'hero','sig1'));});
+test('persisted state roundtrip and private snapshot',()=>{let s=sample(track(),[signal()]).state;s=JSON.parse(JSON.stringify(s));c.validateState(s);A.ok(p.readSample(s,'hero'));A.ok(!JSON.stringify(s.chronicle).includes('sig1'));});
+test('sensor and track may coexist with independent sample stores',()=>{let s=track();s=good(c.cast,s,req(s,p.SENSOR,3,{id:'cast2'})).state;s=sample(s,[signal()]).state;s=sample(s,[signal()],{id:'sample2',effectId:'percept-cast2'}).state;A.ok(p.readSample(s,'hero','percept-cast1'));A.ok(p.readSample(s,'hero','percept-cast2'));});
+test('tampered persisted sensor row rejected',()=>{let s=sample(sensor(state(),1),[signal()]).state;s.perceptionSamples['percept-cast1'].rows[0].secret='secret';A.throws(()=>c.validateState(s),/INVALID_PERCEPTION_SAMPLE/);});
+test('distance band must not encode exact distance',()=>{let s=track(2);s=sample(s,[signal({distanceBand:[2,2]})]).state;A.equal(p.readSample(s,'hero')[0].distanceBand,undefined);});
+console.log(`${count} perception tests passed`);

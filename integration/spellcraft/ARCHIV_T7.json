@@ -1,0 +1,51 @@
+{
+  "archiveCommit": "2614cc17014e9e6f249f0e79ad6bf8b89571342a",
+  "reason": "Historische Prüflisten und reproduzierbare HTML-Ausgaben; Quellen und laufzeitrelevante Audits bleiben.",
+  "files": [
+    {
+      "path": "Valcrest_Pruefliste_1.7.12.csv",
+      "blob": "61d9d3a46755f732ddb46abbdc708dae962cd355",
+      "bytes": 55310
+    },
+    {
+      "path": "Valcrest_Pruefliste_1.7.13.csv",
+      "blob": "a539e7c111b0232ec86fdaefbe53bed0b9678d3e",
+      "bytes": 55692
+    },
+    {
+      "path": "Valcrest_Pruefliste_1.7.14.csv",
+      "blob": "5ff3c285529f8f43a63efc8b26f827f0c5251204",
+      "bytes": 56542
+    },
+    {
+      "path": "Valcrest_Pruefliste_1.7.15.csv",
+      "blob": "89d5bc6e979b8bf739c8708d759b4f70366b9154",
+      "bytes": 55895
+    },
+    {
+      "path": "Valcrest_Research_1.5/electrica/Valcrest_Arkanum.html",
+      "blob": "9b6c6a2c10cfb307d1e4e957d44678cb0536aa01",
+      "bytes": 3842915
+    },
+    {
+      "path": "Valcrest_Research_1.5/electrica/Valcrest_Electrica.html",
+      "blob": "9b6c6a2c10cfb307d1e4e957d44678cb0536aa01",
+      "bytes": 3842915
+    },
+    {
+      "path": "Valcrest_Research_1.5/electrica/Valcrest_Electrica_009.html",
+      "blob": "20d25f7f27ffaf42be1e3a10ddc2f127cc508967",
+      "bytes": 3842915
+    },
+    {
+      "path": "Valcrest_Research_1.5/electrica/Valcrest_Nexus.html",
+      "blob": "86e66942982d955ab08aabe88a06b27e8d470725",
+      "bytes": 3842915
+    },
+    {
+      "path": "Valcrest_Research_1.5/electrica/Valcrest_Runenwaage.html",
+      "blob": "42db1153e977ea4a9abe37f3f44e72f68cb5c5de",
+      "bytes": 3842915
+    }
+  ]
+}
