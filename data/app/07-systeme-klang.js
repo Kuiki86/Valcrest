@@ -28,7 +28,7 @@ function rc39Observe() {
 }
 function rc39ToolPanel(it) {
   if (!it.placed || S.combat || S.pending) return '';
-  const name = { 'IX-H09': 'Nachricht schreiben', 'IX-H10': 'Termine verwalten' }[it.def];
+  const name = { 'IX-C26':'Erinnerungsorte ansehen', 'IX-H05':'Andenken verwalten', 'IX-H09': 'Nachricht schreiben', 'IX-H10': 'Termine verwalten' }[it.def];
   if (!name) return '';
   return rc11TimedInfo(it) + '<button data-a="rc39Open" data-u="' + esc(it.uid) + '">' + name + '</button>';
 }
@@ -36,6 +36,8 @@ function rc39Open(uid) {
   if (!rc39Available()) return;
   const it = rc39Item(uid);
   if (!it) return;
+  if (it.def === 'IX-H05') return rc11KeepsakeOpen(uid);
+  if (it.def === 'IX-C26') return rc11MemoryOpen(uid);
   if (it.def === 'IX-H09') return rc11MessageOpen(uid);
   if (it.def === 'IX-H10') return rc11DeadlineOpen(uid);
 }
@@ -327,6 +329,150 @@ function rc11OpportunityEcho(uid, d, t, random = Math.random) {
       t +
       '. Es bleibt eine Möglichkeit, keine geschehene Vergangenheit.'
   });
+}
+
+function rc11KeepsakeCandidates(uid) {
+  return S.inv.items.filter(
+    (i) => i.uid !== uid && i.placed && IT[i.def] && shapeOf(i).cells.length === 1 && i.def !== 'IX-H05'
+  );
+}
+function rc11KeepsakeOpen(uid) {
+  const it = S.inv.items.find((i) => i.uid === uid && i.placed && i.def === 'IX-H05'),
+    npc = S.talk?.n;
+  if (!it) return;
+  const saved = S.rc11Narrative?.keepsakes?.[uid] || [];
+  modal(
+    '<h2>Erinnerungsstücke</h2><p class="small">Gespräch mit ' +
+      esc(npc || 'Kein aktives Gespräch') +
+      ' · ' +
+      saved.length +
+      '/4</p>' +
+      saved
+        .map(
+          (x) =>
+            '<div class="row"><span>' +
+            esc(x.name) +
+            ' · ' +
+            esc(x.npc) +
+            '</span><button data-a="rc11KeepRemove" data-u="' +
+            esc(uid) +
+            '" data-v="' +
+            esc(x.item) +
+            '">Lösen</button></div>'
+        )
+        .join('') +
+      rc11KeepsakeCandidates(uid)
+        .filter((i) => npc && S.npcs[npc] && !saved.some((x) => x.item === i.uid))
+        .map(
+          (i) =>
+            '<button class="opt" data-a="rc11KeepAdd" data-u="' +
+            esc(uid) +
+            '" data-v="' +
+            esc(i.uid) +
+            '">' +
+            esc(itemName(i)) +
+            '</button>'
+        )
+        .join('') +
+      '<button data-a="close">Schließen</button>'
+  );
+}
+function rc11KeepsakeBonus(skill) {
+  if (skill !== 'Einblick' || S.combat || !rc39Here(S.talk?.n)) return 0;
+  return S.inv.items.some(
+    (i) =>
+      i.placed &&
+      i.def === 'IX-H05' &&
+      (S.rc11Narrative?.keepsakes?.[i.uid] || []).some(
+        (x) => x.npc === S.talk.n && S.inv.items.some((k) => k.uid === x.item && k.placed)
+      )
+  )
+    ? 1
+    : 0;
+}
+function rc11MemoryOpen(uid) {
+  const it = S.inv.items.find((i) => i.uid === uid && i.placed && i.def === 'IX-C26');
+  if (!it) return;
+  const n = S.rc11Narrative || {},
+    places = [...new Set([S.loc, ...(n.visited || []), ...(n.decisions || []).map((x) => x.loc)])].filter(
+      (k) => DIST[k]
+    );
+  const memories = places.map((k) => ({ k, events: (n.decisions || []).filter((x) => x.loc === k).length }));
+  modal(
+    '<h2>Erinnerungsresonanz</h2>' +
+      memories
+        .map(
+          (x) =>
+            '<p class="small">' +
+            esc(DIST[x.k].n) +
+            (x.k === S.loc ? ' · Hier' : x.events ? ' · Erlebte Entscheidungen: ' + x.events : ' · Erkundet') +
+            '</p>'
+        )
+        .join('') +
+      rc11KeepsakeResonance(uid)
+        .map(
+          (x) =>
+            '<p class="small">Eine Erinnerung an ' +
+            esc(x.npc) +
+            ' führt zurück nach ' +
+            esc(DIST[x.loc].n) +
+            '.</p>'
+        )
+        .join('') +
+      '<button data-a="close">Schließen</button>'
+  );
+}
+function rc11KeepsakeResonance(uid) {
+  const out = [];
+  for (const it of rc11AdjacentInstance(uid, 'IX-H05'))
+    for (const k of S.rc11Narrative?.keepsakes?.[it.uid] || []) {
+      if (!S.inv.items.some((i) => i.uid === k.item && i.placed)) continue;
+      const loc = k.loc;
+      if (Object.hasOwn(DIST, loc) && !out.some((x) => x.npc === k.npc)) out.push({ npc: k.npc, loc });
+    }
+  return out;
+}
+function rc11RestMemory(random = Math.random) {
+  const n = S.rc11Narrative;
+  if (!n || n.lastKeepsakeRestDay === S.day) return false;
+  const rows = S.inv.items
+    .filter((i) => i.placed && i.def === 'IX-H05')
+    .flatMap((i) =>
+      (n.keepsakes?.[i.uid] || []).filter((k) => S.inv.items.some((x) => x.uid === k.item && x.placed))
+    );
+  if (!rows.length || random() >= 0.2) return false;
+  const k = rows[Math.floor(random() * rows.length)] || rows[0];
+  n.lastKeepsakeRestDay = S.day;
+  S.log.push({ who: 'sys', text: 'Beim Rasten erinnerst du dich an ' + k.npc + ' und an ' + k.name + '.' });
+  return true;
+}
+
+function rc11KeepsakeChange(uid, item, remove) {
+  if (!rc39Available() || !rc39Item(uid, 'H05')) return false;
+  const npc = S.talk?.n,
+    existing = S.rc11Narrative?.keepsakes || {},
+    list = existing[uid] || [];
+  const k = rc11KeepsakeCandidates(uid).find((i) => i.uid === item);
+  if (
+    remove
+      ? !list.some((x) => x.item === item)
+      : !rc39Here(npc) ||
+        !k ||
+        list.length >= 4 ||
+        Object.values(existing).some((a) => Array.isArray(a) && a.some((x) => x.item === item))
+  )
+    return false;
+  const result = txUI('rc11Keepsake', { uid, item, remove, npc }, () => {
+    const records = (rc11TravelMemory().keepsakes ??= {});
+    records[uid] = remove
+      ? list.filter((x) => x.item !== item)
+      : [...list, { item, npc, name: itemName(k), loc: S.loc, day: S.day }];
+  });
+  if (result.status !== 'ok') return false;
+  save();
+  render();
+  rc11KeepsakeOpen(uid);
+  return true;
 }
 
 /* ============ Wiederholungs-Wächter ============ */
