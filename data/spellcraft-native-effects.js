@@ -9,8 +9,9 @@
   const {observeArenaReaction,observeArenaRound,assertDeferredContinuationAllowed,inventory}=full;
   root.ValcrestSpellcraftNativeEffects=Object.freeze({observeArenaReaction,observeArenaRound,assertDeferredContinuationAllowed,inventory});
  }
-})(typeof globalThis!=="undefined"?globalThis:this,function({same,ok,id,int,hash,weather,bridge,environment,ritual}){
+})(typeof globalThis!=="undefined"?globalThis:this,function(deps){
 'use strict';
+const {same,ok,id,int,hash,weather,bridge,environment,ritual}=deps;
 const slots=['combat','suspendedCombat'];
 const stores=['persist','queue','traps'];
 const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition',nativeSlot:'nativeSlot',decoy:'nativeDecoy',heroCondition:'nativeHeroCondition',arenaEffect:'nativeArenaEffect',worldHealth:'nativeWorldHealth',arenaGuard:'nativeArenaGuard'};
