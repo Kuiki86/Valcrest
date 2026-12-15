@@ -37,3 +37,32 @@ K03 Buchsystem; K04 Kirche/Philosophie; K05 heilige Zauber; K06 Rituale; K07 Nat
 
 ## K03 – Integrationspräzisierung
 Prüfung #143 (dbc5b77e): Discovery verwaltet vor allem innovative Fähigkeiten, Forschung und Freigabe; kein nachgewiesener fertiger statischer Folianten-Belohnungspfad. Daher erst isolierte Buchprojektion, anschließend gezielter gemeinsamer Host-Vertrag für statische Fundquittungen, ohne neue Save-Datenbank oder Umweg über Forschungsanträge. Keine implizite Produktionsfreigabe. Unbekannte Geheimnisse und Belohnungen bleiben in der privaten Katalogprojektion, nicht im UI-/DM-Paket. Bei rein clientseitig ausgeliefertem Katalog ist Schutz vor Quelltextinspektion nicht garantiert.
+
+## K-E03 – Untersuchungsinteraktion
+OFFEN: A automatisch, B manuell, C kombiniert. Keine Implementierung der Spielregel vor Freigabe. Die reine Buchprojektion ist davon unabhängig.
+
+## Verbindlicher Entwicklungsprozess (Nutzervorgabe 15.12.2026)
+Kein Sammel-PR nach Vorbild #142. Jeder PR hat genau einen klar abgegrenzten, eigenständig abnehmbaren Modulvertrag oder eine kleine Host-Integration. Eigenständige Tests, kompatible Schnittstellen, dokumentierte Abhängigkeiten und keine unbeabsichtigte Produktionsfreischaltung. Neue unabhängige Branches vom aktuellen Main; abhängige Module erst nach Merge der Grundlage darauf aufbauen oder getrennt gestapelt mit ausdrücklich benanntem Basis-PR. Keine kopierten Engine-Dateien und kein Zusammenziehen aller Entwicklungsbranches. Main nicht direkt ändern. PR bei fachlich abgeschlossener, eigenständig prüfbarer Teilfunktion eröffnen; CI und Merge-Konflikte vor Merge prüfen. Keine automatische Zusammenführung. Prototypen, große Assets und Test-Fixtures getrennt halten; nur notwendige Laufzeit-/Testdateien ins jeweilige Modul. Entscheidungen mit Nutzer abstimmen; verbindliche Spielregeln im Protokoll festhalten. Technische Größenleitlinie: bevorzugt wenige zusammengehörige Dateien; Umfang nach Funktion, nicht künstlicher Zeilenzahl.
+
+### Modulschnitt und Merge-Reihenfolge
+| Paket | Grenze | Abhängigkeit |
+|---|---|---|
+| BOOK-01 | Titel-/Exemplar-Katalog, sichtbare Projektion, Tests | keine |
+| BOOK-02 | Untersuchungsmethoden, Hinweise, autorisierte Nachweise | BOOK-01, K-E03 |
+| BOOK-03 | native Besitz-/Fundquittung und einmalige Belohnung | BOOK-02, Discovery-/Save-Host-Vertrag |
+| BOOK-04 | Buch-UI, barrierefreie Seiten und Interaktion | BOOK-02; produktive Vergabe erst BOOK-03 |
+| LEARN-01 | fachübergreifende Lern- und Spezialisierungsregeln | K-E01, vorhandene Pfad-IDs |
+| LEARN-02 | native Unterrichts-/Prüfungsquittung | LEARN-01, bestehender Save |
+| CHURCH-01 | Theologie, Philosophie, Dämonologie (Katalog und Lektionen) | LEARN-01 |
+| HOLY-01 | heilige Zauber: Katalog, Regeln, Tests | Spellcraft-Schnittstelle |
+| HOLY-02 | Wasserweihe und Item-Interaktion | HOLY-01, Inventar-/Effektvertrag |
+| HOLY-03 | Exorzismus-Ritual und Prüfungen | HOLY-01, Ritual-/Host-Vertrag |
+| WILD-01 | Naturkunde, Bestiarium und Pflanzenkatalog | LEARN-01, Kreaturendaten |
+| WILD-02 | Survival: Spielwasser, Nahrung, Lager | WILD-01, bestehende Welt-/Zeitengine |
+| BOW-01 | Bogenmanöver und Spezialmunition | bestehende Kampf-/Munitionsschnittstelle |
+| MARTIAL-01 | Waffenmeisterschaft: Erweiterung der vorhandenen XP-Mechanik | bestehende Mastery Engine |
+| MARTIAL-02 | Waffen-/Schildmanöver | MARTIAL-01, Combat |
+| MARTIAL-03 | Kriegskunst und Klassenlektionen | LEARN-01 |
+| HOST-* | getrennte produktive Anbindung pro Modul | zugehörige freigegebene Modulversion |
+| ASSET-* | Inhalte, Bilder und VFX in begrenzten, thematischen Paketen | zugehörige freigegebene IDs |
+Die Aufteilung ist technische Arbeitsplanung, keine Genehmigung noch offener Spielregeln. Unabhängige Pakete dürfen parallel entstehen. Kein globaler Abschluss-PR erforderlich.
