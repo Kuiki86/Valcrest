@@ -43,7 +43,10 @@ function setup({rc11=true,allowed=true,open=true,money=500,price=100,quoted=100,
 }
 test('Real catalog matches independent release allowlist',()=>{const {sortedIds}=require('./rc11-release-fixtures.cjs');assert.deepEqual(realRC.ids.filter(id=>realRC.canAcquire(id)).sort(),sortedIds);for(const id of realRC.ids.filter(id=>!sortedIds.includes(id)))assert.equal(realRC.canAcquire(id),false)});
 test('Allowed RC11 purchase performs exactly one transfer',()=>{
- const x=setup();x.invoke();assert.equal(x.hero.cu,400);assert.equal(x.S.inv.items[0],x.item);assert.equal(x.stock.length,0);assert.equal(x.events.saved,1);assert.equal(x.events.rendered,1);assert.deepEqual(x.events.offerBought,[x.item],'RC39-Zweitangebot genau mit dem gekauften Exemplar');
+ const x=setup();x.invoke();assert.equal(x.hero.cu,400);assert.equal(x.S.inv.items[0],x.item);assert.equal(x.stock.length,0);assert.equal(x.events.saved,1);assert.equal(x.events.rendered,1);assert.deepEqual(x.events.offerBought,[],'ohne gespeichertes Angebot keine Nachprüfung');
+});
+test('Stored RC39 offer is followed up with exactly the bought item',()=>{
+ const x=setup();x.S.rc11Narrative={offers:[{uid:x.item.uid}]};x.invoke();assert.equal(x.hero.cu,400);assert.deepEqual(x.events.offerBought,[x.item]);
 });
 test('Disallowed RC11 purchase blocked by host despite direct forged action',()=>{
  const x=setup({allowed:false});x.invoke();assert.equal(x.hero.cu,500);assert.equal(x.stock.length,1);assert.equal(x.S.inv.items.length,0);assert.equal(x.events.saved,0);assert.deepEqual(x.events.offerBought,[],'kein Zweitangebot ohne Kauf');
@@ -70,7 +73,7 @@ test('Legacy non-RC11 purchase independent of resolver',()=>{
  const x=setup({rc11:false,allowed:false});delete x.globalThis.VC_RC11;x.invoke();assert.equal(x.hero.cu,400);assert.equal(x.S.inv.items.length,1);
 });
 test('Repeated old action is rejected and does not double debit',()=>{
- const x=setup();x.invoke();x.invoke();assert.equal(x.hero.cu,400);assert.equal(x.S.inv.items.length,1);assert.equal(x.events.saved,1);assert.equal(x.events.offerBought.length,1,'Zweitangebot nur einmal');
+ const x=setup();x.invoke();x.invoke();assert.equal(x.hero.cu,400);assert.equal(x.S.inv.items.length,1);assert.equal(x.events.saved,1);x.S.rc11Narrative={offers:[{uid:'x'}]};x.invoke();assert.equal(x.events.offerBought.length,0,'wiederholte alte Aktion löst keine Nachprüfung aus');
 });
 test('Location changes before commit reject the pending transaction',()=>{const x=setup({deferred:true});x.invoke();x.S.loc='elsewhere';x.events.pending();assert.equal(x.hero.cu,500);assert.equal(x.stock.length,1);assert.equal(x.S.inv.items.length,0);assert.equal(x.events.saved,0);});
 test('Dealer closes before commit reject the pending transaction',()=>{const x=setup({deferred:true});x.invoke();x.close();x.events.pending();assert.equal(x.hero.cu,500);assert.equal(x.stock.length,1);assert.equal(x.events.saved,0);});
