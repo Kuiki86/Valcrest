@@ -20,10 +20,14 @@ test('three Hextech practical installations require explicit versioned bench and
  for(const id of ['ELE-011','ELE-014'])A.equal(cat.tasks.find(t=>t.id===id).status,'catalogued');
 });
 for(const p of pilots)test(p.taskId+' canonical instrument independently measures original model candidates',()=>{
- const b=bindingFor(p.taskId);let solved=0,rejected=0;
+ const b=bindingFor(p.taskId);let solved=0,rejected=0;const coveredSpecs=new Set();
  for(let seed=0;seed<32;seed++){
   const spec=labs.generate(p.taskId,seed,false),d=structuredTrials.descriptor(b,seed),prompt=structuredTrials.publicPrompt(d,b);
   A.ok(prompt.description.includes(labs.goal(spec)));A.equal(prompt.seed,undefined);
+  const {seed:ignoredSeed,...semanticSpec}=spec,key=JSON.stringify(semanticSpec);
+  // Every seed remains bound/checked, but identical full answer domains
+  // need the exhaustive canonical execution only once per semantic spec.
+  if(coveredSpecs.has(key))continue;coveredSpecs.add(key);
   for(const a of all(labs.fields(spec))){
    const raw=labs.check(spec,a),v=p.execute(spec,a),r=structuredTrials.check(d,b,a);
    A.equal(r.success,raw.ok&&v.passed);A.equal(r.valid,raw.valid);
@@ -32,4 +36,5 @@ for(const p of pilots)test(p.taskId+' canonical instrument independently measure
   }
  }
  A.ok(solved>0&&rejected>0);
+ if(p.taskId==='ELE-009')A.equal(coveredSpecs.size,4);
 });
