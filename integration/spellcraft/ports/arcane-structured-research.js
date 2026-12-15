@@ -5,6 +5,7 @@
 // independently rechecked binding, never a descriptor from the client.
 const scalar=new Set(['MEC-001','OPT-001','ELE-006']);
 const qualifiedPromptIds=Object.freeze(['ARC-004']);
+const practicalStamps=Object.freeze({'OPT-007':'opt007-rack-v1','OPT-014':'opt014-chamber-v1'});
 const fields=['actorId','runId','epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
 const validId=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const rev=x=>Number.isSafeInteger(x)&&x>=0;
@@ -39,9 +40,9 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models,pr
  ok(typeof sourceCommit==='string'&&/^[a-f0-9]{40}$/.test(sourceCommit)&&validId(catalogRevision)&&validId(design?.revision),'SOURCE');
  ok(Array.isArray(design.tasks)&&design.tasks.length===123&&Array.isArray(models)&&models.length===3,'COVERAGE');
  const designRevision=design.revision,tasks=new Map(),byId=new Map(),practicalById=new Map();
- ok(Array.isArray(practical)&&practical.length<=1,'PRACTICAL_ADAPTERS');
+ ok(Array.isArray(practical)&&practical.length<=Object.keys(practicalStamps).length,'PRACTICAL_ADAPTERS');
  for(const p of practical){
-  ok(p?.taskId==='OPT-007'&&p.revision==='opt007-rack-v1'&&typeof p.execute==='function'&&!practicalById.has(p.taskId),'PRACTICAL_ADAPTER');
+  ok(Object.hasOwn(practicalStamps,p?.taskId)&&p.revision===practicalStamps[p.taskId]&&typeof p.execute==='function'&&!practicalById.has(p.taskId),'PRACTICAL_ADAPTER');
   practicalById.set(p.taskId,Object.freeze({revision:p.revision,execute:p.execute}));
  }
  for(const t of design.tasks){
@@ -123,8 +124,9 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models,pr
  function publicPrompt(saved,binding){
   const {m,p,controls,practical}=recheck(saved,binding);
   if(practical){
-   ok(p.taskId==='OPT-007'&&typeof m.goal==='function','PRACTICAL_PROMPT');
-   return freeze({taskId:p.taskId,title:'Praktischer Fokussierungsprüfstand',description:m.goal(p)+' Prüfe die beiden Strahlpfade im Prüfstand.',controls:copy(controls)});
+   ok(Object.hasOwn(practicalStamps,p.taskId)&&typeof m.goal==='function','PRACTICAL_PROMPT');
+   const title=p.taskId==='OPT-007'?'Praktischer Fokussierungsprüfstand':'Praktische Lichtkammer';
+   return freeze({taskId:p.taskId,title,description:m.goal(p)+' Prüfe die Strahlpfade im instrumentierten Prüfstand.',controls:copy(controls)});
   }
   ok(qualifiedPromptIds.includes(p.taskId),'PROMPT_UNQUALIFIED');
   ok(p.taskId==='ARC-004'&&rev(p.targetEighth)&&p.targetEighth<8,'PROMPT_SPEC');
