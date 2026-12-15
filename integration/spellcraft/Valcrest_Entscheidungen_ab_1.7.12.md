@@ -707,3 +707,13 @@ Nutzerentscheidung wörtlich: „Beim Speichern bleiben wir beim alten Speichers
 - `ports/arcane-practical-review.json`: alle 37 konkret abgeglichen, Quellrevision/Lernziel/Effektbezug, Modellgrenze, vorgeschlagener Prüfaufbau und individueller nativer Rest. Kandidaten-Engines sind Hinweise, keine Freigabe. ARC-015: konstante 3×3-Lehrzone vs. native 5×5 ab Rang 4. ARC-011: acht Lehr-Wahrheitstabellenfälle sind nicht identisch mit tatsächlichen Rune-Permission-Ereignissen. ARC-016: Vergleich mit bestehendem fusionMana, keine neue Kostenformel. Tests für die tatsächlichen Original-Modelle und diese Vergleichspunkte ergänzt. Keine native praktische Freigabe durch bloße Modellantwort oder Ressourcenabzug.
 
 - Originale #163-Laboroberfläche: Review-Adapter `hosted-arcane-presenter.js` übernimmt unverändert die Originalregler, Messwerte, Visualisierungen und Deep-Lab-Interaktionen für einen fest gebundenen Versuch. Lokale Seed-/Übungswechsel und lokale Abschluss-/Hilfebewertung deaktiviert; nur Antwort/Attempt/Request an separaten Host-Callback. Browser-Qualifikation für 37 Modelle × 2 Auflösungen mit originalem serverseitig getrenntem Modellcheck im CI ergänzt. Dies ist ein isolierter Anbindungsnachweis, kein produktiver Native-Save- oder praktischer Materialversuch. Kein neuer Solver, keine Änderung an #163.
+
+
+## 54 · Vorläufige Freigabe der 37 praktischen Rezepte (15.12.2026)
+
+Nutzer: „Dan los, übernehme deine rezeptrezeptvorschläge erst einmal“.
+
+- Alle 37 konkreten Rezeptmengen und Material-IDs aus der abgeglichenen Ressourcenmatrix sind als vorläufige Balancingwerte genehmigt. Zentraler unveränderter Snapshot: `ports/approved-practical-recipes.json`. Entscheidung 53 B, Rundung, Zeit und Forschungs-XP bleiben verbindlich.
+- Die Genehmigung betrifft die Kosten, nicht pauschal neue Zauber, Wirkungen, Produkte oder technische Installationen. Originale #163-Lehrversuche bleiben ressourcenfrei. Praktische Varianten benötigen getrennte nachgewiesene Ausführung und einen gebundenen Prüfaufbau; keine automatische Freigabe durch den Rezeptkatalog.
+- Der Preisport kann die genehmigten Rezepte lesen; eine native praktische Regel verlangt einen tatsächlich installierten, versionsgebundenen praktischen Katalogeintrag. Der Browser-Referenzmodus bleibt unverändert.
+- CI 49643467683: alle drei Integrationsjobs erfolgreich; 74/74 Original-Laboransichten mit gebundener Modellprüfung bei 385/1280 px bestanden. Dies ist weiterhin keine praktische Welt-/Materialqualifikation.

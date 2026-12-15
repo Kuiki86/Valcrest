@@ -23,6 +23,7 @@ const select=(file,starts)=>{
 add(path.join(engine,'optics_engine.js'),'const {ok}=p;\n'+select('ray_engine.js',['const EPS=','function unit(','function dot('])+'\n'+select('optics_engine.js',['function incidence(','function reflect('])+'\nmodule.exports={reflect};');
 add(path.join(research,'catalog.json'),'module.exports='+json(require('../Valcrest_Research_1.5/catalog.json'))+';');
 add(path.join(ports,'research-resource-design.json'),'module.exports='+json(require('./research-resource-design.json'))+';');
+add(path.join(ports,'approved-practical-recipes.json'),'module.exports='+json(require('./approved-practical-recipes.json'))+';');
 for(const name of ['core.js','hextech/circuit.js','electrica/lesson.js','electrica/trials.js'])
  add(path.join(research,name),fs.readFileSync(path.join(research,name),'utf8'));
 for(const name of ['native-workshop-host.js','native-workshop-impact.js','native-research-access.js','existing-save.js','local-workshop.js','workshop.js','research-source.js','research-progress.js','research-rules.js','research-reservations.js','stale-research-reservations.js','research-hints.js','research-evidence.js'])

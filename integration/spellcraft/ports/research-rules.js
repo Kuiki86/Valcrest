@@ -4,6 +4,7 @@
 // recipe, reservation or material-consuming native attempt is installed.
 const raw=require('../Valcrest_Research_1.5/catalog.json');
 const resourceDesign=require('./research-resource-design.json');
+const practicalApproval=require('./approved-practical-recipes.json');
 const {ok,int,id}=require('../valcrest_spellcraft_work/modular_transaction');
 const levels=Object.freeze([null,[30,10],[45,20],[60,30],[90,45],[120,60]]);
 // Percentages apply to the exact trusted recipe reserved for the attempt.
@@ -52,6 +53,28 @@ function resourceRequirement(taskId){
  const row=requirements.get(taskId);ok(row&&resourcePolicy(row.modelResourceType).successPercent===0&&row.recipe.mana===0&&Object.keys(row.recipe.materials).length===0,'RESEARCH_RESOURCE_MATRIX');
  return {...structuredClone(row),sourceCommit:resourceDesign.sourceCommit,decision:53,authorizing:false};
 }
+const practicalRecipes=new Map(practicalApproval.recipes.map(r=>[r.taskId,r]));
+ok(practicalApproval.decision===54&&practicalApproval.resourceDecision===53&&practicalApproval.sourceCommit===resourceDesign.sourceCommit&&
+ practicalRecipes.size===37&&practicalApproval.recipes.length===37&&resourceDesign.rows.filter(r=>r.practicalProposal).length===37&&
+ [...practicalRecipes.values()].every(r=>{
+  const p=requirements.get(r.taskId)?.practicalProposal;
+  return p&&r.type===p.type&&r.purpose===p.purpose&&JSON.stringify(r.recipe)===JSON.stringify(p.recipe)&&resourcePolicy(r.type).successPercent===100;
+ }),'PRACTICAL_RECIPE_APPROVAL');
+function practicalRequirement(taskId){
+ const r=practicalRecipes.get(taskId);ok(r,'PRACTICAL_RECIPE_UNKNOWN');
+ const q=quote(taskId),policy=resourcePolicy(r.type);
+ return {...structuredClone(r),decision:54,sourceCommit:practicalApproval.sourceCommit,minutes:q.minutes,baseXP:q.baseXP,
+  failurePercent:policy.failurePercent,abortPercent:policy.abortPercent,authorizing:false};
+}
+// A cost policy alone does not install a trial. Only an explicit native
+// practical catalogue entry, checked again by the host, can use this rule.
+function readPracticalRule(base,order,phase,entry){
+ const r=practicalRequirement(order.taskId);
+ ok(entry?.id===order.taskId&&entry.status==='implemented'&&entry.executionMode==='practical'&&entry.sourceCommit===r.sourceCommit&&
+  entry.recipeDecision===54&&entry.practicalRevision===order.structured?.practicalRevision,'PRACTICAL_RULE_UNAVAILABLE');
+ const q=ruleFor({...quote(order.taskId),...r.recipe,status:'structured-simulation-rule'},base,order,phase);
+ return {...q,...(phase==='launch'?{reservationType:r.type}:{})};
+}
 const references=Object.freeze({'MEC-001':'measurement','OPT-001':'simulation','ELE-006':'simulation'});
 const records=Object.freeze(Object.fromEntries(raw.map(t=>{
  const [minutes,baseXP]=levels[t.level]??[];
@@ -89,4 +112,4 @@ function createStructuredSimulationRules(){
  }
  return Object.freeze({quote:simulationQuote,readRule:(base,order,phase)=>ruleFor(simulationQuote(order.taskId),base,order,phase)});
 }
-module.exports={quote,readRule,createStructuredSimulationRules,resourceRequirement,resourcePolicy,splitResearchResources,listResourcePolicies:()=>Object.keys(policies).map(resourcePolicy),list:()=>Object.keys(records).map(quote)};
+module.exports={quote,readRule,createStructuredSimulationRules,resourceRequirement,practicalRequirement,readPracticalRule,resourcePolicy,splitResearchResources,listResourcePolicies:()=>Object.keys(policies).map(resourcePolicy),list:()=>Object.keys(records).map(quote)};

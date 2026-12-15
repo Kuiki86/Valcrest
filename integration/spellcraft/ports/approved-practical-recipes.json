@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "decision": 54,
+  "resourceDecision": 53,
+  "sourceCommit": "8187d369fb033b9bbe06f6e5c77f4600357364e5",
+  "status": "approved-provisional-balancing",
+  "recipes": [
+    {
+      "taskId": "ALC-004",
+      "type": "alchemy",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "kraeuter": 1
+        }
+      },
+      "purpose": "Fiktive Lösungsprobe"
+    },
+    {
+      "taskId": "ALC-006",
+      "type": "alchemy",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "kraeuter": 2
+        }
+      },
+      "purpose": "Verdünnungsprobe"
+    },
+    {
+      "taskId": "ALC-007",
+      "type": "alchemy",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "staub": 2
+        }
+      },
+      "purpose": "Arkane Kristallprobe"
+    },
+    {
+      "taskId": "ALC-008",
+      "type": "alchemy",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "kraeuter": 2,
+          "ess_wind": 1
+        }
+      },
+      "purpose": "Essenzprobe"
+    },
+    {
+      "taskId": "ALC-013",
+      "type": "alchemy",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "erz": 1,
+          "staub": 1
+        }
+      },
+      "purpose": "Korrosions-Prüfkörper"
+    },
+    {
+      "taskId": "ALC-015",
+      "type": "alchemy",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "kraeuter": 3,
+          "staub": 1
+        }
+      },
+      "purpose": "Mehrstufige Valcrest-Probe"
+    },
+    {
+      "taskId": "ALC-016",
+      "type": "alchemy",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "kraeuter": 2,
+          "ess_arkan": 1
+        }
+      },
+      "purpose": "Essenzanalyse"
+    },
+    {
+      "taskId": "ALC-017",
+      "type": "optimization",
+      "recipe": {
+        "mana": 8,
+        "materials": {
+          "staub": 2,
+          "erz": 1
+        }
+      },
+      "purpose": "Praktischer Transmutationstest"
+    },
+    {
+      "taskId": "ALC-018",
+      "type": "alchemy",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "kraeuter": 3,
+          "ess_natur": 1,
+          "staub": 2
+        }
+      },
+      "purpose": "Meisterliche Prozessprobe"
+    },
+    {
+      "taskId": "ARC-009",
+      "type": "optimization",
+      "recipe": {
+        "mana": 4,
+        "materials": {
+          "staub": 1
+        }
+      },
+      "purpose": "Trugbildkalibrierung"
+    },
+    {
+      "taskId": "ARC-011",
+      "type": "rune",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "tinte": 2
+        }
+      },
+      "purpose": "Prüfrune mit tatsächlicher Inschrift"
+    },
+    {
+      "taskId": "ARC-014",
+      "type": "optimization",
+      "recipe": {
+        "mana": 6,
+        "materials": {
+          "staub": 2
+        }
+      },
+      "purpose": "Gegenwellenkalibrierung"
+    },
+    {
+      "taskId": "ARC-015",
+      "type": "optimization",
+      "recipe": {
+        "mana": 8,
+        "materials": {
+          "staub": 2
+        }
+      },
+      "purpose": "Nullzonenkalibrierung"
+    },
+    {
+      "taskId": "ARC-016",
+      "type": "rune",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "tinte": 4
+        }
+      },
+      "purpose": "Sphärische Verbindung auf Prüftafel"
+    },
+    {
+      "taskId": "ARC-017",
+      "type": "rune",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "tinte": 4
+        }
+      },
+      "purpose": "Brillanz-Prüftafel"
+    },
+    {
+      "taskId": "ARC-018",
+      "type": "rune",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "tinte": 4
+        }
+      },
+      "purpose": "Cataclym-Prüftafel"
+    },
+    {
+      "taskId": "ELE-007",
+      "type": "hextech",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "teile": 4,
+          "ess_blitz": 1
+        }
+      },
+      "purpose": "Versorgungsprüfstand"
+    },
+    {
+      "taskId": "ELE-009",
+      "type": "hextech",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "teile": 4
+        }
+      },
+      "purpose": "Reparaturprüfmodul"
+    },
+    {
+      "taskId": "ELE-011",
+      "type": "hextech",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "teile": 4,
+          "ess_blitz": 1
+        }
+      },
+      "purpose": "Speichermodul"
+    },
+    {
+      "taskId": "ELE-014",
+      "type": "hextech",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "teile": 4,
+          "erz": 4
+        }
+      },
+      "purpose": "Prüfwandler"
+    },
+    {
+      "taskId": "ELE-016",
+      "type": "hextech",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "teile": 7,
+          "ess_blitz": 2,
+          "erz": 4
+        }
+      },
+      "purpose": "Kernprototyp"
+    },
+    {
+      "taskId": "MAT-005",
+      "type": "materia",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "erz": 4
+        }
+      },
+      "purpose": "Belastungsprüfkörper"
+    },
+    {
+      "taskId": "MAT-006",
+      "type": "materia",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "staub": 4
+        }
+      },
+      "purpose": "Spröde Prüfprobe; Materialäquivalent noch zu qualifizieren"
+    },
+    {
+      "taskId": "MAT-007",
+      "type": "materia",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "erz": 8
+        }
+      },
+      "purpose": "Legierungsprüfkörper"
+    },
+    {
+      "taskId": "MAT-009",
+      "type": "materia",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "erz": 4,
+          "staub": 4
+        }
+      },
+      "purpose": "Rekonstruktions-Prüfkörper"
+    },
+    {
+      "taskId": "MAT-011",
+      "type": "materia",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "erz": 4
+        }
+      },
+      "purpose": "Wärmebehandelte Probe"
+    },
+    {
+      "taskId": "MAT-012",
+      "type": "materia",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "erz": 4,
+          "teile": 4
+        }
+      },
+      "purpose": "Verbundstoffprobe"
+    },
+    {
+      "taskId": "MAT-013",
+      "type": "materia",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "staub": 4
+        }
+      },
+      "purpose": "Kristallstrukturprobe"
+    },
+    {
+      "taskId": "MAT-014",
+      "type": "materia",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "erz": 8,
+          "teile": 4,
+          "staub": 4
+        }
+      },
+      "purpose": "Werkstoffmeisterprobe"
+    },
+    {
+      "taskId": "MEC-014",
+      "type": "hextech",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "teile": 4,
+          "erz": 4
+        }
+      },
+      "purpose": "Prüfkolben"
+    },
+    {
+      "taskId": "MEC-015",
+      "type": "hextech",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "teile": 7,
+          "erz": 4,
+          "holz": 4
+        }
+      },
+      "purpose": "Mechanisches Prüfwerk"
+    },
+    {
+      "taskId": "OPT-007",
+      "type": "optimization",
+      "recipe": {
+        "mana": 4,
+        "materials": {
+          "staub": 1
+        }
+      },
+      "purpose": "Praktische Fokussierung"
+    },
+    {
+      "taskId": "OPT-014",
+      "type": "optimization",
+      "recipe": {
+        "mana": 8,
+        "materials": {
+          "staub": 2,
+          "ess_licht": 1
+        }
+      },
+      "purpose": "Mehrstufige Lichtlenkung"
+    },
+    {
+      "taskId": "THE-010",
+      "type": "optimization",
+      "recipe": {
+        "mana": 6,
+        "materials": {
+          "ess_feuer": 1,
+          "ess_frost": 1
+        }
+      },
+      "purpose": "Temperaturkalibrierung"
+    },
+    {
+      "taskId": "THE-012",
+      "type": "hextech",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "teile": 7,
+          "erz": 4
+        }
+      },
+      "purpose": "Thermischer Prüfmaschinenaufbau"
+    },
+    {
+      "taskId": "VIT-013",
+      "type": "alchemy",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "kraeuter": 3
+        }
+      },
+      "purpose": "Fiktive Heilpflanzenproben"
+    },
+    {
+      "taskId": "VIT-015",
+      "type": "alchemy",
+      "recipe": {
+        "mana": 0,
+        "materials": {
+          "kraeuter": 3,
+          "saatgut": 1
+        }
+      },
+      "purpose": "Pflanzenprobenversuch ohne Erntefreigabe"
+    }
+  ]
+}
