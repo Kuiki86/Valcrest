@@ -102,7 +102,7 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
   const q=copy(input),a=await actor(session);
   ok(q&&Object.keys(q).sort().join(',')==='assignmentId,discoveryId,expectedRunId,expectedSaveRevision,planId,requestId'&&id(q.requestId)&&int(q.expectedSaveRevision),'LAUNCH_REQUEST');
   const e=boundary.open(q.expectedRunId),r=prior(e,a,q,'launch');
-  if(r){const t=store(e.base).attempts[r.attemptId];ok(t&&t.actorId===a.actorId&&t.runId===q.expectedRunId,'WORKSHOP_ATTEMPT_STALE');return {attemptId:t.attemptId,trial:t.trial,prompt:prompt(t)};}
+  if(r){const t=store(e.base).attempts[r.attemptId];ok(t&&t.actorId===a.actorId&&t.runId===q.expectedRunId,'WORKSHOP_ATTEMPT_STALE');return {attemptId:t.attemptId,trial:t.trial,prompt:prompt(t),helpLevel:t.helpLevel};}
   ok(e.base.persist.revision===q.expectedSaveRevision,'STALE_NATIVE_SAVE');
   // The existing Liber Inventorum's "Aufgabe öffnen" can reopen a persisted
   // unfinished attempt after an incorrect answer, modal close or reload.
@@ -117,9 +117,10 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
    const binding=discovery.prepareResearchLaunch({...current,catalog,actorId:a.actorId,request:q});
    ok(t.verified===true&&id(t.attemptId)&&int(t.expectedSaveRevision)&&t.expectedSaveRevision<q.expectedSaveRevision&&
     fields.every(f=>t[f]===binding[f])&&int(t.stage,0,2)&&int(t.seed,0,4294967295)&&int(t.helpLevel,0,3),'WORKSHOP_ATTEMPT_STALE');
-   return {attemptId:t.attemptId,trial:t.trial,prompt:prompt(t)};
+   return {attemptId:t.attemptId,trial:t.trial,prompt:prompt(t),helpLevel:t.helpLevel};
   }
-  return facade(e,a,q).launch(session,q);
+  const result=await facade(e,a,q).launch(session,q);
+  return {...result,helpLevel:taskHelpLevel(store(e.base),{actorId:a.actorId,runId:q.expectedRunId,taskId:game.S().spellcraft.workshop.attempts[result.attemptId].taskId})};
  }
  async function complete(session,input){
   const q=copy(input),a=await actor(session),e=boundary.open(q.expectedRunId);

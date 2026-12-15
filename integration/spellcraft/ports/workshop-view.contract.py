@@ -28,3 +28,31 @@ with sync_playwright() as pw:
             print('PASS',width,trial['trial'])
         page.close()
     browser.close()
+
+# Actual view's optional host-backed hints, with no automatic reveal or fourth level.
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/chromium'),args=['--no-sandbox'])
+    page=browser.new_page(viewport={'width':385,'height':820})
+    page.set_content('<main></main>')
+    page.evaluate("""async module_url=>{const {mountWorkshopTrial}=await import(module_url);
+     window.helpRequests=[];let release;window.releaseHelp=x=>release(x);
+     mountWorkshopTrial(document.querySelector('main'),{attemptId:'a1',trial:'weigh',prompt:{left:2,arm:2,right:1},helpLevel:0},{
+      newId:()=>`hint${helpRequests.length+1}`,submitAnswer:async()=>{throw Error('unexpected');},
+      requestHelp:q=>{helpRequests.push(q);return new Promise(r=>release=r);}
+     });}""",module_url)
+    one=page.get_by_role('button',name='I · Denkanstoß',exact=True)
+    two=page.get_by_role('button',name='II · Erkenntnis',exact=True)
+    three=page.get_by_role('button',name='III · Lösungsweg',exact=True)
+    expect(two).to_be_disabled();expect(three).to_be_disabled()
+    one.click();expect(page.get_by_role('button',name='Prüfen')).to_be_disabled()
+    page.evaluate("releaseHelp({attemptId:'a1',helpLevel:1,dialogue:{level:1,mentorName:'Mutter Wispel',title:'Denkanstoß',text:'Beobachte den Hebelarm.'}})")
+    expect(two).to_be_enabled();expect(three).to_be_disabled()
+    expect(page.get_by_text('Mutter Wispel – Denkanstoß: Beobachte den Hebelarm.')).to_be_visible()
+    two.click();page.evaluate("releaseHelp({attemptId:'a1',helpLevel:2,dialogue:{level:2,mentorName:'Mutter Wispel',title:'Erkenntnis',text:'Vergleiche Drehmomente.'}})")
+    expect(three).to_be_enabled();three.click()
+    page.evaluate("releaseHelp({attemptId:'a1',helpLevel:3,dialogue:{level:3,mentorName:'Mutter Wispel',title:'Lösungsweg',text:'Teile das Drehmoment durch die Gewichtskraft.'}})")
+    expect(page.get_by_role('button',name='Prüfen')).to_be_enabled()
+    assert page.evaluate('helpRequests.map(q=>q.level)')==[1,2,3]
+    assert page.locator('fieldset button').count()==3
+    browser.close()
+    print('PASS native workshop view three explicit mentor help levels')

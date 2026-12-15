@@ -32,7 +32,7 @@ export function attachInventorum(root,view,{mountDiscoveryPanel,readScreen,execu
 // W16: host mounts this in the existing research modal via openResearch.
 // The puzzle is never solved or scored in the browser. The callback invokes
 // the authenticated existing-save submission service.
-export function mountWorkshopTrial(root,launch,{submitAnswer,newId,onClose=()=>{}}){
+export function mountWorkshopTrial(root,launch,{submitAnswer,requestHelp,newId,onClose=()=>{}}){
  const id=x=>typeof x==='string'&&/^[A-Za-z0-9_.-]{1,60}$/.test(x);
  const integer=x=>Number.isSafeInteger(x)&&x>=0;
  if(!id(launch?.attemptId)||typeof submitAnswer!=='function'||typeof newId!=='function'||!launch.prompt)throw Error('WORKSHOP_VIEW');
@@ -51,13 +51,37 @@ export function mountWorkshopTrial(root,launch,{submitAnswer,newId,onClose=()=>{
  input.type='number';input.inputMode='numeric';input.min='1';input.max=String(max);input.step='1';input.required=true;label.textContent='Antwort ';label.append(input);
  send.type='submit';send.textContent='Prüfen';close.type='button';close.textContent='Schließen';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.tabIndex=-1;
  form.append(label,send);section.append(heading,text,form,status,close);root.append(section);heading.focus();
- let pending=false,finished=false,closed=false;
+ let pending=false,finished=false,closed=false,helpLevel=launch.helpLevel??0;
+ if(!integer(helpLevel)||helpLevel>3)throw Error('WORKSHOP_HELP_LEVEL');
+ const helpButtons=[];
+ const dialogue=doc.createElement('p');dialogue.setAttribute('aria-live','polite');
+ function updateControls(){send.disabled=input.disabled=pending||finished;for(const [i,b] of helpButtons.entries())b.disabled=pending||finished||i+1>helpLevel+1;}
+ if(typeof requestHelp==='function'){
+  const box=doc.createElement('fieldset'),legend=doc.createElement('legend');legend.textContent='Rat des Lehrmeisters';box.append(legend);
+  for(const [i,title] of ['I · Denkanstoß','II · Erkenntnis','III · Lösungsweg'].entries()){
+   const b=doc.createElement('button');b.type='button';b.textContent=title;box.append(b);helpButtons.push(b);
+   b.addEventListener('click',async()=>{
+    const level=i+1;if(pending||finished||level>helpLevel+1)return;
+    pending=true;updateControls();
+    try{
+     const requestId=newId();if(!id(requestId))throw Error('WORKSHOP_REQUEST');
+     const r=await requestHelp({requestId,attemptId:launch.attemptId,level});
+     if(closed)return;
+     const h=r?.dialogue;
+     if(r?.attemptId!==launch.attemptId||!integer(r.helpLevel)||r.helpLevel<Math.max(helpLevel,level)||r.helpLevel>3||h?.level!==level||typeof h.mentorName!=='string'||typeof h.text!=='string'||typeof h.title!=='string')throw Error('WORKSHOP_HELP_RECEIPT');
+     helpLevel=r.helpLevel;dialogue.textContent=h.mentorName+' – '+h.title+': '+h.text;
+    }catch{if(!closed){finished=true;status.textContent='Hilfestatus unklar. Bitte Werkstatt neu laden.';}}
+    finally{pending=false;if(!closed)updateControls();}
+   });
+  }
+  box.append(dialogue);section.insertBefore(box,form);updateControls();
+ }
  function dismiss(){if(closed)return;closed=true;section.remove();if(previous?.isConnected)previous.focus();onClose();}
  close.addEventListener('click',dismiss);section.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dismiss();}});
  form.addEventListener('submit',async e=>{
   e.preventDefault();const answer=input.valueAsNumber;
   if(pending||finished||!integer(answer)||answer<1||answer>max)return;
-  pending=true;send.disabled=input.disabled=true;status.textContent='Antwort wird geprüft.';status.focus();
+  pending=true;updateControls();status.textContent='Antwort wird geprüft.';status.focus();
   try{
    const requestId=newId();if(!id(requestId))throw Error('WORKSHOP_REQUEST');
    const receipt=await submitAnswer({requestId,attemptId:launch.attemptId,answer});
@@ -67,7 +91,7 @@ export function mountWorkshopTrial(root,launch,{submitAnswer,newId,onClose=()=>{
    status.textContent=receipt.status==='completed'?'Aufgabe abgeschlossen.':finished?'Antwort nicht richtig. Kein weiterer Versuch verfügbar.':'Antwort nicht richtig. Du kannst es erneut versuchen.';
    if(!finished){send.disabled=input.disabled=false;input.focus();}else close.focus();
   }catch{if(!closed){finished=true;status.textContent='Prüfstatus unklar. Bitte Werkstatt neu laden.';close.focus();}}
-  finally{pending=false;}
+  finally{pending=false;if(!closed)updateControls();}
  });
  return {close:dismiss};
 }
