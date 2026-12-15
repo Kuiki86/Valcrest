@@ -15,7 +15,7 @@ const bindingFor=(id,runId='run',catalog=cat)=>({actorId:'hero',runId,epoch:0,di
 test('decision 55 classifies exactly 37 recipes, no overlapping modes or automatic installation',()=>{
  const approved=require('./approved-practical-recipes.json').recipes.map(r=>r.taskId).sort();
  A.deepEqual([...policy.teachingIds,...Object.keys(policy.engineStamps),...policy.pendingApplications].sort(),approved);
- A.equal(policy.teachingIds.length,22);A.equal(Object.keys(policy.engineStamps).length,10);A.equal(policy.pendingApplications.length,5);
+ A.equal(policy.teachingIds.length,22);A.equal(Object.keys(policy.engineStamps).length,15);A.equal(policy.pendingApplications.length,0);
  A.equal(cat.tasks.filter(t=>t.status==='implemented').length,22);
  A.throws(()=>projectCatalog(install,plain),/RESEARCH_TRIAL_INSTALLATION/);
  A.throws(()=>create({sourceCommit,design,catalogRevision:c.revision,models,teachingPractical:['ARC-017']}),/TEACHING_PRACTICAL_ADAPTER/);
