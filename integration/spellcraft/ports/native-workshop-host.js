@@ -12,7 +12,7 @@ const {projectCatalog}=require('./research-source');
 const rules=require('./research-rules');
 const {localEpoch}=require('../../../data/spellcraft-native-primitives.js');
 const copy=structuredClone;
-function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,authorize,readEpoch=localEpoch,readAssignment,readInstallation,allocateTrial,readRule=rules.readRule,openIsolated}={}){
+function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,authorize,readEpoch=localEpoch,readAssignment,readInstallation,allocateTrial,readRule=rules.readRule,readLessonHint,openIsolated}={}){
  if(enabled!==true)return Object.freeze({enabled:false});
  ok([authenticate,authorize,readEpoch,readAssignment,readInstallation,allocateTrial,readRule,openIsolated].every(f=>typeof f==='function')&&
   ['createRegistry','readDiscoveryProjection','createResearchLaunchService','createResearchCompletionService'].every(k=>typeof discovery?.[k]==='function'),'WORKSHOP_HOST_PORTS');
@@ -73,7 +73,7 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
    return result;
   }
   const shop=createLocalWorkshop({game,discovery,authenticate:async()=>a,
-   readMentorName:key=>nativeName(game,key)[0],
+   readMentorName:key=>nativeName(game,key)[0],readLessonHint,
    readContext:async(base,actor)=>{
     current();ok(same(base,e.base)&&actor.actorId===ownerId,'WORKSHOP_HOST_CONTEXT');
     const access=projectAccess(game,context,assignment,installation);
@@ -99,7 +99,7 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
 // Local single-player authority: no caller-supplied identity, installation,
 // assignment, seed or permission. The canonical native save is the authority
 // (not a network authentication service). A slot switch requires reinstallation.
-function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolated,randomSeed}={}){
+function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolated,randomSeed,lessonContent}={}){
  if(enabled!==true)return Object.freeze({enabled:false});
  ok(typeof randomSeed==='function'&&typeof discovery?.readSavedResearchAssignment==='function','NATIVE_REFERENCE_PORTS');
  const initial=game.S(),slot=game.U()?.slot,runId=initial?.persist?.run_id,ownerId=initial?.discovery?.ownerId;
@@ -108,7 +108,11 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
  const models=[['MEC-001','weigh'],['OPT-001','mirror'],['ELE-006','nodeRead']];
  ok(models.every(([,name])=>typeof trials[name]==='function'),'NATIVE_REFERENCE_SOLVER');
  // Installation IDs use the existing 60-character identifier contract, not the full catalog digest.
- const installationRevision='ref-'+c.hash(['native-reference-v1',c.revision,design.revision,models]).slice(0,48);
+ const content=copy(lessonContent);
+ ok(/^[a-f0-9]{40}$/.test(content?.sourceCommit??'')&&Object.keys(content.rows??{}).length===3&&models.every(([task,trial])=>{
+  const r=content.rows[task];return r?.teaching?.taskId===task&&r.teaching.trial===trial&&r.teaching.sourceCommit===content.sourceCommit&&Array.isArray(r.hints)&&r.hints.length===3&&r.hints.every(x=>typeof x==='string'&&x.trim());
+ }),'NATIVE_REFERENCE_CONTENT');
+ const installationRevision='ref-'+c.hash(['native-reference-v2',c.revision,design.revision,models,content]).slice(0,48);
  const token=Object.freeze({});
  function live(){
   const s=game.S(),u=game.U();
@@ -128,6 +132,7 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
   return discovery.readSavedResearchAssignment({state:actual,catalog,context:{verified:true,ownerId,runId,epoch:i.epoch,saveRevision:s.persist.revision,catalogRevision:c.revision}});
  }
  const api=createNativeWorkshopHost({enabled:true,game,discovery,openIsolated,
+  readLessonHint:(taskId,level)=>{ok(Object.hasOwn(content.rows,taskId)&&int(level,1,3),'WORKSHOP_HELP_LEVEL');return content.rows[taskId].hints[level-1];},
   authenticate:async session=>{live();return session===token?{actorId:ownerId}:null;},
   authorize:async(base,a)=>({verified:a.actorId===ownerId&&same(base,live()),ownerId,runId}),
   readInstallation:async b=>{const i=installation();ok(b.actorId===ownerId&&b.runId===runId&&b.epoch===i.epoch,'NATIVE_REFERENCE_INSTALLATION');return i;},
@@ -142,6 +147,23 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
    return {verified:true,taskId:b.taskId,trial,researchCatalogRevision:catalog.revision,stage:seed%3,seed};
   }
  });
- return Object.freeze({enabled:true,installation:()=>copy(installation()),openResearch:q=>api.openResearch(token,q),completeResearch:q=>api.completeResearch(token,q),abortResearch:q=>api.abortResearch(token,q),helpResearch:q=>api.helpResearch(token,q)});
+ function listResearch(){
+  const s=live(),i=installation(),catalog=projectCatalog(i),context={verified:true,ownerId,runId,epoch:i.epoch,saveRevision:s.persist.revision,mode:'world',hostReady:true,catalogRevision:c.revision};
+  const env={verified:true,ownerId,runId,epoch:i.epoch,revision:s.persist.revision,save:copy(s)},registry=discovery.createRegistry(c.snapshot()),rows=[];
+  for(const record of s.discovery.records){
+   if(record.stage!=='researching'||!record.researchAssignment||record.catalogRevision!==c.revision||record.researchAssignment.epoch!==i.epoch)continue;
+   const state=discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:record.id,requestId:'native-reference-list'}).state;
+   const a=readAssignment(env,state,catalog),access=projectAccess(game,context,a,i);
+   const plan=discovery.planDiscoveryResearch({state,registry,assignment:a,catalog,access});
+   for(const t of plan.tasks.filter(t=>t.status==='available'&&Object.hasOwn(content.rows,t.taskId))){
+    const attempts=Object.values(s.spellcraft?.workshop?.attempts??{}).filter(x=>x.actorId===ownerId&&x.runId===runId&&x.epoch===i.epoch&&x.discoveryId===state.id&&x.discoveryRevision===state.revision&&x.planId===plan.planId&&x.assignmentId===t.assignmentId&&x.researchRevision===t.researchRevision);
+    if(attempts.some(x=>x.status==='completed'))continue;
+    const teaching=content.rows[t.taskId].teaching;
+    rows.push({discoveryId:state.id,planId:plan.planId,assignmentId:t.assignmentId,taskId:t.taskId,name:teaching.name,mentorName:nativeName(game,t.mentorId)[0],resume:attempts.some(x=>x.status==='open'),minutes:rules.quote(t.taskId).minutes});
+   }
+  }
+  return c.freeze({runId,saveRevision:s.persist.revision,rows});
+ }
+ return Object.freeze({enabled:true,installation:()=>copy(installation()),listResearch,openResearch:q=>api.openResearch(token,q),completeResearch:q=>api.completeResearch(token,q),abortResearch:q=>api.abortResearch(token,q),helpResearch:q=>api.helpResearch(token,q)});
 }
 module.exports={createNativeWorkshopHost,createNativeReferenceWorkshop};

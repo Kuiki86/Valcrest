@@ -14,7 +14,7 @@ const copy=x=>structuredClone(x);
 const key=(actor,req)=>hash([actor,req]);
 function store(s){const w=s.spellcraft?.workshop;if(w===undefined)return {attempts:{},receipts:{}};ok(w&&w.attempts&&w.receipts&&!Array.isArray(w.attempts)&&!Array.isArray(w.receipts),'WORKSHOP_SAVE_SHAPE');return w;}
 const fields=['actorId','runId','epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
-function createLocalWorkshop({game,discovery,authenticate,readContext,readInstallation,allocateTrial,stageImpact,readMentorName}){
+function createLocalWorkshop({game,discovery,authenticate,readContext,readInstallation,allocateTrial,stageImpact,readMentorName,readLessonHint}){
  ok([authenticate,readContext,readInstallation,allocateTrial,stageImpact].every(f=>typeof f==='function'),'LOCAL_WORKSHOP_PORTS');
  const boundary=createExistingSaveBoundary(game),source=createResearchSource({readInstallation,allocateTrial});
  async function actor(session){const a=await authenticate(session);ok(id(a?.actorId),'WORKSHOP_AUTH');return a;}
@@ -160,6 +160,11 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
   const mentor=current.assignment.tasks.find(x=>x.assignmentId===t.assignmentId);
   ok(mentor&&current.access.reachableMentorIds.includes(mentor.mentorId),'TASK_UNAVAILABLE');
   const hint=dialogue(t.trial,q.level,readMentorName(mentor.mentorId));
+  if(readLessonHint!==undefined){
+   ok(typeof readLessonHint==='function','WORKSHOP_HELP_SOURCE');
+   hint.text=readLessonHint(t.taskId,q.level);
+   ok(typeof hint.text==='string'&&hint.text.trim(),'WORKSHOP_HELP_SOURCE');
+  }
   // Previously paid-for help can be reread without another transaction.
   if(q.level<=t.helpLevel)return {attemptId:q.attemptId,helpLevel:t.helpLevel,dialogue:hint,saveRevision:e.base.persist.revision,replayed:true};
   t.helpLevel=q.level;

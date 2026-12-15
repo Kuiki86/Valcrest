@@ -23,7 +23,7 @@ const state={schemaVersion:1,ownerId:'hero',id:'trial',revision:3,catalogRevisio
 s.discovery={schemaVersion:1,ownerId:'hero',runId,records:[state],receipts:[],proposals:[]};
 g.U().slot=2;
 const discovery={...require(process.argv[6]+'/research-bridge.mjs'),...require(process.argv[6]+'/research-launch.mjs'),...require(process.argv[6]+'/research-completion.mjs'),...require(process.argv[6]+'/registry.mjs'),...require(process.argv[6]+'/save-adapter.mjs')};
-const api=require(process.argv[5]).createNativeReferenceWorkshop({enabled:true,game:g,discovery,openIsolated:()=>{throw Error('fixture must not launch');},randomSeed:()=>9});
+const api=require(process.argv[5]).createNativeReferenceWorkshop({enabled:true,game:g,discovery,openIsolated:()=>{throw Error('fixture must not launch');},randomSeed:()=>9,lessonContent:require(process.argv[7]).loadReferenceContent()});
 const installation=api.installation(),catalogue=rs.projectCatalog(installation);
 const assignment={...stamp,verified:true,planId:'P1',researchCatalogRevision:catalogue.revision,complete:true,tasks:[{assignmentId:'A1',taskId,mentorId,learningGoal:taskId+'-goal',effectId:'hexblitz',required:true,purpose:'principle',researchRevision:8}]};
 const context={verified:true,ownerId:'hero',runId,epoch:0,saveRevision:s.persist.revision,catalogRevision:c.revision};
@@ -34,7 +34,7 @@ if(tx.status!=='ok')throw Error('FIXTURE_PLAN_TX');
 s.log.push({who:'dm',text:'Die Magistra erwartet dich in der Werkstatt.'});
 console.log(JSON.stringify({save:s,key:g.lkey(2),installation,assignment,catalogueRevision:catalogue.revision}));
 """
-fixture=json.loads(subprocess.check_output(['node','-e',source,str(host/'tests/helpers/host.cjs'),str(ports/'catalog.js'),str(ports/'research-index.js'),str(ports/'research-source.js'),str(ports/'native-workshop-host.js'),str(host/'integration/discovery')]))
+fixture=json.loads(subprocess.check_output(['node','-e',source,str(host/'tests/helpers/host.cjs'),str(ports/'catalog.js'),str(ports/'research-index.js'),str(ports/'research-source.js'),str(ports/'native-workshop-host.js'),str(host/'integration/discovery'),str(ports/'arcane-reference-content.cjs')]))
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(host)))
@@ -66,8 +66,10 @@ try:
          const minutes=S.day*1440+S.min-before;
          const hint=await workshop.call('helpResearch',{requestId:'help1',attemptId:launch.attemptId,level:1});
          save();await flush();
-         return {attemptId:launch.attemptId,minutes,help:hint.helpLevel,ledger:S.persist.ledger.length};}""")
+         return {attemptId:launch.attemptId,minutes,help:hint.helpLevel,hint:hint.dialogue.text,ledger:S.persist.ledger.length};}""")
         assert first['minutes']==45 and first['help']==1 and first['ledger']==3,first
+        expected_hint=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require(process.argv[1]).loadReferenceContent().rows['ELE-006'].hints[0]))",str(ports/'arcane-reference-content.cjs')]))
+        assert first['hint']==expected_hint,first
         page.reload(wait_until='domcontentloaded');continue_slot();install()
         page.evaluate("""async first=>{
          const launch=await workshop.call('openResearch',{requestId:'resume1',discoveryId:'trial',planId:'P1',assignmentId:'A1'});

@@ -66,12 +66,13 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$SPELLCRAFT_SHA"
-          for sha in "$MAIN_SHA" "$DISCOVERY_SHA"; do git cat-file -e "$sha^{commit}"; done
+          for sha in "$MAIN_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA"; do git cat-file -e "$sha^{commit}"; done
           printf 'Spellcraft=%s\nDiscovery=%s\nMain=%s\n' "$SPELLCRAFT_SHA" "$DISCOVERY_SHA" "$MAIN_SHA"
           git config user.name "Valcrest integration CI"
           git config user.email "ci@example.invalid"
           git merge --no-ff --no-edit "$MAIN_SHA"
           git merge --no-ff --no-edit "$DISCOVERY_SHA"
+          git merge --no-ff --no-edit "$ARCANE_RESEARCH_SHA"
           git rev-parse HEAD
       - name: Install browser verification dependencies
         shell: bash

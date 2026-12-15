@@ -5,6 +5,7 @@ const fs=require('node:fs'),path=require('node:path');
 const base=path.resolve(__dirname,'..'),root=path.resolve(base,'../..');
 const ports=path.join(base,'ports'),engine=path.join(base,'valcrest_spellcraft_work'),research=path.join(base,'Valcrest_Research_1.5');
 const c=require('./catalog'),d=require('./research-index');
+const lessonContent=process.env.ARCANE_RESEARCH_SHA?require('./arcane-reference-content.cjs').loadReferenceContent():null;
 const modules=new Map(),add=(file,source)=>modules.set(file,source);
 const primitive=path.join(root,'data/spellcraft-native-primitives.js');
 add('node:util','module.exports={isDeepStrictEqual:p.same};');
@@ -56,7 +57,7 @@ const output='// Generated from original Spellcraft modules; do not edit.\n'+
  'const rules=load('+json(key(path.join(ports,'research-rules.js')))+');\n'+
  'export const revision=catalogue.revision,designSnapshot=design.designSnapshot,projectCatalog=source.projectCatalog,quote=rules.quote;\n'+
  'export function createBrowserWorkshop(config){return host.createNativeWorkshopHost({...config,discovery:{...launch,...completion,...save,...registry}});}\n'+
- 'export function createNativeBrowserWorkshop(config){return host.createNativeReferenceWorkshop({...config,discovery:{...launch,...completion,...save,...registry,...assignments},randomSeed:()=>globalThis.crypto.getRandomValues(new Uint32Array(1))[0]});}\n';
+ 'export function createNativeBrowserWorkshop(config){return host.createNativeReferenceWorkshop({...config,discovery:{...launch,...completion,...save,...registry,...assignments},lessonContent:'+json(lessonContent)+',randomSeed:()=>globalThis.crypto.getRandomValues(new Uint32Array(1))[0]});}\n';
 const target=process.argv[2];if(!target)throw Error('OUTPUT_PATH_REQUIRED');
 fs.writeFileSync(target,output);
 console.log('Native workshop browser bundle',c.revision,Buffer.byteLength(output),'bytes');
