@@ -38,6 +38,39 @@ async function spellcraftInstallWorkshopHost(config){
  if(config.mode==='native-reference')return createNativeBrowserWorkshop({enabled:true,...spellcraftNativeWorkshopPorts()});
  return createBrowserWorkshop({...config,...spellcraftNativeWorkshopPorts()});
 }
+// Research workshop entry: the saved approved assignment is only a visibility
+// hint. The native host independently verifies all access and every mutation.
+function spellcraftResearchEntryAvailable(){
+ return U.screen==='game'&&U.view==='spells'&&[1,2,3].includes(U.slot)&&!!S?.persist?.run_id&&
+  !S.combat&&!S.suspendedCombat&&!S.persistPending&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&
+  !S.rc11Narrative?.vision&&vcWorkshopHere()&&S.discovery?.runId===S.persist.run_id&&
+  Array.isArray(S.discovery.records)&&S.discovery.records.some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1);
+}
+let spellcraftResearchOpening=false;
+async function spellcraftOpenResearchWorkshop(){
+ if(spellcraftResearchOpening||!spellcraftResearchEntryAvailable()||$('#modal').classList.contains('on'))return;
+ const slot=U.slot,run=S.persist.run_id,scene=S.scene,loc=S.loc;
+ const current=()=>spellcraftResearchEntryAvailable()&&U.slot===slot&&S.persist.run_id===run&&S.loc===loc&&S.scene===scene;
+ spellcraftResearchOpening=true;
+ try{
+  const api=await spellcraftInstallWorkshopHost({enabled:true,mode:'native-reference'});
+  const {mountWorkshopSelection}=await import(new URL('integration/spellcraft/ports/views.mjs',document.baseURI).href);
+  if(!current()||$('#modal').classList.contains('on'))return;
+  const initial=api.listResearch();
+  if(initial.runId!==run||initial.saveRevision!==S.persist.revision)throw Error('WORKSHOP_CONTEXT');
+  modal('<h2>Forschungswerkstatt</h2><div id="vc-native-research-workshop"></div>');
+  const root=document.getElementById('vc-native-research-workshop'),shell=$('#modal'),box=$('#mbox');
+  if(!root||!shell.classList.contains('on')||!box.contains(root))throw Error('WORKSHOP_MODAL');
+  let observer,panel,disposed=false;
+  const active=()=>!disposed&&current()&&shell.classList.contains('on')&&box.contains(root);
+  const close=()=>{if(disposed)return;disposed=true;observer?.disconnect();panel?.dispose();if(shell.classList.contains('on')&&box.contains(root)){closeModal();render();}};
+  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,
+   revision:()=>{if(!active())throw Error('WORKSHOP_CONTEXT');return S.persist.revision;}});
+  observer=new MutationObserver(()=>{if(!active()){observer.disconnect();panel.dispose();disposed=true;}});
+  observer.observe(shell,{attributes:true,attributeFilter:['class']});observer.observe(box,{childList:true});
+ }catch(e){if(current())toast('Forschungswerkstatt derzeit nicht verfügbar.');}
+ finally{spellcraftResearchOpening=false;}
+}
 const PH=hr=>hr>=6&&hr<11?0:hr>=11&&hr<17?1:hr>=17&&hr<22?2:3;
 const clock=()=>{const m=Math.round(S.min??420)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const DPOS={hain:[102,92],kronhuegel:[316,95],arkanum:[541,100],gildenring:[313,240],messing:[534,245],hafen:[527,372],gosse:[120,368],tiefe:[320,372],steinbezirk:[118,228],tempel:[428,168]};
