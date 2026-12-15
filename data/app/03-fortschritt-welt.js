@@ -54,7 +54,7 @@ function rc11GardenTick(mins){
   it.rc11Garden={...old,stored:next.stored,progress:next.progress,...(next.produced?{harvestSupply:rc.gardenHarvest(supply)}:{})};
  }
 }
-function advMin(mins){const h=H();mins=Math.max(0,Math.round(mins));if(!mins)return;const mm=maxMana();const rc=globalThis.VC_RC11;const star=!S.combat&&rc?.activeArmor(S.inv.items,'C03');const night=star?rc.c03NightMana(S.min??420,mins,S.rc11C03NightCarry):{gain:0,carry:0};S.rc11C03NightCarry=night.carry;rc11GardenTick(mins);
+function advMin(mins){const h=H();mins=Math.max(0,Math.round(mins));if(!mins)return;spellcraftAdvancePreflight();const mm=maxMana();const rc=globalThis.VC_RC11;const star=!S.combat&&rc?.activeArmor(S.inv.items,'C03');const night=star?rc.c03NightMana(S.min??420,mins,S.rc11C03NightCarry):{gain:0,carry:0};S.rc11C03NightCarry=night.carry;rc11GardenTick(mins);
  S.min=(S.min??420)+mins;while(S.min>=1440){S.min-=1440;S.day++;S.wanted=Math.max(0,(S.wanted||0)-3-(S.hero?M().wantedDecay:0));rollShops();S.boni=(S.boni||[]).filter(b=>b.d!=='tag')}S.time=PH(Math.floor(S.min/60));
  S.awake=(S.awake||0)+mins/60;talTick(mins);h.exh=S.awake>18?clamp(Math.floor((S.awake-18)/4)+1,0,6):0;
  if(h.mana<mm){S.manaAcc=(S.manaAcc||0)+mins*mm/720;const g=Math.floor(S.manaAcc);if(g){S.manaAcc-=g;h.mana=Math.min(mm,h.mana+g)}}else S.manaAcc=0;if(night.gain)h.mana=Math.min(mm,h.mana+night.gain);if(S.rc11Narrative)rc11TimeTick()}
@@ -192,7 +192,7 @@ function surrender(){const c=C(),h=H();if(!c||U.busy)return;const lost=Math.floo
 const INJ={rippe:['Gebrochene Rippe',{ac:-1,check:{Athletik:-2}},4],arm:['Verstauchter Arm',{wdmg:-1,check:{Fingerfertigkeit:-2}},3],kopf:['Gehirnerschütterung',{init:-2,check:{Wahrnehmung:-2,'Arkanes Wissen':-1}},3],bein:['Verletztes Bein',{init:-1,check:{Akrobatik:-2,Heimlichkeit:-1}},4],schnitt:['Tiefe Schnittwunde',{hp:-4},2],brand:['Verbrennungen',{hp:-3,check:{Auftreten:-1}},3]};
 const SCARS=['Narbe über der Braue','Gezackte Narbe am Unterarm','Brandmal an der Schulter','Narbe quer über der Wange','Zerfurchte Narbe an der Seite','Fehlender Fingerknöchel','Bissnarbe am Handgelenk'];
 function maybeInjure(p){const h=H();if(U.sim||Math.random()>p)return;h.inj=h.inj||[];const free=Object.keys(INJ).filter(k=>!h.inj.some(x=>x.k===k));if(!free.length)return;const k=pick(free);spellcraftInjuryAdd({k,d:INJ[k][2]});const t=`Verletzung: ${INJ[k][0]} (etwa ${INJ[k][2]} Tage; heilt beim Schlafen, im Kirchenbezirk sofort)`;if(S.combat)clog('⚕ '+t);else S.log.push({who:'sys',text:t});toast(INJ[k][0])}
-function injTick(){const h=H();if(!h.inj||!h.inj.length)return;const keep=[];const med=1+rnd(20)+md(h.st.WEI)+(M().checks.Medizin||0)>=13,days=med?2:1;
+function injTick(){const h=H();if(!h.inj||!h.inj.length)return;spellcraftAdvancePreflight();const keep=[];const med=1+rnd(20)+md(h.st.WEI)+(M().checks.Medizin||0)>=13,days=med?2:1;
  const meta=spellcraftArenaInstalled()&&S.spellcraft.worldHealth!==undefined?spellcraftWorldHealthStage('injury-tick',{inj:h.inj.map(x=>({...x,d:x.d-days})).filter(x=>x.d>0)},{days}):undefined;
  for(const x of h.inj){x.d-=days;if(x.d>0){keep.push(x);continue}let t=INJ[x.k][0]+' ist verheilt.';if(Math.random()<.35){h.scars=h.scars||[];const sc=pick(SCARS.filter(z=>!h.scars.includes(z)))||SCARS[0];h.scars.push(sc);t+=' Zurück bleibt: '+sc+' (Einschüchtern +1).'}S.log.push({who:'sys',text:t})}h.inj=keep;spellcraftWorldHealthCommit(meta)}
 const TREAT=()=>200*(H().inj||[]).length*(1+Math.floor(H().level/5));

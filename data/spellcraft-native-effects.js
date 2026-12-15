@@ -1348,13 +1348,18 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
    q.kind==='revoke'&&id(q.discoveryId)&&id(q.requestId)&&int(q.expectedRevision),'INVALID_REQUEST');
   const live=game.S(),u=game.U();
   ok(game.persistValid(live)&&!live.persistPending&&!u.busy&&!u.play&&!u.saveConflict&&live.persist.run_id===q.expectedRunId,'NATIVE_REVOCATION_CONTEXT');
-  const base=clone(live),entry=base.spellcraft?.experimental?.[q.discoveryId];
+  const slot=u.slot,base=clone(live),entry=base.spellcraft?.experimental?.[q.discoveryId];
+  function current(){
+   ok(game.S()===live&&game.U()===u&&u.slot===slot&&same(live,base)&&
+    !live.persistPending&&!u.busy&&!u.play&&!u.saveConflict,'STALE_NATIVE_SAVE');
+  }
   ok(entry&&int(base.spellcraft.revision)&&int(base.spellcraft.revision+1),'UNKNOWN_DISCOVERY');
   const scope={...scopeOf(entry),discoveryId:q.discoveryId};validScope(scope);
   const binding={...scope,runId:q.expectedRunId,saveRevision:base.persist.revision,requestId:q.requestId};
   // This port is synchronous: neither the active slot nor its turn can change
   // between checked staging and the existing native tx.
   const decision=resolveDecision(clone(base),clone(q),clone(binding));
+  current();
   ok(decision?.confirmed===true&&matches(decision,scope)&&decision.runId===binding.runId&&
    decision.requestId===q.requestId&&id(decision.decisionId),'INVALID_REVOCATION');
   const digest=hash([binding.runId,scope,q,decision.decisionId,decision.reason]),key=hash([scope.ownerId,q.requestId]);
@@ -1364,6 +1369,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
     prior.revision<=base.persist.revision&&matches(prior.revocationBinding,scope),'REQUEST_REUSED');
    if(prior.revision===base.persist.revision){
     requireCoverage(base,binding);
+    current();
     const reason={balance:'routine',exploit:'exploit','critical-error':'critical-bug'}[decision.reason];
     ok(reason&&prior.marker?.decisionId===decision.decisionId&&prior.marker.reason===reason&&
      prior.marker.critical===(decision.reason!=='balance')&&prior.critical===prior.marker.critical&&
@@ -1371,6 +1377,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
      same(entry.revocation,prior.marker)&&(!prior.critical||prior.paused||inventory(base,scope).length===0),'NATIVE_REVOCATION_UNCONFIRMED');
    }
    // With a later native revision this is only the historical receipt.
+   current();
    return {replayed:true,receipt:clone(prior),persistence:'existing-save'};
   }
   ok(base.persist.revision===q.expectedRevision&&int(q.expectedRevision+1),'STALE_REVISION');
@@ -1378,6 +1385,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   // staging epoch. It is not a new persisted epoch counter or authentication.
   const epoch=base.spellcraft.revision;
   requireCoverage(base,binding);
+  current();
   const effects=inventory(base,scope);
   const snapshot={complete:true,saveRevision:q.expectedRevision,epoch,effects};
   const prepared=discovery.prepareSpellcraftRevocation({decision,snapshot,context:{
@@ -1409,7 +1417,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   next.spellcraft.experimental[q.discoveryId].revocation=clone(marker);
   next.spellcraft.revision++;
   (next.spellcraft.portReceipts??={})[key]=receipt;
-  ok(game.S()===live&&same(live,base)&&game.U()===u&&!u.busy&&!u.play&&!u.saveConflict,'STALE_NATIVE_SAVE');
+  current();
   const result=game.tx('spellcraft-'+key,{kind:'spellcraft-revoke',digest},()=>{
    for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive','spellcraftShared','spellcraftSlots','spellcraftDecoys','spellcraftArena','spellcraftArenaGuards','g',...nativeFields])
     if(!same(next[slot][store],base[slot][store]))live[slot][store]=clone(next[slot][store]);

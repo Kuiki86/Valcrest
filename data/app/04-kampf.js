@@ -170,10 +170,17 @@ function spellcraftDeferredPreflight(row){
  if(!port)throw Error("NATIVE_EFFECT_HOST_REQUIRED");
  port.assertDeferredContinuationAllowed(S,row.spellcraftOrigin.instanceId);
 }
+// Match the existing host assertCanAdvance rule: an unresolved D04 review
+// must not advance native effects or time. Normal bounded revocation may tick.
+function spellcraftAdvancePreflight(){
+ if(spellcraftArenaInstalled()&&Object.values(S.spellcraft.experimental??{}).some(e=>e.revocation?.paused))
+  throw Error('REVOCATION_PENDING');
+}
 function spellcraftTurnPreflight(c){
  if(!spellcraftArenaInstalled()||!c)return;
  for(const store of ['persist','queue','traps'])for(const row of c[store]||[])
   if(store!=='persist'||row.left>0)spellcraftDeferredPreflight(row);
+ spellcraftAdvancePreflight();
 }
 function spellcraftArenaCommit(c,r,action){
  if(spellcraftArenaInstalled()&&(c.spellcraftArena!==undefined||c.spellcraftArenaGuards!==undefined)){
@@ -189,7 +196,7 @@ function spellcraftArenaCommit(c,r,action){
 }
 function gCombat2Reaction(element,cells){const c=C(),b=globalThis.ValcrestReactionBridge;if(!c?.g?.combat2||!b)return;try{const [x,y]=c.g.h,occupied=[{x,y},...(c.g.cp?[{x:c.g.cp[0],y:c.g.cp[1]}]:[]),...c.en.filter(e=>e.hp>0).flatMap(e=>eCells(e).map(([x,y])=>({x,y})))];const action={element,cells,origin:{x,y},occupied},r=b.react(c.g.combat2,action);spellcraftArenaCommit(c,r,action);gCombat2Log(r.events);}catch(e){if(spellcraftArenaInstalled())throw e;console.warn("Combat2 reaction",e)}}
 function gCombat2Log(events){const c=C(),N=globalThis.ValcrestCombatNarration;if(!c||!N||!events.length)return;const b=c.combat2Narration||{ledger:N.create(),cursor:0};const ledger=N.append(b.ledger,Number.isInteger(c.round)?events.map(e=>Number.isInteger(e?.round)?e:{...e,round:c.round}):events);const route=N.route(ledger,{after:b.cursor});c.combat2Narration={ledger:{next:ledger.next,entries:ledger.entries.slice(-128)},cursor:route.cursor};for(const l of route.local)clog(l.text);}
-function gCombat2Tick(){const c=C(),b=globalThis.ValcrestReactionBridge;if(!c?.g?.combat2||!b)return;try{const W=globalThis.ValcrestCombatWeather,a=c.g.combat2;const r=b.tick(W?W.drift(W.apply(a,a.weather),a.weather):a);spellcraftArenaCommit(c,r,null);gCombat2Log(r.events);}catch(e){if(spellcraftArenaInstalled())throw e;console.warn("Combat2 tick",e)}}
+function gCombat2Tick(){const c=C(),b=globalThis.ValcrestReactionBridge;if(!c?.g?.combat2||!b)return;spellcraftAdvancePreflight();try{const W=globalThis.ValcrestCombatWeather,a=c.g.combat2;const r=b.tick(W?W.drift(W.apply(a,a.weather),a.weather):a);spellcraftArenaCommit(c,r,null);gCombat2Log(r.events);}catch(e){if(spellcraftArenaInstalled())throw e;console.warn("Combat2 tick",e)}}
 function gCombat2Line(from,to,mode='ranged'){const c=C(),a=c?.g?.combat2,T=globalThis.ValcrestTactical;if(!a||!T)return null;const visibility={lighting:globalThis.ValcrestCombatLighting?.calculate(a,{dark:c.lighting?.dark===true}),weather:a.weather,zones:a.zones,darkvision:!Array.isArray(from)&&from?.darkvision===true};const cells=u=>Array.isArray(u)?[u]:eCells(u);let best=null;for(const [x,y] of cells(from))for(const [tx,ty] of cells(to)){if(!inG(x,y)||!inG(tx,ty)||(x===tx&&y===ty))continue;const v=T.preview({attacker:{x,y},target:{x:tx,y:ty},objects:[...a.objects,...(globalThis.ValcrestCombatHazards?.sightObjects(a)||[])],tiles:c.g.z?a.tiles.map(t=>({...t,elevation:globalThis.ValcrestElevation?.level(c.g,t.x,t.y)||0})):a.tiles,mode,visibility});if(!best||(!v.blocked&&best.blocked)||v.blocked===best.blocked&&(v.attackPenalty??99)<(best.attackPenalty??99))best=v;}return best;}
 function gCover(){const[hx,hy]=C().g.h;return gNb(hx,hy).some(([a,b])=>gTer(a,b)==='deckung')}
 /* One cover rule for enemy ranged attacks: with a Combat 2 arena the line-of-sight preview decides (cover, concealment, height); without an arena the legacy rule applies (cover field next to the hero). Never both. */
@@ -420,7 +427,7 @@ function cast0(sp,charged,mult=1,queued=false){sfx('spell');if(!queued&&!U.sim)s
  if(co.heavy)for(const e of alive())if((!direct||reached.has(e))&&e.cond.slowed&&e.charging&&Math.random()<.5){e.charging=0;clog(`${e.name} wird bleischwer zu Boden gedrückt – der Kraftangriff erstickt.`)}
  if(co.implode)for(const e of alive())if((!direct||reached.has(e))&&e.charging){e.charging=0;clog(`Die Implosion reißt ${e.name} aus dem Aufladen!`)}}
 
-function tickPersist(pz){spellcraftDeferredPreflight(pz);if(pz.raw){const al=alive();pz.left--;if(!al.length)return;const r=pz.raw;const roll=()=>dice(r.d[0],r.d[1])+(r.b||0);if(pz.mode==='all')for(const e of al)hitEnemy(e,roll(),r.el,{src:r.name,cond:r.cond});else if(pz.mode==='hunt'){const e=al.slice().sort((a,b)=>a.hp-b.hp)[0];hitEnemy(e,roll(),r.el,{src:r.name+' jagt '+e.name})}else{const t=target()||al[0];hitEnemy(t,roll(),r.el,{src:r.name})}return}
+function tickPersist(pz){spellcraftDeferredPreflight(pz);spellcraftAdvancePreflight();if(pz.raw){const al=alive();pz.left--;if(!al.length)return;const r=pz.raw;const roll=()=>dice(r.d[0],r.d[1])+(r.b||0);if(pz.mode==='all')for(const e of al)hitEnemy(e,roll(),r.el,{src:r.name,cond:r.cond});else if(pz.mode==='hunt'){const e=al.slice().sort((a,b)=>a.hp-b.hp)[0];hitEnemy(e,roll(),r.el,{src:r.name+' jagt '+e.name})}else{const t=target()||al[0];hitEnemy(t,roll(),r.el,{src:r.name})}return}
  const co=CORES[pz.sp.core],st=spellStats(pz.sp),m=M(),al=alive();pz.left--;if(!al.length)return;const roll=()=>dice(st.d,st.s)+m.spellDmg;const fn=FORMS[pz.sp.form].n.split(' ')[0];const opt={cond:co.cond,src:pz.sp.name+' ('+fn+')',tr:pz.sp.traits||[],bind:(pz.sp.runes||[]).includes('bindung')};
  if(pz.mode==='all')for(const e of al)hitEnemy(e,roll()*pz.pw,co.el,opt);
  else if(pz.mode==='hunt'){const e=al.slice().sort((a,b)=>a.hp-b.hp)[0];hitEnemy(e,roll()*pz.pw,co.el,{...opt,src:opt.src+' jagt '+e.name})}

@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroAct','heroTurnStart','enemyTurn','heroCond','heroCleanse','maybeInjure','injTick','spellcraftDiseaseAdd','spellcraftHeroStatusWrite','spellcraftHeroClearStage','spellcraftHeroClearCommit','spellcraftEnemyWrite','spellcraftShieldAdd','spellcraftShieldConsume','gCombat2Reaction','gCombat2Tick','eCells','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroAct','heroTurnStart','enemyTurn','heroCond','heroCleanse','maybeInjure','injTick','advMin','spellcraftDiseaseAdd','spellcraftHeroStatusWrite','spellcraftHeroClearStage','spellcraftHeroClearCommit','spellcraftEnemyWrite','spellcraftShieldAdd','spellcraftShieldConsume','gCombat2Reaction','gCombat2Tick','eCells','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -1359,4 +1359,38 @@ test('installed native enemy burn tick clears sticky owner at expiry without res
  s.spellcraft.nativeArenaHostVersion=1;g.spellcraftEnemyWrite(e,'burning','tick',1);
  A.equal(e.cond.burning,undefined);A.equal(e.rc11OwnBurn,undefined);
  A.ok(!port.inventory(s,scope).some(r=>r.engineId==='nativeCondition'));
+});
+
+test('native D04 review stops actual round and world time before unrelated native effects mutate; critical resolution restores progression',()=>{
+ const x=fixture(),{g,s,c}=x,e=c.en[0],b=cp(s);
+ // Remove the delayed origin to isolate the non-deferred status gate.
+ delete c.persist[1].spellcraftOrigin;
+ const beforeDisease=cp(s);e.cond.diseased=2;
+ port.sharedWrite(beforeDisease,s,loc(e,'diseased'),{kind:'set',amount:2,scope,requestId:'reviewDisease'});
+ s.spellcraft.nativeArenaHostVersion=1;
+ const r=mixed(g,'balance').api.transact(request(g));
+ A.equal(r.receipt.paused,true);
+ const paused=cp(s);let ran=false;
+ for(const fn of [()=>g.heroAct(()=>{ran=true;return true;}),()=>g.heroTurnStart(),()=>g.enemyTurn(),()=>g.tickPersist(c.persist[0]),()=>g.advMin(10)]){
+  A.throws(fn,/REVOCATION_PENDING/);A.deepEqual(s,paused);
+ }
+ A.equal(ran,false);
+ // Reload a paused checkpoint, then resolve through the same native D04 port.
+ const n=reload(s),saved=cp(n.S());
+ A.throws(()=>n.advMin(10),/REVOCATION_PENDING/);A.deepEqual(n.S(),saved);
+ const done=mixed(n,'exploit').api.transact(request(n,'resolveDisease'));
+ A.equal(done.receipt.paused,false);A.equal(n.C().en[0].cond.diseased,undefined);
+ const minute=n.S().min;n.advMin(10);A.notEqual(n.S().min,minute);
+});
+test('native D04 refuses a slot switch during decision or coverage, including historical replay',()=>{
+ const {g,s}=fixture();g.U().slot=1;
+ const before=cp(s),q=request(g);
+ const decision=(base,req,binding)=>({...scope,confirmed:true,decisionId:req.requestId,requestId:req.requestId,runId:binding.runId,reason:'exploit'});
+ const changed=connect(g,'exploit',{resolveDecision:(...args)=>{g.U().slot=2;return decision(...args);}});
+ A.throws(()=>changed.api.transact(q),/STALE_NATIVE_SAVE/);A.deepEqual(s,before);A.equal(changed.saves(),0);
+ g.U().slot=1;
+ const changedCoverage=connect(g,'exploit',{readCoverage:(base,binding)=>{g.U().slot=2;return {verified:true,complete:true,nativePersistentOnly:true,binding};}});
+ A.throws(()=>changedCoverage.api.transact(q),/STALE_NATIVE_SAVE/);A.deepEqual(s,before);A.equal(changedCoverage.saves(),0);
+ g.U().slot=1;const good=connect(g,'exploit');A.equal(good.api.transact(q).replayed,false);
+ const after=cp(s);A.throws(()=>changed.api.transact(q),/STALE_NATIVE_SAVE/);A.deepEqual(s,after);A.equal(changed.saves(),0);
 });
