@@ -66,3 +66,6 @@ Kein Sammel-PR nach Vorbild #142. Jeder PR hat genau einen klar abgegrenzten, ei
 | HOST-* | getrennte produktive Anbindung pro Modul | zugehörige freigegebene Modulversion |
 | ASSET-* | Inhalte, Bilder und VFX in begrenzten, thematischen Paketen | zugehörige freigegebene IDs |
 Die Aufteilung ist technische Arbeitsplanung, keine Genehmigung noch offener Spielregeln. Unabhängige Pakete dürfen parallel entstehen. Kein globaler Abschluss-PR erforderlich.
+
+### K-E04 – Lesekunst
+GENEHMIGT B, 15.12.2026: eigenständige globale Lesekunst 0–V, Gossenkind 0, Knappe I, Novize II. Automatische Entdeckung frühestens III und nur mit ausreichender Wahrnehmung. Separate Rangprojektion in LEARN-READ-01 (#174); kein Kopieren der Lernengine. Native Kopplung separat. Lernfortschritt und konkrete Wahrnehmungswerte offen.
