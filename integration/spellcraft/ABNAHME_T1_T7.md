@@ -35,3 +35,6 @@ Stand: 14.12.2026. Entscheidung 52, bestehende native Speicherung. Prüfbasis f�
 Für Arcane Research 2.0 sind das unveränderte Designregister (research-index.js / research-decisions.js), die vorhandenen Quellen unter Valcrest_Research_1.5, research-source.js, workshop.js, local-workshop.js, native-research-access.js, die Solver- und Installationsverträge und die Roadmap W17a–h maßgeblich. ARCHIV_T7.json dokumentiert den wiederherstellbaren historischen Stand. Das vollständige finale Übergabepaket wird nicht als fertig deklariert, solange T6 nicht bestanden ist.
 
 **ReleaseReady: false.** Main und PR #143 bleiben unverändert; keine Aktivierung und kein Merge.
+
+## Nachtrag 15.12.2026
+CI 49408121002 (5cbc54d2): isolated erfolgreich, combined fehlgeschlagen bei den 35 neuen vollständigen nativen Turn-Vorschauen: NATIVE_FAILED_PAYMENT_MUTATED. Die ursprüngliche heroAct(false)-Verzweigung ruft dennoch die Combat2-Beobachtung auf. Vor Eintritt in heroAct wird daher der unveränderte native Ressourcenvergleich aus payCost (HP strikt größer als Blutkosten, Mana mindestens Kosten) auf dem isolierten Save geprüft. Erfolgreiche Aktionen laufen weiterhin durch das originale payCost und heroAct. Negativtest für HP exakt auf Blutkosten ergänzt; keine Änderung produktiver Spielregeln. Erneute CI erforderlich.

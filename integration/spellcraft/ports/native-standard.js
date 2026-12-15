@@ -67,6 +67,14 @@ function previewTurn(open,binding){
  require('./host').assertCanAdvance(s);
  ok(u&&!u.busy&&!u.play&&u.sim===true&&typeof game.heroAct==='function','NATIVE_TURN_CONTEXT');
  const before=structuredClone(s),round=combat.round;
+ // heroAct's false-return branch still invokes the Combat2 observation
+ // bridge, which can populate its cache. Reject unaffordable actions before
+ // entering that boundary, using the original payCost eligibility rule.
+ const initial=game.spellStats(spell);
+ ok(int(initial.mana)&&int(initial.hpCost)&&same(s,before),'INVALID_NATIVE_QUOTE');
+ if(initial.hpCost?hero.hp<=initial.hpCost:hero.mana<initial.mana){
+  return c.freeze({effectId:row.id,status:'insufficient-resources',catalogRevision:c.revision,quote:{mana:initial.mana,hp:initial.hpCost}});
+ }
  let acted=false,invocations=0,quote,paid,charge;
  game.heroAct(()=>{
   ok(++invocations===1,'NATIVE_TURN_REPEATED');

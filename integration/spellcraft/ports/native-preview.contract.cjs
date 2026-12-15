@@ -87,3 +87,11 @@ for(const row of rows)test(row.id+': isolated original complete native turn, pay
  const paused=from(original);paused.S().spellcraft={experimental:{trial:{revocation:{paused:true}}}};
  const prior=copy(paused.S());A.throws(()=>native.previewTurn(()=>paused,q),/REVOCATION_PENDING/);A.deepEqual(copy(paused.S()),prior);
 });
+
+test('whole-turn preflight rejects blood-price equality before native observer can mutate save',()=>{
+ const row=rows.find(r=>r.id==='funke'),x=open(row);x.hero.runes.push('blutzoll');x.spell.runes=['blutzoll'];
+ const st=x.g.spellStats(x.spell);A.ok(st.hpCost>0);x.hero.hp=st.hpCost;
+ const before=copy(x.s),q=binding(row,x);
+ const result=native.previewTurn(()=>x.g,q);
+ A.equal(result.status,'insufficient-resources');A.equal(result.quote.hp,st.hpCost);A.deepEqual(copy(x.s),before);
+});
