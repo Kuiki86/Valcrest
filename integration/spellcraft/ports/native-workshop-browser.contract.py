@@ -48,7 +48,9 @@ thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
 origin=f'http://127.0.0.1:{server.server_port}'
 try:
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--no-sandbox'])
+      # WORKSHOP_ENGINES=chromium,webkit adds the iPad-class WebKit run (CI).
+      for engine in os.environ.get('WORKSHOP_ENGINES','chromium').split(','):
+        browser=pw.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--no-sandbox']) if engine=='chromium' else pw.webkit.launch()
         context=browser.new_context(viewport={'width':390,'height':844},service_workers='block',has_touch=True,is_mobile=True)
         context.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else route.abort())
         page=context.new_page()
@@ -121,6 +123,7 @@ try:
             print('PASS original #163 laboratory in game: bound seed, lesson help, native completion and research XP (ELE-001)')
         expect(page.get_by_text('Hier ist aktuell keine offene Forschungsaufgabe verfügbar.')).to_be_visible()
         context.close();browser.close()
+        print('PASS engine '+engine)
     print('PASS real mobile native workshop, canonical time/discipline XP/help, slot 2 reload')
 finally:
     server.shutdown();server.server_close();thread.join()

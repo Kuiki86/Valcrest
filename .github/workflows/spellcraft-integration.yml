@@ -82,13 +82,16 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/spellcraft-venv"
           source "$RUNNER_TEMP/spellcraft-venv/bin/activate"
           pip install playwright==1.58.0
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium webkit
           echo "$RUNNER_TEMP/spellcraft-venv/bin" >> "$GITHUB_PATH"
           chrome=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
           test -x "$chrome"
           echo "CHROME=$chrome" >> "$GITHUB_ENV"
       - name: Strict combined Spellcraft qualification
         shell: bash
+        env:
+          # The in-game research workshop and original laboratory also run on WebKit (iPad class).
+          WORKSHOP_ENGINES: chromium,webkit
         run: |
           set -euo pipefail
           SPELLCRAFT_REQUIRE_DISCOVERY=1 SPELLCRAFT_REQUIRE_HOST=1 bash integration/spellcraft/verify.sh
