@@ -6,7 +6,7 @@ export function createInvestigationRules(definitions){
  const rules=new Map();
  for(const d of definitions){
   if(!id(d?.secretId)||rules.has(d.secretId)||!Array.isArray(d.methods)||!d.methods.every(id)||new Set(d.methods).size!==d.methods.length)throw new TypeError("rule");
-  if(d.auto!==null&&(!score(d.auto?.readingMin)||!score(d.auto?.perceptionMin)||d.auto.readingMin===0||d.auto.perceptionMin===0))throw new TypeError("auto thresholds");
+  if(d.auto!==null&&(!score(d.auto?.readingMin)||!score(d.auto?.perceptionMin)||d.auto.readingMin<3||d.auto.readingMin>5||d.auto.perceptionMin===0))throw new TypeError("auto thresholds");
   if(d.auto===null&&!d.methods.length)throw new TypeError("no discovery route");
   rules.set(d.secretId,{auto:d.auto===null?null:{readingMin:d.auto.readingMin,perceptionMin:d.auto.perceptionMin},methods:[...d.methods]});
  }
@@ -17,7 +17,7 @@ export function createInvestigationRules(definitions){
   const r=rules.get(secretId);
   if(!r||context?.eligible!==true||context?.known!==false)return false;
   if(context.mode==="auto"){
-   return !!r.auto&&score(context.reading)&&score(context.perception)&&context.reading>=r.auto.readingMin&&context.perception>=r.auto.perceptionMin;
+   return !!r.auto&&score(context.reading)&&context.reading<=5&&score(context.perception)&&context.reading>=r.auto.readingMin&&context.perception>=r.auto.perceptionMin;
   }
   if(context.mode==="manual"){
    return r.methods.includes(context.method)&&context.methodConfirmed===true;
