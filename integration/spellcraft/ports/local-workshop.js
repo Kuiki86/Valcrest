@@ -44,7 +44,7 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
   if(!plan.costApplied&&!plan.rewardApplied)ok(same(plan.hero,e.base.hero)&&same(plan.inv,e.base.inv),'WORKSHOP_IMPACT');
   ok(plan.researchReward===undefined||kind==='complete-success','WORKSHOP_IMPACT');
   ok(plan.minutes===undefined||int(plan.minutes,0,1440)&&(!plan.minutes||kind==='launch'),'RESEARCH_TIME_RULE');
-  const draft=copy(e.base);draft.hero=copy(plan.hero);draft.inv=copy(plan.inv);return {draft,impact:{costApplied:plan.costApplied,rewardApplied:plan.rewardApplied},researchReward:plan.researchReward,minutes:plan.minutes??0};
+  const draft=copy(e.base);draft.hero=copy(plan.hero);draft.inv=copy(plan.inv);return {draft,impact:{costApplied:plan.costApplied,rewardApplied:plan.rewardApplied},researchReward:plan.researchReward,minutes:plan.minutes??0,resourceReservation:plan.resourceReservation};
  }
  function save(e,draft,w,order,kind,minutes=0){
   draft.spellcraft??={revision:0};draft.spellcraft.workshop=w;
@@ -63,9 +63,10 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
     const w=copy(store(e.base)),k=key(a.actorId,q.requestId),attemptId='attempt-'+k.slice(0,40);
     ok(!w.receipts[k]&&!w.attempts[attemptId]&&!Object.values(w.attempts).some(t=>t.actorId===a.actorId&&t.assignmentId===order.assignmentId&&t.discoveryId===order.discoveryId&&
      (t.status==='open'||(t.status==='completed'&&['planId','discoveryRevision','researchRevision'].every(f=>t[f]===order[f])))),'WORKSHOP_ATTEMPT_EXISTS');
-    const {draft,impact:proof,minutes}=impact(e,order,'launch');
+    const {draft,impact:proof,minutes,resourceReservation}=impact(e,order,'launch');
+    if(resourceReservation){ok(resourceReservation.status==='reserved','RESEARCH_RESERVATION_BINDING');proof.reservationDigest=hash(resourceReservation);}
     if(minutes)proof.minutes=minutes;
-    w.attempts[attemptId]={...copy(order),verified:true,attemptId,status:'open',helpLevel:taskHelpLevel(w,order)};
+    w.attempts[attemptId]={...copy(order),verified:true,attemptId,status:'open',helpLevel:taskHelpLevel(w,order),...(resourceReservation?{resourceReservation:copy(resourceReservation)}:{})};
     w.receipts[k]={kind:'launch',actorId:a.actorId,runId:order.runId,request:copy(q),revision:q.expectedSaveRevision+1,attemptId,impact:proof};
     save(e,draft,w,order,'launch',minutes);
     return {committed:true,attempt:copy(order),attemptId};
@@ -83,7 +84,9 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
      ['trial','stage','seed','helpLevel'].every(f=>t[f]===order[f])&&same(t.structured,order.structured),'WORKSHOP_ATTEMPT_STALE');
     const record=order.success?{...copy(order),confirmed:true,success:true,completionId:'completion-'+k.slice(0,40),revision:order.researchRevision}:null;
     validate(record);
-    const {draft,impact:proof,researchReward}=impact(e,order,order.success?'complete-success':'complete-incorrect');
+    const {draft,impact:proof,researchReward,resourceReservation}=impact(e,order,order.success?'complete-success':'complete-incorrect');
+    if(resourceReservation){ok(t.resourceReservation&&resourceReservation.status==='settled','RESEARCH_RESERVATION_BINDING');t.resourceReservation=copy(resourceReservation);proof.settlement=copy(resourceReservation.settlement);if(!order.success)t.status='failed';}
+    else ok(!t.resourceReservation,'RESEARCH_RESERVATION_MISSING');
     if(researchReward!==undefined){ok(order.success,'RESEARCH_XP_RULE');proof.research=awardResearchXP(w,record,researchReward);}
     const receipt={...copy(order),verified:true,ownerId:a.actorId,saveRevision:order.expectedSaveRevision+1};
     if(order.success){t.status='completed';t.record=copy(record);}
@@ -126,7 +129,9 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
  async function complete(session,input){
   const q=copy(input),a=await actor(session),e=boundary.open(q.expectedRunId);
   // Discovery's own completion service validates the full request and replay.
-  return facade(e,a,q).complete(session,q);
+  const result=await facade(e,a,q).complete(session,q);
+  const t=game.S().spellcraft?.workshop?.attempts?.[q.attemptId];
+  return t?.resourceReservation?{...result,retryAllowed:false}:result;
  }
  async function abort(session,input){
   const q=copy(input),a=await actor(session);
@@ -139,7 +144,9 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
   const current=await read(e,a,q);
   ok(current.context.epoch===t.epoch&&current.state.id===t.discoveryId,'WORKSHOP_ATTEMPT_STALE');
   const order={...copy(t),requestId:q.requestId,expectedSaveRevision:q.expectedSaveRevision};
-  const {draft,impact:proof}=impact(e,order,'abort');
+  const {draft,impact:proof,resourceReservation}=impact(e,order,'abort');
+  if(resourceReservation){ok(t.resourceReservation&&resourceReservation.status==='settled','RESEARCH_RESERVATION_BINDING');t.resourceReservation=copy(resourceReservation);proof.settlement=copy(resourceReservation.settlement);}
+  else ok(!t.resourceReservation,'RESEARCH_RESERVATION_MISSING');
   t.status='aborted';w.receipts[key(a.actorId,q.requestId)]={kind:'abort',actorId:a.actorId,runId:t.runId,request:q,revision:q.expectedSaveRevision+1,impact:proof};
   const committed=save(e,draft,w,order,'abort');
   return {attemptId:q.attemptId,status:'aborted',saveRevision:committed.revision,replayed:false};

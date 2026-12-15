@@ -131,7 +131,7 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
       if(!active()||closed||r?.attemptId!==response.attemptId||!Number.isSafeInteger(r.saveRevision)||r.saveRevision>expected+1||r.saveRevision!==revision())throw Error('WORKSHOP_RECEIPT');
       expected=r.saveRevision;return r;
      }
-     trial=mountWorkshopTrial(root,response,{newId,requestHelp:q=>call('helpResearch',q),submitAnswer:async q=>{const r=await call('completeResearch',q);return {attemptId:r.attemptId,status:r.success?'completed':'incorrect',retryAllowed:!r.success};},onClose:()=>{trial=null;if(!closed){try{refresh();}catch{dispose();onClose();}}}});
+     trial=mountWorkshopTrial(root,response,{newId,requestHelp:q=>call('helpResearch',q),submitAnswer:async q=>{const r=await call('completeResearch',q);return {attemptId:r.attemptId,status:r.success?'completed':'incorrect',retryAllowed:r.retryAllowed??!r.success};},onClose:()=>{trial=null;if(!closed){try{refresh();}catch{dispose();onClose();}}}});
     }catch{if(!closed&&active()){root.replaceChildren();el(root,'p','Aktion nicht bestätigt. Bitte Werkstatt neu öffnen.');button(root,'Schließen',onClose);}}
     finally{pending=false;}
    });

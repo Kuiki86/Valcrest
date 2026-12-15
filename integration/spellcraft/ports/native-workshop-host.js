@@ -10,6 +10,7 @@ const {createNativeWorkshopImpact}=require('./native-workshop-impact');
 const {projectAccess,nativeName}=require('./native-research-access');
 const {projectCatalog}=require('./research-source');
 const rules=require('./research-rules');
+const {planReservation}=require('./research-reservations');
 const {localEpoch}=require('../../../data/spellcraft-native-primitives.js');
 const copy=structuredClone;
 function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,authorize,readEpoch=localEpoch,readAssignment,readInstallation,allocateTrial,readRule=rules.readRule,readLessonHint,structuredTrials,openIsolated}={}){
@@ -60,12 +61,15 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
    // generic resource adapter can stage hero XP, but it is not authorized here.
    ok(rule?.xp===0,'WORKSHOP_HERO_XP_NOT_AUTHORIZED');
    ok(phase==='complete-success'?int(rule.researchXP):rule.researchXP===undefined||rule.researchXP===0,'RESEARCH_XP_RULE');
-   const stage=createNativeWorkshopImpact({readRule:()=>rule,openIsolated:checkpoint=>{
+   const reservation=planReservation(base,order,phase,rule);
+   ok(rule.releaseMaterials===undefined,'WORKSHOP_NATIVE_RELEASE');
+   const stage=createNativeWorkshopImpact({readRule:()=>({...rule,...(reservation?{releaseMaterials:reservation.releaseMaterials}:{})}),openIsolated:checkpoint=>{
     const n=openIsolated(checkpoint);ok(n!==game&&n?.S?.()!==e.live,'WORKSHOP_NATIVE_ISOLATION');return n;
    }});
    const result=stage(base,order,phase);
    ok(rule.minutes===undefined||int(rule.minutes,0,1440)&&(!rule.minutes||phase==='launch'),'RESEARCH_TIME_RULE');
    result.minutes=rule.minutes??0;
+   if(reservation)result.resourceReservation=reservation.record;
    if(phase==='complete-success'){
     const task=catalog.tasks.find(t=>t.id===order.taskId);ok(task,'RESEARCH_XP_DISCIPLINE');
     result.researchReward={...rule,disciplineId:task.disciplineId};
