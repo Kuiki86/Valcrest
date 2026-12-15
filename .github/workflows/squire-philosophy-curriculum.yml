@@ -1,0 +1,19 @@
+name: Squire philosophy curriculum
+on:
+  pull_request:
+    paths:
+      - 'integration/squire/philosophy-curriculum.json'
+      - 'integration/squire/philosophy-curriculum.test.mjs'
+      - '.github/workflows/squire-philosophy-curriculum.yml'
+permissions:
+  contents: read
+jobs:
+  philosophy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node integration/squire/philosophy-curriculum.test.mjs
