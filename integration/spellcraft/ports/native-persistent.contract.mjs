@@ -1217,8 +1217,10 @@ test('browser native identity primitives match existing Node hashes and exact da
  const native=require('node:util').isDeepStrictEqual;
  for(const v of [[],[null,1,'Überschwemmung 🔥'],{x:'a'.repeat(10000),y:'ä'},x.s,Array.from({length:200},(_,i)=>'z'.repeat(i))])
   A.equal(p.hash(v),catalog.hash(v));
- for(const [a,b] of [[{x:undefined},{}],[[,1],[undefined,1]],[0,-0],[NaN,NaN],[x.s,cp(x.s)],[{a:1,b:2},{b:2,a:1}]])
-  A.equal(p.same(a,b),native(a,b));
+ for(const [i,[a,b]] of [[{x:undefined},{}],[[,1],[undefined,1]],[0,-0],[NaN,NaN],[x.s,cp(x.s)],[{a:1,b:2},{b:2,a:1}],
+  [new Map([[{id:'a'},4],[{id:'b'},2]]),new Map([[{id:'b'},2],[{id:'a'},4]])],
+  [new Set([{id:'a'}]),new Set([{id:'b'}])]].entries())
+  A.equal(p.same(a,b),native(a,b),'deep comparison fixture '+i);
 });
 test('installed arena host follows native wind and round without externally injected observation',()=>{
  const x=arenaFixture(),{s,c,g}=x,a=c.g.combat2;
@@ -1257,10 +1259,12 @@ test('installed arena host preserves real existing save and reload lifecycle for
  const persisted=JSON.parse(await n.loadSave(2));
  A.equal(persisted.spellcraft.nativeArenaHostVersion,1);
  A.equal(persisted.combat.spellcraftArena[0].current.duration,1);
- const restored=reload(persisted,storage);restored.gCombat2Tick();
- A.equal(restored.C().spellcraftArena.length,0);
  A.deepEqual([...data.keys()].sort(),[...initial.keys()].sort());
- for(const [k,v] of initial)if(k!==n.lkey(2))A.equal(data.get(k),v);
+ for(const [k,v] of initial)if(k!==n.lkey(2))A.equal(data.get(k),v,k);
+ // The VM reload helper creates a newGame fixture first. It must not be
+ // given the measured storage, because that setup writes a legacy backup.
+ const restored=reload(persisted);restored.gCombat2Tick();
+ A.equal(restored.C().spellcraftArena.length,0);
 });
 
 test('installed host preflights a denied native persistent source before action, enemy turn or round mutations',()=>{

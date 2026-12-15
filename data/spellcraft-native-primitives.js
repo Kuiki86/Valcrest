@@ -28,10 +28,22 @@ function same(a,b){
  if(Object.is(a,b))return true;
  if(!a||!b||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return false;
  const ap=Object.getPrototypeOf(a),bp=Object.getPrototypeOf(b);
- if(ap!==bp||(!Array.isArray(a)&&ap!==Object.prototype&&ap!==null))return false;
+ if(ap!==bp)return false;
+ // Native combat temporarily uses c.hpb, a Map with enemy-record keys.
+ // Match Node's deep collection semantics, not object identity or JSON.
+ if(a instanceof Map){
+  if(a.size!==b.size)return false;
+  const rest=[...b];
+  for(const [k,v] of a){const i=rest.findIndex(([q,w])=>same(k,q)&&same(v,w));if(i<0)return false;rest.splice(i,1);}
+ }else if(a instanceof Set){
+  if(a.size!==b.size)return false;
+  const rest=[...b];for(const v of a){const i=rest.findIndex(w=>same(v,w));if(i<0)return false;rest.splice(i,1);}
+ }else if(a instanceof Date){if(!Object.is(a.getTime(),b.getTime()))return false;}
+ else if(!Array.isArray(a)&&ap!==Object.prototype&&ap!==null)return false;
  if(Array.isArray(a)&&a.length!==b.length)return false;
- const ak=Reflect.ownKeys(a),bk=Reflect.ownKeys(b);
- return ak.length===bk.length&&ak.every(k=>Object.hasOwn(b,k)&&same(a[k],b[k]));
+ const keys=v=>Reflect.ownKeys(v).filter(k=>Object.prototype.propertyIsEnumerable.call(v,k));
+ const ak=keys(a),bk=keys(b);
+ return ak.length===bk.length&&ak.every(k=>bk.includes(k)&&same(a[k],b[k]));
 }
 const ok=(b,c)=>{if(!b)throw Error(c);};
 const id=x=>typeof x==="string"&&/^[A-Za-z0-9_.-]{1,60}$/.test(x)&&!["constructor","prototype","__proto__"].includes(x);
