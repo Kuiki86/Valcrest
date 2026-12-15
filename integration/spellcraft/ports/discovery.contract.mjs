@@ -743,6 +743,16 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   const xp=s.hero.xp;
   A.equal((await mk().complete('hero',bad)).success,false);A.equal(s.hero.xp,xp);
   A.equal((await mk().complete('hero',bad)).replayed,true);A.equal(impacts,2);
+  const resume={...launch,requestId:'resume1',expectedSaveRevision:s.persist.revision};
+  const beforeResume=copy(s);
+  A.deepEqual(await mk().launch('hero',resume),first);A.deepEqual(s,beforeResume);A.equal(impacts,2);
+  s.present=[];await A.rejects(mk().launch('hero',resume),/TASK_UNAVAILABLE/);s.present=[tutorName];
+  await A.rejects(mk().launch('foe',resume),/WORKSHOP_HOST_OWNER/);
+  // A real reload of the open attempt, before the correct answer.
+  await g.flush();const openSaved=JSON.parse(await g.loadSave(1));g=adopt(open(storage),openSaved);s=g.S();
+  g.U().slot=1;g.vcSaveBaseline(g.lkey(1),true);
+  A.deepEqual(await mk().launch('hero',{...resume,requestId:'resumeAfterReload'}),first);
+  A.equal(s.hero.mats.staub,2);A.equal(s.persist.ledger.length,2);A.equal(impacts,2);
   const good={...bad,requestId:'good1',answer,expectedSaveRevision:s.persist.revision};
   s.present=[];await A.rejects(mk().complete('hero',good),/TASK_UNAVAILABLE/);s.present=[tutorName];
   const passed=await mk().complete('hero',good);A.equal(passed.success,true);A.equal(s.hero.xp,xp);A.equal(impacts,3);

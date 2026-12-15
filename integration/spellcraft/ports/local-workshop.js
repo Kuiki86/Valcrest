@@ -8,13 +8,14 @@ const {hash,revision}=require('./catalog');
 const {createDesignWorkshop}=require('./workshop');
 const {createExistingSaveBoundary}=require('./existing-save');
 const {taskHelpLevel,awardResearchXP}=require('./research-progress');
+const {createResearchSource}=require('./research-source');
 const copy=x=>structuredClone(x);
 const key=(actor,req)=>hash([actor,req]);
 function store(s){const w=s.spellcraft?.workshop;if(w===undefined)return {attempts:{},receipts:{}};ok(w&&w.attempts&&w.receipts&&!Array.isArray(w.attempts)&&!Array.isArray(w.receipts),'WORKSHOP_SAVE_SHAPE');return w;}
 const fields=['actorId','runId','epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
 function createLocalWorkshop({game,discovery,authenticate,readContext,readInstallation,allocateTrial,stageImpact}){
  ok([authenticate,readContext,readInstallation,allocateTrial,stageImpact].every(f=>typeof f==='function'),'LOCAL_WORKSHOP_PORTS');
- const boundary=createExistingSaveBoundary(game);
+ const boundary=createExistingSaveBoundary(game),source=createResearchSource({readInstallation,allocateTrial});
  async function actor(session){const a=await authenticate(session);ok(id(a?.actorId),'WORKSHOP_AUTH');return a;}
  async function read(e,a,q){
   const v=await readContext(copy(e.base),copy(a),copy(q));
@@ -100,6 +101,21 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
   const e=boundary.open(q.expectedRunId),r=prior(e,a,q,'launch');
   if(r){const t=store(e.base).attempts[r.attemptId];ok(t&&t.actorId===a.actorId&&t.runId===q.expectedRunId,'WORKSHOP_ATTEMPT_STALE');return {attemptId:t.attemptId,trial:t.trial,prompt:prompt(t)};}
   ok(e.base.persist.revision===q.expectedSaveRevision,'STALE_NATIVE_SAVE');
+  // The existing Liber Inventorum's "Aufgabe öffnen" can reopen a persisted
+  // unfinished attempt after an incorrect answer, modal close or reload.
+  // Never allocate a new seed, charge again or create a new ledger entry.
+  const active=Object.values(store(e.base).attempts).filter(t=>t.actorId===a.actorId&&
+   t.runId===q.expectedRunId&&t.discoveryId===q.discoveryId&&t.assignmentId===q.assignmentId&&t.status==='open');
+  if(active.length){
+   ok(active.length===1&&typeof discovery.prepareResearchLaunch==='function','WORKSHOP_ATTEMPT_STALE');
+   const t=active[0],current=await read(e,a,q),catalog=await source.catalog(current.context);
+   boundary.check(e);
+   ok(!current.catalog||current.catalog.revision===catalog.revision,'DESIGN_WORKSHOP_CATALOGUE');
+   const binding=discovery.prepareResearchLaunch({...current,catalog,actorId:a.actorId,request:q});
+   ok(t.verified===true&&id(t.attemptId)&&int(t.expectedSaveRevision)&&t.expectedSaveRevision<q.expectedSaveRevision&&
+    fields.every(f=>t[f]===binding[f])&&int(t.stage,0,2)&&int(t.seed,0,4294967295)&&int(t.helpLevel,0,3),'WORKSHOP_ATTEMPT_STALE');
+   return {attemptId:t.attemptId,trial:t.trial,prompt:prompt(t)};
+  }
   return facade(e,a,q).launch(session,q);
  }
  async function complete(session,input){
