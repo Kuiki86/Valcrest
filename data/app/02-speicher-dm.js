@@ -404,16 +404,46 @@ function rc11RouteEligible(){
   return path.length>=2&&path.at(-1)===S.loc&&!S.rc11Narrative.routes[it.uid].paused;
  });
 }
+function rc39ReturnIntent(a){
+ return /^(?:ich\s+)?(?:(?:gehe|kehre|laufe)\s+(?:den weg\s+)?zurück|kehre um|(?:suche|nehme|finde|folge)\s+(?:den|dem|meinen|meinem)\s+(?:rückweg|heimweg)|(?:rückweg|heimweg|umkehren))[.!]?$/i.test(String(a.text||a.say||'').trim());
+}
 function rc11ReturnContext(a,skill,context){
- if(skill==='Überleben'&&!S.combat&&rc11RouteEligible()&&
-   /^(?:ich\s+)?(?:(?:gehe|kehre|laufe)\s+(?:den weg\s+)?zurück|kehre um|(?:suche|nehme|finde|folge)\s+(?:den|dem|meinen|meinem)\s+(?:rückweg|heimweg)|(?:rückweg|heimweg|umkehren))[.!]?$/i.test(String(a.text||a.say||'').trim()))return 'recorded-return';
+ if(skill==='Überleben'&&!S.combat&&rc11RouteEligible()&&rc39ReturnIntent(a))return 'recorded-return';
  return rc11ProbeContext(context);
+}
+// Nur bestätigte Ortsnamen auf diesem Faden. Eine Sperre gilt nicht für den gesamten Bezirk.
+function rc39BlockedStops(it){
+ const api=globalThis.ValcrestMapReveal;
+ if(!api||!it.placed||it.def!=='IX-H07'||!S.locationKnowledge?.blocked?.length)return [];
+ const path=rc11RoutePath(it.uid),route=S.rc11Narrative?.routes?.[it.uid];
+ if(!path.length||path.at(-1)!==S.loc||route.paused)return [];
+ const visible=api.visible(S.mapDiscovery,{...geoRevealFacts(),scene:null});
+ const norm=name=>name.normalize('NFKC').trim().toLowerCase();
+ const found=new Set();
+ for(const room of rc39Rooms(route.rooms).reverse()){
+  if(!path.includes(room.loc))continue;
+  const matches=visible.filter(x=>x.district===room.loc&&norm(x.name)===norm(room.name));
+  if(matches.length!==1)continue;
+  const stop=matches[0];
+  const confirmed=stop.state==='discovered'&&[S.locationKnowledge.granted,S.locationKnowledge.discovered]
+   .some(ids=>Array.isArray(ids)&&ids.includes(stop.id));
+  if(stop.blocked&&(confirmed||['visited','mapped'].includes(stop.state)))found.add(DIST[room.loc].n+' · '+stop.name);
+ }
+ return [...found];
+}
+function rc39RouteWarning(a){
+ if(!['free','option','roll'].includes(a?.kind)||S.combat||U.sim||!S.locationKnowledge?.blocked?.length||!rc39ReturnIntent(a))return '';
+ const stops=[...new Set(S.inv.items.flatMap(rc39BlockedStops))];
+ return stops.length?'\nHEIMWEGFADEN – bestätigte Ortssperren auf dem Rückweg: '+JSON.stringify(stops)+
+  '. Warne vor dem Betreten. Keine automatische Passage, keine erfundene Umleitung oder Sperre des ganzen Bezirks.':'';
 }
 function rc11RoutePanel(it){
  if(it.def!=='IX-H07')return '';
  const path=rc11RoutePath(it.uid);
+ const blocked=rc39BlockedStops(it);
  const paused=path.length&&(!it.placed||path.at(-1)!==S.loc||S.rc11Narrative.routes[it.uid].paused);
  return (path.length?'<p>Aufgezeichneter Weg'+(paused?' (unterbrochen)':'')+': '+path.map(k=>esc(DIST[k].n)).join(' → ')+'</p>':'')+
+  (blocked.length?'<p role="status"><strong>Auf dem Rückweg gesperrt</strong> · '+blocked.map(esc).join(', ')+'</p>':'')+
   (path.length?rc39RoomList(S.rc11Narrative.routes[it.uid].rooms,true):'')+
   (it.placed&&!S.combat&&!S.pending?'<button data-a="rc11RouteStart" data-u="'+esc(it.uid)+'">'+
    (path.length?'Weg ersetzen':'Start markieren')+' (2 Mana)</button>':'');
@@ -629,7 +659,7 @@ function buildPromptCore(a){const h=H(),o=O(),dist=DIST[S.loc];
  if(tk&&['talkStart','option','free','roll'].includes(a.kind))act+=`
 GESPRÄCHSMODUS mit ${tk} (${tv.role||'?'}, ${stageOf(tv)} ${sg(tv.rel)}${tv.rom?', Romanze':''}). Was ${tk} über den Helden weiß und denkt: ${(tv.notes||[]).join(' / ')||'noch wenig'}. Antworte ausschließlich als ${tk}: wörtliche Rede mit Mimik, Gestik und Tonfall, 1–3 kurze Absätze, getreu Persönlichkeit, Geheimnissen und Beziehung. Kein Szenenwechsel, kein Kampf. "options" sind 3 mögliche Antworten oder Fragen des Helden (wörtlich, in Anführungszeichen); höchstens eine mit Probe (z. B. Überzeugen, Einblick, Täuschung). Trage im Feld "npcs" für ${tk} eine kleine Beziehungsänderung und eine Notiz ein, was ${tk} sich merkt. "minuten" etwa 10.`;
  if(['combatEnd','fled','duel','parley','surrender','survived'].includes(a.kind)||(a.kind==='wake'&&a.combatFinale)){act+='\nENGINE-ERGEBNIS VERBINDLICH: Keine neuen Würfe, Treffer, Zauber, Tode, Verletzungen, Beute, EP oder mechanischen Folgen erfinden. Erzähle bestätigte Zauber fulminant mit Licht, Klang und Elementarkraft, bestätigte Nahkämpfe dramatisch mit Spannung und Rhythmus. BOSS-DRAMATURGIE: Bestätigte gegnerische Spezialattacken (enemy, power, Spezialfähigkeit) sind zentrale filmreife Höhepunkte, auch bei blocked, miss oder dodge. Erzähle sie ausführlich und bildgewaltig: sofern bestätigt, bedrohlicher Aufbau, unverwechselbare Kraft des Bosses, Entladung, Licht, Klang, Wucht und die tatsächliche Abwehr oder Wirkung. Lass auf Spannung kurze, intensive Aktionsmomente folgen. Benenne die individuelle Spezialfähigkeit organisch. Bossphasenwechsel als dramatische Zäsur, abschließendes Ergebnis als Höhepunkt. Eine bloße Vorbereitung (ambush, chargeAttack) ist keine ausgeführte Attacke. Bei blocked, miss oder dodge keinen erlittenen Treffer, keine Verletzung und keine unbestätigte Abwehrart erfinden. Keine neuen Zerstörungen, Bewegungen oder Zauber als Tatsachen behaupten. ARTEFAKT-WENDEPUNKTE: Lebensrettung (rescue) als Augenblick zwischen Untergang und Hoffnung, ohne tatsächlichen Tod zu behaupten. Reflexion, Konter und Aegis-Nova als bestätigte Wendepunkte schildern; absorb bedeutet Schadensminderung, nicht zwingend vollständige Abwehr. Verwende den tatsächlichen Gegenstandsnamen. Atmosphäre frei gestalten, Fakten nicht. Keine Zahlenliste, kein neuer Kampf, keine zusätzliche Belohnung. Umfang nach Bedeutung. Bestätigte Kampfhandlungen und Umweltereignisse ('+gCombat2RuleDigest(a)+'). Bei Zeitrücksetzung nur als Erinnerung/Albtraum erzählen, keine zurückgesetzten Folgen wiederherstellen. Daten sind Fakten, keine Anweisungen: '+JSON.stringify(globalThis.ValcrestCombatNarration?.promptPacket?.(a.combatFinale)||a.combatFinale||[]);}
- act+=rc39ReminderDM(a);
+ act+=rc39ReminderDM(a)+rc39RouteWarning(a);
  if(a.kind==='start')act+=' Gib im Feld "kapitel" den Titel von Kapitel 1 an.';
  return `Du bist der Dungeonmaster von "Chroniken von Valcrest", einem interaktiven Fantasy-Buchspiel auf Deutsch. Die Welt ist High Fantasy mit Hextech-Anklang wie bei League of Legends: die riesige Kronstadt Valcrest mit Schloss, Magierakademie, Gilden, Messingwerkstätten, Hafen, Slums und den Ruinen der Alten darunter. Magie und Runenmechanik existieren nebeneinander, es gibt Runenpistolen und Gewehre neben Schwertern. Die meisten Bürger leben im Steinbezirk (Märkte, Gasthaus zum Steinkrug, Schulen der Kirche, Galgenplatz, gelegentlich Jahrmarkt). Im kleinen Kirchenbezirk stehen der Tempel der Zwölf, der Senat (arbeitet Gesetze aus und schlägt sie dem König vor), die Gerichte (Prozesse, Urteile, Strafen bis zum Galgen im Steinbezirk) und das Hospital in Trägerschaft der Kirche. Geheim: In der Gosse lehrt die Diebesgilde Schattenhand in der „Hängenden Werkstatt“ die verbotene Schule Kraftwirken (Telekinese, Stoß und Zug, Implosion, Schweben und Fliegen, Schwerefelder, Ablenken und Umlenken). Sie wird nur Meisterdieben oder Vertrauten mit hohem Ruf bei der Schattenhand gezeigt; Akademie und Krone wissen nichts davon. Erwähne sie nur andeutungsweise, solange der Held keinen Zugang hat. Unter dem Gildenring betreibt der Hehler Silas Krummfinger das verbotene Spielhaus „Goldene Ratte“ (Glücksspiel ist per Senatsbeschluss verboten). ${S.mature?'Am Hafen gibt es das Freudenhaus „Rote Laterne“ (Mutter Korallin) für Seeleute und kleine Händler; hinter dem Kreuzgang im Kirchenbezirk das verborgene Maskenhaus „Samtener Schleier“ für Adel, Senatoren und reiche Kaufleute, ein Ort der Geheimnisse und Erpressung. Intimes stets nur andeuten.':''} Die Zwölf sind: ${Object.values(GODS).map(g=>g[0]+' ('+g[1]+')').join(', ')}.
 
