@@ -1,0 +1,41 @@
+name: Spellcraft research reference models
+on:
+  pull_request:
+    paths:
+      - 'integration/spellcraft/Valcrest_Research_1.5/**'
+      - 'integration/spellcraft/valcrest_spellcraft_work/ray_engine.js'
+      - 'integration/spellcraft/valcrest_spellcraft_work/optics_engine.js'
+      - 'integration/spellcraft/verify-generated.py'
+      - 'integration/spellcraft/ARCHIV_T7.json'
+      - '.github/workflows/spellcraft-reference-module.yml'
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Reference model contracts
+        run: |
+          cd integration/spellcraft/Valcrest_Research_1.5
+          node test.js
+          node hextech/test.js
+          cd electrica
+          for t in test*.js; do node "$t"; done
+          python3 build.py
+          python3 ../../verify-generated.py ../../ARCHIV_T7.json "$PWD"
+      - name: Install browser verification dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/reference-venv"
+          source "$RUNNER_TEMP/reference-venv/bin/activate"
+          pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
+      - name: Original reference workshop keyboard regression
+        run: |
+          source "$RUNNER_TEMP/reference-venv/bin/activate"
+          cd integration/spellcraft/Valcrest_Research_1.5/electrica
+          python3 focus_test.py
