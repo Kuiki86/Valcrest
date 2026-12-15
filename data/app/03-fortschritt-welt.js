@@ -28,7 +28,7 @@ function spellcraftOpenWorkshopDraft(base){
 // Native ports for an explicitly installed private host. No registration or
 // permission is inferred from this function or from the current save alone.
 function spellcraftNativeWorkshopPorts(){
- return Object.freeze({game:Object.freeze({S:()=>S,U:()=>U,persistValid,tx,save,SUBJ,KRAFTSCHULE,
+ return Object.freeze({game:Object.freeze({S:()=>S,U:()=>U,persistValid,tx,save,SUBJ,KRAFTSCHULE,MATS:Object.freeze({...MATS}),
   vcWorkshopHere,chronoOpen,kraftOpen,canKraft,advanceWorkshopTime:minutes=>{if(!Number.isSafeInteger(minutes)||minutes<=0||minutes>1440)throw Error('RESEARCH_TIME_RULE');advMin(minutes);}}),openIsolated:spellcraftOpenWorkshopDraft});
 }
 // Explicit local-only installation. The deployment supplies verified assignment and

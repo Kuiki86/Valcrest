@@ -24,7 +24,7 @@ function projectCatalog(installation,structuredTrials){
     const q=r.practicalRequirement(t.taskId);
     ok(practicalPolicy.practicalStamp(t.taskId)===t.practicalRevision&&typeof t.practicalRevision==='string'&&t.recipeDecision===q.decision&&t.sourceCommit===q.sourceCommit,'PRACTICAL_INSTALLATION');
     structured.set(t.taskId,t);
-   }else if(r.createStructuredSimulationRules().quote(t.taskId).status==='structured-simulation-rule')structured.set(t.taskId,t);
+   }else if(r.createStructuredSimulationRules(typeof structuredTrials.virtualTaskIds==='function'?structuredTrials.virtualTaskIds():['ARC-004']).quote(t.taskId).status==='structured-simulation-rule')structured.set(t.taskId,t);
   }
  }
  for(const x of installation.trials){

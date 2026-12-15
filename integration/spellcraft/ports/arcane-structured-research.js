@@ -37,7 +37,10 @@ const arcana=Object.freeze({
  'ARC-017':[['resistance','resistances'],['tickets','tickets'],['immunity','bounds'],['mastery','bounds']],
  'ARC-018':[['target','choices'],['total','totals']]
 });
-function createStructuredResearch({sourceCommit,design,catalogRevision,models,practical=[],teachingPractical=[]}){
+function createStructuredResearch({sourceCommit,design,catalogRevision,models,practical=[],teachingPractical=[],lessons=null}){
+ // Optional pinned #163 lesson rows (see arcane-lesson-projection readLesson).
+ // Only with them can the remaining virtual teaching models get a prompt.
+ ok(lessons===null||typeof lessons==='function','LESSONS');
  ok(typeof sourceCommit==='string'&&/^[a-f0-9]{40}$/.test(sourceCommit)&&validId(catalogRevision)&&validId(design?.revision),'SOURCE');
  ok(Array.isArray(design.tasks)&&design.tasks.length===123&&Array.isArray(models)&&models.length===3,'COVERAGE');
  const designRevision=design.revision,tasks=new Map(),byId=new Map(),practicalById=new Map();
@@ -63,6 +66,14 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models,pr
   }
  }
  ok(byId.size===123&&[...tasks.keys()].every(id=>byId.has(id)),'COVERAGE');
+ const lessonFor=new Map();
+ if(lessons)for(const id of tasks.keys()){
+  if(scalar.has(id)||policy.category(id)!==null)continue;
+  const l=lessons(id);
+  ok(l?.taskId===id&&typeof l.name==='string'&&l.name.trim()&&typeof l.exercise==='string'&&l.exercise.trim(),'LESSON_ROW:'+id);
+  lessonFor.set(id,Object.freeze({name:l.name,exercise:l.exercise}));
+ }
+ const virtualIds=Object.freeze([...new Set([...qualifiedPromptIds,...lessonFor.keys()])]);
  function task(id){const t=tasks.get(id);ok(t&&!scalar.has(id),'TASK_UNAVAILABLE');return t;}
  function scope(b){
   ok(b&&fields.every(k=>Object.hasOwn(b,k))&&fields.filter(k=>!['epoch','discoveryRevision','researchRevision','effectId'].includes(k)).every(k=>validId(b[k]))&&
@@ -146,11 +157,18 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models,pr
    const title=({'OPT-007':'Praktischer Fokussierungsprüfstand','OPT-014':'Praktische Lichtkammer','ELE-007':'Hextech-Versorgungsprüfstand','ELE-009':'Hextech-Diagnoseprüfstand','ELE-016':'Hextech-Kernprüfstand','MAT-009':'Praktischer Rekonstruktionsprüfstand','ALC-017':'Bilanzprüfstand für Form und Stoff','THE-010':'Feuer-Frost-Prüfgefäß'})[p.taskId];
    return freeze({taskId:p.taskId,title,description:m.goal(p)+(p.taskId.startsWith('OPT-')?' Prüfe die Strahlpfade im instrumentierten Prüfstand.':p.taskId==='MAT-009'?' Prüfe Ersatz, Bindung und Originalsiegel am kontrollierten Prüfstück.':p.taskId==='ALC-017'?' Die Reparaturprüfung erfolgt getrennt am kontrollierten Prüfstück.':p.taskId==='THE-010'?' Jede Wärmemarke wird im instrumentierten Prüfgefäß ausgeführt.':' Prüfe den Aufbau am instrumentierten Hextech-Prüfstand.'),controls:copy(controls)});
   }
-  ok(qualifiedPromptIds.includes(p.taskId),'PROMPT_UNQUALIFIED');
+  ok(virtualIds.includes(p.taskId),'PROMPT_UNQUALIFIED');
+  if(p.taskId!=='ARC-004'){
+   // Original task statement: spec-specific goal of the lab model where the
+   // model has one, otherwise the lesson's exercise text. No worked demo.
+   const l=lessonFor.get(p.taskId);ok(l,'PROMPT_UNQUALIFIED');
+   return freeze({taskId:p.taskId,title:l.name,description:typeof m.goal==='function'?m.goal(p):l.exercise,controls:copy(controls),assessmentKind:'model',
+    notice:'Original-Lehrmodell der Akademie. Keine Material- oder Manakosten, nur Forschungszeit.'});
+  }
   ok(p.taskId==='ARC-004'&&rev(p.targetEighth)&&p.targetEighth<8,'PROMPT_SPEC');
   return freeze({taskId:p.taskId,title:'Sphärenverschiebung',description:'Verschiebe die zweite Welle: Ihr erster Berg in [0,T) soll bei '+p.targetEighth+'/8 der Periode liegen.',
    controls:controls.map(f=>({...f,label:'Versatzsiegel φ · Verzögerungswinkel (°)'}))});
  }
- return Object.freeze({list,descriptor,check,publicPrompt,promptTaskIds:()=>[...qualifiedPromptIds,...practicalById.keys()]});
+ return Object.freeze({list,descriptor,check,publicPrompt,promptTaskIds:()=>[...virtualIds,...practicalById.keys()],virtualTaskIds:()=>[...virtualIds]});
 }
 module.exports={createStructuredResearch};

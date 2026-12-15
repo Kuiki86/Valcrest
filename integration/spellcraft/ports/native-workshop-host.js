@@ -105,9 +105,18 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
 // Local single-player authority: no caller-supplied identity, installation,
 // assignment, seed or permission. The canonical native save is the authority
 // (not a network authentication service). A slot switch requires reinstallation.
-function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolated,randomSeed,lessonContent}={}){
+// Optional research extension: with the pinned structured trials (original
+// #163 models, decision 54/55 practical adapters), their decision-53 rules and
+// the pinned lesson rows, the same local authority serves all 123 tasks.
+// Without them the three-reference behaviour below is unchanged.
+function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolated,randomSeed,lessonContent,structuredTrials=null,structuredRules=null,lessons=null}={}){
  if(enabled!==true)return Object.freeze({enabled:false});
  ok(typeof randomSeed==='function'&&typeof discovery?.readSavedResearchAssignment==='function','NATIVE_REFERENCE_PORTS');
+ ok(structuredTrials===null&&structuredRules===null&&lessons===null||
+  ['list','descriptor','check','publicPrompt','promptTaskIds','virtualTaskIds'].every(k=>typeof structuredTrials?.[k]==='function')&&
+  typeof structuredRules?.readRule==='function'&&typeof structuredRules.quote==='function'&&typeof lessons==='function','NATIVE_RESEARCH_PORTS');
+ const structured=structuredTrials?structuredTrials.list().filter(t=>structuredTrials.promptTaskIds().includes(t.taskId)):[];
+ const structuredIds=new Set(structured.map(t=>t.taskId));
  const initial=game.S(),slot=game.U()?.slot,runId=initial?.persist?.run_id,ownerId=initial?.discovery?.ownerId;
  ok(game.persistValid(initial)&&[1,2,3].includes(slot)&&id(runId)&&id(ownerId)&&initial.discovery.runId===runId,'NATIVE_REFERENCE_CONTEXT');
  const design=require('./research-index').designSnapshot(),trials=require('../Valcrest_Research_1.5/electrica/trials');
@@ -118,65 +127,91 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
  ok(/^[a-f0-9]{40}$/.test(content?.sourceCommit??'')&&Object.keys(content.rows??{}).length===3&&models.every(([task,trial])=>{
   const r=content.rows[task];return r?.teaching?.taskId===task&&r.teaching.trial===trial&&r.teaching.sourceCommit===content.sourceCommit&&Array.isArray(r.hints)&&r.hints.length===3&&r.hints.every(x=>typeof x==='string'&&x.trim());
  }),'NATIVE_REFERENCE_CONTENT');
- const installationRevision='ref-'+c.hash(['native-reference-v2',c.revision,design.revision,models,content]).slice(0,48);
+ const installationRevision=structured.length?'res-'+c.hash(['native-research-v1',c.revision,design.revision,models,content,structured]).slice(0,48):
+  'ref-'+c.hash(['native-reference-v2',c.revision,design.revision,models,content]).slice(0,48);
+ const structuredTrial=t=>({taskId:t.taskId,trial:'arcane-structured-v1',verified:true,modelRevision:t.modelRevision,sourceCommit:t.sourceCommit,
+  ...(t.executionMode==='practical'?{executionMode:'practical',practicalRevision:t.practicalRevision,recipeDecision:54}:{})});
  const token=Object.freeze({});
  function live(){
   const s=game.S(),u=game.U();
   ok(game.persistValid(s)&&u?.slot===slot&&s.persist.run_id===runId&&s.discovery?.ownerId===ownerId&&s.discovery.runId===runId&&!s.combat&&!s.suspendedCombat&&!s.persistPending&&!u.busy&&!u.play&&!u.saveConflict,'NATIVE_REFERENCE_CONTEXT');
   return s;
  }
+ const project=i=>structuredTrials?projectCatalog(i,structuredTrials):projectCatalog(i);
+ const lessonHint=(taskId,level)=>{
+  ok(int(level,1,3),'WORKSHOP_HELP_LEVEL');
+  if(Object.hasOwn(content.rows,taskId))return content.rows[taskId].hints[level-1];
+  ok(structuredIds.has(taskId),'WORKSHOP_HELP_LEVEL');const l=lessons(taskId);ok(l?.taskId===taskId&&Array.isArray(l.hints)&&l.hints.length===3,'WORKSHOP_HELP_LEVEL');return l.hints[level-1];
+ };
+ const readRuleFor=(base,order,phase)=>structuredIds.has(order.taskId)?structuredRules.readRule(base,order,phase):rules.readRule(base,order,phase);
  function installation(){
   const s=live();
   return {verified:true,ownerId,runId,epoch:localEpoch(s,ownerId),catalogRevision:c.revision,designRevision:design.revision,installationRevision,
-   trials:models.map(([taskId,trial])=>({taskId,trial,verified:true}))};
+   trials:[...models.map(([taskId,trial])=>({taskId,trial,verified:true})),...structured.map(structuredTrial)]};
  }
  function readAssignment(env,state,catalog){
   const s=live(),i=installation();
-  ok(same(env.save,s)&&env.ownerId===ownerId&&env.runId===runId&&env.epoch===i.epoch&&env.revision===s.persist.revision&&catalog.revision===projectCatalog(i).revision,'NATIVE_REFERENCE_ASSIGNMENT');
+  ok(same(env.save,s)&&env.ownerId===ownerId&&env.runId===runId&&env.epoch===i.epoch&&env.revision===s.persist.revision&&catalog.revision===project(i).revision,'NATIVE_REFERENCE_ASSIGNMENT');
   const actual=discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:state.id,requestId:'native-reference-read'}).state;
   ok(same(actual,state),'NATIVE_REFERENCE_ASSIGNMENT');
   return discovery.readSavedResearchAssignment({state:actual,catalog,context:{verified:true,ownerId,runId,epoch:i.epoch,saveRevision:s.persist.revision,catalogRevision:c.revision}});
  }
  const api=createNativeWorkshopHost({enabled:true,game,discovery,openIsolated,
-  readLessonHint:(taskId,level)=>{ok(Object.hasOwn(content.rows,taskId)&&int(level,1,3),'WORKSHOP_HELP_LEVEL');return content.rows[taskId].hints[level-1];},
+  ...(structuredTrials?{structuredTrials,readRule:readRuleFor}:{}),
+  readLessonHint:lessonHint,
   authenticate:async session=>{live();return session===token?{actorId:ownerId}:null;},
   authorize:async(base,a)=>({verified:a.actorId===ownerId&&same(base,live()),ownerId,runId}),
   readInstallation:async b=>{const i=installation();ok(b.actorId===ownerId&&b.runId===runId&&b.epoch===i.epoch,'NATIVE_REFERENCE_INSTALLATION');return i;},
   readAssignment,
   allocateTrial:async(b,trial)=>{
-   const s=live(),i=installation(),catalog=projectCatalog(i),env={verified:true,ownerId,runId,epoch:i.epoch,revision:s.persist.revision,save:copy(s)};
+   const s=live(),i=installation(),catalog=project(i),env={verified:true,ownerId,runId,epoch:i.epoch,revision:s.persist.revision,save:copy(s)};
    const state=discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:b.discoveryId,requestId:'native-reference-allocate'}).state;
    const a=readAssignment(env,state,catalog),t=a.tasks.find(t=>t.assignmentId===b.assignmentId);
    ok(b.actorId===ownerId&&b.runId===runId&&b.epoch===i.epoch&&b.researchCatalogRevision===catalog.revision&&b.planId===a.planId&&b.discoveryRevision===a.discoveryRevision&&t&&
-    ['taskId','learningGoal','effectId','researchRevision'].every(k=>t[k]===b[k])&&models.some(m=>m[0]===b.taskId&&m[1]===trial),'NATIVE_REFERENCE_ALLOCATION');
+    ['taskId','learningGoal','effectId','researchRevision'].every(k=>t[k]===b[k])&&(models.some(m=>m[0]===b.taskId&&m[1]===trial)||structuredIds.has(b.taskId)&&trial==='arcane-structured-v1'),'NATIVE_REFERENCE_ALLOCATION');
    const seed=randomSeed();ok(int(seed,0,4294967295),'NATIVE_REFERENCE_SEED');
+   if(trial==='arcane-structured-v1')return {verified:true,taskId:b.taskId,trial,researchCatalogRevision:catalog.revision,seed};
    return {verified:true,taskId:b.taskId,trial,researchCatalogRevision:catalog.revision,stage:seed%3,seed};
   }
  });
  const recovery=createStaleReservationRecovery({game,discovery,openIsolated,ownerId,runId,slot});
  function listResearch(){
-  const s=live(),i=installation(),catalog=projectCatalog(i),context={verified:true,ownerId,runId,epoch:i.epoch,saveRevision:s.persist.revision,mode:'world',hostReady:true,catalogRevision:c.revision};
+  const s=live(),i=installation(),catalog=project(i),context={verified:true,ownerId,runId,epoch:i.epoch,saveRevision:s.persist.revision,mode:'world',hostReady:true,catalogRevision:c.revision};
   const env={verified:true,ownerId,runId,epoch:i.epoch,revision:s.persist.revision,save:copy(s)},registry=discovery.createRegistry(c.snapshot()),rows=[];
   for(const record of s.discovery.records){
    if(record.stage!=='researching'||!record.researchAssignment||record.catalogRevision!==c.revision||record.researchAssignment.epoch!==i.epoch||record.researchAssignment.assignment?.researchCatalogRevision!==catalog.revision)continue;
    const state=discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:record.id,requestId:'native-reference-list'}).state;
-   const a=readAssignment(env,state,catalog),access=projectAccess(game,context,a,i);
+   const a=readAssignment(env,state,catalog),access=projectAccess(game,context,a,i,structuredTrials??undefined);
    const plan=discovery.planDiscoveryResearch({state,registry,assignment:a,catalog,access});
-   for(const t of plan.tasks.filter(t=>t.status==='available'&&Object.hasOwn(content.rows,t.taskId))){
+   for(const t of plan.tasks.filter(t=>t.status==='available'&&(Object.hasOwn(content.rows,t.taskId)||structuredIds.has(t.taskId)))){
     const attempts=Object.values(s.spellcraft?.workshop?.attempts??{}).filter(x=>x.actorId===ownerId&&x.runId===runId&&x.epoch===i.epoch&&x.discoveryId===state.id&&x.discoveryRevision===state.revision&&x.planId===plan.planId&&x.assignmentId===t.assignmentId&&x.researchRevision===t.researchRevision);
     if(attempts.some(x=>x.status==='completed'))continue;
-    const teaching=content.rows[t.taskId].teaching,q=rules.quote(t.taskId),resume=attempts.some(x=>x.status==='open');
-    // Only installed reference rules are quoted here. Design proposals are
-    // deliberately not an authoritative price or an invitation to start.
-    ok(q.status==='reference-rule'&&q.mana===0&&Object.keys(q.materials).length===0,'RESEARCH_RULE_UNAVAILABLE');
-    const policy=rules.resourcePolicy(q.type);
-    rows.push({discoveryId:state.id,planId:plan.planId,assignmentId:t.assignmentId,taskId:t.taskId,name:teaching.name,mentorName:nativeName(game,t.mentorId)[0],resume,minutes:q.minutes,
-     costs:{mana:q.mana,materials:[],failurePercent:policy.failurePercent,abortPercent:policy.abortPercent,baseResearchXP:q.baseXP}});
+    const resume=attempts.some(x=>x.status==='open'),mentorName=nativeName(game,t.mentorId)[0];
+    if(Object.hasOwn(content.rows,t.taskId)){
+     const teaching=content.rows[t.taskId].teaching,q=rules.quote(t.taskId);
+     // Only installed reference rules are quoted here. Design proposals are
+     // deliberately not an authoritative price or an invitation to start.
+     ok(q.status==='reference-rule'&&q.mana===0&&Object.keys(q.materials).length===0,'RESEARCH_RULE_UNAVAILABLE');
+     const policy=rules.resourcePolicy(q.type);
+     rows.push({discoveryId:state.id,planId:plan.planId,assignmentId:t.assignmentId,taskId:t.taskId,name:teaching.name,mentorName,resume,minutes:q.minutes,kind:'reference',
+      costs:{mana:q.mana,materials:[],failurePercent:policy.failurePercent,abortPercent:policy.abortPercent,baseResearchXP:q.baseXP}});
+     continue;
+    }
+    // Structured attempt: the exact rule the host will charge. Practical
+    // variants use the approved decision-54 recipe, virtual models decision 53.
+    const entry=catalog.tasks.find(x=>x.id===t.taskId),practical=entry?.executionMode==='practical';
+    const q=practical?rules.practicalRequirement(t.taskId):structuredRules.quote(t.taskId);
+    ok(practical||q.status==='structured-simulation-rule'&&q.mana===0&&Object.keys(q.materials).length===0,'RESEARCH_RULE_UNAVAILABLE');
+    const recipe=practical?q.recipe:{mana:q.mana,materials:q.materials},policy=practical?{failurePercent:q.failurePercent,abortPercent:q.abortPercent}:rules.resourcePolicy(q.type);
+    const names=game.MATS??{};
+    rows.push({discoveryId:state.id,planId:plan.planId,assignmentId:t.assignmentId,taskId:t.taskId,name:lessons(t.taskId).name,mentorName,resume,minutes:q.minutes,kind:practical?'practical':'model',
+     costs:{mana:recipe.mana,materials:Object.entries(recipe.materials).map(([k,n])=>({id:k,name:typeof names[k]==='string'?names[k]:k,amount:n})),
+      failurePercent:policy.failurePercent,abortPercent:policy.abortPercent,baseResearchXP:q.baseXP}});
    }
   }
   const stale=recovery.list();ok(stale.saveRevision===s.persist.revision,'WORKSHOP_CONTEXT');
   return c.freeze({runId,saveRevision:s.persist.revision,rows,staleReservations:stale.rows});
  }
- return Object.freeze({enabled:true,installation:()=>copy(installation()),listResearch,abortStaleReservation:q=>{live();return recovery.abort(q);},openResearch:q=>api.openResearch(token,q),completeResearch:q=>api.completeResearch(token,q),abortResearch:q=>api.abortResearch(token,q),helpResearch:q=>api.helpResearch(token,q)});
+ return Object.freeze({enabled:true,installation:()=>copy(installation()),catalog:()=>copy(project(installation())),listResearch,abortStaleReservation:q=>{live();return recovery.abort(q);},openResearch:q=>api.openResearch(token,q),completeResearch:q=>api.completeResearch(token,q),abortResearch:q=>api.abortResearch(token,q),helpResearch:q=>api.helpResearch(token,q)});
 }
 module.exports={createNativeWorkshopHost,createNativeReferenceWorkshop};

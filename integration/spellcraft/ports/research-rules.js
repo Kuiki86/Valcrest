@@ -102,8 +102,13 @@ function ruleFor(r,base,order,phase){
 // optimization or a material experiment. Reuse the already recorded
 // level-1 time/XP defaults. All other resource profiles stay blocked until
 // their actual approved recipes or non-consuming type are established.
-function createStructuredSimulationRules(){
- const permitted=new Set(['ARC-004']);
+// Decision 53 B: the original virtual teaching models (theory, measurement,
+// simulation) cost research time only, never mana or materials. Callers may
+// widen the permitted set only to tasks whose resource matrix row is such a
+// zero-consumption model and which are not practical variants (54/55).
+function createStructuredSimulationRules(ids=['ARC-004']){
+ ok(Array.isArray(ids)&&ids.every(t=>typeof t==='string'&&requirements.has(t)&&!practicalRecipes.has(t)&&!Object.hasOwn(references,t)),'STRUCTURED_SIMULATION_SET');
+ const permitted=new Set(ids);
  function simulationQuote(taskId){
   const r=quote(taskId);
   if(!permitted.has(taskId))return r;
