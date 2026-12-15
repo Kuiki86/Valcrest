@@ -48,7 +48,9 @@ async function fixture(type,recipe){
  const q=(requestId)=>({requestId,expectedRunId:runId,expectedSaveRevision:s.persist.revision,discoveryId:state.id,planId:'P1',assignmentId:'A1'});
  const answer=(requestId,attemptId,value)=>({requestId,attemptId,expectedRunId:runId,expectedSaveRevision:s.persist.revision,answer:value});
  async function reload(){await g.flush();const saved=JSON.parse(await g.loadSave(1));g=fresh();s=g.S();for(const k of Object.keys(s))delete s[k];Object.assign(s,saved);g.vcSaveBaseline(g.lkey(1),true);}
- return {get s(){return s;},mk,q,answer,reload,doubleCharge:v=>{doubleCharge=v;}};
+ const recovery=()=>{const ports=g.spellcraftNativeWorkshopPorts();return require('./stale-research-reservations').createStaleReservationRecovery({game:{...ports.game,save:g.saveOriginal},discovery:disc,openIsolated:ports.openIsolated,ownerId:'hero',runId,slot:1});};
+ function revise(){const r=g.tx('test-revise',{kind:'test-revise'},()=>{s.discovery.records[0].revision++;return true;},{rev:s.persist.revision});A.equal(r.status,'ok');g.saveOriginal();}
+ return {get s(){return s;},mk,q,answer,reload,recovery,revise,doubleCharge:v=>{doubleCharge=v;}};
 }
 test('real native tx: material escrow deducted once, invalid answer and reload are free, failed attempt returns exact unused quantity and preserves help',async()=>{
  const recipe={mana:0,materials:{teile:7,erz:4}},f=await fixture('hextech',recipe),initial=cp(f.s.hero.mats),start=f.q('start'),clock=f.s.day*1440+f.s.min;
@@ -85,4 +87,17 @@ test('insufficient inventory, changed reservation and partial mana return fail c
  const gb=cp(g.s);await A.rejects(g.mk().completeResearch('hero',g.answer('wrong',a.attemptId,wrong)),/RESEARCH_RESERVATION_BINDING/);A.deepEqual(g.s,gb);
  delete g.s.spellcraft.workshop.attempts[a.attemptId].resourceReservation;
  const missing=cp(g.s);await A.rejects(g.mk().completeResearch('hero',g.answer('missing',a.attemptId,wrong)),/RESEARCH_RESERVATION_MISSING/);A.deepEqual(g.s,missing);
+});
+
+test('stale reservation: explicit abort after actual discovery revision, no rebind or free refund; reload and repeat safe',async()=>{
+ const f=await fixture('hextech',{mana:0,materials:{teile:7}}),initial=f.s.hero.mats.teile,a=await f.mk().openResearch('hero',f.q('start'));
+ const request=()=>({requestId:'stale-stop',attemptId:a.attemptId,expectedRunId:f.s.persist.run_id,expectedSaveRevision:f.s.persist.revision});
+ A.deepEqual(f.recovery().list().rows,[]);const before=cp(f.s);
+ A.throws(()=>f.recovery().abort(request()),/RESEARCH_RESERVATION_NOT_STALE/);A.deepEqual(f.s,before);
+ f.revise();const rows=f.recovery().list().rows;A.equal(rows.length,1);A.equal(rows[0].reason,'discovery-revised');A.deepEqual(rows[0].settlement.released.materials,{teile:5});
+ const q=request(),r=f.recovery().abort(q);A.equal(r.status,'aborted');A.equal(f.s.hero.mats.teile,initial-2);A.equal(f.s.spellcraft.workshop.research,undefined);
+ A.equal(f.s.discovery.records[0].revision,1);A.deepEqual(f.recovery().list().rows,[]);
+ await f.reload();const after=cp(f.s);A.equal(f.recovery().abort(q).replayed,true);A.deepEqual(f.s,after);
+ A.throws(()=>f.recovery().abort({...q,requestId:'second',expectedSaveRevision:f.s.persist.revision}),/STALE_RESEARCH_RESERVATION/);
+ A.deepEqual(f.s,after);
 });

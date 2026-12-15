@@ -145,6 +145,25 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
    });
    b.disabled=pending;
   }
+  for(const row of view.staleReservations??[]){
+   const section=el(root,'section');section.className='card';el(section,'h3','Veralteter Versuch · '+row.taskId);
+   const p=row.settlement,show=items=>Object.entries(items).map(([k,n])=>n+' × '+k).join(', ')||'keine';
+   if(!p||p.outcome!=='abort'||typeof api.abortStaleReservation!=='function')throw Error('STALE_RESEARCH_QUOTE');
+   el(section,'p','Verbrauch: '+p.consumed.mana+' Mana · '+show(p.consumed.materials)+'. Rückgabe: '+show(p.released.materials)+'. Kein neuer Forschungsfortschritt.');
+   button(section,'Veralteten Versuch verbindlich abbrechen',async()=>{
+    if(pending||closed)return;
+    try{
+     if(!ok())throw Error('WORKSHOP_CONTEXT');
+     pending=true;for(const b of root.querySelectorAll('button'))b.disabled=true;
+     const r=await api.abortStaleReservation({requestId:newId(),attemptId:row.attemptId,expectedRunId:view.runId,expectedSaveRevision:expected});
+     if(!closed&&active()){
+      if(r.attemptId!==row.attemptId||r.status!=='aborted'||r.saveRevision!==expected+1||r.saveRevision!==revision())throw Error('WORKSHOP_RECEIPT');
+      pending=false;refresh();
+     }
+    }catch{if(!closed&&active()){root.replaceChildren();el(root,'p','Abrechnung nicht bestätigt. Bitte Werkstatt neu öffnen.');button(root,'Schließen',onClose);}}
+    finally{pending=false;}
+   });
+  }
   button(root,'Schließen',onClose);root.append(status);
  }
  draw();return Object.freeze({dispose});

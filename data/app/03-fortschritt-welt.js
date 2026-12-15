@@ -45,7 +45,8 @@ function spellcraftResearchEntryAvailable(){
  return U.screen==='game'&&U.view==='spells'&&[1,2,3].includes(U.slot)&&!!S?.persist?.run_id&&
   !S.combat&&!S.suspendedCombat&&!S.persistPending&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&
   !S.rc11Narrative?.vision&&vcWorkshopHere()&&S.discovery?.runId===S.persist.run_id&&
-  Array.isArray(S.discovery.records)&&S.discovery.records.some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1);
+  Array.isArray(S.discovery.records)&&(S.discovery.records.some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1)||
+  Object.values(S.spellcraft?.workshop?.attempts??{}).some(t=>t.status==='open'&&t.resourceReservation?.status==='reserved'));
 }
 let spellcraftResearchOpening=false;
 async function spellcraftOpenResearchWorkshop(){

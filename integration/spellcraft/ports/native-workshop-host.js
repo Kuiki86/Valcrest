@@ -11,6 +11,7 @@ const {projectAccess,nativeName}=require('./native-research-access');
 const {projectCatalog}=require('./research-source');
 const rules=require('./research-rules');
 const {planReservation}=require('./research-reservations');
+const {createStaleReservationRecovery}=require('./stale-research-reservations');
 const {localEpoch}=require('../../../data/spellcraft-native-primitives.js');
 const copy=structuredClone;
 function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,authorize,readEpoch=localEpoch,readAssignment,readInstallation,allocateTrial,readRule=rules.readRule,readLessonHint,structuredTrials,openIsolated}={}){
@@ -151,6 +152,7 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
    return {verified:true,taskId:b.taskId,trial,researchCatalogRevision:catalog.revision,stage:seed%3,seed};
   }
  });
+ const recovery=createStaleReservationRecovery({game,discovery,openIsolated,ownerId,runId,slot});
  function listResearch(){
   const s=live(),i=installation(),catalog=projectCatalog(i),context={verified:true,ownerId,runId,epoch:i.epoch,saveRevision:s.persist.revision,mode:'world',hostReady:true,catalogRevision:c.revision};
   const env={verified:true,ownerId,runId,epoch:i.epoch,revision:s.persist.revision,save:copy(s)},registry=discovery.createRegistry(c.snapshot()),rows=[];
@@ -171,8 +173,9 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
      costs:{mana:q.mana,materials:[],failurePercent:policy.failurePercent,abortPercent:policy.abortPercent,baseResearchXP:q.baseXP}});
    }
   }
-  return c.freeze({runId,saveRevision:s.persist.revision,rows});
+  const stale=recovery.list();ok(stale.saveRevision===s.persist.revision,'WORKSHOP_CONTEXT');
+  return c.freeze({runId,saveRevision:s.persist.revision,rows,staleReservations:stale.rows});
  }
- return Object.freeze({enabled:true,installation:()=>copy(installation()),listResearch,openResearch:q=>api.openResearch(token,q),completeResearch:q=>api.completeResearch(token,q),abortResearch:q=>api.abortResearch(token,q),helpResearch:q=>api.helpResearch(token,q)});
+ return Object.freeze({enabled:true,installation:()=>copy(installation()),listResearch,abortStaleReservation:q=>{live();return recovery.abort(q);},openResearch:q=>api.openResearch(token,q),completeResearch:q=>api.completeResearch(token,q),abortResearch:q=>api.abortResearch(token,q),helpResearch:q=>api.helpResearch(token,q)});
 }
 module.exports={createNativeWorkshopHost,createNativeReferenceWorkshop};
