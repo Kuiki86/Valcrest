@@ -9,11 +9,12 @@ const {createDesignWorkshop}=require('./workshop');
 const {createExistingSaveBoundary}=require('./existing-save');
 const {taskHelpLevel,awardResearchXP}=require('./research-progress');
 const {createResearchSource}=require('./research-source');
+const {dialogue}=require('./research-hints');
 const copy=x=>structuredClone(x);
 const key=(actor,req)=>hash([actor,req]);
 function store(s){const w=s.spellcraft?.workshop;if(w===undefined)return {attempts:{},receipts:{}};ok(w&&w.attempts&&w.receipts&&!Array.isArray(w.attempts)&&!Array.isArray(w.receipts),'WORKSHOP_SAVE_SHAPE');return w;}
 const fields=['actorId','runId','epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
-function createLocalWorkshop({game,discovery,authenticate,readContext,readInstallation,allocateTrial,stageImpact}){
+function createLocalWorkshop({game,discovery,authenticate,readContext,readInstallation,allocateTrial,stageImpact,readMentorName}){
  ok([authenticate,readContext,readInstallation,allocateTrial,stageImpact].every(f=>typeof f==='function'),'LOCAL_WORKSHOP_PORTS');
  const boundary=createExistingSaveBoundary(game),source=createResearchSource({readInstallation,allocateTrial});
  async function actor(session){const a=await authenticate(session);ok(id(a?.actorId),'WORKSHOP_AUTH');return a;}
@@ -141,6 +142,31 @@ function createLocalWorkshop({game,discovery,authenticate,readContext,readInstal
   const committed=save(e,draft,w,order,'abort');
   return {attemptId:q.attemptId,status:'aborted',saveRevision:committed.revision,replayed:false};
  }
- return Object.freeze({launch,complete,abort});
+ async function help(session,input){
+  const q=copy(input),a=await actor(session);
+  ok(q&&Object.keys(q).sort().join(',')==='attemptId,expectedRunId,expectedSaveRevision,level,requestId'&&id(q.requestId)&&id(q.attemptId)&&int(q.level,1,3)&&int(q.expectedSaveRevision),'WORKSHOP_HELP_REQUEST');
+  const e=boundary.open(q.expectedRunId),w=copy(store(e.base)),t=w.attempts[q.attemptId];
+  ok(t?.verified===true&&t.actorId===a.actorId&&t.runId===q.expectedRunId,'WORKSHOP_ATTEMPT_STALE');
+  const current=await read(e,a,q);
+  ok(current.context.epoch===t.epoch&&current.state.id===t.discoveryId&&typeof readMentorName==='function','WORKSHOP_ATTEMPT_STALE');
+  const r=prior(e,a,q,'help');
+  if(r)return {...copy(r.receipt),replayed:true};
+  ok(t.status==='open'&&e.base.persist.revision===q.expectedSaveRevision,'STALE_NATIVE_SAVE');
+  const catalog=await source.catalog(current.context);boundary.check(e);
+  const binding=discovery.prepareResearchLaunch({...current,catalog,actorId:a.actorId,request:{requestId:q.requestId,discoveryId:t.discoveryId,assignmentId:t.assignmentId,planId:t.planId,expectedRunId:q.expectedRunId,expectedSaveRevision:q.expectedSaveRevision}});
+  ok(fields.every(f=>t[f]===binding[f])&&int(t.helpLevel,0,3),'WORKSHOP_ATTEMPT_STALE');
+  ok(q.level<=t.helpLevel+1,'WORKSHOP_HELP_SEQUENCE');
+  const mentor=current.assignment.tasks.find(x=>x.assignmentId===t.assignmentId);
+  ok(mentor&&current.access.reachableMentorIds.includes(mentor.mentorId),'TASK_UNAVAILABLE');
+  const hint=dialogue(t.trial,q.level,readMentorName(mentor.mentorId));
+  // Previously paid-for help can be reread without another transaction.
+  if(q.level<=t.helpLevel)return {attemptId:q.attemptId,helpLevel:t.helpLevel,dialogue:hint,saveRevision:e.base.persist.revision,replayed:true};
+  t.helpLevel=q.level;
+  const receipt={attemptId:q.attemptId,helpLevel:t.helpLevel,dialogue:hint,saveRevision:q.expectedSaveRevision+1};
+  w.receipts[key(a.actorId,q.requestId)]={kind:'help',actorId:a.actorId,runId:t.runId,request:q,revision:receipt.saveRevision,receipt:copy(receipt)};
+  save(e,copy(e.base),w,{...copy(t),requestId:q.requestId,expectedSaveRevision:q.expectedSaveRevision},'help');
+  return {...receipt,replayed:false};
+ }
+ return Object.freeze({launch,complete,abort,help});
 }
 module.exports={createLocalWorkshop};

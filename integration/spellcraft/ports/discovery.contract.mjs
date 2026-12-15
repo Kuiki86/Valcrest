@@ -716,7 +716,7 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
    readInstallation:async()=>({...installation,runId:installationMode==='foreign'?'wrong-run':runId}),
    allocateTrial:async(b,t)=>{if(stale)g.U().slot=2;return {verified:true,taskId:b.taskId,trial:t,researchCatalogRevision:b.researchCatalogRevision,stage:0,seed:9};},
    readRule,openIsolated:ports.openIsolated});
-   return {launch:api.openResearch,complete:api.completeResearch,abort:api.abortResearch};
+   return {launch:api.openResearch,complete:api.completeResearch,abort:api.abortResearch,help:api.helpResearch};
   };
   g.U().slot=1;storage.setItem(g.lkey(1),JSON.stringify(s));g.vcSaveBaseline(g.lkey(1),true);
   const launch={requestId:'launch1',discoveryId:'trial',planId:'P1',assignmentId:'A1',expectedSaveRevision:s.persist.revision,expectedRunId:runId};
@@ -759,21 +759,38 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   A.deepEqual(await mk().launch('hero',{...resume,requestId:'resumeAfterReload'}),first);
   A.equal(s.hero.mats.staub,2);A.equal(s.persist.ledger.length,2);A.equal(impacts,2);
   A.equal(s.day*1440+s.min,nativeMinute+quote(taskId).minutes);
+  const hint={requestId:'hint1',attemptId:first.attemptId,expectedRunId:runId,expectedSaveRevision:s.persist.revision,level:1};
+  const beforeHint=copy(s);
+  await A.rejects(mk().help('hero',{...hint,level:3}),/WORKSHOP_HELP_SEQUENCE/);
+  await A.rejects(mk().help('hero',{...hint,level:4}),/WORKSHOP_HELP_REQUEST/);
+  await A.rejects(mk().help('foe',hint),/WORKSHOP_HOST_OWNER/);
+  A.deepEqual(s,beforeHint);
+  const h1=await mk().help('hero',hint);
+  A.equal(h1.helpLevel,1);A.equal(h1.dialogue.mentorName,tutorName);A.equal(h1.dialogue.title,'Denkanstoß');
+  A.deepEqual(await mk().help('hero',hint),{...h1,replayed:true});
+  await A.rejects(mk().help('hero',{...hint,level:2}),/WORKSHOP_REQUEST_REUSED/);
+  const h2=await mk().help('hero',{...hint,requestId:'hint2',level:2,expectedSaveRevision:s.persist.revision});
+  A.equal(h2.helpLevel,2);A.equal(h2.dialogue.title,'Erkenntnis');
+  const again=await mk().help('hero',{...hint,requestId:'reread',expectedSaveRevision:s.persist.revision});
+  A.equal(again.helpLevel,2);A.equal(again.replayed,true);
+  A.equal(impacts,4);A.equal(s.day*1440+s.min,nativeMinute+quote(taskId).minutes);
+  await g.flush();g=adopt(open(storage),JSON.parse(await g.loadSave(1)));s=g.S();g.U().slot=1;g.vcSaveBaseline(g.lkey(1),true);
+  A.equal(s.spellcraft.workshop.attempts[first.attemptId].helpLevel,2);
   const good={...bad,requestId:'good1',answer,expectedSaveRevision:s.persist.revision};
   s.present=[];await A.rejects(mk().complete('hero',good),/TASK_UNAVAILABLE/);s.present=[tutorName];
-  const passed=await mk().complete('hero',good);A.equal(passed.success,true);A.equal(s.hero.xp,xp);A.equal(impacts,3);
+  const passed=await mk().complete('hero',good);A.equal(passed.success,true);A.equal(s.hero.xp,xp);A.equal(impacts,5);
   const discipline=catalogue.tasks.find(t=>t.id===taskId).disciplineId;
-  A.equal(readProgress(s.spellcraft.workshop,'hero',runId).totalsHundredths[discipline],1200);
+  A.equal(readProgress(s.spellcraft.workshop,'hero',runId).totalsHundredths[discipline],1050);
   await g.flush();
   const persisted=JSON.parse(await g.loadSave(1));A.equal(persisted.hero.xp,xp);
-  A.equal(readProgress(persisted.spellcraft.workshop,'hero',runId).awards[taskId].xpHundredths,1200);
+  A.equal(readProgress(persisted.spellcraft.workshop,'hero',runId).awards[taskId].xpHundredths,1050);
   A.equal(persisted.spellcraft.workshop.attempts[first.attemptId].status,'completed');A.equal(persisted.hero.mats.staub,2);
   g=adopt(open(storage),persisted);s=g.S();g.U().slot=1;g.vcSaveBaseline(g.lkey(1),true);
   A.deepEqual(await mk().complete('hero',good),{...passed,replayed:true});
   await A.rejects(mk().complete('hero',{...good,answer:wrong}),/WORKSHOP_REQUEST_REUSED/);
   await A.rejects(mk().complete('foe',good));
   await A.rejects(mk().launch('hero',{...launch,requestId:'again',expectedSaveRevision:s.persist.revision}),/WORKSHOP_ATTEMPT_EXISTS/);
-  A.equal(impacts,3);A.equal(s.persist.ledger.length,3);
+  A.equal(impacts,5);A.equal(s.persist.ledger.length,5);
   // New reviewed assignment version may be opened; explicit abort uses its
   // own ledger entry and never grants completion/XP.
   assignment.tasks[0].researchRevision++;
@@ -782,8 +799,9 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   const r=await mk().abort('hero',abort);A.equal(r.status,'aborted');A.equal(s.hero.xp,xp);
   A.equal((await mk().abort('hero',abort)).replayed,true);
   await A.rejects(mk().complete('hero',{...good,attemptId:second.attemptId,requestId:'afterAbort',expectedSaveRevision:s.persist.revision}),/ATTEMPT_BINDING/);
-  A.equal(impacts,5);A.equal(s.persist.ledger.length,5);A.equal(s.hero.mats.staub,1);
-  A.equal(readProgress(s.spellcraft.workshop,'hero',runId).totalsHundredths[discipline],1200);
+  A.equal(impacts,7);A.equal(s.persist.ledger.length,7);A.equal(s.hero.mats.staub,1);
+  A.equal(s.spellcraft.workshop.attempts[second.attemptId].helpLevel,2);
+  A.equal(readProgress(s.spellcraft.workshop,'hero',runId).totalsHundredths[discipline],1050);
  }
 });
 

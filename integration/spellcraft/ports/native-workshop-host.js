@@ -7,7 +7,7 @@ const c=require('./catalog');
 const {createExistingSaveBoundary}=require('./existing-save');
 const {createLocalWorkshop}=require('./local-workshop');
 const {createNativeWorkshopImpact}=require('./native-workshop-impact');
-const {projectAccess}=require('./native-research-access');
+const {projectAccess,nativeName}=require('./native-research-access');
 const {projectCatalog}=require('./research-source');
 const rules=require('./research-rules');
 const {localEpoch}=require('../../../data/spellcraft-native-primitives.js');
@@ -73,6 +73,7 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
    return result;
   }
   const shop=createLocalWorkshop({game,discovery,authenticate:async()=>a,
+   readMentorName:key=>nativeName(game,key)[0],
    readContext:async(base,actor)=>{
     current();ok(same(base,e.base)&&actor.actorId===ownerId,'WORKSHOP_HOST_CONTEXT');
     const access=projectAccess(game,context,assignment,installation);
@@ -93,6 +94,6 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
   return shop[kind](session,q);
  }
  return Object.freeze({enabled:true,openResearch:(session,q)=>invoke(session,q,'launch'),
-  completeResearch:(session,q)=>invoke(session,q,'complete'),abortResearch:(session,q)=>invoke(session,q,'abort')});
+  completeResearch:(session,q)=>invoke(session,q,'complete'),abortResearch:(session,q)=>invoke(session,q,'abort'),helpResearch:(session,q)=>invoke(session,q,'help')});
 }
 module.exports={createNativeWorkshopHost};
