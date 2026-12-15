@@ -107,7 +107,8 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
  const design=require('./research-index').designSnapshot(),trials=require('../Valcrest_Research_1.5/electrica/trials');
  const models=[['MEC-001','weigh'],['OPT-001','mirror'],['ELE-006','nodeRead']];
  ok(models.every(([,name])=>typeof trials[name]==='function'),'NATIVE_REFERENCE_SOLVER');
- const installationRevision=c.hash(['native-reference-v1',c.revision,design.revision,models.map(([task,trial])=>[task,trial,trials[trial].toString()])]);
+ // Installation IDs use the existing 60-character identifier contract, not the full catalog digest.
+ const installationRevision='ref-'+c.hash(['native-reference-v1',c.revision,design.revision,models]).slice(0,48);
  const token=Object.freeze({});
  function live(){
   const s=game.S(),u=game.U();
