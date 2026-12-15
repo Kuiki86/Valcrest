@@ -1,0 +1,17 @@
+{
+  "cooldown":{"4":2,"5":1},
+  "corrosion":{"rounds":3,"cap":5,"percent":2,"resistantReduction":50},
+  "specials":{
+    "sword":{"id":"rundumschlag","shape":"ring","power":[60,50,40],"reach":1,"motif":"orbiting-rune-ring"},
+    "greatsword":{"id":"spaltender-hieb","shape":"arc","power":[95,55],"reach":1,"motif":"twin-cleaving-wave"},
+    "dagger":{"id":"praezisionsstich","shape":"single","power":[110],"reach":1,"woundedBonus":40,"motif":"pinpoint-star"},
+    "axe":{"id":"ruestungsspalt","shape":"single","power":[100],"reach":1,"wear":2,"motif":"fractured-hex-plates"},
+    "hammer":{"id":"wuchtschlag","shape":"single","power":[100],"reach":1,"push":2,"motif":"outward-shock-rings"},
+    "spear":{"id":"durchstoss","shape":"line","power":[100,50],"reach":2,"motif":"lance-afterimage"},
+    "mace":{"id":"erschuetterung","shape":"single","power":[115],"reach":1,"armoredBonus":25,"motif":"pulsing-stone-halo"},
+    "bow":{"id":"faecherpfeile","shape":"fan","power":[55,50,45],"reach":8,"motif":"three-comet-fan"},
+    "crossbow":{"id":"durchschlagsbolzen","shape":"line","power":[90,60],"reach":8,"motif":"piercing-bolt-trail"},
+    "scythe":{"id":"sensenbogen","shape":"arc","power":[70,45,35],"reach":2,"motif":"waning-moon-sweep"},
+    "chain":{"id":"fesselzug","shape":"single","power":[100],"reach":3,"pull":2,"motif":"inward-linked-spiral"}
+  }
+}

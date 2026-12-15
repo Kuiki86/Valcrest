@@ -1,0 +1,52 @@
+{
+  "feuersturm": {
+    "dice": 4,
+    "sides": 6,
+    "condition": "burning"
+  },
+  "seelenfrost": {
+    "dice": 3,
+    "sides": 8,
+    "condition": "feared"
+  },
+  "dampfstoss": {
+    "dice": 3,
+    "sides": 8,
+    "condition": "blinded"
+  },
+  "gewitter": {
+    "dice": 4,
+    "sides": 6,
+    "condition": "stunned"
+  },
+  "lavastrom": {
+    "dice": 4,
+    "sides": 6,
+    "condition": "slowed"
+  },
+  "giftnebel": {
+    "dice": 3,
+    "sides": 6,
+    "condition": "poisoned"
+  },
+  "heiligfeuer": {
+    "dice": 3,
+    "sides": 8,
+    "condition": "burning"
+  },
+  "leerenblitz": {
+    "dice": 3,
+    "sides": 8,
+    "condition": "stunned"
+  },
+  "blutdornen": {
+    "dice": 3,
+    "sides": 6,
+    "condition": "bleeding"
+  },
+  "sternenfall": {
+    "dice": 5,
+    "sides": 6,
+    "condition": null
+  }
+}
