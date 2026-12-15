@@ -1032,3 +1032,50 @@ test('native continuation preflight rejects paused/critical parent before origin
  A.throws(()=>{port.assertDeferredContinuationAllowed(s,x.tag.instanceId);g.tickPersist(c.persist[1]);},/PERSONAL_ACCESS_REVOKED/);
  A.deepEqual(s,b);
 });
+
+test('native remote official fire does not implicate independent personal flame or smoke',()=>{
+ const x=arenaFixture(),{g,s,c}=x,a=c.g.combat2;
+ g.gCombat2Reaction('feuer',[{x:2,y:2}]);
+ for(const [type,x,y] of [['fire',0,0],['smoke',0,1]]){
+  const b=cp(s);c.g.combat2.zones.push({x,y,type,duration:3});
+  port.observeArenaEffect(b,s,{kind:'zone',type,x,y},{kind:'max',amount:3,scope,requestId:type});
+ }
+ const tick=elementTick(x);A.ok(tick.events.some(e=>e.type==='burnTick'));A.equal(tick.review,0);
+ const physical=cp(c.g.combat2.objects),r=arenaCovered(g,'exploit').api.transact(request(g));
+ A.equal(r.receipt.paused,false);A.equal(r.receipt.ended,3);
+ A.deepEqual(c.g.combat2.objects,physical);
+ A.ok(c.g.combat2.zones.some(z=>z.type==='fire'&&z.x===2&&z.y===2));
+ A.equal(c.g.combat2.zones.some(z=>z.x===0),false);
+});
+test('native storm source is tracked even when the originating flame expires in the tick',()=>{
+ const x=stormFixture(),{g,s,c}=x,E=g.window.ValcrestEnvironment;
+ c.g.combat2.objects.push(E.instantiate('crate',2,0,'stormCrate'));
+ const b=cp(s);c.g.combat2.zones.push({x:0,y:0,type:'fire',duration:1});
+ port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:0,y:0},{kind:'max',amount:1,scope,requestId:'stormFire'});
+ const tick=elementTick(x);A.equal(tick.review,1);A.ok(tick.events.some(e=>e.type==='spread'&&e.x===2&&e.y===0));
+ A.ok(!c.g.combat2.zones.some(z=>z.type==='fire'&&z.x===0&&z.y===0));
+ const saved=cp(s),r=arenaCovered(reload(s),'exploit').api.transact(request(g));
+ A.equal(r.receipt.paused,true);A.equal(r.receipt.ended,0);A.deepEqual(c.g,saved.combat.g);
+});
+test('native blocked storm source is not implicated by a remote burn tick',()=>{
+ const x=stormFixture(),{g,s,c}=x,E=g.window.ValcrestEnvironment,a=c.g.combat2;
+ a.tiles.find(t=>t.x===1&&t.y===0).blocked=true;
+ a.objects.push(E.instantiate('crate',2,0,'blockedCrate'));
+ g.gCombat2Reaction('feuer',[{x:2,y:2}]);
+ const b=cp(s);c.g.combat2.zones.push({x:0,y:0,type:'fire',duration:2});
+ port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:0,y:0},{kind:'max',amount:2,scope,requestId:'blockedFire'});
+ const tick=elementTick(x);A.equal(tick.review,0);
+ A.equal(c.g.combat2.objects.find(o=>o.instanceId==='blockedCrate').state,'intact');
+ A.equal(arenaCovered(g,'exploit').api.transact(request(g)).receipt.paused,false);
+});
+test('native redundant storm sources both retain review without inventing exclusive ownership',()=>{
+ const x=stormFixture(),{g,s,c}=x,E=g.window.ValcrestEnvironment;
+ c.g.combat2.objects.push(E.instantiate('crate',2,0,'sharedCrate'));
+ for(const px of [0,1]){
+  const b=cp(s);c.g.combat2.zones.push({x:px,y:0,type:'fire',duration:1});
+  port.observeArenaEffect(b,s,{kind:'zone',type:'fire',x:px,y:0},{kind:'max',amount:1,scope,requestId:'fire'+px});
+ }
+ const tick=elementTick(x);A.equal(tick.review,2);
+ A.equal(tick.events.filter(e=>e.type==='spread'&&e.x===2&&e.y===0).length,1);
+ const r=arenaCovered(reload(s),'exploit').api.transact(request(g));A.equal(r.receipt.paused,true);A.equal(r.receipt.ended,0);
+});

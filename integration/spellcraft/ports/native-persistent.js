@@ -657,6 +657,23 @@ function validateGuards(c,runId){
 // the original pure engine and reconcile all tracked rows atomically. For
 // ambiguous regeneration, preserve review evidence until physical effects
 // are gone. This is not an alternate weather or damage engine.
+// Ask the original engine whether this fire cell can contribute to an
+// actually observed spread, even if another source could ignite the same
+// target. Other burning objects are neutralized only in the isolated
+// probe (not made intact/ignitable); native terrain, barriers, wetness,
+// seed and weather remain authoritative. Never write probe state back.
+function fireCellContributed(a,l,events,B){
+ if(l.type!=='fire')return false;
+ const at=p=>p.x===l.x&&p.y===l.y;
+ if(events.some(e=>e.type==='burnTick'&&at(e)))return true;
+ const spread=events.filter(e=>e.type==='spread');
+ if(!spread.length)return false;
+ const probe=clone(a);
+ probe.objects=probe.objects.map(o=>o.state==='burning'&&!at(o)?{...o,state:'heated'}:o);
+ probe.zones=probe.zones.filter(z=>z.type!=='fire'||at(z));
+ const observed=new Set(spread.map(e=>JSON.stringify([e.x,e.y,e.objectId])));
+ return B.tick(probe).events.some(e=>e.type==='spread'&&observed.has(JSON.stringify([e.x,e.y,e.objectId])));
+}
 function observeArenaTick(before,after,{slot='combat'}={}){
  ok(slots.includes(slot),'NATIVE_ARENA_TICK_CONTEXT');
  const c=before[slot],n=after[slot],a=c?.g?.combat2,b=n?.g?.combat2;
@@ -669,7 +686,6 @@ function observeArenaTick(before,after,{slot='combat'}={}){
  const guards=retainGuards(arenaGuards(c),n),next=[],heat=a.weather?.exposed&&a.weather.weather==='hitze';
  const sourceTags=g=>g.parts.filter(p=>p.tag).map(p=>p.tag);
  const zoneLoc=z=>({kind:'zone',type:z.type,x:z.x,y:z.y});
- const anySpread=result.events.some(e=>e.type==='spread'||e.type==='burnTick');
  for(const g of clone(arenaRows(c))){
   const l=g.location,old=arenaValue(c,l),now=arenaValue(n,l),tags=sourceTags(g);
   if(l.kind==='object'){
@@ -682,10 +698,11 @@ function observeArenaTick(before,after,{slot='combat'}={}){
    for(const t of tags)addArenaGuard(guards,n,t,'thaw',l);
    continue;
   }
-  // Fire sources may drive storm spread, including when their original
-  // zone expires during the same native tick. Retain all possible physical
-  // descendants conservatively until fire/smoke actually disappears.
-  if(['fire','smoke'].includes(l.type)&&anySpread)
+  // Only a possible contributor to an observed physical fire receives
+  // this dependency guard. Independent fires elsewhere do not implicate
+  // a countdown-only flame or smoke. Multiple possible sources remain
+  // guarded; never assign an exclusive origin from a replay.
+  if(fireCellContributed(a,l,result.events,B))
    for(const t of tags)addArenaGuard(guards,n,t,'fire');
   const decrement=heat&&['wet','steam'].includes(l.type)?2:1;
   const parts=g.parts.map(p=>({...p,duration:p.duration-decrement})).filter(p=>p.duration>0);
