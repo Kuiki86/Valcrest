@@ -1,7 +1,9 @@
 'use strict';
 const assert=require('node:assert/strict');
 require('./helpers/rc39-browser.cjs')('H08',async(page,click)=>{
- page.setDefaultTimeout(5000);
+ // WebKit im CI zeichnet ohne GPU: nach großen Kampf-Renders liefert es anfangs nur etwa 2 Bilder pro Sekunde,
+ // Playwrights Stabilitätsprüfung braucht dann länger als 5 s. Nur dort mehr Zeit; Prüfungen unverändert.
+ page.setDefaultTimeout(process.env.RC39_IPAD==='1'?20000:5000);
  await page.waitForFunction(()=>!U.expAutoP);
  await page.evaluate(async()=>{save();await flush()});
  await page.waitForFunction(()=>!saving&&!dirty);

@@ -8,6 +8,9 @@ on:
       - 'tests/combat-*.cjs'
       - 'data/app/**'
       - 'tests/story-*.cjs'
+      - 'tests/rc11-*-browser.cjs'
+      - 'tests/rc11-ipad.cjs'
+      - 'tests/helpers/rc39-browser.cjs'
       - '.github/workflows/combat-2.yml'
   push:
     branches: ['combat/**']
@@ -71,3 +74,19 @@ jobs:
           node tests/shop-category-icons-browser.cjs
           node tests/combat-floor-stable-browser.cjs
           node tests/combat-arena-format-browser.cjs
+  ipad-webkit:
+    # RC39-Szenarien auf dem iPad-Profil in WebKit, Hoch- und Querformat (tests/rc11-ipad.cjs).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/rc11-rotation-browser.cjs
+          node tests/rc11-ipad.cjs
