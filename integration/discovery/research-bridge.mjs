@@ -19,12 +19,16 @@ export function planDiscoveryResearch({state,registry,assignment,catalog,access}
  const allowedMentors=new Set(school.mentorIds);
  const missing=[],tasks=[];
  for(const a of assignment.tasks){
-  check(a&&[a.assignmentId,a.taskId,a.learningGoal,a.effectId].every(id)&&!seen.has(a.assignmentId)&&typeof a.required==='boolean'&&rev(a.researchRevision)&&['effect','principle'].includes(a.purpose),'TASK_ASSIGNMENT');
+  check(a&&[a.assignmentId,a.taskId,a.learningGoal].every(id)&&(a.effectId===null||id(a.effectId))&&!seen.has(a.assignmentId)&&typeof a.required==='boolean'&&rev(a.researchRevision)&&['effect','principle'].includes(a.purpose),'TASK_ASSIGNMENT');
   seen.add(a.assignmentId);
   // Effect research binds to an existing effect. Conceptual principle research
   // may use an existing comparator as its host-verified learning target.
   const t=byId.get(a.taskId);
-  check(t&&Array.isArray(t.learningGoals)&&t.learningGoals.includes(a.learningGoal)&&Array.isArray(t.effectIds)&&t.effectIds.includes(a.effectId),'TASK_GOAL');
+  check(t&&Array.isArray(t.learningGoals)&&t.learningGoals.includes(a.learningGoal)&&Array.isArray(t.effectIds),'TASK_GOAL');
+  // Explicit no-effect foundation gate. Only a trusted catalog entry can
+  // designate this route; a comparator or actual spell still needs its ID.
+  const foundation=t.researchKind==='foundation';
+  check(foundation?t.effectIds.length===0&&a.effectId===null&&a.purpose==='principle':id(a.effectId)&&t.effectIds.includes(a.effectId),'TASK_GOAL');
   if(a.mentorId!=null)check(id(a.mentorId)&&allowedMentors.has(a.mentorId),'MENTOR_ASSIGNMENT');
   const mentorVisible=a.mentorId==null||access.visibleMentorIds.includes(a.mentorId);
   const mentorReachable=a.mentorId==null||access.reachableMentorIds.includes(a.mentorId);
