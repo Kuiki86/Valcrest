@@ -591,6 +591,7 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'useC':{const it=S.inv.items.find(i=>i.uid===ds.u);if(it)heroAct(()=>useItem(it));return}
  case 'secondWind':heroAct(()=>{const n=dice(1,10)+H().level;healHero(n);C().sw=false;S.flags.secondWind=1;clog(`Zweiter Atem: +${n} LP.`);return true});return;
  case 'flee':heroAct(()=>{const r=flee();return r});return;
+ case 'rc39Pause':rc39PauseOpen();return;
  case 'parley':heroAct(()=>parley());return;
  case 'duel':duelStart(ds.v);return;
  case 'lz':lzAct(ds.v);return;
