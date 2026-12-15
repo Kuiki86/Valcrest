@@ -5,7 +5,8 @@
 // independently rechecked binding, never a descriptor from the client.
 const scalar=new Set(['MEC-001','OPT-001','ELE-006']);
 const qualifiedPromptIds=Object.freeze(['ARC-004']);
-const practicalStamps=Object.freeze({'OPT-007':'opt007-rack-v1','OPT-014':'opt014-chamber-v1','ARC-011':'arc011-ward-bench-v1','ELE-007':'ele007-dc-bench-v1','ELE-009':'ele009-diagnostic-bench-v1','ELE-016':'ele016-core-bench-v1','MAT-009':'mat009-reconstruction-bench-v1'});
+const policy=require('./practical-research-policy');
+const practicalStamps=policy.engineStamps;
 const fields=['actorId','runId','epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
 const validId=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const rev=x=>Number.isSafeInteger(x)&&x>=0;
@@ -36,7 +37,7 @@ const arcana=Object.freeze({
  'ARC-017':[['resistance','resistances'],['tickets','tickets'],['immunity','bounds'],['mastery','bounds']],
  'ARC-018':[['target','choices'],['total','totals']]
 });
-function createStructuredResearch({sourceCommit,design,catalogRevision,models,practical=[]}){
+function createStructuredResearch({sourceCommit,design,catalogRevision,models,practical=[],teachingPractical=[]}){
  ok(typeof sourceCommit==='string'&&/^[a-f0-9]{40}$/.test(sourceCommit)&&validId(catalogRevision)&&validId(design?.revision),'SOURCE');
  ok(Array.isArray(design.tasks)&&design.tasks.length===123&&Array.isArray(models)&&models.length===3,'COVERAGE');
  const designRevision=design.revision,tasks=new Map(),byId=new Map(),practicalById=new Map();
@@ -44,6 +45,11 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models,pr
  for(const p of practical){
   ok(Object.hasOwn(practicalStamps,p?.taskId)&&p.revision===practicalStamps[p.taskId]&&typeof p.execute==='function'&&!practicalById.has(p.taskId),'PRACTICAL_ADAPTER');
   practicalById.set(p.taskId,Object.freeze({revision:p.revision,execute:p.execute}));
+ }
+ ok(Array.isArray(teachingPractical)&&teachingPractical.length<=policy.teachingIds.length,'TEACHING_PRACTICAL_ADAPTERS');
+ for(const taskId of teachingPractical){
+  ok(policy.category(taskId)==='teaching'&&!practicalById.has(taskId),'TEACHING_PRACTICAL_ADAPTER');
+  practicalById.set(taskId,Object.freeze({revision:policy.teachingRevision,teaching:true}));
  }
  for(const t of design.tasks){
   ok(validId(t.id)&&!tasks.has(t.id)&&Array.isArray(t.relatedEffectIds)&&t.relatedEffectIds.every(validId),'DESIGN');
@@ -113,9 +119,9 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models,pr
   }))return Object.freeze({valid:false,success:false});
   const result=m.check(p,copy(answer));
   ok(typeof result?.valid==='boolean'&&typeof result.ok==='boolean'&&(!result.ok||result.valid),'MODEL_RESULT');
-  const execution=result.valid&&practical?practical.execute(copy(p),copy(answer)):null;
+  const execution=result.valid&&practical&&!practical.teaching?practical.execute(copy(p),copy(answer)):null;
   if(execution)ok(typeof execution.passed==='boolean'&&execution.revision===practical.revision,'PRACTICAL_RESULT');
-  return Object.freeze({valid:result.valid,success:result.valid&&result.ok&&(!practical||execution?.passed===true)});
+  return Object.freeze({valid:result.valid,success:result.valid&&result.ok&&(!practical||practical.teaching===true||execution?.passed===true)});
  }
  const list=()=>freeze([...tasks.values()].filter(t=>!scalar.has(t.taskId)).map(t=>({...copy(t),modelRevision:byId.get(t.taskId).revision,sourceCommit,status:'model-bound',authorizing:false,...(practicalById.has(t.taskId)?{executionMode:'practical',practicalRevision:practicalById.get(t.taskId).revision,recipeDecision:54}:{})})));
  // The first native structured prompt is a pure virtual phase experiment.
@@ -124,6 +130,10 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models,pr
  function publicPrompt(saved,binding){
   const {m,p,controls,practical}=recheck(saved,binding);
   if(practical){
+   if(practical.teaching){
+    ok(policy.category(p.taskId)==='teaching'&&typeof m.goal==='function','TEACHING_PRACTICAL_PROMPT');
+    return freeze({taskId:p.taskId,title:'Praktischer Lehrversuch',description:m.goal(p),controls:copy(controls),assessmentKind:'teaching',notice:'Materialverbrauch gemäß Werkstattregel. Kein Gegenstand, keine Zauberwirkung und keine Herstellung durch diesen Lehrversuch.'});
+   }
    ok(Object.hasOwn(practicalStamps,p.taskId),'PRACTICAL_PROMPT');
    if(p.taskId==='ARC-011')return freeze({taskId:p.taskId,title:'Praktischer Runenprüfstand',description:'Programmiere die Lehrlaterne: Alle acht Fälle müssen mit der Sollspalte übereinstimmen.',cases:p.cases.map(c=>({touch:c.touch,signal:c.signal,authorized:c.authorized,expected:c.expected})),controls:controls.map(f=>({...f,label:f.key==='rule'?'Sensorregel':'Personfilter'}))});
    ok(typeof m.goal==='function','PRACTICAL_PROMPT');

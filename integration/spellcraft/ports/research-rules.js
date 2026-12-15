@@ -71,7 +71,7 @@ function practicalRequirement(taskId){
 function readPracticalRule(base,order,phase,entry){
  const r=practicalRequirement(order.taskId);
  ok(entry?.id===order.taskId&&entry.status==='implemented'&&entry.executionMode==='practical'&&entry.sourceCommit===r.sourceCommit&&
-  entry.recipeDecision===54&&entry.practicalRevision===order.structured?.practicalRevision,'PRACTICAL_RULE_UNAVAILABLE');
+  entry.recipeDecision===54&&entry.practicalRevision===order.structured?.practicalRevision&&entry.practicalRevision===require('./practical-research-policy').practicalStamp(order.taskId),'PRACTICAL_RULE_UNAVAILABLE');
  const q=ruleFor({...quote(order.taskId),...r.recipe,status:'structured-simulation-rule'},base,order,phase);
  return {...q,...(phase==='launch'?{reservationType:r.type}:{})};
 }
