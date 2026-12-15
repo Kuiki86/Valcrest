@@ -1,0 +1,26 @@
+name: Spellcraft native workshop impact
+on:
+  pull_request:
+    paths:
+      - 'integration/spellcraft/ports/native-workshop-impact*'
+      - 'integration/spellcraft/valcrest_spellcraft_work/**'
+      - 'data/app/**'
+      - 'tests/helpers/**'
+      - '.github/workflows/spellcraft-native-workshop-impact.yml'
+  push:
+    branches:
+      - 'codex/module-spellcraft-native-workshop-impact'
+permissions:
+  contents: read
+jobs:
+  native-impact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test integration/spellcraft/ports/native-workshop-impact.contract.cjs
