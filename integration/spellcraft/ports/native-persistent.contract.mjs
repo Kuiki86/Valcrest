@@ -8,7 +8,7 @@ import catalog from './catalog.js';
 const require=createRequire(import.meta.url),h=require(resolve(process.argv[3],'tests/helpers/host.cjs'));
 const discovery={...await import(pathToFileURL(resolve(process.argv[2],'revocation.mjs'))),
  ...await import(pathToFileURL(resolve(process.argv[2],'spellcraft-bridge.mjs')))};
-const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroAct','heroTurnStart','enemyTurn','heroCond','heroCleanse','maybeInjure','injTick','spellcraftDiseaseAdd','spellcraftHeroStatusWrite','spellcraftHeroClearStage','spellcraftHeroClearCommit','gCombat2Reaction','gCombat2Tick','eCells','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+const names=['newGame','startCombat','C','H','CORES','teachSpell','spellStats','payCost','cast','tickPersist','heroAct','heroTurnStart','enemyTurn','heroCond','heroCleanse','maybeInjure','injTick','spellcraftDiseaseAdd','spellcraftHeroStatusWrite','spellcraftHeroClearStage','spellcraftHeroClearCommit','spellcraftEnemyWrite','spellcraftShieldAdd','spellcraftShieldConsume','gCombat2Reaction','gCombat2Tick','eCells','hurtHero','hitEnemy','condDur','M','makeItem','autoPlace','persistInit','persistValid','tx','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
 const cp=structuredClone,scope={ownerId:'hero',discoveryId:'trial',profileId:'experiment1',discoveryRevision:3};
 function fixture(){
  const g=h.load(names,{seed:7}),c=h.combat(g),s=g.S(),e=c.en[0];
@@ -1326,4 +1326,37 @@ test('installed native injury countdown updates tracked world health through ori
  const current=n.H().inj.find(r=>r.k===first.k);
  A.equal(n.S().spellcraft.worldHealth.injuries[0]?.days,current?.d);
  A.deepEqual(n.window.ValcrestSpellcraftNativeEffects.inventory(n.S(),scope),port.inventory(n.S(),scope));
+});
+
+test('installed native shield cast and actual hit preserve separate official shield contribution',()=>{
+ const x=shieldFixture(),{s,g,c,sp}=x,old=c.shield;
+ s.spellcraft.nativeArenaHostVersion=1;g.H().mana=100;sp.traits=['dornen'];
+ A.ok(g.payCost(g.spellStats(sp),sp));g.cast(sp,0);
+ const delta=c.shield-old;A.ok(delta>0);A.equal(c.spellcraftShared.length,1);
+ A.deepEqual(g.window.ValcrestSpellcraftNativeEffects.inventory(s,scope),port.inventory(s,scope));
+ const n=reload(s),q=mixed(n,'exploit').api.transact(request(n));
+ A.equal(q.receipt.paused,false);A.equal(n.C().shield,delta);A.deepEqual(n.C().shieldTr,['dornen']);
+});
+test('installed native shield consumption keeps ambiguous pooled allocation for review',()=>{
+ const x=shieldFixture(),{s,g,c}=x;s.spellcraft.nativeArenaHostVersion=1;
+ g.spellcraftShieldAdd(c,4);g.spellcraftShieldConsume(c,1);
+ const n=reload(s),before=cp(n.C()),q=mixed(n,'exploit').api.transact(request(n));
+ A.equal(q.receipt.paused,true);A.equal(n.C().shield,before.shield);
+});
+test('installed native enemy max and equal set are distinct official writes',()=>{
+ const x=fixture(),{s,g,c}=x,e=c.en[0];let b=cp(s);e.cond.blinded=3;
+ port.sharedWrite(b,s,{store:'condition',targetId:e.id,conditionId:'blinded'},{kind:'set',amount:3,scope,requestId:'blind'});
+ s.spellcraft.nativeArenaHostVersion=1;g.spellcraftEnemyWrite(e,'blinded','max',2);
+ A.equal(e.cond.blinded,3);
+ g.spellcraftEnemyWrite(e,'blinded','set',3);
+ A.ok(!port.inventory(s,scope).some(r=>r.engineId==='nativeCondition'));
+ A.equal(e.cond.blinded,3);
+});
+test('installed native enemy burn tick clears sticky owner at expiry without restoring damage',()=>{
+ const x=fixture(),{s,g,c}=x,e=c.en[0],b=cp(s);
+ e.cond.burning=1;e.rc11OwnBurn=true;
+ port.sharedWrite(b,s,{store:'condition',targetId:e.id,conditionId:'burning'},{kind:'max',amount:1,burnWrite:true,scope,requestId:'burn'});
+ s.spellcraft.nativeArenaHostVersion=1;g.spellcraftEnemyWrite(e,'burning','tick',1);
+ A.equal(e.cond.burning,undefined);A.equal(e.rc11OwnBurn,undefined);
+ A.ok(!port.inventory(s,scope).some(r=>r.engineId==='nativeCondition'));
 });

@@ -6,8 +6,8 @@
    bridge:root.ValcrestReactionBridge,environment:root.ValcrestEnvironment,ritual:null});
   // No personal cast grant or unverified revocation service is installed in
   // the browser. The existing game uses these exact observers at its boundaries.
-  const {observeArenaReaction,observeArenaRound,observeHeroCondition,observeWorldHealth,assertDeferredContinuationAllowed,inventory}=full;
-  root.ValcrestSpellcraftNativeEffects=Object.freeze({observeArenaReaction,observeArenaRound,observeHeroCondition,observeWorldHealth,assertDeferredContinuationAllowed,inventory});
+  const {observeArenaReaction,observeArenaRound,observeHeroCondition,observeWorldHealth,sharedWrite,assertDeferredContinuationAllowed,inventory}=full;
+  root.ValcrestSpellcraftNativeEffects=Object.freeze({observeArenaReaction,observeArenaRound,observeHeroCondition,observeWorldHealth,sharedWrite,assertDeferredContinuationAllowed,inventory});
  }
 })(typeof globalThis!=="undefined"?globalThis:this,function(deps){
 'use strict';

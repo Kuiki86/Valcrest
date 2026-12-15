@@ -551,12 +551,12 @@ function bossAct(e){const B=BOSSDEF[e.boss];if(!B)return false;const c=C(),L=e.L
 function fruitBtn(){const h=H(),c=C();if(!h.fruit||!FRUITS[h.fruit])return'';const F=FRUITS[h.fruit];return`<button class="sm" style="border-color:#ffd28a" data-a="fruitUse" ${c.fruitUsed?'disabled':''} title="${esc(F[4])}">✦ ${F[3]}${c.fruitUsed?' (genutzt)':''}</button>`}
 function fruitUse(){const h=H(),c=C(),k=h.fruit,F=FRUITS[k];if(!F||c.fruitUsed)return false;c.fruitUsed=1;const t=target(),L=h.level,src=F[3];clog(`✦ ${src}! Die Kraft der ${F[0]} bricht aus dir hervor.`);
  if(k==='sturm')for(const e of alive())hitEnemy(e,dice(3,8)+L,'blitz',{src});
- if(k==='glut'){if(t)hitEnemy(t,dice(4,8)+L,'feuer',{src});for(const e of alive())e.cond.burning=Math.max(e.cond.burning||0,2)}
- if(k==='eis')for(const e of alive())if(e.tier!=='boss'||Math.random()<.5){e.cond.frozen=1;clog(e.name+' gefriert.')}
+ if(k==='glut'){if(t)hitEnemy(t,dice(4,8)+L,'feuer',{src});for(const e of alive())spellcraftEnemyWrite(e,"burning",'max',2)}
+ if(k==='eis')for(const e of alive())if(e.tier!=='boss'||Math.random()<.5){spellcraftEnemyWrite(e,"frozen",'set',1);clog(e.name+' gefriert.')}
  if(k==='schatten'){c.decoy=(c.decoy||0)+2;clog('Zwei Schattenbilder von dir flackern auf.')}
- if(k==='schleim')for(const e of alive()){hitEnemy(e,dice(3,6)+Math.floor(L/2),'natur',{src,cond:'poisoned'});if(e.hp>0)e.cond.slowed=2}
- if(k==='eisen'){const n=dice(6,6)+L;c.shield+=n;clog(`Stahl überzieht deine Haut: Schild ${n}.`)}
- if(k==='blut'){c.buff={dmg:4,ac:0,r:3};for(const e of alive())if(e.tier==='normal')e.cond.feared=3}
+ if(k==='schleim')for(const e of alive()){hitEnemy(e,dice(3,6)+Math.floor(L/2),'natur',{src,cond:'poisoned'});if(e.hp>0)spellcraftEnemyWrite(e,"slowed",'set',2)}
+ if(k==='eisen'){const n=dice(6,6)+L;spellcraftShieldAdd(c,n);clog(`Stahl überzieht deine Haut: Schild ${n}.`)}
+ if(k==='blut'){c.buff={dmg:4,ac:0,r:3};for(const e of alive())if(e.tier==='normal')spellcraftEnemyWrite(e,"feared",'set',3)}
  return true}
 function fruitModal(){const it=S.inv.items.find(i=>i.uid===U.fruitPend);if(!it)return'';const k=IT[it.def].use.fruit,F=FRUITS[k],h=H();
  return`<h2>${F[0]}</h2><p>Eine Abgrundfrucht. Sie wächst nur, wo die Leere die Welt berührt, und schmeckt nach Asche und Sternen. Wer sie isst, bekommt eine Kraft – und, so heißt es, der Schläfer kennt danach seinen Namen.</p><p class="small"><b>Kraft:</b> ${esc(F[3])} – ${esc(F[4])} (einmal pro Kampf)<br><b>Dauerhaft:</b> ${Object.entries(F[2]).map(([a,b])=>a==='elPct'?Object.entries(b).map(([e,v])=>EL[e][0]+' +'+v+' %').join(', '):{init:'Initiative',ac:'RK',dodge:'Ausweichen %',regen:'Regeneration',thorns:'Dornen',hp:'max. LP',wdmg:'Waffenschaden'}[a]+' +'+b).join(', ')}<br><b>Preis:</b> Korruption +5. Man kann im ganzen Leben nur eine einzige Abgrundfrucht essen.</p>${h.fruit?`<p class="small" style="color:var(--blood)">Du hast bereits die ${FRUITS[h.fruit][0]} gegessen. Eine zweite würde dich zerreißen.</p><button class="ghost" data-a="close">Schließen</button>`:`<div class="row"><button class="pri" data-a="fruitEat">Essen</button><button class="ghost" data-a="close">Lieber nicht</button></div>`}`}
