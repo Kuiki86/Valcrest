@@ -45,3 +45,9 @@ Der aktuelle Quellstand liegt direkt in valcrest_spellcraft_work. Die Git-Histor
 ## Nächste Arbeiten
 
 Die Ausführungsfreigabe erfordert einen authentifizierten Host mit atomarer Speicherung, einen geprüften Katalog und die gemeinsame Hostregel aus #143. Die einzelnen Schritte stehen in der [Merge-Anleitung](INTEGRATION.md).
+
+## Modulweise Integration (15.12.2026)
+
+[Historisches Archiv](ARCHIV_MODULSPLIT.json): 207 alte Ausgaben, Übergabestände und ZIP-Kopien sind auf dem unveränderlichen Commit `9aa7b58105b23e3f5a573ed2978c55428e978e71` und dem Archivzweig `archive/spellcraft-pre-module-split-2026-12-15` vollständig erhalten. Die Manifestdatei enthält Pfad, Blob-ID und Größe jeder Datei. Aktuelle Quellen, 1.7.15-Prüfberichte und genehmigte Entscheidungen verbleiben. Der neue PR #164 enthält ausschließlich die beiden globalen Elementarmodule und eigenständige Tests. Andere Pakete werden getrennt qualifiziert; die persönliche Freischaltung bleibt gesperrt.
+
+Wiederherstellung einzelner Dateien: `git restore --source=9aa7b58105b23e3f5a573ed2978c55428e978e71 -- integration/spellcraft/PFAD`. Die frühere T7-Archivierung bleibt unverändert. Kein Rebase oder Force-Push. Vor Freigabe sind die neue kombinierte CI und die Abnahmematrix erforderlich.

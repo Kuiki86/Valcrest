@@ -1,8 +1,0 @@
-# Valcrest Spellcraft – Übergabe 1.6.31 (12.12.2026)
-Arbeitsquelle ausschließlich `valcrest_spellcraft_work/engine_1.6.31/`. Zuerst ENTSCHEIDUNGEN_1.6.md und aktuelle Verträge lesen. Historische Start-MDs nicht als Arbeitsauftrag verwenden. Genehmigte Mechaniken selbstständig in Wellen weiterentwickeln, echte Tests ausführen, lokale Prototypen nicht mit Live-Spiel verwechseln. Keine Git-Änderung, keine neuen Grundkerne ohne ausdrückliche Genehmigung. Reine Kostenabweichungen vorläufig akzeptieren, kanonische Manaformel, spätere Playtests. Andere offene Regeln nicht automatisch abnehmen.
-
-Neu: COMPANION_GUARD_CONTRACT_1.6.31.md, EXECUTION_STATUS_1.6.31.json. Erdelementar und Lebenshüter: bedingte Originalprofil-Schutzfähigkeit ab gelerntem Kernlevel IV, nicht stapelbarer Schildpool, gemeinsame Schadens-/Effektpipeline, persistentes Schutzbudget, Bann, Nullzone, Ablauf und Chronicle. Vorläufige Regeln im Vertrag. Frost/Natur und Kettenblitz unverändert. Keine echten Originaldaten und keine Live-Integration. 57 Grundkernkonzepte, 52 registrierte Paare, 121 VFX-Profile, 77 offene Altzuordnungen.
-
-Tests aus ZIP-Wurzel: `bash valcrest_spellcraft_work/engine_1.6.31/run_tests.sh`, `node Valcrest_Research_1.5/test.js`, `node Valcrest_Research_1.5/hextech/test.js`. Node 22.16.0. 763+35+20=818 Testgruppen; 42.016 Formel-, 145.440 Schildbudget-, 5.400 Optikfälle. Keine Live-/Browser-/Touchtests. MANIFEST_SHA256.txt zur Verifikation.
-
-Nächste Welle: Blutelementar und Lebensraub, verbleibende individuelle Spezialfähigkeiten; dann globale Quellenadapter und atomare Status-/Umweltkopplung, Originalprofile, Forschung/Nexus, Liber Arcanum, VFX und Hostintegration. Keine parallelen Renderer oder Umwelt-Engines.
