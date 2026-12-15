@@ -1,0 +1,110 @@
+'use strict';
+// A single structured-answer adapter for the 120 non-reference experiments.
+// Original #163 models own generation and evaluation. No launch, grant,
+// UI, solver or store here. Host must supply its persisted attempt and
+// independently rechecked binding, never a descriptor from the client.
+const scalar=new Set(['MEC-001','OPT-001','ELE-006']);
+const fields=['actorId','runId','epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
+const validId=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
+const rev=x=>Number.isSafeInteger(x)&&x>=0;
+const uint=x=>rev(x)&&x<=0xffffffff;
+const ok=(v,c)=>{if(!v)throw Error('STRUCTURED_RESEARCH:'+c);};
+const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){for(const v of Object.values(x))freeze(v);Object.freeze(x);}return x;};
+const copy=x=>structuredClone(x);
+const primitive=v=>v===null||typeof v==='string'||typeof v==='boolean'||typeof v==='number'&&Number.isFinite(v);
+// Arcana predates fields(). These are its original evaluator keys and
+// generated domains. No answer domain is derived from solve().
+const arcana=Object.freeze({
+ 'ARC-001':[['frequency','frequencies'],['wavelength','wavelengths']],
+ 'ARC-002':[['amplitude','amplitudes']],
+ 'ARC-003':[['tiles','pool']],
+ 'ARC-004':[['angle','angles']],
+ 'ARC-005':[['amplitude','amplitudes'],['angle','angles']],
+ 'ARC-006':[['amplitude','amplitudes'],['angle','angles']],
+ 'ARC-007':[['f1','frequencies'],['a1','amplitudes'],['f2','frequencies'],['a2','amplitudes']],
+ 'ARC-008':[['frequency','frequencies'],['z','damping']],
+ 'ARC-009':[['position','positions'],['depth','depths']],
+ 'ARC-010':[['out','branches'],['back','branches']],
+ 'ARC-011':[['rule','triggers'],['filter','filters']],
+ 'ARC-012':[['mass','masses'],['heat','heatSteps']],
+ 'ARC-013':[['first','plates'],['second','plates']],
+ 'ARC-014':[['frequency','frequencies'],['amplitude','amplitudes'],['angle','angles']],
+ 'ARC-015':[['center','centers'],['tier','tiers']],
+ 'ARC-016':[['harmony','harmonies'],['cost','costs']],
+ 'ARC-017':[['resistance','resistances'],['tickets','tickets'],['immunity','bounds'],['mastery','bounds']],
+ 'ARC-018':[['target','choices'],['total','totals']]
+});
+function createStructuredResearch({sourceCommit,design,catalogRevision,models}){
+ ok(typeof sourceCommit==='string'&&/^[a-f0-9]{40}$/.test(sourceCommit)&&validId(catalogRevision)&&validId(design?.revision),'SOURCE');
+ ok(Array.isArray(design.tasks)&&design.tasks.length===123&&Array.isArray(models)&&models.length===3,'COVERAGE');
+ const designRevision=design.revision,tasks=new Map(),byId=new Map();
+ for(const t of design.tasks){
+  ok(validId(t.id)&&!tasks.has(t.id)&&Array.isArray(t.relatedEffectIds)&&t.relatedEffectIds.every(validId),'DESIGN');
+  tasks.set(t.id,freeze(copy({taskId:t.id,learningGoal:t.id+'-goal',disciplineId:t.disciplineId,effectIds:t.relatedEffectIds})));
+ }
+ for(const m of models){
+  ok(validId(m?.revision)&&Array.isArray(m.ids)&&typeof m.generate==='function'&&typeof m.check==='function','MODEL');
+  for(const id of m.ids){
+   ok(tasks.has(id)&&!byId.has(id)&&(Object.hasOwn(arcana,id)||typeof m.fields==='function'),'MODEL_TASK');
+   byId.set(id,Object.freeze({revision:m.revision,generate:m.generate,check:m.check,fields:m.fields}));
+  }
+ }
+ ok(byId.size===123&&[...tasks.keys()].every(id=>byId.has(id)),'COVERAGE');
+ function task(id){const t=tasks.get(id);ok(t&&!scalar.has(id),'TASK_UNAVAILABLE');return t;}
+ function scope(b){
+  ok(b&&fields.every(k=>Object.hasOwn(b,k))&&fields.filter(k=>!['epoch','discoveryRevision','researchRevision','effectId'].includes(k)).every(k=>validId(b[k]))&&
+   ['epoch','discoveryRevision','researchRevision'].every(k=>rev(b[k]))&&b.catalogRevision===catalogRevision,'BINDING');
+  const t=task(b.taskId);
+  ok(b.learningGoal===t.learningGoal&&(t.effectIds.length?t.effectIds.includes(b.effectId):b.effectId===null),'GOAL_EFFECT');
+  return Object.fromEntries(fields.map(k=>[k,b[k]]));
+ }
+ function modelFor(t){return byId.get(t.taskId);}
+ function specFor(t,seed){
+  ok(uint(seed),'SEED');const m=modelFor(t),p=m.generate(t.taskId,seed,false);
+  ok(p?.taskId===t.taskId&&p.seed===seed&&p.practice===false&&p.revision===m.revision,'MODEL_SPEC');
+  return p;
+ }
+ function schema(t,p){
+  const m=modelFor(t),a=arcana[t.taskId];
+  const rows=a?a.map(([k,d])=>[k,k,p[d]]):m.fields(p);
+  ok(Array.isArray(rows)&&rows.length>0&&rows.length<=64,'SCHEMA');
+  const seen=new Set(),out=[];
+  for(const row of rows){
+   ok(Array.isArray(row)&&row.length===3,'FIELD');
+   const [key,label,values]=row;
+   ok(validId(key)&&!['__proto__','constructor','prototype'].includes(key)&&!seen.has(key)&&typeof label==='string'&&Array.isArray(values)&&values.length>0&&values.length<=2048&&values.every(primitive),'FIELD');
+   seen.add(key);
+   const sequence=t.taskId==='ARC-003'&&key==='tiles';
+   out.push({key,label,kind:sequence?'sequence':'choice',values:sequence?['',...values]:[...values],...(sequence?{length:p.slots}: {})});
+  }
+  return out;
+ }
+ function descriptor(binding,seed){
+  const b=scope(binding),t=task(b.taskId),m=modelFor(t),p=specFor(t,seed);
+  return freeze({kind:'arcane-structured-v1',sourceCommit,designRevision,modelRevision:m.revision,seed,binding:copy(b),controls:schema(t,p),authorizing:false});
+ }
+ function recheck(saved,binding){
+  ok(saved?.kind==='arcane-structured-v1'&&saved.sourceCommit===sourceCommit&&saved.designRevision===designRevision&&uint(saved.seed),'ATTEMPT');
+  const b=scope(binding),t=task(b.taskId),m=modelFor(t);
+  ok(saved.modelRevision===m.revision&&saved.binding&&fields.every(k=>Object.hasOwn(saved.binding,k)&&saved.binding[k]===b[k]),'ATTEMPT_STALE');
+  const p=specFor(t,saved.seed);
+  return {m,p,controls:schema(t,p)};
+ }
+ function check(saved,binding,answer){
+  const {m,p,controls}=recheck(saved,binding);
+  // Exact declared controls only; no client success, practice switch,
+  // measurement, help level, seed or completion ID.
+  const plain=answer&&typeof answer==='object'&&!Array.isArray(answer)&&[Object.prototype,null].includes(Object.getPrototypeOf(answer));
+  if(!plain||Reflect.ownKeys(answer).length!==controls.length||!controls.every(f=>{
+   if(!Object.hasOwn(answer,f.key))return false;
+   const v=answer[f.key];
+   return f.kind==='sequence'?Array.isArray(v)&&v.length===f.length&&Array.from(v).every(x=>f.values.includes(x)):f.values.includes(v);
+  }))return Object.freeze({valid:false,success:false});
+  const result=m.check(p,copy(answer));
+  ok(typeof result?.valid==='boolean'&&typeof result.ok==='boolean'&&(!result.ok||result.valid),'MODEL_RESULT');
+  return Object.freeze({valid:result.valid,success:result.valid&&result.ok});
+ }
+ const list=()=>freeze([...tasks.values()].filter(t=>!scalar.has(t.taskId)).map(t=>({...copy(t),modelRevision:byId.get(t.taskId).revision,sourceCommit,status:'model-bound',authorizing:false})));
+ return Object.freeze({list,descriptor,check});
+}
+module.exports={createStructuredResearch};
