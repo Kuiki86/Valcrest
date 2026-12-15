@@ -1,0 +1,2 @@
+# WILD-CONTENT-01
+Ten original Valcrest lesson drafts for existing Tierkunde and Überleben. Link to existing bestiary and Silberne Lanze field exercise. No new skills, rewards, thresholds, real-world survival instructions, live triggers or save writes. Lesson selection and wording are editorial proposals. Existing WILD-01a and WILD-02a planners are not automatically installed. Tracking mechanics, hunting, companions and bows remain separate work packages.
