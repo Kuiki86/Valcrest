@@ -13,6 +13,7 @@ test('all 123 individual resource assignments match exact original source; nativ
   A.equal(row.sourceLimit,lesson.limit);A.equal(row.name,lesson.name);
   A.equal(rules.resourcePolicy(row.modelResourceType).successPercent,0);
   A.deepEqual(row.recipe,{mana:0,materials:{}});
+  A.deepEqual(rules.resourceRequirement(row.taskId),{...row,sourceCommit,decision:53,authorizing:false});
   if(row.practicalProposal){
    const p=row.practicalProposal;practical++;A.equal(p.status,'design-proposal-uninstalled');A.equal(rules.resourcePolicy(p.type).successPercent,100);
    for(const k of Object.keys(p.recipe.materials))A.ok(Object.hasOwn(g.MATS,k),k);
@@ -82,4 +83,6 @@ test('insufficient inventory, changed reservation and partial mana return fail c
  const g=await fixture('hextech',{mana:0,materials:{teile:7}}),a=await g.mk().openResearch('hero',g.q('start'));
  g.s.spellcraft.workshop.attempts[a.attemptId].resourceReservation.recipe.materials.teile=70;
  const gb=cp(g.s);await A.rejects(g.mk().completeResearch('hero',g.answer('wrong',a.attemptId,wrong)),/RESEARCH_RESERVATION_BINDING/);A.deepEqual(g.s,gb);
+ delete g.s.spellcraft.workshop.attempts[a.attemptId].resourceReservation;
+ const missing=cp(g.s);await A.rejects(g.mk().completeResearch('hero',g.answer('missing',a.attemptId,wrong)),/RESEARCH_RESERVATION_MISSING/);A.deepEqual(g.s,missing);
 });

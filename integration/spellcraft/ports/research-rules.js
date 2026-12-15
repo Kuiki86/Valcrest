@@ -3,6 +3,7 @@
 // The resource policy is approved; it is not evidence that a specific task,
 // recipe, reservation or material-consuming native attempt is installed.
 const raw=require('../Valcrest_Research_1.5/catalog.json');
+const resourceDesign=require('./research-resource-design.json');
 const {ok,int,id}=require('../valcrest_spellcraft_work/modular_transaction');
 const levels=Object.freeze([null,[30,10],[45,20],[60,30],[90,45],[120,60]]);
 // Percentages apply to the exact trusted recipe reserved for the attempt.
@@ -42,6 +43,15 @@ function splitResearchResources(type,recipe,outcome){
  }
  return {policyVersion:resourcePolicyVersion,type,outcome,percent,reserved,consumed,released};
 }
+const requirements=new Map(resourceDesign.rows.map(row=>[row.taskId,row]));
+ok(resourceDesign.decision===53&&/^[a-f0-9]{40}$/.test(resourceDesign.sourceCommit)&&requirements.size===123&&
+ resourceDesign.rows.length===123&&raw.every(t=>requirements.has(t.id)),'RESEARCH_RESOURCE_MATRIX');
+// This view describes the original model and prospective practical work.
+// It never changes installed status or substitutes for an actual native quote.
+function resourceRequirement(taskId){
+ const row=requirements.get(taskId);ok(row&&resourcePolicy(row.modelResourceType).successPercent===0&&row.recipe.mana===0&&Object.keys(row.recipe.materials).length===0,'RESEARCH_RESOURCE_MATRIX');
+ return {...structuredClone(row),sourceCommit:resourceDesign.sourceCommit,decision:53,authorizing:false};
+}
 const references=Object.freeze({'MEC-001':'measurement','OPT-001':'simulation','ELE-006':'simulation'});
 const records=Object.freeze(Object.fromEntries(raw.map(t=>{
  const [minutes,baseXP]=levels[t.level]??[];
@@ -73,8 +83,10 @@ function createStructuredSimulationRules(){
  const permitted=new Set(['ARC-004']);
  function simulationQuote(taskId){
   const r=quote(taskId);
-  return permitted.has(taskId)?{...r,type:'simulation',mana:0,materials:{},status:'structured-simulation-rule'}:r;
+  if(!permitted.has(taskId))return r;
+  const requirement=resourceRequirement(taskId);
+  return {...r,type:requirement.modelResourceType,...requirement.recipe,status:'structured-simulation-rule'};
  }
  return Object.freeze({quote:simulationQuote,readRule:(base,order,phase)=>ruleFor(simulationQuote(order.taskId),base,order,phase)});
 }
-module.exports={quote,readRule,createStructuredSimulationRules,resourcePolicy,splitResearchResources,listResourcePolicies:()=>Object.keys(policies).map(resourcePolicy),list:()=>Object.keys(records).map(quote)};
+module.exports={quote,readRule,createStructuredSimulationRules,resourceRequirement,resourcePolicy,splitResearchResources,listResourcePolicies:()=>Object.keys(policies).map(resourcePolicy),list:()=>Object.keys(records).map(quote)};

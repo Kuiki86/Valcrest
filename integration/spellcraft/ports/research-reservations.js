@@ -22,7 +22,8 @@ function planReservation(base,order,phase,rule){
  }
  const previous=base.spellcraft?.workshop?.attempts?.[order.attemptId],record=previous?.resourceReservation;
  if(record===undefined){
-  ok(rule.reservationType===undefined,'RESEARCH_RESERVATION_MISSING');return null;
+  const launch=previous&&base.spellcraft.workshop.receipts[hash([order.actorId,previous.requestId])];
+  ok(rule.reservationType===undefined&&launch?.impact?.reservationDigest===undefined,'RESEARCH_RESERVATION_MISSING');return null;
  }
  ok(previous.verified===true&&previous.status==='open'&&previous.attemptId===order.attemptId&&
   record.schemaVersion===1&&record.status==='reserved'&&same(record.binding,scope(order))&&
