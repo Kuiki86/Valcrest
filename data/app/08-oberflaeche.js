@@ -500,6 +500,10 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'rc39Open':rc39Open(ds.u);return;
  case 'rc11KeepAdd':rc11KeepsakeChange(ds.u,ds.v,false);return;
  case 'rc11KeepRemove':rc11KeepsakeChange(ds.u,ds.v,true);return;
+ case 'rc11ContractOffer':rc11ContractOffer(ds.u,$('#rc11ContractTerms')?.value,$('#rc11ContractDays')?.value);return;
+ case 'rc11AlternativeView':rc11AlternativeView(ds.u,ds.v);return;
+ case 'rc11NarrativeUse':rc11NarrativeUse(ds.u,$('#rc11NarrativeTarget')?.value);return;
+ case 'rc39Breach':rc39Breach(ds.u,ds.v);return;
  case 'rc11RouteStart':rc11RouteStart(ds.u);return;
  case 'rc11MapCopy':rc11MapCopy(ds.u);return;
  case 'go':{const d=ds.d;if(d===S.loc||S.combat||U.busy)return;closeModal();const tm=travelMin(S.loc,d);const from=S.loc;npcChangeDistrict(d);rc11MapRecord(from,d);S.safe=false;S.scene=null;S.veil=null;U.b=null;advMin(tm);U.view='story';if(LAWFUL.includes(d)&&(S.wanted||0)>=10&&Math.random()*100<S.wanted*.7){save();render();modal(arrestModal());return}dm({kind:'travel',tm,from,say:'Ich gehe nach '+DIST[d].n+'.'});return}
