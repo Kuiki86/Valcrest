@@ -139,7 +139,7 @@ test('critical replay checks actual effect inventory and marker again',()=>{
  A.throws(()=>connect(g,'exploit',{readCoverage:()=>({verified:false})}).api.transact(q),/NATIVE_EFFECT_COVERAGE_REQUIRED/);
  g.S().spellcraft.experimental.trial.revocation.decisionId='other';
  A.equal(g.S().spellcraft.portReceipts[catalog.hash(['hero',q.requestId])].marker.decisionId,'stop');
- A.throws(()=>a.api.transact(q),/NATIVE_REVOCATION_UNCONFIRMED/);
+ A.throws(()=>a.api.transact(q),/LOCAL_EPOCH_MARKER/);
  A.equal(a.saves(),1);A.equal(g.S().persist.revision,stored.persist.revision);
 });
 test('native termination plan cannot be changed or replayed on another revision',()=>{
@@ -1393,4 +1393,19 @@ test('native D04 refuses a slot switch during decision or coverage, including hi
  A.throws(()=>changedCoverage.api.transact(q),/STALE_NATIVE_SAVE/);A.deepEqual(s,before);A.equal(changedCoverage.saves(),0);
  g.U().slot=1;const good=connect(g,'exploit');A.equal(good.api.transact(q).replayed,false);
  const after=cp(s);A.throws(()=>changed.api.transact(q),/STALE_NATIVE_SAVE/);A.deepEqual(s,after);A.equal(changed.saves(),0);
+});
+
+test('native D04 uses the same durable revocation epoch as local world transport, independent of research revision',async()=>{
+ const {localEpoch}=await import('./local-save.mjs');
+ const {g,s}=fixture();s.spellcraft.revision=41;
+ A.equal(localEpoch(s,'hero'),0);
+ const a=connect(g,'balance'),q=request(g),first=a.api.transact(q).receipt;
+ A.equal(first.requestEpoch,0);A.equal(first.marker.epoch,1);A.equal(s.spellcraft.revision,42);A.equal(localEpoch(s,'hero'),1);
+ s.spellcraft.revision+=7;
+ const n=reload(s);A.equal(localEpoch(n.S(),'hero'),1);
+ const second=connect(n,'exploit').api.transact(request(n,'critical')).receipt;
+ A.equal(second.requestEpoch,1);A.equal(second.marker.epoch,2);A.equal(localEpoch(n.S(),'hero'),2);
+ A.equal(n.S().spellcraft.revision,50);
+ const broken=cp(n.S());delete broken.spellcraft.portReceipts[catalog.hash(['hero',q.requestId])];
+ A.throws(()=>localEpoch(broken,'hero'),/LOCAL_EPOCH_HISTORY/);
 });

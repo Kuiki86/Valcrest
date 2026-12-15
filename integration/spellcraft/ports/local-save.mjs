@@ -13,27 +13,9 @@ const fields=(x,excluded)=>Object.fromEntries(Object.entries(x).filter(([k])=>!e
 // Epoch is reconstructed from the existing retained D04 receipts. No new
 // storage key/clock; old unbound receipts or gaps require explicit migration.
 // Never prune these receipts until a verified monotonic archive exists.
-export function localEpoch(save,ownerId){
- const byEpoch=new Map();
- for(const r of Object.values(receiptRows(save))){
-  if(r.kind!=='revoke')continue;
-  const b=r.revocationBinding;
-  fail(r.runId===save.persist.run_id&&rev(r.requestEpoch)&&rev(r.requestEpoch+1)&&
-   rev(r.revision)&&r.revision<=save.persist.revision&&b?.ownerId===ownerId&&id(b.discoveryId)&&
-   id(b.profileId)&&id(b.decisionId)&&rev(b.discoveryRevision)&&!byEpoch.has(r.requestEpoch+1),'LOCAL_EPOCH_HISTORY');
-  byEpoch.set(r.requestEpoch+1,r);
- }
- const epoch=byEpoch.size;
- fail([...byEpoch.keys()].every(k=>k>=1&&k<=epoch),'LOCAL_EPOCH_HISTORY');
- for(const [discoveryId,e] of Object.entries(save.spellcraft?.experimental??{})){
-  if(!e.revocation)continue;
-  const m=e.revocation,r=byEpoch.get(m.epoch),b=r?.revocationBinding;
-  fail(e.ownerId===ownerId&&b?.discoveryId===discoveryId&&b.profileId===e.profileId&&
-   b.discoveryRevision===e.discoveryRevision&&b.decisionId===m.decisionId&&b.reason===m.reason&&
-   r.critical===m.critical&&r.paused===m.paused,'LOCAL_EPOCH_MARKER');
- }
- return epoch;
-}
+// Same implementation as native combat and world D04; no second counter.
+import * as nativePrimitives from '../../../data/spellcraft-native-primitives.js';
+export const localEpoch=(nativePrimitives.default??globalThis.ValcrestSpellcraftNativePrimitives).localEpoch;
 function scopeSave(save,ownerId,validateSave){
  fail(validateSave(copy(save))===true&&id(save.persist?.run_id)&&rev(save.persist.revision)&&
   Array.isArray(save.persist.ledger)&&!save.persistPending&&!save.combat&&!save.suspendedCombat,'LOCAL_NATIVE_SAVE');

@@ -48,5 +48,27 @@ function same(a,b){
 const ok=(b,c)=>{if(!b)throw Error(c);};
 const id=x=>typeof x==="string"&&/^[A-Za-z0-9_.-]{1,60}$/.test(x)&&!["constructor","prototype","__proto__"].includes(x);
 const int=(n,a=0,b=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=a&&n<=b;
-return Object.freeze({hash,same,ok,id,int});
+function localEpoch(save,ownerId){
+ const byEpoch=new Map();
+ for(const r of Object.values(save.spellcraft?.portReceipts??{})){
+  if(r.kind!=='revoke')continue;
+  const b=r.revocationBinding;
+  ok(r.runId===save.persist.run_id&&int(r.requestEpoch)&&int(r.requestEpoch+1)&&
+   int(r.revision)&&r.revision<=save.persist.revision&&b?.ownerId===ownerId&&id(b.discoveryId)&&
+   id(b.profileId)&&id(b.decisionId)&&int(b.discoveryRevision)&&!byEpoch.has(r.requestEpoch+1),'LOCAL_EPOCH_HISTORY');
+  byEpoch.set(r.requestEpoch+1,r);
+ }
+ const epoch=byEpoch.size;
+ ok([...byEpoch.keys()].every(k=>k>=1&&k<=epoch),'LOCAL_EPOCH_HISTORY');
+ for(const [discoveryId,e] of Object.entries(save.spellcraft?.experimental??{})){
+  if(!e.revocation)continue;
+  const m=e.revocation,r=byEpoch.get(m.epoch),b=r?.revocationBinding;
+  ok(![...byEpoch.entries()].some(([k,v])=>k>m.epoch&&v.revocationBinding.discoveryId===discoveryId),'LOCAL_EPOCH_MARKER');
+  ok(e.ownerId===ownerId&&b?.discoveryId===discoveryId&&b.profileId===e.profileId&&
+   b.discoveryRevision===e.discoveryRevision&&b.decisionId===m.decisionId&&b.reason===m.reason&&
+   r.critical===m.critical&&r.paused===m.paused,'LOCAL_EPOCH_MARKER');
+ }
+ return epoch;
+}
+return Object.freeze({hash,same,ok,id,int,localEpoch});
 });

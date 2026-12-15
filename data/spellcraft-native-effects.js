@@ -11,7 +11,7 @@
  }
 })(typeof globalThis!=="undefined"?globalThis:this,function(deps){
 'use strict';
-const {same,ok,id,int,hash,weather,bridge,environment,ritual}=deps;
+const {same,ok,id,int,hash,localEpoch,weather,bridge,environment,ritual}=deps;
 const slots=['combat','suspendedCombat'];
 const stores=['persist','queue','traps'];
 const engines={persist:'nativePersistent',queue:'nativeQueued',traps:'nativeTrap',shield:'nativeShield',condition:'nativeCondition',nativeSlot:'nativeSlot',decoy:'nativeDecoy',heroCondition:'nativeHeroCondition',arenaEffect:'nativeArenaEffect',worldHealth:'nativeWorldHealth',arenaGuard:'nativeArenaGuard'};
@@ -1286,7 +1286,7 @@ function inventory(save,scope){
 function project(save,plan){
  validScope(plan);
  ok(plan?.mode==='terminate'&&plan.status==='cleanup-required'&&Array.isArray(plan.actions)&&
-  plan.saveRevision===save.persist?.revision&&plan.epoch===save.spellcraft?.revision,'NATIVE_CLEANUP_PLAN');
+  plan.saveRevision===save.persist?.revision&&plan.epoch===localEpoch(save,plan.ownerId),'NATIVE_CLEANUP_PLAN');
  const rows=inventory(save,plan),actions=plan.actions;
  ok(actions.length===rows.length&&new Set(actions.map(x=>x.instanceId)).size===actions.length&&
   actions.every(a=>a.action==='terminate'&&rows.some(r=>r.instanceId===a.instanceId&&r.engineId===a.engineId&&r.terminationOperationId===a.operationId)),
@@ -1355,7 +1355,8 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   }
   ok(entry&&int(base.spellcraft.revision)&&int(base.spellcraft.revision+1),'UNKNOWN_DISCOVERY');
   const scope={...scopeOf(entry),discoveryId:q.discoveryId};validScope(scope);
-  const binding={...scope,runId:q.expectedRunId,saveRevision:base.persist.revision,requestId:q.requestId};
+  const epoch=localEpoch(base,scope.ownerId);
+  const binding={...scope,runId:q.expectedRunId,saveRevision:base.persist.revision,requestId:q.requestId,epoch};
   // This port is synchronous: neither the active slot nor its turn can change
   // between checked staging and the existing native tx.
   const decision=resolveDecision(clone(base),clone(q),clone(binding));
@@ -1373,7 +1374,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
     const reason={balance:'routine',exploit:'exploit','critical-error':'critical-bug'}[decision.reason];
     ok(reason&&prior.marker?.decisionId===decision.decisionId&&prior.marker.reason===reason&&
      prior.marker.critical===(decision.reason!=='balance')&&prior.critical===prior.marker.critical&&
-     prior.marker.paused===prior.paused&&prior.marker.epoch===base.spellcraft.revision&&
+     prior.marker.paused===prior.paused&&prior.marker.epoch===prior.requestEpoch+1&&prior.marker.epoch<=epoch&&
      same(entry.revocation,prior.marker)&&(!prior.critical||prior.paused||inventory(base,scope).length===0),'NATIVE_REVOCATION_UNCONFIRMED');
    }
    // With a later native revision this is only the historical receipt.
@@ -1381,9 +1382,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
    return {replayed:true,receipt:clone(prior),persistence:'existing-save'};
   }
   ok(base.persist.revision===q.expectedRevision&&int(q.expectedRevision+1),'STALE_REVISION');
-  // Local revision of the existing spellcraft section serves as the bridge's
-  // staging epoch. It is not a new persisted epoch counter or authentication.
-  const epoch=base.spellcraft.revision;
+  // Same retained D04 receipt history as the local world save transport.
   requireCoverage(base,binding);
   current();
   const effects=inventory(base,scope);
@@ -1401,7 +1400,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   }
   const marker={critical,epoch:epoch+1,reason:critical?prepared.order.reason:review?'routine':prepared.order.reason,paused:review,decisionId:decision.decisionId};
   const receipt={kind:'revoke',digest,runId:binding.runId,revision:q.expectedRevision+1,critical,paused:review,
-   ended:staged.results.length,adjusted:0,status:review?'review-required':'confirmed',revocationBinding:scope,marker:clone(marker)};
+   ended:staged.results.length,adjusted:0,status:review?'review-required':'confirmed',requestEpoch:epoch,revocationBinding:{...scope,decisionId:marker.decisionId,reason:marker.reason},marker:clone(marker)};
   const after={...scope,verified:true,complete:true,requestId:q.requestId,saveRevision:receipt.revision,epoch,revoked:true,
    researchPreserved:same(staged.save.discovery,base.discovery),masteryPreserved:same(staged.save.spellcraft.progress,base.spellcraft.progress),
    rewardsGranted:false,effects:inventory(staged.save,scope)};
@@ -1417,6 +1416,7 @@ function createLocalPersistentRevocation({game,discovery,resolveDecision,readCov
   next.spellcraft.experimental[q.discoveryId].revocation=clone(marker);
   next.spellcraft.revision++;
   (next.spellcraft.portReceipts??={})[key]=receipt;
+  ok(localEpoch({...next,persist:{...next.persist,revision:receipt.revision}},scope.ownerId)===epoch+1,'LOCAL_EPOCH_HISTORY');
   current();
   const result=game.tx('spellcraft-'+key,{kind:'spellcraft-revoke',digest},()=>{
    for(const slot of slots)if(next[slot])for(const store of [...stores,'shield','shieldTr','en','spellcraftExclusive','spellcraftShared','spellcraftSlots','spellcraftDecoys','spellcraftArena','spellcraftArenaGuards','g',...nativeFields])

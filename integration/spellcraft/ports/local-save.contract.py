@@ -32,6 +32,8 @@ def serve(route):
         return route.fulfill(content_type='text/html', body='<meta charset=utf-8><main>Local test</main>')
     if route.request.url == url+'local-save.mjs':
         return route.fulfill(content_type='text/javascript', body=(ports/'local-save.mjs').read_text())
+    if route.request.url == url+'data/spellcraft-native-primitives.js':
+        return route.fulfill(content_type='text/javascript', body=(host/'data/spellcraft-native-primitives.js').read_text())
     route.abort()
 
 setup = """async key=>{
