@@ -33,7 +33,7 @@ function test(name,options,expected){
  hero.cu=opt.cu;
  const it={...stock[0],def:opt.def||stock[0].def};
  stock[0]=it;
- const S={loc:'market',inv:{items}};
+ const S={loc:'market',inv:{items},...(opt.offers?{rc11Narrative:{offers:[{uid:'offer-1'}]}}:{})};
  const IT={'IX-A04':{rc11:true},ordinary:{rc11:false}};
  const ds={i:'0',uid:opt.uid,price:String(opt.price)};
  const globals={VC_RC11:opt.missingRC?undefined:{canAcquire:()=>opt.allowed}};
@@ -53,12 +53,14 @@ function test(name,options,expected){
  assert.equal(renders,expected?1:0,name+' render count');
  assert.equal(transactions,opt.tradeOpen?1:0,name+' transaction wrapper');
  // RC39-Zweitangebot wird nur nach tatsächlichem Kauf und genau mit dem gekauften Exemplar fortgeschrieben.
- assert.deepEqual(offerBought,expected?[it]:[],name+' offer follow-up only after purchase');
+ assert.deepEqual(offerBought,expected&&opt.offers?[it]:[],name+' offer follow-up only after purchase with stored offer');
  count++;console.log('PASS '+name);
 }
 test('RC11 forbidden acquisition',{allowed:false},false);
 test('RC11 missing rules fail closed',{missingRC:true},false);
 test('RC11 allowed acquisition',{allowed:true},true);
+test('RC39 stored offer follows purchase',{allowed:true,offers:true},true);
+test('RC39 stored offer untouched by rejected sale',{allowed:false,offers:true},false);
 test('stale offer identity',{allowed:true,uid:'stale'},false);
 test('stale price',{allowed:true,price:119},false);
 test('insufficient funds',{allowed:true,cu:119},false);
