@@ -1,5 +1,6 @@
 const {ids:approvedReleaseIds}=require('./rc11-release-fixtures.cjs');
 const fs = require('node:fs');
+const {nativeWriters}=require('./helpers/native-writers.cjs');
 // Combat 2 presentation hooks (action/artifact highlights for the narration ledger) are irrelevant for RC11 mechanics here.
 globalThis.gCombat2ActionHighlight=()=>{};globalThis.gCombat2ArtifactHighlight=()=>{};globalThis.gCombat2EnemyHighlight=()=>{};globalThis.itemName=globalThis.itemName||(it=>String(it?.def||""));
 const path = require('node:path');
@@ -41,12 +42,13 @@ function run(host,rules){
  function damage({roll=.09,hp=20,n=5,shield=0,el="phys",direct=true,guard=0,phoenix=false,negate=false,foreign=false,ranged=false,items=["A12"],near=true}={}){
  const h={hp,mana:0,hc:{}},a={id:"a",hp:20,dist:near?1:3,ranged,cond:{}},b={id:"b",hp:20,dist:1,cond:{}},far={id:"far",hp:20,dist:3,cond:{}},dead={id:"dead",hp:0,dist:1,cond:{}},c={g:{h:[0,0]},shield,en:[a,b,far,dead]},U={e2in:guard},S={flags:{},inv:{items:items.concat(negate?["B05"]:[]).flatMap(armor)}},hits=[],counters=[];
  const m={resist:[],elRes:{}},noop=()=>{},deps={EL11:["feuer","frost","blitz","erde","wind","natur","licht","schatten","blut","leere","arkan"],maxMana:()=>10,C:()=>c,H:()=>h,M:()=>m,U,S,globalThis:{VC_RC11:rc},VC_RC11:rc,Math:{...Math,random:()=>roll,ceil:Math.ceil,min:Math.min,max:Math.max,sign:Math.sign},sfx:noop,cev:noop,clog:noop,maxHp:()=>20,e2:(k,x)=>x,rc11SpecialPlan:()=>null,dHero:e=>e.dist,maybeInjure:noop,concRoll:noop,hasRelic:()=>phoenix,rc11DuelCounter:(e,v)=>counters.push([e.id,v]),hitEnemy:(e,n,el)=>hits.push({id:e.id,n,el,guard:U.e2in}),dice:()=>4};
- const f=new Function(...Object.keys(deps),host.slice(host.indexOf("function hurtHero("),host.indexOf("function weaponsInBag()"))+";return hurtHero")(...Object.values(deps));const got=f(n,el,foreign?{...a}:a,direct);return {h,c,hits,counters,got,guard:U.e2in};
+ const writers=nativeWriters(host,{C:()=>c,H:()=>h});Object.assign(deps,writers.deps);
+ const f=new Function(...Object.keys(deps),host.slice(host.indexOf("function hurtHero("),host.indexOf("function weaponsInBag()"))+";return hurtHero")(...Object.values(deps));const got=f(n,el,foreign?{...a}:a,direct);return {h,c,hits,counters,got,guard:U.e2in,writes:writers.calls};
  }
  check("A12 adjacent living targets",()=>{const d=damage();return d.hits.length===2&&d.hits.every(x=>x.n===4&&x.el==="blitz"&&x.guard===1)&&d.guard===0});
  check("A12 threshold",()=>damage({roll:.10}).hits.length===0);
- check("A12 shield absorption",()=>damage({shield:5}).hits.length===0);
- check("A12 partial absorption",()=>damage({shield:4}).hits.length===2);
+ check("A12 shield absorption",()=>{const d=damage({shield:5});return d.hits.length===0&&d.c.shield===0&&d.writes.length===1&&d.writes[0][0]==="spellcraftShieldConsume"&&d.writes[0][1]===d.c&&d.writes[0][2]===5});
+ check("A12 partial absorption",()=>{const d=damage({shield:4});return d.hits.length===2&&d.c.shield===0&&d.writes.length===1&&d.writes[0][0]==="spellcraftShieldConsume"&&d.writes[0][1]===d.c&&d.writes[0][2]===4});
  check("A12 indirect",()=>damage({direct:false}).hits.length===0);
  check("A12 recursive",()=>damage({guard:1}).hits.length===0);
  check("A12 foreign source",()=>damage({foreign:true}).hits.length===0);
@@ -119,12 +121,13 @@ function run(host,rules){
  check("A07 movement readiness persists through round reset and is consumed on qualifying attack",()=>{const move=line("gHeroMove"),turn=line("heroTurnStart"),hit=host.split("\n").find(l=>l.includes("c.rc11A07Ready&&!c.rc11A07"));return move.includes("c.rc11A07Ready=true")&&!turn.includes("rc11A07Ready")&&!!hit&&hit.includes("c.rc11A07Ready=false")&&hit.includes("!rng&&dHero(t)<=1")&&hit.includes("rc11Neighbors('A07').some(i=>i.uid===it.uid)")});
  function chrono({placed=true,mana=2,used=false,pk='buff',nk='burning',buff=2,negative=1}={}){
  const c={buff:{r:buff},halve:2,rc11SpecialA24:used},h={hc:{burning:negative},mana},S={inv:{items:[{def:'IX-A24',placed}]}};
- const f=new Function("C","H","S","globalThis","rc11Special","clog",line("rc11ChronometricOptions")+";"+line("rc11ChronometricAction")+";return rc11ChronometricAction")(()=>c,()=>h,S,{VC_RC11:rc},(id,cost,opts)=>{if(id!=='A24'||opts.numeric!==false||h.mana<cost||c.rc11SpecialA24)return null;h.mana-=cost;c.rc11SpecialA24=true;return {pay:cost}},()=>{});
- const ok=f(pk,nk);return {ok,c,h,again:f(pk,nk)};
+ const writers=nativeWriters(host,{C:()=>c,H:()=>h});
+ const f=new Function("C","H","S","globalThis","rc11Special","clog","spellcraftHeroStatusWrite",line("rc11ChronometricOptions")+";"+line("rc11ChronometricAction")+";return rc11ChronometricAction")(()=>c,()=>h,S,{VC_RC11:rc},(id,cost,opts)=>{if(id!=='A24'||opts.numeric!==false||h.mana<cost||c.rc11SpecialA24)return null;h.mana-=cost;c.rc11SpecialA24=true;return {pay:cost}},()=>{},writers.deps.spellcraftHeroStatusWrite);
+ const ok=f(pk,nk);return {ok,c,h,again:f(pk,nk),writes:writers.calls};
  }
- check("A24 host combined activation consumes once",()=>{const d=chrono();return d.ok&&!d.again&&d.c.buff.r===3&&!('burning' in d.h.hc)&&d.h.mana===0});
- check("A24 host refuses unplaced, spent, unaffordable, or forged selections",()=>[{placed:false},{mana:1},{used:true},{pk:'haste'},{nk:'stunned'},{buff:0}].every(q=>{const d=chrono(q);return !d.ok&&!d.again&&d.c.buff.r===(q.buff??2)&&d.h.hc.burning===1&&d.h.mana===(q.mana??2)}));
- check("A24 host duration survives JSON roundtrip",()=>{const d=chrono({pk:'halve',nk:'burning',negative:3});const saved=JSON.parse(JSON.stringify(d));return saved.c.halve===3&&saved.h.hc.burning===2&&saved.c.rc11SpecialA24===true});
+ check("A24 host combined activation consumes once",()=>{const d=chrono();return d.ok&&!d.again&&d.c.buff.r===3&&!('burning' in d.h.hc)&&d.h.mana===0&&JSON.stringify(d.writes)===JSON.stringify([['spellcraftHeroStatusWrite','burning','clear']])});
+ check("A24 host refuses unplaced, spent, unaffordable, or forged selections",()=>[{placed:false},{mana:1},{used:true},{pk:'haste'},{nk:'stunned'},{buff:0}].every(q=>{const d=chrono(q);return !d.ok&&!d.again&&d.c.buff.r===(q.buff??2)&&d.writes.length===0&&d.h.hc.burning===1&&d.h.mana===(q.mana??2)}));
+ check("A24 host duration survives JSON roundtrip",()=>{const d=chrono({pk:'halve',nk:'burning',negative:3});const saved=JSON.parse(JSON.stringify(d));return saved.c.halve===3&&saved.h.hc.burning===2&&saved.c.rc11SpecialA24===true&&JSON.stringify(saved.writes)===JSON.stringify([['spellcraftHeroStatusWrite','burning','shorten',2]])});
  results.stress=stats;
 
  return results;
