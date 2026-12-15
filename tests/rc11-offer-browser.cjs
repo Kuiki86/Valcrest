@@ -26,4 +26,16 @@ require('./helpers/rc39-browser.cjs')('H06',async(page,click)=>{
   rc39OfferBought(st.shift(),()=>0);
   return [list.length,same,extra,e.uid,H().cu===before,rc39OfferPanel()];
  }),[1,true,true,null,true,'']);
+ // Echte Kaufaktion mit normaler Bestands- und Preisprüfung.
+ await page.evaluate(()=>{
+  S.day++;S.haggle[S.loc]={day:S.day,pct:10};
+  const it=S.shops[S.loc][0];
+  window.expected=[it.uid,H().cu-priceOf(it)];
+  modal(shopModal());
+ });
+ await click('rc39Offer');
+ await page.locator('#mbox [data-a="vcShopPreview"]').filter({hasText:'Zweites Angebot'}).click({timeout:4000});
+ await click('buy');
+ assert.equal(await page.evaluate(()=>S.inv.items.some(i=>i.uid===expected[0])&&
+   H().cu===expected[1]&&!S.shops[S.loc].length&&S.rc11Narrative.offers[0].uid===null),true);
 }).catch(e=>{console.error(e);process.exitCode=1});

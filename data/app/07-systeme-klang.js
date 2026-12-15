@@ -1035,7 +1035,6 @@ function rc39Offer(uid) {
   }
 }
 function rc39OfferBought(it, random = Math.random) {
-  if (!S.rc11Narrative?.offers?.length) return;
   const e = rc39OfferContext()?.entry;
   if (!e || !e.uid || e.uid !== it.uid) return;
   e.uid = null;
