@@ -652,12 +652,13 @@ test('T1a local slot port: actual native D04 ledger, no second store, reload and
 if(process.argv[3])test('T1c local workshop: three reference trials, actual native ledger, reload, abort, no duplicate impact',async()=>{
  const {createLocalWorkshop}=await import('./local-workshop.js');
  const {createNativeWorkshopImpact}=await import('./native-workshop-impact.js');
+ const {projectAccess,nativeName}=await import('./native-research-access.js');
  const {projectCatalog}=await import('./research-source.js');
  const {designSnapshot}=await import('./research-index.js');
  const d={...await load('research-launch'),...await load('research-completion')};
  const harness=(await import(pathToFileURL(resolve(process.argv[3],'tests/helpers/host.cjs')))).default;
  const copy=x=>structuredClone(x);
- const names=['newGame','persistInit','persistValid','tx','gainXP','payCost','hasMats','addMat','MATS','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
+ const names=['newGame','persistInit','persistValid','tx','gainXP','payCost','hasMats','addMat','MATS','SUBJ','KRAFTSCHULE','vcWorkshopHere','chronoOpen','kraftOpen','canKraft','saveOriginal:save','flush','loadSave','vcSaveBaseline','lkey'];
  function open(storage){
   const g=harness.load(names,{storage});
   g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
@@ -679,7 +680,13 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   const mentorId=c.snapshot().schools.find(s=>s.id===schoolId).mentorIds[0],learningGoal=taskId+'-goal';
   const assignment={...stamp,verified:true,planId:'P1',researchCatalogRevision:catalogue.revision,complete:true,tasks:[
    {assignmentId:'A1',taskId,mentorId,learningGoal,effectId,required:true,purpose:'principle',researchRevision:8}]};
-  const access={...stamp,verified:true,researchCatalogRevision:catalogue.revision,visibleMentorIds:[mentorId],reachableMentorIds:[mentorId],visibleTaskIds:[taskId],availableTaskIds:[taskId]};
+  // Native scene and tutor gates, not a pre-authorized list of reachable IDs.
+  // Fixtures place the mentor; no new NPC schedule or story rule is created.
+  s.loc=schoolId==='kraft'?'gosse':'arkanum';
+  s.scene={loc:s.loc,ort:'Zauberwerkstatt'};
+  if(schoolId==='kraft'){s.rep.Schattenhand=40;s.min=1200;}
+  const tutorName=nativeName(g,mentorId)[0];A.ok(tutorName);
+  s.present=[tutorName];
   let impacts=0,stale=false,fail=false,ruleMode='valid';
   const nativeImpact=createNativeWorkshopImpact({
    openIsolated:base=>adopt(open(),base),
@@ -693,7 +700,10 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
      xp:kind==='complete-success'?3:ruleMode==='illegal-xp'?3:0};
    }});
   const mk=()=>createLocalWorkshop({game:{...g,save:g.saveOriginal},discovery:d,authenticate:async actorId=>({actorId}),
-   readContext:async(base,a,q)=>({context:{...context,saveRevision:base.persist.revision},state,registry:local,assignment,access}),
+   readContext:async(base,a,q)=>{
+    const current={...context,saveRevision:base.persist.revision};
+    return {context:current,state,registry:local,assignment,access:projectAccess(g,current,assignment,installation)};
+   },
    readInstallation:async()=>installation,
    allocateTrial:async(b,t)=>{if(stale)g.U().slot=2;return {verified:true,taskId:b.taskId,trial:t,researchCatalogRevision:b.researchCatalogRevision,stage:0,seed:9};},
    stageImpact:(base,o,kind)=>{
@@ -701,6 +711,11 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
    }});
   g.U().slot=1;storage.setItem(g.lkey(1),JSON.stringify(s));g.vcSaveBaseline(g.lkey(1),true);
   const launch={requestId:'launch1',discoveryId:'trial',planId:'P1',assignmentId:'A1',expectedSaveRevision:s.persist.revision,expectedRunId:runId};
+  const oldPlace=s.scene.ort;s.scene.ort='geschlossene Zauberwerkstatt';
+  await A.rejects(mk().launch('hero',launch),/TASK_UNAVAILABLE/);s.scene.ort=oldPlace;
+  if(schoolId==='kraft'){
+   s.min=720;await A.rejects(mk().launch('hero',launch),/TASK_UNAVAILABLE/);s.min=1200;
+  }
   stale=true;await A.rejects(mk().launch('hero',launch),/STALE_NATIVE_SAVE/);stale=false;g.U().slot=1;
   A.equal(impacts,0);
   fail=true;await A.rejects(mk().launch('hero',launch),/host resources unavailable/);fail=false;
@@ -717,7 +732,7 @@ if(process.argv[3])test('T1c local workshop: three reference trials, actual nati
   A.equal((await mk().complete('hero',bad)).success,false);A.equal(s.hero.xp,xp);
   A.equal((await mk().complete('hero',bad)).replayed,true);A.equal(impacts,2);
   const good={...bad,requestId:'good1',answer,expectedSaveRevision:s.persist.revision};
-  access.reachableMentorIds=[];await A.rejects(mk().complete('hero',good),/TASK_UNAVAILABLE/);access.reachableMentorIds=[mentorId];
+  s.present=[];await A.rejects(mk().complete('hero',good),/TASK_UNAVAILABLE/);s.present=[tutorName];
   const passed=await mk().complete('hero',good);A.equal(passed.success,true);A.equal(s.hero.xp,xp+3);A.equal(impacts,3);
   await g.flush();
   const persisted=JSON.parse(await g.loadSave(1));A.equal(persisted.hero.xp,xp+3);
