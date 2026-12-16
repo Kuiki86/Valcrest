@@ -1,0 +1,21 @@
+name: Squire holy curriculum
+on:
+  pull_request:
+    paths:
+      - 'integration/squire/holy-curriculum.json'
+      - 'integration/squire/holy-curriculum.test.mjs'
+      - 'integration/spellcraft/valcrest_spellcraft_work/registry.json'
+      - 'integration/spellcraft/valcrest_spellcraft_work/knight_hunter_fusion_plan.json'
+      - '.github/workflows/squire-holy-curriculum.yml'
+permissions:
+  contents: read
+jobs:
+  holy-curriculum:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node integration/squire/holy-curriculum.test.mjs
