@@ -1,0 +1,36 @@
+name: Squire native practice browser
+on:
+  pull_request:
+    paths:
+      - 'data/app/03-fortschritt-welt.js'
+      - 'integration/squire/**'
+      - 'tests/squire-native-practice-browser.cjs'
+      - 'sw.js'
+      - '.github/workflows/pages-release.yml'
+      - '.github/workflows/squire-native-practice.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Test actual game with published Squire runtime subset
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d)"
+          cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img "$stage/"
+          mkdir -p "$stage/integration/squire"
+          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json} "$stage/integration/squire/"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$stage" > /tmp/squire-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/squire-native-practice-browser.cjs
