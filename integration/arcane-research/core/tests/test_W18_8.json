@@ -1,0 +1,28 @@
+{
+  "tasks": 18,
+  "seedCases": 18450,
+  "enumeratedAnswers": 1611406,
+  "wrongAnswersRejected": 1583013,
+  "multiSolutionCases": 6080,
+  "distinctPrompts": {
+    "ARC-001": 36,
+    "ARC-002": 18,
+    "ARC-003": 489,
+    "ARC-004": 8,
+    "ARC-005": 30,
+    "ARC-006": 30,
+    "ARC-007": 54,
+    "ARC-008": 55,
+    "ARC-009": 15,
+    "ARC-010": 1025,
+    "ARC-011": 12,
+    "ARC-012": 8,
+    "ARC-013": 2,
+    "ARC-014": 394,
+    "ARC-015": 159,
+    "ARC-016": 718,
+    "ARC-017": 21,
+    "ARC-018": 1025
+  },
+  "status": "PASS"
+}

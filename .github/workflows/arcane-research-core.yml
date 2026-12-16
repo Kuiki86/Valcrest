@@ -1,0 +1,102 @@
+name: Arcane Research core
+on:
+  pull_request:
+    paths:
+      - 'integration/arcane-research/core/**'
+      - '.github/workflows/arcane-research-core.yml'
+  push:
+    branches: [codex/arcane-research-core]
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bash integration/arcane-research/core/verify.sh
+      - run: node --test integration/arcane-research/core/host/*.test.cjs
+  spellcraft-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a1f63d92ad6389988a103b7c770263f74d81279
+          path: spellcraft-reference
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify approved model source unchanged
+        run: |
+          git fetch --no-tags origin 8187d369fb033b9bbe06f6e5c77f4600357364e5
+          git diff --exit-code 8187d369fb033b9bbe06f6e5c77f4600357364e5 HEAD -- integration/arcane-research/core/arcana integration/arcane-research/core/mechanica integration/arcane-research/core/labs integration/arcane-research/core/scene-data integration/arcane-research/core/core-reference.js integration/arcane-research/core/curriculum.js
+      - run: node --test integration/arcane-research/core/host/spellcraft-real.contract.cjs integration/arcane-research/core/host/native-practical.contract.cjs
+        env:
+          SPELLCRAFT_PORTS: ${{ github.workspace }}/spellcraft-reference/integration/spellcraft/ports
+          RESEARCH_TEST_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  native-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ARCANE_RESEARCH_SHA: 8187d369fb033b9bbe06f6e5c77f4600357364e5
+      SPELLCRAFT_SHA: 3a1f63d92ad6389988a103b7c770263f74d81279
+      DISCOVERY_SHA: 940fb166cd50fb3a654a6d0f292bb4139f94ec5f
+      MAIN_SHA: 275fe89f77ec990b6d2d5e6e36badb284b15a282
+      RESEARCH_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      WORKSHOP_ENGINES: chromium,webkit
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a1f63d92ad6389988a103b7c770263f74d81279
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble disposable native host and verify current laboratory scripts
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SPELLCRAFT_SHA"
+          git config user.name "Valcrest research integration CI"
+          git config user.email "ci@example.invalid"
+          for sha in "$MAIN_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA" "$RESEARCH_HEAD"; do git cat-file -e "$sha^{commit}"; done
+          git merge --no-ff --no-edit "$MAIN_SHA"
+          git merge --no-ff --no-edit "$DISCOVERY_SHA"
+          git merge --no-ff --no-edit "$ARCANE_RESEARCH_SHA"
+          # The approved recipe identity remains pinned. Compare every script
+          # loaded by the current laboratory against the approved source.
+          node -e 'const fs=require("node:fs"),cp=require("node:child_process"),base="integration/arcane-research/core/";const html=fs.readFileSync(base+"index.html","utf8");const paths=[base+"index.html",...Array.from(html.matchAll(/<script src="([^"]+)"/g),m=>base+m[1])];cp.execFileSync("git",["diff","--exit-code",process.env.ARCANE_RESEARCH_SHA,process.env.RESEARCH_HEAD,"--",...paths],{stdio:"inherit"});console.log("Verified "+paths.length+" current laboratory entry/script files");'
+      - name: Install Chromium and WebKit
+        run: |
+          python3 -m venv "$RUNNER_TEMP/research-venv"
+          source "$RUNNER_TEMP/research-venv/bin/activate"
+          pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium webkit
+          echo "$RUNNER_TEMP/research-venv/bin" >> "$GITHUB_PATH"
+      - name: Stage current Research assets against approved runtime
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/research-site/data"
+          cp index.html "$RUNNER_TEMP/research-site/"
+          node integration/spellcraft/ports/stage-research-runtime.cjs "$RUNNER_TEMP/research-site"
+          # Add only the current public visual assets after the approved runtime
+          # has been built; do not rewrite the recipe or model source pin.
+          git archive "$RESEARCH_HEAD" integration/arcane-research/core/visuals | tar -x -C "$RUNNER_TEMP"
+          node -e 'const fs=require("node:fs"),p=require("node:path"),base="integration/arcane-research/core/visuals",src=p.join(process.env.RUNNER_TEMP,base),dst=p.join(process.env.RUNNER_TEMP,"research-site",base);for(const f of fs.readdirSync(src,{recursive:true})){const a=p.join(src,f);if(fs.statSync(a).isFile()&&/\.(webp|png|svg|json|js)$/.test(f)&&!/(^|\/)(tests?|qualification)(\/|$)|(^|\/)test\.js$|_test\./.test(f)){const b=p.join(dst,f);fs.mkdirSync(p.dirname(b),{recursive:true});fs.copyFileSync(a,b);}}'
+          test -s "$RUNNER_TEMP/research-site/data/spellcraft-workshop-runtime.mjs"
+          test -s "$RUNNER_TEMP/research-site/integration/arcane-research/core/visuals/lab-art/manifest.json"
+          test ! -e "$RUNNER_TEMP/research-site/integration/discovery/host-runtime.mjs"
+      - name: Native workshop and original laboratory in game
+        run: python integration/spellcraft/ports/native-workshop-browser.contract.py .
+      - name: Original hosted laboratory interactions
+        run: python integration/spellcraft/ports/hosted-arcane-browser.contract.py

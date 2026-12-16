@@ -1,0 +1,74 @@
+source,source_box,id,decision,kind,reason
+a_richly_detailed_cinematic_fantasy_arcane_labora.png,"(0, 0, 1672, 941)",n2-background-ARC,accepted,background,Arcana · Labor
+a_highly_detailed_cinematic_fantasy_steampunk_la.png,"(0, 0, 1672, 941)",n2-background-MEC,accepted,background,Mechanica · Labor
+a_detailed_high_quality_fantasy_sci_fi_steampunk.png,"(0, 0, 1672, 941)",n2-background-ELE,accepted,background,Electrica · Labor
+OPT.png,"(0, 0, 1672, 941)",n2-background-OPT,accepted,background,Optica · Labor
+a_highly_detailed_cinematic_fantasy_alchemy_labor.png,"(0, 0, 1672, 941)",n2-background-ALC,accepted,background,Alchemica · Labor
+THE.png,"(0, 0, 1672, 941)",n2-background-THE,accepted,background,Thermica · Labor
+a_wideshot_highly_detailed_fantasy_steampunk_magi.png,"(0, 0, 1672, 941)",n2-background-MAT,accepted,background,Materia · Labor
+a_highly_detailed_cinematic_fantasy_alchemy_botan.png,"(0, 0, 1672, 941)",n2-background-VIT,accepted,background,Vitalis · Labor
+a_clean_png_style_composite_sheet_on_a_transparent.png,"(0, 0, 768, 512)",shared-arc-bench,accepted,bench,Arcana · Werkbank
+a_clean_png_style_composite_sheet_on_a_transparent.png,"(768, 0, 1536, 512)",shared-mec-bench,accepted,bench,Mechanica · Werkbank
+a_clean_png_style_composite_sheet_on_a_transparent.png,"(0, 512, 768, 1024)",shared-ele-bench,accepted,bench,Electrica · Werkbank
+a_clean_png_style_composite_sheet_on_a_transparent.png,"(768, 512, 1536, 1024)",shared-opt-bench,accepted,bench,Optica · Werkbank
+fantasy_steampunk_ui_icon_atlas.png,"(0, 0, 313, 318)",ui-frame,accepted,ui-part,frame
+fantasy_steampunk_ui_icon_atlas.png,"(313, 0, 625, 318)",ui-knob,accepted,ui-part,knob
+fantasy_steampunk_ui_icon_atlas.png,"(625, 0, 940, 318)",ui-knob-socket,accepted,ui-part,knob-socket
+fantasy_steampunk_ui_icon_atlas.png,"(940, 0, 1254, 318)",ui-toggle,accepted,ui-part,toggle
+fantasy_steampunk_ui_icon_atlas.png,"(0, 318, 313, 602)",ui-slider-track,accepted,ui-part,slider-track
+fantasy_steampunk_ui_icon_atlas.png,"(313, 318, 625, 602)",ui-slider-handle,accepted,ui-part,slider-handle
+fantasy_steampunk_ui_icon_atlas.png,"(625, 318, 940, 602)",ui-arrow-left,accepted,ui-part,arrow-left
+fantasy_steampunk_ui_icon_atlas.png,"(940, 318, 1254, 602)",ui-arrow-right,accepted,ui-part,arrow-right
+fantasy_steampunk_ui_icon_atlas.png,"(0, 602, 313, 931)",ui-gauge-face,accepted,ui-part,gauge-face
+fantasy_steampunk_ui_icon_atlas.png,"(313, 602, 625, 931)",ui-gauge-needle,accepted,ui-part,gauge-needle
+fantasy_steampunk_ui_icon_atlas.png,"(625, 602, 940, 931)",ui-bar-empty,accepted,ui-part,bar-empty
+fantasy_steampunk_ui_icon_atlas.png,"(940, 602, 1254, 931)",ui-counter-token,accepted,ui-part,counter-token
+fantasy_steampunk_ui_icon_atlas.png,"(0, 931, 313, 1254)",ui-success-seal,accepted,ui-part,success-seal
+fantasy_steampunk_ui_icon_atlas.png,"(313, 931, 625, 1254)",ui-error-seal,accepted,ui-part,error-seal
+fantasy_steampunk_ui_icon_atlas.png,"(625, 931, 940, 1254)",ui-warning,accepted,ui-part,warning
+fantasy_steampunk_ui_icon_atlas.png,"(940, 931, 1254, 1254)",ui-focus-corners,accepted,ui-part,focus-corners
+a_highly_detailed_clean_png_style_asset_sheet_on.png,"(1150, 0, 1536, 257)",lab-reserve-mineral-analysis,accepted,reserve,Mineralproben mit Lupe
+a_highly_detailed_clean_png_style_asset_sheet_on.png,"(0, 260, 398, 504)",lab-reserve-botanical-notebook,accepted,reserve,Botanisches Notizbuch
+a_highly_detailed_clean_png_style_asset_sheet_on.png,"(0, 509, 409, 765)",lab-reserve-field-kit,accepted,reserve,Feldforschungsset
+a_highly_detailed_clean_png_style_asset_sheet_on.png,"(425, 509, 787, 762)",lab-reserve-storage-kit,accepted,reserve,Vorratskiste mit Proben
+a_highly_detailed_clean_png_style_asset_sheet_on.png,"(799, 512, 1143, 761)",lab-reserve-projection-model,accepted,reserve,Statischer Projektionsaufbau
+a_highly_detailed_clean_png_style_asset_sheet_on.png,"(1150, 509, 1536, 762)",lab-reserve-calibration-kit,accepted,reserve,Statisches Kalibriermotiv
+a_highly_detailed_clean_png_style_asset_sheet_on.png,"(766, 770, 1152, 1024)",lab-reserve-tool-roll,accepted,reserve,Werkzeugrolle
+a_highly_detailed_photorealistic_digital_illustra.png,"(286, 0, 583, 221)",lab-reserve-electrical-coils,accepted,reserve,Spulenpaar mit Entladung
+a_highly_detailed_photorealistic_digital_illustra.png,"(1344, 0, 1536, 220)",lab-reserve-microscope,accepted,reserve,Einzelmikroskop
+a_highly_detailed_photorealistic_digital_illustra.png,"(0, 225, 282, 443)",lab-reserve-test-tubes,accepted,reserve,Reagenzglasständer
+a_highly_detailed_photorealistic_digital_illustra.png,"(547, 438, 765, 615)",lab-reserve-drafting-tools,accepted,reserve,Zirkel und Dreieck
+a_highly_detailed_photorealistic_digital_illustra.png,"(1065, 441, 1308, 616)",lab-reserve-specimen-jars,accepted,reserve,Probengefäße
+a_highly_detailed_photorealistic_digital_illustra.png,"(330, 617, 520, 812)",lab-reserve-plant-dome,accepted,reserve,Pflanzenglocke
+a_highly_detailed_photorealistic_digital_illustra.png,"(1125, 614, 1268, 815)",lab-reserve-lantern,accepted,reserve,Laterne
+a_highly_detailed_photorealistic_digital_illustra.png,"(0, 814, 282, 1024)",lab-reserve-prism,accepted,reserve,Prisma mit statischem Spektrum
+a_highly_detailed_photorealistic_digital_illustra.png,"(579, 814, 861, 1024)",lab-reserve-orrery,accepted,reserve,Sphärenmodell
+a_highly_detailed_photorealistic_digital_illustra.png,"(1148, 812, 1320, 1024)",lab-reserve-quill,accepted,reserve,Feder und Tinte
+a_clean_high_detail_digital_illustration_game_a.png,whole,,source-reviewed,,Mischgruppen mit Resthintergrund; überwiegend doppelte Motive; keine fehlenden Werkbänke
+a_clean_png_style_composite_sheet_on_a_transparent.png,whole,,source-reviewed,,Vier klar erkennbare Werkbänke; alle übernommen
+a_detailed_high_quality_fantasy_sci_fi_steampunk.png,whole,,source-reviewed,,Electrica übernommen
+a_highly_detailed_cinematic_fantasy_alchemy_botan.png,whole,,source-reviewed,,Vitalis übernommen
+a_highly_detailed_cinematic_fantasy_alchemy_lab.png,whole,,source-reviewed,,Doppelbild statt Einzelhintergründe; nicht übernehmen
+a_highly_detailed_cinematic_fantasy_alchemy_labor.png,whole,,source-reviewed,,Freigegebenes Alchemica-Kellerlabor übernommen
+a_highly_detailed_cinematic_fantasy_steampunk_alc.png,whole,,source-reviewed,,Arcana-Variante; doppelt
+a_highly_detailed_cinematic_fantasy_steampunk_arc.png,whole,,source-reviewed,,Arcana-Variante; doppelt (gleichnamige frühere Dateien separat wiederhergestellt)
+a_highly_detailed_cinematic_fantasy_steampunk_la.png,whole,,source-reviewed,,Mechanica übernommen
+a_highly_detailed_cinematic_realistic_fantasy_te.png,whole,,source-reviewed,,Beschriftete Katalogtafel; kein freistehendes Asset
+a_highly_detailed_clean_png_style_asset_sheet_on.png,whole,,source-reviewed,,"Sieben trennbare, eigenständige Motivgruppen als statische Reserve; übrige Doppelungen oder fest gebundene Geräte"
+a_highly_detailed_crisp_realistic_fantasy_steamp.png,whole,,source-reviewed,,"Schwache Freistellung, ungleichmäßige Gruppen; bessere Motive in anderen Quellen"
+a_highly_detailed_fantasy_magic_laboratory_interio.png,whole,,source-reviewed,,Arcana mit eingebautem Titel; ausgeschlossen
+a_highly_detailed_photorealistic_digital_illustra.png,whole,,source-reviewed,,Zehn eindeutig trennbare Einzelmotive als Reserve; Rest Dubletten oder kein geeignetes Einzelteil
+a_highly_detailed_polished_fantasy_rpg_style_ca.png,whole,,source-reviewed,,Beschriftete Katalogtafel mit weiteren Magieschulen; außerhalb des Research-Registers
+a_highly_detailed_realistic_fantasy_asset_sheet_i.png,whole,,source-reviewed,,Beschriftete Katalogtafel; nicht übernommen
+a_highly_detailed_realistic_fantasy_rpg_style_ass.png,whole,,source-reviewed,,Beschriftete Katalogtafel; nicht übernommen
+a_richly_detailed_cinematic_fantasy_arcane_labora.png,whole,,source-reviewed,,Arcana als unbeschriftetes Einzelbild übernommen; Auswahl nach Motiv
+a_richly_detailed_fantasy_alchemy_laboratory_inter.png,whole,,source-reviewed,,Helles Alchemica durch genehmigten Keller ersetzt
+a_richly_detailed_fantasy_steampunk_alchemy_labora.png,whole,,source-reviewed,,Älteres grünes Labor; durch klar getrennte Alchemica/Vitalis ersetzt
+a_wideshot_highly_detailed_fantasy_steampunk_magi.png,whole,,source-reviewed,,Materia übernommen
+fantasy_steampunk_ui_icon_atlas.png,whole,,source-reviewed,,16 Bedien- und Messbausteine übernommen
+OPT.png,whole,n2-background-OPT,source-reviewed,,Original anhand früherer Datei-ID wiederhergestellt
+THE.png,whole,n2-background-THE,source-reviewed,,Original anhand früherer Datei-ID wiederhergestellt
+,,shared-alc-bench,missing,bench,Kein korrektes Werkbankrendering vorhanden; keine Ersatzzuordnung
+,,shared-the-bench,missing,bench,Kein korrektes Werkbankrendering vorhanden; keine Ersatzzuordnung
+,,shared-mat-bench,missing,bench,Kein korrektes Werkbankrendering vorhanden; keine Ersatzzuordnung
+,,shared-vit-bench,missing,bench,Kein korrektes Werkbankrendering vorhanden; keine Ersatzzuordnung

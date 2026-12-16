@@ -1,0 +1,883 @@
+{
+  "status": "proposal",
+  "aspects": [
+    {
+      "id": "ARC1",
+      "discipline": "ARC",
+      "name": "Schwingung",
+      "status": "proposal"
+    },
+    {
+      "id": "ARC2",
+      "discipline": "ARC",
+      "name": "Taktsiegel",
+      "status": "proposal"
+    },
+    {
+      "id": "ARC3",
+      "discipline": "ARC",
+      "name": "Wellenschritt",
+      "status": "proposal"
+    },
+    {
+      "id": "ARC4",
+      "discipline": "ARC",
+      "name": "Sphärenversatz",
+      "status": "proposal"
+    },
+    {
+      "id": "ARC5",
+      "discipline": "ARC",
+      "name": "Inkursion",
+      "status": "proposal"
+    },
+    {
+      "id": "ARC6",
+      "discipline": "ARC",
+      "name": "Potenz",
+      "status": "proposal"
+    },
+    {
+      "id": "ARC7",
+      "discipline": "ARC",
+      "name": "Resonanz",
+      "status": "proposal"
+    },
+    {
+      "id": "ARC8",
+      "discipline": "ARC",
+      "name": "Dämpfung",
+      "status": "proposal"
+    },
+    {
+      "id": "MEC1",
+      "discipline": "MEC",
+      "name": "Masse",
+      "status": "proposal"
+    },
+    {
+      "id": "MEC2",
+      "discipline": "MEC",
+      "name": "Erdzug",
+      "status": "proposal"
+    },
+    {
+      "id": "MEC3",
+      "discipline": "MEC",
+      "name": "Kraft",
+      "status": "proposal"
+    },
+    {
+      "id": "MEC4",
+      "discipline": "MEC",
+      "name": "Drehwucht",
+      "status": "proposal"
+    },
+    {
+      "id": "MEC5",
+      "discipline": "MEC",
+      "name": "Hebelarm",
+      "status": "proposal"
+    },
+    {
+      "id": "MEC6",
+      "discipline": "MEC",
+      "name": "Werk",
+      "status": "proposal"
+    },
+    {
+      "id": "MEC7",
+      "discipline": "MEC",
+      "name": "Energie",
+      "status": "proposal"
+    },
+    {
+      "id": "MEC8",
+      "discipline": "MEC",
+      "name": "Güte",
+      "status": "proposal"
+    },
+    {
+      "id": "ELE1",
+      "discipline": "ELE",
+      "name": "Ätherladung",
+      "status": "proposal"
+    },
+    {
+      "id": "ELE2",
+      "discipline": "ELE",
+      "name": "Ätherfluss",
+      "status": "proposal"
+    },
+    {
+      "id": "ELE3",
+      "discipline": "ELE",
+      "name": "Sphärendruck",
+      "status": "proposal"
+    },
+    {
+      "id": "ELE4",
+      "discipline": "ELE",
+      "name": "Inhibition",
+      "status": "proposal"
+    },
+    {
+      "id": "ELE5",
+      "discipline": "ELE",
+      "name": "Hexstrom",
+      "status": "proposal"
+    },
+    {
+      "id": "ELE6",
+      "discipline": "ELE",
+      "name": "Polaritätsfeld",
+      "status": "proposal"
+    },
+    {
+      "id": "ELE7",
+      "discipline": "ELE",
+      "name": "Sphäreninduktion",
+      "status": "proposal"
+    },
+    {
+      "id": "ELE8",
+      "discipline": "ELE",
+      "name": "Abschirmung",
+      "status": "proposal"
+    },
+    {
+      "id": "OPT1",
+      "discipline": "OPT",
+      "name": "Licht",
+      "status": "proposal"
+    },
+    {
+      "id": "OPT2",
+      "discipline": "OPT",
+      "name": "Reflexion",
+      "status": "proposal"
+    },
+    {
+      "id": "OPT3",
+      "discipline": "OPT",
+      "name": "Brechung",
+      "status": "proposal"
+    },
+    {
+      "id": "OPT4",
+      "discipline": "OPT",
+      "name": "Dispersion",
+      "status": "proposal"
+    },
+    {
+      "id": "OPT5",
+      "discipline": "OPT",
+      "name": "Spektrum",
+      "status": "proposal"
+    },
+    {
+      "id": "OPT6",
+      "discipline": "OPT",
+      "name": "Brennpunkt",
+      "status": "proposal"
+    },
+    {
+      "id": "OPT7",
+      "discipline": "OPT",
+      "name": "Bild",
+      "status": "proposal"
+    },
+    {
+      "id": "OPT8",
+      "discipline": "OPT",
+      "name": "Schatten",
+      "status": "proposal"
+    },
+    {
+      "id": "ALC1",
+      "discipline": "ALC",
+      "name": "Teilchen",
+      "status": "proposal"
+    },
+    {
+      "id": "ALC2",
+      "discipline": "ALC",
+      "name": "Gemisch",
+      "status": "proposal"
+    },
+    {
+      "id": "ALC3",
+      "discipline": "ALC",
+      "name": "Lösung",
+      "status": "proposal"
+    },
+    {
+      "id": "ALC4",
+      "discipline": "ALC",
+      "name": "Konzentration",
+      "status": "proposal"
+    },
+    {
+      "id": "ALC5",
+      "discipline": "ALC",
+      "name": "Ionen",
+      "status": "proposal"
+    },
+    {
+      "id": "ALC6",
+      "discipline": "ALC",
+      "name": "Redox",
+      "status": "proposal"
+    },
+    {
+      "id": "ALC7",
+      "discipline": "ALC",
+      "name": "Katalyse",
+      "status": "proposal"
+    },
+    {
+      "id": "ALC8",
+      "discipline": "ALC",
+      "name": "Stoffbilanz",
+      "status": "proposal"
+    },
+    {
+      "id": "THE1",
+      "discipline": "THE",
+      "name": "Feuer",
+      "status": "proposal"
+    },
+    {
+      "id": "THE2",
+      "discipline": "THE",
+      "name": "Wärme",
+      "status": "proposal"
+    },
+    {
+      "id": "THE3",
+      "discipline": "THE",
+      "name": "Temperatur",
+      "status": "proposal"
+    },
+    {
+      "id": "THE4",
+      "discipline": "THE",
+      "name": "Frost",
+      "status": "proposal"
+    },
+    {
+      "id": "THE5",
+      "discipline": "THE",
+      "name": "Zustand",
+      "status": "proposal"
+    },
+    {
+      "id": "THE6",
+      "discipline": "THE",
+      "name": "Flüssigkeit",
+      "status": "proposal"
+    },
+    {
+      "id": "THE7",
+      "discipline": "THE",
+      "name": "Dampf",
+      "status": "proposal"
+    },
+    {
+      "id": "THE8",
+      "discipline": "THE",
+      "name": "Kondensation",
+      "status": "proposal"
+    },
+    {
+      "id": "MAT1",
+      "discipline": "MAT",
+      "name": "Materie",
+      "status": "proposal"
+    },
+    {
+      "id": "MAT2",
+      "discipline": "MAT",
+      "name": "Volumen",
+      "status": "proposal"
+    },
+    {
+      "id": "MAT3",
+      "discipline": "MAT",
+      "name": "Dichte",
+      "status": "proposal"
+    },
+    {
+      "id": "MAT4",
+      "discipline": "MAT",
+      "name": "Kristall",
+      "status": "proposal"
+    },
+    {
+      "id": "MAT5",
+      "discipline": "MAT",
+      "name": "Bindung",
+      "status": "proposal"
+    },
+    {
+      "id": "MAT6",
+      "discipline": "MAT",
+      "name": "Härte",
+      "status": "proposal"
+    },
+    {
+      "id": "MAT7",
+      "discipline": "MAT",
+      "name": "Riss",
+      "status": "proposal"
+    },
+    {
+      "id": "MAT8",
+      "discipline": "MAT",
+      "name": "Rekonstruktion",
+      "status": "proposal"
+    },
+    {
+      "id": "VIT1",
+      "discipline": "VIT",
+      "name": "Lichtnahrung",
+      "status": "proposal"
+    },
+    {
+      "id": "VIT2",
+      "discipline": "VIT",
+      "name": "Zelle",
+      "status": "proposal"
+    },
+    {
+      "id": "VIT3",
+      "discipline": "VIT",
+      "name": "Wasseraufnahme",
+      "status": "proposal"
+    },
+    {
+      "id": "VIT4",
+      "discipline": "VIT",
+      "name": "Osmose",
+      "status": "proposal"
+    },
+    {
+      "id": "VIT5",
+      "discipline": "VIT",
+      "name": "Stofftransport",
+      "status": "proposal"
+    },
+    {
+      "id": "VIT6",
+      "discipline": "VIT",
+      "name": "Atmung",
+      "status": "proposal"
+    },
+    {
+      "id": "VIT7",
+      "discipline": "VIT",
+      "name": "Lebenskraft",
+      "status": "proposal"
+    },
+    {
+      "id": "VIT8",
+      "discipline": "VIT",
+      "name": "Ökosystem",
+      "status": "proposal"
+    }
+  ],
+  "relations": [
+    {
+      "from": "ARC1",
+      "to": "ARC2",
+      "label": "wiederholte Schwingung besitzt einen Takt",
+      "causal": false
+    },
+    {
+      "from": "ARC2",
+      "to": "ARC3",
+      "label": "bei fester Ausbreitungsdrift bestimmt der Takt den Wellenschritt",
+      "causal": false
+    },
+    {
+      "from": "ARC3",
+      "to": "ARC4",
+      "label": "ein Wegunterschied bestimmt bei gleicher Wellenlänge den Versatz",
+      "causal": false
+    },
+    {
+      "from": "ARC4",
+      "to": "ARC5",
+      "label": "der Versatz beeinflusst die Überlagerung",
+      "causal": true
+    },
+    {
+      "from": "ARC5",
+      "to": "ARC6",
+      "label": "Überlagerung verändert die resultierende Potenz",
+      "causal": true
+    },
+    {
+      "from": "ARC6",
+      "to": "ARC7",
+      "label": "Potenz wird bei Resonanz untersucht",
+      "causal": false
+    },
+    {
+      "from": "ARC7",
+      "to": "ARC8",
+      "label": "Resonanzkurven werden durch Dämpfung begrenzt",
+      "causal": false
+    },
+    {
+      "from": "ARC8",
+      "to": "ARC6",
+      "label": "Dämpfung senkt die Antwortpotenz bei gegebener Anregung",
+      "causal": true
+    },
+    {
+      "from": "MEC1",
+      "to": "MEC2",
+      "label": "Masse koppelt an das Schwerefeld",
+      "causal": false
+    },
+    {
+      "from": "MEC2",
+      "to": "MEC3",
+      "label": "Schwerefeld erzeugt bei gegebener Masse Gewichtskraft",
+      "causal": true
+    },
+    {
+      "from": "MEC3",
+      "to": "MEC4",
+      "label": "Kraft erzeugt bei gegebenem Hebelarm Drehwucht",
+      "causal": true
+    },
+    {
+      "from": "MEC4",
+      "to": "MEC5",
+      "label": "Drehwucht hängt vom Hebelarm ab",
+      "causal": false
+    },
+    {
+      "from": "MEC5",
+      "to": "MEC6",
+      "label": "Hebelarm und Bewegung bestimmen den Arbeitsweg",
+      "causal": false
+    },
+    {
+      "from": "MEC6",
+      "to": "MEC7",
+      "label": "Werk überträgt Energie",
+      "causal": false
+    },
+    {
+      "from": "MEC7",
+      "to": "MEC8",
+      "label": "Energiebilanz ergibt die Güte",
+      "causal": false
+    },
+    {
+      "from": "MEC3",
+      "to": "MEC6",
+      "label": "Kraft entlang eines Weges verrichtet Werk",
+      "causal": true
+    },
+    {
+      "from": "ELE1",
+      "to": "ELE2",
+      "label": "bewegte Ladung bildet Ätherfluss",
+      "causal": false
+    },
+    {
+      "from": "ELE2",
+      "to": "ELE3",
+      "label": "Strom wird mit Spannung verglichen",
+      "causal": false
+    },
+    {
+      "from": "ELE3",
+      "to": "ELE4",
+      "label": "bei bekanntem Strom bestimmt das Verhältnis die Inhibition",
+      "causal": false
+    },
+    {
+      "from": "ELE4",
+      "to": "ELE5",
+      "label": "Inhibition begrenzt bei fester Spannung den Strom und die Leistung",
+      "causal": true
+    },
+    {
+      "from": "ELE5",
+      "to": "ELE6",
+      "label": "stromführende Leiter erzeugen ein Polaritätsfeld",
+      "causal": true
+    },
+    {
+      "from": "ELE6",
+      "to": "ELE7",
+      "label": "ändernder magnetischer Fluss induziert Spannung",
+      "causal": true
+    },
+    {
+      "from": "ELE7",
+      "to": "ELE8",
+      "label": "Induktionswirkung wird bei Abschirmung untersucht",
+      "causal": false
+    },
+    {
+      "from": "ELE3",
+      "to": "ELE5",
+      "label": "Spannung und Strom bestimmen elektrische Leistung",
+      "causal": false
+    },
+    {
+      "from": "OPT1",
+      "to": "OPT2",
+      "label": "Licht wird an Grenzflächen reflektiert",
+      "causal": false
+    },
+    {
+      "from": "OPT2",
+      "to": "OPT3",
+      "label": "Reflexion und Brechung werden an Grenzflächen verglichen",
+      "causal": false
+    },
+    {
+      "from": "OPT3",
+      "to": "OPT4",
+      "label": "wellenlängenabhängige Brechung erzeugt Dispersion",
+      "causal": true
+    },
+    {
+      "from": "OPT4",
+      "to": "OPT5",
+      "label": "Dispersion trennt das Spektrum",
+      "causal": true
+    },
+    {
+      "from": "OPT5",
+      "to": "OPT6",
+      "label": "Spektralanteile können unterschiedliche Brennpunkte haben",
+      "causal": false
+    },
+    {
+      "from": "OPT6",
+      "to": "OPT7",
+      "label": "Brennpunkt und Gegenstandsabstand bestimmen die Bildlage",
+      "causal": false
+    },
+    {
+      "from": "OPT7",
+      "to": "OPT8",
+      "label": "Bild und Schatten sind unterschiedliche Lichtmuster",
+      "causal": false
+    },
+    {
+      "from": "OPT1",
+      "to": "OPT8",
+      "label": "ein Hindernis im Lichtweg erzeugt Schatten",
+      "causal": true
+    },
+    {
+      "from": "ALC1",
+      "to": "ALC2",
+      "label": "verschiedene Teilchen bilden Gemische",
+      "causal": false
+    },
+    {
+      "from": "ALC2",
+      "to": "ALC3",
+      "label": "eine homogene Mischung kann eine Lösung sein",
+      "causal": false
+    },
+    {
+      "from": "ALC3",
+      "to": "ALC4",
+      "label": "eine Lösung besitzt eine Konzentration",
+      "causal": false
+    },
+    {
+      "from": "ALC4",
+      "to": "ALC5",
+      "label": "Ionenkonzentration ist eine besondere Stoffmengenkonzentration",
+      "causal": false
+    },
+    {
+      "from": "ALC5",
+      "to": "ALC6",
+      "label": "Ionen können an Redoxreaktionen beteiligt sein",
+      "causal": false
+    },
+    {
+      "from": "ALC6",
+      "to": "ALC7",
+      "label": "Redoxreaktionen können katalysiert werden",
+      "causal": false
+    },
+    {
+      "from": "ALC7",
+      "to": "ALC8",
+      "label": "Katalyse ändert die Stoffbilanz nicht",
+      "causal": false
+    },
+    {
+      "from": "ALC2",
+      "to": "ALC8",
+      "label": "Stoffbilanz erfasst die Bestandteile",
+      "causal": false
+    },
+    {
+      "from": "THE1",
+      "to": "THE2",
+      "label": "Verbrennung kann Wärme übertragen",
+      "causal": true
+    },
+    {
+      "from": "THE2",
+      "to": "THE3",
+      "label": "Wärmezufuhr kann bei fehlendem Phasenwechsel Temperatur erhöhen",
+      "causal": true
+    },
+    {
+      "from": "THE3",
+      "to": "THE4",
+      "label": "niedrige Temperaturen kennzeichnen Frost",
+      "causal": false
+    },
+    {
+      "from": "THE4",
+      "to": "THE5",
+      "label": "Frost kann mit Erstarrung verbunden sein",
+      "causal": false
+    },
+    {
+      "from": "THE5",
+      "to": "THE6",
+      "label": "Flüssigkeit ist ein Aggregatzustand",
+      "causal": false
+    },
+    {
+      "from": "THE6",
+      "to": "THE7",
+      "label": "Verdampfung wandelt Flüssigkeit in Dampf um",
+      "causal": true
+    },
+    {
+      "from": "THE7",
+      "to": "THE8",
+      "label": "Abkühlung kann Kondensation auslösen",
+      "causal": true
+    },
+    {
+      "from": "THE8",
+      "to": "THE6",
+      "label": "Kondensation führt zur Flüssigkeit zurück",
+      "causal": true
+    },
+    {
+      "from": "THE2",
+      "to": "THE5",
+      "label": "Wärmezufuhr kann den Aggregatzustand ändern",
+      "causal": true
+    },
+    {
+      "from": "MAT1",
+      "to": "MAT2",
+      "label": "eine Materieprobe nimmt Volumen ein",
+      "causal": false
+    },
+    {
+      "from": "MAT2",
+      "to": "MAT3",
+      "label": "Masse und Volumen bestimmen Dichte",
+      "causal": false
+    },
+    {
+      "from": "MAT3",
+      "to": "MAT4",
+      "label": "Dichte hilft bei der Kristallcharakterisierung",
+      "causal": false
+    },
+    {
+      "from": "MAT4",
+      "to": "MAT5",
+      "label": "Kristallstruktur hängt mit Bindung zusammen",
+      "causal": false
+    },
+    {
+      "from": "MAT5",
+      "to": "MAT6",
+      "label": "Bindung beeinflusst Härte",
+      "causal": false
+    },
+    {
+      "from": "MAT6",
+      "to": "MAT7",
+      "label": "Härte allein sagt Rissbeständigkeit nicht voraus",
+      "causal": false
+    },
+    {
+      "from": "MAT7",
+      "to": "MAT8",
+      "label": "Rissbefund informiert die Rekonstruktion",
+      "causal": false
+    },
+    {
+      "from": "MAT1",
+      "to": "MAT8",
+      "label": "Rekonstruktion bewahrt oder ergänzt Materie",
+      "causal": false
+    },
+    {
+      "from": "VIT1",
+      "to": "VIT2",
+      "label": "Lichtnahrung bezeichnet Photosynthese in geeigneten Zellen",
+      "causal": false
+    },
+    {
+      "from": "VIT2",
+      "to": "VIT3",
+      "label": "Wurzelzellen nehmen Wasser auf",
+      "causal": false
+    },
+    {
+      "from": "VIT3",
+      "to": "VIT4",
+      "label": "Osmose trägt zur Wasseraufnahme bei (Erklärungsbezug)",
+      "causal": false
+    },
+    {
+      "from": "VIT4",
+      "to": "VIT5",
+      "label": "Osmose ist ein besonderer Stofftransport",
+      "causal": false
+    },
+    {
+      "from": "VIT5",
+      "to": "VIT6",
+      "label": "Stofftransport stellt Substrate für Atmung bereit",
+      "causal": false
+    },
+    {
+      "from": "VIT6",
+      "to": "VIT7",
+      "label": "Zellatmung liefert nutzbare chemische Energie",
+      "causal": true
+    },
+    {
+      "from": "VIT7",
+      "to": "VIT8",
+      "label": "Lebensprozesse sind in Ökosysteme eingebettet",
+      "causal": false
+    },
+    {
+      "from": "VIT2",
+      "to": "VIT6",
+      "label": "Zellatmung findet in Zellen statt",
+      "causal": false
+    },
+    {
+      "from": "THE2",
+      "to": "MAT1",
+      "label": "Wärmeübertragung ändert den Energiezustand von Materie",
+      "causal": false
+    },
+    {
+      "from": "MAT1",
+      "to": "THE5",
+      "label": "Materie kann verschiedene Zustände haben",
+      "causal": false
+    },
+    {
+      "from": "THE5",
+      "to": "THE4",
+      "label": "Erstarrung von Wasser kann Frostbildung bewirken",
+      "causal": false
+    },
+    {
+      "from": "THE3",
+      "to": "THE5",
+      "label": "Temperatur und Druck beeinflussen Zustände",
+      "causal": false
+    },
+    {
+      "from": "THE2",
+      "to": "MEC7",
+      "label": "Wärme ist Energieübertragung",
+      "causal": false
+    },
+    {
+      "from": "MEC7",
+      "to": "THE2",
+      "label": "mechanische Dissipation kann Wärme übertragen",
+      "causal": true
+    },
+    {
+      "from": "ELE5",
+      "to": "THE2",
+      "label": "elektrische Leistung kann Wärme übertragen",
+      "causal": true
+    },
+    {
+      "from": "OPT1",
+      "to": "VIT1",
+      "label": "Licht liefert Energie für Photosynthese",
+      "causal": true
+    },
+    {
+      "from": "ALC5",
+      "to": "ELE1",
+      "label": "Ionen tragen Ladung",
+      "causal": false
+    },
+    {
+      "from": "MAT5",
+      "to": "ALC1",
+      "label": "Bindungen verbinden Teilchen",
+      "causal": false
+    },
+    {
+      "from": "ARC5",
+      "to": "OPT5",
+      "label": "Interferenz kann spektral untersucht werden",
+      "causal": false
+    },
+    {
+      "from": "MEC3",
+      "to": "MAT7",
+      "label": "Belastung kann bei gegebener Geometrie Risswachstum auslösen",
+      "causal": true
+    },
+    {
+      "from": "VIT3",
+      "to": "THE6",
+      "label": "Wasseraufnahme benötigt verfügbares flüssiges Wasser",
+      "causal": false
+    }
+  ],
+  "fieldTypes": {
+    "source": "Ursiegel",
+    "target": "Zielsiegel",
+    "free": "Leertafel",
+    "blocked": "Versiegelter Stein",
+    "fixed": "Gebundene Tafel",
+    "filter": "Fachschleuse",
+    "bridge": "Wegetafel",
+    "anchor": "Stabilitätsanker",
+    "fault": "Fehltafel",
+    "junction": "Knotensiegel"
+  },
+  "types": [
+    "Wissenspfad",
+    "Wissensnetz",
+    "Aspektvervollständigung",
+    "Stabilisierung",
+    "Aspektbudget",
+    "Fehlerdiagnose",
+    "Kausalkette",
+    "Kreislauf",
+    "Runenkonstruktion",
+    "Meisterkonstruktion"
+  ]
+}

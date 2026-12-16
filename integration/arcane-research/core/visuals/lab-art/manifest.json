@@ -1,0 +1,898 @@
+{
+  "revision": "W18.7b.3",
+  "scope": "Audited local art assets, not production host integration",
+  "assets": {
+    "n2-background-ARC": {
+      "kind": "background",
+      "label": "Arcana · Labor",
+      "file": "n2-background-ARC.webp",
+      "width": 1440,
+      "height": 810,
+      "source": "a_richly_detailed_cinematic_fantasy_arcane_labora.png",
+      "sourceSha256": "843a8b255ffe070b101f1bc6c205a7282aa6f4f4a548b2c15dc17aab3868b74f",
+      "sourceBox": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "057b17fad5e86e43418649b0cfe33b1a65ab13f59f7240a95b0e10331bd5c79d",
+      "discipline": "ARC",
+      "status": "audited-background"
+    },
+    "n2-background-MEC": {
+      "kind": "background",
+      "label": "Mechanica · Labor",
+      "file": "n2-background-MEC.webp",
+      "width": 1440,
+      "height": 810,
+      "source": "a_highly_detailed_cinematic_fantasy_steampunk_la.png",
+      "sourceSha256": "481a9a24d696ba22d4565226bfe5e3fb48684ab0b00a70d8e9ce391cdabd66f3",
+      "sourceBox": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "ea05f95426ecb2a0e644490f28a111d7ac50f3686629d210905aa55b3b4b3e76",
+      "discipline": "MEC",
+      "status": "audited-background"
+    },
+    "n2-background-ELE": {
+      "kind": "background",
+      "label": "Electrica · Labor",
+      "file": "n2-background-ELE.webp",
+      "width": 1440,
+      "height": 810,
+      "source": "a_detailed_high_quality_fantasy_sci_fi_steampunk.png",
+      "sourceSha256": "1281a255c89ef912ed6bca567c692e7a78444578f9e640056aad8cf864791bb8",
+      "sourceBox": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "b5a6b7213ccc603a436acb7bcce160690d795a7a58081a924e5d61d9f86ba753",
+      "discipline": "ELE",
+      "status": "audited-background"
+    },
+    "n2-background-OPT": {
+      "kind": "background",
+      "label": "Optica · Labor",
+      "file": "n2-background-OPT.webp",
+      "width": 1440,
+      "height": 810,
+      "source": "OPT.png",
+      "sourceSha256": "f4108f02a32a6ef47caf50e8fa500856d2cecd428ca0e48a2f5aa298d8b6638b",
+      "sourceBox": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "91d3607e720c5c171a6f598f3af8aaaf3c0915f95adadc6a4e52280b37c9ff9e",
+      "discipline": "OPT",
+      "status": "audited-background"
+    },
+    "n2-background-ALC": {
+      "kind": "background",
+      "label": "Alchemica · Labor",
+      "file": "n2-background-ALC.webp",
+      "width": 1440,
+      "height": 810,
+      "source": "a_highly_detailed_cinematic_fantasy_alchemy_labor.png",
+      "sourceSha256": "5c3787d0db828966c4e466412a17b68c93880408e0f81751162370d9ef2990a7",
+      "sourceBox": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "faa9761cea2982b3af06a6b16f80a9e37d2a49ca6a621b0674bbdd3c1ce3feda",
+      "discipline": "ALC",
+      "status": "audited-background"
+    },
+    "n2-background-THE": {
+      "kind": "background",
+      "label": "Thermica · Labor",
+      "file": "n2-background-THE.webp",
+      "width": 1440,
+      "height": 810,
+      "source": "THE.png",
+      "sourceSha256": "058757465c4c2ab3c7c192dca196ca6dcc789f1cfe38d2cfd2119c5952bb8522",
+      "sourceBox": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "994a0b699352c9790ae4a8ec070b4bde8a06920dcb38fa04270e96fb11bb0275",
+      "discipline": "THE",
+      "status": "audited-background"
+    },
+    "n2-background-MAT": {
+      "kind": "background",
+      "label": "Materia · Labor",
+      "file": "n2-background-MAT.webp",
+      "width": 1440,
+      "height": 810,
+      "source": "a_wideshot_highly_detailed_fantasy_steampunk_magi.png",
+      "sourceSha256": "cc846a1e4af8753bc90c94a69d0f9e5347d28550a18d1f0029dad1c781c8d3b5",
+      "sourceBox": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "20acccf44124db5a1ca6c4e4a369608196b10e03c2eba87bf11b9d9ab6a73c1f",
+      "discipline": "MAT",
+      "status": "audited-background"
+    },
+    "n2-background-VIT": {
+      "kind": "background",
+      "label": "Vitalis · Labor",
+      "file": "n2-background-VIT.webp",
+      "width": 1440,
+      "height": 810,
+      "source": "a_highly_detailed_cinematic_fantasy_alchemy_botan.png",
+      "sourceSha256": "92dbc89714b64239df3f4ea3f728a82264bddeb7a31ca759d5cd96b59b1a391d",
+      "sourceBox": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "ca0a750074cf92cee95ac492b4122ebc1d8a48cece02fb0cd2b577a3c2dfa3ed",
+      "discipline": "VIT",
+      "status": "audited-background"
+    },
+    "shared-arc-bench": {
+      "kind": "bench",
+      "label": "Arcana · Werkbank",
+      "file": "shared-arc-bench.webp",
+      "width": 768,
+      "height": 512,
+      "source": "a_clean_png_style_composite_sheet_on_a_transparent.png",
+      "sourceSha256": "13e7742f4c0c1d9f5a910b071e6d27bdf0457d3dcfb33792284140173f1712e2",
+      "sourceBox": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "sha256": "1d936c500acabe7e36097e42f5125e1fe913e99695dd3b773aa5a784eedf7b4f",
+      "discipline": "ARC",
+      "status": "audited-static-base",
+      "note": "Feste Dekoration; keine beweglichen Instrumente oder Messdaten."
+    },
+    "shared-mec-bench": {
+      "kind": "bench",
+      "label": "Mechanica · Werkbank",
+      "file": "shared-mec-bench.webp",
+      "width": 768,
+      "height": 512,
+      "source": "a_clean_png_style_composite_sheet_on_a_transparent.png",
+      "sourceSha256": "13e7742f4c0c1d9f5a910b071e6d27bdf0457d3dcfb33792284140173f1712e2",
+      "sourceBox": [
+        768,
+        0,
+        1536,
+        512
+      ],
+      "sha256": "afb76d577f9115810038b5e49c69e4621b34c7643b5c7fac485a294afa8af958",
+      "discipline": "MEC",
+      "status": "audited-static-base",
+      "note": "Feste Dekoration; keine beweglichen Instrumente oder Messdaten."
+    },
+    "shared-ele-bench": {
+      "kind": "bench",
+      "label": "Electrica · Werkbank",
+      "file": "shared-ele-bench.webp",
+      "width": 768,
+      "height": 512,
+      "source": "a_clean_png_style_composite_sheet_on_a_transparent.png",
+      "sourceSha256": "13e7742f4c0c1d9f5a910b071e6d27bdf0457d3dcfb33792284140173f1712e2",
+      "sourceBox": [
+        0,
+        512,
+        768,
+        1024
+      ],
+      "sha256": "427419938a1d2627659411854a6cc943ebf95875c859de5809a67329a3d30e78",
+      "discipline": "ELE",
+      "status": "audited-static-base",
+      "note": "Feste Dekoration; keine beweglichen Instrumente oder Messdaten."
+    },
+    "shared-opt-bench": {
+      "kind": "bench",
+      "label": "Optica · Werkbank",
+      "file": "shared-opt-bench.webp",
+      "width": 768,
+      "height": 512,
+      "source": "a_clean_png_style_composite_sheet_on_a_transparent.png",
+      "sourceSha256": "13e7742f4c0c1d9f5a910b071e6d27bdf0457d3dcfb33792284140173f1712e2",
+      "sourceBox": [
+        768,
+        512,
+        1536,
+        1024
+      ],
+      "sha256": "05178e74c0c14b3a4e306d9b79c80eed6400c905c1ece5a875b16f5d5e7b592d",
+      "discipline": "OPT",
+      "status": "audited-static-base",
+      "note": "Feste Dekoration; keine beweglichen Instrumente oder Messdaten."
+    },
+    "ui-frame": {
+      "kind": "ui-part",
+      "label": "frame",
+      "file": "ui-frame.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        0,
+        0,
+        313,
+        318
+      ],
+      "sha256": "f27683ed611a6f3476f22ed1c744dbbe6599564464894f72105f39f1df8e7e70",
+      "kit": "shared-ui-frame",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-knob": {
+      "kind": "ui-part",
+      "label": "knob",
+      "file": "ui-knob.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        313,
+        0,
+        625,
+        318
+      ],
+      "sha256": "3a1e4a0659a8bd46d62b466df0bc2c9795e0bc3f222fce66dbb4b62bf4e1532b",
+      "kit": "shared-ui-controls",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-knob-socket": {
+      "kind": "ui-part",
+      "label": "knob-socket",
+      "file": "ui-knob-socket.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        625,
+        0,
+        940,
+        318
+      ],
+      "sha256": "6833d9d7f77218a7c777cf4ecb3a6f61fabcc928ab89ef8afdbf6f3071e36e59",
+      "kit": "shared-ui-controls",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-toggle": {
+      "kind": "ui-part",
+      "label": "toggle",
+      "file": "ui-toggle.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        940,
+        0,
+        1254,
+        318
+      ],
+      "sha256": "15522bed022b86101700c0b706356b24a5c5c8f796320a0440e0224272d7ccdf",
+      "kit": "shared-ui-controls",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-slider-track": {
+      "kind": "ui-part",
+      "label": "slider-track",
+      "file": "ui-slider-track.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        0,
+        318,
+        313,
+        602
+      ],
+      "sha256": "dc513139c7a9ac1f965b9ae4f8ecfd693792dac6899c374e2ec29362cc2cc444",
+      "kit": "shared-ui-controls",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-slider-handle": {
+      "kind": "ui-part",
+      "label": "slider-handle",
+      "file": "ui-slider-handle.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        313,
+        318,
+        625,
+        602
+      ],
+      "sha256": "7d10c43b346e047ee7dc0d9d5dfa78154cb56f72cf8e8b5bb31d00e4b5f9a5fe",
+      "kit": "shared-ui-controls",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-arrow-left": {
+      "kind": "ui-part",
+      "label": "arrow-left",
+      "file": "ui-arrow-left.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        625,
+        318,
+        940,
+        602
+      ],
+      "sha256": "6558dc81743a1f9d614390923b78261878f74ad6ba09e170f1504f721698546a",
+      "kit": "shared-ui-controls",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-arrow-right": {
+      "kind": "ui-part",
+      "label": "arrow-right",
+      "file": "ui-arrow-right.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        940,
+        318,
+        1254,
+        602
+      ],
+      "sha256": "3653a8a3c1b7a5e7c2ec1711af2514c359c42f9f327176202b4ebac635c02e83",
+      "kit": "shared-ui-controls",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-gauge-face": {
+      "kind": "ui-part",
+      "label": "gauge-face",
+      "file": "ui-gauge-face.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        0,
+        602,
+        313,
+        931
+      ],
+      "sha256": "38bd53113e55bc231fb5f032f8e780dfd9010d2666c59641950b77c86a030792",
+      "kit": "shared-ui-meter",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-gauge-needle": {
+      "kind": "ui-part",
+      "label": "gauge-needle",
+      "file": "ui-gauge-needle.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        313,
+        602,
+        625,
+        931
+      ],
+      "sha256": "7d9da984436213b291ee69a29a2136824d627392d094050f9898b258f8f17884",
+      "kit": "shared-ui-meter",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-bar-empty": {
+      "kind": "ui-part",
+      "label": "bar-empty",
+      "file": "ui-bar-empty.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        625,
+        602,
+        940,
+        931
+      ],
+      "sha256": "06701c7417a6bafa0692fe8f1842da9b725da52eae5a1bb3ca32d095d3e0ed77",
+      "kit": "shared-ui-meter",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-counter-token": {
+      "kind": "ui-part",
+      "label": "counter-token",
+      "file": "ui-counter-token.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        940,
+        602,
+        1254,
+        931
+      ],
+      "sha256": "71720c5068e4f8c22d3a97310147954dfc8ae8d030197415f2f815e13b819b78",
+      "kit": "shared-ui-meter",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-success-seal": {
+      "kind": "ui-part",
+      "label": "success-seal",
+      "file": "ui-success-seal.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        0,
+        931,
+        313,
+        1254
+      ],
+      "sha256": "741e1bb0899f47eba7627e2bcc643979e9888ba1c1317f894461e940a51c2295",
+      "kit": "shared-ui-feedback",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-error-seal": {
+      "kind": "ui-part",
+      "label": "error-seal",
+      "file": "ui-error-seal.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        313,
+        931,
+        625,
+        1254
+      ],
+      "sha256": "5a8429aee56fb5570420114dc7b310db219db3cd4083bf54ef4f7d7138284770",
+      "kit": "shared-ui-feedback",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-warning": {
+      "kind": "ui-part",
+      "label": "warning",
+      "file": "ui-warning.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        625,
+        931,
+        940,
+        1254
+      ],
+      "sha256": "904b059e8d9efb5a546e07b27101c7b6abaa6a09d927fb4cffafc6adf6fa59f6",
+      "kit": "shared-ui-feedback",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "ui-focus-corners": {
+      "kind": "ui-part",
+      "label": "focus-corners",
+      "file": "ui-focus-corners.webp",
+      "width": 256,
+      "height": 256,
+      "source": "fantasy_steampunk_ui_icon_atlas.png",
+      "sourceSha256": "04e8e0707430efc48f965ce4d9c817b962424c65a3c99b9b9fd2cb5b5e196ed1",
+      "sourceBox": [
+        940,
+        931,
+        1254,
+        1254
+      ],
+      "sha256": "3d1cc873efc57bcc23136fec2dca414a4931cc92c82ae27276fbef3916c350cd",
+      "kit": "shared-ui-feedback",
+      "status": "audited-static-part",
+      "note": "Grafischer Baustein; Zustand, Bedienung und Werte sind separat zu implementieren."
+    },
+    "lab-reserve-mineral-analysis": {
+      "kind": "reserve",
+      "label": "Mineralproben mit Lupe",
+      "file": "lab-reserve-mineral-analysis.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_clean_png_style_asset_sheet_on.png",
+      "sourceSha256": "f472eff8a486e408d5b30adb0480b25536fb7be9f1ab4134b019e4bcbb8db5bd",
+      "sourceBox": [
+        1150,
+        0,
+        1536,
+        257
+      ],
+      "sha256": "2c50451e6508eae36b191d0458ae0d5ae6354e9f9e91177e78a26cfc45593ccf",
+      "status": "reserve-only"
+    },
+    "lab-reserve-botanical-notebook": {
+      "kind": "reserve",
+      "label": "Botanisches Notizbuch",
+      "file": "lab-reserve-botanical-notebook.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_clean_png_style_asset_sheet_on.png",
+      "sourceSha256": "f472eff8a486e408d5b30adb0480b25536fb7be9f1ab4134b019e4bcbb8db5bd",
+      "sourceBox": [
+        0,
+        260,
+        398,
+        504
+      ],
+      "sha256": "f814407c6c56a52e70181aa8cbfdb7572a0bd0e0ad1c4c3e42f94129eb74b3f9",
+      "status": "reserve-only"
+    },
+    "lab-reserve-field-kit": {
+      "kind": "reserve",
+      "label": "Feldforschungsset",
+      "file": "lab-reserve-field-kit.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_clean_png_style_asset_sheet_on.png",
+      "sourceSha256": "f472eff8a486e408d5b30adb0480b25536fb7be9f1ab4134b019e4bcbb8db5bd",
+      "sourceBox": [
+        0,
+        509,
+        409,
+        765
+      ],
+      "sha256": "9d666ebd0094cbf3f72386f5ddb5675986859459729c177f52b14d89085e9eb4",
+      "status": "reserve-only"
+    },
+    "lab-reserve-storage-kit": {
+      "kind": "reserve",
+      "label": "Vorratskiste mit Proben",
+      "file": "lab-reserve-storage-kit.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_clean_png_style_asset_sheet_on.png",
+      "sourceSha256": "f472eff8a486e408d5b30adb0480b25536fb7be9f1ab4134b019e4bcbb8db5bd",
+      "sourceBox": [
+        425,
+        509,
+        787,
+        762
+      ],
+      "sha256": "c70ad92c9c64d99999f7dd37787a85ad74e24f5be27164a1f452d9847025505e",
+      "status": "reserve-only"
+    },
+    "lab-reserve-projection-model": {
+      "kind": "reserve",
+      "label": "Statischer Projektionsaufbau",
+      "file": "lab-reserve-projection-model.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_clean_png_style_asset_sheet_on.png",
+      "sourceSha256": "f472eff8a486e408d5b30adb0480b25536fb7be9f1ab4134b019e4bcbb8db5bd",
+      "sourceBox": [
+        799,
+        512,
+        1143,
+        761
+      ],
+      "sha256": "4a2ec806179eedf9d85d2b2f543b4ad2513ca03c9b6a9bbb1b3614a16fcdebfa",
+      "status": "reserve-only"
+    },
+    "lab-reserve-calibration-kit": {
+      "kind": "reserve",
+      "label": "Statisches Kalibriermotiv",
+      "file": "lab-reserve-calibration-kit.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_clean_png_style_asset_sheet_on.png",
+      "sourceSha256": "f472eff8a486e408d5b30adb0480b25536fb7be9f1ab4134b019e4bcbb8db5bd",
+      "sourceBox": [
+        1150,
+        509,
+        1536,
+        762
+      ],
+      "sha256": "04af4c47e8340e78e73f6bd1f6fa813ffa10d819500c1f88453fe3055bfc0bfc",
+      "status": "reserve-only"
+    },
+    "lab-reserve-tool-roll": {
+      "kind": "reserve",
+      "label": "Werkzeugrolle",
+      "file": "lab-reserve-tool-roll.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_clean_png_style_asset_sheet_on.png",
+      "sourceSha256": "f472eff8a486e408d5b30adb0480b25536fb7be9f1ab4134b019e4bcbb8db5bd",
+      "sourceBox": [
+        766,
+        770,
+        1152,
+        1024
+      ],
+      "sha256": "6d37fc8213460b77c07a41f748325e83bba8708359a1817fa3ace904982f84fb",
+      "status": "reserve-only"
+    },
+    "lab-reserve-electrical-coils": {
+      "kind": "reserve",
+      "label": "Spulenpaar mit Entladung",
+      "file": "lab-reserve-electrical-coils.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_photorealistic_digital_illustra.png",
+      "sourceSha256": "e67af3ee4bc73f54be54636ac5b7687b89632cf1909ce9576f17455bc6c74e80",
+      "sourceBox": [
+        286,
+        0,
+        583,
+        221
+      ],
+      "sha256": "c48320c1f9cbf93dec05eec18901af48444d9f6a656d8521ab039fbf6c5d84f9",
+      "status": "reserve-only"
+    },
+    "lab-reserve-microscope": {
+      "kind": "reserve",
+      "label": "Einzelmikroskop",
+      "file": "lab-reserve-microscope.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_photorealistic_digital_illustra.png",
+      "sourceSha256": "e67af3ee4bc73f54be54636ac5b7687b89632cf1909ce9576f17455bc6c74e80",
+      "sourceBox": [
+        1344,
+        0,
+        1536,
+        220
+      ],
+      "sha256": "9c749745cf2477d6e215d7fcd4d672ebcb80574ef46f75505acd1dc08f352c7e",
+      "status": "reserve-only"
+    },
+    "lab-reserve-test-tubes": {
+      "kind": "reserve",
+      "label": "Reagenzglasständer",
+      "file": "lab-reserve-test-tubes.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_photorealistic_digital_illustra.png",
+      "sourceSha256": "e67af3ee4bc73f54be54636ac5b7687b89632cf1909ce9576f17455bc6c74e80",
+      "sourceBox": [
+        0,
+        225,
+        282,
+        443
+      ],
+      "sha256": "3398066c9e2c363489ca521ba3c2a29db11a5d5670340180e5af6b77d696e665",
+      "status": "reserve-only"
+    },
+    "lab-reserve-drafting-tools": {
+      "kind": "reserve",
+      "label": "Zirkel und Dreieck",
+      "file": "lab-reserve-drafting-tools.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_photorealistic_digital_illustra.png",
+      "sourceSha256": "e67af3ee4bc73f54be54636ac5b7687b89632cf1909ce9576f17455bc6c74e80",
+      "sourceBox": [
+        547,
+        438,
+        765,
+        615
+      ],
+      "sha256": "e743f042d126a9ccd7d4735dbbabe065c523760db106bebe3622aec71b4e6e6c",
+      "status": "reserve-only"
+    },
+    "lab-reserve-specimen-jars": {
+      "kind": "reserve",
+      "label": "Probengefäße",
+      "file": "lab-reserve-specimen-jars.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_photorealistic_digital_illustra.png",
+      "sourceSha256": "e67af3ee4bc73f54be54636ac5b7687b89632cf1909ce9576f17455bc6c74e80",
+      "sourceBox": [
+        1065,
+        441,
+        1308,
+        616
+      ],
+      "sha256": "c13d5269098234eb5a03d2cbb627935f762f0feba6fc9b71e464673e9b57dd9e",
+      "status": "reserve-only"
+    },
+    "lab-reserve-plant-dome": {
+      "kind": "reserve",
+      "label": "Pflanzenglocke",
+      "file": "lab-reserve-plant-dome.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_photorealistic_digital_illustra.png",
+      "sourceSha256": "e67af3ee4bc73f54be54636ac5b7687b89632cf1909ce9576f17455bc6c74e80",
+      "sourceBox": [
+        330,
+        617,
+        520,
+        812
+      ],
+      "sha256": "64a807c6ddade9bfec4dc25313766fbe072bb026a0b305c1a4bc4022fd57b27c",
+      "status": "reserve-only"
+    },
+    "lab-reserve-lantern": {
+      "kind": "reserve",
+      "label": "Laterne",
+      "file": "lab-reserve-lantern.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_photorealistic_digital_illustra.png",
+      "sourceSha256": "e67af3ee4bc73f54be54636ac5b7687b89632cf1909ce9576f17455bc6c74e80",
+      "sourceBox": [
+        1125,
+        614,
+        1268,
+        815
+      ],
+      "sha256": "a17f49c2c59e934ab9027e540c3fd4058655717a19e20af56b5072e54b7ff895",
+      "status": "reserve-only"
+    },
+    "lab-reserve-prism": {
+      "kind": "reserve",
+      "label": "Prisma mit statischem Spektrum",
+      "file": "lab-reserve-prism.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_photorealistic_digital_illustra.png",
+      "sourceSha256": "e67af3ee4bc73f54be54636ac5b7687b89632cf1909ce9576f17455bc6c74e80",
+      "sourceBox": [
+        0,
+        814,
+        282,
+        1024
+      ],
+      "sha256": "dbdac8c3f56de4b0e9a62815316686ff5bcdbee0536f08849830e48caba5741d",
+      "status": "reserve-only"
+    },
+    "lab-reserve-orrery": {
+      "kind": "reserve",
+      "label": "Sphärenmodell",
+      "file": "lab-reserve-orrery.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_photorealistic_digital_illustra.png",
+      "sourceSha256": "e67af3ee4bc73f54be54636ac5b7687b89632cf1909ce9576f17455bc6c74e80",
+      "sourceBox": [
+        579,
+        814,
+        861,
+        1024
+      ],
+      "sha256": "d7e4e959f0611919023dfb17f04a5fe501d8e93e7bfa084886ccb1fa9cfa60a0",
+      "status": "reserve-only"
+    },
+    "lab-reserve-quill": {
+      "kind": "reserve",
+      "label": "Feder und Tinte",
+      "file": "lab-reserve-quill.webp",
+      "width": 320,
+      "height": 256,
+      "source": "a_highly_detailed_photorealistic_digital_illustra.png",
+      "sourceSha256": "e67af3ee4bc73f54be54636ac5b7687b89632cf1909ce9576f17455bc6c74e80",
+      "sourceBox": [
+        1148,
+        812,
+        1320,
+        1024
+      ],
+      "sha256": "dd6e7a0002e2501ab856d55c9921de5bb654b4ac81673197459dd29a2e0362ba",
+      "status": "reserve-only"
+    }
+  },
+  "sharedKits": {
+    "shared-arc-bench": {
+      "status": "audited-static-base",
+      "parts": [
+        "shared-arc-bench"
+      ]
+    },
+    "shared-mec-bench": {
+      "status": "audited-static-base",
+      "parts": [
+        "shared-mec-bench"
+      ]
+    },
+    "shared-ele-bench": {
+      "status": "audited-static-base",
+      "parts": [
+        "shared-ele-bench"
+      ]
+    },
+    "shared-opt-bench": {
+      "status": "audited-static-base",
+      "parts": [
+        "shared-opt-bench"
+      ]
+    },
+    "shared-alc-bench": {
+      "status": "missing",
+      "parts": []
+    },
+    "shared-the-bench": {
+      "status": "missing",
+      "parts": []
+    },
+    "shared-mat-bench": {
+      "status": "missing",
+      "parts": []
+    },
+    "shared-vit-bench": {
+      "status": "missing",
+      "parts": []
+    },
+    "shared-ui-controls": {
+      "status": "audited-static-parts",
+      "parts": [
+        "ui-knob",
+        "ui-knob-socket",
+        "ui-toggle",
+        "ui-slider-track",
+        "ui-slider-handle",
+        "ui-arrow-left",
+        "ui-arrow-right"
+      ]
+    },
+    "shared-ui-feedback": {
+      "status": "audited-static-parts",
+      "parts": [
+        "ui-success-seal",
+        "ui-error-seal",
+        "ui-warning",
+        "ui-focus-corners"
+      ]
+    },
+    "shared-ui-frame": {
+      "status": "audited-static-parts",
+      "parts": [
+        "ui-frame"
+      ]
+    },
+    "shared-ui-meter": {
+      "status": "audited-static-parts",
+      "parts": [
+        "ui-gauge-face",
+        "ui-gauge-needle",
+        "ui-bar-empty",
+        "ui-counter-token"
+      ]
+    }
+  },
+  "unassignedLessonKits": 123
+}

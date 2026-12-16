@@ -1,0 +1,16 @@
+[
+  {
+    "width": 385,
+    "registry_images": 53,
+    "atlas_decoded": 6,
+    "solved": 4,
+    "errors": []
+  },
+  {
+    "width": 1280,
+    "registry_images": 53,
+    "atlas_decoded": 6,
+    "solved": 4,
+    "errors": []
+  }
+]
