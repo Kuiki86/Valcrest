@@ -930,3 +930,12 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - **In der Geschichte (Autor):** Schleier als Probenbonus Heimlichkeit +Rang für die Weltdauer; endet mit dem nächsten Zauber oder einem Kampf. Trugzwilling und Sphärentrug erzählt der DM mit den Sinneskanälen der Engine, ohne materielle Wirkung, mit der Spoiler-Grenze.
 - **Nicht umgesetzt:** Unsichtbare Klinge (braucht Konstrukte); Bewegen, Sprechen und Sinnesrelay der Doppelgänger (Rang II–IV der Engine) im Rasterkampf ohne Wirkung.
 - Tests: `personal-combat.contract.cjs` (Tabellen, Doppelgänger fängt Angriff, eigene zuerst, Ablauf; Schleier ab Rang II, Fernkampf unmöglich, Nahkampf mit Nachteil, endet beim eigenen Angriff; Sphärentrug-Fläche, Gegner betreten sie nicht, Innenstehende frei, Ablauf), `story-spells.contract.cjs`, `lesson-order.contract.cjs`, Browsertest (Schleier über das Kampfmenü).
+
+## 72 · Spellcraft-Familie 8: Zeitstasis (16.12.2026, gemeinsam mit dem Autor geklärt, 23:10)
+
+- **Zugang:** Zeitstasis ist die Fusion der nativen Chronomantie-Kerne Zeitriss und Zeitschleife; sie entsteht über Discovery (Chronomantie behält ihren eigenen Zugang, kein neuer Kern).
+- **Aus der Engine:** Reichweite Rang+2 Felder in Sicht; nicht gegen Elite, Bosse oder geschützte Ziele (im Spiel: Kontrollschutz); jeder Gegner höchstens einmal pro Kampf in Stase (ein widerstandener Versuch zählt nicht); eine Stase des Helden zugleich; das Ziel setzt 1 Zug aus, ab Rang III 2 Züge; in Stase kein Handeln, keine Bewegung (auch kein Wegstoßen), kein Schaden; körperliche Zustände pausieren, magische laufen weiter.
+- **Vom Autor festgelegt:** Widerstand W20 + Gegnerstufe gegen 10 + Rang + Intelligenz-Modifikator des Helden. Das Mana wird auch bei Widerstand verbraucht.
+- **Selbst festgelegt (Zuordnung):** Als magische Zustände laufen Verflucht, Markiert, Verängstigt und Wahnsinn weiter; alle anderen pausieren.
+- Außerhalb des Kampfes erzählerisch wie Entscheidung 69.
+- Tests: `personal-combat.contract.cjs` (Tabelle gegen die Engine, Elite/Kontrollschutz, Widerstand an der SG-Grenze, Kosten, ausgesetzte Züge, kein Schaden, pausierter Brand, Dauer Rang III, einmal pro Kampf), `native-rediscovery.contract.mjs` (Zeitriss + Zeitschleife → Zeitstasis), `story-spells.contract.cjs`, Browsertest.

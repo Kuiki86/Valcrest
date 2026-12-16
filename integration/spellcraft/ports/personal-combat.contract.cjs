@@ -433,3 +433,22 @@ test('Sphärentrug: square of the engine side toward the target; enemies outside
  A.equal(sc0.inside.includes(inner.id),new Set(sc0.cells).has(g.gk(inner.x,inner.y)),'enemies standing inside are recorded as free');A.equal(g.spellcraftSceneAvoid?.(inner,inner.x,inner.y)??false,false);
  for(let i=0;i<5;i++)g.heroTurnStart();A.equal(c.scScene,undefined);
 });
+// Decision 72: Zeitstasis.
+const temporal=require('../valcrest_spellcraft_work/temporal_engine');
+function stasisSetup(rank=1,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
+ s.spellcraft={revision:0,personal:{D1:entry(temporal.STASIS,rank,'stasis')}};hero.mana=99;
+ for(const e of c.en){e.hp=e.max=40;e.atk=99;e.dmg=[2,1];e.db=0;e.ranged=false}c.target=c.en[0].id;return {g,c,s,hero}}
+test('Zeitstasis: engine table, eligibility, resistance with INT, skipped turns, no damage, once per enemy',()=>{
+ {const {g}=stasisSetup();const T=g.window.ValcrestSpellcraftCombat.stasis;A.equal(T.fusion,temporal.STASIS);A.deepEqual(T.ranks.map(x=>({...x})),[{turns:1,range:3},{turns:1,range:4},{turns:2,range:5},{turns:2,range:6}]);
+  A.deepEqual([...g.window.ValcrestSpellcraftCombat.quotes[temporal.STASIS]],[1,2,3,4].map(r=>fusion.quote(temporal.STASIS,50,r,{master:false})));}
+ const {g,c,hero}=stasisSetup(3,[{name:'Wache',level:2,tier:'normal'},{name:'Veteranin',level:2,tier:'elite'}]),[e,v]=c.en;adjacent(g,c,e);
+ c.target=v.id;adjacent(g,c,v);A.equal(g.spellcraftPersonalCast('D1'),false,'elite excluded');A.equal(hero.mana,99);
+ c.target=e.id;e.cprot=1;A.equal(g.spellcraftPersonalCast('D1'),false,'control protection');e.cprot=0;
+ const dc=10+3+Math.floor((g.rc11EffectiveStat(hero,'INT')-10)/2);roll(g,dc-e.L);A.equal(g.spellcraftPersonalCast('D1'),true);A.equal(e.scStasis,undefined,'resisted at the DC');
+ A.equal(hero.mana,99-fusion.quote(temporal.STASIS,50,3,{master:false}));
+ roll(g,1);A.equal(g.spellcraftPersonalCast('D1'),true,'a resisted target may be tried again');A.deepEqual({...e.scStasis,discoveryId:undefined},{remaining:2,discoveryId:undefined});
+ const hp=e.hp;g.hitEnemy(e,10,'feuer',{src:'Test'});A.equal(e.hp,hp,'no damage in stasis');
+ v.x=-9;v.y=-9;v.hp=0;const hh=hero.hp;e.cond.burning=2;g.math.random=()=>.99;g.enemyTurn();A.equal(hero.hp,hh,'skipped turn');A.equal(e.hp,hp,'physical damage over time paused');A.equal(e.scStasis.remaining,1);
+ g.enemyTurn();A.equal(e.scStasis,undefined,'free after 2 turns (rank III)');
+ A.equal(g.spellcraftPersonalCast('D1'),false,'only once per combat and enemy');
+});
