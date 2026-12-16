@@ -126,9 +126,16 @@ try:
         page.locator('[data-a="formAttack"]').click()
         page.wait_for_function("C().en[0].hp<"+str(hp0))
         page.evaluate("()=>{Math.random=window.__rnd}")
+        # Family 5 (decision 67): Sphärensensorik via the menu; the veil chip shows type and level.
+        page.evaluate("()=>{Math.random=window.__rnd||Math.random;S.spellcraft.personal['lesson-ERK-02']={schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-02',name:'Sphärensensorik',family:'sensor',rank:1};startCombat([{name:'Schemen',level:1,tier:'normal'}]);const c=C();for(const e of c.en){e.hp=e.max=999;e.atk=-99;e.dmg=[0,1];e.db=0;e.ranged=false;e.veil={type:'geist',level:3};}H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="personalCast"][data-v="lesson-ERK-02"]').click()
+        page.wait_for_function("!!C().spellcraftSensor&&!U.busy&&!U.play")
+        expect(page.locator('.chip',has_text='Schleier: Geisterhaftes Stufe 3').first).to_be_visible()
+        page.evaluate("()=>{U.view='spells';render();}")
+        expect(page.locator('.card').filter(has_text='Spellcraft-Zauber')).to_contain_text('Sensorradius: Gegner und Schleier')
         assert not errors,errors
         context.close();browser.close()
-        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack ('+engine+')')
+        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)

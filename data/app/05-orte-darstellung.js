@@ -252,7 +252,7 @@ const PROF_SCHOOLS={
  verz:['Verzauberung','geist',['verwirrung','012']],
  nekro:['Nekromantie','verboten',['todesgriff']],
  beschw:['Beschwörung','verboten',['rattenschwarm']],
- erk:['Erkenntnis','geist',['jaegermal']],
+ erk:['Erkenntnis','geist',['jaegermal','ERK-01','ERK-02','ERK-03']],
  verw:['Verwandlung','bann',['steinhaut']],
  licht:['Lichtmagie','natur',['segensklinge','heiligeslicht','019']],
  runen:['Runenmagie','bann',['runenwall']],
@@ -266,16 +266,18 @@ const PROF_SCHOOLS={
 const canProfLesson=()=>(S.rep.Akademie||0)>=PROF_REP&&S.loc==='arkanum'&&lessonHours()&&(S.flags.lessons||0)<2&&!S.combat&&!U.busy;
 // Decision 61: Spellcraft cores join a school's lessons once their family runs
 // in the native combat; they are learned as personal Spellcraft spells.
-const PROF_SPELLCRAFT={'012':{name:'Arkane Stärkung',family:'strengthening'},'019':{name:'Segen der Vitalität',family:'vitality'},'G-023':{name:'Gestaltwandlung',family:'transformation'}};
+const PROF_SPELLCRAFT={'012':{name:'Arkane Stärkung',family:'strengthening'},'019':{name:'Segen der Vitalität',family:'vitality'},'G-023':{name:'Gestaltwandlung',family:'transformation'},'ERK-01':{name:'Arkane Analyse',family:'analysis'},'ERK-02':{name:'Sphärensensorik',family:'sensor'},'ERK-03':{name:'Sphärenortung',family:'tracking'}};
+// Decision 67: core data (mana, engine requirements) of every live Spellcraft core.
+const spellcraftCoreInfo=c=>{const E=globalThis.ValcrestSpellcraftCombat;if(!E)return null;const f=[E.strengthening,E.vitality,E.transformation].find(x=>x?.core===c);return f?{mana:f.coreMana,requirements:f.requirements??[]}:E.insight?.cores?.[c]??null};
 // Decision 65: a Spellcraft core with engine requirements (Gestaltwandlung:
 // Tiergeist III, Steinhaut II) is taught or sold only once the native cores
 // reach that mastery (native-mastery-min-1, decision 58).
-const spellcraftCoreReady=c=>{const E=globalThis.ValcrestSpellcraftCombat,f=[E?.strengthening,E?.vitality,E?.transformation].find(x=>x?.core===c);return(f?.requirements??[]).every(([k,n])=>H().cores.includes(k)&&Math.max(1,coreRank(k))>=n)};
+const spellcraftCoreReady=c=>(spellcraftCoreInfo(c)?.requirements??[]).every(([k,n])=>(H().cores.includes(k)||(PROF_SPELLCRAFT[k]&&profKnows(k)))&&Math.max(1,coreRank(k))>=n);
 // Decision 62 (author 16.12.2026, 13:08): Spellcraft cores are occasionally
 // for sale in the Arkanum. Only cores of families that run in combat; each
 // is offered on about one day in three, fixed per run and day (no reroll by
 // reloading); price like a native core (mana × 1250, doubled for non-novices).
-const spellcraftCoreMana=c=>{const E=globalThis.ValcrestSpellcraftCombat;const f=[E?.strengthening,E?.vitality,E?.transformation].find(x=>x?.core===c);return f?f.coreMana:null};
+const spellcraftCoreMana=c=>spellcraftCoreInfo(c)?.mana??null;
 const spellcraftCorePrice=c=>spellcraftCoreMana(c)*1250*(H().origin==='novize'?1:2);
 function spellcraftCoreOffers(){if(!S?.persist?.run_id||!globalThis.ValcrestSpellcraftCombat)return[];
  return Object.keys(PROF_SPELLCRAFT).filter(c=>!profKnows(c)&&spellcraftCoreReady(c)&&Number.isSafeInteger(spellcraftCoreMana(c))&&[...(S.persist.run_id+':'+S.day+':'+c)].reduce((h,ch)=>(h*31+ch.charCodeAt(0))>>>0,7)%3===0)}

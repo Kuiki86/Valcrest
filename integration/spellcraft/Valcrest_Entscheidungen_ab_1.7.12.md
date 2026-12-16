@@ -888,3 +888,12 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
   - **Sphärensensorik (ERK-02):** im Kampf alle Gegner im Sensorradius samt Schleiern sichtbar. **Sphärenortung (ERK-03):** nur in der Geschichte, Richtung zu einem bekannten Ort oder einer bekannten Person, spoilerfrei.
   - *Noch umzusetzen.*
 - **Gemeinschaft des Lebens:** bleibt gesperrt, bis Begleiter eigene Lebenspunkte haben.
+
+## 67 · Spellcraft-Familie 5, Teil 1: Erkenntnis im Kampf (16.12.2026, nach Entscheidung 66)
+
+- **Kerne:** Meisterin Liora Vane (Erkenntnis, Forschungsentwurf) lehrt nach dem Jägermal Arkane Analyse (ERK-01), Sphärensensorik (ERK-02, verlangt Arkane Analyse) und Sphärenortung (ERK-03, verlangt Sphärensensorik II); Voraussetzungen und Preise aus der Engine, Laden wie Entscheidung 62. Spellcraft-Kerne als Voraussetzung zählen über den persönlichen Eintrag und ihre Kern-Erfahrung.
+- **Im Kampf (Vorgabe 66):** Spektralanalyse, Struktursicht, Vitalanalyse, Illusionsanalyse (ein Ziel direkt nebenan in Sicht) sowie Blick durch den Schleier, Lebenssinn und Sphärenradar (Rang+1 nächste Gegner in 2+Rang Feldern Sicht) aus `fusion_rules.insightLimits`. Die Ergebnisse stehen im Kampflog; erkannte Schleier zeigen Art und Stufe am Gegner. Sphärensensorik: Sensorradius und Dauer aus `perception_engine.rules`, deckt in jedem Heldenzug die Schleier aller Gegner im Radius auf. Ein Zauber ohne gültiges Ziel kostet nichts.
+- „Trugbilder“ als eigene Gegnerart gibt es im nativen Kampf nicht; die Illusionszauber zeigen den Schleier.
+- **Noch nicht im Kampf wirkbar (Teil 2, Geschichte):** Arkane Analyse, Sphärenortung, Entschlüsselung, Sphärenmikroskopie, Hextech-Sensorik, Sphärenblick, Ruf des Lebens. Sie stehen im Zauberbuch mit „außerhalb des Kampfes“.
+- Nebenbei korrigiert: Das Zauberbuch beschreibt jede Familie richtig (vorher hießen Standhaftigkeit und Licht „Segen mit Bastion“, die Gestaltwandlung „Verstärkung nach Wahl“) und zeigt den Rang aus der Kern-Erfahrung.
+- Tests: `personal-combat.contract.cjs` (Tabellen gegen die Engine, Einzelziel mit Reichweite und echten Werten, Flächenziele exakt nach Reichweite/Zielzahl, Sensorik mit Rang aus Kern-Erfahrung und Dauer, Zauberbuch), `lesson-order.contract.cjs` (Reihenfolge und Voraussetzungskette), `native-rediscovery.contract.mjs` (Arkane Analyse + Heiliges Licht → Spektralanalyse), Browsertest (Sensorik über das Menü, Schleier-Chip, Zauberbuch).
