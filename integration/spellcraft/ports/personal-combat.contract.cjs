@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','PATHS','SUBAB','subName','rc11DuelCounter'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -270,4 +270,17 @@ test('Schattenpelz: only the first enemy attack of each enemy turn has disadvant
  const log=c.log.length;g.enemyTurn();
  A.equal(c.log.slice(log).filter(l=>/Schattenpelz/.test(typeof l==='string'?l:l.t??JSON.stringify(l))).length,1);
  const log2=c.log.length;g.enemyTurn();A.equal(c.log.slice(log2).filter(l=>/Schattenpelz/.test(typeof l==='string'?l:l.t??JSON.stringify(l))).length,1,'again next enemy turn');
+});
+// Decision 66: pure stances stay usable in animal form; weapon counters do not fire.
+test('animal form: stances allowed, other origin abilities blocked; Riposte strikes with the form dice',()=>{
+ const {g,c,hero}=formSetup('G-023','transformation',30);g.spellcraftPersonalCast('D1','wolf');
+ const find=id=>{for(const [o,paths] of Object.entries(g.PATHS))for(const [pi,p] of paths.entries())for(const [si,sub] of (p[1]||[]).entries())if(g.SUBAB[sub[0]]?.[2]===id)return [o,pi,si];return null};
+ for(const [id,allowed] of [['schildwall',true],['kampfrausch',true],['baerengeist',true],['banner',true],['riposte',true],['gottschlag',false],['inferno',false],['hinrichtung',false]]){
+  const f=find(id);if(!f)continue;hero.origin=f[0];hero.path=f[1];hero.sub=f[2];
+  A.equal(g.SUBAB[g.subName()][2],id);A.equal(g.spellcraftFormBlocks('ability'),!allowed,id);
+ }
+ A.equal(g.rc11DuelCounter(c.en[0],true),false,'no weapon counter in animal form');
+ const e=c.en[0];adjacent(g,c,e);e.ranged=false;e.atk=-99;e.hp=999;c.counter=2;
+ const sm=Math.max(Math.floor((g.rc11EffectiveStat(hero,'GES')-10)/2),Math.floor((g.rc11EffectiveStat(hero,'STR')-10)/2));
+ g.enemyTurn();const d=999-e.hp;A.ok(d>=2+sm&&d<=12+sm,'Riposte as wolf: 2W6+'+sm+', got '+d);
 });
