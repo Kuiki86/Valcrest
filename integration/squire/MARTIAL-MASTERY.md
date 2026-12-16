@@ -1,3 +1,2 @@
-# MARTIAL-01
-Reuse H().mast, mastXP, wclass. VC_MASTERY item mastery remains separate. Only alternative native XP intent when existing handler has not awarded XP; no duplicate progression.
-Isolated draft planner, no live changes. Host must resolve canonical actor, item, authorization, event, revision and atomic receipt. No new save schema or base cores. Actual host adapter, integration and balancing remain open.
+# MARTIAL-01 – Waffenmeisterschaft
+H().mast, mastXP, wclass, wmPts and native WMT ranks remain the sole class progression. Existing item-level VC_MASTERY is distinct and untouched. Canonical owner, weapon, committed manual root action and event required; hit/miss and approved training supported. Root-action identity enables host deduplication for multi-shot, reaction and secondary effects. Never call mastXP when the regular attack already awards XP. No new XP amount, threshold, progression system or persistent state; the host must verify and deduplicate by root action AND canonical actor and commit the existing progression and receipt atomically. No production installation.
