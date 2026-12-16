@@ -4,6 +4,7 @@ on:
     paths:
       - 'integration/squire/practical-exams.mjs'
       - 'integration/squire/practical-exams.test.mjs'
+      - 'integration/squire/practical-exams-preview.*'
       - 'integration/squire/wild-martial-lessons.json'
       - '.github/workflows/squire-practical-exams.yml'
 permissions:
@@ -18,3 +19,4 @@ jobs:
         with:
           node-version: '24'
       - run: node integration/squire/practical-exams.test.mjs
+      - run: node integration/squire/practical-exams-preview.test.mjs
