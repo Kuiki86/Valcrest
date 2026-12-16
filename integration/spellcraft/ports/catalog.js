@@ -56,7 +56,21 @@ const entries=raw.map(p=>{
   costs:p.cores?{formula:'quote',manaRoles:p.cores.map(k=>sc.inspect(k).mana)}:{baseMana:base.mana??null},
   maxRank,visual:visuals.profile(p.id),modules:old?.modules??[],draft:null};
  const nativeProfile=require('./native-standard').describe(row);
- if(nativeProfile)row.nativeProfile=nativeProfile;
+ if(nativeProfile){
+  row.nativeProfile=nativeProfile;
+  // Decision 58: the 35 original native cores get a typed profile from their
+  // existing game data. Executor is the existing native cast (spellStats,
+  // payCost, cast) via native-standard.js, exactly as for the classic element
+  // fusions. Personal grants stay previewOnly (no rank mapping).
+  const op={capabilityId:'native_standard',operationId:nativeProfile.operationId,targetId:nativeProfile.target,parameterProfileId:p.id};
+  if(row.native.element)op.elementId=row.native.element;
+  const operations=[op];
+  if(row.native.condition)operations.push({capabilityId:'status_source_engine',operationId:'apply',statusId:row.native.condition,parameterProfileId:p.id,targetId:nativeProfile.target});
+  row.draft={coreRoles:[],profile:{trigger:nativeProfile.trigger,target:nativeProfile.target,operations,contexts:[...nativeProfile.contexts]}};
+  supported.set(p.id,{...p,family:'native-standard',native:structuredClone(row.native)});
+  modules.add('native_standard');
+  return row;
+ }
  const spec=require('./specialist').describe(p.id);
  if(spec){
   if(!old?.observedCalls||route!==({cast:'central_cast',begin:'world_ritual_begin',prepare:'prepared_reaction'})[spec.trigger])

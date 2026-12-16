@@ -10,7 +10,8 @@ const policy='26a.3';
 function requirements(effectId){
  const p=catalog.operation(effectId);
  const entry=catalog.spellSnapshot().entries.find(e=>e.id===effectId);
- ok(p&&!p.specialist?.previewOnly&&entry?.draft,'UNKNOWN_SCENARIO_REQUIREMENTS');
+ // Native cores (decision 58) have no spellcraft scenario matrix; they run the original cast.
+ ok(p&&!p.specialist?.previewOnly&&p.family!=='native-standard'&&entry?.draft,'UNKNOWN_SCENARIO_REQUIREMENTS');
  const damage=!!p.elements,shield=p.family==='elementShield',group=!!p.form||p.family==='vitality'||entry.draft.profile.target==='subjects',gear=p.effect==='corrosion',structure=require('./extended').material(p);
  ok(require('./extended').describe(p)||structure||damage||shield||group||gear||p.family==='insight'||p.family==='boost','UNREVIEWED_FAMILY');
  ok(!damage||typeof p.element==='string'&&[null,'burning','feared','blinded','stunned','slowed','poisoned','bleeding'].includes(p.condition),'UNREVIEWED_STATUS');

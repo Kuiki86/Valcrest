@@ -16,7 +16,7 @@ assert os.environ.get('ARCANE_RESEARCH_SHA'),'ARCANE_RESEARCH_SHA required'
 bundle=host/'data/spellcraft-workshop-runtime.mjs'
 subprocess.check_call(['node',str(ports/'build-workshop-browser.cjs'),str(bundle)])
 source=r"""
-const g=require(process.argv[1]).load(['newGame','persistInit','lkey','SUBJ']);
+const g=require(process.argv[1]).load(['newGame','persistInit','lkey','SUBJ','CORES']);
 g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
 g.persistInit();const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;
 s.present=[g.SUBJ.bann[1]];g.U().slot=1;s.spellcraft={revision:0,progress:{coreMastery:{'002':1}}};
@@ -24,7 +24,7 @@ s.hero.mats.tinte=4;
 if(s.discovery!==undefined)throw Error('FIXTURE_HAS_DISCOVERY');
 s.log.push({who:'dm',text:'Magister Hale erwartet dich in der Werkstatt.'});
 const L=require(process.argv[2]).loadLessonContent().lessons;
-console.log(JSON.stringify({save:s,key:g.lkey(1),lesson:L['ARC-011'].name}));
+console.log(JSON.stringify({save:s,key:g.lkey(1),lesson:L['ARC-011'].name,known:['Wächterrune',...s.hero.cores.map(c=>g.CORES[c].n)]}));
 """
 fixture=json.loads(subprocess.check_output(['node','-e',source,str(host/'tests/helpers/host.cjs'),str(ports/'arcane-reference-content.cjs')]))
 class Quiet(SimpleHTTPRequestHandler):
@@ -65,7 +65,8 @@ try:
             if confirm.count()==0: break
             before=page.evaluate("()=>S.persist.revision")
             labels=panel.get_by_label('Antwort').first.locator('option').all_inner_texts()
-            assert all('„' not in x or '„Wächterrune“' in x for x in labels),labels
+            import re
+            assert all(n in fixture['known'] for x in labels for n in re.findall('„([^“]+)“',x)),labels
             confirm.first.click()
             page.wait_for_function(f"S.persist.revision>{before}")
             expect(panel.get_by_role('status')).to_have_text('Aktueller Spielstand geladen.')

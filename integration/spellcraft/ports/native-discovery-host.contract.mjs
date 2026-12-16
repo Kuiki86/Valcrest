@@ -23,13 +23,14 @@ for(const n of ['mechanica','electrica','optica','alchemica','thermica','materia
 const modelFor=id=>models.find(m=>m.ids.includes(id)),corvin='npc_magister-corvin-hale';
 const entries=new Map(c.spellSnapshot().entries.map(e=>[e.id,e]));
 
-function setup({known=['002']}={}){
+function setup({known=['002'],starter=true}={}){
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
  const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','spellcraftOpenLedgerSandbox','SUBJ','saveOriginal:save','flush','loadSave'],{storage});
  g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;
  const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
  s.hero.mana=60;Object.assign(s.hero.mats,{staub:9,erz:9,teile:9,ess_feuer:9,ess_frost:9,ess_blitz:9,tinte:9});
  s.spellcraft={revision:0,progress:{coreMastery:Object.fromEntries(known.map(k=>[k,1]))}};
+ if(!starter){s.hero.cores=[];s.spells=[];}
  g.saveOriginal();
  A.equal(s.discovery,undefined);
  const p=g.spellcraftNativeWorkshopPorts(),game={...p.game,save:g.saveOriginal};
@@ -121,12 +122,24 @@ test('replay, stale save, locked stages and no spoilers',async()=>{
   await A.rejects(host.execute(cmd(s,type,'D-2')),/LOCAL_DISCOVERY_ACTION_DISABLED|COMMAND/);
  A.equal(JSON.stringify(s),snap);
  const names=JSON.stringify((await host.readScreen()).records[0].questions);
- for(const e of entries.values())if(e.draft&&e.id!=='002'&&typeof e.name==='string'&&e.name!==entries.get('002').name)A.equal(names.includes('„'+e.name+'“'),false,'spoiler '+e.id);
+ const knownIds=new Set(['002',...s.hero.cores]),knownNames=new Set([...knownIds].map(id=>entries.get(id).name));
+ for(const e of entries.values())if(e.draft&&!knownIds.has(e.id)&&typeof e.name==='string'&&!knownNames.has(e.name))A.equal(names.includes('„'+e.name+'“'),false,'spoiler '+e.id);
  A.equal(s.spellcraft.experimental,undefined);
 });
 
-test('a hero without a known executable spell gets no building blocks (honest gap)',async()=>{
+test('decision 58: a new hero gets building blocks from the starter cores',async()=>{
  const {s,host}=setup({known:[]});
+ A.ok(s.hero.cores.length>0);
+ await host.execute(cmd(s,'create','D-4',{draft}));
+ const r=(await host.readScreen()).records[0];
+ for(const f of ['trigger','target','operations','contexts'])A.ok(r.questions.find(q=>q.field===f).choices.length>0,f);
+ // Only the hero's own cores appear by name.
+ const known=new Set(s.hero.cores.map(id=>entries.get(id).name));
+ for(const m of JSON.stringify(r.questions).matchAll(/„([^“]+)“/g))A.ok(known.has(m[1]),m[1]);
+});
+
+test('a hero without any known executable spell gets no building blocks (honest gap)',async()=>{
+ const {s,host}=setup({known:[],starter:false});
  await host.execute(cmd(s,'create','D-3',{draft}));
  const r=(await host.readScreen()).records[0];
  A.ok(r.questions.find(q=>q.field==='primarySchoolId').choices.length>0);

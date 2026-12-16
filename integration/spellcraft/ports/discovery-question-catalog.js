@@ -12,7 +12,9 @@ const MAX_ROWS=8,MAX_CHOICES=128,MAX_LABEL=180;
 // Countermeasures: operations of existing spells whose engine effect is to
 // suppress, block, dispel or resist another effect.
 const COUNTER_OPERATIONS=Object.freeze(['dispel','counter','nullzone','ward','seal','banWard','breakCurse','sealBreak',
- 'barrier','elementShield','silence','status-resistance','fear-resistance']);
+ 'barrier','elementShield','silence','status-resistance','fear-resistance',
+ // Native protective cores (decision 58): shield and deflection.
+ 'shield','deflect']);
 const TRIGGER_LABEL=Object.freeze({cast:'Beim Wirken',prepare:'Vorbereitet als Reaktion',begin:'Als Ritual begonnen'});
 const CONTEXT_LABEL=Object.freeze({combat:'Im Kampf',world:'In der Welt'});
 const quote=n=>'„'+n+'“';

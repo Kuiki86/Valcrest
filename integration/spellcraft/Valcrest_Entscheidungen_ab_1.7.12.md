@@ -791,3 +791,14 @@ Vom Autor freigegeben (16.12.2026, 08:14/08:16): Variante **B** – freies Studi
 - **Offene Gates (ehrlich):** „Forschungsabschlüsse prüfen“ und alle späteren Stufen bleiben gesperrt. Der Forschungsabschluss verlangt `registry.complete`, der Katalog ist unvollständig (35 ungetypte Einträge). Balancing, Simulation, Review, Vorschlagsversand und persönliche Freischaltung brauchen Host-Nachweise, die lokal nicht existieren. Ein Held ohne bekannten ausführbaren Zauber (z. B. Startkerne, alle ungetypt) erhält außer der Schule keine Bausteine.
 - Tests: `native-discovery-host.contract.mjs` (Paket gegen echtes Spiel: Ablauf, Auftrag ARC-011 zu Wächterrune, Werkstattlauf mit Kosten und Forschungs-XP, Replay, veralteter Stand, gesperrte Stufen, keine Spoiler, Lücke ohne bekannten Zauber) und `native-discovery-browser.contract.py` (echter mobiler Spieltest bis zur Werkstattkarte und Neuladen).
 
+## 58 · Alte Kernzauber überführt, Unterricht beginnt mit dem einfachsten Kern (16.12.2026, Freigabe des Autors)
+
+Vom Autor freigegeben (16.12.2026, 09:22/09:29): die alten Zauber überführen; im Unterricht zuerst ein einfacher Kern; Unterrichtsdauer unverändert.
+
+- **Überführung:** Die 35 ursprünglichen Spielkerne (Funke, Frostsplitter, Arkanschild …) erhalten ein getyptes Katalogprofil, abgeleitet ausschließlich aus ihren Spieldaten (native-standard.js: Art, Ziel, Element, Zustand; beim Wirken; Kampf). Ausführer ist der bestehende native Zauberweg (spellStats, payCost, cast) – wie bei den 10 klassischen Element-Fusionen. Keine neuen Werte, keine Balanceänderung. Katalog: 207/207 getypt.
+- **Unverändert gesperrt:** Die Spellcraft-Laufzeit und die Szenariomatrix führen diese Kerne nicht aus (UNSUPPORTED_OPERATION / UNKNOWN_SCENARIO_REQUIREMENTS bleiben geprüft). Persönliche Freigaben bleiben previewOnly ohne Rangabbildung (Entscheidung 45). Der Katalog bleibt `complete:false`, bis Rangabbildung und Ausführungsnachweis über den echten Host vorliegen. Damit bleibt auch der Discovery-Forschungsabschluss gesperrt.
+- **Folge für Discovery:** Ein neuer Held erhält Bausteine aus seinen Startkernen (Entscheidung 57, Weg 1). Schutz- und Ablenkungskerne (shield, deflect) zählen als Gegenmaßnahmen.
+- **Unterricht:** Jedes Fach lehrt zuerst den einfachsten Kern (geringste Manakosten laut Spieldaten, bei Gleichstand bisherige Reihenfolge). Elementarmagie: Klingensturm, Hexblitz, Sturmruf, Feuerball. Natur: Tiergeist, Heiliges Licht, Dornen. Verbotene Künste: Blutpakt, Todesgriff, Leerenblick. Übrige Fächer unverändert. Dauer unverändert (3 erfolgreiche Stunden à 2 Spielstunden).
+- **Offen (Autorentscheidung ausstehend):** Zusatzunterricht bei Professoren ab Akademie-Ruf für die übrigen Schulen (Schwelle, Zuordnung Runenmagie).
+- Tests: Zähltests auf 207 getypt aktualisiert, native Kerne weiterhin von Laufzeit und Szenarien abgewiesen; `lesson-order.contract.cjs` (echter Unterrichtscode); Discovery-Verträge um Startkerne erweitert.
+
