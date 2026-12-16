@@ -999,10 +999,41 @@ function bookView(){const h=H(),b=U.book||{};const g=bodyG(),a=wornArmor();const
  <section class="bchap"><h2>Epilog: Weggefährten und Feinde</h2>${npcs.map(([n,v])=>`<p><b>${esc(n)}</b> – ${esc(v.role||'')} (${stageOf(v)})</p>`).join('')||'<p class="mute">Noch niemand, der in Erinnerung bleibt.</p>'}${(S.memory||[]).length?`<h3>Was man sich erzählt</h3>${S.memory.slice(-8).map(m=>`<p class="small">${esc(m)}</p>`).join('')}`:''}<p class="bend">~ Ende dieses Bandes ~</p></section></article>`}
 
 
-/* Liber Disciplinae – first native vertical slice. Practice only, no save mutation. */
+/* Liber Disciplinae – native study and optional, non-entitling practice completion. */
 let squirePracticeSession=null;
 function squirePracticeAllowed(){
- return !!S?.hero&&U.screen==='game'&&!U.busy&&!S.pending&&!S.combat&&!S.talk&&!S.rc11Narrative?.vision&&S.loc==='kronhuegel'&&H().origin==='knappe'&&!S.lanze?.feld&&!spellcraftReviewPaused();
+ return !!S?.hero&&U.screen==='game'&&!U.busy&&!U.play&&!U.saveConflict&&!S.persistPending&&!S.suspendedCombat&&!S.pending&&!S.combat&&!S.talk&&!S.rc11Narrative?.vision&&S.loc==='kronhuegel'&&H().origin==='knappe'&&!S.lanze?.feld&&!spellcraftReviewPaused();
+}
+// The existing save-scoped knowledge registry is used only as learning evidence.
+ // A prefixed practice marker is NOT a weapon rank, skill XP or entitlement.
+const SQUIRE_PRACTICE_RULE=Object.freeze([Object.freeze({kind:'mastery',field:'knowledgeId',when:Object.freeze({context:'squire-practice-v1'})})]);
+function squirePracticeKey(id){return 'squire:practice:v1:'+id;}
+function squirePracticeKnown(id){return rc11Known('mastery',squirePracticeKey(id));}
+function squirePracticeRecord(q){
+ const fail=msg=>{q.feedback=msg;return false;};
+ if(!squirePracticeAllowed()||q!==squirePracticeSession||q.owner!==S||q.slot!==(U.slot||1)||!persistValid(S)||q.run!==S.persist.run_id||q.revision!==S.persist.revision)return fail('Spielstand hat sich geändert. Öffne die Lehrwerkstatt erneut.');
+ if(!q.engine.ids.includes(q.lesson)||!q.lessons.some(l=>l.id===q.lesson&&l.section==='practice'))return fail('Keine auswertbare Prüfung.');
+ const verdict=q.engine.evaluate(q.lesson,q.seed,q.answer);
+ if(verdict.ok!==true||verdict.passed!==true)return fail('Nur bestandene Übungen können vermerkt werden.');
+ const key=squirePracticeKey(q.lesson),rc=globalThis.VC_RC11;
+ if(!rc?.knowledgeTransition||!rc?.hasKnowledge)return fail('Lernregister nicht verfügbar.');
+ if(vcSaveFork(lkey(q.slot))||saveGuard(lkey(q.slot)))return fail('Spielstandkonflikt. Bitte neu laden.');
+ if(squirePracticeKnown(q.lesson)){q.feedback='Diese Übung ist bereits vermerkt.';return true;}
+ const result=tx(key,{context:'squire-practice-v1',lessonId:q.lesson},()=>{
+  // Re-evaluate the exact native session, never trust submitted pass flags.
+  if(q!==squirePracticeSession||S!==q.owner||!squirePracticeAllowed()||S.persist.run_id!==q.run||S.persist.revision!==q.revision||!q.engine.evaluate(q.lesson,q.seed,q.answer).passed)throw Error('SQUIRE_STALE_OR_FAILED');
+  const next=rc.knowledgeTransition(S.rc11Knowledge,{hostConfirmed:true,success:true,context:'squire-practice-v1',knowledgeId:key},SQUIRE_PRACTICE_RULE);
+  if(!rc.hasKnowledge(next,'mastery',key))throw Error('SQUIRE_KNOWLEDGE_REJECTED');
+  S.rc11Knowledge=next;
+  return {lessonId:q.lesson,knowledgeId:key};
+ },{rev:q.revision});
+ if(result.status!=='ok'||!squirePracticeKnown(q.lesson)){
+  if(result.status==='rollback'){closeModal();toast('Lernvermerk abgebrochen – Spielstand unverändert.');}
+  return fail('Lernvermerk konnte nicht übernommen werden. Öffne die Werkstatt erneut.');
+ }
+ q.revision=S.persist.revision;save();
+ q.feedback='Übung bestanden und im Lernregister vermerkt. Keine EP oder Freischaltungen.';
+ return true;
 }
 function squirePracticeButton(v,label,disabled=false){
  return '<button data-a="lz" data-v="'+esc('disciplinae:'+v)+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
@@ -1010,28 +1041,29 @@ function squirePracticeButton(v,label,disabled=false){
 function squirePracticeRender(q){
  if(!squirePracticeAllowed()||q!==squirePracticeSession||q.owner!==S)return;
  const close='<button data-a="close">Schließen</button>',btn=squirePracticeButton;
- const note='<p class="small mute">Freie Lehrübung. Keine EP, Freischaltungen, Spielzeitkosten oder Spielstandänderungen.</p>';
+ const note='<p class="small mute">Freie Lehrübung. Keine EP, Freischaltungen oder Spielzeitkosten. Bestandene Übungen können freiwillig im bestehenden Lernregister vermerkt werden.</p>';
  let body='<h2>Liber Disciplinae</h2>'+note+'<div data-squire-practice="active">';
  if(!q.lesson){
   const sections=[['practice','Waffen- und Wildnisprüfungen'],['wild','Natur- und Überlebenskunde'],['church','Kirchliches Grundwissen'],['philosophy','Philosophie und Tugenden']];
   body+='<div class="row">'+sections.map(([id,label])=>btn('section:'+id,label,q.section===id)).join('')+'</div>';
   if(q.section==='philosophy')body+='<p class="small mute">Lesestudium der sechs philosophischen Folianten. Keine Inventargegenstände, geheimen Seiten oder Meisterschaftsfreigaben.</p>';
+  if(q.section==='practice')body+='<p data-squire-progress>Vermerkte Übungen: <b>'+q.engine.ids.filter(squirePracticeKnown).length+' / '+q.engine.ids.length+'</b></p>';
   if(q.section==='church')body+='<p class="small mute">Grundwissen zur freien Lektüre. Meisterschaftslehren bleiben bis zur Freigabe ihrer Voraussetzungen gesperrt.</p>';
-  body+='<p>Wähle eine Lehre der Silbernen Lanze.</p><div class="opts">'+q.lessons.filter(l=>l.section===q.section).map(l=>'<button class="opt" data-a="lz" data-v="'+esc('disciplinae:lesson:'+l.id)+'"><span><b>'+esc(l.title)+'</b><br><span class="small mute">'+esc(l.subject)+'</span></span></button>').join('')+'</div>';
+  body+='<p>Wähle eine Lehre der Silbernen Lanze.</p><div class="opts">'+q.lessons.filter(l=>l.section===q.section).map(l=>'<button class="opt" data-a="lz" data-v="'+esc('disciplinae:lesson:'+l.id)+'"><span><b>'+esc(l.title)+'</b><br><span class="small mute">'+esc(l.subject)+(l.section==='practice'&&squirePracticeKnown(l.id)?' · Vermerkt':'')+'</span></span></button>').join('')+'</div>';
  }else{
   const l=q.lessons.find(l=>l.id===q.lesson);
   if(l.section!=='practice'){
    body+='<h3>'+esc(l.title)+'</h3><p class="small mute">'+esc(l.subject)+'</p><p>'+esc(l.mentorText)+'</p>'+(l.objective?'<h3>Lernziel</h3><p>'+esc(l.objective)+'</p>':'')+'<h3>Aufgabe zum Nachdenken</h3><p>'+esc(l.exercise)+'</p>'+(l.rubric?'<details><summary>Hinweise zur Selbstkontrolle</summary><p>'+esc(l.rubric)+'</p></details>':'')+'<p class="small mute">Lesestudium ohne automatische Bewertung oder Lernfortschritt.</p><div class="row">'+btn('list','Zurück zur Lehrauswahl')+'</div>';
   }else{
   const p=q.engine.project(l.id,q.seed),r=q.engine.evaluate(l.id,q.seed,q.answer);
-  body+='<h3>'+esc(l.title)+'</h3><p>'+esc(l.mentorText)+'</p><p class="small">'+esc(l.exercise)+'</p><hr><h3>Praktische Übung</h3><p>'+esc(p.scenario)+'</p><p>Budget: <b>'+r.remaining+' / '+p.budget+'</b> · Ziele: '+r.completed+' / '+r.total+' · Variante '+(q.seed+1)+'</p><div class="opts">'+p.actions.map(a=>btn('pick:'+a.id,a.label+' · '+a.cost+' P',q.answer.includes(a.id))).join('')+'</div><h3>Handlungsfolge</h3><ol>'+q.answer.map(id=>'<li>'+esc(p.actions.find(a=>a.id===id).label)+'</li>').join('')+'</ol><div class="row">'+btn('undo','Rückgängig',!q.answer.length)+btn('reset','Neustart')+btn('next','Nächste Variante')+btn('check','Auswerten')+'</div><p role="status" aria-live="polite">'+esc(q.feedback||'')+'</p><div class="row">'+btn('list','Zurück zur Lehrauswahl')+'</div>';
+  body+='<h3>'+esc(l.title)+'</h3><p>'+esc(l.mentorText)+'</p><p class="small">'+esc(l.exercise)+'</p><hr><h3>Praktische Übung</h3><p>'+esc(p.scenario)+'</p><p>Budget: <b>'+r.remaining+' / '+p.budget+'</b> · Ziele: '+r.completed+' / '+r.total+' · Variante '+(q.seed+1)+'</p><div class="opts">'+p.actions.map(a=>btn('pick:'+a.id,a.label+' · '+a.cost+' P',q.answer.includes(a.id))).join('')+'</div><h3>Handlungsfolge</h3><ol>'+q.answer.map(id=>'<li>'+esc(p.actions.find(a=>a.id===id).label)+'</li>').join('')+'</ol><div class="row">'+btn('undo','Rückgängig',!q.answer.length)+btn('reset','Neustart')+btn('next','Nächste Variante')+btn('check','Auswerten')+btn('record',squirePracticeKnown(l.id)?'Bereits vermerkt':'Übung vermerken',!r.passed||squirePracticeKnown(l.id))+'</div><p role="status" aria-live="polite">'+esc(q.feedback||'')+'</p><div class="row">'+btn('list','Zurück zur Lehrauswahl')+'</div>';
   }
  }
  modal(body+'</div><div class="row">'+close+'</div>');
 }
 async function squirePracticeOpen(){
  if(!squirePracticeAllowed())return;
- const q={owner:S,section:'practice',lesson:null,seed:0,answer:[],feedback:''};squirePracticeSession=q;
+ const q={owner:S,slot:U.slot||1,run:S.persist?.run_id,revision:S.persist?.revision,section:'practice',lesson:null,seed:0,answer:[],feedback:''};squirePracticeSession=q;
  modal('<h2>Liber Disciplinae</h2><p data-squire-loading>Lehrtexte werden geladen …</p><button data-a="close">Schließen</button>');
  const marker=$('#mbox').querySelector('[data-squire-loading]');
  const current=()=>q===squirePracticeSession&&q.owner===S&&squirePracticeAllowed()&&$('#modal').classList.contains('on')&&$('#mbox').contains(marker);
@@ -1068,7 +1100,8 @@ function squirePracticeAction(v){
   if(op.startsWith('pick:')){
    const candidate=[...q.answer,op.slice(5)],r=q.engine.evaluate(q.lesson,q.seed,candidate);
    if(r.ok){q.answer=candidate;q.feedback='Handlung hinzugefügt.';}else q.feedback='Diese Handlung ist in der aktuellen Folge nicht zulässig. Prüfe Reihenfolge und Budget.';
-  }else if(op==='undo'){q.answer.pop();q.feedback='Letzter Schritt entfernt.';}
+  }else if(op==='record'){squirePracticeRecord(q);}
+  else if(op==='undo'){q.answer.pop();q.feedback='Letzter Schritt entfernt.';}
   else if(op==='reset'){q.answer=[];q.feedback='Handlungsfolge zurückgesetzt.';}
   else if(op==='next'){q.seed=(q.seed+1)>>>0;q.answer=[];q.feedback='Neue Übungsvariante.';}
   else if(op==='check'){const r=q.engine.evaluate(q.lesson,q.seed,q.answer);q.feedback=r.passed?'Übung bestanden. Alle Ziele erfüllt.':r.invalid?'Nicht bestanden: unzulässige Annahme oder Wirkung.':'Noch nicht bestanden: '+r.completed+' von '+r.total+' Zielen erfüllt.';}
