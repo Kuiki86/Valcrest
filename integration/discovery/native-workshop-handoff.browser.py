@@ -42,7 +42,7 @@ try:
             page.goto(origin+'/index.html',wait_until='domcontentloaded')
             page.wait_for_function("typeof U!=='undefined'&&!U.loading&&!!U.slots?.[2]?.t")
             page.evaluate("()=>{const b=document.createElement('button');b.dataset.a='continue';b.dataset.n='2';document.body.appendChild(b);b.click();b.remove();}")
-            page.wait_for_function("U.screen==='game'&&S?.discovery?.records?.length===1")
+            page.wait_for_function("U.screen==='game'&&S?.discovery?.records?.length===1&&!U.busy&&!U.play")
             # UI fixture only: project the actual saved assignment. The real
             # native entry gate and workshop own all navigation and mutations.
             before=page.evaluate("""()=>{
@@ -54,7 +54,7 @@ try:
               openResearch:async()=>{window.discoveryLegacyCalls++;throw Error('LEGACY_RESEARCH_FORBIDDEN');},
               completeResearch:async()=>{window.discoveryLegacyCalls++;throw Error('LEGACY_RESEARCH_FORBIDDEN');}};
              U.view='spells';render();
-             if(!spellcraftResearchEntryAvailable())throw Error('NATIVE_GATE_FIXTURE');
+             if(!spellcraftResearchEntryAvailable())throw Error('NATIVE_GATE_FIXTURE:'+JSON.stringify({screen:U.screen,view:U.view,slot:U.slot,run:S.persist?.run_id,combat:!!S.combat,suspended:!!S.suspendedCombat,pending:!!S.persistPending,busy:!!U.busy,play:!!U.play,conflict:!!U.saveConflict,house:!!U.hausWahl,vision:!!S.rc11Narrative?.vision,workshop:vcWorkshopHere(),loc:S.loc,scene:S.scene,discoveryRun:S.discovery?.runId,stage:S.discovery?.records?.[0]?.stage,assignment:S.discovery?.records?.[0]?.researchAssignment?.schemaVersion}));
              return {revision:S.persist.revision,ledger:S.persist.ledger.length,minutes:S.day*1440+S.min,xp:S.hero.xp};
             }""")
             entry=page.get_by_role('button',name='Liber Inventorum',exact=True)
@@ -77,8 +77,10 @@ try:
             lab.wait_for_function("typeof p!=='undefined'&&p.taskId==='ELE-001'")
             solution=lab.evaluate("()=>{const a=ResearchLab.solve(p)[0];return ResearchLab.fields(p).map(([k])=>String(a[k]))}")
             for i,value in enumerate(solution):
-                frame.locator('#controls select').nth(i).select_option(value)
+                frame.locator('#controls select').nth(i).select_option(value.lower() if value in ('true','false') else value)
             frame.get_by_role('button',name='I · Denkanstoß').click()
+            expected_hint=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require(process.argv[1]).loadLessonContent().lessons['ELE-001'].hints[0]))",str(root/'integration/spellcraft/ports/arcane-reference-content.cjs')]))
+            expect(frame.locator('#hints')).to_contain_text(expected_hint)
             frame.locator('#submit').click()
             expect(frame.locator('#notice')).to_have_text('Forschungsprüfung bestätigt.')
             result=page.evaluate("""async()=>{save();await flush();const p=JSON.parse(await loadSave(2));return {xp:p.spellcraft.workshop.research.awards['ELE-001'].xpHundredths,heroXp:p.hero.xp,minutes:p.day*1440+p.min,ledger:p.persist.ledger.length,slot:U.slot,legacy:window.discoveryLegacyCalls,personal:!!p.spellcraft.experimental,proposals:p.discovery.proposals.length};}""")

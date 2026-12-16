@@ -35,6 +35,9 @@ export async function fixture(){
  s.hero.mana=40;s.hero.mats.ess_feuer=3;s.hero.mats.ess_frost=3;s.hero.mats.ess_blitz=3;s.hero.mats.teile=6;s.hero.mats.staub=6;
  const runId=s.persist.run_id,ownerId='hero',state={schemaVersion:1,ownerId,id:'study',revision:1,catalogRevision:catalog.revision,stage:'classified',draft:{kind:'core',title:'Studie',intent:'Hextech',primarySchoolId:'hex',schoolKind:'magic'}};
  s.discovery={schemaVersion:1,ownerId,runId,records:[state],receipts:[],proposals:[]};
+ // This is a resumed workshop visit, not a new game awaiting its first DM turn.
+ // Match the existing native workshop browser fixture's completed narration.
+ s.log.push({who:'dm',text:'Die Magistra erwartet dich in der Werkstatt.'});
  // The original save path normalizes derived bag capacity/columns and
  // knowledge before any Discovery action. Capture that real baseline.
  g.saveOriginal();await g.flush();
