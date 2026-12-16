@@ -110,3 +110,24 @@ test('no rediscovery when the hero already knows every matching core; personal g
  await A.rejects(host.execute(cmd(s,'grantExperiment','D-k')),/LOCAL_DISCOVERY_ACTION_DISABLED/);
  A.equal(s.spellcraft.experimental,undefined);
 });
+
+test('decision 60: a fusion discovery of Arkanschild + Funke yields Flammenschild as a personal experimental spell; revision revokes it',async()=>{
+ const {s,host,workshop}=setup();
+ s.hero.cores=['funke','arkanschild'];
+ const fusionDraft={kind:'fusion',title:'Glutwall',intent:'Ein Schild aus Funken.'};
+ await host.execute(cmd(s,'create','D-f',{draft:fusionDraft}));
+ await answerAll(s,host,'D-f',{primarySchoolId:'school:hervor',coreRoles:'cores:arkanschild.funke'});
+ A.deepEqual(s.discovery.records[0].draft.coreRoles,['arkanschild','funke']);
+ await host.execute(cmd(s,'classify','D-f'));await host.execute(cmd(s,'startResearch','D-f'));
+ await researchAll(s,workshop,'D-f');await host.execute(cmd(s,'researchComplete','D-f'));
+ let r=(await host.readScreen()).records[0];
+ A.deepEqual(r.rediscovery,{status:'available',name:entries.get('pair:arkanschild:funke').name});
+ const cores=[...s.hero.cores],spells=structuredClone(s.spells);
+ await host.execute(cmd(s,'rediscover','D-f'));
+ const p=s.spellcraft.personal['D-f'];
+ A.equal(p.effectId,'pair:arkanschild:funke');A.equal(p.family,'elementShield');A.equal(p.rank,1);A.equal(p.experimental,true);
+ A.deepEqual(s.hero.cores,cores);A.deepEqual(s.spells,spells,'a personal spell is not a native spellbook entry');
+ r=(await host.readScreen()).records[0];A.equal(r.rediscovery.status,'granted');
+ await host.execute(cmd(s,'revise','D-f',{draft:{...s.discovery.records[0].draft,intent:'Anders gedacht.'}}));
+ A.equal(s.spellcraft.personal['D-f'],undefined);
+});

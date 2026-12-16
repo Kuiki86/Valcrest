@@ -44,6 +44,20 @@ function nativeMatch(state,known,fingerprint){
  return hits[0]?.e??null;
 }
 const profileDigest=e=>c.hash(e.draft.profile);
+// Decision 60: families of personal Spellcraft spells that the native combat
+// can execute (data/spellcraft-combat-engines.js). A fusion discovery yields
+// the existing fusion of exactly its two cores (unordered), if that fusion
+// belongs to an executable family and the hero does not have it yet.
+const PERSONAL_FAMILIES=Object.freeze({elementShield:e=>e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='shield_engine'&&e.draft.profile.operations[0].operationId==='elementShield'});
+const familyOf=e=>Object.keys(PERSONAL_FAMILIES).find(k=>PERSONAL_FAMILIES[k](e))??null;
+function fusionMatch(state,personal){
+ const pair=state.draft?.kind==='fusion'&&Array.isArray(state.draft.coreRoles)&&state.draft.coreRoles.length===2?[...state.draft.coreRoles].sort().join('+'):null;
+ if(!pair)return null;
+ const owned=new Set(Object.values(personal).map(x=>x.effectId)),rows=c.spellSnapshot().entries;
+ const hits=rows.map((e,i)=>({e,i})).filter(({e})=>e.kind==='fusion'&&familyOf(e)&&!owned.has(e.id)&&[...e.coreRoles].sort().join('+')===pair);
+ hits.sort((a,b)=>(a.e.costs.manaRoles.reduce((x,y)=>x+y,0)-b.e.costs.manaRoles.reduce((x,y)=>x+y,0))||(a.i-b.i));
+ return hits[0]?.e??null;
+}
 function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,newId,ownerId='hero'}){
  ok(game&&typeof openLedgerSandbox==='function'&&typeof newId==='function'&&
   ['questions','buildDiscoveryScreen','createRegistry','readDiscoveryProjection'].every(k=>typeof discovery?.[k]==='function')&&
@@ -114,18 +128,21 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
  }
  // Rediscovery entries live in the native Spellcraft extension of the save.
  const entriesOf=s=>s.spellcraft?.rediscoveries??{};
+ const personalOf=s=>s.spellcraft?.personal??{};
  function staleEntries(s){
   const rows=new Map(c.spellSnapshot().entries.map(e=>[e.id,e]));
-  return Object.entries(entriesOf(s)).filter(([discoveryId,x])=>{
-   const d=(s.discovery?.records??[]).find(r=>r.id===discoveryId),e=rows.get(x.core);
+  return [...Object.entries(entriesOf(s)).map(([k,x])=>[k,{...x,effect:x.core,store:'rediscoveries'}]),...Object.entries(personalOf(s)).map(([k,x])=>[k,{...x,effect:x.effectId,store:'personal'}])].filter(([discoveryId,x])=>{
+   const d=(s.discovery?.records??[]).find(r=>r.id===discoveryId),e=rows.get(x.effect);
    // Revised/removed record, or a catalogue change that altered the matched profile.
    return !d||d.revision!==x.discoveryRevision||c.revision!==x.catalogRevision&&(!e?.draft||profileDigest(e)!==x.profileDigest);
-  }).map(([discoveryId])=>discoveryId);
+  }).map(([discoveryId,x])=>[discoveryId,x.store]);
  }
  function rediscoveryOf(s,d){
-  const x=entriesOf(s)[d.id];
-  if(x)return {status:'granted',core:x.core,name:x.name};
+  const x=entriesOf(s)[d.id]??personalOf(s)[d.id];
+  if(x)return {status:'granted',core:x.core??x.effectId,name:x.name};
   if(d.stage!=='balancing'||!(d.researchEvidence?.length>0)||d.catalogRevision!==c.revision)return null;
+  const f=fusionMatch(d,personalOf(s));
+  if(f)return {status:'available',core:f.id,name:f.name,personal:familyOf(f)};
   const e=nativeMatch(d,knownEffectIds(s),discovery.fingerprint);
   return e?{status:'available',core:e.id,name:e.name}:{status:'none'};
  }
@@ -140,12 +157,12 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
  // matched native profile changed. Removes exactly what the grant added.
  function revokeStale(){
   const s=live(),stale=staleEntries(s);
-  for(const discoveryId of stale){
-   const x=entriesOf(live())[discoveryId];
+  for(const [discoveryId,store] of stale){
+   const x=live().spellcraft[store][discoveryId];
    commitNative('discovery-revoke','revoke-'+c.hash([discoveryId,x.grantRequestId]).slice(0,40),draft=>{
     if(x.addedCore)draft.hero.cores=draft.hero.cores.filter(k=>k!==x.core);
     if(x.spellId)draft.spells=draft.spells.filter(sp=>sp.id!==x.spellId);
-    delete draft.spellcraft.rediscoveries[discoveryId];
+    delete draft.spellcraft[store][discoveryId];
    });
   }
   return stale.length;
@@ -158,6 +175,15 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
   const r=rediscoveryOf(s,d);
   ok(r?.status==='available','REDISCOVERY_UNAVAILABLE');
   const e=c.spellSnapshot().entries.find(x=>x.id===r.core);
+  if(r.personal){
+   // Personal Spellcraft spell (decision 60): rank from existing fusion
+   // mastery, at least I (decision 59); executed by the native combat.
+   const mastery=s.spellcraft?.progress?.fusionMastery?.[e.id]??0,rank=Math.min(4,Math.max(1,Number.isSafeInteger(mastery)?mastery:0));
+   return commitNative('discovery-rediscover',q.requestId,draft=>{
+    (draft.spellcraft.personal??={})[d.id]={schemaVersion:1,experimental:true,effectId:e.id,name:e.name,family:r.personal,rank,discoveryRevision:d.revision,
+     catalogRevision:d.catalogRevision,profileDigest:profileDigest(e),grantRequestId:q.requestId};
+   });
+  }
   const addedCore=!s.hero.cores.includes(e.id);
   const kind=e.native.kind,teach=s.spells.length<6&&!s.spells.some(sp=>sp.core===e.id);
   const spellId=teach?c.hash(['rediscover',q.requestId]).slice(0,7):null;
@@ -185,4 +211,4 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
  }
  return Object.freeze({enabled:true,researchMode:'native',readScreen,execute,newId:()=>{const x=newId();ok(id(x),'LOCAL_DISCOVERY_ID');return x;}});
 }
-module.exports={createLocalDiscoveryHost,knownEffectIds,relatedEffectIds,nativeMatch,LOCAL_ACTIONS};
+module.exports={createLocalDiscoveryHost,knownEffectIds,relatedEffectIds,nativeMatch,fusionMatch,familyOf,LOCAL_ACTIONS};
