@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -179,4 +179,95 @@ test('Segen des Lichts: a melee hit by the hero on an undead is contact too',()=
  const cell=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[hx+dx,hy+dy]).find(([x,y])=>g.inG(x,y)&&g.gFree(x,y));e.x=cell[0];e.y=cell[1];c.target=e.id;
  const log=c.log.length;g.attack(w);
  A.ok(c.log.slice(log).some(l=>/Segen des Lichts: .* erleidet 2 Lichtschaden/.test(typeof l==='string'?l:l.t??JSON.stringify(l))),'contact damage on the hero hit');
+});
+// Decision 65: core rank by use (native core XP) and family 4, Gestaltwandlung.
+const transformation=require('../valcrest_spellcraft_work/transformation_engine');
+const coreEntry=(effectId,family)=>({schemaVersion:1,source:'lesson',experimental:false,effectId,name:'Test',family,rank:1});
+function formSetup(effectId='G-023',family='transformation',xp=0){
+ const g=h.load(names),c=h.combat(g),s=g.S(),hero=g.H();
+ s.spellcraft={revision:0,personal:{D1:family==='transformation'?coreEntry(effectId,family):entry(effectId,1,family)}};hero.mana=99;hero.coreXp={'G-023':xp};
+ for(const e of c.en){e.hp=999;e.atk=-99}
+ return {g,c,s,hero};
+}
+const adjacent=(g,c,e)=>{const [hx,hy]=c.g.h;const cell=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[hx+dx,hy+dy]).find(([x,y])=>g.inG(x,y)&&g.gFree(x,y));e.x=cell[0];e.y=cell[1];c.target=e.id};
+const logged=(c,from,re)=>c.log.slice(from).some(l=>re.test(typeof l==='string'?l:l.t??JSON.stringify(l)));
+test('family 4 tables are the original transformation engine',()=>{
+ const {g}=formSetup(),T=g.window.ValcrestSpellcraftCombat.transformation;
+ for(const f of ['cat','wolf','raven','bear'])A.deepEqual({...T.profiles[f]},transformation.profile(f));
+ A.deepEqual([...T.rules].map(x=>x.duration),[1,2,3,4,5].map(r=>transformation.rules(r).duration));
+ A.deepEqual({...T.fusions},{[transformation.SHADOW]:'shadow',[transformation.ARMOR]:'armor',[transformation.WIND]:'wind',[transformation.WILD]:'wild'});
+ A.equal(T.core,transformation.CORE);A.equal(T.coreMana,sc.inspect('G-023').mana);
+ for(const id of Object.keys(T.fusions))A.deepEqual([...g.window.ValcrestSpellcraftCombat.quotes[id]],[1,2,3,4].map(r=>fusion.quote(id,50,r,{master:false})));
+});
+test('core rank rises by use like a native core (min I, max IV); each cast gives one core XP',()=>{
+ const {g,s,hero}=formSetup();s.spellcraft.personal.V=coreEntry('019','vitality');
+ A.equal(g.spellcraftPersonalRank(s.spellcraft.personal.V),1);
+ for(const [xp,rank] of [[0,1],[10,1],[30,2],[75,3],[150,4],[999,4]]){hero.coreXp['019']=xp;A.equal(g.spellcraftPersonalRank(s.spellcraft.personal.V),rank,'xp '+xp);}
+ hero.coreXp['019']=75;const max=g.maxHp();A.equal(g.spellcraftPersonalCast('V'),true);A.equal(g.maxHp(),max+vitality.rules(3).bonus,'rank III blessing');
+ A.equal(hero.coreXp['019'],76);A.equal(s.spellcraft.personal.V.rank,1,'stored entry unchanged');
+});
+test('Gestaltwandlung: forms by core rank; cat at rank I with the engine attributes, movement and duration',()=>{
+ const {g,c,hero,s}=formSetup();const e=s.spellcraft.personal.D1;
+ A.deepEqual(g.spellcraftFormOptions({...e,rank:1}),['cat']);A.deepEqual(g.spellcraftFormOptions({...e,rank:4}),['cat','wolf','raven','bear']);
+ A.equal(g.spellcraftPersonalCast('D1','wolf'),false,'wolf needs rank II');A.equal(hero.mana,99);
+ const str=g.rc11EffectiveStat(hero,'STR'),ges=g.rc11EffectiveStat(hero,'GES'),move=g.rc11MoveBudget();
+ A.equal(g.spellcraftPersonalCast('D1','cat'),true);A.equal(hero.mana,99-sc.inspect('G-023').mana);A.equal(hero.coreXp['G-023'],1);
+ A.equal(c.spellcraftForm.form,'cat');A.equal(c.spellcraftForm.remaining,transformation.rules(1).duration);
+ A.equal(g.rc11EffectiveStat(hero,'STR'),str-6);A.equal(g.rc11EffectiveStat(hero,'GES'),ges+4);A.equal(g.rc11MoveBudget(),move+1,'ceil(5/2)=3 fields');
+ const mana=hero.mana;A.equal(g.spellcraftPersonalCast('D1','cat'),false,'no casting in animal form');A.equal(hero.mana,mana);
+ for(let i=1;i<transformation.rules(1).duration;i++)g.heroTurnStart();A.ok(c.spellcraftForm);g.heroTurnStart();
+ A.equal(c.spellcraftForm,undefined);A.equal(g.rc11EffectiveStat(hero,'STR'),str);
+});
+test('movement per form: half the engine value rounded up',()=>{
+ for(const [form,fields] of [['cat',3],['wolf',3],['raven',4],['bear',2]]){const {g}=formSetup('G-023','transformation',150),base=g.rc11MoveBudget();g.spellcraftPersonalCast('D1',form);A.equal(g.rc11MoveBudget(),base-2+fields,form);}
+});
+test('blocked actions in animal form; natural attack like a melee weapon with the form dice',()=>{
+ const {g,c,hero}=formSetup('G-023','transformation',30),e=c.en[0];
+ A.equal(g.spellcraftFormBlocks('atk'),false,'human form');
+ g.spellcraftPersonalCast('D1','wolf');
+ for(const a of ['atk','fist','castNow','personalCast','useC','parley','rc39Pause','ability','gbarrel'])A.equal(g.spellcraftFormBlocks(a),true,a);
+ for(const a of ['flee','advance','retreat','gshove','secondWind','formAttack'])A.equal(g.spellcraftFormBlocks(a),false,a);
+ e.ac=-99;e.hp=999;const [hx,hy]=c.g.h;e.x=hx+4<10?hx+4:hx-4;e.y=hy;c.target=e.id;
+ if(!g.inG(e.x,e.y)){e.x=hx;e.y=hy+4}
+ A.equal(g.spellcraftFormAttack(),false,'too far');adjacent(g,c,e);
+ g.math.random=()=>.5;let log=c.log.length;A.equal(g.spellcraftFormAttack(),true);const d=999-e.hp;A.ok(d>=2&&d<=12,'2W6 '+d);A.ok(logged(c,log,/Wolf trifft/));
+ g.math.random=()=>.9999;e.hp=999;log=c.log.length;g.spellcraftFormAttack();A.ok(logged(c,log,/kritisch/));A.ok(999-e.hp>=4&&999-e.hp<=24,'4W6 on a natural 20');
+ e.ac=99;g.math.random=()=>.01;e.hp=999;g.spellcraftFormAttack();A.equal(e.hp,999,'natural 1 misses');
+});
+test('fusions need core rank II or more; Gepanzerte Tiergestalt absorbs after the element shield',()=>{
+ {const {g,hero}=formSetup('pair:G-023:steinhaut','transformationFusion',0);A.equal(g.spellcraftPersonalCast('D1','cat'),false);A.equal(hero.mana,99,'no cost');}
+ const {g,c,hero,s}=formSetup('pair:G-023:steinhaut','transformationFusion',30);
+ A.equal(g.spellcraftPersonalCast('D1','wolf'),true);A.equal(c.spellcraftForm.armorPoints,10);A.equal(c.spellcraftForm.effect,'armor');
+ delete c.spellcraftForm;s.spellcraft.personal.D2=entry('pair:arkanschild:funke',1);
+ A.equal(g.spellcraftPersonalCast('D2'),true);A.equal(g.spellcraftPersonalCast('D1','wolf'),true);c.shield=0;const hp=hero.hp;
+ const r=shield.absorb(shield.make('pair:arkanschild:funke',1,'x'),15,'feuer');g.hurtHero(15,'feuer',null);
+ A.equal(c.spellcraftForm.armorPoints,Math.max(0,10-r.remaining),'armour takes what the element shield lets through');A.equal(hero.hp,hp-Math.max(0,r.remaining-10));
+});
+test('Gepanzerte Tiergestalt: pool takes damage before the native shield and the hero',()=>{
+ const {g,c,hero}=formSetup('pair:G-023:steinhaut','transformationFusion',30);g.spellcraftPersonalCast('D1','cat');c.shield=0;const hp=hero.hp;
+ g.hurtHero(4,'phys',null);A.equal(hero.hp,hp);A.equal(c.spellcraftForm.armorPoints,6);
+ g.hurtHero(9,'phys',null);A.equal(c.spellcraftForm.armorPoints,0);A.equal(hero.hp,hp-3);
+});
+test('Sturmflügel only as raven (core III); flight ignores terrain costs and passes over obstacles',()=>{
+ {const {g}=formSetup('pair:G-023:sturmruf','transformationFusion',30);A.deepEqual(g.spellcraftFormOptions(g.S().spellcraft.personal.D1),[],'raven needs III');}
+ const {g,c}=formSetup('pair:G-023:sturmruf','transformationFusion',75),e=g.S().spellcraft.personal.D1;
+ A.deepEqual(g.spellcraftFormOptions(e),['raven']);
+ for(const x of c.en){x.x=0;x.y=0}const [hx,hy]=c.g.h;c.g.t=c.g.t||{};
+ const tx=hx+2<g.window.innerWidth&&g.inG(hx+2,hy)?1:-1;
+ for(const dy of [-1,0,1])if(g.inG(hx+tx,hy+dy))c.g.t[g.gk(hx+tx,hy+dy)]='deckung';
+ const walk=g.gReach(hx,hy,4,'hero')[g.gk(hx+2*tx,hy)];
+ A.equal(g.spellcraftPersonalCast('D1','raven'),true);
+ const fly=g.gReach(hx,hy,4,'hero');A.equal(fly[g.gk(hx+2*tx,hy)],2,'straight over the cover');A.ok(walk==null||walk>2);
+ A.equal(fly[g.gk(hx+tx,hy)],undefined,'cannot land on cover');
+});
+test('Wildnisgestalt regenerates its rank each hero turn',()=>{
+ const {g,c,hero}=formSetup('pair:G-023:natur_heilung','transformationFusion',30);g.spellcraftPersonalCast('D1','wolf');hero.hp=g.maxHp()-5;
+ g.heroTurnStart();A.equal(hero.hp,g.maxHp()-4);
+});
+test('Schattenpelz: only the first enemy attack of each enemy turn has disadvantage',()=>{
+ const {g,c,hero}=formSetup('pair:G-023:trugbild','transformationFusion',30);g.spellcraftPersonalCast('D1','cat');
+ c.en.push({...c.en[0],id:'e2',name:'Zweite Wache'});for(const e of c.en){e.ranged=true;e.hp=999}
+ const log=c.log.length;g.enemyTurn();
+ A.equal(c.log.slice(log).filter(l=>/Schattenpelz/.test(typeof l==='string'?l:l.t??JSON.stringify(l))).length,1);
+ const log2=c.log.length;g.enemyTurn();A.equal(c.log.slice(log2).filter(l=>/Schattenpelz/.test(typeof l==='string'?l:l.t??JSON.stringify(l))).length,1,'again next enemy turn');
 });
