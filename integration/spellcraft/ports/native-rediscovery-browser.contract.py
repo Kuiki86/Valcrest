@@ -57,7 +57,9 @@ try:
         context=browser.new_context(viewport={'width':390,'height':844},service_workers='block',has_touch=True,is_mobile=True)
         context.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else route.abort())
         page=context.new_page();errors=[]
-        page.on('pageerror',lambda e:errors.append(str(e)))
+        # WebKit reports the PWA update probe (index.html?vc_update=…) that a reload
+        # cancels as a page error; it is unrelated to the game under test.
+        page.on('pageerror',lambda e:None if 'vc_update=' in str(e) and 'access control checks' in str(e) else errors.append(str(e)))
         page.add_init_script(script='''(()=>{const f='''+json.dumps({'key':fixture['key'],'save':fixture['save']})+''';if(!sessionStorage.getItem('rd-fixture')){localStorage.setItem(f.key,JSON.stringify(f.save));sessionStorage.setItem('rd-fixture','1');}})()''')
         def continue_slot():
             page.wait_for_function("typeof render==='function'&&typeof S!=='undefined'")

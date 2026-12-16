@@ -131,3 +131,48 @@ test('decision 60: a fusion discovery of Arkanschild + Funke yields Flammenschil
  await host.execute(cmd(s,'revise','D-f',{draft:{...s.discovery.records[0].draft,intent:'Anders gedacht.'}}));
  A.equal(s.spellcraft.personal['D-f'],undefined);
 });
+
+test('decision 61: Arkane Stärkung from the lessons + Steinhaut yields Titanengestalt (boost family)',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.geist[1]];s.hero.cores=['steinhaut'];
+ s.spellcraft.personal={'lesson-012':{schemaVersion:1,source:'lesson',experimental:false,effectId:'012',name:'Arkane Stärkung',family:'strengthening',rank:1}};
+ const d={kind:'fusion',title:'Steinkraft',intent:'Stärke aus Stein.'};
+ await host.execute(cmd(s,'create','D-b',{draft:d}));
+ await answerAll(s,host,'D-b',{primarySchoolId:'school:verz',coreRoles:'cores:012.steinhaut'});
+ A.deepEqual(s.discovery.records[0].draft.coreRoles,['012','steinhaut']);
+ await host.execute(cmd(s,'classify','D-b'));await host.execute(cmd(s,'startResearch','D-b'));
+ await researchAll(s,workshop,'D-b');await host.execute(cmd(s,'researchComplete','D-b'));
+ const r=(await host.readScreen()).records[0];
+ A.deepEqual(r.rediscovery,{status:'available',name:entries.get('pair:012:steinhaut').name});
+ await host.execute(cmd(s,'rediscover','D-b'));
+ const p=s.spellcraft.personal['D-b'];A.equal(p.effectId,'pair:012:steinhaut');A.equal(p.family,'boost');A.equal(p.experimental,true);
+ // The lesson core is never revoked by Discovery steps.
+ await host.execute(cmd(s,'revise','D-b',{draft:{...s.discovery.records[0].draft,intent:'Neu.'}}));
+ A.equal(s.spellcraft.personal['D-b'],undefined);A.equal(s.spellcraft.personal['lesson-012'].effectId,'012');
+});
+
+test('decision 63: Segen der Vitalität from the lessons + Arkanschild yields Lebensbastion',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.natur[1]];s.hero.cores=['arkanschild'];
+ s.spellcraft.personal={'lesson-019':{schemaVersion:1,source:'lesson',experimental:false,effectId:'019',name:'Segen der Vitalität',family:'vitality',rank:1}};
+ await host.execute(cmd(s,'create','D-v',{draft:{kind:'fusion',title:'Lebenswall',intent:'Leben als Schutz.'}}));
+ await answerAll(s,host,'D-v',{primarySchoolId:'school:licht',coreRoles:'cores:019.arkanschild'});
+ await host.execute(cmd(s,'classify','D-v'));await host.execute(cmd(s,'startResearch','D-v'));
+ await researchAll(s,workshop,'D-v');await host.execute(cmd(s,'researchComplete','D-v'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:019:arkanschild').name});
+ await host.execute(cmd(s,'rediscover','D-v'));
+ A.equal(s.spellcraft.personal['D-v'].family,'vitalityFusion');A.equal(s.spellcraft.personal['D-v'].effectId,'pair:019:arkanschild');
+});
+
+test('decision 65: Gestaltwandlung from the lessons + Trugbild yields Schattenpelz (transformation fusion)',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.natur[1]];s.hero.cores=['trugbild'];
+ s.spellcraft.personal={'lesson-G-023':{schemaVersion:1,source:'lesson',experimental:false,effectId:'G-023',name:'Gestaltwandlung',family:'transformation',rank:1}};
+ await host.execute(cmd(s,'create','D-t',{draft:{kind:'fusion',title:'Schattenfell',intent:'Tiergestalt im Schatten.'}}));
+ await answerAll(s,host,'D-t',{primarySchoolId:'school:druide',coreRoles:'cores:G-023.trugbild'});
+ await host.execute(cmd(s,'classify','D-t'));await host.execute(cmd(s,'startResearch','D-t'));
+ await researchAll(s,workshop,'D-t');await host.execute(cmd(s,'researchComplete','D-t'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:G-023:trugbild').name});
+ await host.execute(cmd(s,'rediscover','D-t'));
+ A.equal(s.spellcraft.personal['D-t'].family,'transformationFusion');A.equal(s.spellcraft.personal['D-t'].effectId,'pair:G-023:trugbild');A.equal(s.spellcraft.personal['D-t'].experimental,true);
+});

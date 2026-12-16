@@ -61,7 +61,9 @@ try:
         context=browser.new_context(viewport={'width':390,'height':844},service_workers='block',has_touch=True,is_mobile=True)
         context.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else route.abort())
         page=context.new_page();errors=[]
-        page.on('pageerror',lambda e:errors.append(str(e)))
+        # WebKit reports the PWA update probe (index.html?vc_update=…) that a reload
+        # cancels as a page error; it is unrelated to the game under test.
+        page.on('pageerror',lambda e:None if 'vc_update=' in str(e) and 'access control checks' in str(e) else errors.append(str(e)))
         page.add_init_script(script=seed)
         def continue_slot():
             page.wait_for_function("typeof render==='function'&&typeof S!=='undefined'")
@@ -69,9 +71,9 @@ try:
             page.wait_for_function("U.screen==='game'&&!U.busy")
         page.goto(origin+'/index.html',wait_until='domcontentloaded');continue_slot()
         page.evaluate("()=>{U.view='spells';render();}")
-        card=page.locator('.card').filter(has_text='Experimentelle Spellcraft-Zauber')
+        card=page.locator('.card').filter(has_text='Spellcraft-Zauber')
         expect(card).to_contain_text(fixture['name']);expect(card).to_contain_text(str(shield['cost'])+' Mana')
-        page.evaluate("()=>{closeModal();startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C();for(const e of c.en)e.hp=e.max=999;H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.evaluate("()=>{closeModal();startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C();for(const e of c.en){e.hp=e.max=999;e.atk=-99;e.dmg=[0,1];e.db=0;e.ranged=false;}H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
         btn=page.locator('[data-a="personalCast"]')
         expect(btn).to_have_count(1)
         mana=page.evaluate("()=>H().mana")
@@ -86,9 +88,47 @@ try:
         page.evaluate("async()=>{save();await flush();}")
         page.reload(wait_until='domcontentloaded');continue_slot()
         assert page.evaluate("()=>!!S.combat&&S.combat.spellcraftShield?.points")==shield['absorb']['points']
+        # Family 2 (decision 61): Arkane Stärkung from the lessons, attribute chosen in combat.
+        page.evaluate("()=>{S.spellcraft.personal['lesson-012']={schemaVersion:1,source:'lesson',experimental:false,effectId:'012',name:'Arkane Stärkung',family:'strengthening',rank:1};H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        base=page.evaluate("()=>rc11EffectiveStat(H(),'INT')")
+        page.locator('[data-a="personalPick"]').click()
+        page.locator('#mbox [data-a="personalCast"][data-x="INT"]').click()
+        page.wait_for_function("!!C().spellcraftBoost")
+        boost=page.evaluate("()=>({int:rc11EffectiveStat(H(),'INT'),b:C().spellcraftBoost})")
+        assert boost['int']==base+boost['b']['bonus'] and boost['b']['attribute']=='INT' and boost['b']['bonus']==2,boost
+        # Family 3 (decision 63): Segen der Vitalität, ended with the combat.
+        page.evaluate("()=>{S.spellcraft.personal['lesson-019']={schemaVersion:1,source:'lesson',experimental:false,effectId:'019',name:'Segen der Vitalität',family:'vitality',rank:1};H().mana=40;closeModal();U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        before=page.evaluate("()=>({max:maxHp(),hp:H().hp})")
+        page.locator('[data-a="personalCast"][data-v="lesson-019"]').click()
+        page.wait_for_function("!!H().spellcraftVitality")
+        during=page.evaluate("()=>({max:maxHp(),hp:H().hp,bonus:H().spellcraftVitality.bonus})")
+        assert during['bonus']==5 and during['max']==before['max']+5 and during['hp']==before['hp']+5,during
+        # Let the enemy turn animation finish before the fixture ends the combat.
+        page.wait_for_function("!U.busy&&!U.play")
+        after=page.evaluate("()=>{S.combat=null;render();return {max:maxHp(),hp:H().hp,v:!!H().spellcraftVitality}}")
+        assert after['max']==before['max'] and after['hp']==min(before['max'],max(1,during['hp']-5)) and not after['v'],after
+        # Family 4 (decision 65): Gestaltwandlung at core rank II (30 core XP), wolf via
+        # the real menu; weapons blocked, natural attack hits.
+        page.evaluate("()=>{S.spellcraft.personal['lesson-G-023']={schemaVersion:1,source:'lesson',experimental:false,effectId:'G-023',name:'Gestaltwandlung',family:'transformation',rank:1};H().coreXp={...(H().coreXp||{}),'G-023':30};startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C();for(const e of c.en){e.hp=e.max=999;e.atk=-99;e.dmg=[0,1];e.db=0;e.ranged=false;e.ac=-99;}H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="formPick"]').click()
+        expect(page.locator('#mbox [data-a="personalCast"]')).to_have_count(2)
+        page.locator('#mbox [data-a="personalCast"][data-x="wolf"]').click()
+        page.wait_for_function("!!C().spellcraftForm&&!U.busy&&!U.play")
+        form=page.evaluate("()=>({form:C().spellcraftForm.form,mana:H().mana,xp:H().coreXp['G-023']})")
+        assert form=={'form':'wolf','mana':35,'xp':31},form
+        page.evaluate("()=>{U.cmenu='item';render();}")
+        expect(page.locator('.bt-sub .bt-hint')).to_contain_text('nicht auf deinen Rucksack')
+        page.evaluate("()=>{const c=C(),[hx,hy]=c.g.h,e=c.en[0];const cell=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[hx+dx,hy+dy]).find(([x,y])=>inG(x,y)&&gFree(x,y));e.x=cell[0];e.y=cell[1];c.target=e.id;U.cmenu='atk';render();}")
+        expect(page.locator('[data-a="atk"]')).to_have_count(0)
+        blocked=page.evaluate("()=>{const w=weaponsInBag()[0],hp=C().en[0].hp;if(w){const b=document.createElement('button');b.dataset.a='atk';b.dataset.u=w.uid;document.body.appendChild(b);b.click();b.remove();}return {w:!!w,hp:C().en[0].hp===hp,form:!!C().spellcraftForm}}")
+        assert blocked['hp'] and blocked['form'],blocked
+        hp0=page.evaluate("()=>{window.__rnd=Math.random;Math.random=()=>.5;return C().en[0].hp}")
+        page.locator('[data-a="formAttack"]').click()
+        page.wait_for_function("C().en[0].hp<"+str(hp0))
+        page.evaluate("()=>{Math.random=window.__rnd}")
         assert not errors,errors
         context.close();browser.close()
-        print('PASS personal Spellcraft spell in game combat: spellbook card, cast, engine shield absorption, reload ('+engine+')')
+        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)

@@ -22,6 +22,8 @@ function knownEffectIds(s){
  const p=s.spellcraft?.progress??{};
  const ids=[...(s.hero?.cores??[]),...(s.spellcraft?.learnedFusions??[]),...(s.spells??[]).map(x=>x?.core),
   ...Object.keys(p.coreMastery??{}),...Object.keys(p.fusionMastery??{})];
+ // Decision 61: personal Spellcraft cores (lesson or rediscovery) are known too.
+ ids.push(...Object.values(s.spellcraft?.personal??{}).map(x=>x?.effectId));
  return [...new Set(ids.filter(id))].sort();
 }
 // Bare operation match: the building blocks chosen in the discovery draft.
@@ -48,7 +50,7 @@ const profileDigest=e=>c.hash(e.draft.profile);
 // can execute (data/spellcraft-combat-engines.js). A fusion discovery yields
 // the existing fusion of exactly its two cores (unordered), if that fusion
 // belongs to an executable family and the hero does not have it yet.
-const PERSONAL_FAMILIES=Object.freeze({elementShield:e=>e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='shield_engine'&&e.draft.profile.operations[0].operationId==='elementShield'});
+const PERSONAL_FAMILIES=Object.freeze({transformationFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='transformation_engine',vitalityFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='vitality_engine'&&['bastion','light','steadfast'].includes(e.draft.profile.operations[0].operationId),boost:e=>e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='strengthening_engine'&&e.kind==='fusion'&&e.draft.profile.operations[0].operationId!=='grip',elementShield:e=>e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='shield_engine'&&e.draft.profile.operations[0].operationId==='elementShield'});
 const familyOf=e=>Object.keys(PERSONAL_FAMILIES).find(k=>PERSONAL_FAMILIES[k](e))??null;
 function fusionMatch(state,personal){
  const pair=state.draft?.kind==='fusion'&&Array.isArray(state.draft.coreRoles)&&state.draft.coreRoles.length===2?[...state.draft.coreRoles].sort().join('+'):null;
@@ -131,7 +133,7 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
  const personalOf=s=>s.spellcraft?.personal??{};
  function staleEntries(s){
   const rows=new Map(c.spellSnapshot().entries.map(e=>[e.id,e]));
-  return [...Object.entries(entriesOf(s)).map(([k,x])=>[k,{...x,effect:x.core,store:'rediscoveries'}]),...Object.entries(personalOf(s)).map(([k,x])=>[k,{...x,effect:x.effectId,store:'personal'}])].filter(([discoveryId,x])=>{
+  return [...Object.entries(entriesOf(s)).map(([k,x])=>[k,{...x,effect:x.core,store:'rediscoveries'}]),...Object.entries(personalOf(s)).filter(([,x])=>!x?.source) /* only Discovery grants; lesson/shop cores are never revoked */.map(([k,x])=>[k,{...x,effect:x.effectId,store:'personal'}])].filter(([discoveryId,x])=>{
    const d=(s.discovery?.records??[]).find(r=>r.id===discoveryId),e=rows.get(x.effect);
    // Revised/removed record, or a catalogue change that altered the matched profile.
    return !d||d.revision!==x.discoveryRevision||c.revision!==x.catalogRevision&&(!e?.draft||profileDigest(e)!==x.profileDigest);

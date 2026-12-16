@@ -7,7 +7,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const dice=(n,s)=>{let t=0;for(let i=0;i<n;i++)t+=1+rnd(s);return t};
 const md=v=>Math.floor((v-10)/2);
 // Equipment-derived effective attributes; never change the stored base score.
-function rc11EffectiveStat(h,k){return h.st[k]+(globalThis.VC_RC11?.effectiveStatBonus(S?.inv?.items,k)||0);}
+function rc11EffectiveStat(h,k){return h.st[k]+(globalThis.VC_RC11?.effectiveStatBonus(S?.inv?.items,k)||0)+(typeof spellcraftBoostBonus==='function'?spellcraftBoostBonus(h,k):0)+(typeof spellcraftFormStat==='function'?spellcraftFormStat(h,k):0);}
 const fm=c=>{c=Math.round(c);if(!c)return'0 Kupfer';const neg=c<0;c=Math.abs(c);const k=Math.floor(c/62500),g=Math.floor(c%62500/500),si=Math.floor(c%500/50),ku=c%50;const p=[];if(k)p.push(k+(k===1?' Krone':' Kronen'));if(g)p.push(g+' Gold');if(si)p.push(si+' Silber');if(ku)p.push(ku+' Kupfer');return(neg?'−':'')+p.join(' ')};
 const sg=n=>(n>=0?'+':'')+n;
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -456,7 +456,7 @@ const H=()=>S.hero, O=()=>ORIG[S.hero.origin];
 const prof=()=>2+Math.floor((H().level-1)/4);
 const castMod=()=>md(H().st[O().cast]);
 const xpNeed=L=>Math.round(300*Math.pow(L,1.8));
-function maxHp(){const h=H(),o=O(),c=md(h.st.KON);return Math.round(Math.max(10,10+o.hd+c+(h.level-1)*(Math.floor(o.hd/2)+1+c))+((S.buffs&&S.buffs.hp)||0)+M().hp)}
+function maxHp(){const h=H(),o=O(),c=md(h.st.KON);return Math.round(Math.max(10,10+o.hd+c+(h.level-1)*(Math.floor(o.hd/2)+1+c))+((S.buffs&&S.buffs.hp)||0)+M().hp)+(typeof spellcraftVitalityBonus==='function'?spellcraftVitalityBonus():0)}
 function maxMana(){const h=H(),cm=castMod(),bm=((S.buffs&&S.buffs.mana)||0)+M().mana;return Math.round(bm+(O().cls==='Magier'?6+2*(h.level-1)+2*Math.max(0,cm)+2:2+(h.level-1)+Math.max(0,cm)))}
 const hasRelic=id=>H().relics.includes(id);
 
