@@ -103,6 +103,8 @@ try:
         page.wait_for_function("!!H().spellcraftVitality")
         during=page.evaluate("()=>({max:maxHp(),hp:H().hp,bonus:H().spellcraftVitality.bonus})")
         assert during['bonus']==5 and during['max']==before['max']+5 and during['hp']==before['hp']+5,during
+        # Let the enemy turn animation finish before the fixture ends the combat.
+        page.wait_for_function("!U.busy&&!U.play")
         after=page.evaluate("()=>{S.combat=null;render();return {max:maxHp(),hp:H().hp,v:!!H().spellcraftVitality}}")
         assert after['max']==before['max'] and after['hp']==min(before['max'],max(1,during['hp']-5)) and not after['v'],after
         # Family 4 (decision 65): Gestaltwandlung at core rank II (30 core XP), wolf via
