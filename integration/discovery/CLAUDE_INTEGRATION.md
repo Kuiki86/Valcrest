@@ -1,0 +1,11 @@
+# Discovery ↔ Claude's Spellcraft integration (16.12.2026)
+## Exact source pins
+- Spellcraft #142: 3a1f63d92ad6389988a103b7c770263f74d81279, version 1.7.28; latest commit co-authored by Claude, WebKit qualification. [Existing successful Spellcraft CI](https://github.com/Kuiki86/Valcrest/actions/runs/49675855644).
+- Main: 275fe89f77ec990b6d2d5e6e36badb284b15a282.
+- Original Arcane Research #163: 8187d369fb033b9bbe06f6e5c77f4600357364e5, the exact reference used by Claude's Spellcraft CI, not an arbitrary newer tip.
+- Discovery: current PR #143 head, with explicit persisted research assignments and structured completion.
+## Scope and ownership
+Decision 52 remains binding: existing slot, native tx, ledger, save and existing workshop, no additional CAS/Outbox/store. The legacy server modules are not activated. Spellcraft provides the canonical catalog, research rules, all 123 installed reference/structured tasks, original model evaluation, local access, help, time, resource settlement and discipline XP. Discovery owns private workflow, assignment binding, original research launch/completion interfaces and quality/permission gates. The structured laboratory is the original pinned #163 model, not an alternative mini-game. Existing experimental grant/revocation restrictions remain; no live enablement.
+The CI assembles the three modules using the same ordered merges as Claude's verified run and executes the current host tests, original workshop and laboratory, Chromium/WebKit, source catalog report and modal. Additional native contract exercises the actual local Discovery startResearch transaction -> stored assignment -> native workshop -> original structured completion -> saved slot, with explicit test-only host assignment. Negative tests reject public dispatch, injected client assignments and wrong run. No new gameplay or balancing defaults, no duplicate solver.
+## Remaining gates
+Actual latest combined results must be checked for the new Discovery head. Typed profiles are not production grants. Main and Spellcraft source not changed; no release or merge. Existing assignment authority and native installation need gameplay qualification as a separate release decision; this work does not provide production auth or a new automatic research assignment policy.

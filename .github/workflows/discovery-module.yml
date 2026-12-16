@@ -21,10 +21,12 @@ jobs:
         run: node --test integration/discovery/*.test.mjs
   discovery-spellcraft-contract:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
-      SPELLCRAFT_SHA: 74e30060dbc83afe359199f97616350636471401
-      MAIN_SHA: c4d4483f2c2b3ecd1d12ffe0a815afc6c9a300d7
+      SPELLCRAFT_SHA: 3a1f63d92ad6389988a103b7c770263f74d81279
+      MAIN_SHA: 275fe89f77ec990b6d2d5e6e36badb284b15a282
+      ARCANE_RESEARCH_SHA: 8187d369fb033b9bbe06f6e5c77f4600357364e5
+      WORKSHOP_ENGINES: chromium,webkit
       DISCOVERY_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
       - uses: actions/checkout@v4
@@ -39,16 +41,33 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for sha in "$MAIN_SHA" "$SPELLCRAFT_SHA" "$DISCOVERY_SHA"; do
+          for sha in "$MAIN_SHA" "$SPELLCRAFT_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA"; do
             git cat-file -e "$sha^{commit}"
           done
           test "$(git rev-parse HEAD)" = "$DISCOVERY_SHA"
           printf 'Main=%s\nSpellcraft=%s\nDiscovery=%s\n' "$MAIN_SHA" "$SPELLCRAFT_SHA" "$DISCOVERY_SHA"
           git config user.name "Valcrest integration CI"
           git config user.email "ci@example.invalid"
+          # Use the same merge order as Claude's verified qualification tree.
+          # Detached CI checkout only; never push or change any branch.
+          git checkout --detach "$SPELLCRAFT_SHA"
           git merge --no-ff --no-edit "$MAIN_SHA"
-          git merge --no-ff --no-edit "$SPELLCRAFT_SHA"
+          git merge --no-ff --no-edit "$DISCOVERY_SHA"
+          git merge --no-ff --no-edit "$ARCANE_RESEARCH_SHA"
+          printf 'ArcaneResearch=%s\n' "$ARCANE_RESEARCH_SHA"
           git rev-parse HEAD
+      - name: Install original workshop browser dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/discovery-venv"
+          source "$RUNNER_TEMP/discovery-venv/bin/activate"
+          pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium webkit
+          echo "$RUNNER_TEMP/discovery-venv/bin" >> "$GITHUB_PATH"
+          chrome=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          test -x "$chrome"
+          echo "CHROME=$chrome" >> "$GITHUB_ENV"
       - name: Combined Discovery and Spellcraft regression
         shell: bash
         run: |
@@ -56,7 +75,9 @@ jobs:
           node --test integration/discovery/*.test.mjs
           SPELLCRAFT_REQUIRE_DISCOVERY=1 SPELLCRAFT_REQUIRE_HOST=1 bash integration/spellcraft/verify.sh
           node --test integration/discovery/control-protection.host.mjs integration/discovery/committed-turn.host.mjs integration/discovery/host-runtime.host.mjs integration/discovery/research-completion.host.mjs
-          node --test integration/discovery/native-ledger.host.mjs
+          node --test integration/discovery/native-ledger.host.mjs integration/discovery/native-local-assignment.host.mjs
+          node --test integration/spellcraft/ports/native-research-workshop.contract.mjs integration/spellcraft/ports/local-grant.contract.cjs
+          python integration/spellcraft/ports/hosted-arcane-browser.contract.py
           DISCOVERY_CATALOG_REPORT="$RUNNER_TEMP/discovery-catalog-audit.json" node --test integration/discovery/catalog-source.host.mjs
       - name: Catalog integration audit artifact
         uses: actions/upload-artifact@v4
