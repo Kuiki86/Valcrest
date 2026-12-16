@@ -46,7 +46,18 @@ export function createPracticalExamEngine(){
   const out=[],distinct=new Set();
   function dfs(s){
    if(out.length>=limit||s.flags.some(f=>bad.has(f)))return;
-   if(passed(p,s)){const key=[...s.used].sort().join("|");if(!distinct.has(key)){distinct.add(key);out.push([...s.used]);}return;}
+   if(passed(p,s)){
+    // Reject paths containing dispensable actions. Different solutions must
+    // use genuinely different minimal action sets, not just extra steps.
+    const redundant=s.used.some((_,i)=>{
+     let q=start(p);
+     for(const a of s.used.filter((_,j)=>j!==i)){q=move(p,q,a);if(!q)return false;}
+     return passed(p,q);
+    });
+    const key=[...s.used].sort().join("|");
+    if(!redundant&&!distinct.has(key)){distinct.add(key);out.push([...s.used]);}
+    return;
+   }
    for(const a of p.actions){const n=move(p,s,a.id);if(n)dfs(n);if(out.length>=limit)return;}
   }
   dfs(start(p));return out;
