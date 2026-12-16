@@ -4,7 +4,7 @@ const rows=c.spellSnapshot().entries;
 test('all 207 catalog entries typed; 35 native cores typed from game data, still never a personal grant',()=>{
  const natives=rows.filter(e=>e.nativeProfile);A.equal(natives.length,35);A.equal(rows.filter(e=>e.draft).length,207);
  for(const row of natives){
-  const p=row.nativeProfile;A.equal(p.previewOnly,true);A.equal(p.personalRankMapping,null);A.equal(p.nativeMaxRank,20);A.equal(row.live,false);
+  const p=row.nativeProfile;A.equal(p.previewOnly,true);A.equal(p.personalRankMapping,'native-mastery-min-1');A.equal(p.nativeMaxRank,20);A.equal(row.live,false);
   // Decision 58: typed profile derived only from the native game data.
   const op=row.draft.profile.operations[0];A.equal(op.capabilityId,'native_standard');A.equal(op.operationId,row.native.kind);A.equal(op.elementId??null,row.native.element??null);
   A.equal(row.draft.profile.operations.length,row.native.condition?2:1);A.deepEqual(row.draft.profile.contexts,['combat']);A.equal(row.draft.profile.trigger,'cast');

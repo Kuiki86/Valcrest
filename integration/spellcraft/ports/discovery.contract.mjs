@@ -44,9 +44,13 @@ const draft={...entry.draft,kind:'fusion',title:'Test',intent:'Test',primaryScho
 test('real registry and novelty APIs preserve missing information',()=>{
  const d=validateDraft(draft),school=resolveSchool(d,local);
  A.equal(school.assetId,'fx_arkan');A.ok(school.mentorIds.includes('npc_meisterin-liora-vane'));
- A.equal(local.capability('unlisted'),'unknown');A.ok(!local.checkCapabilities(['vitality_engine']).ready);
+ A.equal(local.capability('unlisted'),'unregistered'); // decision 59: complete registryA.ok(!local.checkCapabilities(['vitality_engine']).ready);
  A.ok(compareNovelty({...d,coreRoles:[...d.coreRoles].reverse()},c.spellSnapshot()).matches.includes(effect));
- A.equal(compareNovelty({...d,coreRoles:['001','002']},c.spellSnapshot()).status,'unknown');
+ // Decision 59: the catalogue is structurally complete, so an unmatched pair is
+ // a definite no-structural-match instead of unknown.
+ A.equal(c.spellSnapshot().complete,true);
+ A.equal(compareNovelty({...d,coreRoles:['001','002']},c.spellSnapshot()).status,'no-structural-match');
+ A.equal(compareNovelty({...d,coreRoles:['001','002']},{...c.spellSnapshot(),complete:false}).status,'unknown');
 });
 // Simulated authoritative registry for positive contract tests only.
 const registry=createRegistry({...snapshot,complete:true,capabilities:snapshot.capabilities.map(x=>({...x,status:'implemented'}))});
@@ -451,7 +455,7 @@ test('W15c/W16b: actual design task identities pass through original Discovery l
   const shop=createWorkshop({discovery,authenticate:async actorId=>({actorId}),load:async()=>input,resolveTrial:source.resolveTrial,
    commitLaunch:async x=>{committed++;attempt=x;return {committed:true,attempt:x,attemptId:'T1'};}});
   const plan=bridge.planDiscoveryResearch(input);
-  A.equal(plan.complete,false);A.equal(plan.tasks[0].status,'available'); // real registry remains incomplete
+  A.equal(plan.complete,true);A.equal(plan.tasks[0].status,'available'); // decision 59: real registry complete
   access.reachableMentorIds=[];await A.rejects(shop.launch('hero',request),/TASK_UNAVAILABLE/);access.reachableMentorIds=[mentorId];
   access.visibleMentorIds=[];await A.rejects(shop.launch('hero',request),/TASK_UNAVAILABLE/);access.visibleMentorIds=[mentorId];
   await A.rejects(shop.launch('foe',request));

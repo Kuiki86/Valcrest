@@ -7,7 +7,7 @@ const q={kind:'migrate',requestId:'req',expectedRevision:7,discoveryId:'trial'};
 test('current immutable 207-entry catalog, distinct roles and assets',()=>{
  const s=c.spellSnapshot();
  A.equal(s.entries.length,207);A.equal(s.entries.filter(x=>x.draft).length,207);
- A.equal(s.complete,false);A.throws(()=>s.entries.pop());
+ A.equal(s.complete,true);A.throws(()=>s.entries.pop());
  A.equal(c.snapshot().schools.length,25);A.equal(c.snapshot().disciplines.length,8);
  A.equal(c.combatSnapshot().specials.length,11);
  A.equal(c.resolveEffect('hervor','feuersturm').assetId,'fx_feuer');

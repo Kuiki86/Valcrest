@@ -25,9 +25,11 @@ async function fixture(qualified=false){
  const q={type:'grantExperiment',requestId:'grant1',discoveryId:'trial',expectedRunId:runId,expectedSaveRevision:s.persist.revision};
  return {s,g,mk,q,called:()=>called,readPersonalQualification};
 }
-test('real incomplete catalogue cannot grant even when a trusted port claims qualification',async()=>{
+test('real catalogue: a trusted port claim alone cannot grant (prototype capabilities stay unqualified)',async()=>{
+ // Decision 59: the catalogue is complete; the remaining gate is the profile
+ // qualification, which still requires implemented capabilities.
  const f=await fixture(),before=cp(f.s);
- await A.rejects(f.mk().execute('hero',f.q),/PERSONAL_CATALOG_UNQUALIFIED/);A.equal(f.called(),0);A.deepEqual(f.s,before);
+ await A.rejects(f.mk().execute('hero',f.q),/PERSONAL_PROFILE_UNQUALIFIED/);A.deepEqual(f.s,before);
  await A.rejects(f.mk({readPersonalQualification:undefined}).execute('hero',f.q),/LOCAL_DISCOVERY_ACTION_DISABLED/);
 });
 test('qualified fixture installs earned private entitlement once through original Discovery + native tx; no player grant fields',async()=>{

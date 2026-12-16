@@ -45,7 +45,7 @@ for(const row of rows)test(row.id+': actual native adapter cost, effect, isolati
  const denied=native.preview(()=>poor,q);A.equal(denied.status,'insufficient-resources');A.deepEqual(copy(poor.S()),before);
  const stale=from(original),staleBefore=copy(stale.S());
  A.throws(()=>native.preview(()=>stale,{...q,saveRevision:q.saveRevision+1}),/NATIVE_PREVIEW_STALE/);A.deepEqual(copy(stale.S()),staleBefore);
- A.equal(row.nativeProfile.personalRankMapping,null);A.equal(row.nativeProfile.previewOnly,true);
+ A.equal(row.nativeProfile.personalRankMapping,'native-mastery-min-1');A.equal(row.nativeProfile.previewOnly,true);
 });
 
 for(const row of rows)test(row.id+': native mastery thresholds and existing modifier quotes are read-only',()=>{
@@ -57,7 +57,8 @@ for(const row of rows)test(row.id+': native mastery thresholds and existing modi
   const before=copy(x.s),stats=x.g.spellStats(x.spell),r=native.inspectExisting(()=>x.g,q);
   A.equal(r.status,'native-read-only');A.equal(r.coreXP,xp);A.equal(r.masteryRank,rank);A.equal(r.coreLevel,x.g.coreLv(row.id));
   A.deepEqual(r.quote,{mana:stats.mana,hpCost:stats.hpCost,dice:stats.d,sides:stats.s,multiplier:stats.x,target:stats.t});
-  A.equal(r.personalRankMapping,null);A.ok(Object.isFrozen(r.quote));A.deepEqual(copy(x.s),before);
+  // Decision 59: personal rank = existing mastery, at least I.
+  A.equal(r.personalRankMapping,'native-mastery-min-1');A.equal(r.personalRank,Math.max(1,rank));A.ok(Object.isFrozen(r.quote));A.deepEqual(copy(x.s),before);
  }
  for(const rune of ['echo','blutzoll']){
   if(!x.hero.runes.includes(rune))x.hero.runes.push(rune);
@@ -78,7 +79,7 @@ for(const row of rows)test(row.id+': isolated original complete native turn, pay
  g.H().hp=1000;g.H().mana=100;g.C().en[0].hp=g.C().en[0].max=1000;
  const r=native.previewTurn(()=>g,q),after=copy(g.S());
  A.equal(r.status,'turn-preview');A.equal(r.paid.mana,r.quote.mana);A.equal(r.paid.hp,r.quote.hp);
- A.equal(r.stateDigest,c.hash(after));A.equal(r.personalRankMapping,null);A.ok(g.persistValid(after));A.deepEqual(copy(x.s),original);
+ A.equal(r.stateDigest,c.hash(after));A.equal(r.personalRankMapping,'native-mastery-min-1');A.ok(g.persistValid(after));A.deepEqual(copy(x.s),original);
  A.ok(r.combatEnded||r.roundAfter>=r.roundBefore);
  const poor=from(original);poor.H().mana=0;const before=copy(poor.S());
  A.equal(native.previewTurn(()=>poor,q).status,'insufficient-resources');A.deepEqual(copy(poor.S()),before);
