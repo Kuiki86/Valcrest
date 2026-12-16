@@ -1,0 +1,16 @@
+name: Musik regression
+on:
+  pull_request:
+    paths: ['data/app/07-systeme-klang.js','audio/**','tests/musik-zuordnung.cjs','.github/workflows/musik-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  musik:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/musik-zuordnung.cjs

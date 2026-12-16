@@ -1219,21 +1219,38 @@ const AMBM={kronhuegel:[[196,247,294,392],5200,'triangle'],arkanum:[[220,277,330
 /* Musikstücke (Dateien in audio/) */
 /* Ein Eintrag ist [Titel, Datei] oder eine Playlist [Titel, [[Titel, Datei], …]].
    Playlists laufen nacheinander und beginnen danach von vorn; Einzeltitel laufen in Schleife.
-   Novizen-Ambient: Liste unter 'schule', Knappen-Ambient: Liste unter 'knappe'. */
-const TRACKS={battle:['Battlemage','audio/battlemage.mp3'],boss:['Battlemage Epic','audio/battlemage_epic.mp3'],schule:['Novizen-Ambient',[['Way of the Novice','audio/way_of_the_novice.mp3'],['Halls of Ancient Knowledge','audio/halls_of_ancient_knowledge.mp3']]],knappe:['Knappen-Ambient',[['Oath of the Squire','audio/oath_of_the_squire.mp3'],['Where the River Flows','audio/where_the_river_flows.mp3']]],visier:['Im Visier der Grauen','audio/im_visier_der_grauen.mp3']};
+   Novizen-Ambient: Liste unter 'schule', Knappen-Ambient: Liste unter 'knappe'.
+   Welches Stück je Herkunft in Kampf, Bosskampf, Romanze und Verführung läuft, steht in MUSIK. */
+const TRACKS={battle:['Battlemage','audio/battlemage.mp3'],boss:['Battlemage Epic','audio/battlemage_epic.mp3'],schule:['Novizen-Ambient',[['Way of the Novice','audio/way_of_the_novice.mp3'],['Halls of Ancient Knowledge','audio/halls_of_ancient_knowledge.mp3']]],knappe:['Knappen-Ambient',[['Oath of the Squire','audio/oath_of_the_squire.mp3'],['Where the River Flows','audio/where_the_river_flows.mp3']]],visier:['Im Visier der Grauen','audio/im_visier_der_grauen.mp3'],
+ romNovize:['Burning Desire','audio/burning_desire.mp3'],verfNovize:['Seduction of the Flame','audio/seduction_of_the_flame.mp3'],
+ gosse:['A Stolen Tomorrow','audio/a_stolen_tomorrow.mp3'],kampfGosse:['The Streets Fight Back','audio/the_streets_fight_back.mp3'],bossGosse:['No Mercy for the Crown','audio/no_mercy_for_the_crown.mp3'],romGosse:['A Moment the World Cannot Steal','audio/a_moment_the_world_cannot_steal.mp3'],verfGosse:['A Thief’s Dirty Little Secret','audio/a_thiefs_dirty_little_secret.mp3'],
+ kampfKnappe:['The Weight of Steel','audio/the_weight_of_steel.mp3'],bossKnappe:['And Still We Stand','audio/and_still_we_stand.mp3'],romKnappe:['For you I would break my Oath','audio/for_you_i_would_break_my_oath.mp3']};
+/* Knappe ohne 'verf': Das Verführungslied fehlt noch, bis dahin läuft dort sein Ambient weiter. */
+const MUSIK={novize:{kampf:'battle',boss:'boss',rom:'romNovize',verf:'verfNovize'},gosse:{kampf:'kampfGosse',boss:'bossGosse',rom:'romGosse',verf:'verfGosse'},knappe:{kampf:'kampfKnappe',boss:'bossKnappe',rom:'romKnappe'}};
+const musik=()=>S&&S.hero&&MUSIK[S.hero.origin]||{};
+const isFightTrk=k=>Object.values(MUSIK).some(m=>m.kampf===k||m.boss===k);
+/* Stimmung außerhalb des Kampfes: 'verf' (nur 18+), 'rom' oder null. Sind Minderjährige in der Szene, immer null.
+   Romanze: Gespräch mit einer Romanze oder allein mit ihr in der Szene. Der Begleiter zählt nur im Gespräch, sonst liefe das Lied dauernd. */
+function trackMood(){if(!S||S.combat)return null;const sc=S.scene||{},N=S.npcs||{},tk=S.talk&&S.talk.n;
+ const da=(sc.anw||sc.anwesend||[]).map(a=>a&&a.wer).filter(n=>n&&n!==(S.hero||{}).name&&!/^(du|held|heldin|der held|die heldin)$/i.test(n));
+ const kind=n=>!!((N[n]||{}).minor||fskMinor(n));if([tk,...da].some(n=>n&&kind(n)))return null;
+ if(S.mature&&((S.log||[]).slice(-4).some(l=>l&&l.who==='fsk')||(S.opts||[]).some(o=>o&&o.c&&o.c.intim&&!kind(o.c.intim))))return'verf';
+ const lieb=n=>!!(N[n]&&N[n].rom);if(tk)return lieb(tk)?'rom':null;
+ return da.length===1&&lieb(da[0])&&!(S.comp&&S.comp.n===da[0])?'rom':null}
 const trkList=k=>{const p=TRACKS[k][1];return Array.isArray(p)?p:[[TRACKS[k][0],p]]};
 const trkTitle=k=>{const a=SND.trks&&SND.trks[k],l=trkList(k);return l[a?(+a.dataset.i||0)%l.length:0][0]};
-const trackFor=()=>S&&S.hero&&S.hero.origin==='novize'?(!inPrologue()&&(STY().heat||0)>0?'visier':'schule'):S&&S.hero&&S.hero.origin==='knappe'?'knappe':null;
-const fightTrack=()=>S&&S.hero&&S.hero.origin==='novize'&&S.combat?((S.combat.en||[]).some(e=>e.tier==='boss')?'boss':'battle'):null;
+const baseTrack=()=>S&&S.hero&&S.hero.origin==='novize'?(!inPrologue()&&(STY().heat||0)>0?'visier':'schule'):S&&S.hero&&S.hero.origin==='knappe'?'knappe':S&&S.hero&&S.hero.origin==='gosse'?'gosse':null;
+const trackFor=()=>musik()[trackMood()]||baseTrack();
+const fightTrack=()=>S&&S.combat&&musik()[(S.combat.en||[]).some(e=>e.tier==='boss')?'boss':'kampf']||null;
 function fadeTo(a,to,ms,done){clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/ms);a.volume=clamp(from+(to-from)*p,0,1);if(p>=1){clearInterval(a._f);a._f=null;done&&done()}},50)}
 function trkStart(a,v,ms){if(document.hidden)return;a.volume=Math.min(a.volume,v);const pr=a.play();if(pr&&pr.then)pr.then(()=>fadeTo(a,v,ms)).catch(()=>{if(SND.trkWait)return;SND.trkWait=1;const go=()=>{SND.trkWait=0;document.removeEventListener('pointerdown',go,true);document.removeEventListener('keydown',go,true);if(SND.trk&&SND.ambLoc&&String(SND.ambLoc).startsWith('trk:')){SND.trk.volume=0;SND.trk.play().then(()=>fadeTo(SND.trk,trkVol(),1500)).catch(()=>{})}};document.addEventListener('pointerdown',go,true);document.addEventListener('keydown',go,true)})}
 const trkVol=()=>clamp((((S&&S.settings)||{}).vol??.7)*.4,0,1);
-function trackPlay(k){const v=trkVol(),old=SND.trk,fight=k==='battle'||k==='boss'||(old&&['battle','boss'].includes(old.dataset.k));const ms=fight?1200:4000;
+function trackPlay(k){const v=trkVol(),old=SND.trk,fight=isFightTrk(k)||(old&&isFightTrk(old.dataset.k));const ms=fight?1200:4000;
  if(!k){if(old&&!old.paused)fadeTo(old,0,600,()=>old.pause());return}
  if(old&&old.dataset.k===k){if(old.paused){old.volume=0;trkStart(old,v,1200)}else fadeTo(old,v,300);return}
  SND.trks=SND.trks||{};let a=SND.trks[k];if(!a){const l=trkList(k);a=new Audio(l[0][1]);a.loop=l.length===1;a.preload='auto';a.dataset.k=k;a.dataset.i='0';a.title=l[0][0];SND.trks[k]=a;
   if(l.length>1)a.addEventListener('ended',()=>{const i=(+a.dataset.i+1)%l.length;a.dataset.i=String(i);a.src=l[i][1];a.title=l[i][0];if(SND.trk===a&&SND.ambLoc==='trk:'+k&&!document.hidden)a.play().catch(()=>{})})}
- if(k==='battle'||k==='boss')a.currentTime=0;a.volume=0;SND.trk=a;
+ if(isFightTrk(k))a.currentTime=0;a.volume=0;SND.trk=a;
  if(old&&!old.paused)fadeTo(old,0,ms,()=>old.pause());trkStart(a,v,old&&!old.paused?ms:1500)}
 document.addEventListener('visibilitychange',()=>{if(!SND.trk)return;if(document.hidden)SND.trk.pause();else if(SND.ambLoc&&String(SND.ambLoc).startsWith('trk:')){SND.trk.volume=0;trkStart(SND.trk,trkVol(),800)}});
 function ambient(){let want=sndOn()&&(S.settings||{}).amb!==false&&S.hero&&U.screen==='game'?(S.combat?'kampf':S.loc):null;if(want==='kampf'&&fightTrack())want='trk:'+fightTrack();else if(want&&want!=='kampf'&&trackFor())want='trk:'+trackFor();if(want===SND.ambLoc)return;SND.ambLoc=want;if(SND.amb){clearInterval(SND.amb.t);try{SND.amb.drone.stop()}catch(e){}SND.amb=null}
