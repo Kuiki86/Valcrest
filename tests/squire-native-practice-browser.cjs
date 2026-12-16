@@ -173,6 +173,70 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]';
    assert.deepEqual(errors,[]);
    console.log('PASS native Liber Disciplinae',browserType.name(),viewport);
    await ctx.close();
+   // Separate real SW context, because the default production registration
+   // intentionally requires HTTPS and the loopback CI server is HTTP.
+   // Warm one controlled boot; this is returning-player offline, not fresh offline install.
+   if(browserType===chromium){
+    const offline=await browser.newContext({viewport,serviceWorkers:'allow'}),p=await offline.newPage();
+    try{
+     await p.goto(URL);
+     await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
+     await p.evaluate(async()=>{await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;});
+     await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+     await p.reload();
+     await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
+     await p.evaluate(()=>{dm=()=>{};tutOpen=()=>{};newGame({name:'Offline Liber',gender:'w',origin:'knappe',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});closeModal();S.loc='kronhuegel';S.pending=null;S.talk=null;U.view='story';render();});
+     await p.locator(entry).first().click();
+     await p.locator('#mbox [data-squire-practice="active"]').waitFor();
+     await p.locator('#mbox [data-a="close"]').first().click();
+     const offlineSlot=await p.evaluate(async()=>{save();await flush();return U.slot||1;});
+     await p.waitForFunction(()=>!saving&&!dirty);
+     const cached=await p.evaluate(async()=>{const files=['practical-exams.mjs','learning-access.mjs','wild-martial-lessons.json','wild-lessons.json','church-curriculum.json','philosophy-curriculum.json'];return Promise.all(files.map(async f=>Boolean(await caches.match(new URL('integration/squire/'+f,document.baseURI)))));});
+     assert.deepEqual(cached,[true,true,true,true,true,true]);
+     await offline.setOffline(true);
+     await p.reload({waitUntil:'domcontentloaded'});
+     await p.locator('[data-a="continue"][data-n="'+offlineSlot+'"]').first().click();
+     await p.waitForFunction(()=>U.screen==='game');
+     await p.locator(entry).first().click();
+     await p.locator('#mbox [data-squire-practice="active"]').waitFor();
+     const pick=v=>p.locator('#mbox [data-v="disciplinae:'+v+'"]').click();
+     await pick('lesson:WML-01');
+     for(const action of engine.solve('WML-01',0,1)[0])await pick('pick:'+action);
+     await pick('record');
+     await p.evaluate(async()=>{save();await flush();});
+     await p.waitForFunction(()=>!saving&&!dirty);
+     assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem(lkey(U.slot||1))).rc11Knowledge.mastery.includes('squire:practice:v1:WML-01')),true);
+     console.log('PASS native Liber Disciplinae controlled offline reload and record');
+    }finally{await offline.close();}
+    // Real failed fetch, and late completion after closing the loading modal.
+    const fault=await browser.newContext({viewport,serviceWorkers:'block'}),p2=await fault.newPage();
+    try{
+     await fault.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
+     await p2.goto(URL);
+     await p2.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
+     await p2.evaluate(()=>{dm=()=>{};tutOpen=()=>{};newGame({name:'Loader Liber',gender:'w',origin:'knappe',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});closeModal();S.loc='kronhuegel';S.pending=null;S.talk=null;U.view='story';render();});
+     const pattern='**/integration/squire/wild-lessons.json';
+     await p2.route(pattern,r=>r.abort());
+     await p2.locator(entry).first().click();
+     await p2.locator('#mbox').getByText('Die Lehrwerkstatt ist derzeit nicht verfügbar.').waitFor();
+     await p2.locator('#mbox [data-a="close"]').first().click();
+     await p2.unroute(pattern);
+     let release,seen;const blocked=new Promise(r=>release=r),requested=new Promise(r=>seen=r);
+     await p2.route(pattern,async r=>{seen();await blocked;await r.continue();});
+     await p2.locator(entry).first().click();
+     await requested;
+     await p2.locator('#mbox [data-squire-loading]').waitFor();
+     await p2.locator('#mbox [data-a="close"]').first().click();
+     const response=p2.waitForResponse(r=>r.url().endsWith('/wild-lessons.json'));
+     release();await response;
+     // A fresh successful open is allowed; the old session must not reopen it.
+     await p2.waitForFunction(()=>!document.querySelector('#modal.on'));
+     await p2.unroute(pattern);
+     await p2.locator(entry).first().click();
+     await p2.locator('#mbox [data-squire-practice="active"]').waitFor();
+     console.log('PASS native Liber Disciplinae fetch failure and closed loading session');
+    }finally{await fault.close();}
+   }
   }finally{await browser.close();}
  }
 })().catch(e=>{console.error(e);process.exitCode=1;});
