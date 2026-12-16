@@ -56,12 +56,16 @@ if [[ -f "$base/../discovery/revocation.mjs" && -f "$base/../discovery/spellcraf
  node --test "$base/ports/revoke.test.cjs" "$base/ports/final-revoke.contract.cjs"
 fi
 if [[ -f "$base/../discovery/registry.mjs" ]]; then
+ # Decision 57 way 1: question choices only from known executable spells.
+ node "$base/ports/discovery-question-catalog.contract.mjs" "$base/../discovery"
  if [[ -f "$host/tests/helpers/host.cjs" ]]; then
   node "$base/ports/discovery.contract.mjs" "$base/../discovery" "$host"
   node "$base/ports/native-persistent.contract.mjs" "$base/../discovery" "$host"
   if [[ -n "${CHROME:-}" ]]; then python3 "$base/ports/native-arena-browser.contract.py" "$host"; python3 "$base/ports/native-workshop-browser.contract.py" "$host"; fi
   # Decision 57: free study in the real game (needs the pinned research source).
   if [[ -n "${CHROME:-}" && -n "${ARCANE_RESEARCH_SHA:-}" ]]; then python3 "$base/ports/native-study-browser.contract.py" "$host"; fi
+  # Decision 57 part 2: Liber Inventorum with the local Discovery host in the real game.
+  if [[ -n "${CHROME:-}" && -n "${ARCANE_RESEARCH_SHA:-}" ]]; then python3 "$base/ports/native-discovery-browser.contract.py" "$host"; fi
  else
   node "$base/ports/discovery.contract.mjs" "$base/../discovery"
  fi

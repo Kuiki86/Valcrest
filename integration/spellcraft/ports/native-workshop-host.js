@@ -219,6 +219,48 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
    return {verified:true,taskId:b.taskId,trial,researchCatalogRevision:catalog.revision,stage:seed%3,seed};
   }
  });
+ // Decision 57 part 2: Discovery research assignment from the original
+ // curriculum. Lessons of the discovery school's mentors whose registered
+ // effects include a related effect; otherwise the next unsolved foundation
+ // lesson of those mentors. Lessons already solved (research XP awarded)
+ // count: they stay in the plan as not required. Access is the real native
+ // projection; launch re-checks everything as for any assignment.
+ function discoveryContext(env,state,stage){
+  const s=live(),i=installation(),catalog=project(i);
+  ok(study&&same(env?.save,s)&&env.ownerId===ownerId&&env.runId===runId&&env.epoch===i.epoch&&env.revision===s.persist.revision,'DISCOVERY_RESEARCH_CONTEXT');
+  ok(state?.ownerId===ownerId&&state.stage===stage&&state.catalogRevision===c.revision&&!isStudy(state.id),'DISCOVERY_RESEARCH_STATE');
+  return {s,i,catalog,context:{verified:true,ownerId,runId,epoch:i.epoch,saveRevision:s.persist.revision,mode:'world',hostReady:true,catalogRevision:c.revision}};
+ }
+ function discoveryStartEvidence(env,state,effectIds){
+  const {s,i,catalog,context}=discoveryContext(env,state,'classified');
+  ok(Array.isArray(effectIds)&&effectIds.every(id),'DISCOVERY_RESEARCH_EFFECTS');
+  const school=c.snapshot().schools.find(x=>x.id===state.draft.primarySchoolId&&x.kind===state.draft.schoolKind);
+  const mentors=(school?.mentorIds??[]).filter(k=>studyKeys.includes(k));
+  ok(mentors.length,'DISCOVERY_RESEARCH_NO_MENTOR');
+  const effects=new Set(effectIds),done=solved(s),entry=t=>catalog.tasks.find(x=>x.id===t.id);
+  const taught=design.tasks.filter(t=>entry(t)&&(mentors.includes(t.leadMentorId)||mentors.includes(t.deputyMentorId)));
+  const mentorOf=t=>mentors.includes(t.leadMentorId)?t.leadMentorId:t.deputyMentorId;
+  const picks=taught.filter(t=>entry(t).effectIds.some(e=>effects.has(e))).slice(0,3)
+   .map(t=>({t,e:entry(t),effectId:entry(t).effectIds.find(e=>effects.has(e))}));
+  if(!picks.some(p=>!Object.hasOwn(done,p.t.id))){
+   const next=taught.find(t=>entry(t).researchKind==='foundation'&&!Object.hasOwn(done,t.id));
+   if(next)picks.push({t:next,e:entry(next),effectId:null});
+  }
+  ok(picks.some(p=>!Object.hasOwn(done,p.t.id)),'DISCOVERY_RESEARCH_NO_TASK');
+  const tasks=picks.map((p,k)=>({assignmentId:'A'+(k+1)+'-'+p.t.id,taskId:p.t.id,mentorId:mentorOf(p.t),learningGoal:p.e.learningGoals[0],
+   effectId:p.effectId,required:!Object.hasOwn(done,p.t.id),purpose:p.effectId?'effect':'principle',researchRevision:1}));
+  const stamp={ownerId,discoveryId:state.id,discoveryRevision:state.revision,catalogRevision:c.revision};
+  const assignment={...stamp,verified:true,planId:'disc-'+c.hash([state.id,state.revision,catalog.revision,tasks]).slice(0,40),
+   researchCatalogRevision:catalog.revision,complete:true,tasks};
+  const access=projectAccess(game,context,assignment,i,structuredTrials??undefined);
+  return copy({researchAssignment:assignment,researchCatalog:catalog,researchAccess:access});
+ }
+ // Read-only plan for Liber Inventorum (current real access).
+ function discoveryPlan(env,state){
+  const {catalog,i,context}=discoveryContext(env,state,'researching');
+  const a=readAssignment(env,state,catalog),access=projectAccess(game,context,a,i,structuredTrials??undefined);
+  return discovery.planDiscoveryResearch({state,registry:discovery.createRegistry(c.snapshot()),assignment:a,catalog,access});
+ }
  const recovery=createStaleReservationRecovery({game,discovery,openIsolated,ownerId,runId,slot,readStudyState});
  function listResearch(){
   const s=live(),i=installation(),catalog=project(i),context={verified:true,ownerId,runId,epoch:i.epoch,saveRevision:s.persist.revision,mode:'world',hostReady:true,catalogRevision:c.revision};
@@ -238,7 +280,7 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
    const state=record.study?studyState(record.id):discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:record.id,requestId:'native-reference-list'}).state;
    const a=readAssignment(env,state,catalog),access=projectAccess(game,context,a,i,structuredTrials??undefined);
    const plan=discovery.planDiscoveryResearch({state,registry,assignment:a,catalog,access});
-   for(const t of plan.tasks.filter(t=>t.status==='available'&&(Object.hasOwn(content.rows,t.taskId)||structuredIds.has(t.taskId)))){
+   for(const t of plan.tasks.filter(t=>t.status==='available'&&t.required!==false&&(Object.hasOwn(content.rows,t.taskId)||structuredIds.has(t.taskId)))){
     const attempts=Object.values(s.spellcraft?.workshop?.attempts??{}).filter(x=>x.actorId===ownerId&&x.runId===runId&&x.epoch===i.epoch&&x.discoveryId===state.id&&x.discoveryRevision===state.revision&&x.planId===plan.planId&&x.assignmentId===t.assignmentId&&x.researchRevision===t.researchRevision);
     if(attempts.some(x=>x.status==='completed'))continue;
     const resume=attempts.some(x=>x.status==='open'),mentorName=nativeName(game,t.mentorId)[0];
@@ -269,6 +311,7 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
   const stale=recovery.list();ok(stale.saveRevision===s.persist.revision,'WORKSHOP_CONTEXT');
   return c.freeze({runId,saveRevision:s.persist.revision,rows,staleReservations:stale.rows});
  }
- return Object.freeze({enabled:true,installation:()=>copy(installation()),catalog:()=>copy(project(installation())),listResearch,abortStaleReservation:q=>{live();return recovery.abort(q);},openResearch:q=>api.openResearch(token,q),completeResearch:q=>api.completeResearch(token,q),abortResearch:q=>api.abortResearch(token,q),helpResearch:q=>api.helpResearch(token,q)});
+ return Object.freeze({enabled:true,installation:()=>copy(installation()),catalog:()=>copy(project(installation())),listResearch,
+  ...(study?{discoveryStartEvidence,discoveryPlan}:{}),abortStaleReservation:q=>{live();return recovery.abort(q);},openResearch:q=>api.openResearch(token,q),completeResearch:q=>api.completeResearch(token,q),abortResearch:q=>api.abortResearch(token,q),helpResearch:q=>api.helpResearch(token,q)});
 }
 module.exports={createNativeWorkshopHost,createNativeReferenceWorkshop};

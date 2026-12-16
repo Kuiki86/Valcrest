@@ -67,6 +67,8 @@ const modelFiles=['arcana/model.js','mechanica/model.js','labs/core.js',...labNa
 if(researchContent){
  for(const f of ['arcane-structured-research.js',...practicalFiles.map(n=>n+'.js')])collect(path.join(ports,f));
  for(const f of modelFiles)collect(path.join(arc,f));
+ // Decision 57 part 2: local Discovery host (Liber Inventorum in the game).
+ collect(path.join(ports,'local-discovery-host.js'));
 }
 // Replace only literal, allowlisted internal imports. Generated IDs are relative
 // to the repository, so the result is reproducible on different build machines.
@@ -84,6 +86,9 @@ for(const [file,source] of modules){
  factories.push(json(key(file))+':(module,__vcWorkshopRequire)=>{\n'+code+'\n}');
 }
 const output='// Generated from original Spellcraft modules; do not edit.\n'+
+ (researchContent?"import * as workflow from '../integration/discovery/workflow.mjs';\n"+
+  "import * as screens from '../integration/discovery/ui-bridge.mjs';\n"+
+  "import * as drafts from '../integration/discovery/discovery.mjs';\n":'')+
  "import * as launch from '../integration/discovery/research-launch.mjs';\n"+
  "import * as completion from '../integration/discovery/research-completion.mjs';\n"+
  "import * as save from '../integration/discovery/save-adapter.mjs';\n"+
@@ -108,7 +113,10 @@ const researchExport=!researchContent?'':
  'export const researchSourceCommit=researchData.sourceCommit;\n'+
  'export const practicalBenches=Object.freeze(practical.map(x=>Object.freeze({taskId:x.taskId,revision:x.revision,execute:(spec,answer)=>x.execute(structuredClone(spec),structuredClone(answer))})));\n'+
  'export function createNativeResearchWorkshop(config){const structuredTrials=structuredFactory.createStructuredResearch({sourceCommit:researchData.sourceCommit,design:design.designSnapshot(),catalogRevision:catalogue.revision,models,practical,teachingPractical:policy.teachingIds,lessons});'+
- 'return host.createNativeReferenceWorkshop({...config,discovery:{...launch,...completion,...save,...registry,...assignments},lessonContent:'+json(lessonContent)+',randomSeed:()=>globalThis.crypto.getRandomValues(new Uint32Array(1))[0],structuredTrials,structuredRules:rules.createStructuredSimulationRules(structuredTrials.virtualTaskIds()),lessons,study:true});}\n';
+ 'return host.createNativeReferenceWorkshop({...config,discovery:{...launch,...completion,...save,...registry,...assignments},lessonContent:'+json(lessonContent)+',randomSeed:()=>globalThis.crypto.getRandomValues(new Uint32Array(1))[0],structuredTrials,structuredRules:rules.createStructuredSimulationRules(structuredTrials.virtualTaskIds()),lessons,study:true});}\n'+
+ 'export function createNativeDiscoveryHost(config){const {openLedgerSandbox,...rest}=config??{};if(typeof openLedgerSandbox!=="function")throw Error("DISCOVERY_LEDGER_SANDBOX");'+
+ 'const workshop=createNativeResearchWorkshop(rest);return load('+json(key(path.join(ports,'local-discovery-host.js')))+').createLocalDiscoveryHost({game:rest.game,workshop,openLedgerSandbox,'+
+ 'discovery:{...save,...registry,...assignments,...workflow,...screens,questions:drafts.questions},newId:()=>globalThis.crypto.randomUUID()});}\n';
 const target=process.argv[2];if(!target)throw Error('OUTPUT_PATH_REQUIRED');
 fs.writeFileSync(target,output+researchExport);
 console.log('Native workshop browser bundle',c.revision,Buffer.byteLength(output),'bytes');

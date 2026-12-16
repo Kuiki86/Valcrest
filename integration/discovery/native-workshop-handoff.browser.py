@@ -66,11 +66,15 @@ try:
             workshop=page.locator('#vc-native-research-workshop')
             expect(workshop).to_be_visible()
             expect(panel).to_have_count(0)
-            expect(workshop.get_by_text('keine Materialien',exact=False)).to_be_visible()
+            # Decision 57: free-study cards of the present mentor appear beside the
+            # Discovery assignment; this test follows the assignment card only.
+            assigned=workshop.locator('section.card').filter(has_not_text='Freies Studium')
+            expect(assigned).to_have_count(1)
+            expect(assigned.get_by_text('keine Materialien',exact=False)).to_be_visible()
             # Navigation did not charge, create a second modal, or launch a trial.
             nav=page.evaluate("()=>({revision:S.persist.revision,ledger:S.persist.ledger.length,minutes:S.day*1440+S.min,xp:S.hero.xp,legacy:window.discoveryLegacyCalls})")
             assert nav==dict(before,legacy=0),nav
-            workshop.get_by_role('button',name='Aufgabe öffnen',exact=True).click()
+            assigned.get_by_role('button',name='Aufgabe öffnen',exact=True).click()
             frame=page.frame_locator('#vc-native-research-workshop iframe')
             expect(frame.locator('#mode')).to_contain_text('gebundener Versuch')
             lab=page.frames[-1]
@@ -86,7 +90,9 @@ try:
             result=page.evaluate("""async()=>{save();await flush();const p=JSON.parse(await loadSave(2));return {xp:p.spellcraft.workshop.research.awards['ELE-001'].xpHundredths,heroXp:p.hero.xp,minutes:p.day*1440+p.min,ledger:p.persist.ledger.length,slot:U.slot,legacy:window.discoveryLegacyCalls,personal:!!p.spellcraft.experimental,proposals:p.discovery.proposals.length};}""")
             assert result=={'xp':1100,'heroXp':before['xp'],'minutes':before['minutes']+30,'ledger':before['ledger']+3,'slot':2,'legacy':0,'personal':False,'proposals':0},result
             frame.get_by_role('button',name='Versuch schließen').click()
-            expect(workshop.get_by_text('Hier ist aktuell keine offene Forschungsaufgabe verfügbar.')).to_be_visible()
+            # The completed assignment is no longer offered (free study may remain).
+            expect(workshop.locator('section.card').filter(has_not_text='Freies Studium')).to_have_count(0)
+            expect(workshop.locator('section.card').filter(has=page.get_by_role('heading',name=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require(process.argv[1]).loadLessonContent().lessons['ELE-001'].name))",str(root/'integration/spellcraft/ports/arcane-reference-content.cjs')])),exact=True))).to_have_count(0)
             # Leave the workshop and test the explicit native-mode closed gate.
             page.evaluate("()=>{closeModal();S.scene={loc:S.loc,ort:'Straße'};U.view='spells';render();}")
             entry.click()

@@ -42,6 +42,31 @@ async function spellcraftInstallWorkshopHost(config){
   return m.createNativeResearchWorkshop({enabled:true,...spellcraftNativeWorkshopPorts()});}
  return createBrowserWorkshop({...config,...spellcraftNativeWorkshopPorts()});
 }
+// Decision 57 part 2: local Discovery host for Liber Inventorum. Installed
+// only where the research runtime is deployed (lazy probe on the spellbook);
+// an explicitly installed host is never replaced. All checks and every write
+// run in the host against the existing save; this is only the native port.
+function spellcraftOpenLedgerSandbox(base){
+ const live=S,slot=U.slot,draft=structuredClone(base);
+ const run=fn=>{if(S!==live||U.slot!==slot)throw Error('STALE_NATIVE_SAVE');S=draft;try{return fn();}finally{S=live;}};
+ return Object.freeze({S:()=>draft,persistValid:x=>run(()=>persistValid(x)),tx:(...a)=>run(()=>tx(...a))});
+}
+let spellcraftDiscoveryProbe=null;
+function spellcraftLocalDiscoveryProbe(){
+ if(spellcraftDiscoveryProbe||typeof window==='undefined'||window.ValcrestDiscoveryHost)return;
+ let url;try{url=new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href;}catch(_){spellcraftDiscoveryProbe=Promise.resolve();return;}
+ spellcraftDiscoveryProbe=import(url).then(m=>{
+  if(typeof m.createNativeDiscoveryHost!=='function'||window.ValcrestDiscoveryHost)return;
+  let cached=null;
+  const host=()=>{const key=S.persist.run_id+':'+U.slot;
+   if(cached?.key!==key)cached={key,h:m.createNativeDiscoveryHost({enabled:true,...spellcraftNativeWorkshopPorts(),openLedgerSandbox:spellcraftOpenLedgerSandbox})};
+   return cached.h;};
+  const fresh=async fn=>{try{return await fn(host());}catch(e){cached=null;throw e;}};
+  window.ValcrestDiscoveryHost=Object.freeze({enabled:true,researchMode:'native',
+   readScreen:()=>fresh(h=>h.readScreen()),execute:q=>fresh(h=>h.execute(q)),newId:()=>crypto.randomUUID()});
+  if(U.screen==='game'&&U.view==='spells'&&!$('#modal').classList.contains('on'))render();
+ }).catch(()=>{});
+}
 // Research workshop entry: the saved approved assignment is only a visibility
 // hint. The native host independently verifies all access and every mutation.
 function spellcraftResearchEntryAvailable(){

@@ -6,7 +6,7 @@ const {isDeepStrictEqual:same}=require('node:util');
 const {ok,id,int}=require('../valcrest_spellcraft_work/modular_transaction');
 const c=require('./catalog');
 const {createExistingSaveBoundary}=require('./existing-save');
-const {createSealer,installer}=require('./game');
+const {createSealer,installer}=require('./native-sealer');
 const copy=x=>structuredClone(x);
 const privateCommands=new Set(['create','revise','answer','classify','startResearch','researchComplete','balanceComplete','simulationComplete','review']);
 function createLocalDiscovery({game,discovery,authenticate,authorize,readEpoch,resolveEvidence,openIsolated,
