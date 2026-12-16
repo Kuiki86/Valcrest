@@ -1,0 +1,1042 @@
+{
+  "archiveCommit": "9aa7b58105b23e3f5a573ed2978c55428e978e71",
+  "archiveBranch": "archive/spellcraft-pre-module-split-2026-12-15",
+  "reason": "Historische Test-/Audit-Ausgaben vor 1.7.15, Übergabestartdateien 1.6.x und doppelte historische ZIP-Pakete. Kein Quellcode, keine aktuell benötigte Laufzeitdatei und keine Entscheidung entfernt. Vor endgültiger Freigabe verify.sh ausführen.",
+  "files": [
+    {
+      "path": "Valcrest_Spellcraft_1.6.7_Chronicle_Prototyp.zip",
+      "blob": "97a263f7b0ab9fa99b9cb929e118956eb03ec33c",
+      "bytes": 93419
+    },
+    {
+      "path": "Valcrest_Spellcraft_Research_1.5.zip",
+      "blob": "9417dbe2cd17456c040cb32b334c242d1f41c14e",
+      "bytes": 38143
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.10.md",
+      "blob": "61ceac05d3c74800d0b447c05248627663124199",
+      "bytes": 5839
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.11.md",
+      "blob": "1b2e6d87f9e8666c6b50169c06930fe2b961d434",
+      "bytes": 1541
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.12.md",
+      "blob": "1cc7325f326210d2e1c39a3cb1d99c3990b55704",
+      "bytes": 1443
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.13.md",
+      "blob": "7086d685f689b32c7c8fdf5c7c68b06668223a44",
+      "bytes": 1507
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.14.md",
+      "blob": "acd622092c8bd92408536adce1c69946ce95b3df",
+      "bytes": 1502
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.15.md",
+      "blob": "dd0a845fc31d908da733557d2af8da382ecfc3ed",
+      "bytes": 1727
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.16.md",
+      "blob": "e0fb5dd0b4c393db10a139892432b74785ca2bdd",
+      "bytes": 1754
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.17.md",
+      "blob": "f5dc38f0737ba60a947128fa1087a61f3898dc5e",
+      "bytes": 1760
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.18.md",
+      "blob": "4a7cc70b7577e3d5ebc0b9399c0a3a0c75b24e48",
+      "bytes": 1876
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.19.md",
+      "blob": "1838365924fdda5567c8bf7ba95d685a60cc0953",
+      "bytes": 2105
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.20.md",
+      "blob": "54c26024ae4020348491ffad7c88bf61014f767d",
+      "bytes": 2230
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.21.md",
+      "blob": "6fb19af0249126b23c366d82e5e252c8f2017470",
+      "bytes": 2089
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.22.md",
+      "blob": "567265b6bca84fe831166c655cad22ddca17486c",
+      "bytes": 2100
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.23.md",
+      "blob": "dd666525e531b8bac03a1e3801e4b3f917df280f",
+      "bytes": 2251
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.24.md",
+      "blob": "ece986d24cba4b8f6e71a9c39b4f05e7409b7e9f",
+      "bytes": 2101
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.25.md",
+      "blob": "12809a88faa594830e93754b38a23aed213b6214",
+      "bytes": 1940
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.26.md",
+      "blob": "59600ea521745754327c19b566f31c7cc9d2717a",
+      "bytes": 2036
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.27.md",
+      "blob": "278f8f88405125aee6b081877c60ac2d31da4d88",
+      "bytes": 2167
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.28.md",
+      "blob": "d87560ec63d9c4aa1b4ab6fbfd5cd16f12d6d048",
+      "bytes": 2200
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.29.md",
+      "blob": "1f81720e5aa0954569e492844997b6d7ffd23207",
+      "bytes": 1786
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.30.md",
+      "blob": "2ee6a65a3832022fcd1565093404b7dff0bef208",
+      "bytes": 1749
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.31.md",
+      "blob": "ce9672ee628f1cb94cacbbad50b926ba061092f3",
+      "bytes": 1740
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.32.md",
+      "blob": "d651c567ce2cb7aa7ba4090667aacdc8a0b1cdec",
+      "bytes": 1860
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.33.md",
+      "blob": "b502cc88cf5eeefd8734f33012568214ae73ae5c",
+      "bytes": 1844
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.34.md",
+      "blob": "688bb888b967c66314e173610c33e920c98cbc5a",
+      "bytes": 1815
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.35.md",
+      "blob": "a306b4d44f28650d7f8f6eb67136a8c9740033e9",
+      "bytes": 1844
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.36.md",
+      "blob": "53875195923aca9288e209175fab048ad1886574",
+      "bytes": 2465
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.8.md",
+      "blob": "e3a44846680b4e95fe9aa79648e1e0c5e768809b",
+      "bytes": 8017
+    },
+    {
+      "path": "Valcrest_UEBERGABE_START_1.6.9.md",
+      "blob": "88152e8b98bacc3488c7de25bf00011e023a0b41",
+      "bytes": 5034
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_ASSERTIONS_1.7.1a.txt",
+      "blob": "d80d4e2c544b0ced82d0fa6631e245610a1ee999",
+      "bytes": 230
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_ASSERTIONS_1.7.2.txt",
+      "blob": "8b5b075f8f0a53aaca50e55a3e1fd22a9be98b9c",
+      "bytes": 230
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_INTERIM_1.7.8b.txt",
+      "blob": "2c70f4eef490cbca00a09bd550677bcf0cc4a143",
+      "bytes": 229
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_RESULT_1.7.10.txt",
+      "blob": "1eaa6778e38cc82eda956a3604071e95b8d9ea5f",
+      "bytes": 229
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_RESULT_1.7.11.txt",
+      "blob": "c65330dcf6406f52712aac0685ab1b1600a0ec3a",
+      "bytes": 229
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_RESULT_1.7.12.txt",
+      "blob": "c8d3c6ba270ef28307fbd6df7220f964440f0ec5",
+      "bytes": 229
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_RESULT_1.7.13.txt",
+      "blob": "bd6f2441b8f508602e8942734985a1ce1f31c476",
+      "bytes": 229
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_RESULT_1.7.14.txt",
+      "blob": "f57b29d85625e2041c7cfc501b68db525a271245",
+      "bytes": 229
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_RESULT_1.7.7.txt",
+      "blob": "e4d431b81dd2c1b6b3e3fa95c34857ec48366b55",
+      "bytes": 229
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_RESULT_1.7.8.txt",
+      "blob": "2ea635b1e095d7510a205156903e9e9645caa143",
+      "bytes": 229
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_RESULT_1.7.8a.txt",
+      "blob": "f03980e9f6a025c911541844c036c7b2fab67282",
+      "bytes": 229
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_RESULT_1.7.8b.txt",
+      "blob": "6d6fc629512b7a7bc8d8b1a3d1551e3012acff6d",
+      "bytes": 229
+    },
+    {
+      "path": "valcrest_spellcraft_work/AUDIT_RESULT_1.7.9.txt",
+      "blob": "ac9a1fe58c67d4038b17c4ab0ed27368e74ccfc9",
+      "bytes": 229
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_1.6.2.txt",
+      "blob": "aec70f066561f36a150f0dd4c61f906100f3580a",
+      "bytes": 1495
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_1.6.3_REGISTRY.txt",
+      "blob": "aec70f066561f36a150f0dd4c61f906100f3580a",
+      "bytes": 1495
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.10.txt",
+      "blob": "ec6d14a782123afa93907427ffb268cb6257251b",
+      "bytes": 12311
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.11.txt",
+      "blob": "3b52d62bd6bccd6acf428917b3cd7d07c216a9f3",
+      "bytes": 13593
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.12.txt",
+      "blob": "ea3c280147b8db6f50718041f6bdff77a6a9688c",
+      "bytes": 14990
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.13.txt",
+      "blob": "159f195936ca0ef3359a67b1867802b03ba5bf14",
+      "bytes": 16163
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.14.txt",
+      "blob": "98ca3401b23784fc2c1b5d880a2c5116dd0a089e",
+      "bytes": 17340
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.15.txt",
+      "blob": "287facaaf1148dfb0d875d8817d59052d0703960",
+      "bytes": 18569
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.16.txt",
+      "blob": "43417eda564e3a118cd149e138b51461555be870",
+      "bytes": 20418
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.17.txt",
+      "blob": "35886cb4525e6366eeab334815f0d0a8e33cf6e9",
+      "bytes": 22042
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.18.txt",
+      "blob": "06a215f2a4403a7cd59bc0f95a0e78333013036c",
+      "bytes": 23822
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.19.txt",
+      "blob": "e961e5f59a2d6310c31b36dca07134377f5589f0",
+      "bytes": 25169
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.20.txt",
+      "blob": "3413c88b335c996af7e0696ba0c2956d86992d14",
+      "bytes": 26439
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.21.txt",
+      "blob": "b392320808e0c66b02928c735ad17788dbf7709a",
+      "bytes": 27500
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.22.txt",
+      "blob": "305c3cf0320aea2a3289aaaf78947fc03805a662",
+      "bytes": 28897
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.23.txt",
+      "blob": "b22f40aec99d62ed3d6203b8ed3056c0d108bc0b",
+      "bytes": 30064
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.24.txt",
+      "blob": "b5f5dfb127373144fd0615b120d1280ba8b55fa7",
+      "bytes": 31334
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.25.txt",
+      "blob": "9019ba03e07e52888d4ff8dc06099ce3d193eec9",
+      "bytes": 32683
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.26.txt",
+      "blob": "fbbcfaa96cbdb11eb42e2c0fc000e3779b911e2e",
+      "bytes": 34382
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.27.txt",
+      "blob": "af7b67eef63a6c1a61d7ef5309f77b3849fd4de5",
+      "bytes": 35429
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.28.txt",
+      "blob": "649a8d0b40c8e4ae86530dd69e2e1aa8787785cb",
+      "bytes": 36493
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.29.txt",
+      "blob": "d20e8bd3aa39fa26572c54562ad4bd21276b4515",
+      "bytes": 37758
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.30.txt",
+      "blob": "475b80d4a38c04377cd66c8bcc49c7a7936ebbb3",
+      "bytes": 38868
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.31.txt",
+      "blob": "da74d8743c340dabc7f9b32e496d4e40a52f2b6f",
+      "bytes": 40159
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.32.txt",
+      "blob": "22de46817e8442bf7016ae63d1c0b63bc6e9c3a9",
+      "bytes": 41437
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.33.txt",
+      "blob": "e15d87527f75bad85713a17decf4995189a7b6b2",
+      "bytes": 42897
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.34.txt",
+      "blob": "564a02f152e2a9255d2e688d0274261a9999a53a",
+      "bytes": 43981
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.35.txt",
+      "blob": "03de0c74f02661ed90d0c14f6625f2efc27f6714",
+      "bytes": 45337
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.36.txt",
+      "blob": "3e01dd586fd11e1c01a92528ee693b9c53e104b8",
+      "bytes": 47543
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.6.9.txt",
+      "blob": "eebc55a10824030505e4c376bd52b4f0570d7dc3",
+      "bytes": 11935
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.0.txt",
+      "blob": "03d2cf9e0f123e5dd046a55db9c1f99f3c2fa0e2",
+      "bytes": 47732
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.1.txt",
+      "blob": "fd18f4beb66fbfac74edab8d275b14850a935aee",
+      "bytes": 48521
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.10.txt",
+      "blob": "c1d2051b18e7375a374a75ceada2253e745e5e33",
+      "bytes": 62996
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.11.txt",
+      "blob": "480babb47d28a5a5a48cba1e9ff1d5ad40983b8c",
+      "bytes": 63599
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.12.txt",
+      "blob": "20030b93d941e6d0d12428261e38b65ff0a77c07",
+      "bytes": 64711
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.13.txt",
+      "blob": "c3d25b07b6543a3253c266ba8efc3f9da79abc24",
+      "bytes": 65285
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.14.txt",
+      "blob": "d11a619b8ccdfabb1c5e61ce5ed32f40c866e1a3",
+      "bytes": 67537
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.1a.txt",
+      "blob": "10003480a7289b9bc9b621209dc32077d605f4bc",
+      "bytes": 49363
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.2.txt",
+      "blob": "6484490525c66f15975f783a6996b6d4664b3559",
+      "bytes": 50447
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.3.txt",
+      "blob": "bf630e4fc6d78bd3327b01a9d48c6f90277a6214",
+      "bytes": 51251
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.4.txt",
+      "blob": "5c6d27d4bae8339624600fa083f2bd4aee94ff94",
+      "bytes": 51727
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.5.txt",
+      "blob": "0ef40831906bbfd850ea9be4426b22282a327185",
+      "bytes": 52300
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.6.txt",
+      "blob": "1e0580f3139d6d021c193da0d60696c4fc6f8463",
+      "bytes": 53225
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.7.txt",
+      "blob": "b43f4fbdb4dffb2a6869da6dc18a836e25fef328",
+      "bytes": 54253
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.8.txt",
+      "blob": "c0ff4b85e5acdfce35acdd9ea69bb795da74d13e",
+      "bytes": 55956
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.8a.txt",
+      "blob": "3c0172183f1c9a4cf46ad06bdf1a06c9098c54a5",
+      "bytes": 59357
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.8b.txt",
+      "blob": "9dcf85735d07b0a2d678d2fe05413550ce6a8817",
+      "bytes": 60377
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_ALL_1.7.9.txt",
+      "blob": "eb00f533e4da1cf478ca69ca034218febdde8040",
+      "bytes": 61636
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_AUDIT_1.7.0.txt",
+      "blob": "a9c404d7b7aa888b6607217d5fb706a6bdc02b8c",
+      "bytes": 230
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_AUDIT_1.7.1.txt",
+      "blob": "d80d4e2c544b0ced82d0fa6631e245610a1ee999",
+      "bytes": 230
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_CAST_1.6.4.txt",
+      "blob": "272117eb594bc0f848c4281018e0008d93cf8415",
+      "bytes": 1279
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_CAST_1.6.5.txt",
+      "blob": "272117eb594bc0f848c4281018e0008d93cf8415",
+      "bytes": 1279
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_DAMAGE_1.6.5.txt",
+      "blob": "13f322f7a7083d541e299c32e15fca55373b6306",
+      "bytes": 1699
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_HEXTECH_1.7.10.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_HEXTECH_1.7.11.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_HEXTECH_1.7.12.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_HEXTECH_1.7.13.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_HEXTECH_1.7.14.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_HEXTECH_1.7.1a.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_HEXTECH_1.7.2.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_HEXTECH_1.7.7.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_HEXTECH_1.7.8.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_HEXTECH_1.7.8a.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_HEXTECH_1.7.8b.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_HEXTECH_1.7.9.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.10.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.11.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.12.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.13.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.14.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.15.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.16.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.17.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.18.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.19.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.20.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.21.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.22.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.23.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.24.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.25.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.26.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.27.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.28.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.29.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.30.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.31.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.32.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.33.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.34.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.35.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.36.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.6.9.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.7.0.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_1.7.1.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Hextech_1.4_RECHECK.txt",
+      "blob": "f56b674c806f5503c251b3bfa7f1d9d2f298638c",
+      "bytes": 481
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_INTERIM_1.7.8b.txt",
+      "blob": "9246b44b6191a9f9118547b4a630b695ea6c7be6",
+      "bytes": 60138
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_REGISTRY_1.6.4.txt",
+      "blob": "aec70f066561f36a150f0dd4c61f906100f3580a",
+      "bytes": 1495
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_REGISTRY_1.6.5.txt",
+      "blob": "aec70f066561f36a150f0dd4c61f906100f3580a",
+      "bytes": 1495
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_RESEARCH_1.7.10.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_RESEARCH_1.7.11.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_RESEARCH_1.7.12.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_RESEARCH_1.7.13.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_RESEARCH_1.7.14.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_RESEARCH_1.7.1a.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_RESEARCH_1.7.2.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_RESEARCH_1.7.7.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_RESEARCH_1.7.8.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_RESEARCH_1.7.8a.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_RESEARCH_1.7.8b.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_RESEARCH_1.7.9.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.10.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.11.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.12.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.13.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.14.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.15.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.16.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.17.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.18.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.19.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.20.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.21.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.22.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.23.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.24.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.25.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.26.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.27.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.28.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.29.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.30.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.31.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.32.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.33.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.34.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.35.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.36.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.6.9.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.7.0.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_1.7.1.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_Research_1.5_RECHECK.txt",
+      "blob": "6f70e9b7dc58a3918e91f9f01d55ab270f4f05b6",
+      "bytes": 578
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_VISUAL_1.6.3.txt",
+      "blob": "38ebc8d0a9e61537dd50311138e7d2a68142355b",
+      "bytes": 728
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_VISUAL_1.6.4.txt",
+      "blob": "38ebc8d0a9e61537dd50311138e7d2a68142355b",
+      "bytes": 728
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_VISUAL_1.6.5.txt",
+      "blob": "38ebc8d0a9e61537dd50311138e7d2a68142355b",
+      "bytes": 728
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_1.6.6.txt",
+      "blob": "aec70f066561f36a150f0dd4c61f906100f3580a",
+      "bytes": 1495
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_1.6.7.txt",
+      "blob": "aec70f066561f36a150f0dd4c61f906100f3580a",
+      "bytes": 1495
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_1.6.8.txt",
+      "blob": "aec70f066561f36a150f0dd4c61f906100f3580a",
+      "bytes": 1495
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_cast_1.6.6.txt",
+      "blob": "272117eb594bc0f848c4281018e0008d93cf8415",
+      "bytes": 1279
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_cast_1.6.7.txt",
+      "blob": "272117eb594bc0f848c4281018e0008d93cf8415",
+      "bytes": 1279
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_cast_1.6.8.txt",
+      "blob": "272117eb594bc0f848c4281018e0008d93cf8415",
+      "bytes": 1279
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_chronicle_1.6.7.txt",
+      "blob": "0e8e24497da6e75a922cf6506553b05f7e1880aa",
+      "bytes": 1412
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_chronicle_1.6.8.txt",
+      "blob": "0e8e24497da6e75a922cf6506553b05f7e1880aa",
+      "bytes": 1412
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_damage_1.6.6.txt",
+      "blob": "13f322f7a7083d541e299c32e15fca55373b6306",
+      "bytes": 1699
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_damage_1.6.7.txt",
+      "blob": "13f322f7a7083d541e299c32e15fca55373b6306",
+      "bytes": 1699
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_damage_1.6.8.txt",
+      "blob": "13f322f7a7083d541e299c32e15fca55373b6306",
+      "bytes": 1699
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_effect_1.6.6.txt",
+      "blob": "587eb508379c5e56198d249700f12485dab83fc7",
+      "bytes": 1214
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_effect_1.6.7.txt",
+      "blob": "587eb508379c5e56198d249700f12485dab83fc7",
+      "bytes": 1214
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_effect_1.6.8.txt",
+      "blob": "587eb508379c5e56198d249700f12485dab83fc7",
+      "bytes": 1214
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_reaction_1.6.8.txt",
+      "blob": "e605852f1f91cca1ddcd9cb1919e5cd42b10f0e3",
+      "bytes": 1759
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_visual_1.6.6.txt",
+      "blob": "38ebc8d0a9e61537dd50311138e7d2a68142355b",
+      "bytes": 728
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_visual_1.6.7.txt",
+      "blob": "38ebc8d0a9e61537dd50311138e7d2a68142355b",
+      "bytes": 728
+    },
+    {
+      "path": "valcrest_spellcraft_work/TESTS_test_visual_1.6.8.txt",
+      "blob": "38ebc8d0a9e61537dd50311138e7d2a68142355b",
+      "bytes": 728
+    }
+  ]
+}

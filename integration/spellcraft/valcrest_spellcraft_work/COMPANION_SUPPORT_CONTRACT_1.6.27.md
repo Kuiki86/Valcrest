@@ -1,0 +1,15 @@
+# Companion Support / Lebenshüter 1.6.27
+
+Lokaler Node-Prototyp auf 1.6.26. G-026/Fusion Lebenshüter: genehmigte Heil-/Schutzunterstützung statt Standardangriff; konkrete Werte weiterhin Hostdaten, keine neue Fusionsidentität oder Grundkerne.
+
+## Schnittstelle und Originalprofil
+`originalCreatureCatalog['pair:G-026:natur_heilung'].abilityProfiles[abilityId] = {kind:'heal',amount,uses,range}` mit vorhandener `abilityIds`-Zuordnung, ganzzahligem positivem Betrag (max 1.000.000), Nutzungszahl (1–100) und Reichweite (1–32 Felder). Grenzen sind technische Validierungsgrenzen, keine Balancevorgabe. Betrag wird genau einmal entsprechend dem tatsächlich gelernten Kernlevel skaliert (IV 90 %, V 100 %). Keine frei erfundene Profilhöhe. Originalsnapshot bleibt im Summon erhalten.
+
+`summon_engine.support(state,{id,expectedRevision,unitId,targetId,abilityId,hostCheck})` ist ausschließlich vertrauenswürdiger Host-Einstieg. Bestätigungen initiativeConfirmed, authorized, visible, friendly, commandAllowed, lineOfEffect müssen true sein. Kein Client-Würfel, Betrag oder Nutzungsbudget. Aktiver Lebenshüter, lebender Besitzer, Spezialfähigkeit ab IV, eine Kreaturenaktion je Runde; gemeinsame Aktion mit Bewegung. Ziel lebender verletzter Akteur oder verbündete Beschwörung; kein Selbstziel der heilenden Kreatur, keine Wiederbelebung. Reichweite Chebyshev im flachen Raster; Nullzone an Quelle/Besitzer/Ziel, geschütztes Zielfeld und Stasis sperren. Freundschaft, LOS und Kommandoberechtigung autoritativ vom Host, nicht aus unvollständiger Fraktionsdatenlage geraten.
+
+## Budget, Transaktion und Ereignisse
+Vorläufig ein persistentes, besitzerbezogenes Heilnutzungsbudget je Kampf, geteilt über alle Heilfähigkeiten des Lebenshüters. Erste Anwendung fixiert das Originallimit; spätere Nutzung kann es nur absenken. Kein Reset durch Bann, Konzentrationsende oder erneutes Beschwören. Kein automatischer Tick und keine Heilung außerhalb des Kampfes. Voll-LP-Ziele werden ohne Aktions-/Budgetverbrauch abgewiesen. Die Nutzungszahl, genaue Reichweite und Originalhöhe sind keine festgelegten Spielwerte; im Test synthetisch.
+`Treatment.applyHeal` ist interner gemeinsamer Mutator für reguläre Akteure und Beschwörungen, begrenzt über `vitality_engine.healAmount`; kein zusätzlicher öffentlicher Endpunkt. Atomarer Commit für LP, Aktion, Budget, Chronicle und vorhandenes Impact-VFX-Profil; tatsächliche Heilung und Herkunft (Quell-UID, Besitzer, Cast, Fusion und Fähigkeit) werden gespeichert. Replay nach Save erzeugt keine neue Heilung. Host muss das private Budget mit dem aktiven Kampf speichern und bei einem echten neuen Kampf sauber initialisieren. Keine neue Rendering- oder Regelengine.
+
+## Grenzen
+Noch keine echten Originalprofile, Live-Anbindung, autonome KI, Schutz-/Schildfähigkeit des Lebenshüters, Heilwirkung außerhalb des Kampfes, Selbstheilung, Wiederbelebung oder weitere Spezialangriffe. Geistergefährte/Knochenwächter unverändert. Kein Eingriff in Claudes parallele Entwicklung. 18 neue Tests; Gesamt 673 Spellcraft + 35 Forschung + 20 Hextech = 728. Node 22.16.0. Alle Tests tatsächlich ausgeführt, keine Live-, Browser- oder Touchtests.

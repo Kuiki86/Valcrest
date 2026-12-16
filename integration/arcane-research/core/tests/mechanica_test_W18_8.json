@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "id": "MEC-001",
+      "seedCases": 1028,
+      "distinctPrompts": 4,
+      "candidates": 4112,
+      "accepted": 1028,
+      "rejected": 3084,
+      "multiple": 0,
+      "invalid": 5140
+    },
+    {
+      "id": "MEC-002",
+      "seedCases": 1028,
+      "distinctPrompts": 46,
+      "candidates": 345408,
+      "accepted": 1780,
+      "rejected": 343628,
+      "multiple": 545,
+      "invalid": 5140
+    },
+    {
+      "id": "MEC-003",
+      "seedCases": 1028,
+      "distinctPrompts": 883,
+      "candidates": 17757,
+      "accepted": 1111,
+      "rejected": 16646,
+      "multiple": 80,
+      "invalid": 5140
+    },
+    {
+      "id": "MEC-004",
+      "seedCases": 1028,
+      "distinctPrompts": 121,
+      "candidates": 16448,
+      "accepted": 2002,
+      "rejected": 14446,
+      "multiple": 323,
+      "invalid": 5140
+    },
+    {
+      "id": "MEC-005",
+      "seedCases": 1028,
+      "distinctPrompts": 101,
+      "candidates": 20560,
+      "accepted": 2568,
+      "rejected": 17992,
+      "multiple": 772,
+      "invalid": 5140
+    },
+    {
+      "id": "MEC-006",
+      "seedCases": 1028,
+      "distinctPrompts": 91,
+      "candidates": 74016,
+      "accepted": 3337,
+      "rejected": 70679,
+      "multiple": 908,
+      "invalid": 5140
+    },
+    {
+      "id": "MEC-007",
+      "seedCases": 1028,
+      "distinctPrompts": 6,
+      "candidates": 25700,
+      "accepted": 1028,
+      "rejected": 24672,
+      "multiple": 0,
+      "invalid": 5140
+    },
+    {
+      "id": "MEC-008",
+      "seedCases": 1028,
+      "distinctPrompts": 25,
+      "candidates": 16448,
+      "accepted": 1891,
+      "rejected": 14557,
+      "multiple": 679,
+      "invalid": 5140
+    },
+    {
+      "id": "MEC-009",
+      "seedCases": 1028,
+      "distinctPrompts": 443,
+      "candidates": 222048,
+      "accepted": 1457,
+      "rejected": 220591,
+      "multiple": 384,
+      "invalid": 5140
+    },
+    {
+      "id": "MEC-010",
+      "seedCases": 1028,
+      "distinctPrompts": 46,
+      "candidates": 65792,
+      "accepted": 7204,
+      "rejected": 58588,
+      "multiple": 1028,
+      "invalid": 5140
+    },
+    {
+      "id": "MEC-011",
+      "seedCases": 1028,
+      "distinctPrompts": 73,
+      "candidates": 46260,
+      "accepted": 38075,
+      "rejected": 8185,
+      "multiple": 1028,
+      "invalid": 5140
+    },
+    {
+      "id": "MEC-012",
+      "seedCases": 1028,
+      "distinctPrompts": 634,
+      "candidates": 46260,
+      "accepted": 2490,
+      "rejected": 43770,
+      "multiple": 1028,
+      "invalid": 5140
+    }
+  ]
+}

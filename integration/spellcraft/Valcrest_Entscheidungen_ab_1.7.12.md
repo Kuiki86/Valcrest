@@ -1,0 +1,793 @@
+# Valcrest · Entscheidungsprotokoll ab 1.7.12
+
+## 01/25 · Zauberdauer beim Wechsel zwischen Kampf und Spielwelt
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Für alle zeitlich begrenzten Zauber, die im Kampf und außerhalb wirken, bleibt der prozentuale Anteil der Restdauer beim Wechsel erhalten. Grundlage ist die jeweilige Gesamtdauer für Zauber, Rang und Modus. Nur die Anzeige rundet angebrochene Kampfrunden auf. Intern bleibt der genaue Restanteil erhalten. Der Wechsel selbst verbraucht keine Zeit und erneuert den Zauber nicht.
+
+Prüfbeispiel für die Ätherische Hand I mit vier Runden oder fünf Spielminuten Gesamtdauer. Nach einer verbrauchten Runde bleiben 75 Prozent, also 3 Minuten und 45 Sekunden. Ein sofortiger Rückwechsel ergibt genau drei Runden. Auch bei mehrfachen Wechseln darf kein Zeitgewinn entstehen.
+
+Der Beschluss gilt systemweit. Die vollständige Umsetzung und Prüfung aller betroffenen Zauber steht noch aus.
+
+## 02/25 · Befreiung aus dem Griff der Ätherischen Hand
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Das festgehaltene Wesen setzt eine Aktion ein und legt über die globale Probenmechanik eine Stärkeprobe gegen den regulären Zauber-Schwierigkeitsgrad des wirkenden Magiers ab. Bei Erfolg endet der Griff. Bei Misserfolg bleibt der Griff bestehen und das Wesen erleidet 1W4−1 Schaden (0 bis 3). Für den Combat Narrator zählt der tatsächlich eingetretene LP-Verlust.
+
+Die technische Umsetzung und die Prüfung des Schadens bei Misserfolg stehen noch aus.
+
+## 03/25 · Handlungsfreiheit im Griff der Ätherischen Hand
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Der Griff verhindert die freiwillige Fortbewegung. Nah- und Fernkampfangriffe, Zauber mit Gesten, mentale Zauber und die Benutzung von Gegenständen bleiben möglich, soweit das Wesen die jeweilige Handlung ausführen kann. Der Griff selbst verursacht keine zusätzliche Erschwernis. Befreiungsversuche richten sich nach Entscheidung 02.
+
+## 04/25 · Bann einer Wächterrune
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Beim Bann der Wächterrune erlischt die magische Bindung. Der verbundene Hextech-Gegenstand bleibt erhalten. Ist er unbeschädigt, kann er wieder ins Inventar aufgenommen werden. Der Bann selbst verursacht keinen Haltbarkeitsverlust.
+
+## 05/25 · Imperativer Impuls und Ablauf des Befehls
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Das Ziel führt den Befehl bei der nächsten regulären Gelegenheit in seinem nächsten regulären Zug aus. Mit der Ausführung endet der Befehl. Bleibt er unausgeführt, verfällt er spätestens am Ende dieses Zuges, auch wenn das Ziel etwa wegen Betäubung nicht handeln konnte. Ein bloßer Rundenwechsel beendet den Befehl nicht. Der Zauber gewährt keine zusätzliche Aktion.
+
+## 06/25 · Sonderattacken der Arkanen Waffenschöpfung
+
+**Verbindlich beschlossen am 12.12.2026 · Variante D**
+
+Jede waffenspezifische Sonderattacke kostet eine reguläre Aktion und kein zusätzliches Mana. Die Abklingzeit beträgt auf Meisterschaft IV zwei Runden und auf Meisterschaft V eine Runde. Auf Meisterschaft V teilen sich beide beschworenen Waffen den Aktionsvorrat. Die Manakosten der Beschwörung bleiben unverändert.
+
+## 07/25 · Korrosion
+
+**Verbindlich beschlossen am 12.12.2026 · Variante D mit einfacher Materialabhängigkeit**
+
+Korrosion wirkt drei Runden. Je Stufe verliert der Gegenstand pro Runde 2 % seiner maximalen Haltbarkeit, aufgerundet auf ganze Punkte. Die Rüstungsklasse sinkt vorübergehend um einen Punkt je Stufe. Erneute Anwendung erhöht die Stufe bis höchstens V. Nach Ablauf entfällt der temporäre Abzug. Der Haltbarkeitsverlust bleibt bis zur Reparatur bestehen. Bei null Haltbarkeit bleibt der Gegenstand erhalten und ist unbrauchbar.
+
+Die Materialabhängigkeit bleibt einfach. Material, Verzauberungen und Schutzzauber können die Wirkung abschwächen. Zauber, Alchemie, Gegnerfähigkeiten und Umwelt nutzen dafür dieselbe globale Ausrüstungs- und Statuslogik. Der Combat Narrator erhält den tatsächlichen Haltbarkeitsverlust.
+
+Umsetzungsvorschlag für das Materialmerkmal sind zwei Kategorien (normal und korrosionsresistent). Konkrete Reduktionswerte sind noch nicht festgelegt.
+
+## 08/25 · Behandlung negativer Zustände
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Vergiftungen werden grundsätzlich mit Gegengiften behandelt, Krankheiten mit Heilmitteln, Flüche mit Fluchbrechung und magische Infektionen mit Läuterung. Höhere Meisterschaften und spezialisierte Fusionen können mehrere Zustandsarten zugleich behandeln, sofern das jeweilige Wirkungsprofil dies vorsieht. Mächtige Flüche erfordern weiterhin eine entsprechende Fluchbrechung. Reine LP-Heilung entfernt keine negativen Zustände automatisch.
+
+Eine gemeinsame Läuterung von Krankheit und Vergiftung ist ein Anwendungsbeispiel. Konkrete Rezepte und Meisterschaftsstufen legt dieser Beschluss nicht fest.
+
+## 09/25 · Überlagerung von Auren
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Pro Ziel und Aurentyp wirkt ausschließlich die stärkste verfügbare Aura. Gleichartige Boni werden nicht addiert. Schwächere Quellen bleiben im Hintergrund aktiv. Sobald die stärkste Aura für das Ziel ausfällt, übernimmt sofort die nächststärkere noch wirksame Quelle. Unterschiedliche Aurentypen können gleichzeitig wirken.
+
+Prüfbeispiel mit zwei Schutzauren von +2 und +4 RK. Im gemeinsamen Bereich gilt +4 RK. Verlässt das Ziel nur den Bereich der stärkeren Aura, gilt unmittelbar +2 RK.
+
+## 10/25 · Ausarbeitung der elf arkanen Sonderattacken
+
+**Verbindlich beschlossen am 12.12.2026 · Variante A**
+
+Alle elf Sonderattacken werden nach einem gemeinsamen Balancingmodell für Schaden und Zusatzeffekte eigenständig ausgearbeitet. Eine Einzelabnahme entfällt. Jede Waffenform erhält eine eigene Wirkung und ein individuelles visuelles Effektprofil. Die Umsetzung nutzt die vorhandenen globalen Engines und übernimmt die Aktionskosten und Abklingzeiten aus Entscheidung 06.
+
+Alle Werte werden zentral konfigurierbar gehalten und vollständig dokumentiert. Automatisierte Balance- und Regressionstests gehören zur Umsetzung.
+
+## 11/25 · Mehrere Fusionen aus demselben Kernpaar
+
+**Beschluss vom 12.12.2026 · A und B**
+
+Dasselbe Kernpaar darf mehrere Wirkungen hervorbringen. Jede wird separat erforscht, trägt einen eigenen Namen und erhält ein eigenes Wirkungs- und Effektprofil. Beim Wirken wählt der Spieler die freigeschaltete Wirkung aus.
+
+**Offene Auslegung der Meisterschaft.** Vorschlag für die Kombination von A und B: Eng verwandte Varianten teilen die Fusionsmeisterschaft. Spielmechanisch eigenständige Fusionen desselben Kernpaars werden getrennt trainiert. Alternativ könnte jede Wirkung sowohl eine gemeinsame Grundmeisterschaft als auch eine eigene Spezialisierung erhalten. Die Zuordnung ist noch zu klären.
+
+## 12/25 · Autoritätsmagie
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Arkane Stärkung (012) und Imperativer Impuls (018) ergeben zwei eigenständige Fusionen. Beide werden separat erforscht und trainiert. Jede besitzt eine eigene Fusionsmeisterschaft und ein eigenes Effektprofil.
+
+- **Aura der Autorität (ALT-029)** unterstützt Einschüchterung und Überzeugung durch magische Präsenz und kann mehrere Personen beeinflussen. Sie gewährt keine dauerhafte Gedankenkontrolle.
+- **Stimme der Autorität (ALT-051)** verstärkt einen gesprochenen Befehl gegenüber einer einzelnen Person. Das Ziel erhält eine Widerstandsprobe. Seine Persönlichkeit bleibt dauerhaft unverändert.
+
+Diese Entscheidung klärt die Meisterschaft für dieses Kernpaar. Die Zuordnung anderer Paare bleibt davon unabhängig.
+
+## 13/25 · Arkane Präzision und Bruchpunktanalyse
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Arkane Desintegration (015) und Arkane Analyse (ERK-01) ergeben zwei eigenständige Fusionen. Beide werden separat erforscht und trainiert. Jede besitzt eine eigene Fusionsmeisterschaft und ein eigenes Effektprofil. Beide sind unabhängig einsetzbar.
+
+- **Arkane Präzision (ALT-036)** löst gezielt einzelne Bestandteile eines Gegenstands auf und schont umliegendes Material. Die Genauigkeit hängt von der Meisterschaft ab.
+- **Bruchpunktanalyse (ALT-066)** erkennt Materialschwächen, macht Schäden sichtbar und kann Schwachstellen für Verbündete markieren. Sie verursacht selbst keinen Schaden.
+
+Optionaler Vorschlag ohne Beschluss: Eine vorherige Bruchpunktanalyse könnte die Wirkung der Arkanen Präzision verbessern.
+
+## 14/25 · Magische Instandsetzung
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Arkane Rekonstruktion (016) und Hextech-Blitz (hexblitz) ergeben zwei eigenständige Fusionen. Beide werden separat erforscht und trainiert. Jede besitzt eine eigene Fusionsmeisterschaft und ein eigenes Effektprofil.
+
+- **Galvanische Rekonstruktion (ALT-043)** repariert metallische Gegenstände, Rüstungen und mechanische Bauteile. Die Wirksamkeit hängt vom Material ab.
+- **Hextech-Instandsetzung (ALT-047)** repariert Hextech-Schaltkreise, Ätherleitungen, Hextech-Konstrukte und beschädigte Energieverbindungen.
+
+Für beide gelten die bestehenden Rekonstruktionsregeln. Fehlende Materie erfordert Ersatzmaterial. Verlorene Verzauberungen werden nicht automatisch wiederhergestellt.
+
+## 15/25 · Sichere Fluchanalyse
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Die Sichere Fluchanalyse (ALT-071) entsteht aus Arkaner Analyse (ERK-01) und Arkaner Nullzone (004). Sie wird unabhängig vom Gezielten Bann (F-020) erforscht und trainiert und erhält eine eigene Fusionsmeisterschaft und ein eigenes Effektprofil.
+
+Die arkane Abschirmung schützt während der Untersuchung vor versehentlicher Aktivierung. Die Analyse untersucht Wirkungsweise und Auslöser eines Fluchs und gibt Hinweise auf Gegenmaßnahmen. Sie entfernt den Fluch nicht. Für die Erkennung verborgener Flüche bleibt Arkane Analyse auf Meisterschaft V erforderlich. Die Untersuchung übernimmt den vorhandenen Fluchzustand ohne erneuten Zufallswurf.
+
+## 16/25 · Elementare Leichenexplosionen
+
+**Verbindlich beschlossen am 12.12.2026 · Variante C**
+
+Beide Fusionen behalten Vergiftung und Krankheit mit jeweils der Hälfte der entsprechenden Auslösewahrscheinlichkeit des Grundzaubers. Beispiel: Aus 40 % werden 20 %. Die Halbierung betrifft weder Stärke noch Dauer der Zustände. Die gewöhnliche Leichenexplosion bleibt unverändert.
+
+- **Methanexplosion** aus Leichenexplosion und Feuerball verursacht zusätzlichen Feuerschaden, kann Brennen auslösen und verstärkt die magische Druckwelle. Die Umweltengine berücksichtigt brennbare Objekte.
+- **Korrosionsexplosion** aus Leichenexplosion und Giftklinge verursacht zusätzlichen Naturschaden und nutzt die globale Korrosionsregel aus Entscheidung 07.
+
+Beide Fusionen erhalten eigene Forschung, Fusionsmeisterschaft und individuelle visuelle Effektprofile. Ein geeigneter Leichnam wird bei erfolgreicher Anwendung einmalig verbraucht. Aktive Totenweihe verhindert die Anwendung und den Verbrauch. Verbündete können getroffen werden. Der Combat Narrator erhält die tatsächlich eingetretenen, sichtbaren Folgen in zeitlicher Reihenfolge.
+
+## 17/25 · Totenbann
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Der Totenbann aus Arkaner Siegelrune (009) und Todesgriff ist ein exklusives Besitzsiegel. Solange es wirkt, darf nur der ursprüngliche Zaubernde den Leichnam nekromantisch nutzen. Andere können ihn weder erwecken noch durch Leichenexplosion oder ihre Varianten magisch verbrauchen.
+
+Der ursprüngliche Zaubernde kann das Siegel freiwillig aufheben. Gegner können versuchen, es zu brechen. Die übrigen Schutz- und Verbrauchsregeln der globalen Leichenverwaltung gelten weiter. Insbesondere gewährt der Totenbann keine Ausnahme von einer wirksamen Totenweihe.
+
+## 18/25 · Selbstständige Umsetzung der Fusionsentwürfe
+
+**Verbindlich beschlossen am 12.12.2026 · Variante C**
+
+Die verbleibenden 69 Altentwürfe und 20 klassenbezogenen Ideen werden eigenständig geprüft und bei Eignung umgesetzt. Die 89 Einträge können sich überschneiden. Doppelungen zusammenführen, Varianten und eigenständige Fusionen sinnvoll unterscheiden und bestehende Einzelentscheidungen beachten. Bereits genehmigte Mechaniken erfordern keine erneute Abnahme.
+
+Die Freigabe umfasst Balancing, Meisterschaften, die Erweiterung vorhandener globaler Engines, individuelle Effektprofile, automatisierte Tests und die Dokumentation der Entscheidungen. Rückfragen sind auf grundlegende neue Spielmechaniken, neue Zauberkerne und echte Regelkonflikte beschränkt. Änderungen an GitHub bedürfen weiterhin einer gesonderten ausdrücklichen Freigabe.
+
+## 19/25 · Forschungsbelohnungen
+
+**Verbindlich beschlossen am 12.12.2026 · A, B und C gemeinsam**
+
+Erfolgreiche Forschungsaufgaben können je nach Inhalt Belohnungen aus allen drei Bereichen gewähren.
+
+- **A · Akademischer Fortschritt.** Forschungs-XP der jeweiligen Disziplin, Wissenseinträge im Liber Arcanum und weitere Forschungsaufgaben.
+- **B · Praktischer Fortschritt.** Fusionsrezepte, Zaubervarianten, Runenbaupläne, alchemistische Rezepturen und Hextech-Konstruktionspläne.
+- **C · Weiterführende Forschung und Anerkennung.** Optimierungsmöglichkeiten für bestehende Zauber, disziplinübergreifende und exklusive Forschungsprojekte, Meisterprüfungen, Ruf bei passenden Akademien und Gilden sowie seltene Titel und Errungenschaften.
+
+Zusätzliche materielle Belohnungen aus D sind nicht vorgesehen. Forschungs-XP werden nur einmal je Aufgabe vergeben. Wiederholungen erlauben keine unbegrenzten Belohnungen. Forschungsqualität, Harmonie und Zaubermeisterschaft bleiben getrennt. Bereits erlernte Fähigkeiten bleiben verfügbar.
+
+## 20/25 · Fehlgeschlagene Forschungen
+
+**Verbindlich beschlossen am 12.12.2026 · Variante E**
+
+Bei einem ausdrücklich gestarteten, fehlgeschlagenen Forschungsversuch verstreicht die volle angesetzte Spielzeit. Der Ressourcenverbrauch richtet sich nach dem Experiment.
+
+| Forschungstyp | Verbrauch bei Fehlschlag zusätzlich zur Spielzeit |
+|---|---|
+| Theoretisches Rätsel oder magische Simulation | Keiner |
+| Alchemistisches Experiment | Eingesetzte Zutaten |
+| Hextech-Konstruktion | Teil der eingesetzten Materialien |
+| Runenexperiment | Verwendete Runentinte |
+| Zauberoptimierung | Eingesetzte Magieressourcen |
+
+Lernen, Üben und Änderungen in der Planung bleiben kostenlos. Die Materialkosten werden vor dem Start angezeigt. Erst der ausdrücklich gestartete Versuch kann Ressourcen verbrauchen. Bereits gewonnenes Wissen bleibt erhalten. Die genaue Verlustquote bei Hextech-Konstruktionen ist noch nicht festgelegt.
+
+## 21/25 · Hilfesystem der Forschungsminispiele
+
+**Verbindlich beschlossen am 12.12.2026 · Variante B**
+
+Jedes Forschungsminispiel bietet drei freiwillig abrufbare, aufeinander aufbauende Hilfestufen als Figurendialog an.
+
+1. **Denkanstoß** – Die Figur lenkt die Aufmerksamkeit auf eine wichtige Beobachtung.
+2. **Erkenntnis** – Die Figur erklärt den Zusammenhang zwischen Handlung und Wirkung.
+3. **Lösungsweg** – Die Figur beschreibt, wie sich die Lösung herleiten lässt, ohne das Ergebnis vorzugeben.
+
+Die Spielenden finden die endgültige Lösung selbst. Es gibt keine vierte, geführte Lösungsstufe und keine automatische Anpassung an wiederkehrende Fehler. Ziel, Bedienung und Bedeutung der grafischen Elemente müssen bereits ohne Hilfen verständlich sein.
+
+## 22/25 · Forschungs-XP und Hilfestufen
+
+**Verbindlich beschlossen am 12.12.2026 · Variante C**
+
+Beim ersten erfolgreichen Abschluss richtet sich die einmalige Vergabe der Forschungs-XP nach der höchsten genutzten Hilfestufe.
+
+| Höchste genutzte Hilfe | Anteil der regulären Forschungs-XP |
+|---|---:|
+| Keine | 120 % |
+| I · Denkanstoß | 110 % |
+| II · Erkenntnis | 105 % |
+| III · Lösungsweg | 100 % |
+
+Die Hilfen beeinflussen weder Rezepte und Freischaltungen noch Forschungsqualität oder spätere Zauberstärke. Wiederholungen gewähren keine weiteren Forschungs-XP. Zusätzliche Auszeichnungen für das Lösen ohne Hilfe aus Variante D sind nicht Teil dieses Beschlusses.
+
+## 23/25 · Wiederholbarkeit der Forschungsminispiele
+
+**Verbindlich beschlossen am 12.12.2026 · Variante C**
+
+Bei einem neuen Versuch wird das Rätsel innerhalb festgelegter Regeln prozedural erzeugt. Anordnung, Ausgangslage, Gegenstände, Werte und Zielbedingungen können variieren. Das Lernziel bleibt gleich. Jede erzeugte Aufgabe muss automatisch auf Lösbarkeit geprüft werden.
+
+Ein gespeicherter Seed macht die Aufgabe reproduzierbar. Beim Laden eines laufenden Versuchs bleiben Aufgabe und Bearbeitungsstand erhalten. Fehlversuche setzen die höchste bereits genutzte Hilfestufe für den XP-Bonus aus Entscheidung 22 nicht zurück. Wiederholungen gewähren keine weiteren regulären Forschungs-XP. Der Übungsmodus bleibt kostenlos. Ein zusätzlicher Herausforderungsmodus ist nicht Teil dieses Beschlusses.
+
+## 24/25 · Forschungsleitung und Lehrfiguren im Arkanum
+
+**Verbindlich beschlossen am 13.12.2026 · Variante C mit bestehendem Lehrkollegium**
+
+Der noch fehlende Schulleiter des Arkanums übernimmt zugleich die Rolle des Forschungsmeisters. Die bestehenden Zaubermeister begleiten die acht Forschungsdisziplinen entsprechend ihrer Fachgebiete. Für diese Aufgabe werden keine acht zusätzlichen Meisterfiguren angelegt.
+
+Persönlichkeiten, Hintergrundgeschichten, Dialoge und Lehrmethoden bauen auf den vorhandenen Figurenprofilen und den globalen Personality- und Behavior-Engines auf. Assistenten, Novizen, Gastgelehrte und Bewohner Kronstadts können praktische Aufträge und fachübergreifende Projekte beisteuern. Jorin und Mira können als wiederkehrende Fachfiguren auftreten.
+
+Name und Profil des Schulleiters sowie die genaue Zuordnung der bestehenden Zaubermeister zu den Disziplinen bleiben in diesem Beschluss offen.
+
+## 25/25 · Umfang der Forschungsminispiele
+
+**Verbindlich beschlossen am 13.12.2026 · Varianten C und D in zwei Ausbaustufen**
+
+### C · Interaktive Forschungswerkstätten
+
+Alle acht Disziplinen erhalten interaktive Werkstätten. Mehrere Aufgaben nutzen dieselben globalen Engines. Die folgenden Beispiele veranschaulichen die Schwerpunkte.
+
+| Disziplin | Spielhandlungen |
+|---|---|
+| Arcana | Magische Netzwerke knüpfen und Runen verknüpfen |
+| Mechanica | Konstruktionen mit Hebeln und Zahnrädern erproben |
+| Electrica | Hextech-Schaltungen frei aufbauen und prüfen |
+| Optica | Licht mit Spiegeln, Linsen und Prismen lenken |
+| Alchemica | Moleküle zusammensetzen und Reaktionsrätsel lösen |
+| Thermica | Wärme übertragen und Zustandsänderungen beobachten |
+| Materia | Materialeigenschaften vergleichen und Legierungen untersuchen |
+| Vitalis | Pflanzenwachstum und Wechselwirkungen in Ökosystemen erforschen |
+
+### D · Vollständige Forschungssimulation
+
+Langfristig lassen sich die Werkstätten frei kombinieren. Spielende entwerfen eigene Konstruktionen und Versuchsanordnungen, führen disziplinübergreifende Experimente durch und speichern selbst entwickelte Lösungen. Forschungsaufträge ermöglichen mehrere gültige Lösungswege. Erfolgreiche Erkenntnisse fließen in Zauber, Herstellung und Spielwelt ein.
+
+Für beide Ausbaustufen gelten die Entscheidungen 19 bis 24 sowie die verbindlichen Gestaltungsregeln. Jedes grafische Element erfüllt eine erkennbare spielmechanische Funktion. Die Figuren vermitteln fachlich geprüftes Wissen in der Sprache Valcrests.
+
+## 26 · Widerruf persönlicher Entdeckungen
+
+Am 13.12.2026 wurde Variante C gewählt. Jeder Widerruf sperrt neue Einsätze. Bereits aktive Wirkungen laufen regulär aus. Bei Exploits, kritischen Fehlern oder Sicherheitsrisiken enden die betroffenen Wirkungen sofort. Es gibt keine Rückerstattung. Beiträge anderer Quellen bleiben erhalten.
+
+Die wirkungsabhängigen Simulationspflichten aus 26a und der Hostvertrag für D04 sind im [Schnittstellenvertrag](ports/CONTRACT.md) beschrieben.
+
+## 27 · Offizielle Übernahme und persönliche Meisterschaftsreserve
+
+Am 13.12.2026 wurden A und C gemeinsam bestätigt. Das entspricht D05/A der Discovery-Übergabe. Rang IV wird bei einem offiziellen Limit von III als III aktiv. Der vierte Rang bleibt der Figur und derselben Fähigkeit zugeordnet und kann nach einer kompatiblen, bestätigten Erweiterung wieder aktiv werden. Ränge werden nie addiert. Bei geänderter Wirkung ist eine geprüfte Zuordnung erforderlich. Ist keine Stufe kompatibel, bleibt die Quelle erhalten. Aufgezeichnete XP werden unverändert archiviert. Es gibt keine zusätzlichen Belohnungen.
+
+## 28 · Kontrollschutz und Schulzuordnung · 13.12.2026
+
+**Vom Nutzer gewählt, Variante A.** Aktiver Kontrollschutz verhindert erneute Betäubung bei allen Gegnerstufen. Gewitter, Leerenblitz und Nass plus Blitz verursachen weiterhin Schaden. Keine dauerhafte Bossimmunität.
+
+**Umsetzung in 1.7.24.** Die native Kontrollregel bleibt allein in Discovery #143 (D06/C). Spellcraft berücksichtigt denselben Schutz bei Betäubung und Einfrieren im isolierten Kampf. Die Dauer kommt aus dem Spielhost. Es ist kein Durchbrechen des Schutzes zugelassen. Bei einem blockierten Effekt meldet die Beschwörung einen Widerstand.
+
+**Vorläufige Entscheidungen zur Nachprüfung.** Bei eindeutiger gemeinsamer Schule übernehmen Formen, Varianten und Fusionen diese Schule. 019 folgt dem Konzept 1.5 (Lichtmagie), G-034 dem genehmigten Entwurf (Kraftwirken). Bei unterschiedlichen Schulen schlägt der Katalog die Schule des ersten Kerns als Hauptschule vor. Weitere Schulen folgen in Rollenreihenfolge ohne Dopplungen. Kosten und Meisterschaft bleiben unverändert.
+
+- ERK-01 bis ERK-03 erhalten Erkenntnis als Vorschlag, G-026 Beschwörung und Tiersprache Druidentum.
+- G-023 erhält Druidentum vor Verwandlung. Für 003 und Leichenexplosion steht Nekromantie vor Voodoo.
+- V-024 folgt 001. Bei V-027 bleiben Wesenbeschwörung und Todesgriff getrennte Quellen.
+
+Die Vorschläge sind in ports/catalog.js zentral änderbar. Sie ersetzen keine verifizierte Schule und schalten nichts frei. Eine Änderung erzeugt eine neue Katalogrevision und verlangt neue Belege.
+
+**Technische Abgrenzung.** Die 35 nativen Grundzauber und zehn Elementfusionen liefern zusätzlich ihre tatsächlichen Hostparameter. Daraus entsteht keine neue persönliche Zauberberechtigung. Der bisherige Spielpfad bleibt zuständig für Kosten, Würfel und Zustände.
+
+## 29 · Vorläufige Entscheidungen zu 22 weiteren Profilen · 13.12.2026
+
+1. Erkenntnis im Kampf beschränkt sich zunächst auf bestätigte Figuren im aktuellen Kampfzustand. Bereits rechtmäßig gewonnene Erkenntnisse bleiben bei einem Widerruf bestehen. Die persönliche Freigabe endet. Der DM erhält keine privaten Befunde.
+2. Stärkung darf auf die eigene Figur oder mit bestätigter Berührung und Zustimmung auf andere Figuren wirken. Kein automatischer Wechsel einer gleich starken anderen Stärkung. Griffkraft bleibt bis zum Nachweis einer aktiven Ätherischen Hand außerhalb dieses Adapters.
+3. Direkte Strukturwirkungen betreffen eine Struktur pro Auftrag. Strukturpunkte und Lebenspunkte werden getrennt bewertet. Die verzögerte Rune, Konservierung und Flächenformen brauchen eigene Nachweise für Folgeeffekte oder Budgetaufteilung und bleiben gesperrt.
+
+Diese Begrenzungen betreffen ausschließlich die Discovery-Schnittstelle. Bestehende Zauber, Kosten und Meisterschaftsregeln bleiben erhalten.
+
+## 30 · Wellen 12 und 13a · Vorläufige Entscheidungen vom 14.12.2026
+
+- Dauerhafte Siegel bleiben bei einem gewöhnlichen Widerruf zur Prüfung erhalten. Nur die betroffene Herkunft wird bei kritischen Gründen entfernt. Der Anker einer Projektion verleiht keine zusätzlichen Zugriffsrechte.
+- Die Bestätigung einer Befehlsoption erlaubt ausschließlich die geprüfte Auswahl. Für Bossgegner fehlen verbindliche Hostdaten zur Willens- und Widerstandsprobe. Keine neue Immunität oder frei erfundene Erfolgsquote.
+- Die Entdeckungsprüfung beschränkt sich auf Rang I bis IV, eine Platzierung je Konstruktaufruf und die vorhandenen Kernvoraussetzungen. Bestehende Rang-V-Regeln im Spiel bleiben bestehen.
+- Bei verzögerter Strukturwirkung gilt der Schutz im Zeitpunkt der Auslösung. Ein Widerruf entfernt nur ausstehende Beiträge. Die beiden Flächenformen teilen ihr Budget über alle bestätigten Ziele.
+- Die in Entscheidung 29 zurückgestellten Fälle für Griffkraft, verzögerte Rune, Konservierung und Flächenformen sind nun für die isolierten Kampfprüfungen angebunden.
+
+## 31 · Welle 13b · Vorläufige Entscheidungen vom 14.12.2026
+
+- Die [85 Spezialprofile](ports/SPEZIALPROFILE.md) dürfen isoliert mit Originaldaten aus den Tests geprüft werden. Der Vorschauvergleich nutzt auch historisch belegte höhere Ränge. Die Beschränkung für persönliche Kampfprüfungen bleibt I bis IV.
+- Für 15 Beschwörungen gilt eine Platzierung je persönlicher Prüfung aus dem vorhandenen Kreaturenkatalog. Fünf Gestaltwandlungen erfordern Platz für Gestalt und Rückkehr sowie die bestehenden Questregeln. Kritischer Widerruf beendet nur die zugehörige Wirkung.
+- Für 65 weitere Profile bleibt der persönliche Einsatz gesperrt. Eine vorbereitete Reaktion reserviert Mana. Ein Ritualbeginn belegt keinen Abschluss. Keine zusätzlichen Boss- oder Wetterregeln.
+
+## 32 · Wellen 13c–e und 14–16 · Vorläufige Entscheidungen (14.12.2026)
+
+- Persönliche Reaktionen: Reservierung nur einmal. Gewöhnlicher Abbruch und Ablauf behalten die vorhandene Rückgabe. Kritische Beendigung durch D04 mit eindeutiger Herkunft gibt keine Reservierung zurück. Keine zusätzliche Spielaktion. Offizielle Reaktionen bleiben erhalten.
+- Weltrituale: Material, Zeit, Konzentration und Zielzustand aus treatment_engine. Die isolierte Ritualprojektion ist kein zweiter Weltspielstand. Vor persönlicher Freigabe den echten Weltzustand und D04 in dieselbe authentifizierte native Transaktion einbinden.
+- Analyse, Magiesinn und Ortung: geliehener persönlicher Rang nur in der isolierten Ausführung; keine Änderung der Meisterschaft oder erlernten Zauber. Rechtmäßig gewonnene Analysekenntnisse bleiben erhalten; laufende Wahrnehmung endet herkunftsgebunden. Private Befunde und Rohquittungen niemals ungefiltert an DM oder GitHub übergeben.
+- Schallweben und Echolot bleiben unmittelbare Wirkungen. Stillefeld und akustische Benommenheit werden mit genauer Herkunft erfasst. Eine experimentelle Benommenheit darf vorläufig keinen vorhandenen Status auffrischen (ACOUSTIC_OVERLAP_REVIEW). Die gemeinsame Maximaldauer kann Beiträge nicht trennen; auch spätere offizielle Auffrischung ist vor Freigabe zu prüfen. Keine Änderung der bisherigen Standardwirkung, Kosten oder Würfel.
+- Welle 14: 35 native Kerne sind strukturell klassifiziert. Rang I–XX bleibt native Regel; die Zuordnung persönlicher Discovery-Ränge ist offen. Ausschließlich spellStats/payCost/cast im vertrauenswürdigen nativen Host verwenden. Strukturelle Modifierprüfung allein ist keine Ausführungsberechtigung.
+- Welle 15: 135 Schulvorschläge einschließlich drei vorläufiger Korrekturen bleiben Vorschläge, 72 Zuordnungen sind quellengebunden. Acht Forschungsdisziplinen und 123 bestehende Aufgaben werden erfasst. Keine erfundenen Direktoren, Lehrmeister, Lernziele, Zugriffsrechte oder Freischaltungen.
+- Welle 16: Drei bestehende Werkstattmodelle (Runenwaage, Lichtlenkung, Hextech-Knoten) über denselben Solver und einen injizierten authentifizierten Commit-Port anbinden. Client übermittelt nur Auftragskennung, Anfragekennung und Antwort; ungeklärte Quittung verlangt Neuladen statt blindem Wiederholen. Persistente Wiederholungsquittungen, Kosten und native Transaktion bleiben Hostpflichten.
+- Alle 65 Vorschauprofile bleiben gesperrt. Elf besitzen zusätzliche isolierte persönliche Lebenszyklusnachweise, 54 warten auf diese Prüfungen. Die 35 nativen Kerne sind keine neuen typisierten Discovery-Wirkungen. live=false und complete=false bleiben bestehen. Keine produktive Aktivierung, kein Merge.
+
+## 33 · Welle 13f–g · Tiersprache und Signal/Ortung (14.12.2026)
+
+- Tiersprache nutzt die gemeinsame absolute Spielminute; Tiergeist II bleibt Voraussetzung. Persönliche Ausführung darf eine noch laufende Tiersprache nicht überschreiben. D04 beendet die exakt gebundene laufende Wirkung ohne Manaerstattung; kein Löschen bereits rechtmäßig erlangter Kenntnisse. Weltmodus und dauerhafter Moduswechsel bleiben Host-Gates.
+- Alle neun vorhandenen Signal-/Ortungsfusionen (warning, tag, network, trail, compass, path, eye, cross, artifact) benutzen signal_fusion_engine. Keine neue Ortungsengine, keine exakten Koordinaten jenseits der bestehenden Rangregeln. Private Messwerte nur an den berechtigten Eigentümer; Rohquittungen niemals öffentlich. Voraussetzungen wie bekannter Anker, Stationsplatzierung, analysiertes Material und Zugang zur Ebene bleiben bindend. Widerstand gegen Markierung verbraucht regulär Mana, erzeugt aber keinen Effekt. Kein zweiter Effekt desselben Eigentümers/Zaubers durch persönliche Auffrischung; SIGNAL_OVERLAP_REVIEW. Offizielle spätere Auffrischung und Moduswechsel vor Freigabe prüfen.
+- Lokaler Prüflauf verify.sh (Node 22): 233/233 Porttests, darunter 155 Lebenszyklus-/Sperrprüfungen. Separat 84/84 D04-Tests mit Originalmodulen von #143, davon 40 neue Fälle für aktiven/unterbrochenen Kampf, gewöhnlichen/kritischen Widerruf und Replay. Keine echte Backend-CAS- oder native Hostabnahme.
+- 21 der 65 Vorschauprofile besitzen jetzt zusätzliche isolierte persönliche Lebenszyklusnachweise; 44 weitere warten darauf. Alle 65 bleiben previewOnly, keine Freigabe. W14–16 unverändert. Nächste Familie: Illusion.
+
+## 34 · Welle 13h · Illusionen (14.12.2026)
+
+- Trugzwilling (001), Sphärentrug (007) und Schleier (V-024) benutzen unverändert illusion_engine und effect_engine. Herkunft wird pro konkreter Effektinstanz gebunden; D04 entfernt ausschließlich die zugehörigen Instanzen, auch bei unterbrochenem Kampf. Unabhängige Szenen desselben Eigentümers bleiben erhalten.
+- V-024 ist keine neue Kernfreigabe. Rang I bleibt gesperrt; für jeden persönlichen Einsatz muss der Trugzwilling bereits auf mindestens dem ausgeführten Rang beherrscht werden. Keine temporäre Leihe des Elternkerns für diese Variante. Das ist eine konservative Integrationsentscheidung bis zur nativen Discovery-Prüfung. Trugbild III/IV als Voraussetzungen der jeweiligen Kerne bleiben unverändert.
+- Sichtbarkeit und Antimagie werden durch die Originalengine bestimmt; keine zusätzlichen Darstellungs- oder Wahrnehmungsregister. Aktive Handlung beendet Schleier gemäß bestehender Regel; Konzentrationssperren unverändert. Kein Eingriff in native Weltillusionen.
+- verify.sh lokal ohne CHROME: 245/245 Porttests (12 neu, einschließlich negativer Rangprüfung); historische PASS-Gruppen 1250/35/20. Separat 96/96 D04-Tests mit den zwei Original-Discovery-Modulen (12 neu). Vier hochgeladene Quell-/Testdateien per Git-Blob-SHA mit lokaler getesteter Version identisch. Keine vollständige native Hostabnahme.
+- 24/65 Vorschauprofile mit isolierter Lebenszyklusprüfung, 41 offen. Alle bleiben previewOnly. Rang V und native Weltprojektion sind nicht Teil dieser persönlichen I–IV-Prüfung. Nächste Familie: Runen/Siegel.
+
+## 35 · Welle 13i · Runen und Siegel (14.12.2026)
+
+- Wächterrune 002 und Arkane Siegelrune 009 nutzen rune_permission unverändert; Runenwall II bleibt Voraussetzung für 009. Herkunft an konkreter Rune mit Eigentümerprüfung. Keine zweite Rechteverwaltung.
+- Runen sind unbefristet, auch wenn sie einmalig auslösen können. Gewöhnlicher D04-Widerruf ergibt review-required, nicht eine erfundene Ablaufdauer. Kritischer Widerruf entfernt ausschließlich die zugehörigen Runen über die bestehende remove-Operation, ohne Manaerstattung; unabhängige Runen bleiben erhalten.
+- Persönliche Minenbindungen bleiben gesperrt (PERSONAL_MINE_REVIEW), bis native Objekt-/Inventartransaktion und Entschärfung atomar geprüft sind. Offizielle Minenregeln unverändert. Keine Freigabe der Welt-/Standortprojektion. Native Sperre und Objektberechtigung sind weiterhin zwingend.
+- Lokal verify.sh ohne CHROME: 253/253 Porttests; separat 104/104 D04-Tests mit Original-Discovery-Modulen. Je acht neue Fälle. Git-Blob-SHAs aller vier geänderten Dateien entsprechen den lokal getesteten Dateien. Kein nativer Gesamtprüflauf.
+- 26/65 isolierte persönliche Lebenszyklusnachweise, 39 offen. Alle bleiben previewOnly. Nächste Familie: Auren.
+
+## 36 · Welle 13j · Auren (14.12.2026)
+
+- Fünf Aurafusionen nutzen fusion_effects und aura_engine unverändert in Reichweite, Dauer, Kategorien und Stärke. Herkunft pro konkreter Aura, Eigentümerprüfung und D04-Inventar für combat/suspendedCombat. Kein zweiter Timer.
+- Gemeinsames endAura entfernt nur die betreffende Quelle und ihre zwischengespeicherten Zugehörigkeiten bei Ablauf oder kritischem Widerruf. Bereits verwendete Tick-Schlüssel und Kampfhistorie bleiben erhalten. Unabhängige Quellen derselben Kategorie bleiben bestehen, der vorhandene Projektor wählt beim nächsten Abruf den stärksten verbleibenden Kandidaten. Keine Rückabwicklung abgeschlossener Wirkungen.
+- Persönlicher Staging-Zugang für fusion_effects ist ausdrücklich auf target=aura beschränkt. Struktur-/Reparaturprofile weiterhin gesperrt. Segen der Vitalität 019 ist eine separate Lebenszyklusprüfung (Vitalitätsbeiträge), nicht eine der fünf Aurafusionen. Native Vergeltungs-/Statusereignisse, Kampfabschluss mit Host-Cache und Weltprojektion vor Freigabe prüfen.
+- Lokales verify.sh ohne CHROME: 273/273 Porttests, separat 124/124 D04-Tests mit Original-Discovery-Modulen, jeweils 20 neue Fälle. Fünf geänderte Dateien anhand Git-Blob-SHA exakt abgeglichen. Rangtests prüfen Projektion, Antimagie, Entfernung, Fallback, Heilung und Tick-Replay; kein neuer Nachweis eines vollständigen nativen Vergeltungstreffers.
+- 31/65 isolierte persönliche Lebenszyklusnachweise, 34 offen. Alle bleiben previewOnly. Nächste Familie: räumliche Magie, Vitalität 019 gesondert einplanen.
+
+## 37 · Welle 13k · Räumliche Magie (14.12.2026)
+
+- Sphärenwanderung 011 und Sphärensprung pair:011:schwebefeld verwenden die bestehende spatial_engine. Persönliche Projektion bindet die Herkunft an die konkrete Astralinstanz. Eigentümerprüfung im D04-Inventar; kritischer Widerruf beendet nur diese Instanz über die gemeinsame Effektengine. Körperposition, LP, Mana, Aktionen und fremde Projektionen bleiben erhalten.
+- Sphärensprung ist eine abgeschlossene Zustandsänderung, kein laufender Effekt. Bei Widerruf keine rückwirkende Teleportation; bei Unterbrechung bzw. nach Beginn ungültigem Ziel regulärer Manaverbrauch ohne Bewegung. Bestehende Host-Prä-/Postchecks, Kollisionen und Schutzfelder unverändert.
+- Leerenblick V und Charakterlevel 10 bleiben Voraussetzungen der Sphärenwanderung. Fusionseignung unverändert. Astrale Spezialaktionen, Weltkartenwechsel, vertikale und native Weltprojektion werden durch diesen flachen lokalen Test nicht freigegeben.
+- verify.sh lokal ohne CHROME: 281/281 Porttests; historische PASS-Gruppen 1250/35/20. Separat 132/132 D04-Tests mit zwei vorhandenen Original-Discovery-Modulen, jeweils acht neue Fälle. Git-Blob-SHAs aller vier geänderten Dateien exakt mit lokal getesteten Dateien abgeglichen. Kein nativer Gesamtprüflauf.
+- 33/65 isolierte persönliche Lebenszyklusnachweise, 32 offen, alle previewOnly. Nächste Familie: Zeit, Gravitation, Magnetismus.
+
+## 38 · Welle 13l · Zeit, Gravitation, Magnetismus (14.12.2026)
+
+- Stasis, Gravitationsfeld und Polaritätsfeld verwenden bestehende Engine-Instanzen. Herkunft pro konkretem Feld, Eigentümerprüfung und D04-Inventar für combat/suspendedCombat. Widerstand gegen Stasis verbraucht Mana, erzeugt aber keinen aktiven Effekt und keinen erfolgreichen Stasis-Eintrag.
+- Kritischer Widerruf entfernt nur laufende Instanzen über effect_engine.end. Bereits abgeschlossene Bewegungen und Stasis-Verbrauch bleiben erhalten; gravityTicks bleiben unverändert. Keine Erstattung, keine Rückabwicklung oder neue Kraftengine. Gewöhnlicher Widerruf lässt zeitlich begrenzte Effekte auslaufen.
+- Bestehende Regeln unverändert: Stasis zählt Zielzüge statt globaler Runden; einmalige erfolgreiche Stasis je Ziel/Kampf. Gravitationsfelder verwenden das vorhandene Kräftebudget; kreuzachsige Auflösung bleibt bis zur Hostregel gesperrt. Polaritätsfelder verwenden Material-, Massen- und Rundenregeln der Originalengine. Entwaffnungs-/Wurf-, vertikale Bewegung und native Scheduler-Anbindung benötigen gesonderte Integrationsnachweise.
+- Lokales verify.sh ohne CHROME: 293/293 Porttests; separat 144/144 D04-Tests mit Original-Discovery-Modulen, jeweils 12 neue Fälle. Vier Git-Blob-SHAs exakt abgeglichen. Der Gravitations-Test berücksichtigt das Wegfallen undefinierter optionaler Ereignisfelder im JSON-Spielstand. Keine vollständige native Hostabnahme.
+- 36/65 isolierte persönliche Lebenszyklusnachweise, 29 offen, alle previewOnly. Nächste Familie: Optik und Strukturwirkungen.
+
+## 39 · Welle 13m · Optik und Struktur (14.12.2026)
+
+- 14 zusätzliche Vorschauprofile erhalten einen isolierten persönlichen Staging-Pfad: Lichtlenkung, Arkane Desintegration/Rekonstruktion, Resonanzbruch, Arkane Präzision, Bruchpunktanalyse, Galvanische Rekonstruktion, Hextech-Instandsetzung, Sichere Fluchanalyse, Arkane Schweißung, Kristallrekonstruktion, Organische Regeneration, Arkane Feinmechanik, Runenrekonstruktion. Alle bleiben previewOnly.
+- Nur das laufende optische Feld wird mit exakter Herkunft versehen und durch D04 beendet. Abgeschlossene Schäden, Reparaturen und rechtmäßig erworbene Erkenntnisse bleiben erhalten. Keine neue Optik-, Struktur- oder Wissensengine. Ersatzmaterial-Reparatur im persönlichen Pfad gesperrt (PERSONAL_REPLACEMENT_REVIEW), bis native Inventar- und Objekttransaktionen atomar verbunden sind; offizielle Regeln unverändert.
+- Bugfix in fusion_effects: Arkane Präzision verwendet den tatsächlich nach Strukturschutz verbleibenden Schaden für Bauteil und Quittung. Vorher wurde das Bauteil unabhängig vom absorbierten Schaden vollständig auf null gesetzt. Keine neuen Balancing-Werte.
+- Tatsächlich ausgeführter lokaler Prüflauf: Originalquellpaket 1.7.27 mit isolierter Erweiterung der beiden Portadapter und neuer Testdatei, nicht vollständiger aktueller PR-Checkout. 59/59 neue Tests (56 Rangfälle und 3 Strukturschutzfälle); 42 Optik/Projektil-, 24 Struktur-, 25 Umwelt-/Kosten- und 31 Wave15-Testfälle bestanden im lokalen Aufbau. Die unveränderten Dateien optical_cast.js, optics_engine.js und structure_engine.js sind per Blob-SHA mit dem Branch identisch. Neue helper-/Testdateien ebenfalls SHA-identisch (7c8275068c881c0c2c4fe2f4597524759ffeb151, 8486beaeee0ef339f5d0a77292013df021a47185). Aktuelle kumulative Branch-Regression und 16 neue D04-Hostfälle nicht ausgeführt; Discovery-Originalmodule nicht lokal vorhanden. Keine neue Gesamt-Erfolgsquote behaupten.
+- 50/65 Profile mit vorbereiteten isolierten Nachweisen (36 bisherige laut W13l, 14 neu im lokalen Aufbau), 15 verbleibende Profile. Vollständige erneute Branch- und D04-Prüfung aller betroffenen Profile vor Freigabe. Weiter mit Vitalität und verbleibenden Spezialprofilen.
+
+## 40 · Welle 13n · Vitalität und Attributstärkung (14.12.2026)
+
+- Segen der Vitalität 019 und Arkane Stärkung 012 nutzen die vorhandenen vitality_engine, strengthening_engine und attribute_engine. Persönliche Herkunft bei Vitalität wird serverseitig aus der Bindung über die bestehende contributions-Schnittstelle gesetzt; fremde originKey-Eingabe abgewiesen. Attributstärkung erhält Herkunft an der konkreten Instanz. D04-Inventar prüft den tatsächlichen Quellen-Eigentümer.
+- Persönliche Anwendung auf ein Ziel mit bereits laufender Vitalität bzw. Stärkung wird bis zur vollständigen gemischten Quellen-/Ablaufprüfung abgewiesen (PERSONAL_VITALITY_OVERLAP, PERSONAL_STRENGTHENING_OVERLAP). Keine neue Stapelregel, keine Änderung der offiziellen Zauber. Spätere offizielle Auffrischung, gemischte Beitragslaufzeiten und native Weltprojektion sind weiterhin Freigabegates.
+- Bestehende Werte unverändert. Vitalität auf mehreren bestätigten Zielen, keine Wiederbelebung durch Effektende; Stärkung aller sechs Attribute, Einwilligung und Berührung bei fremdem Ziel, keine Änderung der Basisattribute. Antimagie, Ablauf und herkunftsgebundenes Ende auf lokaler Engine-Ebene geprüft.
+- Tatsächlich ausgeführt: 28/28 neue Fälle (4 Vitalität, 24 Stärkung), 87/87 kombiniert mit W13m, 30/30 historische Vitalitätstests und 8/8 historische Stärkungsgruppen. Beide Engine-Dateien und neue Helper-/Testdateien per Git-Blob-SHA abgeglichen. Lokaler Aufbau auf Basis des Quellpakets 1.7.27 mit isolierten Port-Erweiterungen, nicht der vollständige aktuelle PR. Acht neue D04-Hostfälle in revoke.test.cjs hinzugefügt, noch nicht ausgeführt; die kumulative Branch-Regression und 16 W13m-D04-Fälle bleiben ebenfalls offen. Keine vollständige Discovery-Abnahme behaupten.
+- 52/65 Profile mit isolierten Nachweisen unterschiedlicher Prüftiefe, 13 verbleibend, alle previewOnly. Rest: 003 Seuchenfluch, 004 Nullzone, 005 Impuls, 018 Imperativer Impuls, V-027 Totenhebung, Leichenexplosion, gezielter Bann, arkane Barriere, Totenweihe, Stimme der Autorität, Methan-/Korrosionsexplosion und Totenbann. Nächste Familie Nullzone/Bann/Barriere/Impuls, dann Befehle und Leichenmagie.
+
+## 41 · Welle 13o · Nullzone, Bann, Barriere, Impuls (14.12.2026)
+
+- Vier Vorschauprofile 004, pair:004:ERK-01, pair:arkanschild:runenwall und 005 verwenden die vorhandenen control_engine, cast_engine, impulse_field und effect_engine. Keine neue Kampfmechanik. Persönliche Herkunft bindet die konkret erzeugte Nullzone, Barriere oder das Impulsfeld; D04-Inventar prüft den Eigentümer. Ein gezielter Bann ist abgeschlossen, nicht rückgängig zu machen; Widerstand erzeugt keinen persistenten Effekt. Vorhandene Impulsticks und bereits ausgeführte Ortsänderungen bleiben erhalten.
+- Bestehende Regeln unverändert: stationäre Nullzone ab III, Konzentration, Manakosten, gerade verbundene Barrieresegmente mit Fluchtwegprüfung; globale Kraftauflösung, keine doppelte Impulsbewegung je Runde. Keine native Vertikal- oder Weltfreigabe.
+- Katalogrevision: adapterDigest enthält jetzt auch structure-lifecycle.js, attribute-lifecycle.js und control-lifecycle.js. Änderungen dieser Dateien dürfen nicht unbemerkt an früheren Entdeckungs-/Forschungsbindungen vorbeigehen. Discovery-Sollwerte beim späteren gemeinsamen Integrationslauf neu berechnen; keine Änderung an #143.
+- Tatsächlich ausgeführt: 16/16 neue Rangtests im lokalen Quellpaket 1.7.27 mit isolierter Port-Erweiterung, 34/34 historische Cast-Tests, 24/24 Effect-Tests, 8/8 historische Impuls-Testgruppen. control_engine.js, impulse_field.js und cast_engine.js sind Git-Blob-identisch zum Branch; neue control-lifecycle.js und control-lifecycle.contract.cjs sind ebenfalls exakt abgeglichen. Der erste lokale Versuch scheiterte bei 12 Inventarprüfungen, weil die Patch-Stelle der älteren revocation.js abwich; nach Anpassung der lokalen Inventarprojektion 16/16 bestanden. Kein vollständiger aktueller PR-Checkout, kein neuer kumulativer Testnachweis.
+- 16 zusätzliche D04-Hostfälle im Branch hinterlegt, noch nicht ausgeführt; zusammen mit 24 Fällen aus W13m/n sind 40 neue Hostfälle ausstehend. Die vollständige Branch-Regression und native Host-/Discovery-Abnahme bleiben Pflicht. 56/65 Profile mit isolierten Nachweisen unterschiedlicher Prüftiefe laut bisherigem Protokoll und aktuellem lokalen Aufbau, neun verbleibend, alle previewOnly. Rest: 018, pair:012:018:ALT-051, 003, V-027, pair:009:heiligeslicht, pair:009:todesgriff, leichenexplosion, pair:feuerball:leichenexplosion, pair:giftklinge:leichenexplosion. Weiter mit Imperativ und Seuchenfluch, danach Leichenmagie.
+
+## 42 · Wellen 13p–q · Befehle, Infektion und Leichenmagie (14.12.2026)
+
+- Neun letzte Vorschauprofile 018, pair:012:018:ALT-051, 003, V-027, pair:009:heiligeslicht, pair:009:todesgriff, leichenexplosion, pair:feuerball:leichenexplosion, pair:giftklinge:leichenexplosion nutzen die vorhandenen Engines. Keine zusätzliche Spielmechanik, keine neue Schadens-, Status-, Leichen- oder Verhaltenstabelle.
+- Imperativ: Herkunft bei erfolgreicher Anwendung an der Instanz. Widerstand/Immunität erzeugen keinen Effekt, bestehende Immunität und nachgewiesene Aktionen werden nicht zurückgesetzt. Native Scheduler-/Befehlsprüfung bleibt erforderlich. Seuchenfluch: sekundäre Infektionen erben die exakte Herkunft der Primärinfektion; D04 entfernt alle zugehörigen aktiven Status, nicht bereits erlittenen Schaden oder Verbrauchsschlüssel.
+- V-027 verlangt bereits vorhandene Meisterschaft der Elternfusion auf mindestens ausgeführtem Rang, keine persönliche Leihe der Elternfusion. Herkunft auf der tatsächlich erzeugten Beschwörungsgruppe, bestehender Summon-Lifecycle gibt dieselbe verbrauchte Leiche zurück, keine neue Beute oder Belohnung.
+- Totenweihe und Totenbann: unbefristete Bindungen, gewöhnlicher Widerruf review-required; kritische Entfernung nur der zugehörigen Bindung, ohne Leichenstatus, Lootmarker oder bereits verbrauchte Weiheaktionen zurückzusetzen. Native Welt-/Standortprojektion bleibt gesondertes Gate.
+- Leichenexplosionen: bereits verbrauchter Körper, Schaden, Bewegungen und Verbrauchssperren bleiben bestehen. Zugehörige Status erhalten Herkunft, Korrosion nutzt die vorhandene contributions-Schnittstelle. Persönliche Methanexplosion mit nativer Umweltarena bzw. überlappendem Brand bleibt bis zur gemeinsamen Umwelt-/Quellenprüfung gesperrt. Offizielle Umweltregeln unverändert. Keine clientseitige originKey-Überschreibung.
+- Tatsächlich ausgeführt: 36/36 neue Rangtests und 36/36 neue D04-Tests mit Original-Discovery-Modulen aus #143 bei c50e080d1b454d60d44f9fddda33ebd55771da47 (beide Blob-SHAs exakt abgeglichen). 118/118 kombinierter lokal verfügbarer Teiltestlauf inklusive Kontrollprofile und älterer D04-Fälle; 1250 historische PASS-Gruppen in run_tests.sh. Neue final-lifecycle.js, final-lifecycle.contract.cjs, final-revoke.contract.cjs, drei geänderte Originalengine-Dateien sowie host.js/fixtures.cjs per Blob-SHA abgeglichen. Der lokale Aufbau basiert auf Quellpaket 1.7.27 und Teilpatches, nicht vollständigem aktuellem #142-Checkout. 40 zusätzliche frühere D04-Fälle W13m–o und kumulative PR-Regression bleiben offen; keine falsche kumulative Erfolgsquote.
+- 65/65 Vorschauprofile besitzen jetzt einen isolierten Staging-Pfad. Statischer Abgleich gegen SPEZIALPROFILE.md: 65 eindeutige Vorschauzeilen, keine fehlende Route. Neuer ausführbarer wave13-coverage.contract.cjs in verify.sh prüft genau diese Abdeckung plus weiterhin fehlende Runtime-Berechtigung; im vollständigen Branch noch auszuführen. final-lifecycle.js ist in adapterDigest aufgenommen. Explizite Flags SPELLCRAFT_REQUIRE_DISCOVERY=1 und SPELLCRAFT_REQUIRE_HOST=1 machen fehlende Checkouts zum Fehler. Keine persönliche Freigabe; alle 65 bleiben previewOnly.
+
+## 43 · Gemeinsame Integrationsprüfung und W14-Nativadapter (14.12.2026)
+
+- Neuer PR-Workflow .github/workflows/spellcraft-integration.yml: exakter Head-Checkout für alle isolierten Tests; separater wegwerfbarer Merge aus Spellcraft, tatsächlichem PR-Basiskommit und festem Discovery-SHA c50e080d1b454d60d44f9fddda33ebd55771da47. Nur lesende Repository-Berechtigung, kein Push oder Main-Merge. Node 24, Chromium und strikte Host-/Discovery-Anforderung.
+- Erster Lauf 49276328531 (e8be895e): 433/433 Port- und 220/220 D04-Tests bestanden; strikte kombinierte Spellcraft-Qualifikation bestanden; 573/573 Discovery-Einzeltests; genau ein veralteter Discovery-Hosttest erwartete 25 typisierte statt tatsächlich 172 Profile (untypisiert 182 statt 35). Keine Fehlerunterdrückung: in ausschließlich temporärem Checkout wird nach Prüfung des originalen Git-Blob-SHA d6c5a10ad03b918de2a2d8debdd5933858bdcadd genau die alte Zählwertassertion ersetzt. Kein Produktivcode und keine Sicherheitsassertion geändert, #143 bleibt unverändert. Diff im CI-Log. Der neue Lauf 49276866349 (97bde21d) ist vollständig erfolgreich.
+- W14: native-preview.contract.cjs prüft alle 35 bisherigen nativen Vorschauadapter auf dem tatsächlichen, deterministisch geladenen Host in einer wegwerfbaren Kopie des nativen Spielstands: echte Kosten und tatsächliche Wirkung über spellStats/payCost/cast, Speichern, unveränderter Ausgangsspielstand, fehlende Ressourcen und veraltete Revision. In verify.sh eingebunden. Lauf 49277128142 (df7b8d86) protokolliert 35/35 bestanden sowie 433/433 Ports, 220/220 D04, 47/47 gemeinsame Verträge, 573/573 Discovery-Modultests, 25/25 native Discovery-Hosttests, 45 native Standardzauber, 101 vollständige Szenarioprofile und 6 weiterhin unvollständige Befehlsprofile; 18 Boss- und 16 Wetterchecks ausschließlich bei erforderlicher Anwendbarkeit. 1250 historische Engine-Prüfgruppen und 35 Forschungs-/20 Hextech-Prüfgruppen bestanden. Chromium-Ansichten bei 385/1280 px bestanden.
+- Gemeinsamer Katalogaudit: 207/207 Quellidentitäten, 876 reale Kostenabfragen, 172 typisierte Discovery-Profile, 35 native Vorschauprofile ohne Discovery-Ausführung, 135 Schulzuordnungen nicht verifiziert, 34 Prototype-Fähigkeiten, 0 live, 0 implemented. SourceRevision dd4e6436bb8049e801459948e5f548e8611e67f7e4cc79b823c9e38a0e29848f. JSON-Audit als CI-Artefakt.
+- **Freigabestatus:** Die zuvor ausstehende kumulative Regression inklusive aller 40 D04-Fälle ist bestanden. W13 hat weiterhin keinen produktiven persönlichen Runtime-Zugang für die 65 Vorschauprofile; sechs Befehlsprofile bleiben im Szenarioplan unvollständig. W14 direkte native Adapter-Vorschau verifiziert, persönliche Rangabbildung (native I–XX vs. persönliche I–IV) bleibt null; konkrete Modifier-Wirkung und autorisierte Integration nicht nachgewiesen. W15 135 Schul-/Mentorentscheidungen und echte Aufgabenzuordnung offen, W16 produktive Modal-/Save-Anbindung samt Replay/CAS offen. Keine globale Live-Freigabe oder Main-/Discovery-Änderung.
+
+## 44 · Welle 16 · Persistierte Antwortquittung (14.12.2026)
+
+- Bestehendes createSubmission in ports/workshop.js erweitert, keine neue Versuchsdatenbank, kein zweiter Solver und keine zweite XP-Abrechnung. loadAttempt muss nach Authentifizierung die originale, verifizierte persistierte priorReceipt für den exakten Request liefern (nicht einfach die letzte Quittung); Versuch und aktueller vertrauenswürdiger Kontext müssen auch nach Abschluss lesbar sein. Spieler, Run, Epoch, Discovery-/Forschungskatalog und Spellcraft-Katalogrevision, Versuch, Request-ID, Antwort und Save-Revision werden abgeglichen. Der Replay-Pfad führt keine neue Zahlung, keinen Solver und keine Zustandsänderung aus. Ein regulärer falscher Versuch kann danach mit einer neuen Request-ID fortgesetzt werden.
+- commitSubmission muss im vorhandenen atomaren Host-CAS Request-Eindeutigkeit, aktuelle Berechtigung und Versuchszustand erneut prüfen; die Quittung zusammen mit der Wirkung speichern. Neue Quittung bindet auch Antwort und Katalogrevision; erneute Verwendung mit geänderten Daten wird abgewiesen. Ungewisser Response wird nicht automatisch als Fehler oder Erfolg gewertet. UI bleibt bei unklarem Status auf Neu-Laden; keine ungesicherte Wiederholung.
+- Vier zusätzliche Regressionstests mit synthetischem CAS: Antwortverlust nach Commit/Reload, falsche Antwort und legitimer neuer Versuch, zwei gleichzeitige Aufrufe mit nur einem Commit, manipulierte Antwort-/Katalog-/Request-Quittung. Alle bestanden auf exaktem GitHub-Branch edbbf71fa7b8e750189f6264dad9257d80bf40c7, CI Run 49279914900: 437/437 Porttests, 220/220 D04, historische Engine 1250/35/20; alle fachlichen Schritte des gemeinsamen Jobs (strict verify, Discovery unit, native Discovery) erfolgreich. Kein echter Backend-CAS oder produktiver Modalanschluss behauptet.
+- Die vorhandene Discovery-Schnittstelle createResearchCompletionService bleibt unverändert. Gemeinsamer produktiver Anschluss muss beide Verträge auf denselben authentifizierten Versuch und dieselbe native Quittung abbilden, nicht zwei Transaktionen auslösen. Keine Änderung an #143 oder Main. 65 Spezialprofile weiter previewOnly; Rangmapping W14 und bestätigte Schulen/Lehrmeister W15 weiterhin offen.
+
+## 45 · Welle 14a · Native Meisterschaft und Modifikatorabfrage (14.12.2026)
+
+- Quellbefund: data/app/01-basis.js MGCURVE, coreXP, coreLv, coreRank; 03-fortschritt-welt.js spellRank; 04-kampf.js spellStats. Kernlevel 1–20 sind nicht 20 Meisterschaftsränge. Die vorhandenen Ränge 0/I/II/III/IV werden bei XP 0/10/30/75/150 bzw. Kernlevel 1/5/10/15/20 erreicht. Kein neues Balancing. Kern-XP umfasst vorhandenes coreXp und uses der Zauber desselben Kerns. Native spellStats bleibt Kosten-/Wirkungsautorität.
+- ports/native-standard.js: gemeinsamer Kontextvalidator für native Preview und neue inspectExisting-Abfrage. Letztere akzeptiert ausschließlich einen bestätigten, vorhandenen, erlernten nativen Zauber in der gebundenen Kampf-/Save-/Katalogrevision; liest coreLv/coreRank/coreXP/spellRank und spellStats direkt. Gibt nur eingefrorenen Nachweis inkl. vorhandener Form/Runen/Traits/Amplifikation und Kosten-/Würfel-/Multiplikator-/Zielquote zurück. Keine XP-Vergabe, Mutation, Rang-Leihe, zweite Formel oder Live-Ausführung. Persönliche Rank-Mapping-Regel bleibt null: Die Übereinstimmung der vier Rangbezeichnungen ist kein genehmigter XP-Transfer aus Discovery. D05-Reserve und echte native Kern-XP sind weiter getrennt.
+- 35 neue echte native Host-Testfälle, je neun XP-Grenzwerte und zwei Runen (Echo, Blutzoll) auf vorhandenem Zauber, zusätzlich stale/unauthenticated und Zustandsunveränderlichkeit. 315 Grenzwertabfragen + 70 Runenabfragen; 70/70 native Preview-/Abfragefälle insgesamt. Native Modifier-Abfrage belegt nur vorhandene Kosten-/Stats-Delegation; nicht alle Runen-/Trait-Kombinationen und ihre tatsächliche Wirkung oder Berechtigung. Neue Modifikatorauswahl, Host-Freigabe und persönlicher XP-Transfer bleiben Gates.
+- Exakter Code-Commit a52cbc41417cd5a615f31b49aca76892e609e5c0, CI Run 49285916820: 437/437 Porttests, 220/220 D04, 70/70 native Adapterfälle, 45 native Standardzauber, 47/47 gemeinsame Verträge, 573/573 Discovery, 25/25 native Discovery; 207/207 Quellidentitäten und 876 Kostenquoten. Keine produktive Ausführung. 65 Staging-Profile weiter previewOnly. Main und #143 nicht geändert.
+- W15: 135 Schulvorschläge, 123 katalogisierte Aufgaben und fehlende Mentor-/Zugangsentscheidungen bleiben offen; keine implizite Genehmigung aus den Kandidaten.
+
+## 45 · W14a / W15a · Native Meisterschaft und Forschungsreview (14.12.2026)
+
+- Native Quelle data/app/01-basis.js: MGCURVE und coreLv/coreRank; data/app/03-fortschritt-welt.js: spellRank; data/app/04-kampf.js: spellStats. Kernlevel 1–4 Rang 0, ab 5/10/15/20 Rang I/II/III/IV (Kern-XP-Schwellen 10/30/75/150). Bereits vorhandene Wirkung +5% je Rang, −1 Mana ab II, zusätzlicher Würfel ab III, weiterer −1 Mana ab IV. Keine neue Kurve.
+- inspectExisting im bestehenden native-standard-Adapter liest nur legitim erlernten nativen Zauber auf bestätigtem Save/Run/Turn; delegiert Kern-XP, Level, Rang und Quote an vorhandenen Host, prüft unveränderten Zustand. 35 zusätzliche reale Hosttests mit neun XP-Grenzfällen je Profil sowie Echo-/Blutzoll-Kosten und Stale-/Auth-Abweisung. 70/70 native Adaptertests insgesamt; Standardzauber 45/45. Keine Umwandlung persönlicher Discovery-Ränge in Kern-XP, keine Rang-/Runenverleihung. Andere Modifikatorwirkungen und Ausführung persönlicher Zauber bleiben nicht freigegeben.
+- W15a reviewBacklog() ist nicht autorisierende, eingefrorene Prüfliste. 19 Magieschulen; vorhandene host.json-Kandidaten für 14, kein Lehrmeisterkandidat für Bannmagie, Beschwörung, Erkenntnis, Dunkle Künste, Voodoo. Keine neuen NPCs. 72 quellengebundene und 135 vorgeschlagene Schulzuordnungen bleiben getrennt. 123 genehmigte Aufgaben laut KATALOG.md; 19 explizite thematische Vorschläge mit echten Zauber-IDs und Begründung, 104 ohne Vorschlag; kein neues Lernziel, keine bestätigte Zuordnung oder Freischaltung. Das bisherige reviewSnapshot bleibt unverändert. CI erzeugt die vollständige JSON-Prüfliste spellcraft-research-review als Artefakt.
+- Nachweis: exakter Code-Stand e0e744dc4fb398c5006943987e656de9157037c3, Run 49287294881, beide Jobs erfolgreich. 438/438 Porttests, 70/70 native Adapter, 45 native Standardzauber, 220/220 D04, 47/47 gemeinsame Verträge, 573/573 Discovery, 25/25 native Discovery. W15-Review bestätigt 19 Schulen/5 fehlende Mentor-Kandidaten/123 Aufgaben/19 Vorschläge/104 offen/0 bestätigte Aufgabenbindungen. Keine Main- oder #143-Änderung.
+- Nächste Schritte: weitere fachlich begründete Aufgaben-/Schulvorschläge und tatsächliche Lehrmeisterzuständigkeiten aus genehmigten Quellen prüfen; gemeinsame produktive Werkstatt-Completion und natives Save/Auth/CAS vorbereiten. 65 Spezialprofile bleiben previewOnly.
+
+## 46 · W15b · Abschließende Forschungs-, Schul- und Lehrmeisterzuordnungen (14.12.2026)
+
+Auf ausdrücklichen Auftrag des Nutzers werden die zuvor offenen Zuordnungen eigenständig als endgültige **Designentscheidungen** getroffen. Alle 207 Zauber-/Form-/Fusionsprofile, 19 Magieschulen, acht Forschungsdisziplinen und 123 Aufgaben sind zugeordnet. Keine weitere fachliche Zuordnungsentscheidung ist für diese Bestände offen.
+
+- 72 quellengebundene Schulzuordnungen bleiben unverändert. Die 135 übrigen erhalten eine verbindliche Design-Hauptschule aus ihren vorhandenen Rezept-/Kernschulen. Explizite funktionale Ausnahmen stehen in `ports/research-decisions.js` (functionalLead); im übrigen führt die zuerst benannte Rezept-/Kernschule. Weitere Rezeptschulen bleiben sekundär. Das zur Hauptschule vorhandene Grafik-Asset wird übernommen. Keine neue Schule oder Grafik-ID.
+- 19 Schulverantwortliche, acht Disziplinleitungen und acht Stellvertretungen sind festgelegt. Forschungsdirektion: Magistra Ilvane Sorrel (Entscheidung 46, zusätzliche Designzuständigkeit, keine Behauptung bestehender Amtsfunktion). Bestehende NPC-IDs werden wiederverwendet; kein neuer NPC.
+- Die 123 genehmigten Aufgaben erhalten die unten aufgeführten Lernziele, einen verantwortlichen Lehrmeister und eine Stellvertretung aus ihrer Disziplin. 70 Aufgaben haben thematisch konkrete Zauberbezüge; 53 sind Grundlagen oder Meisterprojekte ohne erzwungenen Zauberbezug. Die Zuordnung ist kein automatischer Freischaltbaum: keine Retro-Gates, keine erfundenen Kosten, Belohnungen, XP, Lösungen, Versuche oder Zugriffsberechtigungen.
+- Maschinell verbindliches Designregister: [research-decisions.js](ports/research-decisions.js) und [research-index.js](ports/research-index.js) (`designSnapshot()`). CI-Artefakt `spellcraft-research-design` enthält den vollständigen aufgelösten Stand einschließlich aller 207 einzelnen Schul- und Grafikzuordnungen. `designComplete:true` ist strikt von `complete:false`, `verified:false`, `accessVerified:false` getrennt. Bestehende Source-Fakten und Runtime-Sicherheitsgates bleiben erhalten; Discovery darf die Designzuordnung nicht als tatsächliche Berechtigung behandeln.
+- CI-Nachweis: Code-Stand 8c934d6b84ded594c7e25fb314d4032e96451ba6, [Run 49290496514](https://github.com/Kuiki86/Valcrest/actions/runs/49290496514), beide Jobs erfolgreich. 439/439 Porttests, 70/70 native Adapter, 45 native Standardzauber, 220/220 D04, 47/47 gemeinsame Verträge, 573/573 Discovery, 25/25 native Discovery. 0 nicht zugeordnete Aufgaben, 0 verifizierte Runtime-Zuweisungen (bewusst gesperrt). Main und PR #143 unverändert.
+
+### Schulverantwortung
+
+| Schule | Leitung | Entscheidung |
+|---|---|---|
+| Hervorrufung | Ilvane Sorrel | bestehend |
+| Bannmagie | Corvin Hale | neu: Runen, Schutz und Aufhebung |
+| Illusion | Liora Vane | bestehend |
+| Verzauberung | Liora Vane | bestehend |
+| Nekromantie | Varek Dunmoor | bestehend |
+| Beschwörung | Varek Dunmoor | neu: Wesen- und Sphärenbindung |
+| Erkenntnis | Liora Vane | neu: Wahrnehmung und Analyse |
+| Verwandlung | Corvin Hale | bestehend |
+| Lichtmagie | Hesper Moos | bestehend |
+| Runenmagie | Corvin Hale | bestehend |
+| Hextech | Ilvane Sorrel | bestehend |
+| Blutmagie | Varek Dunmoor | bestehend |
+| Dunkle Künste | Varek Dunmoor | neu: Schatten und Flüche |
+| Voodoo | Hesper Moos | neu: Geist, Natur und Ritual; eigenständige Schule |
+| Schamanismus | Hesper Moos | aus bestehenden Kandidaten; Ilvane bleibt Kandidatin |
+| Druidentum | Hesper Moos | bestehend |
+| Eldritch | Varek Dunmoor | bestehend |
+| Chronomantie | Hüterin der Uhr | bestehend |
+| Kraftwirken | Mutter Wispel | bestehend |
+
+### Forschungsdisziplinen
+
+| Disziplin | Leitung | Stellvertretung |
+|---|---|---|
+| Arcana | Corvin Hale | Liora Vane |
+| Mechanica | Mutter Wispel | Corvin Hale |
+| Electrica | Ilvane Sorrel | Corvin Hale |
+| Optica | Liora Vane | Ilvane Sorrel |
+| Alchemica | Corvin Hale | Hesper Moos |
+| Thermica | Ilvane Sorrel | Corvin Hale |
+| Materia | Corvin Hale | Mutter Wispel |
+| Vitalis | Hesper Moos | Varek Dunmoor |
+
+### Vollständige Aufgabenentscheidungen (123/123)
+
+Die Lehrmeister jeder Aufgabe ergeben sich eindeutig aus der obigen Disziplin. Die folgenden IDs sind thematische Bezüge, keine Freischaltbedingungen.
+
+| ID | Genehmigte Aufgabe | Festgelegtes Lernziel | Zugeordnete Zauber-ID(s) |
+|---|---|---|---|
+| ARC-001 | Die erste Sphärenwelle | Wellenlänge, Frequenz und Schwingung | `G-034` |
+| ARC-002 | Arkane Potenz | Amplitude und Wellenenergie | `G-034` |
+| ARC-003 | Das Netzwerk der Elemente | Elementbeziehungen und unterschiedliche Wirkprinzipien | Grundlage/Projekt |
+| ARC-004 | Sphärenverschiebung | Phasenverschiebung zweier Wellen | Grundlage/Projekt |
+| ARC-005 | Konstruktive Inkursion | Konstruktive Interferenz und Verstärkung | `pair:015:G-034` |
+| ARC-006 | Destruktive Inkursion | Destruktive Interferenz und Auslöschung | `pair:G-034:arkanschild` |
+| ARC-007 | Sphärenspektroskopie | Spektrale Unterscheidung von Signalen | `ERK-01`, `ERK-02` |
+| ARC-008 | Ätherische Harmonie | Resonanz und ätherische Harmonie | `pair:ERK-01:ERK-03` |
+| ARC-009 | Das stabile Trugbild | Stabilität und Grenzen optischer Täuschung | `trugbild`, `001`, `007` |
+| ARC-010 | Das wandernde Bewusstsein | Bewusstsein und Trennung von Körper und Projektion | `011` |
+| ARC-011 | Die Sprache der Runen | Symbol, Auslöser und Berechtigung einer Rune | `002`, `009`, `runenwall` |
+| ARC-012 | Elementare Verschmelzung | Elementkombination und Wechselwirkung | `dampfstoss`, `feuersturm` |
+| ARC-013 | Funktionsfusion | Funktionale Kombination von zwei Wirkprinzipien | `pair:heiligeslicht:umlenkfeld`, `pair:arkanschild:runenwall` |
+| ARC-014 | Störung des Äthers | Störung und Unterbrechung magischer Wirkungen | `pair:004:ERK-02`, `004` |
+| ARC-015 | Die perfekte Nullzone | Räumliche Begrenzung und Unterdrückung von Magie | `004` |
+| ARC-016 | Meisterprüfung der Verbindung | Meisterprüfung: Sphärische Verbindung und Kostenoptimierung | Grundlage/Projekt |
+| ARC-017 | Meisterprüfung der Brillanz | Meisterprüfung: Brillanz und begrenzte Durchdringung | Grundlage/Projekt |
+| ARC-018 | Meisterprüfung des Cataclym | Meisterprüfung: Cataclym und Überschussschaden | Grundlage/Projekt |
+| MEC-001 | Die Waage des Händlers | Drehmoment und Gleichgewicht einer Waage | Grundlage/Projekt |
+| MEC-002 | Der Hebel des Titanen | Hebelgesetz, Kraft und Hebelarm | `kraftstoss`, `006` |
+| MEC-003 | Der Weg des geringsten Widerstands | Reibung, Bewegung und mechanische Arbeit | Grundlage/Projekt |
+| MEC-004 | Der Hafenkran | Flaschenzug, Last und Weg | `006`, `kraftzug` |
+| MEC-005 | Die Last des Riesen | Last, Gewichtskraft und Tragfähigkeit | `006`, `schwebefeld` |
+| MEC-006 | Die Zahnräder des Uhrmachers | Zahnradübersetzung und Drehzahl | `pair:006:016` |
+| MEC-007 | Der fallende Stein | Freier Fall und Schwerebeschleunigung | `schwerefeld` |
+| MEC-008 | Die Flugbahn des Geschosses | Geschossbahn und Richtungsänderung | `umlenkfeld` |
+| MEC-009 | Der Stoß des Titanen | Impulsübertragung und Rückstoß | `kraftstoss`, `005` |
+| MEC-010 | Die Brücke der Ingenieure | Statische Lastverteilung und Stabilität | `pair:arkanschild:runenwall` |
+| MEC-011 | Mechanische Kettenreaktion | Energieübertragung in mechanischen Ketten | Grundlage/Projekt |
+| MEC-012 | Die Ätherische Hand | Kraft, Reichweite und Präzision der Ätherischen Hand | `006` |
+| MEC-013 | Das Gravitationsfeld | Kräftefelder und Überlagerung | `pair:schwerefeld:umlenkfeld` |
+| MEC-014 | Die Maschine der Gilden | Maschinenelemente und Funktion einer Baugruppe | `pair:006:016` |
+| MEC-015 | Das mechanische Meisterwerk | Meisterprojekt: effiziente und sichere Mechanik | Grundlage/Projekt |
+| ELE-001 | Die erste Ätherzelle | Quelle, Potentialdifferenz und geschlossener Stromkreis | Grundlage/Projekt |
+| ELE-002 | Das Gesetz des Sphärendrucks | Spannung, Stromstärke und Widerstand | Grundlage/Projekt |
+| ELE-003 | Der Inhibitor | Ohmsches Modell und Gültigkeitsgrenzen | Grundlage/Projekt |
+| ELE-004 | Der verborgene Ätherfluss | Strommessung und Ladungstransport | Grundlage/Projekt |
+| ELE-005 | Die Reihenschaltung | Reihenschaltung: gleicher Strom und Teilspannungen | Grundlage/Projekt |
+| ELE-006 | Die Parallelschaltung | Parallelschaltung: gleiche Spannung und Teilströme | Grundlage/Projekt |
+| ELE-007 | Das Herz des Messingwächters | Elektrische Leistung und Energieversorgung | `pair:016:hexblitz:ALT-047` |
+| ELE-008 | Die Rückkopplung | Kurzschluss und Überlast im idealisierten Modell | Grundlage/Projekt |
+| ELE-009 | Die Suche nach dem Fehler | Fehlerdiagnose durch unterscheidende Messungen | `pair:016:hexblitz:ALT-047` |
+| ELE-010 | Das unsichtbare Hexfeld | Feldlinien und Wirkung eines elektrischen Feldes | `hexblitz` |
+| ELE-011 | Der gespeicherte Hexstrom | Ladungsspeicherung und Entladung | Grundlage/Projekt |
+| ELE-012 | Die Kraft der Polarität | Magnetische Polarität und Materialeigenschaften | `pair:hexblitz:kraftzug` |
+| ELE-013 | Sphäreninduktion | Induktion und Änderung des magnetischen Flusses | Grundlage/Projekt |
+| ELE-014 | Der Sphärenwandler | Transformator und Spannungsübersetzung | Grundlage/Projekt |
+| ELE-015 | Das abgeschirmte Sphärenfeld | Abschirmung und Feldgrenzen | `pair:arkanschild:funkenkugel` |
+| ELE-016 | Der perfekte Hextech-Kern | Meisterprojekt: Hextech-Energieversorgung und Fehlersicherheit | `pair:016:hexblitz:ALT-047` |
+| OPT-001 | Der Spiegel des Lichts | Reflexionsgesetz und Spiegelstellung | `pair:heiligeslicht:umlenkfeld` |
+| OPT-002 | Die verborgene Lichtkammer | Lichtweg und Sichtbarkeit | `008`, `pair:heiligeslicht:umlenkfeld` |
+| OPT-003 | Schatten und Halbschatten | Schattenbildung und mehrere Lichtquellen | `trugbild`, `007` |
+| OPT-004 | Der gebrochene Lichtstrahl | Brechung beim Medienwechsel | `pair:heiligeslicht:umlenkfeld` |
+| OPT-005 | Das Auge der Farben | Lichtfarbe und Spektrum | Grundlage/Projekt |
+| OPT-006 | Das Prisma des Arkanums | Dispersion und Prisma | `pair:heiligeslicht:umlenkfeld` |
+| OPT-007 | Der Brennpunkt | Bündelung und Brennpunkt | `pair:heiligeslicht:umlenkfeld`, `pair:008:heiligeslicht` |
+| OPT-008 | Das vergrößerte Geheimnis | Vergrößerung und Bildentstehung | Grundlage/Projekt |
+| OPT-009 | Der Blick in die Ferne | Fernsicht und Grenzen der Auflösung | `008` |
+| OPT-010 | Der geteilte Lichtstrahl | Strahlteilung und Energieerhaltung | `pair:heiligeslicht:umlenkfeld` |
+| OPT-011 | Das Labyrinth der Totalreflexion | Totalreflexion und Lichtführung | `pair:heiligeslicht:umlenkfeld` |
+| OPT-012 | Das Licht der Inkursion | Interferenz von Lichtwellen | Grundlage/Projekt |
+| OPT-013 | Der Schleier der Illusion | Illusionsschleier und Wahrnehmung | `001`, `007` |
+| OPT-014 | Die vollkommene Lichtkammer | Meisterprojekt: mehrstufige Lichtführung | `pair:heiligeslicht:umlenkfeld` |
+| ALC-001 | Die Bausteine der Materie | Teilchenmodell und Stoffeigenschaften | Grundlage/Projekt |
+| ALC-002 | Das Gemisch der Alchemistin | Gemische und Trennverfahren | Grundlage/Projekt |
+| ALC-003 | Das Gesetz der Materie | Massenerhaltung im geschlossenen System | Grundlage/Projekt |
+| ALC-004 | Die geheime Lösung | Löslichkeit und Lösungsmittel | Grundlage/Projekt |
+| ALC-005 | Alchemistische Balance | Stöchiometrische Bilanz | Grundlage/Projekt |
+| ALC-006 | Die Kraft der Konzentration | Stoffmengenkonzentration und Verdünnung | Grundlage/Projekt |
+| ALC-007 | Das Kristallgefäß | Kristallbildung aus einer Lösung | `pair:016:steinhaut` |
+| ALC-008 | Die flüchtige Essenz | Verdampfung und Kondensation | Grundlage/Projekt |
+| ALC-009 | Die Sprache der Ionen | Ionen und Ladungsausgleich | Grundlage/Projekt |
+| ALC-010 | Der Austausch der Elektronen | Oxidation und Reduktion | Grundlage/Projekt |
+| ALC-011 | Das galvanische Geheimnis | Galvanisches Prinzip und Materialrekonstruktion als Magieanwendung | `pair:016:hexblitz:ALT-043` |
+| ALC-012 | Arkane Elektrolyse | Elektrolyse als erzwungene Redoxreaktion | Grundlage/Projekt |
+| ALC-013 | Die Korrosion des Messings | Korrosion, Materialverlust und Schutz | `pair:giftklinge:leichenexplosion` |
+| ALC-014 | Der alchemistische Katalysator | Katalyse und Aktivierungsenergie | Grundlage/Projekt |
+| ALC-015 | Die Kette der Reaktionen | Reaktionsketten und Stoffbilanz | Grundlage/Projekt |
+| ALC-016 | Die Reinheit der Essenz | Reinheit und analytische Trennung | `ERK-01` |
+| ALC-017 | Die vollkommene Transmutation | Meisterprojekt: Stoffumwandlung und Erhaltungsgrößen | `015`, `016` |
+| ALC-018 | Das Meisterwerk der Alchemistin | Meisterprojekt: alchemistische Prozesskontrolle | Grundlage/Projekt |
+| THE-001 | Wärme oder Temperatur? | Unterschied zwischen Temperatur und Wärmeübertragung | Grundlage/Projekt |
+| THE-002 | Die schmelzende Eisrune | Schmelzen und Phasenwechsel | `frostsplitter` |
+| THE-003 | Thermische Balance | Thermisches Gleichgewicht | Grundlage/Projekt |
+| THE-004 | Die verlorene Wärme | Wärmeverluste und Isolierung | Grundlage/Projekt |
+| THE-005 | Die wachsende Metallstange | Thermische Ausdehnung von Festkörpern | Grundlage/Projekt |
+| THE-006 | Der Strom der Wärme | Wärmeleitung und Materialabhängigkeit | Grundlage/Projekt |
+| THE-007 | Die tanzende Luft | Konvektion und Auftrieb | `sturmruf` |
+| THE-008 | Das Feuer ohne Berührung | Wärmestrahlung und Energieaufnahme | `feuerball` |
+| THE-009 | Die Kunst des Dampfes | Verdampfung, Kondensation und Druck | `dampfstoss` |
+| THE-010 | Feuer und Frost | Gegensätzliche Temperaturwirkungen und Phasenwechsel | `funke`, `frostsplitter`, `dampfstoss` |
+| THE-011 | Das alchemistische Wärmenetz | Wärmetransport im gekoppelten System | Grundlage/Projekt |
+| THE-012 | Die thermische Meistermaschine | Meisterprojekt: Wärmebilanz und Wirkungsgrad | Grundlage/Projekt |
+| MAT-001 | Das Gewicht der Materie | Masse, Volumen und Dichte | Grundlage/Projekt |
+| MAT-002 | Die Ordnung der Kristalle | Kristallgitter und Struktur | `pair:016:steinhaut` |
+| MAT-003 | Hart oder zäh? | Härte, Zähigkeit und Sprödigkeit | `steinhaut` |
+| MAT-004 | Die Bindung der Materie | Materialbindung und strukturelle Integrität | `016` |
+| MAT-005 | Die Belastung des Stahls | Spannung, Dehnung und Belastungsgrenzen | Grundlage/Projekt |
+| MAT-006 | Das spröde Glas | Sprödbruch und Kerbwirkung | `pair:015:ERK-01:ALT-066` |
+| MAT-007 | Die Legierung des Schmieds | Legierungen und Werkstoffeigenschaften | `pair:016:funke` |
+| MAT-008 | Der innere Riss | Risse und strukturelle Schwachstellen | `pair:015:ERK-01:ALT-066` |
+| MAT-009 | Die Arkane Rekonstruktion | Reparatur, Materialersatz und Erhalt der Objektidentität | `016` |
+| MAT-010 | Arkane Desintegration | Zerfall, Materialgrenzen und Energieeintrag | `015` |
+| MAT-011 | Thermische Werkstoffbehandlung | Wärmebehandlung und Eigenschaftsänderung | `pair:016:funke` |
+| MAT-012 | Der Hextech-Verbundstoff | Verbundwerkstoff und Hextech-Instandsetzung | `pair:016:hexblitz:ALT-047` |
+| MAT-013 | Die perfekte Kristallstruktur | Kristallstruktur und Rekonstruktion | `pair:016:steinhaut` |
+| MAT-014 | Das Werkstoffmeisterstück | Meisterprojekt: Werkstoffauswahl, Prüfung und Reparatur | `016`, `pair:006:016` |
+| VIT-001 | Die erste Heilpflanze | Pflanzenwirkstoffe und Heilpflanzenbestimmung | Grundlage/Projekt |
+| VIT-002 | Das Licht des Lebens | Licht und Lebensprozesse | `heiligeslicht`, `019` |
+| VIT-003 | Die Wurzeln der Erde | Wasseraufnahme und Wurzelfunktion | `dornen` |
+| VIT-004 | Das Gewächshauslabor | Wachstumsbedingungen im Gewächshaus | Grundlage/Projekt |
+| VIT-005 | Der Kreislauf der Natur | Stoffkreisläufe und Ökosysteme | Grundlage/Projekt |
+| VIT-006 | Der unsichtbare Stofftransport | Diffusion, Osmose und Stofftransport | Grundlage/Projekt |
+| VIT-007 | Die Zelle des Lebens | Zellstruktur und Abgrenzung lebender Materie | Grundlage/Projekt |
+| VIT-008 | Der Atem der Lebenskraft | Atmung und Energieversorgung | Grundlage/Projekt |
+| VIT-009 | Das Gleichgewicht des Körpers | Homöostase und Erholung | `natur_heilung` |
+| VIT-010 | Die Sprache der Nerven | Signalübertragung in Nervenzellen | Grundlage/Projekt |
+| VIT-011 | Die Kraft der Muskeln | Muskelarbeit und Kraftentwicklung | `012` |
+| VIT-012 | Neuroätherische Inkursion | Neuronale Signale und Grenzen magischer Beeinflussung | `018` |
+| VIT-013 | Das Netzwerk der Heilpflanzen | Pflanzengemeinschaften und Wechselwirkungen | Grundlage/Projekt |
+| VIT-014 | Die widerstandsfähige Pflanze | Anpassung an Umweltstress | `pair:019:natur_heilung` |
+| VIT-015 | Der Garten der Alchemistin | Meisterprojekt: Pflanzenkultur und nachhaltige Ernte | Grundlage/Projekt |
+| VIT-016 | Die ätherische Vitalität | Meisterprojekt: Vitalität, Heilung und Belastungsgrenzen | `019` |
+
+**Technische Restarbeit:** produktive Anbindung des Designregisters an Discovery/Host, native NPC-Erreichbarkeit, Aufgabenimplementierung und autoritative Versuchs-/Quittungsbindung. Das fachliche Zuordnungsdesign selbst ist abgeschlossen.
+
+## 47 · W15c/W16b · Forschungsregister und gemeinsamer Werkstattabschluss (14.12.2026)
+
+- `ports/research-source.js` projiziert Entscheidung 46 in das unveränderte Discovery-Forschungsformat. Alle 123 Aufgaben und acht Disziplinen erhalten stabile Lernziel-IDs (Aufgaben-ID + `-goal`). Designrevision, Spellcraft-Katalogrevision und Installationsrevision sind gebunden; der Adapter ist im Katalogdigest enthalten. Der Katalog ist nicht vollständig im Sinne der Runtime-Autorisierung, auch wenn seine Designabdeckung vollständig ist.
+- Nur drei bereits vorhandene Solver sind an echte Aufgaben-IDs gebunden: MEC-001 Runenwaage → weigh; OPT-001 Lichtlenkung → mirror; ELE-006 Parallelschaltung → nodeRead. Bei nachgewiesener Installation werden ausschließlich diese Aufgaben als implemented projiziert; ohne Nachweis sind sie prototype. Die übrigen 120 bleiben catalogued. Die Waage verwendet 006 (Ätherische Hand) und die Parallelschaltung hexblitz als Vergleichszauber für Prinzipienforschung, nicht als Freischaltbedingung. Lichtlenkung behält ihren Design-Zauberbezug. Grundlagen ohne belegten Zauberbezug erhalten keine erfundene Effekt-ID.
+- `createResearchSource` bindet Installationsnachweis an Spieler, Run, Epoch und aktuelle Katalog-/Designrevision. Aufgaben-ID, Lernziel, Effekt, Modell, Stage und Seed werden gegen autoritative Hostdaten geprüft. Die im Test injizierten Installationsnachweise sind keine produktive Installationsbestätigung.
+- `createDesignWorkshop` in workshop.js kombiniert den vorhandenen createWorkshop-Start mit dem originalen Discovery createResearchCompletionService und Spellcraft researchEvidence/trials. Kein zweiter Solver, keine zweite XP-Abrechnung, kein paralleles Versuchsregister. Derselbe vorhandene Host-CAS muss die scoped Quittung und Wirkung atomar speichern. Quittung ist zusätzlich an Epoch, Discovery-/Katalog-/Forschungsrevision, Plan, Aufgabe, Lernziel und Effekt gebunden; identische Wiederholung nach Antwortverlust bleibt read-only. Bei veralteten Bindungen oder falschem Spieler/Modell keine neue Abrechnung. Die produktive Hostimplementierung muss weiterhin Authentifizierung, tatsächliche Berechtigungen, NPC-Erreichbarkeit, Kosten und Persistierung durchsetzen.
+- Zwei neue isolierte Porttests und zwei gemeinsame Verträge (je drei tatsächliche Aufgaben mit originalen Discovery-Modulen): Startprüfung, nicht erreichbarer/unsichtbarer Mentor, falscher Spieler, Aufgabe-/Solver-Substitution, falsche Antwort, identische Quittungswiederholung, Antwortverlust nach Commit, Wiederaufnahme mit neuem Service und abweichende Epoch/Antwort. Tests nutzen einen injizierten, transaktionsähnlichen Speicherport, keinen produktiven Backend-CAS.
+- CI-Nachweis: exakter Code-Stand 679a1b63e6b297d2e66bd7bad273b3a41a5e9716, [Run 49294437245](https://github.com/Kuiki86/Valcrest/actions/runs/49294437245), beide Jobs vollständig grün. 441/441 Porttests, 70/70 native Adapter, 45 native Standardzauber, 220/220 D04, 49/49 gemeinsame Verträge, 573/573 Discovery, 25/25 native Discovery. Originale Discovery-Module aus #143 unverändert.
+- Keine Freischaltung der 65 persönlichen Vorschauprofile und keine neue Speicherstruktur. Nächster Schritt: produktiven gemeinsamen Host-/Modalanschluss mit vorhandener Save-Transaktion herstellen, tatsächliche NPC-Zugriffe nachweisen und weitere 120 Aufgaben implementieren. Main und #143 nicht geändert.
+
+## 48 · Technisches Fundament zuerst, Arcane Research 2.0 danach (14.12.2026)
+
+Nutzerentscheidung: Zuerst Spellcraft und Discovery technisch abschließen; Arcane Research 2.0 (W17a–h, alle 123 Lehreinheiten, Professorentexte und Minispiele) anschließend im neuen Chat. Bei neuen grundlegenden Spiel-/Designentscheidungen Nutzer fragen; rein technische Entscheidungen selbstständig umsetzen und dokumentieren.
+
+Verbindlicher Arbeitsplan: [TECHNISCHE_ABSCHLUSSROADMAP_1.7.28.md](TECHNISCHE_ABSCHLUSSROADMAP_1.7.28.md), T0–T7. T0: aktuelle PR-Heads, vorhandene Schnittstellen, Entscheidung 46/47 und letzten tatsächlich grünen gemeinsamen CI-Lauf 49294437245 geprüft. T1 als nächstes: gemeinsamer nativer autoritativer Save-/Auth-/CAS-Vertrag, keine zweite Datenbank, kein blindes Freigeben. Die drei angebundenen Referenzmodelle genügen für die technische Forschungsabnahme, weitere 120 Aufgabenmodelle bleiben absichtlich catalogued bis Research 2.0. Fehlende produktive Backend-/Deployment-Nachweise sind echte Blocker und werden nicht durch synthetische Tests ersetzt. D01–D06 weiterhin bindend. Kein Main-Merge und keine Aktivierung ohne Nutzerfreigabe. Bei tatsächlichem Abschluss vollständiges neues Übergabepaket mit Startdatei, exaktem Quellstand, Tests, Entscheidungen und Research-2.0-Roadmap erstellen. In diesem Schritt nur Planung/Bestandsaudit, keine neue Runtime-Implementierung.
+
+## 49 · T1a – Gemeinsamer nativer Transaktionsvertrag (14.12.2026)
+
+- Bestandsprüfung: `data/app/02-speicher-dm.js` nutzt localStorage, Web Locks und optional `window.claude`/DB.doc(...).set. Diese Wege belegen weder atomaren serverseitigen CAS über Geräte hinweg noch serverseitige Principal-/Owner-/Epoch-Autorisierung. Bei der Prüfung des Repository-Stands wurde kein bereitgestellter autoritativer Save-CAS-Endpunkt nachgewiesen. Keine neue Datenbank oder Serverbereitstellung ohne Entscheidung.
+- `ports/native-commit.js:createCommitBoundary` überprüft authentifizierte Principal-/Owner-Gleichheit (Spielerpfad, kein Admin-Ersatz), verifizierten Run/Save/Revision/Epoch, native Ledger-Revision, autorisierte genaue Schreibbindung und atomaren CAS-Port. Nach positivem CAS erneutes Laden und Vergleich der vollständigen gespeicherten Fassung. Unklare Antwort oder zwischenzeitliche Änderung: kein automatisches Wiederholen. Backend muss Autorisierung/Revisionsvergleich/NextEpoch/Unique-Key in derselben Transaktion durchsetzen.
+- `native.js:createVerifiedNativeProgression` umschließt den vorhandenen D03/D05-Transaktionspfad mit diesem Vertrag, keine zweite Progressionsengine. `createVerifiedWorldRevocation` verbindet Original-D04 und vorhandene native Ledger-Transaktion für den eng begrenzten Fall ohne laufende Effekte und ohne aktiven/suspendierten Kampf. Erfordert vollständigen verifizierten World-Inventarnachweis; fehlende oder nicht leere Inventare werden abgewiesen. Der tatsächliche native Welt-/Kampfprojektionsadapter bleibt offen. Quittung an Owner/Run/Request/Epoch, Entdeckung/Profil/Revision und Widerrufsentscheidung gebunden; unmittelbarer Replay prüft Marker und Inventar erneut. Keine zweite Mutation, keine zusätzlichen XP. Katalog-Fingerprint enthält den neuen Adapter.
+- Testnachweis Code-Stand 4752978e440fb662b60c7c066dce2669426a4715: [CI 49305597631](https://github.com/Kuiki86/Valcrest/actions/runs/49305597631), isolierter und kombinierter Job erfolgreich. Sechs zusätzliche reale native Ledger-Verträge mit injiziertem Backend-CAS und World-Inventarport: Routine/Exploit/Kritisch ohne Effekte, fehlende oder falsche Abdeckung, Antwortverlust/Replays, D03/D05 native Progression, konkurrierende D04-Aufrufe; Marker-Manipulation, Auth-/Run-/Epoch-Fehler, CAS-Verweigerung. 441/441 Porttests, 70/70 native Adapter, 220/220 D04, **55/55** gemeinsame Verträge, 573/573 Discovery, 25/25 native Discovery; 101 vollständige/6 offene Befehlsprofile innerhalb der bestehenden Matrix. Kein produktiver CAS-, Auth- oder World-Inventarnachweis.
+- T1 bleibt teilweise offen: produktiver autoritativer Backend-Vertrag, aktive native Effektprojektion und gemeinsamer Workshop-Speicheranschluss. T2–T7 nicht als erledigt erklären. Grundlegende Hosting-/Speicherarchitekturentscheidung beim Nutzer einholen, bevor eine neue Infrastruktur gewählt wird. Die technische Arbeit an bestehenden Schnittstellen kann ohne neue Spielregel fortgesetzt werden. Arcane Research 2.0 weiterhin zurückgestellt. Main und #143 unverändert.
+
+## 50 · Architekturentscheidung B – bestehende Speicherung erweitern (14.12.2026)
+
+Nutzerfreigabe wörtlich: „B – Bestehendes Speichersystem beibehalten und um eine autoritative Serverschnittstelle erweitern, sofern technisch möglich.“
+
+Bestehende native Saves, Slots, Ledger und Fortschrittsfelder erhalten. Autoritative Serverschnittstelle für authentifizierten Owner/Run, Revision/Epoch und atomaren CAS an den bestehenden Speicherweg anbinden, sofern dessen tatsächliche Infrastruktur dies ermöglicht. Kein zweiter Fortschrittsstore, keine neue XP-Engine, kein blindes Überschreiben neuerer Saves. Browser-localStorage, Web Locks und DB.set allein nicht als serverseitigen CAS behandeln. Zuerst konkrete Backend-Fähigkeiten und Autorisierung nachweisen; bei fehlender Unterstützung eine begründete Alternative zur Freigabe vorlegen. Keine eigenmächtige Infrastrukturwahl oder Bereitstellung. Technische Arbeiten an T1b/T1c und weiteren unabhängigen Gates fortsetzen. Neue grundlegende Spiel-/Designentscheidungen beim Nutzer erfragen. T1a zuletzt getestet auf 4752978e (CI 49305597631); Phase 1 nicht abgeschlossen. Arcane Research 2.0 erst nach tatsächlichem technischen Abschluss. In diesem Schritt nur Nutzerentscheidung und Übergabe dokumentiert.
+
+### Technischer Nachtrag zu 50 – native Transaktionsgrenze
+
+- 8e2f97cc: Reload verlangt verifizierten Principal und Owner-Gleichheit; Commit validiert Run-ID, Revision und Epoch.
+- 978fc3c8: Vor Schreibautorisierung autoritativen Basissave erneut lesen und bei abweichender Revision, Epoch oder Save-Inhalt ohne Retry ablehnen. Der atomare Backend-CAS bleibt zwingend; zusätzlicher Read ersetzt ihn nicht.
+- CI-Abfrage für 978fc3c8: RC11 incremental release checks: in_progress/offen; R9.5 latest-main reconciliation gated regression: in_progress/offen; Admin map regression: completed/success; Spellcraft integration qualification: in_progress/offen; Release stamp regression: completed/success.
+- Keine neue Spielregel. T1b aktive Effektprojektion, T1c Workshop-Persistenz, produktiver CAS und T2/T3 bleiben offen. Keine Freischaltung oder Merge.
+
+## 51 · Architekturwechsel A – bestehende Browserspeicherung (14.12.2026)
+
+Nutzerentscheidung: „Auf A umschwenken“. Ersetzt Entscheidung 50 bezüglich verpflichtender autoritativer Serveranbindung. Bestehende Saves, Slots, native tx, Ledger und Fortschrittsfelder erhalten; keine zusätzliche Infrastruktur. Lokale Transaktions-, Replay-, Kosten- und XP-Prüfungen im vorhandenen Speicherweg implementieren und testen. Keine geräteübergreifende CAS-/Auth-Garantie behaupten. Vorhandene Serveradapter optional und deaktiviert behalten. Produktiver Server-CAS ist für den lokalen Umfang nicht mehr Pflicht, serverabhängige Funktionen bleiben gesperrt. T1b/T1c und T2–T7 weiterhin nach tatsächlicher Implementierung und lokalen Abnahmen bewerten; keine pauschale Freigabe. Main und #143 nicht ändern. Research 2.0 erst nach technischer Abnahme.
+
+## 52 · Präzisierung zu Entscheidung 51 – bestehendes Speichersystem unverändert nutzen (14.12.2026)
+
+Nutzerentscheidung wörtlich: „Beim Speichern bleiben wir beim alten Speichersystem da alles andere aktuell zu aufwendddig wäre, dies kann man später noch weiter ausbauen“.
+
+- Für die aktuelle technische Abnahme T1–T7 ausschließlich den vorhandenen Spielstand-, Slot-, Lade- und Speicherpfad mit nativer `tx`, Ledger, `save()` und `flush()` weiterverwenden. Vorhandenes Verhalten einschließlich optionaler bestehender Synchronisierung nicht eigenmächtig umbauen.
+- Keine neue Speicherarchitektur, keine zusätzliche Transaktionsstrecke als Pflicht, keine neue Datenbank, kein Server-CAS/Auth, keine neue Epoch-Rekonstruktion als Voraussetzung für bestehende Saves. Die bereits erarbeiteten optionalen Adapter (einschließlich `ports/local-save.mjs`) und ihre Tests bleiben als Entwicklungsstand für später erhalten, werden aktuell weder produktiv angeschlossen noch als Freigabepflicht behandelt.
+- Neue Spellcraft-/Discovery-/Werkstatt-Fortschritte, Quittungen und notwendige Herkunftsbindungen im bestehenden Spielstand ablegen. Vorhandene native Transaktionen nutzen; nur notwendige kompatible Felder ergänzen, alte Saves lesbar halten. Kosten, XP, Wiederholungen, Widerrufe, Abbruch, Reload und Schutz gegen doppelte Spielwirkungen weiterhin fachlich prüfen. Keine Garantien behaupten, die das alte Speichersystem nicht bietet.
+- T1a: Speicherarchitekturentscheidung abgeschlossen; zusätzliche Speicherentwicklung zurückgestellt, bestehende Speicherintegration der neuen Funktionen und ihre Nachweise weiterhin erforderlich. T1b/T1c, T2–T7 nach tatsächlicher Implementierung im vereinfachten Umfang abnehmen. Serverabhängige Funktionen bleiben deaktiviert. Main und #143 nicht verändern; keine Merges oder Aktivierungen ohne Freigabe.
+- Dieser Beschluss ändert den Arbeitsumfang, nicht die Spielregeln. Keine neue Runtime-Implementierung in diesem Dokumentationscommit.
+
+## Nachtrag – D04-Epoch, Referenzregeln, Hilfe und Browser-Paket (15.12.2026)
+
+- 56223a6: derselbe persistente Widerrufsepoch aus gebundenen D04-Quittungen für nativen Kampf und Welttransport. Allgemeine Forschungsrevision verändert ihn nicht. 14/14 Workflows grün (kombiniert 49576530298). Alte ungebundene Widerrufsquittungen bleiben migrationspflichtig; keine automatische Rekonstruktion aus einer allgemeinen Revision.
+- 9dfcc1a: Regelregister mit 123 kanonischen Aufgaben, native Zeitverarbeitung innerhalb der bestehenden Starttransaktion, keine erneute Zeit oder Zahlung bei Reload/Replay. 14/14 Workflows grün (kombiniert 49577500557). Drei Referenzen ausführbar; 120 weitere Einträge sind ausdrücklich geplant, nicht installiert. Balancingannahme: Level 1/2/3/4/5 = 30/45/60/90/120 Spielminuten, Basis-Forschungs-XP 10/20/30/45/60. MEC-001, OPT-001, ELE-006 sind nichtverbrauchende Mess-/Simulationsversuche (0 Mana, keine Materialien), gesamte Zeit beim ausdrücklichen Start, kein Helden-XP. Die Werte sind eigenständig gesetzte, überprüfbare Balancingdefaults, keine neue vom Nutzer bestätigte Grundsatzentscheidung. Material-/Verlustregeln der übrigen 120 Aufgaben bleiben offen, insbesondere Hextech-Konstruktionen; keine erfundene Freigabe.
+- 8d216a9: drei aufeinander aufbauende Lehrerhinweise, natives Ledger, persistierter höchster Hilfestand über Fehlversuch/Reload, keine vierte Stufe, keine zusätzliche Zeit/Belohnung, keine vorgegebene numerische Lösung. Kombinierte CI 49585850706 grün. 1a7a5d1: zugängliche Hilfeschaltflächen und Chromium-Vertrag; kombinierte CI 49586100163 grün.
+- 467dccb: vorgelagerte D04-Welt-/UI-Sperren. Kombinierter Erstlauf scheiterte am DM-Mergekonflikt mit #143; eigenständiger DM-Shadowtest erwartete die unveränderte Busy-Guard-Zeile. 127f9e7 bewahrt die originale DM-Funktion mit ihrem bisherigen Guard und legt die Review-Prüfung separat davor; Discovery-Hooks nicht kopiert. Erneute CI erforderlich.
+- c718f37/127f9e7: deterministischer statischer Browser-Build aus den bestehenden Werkstattmodulen, originalen Research-Evidence- und Reflect-Funktionen; nur erlaubte statische Importe, kein eval oder neuer Solver. Expliziter nativer Installationsport, standardmäßig deaktiviert. Reales mobiles Chromium-Qualifikationsszenario mit nativer Modalbedienung, Originalslot 2, Zeit, Hilfe, XP und Reload; nur Installations-/Aufgabenautorität als Testfixture. Noch kein Freigabenachweis, keine Pages-Veröffentlichung und kein automatisches Einschalten.
+- #170 wurde separat gemergt (Main aaac2b0). c29a543 synchronisiert #142 mit diesem Main; Adapterblob identisch, ursprünglicher eigenständiger Test und Workflow übernommen, keine Doppelung. #143 bleibt dbc5b77.
+- Offen bleiben produktive Zuordnungs-/Installationsautorität im Browser, öffentliche Staging-/Release-Integration, vollständige Herkunft realer erlaubter Folgeeffekte und kanonische Ritualverwaltung, Materialregeln für spätere Aufgaben, abschließende T1–T7-Qualifikation. ReleaseReady=false; persönliche Grants und D04-Produktivaktivierung bleiben gesperrt.
+
+
+## 53 · Forschungsressourcen – ausgewogenes Balancing B (15.12.2026)
+
+**Verbindlich bestätigt durch den Nutzer: „B“.** Konkretisiert Entscheidung 20; Speicherentscheidung 52 und Entscheidungen 19/21/22/23 bleiben unverändert.
+
+| Forschungstyp | Erfolg | Fehlschlag / Abbruch |
+|---|---:|---:|
+| Theoretische Forschung | 0 % | 0 % |
+| Magische Simulation | 0 % | 0 % |
+| Mechanischer Messversuch | 0 % | 0 % |
+| Alchemistisches Experiment | 100 % | 100 % |
+| Hextech-Konstruktion | 100 % | 30 % |
+| Materia-Werkstoffexperiment | 100 % | 25 % |
+| Praktisches Runenexperiment | 100 % | 50 % |
+| Praktische Zauberoptimierung | 100 % | 100 % |
+| Reine Planung / Übung | 0 % | 0 % |
+
+- Die volle angesetzte Spielzeit fällt beim ausdrücklich bestätigten Start an, unabhängig von Erfolg oder Fehlschlag. Lernen, Planung und Übung bleiben kostenlos. Stufen 1–5: 30/45/60/90/120 Minuten; Basis-Forschungs-XP 10/20/30/45/60; einmalige Vergabe und Hilfeboni unverändert. Kein Helden-XP.
+- Vor Start vollständige konkrete Kosten und die Verlustquote anzeigen; Ressourcen des verbindlichen Versuchs reservieren. Beim verbindlichen Abschluss Verbrauch nach Ergebnis berechnen, Rest der Reservierung freigeben. Bei Abbruch gelten dieselben Quoten wie bei Fehlschlag. Erfolgreich eingesetzte Konstruktionsmaterialien gehen gegebenenfalls in das tatsächlich hergestellte Werkstück über; kein automatischer zusätzlicher Materialreward.
+- Unteilbare Materialeinheiten abrunden (beispielsweise 3 Hextech-Teile × 30 % = 0 Teile). Technische Konkretisierung: auch ganzzahlige Manaeinheiten werden ohne Bruchteile berechnet. Keine Mindestverlustregel zusätzlich eingeführt.
+- Die Quoten beziehen sich auf die für genau diesen Versuch reservierte Rezeptmenge, nicht auf den gesamten Rucksack. Fehlereingaben ohne endgültigen Versuchsabschluss, erneutes Öffnen, Reload oder Replay lösen keine zusätzliche Abrechnung aus. Persistierte Reservierung, Abschluss und Freigabe müssen dieselbe bestehende native Transaktionsgrenze verwenden; keine zusätzliche Speicherarchitektur.
+- Die konkreten Rezeptmengen, Material-IDs und Einstufungen der weiteren Aufgaben müssen aus ihren tatsächlichen #163-Modellen und den kanonischen vorhandenen Rezepten abgeleitet und geprüft werden. Keine pauschale Zuordnung nach Disziplin, keine automatische Freischaltung von 120 Aufgaben durch diese Entscheidung.
+- Implementiert: zentrale, versionsgebundene Quoten- und Abrechnungsberechnung in `ports/research-rules.js` mit Tests. Noch nicht produktiv angeschlossen: Reservierungsverwaltung im nativen Spielstand, individuelle Rezepte und materialverbrauchende Versuche. Die bereits qualifizierten kostenfreien Referenzen bleiben unverändert.
+
+### Technischer Nachtrag zu 53 – Ressourcenmatrix
+
+- Alle 123 Original-Lehreinheiten aus #163 (8187d369fb033b9bbe06f6e5c77f4600357364e5) einzeln auf die tatsächliche Modellgrenze geprüft. Die vorhandenen Lehrmodelle arbeiten mit Lehrtafeln, virtuellen Versuchsgrößen oder wiederverwendbaren Messstationen; ihre modellinternen Ressourcen sind keine native Inventarwährung. Kostenfrei gemäß Entscheidung 53 bedeutet ohne Mana-/Materialverbrauch, nicht ohne Forschungszeit.
+- `ports/research-resource-design.json`: 123 individuelle Zuordnungen (Theorie/Messung/Simulation), Quellpfad und Original-Modellgrenze; 37 eigenständig entworfene praktische Anschlussrezepte als **nicht installierte Balancingvorschläge**. Die Mengen stammen nicht aus den Lehrmodellen. Keine neuen Produkte, Rezeptfreischaltungen oder tatsächlichen Effekte abgeleitet.
+
+- Native Reservierung in bestehendem Versuch und Startquittung; die reservierte Menge wird beim Start aus den spendierbaren Ressourcen entfernt, Rückgabe erfolgt über den vorhandenen addMat-Writer beim verbindlichen Abschluss. Volle Zeit am Start. Erfolg, gültiger Fehlversuch und Abbruch beenden einen ressourcenverbrauchenden Versuch; neuer Versuch benötigt neuen Start. Ungültige Eingaben, Reload und Replay verbrauchen nichts zusätzlich. Kostenfreie Versuche behalten bisherigen Wiederholungsmodus.
+- Teilverluste für Materialien werden gemäß 53 pro Material abgerundet. Teilweise Mana-Rückgabe ist bis zur Klärung von Regeneration und maximalem Mana gesperrt; Mana bei praktischer Optimierung wird vollständig verbraucht. Dies ist eine technische Schutzmaßnahme, keine neue Verlustquote.
+- Die praktische Installation bleibt gesperrt, bis reales Experiment, Kostenanzeige und Wiederherstellung veralteter Reservierungen (z. B. Katalogwechsel/Widerruf) abgenommen sind. Keine automatische Produktivfreischaltung.
+
+- CI 49636885730: isoliert und kombiniert grün; Arcane-Content 145/148. Drei Rückgabefälle scheiterten am absichtlich nur negative Materialänderungen erlaubenden nativen Draft-Writer. Separater positiver `releaseMat`-Port mit Material-, Ganzzahl- und Überlaufprüfung ergänzt; der bisherige Abzugsport bleibt unverändert. Nur der gebundene Settlement-Pfad verwendet Rückgaben; erneute CI erforderlich.
+
+- Native Auswahl zeigt vor Start die tatsächliche installierte Referenzregel (Mana, Material, Zeit, Fehlschlag-/Abbruchquote und Basis-XP), beim Fortsetzen keine erneute Startzahlung. Veraltete Forschungs-Katalogstempel werden in der Referenzliste übersprungen; keine automatische Wiederzuordnung. Praktische Vorschläge werden nicht als verbindliche Preise angezeigt. Die UI für strukturierte/praktische Modelle und ihre tatsächliche Installation bleiben offen.
+
+- Veraltete Reservierungen: eigener, explizit bestätigter Abbruch mit bereits genehmigter Abbruchquote, nicht automatisch beim Laden. Der lokale Host prüft Slot/Owner/Run, tatsächliche D04-Epoch bzw. Inhaltsrevision/Katalog oder beendeten Forschungszustand, originale Startquittung und Reservierungsdigest; temporär unerreichbarer Mentor oder ein fehlendes Modell genügt nicht. Rückgabe/Status/Quittung in derselben nativen tx, keine XP oder neue Zuordnung. Fehlende/korrupt gebundene Daten bleiben gesperrt. Browser zeigt Abrechnung vor Bestätigung. Neue Tests noch nicht abgenommen.
+
+### Abgleich 37 praktische Anschlussversuche mit #163
+
+- CI 49639473037: 149/149 Arcane-Content-Verträge, isolierte und kombinierte Integration grün; PWA-Workflow 49639472980 scheiterte beim Browserpaket-Download (HTTP 403), kein App-Testresultat.
+- Originale #163 (8187d369fb033b9bbe06f6e5c77f4600357364e5), insbesondere `core/qualification/INTEGRATION.md` und `MODELLGRENZEN.md`, weisen die Lehreinheiten als virtuelle, nicht autorisierende Modelle aus. W18.6 enthält 123 bedienbare Lehrbanken, u. a. 30 diskrete Baukästen. Materialkosten sind nicht Teil dieser Modelle. Entscheidung 53 gilt nur für die spätere tatsächlich materialverbrauchende Ausführung; die vorhandenen Lehrmodelle werden nicht nachträglich kostenpflichtig gemacht.
+- `ports/arcane-practical-review.json`: alle 37 konkret abgeglichen, Quellrevision/Lernziel/Effektbezug, Modellgrenze, vorgeschlagener Prüfaufbau und individueller nativer Rest. Kandidaten-Engines sind Hinweise, keine Freigabe. ARC-015: konstante 3×3-Lehrzone vs. native 5×5 ab Rang 4. ARC-011: acht Lehr-Wahrheitstabellenfälle sind nicht identisch mit tatsächlichen Rune-Permission-Ereignissen. ARC-016: Vergleich mit bestehendem fusionMana, keine neue Kostenformel. Tests für die tatsächlichen Original-Modelle und diese Vergleichspunkte ergänzt. Keine native praktische Freigabe durch bloße Modellantwort oder Ressourcenabzug.
+
+- Originale #163-Laboroberfläche: Review-Adapter `hosted-arcane-presenter.js` übernimmt unverändert die Originalregler, Messwerte, Visualisierungen und Deep-Lab-Interaktionen für einen fest gebundenen Versuch. Lokale Seed-/Übungswechsel und lokale Abschluss-/Hilfebewertung deaktiviert; nur Antwort/Attempt/Request an separaten Host-Callback. Browser-Qualifikation für 37 Modelle × 2 Auflösungen mit originalem serverseitig getrenntem Modellcheck im CI ergänzt. Dies ist ein isolierter Anbindungsnachweis, kein produktiver Native-Save- oder praktischer Materialversuch. Kein neuer Solver, keine Änderung an #163.
+
+
+## 54 · Vorläufige Freigabe der 37 praktischen Rezepte (15.12.2026)
+
+Nutzer: „Dan los, übernehme deine rezeptrezeptvorschläge erst einmal“.
+
+- Alle 37 konkreten Rezeptmengen und Material-IDs aus der abgeglichenen Ressourcenmatrix sind als vorläufige Balancingwerte genehmigt. Zentraler unveränderter Snapshot: `ports/approved-practical-recipes.json`. Entscheidung 53 B, Rundung, Zeit und Forschungs-XP bleiben verbindlich.
+- Die Genehmigung betrifft die Kosten, nicht pauschal neue Zauber, Wirkungen, Produkte oder technische Installationen. Originale #163-Lehrversuche bleiben ressourcenfrei. Praktische Varianten benötigen getrennte nachgewiesene Ausführung und einen gebundenen Prüfaufbau; keine automatische Freigabe durch den Rezeptkatalog.
+- Der Preisport kann die genehmigten Rezepte lesen; eine native praktische Regel verlangt einen tatsächlich installierten, versionsgebundenen praktischen Katalogeintrag. Der Browser-Referenzmodus bleibt unverändert.
+- CI 49643467683: alle drei Integrationsjobs erfolgreich; 74/74 Original-Laboransichten mit gebundener Modellprüfung bei 385/1280 px bestanden. Dies ist weiterhin keine praktische Welt-/Materialqualifikation.
+
+- OPT-007 Pilot: eigenständiger instrumentierter Prüfstand mit zwei metered Lehrstrahlen, Original-OPT-007-Reglern, ursprünglicher Modellprüfung plus kanonischem `optics_engine.plan` (Pfad, Empfänger und Energiebilanz). Fester Geräte-Rang IV, keine verliehene Zaubermeisterschaft. Keine echte Linsensimulation durch die globale Engine behauptet, keine Kampf-/Weltmutation, keine Fusion freigeschaltet. Praktische Installation explizit getrennt gestempelt, Kosten nur über Entscheidung 54 und bestehende Reservierung/Native-tx; standardmäßiger Browserhost bleibt unverändert. Technische Ausgestaltung des Prüfgeräts eigenständig gewählt; vollständige Browser-/Spielabnahme noch offen.
+
+- CI 49652270190: 192/192 Arcane-Content, kombiniert und isoliert grün, einschließlich veralteter Reservierungen. Combat-2 browser-lighting 49652270496 scheitert an überdecktem Bewegungsfeld (Header/Gegner-Token); separat prüfen, kein globaler Release-Status grün. Main 275fe89 enthält ausschließlich neue Squire-Module/Workflows gegenüber 720be0c; CI-Pin aktualisiert.
+- OPT-014: zweiter ausdrücklich gebundener praktischer Prüfstand, Originalregler und Originalprüfung plus kanonische optische Ausführung jeder Spiegelstation, Leistungsteiler und Fokussierung. Modular metrierte Stationen, keine überlange globale F-036-Ausführung oder neue Linsenphysik. Ausgestaltung eigenständig gewählt; weder produktiv aktiviert noch als vollständige native Browserabnahme gewertet. Neue CI erforderlich.
+
+- CI 49658174258: OPT-014 akzeptiert; Arcane-Content 193/193 und isoliert/kombiniert grün. ARC-011: instrumentierter Lehrlaternen-Prüfstand mit originaler Wahrheitstafel, nativer Rang-V-Inschrift und acht echten Ward-Trigger-Transaktionen. UND/ODER sind bewusst nur Signale des Prüfgeräts; Berechtigungsklassen werden nur im isolierten Prüfstand als friendly/hostile geführt, keine neue NPC-/Runenberechtigung. Entscheidung 54: zwei Runentinte, 50 % Verlust bei Fehlversuch/Abbruch. Separat gestempelte Installation; keine Produktivfreigabe. ARC-015: tatsächliche native Nullzonen-Ausführung mit unveränderter Geometrie zum Abgleich, weiterhin nicht kostenpflichtig installierbar, da Lehrgeometrie und native Rangregel divergieren. Neue CI steht aus.
+
+- CI 49659592833: ARC-011 Wahrheitstafel grün; ARC-015 Prüfgerät fehlte der kanonische Kern `arkanschild` Rang V als Voraussetzung. Korrigiert ausschließlich im isolierten Prüfgerät. Keine Änderung der Spieler-Voraussetzungen. ELE-007, ELE-009, ELE-016: drei getrennte praktische Prüfstände mit dem vorhandenen Hextech-Circuit-/Diagnosekern aus Spellcraft Research 1.5, unabhängig von den #163-Lehrreferenzkopien. Reale Modellmessung, Strom-/Leistungsbilanz, Messpfad und Reparatur bzw. Fehlerfallprüfung; keine Erzeugung eines handelbaren Produkts oder Wächters. Rezeptbindung Entscheidung 54 und Verlust 30 %. Keine Freigabe von ELE-011/014: RC/AC benötigen eigene Ausführung jenseits der historischen Lehrformeln. Technisch isolierte Prüfrequisiten, produktive Browserinstallation weiterhin gesperrt. Neue CI erforderlich.
+
+- Alchemica/Materia: ausführbare Vergleichsprüfstände für ALC-013 (native Korrosion mit realen Equipment-Ticks/Schutzreduktion statt Lehrdickenraten) und MAT-009 (native Strukturreparatur, Originalidentität, Schutz und fehlende Materie). Beide ausdrücklich nicht kostenpflichtig installierbar: ALC-013 braucht verbindliche Stoff-/Expositionszuordnung, MAT-009 nativen Ersatzmaterialadapter. Keine Materialklasse aus Lehrkarten abgeleitet und kein Host-Gate umgangen. Neue Tests noch nicht abgenommen.
+
+- CI 49660516292: 201/201 Arcane-Content, isoliert/kombiniert bestanden; Combat-2 einschließlich browser-lighting und iPad-WebKit (49660516083) ebenfalls grün. MAT-009: eigener kontrollierter Rekonstruktionsprüfstand, festes natives Prüfsubstrat, nummerierte kompatible Einlagen (Lehrmarken, keine globale Materialklassifizierung), Original-ID und Qualität bleiben. Erst nach vollständigem Ersatz- und Bindungsnachweis wird eine isolierte Kopie an die vorhandene Strukturengine gegeben; kein Eingriff in native Weltobjekte. Tatsächlicher Materialabzug ausschließlich bestehende Werkstattreservierung (54: 4 Erz + 4 Arkanstaub, 53: 25 % Verlust je Material). Der Prüfstand verwendet fest instrumentierte Rang-III-Proben und keine Spielermeisterschaft. Die generische Reparatur fehlender Materie an Welt-/Kampfobjekten bleibt gesperrt, bis deren tatsächliche Materialbilanzen und atomarer Objekt-/Inventaradapter qualifiziert sind. Tests eingereicht, kein produktiver Browserzugang.
+
+- Meisterrunen ARC-016/017/018: ausführbare Vergleichsprüfung mit kanonischer Kostenformel (`fusionMana`, -25 % Endkosten, aufrunden), Brillanz mit tatsächlichen Reaktionsfenstern (25/100, genau einmal, Meisterschaftsgrenze) und Cataclym mit tatsächlicher Primär-Überkill-Quittung sowie getrennten Empfänger-Messungen. Original-#163-Lernwerte bleiben maßgeblich; Brillanz-Resistenzdurchdringung/Nullfeld sowie Cataclym-Weiterleitung und Rundung sind noch keine native Meisterrunenfreigabe. Kein Bonus auf bereits finalen Lehrschaden, keine Rekursion, kein Verbündetenschaden, keine Inschrift oder dauerhafte Freischaltung. ARC-016/017/018 bleiben kostenpflichtig gesperrt. Hextech-Tests prüfen weiterhin alle Seeds und alle Antworten je unterschiedlicher Spezifikation, vermeiden lediglich redundante Wiederholung identischer Fehlerlagen (vorher Diagnose 465 s). Neue CI erforderlich.
+
+
+## 55 · Vereinfachte praktische Forschung (15.12.2026)
+
+**Genehmigt: „machen wir so“.** Präzisiert 53/54, ohne Zeiten, XP, Rezepte, Quoten oder ursprüngliche Lehrmodelle zu ändern.
+
+- Praktischer Lehrversuch: Original-#163-Modell und Solver sind die verbindliche Forschungsprüfung; echte genehmigte Verbrauchskosten und Zeit über die vorhandene native Werkstattreservierung. Keine zweite Physik-/Chemie-/Werkstoffsimulation erforderlich. Lehrmarken bleiben Lehrmarken. Kein hergestellter Gegenstand, kein echter Zauber, kein Gartenwachstum, keine permanente Rune und kein persönlicher Grant aus einem Lehrversuch.
+- Magischer Anwendungsversuch: ursprüngliche Prüfung plus passende kanonische Engine-Ausführung; vorhandene sieben Prüfstände bleiben erhalten. Keine Umdeutung eines Lehrmodells zu einer Zauberfreigabe.
+- Produktionsversuch: nur bei einem tatsächlich hergestellten Gegenstand oder echter Produktion ist das native Herstellungs-/Gartensystem zusätzlich nötig. Keines der hier als Lehrversuch klassifizierten Originalmodelle liefert einen solchen Output. Eventuelle spätere Produktionsaufträge werden separat gebunden.
+- Technisch eigenständig gewählte Zuordnung: 22 Lehrversuche (ALC-004, ALC-006, ALC-007, ALC-008, ALC-013, ALC-015, ALC-016, ALC-018, MAT-005, MAT-006, MAT-007, MAT-011, MAT-012, MAT-013, MAT-014, MEC-014, MEC-015, ELE-011, ELE-014, THE-012, VIT-013, VIT-015); sieben bereits implementierte Anwendungsprüfstände (OPT-007, OPT-014, ARC-011, ELE-007, ELE-009, ELE-016, MAT-009); acht weitere Anwendungsprüfungen (ARC-009, ARC-014, ARC-015, ARC-016, ARC-017, ARC-018, ALC-017, THE-010). MAT-014, ALC-013/016, ELE-011/014 und VIT-015 sind ausdrücklich Lehrproben und keine echte Weltreparatur, Korrosion, Essenzanalyse, Manaquelle oder Gartenproduktion.
+- Implementiert: separate versionsgebundene Lehrversuchsinstallation in bestehendem Structured-Adapter, echter Preis über 54, bestehendes Discovery-/Werkstatt-/XP-/Save-System. Keine pauschale Aktivierung. Originaloberflächen bleiben erhalten; produktive Browserkomposition und gespeicherte Zuordnung noch offen. Tests eingereicht. Vorherige CI 49663888105: 206/206 grün, kombiniert/isoliert bestanden.
+
+- CI 49665527478: 229/230, alle 22 Lehrmodellverträge bestanden, isoliert/kombiniert grün. ALC-004 End-to-End-Test hatte die reguläre native Initialisierung der abgeleiteten Inventargeometrie (`capacity`, `cols`) nicht berücksichtigt. Assertion prüft jetzt die vollständige Inventaridentität inklusive dieser erwarteten Metadaten; keine Änderung am nativen Writer. ARC-016: als bezahlter Prüfstand der kanonischen Fusionskostenformel qualifizierbar, Originalmodell und eigener `fusionMana`-Nachweis; 4 Runentinte, 50 % Fehlverlust unverändert. Keine Meisterruneninschrift, keine permanente Rune, kein Grant. Acht Engine-Prüfstände, 22 Lehrversuche und sieben verbleibende Anwendungsexperimente. Neue CI erforderlich.
+
+- ARC-009/014: zwei weitere isolierte native Anwendungsprüfstände. Trugbild nutzt die Original-Sichtmarken als Prüfstation (Tiefe ist kein nativer Zauberparameter), tatsächliche Illusionsprojektion, Erkennung, Sichtfilter, Nullzonenunterdrückung und Nichtmaterialität. Gegenwelle nutzt die Original-Frequenz/Phase/Potenzprüfung und zusätzlich zwei registrierte native Cast-Fenster; nur der gewählte Störkanal darf unterbrochen werden. Keine Gleichsetzung physikalischer Lehrwelle mit Zauberlogik, kein Spielerzauber oder Grant. Beide verwenden unveränderte Entscheidung-54-Kosten. Technische Stationenzuordnung eigenständig; Tests eingereicht. 22 Lehrversuche + zehn Anwendungsprüfstände implementiert; fünf verbleibend, keine produktive Browserfreigabe.
+
+- Letzte fünf Anwendungsprüfstände (Claude, 16.12.2026): ARC-015, ARC-017, ARC-018, ALC-017 und THE-010 sind als isolierte Prüfstände umgesetzt (`practical-arcana-masters.js`, `practical-thermal.js`, `practical-transmutation.js`). Damit sind alle 37 praktischen Rezepte belegt: 22 Lehrversuche und 15 Anwendungsprüfstände, keine ausstehende Anwendung. Wie bei den bisherigen Prüfständen bleibt das Original-#163-Modell die vollständige Lehrbewertung; Erfolg verlangt zusätzlich die kanonische Engine-Ausführung. Kosten nur über Entscheidung 54 und die bestehende native Werkstattreservierung. Keine Spielermeisterschaft, Meisterrune, Inschrift, kein Gegenstand, kein Zauber und kein Grant.
+- Technisch eigenständig gewählt: ARC-015 betreibt die native Nullzone mit festem Prüfgerät-Rang III (niedrigster stationärer Rang). Dessen 3×3-Feld ist mit dem Lehrfeld identisch; die Lehrstufe und die Siegel-/Fallenregel bewertet ausschließlich das Originalmodell, die Lehrstufe wird nicht in einen nativen Rang übersetzt. ARC-017 misst den Brillanz-Schutz über alle 100 Würfe mit der tatsächlichen Reaktions-Engine (25/100), inklusive Meisterschaftssperre und keinem Verbrauch bei misslungenem Gegenzauber. ARC-018 nimmt den Primär-Überschuss aus der echten Schadensquittung und misst sichere Empfänger einzeln; Rundungsunterschiede werden nur protokolliert, die Lehrsumme bleibt maßgeblich. THE-010: 24 instrumentierte Zellen je Wärmemarke im Combat-2.0-Elementkern über den kanonischen Umweltadapter; Feuer schmilzt Eis, Wärme über 24 Marken verdampft Wasser, Frost gefriert Wasser. Zellen sind Prüfstationen, keine Schadens-, Status- oder Temperaturwerte. ALC-017: Die Reaktionsbilanz bewertet nur das Originalmodell (Lehrgruppen sind kein Transmutationsrezept); die getrennte Reparaturprüfung läuft mit der kanonischen Rekonstruktion (016) am Prüfstück mit festem Rang III, die Objektidentität muss erhalten bleiben.
+- Tests: `practical-applications-final.contract.cjs`, 12 Verträge, davon fünf bezahlte native Versuche über bestehenden Spielstand und Original-Discovery (Reservierung, Fehlschlagquote, Erfolg, Replay, Speichern/Laden). Lokal im kombinierten Stand Main 275fe89 + #143 1aedb40 + #163 8187d36: Arcane-Content 245/245; strenge kombinierte Qualifikation mit #163 d62b649 grün. Keine produktive Browserfreigabe durch diesen Schritt.
+
+## 56 · Produktive Integration, Welle 1 – alle 123 Aufgaben in der Werkstatt (16.12.2026, technisch)
+
+Keine neue Spielregel; Umsetzung der Entscheidungen 19–23, 46, 53 B, 54 und 55 im lokalen Werkstatt-Host.
+- 83 virtuelle Original-Lehrmodelle (Theorie, Messung, Simulation laut bestehender Ressourcenmatrix) sind installierbar: nur Forschungszeit nach Stufe, keine Mana- oder Materialkosten, Forschungs-XP nach Entscheidung 22. Zusammen mit den 37 praktischen Varianten (54/55) und den drei Skalarreferenzen sind alle 123 Aufgaben ausführbar. Die bisherige Pilotgrenze (nur ARC-004 ohne Lektionsdaten) bleibt als Standard erhalten.
+- Aufgabentext: das spezifische Ziel des Originalmodells, wo es eines hat, sonst der Übungstext der #163-Lektion. Hilfen sind die drei Original-Hilfetexte der Lektion über die bestehende native Hilfetransaktion. Demo, Theorie und Vorlesungslösungen gelangen nicht in einen Versuch.
+- Browser-Paket: `build-workshop-browser.cjs` sammelt mit gesetztem `ARCANE_RESEARCH_SHA` den statischen Abhängigkeitsgraphen der 15 Prüfstände und der #163-Modelle (nur literale relative Imports; JSON als Daten; dokumentierte statische Ersetzung der Modultabelle in `spell_time.js`; `node:crypto` nur als SHA-256-Ersatz, gegen Node geprüft). Vollständige kanonische Optik statt Reflexions-Auszug, da die Optik-Prüfstände `plan()` brauchen. Seeds im Browser ausschließlich aus `crypto.getRandomValues`.
+- `createNativeReferenceWorkshop` erhält optional strukturierte Aufgaben, deren Regeln und Lektionsdaten; ohne sie unverändert. Die Auswahl zeigt exakt die Regel, die der Host abrechnet (Rezept nach 54 bzw. 53 B, Verlustquoten, Zeit, Basis-XP), mit Spielnamen der Materialien.
+- Tests: `structured-virtual.contract.cjs` (alle 83 Regeln und Prompts, native Versuche in mehreren Disziplinen), `native-research-workshop.contract.mjs` (erzeugtes Browser-Paket gegen das echte Spiel: Installation 123/123, Kostenanzeige, virtueller Versuch, bezahlter Prüfstand, bezahlter Lehrversuch mit Fehlschlag, Replay, Speichern). Bestehender mobiler Werkstatt-Browsertest mit dem neuen Paket grün.
+- Offen: Spieleroberfläche für strukturierte Versuche (Original-Laboransicht), öffentliches Staging im Pages-Release, Zugang zu Forschungsaufträgen (Nutzerentscheidung zu Discovery/Studium ausstehend).
+
+### Nachtrag 56 – Welle 2: Spieleroberfläche und öffentliches Staging (16.12.2026, technisch)
+- Strukturierte Versuche öffnen in der Forschungswerkstatt die Original-#163-Laboransicht (`integration/arcane-research/core/index.html`, gleiche Herkunft, eingebettet) mit dem bestehenden Adapter `hosted-arcane-presenter.js`. Seed und Modellrevision stammen aus dem gespeicherten Versuch; die Ansicht übergibt nur Antwort und Hilfeanfrage an den nativen Host. Skalarreferenzen behalten ihre bisherige Ansicht. Die Werkstatt nutzt den Forschungsmodus automatisch, wenn das Laufzeitpaket ihn enthält.
+- `stage-research-runtime.cjs` erzeugt für den Pages-Release das Laufzeitpaket und kopiert genau den ES-Modulgraphen, den das Spiel lädt (Laufzeitimporte, wörtliche dynamische Importe der App-Dateien), den Hosted-Adapter und die Original-Laborseite mit Skripten und Grafiken. Tests, Berichte, Qualifikationsdaten und serverseitige Module werden verweigert. Pin der #163-Quelle in `ports/ARCANE_RESEARCH_PIN` (gleich dem CI-Pin, per Vertrag geprüft). `pages-release.yml` holt dafür die volle Historie und staged nur, wenn das Skript vorhanden ist.
+- Nachweise: echter mobiler Chromium-Spieltest (bestehender Werkstatttest erweitert): Referenzaufgabe wie bisher, danach ELE-001 über die Original-Laboransicht mit gebundenem Seed, Original-Hilfetext, nativem Abschluss und 11 Forschungs-XP. Gestagte Seite: Laufzeitpaket, Module und Laborseite ohne Fehlanfragen.
+
+### Nachtrag 56 – Zusammenführung der drei Module (16.12.2026, technisch)
+- In den Spellcraft-Branch (#142) eingeführt: Arcane Research #163 @198b904, Discovery #143 @940fb16 und Main @275fe89, jeweils konfliktfrei per Merge-Commit. Beide Module bauten bereits auf Spellcraft 3a1f63d auf (#163 `host/native-research.cjs` komponiert ausschließlich die kanonischen Spellcraft-Funktionen; #143 leitet Liber Inventorum an die native Werkstatt weiter).
+- Freigegebene #163-Quelle bleibt 8187d36 (Rezept- und Modellprüfung). Die Byte-Gleichheit wird jetzt zentral (`arcane-source-pin.cjs`) für Modelle, Lektionen, Szenendaten, Curriculum, Skalarkern, Laborseite und jedes von ihr geladene Skript verlangt; Grafiken, Dokumentation und #163-Hostadapter dürfen ohne erneute Freigabe fortschreiten – dieselbe Regel wie in #163s eigener CI. Ein geänderter Modelldatei-Inhalt wird per Vertrag abgewiesen.
+- Nachweise auf dem zusammengeführten Stand: Discovery 580/580 und 30/30 modulübergreifende Hosttests, Liber-Inventorum-Übergabe ans Original-Labor (Chromium), Arcane-Research-Kern-verify und Host-/Realverträge, Arcane-Content 255/255, strenge kombinierte Qualifikation inklusive mobilem Werkstatt- und Labortest, 74/74 gehostete Laboransichten.
+- Weiterhin offen (Nutzerentscheidung): produktive Auftragsvergabe an Spieler und Auswahlkatalog der Discovery-Spielerfragen. Persönliche Grants bleiben gesperrt.
+
+## 57 · Forschungszugang Variante B und Discovery-Fragenkatalog (16.12.2026, Freigabe des Autors)
+
+Vom Autor freigegeben (16.12.2026, 08:14/08:16): Variante **B** – freies Studium plus Discovery – und für den Discovery-Fragenkatalog Weg **1** – Auswahl nur aus Bausteinen, die bestehende Zauber bereits verwenden und die die Engine ausführt.
+
+### Teil 1 – freies Studium (umgesetzt)
+- Beim anwesenden Lehrmeister in einer Werkstatt sind die Lektionen des Original-#163-Curriculums studierbar, die er als Haupt- oder Stellvertreter unterrichtet. Reihenfolge: je Disziplin nur die nächste noch nicht gelöste Lektion in Curriculum-Reihenfolge; „gelöst“ heißt ein erfolgreicher Werkstattabschluss (Forschungs-XP-Vergabe nach Entscheidung 22). Kosten, Zeit, Hilfen, Verlustquoten und XP unverändert nach 22, 53 B, 54 und 55.
+- Technisch: je Lehrmeister und Lektion ein schreibgeschützter Studieneintrag (`study.<Lehrmeister>.<Aufgabe>`), aus dem Spielstand abgeleitet, mit stabilem Plan. Nichts wird in Discovery gespeichert; Liber Inventorum bleibt unberührt. Ein Spielstand ohne Discovery-Daten nutzt die lokale Besitzerkennung wie Discovery selbst. Reihenfolge und „ein offener Versuch je Lektion“ werden beim Start erneut geprüft. Eine Lektion, die bereits in einem Discovery-Auftrag steht, erscheint nur einmal (als Auftrag). Karten des freien Studiums tragen in der Werkstatt den Zusatz „Freies Studium“.
+- Spielbuch: Die Schaltfläche „Forschungswerkstatt“ erscheint zusätzlich, wenn ein Lektions-Lehrmeister in einer Werkstatt anwesend ist; die Werkstatt prüft alles Weitere selbst.
+- Korrektur im Browser-Paket: Im Forschungsmodus enthält das Paket die echte `modular_transaction.js` statt des Primitiv-Ersatzes; sonst fehlte Prüfständen mit echtem Zauberablauf (z. B. ARC-009) `transact`. Neuer Test führt alle 15 Anwendungsprüfstände im Paket aus.
+- Tests: `native-study.contract.mjs` (Paket gegen echtes Spiel ohne Discovery: Liste, Reihenfolge, Hilfe, XP, Replay, Speichern, bezahlte Lektion mit Fehlschlag und neuem Versuch) und `native-study-browser.contract.py` (echter mobiler Spieltest: Spielbuch → Werkstatt → Studienkarte → Original-Labor → Abschluss → nächste Lektion → Neuladen).
+
+### Teil 2 – Discovery im Spiel (umgesetzt)
+- **Fragenkatalog (Weg 1):** Antworten nur aus Bausteinen getypter Katalogprofile (getypt ⇔ lokaler Ausführer, geprüft in `catalog-source.host.mjs`) von Zaubern, die der Held kennt (Kerne, gelernte Fusionen, Zauberbuch, Meisterschaft). Auswahl: Hauptschule (nur Schulen bereits getroffener oder anwesender Lehrmeister), Auslöser, Ziel, Wirkung (eine bestehende Operation ohne Parameterprofil), Spielmodus, Gegenmaßnahmen (bekannte Zauber mit bestehender Gegen-, Bann-, Schutz- oder Siegeloperation), Kernpaare (geordnet) und Ausgangsfähigkeit. Nach der Schulwahl nur Bausteine von Zaubern dieser Schule (Fusionen über ihre Kerne). Beschriftungen nennen nur bekannte Zauber; unbekannte erscheinen nie. Höchstens 8 Zeilen und 128 Auswahlen je Zeile (Bridge-Grenzen). Modul `discovery-question-catalog.js`, Vertrag `discovery-question-catalog.contract.mjs`.
+- **Forschungsauftrag:** Lektionen des Original-Curriculums, die ein Lehrmeister der Hauptschule (Haupt- oder Stellvertreter) unterrichtet und deren registrierte Wirkungen eine verwandte Wirkung enthalten (Zauber, aus denen die gewählten Bausteine stammen, Ausgangsfähigkeit, Kernpaar); höchstens drei in Curriculum-Reihenfolge. Sonst die nächste ungelöste Grundlagenlektion dieser Lehrmeister. Bereits gelöste Lektionen zählen: Sie bleiben im Plan, aber nicht verpflichtend. Zugang ist die echte Szenen-/Lehrmeisterprojektion; der Start prüft wie bei jedem Auftrag erneut. Kosten, Zeit, XP unverändert nach 22, 53 B, 54, 55.
+- **Lokaler Host:** `local-discovery-host.js` setzt das bestehende `createLocalDiscovery` (alter Spielstand, Entscheidung 52) zusammen. Erlaubt: anlegen, überarbeiten, beantworten, einordnen, Forschung beginnen. Im Spiel wird er nur installiert, wenn die Forschungslaufzeit ausgeliefert ist (verzögerte Prüfung im Zauberbuch); ein ausdrücklich installierter Host wird nie ersetzt. `createSealer`/`installer` unverändert nach `native-sealer.js` verschoben, damit der Browser die Kampflaufzeit nicht laden muss.
+- **Offene Gates (ehrlich):** „Forschungsabschlüsse prüfen“ und alle späteren Stufen bleiben gesperrt. Der Forschungsabschluss verlangt `registry.complete`, der Katalog ist unvollständig (35 ungetypte Einträge). Balancing, Simulation, Review, Vorschlagsversand und persönliche Freischaltung brauchen Host-Nachweise, die lokal nicht existieren. Ein Held ohne bekannten ausführbaren Zauber (z. B. Startkerne, alle ungetypt) erhält außer der Schule keine Bausteine.
+- Tests: `native-discovery-host.contract.mjs` (Paket gegen echtes Spiel: Ablauf, Auftrag ARC-011 zu Wächterrune, Werkstattlauf mit Kosten und Forschungs-XP, Replay, veralteter Stand, gesperrte Stufen, keine Spoiler, Lücke ohne bekannten Zauber) und `native-discovery-browser.contract.py` (echter mobiler Spieltest bis zur Werkstattkarte und Neuladen).
+

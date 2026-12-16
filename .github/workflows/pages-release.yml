@@ -16,6 +16,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The research runtime verifies the published #163 sources against their pinned commit.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -33,6 +36,12 @@ jobs:
           cmp docs/cartography/city-gallery-offline-v6.0.html _site/docs/cartography/city-gallery-offline-v6.0.html
           cmp docs/cartography/map08-street-web-v6.3.html _site/docs/cartography/map08-street-web-v6.3.html
           cmp docs/cartography/map06-street-web-v6.4.html _site/docs/cartography/map06-street-web-v6.4.html
+          if [ -f integration/spellcraft/ports/stage-research-runtime.cjs ]; then
+            ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)" node integration/spellcraft/ports/stage-research-runtime.cjs _site
+            test -s _site/data/spellcraft-workshop-runtime.mjs
+            test -s _site/integration/arcane-research/core/index.html
+            test ! -e _site/integration/discovery/host-runtime.mjs
+          fi
           node tools/stamp-release.cjs _site "$GITHUB_SHA"
           node --check _site/sw.js
       - uses: actions/configure-pages@v5

@@ -1,0 +1,754 @@
+[
+  {
+    "id": "n2-aspect-ARC1",
+    "kind": "aspect",
+    "label": "Schwingung",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ARC1",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ARC2",
+    "kind": "aspect",
+    "label": "Taktsiegel",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ARC2",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ARC3",
+    "kind": "aspect",
+    "label": "Wellenschritt",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ARC3",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ARC4",
+    "kind": "aspect",
+    "label": "Sphärenversatz",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ARC4",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ARC5",
+    "kind": "aspect",
+    "label": "Inkursion",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ARC5",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ARC6",
+    "kind": "aspect",
+    "label": "Potenz",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ARC6",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ARC7",
+    "kind": "aspect",
+    "label": "Resonanz",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ARC7",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ARC8",
+    "kind": "aspect",
+    "label": "Dämpfung",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ARC8",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MEC1",
+    "kind": "aspect",
+    "label": "Masse",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MEC1",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MEC2",
+    "kind": "aspect",
+    "label": "Erdzug",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MEC2",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MEC3",
+    "kind": "aspect",
+    "label": "Kraft",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MEC3",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MEC4",
+    "kind": "aspect",
+    "label": "Drehwucht",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MEC4",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MEC5",
+    "kind": "aspect",
+    "label": "Hebelarm",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MEC5",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MEC6",
+    "kind": "aspect",
+    "label": "Werk",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MEC6",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MEC7",
+    "kind": "aspect",
+    "label": "Energie",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MEC7",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MEC8",
+    "kind": "aspect",
+    "label": "Güte",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MEC8",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ELE1",
+    "kind": "aspect",
+    "label": "Ätherladung",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ELE1",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ELE2",
+    "kind": "aspect",
+    "label": "Ätherfluss",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ELE2",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ELE3",
+    "kind": "aspect",
+    "label": "Sphärendruck",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ELE3",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ELE4",
+    "kind": "aspect",
+    "label": "Inhibition",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ELE4",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ELE5",
+    "kind": "aspect",
+    "label": "Hexstrom",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ELE5",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ELE6",
+    "kind": "aspect",
+    "label": "Polaritätsfeld",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ELE6",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ELE7",
+    "kind": "aspect",
+    "label": "Sphäreninduktion",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ELE7",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ELE8",
+    "kind": "aspect",
+    "label": "Abschirmung",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ELE8",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-OPT1",
+    "kind": "aspect",
+    "label": "Licht",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-OPT1",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-OPT2",
+    "kind": "aspect",
+    "label": "Reflexion",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-OPT2",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-OPT3",
+    "kind": "aspect",
+    "label": "Brechung",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-OPT3",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-OPT4",
+    "kind": "aspect",
+    "label": "Dispersion",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-OPT4",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-OPT5",
+    "kind": "aspect",
+    "label": "Spektrum",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-OPT5",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-OPT6",
+    "kind": "aspect",
+    "label": "Brennpunkt",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-OPT6",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-OPT7",
+    "kind": "aspect",
+    "label": "Bild",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-OPT7",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-OPT8",
+    "kind": "aspect",
+    "label": "Schatten",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-OPT8",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ALC1",
+    "kind": "aspect",
+    "label": "Teilchen",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ALC1",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ALC2",
+    "kind": "aspect",
+    "label": "Gemisch",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ALC2",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ALC3",
+    "kind": "aspect",
+    "label": "Lösung",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ALC3",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ALC4",
+    "kind": "aspect",
+    "label": "Konzentration",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ALC4",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ALC5",
+    "kind": "aspect",
+    "label": "Ionen",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ALC5",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ALC6",
+    "kind": "aspect",
+    "label": "Redox",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ALC6",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ALC7",
+    "kind": "aspect",
+    "label": "Katalyse",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ALC7",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-ALC8",
+    "kind": "aspect",
+    "label": "Stoffbilanz",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-ALC8",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-THE1",
+    "kind": "aspect",
+    "label": "Feuer",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-THE1",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-THE2",
+    "kind": "aspect",
+    "label": "Wärme",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-THE2",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-THE3",
+    "kind": "aspect",
+    "label": "Temperatur",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-THE3",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-THE4",
+    "kind": "aspect",
+    "label": "Frost",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-THE4",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-THE5",
+    "kind": "aspect",
+    "label": "Zustand",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-THE5",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-THE6",
+    "kind": "aspect",
+    "label": "Flüssigkeit",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-THE6",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-THE7",
+    "kind": "aspect",
+    "label": "Dampf",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-THE7",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-THE8",
+    "kind": "aspect",
+    "label": "Kondensation",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-THE8",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MAT1",
+    "kind": "aspect",
+    "label": "Materie",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MAT1",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MAT2",
+    "kind": "aspect",
+    "label": "Volumen",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MAT2",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MAT3",
+    "kind": "aspect",
+    "label": "Dichte",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MAT3",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MAT4",
+    "kind": "aspect",
+    "label": "Kristall",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MAT4",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MAT5",
+    "kind": "aspect",
+    "label": "Bindung",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MAT5",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MAT6",
+    "kind": "aspect",
+    "label": "Härte",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MAT6",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MAT7",
+    "kind": "aspect",
+    "label": "Riss",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MAT7",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-MAT8",
+    "kind": "aspect",
+    "label": "Rekonstruktion",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-MAT8",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-VIT1",
+    "kind": "aspect",
+    "label": "Lichtnahrung",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-VIT1",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-VIT2",
+    "kind": "aspect",
+    "label": "Zelle",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-VIT2",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-VIT3",
+    "kind": "aspect",
+    "label": "Wasseraufnahme",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-VIT3",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-VIT4",
+    "kind": "aspect",
+    "label": "Osmose",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-VIT4",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-VIT5",
+    "kind": "aspect",
+    "label": "Stofftransport",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-VIT5",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-VIT6",
+    "kind": "aspect",
+    "label": "Atmung",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-VIT6",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-VIT7",
+    "kind": "aspect",
+    "label": "Lebenskraft",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-VIT7",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-aspect-VIT8",
+    "kind": "aspect",
+    "label": "Ökosystem",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-aspect-VIT8",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-field-source",
+    "kind": "field",
+    "label": "Ursiegel",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-field-source",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-field-target",
+    "kind": "field",
+    "label": "Zielsiegel",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-field-target",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-field-free",
+    "kind": "field",
+    "label": "Leertafel",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-field-free",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-field-blocked",
+    "kind": "field",
+    "label": "Versiegelter Stein",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-field-blocked",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-field-fixed",
+    "kind": "field",
+    "label": "Gebundene Tafel",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-field-fixed",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-field-filter",
+    "kind": "field",
+    "label": "Fachschleuse",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-field-filter",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-field-bridge",
+    "kind": "field",
+    "label": "Wegetafel",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-field-bridge",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-field-anchor",
+    "kind": "field",
+    "label": "Stabilitätsanker",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-field-anchor",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-field-fault",
+    "kind": "field",
+    "label": "Fehltafel",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-field-fault",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-field-junction",
+    "kind": "field",
+    "label": "Knotensiegel",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-field-junction",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-discipline-ARC",
+    "kind": "discipline",
+    "label": "Arcana",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-discipline-ARC",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-discipline-MEC",
+    "kind": "discipline",
+    "label": "Mechanica",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-discipline-MEC",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-discipline-ELE",
+    "kind": "discipline",
+    "label": "Electrica",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-discipline-ELE",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-discipline-OPT",
+    "kind": "discipline",
+    "label": "Optica",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-discipline-OPT",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-discipline-ALC",
+    "kind": "discipline",
+    "label": "Alchemica",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-discipline-ALC",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-discipline-THE",
+    "kind": "discipline",
+    "label": "Thermica",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-discipline-THE",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-discipline-MAT",
+    "kind": "discipline",
+    "label": "Materia",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-discipline-MAT",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-discipline-VIT",
+    "kind": "discipline",
+    "label": "Vitalis",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-discipline-VIT",
+    "visualNote": "Geprüfte Rastervorschau; keine Änderung der Lehrlogik."
+  },
+  {
+    "id": "n2-effect-0",
+    "kind": "effect",
+    "label": "Beziehung",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-effect-0",
+    "visualNote": "V5, 48 Frames, 20 FPS"
+  },
+  {
+    "id": "n2-effect-1",
+    "kind": "effect",
+    "label": "Kausalpfeil",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-effect-1",
+    "visualNote": "V5, 48 Frames, 20 FPS"
+  },
+  {
+    "id": "n2-effect-2",
+    "kind": "effect",
+    "label": "Aktiver Pfad",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-effect-2",
+    "visualNote": "V5, 48 Frames, 20 FPS"
+  },
+  {
+    "id": "n2-effect-3",
+    "kind": "effect",
+    "label": "Unbekannte Kante",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-effect-3",
+    "visualNote": "V5, 48 Frames, 20 FPS"
+  },
+  {
+    "id": "n2-effect-4",
+    "kind": "effect",
+    "label": "Konflikt",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-effect-4",
+    "visualNote": "V5, 48 Frames, 20 FPS"
+  },
+  {
+    "id": "n2-effect-5",
+    "kind": "effect",
+    "label": "Hervorhebung",
+    "status": "audited-raster-preview",
+    "visualRef": "visuals/manifest.json#n2-effect-5",
+    "visualNote": "V5, 48 Frames, 20 FPS"
+  },
+  {
+    "id": "n2-background-ARC",
+    "kind": "background",
+    "label": "Arcana · Labor",
+    "status": "schematic-placeholder"
+  },
+  {
+    "id": "n2-background-MEC",
+    "kind": "background",
+    "label": "Mechanica · Labor",
+    "status": "schematic-placeholder"
+  },
+  {
+    "id": "n2-background-ELE",
+    "kind": "background",
+    "label": "Electrica · Labor",
+    "status": "schematic-placeholder"
+  },
+  {
+    "id": "n2-background-OPT",
+    "kind": "background",
+    "label": "Optica · Labor",
+    "status": "schematic-placeholder"
+  },
+  {
+    "id": "n2-background-ALC",
+    "kind": "background",
+    "label": "Alchemica · Labor",
+    "status": "schematic-placeholder"
+  },
+  {
+    "id": "n2-background-THE",
+    "kind": "background",
+    "label": "Thermica · Labor",
+    "status": "schematic-placeholder"
+  },
+  {
+    "id": "n2-background-MAT",
+    "kind": "background",
+    "label": "Materia · Labor",
+    "status": "schematic-placeholder"
+  },
+  {
+    "id": "n2-background-VIT",
+    "kind": "background",
+    "label": "Vitalis · Labor",
+    "status": "schematic-placeholder"
+  }
+]

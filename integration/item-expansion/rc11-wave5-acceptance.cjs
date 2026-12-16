@@ -17,6 +17,7 @@ test('A24 restricted effects and once guard',()=>{assert.equal(R.chronometricPla
 console.log(n+' wave 5 acceptance checks');
 
 const src=require('../../tests/helpers/game-source.cjs').html();
+const {nativeWriters}=require('../../tests/helpers/native-writers.cjs');
 test('A14 frost resistance',()=>assert.equal(R.passiveEffects('IX-A14').elRes.frost,5));
 test('B08 passive resistance and initiative',()=>{const p=R.passiveEffects('IX-B08');assert.equal(p.elRes.blitz,15);assert.equal(p.init,2)});
 test('B22 base physical resistance',()=>assert.equal(R.passiveEffects('IX-B22').elRes.phys,15));
@@ -28,8 +29,9 @@ test('C19 actual full rest recharges item',()=>assert.ok(src.includes("if(it.def
 const hero={mana:5,hc:{}},combat={round:1,shield:0,en:[]};let active=true,face=1,damage=0,heal=0;const victim={hp:40};
 const start=src.indexOf('function rc11ArtifactUse('),stop=src.indexOf('function rc11WeaponSpecial(',start);
 assert.ok(start>=0&&stop>start);
-const use=new Function('rc11ArtifactPlan','C','H','globalThis','rnd','dice','clog','hurtHero','healHero','maxMana','target','e2x',src.slice(start,stop)+';return rc11ArtifactUse')(
- id=>R.artifactActionPlan(id,{active,used:!!combat.rc11ArtifactC16,mana:hero.mana,legal:true}),()=>combat,()=>hero,{VC_RC11:R},()=>face-1,(n,s)=>n*s,()=>{},n=>{damage+=n},n=>{heal+=n},()=>10,()=>victim,(t,n)=>{t.hp-=n});
-for(let i=1;i<=6;i++)test('C16 executed host die face '+i,()=>{face=i;hero.mana=5;hero.hc={};combat.shield=0;combat.rc11ArtifactC16=false;damage=heal=0;victim.hp=40;assert.equal(use('C16'),true);assert.equal(hero.mana,i===4?5:3);assert.equal(damage,i===1?4:0);assert.equal(heal,i===3?4:0);assert.equal(combat.shield,i===5?6:0);assert.equal(victim.hp,i===6?28:40);assert.equal(hero.hc.slowed,i===2?1:undefined);assert.equal(combat.rc11ArtifactC16,true);assert.equal(use('C16'),false)});
+const writers=nativeWriters(src,{C:()=>combat,H:()=>hero});
+const use=new Function('rc11ArtifactPlan','C','H','globalThis','rnd','dice','clog','hurtHero','healHero','maxMana','target','e2x','spellcraftHeroStatusWrite','spellcraftShieldAdd',src.slice(start,stop)+';return rc11ArtifactUse')(
+ id=>R.artifactActionPlan(id,{active,used:!!combat.rc11ArtifactC16,mana:hero.mana,legal:true}),()=>combat,()=>hero,{VC_RC11:R},()=>face-1,(n,s)=>n*s,()=>{},n=>{damage+=n},n=>{heal+=n},()=>10,()=>victim,(t,n)=>{t.hp-=n},writers.deps.spellcraftHeroStatusWrite,writers.deps.spellcraftShieldAdd);
+for(let i=1;i<=6;i++)test('C16 executed host die face '+i,()=>{writers.calls.length=0;face=i;hero.mana=5;hero.hc={};combat.shield=0;combat.rc11ArtifactC16=false;damage=heal=0;victim.hp=40;assert.equal(use('C16'),true);assert.equal(hero.mana,i===4?5:3);assert.equal(damage,i===1?4:0);assert.equal(heal,i===3?4:0);assert.equal(combat.shield,i===5?6:0);assert.equal(victim.hp,i===6?28:40);assert.equal(hero.hc.slowed,i===2?1:undefined);assert.equal(combat.rc11ArtifactC16,true);assert.equal(use('C16'),false);assert.deepEqual(writers.calls,i===2?[['spellcraftHeroStatusWrite','slowed','set',1]]:i===5?[['spellcraftShieldAdd',combat,6]]:[])});
 test('C16 insufficient mana and inactive item rejected',()=>{combat.rc11ArtifactC16=false;hero.mana=1;assert.equal(use('C16'),false);hero.mana=5;active=false;assert.equal(use('C16'),false);active=true;assert.equal(hero.mana,5)});
 console.log(n+' total wave 5 acceptance checks');

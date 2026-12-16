@@ -1,0 +1,166 @@
+name: Spellcraft integration qualification
+on:
+  pull_request:
+    paths:
+      - 'integration/spellcraft/**'
+      - '.github/workflows/spellcraft-integration.yml'
+permissions:
+  contents: read
+env:
+  ARCANE_RESEARCH_SHA: 8187d369fb033b9bbe06f6e5c77f4600357364e5
+  DISCOVERY_SHA: 940fb166cd50fb3a654a6d0f292bb4139f94ec5f
+  # Exact current main reviewed for decision 53; keep integration runs reproducible.
+  MAIN_SHA: 275fe89f77ec990b6d2d5e6e36badb284b15a282
+  SPELLCRAFT_SHA: ${{ github.event.pull_request.head.sha }}
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Pin and isolate exact Spellcraft revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SPELLCRAFT_SHA"
+          git cat-file -e "$DISCOVERY_SHA^{commit}"
+          printf 'Spellcraft=%s\nDiscovery=%s\nMain=%s\n' "$SPELLCRAFT_SHA" "$DISCOVERY_SHA" "$MAIN_SHA"
+          # Discovery and Arcane Research are merged into this branch. Move both
+          # out so this job keeps testing Spellcraft alone, exactly as before,
+          # with only the two pinned Discovery revocation modules.
+          mkdir -p "$RUNNER_TEMP/merged-modules"
+          mv integration/discovery integration/arcane-research "$RUNNER_TEMP/merged-modules/"
+          test ! -e integration/discovery && test ! -e integration/arcane-research
+          git archive "$DISCOVERY_SHA" integration/discovery/revocation.mjs integration/discovery/spellcraft-bridge.mjs | tar -x
+          mkdir -p "$RUNNER_TEMP/no-native-host"
+      - name: All isolated port contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd integration/spellcraft/ports
+          node --test ports.test.cjs specialist-lifecycle.contract.cjs waves14-16.test.cjs structure-lifecycle.contract.cjs attribute-lifecycle.contract.cjs control-lifecycle.contract.cjs final-lifecycle.contract.cjs wave13-coverage.contract.cjs
+      - name: D04 contracts with original pinned Discovery modules
+        if: success() || failure()
+        run: node --test integration/spellcraft/ports/revoke.test.cjs integration/spellcraft/ports/final-revoke.contract.cjs
+      - name: Full isolated engine and generated-source verification
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          SPELLCRAFT_HOST="$RUNNER_TEMP/no-native-host" bash integration/spellcraft/verify.sh
+  combined:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble disposable integration checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SPELLCRAFT_SHA"
+          for sha in "$MAIN_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA"; do git cat-file -e "$sha^{commit}"; done
+          printf 'Spellcraft=%s\nDiscovery=%s\nMain=%s\n' "$SPELLCRAFT_SHA" "$DISCOVERY_SHA" "$MAIN_SHA"
+          git config user.name "Valcrest integration CI"
+          git config user.email "ci@example.invalid"
+          git merge --no-ff --no-edit "$MAIN_SHA"
+          git merge --no-ff --no-edit "$DISCOVERY_SHA"
+          git merge --no-ff --no-edit "$ARCANE_RESEARCH_SHA"
+          git rev-parse HEAD
+      - name: Install browser verification dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/spellcraft-venv"
+          source "$RUNNER_TEMP/spellcraft-venv/bin/activate"
+          pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium webkit
+          echo "$RUNNER_TEMP/spellcraft-venv/bin" >> "$GITHUB_PATH"
+          chrome=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          test -x "$chrome"
+          echo "CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Strict combined Spellcraft qualification
+        shell: bash
+        env:
+          # The in-game research workshop and original laboratory also run on WebKit (iPad class).
+          WORKSHOP_ENGINES: chromium,webkit
+        run: |
+          set -euo pipefail
+          SPELLCRAFT_REQUIRE_DISCOVERY=1 SPELLCRAFT_REQUIRE_HOST=1 bash integration/spellcraft/verify.sh
+      - name: Original Arcane Research hosted laboratory view qualification
+        if: success() || failure()
+        run: python integration/spellcraft/ports/hosted-arcane-browser.contract.py
+      - name: Discovery unit tests
+        if: success() || failure()
+        run: node --test integration/discovery/*.test.mjs
+      - name: Native Discovery integration tests
+        if: success() || failure()
+        env:
+          DISCOVERY_CATALOG_REPORT: ${{ runner.temp }}/discovery-catalog-audit.json
+        run: node --test integration/discovery/control-protection.host.mjs integration/discovery/committed-turn.host.mjs integration/discovery/host-runtime.host.mjs integration/discovery/research-completion.host.mjs integration/discovery/native-ledger.host.mjs integration/discovery/catalog-source.host.mjs
+      - name: Generate research review evidence (non-authorizing)
+        if: success() || failure()
+        run: node -e "const fs=require('node:fs'),r=require('./integration/spellcraft/ports/research-index').reviewBacklog();fs.writeFileSync(process.env.RUNNER_TEMP+'/spellcraft-research-review.json',JSON.stringify(r,null,2)+'\\n');console.log(JSON.stringify(r.summary))"
+      - name: Generate complete delegated research design (non-authorizing)
+        if: success() || failure()
+        run: node -e "const fs=require('node:fs'),r=require('./integration/spellcraft/ports/research-index').designSnapshot();fs.writeFileSync(process.env.RUNNER_TEMP+'/spellcraft-research-design.json',JSON.stringify(r,null,2)+'\\n');console.log(JSON.stringify(r.summary))"
+      - name: Research design evidence
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spellcraft-research-design
+          path: ${{ runner.temp }}/spellcraft-research-design.json
+          if-no-files-found: error
+      - name: Research review evidence
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spellcraft-research-review
+          path: ${{ runner.temp }}/spellcraft-research-review.json
+          if-no-files-found: error
+      - name: Catalogue audit evidence
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spellcraft-discovery-catalog-audit
+          path: ${{ runner.temp }}/discovery-catalog-audit.json
+          if-no-files-found: error
+  arcane-content:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble pinned three-module checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SPELLCRAFT_SHA"
+          git config user.name "Valcrest integration CI"
+          git config user.email "ci@example.invalid"
+          for sha in "$MAIN_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA"; do
+            git cat-file -e "$sha^{commit}"
+            git merge --no-ff --no-edit "$sha"
+          done
+          printf 'Main=%s\nSpellcraft=%s\nDiscovery=%s\nArcaneResearch=%s\n' "$MAIN_SHA" "$SPELLCRAFT_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA"
+      - name: Canonical lesson projection and original reference solver parity
+        run: node --test integration/spellcraft/ports/arcane-lesson-projection.contract.cjs integration/spellcraft/ports/arcane-structured-research.contract.cjs integration/spellcraft/ports/structured-native.contract.cjs integration/spellcraft/ports/local-rituals.contract.cjs integration/spellcraft/ports/local-grant.contract.cjs integration/spellcraft/ports/research-rules.contract.cjs integration/spellcraft/ports/research-reservations.contract.cjs integration/spellcraft/ports/arcane-practical-review.contract.cjs integration/spellcraft/ports/practical-optics.contract.cjs integration/spellcraft/ports/practical-optics-chamber.contract.cjs integration/spellcraft/ports/practical-arcana.contract.cjs integration/spellcraft/ports/practical-hextech.contract.cjs integration/spellcraft/ports/practical-material-review.contract.cjs integration/spellcraft/ports/practical-reconstruction.contract.cjs integration/spellcraft/ports/master-rune-review.contract.cjs integration/spellcraft/ports/practical-teaching.contract.cjs integration/spellcraft/ports/practical-master-connection.contract.cjs integration/spellcraft/ports/practical-arcana-applications.contract.cjs integration/spellcraft/ports/practical-applications-final.contract.cjs integration/spellcraft/ports/structured-virtual.contract.cjs integration/spellcraft/ports/native-research-workshop.contract.mjs integration/spellcraft/ports/native-study.contract.mjs integration/spellcraft/ports/native-discovery-host.contract.mjs

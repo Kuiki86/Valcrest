@@ -1,0 +1,1159 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "8187d369fb033b9bbe06f6e5c77f4600357364e5",
+  "decision": 53,
+  "sourceContract": "integration/arcane-research/core/qualification/INTEGRATION.md",
+  "notes": "Source fields transcribed for traceability. Native gap, candidate engine and fixture are reviewed proposals, not implemented authority. Candidate engines are not proof of equivalence or availability. Do not charge original virtual models, install a recipe, grant an effect or change the source curriculum from this file.",
+  "rows": [
+    {
+      "taskId": "ALC-004",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ALC-004-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "labs/alchemica.js",
+      "sourceExercise": "Tabellierte ungefährliche Stoffpaare mit S(T); Lösungsmittelmasse, Stoffmasse und Temperatur wählen, Sättigung und Rest berechnen.",
+      "sourceLimit": "Tabellierte fiktive Lehrwerte, keine allgemeine Zunahme der Löslichkeit mit Temperatur behauptet.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 1
+          }
+        },
+        "purpose": "Fiktive Lösungsprobe",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Löslichkeitsprobe mit fiktiven Lehrstoffen",
+      "candidateEngine": null,
+      "nativeGap": "Keine Zuordnung tabellierter Lehrstoffe zu Kräutern oder existierendem Rezept.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ALC-006",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ALC-006-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "labs/alchemica.js",
+      "sourceExercise": "Virtuelle Stammlösungsportion, Endvolumen und Zielkonzentration; mehrere Kombinationen bei gegebenem Mindestvolumen akzeptieren.",
+      "sourceLimit": "Ideale Lehrlösungen, additive Volumina nur als Modellannahme; keine Dosieranleitung.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 2
+          }
+        },
+        "purpose": "Verdünnungsprobe",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Verdünnungsprobe",
+      "candidateEngine": null,
+      "nativeGap": "Virtuelle Stammlösung; keine kanonische Zutat/Portion oder Produktmenge.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ALC-007",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ALC-007-goal",
+      "relatedEffectIds": [
+        "pair:016:steinhaut"
+      ],
+      "sourceModel": "labs/alchemica.js",
+      "sourceExercise": "Löslichkeitstabellen und Keimanzahl; Ausbeute und vereinfachte Größenverteilung berechnen, Zielkristallmasse ohne Verlustbilanz erfüllen.",
+      "sourceLimit": "Fiktive Löslichkeitstabellen, keine konkrete Herstellungsanleitung; Kristallform nur qualitativ.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "staub": 2
+          }
+        },
+        "purpose": "Arkane Kristallprobe",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Kristallprüfgefäß",
+      "candidateEngine": null,
+      "nativeGap": "Kristallausbeute und Keime sind Lehrwerte, keine native Arkankristallproduktion oder Steinhautfreigabe.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ALC-008",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ALC-008-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "labs/alchemica.js",
+      "sourceExercise": "Abgeschlossener virtueller Phasenwechselkreislauf; diskrete Wärmemarken, Kondensatorleistung und Sammelziel; Wasserbilanz und Wärmebilanz prüfen.",
+      "sourceLimit": "Schematisches Wasserlehrmodell; keine Destillation gefährlicher Flüssigkeiten, keine realen Druckgefäße.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 2,
+            "ess_wind": 1
+          }
+        },
+        "purpose": "Essenzprobe",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Phasenwechsel-Prüfgefäß",
+      "candidateEngine": null,
+      "nativeGap": "Wasser-/Wärmebilanz ist kein Nachweis einer Essenzproduktion.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ALC-013",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ALC-013-goal",
+      "relatedEffectIds": [
+        "pair:giftklinge:leichenexplosion"
+      ],
+      "sourceModel": "labs/alchemica.js",
+      "sourceExercise": "Virtuelle Materialtafel mit fiktiven Umgebungsraten und intakten/beschädigten Schutzfeldern; Dickenverlust, Mindestrest und Kosten prüfen.",
+      "sourceLimit": "Fiktive Raten, kein reales Korrosionsrezept und keine neue Schadens-/Rüstungsregel.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 1,
+            "staub": 1
+          }
+        },
+        "purpose": "Korrosions-Prüfkörper",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Korrosions-Prüfkörper",
+      "candidateEngine": "equipment_engine.js",
+      "nativeGap": "Virtuelle Umgebungsraten nicht als Rüstungsschaden übernehmen; Prüfobjekt und Korrosionsereignis getrennt.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ALC-015",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ALC-015-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "labs/alchemica.js",
+      "sourceExercise": "Diskrete sichere A/B/C-Stoffkarten und bilanzierte Rezeptgraphen; Stationenfolge, limitierende Reaktanden und Zwischenlager prüfen; mehrere Wege akzeptieren.",
+      "sourceLimit": "A, B, C und X, Y, Z sind abstrakte Stoffmarken, keine Elementsymbole oder realen Reaktionsformeln. Nur abstrakte, atomkonservierende Lehrreaktionen; keine reale chemische Produktion.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 3,
+            "staub": 1
+          }
+        },
+        "purpose": "Mehrstufige Valcrest-Probe",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Abstrakter Reaktionsketten-Prüfstand",
+      "candidateEngine": null,
+      "nativeGap": "A/B/C/X/Y/Z sind Lehrmarken; keine Zuordnung zu existierenden Inventarzutaten oder Produkten.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ALC-016",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ALC-016-goal",
+      "relatedEffectIds": [
+        "ERK-01"
+      ],
+      "sourceModel": "labs/alchemica.js",
+      "sourceExercise": "Virtuelle Chromatogramme mit Referenzwerten, Messunsicherheit und zweiter Trennkarte; mögliche Identitäten statt erzwungener Eindeutigkeit, Reinheitsanteil aus kalibrierten Lehrsignalen.",
+      "sourceLimit": "Synthetische Messbilder ohne reale Lösungsmittel; Signalintensitäten nur bei vorgegebener Kalibrierung quantitativ.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "measurement",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 2,
+            "ess_arkan": 1
+          }
+        },
+        "purpose": "Essenzanalyse",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Essenz-Messbank",
+      "candidateEngine": "perception_engine.js",
+      "nativeGap": "Synthetische Chromatogramme sind kein Nachweis von ERK-01 oder einer tatsächlichen Essenzanalyse.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ALC-017",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ALC-017-goal",
+      "relatedEffectIds": [
+        "015",
+        "016"
+      ],
+      "sourceModel": "labs/alchemica.js",
+      "sourceExercise": "Bilanznetz mit Stoff-, Ladungs-, Energie- und Formzustand, vorhandene erlaubte Lehrreaktionen und Ersatzmaterial; minimale zulässige Folge, getrennte Reparaturprüfung.",
+      "sourceLimit": "Abstrakte Lehrgruppen; kein neues Transmutationsrezept, keine Kernreaktions- oder reale Syntheseanleitung.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 8,
+          "materials": {
+            "staub": 2,
+            "erz": 1
+          }
+        },
+        "purpose": "Praktischer Transmutationstest",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "transmutation",
+      "proposedFixture": "Bilanzprüfstand für Form/Stoff",
+      "candidateEngine": "transformation_engine.js",
+      "nativeGap": "Lehrreaktionen erlauben keine neuen Rezepte; native Material-/Identitäts- und Zielprüfung für 015/016 erforderlich.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ALC-018",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ALC-018-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "labs/alchemica.js",
+      "sourceExercise": "Abstrakter Prozessgraph mit sicheren fiktiven Stoffkarten, Trenn-, Bilanz- und Messstationen; alternative Wege, simulierte Störungen, Qualität und Ressourcen prüfen.",
+      "sourceLimit": "Ausbeute und Reinheit sind getrennte Lehrkennwerte; Produktmarken bezeichnen nicht automatisch die Masse des reinen Inhaltsstoffs. Keine reale Stoffherstellung, keine Freigabe von Rezepten; alle Prozessparameter sind didaktische Modelle.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 3,
+            "ess_natur": 1,
+            "staub": 2
+          }
+        },
+        "purpose": "Meisterliche Prozessprobe",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Alchemistischer Prozessgraph",
+      "candidateEngine": null,
+      "nativeGap": "Abstrakte Qualitäts-/Ausbeutemarken nicht als hergestellte Produktmasse oder Rezeptfreigabe verwenden.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ARC-009",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "lessonRevision": "w17a-local-004",
+      "learningGoalId": "ARC-009-goal",
+      "relatedEffectIds": [
+        "trugbild",
+        "001",
+        "007"
+      ],
+      "sourceModel": "arcana/model.js",
+      "sourceExercise": "Im Lehrbeispiel sind die Zielmarken 4 und 0. Stelle Position 2 und Tiefe 2 ein und beobachte, dass beide Ansichten zugleich passen.",
+      "sourceLimit": "Kein vollständiger perspektivischer Strahlengang, keine realen Illusionskosten oder Wahrnehmungswürfe.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 4,
+          "materials": {
+            "staub": 1
+          }
+        },
+        "purpose": "Trugbildkalibrierung",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "illusion",
+      "proposedFixture": "Projektionsprüfstand mit zwei Sichtfenstern",
+      "candidateEngine": "illusion_engine.js",
+      "nativeGap": "Position/Tiefe sind nicht die nativen Illusionsparameter; native Sichtprüfung, erkannte Illusion und Nullzone separat nachweisen.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ARC-011",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "lessonRevision": "w17a-local-004",
+      "learningGoalId": "ARC-011-goal",
+      "relatedEffectIds": [
+        "002",
+        "009",
+        "runenwall"
+      ],
+      "sourceModel": "arcana/model.js",
+      "sourceExercise": "Konfiguriere Sensorregel und Personfilter so, dass sämtliche Sollzustände in der Wahrheitstabelle getroffen werden. Ein einzelner passender Fall genügt nicht.",
+      "sourceLimit": "Unabhängige binäre Prüfsignale; keine Autorisierung echter Runen, kein Bann, kein Schaden, keine neue NPC-Berechtigung.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "theory",
+      "practicalProposal": {
+        "type": "rune",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "tinte": 2
+          }
+        },
+        "purpose": "Prüfrune mit tatsächlicher Inschrift",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "rune",
+      "proposedFixture": "Prüflaterne mit acht Sensorkombinationen",
+      "candidateEngine": "rune_permission.js",
+      "nativeGap": "UND/ODER, Berührung/Signal und Berechtigte sind Lehrlogik; native enter/remote/network, Filter, Ranggates und Autorisierung sind nicht äquivalent.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ARC-014",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "lessonRevision": "w17a-local-004",
+      "learningGoalId": "ARC-014-goal",
+      "relatedEffectIds": [
+        "pair:004:ERK-02",
+        "004"
+      ],
+      "sourceModel": "arcana/model.js",
+      "sourceExercise": "Unterdrücke die markierte Störlinie, ohne die zweite Linie zu verändern.",
+      "sourceLimit": "Lineares Zweifrequenzmodell am Messpunkt; keine tatsächliche Nullzonen- oder Gegenzauberausführung.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 6,
+          "materials": {
+            "staub": 2
+          }
+        },
+        "purpose": "Gegenwellenkalibrierung",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "counter",
+      "proposedFixture": "Gegenwellenprüfstand mit zwei Frequenzlinien",
+      "candidateEngine": "reaction_engine.js",
+      "nativeGap": "Lehrinterferenz nicht mit Reaktions-/Bannresultat gleichsetzen; echte Gegenzauberbedingungen und unveränderte Nutzlinie belegen.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ARC-015",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "lessonRevision": "w17a-local-004",
+      "learningGoalId": "ARC-015-goal",
+      "relatedEffectIds": [
+        "004"
+      ],
+      "sourceModel": "arcana/model.js",
+      "sourceExercise": "Erfasse beide markierten Störungen, lasse die Lehrlaterne außerhalb und erfülle die überlieferte Meisterschaftsbedingung.",
+      "sourceLimit": "Eindimensionaler Ausschnitt eines festen 3×3-Lehrfeldes, keine laufenden Effekte, kein Kampf, keine Änderung der globalen Nullzonenengine.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 8,
+          "materials": {
+            "staub": 2
+          }
+        },
+        "purpose": "Nullzonenkalibrierung",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "nullzone",
+      "proposedFixture": "Isolierte Lehrkammer mit Siegel, Falle und Laterne",
+      "candidateEngine": "nullzone_engine.js",
+      "nativeGap": "3×3-Lehrfeld bleibt konstant; native Radiusänderung ab Rang 4. Keine pauschale Übersetzung der Lehrstufe in Meisterschaft.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ARC-016",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "lessonRevision": "w17a-local-004",
+      "learningGoalId": "ARC-016-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "arcana/model.js",
+      "sourceExercise": "Wähle einen zulässigen Harmoniewert mit minimalen Endkosten und nenne diese Kosten.",
+      "sourceLimit": "Historische core.fusion als Lehrreferenz, keine aktuelle Spellcraft-Kostenautorität und keine neue Rune.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "theory",
+      "practicalProposal": {
+        "type": "rune",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "tinte": 4
+          }
+        },
+        "purpose": "Sphärische Verbindung auf Prüftafel",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "master-rune",
+      "proposedFixture": "Kostenprüftafel der Sphärischen Verbindung",
+      "candidateEngine": "spellcraft.js",
+      "nativeGap": "Historische Lehrkosten mit fusionMana vergleichen; tatsächliche Meisterruneninschrift ist separat, keine neue Fusionskostenautorität.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ARC-017",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "lessonRevision": "w17a-local-004",
+      "learningGoalId": "ARC-017-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "arcana/model.js",
+      "sourceExercise": "Berechne die verbleibende gewöhnliche Resistenz, wähle die Zahl der günstigen Lose und bestätige beide Grenzen.",
+      "sourceLimit": "Statische Lehrtafel; kein Wurf, kein Eingriff in native Widerstände oder Host-Gates.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "theory",
+      "practicalProposal": {
+        "type": "rune",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "tinte": 4
+          }
+        },
+        "purpose": "Brillanz-Prüftafel",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "master-rune",
+      "proposedFixture": "Brillanz-Prüftafel",
+      "candidateEngine": "damage_engine.js",
+      "nativeGap": "Statische Prozent-/Losrechnung ist kein tatsächlicher Wurf. Resistenz, Immunität, Meisterschaft und Host-Gates getrennt.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ARC-018",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "lessonRevision": "w17a-local-004",
+      "learningGoalId": "ARC-018-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "arcana/model.js",
+      "sourceExercise": "Wähle die Primärtafel mit maximaler Summe zulässiger Überschusswerte und gib diese Summe an.",
+      "sourceLimit": "Historische core.blast; vorgegebene ganzzahlige Primärwerte, keine neue Schadens-, Ziel- oder Kampfregel.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "theory",
+      "practicalProposal": {
+        "type": "rune",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "tinte": 4
+          }
+        },
+        "purpose": "Cataclym-Prüftafel",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "master-rune",
+      "proposedFixture": "Cataclym-Prüftafel",
+      "candidateEngine": "damage_engine.js",
+      "nativeGap": "Historischer Überschussvergleich; tatsächlicher Schadens-/Ziel-/Verbündetenvertrag separat, keine Kampfmutationen durch Lehrtafel.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ELE-007",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ELE-007-goal",
+      "relatedEffectIds": [
+        "pair:016:hexblitz:ALT-047"
+      ],
+      "sourceModel": "labs/electrica.js",
+      "sourceExercise": "Dimensioniere Zelle und Last aus Lehrdaten, erfülle Mindestleistung, maximale Stromstärke und erforderliche Betriebsdauer; mehrere zulässige Lösungen.",
+      "sourceLimit": "Konstante Spannung und Last; keine realen Batteriekennlinien oder Wächter-Spielwerte.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 4,
+            "ess_blitz": 1
+          }
+        },
+        "purpose": "Versorgungsprüfstand",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "apparatus",
+      "proposedFixture": "Versorgungsprüfstand des Messingwächters",
+      "candidateEngine": null,
+      "nativeGap": "Lehrlasten nicht auf Wächterwerte übertragen; reale Spiel-Prüfrequisite und Rezeptbindung fehlen.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ELE-009",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ELE-009-goal",
+      "relatedEffectIds": [
+        "pair:016:hexblitz:ALT-047"
+      ],
+      "sourceModel": "labs/electrica.js",
+      "sourceExercise": "Vorhandenen historischen Diagnoseprototyp analysieren; Fehlerkarten, Messpunktwahl und unterscheidbare Signaturen. Solver als Entscheidungsbaum/Informationsgewinn; gleiche Diagnosepfade zulassen.",
+      "sourceLimit": "Virtuelle bekannte Fehlerklassen, keine reale elektrische Reparatur oder zusätzliche Spielwirkung.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 4
+          }
+        },
+        "purpose": "Reparaturprüfmodul",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "apparatus",
+      "proposedFixture": "Lehrvogel mit identifizierbarer Unterbrechung",
+      "candidateEngine": null,
+      "nativeGap": "Diagnosekern repariert eine virtuelle Anordnung. Native Objektidentität, Materialverbrauch und tatsächlicher Reparaturzustand fehlen.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ELE-011",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ELE-011-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "labs/electrica.js",
+      "sourceExercise": "Nutze vorhandenes RC-Lehrmodell aus core-reference; variierende C, R, U₀ und Zielzeit, Zielband und zulässiger Vorrat; Kurve und Messrolle.",
+      "sourceLimit": "Ideale Bauteile, keine realen Hochenergiespeicher.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 4,
+            "ess_blitz": 1
+          }
+        },
+        "purpose": "Speichermodul",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "apparatus",
+      "proposedFixture": "RC-Speichermodul",
+      "candidateEngine": null,
+      "nativeGap": "Lehrkapazität/Restenergie sind keine native Manaquelle; keine vorhandene Produktionsrezeptbindung.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ELE-014",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ELE-014-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "labs/electrica.js",
+      "sourceExercise": "Wicklungsbaukasten mit unterschiedlichen Windungszahlen; Sollspannung, Leistungsgrenze, Wechsel- statt Gleichquelle prüfen.",
+      "sourceLimit": "Idealer Transformator; keine Sättigung, Verluste oder reale Netzspannung.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 4,
+            "erz": 4
+          }
+        },
+        "purpose": "Prüfwandler",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "apparatus",
+      "proposedFixture": "Wandler-Prüfstand",
+      "candidateEngine": null,
+      "nativeGap": "Ideale Wechselquelle/Windungszahlen ohne natives Bauteil; reale Spielrequisite und Prüfgrenzen erforderlich.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "ELE-016",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "ELE-016-goal",
+      "relatedEffectIds": [
+        "pair:016:hexblitz:ALT-047"
+      ],
+      "sourceModel": "labs/electrica.js",
+      "sourceExercise": "Kernbaukasten: Quelle, Reihen-/Parallelmodule, Wandler, Schutz je Zweig und Speichervorrat; normale und definierte Fehlerzustände durchspielen; unter zulässigen Lösungen Ressourcen minimieren.",
+      "sourceLimit": "Reine Lehrlasten und Ausfälle, keine Produktionsparameter; keine echte Elektroinstallation.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 7,
+            "ess_blitz": 2,
+            "erz": 4
+          }
+        },
+        "purpose": "Kernprototyp",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "apparatus",
+      "proposedFixture": "Hextech-Kern mit Augen- und Warnzweig",
+      "candidateEngine": null,
+      "nativeGap": "Original prüft Lehrlasten/Fehlerzustand und minimalen Energievorrat. Kein Produktionskern oder Craftingrezept nachgewiesen.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "MAT-005",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "MAT-005-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "labs/materia.js",
+      "sourceExercise": "Stabprüfbank mit Materialkarten E, zulässiger Spannung, Länge und Querschnitt; Kraft-/Dehnungskurve, zwei Grenzwerte und Materialbudget.",
+      "sourceLimit": "Einachsiger linear-elastischer Lehrversuch, keine reale Statik oder Stahlfreigabe.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 4
+          }
+        },
+        "purpose": "Belastungsprüfkörper",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Stabprüfbank",
+      "candidateEngine": null,
+      "nativeGap": "Querschnitt und Steifheitskarten sind Lehrwerte; kein nativer Material-/Prüfkörpervertrag.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "MAT-006",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "MAT-006-goal",
+      "relatedEffectIds": [
+        "pair:015:ERK-01:ALT-066"
+      ],
+      "sourceModel": "labs/materia.js",
+      "sourceExercise": "Proben mit tabellierten Kerbfaktoren, Nennspannung, lokaler Grenze; Last oder Querschnitt wählen, kritischen Ort anzeigen.",
+      "sourceLimit": "Tabellierte fiktive Faktoren, keine Bruchvorhersage für reale Glasbauteile.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "staub": 4
+          }
+        },
+        "purpose": "Spröde Prüfprobe; Materialäquivalent noch zu qualifizieren",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Kerbprüfkörper",
+      "candidateEngine": null,
+      "nativeGap": "Fiktive Glasfaktoren, Arkanstaub als Ersatzstoff nicht begründet; Materialäquivalent offen.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "MAT-007",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "MAT-007-goal",
+      "relatedEffectIds": [
+        "pair:016:funke"
+      ],
+      "sourceModel": "labs/materia.js",
+      "sourceExercise": "Legierungskarten mit tabellierter Zusammensetzung und Eigenschaftswerten; Zielkorridore für Härte, Leitfähigkeit und Materialbudget prüfen.",
+      "sourceLimit": "Fiktive Legierungskarten, kein realer Schmelz- oder Herstellungsprozess.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 8
+          }
+        },
+        "purpose": "Legierungsprüfkörper",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Legierungsprüfkörper",
+      "candidateEngine": "material_engine.js",
+      "nativeGap": "Zusatzanteil und Karten 0/1/2 sind keine Erz-Rezeptzuordnung; native magnetische/materialbezogene Klassifikation ersetzen diese nicht.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "MAT-009",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "MAT-009-goal",
+      "relatedEffectIds": [
+        "016"
+      ],
+      "sourceModel": "labs/materia.js",
+      "sourceExercise": "Rasterobjekt mit unveränderter Identitätsmarke, beschädigten und fehlenden Feldern, begrenztem kompatiblem Ersatz; Form, Materialbilanz und Verbindungen prüfen.",
+      "sourceLimit": "Lehrmodell ohne Zugriff auf Inventar, Haltbarkeit, Meisterschaft oder tatsächliche Rekonstruktionskosten.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 4,
+            "staub": 4
+          }
+        },
+        "purpose": "Rekonstruktions-Prüfkörper",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "transmutation",
+      "proposedFixture": "Rekonstruktions-Prüfkörper",
+      "candidateEngine": "transformation_engine.js",
+      "nativeGap": "Lehridentität ist keine native Item-UID; native Material-/Haltbarkeits-/Identitätsprüfung erforderlich.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "MAT-011",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "MAT-011-goal",
+      "relatedEffectIds": [
+        "pair:016:funke"
+      ],
+      "sourceModel": "labs/materia.js",
+      "sourceExercise": "Zeit-Temperatur-Karten mit fiktiven Ergebniswerten; mehrere Pfade vergleichen, Eigenschaftsziele und Energieaufwand, keine praktische Wärmebehandlung.",
+      "sourceLimit": "Fiktive Materialpfade ohne reale Temperaturen, Zeiten oder Fertigungsanleitungen.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 4
+          }
+        },
+        "purpose": "Wärmebehandelte Probe",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Wärmebehandelte Probe",
+      "candidateEngine": null,
+      "nativeGap": "Fiktive Pfadkarten ohne bestehendes Rezept oder tatsächliche Werkstoffänderung.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "MAT-012",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "MAT-012-goal",
+      "relatedEffectIds": [
+        "pair:016:hexblitz:ALT-047"
+      ],
+      "sourceModel": "labs/materia.js",
+      "sourceExercise": "Schichtplättchen mit Richtungswerten, Masse und Haftung; Zielsteifigkeit in zwei Richtungen, Leitungskontinuität und Materialvorrat prüfen.",
+      "sourceLimit": "Vereinfachte tabellierte Schichten, keine reale Verbundkonstruktion oder Spellcraft-Reparaturfreigabe.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 4,
+            "teile": 4
+          }
+        },
+        "purpose": "Verbundstoffprobe",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Verbundstoffprüfkörper",
+      "candidateEngine": "material_engine.js",
+      "nativeGap": "Schichtkarten und Haftmarke sind keine native Leitung oder echte Reparatur.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "MAT-013",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "MAT-013-goal",
+      "relatedEffectIds": [
+        "pair:016:steinhaut"
+      ],
+      "sourceModel": "labs/materia.js",
+      "sourceExercise": "Mehrlagiges Gitter, Defekttypen, begrenzte Ersatzmarken und gewünschter Einschluss; Periodizität außerhalb des Einschlusses, Ladungsbilanz und Ressourcen prüfen.",
+      "sourceLimit": "Diskretes Lehrgitter, keine atomistische Materialsimulation oder neue Steinhautregeln.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "staub": 4
+          }
+        },
+        "purpose": "Kristallstrukturprobe",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "sample",
+      "proposedFixture": "Kristallgitter-Prüfkörper",
+      "candidateEngine": null,
+      "nativeGap": "Einschluss und Ionenmarken sind Lehrwerte, kein Steinhaut- oder Kristallherstellungsvertrag.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "MAT-014",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "MAT-014-goal",
+      "relatedEffectIds": [
+        "016",
+        "pair:006:016"
+      ],
+      "sourceModel": "labs/materia.js",
+      "sourceExercise": "Kombination aus Materialkarten, Schichtstärken, Defekt-/Reparaturzustand und mehreren Lastfällen; Masse, Grenzen, Leitung und Identität prüfen, beste gleichwertige Lösungen zulassen.",
+      "sourceLimit": "Fiktive Bauteilwerte und Lasten, keine reale Bauteilfreigabe oder neue Spielökonomie.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 8,
+            "teile": 4,
+            "staub": 4
+          }
+        },
+        "purpose": "Werkstoffmeisterprobe",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "transmutation",
+      "proposedFixture": "Werkstoffmeisterprobe",
+      "candidateEngine": "transformation_engine.js",
+      "nativeGap": "Fiktive Lastfälle und Reparaturmarker sind kein Nachweis realer Item-Rekonstruktion; getrennte Ziel- und Identitätsprüfung nötig.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "MEC-014",
+      "sourcePath": "integration/arcane-research/core/scene-data/mechanica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "MEC-014-goal",
+      "relatedEffectIds": [
+        "pair:006:016"
+      ],
+      "sourceModel": "labs/mechanica.js",
+      "sourceExercise": "Konfiguriere Kolbenfläche, Ventilstellung und Dichtung. Mit begrenztem Pumpenweg und Kraftvorrat muss die Fracht die Sollhöhe erreichen; beobachte Kraft, Hub und nutzbaren Werkanteil.",
+      "sourceLimit": "Quasistatisches Lehrmodell mit festem Kraftgrad und gewähltem Volumengrad; keine druckabhängige Leckrate, keine reale Hydraulikkonstruktion. Alle Zahlen sind lokale Lehrwerte.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 4,
+            "erz": 4
+          }
+        },
+        "purpose": "Prüfkolben",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "apparatus",
+      "proposedFixture": "Hydraulischer Prüfkolben",
+      "candidateEngine": null,
+      "nativeGap": "Feste Lehrgüte und Volumenmodell, kein natives Werkstück; konkrete Werkstattrequisite, Stoffzuordnung und Messnachweis fehlen.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "MEC-015",
+      "sourcePath": "integration/arcane-research/core/scene-data/mechanica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "MEC-015-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "labs/mechanica.js",
+      "sourceExercise": "Wähle Zahnradübersetzung, Tragschnurzahl und Kolbenverhältnis. Zwei Bauweisen der Übertragung kosten unterschiedlich viel und verlieren unterschiedlich viel Energie. Erfülle Kraft, Hub und Mindestgüte und minimiere den Bauaufwand; gleichwertige Lösungen gelten.",
+      "sourceLimit": "Diskretes quasistatisches Lehrmodell, vereinfachte Kostenmarken und Gütegrenzen, keine echte Spielökonomie oder reale Bau-/Sicherheitsfreigabe.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 7,
+            "erz": 4,
+            "holz": 4
+          }
+        },
+        "purpose": "Mechanisches Prüfwerk",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "apparatus",
+      "proposedFixture": "Zahnrad-Seil-Kolben-Prüfwerk",
+      "candidateEngine": null,
+      "nativeGap": "Baumarken und Modellgüte sind keine Inventarpreise. Tatsächlicher Prüfaufbau, Bauteil-/Ergebnisbindung fehlen.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "OPT-007",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "OPT-007-goal",
+      "relatedEffectIds": [
+        "pair:heiligeslicht:umlenkfeld",
+        "pair:008:heiligeslicht"
+      ],
+      "sourceModel": "labs/optica.js",
+      "sourceExercise": "Linsenauswahl und Schirmverschiebung; berechne Strahlbündelbreite hinter der Linse, treffe Sollfleck ohne Erhöhung der Gesamtenergie.",
+      "sourceLimit": "Paraxiale Strahlen, ideale dünne Linse, kein echtes Feuerexperiment.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 4,
+          "materials": {
+            "staub": 1
+          }
+        },
+        "purpose": "Praktische Fokussierung",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "optics",
+      "proposedFixture": "Fokussierungs-Prüfbank",
+      "candidateEngine": "optics_engine.js",
+      "nativeGap": "Original dünne Linse/Schirm/Fleckbreite; native focus lenkt Strahlen ohne diese Linsenrechnung. Energie- und Treffernachweis separat.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "OPT-014",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "OPT-014-goal",
+      "relatedEffectIds": [
+        "pair:heiligeslicht:umlenkfeld"
+      ],
+      "sourceModel": "labs/optica.js",
+      "sourceExercise": "Mehrstufiges Raster mit Spiegeln, Teiler, Grenzflächen und Linse; zyklusbegrenzter Strahlverfolger, Energieanteile und Zielfänger prüfen; minimale Bauteile unter gültigen Wegen.",
+      "sourceLimit": "Diskreter Strahlverfolger mit idealisierten Spiegeln, Teiler und Linse. Brechung und Totalreflexion werden in OPT-004 und OPT-011 geübt; sie sind hier nicht als eigene Bauteile prüfbar. Volle Wellenoptik nicht simuliert.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 8,
+          "materials": {
+            "staub": 2,
+            "ess_licht": 1
+          }
+        },
+        "purpose": "Mehrstufige Lichtlenkung",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "optics",
+      "proposedFixture": "Mehrstufige Lichtkammer",
+      "candidateEngine": "optics_engine.js",
+      "nativeGap": "Original prüft Spiegelpfad, Split und Linse, keine freie Brechung/TIR. Native zugängliche Zellen, Knotengrenzen und Energieprüfung erforderlich.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "THE-010",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "THE-010-goal",
+      "relatedEffectIds": [
+        "funke",
+        "frostsplitter",
+        "dampfstoss"
+      ],
+      "sourceModel": "labs/thermica.js",
+      "sourceExercise": "Kombination von positiven/negativen Wärmemarken und Phasenstufen; Zielzustand, Zwischenlimit und Energieerhaltung prüfen, ARC-012-Lehrreferenz berücksichtigen.",
+      "sourceLimit": "Ideales Wasserlehrmodell; keine Änderung von Feuer-/Frost-Schadensregeln.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 6,
+          "materials": {
+            "ess_feuer": 1,
+            "ess_frost": 1
+          }
+        },
+        "purpose": "Temperaturkalibrierung",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "thermal",
+      "proposedFixture": "Feuer-Frost-Prüfgefäß",
+      "candidateEngine": "environmental_engine.js",
+      "nativeGap": "Virtuelle Wärme- und Phasenmarken nicht als Schadens- oder Statuswerte verwenden.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "THE-012",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "THE-012-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "labs/thermica.js",
+      "sourceExercise": "Modellkarten mit Reservoirtemperaturen, Wirkungsgrad und Transportverlust; Kraft-/Wärmebilanz, Werkziel, Kühlgrenze und Optimierung.",
+      "sourceLimit": "Idealisierte Reservoirs und fiktive Maschinenkennwerte; die reversible Grenze darf im idealen Lehrmodell erreicht werden, reale Maschinen bleiben darunter. Keine reale Dampfmaschinenplanung.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 7,
+            "erz": 4
+          }
+        },
+        "purpose": "Thermischer Prüfmaschinenaufbau",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "apparatus",
+      "proposedFixture": "Thermischer Maschinenprüfstand",
+      "candidateEngine": null,
+      "nativeGap": "Reservoir-/Gütewerte sind fiktive Lehrwerte; native Bau-/Produktionsrezeptbindung fehlt.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "VIT-013",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "VIT-013-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "labs/vitalis.js",
+      "sourceExercise": "Beetraster mit fiktiven Arten, Schattenrichtungen, Ressourcen und expliziten Interaktionskarten; Zielwachstum je Art, Gesamtbudget und mehrere zulässige Layouts.",
+      "sourceLimit": "Fiktive Arten und modellierte Effekte, kein reales Mischkultur- oder Heilrezept.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 3
+          }
+        },
+        "purpose": "Fiktive Heilpflanzenproben",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "garden",
+      "proposedFixture": "Pflanzen-Prüfbeet",
+      "candidateEngine": null,
+      "nativeGap": "Fiktive Arten/Lichtmarken; keine kanonische Art-/Saatgutzuordnung oder Gartenmutation.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    },
+    {
+      "taskId": "VIT-015",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "lessonRevision": "w17h-scenes-001",
+      "learningGoalId": "VIT-015-goal",
+      "relatedEffectIds": [],
+      "sourceModel": "labs/vitalis.js",
+      "sourceExercise": "Fiktives Gartenraster mit Kulturprofilen, mehrperiodiger Saat-/Nährstoff-/Wasserbilanz, Ernteziel, Mindestbestand und Regeneration; Optimierung mehrerer zulässiger Pläne.",
+      "sourceLimit": "Keine Änderung der D04-Gartenengine, keine reale Landwirtschaftsempfehlung; reine fiktive Saisonwerte.",
+      "originalMode": "virtual-teaching",
+      "originalResourceType": "simulation",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 3,
+            "saatgut": 1
+          }
+        },
+        "purpose": "Pflanzenprobenversuch ohne Erntefreigabe",
+        "status": "design-proposal-uninstalled"
+      },
+      "executionGroup": "garden",
+      "proposedFixture": "Saison-Prüfbeet",
+      "candidateEngine": null,
+      "nativeGap": "Fiktive Lehrperioden; native Gartenengine arbeitet mit Spielminuten, Saatreservierung und realer Ernte. Keine Gleichsetzung.",
+      "status": "native-execution-unqualified",
+      "authorizing": false
+    }
+  ]
+}

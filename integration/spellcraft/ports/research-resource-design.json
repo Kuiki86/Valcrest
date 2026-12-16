@@ -1,0 +1,1877 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "8187d369fb033b9bbe06f6e5c77f4600357364e5",
+  "decision": 53,
+  "notes": "Original models use virtual teaching values, not the native inventory. Classifications refer to each existing model; practical proposals are separately authored balancing designs, not source recipes, not installed or granted. All actual existing virtual models are non-consuming. Native materials referenced by proposals must pass the real native MATS audit; exact practical target and recipe implementation still need validation.",
+  "rows": [
+    {
+      "taskId": "ALC-001",
+      "name": "Die Bausteine der Materie",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Keine realistischen Teilchendurchmesser oder Molekulardynamik.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ALC-002",
+      "name": "Das Gemisch der Alchemistin",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Fiktive ungefährliche Probestoffe und idealisierte Trennung; keine reale Laboranleitung.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ALC-003",
+      "name": "Das Gesetz der Materie",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Chemischer Maßstab; relativistische Massenänderungen nicht relevant, keine Transmutationsfreigabe.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ALC-004",
+      "name": "Die geheime Lösung",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Tabellierte fiktive Lehrwerte, keine allgemeine Zunahme der Löslichkeit mit Temperatur behauptet.",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 1
+          }
+        },
+        "purpose": "Fiktive Lösungsprobe",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ALC-005",
+      "name": "Alchemistische Balance",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Abstrakte sichere Modellreaktionen; keine praktischen chemischen Herstellungsanleitungen.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ALC-006",
+      "name": "Die Kraft der Konzentration",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ideale Lehrlösungen, additive Volumina nur als Modellannahme; keine Dosieranleitung.",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 2
+          }
+        },
+        "purpose": "Verdünnungsprobe",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ALC-007",
+      "name": "Das Kristallgefäß",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Fiktive Löslichkeitstabellen, keine konkrete Herstellungsanleitung; Kristallform nur qualitativ.",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "staub": 2
+          }
+        },
+        "purpose": "Arkane Kristallprobe",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ALC-008",
+      "name": "Die flüchtige Essenz",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Schematisches Wasserlehrmodell; keine Destillation gefährlicher Flüssigkeiten, keine realen Druckgefäße.",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 2,
+            "ess_wind": 1
+          }
+        },
+        "purpose": "Essenzprobe",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ALC-009",
+      "name": "Die Sprache der Ionen",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Abstrakte Ionenzeichen, keine realen Synthesen.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ALC-010",
+      "name": "Der Austausch der Elektronen",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Abstraktes Lehrmodell ohne reale Reagenzien oder Reaktionsbedingungen.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ALC-011",
+      "name": "Das galvanische Geheimnis",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Virtuelle Halbzellen ohne konkrete Elektrolyte, Spannungsreihe oder praktische Beschichtungsanleitung.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ALC-012",
+      "name": "Arkane Elektrolyse",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Keine realen Elektrolyte, Produkte, Spannungs- oder Verfahrensanleitung; idealisierte Ladungseffizienz.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ALC-013",
+      "name": "Die Korrosion des Messings",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Fiktive Raten, kein reales Korrosionsrezept und keine neue Schadens-/Rüstungsregel.",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 1,
+            "staub": 1
+          }
+        },
+        "purpose": "Korrosions-Prüfkörper",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ALC-014",
+      "name": "Der alchemistische Katalysator",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Schematische Profile und tabellierte Lehrzeiten, keine realen Katalysatoren oder Prozessrezepte.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ALC-015",
+      "name": "Die Kette der Reaktionen",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "A, B, C und X, Y, Z sind abstrakte Stoffmarken, keine Elementsymbole oder realen Reaktionsformeln. Nur abstrakte, atomkonservierende Lehrreaktionen; keine reale chemische Produktion.",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 3,
+            "staub": 1
+          }
+        },
+        "purpose": "Mehrstufige Valcrest-Probe",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ALC-016",
+      "name": "Die Reinheit der Essenz",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Synthetische Messbilder ohne reale Lösungsmittel; Signalintensitäten nur bei vorgegebener Kalibrierung quantitativ.",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 2,
+            "ess_arkan": 1
+          }
+        },
+        "purpose": "Essenzanalyse",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ALC-017",
+      "name": "Die vollkommene Transmutation",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Abstrakte Lehrgruppen; kein neues Transmutationsrezept, keine Kernreaktions- oder reale Syntheseanleitung.",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 8,
+          "materials": {
+            "staub": 2,
+            "erz": 1
+          }
+        },
+        "purpose": "Praktischer Transmutationstest",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ALC-018",
+      "name": "Das Meisterwerk der Alchemistin",
+      "sourcePath": "integration/arcane-research/core/scene-data/alchemica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ausbeute und Reinheit sind getrennte Lehrkennwerte; Produktmarken bezeichnen nicht automatisch die Masse des reinen Inhaltsstoffs. Keine reale Stoffherstellung, keine Freigabe von Rezepten; alle Prozessparameter sind didaktische Modelle.",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 3,
+            "ess_natur": 1,
+            "staub": 2
+          }
+        },
+        "purpose": "Meisterliche Prozessprobe",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ARC-001",
+      "name": "Die erste Sphärenwelle",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Idealisierte harmonische Welle, keine Dämpfung oder Dispersion; 12 m/s ist ein Laborparameter, keine Spielweltkonstante.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ARC-002",
+      "name": "Arkane Potenz",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Lineares Modell, identische Frequenz und Medium; normierte Auslenkungen und Energieverhältnisse.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ARC-003",
+      "name": "Das Netzwerk der Elemente",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Kein Nexus-Wissensfortschritt, keine Aussage über zulässige Fusionen. Endpunkte und Plättchenbudget gehören nur zu diesem Übungsrätsel.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ARC-004",
+      "name": "Sphärenverschiebung",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Zwei sinusförmige Wellen gleicher Frequenz und Amplitude; Phasen in 45°-Schritten. Keine Magie- oder Kampfmutation.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ARC-005",
+      "name": "Konstruktive Inkursion",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ideales lineares Modell an einem Messort, keine Aussage über Manaverbrauch, Schaden oder globale Fusionsharmonie.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ARC-006",
+      "name": "Destruktive Inkursion",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Keine Änderung der Nullzonen-, Bann- oder Schildregeln; ideales lokales Überlagerungsmodell.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ARC-007",
+      "name": "Sphärenspektroskopie",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Zwei phasengleiche Kosinuskomponenten, kein Rauschen, keine unbekannten Phasen, keine globale Erkenntnisengine.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ARC-008",
+      "name": "Ätherische Harmonie",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Stationärer linearer Oszillator, diskrete Frequenzwahl und Messwert in Hundertsteln; kein Fusionsharmonie- oder XP-Wert.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ARC-009",
+      "name": "Das stabile Trugbild",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Kein vollständiger perspektivischer Strahlengang, keine realen Illusionskosten oder Wahrnehmungswürfe.",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 4,
+          "materials": {
+            "staub": 1
+          }
+        },
+        "purpose": "Trugbildkalibrierung",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ARC-010",
+      "name": "Das wandernde Bewusstsein",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Keine Aussage über reale Bewusstseinswanderung, Zauberreichweite, Mana, Weltnavigation oder Rückkehrregeln; Reserve ist ausschließlich Laborgröße.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ARC-011",
+      "name": "Die Sprache der Runen",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Unabhängige binäre Prüfsignale; keine Autorisierung echter Runen, kein Bann, kein Schaden, keine neue NPC-Berechtigung.",
+      "practicalProposal": {
+        "type": "rune",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "tinte": 2
+          }
+        },
+        "purpose": "Prüfrune mit tatsächlicher Inschrift",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ARC-012",
+      "name": "Elementare Verschmelzung",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Nur idealisiertes Wasser im offenen Lehrgefäß, keine Druckberechnung, keine reale Versuchsanleitung, keine neuen Manakosten oder Fusionsregeln.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ARC-013",
+      "name": "Funktionsfusion",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Abstrakte Funktionsanalyse; keine neue Rezept-, Wirkungs- oder Freischaltregel.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ARC-014",
+      "name": "Störung des Äthers",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Lineares Zweifrequenzmodell am Messpunkt; keine tatsächliche Nullzonen- oder Gegenzauberausführung.",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 6,
+          "materials": {
+            "staub": 2
+          }
+        },
+        "purpose": "Gegenwellenkalibrierung",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ARC-015",
+      "name": "Die perfekte Nullzone",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Eindimensionaler Ausschnitt eines festen 3×3-Lehrfeldes, keine laufenden Effekte, kein Kampf, keine Änderung der globalen Nullzonenengine.",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 8,
+          "materials": {
+            "staub": 2
+          }
+        },
+        "purpose": "Nullzonenkalibrierung",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ARC-016",
+      "name": "Meisterprüfung der Verbindung",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Historische core.fusion als Lehrreferenz, keine aktuelle Spellcraft-Kostenautorität und keine neue Rune.",
+      "practicalProposal": {
+        "type": "rune",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "tinte": 4
+          }
+        },
+        "purpose": "Sphärische Verbindung auf Prüftafel",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ARC-017",
+      "name": "Meisterprüfung der Brillanz",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Statische Lehrtafel; kein Wurf, kein Eingriff in native Widerstände oder Host-Gates.",
+      "practicalProposal": {
+        "type": "rune",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "tinte": 4
+          }
+        },
+        "purpose": "Brillanz-Prüftafel",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ARC-018",
+      "name": "Meisterprüfung des Cataclym",
+      "sourcePath": "integration/arcane-research/core/arcana/lessons.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Historische core.blast; vorgegebene ganzzahlige Primärwerte, keine neue Schadens-, Ziel- oder Kampfregel.",
+      "practicalProposal": {
+        "type": "rune",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "tinte": 4
+          }
+        },
+        "purpose": "Cataclym-Prüftafel",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ELE-001",
+      "name": "Die erste Ätherzelle",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ideale Gleichstromquelle und Leitungen; keine reale Hochspannung oder Manaökonomie.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ELE-002",
+      "name": "Das Gesetz des Sphärendrucks",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ideale ohmsche Leiter mit unveränderter Temperatur.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ELE-003",
+      "name": "Der Inhibitor",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Synthetische Kennlinien, keine exakten Materialtemperaturkurven.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ELE-004",
+      "name": "Der verborgene Ätherfluss",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Idealisierte Messgeräte, stationärer Gleichstrom.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ELE-005",
+      "name": "Die Reihenschaltung",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ideale ohmsche Lasten; Helligkeit nicht allein aus Spannung abgeleitet.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ELE-006",
+      "name": "Die Parallelschaltung",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Zählmarken sind gerundete historische Lehrwerte (vier Marken je Ampere), nicht Ampere selbst. Der bisherige nodeRead-Vertrag bleibt unverändert. Referenzvertrag beibehalten; gerundete Lehrmarken sind nicht exakte Stromwerte. Keine neue Modell-ID.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ELE-007",
+      "name": "Das Herz des Messingwächters",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Konstante Spannung und Last; keine realen Batteriekennlinien oder Wächter-Spielwerte.",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 4,
+            "ess_blitz": 1
+          }
+        },
+        "purpose": "Versorgungsprüfstand",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ELE-008",
+      "name": "Die Rückkopplung",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Reines Niedrigenergie-Lehrmodell; kein Aufbau am realen Stromnetz. Idealer Kurzschluss nicht als endlicher Ohm-Strom dargestellt.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ELE-009",
+      "name": "Die Suche nach dem Fehler",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Virtuelle bekannte Fehlerklassen, keine reale elektrische Reparatur oder zusätzliche Spielwirkung.",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 4
+          }
+        },
+        "purpose": "Reparaturprüfmodul",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ELE-010",
+      "name": "Das unsichtbare Hexfeld",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Statisches Punktladungsmodell; keine reale Hochspannungsanordnung.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ELE-011",
+      "name": "Der gespeicherte Hexstrom",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ideale Bauteile, keine realen Hochenergiespeicher.",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 4,
+            "ess_blitz": 1
+          }
+        },
+        "purpose": "Speichermodul",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ELE-012",
+      "name": "Die Kraft der Polarität",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Qualitatives Magnetmodell; schwache dia-/paramagnetische Wirkungen vernachlässigt.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ELE-013",
+      "name": "Sphäreninduktion",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Gemitteltes homogenes Feld, ideale Spule und keine Rückwirkung auf den Magneten.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ELE-014",
+      "name": "Der Sphärenwandler",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Idealer Transformator; keine Sättigung, Verluste oder reale Netzspannung.",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 4,
+            "erz": 4
+          }
+        },
+        "purpose": "Prüfwandler",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "ELE-015",
+      "name": "Das abgeschirmte Sphärenfeld",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ideales statisches Modell; Öffnungskarten qualitativ; keine universelle Hextech-/Kampfbarriere.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "ELE-016",
+      "name": "Der perfekte Hextech-Kern",
+      "sourcePath": "integration/arcane-research/core/scene-data/electrica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Reine Lehrlasten und Ausfälle, keine Produktionsparameter; keine echte Elektroinstallation.",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 7,
+            "ess_blitz": 2,
+            "erz": 4
+          }
+        },
+        "purpose": "Kernprototyp",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "MAT-001",
+      "name": "Das Gewicht der Materie",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Homogene nicht poröse Modellkörper, vollständige Eintauchung; keine Temperaturabhängigkeit.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MAT-002",
+      "name": "Die Ordnung der Kristalle",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Zweidimensionales Lehrgitter, keine vollständige Kristallographie oder direkte Steinhautwirkung.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MAT-003",
+      "name": "Hart oder zäh?",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Synthetische Kennwerte, kein reales Rüstungsbalancing oder mechanischer Sicherheitsnachweis.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MAT-004",
+      "name": "Die Bindung der Materie",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Diskretes Lehrnetz, kein mikroskopisch realistisches Kraftmodell oder neue Reparaturwirkung.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MAT-005",
+      "name": "Die Belastung des Stahls",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Einachsiger linear-elastischer Lehrversuch, keine reale Statik oder Stahlfreigabe.",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 4
+          }
+        },
+        "purpose": "Belastungsprüfkörper",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "MAT-006",
+      "name": "Das spröde Glas",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Tabellierte fiktive Faktoren, keine Bruchvorhersage für reale Glasbauteile.",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "staub": 4
+          }
+        },
+        "purpose": "Spröde Prüfprobe; Materialäquivalent noch zu qualifizieren",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "MAT-007",
+      "name": "Die Legierung des Schmieds",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Fiktive Legierungskarten, kein realer Schmelz- oder Herstellungsprozess.",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 8
+          }
+        },
+        "purpose": "Legierungsprüfkörper",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "MAT-008",
+      "name": "Der innere Riss",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Vereinfachtes linear-elastisches Lehrmodell, kein realer Schadens- oder Sicherheitsnachweis.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MAT-009",
+      "name": "Die Arkane Rekonstruktion",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Lehrmodell ohne Zugriff auf Inventar, Haltbarkeit, Meisterschaft oder tatsächliche Rekonstruktionskosten.",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 4,
+            "staub": 4
+          }
+        },
+        "purpose": "Rekonstruktions-Prüfkörper",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "MAT-010",
+      "name": "Arkane Desintegration",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Reine virtuelle Modellmarken, keine Aussagen über reale Zerstörungsverfahren oder neue Schadensregeln.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MAT-011",
+      "name": "Thermische Werkstoffbehandlung",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Fiktive Materialpfade ohne reale Temperaturen, Zeiten oder Fertigungsanleitungen.",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 4
+          }
+        },
+        "purpose": "Wärmebehandelte Probe",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "MAT-012",
+      "name": "Der Hextech-Verbundstoff",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Vereinfachte tabellierte Schichten, keine reale Verbundkonstruktion oder Spellcraft-Reparaturfreigabe.",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 4,
+            "teile": 4
+          }
+        },
+        "purpose": "Verbundstoffprobe",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "MAT-013",
+      "name": "Die perfekte Kristallstruktur",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Diskretes Lehrgitter, keine atomistische Materialsimulation oder neue Steinhautregeln.",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "staub": 4
+          }
+        },
+        "purpose": "Kristallstrukturprobe",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "MAT-014",
+      "name": "Das Werkstoffmeisterstück",
+      "sourcePath": "integration/arcane-research/core/scene-data/materia.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Fiktive Bauteilwerte und Lasten, keine reale Bauteilfreigabe oder neue Spielökonomie.",
+      "practicalProposal": {
+        "type": "materia",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "erz": 8,
+            "teile": 4,
+            "staub": 4
+          }
+        },
+        "purpose": "Werkstoffmeisterprobe",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "MEC-001",
+      "name": "Die Waage des Händlers",
+      "sourcePath": "integration/arcane-research/core/mechanica/lessons.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Waage ohne Eigenmoment und Lagerreibung; senkrechte konstante Kräfte. Balkenneigung in der Skizze dient nur als qualitative Rückmeldung. Die drei Referenzstufen und Haken 1–4 sind unverändert; 006 ist nur der bestehende Vergleichszauber im Hostvertrag, kein neuer Design-Zauberbezug.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-002",
+      "name": "Der Hebel des Titanen",
+      "sourcePath": "integration/arcane-research/core/mechanica/lessons.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Idealisiertes starres Hebelgestell mit festen Lastarmen, keine Reibung, Gewicht der Stange vernachlässigt. Kräfte senkrecht zum Balken; Wegvergleich für kleine Drehung bzw. tangentiale Kraft entlang des Kreisbogens.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-003",
+      "name": "Der Weg des geringsten Widerstands",
+      "sourcePath": "integration/arcane-research/core/mechanica/lessons.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Konstante gemessene Zugkräfte auf waagerechten Bahnen, gleichförmige Bewegung, Anfahren und Bremsen nicht bilanziert. Keine neue Bewegungsengine; Rampen nur in der Theorie als Abgrenzung.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-004",
+      "name": "Der Hafenkran",
+      "sourcePath": "integration/arcane-research/core/mechanica/lessons.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Massenlose Seile, Rollen ohne Reibung, gleich gespannte senkrechte Stränge; ideale inkompressible Flüssigkeit, verlustfreie Kolben auf gleicher Höhe, quasistatische Rechnung. Die Kraftgrenze und Weggrenze sind Laborparameter; keine reale Maschinen- oder Sicherheitsauslegung. Druckvertiefung folgt in MEC-005; Vertiefung mit Ventilen und Verlusten in MEC-014/015.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-005",
+      "name": "Die Last des Riesen",
+      "sourcePath": "integration/arcane-research/core/mechanica/lessons.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Gleichmäßig belastete starre Auflager, kein Kippen, keine punktförmigen Spannungsspitzen. Wasser in Ruhe, konstante Dichte, vereinfachtes g=10 m/s² (in Erdnähe etwa 9,81). Wasserdruck relativ zur Oberfläche, kein Absolutdruck. Keine Aussage über echte Bauwerksfreigabe.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-006",
+      "name": "Die Zahnräder des Uhrmachers",
+      "sourcePath": "integration/arcane-research/core/mechanica/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Starre Räder, gleiches Zahnmodul, frei anpassbare Achsabstände, keine Kollisionen außerhalb der dargestellten Kette, kein Schlupf und keine Reibung. Zwischenrad schematisch; Drehmoment nur Theorie.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-007",
+      "name": "Der fallende Stein",
+      "sourcePath": "integration/arcane-research/core/mechanica/lessons.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Homogenes Schwerefeld, Start aus Ruhe, keine Luftreibung. Vereinfachtes Lehrmaß g=10 m/s². Nach Erreichen des Fangrings endet der Fall; berechnete größere Wege sind nur hypothetische freie Fallwerte.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-008",
+      "name": "Die Flugbahn des Geschosses",
+      "sourcePath": "integration/arcane-research/core/mechanica/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Harmloses Lichtteilchen im Lehrmodell; gleichförmiger Erdzug, kein Wind, keine Luftreibung, keine weiteren Impulse nach dem Start, keine Kollisionen außer Boden und Prüföffnung. Schematische Darstellung, keine Kampf- oder Zielerfassungsengine.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-009",
+      "name": "Der Stoß des Titanen",
+      "sourcePath": "integration/arcane-research/core/mechanica/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Eindimensionale reibungsfreie Lehrschienen, keine äußeren Kräfte längs der Bahn. Abstoßbank und Kopplungsbank sind unabhängige Versuche. Kein tatsächlicher Kampfimpuls.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-010",
+      "name": "Die Brücke der Ingenieure",
+      "sourcePath": "integration/arcane-research/core/mechanica/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Idealisiertes statisches Balkenmodell mit zwei Gelenklagern, keine Material-, Knick-, Schwingungs-, Ermüdungs- oder Bodenmechanikprüfung. Nicht als realer Bauplan verwendbar.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-011",
+      "name": "Mechanische Kettenreaktion",
+      "sourcePath": "integration/arcane-research/core/mechanica/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Quasistatische, ideal gekoppelte Seilbank mit separat begrenzter Eingangskraft und Weg. Keine zeitaufgelöste Dynamik oder automatische Energie-/Manaerzeugung. Übertragungsgrade sind Lehrwerte.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-012",
+      "name": "Die Ätherische Hand",
+      "sourcePath": "integration/arcane-research/core/mechanica/lessons.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Punktförmige Last im Raster, Lehrreichweite als Manhattan-Abstand, diskrete Lehrgriffweiten, angenommene Haltekraftgrenze. Kein dynamisches Greifen oder produktiver Zauberpfad.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-013",
+      "name": "Das Gravitationsfeld",
+      "sourcePath": "integration/arcane-research/core/scene-data/mechanica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Eindimensionales Modell punktförmiger Quellen, ohne Eigenfeld des Sterns; K ist ein Lehrparameter, keine Spellcraft-Stärke. Gleichgewicht zwischen den Quellen ist entlang der Achse instabil.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "MEC-014",
+      "name": "Die Maschine der Gilden",
+      "sourcePath": "integration/arcane-research/core/scene-data/mechanica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Quasistatisches Lehrmodell mit festem Kraftgrad und gewähltem Volumengrad; keine druckabhängige Leckrate, keine reale Hydraulikkonstruktion. Alle Zahlen sind lokale Lehrwerte.",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 4,
+            "erz": 4
+          }
+        },
+        "purpose": "Prüfkolben",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "MEC-015",
+      "name": "Das mechanische Meisterwerk",
+      "sourcePath": "integration/arcane-research/core/scene-data/mechanica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Diskretes quasistatisches Lehrmodell, vereinfachte Kostenmarken und Gütegrenzen, keine echte Spielökonomie oder reale Bau-/Sicherheitsfreigabe.",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 7,
+            "erz": 4,
+            "holz": 4
+          }
+        },
+        "purpose": "Mechanisches Prüfwerk",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "OPT-001",
+      "name": "Der Spiegel des Lichts",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ideale ebene Spiegel, Strahlenmodell; Referenzvertrag unverändert.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "OPT-002",
+      "name": "Die verborgene Lichtkammer",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Geometrische Optik; keine Beugung, Streuung nur als modellierter Objektpunkt.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "OPT-003",
+      "name": "Schatten und Halbschatten",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Punktquellen mit gleich gewichteten Beiträgen, keine diffuse Reflexion.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "OPT-004",
+      "name": "Der gebrochene Lichtstrahl",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ebene Grenzfläche, monochromatisches Licht; bei Totalreflexion kein transmittierter Strahl.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "OPT-005",
+      "name": "Das Auge der Farben",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Vereinfachtes lineares RGB-Modell; Bildschirmfarben sind Annäherungen, keine Spektrometerwerte.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "OPT-006",
+      "name": "Das Prisma des Arkanums",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Vereinfachte transparente Medien mit tabellierten n-Werten; kein vollständiges Spektralmodell.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "OPT-007",
+      "name": "Der Brennpunkt",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Paraxiale Strahlen, ideale dünne Linse, kein echtes Feuerexperiment.",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 4,
+          "materials": {
+            "staub": 1
+          }
+        },
+        "purpose": "Praktische Fokussierung",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "OPT-008",
+      "name": "Das vergrößerte Geheimnis",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ideale dünne Linse, kein Aberrationsmodell.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "OPT-009",
+      "name": "Der Blick in die Ferne",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Idealisiertes monochromatisches Fernrohr; keine Atmosphäre, keine Beobachtung der Sonne.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "OPT-010",
+      "name": "Der geteilte Lichtstrahl",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Konstante Leistung und inkohärente Energiebilanz, keine Interferenz im Teiler.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "OPT-011",
+      "name": "Das Labyrinth der Totalreflexion",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ideales Strahlenmodell, keine evaneszenten Felder, Biegeverluste nur als diskrete Geometrie.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "OPT-012",
+      "name": "Das Licht der Inkursion",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Zwei gleiche monochromatische kohärente Wellen, idealisierte Geometrie.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "OPT-013",
+      "name": "Der Schleier der Illusion",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Diskrete optische Lehrprojektion; keine neue Illusions-/Erkenntnisregel.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "OPT-014",
+      "name": "Die vollkommene Lichtkammer",
+      "sourcePath": "integration/arcane-research/core/scene-data/optica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Diskreter Strahlverfolger mit idealisierten Spiegeln, Teiler und Linse. Brechung und Totalreflexion werden in OPT-004 und OPT-011 geübt; sie sind hier nicht als eigene Bauteile prüfbar. Volle Wellenoptik nicht simuliert.",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 8,
+          "materials": {
+            "staub": 2,
+            "ess_licht": 1
+          }
+        },
+        "purpose": "Mehrstufige Lichtlenkung",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "THE-001",
+      "name": "Wärme oder Temperatur?",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Konstantes c, keine Verluste oder Phasenwechsel.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "THE-002",
+      "name": "Die schmelzende Eisrune",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Reines Wasser bei festem Druck, vereinfachte Stoffdaten, keine Unterkühlung.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "THE-003",
+      "name": "Thermische Balance",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Isoliertes Zweikörpersystem, konstante Wärmekapazitäten, keine Phasenwechsel.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "THE-004",
+      "name": "Die verlorene Wärme",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Konstanter Temperaturunterschied, lineares stationäres Lehrmodell; keine reale Gebäudeberechnung.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "THE-005",
+      "name": "Die wachsende Metallstange",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "modelResourceType": "measurement",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Kleine Verformung, freie Ausdehnung; keine Berechnung realer Schienen- oder Brückensicherheit.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "THE-006",
+      "name": "Der Strom der Wärme",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Stationäres eindimensionales Modell ohne Kontaktwiderstände.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "THE-007",
+      "name": "Die tanzende Luft",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Qualitatives Rastermodell, keine CFD oder Wetterengine; Dichteannahme für Luft bei vergleichbarem Druck.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "THE-008",
+      "name": "Das Feuer ohne Berührung",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Grau-/Lehrflächenmodell, keine realen Flammen oder universellen Aussagen allein aus sichtbarer Farbe.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "THE-009",
+      "name": "Die Kunst des Dampfes",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Keine praktische Druck- oder Kesselanleitung; vereinfachte fiktive Betriebsdaten.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "THE-010",
+      "name": "Feuer und Frost",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ideales Wasserlehrmodell; keine Änderung von Feuer-/Frost-Schadensregeln.",
+      "practicalProposal": {
+        "type": "optimization",
+        "recipe": {
+          "mana": 6,
+          "materials": {
+            "ess_feuer": 1,
+            "ess_frost": 1
+          }
+        },
+        "purpose": "Temperaturkalibrierung",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "THE-011",
+      "name": "Das alchemistische Wärmenetz",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Diskretes stationäres Lehrnetz; keine reale Haustechnik oder Wettermodifikation.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "THE-012",
+      "name": "Die thermische Meistermaschine",
+      "sourcePath": "integration/arcane-research/core/scene-data/thermica.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Idealisierte Reservoirs und fiktive Maschinenkennwerte; die reversible Grenze darf im idealen Lehrmodell erreicht werden, reale Maschinen bleiben darunter. Keine reale Dampfmaschinenplanung.",
+      "practicalProposal": {
+        "type": "hextech",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "teile": 7,
+            "erz": 4
+          }
+        },
+        "purpose": "Thermischer Prüfmaschinenaufbau",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "VIT-001",
+      "name": "Die erste Heilpflanze",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Ausschließlich erfundene Pflanzen und Merkmalskarten; kein Sammel-, Verzehr- oder medizinischer Rat.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-002",
+      "name": "Das Licht des Lebens",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Vereinfachte Bilanz, fiktive Wachstumsraten, kein reales Pflanzenpflegeversprechen.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-003",
+      "name": "Die Wurzeln der Erde",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Qualitatives fiktives Bodennetz, keine reale Bewässerungsempfehlung oder Dornenmechanik.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-004",
+      "name": "Das Gewächshauslabor",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Historische fiktive Parameter, keine Änderung der globalen Gartenengine oder Spielzeit.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-005",
+      "name": "Der Kreislauf der Natur",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Diskretes Stoffnetz, keine vollständige Ökosystemdynamik oder reale Populationsprognose.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-006",
+      "name": "Der unsichtbare Stofftransport",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Idealisierte gleich temperierte Kammern, keine realen Zellen oder medizinische Flüssigkeitsbehandlung.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-007",
+      "name": "Die Zelle des Lebens",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Schematische Standardzelltypen mit benannten Ausnahmen; keine Diagnose von Gewebe.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-008",
+      "name": "Der Atem der Lebenskraft",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "theory",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Vereinfachte aerobe Bilanz; alternative Stoffwechselwege nicht simuliert, keine klinische Anwendung.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-009",
+      "name": "Das Gleichgewicht des Körpers",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Reine fiktive Regelgröße, keine medizinische Dosierung, Diagnose oder Therapie; keine Änderung von Heilzaubern.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-010",
+      "name": "Die Sprache der Nerven",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Vereinfachtes Ereignismodell, keine echte neuronale Stimulation oder Gesundheitsanleitung.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-011",
+      "name": "Die Kraft der Muskeln",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Idealisiertes Gelenk, keine Trainings-, Therapie- oder reale Kraftempfehlung.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-012",
+      "name": "Neuroätherische Inkursion",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Fiktiver Signalgraph; keine reale Manipulation, keine Änderung der Imperativer-Impuls-/Bossregeln oder Schutzmechanismen.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-013",
+      "name": "Das Netzwerk der Heilpflanzen",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Fiktive Arten und modellierte Effekte, kein reales Mischkultur- oder Heilrezept.",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 3
+          }
+        },
+        "purpose": "Fiktive Heilpflanzenproben",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "VIT-014",
+      "name": "Die widerstandsfähige Pflanze",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Fiktive Reaktionsdaten, keine echte Züchtungs- oder Pflegeempfehlung, keine neue Resistenzregel.",
+      "practicalProposal": null
+    },
+    {
+      "taskId": "VIT-015",
+      "name": "Der Garten der Alchemistin",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Keine Änderung der D04-Gartenengine, keine reale Landwirtschaftsempfehlung; reine fiktive Saisonwerte.",
+      "practicalProposal": {
+        "type": "alchemy",
+        "recipe": {
+          "mana": 0,
+          "materials": {
+            "kraeuter": 3,
+            "saatgut": 1
+          }
+        },
+        "purpose": "Pflanzenprobenversuch ohne Erntefreigabe",
+        "status": "design-proposal-uninstalled"
+      }
+    },
+    {
+      "taskId": "VIT-016",
+      "name": "Die ätherische Vitalität",
+      "sourcePath": "integration/arcane-research/core/scene-data/vitalis.js",
+      "modelResourceType": "simulation",
+      "recipe": {
+        "mana": 0,
+        "materials": {}
+      },
+      "sourceLimit": "Keine Patientendaten, keine Diagnose, Behandlung oder tatsächliche Heilungs-/Attributmechanik; nur dimensionslose Modellwerte.",
+      "practicalProposal": null
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "snapshotExcerpt": {
+    "version": "1.7.27",
+    "engineDigest": "7cf2ffd5dec8b188e16c5cb2f75ae1155192d7f986b92bc8afd825fbff62439f",
+    "adapterDigest": "14b7d31c6f804dbb8465430fa9a7ef130325e2143271170662eda653d6ef699b",
+    "sourceRevision": "cc2aaaaea80401b30b66bd8a122c32b2ec9c4d1dce4817bcc2393b456f246f85",
+    "revision": "cc2aaaaea80401b30b66bd8a122c32b2ec9c4d1dce4817bcc2393b456f246f85",
+    "engineRevision": "fc8a18cddf74eaec6d35b22a75cf900a36729994",
+    "hostRevision": "26c3aa2282c68842d3d3f7185cc13770e57206a2",
+    "complete": false,
+    "schools": [
+      {
+        "id": "hervor",
+        "name": "Hervorrufung",
+        "kind": "magic",
+        "assetId": "fx_feuer",
+        "mentorIds": [
+          "npc_magistra-ilvane-sorrel"
+        ]
+      },
+      {
+        "id": "bann",
+        "name": "Bannmagie",
+        "kind": "magic",
+        "assetId": "fx_arkan",
+        "mentorIds": []
+      },
+      {
+        "id": "klinge",
+        "kind": "combat",
+        "assetId": "fx_phys",
+        "mentorIds": [
+          "aldric"
+        ]
+      }
+    ],
+    "disciplines": [
+      "Arcana",
+      "Mechanica",
+      "Electrica",
+      "Optica",
+      "Alchemica",
+      "Thermica",
+      "Materia",
+      "Vitalis"
+    ],
+    "capabilities": [
+      {
+        "id": "vitality_engine",
+        "status": "prototype",
+        "modes": [
+          "combat"
+        ],
+        "operations": [
+          "steadfast",
+          "light",
+          "bastion",
+          "sharing"
+        ],
+        "parameterProfileIds": [
+          "pair:019:steinhaut",
+          "pair:019:heiligeslicht",
+          "pair:019:arkanschild",
+          "pair:019:lebensband"
+        ],
+        "limits": {
+          "minRank": 1,
+          "maxRank": 4,
+          "castsPerRequest": 1
+        }
+      }
+    ]
+  },
+  "entry": {
+    "id": "pair:019:arkanschild",
+    "name": "Lebensbastion",
+    "kind": "fusion",
+    "route": "fusion_rules",
+    "coreRoles": [
+      "019",
+      "arkanschild"
+    ],
+    "elementRoles": [],
+    "native": null,
+    "schoolId": null,
+    "schoolProposal": {
+      "primarySchoolId": "licht",
+      "secondarySchoolIds": [
+        "bann"
+      ]
+    },
+    "status": "prototype",
+    "live": false,
+    "costs": {
+      "formula": "quote",
+      "manaRoles": [
+        4,
+        2
+      ]
+    },
+    "maxRank": 4,
+    "visual": {
+      "effectId": "spellfx:pair:019:arkanschild",
+      "palette": "light",
+      "cast": "vitality-bastion-cast",
+      "travel": null,
+      "impact": "vitality-bastion-impact",
+      "persistent": "vital-aura",
+      "artStatus": "direction_only",
+      "renderStatus": "not_integrated"
+    },
+    "modules": [],
+    "draft": {
+      "coreRoles": [
+        "019",
+        "arkanschild"
+      ],
+      "profile": {
+        "trigger": "cast",
+        "target": "allies",
+        "operations": [
+          {
+            "capabilityId": "vitality_engine",
+            "operationId": "bastion",
+            "parameterProfileId": "pair:019:arkanschild",
+            "targetId": "allies"
+          }
+        ],
+        "contexts": [
+          "combat"
+        ]
+      }
+    },
+    "revision": "cc2aaaaea80401b30b66bd8a122c32b2ec9c4d1dce4817bcc2393b456f246f85"
+  },
+  "receipt": {
+    "discoveryId": "trial",
+    "discoveryRevision": 3,
+    "catalogRevision": "cc2aaaaea80401b30b66bd8a122c32b2ec9c4d1dce4817bcc2393b456f246f85",
+    "engineRevision": "fc8a18cddf74eaec6d35b22a75cf900a36729994",
+    "runId": "single-target:1",
+    "seed": 1,
+    "scenario": "single-target",
+    "status": "pass",
+    "liveMutation": false,
+    "rewardGranted": false,
+    "effectId": "feuersturm",
+    "rank": 1,
+    "profileDigest": "98a65343d291e2e7beba2608558be9e0dcc9f225c2cb2f033dc635cb73acb5a0",
+    "metrics": {
+      "resourceCost": 3,
+      "actions": 1,
+      "damagePerAction": 6,
+      "damagePerResource": 2,
+      "affectedTargets": 1,
+      "cooldown": 0,
+      "range": 3,
+      "duration": 2
+    },
+    "events": [
+      {
+        "round": 1,
+        "type": "damage.applied",
+        "sourceId": "hero",
+        "targetId": "foe",
+        "recipientId": "foe",
+        "spellId": "feuersturm",
+        "element": "feuer",
+        "hpLoss": 6
+      },
+      {
+        "round": 1,
+        "type": "status.applied",
+        "sourceId": "hero",
+        "targetId": "foe",
+        "spellId": "feuersturm",
+        "status": "burning",
+        "duration": 2
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "policy": "26a.3",
+      "effectId": "pair:arkanschild:funke",
+      "catalogRevision": "cc2aaaaea80401b30b66bd8a122c32b2ec9c4d1dce4817bcc2393b456f246f85",
+      "profileDigest": "8d6e94288f29cb19cdc4f6d6d3d27f2b065baa0bbfb2c911bb3ab0e6c007a4ec",
+      "checks": [
+        {
+          "scenario": "single-target",
+          "required": true,
+          "reason": "Ein einzelnes Ziel einschließlich Selbstziel."
+        },
+        {
+          "scenario": "group",
+          "required": false,
+          "reason": "Kein Mehrzielprofil."
+        },
+        {
+          "scenario": "boss",
+          "required": false,
+          "reason": "Keine registrierte Bossregel, gegnerische Kontrolle oder prozentuale LP-Wirkung."
+        },
+        {
+          "scenario": "low-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "high-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "resistance",
+          "required": false,
+          "reason": "Keine gegnerische Schadens- oder Materialprobe."
+        },
+        {
+          "scenario": "environment",
+          "required": false,
+          "reason": "Kein Wetter- oder Geländeeinfluss auf diese Operation."
+        },
+        {
+          "scenario": "equipment",
+          "required": false,
+          "reason": "Kein Gegenstand wird verändert."
+        },
+        {
+          "scenario": "repeat-cast",
+          "required": true,
+          "reason": "Kosten, Überlagerung und Wiederholung prüfen."
+        },
+        {
+          "scenario": "save-reload",
+          "required": true,
+          "reason": "Zustand und Quittung nach erneutem Laden prüfen."
+        },
+        {
+          "scenario": "mode-transition",
+          "required": false,
+          "reason": "Nur innerhalb des Kampfes registriert."
+        }
+      ],
+      "requiredScenarios": [
+        "single-target",
+        "low-rank",
+        "high-rank",
+        "repeat-cast",
+        "save-reload"
+      ]
+    },
+    {
+      "policy": "26a.3",
+      "effectId": "gewitter",
+      "catalogRevision": "cc2aaaaea80401b30b66bd8a122c32b2ec9c4d1dce4817bcc2393b456f246f85",
+      "profileDigest": "f5c32d962f212fe9eabc49fa65e25266e34446727a6d69478adb44fd0d9d5f92",
+      "checks": [
+        {
+          "scenario": "single-target",
+          "required": true,
+          "reason": "Ein einzelnes Ziel einschließlich Selbstziel."
+        },
+        {
+          "scenario": "group",
+          "required": false,
+          "reason": "Kein Mehrzielprofil."
+        },
+        {
+          "scenario": "boss",
+          "required": true,
+          "reason": "Feindlicher Zustand oder Kontrolle kann auf Immunität treffen."
+        },
+        {
+          "scenario": "low-rank",
+          "required": false,
+          "reason": "Klassisches Grundprofil mit festen Würfeln und Kosten."
+        },
+        {
+          "scenario": "high-rank",
+          "required": false,
+          "reason": "Klassisches Grundprofil mit festen Würfeln und Kosten."
+        },
+        {
+          "scenario": "resistance",
+          "required": true,
+          "reason": "Schadensresistenz oder Materialschutz."
+        },
+        {
+          "scenario": "environment",
+          "required": true,
+          "reason": "Wetter, Jahreszeit oder Brennen beeinflusst die Wirkung (WX)."
+        },
+        {
+          "scenario": "equipment",
+          "required": false,
+          "reason": "Kein Gegenstand wird verändert."
+        },
+        {
+          "scenario": "repeat-cast",
+          "required": true,
+          "reason": "Kosten, Überlagerung und Wiederholung prüfen."
+        },
+        {
+          "scenario": "save-reload",
+          "required": true,
+          "reason": "Zustand und Quittung nach erneutem Laden prüfen."
+        },
+        {
+          "scenario": "mode-transition",
+          "required": false,
+          "reason": "Nur innerhalb des Kampfes registriert."
+        }
+      ],
+      "requiredScenarios": [
+        "single-target",
+        "boss",
+        "resistance",
+        "environment",
+        "repeat-cast",
+        "save-reload"
+      ]
+    },
+    {
+      "policy": "26a.3",
+      "effectId": "pair:ERK-01:ERK-02",
+      "catalogRevision": "cc2aaaaea80401b30b66bd8a122c32b2ec9c4d1dce4817bcc2393b456f246f85",
+      "profileDigest": "dc85401ad76defb62386f992636b5a36ab68f655641dd6b36407a68071d70ae5",
+      "checks": [
+        {
+          "scenario": "single-target",
+          "required": false,
+          "reason": "Gruppenwirkung mit eigenem Test."
+        },
+        {
+          "scenario": "group",
+          "required": true,
+          "reason": "Mehrere Ziele im selben Einsatz."
+        },
+        {
+          "scenario": "boss",
+          "required": false,
+          "reason": "Keine registrierte Bossregel, gegnerische Kontrolle oder prozentuale LP-Wirkung."
+        },
+        {
+          "scenario": "low-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "high-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "resistance",
+          "required": false,
+          "reason": "Keine gegnerische Schadens- oder Materialprobe."
+        },
+        {
+          "scenario": "environment",
+          "required": false,
+          "reason": "Kein Wetter- oder Geländeeinfluss auf diese Operation."
+        },
+        {
+          "scenario": "equipment",
+          "required": false,
+          "reason": "Kein Gegenstand wird verändert."
+        },
+        {
+          "scenario": "repeat-cast",
+          "required": true,
+          "reason": "Kosten, Überlagerung und Wiederholung prüfen."
+        },
+        {
+          "scenario": "save-reload",
+          "required": true,
+          "reason": "Zustand und Quittung nach erneutem Laden prüfen."
+        },
+        {
+          "scenario": "mode-transition",
+          "required": false,
+          "reason": "Nur innerhalb des Kampfes registriert."
+        }
+      ],
+      "requiredScenarios": [
+        "group",
+        "low-rank",
+        "high-rank",
+        "repeat-cast",
+        "save-reload"
+      ]
+    },
+    {
+      "policy": "26a.3",
+      "effectId": "pair:012:steinhaut",
+      "catalogRevision": "cc2aaaaea80401b30b66bd8a122c32b2ec9c4d1dce4817bcc2393b456f246f85",
+      "profileDigest": "16e7b8c35294cefdeb1451d6a7e117a19880804af26a6c6b30bd15d01916db00",
+      "checks": [
+        {
+          "scenario": "single-target",
+          "required": true,
+          "reason": "Ein einzelnes Ziel einschließlich Selbstziel."
+        },
+        {
+          "scenario": "group",
+          "required": false,
+          "reason": "Kein Mehrzielprofil."
+        },
+        {
+          "scenario": "boss",
+          "required": false,
+          "reason": "Keine registrierte Bossregel, gegnerische Kontrolle oder prozentuale LP-Wirkung."
+        },
+        {
+          "scenario": "low-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "high-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "resistance",
+          "required": false,
+          "reason": "Keine gegnerische Schadens- oder Materialprobe."
+        },
+        {
+          "scenario": "environment",
+          "required": false,
+          "reason": "Kein Wetter- oder Geländeeinfluss auf diese Operation."
+        },
+        {
+          "scenario": "equipment",
+          "required": false,
+          "reason": "Kein Gegenstand wird verändert."
+        },
+        {
+          "scenario": "repeat-cast",
+          "required": true,
+          "reason": "Kosten, Überlagerung und Wiederholung prüfen."
+        },
+        {
+          "scenario": "save-reload",
+          "required": true,
+          "reason": "Zustand und Quittung nach erneutem Laden prüfen."
+        },
+        {
+          "scenario": "mode-transition",
+          "required": false,
+          "reason": "Nur innerhalb des Kampfes registriert."
+        }
+      ],
+      "requiredScenarios": [
+        "single-target",
+        "low-rank",
+        "high-rank",
+        "repeat-cast",
+        "save-reload"
+      ]
+    },
+    {
+      "policy": "26a.3",
+      "effectId": "pair:015:funke",
+      "catalogRevision": "cc2aaaaea80401b30b66bd8a122c32b2ec9c4d1dce4817bcc2393b456f246f85",
+      "profileDigest": "feb188f60765f485a5828ef8d94ea7b4c64ee30354f70d9428da94fb1cc934cf",
+      "checks": [
+        {
+          "scenario": "single-target",
+          "required": true,
+          "reason": "Ein einzelnes Ziel einschließlich Selbstziel."
+        },
+        {
+          "scenario": "group",
+          "required": false,
+          "reason": "Kein Mehrzielprofil."
+        },
+        {
+          "scenario": "boss",
+          "required": false,
+          "reason": "Keine registrierte Bossregel, gegnerische Kontrolle oder prozentuale LP-Wirkung."
+        },
+        {
+          "scenario": "low-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "high-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "resistance",
+          "required": true,
+          "reason": "Schadensresistenz oder Materialschutz."
+        },
+        {
+          "scenario": "environment",
+          "required": false,
+          "reason": "Kein Wetter- oder Geländeeinfluss auf diese Operation."
+        },
+        {
+          "scenario": "equipment",
+          "required": false,
+          "reason": "Kein Gegenstand wird verändert."
+        },
+        {
+          "scenario": "repeat-cast",
+          "required": true,
+          "reason": "Kosten, Überlagerung und Wiederholung prüfen."
+        },
+        {
+          "scenario": "save-reload",
+          "required": true,
+          "reason": "Zustand und Quittung nach erneutem Laden prüfen."
+        },
+        {
+          "scenario": "mode-transition",
+          "required": false,
+          "reason": "Nur innerhalb des Kampfes registriert."
+        }
+      ],
+      "requiredScenarios": [
+        "single-target",
+        "low-rank",
+        "high-rank",
+        "resistance",
+        "repeat-cast",
+        "save-reload"
+      ]
+    },
+    {
+      "policy": "26a.3",
+      "effectId": "pair:018:hast",
+      "catalogRevision": "cc2aaaaea80401b30b66bd8a122c32b2ec9c4d1dce4817bcc2393b456f246f85",
+      "profileDigest": "1dd537f92cdbaf7464feec7d9afdd69ad8c438f5e517e9fd7ef2b7f2d890e731",
+      "checks": [
+        {
+          "scenario": "single-target",
+          "required": true,
+          "reason": "Ein einzelnes Ziel einschließlich Selbstziel."
+        },
+        {
+          "scenario": "group",
+          "required": false,
+          "reason": "Kein Mehrzielprofil."
+        },
+        {
+          "scenario": "boss",
+          "required": true,
+          "reason": "Feindlicher Zustand oder Kontrolle kann auf Immunität treffen."
+        },
+        {
+          "scenario": "low-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "high-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "resistance",
+          "required": true,
+          "reason": "Schadensresistenz oder Materialschutz."
+        },
+        {
+          "scenario": "environment",
+          "required": false,
+          "reason": "Kein Wetter- oder Geländeeinfluss auf diese Operation."
+        },
+        {
+          "scenario": "equipment",
+          "required": false,
+          "reason": "Kein Gegenstand wird verändert."
+        },
+        {
+          "scenario": "repeat-cast",
+          "required": true,
+          "reason": "Kosten, Überlagerung und Wiederholung prüfen."
+        },
+        {
+          "scenario": "save-reload",
+          "required": true,
+          "reason": "Zustand und Quittung nach erneutem Laden prüfen."
+        },
+        {
+          "scenario": "mode-transition",
+          "required": false,
+          "reason": "Nur innerhalb des Kampfes registriert."
+        }
+      ],
+      "requiredScenarios": [
+        "single-target",
+        "boss",
+        "low-rank",
+        "high-rank",
+        "resistance",
+        "repeat-cast",
+        "save-reload"
+      ]
+    },
+    {
+      "policy": "26a.3",
+      "effectId": "form:015:flaeche",
+      "catalogRevision": "cc2aaaaea80401b30b66bd8a122c32b2ec9c4d1dce4817bcc2393b456f246f85",
+      "profileDigest": "61e0e532968b9f3f3e11096be9e84c2e4f0dd05f8bed9d31af750f7b14f8f24c",
+      "checks": [
+        {
+          "scenario": "single-target",
+          "required": false,
+          "reason": "Gruppenwirkung mit eigenem Test."
+        },
+        {
+          "scenario": "group",
+          "required": true,
+          "reason": "Mehrere Ziele im selben Einsatz."
+        },
+        {
+          "scenario": "boss",
+          "required": false,
+          "reason": "Keine registrierte Bossregel, gegnerische Kontrolle oder prozentuale LP-Wirkung."
+        },
+        {
+          "scenario": "low-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "high-rank",
+          "required": true,
+          "reason": "Rangabhängige Kosten oder Wirkung."
+        },
+        {
+          "scenario": "resistance",
+          "required": true,
+          "reason": "Schadensresistenz oder Materialschutz."
+        },
+        {
+          "scenario": "environment",
+          "required": false,
+          "reason": "Kein Wetter- oder Geländeeinfluss auf diese Operation."
+        },
+        {
+          "scenario": "equipment",
+          "required": false,
+          "reason": "Kein Gegenstand wird verändert."
+        },
+        {
+          "scenario": "repeat-cast",
+          "required": true,
+          "reason": "Kosten, Überlagerung und Wiederholung prüfen."
+        },
+        {
+          "scenario": "save-reload",
+          "required": true,
+          "reason": "Zustand und Quittung nach erneutem Laden prüfen."
+        },
+        {
+          "scenario": "mode-transition",
+          "required": false,
+          "reason": "Nur innerhalb des Kampfes registriert."
+        }
+      ],
+      "requiredScenarios": [
+        "group",
+        "low-rank",
+        "high-rank",
+        "resistance",
+        "repeat-cast",
+        "save-reload"
+      ]
+    }
+  ]
+}

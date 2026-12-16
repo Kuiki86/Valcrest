@@ -1,0 +1,3523 @@
+{
+  "version": "1.7.10",
+  "source": "1.6.36 registry and instrumented regression with 1.7.0 magnetism router fix and 1.7.1 illusion and 1.7.2 spatial cast; signal fusions and transformations through 1.7.7, central 012 cast in 1.7.8 and eight local adapters in 1.7.8a plus consecration and veiled eye in 1.7.8b, animal speech in 1.7.9 and corpse burst in 1.7.10 (cast coverage only)",
+  "scope": "local synthetic tests only; observed calls may include nested wrappers, not unique cast transactions; reaction preparation and ritual start are not instant casts",
+  "counts": {
+    "legacy_host_unverified": 45,
+    "local_positive_test": 80
+  },
+  "routes": {
+    "central_cast": 76,
+    "prepared_reaction": 2,
+    "world_ritual_begin": 2
+  },
+  "traceCalls": 2587,
+  "costMismatches": 0,
+  "pendingProfiles": 76,
+  "entries": [
+    {
+      "id": "funke",
+      "name": "Funke",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:funke",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "frostsplitter",
+      "name": "Frostsplitter",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:frostsplitter",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "arkanschild",
+      "name": "Arkaner Schild",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:arkanschild",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "fluchnadel",
+      "name": "Fluchnadel",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 1,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:fluchnadel",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "segensklinge",
+      "name": "Segensklinge",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 1,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:segensklinge",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "giftklinge",
+      "name": "Giftklinge",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 1,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:giftklinge",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "funkenkugel",
+      "name": "Funkenkugel",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:funkenkugel",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "trugbild",
+      "name": "Trugbild",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 1,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:trugbild",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "blutpakt",
+      "name": "Blutpakt",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:blutpakt",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "loafluch",
+      "name": "Loa-Fluch",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:loafluch",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "rattenschwarm",
+      "name": "Rattenschwarm",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:rattenschwarm",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "heiligeslicht",
+      "name": "Heiliges Licht",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:heiligeslicht",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "natur_heilung",
+      "name": "Lebenskraft",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:natur_heilung",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "klingensturm",
+      "name": "Klingensturm",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:klingensturm",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "runenwall",
+      "name": "Runenwall",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:runenwall",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "tiergeist",
+      "name": "Tiergeist",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:tiergeist",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "jaegermal",
+      "name": "Jägermal",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 1,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:jaegermal",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "feuerball",
+      "name": "Feuerball",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 4,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:feuerball",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "verwirrung",
+      "name": "Verwirrung",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:verwirrung",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "todesgriff",
+      "name": "Todesgriff",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:todesgriff",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "dornen",
+      "name": "Dornenranken",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:dornen",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "hexblitz",
+      "name": "Hextech-Blitz",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:hexblitz",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "leerenblick",
+      "name": "Leerenblick",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:leerenblick",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "lebensband",
+      "name": "Lebensband",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:lebensband",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "sturmruf",
+      "name": "Sturmruf",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:sturmruf",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "steinhaut",
+      "name": "Steinhaut",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:steinhaut",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "zeitriss",
+      "name": "Zeitriss",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:zeitriss",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "zeitschleife",
+      "name": "Zeitschleife",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 4,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:zeitschleife",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "hast",
+      "name": "Hast",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 4,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:hast",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "kraftstoss",
+      "name": "Kraftstoß",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "host_confirmed_movement_adapter_only",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:kraftstoss",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "kraftzug",
+      "name": "Kraftzug",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "host_confirmed_movement_adapter_only",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:kraftzug",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "schwebefeld",
+      "name": "Schwebefeld",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 4,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:schwebefeld",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "schwerefeld",
+      "name": "Schwerefeld",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:schwerefeld",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "umlenkfeld",
+      "name": "Umlenkfeld",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:umlenkfeld",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "implosion",
+      "name": "Implosion",
+      "group": "cores",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 4,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:implosion",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "001",
+      "name": "Trugzwilling",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        5
+      ],
+      "testSuites": [
+        "test_illusion.js"
+      ],
+      "observedCalls": 2,
+      "modules": [
+        "cast_engine",
+        "illusion_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 5,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:001",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "002",
+      "name": "Wächterrune",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_rune_permission.js"
+      ],
+      "observedCalls": 40,
+      "modules": [
+        "cast_engine",
+        "rune_permission"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:002",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.3",
+      "engine": "Rune, Permission & Sensor",
+      "live": false
+    },
+    {
+      "id": "003",
+      "name": "Seuchenfluch",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_infection_engine.js"
+      ],
+      "observedCalls": 28,
+      "modules": [
+        "cast_engine",
+        "infection_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 4,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:003",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.4",
+      "engine": "Infection & Behavior",
+      "live": false
+    },
+    {
+      "id": "004",
+      "name": "Arkane Nullzone",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_modular.js"
+      ],
+      "observedCalls": 16,
+      "modules": [
+        "cast_engine",
+        "control_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot",
+      "manaBase": 8,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:004",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "005",
+      "name": "Ätherischer Impuls",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_impulse_field.js"
+      ],
+      "observedCalls": 30,
+      "modules": [
+        "cast_engine",
+        "impulse_field"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 4,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:005",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.4",
+      "engine": "Infection & Behavior",
+      "live": false
+    },
+    {
+      "id": "006",
+      "name": "Ätherische Hand",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_controlled_constructs.js"
+      ],
+      "observedCalls": 16,
+      "modules": [
+        "cast_engine",
+        "controlled_constructs"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 5,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:006",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.5",
+      "engine": "Manipulation & Attributes",
+      "live": false
+    },
+    {
+      "id": "007",
+      "name": "Sphärentrug",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_illusion.js"
+      ],
+      "observedCalls": 12,
+      "modules": [
+        "cast_engine",
+        "illusion_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 6,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:007",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "008",
+      "name": "Ätherisches Späherauge",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_controlled_constructs.js"
+      ],
+      "observedCalls": 22,
+      "modules": [
+        "cast_engine",
+        "controlled_constructs"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:008",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.3",
+      "engine": "Rune, Permission & Sensor",
+      "live": false
+    },
+    {
+      "id": "009",
+      "name": "Arkane Siegelrune",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_rune_permission.js"
+      ],
+      "observedCalls": 16,
+      "modules": [
+        "cast_engine",
+        "rune_permission"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:009",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.3",
+      "engine": "Rune, Permission & Sensor",
+      "live": false
+    },
+    {
+      "id": "010",
+      "name": "Arkane Waffenschöpfung",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_controlled_constructs.js",
+        "test_wave_b.js"
+      ],
+      "observedCalls": 104,
+      "modules": [
+        "cast_engine",
+        "controlled_constructs"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 5,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:010",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.5",
+      "engine": "Manipulation & Attributes",
+      "live": false
+    },
+    {
+      "id": "011",
+      "name": "Sphärenwanderung",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_spatial.js"
+      ],
+      "observedCalls": 28,
+      "modules": [
+        "cast_engine",
+        "spatial_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 8,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:011",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "012",
+      "name": "Arkane Stärkung",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_strengthening.js"
+      ],
+      "observedCalls": 86,
+      "modules": [
+        "cast_engine",
+        "strengthening_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:012",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.8",
+      "engine": "Arcane Strengthening",
+      "live": false
+    },
+    {
+      "id": "015",
+      "name": "Arkane Desintegration",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_structure.js"
+      ],
+      "observedCalls": 20,
+      "modules": [
+        "cast_engine",
+        "structure_engine"
+      ],
+      "priorDetail": "isolated_inanimate_structure_damage_cast_pilot",
+      "manaBase": 8,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:015",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "016",
+      "name": "Arkane Rekonstruktion",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_structure.js"
+      ],
+      "observedCalls": 2,
+      "modules": [
+        "cast_engine",
+        "structure_engine"
+      ],
+      "priorDetail": "isolated_existing_structure_repair_cast_pilot",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:016",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "018",
+      "name": "Imperativer Impuls",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_imperative.js"
+      ],
+      "observedCalls": 88,
+      "modules": [
+        "cast_engine",
+        "imperative_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:018",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.4",
+      "engine": "Infection & Behavior",
+      "live": false
+    },
+    {
+      "id": "019",
+      "name": "Segen der Vitalität",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_vitality.js"
+      ],
+      "observedCalls": 52,
+      "modules": [
+        "cast_engine",
+        "vitality_engine"
+      ],
+      "priorDetail": "prototype_combat_cast",
+      "manaBase": 4,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:019",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "ERK-01",
+      "name": "Arkane Analyse",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        3,
+        5
+      ],
+      "testSuites": [
+        "test_perception.js",
+        "test_perception_fusions.js"
+      ],
+      "observedCalls": 96,
+      "modules": [
+        "cast_engine",
+        "perception_engine"
+      ],
+      "priorDetail": "prototype_combat_cast_host_measurement_required",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:ERK-01",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "ERK-02",
+      "name": "Sphärensensorik",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_illusion.js",
+        "test_perception.js"
+      ],
+      "observedCalls": 26,
+      "modules": [
+        "cast_engine",
+        "perception_engine"
+      ],
+      "priorDetail": "prototype_combat_cast_host_measurement_required",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:ERK-02",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "ERK-03",
+      "name": "Sphärenortung",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "testSuites": [
+        "test_perception.js"
+      ],
+      "observedCalls": 22,
+      "modules": [
+        "cast_engine",
+        "perception_engine"
+      ],
+      "priorDetail": "prototype_combat_cast_host_measurement_required",
+      "manaBase": 4,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:ERK-03",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "G-023",
+      "name": "Gestaltwandlung",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_transformation.js"
+      ],
+      "observedCalls": 34,
+      "modules": [
+        "cast_engine",
+        "transformation_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 5,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:G-023",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.6",
+      "engine": "Transformation",
+      "live": false
+    },
+    {
+      "id": "G-026",
+      "name": "Wesenbeschwörung",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_companion.js",
+        "test_creature_ability.js",
+        "test_modular.js",
+        "test_periodic.js",
+        "test_projectile_impact.js",
+        "test_summon_target.js"
+      ],
+      "observedCalls": 292,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_cast_melee_contact_special_and_periodic_status_damage",
+      "manaBase": 6,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:G-026",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "G-034",
+      "name": "Schallweben",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        3
+      ],
+      "testSuites": [
+        "test_acoustic.js"
+      ],
+      "observedCalls": 2,
+      "modules": [
+        "acoustic_engine",
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_instant_sound_pulse_only",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:G-034",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "leichenexplosion",
+      "name": "Leichenexplosion",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_corpse_burst.js"
+      ],
+      "observedCalls": 62,
+      "modules": [
+        "cast_engine",
+        "corpse_burst"
+      ],
+      "priorDetail": "new_in_1.7.10",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:leichenexplosion",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.10",
+      "engine": "Leichenexplosion",
+      "live": false
+    },
+    {
+      "id": "tiersprache",
+      "name": "Tiersprache",
+      "group": "cores",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "testSuites": [
+        "test_animal_combat.js"
+      ],
+      "observedCalls": 72,
+      "modules": [
+        "animal_speech",
+        "cast_engine"
+      ],
+      "priorDetail": "new_in_1.7.9",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:tiersprache",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.9",
+      "engine": "Tiersprache",
+      "live": false
+    },
+    {
+      "id": "feuersturm",
+      "name": "Feuersturm",
+      "group": "legacyElementFusions",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:feuersturm",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "seelenfrost",
+      "name": "Seelenfrost",
+      "group": "legacyElementFusions",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:seelenfrost",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "dampfstoss",
+      "name": "Dampfstoß",
+      "group": "legacyElementFusions",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:dampfstoss",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "gewitter",
+      "name": "Gewitter",
+      "group": "legacyElementFusions",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:gewitter",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "lavastrom",
+      "name": "Lavastrom",
+      "group": "legacyElementFusions",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:lavastrom",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "giftnebel",
+      "name": "Giftnebel",
+      "group": "legacyElementFusions",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:giftnebel",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "heiligfeuer",
+      "name": "Heiliges Feuer",
+      "group": "legacyElementFusions",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:heiligfeuer",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "leerenblitz",
+      "name": "Leerenblitz",
+      "group": "legacyElementFusions",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 3,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:leerenblitz",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "blutdornen",
+      "name": "Blutdornen",
+      "group": "legacyElementFusions",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 2,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:blutdornen",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "sternenfall",
+      "name": "Sternenfall",
+      "group": "legacyElementFusions",
+      "approval": "legacy",
+      "status": "legacy_host_unverified",
+      "route": null,
+      "observedRanks": [],
+      "testSuites": [],
+      "observedCalls": 0,
+      "modules": [],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": 4,
+      "costRule": "registered_base_cost",
+      "costObservationsMatch": null,
+      "vfxProfile": "spellfx:sternenfall",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:004:ERK-01",
+      "name": "Gezielter Bann",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_modular.js"
+      ],
+      "observedCalls": 6,
+      "modules": [
+        "cast_engine",
+        "control_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:004:ERK-01",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:004:ERK-02",
+      "name": "Gegenzauber",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "prepared_reaction",
+      "observedRanks": [
+        1,
+        3
+      ],
+      "testSuites": [
+        "test_modular.js",
+        "test_reaction.js"
+      ],
+      "observedCalls": 25,
+      "modules": [
+        "reaction_engine"
+      ],
+      "priorDetail": "isolated_prepared_reaction_pilot",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:004:ERK-02",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:004:heiligeslicht",
+      "name": "Fluchbrechung",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "world_ritual_begin",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_treatment.js"
+      ],
+      "observedCalls": 2,
+      "modules": [
+        "treatment_engine"
+      ],
+      "priorDetail": "isolated_world_ritual_prototype",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:004:heiligeslicht",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:011:schwebefeld",
+      "name": "Sphärensprung",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_spatial.js"
+      ],
+      "observedCalls": 18,
+      "modules": [
+        "cast_engine",
+        "spatial_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:011:schwebefeld",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:011:umlenkfeld",
+      "name": "Sphärenkonter",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "prepared_reaction",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_reaction.js"
+      ],
+      "observedCalls": 10,
+      "modules": [
+        "reaction_engine"
+      ],
+      "priorDetail": "isolated_prepared_reaction_pilot",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:011:umlenkfeld",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:runenwall",
+      "name": "Arkane Barriere",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_cast.js",
+        "test_chronicle.js",
+        "test_companion_disruption.js",
+        "test_damage.js",
+        "test_effect.js",
+        "test_elemental_chain.js",
+        "test_reaction.js"
+      ],
+      "observedCalls": 81,
+      "modules": [
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:arkanschild:runenwall",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:heiligeslicht:natur_heilung",
+      "name": "Heilritual",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "world_ritual_begin",
+      "observedRanks": [
+        2,
+        4
+      ],
+      "testSuites": [
+        "test_treatment.js"
+      ],
+      "observedCalls": 12,
+      "modules": [
+        "treatment_engine"
+      ],
+      "priorDetail": "isolated_world_ritual_prototype",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:heiligeslicht:natur_heilung",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:zeitriss:zeitschleife",
+      "name": "Zeitstasis",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2,
+        3
+      ],
+      "testSuites": [
+        "test_companion_force.js",
+        "test_companion_support.js",
+        "test_elemental_chain.js",
+        "test_modular.js"
+      ],
+      "observedCalls": 22,
+      "modules": [
+        "cast_engine",
+        "temporal_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:zeitriss:zeitschleife",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:schwerefeld:umlenkfeld",
+      "name": "Gravitationsfeld",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        3
+      ],
+      "testSuites": [
+        "test_companion_disruption.js",
+        "test_environment.js"
+      ],
+      "observedCalls": 10,
+      "modules": [
+        "cast_engine",
+        "gravity_engine"
+      ],
+      "priorDetail": "isolated_horizontal_cast_and_field_lifecycle",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:schwerefeld:umlenkfeld",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:hexblitz:kraftzug",
+      "name": "Polaritätsfeld",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_companion_disruption.js",
+        "test_magnetism.js",
+        "test_projectile_impact.js"
+      ],
+      "observedCalls": 60,
+      "modules": [
+        "cast_engine",
+        "magnetism_engine"
+      ],
+      "priorDetail": "isolated_cast_disarm_and_immediate_physical_throw_induction_pending",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:hexblitz:kraftzug",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:heiligeslicht:umlenkfeld",
+      "name": "Lichtlenkung",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_companion_disruption.js",
+        "test_environment.js"
+      ],
+      "observedCalls": 66,
+      "modules": [
+        "cast_engine",
+        "optical_cast"
+      ],
+      "priorDetail": "isolated_cast_and_optical_frame",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:heiligeslicht:umlenkfeld",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-023:trugbild",
+      "name": "Schattenpelz",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_transformation.js"
+      ],
+      "observedCalls": 10,
+      "modules": [
+        "cast_engine",
+        "transformation_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-023:trugbild",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.6",
+      "engine": "Transformation",
+      "live": false
+    },
+    {
+      "id": "pair:G-023:steinhaut",
+      "name": "Gepanzerte Tiergestalt",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_transformation.js"
+      ],
+      "observedCalls": 10,
+      "modules": [
+        "cast_engine",
+        "transformation_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-023:steinhaut",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.6",
+      "engine": "Transformation",
+      "live": false
+    },
+    {
+      "id": "pair:G-023:sturmruf",
+      "name": "Sturmflügel",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_transformation.js"
+      ],
+      "observedCalls": 10,
+      "modules": [
+        "cast_engine",
+        "transformation_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-023:sturmruf",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.6",
+      "engine": "Transformation",
+      "live": false
+    },
+    {
+      "id": "pair:G-023:natur_heilung",
+      "name": "Wildnisgestalt",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_transformation.js"
+      ],
+      "observedCalls": 10,
+      "modules": [
+        "cast_engine",
+        "transformation_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-023:natur_heilung",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.6",
+      "engine": "Transformation",
+      "live": false
+    },
+    {
+      "id": "pair:G-026:funke",
+      "name": "Feuerelementar",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_companion_disruption.js",
+        "test_companion_guard.js",
+        "test_companion_support.js",
+        "test_elemental_companion.js",
+        "test_life_drain.js"
+      ],
+      "observedCalls": 22,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_and_elemental_melee",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:funke",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:frostsplitter",
+      "name": "Frostelementar",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_companion_nature.js",
+        "test_elemental_companion.js"
+      ],
+      "observedCalls": 10,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_melee_control",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:frostsplitter",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:hexblitz",
+      "name": "Blitzelementar",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_elemental_chain.js",
+        "test_elemental_companion.js"
+      ],
+      "observedCalls": 72,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_melee_and_chain_special",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:hexblitz",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:steinhaut",
+      "name": "Erdelementar",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_companion_disruption.js",
+        "test_companion_guard.js",
+        "test_elemental_companion.js"
+      ],
+      "observedCalls": 64,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_and_elemental_melee",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:steinhaut",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:sturmruf",
+      "name": "Windelementar",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_companion_force.js",
+        "test_elemental_companion.js"
+      ],
+      "observedCalls": 8,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_and_elemental_melee",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:sturmruf",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:dornen",
+      "name": "Naturelementar",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_companion_nature.js",
+        "test_elemental_companion.js"
+      ],
+      "observedCalls": 48,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_melee_control_and_regeneration",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:dornen",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:heiligeslicht",
+      "name": "Lichtelementar",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_companion_light.js",
+        "test_elemental_companion.js"
+      ],
+      "observedCalls": 108,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_melee_lighting_and_passive_blindness",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:heiligeslicht",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:loafluch",
+      "name": "Schattenelementar",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_companion_light.js",
+        "test_elemental_companion.js"
+      ],
+      "observedCalls": 22,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_melee_lighting_and_blindness_neutralization",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:loafluch",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:blutpakt",
+      "name": "Blutelementar",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_elemental_companion.js",
+        "test_life_drain.js"
+      ],
+      "observedCalls": 52,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_melee_and_life_drain",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:blutpakt",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:leerenblick",
+      "name": "Leerenelementar",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_companion_disruption.js",
+        "test_elemental_companion.js"
+      ],
+      "observedCalls": 62,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_melee_and_field_disruption",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:leerenblick",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:kraftstoss",
+      "name": "Arkanelementar",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_companion_force.js",
+        "test_elemental_companion.js"
+      ],
+      "observedCalls": 70,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_and_elemental_melee",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:kraftstoss",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:tiergeist",
+      "name": "Geistergefährte",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_companion_essence.js",
+        "test_elemental_companion.js"
+      ],
+      "observedCalls": 58,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_and_astral_special",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:tiergeist",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:todesgriff",
+      "name": "Knochenwächter",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2
+      ],
+      "testSuites": [
+        "test_companion_essence.js",
+        "test_corpse.js",
+        "test_elemental_companion.js"
+      ],
+      "observedCalls": 26,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_and_original_attack",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:todesgriff",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-026:natur_heilung",
+      "name": "Lebenshüter",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        2
+      ],
+      "testSuites": [
+        "test_companion_guard.js",
+        "test_companion_support.js",
+        "test_elemental_companion.js"
+      ],
+      "observedCalls": 64,
+      "modules": [
+        "cast_engine",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_summon_and_support_heal",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-026:natur_heilung",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:funke",
+      "name": "Flammenschild",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_chronicle.js",
+        "test_companion_disruption.js",
+        "test_damage.js",
+        "test_effect.js"
+      ],
+      "observedCalls": 20,
+      "modules": [
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot_specials_host_adapter",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:arkanschild:funke",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:frostsplitter",
+      "name": "Frostschild",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_companion.js",
+        "test_damage.js",
+        "test_modular.js"
+      ],
+      "observedCalls": 11,
+      "modules": [
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot_specials_host_adapter",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:arkanschild:frostsplitter",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:funkenkugel",
+      "name": "Donnerschild",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_damage.js"
+      ],
+      "observedCalls": 4,
+      "modules": [
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot_specials_host_adapter",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:arkanschild:funkenkugel",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:steinhaut",
+      "name": "Steinschild",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_damage.js"
+      ],
+      "observedCalls": 7,
+      "modules": [
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot_specials_host_adapter",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:arkanschild:steinhaut",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:klingensturm",
+      "name": "Sturmschild",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_damage.js"
+      ],
+      "observedCalls": 5,
+      "modules": [
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot_specials_host_adapter",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:arkanschild:klingensturm",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:dornen",
+      "name": "Naturwall",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_damage.js"
+      ],
+      "observedCalls": 4,
+      "modules": [
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot_specials_host_adapter",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:arkanschild:dornen",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:heiligeslicht",
+      "name": "Sonnenschild",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_damage.js",
+        "test_modular.js"
+      ],
+      "observedCalls": 5,
+      "modules": [
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot_specials_host_adapter",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:arkanschild:heiligeslicht",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:loafluch",
+      "name": "Schattenschild",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_damage.js"
+      ],
+      "observedCalls": 4,
+      "modules": [
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot_specials_host_adapter",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:arkanschild:loafluch",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:blutpakt",
+      "name": "Blutschild",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_damage.js"
+      ],
+      "observedCalls": 4,
+      "modules": [
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot_specials_host_adapter",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:arkanschild:blutpakt",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:arkanschild:leerenblick",
+      "name": "Leerenschild",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_damage.js"
+      ],
+      "observedCalls": 4,
+      "modules": [
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_cast_pilot_specials_host_adapter",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:arkanschild:leerenblick",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-034:arkanschild",
+      "name": "Stillefeld",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_acoustic.js",
+        "test_companion_disruption.js"
+      ],
+      "observedCalls": 20,
+      "modules": [
+        "acoustic_engine",
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_concentration_cast_pilot",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-034:arkanschild",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:ERK-02:G-034",
+      "name": "Echolot",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1
+      ],
+      "testSuites": [
+        "test_acoustic.js"
+      ],
+      "observedCalls": 2,
+      "modules": [
+        "acoustic_engine",
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_echo_host_hint_adapter",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:ERK-02:G-034",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:015:G-034",
+      "name": "Resonanzbruch",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_structure.js"
+      ],
+      "observedCalls": 8,
+      "modules": [
+        "cast_engine",
+        "structure_engine"
+      ],
+      "priorDetail": "isolated_resonant_structure_damage_cast_pilot",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:015:G-034",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:G-034:kraftstoss",
+      "name": "Sonic Boom",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        3
+      ],
+      "testSuites": [
+        "test_acoustic.js",
+        "test_summon_target.js"
+      ],
+      "observedCalls": 36,
+      "modules": [
+        "acoustic_engine",
+        "cast_engine"
+      ],
+      "priorDetail": "isolated_actor_damage_force_status_cast_pilot",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:G-034:kraftstoss",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "pair:ERK-02:jaegermal",
+      "name": "Ätherische Spurensuche",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_perception_fusions.js"
+      ],
+      "observedCalls": 14,
+      "modules": [
+        "cast_engine",
+        "signal_fusion_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:ERK-02:jaegermal",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.7",
+      "engine": "Perception Fusions",
+      "live": false
+    },
+    {
+      "id": "pair:002:ERK-02",
+      "name": "Ätherisches Frühwarnsystem",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_perception_fusions.js",
+        "test_signal_fusion.js"
+      ],
+      "observedCalls": 16,
+      "modules": [
+        "cast_engine",
+        "signal_fusion_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:002:ERK-02",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.3",
+      "engine": "Rune, Permission & Sensor",
+      "live": false
+    },
+    {
+      "id": "pair:ERK-02:ERK-03",
+      "name": "Ätherischer Kompass",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_perception_fusions.js"
+      ],
+      "observedCalls": 12,
+      "modules": [
+        "cast_engine",
+        "signal_fusion_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:ERK-02:ERK-03",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.7",
+      "engine": "Perception Fusions",
+      "live": false
+    },
+    {
+      "id": "pair:ERK-03:jaegermal",
+      "name": "Sphärenfährte",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_perception_fusions.js"
+      ],
+      "observedCalls": 12,
+      "modules": [
+        "cast_engine",
+        "signal_fusion_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:ERK-03:jaegermal",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.7",
+      "engine": "Perception Fusions",
+      "live": false
+    },
+    {
+      "id": "pair:008:ERK-03",
+      "name": "Auge des Suchenden",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_perception_fusions.js"
+      ],
+      "observedCalls": 12,
+      "modules": [
+        "cast_engine",
+        "signal_fusion_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:008:ERK-03",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.7",
+      "engine": "Perception Fusions",
+      "live": false
+    },
+    {
+      "id": "pair:011:ERK-03",
+      "name": "Sphärenübergreifende Ortung",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_perception_fusions.js"
+      ],
+      "observedCalls": 16,
+      "modules": [
+        "cast_engine",
+        "signal_fusion_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:011:ERK-03",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.7",
+      "engine": "Perception Fusions",
+      "live": false
+    },
+    {
+      "id": "pair:ERK-01:ERK-03",
+      "name": "Artefaktresonanz",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_perception_fusions.js"
+      ],
+      "observedCalls": 10,
+      "modules": [
+        "cast_engine",
+        "signal_fusion_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:ERK-01:ERK-03",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.7",
+      "engine": "Perception Fusions",
+      "live": false
+    },
+    {
+      "id": "pair:009:ERK-03",
+      "name": "Ätherischer Peilsender",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_signal_fusion.js"
+      ],
+      "observedCalls": 16,
+      "modules": [
+        "cast_engine",
+        "signal_fusion_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:009:ERK-03",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.3",
+      "engine": "Rune, Permission & Sensor",
+      "live": false
+    },
+    {
+      "id": "pair:002:ERK-03",
+      "name": "Sphärenpeilnetz",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_signal_fusion.js"
+      ],
+      "observedCalls": 18,
+      "modules": [
+        "cast_engine",
+        "signal_fusion_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:002:ERK-03",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.3",
+      "engine": "Rune, Permission & Sensor",
+      "live": false
+    },
+    {
+      "id": "pair:008:trugbild",
+      "name": "Verschleiertes Späherauge",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_wave_b.js"
+      ],
+      "observedCalls": 16,
+      "modules": [
+        "cast_engine",
+        "controlled_constructs"
+      ],
+      "priorDetail": "new_in_1.7.8b",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:008:trugbild",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.8b",
+      "engine": "Verschleiertes Auge",
+      "live": false
+    },
+    {
+      "id": "pair:009:heiligeslicht",
+      "name": "Totenweihe",
+      "group": "pairs",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_corpse.js",
+        "test_corpse_burst.js"
+      ],
+      "observedCalls": 6,
+      "modules": [
+        "cast_engine"
+      ],
+      "priorDetail": "new_in_1.7.8b",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:pair:009:heiligeslicht",
+      "vfxRenderStatus": "not_integrated",
+      "wave": "1.7.8b",
+      "engine": "Totenweihe",
+      "live": false
+    },
+    {
+      "id": "V-024",
+      "name": "Unsichtbarkeit / Schleier",
+      "group": "variants",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        3,
+        5
+      ],
+      "testSuites": [
+        "test_illusion.js"
+      ],
+      "observedCalls": 24,
+      "modules": [
+        "cast_engine",
+        "illusion_engine"
+      ],
+      "priorDetail": "concept_or_legacy_not_reimplemented",
+      "manaBase": null,
+      "costRule": "parent_cost_5",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:V-024",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    },
+    {
+      "id": "V-027",
+      "name": "Totenhebung",
+      "group": "variants",
+      "approval": "concept_approved",
+      "status": "local_positive_test",
+      "route": "central_cast",
+      "observedRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "testSuites": [
+        "test_corpse.js",
+        "test_corpse_burst.js"
+      ],
+      "observedCalls": 75,
+      "modules": [
+        "cast_engine",
+        "corpse_registry",
+        "summon_engine"
+      ],
+      "priorDetail": "isolated_conditional_variant_cast_and_registry",
+      "manaBase": null,
+      "costRule": "canonical_pair_formula",
+      "costObservationsMatch": true,
+      "vfxProfile": "spellfx:V-027",
+      "vfxRenderStatus": "not_integrated",
+      "wave": null,
+      "engine": null,
+      "live": false
+    }
+  ],
+  "waves": [
+    {
+      "version": "1.7.10",
+      "engine": "Leichenexplosion",
+      "ids": [
+        "leichenexplosion"
+      ]
+    },
+    {
+      "version": "1.7.9",
+      "engine": "Tiersprache",
+      "ids": [
+        "tiersprache"
+      ]
+    },
+    {
+      "version": "1.7.8b",
+      "engine": "Totenweihe",
+      "ids": [
+        "pair:009:heiligeslicht"
+      ]
+    },
+    {
+      "version": "1.7.8b",
+      "engine": "Verschleiertes Auge",
+      "ids": [
+        "pair:008:trugbild"
+      ]
+    },
+    {
+      "version": "1.7.3",
+      "engine": "Rune, Permission & Sensor",
+      "ids": [
+        "002",
+        "009",
+        "008",
+        "pair:002:ERK-02",
+        "pair:009:ERK-03",
+        "pair:002:ERK-03"
+      ]
+    },
+    {
+      "version": "1.7.4",
+      "engine": "Infection & Behavior",
+      "ids": [
+        "003",
+        "005",
+        "018"
+      ]
+    },
+    {
+      "version": "1.7.5",
+      "engine": "Manipulation & Attributes",
+      "ids": [
+        "006",
+        "010"
+      ]
+    },
+    {
+      "version": "1.7.6",
+      "engine": "Transformation",
+      "ids": [
+        "G-023",
+        "pair:G-023:trugbild",
+        "pair:G-023:steinhaut",
+        "pair:G-023:sturmruf",
+        "pair:G-023:natur_heilung"
+      ]
+    },
+    {
+      "version": "1.7.7",
+      "engine": "Perception Fusions",
+      "ids": [
+        "pair:ERK-02:jaegermal",
+        "pair:ERK-02:ERK-03",
+        "pair:ERK-03:jaegermal",
+        "pair:008:ERK-03",
+        "pair:011:ERK-03",
+        "pair:ERK-01:ERK-03"
+      ]
+    },
+    {
+      "version": "1.7.8",
+      "engine": "Arcane Strengthening",
+      "ids": [
+        "012"
+      ]
+    }
+  ]
+}

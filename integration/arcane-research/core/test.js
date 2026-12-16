@@ -1,0 +1,26 @@
+'use strict';const assert=require('node:assert/strict'),m=require('./arcana/model'),l=require('./arcana/lessons'),lectures=require('./arcana/lectures');
+const curriculum=require('./curriculum');assert.equal(curriculum.length,123);assert.equal(new Set(curriculum.map(r=>r.id)).size,123);for(const id of m.ids){const row=curriculum.find(r=>r.id===id);assert.equal(row.name,l[id].name);assert.equal(row.level,l[id].level);}
+let seeds=0,answers=0,wrong=0,multiple=0;let fingerprints={};
+function candidates(p){switch(p.taskId){case 'ARC-001':return p.frequencies.flatMap(frequency=>p.wavelengths.map(wavelength=>({frequency,wavelength})));case 'ARC-002':return p.amplitudes.map(amplitude=>({amplitude}));case 'ARC-003':return p.pool.flatMap(a=>p.pool.flatMap(b=>p.pool.map(c=>({tiles:[a,b,c]}))));case 'ARC-004':return p.angles.map(angle=>({angle}));case 'ARC-005':case 'ARC-006':return p.amplitudes.flatMap(amplitude=>p.angles.map(angle=>({amplitude,angle})));case 'ARC-007':return p.frequencies.flatMap(f1=>p.amplitudes.flatMap(a1=>p.frequencies.flatMap(f2=>p.amplitudes.map(a2=>({f1,a1,f2,a2})))));case 'ARC-008':return p.frequencies.flatMap(frequency=>p.damping.map(z=>({frequency,z})));case 'ARC-009':return p.positions.flatMap(position=>p.depths.map(depth=>({position,depth})));case 'ARC-010':return p.branches.flatMap(out=>p.branches.map(back=>({out,back})));case 'ARC-011':return p.triggers.flatMap(rule=>p.filters.map(filter=>({rule,filter})));case 'ARC-012':return p.masses.flatMap(mass=>p.heatSteps.map(heat=>({mass,heat})));case 'ARC-013':return p.plates.flatMap(first=>p.plates.map(second=>({first,second})));case 'ARC-014':return p.frequencies.flatMap(frequency=>p.amplitudes.flatMap(amplitude=>p.angles.map(angle=>({frequency,amplitude,angle}))));case 'ARC-015':return p.centers.flatMap(center=>p.tiers.map(tier=>({center,tier})));case 'ARC-016':return p.harmonies.flatMap(harmony=>p.costs.map(cost=>({harmony,cost})));case 'ARC-017':return p.resistances.flatMap(resistance=>p.tickets.flatMap(tickets=>p.bounds.flatMap(immunity=>p.bounds.map(mastery=>({resistance,tickets,immunity,mastery})))));case 'ARC-018':return p.choices.flatMap(target=>p.totals.map(total=>({target,total})));}}
+const sorted=a=>a.map(x=>JSON.stringify(x)).sort();
+for(const id of m.ids){const fps=new Set();assert.equal(l[id].taskId,id);assert.equal(l[id].learningGoalId,id+'-goal');assert.equal(l[id].hints.length,3);assert.equal(lectures[id].paragraphs.length,3);assert.ok(lectures[id].choices[lectures[id].correct]);for(const seed of [...Array.from({length:1024},(_,i)=>i),0xffffffff]){const p=m.generate(id,seed,false);seeds++;assert.deepEqual(p,m.generate(id,seed,false));const {seed:ignored,...fingerprint}=p;fps.add(JSON.stringify(fingerprint));const solutions=m.solve(p);assert.ok(solutions.length);if(solutions.length>1)multiple++;const all=candidates(p),accepted=all.filter(a=>m.evaluate(p,a).ok);assert.deepEqual(sorted(accepted),sorted(solutions));answers+=all.length;wrong+=all.length-accepted.length;for(const a of solutions){assert.ok(m.check(JSON.parse(JSON.stringify(p)),a).ok);assert.ok(m.check(p,a).ok);}for(const a of [null,{},[],{foo:1},'x',42])assert.equal(m.evaluate(p,a).valid,false);assert.throws(()=>m.check({...p,revision:'old'},solutions[0]));}fingerprints[id]=fps.size;const practice=m.generate(id,0,true);assert.ok(m.solve(practice).every(a=>m.evaluate(practice,a).ok));}
+for(const s of [-1,0x100000000,NaN,1.5,'1'])assert.throws(()=>m.generate('ARC-001',s));assert.throws(()=>m.generate('ARC-999',0));
+assert.equal(m.evaluate(m.generate('ARC-003',1),{tiles:[null,'','']}).valid,false);
+assert.equal(m.evaluate(m.generate('ARC-002',1),{amplitude:NaN}).valid,false);
+assert.equal(m.evaluate(m.generate('ARC-004',1),{angle:360}).valid,false);
+assert.equal(m.evaluate(m.generate('ARC-001',1),{frequency:'1',wavelength:12}).valid,false);
+assert.equal(m.response(4,4,.2),250);assert.equal(m.response(4,4,.4),125);
+assert.equal(m.evaluate(m.generate('ARC-005',0,true),{amplitude:3,angle:0}).ok,true);
+assert.equal(m.evaluate(m.generate('ARC-006',0,true),{amplitude:3,angle:180}).ok,true);
+assert.equal(m.evaluate(m.generate('ARC-007',0,true),{f1:1,a1:2,f2:1,a2:1}).ok,false);
+assert.equal(m.evaluate(m.generate('ARC-008',0,true),{frequency:4,z:.2}).ok,false);
+assert.equal(m.evaluate(m.generate('ARC-009',0,true),{position:3,depth:1}).ok,false); // left matches, right fails
+assert.equal(m.evaluate(m.generate('ARC-010',0,true),{out:'C',back:'B'}).ok,false); // blocked
+assert.equal(m.evaluate(m.generate('ARC-010',0,true),{out:'A',back:'A'}).ok,false); // return budget
+assert.ok(m.solve(m.generate('ARC-010',0,true)).length>1);
+assert.equal(m.evaluate(m.generate('ARC-011',0,true),{rule:'UND',filter:'Alle'}).ok,false);
+assert.equal(m.evaluate(m.generate('ARC-012',0,true),{mass:2,heat:11}).ok,true);
+assert.equal(m.evaluate(m.generate('ARC-012',0,true),{mass:2,heat:12}).ok,false); // unresolved fractional unit
+assert.equal(m.evaluate(m.generate('ARC-012',0,true),{mass:2,heat:16}).ok,false); // no liquid
+assert.equal(m.evaluate(m.generate('ARC-012',0,true),{mass:2,heat:5}).measurement.temperature,90);
+console.log(JSON.stringify({tasks:m.ids.length,seedCases:seeds,enumeratedAnswers:answers,wrongAnswersRejected:wrong,multiSolutionCases:multiple,distinctPrompts:fingerprints,status:'PASS'},null,2));

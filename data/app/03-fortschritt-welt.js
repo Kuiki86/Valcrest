@@ -1,5 +1,148 @@
 /* ============ Fortschritt ============ */
-function gainXP(n,ch){const h=H();n=Math.round(n*(1+M().xpPct/100));h.xp+=n;ch&&ch.push(['+'+n+' EP',1]);while(h.xp>=xpNeed(h.level)){h.xp-=xpNeed(h.level);h.level++;const L=h.level;if(L%2===0)h.pend.attr++;if(L%4===0)h.pend.core++;if(L===2)h.pend.path=1;if(L===5)h.pend.sub=1;h.hp=maxHp();h.mana=maxMana();ch&&ch.push(['Stufe '+L+'!',1]);toast('Stufenaufstieg: Stufe '+L);sfx('level')}}
+function gainXP(n,ch,quiet=false){const h=H();n=Math.round(n*(1+M().xpPct/100));h.xp+=n;ch&&ch.push(['+'+n+' EP',1]);while(h.xp>=xpNeed(h.level)){h.xp-=xpNeed(h.level);h.level++;const L=h.level;if(L%2===0)h.pend.attr++;if(L%4===0)h.pend.core++;if(L===2)h.pend.path=1;if(L===5)h.pend.sub=1;h.hp=maxHp();h.mana=maxMana();ch&&ch.push(['Stufe '+L+'!',1]);if(!quiet){toast('Stufenaufstieg: Stufe '+L);sfx('level')}}}
+// Synchronous native staging for the trusted research workshop. No iframe,
+// extra save slot, localStorage, transaction, timer, or alternate XP formula.
+// Only the existing resource writers are exposed. A throw always restores S.
+function spellcraftOpenWorkshopDraft(base){
+ const p=globalThis.ValcrestSpellcraftNativePrimitives,live=S,slot=U.slot;
+ if(!p)throw Error('WORKSHOP_NATIVE_PRIMITIVES');
+ const {ok,same}=p;
+ const current=()=>ok(S===live&&U.slot===slot&&persistValid(live)&&same(live,base)&&
+  !live.combat&&!live.suspendedCombat&&!live.persistPending&&!U.busy&&!U.play&&!U.saveConflict&&!U.inR,'STALE_NATIVE_SAVE');
+ current();const draft=structuredClone(base);
+ // The adapter runs synchronous native writers only. Do not expose a caller-
+ // supplied callback or let asynchronous work outlive the isolated checkpoint.
+ function run(fn){
+  current();const oldMC=U.mc,hadMC=Object.hasOwn(U,'mc');
+  S=draft;
+  try{return fn();}
+  finally{S=live;if(hadMC)U.mc=oldMC;else delete U.mc;}
+ }
+ return Object.freeze({S:()=>draft,persistValid,MATS:Object.freeze({...MATS}),
+  payCost:st=>run(()=>{ok(st&&Object.keys(st).join(',')==='mana'&&p.int(st.mana),'WORKSHOP_NATIVE_COST');return payCost(st,null);}),
+  hasMats:cost=>run(()=>hasMats(cost)),
+  addMat:(key,n)=>run(()=>{ok(Object.hasOwn(MATS,key)&&p.int(-n,1),'WORKSHOP_NATIVE_MATERIAL');return addMat(key,n);}),
+  releaseMat:(key,n)=>run(()=>{ok(Object.hasOwn(MATS,key)&&p.int(n,1)&&p.int((H().mats[key]||0)+n),'WORKSHOP_NATIVE_RELEASE');return addMat(key,n);}),
+  gainXP:(n,ch)=>run(()=>{ok(p.int(n),'WORKSHOP_NATIVE_XP');return gainXP(n,ch,true);})});
+}
+// Native ports for an explicitly installed private host. No registration or
+// permission is inferred from this function or from the current save alone.
+function spellcraftNativeWorkshopPorts(){
+ return Object.freeze({game:Object.freeze({S:()=>S,U:()=>U,persistValid,tx,save,SUBJ,KRAFTSCHULE,MATS:Object.freeze({...MATS}),
+  vcWorkshopHere,chronoOpen,kraftOpen,canKraft,advanceWorkshopTime:minutes=>{if(!Number.isSafeInteger(minutes)||minutes<=0||minutes>1440)throw Error('RESEARCH_TIME_RULE');advMin(minutes);}}),openIsolated:spellcraftOpenWorkshopDraft});
+}
+// Explicit local-only installation. The deployment supplies verified assignment and
+// identity ports; nothing is installed merely because this source is loaded.
+async function spellcraftInstallWorkshopHost(config){
+ if(config?.enabled!==true)return Object.freeze({enabled:false});
+ const {createBrowserWorkshop,createNativeBrowserWorkshop}=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
+ if(config.mode==='native-reference')return createNativeBrowserWorkshop({enabled:true,...spellcraftNativeWorkshopPorts()});
+ if(config.mode==='native-research'){const m=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
+  if(typeof m.createNativeResearchWorkshop!=='function')throw Error('WORKSHOP_RESEARCH_RUNTIME');
+  return m.createNativeResearchWorkshop({enabled:true,...spellcraftNativeWorkshopPorts()});}
+ return createBrowserWorkshop({...config,...spellcraftNativeWorkshopPorts()});
+}
+// Decision 57 part 2: local Discovery host for Liber Inventorum. Installed
+// only where the research runtime is deployed (lazy probe on the spellbook);
+// an explicitly installed host is never replaced. All checks and every write
+// run in the host against the existing save; this is only the native port.
+function spellcraftOpenLedgerSandbox(base){
+ const live=S,slot=U.slot,draft=structuredClone(base);
+ const run=fn=>{if(S!==live||U.slot!==slot)throw Error('STALE_NATIVE_SAVE');S=draft;try{return fn();}finally{S=live;}};
+ return Object.freeze({S:()=>draft,persistValid:x=>run(()=>persistValid(x)),tx:(...a)=>run(()=>tx(...a))});
+}
+let spellcraftDiscoveryProbe=null;
+function spellcraftLocalDiscoveryProbe(){
+ if(spellcraftDiscoveryProbe||typeof window==='undefined'||window.ValcrestDiscoveryHost)return;
+ let url;try{url=new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href;}catch(_){spellcraftDiscoveryProbe=Promise.resolve();return;}
+ spellcraftDiscoveryProbe=import(url).then(m=>{
+  if(typeof m.createNativeDiscoveryHost!=='function'||window.ValcrestDiscoveryHost)return;
+  let cached=null;
+  const host=()=>{const key=S.persist.run_id+':'+U.slot;
+   if(cached?.key!==key)cached={key,h:m.createNativeDiscoveryHost({enabled:true,...spellcraftNativeWorkshopPorts(),openLedgerSandbox:spellcraftOpenLedgerSandbox})};
+   return cached.h;};
+  const fresh=async fn=>{try{return await fn(host());}catch(e){cached=null;throw e;}};
+  window.ValcrestDiscoveryHost=Object.freeze({enabled:true,researchMode:'native',
+   readScreen:()=>fresh(h=>h.readScreen()),execute:q=>fresh(h=>h.execute(q)),newId:()=>crypto.randomUUID()});
+  if(U.screen==='game'&&U.view==='spells'&&!$('#modal').classList.contains('on'))render();
+ }).catch(()=>{});
+}
+// Research workshop entry: the saved approved assignment is only a visibility
+// hint. The native host independently verifies all access and every mutation.
+function spellcraftResearchEntryAvailable(){
+ return U.screen==='game'&&U.view==='spells'&&[1,2,3].includes(U.slot)&&!!S?.persist?.run_id&&
+  !S.combat&&!S.suspendedCombat&&!S.persistPending&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&
+  !S.rc11Narrative?.vision&&vcWorkshopHere()&&(S.discovery===undefined||S.discovery?.runId===S.persist.run_id&&Array.isArray(S.discovery.records))&&
+  ((S.discovery?.records??[]).some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1)||
+  Object.values(S.spellcraft?.workshop?.attempts??{}).some(t=>t.status==='open'&&t.resourceReservation?.status==='reserved')||
+  spellcraftStudyMentorHere());
+}
+// Decision 57 (variant B): free study with a present lesson mentor of the
+// original curriculum. Only the entry is shown here; the workshop host checks
+// scene, mentor, order, costs and save again.
+function spellcraftStudyMentorHere(){
+ if(!S.scene||S.scene.loc!==S.loc||!Array.isArray(S.present))return false;
+ const names=['bann','geist','elementar','natur','verboten'].map(k=>SUBJ[k]?.[1]).filter(Boolean);
+ if(typeof kraftOpen==='function'&&kraftOpen()&&KRAFTSCHULE?.[1])names.push(KRAFTSCHULE[1]);
+ return S.present.some(p=>names.some(n=>p===n||p===n.slice(0,40)||p===n.replace(/^die /,'').split(',')[0]));
+}
+// Original #163 laboratory for a structured attempt, same-origin frame. The
+// seed and model revision come from the saved attempt, never from the view;
+// the presenter only forwards the player's answer and help requests to the
+// native host, which re-checks everything against the save.
+function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId,onClose}){
+ const t=S.spellcraft?.workshop?.attempts?.[launch?.attemptId];
+ if(!t||t.trial!=='arcane-structured-v1'||t.status!=='open'||t.structured?.seed!==t.seed||typeof t.structured.modelRevision!=='string')throw Error('WORKSHOP_STRUCTURED_ATTEMPT');
+ const doc=root.ownerDocument,frame=doc.createElement('iframe');let mounted=null,closed=false;
+ frame.title='Forschungslabor';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+ frame.style.cssText='width:100%;height:min(78vh,900px);border:0;border-radius:8px;background:#1b140e';
+ const status=doc.createElement('p');status.setAttribute('role','status');status.textContent='Das Labor wird vorbereitet …';
+ root.replaceChildren(status,frame);
+ function dispose(){if(closed)return;closed=true;try{mounted?.dispose();}catch(_){}frame.remove();status.remove();onClose();}
+ frame.addEventListener('load',()=>{
+  if(closed)return;
+  const w=frame.contentWindow,d=frame.contentDocument,script=d.createElement('script');
+  script.src=new URL('integration/spellcraft/ports/hosted-arcane-presenter.js',document.baseURI).href;
+  script.onload=()=>{
+   if(closed)return;
+   try{
+    mounted=w.ValcrestHostedArcanePresenter.mount({launch:{attemptId:t.attemptId,taskId:t.taskId,seed:t.seed,modelRevision:t.structured.modelRevision,helpLevel:t.helpLevel},
+     submitAnswer,requestHelp,newId,onClose:()=>{mounted=null;dispose();}});
+    status.textContent='';
+   }catch(_){status.textContent='Labor nicht verfügbar. Bitte Werkstatt neu öffnen.';}
+  };
+  script.onerror=()=>{if(!closed)status.textContent='Labor nicht verfügbar. Bitte Werkstatt neu öffnen.';};
+  d.head.append(script);
+ },{once:true});
+ frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;
+ return Object.freeze({dispose});
+}
+let spellcraftResearchOpening=false;
+async function spellcraftOpenResearchWorkshop(){
+ if(spellcraftResearchOpening||!spellcraftResearchEntryAvailable()||$('#modal').classList.contains('on'))return;
+ const slot=U.slot,run=S.persist.run_id,scene=S.scene,loc=S.loc;
+ const current=()=>spellcraftResearchEntryAvailable()&&U.slot===slot&&S.persist.run_id===run&&S.loc===loc&&S.scene===scene;
+ spellcraftResearchOpening=true;
+ try{
+  const runtime=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
+  const api=await spellcraftInstallWorkshopHost({enabled:true,mode:typeof runtime.createNativeResearchWorkshop==='function'?'native-research':'native-reference'});
+  const {mountWorkshopSelection}=await import(new URL('integration/spellcraft/ports/views.mjs',document.baseURI).href);
+  if(!current()||$('#modal').classList.contains('on'))return;
+  const initial=api.listResearch();
+  if(initial.runId!==run||initial.saveRevision!==S.persist.revision)throw Error('WORKSHOP_CONTEXT');
+  modal('<h2>Forschungswerkstatt</h2><div id="vc-native-research-workshop"></div>');
+  const root=document.getElementById('vc-native-research-workshop'),shell=$('#modal'),box=$('#mbox');
+  if(!root||!shell.classList.contains('on')||!box.contains(root))throw Error('WORKSHOP_MODAL');
+  let observer,panel,disposed=false;
+  const active=()=>!disposed&&current()&&shell.classList.contains('on')&&box.contains(root);
+  const close=()=>{if(disposed)return;disposed=true;observer?.disconnect();panel?.dispose();if(shell.classList.contains('on')&&box.contains(root)){closeModal();render();}};
+  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,mountStructured:spellcraftMountHostedArcane,
+   revision:()=>{if(!active())throw Error('WORKSHOP_CONTEXT');return S.persist.revision;}});
+  observer=new MutationObserver(()=>{if(!active()){observer.disconnect();panel.dispose();disposed=true;}});
+  observer.observe(shell,{attributes:true,attributeFilter:['class']});observer.observe(box,{childList:true});
+ }catch(e){if(current())toast('Forschungswerkstatt derzeit nicht verfügbar.');}
+ finally{spellcraftResearchOpening=false;}
+}
 const PH=hr=>hr>=6&&hr<11?0:hr>=11&&hr<17?1:hr>=17&&hr<22?2:3;
 const clock=()=>{const m=Math.round(S.min??420)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const DPOS={hain:[102,92],kronhuegel:[316,95],arkanum:[541,100],gildenring:[313,240],messing:[534,245],hafen:[527,372],gosse:[120,368],tiefe:[320,372],steinbezirk:[118,228],tempel:[428,168]};
@@ -54,7 +197,7 @@ function rc11GardenTick(mins){
   it.rc11Garden={...old,stored:next.stored,progress:next.progress,...(next.produced?{harvestSupply:rc.gardenHarvest(supply)}:{})};
  }
 }
-function advMin(mins){const h=H();mins=Math.max(0,Math.round(mins));if(!mins)return;const mm=maxMana();const rc=globalThis.VC_RC11;const star=!S.combat&&rc?.activeArmor(S.inv.items,'C03');const night=star?rc.c03NightMana(S.min??420,mins,S.rc11C03NightCarry):{gain:0,carry:0};S.rc11C03NightCarry=night.carry;rc11GardenTick(mins);
+function advMin(mins){const h=H();mins=Math.max(0,Math.round(mins));if(!mins)return;spellcraftAdvancePreflight();const mm=maxMana();const rc=globalThis.VC_RC11;const star=!S.combat&&rc?.activeArmor(S.inv.items,'C03');const night=star?rc.c03NightMana(S.min??420,mins,S.rc11C03NightCarry):{gain:0,carry:0};S.rc11C03NightCarry=night.carry;rc11GardenTick(mins);
  S.min=(S.min??420)+mins;while(S.min>=1440){S.min-=1440;S.day++;S.wanted=Math.max(0,(S.wanted||0)-3-(S.hero?M().wantedDecay:0));rollShops();S.boni=(S.boni||[]).filter(b=>b.d!=='tag')}S.time=PH(Math.floor(S.min/60));
  S.awake=(S.awake||0)+mins/60;talTick(mins);h.exh=S.awake>18?clamp(Math.floor((S.awake-18)/4)+1,0,6):0;
  if(h.mana<mm){S.manaAcc=(S.manaAcc||0)+mins*mm/720;const g=Math.floor(S.manaAcc);if(g){S.manaAcc-=g;h.mana=Math.min(mm,h.mana+g)}}else S.manaAcc=0;if(night.gain)h.mana=Math.min(mm,h.mana+night.gain);if(S.rc11Narrative)rc11TimeTick()}
@@ -191,8 +334,10 @@ function parley(){const c=C();if(c.parleyR&&c.parleyR>=c.round){clog('Sie hören
 function surrender(){const c=C(),h=H();if(!c||U.busy)return;const lost=Math.floor(h.cu*.3);h.cu-=lost;const names=alive().map(e=>e.name).join(', ');gCombat2Remember(S.combat);krEnd(S.combat);shEnd(S.combat);S.combat=null;S.log.push({who:'sys',text:`Du ergibst dich. ${fm(lost)} verloren.`});save();dm({kind:'surrender',combatFinale:gCombat2Finale(c),text:`${names}; abgenommen: ${fm(lost)}`})}
 const INJ={rippe:['Gebrochene Rippe',{ac:-1,check:{Athletik:-2}},4],arm:['Verstauchter Arm',{wdmg:-1,check:{Fingerfertigkeit:-2}},3],kopf:['Gehirnerschütterung',{init:-2,check:{Wahrnehmung:-2,'Arkanes Wissen':-1}},3],bein:['Verletztes Bein',{init:-1,check:{Akrobatik:-2,Heimlichkeit:-1}},4],schnitt:['Tiefe Schnittwunde',{hp:-4},2],brand:['Verbrennungen',{hp:-3,check:{Auftreten:-1}},3]};
 const SCARS=['Narbe über der Braue','Gezackte Narbe am Unterarm','Brandmal an der Schulter','Narbe quer über der Wange','Zerfurchte Narbe an der Seite','Fehlender Fingerknöchel','Bissnarbe am Handgelenk'];
-function maybeInjure(p){const h=H();if(U.sim||Math.random()>p)return;h.inj=h.inj||[];const free=Object.keys(INJ).filter(k=>!h.inj.some(x=>x.k===k));if(!free.length)return;const k=pick(free);h.inj.push({k,d:INJ[k][2]});const t=`Verletzung: ${INJ[k][0]} (etwa ${INJ[k][2]} Tage; heilt beim Schlafen, im Kirchenbezirk sofort)`;if(S.combat)clog('⚕ '+t);else S.log.push({who:'sys',text:t});toast(INJ[k][0])}
-function injTick(){const h=H();if(!h.inj||!h.inj.length)return;const keep=[];const med=1+rnd(20)+md(h.st.WEI)+(M().checks.Medizin||0)>=13;for(const x of h.inj){x.d-=med?2:1;if(x.d>0){keep.push(x);continue}let t=INJ[x.k][0]+' ist verheilt.';if(Math.random()<.35){h.scars=h.scars||[];const sc=pick(SCARS.filter(z=>!h.scars.includes(z)))||SCARS[0];h.scars.push(sc);t+=' Zurück bleibt: '+sc+' (Einschüchtern +1).'}S.log.push({who:'sys',text:t})}h.inj=keep}
+function maybeInjure(p){const h=H();if(U.sim||Math.random()>p)return;h.inj=h.inj||[];const free=Object.keys(INJ).filter(k=>!h.inj.some(x=>x.k===k));if(!free.length)return;const k=pick(free);spellcraftInjuryAdd({k,d:INJ[k][2]});const t=`Verletzung: ${INJ[k][0]} (etwa ${INJ[k][2]} Tage; heilt beim Schlafen, im Kirchenbezirk sofort)`;if(S.combat)clog('⚕ '+t);else S.log.push({who:'sys',text:t});toast(INJ[k][0])}
+function injTick(){const h=H();if(!h.inj||!h.inj.length)return;spellcraftAdvancePreflight();const keep=[];const med=1+rnd(20)+md(h.st.WEI)+(M().checks.Medizin||0)>=13,days=med?2:1;
+ const meta=spellcraftArenaInstalled()&&S.spellcraft.worldHealth!==undefined?spellcraftWorldHealthStage('injury-tick',{inj:h.inj.map(x=>({...x,d:x.d-days})).filter(x=>x.d>0)},{days}):undefined;
+ for(const x of h.inj){x.d-=days;if(x.d>0){keep.push(x);continue}let t=INJ[x.k][0]+' ist verheilt.';if(Math.random()<.35){h.scars=h.scars||[];const sc=pick(SCARS.filter(z=>!h.scars.includes(z)))||SCARS[0];h.scars.push(sc);t+=' Zurück bleibt: '+sc+' (Einschüchtern +1).'}S.log.push({who:'sys',text:t})}h.inj=keep;spellcraftWorldHealthCommit(meta)}
 const TREAT=()=>200*(H().inj||[]).length*(1+Math.floor(H().level/5));
 
 /* ============ Vertiefung: Wirtschaft ============ */
@@ -592,12 +737,12 @@ function bossAct(e){const B=BOSSDEF[e.boss];if(!B)return false;const c=C(),L=e.L
 function fruitBtn(){const h=H(),c=C();if(!h.fruit||!FRUITS[h.fruit])return'';const F=FRUITS[h.fruit];return`<button class="sm" style="border-color:#ffd28a" data-a="fruitUse" ${c.fruitUsed?'disabled':''} title="${esc(F[4])}">✦ ${F[3]}${c.fruitUsed?' (genutzt)':''}</button>`}
 function fruitUse(){const h=H(),c=C(),k=h.fruit,F=FRUITS[k];if(!F||c.fruitUsed)return false;c.fruitUsed=1;const t=target(),L=h.level,src=F[3];clog(`✦ ${src}! Die Kraft der ${F[0]} bricht aus dir hervor.`);
  if(k==='sturm')for(const e of alive())hitEnemy(e,dice(3,8)+L,'blitz',{src});
- if(k==='glut'){if(t)hitEnemy(t,dice(4,8)+L,'feuer',{src});for(const e of alive())e.cond.burning=Math.max(e.cond.burning||0,2)}
- if(k==='eis')for(const e of alive())if(e.tier!=='boss'||Math.random()<.5){e.cond.frozen=1;clog(e.name+' gefriert.')}
+ if(k==='glut'){if(t)hitEnemy(t,dice(4,8)+L,'feuer',{src});for(const e of alive())spellcraftEnemyWrite(e,"burning",'max',2)}
+ if(k==='eis')for(const e of alive())if(e.tier!=='boss'||Math.random()<.5){if(enemyApplyControlAware(e,'frozen',1))clog(e.name+' gefriert.');else clog(e.name+': Kontrollschutz')}
  if(k==='schatten'){c.decoy=(c.decoy||0)+2;clog('Zwei Schattenbilder von dir flackern auf.')}
- if(k==='schleim')for(const e of alive()){hitEnemy(e,dice(3,6)+Math.floor(L/2),'natur',{src,cond:'poisoned'});if(e.hp>0)e.cond.slowed=2}
- if(k==='eisen'){const n=dice(6,6)+L;c.shield+=n;clog(`Stahl überzieht deine Haut: Schild ${n}.`)}
- if(k==='blut'){c.buff={dmg:4,ac:0,r:3};for(const e of alive())if(e.tier==='normal')e.cond.feared=3}
+ if(k==='schleim')for(const e of alive()){hitEnemy(e,dice(3,6)+Math.floor(L/2),'natur',{src,cond:'poisoned'});if(e.hp>0)spellcraftEnemyWrite(e,"slowed",'set',2)}
+ if(k==='eisen'){const n=dice(6,6)+L;spellcraftShieldAdd(c,n);clog(`Stahl überzieht deine Haut: Schild ${n}.`)}
+ if(k==='blut'){c.buff={dmg:4,ac:0,r:3};for(const e of alive())if(e.tier==='normal')spellcraftEnemyWrite(e,"feared",'set',3)}
  return true}
 function fruitModal(){const it=S.inv.items.find(i=>i.uid===U.fruitPend);if(!it)return'';const k=IT[it.def].use.fruit,F=FRUITS[k],h=H();
  return`<h2>${F[0]}</h2><p>Eine Abgrundfrucht. Sie wächst nur, wo die Leere die Welt berührt, und schmeckt nach Asche und Sternen. Wer sie isst, bekommt eine Kraft – und, so heißt es, der Schläfer kennt danach seinen Namen.</p><p class="small"><b>Kraft:</b> ${esc(F[3])} – ${esc(F[4])} (einmal pro Kampf)<br><b>Dauerhaft:</b> ${Object.entries(F[2]).map(([a,b])=>a==='elPct'?Object.entries(b).map(([e,v])=>EL[e][0]+' +'+v+' %').join(', '):{init:'Initiative',ac:'RK',dodge:'Ausweichen %',regen:'Regeneration',thorns:'Dornen',hp:'max. LP',wdmg:'Waffenschaden'}[a]+' +'+b).join(', ')}<br><b>Preis:</b> Korruption +5. Man kann im ganzen Leben nur eine einzige Abgrundfrucht essen.</p>${h.fruit?`<p class="small" style="color:var(--blood)">Du hast bereits die ${FRUITS[h.fruit][0]} gegessen. Eine zweite würde dich zerreißen.</p><button class="ghost" data-a="close">Schließen</button>`:`<div class="row"><button class="pri" data-a="fruitEat">Essen</button><button class="ghost" data-a="close">Lieber nicht</button></div>`}`}

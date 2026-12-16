@@ -1,0 +1,57 @@
+PASS Hex radius 1
+PASS Hex radius 2
+PASS Hex radius 3
+PASS Hex radius 4
+PASS Hex radius 5
+PASS rune quality 1
+PASS rune quality 2
+PASS rune quality 3
+PASS rune quality 4
+PASS rune quality 5
+PASS approved spells
+PASS fusion
+PASS master rune
+PASS seal equal blocked
+PASS seal higher
+PASS curse 4
+PASS curse 5
+PASS illusion
+PASS trap
+PASS repair materials
+PASS repair cap
+PASS command cooldown
+PASS cataclym
+PASS wave
+PASS gear
+PASS lever
+PASS thermal
+PASS density
+PASS chem
+PASS rc
+PASS electric
+PASS plant
+PASS nexus
+PASS nexus broken
+PASS optics solution exists
+35 tests passed
+PASS 31 orthogonale Kanten
+PASS Leeres Netz
+PASS Reihenschaltung
+PASS Spannungsteiler
+PASS Leistungsbilanz
+PASS Parallelschaltung
+PASS Quellenüberlast
+PASS Rückkopplung
+PASS Offener Schalter
+PASS Unterbrechung messen
+PASS Schwebendes Netz
+PASS Schwebender Widerstand stromlos
+PASS Ungültige Kante
+PASS Ungültiges Bauteil
+PASS Ungültige Spannung
+PASS Aufgabe 1 lösbar
+PASS Aufgabe 2 lösbar
+PASS Aufgabe 3 lösbar
+PASS Null Volt
+PASS Kirchhoff/Brückennetz
+20 Tests bestanden
