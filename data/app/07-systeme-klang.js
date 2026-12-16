@@ -1224,9 +1224,8 @@ const AMBM={kronhuegel:[[196,247,294,392],5200,'triangle'],arkanum:[[220,277,330
 const TRACKS={battle:['Battlemage','audio/battlemage.mp3'],boss:['Battlemage Epic','audio/battlemage_epic.mp3'],schule:['Novizen-Ambient',[['Way of the Novice','audio/way_of_the_novice.mp3'],['Halls of Ancient Knowledge','audio/halls_of_ancient_knowledge.mp3']]],knappe:['Knappen-Ambient',[['Oath of the Squire','audio/oath_of_the_squire.mp3'],['Where the River Flows','audio/where_the_river_flows.mp3']]],
  romNovize:['Burning Desire','audio/burning_desire.mp3'],verfNovize:['Seduction of the Flame','audio/seduction_of_the_flame.mp3'],
  gosse:['A Stolen Tomorrow','audio/a_stolen_tomorrow.mp3'],kampfGosse:['The Streets Fight Back','audio/the_streets_fight_back.mp3'],bossGosse:['No Mercy for the Crown','audio/no_mercy_for_the_crown.mp3'],romGosse:['A Moment the World Cannot Steal','audio/a_moment_the_world_cannot_steal.mp3'],verfGosse:['A Thief’s Dirty Little Secret','audio/a_thiefs_dirty_little_secret.mp3'],
- kampfKnappe:['The Weight of Steel','audio/the_weight_of_steel.mp3'],bossKnappe:['And Still We Stand','audio/and_still_we_stand.mp3'],romKnappe:['For you I would break my Oath','audio/for_you_i_would_break_my_oath.mp3']};
-/* Knappe ohne 'verf': Das Verführungslied fehlt noch, bis dahin läuft dort sein Ambient weiter. */
-const MUSIK={novize:{kampf:'battle',boss:'boss',rom:'romNovize',verf:'verfNovize'},gosse:{kampf:'kampfGosse',boss:'bossGosse',rom:'romGosse',verf:'verfGosse'},knappe:{kampf:'kampfKnappe',boss:'bossKnappe',rom:'romKnappe'}};
+ kampfKnappe:['The Weight of Steel','audio/the_weight_of_steel.mp3'],bossKnappe:['And Still We Stand','audio/and_still_we_stand.mp3'],romKnappe:['For you I would break my Oath','audio/for_you_i_would_break_my_oath.mp3'],verfKnappe:['Forbidden Intimacy','audio/forbidden_intimacy.mp3']};
+const MUSIK={novize:{kampf:'battle',boss:'boss',rom:'romNovize',verf:'verfNovize'},gosse:{kampf:'kampfGosse',boss:'bossGosse',rom:'romGosse',verf:'verfGosse'},knappe:{kampf:'kampfKnappe',boss:'bossKnappe',rom:'romKnappe',verf:'verfKnappe'}};
 const musik=()=>S&&S.hero&&MUSIK[S.hero.origin]||{};
 const isFightTrk=k=>Object.values(MUSIK).some(m=>m.kampf===k||m.boss===k);
 /* Stimmung außerhalb des Kampfes: 'verf' (nur 18+), 'rom' oder null. Sind Minderjährige in der Szene, immer null.
