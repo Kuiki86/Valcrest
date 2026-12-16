@@ -36,11 +36,11 @@ const strengthening=require(path.join(engine,'strengthening_engine')),sc=require
 const boosts=Object.fromEntries(catalog.spellSnapshot().entries.filter(e=>e.kind==='fusion'&&e.draft?.profile.operations[0].capabilityId==='strengthening_engine'&&e.draft.profile.operations[0].operationId!=='grip')
  .map(e=>[e.id,e.draft.profile.operations[0].operationId]).sort());
 // Family 3 (decision 63): Segen der Vitalität (core 019) and Lebensbastion.
-// Standfestigkeit, Segen des Lichts and Gemeinschaft des Lebens need host
-// events the native combat does not define (stun/push resistance, undead
-// contact, partners) and stay out.
+// Decision 64 adds Standhaftigkeit and Segen des Lichts (host meaning of the
+// modifier magnitudes in data/app/04-kampf.js). Gemeinschaft des Lebens needs
+// partners the native combat does not have and stays out.
 const vitalityEngine=require(path.join(engine,'vitality_engine'));
-const vitalityFusions={'pair:019:arkanschild':'bastion'};
+const vitalityFusions={'pair:019:arkanschild':'bastion','pair:019:heiligeslicht':'light','pair:019:steinhaut':'steadfast'};
 for(const [id,effect] of Object.entries(vitalityFusions))if(catalog.operation(id)?.effect!==effect)throw Error('VITALITY_FUSION_DRIFT:'+id);
 const vitality={core:vitalityEngine.CORE,coreMana:sc.inspect(vitalityEngine.CORE).mana,
  rules:[1,2,3,4,5].map(r=>{const x=vitalityEngine.rules(r);return {bonus:x.bonus,duration:x.duration};}),fusions:vitalityFusions,bastionDivisor:1/vitalityEngine.bastionBudget(1)};
