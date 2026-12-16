@@ -96,3 +96,7 @@ test('decision 71: Schleier in the story is a stealth bonus of +rank that ends w
  s.combat=null;h.coreXp['001']=0;A.equal(g.spellcraftStoryCast('D','','veil'),null,'veil from rank II');
  const d=g.spellcraftStoryCast('D','','double');A.ok(d.text.includes('Ein Doppelgänger des Helden'));
 });
+test('decision 72: Zeitstasis is a narrative cast outside combat (decision 69)',()=>{
+ const {g,h}=setup({Z:fusionEntry('pair:zeitriss:zeitschleife','stasis')});
+ A.deepEqual(g.spellcraftStorySpells().map(([k])=>k),['Z']);const r=g.spellcraftStoryCast('Z');A.equal(r.kind,'free');A.ok(r.text.includes('Zeitstasis: ein Gegner setzt aus')&&r.text.includes('nur erzählerisch'));A.ok(h.mana<99);
+});

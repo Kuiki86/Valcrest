@@ -202,3 +202,15 @@ test('decision 70: Imperativer Impuls from the lessons + Loa-Fluch yields Schrec
  await host.execute(cmd(s,'rediscover','D-c'));
  A.equal(s.spellcraft.personal['D-c'].family,'commandFusion');A.equal(s.spellcraft.personal['D-c'].effectId,'pair:018:loafluch');
 });
+
+test('decision 72: Zeitriss + Zeitschleife yield Zeitstasis (stasis family)',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.elementar[1]];s.hero.cores=['zeitriss','zeitschleife'];s.spellcraft.personal={};
+ await host.execute(cmd(s,'create','D-z',{draft:{kind:'fusion',title:'Stillstand',intent:'Die Zeit hält an.'}}));
+ await answerAll(s,host,'D-z',{primarySchoolId:'school:chrono',coreRoles:'cores:zeitriss.zeitschleife'});
+ await host.execute(cmd(s,'classify','D-z'));await host.execute(cmd(s,'startResearch','D-z'));
+ await researchAll(s,workshop,'D-z');await host.execute(cmd(s,'researchComplete','D-z'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:zeitriss:zeitschleife').name});
+ await host.execute(cmd(s,'rediscover','D-z'));
+ A.equal(s.spellcraft.personal['D-z'].family,'stasis');A.equal(s.spellcraft.personal['D-z'].effectId,'pair:zeitriss:zeitschleife');
+});
