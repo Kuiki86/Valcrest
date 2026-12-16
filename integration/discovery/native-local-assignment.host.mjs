@@ -29,7 +29,7 @@ A.equal(runtime.researchSourceCommit,sourceCommit);
 const models=[require(path.join(root,'integration/arcane-research/core/arcana/model')),require(path.join(root,'integration/arcane-research/core/mechanica/model')),require(path.join(root,'integration/arcane-research/core/labs/core'))];
 for(const n of ['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'])require(path.join(root,'integration/arcane-research/core/labs',n));
 const copy=structuredClone;
-function fixture(){
+async function fixture(){
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
  const g=host.load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','SUBJ','saveOriginal:save','flush','loadSave','advMin'],{storage});
  g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=2;
@@ -37,6 +37,9 @@ function fixture(){
  s.hero.mana=40;s.hero.mats.ess_feuer=3;s.hero.mats.ess_frost=3;s.hero.mats.ess_blitz=3;s.hero.mats.teile=6;s.hero.mats.staub=6;
  const runId=s.persist.run_id,ownerId='hero',state={schemaVersion:1,ownerId,id:'study',revision:1,catalogRevision:catalog.revision,stage:'classified',draft:{kind:'core',title:'Studie',intent:'Hextech',primarySchoolId:'hex',schoolKind:'magic'}};
  s.discovery={schemaVersion:1,ownerId,runId,records:[state],receipts:[],proposals:[]};
+ // The original save path normalizes derived bag capacity/columns and
+ // knowledge before any Discovery action. Capture that real baseline.
+ g.saveOriginal();await g.flush();
  const native=g.spellcraftNativeWorkshopPorts(),game={...native.game,save:g.saveOriginal};
  const workshop=runtime.createNativeResearchWorkshop({enabled:true,game,openIsolated:native.openIsolated});
  const researchCatalog=workshop.catalog(),task=researchCatalog.tasks.find(t=>t.id==='ELE-001'),mentorId='npc_magistra-ilvane-sorrel';
@@ -66,7 +69,7 @@ function fixture(){
  return {g,s,game,local,workshop,command,runId,ownerId,researchCatalog,task,evidenceCalls:()=>evidenceCalls};
 }
 test('real local Discovery start commits exactly one assignment; native original workshop consumes it and persists completion',async()=>{
- const f=fixture(),{g,s,local,workshop,command,runId,ownerId}=f;
+ const f=await fixture(),{g,s,local,workshop,command,runId,ownerId}=f;
  const before=copy(s),start=await local.execute('local-test',command);
  A.equal(start.replayed,false);A.equal(s.persist.revision,before.persist.revision+1);A.equal(s.persist.ledger.length,before.persist.ledger.length+1);
  A.deepEqual(s.hero,before.hero);A.deepEqual(s.inv,before.inv);
@@ -91,7 +94,7 @@ test('real local Discovery start commits exactly one assignment; native original
  A.equal(restored.spellcraft.workshop.attempts[opened.attemptId].status,'completed');
 });
 test('local Discovery rejects public dispatch, injected client plan and stale native run without touching the save',async()=>{
- const f=fixture(),before=copy(f.s);
+ const f=await fixture(),before=copy(f.s);
  await A.rejects(f.local.execute('local-test',{...f.command,type:'queueProposal'}),/LOCAL_DISCOVERY_ACTION_DISABLED/);
  await A.rejects(f.local.execute('local-test',{...f.command,assignment:{verified:true}}),/COMMAND_FIELDS/);
  await A.rejects(f.local.execute('local-test',{...f.command,expectedRunId:'other-run'}),/LOCAL_NATIVE_CONTEXT/);

@@ -14,3 +14,5 @@ Initial reciprocal CI 49725722441 passed the 580 Discovery tests, Spellcraft eng
 
 ## Presentation compatibility
 The existing Liber Inventorum now delegates navigation to Spellcraft's original `spellcraftOpenResearchWorkshop` if its actual native entry gate is available, closing its own modal first. Explicit native host mode never falls back to the historical scalar presenter when the native workshop is blocked. The native workshop rechecks the run, slot, scene, stored assignment and installation; no client-supplied task, seed, cost or grant is transmitted by the navigation. The old scalar fixture remains available only for legacy hosts. This is presentation routing, not activation of Discovery's private workflow or external gateway.
+
+The second test run (49726448227) reached the real native commit and detected the initial save's normal derived inventory fields (capacity/columns). The fixture now performs its original save/flush before capturing the baseline. Unchanged hero and inventory are still asserted in full, rather than ignoring arbitrary differences. No production inventory or save behaviour was changed.
