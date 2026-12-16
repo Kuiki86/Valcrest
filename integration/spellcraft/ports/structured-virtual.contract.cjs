@@ -25,7 +25,8 @@ const install=s=>({verified:true,ownerId:'hero',runId:'run',epoch:0,catalogRevis
 test('approved #163 source covers models, lessons, curriculum, lab page and every lab script',()=>{
  const pin=require('./arcane-source-pin.cjs'),paths=pin.approvedPaths(root),b='integration/arcane-research/core/';
  for(const p of ['arcana','mechanica','labs','scene-data','core-reference.js','curriculum.js','index.html','labs/presenter.js','labs/interactive.js','labs/deep/attach.js'])A.ok(paths.includes(b+p),p);
- A.ok(!paths.some(p=>p.startsWith(b+'visuals')||p.startsWith(b+'host')));
+ // Executed lab scripts stay pinned even under visuals/; images and #163 host adapters do not.
+ A.ok(!paths.some(p=>p.startsWith(b+'host')));A.deepEqual(paths.filter(p=>p.startsWith(b+'visuals')).sort(),[b+'visuals/manifest.js',b+'visuals/runtime.js']);
  // A changed model file must be rejected against the pin.
  const f=path.join(root,b,'labs/thermica.js'),src=require('node:fs').readFileSync(f,'utf8');
  try{require('node:fs').writeFileSync(f,src+'\n// drift\n');A.throws(()=>pin.assertApprovedSource(root,sourceCommit));}finally{require('node:fs').writeFileSync(f,src);}
