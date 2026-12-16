@@ -735,6 +735,8 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'castOut':{const sp=S.spells.find(x=>x.id===ds.id);const hw=($('#castHow')||{}).value||'';if(!sp)return;const how=hw.trim()?`Ich wirke ${sp.name}: ${hw.trim()}`:'';closeModal();castOutside(sp,how);return}
  case 'medit':{const h=H();if(h.origin!=='novize'||S.loc!=='arkanum'||(S.flags.medit||0)>=2)return;S.flags.medit=(S.flags.medit||0)+1;h.mana=maxMana();S.manaAcc=0;advMin(30);toast('Die Manaquelle füllt dich auf: Mana voll ('+(2-S.flags.medit)+'× heute übrig)');break}
  case 'lessonPick':modal(lessonModal());return;
+ case 'profPick':modal(profModal());return;
+ case 'profLesson':profLesson(ds.v);return;
  case 'codex':sfx('page');modal(codexModal());return;
  case 'ctab':U.ctab=ds.v;modal(codexModal());return;
  case 'board':sfx('page');modal(boardModal());return;

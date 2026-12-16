@@ -17,3 +17,41 @@ test('each subject teaches its cores from the simplest upwards',()=>{
   A.deepEqual(mana,[...mana].sort((a,b)=>a-b),key+' simplest first');
  }
 });
+// Decision 58 (author, 16.12.2026 09:35): extra lessons with the professors
+// from academy reputation 35; schools and teachers from the research design
+// (decision 46); cores of a school simplest first. Chronomantie and
+// Kraftwirken keep their own access.
+const design=require('./research-index').designSnapshot(),c=require('./catalog');
+const teacherSubject={'npc_magistra-ilvane-sorrel':'elementar','npc_magister-corvin-hale':'bann','npc_meisterin-liora-vane':'geist','npc_alt-druide-hesper-moos':'natur','npc_magister-varek-dunmoor':'verboten'};
+function game(){
+ const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','canProfLesson','profLessonReward','profModal','SUBJ','CORES','H'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
+ g.newGame({name:'Test',gender:'w',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
+ return g;
+}
+test('professor table is exactly the research design with native cores simplest first',()=>{
+ const g=game(),names=new Map(c.snapshot().schools.map(s=>[s.id,s.name])),expected={};
+ for(const s of design.schools){
+  const subj=teacherSubject[s.leadMentorId];if(!subj)continue;
+  const cores=s.sourceBoundEffects.filter(x=>g.CORES[x]&&!g.CORES[x].fus).map((x,i)=>[x,i]).sort((a,b)=>g.CORES[a[0]].m-g.CORES[b[0]].m||a[1]-b[1]).map(x=>x[0]);
+  if(cores.length)expected[s.schoolId]=[names.get(s.schoolId),subj,cores];
+ }
+ A.deepEqual(JSON.parse(JSON.stringify(g.PROF_SCHOOLS)),expected);
+ A.equal(g.PROF_SCHOOLS.runen[1],'bann');A.equal(g.SUBJ.bann[1],'Magister Corvin Hale');
+ A.equal(Object.hasOwn(g.PROF_SCHOOLS,'chrono')||Object.hasOwn(g.PROF_SCHOOLS,'kraft'),false);
+});
+test('access from academy reputation 35 at the Arkanum during lesson hours, any origin',()=>{
+ const g=game(),s=g.S();s.loc='arkanum';s.min=600;s.combat=null;s.flags.lessons=0;
+ A.equal(g.PROF_REP,35);
+ s.rep.Akademie=34;A.equal(g.canProfLesson(),false);
+ s.rep.Akademie=35;A.equal(g.canProfLesson(),true);
+ s.flags.lessons=2;A.equal(g.canProfLesson(),false);s.flags.lessons=0;
+ s.loc='hafen';A.equal(g.canProfLesson(),false);s.loc='arkanum';
+ s.min=1100;A.equal(g.canProfLesson(),false);
+ A.ok(g.profModal().includes('Runenmagie'));
+});
+test('a breakthrough teaches the simplest unknown core of the school',()=>{
+ const g=game(),h=g.H();h.cores=h.cores.filter(x=>!['fluchnadel','loafluch'].includes(x));
+ g.profLessonReward('voodoo');A.ok(h.cores.includes('fluchnadel')&&!h.cores.includes('loafluch'));
+ g.profLessonReward('voodoo');A.ok(h.cores.includes('loafluch'));
+ const xp=h.xp;g.profLessonReward('voodoo');A.ok(h.xp>xp,'fallback when all cores are known');
+});
