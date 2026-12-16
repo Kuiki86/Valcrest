@@ -683,7 +683,7 @@ function dmNarrativeOnlyTurn(a){
  return ['combatEnd','fled','duel','parley','surrender','survived'].includes(a?.kind)
   ||(a?.kind==='wake'&&!!a.combatFinale)
 }
-function buildPrompt(a){const narrativeOnly=dmNarrativeOnlyTurn(a);return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+(narrativeOnly?'':ordDM()),a)+srtDM()+locDM(a)+dmHomeChestContext(a)+dmWorldChestContext(a)+inputDM(a)+sleepDM(a)+vioDM(a)+geoLocationDM(a)+gCombat2NarrativeDM(a)+(narrativeOnly?'':rc11SceneArtifactDM(a)+rc11ContextDM()+rc11ResonanceDM())}
+function buildPrompt(a){const narrativeOnly=dmNarrativeOnlyTurn(a);return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+(narrativeOnly?'':ordDM()),a)+srtDM()+locDM(a)+dmHomeChestContext(a)+dmWorldChestContext(a)+(typeof spellcraftStoryFormDM==='function'?spellcraftStoryFormDM():'')+inputDM(a)+sleepDM(a)+vioDM(a)+geoLocationDM(a)+gCombat2NarrativeDM(a)+(narrativeOnly?'':rc11SceneArtifactDM(a)+rc11ContextDM()+rc11ResonanceDM())}
 // Kurze Erinnerung ganz am Ende des Prompts, nach allen Regelblöcken (Community-Erfahrung: wirkt dort am stärksten gegen Handeln für den Spieler).
 var DM_ROLE_END='\nERINNERUNG: Was der Held tut, sagt und entscheidet, bestimmt allein der Spieler. Erzähle nur, was daraus folgt und was andere tun.';
 function buildPrompt0(a){return dmLangBlock(dmTop(buildPromptCore(a)))}
@@ -721,6 +721,7 @@ function buildPromptCore(a){const h=H(),o=O(),dist=DIST[S.loc];
   case 'gift':act=`Der Held schenkt ${tk||'der Figur'} ${a.text}. Die Reaktion ist vom Spiel festgelegt: ${a.reac}. Erzähle sie in der Stimme der Figur; die Beziehung ist schon angepasst (rel für diese Figur 0 lassen).`;break;
   case 'survived':act=`Der Held ging im Kampf zu Boden, überlebte aber knapp (bewusstlos, ausgeraubt: ${a.text}). Erzähle, wie und wo er wieder zu sich kommt.`;break;
   case 'work':act=`${a.text} Erzähle eine kurze Alltagsszene bei dieser Arbeit: Kundschaft, Kollegen, Lehrmeister, Gerüchte, vielleicht ein Haken für ein Abenteuer. Vergib kein zusätzliches Geld (geld leer).`;break;
+  case 'spellcraftStory':act=`${a.text} Erzähle, was der Zauber in der Szene zeigt, und biete danach Optionen an.`;break;
   case 'reveal':act=`Der Held wirkt einen Enthüllungszauber. Ergebnis (vom Spiel festgelegt): ${a.text} Erzähle, was der Zauber zeigt. Bei Erfolg: enthülle, was die Verschleierung verborgen hat. Gab es keine bekannte Verschleierung, darfst du höchstens etwas Kleines zeigen, dessen Stufe ${a.rank} nicht übersteigt, oder nichts.`;break;
   case 'wake':act=`Der Held hat geschlafen und erwacht am Morgen von Tag ${S.day} in ${DIST[S.loc].n}. Beginne einen neuen Tag, greife offene Fäden auf.${a.text?' '+a.text:''}`;break;
  }

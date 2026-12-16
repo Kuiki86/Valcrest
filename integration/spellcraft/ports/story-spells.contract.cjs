@@ -1,0 +1,76 @@
+'use strict';
+// Decision 68: Spellcraft outside combat in the real game code. Story insights
+// go to the DM with a fixed spoiler limit; Arkane Analyse is resolved by the
+// game (curses never shown); Gestaltwandlung in the story with world minutes,
+// check bonuses and blocked actions; a story form continues into combat.
+// Usage: node --test story-spells.contract.cjs   (repository root as cwd)
+const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
+const root=path.resolve(__dirname,'../../..'),host=require(path.join(root,'tests/helpers/host.cjs'));
+const fusion=require('../valcrest_spellcraft_work/fusion_engine'),sc=require('../valcrest_spellcraft_work/spellcraft'),transformation=require('../valcrest_spellcraft_work/transformation_engine');
+const names=['newGame','H','C','IT','CURSES','buildPrompt','chkBonus','rc11EffectiveStat','castOutside','startCombat','advMin',
+ 'spellcraftStoryCast','spellcraftStorySpells','spellcraftStoryFormDM','spellcraftStorySettle','spellcraftFormBlocks','spellcraftPersonalSpells','SPELLCRAFT_STORY_GUARD'];
+const personal=(effectId,family,rank=1)=>({schemaVersion:1,source:'lesson',experimental:false,effectId,name:'Test '+effectId,family,rank});
+const fusionEntry=(effectId,family,rank=1)=>({schemaVersion:1,experimental:true,effectId,name:'Test '+effectId,family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
+function setup(entries={},xp={}){
+ const g=host.load(names);g.newGame({name:'Test',gender:'w',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
+ const s=g.S(),h=g.H();s.combat=null;s.min=600;s.spellcraft={revision:0,personal:entries};h.mana=99;h.coreXp=xp;return {g,s,h};
+}
+test('the cast menu lists the story spells and, since decision 69, the combat families as narrative casts',()=>{
+ const {g}=setup({I:fusionEntry('pair:ERK-01:heiligeslicht','insight'),S:fusionEntry('pair:009:ERK-01','insight'),A:personal('ERK-01','analysis'),T:personal('ERK-03','tracking'),F:personal('G-023','transformation'),
+  X:personal('ERK-02','sensor'),B:fusionEntry('pair:arkanschild:funke','elementShield'),V:personal('019','vitality')});
+ A.deepEqual(g.spellcraftStorySpells().map(([k])=>k).sort(),['A','B','F','I','S','T','V','X']);
+});
+test('decision 69: combat families cast narratively like a native spell: cost, DM narrates, no game values',()=>{
+ const {g,h,s}=setup({B:fusionEntry('pair:arkanschild:funke','elementShield'),V:personal('019','vitality')},{'019':75});
+ const r=g.spellcraftStoryCast('B','Ich wirke Test: vor die Tür');A.equal(h.mana,99-fusion.quote('pair:arkanschild:funke',50,1,{master:false}));
+ A.equal(r.kind,'free');A.deepEqual(r._sbr,{kind:'cast',resource:'mana',cost:99-h.mana});A.ok(r.text.includes('nur erzählerisch')&&r.text.includes('Ziehe kein weiteres Mana ab'));
+ A.equal(s.combat,null);A.equal(h.spellcraftVitality,undefined);
+ const m=h.mana,v=g.spellcraftStoryCast('V');A.equal(h.mana,m-sc.inspect('019').mana);A.ok(v.text.includes('Rang III'),'rank from core XP');A.equal(h.spellcraftVitality,undefined,'no blessing outside combat');
+ A.equal(h.coreXp['019'],75,'narrative casts give no core XP, like native casts outside combat');
+ h.mana=0;A.equal(g.spellcraftStoryCast('B'),null);
+});
+test('story insight: paid at the original quote, DM request carries effect, range and the spoiler limit',()=>{
+ const {g,h,s}=setup({I:fusionEntry('pair:ERK-01:heiligeslicht','insight'),L:fusionEntry('pair:ERK-02:natur_heilung','insight',2),R:fusionEntry('pair:ERK-03:natur_heilung','insight')});
+ const r=g.spellcraftStoryCast('I','Ich wirke Test: auf die Truhe');
+ A.equal(h.mana,99-fusion.quote('pair:ERK-01:heiligeslicht',50,1,{master:false}));
+ A.equal(r.kind,'spellcraftStory');A.ok(r.text.startsWith('Ich wirke Test: auf die Truhe'));
+ A.ok(r.text.includes('magische Elemente und Auren')&&r.text.includes('genau ein Ziel direkt vor dem Helden'));
+ A.ok(r.text.includes('SPOILER-GRENZE (verbindlich): '+g.SPELLCRAFT_STORY_GUARD));
+ for(const w of ['Nie künftige Ereignisse','Wendungen','nie verdeckte Flüche','ohne klares Ergebnis'])A.ok(g.SPELLCRAFT_STORY_GUARD.includes(w),w);
+ A.ok(g.spellcraftStoryCast('L').text.includes('höchstens 3 Wesen oder Dinge'),'rank II area: subjects rank+1');
+ A.ok(g.spellcraftStoryCast('R').text.includes('aus der Ferne, genau eine dem Helden bekannte Person'));
+ const prompt=g.buildPrompt(r);A.ok(prompt.includes(r.text),'act reaches the DM');A.ok(prompt.includes('Erzähle, was der Zauber in der Szene zeigt'));
+ s.combat={en:[]};const m=h.mana;A.equal(g.spellcraftStoryCast('I'),null,'not in combat');A.equal(h.mana,m);s.combat=null;
+ h.mana=0;A.equal(g.spellcraftStoryCast('I'),null);A.equal(h.mana,0,'no mana, no cast');
+});
+test('Sphärenortung: direction only, core XP as for every core',()=>{
+ const {g,h}=setup({T:personal('ERK-03','tracking')});
+ const r=g.spellcraftStoryCast('T','Ich wirke Test: zum Hafen');A.equal(h.mana,99-sc.inspect('ERK-03').mana);A.equal(h.coreXp['ERK-03'],1);
+ A.ok(r.text.includes('grobe Richtung')&&r.text.includes('keine Entfernung und kein Weg')&&!r.text.includes('Reichweite'));
+});
+test('Arkane Analyse: layers by rank, resolved by the game, never a curse',()=>{
+ const {g,h,s}=setup({A:personal('ERK-01','analysis')});const it=s.inv.items[0];it.curse={id:g.CURSES[0][0],known:0};
+ let r=g.spellcraftStoryCast('A','',it.uid);A.equal(r.kind,'analysis');A.equal(r.lines.length,1);A.equal(h.mana,99-sc.inspect('ERK-01').mana);
+ h.coreXp['ERK-01']=150;r=g.spellcraftStoryCast('A','',it.uid);A.equal(r.lines.length,4);
+ const all=r.lines.join(' ');A.ok(!all.includes(g.CURSES[0][1])&&!/Fluch|verflucht/i.test(all),all);A.equal(it.curse.known,0,'curse stays hidden');
+ A.equal(g.spellcraftStoryCast('A','','nope'),null,'needs an item');
+});
+test('Gestaltwandlung in the story: world minutes, check bonuses, blocked actions, DM context, end',()=>{
+ const {g,h,s}=setup({F:personal('G-023','transformation')},{'G-023':30});
+ const before={st:g.chkBonus('Heimlichkeit','GES',false).bonus,wa:g.chkBonus('Wahrnehmung','WEI',false).bonus,str:g.rc11EffectiveStat(h,'STR')};
+ A.equal(g.spellcraftStoryCast('F','','bear'),null,'bear needs rank IV');A.equal(h.mana,99);
+ const r=g.spellcraftStoryCast('F','','wolf'),p=transformation.profile('wolf'),q=transformation.rules(2);
+ A.equal(r.kind,'spellcraftStory');A.equal(h.mana,99-sc.inspect('G-023').mana);A.equal(s.spellcraftStoryForm.until,s.day*1440+600+q.worldMinutes);
+ A.equal(g.chkBonus('Heimlichkeit','GES',false).bonus,before.st+p.stealth+p.GES/2);A.equal(g.chkBonus('Wahrnehmung','WEI',false).bonus,before.wa+p.perception);
+ A.equal(g.rc11EffectiveStat(h,'STR'),before.str+p.STR);
+ const dm=g.spellcraftStoryFormDM();A.ok(dm.includes('als Wolf verwandelt')&&dm.includes('kann nicht sprechen'));A.ok(g.buildPrompt({kind:'free',text:'Ich schleiche.',say:'Ich schleiche.'}).includes(dm));
+ for(const a of ['castOut','scOut','use','useC'])A.equal(g.spellcraftFormBlocks(a),true,a);A.equal(g.spellcraftFormBlocks('travel'),false);
+ const mana=h.mana;A.equal(g.castOutside(s.spells[0]??{name:'x'},'Ich wirke'),false);A.equal(h.mana,mana);A.equal(g.spellcraftStoryCast('F','','wolf'),null);
+ g.advMin(q.worldMinutes);g.spellcraftStorySettle();A.equal(s.spellcraftStoryForm,undefined);A.equal(g.spellcraftStoryFormDM(),'');
+ A.equal(g.rc11EffectiveStat(h,'STR'),before.str);
+});
+test('a story form that is still active when a combat starts continues with the combat duration',()=>{
+ const {g,s}=setup({F:fusionEntry('pair:G-023:steinhaut','transformationFusion')},{'G-023':30});
+ g.spellcraftStoryCast('F','','cat');g.startCombat([{name:'Wache',level:1,tier:'normal'}]);
+ const f=g.C().spellcraftForm;A.equal(s.spellcraftStoryForm,undefined);A.equal(f.form,'cat');A.equal(f.remaining,transformation.rules(1).duration);A.equal(f.armorPoints,10);A.equal(f.effect,'armor');
+});
