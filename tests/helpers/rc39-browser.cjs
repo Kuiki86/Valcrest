@@ -10,7 +10,14 @@ module.exports=async function run(label,scenario){
   const screens=ipad?[profile.viewport,{width:profile.viewport.height,height:profile.viewport.width}]
     :[{width:390,height:844},{width:820,height:1180}];
   for(const viewport of screens){
-   const page=await browser.newPage({...profile,viewport,serviceWorkers:'block'}),errors=[];
+   // WebKit on the CPU-only CI runner draws about one frame per second while the
+   // ambient pan and dust particles run at iPad pixel density (measured with the
+   // diagnosis below: frames=1 per second, element not moving), so Playwright's
+   // stability check for a tap never completes. These scenarios test dialogs,
+   // touch and rotation, not the ambient animation (covered in Chromium and by
+   // story-ambient-strip-browser), so the iPad pass uses the game's own
+   // reduced-motion mode.
+   const page=await browser.newPage({...profile,viewport,serviceWorkers:'block',...(ipad?{reducedMotion:'reduce'}:{})}),errors=[];
    page.on('pageerror',err=>errors.push(err.message));
    await page.route(url=>url.hostname!=='127.0.0.1',r=>r.abort());
    // WebKit reports an in-flight update fetch as a page error on reload.
