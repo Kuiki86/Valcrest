@@ -133,9 +133,21 @@ try:
         expect(page.locator('.chip',has_text='Schleier: Geisterhaftes Stufe 3').first).to_be_visible()
         page.evaluate("()=>{U.view='spells';render();}")
         expect(page.locator('.card').filter(has_text='Spellcraft-Zauber')).to_contain_text('Sensorradius: Gegner und Schleier')
+        # Decision 68: outside combat through the real cast menu; the DM call is captured.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("()=>{S.combat=null;closeModal();S.spellcraft.personal['lesson-ERK-03']={schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-03',name:'Sphärenortung',family:'tracking',rank:1};H().mana=40;window.__dm=[];window.dm=a=>{window.__dm.push(a)};U.busy=false;render();modal(castModal());}")
+        page.locator('#castHow').fill('zum Hafen')
+        page.locator('#mbox [data-a="scOut"][data-v="lesson-ERK-03"]').click()
+        sent=page.evaluate("()=>window.__dm[0]")
+        assert sent['kind']=='spellcraftStory' and sent['say']=='Ich wirke Sphärenortung: zum Hafen' and 'SPOILER-GRENZE' in sent['text'],sent
+        page.evaluate("()=>{modal(castModal());}")
+        page.locator('#mbox [data-a="scOutPick"][data-v="lesson-G-023"]').click()
+        page.locator('#mbox [data-a="scOut"][data-x="wolf"]').click()
+        assert page.evaluate("()=>S.spellcraftStoryForm?.form")=='wolf'
+        assert page.evaluate("()=>window.__dm[1].kind")=='spellcraftStory'
         assert not errors,errors
         context.close();browser.close()
-        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip ('+engine+')')
+        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)

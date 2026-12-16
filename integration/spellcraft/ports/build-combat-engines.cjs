@@ -53,7 +53,7 @@ const transformationFusions={[transformationEngine.SHADOW]:'shadow',[transformat
 for(const id of Object.keys(transformationFusions))if(catalog.operation(id)?.group!==transformationEngine.CORE)throw Error('TRANSFORMATION_FUSION_DRIFT:'+id);
 const forms=['cat','wolf','raven','bear'];
 const transformation={core:transformationEngine.CORE,coreMana:sc.inspect(transformationEngine.CORE).mana,requirements:sc.inspect(transformationEngine.CORE).requirements,
- profiles:Object.fromEntries(forms.map(f=>[f,transformationEngine.profile(f)])),rules:[1,2,3,4,5].map(r=>({duration:transformationEngine.rules(r).duration})),
+ profiles:Object.fromEntries(forms.map(f=>[f,transformationEngine.profile(f)])),rules:[1,2,3,4,5].map(r=>({duration:transformationEngine.rules(r).duration,worldMinutes:transformationEngine.rules(r).worldMinutes})),
  fusions:transformationFusions,armorBudget:[10,14,18,22]};
 {const src=fs.readFileSync(require.resolve(path.join(engine,'transformation_engine')),'utf8');if(!src.includes('const armorBudget=rank=>[10,14,18,22][rank-1]'))throw Error('TRANSFORMATION_ARMOR_DRIFT');}
 // Family 5 (decisions 66/67): Erkenntnis. Cores ERK-01..03 (perception_engine
