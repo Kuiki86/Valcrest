@@ -5,6 +5,10 @@ const {ok,int,id}=require('../valcrest_spellcraft_work/modular_transaction');
 const {isDeepStrictEqual:same}=require('node:util');
 const sc=require('../valcrest_spellcraft_work/spellcraft');
 const registry=require('../valcrest_spellcraft_work/registry.json');
+// Decision 59 (author, 16.12.2026): the personal rank of a native core is its
+// existing mastery (0-IV from core XP, decision 45), at least I.
+const PERSONAL_RANK_MAPPING='native-mastery-min-1';
+const personalRank=mastery=>{ok(int(mastery,0,4),'NATIVE_MASTERY');return Math.max(1,mastery);};
 const kinds={dmg:'actor',heal:'self',shield:'self',coat:'weapon',haste:'self',levit:'self',deflect:'self'};
 function describe(row){
  if(row.kind!=='core'||!row.native)return null;
@@ -13,7 +17,7 @@ function describe(row){
  const forms=registry.forms.filter(form=>sc.checkModifiers(row.id,{form,runeSlots:0}).valid);
  const traits=Object.keys(registry.traits).filter(trait=>forms.some(form=>sc.checkModifiers(row.id,{form,traits:[trait],runeSlots:0}).valid));
  return {capabilityId:'native_standard',operationId:n.kind,target,trigger:'cast',contexts:['combat'],
-  nativeMaxRank:20,personalRankMapping:null,forms,traits,modifierValidation:'structural-only',
+  nativeMaxRank:20,personalRankMapping:PERSONAL_RANK_MAPPING,forms,traits,modifierValidation:'structural-only',
   costAuthority:'spellStats/payCost',eligibilityAuthority:'native-host',previewOnly:true};
 }
 function modifiers(effectId,selection){
@@ -43,7 +47,7 @@ function inspectExisting(open,binding){
  ok(same(s,before),'NATIVE_QUOTE_MUTATED');
  return c.freeze({effectId:row.id,status:'native-read-only',catalogRevision:c.revision,coreLevel:level,coreXP:xp,masteryRank:rank,
   form:spell.form,runes:structuredClone(spell.runes??[]),traits:structuredClone(spell.traits??[]),amplification:spell.amp??0,
-  quote:{mana:stats.mana,hpCost:stats.hpCost,dice:stats.d,sides:stats.s,multiplier:stats.x,target:stats.t},personalRankMapping:null});
+  quote:{mana:stats.mana,hpCost:stats.hpCost,dice:stats.d,sides:stats.s,multiplier:stats.x,target:stats.t},personalRankMapping:PERSONAL_RANK_MAPPING,personalRank:personalRank(rank)});
 }
 // Caller supplies a trusted, disposable native host, with I/O disabled, already
 // containing a legitimately learned native spell and verified target/turn.
@@ -96,6 +100,6 @@ function previewTurn(open,binding){
  const restored=JSON.parse(JSON.stringify(s));ok(game.persistValid(restored),'INVALID_NATIVE_PREVIEW_SAVE');
  return c.freeze({effectId:row.id,status:'turn-preview',catalogRevision:c.revision,quote,paid,charge,
   roundBefore:round,roundAfter:restored.combat?.round??null,combatEnded:!restored.combat,
-  stateDigest:c.hash(restored),personalRankMapping:null});
+  stateDigest:c.hash(restored),personalRankMapping:PERSONAL_RANK_MAPPING});
 }
-module.exports={describe,modifiers,inspectExisting,preview,previewTurn};
+module.exports={describe,modifiers,inspectExisting,preview,previewTurn,personalRank,PERSONAL_RANK_MAPPING};
