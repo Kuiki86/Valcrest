@@ -267,6 +267,16 @@ const canProfLesson=()=>(S.rep.Akademie||0)>=PROF_REP&&S.loc==='arkanum'&&lesson
 // Decision 61: Spellcraft cores join a school's lessons once their family runs
 // in the native combat; they are learned as personal Spellcraft spells.
 const PROF_SPELLCRAFT={'012':{name:'Arkane Stärkung',family:'strengthening'}};
+// Decision 62 (author 16.12.2026, 13:08): Spellcraft cores are occasionally
+// for sale in the Arkanum. Only cores of families that run in combat; each
+// is offered on about one day in three, fixed per run and day (no reroll by
+// reloading); price like a native core (mana × 1250, doubled for non-novices).
+const spellcraftCoreMana=c=>c===globalThis.ValcrestSpellcraftCombat?.strengthening?.core?globalThis.ValcrestSpellcraftCombat.strengthening.coreMana:null;
+const spellcraftCorePrice=c=>spellcraftCoreMana(c)*1250*(H().origin==='novize'?1:2);
+function spellcraftCoreOffers(){if(!S?.persist?.run_id||!globalThis.ValcrestSpellcraftCombat)return[];
+ return Object.keys(PROF_SPELLCRAFT).filter(c=>!profKnows(c)&&Number.isSafeInteger(spellcraftCoreMana(c))&&[...(S.persist.run_id+':'+S.day+':'+c)].reduce((h,ch)=>(h*31+ch.charCodeAt(0))>>>0,7)%3===0)}
+function spellcraftBuyCore(c){if(!spellcraftCoreOffers().includes(c)||H().cu<spellcraftCorePrice(c))return false;const x=PROF_SPELLCRAFT[c];H().cu-=spellcraftCorePrice(c);
+ S.spellcraft??={revision:0};(S.spellcraft.personal??={})['shop-'+c]={schemaVersion:1,source:'shop',experimental:false,effectId:c,name:x.name,family:x.family,rank:1};S.spellcraft.revision=(S.spellcraft.revision??0)+1;return true}
 const profKnows=c=>PROF_SPELLCRAFT[c]?Object.values(S.spellcraft?.personal??{}).some(e=>e?.effectId===c):H().cores.includes(c);
 function profLessonReward(k){const h=H(),c=PROF_SCHOOLS[k][2].find(c=>!profKnows(c));
  if(c&&PROF_SPELLCRAFT[c]){const x=PROF_SPELLCRAFT[c];S.spellcraft??={revision:0};(S.spellcraft.personal??={})['lesson-'+c]={schemaVersion:1,source:'lesson',experimental:false,effectId:c,name:x.name,family:x.family,rank:1};S.spellcraft.revision=(S.spellcraft.revision??0)+1;return'neuer Spellcraft-Kern '+x.name}

@@ -25,7 +25,7 @@ const design=require('./research-index').designSnapshot(),c=require('./catalog')
 require('../../../data/spellcraft-combat-engines.js');
 const teacherSubject={'npc_magistra-ilvane-sorrel':'elementar','npc_magister-corvin-hale':'bann','npc_meisterin-liora-vane':'geist','npc_alt-druide-hesper-moos':'natur','npc_magister-varek-dunmoor':'verboten'};
 function game(){
- const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','PROF_SPELLCRAFT','canProfLesson','profLessonReward','profModal','SUBJ','CORES','H'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
+ const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','PROF_SPELLCRAFT','spellcraftCoreOffers','spellcraftCorePrice','spellcraftBuyCore','canProfLesson','profLessonReward','profModal','SUBJ','CORES','H'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
  g.newGame({name:'Test',gender:'w',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
  return g;
 }
@@ -69,4 +69,17 @@ test('decision 61: Spellcraft cores in lessons are exactly the integrated famili
  const e=g.S().spellcraft.personal['lesson-012'];A.equal(e.effectId,'012');A.equal(e.source,'lesson');A.equal(e.experimental,false);A.equal(e.rank,1);
  A.equal(h.cores.includes('012'),false,'not a native core');
  const xp=h.xp;g.profLessonReward('verz');A.ok(h.xp>xp,'then the usual deeper understanding');
+});
+
+test('decision 62: Spellcraft cores are occasionally for sale; fixed per day; bought cores are personal spells',()=>{
+ const g=game(),s=g.S(),h=g.H(),E=globalThis.ValcrestSpellcraftCombat;g.persistInit?.();
+ s.persist=s.persist??{run_id:'run-test',revision:0,ledger:[]};
+ const days=[];for(let d=1;d<=300;d++){s.day=d;const a=g.spellcraftCoreOffers();A.deepEqual(g.spellcraftCoreOffers(),a,'stable within a day');if(a.includes('012'))days.push(d);}
+ A.ok(days.length>60&&days.length<140,'about one day in three: '+days.length);
+ s.day=days[0];A.equal(g.spellcraftCorePrice('012'),E.strengthening.coreMana*1250*(h.origin==='novize'?1:2));
+ h.cu=g.spellcraftCorePrice('012')-1;A.equal(g.spellcraftBuyCore('012'),false);
+ h.cu=g.spellcraftCorePrice('012');A.equal(g.spellcraftBuyCore('012'),true);A.equal(h.cu,0);
+ const e=s.spellcraft.personal['shop-012'];A.equal(e.source,'shop');A.equal(e.effectId,'012');A.equal(e.experimental,false);
+ A.deepEqual(g.spellcraftCoreOffers(),[],'not offered once known');
+ s.day=days.find(d=>d>days[0])??days[0];A.equal(g.spellcraftBuyCore('012'),false);
 });
