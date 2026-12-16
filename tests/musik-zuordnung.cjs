@@ -8,7 +8,7 @@ const root=path.join(__dirname,'..');
 const src=fs.readFileSync(path.join(root,'data','app','07-systeme-klang.js'),'utf8');
 const a=src.indexOf('const TRACKS='),b=src.indexOf('function fadeTo(');
 assert.ok(a>0&&b>a);
-const ctx={S:null,SND:{},inPrologue:()=>true,STY:()=>({heat:0}),fskMinor:n=>/Fips/.test(n)};
+const ctx={S:null,SND:{},inPrologue:()=>false,STY:()=>({heat:5}),fskMinor:n=>/Fips/.test(n)};
 vm.createContext(ctx);
 vm.runInContext(src.slice(a,b)+';globalThis.api={TRACKS,MUSIK,trkList,trackFor,fightTrack,trackMood,isFightTrk};',ctx);
 const {TRACKS,MUSIK,trkList,trackFor,fightTrack,isFightTrk}=ctx.api;
@@ -34,6 +34,7 @@ for(const [o,[alltag,kampf,boss,rom,verf]] of Object.entries(soll)){
   {talk:{n:'Fips'}},{talk:{n:'Mira'},scene:{anw:[{wer:'Mira'},{wer:'Fips'}]},opts:intim},{opts:[{t:'x',c:{intim:'Fips'}}]}]){
   st(o,x);assert.equal(trackFor(),alltag,JSON.stringify(x))}
 }
-for(const m of Object.values(MUSIK))for(const k of Object.values(m))for(const [,f] of trkList(k))assert.ok(fs.statSync(path.join(root,f)).size>1e6,f);
-assert.ok(fs.existsSync(path.join(root,TRACKS.gosse[1])));
+// Jede eingetragene Datei muss im Repo liegen, sonst bliebe es im Spiel still.
+for(const m of Object.values(MUSIK))for(const k of Object.values(m))assert.ok(TRACKS[k],k);
+for(const k of Object.keys(TRACKS))for(const [,f] of trkList(k))assert.ok(fs.statSync(path.join(root,f)).size>1e6,f);
 console.log('musik-zuordnung: Alltag, Kampf, Boss, Romanze, Verführung je Herkunft');
