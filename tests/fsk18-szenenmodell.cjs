@@ -66,6 +66,17 @@ const api=ctx.api;
  ctx.U.busy=false;ctx.S.scene={anwesend:[{wer:'Mira'},{wer:'Fips'}]};n=requests.length;const d0=dms.length;
  assert.equal(api.fskAuto('Ich verführe Mira'),true);assert.equal(requests.length,n);
  ctx.S.scene={anwesend:[{wer:'Mira'}]};assert.equal(api.fskAuto('Ich verführe Fips'),true);assert.equal(requests.length,n);
+ // Dasselbe mit dem Feld, das das Spiel wirklich speichert (S.scene.anw mit zst), und mit S.present, Begleiter und minor-Kennzeichen.
+ assert.match(app('04-kampf.js'),/S\.scene=\{loc:S\.loc,ort:[^}]*?anw,/,'Spiel speichert die Anwesenden als anw');
+ ctx.S.npcs.Tom={rel:60,role:'Bote'};
+ for(const x of [{scene:{anw:[{wer:'Mira'},{wer:'Fips'}]}},{scene:{anw:[{wer:'Mira'},{wer:'Tom',zst:'ein Junge, schläfrig'}]}},{scene:{anw:[{wer:'Mira'},{wer:'drei Straßenkinder'}]}},
+  {scene:{anw:[{wer:'Mira'}]},present:['Mira','Fips']},{scene:{anw:[{wer:'Mira'}]},comp:{n:'Fips'}}]){
+  ctx.U.busy=false;Object.assign(ctx.S,{present:[],comp:null},x);form.fskWho={value:'Mira'};form.fskWish={value:''};
+  assert.equal(api.fskAuto('Ich verführe Mira'),true);await api.fskRun();assert.equal(requests.length,n,JSON.stringify(x))}
+ Object.assign(ctx.S,{present:[],comp:null});ctx.S.npcs.Tom.minor=1;ctx.S.scene={anw:[{wer:'Tom'}]};assert.equal(api.fskMinor('Tom'),true);assert.ok(!api.fskPartners().includes('Tom'));delete ctx.S.npcs.Tom;
+ // Nur Held und erwachsene Figur da: Szene läuft wie bisher.
+ ctx.S.scene={anw:[{wer:'admin_dev'},{wer:'Du'},{wer:'Mira',zst:'entspannt'}]};ctx.U.busy=false;
+ assert.equal(api.fskAuto('Ich verführe sie'),true);await new Promise(r=>setTimeout(r,0));await new Promise(r=>setTimeout(r,0));assert.equal(requests.length,n+1);ctx.U.busy=false;n=requests.length;
  // Kein eindeutiges erwachsenes Gegenüber: Haupt-DM erzählt (abgeblendet).
  ctx.S.scene={anwesend:[]};ctx.S.talk=null;const keepN=ctx.S.npcs.Mira;delete ctx.S.npcs.Mira;assert.equal(api.fskAuto('Ich verführe jemanden'),false);ctx.S.npcs.Mira=keepN;
  // Ohne reifen Modus: nie Übergabe.
