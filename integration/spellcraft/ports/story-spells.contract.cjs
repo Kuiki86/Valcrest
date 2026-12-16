@@ -7,7 +7,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),host=require(path.join(root,'tests/helpers/host.cjs'));
 const fusion=require('../valcrest_spellcraft_work/fusion_engine'),sc=require('../valcrest_spellcraft_work/spellcraft'),transformation=require('../valcrest_spellcraft_work/transformation_engine');
-const names=['newGame','H','C','IT','CURSES','buildPrompt','chkBonus','rc11EffectiveStat','castOutside','startCombat','advMin',
+const names=['newGame','H','C','IT','CURSES','buildPrompt','chkBonus','rc11EffectiveStat','castOutside','startCombat','advMin','spellcraftStoryVeil',
  'spellcraftStoryCast','spellcraftStorySpells','spellcraftStoryFormDM','spellcraftStorySettle','spellcraftFormBlocks','spellcraftPersonalSpells','SPELLCRAFT_STORY_GUARD'];
 const personal=(effectId,family,rank=1)=>({schemaVersion:1,source:'lesson',experimental:false,effectId,name:'Test '+effectId,family,rank});
 const fusionEntry=(effectId,family,rank=1)=>({schemaVersion:1,experimental:true,effectId,name:'Test '+effectId,family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -84,4 +84,15 @@ test('decision 70: commands in the story: the game rolls the resistance, the DM 
  g.math.random=()=>.999;r=g.spellcraftStoryCast('C','','oeffne');A.ok(r.text.includes(`${20+h.level} gegen SG ${dc} – das Ziel widersteht`));
  A.ok(g.spellcraftStoryCast('W','','halt').text.includes('Als Wächterrune'));
  A.equal(g.spellcraftStoryCast('F','','komm'),null,'Schreckensbefehl only flieh, halt, knie');A.ok(g.spellcraftStoryCast('F','','flieh'));
+});
+test('decision 71: Schleier in the story is a stealth bonus of +rank that ends with the next spell or a combat; illusions narrated with their channels',()=>{
+ const {g,h,s}=setup({D:personal('001','double'),S:personal('007','scene')},{'001':30,'007':75});
+ const base=g.chkBonus('Heimlichkeit','GES',false).bonus;
+ const r=g.spellcraftStoryCast('D','','veil');A.ok(r.text.includes('Heimlichkeit +2'));A.equal(s.spellcraftStoryVeil.until,s.day*1440+600+10);
+ A.equal(g.chkBonus('Heimlichkeit','GES',false).bonus,base+2);
+ const t=g.spellcraftStoryCast('S','Ich wirke Test: eine Mauer');A.ok(t.text.includes('Sinne der Illusion: Bild, Klang, Geruch, Temperatur')&&t.text.includes('Ohne materielle Wirkung'),t.text);
+ A.equal(s.spellcraftStoryVeil,undefined,'the next spell ends the veil');A.equal(g.chkBonus('Heimlichkeit','GES',false).bonus,base);
+ g.spellcraftStoryCast('D','','veil');g.startCombat([{name:'Wache',level:1,tier:'normal'}]);A.equal(s.spellcraftStoryVeil,undefined,'a combat ends it');
+ s.combat=null;h.coreXp['001']=0;A.equal(g.spellcraftStoryCast('D','','veil'),null,'veil from rank II');
+ const d=g.spellcraftStoryCast('D','','double');A.ok(d.text.includes('Ein Doppelgänger des Helden'));
 });
