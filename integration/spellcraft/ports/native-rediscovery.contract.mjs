@@ -189,3 +189,16 @@ test('decision 67: Arkane Analyse from the lessons + Heiliges Licht yields Spekt
  await host.execute(cmd(s,'rediscover','D-i'));
  A.equal(s.spellcraft.personal['D-i'].family,'insight');A.equal(s.spellcraft.personal['D-i'].effectId,'pair:ERK-01:heiligeslicht');
 });
+
+test('decision 70: Imperativer Impuls from the lessons + Loa-Fluch yields Schreckensbefehl (command fusion)',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.geist[1]];s.hero.cores=['loafluch'];
+ s.spellcraft.personal={'lesson-018':{schemaVersion:1,source:'lesson',experimental:false,effectId:'018',name:'Imperativer Impuls',family:'command',rank:1}};
+ await host.execute(cmd(s,'create','D-c',{draft:{kind:'fusion',title:'Furchtwort',intent:'Ein Befehl voller Schrecken.'}}));
+ await answerAll(s,host,'D-c',{primarySchoolId:'school:verz',coreRoles:'cores:018.loafluch'});
+ await host.execute(cmd(s,'classify','D-c'));await host.execute(cmd(s,'startResearch','D-c'));
+ await researchAll(s,workshop,'D-c');await host.execute(cmd(s,'researchComplete','D-c'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:018:loafluch').name});
+ await host.execute(cmd(s,'rediscover','D-c'));
+ A.equal(s.spellcraft.personal['D-c'].family,'commandFusion');A.equal(s.spellcraft.personal['D-c'].effectId,'pair:018:loafluch');
+});

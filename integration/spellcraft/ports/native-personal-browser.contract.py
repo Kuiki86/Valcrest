@@ -133,7 +133,15 @@ try:
         expect(page.locator('.chip',has_text='Schleier: Geisterhaftes Stufe 3').first).to_be_visible()
         page.evaluate("()=>{U.view='spells';render();}")
         expect(page.locator('.card').filter(has_text='Spellcraft-Zauber')).to_contain_text('Sensorradius: Gegner und Schleier')
-        # Decision 68: outside combat through the real cast menu; the DM call is captured.
+        # Decision 70: Imperativer Impuls via the combat menu; the commanded enemy keeps its turn quiet.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("()=>{S.spellcraft.personal['lesson-018']={schemaVersion:1,source:'lesson',experimental:false,effectId:'018',name:'Imperativer Impuls',family:'command',rank:1};startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C(),e=c.en[0],[hx,hy]=c.g.h;e.hp=e.max=999;e.atk=99;e.dmg=[1,1];e.db=0;e.ranged=false;const cell=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[hx+dx,hy+dy]).find(([x,y])=>inG(x,y)&&gFree(x,y));e.x=cell[0];e.y=cell[1];c.target=e.id;H().mana=40;window.__rnd=window.__rnd||Math.random;Math.random=()=>0;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="cmdPick"]').click()
+        hp_before=page.evaluate("()=>H().hp")
+        page.locator('#mbox [data-a="personalCast"][data-x="halt"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&C().log.some(l=>String(l.t??l).includes('bleibt auf Befehl stehen'))")
+        assert page.evaluate("()=>H().hp")==hp_before
+        page.evaluate("()=>{Math.random=window.__rnd}")
         page.wait_for_function("!U.busy&&!U.play")
         page.evaluate("()=>{S.combat=null;closeModal();S.spellcraft.personal['lesson-ERK-03']={schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-03',name:'Sphärenortung',family:'tracking',rank:1};H().mana=40;window.__dm=[];window.dm=a=>{window.__dm.push(a)};U.busy=false;render();modal(castModal());}")
         page.locator('#castHow').fill('zum Hafen')
@@ -147,7 +155,7 @@ try:
         assert page.evaluate("()=>window.__dm[1].kind")=='spellcraftStory'
         assert not errors,errors
         context.close();browser.close()
-        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung ('+engine+')')
+        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung, Imperativer Impuls halt ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)
