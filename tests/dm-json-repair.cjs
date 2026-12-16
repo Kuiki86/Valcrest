@@ -9,5 +9,5 @@ assert.deepStrictEqual(bad,[],'truncation positions without narration: '+bad.joi
 const cases=[['{"narration":"A\nB","options":[]}','A\nB'],['{"narration":"Er sagt: "Hi" und geht.","options":[]}','Er sagt: "Hi" und geht.'],['{"narration":"x","options":[{"text":"A",}],}','x'],['Antwort:\n```json\n{"narration":"abc"}\n```','abc'],['{"narration":"ä\\u00','ä']];
 for(const [t,n] of cases)assert.strictEqual((parseJSON(t)||{}).narration,n,t);
 // Gemini request limits thinking and keeps a fallback flag
-assert(/thinkingConfig=\{thinkingBudget:0\}/.test(s)&&/fx\.noThink=1/.test(s),'Gemini thinking limit missing');
+assert(/thinkingConfig=\{thinkingBudget:0\}/.test(s)&&/fx\['noThink:'\+model\]=1/.test(s),'Gemini thinking limit missing');
 console.log('dm-json-repair ok',full.length,'Positionen');

@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -345,4 +345,56 @@ test('story-only insights and the non-combat cores are listed in the spellbook b
  const known=Object.fromEntries(g.spellcraftPersonalKnown().map(([k,e,combat])=>[k,combat]));A.deepEqual(known,{D1:false,A:false,T:false,F:true,L:true});
  A.equal(g.spellcraftFamilyLabel(s.spellcraft.personal.L),'Segen: Licht gegen Untote');A.equal(g.spellcraftFamilyLabel(s.spellcraft.personal.F),'Verwandlung in ein Tier');
  A.equal(g.spellcraftPersonalCast('A'),false);
+});
+// Decision 70: Imperativer Impuls in combat.
+const imperative=require('../valcrest_spellcraft_work/imperative_engine');
+function cmdSetup(effectId='018',family='command',xp=0,enemies){
+ const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
+ s.spellcraft={revision:0,personal:{D1:family==='command'?coreEntry(effectId,family):entry(effectId,1,family)}};hero.mana=99;hero.coreXp={'018':xp};
+ for(const e of c.en){e.hp=e.max=40;e.atk=99;e.dmg=[1,1];e.db=0;e.ranged=false}c.target=c.en[0].id;
+ return {g,c,s,hero};
+}
+const roll=(g,n)=>{g.math.random=()=>(n-1)/20+.001};
+test('family 6 tables: commands per rank, range, fusions and limits from the engine',()=>{
+ const {g}=cmdSetup(),I=g.window.ValcrestSpellcraftCombat.imperative;
+ A.deepEqual(I.rules.map(x=>({range:x.range,commands:[...x.commands]})),[1,2,3,4,5].map(r=>{const x=imperative.rules(r);return {range:x.range,commands:x.commands}}));
+ A.equal(I.core,imperative.SPELL);A.equal(I.coreMana,sc.inspect('018').mana);A.equal(Object.keys(I.fusions).length,7);
+ for(const id of Object.keys(I.fusions))A.deepEqual([...g.window.ValcrestSpellcraftCombat.quotes[id]],[1,2,3,4].map(r=>fusion.quote(id,50,r,{master:false})));
+ const s=g.S();s.spellcraft.personal.D1={...coreEntry('018','command'),rank:4};
+ A.deepEqual(g.spellcraftCommandList({...s.spellcraft.personal.D1,rank:4}),['halt','komm','flieh','knie','lass-fallen','schweig'],'story commands not in combat');
+ A.deepEqual(g.spellcraftCommandList({...entry('pair:018:loafluch',4,'commandFusion')}),['halt','flieh','knie']);
+ A.deepEqual(g.spellcraftCommandList({...entry('pair:018:tiergeist',4,'commandFusion')}),['halt','komm','flieh']);
+ A.deepEqual(g.spellcraftPersonalSpells().length,1);s.spellcraft.personal.D2=entry('pair:002:018',1,'commandFusion');s.spellcraft.personal.D3=entry('pair:011:018',1,'commandFusion');
+ A.deepEqual(g.spellcraftPersonalSpells().map(([k])=>k),['D1'],'Wächterrune and Sphärenflüstern only in the story');
+});
+test('command: range, cost, resistance d20+level(+2 elite) against 10+rank+CHA; repeat immunity; one command per target',()=>{
+ const {g,c,hero}=cmdSetup('018','command',0,[{name:'Wache',level:3,tier:'normal'},{name:'Veteranin',level:3,tier:'elite'}]),e=c.en[0],v=c.en[1];
+ adjacent(g,c,e);const dc=10+1+Math.floor((g.rc11EffectiveStat(hero,'CHA')-10)/2);
+ A.equal(g.spellcraftPersonalCast('D1','knie'),false,'knie needs rank II');A.equal(hero.mana,99);
+ roll(g,dc-e.L);let log=c.log.length;A.equal(g.spellcraftPersonalCast('D1','halt'),true);A.equal(hero.mana,99-sc.inspect('018').mana);A.equal(e.scCommand,undefined,'resisted at exactly the DC');
+ A.ok(lines(c,log).some(l=>l.includes(`widersteht (${dc} gegen SG ${dc})`)));A.equal(hero.coreXp['018'],1);
+ roll(g,1);A.equal(g.spellcraftPersonalCast('D1','halt'),false,'same command again within 2 rounds');
+ A.equal(g.spellcraftPersonalCast('D1','komm'),true);A.equal(e.scCommand.cmd,'komm');A.equal(g.spellcraftPersonalCast('D1','halt'),false,'already commanded');
+ c.round+=2;delete e.scCommand;A.equal(g.spellcraftPersonalCast('D1','halt'),true);
+ c.target=v.id;adjacent(g,c,v);roll(g,dc-v.L-2);g.spellcraftPersonalCast('D1','halt');A.equal(v.scCommand,undefined,'elite +2');
+ const far=c.en[0];delete far.scCommand;c.target=far.id;let cell=null;
+ for(let x=0;x<12&&!cell;x++)for(let y=0;y<12&&!cell;y++)if(g.inG(x,y)&&g.gFree(x,y)&&Math.max(Math.abs(x-c.g.h[0]),Math.abs(y-c.g.h[1]))>3)cell=[x,y];
+ A.ok(cell,'a field beyond rank I range exists');far.x=cell[0];far.y=cell[1];c.round+=3;const m=hero.mana;A.equal(g.spellcraftPersonalCast('D1','komm'),false,'range rank+2');A.equal(hero.mana,m);
+});
+test('bosses and undead are immune; the mana is spent',()=>{
+ const {g,c,hero}=cmdSetup('018','command',0,[{name:'Lich',level:2,tier:'normal'}]),e=c.en[0];adjacent(g,c,e);e.undead=true;roll(g,1);
+ A.equal(g.spellcraftPersonalCast('D1','halt'),true);A.equal(e.scCommand,undefined);A.ok(hero.mana<99);
+ e.undead=false;e.tier='boss';c.round+=3;A.equal(g.spellcraftPersonalCast('D1','halt'),true);A.equal(e.scCommand,undefined);
+});
+test('Stimme der Autorität adds its rank to the DC',()=>{
+ const {g,c,hero}=cmdSetup('pair:012:018:ALT-051','commandFusion',0,[{name:'Wache',level:3,tier:'normal'}]),e=c.en[0];adjacent(g,c,e);
+ const dc=10+1+Math.floor((g.rc11EffectiveStat(hero,'CHA')-10)/2)+1;roll(g,dc-e.L-1);A.equal(g.spellcraftPersonalCast('D1','halt'),true);A.equal(e.scCommand.cmd,'halt');
+});
+test('commanded turns: halt, komm and lass-fallen without attack; flieh moves away; knie gives advantage; schweig keeps the attack',()=>{
+ for(const cmd of ['halt','komm','lass-fallen']){const {g,c,hero}=cmdSetup('018','command',150),e=c.en[0];adjacent(g,c,e);e.scCommand={cmd,round:c.round};const hp=hero.hp;g.enemyTurn();A.equal(hero.hp,hp,cmd);A.equal(e.scCommand,undefined);}
+ {const {g,c}=cmdSetup('018','command',150),e=c.en[0];adjacent(g,c,e);const d=g.dHero(e);e.scCommand={cmd:'flieh',round:c.round};g.enemyTurn();A.ok(g.dHero(e)>d,'moved away');}
+ {const {g,c,hero}=cmdSetup('018','command',150),e=c.en[0];adjacent(g,c,e);e.scCommand={cmd:'knie',round:c.round};const hp=hero.hp;g.enemyTurn();A.equal(hero.hp,hp);A.equal(e.scKneel,true);
+  const w=g.weaponsInBag().find(i=>!g.IT[i.def].tags.some(t=>t==='Fernwaffe'||t==='Feuerwaffe'));g.attack(w);A.equal(e.scKneel,undefined,'advantage used by the next attack');}
+ {const {g,c,hero}=cmdSetup('018','command',150),e=c.en[0];adjacent(g,c,e);e.scCommand={cmd:'schweig',round:c.round};const hp=hero.hp;g.math.random=()=>.99;g.enemyTurn();A.ok(hero.hp<hp,'normal attack allowed');A.equal(e.scSilent,c.round);}
+ {const {g,c}=cmdSetup(),e=c.en[0];e.scCommand={cmd:'schlaf',round:c.round};g.hitEnemy(e,3,'phys',{src:'Test'});A.equal(e.scCommand,undefined,'sleep ends on damage');}
 });
