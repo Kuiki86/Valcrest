@@ -1,0 +1,23 @@
+name: Arcane Research core
+on:
+  pull_request:
+    paths:
+      - 'integration/arcane-research/core/**'
+      - '.github/workflows/arcane-research-core.yml'
+  push:
+    branches: [codex/arcane-research-core]
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bash integration/arcane-research/core/verify.sh
+      - run: node --test integration/arcane-research/core/host/model-port.test.cjs
