@@ -47,9 +47,19 @@ async function spellcraftInstallWorkshopHost(config){
 function spellcraftResearchEntryAvailable(){
  return U.screen==='game'&&U.view==='spells'&&[1,2,3].includes(U.slot)&&!!S?.persist?.run_id&&
   !S.combat&&!S.suspendedCombat&&!S.persistPending&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&
-  !S.rc11Narrative?.vision&&vcWorkshopHere()&&S.discovery?.runId===S.persist.run_id&&
-  Array.isArray(S.discovery.records)&&(S.discovery.records.some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1)||
-  Object.values(S.spellcraft?.workshop?.attempts??{}).some(t=>t.status==='open'&&t.resourceReservation?.status==='reserved'));
+  !S.rc11Narrative?.vision&&vcWorkshopHere()&&(S.discovery===undefined||S.discovery?.runId===S.persist.run_id&&Array.isArray(S.discovery.records))&&
+  ((S.discovery?.records??[]).some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1)||
+  Object.values(S.spellcraft?.workshop?.attempts??{}).some(t=>t.status==='open'&&t.resourceReservation?.status==='reserved')||
+  spellcraftStudyMentorHere());
+}
+// Decision 57 (variant B): free study with a present lesson mentor of the
+// original curriculum. Only the entry is shown here; the workshop host checks
+// scene, mentor, order, costs and save again.
+function spellcraftStudyMentorHere(){
+ if(!S.scene||S.scene.loc!==S.loc||!Array.isArray(S.present))return false;
+ const names=['bann','geist','elementar','natur','verboten'].map(k=>SUBJ[k]?.[1]).filter(Boolean);
+ if(typeof kraftOpen==='function'&&kraftOpen()&&KRAFTSCHULE?.[1])names.push(KRAFTSCHULE[1]);
+ return S.present.some(p=>names.some(n=>p===n||p===n.slice(0,40)||p===n.replace(/^die /,'').split(',')[0]));
 }
 // Original #163 laboratory for a structured attempt, same-origin frame. The
 // seed and model revision come from the saved attempt, never from the view;

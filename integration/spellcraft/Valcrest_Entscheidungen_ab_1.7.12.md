@@ -773,3 +773,17 @@ Keine neue Spielregel; Umsetzung der Entscheidungen 19–23, 46, 53 B, 54 und 55
 - Nachweise auf dem zusammengeführten Stand: Discovery 580/580 und 30/30 modulübergreifende Hosttests, Liber-Inventorum-Übergabe ans Original-Labor (Chromium), Arcane-Research-Kern-verify und Host-/Realverträge, Arcane-Content 255/255, strenge kombinierte Qualifikation inklusive mobilem Werkstatt- und Labortest, 74/74 gehostete Laboransichten.
 - Weiterhin offen (Nutzerentscheidung): produktive Auftragsvergabe an Spieler und Auswahlkatalog der Discovery-Spielerfragen. Persönliche Grants bleiben gesperrt.
 
+## 57 · Forschungszugang Variante B und Discovery-Fragenkatalog (16.12.2026, Freigabe des Autors)
+
+Vom Autor freigegeben (16.12.2026, 08:14/08:16): Variante **B** – freies Studium plus Discovery – und für den Discovery-Fragenkatalog Weg **1** – Auswahl nur aus Bausteinen, die bestehende Zauber bereits verwenden und die die Engine ausführt.
+
+### Teil 1 – freies Studium (umgesetzt)
+- Beim anwesenden Lehrmeister in einer Werkstatt sind die Lektionen des Original-#163-Curriculums studierbar, die er als Haupt- oder Stellvertreter unterrichtet. Reihenfolge: je Disziplin nur die nächste noch nicht gelöste Lektion in Curriculum-Reihenfolge; „gelöst“ heißt ein erfolgreicher Werkstattabschluss (Forschungs-XP-Vergabe nach Entscheidung 22). Kosten, Zeit, Hilfen, Verlustquoten und XP unverändert nach 22, 53 B, 54 und 55.
+- Technisch: je Lehrmeister und Lektion ein schreibgeschützter Studieneintrag (`study.<Lehrmeister>.<Aufgabe>`), aus dem Spielstand abgeleitet, mit stabilem Plan. Nichts wird in Discovery gespeichert; Liber Inventorum bleibt unberührt. Ein Spielstand ohne Discovery-Daten nutzt die lokale Besitzerkennung wie Discovery selbst. Reihenfolge und „ein offener Versuch je Lektion“ werden beim Start erneut geprüft. Eine Lektion, die bereits in einem Discovery-Auftrag steht, erscheint nur einmal (als Auftrag). Karten des freien Studiums tragen in der Werkstatt den Zusatz „Freies Studium“.
+- Spielbuch: Die Schaltfläche „Forschungswerkstatt“ erscheint zusätzlich, wenn ein Lektions-Lehrmeister in einer Werkstatt anwesend ist; die Werkstatt prüft alles Weitere selbst.
+- Korrektur im Browser-Paket: Im Forschungsmodus enthält das Paket die echte `modular_transaction.js` statt des Primitiv-Ersatzes; sonst fehlte Prüfständen mit echtem Zauberablauf (z. B. ARC-009) `transact`. Neuer Test führt alle 15 Anwendungsprüfstände im Paket aus.
+- Tests: `native-study.contract.mjs` (Paket gegen echtes Spiel ohne Discovery: Liste, Reihenfolge, Hilfe, XP, Replay, Speichern, bezahlte Lektion mit Fehlschlag und neuem Versuch) und `native-study-browser.contract.py` (echter mobiler Spieltest: Spielbuch → Werkstatt → Studienkarte → Original-Labor → Abschluss → nächste Lektion → Neuladen).
+
+### Teil 2 – Discovery (folgt)
+Fragenkatalog aus den getypten Profilen bestehender, ausführbarer Zauber; Auftragsvergabe: die zur eingeordneten Wirkung registrierten Aufgaben, bereits gelöste Lektionen zählen; lokaler Discovery-Host im Spiel.
+

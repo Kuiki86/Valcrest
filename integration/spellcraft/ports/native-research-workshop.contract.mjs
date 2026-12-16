@@ -46,12 +46,22 @@ function setup(seed){
  return {g,s,api,runId};
 }
 
+test('all 15 application benches execute inside the browser bundle with the original solution',()=>{
+ A.equal(b.practicalBenches.length,15);
+ for(const bench of b.practicalBenches){
+  const m=modelFor(bench.taskId);
+  for(const seed of [0,5,11]){const spec=m.generate(bench.taskId,seed,false),v=bench.execute(spec,m.solve(spec)[0]);
+   A.equal(v.passed,true,bench.taskId+' seed '+seed);A.equal(v.revision,bench.revision);A.notEqual(v.authorizing,true);}
+ }
+});
 test('bundle installs 3 references + 120 structured tasks and quotes the exact host rules',()=>{
  const {api}=setup(5),i=api.installation(),cat=api.catalog();
  A.equal(i.trials.length,123);A.match(i.installationRevision,/^res-/);
  A.equal(cat.tasks.filter(t=>t.status==='implemented').length,123);
- const view=api.listResearch(),row=id=>view.rows.find(r=>r.taskId===id);
- A.deepEqual(view.rows.map(r=>r.taskId).sort(),tasks.map(t=>t[0]).sort());
+ const view=api.listResearch(),row=id=>view.rows.find(r=>r.taskId===id&&!r.study);
+ // Discovery assignment rows first; a lesson in the assignment is not listed again as study.
+ A.deepEqual(view.rows.filter(r=>!r.study).map(r=>r.taskId).sort(),tasks.map(t=>t[0]).sort());
+ const studyRows=view.rows.filter(r=>r.study).map(r=>r.taskId);A.ok(studyRows.length>0);A.ok(studyRows.every(id=>!tasks.some(t=>t[0]===id)));
  A.equal(row('ELE-006').kind,'reference');A.equal(row('ELE-001').kind,'model');A.equal(row('THE-010').kind,'practical');A.equal(row('ELE-011').kind,'practical');
  A.equal(row('ELE-001').name,lessons['ELE-001'].name);A.deepEqual(row('ELE-001').costs,{mana:0,materials:[],failurePercent:0,abortPercent:0,baseResearchXP:10});
  const q=rules.practicalRequirement('THE-010');

@@ -14,7 +14,8 @@ const {planReservation}=require('./research-reservations');
 const {createStaleReservationRecovery}=require('./stale-research-reservations');
 const {localEpoch}=require('../../../data/spellcraft-native-primitives.js');
 const copy=structuredClone;
-function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,authorize,readEpoch=localEpoch,readAssignment,readInstallation,allocateTrial,readRule=rules.readRule,readLessonHint,structuredTrials,openIsolated}={}){
+const isStudy=x=>typeof x==='string'&&x.startsWith('study.');
+function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,authorize,readEpoch=localEpoch,readAssignment,readInstallation,allocateTrial,readRule=rules.readRule,readLessonHint,structuredTrials,openIsolated,readStudyState}={}){
  if(enabled!==true)return Object.freeze({enabled:false});
  ok([authenticate,authorize,readEpoch,readAssignment,readInstallation,allocateTrial,readRule,openIsolated].every(f=>typeof f==='function')&&
   ['createRegistry','readDiscoveryProjection','createResearchLaunchService','createResearchCompletionService'].every(k=>typeof discovery?.[k]==='function'),'WORKSHOP_HOST_PORTS');
@@ -42,7 +43,9 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
   const attempt=kind==='launch'?null:e.base.spellcraft?.workshop?.attempts?.[q.attemptId];
   const discoveryId=kind==='launch'?q.discoveryId:attempt?.discoveryId;
   ok(id(discoveryId)&&(kind==='launch'||attempt?.actorId===ownerId&&attempt.runId===runId),'WORKSHOP_HOST_ATTEMPT');
-  const {state}=discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId,requestId:q.requestId});
+  // Free study (decision 57): a read-only study record derived from the save,
+  // never stored in Discovery and never shown in Liber Inventorum.
+  const {state}=typeof readStudyState==='function'&&isStudy(discoveryId)?{state:readStudyState(copy(env),discoveryId)}:discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId,requestId:q.requestId});
   ok(state?.ownerId===ownerId&&state.id===discoveryId&&state.catalogRevision===c.revision&&state.stage==='researching','WORKSHOP_HOST_STATE');
   // Freeze one installation/assignment per native baseline. An injected
   // verified=true alone is insufficient: the real scene/mentor access is
@@ -109,7 +112,7 @@ function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,aut
 // #163 models, decision 54/55 practical adapters), their decision-53 rules and
 // the pinned lesson rows, the same local authority serves all 123 tasks.
 // Without them the three-reference behaviour below is unchanged.
-function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolated,randomSeed,lessonContent,structuredTrials=null,structuredRules=null,lessons=null}={}){
+function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolated,randomSeed,lessonContent,structuredTrials=null,structuredRules=null,lessons=null,study=false,localOwnerId='hero'}={}){
  if(enabled!==true)return Object.freeze({enabled:false});
  ok(typeof randomSeed==='function'&&typeof discovery?.readSavedResearchAssignment==='function','NATIVE_REFERENCE_PORTS');
  ok(structuredTrials===null&&structuredRules===null&&lessons===null||
@@ -117,8 +120,13 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
   typeof structuredRules?.readRule==='function'&&typeof structuredRules.quote==='function'&&typeof lessons==='function','NATIVE_RESEARCH_PORTS');
  const structured=structuredTrials?structuredTrials.list().filter(t=>structuredTrials.promptTaskIds().includes(t.taskId)):[];
  const structuredIds=new Set(structured.map(t=>t.taskId));
- const initial=game.S(),slot=game.U()?.slot,runId=initial?.persist?.run_id,ownerId=initial?.discovery?.ownerId;
- ok(game.persistValid(initial)&&[1,2,3].includes(slot)&&id(runId)&&id(ownerId)&&initial.discovery.runId===runId,'NATIVE_REFERENCE_CONTEXT');
+ ok(study===false||study===true&&structuredTrials!==null,'NATIVE_STUDY_PORTS');
+ const initial=game.S(),slot=game.U()?.slot,runId=initial?.persist?.run_id;
+ // A save without Discovery data has the local owner, as in Discovery's own
+ // save projection; free study does not need a Discovery record.
+ const ownerId=initial?.discovery===undefined&&study?localOwnerId:initial?.discovery?.ownerId;
+ const discoveryOk=s=>s.discovery===undefined&&study||s.discovery?.ownerId===ownerId&&s.discovery.runId===runId;
+ ok(game.persistValid(initial)&&[1,2,3].includes(slot)&&id(runId)&&id(ownerId)&&discoveryOk(initial),'NATIVE_REFERENCE_CONTEXT');
  const design=require('./research-index').designSnapshot(),trials=require('../Valcrest_Research_1.5/electrica/trials');
  const models=[['MEC-001','weigh'],['OPT-001','mirror'],['ELE-006','nodeRead']];
  ok(models.every(([,name])=>typeof trials[name]==='function'),'NATIVE_REFERENCE_SOLVER');
@@ -134,7 +142,7 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
  const token=Object.freeze({});
  function live(){
   const s=game.S(),u=game.U();
-  ok(game.persistValid(s)&&u?.slot===slot&&s.persist.run_id===runId&&s.discovery?.ownerId===ownerId&&s.discovery.runId===runId&&!s.combat&&!s.suspendedCombat&&!s.persistPending&&!u.busy&&!u.play&&!u.saveConflict,'NATIVE_REFERENCE_CONTEXT');
+  ok(game.persistValid(s)&&u?.slot===slot&&s.persist.run_id===runId&&discoveryOk(s)&&!s.combat&&!s.suspendedCombat&&!s.persistPending&&!u.busy&&!u.play&&!u.saveConflict,'NATIVE_REFERENCE_CONTEXT');
   return s;
  }
  const project=i=>structuredTrials?projectCatalog(i,structuredTrials):projectCatalog(i);
@@ -149,14 +157,47 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
   return {verified:true,ownerId,runId,epoch:localEpoch(s,ownerId),catalogRevision:c.revision,designRevision:design.revision,installationRevision,
    trials:[...models.map(([taskId,trial])=>({taskId,trial,verified:true})),...structured.map(structuredTrial)]};
  }
+ // Decision 57 (variant B): free study. Each lesson of the original #163
+ // curriculum can be studied with its lead or deputy mentor. One read-only
+ // study record per mentor and lesson keeps its plan stable; the order is
+ // enforced at listing and launch: only the next unsolved lesson of a
+ // discipline in curriculum order. Nothing is stored in Discovery.
+ const studyRegistry=study?discovery.createRegistry(c.snapshot()):null;
+ const studyKeys=study?[...new Set(design.tasks.flatMap(t=>[t.leadMentorId,t.deputyMentorId]))]:[];
+ const solved=s=>s.spellcraft?.workshop?.research?.awards??{};
+ const nextLesson=(s,disciplineId)=>design.tasks.find(t=>t.disciplineId===disciplineId&&!Object.hasOwn(solved(s),t.id))?.id??null;
+ function parseStudy(discoveryId){
+  ok(study&&typeof discoveryId==='string','NATIVE_STUDY_RECORD');
+  const m=/^study\.(.+)\.([A-Z]{3}-\d{3})$/.exec(discoveryId),t=m&&design.tasks.find(x=>x.id===m[2]);
+  ok(m&&t&&studyKeys.includes(m[1])&&[t.leadMentorId,t.deputyMentorId].includes(m[1]),'NATIVE_STUDY_RECORD');
+  return {key:m[1],task:t};
+ }
+ function studyState(discoveryId){
+  const {key}=parseStudy(discoveryId);
+  const school=c.snapshot().schools.find(x=>x.mentorIds.includes(key)&&['resolved','missing-asset'].includes(studyRegistry.resolveSchool(x.id,x.kind).status));
+  ok(school,'NATIVE_STUDY_SCHOOL');
+  return {schemaVersion:1,id:discoveryId,ownerId,revision:0,catalogRevision:c.revision,stage:'researching',
+   draft:{kind:'core',title:'Studium',intent:'Lektion beim Lehrmeister',primarySchoolId:school.id,schoolKind:school.kind},researchEvidence:[],assessment:null,simulation:null};
+ }
+ function studyAssignment(discoveryId,catalog){
+  const {key,task}=parseStudy(discoveryId),e=catalog.tasks.find(x=>x.id===task.id);
+  ok(e,'NATIVE_STUDY_RECORD');const foundation=e.researchKind==='foundation';
+  return {verified:true,ownerId,discoveryId,discoveryRevision:0,catalogRevision:c.revision,planId:'study-'+c.hash([key,task.id,catalog.revision]).slice(0,40),
+   researchCatalogRevision:catalog.revision,complete:true,tasks:[{assignmentId:'S-'+task.id,taskId:task.id,mentorId:key,learningGoal:e.learningGoals[0],
+    effectId:foundation?null:e.effectIds[0],required:true,purpose:foundation?'principle':'effect',researchRevision:1}]};
+ }
+ const readStudyState=study?(env,discoveryId)=>{
+  ok(env?.ownerId===ownerId&&env.runId===runId,'NATIVE_STUDY_RECORD');return studyState(discoveryId);
+ }:undefined;
  function readAssignment(env,state,catalog){
   const s=live(),i=installation();
   ok(same(env.save,s)&&env.ownerId===ownerId&&env.runId===runId&&env.epoch===i.epoch&&env.revision===s.persist.revision&&catalog.revision===project(i).revision,'NATIVE_REFERENCE_ASSIGNMENT');
+  if(study&&state?.id?.startsWith('study.')){ok(same(state,studyState(state.id)),'NATIVE_REFERENCE_ASSIGNMENT');return studyAssignment(state.id,catalog);}
   const actual=discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:state.id,requestId:'native-reference-read'}).state;
   ok(same(actual,state),'NATIVE_REFERENCE_ASSIGNMENT');
   return discovery.readSavedResearchAssignment({state:actual,catalog,context:{verified:true,ownerId,runId,epoch:i.epoch,saveRevision:s.persist.revision,catalogRevision:c.revision}});
  }
- const api=createNativeWorkshopHost({enabled:true,game,discovery,openIsolated,
+ const api=createNativeWorkshopHost({enabled:true,game,discovery,openIsolated,readStudyState,
   ...(structuredTrials?{structuredTrials,readRule:readRuleFor}:{}),
   readLessonHint:lessonHint,
   authenticate:async session=>{live();return session===token?{actorId:ownerId}:null;},
@@ -165,8 +206,12 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
   readAssignment,
   allocateTrial:async(b,trial)=>{
    const s=live(),i=installation(),catalog=project(i),env={verified:true,ownerId,runId,epoch:i.epoch,revision:s.persist.revision,save:copy(s)};
-   const state=discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:b.discoveryId,requestId:'native-reference-allocate'}).state;
+   const isStudyRecord=study&&b.discoveryId.startsWith('study.');
+   const state=isStudyRecord?studyState(b.discoveryId):discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:b.discoveryId,requestId:'native-reference-allocate'}).state;
    const a=readAssignment(env,state,catalog),t=a.tasks.find(t=>t.assignmentId===b.assignmentId);
+   // Study order and one open attempt per lesson across all mentors.
+   if(isStudyRecord)ok(nextLesson(s,parseStudy(b.discoveryId).task.disciplineId)===b.taskId&&
+    !Object.values(s.spellcraft?.workshop?.attempts??{}).some(x=>x.status==='open'&&x.taskId===b.taskId&&x.discoveryId!==b.discoveryId),'NATIVE_STUDY_ORDER');
    ok(b.actorId===ownerId&&b.runId===runId&&b.epoch===i.epoch&&b.researchCatalogRevision===catalog.revision&&b.planId===a.planId&&b.discoveryRevision===a.discoveryRevision&&t&&
     ['taskId','learningGoal','effectId','researchRevision'].every(k=>t[k]===b[k])&&(models.some(m=>m[0]===b.taskId&&m[1]===trial)||structuredIds.has(b.taskId)&&trial==='arcane-structured-v1'),'NATIVE_REFERENCE_ALLOCATION');
    const seed=randomSeed();ok(int(seed,0,4294967295),'NATIVE_REFERENCE_SEED');
@@ -174,13 +219,23 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
    return {verified:true,taskId:b.taskId,trial,researchCatalogRevision:catalog.revision,stage:seed%3,seed};
   }
  });
- const recovery=createStaleReservationRecovery({game,discovery,openIsolated,ownerId,runId,slot});
+ const recovery=createStaleReservationRecovery({game,discovery,openIsolated,ownerId,runId,slot,readStudyState});
  function listResearch(){
   const s=live(),i=installation(),catalog=project(i),context={verified:true,ownerId,runId,epoch:i.epoch,saveRevision:s.persist.revision,mode:'world',hostReady:true,catalogRevision:c.revision};
   const env={verified:true,ownerId,runId,epoch:i.epoch,revision:s.persist.revision,save:copy(s)},registry=discovery.createRegistry(c.snapshot()),rows=[];
-  for(const record of s.discovery.records){
-   if(record.stage!=='researching'||!record.researchAssignment||record.catalogRevision!==c.revision||record.researchAssignment.epoch!==i.epoch||record.researchAssignment.assignment?.researchCatalogRevision!==catalog.revision)continue;
-   const state=discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:record.id,requestId:'native-reference-list'}).state;
+  // Discovery assignments first, then the free-study lessons (next unsolved
+  // lesson per discipline; lead mentor before deputy; one row per lesson).
+  const studyIds=[];
+  if(study)for(const d of [...new Set(design.tasks.map(t=>t.disciplineId))]){
+   const next=nextLesson(s,d);if(!next)continue;const t=design.tasks.find(x=>x.id===next);
+   const open=Object.values(s.spellcraft?.workshop?.attempts??{}).find(x=>x.status==='open'&&x.taskId===next&&x.discoveryId?.startsWith('study.'));
+   for(const key of open?[parseStudy(open.discoveryId).key]:[t.leadMentorId,t.deputyMentorId])studyIds.push('study.'+key+'.'+next);
+  }
+  const listedStudy=new Set();
+  for(const record of [...(s.discovery?.records??[]),...studyIds.map(x=>({id:x,study:true}))]){
+   if(!record.study&&(record.stage!=='researching'||!record.researchAssignment||record.catalogRevision!==c.revision||record.researchAssignment.epoch!==i.epoch||record.researchAssignment.assignment?.researchCatalogRevision!==catalog.revision))continue;
+   if(record.study&&listedStudy.has(parseStudy(record.id).task.id))continue;
+   const state=record.study?studyState(record.id):discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:record.id,requestId:'native-reference-list'}).state;
    const a=readAssignment(env,state,catalog),access=projectAccess(game,context,a,i,structuredTrials??undefined);
    const plan=discovery.planDiscoveryResearch({state,registry,assignment:a,catalog,access});
    for(const t of plan.tasks.filter(t=>t.status==='available'&&(Object.hasOwn(content.rows,t.taskId)||structuredIds.has(t.taskId)))){
@@ -193,7 +248,8 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
      // deliberately not an authoritative price or an invitation to start.
      ok(q.status==='reference-rule'&&q.mana===0&&Object.keys(q.materials).length===0,'RESEARCH_RULE_UNAVAILABLE');
      const policy=rules.resourcePolicy(q.type);
-     rows.push({discoveryId:state.id,planId:plan.planId,assignmentId:t.assignmentId,taskId:t.taskId,name:teaching.name,mentorName,resume,minutes:q.minutes,kind:'reference',
+     listedStudy.add(t.taskId);
+     rows.push({discoveryId:state.id,planId:plan.planId,assignmentId:t.assignmentId,taskId:t.taskId,name:teaching.name,mentorName,resume,minutes:q.minutes,kind:'reference',study:!!record.study,
       costs:{mana:q.mana,materials:[],failurePercent:policy.failurePercent,abortPercent:policy.abortPercent,baseResearchXP:q.baseXP}});
      continue;
     }
@@ -204,7 +260,8 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
     ok(practical||q.status==='structured-simulation-rule'&&q.mana===0&&Object.keys(q.materials).length===0,'RESEARCH_RULE_UNAVAILABLE');
     const recipe=practical?q.recipe:{mana:q.mana,materials:q.materials},policy=practical?{failurePercent:q.failurePercent,abortPercent:q.abortPercent}:rules.resourcePolicy(q.type);
     const names=game.MATS??{};
-    rows.push({discoveryId:state.id,planId:plan.planId,assignmentId:t.assignmentId,taskId:t.taskId,name:lessons(t.taskId).name,mentorName,resume,minutes:q.minutes,kind:practical?'practical':'model',
+    listedStudy.add(t.taskId);
+    rows.push({discoveryId:state.id,planId:plan.planId,assignmentId:t.assignmentId,taskId:t.taskId,name:lessons(t.taskId).name,mentorName,resume,minutes:q.minutes,kind:practical?'practical':'model',study:!!record.study,
      costs:{mana:recipe.mana,materials:Object.entries(recipe.materials).map(([k,n])=>({id:k,name:typeof names[k]==='string'?names[k]:k,amount:n})),
       failurePercent:policy.failurePercent,abortPercent:policy.abortPercent,baseResearchXP:q.baseXP}});
    }

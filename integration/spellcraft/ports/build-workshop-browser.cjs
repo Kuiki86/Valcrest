@@ -10,7 +10,9 @@ const modules=new Map(),add=(file,source)=>modules.set(file,source);
 const primitive=path.join(root,'data/spellcraft-native-primitives.js');
 add('node:util','module.exports={isDeepStrictEqual:p.same};');
 add(primitive,'module.exports=p;');
-add(path.join(engine,'modular_transaction.js'),'module.exports=p;');
+// Reference-only bundles need just ok/int/id; research bundles execute real
+// casts (practical benches) and therefore get the canonical transaction module.
+if(!process.env.ARCANE_RESEARCH_SHA)add(path.join(engine,'modular_transaction.js'),'module.exports=p;');
 const json=JSON.stringify;
 const freeze=c.freeze.toString();
 add(path.join(ports,'catalog.js'),'const freeze='+freeze+';const snapshot=freeze('+json(c.snapshot())+'),spells=freeze('+json(c.spellSnapshot())+');module.exports={freeze,hash:p.hash,revision:'+json(c.revision)+',snapshot:()=>snapshot,spellSnapshot:()=>spells};');
@@ -104,8 +106,9 @@ const researchExport=!researchContent?'':
  'const practical=['+practicalFiles.map(n=>'load('+json(key(path.join(ports,n+'.js')))+')').join(',')+'].flat();\n'+
  'const researchData='+json(researchContent)+',lessons=id=>researchData.lessons[id];\n'+
  'export const researchSourceCommit=researchData.sourceCommit;\n'+
+ 'export const practicalBenches=Object.freeze(practical.map(x=>Object.freeze({taskId:x.taskId,revision:x.revision,execute:(spec,answer)=>x.execute(structuredClone(spec),structuredClone(answer))})));\n'+
  'export function createNativeResearchWorkshop(config){const structuredTrials=structuredFactory.createStructuredResearch({sourceCommit:researchData.sourceCommit,design:design.designSnapshot(),catalogRevision:catalogue.revision,models,practical,teachingPractical:policy.teachingIds,lessons});'+
- 'return host.createNativeReferenceWorkshop({...config,discovery:{...launch,...completion,...save,...registry,...assignments},lessonContent:'+json(lessonContent)+',randomSeed:()=>globalThis.crypto.getRandomValues(new Uint32Array(1))[0],structuredTrials,structuredRules:rules.createStructuredSimulationRules(structuredTrials.virtualTaskIds()),lessons});}\n';
+ 'return host.createNativeReferenceWorkshop({...config,discovery:{...launch,...completion,...save,...registry,...assignments},lessonContent:'+json(lessonContent)+',randomSeed:()=>globalThis.crypto.getRandomValues(new Uint32Array(1))[0],structuredTrials,structuredRules:rules.createStructuredSimulationRules(structuredTrials.virtualTaskIds()),lessons,study:true});}\n';
 const target=process.argv[2];if(!target)throw Error('OUTPUT_PATH_REQUIRED');
 fs.writeFileSync(target,output+researchExport);
 console.log('Native workshop browser bundle',c.revision,Buffer.byteLength(output),'bytes');

@@ -60,6 +60,8 @@ if [[ -f "$base/../discovery/registry.mjs" ]]; then
   node "$base/ports/discovery.contract.mjs" "$base/../discovery" "$host"
   node "$base/ports/native-persistent.contract.mjs" "$base/../discovery" "$host"
   if [[ -n "${CHROME:-}" ]]; then python3 "$base/ports/native-arena-browser.contract.py" "$host"; python3 "$base/ports/native-workshop-browser.contract.py" "$host"; fi
+  # Decision 57: free study in the real game (needs the pinned research source).
+  if [[ -n "${CHROME:-}" && -n "${ARCANE_RESEARCH_SHA:-}" ]]; then python3 "$base/ports/native-study-browser.contract.py" "$host"; fi
  else
   node "$base/ports/discovery.contract.mjs" "$base/../discovery"
  fi

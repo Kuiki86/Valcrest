@@ -9,19 +9,20 @@ const {createExistingSaveBoundary}=require('./existing-save');
 const {createNativeWorkshopImpact}=require('./native-workshop-impact');
 const {planReservation}=require('./research-reservations');
 const c=require('./catalog'),copy=structuredClone;
-function createStaleReservationRecovery({game,discovery,openIsolated,ownerId,runId,slot}){
+function createStaleReservationRecovery({game,discovery,openIsolated,ownerId,runId,slot,readStudyState}){
+ const study=typeof readStudyState==='function';
  ok(id(ownerId)&&id(runId)&&[1,2,3].includes(slot)&&typeof discovery?.readDiscoveryProjection==='function','STALE_RESEARCH_CONTEXT');
  const boundary=createExistingSaveBoundary(game);
  function open(revision){
   const e=boundary.open(runId,revision);
-  ok(e.slot===slot&&e.base.discovery?.ownerId===ownerId&&e.base.discovery.runId===runId,'STALE_RESEARCH_CONTEXT');
+  ok(e.slot===slot&&(e.base.discovery===undefined&&study||e.base.discovery?.ownerId===ownerId&&e.base.discovery.runId===runId),'STALE_RESEARCH_CONTEXT');
   return e;
  }
  function status(base,t){
   ok(t?.verified===true&&t.actorId===ownerId&&t.runId===runId&&id(t.attemptId)&&id(t.discoveryId)&&
    int(t.epoch)&&int(t.discoveryRevision)&&t.status==='open'&&t.resourceReservation?.status==='reserved','STALE_RESEARCH_RESERVATION');
   const epoch=localEpoch(base,ownerId),env={verified:true,ownerId,runId,epoch,revision:base.persist.revision,save:copy(base)};
-  const state=discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:t.discoveryId,requestId:'stale-research-read'}).state;
+  const state=study&&t.discoveryId.startsWith('study.')?readStudyState(env,t.discoveryId):discovery.readDiscoveryProjection(env,{principalId:ownerId,discoveryId:t.discoveryId,requestId:'stale-research-read'}).state;
   ok(state?.ownerId===ownerId&&state.revision>=t.discoveryRevision&&epoch>=t.epoch,'STALE_RESEARCH_CONTEXT');
   // Do not infer staleness from a missing mentor, temporary unavailability,
   // or the limited three-reference installation's research-catalog stamp.

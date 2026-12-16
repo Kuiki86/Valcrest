@@ -100,8 +100,13 @@ try:
         section.get_by_role('button',name='Schließen').click()
         if os.environ.get('ARCANE_RESEARCH_SHA'):
             # Original #163 laboratory bound to the saved attempt (virtual model ELE-001).
-            expect(page.locator('#vc-native-research-workshop section.card')).to_have_count(1)
-            card=page.locator('#vc-native-research-workshop section.card')
+            # The Discovery assignment card, distinct from free-study cards (decision 57).
+            name=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require(process.argv[1]).loadLessonContent().lessons['ELE-001'].name))",str(ports/'arcane-reference-content.cjs')]))
+            cards=page.locator('#vc-native-research-workshop section.card')
+            expect(cards.filter(has_text='Freies Studium').first).to_be_visible()
+            card=cards.filter(has=page.get_by_role('heading',name=name,exact=True))
+            expect(card).to_have_count(1)
+            expect(card).not_to_contain_text('Freies Studium')
             expect(card).to_contain_text('keine Materialien')
             card.get_by_role('button',name='Aufgabe öffnen').click()
             frame=page.frame_locator('#vc-native-research-workshop iframe')
@@ -121,7 +126,12 @@ try:
             assert done['xp']==1100,done
             frame.get_by_role('button',name='Versuch schließen').click()
             print('PASS original #163 laboratory in game: bound seed, lesson help, native completion and research XP (ELE-001)')
-        expect(page.get_by_text('Hier ist aktuell keine offene Forschungsaufgabe verfügbar.')).to_be_visible()
+        if os.environ.get('ARCANE_RESEARCH_SHA'):
+            # Assignment done; only free-study lessons of the present mentor remain.
+            expect(page.locator('#vc-native-research-workshop section.card').filter(has_not_text='Freies Studium')).to_have_count(0)
+            expect(page.locator('#vc-native-research-workshop section.card').filter(has_text='Freies Studium').first).to_be_visible()
+        else:
+            expect(page.get_by_text('Hier ist aktuell keine offene Forschungsaufgabe verfügbar.')).to_be_visible()
         context.close();browser.close()
         print('PASS engine '+engine)
     print('PASS real mobile native workshop, canonical time/discipline XP/help, slot 2 reload')
