@@ -235,12 +235,17 @@ async function discoveryOpenFromSpellbook(){
   const {openDiscoveryHostModal}=await import(new URL('integration/discovery/host-modal.mjs',document.baseURI).href);
   if(!stillCurrent()||U.view!=='spells'||$('#modal').classList.contains('on'))return;
   const requireCurrent=()=>{if(!stillCurrent())throw Error('DISCOVERY_CONTEXT_CHANGED')};
+  // Use Claude's original native workshop where available. Explicit native
+  // hosts must never fall back to the old scalar research presenter.
+  const nativeWorkshopAvailable=()=>typeof spellcraftResearchEntryAvailable==='function'&&typeof spellcraftOpenResearchWorkshop==='function'&&spellcraftResearchEntryAvailable();
+  const nativeResearch=host.researchMode==='native'||nativeWorkshopAvailable();
   openDiscoveryHostModal({enabled:true,document,openModal:modal,closeModal,
    readScreen:async()=>{requireCurrent();const screen=await host.readScreen();requireCurrent();if(screen?.runId!==run)throw Error('DISCOVERY_RUN_CHANGED');return screen},
    execute:async command=>{requireCurrent();return host.execute(command)},
-   newId:()=>host.newId(),
-   openResearch:typeof host.openResearch==='function'?async command=>{requireCurrent();const v=await host.openResearch(command);requireCurrent();return v}:undefined,
-   completeResearch:typeof host.completeResearch==='function'?async command=>{requireCurrent();const v=await host.completeResearch(command);requireCurrent();return v}:undefined});
+   newId:()=>host.newId(),nativeResearch,
+   openNativeWorkshop:nativeResearch&&nativeWorkshopAvailable()?()=>{if(stillCurrent()&&U.view==='spells'&&nativeWorkshopAvailable())return spellcraftOpenResearchWorkshop();}:undefined,
+   openResearch:!nativeResearch&&typeof host.openResearch==='function'?async command=>{requireCurrent();const v=await host.openResearch(command);requireCurrent();return v}:undefined,
+   completeResearch:!nativeResearch&&typeof host.completeResearch==='function'?async command=>{requireCurrent();const v=await host.completeResearch(command);requireCurrent();return v}:undefined});
  }catch(e){if(stillCurrent())toast('Liber Inventorum derzeit nicht verfügbar.')}
 }
 function spellView(){const h=H(),slots=runeSlots();

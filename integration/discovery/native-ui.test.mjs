@@ -37,5 +37,13 @@ export async function nativeUiCases(mount,A){
  await panel.refresh();A.ok(root.textContent.includes('Nur Leseansicht'));A.equal(byButton(root,'Einordnen'),undefined);A.equal(byButton(root,'Aufgabe öffnen'),undefined);
  await byButton(root,'Schließen').click();A.equal(closed,true);A.equal(root.children.length,0);
  A.ok(reads>=4);
+ // With the canonical native workshop installed the older scalar presenter
+ // cannot open or consume an attempt. Navigation itself creates no order.
+ data.hostReady=true;data.records[0].stage='researching';let nativeOpened=0;
+ const nativeRoot=new N('root',doc),nativePanel=mount(nativeRoot,{readScreen:async()=>copy(data),execute:async()=>{throw Error('must not execute');},newId:()=>{throw Error('must not allocate');},nativeResearch:true,openNativeWorkshop:()=>{nativeOpened++;},openResearch:()=>{throw Error('legacy launch forbidden');},completeResearch:()=>{throw Error('legacy completion forbidden');}});
+ await nativePanel.ready;await byButton(nativeRoot,'<img src=x> · Entdeckung').click();
+ A.equal(byButton(nativeRoot,'Aufgabe öffnen'),undefined);await byButton(nativeRoot,'Forschungswerkstatt öffnen').click();A.equal(nativeOpened,1);nativePanel.close();
+ const blockedRoot=new N('root',doc),blocked=mount(blockedRoot,{readScreen:async()=>copy(data),execute:async()=>{},newId:()=> 'req-x',nativeResearch:true,openResearch:()=>{throw Error('legacy launch forbidden');}});
+ await blocked.ready;await byButton(blockedRoot,'<img src=x> · Entdeckung').click();A.equal(byButton(blockedRoot,'Aufgabe öffnen'),undefined);A.equal(byButton(blockedRoot,'Forschungswerkstatt öffnen'),undefined);A.match(blockedRoot.textContent,/originale Forschungswerkstatt ist/);blocked.close();
 }
 test('native player panel DOM, commands, workshop launch and fail-closed read-only mode',()=>nativeUiCases(mountDiscoveryPanel,A));

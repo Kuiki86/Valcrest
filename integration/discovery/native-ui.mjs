@@ -5,7 +5,7 @@ const names={fusion:'Fusion',core:'Zauberkern',variant:'Variante',tactic:'Kampft
 const actions={classify:'Einordnen',startResearch:'Forschung beginnen',researchComplete:'Forschungsabschlüsse prüfen',balanceComplete:'Balancing prüfen',simulationComplete:'Simulation prüfen',review:'Qualitätsprüfung',confirmSubmission:'Versand im Spielstand bestätigen',grantExperiment:'Persönliche Freigabe prüfen',reopenInnovation:'Erneut erforschen',finalizeMigration:'Offizielle Integration abgleichen'};
 // Mount in a native modal/view with a host-backed read service and command API.
 // No direct network, localStorage, fake proofs, credentials or HTML rendering.
-export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,completeResearch,onClose,showHeading=true,nativeCloseAction=false}){
+export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,completeResearch,nativeResearch=false,openNativeWorkshop,onClose,showHeading=true,nativeCloseAction=false}){
  if(!root||typeof root.replaceChildren!=='function'||![readScreen,execute,newId].every(f=>typeof f==='function'))throw Error('NATIVE_UI_PORTS');
  const document=root.ownerDocument;let screen=null,selected=null,busy=false,closed=false,readSequence=0,activeResearch=null;
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);return n;};
@@ -61,12 +61,17 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
    if(r.masteryReserve)add(panel,'p','Meisterschaftsreserve: '+r.masteryReserve.remainingRanks);
    if(r.quality){add(panel,'h4','Qualität: '+r.quality.score+'/100');for(const c of r.quality.criteria)add(panel,'p',c.key+': '+(c.points??'–')+'/'+c.weight);for(const g of r.quality.checks)add(panel,'p',g.key+': '+g.status);}
    if(r.questions.length){add(panel,'h4','Offene Forschungsfragen');for(const q of r.questions){add(panel,'p',q.reason);if(screen.hostReady===true&&r.actions.includes('answer')&&q.choices.length){const select=options(panel,'Antwort',q.choices.map(c=>({value:c.id,label:c.label})));button(panel,'Antwort bestätigen',()=>{const answer={field:q.field,choiceId:select.value};return run(()=>submit('answer',r.id,{answer}));});}}}
-   if(r.research){add(panel,'h4','Forschungswerkstatt');for(const t of r.research.tasks){add(panel,'p',[t.disciplineId,t.taskId,t.mentorName,t.status].filter(Boolean).join(' · '));if(openResearch&&screen.hostReady===true&&r.stage==='researching'&&t.status==='available')button(panel,'Aufgabe öffnen',()=>run(async()=>{
+   if(r.research){add(panel,'h4','Forschungswerkstatt');for(const t of r.research.tasks){add(panel,'p',[t.disciplineId,t.taskId,t.mentorName,t.status].filter(Boolean).join(' · '));if(!nativeResearch&&openResearch&&screen.hostReady===true&&r.stage==='researching'&&t.status==='available')button(panel,'Aufgabe öffnen',()=>run(async()=>{
       const q={requestId:newId(),discoveryId:r.id,planId:r.research.planId,assignmentId:t.assignmentId,expectedSaveRevision:screen.saveRevision,expectedRunId:screen.runId};
       const response=await openResearch(q);
       if(completeResearch){const view=describeResearchPrompt(response);activeResearch={...view,discoveryId:r.id,discoveryRevision:r.revision,runId:q.expectedRunId};}
-     }),!!activeResearch);}}
-   if(activeResearch?.discoveryId===r.id&&screen.hostReady===true&&typeof completeResearch==='function'){
+     }),!!activeResearch);}
+    if(nativeResearch&&screen.hostReady===true&&r.stage==='researching'){
+     if(typeof openNativeWorkshop==='function')button(panel,'Forschungswerkstatt öffnen',()=>{if(!busy&&!closed)return openNativeWorkshop();});
+     else add(panel,'p','Die originale Forschungswerkstatt ist am aktuellen Ort oder im Spielzustand nicht verfügbar.');
+    }
+   }
+   if(!nativeResearch&&activeResearch?.discoveryId===r.id&&screen.hostReady===true&&typeof completeResearch==='function'){
     const puzzle=activeResearch;add(panel,'h4',puzzle.title);add(panel,'p',puzzle.description);
     const answer=puzzle.choices?options(panel,'Antwort',puzzle.choices):field(panel,'Antwort');
     if(!puzzle.choices){answer.type='number';answer.min=String(puzzle.min);answer.max=String(puzzle.max);answer.step='1';}
