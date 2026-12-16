@@ -69,8 +69,9 @@ function deriveQuestionRows({state,registry,spellCatalog,knownEffectIds,visibleS
   if(choices.length)rows.push({field:'sourceAbilityId',choices:cap(choices)});
  }
  if(open.has('coreRoles')){
-  // Ordered cost roles stay ordered; only known cores of the scope.
-  const cores=scope.filter(r=>r.kind==='core'),choices=[];
+  // Ordered cost roles stay ordered; all known cores (fusions cross schools,
+  // decision 60), never unknown ones.
+  const cores=all.filter(r=>r.kind==='core'),choices=[];
   for(const a of cores)for(const b of cores)if(a!==b)choices.push({id:'cores:'+a.id+'.'+b.id,label:quote(a.name)+' + '+quote(b.name),value:[a.id,b.id]});
   if(choices.length)rows.push({field:'coreRoles',choices:cap(choices)});
  }
