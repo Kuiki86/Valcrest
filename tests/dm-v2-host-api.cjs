@@ -26,6 +26,7 @@ const reply={choices:[{message:{content:'{"narration":"OK"}'}}],usage:{prompt_to
  queue.push(new Error('offline'),error('billing',402,'credit'),stream([{candidates:[{content:{parts:[{thought:true,text:'hidden'},{text:'Gemini OK'}]}}],usageMetadata:{promptTokenCount:200,candidatesTokenCount:8,thoughtsTokenCount:4,totalTokenCount:212}}]));
  assert.equal((await sandbox.dmxAuto('JSON',{usageTurn:3,noAlt:true})).text,'Gemini OK');
  assert.equal(sandbox.U.dmxUsed,'gemini');
+ sandbox.U.dmxRest={}; // Nach dem Ratenlimit oben ruht das Modell; hier wieder frei.
  queue.push(error('not_granted',403,'permission'));
  await assert.rejects(sandbox.dmxAuto('JSON',{usageTurn:4}),e=>e.code==='not_granted');
  assert.equal(queue.length,0);
