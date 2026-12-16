@@ -5,8 +5,13 @@ import {inspectSharedCatalog,createDiscoveryRuntime} from './host-runtime.mjs';
 test('actual shared Spellcraft catalog is measured, not promoted or replaced',()=>{
  const {audit,registry,spellCatalog}=inspectSharedCatalog(shared);
  A.equal(audit.sourceRevision,shared.revision);A.equal(audit.total,207);A.equal(audit.typed,207);A.equal(audit.untyped,0);
- A.equal(audit.live,0);A.equal(audit.complete,false);A.equal(registry.complete,false);A.equal(spellCatalog.complete,false);
+ // Decision 59: the catalogue is structurally complete; nothing is live.
+ A.equal(audit.live,0);A.equal(audit.complete,true);A.equal(registry.complete,true);A.equal(spellCatalog.complete,true);
  A.equal(audit.unmapped.length,0);
- const runtime=createDiscoveryRuntime({enabled:true,sharedCatalog:shared,backend:{authenticate:async()=>({actorId:'hero'}),loadScreen:async()=>{throw Error('unused')}}});
+ const backend={authenticate:async()=>({actorId:'hero'}),loadScreen:async()=>{throw Error('unused')}};
+ // A complete catalogue alone never opens the server runtime: it still needs
+ // every authoritative backend port and the shared workshop.
+ A.throws(()=>createDiscoveryRuntime({enabled:true,sharedCatalog:shared,backend}),/RUNTIME_PORTS/);
+ const runtime=createDiscoveryRuntime({enabled:false,sharedCatalog:shared,backend});
  A.equal(runtime.ready,false);A.equal(runtime.player.openResearch,undefined);A.equal(runtime.player.execute,undefined);
 });

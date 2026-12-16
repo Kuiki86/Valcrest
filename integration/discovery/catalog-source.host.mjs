@@ -54,7 +54,7 @@ test('all cost roles agree with the canonical source and real shared engine quot
   A.ok(e.quotes.every(q=>Number.isSafeInteger(q.mana)&&q.mana>0),'quote '+r.id);
  }
 });
-test('untyped existing pairs remain visible to the reviewer without granting novelty',()=>{
+test('existing pairs are compared definitively once every entry is typed (decision 59)',()=>{
  const groups=new Map();
  for(const r of audit.rows.filter(r=>r.kind==='fusion')){
   const k=JSON.stringify([...r.coreRoles].sort());
@@ -64,8 +64,9 @@ test('untyped existing pairs remain visible to the reviewer without granting nov
  for(const rows of groups.values()){
   const draft={coreRoles:rows[0].coreRoles,profile:{trigger:'cast',target:'enemy',operations:[{capabilityId:'future',operationId:'future'}],contexts:['combat']}};
   const v=compareNovelty(draft,spellCatalog);
-  A.equal(v.status,'unknown');
-  A.deepEqual([...v.untypedRelated].sort(),rows.filter(r=>!r.typed).map(r=>r.id).sort());
+  A.deepEqual(v.untypedRelated,[]);A.ok(rows.every(r=>r.typed));
+  A.deepEqual([...v.related].sort(),rows.map(r=>r.id).sort());
+  A.equal(v.status,'same-pair-distinct-effect');
  }
  A.ok([...groups.values()].some(rows=>rows.length>1),'alternate effects must be preserved');
 });
