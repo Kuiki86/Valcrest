@@ -62,7 +62,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores)]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -99,4 +99,15 @@ test('decision 65: Gestaltwandlung is taught by the druid and sold only after Ti
  h.coreXp={tiergeist:75,steinhaut:30};A.equal(g.spellcraftCoreReady('G-023'),true);A.equal(offered(),true);
  g.profLessonReward('druide');const e=s.spellcraft.personal['lesson-G-023'];
  A.equal(e.family,'transformation');A.equal(e.effectId,'G-023');A.equal(e.rank,1);A.equal(h.cores.includes('G-023'),false);
+});
+
+test('decision 67: Erkenntnis teaches Arkane Analyse, Sphärensensorik and Sphärenortung in the engine order',()=>{
+ const g=game(),s=g.S(),h=g.H();
+ A.deepEqual([...g.PROF_SCHOOLS.erk[2]],['jaegermal','ERK-01','ERK-02','ERK-03']);
+ if(!h.cores.includes('jaegermal'))h.cores.push('jaegermal');h.coreXp={};
+ g.profLessonReward('erk');A.equal(s.spellcraft.personal['lesson-ERK-01'].family,'analysis');
+ g.profLessonReward('erk');A.equal(s.spellcraft.personal['lesson-ERK-02'].family,'sensor');
+ const xp=h.xp;g.profLessonReward('erk');A.ok(h.xp>xp);A.equal(s.spellcraft.personal['lesson-ERK-03'],undefined,'Sphärenortung needs Sphärensensorik II');
+ h.coreXp['ERK-02']=30;A.equal(g.spellcraftCoreReady('ERK-03'),true);
+ g.profLessonReward('erk');A.equal(s.spellcraft.personal['lesson-ERK-03'].family,'tracking');
 });

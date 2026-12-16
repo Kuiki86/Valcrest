@@ -128,14 +128,33 @@ function spellcraftPersonalFamilyOk(e,E){if(!e||!E||!Number.isSafeInteger(e.rank
  if(e.family==='vitalityFusion')return e.rank<=4&&Object.hasOwn(E.vitality?.fusions??{},e.effectId);
  if(e.family==='transformation')return e.rank<=5&&e.effectId===E.transformation?.core;
  if(e.family==='transformationFusion')return e.rank<=4&&Object.hasOwn(E.transformation?.fusions??{},e.effectId);
+ if(e.family==='insight')return e.rank<=4&&SPELLCRAFT_INSIGHT_COMBAT.includes(E.insight?.fusions?.[e.effectId]?.effect);
+ if(e.family==='sensor')return e.rank<=5&&e.effectId==='ERK-02'&&!!E.insight;
  return false}
+// Spellbook: every personal Spellcraft spell; combat=false for those that only
+// work outside combat (decision 67: Arkane Analyse, Sphärenortung, story insights).
+function spellcraftPersonalKnown(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();if(!x||!E)return[];const live=new Set(spellcraftPersonalSpells().map(([k])=>k));
+ return Object.entries(x).filter(([k,e])=>live.has(k)||['analysis','tracking'].includes(e?.family)||e?.family==='insight'&&Object.hasOwn(E.insight?.fusions??{},e.effectId)).map(([k,e])=>[k,e,live.has(k)])}
+function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.family){
+ case 'elementShield':return 'Elementschild ('+(EL[E.shield.profiles[e.effectId]]?.[0]??'')+')';
+ case 'boost':return 'Verstärkung '+(STL[E.strengthening.fusions[e.effectId]]??'');
+ case 'strengthening':return 'Verstärkung nach Wahl';
+ case 'vitality':return 'Segen: mehr Lebenspunkte';
+ case 'vitalityFusion':return {bastion:'Segen mit Bastion',steadfast:'Segen: Widerstand gegen Betäuben und Verschieben',light:'Segen: Licht gegen Untote'}[E.vitality.fusions[e.effectId]]??'Segen';
+ case 'transformation':return 'Verwandlung in ein Tier';
+ case 'transformationFusion':return {shadow:'Tiergestalt mit Tarnung',armor:'Tiergestalt mit Panzer',wind:'fliegende Tiergestalt',wild:'Tiergestalt mit Regeneration'}[E.transformation.fusions[e.effectId]]??'Tiergestalt';
+ case 'insight':return 'Erkenntnis';
+ case 'sensor':return 'Sensorradius: Gegner und Schleier';
+ case 'analysis':return 'Analyse von Gegenständen';
+ case 'tracking':return 'Ortung bekannter Ziele';
+ }return ''}
 function spellcraftPersonalSpells(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();return x&&E?Object.entries(x).filter(([,e])=>spellcraftPersonalFamilyOk(e,E)):[]}
-function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:E.quotes[e.effectId][e.rank-1]}
+function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'?E.insight.cores['ERK-02'].mana:E.quotes[e.effectId][e.rank-1]}
 // Decision 65: learned or bought Spellcraft cores rise like native cores.
 // Each successful cast of the core gives one core XP (hero.coreXp, the native
 // store read by coreXP/coreLv/coreRank); the rank is the native mastery
 // 0-IV, at least I (native-mastery-min-1). Rank V stays out for now.
-const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation'];
+const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation','analysis','sensor','tracking'];
 function spellcraftPersonalRank(e){return SPELLCRAFT_CORE_FAMILIES.includes(e?.family)?Math.max(1,e.rank,coreRank(e.effectId)):e.rank}
 function spellcraftCoreUse(e){if(!SPELLCRAFT_CORE_FAMILIES.includes(e?.family))return;const h=H(),a=coreRank(e.effectId);h.coreXp??={};h.coreXp[e.effectId]=(h.coreXp[e.effectId]||0)+1;const b=coreRank(e.effectId);
  if(b>a){const t=`${e.name}: Meisterschaft „${SPM[b][1]}“ (Rang ${['I','I','II','III','IV'][b]})`;if(S.combat)clog('✦ '+t);toast(t)}}
@@ -145,6 +164,8 @@ function spellcraftPersonalCast(discoveryId,choice){const row=spellcraftPersonal
 function spellcraftPersonalCastRun(discoveryId,e,choice){const c=C(),E=spellcraftCombatEngines(),cost=spellcraftPersonalCost(e);
  if(e.family==='vitality'||e.family==='vitalityFusion')return spellcraftVitalityCast(discoveryId,e,cost);
  if(e.family==='transformation'||e.family==='transformationFusion')return spellcraftFormCast(discoveryId,e,cost,choice);
+ if(e.family==='insight')return spellcraftInsightCast(discoveryId,e,cost);
+ if(e.family==='sensor')return spellcraftSensorCast(discoveryId,e,cost);
  const attribute=e.family==='boost'?E.strengthening.fusions[e.effectId]:e.family==='strengthening'?choice:null;
  if(e.family!=='elementShield'&&!E.strengthening.variants.includes(attribute))return false;
  if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
@@ -227,6 +248,39 @@ const SPELLCRAFT_FORM_BLOCKED=new Set(['atk','fist','wmT','castPick','castNow','
 // Decision 66 (author): pure stances stay usable in animal form.
 const SPELLCRAFT_FORM_STANCES=new Set(['schildwall','kampfrausch','baerengeist','banner','riposte']);
 const spellcraftFormStance=()=>{const sn=typeof subName==='function'?subName():null;return !!sn&&SPELLCRAFT_FORM_STANCES.has(SUBAB[sn]?.[2])};
+// Decision 66/67: Erkenntnis in the native combat. The engine limits range and
+// subjects (insightLimits: ERK-01 fusions one adjacent subject, ERK-02 fusions
+// rank+1 subjects within 2+rank fields, line of sight); what is revealed is the
+// author's mapping onto the game's real values. Story-only insights are not
+// castable in combat.
+const SPELLCRAFT_INSIGHT_COMBAT=['spectrum','fatigue','vitals','illusion','veilTrace','life','outline'];
+function spellcraftInsightSees(t){const c=C();if(!t||t.hp<=0)return false;if(!c?.g)return true;return !gCombat2Line(c.g.h,t)?.blocked}
+function spellcraftVeilText(e){return e.veil?`Schleier: ${VEILN[e.veil.type]??e.veil.type} Stufe ${e.veil.level}`:'kein Schleier'}
+function spellcraftInsightFinding(effect,e){const ratio=e.max>0?e.hp/e.max:0;
+ switch(effect){
+  case 'spectrum':{const res=[...(e.el&&e.el!=='phys'?[`${EL[e.el][0]} (eigenes Element, halber Schaden)`]:[]),...Object.entries(e.res||{}).filter(([,v])=>v).map(([k,v])=>`${EL[k]?.[0]??k} ${v} %`)],weak=Object.keys(EL).filter(a=>elMult(a,e.el)>1).map(a=>EL[a][0]);
+   return `Element ${EL[e.el]?.[0]??e.el} · Resistenzen: ${res.join(', ')||'keine'} · Schwächen: ${weak.join(', ')||'keine'}`}
+  case 'fatigue':return `Rüstungsklasse ${e.ac} · Schild ${e.shield||0}`;
+  case 'vitals':{const k=Object.entries(e.cond||{}).filter(([,v])=>v).map(([k])=>COND[k]??k);return `${Math.max(0,e.hp)} von ${e.max} LP · Zustände: ${k.join(', ')||'keine'}`}
+  case 'illusion':case 'veilTrace':return spellcraftVeilText(e);
+  case 'life':return `${e.undead?'untot':'lebend'} · ${ratio>=1?'unverletzt':ratio>=.5?'angeschlagen':'schwer verwundet'}`;
+  case 'outline':return `${{normal:'gewöhnlich',elite:'Elite',boss:'Boss'}[e.tier]??e.tier} · Rolle: ${ROLES[e.role]?.[0]??'Kämpfer'}`;
+ }return ''}
+function spellcraftInsightTargets(e){const c=C(),op=spellcraftCombatEngines().insight.fusions[e.effectId],lim=op.limits[e.rank-1];
+ if(lim.subjects===1&&lim.range===1){const t=target();return t&&dHero(t)<=1&&spellcraftInsightSees(t)?[t]:[]}
+ return alive().filter(x=>dHero(x)<=lim.range&&spellcraftInsightSees(x)).map((x,i)=>[x,i]).sort((a,b)=>dHero(a[0])-dHero(b[0])||a[1]-b[1]).slice(0,lim.subjects).map(x=>x[0])}
+function spellcraftInsightCast(discoveryId,e,cost){const c=C(),op=spellcraftCombatEngines().insight.fusions[e.effectId],lim=op.limits[e.rank-1],ts=spellcraftInsightTargets(e);
+ if(!ts.length){clog(lim.range===1?`${e.name}: Du musst direkt neben dem Ziel stehen und es sehen.`:`${e.name}: Kein Gegner in ${lim.range} Feldern Reichweite und Sicht.`);return false}
+ if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
+ for(const t of ts){t.scInsight??={};t.scInsight[op.effect]=c.round;if(op.effect==='illusion'||op.effect==='veilTrace')t.scInsight.veil=true;clog(`${e.name} – ${t.name}: ${spellcraftInsightFinding(op.effect,t)}.`)}
+ return true}
+// Sphärensensorik (ERK-02): every enemy within the sensor radius, veils included,
+// sampled once per hero turn for the engine's rounds.
+function spellcraftSensorSample(c){const s=c?.spellcraftSensor;if(!s)return;for(const t of alive().filter(x=>dHero(x)<=s.radius)){if(t.scInsight?.veil)continue;t.scInsight??={};t.scInsight.veil=true;clog(`Sphärensensorik – ${t.name}: ${spellcraftVeilText(t)}.`)}}
+function spellcraftSensorCast(discoveryId,e,cost){const c=C(),q=spellcraftCombatEngines().insight.sensor[e.rank-1];
+ if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
+ c.spellcraftSensor={discoveryId,radius:q.radius,remaining:q.rounds};clog(`${e.name}: Sensorradius ${q.radius} Felder für ${q.rounds} Runden.`);spellcraftSensorSample(c);return true}
+function spellcraftSensorTick(c){const s=c?.spellcraftSensor;if(!s)return;if(--s.remaining<=0){delete c.spellcraftSensor;clog('Die Sphärensensorik erlischt.');return}spellcraftSensorSample(c)}
 const spellcraftFormBlocks=a=>!!spellcraftForm()&&SPELLCRAFT_FORM_BLOCKED.has(a)&&!(a==='ability'&&spellcraftFormStance());
 // fusion_rules.absorb: Titanengestalt (STR) absorbs up to its rank, then the
 // Lebensbastion pool; applied before the element shield (damage_engine order).
@@ -651,7 +705,7 @@ function heroAct(fn){const c=C();if(!c||U.busy||U.play)return;spellcraftTurnPref
  enemyTurn();if(over()){finish();return}
  heroTurnStart();if(over()){finish();return}
  if(!play(null)){save();render()}}
-function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;if(c.spellcraftShield&&--c.spellcraftShield.remaining<=0){delete c.spellcraftShield;clog('Der Elementschild erlischt.')}spellcraftBoostTick(c);if(typeof spellcraftFormTick==='function')spellcraftFormTick(c);{const v=H().spellcraftVitality;if(v&&v.combatRun===c.spellcraftRun&&--v.remaining<=0)spellcraftVitalityEnd('duration')}c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){spellcraftHeroStatusWrite('slowed','clear');delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
+function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;if(c.spellcraftShield&&--c.spellcraftShield.remaining<=0){delete c.spellcraftShield;clog('Der Elementschild erlischt.')}spellcraftBoostTick(c);if(typeof spellcraftFormTick==='function')spellcraftFormTick(c);if(typeof spellcraftSensorTick==='function')spellcraftSensorTick(c);{const v=H().spellcraftVitality;if(v&&v.combatRun===c.spellcraftRun&&--v.remaining<=0)spellcraftVitalityEnd('duration')}c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){spellcraftHeroStatusWrite('slowed','clear');delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
  for(const k of['burning','poisoned','bleeding'])if(h.hc[k]){const n=dice(1,k==='burning'?6:4);h.hp-=n;clog(`Du leidest unter ${COND[k]}: ${n} Schaden.`);spellcraftHeroStatusWrite(k,'tick',h.hc[k]-1)}
  gCombat2Exposure();gCombat2Tick();if(h.hp<=0)return;
  {const m=M();if(m.regen&&h.hp>0){healHero(m.regen)}if(m.manaRegen)h.mana=Math.min(maxMana(),h.mana+m.manaRegen)}fireProcs('turn');e2('turn',{});
