@@ -814,3 +814,8 @@ Vom Autor freigegeben (16.12.2026, 09:51–10:22): persönlicher Rang alter Kern
 - **Unverändert gesperrt:** persönliche Freigaben über `grantExperiment` (Capabilities bleiben Prototyp; die Wiederentdeckung nutzt den normalen nativen Kernweg, nicht den persönlichen Berechtigungsweg). Balancing, Simulation, Review und Versand.
 - Tests: `native-rediscovery.contract.mjs` (Paket gegen echtes Spiel: Abschluss erst nach allen Lektionen, Wiederentdeckung Feuerball aus Funke, Replay, Speichern, Widerruf bei Überarbeitung, kein Treffer bei bekannten Kernen) und `native-rediscovery-browser.contract.py` (echter mobiler Spieltest: Liber Inventorum → Wiederentdecken → experimenteller Zauber im Zauberbuch → Neuladen).
 
+### Nachtrag 59 – offene Punkte (vom Autor delegiert, 16.12.2026, 10:59)
+
+- **Kein Treffer → kein lokaler Entwicklervorschlag.** Der Vorschlagsversand braucht Server, Prüfnachweise und öffentliche Redaktion (Entscheidungen zum Outbox-/Gateway-Weg). Lokal bleibt die Entdeckung „erforscht“ im Liber Inventorum; der Spieler kann sie überarbeiten und erneut erforschen. Kein Platzhalter-Vorschlag im Spielstand.
+- **Wiederentdeckung nur für die 35 nativen Kerne.** Die klassischen Element-Fusionen bleiben beim Fusionsweg des Spiels (Akademie, Materialien, Erfolgschance); eine Wiederentdeckung würde diese Kosten umgehen. Die übrigen Spellcraft-Profile (65 persönliche Profile) bleiben previewOnly, bis ihr persönlicher Lebenszyklus je Familie im echten Spiel nachgewiesen ist; erst dann wird die Wiederentdeckung je Engine erweitert. Capabilities bleiben Prototyp.
+
