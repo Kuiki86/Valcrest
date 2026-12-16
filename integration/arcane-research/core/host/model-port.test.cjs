@@ -1,0 +1,5 @@
+'use strict';
+const assert=require('node:assert/strict'),{test}=require('node:test');
+const {createResearchModelPort}=require('./model-port');
+test('disabled by default and catalog complete',()=>{const p=createResearchModelPort();assert.equal(p.catalog().length,123);assert.equal(new Set(p.catalog().map(x=>x.id)).size,123);assert.equal(p.catalog().filter(x=>x.legacyScalar).length,3);assert(p.catalog().every(x=>!x.authorization));assert.throws(()=>p.generate({}),/RESEARCH_DISABLED/);assert.throws(()=>p.check({},{}),/RESEARCH_DISABLED/);});
+test('all 123 deterministic tasks, revision and input validation',()=>{const p=createResearchModelPort({enabled:true});for(const r of p.catalog()){const s={taskId:r.id,seed:17,revision:r.revision};assert.deepEqual(p.generate(s),p.generate(s));assert.throws(()=>p.generate({...s,revision:'old'}),/INVALID_SPEC/);assert.throws(()=>p.generate({...s,seed:-1}),/INVALID_SPEC/);assert.deepEqual(p.check(s,{}),{valid:false,ok:false},r.id);}assert.throws(()=>p.generate({taskId:'unknown'}),/UNKNOWN_TASK/);});
