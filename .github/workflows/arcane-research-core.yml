@@ -36,7 +36,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test integration/arcane-research/core/host/spellcraft-real.contract.cjs
+      - name: Verify approved model source unchanged
+        run: |
+          git fetch --no-tags origin 8187d369fb033b9bbe06f6e5c77f4600357364e5
+          git diff --exit-code 8187d369fb033b9bbe06f6e5c77f4600357364e5 HEAD -- integration/arcane-research/core/arcana integration/arcane-research/core/mechanica integration/arcane-research/core/labs integration/arcane-research/core/scene-data integration/arcane-research/core/core-reference.js integration/arcane-research/core/curriculum.js
+      - run: node --test integration/arcane-research/core/host/spellcraft-real.contract.cjs integration/arcane-research/core/host/native-practical.contract.cjs
         env:
           SPELLCRAFT_PORTS: ${{ github.workspace }}/spellcraft-reference/integration/spellcraft/ports
           RESEARCH_TEST_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
