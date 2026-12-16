@@ -1,0 +1,2 @@
+# WILD-MARTIAL-CONTENT
+Twelve original teacher-text drafts in six subjects, with one practical fictional scenario and assessment rubric each. Complements WILD-CONTENT-01 and PRs 193–198. Subject labels Fernkampf and Waffenkunde are editorial teaching categories, not new skill IDs. No grants, skill thresholds, real-world hunting instructions, effects, new cores or production gameplay. The exercises are specifications, not playable minigames. Actual native lesson and exam integration remains open.
