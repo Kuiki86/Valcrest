@@ -854,6 +854,7 @@ PFERD: ${L.horse.n}, Bindung ${L.horse.bond}/100.${L.gunst?' Der Held trägt die
 function lzOffers(){if(!knappeL()||S.combat)return[];const L=LZ(),o=[],m=S.min??420,f=S.flags;
  if(L.feld)return[`<button class="opt" data-a="lz" data-v="feld"><span><b>Feldübung fortsetzen</b><br><span class="small mute">Tag ${L.feld.stage} von 3 im Wald vor der Hainmauer</span></span></button>`];
  if(S.loc!=='kronhuegel')return o;
+ if(squirePracticeAllowed())o.push(`<button class="opt" data-a="lz" data-v="disciplinae:open"><span><b>Liber Disciplinae – Prüfungswerkstatt</b><br><span class="small mute">Unterricht und freie Übungen · ohne Spielbelohnungen</span></span></button>`);
  if(m>=420&&m<1260&&f.lzUeb!==S.day)o.push(`<button class="opt" data-a="lz" data-v="uebung"><span><b>Übungskampf auf dem Exerzierplatz</b><br><span class="small mute">Gegen einen Kameraden ${mySchool()?'der '+schoolName(LRIV[mySchool()]):''} · Ruhm und EP</span></span></button>`);
  if(f.lzStall!==S.day)o.push(`<button class="opt" data-a="lz" data-v="stall"><span><b>Stalldienst bei ${esc(L.horse.n)}</b><br><span class="small mute">Bindung ${L.horse.bond}/100 · 30 Minuten</span></span></button>`);
  if(m>=480&&m<1200&&f.lzWache!==S.day)o.push(`<button class="opt" data-a="lz" data-v="wache"><span><b>Wachdienst und Patrouille</b><br><span class="small mute">Mit einem Kameraden durch die Stadt · 3 Stunden</span></span></button>`);
@@ -861,7 +862,7 @@ function lzOffers(){if(!knappeL()||S.combat)return[];const L=LZ(),o=[],m=S.min??
  if(lTournDay()&&m>=600&&m<1140&&!(S.lturn&&S.lturn.day===S.day&&S.lturn.done))o.push(`<button class="opt" data-a="lz" data-v="turnier" style="border-color:var(--gold)"><span><b>Lanzenturnier</b><br><span class="small mute">Tjost, dann Schwertkampf im Finale · ${S.lturn&&S.lturn.day===S.day?'Finale wartet':'drei Lanzengänge'}</span></span></button>`);
  if(H().level>=2&&S.day-L.lastFeld>=7)o.push(`<button class="opt" data-a="lz" data-v="feldStart"><span><b>Feldübung: drei Tage im Wald</b><br><span class="small mute">Survival vor der Hainmauer · Bewertung durch den Ausbilder</span></span></button>`);
  return o}
-function lzAct(v){const L=LZ(),h=H(),f=S.flags,ms=mySchool();if(U.busy||S.combat)return;
+function lzAct(v){if(typeof v==='string'&&v.startsWith('disciplinae:')){squirePracticeAction(v);return;}const L=LZ(),h=H(),f=S.flags,ms=mySchool();if(U.busy||S.combat)return;
  if(v==='stall'){f.lzStall=S.day;advMin(30);L.horse.bond=Math.min(100,L.horse.bond+5+rnd(4));toast(L.horse.n+': Bindung '+L.horse.bond);save();render();return}
  if(v==='uebung'){f.lzUeb=S.day;const k=ms?LRIV[ms]:pick(Object.keys(KAMERADEN));const n=pick(KAMERADEN[k]);advMin(30);startCombat([{name:n+' ('+schoolName(k)+')',tier:'normal',element:'phys',level:h.level}]);if(S.combat){S.combat.duel={kind:'k_uebung',school:k,name:n};clog('Übungskampf mit stumpfen Waffen: Wer fällt, verliert – niemand stirbt.')}save();render();return}
  if(v==='wache'){f.lzWache=S.day;advMin(180);const k=pick(Object.keys(KAMERADEN));const d=pick(['steinbezirk','hafen','gildenring','gosse','tempel']);npcChangeDistrict(d);dm({kind:'visit',say:'Ich trete zum Wachdienst an.',text:`Wachdienst der Silbernen Lanze mit Kamerad ${pick(KAMERADEN[k])} in ${DIST[d].n}. Baue eine glaubwürdige Situation mit moralischer Wahl ein (Bestechung, ein Dieb aus Hunger, eine Schlägerei, ein Adliger, der sich über das Gesetz stellt). Je nach Entscheidung "ehre" vergeben.`});return}
@@ -996,3 +997,64 @@ function bookView(){const h=H(),b=U.book||{};const g=bodyG(),a=wornArmor();const
  <section class="btoc"><h2>Inhalt</h2>${data.map(c=>`<p>${title(c.n)}</p>`).join('')||'<p class="mute">Noch ist nichts geschrieben. Die Chronik beginnt mit dieser Version und füllt sich mit jeder Szene.</p>'}</section>
  ${data.map(c=>{const loc=(c.items.find(i=>i.l)||{}).l;const im=loc&&imgUrl('bezirk_'+loc);return`<section class="bchap"><h2>${title(c.n)}</h2>${im?`<img class="bimg" src="${im}" alt="">`:''}${c.items.map(i=>i.k==='dm'?`<div class="bdm">${fmt(i.x)}</div>`:`<p class="byou">— ${esc(i.x)}</p>`).join('')}</section>`}).join('')}
  <section class="bchap"><h2>Epilog: Weggefährten und Feinde</h2>${npcs.map(([n,v])=>`<p><b>${esc(n)}</b> – ${esc(v.role||'')} (${stageOf(v)})</p>`).join('')||'<p class="mute">Noch niemand, der in Erinnerung bleibt.</p>'}${(S.memory||[]).length?`<h3>Was man sich erzählt</h3>${S.memory.slice(-8).map(m=>`<p class="small">${esc(m)}</p>`).join('')}`:''}<p class="bend">~ Ende dieses Bandes ~</p></section></article>`}
+
+
+/* Liber Disciplinae – first native vertical slice. Practice only, no save mutation. */
+let squirePracticeSession=null;
+function squirePracticeAllowed(){
+ return !!S&&U.screen==='game'&&!U.busy&&!S.pending&&!S.combat&&!S.rc11Narrative?.vision&&S.loc==='kronhuegel'&&H().origin==='knappe'&&!S.lanze?.feld&&spellcraftWorldActionAllowed();
+}
+function squirePracticeButton(v,label,disabled=false){
+ return '<button data-a="lz" data-v="'+esc('disciplinae:'+v)+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
+}
+function squirePracticeRender(q){
+ if(!squirePracticeAllowed()||q!==squirePracticeSession||q.owner!==S)return;
+ const close='<button data-a="close">Schließen</button>',btn=squirePracticeButton;
+ const note='<p class="small mute">Freie Lehrübung. Keine EP, Freischaltungen, Spielzeitkosten oder Spielstandänderungen.</p>';
+ let body='<h2>Liber Disciplinae</h2>'+note+'<div data-squire-practice="active">';
+ if(!q.lesson){
+  body+='<p>Wähle eine Lehre der Silbernen Lanze.</p><div class="opts">'+q.lessons.map(l=>'<button class="opt" data-a="lz" data-v="'+esc('disciplinae:lesson:'+l.id)+'"><span><b>'+esc(l.title)+'</b><br><span class="small mute">'+esc(l.subject)+'</span></span></button>').join('')+'</div>';
+ }else{
+  const l=q.lessons.find(l=>l.id===q.lesson),p=q.engine.project(l.id,q.seed),r=q.engine.evaluate(l.id,q.seed,q.answer);
+  body+='<h3>'+esc(l.title)+'</h3><p>'+esc(l.mentorText)+'</p><p class="small">'+esc(l.exercise)+'</p><hr><h3>Praktische Übung</h3><p>'+esc(p.scenario)+'</p><p>Budget: <b>'+r.remaining+' / '+p.budget+'</b> · Ziele: '+r.completed+' / '+r.total+' · Variante '+(q.seed+1)+'</p><div class="opts">'+p.actions.map(a=>btn('pick:'+a.id,a.label+' · '+a.cost+' P',q.answer.includes(a.id))).join('')+'</div><h3>Handlungsfolge</h3><ol>'+q.answer.map(id=>'<li>'+esc(p.actions.find(a=>a.id===id).label)+'</li>').join('')+'</ol><div class="row">'+btn('undo','Rückgängig',!q.answer.length)+btn('reset','Neustart')+btn('next','Nächste Variante')+btn('check','Auswerten')+'</div><p role="status" aria-live="polite">'+esc(q.feedback||'')+'</p><div class="row">'+btn('list','Zurück zur Lehrauswahl')+'</div>';
+ }
+ modal(body+'</div><div class="row">'+close+'</div>');
+}
+async function squirePracticeOpen(){
+ if(!squirePracticeAllowed())return;
+ const q={owner:S,lesson:null,seed:0,answer:[],feedback:''};squirePracticeSession=q;
+ modal('<h2>Liber Disciplinae</h2><p data-squire-loading>Lehrtexte werden geladen …</p><button data-a="close">Schließen</button>');
+ const marker=$('#mbox').querySelector('[data-squire-loading]');
+ const current=()=>q===squirePracticeSession&&q.owner===S&&squirePracticeAllowed()&&$('#modal').classList.contains('on')&&$('#mbox').contains(marker);
+ try{
+  const base=new URL('integration/squire/',document.baseURI);
+  const [exam,access,response]=await Promise.all([import(new URL('practical-exams.mjs',base).href),import(new URL('learning-access.mjs',base).href),fetch(new URL('wild-martial-lessons.json',base))]);
+  if(!response.ok)throw Error('curriculum unavailable');
+  const curriculum=await response.json(),engine=exam.createPracticalExamEngine(),gate=access.createLearningAccess();
+  if(!current())return;
+  if(!gate.evaluate(H(),{tier:'foundation'},{prerequisitesMet:true}).ok||!Array.isArray(curriculum.lessons)||curriculum.lessons.length!==engine.ids.length||new Set(curriculum.lessons.map(l=>l.id)).size!==engine.ids.length||!curriculum.lessons.every(l=>engine.ids.includes(l.id)&&['title','subject','mentorText','exercise'].every(k=>typeof l[k]==='string')))throw Error('curriculum mismatch');
+  q.engine=engine;q.lessons=curriculum.lessons;squirePracticeRender(q);
+ }catch(e){if(current())modal('<h2>Liber Disciplinae</h2><p>Die Lehrwerkstatt ist derzeit nicht verfügbar.</p><button data-a="close">Schließen</button>');}
+}
+function squirePracticeAction(v){
+ if(!squirePracticeAllowed())return;
+ if(v==='disciplinae:open'){void squirePracticeOpen();return;}
+ const q=squirePracticeSession;
+ if(!q?.engine||q.owner!==S||!$('#modal').classList.contains('on')||!$('#mbox').querySelector('[data-squire-practice="active"]'))return;
+ const op=v.slice('disciplinae:'.length);
+ if(op==='list'){q.lesson=null;q.answer=[];q.feedback='';}
+ else if(op.startsWith('lesson:')){
+  const id=op.slice(7);if(!q.engine.ids.includes(id))return;q.lesson=id;q.seed=0;q.answer=[];q.feedback='';
+ }else{
+  if(!q.lesson)return;
+  if(op.startsWith('pick:')){
+   const candidate=[...q.answer,op.slice(5)],r=q.engine.evaluate(q.lesson,q.seed,candidate);
+   if(r.ok){q.answer=candidate;q.feedback='Handlung hinzugefügt.';}else q.feedback='Diese Handlung ist in der aktuellen Folge nicht zulässig. Prüfe Reihenfolge und Budget.';
+  }else if(op==='undo'){q.answer.pop();q.feedback='Letzter Schritt entfernt.';}
+  else if(op==='reset'){q.answer=[];q.feedback='Handlungsfolge zurückgesetzt.';}
+  else if(op==='next'){q.seed=(q.seed+1)>>>0;q.answer=[];q.feedback='Neue Übungsvariante.';}
+  else if(op==='check'){const r=q.engine.evaluate(q.lesson,q.seed,q.answer);q.feedback=r.passed?'Übung bestanden. Alle Ziele erfüllt.':r.invalid?'Nicht bestanden: unzulässige Annahme oder Wirkung.':'Noch nicht bestanden: '+r.completed+' von '+r.total+' Zielen erfüllt.';}
+  else return;
+ }
+ squirePracticeRender(q);
+}
