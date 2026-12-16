@@ -79,6 +79,7 @@ jobs:
           node --test integration/discovery/native-ledger.host.mjs
           node --test integration/spellcraft/ports/native-research-workshop.contract.mjs integration/spellcraft/ports/local-grant.contract.cjs
           python integration/spellcraft/ports/hosted-arcane-browser.contract.py
+          python integration/discovery/native-workshop-handoff.browser.py
           DISCOVERY_CATALOG_REPORT="$RUNNER_TEMP/discovery-catalog-audit.json" node --test integration/discovery/catalog-source.host.mjs
       - name: Catalog integration audit artifact
         uses: actions/upload-artifact@v4
