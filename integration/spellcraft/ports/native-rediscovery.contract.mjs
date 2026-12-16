@@ -150,3 +150,16 @@ test('decision 61: Arkane Stärkung from the lessons + Steinhaut yields Titaneng
  await host.execute(cmd(s,'revise','D-b',{draft:{...s.discovery.records[0].draft,intent:'Neu.'}}));
  A.equal(s.spellcraft.personal['D-b'],undefined);A.equal(s.spellcraft.personal['lesson-012'].effectId,'012');
 });
+
+test('decision 63: Segen der Vitalität from the lessons + Arkanschild yields Lebensbastion',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.natur[1]];s.hero.cores=['arkanschild'];
+ s.spellcraft.personal={'lesson-019':{schemaVersion:1,source:'lesson',experimental:false,effectId:'019',name:'Segen der Vitalität',family:'vitality',rank:1}};
+ await host.execute(cmd(s,'create','D-v',{draft:{kind:'fusion',title:'Lebenswall',intent:'Leben als Schutz.'}}));
+ await answerAll(s,host,'D-v',{primarySchoolId:'school:licht',coreRoles:'cores:019.arkanschild'});
+ await host.execute(cmd(s,'classify','D-v'));await host.execute(cmd(s,'startResearch','D-v'));
+ await researchAll(s,workshop,'D-v');await host.execute(cmd(s,'researchComplete','D-v'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:019:arkanschild').name});
+ await host.execute(cmd(s,'rediscover','D-v'));
+ A.equal(s.spellcraft.personal['D-v'].family,'vitalityFusion');A.equal(s.spellcraft.personal['D-v'].effectId,'pair:019:arkanschild');
+});

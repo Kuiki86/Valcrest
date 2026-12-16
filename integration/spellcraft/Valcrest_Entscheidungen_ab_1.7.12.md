@@ -847,3 +847,11 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - Gekaufte Kerne sind persönliche Spellcraft-Zauber (Quelle Laden, nicht experimentell, Rang I), wie im Unterricht gelernte; Discovery entzieht nur eigene Wiederentdeckungen.
 - Tests: Häufigkeit über 300 Tage, Stabilität je Tag, Preis, Kauf und Speicherung, kein Angebot bei bekanntem Kern.
 
+## 63 · Spellcraft-Familie 3: Segen der Vitalität und Lebensbastion (16.12.2026)
+
+- **Segen der Vitalität (019)** wird bei Alt-Druide Hesper Moos (Lichtmagie) nach Segensklinge und Heiligem Licht gelehrt und gelegentlich im Arkanum angeboten (Entscheidung 62). Im Kampf: Maximum und aktuelle Lebenspunkte steigen um den Bonus der Engine (5/8/12/16/20), Dauer 5/6/7/8/10 Heldenzüge. Ein stärkerer neuer Segen derselben Art erhöht den Bonus (ohne neue Lebenspunkte), die Dauer wird auf das Maximum gesetzt; ein anderer Segen ist blockiert (kein Manaverbrauch). Ende nach Ablauf oder mit dem Kampf, gleich auf welchem Weg er endet: Die zusätzlichen Lebenspunkte verfallen, mindestens 1 LP bleibt (`vitality_engine.end`).
+- **Lebensbastion** (Fusion mit Arkanschild, über Discovery): zusätzlich ein Bastionsvorrat von ⌊Maximum/4⌋ (`bastionBudget`).
+- **Schadensreihenfolge wie `damage_engine`:** Widerstand → Fusionsschutz (`fusion_rules.absorb`: Titanengestalt fängt bis zu ihrem Rang ab, dann die Bastion) → Elementschild → nativer Schild. Damit wirkt Titanengestalt jetzt wie in der Engine auch als Schadensminderung (Nachtrag zu 61).
+- **Gesperrt:** Segen der Standfestigkeit (Betäubungs-/Stoßresistenz), Segen des Lichts (Kontakt mit Untoten) und Gemeinschaft des Lebens (braucht Partner) — die Engine liefert hierfür nur Modifikatoren für Host-Ereignisse, die der native Kampf nicht definiert; ebenso die Bewegungs- und Denkproben-Modifikatoren von Schnelligkeit des Sturms und Arkaner Erleuchtung (ihr Attributbonus wirkt).
+- Tests: Regeltabellen, Segen auf Rang I und V inklusive Ablauf und Kampfende, Erneuerung, Bastion vor Elementschild, Titanengestalt-Abzug, Unterricht und Angebot, Wiederentdeckung Lebensbastion, Browsertest bis Kampfende.
+
