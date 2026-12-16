@@ -20,4 +20,4 @@ jobs:
         with:
           node-version: '24'
       - run: bash integration/arcane-research/core/verify.sh
-      - run: node --test integration/arcane-research/core/host/model-port.test.cjs
+      - run: node --test integration/arcane-research/core/host/*.test.cjs
