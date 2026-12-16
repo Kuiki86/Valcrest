@@ -1,0 +1,138 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "WML-01",
+      "subject": "Jagd und Fallen",
+      "skill": "Überleben",
+      "title": "Die Fährte und die Entscheidung",
+      "mentorText": "Nicht jede Fährte ist ein Auftrag zur Jagd. Ein Tier kann auf der Suche nach Nahrung sein, vor einer Gefahr fliehen oder seinen Nachwuchs schützen. Der Jäger muss zuerst verstehen, was seine Beobachtungen tatsächlich belegen. Eine Spur, die im Regen verblasst, rechtfertigt keine Gewissheit über das Ziel. Frage dich, weshalb du die Kreatur verfolgst: Benötigt deine Gruppe Nahrung, bedroht ein Wesen die Reisenden oder erfüllst du einen Auftrag? Auch der Rückzug kann eine bestandene Prüfung sein, wenn er unnötige Gefahren vermeidet. Der Lehrmeister beurteilt nicht allein das Ergebnis, sondern den Weg der Erkenntnis. Halte die bestätigten Zeichen fest und prüfe sie gegen die Angaben deines Feldbuchs. Erst danach entscheidest du, welchen Weg du einschlagen möchtest.",
+      "exercise": "Vergleiche drei simulierte Spuren und zwei Auftragsziele. Wähle eine begründete Route oder den Abbruch.",
+      "rubric": "Trenne Befund und Vermutung; beachte Verfall und Erreichbarkeit; keine erfundene Kreaturenidentität.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WML-02",
+      "subject": "Jagd und Fallen",
+      "skill": "Überleben",
+      "title": "Die Beute des Waldes",
+      "mentorText": "Eine Jagd endet nicht mit dem letzten Treffer. Der Nutzen der gewonnenen Materialien hängt von der tatsächlichen Kreatur und ihrem Zustand ab. Ein Monsterjäger unterscheidet im Bestiarium zwischen gewöhnlichen Vorräten und besonderen Bestandteilen, die ein Handwerker oder Alchemist benötigt. Keine Begegnung verspricht jedes denkbare Material. Ebenso darf ein bereits geborgener Fund nicht ein zweites Mal als neue Beute gelten. Im Übungsgelände stellt der Meister dir mehrere vorbereitete Jagdergebnisse zur Verfügung. Prüfe, welche davon tatsächlich abgeschlossen sind, welche Bestandteile ihr bestätigtes Profil enthält und welche bereits aufgenommen wurden. Auch bei einer ausgelösten Übungsfalle zählt das beobachtete Ergebnis, nicht das erhoffte. So wird aus dem bloßen Sieg eine verantwortungsvolle Nutzung dessen, was die Wildnis gewährt.",
+      "exercise": "Ordne fiktiven Jagdergebnissen zulässige Beuteprofile zu und erkenne bereits geborgene Funde.",
+      "rubric": "Nur bestätigte Begegnung und Beuteprofil verwenden; keine doppelte Entnahme.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WML-03",
+      "subject": "Tiergefährten",
+      "skill": "Tierkunde",
+      "title": "Das Vertrauen eines Gefährten",
+      "mentorText": "Ein Gefährte ist kein Gegenstand, den du nach Belieben in deinen Rucksack legst. Er besitzt eigene Bedürfnisse, Erinnerungen und Grenzen. Zwei Tiere derselben Art können ganz verschieden auf deine Nähe reagieren. Der Lehrmeister zeigt dir ein verängstigtes, ein neugieriges und ein bereits gebundenes Wesen. Beobachte ihre bestätigten Verhaltenszeichen und unterscheide Vertrauen von bloßer Duldung. Ein günstiger Würfelwurf ersetzt nicht die Bereitschaft des Tieres und berechtigt dich nicht, einen fremden Gefährten zu übernehmen. Auch magische Kommunikation hebt seinen eigenen Willen nicht auf. Eine Bindung wächst aus Begegnungen, deren Folgen tatsächlich in der Welt verzeichnet werden. Vielleicht ist ein Tier bereit, dich zu begleiten; vielleicht möchte es in seinem Revier bleiben. Beides kann das Ergebnis einer gelungenen Untersuchung sein.",
+      "exercise": "Wähle anhand dreier simulierter Tierprofile zulässige Annäherungen und begründe, wann keine Bindung möglich ist.",
+      "rubric": "Bereitschaft, bestehende Bindung, Tierkunde und Kapazität getrennt prüfen.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WML-04",
+      "subject": "Tiergefährten",
+      "skill": "Tierkunde",
+      "title": "Ein Zeichen, vier Befehle",
+      "mentorText": "Wer einen Gefährten führt, muss wissen, was dieser wahrnehmen und leisten kann. Folgen und Warten verlangen eine andere Aufmerksamkeit als das Bewachen eines Gefährten oder die Unterstützung einer Aufgabe. Ein Befehl, den das Tier nicht wahrnimmt, ist noch kein ausgeführter Befehl. In der Lehrprüfung begleitet dich ein erfundenes Tier durch mehrere Spielsituationen. Entscheide, ob es verfügbar ist, ob der Auftrag zu seiner bestätigten Ausbildung passt und ob sein Ziel tatsächlich erreichbar ist. Verwechsle seine natürliche Geschicklichkeit nicht mit der Macht eines beschworenen Wesens. Wenn du seinen Schutz nicht länger gewährleisten kannst, kann auch die freiwillige Auflösung der Bindung erwogen werden. Ein guter Waldläufer erkennt, wann die Hilfe seines Gefährten nützlich ist und wann er ihn aus einer Gefahr heraushalten sollte.",
+      "exercise": "Löse vier fiktive Befehlsaufgaben: Folgen, Warten, Bewachen, Unterstützen.",
+      "rubric": "Reichweite, Besitzer, Verfügbarkeit und zulässiges Ziel prüfen; keine erzwungene Loyalität.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WML-05",
+      "subject": "Spezialpfeile",
+      "skill": "Fernkampf",
+      "title": "Das Gewand des Geschosses",
+      "mentorText": "Ein Pfeil trägt seine Wirkung nicht deshalb, weil sein Schütze sie sich vorstellt. Die Art des Geschosses, seine bestätigte Verzauberung und die Waffe bestimmen gemeinsam, welche magische Eigenschaft im Kampf tatsächlich wirksam werden kann. Feuer, Frost und Blitz folgen den bekannten Elementargesetzen. Eine korrosive Wirkung ist davon zu unterscheiden: Sie schwächt eine Rüstung oder einen geeigneten natürlichen Widerstand, statt als eigenständiges Schadenselement den Lebensvorrat zu vermindern. Der Lehrmeister lässt dich die Kennzeichnungen verschiedener Übungsmunition mit den zugehörigen Kreaturenprofilen vergleichen. Prüfe vor dem Schuss, ob Waffe und Munition zusammenpassen. Nach dem Schuss zählt der bestätigte Treffer. Eine magische Wirkung, die bereits beim Angriff verrechnet wurde, darf nicht erneut als zusätzlicher Treffer erscheinen. So bleiben Handwerk und Magie verlässliche Partner.",
+      "exercise": "Wähle für vier simulierte Zielprofile passende Geschosse und unterscheide Elementarschaden von Korrosion.",
+      "rubric": "Kompatibilität, Treffer und native Effektzuordnung prüfen; keine doppelte Schadensverrechnung.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WML-06",
+      "subject": "Spezialpfeile",
+      "skill": "Fernkampf",
+      "title": "Bann, Gift und Fesselung",
+      "mentorText": "Nicht jedes magische Geschoss dient dazu, möglichst viel Schaden anzurichten. Manchmal besteht dein Auftrag darin, eine Bewegung aufzuhalten, einen gefährlichen Effekt zu stören oder einen Rückzug zu ermöglichen. Ein Fesselgeschoss und ein Bannpfeil erfüllen verschiedene Aufgaben. Der Bann muss eine tatsächlich vorhandene magische Wirkung erreichen; ein Fesselgeschoss darf nicht allein aufgrund seines Namens jedes Wesen festsetzen. Auch ein Giftpfeil unterliegt den Widerständen des Ziels. Im Lehrraum werden dir keine neuen Grundkerne überreicht. Stattdessen untersuchst du, wie vorhandene magische Eigenschaften mit einem Geschoss verbunden werden könnten und welche Voraussetzungen ihre Anwendung hat. Die Prüfung endet nicht mit dem Abschuss. Du musst erklären können, warum ein bestätigter Effekt eintritt oder warum er ausbleibt. Ein Fehlschuss ist kein heimlicher Erfolg.",
+      "exercise": "Ordne drei fiktiven Kampfsituationen Fessel-, Bann- oder Giftprofile zu und erkläre mögliche Fehlschläge.",
+      "rubric": "Nur vorhandene bestätigte Effekte und passende Zielbedingungen akzeptieren.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WML-07",
+      "subject": "Bogenfähigkeiten",
+      "skill": "Fernkampf",
+      "title": "Zwei Geschosse, ein Entschluss",
+      "mentorText": "Der Doppelschuss ist eine bekannte Fähigkeit des Waldläufers. Seine Stärke beruht nicht darauf, dass der zweite Pfeil automatisch trifft, sondern auf zwei zulässigen Geschossen innerhalb einer gemeinsamen Handlung. Prüfe die vorhandene Munition und die bestätigte Schusslinie. Ein Ziel kann sich verändern oder bereits nach dem ersten Treffer ausscheiden. Dann entscheidet das bestehende Kampfsystem, ob eine weitere Zielwahl zulässig ist. Der Lehrmeister fordert dich auf, zwischen einem einfachen gezielten Schuss und einer Folge mehrerer Geschosse zu wählen. Entscheidend ist, ob der zusätzliche Aufwand deinem taktischen Ziel dient. Die Übung unterscheidet ausgerüstete Köcher von tatsächlich zählbaren Vorräten. Sie erfindet keine fehlenden Pfeile und gewährt nicht für jedes Folgegeschoss dieselbe Meisterschaftsbelohnung wie für eine neue selbstständige Handlung.",
+      "exercise": "Plane in einem simulierten Kampf einen Einzel- und einen Mehrfachschuss bei begrenztem Aktionsbudget.",
+      "rubric": "Jedes Geschoss prüfen; native Munitionsregeln und einmalige Meisterschaft berücksichtigen.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WML-08",
+      "subject": "Bogenfähigkeiten",
+      "skill": "Fernkampf",
+      "title": "Der Regen über dem Schlachtfeld",
+      "mentorText": "Der Pfeilregen ist eine Flächentechnik, kein Versprechen, jeden Gegner auf dem gesamten Schlachtfeld zu treffen. Eine Flächenwirkung beginnt mit einem tatsächlich zulässigen Zielgebiet. Mauern, unzugängliche Felder und die Position der Beteiligten können die Wahl verändern. Der Meister legt eine Übungsarena mit mehreren Zielmarken vor. Bestimme, welche Ziele innerhalb der bestätigten Fläche liegen und für welche ein Geschoss nach den Kampfregeln zulässig ist. Achte auf den Unterschied zwischen einer großen Zahl sichtbarer Gegner und der Zahl der tatsächlich verfügbaren Geschosse. Eine gute Lösung kann darin bestehen, die Technik nicht einzusetzen, wenn ein gewöhnlicher Schuss den Auftrag besser erfüllt. Die Auswertung nennt nur bestätigte Ziele und Wirkungen; sie belohnt keine erfundene Reichweite und keine zweite Ausführung derselben Handlung.",
+      "exercise": "Wähle auf einem fiktiven Kampfraster eine zulässige Fläche und vergleiche zwei Zielgebiete.",
+      "rubric": "Flächenidentität, Zielanzahl, Geschossbudget und individuelle Zulässigkeit prüfen.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WML-09",
+      "subject": "Waffenmeisterschaft",
+      "skill": "Waffenkunde",
+      "title": "Die acht Schulen der Waffe",
+      "mentorText": "Die Waffe lehrt den Körper eine andere Ordnung als das Buch den Geist. Klinge, Wuchtwaffe und Stangenwaffe verlangen unterschiedliche Entscheidungen über Nähe, Kraft und Raum. Fernwaffe und Feuerwaffe setzen andere Voraussetzungen an Munition und Reichweite. Stab, Peitsche und Schild besitzen wiederum eigene Techniken, die nicht durch die Meisterschaft einer Klinge ersetzt werden. Die Silberne Lanze kennt bereits diese acht Waffenklassen. Deine Erfahrung in einer Klasse wächst durch die dafür vorgesehenen Handlungen des bestehenden Meisterschaftssystems. Eine verfehlte, aber gültige Übung kann Erfahrung vermitteln; eine bloß erfundene Handlung nicht. Der Lehrmeister unterscheidet das Studium einer Technik von der Meisterschaft ihres tatsächlichen Gebrauchs. Er verlangt nicht, dass du alle Waffen zugleich beherrschst, sondern dass du verstehst, welche Möglichkeiten dein gegenwärtiger Ausbildungsstand bietet.",
+      "exercise": "Ordne acht fiktiven Ausrüstungsprofilen die Waffenklassen zu und erkenne ungültige Zuordnungen.",
+      "rubric": "Vorhandene Klassen und Meisterschaftsstufen verwenden; keine zusätzlichen Erfahrungsquellen erfinden.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WML-10",
+      "subject": "Waffenmeisterschaft",
+      "skill": "Waffenkunde",
+      "title": "Erfahrung ist keine Wiederholung",
+      "mentorText": "Im Übungshof schlägt ein Schüler einmal zu und zählt jeden Funken seiner verzauberten Waffe als eigene Lehrstunde. Sein Meister widerspricht. Eine Handlung kann mehrere Folgen besitzen, doch daraus entstehen nicht mehrere selbstständige Entscheidungen. Dasselbe gilt für eine Reaktion, eine ausgelöste Zusatzwirkung oder ein zweites Geschoss einer gemeinsamen Technik. Die vorhandene Meisterschaft zeichnet gültige Handlungen nach ihren eigenen Regeln auf. Bevor du eine weitere Belohnung erwartest, prüfe, ob die Erfahrung bereits gewährt wurde. Der Lehrmeister zeigt dir ein Kampfprotokoll mit Treffern, Fehlschlägen, Folgeeffekten und Übungsversuchen. Bestimme die eigenständigen Handlungen, ohne ihre Ergebnisse zu erfinden. So bleibt deine Entwicklung vergleichbar mit der eines Kameraden, der eine andere Waffenart gewählt hat. Der Wert einer Technik liegt in ihrer Anwendung, nicht in der Zahl künstlich erzeugter Ereignisse.",
+      "exercise": "Untersuche ein simuliertes Kampfprotokoll und markiere einmalig zählbare Grundhandlungen.",
+      "rubric": "Grundhandlung, Folgeeffekt und bestehende Meisterschaftsbelohnung unterscheiden.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WML-11",
+      "subject": "Besondere Waffenangriffe",
+      "skill": "Waffenkunde",
+      "title": "Die Antwort der Klinge",
+      "mentorText": "Der Fintenstoß, die Parierhaltung und das Klingenfinale sind Antworten auf verschiedene Situationen. Keine dieser Techniken ist allein wegen ihres Namens verfügbar. Die vorhandene Waffenklasse, der Meisterschaftsrang und die Bedingungen des laufenden Kampfes entscheiden darüber, welche Handlung gewählt werden darf. Auch der Schildspalter und der Distanzstoß verlangen jeweils ihre eigenen Voraussetzungen. Der Lehrmeister beschreibt dir mehrere Situationen mit eindeutig festgelegtem Ziel, Position und Zustand. Du sollst nicht neue Schadenswerte erfinden, sondern die bereits gelehrten Techniken verstehen und ihre Eignung vergleichen. Berücksichtige, dass eine defensive Haltung eine Handlung beansprucht und nicht als zusätzlicher kostenloser Angriff behandelt werden darf. Ein geübter Ritter weiß, wann ein einfacher Angriff ausreicht und wann eine besondere Technik ihren Aufwand rechtfertigt.",
+      "exercise": "Wähle in vier fiktiven Kampfsituationen eine vorhandene Klassentechnik oder einen regulären Angriff.",
+      "rubric": "Native Verfügbarkeit, Klasse, Rang, Ziel und Aktionskosten prüfen.",
+      "status": "draft",
+      "grants": []
+    },
+    {
+      "id": "WML-12",
+      "subject": "Besondere Waffenangriffe",
+      "skill": "Waffenkunde",
+      "title": "Der Meister im richtigen Augenblick",
+      "mentorText": "Meisterschaft zeigt sich nicht darin, jede besondere Technik in derselben Runde zu erzwingen. Sie zeigt sich im Erkennen des richtigen Augenblicks. Eine Abwehrstellung wartet auf ein bestimmtes Ereignis; eine Signatur gehört zu ihrer vorgesehenen Waffe und folgt den eigenen Grenzen. Ein bereits verbrauchter Vorteil steht nicht nochmals zur Verfügung, nur weil ein neues Ziel ausgewählt wird. In der Abschlussprüfung wechselst du zwischen mehreren fiktiven Ausrüstungs- und Kampfsituationen. Achte darauf, welche Technik in der aktuellen Runde verfügbar ist und welche Bedingungen sich seit deiner ersten Wahl verändert haben. Erkläre auch, weshalb du eine Technik verwirfst, wenn ihr Ziel nicht mehr gültig ist. Der Meister beurteilt, ob deine Entscheidungen den vorhandenen Regeln entsprechen, nicht ob du möglichst viele spektakuläre Effekte erzeugst. Erst die Verbindung von Wissen, Urteil und Anwendung macht den Unterricht vollständig.",
+      "exercise": "Analysiere eine simulierte Folge aus Waffenwechsel, Haltung, Signatur und Zielwechsel.",
+      "rubric": "Abklingzeit, aktuelle Runde, ausgerüstete Waffe und bestätigtes Ziel beachten.",
+      "status": "draft",
+      "grants": []
+    }
+  ]
+}
