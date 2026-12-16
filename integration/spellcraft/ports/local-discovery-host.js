@@ -133,7 +133,7 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
  const personalOf=s=>s.spellcraft?.personal??{};
  function staleEntries(s){
   const rows=new Map(c.spellSnapshot().entries.map(e=>[e.id,e]));
-  return [...Object.entries(entriesOf(s)).map(([k,x])=>[k,{...x,effect:x.core,store:'rediscoveries'}]),...Object.entries(personalOf(s)).filter(([,x])=>x?.source!=='lesson').map(([k,x])=>[k,{...x,effect:x.effectId,store:'personal'}])].filter(([discoveryId,x])=>{
+  return [...Object.entries(entriesOf(s)).map(([k,x])=>[k,{...x,effect:x.core,store:'rediscoveries'}]),...Object.entries(personalOf(s)).filter(([,x])=>!x?.source) /* only Discovery grants; lesson/shop cores are never revoked */.map(([k,x])=>[k,{...x,effect:x.effectId,store:'personal'}])].filter(([discoveryId,x])=>{
    const d=(s.discovery?.records??[]).find(r=>r.id===discoveryId),e=rows.get(x.effect);
    // Revised/removed record, or a catalogue change that altered the matched profile.
    return !d||d.revision!==x.discoveryRevision||c.revision!==x.catalogRevision&&(!e?.draft||profileDigest(e)!==x.profileDigest);

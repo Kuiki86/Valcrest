@@ -839,3 +839,11 @@ Vom Autor freigegeben (16.12.2026, 11:31/12:13): mit den Spellcraft-Familien beg
 - Bekannte Kerne für Discovery schließen persönliche Spellcraft-Kerne ein.
 - Tests: Regeltabellen gegen die Engine, alle vier Fusionen auf Rang I und IV (Kosten, Bonus, Dauer, Regeneration), Kern mit Attributwahl und Stapelregeln, Unterricht (Reihenfolge und Speicherung), Wiederentdeckung Titanengestalt, Browser-Kampftest mit Attributwahl.
 
+## 62 · Spellcraft-Kerne gelegentlich käuflich (16.12.2026, Vorgabe des Autors, Details delegiert)
+
+Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben können.“ Native Kerne sind im Arkanum schon dauerhaft käuflich; neu sind die Spellcraft-Kerne.
+- Im Arkanum erscheint unter „Heute im Angebot: Spellcraft-Kerne“ jeder Spellcraft-Kern, dessen Familie im Kampf läuft und den der Held noch nicht hat, an etwa jedem dritten Tag. Das Angebot ist je Spieldurchlauf und Tag fest (Neuladen würfelt nicht neu).
+- Preis wie bei nativen Kernen: Manakosten des Kerns × 1250, für Nicht-Novizen doppelt (Arkane Stärkung: 3 Mana → 3750 bzw. 7500 Kupfer).
+- Gekaufte Kerne sind persönliche Spellcraft-Zauber (Quelle Laden, nicht experimentell, Rang I), wie im Unterricht gelernte; Discovery entzieht nur eigene Wiederentdeckungen.
+- Tests: Häufigkeit über 300 Tage, Stabilität je Tag, Preis, Kauf und Speicherung, kein Angebot bei bekanntem Kern.
+
