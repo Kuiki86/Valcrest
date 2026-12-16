@@ -1013,27 +1013,43 @@ function squirePracticeRender(q){
  const note='<p class="small mute">Freie Lehrübung. Keine EP, Freischaltungen, Spielzeitkosten oder Spielstandänderungen.</p>';
  let body='<h2>Liber Disciplinae</h2>'+note+'<div data-squire-practice="active">';
  if(!q.lesson){
-  body+='<p>Wähle eine Lehre der Silbernen Lanze.</p><div class="opts">'+q.lessons.map(l=>'<button class="opt" data-a="lz" data-v="'+esc('disciplinae:lesson:'+l.id)+'"><span><b>'+esc(l.title)+'</b><br><span class="small mute">'+esc(l.subject)+'</span></span></button>').join('')+'</div>';
+  const sections=[['practice','Waffen- und Wildnisprüfungen'],['wild','Natur- und Überlebenskunde'],['church','Kirchliches Grundwissen'],['philosophy','Philosophie und Tugenden']];
+  body+='<div class="row">'+sections.map(([id,label])=>btn('section:'+id,label,q.section===id)).join('')+'</div>';
+  if(q.section==='philosophy')body+='<p class="small mute">Lesestudium der sechs philosophischen Folianten. Keine Inventargegenstände, geheimen Seiten oder Meisterschaftsfreigaben.</p>';
+  if(q.section==='church')body+='<p class="small mute">Grundwissen zur freien Lektüre. Meisterschaftslehren bleiben bis zur Freigabe ihrer Voraussetzungen gesperrt.</p>';
+  body+='<p>Wähle eine Lehre der Silbernen Lanze.</p><div class="opts">'+q.lessons.filter(l=>l.section===q.section).map(l=>'<button class="opt" data-a="lz" data-v="'+esc('disciplinae:lesson:'+l.id)+'"><span><b>'+esc(l.title)+'</b><br><span class="small mute">'+esc(l.subject)+'</span></span></button>').join('')+'</div>';
  }else{
-  const l=q.lessons.find(l=>l.id===q.lesson),p=q.engine.project(l.id,q.seed),r=q.engine.evaluate(l.id,q.seed,q.answer);
+  const l=q.lessons.find(l=>l.id===q.lesson);
+  if(l.section!=='practice'){
+   body+='<h3>'+esc(l.title)+'</h3><p class="small mute">'+esc(l.subject)+'</p><p>'+esc(l.mentorText)+'</p>'+(l.objective?'<h3>Lernziel</h3><p>'+esc(l.objective)+'</p>':'')+'<h3>Aufgabe zum Nachdenken</h3><p>'+esc(l.exercise)+'</p>'+(l.rubric?'<details><summary>Hinweise zur Selbstkontrolle</summary><p>'+esc(l.rubric)+'</p></details>':'')+'<p class="small mute">Lesestudium ohne automatische Bewertung oder Lernfortschritt.</p><div class="row">'+btn('list','Zurück zur Lehrauswahl')+'</div>';
+  }else{
+  const p=q.engine.project(l.id,q.seed),r=q.engine.evaluate(l.id,q.seed,q.answer);
   body+='<h3>'+esc(l.title)+'</h3><p>'+esc(l.mentorText)+'</p><p class="small">'+esc(l.exercise)+'</p><hr><h3>Praktische Übung</h3><p>'+esc(p.scenario)+'</p><p>Budget: <b>'+r.remaining+' / '+p.budget+'</b> · Ziele: '+r.completed+' / '+r.total+' · Variante '+(q.seed+1)+'</p><div class="opts">'+p.actions.map(a=>btn('pick:'+a.id,a.label+' · '+a.cost+' P',q.answer.includes(a.id))).join('')+'</div><h3>Handlungsfolge</h3><ol>'+q.answer.map(id=>'<li>'+esc(p.actions.find(a=>a.id===id).label)+'</li>').join('')+'</ol><div class="row">'+btn('undo','Rückgängig',!q.answer.length)+btn('reset','Neustart')+btn('next','Nächste Variante')+btn('check','Auswerten')+'</div><p role="status" aria-live="polite">'+esc(q.feedback||'')+'</p><div class="row">'+btn('list','Zurück zur Lehrauswahl')+'</div>';
+  }
  }
  modal(body+'</div><div class="row">'+close+'</div>');
 }
 async function squirePracticeOpen(){
  if(!squirePracticeAllowed())return;
- const q={owner:S,lesson:null,seed:0,answer:[],feedback:''};squirePracticeSession=q;
+ const q={owner:S,section:'practice',lesson:null,seed:0,answer:[],feedback:''};squirePracticeSession=q;
  modal('<h2>Liber Disciplinae</h2><p data-squire-loading>Lehrtexte werden geladen …</p><button data-a="close">Schließen</button>');
  const marker=$('#mbox').querySelector('[data-squire-loading]');
  const current=()=>q===squirePracticeSession&&q.owner===S&&squirePracticeAllowed()&&$('#modal').classList.contains('on')&&$('#mbox').contains(marker);
  try{
   const base=new URL('integration/squire/',document.baseURI);
-  const [exam,access,response]=await Promise.all([import(new URL('practical-exams.mjs',base).href),import(new URL('learning-access.mjs',base).href),fetch(new URL('wild-martial-lessons.json',base))]);
-  if(!response.ok)throw Error('curriculum unavailable');
-  const curriculum=await response.json(),engine=exam.createPracticalExamEngine(),gate=access.createLearningAccess();
+  const load=async file=>{const r=await fetch(new URL(file,base));if(!r.ok)throw Error('curriculum unavailable');return r.json();};
+  const [exam,access,curriculum,wild,church,philosophy]=await Promise.all([import(new URL('practical-exams.mjs',base).href),import(new URL('learning-access.mjs',base).href),...['wild-martial-lessons.json','wild-lessons.json','church-curriculum.json','philosophy-curriculum.json'].map(load)]);
+  const engine=exam.createPracticalExamEngine(),gate=access.createLearningAccess();
   if(!current())return;
   if(!gate.evaluate(H(),{tier:'foundation'},{prerequisitesMet:true}).ok||!Array.isArray(curriculum.lessons)||curriculum.lessons.length!==engine.ids.length||new Set(curriculum.lessons.map(l=>l.id)).size!==engine.ids.length||!curriculum.lessons.every(l=>engine.ids.includes(l.id)&&['title','subject','mentorText','exercise'].every(k=>typeof l[k]==='string')))throw Error('curriculum mismatch');
-  q.engine=engine;q.lessons=curriculum.lessons;squirePracticeRender(q);
+  const lesson=(l,section,subject,exercise)=>({id:l.id,section,title:l.title,subject,mentorText:l.mentorText,exercise,objective:l.objective||'',rubric:l.rubric||''});
+  if(!Array.isArray(wild.lessons)||!Array.isArray(church.lessons)||!Array.isArray(philosophy.lessons)||!Array.isArray(philosophy.books))throw Error('reading catalog');
+  const all=[...curriculum.lessons.map(l=>lesson(l,'practice',l.subject,l.exercise)),
+   ...wild.lessons.map(l=>lesson(l,'wild',l.skill,l.exercise)),
+   ...church.lessons.filter(l=>l.proposedTier==='Grundwissen').map(l=>lesson(l,'church',l.subject,l.exercise)),
+   ...philosophy.lessons.map(l=>{const book=philosophy.books.find(b=>b.virtue===l.virtue&&b.lessonIds.includes(l.id));if(!book)throw Error('folio link');return lesson(l,'philosophy',book.title,l.question);})];
+  if(new Set(all.map(l=>l.id)).size!==all.length||!all.every(l=>['id','title','subject','mentorText','exercise','objective','rubric'].every(k=>typeof l[k]==='string')))throw Error('reading catalog mismatch');
+  q.engine=engine;q.lessons=all;squirePracticeRender(q);
  }catch(e){if(current())modal('<h2>Liber Disciplinae</h2><p>Die Lehrwerkstatt ist derzeit nicht verfügbar.</p><button data-a="close">Schließen</button>');}
 }
 function squirePracticeAction(v){
@@ -1043,10 +1059,12 @@ function squirePracticeAction(v){
  if(!q?.engine||q.owner!==S||!$('#modal').classList.contains('on')||!$('#mbox').querySelector('[data-squire-practice="active"]'))return;
  const op=v.slice('disciplinae:'.length);
  if(op==='list'){q.lesson=null;q.answer=[];q.feedback='';}
- else if(op.startsWith('lesson:')){
-  const id=op.slice(7);if(!q.engine.ids.includes(id))return;q.lesson=id;q.seed=0;q.answer=[];q.feedback='';
+ else if(op.startsWith('section:')){
+  const section=op.slice(8);if(!['practice','wild','church','philosophy'].includes(section))return;q.section=section;q.lesson=null;q.answer=[];q.feedback='';
+ }else if(op.startsWith('lesson:')){
+  const id=op.slice(7);if(!q.lessons.some(l=>l.id===id&&l.section===q.section))return;q.lesson=id;q.seed=0;q.answer=[];q.feedback='';
  }else{
-  if(!q.lesson)return;
+  if(!q.lesson||!q.engine.ids.includes(q.lesson))return;
   if(op.startsWith('pick:')){
    const candidate=[...q.answer,op.slice(5)],r=q.engine.evaluate(q.lesson,q.seed,candidate);
    if(r.ok){q.answer=candidate;q.feedback='Handlung hinzugefügt.';}else q.feedback='Diese Handlung ist in der aktuellen Folge nicht zulässig. Prüfe Reihenfolge und Budget.';
