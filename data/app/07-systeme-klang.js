@@ -1219,11 +1219,11 @@ const AMBM={kronhuegel:[[196,247,294,392],5200,'triangle'],arkanum:[[220,277,330
 /* Musikstücke (Dateien in audio/) */
 /* Ein Eintrag ist [Titel, Datei] oder eine Playlist [Titel, [[Titel, Datei], …]].
    Playlists laufen nacheinander und beginnen danach von vorn; Einzeltitel laufen in Schleife.
-   Novizen-Ambient: weitere Titel einfach in die Liste unter 'schule' eintragen. */
-const TRACKS={battle:['Battlemage','audio/battlemage.mp3'],boss:['Battlemage Epic','audio/battlemage_epic.mp3'],schule:['Novizen-Ambient',[['Halls of Ancient Knowledge','audio/halls_of_ancient_knowledge.mp3']]],visier:['Im Visier der Grauen','audio/im_visier_der_grauen.mp3']};
+   Novizen-Ambient: Liste unter 'schule', Knappen-Ambient: Liste unter 'knappe'. */
+const TRACKS={battle:['Battlemage','audio/battlemage.mp3'],boss:['Battlemage Epic','audio/battlemage_epic.mp3'],schule:['Novizen-Ambient',[['Way of the Novice','audio/way_of_the_novice.mp3'],['Halls of Ancient Knowledge','audio/halls_of_ancient_knowledge.mp3']]],knappe:['Knappen-Ambient',[['Oath of the Squire','audio/oath_of_the_squire.mp3'],['Where the River Flows','audio/where_the_river_flows.mp3']]],visier:['Im Visier der Grauen','audio/im_visier_der_grauen.mp3']};
 const trkList=k=>{const p=TRACKS[k][1];return Array.isArray(p)?p:[[TRACKS[k][0],p]]};
 const trkTitle=k=>{const a=SND.trks&&SND.trks[k],l=trkList(k);return l[a?(+a.dataset.i||0)%l.length:0][0]};
-const trackFor=()=>S&&S.hero&&S.hero.origin==='novize'?(!inPrologue()&&(STY().heat||0)>0?'visier':'schule'):null;
+const trackFor=()=>S&&S.hero&&S.hero.origin==='novize'?(!inPrologue()&&(STY().heat||0)>0?'visier':'schule'):S&&S.hero&&S.hero.origin==='knappe'?'knappe':null;
 const fightTrack=()=>S&&S.hero&&S.hero.origin==='novize'&&S.combat?((S.combat.en||[]).some(e=>e.tier==='boss')?'boss':'battle'):null;
 function fadeTo(a,to,ms,done){clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/ms);a.volume=clamp(from+(to-from)*p,0,1);if(p>=1){clearInterval(a._f);a._f=null;done&&done()}},50)}
 function trkStart(a,v,ms){if(document.hidden)return;a.volume=Math.min(a.volume,v);const pr=a.play();if(pr&&pr.then)pr.then(()=>fadeTo(a,v,ms)).catch(()=>{if(SND.trkWait)return;SND.trkWait=1;const go=()=>{SND.trkWait=0;document.removeEventListener('pointerdown',go,true);document.removeEventListener('keydown',go,true);if(SND.trk&&SND.ambLoc&&String(SND.ambLoc).startsWith('trk:')){SND.trk.volume=0;SND.trk.play().then(()=>fadeTo(SND.trk,trkVol(),1500)).catch(()=>{})}};document.addEventListener('pointerdown',go,true);document.addEventListener('keydown',go,true)})}
