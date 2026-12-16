@@ -176,3 +176,16 @@ test('decision 65: Gestaltwandlung from the lessons + Trugbild yields Schattenpe
  await host.execute(cmd(s,'rediscover','D-t'));
  A.equal(s.spellcraft.personal['D-t'].family,'transformationFusion');A.equal(s.spellcraft.personal['D-t'].effectId,'pair:G-023:trugbild');A.equal(s.spellcraft.personal['D-t'].experimental,true);
 });
+
+test('decision 67: Arkane Analyse from the lessons + Heiliges Licht yields Spektralanalyse (insight)',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.geist[1]];s.hero.cores=['heiligeslicht'];
+ s.spellcraft.personal={'lesson-ERK-01':{schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-01',name:'Arkane Analyse',family:'analysis',rank:1}};
+ await host.execute(cmd(s,'create','D-i',{draft:{kind:'fusion',title:'Lichtprisma',intent:'Licht zerlegt Magie.'}}));
+ await answerAll(s,host,'D-i',{primarySchoolId:'school:erk',coreRoles:'cores:ERK-01.heiligeslicht'});
+ await host.execute(cmd(s,'classify','D-i'));await host.execute(cmd(s,'startResearch','D-i'));
+ await researchAll(s,workshop,'D-i');await host.execute(cmd(s,'researchComplete','D-i'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:ERK-01:heiligeslicht').name});
+ await host.execute(cmd(s,'rediscover','D-i'));
+ A.equal(s.spellcraft.personal['D-i'].family,'insight');A.equal(s.spellcraft.personal['D-i'].effectId,'pair:ERK-01:heiligeslicht');
+});

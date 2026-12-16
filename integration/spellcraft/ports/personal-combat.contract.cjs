@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -270,4 +270,79 @@ test('Schattenpelz: only the first enemy attack of each enemy turn has disadvant
  const log=c.log.length;g.enemyTurn();
  A.equal(c.log.slice(log).filter(l=>/Schattenpelz/.test(typeof l==='string'?l:l.t??JSON.stringify(l))).length,1);
  const log2=c.log.length;g.enemyTurn();A.equal(c.log.slice(log2).filter(l=>/Schattenpelz/.test(typeof l==='string'?l:l.t??JSON.stringify(l))).length,1,'again next enemy turn');
+});
+// Decision 66: pure stances stay usable in animal form; weapon counters do not fire.
+test('animal form: stances allowed, other origin abilities blocked; Riposte strikes with the form dice',()=>{
+ const {g,c,hero}=formSetup('G-023','transformation',30);g.spellcraftPersonalCast('D1','wolf');
+ const find=id=>{for(const [o,paths] of Object.entries(g.PATHS))for(const [pi,p] of paths.entries())for(const [si,sub] of (p[1]||[]).entries())if(g.SUBAB[sub[0]]?.[2]===id)return [o,pi,si];return null};
+ for(const [id,allowed] of [['schildwall',true],['kampfrausch',true],['baerengeist',true],['banner',true],['riposte',true],['gottschlag',false],['inferno',false],['hinrichtung',false]]){
+  const f=find(id);if(!f)continue;hero.origin=f[0];hero.path=f[1];hero.sub=f[2];
+  A.equal(g.SUBAB[g.subName()][2],id);A.equal(g.spellcraftFormBlocks('ability'),!allowed,id);
+ }
+ A.equal(g.rc11DuelCounter(c.en[0],true),false,'no weapon counter in animal form');
+ const e=c.en[0];adjacent(g,c,e);e.ranged=false;e.atk=-99;e.hp=999;c.counter=2;
+ const sm=Math.max(Math.floor((g.rc11EffectiveStat(hero,'GES')-10)/2),Math.floor((g.rc11EffectiveStat(hero,'STR')-10)/2));
+ g.enemyTurn();const d=999-e.hp;A.ok(d>=2+sm&&d<=12+sm,'Riposte as wolf: 2W6+'+sm+', got '+d);
+});
+// Decision 67: Erkenntnis in combat.
+const fusionRules=require('../valcrest_spellcraft_work/fusion_rules'),perception=require('../valcrest_spellcraft_work/perception_engine');
+function insightSetup(effectId,rank=1,family='insight',enemies){
+ const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
+ s.spellcraft={revision:0,personal:{D1:family==='insight'?entry(effectId,rank,'insight'):coreEntry(effectId,family)}};hero.mana=99;hero.coreXp={};
+ for(const e of c.en){e.hp=e.max=40;e.atk=-99}
+ return {g,c,s,hero};
+}
+const lines=(c,from)=>c.log.slice(from).map(l=>typeof l==='string'?l:l.t??JSON.stringify(l));
+test('family 5 tables: insight limits and sensor rules from the engine',()=>{
+ const {g}=insightSetup('pair:ERK-01:heiligeslicht'),I=g.window.ValcrestSpellcraftCombat.insight,c=require('./catalog');
+ for(const [id,f] of Object.entries(I.fusions)){const op=c.operation(id);A.equal(f.effect,op.effect);
+  A.deepEqual(f.limits.map(x=>({...x})),[1,2,3,4].map(r=>fusionRules.insightLimits({cores:op.cores,effect:op.effect},r)));
+  A.deepEqual([...g.window.ValcrestSpellcraftCombat.quotes[id]],[1,2,3,4].map(r=>fusion.quote(id,50,r,{master:false})));}
+ A.deepEqual(I.sensor.map(x=>({...x})),[1,2,3,4,5].map(r=>({radius:perception.rules(r).sensorRadius,rounds:perception.rules(r).sensorRounds})));
+ for(const k of ['ERK-01','ERK-02','ERK-03'])A.equal(I.cores[k].mana,sc.inspect(k).mana);
+ A.deepEqual(Object.values(I.fusions).filter(f=>f.limits[0].range>1).map(f=>f.effect).sort(),['hextech','life','outline','rift','veilTrace']);
+});
+test('single-subject insights: adjacent target in sight, real values, cost; nothing without a target',()=>{
+ const {g,c,hero,s}=insightSetup('pair:ERK-01:heiligeslicht',1,'insight',[{name:'Feuergeist',level:2,tier:'elite',element:'feuer'}]),e=c.en[0];
+ const [hx,hy]=c.g.h;e.x=hx+3<8&&g.inG(hx+3,hy)?hx+3:hx-3;e.y=hy;c.target=e.id;
+ const mana=hero.mana;A.equal(g.spellcraftPersonalCast('D1'),false,'too far');A.equal(hero.mana,mana);
+ adjacent(g,c,e);let log=c.log.length;A.equal(g.spellcraftPersonalCast('D1'),true);A.equal(hero.mana,mana-fusion.quote('pair:ERK-01:heiligeslicht',50,1,{master:false}));
+ const weak=Object.keys(g.EL).filter(a=>g.elMult(a,'feuer')>1).map(a=>g.EL[a][0]).join(', ');
+ A.ok(lines(c,log).some(l=>l.includes('Element Feuer')&&l.includes('Feuer (eigenes Element, halber Schaden)')&&l.includes('Schwächen: '+weak)),lines(c,log).join('|'));
+ for(const [id,re] of [['pair:ERK-01:steinhaut',/Rüstungsklasse \d+ · Schild \d+/],['pair:ERK-01:natur_heilung',/40 von 40 LP · Zustände: keine/],['pair:ERK-01:trugbild',/kein Schleier/]]){
+  s.spellcraft.personal.D1=entry(id,1,'insight');hero.mana=99;log=c.log.length;A.equal(g.spellcraftPersonalCast('D1'),true,id);A.ok(lines(c,log).some(l=>re.test(l)),id+' '+lines(c,log).join('|'));}
+ e.veil={type:'illusion',level:2};s.spellcraft.personal.D1=entry('pair:ERK-01:trugbild',1,'insight');log=c.log.length;g.spellcraftPersonalCast('D1');
+ A.ok(lines(c,log).some(l=>l.includes('Schleier: Illusion Stufe 2')));A.equal(e.scInsight.veil,true);
+});
+test('area insights: rank+1 nearest enemies within 2+rank fields; Lebenssinn and Sphärenradar values',()=>{
+ const foes=[1,2,3,4].map(i=>({name:'Gegner '+i,level:1,tier:i===4?'boss':'normal'}));
+ const {g,c,hero,s}=insightSetup('pair:ERK-02:natur_heilung',1,'insight',foes);
+ const [hx,hy]=c.g.h;const cells=[];for(let d=1;d<8&&cells.length<4;d++)for(const [x,y] of [[hx+d,hy],[hx-d,hy],[hx,hy+d],[hx,hy-d]])if(cells.length<4&&g.inG(x,y)&&g.gFree(x,y)&&!cells.some(p=>p[0]===x&&p[1]===y))cells.push([x,y]);
+ c.en.forEach((e,i)=>{e.x=cells[i][0];e.y=cells[i][1]});c.en[0].undead=true;c.en[1].hp=10;
+ const dist=e=>Math.max(Math.abs(e.x-hx),Math.abs(e.y-hy));
+ const pick=lim=>c.en.map((e,i)=>[e,i]).filter(([e])=>dist(e)<=lim.range).sort((a,b)=>dist(a[0])-dist(b[0])||a[1]-b[1]).slice(0,lim.subjects).map(([e])=>e.name);
+ const lim=fusionRules.insightLimits({cores:['ERK-02','natur_heilung'],effect:'life'},1);A.deepEqual(lim,{remote:false,range:3,subjects:2});
+ let log=c.log.length;A.equal(g.spellcraftPersonalCast('D1'),true);let out=lines(c,log).filter(l=>l.startsWith('Test – '));
+ A.deepEqual(out.map(l=>l.slice(7,l.indexOf(':'))),pick(lim));
+ A.ok(out.includes('Test – Gegner 1: untot · unverletzt.'),out.join('|'));A.ok(out.includes('Test – Gegner 2: lebend · schwer verwundet.'),out.join('|'));
+ s.spellcraft.personal.D1=entry('pair:ERK-01:ERK-02',4,'insight');hero.mana=99;const lim4=fusionRules.insightLimits({cores:['ERK-02','ERK-01'],effect:'outline'},4);
+ log=c.log.length;g.spellcraftPersonalCast('D1');out=lines(c,log).filter(l=>l.startsWith('Test – '));
+ A.deepEqual(out.map(l=>l.slice(7,l.indexOf(':'))),pick(lim4));A.ok(out.some(l=>/^Test – Gegner 4: Boss · Rolle: /.test(l)),out.join('|'));
+});
+test('Sphärensensorik: rank from core XP, veils of all enemies in the radius, ticks for the engine rounds',()=>{
+ const {g,c,hero,s}=insightSetup('ERK-02',1,'sensor',[{name:'Schemen',level:1,tier:'normal'},{name:'Wache',level:1,tier:'normal'}]);
+ c.en[0].veil={type:'geist',level:3};const q=perception.rules(1);
+ let log=c.log.length;A.equal(g.spellcraftPersonalCast('D1'),true);A.equal(hero.mana,99-sc.inspect('ERK-02').mana);
+ A.equal(c.spellcraftSensor.radius,q.sensorRadius);A.equal(c.spellcraftSensor.remaining,q.sensorRounds);
+ for(const e of c.en)if(g.H&&Math.max(Math.abs(e.x-c.g.h[0]),Math.abs(e.y-c.g.h[1]))<=q.sensorRadius)A.equal(e.scInsight?.veil,true,e.name);
+ for(let i=1;i<q.sensorRounds;i++)g.heroTurnStart();A.ok(c.spellcraftSensor);g.heroTurnStart();A.equal(c.spellcraftSensor,undefined);
+ hero.coreXp['ERK-02']=75;delete c.spellcraftSensor;g.spellcraftPersonalCast('D1');A.equal(c.spellcraftSensor.radius,perception.rules(3).sensorRadius,'rank III');
+});
+test('story-only insights and the non-combat cores are listed in the spellbook but not castable in combat',()=>{
+ const {g,s}=insightSetup('pair:009:ERK-01');s.spellcraft.personal.A=coreEntry('ERK-01','analysis');s.spellcraft.personal.T=coreEntry('ERK-03','tracking');
+ s.spellcraft.personal.F=coreEntry('G-023','transformation');s.spellcraft.personal.L=entry('pair:019:heiligeslicht',1,'vitalityFusion');
+ A.deepEqual(g.spellcraftPersonalSpells().map(([k])=>k).sort(),['F','L']);
+ const known=Object.fromEntries(g.spellcraftPersonalKnown().map(([k,e,combat])=>[k,combat]));A.deepEqual(known,{D1:false,A:false,T:false,F:true,L:true});
+ A.equal(g.spellcraftFamilyLabel(s.spellcraft.personal.L),'Segen: Licht gegen Untote');A.equal(g.spellcraftFamilyLabel(s.spellcraft.personal.F),'Verwandlung in ein Tier');
+ A.equal(g.spellcraftPersonalCast('A'),false);
 });

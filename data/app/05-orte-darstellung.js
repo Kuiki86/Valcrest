@@ -252,7 +252,7 @@ const PROF_SCHOOLS={
  verz:['Verzauberung','geist',['verwirrung','012']],
  nekro:['Nekromantie','verboten',['todesgriff']],
  beschw:['Beschwörung','verboten',['rattenschwarm']],
- erk:['Erkenntnis','geist',['jaegermal']],
+ erk:['Erkenntnis','geist',['jaegermal','ERK-01','ERK-02','ERK-03']],
  verw:['Verwandlung','bann',['steinhaut']],
  licht:['Lichtmagie','natur',['segensklinge','heiligeslicht','019']],
  runen:['Runenmagie','bann',['runenwall']],
@@ -266,16 +266,18 @@ const PROF_SCHOOLS={
 const canProfLesson=()=>(S.rep.Akademie||0)>=PROF_REP&&S.loc==='arkanum'&&lessonHours()&&(S.flags.lessons||0)<2&&!S.combat&&!U.busy;
 // Decision 61: Spellcraft cores join a school's lessons once their family runs
 // in the native combat; they are learned as personal Spellcraft spells.
-const PROF_SPELLCRAFT={'012':{name:'Arkane Stärkung',family:'strengthening'},'019':{name:'Segen der Vitalität',family:'vitality'},'G-023':{name:'Gestaltwandlung',family:'transformation'}};
+const PROF_SPELLCRAFT={'012':{name:'Arkane Stärkung',family:'strengthening'},'019':{name:'Segen der Vitalität',family:'vitality'},'G-023':{name:'Gestaltwandlung',family:'transformation'},'ERK-01':{name:'Arkane Analyse',family:'analysis'},'ERK-02':{name:'Sphärensensorik',family:'sensor'},'ERK-03':{name:'Sphärenortung',family:'tracking'}};
+// Decision 67: core data (mana, engine requirements) of every live Spellcraft core.
+const spellcraftCoreInfo=c=>{const E=globalThis.ValcrestSpellcraftCombat;if(!E)return null;const f=[E.strengthening,E.vitality,E.transformation].find(x=>x?.core===c);return f?{mana:f.coreMana,requirements:f.requirements??[]}:E.insight?.cores?.[c]??null};
 // Decision 65: a Spellcraft core with engine requirements (Gestaltwandlung:
 // Tiergeist III, Steinhaut II) is taught or sold only once the native cores
 // reach that mastery (native-mastery-min-1, decision 58).
-const spellcraftCoreReady=c=>{const E=globalThis.ValcrestSpellcraftCombat,f=[E?.strengthening,E?.vitality,E?.transformation].find(x=>x?.core===c);return(f?.requirements??[]).every(([k,n])=>H().cores.includes(k)&&Math.max(1,coreRank(k))>=n)};
+const spellcraftCoreReady=c=>(spellcraftCoreInfo(c)?.requirements??[]).every(([k,n])=>(H().cores.includes(k)||(PROF_SPELLCRAFT[k]&&profKnows(k)))&&Math.max(1,coreRank(k))>=n);
 // Decision 62 (author 16.12.2026, 13:08): Spellcraft cores are occasionally
 // for sale in the Arkanum. Only cores of families that run in combat; each
 // is offered on about one day in three, fixed per run and day (no reroll by
 // reloading); price like a native core (mana × 1250, doubled for non-novices).
-const spellcraftCoreMana=c=>{const E=globalThis.ValcrestSpellcraftCombat;const f=[E?.strengthening,E?.vitality,E?.transformation].find(x=>x?.core===c);return f?f.coreMana:null};
+const spellcraftCoreMana=c=>spellcraftCoreInfo(c)?.mana??null;
 const spellcraftCorePrice=c=>spellcraftCoreMana(c)*1250*(H().origin==='novize'?1:2);
 function spellcraftCoreOffers(){if(!S?.persist?.run_id||!globalThis.ValcrestSpellcraftCombat)return[];
  return Object.keys(PROF_SPELLCRAFT).filter(c=>!profKnows(c)&&spellcraftCoreReady(c)&&Number.isSafeInteger(spellcraftCoreMana(c))&&[...(S.persist.run_id+':'+S.day+':'+c)].reduce((h,ch)=>(h*31+ch.charCodeAt(0))>>>0,7)%3===0)}
@@ -696,10 +698,12 @@ async function fskTest(){const c=fskReadForm();if(!c){modal(fskModal());return}U
  try{const t=await fskCall([{role:'user',content:'Antworte nur mit: bereit'}],10);U.fskMsg=t?'Verbindung steht: '+fskModel()+' antwortet.':'Das Modell hat leer geantwortet.'}catch(e){U.fskMsg=(e&&e.message)||'Test fehlgeschlagen.'}modal(fskModal())}
 /*FSKMIN*/// Jugendschutz im Code, nicht nur im Prompt: Figuren mit Hinweis auf Minderjährigkeit (Kanon, Rolle, Notiz) sind nie wählbar.
 const FSK_MINOR=/\b(kind|kinder\w*|bandenkind\w*|straßenkind\w*|gossenkind\w*|waise\w*|junge|mädchen|knabe|knappe\w*|schüler\w*|schülerin\w*|lehrling\w*|novizin?|rekrut\w*|minderjährig\w*|teenager|halbwüchsig\w*)\b|\((?:[0-9]|1[0-7])\)|\b(?:[0-9]|1[0-7])[- ]?jährig/i;
-function fskInfo(n){const out=[];const v=(S.npcs||{})[n];if(v)out.push(v.role||'',v.note||'',v.erinnerung||'');for(const a of(((S.scene||{}).anwesend)||[]))if(a&&a.wer===n)out.push(a.zustand||'',a.wo||'');
+// Wer laut Szene da ist. Das Spiel speichert die Liste als S.scene.anw (Zustand: zst); „anwesend“/„zustand“ heißen die Felder nur in der DM-Antwort. Der Held zählt nicht mit.
+function fskScene(){const sc=S.scene||{},hn=(S.hero||{}).name;return[...(Array.isArray(sc.anw)?sc.anw:[]),...(Array.isArray(sc.anwesend)?sc.anwesend:[])].filter(a=>a&&a.wer&&a.wer!==hn&&!/^(?:du|(?:der |die )?held(?:in)?)$/i.test(a.wer))}
+function fskInfo(n){const out=[];const v=(S.npcs||{})[n];if(v)out.push(v.minor?'minderjährig':'',v.role||'',v.note||'',v.erinnerung||'');for(const a of fskScene())if(a.wer===n)out.push(a.zst||'',a.zustand||'',a.wo||'');
  const reg=(globalThis.VSQ&&VSQ.npc)||{};for(const e of Object.values(reg))if(Array.isArray(e)&&(e[0]===n||String(e[0]).split(/\s+/)[0]===n||n.split(/\s+/)[0]===String(e[0]).split(/\s+/)[0]&&e[0].length>2))out.push(e[1]||'');return out.join(' · ')}
 function fskMinor(n){return FSK_MINOR.test(n)||FSK_MINOR.test(fskInfo(n))}
-function fskCandidates(){const s=new Set();if(S.talk&&S.talk.n)s.add(S.talk.n);for(const a of(((S.scene||{}).anwesend)||[]))if(a&&a.wer)s.add(a.wer);for(const[n,v]of Object.entries(S.npcs||{}))if(v&&(v.rom||v.rel>=40))s.add(n);return[...s]}
+function fskCandidates(){const s=new Set();if(S.talk&&S.talk.n)s.add(S.talk.n);for(const a of fskScene())if((S.npcs||{})[a.wer])s.add(a.wer);for(const[n,v]of Object.entries(S.npcs||{}))if(v&&(v.rom||v.rel>=40))s.add(n);return[...s]}
 function fskPartners(){return fskCandidates().filter(n=>n&&!fskMinor(n)).slice(0,12)}
 // Wunschtext darf keine minderjährige Figur und keine Kinderbegriffe einbringen.
 function fskWishBad(w){if(!w)return false;if(FSK_MINOR.test(w))return true;const lw=w.toLowerCase();const names=new Set([...fskCandidates(),...Object.keys(S.npcs||{}),...Object.values((globalThis.VSQ&&VSQ.npc)||{}).map(e=>Array.isArray(e)?e[0]:'')]);
@@ -730,8 +734,8 @@ async function fskRun(){if(U.busy||S.combat||!fskReady())return;const g=id=>docu
 const FSK_EROTIC=/\b(sex\w*|blowjob|oralverkehr|oralsex|vögeln|vögle|ficken|fick\w*|bumsen|beischlaf|liebe machen|miteinander schlafen|(?:mit (?:ihr|ihm|dir|euch)|zusammen) schlafen|verführ\w*|entkleid\w*|zieh\w* (?:sie|ihn|mich|dich) aus|erotisch\w*|intim\w*|lustvoll\w*|befriedig\w*|leck\w* (?:sie|ihn)|brüste|knutsch\w*|leidenschaftlich küss\w*)\b/i;
 function fskDetect(t){return FSK_EROTIC.test(String(t||''))}
 function fskPartnerFor(t){const ps=fskPartners(),lt=String(t||'').toLowerCase();const named=ps.filter(n=>String(n).split(/\s+/).some(w=>w.length>=3&&!(typeof SPK_TITLE!=='undefined'&&SPK_TITLE.has(w.toLowerCase()))&&lt.includes(w.toLowerCase())));if(named.length===1)return named[0];if(named.length>1)return null;
- const here=((((S.scene||{}).anwesend)||[]).map(a=>a&&a.wer).filter(Boolean));const adultsHere=here.filter(n=>ps.includes(n));if(here.length&&adultsHere.length===1&&here.length===1)return adultsHere[0];if(S.talk&&S.talk.n&&ps.includes(S.talk.n))return S.talk.n;return null}
-function fskKidsHere(){return((((S.scene||{}).anwesend)||[]).map(a=>a&&a.wer).filter(Boolean)).some(n=>fskMinor(n))}
+ const here=fskScene().map(a=>a.wer);const adultsHere=here.filter(n=>ps.includes(n));if(here.length&&adultsHere.length===1&&here.length===1)return adultsHere[0];if(S.talk&&S.talk.n&&ps.includes(S.talk.n))return S.talk.n;return null}
+function fskKidsHere(){return[...fskScene().map(a=>a.wer),...(Array.isArray(S.present)?S.present:[]),S.talk&&S.talk.n,S.comp&&S.comp.n].some(n=>n&&n!==(S.hero||{}).name&&fskMinor(n))}
 function fskAuto(t){if(!t||S.combat||U.busy||!fskReady()||!fskDetect(t))return false;if(fskWishBad(t)||fskKidsHere()){toast('Das wird nicht erzählt: In Text oder Szene ist eine minderjährige Figur.');return true}
  const who=fskPartnerFor(t);if(!who){toast('Für eine 18+-Szene: Nenne eine erwachsene Figur aus der Szene oder wähle sie unter „Szene (18+)“.');return false}
  S.log.push({who:'you',text:t,fsk:1});fskStart(who,t.slice(0,600));return true}
