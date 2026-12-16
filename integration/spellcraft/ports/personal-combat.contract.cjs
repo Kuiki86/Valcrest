@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -102,7 +102,8 @@ test('core 012: chosen attribute; stacking as in strengthening_engine; invalid c
 test('family 3 tables are the original vitality rules',()=>{
  const {g}=setup(),E=g.window.ValcrestSpellcraftCombat.vitality;
  A.deepEqual([...E.rules].map(x=>({...x})),[1,2,3,4,5].map(r=>{const x=vitality.rules(r);return {bonus:x.bonus,duration:x.duration};}));
- A.equal(E.core,'019');A.equal(E.coreMana,sc.inspect('019').mana);A.deepEqual({...E.fusions},{'pair:019:arkanschild':'bastion'});A.equal(E.bastionDivisor,4);
+ A.equal(E.core,'019');A.equal(E.coreMana,sc.inspect('019').mana);A.deepEqual({...E.fusions},{'pair:019:arkanschild':'bastion','pair:019:heiligeslicht':'light','pair:019:steinhaut':'steadfast'});
+ for(const [id,effect] of Object.entries(E.fusions))A.equal(require('./catalog').operation(id).effect,effect);A.equal(E.bastionDivisor,4);
 });
 test('blessing: max and current LP up for the combat, refresh, duration end and combat end as in vitality_engine',()=>{
  for(const rank of [1,5]){
@@ -131,4 +132,51 @@ test('Lebensbastion: pool floor(max/4) absorbs before the element shield; anothe
 test('Titanengestalt absorbs up to its rank before shields (fusion_rules.absorb)',()=>{
  const {g,c,hero}=setup('pair:012:steinhaut',3,'boost');g.spellcraftPersonalCast('D1');c.shield=0;const hp=hero.hp;
  g.hurtHero(2,'phys',null);A.equal(hero.hp,hp,'2 ≤ rank 3 absorbed');g.hurtHero(5,'phys',null);A.equal(hero.hp,hp-2);
+});
+// Decision 64: host meaning of the fusion_rules.modifiers magnitudes.
+const rules=require('../valcrest_spellcraft_work/fusion_rules');
+test('engine modifiers: steadfast and light give the rank, GES movement the rank',()=>{
+ A.match(rules.modifiers.toString(),/stunResistance:v\.rank,pushResistance:v\.rank/);
+ A.match(rules.modifiers.toString(),/lightDamage=v\.rank/);A.match(rules.modifiers.toString(),/movement=b\.rank/);
+});
+test('Standhaftigkeit: +10 % stun resistance per rank, other conditions unchanged',()=>{
+ for(const rank of [1,2,4]){
+  const {g,c,hero}=setup('pair:019:steinhaut',rank,'vitalityFusion');g.math.random=()=>(rank*10-5)/100;
+  A.equal(g.heroCond('stunned',1,null),true,'no blessing: stunned');delete c.hc?.stunned;delete hero.hc?.stunned;
+  A.equal(g.spellcraftPersonalCast('D1'),true);A.equal(hero.spellcraftVitality.effect,'steadfast');
+  A.equal(g.heroCond('stunned',1,null),false,'rank '+rank+': resisted');
+  g.math.random=()=>(rank*10+5)/100;A.equal(g.heroCond('stunned',1,null),true,'above the bonus: stunned');
+ }
+ const {g}=setup('pair:019:steinhaut',2,'vitalityFusion');g.spellcraftPersonalCast('D1');g.math.random=()=>.15;
+ A.equal(g.heroCond('burning',2,null),true,'other conditions unchanged');
+});
+test('Standhaftigkeit: +10 % resistance against forced movement',()=>{
+ const free=(g,c)=>{const [x,y]=c.g.h;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1]])if(g.inG(x+dx,y+dy)&&g.gFree(x+dx,y+dy))return [x+dx,y+dy];throw Error('no free cell')};
+ {const {g,c}=setup('pair:019:steinhaut',2,'vitalityFusion');g.math.random=()=>.15;const [x,y]=free(g,c);A.equal(g.rc11ForcedHeroMove(x,y,true),true);}
+ const {g,c}=setup('pair:019:steinhaut',2,'vitalityFusion');g.spellcraftPersonalCast('D1');g.math.random=()=>.15;
+ const pos=[...c.g.h],[x,y]=free(g,c);A.equal(g.rc11ForcedHeroMove(x,y,true),false);A.deepEqual([...c.g.h],pos);
+});
+test('Segen des Lichts: rank light damage to undead on contact, both directions; living foes untouched',()=>{
+ const {g,c,hero}=setup('pair:019:heiligeslicht',3,'vitalityFusion'),e=c.en[0];
+ e.undead=true;e.hp=50;g.spellcraftLightContact(e);A.equal(e.hp,50,'no blessing, no damage');
+ A.equal(g.spellcraftPersonalCast('D1'),true);g.spellcraftLightContact(e);A.equal(e.hp,47);
+ e.undead=false;g.spellcraftLightContact(e);A.equal(e.hp,47,'only undead');
+ // Undead strikes the hero in melee during the real enemy turn.
+ e.undead=true;e.ranged=false;e.hp=50;e.atk=99;const [hx,hy]=c.g.h;
+ const cell=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[hx+dx,hy+dy]).find(([x,y])=>g.inG(x,y)&&g.gFree(x,y));e.x=cell[0];e.y=cell[1];
+ hero.hp=g.maxHp();const log=c.log.length;g.enemyTurn();
+ A.ok(c.log.slice(log).some(l=>/Segen des Lichts: .* erleidet 3 Lichtschaden/.test(typeof l==='string'?l:l.t??JSON.stringify(l))),'contact damage in the enemy turn');
+});
+test('Schnelligkeit des Sturms: +1 movement field, +2 from rank 3',()=>{
+ const base=(()=>{const {g}=setup('pair:012:sturmruf',1,'boost');return g.rc11MoveBudget()})();
+ for(const [rank,plus] of [[1,1],[2,1],[3,2],[4,2]]){const {g}=setup('pair:012:sturmruf',rank,'boost');A.equal(g.spellcraftPersonalCast('D1'),true);A.equal(g.rc11MoveBudget(),base+plus,'rank '+rank);}
+ const {g}=setup('pair:012:ERK-01',4,'boost');g.spellcraftPersonalCast('D1');A.equal(g.rc11MoveBudget(),base,'Arkane Erleuchtung: attribute only');
+});
+test('Segen des Lichts: a melee hit by the hero on an undead is contact too',()=>{
+ const {g,c,hero}=setup('pair:019:heiligeslicht',2,'vitalityFusion'),e=c.en[0];
+ const w=g.weaponsInBag().find(i=>!g.IT[i.def].tags.some(t=>t==='Fernwaffe'||t==='Feuerwaffe'));A.ok(w,'starter melee weapon');
+ g.spellcraftPersonalCast('D1');e.undead=true;e.hp=999;e.ac=-99;const [hx,hy]=c.g.h;
+ const cell=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[hx+dx,hy+dy]).find(([x,y])=>g.inG(x,y)&&g.gFree(x,y));e.x=cell[0];e.y=cell[1];c.target=e.id;
+ const log=c.log.length;g.attack(w);
+ A.ok(c.log.slice(log).some(l=>/Segen des Lichts: .* erleidet 2 Lichtschaden/.test(typeof l==='string'?l:l.t??JSON.stringify(l))),'contact damage on the hero hit');
 });

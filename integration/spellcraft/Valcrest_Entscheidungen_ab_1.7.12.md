@@ -855,3 +855,13 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - **Gesperrt:** Segen der Standfestigkeit (Betäubungs-/Stoßresistenz), Segen des Lichts (Kontakt mit Untoten) und Gemeinschaft des Lebens (braucht Partner) — die Engine liefert hierfür nur Modifikatoren für Host-Ereignisse, die der native Kampf nicht definiert; ebenso die Bewegungs- und Denkproben-Modifikatoren von Schnelligkeit des Sturms und Arkaner Erleuchtung (ihr Attributbonus wirkt).
 - Tests: Regeltabellen, Segen auf Rang I und V inklusive Ablauf und Kampfende, Erneuerung, Bastion vor Elementschild, Titanengestalt-Abzug, Unterricht und Angebot, Wiederentdeckung Lebensbastion, Browsertest bis Kampfende.
 
+## 64 · Wirkung der Segens- und Stärkungsmodifikatoren (16.12.2026, gemeinsam mit dem Autor geklärt, 15:11)
+
+- **Befund (Korrektur zu 63):** Die Ereignisse gibt es im nativen Kampf: Der Held kann betäubt und verschoben werden (je mit Prozentwiderstand), Gegner sind als untot markiert, der Held hat ein Bewegungsbudget. `fusion_rules.modifiers` liefert jeweils nur eine Stärke in Höhe des Rangs; deren Bedeutung im Spiel war offen und ist eine Regelentscheidung des Autors.
+- **Segen der Standhaftigkeit** (Vitalität + Steinhaut): +10 % je Rang auf den vorhandenen Widerstand gegen Betäuben und gegen erzwungene Bewegung, solange der Segen wirkt.
+- **Segen des Lichts** (Vitalität + Heiliges Licht): Berührung in beide Richtungen. Trifft ein Untoter den Helden im Nahkampf oder trifft der Held einen Untoten im Nahkampf, erleidet der Untote Lichtschaden in Höhe des Rangs (über `hitEnemy`, Resistenzen gelten).
+- **Schnelligkeit des Sturms:** zusätzlich zum GES-Bonus +1 Bewegungsfeld, ab Rang III +2.
+- **Arkane Erleuchtung:** bleibt beim INT-Bonus; der Denkproben-Zusatz wirkt erst, wenn es Denkproben im Kampf gibt.
+- **Weiter gesperrt:** Gemeinschaft des Lebens (der Begleiter hat im Kampf keine Lebenspunkte, auf die Schaden verteilt werden könnte) und Titanenhand (braucht die beschworene Hand, Kern 006). Beide hängen an späteren Familien, nicht an einer Regelfrage.
+- Tests: `personal-combat.contract.cjs` (Widerstand gegen Betäuben und Verschieben je Rang, Lichtkontakt im echten Gegnerzug und beim eigenen Nahkampftreffer, nur Untote, Bewegungsbudget Rang I–IV, Erleuchtung ohne Bewegungsbonus).
+
