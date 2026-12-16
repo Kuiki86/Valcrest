@@ -703,7 +703,7 @@ function fruitBtn(){const h=H(),c=C();if(!h.fruit||!FRUITS[h.fruit])return'';con
 function fruitUse(){const h=H(),c=C(),k=h.fruit,F=FRUITS[k];if(!F||c.fruitUsed)return false;c.fruitUsed=1;const t=target(),L=h.level,src=F[3];clog(`✦ ${src}! Die Kraft der ${F[0]} bricht aus dir hervor.`);
  if(k==='sturm')for(const e of alive())hitEnemy(e,dice(3,8)+L,'blitz',{src});
  if(k==='glut'){if(t)hitEnemy(t,dice(4,8)+L,'feuer',{src});for(const e of alive())spellcraftEnemyWrite(e,"burning",'max',2)}
- if(k==='eis')for(const e of alive())if(e.tier!=='boss'||Math.random()<.5){spellcraftEnemyWrite(e,"frozen",'set',1);clog(e.name+' gefriert.')}
+ if(k==='eis')for(const e of alive())if(e.tier!=='boss'||Math.random()<.5){if(enemyApplyControlAware(e,'frozen',1))clog(e.name+' gefriert.');else clog(e.name+': Kontrollschutz')}
  if(k==='schatten'){c.decoy=(c.decoy||0)+2;clog('Zwei Schattenbilder von dir flackern auf.')}
  if(k==='schleim')for(const e of alive()){hitEnemy(e,dice(3,6)+Math.floor(L/2),'natur',{src,cond:'poisoned'});if(e.hp>0)spellcraftEnemyWrite(e,"slowed",'set',2)}
  if(k==='eisen'){const n=dice(6,6)+L;spellcraftShieldAdd(c,n);clog(`Stahl überzieht deine Haut: Schild ${n}.`)}
