@@ -105,9 +105,28 @@ try:
         assert during['bonus']==5 and during['max']==before['max']+5 and during['hp']==before['hp']+5,during
         after=page.evaluate("()=>{S.combat=null;render();return {max:maxHp(),hp:H().hp,v:!!H().spellcraftVitality}}")
         assert after['max']==before['max'] and after['hp']==min(before['max'],max(1,during['hp']-5)) and not after['v'],after
+        # Family 4 (decision 65): Gestaltwandlung at core rank II (30 core XP), wolf via
+        # the real menu; weapons blocked, natural attack hits.
+        page.evaluate("()=>{S.spellcraft.personal['lesson-G-023']={schemaVersion:1,source:'lesson',experimental:false,effectId:'G-023',name:'Gestaltwandlung',family:'transformation',rank:1};H().coreXp={...(H().coreXp||{}),'G-023':30};startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C();for(const e of c.en){e.hp=e.max=999;e.atk=-99;e.dmg=[0,1];e.db=0;e.ranged=false;e.ac=-99;}H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="formPick"]').click()
+        expect(page.locator('#mbox [data-a="personalCast"]')).to_have_count(2)
+        page.locator('#mbox [data-a="personalCast"][data-x="wolf"]').click()
+        page.wait_for_function("!!C().spellcraftForm&&!U.busy&&!U.play")
+        form=page.evaluate("()=>({form:C().spellcraftForm.form,mana:H().mana,xp:H().coreXp['G-023']})")
+        assert form=={'form':'wolf','mana':35,'xp':31},form
+        page.evaluate("()=>{U.cmenu='item';render();}")
+        expect(page.locator('.bt-sub .bt-hint')).to_contain_text('nicht auf deinen Rucksack')
+        page.evaluate("()=>{const c=C(),[hx,hy]=c.g.h,e=c.en[0];const cell=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[hx+dx,hy+dy]).find(([x,y])=>inG(x,y)&&gFree(x,y));e.x=cell[0];e.y=cell[1];c.target=e.id;U.cmenu='atk';render();}")
+        expect(page.locator('[data-a="atk"]')).to_have_count(0)
+        blocked=page.evaluate("()=>{const w=weaponsInBag()[0],hp=C().en[0].hp;if(w){const b=document.createElement('button');b.dataset.a='atk';b.dataset.u=w.uid;document.body.appendChild(b);b.click();b.remove();}return {w:!!w,hp:C().en[0].hp===hp,form:!!C().spellcraftForm}}")
+        assert blocked['hp'] and blocked['form'],blocked
+        hp0=page.evaluate("()=>{window.__rnd=Math.random;Math.random=()=>.5;return C().en[0].hp}")
+        page.locator('[data-a="formAttack"]').click()
+        page.wait_for_function("C().en[0].hp<"+str(hp0))
+        page.evaluate("()=>{Math.random=window.__rnd}")
         assert not errors,errors
         context.close();browser.close()
-        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end ('+engine+')')
+        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)

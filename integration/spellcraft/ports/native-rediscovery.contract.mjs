@@ -163,3 +163,16 @@ test('decision 63: Segen der Vitalität from the lessons + Arkanschild yields Le
  await host.execute(cmd(s,'rediscover','D-v'));
  A.equal(s.spellcraft.personal['D-v'].family,'vitalityFusion');A.equal(s.spellcraft.personal['D-v'].effectId,'pair:019:arkanschild');
 });
+
+test('decision 65: Gestaltwandlung from the lessons + Trugbild yields Schattenpelz (transformation fusion)',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.natur[1]];s.hero.cores=['trugbild'];
+ s.spellcraft.personal={'lesson-G-023':{schemaVersion:1,source:'lesson',experimental:false,effectId:'G-023',name:'Gestaltwandlung',family:'transformation',rank:1}};
+ await host.execute(cmd(s,'create','D-t',{draft:{kind:'fusion',title:'Schattenfell',intent:'Tiergestalt im Schatten.'}}));
+ await answerAll(s,host,'D-t',{primarySchoolId:'school:druide',coreRoles:'cores:G-023.trugbild'});
+ await host.execute(cmd(s,'classify','D-t'));await host.execute(cmd(s,'startResearch','D-t'));
+ await researchAll(s,workshop,'D-t');await host.execute(cmd(s,'researchComplete','D-t'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:G-023:trugbild').name});
+ await host.execute(cmd(s,'rediscover','D-t'));
+ A.equal(s.spellcraft.personal['D-t'].family,'transformationFusion');A.equal(s.spellcraft.personal['D-t'].effectId,'pair:G-023:trugbild');A.equal(s.spellcraft.personal['D-t'].experimental,true);
+});
