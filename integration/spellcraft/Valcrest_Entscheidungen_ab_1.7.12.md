@@ -906,3 +906,8 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - **Gestaltwandlung in der Geschichte:** Gestalten wie im Kampf, Dauer in Weltminuten aus der Engine (10/20/30/45 je Rang). Heimlichkeit und Wahrnehmung der Gestalt als Probenbonus „Tiergestalt“, Stärke und Geschick wie im Kampf. Gesperrt: Zaubern (Menü, freie Eingabe, Enthüllung) und Gegenstände benutzen; der DM erhält solange den Hinweis „kann nicht sprechen, keine Gegenstände, nicht zaubern“. Die Gestalt endet nach Ablauf der Zeit.
 - **Selbst entschieden (Autor: offene Punkte selbst entscheiden):** Ist die Gestalt beim Kampfbeginn noch aktiv, geht der Held in dieser Gestalt in den Kampf, mit der Kampfdauer seines Rangs (die Engine kennt dieselbe Wirkung mit Runden- und Weltminutendauer).
 - Tests: `story-spells.contract.cjs` (Menüauswahl, Kosten, DM-Anfrage mit Wirkung, Reichweite und Spoiler-Grenze bis in den Prompt, Ortung, Analyse je Rang ohne Fluch, Story-Gestalt mit Proben, Sperren, DM-Kontext, Ende und Übergang in den Kampf), Browsertest (Menü „Zauber wirken“ mit Sphärenortung und Gestaltwandlung).
+
+## 69 · Kampf-Familien erzählerisch außerhalb des Kampfes (16.12.2026, Vorgabe des Autors 19:58)
+
+- Elementschilde, Arkane Stärkung und ihre Fusionen, Segen der Vitalität und seine Fusionen sowie Sphärensensorik stehen im Menü „Zauber wirken“ und wirken dort **erzählerisch wie ein nativer Zauber** (`castOutside`): Kosten werden bezahlt (Rang aus Kern-Erfahrung), der DM erzählt, keine Spielwerte, keine dauerhaften Folgen, keine Kern-Erfahrung (wie native Zauber außerhalb des Kampfes).
+- Tests: `story-spells.contract.cjs` (Menü, Kosten, DM-Anfrage, kein Segen und kein Schild außerhalb des Kampfes).
