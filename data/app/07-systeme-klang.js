@@ -1217,7 +1217,12 @@ const SFX={dice:()=>{if(sfxFile('dice','audio/sfx_wuerfel.mp3',1))return;for(let
 function sfx(k){if(U.rec){cev({k:'sfx',s:k});return}try{SFX[k]&&SFX[k]()}catch(e){}}
 const AMBM={kronhuegel:[[196,247,294,392],5200,'triangle'],arkanum:[[220,277,330,440,554],4200,'sine'],gildenring:[[174,220,262,349],3600,'triangle'],messing:[[147,175,220,294],3000,'square'],hafen:[[196,233,294,349],4800,'triangle'],gosse:[[131,156,196,233],4400,'triangle'],tiefe:[[98,117,147,175],7000,'sine'],hain:[[196,220,294,330,392],5000,'sine'],steinbezirk:[[262,294,330,392,440],3400,'triangle'],tempel:[[220,262,330,440],6000,'sine']};
 /* Musikstücke (Dateien in audio/) */
-const TRACKS={battle:['Battlemage','audio/battlemage.mp3'],boss:['Battlemage Epic','audio/battlemage_epic.mp3'],schule:['Schule der Schattenmagie','audio/schule_der_schattenmagie.mp3'],visier:['Im Visier der Grauen','audio/im_visier_der_grauen.mp3']};
+/* Ein Eintrag ist [Titel, Datei] oder eine Playlist [Titel, [[Titel, Datei], …]].
+   Playlists laufen nacheinander und beginnen danach von vorn; Einzeltitel laufen in Schleife.
+   Novizen-Ambient: weitere Titel einfach in die Liste unter 'schule' eintragen. */
+const TRACKS={battle:['Battlemage','audio/battlemage.mp3'],boss:['Battlemage Epic','audio/battlemage_epic.mp3'],schule:['Novizen-Ambient',[['Halls of Ancient Knowledge','audio/halls_of_ancient_knowledge.mp3']]],visier:['Im Visier der Grauen','audio/im_visier_der_grauen.mp3']};
+const trkList=k=>{const p=TRACKS[k][1];return Array.isArray(p)?p:[[TRACKS[k][0],p]]};
+const trkTitle=k=>{const a=SND.trks&&SND.trks[k],l=trkList(k);return l[a?(+a.dataset.i||0)%l.length:0][0]};
 const trackFor=()=>S&&S.hero&&S.hero.origin==='novize'?(!inPrologue()&&(STY().heat||0)>0?'visier':'schule'):null;
 const fightTrack=()=>S&&S.hero&&S.hero.origin==='novize'&&S.combat?((S.combat.en||[]).some(e=>e.tier==='boss')?'boss':'battle'):null;
 function fadeTo(a,to,ms,done){clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/ms);a.volume=clamp(from+(to-from)*p,0,1);if(p>=1){clearInterval(a._f);a._f=null;done&&done()}},50)}
@@ -1226,7 +1231,8 @@ const trkVol=()=>clamp((((S&&S.settings)||{}).vol??.7)*.4,0,1);
 function trackPlay(k){const v=trkVol(),old=SND.trk,fight=k==='battle'||k==='boss'||(old&&['battle','boss'].includes(old.dataset.k));const ms=fight?1200:4000;
  if(!k){if(old&&!old.paused)fadeTo(old,0,600,()=>old.pause());return}
  if(old&&old.dataset.k===k){if(old.paused){old.volume=0;trkStart(old,v,1200)}else fadeTo(old,v,300);return}
- SND.trks=SND.trks||{};let a=SND.trks[k];if(!a){a=new Audio(TRACKS[k][1]);a.loop=true;a.preload='auto';a.dataset.k=k;a.title=TRACKS[k][0];SND.trks[k]=a}
+ SND.trks=SND.trks||{};let a=SND.trks[k];if(!a){const l=trkList(k);a=new Audio(l[0][1]);a.loop=l.length===1;a.preload='auto';a.dataset.k=k;a.dataset.i='0';a.title=l[0][0];SND.trks[k]=a;
+  if(l.length>1)a.addEventListener('ended',()=>{const i=(+a.dataset.i+1)%l.length;a.dataset.i=String(i);a.src=l[i][1];a.title=l[i][0];if(SND.trk===a&&SND.ambLoc==='trk:'+k&&!document.hidden)a.play().catch(()=>{})})}
  if(k==='battle'||k==='boss')a.currentTime=0;a.volume=0;SND.trk=a;
  if(old&&!old.paused)fadeTo(old,0,ms,()=>old.pause());trkStart(a,v,old&&!old.paused?ms:1500)}
 document.addEventListener('visibilitychange',()=>{if(!SND.trk)return;if(document.hidden)SND.trk.pause();else if(SND.ambLoc&&String(SND.ambLoc).startsWith('trk:')){SND.trk.volume=0;trkStart(SND.trk,trkVol(),800)}});
