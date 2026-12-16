@@ -1,0 +1,6 @@
+# Lesekunst – LEARN-READ-01
+K-E04, 15.12.2026: Nutzer genehmigt B. Globale Lesekunst mit Stufen 0–V und Herkunftsstart gosse=0, knappe=I, novize=II. Lernen durch Unterricht, Lesen, Foliantenstudium und Übersetzungsaufgaben. K-E03: automatische Buchentdeckung setzt gute Lesekunst UND Wahrnehmung voraus; frühestens Lesekunst III. Manuelle Untersuchungen behalten eigene Voraussetzungen. Bestehende Klassen/Charakterdaten bleiben erhalten.
+## Technischer Umfang
+Reine Rangprojektion, keine Schreiboperation, keine automatische Migration. Fehlender Rang wird vorläufig mit Herkunftsstart projiziert (auch für alte Saves; endgültige Altspielstandregel bei Host-Anbindung abnehmen). Gespeicherte gültige Ränge bleiben unverändert, fehlerhafte Ränge werden abgelehnt. Rang III ist nur Lesekunst-Voraussetzung, kein Fundnachweis. Wahrnehmung und geheimspezifische Voraussetzungen kommen aus BOOK-02. Keine XP-Schwellen, Kosten, Zeit oder Belohnungen festgelegt. Produktive Freischaltung, Lernnachweise und Speicherung separat. Eigenständiger PR von Main, keine Abhängigkeit von #172/#173 für Rangprojektion.
+## Offen
+K-E05: Lernfortschritt (XP, Prüfungen, Kombination), Anti-Farming, genaue Wahrnehmungsschwellen und Altspielstandmigration. Keine Buch-/DM-Eigenfreigabe. Bestehendes Save- und Mastery-System verwenden.

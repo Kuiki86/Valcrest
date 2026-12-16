@@ -1,0 +1,20 @@
+name: Squire wild bestiary
+on:
+  pull_request:
+    paths:
+      - 'integration/squire/bestiary-learning.mjs'
+      - 'integration/squire/bestiary-learning.test.mjs'
+      - 'data/rc11-rules.js'
+      - '.github/workflows/squire-wild-bestiary.yml'
+permissions:
+  contents: read
+jobs:
+  bestiary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node integration/squire/bestiary-learning.test.mjs

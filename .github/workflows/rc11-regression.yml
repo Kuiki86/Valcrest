@@ -17,6 +17,7 @@ on:
       - 'data/rc11-rules.js'
       - 'data/rc11-assets.js'
       - 'data/rc11-item-assets.js'
+      - 'data/app/01-basis.js'
       - 'assets/**'
       - 'index.html'
       - '.github/workflows/rc11-regression.yml'
@@ -53,6 +54,8 @@ jobs:
         run: node tests/rc11-economy-regression.cjs
       - name: Actual host economy integration
         run: node tests/rc11-economy-host-integration.cjs
+      - name: Public item descriptions hide secrets
+        run: node tests/rc11-public-description.cjs
       - name: Rules contract
         run: node tests/rc11-rules.test.cjs
       - name: Full host and stress

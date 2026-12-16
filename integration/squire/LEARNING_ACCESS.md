@@ -1,0 +1,5 @@
+# LEARN-01a – curriculum access
+K-E01 C approved 15.12.2026: all squires may learn foundational subjects; advanced exclusive mastery requires the relevant specialization. Preserve native PATHS.knappe indices, SUBAB and existing acquired abilities.
+This module is pure, read-only and independently mergeable. It distinguishes curriculum access from execution or grants. Host must resolve origin, path, subclass and prerequisites; client or DM data alone cannot authorize. Foundation access works before path selection; mastery requires a valid selected specialization. No curriculum or progression values fixed. Existing acquired abilities are not revalidated or revoked by this module.
+Technical boundary: other origins and multiclass permissions are not inferred by this squire-specific gate; the global host must route other curricula separately. No decision about multiclass learning rights, no changes to native PATHS, no second save. Actual lesson access and authorization depend on later host integration.
+K-E05 (literacy progression A/B/C) remains open; this module does not depend on it.

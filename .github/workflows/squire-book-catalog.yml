@@ -1,0 +1,19 @@
+name: Squire book catalog module
+on:
+  pull_request:
+    paths:
+      - 'integration/squire/book-catalog.mjs'
+      - 'integration/squire/book-catalog.test.mjs'
+      - '.github/workflows/squire-book-catalog.yml'
+permissions:
+  contents: read
+jobs:
+  book-catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node integration/squire/book-catalog.test.mjs
