@@ -23,7 +23,9 @@ function createExistingSaveBoundary(game){
  function commit(e,draft,fields,event){
   check(e);
   ok(Array.isArray(fields)&&fields.length>0&&new Set(fields).size===fields.length&&
-   fields.every(k=>['spellcraft','discovery','hero','inv'].includes(k))&&id(event?.kind)&&(id(event.requestId)||(event.kind==='discovery-private'&&typeof event.requestId==='string'&&/^dm-turn:[a-f0-9]{64}$/.test(event.requestId))),'LOCAL_NATIVE_MUTATION');
+   // Decision 59: only a Discovery rediscovery or its revocation may also
+   // add/remove the one ready spell of the rediscovered core.
+   fields.every(k=>['spellcraft','discovery','hero','inv'].includes(k)||k==='spells'&&['discovery-rediscover','discovery-revoke'].includes(event?.kind))&&id(event?.kind)&&(id(event.requestId)||(event.kind==='discovery-private'&&typeof event.requestId==='string'&&/^dm-turn:[a-f0-9]{64}$/.test(event.requestId))),'LOCAL_NATIVE_MUTATION');
   ok(game.persistValid(draft)&&same(draft.persist,e.base.persist)&&fields.every(k=>Object.hasOwn(draft,k)),'LOCAL_NATIVE_MUTATION');
   const rest=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!fields.includes(k)));
   ok(same(rest(draft),rest(e.base)),'UNRELATED_NATIVE_CHANGE');

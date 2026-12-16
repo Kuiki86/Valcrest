@@ -118,8 +118,11 @@ test('replay, stale save, locked stages and no spoilers',async()=>{
  const snap=JSON.stringify(s);
  A.equal((await host.execute(q)).replayed,true);A.equal(JSON.stringify(s),snap);
  await A.rejects(host.execute({...cmd(s,'classify','D-2'),expectedSaveRevision:s.persist.revision-1}),/STALE_SAVE/);
- for(const type of ['grantExperiment','researchComplete','queueProposal','developerDecision'])
+ for(const type of ['grantExperiment','queueProposal','developerDecision'])
   await A.rejects(host.execute(cmd(s,type,'D-2')),/LOCAL_DISCOVERY_ACTION_DISABLED|COMMAND/);
+ // Decision 59: research completion exists but only for a researching record.
+ await A.rejects(host.execute(cmd(s,'researchComplete','D-2')),/LOCAL_DISCOVERY_STAGE/);
+ await A.rejects(host.execute(cmd(s,'rediscover','D-2')),/REDISCOVERY_UNAVAILABLE/);
  A.equal(JSON.stringify(s),snap);
  const names=JSON.stringify((await host.readScreen()).records[0].questions);
  const knownIds=new Set(['002',...s.hero.cores]),knownNames=new Set([...knownIds].map(id=>entries.get(id).name));

@@ -1,0 +1,112 @@
+// Decision 59: rediscovery after research. Local Discovery host through the generated browser
+// runtime against the real native game and the existing save. Liber
+// Inventorum path: create -> answer (known executable spells only) ->
+// classify -> research assignment from the original curriculum -> workshop.
+import test from 'node:test';
+import A from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const require=createRequire(import.meta.url);
+const ports=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(ports,'../../..');
+A.match(process.env.ARCANE_RESEARCH_SHA??'',/^[a-f0-9]{40}$/);
+const bundle=path.join(root,'data','spellcraft-workshop-runtime.discovery-'+process.pid+'.mjs');
+execFileSync('node',[path.join(ports,'build-workshop-browser.cjs'),bundle],{cwd:root,stdio:'pipe'});
+globalThis.ValcrestSpellcraftNativePrimitives=require(path.join(root,'data/spellcraft-native-primitives.js'));
+let b;try{b=await import(bundle);}finally{fs.rmSync(bundle,{force:true});}
+const c=require('./catalog.js'),design=require('./research-index.js').designSnapshot();
+const arc=path.join(root,'integration/arcane-research/core');
+const models=[require(arc+'/arcana/model'),require(arc+'/mechanica/model'),require(arc+'/labs/core')];
+for(const n of ['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'])require(arc+'/labs/'+n);
+const modelFor=id=>models.find(m=>m.ids.includes(id)),corvin='npc_magister-corvin-hale';
+const entries=new Map(c.spellSnapshot().entries.map(e=>[e.id,e]));
+
+function setup(){
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
+ const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','spellcraftOpenLedgerSandbox','SUBJ','MATS','saveOriginal:save','flush','loadSave'],{storage});
+ g.newGame({name:'Test',gender:'w',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=2;
+ const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=480;s.present=[g.SUBJ.elementar[1]];
+ s.hero.mana=400;s.hero.cores=['funke'];s.spells=s.spells.filter(sp=>sp.core==='funke');
+ for(const k of Object.keys(g.MATS))s.hero.mats[k]=40;
+ s.spellcraft={revision:0};g.saveOriginal();
+ const p=g.spellcraftNativeWorkshopPorts(),game={...p.game,save:g.saveOriginal};
+ const host=b.createNativeDiscoveryHost({enabled:true,game,openIsolated:p.openIsolated,openLedgerSandbox:g.spellcraftOpenLedgerSandbox});
+ const workshop=b.createNativeResearchWorkshop({enabled:true,game,openIsolated:p.openIsolated});
+ return {g,s,host,workshop};
+}
+let n=0;
+const cmd=(s,type,discoveryId,extra={})=>({type,requestId:'req-'+(++n),discoveryId,expectedSaveRevision:s.persist.revision,expectedRunId:s.persist.run_id,...extra});
+const draft={kind:'core',title:'Glutfunke',intent:'Ein Funke, der mehr will.'};
+async function answerAll(s,host,id,prefer={}){
+ for(let i=0;i<10;i++){
+  const r=(await host.readScreen()).records.find(x=>x.id===id),q=r.questions.find(q=>q.choices.length);
+  if(!q)return r;
+  await host.execute(cmd(s,'answer',id,{answer:{field:q.field,choiceId:(q.choices.find(x=>x.id===prefer[q.field])??q.choices[0]).id}}));
+ }
+ throw Error('QUESTIONS_DID_NOT_CONVERGE');
+}
+async function researchAll(s,workshop,id){
+ for(let i=0;i<6;i++){
+  const row=workshop.listResearch().rows.find(x=>x.discoveryId===id);if(!row)return i;
+  s.min=480;s.hero.mana=400;
+  const o=await workshop.openResearch({requestId:'open-'+(++n),expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,discoveryId:id,planId:row.planId,assignmentId:row.assignmentId});
+  const t=s.spellcraft.workshop.attempts[o.attemptId],m=modelFor(t.taskId);
+  const done=await workshop.completeResearch({requestId:'done-'+(++n),attemptId:o.attemptId,expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,answer:m.solve(m.generate(t.taskId,t.seed,false))[0]});
+  A.equal(done.success,true,t.taskId);
+ }
+ throw Error('RESEARCH_DID_NOT_FINISH');
+}
+// The expected result follows only from catalogue data: the simplest native
+// core with exactly Funke's mechanism that the hero does not know.
+const funke=entries.get('funke'),fp=x=>JSON.stringify({t:x.draft.profile.trigger,g:x.draft.profile.target,c:x.draft.profile.contexts,o:x.draft.profile.operations.map(({parameterProfileId,...o})=>o)});
+const expected=[...entries.values()].filter(e=>e.nativeProfile&&e.id!=='funke'&&fp(e)===fp(funke)).sort((a,b)=>a.costs.baseMana-b.costs.baseMana)[0];
+
+test('decision 59: research completes, the matching unknown native core is rediscovered as experimental, revision revokes it',async()=>{
+ A.ok(expected,'catalogue has another native core with Funke\'s mechanism');
+ const {g,s,host,workshop}=setup();
+ await host.execute(cmd(s,'create','D-r',{draft}));
+ await answerAll(s,host,'D-r',{primarySchoolId:'school:hervor'});
+ await host.execute(cmd(s,'classify','D-r'));await host.execute(cmd(s,'startResearch','D-r'));
+ let r=(await host.readScreen()).records[0];
+ A.equal(r.actions.includes('researchComplete'),false,'not before the lessons are solved');
+ await A.rejects(host.execute(cmd(s,'researchComplete','D-r')),/RESEARCH_INCOMPLETE/);
+ A.ok(await researchAll(s,workshop,'D-r')>0);
+ r=(await host.readScreen()).records[0];A.ok(r.actions.includes('researchComplete'));
+ await host.execute(cmd(s,'researchComplete','D-r'));
+ A.equal(s.discovery.records[0].stage,'balancing');
+ r=(await host.readScreen()).records[0];
+ A.deepEqual(r.rediscovery,{status:'available',name:expected.name});A.ok(r.actions.includes('rediscover'));
+ const hero=structuredClone(s.hero),q=cmd(s,'rediscover','D-r');
+ await host.execute(q);
+ A.ok(s.hero.cores.includes(expected.id));
+ const entry=s.spellcraft.rediscoveries['D-r'];
+ A.equal(entry.core,expected.id);A.equal(entry.experimental,true);A.equal(entry.addedCore,true);
+ const spell=s.spells.find(sp=>sp.id===entry.spellId);A.equal(spell.core,expected.id);
+ A.deepEqual({...s.hero,cores:hero.cores},hero,'only the core list changes');
+ const after=JSON.stringify(s);A.equal((await host.execute(q)).replayed,true);A.equal(JSON.stringify(s),after);
+ r=(await host.readScreen()).records[0];A.deepEqual(r.rediscovery,{status:'granted',name:expected.name});A.equal(r.actions.includes('rediscover'),false);
+ await A.rejects(host.execute(cmd(s,'rediscover','D-r')),/REDISCOVERY_UNAVAILABLE/);
+ // Persisted in the existing save.
+ g.saveOriginal();await g.flush();const restored=JSON.parse(await g.loadSave(2));
+ A.equal(restored.spellcraft.rediscoveries['D-r'].core,expected.id);A.ok(restored.hero.cores.includes(expected.id));
+ // Revising the discovery revokes exactly what the grant added.
+ await host.execute(cmd(s,'revise','D-r',{draft:{...s.discovery.records[0].draft,intent:'Neu gedacht.'}}));
+ A.equal(s.hero.cores.includes(expected.id),false);A.equal(s.spells.some(sp=>sp.id===entry.spellId),false);
+ A.equal(s.spellcraft.rediscoveries['D-r'],undefined);A.ok(s.hero.cores.includes('funke'));
+});
+
+test('no rediscovery when the hero already knows every matching core; personal grants stay closed',async()=>{
+ const {s,host,workshop}=setup();
+ const same=[...entries.values()].filter(e=>e.nativeProfile&&fp(e)===fp(funke)).map(e=>e.id);
+ s.hero.cores=[...new Set([...s.hero.cores,...same])];
+ await host.execute(cmd(s,'create','D-k',{draft}));
+ await answerAll(s,host,'D-k',{primarySchoolId:'school:hervor'});
+ await host.execute(cmd(s,'classify','D-k'));await host.execute(cmd(s,'startResearch','D-k'));
+ await researchAll(s,workshop,'D-k');await host.execute(cmd(s,'researchComplete','D-k'));
+ const r=(await host.readScreen()).records[0];
+ A.deepEqual(r.rediscovery,{status:'none',name:null});A.equal(r.actions.includes('rediscover'),false);
+ await A.rejects(host.execute(cmd(s,'grantExperiment','D-k')),/LOCAL_DISCOVERY_ACTION_DISABLED/);
+ A.equal(s.spellcraft.experimental,undefined);
+});

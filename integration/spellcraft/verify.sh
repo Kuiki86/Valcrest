@@ -66,6 +66,8 @@ if [[ -f "$base/../discovery/registry.mjs" ]]; then
   if [[ -n "${CHROME:-}" && -n "${ARCANE_RESEARCH_SHA:-}" ]]; then python3 "$base/ports/native-study-browser.contract.py" "$host"; fi
   # Decision 57 part 2: Liber Inventorum with the local Discovery host in the real game.
   if [[ -n "${CHROME:-}" && -n "${ARCANE_RESEARCH_SHA:-}" ]]; then python3 "$base/ports/native-discovery-browser.contract.py" "$host"; fi
+  # Decision 59: rediscovery of an unknown native core as an experimental spell.
+  if [[ -n "${CHROME:-}" && -n "${ARCANE_RESEARCH_SHA:-}" ]]; then python3 "$base/ports/native-rediscovery-browser.contract.py" "$host"; fi
  else
   node "$base/ports/discovery.contract.mjs" "$base/../discovery"
  fi

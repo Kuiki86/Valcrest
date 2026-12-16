@@ -51,6 +51,8 @@ function spellcraftOpenLedgerSandbox(base){
  const run=fn=>{if(S!==live||U.slot!==slot)throw Error('STALE_NATIVE_SAVE');S=draft;try{return fn();}finally{S=live;}};
  return Object.freeze({S:()=>draft,persistValid:x=>run(()=>persistValid(x)),tx:(...a)=>run(()=>tx(...a))});
 }
+// Decision 59: spells from a Discovery rediscovery are experimental.
+function spellcraftExperimentalSpell(sp){return Object.values(S?.spellcraft?.rediscoveries??{}).some(x=>x&&(x.spellId===sp?.id||x.core===sp?.core));}
 let spellcraftDiscoveryProbe=null;
 function spellcraftLocalDiscoveryProbe(){
  if(spellcraftDiscoveryProbe||typeof window==='undefined'||window.ValcrestDiscoveryHost)return;

@@ -116,7 +116,7 @@ const researchExport=!researchContent?'':
  'return host.createNativeReferenceWorkshop({...config,discovery:{...launch,...completion,...save,...registry,...assignments},lessonContent:'+json(lessonContent)+',randomSeed:()=>globalThis.crypto.getRandomValues(new Uint32Array(1))[0],structuredTrials,structuredRules:rules.createStructuredSimulationRules(structuredTrials.virtualTaskIds()),lessons,study:true});}\n'+
  'export function createNativeDiscoveryHost(config){const {openLedgerSandbox,...rest}=config??{};if(typeof openLedgerSandbox!=="function")throw Error("DISCOVERY_LEDGER_SANDBOX");'+
  'const workshop=createNativeResearchWorkshop(rest);return load('+json(key(path.join(ports,'local-discovery-host.js')))+').createLocalDiscoveryHost({game:rest.game,workshop,openLedgerSandbox,'+
- 'discovery:{...save,...registry,...assignments,...workflow,...screens,questions:drafts.questions},newId:()=>globalThis.crypto.randomUUID()});}\n';
+ 'discovery:{...save,...registry,...assignments,...workflow,...screens,questions:drafts.questions,fingerprint:drafts.fingerprint},newId:()=>globalThis.crypto.randomUUID()});}\n';
 const target=process.argv[2];if(!target)throw Error('OUTPUT_PATH_REQUIRED');
 fs.writeFileSync(target,output+researchExport);
 console.log('Native workshop browser bundle',c.revision,Buffer.byteLength(output),'bytes');
