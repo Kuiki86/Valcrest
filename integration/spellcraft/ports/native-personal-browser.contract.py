@@ -69,7 +69,7 @@ try:
             page.wait_for_function("U.screen==='game'&&!U.busy")
         page.goto(origin+'/index.html',wait_until='domcontentloaded');continue_slot()
         page.evaluate("()=>{U.view='spells';render();}")
-        card=page.locator('.card').filter(has_text='Experimentelle Spellcraft-Zauber')
+        card=page.locator('.card').filter(has_text='Spellcraft-Zauber')
         expect(card).to_contain_text(fixture['name']);expect(card).to_contain_text(str(shield['cost'])+' Mana')
         page.evaluate("()=>{closeModal();startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C();for(const e of c.en)e.hp=e.max=999;H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
         btn=page.locator('[data-a="personalCast"]')
@@ -86,9 +86,17 @@ try:
         page.evaluate("async()=>{save();await flush();}")
         page.reload(wait_until='domcontentloaded');continue_slot()
         assert page.evaluate("()=>!!S.combat&&S.combat.spellcraftShield?.points")==shield['absorb']['points']
+        # Family 2 (decision 61): Arkane Stärkung from the lessons, attribute chosen in combat.
+        page.evaluate("()=>{S.spellcraft.personal['lesson-012']={schemaVersion:1,source:'lesson',experimental:false,effectId:'012',name:'Arkane Stärkung',family:'strengthening',rank:1};H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        base=page.evaluate("()=>rc11EffectiveStat(H(),'INT')")
+        page.locator('[data-a="personalPick"]').click()
+        page.locator('#mbox [data-a="personalCast"][data-x="INT"]').click()
+        page.wait_for_function("!!C().spellcraftBoost")
+        boost=page.evaluate("()=>({int:rc11EffectiveStat(H(),'INT'),b:C().spellcraftBoost})")
+        assert boost['int']==base+boost['b']['bonus'] and boost['b']['attribute']=='INT' and boost['b']['bonus']==2,boost
         assert not errors,errors
         context.close();browser.close()
-        print('PASS personal Spellcraft spell in game combat: spellbook card, cast, engine shield absorption, reload ('+engine+')')
+        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)
