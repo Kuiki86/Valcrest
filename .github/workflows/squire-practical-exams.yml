@@ -1,0 +1,22 @@
+name: Squire practical exams
+on:
+  pull_request:
+    paths:
+      - 'integration/squire/practical-exams.mjs'
+      - 'integration/squire/practical-exams.test.mjs'
+      - 'integration/squire/practical-exams-preview.*'
+      - 'integration/squire/wild-martial-lessons.json'
+      - '.github/workflows/squire-practical-exams.yml'
+permissions:
+  contents: read
+jobs:
+  exams:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node integration/squire/practical-exams.test.mjs
+      - run: node integration/squire/practical-exams-preview.test.mjs
