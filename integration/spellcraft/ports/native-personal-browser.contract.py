@@ -142,6 +142,14 @@ try:
         page.wait_for_function("!U.busy&&!U.play&&C().log.some(l=>String(l.t??l).includes('bleibt auf Befehl stehen'))")
         assert page.evaluate("()=>H().hp")==hp_before
         page.evaluate("()=>{Math.random=window.__rnd}")
+        # Decision 71: Trugzwilling as Schleier via the combat menu (rank II from core XP).
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("()=>{Math.random=window.__rnd||Math.random;S.spellcraft.personal['lesson-001']={schemaVersion:1,source:'lesson',experimental:false,effectId:'001',name:'Trugzwilling',family:'double',rank:1};H().coreXp={...(H().coreXp||{}),'001':30};startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C();for(const e of c.en){e.hp=e.max=999;e.atk=-99;}H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="illuPick"]').click()
+        page.locator('#mbox [data-a="personalCast"][data-x="veil"]').click()
+        page.wait_for_function("!!C().scVeil&&!U.busy&&!U.play")
+        assert page.evaluate("()=>C().scVeil.rank")==2
+        # Decision 68: outside combat through the real cast menu; the DM call is captured.
         page.wait_for_function("!U.busy&&!U.play")
         page.evaluate("()=>{S.combat=null;closeModal();S.spellcraft.personal['lesson-ERK-03']={schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-03',name:'Sphärenortung',family:'tracking',rank:1};H().mana=40;window.__dm=[];window.dm=a=>{window.__dm.push(a)};U.busy=false;render();modal(castModal());}")
         page.locator('#castHow').fill('zum Hafen')
@@ -155,7 +163,7 @@ try:
         assert page.evaluate("()=>window.__dm[1].kind")=='spellcraftStory'
         assert not errors,errors
         context.close();browser.close()
-        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung, Imperativer Impuls halt ('+engine+')')
+        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung, Imperativer Impuls halt, Trugzwilling veil ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)

@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -397,4 +397,39 @@ test('commanded turns: halt, komm and lass-fallen without attack; flieh moves aw
   const w=g.weaponsInBag().find(i=>!g.IT[i.def].tags.some(t=>t==='Fernwaffe'||t==='Feuerwaffe'));g.attack(w);A.equal(e.scKneel,undefined,'advantage used by the next attack');}
  {const {g,c,hero}=cmdSetup('018','command',150),e=c.en[0];adjacent(g,c,e);e.scCommand={cmd:'schweig',round:c.round};const hp=hero.hp;g.math.random=()=>.99;g.enemyTurn();A.ok(hero.hp<hp,'normal attack allowed');A.equal(e.scSilent,c.round);}
  {const {g,c}=cmdSetup(),e=c.en[0];e.scCommand={cmd:'schlaf',round:c.round};g.hitEnemy(e,3,'phys',{src:'Test'});A.equal(e.scCommand,undefined,'sleep ends on damage');}
+});
+// Decision 71: Illusionen in combat.
+const illusion=require('../valcrest_spellcraft_work/illusion_engine');
+function illuSetup(effectId,family,xp=0,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
+ s.spellcraft={revision:0,personal:{D1:coreEntry(effectId,family)}};hero.mana=99;hero.coreXp={[effectId]:xp};
+ for(const e of c.en){e.hp=e.max=40;e.atk=99;e.dmg=[2,1];e.db=0}c.target=c.en[0].id;return {g,c,s,hero}}
+test('family 7 tables from the illusion engine',()=>{
+ const {g}=illuSetup('001','double'),I=g.window.ValcrestSpellcraftCombat.illusion;
+ for(const k of ['001','V-024','007'])A.deepEqual(I.rules[k].map(x=>({...x,channels:[...x.channels]})),[1,2,3,4,5].map(r=>{const x=illusion.rules(k,r);return {rounds:x.rounds,worldMinutes:x.worldMinutes,side:x.side,range:x.range,decoys:x.decoys,channels:x.channels,stealth:x.stealth}}));
+ A.equal(I.cores['001'].mana,sc.inspect('001').mana);A.equal(I.cores['007'].mana,sc.inspect('007').mana);
+});
+test('Trugzwilling: the decoy takes one enemy attack, own decoys first, gone after 3 rounds',()=>{
+ const {g,c,hero}=illuSetup('001','double',0,[{name:'Wache',level:1,tier:'normal'}]),e=c.en[0];adjacent(g,c,e);e.ranged=false;
+ A.equal(g.spellcraftPersonalCast('D1','double'),true);A.equal(hero.mana,99-sc.inspect('001').mana);A.deepEqual({n:c.scDouble.n,r:c.scDouble.remaining},{n:1,r:3});
+ c.decoy=1;const hp=hero.hp;g.math.random=()=>.99;g.enemyTurn();A.equal(hero.hp,hp,'decoy took the attack');A.equal(c.scDouble,undefined,'own decoy first');A.equal(c.decoy,1,'game decoy kept');
+ g.spellcraftPersonalCast('D1','double');for(let i=0;i<3;i++)g.heroTurnStart();A.equal(c.scDouble,undefined,'vanishes after 3 rounds');
+});
+test('Schleier: only from rank II; ranged cannot target, melee with disadvantage; own attack ends it',()=>{
+ {const {g,hero}=illuSetup('001','double',0);A.equal(g.spellcraftPersonalCast('D1','veil'),false);A.equal(hero.mana,99);}
+ const {g,c,hero}=illuSetup('001','double',30,[{name:'Schütze',level:1,tier:'normal'},{name:'Wache',level:1,tier:'normal'}]),[r,m]=c.en;
+ r.ranged=true;m.ranged=false;adjacent(g,c,m);A.equal(g.spellcraftPersonalCast('D1','veil'),true);A.equal(c.scVeil.remaining,3);
+ const log=c.log.length,hp=hero.hp;let calls=0;g.math.random=()=>{calls++;return calls%2?.999:.0};g.enemyTurn();
+ A.ok(lines(c,log).some(l=>l.includes('Schütze findet dich hinter deinem Schleier nicht')));A.equal(hero.hp,hp,'melee: worse of two rolls (a 1) misses');
+ const w=g.weaponsInBag()[0];c.target=m.id;g.math.random=()=>.5;g.attack(w);A.equal(c.scVeil,undefined,'own attack ends the veil');
+});
+test('Sphärentrug: square of the engine side toward the target; enemies outside do not enter, enemies inside are free',()=>{
+ const {g,c,hero}=illuSetup('007','scene',0,[{name:'Wache',level:1,tier:'normal'},{name:'Innen',level:1,tier:'normal'}]),[e,inner]=c.en;
+ for(const x of c.en){x.x=-10;x.y=-10}
+ const [hx,hy]=c.g.h;let far=null;for(let d=3;d<9&&!far;d++)for(const [x,y] of [[hx+d,hy],[hx-d,hy],[hx,hy+d],[hx,hy-d]])if(!far&&g.inG(x,y)&&g.gFree(x,y))far=[x,y];
+ A.ok(far,'room for the scene');e.x=far[0];e.y=far[1];e.ranged=false;c.target=e.id;const nb=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]].map(([dx,dy])=>[hx+dx,hy+dy]).find(([x,y])=>g.inG(x,y)&&g.gFree(x,y));inner.x=nb[0];inner.y=nb[1];
+ A.equal(g.spellcraftPersonalCast('D1'),true);const sc0=c.scScene;A.equal(sc0.cells.length,9);A.equal(sc0.remaining,5);
+ const cells=new Set(sc0.cells);for(let i=0;i<3;i++){g.enemyTurn();A.equal(cells.has(g.gk(e.x,e.y)),false,'outside enemy never enters');}
+ A.ok(!sc0.inside.includes(e.id),'the target stays outside: the square ends before it');
+ A.equal(sc0.inside.includes(inner.id),new Set(sc0.cells).has(g.gk(inner.x,inner.y)),'enemies standing inside are recorded as free');A.equal(g.spellcraftSceneAvoid?.(inner,inner.x,inner.y)??false,false);
+ for(let i=0;i<5;i++)g.heroTurnStart();A.equal(c.scScene,undefined);
 });

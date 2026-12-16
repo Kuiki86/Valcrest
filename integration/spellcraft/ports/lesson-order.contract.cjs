@@ -62,7 +62,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores)]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012','018']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -118,4 +118,12 @@ test('decision 70: Imperativer Impuls is taught by Liora Vane after Verwirrung I
  h.coreXp={verwirrung:29};A.equal(g.spellcraftCoreReady('018'),false);const xp=h.xp;g.profLessonReward('verz');A.ok(h.xp>xp);A.equal(s.spellcraft.personal['lesson-018'],undefined);
  h.coreXp={verwirrung:30};A.equal(g.spellcraftCoreReady('018'),true);g.profLessonReward('verz');
  const e=s.spellcraft.personal['lesson-018'];A.equal(e.family,'command');A.equal(e.effectId,'018');
+});
+
+test('decision 71: Trugzwilling and Sphärentrug in the Illusion lessons after Trugbild III / IV',()=>{
+ const g=game(),s=g.S(),h=g.H();A.deepEqual([...g.PROF_SCHOOLS.illu[2]],['trugbild','001','007']);if(!h.cores.includes('trugbild'))h.cores.push('trugbild');
+ h.coreXp={trugbild:30};const xp=h.xp;g.profLessonReward('illu');A.ok(h.xp>xp,'Trugbild II is not enough');
+ h.coreXp={trugbild:75};g.profLessonReward('illu');A.equal(s.spellcraft.personal['lesson-001'].family,'double');
+ g.profLessonReward('illu');A.equal(s.spellcraft.personal['lesson-007'],undefined,'Sphärentrug needs Trugbild IV');
+ h.coreXp={trugbild:150};g.profLessonReward('illu');A.equal(s.spellcraft.personal['lesson-007'].family,'scene');
 });
