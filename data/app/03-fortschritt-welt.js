@@ -1002,7 +1002,7 @@ function bookView(){const h=H(),b=U.book||{};const g=bodyG(),a=wornArmor();const
 /* Liber Disciplinae – first native vertical slice. Practice only, no save mutation. */
 let squirePracticeSession=null;
 function squirePracticeAllowed(){
- return !!S&&U.screen==='game'&&!U.busy&&!S.pending&&!S.combat&&!S.rc11Narrative?.vision&&S.loc==='kronhuegel'&&H().origin==='knappe'&&!S.lanze?.feld&&spellcraftWorldActionAllowed();
+ return !!S?.hero&&U.screen==='game'&&!U.busy&&!S.pending&&!S.combat&&!S.talk&&!S.rc11Narrative?.vision&&S.loc==='kronhuegel'&&H().origin==='knappe'&&!S.lanze?.feld&&!spellcraftReviewPaused();
 }
 function squirePracticeButton(v,label,disabled=false){
  return '<button data-a="lz" data-v="'+esc('disciplinae:'+v)+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
