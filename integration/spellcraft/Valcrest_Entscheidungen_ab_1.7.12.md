@@ -874,3 +874,17 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - **Vom Autor festgelegt (Rasterkampf):** Bewegung = Hälfte des Engine-Werts, aufgerundet (Katze 3, Wolf 3, Rabe 4, Bär 2 Felder). Natürlicher Angriff wie eine Nahkampfwaffe: W20 + besserer Modifikator aus Stärke/Geschick der Gestalt + Übungsbonus gegen RK, Schaden nur die Würfel der Gestalt (bei natürlicher 20 doppelt). Getragene Rüstung und passive Gegenstandsboni wirken weiter. Schattenpelz: Der erste Gegnerangriff jeder Gegnerrunde hat Nachteil. Flug ignoriert Geländekosten, Höhen und Hindernisse unterwegs; Landen nur auf freien Feldern, Einheiten blockieren weiter.
 - **Nicht umgesetzt:** Gestaltwechsel auf Rang V (Rang V gibt es noch nicht), Verwandlung außerhalb des Kampfs (Weltminuten), Heimlichkeit und Wahrnehmung der Gestalten (keine Kampfwirkung).
 - Tests: `personal-combat.contract.cjs` (Tabellen gegen die Engine, Kernrang aus Kern-Erfahrung, Gestalten je Rang, Attribute, Bewegung je Gestalt, Dauer, Sperren, natürlicher Angriff inkl. Krit und Patzer, Fusionsrang, Panzer nach Elementschild, Flug über Deckung, Regeneration, Tarnung je Gegnerrunde), `lesson-order.contract.cjs` (Druidentum, Voraussetzungen für Unterricht und Laden), `native-rediscovery.contract.mjs` (Gestaltwandlung + Trugbild → Schattenpelz), Browsertest (Wolf über das Menü, Waffen gesperrt, natürlicher Angriff).
+
+## 66 · Offene Fragen nach Familie 4 und Vorgaben für die Erkenntnis-Familie (16.12.2026, gemeinsam mit dem Autor geklärt, 17:13)
+
+- **Herkunftsfähigkeiten in Tiergestalt:** Reine Haltungen bleiben erlaubt (Schildwall, Kampfrausch, Bärengeist, Kriegsbanner, Riposte-Haltung); alle anderen ruhen. Die Riposte trifft in Tiergestalt mit den Würfeln der Gestalt; Waffenkonter von Gegenständen (Meisterduellant) lösen in Tiergestalt nicht aus. *Umgesetzt.*
+- **Rang V:** bleibt vorerst gesperrt, bis der Autor ihn gestaltet.
+- **Gestaltwandlung in der Geschichte:** erlaubt, mit DM-Unterstützung. Dauer in Weltminuten aus der Engine (10/20/30/45 je Rang). Heimlichkeit und Wahrnehmung der Gestalt sind Probenboni (Katze +5/+2, Wolf +2/+4, Rabe +3/+5, Bär −4/+2), Stärke und Geschick wie im Kampf; keine Sprache, keine Gegenstände. *Noch umzusetzen.*
+- **Erkenntnis-Familie: im Kampf und in der Geschichte.**
+  - Im Kampf zeigen die Zauber echte Spielwerte: Spektralanalyse Element, Resistenzen und Schwächen; Struktursicht Rüstungsklasse und Schild; Vitalanalyse LP und Zustände; Illusionsanalyse und Blick durch den Schleier Schleier und Trugbilder; Lebenssinn lebend oder untot und grobe LP; Sphärenradar Stufe und Rolle aller Gegner in Reichweite. Reichweite und Zielzahl aus `fusion_rules.insightLimits`.
+  - Nur in der Geschichte: Entschlüsselung, Sphärenmikroskopie, Hextech-Sensorik, Sphärenblick, Ruf des Lebens.
+  - **Spoiler-Grenze:** Der DM enthüllt nur, was in der aktuellen Szene schon angelegt ist (Personen, Gegenstände, Spuren), nie künftige Ereignisse, Pläne oder Wendungen.
+  - **Arkane Analyse (ERK-01):** Material, Element und Verzauberungen je Rang; Flüche bleiben der meisterhaften Analyse vorbehalten.
+  - **Sphärensensorik (ERK-02):** im Kampf alle Gegner im Sensorradius samt Schleiern sichtbar. **Sphärenortung (ERK-03):** nur in der Geschichte, Richtung zu einem bekannten Ort oder einer bekannten Person, spoilerfrei.
+  - *Noch umzusetzen.*
+- **Gemeinschaft des Lebens:** bleibt gesperrt, bis Begleiter eigene Lebenspunkte haben.
