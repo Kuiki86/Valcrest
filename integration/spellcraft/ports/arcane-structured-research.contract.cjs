@@ -4,7 +4,7 @@ const path=require('node:path'),{execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'../../..'),arc=path.join(root,'integration/arcane-research/core');
 const sourceCommit=process.env.ARCANE_RESEARCH_SHA;
 assert.match(sourceCommit??'',/^[a-f0-9]{40}$/);
-execFileSync('git',['diff','--exit-code',sourceCommit,'--','integration/arcane-research/core'],{cwd:root,stdio:'pipe'});
+require('./arcane-source-pin.cjs').assertApprovedSource(root,sourceCommit);
 const load=p=>require(path.join(arc,p));
 const A=load('arcana/model'),M=load('mechanica/model'),L=load('labs/core');
 for(const n of ['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'])load('labs/'+n);

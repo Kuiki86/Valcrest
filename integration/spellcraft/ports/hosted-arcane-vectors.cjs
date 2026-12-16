@@ -4,7 +4,7 @@
 const A=require('node:assert/strict'),path=require('node:path'),readline=require('node:readline');
 const {execFileSync}=require('node:child_process'),root=path.resolve(__dirname,'../../..'),arc=path.join(root,'integration/arcane-research/core');
 const review=require('./arcane-practical-review.json'),sourceCommit=process.env.ARCANE_RESEARCH_SHA;
-A.equal(review.sourceCommit,sourceCommit);execFileSync('git',['diff','--exit-code',sourceCommit,'--','integration/arcane-research/core'],{cwd:root,stdio:'pipe'});
+A.equal(review.sourceCommit,sourceCommit);require('./arcane-source-pin.cjs').assertApprovedSource(root,sourceCommit);
 const models=[require(path.join(arc,'arcana/model')),require(path.join(arc,'mechanica/model')),require(path.join(arc,'labs/core'))];
 for(const n of ['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'])require(path.join(arc,'labs',n));
 const catalogRevision=require('./catalog').revision,design=require('./research-index').designSnapshot(),adapter=require('./arcane-structured-research').createStructuredResearch({sourceCommit,design,catalogRevision,models});

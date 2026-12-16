@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),arc=path.join(root,'integration/arcane-research/core'),sourceCommit=process.env.ARCANE_RESEARCH_SHA;
 const {execFileSync}=require('node:child_process');
-A.match(sourceCommit??'',/^[a-f0-9]{40}$/);execFileSync('git',['diff','--exit-code',sourceCommit,'--','integration/arcane-research/core'],{cwd:root,stdio:'pipe'});
+A.match(sourceCommit??'',/^[a-f0-9]{40}$/);require('./arcane-source-pin.cjs').assertApprovedSource(root,sourceCommit);
 const load=p=>require(path.join(arc,p)),models=[load('arcana/model'),load('mechanica/model'),load('labs/core')];
 for(const n of ['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'])load('labs/'+n);
 const c=require('./catalog'),design=require('./research-index').designSnapshot(),rules=require('./research-rules'),policy=require('./practical-research-policy');
@@ -22,6 +22,15 @@ const virtual=full.virtualTaskIds(),simulation=rules.createStructuredSimulationR
 const install=s=>({verified:true,ownerId:'hero',runId:'run',epoch:0,catalogRevision:c.revision,designRevision:design.revision,installationRevision:'all-structured',
  trials:s.list().map(t=>({verified:true,taskId:t.taskId,trial,modelRevision:t.modelRevision,sourceCommit:t.sourceCommit,...(t.executionMode==='practical'?{executionMode:'practical',practicalRevision:t.practicalRevision,recipeDecision:54}:{})}))});
 
+test('approved #163 source covers models, lessons, curriculum, lab page and every lab script',()=>{
+ const pin=require('./arcane-source-pin.cjs'),paths=pin.approvedPaths(root),b='integration/arcane-research/core/';
+ for(const p of ['arcana','mechanica','labs','scene-data','core-reference.js','curriculum.js','index.html','labs/presenter.js','labs/interactive.js','labs/deep/attach.js'])A.ok(paths.includes(b+p),p);
+ A.ok(!paths.some(p=>p.startsWith(b+'visuals')||p.startsWith(b+'host')));
+ // A changed model file must be rejected against the pin.
+ const f=path.join(root,b,'labs/thermica.js'),src=require('node:fs').readFileSync(f,'utf8');
+ try{require('node:fs').writeFileSync(f,src+'\n// drift\n');A.throws(()=>pin.assertApprovedSource(root,sourceCommit));}finally{require('node:fs').writeFileSync(f,src);}
+ pin.assertApprovedSource(root,sourceCommit);
+});
 test('release pin file equals the CI-pinned Arcane Research source',()=>{
  A.equal(require('node:fs').readFileSync(path.join(__dirname,'ARCANE_RESEARCH_PIN'),'utf8').trim(),sourceCommit);
 });

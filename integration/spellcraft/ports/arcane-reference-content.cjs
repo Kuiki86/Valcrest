@@ -8,7 +8,7 @@ const {designSnapshot}=require('./research-index');
 function loadReferenceContent(sourceCommit=process.env.ARCANE_RESEARCH_SHA){
  if(!/^[a-f0-9]{40}$/.test(sourceCommit??''))throw Error('ARCANE_SOURCE_COMMIT_REQUIRED');
  const root=path.resolve(__dirname,'../../..'),arc=path.join(root,'integration/arcane-research/core');
- execFileSync('git',['diff','--exit-code',sourceCommit,'--','integration/arcane-research/core'],{cwd:root,stdio:'pipe'});
+ require('./arcane-source-pin.cjs').assertApprovedSource(root,sourceCommit);
  const load=p=>require(path.join(arc,p));
  const group=(l,q)=>Object.fromEntries(Object.entries(l).map(([id,lesson])=>[id,{lesson,lecture:q[id]}]));
  const groups=[group(load('arcana/lessons'),load('arcana/lectures')),group(load('mechanica/lessons'),load('mechanica/lectures')),...['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'].map(x=>load('scene-data/'+x))];
@@ -21,7 +21,7 @@ function loadReferenceContent(sourceCommit=process.env.ARCANE_RESEARCH_SHA){
 function loadLessonContent(sourceCommit=process.env.ARCANE_RESEARCH_SHA){
  if(!/^[a-f0-9]{40}$/.test(sourceCommit??''))throw Error('ARCANE_SOURCE_COMMIT_REQUIRED');
  const root=path.resolve(__dirname,'../../..'),arc=path.join(root,'integration/arcane-research/core');
- execFileSync('git',['diff','--exit-code',sourceCommit,'--','integration/arcane-research/core'],{cwd:root,stdio:'pipe'});
+ require('./arcane-source-pin.cjs').assertApprovedSource(root,sourceCommit);
  const load=p=>require(path.join(arc,p));
  const group=(l,q)=>Object.fromEntries(Object.entries(l).map(([id,lesson])=>[id,{lesson,lecture:q[id]}]));
  const groups=[group(load('arcana/lessons'),load('arcana/lectures')),group(load('mechanica/lessons'),load('mechanica/lectures')),...['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'].map(x=>load('scene-data/'+x))];

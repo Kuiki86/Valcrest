@@ -2,7 +2,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),arc=path.join(root,'integration/arcane-research/core'),sourceCommit=process.env.ARCANE_RESEARCH_SHA;
 const {execFileSync}=require('node:child_process');
-A.match(sourceCommit??'',/^[a-f0-9]{40}$/);execFileSync('git',['diff','--exit-code',sourceCommit,'--','integration/arcane-research/core'],{cwd:root,stdio:'pipe'});
+A.match(sourceCommit??'',/^[a-f0-9]{40}$/);require('./arcane-source-pin.cjs').assertApprovedSource(root,sourceCommit);
 const load=p=>require(path.join(arc,p)),model=load('arcana/model'),mechanica=load('mechanica/model'),labs=load('labs/core');
 for(const n of ['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'])load('labs/'+n);
 const lessons=load('arcana/lessons'),taskId='ARC-004',trial='arcane-structured-v1',c=require('./catalog'),design=require('./research-index').designSnapshot();
