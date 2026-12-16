@@ -15,10 +15,19 @@ function setup(entries={},xp={}){
  const g=host.load(names);g.newGame({name:'Test',gender:'w',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
  const s=g.S(),h=g.H();s.combat=null;s.min=600;s.spellcraft={revision:0,personal:entries};h.mana=99;h.coreXp=xp;return {g,s,h};
 }
-test('the cast menu lists exactly the story spells; combat-only families stay in combat',()=>{
+test('the cast menu lists the story spells and, since decision 69, the combat families as narrative casts',()=>{
  const {g}=setup({I:fusionEntry('pair:ERK-01:heiligeslicht','insight'),S:fusionEntry('pair:009:ERK-01','insight'),A:personal('ERK-01','analysis'),T:personal('ERK-03','tracking'),F:personal('G-023','transformation'),
   X:personal('ERK-02','sensor'),B:fusionEntry('pair:arkanschild:funke','elementShield'),V:personal('019','vitality')});
- A.deepEqual(g.spellcraftStorySpells().map(([k])=>k).sort(),['A','F','I','S','T']);
+ A.deepEqual(g.spellcraftStorySpells().map(([k])=>k).sort(),['A','B','F','I','S','T','V','X']);
+});
+test('decision 69: combat families cast narratively like a native spell: cost, DM narrates, no game values',()=>{
+ const {g,h,s}=setup({B:fusionEntry('pair:arkanschild:funke','elementShield'),V:personal('019','vitality')},{'019':75});
+ const r=g.spellcraftStoryCast('B','Ich wirke Test: vor die Tür');A.equal(h.mana,99-fusion.quote('pair:arkanschild:funke',50,1,{master:false}));
+ A.equal(r.kind,'free');A.deepEqual(r._sbr,{kind:'cast',resource:'mana',cost:99-h.mana});A.ok(r.text.includes('nur erzählerisch')&&r.text.includes('Ziehe kein weiteres Mana ab'));
+ A.equal(s.combat,null);A.equal(h.spellcraftVitality,undefined);
+ const m=h.mana,v=g.spellcraftStoryCast('V');A.equal(h.mana,m-sc.inspect('019').mana);A.ok(v.text.includes('Rang III'),'rank from core XP');A.equal(h.spellcraftVitality,undefined,'no blessing outside combat');
+ A.equal(h.coreXp['019'],75,'narrative casts give no core XP, like native casts outside combat');
+ h.mana=0;A.equal(g.spellcraftStoryCast('B'),null);
 });
 test('story insight: paid at the original quote, DM request carries effect, range and the spoiler limit',()=>{
  const {g,h,s}=setup({I:fusionEntry('pair:ERK-01:heiligeslicht','insight'),L:fusionEntry('pair:ERK-02:natur_heilung','insight',2),R:fusionEntry('pair:ERK-03:natur_heilung','insight')});
