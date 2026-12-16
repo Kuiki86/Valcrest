@@ -71,7 +71,7 @@ try:
         page.evaluate("()=>{U.view='spells';render();}")
         card=page.locator('.card').filter(has_text='Spellcraft-Zauber')
         expect(card).to_contain_text(fixture['name']);expect(card).to_contain_text(str(shield['cost'])+' Mana')
-        page.evaluate("()=>{closeModal();startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C();for(const e of c.en)e.hp=e.max=999;H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.evaluate("()=>{closeModal();startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C();for(const e of c.en){e.hp=e.max=999;e.atk=-99;e.dmg=[0,1];e.db=0;e.ranged=false;}H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
         btn=page.locator('[data-a="personalCast"]')
         expect(btn).to_have_count(1)
         mana=page.evaluate("()=>H().mana")
@@ -94,9 +94,18 @@ try:
         page.wait_for_function("!!C().spellcraftBoost")
         boost=page.evaluate("()=>({int:rc11EffectiveStat(H(),'INT'),b:C().spellcraftBoost})")
         assert boost['int']==base+boost['b']['bonus'] and boost['b']['attribute']=='INT' and boost['b']['bonus']==2,boost
+        # Family 3 (decision 63): Segen der Vitalität, ended with the combat.
+        page.evaluate("()=>{S.spellcraft.personal['lesson-019']={schemaVersion:1,source:'lesson',experimental:false,effectId:'019',name:'Segen der Vitalität',family:'vitality',rank:1};H().mana=40;closeModal();U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        before=page.evaluate("()=>({max:maxHp(),hp:H().hp})")
+        page.locator('[data-a="personalCast"][data-v="lesson-019"]').click()
+        page.wait_for_function("!!H().spellcraftVitality")
+        during=page.evaluate("()=>({max:maxHp(),hp:H().hp,bonus:H().spellcraftVitality.bonus})")
+        assert during['bonus']==5 and during['max']==before['max']+5 and during['hp']==before['hp']+5,during
+        after=page.evaluate("()=>{S.combat=null;render();return {max:maxHp(),hp:H().hp,v:!!H().spellcraftVitality}}")
+        assert after['max']==before['max'] and after['hp']==min(before['max'],max(1,during['hp']-5)) and not after['v'],after
         assert not errors,errors
         context.close();browser.close()
-        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice ('+engine+')')
+        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)

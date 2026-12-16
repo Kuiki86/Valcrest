@@ -61,7 +61,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core]);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core]);A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -80,6 +80,6 @@ test('decision 62: Spellcraft cores are occasionally for sale; fixed per day; bo
  h.cu=g.spellcraftCorePrice('012')-1;A.equal(g.spellcraftBuyCore('012'),false);
  h.cu=g.spellcraftCorePrice('012');A.equal(g.spellcraftBuyCore('012'),true);A.equal(h.cu,0);
  const e=s.spellcraft.personal['shop-012'];A.equal(e.source,'shop');A.equal(e.effectId,'012');A.equal(e.experimental,false);
- A.deepEqual(g.spellcraftCoreOffers(),[],'not offered once known');
+ A.equal(g.spellcraftCoreOffers().includes('012'),false,'not offered once known');
  s.day=days.find(d=>d>days[0])??days[0];A.equal(g.spellcraftBuyCore('012'),false);
 });

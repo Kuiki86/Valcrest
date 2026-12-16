@@ -6,7 +6,8 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle'];
+const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
 function setup(effectId='pair:arkanschild:funke',rank=1,family='elementShield'){
@@ -95,4 +96,39 @@ test('core 012: chosen attribute; stacking as in strengthening_engine; invalid c
  s.spellcraft.personal.D1.rank=5;A.equal(g.spellcraftPersonalCast('D1','GES'),true);A.equal(c.spellcraftBoost.attribute,'GES');A.equal(c.spellcraftBoost.bonus,6);
  const off=g.rc11EffectiveStat(hero,'GES');g.S().combat=null;A.equal(g.rc11EffectiveStat(hero,'GES'),off-6,'only during the combat');
  s.spellcraft.personal.D1.rank=6;A.equal(g.spellcraftPersonalSpells().length,0);
+});
+
+// Decision 63: family 3, Segen der Vitalität and Lebensbastion.
+test('family 3 tables are the original vitality rules',()=>{
+ const {g}=setup(),E=g.window.ValcrestSpellcraftCombat.vitality;
+ A.deepEqual([...E.rules].map(x=>({...x})),[1,2,3,4,5].map(r=>{const x=vitality.rules(r);return {bonus:x.bonus,duration:x.duration};}));
+ A.equal(E.core,'019');A.equal(E.coreMana,sc.inspect('019').mana);A.deepEqual({...E.fusions},{'pair:019:arkanschild':'bastion'});A.equal(E.bastionDivisor,4);
+});
+test('blessing: max and current LP up for the combat, refresh, duration end and combat end as in vitality_engine',()=>{
+ for(const rank of [1,5]){
+  const {g,c,hero,s}=setup('019',rank,'vitality'),q=vitality.rules(rank),max=g.maxHp(),mana=hero.mana;hero.hp=max-3;
+  A.equal(g.spellcraftPersonalCast('D1'),true);A.equal(hero.mana,mana-sc.inspect('019').mana);
+  A.equal(g.maxHp(),max+q.bonus);A.equal(hero.hp,max-3+q.bonus);
+  for(let i=1;i<q.duration;i++)g.heroTurnStart();A.ok(hero.spellcraftVitality);g.heroTurnStart();
+  A.equal(hero.spellcraftVitality,undefined);A.equal(g.maxHp(),max);A.equal(hero.hp,Math.min(max,Math.max(1,max-3)));
+ }
+ const {g,hero,s}=setup('019',1,'vitality'),max=g.maxHp();
+ g.spellcraftPersonalCast('D1');s.spellcraft.personal.D1.rank=3;g.spellcraftPersonalCast('D1');
+ A.equal(g.maxHp(),max+vitality.rules(3).bonus,'stronger refresh raises the bonus');A.equal(hero.hp,max+vitality.rules(1).bonus,'refresh adds no LP');
+ A.equal(hero.spellcraftVitality.remaining,vitality.rules(3).duration);
+ hero.hp=2;g.S().combat=null;g.spellcraftVitalitySettle();A.equal(hero.spellcraftVitality,undefined);A.equal(hero.hp,1,'temporary LP vanish, at least 1 LP');
+});
+test('Lebensbastion: pool floor(max/4) absorbs before the element shield; another blessing blocks without cost',()=>{
+ const {g,c,hero,s}=setup('pair:019:arkanschild',1,'vitalityFusion');
+ s.spellcraft.personal.D2=entry('pair:arkanschild:funke',1);s.spellcraft.personal.D3=entry('019',1,'vitality');
+ A.equal(g.spellcraftPersonalCast('D1'),true);A.equal(hero.spellcraftVitality.pool,Math.floor(g.maxHp()/4));
+ const mana=hero.mana;A.equal(g.spellcraftPersonalCast('D3'),false);A.equal(hero.mana,mana,'different blessing: no cost');
+ g.spellcraftPersonalCast('D2');const pool=hero.spellcraftVitality.pool,shieldPts=c.spellcraftShield.points,hp=hero.hp;c.shield=0;
+ g.hurtHero(pool+3,'feuer',null);
+ A.equal(hero.spellcraftVitality.pool,0);const r=shield.absorb(shield.make('pair:arkanschild:funke',1,'x'),3,'feuer');
+ A.equal(c.spellcraftShield.points,r.points);A.equal(hero.hp,hp-r.remaining);A.ok(shieldPts>c.spellcraftShield.points);
+});
+test('Titanengestalt absorbs up to its rank before shields (fusion_rules.absorb)',()=>{
+ const {g,c,hero}=setup('pair:012:steinhaut',3,'boost');g.spellcraftPersonalCast('D1');c.shield=0;const hp=hero.hp;
+ g.hurtHero(2,'phys',null);A.equal(hero.hp,hp,'2 ≤ rank 3 absorbed');g.hurtHero(5,'phys',null);A.equal(hero.hp,hp-2);
 });

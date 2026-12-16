@@ -254,7 +254,7 @@ const PROF_SCHOOLS={
  beschw:['Beschwörung','verboten',['rattenschwarm']],
  erk:['Erkenntnis','geist',['jaegermal']],
  verw:['Verwandlung','bann',['steinhaut']],
- licht:['Lichtmagie','natur',['segensklinge','heiligeslicht']],
+ licht:['Lichtmagie','natur',['segensklinge','heiligeslicht','019']],
  runen:['Runenmagie','bann',['runenwall']],
  hex:['Hextech','elementar',['funkenkugel','hexblitz']],
  blut:['Blutmagie','verboten',['blutpakt','lebensband']],
@@ -266,12 +266,12 @@ const PROF_SCHOOLS={
 const canProfLesson=()=>(S.rep.Akademie||0)>=PROF_REP&&S.loc==='arkanum'&&lessonHours()&&(S.flags.lessons||0)<2&&!S.combat&&!U.busy;
 // Decision 61: Spellcraft cores join a school's lessons once their family runs
 // in the native combat; they are learned as personal Spellcraft spells.
-const PROF_SPELLCRAFT={'012':{name:'Arkane Stärkung',family:'strengthening'}};
+const PROF_SPELLCRAFT={'012':{name:'Arkane Stärkung',family:'strengthening'},'019':{name:'Segen der Vitalität',family:'vitality'}};
 // Decision 62 (author 16.12.2026, 13:08): Spellcraft cores are occasionally
 // for sale in the Arkanum. Only cores of families that run in combat; each
 // is offered on about one day in three, fixed per run and day (no reroll by
 // reloading); price like a native core (mana × 1250, doubled for non-novices).
-const spellcraftCoreMana=c=>c===globalThis.ValcrestSpellcraftCombat?.strengthening?.core?globalThis.ValcrestSpellcraftCombat.strengthening.coreMana:null;
+const spellcraftCoreMana=c=>{const E=globalThis.ValcrestSpellcraftCombat;const f=[E?.strengthening,E?.vitality].find(x=>x?.core===c);return f?f.coreMana:null};
 const spellcraftCorePrice=c=>spellcraftCoreMana(c)*1250*(H().origin==='novize'?1:2);
 function spellcraftCoreOffers(){if(!S?.persist?.run_id||!globalThis.ValcrestSpellcraftCombat)return[];
  return Object.keys(PROF_SPELLCRAFT).filter(c=>!profKnows(c)&&Number.isSafeInteger(spellcraftCoreMana(c))&&[...(S.persist.run_id+':'+S.day+':'+c)].reduce((h,ch)=>(h*31+ch.charCodeAt(0))>>>0,7)%3===0)}
@@ -493,7 +493,7 @@ function devShopGrant(id,rar){if(!devShopOpen()||!Object.prototype.hasOwnPropert
 function devShopModal(){if(!devShopOpen())return '<h2>Testhändler nicht verfügbar</h2><button data-a="close">Schließen</button>';const ids=devShopIds(),cats=[...new Set(ids.map(k=>vcShopKind({def:k})))],cat=cats.includes(U.devCat)?U.devCat:'all',rar=Number.isInteger(U.devRar)?U.devRar:0,filtered=ids.filter(k=>cat==='all'||vcShopKind({def:k})===cat),pages=Math.max(1,Math.ceil(filtered.length/24)),page=Math.min(pages-1,Math.max(0,Number(U.devPage)||0));U.devPage=page;return `<h2>Testhändler · admin_dev</h2><p>∞ Gold · unbegrenzter Bestand · ${ids.length} registrierte Gegenstände. Gesperrte RC11-Testgegenstände sind enthalten; noch nicht registrierte Entwürfe nicht.</p><div class="vc-shop-filters"><div class="vc-cat-tabs" role="group" aria-label="Kategorien">${vcCatTabs(cats,cat,'devShopCat')}</div><span class="vc-cat-label small mute">${esc(vcCatName(cat))}</span></div><div class="row">${RAR.map((r,i)=>`<button class="sm ${rar===i?'on':''}" data-a="devShopRar" data-v="${i}">${esc(r[0])}</button>`).join('')}</div><p class="small mute">Feste Seltenheiten bleiben unverändert.</p><div class="opts vc-shop-grid">${filtered.slice(page*24,page*24+24).map(k=>{const d=IT[k],rr=d.fr??rar;return `<button class="opt" data-a="devShopBuy" data-v="${esc(k)}" data-rar="${rar}">${vcShopPic({def:k,rar:rr})}<span><b style="color:${RAR[rr][1]}">${esc(d.n)}</b><br><span class="small mute">${esc(k)} · ${esc(RAR[rr][0])}${d.rc11&&!globalThis.VC_RC11?.canAcquire(k)?' · Testfreigabe':''}</span></span><b>0 Gold</b></button>`}).join('')}</div><div class="row"><button data-a="devShopPage" data-v="${page-1}" ${page===0?'disabled':''}>◀</button><span>${page+1} / ${pages}</span><button data-a="devShopPage" data-v="${page+1}" ${page>=pages-1?'disabled':''}>▶</button><button data-a="close">Schließen</button></div>`}
 
 function devUw(){if(!S||!S.hero||typeof H!=='function')return 0;const h=H();if(!h||String(h.name||'').trim()!==DEV_NAME)return 0;let n=0;const dupW=bodyG()==='w';for(const[k,d]of Object.entries(IT)){if(d.k!=='unter'||!uwShopable(k)||S.inv.items.some(i=>i.def===k))continue;if(dupW&&(UW_MERGE[k]||k==='uw_standard'))continue;const it=makeItem(k,0);it.placed=false;it.curseRolled=1;it.dev=1;S.inv.items.push(it);n++}return n}
-function render(){try{vcAmbUpdate()}catch(e){}devFund();try{expAuto()}catch(e){}try{devUw()}catch(e){}try{schEnsure()}catch(e){}try{if(S&&S.hero)uwBase()}catch(e){}if(S&&S.persist)U.viewRev=S.persist.revision;if(U.nfiNote&&typeof toast==='function'){const t=U.nfiNote;U.nfiNote=null;setTimeout(()=>toast(t),50)}const app=$('#app');if(U.screen==='title'){app.innerHTML=titleView();return}if(U.screen==='create'){app.innerHTML=createView();return}
+function render(){try{if(typeof spellcraftVitalitySettle==='function')spellcraftVitalitySettle()}catch(e){}try{vcAmbUpdate()}catch(e){}devFund();try{expAuto()}catch(e){}try{devUw()}catch(e){}try{schEnsure()}catch(e){}try{if(S&&S.hero)uwBase()}catch(e){}if(S&&S.persist)U.viewRev=S.persist.revision;if(U.nfiNote&&typeof toast==='function'){const t=U.nfiNote;U.nfiNote=null;setTimeout(()=>toast(t),50)}const app=$('#app');if(U.screen==='title'){app.innerHTML=titleView();return}if(U.screen==='create'){app.innerHTML=createView();return}
  if(S.hero){unlockTick();rankTick();bagSync();lanzeTick();gasseTick();codexNote('orte',S.loc,{});setTimeout(ambient,0)}
  // Preserve scroll only when refreshing the already visible inventory, not when navigating.
  const invScroll=(U.view==='inv'&&app.querySelector('.tabs button.on[data-v="inv"]'))||(U.view==='hero'&&U.htab==='figur'&&app.querySelector('.tabs button.on[data-v="hero"]')&&app.querySelector('.htabs button.on[data-v="figur"]'))?window.scrollY:null;
