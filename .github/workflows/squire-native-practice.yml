@@ -5,6 +5,7 @@ on:
       - 'data/app/03-fortschritt-welt.js'
       - 'integration/squire/**'
       - 'tests/squire-native-practice-browser.cjs'
+      - 'tests/squire-oculus-browser.cjs'
       - 'sw.js'
       - '.github/workflows/pages-release.yml'
       - '.github/workflows/squire-native-practice.yml'
@@ -34,3 +35,12 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           node tests/squire-native-practice-browser.cjs
+          node integration/squire/oculus-venatoris.test.mjs
+          node tests/squire-oculus-browser.cjs
+      - name: Visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: squire-oculus-screenshots
+          path: test-results/squire-oculus/
+          if-no-files-found: ignore
