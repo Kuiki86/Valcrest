@@ -13,6 +13,7 @@ const rules=require('./research-rules');
 const {planReservation}=require('./research-reservations');
 const {createStaleReservationRecovery}=require('./stale-research-reservations');
 const {localEpoch}=require('../../../data/spellcraft-native-primitives.js');
+const {researchEvidence,structuredEvidence}=require('./research-evidence');
 const copy=structuredClone;
 const isStudy=x=>typeof x==='string'&&x.startsWith('study.');
 function createNativeWorkshopHost({enabled=false,game,discovery,authenticate,authorize,readEpoch=localEpoch,readAssignment,readInstallation,allocateTrial,readRule=rules.readRule,readLessonHint,structuredTrials,openIsolated,readStudyState}={}){
@@ -238,7 +239,9 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
   const mentors=(school?.mentorIds??[]).filter(k=>studyKeys.includes(k));
   ok(mentors.length,'DISCOVERY_RESEARCH_NO_MENTOR');
   const effects=new Set(effectIds),done=solved(s),entry=t=>catalog.tasks.find(x=>x.id===t.id);
-  const taught=design.tasks.filter(t=>entry(t)&&(mentors.includes(t.leadMentorId)||mentors.includes(t.deputyMentorId)));
+  // Decision 59: structured lessons only (their completions verify for the
+  // Discovery research completion; the three scalar reference trials do not).
+  const taught=design.tasks.filter(t=>entry(t)&&structuredIds.has(t.id)&&!Object.hasOwn(content.rows,t.id)&&(mentors.includes(t.leadMentorId)||mentors.includes(t.deputyMentorId)));
   const mentorOf=t=>mentors.includes(t.leadMentorId)?t.leadMentorId:t.deputyMentorId;
   const picks=taught.filter(t=>entry(t).effectIds.some(e=>effects.has(e))).slice(0,3)
    .map(t=>({t,e:entry(t),effectId:entry(t).effectIds.find(e=>effects.has(e))}));
@@ -254,6 +257,18 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
    researchCatalogRevision:catalog.revision,complete:true,tasks};
   const access=projectAccess(game,context,assignment,i,structuredTrials??undefined);
   return copy({researchAssignment:assignment,researchCatalog:catalog,researchAccess:access});
+ }
+ // Decision 59: research completion evidence for the local Discovery host.
+ // Only completed workshop attempts of this exact record and plan count; each
+ // is re-verified by the original solver adapter (no caller-supplied result).
+ function discoveryCompletionEvidence(env,state){
+  const {s,i,catalog,context}=discoveryContext(env,state,'researching');
+  const a=readAssignment(env,state,catalog),access=projectAccess(game,context,a,i,structuredTrials??undefined);
+  const records=Object.values(s.spellcraft?.workshop?.attempts??{}).filter(x=>x.status==='completed'&&x.record&&x.actorId===ownerId&&x.runId===runId&&
+   x.discoveryId===state.id&&x.discoveryRevision===state.revision&&x.planId===a.planId).map(x=>({verified:true,planId:a.planId,assignmentId:x.assignmentId,taskId:x.taskId,record:copy(x.record)}));
+  const r=discovery.composeResearchEvidence({state,registry:discovery.createRegistry(c.snapshot()),assignment:a,catalog,access,records,
+   verifyCompletion:(record,b)=>record.trial==='arcane-structured-v1'?structuredEvidence(record,b,structuredTrials):researchEvidence(record,b)});
+  return copy({proof:r.proof,researchEvidence:r.researchEvidence,pending:r.result.pending,issues:r.result.issues});
  }
  // Read-only plan for Liber Inventorum (current real access).
  function discoveryPlan(env,state){
@@ -312,6 +327,6 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
   return c.freeze({runId,saveRevision:s.persist.revision,rows,staleReservations:stale.rows});
  }
  return Object.freeze({enabled:true,installation:()=>copy(installation()),catalog:()=>copy(project(installation())),listResearch,
-  ...(study?{discoveryStartEvidence,discoveryPlan}:{}),abortStaleReservation:q=>{live();return recovery.abort(q);},openResearch:q=>api.openResearch(token,q),completeResearch:q=>api.completeResearch(token,q),abortResearch:q=>api.abortResearch(token,q),helpResearch:q=>api.helpResearch(token,q)});
+  ...(study?{discoveryStartEvidence,discoveryPlan,discoveryCompletionEvidence}:{}),abortStaleReservation:q=>{live();return recovery.abort(q);},openResearch:q=>api.openResearch(token,q),completeResearch:q=>api.completeResearch(token,q),abortResearch:q=>api.abortResearch(token,q),helpResearch:q=>api.helpResearch(token,q)});
 }
 module.exports={createNativeWorkshopHost,createNativeReferenceWorkshop};

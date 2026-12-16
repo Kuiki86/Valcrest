@@ -2,7 +2,7 @@ import {makePlayerCommand} from './ui-bridge.mjs';
 import {kinds} from './discovery.mjs';
 import {describeResearchPrompt} from './research-prompt.mjs';
 const names={fusion:'Fusion',core:'Zauberkern',variant:'Variante',tactic:'Kampftaktik','special-attack':'Spezialattacke','item-synergy':'Itemsynergie',alchemy:'Alchemie',environment:'Umwelt',craft:'Handwerk',summon:'Beschwörung'};
-const actions={classify:'Einordnen',startResearch:'Forschung beginnen',researchComplete:'Forschungsabschlüsse prüfen',balanceComplete:'Balancing prüfen',simulationComplete:'Simulation prüfen',review:'Qualitätsprüfung',confirmSubmission:'Versand im Spielstand bestätigen',grantExperiment:'Persönliche Freigabe prüfen',reopenInnovation:'Erneut erforschen',finalizeMigration:'Offizielle Integration abgleichen'};
+const actions={classify:'Einordnen',startResearch:'Forschung beginnen',researchComplete:'Forschungsabschlüsse prüfen',balanceComplete:'Balancing prüfen',simulationComplete:'Simulation prüfen',review:'Qualitätsprüfung',confirmSubmission:'Versand im Spielstand bestätigen',grantExperiment:'Persönliche Freigabe prüfen',rediscover:'Zauber wiederentdecken',reopenInnovation:'Erneut erforschen',finalizeMigration:'Offizielle Integration abgleichen'};
 // Mount in a native modal/view with a host-backed read service and command API.
 // No direct network, localStorage, fake proofs, credentials or HTML rendering.
 export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,completeResearch,nativeResearch=false,openNativeWorkshop,onClose,showHeading=true,nativeCloseAction=false}){
@@ -97,6 +97,7 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
      const send=button(panel,'Vorschlag zum Versand vormerken',()=>{if(consent.checked)return run(()=>submit('queueProposal',r.id));},true);consent.addEventListener('change',()=>{send.disabled=busy||!consent.checked;});
     }
    }
+   if(r.rediscovery){const x=r.rediscovery;add(panel,'p',x.status==='granted'?'Wiederentdeckt: '+x.name+' (experimentell, im Zauberbuch)':x.status==='available'?'Die Forschung führt zu einem bekannten Zauber, den du noch nicht beherrschst: '+x.name:'Erforscht. Diese Kombination ergibt keinen bestehenden Zauber, den du noch nicht kennst.');}
    for(const a of screen.hostReady===true?r.actions:[])if(actions[a])button(panel,actions[a],()=>run(()=>submit(a,r.id)));
   }
   root.append(message);

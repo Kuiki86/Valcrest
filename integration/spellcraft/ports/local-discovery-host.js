@@ -12,10 +12,11 @@ const {createLocalDiscovery}=require('./local-discovery');
 const {deriveQuestionOptions}=require('./discovery-question-catalog');
 const {nativeName}=require('./native-research-access');
 const {localEpoch}=require('../../../data/spellcraft-native-primitives.js');
+const {createExistingSaveBoundary}=require('./existing-save');
 const copy=x=>structuredClone(x);
 // The commands this local host supports. Later stages need host proofs
 // (balance, simulation, review) that do not exist locally; they stay closed.
-const LOCAL_ACTIONS=Object.freeze(['revise','answer','classify','startResearch']);
+const LOCAL_ACTIONS=Object.freeze(['revise','answer','classify','startResearch','researchComplete']);
 // Spells the hero knows: learned cores/fusions and spells with mastery.
 function knownEffectIds(s){
  const p=s.spellcraft?.progress??{};
@@ -30,10 +31,25 @@ function relatedEffectIds(state,s){
  const fromOps=c.spellSnapshot().entries.filter(e=>known.has(e.id)&&e.draft?.profile?.operations.some(o=>ops.has(bare(o)))).map(e=>e.id);
  return [...new Set([...fromOps,...(d.sourceAbilityId?[d.sourceAbilityId]:[]),...(d.coreRoles??[])])].filter(id).sort();
 }
+// Decision 59: rediscovery. After the research, a discovery whose mechanism
+// equals an existing native core the hero does not know yet yields that core
+// as an experimental, revocable spell. Several matches: the simplest (lowest
+// base mana, then catalogue order), as in the lessons (decision 58).
+const SELF=['heal','shield','haste','levit','deflect'];
+function nativeMatch(state,known,fingerprint){
+ const fp=fingerprint(state.draft);if(!fp)return null;
+ const k=new Set(known),rows=c.spellSnapshot().entries;
+ const hits=rows.map((e,i)=>({e,i})).filter(({e})=>e.nativeProfile&&e.draft&&!k.has(e.id)&&fingerprint({...e.draft,kind:'core'})===fp);
+ hits.sort((a,b)=>(a.e.costs.baseMana-b.e.costs.baseMana)||(a.i-b.i));
+ return hits[0]?.e??null;
+}
+const profileDigest=e=>c.hash(e.draft.profile);
 function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,newId,ownerId='hero'}){
  ok(game&&typeof openLedgerSandbox==='function'&&typeof newId==='function'&&
   ['questions','buildDiscoveryScreen','createRegistry','readDiscoveryProjection'].every(k=>typeof discovery?.[k]==='function')&&
-  typeof workshop?.discoveryStartEvidence==='function'&&typeof workshop.discoveryPlan==='function','LOCAL_DISCOVERY_HOST_PORTS');
+  typeof workshop?.discoveryStartEvidence==='function'&&typeof workshop.discoveryPlan==='function'&&typeof workshop.discoveryCompletionEvidence==='function'&&
+  typeof discovery.fingerprint==='function','LOCAL_DISCOVERY_HOST_PORTS');
+ const boundary=createExistingSaveBoundary(game);
  const token=Object.freeze({}),initial=game.S(),runId=initial?.persist?.run_id,slot=game.U()?.slot;
  ok(id(runId)&&[1,2,3].includes(slot)&&(initial.discovery===undefined||initial.discovery.ownerId===ownerId),'LOCAL_DISCOVERY_HOST_CONTEXT');
  const registry=discovery.createRegistry(c.snapshot());
@@ -56,6 +72,12 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
   resolveEvidence:async(env,q,projection)=>{
    ok(LOCAL_ACTIONS.includes(q.type)||q.type==='create','LOCAL_DISCOVERY_ACTION_DISABLED');
    if(q.type==='answer')return {questionOptions:options(env,projection.state)};
+   if(q.type==='researchComplete'){
+    const state=projection.state;ok(state?.stage==='researching','LOCAL_DISCOVERY_STAGE');
+    const x=workshop.discoveryCompletionEvidence(copy(env),copy(state));
+    ok(x.proof?.researchComplete===true,'RESEARCH_INCOMPLETE');
+    return {proof:x.proof,researchEvidence:x.researchEvidence};
+   }
    if(q.type==='startResearch'){
     const state=projection.state;ok(state?.stage==='classified','LOCAL_DISCOVERY_STAGE');
     return workshop.discoveryStartEvidence(copy(env),copy(state),relatedEffectIds(state,env.save));
@@ -66,6 +88,7 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
   return {verified:true,ownerId,runId,epoch:localEpoch(s,ownerId),revision:s.persist.revision,save:copy(s)};
  }
  async function readScreen(){
+  revokeStale();
   const s=live(),env=envelope(s),records=s.discovery?.records??[];
   const context={verified:true,ownerId,runId,saveRevision:s.persist.revision,epoch:env.epoch,catalogRevision:c.revision,hostReady:true,canCreate:true};
   const wrap=(d,x)=>({verified:true,ownerId,discoveryId:d.id,discoveryRevision:d.revision,catalogRevision:d.catalogRevision,epoch:env.epoch,saveRevision:env.revision,...x});
@@ -74,15 +97,92 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
   for(const d of current.filter(d=>d.stage==='researching'&&d.researchAssignment)){
    try{researchPlans.push(wrap(d,{plan:workshop.discoveryPlan(copy(env),copy(d))}));}catch(_){/* stale or foreign plan: not shown */}
   }
-  return discovery.buildDiscoveryScreen({context,registry,discoveries:copy(records),visibleSchools:visibleSchools(s).map(x=>({id:x.id,name:x.name,kind:x.kind})),
-   visibleMentors:visibleMentors(s),researchPlans,actionGrants:current.map(d=>wrap(d,{actions:[...LOCAL_ACTIONS]})),
+  const screen=discovery.buildDiscoveryScreen({context,registry,discoveries:copy(records),visibleSchools:visibleSchools(s).map(x=>({id:x.id,name:x.name,kind:x.kind})),
+   visibleMentors:visibleMentors(s),researchPlans,actionGrants:current.map(d=>wrap(d,{actions:LOCAL_ACTIONS.filter(a=>a!=='researchComplete'||researchDone(env,d))})),
    questionOptions:current.filter(d=>['candidate','classified','researching'].includes(d.stage)).map(d=>options(env,d))});
+  for(const r of screen.records){
+   const d=current.find(x=>x.id===r.id),x=d&&rediscoveryOf(s,d);
+   if(!x)continue;
+   r.rediscovery={status:x.status,name:x.name??null};
+   if(x.status==='available')r.actions.push('rediscover');
+  }
+  return screen;
+ }
+ function researchDone(env,d){
+  if(d.stage!=='researching'||!d.researchAssignment)return false;
+  try{return workshop.discoveryCompletionEvidence(copy(env),copy(d)).proof?.researchComplete===true;}catch(_){return false;}
+ }
+ // Rediscovery entries live in the native Spellcraft extension of the save.
+ const entriesOf=s=>s.spellcraft?.rediscoveries??{};
+ function staleEntries(s){
+  const rows=new Map(c.spellSnapshot().entries.map(e=>[e.id,e]));
+  return Object.entries(entriesOf(s)).filter(([discoveryId,x])=>{
+   const d=(s.discovery?.records??[]).find(r=>r.id===discoveryId),e=rows.get(x.core);
+   // Revised/removed record, or a catalogue change that altered the matched profile.
+   return !d||d.revision!==x.discoveryRevision||c.revision!==x.catalogRevision&&(!e?.draft||profileDigest(e)!==x.profileDigest);
+  }).map(([discoveryId])=>discoveryId);
+ }
+ function rediscoveryOf(s,d){
+  const x=entriesOf(s)[d.id];
+  if(x)return {status:'granted',core:x.core,name:x.name};
+  if(d.stage!=='balancing'||!(d.researchEvidence?.length>0)||d.catalogRevision!==c.revision)return null;
+  const e=nativeMatch(d,knownEffectIds(s),discovery.fingerprint);
+  return e?{status:'available',core:e.id,name:e.name}:{status:'none'};
+ }
+ function commitNative(kind,requestId,mutate){
+  const s=live(),e=boundary.open(runId,s.persist.revision),draft=copy(e.base);
+  draft.spellcraft??={revision:0};const fields=['spellcraft','hero','spells'];
+  mutate(draft);
+  draft.spellcraft.revision=(draft.spellcraft.revision??0)+1;
+  return boundary.commit(e,draft,fields,{kind,requestId,actorId:ownerId});
+ }
+ // Revoke stale experimental cores: the record was revised or removed, or the
+ // matched native profile changed. Removes exactly what the grant added.
+ function revokeStale(){
+  const s=live(),stale=staleEntries(s);
+  for(const discoveryId of stale){
+   const x=entriesOf(live())[discoveryId];
+   commitNative('discovery-revoke','revoke-'+c.hash([discoveryId,x.grantRequestId]).slice(0,40),draft=>{
+    if(x.addedCore)draft.hero.cores=draft.hero.cores.filter(k=>k!==x.core);
+    if(x.spellId)draft.spells=draft.spells.filter(sp=>sp.id!==x.spellId);
+    delete draft.spellcraft.rediscoveries[discoveryId];
+   });
+  }
+  return stale.length;
+ }
+ function rediscover(q){
+  const s=live();
+  ok(q.expectedRunId===runId&&q.expectedSaveRevision===s.persist.revision&&id(q.requestId)&&id(q.discoveryId),'STALE_SAVE');
+  const d=(s.discovery?.records??[]).find(r=>r.id===q.discoveryId&&r.ownerId===ownerId);
+  ok(d,'OWNER');
+  const r=rediscoveryOf(s,d);
+  ok(r?.status==='available','REDISCOVERY_UNAVAILABLE');
+  const e=c.spellSnapshot().entries.find(x=>x.id===r.core);
+  const addedCore=!s.hero.cores.includes(e.id);
+  const kind=e.native.kind,teach=s.spells.length<6&&!s.spells.some(sp=>sp.core===e.id);
+  const spellId=teach?c.hash(['rediscover',q.requestId]).slice(0,7):null;
+  return commitNative('discovery-rediscover',q.requestId,draft=>{
+   if(addedCore)draft.hero.cores.push(e.id);
+   if(teach)draft.spells.push({id:spellId,name:e.name,core:e.id,form:SELF.includes(kind)?'selbst':kind==='coat'?'waffe':'geschoss',runes:[],traits:[],amp:0});
+   (draft.spellcraft.rediscoveries??={})[d.id]={schemaVersion:1,experimental:true,core:e.id,name:e.name,discoveryRevision:d.revision,
+    catalogRevision:d.catalogRevision,profileDigest:profileDigest(e),addedCore,spellId,grantRequestId:q.requestId};
+  });
  }
  async function execute(command){
   const q=copy(command);
-  ok(q&&(q.type==='create'||LOCAL_ACTIONS.includes(q.type)),'LOCAL_DISCOVERY_ACTION_DISABLED');
-  return local.execute(token,q);
+  ok(q&&(q.type==='create'||q.type==='rediscover'||LOCAL_ACTIONS.includes(q.type)),'LOCAL_DISCOVERY_ACTION_DISABLED');
+  // Stale experimental cores are revoked before any new step.
+  if(revokeStale())ok(false,'STALE_SAVE');
+  if(q.type==='rediscover'){
+   const prior=live().persist.ledger.find(x=>x.id==='spellcraft-local-'+c.hash([runId,'discovery-rediscover',q.requestId,ownerId]));
+   if(prior)return {replayed:true};
+   const r=rediscover(q);return {replayed:false,revision:r.revision,persistence:r.persistence};
+  }
+  const result=await local.execute(token,q);
+  // A revised or re-answered record loses its experimental core at once.
+  revokeStale();
+  return result;
  }
  return Object.freeze({enabled:true,researchMode:'native',readScreen,execute,newId:()=>{const x=newId();ok(id(x),'LOCAL_DISCOVERY_ID');return x;}});
 }
-module.exports={createLocalDiscoveryHost,knownEffectIds,relatedEffectIds,LOCAL_ACTIONS};
+module.exports={createLocalDiscoveryHost,knownEffectIds,relatedEffectIds,nativeMatch,LOCAL_ACTIONS};
