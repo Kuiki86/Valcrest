@@ -20,6 +20,12 @@ const URL='http://127.0.0.1:8765/index.html',entry='[data-a="lz"][data-v="discip
    p.on('response',r=>{if(r.status()>=400&&/spellcraft-workshop-runtime|\/integration\/(squire|spellcraft|arcane-research|discovery)\//.test(r.url()))failed.push(r.status()+' '+r.url());});
    await ctx.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
    await p.goto(URL);await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
+   // Select the real save slot through the title screen before seeding the hero.
+   // newGame() alone bypasses the create action which assigns U.slot; Squire
+   // can use the implicit slot-1 fallback, but native research requires 1–3.
+   const create=p.locator('[data-a="create"][data-n="1"]');
+   if(profile.hasTouch)await create.tap({timeout:15000});else await create.click({timeout:15000});
+   A.equal(await p.evaluate(()=>U.slot),1,'native title-screen slot selection');
    await p.evaluate(async()=>{
     dm=()=>{};tutOpen=()=>{};
     newGame({name:'Squire Shared Runtime',gender:'w',origin:'knappe',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
@@ -44,6 +50,10 @@ const URL='http://127.0.0.1:8765/index.html',entry='[data-a="lz"][data-v="discip
     S.pending=null;S.talk=null;U.view='spells';render();
    });
    await p.waitForFunction(()=>window.ValcrestDiscoveryHost?.enabled===true);
+   const context=await p.evaluate(()=>({valid:persistValid(S),slot:U.slot,run:S.persist?.run_id,discoveryAbsent:S.discovery===undefined,owner:S.discovery?.ownerId,discoveryRun:S.discovery?.runId}));
+   A.equal(context.valid,true,'native save validity');A.equal(context.slot,before.slot,'same native slot');
+   A.match(context.run,/^[A-Za-z0-9_.-]{1,60}$/);A.equal(context.run,before.run);
+   if(!context.discoveryAbsent){A.match(context.owner,/^[A-Za-z0-9_.-]{1,60}$/);A.equal(context.discoveryRun,context.run);}
    const identity=await p.evaluate(async()=>{
     const runtime=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
     const screen=await window.ValcrestDiscoveryHost.readScreen();
