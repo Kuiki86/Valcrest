@@ -74,3 +74,14 @@ test('a story form that is still active when a combat starts continues with the 
  g.spellcraftStoryCast('F','','cat');g.startCombat([{name:'Wache',level:1,tier:'normal'}]);
  const f=g.C().spellcraftForm;A.equal(s.spellcraftStoryForm,undefined);A.equal(f.form,'cat');A.equal(f.remaining,transformation.rules(1).duration);A.equal(f.armorPoints,10);A.equal(f.effect,'armor');
 });
+test('decision 70: commands in the story: the game rolls the resistance, the DM narrates with fixed limits',()=>{
+ const {g,h}=setup({C:personal('018','command'),W:fusionEntry('pair:002:018','commandFusion',4),F:fusionEntry('pair:018:loafluch','commandFusion',4)},{'018':150});
+ const dc=10+4+Math.floor((g.rc11EffectiveStat(h,'CHA')-10)/2);
+ A.equal(g.spellcraftStoryCast('C','','schlaf'),null,'rank V stays locked');
+ g.math.random=()=>0;let r=g.spellcraftStoryCast('C','Ich wirke Test: auf die Wache','sieh-weg');
+ A.equal(r.kind,'spellcraftStory');A.ok(r.text.includes(`Widerstandsprobe des Ziels: ${1+h.level} gegen SG ${dc} – das Ziel gehorcht`),r.text);
+ for(const w of ['Hauptfiguren der Handlung, Untote und willenlose Wesen sind immun','nie etwas Selbstgefährdendes oder Verbotenes',g.SPELLCRAFT_STORY_GUARD])A.ok(r.text.includes(w),w);
+ g.math.random=()=>.999;r=g.spellcraftStoryCast('C','','oeffne');A.ok(r.text.includes(`${20+h.level} gegen SG ${dc} – das Ziel widersteht`));
+ A.ok(g.spellcraftStoryCast('W','','halt').text.includes('Als Wächterrune'));
+ A.equal(g.spellcraftStoryCast('F','','komm'),null,'Schreckensbefehl only flieh, halt, knie');A.ok(g.spellcraftStoryCast('F','','flieh'));
+});

@@ -17,7 +17,7 @@ const title=k=>k&&TRACKS[k][0];
 const soll={
  novize:['schule','Battlemage','Battlemage Epic','Burning Desire','Seduction of the Flame'],
  gosse:['gosse','The Streets Fight Back','No Mercy for the Crown','A Moment the World Cannot Steal','A Thief’s Dirty Little Secret'],
- knappe:['knappe','The Weight of Steel','And Still We Stand','For you I would break my Oath',null]};
+ knappe:['knappe','The Weight of Steel','And Still We Stand','For you I would break my Oath','Forbidden Intimacy']};
 const intim=[{t:'x',c:{intim:'Mira'}}];
 for(const [o,[alltag,kampf,boss,rom,verf]] of Object.entries(soll)){
  st(o);assert.equal(trackFor(),alltag);assert.equal(fightTrack(),null);
@@ -26,7 +26,7 @@ for(const [o,[alltag,kampf,boss,rom,verf]] of Object.entries(soll)){
  st(o,{talk:{n:'Mira'}});assert.equal(title(trackFor()),rom);assert.ok(!isFightTrk(trackFor()));
  st(o,{scene:{anw:[{wer:'Ayla'},{wer:'Mira'}]}});assert.equal(title(trackFor()),rom,'allein zu zweit');
  for(const x of [{opts:intim},{log:[{who:'fsk'},{who:'dm'}]}]){
-  st(o,{talk:{n:'Mira'},...x});verf?assert.equal(title(trackFor()),verf):assert.equal(trackFor(),alltag,'Verführung ohne Lied: Alltag');
+  st(o,{talk:{n:'Mira'},...x});assert.equal(title(trackFor()),verf);
   st(o,{talk:{n:'Mira'},...x,mature:false});assert.equal(title(trackFor()),rom,'ohne reifen Modus keine Verführung');
  }
  // Keine Liebesmusik: ohne Romanze, in Gesellschaft, nur Begleiter dabei, Minderjährige in der Szene.

@@ -17,11 +17,15 @@ const ok='{"narration":"Die Werkstatt ist offen.","options":[]}';
  assert.equal((await run()).j.narration,'Die Werkstatt ist offen.');
  assert.equal(requests.length,3);assert.deepEqual(waits,[2000,4000]);
  assert.equal(requests[0].o.usageTurn,requests[2].o.usageTurn);
- assert.equal(requests[0].o.requestBudget.remaining,9);
+ assert.equal(requests[0].o.requestBudget.remaining,12);
  assert.equal(requests[0].o.requestBudget,requests[2].o.requestBudget);
  assert.deepEqual(requests.map(r=>r.o.modelTier),['quick','default','default']);
  setup([{code:'rate_limited'},ok]);
- await run();assert.deepEqual(waits,[6000]);
+ await run();assert.deepEqual(waits,[5000]);
+ setup([{code:'overloaded'},{code:'overloaded'},ok]);
+ await run();assert.deepEqual(waits,[5000,15000],'Überlastung: länger warten');
+ // Aufgebrauchtes Anfragebudget verdeckt den eigentlichen Grund nicht.
+ setup([{code:'overloaded'},{code:'request_budget'}]);await assert.rejects(run(),e=>e.code==='overloaded'&&e.tries===1);
  for(const code of ['not_granted','forbidden','permission_denied','auth','billing','model','request_budget']){
   setup([{code}]);await assert.rejects(run(),e=>e.code===code);assert.equal(requests.length,1);
  }
