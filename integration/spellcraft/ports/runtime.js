@@ -14,7 +14,8 @@ function chronicle(s,canSeeEvent){
 }
 function resolve(id,profile){
  const p=catalog.operation(id);
- ok(p&&!p.specialist?.previewOnly,'UNSUPPORTED_OPERATION');
+ // Native cores (decision 58) run only through the original game cast.
+ ok(p&&!p.specialist?.previewOnly&&p.family!=='native-standard','UNSUPPORTED_OPERATION');
  const entry=catalog.spellSnapshot().entries.find(x=>x.id===id);
  ok(same(entry.draft.profile,profile),'PROFILE_CHANGED');
  return p;

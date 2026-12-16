@@ -6,7 +6,7 @@ const {fixture,hostContext,services,effect,plan}=require('./fixtures.cjs');
 const q={kind:'migrate',requestId:'req',expectedRevision:7,discoveryId:'trial'};
 test('current immutable 207-entry catalog, distinct roles and assets',()=>{
  const s=c.spellSnapshot();
- A.equal(s.entries.length,207);A.equal(s.entries.filter(x=>x.draft).length,172);
+ A.equal(s.entries.length,207);A.equal(s.entries.filter(x=>x.draft).length,207);
  A.equal(s.complete,false);A.throws(()=>s.entries.pop());
  A.equal(c.snapshot().schools.length,25);A.equal(c.snapshot().disciplines.length,8);
  A.equal(c.combatSnapshot().specials.length,11);
@@ -90,7 +90,9 @@ test('no cross-profile simulation report or migration in active combat',async()=
  await A.rejects(createHost(services(hostContext())).transact('hero',q),/MIGRATION_OUTSIDE_COMBAT_REQUIRED/);
 });
 test('every combat adapter runs through the same casting entry and retains its exact ID',()=>{
- const rows=c.spellSnapshot().entries.filter(p=>p.draft&&!p.specialist?.previewOnly);
+ // Native cores (decision 58) have their own executor: the original game cast
+ // via native-standard.js, proven by the native adapter host tests.
+ const rows=c.spellSnapshot().entries.filter(p=>p.draft&&!p.specialist?.previewOnly&&!p.nativeProfile);
  A.equal(rows.length,107);
  for(const p of rows){
   const scenario=['allies','subjects','structures'].includes(p.draft.profile.target)?'group':'single-target';

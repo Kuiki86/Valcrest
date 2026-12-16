@@ -40,14 +40,16 @@ const GODS={
  fennra:['Fennra','Ernte und Heilung','+3 Heilung, Medizin +3',{heal:3,check:{Medizin:3}}],
  tyrnas:['Tyrnas','Handel und Glück','+15 % Gold, Überzeugen +2',{goldPct:15,check:{'Überzeugen':2}}],
  zephris:['Zephris','Stürme und Himmel','Blitz und Wind +20 %',{elPct:{blitz:20,wind:20}}]};
+// Lesson order (decision 58, author 16.12.2026): the simplest core first
+// (lowest mana in the game data; ties keep the previous order).
 const SUBJ={
- elementar:['Elementarmagie','Magistra Ilvane Sorrel',{cores:['feuerball','klingensturm','hexblitz','sturmruf']}],
+ elementar:['Elementarmagie','Magistra Ilvane Sorrel',{cores:['klingensturm','hexblitz','sturmruf','feuerball']}],
  bann:['Bann- und Schutzmagie','Magister Corvin Hale',{cores:['runenwall','steinhaut'],util:'bannlicht'}],
  geist:['Illusion und Verzauberung','Meisterin Liora Vane',{cores:['trugbild','verwirrung'],util:'wahrerblick'}],
- natur:['Natur- und Geistermagie','Alt-Druide Hesper Moos',{cores:['dornen','tiergeist','heiligeslicht'],util:'geisterauge'}],
+ natur:['Natur- und Geistermagie','Alt-Druide Hesper Moos',{cores:['tiergeist','heiligeslicht','dornen'],util:'geisterauge'}],
  runen:['Runenkunde','Magister Odo Brask',{runes:1}],
  legenden:['Geschichte und Legenden','Archivarin Mirela Quast',{lore:1}],
- verboten:['Theorie der Verbotenen Künste','Magister Varek Dunmoor',{cores:['todesgriff','blutpakt','leerenblick'],util:'leerensicht'}],
+ verboten:['Theorie der Verbotenen Künste','Magister Varek Dunmoor',{cores:['blutpakt','todesgriff','leerenblick'],util:'leerensicht'}],
  alchemie:['Alchemie und Tränke','Meister Pell Rauchfang',{prof:'Alchemist'}],
  wahrsagen:['Wahrsagerei und Vorahnung','Seherin Odalys Nebelblick',{talent:'praek'}],
  chrono:['Geheimes Archiv: Chronomantie','die Hüterin der Uhr',{cores:['zeitriss','zeitschleife','hast']}]};

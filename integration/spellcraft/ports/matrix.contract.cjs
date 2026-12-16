@@ -13,7 +13,8 @@ const probe=createCombatProbe((seed,tier)=>{
 const planner=scenarios.createPlanner(validation,probe);
 
 let pending=0,profiles=0,boss=0,weather=0;
-for(const p of c.spellSnapshot().entries.filter(x=>x.draft&&!x.specialist?.previewOnly)){
+// Native cores (decision 58) execute through the original cast, not this matrix.
+for(const p of c.spellSnapshot().entries.filter(x=>x.draft&&!x.specialist?.previewOnly&&!x.nativeProfile)){
  const {binding}=fixture(p.id),cases={};
  for(const scenario of scenarios.requirements(p.id).requiredScenarios){
   const f=fixture(p.id,scenario==='high-rank'?4:1);

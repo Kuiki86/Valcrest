@@ -136,7 +136,8 @@ test('test policy uses measured references, unverified catalog blocked',()=>{
  A.throws(()=>runtime.balanceCompare({...args,approvedVersion:'stale'}));
 });
 test('26a / combat adapters with actual Discovery planning and assessment',()=>{
- const rows=c.spellSnapshot().entries.filter(p=>p.draft&&!p.specialist?.previewOnly);
+ // Native cores (decision 58) execute through the original cast, not this matrix.
+ const rows=c.spellSnapshot().entries.filter(p=>p.draft&&!p.specialist?.previewOnly&&!p.nativeProfile);
  A.equal(rows.length,107);
  const partial=[];
  for(const p of rows){

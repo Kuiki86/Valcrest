@@ -237,6 +237,41 @@ function lesson(k,extra){if(!canLesson())return;const sj=SUBJ[k];closeModal();co
  if(extra&&k==='elementar'){const r2=check('Arkanes Wissen','INT',16);rt+=' · Zusatzaufgabe: '+r2.txt;ok=ok&&r2.ok;S.log.push({who:'roll',text:'Schwierige Zusatzaufgabe: '+r2.txt,ok:r2.ok});if(r2.ok){S.study[k]=(S.study[k]||0)+1;gainXP(10,ch);xt=` Der Held wagt Sorrels schwierige Zusatzaufgabe und meistert sie (${r2.txt}; +1 Lernpunkt).`;hook=sqUnlock('sorrel',ch)}else xt=` Der Held wagt Sorrels schwierige Zusatzaufgabe und scheitert (${r2.txt}); Sorrel nimmt es ihm nicht übel, er darf es wieder versuchen.`}
  dm({kind:'lesson',legend:k==='legenden',say:`Ich gehe in den Unterricht: ${sj[0]}${extra?' und wage die schwierige Zusatzaufgabe':''}.`,rollTxt:rt,rollOk:ok,_pzch:ch,text:`Unterricht „${sj[0]}“ bei ${sj[1]}. Probe: ${r.txt}. Lernfortschritt ${S.study[k]}/3.${rew?' Durchbruch in dieser Stunde: '+rew+'.':''}${xt}${hook}`})}
 
+/* ============ Zusatzunterricht bei den Professoren (Entscheidung 58) ============
+   Ab Akademie-Ruf 35, für jede Herkunft. Zuordnung der Schulen zu den
+   Lehrkräften und deren Kerne aus dem Forschungsentwurf (Entscheidung 46);
+   Kerne je Schule einfachste zuerst (geringste Manakosten). Chronomantie und
+   Kraftwirken behalten ihre eigenen Zugänge. Ablauf wie der Unterricht:
+   2 Spielstunden, höchstens zweimal am Tag (gemeinsam mit dem Unterricht),
+   3 Lernpunkte für einen Durchbruch. */
+const PROF_REP=35;
+const PROF_SCHOOLS={
+ hervor:['Hervorrufung','elementar',['funke','frostsplitter','klingensturm','feuerball']],
+ bann:['Bannmagie','bann',['arkanschild']],
+ illu:['Illusion','geist',['trugbild']],
+ verz:['Verzauberung','geist',['verwirrung']],
+ nekro:['Nekromantie','verboten',['todesgriff']],
+ beschw:['Beschwörung','verboten',['rattenschwarm']],
+ erk:['Erkenntnis','geist',['jaegermal']],
+ verw:['Verwandlung','bann',['steinhaut']],
+ licht:['Lichtmagie','natur',['segensklinge','heiligeslicht']],
+ runen:['Runenmagie','bann',['runenwall']],
+ hex:['Hextech','elementar',['funkenkugel','hexblitz']],
+ blut:['Blutmagie','verboten',['blutpakt','lebensband']],
+ dunkel:['Dunkle Künste','verboten',['giftklinge']],
+ voodoo:['Voodoo','natur',['fluchnadel','loafluch']],
+ scham:['Schamanismus','natur',['tiergeist','sturmruf']],
+ druide:['Druidentum','natur',['natur_heilung','dornen']],
+ eldritch:['Eldritch','verboten',['leerenblick']]};
+const canProfLesson=()=>(S.rep.Akademie||0)>=PROF_REP&&S.loc==='arkanum'&&lessonHours()&&(S.flags.lessons||0)<2&&!S.combat&&!U.busy;
+function profLessonReward(k){const h=H(),c=PROF_SCHOOLS[k][2].find(c=>!h.cores.includes(c));
+ if(c){h.cores.push(c);return'neuer Zauberkern '+CORES[c].n+teachSpell(c)}
+ addMat('staub',3);gainXP(20);return'vertieftes Verständnis (+20 EP, 3 Arkanstaub)'}
+function profLesson(k){if(!canProfLesson()||!Object.hasOwn(PROF_SCHOOLS,k))return;const [school,subj]=PROF_SCHOOLS[k],teacher=SUBJ[subj][1],key='prof:'+k;closeModal();S.flags.lessons=(S.flags.lessons||0)+1;advMin(120);
+ const r=check('Arkanes Wissen','INT',12);S.study=S.study||{};S.study[key]=(S.study[key]||0)+(r.ok?(r.n===20?2:1):0);let rew='';if(S.study[key]>=3){S.study[key]-=3;S.studyB=S.studyB||{};S.studyB[key]=(S.studyB[key]||0)+1;rew=profLessonReward(k)}gainXP(r.ok?10:5);
+ dm({kind:'lesson',legend:false,say:`Ich gehe zum Zusatzunterricht in ${school}.`,rollTxt:r.txt,rollOk:r.ok,_pzch:[],text:`Zusatzunterricht „${school}“ bei ${teacher}. Probe: ${r.txt}. Lernfortschritt ${S.study[key]}/3.${rew?' Durchbruch in dieser Stunde: '+rew+'.':''}`})}
+function profModal(){return`<h2>Zusatzunterricht</h2><p class="small mute">Mit deinem Ruf an der Akademie nehmen dich die Professoren in ihre Schulen auf. Zwischen 7 und 17 Uhr, je Stunde 2 Stunden Spielzeit, zusammen mit dem Unterricht höchstens zweimal am Tag. Bei 3 Lernpunkten lernst du den nächsten Kern der Schule.</p><div class="opts">${Object.entries(PROF_SCHOOLS).map(([k,[school,subj]])=>`<button class="opt talkpick" data-a="profLesson" data-v="${k}">${avatar(SUBJ[subj][1],48)}<span><b>${school}</b><br><span class="small mute">${SUBJ[subj][1]} · Fortschritt ${(S.study||{})['prof:'+k]||0}/3</span></span></button>`).join('')}<button class="ghost" data-a="close">Später</button></div>`}
+
 /* ============ Halbwelt: Freudenhäuser und verbotenes Spielhaus ============ */
 const PERM=()=>S.perm||(S.perm={});
 const nightOpen=()=>(S.min??420)>=1080||(S.min??420)<240;
@@ -309,6 +344,7 @@ function offersPanel(){const h=H(),cards=[];
  if(!S.combat&&S.loc==='gildenring'&&obscuraOpen())cards.push(`<button class="opt" data-a="obscuraOpen"><span><b>Midnight Obscura</b><br><span class="small mute">Nachtmarkt im alten Zollhof · bis zum Morgengrauen</span></span></button>`);
  cards.push(...pzOffers(),...prologOffers(),...sqOffers(),...acadOffers(),...lzOffers(),...gasseOffers());
  cards.push(...devOffers());
+ if(canProfLesson())cards.push(`<button class="opt" data-a="profPick"><span><b>Zusatzunterricht bei den Professoren</b><br><span class="small mute">Akademie-Ruf ab ${PROF_REP} · ${2-(S.flags.lessons||0)} Stunde(n) heute möglich</span></span></button>`);
  if(h.origin==='novize'){if(canLesson())cards.push(`<button class="opt" data-a="lessonPick"><span><b>Unterricht</b><br><span class="small mute">${2-(S.flags.lessons||0)} Stunde(n) heute möglich</span></span></button>`);else if(lessonHours()&&(S.flags.lessons||0)<2&&S.loc!=='arkanum')cards.push(`<button class="opt" data-a="go" data-d="arkanum"><span><b>Unterricht im Arkanum</b><br><span class="small mute">7 bis 17 Uhr · hingehen</span></span></button>`)}
  if(!S.combat){
   if(S.mature&&S.loc==='hafen'&&nightOpen())cards.push(`<button class="opt" data-a="venue" data-v="laterne" ${h.cu<LATERNE?'disabled':''}><span><b>Die Rote Laterne</b><br><span class="small mute">Freudenhaus der Seeleute · Rum, Lieder, Gerüchte · ${fm(LATERNE)}</span></span></button>`);
