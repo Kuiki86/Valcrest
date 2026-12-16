@@ -62,8 +62,8 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores)]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
- A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012','018']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
  g.profLessonReward('verz');
@@ -110,4 +110,12 @@ test('decision 67: Erkenntnis teaches Arkane Analyse, Sphärensensorik and Sphä
  const xp=h.xp;g.profLessonReward('erk');A.ok(h.xp>xp);A.equal(s.spellcraft.personal['lesson-ERK-03'],undefined,'Sphärenortung needs Sphärensensorik II');
  h.coreXp['ERK-02']=30;A.equal(g.spellcraftCoreReady('ERK-03'),true);
  g.profLessonReward('erk');A.equal(s.spellcraft.personal['lesson-ERK-03'].family,'tracking');
+});
+
+test('decision 70: Imperativer Impuls is taught by Liora Vane after Verwirrung II',()=>{
+ const g=game(),s=g.S(),h=g.H();for(const x of ['verwirrung'])if(!h.cores.includes(x))h.cores.push(x);
+ s.spellcraft={revision:0,personal:{'lesson-012':{schemaVersion:1,source:'lesson',experimental:false,effectId:'012',name:'Arkane Stärkung',family:'strengthening',rank:1}}};
+ h.coreXp={verwirrung:29};A.equal(g.spellcraftCoreReady('018'),false);const xp=h.xp;g.profLessonReward('verz');A.ok(h.xp>xp);A.equal(s.spellcraft.personal['lesson-018'],undefined);
+ h.coreXp={verwirrung:30};A.equal(g.spellcraftCoreReady('018'),true);g.profLessonReward('verz');
+ const e=s.spellcraft.personal['lesson-018'];A.equal(e.family,'command');A.equal(e.effectId,'018');
 });
