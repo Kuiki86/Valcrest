@@ -21,10 +21,11 @@ test('each subject teaches its cores from the simplest upwards',()=>{
 // from academy reputation 35; schools and teachers from the research design
 // (decision 46); cores of a school simplest first. Chronomantie and
 // Kraftwirken keep their own access.
-const design=require('./research-index').designSnapshot(),c=require('./catalog');
+const design=require('./research-index').designSnapshot(),c=require('./catalog'),sc=require('../valcrest_spellcraft_work/spellcraft');
+require('../../../data/spellcraft-combat-engines.js');
 const teacherSubject={'npc_magistra-ilvane-sorrel':'elementar','npc_magister-corvin-hale':'bann','npc_meisterin-liora-vane':'geist','npc_alt-druide-hesper-moos':'natur','npc_magister-varek-dunmoor':'verboten'};
 function game(){
- const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','canProfLesson','profLessonReward','profModal','SUBJ','CORES','H'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
+ const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','PROF_SPELLCRAFT','canProfLesson','profLessonReward','profModal','SUBJ','CORES','H'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
  g.newGame({name:'Test',gender:'w',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
  return g;
 }
@@ -32,7 +33,9 @@ test('professor table is exactly the research design with native cores simplest 
  const g=game(),names=new Map(c.snapshot().schools.map(s=>[s.id,s.name])),expected={};
  for(const s of design.schools){
   const subj=teacherSubject[s.leadMentorId];if(!subj)continue;
-  const cores=s.sourceBoundEffects.filter(x=>g.CORES[x]&&!g.CORES[x].fus).map((x,i)=>[x,i]).sort((a,b)=>g.CORES[a[0]].m-g.CORES[b[0]].m||a[1]-b[1]).map(x=>x[0]);
+  // Decision 61: Spellcraft cores of families that run in the native combat.
+  const live=new Set(Object.keys(g.PROF_SPELLCRAFT)),mana=x=>g.CORES[x]?g.CORES[x].m:sc.inspect(x).mana;
+  const cores=s.sourceBoundEffects.filter(x=>g.CORES[x]&&!g.CORES[x].fus||live.has(x)).map((x,i)=>[x,i]).sort((a,b)=>mana(a[0])-mana(b[0])||a[1]-b[1]).map(x=>x[0]);
   if(cores.length)expected[s.schoolId]=[names.get(s.schoolId),subj,cores];
  }
  A.deepEqual(JSON.parse(JSON.stringify(g.PROF_SCHOOLS)),expected);
@@ -54,4 +57,16 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
  g.profLessonReward('voodoo');A.ok(h.cores.includes('fluchnadel')&&!h.cores.includes('loafluch'));
  g.profLessonReward('voodoo');A.ok(h.cores.includes('loafluch'));
  const xp=h.xp;g.profLessonReward('voodoo');A.ok(h.xp>xp,'fallback when all cores are known');
+});
+
+test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
+ const g=game(),E=globalThis.ValcrestSpellcraftCombat;
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core]);
+ A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012']);
+ const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
+ g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
+ g.profLessonReward('verz');
+ const e=g.S().spellcraft.personal['lesson-012'];A.equal(e.effectId,'012');A.equal(e.source,'lesson');A.equal(e.experimental,false);A.equal(e.rank,1);
+ A.equal(h.cores.includes('012'),false,'not a native core');
+ const xp=h.xp;g.profLessonReward('verz');A.ok(h.xp>xp,'then the usual deeper understanding');
 });

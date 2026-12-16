@@ -6,11 +6,12 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid'];
-const entry=(effectId,rank=1)=>({schemaVersion:1,experimental:true,effectId,name:'Test',family:'elementShield',rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
-function setup(effectId='pair:arkanschild:funke',rank=1){
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp'];
+const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
+const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
+function setup(effectId='pair:arkanschild:funke',rank=1,family='elementShield'){
  const g=h.load(names),c=h.combat(g),s=g.S(),hero=g.H();
- s.spellcraft={revision:0,personal:{D1:entry(effectId,rank)}};hero.mana=50;hero.hp=hero.maxHp??hero.hp;
+ s.spellcraft={revision:0,personal:{D1:entry(effectId,rank,family)}};hero.mana=50;hero.hp=hero.maxHp??hero.hp;
  for(const e of c.en)e.hp=999;
  return {g,c,s,hero};
 }
@@ -64,4 +65,34 @@ test('an active shield survives the save shape and still absorbs after reload',(
  const copy=JSON.parse(JSON.stringify(s));A.ok(g.persistValid(copy));
  const {discoveryId,...core}=copy.combat.spellcraftShield;A.equal(shield.valid(core),true);
  const points=copy.combat.spellcraftShield.points;Object.assign(c,structuredClone(copy.combat));g.hurtHero(4,'feuer',null);A.ok(c.spellcraftShield.points<points);
+});
+
+// Decision 61: family 2, Arkane Stärkung and its attribute fusions.
+const boosts={'pair:012:steinhaut':'STR','pair:012:sturmruf':'GES','pair:012:natur_heilung':'KON','pair:012:ERK-01':'INT'};
+test('family 2 tables are the original strengthening rules and quotes',()=>{
+ const {g}=setup(),E=g.window.ValcrestSpellcraftCombat.strengthening;
+ A.deepEqual([...E.rules].map(x=>({...x})),[1,2,3,4,5].map(r=>{const x=strengthening.rules(r);return {bonus:x.bonus,rounds:x.rounds};}));
+ A.equal(E.core,'012');A.equal(E.coreMana,sc.inspect('012').mana);A.deepEqual([...E.variants],strengthening.variants);
+ A.deepEqual({...E.fusions},boosts);A.equal(Object.hasOwn(E.fusions,'pair:006:012'),false,'grip needs a construct');
+});
+test('attribute fusions: cost, bonus on the effective attribute, duration, Konstitution regeneration',()=>{
+ for(const [id,attr] of Object.entries(boosts))for(const rank of [1,4]){
+  const {g,c,hero}=setup(id,rank,'boost'),q=strengthening.rules(rank),base=g.rc11EffectiveStat(hero,attr),mana=hero.mana;
+  A.equal(g.spellcraftPersonalCast('D1'),true);A.equal(hero.mana,mana-fusion.quote(id,50,rank,{master:false}));
+  A.equal(g.rc11EffectiveStat(hero,attr),base+q.bonus);A.equal(c.spellcraftBoost.remaining,q.rounds);
+  if(attr==='KON'){hero.hp=1;g.heroTurnStart();A.equal(hero.hp,1+Math.min(rank,g.maxHp()-1));}else g.heroTurnStart();
+  for(let i=1;i<q.rounds;i++)g.heroTurnStart();
+  A.equal(c.spellcraftBoost,undefined);A.equal(g.rc11EffectiveStat(hero,attr),base);
+ }
+});
+test('core 012: chosen attribute; stacking as in strengthening_engine; invalid choice costs nothing',()=>{
+ const {g,c,hero,s}=setup('012',3,'strengthening');const mana=hero.mana;
+ A.equal(g.spellcraftPersonalCast('D1','XYZ'),false);A.equal(hero.mana,mana);
+ A.equal(g.spellcraftPersonalCast('D1','INT'),true);A.equal(hero.mana,mana-sc.inspect('012').mana);
+ A.equal(c.spellcraftBoost.bonus,strengthening.rules(3).bonus);A.equal(c.spellcraftBoost.regen,false);
+ s.spellcraft.personal.D1.rank=1;const active=structuredClone(c.spellcraftBoost);
+ A.equal(g.spellcraftPersonalCast('D1','STR'),true,'weaker: mana spent, effect unchanged');A.deepEqual(c.spellcraftBoost,active);
+ s.spellcraft.personal.D1.rank=5;A.equal(g.spellcraftPersonalCast('D1','GES'),true);A.equal(c.spellcraftBoost.attribute,'GES');A.equal(c.spellcraftBoost.bonus,6);
+ const off=g.rc11EffectiveStat(hero,'GES');g.S().combat=null;A.equal(g.rc11EffectiveStat(hero,'GES'),off-6,'only during the combat');
+ s.spellcraft.personal.D1.rank=6;A.equal(g.spellcraftPersonalSpells().length,0);
 });

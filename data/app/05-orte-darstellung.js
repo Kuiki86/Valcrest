@@ -249,7 +249,7 @@ const PROF_SCHOOLS={
  hervor:['Hervorrufung','elementar',['funke','frostsplitter','klingensturm','feuerball']],
  bann:['Bannmagie','bann',['arkanschild']],
  illu:['Illusion','geist',['trugbild']],
- verz:['Verzauberung','geist',['verwirrung']],
+ verz:['Verzauberung','geist',['verwirrung','012']],
  nekro:['Nekromantie','verboten',['todesgriff']],
  beschw:['Beschwörung','verboten',['rattenschwarm']],
  erk:['Erkenntnis','geist',['jaegermal']],
@@ -264,7 +264,12 @@ const PROF_SCHOOLS={
  druide:['Druidentum','natur',['natur_heilung','dornen']],
  eldritch:['Eldritch','verboten',['leerenblick']]};
 const canProfLesson=()=>(S.rep.Akademie||0)>=PROF_REP&&S.loc==='arkanum'&&lessonHours()&&(S.flags.lessons||0)<2&&!S.combat&&!U.busy;
-function profLessonReward(k){const h=H(),c=PROF_SCHOOLS[k][2].find(c=>!h.cores.includes(c));
+// Decision 61: Spellcraft cores join a school's lessons once their family runs
+// in the native combat; they are learned as personal Spellcraft spells.
+const PROF_SPELLCRAFT={'012':{name:'Arkane Stärkung',family:'strengthening'}};
+const profKnows=c=>PROF_SPELLCRAFT[c]?Object.values(S.spellcraft?.personal??{}).some(e=>e?.effectId===c):H().cores.includes(c);
+function profLessonReward(k){const h=H(),c=PROF_SCHOOLS[k][2].find(c=>!profKnows(c));
+ if(c&&PROF_SPELLCRAFT[c]){const x=PROF_SPELLCRAFT[c];S.spellcraft??={revision:0};(S.spellcraft.personal??={})['lesson-'+c]={schemaVersion:1,source:'lesson',experimental:false,effectId:c,name:x.name,family:x.family,rank:1};S.spellcraft.revision=(S.spellcraft.revision??0)+1;return'neuer Spellcraft-Kern '+x.name}
  if(c){h.cores.push(c);return'neuer Zauberkern '+CORES[c].n+teachSpell(c)}
  addMat('staub',3);gainXP(20);return'vertieftes Verständnis (+20 EP, 3 Arkanstaub)'}
 function profLesson(k){if(!canProfLesson()||!Object.hasOwn(PROF_SCHOOLS,k))return;const [school,subj]=PROF_SCHOOLS[k],teacher=SUBJ[subj][1],key='prof:'+k;closeModal();S.flags.lessons=(S.flags.lessons||0)+1;advMin(120);

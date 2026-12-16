@@ -116,12 +116,35 @@ function spellcraftEnemyWrite(e,k,kind,amount,options={}){
    experimental and revocable outside combat. The element shield absorbs
    before the native shield; it lasts rank+1 hero turns. */
 const spellcraftCombatEngines=()=>globalThis.ValcrestSpellcraftCombat;
-function spellcraftPersonalSpells(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();return x&&E?Object.entries(x).filter(([,e])=>e&&e.family==='elementShield'&&Object.hasOwn(E.shield.profiles,e.effectId)&&Number.isSafeInteger(e.rank)&&e.rank>=1&&e.rank<=4):[]}
-function spellcraftPersonalCost(e){return spellcraftCombatEngines().quotes[e.effectId][e.rank-1]}
-function spellcraftPersonalCast(discoveryId){const c=C(),row=spellcraftPersonalSpells().find(([k])=>k===discoveryId);if(!c||!row)return false;const e=row[1],E=spellcraftCombatEngines(),cost=spellcraftPersonalCost(e);
+// Decision 61: family 2, Arkane Stärkung (core) and its attribute fusions.
+function spellcraftPersonalFamilyOk(e,E){if(!e||!E||!Number.isSafeInteger(e.rank)||e.rank<1)return false;
+ if(e.family==='elementShield')return e.rank<=4&&Object.hasOwn(E.shield.profiles,e.effectId);
+ if(e.family==='boost')return e.rank<=4&&Object.hasOwn(E.strengthening?.fusions??{},e.effectId);
+ if(e.family==='strengthening')return e.rank<=5&&e.effectId===E.strengthening?.core;
+ return false}
+function spellcraftPersonalSpells(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();return x&&E?Object.entries(x).filter(([,e])=>spellcraftPersonalFamilyOk(e,E)):[]}
+function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='strengthening'?E.strengthening.coreMana:E.quotes[e.effectId][e.rank-1]}
+function spellcraftPersonalCast(discoveryId,choice){const c=C(),row=spellcraftPersonalSpells().find(([k])=>k===discoveryId);if(!c||!row)return false;const e=row[1],E=spellcraftCombatEngines(),cost=spellcraftPersonalCost(e);
+ const attribute=e.family==='boost'?E.strengthening.fusions[e.effectId]:e.family==='strengthening'?choice:null;
+ if(e.family!=='elementShield'&&!E.strengthening.variants.includes(attribute))return false;
  if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
- c.spellcraftShield={...E.shield.make(e.effectId,e.rank,'sc-'+discoveryId+'-'+c.round),discoveryId};
- clog(`${e.name} (experimentell): Elementschild ${EL[c.spellcraftShield.element]?.[0]??c.spellcraftShield.element}, ${c.spellcraftShield.points} Punkte, ${c.spellcraftShield.remaining} Runden.`);return true}
+ if(e.family==='elementShield'){
+  c.spellcraftShield={...E.shield.make(e.effectId,e.rank,'sc-'+discoveryId+'-'+c.round),discoveryId};
+  clog(`${e.name} (experimentell): Elementschild ${EL[c.spellcraftShield.element]?.[0]??c.spellcraftShield.element}, ${c.spellcraftShield.points} Punkte, ${c.spellcraftShield.remaining} Runden.`);return true}
+ // strengthening_engine.cast: a stronger effect replaces, an equal one
+ // refreshes (the caster's own new choice counts as the requested switch),
+ // a weaker one leaves the active effect unchanged; mana is spent either way.
+ const q=E.strengthening.rules[e.rank-1],old=c.spellcraftBoost,oldBonus=old?E.strengthening.rules[old.rank-1].bonus:-1;
+ if(!old||q.bonus>=oldBonus){
+  c.spellcraftBoost={id:'sb-'+discoveryId+'-'+c.round,discoveryId,effectId:e.effectId,attribute,rank:e.rank,bonus:q.bonus,remaining:q.rounds,regen:e.family==='boost'&&E.strengthening.regeneration.includes(attribute)};
+  clog(`${e.name} (experimentell): ${STN?.[attribute]??attribute} +${q.bonus} für ${q.rounds} Runden${c.spellcraftBoost.regen?', Regeneration '+e.rank+' LP je Runde':''}.`);
+ }else clog(`${e.name}: Eine stärkere Verstärkung wirkt bereits.`);
+ return true}
+// Bonus of an active combat strengthening on an effective attribute.
+function spellcraftBoostBonus(h,k){const b=S?.combat?.spellcraftBoost;return b&&h===S.hero&&b.attribute===k&&b.remaining>0&&Number.isSafeInteger(b.bonus)?b.bonus:0}
+function spellcraftBoostTick(c){const b=c?.spellcraftBoost;if(!b)return;const h=H();
+ if(b.regen&&h.hp>0&&h.hp<maxHp()){const n=Math.min(b.rank,maxHp()-h.hp);h.hp+=n;clog(`Lebenskraft: +${n} LP.`)}
+ if(--b.remaining<=0){delete c.spellcraftBoost;clog('Die Verstärkung klingt ab.')}}
 function spellcraftShieldAbsorb(c,n,el,delivery){const s=c?.spellcraftShield,E=spellcraftCombatEngines();if(!s||!E||!Number.isSafeInteger(n)||n<=0)return n;const {discoveryId,...core}=s;
  if(!E.shield.valid(core)){delete c.spellcraftShield;return n}
  const r=E.shield.absorb(core,n,el||'phys',delivery);if(r.absorbed>0)clog(`Elementschild fängt ${r.absorbed} Schaden ab.`);
@@ -534,7 +557,7 @@ function heroAct(fn){const c=C();if(!c||U.busy||U.play)return;spellcraftTurnPref
  enemyTurn();if(over()){finish();return}
  heroTurnStart();if(over()){finish();return}
  if(!play(null)){save();render()}}
-function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;if(c.spellcraftShield&&--c.spellcraftShield.remaining<=0){delete c.spellcraftShield;clog('Der Elementschild erlischt.')}c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){spellcraftHeroStatusWrite('slowed','clear');delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
+function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;if(c.spellcraftShield&&--c.spellcraftShield.remaining<=0){delete c.spellcraftShield;clog('Der Elementschild erlischt.')}spellcraftBoostTick(c);c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){spellcraftHeroStatusWrite('slowed','clear');delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
  for(const k of['burning','poisoned','bleeding'])if(h.hc[k]){const n=dice(1,k==='burning'?6:4);h.hp-=n;clog(`Du leidest unter ${COND[k]}: ${n} Schaden.`);spellcraftHeroStatusWrite(k,'tick',h.hc[k]-1)}
  gCombat2Exposure();gCombat2Tick();if(h.hp<=0)return;
  {const m=M();if(m.regen&&h.hp>0){healHero(m.regen)}if(m.manaRegen)h.mana=Math.min(maxMana(),h.mana+m.manaRegen)}fireProcs('turn');e2('turn',{});
