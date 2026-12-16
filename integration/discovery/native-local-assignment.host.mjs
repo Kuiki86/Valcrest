@@ -50,7 +50,17 @@ function fixture(){
  const local=createLocalDiscovery({game,discovery:{...workflow,...save,...registry},
   authenticate:async session=>session==='local-test'?{actorId:ownerId}:null,
   authorize:async(base,a)=>({verified:a.actorId===ownerId&&base.persist.run_id===runId,ownerId,runId}),
-  readEpoch:localEpoch,openIsolated:native.openIsolated,
+  readEpoch:localEpoch,
+  // createLocalDiscovery seals with the original full tx. The narrower
+  // native.openIsolated is the workshop resource projector, not a tx host.
+  // Match the existing Spellcraft local-grant contract: fresh native game
+  // sandbox, original tx/persistValid and an exact copied baseline, no I/O.
+  openIsolated:base=>{
+   const n=host.load(['newGame','persistInit','persistValid','tx']);
+   n.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});n.persistInit();n.U().slot=2;
+   const target=n.S();for(const k of Object.keys(target))delete target[k];Object.assign(target,copy(base));
+   A.deepEqual(target,base);return n;
+  },
   resolveEvidence:async()=>{evidenceCalls++;return {researchAssignment:assignment,researchCatalog,researchAccess};}});
  const command={type:'startResearch',requestId:'approved-plan',discoveryId:state.id,expectedRunId:runId,expectedSaveRevision:s.persist.revision};
  return {g,s,game,local,workshop,command,runId,ownerId,researchCatalog,task,evidenceCalls:()=>evidenceCalls};
