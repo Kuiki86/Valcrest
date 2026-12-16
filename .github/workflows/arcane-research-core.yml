@@ -50,7 +50,7 @@ jobs:
     env:
       ARCANE_RESEARCH_SHA: 8187d369fb033b9bbe06f6e5c77f4600357364e5
       SPELLCRAFT_SHA: 3a1f63d92ad6389988a103b7c770263f74d81279
-      DISCOVERY_SHA: 1aedb400cd7f0402fb61b3781bad6e7ef95db248
+      DISCOVERY_SHA: 940fb166cd50fb3a654a6d0f292bb4139f94ec5f
       MAIN_SHA: 275fe89f77ec990b6d2d5e6e36badb284b15a282
       RESEARCH_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
       WORKSHOP_ENGINES: chromium,webkit
@@ -83,6 +83,19 @@ jobs:
           pip install playwright==1.58.0
           python -m playwright install --with-deps chromium webkit
           echo "$RUNNER_TEMP/research-venv/bin" >> "$GITHUB_PATH"
+      - name: Stage current Research assets against approved runtime
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/research-site/data"
+          cp index.html "$RUNNER_TEMP/research-site/"
+          node integration/spellcraft/ports/stage-research-runtime.cjs "$RUNNER_TEMP/research-site"
+          # Add only the current public visual assets after the approved runtime
+          # has been built; do not rewrite the recipe or model source pin.
+          git archive "$RESEARCH_HEAD" integration/arcane-research/core/visuals | tar -x -C "$RUNNER_TEMP"
+          node -e 'const fs=require("node:fs"),p=require("node:path"),base="integration/arcane-research/core/visuals",src=p.join(process.env.RUNNER_TEMP,base),dst=p.join(process.env.RUNNER_TEMP,"research-site",base);for(const f of fs.readdirSync(src,{recursive:true})){const a=p.join(src,f);if(fs.statSync(a).isFile()&&/\.(webp|png|svg|json|js)$/.test(f)&&!/(^|\/)(tests?|qualification)(\/|$)|(^|\/)test\.js$|_test\./.test(f)){const b=p.join(dst,f);fs.mkdirSync(p.dirname(b),{recursive:true});fs.copyFileSync(a,b);}}'
+          test -s "$RUNNER_TEMP/research-site/data/spellcraft-workshop-runtime.mjs"
+          test -s "$RUNNER_TEMP/research-site/integration/arcane-research/core/visuals/lab-art/manifest.json"
+          test ! -e "$RUNNER_TEMP/research-site/integration/discovery/host-runtime.mjs"
       - name: Native workshop and original laboratory in game
         run: python integration/spellcraft/ports/native-workshop-browser.contract.py .
       - name: Original hosted laboratory interactions
