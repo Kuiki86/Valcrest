@@ -7,7 +7,7 @@ function test(create){
  for(const id of x.ids)for(let seed=0;seed<128;seed++){
   const p=x.project(id,seed),s=x.solve(id,seed,2);
   eq(p,x.project(id,seed));eq(s.length,2);eq(new Set(s.map(a=>[...a].sort().join("|"))).size,2);
-  for(const a of s){const r=x.evaluate(id,seed,a);eq(r.ok,true);eq(r.passed,true);eq(r.authorizing,false);eq(r.remaining>=0,true);}
+  for(const a of s){const r=x.evaluate(id,seed,a);eq(r.ok,true);eq(r.passed,true);eq(r.authorizing,false);eq(r.remaining>=0,true);for(let i=0;i<a.length;i++){const reduced=x.evaluate(id,seed,a.filter((_,j)=>j!==i));eq(reduced.ok===true&&reduced.passed===true,false);}}
   eq(x.evaluate(id,seed,[]).passed,false);eq(x.evaluate(id,seed,["unknown"]).ok,false);eq(x.evaluate(id,seed,[p.actions[0].id,p.actions[0].id]).ok,false);
   eq(p.actions.some(a=>Object.hasOwn(a,"provides")),false);
  }
