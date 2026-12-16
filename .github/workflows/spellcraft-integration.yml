@@ -32,7 +32,12 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SPELLCRAFT_SHA"
           git cat-file -e "$DISCOVERY_SHA^{commit}"
           printf 'Spellcraft=%s\nDiscovery=%s\nMain=%s\n' "$SPELLCRAFT_SHA" "$DISCOVERY_SHA" "$MAIN_SHA"
-          test ! -e integration/discovery
+          # Discovery and Arcane Research are merged into this branch. Move both
+          # out so this job keeps testing Spellcraft alone, exactly as before,
+          # with only the two pinned Discovery revocation modules.
+          mkdir -p "$RUNNER_TEMP/merged-modules"
+          mv integration/discovery integration/arcane-research "$RUNNER_TEMP/merged-modules/"
+          test ! -e integration/discovery && test ! -e integration/arcane-research
           git archive "$DISCOVERY_SHA" integration/discovery/revocation.mjs integration/discovery/spellcraft-bridge.mjs | tar -x
           mkdir -p "$RUNNER_TEMP/no-native-host"
       - name: All isolated port contracts
