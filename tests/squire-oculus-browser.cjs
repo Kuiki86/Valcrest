@@ -35,7 +35,9 @@ async function run(){
    assert.match(await p.locator('[data-oculus-time]').textContent(),/Ohne Zeitlimit/);
    assert.equal(await p.locator('[data-oculus-target]').count(),4);
    assert.equal(await p.locator('[data-oculus-object]').count(),16);
-   await p.waitForFunction(()=>Array.from(document.querySelectorAll('.squire-oculus-object img')).every(i=>i.complete&&i.naturalWidth>0));
+   await p.waitForFunction(()=>Array.from(document.querySelectorAll('.squire-oculus-object img,.squire-oculus-art img')).every(i=>i.complete&&i.naturalWidth>0));
+   assert.equal(await p.locator('[data-oculus-scenery]').count(),4);
+   assert.equal(await p.evaluate(()=>Array.from(document.querySelectorAll('[data-oculus-scenery]')).every(e=>e.naturalWidth>0&&getComputedStyle(e).pointerEvents==='none'&&e.closest('.squire-oculus-art').getAttribute('aria-hidden')==='true')),true);
    await p.locator('.squire-oculus-scene').screenshot({path:'test-results/squire-oculus/'+label+'.png'});
    const geometry=()=>p.evaluate(()=>{
     const scene=document.querySelector('.squire-oculus-scene').getBoundingClientRect();
@@ -91,14 +93,14 @@ async function run(){
      await q.waitForFunction(()=>!!navigator.serviceWorker.controller);
      await prepare(q); // controlled boot caches normal host dependencies
      const slot=await q.evaluate(()=>U.slot||1);
-     const cached=await q.evaluate(async()=>{const files=['integration/squire/oculus-art.mjs','integration/squire/oculus-venatoris.mjs','assets/combat2/objects/bush.webp','assets/combat2/objects/mushroom.webp','assets/combat2/objects/rock.webp'];return Promise.all(files.map(async f=>Boolean(await caches.match(new URL(f,document.baseURI)))));});
-     assert.deepEqual(cached,[true,true,true,true,true]);
+     const cached=await q.evaluate(async()=>{const files=['integration/squire/oculus-art.mjs','integration/squire/oculus-venatoris.mjs','assets/combat2/objects/bush.webp','assets/combat2/objects/mushroom.webp','assets/combat2/objects/rock.webp','assets/kampfgelaende-wege/baum_eiche.webp','assets/kampfgelaende-wege/baum_fichte.webp','assets/kampfgelaende-wege/baum_birke.webp','assets/kampfgelaende-wege/baum_totholz.webp'];return Promise.all(files.map(async f=>Boolean(await caches.match(new URL(f,document.baseURI)))));});
+     assert.deepEqual(cached,Array(9).fill(true));
      await offline.setOffline(true);await q.reload({waitUntil:'domcontentloaded'});
      await q.locator('[data-a="continue"][data-n="'+slot+'"]').first().click();await q.waitForFunction(()=>U.screen==='game');
      await q.locator(entry).first().click();await q.locator('[data-squire-practice="active"]').waitFor();
      for(const v of ['disciplinae:section:wild',prefix+'open',prefix+'free'])await q.locator('#mbox [data-v="'+v+'"]').click();
      await q.locator(root+'[data-oculus-result="active"]').waitFor();
-     await q.waitForFunction(()=>Array.from(document.querySelectorAll('.squire-oculus-object img')).every(i=>i.complete&&i.naturalWidth>0));
+     await q.waitForFunction(()=>Array.from(document.querySelectorAll('.squire-oculus-object img,.squire-oculus-art img')).every(i=>i.complete&&i.naturalWidth>0));
      const offlineIds=await q.evaluate(()=>{const r=squirePracticeSession.oculusRound;return r.targets.map(t=>r.objects.find(o=>o.type===t).id);});
      for(const id of offlineIds)await q.locator('#mbox [data-v="'+prefix+'find:'+id+'"]').click();
      assert.equal(await q.locator(root).getAttribute('data-oculus-result'),'passed');

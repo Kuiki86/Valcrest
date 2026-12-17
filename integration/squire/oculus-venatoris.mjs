@@ -1,6 +1,6 @@
 // Oculus Venatoris: local, non-entitling visual practice. No world time,
 // inventory, XP, bestiary or save mutations. The host owns session binding.
-export {assets,sprite,woodland} from './oculus-art.mjs';
+export {assets,sprite,woodland,sceneAssets,sceneLayers,sceneArt} from './oculus-art.mjs';
 export const TIME_MS=45000; // provisional practice parameter, not progression balance
 export const motifs=Object.freeze({
  wolf:Object.freeze({name:'Wolf',kind:'animal',clue:'Spitze Ohren, langer Fang und buschiger Schwanz.'}),
