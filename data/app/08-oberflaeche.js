@@ -782,6 +782,9 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'fskRun':fskRun();return;
  case 'devBordell':devBordell();return;
  case 'devPruegel':devPruegel();return;
+ case 'devManuscript':void devOpenManuscript();return;
+ case 'devManuscriptChapter':devManuscriptChapter(ds.v);return;
+ case 'devManuscriptFinish':devManuscriptFinish();return;
  case 'bet':U.bet=+ds.v;modal(casinoModal());return;
  case 'game':playGame(ds.v);modal(casinoModal());return;
  case 'casinoLeave':{closeModal();const t=U.casinoLog?S.casinoTot||0:null;U.casinoLog=null;if(t!==null){S.log.push({who:'sys',text:`Du verlässt die Goldene Ratte. Bilanz heute: ${t>=0?'+':''}${fm(t)}.`});S.memory.push(`Spielte in der verbotenen Goldenen Ratte (${t>=0?'Gewinn':'Verlust'} ${fm(Math.abs(t))}).`)}S.casinoTot=0;render();return}

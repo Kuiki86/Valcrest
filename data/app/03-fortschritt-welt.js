@@ -986,8 +986,83 @@ async function chrFlush(){if(!S||!CHR.dirty||!CHR.cur||CHR.slot!==U.slot||CHR.gi
  if(json.length>150000){S.chrPart=S.chrPart||{};S.chrPart[c.n]=(c.pt||0)+1;CHR.cur={n:c.n,pt:S.chrPart[c.n],items:[]}}}
 async function chrLoadAll(){const N=chrN(),out=[];await chrFlush();const jobs=[];for(let n=0;n<=N;n++){const parts=((S.chrPart||{})[n]||0);for(let pt=0;pt<=parts;pt++)jobs.push(chrGet(n,pt).then(o=>({n,pt,o})))}const res=await Promise.all(jobs);for(const r of res.sort((a,b)=>a.n-b.n||a.pt-b.pt)){if(!r.o)continue;let ch=out.find(c=>c.n===r.n);if(!ch){ch={n:r.n,items:[]};out.push(ch)}ch.items.push(...r.o.items)}return out}
 function chrDelSlot(n){try{const pre=lkey(n)+'-chron-';for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith(pre))localStorage.removeItem(k)}}catch(e){}}
-function openBook(){U.view='book';U.book={loading:true};render();scrollTo(0,0);chrLoadAll().then(d=>{U.book={data:d};render()}).catch(()=>{U.book={data:[]};render()})}
-function bookView(){const h=H(),b=U.book||{};const g=bodyG(),a=wornArmor();const cover=armorImage(a,g)||imgUrl('char_unterwaesche_'+g);const chs=S.chapters||[];
+function openBook(){U.view='book';const q={loading:true};U.book=q;const owner=S;render();scrollTo(0,0);const finish=d=>{if(S===owner&&U.book===q&&U.view==='book'){U.book={data:d};render()}};chrLoadAll().then(finish).catch(()=>finish([]))}
+/* Native book reader: editorial access is separate from inventory/canon. */
+const BOOK_FIRST_READ_XP=25;
+const BOOK_TEST_ID='draft-liber-duodecim';
+const BOOK_TEST_KEY='book:admin-test:liber-duodecim';
+const BOOK_READ_RULE=Object.freeze([{kind:'mastery',field:'knowledgeId',when:{context:'native-book-read'}}]);
+function devManuscriptAllowed(){return U.screen==='game'&&devIsHero()&&[1,2,3].includes(U.slot)&&persistValid(S)&&!S.combat&&!S.suspendedCombat&&!S.pending&&!S.talk&&!U.busy&&!U.play&&!U.saveConflict&&!S.persistPending&&!S.rc11Narrative?.vision&&!spellcraftReviewPaused()}
+function devManuscriptCurrent(q){return !!q&&q.kind==='admin-manuscript'&&U.book===q&&U.view==='book'&&devManuscriptAllowed()&&q.owner===S&&q.slot===U.slot&&q.run===S.persist.run_id&&q.revision===S.persist.revision}
+async function devOpenManuscript(){
+ if(!devManuscriptAllowed())return;
+ const q={kind:'admin-manuscript',loading:true,owner:S,slot:U.slot,run:S.persist.run_id,revision:S.persist.revision};
+ if(U.view==='story'){U.storyY=scrollY;nfiPush('tab')}
+ U.view='book';U.book=q;render();scrollTo(0,0);
+ try{
+  const base=new URL('data/books/liber-duodecim/',document.baseURI);
+  const [res,k03]=await Promise.all([fetch(new URL('manifest.json',base)),import(new URL('integration/squire/book-catalog.mjs',document.baseURI).href)]);
+  if(!res.ok)throw Error('MANUSCRIPT_HTTP');
+  const b=await res.json();
+  if(b.id!==BOOK_TEST_ID||b.status!=='editorial-preview'||b.title!=='Liber Duodecim'||!Array.isArray(b.chapters)||b.chapters.length!==12||b.chapters.some((c,i)=>c.number!==i+2||c.id!=='chapter-'+String(c.number).padStart(2,'0')||typeof c.title!=='string'||typeof c.path!=='string'||!new RegExp('^'+String(c.number).padStart(2,'0')+'-[a-z]+\\.md$').test(c.path))||b.chapters.reduce((n,c)=>n+c.wordCount,0)!==18751)throw Error('MANUSCRIPT_CONTENT');
+  const pages=await Promise.all(b.chapters.map(async c=>{const r=await fetch(new URL(c.path,base));if(!r.ok)throw Error('MANUSCRIPT_CHAPTER_HTTP');const text=await r.text();if(text.trim().split(/\s+/).length!==c.wordCount||!text.startsWith('# ')||!text.split('\n')[0].endsWith(c.title))throw Error('MANUSCRIPT_CHAPTER_CONTENT');return {id:c.id,text}}));
+  const catalog=k03.createBookCatalog({titles:[{id:b.id,name:b.title,pages,secrets:[]}],editions:[]});
+  // Explicit admin preview identity, not an inventory item or a canon grant.
+  const projected=catalog.project({uid:'admin-preview',def:b.id},[]);
+  if(!projected||projected.pages.length!==12||projected.pages.some((page,i)=>page.text!==pages[i].text||page.annotations.length))throw Error('MANUSCRIPT_PROJECTION');
+  if(devManuscriptCurrent(q)){q.manuscript={id:b.id,title:b.title,chapters:projected.pages.map(page=>({...page,title:page.text.split('\n')[0].slice(2)}))};q.loading=false;render()}
+ }catch(e){if(devManuscriptCurrent(q)){q.loading=false;q.error=true;render()}}
+}
+// Plain manuscript text is escaped. Links remain citation text; no raw HTML.
+function manuscriptInline(s){
+ return String(s).split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g).map(t=>{
+  if(t.startsWith('**')&&t.endsWith('**')&&t.length>4)return '<strong>'+esc(t.slice(2,-2))+'</strong>';
+  if(t.startsWith('*')&&t.endsWith('*')&&t.length>2)return '<em>'+esc(t.slice(1,-1))+'</em>';
+  return esc(t);
+ }).join('');
+}
+function manuscriptChapterHtml(c){
+ return c.text.replace(/^# [^\n]*\n?/,'').trim().split(/\n\s*\n/).map(block=>{
+  if(/^## /.test(block))return '<h3>'+manuscriptInline(block.slice(3))+'</h3>';
+  if(/^> /.test(block))return '<blockquote>'+manuscriptInline(block.replace(/^> /gm,''))+'</blockquote>';
+  if(/^1\. /.test(block)&&block.split('\n').every(l=>/^\d+\. /.test(l)))return '<ol>'+block.split('\n').map(l=>'<li>'+manuscriptInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
+  return '<p style="white-space:pre-wrap;overflow-wrap:anywhere">'+manuscriptInline(block)+'</p>';
+ }).join('');
+}
+function devManuscriptView(q){
+ const back='<div class="row noprint" style="justify-content:space-between"><button class="ghost sm" data-a="tab" data-v="story">← Zurück</button><button class="sm pri" data-a="bookPrint">Drucken oder als PDF sichern</button></div>';
+ if(!devManuscriptCurrent(q))return '<p>Diese redaktionelle Vorschau ist nicht verfügbar.</p><button data-a="tab" data-v="story">Zurück</button>';
+ if(q.loading)return back+'<p role="status">Liber Duodecim wird geladen …</p>';
+ if(q.error||!q.manuscript)return back+'<p role="alert">Das Buch konnte nicht geladen werden.</p><button data-a="devManuscript">Erneut versuchen</button>';
+ const b=q.manuscript,known=rc11Known('mastery',BOOK_TEST_KEY);
+ const complete='<div class="row noprint" data-book-test-status><button class="pri" data-a="devManuscriptFinish" '+(known?'disabled':'')+'>'+(known?'Test-Lektüre bereits abgeschlossen':'Test-Lektüre abschließen · 25 Basis-EP')+'</button><span class="small mute">'+(known?'Einmaliger Testvermerk im Spielstand vorhanden.':'Nur die ausdrückliche Testaktion vergibt EP; Vorschau und Umblättern sind neutral.')+'</span></div>';
+ return back+'<article id="book" class="book" data-manuscript="'+esc(b.id)+'"><section class="bcover"><h1>'+esc(b.title)+'</h1><p class="bsub">Die Lehren der zwölf Götter</p><p class="small mute">Redaktionelle Vorschau · Kanon nicht freigegeben · Kapitel II–XIII. Keine regulären Freischaltungen.</p></section><section class="btoc"><h2>Inhalt</h2>'+b.chapters.map(c=>'<p><button class="ghost sm" style="white-space:normal;text-align:left" data-a="devManuscriptChapter" data-v="'+esc(c.id)+'">'+esc(c.title)+'</button></p>').join('')+'</section>'+b.chapters.map((c,i)=>'<section class="bchap" id="manuscript-'+esc(c.id)+'" data-manuscript-chapter="'+esc(c.id)+'"><h2 tabindex="-1">'+esc(c.title)+'</h2>'+manuscriptChapterHtml(c)+'<div class="row noprint">'+(i?'<button data-a="devManuscriptChapter" data-v="'+esc(b.chapters[i-1].id)+'">← Voriges Kapitel</button>':'')+(i+1<b.chapters.length?'<button data-a="devManuscriptChapter" data-v="'+esc(b.chapters[i+1].id)+'">Nächstes Kapitel →</button>':'')+'</div></section>').join('')+'</article>'+complete;
+}
+function devManuscriptChapter(id){
+ const q=U.book;if(!devManuscriptCurrent(q)||!q.manuscript?.chapters.some(c=>c.id===id))return;
+ const el=document.getElementById('manuscript-'+id);el?.querySelector('h2')?.focus({preventScroll:true});el?.scrollIntoView({block:'start'});
+}
+// First-read XP uses existing XP, knowledge and save. This first vertical slice
+// tests the rule on the admin character only; no draft rewards enter normal play.
+function devManuscriptFinish(){
+ const q=U.book;
+ if(!devManuscriptCurrent(q)||q.loading||q.error||q.manuscript?.id!==BOOK_TEST_ID||q.manuscript.chapters.length!==12||rc11Known('mastery',BOOK_TEST_KEY))return;
+ if(vcSaveFork(lkey(q.slot))||saveGuard(lkey(q.slot)))return;
+ const rc=globalThis.VC_RC11;
+ if(!rc?.knowledgeTransition||!rc?.hasKnowledge)return;
+ const r=tx(BOOK_TEST_KEY,{context:'native-book-read',bookId:BOOK_TEST_ID,mode:'admin-test',baseXP:BOOK_FIRST_READ_XP},()=>{
+  if(!devManuscriptCurrent(q)||rc11Known('mastery',BOOK_TEST_KEY))throw Error('BOOK_STALE_OR_ALREADY_READ');
+  const next=rc.knowledgeTransition(S.rc11Knowledge,{hostConfirmed:true,success:true,context:'native-book-read',knowledgeId:BOOK_TEST_KEY},BOOK_READ_RULE);
+  if(!rc.hasKnowledge(next,'mastery',BOOK_TEST_KEY))throw Error('BOOK_KNOWLEDGE_REJECTED');
+  S.rc11Knowledge=next;
+  const ch=[];gainXP(BOOK_FIRST_READ_XP,ch,true);
+  S.log.push({who:'sys',text:'Admin-Testlektüre abgeschlossen: Liber Duodecim.',chips:ch});
+  return {bookId:BOOK_TEST_ID,baseXP:BOOK_FIRST_READ_XP};
+ },{rev:q.revision});
+ if(r.status!=='ok'){toast('Lektüre konnte nicht vermerkt werden. Bitte Buch neu öffnen.');return}
+ q.revision=S.persist.revision;save();render();toast('Test-Lektüre abgeschlossen · 25 Basis-EP');
+}
+function bookView(){if(U.book?.kind==='admin-manuscript')return devManuscriptView(U.book);const h=H(),b=U.book||{};const g=bodyG(),a=wornArmor();const cover=armorImage(a,g)||imgUrl('char_unterwaesche_'+g);const chs=S.chapters||[];
  const top=`<div class="row noprint" style="justify-content:space-between;margin-bottom:10px"><button class="ghost sm" data-a="tab" data-v="story">← Zurück</button><button class="sm pri" data-a="bookPrint">Drucken oder als PDF sichern</button></div>`;
  if(b.loading)return top+'<p class="mute">Die Chronik wird gebunden …</p>';
  const data=b.data||[];const words=data.reduce((s,c)=>s+c.items.reduce((t,i)=>t+(i.k==='dm'?i.x.split(/\s+/).length:0),0),0);

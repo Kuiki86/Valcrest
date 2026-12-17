@@ -1,0 +1,104 @@
+{
+  "id": "draft-liber-duodecim",
+  "title": "Liber Duodecim",
+  "status": "editorial-preview",
+  "sourceCommit": "5a3966cd9373c7b5b93e5d9c75a34e05ea280a0c",
+  "chapters": [
+    {
+      "id": "chapter-02",
+      "number": 2,
+      "title": "Von der Ordnung und den Grenzen der Macht",
+      "wordCount": 1641,
+      "path": "02-aurelion.md",
+      "sourceBlob": "fadbc09ed8851a0f47f6e4cfd148ef0555f0cc78"
+    },
+    {
+      "id": "chapter-03",
+      "number": 3,
+      "title": "Von der Weisheit des Zweifels",
+      "wordCount": 1583,
+      "path": "03-sophyria.md",
+      "sourceBlob": "301d8ff6594d1625322a22c5e8293bd8fbd6e7e6"
+    },
+    {
+      "id": "chapter-04",
+      "number": 4,
+      "title": "Vom Schwert und seiner Verantwortung",
+      "wordCount": 1521,
+      "path": "04-valerius.md",
+      "sourceBlob": "c039d5c5a7d25717a1605cc62e7a9ca9ba9c7d21"
+    },
+    {
+      "id": "chapter-05",
+      "number": 5,
+      "title": "Von Liebe, Leidenschaft und Freiheit",
+      "wordCount": 1537,
+      "path": "05-amarythia.md",
+      "sourceBlob": "0e96a3d961958e4b715d87adaf9b151fb6996424"
+    },
+    {
+      "id": "chapter-06",
+      "number": 6,
+      "title": "Vom Licht und der Wahrheit",
+      "wordCount": 1551,
+      "path": "06-lucerian.md",
+      "sourceBlob": "6bdc43e8002098df1b3b918e74dbc77355a3e10f"
+    },
+    {
+      "id": "chapter-07",
+      "number": 7,
+      "title": "Von der Freiheit der Wildnis",
+      "wordCount": 1542,
+      "path": "07-sylvaria.md",
+      "sourceBlob": "724d1c9bbb93891b4ee5364f733f85bfbab04ecf"
+    },
+    {
+      "id": "chapter-08",
+      "number": 8,
+      "title": "Vom Werden und Wachsen",
+      "wordCount": 1545,
+      "path": "08-virentia.md",
+      "sourceBlob": "8a0e2cf3e1cfcd57239e6b608cbb2fe3edbded36"
+    },
+    {
+      "id": "chapter-09",
+      "number": 9,
+      "title": "Von der Kunst des Erschaffens",
+      "wordCount": 1538,
+      "path": "09-ferron.md",
+      "sourceBlob": "e11f9bab8285c0093d205435d82d288bed9549ad"
+    },
+    {
+      "id": "chapter-10",
+      "number": 10,
+      "title": "Von den Stürmen des Wandels",
+      "wordCount": 1583,
+      "path": "10-thalor.md",
+      "sourceBlob": "ced215918f0f6851c06588bddf108ba07cc8da93"
+    },
+    {
+      "id": "chapter-11",
+      "number": 11,
+      "title": "Von den Wegen des Schicksals",
+      "wordCount": 1556,
+      "path": "11-mercalion.md",
+      "sourceBlob": "ca63656fbcbb9901e8b7d603f8c2903bbfa32260"
+    },
+    {
+      "id": "chapter-12",
+      "number": 12,
+      "title": "Vom Feuer der Gemeinschaft",
+      "wordCount": 1553,
+      "path": "12-vesperia.md",
+      "sourceBlob": "2c77d00d800bbad6e468f6a7b78335183580ecf4"
+    },
+    {
+      "id": "chapter-13",
+      "number": 13,
+      "title": "Von der Würde der Vergänglichkeit",
+      "wordCount": 1601,
+      "path": "13-morthalion.md",
+      "sourceBlob": "93686cb4fe00ec3f066993ca1e65750a5c173b0e"
+    }
+  ]
+}
