@@ -120,19 +120,70 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
  return Object.freeze({dispose});
 }
 let spellcraftResearchOpening=false;
-async function spellcraftOpenResearchWorkshop(){
+// Admin test shortcut, not an alternative research host or grant path.
+// Decision 46 approved mentors (use existing native names and workshop).
+const DEV_LEHRE=Object.freeze({
+ ARC:Object.freeze(['Arcana','bann']),MEC:Object.freeze(['Mechanica','bann']),
+ ELE:Object.freeze(['Electrica','elementar']),OPT:Object.freeze(['Optica','geist']),
+ ALC:Object.freeze(['Alchemica','bann']),THE:Object.freeze(['Thermica','elementar']),
+ MAT:Object.freeze(['Materia','bann']),VIT:Object.freeze(['Vitalis','natur'])
+});
+const DEV_LEHRE_MENTORS=Object.freeze({
+ 'npc_magister-corvin-hale':'bann','npc_magistra-ilvane-sorrel':'elementar',
+ 'npc_meisterin-liora-vane':'geist','npc_alt-druide-hesper-moos':'natur',
+ 'npc_magister-varek-dunmoor':'verboten','npc_mutter-wispel':'kraft'
+});
+let devLehreOpening=false;
+function devLehreAllowed(){
+ return devManuscriptAllowed()&&U.view==='story'&&!S.flags?.hauswahl&&!U.hausWahl&&!S.heist?.on&&!spellcraftResearchOpening&&!devLehreOpening;
+}
+function devLehreMenu(){
+ if(!devLehreAllowed()||$('#modal').classList.contains('on'))return;
+ const buttons=Object.entries(DEV_LEHRE).map(([id,[label]])=>'<button class="opt" data-a="devLehrePick" data-v="'+id+'"><span><b>'+esc(label)+'</b><br><span class="small mute">Forschungswerkstatt öffnen</span></span></button>').join('');
+ modal('<h2>Lehre · admin_dev</h2><p class="small">Testzugang: Wechsel zur Zauberwerkstatt im Arkanum mit einem zuständigen Lehrmeister. Die Szene wird im Spielstand gespeichert. Lehrreihenfolge, Kosten und Forschungs-EP bleiben unverändert.</p><div class="opts" data-dev-lehre-menu>'+buttons+'</div><button data-a="close">Schließen</button>');
+}
+async function devLehrePick(id){
+ if(!devLehreAllowed()||!Object.hasOwn(DEV_LEHRE,id)||!$('#modal').classList.contains('on')||!$('#mbox').querySelector('[data-dev-lehre-menu]'))return;
+ const owner=S,slot=U.slot,run=S.persist.run_id,rev=S.persist.revision;
+ if(vcSaveFork(lkey(slot))||saveGuard(lkey(slot)))return;
+ // Resume under the mentor bound to an existing study attempt.
+ const pending=Object.values(S.spellcraft?.workshop?.attempts??{}).find(t=>t.status==='open'&&t.runId===run&&t.taskId?.startsWith(id+'-')&&t.discoveryId?.startsWith('study.'));
+ const bound=pending?.discoveryId.split('.')[1],key=bound?DEV_LEHRE_MENTORS[bound]:DEV_LEHRE[id][1];
+ const mentor=key==='kraft'?(kraftOpen()&&KRAFTSCHULE?.[1]):SUBJ[key]?.[1];
+ if(!mentor){toast('Dieser Versuch benötigt seinen ursprünglichen Lehrmeister.');return}
+ devLehreOpening=true;
+ try{
+  const result=tx('admin-lehre:'+crypto.randomUUID(),{discipline:id,mentor:key},()=>{
+   npcChangeDistrict('arkanum');S.safe=false;S.veil=null;S.talk=null;S.opts=[];
+   S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[mentor];
+   if(!vcWorkshopHere()||!spellcraftStudyMentorHere())throw Error('ADMIN_LEHRE_SCENE');
+   S.log.push({who:'sys',text:'Admin-Testzugang Lehre: '+DEV_LEHRE[id][0]+' in der Zauberwerkstatt.'});
+   return {discipline:id};
+  },{rev});
+  if(result.status!=='ok'){toast('Testzugang nicht bestätigt.');return}
+  closeModal();save();render();await flush();
+  if(S!==owner||U.slot!==slot||S.persist.run_id!==run||!devManuscriptAllowed()||U.view!=='story'||vcSaveFork(lkey(slot))||saveGuard(lkey(slot)))return;
+  await spellcraftOpenResearchWorkshop(id);
+ }finally{devLehreOpening=false}
+}
+
+async function spellcraftOpenResearchWorkshop(discipline=null){
+ if(discipline!==null&&(!devIsHero()||!Object.hasOwn(DEV_LEHRE,discipline)))return;
  if(spellcraftResearchOpening||!spellcraftResearchEntryAvailable()||$('#modal').classList.contains('on'))return;
  const slot=U.slot,run=S.persist.run_id,scene=S.scene,loc=S.loc,view=U.view,owner=S;
- const current=()=>spellcraftResearchEntryAvailable()&&S===owner&&U.slot===slot&&S.persist.run_id===run&&S.loc===loc&&S.scene===scene&&U.view===view;
+ const current=()=>spellcraftResearchEntryAvailable()&&(discipline===null||devIsHero())&&S===owner&&U.slot===slot&&S.persist.run_id===run&&S.loc===loc&&S.scene===scene&&U.view===view;
  spellcraftResearchOpening=true;
  try{
   const runtime=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
-  const api=await spellcraftInstallWorkshopHost({enabled:true,mode:typeof runtime.createNativeResearchWorkshop==='function'?'native-research':'native-reference'});
+  const host=await spellcraftInstallWorkshopHost({enabled:true,mode:typeof runtime.createNativeResearchWorkshop==='function'?'native-research':'native-reference'});
+  // Only filter the existing read projection. The original host validates
+  // every start, answer, help, resource transaction and persisted result.
+  const api=discipline===null?host:Object.freeze({...host,listResearch:()=>{const v=host.listResearch();return {...v,rows:v.rows.filter(r=>r.taskId.startsWith(discipline+'-'))}}});
   const {mountWorkshopSelection}=await import(new URL('integration/spellcraft/ports/views.mjs',document.baseURI).href);
   if(!current()||$('#modal').classList.contains('on'))return;
   const initial=api.listResearch();
   if(initial.runId!==run||initial.saveRevision!==S.persist.revision)throw Error('WORKSHOP_CONTEXT');
-  modal('<h2>Forschungswerkstatt</h2><div id="vc-native-research-workshop"></div>');
+  modal('<h2>Forschungswerkstatt'+(discipline===null?'':' · '+esc(DEV_LEHRE[discipline][0]))+'</h2><div id="vc-native-research-workshop"></div>');
   const root=document.getElementById('vc-native-research-workshop'),shell=$('#modal'),box=$('#mbox');
   if(!root||!shell.classList.contains('on')||!box.contains(root))throw Error('WORKSHOP_MODAL');
   let observer,panel,disposed=false;
@@ -1151,9 +1202,9 @@ function vcFolioMount(q){
  vcFolioCleanup?.();
  const source=root.querySelector('#book[data-manuscript]'),holder=root.querySelector('.folio-holder'),stage=root.querySelector('.folio-stage'),fields=Array.from(stage.querySelectorAll('.folio-field:not(.folio-measure)')),probe=stage.querySelector('.folio-measure .folio-flow'),count=root.querySelector('[data-folio-count]'),prev=root.querySelector('[data-folio-nav="prev"]'),next=root.querySelector('[data-folio-nav="next"]');
  const skin=VC_FOLIO_SKINS[VC_FOLIO_BOOK_SKIN[q.manuscript.id]||'parchment'];
- let layout=null,index=0,step=1,signature='',frame=0,turnTimer=0,leaf=null,down=null,observer=null,dead=false,observed='';
+ let layout=null,index=0,step=1,signature='',frame=0,turnTimer=0,leaf=null,pendingTurn=null,down=null,observer=null,dead=false,observed='';
  const active=()=>!dead&&root.isConnected&&devManuscriptCurrent(q);
- const clearTurn=()=>{clearTimeout(turnTimer);turnTimer=0;leaf?.remove();leaf=null;delete stage.dataset.turning};
+ const clearTurn=()=>{clearTimeout(turnTimer);turnTimer=0;leaf?.remove();leaf=null;pendingTurn=null;delete stage.dataset.turning;delete stage.dataset.turnDirection};
  const renderPage=(field,page,n)=>{
   field.hidden=!page;field.dataset.page=page?String(n):'';
   const flow=field.querySelector('.folio-flow');flow.replaceChildren(...(page?.nodes||[]).map(x=>x.cloneNode(true)));
@@ -1175,17 +1226,41 @@ function vcFolioMount(q){
   if(newIndex===index){if(anchor)q.folioAnchor=anchor;return}
   const forward=newIndex>index;
   if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   const oldField=fields[step===2&&forward?1:0];
+   // In portrait the visible leaf is LEFT of the spine. Forward turns
+   // bring the incoming leaf from the hidden right half to that left half.
+   // Landscape turns start on the right and finish on the left; reverse
+   // turns start on the left. Both modes pivot at the actual book spine.
+   const oldField=fields[step===2&&forward?1:0],single=step===1;
    leaf=vcFolioEl('div','folio-turn-leaf');
-   leaf.dataset.direction=forward?'forward':'back';leaf.dataset.side=step===1?'single':forward?'right':'left';leaf.setAttribute('aria-hidden','true');
-   const copy=oldField.cloneNode(true);copy.removeAttribute('hidden');copy.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1});leaf.append(copy);stage.append(leaf);stage.dataset.turning='1';
-   leaf.addEventListener('animationend',clearTurn,{once:true});turnTimer=setTimeout(clearTurn,650);
+   leaf.dataset.direction=forward?'forward':'back';leaf.dataset.side=single?'single':forward?'right':'left';leaf.setAttribute('aria-hidden','true');
+   const copyField=(source)=>{const copy=source.cloneNode(true);copy.removeAttribute('hidden');copy.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1});return copy};
+   const face=(name,field)=>{const el=vcFolioEl('div','folio-turn-face '+name);el.append(field);return el};
+   if(single&&forward){
+    // Leave the old page visible underneath while the incoming page lands.
+    const incoming=copyField(fields[0]);renderPage(incoming,layout.pages[raw],raw+1);
+    incoming.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1});
+    leaf.append(face('folio-turn-front',incoming));
+   }else{
+    leaf.append(face('folio-turn-front',copyField(oldField)));
+    if(!single){
+     const reverse=copyField(fields[forward?0:1]),page=layout.pages[newIndex+(forward?0:1)];
+     renderPage(reverse,page,newIndex+(forward?1:2));reverse.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1});
+     leaf.append(face('folio-turn-reverse',reverse));
+    }
+   }
+   pendingTurn={raw,anchor};stage.append(leaf);stage.dataset.turning='1';stage.dataset.turnDirection=forward?'forward':'back';
+   const finished=()=>{if(!leaf)return;clearTurn();if(active())show(raw,anchor)};
+   leaf.addEventListener('animationend',finished,{once:true});turnTimer=setTimeout(finished,650);
+   // The outgoing leaf covers the new page. The portrait forward case is
+   // different: keep the old page underneath until the incoming leaf lands.
+   if(!(single&&forward))show(raw,anchor);
+   return;
   }
   show(raw,anchor);
  }
  function reflow(){
   if(!active()){cleanup();return}
-  clearTurn();
+  const pending=pendingTurn;clearTurn();if(pending)show(pending.raw,pending.anchor);
   root.dataset.folioLayout='1';
   // WebKit can retain the previous fixed/visual viewport for an orientation
   // change even though the layout viewport has already changed. Size the
