@@ -52,11 +52,12 @@ async function play(page,profile){
   const toc=layout.pages.filter(p=>p.kind==='toc').flatMap(p=>p.nodes.filter(n=>n.dataset.folioJump).map(n=>({id:n.dataset.folioJump,shown:Number(n.querySelector('.folio-toc-number').textContent),expected:layout.starts[n.dataset.folioJump]+1})));
   const art=getComputedStyle(stage.querySelector('.folio-paper'));
   const v=innerWidth>innerHeight?'spread':'single';
-  return {mode,expectedMode:v,pages:layout.pages.length,loss,maxOverflow,toc,mask:art.maskImage||art.webkitMaskImage,background:art.backgroundImage,visibleRight:!right.hidden,viewportFit:box.left>=0&&box.right<=innerWidth+1&&box.top>=0&&box.bottom<=innerHeight+1,fieldFit:a.left>=box.left&&a.right<=box.right&&a.top>=box.top&&a.bottom<=box.bottom,font:parseFloat(getComputedStyle(left).fontSize)};
+  return {mode,expectedMode:v,displayAspect:box.width/box.height,expectedAspect:VC_FOLIO_SKINS[VC_FOLIO_BOOK_SKIN[U.book.manuscript.id]||'parchment'].aspect/1.25/(mode==='spread'?1:2),pages:layout.pages.length,loss,maxOverflow,toc,mask:art.maskImage||art.webkitMaskImage,background:art.backgroundImage,visibleRight:!right.hidden,viewportFit:box.left>=0&&box.right<=innerWidth+1&&box.top>=0&&box.bottom<=innerHeight+1,fieldFit:a.left>=box.left&&a.right<=box.right&&a.top>=box.top&&a.bottom<=box.bottom,font:parseFloat(getComputedStyle(left).fontSize)};
  });
  A.equal(design.mode,design.expectedMode);A.ok(design.pages>12);A.deepEqual(design.loss,[]);
  A.ok(design.maxOverflow<=1,'all pages fit');A.equal(design.toc.length,12);A.ok(design.toc.every(x=>x.shown===x.expected),'actual page numbers');
  A.ok(design.viewportFit&&design.fieldFit&&design.font>=14);
+ A.ok(Math.abs(design.displayAspect-design.expectedAspect)<.015,'folio artwork 25% taller, text stays within scaled frame');
  A.match(design.background,/folio-parchment\.webp/);
  if(design.mode==='single'){A.equal(design.visibleRight,false);A.match(design.mask,/linear-gradient/)}else{A.equal(design.visibleRight,true);A.ok(!design.mask||design.mask==='none')}
  const skins=await page.evaluate(async()=>{
