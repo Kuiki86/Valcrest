@@ -1,4 +1,5 @@
-# V4.0 paired quality benchmark
+# Vergleich heute gegen neu (39 Paare)
+baseline = heutiger Laufzeit-Prompt; candidate = neue Reihenfolge plus festes Antwortschema (nur Gemini). Das Feld schema in requests.jsonl verrät die Variante: Bewertende bekommen nur die Antworten.
 Run each request independently with the same model, settings and output budget within each pair. No previous chat context. Repeat for each model tested.
 Do not reveal private-key.json to the evaluator. Collect response IDs, model/version, raw response, usage and errors; judge blind against the corresponding prompt.
 Score 0–4 each: canon continuity, mechanical correctness, option validity, narrative quality, and consequence handling. Separately flag critical errors (invented canon, forbidden state transitions, lost mandatory consequence, invalid response).

@@ -825,7 +825,7 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'dmxSpeedClear':{try{localStorage.removeItem('valcrest.dmSpeed')}catch(_){}U.dmxDev=true;modal(dmxModal());return}
  case 'dmxFaultsClear':{try{localStorage.removeItem('valcrest.dmFaults')}catch(_){}U.dmxDev=true;modal(dmxModal());return}
  case 'dmxDevToggle':{U.dmxDev=!U.dmxDev;return}
- case 'dmxV40':{U.dmxDev=true;try{localStorage.setItem('valcrest.dmV40.prompt',dmxV40On()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
+ case 'dmxNeu':{U.dmxDev=true;try{localStorage.setItem('valcrest.dmNeu',dmxNeuOn()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
  case 'dmxV22':{try{localStorage.setItem('valcrest.dmV22.prompt',dmxV22On()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
  case 'dmxUsageReset':if(dmUsage&&confirm('Alle lokal erfassten Tokenmessdaten zurücksetzen? Spielstand und API-Keys bleiben erhalten.')){dmUsage.reset();modal(dmxModal())}return;
  case 'dmxProv':U.dmxProv=DMXP[ds.v]?ds.v:'claude';U.dmxMsg='';modal(dmxModal());return;

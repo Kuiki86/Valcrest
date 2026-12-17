@@ -70,6 +70,6 @@ const call=dmxCallAlt,fresh=f=>(...x)=>{ctx.U.dmxRest={};return f(...x)},alt=fre
  const Q='You exceeded your current quota, please check your plan and billing details.',G={status:'RESOURCE_EXHAUSTED'};
  assert.equal(ec.f(429,Q,G).code,'rate_limited');assert.equal(ec.f(429,Q,{...G,details:[{violations:[{quotaId:'GenerateRequestsPerDayPerProjectPerModel-FreeTier'}]}]}).day,1);
  assert.equal(ec.f(429,Q,{code:'insufficient_quota'}).code,'billing');assert.equal(ec.f(429,'Your prepayment credits are depleted.',G).code,'billing');
- assert.ok(src.includes('send:(prompt,o)=>dmxOnce(c,model,prompt,o,fx)'));
+ assert.ok(src.includes('send:(prompt,o)=>dmxBenchSend(c,model,prompt,o,fx,()=>b.stop)'));
  console.log('dm-ersatzmodell: Auswahl, Ersatz bei Stocken/Überlastung, keine Ersatzversuche bei harten Fehlern');
 })().catch(e=>{console.error(e);process.exit(1)});
