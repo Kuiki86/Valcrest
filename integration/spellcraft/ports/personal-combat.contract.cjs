@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward','spellcraftSummonAct','spellcraftSummonCommand','spellcraftSummonTick','spellcraftWebTurn','spellcraftSummonOriginal','spellcraftSummonOptions','spellcraftSummonTarget','spellcraftSummonHit'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -578,4 +578,38 @@ test('Konstrukte: duration ends them; Bannklinge; inactive in a Nullzone',()=>{
  const {g,c}=constructSetup('010','construct');adjacent(g,c,c.en[0]);g.spellcraftPersonalCast('K');for(let i=0;i<3;i++)g.spellcraftConstructTick(c);A.equal(c.scConstruct,undefined);
  const d=constructSetup('pair:004:010','constructFusion');adjacent(d.g,d.c,d.c.en[0]);d.c.en[0].shield=8;d.g.spellcraftPersonalCast('K');roll(d.g,1);d.g.spellcraftConstructAct(d.c);A.equal(d.c.en[0].shield,0,'Bannklinge dispels the shield');
  g.spellcraftPersonalCast('K');c.scNull={radius:1,remaining:3,rank:1};const hp=c.en[0].hp;g.spellcraftConstructAct(c);A.equal(c.en[0].hp,hp,'no action in a Nullzone');
+});
+
+// Decision 77: Wesenbeschwörung.
+const summonE=require('../valcrest_spellcraft_work/summon_engine'),summonScale=require('../valcrest_spellcraft_work/summon_scaling');
+function summonSetup(rank,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
+ s.spellcraft={revision:0,personal:{B:{...coreEntry('G-026','summon'),rank}}};hero.mana=80;hero.coreXp={};for(const e of c.en){e.hp=e.max=300;e.atk=-99;e.ranged=false}c.target=c.en[0].id;return {g,c,s,hero}}
+test('Wesenbeschwörung: animals by rank, values from the enemy formula at hero level scaled 60-100 %, bear elite, one field next to the hero',()=>{
+ const {g,c,hero}=summonSetup(2);const S2=g.window.ValcrestSpellcraftCombat.summon;
+ A.deepEqual(Object.keys(S2.profiles),Object.keys(summonE.profiles));A.deepEqual([...S2.pct],[1,2,3,4,5].map(summonScale.pct));
+ A.deepEqual([...g.spellcraftSummonOptions({rank:2})],['rat','wolf']);A.deepEqual([...g.spellcraftSummonOptions({rank:4})],['rat','wolf','spider','bear']);
+ const L=hero.level,w=g.spellcraftSummonOriginal('wolf'),b=g.spellcraftSummonOriginal('bear');A.equal(w.hp,6+L*3);A.equal(b.hp,Math.round((6+L*3)*1.6));A.equal(b.dice[1],8);
+ A.equal(g.spellcraftPersonalCast('B','wolf'),true);A.equal(hero.mana,80-sc.inspect('G-026').mana);const k=c.scSummon,u=k.units[0],[hx,hy]=c.g.h;
+ A.equal(k.profile,'wolf');A.equal(k.pct,70);A.equal(u.max,Math.round(w.hp*.7));A.equal(u.movement,Math.round(5*.7));A.equal(k.remaining,4);A.equal(Math.max(Math.abs(u.x-hx),Math.abs(u.y-hy)),1);
+ A.equal(g.spellcraftPersonalCast('B','bear'),false,'concentration: one summoning');A.match(g.gMk(u.x,u.y),/t-construct/);
+});
+test('Wesenbeschwörung: acts automatically (attack), commands change behaviour and cost the action; enemies attack it like the hand; ends by duration',()=>{
+ const {g,c}=summonSetup(1,[{name:'Wache',level:1,tier:'normal'}]),[e]=c.en;g.spellcraftPersonalCast('B','rat');const u=c.scSummon.units[0];
+ const [hx,hy]=c.g.h;for(const [x,y] of [[hx+3,hy],[hx-3,hy],[hx,hy+3],[hx,hy-3]])if(g.inG(x,y)&&g.gFree(x,y)){e.x=x;e.y=y;break}
+ roll(g,20);const hp=e.hp;g.spellcraftSummonAct(c);A.ok(Math.max(Math.abs(u.x-e.x),Math.abs(u.y-e.y))<=1,'moves to the target');A.ok(e.hp<hp,'bites');
+ A.equal(g.spellcraftSummonCommand('follow'),true);A.equal(g.spellcraftSummonCommand('follow'),false);const p=[u.x,u.y],hp2=e.hp;g.spellcraftSummonAct(c);A.equal(e.hp,hp2,'follow: no attack');
+ A.equal(g.spellcraftSummonCommand('hold'),true);
+ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])if(g.inG(e.x+dx,e.y+dy)&&g.gFree(e.x+dx,e.y+dy)&&g.dHero({x:e.x+dx,y:e.y+dy})>=1){u.x=e.x+dx;u.y=e.y+dy;break}e.scWeb=true;A.equal(g.spellcraftSummonTarget(e),u,'a webbed enemy next to the animal attacks it');e.atk=99;e.dmg=[1,4];e.db=50;roll(g,10);g.spellcraftSummonHit(c,e,u,10);A.equal(c.scSummon,undefined,'the animal falls');
+ g.spellcraftPersonalCast('B','rat');for(let i=0;i<3;i++)g.spellcraftSummonTick(c);A.equal(c.scSummon,undefined);
+});
+test('Wesenbeschwörung abilities: rank III poison / howl, rank IV disease, rabies, web, bear knock-down and frenzy',()=>{
+ const bite=(rank,profile,tier='normal')=>{const x=summonSetup(rank,[{name:'Wache',level:1,tier}]);adjacent(x.g,x.c,x.c.en[0]);x.g.spellcraftPersonalCast('B',profile);
+  const k=x.c.scSummon,u=k.units[0];for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const [ex,ey]=[x.c.en[0].x,x.c.en[0].y];if(x.g.inG(ex+dx,ey+dy)&&x.g.gFree(ex+dx,ey+dy)){u.x=ex+dx;u.y=ey+dy;break}}roll(x.g,1);x.c.en[0].ac=-99;roll(x.g,2);x.g.spellcraftSummonAct(x.c);return x};
+ A.ok(!bite(2,'rat').c.en[0].cond.poisoned,'no poison below III');A.ok(bite(3,'rat').c.en[0].cond.poisoned>0);
+ const w3=summonSetup(3);w3.g.spellcraftPersonalCast('B','wolf');const w2=summonSetup(2);w2.g.spellcraftPersonalCast('B','wolf');A.equal(w3.c.scSummon.units[0].atk-Math.round(w3.c.scSummon.original.atk*.8),2,'howl +2');A.equal(w2.c.scSummon.units[0].atk,Math.round(w2.c.scSummon.original.atk*.7));
+ const r4=bite(4,'rat');A.ok(r4.c.en[0].cond.slowed>0&&r4.c.en[0].cond.poisoned>0);
+ const wf=bite(4,'wolf');A.ok(wf.c.en[0].cond.bleeding>0&&wf.c.en[0].cond.slowed>0,'rabies');
+ const sp=bite(4,'spider');A.equal(sp.c.en[0].scWeb,true);A.equal(sp.g.gMoveEnemyToward(sp.c.en[0],6),0);A.equal(sp.c.scSummon.webUsed,true);
+ roll(sp.g,20);sp.g.spellcraftWebTurn(sp.c.en[0]);A.equal(sp.c.en[0].scWeb,undefined,'breaks free');
+ const bb=bite(4,'bear');A.ok(bb.c.en[0].cond.stunned>0,'knock-down (bear only from rank IV)');A.equal(bb.c.scSummon.frenzy,1,'frenzy: two bites this round, one round left');A.equal(bite(3,'bear').c.scSummon.profile,'spider','no bear below IV');A.equal(bite(4,'spider','boss').c.en[0].scWeb,undefined,'bosses are not webbed');
 });
