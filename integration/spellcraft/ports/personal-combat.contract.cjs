@@ -516,3 +516,23 @@ test('Sphärenkonter: an element ranged hit is turned back on the attacker; mele
  {const {g,c,hero}=reactSetup(reactionE.REDIRECT,1,[{name:'Glut',level:1,tier:'normal',element:'feuer'}]),e=c.en[0];adjacent(g,c,e);e.ranged=false;g.spellcraftPersonalCast('R');
   roll(g,20);const hp=hero.hp;g.enemyTurn();A.ok(hero.hp<hp,'melee element attack not redirected');A.ok(c.scReaction);}
 });
+// Decision 75: Seuchenfluch.
+const infectionE=require('../valcrest_spellcraft_work/infection_engine');
+function plagueSetup(xp=0,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
+ s.spellcraft={revision:0,personal:{P:coreEntry('003','infection')}};hero.mana=40;hero.coreXp={'003':xp};for(const e of c.en){e.hp=e.max=200;e.atk=-99;e.ranged=false}c.target=c.en[0].id;return {g,c,s,hero}}
+test('Seuchenfluch: engine table; touch only; resistance with level + constitution by tier against 10 + rank + INT; undead immune',()=>{
+ const {g,c,hero}=plagueSetup(0,[{name:'Wache',level:3,tier:'normal'},{name:'Hüter',level:3,tier:'elite'}]),[e,el]=c.en;
+ A.deepEqual([...g.window.ValcrestSpellcraftCombat.infection.rules].map(x=>({...x,initial:[...x.initial],periodic:[...x.periodic]})),[1,2,3,4,5].map(r=>infectionE.rules(r)));
+ e.x=-9;e.y=-9;const [hx,hy]=c.g.h;let far=null;for(let d=2;d<5&&!far;d++)for(const [x,y] of [[hx+d,hy],[hx-d,hy],[hx,hy-d]])if(!far&&g.inG(x,y)&&g.gFree(x,y))far=[x,y];e.x=far[0];e.y=far[1];
+ A.equal(g.spellcraftPersonalCast('P'),false,'touch only');A.equal(hero.mana,40);
+ adjacent(g,c,e);const dc=10+1+Math.floor((g.rc11EffectiveStat(hero,'INT')-10)/2);roll(g,dc-e.L);A.equal(g.spellcraftPersonalCast('P'),true);A.equal(e.scPlague,undefined,'resisted at the DC');A.equal(hero.mana,40-sc.inspect('003').mana);
+ c.target=el.id;adjacent(g,c,el);roll(g,dc-el.L-2);g.spellcraftPersonalCast('P');A.equal(el.scPlague,undefined,'elite +2 constitution');
+ roll(g,1);g.spellcraftPersonalCast('P');A.deepEqual({r:el.scPlague.rank,n:el.scPlague.remaining,s:el.scPlague.secondary},{r:1,n:5,s:false});A.ok(el.hp<200,'initial shadow damage');
+ const {g:g2,c:c2}=plagueSetup(0,[{name:'Ghul',level:1,tier:'normal'}]);const u=c2.en[0];u.undead=true;adjacent(g2,c2,u);roll(g2,1);A.equal(g2.spellcraftPersonalCast('P'),true);A.equal(u.scPlague,undefined,'undead immune');
+});
+test('Seuchenfluch: periodic damage at the carrier turn, spreads to touching enemies only (half), ends after its rounds',()=>{
+ const {g,c,hero}=plagueSetup(0,[{name:'Träger',level:1,tier:'normal'},{name:'Nachbar',level:1,tier:'normal'}]),[a,b]=c.en;adjacent(g,c,a);
+ roll(g,1);g.spellcraftPersonalCast('P');const hpA=a.hp,hpHero=hero.hp;b.x=a.x;b.y=a.y+1<5?a.y+1:a.y-1;if(!g.gFree(b.x,b.y)){b.x=a.x+1<5?a.x+1:a.x-1;b.y=a.y}
+ c.round++;roll(g,1);g.enemyTurn();A.ok(a.hp<hpA,'periodic damage');A.ok(b.scPlague?.secondary,'spread to the touching enemy');A.equal(b.scPlague.remaining,Math.ceil(5/2));A.equal(hero.hp,hpHero,'the hero is never infected');
+ A.equal(a.scPlague.remaining,4);for(let i=0;i<4;i++){c.round++;g.enemyTurn()}A.equal(a.scPlague,undefined);
+});
