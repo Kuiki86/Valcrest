@@ -46,7 +46,7 @@ async function play(page,profile){
   const loss=Array.from(expected).filter(([k,v])=>actual.get(k)!==v).map(([k])=>k);
   const toc=layout.pages.filter(p=>p.kind==='toc').flatMap(p=>p.nodes.filter(n=>n.dataset.folioJump).map(n=>({id:n.dataset.folioJump,shown:Number(n.querySelector('.folio-toc-number').textContent),expected:layout.starts[n.dataset.folioJump]+1})));
   const art=getComputedStyle(stage.querySelector('.folio-paper'));
-  const v=window.innerWidth>window.innerHeight?'spread':'single';
+  const v=root.clientWidth>root.clientHeight?'spread':'single';
   return {mode,expectedMode:v,pages:layout.pages.length,loss,maxOverflow,toc,mask:art.maskImage||art.webkitMaskImage,background:art.backgroundImage,visibleRight:!right.hidden,viewportFit:box.left>=0&&box.right<=innerWidth+1&&box.top>=0&&box.bottom<=innerHeight+1,fieldFit:a.left>=box.left&&a.right<=box.right&&a.top>=box.top&&a.bottom<=box.bottom,font:parseFloat(getComputedStyle(left).fontSize)};
  });
  A.equal(design.mode,design.expectedMode);A.ok(design.pages>12);A.deepEqual(design.loss,[]);
@@ -83,11 +83,12 @@ async function play(page,profile){
  // Rotation preserves a semantic character range, not a fragile page number.
  const initial=page.viewportSize(),rotated={width:initial.height,height:initial.width};
  await page.setViewportSize(rotated);
- await page.waitForFunction(mode=>document.querySelector('.folio-stage')?.dataset.mode===mode&&document.querySelector('[data-folio-reader]')?.dataset.folioReady==='1',design.mode==='single'?'spread':'single',{timeout:45000});
+ try{await page.waitForFunction(mode=>{const r=document.querySelector('[data-folio-reader]');return r?.querySelector('.folio-stage')?.dataset.mode===mode&&r.dataset.folioReady==='1'&&r.dataset.folioSize===r.clientWidth+'x'+r.clientHeight},design.mode==='single'?'spread':'single',{timeout:45000})}
+ catch(e){console.error('Rotation diagnostic',await page.evaluate(()=>{const r=document.querySelector('[data-folio-reader]'),s=r?.querySelector('.folio-stage');return {window:[innerWidth,innerHeight],visual:[visualViewport?.width,visualViewport?.height],reader:[r?.clientWidth,r?.clientHeight],holder:[r?.querySelector('.folio-holder')?.clientWidth,r?.querySelector('.folio-holder')?.clientHeight],mode:s?.dataset.mode,layout:r?.dataset.folioLayout,size:r?.dataset.folioSize,ready:r?.dataset.folioReady}}));throw e}
  A.deepEqual(await page.evaluate(()=>U.book.folioAnchor),anchor);
  A.ok(await page.evaluate(()=>{const r=document.querySelector('[data-folio-reader]'),layout=r.__folioLayout,i=Number(r.dataset.folioIndex),a=U.book.folioAnchor,n=r.querySelector('.folio-stage').dataset.mode==='spread'?2:1;return layout.pages.slice(i,i+n).some(p=>p.id===a.id&&p.ranges.some(x=>x.block===a.block&&x.start<=a.offset&&a.offset<x.end))}));
  await page.setViewportSize(initial);
- await page.waitForFunction(mode=>document.querySelector('.folio-stage')?.dataset.mode===mode&&document.querySelector('[data-folio-reader]')?.dataset.folioReady==='1',design.mode,{timeout:45000});
+ await page.waitForFunction(mode=>{const r=document.querySelector('[data-folio-reader]');return r?.querySelector('.folio-stage')?.dataset.mode===mode&&r.dataset.folioReady==='1'&&r.dataset.folioSize===r.clientWidth+'x'+r.clientHeight},design.mode,{timeout:45000});
  A.deepEqual(await page.evaluate(()=>U.book.folioAnchor),anchor);
  console.log('PASS folio geometry, exact text, swipe, animation, contents and rotation',tag,JSON.stringify(design));
  A.deepEqual(await state(),before,'reading and navigation are neutral');
@@ -120,7 +121,7 @@ async function play(page,profile){
   try{
    const ctx=await b.newContext({...profile,viewport,serviceWorkers:'block'});
    await ctx.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
-   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
+   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(/Folio layout fallback/.test(m.text()))console.error(m.text())});
    // Actual pinned older main source creates the save; no invented schema.
    await ready(page,root+'legacy/index.html');await seed(page,'admin_dev');
    await ready(page,root+'index.html');await page.locator('[data-a="continue"][data-n="1"]').first().click();

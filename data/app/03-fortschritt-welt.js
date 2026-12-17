@@ -1135,7 +1135,7 @@ function vcFolioMount(q){
  vcFolioCleanup?.();
  const source=root.querySelector('#book[data-manuscript]'),holder=root.querySelector('.folio-holder'),stage=root.querySelector('.folio-stage'),fields=Array.from(stage.querySelectorAll('.folio-field:not(.folio-measure)')),probe=stage.querySelector('.folio-measure .folio-flow'),count=root.querySelector('[data-folio-count]'),prev=root.querySelector('[data-folio-nav="prev"]'),next=root.querySelector('[data-folio-nav="next"]');
  const skin=VC_FOLIO_SKINS[VC_FOLIO_BOOK_SKIN[q.manuscript.id]||'parchment'];
- let layout=null,index=0,step=1,signature='',frame=0,turnTimer=0,leaf=null,down=null,observer=null,dead=false;
+ let layout=null,index=0,step=1,signature='',frame=0,turnTimer=0,leaf=null,down=null,observer=null,dead=false,observed='';
  const active=()=>!dead&&root.isConnected&&devManuscriptCurrent(q);
  const clearTurn=()=>{clearTimeout(turnTimer);turnTimer=0;leaf?.remove();leaf=null;delete stage.dataset.turning};
  const renderPage=(field,page,n)=>{
@@ -1171,7 +1171,8 @@ function vcFolioMount(q){
   if(!active()){cleanup();return}
   clearTurn();
   root.dataset.folioLayout='1';
-  const landscape=innerWidth>innerHeight;
+  // Measure the actual fixed reader box, not the potentially stale mobile layout viewport.
+  const landscape=root.clientWidth>root.clientHeight;
   step=landscape?2:1;
   stage.dataset.mode=landscape?'spread':'single';
   const ratio=skin.aspect/(landscape?1:2),width=Math.floor(Math.min(holder.clientWidth,holder.clientHeight*ratio)),height=Math.floor(width/ratio);
@@ -1191,11 +1192,11 @@ function vcFolioMount(q){
   try{
    layout=vcFolioPaginate(source,q.manuscript,probe);signature=sig;
    // Only the transient view owns these measured nodes, never S or its save.
-   root.__folioLayout=layout;root.dataset.folioReady='1';show(vcFolioAnchorIndex(layout,previous),previous);
+   root.__folioLayout=layout;root.dataset.folioReady='1';root.dataset.folioSize=root.clientWidth+'x'+root.clientHeight;show(vcFolioAnchorIndex(layout,previous),previous);
   }catch(e){layout=null;signature='';delete root.dataset.folioLayout;delete root.dataset.folioReady;console.warn('Folio layout fallback',String(e))}
  }
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(reflow)}
- function cleanup(){dead=true;cancelAnimationFrame(frame);clearTurn();observer?.disconnect();window.removeEventListener('resize',schedule);if(vcFolioCleanup===cleanup)vcFolioCleanup=null}
+ function cleanup(){dead=true;cancelAnimationFrame(frame);clearTurn();observer?.disconnect();window.removeEventListener('resize',schedule);window.removeEventListener('orientationchange',schedule);window.visualViewport?.removeEventListener('resize',schedule);if(vcFolioCleanup===cleanup)vcFolioCleanup=null}
  vcFolioCleanup=cleanup;
  root.addEventListener('click',e=>{
   if(!active()||!layout)return;
@@ -1209,7 +1210,8 @@ function vcFolioMount(q){
  stage.addEventListener('pointerdown',e=>{if(!active()||leaf||e.button!==0||e.target.closest('button,a'))return;down={id:e.pointerId,x:e.clientX,y:e.clientY};try{stage.setPointerCapture(e.pointerId)}catch(_){}});
  stage.addEventListener('pointercancel',()=>{down=null});
  stage.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;if(Math.abs(dx)>=35&&Math.abs(dx)>Math.abs(dy)*1.25)turn(index+(dx<0?step:-step))});
- window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('resize',schedule,{passive:true});window.addEventListener('orientationchange',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+ observer=typeof ResizeObserver==='function'?new ResizeObserver(()=>{if(!active()){cleanup();return}if(!root.dataset.folioLayout)return;const now=root.clientWidth+'x'+root.clientHeight;if(now!==observed){observed=now;if(now!==root.dataset.folioSize)schedule()}}):null;observer?.observe(root);
  reflow();
 }
 
