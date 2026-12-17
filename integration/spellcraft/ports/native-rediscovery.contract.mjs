@@ -214,3 +214,16 @@ test('decision 72: Zeitriss + Zeitschleife yield Zeitstasis (stasis family)',asy
  await host.execute(cmd(s,'rediscover','D-z'));
  A.equal(s.spellcraft.personal['D-z'].family,'stasis');A.equal(s.spellcraft.personal['D-z'].effectId,'pair:zeitriss:zeitschleife');
 });
+
+test('decision 73: Arkane Nullzone + Arkane Analyse from the lessons yield Gezielter Bann',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.geist[1]];s.hero.cores=[];
+ s.spellcraft.personal={'lesson-004':{schemaVersion:1,source:'lesson',experimental:false,effectId:'004',name:'Arkane Nullzone',family:'nullzone',rank:1},'lesson-ERK-01':{schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-01',name:'Arkane Analyse',family:'analysis',rank:1}};
+ await host.execute(cmd(s,'create','D-b',{draft:{kind:'fusion',title:'Bannblick',intent:'Einen Zauber gezielt lösen.'}}));
+ await answerAll(s,host,'D-b',{primarySchoolId:'school:bann',coreRoles:'cores:004.ERK-01'});
+ await host.execute(cmd(s,'classify','D-b'));await host.execute(cmd(s,'startResearch','D-b'));
+ await researchAll(s,workshop,'D-b');await host.execute(cmd(s,'researchComplete','D-b'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:004:ERK-01').name});
+ await host.execute(cmd(s,'rediscover','D-b'));
+ A.equal(s.spellcraft.personal['D-b'].family,'bann');
+});

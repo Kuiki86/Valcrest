@@ -939,3 +939,14 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - **Selbst festgelegt (Zuordnung):** Als magische Zustände laufen Verflucht, Markiert, Verängstigt und Wahnsinn weiter; alle anderen pausieren.
 - Außerhalb des Kampfes erzählerisch wie Entscheidung 69.
 - Tests: `personal-combat.contract.cjs` (Tabelle gegen die Engine, Elite/Kontrollschutz, Widerstand an der SG-Grenze, Kosten, ausgesetzte Züge, kein Schaden, pausierter Brand, Dauer Rang III, einmal pro Kampf), `native-rediscovery.contract.mjs` (Zeitriss + Zeitschleife → Zeitstasis), `story-spells.contract.cjs`, Browsertest.
+
+## 73 · Spellcraft-Familie 9: Arkane Nullzone und Gezielter Bann (17.12.2026, gemeinsam mit dem Autor geklärt, ab 06:40)
+
+- **Zugang (Autor):** Die Engine verlangt für die Nullzone (004) Arkanschild V und Charakterstufe 10; da native Kerne bei Rang IV enden, genügt Arkanschild IV, dazu Stufe 10. Unterricht in Bannmagie, Laden wie Entscheidung 62, Rang durch Anwenden. Gezielter Bann (004 + Arkane Analyse) über Discovery.
+- **Nullzone aus der Engine:** Quadrat mit Radius 1 (Rang IV: 2) um den Helden, ab Rang III wahlweise ortsfest; 3 Runden (ab Rang II: 4); 8 Mana; solange sie besteht, kann der Held nicht zaubern; Illusionen in ihr ruhen; eine Zeitstasis in ihr endet bzw. kann dort nicht entstehen.
+- **Nullzone vom Autor:** Gegner in der Zone wirken keine Zauber (Heilen, Beschwören), nutzen keine Spezialfähigkeiten, greifen körperlich an; ihre Schleier und Schilde ruhen dort.
+- **Gezielter Bann aus der Engine:** ein magischer Effekt in Rang+2 Feldern, Stärke höchstens Rang+1.
+- **Gezielter Bann vom Autor:** gegen Gegner-Schleier, magische Gegnerschilde, Gegner-Verstärkungen und eigene magische Zustände (ohne Wurf); dazu Siegel, Runen und magische Fallen. Widerstand W20 + Stufe gegen 10 + Rang + INT-Mod.
+- **Selbst festgelegt:** Stärke eines Schilds = Gegnerstufe (gewöhnlich 1, Elite 3, Boss 5); Stärke eines Schleiers = seine Stufe; magische Zustände wie Entscheidung 72 (Verflucht, Markiert, Verängstigt, Wahnsinn). Verstärkungen tragen Gegner im Spiel derzeit nicht; der Bann greift, sobald es welche gibt. Siegel, Runen und magische Fallen kommen nur in der Geschichte vor: über „Zauber wirken“ mit Wurf des Spiels (Heldenstufe) und DM-Erzählung; nur gewöhnliche Schutz-, Schließ- und Fallenzauber bis Stärke Rang+1, Siegel der Haupthandlung immun, Spoiler-Grenze.
+- Nullzone außerhalb des Kampfes erzählerisch (Entscheidung 69).
+- Tests: `personal-combat.contract.cjs` (Nullzone: Größe, Dauer, Zauberverbot, Gegnerzauber erstickt, körperlicher Angriff, Schild ruht, Rang IV ortsfest, Stase endet; Bann: Stärkegrenzen, eigene Zustände ohne Wurf, Widerstand an der SG-Grenze), `lesson-order.contract.cjs`, `story-spells.contract.cjs`, `native-rediscovery.contract.mjs`, Browsertest.
