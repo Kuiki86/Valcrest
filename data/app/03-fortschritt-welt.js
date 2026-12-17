@@ -1199,7 +1199,9 @@ function vcFolioMount(q){
   root.style.right='auto';root.style.bottom='auto';
   step=landscape?2:1;
   stage.dataset.mode=landscape?'spread':'single';
-  const ratio=skin.aspect/(landscape?1:2),width=Math.floor(Math.min(holder.clientWidth,holder.clientHeight*ratio)),height=Math.floor(width/ratio);
+  // Display the original artwork 25% taller at a given width. Safe rectangles
+  // remain fractional, so the text grows with the frame. Fit the viewport.
+  const ratio=skin.aspect/1.25/(landscape?1:2),width=Math.floor(Math.min(holder.clientWidth,holder.clientHeight*ratio)),height=Math.floor(width/ratio);
   const sig=[landscape,width,height].join(':');
   if(sig===signature&&layout){root.dataset.folioSize=root.clientWidth+'x'+root.clientHeight;return}
   if(width<190||height<150){delete root.dataset.folioLayout;delete root.dataset.folioReady;root.style.cssText='';layout=null;signature='';return}
