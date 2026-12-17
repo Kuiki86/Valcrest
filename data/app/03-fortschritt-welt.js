@@ -120,19 +120,70 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
  return Object.freeze({dispose});
 }
 let spellcraftResearchOpening=false;
-async function spellcraftOpenResearchWorkshop(){
+// Admin test shortcut, not an alternative research host or grant path.
+// Decision 46 approved mentors (use existing native names and workshop).
+const DEV_LEHRE=Object.freeze({
+ ARC:Object.freeze(['Arcana','bann']),MEC:Object.freeze(['Mechanica','bann']),
+ ELE:Object.freeze(['Electrica','elementar']),OPT:Object.freeze(['Optica','geist']),
+ ALC:Object.freeze(['Alchemica','bann']),THE:Object.freeze(['Thermica','elementar']),
+ MAT:Object.freeze(['Materia','bann']),VIT:Object.freeze(['Vitalis','natur'])
+});
+const DEV_LEHRE_MENTORS=Object.freeze({
+ 'npc_magister-corvin-hale':'bann','npc_magistra-ilvane-sorrel':'elementar',
+ 'npc_meisterin-liora-vane':'geist','npc_alt-druide-hesper-moos':'natur',
+ 'npc_magister-varek-dunmoor':'verboten','npc_mutter-wispel':'kraft'
+});
+let devLehreOpening=false;
+function devLehreAllowed(){
+ return devManuscriptAllowed()&&U.view==='story'&&!S.flags?.hauswahl&&!U.hausWahl&&!S.heist?.on&&!spellcraftResearchOpening&&!devLehreOpening;
+}
+function devLehreMenu(){
+ if(!devLehreAllowed()||$('#modal').classList.contains('on'))return;
+ const buttons=Object.entries(DEV_LEHRE).map(([id,[label]])=>'<button class="opt" data-a="devLehrePick" data-v="'+id+'"><span><b>'+esc(label)+'</b><br><span class="small mute">Forschungswerkstatt öffnen</span></span></button>').join('');
+ modal('<h2>Lehre · admin_dev</h2><p class="small">Testzugang: Wechsel zur Zauberwerkstatt im Arkanum mit einem zuständigen Lehrmeister. Die Szene wird im Spielstand gespeichert. Lehrreihenfolge, Kosten und Forschungs-EP bleiben unverändert.</p><div class="opts" data-dev-lehre-menu>'+buttons+'</div><button data-a="close">Schließen</button>');
+}
+async function devLehrePick(id){
+ if(!devLehreAllowed()||!Object.hasOwn(DEV_LEHRE,id)||!$('#modal').classList.contains('on')||!$('#mbox').querySelector('[data-dev-lehre-menu]'))return;
+ const owner=S,slot=U.slot,run=S.persist.run_id,rev=S.persist.revision;
+ if(vcSaveFork(lkey(slot))||saveGuard(lkey(slot)))return;
+ // Resume under the mentor bound to an existing study attempt.
+ const pending=Object.values(S.spellcraft?.workshop?.attempts??{}).find(t=>t.status==='open'&&t.runId===run&&t.taskId?.startsWith(id+'-')&&t.discoveryId?.startsWith('study.'));
+ const bound=pending?.discoveryId.split('.')[1],key=bound?DEV_LEHRE_MENTORS[bound]:DEV_LEHRE[id][1];
+ const mentor=key==='kraft'?(kraftOpen()&&KRAFTSCHULE?.[1]):SUBJ[key]?.[1];
+ if(!mentor){toast('Dieser Versuch benötigt seinen ursprünglichen Lehrmeister.');return}
+ devLehreOpening=true;
+ try{
+  const result=tx('admin-lehre:'+crypto.randomUUID(),{discipline:id,mentor:key},()=>{
+   npcChangeDistrict('arkanum');S.safe=false;S.veil=null;S.talk=null;S.opts=[];
+   S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[mentor];
+   if(!vcWorkshopHere()||!spellcraftStudyMentorHere())throw Error('ADMIN_LEHRE_SCENE');
+   S.log.push({who:'sys',text:'Admin-Testzugang Lehre: '+DEV_LEHRE[id][0]+' in der Zauberwerkstatt.'});
+   return {discipline:id};
+  },{rev});
+  if(result.status!=='ok'){toast('Testzugang nicht bestätigt.');return}
+  closeModal();save();render();await flush();
+  if(S!==owner||U.slot!==slot||S.persist.run_id!==run||!devManuscriptAllowed()||U.view!=='story'||vcSaveFork(lkey(slot))||saveGuard(lkey(slot)))return;
+  await spellcraftOpenResearchWorkshop(id);
+ }finally{devLehreOpening=false}
+}
+
+async function spellcraftOpenResearchWorkshop(discipline=null){
+ if(discipline!==null&&(!devIsHero()||!Object.hasOwn(DEV_LEHRE,discipline)))return;
  if(spellcraftResearchOpening||!spellcraftResearchEntryAvailable()||$('#modal').classList.contains('on'))return;
  const slot=U.slot,run=S.persist.run_id,scene=S.scene,loc=S.loc,view=U.view,owner=S;
- const current=()=>spellcraftResearchEntryAvailable()&&S===owner&&U.slot===slot&&S.persist.run_id===run&&S.loc===loc&&S.scene===scene&&U.view===view;
+ const current=()=>spellcraftResearchEntryAvailable()&&(discipline===null||devIsHero())&&S===owner&&U.slot===slot&&S.persist.run_id===run&&S.loc===loc&&S.scene===scene&&U.view===view;
  spellcraftResearchOpening=true;
  try{
   const runtime=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
-  const api=await spellcraftInstallWorkshopHost({enabled:true,mode:typeof runtime.createNativeResearchWorkshop==='function'?'native-research':'native-reference'});
+  const host=await spellcraftInstallWorkshopHost({enabled:true,mode:typeof runtime.createNativeResearchWorkshop==='function'?'native-research':'native-reference'});
+  // Only filter the existing read projection. The original host validates
+  // every start, answer, help, resource transaction and persisted result.
+  const api=discipline===null?host:Object.freeze({...host,listResearch:()=>{const v=host.listResearch();return {...v,rows:v.rows.filter(r=>r.taskId.startsWith(discipline+'-'))}}});
   const {mountWorkshopSelection}=await import(new URL('integration/spellcraft/ports/views.mjs',document.baseURI).href);
   if(!current()||$('#modal').classList.contains('on'))return;
   const initial=api.listResearch();
   if(initial.runId!==run||initial.saveRevision!==S.persist.revision)throw Error('WORKSHOP_CONTEXT');
-  modal('<h2>Forschungswerkstatt</h2><div id="vc-native-research-workshop"></div>');
+  modal('<h2>Forschungswerkstatt'+(discipline===null?'':' · '+esc(DEV_LEHRE[discipline][0]))+'</h2><div id="vc-native-research-workshop"></div>');
   const root=document.getElementById('vc-native-research-workshop'),shell=$('#modal'),box=$('#mbox');
   if(!root||!shell.classList.contains('on')||!box.contains(root))throw Error('WORKSHOP_MODAL');
   let observer,panel,disposed=false;

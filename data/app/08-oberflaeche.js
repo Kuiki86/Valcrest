@@ -782,6 +782,8 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'fskRun':fskRun();return;
  case 'devBordell':devBordell();return;
  case 'devPruegel':devPruegel();return;
+ case 'devLehre':devLehreMenu();return;
+ case 'devLehrePick':void devLehrePick(ds.v);return;
  case 'devManuscript':void devOpenManuscript();return;
  case 'devManuscriptChapter':devManuscriptChapter(ds.v);return;
  case 'devManuscriptFinish':devManuscriptFinish();return;

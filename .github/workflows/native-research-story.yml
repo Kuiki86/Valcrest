@@ -7,6 +7,7 @@ on:
       - 'integration/discovery/**'
       - 'integration/arcane-research/**'
       - 'tests/native-research-story-browser.cjs'
+      - 'tests/admin-research-browser.cjs'
       - '.github/workflows/native-research-story.yml'
       - '.github/workflows/pages-release.yml'
 permissions:
@@ -50,6 +51,7 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           node tests/native-research-story-browser.cjs
+          node tests/admin-research-browser.cjs
 
   minigames:
     runs-on: ubuntu-24.04
