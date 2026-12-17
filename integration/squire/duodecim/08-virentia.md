@@ -64,6 +64,18 @@ Im Liber Misericordiae kann der Lernende verschiedene Formen der Hilfe vergleich
 4. Welche Aufgaben können gemeinsam besser erfüllt werden als durch einen einzelnen Helfer?
 5. Wie lassen sich Virentias Fürsorge und Morthalions Anerkennung der Endlichkeit miteinander verbinden?
 
+## Vertiefung: Drei Formen einer guten Unterstützung
+
+Eine Lehrstätte bietet eine zusätzliche Übungsstunde an. Drei Lernende bitten um Hilfe. Der erste hat die Erklärung einer Aufgabe noch nicht verstanden. Die zweite kennt den Lösungsweg, benötigt aber eine andere Anordnung des Arbeitsplatzes, um die Aufgabe selbst ausführen zu können. Der dritte versteht die Aufgabe und kann sie grundsätzlich bewältigen, ist jedoch vorübergehend so erschöpft, dass eine weitere Übung wenig sinnvoll wäre.
+
+Ein übereifriger Meister möchte allen drei dieselbe zusätzliche Aufgabe geben. Eine andere Meisterin schlägt vor, sämtliche Arbeiten für die Lernenden zu erledigen. Beide Angebote können gut gemeint sein. Doch sie beruhen auf unterschiedlichen Annahmen darüber, was die Personen benötigen, und berücksichtigen diese Unterschiede bislang nicht ausreichend.
+
+Die Klasse soll drei Unterstützungsformen unterscheiden: Erklärung, Veränderung der Bedingungen und unmittelbare Entlastung. Sie muss erläutern, wie sich feststellen lässt, ob eine bestimmte Form angemessen ist. Ein persönliches Gespräch kann dabei ebenso wichtig sein wie die Beobachtung einer bereits begonnenen Aufgabe. Die Lernenden sollen außerdem angeben, welche Hilfe eine einzelne Person leisten kann und wann weitere Unterstützung organisiert werden muss.
+
+In einer zweiten Runde ändern sich die Bedürfnisse. Der erste Lernende hat die Erklärung verstanden, benötigt nun aber Übung. Die zweite kann mit einem geeigneten Arbeitsplatz selbstständig arbeiten. Der dritte möchte zu einem späteren Zeitpunkt zurückkehren. Die Meisterin prüft deshalb nicht nur, ob die ursprüngliche Hilfe sinnvoll war, sondern auch, ob sie noch erforderlich ist.
+
+Virentias Lehre erlaubt unterschiedliche Grade und Formen der Unterstützung, ohne die Menschen nach ihrer Unabhängigkeit zu bewerten. Der Unterricht soll ausdrücklich auch dauerhafte Unterstützung als eine würdige Möglichkeit anerkennen. Eine sinnvolle Antwort beschreibt konkrete Bedürfnisse, erreichbare Ziele und Rückmeldungen der Betroffenen. Der Lehrmeister darf kein starres Ideal der Selbstständigkeit zur Voraussetzung machen, um eine Leistung oder eine Person anzuerkennen.
+
 ## Das Wort am Ende der Lehre
 
 Wer einen Keimling umsorgt, kann ihm günstige Bedingungen geben, aber er kann nicht stellvertretend für ihn wachsen. Wer einem Menschen hilft, darf noch weniger glauben, dessen Leben übernehmen zu können. Die volle Ähre erinnert an das, was Fürsorge ermöglichen kann, nicht an einen Anspruch auf ein bestimmtes Ergebnis.

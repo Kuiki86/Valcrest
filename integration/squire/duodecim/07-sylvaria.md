@@ -66,6 +66,18 @@ Im Liber Naturalis lässt sich Sylvaria als Sinnbild für verantwortliche Beobac
 4. Wie würdest du Valerius' Pflicht und Sylvarias Freiheit bei einer unvorhergesehenen Gefahr verbinden?
 5. Kann eine Person aus guten Gründen auf eine Möglichkeit verzichten und trotzdem selbstbestimmt handeln?
 
+## Vertiefung: Der Wald als gemeinsam genutzter Raum
+
+Eine Gruppe von Reisenden findet am Rande eines Waldweges einen geeigneten Ruheplatz. In seiner Nähe bemerken sie Anzeichen tierischer Aktivität. Ein Reisender möchte sich dort länger aufhalten, um seine Beobachtungen zu ergänzen. Eine zweite Person schlägt einen anderen Platz vor. Sie begründet dies damit, dass die Gruppe noch nicht weiß, wie empfindlich die Umgebung auf ihre Anwesenheit reagiert.
+
+Die Lernenden erhalten zunächst nur die beschriebenen Beobachtungen. Sie sollen nicht aus unvollständigen Spuren eine bestimmte Tierart oder eine sichere Gefahr ableiten. Stattdessen notieren sie, welche zusätzlichen Kenntnisse für eine bessere Entscheidung erforderlich wären. Dazu gehören die Eigenschaften des Ortes, mögliche Störungen, erreichbare Alternativen und die Bedürfnisse der Gruppe.
+
+Eine erste Entscheidung kann den Wechsel zu einem geeigneteren Platz vorsehen. Eine zweite kann unter vertretbaren Bedingungen einen kurzen Aufenthalt mit weiterer Prüfung begründen. Eine dritte kann darauf hinweisen, dass die Reisegruppe selbst besondere Hilfe benötigt und ein Weitergehen deshalb ebenfalls Folgen hätte. Die Aufgabe enthält keine geheime richtige Antwort, die allein aus der Wahl einer Gottheit folgt.
+
+Der Lehrer verändert nun die Ausgangslage: Die Reisenden erfahren, dass der Platz bereits für eine bestimmte gemeinschaftliche Nutzung vorgesehen ist. Sie müssen die Bedeutung dieser Regel prüfen, statt sie entweder sofort als Unterdrückung oder als unfehlbar richtig anzusehen. Eine sachlich begründete Einschränkung kann dazu dienen, Schäden zu vermeiden oder mehreren Gruppen verlässliche Nutzungsmöglichkeiten zu geben.
+
+Die Schülerinnen und Schüler sollen abschließend erklären, was sie unter verantwortlicher Freiheit verstehen. Sie müssen dabei die Interessen der anderen Reisenden und die tatsächlichen Bedingungen der Umgebung berücksichtigen. Sylvarias Symbol dient als gemeinsames Lehrbild; konkrete Regeln zur Nutzung eines realen Waldes und zur Beobachtung von Tieren müssen unabhängig davon anhand geeigneter Fachinformationen und der örtlich geltenden Bestimmungen beurteilt werden.
+
 ## Das Wort am Ende der Lehre
 
 Die Freiheit des Waldes besteht nicht darin, dass jeder Ast dem Willen des Wanderers folgt. Sie besteht darin, dass ein Mensch seinen Weg wählen kann, sofern er die Welt, in der er ihn wählt, nicht aus seinen Gedanken verdrängt. Sylvarias Eichenblatt trägt die Erinnerung an diesen Zusammenhang.

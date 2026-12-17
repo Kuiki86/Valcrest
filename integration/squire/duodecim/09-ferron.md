@@ -68,6 +68,18 @@ In Mechanica und Materia kann Ferrons Symbol dazu dienen, Modelle von tatsächli
 4. Wie prüfst du eine neue Arbeitsweise, ohne die Stärken eines bewährten Verfahrens zu ignorieren?
 5. Wann ist die Entscheidung, eine Arbeit nicht weiter zu verschönern, Ausdruck guter Urteilskraft?
 
+## Vertiefung: Das Werk, dessen Prüfung noch fehlt
+
+Eine Werkstatt hat eine neue Lehrvorrichtung gebaut. In einer ersten Vorführung erfüllt sie ihren vorgesehenen Zweck. Der Auftraggeber möchte weitere Stücke herstellen lassen. Eine Lehrlingin weist jedoch darauf hin, dass bislang nur eine Art der Benutzung geprüft wurde. Die anderen Werkmeister halten ihre Einwände zunächst für übertrieben: Die Vorführung war schließlich erfolgreich, und eine weitere Untersuchung würde Zeit kosten.
+
+Der Lehrmeister fordert die Gruppe auf, die bereits gewonnenen Ergebnisse genau zu benennen. Was hat die Vorführung gezeigt? Welche Bedingungen wurden nicht untersucht? Welche Folgen hätte es, wenn die Vorrichtung bei einer späteren Benutzung versagte? Die Aufgabe verlangt keine reale Bauanleitung; sie behandelt die Beurteilung einer unvollständigen Prüfung.
+
+Die Gruppe entwirft drei mögliche Entscheidungen. Sie kann weitere ungefährliche Modellversuche durchführen, bevor sie die Herstellung fortsetzt. Sie kann einen begrenzten weiteren Versuch unter ausdrücklich festgelegten Bedingungen zulassen. Oder sie kann feststellen, dass für den vorgesehenen Einsatz zusätzliche Fachkenntnisse benötigt werden, die in dieser Werkstatt nicht vorhanden sind. Jede Entscheidung muss zu den tatsächlichen Anforderungen und möglichen Folgen passen.
+
+Nun stellt sich heraus, dass ein Teil der bereits verwendeten Stücke von derselben unbekannten Abweichung betroffen sein könnte. Die Aufgabe erweitert sich: Die Gruppe muss über die Verantwortung gegenüber den Benutzern sprechen, statt nur ihre künftige Arbeitsweise zu verbessern. Sie soll eine Mitteilung verfassen, die den bekannten Mangel und die noch offenen Fragen nicht verwechselt. Sie darf keine Sicherheit versprechen, die noch nicht festgestellt wurde.
+
+Der Lehrmeister verbindet Ferrons Amboss mit Lucerians Sonne. Das Werk muss einer Prüfung standhalten, und die Ergebnisse dieser Prüfung müssen angemessen mitgeteilt werden. Eine überzeugende Begründung zeigt, welche Aussagen bereits möglich sind, welche weiteren Untersuchungen notwendig erscheinen und weshalb die vorgeschlagene Entscheidung nicht lediglich dem Ruf der Werkstatt dient. Das Eingeständnis einer offenen Frage gehört zur Qualität der Arbeit.
+
 ## Das Wort am Ende der Lehre
 
 Der Hammer vermag die Form zu verändern, der Amboss erinnert an das, was der Veränderung standhalten muss. Nicht der lauteste Schlag macht den besten Meister. Wer sein Werk versteht, prüft und verantwortet, hat Ferrons Sinnbild tiefer begriffen als jemand, der nur seine Kraft bewundert.

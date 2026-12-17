@@ -66,6 +66,18 @@ In der Optica veranschaulicht Lucerians Symbol die Unterscheidung zwischen einem
 4. Wann ist die Verweigerung einer Auskunft mit Wahrhaftigkeit vereinbar?
 5. Wie können Sophyrias Zweifel und Lucerians Offenheit einen Forschungsbericht verbessern?
 
+## Vertiefung: Die unvollständige Wahrheit
+
+Ein angehender Schreiber fertigt einen Bericht über einen beschädigten Gegenstand an. Er vermerkt zutreffend, dass der Gegenstand am Morgen unversehrt war und am Abend einen Riss zeigte. Er verschweigt jedoch, dass zwischen diesen beiden Beobachtungen ein ungewöhnlicher Versuch stattgefunden hat, an dem er selbst beteiligt war. Als der Werkmeister den Bericht liest, vermutet er einen gewöhnlichen Materialfehler. Der Schreiber verteidigt sich damit, dass keiner seiner Sätze falsch gewesen sei.
+
+Der Lehrmeister lässt die Lernenden zunächst den Bericht ohne weitere Informationen lesen. Sie sollen beschreiben, welchen Eindruck die Reihenfolge der Angaben erzeugt. Anschließend erhalten sie die fehlende Information und vergleichen ihre erste Erklärung mit den nun möglichen Deutungen. Der Versuch muss den Schaden nicht verursacht haben. Seine Auslassung verhindert aber eine angemessene Prüfung dieser Möglichkeit.
+
+In einer zweiten Fassung besitzt der Schreiber eine vertrauliche Mitteilung über einen anderen Lehrling. Diese Mitteilung ist für die Untersuchung des Schadens ohne Bedeutung. Nun wäre es nicht erforderlich, sie in den Bericht aufzunehmen. Die Aufgabe besteht darin, eine erhebliche Information von einer bloß neugierig machenden Information zu unterscheiden.
+
+Die Lernenden entwerfen eine berichtigte Fassung, die gesicherte Beobachtungen, mögliche Ursachen und offene Fragen trennt. Eine gute Antwort soll weder den beteiligten Lehrling voreilig verurteilen noch die Bedeutung des ungewöhnlichen Versuchs verbergen. Sie kann vorschlagen, eine vertrauliche Einzelheit nur einer zuständigen Person mitzuteilen, sofern dies zur Klärung erforderlich ist.
+
+Lucerians Lehre wird hier durch Sophyrias Prüfung und Aurelions Verfahrensgerechtigkeit ergänzt. Der Schreiber soll nicht allein deshalb bestraft werden, weil seine erste Erklärung sich als falsch erweist. Zu untersuchen ist auch, was er wusste, weshalb er die Angabe ausließ und welche Folgen die Auslassung hatte. Der Unterricht bewertet die Fähigkeit, einen zuverlässigen Bericht zu verfassen, nicht die Bereitschaft, jede private Angelegenheit öffentlich zu machen.
+
 ## Das Wort am Ende der Lehre
 
 Wer Lucerian als Vorwand gebraucht, alle anderen zu blenden, hat die Sonne mit seinem eigenen Blick verwechselt. Wahrhaftigkeit besteht nicht darin, jede Dunkelheit zu verurteilen. Sie verlangt, das, was gezeigt werden soll, so zu zeigen, dass andere es verstehen und prüfen können.

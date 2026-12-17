@@ -84,6 +84,8 @@ Eine angemessene Lösung kann darin bestehen, die Übung unter überprüften gle
 
 Valerius steht in diesem Beispiel neben Sophyria und Aurelion. Die Tapferkeit der Beteiligten zeigt sich darin, dass sie eine unangenehme Prüfung nicht aus Angst um ihr Ansehen vermeiden. Der Lehrer soll jedoch keine riskante öffentliche Bloßstellung verlangen, wenn ein anderer Weg denselben Sachverhalt klären kann. Die angemessene Form des Widerspruchs gehört selbst zur Beurteilung der Handlung.
 
+Der Prüfende soll auch berücksichtigen, ob die Beteiligten auf sichere Unterstützung zurückgreifen können und ob ihre Stellung ihnen verschiedene Möglichkeiten des Widerspruchs eröffnet.
+
 ## Das Wort am Ende der Lehre
 
 Das Schwert beweist, dass seine Trägerin eine Möglichkeit zum Handeln besitzt. Der Schild erinnert sie daran, weshalb sie diese Möglichkeit nicht beliebig gebrauchen darf. Stärke, die nur ihre eigene Stärke bewundern lässt, hat den Sinn des Schutzes verloren.
