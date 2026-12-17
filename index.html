@@ -1395,19 +1395,27 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
  .folio-reader[data-folio-layout]>[data-book-test-status] button{min-height:32px;font-size:12px;padding:4px 9px}
  .folio-reader[data-folio-layout]>[data-book-test-status] span{font-size:10px;line-height:1.15;max-width:42ch}
  .folio-turn-leaf{
-  position:absolute;inset:0 50% 0 0;z-index:3;pointer-events:none;transform-style:preserve-3d;backface-visibility:hidden;
-  background:linear-gradient(90deg,#c59b63,#f3e0b7 9%,#f1dfb8 83%,#af8654);box-shadow:0 0 12px #5e391f77;
-  clip-path:inset(5% 0 9% 0 round 2%);animation-duration:.46s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.36,.1,.25,1);
+  position:absolute;inset:0 50% 0 0;z-index:3;pointer-events:none;transform-style:preserve-3d;
+  animation-duration:.46s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.36,.1,.25,1);
  }
+ .folio-turn-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:linear-gradient(90deg,#c59b63,#f3e0b7 9%,#f1dfb8 83%,#af8654);box-shadow:0 0 12px #5e391f77;
+  clip-path:inset(5% 0 9% 0 round 2%);
+ }
+ .folio-turn-reverse{transform:rotateY(180deg)}
  .folio-turn-leaf[data-side="right"]{inset:0 0 0 50%;transform-origin:left center;animation-name:folio-forward}
  .folio-turn-leaf[data-side="left"]{transform-origin:right center;animation-name:folio-back}
- .folio-turn-leaf[data-side="single"]{inset:0;transform-origin:left center;animation-name:folio-forward}
- .folio-turn-leaf[data-side="single"][data-direction="back"]{transform-origin:right center;animation-name:folio-back}
- .folio-turn-leaf>.folio-field{left:calc(var(--folio-left)*2);width:calc(var(--folio-width)*2)}
- .folio-turn-leaf[data-side="right"]>.folio-field{left:calc((var(--folio-right) - 50%)*2)}
- .folio-turn-leaf[data-side="single"]>.folio-field{left:var(--folio-left);width:var(--folio-width)}
- @keyframes folio-forward{0%{transform:rotateY(0)}65%{opacity:1}100%{transform:rotateY(-150deg);opacity:0}}
- @keyframes folio-back{0%{transform:rotateY(0)}65%{opacity:1}100%{transform:rotateY(150deg);opacity:0}}
+ .folio-turn-leaf[data-side="single"]{inset:0;transform-origin:right center;animation-name:folio-single-forward}
+ .folio-turn-leaf[data-side="single"][data-direction="back"]{animation-name:folio-back}
+ .folio-turn-face>.folio-field{left:calc(var(--folio-left)*2);width:calc(var(--folio-width)*2)}
+ .folio-turn-leaf[data-side="right"] .folio-turn-front>.folio-field,
+ .folio-turn-leaf[data-side="left"] .folio-turn-reverse>.folio-field{left:calc((var(--folio-right) - 50%)*2)}
+ .folio-turn-leaf[data-side="single"] .folio-turn-front>.folio-field{left:var(--folio-left);width:var(--folio-width)}
+ @keyframes folio-forward{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+ @keyframes folio-back{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+ /* Incoming right-hand leaf lands on the visible LEFT of the spine. */
+ @keyframes folio-single-forward{from{transform:rotateY(180deg)}to{transform:rotateY(0)}}
  @media(max-height:500px) and (orientation:landscape){
   .folio-reader[data-folio-layout]{gap:2px}
   /* Compact title leaf only: keep the original text and the 14px prose minimum.
