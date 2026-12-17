@@ -120,3 +120,6 @@ test('decision 76: Späherauge scouts the scene via the DM with the spoiler limi
  A.ok(g.spellcraftStoryCast('V').text.includes('selbst durch Magie verborgen'));
  const r=g.spellcraftStoryCast('H');A.equal(r.kind,'free');A.ok(r.text.includes('Ätherische Hand'));A.ok(g.spellcraftStoryCast('W').text.includes('Feuer-Klinge'));
 });
+test('decision 77: Wesenbeschwörung is a narrative cast outside combat (decision 69)',()=>{
+ const {g}=setup({W:personal('G-026','summon')});const r=g.spellcraftStoryCast('W');A.equal(r.kind,'free');A.ok(r.text.includes('Beschwört ein Tier'));
+});
