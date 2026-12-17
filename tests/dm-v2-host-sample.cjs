@@ -4,9 +4,9 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const html=require('./helpers/game-source.cjs').html();
 function slice(start,end){const a=html.indexOf(start),b=html.indexOf(end,a);assert(a>=0&&b>a);return html.slice(a,b)}
 const DRR=require('../data/dm-v2-drr.js'),Usage=require('../data/dm-v2-usage.js');
-let shown=[],queue=[],requests=[],waits=[],sessions=[],enabled=false,v22=false,v40=false;
+let shown=[],queue=[],requests=[],waits=[],sessions=[],enabled=false,v22=false,neu=false;
 const memory=Array.from({length:40},(_,i)=>'Memory '+i);
-const sandbox={DM_ROLE_END:'',setTimeout,clearTimeout,S:{memory,day:1,kanon:[]},STY:()=>({conseq:[]}),ValcrestPromptV22:{compose(p,ctx,on){assert.equal(on,true);assert.equal(ctx.due.length,0);return {prompt:p+' V22'}}},dmUsage:Usage.create({storage:null}),ValcrestDRR:{create(records){const session=DRR.create(records);sessions.push(session);return session}},localStorage:{getItem:k=>((k==='valcrest.dmV2.drr'&&enabled)||(k==='valcrest.dmV22.prompt'&&v22)||(k==='valcrest.dmV40.prompt'&&v40))?'1':null},buildPrompt:()=> 'TEST JSON',dmTier:(a,p,t)=>t?'default':'quick',liveUpdate(e){shown.push(e.text)},sleepMs:async n=>waits.push(n),getSample:async()=>async(p,o)=>{requests.push({p,o});assert(queue.length,'Unexpected model request');const next=queue.shift();if(typeof next==='object'&&next.code)throw next;if(o.onText){shown.push(null);o.onText({text:next})}return {text:next}}};
+const sandbox={DM_ROLE_END:'',setTimeout,clearTimeout,S:{memory,day:1,kanon:[]},STY:()=>({conseq:[]}),ValcrestPromptV22:{compose(p,ctx,on){assert.equal(on,true);assert.equal(ctx.due.length,0);return {prompt:p+' V22'}}},dmUsage:Usage.create({storage:null}),ValcrestDRR:{create(records){const session=DRR.create(records);sessions.push(session);return session}},localStorage:{getItem:k=>((k==='valcrest.dmV2.drr'&&enabled)||(k==='valcrest.dmV22.prompt'&&v22)||(k==='valcrest.dmNeu'&&neu))?'1':null},buildPrompt:()=> 'TEST JSON',dmTier:(a,p,t)=>t?'default':'quick',liveUpdate(e){shown.push(e.text)},sleepMs:async n=>waits.push(n),getSample:async()=>async(p,o)=>{requests.push({p,o});assert(queue.length,'Unexpected model request');const next=queue.shift();if(typeof next==='object'&&next.code)throw next;if(o.onText){shown.push(null);o.onText({text:next})}return {text:next}}};
 vm.createContext(sandbox);
 vm.runInContext(slice('function extractNarr(','function heroSheet()')+'\n'+slice('const DM_FLOSKELN=','function dmFaultsRecord(')+'\n'+slice('// Feststehende Ergebnisse der vorigen Züge','function dmFaultHtml(')+'\n'+slice('async function dmSample(','/* ============ Erzähler-Modell'),sandbox);
 function setup(items,drr=false){queue=items.slice();requests=[];waits=[];sessions=[];enabled=drr}
@@ -58,20 +58,23 @@ const ok='{"narration":"Die Werkstatt ist offen.","options":[]}';
  assert(requests[0].p.startsWith(optimized));assert(requests[1].p.includes('Memory 10'));
  v22=false;setup([ok]);await run();assert.equal(requests[0].p,optimized);
  v22=true;vm.runInContext('globalThis.ValcrestPromptV22 = undefined',sandbox);assert.equal(vm.runInContext('typeof globalThis.ValcrestPromptV22',sandbox),'undefined');setup([ok]);await run();assert.equal(requests[0].p,realBase);
- // V4.0 runtime selection and rollback using actual browser modules.
+ // Neue Reihenfolge mit Antwortschema: nur mit Schalter, nur bei erkanntem Aufbau, ohne Modul wie bisher.
  vm.runInContext(fs.readFileSync('data/dm-v22-prompt.js','utf8'),sandbox);
- vm.runInContext(fs.readFileSync('data/dm-v40-prompt.js','utf8'),sandbox);
+ vm.runInContext(fs.readFileSync('data/dm-prompt-order.js','utf8'),sandbox);
  const fixture='ANTWORTFORMAT (JSON): narration, options Pflicht; null/leere Felder, 0, false weglassen.\nquest: {"add":{"id":"kurz-id","title":"","goal":"","giver":"","reward":""}} | {"update":{"id":"","note":""}} | {"done":"id"}.';
  sandbox.buildPrompt=()=>fixture;
- v22=false;v40=false;setup([ok]);await run();assert.equal(requests[0].p,fixture);
- v40=true;setup([ok]);await run();const v4=requests[0].p;assert(v4.includes('quest: add:{id,title,goal,giver,reward}'));assert.notEqual(v4,fixture);
- setup(['invalid',ok]);await run();assert.equal(requests[0].p,v4);assert.equal(requests[1].p,v4);
- v40=false;setup([ok]);await run();assert.equal(requests[0].p,fixture);
- v40=true;vm.runInContext('globalThis.ValcrestPromptV40=undefined',sandbox);setup([ok]);await run();assert.equal(requests[0].p,fixture);
- v40=false;
+ v22=false;neu=false;setup([ok]);await run();assert.equal(requests[0].p,fixture);assert(!('schema' in requests[0].o));
+ neu=true;setup([ok]);await run();assert.equal(requests[0].p,fixture,'unbekannter Aufbau bleibt unverändert');assert.deepEqual([...requests[0].o.schema.required],['absicht','narration','options']);
+ setup([ok],true);await run();assert(!('schema' in requests[0].o),'Rückfragen brauchen ein eigenes Format');
+ const ordered=['Du bist der Dungeonmaster von Test.','','HERKUNFT DES HELDEN','Knappe','','WÄHRUNG','Geld. Der Held hat 2 Gold. Ende.','','REGELN FÜR DICH','- Regel','','HELD','Mira','','ORT UND ZEIT','07:10 Uhr','','MISSIONEN','- keine','','FIGUREN','- keine','','BISHERIGE EREIGNISSE','- nichts','','AKTUELL','Los.','','ANTWORTFORMAT (JSON): x','','REGIEREGELN (verbindlich): y'].join('\n');
+ sandbox.buildPrompt=()=>ordered;setup([ok]);await run();const n=requests[0].p;assert(n.indexOf('ANTWORTFORMAT')<n.indexOf('HERKUNFT')&&n.indexOf('HERKUNFT')<n.indexOf('07:10 Uhr')&&n.indexOf('07:10 Uhr')<n.indexOf('\nAKTUELL\n')&&n.includes('\nDer Held hat 2 Gold.\n'));
+ sandbox.buildPrompt=()=>fixture;
+ neu=false;setup([ok]);await run();assert.equal(requests[0].p,fixture);
+ neu=true;vm.runInContext('globalThis.ValcrestPromptOrder=undefined',sandbox);setup([ok]);await run();assert.equal(requests[0].p,fixture);
+ neu=false;
  // Szenensprung vor dem Lesen abfangen (Fall 10.12.: Bibliothek → Übungsarena): Absicht steht vor der Erzählung,
  // die gesprungene Erzählung wird nie angezeigt, ein einziger Neuversuch mit KORREKTUR folgt.
- v40=false;sandbox.buildPrompt=()=>'TEST JSON';
+ neu=false;sandbox.buildPrompt=()=>'TEST JSON';
  vm.runInContext(`S.srt={on:true,cur:'HN01-S03'};U={srt:{sc:{'HN01-S03':{t:'Übungsarena'}}}};S.log=[{who:'dm',text:'Am Tresen blickt die Bibliothekarin auf.'},{who:'you',text:'Ich frage nach einem Buch über Runenmechanik.'}];`,sandbox);
  const jumpA='{"absicht":"Die Novizin zur Übungsarena führen","narration":"Der feine Sand der Übungsarena knirscht unter deinen Stufen.","options":[]}';
  const stayA='{"absicht":"Die Frage nach dem Buch beantworten","narration":"Die Bibliothekarin schüttelt den Kopf: Das Buch ist verliehen.","options":[]}';

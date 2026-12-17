@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -432,4 +432,54 @@ test('Sphärentrug: square of the engine side toward the target; enemies outside
  A.ok(!sc0.inside.includes(e.id),'the target stays outside: the square ends before it');
  A.equal(sc0.inside.includes(inner.id),new Set(sc0.cells).has(g.gk(inner.x,inner.y)),'enemies standing inside are recorded as free');A.equal(g.spellcraftSceneAvoid?.(inner,inner.x,inner.y)??false,false);
  for(let i=0;i<5;i++)g.heroTurnStart();A.equal(c.scScene,undefined);
+});
+// Decision 72: Zeitstasis.
+const temporal=require('../valcrest_spellcraft_work/temporal_engine');
+function stasisSetup(rank=1,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
+ s.spellcraft={revision:0,personal:{D1:entry(temporal.STASIS,rank,'stasis')}};hero.mana=99;
+ for(const e of c.en){e.hp=e.max=40;e.atk=99;e.dmg=[2,1];e.db=0;e.ranged=false}c.target=c.en[0].id;return {g,c,s,hero}}
+test('Zeitstasis: engine table, eligibility, resistance with INT, skipped turns, no damage, once per enemy',()=>{
+ {const {g}=stasisSetup();const T=g.window.ValcrestSpellcraftCombat.stasis;A.equal(T.fusion,temporal.STASIS);A.deepEqual(T.ranks.map(x=>({...x})),[{turns:1,range:3},{turns:1,range:4},{turns:2,range:5},{turns:2,range:6}]);
+  A.deepEqual([...g.window.ValcrestSpellcraftCombat.quotes[temporal.STASIS]],[1,2,3,4].map(r=>fusion.quote(temporal.STASIS,50,r,{master:false})));}
+ const {g,c,hero}=stasisSetup(3,[{name:'Wache',level:2,tier:'normal'},{name:'Veteranin',level:2,tier:'elite'}]),[e,v]=c.en;adjacent(g,c,e);
+ c.target=v.id;adjacent(g,c,v);A.equal(g.spellcraftPersonalCast('D1'),false,'elite excluded');A.equal(hero.mana,99);
+ c.target=e.id;e.cprot=1;A.equal(g.spellcraftPersonalCast('D1'),false,'control protection');e.cprot=0;
+ const dc=10+3+Math.floor((g.rc11EffectiveStat(hero,'INT')-10)/2);roll(g,dc-e.L);A.equal(g.spellcraftPersonalCast('D1'),true);A.equal(e.scStasis,undefined,'resisted at the DC');
+ A.equal(hero.mana,99-fusion.quote(temporal.STASIS,50,3,{master:false}));
+ roll(g,1);A.equal(g.spellcraftPersonalCast('D1'),true,'a resisted target may be tried again');A.deepEqual({...e.scStasis,discoveryId:undefined},{remaining:2,discoveryId:undefined});
+ const hp=e.hp;g.hitEnemy(e,10,'feuer',{src:'Test'});A.equal(e.hp,hp,'no damage in stasis');
+ v.x=-9;v.y=-9;v.hp=0;const hh=hero.hp;e.cond.burning=2;g.math.random=()=>.99;g.enemyTurn();A.equal(hero.hp,hh,'skipped turn');A.equal(e.hp,hp,'physical damage over time paused');A.equal(e.scStasis.remaining,1);
+ g.enemyTurn();A.equal(e.scStasis,undefined,'free after 2 turns (rank III)');
+ A.equal(g.spellcraftPersonalCast('D1'),false,'only once per combat and enemy');
+});
+// Decision 73: Arkane Nullzone and Gezielter Bann.
+function ctrlSetup(entries,xp={},enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
+ s.spellcraft={revision:0,personal:entries};hero.mana=99;hero.coreXp=xp;for(const e of c.en){e.hp=e.max=40;e.atk=99;e.dmg=[2,1];e.db=0;e.ranged=false}c.target=c.en[0].id;return {g,c,s,hero}}
+test('Nullzone: engine size and rounds; hero cannot cast; enemies inside: no spells, no specials, physical attacks, veil and shield rest',()=>{
+ const {g,c,hero,s}=ctrlSetup({N:coreEntry('004','nullzone'),B:entry('pair:arkanschild:funke',1)},{},[{name:'Heilerin',level:2,tier:'normal',element:'feuer'}]),e=c.en[0];
+ adjacent(g,c,e);e.role='heiler';e.veil={type:'geist',level:2};e.shield=10;
+ A.equal(g.spellcraftPersonalCast('N','fixed'),false,'fixed only from rank III');A.equal(hero.mana,99);
+ A.equal(g.spellcraftPersonalCast('N'),true);A.equal(hero.mana,91);A.deepEqual({r:c.scNull.radius,n:c.scNull.remaining},{r:1,n:3});
+ A.equal(g.spellcraftInNullzone(e),true);A.equal(g.spellcraftPersonalCast('B'),false,'no casting while the zone exists');A.equal(hero.mana,91);
+ A.equal(g.spellcraftFormBlocks('castNow'),true);A.equal(g.spellcraftFormBlocks('atk'),false);
+ A.equal(g.rc11EnemySpellBlocked(e,'role-heal'),true,'enemy spell stifled');
+ const hp=e.hp;g.hitEnemy(e,6,'phys',{src:'Test'});A.equal(e.hp,hp-6,'shield rests in the zone');A.equal(e.shield,10);
+ e.role=null;g.math.random=()=>.99;const before=hero.hp,log=c.log.length;g.enemyTurn();A.ok(hero.hp<before);
+ A.ok(lines(c,log).some(l=>/Heilerin trifft.*Physisch-Schaden/.test(l)),'a fire enemy attacks physically in the zone: '+lines(c,log).join('|'));
+ for(let i=0;i<3;i++)g.heroTurnStart();A.equal(c.scNull,undefined);
+});
+test('Nullzone rank IV: radius 2, stationary option; a stasis inside ends',()=>{
+ const {g,c}=ctrlSetup({N:coreEntry('004','nullzone')},{'004':150});const e=c.en[0];adjacent(g,c,e);e.scStasis={remaining:2};
+ A.equal(g.spellcraftPersonalCast('N','fixed'),true);A.deepEqual({r:c.scNull.radius,st:c.scNull.stationary,n:c.scNull.remaining},{r:2,st:true,n:4});A.equal(e.scStasis,undefined);
+});
+test('Gezielter Bann: veil by level, shield by tier, own magical conditions without roll; resistance with INT; range',()=>{
+ const {g,c,hero}=ctrlSetup({X:entry('pair:004:ERK-01',1,'bann')},{},[{name:'Schemen',level:2,tier:'normal'},{name:'Hüter',level:2,tier:'elite'}]),[e,el]=c.en;adjacent(g,c,e);
+ e.veil={type:'geist',level:3};e.shield=8;hero.hc={cursed:2,burning:2};
+ const o=Object.fromEntries(g.spellcraftBannOptions({...entry('pair:004:ERK-01',1,'bann')}).map(x=>[x.id,x.ok]));A.deepEqual(o,{veil:false,shield:true,'self:cursed':true},'burning is not magical; veil 3 > rank+1');
+ A.equal(g.spellcraftPersonalCast('X','veil'),false,'too strong');A.equal(hero.mana,99);
+ A.equal(g.spellcraftPersonalCast('X','self:cursed'),true);A.equal(hero.hc.cursed,undefined);A.equal(hero.hc.burning,2);
+ const dc=10+1+Math.floor((g.rc11EffectiveStat(hero,'INT')-10)/2);roll(g,dc-e.L);A.equal(g.spellcraftPersonalCast('X','shield'),true);A.equal(e.shield,8,'resisted at the DC');
+ roll(g,1);g.spellcraftPersonalCast('X','shield');A.equal(e.shield,0);
+ c.target=el.id;adjacent(g,c,el);el.shield=5;A.equal(g.spellcraftBannOptions({...entry('pair:004:ERK-01',2,'bann')}).find(x=>x.id==='shield').ok,true,'elite shield strength 3 at rank II');
+ A.equal(g.spellcraftBannOptions({...entry('pair:004:ERK-01',1,'bann')}).find(x=>x.id==='shield').ok,false);
 });

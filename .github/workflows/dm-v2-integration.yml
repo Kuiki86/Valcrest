@@ -4,7 +4,7 @@ on:
     branches: ['integration/dm-v2-shadow', 'integration/dm-v40-main', 'integration/dm-v40-benchmark-validation']
   pull_request:
     branches: [main]
-    paths: ['data/app/02-speicher-dm.js','tests/dm-bisher.cjs','data/dm-v2-shadow.js','data/dm-v2-usage.js','data/dm-v2-usage-cost.js','tests/dm-v2-usage-cost.cjs','tests/dm-v2-usage-stress.cjs','tests/dm-v2-host-api.cjs','tests/dm-v2-host-sample.cjs','tests/dm-v2-usage-report.cjs','tests/dm-v2-shadow.cjs','index.html','.github/workflows/dm-v2-integration.yml']
+    paths: ['data/app/02-speicher-dm.js','data/dm-prompt-order.js','tests/dm-prompt-order*.cjs','data/dm-v40-benchmark.js','dm-v40-quality/**','tests/dm-bisher.cjs','data/dm-v2-shadow.js','data/dm-v2-usage.js','data/dm-v2-usage-cost.js','tests/dm-v2-usage-cost.cjs','tests/dm-v2-usage-stress.cjs','tests/dm-v2-host-api.cjs','tests/dm-v2-host-sample.cjs','tests/dm-v2-usage-report.cjs','tests/dm-v2-shadow.cjs','index.html','.github/workflows/dm-v2-integration.yml']
 permissions:
   contents: read
 jobs:
@@ -39,6 +39,8 @@ jobs:
         run: |
           node tests/dm-v2-capture-prompts.cjs /tmp/dm-v40-fixtures.json
           node tests/dm-v40-quality-export.cjs /tmp/dm-v40-fixtures.json /tmp/dm-v40-quality
+          node tests/dm-prompt-order.cjs /tmp/dm-v40-fixtures.json
+          cmp /tmp/dm-v40-quality/requests.jsonl dm-v40-quality/requests.jsonl || echo 'Hinweis: Testdatei weicht vom aktuellen Prompt ab'
       - uses: actions/upload-artifact@v4
         with:
           name: valcrest-v40-quality-requests
@@ -77,3 +79,4 @@ jobs:
           node tests/dm-v40-bundled-browser.cjs
           node tests/dm-abort-browser.cjs
           node tests/kampf-statt-probe-browser.cjs
+          node tests/dm-prompt-order-browser.cjs

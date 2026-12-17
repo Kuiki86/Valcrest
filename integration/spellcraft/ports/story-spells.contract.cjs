@@ -96,3 +96,14 @@ test('decision 71: Schleier in the story is a stealth bonus of +rank that ends w
  s.combat=null;h.coreXp['001']=0;A.equal(g.spellcraftStoryCast('D','','veil'),null,'veil from rank II');
  const d=g.spellcraftStoryCast('D','','double');A.ok(d.text.includes('Ein Doppelgänger des Helden'));
 });
+test('decision 72: Zeitstasis is a narrative cast outside combat (decision 69)',()=>{
+ const {g,h}=setup({Z:fusionEntry('pair:zeitriss:zeitschleife','stasis')});
+ A.deepEqual(g.spellcraftStorySpells().map(([k])=>k),['Z']);const r=g.spellcraftStoryCast('Z');A.equal(r.kind,'free');A.ok(r.text.includes('Zeitstasis: ein Gegner setzt aus')&&r.text.includes('nur erzählerisch'));A.ok(h.mana<99);
+});
+test('decision 73: Gezielter Bann in the story against seals, runes and magical traps; main-plot seals immune; Nullzone narrative',()=>{
+ const {g,h}=setup({X:fusionEntry('pair:004:ERK-01','bann',2),N:personal('004','nullzone')});
+ const dc=10+2+Math.floor((g.rc11EffectiveStat(h,'INT')-10)/2);g.math.random=()=>0;
+ const r=g.spellcraftStoryCast('X','Ich wirke Test: auf die Türrune');A.ok(r.text.includes(`${1+h.level} gegen SG ${dc} – der Bann gelingt`),r.text);
+ for(const w of ['bis zur Stärke Rang+1 (3 von 5)','Siegel, Bannkreise und Prüfungen der Haupthandlung sind immun',g.SPELLCRAFT_STORY_GUARD])A.ok(r.text.includes(w),w);
+ const n=g.spellcraftStoryCast('N');A.equal(n.kind,'free');A.ok(n.text.includes('Zone ohne Magie'));
+});
