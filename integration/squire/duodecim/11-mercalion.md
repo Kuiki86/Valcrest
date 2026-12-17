@@ -66,6 +66,18 @@ Die Händlerausbildung kann Mercalion zur Einführung in nachvollziehbare Verein
 4. Wie könnte eine Reisende ihre neue Möglichkeit mit bereits übernommenen Verpflichtungen vereinbaren?
 5. Wann ist die Wahrung eines Geheimnisses zulässig, und wann wird sie zur Täuschung?
 
+## Vertiefung: Das Wort des Vermittlers
+
+Zwei Werkstätten streiten über die Ausführung eines gemeinsamen Auftrags. Beide haben verschiedene Vorstellungen davon, was ursprünglich zugesagt wurde. Eine Vermittlerin kennt die Meister beider Werkstätten und weiß, dass jede Seite ihre eigene Darstellung für überzeugend hält. Ein wohlhabender Auftraggeber bietet ihr eine Belohnung an, wenn sie den Streit besonders schnell zu seinen Gunsten beendet.
+
+Der Lehrmeister lässt die Lernenden zunächst eine sachliche Zusammenfassung beider Auffassungen verfassen. Sie dürfen keine zusätzlichen Zusagen erfinden und sollen kenntlich machen, welche Angaben von welcher Seite stammen. Dann müssen sie erläutern, wie sich eine verlässliche Vereinbarung von einer bloß geschickt formulierten Forderung unterscheiden lässt.
+
+Eine mögliche Vorgehensweise besteht darin, zunächst die noch verfügbaren Aufzeichnungen zu prüfen. Eine andere versucht, eine neue Vereinbarung für die Zukunft zu finden, wenn die ursprüngliche Abmachung nicht mehr sicher rekonstruiert werden kann. In beiden Fällen muss die Vermittlerin offenlegen, wenn ihre eigene Belohnung von einem bestimmten Ergebnis abhängt. Die Schüler sollen diskutieren, ob sie unter solchen Bedingungen ihre Aufgabe noch unabhängig ausüben kann.
+
+Der Lehrer ergänzt einen weiteren Umstand: Die Werkstätten benötigen auch künftig die Zusammenarbeit der jeweils anderen. Ein schneller Sieg einer Seite könnte deshalb Folgen haben, die in der ursprünglichen Rechnung nicht sichtbar waren. Die Lerngruppe untersucht, welche gemeinsamen Interessen trotz des Streits bestehen und welche Unterschiede nicht durch freundliche Worte beseitigt werden können.
+
+Mercalion steht in diesem Fall neben Aurelion und Lucerian. Eine gute Vermittlung verlangt die Fähigkeit, Möglichkeiten zu entdecken, die Rechte der Beteiligten zu berücksichtigen und Aussagen verlässlich weiterzugeben. Der Lehrmeister beurteilt nicht, wie überzeugend der Schüler eine Seite zum Nachgeben bringt, sondern ob seine vorgeschlagene Lösung auf nachvollziehbaren Gründen, freiwilligen Vereinbarungen und einer ehrlichen Darstellung der verfügbaren Informationen beruht.
+
 ## Das Wort am Ende der Lehre
 
 Mercalions Schlüssel ist ein Zeichen der Möglichkeit, nicht der Erlaubnis zu jeder Handlung. Die Kunst der Klugheit zeigt sich nicht darin, jedes Tor öffnen zu können. Sie zeigt sich auch darin, zu wissen, vor welchem Tor man stehen bleiben und mit wem man über seinen weiteren Weg sprechen sollte.

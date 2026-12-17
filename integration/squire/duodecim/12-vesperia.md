@@ -66,6 +66,20 @@ In den kirchlichen Lehren kann das Herdfeuer zur Frage führen, wie Hilfe gemein
 4. Wann sind Grenzen einer Gemeinschaft sachlich begründet, und wann dienen sie der Ausgrenzung?
 5. Wie lassen sich persönliche Freiheit und verlässliche Zugehörigkeit verbinden?
 
+## Vertiefung: Die unbeachtete Arbeit
+
+Eine Lehrstätte feiert den Abschluss eines großen Werkes. Die Handwerker, die den sichtbaren Gegenstand geschaffen haben, werden vor der Versammlung geehrt. Andere Menschen haben während derselben Zeit die Räume gepflegt, Material beschafft, die Versorgung organisiert und erkrankte Mitglieder unterstützt. Einige von ihnen erfahren erst nach der Feier, dass ihre Beiträge in der Beschreibung des Werkes nicht erwähnt wurden.
+
+Die Lernenden sollen zunächst die unterschiedlichen Tätigkeiten benennen und erklären, wie sie miteinander verbunden sind. Dabei sollen sie nicht behaupten, jede Aufgabe erfordere dasselbe Können oder denselben Aufwand. Es geht darum, die Bedeutung eines Beitrags nicht allein aus seiner Sichtbarkeit abzuleiten.
+
+Ein Mitglied der Versammlung schlägt vor, alle Beteiligten künftig gemeinsam zu nennen. Eine andere Person möchte einzelne Leistungen weiterhin besonders hervorheben, zugleich aber die übrigen Beiträge sichtbar machen. Ein dritter Vorschlag betrifft die Verteilung künftiger Aufgaben: Einige Menschen haben so viel unbeachtete Arbeit übernommen, dass sie kaum eigene Lernmöglichkeiten wahrnehmen konnten.
+
+Der Lehrmeister fragt, welche dieser Probleme durch öffentliche Anerkennung gelöst werden können und welche eine tatsächliche Änderung der Aufgabenverteilung erfordern. Ein Dank kann wertvoll sein, ersetzt aber nicht immer ausreichende Mittel, Erholung oder eine faire Vereinbarung. Ebenso wenig darf eine Person gezwungen werden, jede private Unterstützung vor einer Versammlung bekannt zu machen.
+
+In einer zweiten Runde soll die Klasse eine neue gemeinsame Aufgabe planen. Sie muss Zuständigkeiten und Grenzen klären und eine Möglichkeit vorsehen, Schwierigkeiten frühzeitig mitzuteilen. Die einzelnen Beiträge können verschieden sein, ohne dass einzelne Menschen deshalb als weniger wertvoll gelten.
+
+Vesperias Herdfeuer steht hier für die Bedingungen des gemeinsamen Lebens. Der Unterricht bewertet, ob die vorgeschlagene Ordnung Menschen und ihre Bedürfnisse wahrnimmt, Verantwortung verständlich verteilt und Raum für begründeten Widerspruch lässt. Die Verehrung der Gottheit allein ersetzt keine dieser Entscheidungen.
+
 ## Das Wort am Ende der Lehre
 
 Ein Herdfeuer kann nur wärmen, wenn Menschen sich um seine Erhaltung kümmern. Doch wer alle anderen von seiner Wärme fernhält, hat aus dem Feuer ein Zeichen seines Besitzes gemacht. Vesperias Lehre erinnert an die Verantwortung, einen Ort gemeinsam zu gestalten, ohne die Würde der Menschen an seinem Rand zu vergessen.

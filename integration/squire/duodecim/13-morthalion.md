@@ -74,6 +74,18 @@ In der Seelenkunde werden religiöse Deutungen von beobachteten Erscheinungen ge
 4. Wie können Virentias Fürsorge und Morthalions Akzeptanz in einer schwierigen Situation zusammenwirken?
 5. Welche Verantwortung bleibt bestehen, wenn eine vollständige Wiedergutmachung unmöglich geworden ist?
 
+## Vertiefung: Was nach einem Fehlschlag bleibt
+
+Eine Forschungsgruppe hat lange an einem Lehrmodell gearbeitet. Bei einer abschließenden Untersuchung wird ein erheblicher Fehler sichtbar. Ein Teil der bisherigen Arbeit muss verworfen werden; einige Beobachtungen bleiben jedoch brauchbar. Eine Schülerin hält die gesamte Zeit für verloren. Ein anderer Schüler möchte das Modell unverändert vorzeigen, weil er die Mühe seiner Gruppe nicht entwerten will.
+
+Der Lehrmeister unterscheidet zwischen dem ursprünglich angestrebten Ergebnis, den gewonnenen Erkenntnissen und den weiteren Möglichkeiten. Die Gruppe soll die Gründe des Fehlschlags festhalten und bestimmen, welche Befunde weiterhin verlässlich sind. Sie darf weder die bisherigen Ergebnisse pauschal als wertlos bezeichnen noch den Fehler verbergen, um eine schönere Geschichte des eigenen Erfolgs zu erzählen.
+
+Eine mögliche Entscheidung besteht darin, einen Teil des Entwurfs neu zu erarbeiten. Eine andere sieht vor, die Arbeit zu beenden und ihre brauchbaren Erkenntnisse für spätere Lernende aufzubereiten. Die Wahl hängt unter anderem von den vorhandenen Mitteln und der Bedeutung der offenen Aufgabe ab. Nicht jede beendete Arbeit ist ein sinnloser Verlust, und nicht jede Fortsetzung Ausdruck besonderer Verantwortung.
+
+In einer weiteren Fassung betrifft der Verlust kein Werk, sondern eine vertraute gemeinsame Aufgabe, die nicht mehr fortgesetzt werden kann. Der Lehrer fragt, ob die Menschen ihre Erfahrungen bewahren möchten und welche Unterstützung sie jetzt benötigen. Er fordert nicht, dass alle sofort dieselbe Haltung einnehmen oder den Verlust als Gewinn betrachten.
+
+Morthalion und Ferron stehen in diesen Beispielen nebeneinander. Was geschaffen wurde, kann unvollständig bleiben und dennoch Erkenntnisse hinterlassen. Die Verantwortung für eine ehrliche Darstellung und für mögliche Folgen eines Fehlers besteht fort. Der Lehrmeister soll zwischen der Anerkennung einer Grenze und der Pflicht unterscheiden, noch erreichbare Verbesserungen zu prüfen. Das Sinnbild der Sanduhr erlaubt einen Abschied von einem Ziel, ohne das bisher Erlebte geringzuschätzen.
+
 ## Das Wort am Ende der Lehre
 
 Die letzte Seite eines Buches nimmt den früheren Seiten nichts von ihrem Inhalt. Morthalions Sanduhr erinnert nicht daran, das Leben geringzuschätzen. Sie erinnert daran, dass wir ihm Bedeutung geben können, auch wenn unsere Zeit und unsere Möglichkeiten begrenzt bleiben.

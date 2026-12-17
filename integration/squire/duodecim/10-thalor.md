@@ -72,9 +72,21 @@ Bei der Wetterkunde kann die Lehrgeschichte den Anlass geben, Vorhersage, Beobac
 4. Welche Gründe sprechen für einen begrenzten Versuch, bevor eine bewährte Lösung ersetzt wird?
 5. Wie würdest du erkennen, ob eine Person sich vernünftig anpasst oder lediglich ihre Verpflichtungen vergisst?
 
+## Vertiefung: Die Verpflichtung hinter dem veränderten Plan
+
+Eine Gruppe hat versprochen, eine Lieferung bis zum folgenden Abend zu einer Lehrstätte zu bringen. Unterwegs erfährt sie, dass der vorgesehene Weg vorläufig nicht genutzt werden kann. Ein Mitglied möchte auf demselben Plan bestehen, weil es jede Abweichung als Wortbruch betrachtet. Eine andere Person möchte die Lieferung sofort aufgeben, weil sich die ursprünglichen Voraussetzungen verändert haben.
+
+Die Klasse unterscheidet zunächst zwischen dem vereinbarten Ergebnis und dem vorgesehenen Weg. Sie prüft, welche Verpflichtungen gegenüber dem Empfänger bestehen und welche Möglichkeiten zur Mitteilung der veränderten Lage verfügbar sind. Der Lehrer nennt bewusst keine sichere Ausweichstrecke. Die Lernenden sollen keine solche erfinden, sondern angeben, welche Befunde sie benötigen würden, um eine Alternative zu beurteilen.
+
+Eine erste Lösung sieht eine weitere Prüfung vor, solange dadurch keine unnötigen Gefahren entstehen. Eine zweite schlägt eine neue Vereinbarung mit dem Empfänger vor. Eine dritte kommt zu dem Schluss, dass der Auftrag unter den gegebenen Bedingungen nicht verantwortbar erfüllt werden kann. Auch in diesem Fall bleibt zu klären, wie die Lieferung geschützt und der Empfänger informiert werden könnte.
+
+In der nächsten Runde wird bekannt, dass der Empfänger auf einen Teil der Lieferung besonders dringend angewiesen ist. Nun könnte eine Teillösung sinnvoll werden. Die Lernenden müssen prüfen, ob sie dadurch eine neue Belastung schaffen, welche Hilfen erreichbar sind und was sie tatsächlich zusichern können.
+
+Thalor lehrt hier nicht, dass die Menschen ihren Auftrag bei der ersten Schwierigkeit verlassen sollen. Die Aufgabe zeigt vielmehr, wie eine Verpflichtung in einer veränderten Lage neu verstanden werden kann. Wer eine begründete Änderung vorschlägt, soll auch erklären, welche Teile des ursprünglichen Versprechens er weiterhin achten möchte und welche Erwartungen er nicht mehr erfüllen kann.
+
 ## Das Wort am Ende der Lehre
 
-Wer den Wandel allein verehrt, verliert leicht die Richtung. Wer ihm niemals Raum gewährt, kann das bewahren wollen, was unter neuen Bedingungen seinen Zweck nicht mehr erfüllt. Thalors Welle erinnert daran, dass ein Weg auch dann derselbe Aufgabe dienen kann, wenn seine Gestalt sich ändert.
+Wer den Wandel allein verehrt, verliert leicht die Richtung. Wer ihm niemals Raum gewährt, kann das bewahren wollen, was unter neuen Bedingungen seinen Zweck nicht mehr erfüllt. Thalors Welle erinnert daran, dass ein Weg auch dann derselben Aufgabe dienen kann, wenn seine Gestalt sich ändert.
 
 ## Redaktioneller Quellen- und Unterrichtsvermerk
 
