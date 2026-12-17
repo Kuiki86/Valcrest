@@ -10,20 +10,20 @@ const assert=require('node:assert/strict');
   const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
-  // Since 08.12.2026 the V4.0 switch and the benchmark live in the collapsed developer section of the DM settings.
+  // Since 08.12.2026 the prompt test switch and the benchmark live in the collapsed developer section of the DM settings.
   const open=async()=>{await page.locator('[data-a="dmxOpen"]').first().click({timeout:30000});const d=page.locator('#mbox details',{has:page.locator('summary',{hasText:'Entwicklung'})});await d.waitFor();/* the modal may re-render once after opening */for(let i=0;i<10;i++){if(await d.evaluate(e=>e.open).catch(()=>false)){await page.waitForTimeout(150);if(await d.evaluate(e=>e.open).catch(()=>false))break}else await d.locator('summary').click().catch(()=>{});await page.waitForTimeout(150)}};
-  const toggle=page.locator('#mbox [data-a="dmxV40"]');
+  const toggle=page.locator('#mbox [data-a="dmxNeu"]');
   await open();await toggle.waitFor({state:'visible'});
   assert.equal(await toggle.getAttribute('aria-pressed'),'false');
-  assert.equal(await page.evaluate(()=>typeof globalThis.ValcrestPromptV40?.compose),'function');
+  assert.equal(await page.evaluate(()=>typeof globalThis.ValcrestPromptOrder?.compose),'function');
   await toggle.click();assert.equal(await toggle.getAttribute('aria-pressed'),'true');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('valcrest.dmV40.prompt')),'1');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('valcrest.dmNeu')),'1');
   await page.reload({waitUntil:'domcontentloaded'});await open();
   assert.equal(await toggle.getAttribute('aria-pressed'),'true');
   await toggle.click();assert.equal(await toggle.getAttribute('aria-pressed'),'false');
   await page.reload({waitUntil:'domcontentloaded'});await open();
   assert.equal(await toggle.getAttribute('aria-pressed'),'false');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('valcrest.dmV40.prompt')),'0');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('valcrest.dmNeu')),'0');
   const bench=()=>page.locator('#mbox [data-a="dmxBenchOpen"]').click();
   const raw=Array.from({length:39},(_,i)=>[1,2].map(n=>JSON.stringify({id:i.toString(16).padStart(16,'0')+'-'+n,prompt:'Synthetic '+i+' '+n,modelTier:'default'}))).flat().join('\n');
   await bench();
@@ -36,7 +36,7 @@ const assert=require('node:assert/strict');
   const calls=[];let failNext=false;
   await context.route('https://api.openai.com/v1/chat/completions',async route=>{
     const body=route.request().postDataJSON();calls.push(body);
-    if(failNext){failNext=false;await route.fulfill({status:429,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({error:{message:'mock rate limit'}})});return}
+    if(failNext){failNext=false;await route.fulfill({status:401,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({error:{message:'mock invalid key'}})});return}
     await route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({choices:[{message:{content:'mock response'},finish_reason:'stop'}],usage:{prompt_tokens:10,completion_tokens:2,total_tokens:12}})});
   });
   await page.evaluate(()=>localStorage.setItem('valcrest-dm',JSON.stringify({prov:'openai',key:'sk-test-only',models:{default:'gpt-5-mini'},fx:{noStream:true}})));
@@ -82,12 +82,12 @@ const assert=require('node:assert/strict');
   assert.equal(calls.length,5);
   assert.equal(await page.evaluate(()=>globalThis.ValcrestBenchmarkV40.restore(localStorage).results.length),4);
   const dl=page.waitForEvent('download');await page.locator('[data-a="dmxBenchExport"]').click();
-  const download=await dl;assert.equal(download.suggestedFilename(),'valcrest-v40-responses.jsonl');
+  const download=await dl;assert.equal(download.suggestedFilename(),'valcrest-vergleich-antworten.jsonl');
   const stream=await download.createReadStream(),chunks=[];for await(const chunk of stream)chunks.push(chunk);
   const rows=Buffer.concat(chunks).toString('utf8').trim().split('\n').map(JSON.parse);
   assert.equal(rows.length,4);assert.equal(new Set(rows.map(r=>r.id)).size,4);assert.equal(rows[0].usage.input,10);
   page.once('dialog',d=>d.accept());await page.locator('[data-a="dmxBenchReset"]').click();
-  await page.waitForFunction(()=>localStorage.getItem('valcrest.dmV40.benchmark.v1')===null);
+  await page.waitForFunction(()=>localStorage.getItem('valcrest.dmNeu.benchmark.v1')===null);
   assert.ok((await page.locator('#mbox').innerText()).includes('0/78 Antworten'));
   assert.deepEqual(errors,[]);
   // Real service worker installation and offline reload in an isolated context.
@@ -103,15 +103,15 @@ const assert=require('node:assert/strict');
     const paths=(await Promise.all(names.map(async n=>(await (await caches.open(n)).keys()).map(r=>new URL(r.url).pathname)))).flat();
     return paths.filter(p=>p.startsWith('/data/dm-v'));
    });
-   assert.equal(new Set(cached).size,12);
+   assert.equal(new Set(cached).size,11);
    await offline.setOffline(true);
    await op.reload({waitUntil:'domcontentloaded'});
-   assert.equal(await op.evaluate(()=>typeof globalThis.ValcrestPromptV40?.compose),'function');
+   assert.equal(await op.evaluate(()=>typeof globalThis.ValcrestPromptOrder?.compose),'function');
    assert.equal(await op.evaluate(()=>typeof globalThis.ValcrestBenchmarkV40?.restore),'function');
    await op.locator('[data-a="dmxOpen"]').first().click();
    await op.locator('#mbox details summary',{hasText:'Entwicklung'}).click();
    await op.locator('[data-a="dmxBenchOpen"]').click();
-   assert.ok((await op.locator('#mbox').innerText()).includes('V4.0 Modellbenchmark'));
+   assert.ok((await op.locator('#mbox').innerText()).includes('Vergleich: heute gegen neu'));
    assert.equal(await op.evaluate(async()=>{try{const r=await fetch('/data/nonexistent-dm-test.js');return !r.ok}catch(_){return true}}),true);
   }finally{await offline.close()}
   console.log('V4.0 Chromium: menu, opt-in, persistence, rollback and module load passed');

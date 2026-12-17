@@ -3,7 +3,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),cryp
 const {evaluate,dimensions}=require('./dm-v40-quality-evaluate.cjs');
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'valcrest-quality-'));
 try{
- const fixtures=Array.from({length:39},(_,i)=>({id:'synthetic-'+i,baseline:'original '+i,v40_runtime:'candidate '+i,routing_host:'default'}));
+ const fixtures=Array.from({length:39},(_,i)=>({id:'synthetic-'+i,heute:'original '+i,neu:'candidate '+i,routing_host:'default'}));
  const input=path.join(dir,'fixtures.json'),out=path.join(dir,'out');
  fs.writeFileSync(input,JSON.stringify(fixtures));
  execFileSync(process.execPath,[path.join(__dirname,'dm-v40-quality-export.cjs'),input,out]);

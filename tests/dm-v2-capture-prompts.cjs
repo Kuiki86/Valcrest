@@ -849,24 +849,18 @@ for(const f of sandbox.captureResult){
  }
  console.log('V3.9 combined: 39 fixtures; V4.0 release gate fail-closed');
 }
-// V4.0 runtime parity: the actual browser module must reproduce the measured
-// offline candidate. Compare exact prompt strings, not just character counts.
+// Vergleich "heute gegen neu": heute = Laufzeit-Prompt mit V2.2, neu = dieselben Zeilen in neuer Reihenfolge.
 {
- const runtime=sandbox.ValcrestPromptV40;
- assert(runtime&&typeof runtime.compose==='function','V4 runtime module missing');
- let changed=0;
+ const runtime=sandbox.ValcrestPromptOrder;
+ assert(runtime&&typeof runtime.compose==='function','Prompt order module missing');
+ const end=vm.runInContext('DM_ROLE_END',sandbox);
  for(const f of sandbox.captureResult){
-  const before=f.v22_conservative;
-  const r=runtime.compose(before,true);
-  assert.equal(r.prompt,f.v39_prompt,'V4 runtime parity failed: '+f.id);
-  assert.equal(runtime.compose(before,false).prompt,before);
-  assert.equal(runtime.compose(r.prompt,true).prompt,r.prompt);
-  if(r.prompt!==before)changed++;
-  f.v40_runtime=r.prompt;
-require('./dm-v21-schema.cjs').checkWorldObjects(sandbox.doorProbe,sandbox.doorRecall,sandbox.cupboardProbe);
+  const r=runtime.compose(f.v22_conservative);
+  assert.equal(r.applied,true,'Prompt order not applied: '+f.id);
+  f.heute=f.v22_conservative+end;f.neu=r.prompt+end;
  }
- assert.equal(changed,39,'V4 runtime did not improve every fixture');
- console.log('V4.0 actual browser module parity: '+changed+'/39 prompts identical to offline candidate');
+ require('./dm-v21-schema.cjs').checkWorldObjects(sandbox.doorProbe,sandbox.doorRecall,sandbox.cupboardProbe);
+ console.log('Prompt order: 39/39 prompts reordered');
 }
 require('./dm-v21-schema.cjs').checkWorldChest(sandbox.chestProbe,sandbox.chestRecall);
 require('./dm-v21-schema.cjs').checkWorldChest(sandbox.chestProbe,sandbox.chestGeneric);
