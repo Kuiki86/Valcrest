@@ -33,7 +33,7 @@ async function open(page){
  return panel;
 }
 
-// P1: exercise the first real lesson in every discipline and continue
+// P1b: exercise free level-one lessons in every discipline and continue
 // Electrica through its third scalar reference trial. Each workshop scene
 // with its approved existing mentor is a test fixture, NOT evidence of a
 // full navigation/DM playthrough. No fabricated progress or host receipts.
@@ -47,8 +47,13 @@ async function nativeProgress(page,taskId){
   attempts:Object.values(S.spellcraft?.workshop?.attempts??{}).filter(x=>x.taskId===id).map(x=>structuredClone(x))}),taskId);
 }
 async function verifyDisciplineEntrances(page){
- const sequence=[['bann','MEC-001'],['bann','MAT-001'],['bann','ALC-001'],['bann','THE-001'],
-  ...Array.from({length:6},(_,i)=>['elementar','ELE-00'+(i+1)]),['geist','OPT-001'],['natur','VIT-001']];
+ // Complete the level-one free-study paths; ALC-004 is a paid practical
+ // checkpoint and is intentionally deferred to a separate reservation test.
+ const range=(mentor,prefix,start,end)=>Array.from({length:end-start+1},(_,i)=>[mentor,prefix+'-'+String(start+i).padStart(3,'0')]);
+ const sequence=[...range('bann','ARC',2,4),...range('bann','MEC',1,3),
+  ...range('bann','MAT',1,3),...range('bann','ALC',1,3),...range('bann','THE',1,2),
+  ...range('elementar','ELE',1,6),...range('geist','OPT',1,3),...range('natur','VIT',1,3)];
+ A.equal(sequence.length,26);
  const expected=new Set(['ARC-001']);let lastMentor=null;
  const allAwards=()=>page.evaluate(()=>structuredClone(S.spellcraft?.workshop?.research?.awards??{}));
  for(const [mentor,id] of sequence){
@@ -116,10 +121,10 @@ async function verifyDisciplineEntrances(page){
   A.deepEqual(Object.keys(await allAwards()).sort(),[...expected].sort(),'one canonical award per solved task');
   console.log('PASS native discipline '+id+' / '+attempt.trial+' / '+done.award.xpHundredths/100+' research XP');
  }
- const awards=await allAwards();A.equal(Object.keys(awards).length,13);
+ const awards=await allAwards();A.equal(Object.keys(awards).length,27);
  await page.reload();await resume(page);
- A.deepEqual(await allAwards(),awards,'all 13 real completions survive reload');
- console.log('PASS all eight native discipline entrances + all three scalar trials, 13 completed tasks, no synthetic grants');
+ A.deepEqual(await allAwards(),awards,'all 27 real completions survive reload');
+ console.log('PASS all eight native discipline entrances + all three scalar trials, 27 completed tasks, no synthetic grants');
 }
 
 (async()=>{
