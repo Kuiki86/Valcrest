@@ -1,0 +1,104 @@
+{
+  "courseId": "arcane-research",
+  "reviewNote": "Eigenständig formulierte Sachzusammenfassungen, am Original abgeglichen. Nur allgemeine Theorie, keine Aufgabenparameter, keine Antworten laufender Versuche. Kein externes Fachgutachten.",
+  "lessons": [
+    {
+      "id": "MEC-001",
+      "title": "Mechanica – Drehmoment und Gleichgewicht",
+      "status": "approved",
+      "relatedIds": []
+    },
+    {
+      "id": "OPT-001",
+      "title": "Optica – Reflexion",
+      "status": "approved",
+      "relatedIds": []
+    },
+    {
+      "id": "ELE-006",
+      "title": "Electrica – Teilströme und Knotenregel",
+      "status": "approved",
+      "relatedIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "NASA-TORQUE",
+      "title": "NASA Glenn Research Center – Torque (Moment)",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/torque-moment/",
+      "locator": "Vector; Pivot; Examples",
+      "revision": "Abrufstand 2026-12-17",
+      "reviewedOn": "2026-12-17",
+      "domain": "real",
+      "status": "approved"
+    },
+    {
+      "id": "NASA-BALANCE",
+      "title": "NASA Glenn Research Center – Equilibrium of Torques",
+      "url": "https://www.grc.nasa.gov/www/k-12/airplane/equilibt.html",
+      "locator": "Equilibrium of torques",
+      "revision": "Abrufstand 2026-12-17",
+      "reviewedOn": "2026-12-17",
+      "domain": "real",
+      "status": "approved"
+    },
+    {
+      "id": "NASA-REFLECTION",
+      "title": "NASA – Appendix C: Definitions",
+      "url": "https://www.nasa.gov/reference/appendix-c-vol-2/",
+      "locator": "Specular Reflectance",
+      "revision": "Abrufstand 2026-12-17",
+      "reviewedOn": "2026-12-17",
+      "domain": "real",
+      "status": "approved"
+    },
+    {
+      "id": "DOE-CURRENT",
+      "title": "US Department of Energy – Fundamentals Handbook, Electrical Science, Vol. 1",
+      "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL1.pdf#page=142",
+      "locator": "ES-02 Basic DC Theory, S. 46, Abb. 35; PDF-S. 142",
+      "revision": "DOE-HDBK-1011/1-92, Rev. 0",
+      "reviewedOn": "2026-12-17",
+      "domain": "real",
+      "status": "approved"
+    }
+  ],
+  "passages": [
+    {
+      "id": "MEC-TORQUE",
+      "lessonId": "MEC-001",
+      "sourceId": "NASA-TORQUE",
+      "section": "Vector; Pivot",
+      "text": "Das Drehmoment beschreibt die Drehwirkung einer Kraft um einen Bezugspunkt. Sein Betrag ist Kraft mal senkrechter Abstand der Wirkungslinie zum Drehpunkt (M = F × l⊥). Wirkt die Kraft durch den Drehpunkt, verschwindet dieses Drehmoment. Drehsinn und Betrag müssen getrennt betrachtet werden.",
+      "status": "approved",
+      "domain": "real"
+    },
+    {
+      "id": "MEC-BALANCE",
+      "lessonId": "MEC-001",
+      "sourceId": "NASA-BALANCE",
+      "section": "Equilibrium of torques",
+      "text": "Bei einem Körper im Drehgleichgewicht heben sich die Drehmomente um denselben Bezugspunkt algebraisch auf. Ein größerer senkrechter Hebelarm kann deshalb eine geringere Kraft ausgleichen. Das beschreibt die Drehbilanz, nicht automatisch jede Bedingung für vollständiges statisches Gleichgewicht.",
+      "status": "approved",
+      "domain": "real"
+    },
+    {
+      "id": "OPT-REFLECTION",
+      "lessonId": "OPT-001",
+      "sourceId": "NASA-REFLECTION",
+      "section": "Specular Reflectance",
+      "text": "Bei ideal spiegelnder Reflexion ist der Winkel des austretenden Strahls zur Flächennormalen genauso groß wie der Einfallswinkel. Beide Winkel werden zum Lot und nicht zur Spiegelfläche gemessen. An einer rauen Oberfläche können reflektierte Strahlen über viele Richtungen verteilt sein.",
+      "status": "approved",
+      "domain": "real"
+    },
+    {
+      "id": "ELE-JUNCTION",
+      "lessonId": "ELE-006",
+      "sourceId": "DOE-CURRENT",
+      "section": "ES-02 S. 46, Abb. 35",
+      "text": "An einem Knoten eines idealisierten stationären Stromkreises ist die Summe der zufließenden Stromstärken gleich der Summe der abfließenden Stromstärken. Ein Strom kann sich auf mehrere Zweige verteilen und an einem späteren Knoten wieder zusammenfließen. Die Knotenregel allein legt die einzelnen Zweigströme nicht in jeder Schaltung eindeutig fest.",
+      "status": "approved",
+      "domain": "real"
+    }
+  ]
+}

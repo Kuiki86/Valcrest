@@ -18,7 +18,7 @@ function mount(target,{readAccess,readCatalog}){
  const p={root:box,readAccess,readCatalog,input,button,status,log,busy:false,session:null,id:'teaching-'+(++serial)};active=p;target.append(box);
  button.addEventListener('click',()=>{void ask(p,input.value)});
  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();void ask(p,input.value)}});
- return true;
+ return ()=>{if(active===p)dispose()};
 }
 async function request(prompt){
  const sample=await getSample();if(!sample)throw Error('TEACH_NO_PROVIDER');
@@ -81,5 +81,13 @@ function syncModal(target){
   return r.json();
  }});
 }
-root.ValcrestNativeTeaching=Object.freeze({mount,dispose,syncModal,routeFree});
+function mountResearch(target,readAccess){
+ return mount(target,{readAccess,readCatalog:async course=>{
+  if(course!=='arcane-research')throw Error('TEACH_COURSE');
+  const r=await fetch(new URL('data/teaching/catalogs/arcane-research.json',document.baseURI));
+  if(!r.ok)throw Error('TEACH_CATALOG');
+  return r.json();
+ }});
+}
+root.ValcrestNativeTeaching=Object.freeze({mount,dispose,syncModal,routeFree,mountResearch});
 })(globalThis);
