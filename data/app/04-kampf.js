@@ -617,7 +617,7 @@ const spellcraftSummonUnit=c=>c?.scSummon?.units?.[0]??null;
 const spellcraftSummonActive=c=>!!c?.scSummon&&!spellcraftInNullzone('hero')&&!(spellcraftSummonUnit(c)&&spellcraftInNullzone({x:spellcraftSummonUnit(c).x,y:spellcraftSummonUnit(c).y}));
 const spellcraftSummonDamage=k=>Math.max(1,Math.round((dice(k.original.dice[0],k.original.dice[1])+k.original.db)*k.pct/100));
 function spellcraftSummonResist(t,k){return spellcraftPlagueResists(t,k.rank)}
-function spellcraftSummonBite(c,u,t){const k=c.scSummon,r=1+rnd(20);if(k.key==='tiergeist')k.revealed=c.round;if(r===1||(r!==20&&r+u.atk<t.ac)){clog(`${k.label} verfehlt ${t.name} (${r}+${u.atk} gegen RK ${t.ac}).`);return}
+function spellcraftSummonBite(c,u,t){const k=c.scSummon,r0=1+rnd(20),r=k.blind?Math.min(r0,1+rnd(20)):r0;if(k.key==='tiergeist')k.revealed=c.round;if(r===1||(r!==20&&r+u.atk<t.ac)){clog(`${k.label} verfehlt ${t.name} (${r}+${u.atk} gegen RK ${t.ac}).`);return}
  const hp0=t.hp;hitEnemy(t,spellcraftSummonDamage(k),k.original.element,{src:k.label});const dealt=Math.max(0,hp0-Math.max(0,t.hp));
  if(k.key==='blutpakt'&&k.rank>=4&&dealt>1){const n=Math.floor(dealt/2);healHero(n);clog(`Lebensraub: Du erhältst ${n} LP.`)}
  if(t.hp<=0)return;const K=k.key;
@@ -643,16 +643,17 @@ function spellcraftGhostSee(c){const k=c.scSummon,u=spellcraftSummonUnit(c),r=sp
 function spellcraftSummonAura(e,key){const c=C(),k=c?.scSummon,u=spellcraftSummonUnit(c);if(!k||k.key!==key||k.rank<3||!spellcraftSummonActive(c))return false;return Math.max(Math.abs(e.x-u.x),Math.abs(e.y-u.y))<=k.rank}
 const spellcraftShadowAura=e=>spellcraftSummonAura(e,'loafluch');
 function spellcraftLightAura(c){const k=c.scSummon;if(!k||k.key!=='heiligeslicht'||k.rank<3)return;const chance=[20,30,40,50][k.rank-1]??50;for(const e of alive().filter(x=>spellcraftSummonAura(x,'heiligeslicht'))){if(e.scLightTry===c.round)continue;e.scLightTry=c.round;if(rnd(100)<chance){spellcraftEnemyWrite(e,'blinded','max',2);clog(`Das Licht des Elementars blendet ${e.name} (2 Runden).`)}}}
-function spellcraftSummonAct(c){const k=c?.scSummon;if(!k||!spellcraftSummonActive(c)||!c.g)return;const u=spellcraftSummonUnit(c),[hx,hy]=c.g.h,hero={x:hx,y:hy},h=H();
+function spellcraftSummonAct(c){const k=c?.scSummon;if(!k||!spellcraftSummonActive(c)||!c.g)return;const cs=spellcraftSummonCondTurn(c);if(!c.scSummon||cs.skip)return;const u=spellcraftSummonUnit(c),[hx,hy]=c.g.h,hero={x:hx,y:hy},h=H(),mv=cs.slow?Math.max(1,Math.floor(u.movement/2)):u.movement;k.blind=cs.blind;
  if(k.key==='dornen'&&k.rank>=4&&u.hp<u.max){const n=Math.min(u.max-u.hp,Math.max(1,Math.round(3*k.pct/100)));u.hp+=n;clog(`${k.label} regeneriert ${n} LP.`)}
- if(k.key==='natur_heilung'){if(Math.max(Math.abs(u.x-hx),Math.abs(u.y-hy))>1)spellcraftSummonStep(c,u,hero,u.movement);if(h.hp<maxHp()){const n=Math.max(1,Math.round(dice(1,8)*k.pct/100));healHero(n);clog(`${k.label} heilt dich um ${n} LP.`)}return}
+ if(k.key==='natur_heilung'){if(Math.max(Math.abs(u.x-hx),Math.abs(u.y-hy))>1)spellcraftSummonStep(c,u,hero,mv);if(h.hp<maxHp()){const n=Math.max(1,Math.round(dice(1,8)*k.pct/100));healHero(n);clog(`${k.label} heilt dich um ${n} LP.`)}return}
  if(k.key==='steinhaut'&&k.rank>=4&&k.guards>0&&!(c.shield>0)){k.guards--;spellcraftShieldAdd(c,Math.max(1,Math.round(5*k.pct/100)));clog(`${k.label} umgibt dich mit Stein: Schild ${Math.max(1,Math.round(5*k.pct/100))} (noch ${k.guards}).`);spellcraftLightAura(c);return}
- if(k.cmd==='follow'||k.cmd==='protect'){if(Math.max(Math.abs(u.x-hx),Math.abs(u.y-hy))>1)spellcraftSummonStep(c,u,hero,u.movement)}
- let t=null;if(k.cmd==='attack'){t=target()&&target().hp>0?target():alive()[0];if(t)spellcraftSummonStep(c,u,t,u.movement)}
+ if(k.cmd==='follow'||k.cmd==='protect'){if(Math.max(Math.abs(u.x-hx),Math.abs(u.y-hy))>1)spellcraftSummonStep(c,u,hero,mv)}
+ let t=null;if(k.cmd==='attack'){t=target()&&target().hp>0?target():alive()[0];if(t)spellcraftSummonStep(c,u,t,mv)}
  else if(k.cmd==='protect')t=alive().find(e=>dHero(e)<=1&&spellcraftAdj(u,e));
  else if(k.cmd==='hold')t=alive().find(e=>spellcraftAdj(u,e));
  if(k.key==='tiergeist')spellcraftGhostSee(c);spellcraftLightAura(c);
  if(!t||!spellcraftAdj(u,t))return;
+ if(cs.noAttack){clog(`${k.label} ist verängstigt und greift nicht an.`);return}
  if(spellcraftSummonSpecial(c,u,t))return;
  if(k.key==='bear'&&k.rank>=4&&k.frenzy==null){k.frenzy=2;clog('Der Bär gerät in Raserei: 2 Angriffe pro Runde.')}
  spellcraftSummonBite(c,u,t);if(k.frenzy>0){if(t.hp>0)spellcraftSummonBite(c,u,t);k.frenzy--}}
@@ -666,9 +667,42 @@ function spellcraftWebTurn(e){const c=C();if(e.scRooted){e.scRooted--;if(e.scRoo
 function spellcraftSummonTarget(e){const c=C(),k=c?.scSummon,u=spellcraftSummonUnit(c);if(!u||!spellcraftSummonActive(c)||e.ranged)return null;if(k.key==='tiergeist'&&k.revealed!==c.round)return null;return spellcraftAdj(u,e)&&dHero(e)>1?u:null}
 // Geistergefährte: enemies next to it attack with disadvantage.
 const spellcraftGhostDistracts=e=>{const c=C(),k=c?.scSummon,u=spellcraftSummonUnit(c);return !!k&&k.key==='tiergeist'&&spellcraftSummonActive(c)&&spellcraftAdj(u,e)};
-function spellcraftSummonHit(c,e,u,roll){const k=c.scSummon,nm=k.label;if(roll!==20&&(roll===1||roll+(e.atk||0)<u.ac)){clog(`${e.name} verfehlt ${nm}.`);return}let n=Math.max(1,(e.dmg?dice(e.dmg[0],e.dmg[1]):3)+(e.db||0));
- if(k.key==='tiergeist'&&(!e.el||e.el==='phys'))n=Math.max(1,Math.floor(n/2));if(k.key==='todesgriff'&&e.el==='licht')n*=2;
- u.hp-=n;clog(`${e.name} trifft ${nm}: ${n} Schaden (${Math.max(0,u.hp)}/${u.max}).`);if(u.hp<=0)spellcraftSummonEnd(c,`${nm} fällt und vergeht.`)}
+/* Decision 79 (author: creatures burn too, conditions combine): summoned
+   creatures take conditions like the hero from enemy hits (elite heavy blow
+   stuns, Giftzahn poisons, element conditions with the hero's chances) and
+   from hazard fields; burning 1d6, poison and bleeding 1d4 at their action;
+   stunned or frozen lose the action, feared do not attack, blinded bite with
+   disadvantage, slowed move half. Combinations as on enemies: lightning on
+   wet x1.5 and stuns, earth or a heavy blow on frozen x2 and shatters, fire
+   thaws frozen, wind fans the fire (+2 rounds burning).
+   Self-decided: an elemental is immune to its own element's condition and the
+   fire elemental to burning, the frost elemental to frozen; the
+   Knochenwächter to poison, fear and plague (decision 78); the ghost takes no
+   conditions from weapons; the duration counts down at the creature's action. */
+const SPELLCRAFT_SUMMON_IMMUNE={todesgriff:['poisoned','feared','diseased'],funke:['burning'],frostsplitter:['frozen','wet']};
+function spellcraftSummonCondImmune(k,cond){if((SPELLCRAFT_SUMMON_IMMUNE[k.key]??[]).includes(cond))return true;const el=k.original?.element;return !!el&&el!=='phys'&&ELCOND[el]?.[0]===cond}
+function spellcraftSummonCond(c,cond,n){const k=c?.scSummon,u=spellcraftSummonUnit(c);if(!k||!u||u.hp<=0)return false;if(spellcraftSummonCondImmune(k,cond)){clog(`${k.label} ist immun gegen ${COND[cond]??cond}.`);return false}u.cond??={};u.cond[cond]=Math.max(u.cond[cond]||0,n);clog(`${k.label}: ${COND[cond]??cond}.`);return true}
+function spellcraftSummonHurt(c,n,el,src){const k=c.scSummon,u=spellcraftSummonUnit(c);u.cond??={};const notes=[];
+ if(el==='blitz'&&u.cond.wet){n=Math.round(n*1.5);delete u.cond.wet;notes.push('Nass + Blitz');spellcraftSummonCond(c,'stunned',1)}
+ if((el==='erde'||src?.wucht)&&u.cond.frozen){n*=2;delete u.cond.frozen;notes.push('zerschmettert')}
+ if(el==='feuer'&&u.cond.frozen){delete u.cond.frozen;notes.push('taut auf')}
+ if(el==='wind'&&u.cond.burning){u.cond.burning+=2;notes.push('Wind facht das Feuer an')}
+ if(k.key==='todesgriff'&&el==='licht')n*=2;
+ u.hp-=n;clog(`${src?.name??'Schaden'} trifft ${k.label}: ${n} ${EL[el]?.[0]??''}-Schaden (${Math.max(0,u.hp)}/${u.max})${notes.length?' – '+notes.join(', '):''}.`);if(u.hp<=0){spellcraftSummonEnd(c,`${k.label} fällt und vergeht.`);return false}return true}
+function spellcraftSummonHit(c,e,u,roll){const k=c.scSummon,nm=k.label;if(roll!==20&&(roll===1||roll+(e.atk||0)<u.ac)){clog(`${e.name} verfehlt ${nm}.`);return}
+ const el=spellcraftEnemyAttackElement(e)||'phys';let n=Math.max(1,(e.dmg?dice(e.dmg[0],e.dmg[1]):3)+(e.db||0)),wucht=false;if(e.tier==='elite'&&Math.random()<.25){n=Math.round(n*1.5);wucht=true}
+ if(k.key==='tiergeist'&&el==='phys')n=Math.max(1,Math.floor(n/2));
+ if(!spellcraftSummonHurt(c,n,el,{name:e.name,wucht}))return;if(k.key==='tiergeist'&&el==='phys')return;
+ if(wucht)spellcraftSummonCond(c,'stunned',1);if(e.sig==='giftzahn'&&Math.random()<.4)spellcraftSummonCond(c,'poisoned',2);
+ const ec=ELCOND[el];if(ec&&['burning','poisoned','bleeding','stunned','frozen','feared','blinded','slowed','wet'].includes(ec[0])&&Math.random()<ec[1]*.6)spellcraftSummonCond(c,ec[0],ec[0]==='stunned'?1:2)}
+// Hazard fields under the creature (same exposure as hero and enemies).
+function spellcraftSummonExposure(c){const k=c?.scSummon,u=spellcraftSummonUnit(c),a=c?.g?.combat2,b=globalThis.ValcrestCombatHazards;if(!k||!u||!a||!b?.exposure)return;
+ for(const z of b.exposure(a,[{x:u.x,y:u.y}])){if(!c.scSummon)return;if(z.damage&&!spellcraftSummonHurt(c,z.damage,z.element||'phys',{name:'Umweltgefahr'}))return;const st=z.status==='shocked'?'stunned':z.status;if(['burning','wet','stunned'].includes(st))spellcraftSummonCond(c,st,1)}}
+// Start of the creature's action: damage over time, then whether it may act.
+function spellcraftSummonCondTurn(c){const k=c.scSummon,u=spellcraftSummonUnit(c);spellcraftSummonExposure(c);if(!c.scSummon)return {skip:true};const q=u.cond??{};
+ for(const cond of ['burning','poisoned','bleeding'])if(q[cond]){const n=dice(1,cond==='burning'?6:4);clog(`${k.label} leidet unter ${COND[cond]}:`);if(!spellcraftSummonHurt(c,n,cond==='burning'?'feuer':cond==='poisoned'?'natur':'blut',{name:COND[cond]}))return {skip:true}}
+ const out={skip:!!(q.stunned||q.frozen),noAttack:!!q.feared,blind:!!q.blinded,slow:!!q.slowed};if(out.skip)clog(`${k.label} ist ${q.frozen?'eingefroren':'betäubt'} und handelt nicht.`);
+ for(const cond of Object.keys(q)){q[cond]--;if(q[cond]<=0)delete q[cond]}return out}
 /* ============ Decision 68: Spellcraft outside combat (castModal) ============
    Story insights (decision 66): the DM narrates within a fixed spoiler limit.
    Arkane Analyse is resolved by the game itself (no DM, curses never shown).

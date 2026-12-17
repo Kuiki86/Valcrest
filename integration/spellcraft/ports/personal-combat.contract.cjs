@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward','spellcraftSummonAct','spellcraftSummonCommand','spellcraftSummonTick','spellcraftWebTurn','spellcraftSummonOriginal','spellcraftSummonOptions','spellcraftSummonTarget','spellcraftSummonHit','spellcraftShadowAura','spellcraftGhostDistracts'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward','spellcraftSummonAct','spellcraftSummonCommand','spellcraftSummonTick','spellcraftWebTurn','spellcraftSummonOriginal','spellcraftSummonOptions','spellcraftSummonTarget','spellcraftSummonHit','spellcraftShadowAura','spellcraftGhostDistracts','spellcraftSummonCond','spellcraftSummonHurt'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -644,4 +644,21 @@ test('Licht- und Schattenelementar auras; Geistergefährte, Knochenwächter, Leb
  g.e.atk=99;g.e.dmg=[1,1];g.e.db=9;const hp=g.u.hp;g.g.spellcraftSummonHit(g.c,g.e,g.u,10);A.equal(hp-g.u.hp,5,'weapons hit for half');
  const k=fusionSummon('pair:G-026:todesgriff',1);const n1=k.c.log.length;roll(k.g,2);k.g.spellcraftSummonAct(k.c);A.ok(lines(k.c,n1).some(l=>/Schatten/.test(l)));A.equal(k.u.max,30,'50 x 60 %');
  const lh=fusionSummon('pair:G-026:natur_heilung',1);lh.hero.hp=1;lh.g.spellcraftSummonAct(lh.c);A.ok(lh.hero.hp>1,'heals');A.equal(lh.e.hp,300,'does not attack');
+});
+
+// Decision 79: creatures take conditions and combinations.
+test('Beschwörungen brennen: enemy element hits give conditions, damage over time at their action, stun skips it, immunities',()=>{
+ const x=summonSetup(2,[{name:'Feuerkobold',level:1,tier:'normal'}]);x.g.spellcraftPersonalCast('B','wolf');const k=x.c.scSummon,u=k.units[0],e=x.c.en[0];u.hp=u.max=99;
+ e.el='feuer';e.atk=99;e.dmg=[1,1];e.db=0;roll(x.g,1);x.g.spellcraftSummonHit(x.c,e,u,10);A.ok(u.cond.burning>0,'a fire hit can set it on fire');
+ const hp=u.hp;roll(x.g,10);x.g.spellcraftSummonAct(x.c);A.ok(u.hp<hp,'burning damage at its action');
+ x.g.spellcraftSummonCond(x.c,'stunned',1);const pos=[u.x,u.y],ehp=e.hp;x.g.spellcraftSummonAct(x.c);A.deepEqual([u.x,u.y],pos);A.equal(e.hp,ehp,'stunned: no action');A.equal(u.cond.stunned,undefined,'counts down');
+ const f=fusionSummon('pair:G-026:funke',2);A.equal(f.g.spellcraftSummonCond(f.c,'burning',2),false,'the fire elemental does not burn');
+ const b=fusionSummon('pair:G-026:todesgriff',2);A.equal(b.g.spellcraftSummonCond(b.c,'poisoned',2),false);A.equal(b.g.spellcraftSummonCond(b.c,'burning',2),true);
+});
+test('Beschwörungen: conditions combine (lightning on wet, earth on frozen, fire thaws, wind fans fire)',()=>{
+ const x=summonSetup(4);x.g.spellcraftPersonalCast('B','bear');const u=x.c.scSummon.units[0];u.hp=u.max=999;
+ x.g.spellcraftSummonCond(x.c,'wet',2);let hp=u.hp;x.g.spellcraftSummonHurt(x.c,10,'blitz',{name:'T'});A.equal(hp-u.hp,15);A.equal(u.cond.wet,undefined);A.ok(u.cond.stunned>0);
+ x.g.spellcraftSummonCond(x.c,'frozen',2);hp=u.hp;x.g.spellcraftSummonHurt(x.c,10,'erde',{name:'T'});A.equal(hp-u.hp,20,'shatter');A.equal(u.cond.frozen,undefined);
+ x.g.spellcraftSummonCond(x.c,'frozen',2);x.g.spellcraftSummonHurt(x.c,1,'feuer',{name:'T'});A.equal(u.cond.frozen,undefined,'thaws');
+ x.g.spellcraftSummonCond(x.c,'burning',2);x.g.spellcraftSummonHurt(x.c,1,'wind',{name:'T'});A.equal(u.cond.burning,4,'wind fans the fire');
 });

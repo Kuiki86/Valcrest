@@ -1007,3 +1007,11 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
   - Lebenshüter heilt dich jede Runde um 1W8 (skaliert), greift nicht an.
 - **Selbst festgelegt:** Kettensprünge bis 3 Felder; Rückstoß prallt an Wänden und Akteuren (1W6); der Erdschild kommt, wenn du keinen Schild hast; der Lebenshüter heilt ab Rang I und nur, wenn du verletzt bist; Gleiten = Sprung auf ein freies Feld neben dem Ziel innerhalb der Bewegung; Fähigkeiten der Fusionen richten sich nach dem Fusionsrang; Bosse werden nicht festgehalten oder gestoßen; Beschwörungen nehmen keine Zustände an, daher wirken die Immunitäten des Knochenwächters derzeit nur als Regelstand.
 - Tests: `personal-combat.contract.cjs` (65), `native-rediscovery.contract.mjs` (Feuerelementar), `story-spells.contract.cjs`, Browsertest.
+
+## 79 · Zustände für Beschwörungen (17.12.2026, Autor: „Beschwörungen müssen auch brennen und so können zustände verbinden“)
+
+- Beschworene Wesen nehmen Zustände an wie der Held: Wuchtschlag von Eliten betäubt, Giftzahn vergiftet, Elementtreffer mit den Chancen des Helden (Feuer brennt, Natur vergiftet, Blut lässt bluten, Blitz betäubt, Frost nässt, Erde verlangsamt, Licht blendet, Schatten ängstigt); dazu Umweltgefahren unter ihrem Feld.
+- Brennen 1W6, Gift und Blutung 1W4 zu Beginn ihrer Aktion; betäubt oder eingefroren: keine Aktion; verängstigt: kein Angriff; geblendet: Angriff mit Nachteil; verlangsamt: halbe Bewegung.
+- Verbindungen wie bei Gegnern: Blitz auf Nass ×1,5 und betäubt, Erde oder Wuchtschlag auf Eingefroren ×2 (zerschmettert), Feuer taut auf, Wind facht Brennen an (+2 Runden).
+- Selbst festgelegt: Elementare sind gegen den Zustand ihres eigenen Elements immun (Feuer gegen Brennen, Frost gegen Nass und Eingefroren); die Immunitäten des Knochenwächters (Gift, Furcht, Seuche) aus 78 wirken jetzt; Waffen verursachen beim Geistergefährten keine Zustände; die Dauer läuft bei der Aktion des Wesens ab; die Zustände stehen in der Statuszeile.
+- Tests: `personal-combat.contract.cjs` (67).
