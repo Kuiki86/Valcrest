@@ -32,6 +32,96 @@ async function open(page){
  try{await panel.waitFor({state:'visible',timeout:30000})}catch(e){console.error('Workshop open diagnostic',await page.evaluate(()=>({gate:spellcraftResearchEntryAvailable(),paused:spellcraftReviewPaused(),formBlocked:typeof spellcraftFormBlocks==='function'&&spellcraftFormBlocks('spellcraftResearchOpen'),view:U.view,opening:spellcraftResearchOpening,modal:$('#modal').classList.contains('on'),dialog:$('#mbox').innerText.slice(0,500),toast:$('#toast').innerText,flags:S.flags,present:S.present})));throw e}
  return panel;
 }
+
+// P1: exercise the first real lesson in every discipline and continue
+// Electrica through its third scalar reference trial. Each workshop scene
+// with its approved existing mentor is a test fixture, NOT evidence of a
+// full navigation/DM playthrough. No fabricated progress or host receipts.
+const referenceTrials=require('../integration/spellcraft/Valcrest_Research_1.5/electrica/trials.js');
+async function nativeProgress(page,taskId){
+ return page.evaluate(id=>({run:S.persist.run_id,rev:S.persist.revision,
+  minutes:S.day*1440+S.min,mana:H().mana,mats:structuredClone(H().mats),
+  heroXP:H().xp,level:H().level,cores:structuredClone(H().cores),coreXp:structuredClone(H().coreXp??{}),
+  personal:structuredClone(S.spellcraft?.personal??{}),spells:structuredClone(S.spells),
+  discovery:S.discovery??null,award:S.spellcraft?.workshop?.research?.awards?.[id]??null,
+  attempts:Object.values(S.spellcraft?.workshop?.attempts??{}).filter(x=>x.taskId===id).map(x=>structuredClone(x))}),taskId);
+}
+async function verifyDisciplineEntrances(page){
+ const sequence=[['bann','MEC-001'],['bann','MAT-001'],['bann','ALC-001'],['bann','THE-001'],
+  ...Array.from({length:6},(_,i)=>['elementar','ELE-00'+(i+1)]),['geist','OPT-001'],['natur','VIT-001']];
+ const expected=new Set(['ARC-001']);let lastMentor=null;
+ const allAwards=()=>page.evaluate(()=>structuredClone(S.spellcraft?.workshop?.research?.awards??{}));
+ for(const [mentor,id] of sequence){
+  if(mentor!==lastMentor){
+   // Test fixture: the author-approved lead/deputy is already present in
+   // the actual native workshop. Do not write study/award/attempt fields.
+   await page.evaluate(async key=>{closeModal();S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[SUBJ[key][1]];render();save();await flush()},mentor);
+   await page.waitForFunction(()=>!saving&&!dirty);lastMentor=mentor;
+  }
+  const selector='[data-research-task="'+id+'"][data-research-mode="study"]';
+  const nextId=id.slice(0,4)+String(Number(id.slice(4))+1).padStart(3,'0');
+  const panel=await open(page),row=panel.locator(selector);
+  await row.waitFor({state:'visible',timeout:30000});
+  A.equal(await panel.locator('[data-research-task="'+nextId+'"][data-research-mode="study"]').count(),0,'cannot skip '+id);
+  const quote=await row.textContent(),minutes=Number(quote.match(/(\d+) Minuten Spielzeit/)[1]),base=Number(quote.match(/Basis-Forschungs-XP beim ersten Erfolg: (\d+)/)[1]);
+  A.match(quote,/Freies Studium/);A.match(quote,/0 Mana/);A.match(quote,/keine Materialien/);
+  const before=await nativeProgress(page,id);A.equal(before.award,null);A.equal(before.attempts.length,0);
+  await row.getByRole('button',{name:'Aufgabe öffnen',exact:true}).click();
+  await page.waitForFunction(id=>Object.values(S.spellcraft?.workshop?.attempts??{}).some(x=>x.taskId===id&&x.status==='open')&&!saving&&!dirty,id);
+  const launched=await nativeProgress(page,id);A.equal(launched.rev,before.rev+1);A.equal(launched.minutes,before.minutes+minutes);
+  A.equal(launched.mana,before.mana);A.deepEqual(launched.mats,before.mats);
+  const attempt=launched.attempts[0];
+  if(attempt.trial==='arcane-structured-v1'){
+   const frame=page.frameLocator('#vc-native-research-workshop iframe');
+   await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
+   const lab=page.frames().find(f=>f.url().includes('/integration/arcane-research/core/index.html'));
+   A.ok(lab);await lab.waitForFunction(id=>typeof p!=='undefined'&&p.taskId===id,id);
+   A.equal(await lab.evaluate(()=>p.seed),attempt.seed);
+   const answer=await lab.evaluate(controls=>{const solution=M.solve(p)[0];return controls.flatMap(c=>c.kind==='sequence'?solution[c.key]:[solution[c.key]]).map(String)},attempt.structured.controls);
+   A.equal(await frame.locator('#controls select').count(),answer.length,id+' original controls');
+   for(let i=0;i<answer.length;i++)await frame.locator('#controls select').nth(i).selectOption(answer[i]);
+   await frame.locator('#submit').click();
+   await frame.locator('#notice').filter({hasText:'Forschungsprüfung bestätigt.'}).waitFor({timeout:30000});
+   await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
+  }else{
+   const expectedTrial={'MEC-001':'weigh','OPT-001':'mirror','ELE-006':'nodeRead'}[id];
+   A.ok(expectedTrial);A.equal(attempt.trial,expectedTrial);
+   const form=panel.locator('[data-spellcraft-trial="'+expectedTrial+'"]');
+   await form.waitFor({state:'visible',timeout:30000});
+   const max=expectedTrial==='weigh'?4:expectedTrial==='mirror'?5:100;
+   const good=expectedTrial==='nodeRead'?referenceTrials.nodeRead(attempt.stage).other:
+    Array.from({length:max},(_,i)=>i+1).find(n=>referenceTrials[expectedTrial](attempt.stage,n).win);
+   A.ok(Number.isInteger(good)&&good>=1&&good<=max);
+   const wrong=good===1?2:1,field=form.getByRole('spinbutton',{name:'Antwort'});
+   await field.fill(String(wrong));await form.getByRole('button',{name:'Prüfen',exact:true}).click();
+   await form.getByRole('status').filter({hasText:'Antwort nicht richtig.'}).waitFor({timeout:30000});
+   await page.waitForFunction(()=>!saving&&!dirty);
+   const rejected=await nativeProgress(page,id);A.equal(rejected.award,null);A.equal(rejected.attempts[0].status,'open');
+   A.equal(rejected.minutes,launched.minutes);A.deepEqual(rejected.mats,before.mats);
+   await field.fill(String(good));await form.getByRole('button',{name:'Prüfen',exact:true}).click();
+   await form.getByRole('status').filter({hasText:'Aufgabe abgeschlossen.'}).waitFor({timeout:30000});
+   await form.getByRole('button',{name:'Schließen',exact:true}).click();
+  }
+  await page.waitForFunction(()=>!saving&&!dirty);
+  const done=await nativeProgress(page,id);
+  A.equal(done.attempts[0].status,'completed');A.equal(done.award.baseXP,base);A.equal(done.award.helpLevel,0);A.equal(done.award.xpHundredths,base*120);
+  A.equal(done.minutes,launched.minutes);A.equal(done.heroXP,before.heroXP);A.equal(done.level,before.level);
+  A.deepEqual(done.cores,before.cores);A.deepEqual(done.coreXp,before.coreXp);A.deepEqual(done.personal,before.personal);A.deepEqual(done.spells,before.spells);
+  A.equal(done.discovery,null);A.deepEqual(done.mats,before.mats);A.equal(done.mana,before.mana);
+  await panel.getByRole('button',{name:'Schließen',exact:true}).waitFor({timeout:30000});
+  A.equal(await panel.locator(selector).count(),0,'completed lesson cannot repeat: '+id);
+  if(id!=='ELE-006')await panel.locator('[data-research-task="'+nextId+'"][data-research-mode="study"]').waitFor({timeout:30000});
+  await panel.getByRole('button',{name:'Schließen',exact:true}).click();
+  expected.add(id);
+  A.deepEqual(Object.keys(await allAwards()).sort(),[...expected].sort(),'one canonical award per solved task');
+  console.log('PASS native discipline '+id+' / '+attempt.trial+' / '+done.award.xpHundredths/100+' research XP');
+ }
+ const awards=await allAwards();A.equal(Object.keys(awards).length,13);
+ await page.reload();await resume(page);
+ A.deepEqual(await allAwards(),awards,'all 13 real completions survive reload');
+ console.log('PASS all eight native discipline entrances + all three scalar trials, 13 completed tasks, no synthetic grants');
+}
+
 (async()=>{
  for(const [engine,profile,viewport] of [[chromium,{}, {width:1280,height:900}],[webkit,devices['iPad Pro 11'],{width:834,height:1194}],[webkit,devices['iPad Pro 11'],{width:1194,height:834}]]){
   const b=await engine.launch({headless:true});
@@ -117,6 +207,7 @@ async function open(page){
    A.equal(await next.locator(card).count(),0);
    await page.evaluate(()=>{closeModal();S.present=[];render()});
    A.equal(await page.locator(entry).count(),0,'no mentor, no free-study access');
+   await verifyDisciplineEntrances(page);
    A.deepEqual(errors,[]);A.deepEqual(failed,[]);
    console.log('PASS published native story free study: '+engine.name()+' '+viewport.width+'x'+viewport.height+'; time '+minutes+' minutes, research XP '+done.award.xpHundredths/100+'; resume, help, completed and saved');
    await ctx.close();
