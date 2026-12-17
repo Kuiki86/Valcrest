@@ -50,3 +50,24 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           node tests/native-research-story-browser.cjs
+
+  minigames:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install original browser test dependencies
+        run: |
+          python3 -m pip install --break-system-packages playwright==1.58.0
+          python3 -m playwright install --with-deps chromium webkit
+      - name: All 120 structured minigames, actual controls, two engines
+        run: |
+          set -euo pipefail
+          export ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)"
+          FULL_LAB_MATRIX=1 python3 integration/spellcraft/ports/hosted-arcane-browser.contract.py

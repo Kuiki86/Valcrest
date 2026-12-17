@@ -13,7 +13,11 @@ async function seed(page){
   dm=()=>{};tutOpen=()=>{};
   newGame({name:'Werkstatt-Novize',gender:'m',origin:'novize',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
   closeModal();S.loc='arkanum';S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[SUBJ.bann[1]];
-  S.min=720;S.pending=null;S.talk=null;U.view='story';H().mana=maxMana();render();save();await flush();
+  S.min=720;S.pending=null;S.talk=null;U.view='story';H().mana=maxMana();
+  // A genuinely arrived character has a completed narrative scene. Without
+  // it dmRecoverOnLoad correctly starts a new introduction asynchronously.
+  S.log=[{who:'dm',text:'Magister Corvin Hale erwartet dich in der Zauberwerkstatt.'}];
+  render();save();await flush();
  });
  await page.waitForFunction(()=>!dirty&&!saving);
 }
@@ -42,7 +46,7 @@ async function open(page){
    A.equal(before.discovery,null);A.equal(before.award,null);A.equal(before.attempts.length,0);
    A.equal(await page.locator(entry).count(),1);
    const panel=await open(page),row=panel.locator(card);
-   try{await row.waitFor({timeout:30000})}catch(e){console.error('Actual workshop rows:',await panel.innerText());throw e}
+   try{await row.waitFor({timeout:30000})}catch(e){console.error('Actual workshop state:',await page.evaluate(()=>({html:document.querySelector('#vc-native-research-workshop')?.innerText??null,dialog:document.querySelector('#mbox')?.innerText?.slice(0,500),busy:U.busy,play:U.play,view:U.view,scene:S.scene,present:S.present,gate:spellcraftResearchEntryAvailable()})));throw e}
    const quote=await row.textContent();
    A.match(quote,/Freies Studium/);A.match(quote,/0 Mana/);A.match(quote,/keine Materialien/);
    const minutes=Number(quote.match(/(\d+) Minuten Spielzeit/)[1]);
@@ -74,8 +78,23 @@ async function open(page){
    // Original solver provides test input only. Actual UI and native host
    // independently validate and persist the attempt.
    const keys=await page.evaluate(()=>Object.values(S.spellcraft.workshop.attempts).find(x=>x.taskId==='ARC-001').structured.controls.map(c=>c.key));
-   const solution=await lab.evaluate(keys=>{const a=ArcanaModel.solve(p)[0];return keys.map(k=>String(a[k]))},keys);
-   for(let i=0;i<solution.length;i++)await frame.locator('#controls select').nth(i).selectOption(solution[i]);
+   const inputs=await lab.evaluate(keys=>{
+    const good=ArcanaModel.solve(p)[0];let wrong=null;
+    for(const k of keys)for(const v of (k==='frequency'?p.frequencies:p.wavelengths)){
+     const a={...good,[k]:v},r=ArcanaModel.check(p,a);if(r.valid&&!r.ok&&!wrong)wrong=a;
+    }
+    return {good:keys.map(k=>String(good[k])),wrong:wrong&&keys.map(k=>String(wrong[k]))};
+   },keys);
+   A.ok(inputs.wrong,'valid but incorrect answer exists');
+   for(let i=0;i<inputs.wrong.length;i++)await frame.locator('#controls select').nth(i).selectOption(inputs.wrong[i]);
+   await frame.locator('#submit').click();
+   await frame.locator('#notice').filter({hasText:'Noch nicht richtig.'}).waitFor({timeout:30000});
+   await page.waitForFunction(()=>!saving&&!dirty);
+   const rejected=await state(page);
+   A.equal(rejected.award,null);A.equal(rejected.attempts[0].status,'open');
+   A.equal(rejected.minutes,launched.minutes);A.deepEqual(rejected.cores,before.cores);
+   A.deepEqual(rejected.personal,before.personal);A.deepEqual(rejected.mats,before.mats);
+   for(let i=0;i<inputs.good.length;i++)await frame.locator('#controls select').nth(i).selectOption(inputs.good[i]);
    await frame.locator('#submit').click();
    await frame.locator('#notice').filter({hasText:'Forschungsprüfung bestätigt.'}).waitFor({timeout:30000});
    await page.waitForFunction(()=>!saving&&!dirty);
@@ -83,7 +102,7 @@ async function open(page){
    A.equal(done.attempts[0].status,'completed');A.equal(done.award.baseXP,base);A.equal(done.award.helpLevel,1);A.equal(done.award.xpHundredths,base*110);
    A.equal(done.minutes,launched.minutes);A.equal(done.heroXP,before.heroXP);A.equal(done.level,before.level);
    A.deepEqual(done.cores,before.cores,'free study must not bypass core unlocks');A.deepEqual(done.coreXp,before.coreXp,'research is not application mastery');A.deepEqual(done.personal,before.personal,'no personal spell entitlement from free study');A.deepEqual(done.spells,before.spells,'no automatic spell grant');
-   A.equal(done.discovery,null,'free study is not a Discovery record');A.equal(done.rev,helped.rev+1);
+   A.equal(done.discovery,null,'free study is not a Discovery record');A.equal(done.rev,rejected.rev+1);
    await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
    await resumed.locator('[data-research-mode="study"]').first().waitFor();
    A.equal(await resumed.locator(card).count(),0,'completed lesson cannot repeat');
