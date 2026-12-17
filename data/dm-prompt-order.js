@@ -32,18 +32,5 @@ function compose(prompt){
  const out=[...cut(0,iO),...money,...rules,...format,...fixed,...cut(iO,iW),STATE,...state,'',...scene,'',...extra,...cut(iM,iF),...cut(iF,iB),...cut(iH,iP),...story,...place,...cut(iB,iA),...points,...(points.length?['']:[]),...cut(iA,iJ),...post,END];
  return{prompt:out.join('\n'),applied:true};
 }
-/* Festes Antwortschema für Gemini. Häufige Felder sind typisiert, seltene bleiben erlaubt (additionalProperties), damit nichts verloren geht. */
-const obj=(properties,more)=>({type:'object',properties,additionalProperties:true,...more}),opt=o=>({...o,type:['object','null']}),str={type:'string'},int={type:'integer'};
-const check=opt(obj({skill:str,stat:{type:'string',enum:['STR','GES','KON','INT','WEI','CHA']},dc:int,reason:str,rot:{type:'boolean'}}));
-const schema=obj({
- absicht:str,narration:str,
- options:{type:'array',items:obj({text:str,check,gesperrt:str},{required:['text']})},
- check,xp:int,geld:obj({krone:int,gold:int,silber:int,kupfer:int}),hp:int,mana:int,minuten:int,loc:{type:['string','null']},safe:{type:'boolean'},
- rep:{type:'object',additionalProperties:{type:'integer'}},
- npcs:{type:'array',items:obj({name:str,role:str,g:str,rel:int,note:str,erinnerung:{type:['string','null']}},{required:['name']})},
- combat:opt(obj({enemies:{type:'array',items:obj({name:str,tier:str,element:str,level:int,desc:str},{required:['name']})}})),
- quest:opt(obj({})),loot:{type:'array',items:obj({type:str,tier:str})},spannung:int,memory:str,
- szene:opt(obj({ort:str,anwesend:{type:'array',items:obj({wer:str,wo:str,zustand:str},{required:['wer']})},lage:str}))
-},{required:['absicht','narration','options']});
-const api={compose,schema,STATE,END};if(typeof module==='object'&&module.exports)module.exports=api;root.ValcrestPromptOrder=api;
+const api={compose,STATE,END};if(typeof module==='object'&&module.exports)module.exports=api;root.ValcrestPromptOrder=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

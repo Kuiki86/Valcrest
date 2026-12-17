@@ -58,14 +58,13 @@ const ok='{"narration":"Die Werkstatt ist offen.","options":[]}';
  assert(requests[0].p.startsWith(optimized));assert(requests[1].p.includes('Memory 10'));
  v22=false;setup([ok]);await run();assert.equal(requests[0].p,optimized);
  v22=true;vm.runInContext('globalThis.ValcrestPromptV22 = undefined',sandbox);assert.equal(vm.runInContext('typeof globalThis.ValcrestPromptV22',sandbox),'undefined');setup([ok]);await run();assert.equal(requests[0].p,realBase);
- // Neue Reihenfolge mit Antwortschema: nur mit Schalter, nur bei erkanntem Aufbau, ohne Modul wie bisher.
+ // Neue Reihenfolge: nur mit Schalter, nur bei erkanntem Aufbau, ohne Modul wie bisher.
  vm.runInContext(fs.readFileSync('data/dm-v22-prompt.js','utf8'),sandbox);
  vm.runInContext(fs.readFileSync('data/dm-prompt-order.js','utf8'),sandbox);
  const fixture='ANTWORTFORMAT (JSON): narration, options Pflicht; null/leere Felder, 0, false weglassen.\nquest: {"add":{"id":"kurz-id","title":"","goal":"","giver":"","reward":""}} | {"update":{"id":"","note":""}} | {"done":"id"}.';
  sandbox.buildPrompt=()=>fixture;
- v22=false;neu=false;setup([ok]);await run();assert.equal(requests[0].p,fixture);assert(!('schema' in requests[0].o));
- neu=true;setup([ok]);await run();assert.equal(requests[0].p,fixture,'unbekannter Aufbau bleibt unverändert');assert.deepEqual([...requests[0].o.schema.required],['absicht','narration','options']);
- setup([ok],true);await run();assert(!('schema' in requests[0].o),'Rückfragen brauchen ein eigenes Format');
+ v22=false;neu=false;setup([ok]);await run();assert.equal(requests[0].p,fixture);
+ neu=true;setup([ok]);await run();assert.equal(requests[0].p,fixture,'unbekannter Aufbau bleibt unverändert');
  const ordered=['Du bist der Dungeonmaster von Test.','','HERKUNFT DES HELDEN','Knappe','','WÄHRUNG','Geld. Der Held hat 2 Gold. Ende.','','REGELN FÜR DICH','- Regel','','HELD','Mira','','ORT UND ZEIT','07:10 Uhr','','MISSIONEN','- keine','','FIGUREN','- keine','','BISHERIGE EREIGNISSE','- nichts','','AKTUELL','Los.','','ANTWORTFORMAT (JSON): x','','REGIEREGELN (verbindlich): y'].join('\n');
  sandbox.buildPrompt=()=>ordered;setup([ok]);await run();const n=requests[0].p;assert(n.indexOf('ANTWORTFORMAT')<n.indexOf('HERKUNFT')&&n.indexOf('HERKUNFT')<n.indexOf('07:10 Uhr')&&n.indexOf('07:10 Uhr')<n.indexOf('\nAKTUELL\n')&&n.includes('\nDer Held hat 2 Gold.\n'));
  sandbox.buildPrompt=()=>fixture;
