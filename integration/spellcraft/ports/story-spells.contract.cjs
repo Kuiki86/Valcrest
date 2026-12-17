@@ -123,3 +123,6 @@ test('decision 76: Späherauge scouts the scene via the DM with the spoiler limi
 test('decision 77: Wesenbeschwörung is a narrative cast outside combat (decision 69)',()=>{
  const {g}=setup({W:personal('G-026','summon')});const r=g.spellcraftStoryCast('W');A.equal(r.kind,'free');A.ok(r.text.includes('Beschwört ein Tier'));
 });
+test('decision 78: elemental companions are narrative casts outside combat',()=>{
+ const {g}=setup({F:fusionEntry('pair:G-026:funke','summonFusion')});const r=g.spellcraftStoryCast('F');A.equal(r.kind,'free');A.ok(r.text.includes('Feuerelementar'));
+});

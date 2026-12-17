@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward','spellcraftSummonAct','spellcraftSummonCommand','spellcraftSummonTick','spellcraftWebTurn','spellcraftSummonOriginal','spellcraftSummonOptions','spellcraftSummonTarget','spellcraftSummonHit'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward','spellcraftSummonAct','spellcraftSummonCommand','spellcraftSummonTick','spellcraftWebTurn','spellcraftSummonOriginal','spellcraftSummonOptions','spellcraftSummonTarget','spellcraftSummonHit','spellcraftShadowAura','spellcraftGhostDistracts'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -584,13 +584,13 @@ test('Konstrukte: duration ends them; Bannklinge; inactive in a Nullzone',()=>{
 const summonE=require('../valcrest_spellcraft_work/summon_engine'),summonScale=require('../valcrest_spellcraft_work/summon_scaling');
 function summonSetup(rank,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
  s.spellcraft={revision:0,personal:{B:{...coreEntry('G-026','summon'),rank}}};hero.mana=80;hero.coreXp={};for(const e of c.en){e.hp=e.max=300;e.atk=-99;e.ranged=false}c.target=c.en[0].id;return {g,c,s,hero}}
-test('Wesenbeschwörung: animals by rank, values from the enemy formula at hero level scaled 60-100 %, bear elite, one field next to the hero',()=>{
+test('Wesenbeschwörung: animals by rank, values from the approved concept scaled 60-100 %, bear elite, one field next to the hero',()=>{
  const {g,c,hero}=summonSetup(2);const S2=g.window.ValcrestSpellcraftCombat.summon;
  A.deepEqual(Object.keys(S2.profiles),Object.keys(summonE.profiles));A.deepEqual([...S2.pct],[1,2,3,4,5].map(summonScale.pct));
  A.deepEqual([...g.spellcraftSummonOptions({rank:2})],['rat','wolf']);A.deepEqual([...g.spellcraftSummonOptions({rank:4})],['rat','wolf','spider','bear']);
- const L=hero.level,w=g.spellcraftSummonOriginal('wolf'),b=g.spellcraftSummonOriginal('bear');A.equal(w.hp,6+L*3);A.equal(b.hp,Math.round((6+L*3)*1.6));A.equal(b.dice[1],8);
+ const w=g.spellcraftSummonOriginal('wolf'),b=g.spellcraftSummonOriginal('bear'),r=g.spellcraftSummonOriginal('rat');A.deepEqual([r.hp,[...r.dice],r.movement],[10,[1,4],4],'concept values');A.deepEqual([w.hp,[...w.dice],w.movement],[20,[2,6],5]);A.deepEqual([b.hp,[...b.dice],b.movement],[50,[3,6],3]);A.equal(b.ac,w.ac+1,'bear elite');
  A.equal(g.spellcraftPersonalCast('B','wolf'),true);A.equal(hero.mana,80-sc.inspect('G-026').mana);const k=c.scSummon,u=k.units[0],[hx,hy]=c.g.h;
- A.equal(k.profile,'wolf');A.equal(k.pct,70);A.equal(u.max,Math.round(w.hp*.7));A.equal(u.movement,Math.round(5*.7));A.equal(k.remaining,4);A.equal(Math.max(Math.abs(u.x-hx),Math.abs(u.y-hy)),1);
+ A.equal(k.profile,'wolf');A.equal(k.pct,70);A.equal(u.max,Math.round(w.hp*.7));A.equal(u.movement,Math.round(5*.7));A.equal(c.scSummon.label,'Wolf');A.equal(k.remaining,4);A.equal(Math.max(Math.abs(u.x-hx),Math.abs(u.y-hy)),1);
  A.equal(g.spellcraftPersonalCast('B','bear'),false,'concentration: one summoning');A.match(g.gMk(u.x,u.y),/t-construct/);
 });
 test('Wesenbeschwörung: acts automatically (attack), commands change behaviour and cost the action; enemies attack it like the hand; ends by duration',()=>{
@@ -612,4 +612,36 @@ test('Wesenbeschwörung abilities: rank III poison / howl, rank IV disease, rabi
  const sp=bite(4,'spider');A.equal(sp.c.en[0].scWeb,true);A.equal(sp.g.gMoveEnemyToward(sp.c.en[0],6),0);A.equal(sp.c.scSummon.webUsed,true);
  roll(sp.g,20);sp.g.spellcraftWebTurn(sp.c.en[0]);A.equal(sp.c.en[0].scWeb,undefined,'breaks free');
  const bb=bite(4,'bear');A.ok(bb.c.en[0].cond.stunned>0,'knock-down (bear only from rank IV)');A.equal(bb.c.scSummon.frenzy,1,'frenzy: two bites this round, one round left');A.equal(bite(3,'bear').c.scSummon.profile,'spider','no bear below IV');A.equal(bite(4,'spider','boss').c.en[0].scWeb,undefined,'bosses are not webbed');
+});
+
+// Decision 78: elemental and special companions.
+function fusionSummon(id,rank,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();s.spellcraft={revision:0,personal:{F:entry(id,rank,'summonFusion')}};hero.mana=99;hero.coreXp={};for(const e of c.en){e.hp=e.max=300;e.atk=-99;e.ranged=false;e.ac=-99}c.target=c.en[0].id;
+ A.equal(g.spellcraftPersonalCast('F'),true,id);const u=c.scSummon.units[0];const e=c.en[0];for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]])if(g.inG(u.x+dx,u.y+dy)&&g.gFree(u.x+dx,u.y+dy)&&g.dHero({x:u.x+dx,y:u.y+dy})>1){e.x=u.x+dx;e.y=u.y+dy;break}return {g,c,s,hero,u,e}}
+test('Elementare: 14 fusions baked; values by element; attacks in their element; fire burns, blood bleeds and steals life, frost and nature hold, nature regenerates',()=>{
+ const x=fusionSummon('pair:G-026:funke',4);const F=x.g.window.ValcrestSpellcraftCombat.summon.fusions;A.equal(Object.keys(F).length,14);
+ A.equal(x.c.scSummon.label,'Feuerelementar');A.equal(x.u.max,18,'20 HP x 90 %');A.equal(x.g.spellcraftSummonOriginal('pair:G-026:steinhaut').hp,50);A.equal(x.g.spellcraftSummonOriginal('pair:G-026:sturmruf').movement,6);
+ const n0=x.c.log.length;roll(x.g,2);x.g.spellcraftSummonAct(x.c);A.ok(lines(x.c,n0).some(l=>/Feuer/.test(l)),'fire damage');A.ok(x.e.cond.burning>0,'burns at IV');
+ const b=fusionSummon('pair:G-026:blutpakt',4);b.hero.hp=1;roll(b.g,20);b.g.spellcraftSummonAct(b.c);A.ok(b.e.cond.bleeding>0,JSON.stringify(b.c.log.slice(-4))+JSON.stringify(b.e.cond));A.ok(b.hero.hp>1,'life steal');
+ const f=fusionSummon('pair:G-026:frostsplitter',4);roll(f.g,2);f.g.spellcraftSummonAct(f.c);A.equal(f.e.scRooted,1);A.equal(f.g.gMoveEnemyToward(f.e,6),0,'held in place');
+ const f3=fusionSummon('pair:G-026:frostsplitter',3);roll(f3.g,2);f3.g.spellcraftSummonAct(f3.c);A.equal(f3.e.scRooted,undefined,'no hold below IV');
+ const d=fusionSummon('pair:G-026:dornen',4);d.u.hp=1;roll(d.g,2);d.g.spellcraftSummonAct(d.c);A.equal(d.u.hp,1+Math.round(3*.9));A.equal(d.e.scRooted,1);
+});
+test('Elementare: chain lightning 2 targets (3 from rank III) halving; earth shields 3 times; wind pushes 2; void dissolves a shield',()=>{
+ const ch=(rank)=>{const x=fusionSummon('pair:G-026:hexblitz',rank,[{name:'A',level:1,tier:'normal'},{name:'B',level:1,tier:'normal'},{name:'C',level:1,tier:'normal'}]);const [a,b,c2]=x.c.en;
+  for(const [o,d] of [[b,1],[c2,2]]){for(const [dx,dy] of [[d,0],[0,d],[-d,0],[0,-d]])if(x.g.inG(a.x+dx,a.y+dy)&&x.g.gFree(a.x+dx,a.y+dy)){o.x=a.x+dx;o.y=a.y+dy;break}}
+  roll(x.g,10);x.g.spellcraftSummonAct(x.c);return x.c.en.filter(e=>e.hp<300).length};
+ A.equal(ch(1),2);A.equal(ch(3),3);
+ const e=fusionSummon('pair:G-026:steinhaut',4);for(let i=0;i<3;i++){e.c.shield=0;e.g.spellcraftSummonAct(e.c)}A.equal(e.c.scSummon.guards,0);A.ok(e.c.shield>0,'third shield');e.c.shield=0;e.g.spellcraftSummonAct(e.c);A.ok(!(e.c.shield>0),'only three a combat');
+ const e3=fusionSummon('pair:G-026:steinhaut',3);e3.g.spellcraftSummonAct(e3.c);A.ok(!(e3.c.shield>0),'no shield below IV');
+ const w=fusionSummon('pair:G-026:sturmruf',4);const p0=Math.max(Math.abs(w.e.x-w.u.x),Math.abs(w.e.y-w.u.y));roll(w.g,1);w.g.spellcraftSummonAct(w.c);A.ok(Math.max(Math.abs(w.e.x-w.u.x),Math.abs(w.e.y-w.u.y))>p0||w.c.log.some(l=>/prallt/.test(l.t??l)),'pushed');A.equal(w.e.hp<300&&!w.c.log.some(l=>/prallt/.test(l.t??l)),false,'no bite with the push');
+ const v=fusionSummon('pair:G-026:leerenblick',4);v.e.shield=9;roll(v.g,1);v.g.spellcraftSummonAct(v.c);A.equal(v.e.shield,0);
+});
+test('Licht- und Schattenelementar auras; Geistergefährte, Knochenwächter, Lebenshüter',()=>{
+ const l=fusionSummon('pair:G-026:heiligeslicht',3);rollSeq(l.g,[0,.5,.5,.5,.5]);l.g.spellcraftSummonAct(l.c);A.ok(l.e.cond.blinded>=2,'blinded 2 rounds');
+ const s=fusionSummon('pair:G-026:loafluch',3);A.equal(s.g.spellcraftShadowAura(s.e),true);const s2=fusionSummon('pair:G-026:loafluch',2);A.equal(s2.g.spellcraftShadowAura(s2.e),false,'from rank III');
+ const g=fusionSummon('pair:G-026:tiergeist',2);A.equal(g.g.spellcraftGhostDistracts(g.e),true);g.e.ranged=false;A.equal(g.g.spellcraftSummonTarget(g.e),null,'hidden');
+ const n0=g.c.log.length;roll(g.g,2);g.g.spellcraftSummonAct(g.c);A.ok(lines(g.c,n0).some(l=>/Natur/.test(l)));A.equal(g.g.spellcraftSummonTarget(g.e),g.u,'revealed for the round after attacking');
+ g.e.atk=99;g.e.dmg=[1,1];g.e.db=9;const hp=g.u.hp;g.g.spellcraftSummonHit(g.c,g.e,g.u,10);A.equal(hp-g.u.hp,5,'weapons hit for half');
+ const k=fusionSummon('pair:G-026:todesgriff',1);const n1=k.c.log.length;roll(k.g,2);k.g.spellcraftSummonAct(k.c);A.ok(lines(k.c,n1).some(l=>/Schatten/.test(l)));A.equal(k.u.max,30,'50 x 60 %');
+ const lh=fusionSummon('pair:G-026:natur_heilung',1);lh.hero.hp=1;lh.g.spellcraftSummonAct(lh.c);A.ok(lh.hero.hp>1,'heals');A.equal(lh.e.hp,300,'does not attack');
 });

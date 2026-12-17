@@ -987,3 +987,23 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - **Teil 2 offen:** Elementare und die Sondergefährten (Geistergefährte, Knochenwächter, Lebenshüter) als Fusionen.
 - Außerhalb des Kampfes erzählerisch (Entscheidung 69).
 - Tests: `personal-combat.contract.cjs` (Tabellen, Tierwahl nach Rang, Werte, Konzentration, automatischer Biss, Befehle, Angriff auf das Tier, Dauer, alle Fähigkeiten), `lesson-order.contract.cjs`, `story-spells.contract.cjs`, Browsertest.
+
+## 78 · Spellcraft-Familie 13, Teil 2: Elementare und Sondergefährten; Korrektur der Tierwerte (17.12.2026, gemeinsam mit dem Autor geklärt, ab 16:13)
+
+- **Korrektur zu 77:** Die Frage nach den Tierwerten ging fälschlich davon aus, dass es keine festen Werte gibt. Das genehmigte Konzept (ZAUBER_026_ENTWURF, 12.12.2026) legt sie fest. Der Autor hat entschieden: Konzeptwerte gelten (Ratte 10 LP 1W4 Bewegung 4, Wolf 20 LP 2W6 5, Riesenspinne 35 LP 2W6 4, Bär 50 LP 3W6 3), skaliert mit 60–100 %; die Fähigkeiten aus 77 bleiben. Angriff und Rüstung weiter aus der Gegnerformel auf Heldenstufe (Bär +1), selbst festgelegt, weil das Konzept sie offen lässt.
+- **Fusionen (Rang I–IV, gemeinsame Konzentration, Befehle und Gegner-KI wie 77):** elf Elementare, Geistergefährte, Knochenwächter, Lebenshüter; Wiederentdeckung über die Forschung.
+- **Vom Autor festgelegt:**
+  - Werte nach Element: 20 LP, 2W6 im eigenen Element, Bewegung 5; Erde wie der Bär; Wind Bewegung 6.
+  - Feuer setzt in Brand (2 Runden, ab IV); Blut verursacht Blutung (ab III) und heilt dich um den halben Schaden (ab IV).
+  - Frost friert fest, Natur verwurzelt: 1 Runde keine Bewegung, Widerstand, einmal je Runde (ab IV); Natur regeneriert 3 LP je Runde (ab IV).
+  - Kettenblitz statt Biss: 2 Ziele, ab Rang III 3, ab Rang V 5 (nicht erreicht); jeder Sprung halbiert den Schaden.
+  - Erde: Schild 5 auf dich, dreimal je Kampf (ab IV).
+  - Wind und Arkan: 2 Felder Rückstoß statt Biss, Widerstand (ab IV).
+  - Licht: Aura Radius = Rang, 20/30/40/50 % Blendung für 2 Runden, ein Versuch je Gegner und Runde (ab III).
+  - Schatten: Aura Radius = Rang; Gegner darin greifen mit −2 an, schießen mit Nachteil, und Licht wird aufgehoben (ab III; mit nur einer Beschwörung gleichzeitig bleibt das Aufheben derzeit ohne Gegenstück).
+  - Leere: löst jede Runde statt Biss einen gegnerischen Schild oder Schleier, Widerstand (ab IV).
+  - Geistergefährte: 2W6 Natur, Waffen treffen ihn halb, Gegner neben ihm greifen mit Nachteil an, deckt Schleier auf wie das Späherauge; für Gegner verborgen, nach eigenem Angriff eine Runde angreifbar; ab IV gleitet er durch Hindernisse (Engine).
+  - Knochenwächter wie der Bär mit Schattenschaden; immun gegen Gift, Furcht, Seuche; Licht trifft ihn doppelt.
+  - Lebenshüter heilt dich jede Runde um 1W8 (skaliert), greift nicht an.
+- **Selbst festgelegt:** Kettensprünge bis 3 Felder; Rückstoß prallt an Wänden und Akteuren (1W6); der Erdschild kommt, wenn du keinen Schild hast; der Lebenshüter heilt ab Rang I und nur, wenn du verletzt bist; Gleiten = Sprung auf ein freies Feld neben dem Ziel innerhalb der Bewegung; Fähigkeiten der Fusionen richten sich nach dem Fusionsrang; Bosse werden nicht festgehalten oder gestoßen; Beschwörungen nehmen keine Zustände an, daher wirken die Immunitäten des Knochenwächters derzeit nur als Regelstand.
+- Tests: `personal-combat.contract.cjs` (65), `native-rediscovery.contract.mjs` (Feuerelementar), `story-spells.contract.cjs`, Browsertest.
