@@ -94,10 +94,35 @@ async function play(page,profile){
    await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(xx,y,{steps:10});await page.mouse.up();
   }
  };
- const beginning=await current();await swipe(true);await page.waitForFunction(i=>Number(document.querySelector('[data-folio-reader]').dataset.folioIndex)>i,beginning);
- await stage.locator('.folio-turn-leaf').waitFor({state:'attached'});await stage.locator('.folio-turn-leaf').waitFor({state:'detached'});
- await swipe(false);await page.waitForFunction(i=>Number(document.querySelector('[data-folio-reader]').dataset.folioIndex)===i,beginning);
- await stage.locator('.folio-turn-leaf').waitFor({state:'detached'});
+ const beginning=await current();
+ async function turnGeometry(forward){
+  await swipe(forward);
+  const leaf=stage.locator('.folio-turn-leaf');
+  await leaf.waitFor({state:'attached'});
+  const g=await leaf.evaluate(el=>{
+   const style=getComputedStyle(el),stage=el.parentElement;
+   const anim=el.getAnimations()[0],effect=anim?.effect,frames=effect?.getKeyframes()??[];
+   return {side:el.dataset.side,direction:el.dataset.direction,mode:stage.dataset.mode,
+    hinge:el.offsetLeft+parseFloat(style.transformOrigin),stageWidth:stage.clientWidth,
+    name:style.animationName,from:frames[0]?.transform,to:frames.at(-1)?.transform,
+    faces:el.querySelectorAll('.folio-turn-face').length};
+  });
+  const expectedHinge=g.mode==='single'?g.stageWidth:g.stageWidth/2;
+  A.ok(Math.abs(g.hinge-expectedHinge)<=2,'animation is anchored to the book spine');
+  A.equal(g.direction,forward?'forward':'back');
+  if(g.mode==='single'&&forward){
+   A.equal(g.name,'folio-single-forward');A.match(g.from,/180deg/);A.match(g.to,/0(?:deg)?\)/);A.equal(g.side,'single');
+  }else if(forward){
+   A.equal(g.name,'folio-forward');A.match(g.to,/-180deg/);A.equal(g.side,'right');A.equal(g.faces,2);
+  }else{
+   A.equal(g.name,'folio-back');A.match(g.to,/180deg/);
+  }
+  await leaf.waitFor({state:'detached'});
+ }
+ await turnGeometry(true);
+ await page.waitForFunction(i=>Number(document.querySelector('[data-folio-reader]').dataset.folioIndex)>i,beginning);
+ await turnGeometry(false);
+ await page.waitForFunction(i=>Number(document.querySelector('[data-folio-reader]').dataset.folioIndex)===i,beginning);
  await press(reader.locator('[data-folio-nav="contents"]'));
  await stage.screenshot({path:'book-visuals/'+tag+'-contents.png'});
  const lastEntry=stage.locator('[data-folio-jump="chapter-13"]');

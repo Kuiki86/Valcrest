@@ -1202,9 +1202,9 @@ function vcFolioMount(q){
  vcFolioCleanup?.();
  const source=root.querySelector('#book[data-manuscript]'),holder=root.querySelector('.folio-holder'),stage=root.querySelector('.folio-stage'),fields=Array.from(stage.querySelectorAll('.folio-field:not(.folio-measure)')),probe=stage.querySelector('.folio-measure .folio-flow'),count=root.querySelector('[data-folio-count]'),prev=root.querySelector('[data-folio-nav="prev"]'),next=root.querySelector('[data-folio-nav="next"]');
  const skin=VC_FOLIO_SKINS[VC_FOLIO_BOOK_SKIN[q.manuscript.id]||'parchment'];
- let layout=null,index=0,step=1,signature='',frame=0,turnTimer=0,leaf=null,down=null,observer=null,dead=false,observed='';
+ let layout=null,index=0,step=1,signature='',frame=0,turnTimer=0,leaf=null,pendingTurn=null,down=null,observer=null,dead=false,observed='';
  const active=()=>!dead&&root.isConnected&&devManuscriptCurrent(q);
- const clearTurn=()=>{clearTimeout(turnTimer);turnTimer=0;leaf?.remove();leaf=null;delete stage.dataset.turning};
+ const clearTurn=()=>{clearTimeout(turnTimer);turnTimer=0;leaf?.remove();leaf=null;pendingTurn=null;delete stage.dataset.turning;delete stage.dataset.turnDirection};
  const renderPage=(field,page,n)=>{
   field.hidden=!page;field.dataset.page=page?String(n):'';
   const flow=field.querySelector('.folio-flow');flow.replaceChildren(...(page?.nodes||[]).map(x=>x.cloneNode(true)));
@@ -1226,17 +1226,41 @@ function vcFolioMount(q){
   if(newIndex===index){if(anchor)q.folioAnchor=anchor;return}
   const forward=newIndex>index;
   if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   const oldField=fields[step===2&&forward?1:0];
+   // In portrait the visible leaf is LEFT of the spine. Forward turns
+   // bring the incoming leaf from the hidden right half to that left half.
+   // Landscape turns start on the right and finish on the left; reverse
+   // turns start on the left. Both modes pivot at the actual book spine.
+   const oldField=fields[step===2&&forward?1:0],single=step===1;
    leaf=vcFolioEl('div','folio-turn-leaf');
-   leaf.dataset.direction=forward?'forward':'back';leaf.dataset.side=step===1?'single':forward?'right':'left';leaf.setAttribute('aria-hidden','true');
-   const copy=oldField.cloneNode(true);copy.removeAttribute('hidden');copy.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1});leaf.append(copy);stage.append(leaf);stage.dataset.turning='1';
-   leaf.addEventListener('animationend',clearTurn,{once:true});turnTimer=setTimeout(clearTurn,650);
+   leaf.dataset.direction=forward?'forward':'back';leaf.dataset.side=single?'single':forward?'right':'left';leaf.setAttribute('aria-hidden','true');
+   const copyField=(source)=>{const copy=source.cloneNode(true);copy.removeAttribute('hidden');copy.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1});return copy};
+   const face=(name,field)=>{const el=vcFolioEl('div','folio-turn-face '+name);el.append(field);return el};
+   if(single&&forward){
+    // Leave the old page visible underneath while the incoming page lands.
+    const incoming=copyField(fields[0]);renderPage(incoming,layout.pages[raw],raw+1);
+    incoming.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1});
+    leaf.append(face('folio-turn-front',incoming));
+   }else{
+    leaf.append(face('folio-turn-front',copyField(oldField)));
+    if(!single){
+     const reverse=copyField(fields[forward?0:1]),page=layout.pages[newIndex+(forward?0:1)];
+     renderPage(reverse,page,newIndex+(forward?1:2));reverse.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1});
+     leaf.append(face('folio-turn-reverse',reverse));
+    }
+   }
+   pendingTurn={raw,anchor};stage.append(leaf);stage.dataset.turning='1';stage.dataset.turnDirection=forward?'forward':'back';
+   const finished=()=>{if(!leaf)return;clearTurn();if(active())show(raw,anchor)};
+   leaf.addEventListener('animationend',finished,{once:true});turnTimer=setTimeout(finished,650);
+   // The outgoing leaf covers the new page. The portrait forward case is
+   // different: keep the old page underneath until the incoming leaf lands.
+   if(!(single&&forward))show(raw,anchor);
+   return;
   }
   show(raw,anchor);
  }
  function reflow(){
   if(!active()){cleanup();return}
-  clearTurn();
+  const pending=pendingTurn;clearTurn();if(pending)show(pending.raw,pending.anchor);
   root.dataset.folioLayout='1';
   // WebKit can retain the previous fixed/visual viewport for an orientation
   // change even though the layout viewport has already changed. Size the
