@@ -70,6 +70,18 @@ Im Liber Misericordiae sollen die Schüler das Leid eines Fremden wahrnehmen, oh
 4. Wie würdest du Hilfe anbieten, wenn du noch nicht weißt, was der andere benötigt?
 5. Wie können Aurelions Gerechtigkeit und Amarythias Mitgefühl gemeinsam ein Urteil verbessern?
 
+## Vertiefung: Die Hilfe, die nicht verlangt wurde
+
+Eine junge Lehrlingin hat Schwierigkeiten, einen Auftrag zu beenden. Ein Freund bemerkt dies und übernimmt ohne Rücksprache den größten Teil ihrer Arbeit. Er glaubt, ihr damit eine Sorge abzunehmen. Als die Meisterin das Werk betrachtet, stellt sich heraus, dass die Lehrlingin die schwierigen Teile selbst hatte üben wollen. Nun kann sie nicht zeigen, welche Fähigkeiten sie erworben hat. Ihr Freund fühlt sich gekränkt, weil sie sein Angebot nicht als uneingeschränkte Hilfe betrachtet.
+
+Der Lehrer bittet beide, ihre jeweiligen Ziele zu beschreiben. Der Freund wollte die Belastung verringern. Die Lehrlingin wollte lernen und benötigte vielleicht eine Erklärung, eine zusätzliche Gelegenheit zur Übung oder lediglich jemanden, der ihr bei der Planung half. Die Absicht des Freundes und die Wirkung seiner Handlung sind nicht dasselbe.
+
+Eine erste Lösung besteht darin, die Hilfe nachträglich offenzulegen und einen neuen Versuch zu ermöglichen. Eine zweite könnte die bereits geleistete Arbeit als gemeinsames Werk behandeln, sofern die Aufgabe dadurch ihren ursprünglichen Sinn nicht verliert. Eine dritte Möglichkeit wäre, einen abgegrenzten Teil neu anzufertigen, damit die Lehrlingin ihre eigene Leistung zeigen kann. Keine dieser Varianten verlangt, die Zuneigung des Freundes geringzuschätzen. Sie verlangt aber, dass er die Absicht der anderen Person nicht durch seine eigene ersetzt.
+
+Die Lehrmeisterin fügt eine zweite Situation hinzu: Ein Mensch gerät plötzlich in eine akute Gefahr und kann nicht erst ausführlich über jede angebotene Hilfe entscheiden. Die zeitlichen Möglichkeiten sind nun andere. Der Schüler soll erklären, weshalb eine sofortige angemessene Hilfe in dieser Lage einen anderen Charakter haben kann als das ungefragte Übernehmen einer gewöhnlichen Aufgabe. Er darf daraus keine allgemeine Erlaubnis ableiten, andere zu bevormunden.
+
+Amarythias Sinnbild eröffnet die Frage nach der Beziehung zwischen guten Absichten und der Freiheit eines Gegenübers. Ein guter Helfer muss nicht stets erraten, was andere wünschen. Er sollte jedoch bereit sein, ihre Rückmeldung ernst zu nehmen und seine Unterstützung entsprechend zu verändern.
+
 ## Das Wort am Ende der Lehre
 
 Eine Rose, deren Blüte man mit Gewalt öffnet, hat man nicht zum Blühen gebracht. Das Sinnbild Amarythias erinnert daran, dass Nähe auf der Freiheit zweier Menschen beruht. Gerade weil Liebe wertvoll ist, lässt sie sich nicht durch Forderungen ersetzen.

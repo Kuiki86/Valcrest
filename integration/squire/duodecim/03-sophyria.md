@@ -64,6 +64,18 @@ Der Lehrmeister fragt nach dem Grund für die jeweilige Überzeugung und nach ei
 4. Wann wäre es unvernünftig, auf vollständige Gewissheit zu warten?
 5. Gib ein Gegenargument zu deiner eigenen bevorzugten Erklärung, ohne es absichtlich schwach zu machen.
 
+## Vertiefung: Die Prüfung des eigenen Lieblingsgedankens
+
+Eine Forschungsgruppe in der Akademie erhält zwei gleichartige Lehrmodelle. Bei der ersten Betrachtung scheinen sie sich gleich zu verhalten. Nach einer Änderung der Umgebung zeigt eines eine andere Reaktion. Die Meisterin vermutet einen Unterschied der Materialien. Ein Schüler hält dagegen einen Fehler in der Anordnung für wahrscheinlicher. Ein dritter glaubt, das Ergebnis bestätige eine Theorie, die er bereits vor dem Versuch vertreten hatte.
+
+Der Lehrmeister Sophyrias verlangt, dass jede Person vor der nächsten Prüfung aufschreibt, welches Ergebnis nach ihrer Erklärung zu erwarten wäre. Die Gruppe soll nach Möglichkeit nur eine relevante Bedingung ändern und die übrigen unverändert halten. Sie erhält keine fertige Lösung, sondern muss begründen, welche Untersuchung die Erklärungen voneinander unterscheiden könnte. Wenn sich zwei Einflüsse nicht zuverlässig trennen lassen, soll sie dies ausdrücklich vermerken.
+
+Nun erfährt die Gruppe, dass die beiden Modelle entgegen ihrer bisherigen Annahme aus unterschiedlichen Werkstätten stammen. Diese Information unterstützt möglicherweise die Vermutung der Meisterin, widerlegt jedoch nicht von selbst die anderen Erklärungen. Auch die Herkunft eines Gegenstandes ist zunächst ein zusätzlicher Befund. Es wäre unzulässig, daraus ohne weitere Prüfung die genaue Ursache seines Verhaltens abzuleiten.
+
+Der Schüler muss anschließend eine Erklärung vertreten, die nicht seine ursprüngliche Lieblingsidee war. Er soll ihre stärksten Gründe nennen und eine Beobachtung beschreiben, bei der er selbst bereit wäre, seine Auffassung zu ändern. Eine gute Antwort kann auch zu dem Schluss gelangen, dass die vorliegenden Informationen nicht ausreichen. Das ist etwas anderes als die Behauptung, alle Erklärungen seien gleich gut.
+
+Die Meisterin fragt zuletzt, was geschehen soll, wenn eine Entscheidung getroffen werden muss, bevor die Untersuchung abgeschlossen werden kann. Die Gruppe kann den Versuch begrenzen, eine vorsichtige vorläufige Entscheidung treffen oder auf eine riskante Anwendung verzichten. Ihre Aufgabe besteht darin, den Unterschied zwischen einer Aussage über die Welt und einer Entscheidung unter Unsicherheit zu erklären. So verbindet die Lehre methodische Sorgfalt mit praktischer Verantwortung.
+
 ## Das Wort am Ende der Lehre
 
 Ein geschlossenes Buch ist leicht zu tragen. Ein geöffnetes Buch verlangt, dass man mit seinen eigenen Fehlern rechnet. Sophyrias Eule ist nicht das Tier, das jede Dunkelheit beseitigt, sondern das Sinnbild dafür, dass Erkenntnis auch dort beginnen kann, wo ein Mensch noch nicht alles sieht.

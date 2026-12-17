@@ -68,6 +68,16 @@ Ein Lehrmeister kann eine Waage auf den Tisch stellen und zwei verschiedenartige
 4. Kann eine milde Entscheidung ungerecht sein? Entwickle ein Beispiel mit einem übersehenen Geschädigten.
 5. Welche Gründe könnten einen Knappen berechtigen, einem Befehl zu widersprechen? Welche weiteren Pflichten bleiben bestehen?
 
+## Vertiefung: Das Recht auf eine zweite Anhörung
+
+In einem Lehrfall soll über den Zugang zweier Werkstätten zu einer gemeinsamen Wasserstelle entschieden werden. Beide besitzen alte Nutzungszusagen. Die eine Werkstatt beschäftigt viele Menschen, die andere ist auf das Wasser angewiesen, um einen wichtigen Auftrag zu erfüllen. Ein Vertreter der ersten Werkstatt verlangt, dass die größere Zahl ihrer Beschäftigten den Ausschlag gebe. Die zweite weist darauf hin, dass ihre Arbeit für die gesamte Nachbarschaft von Bedeutung sei. Der Verwalter hat nur eine kurze Frist, um die Entscheidung vorzubereiten.
+
+Eine erste Deutung der Waage legt nahe, die Anzahl der betroffenen Personen zu berücksichtigen. Sie kann jedoch übersehen, dass der Verlust einer kleinen Werkstatt besonders schwerwiegende Folgen hätte. Eine zweite Deutung gewichtet die bestehenden Zusagen. Das schützt Vertrauen, lässt aber die Frage offen, wie bei einer veränderten Versorgungslage mit ihnen umzugehen ist. Eine dritte Deutung sucht eine zeitliche Aufteilung, sofern sie technisch möglich ist und nicht eine Werkstatt durch scheinbar gleiche Zeitfenster tatsächlich benachteiligt.
+
+Der Lehrer fügt eine neue Nachricht hinzu: Der Verwalter erfährt erst nach seinem Urteil, dass eine der Werkstätten einen geringeren Bedarf angemeldet hatte, als sie tatsächlich besitzt. Nun stellt sich nicht bloß die Frage, welches Ergebnis gerecht wäre. Es ist auch zu prüfen, ob eine falsche Angabe vorlag, ob das Verfahren eine Berichtigung zulässt und welche Folgen eine sofortige Änderung für die anderen Beteiligten hätte.
+
+Der Schüler darf eine vorläufige Zuteilung vorschlagen, eine weitere Anhörung verlangen oder einen begründeten Ausgleich entwerfen. Er soll dabei angeben, welche Informationen noch fehlen, wer bis zur endgültigen Entscheidung das Risiko trägt und weshalb sein Verfahren auch dann akzeptabel sein könnte, wenn er nicht weiß, welche Werkstatt ihm selbst gehören würde. Der Lehrmeister bewertet diese Begründung und ihre Folgen, nicht die bloße Berufung auf Aurelion. Eine spätere Korrektur ist nicht notwendig ein Zeichen schwacher Herrschaft; sie kann zeigen, dass das Verfahren Gründe höher achtet als das Ansehen des Verwalters.
+
 ## Das Wort am Ende der Lehre
 
 Wer Aurelions Krone verehrt und seine Waage vergisst, hat das Sinnbild verkürzt. Wer seine Waage verehrt und die Not der Menschen übersieht, hat die Gegenstände des Wiegens verwechselt. Die gerechte Ordnung ist nicht die Abwesenheit jedes Streites, sondern die Bereitschaft, Streit mit Gründen statt allein mit Macht zu entscheiden.

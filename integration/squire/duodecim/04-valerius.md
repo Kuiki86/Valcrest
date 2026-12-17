@@ -72,6 +72,18 @@ In der Waffenlehre soll der Lernende zwischen dem technischen Gelingen einer Han
 4. Wie kann ein Knappe einem ungerechten Befehl widersprechen, ohne andere Pflichten zu vergessen?
 5. Nenne eine Entscheidung, die zugleich Sylvarias Freiheit und Valerius' Pflicht berücksichtigt.
 
+## Vertiefung: Der Mut, einen Irrtum einzugestehen
+
+Ein Waffenmeister bewertet die Übung zweier Knappen. Bei der ersten Auswertung lobt er einen Schüler, der rasch eine schwierige Aufgabe abgeschlossen hat. Die zweite Schülerin meldet, dass sie einen Fehler in der Vorbereitung entdeckt habe. Der Meister hält ihren Einwand zunächst für eine Ausrede, weil sie das Ergebnis des anderen nicht erreicht hat. Später finden beide einen Hinweis darauf, dass die Aufgaben nicht unter denselben Bedingungen durchgeführt wurden.
+
+Die Schülerin könnte ihren Einwand zurückziehen, um keinen Konflikt mit dem Meister zu riskieren. Der gelobte Schüler könnte schweigen, weil er seinen Erfolg nicht verlieren möchte. Der Meister könnte seinen früheren Irrtum verbergen, um seine Stellung nicht zu gefährden. Jede dieser Personen steht vor einer anderen Form von Furcht. Keine benötigt eine Waffe, um sich ihr zu stellen.
+
+Der Unterricht unterscheidet den Mut zur Aussage, den Mut zur Überprüfung und den Mut zur Korrektur. Die Schülerin soll ihren Einwand anhand nachvollziehbarer Beobachtungen vorbringen. Der gelobte Schüler soll bereit sein, die Vergleichbarkeit der Ergebnisse untersuchen zu lassen, ohne sich bereits eines Betruges zu bezichtigen. Der Meister soll eine Korrektur zulassen, ohne die übrigen Lernenden für den Widerspruch zu bestrafen.
+
+Eine angemessene Lösung kann darin bestehen, die Übung unter überprüften gleichen Bedingungen zu wiederholen. Sie könnte auch vorsehen, die beiden Leistungen getrennt zu bewerten, wenn sich die Unterschiede nicht mehr vollständig rekonstruieren lassen. Nicht jede Korrektur verlangt, alle bisher erbrachten Leistungen zu verwerfen. Der Schüler muss erklären, welche Teile des Urteils weiterhin begründet sind und welche nicht.
+
+Valerius steht in diesem Beispiel neben Sophyria und Aurelion. Die Tapferkeit der Beteiligten zeigt sich darin, dass sie eine unangenehme Prüfung nicht aus Angst um ihr Ansehen vermeiden. Der Lehrer soll jedoch keine riskante öffentliche Bloßstellung verlangen, wenn ein anderer Weg denselben Sachverhalt klären kann. Die angemessene Form des Widerspruchs gehört selbst zur Beurteilung der Handlung.
+
 ## Das Wort am Ende der Lehre
 
 Das Schwert beweist, dass seine Trägerin eine Möglichkeit zum Handeln besitzt. Der Schild erinnert sie daran, weshalb sie diese Möglichkeit nicht beliebig gebrauchen darf. Stärke, die nur ihre eigene Stärke bewundern lässt, hat den Sinn des Schutzes verloren.
