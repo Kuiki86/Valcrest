@@ -61,9 +61,13 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     const hero=document.getElementById("btHero").getBoundingClientRect();return {heroRatio:hero.width/br.width,n:ts.length,out,dup,label:document.querySelector(".gb").getAttribute("aria-label"),heroIn:hero.left>=br.left-hero.width&&hero.right<=br.right+hero.width,moves:board.querySelectorAll('[data-a="gmove"]').length}});
    assert.equal(b.n,W*H);assert.equal(b.out,0);assert.equal(b.dup,0);assert.equal(b.label,`Kampffeld ${W} mal ${H}`);assert.ok(b.heroIn);assert.ok(Math.abs(b.heroRatio-.12*10/(W+H))<.006,"token scales with format "+b.heroRatio);
    if(b.moves){const before=await page.evaluate(()=>window.__arenaTest.state().hero);
-    const move=page.locator('.gb-in [data-a="gmove"]').first();
-    await move.evaluate(el=>el.scrollIntoView({block:"center",inline:"center",behavior:"instant"}));
-    await move.click();
+    // The first movement field can lie under a large enemy token or, on a phone,
+    // under the fixed header (random placement made this test flaky). Click a
+    // movement field that is actually reachable at its centre, as a player would.
+    const moves=page.locator('.gb-in [data-a="gmove"]'),count=await moves.count();let idx=-1;
+    for(let i=0;i<count&&idx<0;i++){const free=await moves.nth(i).evaluate(el=>{el.scrollIntoView({block:"center",inline:"center",behavior:"instant"});const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!hit&&(hit===el||el.contains(hit))});if(free)idx=i}
+    assert.ok(idx>=0,"at least one movement field is clickable");
+    await moves.nth(idx).click();
     await page.waitForFunction(h=>{const s=window.__arenaTest.state();return s&&(s.hero[0]!==h[0]||s.hero[1]!==h[1])},before,{timeout:5000}).catch(()=>{});
     const after=await page.evaluate(()=>window.__arenaTest.state().hero);assert.ok(inb(after),"hero moved inside "+after)}
    if(W!==5){
