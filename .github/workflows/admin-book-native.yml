@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'index.html'
+      - 'assets/ui_v2/books/**'
       - 'data/app/**'
       - 'data/books/**'
       - 'integration/squire/book-catalog.mjs'
@@ -15,7 +16,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:

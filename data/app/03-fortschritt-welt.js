@@ -1177,7 +1177,7 @@ function vcFolioMount(q){
   const ratio=skin.aspect/(landscape?1:2),width=Math.floor(Math.min(holder.clientWidth,holder.clientHeight*ratio)),height=Math.floor(width/ratio);
   const sig=[landscape,width,height].join(':');
   if(sig===signature&&layout)return;
-  if(width<190||height<150){delete root.dataset.folioLayout;signature='';return}
+  if(width<190||height<150){delete root.dataset.folioLayout;delete root.dataset.folioReady;layout=null;signature='';return}
   const previous=q.folioAnchor;
   stage.style.width=width+'px';stage.style.height=height+'px';
   stage.style.setProperty('--folio-image','url("'+skin.image+'")');
@@ -1209,7 +1209,7 @@ function vcFolioMount(q){
  stage.addEventListener('pointerdown',e=>{if(!active()||leaf||e.button!==0||e.target.closest('button,a'))return;down={id:e.pointerId,x:e.clientX,y:e.clientY};try{stage.setPointerCapture(e.pointerId)}catch(_){}});
  stage.addEventListener('pointercancel',()=>{down=null});
  stage.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;if(Math.abs(dx)>=35&&Math.abs(dx)>Math.abs(dy)*1.25)turn(index+(dx<0?step:-step))});
- observer=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;observer?.observe(holder);window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
  reflow();
 }
 
