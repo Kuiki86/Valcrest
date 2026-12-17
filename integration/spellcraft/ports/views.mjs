@@ -115,7 +115,7 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
   el(root,'p','Verfügbare Forschungsaufträge');
   if(!view.rows.length)el(root,'p','Hier ist aktuell keine offene Forschungsaufgabe verfügbar.');
   for(const row of view.rows){
-   const box=el(root,'section');box.className='card';el(box,'h3',row.name);el(box,'p',row.study===true?row.mentorName+' · Freies Studium':row.mentorName);
+   const box=el(root,'section');box.className='card';box.dataset.researchTask=row.taskId;box.dataset.researchMode=row.study===true?'study':'assignment';el(box,'h3',row.name);el(box,'p',row.study===true?row.mentorName+' · Freies Studium':row.mentorName);
    el(box,'p',row.resume?'Begonnen · ohne erneute Kosten':row.minutes+' Minuten Spielzeit');
    const cost=row.costs,integer=n=>Number.isSafeInteger(n)&&n>=0;
    if(!cost||!integer(cost.mana)||!integer(cost.baseResearchXP)||!Array.isArray(cost.materials)||
