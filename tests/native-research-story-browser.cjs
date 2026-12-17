@@ -156,7 +156,7 @@ async function verifyPaidAlchemy(page){
   A.equal(await lab.evaluate(()=>p.seed),a.seed);
   const values=await lab.evaluate(({controls,correct})=>{
    const good=M.solve(p)[0];let chosen=good;
-   if(!correct){chosen=null;for(const c of controls)for(const v of c.values){const candidate={...good,[c.key]:v},r=M.check(p,candidate);if(!chosen&&r.valid!==false&&!r.ok)chosen=candidate;}}
+   if(!correct){chosen=null;const model=modelFor(p.taskId);const candidates=model.candidates(p);chosen=candidates.find(candidate=>{const r=M.check(p,candidate);return r.valid!==false&&!r.ok;})??null;}
    return chosen&&controls.map(c=>String(chosen[c.key]));
   },{controls:a.structured.controls,correct});
   A.ok(values);A.equal(await frame.locator('#controls select').count(),values.length);
