@@ -35,6 +35,31 @@ Die bestehende Entscheidung K-E06 C bleibt bestehen: philosophische Unterrichtsa
 
 Diese Liste ist kein freigegebener DM-Belegkatalog. Erst tatsächlich geprüfte, eigenständig formulierte Passagen mit Ausgabe/Abschnitt und Prüfstatus dürfen in die gemeinsame Lehrmeister-Engine übernommen werden. Keine realweltliche religiöse Überzeugung ist eine Voraussetzung für Lernerfolg.
 
+## Inhaltsverzeichnis: zwölf ausgearbeitete Kapitel
+
+18.751 Wörter (Whitespace-Zählung einschließlich Überschriften, Fragen und redaktioneller Quellenvermerke). Alle zwölf Kapitel liegen im vereinbarten Rahmen von 1.500–2.500 Wörtern. Originale Lehrgleichnisse, keine bestätigten historischen Ereignisse oder Manifestationen. Jedes Kapitel umfasst ein zusätzliches Fallseminar und fünf Unterrichtsfragen.
+
+| Kapitel | Gottheit und Lehre | Wörter |
+|---|---|---:|
+| 2 | [Aurelion – Von der Ordnung und den Grenzen der Macht](duodecim/02-aurelion.md) | 1.641 |
+| 3 | [Sophyria – Von der Weisheit des Zweifels](duodecim/03-sophyria.md) | 1.583 |
+| 4 | [Valerius – Vom Schwert und seiner Verantwortung](duodecim/04-valerius.md) | 1.521 |
+| 5 | [Amarythia – Von Liebe, Leidenschaft und Freiheit](duodecim/05-amarythia.md) | 1.537 |
+| 6 | [Lucerian – Vom Licht und der Wahrheit](duodecim/06-lucerian.md) | 1.551 |
+| 7 | [Sylvaria – Von der Freiheit der Wildnis](duodecim/07-sylvaria.md) | 1.542 |
+| 8 | [Virentia – Vom Werden und Wachsen](duodecim/08-virentia.md) | 1.545 |
+| 9 | [Ferron – Von der Kunst des Erschaffens](duodecim/09-ferron.md) | 1.538 |
+| 10 | [Thalor – Von den Stürmen des Wandels](duodecim/10-thalor.md) | 1.583 |
+| 11 | [Mercalion – Von den Wegen des Schicksals](duodecim/11-mercalion.md) | 1.556 |
+| 12 | [Vesperia – Vom Feuer der Gemeinschaft](duodecim/12-vesperia.md) | 1.553 |
+| 13 | [Morthalion – Von der Würde der Vergänglichkeit](duodecim/13-morthalion.md) | 1.601 |
+
+Die Nummerierung II–XIII entspricht dem geplanten Gesamtwerk; Kapitel I über Ursprung und die weiteren kosmologischen Kapitel XIV–XX sind noch offen. Die Götterkapitel legen keine Entstehung, Rangordnung, Erscheinungsformen oder tatsächlichen übernatürlichen Fähigkeiten fest.
+
+## Lehrverweise
+
+Das Register pantheon.json enthält 42 explizite Verweise auf sämtliche vorhandenen 18 PH- und 24 CH-Lektionen. Diese sind redaktionelle Anschlüsse; die bestehenden Lehrtexte, Zugangsregeln und Spielzustände wurden nicht verändert. Fünf Fragen je Kapitel plus ein längeres Fallseminar ermöglichen offene Begründungen. Keine dieser Übungen erteilt XP oder Tugendpunkte.
+
 ## Nächste Redaktion
 
-Zwölf eigenständige Kapitel (Wesen, Sinnbild, Grenze, Gleichnis, alternative Deutungen, Fragen); danach Querverweise in den sechs vorhandenen philosophischen Folianten und 24 kirchlichen Lehren. Kosmogonie, Jenseits, Erscheinungsformen und verbindliche Kultpraxis bleiben bis zur gesonderten Kanonentscheidung offen. Anschließend Quellenkontext und native Abnahme gemäß #207.
+Querverweise und Gleichnisse in die bestehenden Folianten und kirchlichen Texte einarbeiten; Textprüfung und fachliche Quellenprüfung durchführen. Die antiken Texte werden als Bezugspunkte, nicht als Valcrest-Weltwissen oder vollständige Fachbuchauswertung behandelt. Der DM-Katalog erhält erst nach der Freigabe eigenständig formulierte Belegabschnitte mit überprüften Fundstellen; keine Entwürfe als approved ausgeben. Danach native Integration und #207-Abnahme.

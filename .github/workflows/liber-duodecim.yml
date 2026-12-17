@@ -6,6 +6,8 @@ on:
       - 'integration/squire/pantheon.test.mjs'
       - 'integration/squire/LIBER_DUODECIM.md'
       - 'integration/squire/philosophy-curriculum.json'
+      - 'integration/squire/church-curriculum.json'
+      - 'integration/squire/duodecim/**'
       - '.github/workflows/liber-duodecim.yml'
 permissions:
   contents: read
