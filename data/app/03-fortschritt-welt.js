@@ -1033,7 +1033,7 @@ function manuscriptChapterHtml(c){
    Coordinates are fractions of the uncropped spread; new skins can supply their own
    aspect ratio and equal-sized safe text rectangles. */
 const VC_FOLIO_SKINS=Object.freeze({
- "parchment":Object.freeze({image:"assets/ui_v2/books/folio-parchment.webp",aspect:2,left:0.135,right:0.55,top:0.14,width:0.315,height:0.635,fade:.94}),
+ "parchment":Object.freeze({image:"assets/ui_v2/books/folio-parchment.webp",aspect:2,left:0.1475,right:0.5625,top:0.14,width:0.315,height:0.635,fade:.94}),
  "folio-01":Object.freeze({image:"assets/ui_v2/books/folio-01.webp",aspect:1.5,left:0.15,right:0.57,top:0.185,width:0.28,height:0.61,fade:.94}),
  "folio-02":Object.freeze({image:"assets/ui_v2/books/folio-02.webp",aspect:1.5,left:0.14,right:0.565,top:0.185,width:0.295,height:0.61,fade:.94}),
  "folio-03":Object.freeze({image:"assets/ui_v2/books/folio-03.webp",aspect:1.5,left:0.165,right:0.57,top:0.22,width:0.265,height:0.54,fade:.94}),
