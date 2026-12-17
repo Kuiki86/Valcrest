@@ -100,7 +100,7 @@ export function mountWorkshopTrial(root,launch,{submitAnswer,requestHelp,newId,o
 // authoritative API; no raw saved assignment, costs, solutions, or solver.
 // mountStructured (optional): host-supplied view for 'arcane-structured-v1'
 // attempts, e.g. the original #163 laboratory bound to the saved attempt.
-export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,revision,mountStructured}){
+export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,revision,mountStructured,mountLesson}){
  if(!root||![active,newId,onClose,revision].every(f=>typeof f==='function')||!['listResearch','openResearch','completeResearch','helpResearch'].every(k=>typeof api?.[k]==='function'))throw Error('WORKSHOP_SELECTION_PORTS');
  const doc=root.ownerDocument;let closed=false,pending=false,trial=null,view=initial,expected=initial?.saveRevision;
  const ok=()=>!closed&&active()&&revision()===expected;
@@ -148,6 +148,7 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
     finally{pending=false;}
    });
    b.disabled=pending;
+   if(typeof mountLesson==='function'&&!row.resume){const lesson=button(box,'Unterricht & Übung',()=>{if(pending||closed||!ok())return;root.replaceChildren();trial=mountLesson(root,row,{onClose:()=>{trial=null;if(!closed&&active())refresh();},onExam:()=>{trial=null;if(closed||!active())return;refresh();const next=[...root.querySelectorAll('[data-research-task]')].find(x=>x.dataset.researchTask===row.taskId&&x.dataset.researchMode===(row.study?'study':'assignment'));const start=[...next?.querySelectorAll('button')??[]].find(x=>x.textContent==='Aufgabe öffnen');start?.click();}});});box.insertBefore(lesson,b);}
   }
   for(const row of view.staleReservations??[]){
    const section=el(root,'section');section.className='card';el(section,'h3','Veralteter Versuch · '+row.taskId);

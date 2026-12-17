@@ -120,6 +120,21 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
  frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;
  return Object.freeze({dispose});
 }
+// Read-only instruction uses the original pinned lab. No native start,
+ // reservation or reward is created until the player explicitly enters the exam.
+function spellcraftMountResearchLesson(root,row,{onClose,onExam}){
+ const frame=root.ownerDocument.createElement('iframe');frame.title='Unterricht · '+row.name;frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+ frame.style.cssText='display:block;width:100%;height:min(72dvh,780px);border:0;border-radius:8px;background:#101820';
+ let closed=false;
+ const close=()=>{if(closed)return;closed=true;frame.remove();onClose();};
+ frame.addEventListener('load',()=>{
+  if(closed)return;
+  const d=frame.contentDocument,w=frame.contentWindow,script=d.createElement('script');script.src=new URL('integration/spellcraft/ports/hosted-arcane-presenter.js',document.baseURI).href;
+  script.onload=()=>{if(!closed)try{w.ValcrestHostedArcanePresenter.mountLesson({taskId:row.taskId,mentorName:row.mentorName,onClose:close,onExam:()=>{if(closed)return;closed=true;frame.remove();onExam();}});}catch(e){close();}};
+  script.onerror=close;d.head.append(script);
+ },{once:true});
+ frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;root.replaceChildren(frame);return {dispose:close};
+}
 let spellcraftResearchOpening=false;
 // Admin test shortcut, not an alternative research host or grant path.
 // Decision 46 approved mentors (use existing native names and workshop).
@@ -190,7 +205,7 @@ async function spellcraftOpenResearchWorkshop(discipline=null){
   let observer,panel,disposed=false;
   const active=()=>!disposed&&current()&&shell.classList.contains('on')&&box.contains(root);
   const close=()=>{if(disposed)return;disposed=true;observer?.disconnect();panel?.dispose();if(shell.classList.contains('on')&&box.contains(root)){closeModal();render();}};
-  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,mountStructured:spellcraftMountHostedArcane,
+  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,mountStructured:spellcraftMountHostedArcane,mountLesson:spellcraftMountResearchLesson,
    revision:()=>{if(!active())throw Error('WORKSHOP_CONTEXT');return S.persist.revision;}});
   observer=new MutationObserver(()=>{if(!active()){observer.disconnect();panel.dispose();disposed=true;}});
   observer.observe(shell,{attributes:true,attributeFilter:['class']});observer.observe(box,{childList:true});

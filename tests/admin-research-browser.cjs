@@ -57,6 +57,20 @@ async function open(page,id){
     for(const k of ['run','minutes','mana','mats','xp','cores','personal','awards','attempts','discovery'])A.deepEqual(after[k],original[k],id+' opening preserves '+k);
     await panel.getByRole('button',{name:'Schließen',exact:true}).click();
    }
+   const teaching=await open(q,'ARC');
+   await teaching.locator('[data-research-task="ARC-001"]').getByRole('button',{name:'Unterricht & Übung',exact:true}).click();
+   const lesson=q.frameLocator(panelId+' iframe');
+   await lesson.locator('body[data-hosted-lesson="ARC-001"]').waitFor({timeout:30000});
+   A.ok(await lesson.locator('#intro').isVisible());A.ok(await lesson.locator('#lecture').isVisible());
+   A.match(await lesson.locator('#lecture').textContent(),/Corvin Hale/);
+   await lesson.locator('#choices button').nth(1).click();A.match(await lesson.locator('#prediction-feedback').textContent(),/Richtig/);
+   await lesson.getByRole('button',{name:'Zur Übung',exact:true}).click();
+   A.ok(await lesson.locator('#goal').isVisible());A.ok(await lesson.locator('#visual svg.chart').first().isVisible());
+   await lesson.locator('#controls select').first().selectOption({index:1});
+   await lesson.getByRole('button',{name:'Übung überprüfen',exact:true}).click();
+   const taught=await snapshot(q);for(const k of ['run','minutes','mana','mats','xp','cores','personal','awards','attempts','discovery'])A.deepEqual(taught[k],original[k],'teaching neutral '+k);
+   await lesson.getByRole('button',{name:'Zurück zur Werkstatt',exact:true}).click();
+   await teaching.getByRole('button',{name:'Schließen',exact:true}).click();
    const panel=await open(q,'ARC');
    await panel.locator('[data-research-task="ARC-001"]').getByRole('button',{name:'Aufgabe öffnen',exact:true}).click();
    const frame=q.frameLocator(panelId+' iframe');

@@ -151,5 +151,29 @@
   close.onclick=dispose;update();
   return Object.freeze({dispose});
  }
- root.ValcrestHostedArcanePresenter=Object.freeze({mount});
+ // Instruction is entirely local and deliberately has no submit/help/save
+ // host callbacks. The original fixed guided example and prediction remain.
+ function mountLesson({taskId,mentorName,onClose,onExam}){
+  must(!current&&M.ids.includes(taskId)&&typeof onClose==='function'&&typeof onExam==='function','HOSTED_LESSON');
+  $('lesson').value=taskId;$('seed').value='17';start(true);
+  const lecture=$('lecture-section'),bank=$('experiment').closest('section'),main=bank.closest('main');
+  for(const node of [...main.children])if(node!==lecture&&node!==bank)hide(node);
+  for(const key of ['practice','trial','next','next-lesson','design-details','method','level-profile','hint-heading','hint'])hide($(key));
+  hide($('seed').closest('.row'));hide($('reset').parentElement);
+  for(const node of [...bank.children])if(node.tagName==='P'&&!node.id)hide(node);
+  $('mentor').textContent=mentorName;
+  $('mode').textContent='Angeleitete Übung · keine Prüfungskosten oder Forschungs-EP';
+  $('submit').textContent='Übung überprüfen';
+  $('submit').onclick=()=>{const result=M.check(p,a);put('notice',(result.ok?'Gut gemacht. ':'Noch nicht ganz. ')+result.feedback);};
+  const nav=document.createElement('div');nav.className='lesson-nav';
+  const make=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;return b;};
+  const back=make('Zur Vorlesung',()=>show(false)),practiceBtn=make('Zur Übung',()=>show(true)),exam=make('Forschungsprüfung beginnen',onExam),exit=make('Zurück zur Werkstatt',onClose);
+  nav.append(back,practiceBtn,exam,exit);main.prepend(nav);
+  function show(practiceMode){lecture.style.display=practiceMode?'none':'';bank.style.display=practiceMode?'':'none';back.hidden=!practiceMode;practiceBtn.hidden=practiceMode;window.scrollTo(0,0);}
+  const next=make('Jetzt selbst ausprobieren',()=>show(true));lecture.append(next);
+  const style=document.createElement('style');style.textContent='body{background:#101820;font:.95rem/1.5 system-ui,sans-serif}main{padding:6px;max-width:none}section{padding:10px;margin:6px 0}h2{font-size:1.35rem}.lesson-nav{position:sticky;top:0;background:#101820;z-index:5;display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}.lesson-nav button{flex:1 1 42%;font-size:.85rem;min-height:44px}.lecture-line{margin:10px 0}#visual .deep-lab>p.small{display:none}';document.head.append(style);
+  if(taskId==='ARC-001'){const orig=draw;draw=function(){orig();for(const n of $('visual').querySelectorAll('.deep-lab'))hide(n);};draw();}
+  show(false);document.body.dataset.hostedLesson=taskId;
+ }
+ root.ValcrestHostedArcanePresenter=Object.freeze({mount,mountLesson});
 })(globalThis);
