@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
+const c=read('./pantheon.json'),p=read('./philosophy-curriculum.json');
+assert.equal(c.gods.length,12);
+const ids=new Set(c.gods.map(g=>g.id));
+assert.equal(ids.size,12);assert.equal(new Set(c.gods.map(g=>g.name)).size,12);
+assert.equal(c.gods.find(g=>g.id==='amarythia').name,'Amarythia');
+assert.ok(!c.gods.some(g=>g.name==='Amalthea'));
+assert.equal(c.tensions.length,6);
+assert.deepEqual(c.tensions.flatMap(t=>t.gods).sort(),[...ids].sort());
+assert.deepEqual(c.folioLinks.map(f=>f.virtue).sort(),p.books.map(b=>b.virtue).sort());
+for(const f of c.folioLinks)assert.ok(f.gods.length>=2&&f.gods.every(g=>ids.has(g)));
+assert.deepEqual(c.grants,[]);
+console.log('PASS Liber Duodecim: twelve unique editorial entities, six tensions, six existing folio references, no grants');

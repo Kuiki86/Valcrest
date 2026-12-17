@@ -1,0 +1,224 @@
+{
+  "version": "0.1.0",
+  "title": "Liber Duodecim",
+  "status": "editorial_foundation_user_accepted_names_pending_merge",
+  "decision": "2026-12-17: Namensvorschlag mit Amarythia statt Amalthea als Arbeitsgrundlage akzeptiert.",
+  "gods": [
+    {
+      "id": "aurelion",
+      "name": "Aurelion",
+      "gender": "m",
+      "domain": "Ordnung, Recht und Herrschaft",
+      "principle": "Gerechtigkeit",
+      "symbol": "Waage und Krone",
+      "motto": "Recht steht über Macht.",
+      "shadow": "Tyrannei"
+    },
+    {
+      "id": "sophyria",
+      "name": "Sophyria",
+      "gender": "f",
+      "domain": "Weisheit, Wissen und Vernunft",
+      "principle": "Erkenntnis",
+      "symbol": "Eule und geöffnetes Buch",
+      "motto": "Erkenntnis beginnt mit Zweifel.",
+      "shadow": "Überheblichkeit"
+    },
+    {
+      "id": "valerius",
+      "name": "Valerius",
+      "gender": "m",
+      "domain": "Kampf, Ehre und Schutz",
+      "principle": "Tapferkeit",
+      "symbol": "Schwert und Schild",
+      "motto": "Stärke verpflichtet zum Schutz.",
+      "shadow": "Gewalt und Ruhmsucht"
+    },
+    {
+      "id": "amarythia",
+      "name": "Amarythia",
+      "gender": "f",
+      "domain": "Liebe, Schönheit und Leidenschaft",
+      "principle": "Mitgefühl",
+      "symbol": "Rose und Herz",
+      "motto": "Liebe kann nicht erzwungen werden.",
+      "shadow": "Besitzdenken"
+    },
+    {
+      "id": "lucerian",
+      "name": "Lucerian",
+      "gender": "m",
+      "domain": "Licht, Wahrheit und Heilung",
+      "principle": "Wahrhaftigkeit",
+      "symbol": "Strahlende Sonne",
+      "motto": "Wahrheit fürchtet kein Licht.",
+      "shadow": "Dogmatismus"
+    },
+    {
+      "id": "sylvaria",
+      "name": "Sylvaria",
+      "gender": "f",
+      "domain": "Wildnis, Jagd und Freiheit",
+      "principle": "Selbstbestimmung",
+      "symbol": "Geweih und Eichenblatt",
+      "motto": "Freiheit verlangt Verantwortung.",
+      "shadow": "Rücksichtslosigkeit"
+    },
+    {
+      "id": "virentia",
+      "name": "Virentia",
+      "gender": "f",
+      "domain": "Leben, Wachstum und Fruchtbarkeit",
+      "principle": "Fürsorge",
+      "symbol": "Keimling und Ähre",
+      "motto": "Jedes Leben bedarf der Fürsorge.",
+      "shadow": "Überfürsorge"
+    },
+    {
+      "id": "ferron",
+      "name": "Ferron",
+      "gender": "m",
+      "domain": "Schmiedekunst, Handwerk und Schöpfung",
+      "principle": "Schaffenskraft",
+      "symbol": "Hammer und Amboss",
+      "motto": "Vollkommenheit entsteht durch Mühe.",
+      "shadow": "Zerstörerischer Ehrgeiz"
+    },
+    {
+      "id": "thalor",
+      "name": "Thalor",
+      "gender": "m",
+      "domain": "Meere, Stürme und Wandel",
+      "principle": "Anpassungsfähigkeit",
+      "symbol": "Welle und Dreizack",
+      "motto": "Was sich niemals wandelt, zerbricht.",
+      "shadow": "Unbeherrschtheit"
+    },
+    {
+      "id": "mercalion",
+      "name": "Mercalion",
+      "gender": "m",
+      "domain": "Reisen, Handel und Schicksalswege",
+      "principle": "Klugheit",
+      "symbol": "Geflügelter Schlüssel",
+      "motto": "Jeder Weg eröffnet eine Entscheidung.",
+      "shadow": "Täuschung"
+    },
+    {
+      "id": "vesperia",
+      "name": "Vesperia",
+      "gender": "f",
+      "domain": "Heim, Familie und Gemeinschaft",
+      "principle": "Zusammenhalt",
+      "symbol": "Herdfeuer",
+      "motto": "Niemand besteht allein.",
+      "shadow": "Ausgrenzung"
+    },
+    {
+      "id": "morthalion",
+      "name": "Morthalion",
+      "gender": "m",
+      "domain": "Tod, Zeit und Vergänglichkeit",
+      "principle": "Akzeptanz",
+      "symbol": "Sanduhr und schwarzer Rabe",
+      "motto": "Alles Endliche besitzt einen Wert.",
+      "shadow": "Hoffnungslosigkeit"
+    }
+  ],
+  "tensions": [
+    {
+      "gods": [
+        "aurelion",
+        "amarythia"
+      ],
+      "theme": "Gerechtigkeit und Barmherzigkeit"
+    },
+    {
+      "gods": [
+        "sophyria",
+        "lucerian"
+      ],
+      "theme": "Zweifel und Gewissheit"
+    },
+    {
+      "gods": [
+        "valerius",
+        "sylvaria"
+      ],
+      "theme": "Pflicht und Freiheit"
+    },
+    {
+      "gods": [
+        "virentia",
+        "morthalion"
+      ],
+      "theme": "Leben und Vergänglichkeit"
+    },
+    {
+      "gods": [
+        "ferron",
+        "thalor"
+      ],
+      "theme": "Beständigkeit und Wandel"
+    },
+    {
+      "gods": [
+        "mercalion",
+        "vesperia"
+      ],
+      "theme": "Aufbruch und Zugehörigkeit"
+    }
+  ],
+  "folioLinks": [
+    {
+      "virtue": "justice",
+      "gods": [
+        "aurelion",
+        "sophyria",
+        "vesperia"
+      ]
+    },
+    {
+      "virtue": "mercy",
+      "gods": [
+        "amarythia",
+        "virentia",
+        "morthalion"
+      ]
+    },
+    {
+      "virtue": "steadfastness",
+      "gods": [
+        "thalor",
+        "vesperia",
+        "aurelion"
+      ]
+    },
+    {
+      "virtue": "courage",
+      "gods": [
+        "valerius",
+        "sophyria",
+        "sylvaria"
+      ]
+    },
+    {
+      "virtue": "wisdom",
+      "gods": [
+        "sophyria",
+        "lucerian",
+        "mercalion"
+      ]
+    },
+    {
+      "virtue": "sacrifice",
+      "gods": [
+        "virentia",
+        "amarythia",
+        "vesperia"
+      ]
+    }
+  ],
+  "ontology": "Die Zwölf sind Entitäten der Valcrest-Spielwelt und zugleich Gegenstand metaphorischer philosophischer Deutung. Reichweite, Entstehung, Beziehungen und konkrete übernatürliche Wirkungen bleiben offen.",
+  "grants": []
+}
