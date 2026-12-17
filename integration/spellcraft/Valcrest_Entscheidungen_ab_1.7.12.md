@@ -959,3 +959,13 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - **Selbst festgelegt:** Kein Gegnerzauber gilt als „brillant“ (25 % Schutz der Engine), weil das Spiel keine kennt. Ist die Quelle zu stark oder außer Reichweite, wird die Reaktion nicht verbraucht.
 - Außerhalb des Kampfes erzählerisch (Entscheidung 69).
 - Tests: `personal-combat.contract.cjs` (Tabelle, Bindung und Rückgabe, Gegenzauber gegen Heilerin an der SG-Grenze, natürliche 1, gegen Feuerangriff im Gegnerzug, Elite über der Grenze, körperlicher Angriff zählt nicht; Sphärenkonter lenkt Blitz-Fernangriff zurück, Nahkampf nicht), `native-rediscovery.contract.mjs`, `story-spells.contract.cjs`, Browsertest.
+
+## 75 · Spellcraft-Familie 11: Seuchenfluch (17.12.2026, gemeinsam mit dem Autor geklärt, ab 09:33)
+
+- **Lernen:** Nekromantie (Forschungsentwurf: vor Voodoo) nach Todesgriff III (Engine-Voraussetzung); Laden wie Entscheidung 62; Rang durch Anwenden. Keine Fusionen.
+- **Aus der Engine:** Berührung (direkt nebenan); Anfangsschaden, dann Schaden in jedem Zug des Trägers (Schatten), 5–8 Runden; jede Runde springt die Seuche mit 20–40 % auf berührende Nachbarn über (halber Schaden, halbe Dauer); Untote immun; keine Infektion in eine Nullzone oder während einer Zeitstasis; in Stase kein Schaden.
+- **Vom Autor festgelegt:** Widerstand W20 + Gegnerstufe + Konstitutionsbonus nach Typ (gewöhnlich 0, Elite +2, Boss +4) gegen 10 + Rang + INT-Mod des Helden (Konstitution als Widerstandskraft). Die Seuche springt nur auf Gegner über, nie auf den Helden.
+- **Selbst festgelegt:** Eine frisch übergesprungene Seuche wirkt erst ab der nächsten Runde (kein doppelter Schaden im selben Gegnerzug).
+- **Korrosion** (015 + Giftklinge) folgt mit der Strukturen-Familie, weil Kern 015 (Arkane Desintegration) ein Strukturzauber ist.
+- Außerhalb des Kampfes erzählerisch (Entscheidung 69).
+- Tests: `personal-combat.contract.cjs` (Tabelle, nur Berührung, Widerstand an der SG-Grenze, Elite +2, Untote immun, Anfangs- und Rundenschaden, Übersprung nur auf Gegner mit halber Dauer, Ende), `lesson-order.contract.cjs`, `story-spells.contract.cjs`, Browsertest.

@@ -136,6 +136,7 @@ function spellcraftPersonalFamilyOk(e,E){if(!e||!E||!Number.isSafeInteger(e.rank
  if(e.family==='nullzone')return e.rank<=5&&e.effectId==='004'&&!!E.control;
  if(e.family==='bann')return e.rank<=4&&e.effectId===E.control?.bann;
  if(e.family==='reaction')return e.rank<=4&&Object.hasOwn(E.reaction?.fusions??{},e.effectId);
+ if(e.family==='infection')return e.rank<=5&&e.effectId===E.infection?.core;
  if(e.family==='scene')return e.rank<=5&&e.effectId==='007'&&!!E.illusion;
  if(e.family==='commandFusion')return e.rank<=4&&SPELLCRAFT_COMMAND_COMBAT.includes(E.imperative?.fusions?.[e.effectId]);
  return false}
@@ -157,6 +158,7 @@ function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.fam
  case 'stasis':return 'Zeitstasis: ein Gegner setzt aus';
  case 'nullzone':return 'Zone ohne Magie';
  case 'bann':return 'Bann eines magischen Effekts';
+ case 'infection':return 'Seuche durch Berührung, springt auf Gegner über';
  case 'reaction':return {counter:'Gegenzauber: unterbricht einen Gegnerzauber',redirect:'Sphärenkonter: lenkt einen Element-Fernangriff zurück'}[E.reaction.fusions[e.effectId]]??'Reaktion';
  case 'scene':return 'Trugszene, die Gegner meiden';
  case 'commandFusion':return {voice:'Befehl mit Stimme der Autorität',signal:'lautloser Befehl',fear:'Schreckensbefehl',timed:'Befehl für den nächsten Zug',instinct:'Befehl an den Instinkt',alarm:'Befehl als Wächterrune',astral:'Befehl aus der Ferne'}[E.imperative.fusions[e.effectId]]??'Befehl';
@@ -165,12 +167,12 @@ function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.fam
  case 'tracking':return 'Ortung bekannter Ziele';
  }return ''}
 function spellcraftPersonalSpells(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();return x&&E?Object.entries(x).filter(([,e])=>spellcraftPersonalFamilyOk(e,E)):[]}
-function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'||e.family==='analysis'||e.family==='tracking'?E.insight.cores[e.effectId].mana:e.family==='command'?E.imperative.coreMana:e.family==='double'||e.family==='scene'?E.illusion.cores[e.effectId].mana:e.family==='nullzone'?E.control.ranks[e.rank-1].mana:E.quotes[e.effectId][e.rank-1]}
+function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'||e.family==='analysis'||e.family==='tracking'?E.insight.cores[e.effectId].mana:e.family==='command'?E.imperative.coreMana:e.family==='double'||e.family==='scene'?E.illusion.cores[e.effectId].mana:e.family==='nullzone'?E.control.ranks[e.rank-1].mana:e.family==='infection'?E.infection.mana:E.quotes[e.effectId][e.rank-1]}
 // Decision 65: learned or bought Spellcraft cores rise like native cores.
 // Each successful cast of the core gives one core XP (hero.coreXp, the native
 // store read by coreXP/coreLv/coreRank); the rank is the native mastery
 // 0-IV, at least I (native-mastery-min-1). Rank V stays out for now.
-const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation','analysis','sensor','tracking','command','double','scene','nullzone'];
+const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation','analysis','sensor','tracking','command','double','scene','nullzone','infection'];
 function spellcraftPersonalRank(e){return SPELLCRAFT_CORE_FAMILIES.includes(e?.family)?Math.max(1,e.rank,coreRank(e.effectId)):e.rank}
 function spellcraftCoreUse(e){if(!SPELLCRAFT_CORE_FAMILIES.includes(e?.family))return;const h=H(),a=coreRank(e.effectId);h.coreXp??={};h.coreXp[e.effectId]=(h.coreXp[e.effectId]||0)+1;const b=coreRank(e.effectId);
  if(b>a){const t=`${e.name}: Meisterschaft „${SPM[b][1]}“ (Rang ${['I','I','II','III','IV'][b]})`;if(S.combat)clog('✦ '+t);toast(t)}}
@@ -191,6 +193,7 @@ function spellcraftPersonalCastRun(discoveryId,e,choice){const c=C(),E=spellcraf
  if(e.family==='nullzone')return spellcraftNullCast(discoveryId,e,cost,choice);
  if(e.family==='bann')return spellcraftBannCast(discoveryId,e,cost,choice);
  if(e.family==='reaction')return spellcraftReactionPrepare(discoveryId,e,cost);
+ if(e.family==='infection')return spellcraftPlagueCast(discoveryId,e,cost);
  const attribute=e.family==='boost'?E.strengthening.fusions[e.effectId]:e.family==='strengthening'?choice:null;
  if(e.family!=='elementShield'&&!E.strengthening.variants.includes(attribute))return false;
  if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
@@ -462,6 +465,35 @@ function spellcraftCounterAttack(e){const el=spellcraftEnemyAttackElement(e);if(
 // Sphärenkonter: an element ranged attack that would hit is turned back.
 function spellcraftRedirect(e,dmg,el){if(!e.ranged||el==='phys'||dmg<=0)return false;const res=spellcraftReactionContest(e,'redirect');if(!res)return false;
  if(!res.ok){clog(`${res.txt} – der Angriff kommt durch.`);return false}clog(`${res.txt} – du lenkst ${e.name}s Angriff zurück!`);hitEnemy(e,dmg,el,{src:'Sphärenkonter'});return true}
+/* ============ Decision 75: Seuchenfluch (infection_engine) ============
+   Engine: touch (adjacent), initial shadow damage, periodic damage at the
+   carrier's turn for 5-8 rounds (a freshly spread infection starts next round); each round the carrier infects touching
+   neighbours with 20-40 % (secondary: half damage, half duration); undead are
+   immune; no infection into a Nullzone; no damage while in Zeitstasis (the
+   curse's duration runs on). Author: resistance d20 + level + constitution bonus
+   by tier (normal 0, elite +2, boss +4) against 10 + rank + the hero's INT
+   modifier; the plague spreads only to enemies. */
+const SPELLCRAFT_KON_BY_TIER={normal:0,elite:2,boss:4};
+function spellcraftPlagueResists(t,rank){const roll=1+rnd(20),tot=roll+(t.L||1)+(SPELLCRAFT_KON_BY_TIER[t.tier]??0),dc=10+rank+md(rc11EffectiveStat(H(),'INT'));return {resisted:tot>=dc,txt:`${tot} gegen SG ${dc}`}}
+function spellcraftPlagueApply(t,rank,secondary){const q=spellcraftCombatEngines().infection.rules[rank-1];t.scPlague={rank,secondary,remaining:secondary?Math.ceil(q.duration/2):q.duration,round:C().round};
+ const n=dice(...q.initial),dmg=secondary?Math.floor(n/2):n;if(dmg>0)hitEnemy(t,dmg,'schatten',{src:'Seuchenfluch'});return dmg}
+function spellcraftPlagueCast(discoveryId,e,cost){const c=C(),t=target();
+ if(!t||t.hp<=0||dHero(t)>1){clog(`${e.name}: Du musst ein Ziel direkt berühren.`);return false}
+ if(t.scPlague){clog(`${t.name} trägt die Seuche bereits.`);return false}
+ if(spellcraftInNullzone(t)||t.scStasis){clog(`${e.name}: ${t.name} ist gerade nicht erreichbar.`);return false}
+ if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
+ if(t.undead){clog(`${e.name}: ${t.name} ist untot – die Seuche findet nichts zu verderben.`);return true}
+ const r=spellcraftPlagueResists(t,e.rank);if(r.resisted){clog(`${e.name}: ${t.name} widersteht (${r.txt}).`);return true}
+ const n=spellcraftPlagueApply(t,e.rank,false);clog(`${e.name}: ${t.name} ist infiziert (${r.txt}, ${n} Schattenschaden).`);return true}
+// At the carrier's turn: periodic damage, then one spread attempt per round.
+function spellcraftPlagueTurn(e){const p=e.scPlague;if(!p||e.hp<=0)return;const c=C(),q=spellcraftCombatEngines().infection.rules[p.rank-1];
+ if(p.fresh){delete p.fresh;return}
+ if(!e.scStasis&&!spellcraftInNullzone(e)){const n=dice(...q.periodic),dmg=p.secondary?Math.floor(n/2):n;if(dmg>0){const b=e.hp;hitEnemy(e,dmg,'schatten',{src:'Seuchenfluch'});clog(`Seuchenfluch: ${e.name} erleidet ${b-Math.max(0,e.hp)} Schattenschaden.${e.hp<=0?' '+e.name+' fällt!':''}`)}}
+ if(e.hp>0&&p.round<c.round&&p.spreadRound!==c.round&&!e.scStasis&&!spellcraftInNullzone(e)){p.spreadRound=c.round;
+  for(const x of alive().filter(x=>x!==e&&!x.scPlague&&!x.undead&&!x.scStasis&&!spellcraftInNullzone(x)&&Math.max(Math.abs(x.x-e.x),Math.abs(x.y-e.y))<=Math.max(e.sz||1,x.sz||1))){
+   if(1+rnd(100)>q.chance)continue;const r=spellcraftPlagueResists(x,p.rank);if(r.resisted){clog(`Seuchenfluch: ${x.name} wehrt die Ansteckung ab.`);continue}
+   const n=spellcraftPlagueApply(x,p.rank,true);x.scPlague.fresh=true;clog(`Seuchenfluch springt auf ${x.name} über (${n} Schattenschaden).`)}}
+ if(--p.remaining<=0){delete e.scPlague;clog(`Der Seuchenfluch auf ${e.name} erlischt.`)}}
 /* ============ Decision 68: Spellcraft outside combat (castModal) ============
    Story insights (decision 66): the DM narrates within a fixed spoiler limit.
    Arkane Analyse is resolved by the game itself (no DM, curses never shown).
@@ -476,7 +508,7 @@ const spellcraftNow=()=>(S?.day??0)*1440+(S?.min??0);
 function spellcraftStoryForm(){const f=S?.spellcraftStoryForm;return f&&spellcraftNow()<f.until?f:null}
 // Decision 69 (author 19:58): combat families are castable narratively outside
 // combat like a native spell (castOutside): cost paid, the DM narrates, no game values.
-const SPELLCRAFT_NARRATIVE_FAMILIES=['elementShield','boost','strengthening','vitality','vitalityFusion','sensor','stasis','nullzone','reaction'];
+const SPELLCRAFT_NARRATIVE_FAMILIES=['elementShield','boost','strengthening','vitality','vitalityFusion','sensor','stasis','nullzone','reaction','infection'];
 function spellcraftStorySpells(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();if(!x||!E)return[];const combat=new Set(spellcraftPersonalSpells().filter(([,e])=>SPELLCRAFT_NARRATIVE_FAMILIES.includes(e.family)).map(([k])=>k));
  return Object.entries(x).filter(([k])=>combat.has(k)).concat(Object.entries(x).filter(([,e])=>SPELLCRAFT_STORY_FAMILIES.includes(e?.family)&&(e.family!=='insight'||Object.hasOwn(E.insight?.fusions??{},e.effectId))&&(e.family!=='transformation'||e.effectId===E.transformation?.core)&&(e.family!=='transformationFusion'||Object.hasOwn(E.transformation?.fusions??{},e.effectId))&&(!['analysis','tracking'].includes(e.family)||Object.hasOwn(E.insight?.cores??{},e.effectId))&&(e.family!=='command'||e.effectId===E.imperative?.core)&&(e.family!=='commandFusion'||Object.hasOwn(E.imperative?.fusions??{},e.effectId))&&(!['double','scene'].includes(e.family)||Object.hasOwn(E.illusion?.cores??{},e.effectId))&&(e.family!=='bann'||e.effectId===E.control?.bann)))}
 function spellcraftStoryLimit(e){const op=spellcraftCombatEngines().insight.fusions[e.effectId],l=op.limits[e.rank-1];return l.remote?'aus der Ferne, genau eine dem Helden bekannte Person':l.range===1?'genau ein Ziel direkt vor dem Helden':`im näheren Umkreis, höchstens ${l.subjects} Wesen oder Dinge`}
@@ -966,7 +998,7 @@ function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);c.moved0=!
  if(h.hc.stunned&&h.hp>0){spellcraftHeroStatusWrite('stunned','clear');clog('Du bist betäubt und verlierst deinen Zug.');if(!endCheck()){enemyTurn();if(!endCheck())heroTurnStart()}}}
 function rc11StormTick(){const c=C();if(!c?.rc11Storm)return false;const z=c.rc11Storm;for(const e of alive().filter(e=>eCells(e).some(([x,y])=>x===z.x&&y===z.y)))e2x(e,dice(1,4),'blitz','Gewitterzone');if(--z.left<=0)delete c.rc11Storm;return true;}
 function enemyTurn(){const c=C(),h=H();spellcraftTurnPreflight(c);c.spellcraftCamoUsed=false;const m=M();gEnsure();const echoes=c.rc11Echoes||[];c.rc11Echoes=[];for(const q of echoes){const e=c.en.find(e=>e.id===q.id&&e.hp>0);if(e){const n=Math.min(e.hp,q.n);e.hp-=n;clog('Zeitecho: '+n+' Schaden an '+e.name);}}compAct();wardTick();gWetTick();rc11StormTick();
- for(const e of c.en){if(e.hp<=0||h.hp<=0)continue;if(e.scStasis&&typeof spellcraftStasisTurn==='function'&&spellcraftStasisTurn(e))continue;const rc11Oath=!!e.rc11OathFear;delete e.rc11OathFear;
+ for(const e of c.en){if(e.hp<=0||h.hp<=0)continue;if(e.scPlague&&typeof spellcraftPlagueTurn==='function'){spellcraftPlagueTurn(e);if(e.hp<=0)continue}if(e.scStasis&&typeof spellcraftStasisTurn==='function'&&spellcraftStasisTurn(e))continue;const rc11Oath=!!e.rc11OathFear;delete e.rc11OathFear;
   /*P2h*/for(const k of(e._dec||[])){if(!(k in e.cond)||k==='frozen'||k==='stunned'||k==='diseased')continue;spellcraftEnemyWrite(e,k,'tick',1);}
   for(const k of['burning','poisoned','bleeding'])if(e.cond[k]){let n=Math.round(dice(1,k==='burning'?6:4)*(1+((m.dot||{})[k]||0)/100))+e2v('dotAdd',{k,e,own:1});if(k==='burning'&&e.rc11OwnBurn&&!c.rc11A15&&globalThis.VC_RC11?.activeArmor(S.inv.items,'A15')){c.rc11A15=true;n+=2;clog('Glutkompressor: +2 Brennend-Schaden.');}e.hp=Math.max(0,e.hp-n);e2('dotTick',{k,e,own:1});clog(`${e.name} leidet unter ${COND[k]}: ${n}.${e.hp<=0?' '+e.name+' fällt!':''}`)}
   if(e.rc11B20Poison){const p=globalThis.VC_RC11?.poisonStackTick(e.rc11B20Poison,{alive:e.hp>0,poisoned:!!e.cond.poisoned},()=>dice(1,4));if(p){spellcraftEnemyWrite(e,'poisoned','aux',p.remaining);if(p.damage){e.hp=Math.max(0,e.hp-p.damage);clog('Zusätzlicher Giftstapel: '+e.name+' erleidet '+p.damage+' Schaden.'+(e.hp<=0?' '+e.name+' fällt!':''));}}}

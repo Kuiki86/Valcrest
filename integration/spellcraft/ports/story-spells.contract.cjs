@@ -110,3 +110,6 @@ test('decision 73: Gezielter Bann in the story against seals, runes and magical 
 test('decision 74: reactions are narrative casts outside combat (decision 69)',()=>{
  const {g}=setup({R:fusionEntry('pair:004:ERK-02','reaction')});const r=g.spellcraftStoryCast('R');A.equal(r.kind,'free');A.ok(r.text.includes('Gegenzauber: unterbricht einen Gegnerzauber'));
 });
+test('decision 75: Seuchenfluch is a narrative cast outside combat (decision 69)',()=>{
+ const {g}=setup({P:personal('003','infection')});const r=g.spellcraftStoryCast('P');A.equal(r.kind,'free');A.ok(r.text.includes('Seuche durch Berührung'));
+});

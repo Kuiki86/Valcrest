@@ -62,7 +62,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012','018']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -133,4 +133,10 @@ test('decision 73: Arkane Nullzone in Bannmagie after Arkanschild IV (engine V, 
  h.coreXp={arkanschild:150};h.level=9;const xp=h.xp;g.profLessonReward('bann');A.ok(h.xp>xp,'level 9 is not enough');A.equal(s.spellcraft?.personal?.['lesson-004'],undefined);
  h.level=10;h.coreXp={arkanschild:149};A.equal(g.spellcraftCoreReady('004'),false,'Arkanschild III');
  h.coreXp={arkanschild:150};A.equal(g.spellcraftCoreReady('004'),true);g.profLessonReward('bann');A.equal(s.spellcraft.personal['lesson-004'].family,'nullzone');
+});
+
+test('decision 75: Seuchenfluch in Nekromantie after Todesgriff III',()=>{
+ const g=game(),s=g.S(),h=g.H();A.deepEqual([...g.PROF_SCHOOLS.nekro[2]],['todesgriff','003']);if(!h.cores.includes('todesgriff'))h.cores.push('todesgriff');
+ h.coreXp={todesgriff:74};const xp=h.xp;g.profLessonReward('nekro');A.ok(h.xp>xp);
+ h.coreXp={todesgriff:75};g.profLessonReward('nekro');A.equal(s.spellcraft.personal['lesson-003'].family,'infection');
 });
