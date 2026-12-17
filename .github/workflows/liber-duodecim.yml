@@ -8,6 +8,10 @@ on:
       - 'integration/squire/philosophy-curriculum.json'
       - 'integration/squire/church-curriculum.json'
       - 'integration/squire/duodecim/**'
+      - 'integration/squire/duodecim-book.mjs'
+      - 'integration/squire/duodecim-book.test.mjs'
+      - 'integration/squire/duodecim-canon-audit.json'
+      - 'integration/squire/book-catalog.mjs'
       - '.github/workflows/liber-duodecim.yml'
 permissions:
   contents: read
@@ -19,4 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node integration/squire/pantheon.test.mjs
+      - run: |
+          node integration/squire/pantheon.test.mjs
+          node integration/squire/book-catalog.test.mjs
+          node integration/squire/duodecim-book.test.mjs

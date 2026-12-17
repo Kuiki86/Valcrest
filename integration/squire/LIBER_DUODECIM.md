@@ -63,3 +63,11 @@ Das Register pantheon.json enthält 42 explizite Verweise auf sämtliche vorhand
 ## Nächste Redaktion
 
 Querverweise und Gleichnisse in die bestehenden Folianten und kirchlichen Texte einarbeiten; Textprüfung und fachliche Quellenprüfung durchführen. Die antiken Texte werden als Bezugspunkte, nicht als Valcrest-Weltwissen oder vollständige Fachbuchauswertung behandelt. Der DM-Katalog erhält erst nach der Freigabe eigenständig formulierte Belegabschnitte mit überprüften Fundstellen; keine Entwürfe als approved ausgeben. Danach native Integration und #207-Abnahme.
+
+## Buchmodul – vollständige Lesefassung vorbereitet, Veröffentlichung gesperrt
+
+Der bestehende K03-Katalog (`book-catalog.mjs`) kann über `duodecim-book.mjs` sämtliche zwölf Kapitel als vollständige, unveränderte Textseiten projizieren. Stabile Kapitel-IDs und Inhaltsverzeichnis; kein gekürzter Gegenstandstext, keine Geheimnisse oder Grants. Testfixture ist kein registrierter Inventargegenstand. Der Leser darf später visuell umbrechen, aber nichts auslassen. Noch kein nativer Folianten-Leser vorhanden; `openBook()` ist die persönliche Chronik und wird nicht überschrieben.
+
+**Kanonblocker:** `data/app/01-basis.js` enthält bereits zwölf andere kanonische Gottheiten im `GODS`-Register (Aurelion ist der einzige identische Name). Die tatsächliche Liste und offenen Entscheidungsoptionen stehen in `duodecim-canon-audit.json`. Monatsnamen, Festtage, Segensmodifikatoren, Tempeloberfläche und DM-Prompt greifen darauf zu. Die ursprüngliche Annahme eines noch unbenannten Pantheons war falsch. Manuskript bleibt bis zur ausdrücklichen Kanonentscheidung unveröffentlicht. Keine stille Umbenennung oder zweite Zwölfgötter-Religion.
+
+Nach Entscheidung: Manuskript konsistent redigieren; bestehenden K03-Katalog über nativen, eigentums-/ortsgebundenen Lesezugang einbinden; Erwerb und Alphabetisierungsanforderungen separat prüfen (K-E05 offen), keine neue Persistenz. Vollständigkeit, Inhaltsnavigation, iPad/Chromium, Offline-Cache und neutrale Lektüre gemäß #207 testen. Keine Änderung der Chronik, bestehender Folianten, Spielstände oder Segenseffekte durch diesen Entwurf.
