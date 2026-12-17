@@ -1,0 +1,21 @@
+name: Liber Naturalis editorial contracts
+on:
+  pull_request:
+    paths:
+      - 'integration/squire/liber-naturalis-*'
+      - 'integration/squire/LIBER_NATURALIS.md'
+      - 'integration/squire/lessons/**'
+      - 'integration/squire/wild-lessons.json'
+      - 'integration/squire/wild-martial-lessons.json'
+      - '.github/workflows/liber-naturalis.yml'
+permissions:
+  contents: read
+jobs:
+  editorial:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node integration/squire/liber-naturalis-curriculum.test.mjs

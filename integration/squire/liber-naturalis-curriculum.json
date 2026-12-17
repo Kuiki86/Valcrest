@@ -1347,15 +1347,17 @@
           "legacy": [],
           "sourceLeads": [
             "NPS",
-            "BBK"
+            "BBK",
+            "CDC"
           ],
-          "researchStatus": "pending_lesson_research",
-          "contentStatus": "outline",
+          "researchStatus": "initial_sources_review_pending",
+          "contentStatus": "draft_text",
           "wordTarget": {
             "min": 1000,
             "max": 2000
           },
-          "grants": []
+          "grants": [],
+          "textPath": "integration/squire/lessons/CAM-001.md"
         },
         {
           "id": "CAM-002",
