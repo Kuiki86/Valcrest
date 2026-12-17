@@ -253,3 +253,16 @@ test('decision 76: Waffenschöpfung from the lessons + Funke yield the fire blad
  await host.execute(cmd(s,'rediscover','D-w'));
  A.equal(s.spellcraft.personal['D-w'].family,'constructFusion');A.equal(s.spellcraft.personal['D-w'].effectId,'pair:010:funke');
 });
+
+test('decision 78: Wesenbeschwörung + Funke yield the Feuerelementar (summon fusion)',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.verboten[1]];s.hero.cores=['funke'];
+ s.spellcraft.personal={'lesson-G-026':{schemaVersion:1,source:'lesson',experimental:false,effectId:'G-026',name:'Wesenbeschwörung',family:'summon',rank:1}};
+ await host.execute(cmd(s,'create','D-e',{draft:{kind:'fusion',title:'Flammengeist',intent:'Ein Wesen aus Feuer, das an meiner Seite kämpft.'}}));
+ await answerAll(s,host,'D-e',{primarySchoolId:'school:beschw',coreRoles:'cores:G-026.funke'});
+ await host.execute(cmd(s,'classify','D-e'));await host.execute(cmd(s,'startResearch','D-e'));
+ await researchAll(s,workshop,'D-e');await host.execute(cmd(s,'researchComplete','D-e'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:G-026:funke').name});
+ await host.execute(cmd(s,'rediscover','D-e'));
+ A.equal(s.spellcraft.personal['D-e'].family,'summonFusion');A.equal(s.spellcraft.personal['D-e'].effectId,'pair:G-026:funke');
+});
