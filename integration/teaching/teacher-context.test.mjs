@@ -17,6 +17,12 @@ let state={...a},calls=0;
 const session=createTeachingSession({readAccess:()=>state,readCatalog:async()=>c,request:async prompt=>{calls++;assert.match(prompt,/thermal/);return JSON.stringify(valid)}});
 const result=await session.ask('thermal');assert.equal(result.paragraphs[0].evidence[0].source.id,'S1');assert.equal(calls,1);
 assert.deepEqual(state,a);
+const prompts=[];const follow=createTeachingSession({readAccess:()=>state,readCatalog:()=>c,request:p=>{prompts.push(p);return valid}});
+await follow.ask('thermal');await follow.ask('Warum?');
+const followPacket=JSON.parse(prompts[1].split('UNTERRICHTSDATEN (JSON):\n').at(-1));
+assert.equal(followPacket.history[0].question,'thermal');assert.ok(followPacket.evidence.some(e=>e.id==='P2'));
+state={...state,revision:1};await follow.ask('Warum?');
+assert.deepEqual(JSON.parse(prompts[2].split('UNTERRICHTSDATEN (JSON):\n').at(-1)).history,[]);state={...a};
 for(const bad of [{...valid,xp:100},{...valid,paragraphs:[{text:'x',evidenceIds:['P3']}]},{...valid,paragraphs:[{text:'x',evidenceIds:[]}]},{...valid,paragraphs:[{text:'x',evidenceIds:['P1'],grant:'secret'}]}]){
  const q=createTeachingSession({readAccess:()=>state,readCatalog:()=>c,request:()=>bad});
  await assert.rejects(q.ask('thermal'),/TEACH_ANSWER/);
@@ -28,5 +34,5 @@ const late=createTeachingSession({readAccess:()=>state,readCatalog:()=>c,request
 const pending=late.ask('thermal');await Promise.resolve();await Promise.resolve();
 await assert.rejects(late.ask('thermal'),/TEACH_BUSY/);
 state={...state,revision:1};finish(valid);await assert.rejects(pending,/TEACH_STALE/);
-state={...a};const closed=late.ask('thermal');await Promise.resolve();await Promise.resolve();late.close();finish(valid);await assert.rejects(closed,/TEACH_STALE/);
+state={...a};const closed=late.ask('thermal');await Promise.resolve();await Promise.resolve();late.close();finish(valid);await assert.rejects(closed,/TEACH_STALE/);await assert.rejects(late.ask('thermal'),/TEACH_CLOSED/);
 console.log('PASS teaching context: approved evidence, native access, bounded prompt, strict output, no provider without evidence, stale/close guards');
