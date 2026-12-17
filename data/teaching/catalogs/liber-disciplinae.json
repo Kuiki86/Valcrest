@@ -1,0 +1,97 @@
+{
+  "courseId": "liber-disciplinae",
+  "reviewNote": "Redaktionell am Original abgeglichene Kurzparaphrasen; kein externes Fachgutachten. Nur diese Abschnitte für Fragen freigegeben, nicht die Entwurfslehrtexte.",
+  "lessons": [
+    {
+      "id": "WILD-L04",
+      "title": "Die Quelle des Lebens",
+      "status": "approved",
+      "relatedIds": [
+        "WILD-L05"
+      ]
+    },
+    {
+      "id": "WILD-L05",
+      "title": "Das reine Wasser",
+      "status": "approved",
+      "relatedIds": [
+        "WILD-L04"
+      ]
+    },
+    {
+      "id": "WILD-L08",
+      "title": "Schutz vor den Elementen",
+      "status": "approved",
+      "relatedIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "CDC-WATER",
+      "title": "CDC – About Water Treatment Options When Hiking, Camping, or Traveling",
+      "url": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html",
+      "locator": "Exposure; Clear water can be unsafe; Treat your water; Do not drink water contaminated with harmful chemicals; Filter",
+      "revision": "Reviewed 2026-11-10",
+      "reviewedOn": "2026-12-17",
+      "domain": "real",
+      "status": "approved"
+    },
+    {
+      "id": "NPS-CAMP",
+      "title": "National Park Service – Finding and Setting Up a Campsite",
+      "url": "https://www.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
+      "locator": "Which Campsite is the Best?; How to Lay Out a Campsite; Set Up A Tent",
+      "revision": "Updated 2020-12-02",
+      "reviewedOn": "2026-12-17",
+      "domain": "real",
+      "status": "approved"
+    }
+  ],
+  "passages": [
+    {
+      "id": "WATER-CLEAR",
+      "lessonId": "WILD-L04",
+      "sourceId": "CDC-WATER",
+      "domain": "real",
+      "status": "approved",
+      "section": "Exposure; Clear water can be unsafe",
+      "text": "Klares Wasser ist nicht automatisch Trinkwasser. Krankheitserreger wie Bakterien, Viren und Parasiten können aus menschlichen oder tierischen Ausscheidungen in Flüsse, Bäche oder Seen gelangen, auch wenn sie durchsichtig erscheinen. Unbehandeltes Wasser unbekannter Qualität nicht trinken."
+    },
+    {
+      "id": "WATER-METHOD",
+      "lessonId": "WILD-L05",
+      "sourceId": "CDC-WATER",
+      "domain": "real",
+      "status": "approved",
+      "section": "Treat your water; Filter",
+      "text": "Abkochen ist eine zuverlässige Methode gegen Krankheitserreger. Als weitere Möglichkeit nennt die CDC Filtration mit anschließender Desinfektion. Ein tragbarer Filter entfernt nicht automatisch Viren und sämtliche Bakterien; der konkrete Wirkbereich und die Herstellerhinweise sind entscheidend."
+    },
+    {
+      "id": "WATER-CHEMICAL",
+      "lessonId": "WILD-L05",
+      "sourceId": "CDC-WATER",
+      "domain": "real",
+      "status": "approved",
+      "section": "Do not drink water contaminated with harmful chemicals",
+      "text": "Abkochen und Desinfizieren machen Wasser mit schädlichen Chemikalien, Toxinen oder radioaktiven Stoffen nicht zuverlässig trinkbar. Bei solchem Verdacht eine andere sichere Quelle verwenden. Keine pauschale Trinkfreigabe aus der Klarheit des Wassers ableiten."
+    },
+    {
+      "id": "CAMP-HAZARDS",
+      "lessonId": "WILD-L08",
+      "sourceId": "NPS-CAMP",
+      "domain": "real",
+      "status": "approved",
+      "section": "Which Campsite is the Best?; How to Lay Out a Campsite",
+      "text": "Vor dem Lagern Gelände und Umgebung prüfen: Sturzfluten, Gewitter, Wind, absturzgefährdete Kanten und tote Bäume oder Äste können gefährlich werden. Ein Platz unter abgestorbenen Ästen oder in einer überflutungsgefährdeten Rinne ist ungeeignet. Örtliche Regeln zu erlaubten Lagerplätzen und Feuer beachten."
+    },
+    {
+      "id": "CAMP-SITE",
+      "lessonId": "WILD-L08",
+      "sourceId": "NPS-CAMP",
+      "domain": "real",
+      "status": "approved",
+      "section": "How to Lay Out a Campsite; Set Up A Tent",
+      "text": "Ein möglichst ebener, nicht tiefliegender Platz und ausreichender Abstand zu Feuer- und Kochstellen vermindern Risiken. Senken können bei Regen nass werden. Das Gelände nach Möglichkeit bei Tageslicht prüfen. Ein gewählter Lagerplatz garantiert keine Sicherheit bei Unwetter."
+    }
+  ]
+}

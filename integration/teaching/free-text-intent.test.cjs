@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict');
+const I=require('../../data/teaching/free-text-intent.js');
+const list=[{id:'one',names:['Feuerball','Feuer']},{id:'two',names:['Eislanze']},{id:'three',names:['Licht']}];
+for(const t of ['Warum wirkt Feuerball?','Was ist Feuerball','Erkläre mir Feuerball','Ich frage, wie Feuerball wirkt','Kann ich Feuerball einsetzen?','Ich will wissen, ob ich Feuerball wirken kann','Ich wirke Feuerball nicht','Wenn ich Feuerball wirke','Ich würde Feuerball wirken','Feuerball','Ich betrachte den Feuerball','Ich sage „Ich wirke Feuerball“','Ich wirke Feuerball oder Eislanze'])assert.equal(I.matchKnown(t,list).kind,'none',t);
+for(const t of ['Ich wirke Feuerball auf die Fackel.','Wirke Eislanze.','Ich zaubere Licht.'])assert.equal(I.matchKnown(t,list).kind,'match',t);
+assert.equal(I.matchKnown('Ich wirke Lichtung',list).kind,'none');
+assert.equal(I.matchKnown('Ich wirke Feuerball und Eislanze',list).kind,'ambiguous');
+assert.equal(I.classify('Lehrfrage: Feuerball'),'teaching');
+assert.equal(I.classify('Wie funktioniert Feuerball'),'question');
+assert.equal(I.classify('Ich gehe zum Markt'),'story');
+console.log('PASS conservative free-text cast intent and ambiguity');
