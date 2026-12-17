@@ -87,7 +87,7 @@ const assert=require('node:assert/strict');
   const rows=Buffer.concat(chunks).toString('utf8').trim().split('\n').map(JSON.parse);
   assert.equal(rows.length,4);assert.equal(new Set(rows.map(r=>r.id)).size,4);assert.equal(rows[0].usage.input,10);
   page.once('dialog',d=>d.accept());await page.locator('[data-a="dmxBenchReset"]').click();
-  await page.waitForFunction(()=>localStorage.getItem('valcrest.dmNeu.benchmark.v1')===null);
+  await page.waitForFunction(()=>localStorage.getItem('valcrest.dmNeu.benchmark.v2')===null);
   assert.ok((await page.locator('#mbox').innerText()).includes('0/78 Antworten'));
   assert.deepEqual(errors,[]);
   // Real service worker installation and offline reload in an isolated context.

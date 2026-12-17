@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -482,4 +482,37 @@ test('Gezielter Bann: veil by level, shield by tier, own magical conditions with
  roll(g,1);g.spellcraftPersonalCast('X','shield');A.equal(e.shield,0);
  c.target=el.id;adjacent(g,c,el);el.shield=5;A.equal(g.spellcraftBannOptions({...entry('pair:004:ERK-01',2,'bann')}).find(x=>x.id==='shield').ok,true,'elite shield strength 3 at rank II');
  A.equal(g.spellcraftBannOptions({...entry('pair:004:ERK-01',1,'bann')}).find(x=>x.id==='shield').ok,false);
+});
+// Decision 74: Gegenzauber and Sphärenkonter.
+const reactionE=require('../valcrest_spellcraft_work/reaction_engine');
+function reactSetup(effectId,rank=1,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
+ s.spellcraft={revision:0,personal:{R:entry(effectId,rank,'reaction')}};hero.mana=40;for(const e of c.en){e.hp=e.max=40;e.atk=99;e.dmg=[3,1];e.db=0}c.target=c.en[0].id;return {g,c,s,hero}}
+const rollSeq=(g,arr)=>{let i=0;g.math.random=()=>{const v=arr[Math.min(i,arr.length-1)];i++;return v}};
+test('reactions: engine table; preparing reserves the price until the next turn and refunds it unused',()=>{
+ const {g,c,hero}=reactSetup(reactionE.COUNTER);const R=g.window.ValcrestSpellcraftCombat.reaction;
+ A.deepEqual({...R.fusions},{[reactionE.COUNTER]:'counter',[reactionE.REDIRECT]:'redirect'});A.deepEqual(R.ranks.map(x=>({...x})),[1,2,3,4].map(r=>({range:r+2,maxStrength:r+1})));
+ const cost=fusion.quote(reactionE.COUNTER,50,1,{master:false});A.deepEqual([...g.window.ValcrestSpellcraftCombat.quotes[reactionE.COUNTER]],[1,2,3,4].map(r=>fusion.quote(reactionE.COUNTER,50,r,{master:false})));
+ hero.level=10;hero.st.INT=18;const full=g.maxMana();A.ok(full>=cost,'a hero who can afford it: '+full);hero.mana=full;A.equal(g.spellcraftPersonalCast('R'),true);A.equal(hero.mana,full-cost);A.equal(g.spellcraftPersonalCast('R'),false,'one reaction at a time');
+ g.spellcraftReactionExpire(c);A.equal(c.scReaction,undefined);A.equal(hero.mana,full,'unused reservation refunded');
+ hero.mana=full;g.spellcraftPersonalCast('R');for(const e of c.en)e.hp=0;g.heroTurnStart();A.equal(c.scReaction,undefined,'expires at the next own turn');A.equal(hero.mana,full,'refund at turn start');
+});
+test('Gegenzauber: interrupts a healer spell; contest Arkanes Wissen + rank-1 against 10 + tier strength + level/4; spent either way',()=>{
+ const {g,c,hero}=reactSetup(reactionE.COUNTER,1,[{name:'Heilerin',level:4,tier:'normal'}]),e=c.en[0];adjacent(g,c,e);e.role='heiler';
+ const bonus=g.chkBonus('Arkanes Wissen','INT',false).bonus,dc=10+1+1;g.spellcraftPersonalCast('R');const mana=hero.mana;
+ roll(g,Math.max(2,dc-bonus));A.equal(g.rc11EnemySpellBlocked(e,'role-heal'),true,'interrupted at the DC');A.equal(c.scReaction,undefined);A.equal(hero.mana,mana,'reservation spent');
+ g.spellcraftPersonalCast('R');roll(g,1);A.equal(g.rc11EnemySpellBlocked(e,'role-heal'),false,'natural 1 fails');A.equal(c.scReaction,undefined,'spent on failure too');
+});
+test('Gegenzauber also stops an element attack; strength limit and range; physical attacks are not spells',()=>{
+ {const {g,c,hero}=reactSetup(reactionE.COUNTER,1,[{name:'Glut',level:1,tier:'normal',element:'feuer'}]),e=c.en[0];adjacent(g,c,e);e.ranged=false;g.spellcraftPersonalCast('R');
+  roll(g,20);const hp=hero.hp,log=c.log.length;g.enemyTurn();A.equal(hero.hp,hp);A.ok(lines(c,log).some(l=>/du unterbrichst Gluts Feuer-Angriff/.test(l)),lines(c,log).join('|'));}
+ {const {g,c,hero}=reactSetup(reactionE.COUNTER,1,[{name:'Hüter',level:1,tier:'elite',element:'feuer'}]),e=c.en[0];adjacent(g,c,e);e.ranged=false;g.spellcraftPersonalCast('R');
+  roll(g,20);const hp=hero.hp;g.enemyTurn();A.ok(hero.hp<hp,'elite strength 3 above rank I limit 2');A.ok(c.scReaction,'not spent when not eligible');}
+ {const {g,c,hero}=reactSetup(reactionE.COUNTER,1,[{name:'Wache',level:1,tier:'normal'}]),e=c.en[0];adjacent(g,c,e);e.ranged=false;e.el='phys';g.spellcraftPersonalCast('R');
+  roll(g,20);const hp=hero.hp;g.enemyTurn();A.ok(hero.hp<hp);A.ok(c.scReaction,'physical attack is no spell');}
+});
+test('Sphärenkonter: an element ranged hit is turned back on the attacker; melee and physical attacks are not',()=>{
+ {const {g,c,hero}=reactSetup(reactionE.REDIRECT,1,[{name:'Funkenwerfer',level:1,tier:'normal',element:'blitz'}]),e=c.en[0];adjacent(g,c,e);e.ranged=true;g.spellcraftPersonalCast('R');
+  roll(g,20);const hp=hero.hp,ehp=e.hp;g.enemyTurn();A.equal(hero.hp,hp,'hero untouched');A.ok(e.hp<ehp,'attacker hit by its own attack');A.equal(c.scReaction,undefined);}
+ {const {g,c,hero}=reactSetup(reactionE.REDIRECT,1,[{name:'Glut',level:1,tier:'normal',element:'feuer'}]),e=c.en[0];adjacent(g,c,e);e.ranged=false;g.spellcraftPersonalCast('R');
+  roll(g,20);const hp=hero.hp;g.enemyTurn();A.ok(hero.hp<hp,'melee element attack not redirected');A.ok(c.scReaction);}
 });
