@@ -1171,14 +1171,22 @@ function vcFolioMount(q){
   if(!active()){cleanup();return}
   clearTurn();
   root.dataset.folioLayout='1';
-  // Measure the actual fixed reader box, not the potentially stale mobile layout viewport.
-  const landscape=root.clientWidth>root.clientHeight;
+  // WebKit can retain the previous fixed/visual viewport for an orientation
+  // change even though the layout viewport has already changed. Size the
+  // reader explicitly from the layout viewport; use the visible viewport
+  // only when it agrees on orientation and is at the ordinary zoom level.
+  const iw=innerWidth,ih=innerHeight,vv=window.visualViewport;
+  const landscape=iw>ih;
+  const useVisual=vv&&Math.abs(vv.scale-1)<.02&&(vv.width>vv.height)===landscape;
+  const rw=Math.floor(useVisual?Math.min(iw,vv.width):iw),rh=Math.floor(useVisual?Math.min(ih,vv.height):ih);
+  root.style.width=rw+'px';root.style.height=rh+'px';
+  root.style.right='auto';root.style.bottom='auto';
   step=landscape?2:1;
   stage.dataset.mode=landscape?'spread':'single';
   const ratio=skin.aspect/(landscape?1:2),width=Math.floor(Math.min(holder.clientWidth,holder.clientHeight*ratio)),height=Math.floor(width/ratio);
   const sig=[landscape,width,height].join(':');
-  if(sig===signature&&layout)return;
-  if(width<190||height<150){delete root.dataset.folioLayout;delete root.dataset.folioReady;layout=null;signature='';return}
+  if(sig===signature&&layout){root.dataset.folioSize=root.clientWidth+'x'+root.clientHeight;return}
+  if(width<190||height<150){delete root.dataset.folioLayout;delete root.dataset.folioReady;root.style.cssText='';layout=null;signature='';return}
   const previous=q.folioAnchor;
   stage.style.width=width+'px';stage.style.height=height+'px';
   stage.style.setProperty('--folio-image','url("'+skin.image+'")');
@@ -1193,7 +1201,7 @@ function vcFolioMount(q){
    layout=vcFolioPaginate(source,q.manuscript,probe);signature=sig;
    // Only the transient view owns these measured nodes, never S or its save.
    root.__folioLayout=layout;root.dataset.folioReady='1';root.dataset.folioSize=root.clientWidth+'x'+root.clientHeight;show(vcFolioAnchorIndex(layout,previous),previous);
-  }catch(e){layout=null;signature='';delete root.dataset.folioLayout;delete root.dataset.folioReady;console.warn('Folio layout fallback',String(e))}
+  }catch(e){layout=null;signature='';delete root.dataset.folioLayout;delete root.dataset.folioReady;root.style.cssText='';console.warn('Folio layout fallback',String(e))}
  }
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(reflow)}
  function cleanup(){dead=true;cancelAnimationFrame(frame);clearTurn();observer?.disconnect();window.removeEventListener('resize',schedule);window.removeEventListener('orientationchange',schedule);window.visualViewport?.removeEventListener('resize',schedule);if(vcFolioCleanup===cleanup)vcFolioCleanup=null}
