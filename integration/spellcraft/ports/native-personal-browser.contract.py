@@ -169,6 +169,14 @@ try:
         page.locator('[data-a="bannPick"]').click()
         assert page.evaluate("()=>H().mana")==mana and page.locator('#mbox [data-a="personalCast"]:visible').count()==0
         page.evaluate("()=>{Math.random=window.__rnd}")
+        # Decision 74: Gegenzauber prepared via the combat menu stops a fire attack in the enemy turn.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("()=>{S.spellcraft.personal['D-g']={schemaVersion:1,experimental:true,effectId:'pair:004:ERK-02',name:'Gegenzauber',family:'reaction',rank:1,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g'};startCombat([{name:'Glut',level:1,tier:'normal',element:'feuer'}]);const c=C(),e=c.en[0],[hx,hy]=c.g.h;e.hp=e.max=999;e.atk=99;e.dmg=[3,1];e.db=0;e.ranged=false;const cell=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[hx+dx,hy+dy]).find(([x,y])=>inG(x,y)&&gFree(x,y));e.x=cell[0];e.y=cell[1];c.target=e.id;H().mana=40;window.__rnd=window.__rnd||Math.random;Math.random=()=>.999;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        hp=page.evaluate("()=>H().hp")
+        page.locator('[data-a="personalCast"][data-v="D-g"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&C().log.some(l=>String(l.t??l).includes('du unterbrichst'))")
+        assert page.evaluate("()=>H().hp")==hp
+        page.evaluate("()=>{Math.random=window.__rnd}")
         # Decision 68: outside combat through the real cast menu; the DM call is captured.
         page.wait_for_function("!U.busy&&!U.play")
         page.evaluate("()=>{S.combat=null;closeModal();S.spellcraft.personal['lesson-ERK-03']={schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-03',name:'Sphärenortung',family:'tracking',rank:1};H().mana=40;window.__dm=[];window.dm=a=>{window.__dm.push(a)};U.busy=false;render();modal(castModal());}")
@@ -183,7 +191,7 @@ try:
         assert page.evaluate("()=>window.__dm[1].kind")=='spellcraftStory'
         assert not errors,errors
         context.close();browser.close()
-        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung, Imperativer Impuls halt, Trugzwilling veil, Zeitstasis, Gezielter Bann and Nullzone ('+engine+')')
+        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung, Imperativer Impuls halt, Trugzwilling veil, Zeitstasis, Gezielter Bann and Nullzone, Gegenzauber ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)

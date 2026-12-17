@@ -107,3 +107,6 @@ test('decision 73: Gezielter Bann in the story against seals, runes and magical 
  for(const w of ['bis zur Stärke Rang+1 (3 von 5)','Siegel, Bannkreise und Prüfungen der Haupthandlung sind immun',g.SPELLCRAFT_STORY_GUARD])A.ok(r.text.includes(w),w);
  const n=g.spellcraftStoryCast('N');A.equal(n.kind,'free');A.ok(n.text.includes('Zone ohne Magie'));
 });
+test('decision 74: reactions are narrative casts outside combat (decision 69)',()=>{
+ const {g}=setup({R:fusionEntry('pair:004:ERK-02','reaction')});const r=g.spellcraftStoryCast('R');A.equal(r.kind,'free');A.ok(r.text.includes('Gegenzauber: unterbricht einen Gegnerzauber'));
+});
