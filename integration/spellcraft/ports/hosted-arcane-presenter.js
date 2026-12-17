@@ -11,14 +11,32 @@
  const must=(v,c)=>{if(!v)throw Error(c);};
  const hide=n=>{if(n)n.style.display='none';};
  function mount({launch,submitAnswer,requestHelp,newId,onClose=()=>{}}){
+  const scalarKey={weigh:'slot',mirror:'slot',nodeRead:'other'}[launch?.scalar];
+  const scalarTask={weigh:'MEC-001',mirror:'OPT-001',nodeRead:'ELE-006'}[launch?.scalar];
   must(!current&&launch&&id(launch.attemptId)&&M.ids.includes(launch.taskId)&&
-   !['MEC-001','OPT-001','ELE-006'].includes(launch.taskId)&&integer(launch.seed)&&launch.seed<=0xffffffff&&
-   typeof launch.modelRevision==='string'&&integer(launch.helpLevel)&&launch.helpLevel<=3&&
+   (scalarKey?scalarTask===launch.taskId&&[0,1,2].includes(launch.stage)&&launch.prompt:!['MEC-001','OPT-001','ELE-006'].includes(launch.taskId)&&typeof launch.modelRevision==='string')&&
+   integer(launch.seed)&&launch.seed<=0xffffffff&&integer(launch.helpLevel)&&launch.helpLevel<=3&&
    [submitAnswer,requestHelp,newId,onClose].every(f=>typeof f==='function'),'HOSTED_ARCANE_BINDING');
   // The actual original generator/presenter owns the view. Seed is a
   // renderer input only; it is not shown or sent back on submit or help.
-  $('lesson').value=launch.taskId;$('seed').value=String(launch.seed);start(false);
-  must(p.taskId===launch.taskId&&p.seed===launch.seed&&p.practice===false&&p.revision===launch.modelRevision,'HOSTED_ARCANE_MODEL');
+  // Reference trials persist stage independently of the original model RNG.
+  // Choose a renderer seed for the exact saved stage, then verify every
+  // public measurement against the authoritative launch prompt.
+  let renderSeed=launch.seed;
+  if(scalarKey){
+   let found=false;
+   for(let i=0;i<256;i++){const candidate=(launch.seed+i)>>>0;if(M.generate(launch.taskId,candidate,false).stage===launch.stage){renderSeed=candidate;found=true;break;}}
+   must(found,'HOSTED_SCALAR_STAGE');
+  }
+  $('lesson').value=launch.taskId;$('seed').value=String(renderSeed);start(false);
+  must(p.taskId===launch.taskId&&p.seed===renderSeed&&p.practice===false&&(scalarKey?p.stage===launch.stage:p.revision===launch.modelRevision),'HOSTED_ARCANE_MODEL');
+  if(scalarKey){
+   const q=launch.prompt;
+   must(launch.scalar==='weigh'?p.left===q.left&&p.arm===q.arm&&p.right===q.right:
+    launch.scalar==='mirror'?Math.hypot(Math.cos(p.target*Math.PI/180)-q.target.x,Math.sin(p.target*Math.PI/180)-q.target.y)<1e-8:
+    p.all===q.all&&p.lamp===q.lamp,'HOSTED_SCALAR_PROMPT');
+   document.body.dataset.hostedScalar=launch.scalar;
+  }
   const spec=p,attemptId=launch.attemptId,token={};current=token;
   let pending=false,finished=false,closed=false,level=launch.helpLevel;
   for(const key of ['academy','lesson','practice','trial','next','next-lesson','construction','nexus','nexus2','lecture-section','liber','exercise','design-details'])hide($(key));
@@ -40,7 +58,7 @@
   }
   hide(hint);hint.onclick=null;hints.before(helpBar);
   const close=document.createElement('button');close.type='button';close.textContent='Versuch schließen';action.parentElement.append(close);
-  function live(){return !closed&&current===token&&p===spec&&p.taskId===launch.taskId&&p.seed===launch.seed&&p.practice===false;}
+  function live(){return !closed&&current===token&&p===spec&&p.taskId===launch.taskId&&p.seed===renderSeed&&p.practice===false;}
   function update(){const busy=closed||pending||finished;action.disabled=busy;$('reset').disabled=busy;for(const [i,b] of helpButtons.entries())b.disabled=busy||i+1>level+1;}
   function dispose(){if(closed)return;closed=true;current=null;action.onclick=null;update();close.remove();helpBar.remove();onClose();}
   async function ask(n){
@@ -64,7 +82,7 @@
     const requestId=newId();must(id(requestId),'HOSTED_ARCANE_REQUEST');
     // No local M.check result, seed, success flag, cost, or help level
     // leaves this view. The host independently verifies the saved attempt.
-    const r=await submitAnswer({requestId,attemptId,answer:structuredClone(a)});
+    const r=await submitAnswer({requestId,attemptId,answer:scalarKey?a[scalarKey]:structuredClone(a)});
     if(!live())return;
     must(r?.attemptId===attemptId&&['completed','incorrect'].includes(r.status)&&typeof r.retryAllowed==='boolean'&&
      !(r.status==='completed'&&r.retryAllowed),'HOSTED_ARCANE_RECEIPT');

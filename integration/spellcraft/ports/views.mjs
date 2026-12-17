@@ -142,7 +142,7 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
       expected=r.saveRevision;return r;
      }
      const ports={newId,requestHelp:q=>call('helpResearch',q),submitAnswer:async q=>{const r=await call('completeResearch',q);return {attemptId:r.attemptId,status:r.success?'completed':'incorrect',retryAllowed:r.retryAllowed??!r.success};},onClose:()=>{trial=null;if(!closed){try{refresh();}catch{dispose();onClose();}}}};
-     if(response.trial==='arcane-structured-v1'){if(typeof mountStructured!=='function')throw Error('WORKSHOP_STRUCTURED_VIEW');trial=mountStructured(root,response,ports);}
+     if(response.trial==='arcane-structured-v1'||(['weigh','mirror','nodeRead'].includes(response.trial)&&typeof mountStructured==='function')){if(typeof mountStructured!=='function')throw Error('WORKSHOP_STRUCTURED_VIEW');trial=mountStructured(root,response,ports);}
      else trial=mountWorkshopTrial(root,response,ports);
     }catch{if(!closed&&active()){root.replaceChildren();el(root,'p','Aktion nicht bestätigt. Bitte Werkstatt neu öffnen.');button(root,'Schließen',onClose);}}
     finally{pending=false;}

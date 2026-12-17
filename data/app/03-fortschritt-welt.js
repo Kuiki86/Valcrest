@@ -94,7 +94,8 @@ function spellcraftStudyMentorHere(){
 // native host, which re-checks everything against the save.
 function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId,onClose}){
  const t=S.spellcraft?.workshop?.attempts?.[launch?.attemptId];
- if(!t||t.trial!=='arcane-structured-v1'||t.status!=='open'||t.structured?.seed!==t.seed||typeof t.structured.modelRevision!=='string')throw Error('WORKSHOP_STRUCTURED_ATTEMPT');
+ const scalar={weigh:'MEC-001',mirror:'OPT-001',nodeRead:'ELE-006'}[t?.trial];
+ if(!t||t.status!=='open'||(scalar?scalar!==t.taskId||![0,1,2].includes(t.stage):t.trial!=='arcane-structured-v1'||t.structured?.seed!==t.seed||typeof t.structured.modelRevision!=='string'))throw Error('WORKSHOP_STRUCTURED_ATTEMPT');
  const doc=root.ownerDocument,frame=doc.createElement('iframe');let mounted=null,closed=false;
  frame.title='Forschungslabor';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
  frame.style.cssText='width:100%;height:min(78vh,900px);border:0;border-radius:8px;background:#1b140e';
@@ -108,7 +109,7 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
   script.onload=()=>{
    if(closed)return;
    try{
-    mounted=w.ValcrestHostedArcanePresenter.mount({launch:{attemptId:t.attemptId,taskId:t.taskId,seed:t.seed,modelRevision:t.structured.modelRevision,helpLevel:t.helpLevel},
+    mounted=w.ValcrestHostedArcanePresenter.mount({launch:{attemptId:t.attemptId,taskId:t.taskId,seed:t.seed,modelRevision:t.structured?.modelRevision,helpLevel:t.helpLevel,...(scalar?{scalar:t.trial,stage:t.stage,prompt:launch.prompt}:{})},
      submitAnswer,requestHelp,newId,onClose:()=>{mounted=null;dispose();}});
     status.textContent='';
    }catch(_){status.textContent='Labor nicht verfügbar. Bitte Werkstatt neu öffnen.';}

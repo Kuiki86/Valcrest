@@ -91,21 +91,25 @@ async function verifyDisciplineEntrances(page){
   }else{
    const expectedTrial={'MEC-001':'weigh','OPT-001':'mirror','ELE-006':'nodeRead'}[id];
    A.ok(expectedTrial);A.equal(attempt.trial,expectedTrial);
-   const form=panel.locator('[data-spellcraft-trial="'+expectedTrial+'"]');
-   await form.waitFor({state:'visible',timeout:30000});
+   const frame=page.frameLocator('#vc-native-research-workshop iframe');
+   await frame.locator('body[data-hosted-scalar="'+expectedTrial+'"]').waitFor({timeout:30000});
+   const visual=frame.locator('#visual svg').first();await visual.waitFor({state:'visible'});
+   const field=frame.locator('#controls select');A.equal(await field.count(),1);
    const max=expectedTrial==='weigh'?4:expectedTrial==='mirror'?5:100;
    const good=expectedTrial==='nodeRead'?referenceTrials.nodeRead(attempt.stage).other:
     Array.from({length:max},(_,i)=>i+1).find(n=>referenceTrials[expectedTrial](attempt.stage,n).win);
    A.ok(Number.isInteger(good)&&good>=1&&good<=max);
-   const wrong=good===1?2:1,field=form.getByRole('spinbutton',{name:'Antwort'});
-   await field.fill(String(wrong));await form.getByRole('button',{name:'Prüfen',exact:true}).click();
-   await form.getByRole('status').filter({hasText:'Antwort nicht richtig.'}).waitFor({timeout:30000});
+   const wrong=good===1?2:1;
+   await field.selectOption(String(wrong));const beforeVisual=await visual.innerHTML();
+   await field.selectOption(String(good));A.notEqual(await visual.innerHTML(),beforeVisual,'original graphic reacts to control');
+   await field.selectOption(String(wrong));await frame.locator('#submit').click();
+   await frame.locator('#notice').filter({hasText:'Noch nicht richtig.'}).waitFor({timeout:30000});
    await page.waitForFunction(()=>!saving&&!dirty);
    const rejected=await nativeProgress(page,id);A.equal(rejected.award,null);A.equal(rejected.attempts[0].status,'open');
    A.equal(rejected.minutes,launched.minutes);A.deepEqual(rejected.mats,before.mats);
-   await field.fill(String(good));await form.getByRole('button',{name:'Prüfen',exact:true}).click();
-   await form.getByRole('status').filter({hasText:'Aufgabe abgeschlossen.'}).waitFor({timeout:30000});
-   await form.getByRole('button',{name:'Schließen',exact:true}).click();
+   await field.selectOption(String(good));await frame.locator('#submit').click();
+   await frame.locator('#notice').filter({hasText:'Forschungsprüfung bestätigt.'}).waitFor({timeout:30000});
+   await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
   }
   await page.waitForFunction(()=>!saving&&!dirty);
   const done=await nativeProgress(page,id);
