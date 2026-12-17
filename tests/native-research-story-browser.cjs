@@ -222,6 +222,16 @@ async function verifyPaidAlchemy(page){
    let frame=page.frameLocator('#vc-native-research-workshop iframe');
    await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
    await page.waitForFunction(()=>!saving&&!dirty);
+   // Hosted UI must not expose preview copy, and core controls stay reachable.
+   A.equal(await frame.locator('.vc-hosted-workbench').count(),1);
+   A.equal(await frame.getByText('Lokale Vorschau W18.6',{exact:false}).first().isVisible(),false);
+   A.ok(await frame.locator('.vc-workbench-title').isVisible());
+   A.ok(await frame.locator('#goal').isVisible());
+   A.ok(await frame.locator('#controls select').first().isVisible());
+   A.ok(await frame.locator('#visual svg.chart').first().isVisible());
+   A.equal(await frame.locator('.vc-advanced-experiment').count(),1);
+   A.equal(await frame.locator('.vc-advanced-experiment').getAttribute('open'),null);
+   A.ok(await frame.locator('#submit').isVisible());
    const launched=await state(page);
    A.equal(launched.rev,before.rev+1);A.equal(launched.minutes,before.minutes+minutes);
    A.equal(launched.mana,before.mana);A.deepEqual(launched.mats,before.mats);

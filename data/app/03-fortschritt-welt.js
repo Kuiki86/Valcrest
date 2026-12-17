@@ -98,7 +98,7 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
  if(!t||t.status!=='open'||(scalar?scalar!==t.taskId||![0,1,2].includes(t.stage):t.trial!=='arcane-structured-v1'||t.structured?.seed!==t.seed||typeof t.structured.modelRevision!=='string'))throw Error('WORKSHOP_STRUCTURED_ATTEMPT');
  const doc=root.ownerDocument,frame=doc.createElement('iframe');let mounted=null,closed=false;
  frame.title='Forschungslabor';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
- frame.style.cssText='width:100%;height:min(78vh,900px);border:0;border-radius:8px;background:#1b140e';
+ frame.style.cssText='display:block;width:100%;height:min(72dvh,780px);border:0;border-radius:8px;background:#101820';
  const status=doc.createElement('p');status.setAttribute('role','status');status.textContent='Das Labor wird vorbereitet …';
  root.replaceChildren(status,frame);
  function dispose(){if(closed)return;closed=true;try{mounted?.dispose();}catch(_){}frame.remove();status.remove();onClose();}
