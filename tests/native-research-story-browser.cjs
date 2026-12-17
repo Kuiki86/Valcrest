@@ -5,20 +5,20 @@ const A=require('node:assert/strict');
 const {chromium,webkit,devices}=require('playwright');
 const root='http://127.0.0.1:8765/';
 const entry='details.offers [data-a="spellcraftResearchOpen"]';
-const card='[data-research-task="ELE-001"][data-research-mode="study"]';
+const card='[data-research-task="ARC-001"][data-research-mode="study"]';
 async function ready(page,url){await page.goto(url);await page.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);}
 async function seed(page){
  await page.locator('[data-a="create"][data-n="1"]').click();
  await page.evaluate(async()=>{
   dm=()=>{};tutOpen=()=>{};
   newGame({name:'Werkstatt-Novize',gender:'m',origin:'novize',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
-  closeModal();S.loc='arkanum';S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[SUBJ.elementar[1]];
+  closeModal();S.loc='arkanum';S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[SUBJ.bann[1]];
   S.min=720;S.pending=null;S.talk=null;U.view='story';H().mana=maxMana();render();save();await flush();
  });
  await page.waitForFunction(()=>!dirty&&!saving);
 }
 async function resume(page){await page.locator('[data-a="continue"][data-n="1"]').first().click();await page.waitForFunction(()=>U.screen==='game'&&!U.busy&&!U.play);}
-const state=page=>page.evaluate(()=>({run:S.persist.run_id,rev:S.persist.revision,minutes:S.day*1440+S.min,mana:H().mana,mats:structuredClone(H().mats),heroXP:H().xp,level:H().level,discovery:S.discovery??null,award:S.spellcraft?.workshop?.research?.awards?.['ELE-001']??null,attempts:Object.values(S.spellcraft?.workshop?.attempts??{}).filter(x=>x.taskId==='ELE-001').map(x=>({id:x.attemptId,status:x.status,seed:x.seed,help:x.helpLevel}))}));
+const state=page=>page.evaluate(()=>({run:S.persist.run_id,rev:S.persist.revision,minutes:S.day*1440+S.min,mana:H().mana,mats:structuredClone(H().mats),heroXP:H().xp,level:H().level,cores:structuredClone(H().cores),coreXp:structuredClone(H().coreXp??{}),personal:structuredClone(S.spellcraft?.personal??{}),spells:structuredClone(S.spells),discovery:S.discovery??null,award:S.spellcraft?.workshop?.research?.awards?.['ARC-001']??null,attempts:Object.values(S.spellcraft?.workshop?.attempts??{}).filter(x=>x.taskId==='ARC-001').map(x=>({id:x.attemptId,status:x.status,seed:x.seed,help:x.helpLevel}))}));
 async function open(page){
  await page.locator(entry).click();
  const panel=page.locator('#vc-native-research-workshop');
@@ -42,7 +42,7 @@ async function open(page){
    A.equal(before.discovery,null);A.equal(before.award,null);A.equal(before.attempts.length,0);
    A.equal(await page.locator(entry).count(),1);
    const panel=await open(page),row=panel.locator(card);
-   await row.waitFor({timeout:30000});
+   try{await row.waitFor({timeout:30000})}catch(e){console.error('Actual workshop rows:',await panel.innerText());throw e}
    const quote=await row.textContent();
    A.match(quote,/Freies Studium/);A.match(quote,/0 Mana/);A.match(quote,/keine Materialien/);
    const minutes=Number(quote.match(/(\d+) Minuten Spielzeit/)[1]);
@@ -57,7 +57,7 @@ async function open(page){
    A.equal(launched.mana,before.mana);A.deepEqual(launched.mats,before.mats);
    A.equal(launched.attempts.length,1);A.equal(launched.attempts[0].status,'open');
    await frame.getByRole('button',{name:'I · Denkanstoß',exact:true}).click();
-   await frame.locator('#hints').filter({hasText:'Magistra'}).waitFor({timeout:30000});
+   await frame.locator('#hints').filter({hasText:'Magister'}).waitFor({timeout:30000});
    await page.waitForFunction(()=>!saving&&!dirty);
    const helped=await state(page);A.equal(helped.attempts[0].help,1);
    // Native save/reload must retain seed, costs and help.
@@ -69,11 +69,12 @@ async function open(page){
    await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
    A.deepEqual(await state(page),helped,'resume is neutral');
    const lab=page.frames().find(f=>f.url().includes('/integration/arcane-research/core/index.html'));
-   A.ok(lab);await lab.waitForFunction(()=>typeof p!=='undefined'&&p.taskId==='ELE-001');
+   A.ok(lab);await lab.waitForFunction(()=>typeof p!=='undefined'&&p.taskId==='ARC-001');
    A.equal(await lab.evaluate(()=>p.seed),launched.attempts[0].seed);
    // Original solver provides test input only. Actual UI and native host
    // independently validate and persist the attempt.
-   const solution=await lab.evaluate(()=>{const a=ResearchLab.solve(p)[0];return ResearchLab.fields(p).map(([k])=>String(a[k]))});
+   const keys=await page.evaluate(()=>Object.values(S.spellcraft.workshop.attempts).find(x=>x.taskId==='ARC-001').structured.controls.map(c=>c.key));
+   const solution=await lab.evaluate(keys=>{const a=ArcanaModel.solve(p)[0];return keys.map(k=>String(a[k]))},keys);
    for(let i=0;i<solution.length;i++)await frame.locator('#controls select').nth(i).selectOption(solution[i]);
    await frame.locator('#submit').click();
    await frame.locator('#notice').filter({hasText:'Forschungsprüfung bestätigt.'}).waitFor({timeout:30000});
@@ -81,10 +82,12 @@ async function open(page){
    const done=await state(page);
    A.equal(done.attempts[0].status,'completed');A.equal(done.award.baseXP,base);A.equal(done.award.helpLevel,1);A.equal(done.award.xpHundredths,base*110);
    A.equal(done.minutes,launched.minutes);A.equal(done.heroXP,before.heroXP);A.equal(done.level,before.level);
+   A.deepEqual(done.cores,before.cores,'free study must not bypass core unlocks');A.deepEqual(done.coreXp,before.coreXp,'research is not application mastery');A.deepEqual(done.personal,before.personal,'no personal spell entitlement from free study');A.deepEqual(done.spells,before.spells,'no automatic spell grant');
    A.equal(done.discovery,null,'free study is not a Discovery record');A.equal(done.rev,helped.rev+1);
    await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
    await resumed.locator('[data-research-mode="study"]').first().waitFor();
    A.equal(await resumed.locator(card).count(),0,'completed lesson cannot repeat');
+   await resumed.locator('[data-research-task="ARC-002"][data-research-mode="study"]').waitFor();
    await page.reload();await resume(page);
    A.deepEqual(await state(page),done,'persisted actual completed research');
    const next=await open(page);
