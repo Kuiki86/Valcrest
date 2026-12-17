@@ -1330,6 +1330,107 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
 .vc-inv-fold,.vc-prof-panel,.vc-recipe,.vc-shop-preview{border-color:#9a8050}
 .vc-title button:focus-visible,.wrap button:focus-visible,#modal button:focus-visible{outline:2px solid #7ad8d8;outline-offset:2px}
 @media screen{.book .bcover,.book .btoc,.book .bchap{border-bottom:1px solid #806c48;background:var(--vc-qa2-rail) center bottom/auto 2px repeat-x}}
+
+/* Native manuscript skin: the existing reader, actions and Chronicle are unchanged. */
+@media screen{
+ #book[data-manuscript]{
+  --book-ink:#34271c;--book-muted:#68523a;--book-gold:#a78047;--book-paper:#f0e2bf;
+  max-width:790px;width:100%;margin:18px auto 28px;color:var(--book-ink);
+  font-family:Georgia,'Times New Roman',serif;font-size:clamp(16px,1.3vw + 7px,19px);line-height:1.75;
+  overflow-wrap:anywhere;letter-spacing:normal;text-shadow:none;
+ }
+ #book[data-manuscript] .bcover{
+  position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+  min-height:340px;padding:clamp(38px,7vw,72px) clamp(20px,5vw,56px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  color:#f0dab0;border:1px solid #b18b54;border-radius:8px 14px 14px 8px;
+  background:linear-gradient(90deg,#091817 0,#223630 3%,#112924 6%,transparent 12%,transparent 93%,#0b1c19 100%),radial-gradient(ellipse at 50% 32%,#284b40,#122d27 64%,#0c201c);
+  box-shadow:inset 4px 0 0 #755d38,inset 8px 0 0 #142720,inset 0 0 45px #06120d,0 5px 16px #0007;
+ }
+ #book[data-manuscript] .bcover::before{
+  content:"";position:absolute;inset:17px;border:1px solid #b18b54;border-radius:5px 9px 9px 5px;
+  box-shadow:0 0 0 4px #142720,0 0 0 5px #8f734b;pointer-events:none;z-index:-1;
+ }
+ #book[data-manuscript] .bcover::after{
+  content:"✧";display:grid;place-items:center;order:-1;width:70px;height:70px;
+  border:1px solid #c8a46c;border-radius:50%;box-shadow:0 0 0 5px #153129,0 0 0 6px #947448;
+  font-size:38px;line-height:1;color:#e4c487;margin:4px auto 12px;
+ }
+ #book[data-manuscript] .bcover h1{
+  color:#f0d7a2;font-size:clamp(29px,4.7vw,49px);line-height:1.12;letter-spacing:.025em;margin:0;
+  text-shadow:0 2px 3px #081b16;
+ }
+ #book[data-manuscript] .bcover .bsub{color:#dfc899;font-size:clamp(17px,2.1vw,22px);margin:0}
+ #book[data-manuscript] .bcover .small.mute{color:#d2c3a6;max-width:38ch;line-height:1.5;margin:12px auto 0;font:400 12px/1.6 system-ui,sans-serif}
+ #book[data-manuscript] .btoc,#book[data-manuscript] .bchap{
+  position:relative;box-sizing:border-box;margin:16px 0 0;
+  padding:clamp(22px,5vw,50px) clamp(18px,5.3vw,56px);
+  border:1px solid #ad8b59;border-radius:4px 8px 8px 4px;
+  background-color:var(--book-paper);
+  background-image:linear-gradient(90deg,#8b5b262b,transparent 4%,transparent 95%,#a1723925),radial-gradient(ellipse at 50% 36%,#fff5d5 0,#f1e4c2 67%,#e0cba3 100%);
+  box-shadow:inset 3px 0 5px #986b3c2b,inset 0 0 20px #a5793326,3px 3px 0 #b89c70,5px 5px 0 #795d3c,0 7px 14px #0005;
+  color:var(--book-ink);text-shadow:none;
+ }
+ #book[data-manuscript] .btoc h2,#book[data-manuscript] .bchap h2{
+  color:#654423;font-weight:600;line-height:1.25;font-size:clamp(23px,3vw,32px);text-align:center;
+  margin:0 auto 24px;padding-bottom:18px;max-width:100%;
+  background:linear-gradient(90deg,transparent,#a78047,transparent) center bottom/82% 1px no-repeat;
+ }
+ #book[data-manuscript] .btoc{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:0;
+ }
+ #book[data-manuscript] .btoc h2{grid-column:1/-1;width:100%}
+ #book[data-manuscript] .btoc p{min-width:0;margin:0;border-bottom:1px solid #b799664f}
+ #book[data-manuscript] .btoc button[data-a="devManuscriptChapter"]{
+  width:100%;min-height:44px;max-width:100%;padding:10px 4px;border:0!important;border-radius:2px;
+  background:transparent!important;box-shadow:none;color:#654423!important;
+  font:500 16px/1.4 Georgia,'Times New Roman',serif;overflow-wrap:anywhere;text-align:left;
+ }
+ #book[data-manuscript] .btoc button[data-a="devManuscriptChapter"]:hover{background:#a780471a!important}
+ #book[data-manuscript] .bchap{scroll-margin-top:24px}
+ #book[data-manuscript] .bchap h2:focus{outline:none}
+ #book[data-manuscript] .bchap h3{
+  color:#74502d;font-size:clamp(19px,2vw,24px);line-height:1.35;
+  margin:1.8em 0 .7em;font-weight:600;
+ }
+ #book[data-manuscript] .bchap > p{margin:0 0 1em;color:var(--book-ink)}
+ #book[data-manuscript] .bchap > p:first-of-type{color:var(--book-muted);text-align:center;font-size:.95em}
+ #book[data-manuscript] .bchap > blockquote{
+  color:#614424;text-align:center;font-style:italic;line-height:1.55;margin:1.6em auto;
+  padding:14px 10px;border-block:1px solid #b89a65;max-width:90%;
+ }
+ #book[data-manuscript] .bchap > blockquote + h3 + p::first-letter{
+  float:left;font-size:3.05em;line-height:.86;padding:.12em .11em 0 0;color:#855e30;
+ }
+ #book[data-manuscript] .bchap ol{padding-inline-start:1.5em;margin:1em 0 1.4em}
+ #book[data-manuscript] .bchap li{margin:.5em 0;padding-inline-start:.25em}
+ #book[data-manuscript] .bchap > .row.noprint{
+  justify-content:space-between;gap:8px;border-top:1px solid #b99c6b;margin-top:2em;padding-top:1em;
+ }
+ #book[data-manuscript] .bchap button[data-a="devManuscriptChapter"]{
+  background:#e4d1aa!important;border:1px solid #a68b60!important;border-radius:4px;box-shadow:none;
+  color:#513b25!important;min-height:44px;white-space:normal;
+  font:500 14px/1.4 Georgia,'Times New Roman',serif;padding:10px 13px;
+ }
+ #book[data-manuscript] button[data-a="devManuscriptChapter"]:focus-visible{outline:2px solid #70451e;outline-offset:2px}
+ [data-book-test-status]{max-width:790px;margin:22px auto 0;align-items:center;gap:10px}
+ @media(max-width:600px){
+  #book[data-manuscript]{font-size:17px;line-height:1.65;margin-top:14px}
+  #book[data-manuscript] .bcover{min-height:300px;padding:34px 22px}
+  #book[data-manuscript] .bcover::before{inset:12px}
+  #book[data-manuscript] .bcover::after{width:56px;height:56px;font-size:30px}
+  #book[data-manuscript] .btoc{grid-template-columns:minmax(0,1fr)}
+  #book[data-manuscript] .btoc,#book[data-manuscript] .bchap{padding:24px 18px}
+  #book[data-manuscript] .bchap > .row.noprint button{flex:1}
+ }
+}
+@media print{
+ #book[data-manuscript] .btoc button[data-a="devManuscriptChapter"]{
+  display:block;background:none!important;border:0!important;box-shadow:none!important;text-align:left;padding:2px 0;font:inherit;min-height:0;
+ }
+ #book[data-manuscript] .bchap h3{break-after:avoid}
+}
+
 @media(forced-colors:active){nav.tabs button.on,.htabs button.on,.pick button.on{outline:2px solid Highlight}}
 </style>
 

@@ -7,7 +7,7 @@ const texts=source.chapters.map(c=>fs.readFileSync('data/books/liber-duodecim/'+
 const root='http://127.0.0.1:8765/';
 const key='book:admin-test:liber-duodecim';
 const entry='[data-a="devManuscript"]',finish='[data-a="devManuscriptFinish"]';
-const profiles=[[chromium,{}, {width:1280,height:900}],[webkit,devices['iPad Pro 11'],{width:834,height:1194}],[webkit,devices['iPad Pro 11'],{width:1194,height:834}]];
+const profiles=[[chromium,{}, {width:1280,height:900}],[webkit,devices['iPad Pro 11'],{width:834,height:1194}],[webkit,devices['iPad Pro 11'],{width:1194,height:834}],[chromium,devices['Pixel 7']||{hasTouch:true,isMobile:true},{width:390,height:844}]];
 async function ready(page,url){await page.goto(url);await page.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);}
 async function seed(page,name){
  await page.locator('[data-a="create"][data-n="1"]').click();
@@ -23,6 +23,25 @@ async function play(page,profile){
  await page.locator('[data-manuscript="draft-liber-duodecim"]').waitFor();
  A.equal(await page.locator('[data-manuscript-chapter]').count(),12);
  A.deepEqual(await page.evaluate(()=>U.book.manuscript.chapters.map(x=>x.text)),texts);
+ const design=await page.evaluate(()=>{
+  const book=document.querySelector('#book[data-manuscript]'),cover=book.querySelector('.bcover'),chapter=book.querySelector('.bchap'),toc=book.querySelector('.btoc'),button=toc.querySelector('button');
+  const box=book.getBoundingClientRect(),vw=document.documentElement.clientWidth;
+  return {ink:getComputedStyle(chapter).color,paper:getComputedStyle(chapter).backgroundColor,cover:getComputedStyle(cover).backgroundImage,toc:getComputedStyle(toc).gridTemplateColumns.split(' ').length,font:parseFloat(getComputedStyle(book).fontSize),height:button.getBoundingClientRect().height,overflow:Math.max(0,-box.left,box.right-vw,book.scrollWidth-book.clientWidth),vw};
+ });
+ A.equal(design.ink,'rgb(52, 39, 28)');
+ A.equal(design.paper,'rgb(240, 226, 191)');
+ A.match(design.cover,/radial-gradient/);
+ A.ok(design.font>=16&&design.height>=44,'readable text and touch targets');
+ A.ok(design.overflow<=1,'reader fits viewport');
+ A.equal(design.toc,design.vw<=600?1:2);
+ const tag=page.viewportSize().width+'x'+page.viewportSize().height;
+ fs.mkdirSync('book-visuals',{recursive:true});
+ await page.locator('#book .bcover').screenshot({path:'book-visuals/'+tag+'-cover.png'});
+ await page.locator('#book .btoc').screenshot({path:'book-visuals/'+tag+'-contents.png'});
+ await page.locator('[data-manuscript-chapter]').first().locator('h2').scrollIntoViewIfNeeded();
+ await page.screenshot({path:'book-visuals/'+tag+'-chapter.png'});
+ console.log('PASS manuscript layout',tag,JSON.stringify(design));
+
  const chapters=page.locator('[data-manuscript-chapter]');
  for(let i=0;i<12;i++){
   A.equal(await chapters.nth(i).locator('h2').textContent(),texts[i].split('\n')[0].slice(2));
