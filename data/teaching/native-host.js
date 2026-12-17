@@ -5,7 +5,7 @@
 let active=null,serial=0;
 const el=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
 const current=p=>active===p&&p.root.isConnected&&p.readAccess()!=null;
-function dispose(){if(active){active.session?.close();active=null}}
+function dispose(){if(active){const p=active;active=null;p.session?.close();p.root.remove()}}
 function mount(target,{readAccess,readCatalog}){
  dispose();
  if(!target||typeof readAccess!=='function'||typeof readCatalog!=='function'||!readAccess())return false;
@@ -13,7 +13,7 @@ function mount(target,{readAccess,readCatalog}){
  const intro=el('p','Freie Rückfrage oder Vertiefung. Nur geprüfte Belege; keine Spielaktion, EP oder Spielzeitkosten. Fragen und ausgewählte Belege werden an deinen eingerichteten KI-Dienst gesendet.');intro.className='small mute';box.append(intro);
  const label=el('label','Deine Frage');const input=el('textarea');input.rows=3;input.maxLength=2000;input.dataset.vcTeacherInput='';input.placeholder='Warum ist klares Wasser nicht automatisch sicher?';label.append(input);box.append(label);
  const button=el('button','Lehrmeister fragen');button.type='button';button.dataset.vcTeacherSend='';box.append(button);
- const status=el('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.dataset.vcTeacherStatus='';box.append(status);
+ const status=el('p');status.setAttribute('aria-live','polite');status.dataset.vcTeacherStatus='';box.append(status);
  const log=el('div');log.dataset.vcTeacherLog='';box.append(log);
  const p={root:box,readAccess,readCatalog,input,button,status,log,busy:false,session:null,id:'teaching-'+(++serial)};active=p;target.append(box);
  button.addEventListener('click',()=>{void ask(p,input.value)});
@@ -56,10 +56,10 @@ async function ask(p,value){
  finally{p.busy=false;if(active===p)p.button.disabled=false}
 }
 function routeFree(value){
- const p=active;if(!p||!current(p))return false;
- if(!p.busy){p.input.value=value;void ask(p,value)}
- else p.status.textContent='Eine Rückfrage wird bereits beantwortet.';
- return true;
+ const p=active;if(!p)return false;
+ if(!current(p)){dispose();return 'stale'}
+ if(p.busy){p.status.textContent='Eine Rückfrage wird bereits beantwortet.';return 'busy'}
+ p.input.value=value;void ask(p,value);return 'handled';
 }
 function syncModal(target){
  dispose();
@@ -68,9 +68,9 @@ function syncModal(target){
  if(typeof squirePracticeSession==='undefined'||typeof squirePracticeAllowed!=='function')return;
  const q=squirePracticeSession,section=target.querySelector('[data-squire-practice="active"]');
  if(!q?.lesson||!q.lessons||!section||section.hasAttribute('data-squire-oculus'))return;
- const lessonId=q.lesson,run=S,slot=U.slot,rev=S?.persist?.revision,sessionId='teaching-'+(++serial);
+ const lessonId=q.lesson,run=S,runId=S?.persist?.run_id,slot=U.slot,rev=S?.persist?.revision,sessionId='teaching-'+(++serial);
  const readAccess=()=>{
-  if(!section.isConnected||!$('#modal').classList.contains('on')||q!==squirePracticeSession||q.owner!==S||S!==run||U.slot!==slot||S?.persist?.revision!==rev||q.lesson!==lessonId||!squirePracticeAllowed()||!persistValid(S)||![1,2,3].includes(slot))return null;
+  if(!section.isConnected||!$('#modal').classList.contains('on')||q!==squirePracticeSession||q.owner!==S||S!==run||S?.persist?.run_id!==runId||U.slot!==slot||q.slot!==slot||q.run!==runId||q.revision!==rev||S?.persist?.revision!==rev||q.lesson!==lessonId||!squirePracticeAllowed()||!persistValid(S)||![1,2,3].includes(slot))return null;
   if(!q.lessons.some(l=>l.id===lessonId&&l.section===q.section))return null;
   return {runId:S.persist.run_id,slot,revision:rev,sessionId,courseId:'liber-disciplinae',lessonId,allowedLessonIds:q.lessons.map(l=>l.id)};
  };

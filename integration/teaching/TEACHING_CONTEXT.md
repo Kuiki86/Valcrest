@@ -1,6 +1,6 @@
 # Globale Lehrmeister-KI – Quellenbasierte Freitextfragen
 
-Status: gemeinsamer, isoliert testbarer Vertrag. Kein aktiver Unterrichtsadapter, keine Veröffentlichung. Qualitäts-Gate #207.
+Status: gemeinsamer Kern und erster nativer Liber-Disciplinae-Adapter, Draft; keine Veröffentlichung oder Abnahme. Qualitäts-Gate #207.
 
 ## Verbindliche Designentscheidung (17.12.2026)
 Alle Ausbildungen verwenden denselben zentralen Unterrichtskontext. Freitextfragen zu Lehren werden nicht als Spielaktion behandelt. Der DM erklärt als jeweiliger Lehrmeister, auf Grundlage geprüfter Unterrichtsabschnitte, frei und bei Bedarf ausführlich. Das ersetzt keine fachliche Prüfung der Antworten.
@@ -16,7 +16,7 @@ Domänen: real (fachlich belegtes Wissen), historical (historische Praxis, nicht
 - Fehlende Belege: keine KI-Anfrage. Strukturiertes Ergebnis mit bekannten Beleg-IDs; unbekannte Quellen und Wirkungsfelder abweisen. Veraltete oder geschlossene Sitzung verwirft verspätete Antwort.
 - Keine EP, Lernfreischaltung, Quest, Zauberausführung, Items, Spielzeit, Discovery-Observation, Lernregister- oder Save-Mutation. Keine zweite Persistenz.
 
-## Native Anbindung – noch ausstehend
+## Native Anbindung – erster Adapter implementiert
 Bestandsprüfung main 5296d129a46ca6e0620e5a4140ba98f7232123dd: `sendFree()` in data/app/08-oberflaeche.js prüft derzeit zuerst Zaubernamen und ruft anschließend den normalen DM auf. `dm()` in data/app/02-speicher-dm.js verarbeitet Antworten durch native Transaktionen und `applyEffects`; deshalb darf eine reine Unterrichtsfrage diesen Wirkungspfad nicht durchlaufen. Eine Textfrage nach einem Zauber darf nicht versehentlich dessen Ausführung auslösen.
 
 1. Gemeinsamer nativer Unterrichtsadapter: im aktiven Unterricht die Freitextfrage vor Spell-/Creative-/Story-/Discovery-Routing abfangen. Eindeutiger Frage-Modus im Unterricht und getrennte Aktion zum Ausführen einer Handlung. Außerhalb des Unterrichts gewöhnliche Story-Freitextfelder unverändert.
@@ -28,3 +28,11 @@ Bestandsprüfung main 5296d129a46ca6e0620e5a4140ba98f7232123dd: `sendFree()` in 
 
 ## Lehrredaktion
 Jede Lehreinheit erhält künftig überprüfte, eigenständig formulierte Belegabschnitte zusätzlich zum langen Lehrtext. Quellen müssen tatsächlich zugänglich sein und fachlich geprüft werden, bevor `status:approved` gesetzt wird. Die bisherigen Liber-Naturalis-Entwürfe sind keine freigegebenen Quellen. Testdaten dieses PR sind rein synthetisch und werden nicht ausgeliefert.
+
+## Implementierungsstand
+- Gemeinsamer Runtime-Kern liegt in data/teaching/ und wird mit dem bestehenden data-Verzeichnis veröffentlicht. Host und Freitextklassifikation sind im echten index.html registriert; SW enthält die vier Dateien.
+- Liber Disciplinae hängt den Fragebereich nur an eine tatsächlich ausgewählte, zugängliche native Lektion. Drei Lektions-IDs WILD-L04/L05/L08 haben fünf redaktionell gegen die Originalseiten von CDC und NPS geprüfte Paraphrasen; noch kein externes Fachgutachten. Sonstige Lektionen liefern bei fehlenden Belegen eine feste Wissensgrenze ohne Provideraufruf. Keine pauschale Freigabe alter Entwurfstexte.
+- Provideraufruf nutzt getSample und das vorhandene Requestbudget; Ausgabe wird als Text und Belegliste angezeigt, nicht als HTML oder Spielaktion. Maximal zwei kurze vorherige Frage-/Antwortpaare, acht sichtbare Gesprächsbeiträge.
+- Der normale Freitext erkennt Zauber nur bei eindeutiger positiver Ausführungsformulierung und einem einzigen bekannten Zauber. Erwähnungen, Fragen, hypothetische/negative Formulierungen lösen keinen direkten Cast aus. Allgemeine NPC-Fragen außerhalb des Unterrichts bleiben Storyhandlungen; Fragen im Kampf verbrauchen keine kreative Aktion. Keine Änderung der expliziten Zauberbuchbuttons. Lehrfragen ohne aktiven Unterricht fordern zur Auswahl einer Lehre auf.
+- Die UI für Forschungswerkstatt, Arcane Research/Spellcraft und weitere Ausbildungen ist noch anzubinden; der gemeinsame mount-Port steht bereit. Während einer laufenden Prüfung dürfen keine Solverlösungen oder versteckten Antworten abgerufen werden.
+- Browserprüfung: echter gestagter Host, Chromium + iPad WebKit, native Lesson-Auswahl und Freitext-Routing; KI-Antworten sind Testdoubles. Keine Behauptung tatsächlicher Provider- oder Produktionsfreigabe.

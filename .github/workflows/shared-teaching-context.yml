@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'integration/teaching/**'
+      - 'data/teaching/**'
+      - 'data/app/08-oberflaeche.js'
+      - 'index.html'
+      - 'sw.js'
+      - 'tests/shared-teaching-browser.cjs'
       - '.github/workflows/shared-teaching-context.yml'
 permissions:
   contents: read
@@ -14,4 +19,34 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node integration/teaching/teacher-context.test.mjs
+      - run: |
+          node integration/teaching/teacher-context.test.mjs
+          node integration/teaching/free-text-intent.test.cjs
+          node --check data/teaching/native-host.js
+          node --check data/app/08-oberflaeche.js
+  native-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Test native free text with published runtime subset
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d)"
+          cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img "$stage/"
+          mkdir -p "$stage/integration/squire"
+          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json} "$stage/integration/squire/"
+          node tools/stamp-release.cjs "$stage" "$GITHUB_SHA"
+          test -s "$stage/data/teaching/teacher-context.mjs"
+          test -s "$stage/data/teaching/catalogs/liber-disciplinae.json"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$stage" > /tmp/teaching-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/shared-teaching-browser.cjs

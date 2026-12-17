@@ -9,4 +9,6 @@ assert.equal(I.matchKnown('Ich wirke Feuerball und Eislanze',list).kind,'ambiguo
 assert.equal(I.classify('Lehrfrage: Feuerball'),'teaching');
 assert.equal(I.classify('Wie funktioniert Feuerball'),'question');
 assert.equal(I.classify('Ich gehe zum Markt'),'story');
+for(const t of ['Ich benutze den Schlüssel','Ich nutze den Weg','Ich aktiviere den Hebel','Ich setze ein Zeichen'])assert.equal(I.classify(t),'story',t);
+assert.equal(I.matchKnown('Ich aktiviere den Zauber Feuerball.',list).kind,'match');
 console.log('PASS conservative free-text cast intent and ambiguity');

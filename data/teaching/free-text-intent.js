@@ -7,7 +7,7 @@ function classify(value){
  const t=normalize(value);
  if(/^(?:lehrfrage|unterrichtsfrage|teaching question)\s*:/u.test(t))return 'teaching';
  if(inquiry(t))return 'question';
- if(!/^(?:ich\s+)?(?:wirke|zaubere|benutze|nutze|aktiviere|setze\s+ein|cast|i\s+cast|i\s+use)\s+/u.test(t))return 'story';
+ if(!/^(?:ich\s+)?(?:wirke|zaubere|(?:benutze|nutze|aktiviere)\s+(?:den\s+)?zauber|cast|i\s+cast)\s+/u.test(t))return 'story';
  if(/\b(?:nicht|kein\p{L}*|ohne|statt|wenn|falls|würde|könnte|möchte|will|soll|ob|vielleicht|oder|not|never|if|unless|would|could|might|or)\b/iu.test(t)||/[;\n]/u.test(t))return 'story';
  return 'cast';
 }
