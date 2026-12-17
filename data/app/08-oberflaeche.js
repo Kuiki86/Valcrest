@@ -535,6 +535,8 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'vcCraftReady':U.vcCraftReady=!U.vcCraftReady;render();return;
  case 'vcCraftMatMode':if(!['all','stock','short'].includes(ds.v))return;U.vcCraftMatMode=ds.v;render();return;
  case 'adminMapMode':if(devIsHero()&&['technical','rendered'].includes(ds.v)){U.adminMapMode=ds.v;try{localStorage.setItem('vc.admin.map.mode',ds.v)}catch(e){}render()}return;
+ case 'devLehre':devLehreMenu();return;
+ case 'devLehrePick':void devLehrePick(ds.v);return;
  case 'devMaterialsReset':devMaterialsReset();return;
  case 'devShop':if(devShopOpen()){U.devCat='all';U.devPage=0;U.devRar=0;modal(devShopModal())}return;
  case 'devShopCat':if(devShopOpen()){U.devCat=ds.v;U.devPage=0;modal(devShopModal())}return;
