@@ -1,0 +1,17 @@
+name: Shared teaching context contracts
+on:
+  pull_request:
+    paths:
+      - 'integration/teaching/**'
+      - '.github/workflows/shared-teaching-context.yml'
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node integration/teaching/teacher-context.test.mjs

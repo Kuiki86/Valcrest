@@ -1,0 +1,30 @@
+# Globale Lehrmeister-KI – Quellenbasierte Freitextfragen
+
+Status: gemeinsamer, isoliert testbarer Vertrag. Kein aktiver Unterrichtsadapter, keine Veröffentlichung. Qualitäts-Gate #207.
+
+## Verbindliche Designentscheidung (17.12.2026)
+Alle Ausbildungen verwenden denselben zentralen Unterrichtskontext. Freitextfragen zu Lehren werden nicht als Spielaktion behandelt. Der DM erklärt als jeweiliger Lehrmeister, auf Grundlage geprüfter Unterrichtsabschnitte, frei und bei Bedarf ausführlich. Das ersetzt keine fachliche Prüfung der Antworten.
+
+Ein Katalog enthält Kurs, Lektion, freigegebene verwandte Lektionen, Quellenregister und eigenständig formulierte Belegabschnitte. Jeder Beleg führt Quellen-ID, genaue Seite/Abschnitt, Ausgabe oder stabile URL, Version, Prüfdatum, Freigabestatus und Wissensdomäne. Literaturhinweise oder Links allein sind keine überprüften Belege; unveröffentlichte Entwürfe dürfen nicht als geprüft markiert werden. Keine vollständigen urheberrechtlich geschützten Bücher in Prompts. Die Bücherbox hinter dem Reddit-Link bleibt ungeprüft.
+
+Domänen: real (fachlich belegtes Wissen), historical (historische Praxis, nicht automatisch heute geeignet), canon (freigegebene Valcrest-Theorie/Regeln). Quellenregister und sichtbare Belegliste stammen aus dem Host; Modell darf keine Quelle hinzufügen. Modellantworten können trotz Beleg-ID fachlich falsch sein; stichprobenartige und sicherheitskritische fachliche Abnahme sowie ehrliche Grenzen bleiben nötig.
+
+## Gemeinsame Schnittstelle
+`teacher-context.mjs`: `buildTeachingPacket`, `teachingPrompt`, `createTeachingSession`.
+- Host liefert Kurs-/Lektions-ID, erlaubte Lektions-IDs, Run, Slot, Revision und transienten Sitzungsbezeichner. Nie aus Freitext oder Modellantwort ableiten.
+- Nur freigegebene aktuelle und ausdrücklich verwandte zugängliche Lehren; maximal acht Belege/10.000 Zeichen Belegdaten. Deterministische lokale Relevanzwahl; keine Websuche, kein Modellzugriff auf private Speicher oder ungeprüfte Dateien.
+- Fehlende Belege: keine KI-Anfrage. Strukturiertes Ergebnis mit bekannten Beleg-IDs; unbekannte Quellen und Wirkungsfelder abweisen. Veraltete oder geschlossene Sitzung verwirft verspätete Antwort.
+- Keine EP, Lernfreischaltung, Quest, Zauberausführung, Items, Spielzeit, Discovery-Observation, Lernregister- oder Save-Mutation. Keine zweite Persistenz.
+
+## Native Anbindung – noch ausstehend
+Bestandsprüfung main 5296d129a46ca6e0620e5a4140ba98f7232123dd: `sendFree()` in data/app/08-oberflaeche.js prüft derzeit zuerst Zaubernamen und ruft anschließend den normalen DM auf. `dm()` in data/app/02-speicher-dm.js verarbeitet Antworten durch native Transaktionen und `applyEffects`; deshalb darf eine reine Unterrichtsfrage diesen Wirkungspfad nicht durchlaufen. Eine Textfrage nach einem Zauber darf nicht versehentlich dessen Ausführung auslösen.
+
+1. Gemeinsamer nativer Unterrichtsadapter: im aktiven Unterricht die Freitextfrage vor Spell-/Creative-/Story-/Discovery-Routing abfangen. Eindeutiger Frage-Modus im Unterricht und getrennte Aktion zum Ausführen einer Handlung. Außerhalb des Unterrichts gewöhnliche Story-Freitextfelder unverändert.
+2. Bestehenden Providerzugang (`getSample`/DM-Konfiguration, Requestbudget, Fehlerbehandlung) wiederverwenden. Eigenes enges Antwortschema nur für Erklärung, niemals `applyEffects`. HTML sicher escapen, Quellen aus dem Host anzeigen; keine ungeprüften Links aus KI-Text.
+3. Gesprächsverlauf nur transient und sitzungsgebunden; Folgefragen sollen vorherige Erklärung aufgreifen können. Dies ist ein nächster Adapter-Schritt; der vorliegende Kern erhält jeweils eine Frage, noch keinen Verlauf. Keine neue Save-Struktur. Beim Wechsel von Slot, Lektüre, Lehrmeister, Berechtigungen oder beim Schließen verwerfen.
+4. Adapter je Ausbildung: Liber Naturalis / Liber Disciplinae, Liber Arkanum / Arcane Research, Spellcraft, kirchliche Lehren, Philosophie, Waffen/Handwerk und weitere native Lehrorte. Bestehende Zugangskontrollen verbindlich, kein Zugriff auf gesperrte Bücher, Rätsellösungen, geheime Story oder noch nicht freigegebene Zauberkataloge.
+5. Native UI: freie Nachfrage, andere Erklärung, Vertiefung, Beispiel; Quellenliste mit Ausgabe/Seite/URL; deutlich getrennte Spielmechanik und echtes Wissen. Keine automatische Lernerfolgsmeldung.
+6. Tests: echte Freitextfelder in Chromium/iPad-WebKit, gesperrte und nicht geprüfte Quellen, Folgefragen, Frage nach Zauber ohne Cast, Slotwechsel während Anfrage, Fehler/Offline, keine Spielzustandsänderung, Regression mit gewöhnlichen DM-Handlungen. Erst dann Freigabe nach #207.
+
+## Lehrredaktion
+Jede Lehreinheit erhält künftig überprüfte, eigenständig formulierte Belegabschnitte zusätzlich zum langen Lehrtext. Quellen müssen tatsächlich zugänglich sein und fachlich geprüft werden, bevor `status:approved` gesetzt wird. Die bisherigen Liber-Naturalis-Entwürfe sind keine freigegebenen Quellen. Testdaten dieses PR sind rein synthetisch und werden nicht ausgeliefert.

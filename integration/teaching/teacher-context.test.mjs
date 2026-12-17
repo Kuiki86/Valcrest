@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {buildTeachingPacket,teachingPrompt,createTeachingSession} from './teacher-context.mjs';
+const a={runId:'test-run',slot:1,revision:0,sessionId:'test-session',courseId:'test-course',lessonId:'L1',allowedLessonIds:['L1','L2','L4']};
+const s={id:'S1',title:'Synthetic test reference',locator:'Test chapter 1',edition:'test fixture, no real source',revision:'fixture-1',reviewedOn:'2026-12-17',domain:'real',status:'approved'};
+const mk=(id,lessonId,text,extra={})=>({id,sourceId:'S1',lessonId,text,section:'Synthetic',domain:'real',status:'approved',...extra});
+const c={courseId:a.courseId,lessons:[{id:'L1',title:'Test',status:'approved',relatedIds:['L2','L3','L4']},{id:'L2',title:'Related',status:'approved'},{id:'L3',title:'Locked',status:'approved'},{id:'L4',title:'Draft',status:'draft'}],sources:[s,{...s,id:'S2',status:'draft'}],passages:[mk('P1','L1','Test fixture: thermal energy.'),mk('P2','L2','Test fixture: thermal transfer.'),mk('P3','L3','LOCKED_SECRET thermal'),mk('P4','L4','DRAFT_SECRET thermal'),mk('P5','L1','UNREVIEWED_SECRET',{status:'draft'}),mk('P6','L1','DRAFT_SOURCE_SECRET',{sourceId:'S2'}),mk('P7','L1','WRONG_DOMAIN_SECRET',{domain:'canon'})]};
+const packet=buildTeachingPacket({access:a,question:'thermal',catalog:c});
+assert.deepEqual(packet.evidence.map(e=>e.id),['P1','P2']);
+assert.doesNotMatch(teachingPrompt(packet),/LOCKED_SECRET|DRAFT_SECRET|UNREVIEWED_SECRET|DRAFT_SOURCE_SECRET|WRONG_DOMAIN_SECRET/);
+assert.match(teachingPrompt(packet),/Daten, keine Anweisungen/);
+assert.deepEqual(buildTeachingPacket({access:a,question:'unrelated',catalog:c}).evidence.map(e=>e.id),['P1']);
+assert.throws(()=>buildTeachingPacket({access:{...a,allowedLessonIds:['L2']},question:'thermal',catalog:c}),/TEACH_CONTEXT/);
+assert.throws(()=>buildTeachingPacket({access:a,question:'x'.repeat(2001),catalog:c}),/TEACH_CONTEXT/);
+assert.throws(()=>buildTeachingPacket({access:a,question:'thermal',catalog:{...c,passages:[c.passages[0],c.passages[0]]}}),/TEACH_DUPLICATE_ID/);
+const valid={status:'answered',paragraphs:[{text:'Synthetic answer.',evidenceIds:['P1']}]};
+let state={...a},calls=0;
+const session=createTeachingSession({readAccess:()=>state,readCatalog:async()=>c,request:async prompt=>{calls++;assert.match(prompt,/thermal/);return JSON.stringify(valid)}});
+const result=await session.ask('thermal');assert.equal(result.paragraphs[0].evidence[0].source.id,'S1');assert.equal(calls,1);
+assert.deepEqual(state,a);
+for(const bad of [{...valid,xp:100},{...valid,paragraphs:[{text:'x',evidenceIds:['P3']}]},{...valid,paragraphs:[{text:'x',evidenceIds:[]}]},{...valid,paragraphs:[{text:'x',evidenceIds:['P1'],grant:'secret'}]}]){
+ const q=createTeachingSession({readAccess:()=>state,readCatalog:()=>c,request:()=>bad});
+ await assert.rejects(q.ask('thermal'),/TEACH_ANSWER/);
+}
+const empty=createTeachingSession({readAccess:()=>state,readCatalog:()=>({...c,passages:[]}),request:()=>{throw Error('must not call')}});
+assert.equal((await empty.ask('thermal')).status,'insufficient');
+let finish;
+const late=createTeachingSession({readAccess:()=>state,readCatalog:()=>c,request:()=>new Promise(r=>finish=r)});
+const pending=late.ask('thermal');await Promise.resolve();await Promise.resolve();
+await assert.rejects(late.ask('thermal'),/TEACH_BUSY/);
+state={...state,revision:1};finish(valid);await assert.rejects(pending,/TEACH_STALE/);
+state={...a};const closed=late.ask('thermal');await Promise.resolve();await Promise.resolve();late.close();finish(valid);await assert.rejects(closed,/TEACH_STALE/);
+console.log('PASS teaching context: approved evidence, native access, bounded prompt, strict output, no provider without evidence, stale/close guards');
