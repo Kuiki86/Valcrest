@@ -1029,6 +1029,216 @@ function manuscriptChapterHtml(c){
   return '<p style="white-space:pre-wrap;overflow-wrap:anywhere">'+manuscriptInline(block)+'</p>';
  }).join('');
 }
+/* Native folio presentation. No gameplay or save state is owned by this view.
+   Coordinates are fractions of the uncropped spread; new skins can supply their own
+   aspect ratio and equal-sized safe text rectangles. */
+const VC_FOLIO_SKINS=Object.freeze({
+ "parchment":Object.freeze({image:"assets/ui_v2/books/folio-parchment.webp",aspect:2,left:0.135,right:0.55,top:0.14,width:0.315,height:0.635,fade:.94}),
+ "folio-01":Object.freeze({image:"assets/ui_v2/books/folio-01.webp",aspect:1.5,left:0.15,right:0.57,top:0.185,width:0.28,height:0.61,fade:.94}),
+ "folio-02":Object.freeze({image:"assets/ui_v2/books/folio-02.webp",aspect:1.5,left:0.14,right:0.565,top:0.185,width:0.295,height:0.61,fade:.94}),
+ "folio-03":Object.freeze({image:"assets/ui_v2/books/folio-03.webp",aspect:1.5,left:0.165,right:0.57,top:0.22,width:0.265,height:0.54,fade:.94}),
+ "folio-04":Object.freeze({image:"assets/ui_v2/books/folio-04.webp",aspect:1.5,left:0.15,right:0.57,top:0.185,width:0.28,height:0.61,fade:.94}),
+ "folio-05":Object.freeze({image:"assets/ui_v2/books/folio-05.webp",aspect:1.5,left:0.17,right:0.575,top:0.205,width:0.255,height:0.56,fade:.94}),
+ "folio-06":Object.freeze({image:"assets/ui_v2/books/folio-06.webp",aspect:1.5,left:0.155,right:0.565,top:0.195,width:0.275,height:0.58,fade:.94}),
+ "folio-07":Object.freeze({image:"assets/ui_v2/books/folio-07.webp",aspect:1.5,left:0.165,right:0.58,top:0.205,width:0.255,height:0.56,fade:.94}),
+ "folio-08":Object.freeze({image:"assets/ui_v2/books/folio-08.webp",aspect:1.5,left:0.165,right:0.575,top:0.195,width:0.26,height:0.59,fade:.94}),
+ "folio-09":Object.freeze({image:"assets/ui_v2/books/folio-09.webp",aspect:1.5,left:0.16,right:0.57,top:0.225,width:0.27,height:0.52,fade:.94}),
+ "folio-10":Object.freeze({image:"assets/ui_v2/books/folio-10.webp",aspect:1.5,left:0.175,right:0.575,top:0.205,width:0.25,height:0.56,fade:.94}),
+ "folio-11":Object.freeze({image:"assets/ui_v2/books/folio-11.webp",aspect:1.5,left:0.175,right:0.575,top:0.205,width:0.25,height:0.58,fade:.94}),
+ "folio-12":Object.freeze({image:"assets/ui_v2/books/folio-12.webp",aspect:1.5,left:0.195,right:0.57,top:0.24,width:0.24,height:0.49,fade:.94}),
+ "folio-13":Object.freeze({image:"assets/ui_v2/books/folio-13.webp",aspect:1.5,left:0.185,right:0.585,top:0.225,width:0.235,height:0.53,fade:.94}),
+ "folio-14":Object.freeze({image:"assets/ui_v2/books/folio-14.webp",aspect:1.5,left:0.185,right:0.575,top:0.225,width:0.24,height:0.54,fade:.94}),
+ "folio-15":Object.freeze({image:"assets/ui_v2/books/folio-15.webp",aspect:1.5,left:0.185,right:0.575,top:0.235,width:0.24,height:0.51,fade:.94}),
+ "folio-16":Object.freeze({image:"assets/ui_v2/books/folio-16.webp",aspect:1.5,left:0.175,right:0.585,top:0.225,width:0.245,height:0.54,fade:.94})
+});
+const VC_FOLIO_BOOK_SKIN=Object.freeze({'draft-liber-duodecim':'parchment'});
+let vcFolioCleanup=null;
+function vcFolioTextNodes(node){const w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),out=[];let n;while(n=w.nextNode())out.push(n);return out}
+function vcFolioSlice(node,start,end){
+ const clone=node.cloneNode(true);let pos=0;
+ for(const n of vcFolioTextNodes(clone)){const text=n.data,from=Math.max(0,start-pos),to=Math.min(text.length,end-pos);n.data=to>from?text.slice(from,to):'';pos+=text.length}
+ if(start>0)clone.classList.add('folio-continuation');
+ return clone;
+}
+function vcFolioEl(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el}
+function vcFolioBlocks(source){
+ return Array.from(source.querySelectorAll('[data-manuscript-chapter]')).map(section=>{
+  const blocks=[];
+  for(const node of section.children){
+   if(node.classList.contains('noprint'))continue;
+   if(node.tagName==='OL'){
+    let n=Number(node.getAttribute('start'))||1;
+    for(const li of node.children){const p=vcFolioEl('p','folio-list-item');p.dataset.number=String(n++);p.append(...Array.from(li.childNodes,x=>x.cloneNode(true)));blocks.push(p)}
+   }else blocks.push(node.cloneNode(true));
+  }
+  return {id:section.dataset.manuscriptChapter,blocks:blocks.filter(n=>n.textContent.trim())};
+ });
+}
+function vcFolioPaginate(source,manuscript,probe){
+ const chapters=vcFolioBlocks(source),pages=[],starts={};
+ function fits(node){probe.append(node);const ok=probe.scrollHeight<=probe.clientHeight&&probe.scrollWidth<=probe.clientWidth+1;node.remove();return ok}
+ function check(nodes){probe.replaceChildren(...nodes.map(n=>n.cloneNode(true)));const ok=probe.scrollHeight<=probe.clientHeight&&probe.scrollWidth<=probe.clientWidth+1;probe.replaceChildren();return ok}
+ for(const chapter of chapters){
+  let nodes=[],ranges=[];
+  const flush=()=>{if(!nodes.length)return;pages.push({kind:'chapter',id:chapter.id,nodes,ranges,anchor:{kind:'chapter',id:chapter.id,block:ranges[0].block,offset:ranges[0].start}});nodes=[];ranges=[];probe.replaceChildren()};
+  starts[chapter.id]=pages.length;
+  for(let block=0;block<chapter.blocks.length;block++){
+   const original=chapter.blocks[block],text=original.textContent,len=text.length;
+   const ends=Array.from(text.matchAll(/\S+\s*/gu),m=>m.index+m[0].length);if(ends[ends.length-1]!==len)ends.push(len);
+   let offset=0;
+   while(offset<len){
+    const whole=vcFolioSlice(original,offset,len);
+    // Keep headings on a new page if the heading plus a little following prose cannot fit.
+    if(offset===0&&/^H[23]$/.test(original.tagName)&&nodes.length&&chapter.blocks[block+1]){
+     const sample=vcFolioSlice(chapter.blocks[block+1],0,Math.min(80,chapter.blocks[block+1].textContent.length));
+     if(!check([...nodes,whole,sample])){probe.replaceChildren(...nodes.map(n=>n.cloneNode(true)));flush()}
+     else probe.replaceChildren(...nodes.map(n=>n.cloneNode(true)));
+    }
+    let end=len,part=whole;
+    if(!fits(whole)){
+     // Split at the greatest word boundary that fits the real measured DOM.
+     let candidates=ends.filter(x=>x>offset),lo=0,hi=candidates.length-1,best=-1;
+     while(lo<=hi){const mid=(lo+hi)>>1;if(fits(vcFolioSlice(original,offset,candidates[mid]))){best=mid;lo=mid+1}else hi=mid-1}
+     if(best<0){
+      if(nodes.length){flush();continue}
+      // A single very long URL or word may need a Unicode-safe split.
+      candidates=[];let at=offset;for(const ch of text.slice(offset)){at+=ch.length;candidates.push(at);if(at>=ends.find(x=>x>offset))break}
+      lo=0;hi=candidates.length-1;best=-1;
+      while(lo<=hi){const mid=(lo+hi)>>1;if(fits(vcFolioSlice(original,offset,candidates[mid]))){best=mid;lo=mid+1}else hi=mid-1}
+      if(best<0)throw Error('FOLIO_TEXT_AREA_TOO_SMALL');
+     }
+     end=candidates[best];part=vcFolioSlice(original,offset,end);
+    }
+    nodes.push(part);ranges.push({block,start:offset,end});probe.append(part.cloneNode(true));offset=end;
+    if(offset<len)flush();
+   }
+  }
+  flush();
+ }
+ // Title page, then an understated, actual paginated table of contents.
+ const cover=[vcFolioEl('h1','folio-title',manuscript.title),vcFolioEl('p','folio-subtitle','Die Lehren der zwölf Götter'),vcFolioEl('p','folio-editorial','Redaktionelle Vorschau · Kapitel II–XIII · Kanon nicht freigegeben')];
+ if(!check(cover))throw Error('FOLIO_COVER_TOO_SMALL');
+ const titlePage={kind:'cover',nodes:cover,anchor:{kind:'cover'}};
+ function makeToc(frontCount){
+  const out=[];let nodes=[],first=0,last=0;
+  const heading=()=>vcFolioEl('h2','folio-toc-title','Inhalt');
+  const flush=()=>{if(nodes.length>1)out.push({kind:'toc',nodes,first,last,anchor:{kind:'toc',entry:first}});nodes=[];probe.replaceChildren()};
+  for(let i=0;i<manuscript.chapters.length;i++){
+   const ch=manuscript.chapters[i],row=vcFolioEl('button','folio-toc-entry');row.type='button';row.dataset.folioJump=ch.id;
+   row.append(vcFolioEl('span','folio-toc-label',ch.title),vcFolioEl('span','folio-toc-dots'),vcFolioEl('span','folio-toc-number',String(1+frontCount+starts[ch.id]+1)));
+   if(!nodes.length){nodes=[heading()];first=i;probe.replaceChildren(nodes[0].cloneNode(true))}
+   if(!fits(row)){flush();nodes=[heading()];first=i;probe.replaceChildren(nodes[0].cloneNode(true));if(!fits(row))throw Error('FOLIO_TOC_TOO_SMALL')}
+   nodes.push(row);last=i;probe.append(row.cloneNode(true));
+  }
+  flush();return out;
+ }
+ let toc=makeToc(0);
+ // Fixed-width page-number cells make the second pass geometrically stable.
+ toc=makeToc(toc.length);
+ const all=[titlePage,...toc,...pages],offset=1+toc.length;
+ for(const id of Object.keys(starts))starts[id]+=offset;
+ if(all.some(page=>!check(page.nodes)))throw Error('FOLIO_PAGE_OVERFLOW');
+ return {pages:all,starts,chapters};
+}
+function vcFolioAnchorIndex(layout,anchor){
+ if(!anchor||anchor.kind==='cover')return 0;
+ if(anchor.kind==='toc'){const i=layout.pages.findIndex(p=>p.kind==='toc'&&p.first<=anchor.entry&&p.last>=anchor.entry);return i<0?1:i}
+ const i=layout.pages.findIndex(p=>p.kind==='chapter'&&p.id===anchor.id&&p.ranges.some(r=>r.block===anchor.block&&r.start<=anchor.offset&&anchor.offset<r.end));
+ return i<0?(layout.starts[anchor.id]??0):i;
+}
+function vcFolioMount(q){
+ const root=document.querySelector('[data-folio-reader]');if(!root||root.dataset.folioLayout||!devManuscriptCurrent(q))return;
+ vcFolioCleanup?.();
+ const source=root.querySelector('#book[data-manuscript]'),holder=root.querySelector('.folio-holder'),stage=root.querySelector('.folio-stage'),fields=Array.from(stage.querySelectorAll('.folio-field:not(.folio-measure)')),probe=stage.querySelector('.folio-measure .folio-flow'),count=root.querySelector('[data-folio-count]'),prev=root.querySelector('[data-folio-nav="prev"]'),next=root.querySelector('[data-folio-nav="next"]');
+ const skin=VC_FOLIO_SKINS[VC_FOLIO_BOOK_SKIN[q.manuscript.id]||'parchment'];
+ let layout=null,index=0,step=1,signature='',frame=0,turnTimer=0,leaf=null,down=null,observer=null,dead=false,observed='';
+ const active=()=>!dead&&root.isConnected&&devManuscriptCurrent(q);
+ const clearTurn=()=>{clearTimeout(turnTimer);turnTimer=0;leaf?.remove();leaf=null;delete stage.dataset.turning};
+ const renderPage=(field,page,n)=>{
+  field.hidden=!page;field.dataset.page=page?String(n):'';
+  const flow=field.querySelector('.folio-flow');flow.replaceChildren(...(page?.nodes||[]).map(x=>x.cloneNode(true)));
+  field.querySelector('.folio-number').textContent=page?String(n):'';
+ };
+ function show(target,anchor=null){
+  if(!layout)return;
+  const last=layout.pages.length-1,raw=Math.max(0,Math.min(last,target));
+  index=step===2?raw-raw%2:raw;
+  for(let i=0;i<fields.length;i++)renderPage(fields[i],i<step?layout.pages[index+i]:null,index+i+1);
+  count.textContent=(index+1)+(step===2&&index<last?'–'+(index+2):'')+' / '+layout.pages.length;
+  prev.disabled=index===0;next.disabled=index+step>last;
+  root.dataset.folioIndex=String(index);root.dataset.folioPages=String(layout.pages.length);
+  q.folioAnchor=anchor||layout.pages[raw].anchor;
+ }
+ function turn(target,animate=true,anchor=null){
+  if(!active()||!layout||leaf)return;
+  const raw=Math.max(0,Math.min(layout.pages.length-1,target)),newIndex=step===2?raw-raw%2:raw;
+  if(newIndex===index){if(anchor)q.folioAnchor=anchor;return}
+  const forward=newIndex>index;
+  if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const oldField=fields[step===2&&forward?1:0];
+   leaf=vcFolioEl('div','folio-turn-leaf');
+   leaf.dataset.direction=forward?'forward':'back';leaf.dataset.side=step===1?'single':forward?'right':'left';leaf.setAttribute('aria-hidden','true');
+   const copy=oldField.cloneNode(true);copy.removeAttribute('hidden');copy.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1});leaf.append(copy);stage.append(leaf);stage.dataset.turning='1';
+   leaf.addEventListener('animationend',clearTurn,{once:true});turnTimer=setTimeout(clearTurn,650);
+  }
+  show(raw,anchor);
+ }
+ function reflow(){
+  if(!active()){cleanup();return}
+  clearTurn();
+  root.dataset.folioLayout='1';
+  // WebKit can retain the previous fixed/visual viewport for an orientation
+  // change even though the layout viewport has already changed. Size the
+  // reader explicitly from the layout viewport; use the visible viewport
+  // only when it agrees on orientation and is at the ordinary zoom level.
+  const iw=innerWidth,ih=innerHeight,vv=window.visualViewport;
+  const landscape=iw>ih;
+  const useVisual=vv&&Math.abs(vv.scale-1)<.02&&(vv.width>vv.height)===landscape;
+  const rw=Math.floor(useVisual?Math.min(iw,vv.width):iw),rh=Math.floor(useVisual?Math.min(ih,vv.height):ih);
+  root.style.width=rw+'px';root.style.height=rh+'px';
+  root.style.right='auto';root.style.bottom='auto';
+  step=landscape?2:1;
+  stage.dataset.mode=landscape?'spread':'single';
+  const ratio=skin.aspect/(landscape?1:2),width=Math.floor(Math.min(holder.clientWidth,holder.clientHeight*ratio)),height=Math.floor(width/ratio);
+  const sig=[landscape,width,height].join(':');
+  if(sig===signature&&layout){root.dataset.folioSize=root.clientWidth+'x'+root.clientHeight;return}
+  if(width<190||height<150){delete root.dataset.folioLayout;delete root.dataset.folioReady;root.style.cssText='';layout=null;signature='';return}
+  const previous=q.folioAnchor;
+  stage.style.width=width+'px';stage.style.height=height+'px';
+  stage.style.setProperty('--folio-image','url("'+skin.image+'")');
+  stage.style.setProperty('--folio-left',String(skin.left*(landscape?1:2)*100)+'%');
+  stage.style.setProperty('--folio-right',String(skin.right*100)+'%');
+  stage.style.setProperty('--folio-width',String(skin.width*(landscape?1:2)*100)+'%');
+  stage.style.setProperty('--folio-top',String(skin.top*100)+'%');
+  stage.style.setProperty('--folio-height',String(skin.height*100)+'%');
+  stage.style.setProperty('--folio-fade',String(skin.fade*100)+'%');
+  stage.style.setProperty('--folio-font',Math.max(14,Math.min(20,width*skin.width*(landscape?1:2)/17))+'px');
+  try{
+   layout=vcFolioPaginate(source,q.manuscript,probe);signature=sig;
+   // Only the transient view owns these measured nodes, never S or its save.
+   root.__folioLayout=layout;root.dataset.folioReady='1';root.dataset.folioSize=root.clientWidth+'x'+root.clientHeight;show(vcFolioAnchorIndex(layout,previous),previous);
+  }catch(e){layout=null;signature='';delete root.dataset.folioLayout;delete root.dataset.folioReady;root.style.cssText='';console.warn('Folio layout fallback',String(e))}
+ }
+ function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(reflow)}
+ function cleanup(){dead=true;cancelAnimationFrame(frame);clearTurn();observer?.disconnect();window.removeEventListener('resize',schedule);window.removeEventListener('orientationchange',schedule);window.visualViewport?.removeEventListener('resize',schedule);if(vcFolioCleanup===cleanup)vcFolioCleanup=null}
+ vcFolioCleanup=cleanup;
+ root.addEventListener('click',e=>{
+  if(!active()||!layout)return;
+  const b=e.target.closest('button');if(!b||!root.contains(b))return;
+  if(b.dataset.folioJump&&Object.hasOwn(layout.starts,b.dataset.folioJump)){const i=layout.starts[b.dataset.folioJump];turn(i,false,layout.pages[i].anchor)}
+  else if(b.dataset.folioNav==='prev')turn(index-step);
+  else if(b.dataset.folioNav==='next')turn(index+step);
+  else if(b.dataset.folioNav==='contents')turn(1,false,{kind:'toc',entry:0});
+ });
+ root.addEventListener('keydown',e=>{if(!active()||!layout||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(index+(e.key==='ArrowRight'?step:-step))}});
+ stage.addEventListener('pointerdown',e=>{if(!active()||leaf||e.button!==0||e.target.closest('button,a'))return;down={id:e.pointerId,x:e.clientX,y:e.clientY};try{stage.setPointerCapture(e.pointerId)}catch(_){}});
+ stage.addEventListener('pointercancel',()=>{down=null});
+ stage.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;if(Math.abs(dx)>=35&&Math.abs(dx)>Math.abs(dy)*1.25)turn(index+(dx<0?step:-step))});
+ window.addEventListener('resize',schedule,{passive:true});window.addEventListener('orientationchange',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+ observer=typeof ResizeObserver==='function'?new ResizeObserver(()=>{if(!active()){cleanup();return}if(!root.dataset.folioLayout)return;const now=root.clientWidth+'x'+root.clientHeight;if(now!==observed){observed=now;if(now!==root.dataset.folioSize)schedule()}}):null;observer?.observe(root);
+ reflow();
+}
+
 function devManuscriptView(q){
  const back='<div class="row noprint" style="justify-content:space-between"><button class="ghost sm" data-a="tab" data-v="story">← Zurück</button><button class="sm pri" data-a="bookPrint">Drucken oder als PDF sichern</button></div>';
  if(!devManuscriptCurrent(q))return '<p>Diese redaktionelle Vorschau ist nicht verfügbar.</p><button data-a="tab" data-v="story">Zurück</button>';
@@ -1036,7 +1246,13 @@ function devManuscriptView(q){
  if(q.error||!q.manuscript)return back+'<p role="alert">Das Buch konnte nicht geladen werden.</p><button data-a="devManuscript">Erneut versuchen</button>';
  const b=q.manuscript,known=rc11Known('mastery',BOOK_TEST_KEY);
  const complete='<div class="row noprint" data-book-test-status><button class="pri" data-a="devManuscriptFinish" '+(known?'disabled':'')+'>'+(known?'Test-Lektüre bereits abgeschlossen':'Test-Lektüre abschließen · 25 Basis-EP')+'</button><span class="small mute">'+(known?'Einmaliger Testvermerk im Spielstand vorhanden.':'Nur die ausdrückliche Testaktion vergibt EP; Vorschau und Umblättern sind neutral.')+'</span></div>';
- return back+'<article id="book" class="book" data-manuscript="'+esc(b.id)+'"><section class="bcover"><h1>'+esc(b.title)+'</h1><p class="bsub">Die Lehren der zwölf Götter</p><p class="small mute">Redaktionelle Vorschau · Kanon nicht freigegeben · Kapitel II–XIII. Keine regulären Freischaltungen.</p></section><section class="btoc"><h2>Inhalt</h2>'+b.chapters.map(c=>'<p><button class="ghost sm" style="white-space:normal;text-align:left" data-a="devManuscriptChapter" data-v="'+esc(c.id)+'">'+esc(c.title)+'</button></p>').join('')+'</section>'+b.chapters.map((c,i)=>'<section class="bchap" id="manuscript-'+esc(c.id)+'" data-manuscript-chapter="'+esc(c.id)+'"><h2 tabindex="-1">'+esc(c.title)+'</h2>'+manuscriptChapterHtml(c)+'<div class="row noprint">'+(i?'<button data-a="devManuscriptChapter" data-v="'+esc(b.chapters[i-1].id)+'">← Voriges Kapitel</button>':'')+(i+1<b.chapters.length?'<button data-a="devManuscriptChapter" data-v="'+esc(b.chapters[i+1].id)+'">Nächstes Kapitel →</button>':'')+'</div></section>').join('')+'</article>'+complete;
+ const source='<article id="book" class="book" data-manuscript="'+esc(b.id)+'"><section class="bcover"><h1>'+esc(b.title)+'</h1><p class="bsub">Die Lehren der zwölf Götter</p><p class="small mute">Redaktionelle Vorschau · Kanon nicht freigegeben · Kapitel II–XIII. Keine regulären Freischaltungen.</p></section><section class="btoc"><h2>Inhalt</h2>'+b.chapters.map(c=>'<p><button class="ghost sm" style="white-space:normal;text-align:left" data-a="devManuscriptChapter" data-v="'+esc(c.id)+'">'+esc(c.title)+'</button></p>').join('')+'</section>'+b.chapters.map((c,i)=>'<section class="bchap" id="manuscript-'+esc(c.id)+'" data-manuscript-chapter="'+esc(c.id)+'"><h2 tabindex="-1">'+esc(c.title)+'</h2>'+manuscriptChapterHtml(c)+'<div class="row noprint">'+(i?'<button data-a="devManuscriptChapter" data-v="'+esc(b.chapters[i-1].id)+'">← Voriges Kapitel</button>':'')+(i+1<b.chapters.length?'<button data-a="devManuscriptChapter" data-v="'+esc(b.chapters[i+1].id)+'">Nächstes Kapitel →</button>':'')+'</div></section>').join('')+'</article>';
+ const field=cls=>'<div class="folio-field '+cls+'"><div class="folio-flow"></div><div class="folio-number"></div></div>';
+ const controls='<div class="folio-controls noprint"><button type="button" class="folio-nav" data-folio-nav="prev" aria-label="Vorige Seite">‹</button><span data-folio-count role="status" aria-live="polite"></span><button type="button" class="folio-nav" data-folio-nav="next" aria-label="Nächste Seite">›</button></div>';
+ const spread='<div class="folio-holder noprint"><div class="folio-stage" aria-label="Aufgeschlagener Foliant" tabindex="0"><div class="folio-paper" aria-hidden="true"></div>'+field('folio-left')+field('folio-right')+field('folio-measure')+'</div></div>';
+ const toolbar=back.replace('</div>','<button type="button" class="folio-contents" data-folio-nav="contents">Inhalt</button></div>');
+ queueMicrotask(()=>vcFolioMount(q));
+ return '<div class="folio-reader" data-folio-reader>'+toolbar+spread+controls+source+complete+'</div>';
 }
 function devManuscriptChapter(id){
  const q=U.book;if(!devManuscriptCurrent(q)||!q.manuscript?.chapters.some(c=>c.id===id))return;

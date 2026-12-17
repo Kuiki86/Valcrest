@@ -34,6 +34,7 @@ jobs:
           for f in practical-exams.mjs learning-access.mjs wild-martial-lessons.json wild-lessons.json church-curriculum.json philosophy-curriculum.json; do cmp "integration/squire/$f" "_site/integration/squire/$f"; done
           cp integration/squire/book-catalog.mjs _site/integration/squire/
           test -s _site/data/books/liber-duodecim/manifest.json
+          (cd _site/assets/ui_v2/books && sha256sum -c SHA256SUMS.txt)
           mkdir -p _site/dm-v40-quality
           cp dm-v40-quality/requests.jsonl _site/dm-v40-quality/
           test ! -e _site/dm-v40-quality/private-key.json
@@ -83,6 +84,15 @@ jobs:
                 grep -q '<svg' "$tmp/$map"
                 echo "Published cartography verified: $map"
               done
+              mkdir -p "$tmp/folios"
+              curl --retry 3 --max-time 60 -fsS -H 'Cache-Control: no-cache' "${SITE%/}/assets/ui_v2/books/SHA256SUMS.txt$suffix" -o "$tmp/folios/SHA256SUMS.txt"
+              test "$(wc -l < "$tmp/folios/SHA256SUMS.txt")" -eq 17
+              while read -r hash file; do
+                [[ "$hash" =~ ^[0-9a-f]{64}$ && "$file" =~ ^folio-(parchment|0[1-9]|1[0-6])\.webp$ ]]
+                curl --retry 3 --max-time 60 -fsS -H 'Cache-Control: no-cache' "${SITE%/}/assets/ui_v2/books/$file$suffix" -o "$tmp/folios/$file"
+              done < "$tmp/folios/SHA256SUMS.txt"
+              (cd "$tmp/folios" && sha256sum -c SHA256SUMS.txt)
+              echo "All 17 published folio images verified"
               echo "All three published release files match $GITHUB_SHA"
               exit 0
             fi
