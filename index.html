@@ -1410,6 +1410,12 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
  @keyframes folio-back{0%{transform:rotateY(0)}65%{opacity:1}100%{transform:rotateY(150deg);opacity:0}}
  @media(max-height:500px) and (orientation:landscape){
   .folio-reader[data-folio-layout]{gap:2px}
+  /* Compact title leaf only: keep the original text and the 14px prose minimum.
+     A short phone spread has less horizontal room after the taller artwork fit. */
+  .folio-flow h1.folio-title{font-size:1.28em;line-height:1.08;margin:0 0 .24em}
+  .folio-flow p.folio-subtitle{font-size:.88em;line-height:1.2;margin:0 0 .24em}
+  .folio-flow p.folio-editorial{font-size:.78em;line-height:1.18;margin:0}
+
   .folio-reader[data-folio-layout]>[data-book-test-status] span{display:none}
   .folio-reader[data-folio-layout]>.row.noprint:first-child button{min-height:30px;font-size:12px}
   .folio-reader[data-folio-layout] .folio-nav{height:30px;min-height:30px}
