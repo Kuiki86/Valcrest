@@ -250,9 +250,9 @@ const PROF_SCHOOLS={
  bann:['Bannmagie','bann',['arkanschild','004']],
  illu:['Illusion','geist',['trugbild','001','007']],
  verz:['Verzauberung','geist',['verwirrung','012','018']],
- nekro:['Nekromantie','verboten',['todesgriff']],
- beschw:['Beschwörung','verboten',['rattenschwarm']],
- erk:['Erkenntnis','geist',['jaegermal','ERK-01','ERK-02','ERK-03']],
+ nekro:['Nekromantie','verboten',['todesgriff','003']],
+ beschw:['Beschwörung','verboten',['rattenschwarm','010','G-026']],
+ erk:['Erkenntnis','geist',['jaegermal','ERK-01','008','ERK-02','ERK-03']],
  verw:['Verwandlung','bann',['steinhaut']],
  licht:['Lichtmagie','natur',['segensklinge','heiligeslicht','019']],
  runen:['Runenmagie','bann',['runenwall']],
@@ -266,11 +266,14 @@ const PROF_SCHOOLS={
 const canProfLesson=()=>(S.rep.Akademie||0)>=PROF_REP&&S.loc==='arkanum'&&lessonHours()&&(S.flags.lessons||0)<2&&!S.combat&&!U.busy;
 // Decision 61: Spellcraft cores join a school's lessons once their family runs
 // in the native combat; they are learned as personal Spellcraft spells.
-const PROF_SPELLCRAFT={'012':{name:'Arkane Stärkung',family:'strengthening'},'019':{name:'Segen der Vitalität',family:'vitality'},'G-023':{name:'Gestaltwandlung',family:'transformation'},'ERK-01':{name:'Arkane Analyse',family:'analysis'},'ERK-02':{name:'Sphärensensorik',family:'sensor'},'ERK-03':{name:'Sphärenortung',family:'tracking'},'018':{name:'Imperativer Impuls',family:'command'},'001':{name:'Trugzwilling',family:'double'},'007':{name:'Sphärentrug',family:'scene'},'004':{name:'Arkane Nullzone',family:'nullzone'}};
+const PROF_SPELLCRAFT={'012':{name:'Arkane Stärkung',family:'strengthening'},'019':{name:'Segen der Vitalität',family:'vitality'},'G-023':{name:'Gestaltwandlung',family:'transformation'},'ERK-01':{name:'Arkane Analyse',family:'analysis'},'ERK-02':{name:'Sphärensensorik',family:'sensor'},'ERK-03':{name:'Sphärenortung',family:'tracking'},'018':{name:'Imperativer Impuls',family:'command'},'001':{name:'Trugzwilling',family:'double'},'007':{name:'Sphärentrug',family:'scene'},'004':{name:'Arkane Nullzone',family:'nullzone'},'003':{name:'Seuchenfluch',family:'infection'},'006':{name:'Ätherische Hand',family:'construct',secret:true},'008':{name:'Ätherisches Späherauge',family:'construct'},'010':{name:'Arkane Waffenschöpfung',family:'construct'},'G-026':{name:'Wesenbeschwörung',family:'summon'}};
 // Decision 67: core data (mana, engine requirements) of every live Spellcraft core.
 const spellcraftCoreInfo=c=>{const E=globalThis.ValcrestSpellcraftCombat;if(!E)return null;// Decision 73: Nullzone requires Arkanschild V by the engine; native ranks end
  // at IV, so the highest native rank counts, plus the engine's character level.
  if(c===E.control?.core)return {mana:E.control.ranks[0].mana,requirements:E.control.requirements.map(([k,n])=>[k,Math.min(n,4)]),minLevel:E.control.minCharacterLevel};
+ if(c===E.infection?.core)return {mana:E.infection.mana,requirements:E.infection.requirements};
+ if(c===E.summon?.core)return {mana:E.summon.mana,requirements:E.summon.requirements};
+ if(E.constructs?.cores?.[c])return {mana:E.constructs.cores[c].mana,requirements:E.constructs.cores[c].requirements};
  const f=[E.strengthening,E.vitality,E.transformation,E.imperative].find(x=>x?.core===c);return f?{mana:f.coreMana,requirements:f.requirements??[]}:E.insight?.cores?.[c]??E.illusion?.cores?.[c]??null};
 // Decision 65: a Spellcraft core with engine requirements (Gestaltwandlung:
 // Tiergeist III, Steinhaut II) is taught or sold only once the native cores
@@ -283,7 +286,7 @@ const spellcraftCoreReady=c=>(H().level>=(spellcraftCoreInfo(c)?.minLevel??0))&&
 const spellcraftCoreMana=c=>spellcraftCoreInfo(c)?.mana??null;
 const spellcraftCorePrice=c=>spellcraftCoreMana(c)*1250*(H().origin==='novize'?1:2);
 function spellcraftCoreOffers(){if(!S?.persist?.run_id||!globalThis.ValcrestSpellcraftCombat)return[];
- return Object.keys(PROF_SPELLCRAFT).filter(c=>!profKnows(c)&&spellcraftCoreReady(c)&&Number.isSafeInteger(spellcraftCoreMana(c))&&[...(S.persist.run_id+':'+S.day+':'+c)].reduce((h,ch)=>(h*31+ch.charCodeAt(0))>>>0,7)%3===0)}
+ return Object.keys(PROF_SPELLCRAFT).filter(c=>!PROF_SPELLCRAFT[c].secret&&!profKnows(c)&&spellcraftCoreReady(c)&&Number.isSafeInteger(spellcraftCoreMana(c))&&[...(S.persist.run_id+':'+S.day+':'+c)].reduce((h,ch)=>(h*31+ch.charCodeAt(0))>>>0,7)%3===0)}
 function spellcraftBuyCore(c){if(!spellcraftCoreOffers().includes(c)||H().cu<spellcraftCorePrice(c))return false;const x=PROF_SPELLCRAFT[c];H().cu-=spellcraftCorePrice(c);
  S.spellcraft??={revision:0};(S.spellcraft.personal??={})['shop-'+c]={schemaVersion:1,source:'shop',experimental:false,effectId:c,name:x.name,family:x.family,rank:1};S.spellcraft.revision=(S.spellcraft.revision??0)+1;return true}
 const profKnows=c=>PROF_SPELLCRAFT[c]?Object.values(S.spellcraft?.personal??{}).some(e=>e?.effectId===c):H().cores.includes(c);
@@ -334,7 +337,7 @@ function playGame(g){const h=H(),b=U.bet||50;if(h.cu<b||S.casinoBan===S.day)retu
 
 function kraftLesson(){if(!canKraft())return;const h=H();if(h.cu<KRAFTPREIS){toast('Mutter Wispel will 5 Silber für die Stunde.');return}h.cu-=KRAFTPREIS;S.flags.kraftL=1;advMin(120);
  const r=check('Fingerfertigkeit','GES',13);S.study=S.study||{};S.study.kraft=(S.study.kraft||0)+(r.ok?(r.n===20?2:1):0);let rew='';
- if(S.study.kraft>=3){const c=KRAFTSCHULE[2].cores.find(c=>!h.cores.includes(c));if(c&&(c!=='implosion'||h.level>=6)){S.study.kraft-=3;h.cores.push(c);rew='neuer Zauberkern '+CORES[c].n+' (Kraftwirken)'}else if(!c){S.study.kraft-=3;addMat('staub',3);gainXP(25);rew='verfeinerte Kontrolle (+25 EP, 3 Arkanstaub)'}else rew='';}
+ if(S.study.kraft>=3){const c=KRAFTSCHULE[2].cores.find(c=>!h.cores.includes(c));if(c&&(c!=='implosion'||h.level>=6)){S.study.kraft-=3;h.cores.push(c);rew='neuer Zauberkern '+CORES[c].n+' (Kraftwirken)'}else if(!profKnows('006')&&spellcraftCoreReady('006')){S.study.kraft-=3;const x=PROF_SPELLCRAFT['006'];S.spellcraft??={revision:0};(S.spellcraft.personal??={})['lesson-006']={schemaVersion:1,source:'lesson',experimental:false,effectId:'006',name:x.name,family:x.family,rank:1};S.spellcraft.revision=(S.spellcraft.revision??0)+1;rew='neuer Spellcraft-Kern '+x.name+' (Kraftwirken)'}else if(!c){S.study.kraft-=3;addMat('staub',3);gainXP(25);rew='verfeinerte Kontrolle (+25 EP, 3 Arkanstaub)'}else rew='';}
  gainXP(r.ok?12:6);
  dm({kind:'free',say:'Ich steige nachts zur Hängenden Werkstatt hinauf und nehme eine geheime Stunde in Kraftwirken.',rollTxt:r.txt,rollOk:r.ok,text:`Geheimer Nachtunterricht in der Gosse: „${KRAFTSCHULE[0]}“ bei ${KRAFTSCHULE[1]}. Kraftwirken ist eine verbotene, nie an der Akademie gelehrte Schule der Telekinese: Stoßen und Ziehen, Implosion, Schwebe- und Flugfelder, Dinge schwerer machen, Geschosse ablenken und umlenken. Nur Meisterdiebe und enge Vertraute der Schattenhand dürfen hinauf; wer plaudert, verschwindet. Die Werkstatt hängt zwischen den Dächern an Ketten, Möbel und Werkzeug schweben. Probe Fingerfertigkeit: ${r.txt}. Lernfortschritt ${S.study.kraft}/3.${rew?' Durchbruch: '+rew+'.':''}${!rew&&S.study.kraft>=3?' Für die Implosion ist der Held noch zu unerfahren (ab Stufe 6).':''} Erzähle die Stunde lebendig: Übungen mit Münzen, Dietrichen und schwebenden Messern, Mutter Wispels harte Lektionen, andere Diebesschüler.`})}
 function lessonModal(){const zx=`<button class="opt" data-a="lesson" data-v="elementar" data-x="1" style="border-color:var(--gold)"><span><b>Elementarmagie mit schwieriger Zusatzaufgabe</b><br><span class="small mute">Magistra Ilvane Sorrel · zusätzliche Probe Arkanes Wissen SG 16 · Erfolg: +1 Lernpunkt${(SQS().gate||{}).sorrel?'':' und Sorrel erzählt dir vielleicht mehr'}</span></span></button>`;return`<h2>Unterricht</h2><p class="small mute">Zwischen 7 und 17 Uhr, je Stunde 2 Stunden Spielzeit, höchstens zweimal am Tag. Eine gelungene Probe gibt einen Lernpunkt, bei 3 Punkten gelingt ein Durchbruch: ein neuer Zauber, eine Rune, ein Enthüllungszauber, ein Beruf oder eine Legende.</p><div class="opts">${Object.entries(SUBJ).filter(([k])=>k!=='chrono'||chronoOpen()).map(([k,x])=>(k==='elementar'&&H().origin==='novize'?zx:'')+`<button class="opt talkpick" data-a="lesson" data-v="${k}">${avatar(x[1],48)}<span><b>${x[0]}</b><br><span class="small mute">${x[1]} · Fortschritt ${(S.study||{})[k]||0}/3</span></span></button>`).join('')}<button class="ghost" data-a="close">Später</button></div>`}

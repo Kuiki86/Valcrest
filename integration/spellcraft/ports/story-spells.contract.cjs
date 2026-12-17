@@ -107,3 +107,22 @@ test('decision 73: Gezielter Bann in the story against seals, runes and magical 
  for(const w of ['bis zur Stärke Rang+1 (3 von 5)','Siegel, Bannkreise und Prüfungen der Haupthandlung sind immun',g.SPELLCRAFT_STORY_GUARD])A.ok(r.text.includes(w),w);
  const n=g.spellcraftStoryCast('N');A.equal(n.kind,'free');A.ok(n.text.includes('Zone ohne Magie'));
 });
+test('decision 74: reactions are narrative casts outside combat (decision 69)',()=>{
+ const {g}=setup({R:fusionEntry('pair:004:ERK-02','reaction')});const r=g.spellcraftStoryCast('R');A.equal(r.kind,'free');A.ok(r.text.includes('Gegenzauber: unterbricht einen Gegnerzauber'));
+});
+test('decision 75: Seuchenfluch is a narrative cast outside combat (decision 69)',()=>{
+ const {g}=setup({P:personal('003','infection')});const r=g.spellcraftStoryCast('P');A.equal(r.kind,'free');A.ok(r.text.includes('Seuche durch Berührung'));
+});
+test('decision 76: Späherauge scouts the scene via the DM with the spoiler limit; hand and blades are narrative casts',()=>{
+ const {g,h}=setup({E:personal('008','construct'),V:fusionEntry('pair:008:trugbild','constructFusion'),H:personal('006','construct'),W:fusionEntry('pair:010:funke','constructFusion')});
+ A.deepEqual(g.spellcraftStorySpells().map(([k])=>k).sort(),['E','H','V','W']);
+ const e=g.spellcraftStoryCast('E');A.equal(e.kind,'spellcraftStory');A.equal(h.mana,99-sc.inspect('008').mana);A.ok(e.text.includes('25 Meter')&&e.text.includes('15 Minuten'));A.ok(e.text.includes(g.SPELLCRAFT_STORY_GUARD));
+ A.ok(g.spellcraftStoryCast('V').text.includes('selbst durch Magie verborgen'));
+ const r=g.spellcraftStoryCast('H');A.equal(r.kind,'free');A.ok(r.text.includes('Ätherische Hand'));A.ok(g.spellcraftStoryCast('W').text.includes('Feuer-Klinge'));
+});
+test('decision 77: Wesenbeschwörung is a narrative cast outside combat (decision 69)',()=>{
+ const {g}=setup({W:personal('G-026','summon')});const r=g.spellcraftStoryCast('W');A.equal(r.kind,'free');A.ok(r.text.includes('Beschwört ein Tier'));
+});
+test('decision 78: elemental companions are narrative casts outside combat',()=>{
+ const {g}=setup({F:fusionEntry('pair:G-026:funke','summonFusion')});const r=g.spellcraftStoryCast('F');A.equal(r.kind,'free');A.ok(r.text.includes('Feuerelementar'));
+});

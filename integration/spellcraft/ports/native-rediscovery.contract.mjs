@@ -227,3 +227,42 @@ test('decision 73: Arkane Nullzone + Arkane Analyse from the lessons yield Gezie
  await host.execute(cmd(s,'rediscover','D-b'));
  A.equal(s.spellcraft.personal['D-b'].family,'bann');
 });
+
+test('decision 74: Arkane Nullzone + Sphärensensorik from the lessons yield Gegenzauber (reaction)',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.geist[1]];s.hero.cores=[];
+ s.spellcraft.personal={'lesson-004':{schemaVersion:1,source:'lesson',experimental:false,effectId:'004',name:'Arkane Nullzone',family:'nullzone',rank:1},'lesson-ERK-02':{schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-02',name:'Sphärensensorik',family:'sensor',rank:1}};
+ await host.execute(cmd(s,'create','D-g',{draft:{kind:'fusion',title:'Gegenwort',intent:'Einen Zauber im Entstehen brechen.'}}));
+ await answerAll(s,host,'D-g',{primarySchoolId:'school:bann',coreRoles:'cores:004.ERK-02'});
+ await host.execute(cmd(s,'classify','D-g'));await host.execute(cmd(s,'startResearch','D-g'));
+ await researchAll(s,workshop,'D-g');await host.execute(cmd(s,'researchComplete','D-g'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:004:ERK-02').name});
+ await host.execute(cmd(s,'rediscover','D-g'));
+ A.equal(s.spellcraft.personal['D-g'].family,'reaction');
+});
+
+test('decision 76: Waffenschöpfung from the lessons + Funke yield the fire blade (construct fusion)',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.verboten[1]];s.hero.cores=['funke'];
+ s.spellcraft.personal={'lesson-010':{schemaVersion:1,source:'lesson',experimental:false,effectId:'010',name:'Arkane Waffenschöpfung',family:'construct',rank:1}};
+ await host.execute(cmd(s,'create','D-w',{draft:{kind:'fusion',title:'Glutklinge',intent:'Eine schwebende Klinge aus Feuer.'}}));
+ await answerAll(s,host,'D-w',{primarySchoolId:'school:beschw',coreRoles:'cores:010.funke'});
+ await host.execute(cmd(s,'classify','D-w'));await host.execute(cmd(s,'startResearch','D-w'));
+ await researchAll(s,workshop,'D-w');await host.execute(cmd(s,'researchComplete','D-w'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:010:funke').name});
+ await host.execute(cmd(s,'rediscover','D-w'));
+ A.equal(s.spellcraft.personal['D-w'].family,'constructFusion');A.equal(s.spellcraft.personal['D-w'].effectId,'pair:010:funke');
+});
+
+test('decision 78: Wesenbeschwörung + Funke yield the Feuerelementar (summon fusion)',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.verboten[1]];s.hero.cores=['funke'];
+ s.spellcraft.personal={'lesson-G-026':{schemaVersion:1,source:'lesson',experimental:false,effectId:'G-026',name:'Wesenbeschwörung',family:'summon',rank:1}};
+ await host.execute(cmd(s,'create','D-e',{draft:{kind:'fusion',title:'Flammengeist',intent:'Ein Wesen aus Feuer, das an meiner Seite kämpft.'}}));
+ await answerAll(s,host,'D-e',{primarySchoolId:'school:beschw',coreRoles:'cores:G-026.funke'});
+ await host.execute(cmd(s,'classify','D-e'));await host.execute(cmd(s,'startResearch','D-e'));
+ await researchAll(s,workshop,'D-e');await host.execute(cmd(s,'researchComplete','D-e'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:G-026:funke').name});
+ await host.execute(cmd(s,'rediscover','D-e'));
+ A.equal(s.spellcraft.personal['D-e'].family,'summonFusion');A.equal(s.spellcraft.personal['D-e'].effectId,'pair:G-026:funke');
+});

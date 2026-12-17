@@ -25,7 +25,7 @@ const design=require('./research-index').designSnapshot(),c=require('./catalog')
 require('../../../data/spellcraft-combat-engines.js');
 const teacherSubject={'npc_magistra-ilvane-sorrel':'elementar','npc_magister-corvin-hale':'bann','npc_meisterin-liora-vane':'geist','npc_alt-druide-hesper-moos':'natur','npc_magister-varek-dunmoor':'verboten'};
 function game(){
- const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','PROF_SPELLCRAFT','spellcraftCoreOffers','spellcraftCorePrice','spellcraftBuyCore','canProfLesson','profLessonReward','profModal','SUBJ','CORES','H','spellcraftCoreReady'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
+ const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','PROF_SPELLCRAFT','spellcraftCoreOffers','spellcraftCorePrice','spellcraftBuyCore','canProfLesson','profLessonReward','kraftLesson','KRAFTSCHULE','profModal','SUBJ','CORES','H','spellcraftCoreReady'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
  g.newGame({name:'Test',gender:'w',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
  return g;
 }
@@ -62,7 +62,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012','018']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -103,7 +103,7 @@ test('decision 65: Gestaltwandlung is taught by the druid and sold only after Ti
 
 test('decision 67: Erkenntnis teaches Arkane Analyse, Sphärensensorik and Sphärenortung in the engine order',()=>{
  const g=game(),s=g.S(),h=g.H();
- A.deepEqual([...g.PROF_SCHOOLS.erk[2]],['jaegermal','ERK-01','ERK-02','ERK-03']);
+ A.deepEqual([...g.PROF_SCHOOLS.erk[2]],['jaegermal','ERK-01','008','ERK-02','ERK-03']);
  if(!h.cores.includes('jaegermal'))h.cores.push('jaegermal');h.coreXp={};
  g.profLessonReward('erk');A.equal(s.spellcraft.personal['lesson-ERK-01'].family,'analysis');
  g.profLessonReward('erk');A.equal(s.spellcraft.personal['lesson-ERK-02'].family,'sensor');
@@ -133,4 +133,30 @@ test('decision 73: Arkane Nullzone in Bannmagie after Arkanschild IV (engine V, 
  h.coreXp={arkanschild:150};h.level=9;const xp=h.xp;g.profLessonReward('bann');A.ok(h.xp>xp,'level 9 is not enough');A.equal(s.spellcraft?.personal?.['lesson-004'],undefined);
  h.level=10;h.coreXp={arkanschild:149};A.equal(g.spellcraftCoreReady('004'),false,'Arkanschild III');
  h.coreXp={arkanschild:150};A.equal(g.spellcraftCoreReady('004'),true);g.profLessonReward('bann');A.equal(s.spellcraft.personal['lesson-004'].family,'nullzone');
+});
+
+test('decision 75: Seuchenfluch in Nekromantie after Todesgriff III',()=>{
+ const g=game(),s=g.S(),h=g.H();A.deepEqual([...g.PROF_SCHOOLS.nekro[2]],['todesgriff','003']);if(!h.cores.includes('todesgriff'))h.cores.push('todesgriff');
+ h.coreXp={todesgriff:74};const xp=h.xp;g.profLessonReward('nekro');A.ok(h.xp>xp);
+ h.coreXp={todesgriff:75};g.profLessonReward('nekro');A.equal(s.spellcraft.personal['lesson-003'].family,'infection');
+});
+
+test('decision 76: Späherauge in Erkenntnis after Jägermal II, Waffenschöpfung in Beschwörung, Ätherische Hand only at Mutter Wispel after Kraftstoß III and Kraftzug III',()=>{
+ const g=game(),s=g.S(),h=g.H();A.deepEqual([...g.PROF_SCHOOLS.beschw[2]],['rattenschwarm','010','G-026']);if(!h.cores.includes('rattenschwarm'))h.cores.push('rattenschwarm');
+ g.profLessonReward('beschw');A.equal(s.spellcraft.personal['lesson-010'].family,'construct');
+ for(const x of ['jaegermal'])if(!h.cores.includes(x))h.cores.push(x);s.spellcraft.personal['lesson-ERK-01']={effectId:'ERK-01',family:'analysis',rank:1};s.spellcraft.personal['lesson-ERK-02']={effectId:'ERK-02',family:'sensor',rank:1};
+ h.coreXp={};const xp=h.xp;g.profLessonReward('erk');A.ok(h.xp>xp,'Jägermal I is not enough');A.equal(s.spellcraft.personal['lesson-008'],undefined);
+ h.coreXp={jaegermal:30};g.profLessonReward('erk');A.equal(s.spellcraft.personal['lesson-008'].family,'construct');
+ A.equal(Object.values(g.PROF_SCHOOLS).some(x=>x[2].includes('006')),false,'Kraftwirken is never taught at the academy');
+ A.equal(g.PROF_SPELLCRAFT['006'].secret,true);
+ // Mutter Wispel: after the native Kraftwirken cores.
+ h.cores.push(...g.KRAFTSCHULE[2].cores.filter(x=>!h.cores.includes(x)));h.cu=10000;s.rep.Schattenhand=40;s.loc='gosse';s.min=1300;
+ h.coreXp={kraftstoss:75,kraftzug:74};s.study={kraft:3};g.kraftLesson();A.equal(s.spellcraft.personal['lesson-006'],undefined,'Kraftzug II is not enough');
+ s.flags.kraftL=0;h.coreXp={kraftstoss:75,kraftzug:75};s.study={kraft:3};g.kraftLesson();A.equal(s.spellcraft.personal['lesson-006'].family,'construct');A.ok(s.study.kraft<3,'three progress points spent');
+});
+
+test('decision 77: Wesenbeschwörung in Beschwörung after Waffenschöpfung, needs Rattenschwarm III',()=>{
+ const g=game(),s=g.S(),h=g.H();if(!h.cores.includes('rattenschwarm'))h.cores.push('rattenschwarm');s.spellcraft??={revision:0,personal:{}};s.spellcraft.personal??={};s.spellcraft.personal['lesson-010']={effectId:'010',family:'construct',rank:1};
+ h.coreXp={};const xp=h.xp;g.profLessonReward('beschw');A.ok(h.xp>xp,'Rattenschwarm I is not enough');A.equal(s.spellcraft.personal['lesson-G-026'],undefined);
+ h.coreXp={rattenschwarm:75};g.profLessonReward('beschw');A.equal(s.spellcraft.personal['lesson-G-026'].family,'summon');
 });

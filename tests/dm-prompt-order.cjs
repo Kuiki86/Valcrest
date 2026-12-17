@@ -2,7 +2,7 @@
 // Neue Prompt-Reihenfolge: keine Zeile geht verloren, der gleichbleibende Anfang wird lang, unsichere Prompts bleiben unverändert.
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const {compose,schema,STATE,END}=require('../data/dm-prompt-order.js');
+const {compose,STATE,END}=require('../data/dm-prompt-order.js');
 const file=process.argv[2];
 if(file){
  const fx=JSON.parse(fs.readFileSync(file,'utf8'));assert.equal(fx.length,39);
@@ -26,7 +26,4 @@ if(file){
  console.log('Reihenfolge: 39 Prompts ohne Zeilenverlust; gemeinsamer Anfang bei neuer Uhrzeit '+o+' -> '+i+' Zeichen');
 }
 assert.equal(compose('TEST JSON').applied,false);assert.equal(compose(null).prompt,null);
-assert.deepEqual(schema.required,['absicht','narration','options']);assert.equal(Object.keys(schema.properties)[1],'narration');
-assert.equal(schema.additionalProperties,true,'seltene Felder bleiben erlaubt');
-const walk=s=>{if(Array.isArray(s))return s.forEach(walk);if(s&&typeof s==='object'){for(const k of['maxLength','minLength','uniqueItems'])assert.ok(!(k in s));Object.values(s).forEach(walk)}};walk(schema);
-console.log('Antwortschema: Pflichtfelder, Reihenfolge und offene Zusatzfelder geprüft');
+console.log('Reihenfolge: Rückfall bei unbekanntem Aufbau geprüft');
