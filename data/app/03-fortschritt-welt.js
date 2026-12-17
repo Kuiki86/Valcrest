@@ -72,7 +72,7 @@ function spellcraftLocalDiscoveryProbe(){
 // Research workshop entry: the saved approved assignment is only a visibility
 // hint. The native host independently verifies all access and every mutation.
 function spellcraftResearchEntryAvailable(){
- return U.screen==='game'&&U.view==='spells'&&[1,2,3].includes(U.slot)&&!!S?.persist?.run_id&&
+ return U.screen==='game'&&['story','spells'].includes(U.view)&&[1,2,3].includes(U.slot)&&!!S?.persist?.run_id&&
   !S.combat&&!S.suspendedCombat&&!S.persistPending&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&
   !S.rc11Narrative?.vision&&vcWorkshopHere()&&(S.discovery===undefined||S.discovery?.runId===S.persist.run_id&&Array.isArray(S.discovery.records))&&
   ((S.discovery?.records??[]).some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1)||
@@ -122,8 +122,8 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
 let spellcraftResearchOpening=false;
 async function spellcraftOpenResearchWorkshop(){
  if(spellcraftResearchOpening||!spellcraftResearchEntryAvailable()||$('#modal').classList.contains('on'))return;
- const slot=U.slot,run=S.persist.run_id,scene=S.scene,loc=S.loc;
- const current=()=>spellcraftResearchEntryAvailable()&&U.slot===slot&&S.persist.run_id===run&&S.loc===loc&&S.scene===scene;
+ const slot=U.slot,run=S.persist.run_id,scene=S.scene,loc=S.loc,view=U.view,owner=S;
+ const current=()=>spellcraftResearchEntryAvailable()&&S===owner&&U.slot===slot&&S.persist.run_id===run&&S.loc===loc&&S.scene===scene&&U.view===view;
  spellcraftResearchOpening=true;
  try{
   const runtime=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
@@ -142,7 +142,7 @@ async function spellcraftOpenResearchWorkshop(){
    revision:()=>{if(!active())throw Error('WORKSHOP_CONTEXT');return S.persist.revision;}});
   observer=new MutationObserver(()=>{if(!active()){observer.disconnect();panel.dispose();disposed=true;}});
   observer.observe(shell,{attributes:true,attributeFilter:['class']});observer.observe(box,{childList:true});
- }catch(e){if(current())toast('Forschungswerkstatt derzeit nicht verfügbar.');}
+ }catch(e){if(current()){const code=String(e?.message||'');console.warn('Forschungswerkstatt: '+(/^[A-Z][A-Z0-9_]{2,80}$/.test(code)?code:'RUNTIME_LOAD_OR_VIEW'));const root=document.getElementById('vc-native-research-workshop');if(root&&$('#modal').classList.contains('on'))closeModal();toast('Forschungswerkstatt derzeit nicht verfügbar. Bitte erneut öffnen.');}}
  finally{spellcraftResearchOpening=false;}
 }
 const PH=hr=>hr>=6&&hr<11?0:hr>=11&&hr<17?1:hr>=17&&hr<22?2:3;

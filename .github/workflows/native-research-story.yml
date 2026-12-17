@@ -1,0 +1,73 @@
+name: Published native research workshop
+on:
+  pull_request:
+    paths:
+      - 'data/app/**'
+      - 'integration/spellcraft/**'
+      - 'integration/discovery/**'
+      - 'integration/arcane-research/**'
+      - 'tests/native-research-story-browser.cjs'
+      - '.github/workflows/native-research-story.yml'
+      - '.github/workflows/pages-release.yml'
+permissions:
+  contents: read
+jobs:
+  story:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Real published runtime and earlier main save
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d)"
+          cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img "$stage/"
+          mkdir -p "$stage/integration/squire"
+          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,book-catalog.mjs} "$stage/integration/squire/"
+          ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)" node integration/spellcraft/ports/stage-research-runtime.cjs "$stage"
+          test -s "$stage/data/spellcraft-workshop-runtime.mjs"
+          test -s "$stage/integration/arcane-research/core/index.html"
+          test ! -e "$stage/integration/discovery/host-runtime.mjs"
+          legacy="$stage/legacy"
+          mkdir -p "$legacy/data/app"
+          for name in assets audio img integration; do ln -s "$stage/$name" "$legacy/$name"; done
+          for name in index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png; do git show "bd20283418e1859e461d2579096cf7ff0b06974c:$name" > "$legacy/$name"; done
+          for name in "$stage"/data/*; do if [ "$(basename "$name")" != app ]; then ln -s "$name" "$legacy/data/$(basename "$name")"; fi; done
+          for name in "$stage"/data/app/*.js; do git show "bd20283418e1859e461d2579096cf7ff0b06974c:data/app/$(basename "$name")" > "$legacy/data/app/$(basename "$name")"; done
+          node --check "$stage/data/app/03-fortschritt-welt.js"
+          node --check "$stage/data/app/05-orte-darstellung.js"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$stage" > /tmp/research-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/native-research-story-browser.cjs
+
+  minigames:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install original browser test dependencies
+        run: |
+          python3 -m pip install --break-system-packages playwright==1.58.0
+          python3 -m playwright install --with-deps chromium webkit
+      - name: All 120 structured minigames, actual controls, two engines
+        run: |
+          set -euo pipefail
+          export ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)"
+          FULL_LAB_MATRIX=1 python3 integration/spellcraft/ports/hosted-arcane-browser.contract.py
