@@ -227,3 +227,16 @@ test('decision 73: Arkane Nullzone + Arkane Analyse from the lessons yield Gezie
  await host.execute(cmd(s,'rediscover','D-b'));
  A.equal(s.spellcraft.personal['D-b'].family,'bann');
 });
+
+test('decision 74: Arkane Nullzone + Sphärensensorik from the lessons yield Gegenzauber (reaction)',async()=>{
+ const {g,s,host,workshop}=setup();
+ s.present=[g.SUBJ.geist[1]];s.hero.cores=[];
+ s.spellcraft.personal={'lesson-004':{schemaVersion:1,source:'lesson',experimental:false,effectId:'004',name:'Arkane Nullzone',family:'nullzone',rank:1},'lesson-ERK-02':{schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-02',name:'Sphärensensorik',family:'sensor',rank:1}};
+ await host.execute(cmd(s,'create','D-g',{draft:{kind:'fusion',title:'Gegenwort',intent:'Einen Zauber im Entstehen brechen.'}}));
+ await answerAll(s,host,'D-g',{primarySchoolId:'school:bann',coreRoles:'cores:004.ERK-02'});
+ await host.execute(cmd(s,'classify','D-g'));await host.execute(cmd(s,'startResearch','D-g'));
+ await researchAll(s,workshop,'D-g');await host.execute(cmd(s,'researchComplete','D-g'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('pair:004:ERK-02').name});
+ await host.execute(cmd(s,'rediscover','D-g'));
+ A.equal(s.spellcraft.personal['D-g'].family,'reaction');
+});
