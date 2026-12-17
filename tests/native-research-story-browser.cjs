@@ -191,6 +191,24 @@ async function verifyPaidAlchemy(page){
  console.log('PASS paid ALC-004: actual UI, reservation, reload, failure, fresh attempt, success, next lesson');
 }
 
+// Audit every approved recipe against actual native material and acquisition
+// registries. No inventory injection or production changes in this audit.
+async function verifyResearchMaterials(page){
+ const recipes=require('../integration/spellcraft/ports/approved-practical-recipes.json').recipes;
+ const keys=[...new Set(recipes.flatMap(r=>Object.keys(r.recipe.materials)))].sort();
+ const audit=await page.evaluate(keys=>keys.map(k=>({key:k,
+  registered:Object.hasOwn(MATS,k),name:MATS[k]??null,price:MATPRICE(k),
+  shops:Object.entries(DIST).filter(([,d])=>(SHOPMATS[d.shop]??[]).includes(k)).map(([id])=>id),
+  gather:Object.entries(GATHER).filter(([,pool])=>pool.includes(k)).map(([id])=>id)})),keys);
+ A.equal(recipes.length,37);
+ for(const row of audit){
+  A.ok(row.registered&&row.name,'unknown research material '+row.key);
+  A.ok(row.shops.length||row.gather.length,'no native acquisition route '+row.key);
+  if(row.shops.length)A.ok(Number.isFinite(row.price)&&row.price>0,'invalid material price '+row.key);
+ }
+ console.log('PASS research materials registry and acquisition routes: '+JSON.stringify(audit));
+}
+
 (async()=>{
  for(const [engine,profile,viewport] of [[chromium,{}, {width:1280,height:900}],[webkit,devices['iPad Pro 11'],{width:834,height:1194}],[webkit,devices['iPad Pro 11'],{width:1194,height:834}]]){
   const b=await engine.launch({headless:true});
@@ -276,6 +294,7 @@ async function verifyPaidAlchemy(page){
    A.equal(await next.locator(card).count(),0);
    await page.evaluate(()=>{closeModal();S.present=[];render()});
    A.equal(await page.locator(entry).count(),0,'no mentor, no free-study access');
+   await verifyResearchMaterials(page);
    await verifyDisciplineEntrances(page);
    await verifyPaidAlchemy(page);
    // Stop at the next paid checkpoint in each discipline; no prerequisite bypass.
