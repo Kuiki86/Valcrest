@@ -1033,7 +1033,23 @@ function manuscriptChapterHtml(c){
    Coordinates are fractions of the uncropped spread; new skins can supply their own
    aspect ratio and equal-sized safe text rectangles. */
 const VC_FOLIO_SKINS=Object.freeze({
- parchment:Object.freeze({image:'assets/ui_v2/books/folio-parchment.webp',aspect:2,left:.135,right:.55,top:.14,width:.315,height:.635,fade:.94})
+ "parchment":Object.freeze({image:"assets/ui_v2/books/folio-parchment.webp",aspect:2,left:0.135,right:0.55,top:0.14,width:0.315,height:0.635,fade:.94}),
+ "folio-01":Object.freeze({image:"assets/ui_v2/books/folio-01.webp",aspect:1.5,left:0.15,right:0.57,top:0.185,width:0.28,height:0.61,fade:.94}),
+ "folio-02":Object.freeze({image:"assets/ui_v2/books/folio-02.webp",aspect:1.5,left:0.14,right:0.565,top:0.185,width:0.295,height:0.61,fade:.94}),
+ "folio-03":Object.freeze({image:"assets/ui_v2/books/folio-03.webp",aspect:1.5,left:0.165,right:0.57,top:0.22,width:0.265,height:0.54,fade:.94}),
+ "folio-04":Object.freeze({image:"assets/ui_v2/books/folio-04.webp",aspect:1.5,left:0.15,right:0.57,top:0.185,width:0.28,height:0.61,fade:.94}),
+ "folio-05":Object.freeze({image:"assets/ui_v2/books/folio-05.webp",aspect:1.5,left:0.17,right:0.575,top:0.205,width:0.255,height:0.56,fade:.94}),
+ "folio-06":Object.freeze({image:"assets/ui_v2/books/folio-06.webp",aspect:1.5,left:0.155,right:0.565,top:0.195,width:0.275,height:0.58,fade:.94}),
+ "folio-07":Object.freeze({image:"assets/ui_v2/books/folio-07.webp",aspect:1.5,left:0.165,right:0.58,top:0.205,width:0.255,height:0.56,fade:.94}),
+ "folio-08":Object.freeze({image:"assets/ui_v2/books/folio-08.webp",aspect:1.5,left:0.165,right:0.575,top:0.195,width:0.26,height:0.59,fade:.94}),
+ "folio-09":Object.freeze({image:"assets/ui_v2/books/folio-09.webp",aspect:1.5,left:0.16,right:0.57,top:0.225,width:0.27,height:0.52,fade:.94}),
+ "folio-10":Object.freeze({image:"assets/ui_v2/books/folio-10.webp",aspect:1.5,left:0.175,right:0.575,top:0.205,width:0.25,height:0.56,fade:.94}),
+ "folio-11":Object.freeze({image:"assets/ui_v2/books/folio-11.webp",aspect:1.5,left:0.175,right:0.575,top:0.205,width:0.25,height:0.58,fade:.94}),
+ "folio-12":Object.freeze({image:"assets/ui_v2/books/folio-12.webp",aspect:1.5,left:0.195,right:0.57,top:0.24,width:0.24,height:0.49,fade:.94}),
+ "folio-13":Object.freeze({image:"assets/ui_v2/books/folio-13.webp",aspect:1.5,left:0.185,right:0.585,top:0.225,width:0.235,height:0.53,fade:.94}),
+ "folio-14":Object.freeze({image:"assets/ui_v2/books/folio-14.webp",aspect:1.5,left:0.185,right:0.575,top:0.225,width:0.24,height:0.54,fade:.94}),
+ "folio-15":Object.freeze({image:"assets/ui_v2/books/folio-15.webp",aspect:1.5,left:0.185,right:0.575,top:0.235,width:0.24,height:0.51,fade:.94}),
+ "folio-16":Object.freeze({image:"assets/ui_v2/books/folio-16.webp",aspect:1.5,left:0.175,right:0.585,top:0.225,width:0.245,height:0.54,fade:.94})
 });
 const VC_FOLIO_BOOK_SKIN=Object.freeze({'draft-liber-duodecim':'parchment'});
 let vcFolioCleanup=null;

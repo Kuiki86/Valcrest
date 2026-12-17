@@ -1,6 +1,11 @@
 'use strict';
 const A=require('node:assert/strict');
 const fs=require('node:fs');
+const crypto=require('node:crypto');
+const assetDir='assets/ui_v2/books/';
+const assetRows=fs.readFileSync(assetDir+'SHA256SUMS.txt','utf8').trim().split('\n').map(l=>l.trim().split(/\s+/));
+A.equal(assetRows.length,17);
+for(const [hash,name] of assetRows){A.match(name,/^folio-(?:parchment|0[1-9]|1[0-6])\.webp$/);A.equal(crypto.createHash('sha256').update(fs.readFileSync(assetDir+name)).digest('hex'),hash,name)}
 const {chromium,webkit,devices}=require('playwright');
 const source=JSON.parse(fs.readFileSync('data/books/liber-duodecim/manifest.json','utf8'));
 const texts=source.chapters.map(c=>fs.readFileSync('data/books/liber-duodecim/'+c.path,'utf8'));
@@ -54,7 +59,22 @@ async function play(page,profile){
  A.ok(design.viewportFit&&design.fieldFit&&design.font>=14);
  A.match(design.background,/folio-parchment\.webp/);
  if(design.mode==='single'){A.equal(design.visibleRight,false);A.match(design.mask,/linear-gradient/)}else{A.equal(design.visibleRight,true);A.ok(!design.mask||design.mask==='none')}
- A.ok(await page.evaluate(async()=>{const img=new Image();img.src='assets/ui_v2/books/folio-parchment.webp';try{await img.decode();return img.naturalWidth>0}catch(_){return false}}),'actual book image decodes');
+ const skins=await page.evaluate(async()=>{
+  const results=[];
+  for(const [id,s] of Object.entries(VC_FOLIO_SKINS)){
+   const img=new Image();img.src=s.image;await img.decode();
+   results.push({id,path:s.image,w:img.naturalWidth,h:img.naturalHeight,aspect:s.aspect,
+    safe:s.left>0&&s.left+s.width<=.5&&s.right>=.5&&s.right+s.width<=1&&s.top>0&&s.top+s.height<1&&2*(s.left+s.width)<s.fade});
+  }
+  return results;
+ });
+ A.equal(skins.length,17);
+ A.deepEqual(skins.map(s=>s.path).sort(),assetRows.map(([,name])=>assetDir+name).sort());
+ for(const s of skins){
+  A.equal(s.w,s.id==='parchment'?1774:1536,s.id+' width');A.equal(s.h,s.id==='parchment'?887:1024,s.id+' height');
+  A.equal(s.w/s.h,s.aspect,s.id+' aspect');A.ok(s.safe,s.id+' text fields');
+ }
+ console.log('PASS 17 full-resolution folio assets, exact checksums, image decode and safe field bounds');
  const tag=page.viewportSize().width+'x'+page.viewportSize().height;
  fs.mkdirSync('book-visuals',{recursive:true});
  await stage.screenshot({path:'book-visuals/'+tag+'-cover.png'});
