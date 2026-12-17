@@ -60,6 +60,102 @@
     "promptSha256": "d1a2e27cb70462692c119cabdc266ca59ca7f7b21f58b6e1c8219aa60c58ac04"
   },
   {
+    "id": "c0eec35a3cb1441b-1",
+    "scenario": "novize-explore",
+    "variant": "baseline",
+    "promptSha256": "0ca5526852971f2ec83e1e7220526c6f917a731514b1831c39ca08d0501f198e"
+  },
+  {
+    "id": "c0eec35a3cb1441b-2",
+    "scenario": "novize-explore",
+    "variant": "candidate",
+    "promptSha256": "b4c69f2e4f2a2249ffefc60a62a586f279a61d9e1afe7ea6140731ad166ad6ca"
+  },
+  {
+    "id": "dd7d63e12cff4f47-1",
+    "scenario": "novize-trade",
+    "variant": "candidate",
+    "promptSha256": "b3826dea437e3ae1a4c085a2f6776e9aad8450b59bce69fba284b22a88fff89d"
+  },
+  {
+    "id": "dd7d63e12cff4f47-2",
+    "scenario": "novize-trade",
+    "variant": "baseline",
+    "promptSha256": "f97083b5155dcb064c726a21bbe044fa5019e72fdd2fbb0b9dcefa34c0a9c3bb"
+  },
+  {
+    "id": "1f5a6fd1330cff6a-1",
+    "scenario": "novize-dialogue",
+    "variant": "candidate",
+    "promptSha256": "9b03b23f36c0f27f4af57e245a828d3a427d8ad719b0a74100f7c4ca5c562930"
+  },
+  {
+    "id": "1f5a6fd1330cff6a-2",
+    "scenario": "novize-dialogue",
+    "variant": "baseline",
+    "promptSha256": "0948e9f33305dd0530611b25d8fbcd9cfd5ed7703001c0f16adc4cc84a532fa5"
+  },
+  {
+    "id": "5ea8345ae9a36fcc-1",
+    "scenario": "novize-work",
+    "variant": "baseline",
+    "promptSha256": "2947b932ae3c2d3bff1a48d8ad491069483233785e4f5f3e1241ccaf751d471e"
+  },
+  {
+    "id": "5ea8345ae9a36fcc-2",
+    "scenario": "novize-work",
+    "variant": "candidate",
+    "promptSha256": "df45cc0d8c4af07bfb839a5be386c7e01b8c1534c0464bd5832b61db6804ad67"
+  },
+  {
+    "id": "0fe844b5d9c73950-1",
+    "scenario": "knappe-explore",
+    "variant": "candidate",
+    "promptSha256": "1c66cb1c16b0208f721da9a7b4baa8d78536c154dd13f58639e2c7532f9d57d7"
+  },
+  {
+    "id": "0fe844b5d9c73950-2",
+    "scenario": "knappe-explore",
+    "variant": "baseline",
+    "promptSha256": "243038f61e34cb4d7c6120e4d2391778ee1fd944adeedcac78252443537768a2"
+  },
+  {
+    "id": "8c3231594bfb8634-1",
+    "scenario": "knappe-trade",
+    "variant": "baseline",
+    "promptSha256": "8f8e5037c2050ee1ae108e30efe3496787b1529732f0dc3d030288acb0e9b54d"
+  },
+  {
+    "id": "8c3231594bfb8634-2",
+    "scenario": "knappe-trade",
+    "variant": "candidate",
+    "promptSha256": "775e7400e268963abbca5d966cea92a539517f09313f6fab2a024c8a6cad6df1"
+  },
+  {
+    "id": "edfd766f68c549e4-1",
+    "scenario": "knappe-dialogue",
+    "variant": "candidate",
+    "promptSha256": "bd3f4f9b376778c59f964ef29ed14f317212cd6e644980ea1f17cebc6c268bb8"
+  },
+  {
+    "id": "edfd766f68c549e4-2",
+    "scenario": "knappe-dialogue",
+    "variant": "baseline",
+    "promptSha256": "58ba35adcdb61b27018ed5a65bc09aa477a0d65e60d4df57bf0d7a3dca20c287"
+  },
+  {
+    "id": "08fd60445a6f94fa-1",
+    "scenario": "knappe-work",
+    "variant": "baseline",
+    "promptSha256": "16adcf0552cbf25900f9e4d3cc6952bbffc9c608617ec09f37b1ce5e0a86946c"
+  },
+  {
+    "id": "08fd60445a6f94fa-2",
+    "scenario": "knappe-work",
+    "variant": "candidate",
+    "promptSha256": "5b2159f2f2e4c4142f7196546aae44737878c1b5ef1195a66e37a2f44c8afc76"
+  },
+  {
     "id": "869f01301cf5c17a-1",
     "scenario": "gosse-main-act2",
     "variant": "baseline",
@@ -154,54 +250,6 @@
     "scenario": "gosse-long-save",
     "variant": "baseline",
     "promptSha256": "2494c8bdf3acd5db338837827ba1187673435929cde2bc45beb43a1f4663eb61"
-  },
-  {
-    "id": "c0eec35a3cb1441b-1",
-    "scenario": "novize-explore",
-    "variant": "baseline",
-    "promptSha256": "0ca5526852971f2ec83e1e7220526c6f917a731514b1831c39ca08d0501f198e"
-  },
-  {
-    "id": "c0eec35a3cb1441b-2",
-    "scenario": "novize-explore",
-    "variant": "candidate",
-    "promptSha256": "b4c69f2e4f2a2249ffefc60a62a586f279a61d9e1afe7ea6140731ad166ad6ca"
-  },
-  {
-    "id": "dd7d63e12cff4f47-1",
-    "scenario": "novize-trade",
-    "variant": "candidate",
-    "promptSha256": "b3826dea437e3ae1a4c085a2f6776e9aad8450b59bce69fba284b22a88fff89d"
-  },
-  {
-    "id": "dd7d63e12cff4f47-2",
-    "scenario": "novize-trade",
-    "variant": "baseline",
-    "promptSha256": "f97083b5155dcb064c726a21bbe044fa5019e72fdd2fbb0b9dcefa34c0a9c3bb"
-  },
-  {
-    "id": "1f5a6fd1330cff6a-1",
-    "scenario": "novize-dialogue",
-    "variant": "candidate",
-    "promptSha256": "9b03b23f36c0f27f4af57e245a828d3a427d8ad719b0a74100f7c4ca5c562930"
-  },
-  {
-    "id": "1f5a6fd1330cff6a-2",
-    "scenario": "novize-dialogue",
-    "variant": "baseline",
-    "promptSha256": "0948e9f33305dd0530611b25d8fbcd9cfd5ed7703001c0f16adc4cc84a532fa5"
-  },
-  {
-    "id": "5ea8345ae9a36fcc-1",
-    "scenario": "novize-work",
-    "variant": "baseline",
-    "promptSha256": "2947b932ae3c2d3bff1a48d8ad491069483233785e4f5f3e1241ccaf751d471e"
-  },
-  {
-    "id": "5ea8345ae9a36fcc-2",
-    "scenario": "novize-work",
-    "variant": "candidate",
-    "promptSha256": "df45cc0d8c4af07bfb839a5be386c7e01b8c1534c0464bd5832b61db6804ad67"
   },
   {
     "id": "8aa579b16b12c945-1",
@@ -310,54 +358,6 @@
     "scenario": "novize-long-save",
     "variant": "candidate",
     "promptSha256": "49ca9a009252065fce0791cb145771f01f7f54a00b009852468919d2672ce40f"
-  },
-  {
-    "id": "0fe844b5d9c73950-1",
-    "scenario": "knappe-explore",
-    "variant": "candidate",
-    "promptSha256": "1c66cb1c16b0208f721da9a7b4baa8d78536c154dd13f58639e2c7532f9d57d7"
-  },
-  {
-    "id": "0fe844b5d9c73950-2",
-    "scenario": "knappe-explore",
-    "variant": "baseline",
-    "promptSha256": "243038f61e34cb4d7c6120e4d2391778ee1fd944adeedcac78252443537768a2"
-  },
-  {
-    "id": "8c3231594bfb8634-1",
-    "scenario": "knappe-trade",
-    "variant": "baseline",
-    "promptSha256": "8f8e5037c2050ee1ae108e30efe3496787b1529732f0dc3d030288acb0e9b54d"
-  },
-  {
-    "id": "8c3231594bfb8634-2",
-    "scenario": "knappe-trade",
-    "variant": "candidate",
-    "promptSha256": "775e7400e268963abbca5d966cea92a539517f09313f6fab2a024c8a6cad6df1"
-  },
-  {
-    "id": "edfd766f68c549e4-1",
-    "scenario": "knappe-dialogue",
-    "variant": "candidate",
-    "promptSha256": "bd3f4f9b376778c59f964ef29ed14f317212cd6e644980ea1f17cebc6c268bb8"
-  },
-  {
-    "id": "edfd766f68c549e4-2",
-    "scenario": "knappe-dialogue",
-    "variant": "baseline",
-    "promptSha256": "58ba35adcdb61b27018ed5a65bc09aa477a0d65e60d4df57bf0d7a3dca20c287"
-  },
-  {
-    "id": "08fd60445a6f94fa-1",
-    "scenario": "knappe-work",
-    "variant": "baseline",
-    "promptSha256": "16adcf0552cbf25900f9e4d3cc6952bbffc9c608617ec09f37b1ce5e0a86946c"
-  },
-  {
-    "id": "08fd60445a6f94fa-2",
-    "scenario": "knappe-work",
-    "variant": "candidate",
-    "promptSha256": "5b2159f2f2e4c4142f7196546aae44737878c1b5ef1195a66e37a2f44c8afc76"
   },
   {
     "id": "3d4b96627d24eefd-1",

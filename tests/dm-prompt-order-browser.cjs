@@ -1,5 +1,5 @@
 'use strict';
-// Neue Reihenfolge und festes Antwortformat im echten Spiel mit nachgestelltem Gemini: Schalter, Ablehnung des Schemas, Vergleichslauf.
+// Neue Reihenfolge im echten Spiel mit nachgestelltem Gemini: Schalter und Vergleichslauf. Ein festes Antwortschema wird nie gesendet (Gemini ließ damit Zusatzfelder weg).
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const N='Magister Odo Brask mustert dich lange über den Rand seiner Brille. „Der Runentest prüft Geduld, nicht Talent“, sagt er schließlich und schiebt dir eine Tafel aus Schiefer zu.';
@@ -20,29 +20,26 @@ const err=(s,m)=>({status:s,headers:{...cors,'content-type':'application/json'},
  };
  const prefix=(a,b)=>{let i=0;while(i<a.length&&a[i]===b[i])i++;return i};
  try{
-  // Aus: alles wie bisher. An: Schema dabei, gemeinsamer Anfang über zwei Züge deutlich länger.
+  // Aus: alles wie bisher. An: gemeinsamer Anfang über zwei Züge deutlich länger.
   const len={};
   for(const neu of [false,true]){
    const g=await open(neu,()=>ok);await g.hero();
    for(const t of ['Ich sehe mich um.','Ich gehe weiter.','Ich warte.'])assert.equal(await g.turn(t),N);
-   assert.equal(g.rq.length,3);assert.ok(g.rq.every(r=>!!r.schema===neu&&r.mime==='application/json'));
+   assert.equal(g.rq.length,3);assert.ok(g.rq.every(r=>!r.schema&&r.mime==='application/json'));
    len[neu]=prefix(g.rq[1].text,g.rq[2].text);assert.deepEqual(g.errs,[]);await g.ctx.close();
   }
   assert.ok(len.true>2*len.false&&len.true>18000,JSON.stringify(len));
-  // Schema abgelehnt (auch ohne genannten Grund): sofort ohne Schema weiter, danach gemerkt.
-  for(const m of ['The specified schema produces a constraint that has too many states for serving.','Request contains an invalid argument.']){
-   const g=await open(true,r=>r.schema?err(400,m):ok);await g.hero();assert.equal(await g.turn('Ich sehe mich um.'),N);assert.deepEqual(g.rq.map(r=>!!r.schema),[true,false]);
-   await g.turn('Ich gehe weiter.');assert.deepEqual(g.rq.map(r=>!!r.schema),[true,false,false]);await g.ctx.close();
-  }
-  // Vergleichslauf: ein Paar, Überlastung wird wiederholt, Schema nur bei einer der beiden Anfragen, Messwerte im Export.
+  // Vergleichslauf: ein Paar, Überlastung wird wiederholt, Messwerte im Export, kein Hinweis auf die Variante.
+  const alt=await browser.newPage();await alt.goto('http://127.0.0.1:8765/version.json');await alt.evaluate(()=>{localStorage.setItem('valcrest.dmNeu.benchmark.v1','alt');localStorage.setItem('valcrest.test','bleibt')});await alt.goto('http://127.0.0.1:8765/index.html');
+  assert.deepEqual(await alt.evaluate(()=>[localStorage.getItem('valcrest.dmNeu.benchmark.v1'),localStorage.getItem('valcrest.test')]),[null,'bleibt']);await alt.close();
   const g=await open(false,(r,n)=>n===1?err(503,'The model is overloaded.'):ok);
   await g.p.evaluate(()=>{modal(dmxBenchModal())});
   await g.p.locator('[data-a="dmxBenchBundled"]').click();await g.p.locator('#mbox').filter({hasText:'78/78 Anfragen geladen'}).waitFor();
   g.p.once('dialog',d=>d.accept());await g.p.locator('[data-a="dmxBenchRun"]').click();await g.p.locator('#v40BenchStatus').filter({hasText:'2/78 Antworten lokal gespeichert'}).waitFor();
-  assert.equal(g.rq.length,3);assert.equal(g.rq.slice(1).filter(r=>r.schema).length,1);
+  assert.equal(g.rq.length,3);assert.ok(g.rq.every(r=>!r.schema));
   const res=await g.p.evaluate(()=>globalThis.ValcrestBenchmarkV40.restore(localStorage).results);
-  assert.equal(res.length,2);assert.equal(res.filter(r=>r.schema===true).length,1);assert.ok(res.every(r=>r.ms>=0&&r.usage.cacheRead===4096));assert.deepEqual(g.errs,[]);
+  assert.equal(res.length,2);assert.ok(res.every(r=>Object.keys(r).sort().join()==='id,max,model,ms,provider,response,usage'));assert.ok(res.every(r=>r.ms>=0&&r.usage.cacheRead===4096));assert.deepEqual(g.errs,[]);
   if(process.env.SHOT)await g.p.screenshot({path:process.env.SHOT});
-  console.log('Neue Reihenfolge: gemeinsamer Anfang '+len.false+' -> '+len.true+' Zeichen, Schema mit Rückfall, Vergleichslauf geprüft');
+  console.log('Neue Reihenfolge: gemeinsamer Anfang '+len.false+' -> '+len.true+' Zeichen, Vergleichslauf geprüft');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

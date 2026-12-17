@@ -7,10 +7,10 @@ function parse(raw){
  if(rows.length!==78||new Set(rows.map(r=>r.id)).size!==78||rows.some(r=>!r||!/^[a-f0-9]{16}-[12]$/.test(r.id)||typeof r.prompt!=='string'||!r.prompt.trim()||r.prompt.length>100000||!['quick','default','complex'].includes(r.modelTier)))throw Error('78 gültige Testanfragen erforderlich');
  const pairs=new Map();for(const r of rows){const p=r.id.slice(0,16);pairs.set(p,(pairs.get(p)||0)+1)}
  if(pairs.size!==39||[...pairs.values()].some(n=>n!==2))throw Error('Unvollständige Testpaare');
- return rows.map(({id,prompt,modelTier,schema})=>({id,prompt,modelTier,...(schema===true?{schema:true}:{})}));
+ return rows.map(({id,prompt,modelTier})=>({id,prompt,modelTier}));
 }
-// Dauer in ms und ob das feste Schema tatsächlich galt.
-const extra=r=>({...(Number.isFinite(r.ms)&&r.ms>=0?{ms:r.ms}:{}),...(typeof r.schema==='boolean'?{schema:r.schema}:{})});
+// Dauer in ms; die Ergebnisse verraten die Variante nicht.
+const extra=r=>Number.isFinite(r.ms)&&r.ms>=0?{ms:r.ms}:{};
 async function run({tasks,provider,model,send,limit=2,max=4096,previous=[],stopped=()=>false,onProgress=()=>{}}){
  if(!Array.isArray(tasks)||tasks.length!==78||typeof provider!=='string'||!provider||typeof model!=='string'||!model||typeof send!=='function'||!Number.isInteger(limit)||limit<1||limit>78||!Number.isInteger(max)||max<256||max>4096)throw Error('Ungültige Benchmark-Konfiguration');
  const byId=new Map(tasks.map(t=>[t.id,t]));
@@ -21,7 +21,7 @@ async function run({tasks,provider,model,send,limit=2,max=4096,previous=[],stopp
   if(attempts>=limit||stopped())break;
   attempts++;
   try{
-   const r=await send(t.prompt,{model,max,requestBudget:{remaining:1},...(t.schema?{schema:true}:{})});
+   const r=await send(t.prompt,{model,max,requestBudget:{remaining:1}});
    if(!r||typeof r.text!=='string'||!r.text.trim())throw Error('Leere Antwort');
    results.push({id:t.id,provider,model,max,response:r.text,usage:r.usage||null,...extra(r)});done.add(t.id);
   }catch(e){error=String(e?.code||'request_failed').slice(0,80);break}
@@ -30,7 +30,7 @@ async function run({tasks,provider,model,send,limit=2,max=4096,previous=[],stopp
  return {results,attempts,completed:done.size,error};
 }
 // Store only the benchmark data, never provider configuration or keys.
-const storageKey='valcrest.dmNeu.benchmark.v1';
+const storageKey='valcrest.dmNeu.benchmark.v2';
 function snapshot(state){
  const tasks=parse(state.tasks.map(t=>JSON.stringify(t)).join('\n'));
  const provider=String(state.provider||''),model=String(state.model||'');
