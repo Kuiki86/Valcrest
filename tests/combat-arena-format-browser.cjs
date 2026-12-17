@@ -69,6 +69,9 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     assert.ok(idx>=0,"at least one movement field is clickable");
     await moves.nth(idx).click();
     await page.waitForFunction(h=>{const s=window.__arenaTest.state();return s&&(s.hero[0]!==h[0]||s.hero[1]!==h[1])},before,{timeout:5000}).catch(()=>{});
+    // Let the enemy turn animation after the move finish before the next combat
+    // starts; its timers would otherwise act on the new combat.
+    await page.waitForFunction("!U.busy&&!U.play",null,{timeout:15000});
     const after=await page.evaluate(()=>window.__arenaTest.state().hero);assert.ok(inb(after),"hero moved inside "+after)}
    if(W!==5){
     await page.waitForFunction(()=>!!window.__arenaVersionCheck);
