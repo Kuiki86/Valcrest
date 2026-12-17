@@ -236,6 +236,7 @@ async function verifyPaidAlchemy(page){
    A.equal(launched.rev,before.rev+1);A.equal(launched.minutes,before.minutes+minutes);
    A.equal(launched.mana,before.mana);A.deepEqual(launched.mats,before.mats);
    A.equal(launched.attempts.length,1);A.equal(launched.attempts[0].status,'open');
+   await frame.locator('.vc-workbench-help summary').click();
    await frame.getByRole('button',{name:'I · Denkanstoß',exact:true}).click();
    await frame.locator('#hints').filter({hasText:'Magister'}).waitFor({timeout:30000});
    await page.waitForFunction(()=>!saving&&!dirty);

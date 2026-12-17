@@ -46,6 +46,7 @@ try:
                     assert not page.locator('#seed').is_visible()
                     assert not page.locator('#practice').is_visible()
                     assert 'gebundener Versuch' in page.locator('#mode').inner_text()
+                    page.locator('.vc-workbench-help summary').click()
                     page.get_by_role('button',name='I · Denkanstoß',exact=True).click()
                     page.wait_for_function("document.getElementById('hints').textContent.includes('Lehrmeister')")
                     values=case['values']
