@@ -1049,6 +1049,7 @@ function squirePracticeRender(q){
   body+='<div class="row">'+sections.map(([id,label])=>btn('section:'+id,label,q.section===id)).join('')+'</div>';
   if(q.section==='philosophy')body+='<p class="small mute">Lesestudium der sechs philosophischen Folianten. Keine Inventargegenstände, geheimen Seiten oder Meisterschaftsfreigaben.</p>';
   if(q.section==='practice')body+='<p data-squire-progress>Vermerkte Übungen: <b>'+q.engine.ids.filter(squirePracticeKnown).length+' / '+q.engine.ids.length+'</b></p>';
+  if(q.section==='wild')body+='<div class="row">'+btn('oculus:open','Oculus Venatoris – Das Auge des Jägers')+'</div>';
   if(q.section==='church')body+='<p class="small mute">Grundwissen zur freien Lektüre. Meisterschaftslehren bleiben bis zur Freigabe ihrer Voraussetzungen gesperrt.</p>';
   body+='<p>Wähle eine Lehre der Silbernen Lanze.</p><div class="opts">'+q.lessons.filter(l=>l.section===q.section).map(l=>'<button class="opt" data-a="lz" data-v="'+esc('disciplinae:lesson:'+l.id)+'"><span><b>'+esc(l.title)+'</b><br><span class="small mute">'+esc(l.subject)+(l.section==='practice'&&squirePracticeKnown(l.id)?' · Vermerkt':'')+'</span></span></button>').join('')+'</div>';
  }else{
@@ -1091,6 +1092,8 @@ function squirePracticeAction(v){
  const q=squirePracticeSession;
  if(!q?.engine||q.owner!==S||!$('#modal').classList.contains('on')||!$('#mbox').querySelector('[data-squire-practice="active"]'))return;
  const op=v.slice('disciplinae:'.length);
+ if(op.startsWith('oculus:')){squireOculusAction(q,op);return;}
+ if($('#mbox').querySelector('[data-squire-oculus]'))return;
  if(op==='list'){q.lesson=null;q.answer=[];q.feedback='';}
  else if(op.startsWith('section:')){
   const section=op.slice(8);if(!['practice','wild','church','philosophy'].includes(section))return;q.section=section;q.lesson=null;q.answer=[];q.feedback='';
@@ -1109,4 +1112,68 @@ function squirePracticeAction(v){
   else return;
  }
  squirePracticeRender(q);
+}
+
+/* Oculus Venatoris – first graphical practice in the native Liber Disciplinae.
+ * The current practice session, not a save field, owns the round. */
+function squireOculusCurrent(q){
+ return q===squirePracticeSession&&q.owner===S&&q.slot===(U.slot||1)&&q.run===S.persist?.run_id&&q.revision===S.persist?.revision&&squirePracticeAllowed()&&$('#modal').classList.contains('on')&&!!$('#mbox').querySelector('[data-squire-oculus]');
+}
+function squireOculusStop(q){if(q.oculusTimer!=null){clearInterval(q.oculusTimer);q.oculusTimer=null;}}
+function squireOculusMenu(q){
+ squireOculusStop(q);q.oculusRound=null;
+ modal('<h2>Oculus Venatoris</h2><div data-squire-practice="active" data-squire-oculus><p>Das Auge des Jägers · Suche auf der Waldlichtung die genannten Tiere und Pflanzen. Berühre oder klicke ihre Gestalt. Nicht jeder Fund ist Teil des Auftrags.</p><p class="small mute">Freie Übung. Kein Vermerk, keine EP, keine Bestiariumsfreischaltung und keine Spielzeitkosten.</p><div class="row">'+squirePracticeButton('oculus:free','Ohne Zeitlimit')+squirePracticeButton('oculus:timed','Zeitübung · 45 s')+squirePracticeButton('oculus:back','Zur Wildnislehre')+'</div><p data-oculus-load role="status"></p></div><div class="row"><button data-a="close">Schließen</button></div>');
+}
+async function squireOculusStart(q,mode){
+ if(!squireOculusCurrent(q)||q.oculusLoading)return;
+ const marker=$('#mbox').querySelector('[data-squire-oculus]');
+ q.oculusLoading=true;
+ const status=marker.querySelector('[data-oculus-load]');if(status)status.textContent='Waldlichtung wird vorbereitet …';
+ try{
+  const mod=q.oculusModule||await import(new URL('integration/squire/oculus-venatoris.mjs',document.baseURI).href);
+  await Promise.all(Object.values(mod.assets).map(src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=resolve;img.onerror=reject;img.src=new URL(src,document.baseURI).href;})));
+  if(!squireOculusCurrent(q)||!$('#mbox').contains(marker))return;
+  q.oculusModule=mod;
+  const seed=q.oculusSeed==null?(crypto.getRandomValues(new Uint32Array(1))[0]):(q.oculusSeed+1)>>>0;
+  q.oculusSeed=seed;q.oculusRound=mod.createRound(seed,mode,performance.now());q.oculusZoom=100;
+  squireOculusRender(q);
+ }catch(e){if(squireOculusCurrent(q)&&$('#mbox').contains(marker)&&status)status.textContent='Die Waldlichtung konnte nicht geladen werden. Versuche es erneut.';}
+ finally{q.oculusLoading=false;}
+}
+function squireOculusRender(q){
+ squireOculusStop(q);
+ const r=q.oculusRound,m=q.oculusModule,btn=squirePracticeButton;
+ const objects=r.objects.map(o=>'<button class="squire-oculus-object" data-a="lz" data-v="disciplinae:oculus:find:'+o.id+'" data-oculus-object="'+o.id+'" aria-label="'+esc(m.motifs[o.type].name)+'" style="left:'+(o.x/720*100)+'%;top:'+(o.y/480*100)+'%">'+m.sprite(o.type)+'</button>').join('');
+ const targets=r.targets.map(id=>'<li data-oculus-target="'+id+'"><b>'+esc(m.motifs[id].name)+'</b></li>').join('');
+ const hints=r.targets.map(id=>'<li><b>'+esc(m.motifs[id].name)+':</b> '+esc(m.motifs[id].clue)+'</li>').join('');
+ modal('<h2>Oculus Venatoris</h2>'+"<style>\n.squire-oculus-scroll{overflow:auto;max-height:54vh;border:1px solid #9c936d;border-radius:6px;touch-action:pan-x pan-y;overscroll-behavior:contain}\n.squire-oculus-scene{position:relative;width:100%;min-width:440px;aspect-ratio:3/2;isolation:isolate;background:#738060}\n.squire-oculus-scene>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.squire-oculus-scene button.squire-oculus-object{position:absolute;width:15%;height:20%;min-width:0;min-height:0;margin:0;padding:0!important;transform:translate(-50%,-50%)!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;touch-action:manipulation;z-index:1}\n.squire-oculus-object img,.squire-oculus-object svg{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}\n.squire-oculus-object:focus-visible{outline:2px solid #ffe6a4!important;outline-offset:0}\n.squire-oculus-object[data-found=\"true\"]{outline:2px solid #e8c777!important;border-radius:50%!important;opacity:.65!important}\n.squire-oculus-targets{display:flex;flex-wrap:wrap;gap:.35rem .7rem;list-style:none;padding:0}\n.squire-oculus-targets [data-found=\"true\"]{text-decoration:line-through;color:#b8d5a5}\n</style>"+'<div data-squire-practice="active" data-squire-oculus><p class="small">Waldlichtung · '+(r.mode==='timed'?'Zeitübung':'Freie Suche')+' · ohne Spielbelohnungen</p><p class="small" data-oculus-time></p><ul class="squire-oculus-targets">'+targets+'</ul><div class="row">'+btn('oculus:zoom:100','Übersicht')+btn('oculus:zoom:150','Vergrößern')+'</div><div class="squire-oculus-scroll"><div class="squire-oculus-scene">'+m.woodland+objects+'</div></div><p data-oculus-count></p><p role="status" aria-live="polite" data-oculus-status></p><details><summary>Merkmale der gesuchten Funde</summary><ul>'+hints+'</ul></details><div class="row">'+btn('oculus:menu','Neue Suche')+btn('oculus:back','Zur Wildnislehre')+'</div></div><div class="row"><button data-a="close">Schließen</button></div>');
+ // Start clock only after the actual scene is installed, not during loading.
+ if(r.deadline!==null)r.deadline=performance.now()+m.TIME_MS;
+ squireOculusUpdate(q);
+ q.oculusTimer=setInterval(()=>{if(!squireOculusCurrent(q)||q.oculusRound!==r){squireOculusStop(q);return;}squireOculusUpdate(q);if(r.status!=='active')squireOculusStop(q);},200);
+}
+function squireOculusUpdate(q){
+ if(!squireOculusCurrent(q)||!q.oculusRound)return;
+ const r=q.oculusRound,m=q.oculusModule,root=$('#mbox').querySelector('[data-squire-oculus]');
+ m.tick(r,performance.now());const left=m.remaining(r,performance.now());
+ const put=(sel,value)=>{const el=root.querySelector(sel);if(el&&el.textContent!==value)el.textContent=value;};
+ put('[data-oculus-time]',left===null?'Ohne Zeitlimit':'Verbleibende Zeit: '+left+' s');
+ put('[data-oculus-count]','Gefunden: '+r.found.length+' / '+r.targets.length+' · Fehlversuche: '+r.misses);
+ put('[data-oculus-status]',r.message);
+ root.setAttribute('data-oculus-result',r.status);
+ for(const o of r.objects){const el=root.querySelector('[data-oculus-object="'+o.id+'"]');if(!el)continue;const found=r.found.includes(o.type);el.dataset.found=String(found);el.disabled=found||r.status!=='active';}
+ for(const id of r.targets){const el=root.querySelector('[data-oculus-target="'+id+'"]');if(el)el.dataset.found=String(r.found.includes(id));}
+}
+function squireOculusAction(q,op){
+ if(op==='oculus:open'){
+  if(q.section!=='wild'||q.lesson||!q.engine.ids.length)return;
+  squireOculusMenu(q);return;
+ }
+ if(!squireOculusCurrent(q))return;
+ if(op==='oculus:back'){squireOculusStop(q);q.oculusRound=null;q.section='wild';q.lesson=null;squirePracticeRender(q);return;}
+ if(op==='oculus:menu'){squireOculusMenu(q);return;}
+ if(op==='oculus:free'||op==='oculus:timed'){void squireOculusStart(q,op.slice(7));return;}
+ const r=q.oculusRound;if(!r)return;
+ if(op.startsWith('oculus:find:')){q.oculusModule.select(r,op.slice(12),performance.now());squireOculusUpdate(q);if(r.status!=='active')squireOculusStop(q);return;}
+ if(op==='oculus:zoom:100'||op==='oculus:zoom:150'){const scene=$('#mbox').querySelector('.squire-oculus-scene');if(scene){q.oculusZoom=Number(op.slice(12));scene.style.width=q.oculusZoom+'%';}}
 }
