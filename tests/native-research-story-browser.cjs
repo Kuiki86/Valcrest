@@ -127,6 +127,70 @@ async function verifyDisciplineEntrances(page){
  console.log('PASS all eight native discipline entrances + all three scalar trials, 27 completed tasks, no synthetic grants');
 }
 
+// P1c: actual first paid lesson; inventory fixture only, no research grants.
+// Decision 54, ALC-004: one herb, zero mana, 100% loss on failure.
+async function verifyPaidAlchemy(page){
+ const id='ALC-004',selector='[data-research-task="ALC-004"][data-research-mode="study"]';
+ await page.evaluate(async()=>{closeModal();S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[SUBJ.bann[1]];
+  H().mats.kraeuter=Math.max(H().mats.kraeuter??0,2);render();save();await flush()});
+ await page.waitForFunction(()=>!saving&&!dirty);
+ const before=await nativeProgress(page,id);A.equal(before.award,null);A.equal(before.attempts.length,0);
+ const frame=page.frameLocator('#vc-native-research-workshop iframe');
+ async function launch(panel){
+  const row=panel.locator(selector);await row.waitFor({timeout:30000});
+  const quote=await row.textContent();A.match(quote,/0 Mana/);A.match(quote,/1 × /);A.match(quote,/Verlust bei Fehlschlag: 100 %/);
+  const minutes=Number(quote.match(/(\d+) Minuten Spielzeit/)[1]),base=Number(quote.match(/Basis-Forschungs-XP beim ersten Erfolg: (\d+)/)[1]);
+  const prior=await nativeProgress(page,id);
+  await row.getByRole('button',{name:'Aufgabe öffnen',exact:true}).click();
+  await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
+  await page.waitForFunction(()=>!saving&&!dirty);
+  const started=await nativeProgress(page,id),a=started.attempts.find(t=>t.status==='open');
+  A.ok(a);A.equal(started.minutes,prior.minutes+minutes);A.equal(started.mana,prior.mana);
+  A.equal(started.mats.kraeuter,prior.mats.kraeuter-1);
+  A.equal(a.resourceReservation.status,'reserved');A.deepEqual(a.resourceReservation.recipe,{mana:0,materials:{kraeuter:1}});
+  return {a,started,base,minutes};
+ }
+ async function answer(a,correct){
+  const lab=page.frames().find(f=>f.url().includes('/integration/arcane-research/core/index.html'));A.ok(lab);
+  await lab.waitForFunction(id=>typeof p!=='undefined'&&p.taskId===id,id);
+  A.equal(await lab.evaluate(()=>p.seed),a.seed);
+  const values=await lab.evaluate(({controls,correct})=>{
+   const good=M.solve(p)[0];let chosen=good;
+   if(!correct){chosen=null;for(const c of controls)for(const v of c.values){const candidate={...good,[c.key]:v},r=M.check(p,candidate);if(!chosen&&r.valid!==false&&!r.ok)chosen=candidate;}}
+   return chosen&&controls.map(c=>String(chosen[c.key]));
+  },{controls:a.structured.controls,correct});
+  A.ok(values);A.equal(await frame.locator('#controls select').count(),values.length);
+  for(let i=0;i<values.length;i++)await frame.locator('#controls select').nth(i).selectOption(values[i]);
+  await frame.locator('#submit').click();
+  await frame.locator('#notice').filter({hasText:correct?'Forschungsprüfung bestätigt.':'Prüfung nicht bestanden.'}).waitFor({timeout:30000});
+  await page.waitForFunction(()=>!saving&&!dirty);
+ }
+ let panel=await open(page);const first=await launch(panel);
+ await page.reload();await resume(page);A.deepEqual(await nativeProgress(page,id),first.started);
+ panel=await open(page);await panel.locator(selector).getByRole('button',{name:'Versuch fortsetzen',exact:true}).click();
+ await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
+ A.deepEqual(await nativeProgress(page,id),first.started,'paid resume does not reserve twice');
+ await answer(first.a,false);
+ const failed=await nativeProgress(page,id),closed=failed.attempts.find(a=>a.attemptId===first.a.attemptId);
+ A.equal(failed.award,null);A.equal(failed.minutes,first.started.minutes);A.deepEqual(failed.mats,first.started.mats);
+ A.equal(closed.resourceReservation.status,'settled');A.equal(closed.resourceReservation.settlement.outcome,'failure');
+ A.deepEqual(closed.resourceReservation.settlement.consumed,{mana:0,materials:{kraeuter:1}});
+ A.equal(failed.attempts.filter(a=>a.status==='open').length,0);
+ await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
+ const second=await launch(panel);A.notEqual(second.a.attemptId,first.a.attemptId);
+ await answer(second.a,true);
+ const done=await nativeProgress(page,id),completed=done.attempts.find(a=>a.attemptId===second.a.attemptId);
+ A.equal(completed.status,'completed');A.equal(completed.resourceReservation.settlement.outcome,'success');
+ A.equal(done.award.xpHundredths,second.base*120);A.equal(done.mats.kraeuter,before.mats.kraeuter-2);
+ A.equal(done.minutes,before.minutes+first.minutes+second.minutes);
+ for(const k of ['heroXP','level','cores','coreXp','personal','spells','discovery','mana'])A.deepEqual(done[k],before[k],k);
+ await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
+ await panel.locator('[data-research-task="ALC-005"][data-research-mode="study"]').waitFor({timeout:30000});
+ A.equal(await panel.locator(selector).count(),0);
+ await page.reload();await resume(page);A.deepEqual(await nativeProgress(page,id),done);
+ console.log('PASS paid ALC-004: actual UI, reservation, reload, failure, fresh attempt, success, next lesson');
+}
+
 (async()=>{
  for(const [engine,profile,viewport] of [[chromium,{}, {width:1280,height:900}],[webkit,devices['iPad Pro 11'],{width:834,height:1194}],[webkit,devices['iPad Pro 11'],{width:1194,height:834}]]){
   const b=await engine.launch({headless:true});
@@ -213,6 +277,7 @@ async function verifyDisciplineEntrances(page){
    await page.evaluate(()=>{closeModal();S.present=[];render()});
    A.equal(await page.locator(entry).count(),0,'no mentor, no free-study access');
    await verifyDisciplineEntrances(page);
+   await verifyPaidAlchemy(page);
    A.deepEqual(errors,[]);A.deepEqual(failed,[]);
    console.log('PASS published native story free study: '+engine.name()+' '+viewport.width+'x'+viewport.height+'; time '+minutes+' minutes, research XP '+done.award.xpHundredths/100+'; resume, help, completed and saved');
    await ctx.close();
