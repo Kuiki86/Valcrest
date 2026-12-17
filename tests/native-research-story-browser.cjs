@@ -219,6 +219,9 @@ async function verifyPaidLevelTwo(page){
   const q=rules.practicalRequirement(id),recipe=q.recipe,selector='[data-research-task="'+id+'"][data-research-mode="study"]';
   await page.evaluate(async({mentor,recipe})=>{closeModal();S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[SUBJ[mentor][1]];
    for(const [k,n] of Object.entries(recipe.materials)){if(!Object.hasOwn(MATS,k))throw Error('unknown fixture material '+k);H().mats[k]=Math.max(H().mats[k]??0,2*n)}
+   // Use a legally higher-level ordinary test hero for paid benches; the
+   // level-one rogue has only three mana. No research awards are seeded.
+   if(maxMana()<recipe.mana)H().level+=recipe.mana-maxMana();
    H().mana=maxMana();if(H().mana<recipe.mana)throw Error('insufficient fixture mana for one attempt');
    render();save();await flush()}, {mentor,recipe});
   await page.waitForFunction(()=>!saving&&!dirty);
