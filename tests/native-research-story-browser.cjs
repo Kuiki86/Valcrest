@@ -1,6 +1,6 @@
 'use strict';
 // Test the actual Pages staged runtime. Only the starting scene and mentor
-// are seeded in a regular novice save, not an assignment, solver or host.
+// are seeded in a regular non-admin save, not an assignment, solver or host.
 const A=require('node:assert/strict');
 const {chromium,webkit,devices}=require('playwright');
 const root='http://127.0.0.1:8765/';
@@ -11,7 +11,9 @@ async function seed(page){
  await page.locator('[data-a="create"][data-n="1"]').click();
  await page.evaluate(async()=>{
   dm=()=>{};tutOpen=()=>{};
-  newGame({name:'Werkstatt-Novize',gender:'m',origin:'novize',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
+  // The canonical decision-57 fixture uses a non-novice character, so the
+  // mandatory novice house selection cannot interrupt the workshop scene.
+  newGame({name:'Werkstatt-Schueler',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
   closeModal();S.loc='arkanum';S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[SUBJ.bann[1]];
   S.min=720;S.pending=null;S.talk=null;U.view='story';H().mana=maxMana();
   // A genuinely arrived character has a completed narrative scene. Without
@@ -24,9 +26,10 @@ async function seed(page){
 async function resume(page){await page.locator('[data-a="continue"][data-n="1"]').first().click();await page.waitForFunction(()=>U.screen==='game'&&!U.busy&&!U.play);}
 const state=page=>page.evaluate(()=>({run:S.persist.run_id,rev:S.persist.revision,minutes:S.day*1440+S.min,mana:H().mana,mats:structuredClone(H().mats),heroXP:H().xp,level:H().level,cores:structuredClone(H().cores),coreXp:structuredClone(H().coreXp??{}),personal:structuredClone(S.spellcraft?.personal??{}),spells:structuredClone(S.spells),discovery:S.discovery??null,award:S.spellcraft?.workshop?.research?.awards?.['ARC-001']??null,attempts:Object.values(S.spellcraft?.workshop?.attempts??{}).filter(x=>x.taskId==='ARC-001').map(x=>({id:x.attemptId,status:x.status,seed:x.seed,help:x.helpLevel}))}));
 async function open(page){
+ await page.waitForFunction(()=>!$('#modal').classList.contains('on')&&!U.busy&&!U.play&&spellcraftResearchEntryAvailable());
  await page.locator(entry).click();
  const panel=page.locator('#vc-native-research-workshop');
- await panel.waitFor({state:'visible',timeout:30000});
+ try{await panel.waitFor({state:'visible',timeout:30000})}catch(e){console.error('Workshop open diagnostic',await page.evaluate(()=>({gate:spellcraftResearchEntryAvailable(),paused:spellcraftReviewPaused(),formBlocked:typeof spellcraftFormBlocks==='function'&&spellcraftFormBlocks('spellcraftResearchOpen'),view:U.view,opening:spellcraftResearchOpening,modal:$('#modal').classList.contains('on'),dialog:$('#mbox').innerText.slice(0,500),toast:$('#toast').innerText,flags:S.flags,present:S.present})));throw e}
  return panel;
 }
 (async()=>{
