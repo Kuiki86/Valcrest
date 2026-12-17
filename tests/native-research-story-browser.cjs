@@ -156,7 +156,7 @@ async function verifyPaidAlchemy(page){
   A.equal(await lab.evaluate(()=>p.seed),a.seed);
   const values=await lab.evaluate(({controls,correct})=>{
    const good=M.solve(p)[0];let chosen=good;
-   if(!correct){chosen=null;for(const c of controls)for(const v of c.values){const candidate={...good,[c.key]:v},r=M.check(p,candidate);if(!chosen&&r.valid!==false&&!r.ok)chosen=candidate;}}
+   if(!correct){chosen=null;const model=modelFor(p.taskId);const candidates=model.candidates(p);chosen=candidates.find(candidate=>{const r=M.check(p,candidate);return r.valid!==false&&!r.ok;})??null;}
    return chosen&&controls.map(c=>String(chosen[c.key]));
   },{controls:a.structured.controls,correct});
   A.ok(values);A.equal(await frame.locator('#controls select').count(),values.length);
@@ -207,6 +207,85 @@ async function verifyResearchMaterials(page){
   if(row.shops.length)A.ok(Number.isFinite(row.price)&&row.price>0,'invalid material price '+row.key);
  }
  console.log('PASS research materials registry and acquisition routes: '+JSON.stringify(audit));
+}
+
+// P1e: paid level-two checkpoints. Exact approved recipes and policies,
+// ordinary non-admin inventory fixture, original UI, no seeded progress.
+async function verifyPaidLevelTwo(page){
+ const rules=require('../integration/spellcraft/ports/research-rules.js');
+ const rows=[['elementar','ELE-007'],['geist','OPT-007'],['bann','ALC-006'],['bann','ALC-007'],['bann','ALC-008'],['bann','MAT-005']];
+ // MAT-006 deliberately withheld until the author's glass/staub decision.
+ for(const [mentor,id] of rows){
+  const q=rules.practicalRequirement(id),recipe=q.recipe,selector='[data-research-task="'+id+'"][data-research-mode="study"]';
+  await page.evaluate(async({mentor,recipe})=>{closeModal();S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[SUBJ[mentor][1]];
+   for(const [k,n] of Object.entries(recipe.materials)){if(!Object.hasOwn(MATS,k))throw Error('unknown fixture material '+k);H().mats[k]=Math.max(H().mats[k]??0,2*n)}
+   // Use a legally higher-level ordinary test hero for paid benches; the
+   // level-one rogue has only three mana. No research awards are seeded.
+   if(maxMana()<recipe.mana)H().level+=recipe.mana-maxMana();
+   H().mana=maxMana();if(H().mana<recipe.mana)throw Error('insufficient fixture mana for one attempt');
+   render();save();await flush()}, {mentor,recipe});
+  await page.waitForFunction(()=>!saving&&!dirty);
+  const before=await nativeProgress(page,id);A.equal(before.award,null);A.equal(before.attempts.length,0);
+  const frame=page.frameLocator('#vc-native-research-workshop iframe');
+  let panel=await open(page);
+  async function launch(){
+   const row=panel.locator(selector);await row.waitFor({timeout:30000});
+   const quote=await row.textContent();A.ok(quote.includes(recipe.mana+' Mana'));A.ok(quote.includes('Verlust bei Fehlschlag: '+q.failurePercent+' %'));
+   A.ok(quote.includes(q.minutes+' Minuten Spielzeit'));A.ok(quote.includes('Basis-Forschungs-XP beim ersten Erfolg: '+q.baseXP));
+   const prior=await nativeProgress(page,id);
+   await row.getByRole('button',{name:'Aufgabe öffnen',exact:true}).click();
+   await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
+   await page.waitForFunction(()=>!saving&&!dirty);
+   const started=await nativeProgress(page,id),a=started.attempts.find(t=>t.status==='open');A.ok(a);
+   A.equal(started.minutes,prior.minutes+q.minutes);A.equal(started.mana,prior.mana-recipe.mana);
+   const expected=structuredClone(prior.mats);for(const [k,n] of Object.entries(recipe.materials))expected[k]-=n;
+   A.deepEqual(started.mats,expected);A.equal(a.resourceReservation.status,'reserved');A.deepEqual(a.resourceReservation.recipe,recipe);
+   return {a,started};
+  }
+  async function answer(a,correct){
+   const lab=page.frames().find(f=>f.url().includes('/integration/arcane-research/core/index.html'));A.ok(lab);
+   await lab.waitForFunction(id=>typeof p!=='undefined'&&p.taskId===id,id);A.equal(await lab.evaluate(()=>p.seed),a.seed);
+   const values=await lab.evaluate(({controls,correct})=>{
+    const good=M.solve(p)[0];let chosen=good;
+    if(!correct){chosen=null;for(const c of controls)for(const v of c.values){const candidate={...good,[c.key]:v},r=M.check(p,candidate);if(!chosen&&r.valid!==false&&!r.ok)chosen=candidate;}}
+    return chosen&&controls.flatMap(c=>c.kind==='sequence'?chosen[c.key]:[chosen[c.key]]).map(String);
+   },{controls:a.structured.controls,correct});
+   A.ok(values,'legal answer '+id);A.equal(await frame.locator('#controls select').count(),values.length);
+   for(let i=0;i<values.length;i++)await frame.locator('#controls select').nth(i).selectOption(values[i]);
+   await frame.locator('#submit').click();
+   await frame.locator('#notice').filter({hasText:correct?'Forschungsprüfung bestätigt.':'Prüfung nicht bestanden.'}).waitFor({timeout:30000});
+   await page.waitForFunction(()=>!saving&&!dirty);
+  }
+  const first=await launch();
+  await page.reload();await resume(page);A.deepEqual(await nativeProgress(page,id),first.started);
+  panel=await open(page);await panel.locator(selector).getByRole('button',{name:'Versuch fortsetzen',exact:true}).click();
+  await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
+  A.deepEqual(await nativeProgress(page,id),first.started,'resume neutral');
+  await answer(first.a,false);
+  const failed=await nativeProgress(page,id),settled=failed.attempts.find(a=>a.attemptId===first.a.attemptId);
+  const loss=rules.splitResearchResources(q.type,recipe,'failure');
+  A.equal(failed.award,null);A.equal(failed.minutes,first.started.minutes);A.equal(failed.mana,first.started.mana);
+  A.equal(settled.resourceReservation.status,'settled');A.deepEqual(settled.resourceReservation.settlement,loss);
+  const afterFailure=structuredClone(first.started.mats);for(const [k,n] of Object.entries(loss.released.materials))afterFailure[k]+=n;
+  A.deepEqual(failed.mats,afterFailure);A.equal(failed.attempts.filter(a=>a.status==='open').length,0);
+  await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
+  // Restore mana between separate paid attempts using a fixture, not an engine rule.
+  if(recipe.mana){await page.evaluate(async()=>{closeModal();H().mana=maxMana();render();save();await flush()});await page.waitForFunction(()=>!saving&&!dirty);panel=await open(page);}
+  const second=await launch();A.notEqual(first.a.attemptId,second.a.attemptId);
+  await answer(second.a,true);
+  const done=await nativeProgress(page,id),completed=done.attempts.find(a=>a.attemptId===second.a.attemptId);
+  A.equal(completed.status,'completed');A.deepEqual(completed.resourceReservation.settlement,rules.splitResearchResources(q.type,recipe,'success'));
+  A.equal(done.award.xpHundredths,q.baseXP*120);A.equal(done.minutes,before.minutes+2*q.minutes);
+  A.deepEqual(done.mats,second.started.mats);A.equal(done.mana,second.started.mana);
+  for(const k of ['heroXP','level','cores','coreXp','personal','spells','discovery'])A.deepEqual(done[k],before[k],k);
+  await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
+  const nextId=id.slice(0,4)+String(Number(id.slice(4))+1).padStart(3,'0');
+  await panel.locator('[data-research-task="'+nextId+'"][data-research-mode="study"]').waitFor({timeout:30000});A.equal(await panel.locator(selector).count(),0);
+  await page.reload();await resume(page);A.deepEqual(await nativeProgress(page,id),done);
+  console.log('PASS paid native '+id+' / '+q.type+' / failure '+q.failurePercent+'% / success / persisted');
+ }
+ // Free Electrica continuation after the paid power-supply test.
+ await verifyDisciplineEntrances(page,[['elementar','ELE-008']]);
 }
 
 (async()=>{
@@ -299,6 +378,7 @@ async function verifyResearchMaterials(page){
    await verifyPaidAlchemy(page);
    // Stop at the next paid checkpoint in each discipline; no prerequisite bypass.
    await verifyDisciplineEntrances(page,[["bann","ARC-005"],["bann","ARC-006"],["bann","ARC-007"],["bann","ARC-008"],["bann","MEC-004"],["bann","MEC-005"],["bann","MEC-006"],["bann","MEC-007"],["bann","MAT-004"],["bann","ALC-005"],["bann","THE-003"],["bann","THE-004"],["bann","THE-005"],["geist","OPT-004"],["geist","OPT-005"],["geist","OPT-006"],["natur","VIT-004"],["natur","VIT-005"],["natur","VIT-006"],["natur","VIT-007"]]);
+   await verifyPaidLevelTwo(page);
    A.deepEqual(errors,[]);A.deepEqual(failed,[]);
    console.log('PASS published native story free study: '+engine.name()+' '+viewport.width+'x'+viewport.height+'; time '+minutes+' minutes, research XP '+done.award.xpHundredths/100+'; resume, help, completed and saved');
    await ctx.close();
