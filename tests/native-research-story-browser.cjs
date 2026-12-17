@@ -219,7 +219,7 @@ async function verifyPaidLevelTwo(page){
   const q=rules.practicalRequirement(id),recipe=q.recipe,selector='[data-research-task="'+id+'"][data-research-mode="study"]';
   await page.evaluate(async({mentor,recipe})=>{closeModal();S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[SUBJ[mentor][1]];
    for(const [k,n] of Object.entries(recipe.materials)){if(!Object.hasOwn(MATS,k))throw Error('unknown fixture material '+k);H().mats[k]=Math.max(H().mats[k]??0,2*n)}
-   H().mana=maxMana();if(H().mana<2*recipe.mana)throw Error('insufficient fixture mana');
+   H().mana=maxMana();if(H().mana<recipe.mana)throw Error('insufficient fixture mana for one attempt');
    render();save();await flush()}, {mentor,recipe});
   await page.waitForFunction(()=>!saving&&!dirty);
   const before=await nativeProgress(page,id);A.equal(before.award,null);A.equal(before.attempts.length,0);
@@ -266,6 +266,8 @@ async function verifyPaidLevelTwo(page){
   const afterFailure=structuredClone(first.started.mats);for(const [k,n] of Object.entries(loss.released.materials))afterFailure[k]+=n;
   A.deepEqual(failed.mats,afterFailure);A.equal(failed.attempts.filter(a=>a.status==='open').length,0);
   await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
+  // Restore mana between separate paid attempts using a fixture, not an engine rule.
+  if(recipe.mana){await page.evaluate(async()=>{closeModal();H().mana=maxMana();render();save();await flush()});await page.waitForFunction(()=>!saving&&!dirty);panel=await open(page);}
   const second=await launch();A.notEqual(first.a.attemptId,second.a.attemptId);
   await answer(second.a,true);
   const done=await nativeProgress(page,id),completed=done.attempts.find(a=>a.attemptId===second.a.attemptId);
