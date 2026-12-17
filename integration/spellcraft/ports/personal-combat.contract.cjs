@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -535,4 +535,47 @@ test('Seuchenfluch: periodic damage at the carrier turn, spreads to touching ene
  roll(g,1);g.spellcraftPersonalCast('P');const hpA=a.hp,hpHero=hero.hp;b.x=a.x;b.y=a.y+1<5?a.y+1:a.y-1;if(!g.gFree(b.x,b.y)){b.x=a.x+1<5?a.x+1:a.x-1;b.y=a.y}
  c.round++;roll(g,1);g.enemyTurn();A.ok(a.hp<hpA,'periodic damage');A.ok(b.scPlague?.secondary,'spread to the touching enemy');A.equal(b.scPlague.remaining,Math.ceil(5/2));A.equal(hero.hp,hpHero,'the hero is never infected');
  A.equal(a.scPlague.remaining,4);for(let i=0;i<4;i++){c.round++;g.enemyTurn()}A.equal(a.scPlague,undefined);
+});
+
+// Decision 76: Konstrukte.
+const constructsE=require('../valcrest_spellcraft_work/controlled_constructs');
+function constructSetup(id,family,enemies,rank=1){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
+ s.spellcraft={revision:0,personal:{K:family==='construct'?coreEntry(id,'construct'):{...entry(id,rank,'constructFusion')}}};hero.mana=60;hero.coreXp={};for(const e of c.en){e.hp=e.max=200;e.atk=-99;e.ranged=false}c.target=c.en[0].id;return {g,c,s,hero}}
+const free=(g,c,e,d)=>{const [hx,hy]=c.g.h;for(const [x,y] of [[hx+d,hy],[hx-d,hy],[hx,hy+d],[hx,hy-d]])if(g.inG(x,y)&&g.gFree(x,y)){e.x=x;e.y=y;return true}return false};
+test('Konstrukte: engine tables; one construct at a time; the hand appears next to the hero with its HP',()=>{
+ const {g,c,hero}=constructSetup('006','construct');const K=g.window.ValcrestSpellcraftCombat.constructs;
+ for(const k of ['006','008','010'])A.deepEqual(K.cores[k].rules.map(x=>({...x})),[1,2,3,4,5].map(r=>constructsE.rules(k,r)));
+ A.equal(Object.keys(K.fusions).length,15);A.equal(K.fusions['pair:010:funke'].element,'feuer');A.equal(K.fusions['pair:004:010'].effect,'dispel');
+ A.equal(g.spellcraftPersonalCast('K'),true);A.equal(hero.mana,60-sc.inspect('006').mana);const u=c.scConstruct.units[0],[hx,hy]=c.g.h;
+ A.ok(Math.max(Math.abs(u.x-hx),Math.abs(u.y-hy))===1);A.deepEqual({hp:u.hp,max:u.max,n:c.scConstruct.remaining},{hp:15,max:15,n:4});A.match(g.gMk(u.x,u.y),/t-construct/);
+ A.equal(g.spellcraftPersonalCast('K'),false,'only one construct');A.equal(hero.mana,60-sc.inspect('006').mana);
+});
+test('Ätherische Hand: acts by itself, grips (resistance like Seuchenfluch), the held enemy does not move and is struck; escape at its turn',()=>{
+ const {g,c,hero}=constructSetup('006','construct',[{name:'Wache',level:1,tier:'normal'}]),[e]=c.en;free(g,c,e,3);
+ g.spellcraftPersonalCast('K');const dc=10+1+Math.floor((g.rc11EffectiveStat(hero,'INT')-10)/2);roll(g,1);g.spellcraftConstructAct(c);
+ const u=c.scConstruct.units[0];A.ok(Math.max(Math.abs(u.x-e.x),Math.abs(u.y-e.y))<=1,'moved to the target');A.equal(u.grip,e.id);A.equal(e.scHeld,true);
+ const pos=[e.x,e.y];A.equal(g.gMoveEnemyToward(e,6),0);A.deepEqual([e.x,e.y],pos,'held enemies do not move');
+ const hp=e.hp;g.spellcraftConstructAct(c);A.ok(e.hp<hp,'strikes the held enemy');
+ roll(g,dc-e.L);g.spellcraftHeldTurn(e);A.equal(e.scHeld,undefined,'escape at the DC');A.equal(u.grip,undefined);
+ const b={...constructSetup('006','construct',[{name:'Ork',level:1,tier:'boss'}])};adjacent(b.g,b.c,b.c.en[0]);b.g.spellcraftPersonalCast('K');roll(b.g,1);const bh=b.c.en[0].hp;b.g.spellcraftConstructAct(b.c);A.equal(b.c.en[0].scHeld,undefined,'bosses are not gripped');A.ok(b.c.en[0].hp<bh,'but struck');
+});
+test('Ätherische Hand: a failed escape costs d4-1; enemies attack the hand when it holds them; at 0 HP it vanishes',()=>{
+ const {g,c}=constructSetup('006','construct',[{name:'Wache',level:1,tier:'normal'}]),[e]=c.en;free(g,c,e,2);
+ g.spellcraftPersonalCast('K');roll(g,1);g.spellcraftConstructAct(c);A.equal(e.scHeld,true);
+ const hp=e.hp;rollSeq(g,[0,.99]);g.spellcraftHeldTurn(e);A.equal(e.scHeld,true);A.equal(hp-e.hp,3,'d4=4 costs 3');
+ e.atk=99;e.dmg=[1,4];e.db=20;c.round++;roll(g,2);g.enemyTurn();A.equal(c.scConstruct,undefined,'the hand is destroyed');A.equal(e.scHeld,undefined);
+});
+test('Späherauge reveals veils in its radius; Brennauge blinds; Klingen: element, Zeitklinge slows, Trugklingen take a hit, Wächterklinge',()=>{
+ const {g,c}=constructSetup('008','construct',[{name:'Schemen',level:1,tier:'normal'}]),[e]=c.en;free(g,c,e,2);
+ g.spellcraftPersonalCast('K');A.ok(c.en[0].scInsight?.veil,'eye sees the enemy');
+ const b=constructSetup('pair:008:heiligeslicht','constructFusion',[{name:'Wache',level:1,tier:'normal'}]);free(b.g,b.c,b.c.en[0],2);roll(b.g,1);b.g.spellcraftPersonalCast('K');A.ok(b.c.en[0].cond.blinded>0,'Brennauge blinds');
+ const f=constructSetup('pair:010:funke','constructFusion');adjacent(f.g,f.c,f.c.en[0]);f.g.spellcraftPersonalCast('K');const n0=f.c.log.length;f.g.spellcraftConstructAct(f.c);A.ok(lines(f.c,n0).some(l=>/Feuer/.test(l)),'fire blade');
+ const z=constructSetup('pair:010:zeitriss','constructFusion');adjacent(z.g,z.c,z.c.en[0]);z.g.spellcraftPersonalCast('K');z.g.spellcraftConstructAct(z.c);A.ok(z.c.en[0].cond.slowed>0,'slowed');
+ const t=constructSetup('pair:010:trugbild','constructFusion');t.g.spellcraftPersonalCast('K');A.equal(t.g.spellcraftTakeDecoy(t.c),true);A.equal(t.g.spellcraftTakeDecoy(t.c),false);
+ const w=constructSetup('pair:002:010','constructFusion');w.g.spellcraftPersonalCast('K');const we=w.c.en[0];free(w.g,w.c,we,2);const wh=we.hp;w.c.round++;w.g.enemyTurn();A.ok(we.hp<wh,'strikes the enemy stepping next to the hero');
+});
+test('Konstrukte: duration ends them; Bannklinge; inactive in a Nullzone',()=>{
+ const {g,c}=constructSetup('010','construct');adjacent(g,c,c.en[0]);g.spellcraftPersonalCast('K');for(let i=0;i<3;i++)g.spellcraftConstructTick(c);A.equal(c.scConstruct,undefined);
+ const d=constructSetup('pair:004:010','constructFusion');adjacent(d.g,d.c,d.c.en[0]);d.c.en[0].shield=8;d.g.spellcraftPersonalCast('K');roll(d.g,1);d.g.spellcraftConstructAct(d.c);A.equal(d.c.en[0].shield,0,'Bannklinge dispels the shield');
+ g.spellcraftPersonalCast('K');c.scNull={radius:1,remaining:3,rank:1};const hp=c.en[0].hp;g.spellcraftConstructAct(c);A.equal(c.en[0].hp,hp,'no action in a Nullzone');
 });
