@@ -4,11 +4,12 @@
 'use strict';
 let active=null,serial=0;
 const el=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
-const current=p=>active===p&&p.root.isConnected&&p.readAccess()!=null;
+const current=p=>{try{return active===p&&p.root.isConnected&&p.readAccess()!=null}catch{return false}};
 function dispose(){if(active){const p=active;active=null;p.session?.close();p.root.remove()}}
 function mount(target,{readAccess,readCatalog}){
  dispose();
- if(!target||typeof readAccess!=='function'||typeof readCatalog!=='function'||!readAccess())return false;
+ if(!target||typeof readAccess!=='function'||typeof readCatalog!=='function')return false;
+ try{if(!readAccess())return false}catch{return false}
  const box=el('section');box.dataset.vcTeacher='active';box.className='card';box.append(el('h3','Den Lehrmeister fragen'));
  const intro=el('p','Freie Rückfrage oder Vertiefung. Nur geprüfte Belege; keine Spielaktion, EP oder Spielzeitkosten. Fragen und ausgewählte Belege werden an deinen eingerichteten KI-Dienst gesendet.');intro.className='small mute';box.append(intro);
  const label=el('label','Deine Frage');const input=el('textarea');input.rows=3;input.maxLength=2000;input.dataset.vcTeacherInput='';input.placeholder='Warum ist klares Wasser nicht automatisch sicher?';label.append(input);box.append(label);

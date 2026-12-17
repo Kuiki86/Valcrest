@@ -148,7 +148,8 @@ async function spellcraftOpenResearchWorkshop(){
    };
    return ui.mountResearch(target,readAccess);
   };
-  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,mountStructured:spellcraftMountHostedArcane,mountTeaching,
+  const canAsk=!Object.values(S.spellcraft?.workshop?.attempts??{}).some(t=>t.status==='open');
+  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,mountStructured:spellcraftMountHostedArcane,mountTeaching:canAsk?mountTeaching:undefined,
    revision:()=>{if(!active())throw Error('WORKSHOP_CONTEXT');return S.persist.revision;}});
   observer=new MutationObserver(()=>{if(!active()){observer.disconnect();panel.dispose();disposed=true;}});
   observer.observe(shell,{attributes:true,attributeFilter:['class']});observer.observe(box,{childList:true});
