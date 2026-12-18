@@ -38,7 +38,10 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   await context.route(u=>u.pathname==="/index.html"&&!u.search.includes("vc_update"),r=>r.fulfill({status:200,contentType:"text/html; charset=utf-8",body:html}));
   const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
   await page.goto("http://127.0.0.1:8765/index.html",{waitUntil:"domcontentloaded"});
-  await page.waitForFunction(()=>typeof window.__arenaTest?.start==="function"&&!!globalThis.ValcrestArenaGeometry);
+  await page.waitForFunction(()=>typeof window.__arenaTest?.start==="function"&&!!globalThis.ValcrestArenaGeometry&&typeof U!=="undefined"&&!U.loading);
+  await page.waitForFunction(()=>!!window.__arenaVersionCheck);
+  await page.evaluate(()=>window.__arenaVersionCheck);
+  await page.waitForFunction(()=>typeof U!=="undefined"&&!U.loading&&!U.busy&&!U.play);
   // Format choice (Autorin 09.12.2026): Platz mit 3 Gegnern -> 7x7; wenige Gegner -> 5x5.
   const auto=await page.evaluate(()=>window.__arenaTest.start(null,"Großer Platz des Handels"));
   assert.equal(auto.aw,7,"Marktplatz mit 3 Gegnern: 7x7");assert.equal(auto.ah,7);
