@@ -300,7 +300,7 @@ const vcHeistHere=()=>!S.combat&&!S.heist?.on&&(vcHomeHere()||/kneipe|taverne|sc
 function spellcraftWorkshopName(loc){return String(WSN[loc]||'').replace(/\s+\([^)]*\)$/,'').trim();}
 const vcWorkshopHere=()=>{
  const place=vcPlace().normalize('NFC').trim().replace(/\s+/g,' ');
- if(S.combat||!WORKSHOP[S.loc]||!place||/verlassen|geschlossen|zerstört/.test(place)||/^(?:vor|außerhalb|neben|gegenüber|auf dem weg)\b/.test(place))return false;
+ if(S.combat||!WORKSHOP[S.loc]||!place||/verlassen|geschlossen|zerstört/.test(place)||/^(?:vor|vorplatz|außerhalb|neben|gegenüber|auf dem weg|auf der straße|in der nähe|vor der tür|vor dem eingang|hof vor|platz vor)\b/.test(place))return false;
  // A specific registered facility belongs to its actual district; generic
  // historical room descriptions remain accepted as before.
  const registered=Object.keys(WSN).find(loc=>[WSN[loc],spellcraftWorkshopName(loc)].some(name=>name.toLowerCase()===place));
