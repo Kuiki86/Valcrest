@@ -29,9 +29,9 @@
    .vc-lab-art #controls label{color:#ead7b3}
    .vc-lab-art #controls select{background:#30271e;border-color:#967950;color:#fff4da}
    .vc-lab-art .vc-rune-controls{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:4px 0}
-   .vc-lab-art .vc-rune-controls button{width:44px;min-height:44px;padding:4px;background:#32291f;border-color:#a88b58}
+   .vc-lab-art .vc-rune-controls button{flex:0 0 44px;width:44px;min-height:44px;padding:4px;background:#32291f;border-color:#a88b58}
    .vc-lab-art .vc-rune-controls img{display:block;width:30px;height:30px;object-fit:contain;pointer-events:none}
-   .vc-lab-art .vc-rune-controls output{font-variant-numeric:tabular-nums;color:#f4d69a;font-weight:600;overflow-wrap:anywhere}
+   .vc-lab-art .vc-rune-controls output{flex:1;min-width:0;text-align:center;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:#f4d69a;font-weight:600;overflow-wrap:anywhere}
    .vc-lab-art #visual .chart{border:1px solid #806c48;background:#101820}
    .vc-lab-art #submit{color:#fff1cf;background:#574124;border-color:#c3a36a}
    .vc-lab-art .vc-result-seal{width:38px;height:38px;object-fit:contain;vertical-align:middle;margin-right:6px}
@@ -52,7 +52,12 @@
    .vc-lab-art .deep-rack button[aria-pressed=true]{background:#59442a;border-color:#f1d59d}
    .vc-lab-art button,.vc-lab-art select,.vc-lab-art summary{min-height:44px}
    .vc-lab-art button{touch-action:manipulation}
-   .vc-lab-art .data-table{font-size:.875rem}
+   .vc-lab-art .data-table{font-size:.875rem;max-width:100%;overflow-wrap:anywhere}
+   .vc-lab-art #visual,.vc-lab-art #controls{width:100%;min-width:0;max-width:100%;overflow-x:auto}
+   .vc-lab-art #visual > *, .vc-lab-art #controls > *{max-width:100%;min-width:0}
+   .vc-lab-art .deep-control>*{min-width:0;max-width:100%}
+   .vc-lab-art .deep-control button,.vc-lab-art .deep-toolbar button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+   .vc-lab-art .deep-rack button,.vc-lab-art .deep-investigation{max-width:100%;overflow-wrap:anywhere}
    .vc-lab-art .vc-scene-scroll{min-width:0;max-width:100%;overflow:auto;overscroll-behavior-x:contain;border:1px solid #806c48;border-radius:8px}
    .vc-lab-art .vc-scene-scroll svg{min-width:680px;max-height:none;display:block}
    .vc-lab-art .vc-scene-note{font-size:.8rem;color:#ead7b3;margin:4px 0}
@@ -305,7 +310,7 @@
   revoke.onclick=()=>{if(active()){delete accepted[select.value];save();}};
   const style=document.createElement('style');style.textContent=`
    body{background:#181613;font:.94rem/1.45 system-ui,sans-serif}
-   main{max-width:none;padding:4px;min-width:0}
+   main{width:100%;max-width:100%;padding:4px;min-width:0;overflow-wrap:anywhere}
    section{padding:8px;margin:6px 0;min-width:0;border-color:#806c48;background:#28231d}
    .vc-admin-picker h2{margin:0 0 6px;font-size:1.2rem}
    .vc-admin-picker p{font-size:.8rem;margin:4px 0}

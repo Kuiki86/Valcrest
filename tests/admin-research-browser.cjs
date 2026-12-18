@@ -66,7 +66,7 @@ async function open(page,id){
      const lab=q.frames().find(f=>f.url().includes('/integration/arcane-research/core/index.html'));
      // Discover the actual field binding by changing the original select, then
      // select the solver's value through the same UI event. Never write a/p.
-     const evidence=await lab.evaluate(()=>{
+     const evidence=await lab.evaluate(async()=>{
       const wanted=M.solve(p)[0];
       const difference=(left,right,path=[])=>{
        if(Object.is(left,right))return null;
@@ -85,8 +85,10 @@ async function open(page,id){
        select.value=String(value??'');if(select.selectedIndex<0)throw Error('Solution not in control: '+i);
        select.dispatchEvent(new Event('change',{bubbles:true}));
       }
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
       return {ok:M.check(p,a).ok,wide:document.documentElement.scrollWidth>innerWidth+2,touches:[...document.querySelectorAll('#controls select')].every(x=>x.getBoundingClientRect().height>=44)};
      });
+     if(evidence.wide)console.error('Overflow '+task,await lab.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+2&&!el.closest('.vc-scene-scroll')&&el.getBoundingClientRect().width>0).slice(0,20).map(el=>[el.tagName,el.id,el.getAttribute('class'),el.getBoundingClientRect().right])));
      A.deepEqual(evidence,{ok:true,wide:false,touches:true},task);
      await picker.locator('#submit').click();
      A.match(await picker.locator('#notice').textContent(),/^Gut gemacht\./,task);
