@@ -372,6 +372,7 @@ function offersPanel(){const h=H(),cards=[];
  cards.push(...pzOffers(),...prologOffers(),...sqOffers(),...acadOffers(),...lzOffers(),...gasseOffers());
  cards.push(...devOffers());
  if(typeof spellcraftResearchEntryAvailable==='function'&&spellcraftResearchEntryAvailable())cards.push(`<button class="opt" data-a="spellcraftResearchOpen"><span><b>Forschungswerkstatt</b><br><span class="small mute">Unterricht und Versuche beim anwesenden Lehrmeister</span></span></button>`);
+ else if(typeof spellcraftWorkshopVisitAvailable==='function'&&spellcraftWorkshopVisitAvailable())cards.push(`<button class="opt" data-a="spellcraftWorkshopVisit"><span><b>${vcWorkshopHere()?'Nach einem Lehrmeister fragen':'Werkstatt aufsuchen'}</b><br><span class="small mute">${esc(spellcraftWorkshopName(S.loc))}</span></span></button>`);
  if(canProfLesson())cards.push(`<button class="opt" data-a="profPick"><span><b>Zusatzunterricht bei den Professoren</b><br><span class="small mute">Akademie-Ruf ab ${PROF_REP} · ${2-(S.flags.lessons||0)} Stunde(n) heute möglich</span></span></button>`);
  if(h.origin==='novize'){if(canLesson())cards.push(`<button class="opt" data-a="lessonPick"><span><b>Unterricht</b><br><span class="small mute">${2-(S.flags.lessons||0)} Stunde(n) heute möglich</span></span></button>`);else if(lessonHours()&&(S.flags.lessons||0)<2&&S.loc!=='arkanum')cards.push(`<button class="opt" data-a="go" data-d="arkanum"><span><b>Unterricht im Arkanum</b><br><span class="small mute">7 bis 17 Uhr · hingehen</span></span></button>`)}
  if(!S.combat){

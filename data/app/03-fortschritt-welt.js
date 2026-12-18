@@ -295,7 +295,31 @@ const vcHomeHere=()=>S.loc===homeLoc()&&(!vcPlace()?S.safe===true:/\b(eigene[snr
 const vcSleepPlace=()=>vcHomeHere()?'home':S.safe&&/zimmer|kammer|camp|lagerplatz|schlafstelle|schlafplatz|bett|liege|verschlag|schlafsaal/.test(vcPlace())?'provided':null;
 const canSleep=()=>!S.combat&&!S.heist?.on&&!!vcSleepPlace();
 const vcHeistHere=()=>!S.combat&&!S.heist?.on&&(vcHomeHere()||/kneipe|taverne|schankraum|wirtshaus|gasthaus|steinkrug/.test(vcPlace())&&!/vor |straße|strasse|platz|gasse/.test(vcPlace()));
-const vcWorkshopHere=()=>!S.combat&&!!WORKSHOP[S.loc]&&/zauberwerkstatt|magierwerkstatt|magielabor|arkan(?:es|e)? labor|hextech[ -]?labor|werkstatt der magier|runenaltar|weihewerkstatt|steinkreis|schattenzirkel/.test(vcPlace())&&!/verlassen|geschlossen|zerstört/.test(vcPlace());
+// The existing district workshop registry is the authority for proper place
+// names. The parenthesized school scope is UI metadata, not part of a room.
+function spellcraftWorkshopName(loc){return String(WSN[loc]||'').replace(/\s+\([^)]*\)$/,'').trim();}
+const vcWorkshopHere=()=>{
+ const place=vcPlace().normalize('NFC').trim().replace(/\s+/g,' ');
+ if(S.combat||!WORKSHOP[S.loc]||!place||/verlassen|geschlossen|zerstört/.test(place)||/^(?:vor|außerhalb|neben|gegenüber|auf dem weg)\b/.test(place))return false;
+ // A specific registered facility belongs to its actual district; generic
+ // historical room descriptions remain accepted as before.
+ const registered=Object.keys(WSN).find(loc=>[WSN[loc],spellcraftWorkshopName(loc)].some(name=>name.toLowerCase()===place));
+ if(registered)return registered===S.loc;
+ return /zauberwerkstatt|magierwerkstatt|magielabor|arkan(?:es|e)? labor|hextech[ -]?labor|werkstatt der magier|runenaltar|weihewerkstatt|steinkreis|schattenzirkel/.test(place);
+};
+// A normal narrative request, not a second travel/teaching authority. No
+// location, mentor, time, entitlement, or inventory is set by this action.
+function spellcraftWorkshopVisitAvailable(){
+ return U.screen==='game'&&U.view==='story'&&[1,2,3].includes(U.slot)&&!!S?.persist?.run_id&&!!WORKSHOP[S.loc]&&!!spellcraftWorkshopName(S.loc)&&
+  !S.combat&&!S.suspendedCombat&&!S.persistPending&&!S.pending&&!S.talk&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&!S.flags?.hauswahl&&
+  !S.heist?.on&&!S.rc11Narrative?.vision&&!spellcraftReviewPaused()&&!spellcraftResearchEntryAvailable();
+}
+function spellcraftRequestWorkshopVisit(){
+ if(!spellcraftWorkshopVisitAvailable()||!spellcraftWorldActionAllowed()||$('#modal').classList.contains('on'))return false;
+ const place=spellcraftWorkshopName(S.loc),inside=vcWorkshopHere();
+ const say=inside?'Ich frage hier nach einem verfügbaren Lehrmeister für die Forschungswerkstatt.':'Ich suche '+place+' auf und frage nach einem verfügbaren Lehrmeister.';
+ dm({kind:'free',text:say,say});return true;
+}
 /*M5A*/IT.decke={n:'Trockene Wolldecke',ab:'Dk',k:'werkzeug',sh:[[0,0],[1,0]],tags:['Decke'],v:1,pd:'Eine zusätzliche, trockene Decke für kalte Nächte. Wird nicht verbraucht.'};
 const restPlace=()=>S.loc+(S.safe?':sicher':'');
 const restOk=()=>!S.combat&&!S.heist?.on&&(!!vcSleepPlace()||S.safe||vcHeistHere());

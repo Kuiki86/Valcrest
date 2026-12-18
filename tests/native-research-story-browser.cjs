@@ -33,6 +33,33 @@ async function open(page){
  return panel;
 }
 
+// Normal player navigation offers a DM request, never a teleport or grant.
+async function verifyWorkshopVisit(page){
+ const visit='details.offers [data-a="spellcraftWorkshopVisit"]';
+ await page.evaluate(()=>{
+  closeModal();S.scene={loc:S.loc,ort:'Akademiehof'};S.present=[];
+  window.__vcVisitCalls=[];window.__vcVisitDm=dm;dm=a=>window.__vcVisitCalls.push(structuredClone(a));render();
+ });
+ const outside=await page.evaluate(()=>structuredClone(S));
+ A.equal(await page.locator(entry).count(),0);
+ await page.locator(visit).getByText('Werkstatt aufsuchen',{exact:true}).click();
+ A.deepEqual(await page.evaluate(()=>window.__vcVisitCalls),[{kind:'free',text:'Ich suche Werkstätten der Magierakademie auf und frage nach einem verfügbaren Lehrmeister.',say:'Ich suche Werkstätten der Magierakademie auf und frage nach einem verfügbaren Lehrmeister.'}]);
+ A.deepEqual(await page.evaluate(()=>structuredClone(S)),outside);
+ // Simulate the resulting narrative scene (not a live external AI call).
+ await page.evaluate(()=>{S.scene={loc:S.loc,ort:spellcraftWorkshopName(S.loc)};render()});
+ A.equal(await page.locator(entry).count(),0);
+ const inside=await page.evaluate(()=>structuredClone(S));
+ await page.locator(visit).getByText('Nach einem Lehrmeister fragen',{exact:true}).click();
+ A.match(await page.evaluate(()=>window.__vcVisitCalls[1]?.say),/Ich frage hier nach einem verfügbaren Lehrmeister/);
+ A.deepEqual(await page.evaluate(()=>structuredClone(S)),inside);
+ await page.evaluate(async()=>{
+  dm=window.__vcVisitDm;delete window.__vcVisitDm;delete window.__vcVisitCalls;
+  S.present=[SUBJ.bann[1]];render();save();await flush();
+ });
+ await page.waitForFunction(()=>!dirty&&!saving);
+ A.equal(await page.locator(visit).count(),0);A.equal(await page.locator(entry).count(),1);
+}
+
 // P1b: exercise free level-one lessons in every discipline and continue
 // Electrica through its third scalar reference trial. Each workshop scene
 // with its approved existing mentor is a test fixture, NOT evidence of a
@@ -353,6 +380,7 @@ async function verifyPaidLevelTwo(page){
    await page.waitForLoadState('networkidle');
    await ready(page,root+'index.html');await resume(page);
    await page.waitForFunction(()=>S.loc==='arkanum'&&S.scene?.ort==='Zauberwerkstatt');
+   await verifyWorkshopVisit(page);
    const before=await state(page);
    A.equal(before.discovery,null);A.equal(before.award,null);A.equal(before.attempts.length,0);
    A.equal(await page.locator(entry).count(),1);
