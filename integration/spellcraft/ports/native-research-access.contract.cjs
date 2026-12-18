@@ -11,6 +11,15 @@ assert.equal(d.schools.length,19);assert.equal(d.disciplines.length,8);assert.eq
 const before=structuredClone(s),access=projectAccess(g,context,assignment,installation);
 assert.deepEqual(access.availableTaskIds,['ELE-006']);assert.deepEqual(s,before);
 s.scene.ort='geschlossene Zauberwerkstatt';assert.deepEqual(projectAccess(g,context,assignment,installation).availableTaskIds,[]);
+// Explicit exterior scenes must not unlock an otherwise reachable mentor.
+for(const ort of ['Vorplatz der Zauberwerkstatt','In der Nähe der Zauberwerkstatt','Auf der Straße zur Zauberwerkstatt','Hof vor der Magierwerkstatt','Platz vor dem Hextech-Labor']){
+ s.scene.ort=ort;const snapshot=structuredClone(s);
+ assert.equal(g.vcWorkshopHere(),false,ort);
+ assert.deepEqual(projectAccess(g,context,assignment,installation).availableTaskIds,[],ort);
+ assert.deepEqual(s,snapshot);
+}
+s.scene.ort='Arkanes Labor';assert.equal(g.vcWorkshopHere(),true);
+assert.deepEqual(projectAccess(g,context,assignment,installation).availableTaskIds,['ELE-006']);
 s.scene.ort='Zauberwerkstatt';s.scene.loc='gosse';assert.deepEqual(projectAccess(g,context,assignment,installation).reachableMentorIds,[]);
 s.scene.loc=s.loc;s.present=[];assert.deepEqual(projectAccess(g,context,assignment,installation).availableTaskIds,[]);
 assert.throws(()=>projectAccess(g,context,{...assignment,tasks:[{...assignment.tasks[0],mentorId:'npc_mutter-wispel'}]},installation),/NATIVE_RESEARCH_TASK/);
