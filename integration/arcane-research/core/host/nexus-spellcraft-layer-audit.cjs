@@ -1,0 +1,42 @@
+'use strict';
+// A source-bound inventory of native bridge coverage, not a runtime grant check.
+// Static inspection of the original generated bundle and teacher registry;
+// no execution of generated code, no mutation or reimplementation of engines.
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'../../../..');
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const registry=require('../../../spellcraft/valcrest_spellcraft_work/registry.json');
+const install=require('../../../spellcraft/valcrest_spellcraft_work/fusion_profiles.js').install;
+const sections=['strengthening','vitality','transformation','insight','imperative','illusion','stasis','control','reaction','infection','constructs','summon'];
+function frozenObject(src,name){
+ const m=src.match(new RegExp('\\b'+name+':Object\\.freeze\\((\\{.*?\\})\\)(?:,|\\})'));
+ if(!m)throw Error('NEXUS_NATIVE_BUNDLE_SECTION:'+name);
+ return JSON.parse(m[1]);
+}
+function audit(){
+ const data=structuredClone(registry);install(data);
+ const bundle=read('data/spellcraft-combat-engines.js');
+ const teach=read('data/app/05-orte-darstellung.js');
+ const block=teach.match(/const PROF_SPELLCRAFT=\{([^\n]+)\};/);
+ if(!block)throw Error('NEXUS_NATIVE_TEACHER_REGISTRY');
+ const teacherIds=[...block[1].matchAll(/'([^']+)':\{name:/g)].map(m=>m[1]);
+ if(new Set(teacherIds).size!==teacherIds.length)throw Error('NEXUS_NATIVE_TEACHER_DUPLICATE');
+ const projected=Object.fromEntries(sections.map(k=>[k,frozenObject(bundle,k)]));
+ const projectedCoreIds=[...new Set(Object.values(projected).flatMap(x=>[...(x.core?[x.core]:[]),...Object.keys(x.cores??{})]))];
+ const quoteIds=Object.keys(frozenObject(bundle,'quotes'));
+ const initialNative=new Set(data.cores.filter(c=>c.status==='legacy').map(c=>c.id)),newCores=data.cores.filter(c=>!initialNative.has(c.id));
+ const knownIds=new Set([...initialNative,...teacherIds.filter(id=>projectedCoreIds.includes(id))]);
+ const teacherOnly=teacherIds.filter(id=>!projectedCoreIds.includes(id)),bundleOnly=projectedCoreIds.filter(id=>!teacherIds.includes(id));
+ const unknownTeacher=teacherIds.filter(id=>!newCores.some(c=>c.id===id)),unknownQuote=quoteIds.filter(id=>!data.pairs.some(p=>p.id===id));
+ const missingCoreIds=newCores.filter(c=>!knownIds.has(c.id)).map(c=>c.id);
+ const quoted=data.pairs.filter(p=>quoteIds.includes(p.id)),notQuoted=data.pairs.filter(p=>!quoteIds.includes(p.id));
+ const quotedWithMissingCoreRoleIds=quoted.filter(p=>p.cores.some(id=>!knownIds.has(id))).map(p=>p.id);
+ return {status:'SOURCE_BOUND_REVIEW_ONLY',inventory:{
+  originalNativeCores:initialNative.size,additionalCores:newCores.length,nativeTeacherAndBundleMapped:teacherIds.filter(id=>projectedCoreIds.includes(id)).length,
+  missingNativeCoreBindings:missingCoreIds.length,registeredAdditionalFusions:data.pairs.length,bundledFusionQuotes:quoteIds.length,
+  quotedWithMissingCoreRole:quotedWithMissingCoreRoleIds.length,quotedWithAllCoreRolesMapped:quoted.length-quotedWithMissingCoreRoleIds.length,notQuoted:notQuoted.length},
+  teacherIds,projectedCoreIds,teacherOnly,bundleOnly,unknownTeacher,unknownQuote,missingCoreIds,quotedWithMissingCoreRoleIds,notQuotedIds:notQuoted.map(p=>p.id),
+  bundledFields:['shield',...sections],runtimeAvailabilityProven:false};
+}
+if(require.main===module)console.log(JSON.stringify(audit(),null,2));
+module.exports=Object.freeze({audit});

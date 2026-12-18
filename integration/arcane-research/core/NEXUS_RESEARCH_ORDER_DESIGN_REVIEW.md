@@ -226,3 +226,20 @@ Das 10-%-Ereignis bietet freiwillige Forschung; ohne Projekt keine automatische 
 3. Separater Entwurf für sichere Wissens-Discovery im bestehenden Issue-Gateway, inklusive Qualitätsnachweisen und Nutzerabnahme des Schemas.
 4. Abgenommene Profile versionieren; Native Nexus-Auswertung, Werkbänke, bestätigte Lehrnachweise und Discovery-ID atomar mit dem bestehenden Spielstand verknüpfen. Keine neue Speicherarchitektur.
 5. Native Desktop-/iPad- und Regressionstests, dann Review; keine Veröffentlichung oder Merge in diesem Schritt.
+
+
+## Abgleich mit Claudes nativen Magiefamilien (18.12.2026)
+
+Nutzerentscheidung: Die verbleibenden Familien werden nach Claudes bestehendem Verfahren in getrennten Entwurfs-PRs übernommen. Keine parallele Bearbeitung derselben Kampfdateien durch Claude. Ungeklärte native Spielregeln werden vor der Implementierung pro Familie dem Nutzer vorgelegt. Die Nexus-/Research-Arbeit leitet ihre Wirkprinzipien aus realen Engine-Regeln ab und erfindet keine zweite Kampfengine.
+
+Main-Abgleich `96e79b5f347bfe1cf9d1ca867d27bafd0c5608af` (keine Aussage über Live-Deployment). Entscheidungen 60–79 / gemergte PRs #206, #209, #211, #213, #217/#218, #222, #226, #227, #228, #235, #236, #237, #238/#240/#241 belegen Familien 1–13. Claude erzeugt `data/spellcraft-combat-engines.js` über `ports/build-combat-engines.cjs` aus Originalengines und Original-Fusionspreisen; native Regeln/Actor-State im bestehenden Kampf, Unterricht (PROF_SPELLCRAFT), persönlicher Spellcraft-/Discovery-Weg, bestehender Save, Native- und Browsertests. Die generierte Datei wird nicht separat als unabhängige Engine gepflegt.
+
+`NEXUS_COMBAT_LAYER_REVIEW.json` und `host/nexus-spellcraft-layer-audit.cjs` gleichen das wirkliche Lehrregister, die generierte Bundle-Quote-Tabelle, den ursprünglichen Kern-/Paar-Katalog und die Installation der zusätzlichen Fusionsprofile ab:
+
+- 35 native Altkernzauber; weitere 24 Grundkerne im Katalog, davon 15 im nativen Lehr- und Bundle-Register, 9 ohne diese Anbindung: 002 Wächterrune, 005 Ätherischer Impuls, 009 Arkane Siegelrune, 011 Sphärenwanderung, 015 Arkane Desintegration, 016 Arkane Rekonstruktion, G-034 Schallweben, Leichenexplosion und Tiersprache.
+- 134 zusätzliche Paare; 73 im nativen Quote-Bundle, davon 7 mit mindestens einem der neun fehlenden Kerne (Sphärenkonter, Wächterklinge, Flüsterbefehl, Imperative Wächterrune, Sphärenflüstern, Entschlüsselung, Sphärenblick). Die übrigen 66 haben beide Kernrollen im Lehr-/Bundle-Bestand; das ist **keine** Aussage, dass alle in jedem Kontext zugänglich oder vollständig ausführbar sind. Weitere 61 sind nicht im Quote-Bundle; einzeln klassifizieren, auch Welt-/Ritual-/Signal-Fusionen und offene Abhängigkeiten älterer Familien. 10 klassische Elementfusionen sind hiervon getrennt.
+- Die vorgeschlagenen Gruppen der neun Kerne sind Runen/Siegel, Raum/Projektion, Struktur/Rekonstruktion, Impuls/Schall, Leichenmagie und Tiersprache. Die Reihenfolge und der konkrete native Wirkungsumfang folgen den bereits genehmigten Originalengines, nicht einer neuen willkürlichen Nummerierung.
+
+Der Abgleich benennt für alle zehn vorgeschlagenen magischen Aspekte konkrete native Bundlefelder, Host-Funktionen und vorhandene Contract-Testbezüge bzw. fehlende Familien und Grenzen. Sphärenbindung etwa kann die vorhandene gemeinsame Konzentrationsregel für Beschwörung und Konstrukt illustrieren; sie erschafft keine neue Ressourcen- oder Bindungsmechanik. Regeneration unterscheidet Eigenregeneration der Naturbeschwörung, Heilung durch Lebenshüter und temporäre Vitalitätswerte. Bei Resonanzbindung oder materiellen Zerfall fehlen noch echte native Mechanismen. Keine neuen Aspekte oder Relationen werden automatisch aufgenommen.
+
+Nächste isolierte Familie in Vorbereitung: Ätherischer Impuls 005. Originalengine `impulse_field.js` plus `force_engine.js` und globaler Effekt-/Konzentrationsvertrag. Native Zielgruppen, Tickzeit, Resistenz, Kollisionsfolge und Aktionskosten der Rang-IV-Verstellung müssen mit dem Nutzer geklärt werden; keine stillen Spielregelentscheidungen.
