@@ -61,12 +61,17 @@ async function open(page,id){
    await teaching.locator('[data-research-task="ARC-001"]').getByRole('button',{name:'Unterricht & Übung',exact:true}).click();
    const lesson=q.frameLocator(panelId+' iframe');
    await lesson.locator('body[data-hosted-lesson="ARC-001"]').waitFor({timeout:30000});
+   const art=lesson.locator('.vc-lab-banner img');await art.waitFor({state:'visible'});
+   await A.doesNotReject(async()=>{await art.evaluate(img=>img.decode());});
+   A.equal(await art.getAttribute('src'),'visuals/lab-art/n2-background-ARC.webp');
    A.ok(await lesson.locator('#intro').isVisible());A.ok(await lesson.locator('#lecture').isVisible());
    A.match(await lesson.locator('#lecture').textContent(),/Corvin Hale/);
    await lesson.locator('#choices button').nth(1).click();A.match(await lesson.locator('#prediction-feedback').textContent(),/Richtig/);
    await lesson.getByRole('button',{name:'Zur Übung',exact:true}).click();
    A.ok(await lesson.locator('#goal').isVisible());A.ok(await lesson.locator('#visual svg.chart').first().isVisible());
-   await lesson.locator('#controls select').first().selectOption({index:1});
+   const control=lesson.locator('#controls select').first();await control.selectOption({index:0});
+   const firstValue=await control.inputValue();await lesson.locator('.vc-rune-controls button').nth(1).click();A.notEqual(await control.inputValue(),firstValue);
+   A.ok(await lesson.locator('.vc-bench-art').isVisible());
    await lesson.getByRole('button',{name:'Übung überprüfen',exact:true}).click();
    const taught=await snapshot(q);for(const k of ['run','minutes','mana','mats','xp','cores','personal','awards','attempts','discovery'])A.deepEqual(taught[k],original[k],'teaching neutral '+k);
    await lesson.getByRole('button',{name:'Zurück zur Werkstatt',exact:true}).click();

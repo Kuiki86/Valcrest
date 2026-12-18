@@ -10,6 +10,58 @@
  const integer=x=>Number.isSafeInteger(x)&&x>=0;
  const must=(v,c)=>{if(!v)throw Error(c);};
  const hide=n=>{if(n)n.style.display='none';};
+ // Original approved art; only static backgrounds and static UI parts are
+ // reused here. Reserve instrument sets are not substitutes for live models.
+ function installArt(taskId){
+  const prefix=taskId.slice(0,3),base='visuals/lab-art/';
+  const names={ARC:'Arcana',MEC:'Mechanica',ELE:'Electrica',OPT:'Optica',ALC:'Alchemica',THE:'Thermica',MAT:'Materia',VIT:'Vitalis'};
+  must(Object.hasOwn(names,prefix),'HOSTED_ART_DISCIPLINE');
+  const main=$('experiment').closest('main'),banner=document.createElement('figure');
+  banner.className='vc-lab-banner';banner.dataset.labDiscipline=prefix;
+  const room=document.createElement('img');room.src=base+'n2-background-'+prefix+'.webp';room.alt='Labor der '+names[prefix];room.width=1440;room.height=810;
+  const caption=document.createElement('figcaption');caption.textContent='Arkanum · '+names[prefix];
+  banner.append(room,caption);main.prepend(banner);
+  const style=document.createElement('style');style.textContent=`
+   .vc-lab-banner{position:relative;overflow:hidden;border:1px solid #a68a58;border-radius:8px;margin:4px 0 10px;background:#1f201e}
+   .vc-lab-banner img{display:block;width:100%;height:auto;max-height:160px;object-fit:cover;object-position:center}
+   .vc-lab-banner figcaption{position:absolute;bottom:0;left:0;right:0;padding:7px 10px;color:#f6e1b5;background:linear-gradient(transparent,#17120fec);font:600 1rem Georgia,serif}
+   body.vc-lab-art{--gold:#e7c68a;--panel:#28231d;--bg:#181613;color:#f4efe5;background:#181613}
+   .vc-lab-art #controls label{color:#ead7b3}
+   .vc-lab-art #controls select{background:#30271e;border-color:#967950;color:#fff4da}
+   .vc-lab-art .vc-rune-controls{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:4px 0}
+   .vc-lab-art .vc-rune-controls button{width:44px;min-height:44px;padding:4px;background:#32291f;border-color:#a88b58}
+   .vc-lab-art .vc-rune-controls img{display:block;width:30px;height:30px;object-fit:contain;pointer-events:none}
+   .vc-lab-art .vc-rune-controls output{font-variant-numeric:tabular-nums;color:#f4d69a;font-weight:600;overflow-wrap:anywhere}
+   .vc-lab-art #visual .chart{border:1px solid #806c48;background:#101820}
+   .vc-lab-art #submit{color:#fff1cf;background:#574124;border-color:#c3a36a}
+   .vc-lab-art .vc-result-seal{width:38px;height:38px;object-fit:contain;vertical-align:middle;margin-right:6px}
+   .vc-lab-art .vc-bench-art{display:block;max-height:96px;width:100%;object-fit:contain;pointer-events:none}
+   @media(max-width:480px){.vc-lab-banner img{max-height:118px}}
+  `;document.head.append(style);document.body.classList.add('vc-lab-art');
+  const image=(name)=>{const img=document.createElement('img');img.src=base+name+'.webp';img.alt='';img.setAttribute('aria-hidden','true');img.draggable=false;return img;};
+  const visual=$('visual'),notice=$('notice');
+  const bench=['ARC','MEC','ELE','OPT'].includes(prefix)?image('shared-'+prefix.toLowerCase()+'-bench'):null;
+  if(bench){bench.className='vc-bench-art';visual.before(bench);}
+  function enhance(){
+   for(const select of $('controls').querySelectorAll('select')){
+    if(select.multiple||select.parentElement.querySelector('.vc-rune-controls'))continue;
+    const field=select.parentElement,bar=document.createElement('div'),out=document.createElement('output');
+    bar.className='vc-rune-controls';
+    const name=field.firstChild?.textContent?.trim()||'Stellrune';
+    function move(delta){if(select.disabled||$('submit').disabled)return;const next=select.selectedIndex+delta;if(next<0||next>=select.options.length)return;select.selectedIndex=next;select.dispatchEvent(new Event('change',{bubbles:true}));}
+    const make=(delta,asset,word)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',name+' '+word);b.append(image(asset));b.onclick=()=>move(delta);return b;};
+    const left=make(-1,'ui-arrow-left','verringern'),right=make(1,'ui-arrow-right','erhöhen');
+    function sync(){out.textContent=select.selectedOptions[0]?.textContent??'—';left.disabled=select.disabled||$('submit').disabled||select.selectedIndex<=0;right.disabled=select.disabled||$('submit').disabled||select.selectedIndex>=select.options.length-1;}
+    select.addEventListener('change',sync);bar.append(left,out,right);field.append(bar);sync();
+   }
+  }
+  const obs=new MutationObserver(()=>{enhance();const text=notice.textContent;if(text.startsWith('Forschungsprüfung bestätigt.')||text.startsWith('Prüfung nicht bestanden.')){if(!notice.previousElementSibling?.classList.contains('vc-result-seal')){const seal=image(text.startsWith('Forschungsprüfung bestätigt.')?'ui-success-seal':'ui-error-seal');seal.className='vc-result-seal';notice.before(seal);}}else if(notice.previousElementSibling?.classList.contains('vc-result-seal'))notice.previousElementSibling.remove();});
+  obs.observe($('controls'),{childList:true,subtree:true});obs.observe(notice,{childList:true});
+  // Observe only replacement of control rows, not generated outputs: no
+  // recursive redraws or additional model writes.
+  enhance();
+  return ()=>{obs.disconnect();banner.remove();style.remove();bench?.remove();document.body.classList.remove('vc-lab-art');for(const n of main.querySelectorAll('.vc-rune-controls,.vc-result-seal'))n.remove();};
+ }
  function mount({launch,submitAnswer,requestHelp,newId,onClose=()=>{}}){
   const scalarKey={weigh:'slot',mirror:'slot',nodeRead:'other'}[launch?.scalar];
   const scalarTask={weigh:'MEC-001',mirror:'OPT-001',nodeRead:'ELE-006'}[launch?.scalar];
@@ -60,7 +112,7 @@
   const close=document.createElement('button');close.type='button';close.textContent='Versuch schließen';action.parentElement.append(close);
   function live(){return !closed&&current===token&&p===spec&&p.taskId===launch.taskId&&p.seed===renderSeed&&p.practice===false;}
   function update(){const busy=closed||pending||finished;action.disabled=busy;$('reset').disabled=busy;for(const [i,b] of helpButtons.entries())b.disabled=busy||i+1>level+1;}
-  function dispose(){if(closed)return;closed=true;current=null;action.onclick=null;update();close.remove();helpBar.remove();draw=originalDraw;style.remove();title.remove();extra.before(hints);extra.remove();footer.before(actions,notice);footer.remove();actions.classList.remove('vc-workbench-actions');document.body.classList.remove('vc-hosted-workbench');delete document.body.dataset.hostedScalar;onClose();}
+  function dispose(){if(closed)return;closed=true;current=null;action.onclick=null;update();close.remove();helpBar.remove();draw=originalDraw;removeArt();style.remove();title.remove();extra.before(hints);extra.remove();footer.before(actions,notice);footer.remove();actions.classList.remove('vc-workbench-actions');document.body.classList.remove('vc-hosted-workbench');delete document.body.dataset.hostedScalar;onClose();}
   async function ask(n){
    if(!live()||pending||finished||n>level+1)return;
    pending=true;update();
@@ -147,6 +199,7 @@
   let advancedOpen=false;
   draw=function(){advancedOpen=visual.querySelector('.vc-advanced-experiment')?.open??advancedOpen;originalDraw();compactVisual();const d=visual.querySelector('.vc-advanced-experiment');if(d)d.open=advancedOpen;};
   compactVisual();
+  const removeArt=installArt(launch.taskId);
   notice.textContent='Deine Antwort wird im Spiel geprüft und gespeichert.';
   close.onclick=dispose;update();
   return Object.freeze({dispose});
@@ -173,7 +226,7 @@
   const next=make('Jetzt selbst ausprobieren',()=>show(true));lecture.append(next);
   const style=document.createElement('style');style.textContent='body{background:#101820;font:.95rem/1.5 system-ui,sans-serif}main{padding:6px;max-width:none}section{padding:10px;margin:6px 0}h2{font-size:1.35rem}.lesson-nav{position:sticky;top:0;background:#101820;z-index:5;display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}.lesson-nav button{flex:1 1 42%;font-size:.85rem;min-height:44px}.lecture-line{margin:10px 0}#visual .deep-lab>p.small{display:none}';document.head.append(style);
   if(taskId==='ARC-001'){const orig=draw;draw=function(){orig();for(const n of $('visual').querySelectorAll('.deep-lab'))hide(n);};draw();}
-  show(false);document.body.dataset.hostedLesson=taskId;
+  installArt(taskId);show(false);document.body.dataset.hostedLesson=taskId;
  }
  root.ValcrestHostedArcanePresenter=Object.freeze({mount,mountLesson});
 })(globalThis);
