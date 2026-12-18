@@ -12,8 +12,8 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
  const add=(parent,tag,text)=>{const n=el(tag,text);parent.append(n);return n;};
  const message=el('p');message.setAttribute('role','status');
  const button=(parent,label,fn,disabled=false)=>{const b=add(parent,'button',label);b.type='button';b.disabled=busy||disabled;b.addEventListener('click',fn);return b;};
- const options=(parent,label,items)=>{const wrap=add(parent,'label',label+' '),s=add(wrap,'select');for(const x of items){const o=add(s,'option',x.label);o.value=x.value;}return s;};
- const field=(parent,label,tag='input')=>{const wrap=add(parent,'label',label+' ');return add(wrap,tag);};
+ const options=(parent,label,items)=>{const wrap=add(parent,'label',label+' '),s=add(wrap,'select');s.setAttribute('aria-label',label);for(const x of items){const o=add(s,'option',x.label);o.value=x.value;}return s;};
+ const field=(parent,label,tag='input')=>{const wrap=add(parent,'label',label+' '),control=add(wrap,tag);control.setAttribute('aria-label',label);return control;};
  const announce=text=>{message.textContent=text;};
  async function refresh(){
   if(closed)return;

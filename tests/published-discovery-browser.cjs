@@ -44,9 +44,13 @@ async function resume(p){
    await panel.getByText('Neue Entdeckung',{exact:true}).click();
    await panel.getByLabel('Name',{exact:true}).fill('Runensiegel');
    await panel.getByLabel('Wirkungsidee',{exact:true}).fill('Eine Rune, die einen Durchgang versiegelt.');
-   await panel.getByLabel('Hauptschule',{exact:true}).selectOption({label:'Runenmagie'});
+   // Exact accessible name must remain independent of the school options.
+   const primary=panel.getByRole('combobox',{name:'Hauptschule',exact:true});
+   await primary.selectOption({label:'Runenmagie'});
+   const schoolId=await primary.inputValue();A.ok(schoolId);
    await panel.getByRole('button',{name:'Entwurf anlegen'}).click();
    await panel.getByRole('heading',{name:'Runensiegel',exact:true}).waitFor();
+   A.equal(await p.evaluate(()=>S.discovery.records[0].draft.primarySchoolId),schoolId);
    for(let i=0;i<10;i++){
     const answer=panel.getByRole('button',{name:'Antwort bestätigen',exact:true});
     if(!await answer.count())break;
@@ -105,6 +109,7 @@ async function resume(p){
    panel=await open(p);await panel.getByRole('button',{name:/Runensiegel ·/}).click();
    await panel.getByText('Entdeckung überarbeiten',{exact:true}).click();
    await panel.getByLabel('Neue Wirkungsidee',{exact:true}).fill('Eine neue Funktion des Runensiegels.');
+   A.equal(await panel.getByRole('combobox',{name:'Neue Hauptschule',exact:true}).inputValue(),schoolId);
    await panel.getByRole('button',{name:'Überarbeitung verbindlich speichern',exact:true}).click();
    await p.waitForFunction(()=>S.discovery.records[0].stage==='candidate');
    A.equal(await p.evaluate(()=>S.discovery.records[0].draft.intent),'Eine neue Funktion des Runensiegels.');

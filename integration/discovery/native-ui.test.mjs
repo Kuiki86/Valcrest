@@ -25,7 +25,7 @@ export async function nativeUiCases(mount,A){
  A.ok(byButton(root,'<img src=x> · Entdeckung'));
  await byButton(root,'<img src=x> · Entdeckung').click();
  A.ok(root.textContent.includes('<img src=x>'));A.equal(find(root,n=>n.tagName==='img'),undefined);
- const choice=find(root,n=>n.tagName==='select');choice.value='cast';
+ const choice=find(root,n=>n.tagName==='select');A.equal(choice.attributes['aria-label'],'Antwort');choice.value='cast';
  await byButton(root,'Antwort bestätigen').click();
  A.equal(commands[0].type,'answer');A.equal(commands[0].answer.choiceId,'cast');A.equal(commands[0].expectedRunId,'R1');A.equal(commands[0].expectedSaveRevision,7);
  A.equal(byButton(root,'Aufgabe öffnen'),undefined);
@@ -37,6 +37,8 @@ export async function nativeUiCases(mount,A){
  const edit=find(root,n=>n.tagName==='details'&&n.textContent.includes('Entdeckung überarbeiten'));A.ok(edit);
  const title=find(edit,n=>n.tagName==='input'),intent=find(edit,n=>n.tagName==='textarea');
  A.equal(title.value,row.title);A.equal(intent.value,row.intent);
+ A.equal(title.attributes['aria-label'],'Neuer Name');A.equal(intent.attributes['aria-label'],'Neue Wirkungsidee');
+ A.ok(find(edit,n=>n.tagName==='select'&&n.attributes['aria-label']==='Neue Hauptschule'));
  title.value='Neue Rune';intent.value='Eine veränderte Wirkung.';
  await byButton(edit,'Überarbeitung verbindlich speichern').click();
  A.deepEqual(commands.at(-1),{type:'revise',requestId:'req-3',discoveryId:'D1',expectedSaveRevision:7,expectedRunId:'R1',draft:{kind:'core',title:'Neue Rune',intent:'Eine veränderte Wirkung.',primarySchoolId:'arc',schoolKind:'magic'}});
@@ -50,6 +52,16 @@ export async function nativeUiCases(mount,A){
  const nativeRoot=new N('root',doc),nativePanel=mount(nativeRoot,{readScreen:async()=>copy(data),execute:async()=>{throw Error('must not execute');},newId:()=>{throw Error('must not allocate');},nativeResearch:true,openNativeWorkshop:()=>{nativeOpened++;},openResearch:()=>{throw Error('legacy launch forbidden');},completeResearch:()=>{throw Error('legacy completion forbidden');}});
  await nativePanel.ready;await byButton(nativeRoot,'<img src=x> · Entdeckung').click();
  A.equal(byButton(nativeRoot,'Aufgabe öffnen'),undefined);await byButton(nativeRoot,'Forschungswerkstatt öffnen').click();A.equal(nativeOpened,1);nativePanel.close();
+ // Create with exact independently named controls. The label must not
+ // contain the selected option or the list of all available school names.
+ const createRoot=new N('root',doc),created=[];
+ const createPanel=mount(createRoot,{readScreen:async()=>({...copy(data),canCreate:true,records:[]}),execute:async q=>created.push(q),newId:()=> 'fresh-id'});
+ await createPanel.ready;
+ const byLabel=label=>find(createRoot,n=>n.attributes['aria-label']===label);
+ byLabel('Name').value='Neue Rune';byLabel('Wirkungsidee').value='Eine neue Wirkung.';byLabel('Art').value='core';byLabel('Hauptschule').value='arc';
+ A.equal(byLabel('Hauptschule').tagName,'select');A.equal(byLabel('Hauptschule').children.length,2);
+ await byButton(createRoot,'Entwurf anlegen').click();
+ A.equal(created.length,1);A.equal(created[0].type,'create');A.equal(created[0].draft.primarySchoolId,'arc');A.equal(created[0].draft.kind,'core');createPanel.close();
  const blockedRoot=new N('root',doc),blocked=mount(blockedRoot,{readScreen:async()=>copy(data),execute:async()=>{},newId:()=> 'req-x',nativeResearch:true,openResearch:()=>{throw Error('legacy launch forbidden');}});
  await blocked.ready;await byButton(blockedRoot,'<img src=x> · Entdeckung').click();A.equal(byButton(blockedRoot,'Aufgabe öffnen'),undefined);A.equal(byButton(blockedRoot,'Forschungswerkstatt öffnen'),undefined);A.match(blockedRoot.textContent,/originale Forschungswerkstatt ist/);blocked.close();
 }
