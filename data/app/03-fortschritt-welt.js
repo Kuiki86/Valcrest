@@ -156,7 +156,26 @@ function devLehreAllowed(){
 function devLehreMenu(){
  if(!devLehreAllowed()||$('#modal').classList.contains('on'))return;
  const buttons=Object.entries(DEV_LEHRE).map(([id,[label]])=>'<button class="opt" data-a="devLehrePick" data-v="'+id+'"><span><b>'+esc(label)+'</b><br><span class="small mute">Forschungswerkstatt öffnen</span></span></button>').join('');
- modal('<h2>Lehre · admin_dev</h2><p class="small">Testzugang: Wechsel zur Zauberwerkstatt im Arkanum mit einem zuständigen Lehrmeister. Die Szene wird im Spielstand gespeichert. Lehrreihenfolge, Kosten und Forschungs-EP bleiben unverändert.</p><div class="opts" data-dev-lehre-menu>'+buttons+'</div><button data-a="close">Schließen</button>');
+ modal('<h2>Lehre · admin_dev</h2><div id="vc-admin-lab-picker"></div><p class="small">Testzugang: Wechsel zur Zauberwerkstatt im Arkanum mit einem zuständigen Lehrmeister. Die Szene wird im Spielstand gespeichert. Lehrreihenfolge, Kosten und Forschungs-EP bleiben unverändert.</p><div class="opts" data-dev-lehre-menu>'+buttons+'</div><button data-a="close">Schließen</button>');
+ devLehreMountPicker();
+}
+// Independent, read-only admin acceptance. The entire catalog is loaded from
+// the same original curriculum as the native workshop, never from progress.
+function devLehreMountPicker(){
+ const root=document.getElementById('vc-admin-lab-picker');
+ if(!root||!devLehreAllowed()||!$('#mbox').contains(root))return;
+ const owner=S,slot=U.slot,run=S.persist.run_id,rev=S.persist.revision;
+ const active=()=>root.isConnected&&$('#modal').classList.contains('on')&&devLehreAllowed()&&S===owner&&U.slot===slot&&S.persist.run_id===run&&S.persist.revision===rev;
+ const frame=document.createElement('iframe');frame.title='Minispiel-Abnahme';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+ frame.style.cssText='display:block;width:100%;height:min(68dvh,740px);border:0;border-radius:8px;background:#181613';
+ const status=document.createElement('p');status.textContent='Minispielkatalog wird geladen …';root.append(status,frame);
+ frame.addEventListener('load',()=>{
+  if(!active())return;
+  const d=frame.contentDocument,w=frame.contentWindow,script=d.createElement('script');script.src=new URL('integration/spellcraft/ports/hosted-arcane-presenter.js',document.baseURI).href;
+  script.onload=()=>{if(!active())return;try{w.ValcrestHostedArcanePresenter.mountAdminPicker({active});status.remove();}catch(e){status.textContent='Minispielkatalog nicht verfügbar.';}};
+  script.onerror=()=>{status.textContent='Minispielkatalog nicht verfügbar.';};d.head.append(script);
+ },{once:true});
+ frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;
 }
 async function devLehrePick(id){
  if(!devLehreAllowed()||!Object.hasOwn(DEV_LEHRE,id)||!$('#modal').classList.contains('on')||!$('#mbox').querySelector('[data-dev-lehre-menu]'))return;

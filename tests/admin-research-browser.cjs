@@ -42,13 +42,30 @@ async function open(page,id){
    await seed(page,'Normaler Held');A.equal(await page.locator(entry).count(),0);
    const regular=await snapshot(page);
    // Direct calls cannot bypass the UI gate.
-   await page.evaluate(async()=>{devLehreMenu();await devLehrePick('ARC');await spellcraftOpenResearchWorkshop('ARC')});
+   await page.evaluate(async()=>{devLehreMenu();devLehreMountPicker();await devLehrePick('ARC');await spellcraftOpenResearchWorkshop('ARC')});
    A.deepEqual(await snapshot(page),regular);A.equal(await page.locator(panelId).count(),0);
    await ctx.close();
    const admin=await b.newContext({...profile,viewport,serviceWorkers:'block'});await admin.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
    const q=await admin.newPage();q.on('pageerror',e=>errors.push(String(e)));
    await seed(q,'admin_dev');A.equal(await q.locator(entry).count(),1);
    const original=await snapshot(q);
+   await q.locator(entry).click();
+   const picker=q.frameLocator('#vc-admin-lab-picker iframe');
+   await picker.locator('[data-admin-lab-picker]').waitFor({timeout:30000});
+   A.equal(await picker.locator('#vc-admin-task option').count(),124);
+   for(const task of ['ARC-001','MEC-001','ELE-006','OPT-001','ALC-007','THE-012','MAT-014','VIT-016']){
+    await picker.locator('#vc-admin-task').selectOption(task);
+    await picker.locator('body[data-admin-lab-task="'+task+'"]').waitFor();
+    A.ok(await picker.locator('#goal').isVisible());
+    A.ok(await picker.locator('#visual').isVisible());
+    A.ok(await picker.locator('#controls select').first().isVisible());
+    A.ok(await picker.locator('.vc-lab-banner img').isVisible());
+   }
+   await picker.locator('#vc-admin-task').selectOption('NEXUS');
+   A.ok(await picker.locator('#n2-board').isVisible());
+   A.deepEqual(await snapshot(q),original,'admin picker is save-neutral');
+   await q.locator('#mbox button[data-a="close"]').last().click();
+
    for(const id of disciplines){
     const panel=await open(q,id);
     const rows=await panel.locator('[data-research-task]').evaluateAll(rs=>rs.map(r=>r.dataset.researchTask));

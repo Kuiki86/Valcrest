@@ -228,5 +228,67 @@
   if(taskId==='ARC-001'){const orig=draw;draw=function(){orig();for(const n of $('visual').querySelectorAll('.deep-lab'))hide(n);};draw();}
   installArt(taskId);show(false);document.body.dataset.hostedLesson=taskId;
  }
- root.ValcrestHostedArcanePresenter=Object.freeze({mount,mountLesson});
+ // Admin-only caller supplies a current-save guard. No native game API,
+ // resource, reward, persistence or unlock callback is passed to this view.
+ function mountAdminPicker({active}){
+  must(!current&&typeof active==='function'&&active(),'ADMIN_LAB_GATE');
+  const main=$('experiment').closest('main'),bank=$('experiment').closest('section'),nexus=$('nexus2'),lecture=$('lecture-section');
+  for(const node of [...main.children])hide(node);
+  const panel=document.createElement('section');panel.className='vc-admin-picker';panel.dataset.adminLabPicker='true';
+  const heading=document.createElement('h2');heading.textContent='Minispiel-Abnahme';panel.append(heading);
+  const note=document.createElement('p');note.textContent='Einfaches Lehrbeispiel · ohne Kosten, Forschungs-EP oder Spielstandänderungen.';panel.append(note);
+  const select=document.createElement('select');select.id='vc-admin-task';select.setAttribute('aria-label','Lehreinheit auswählen');
+  const groupNames={ARC:'Arcana',MEC:'Mechanica',ELE:'Electrica',OPT:'Optica',ALC:'Alchemica',THE:'Thermica',MAT:'Materia',VIT:'Vitalis'};
+  for(const [prefix,name] of Object.entries(groupNames)){
+   const group=document.createElement('optgroup');group.label=name;
+   for(const row of ResearchCurriculum.filter(r=>r.id.startsWith(prefix+'-'))){const o=document.createElement('option');o.value=row.id;o.textContent=row.id+' · '+row.name;group.append(o);}
+   select.append(group);
+  }
+  const opt=document.createElement('option');opt.value='NEXUS';opt.textContent='Arcane Nexus · Grundlagen';select.append(opt);
+  panel.append(select);const controls=document.createElement('div');controls.className='toolbar';
+  const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{if(active())fn();};controls.append(b);return b;};
+  btn('Einfaches Minispiel öffnen',()=>load(false));btn('Professorentext',()=>load(true));panel.append(controls);main.prepend(panel);
+  const style=document.createElement('style');style.textContent=`
+   body{background:#181613;font:.94rem/1.45 system-ui,sans-serif}
+   main{max-width:none;padding:4px;min-width:0}
+   section{padding:8px;margin:6px 0;min-width:0;border-color:#806c48;background:#28231d}
+   .vc-admin-picker{position:sticky;top:0;z-index:7}
+   .vc-admin-picker h2{margin:0 0 6px;font-size:1.2rem}
+   .vc-admin-picker p{font-size:.8rem;margin:4px 0}
+   .vc-admin-picker select{width:100%;min-height:44px;background:#30271e;border-color:#967950}
+   .vc-admin-picker .toolbar{margin-top:5px;gap:4px}
+   .vc-admin-picker button{flex:1;min-height:44px;font-size:.84rem}
+   #controls .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:5px}
+   #controls label{font-size:.85rem;min-width:0;margin:3px 0}
+   #controls select{min-height:44px}
+   .deep-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:5px}
+   #visual{min-width:0}
+   .chart{max-height:250px}
+   #n2-board{max-height:none}
+   @media(max-width:480px){.vc-admin-picker{position:static}.deep-lab{padding:6px}.row>*{min-width:0}button{overflow-wrap:anywhere}}
+  `;document.head.append(style);
+  for(const key of ['practice','trial','next','next-lesson','design-details','method','level-profile','hint-heading','hint'])hide($(key));
+  hide($('seed').closest('.row'));hide($('reset').parentElement);
+  for(const node of [...bank.children])if(node.tagName==='P'&&!node.id)hide(node);
+  let removeArt=null;
+  function load(read){
+   if(!active())return;
+   removeArt?.();removeArt=null;hide(bank);hide(lecture);hide(nexus);
+   const task=select.value;
+   if(task==='NEXUS'){
+    $('n2-type').value='0';$('n2-tier').value='1';$('n2-seed').value='17';$('n2-load').click();
+    for(const node of nexus.querySelectorAll(':scope > p.small'))if(node.textContent.startsWith('Isolierte Entwicklungsfassung'))hide(node);
+    nexus.style.display='';return;
+   }
+   $('lesson').value=task;$('seed').value='17';start(true);
+   $('mode').textContent='Einfaches Lehrbeispiel · Admin-Abnahme';
+   $('submit').textContent='Übung überprüfen';
+   $('submit').onclick=()=>{if(!active())return;const result=M.check(p,a);put('notice',(result.ok?'Gut gemacht. ':'Noch nicht ganz. ')+result.feedback);};
+   removeArt=installArt(task);
+   (read?lecture:bank).style.display='';document.body.dataset.adminLabTask=task;
+  }
+  select.onchange=()=>{if(active())load(false);};
+  load(false);
+ }
+ root.ValcrestHostedArcanePresenter=Object.freeze({mount,mountLesson,mountAdminPicker});
 })(globalThis);
