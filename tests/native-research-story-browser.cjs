@@ -46,16 +46,16 @@ async function nativeProgress(page,taskId){
   discovery:S.discovery??null,award:S.spellcraft?.workshop?.research?.awards?.[id]??null,
   attempts:Object.values(S.spellcraft?.workshop?.attempts??{}).filter(x=>x.taskId===id).map(x=>structuredClone(x))}),taskId);
 }
-async function verifyDisciplineEntrances(page){
+async function verifyDisciplineEntrances(page,extra=null){
  // Complete the level-one free-study paths; ALC-004 is a paid practical
  // checkpoint and is intentionally deferred to a separate reservation test.
  const range=(mentor,prefix,start,end)=>Array.from({length:end-start+1},(_,i)=>[mentor,prefix+'-'+String(start+i).padStart(3,'0')]);
- const sequence=[...range('bann','ARC',2,4),...range('bann','MEC',1,3),
+ const sequence=extra??[...range('bann','ARC',2,4),...range('bann','MEC',1,3),
   ...range('bann','MAT',1,3),...range('bann','ALC',1,3),...range('bann','THE',1,2),
   ...range('elementar','ELE',1,6),...range('geist','OPT',1,3),...range('natur','VIT',1,3)];
- A.equal(sequence.length,26);
- const expected=new Set(['ARC-001']);let lastMentor=null;
  const allAwards=()=>page.evaluate(()=>structuredClone(S.spellcraft?.workshop?.research?.awards??{}));
+ const expected=new Set(Object.keys(await allAwards()));const initialCount=expected.size;let lastMentor=null;
+ A.equal(new Set(sequence.map(x=>x[1])).size,sequence.length);
  for(const [mentor,id] of sequence){
   if(mentor!==lastMentor){
    // Test fixture: the author-approved lead/deputy is already present in
@@ -125,10 +125,10 @@ async function verifyDisciplineEntrances(page){
   A.deepEqual(Object.keys(await allAwards()).sort(),[...expected].sort(),'one canonical award per solved task');
   console.log('PASS native discipline '+id+' / '+attempt.trial+' / '+done.award.xpHundredths/100+' research XP');
  }
- const awards=await allAwards();A.equal(Object.keys(awards).length,27);
+ const awards=await allAwards();A.equal(Object.keys(awards).length,initialCount+sequence.length);
  await page.reload();await resume(page);
- A.deepEqual(await allAwards(),awards,'all 27 real completions survive reload');
- console.log('PASS all eight native discipline entrances + all three scalar trials, 27 completed tasks, no synthetic grants');
+ A.deepEqual(await allAwards(),awards,'all real completions survive reload');
+ console.log('PASS native research progression: '+Object.keys(awards).length+' completed tasks, no synthetic grants');
 }
 
 // P1c: actual first paid lesson; inventory fixture only, no research grants.
@@ -193,6 +193,24 @@ async function verifyPaidAlchemy(page){
  A.equal(await panel.locator(selector).count(),0);
  await page.reload();await resume(page);A.deepEqual(await nativeProgress(page,id),done);
  console.log('PASS paid ALC-004: actual UI, reservation, reload, failure, fresh attempt, success, next lesson');
+}
+
+// Audit every approved recipe against actual native material and acquisition
+// registries. No inventory injection or production changes in this audit.
+async function verifyResearchMaterials(page){
+ const recipes=require('../integration/spellcraft/ports/approved-practical-recipes.json').recipes;
+ const keys=[...new Set(recipes.flatMap(r=>Object.keys(r.recipe.materials)))].sort();
+ const audit=await page.evaluate(keys=>keys.map(k=>({key:k,
+  registered:Object.hasOwn(MATS,k),name:MATS[k]??null,price:MATPRICE(k),
+  shops:Object.entries(DIST).filter(([,d])=>(SHOPMATS[d.shop]??[]).includes(k)).map(([id])=>id),
+  gather:Object.entries(GATHER).filter(([,pool])=>pool.includes(k)).map(([id])=>id)})),keys);
+ A.equal(recipes.length,37);
+ for(const row of audit){
+  A.ok(row.registered&&row.name,'unknown research material '+row.key);
+  A.ok(row.shops.length||row.gather.length,'no native acquisition route '+row.key);
+  if(row.shops.length)A.ok(Number.isFinite(row.price)&&row.price>0,'invalid material price '+row.key);
+ }
+ console.log('PASS research materials registry and acquisition routes: '+JSON.stringify(audit));
 }
 
 (async()=>{
@@ -291,8 +309,11 @@ async function verifyPaidAlchemy(page){
    A.equal(await next.locator(card).count(),0);
    await page.evaluate(()=>{closeModal();S.present=[];render()});
    A.equal(await page.locator(entry).count(),0,'no mentor, no free-study access');
+   await verifyResearchMaterials(page);
    await verifyDisciplineEntrances(page);
    await verifyPaidAlchemy(page);
+   // Stop at the next paid checkpoint in each discipline; no prerequisite bypass.
+   await verifyDisciplineEntrances(page,[["bann","ARC-005"],["bann","ARC-006"],["bann","ARC-007"],["bann","ARC-008"],["bann","MEC-004"],["bann","MEC-005"],["bann","MEC-006"],["bann","MEC-007"],["bann","MAT-004"],["bann","ALC-005"],["bann","THE-003"],["bann","THE-004"],["bann","THE-005"],["geist","OPT-004"],["geist","OPT-005"],["geist","OPT-006"],["natur","VIT-004"],["natur","VIT-005"],["natur","VIT-006"],["natur","VIT-007"]]);
    A.deepEqual(errors,[]);A.deepEqual(failed,[]);
    console.log('PASS published native story free study: '+engine.name()+' '+viewport.width+'x'+viewport.height+'; time '+minutes+' minutes, research XP '+done.award.xpHundredths/100+'; resume, help, completed and saved');
    await ctx.close();
