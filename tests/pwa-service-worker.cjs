@@ -7,7 +7,9 @@ const source=fs.readFileSync('sw.js','utf8');
 const pwa=fs.readFileSync('index.html','utf8').match(/<script>\/\*PWA\*\/[\s\S]*?<\/script>/)[0];
 const builds=['a'.repeat(40),'b'.repeat(40)];
 async function run(name,engine,options){
- let release=0,offline=false;
+ let release=0,offline=false,gateRequested=false,gateOpen=false;
+ const waiting=new Set();
+ const openGate=()=>{gateOpen=true;for(const res of waiting)res.end('asset-1');waiting.clear()};
  const hits=new Map();
  const server=http.createServer((req,res)=>{
   const u=new URL(req.url,'http://localhost');
@@ -23,7 +25,7 @@ async function run(name,engine,options){
   if(p==='/'||p==='/index.html'){res.setHeader('Content-Type','text/html');return res.end('<!doctype html><html><head><title>Fixture</title>'+pwa.replace(/window\.VC_BUILD='[^']+'/,"window.VC_BUILD='"+builds[release]+"'")+'</head><body>release-'+release+'</body></html>');}
   res.setHeader('Content-Type','text/plain');
   // Simulate a slow iPad/wifi precache: exceeds the old 3.5s+3.5s timeout.
-  if(release===1&&p==='/data/pz.js'&&!u.searchParams.has('vc_asset_build')){setTimeout(()=>res.end('asset-1'),8500);return}
+  if(release===1&&p==='/data/pz.js'&&!gateOpen){gateRequested=true;waiting.add(res);res.on('close',()=>waiting.delete(res));return}
   res.end('asset-'+release);
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -32,6 +34,8 @@ async function run(name,engine,options){
   browser=await engine.launch({headless:true});
   const context=await browser.newContext({...options,serviceWorkers:'allow'});
   const page=await context.newPage();
+  page.on('console',m=>{if(m.type()==='warning'||m.type()==='error')console.log(name+' browser:',m.text())});
+  page.on('pageerror',e=>console.error(name+' page error:',e));
   const origin='http://127.0.0.1:'+server.address().port;
   await page.goto(origin+'/index.html');
   await page.evaluate(async()=>{window.__vcRegistration=await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;});
@@ -54,12 +58,21 @@ async function run(name,engine,options){
   await page.evaluate(()=>window.dispatchEvent(new Event('online')));
   await page.locator('#vcUpd').waitFor({state:'visible'});
   await page.evaluate(()=>localStorage.setItem('test-save','keep'));
-  const navigation=page.waitForURL(/vc_reload=/,{timeout:65000});
   await page.locator('#vcUpd button').click();
-  await page.waitForTimeout(5000);
-  assert(!page.url().includes('vc_reload='),'must not reload while slow worker is installing');
-  assert.equal(await page.locator('#vcUpd button').innerText(),'Update lädt…');
-  await navigation;
+  const gateDeadline=Date.now()+15000;
+  while(!gateRequested&&Date.now()<gateDeadline)await new Promise(resolve=>setTimeout(resolve,100));
+  const diagnostic=async()=>({url:page.url(),gateRequested,hits:[...hits],state:await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration(location.href);return {build:window.VC_BUILD,online:navigator.onLine,controller:!!navigator.serviceWorker.controller,active:r?.active?.state,installing:r?.installing?.state,waiting:r?.waiting?.state,button:document.querySelector('#vcUpd button')?.textContent}}).catch(e=>String(e))});
+  try{
+   assert(gateRequested,'new worker must actually request the gated core asset');
+   await page.waitForTimeout(8500);
+   assert(!page.url().includes('vc_reload='),'must not reload while slow worker is installing');
+   assert.equal(await page.locator('#vcUpd button').textContent(),'Update lädt…');
+   assert.equal(await workerBuild(),'vc-'+builds[0]);
+  }catch(e){console.error(name+' slow installation diagnostic',JSON.stringify(await diagnostic()));throw e}
+  finally{openGate()}
+  // Start the navigation waiter only after the prior assertions have passed
+  // so a rejected waiter cannot mask the original failure during cleanup.
+  await page.waitForURL(/vc_reload=/,{timeout:65000});
   assert.equal(await page.evaluate(()=>localStorage.getItem('test-save')),'keep');
   assert.equal(await page.evaluate(()=>window.VC_BUILD),builds[1]);
   await page.waitForFunction(async key=>(await caches.keys()).includes(key)&&!(await caches.keys()).includes('vc-'+ 'a'.repeat(40)),'vc-'+builds[1]);
@@ -82,6 +95,6 @@ async function run(name,engine,options){
   assert.equal(await page.locator('body').innerText(),'release-1');
   await context.close();
   console.log(name+': active worker, offline fallback, version bypass and release media refresh passed');
- }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+ }finally{openGate();if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 (async()=>{await run('Chromium',chromium,{});await run('iPad WebKit',webkit,devices['iPad (gen 7)']||{viewport:{width:810,height:1080},isMobile:true,hasTouch:true});})().catch(e=>{console.error(e);process.exitCode=1});
