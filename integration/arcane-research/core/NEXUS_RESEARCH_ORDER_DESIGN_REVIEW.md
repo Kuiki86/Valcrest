@@ -140,3 +140,25 @@ Reproduzierbar: `node integration/arcane-research/core/host/nexus-themed-candida
 364 eigenständige Typ-/Stufen-/Fachmengenkontexte; 146 Profile mit mindestens einer offenen Position. Noch keine ungeprüfte Kernzuordnung: 561 bedeutet, dass es einen technisch geeigneten fachbereichsbezogenen Kandidaten gibt, nicht dass das konkrete Zauberlernziel bereits abgenommen ist. 297 bedeutet keine Struktur unter den **strikten aktuellen Reviewbedingungen** (nicht: grundsätzlich unmöglich). Von diesen liegen 223 auf Stufe 4/5, insbesondere bei den strengeren Netzwerkanforderungen. Keine stillschweigende Relaxierung dieser Anforderungen, keine unpassende Lehre und keine willkürliche Herabstufung. Die Ausgabe nennt alle Positionen und Kandidaten-Specs für die anschließende individuelle Fachprüfung; generierte Audit-Ausgabe muss nicht versioniert werden.
 
 Bei einem fachlich ungeeigneten Typ muss eine alternative Aufgabe echten Inhalt und vergleichbaren Aufwand bieten; ein bloßer nominaler Stufenwechsel zu einem einstufigen Minirätsel wäre keine gleichwertige Meisterprüfung. Die konkrete Fallback-Entscheidung wird mit dem Nutzer abgestimmt.
+
+
+## Ergänzung: gleichwertige Alternativen und fachliche Grenzen
+
+Der Host-Audit `nexus-themed-alternative-review.cjs` bewertet die 297 strukturell offenen Aufgabenpositionen (von 858) anhand derselben drei Prüfsaaten 0, 7 und 23. Ergebnis:
+
+| Ursprünglicher Rätseltyp | Gleichstufige Typalternative | Erweiterung um eine Disziplin | Offen |
+|---|---:|---:|---:|
+| Stabilisierung | 7 | 0 | 0 |
+| Kreislauf | 0 | 0 | 1 |
+| Wissensnetz | 0 | 71 | 70 |
+| Meisterkonstruktion | 0 | 11 | 63 |
+| Wissenspfad | 0 | 2 | 14 |
+| Aspektbudget | 0 | 9 | 49 |
+| Gesamt | 7 | 93 | 197 |
+
+* Typalternativen erhalten die Stufe, Mindestplatzierungen, Zielfelder, Pflichtfelder, fortgeschrittene Anforderungen, optimale Konstruktion und gegebenenfalls alternative Wege. Innerhalb des Profils werden bereits belegte Typen ausgeschlossen. Bei einer späteren Auflösung weiterer Lücken ist erneut auf doppelte Typen zu prüfen.
+* Die Erweiterungsspur behält den ursprünglichen Typ und die Stufe, verwendet maximal eine zusätzliche Disziplin mit existierender disziplinübergreifender Relation und einer Mehrheit ursprünglich zugeordneter Aspekte. Sie ist **kein Nachweis fachlicher Eignung** für den Zauber und keine automatische Erweiterung der Lehrzuordnung.
+* Beispiel Giftklinge: die geometrisch gleichwertige Runenkonstruktion mit ALC2/7/8 belegt noch keine Giftwirkung. Beispiel Hexblitz: vorhandene Beziehungen zu ALC oder THE können fachlich diskutiert werden, begründen aber keine zusätzliche Fähigkeit des Zaubers. Bei Todesgriff oder Zeitriss ist eine strukturelle optische Verbindung allein offensichtlich keine ausreichende Begründung.
+* Keine neuen Aspektbeziehungen, Grundkerne, Rätselzuordnungen, Spielstandänderungen oder Auszahlungen werden durch diese Werkzeuge erzeugt. Alle Vorschläge verbleiben im Review; 197 Lücken bleiben offen. Die individuelle fachliche Eignung ist auch für die bisherigen 561 strukturellen Kandidaten noch gesondert abzunehmen.
+
+**Offene Designentscheidung:** Darf ein nicht sinnvoll passender Typ bei gleicher Schwierigkeit nach individueller fachlicher Prüfung ersetzt werden, oder sollen bestehende disziplinübergreifende Beziehungen bzw. neue Beziehungen jeweils separat vorgeschlagen werden? Bis zur Abnahme bleibt die Aufgabenliste unverändert.

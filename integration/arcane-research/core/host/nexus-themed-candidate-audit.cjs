@@ -38,6 +38,13 @@ function candidates(type,tier){
 const allAspects=s=>[...(s.aspects??s.chain),...(s.alternate?[s.alternate]:[]),...(s.branch?[s.branch]:[])];
 const seeds=[0,7,23],maxAttempts=32;
 const byPair=new Map(),qualification=new Map();
+function qualifySpec(spec){
+ for(const seed of seeds){try{
+   const input={...spec,seed},p=gen(input),s=N.solve(p);
+   if(!s.solutions.length||!s.solutions.every(a=>check(input,a).ok)||!s.solutions.some(a=>Object.entries(a).some(([k,v])=>p.slots[k].allowed.some(x=>x!==v&&check(input,{...a,[k]:x}).valid&&!check(input,{...a,[k]:x}).ok))))return false;
+  }catch(e){if(!/^NEXUS_/.test(e.message))throw e;return false;}}
+ return true;
+}
 function fit(type,tier,disciplines){
  const pair=type+':'+tier,key=pair+':'+disciplines.join(',');
  if(qualification.has(key))return qualification.get(key);
@@ -45,16 +52,13 @@ function fit(type,tier,disciplines){
  const choices=byPair.get(pair).filter(spec=>allAspects(spec).every(id=>disciplines.includes(rows.get(id).discipline)));
  let attempts=0,qualified=null;
  for(const spec of choices.slice(0,maxAttempts)){
-  attempts++;let passes=true;
-  for(const seed of seeds){try{
-    const input={...spec,seed},p=gen(input),s=N.solve(p);
-    if(!s.solutions.length||!s.solutions.every(a=>check(input,a).ok)||!s.solutions.some(a=>Object.entries(a).some(([k,v])=>p.slots[k].allowed.some(x=>x!==v&&check(input,{...a,[k]:x}).valid&&!check(input,{...a,[k]:x}).ok)))){passes=false;break;}
-   }catch(e){if(!/^NEXUS_/.test(e.message))throw e;passes=false;break;}}
-  if(passes){qualified=spec;break;}
+  attempts++;
+  if(qualifySpec(spec)){qualified=spec;break;}
  }
  const result={candidateCount:choices.length,attempts,qualified,status:qualified?'qualified-discipline-candidate':choices.length?'no-qualified-candidate-in-bound':'no-structural-theme'};
  qualification.set(key,result);return result;
 }
+function audit(){
 const entries=R.entries.filter(e=>['core','classic','fusion'].includes(e.kind)),stats={},uncovered=[],qualifiedRows=[];
 for(const e of entries){
  const disciplines=[...new Set(e.lessons.map(id=>id.split('-')[0]))].sort();
@@ -66,4 +70,7 @@ for(const e of entries){
   else {stat[f.candidateCount?'noQualifiedInBound':'noStructuralTheme']++;uncovered.push(row);}
  }
 }
-console.log(JSON.stringify({profiles:entries.length,positions:qualifiedRows.length+uncovered.length,qualified:qualifiedRows.length,uncovered:uncovered.length,affectedProfiles:new Set(uncovered.map(x=>x.effectId)).size,uniqueQualificationContexts:qualification.size,seedCount:seeds.length,maxAttempts,byType:stats,uncoveredRows:uncovered,qualifiedRows},null,2));
+return {profiles:entries.length,positions:qualifiedRows.length+uncovered.length,qualified:qualifiedRows.length,uncovered:uncovered.length,affectedProfiles:new Set(uncovered.map(x=>x.effectId)).size,uniqueQualificationContexts:qualification.size,seedCount:seeds.length,maxAttempts,byType:stats,uncoveredRows:uncovered,qualifiedRows};
+}
+if(require.main===module)console.log(JSON.stringify(audit(),null,2));
+module.exports=Object.freeze({audit,candidates,fit,qualifySpec,allAspects});
