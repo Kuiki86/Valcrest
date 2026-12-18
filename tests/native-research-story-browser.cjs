@@ -34,24 +34,34 @@ async function open(page){
 }
 
 // Normal player navigation offers a DM request, never a teleport or grant.
+// Settle the fixture's normal save before measuring the untouched state.
+// In WebKit, continue/migrate may still have the debounced flush queued.
+// Do not omit savedAt, revision, or storage from either comparison.
+async function workshopVisitSnapshot(page){
+ return page.evaluate(()=>({state:structuredClone(S),stored:localStorage.getItem(lkey(U.slot)),dirty,saving}));
+}
 async function verifyWorkshopVisit(page){
  const visit='details.offers [data-a="spellcraftWorkshopVisit"]';
- await page.evaluate(()=>{
+ await page.evaluate(async()=>{
   closeModal();S.scene={loc:S.loc,ort:'Akademiehof'};S.present=[];
-  window.__vcVisitCalls=[];window.__vcVisitDm=dm;dm=a=>window.__vcVisitCalls.push(structuredClone(a));render();
+  window.__vcVisitCalls=[];window.__vcVisitDm=dm;dm=a=>window.__vcVisitCalls.push(structuredClone(a));render();save();await flush();
  });
- const outside=await page.evaluate(()=>structuredClone(S));
+ await page.waitForFunction(()=>!dirty&&!saving);
+ const outside=await workshopVisitSnapshot(page);A.equal(outside.dirty,false);A.equal(outside.saving,false);
+ A.deepEqual(JSON.parse(outside.stored).scene,outside.state.scene);A.equal(JSON.parse(outside.stored).savedAt,outside.state.savedAt);
  A.equal(await page.locator(entry).count(),0);
  await page.locator(visit).getByText('Werkstatt aufsuchen',{exact:true}).click();
  A.deepEqual(await page.evaluate(()=>window.__vcVisitCalls),[{kind:'free',text:'Ich suche Werkstätten der Magierakademie auf und frage nach einem verfügbaren Lehrmeister.',say:'Ich suche Werkstätten der Magierakademie auf und frage nach einem verfügbaren Lehrmeister.'}]);
- A.deepEqual(await page.evaluate(()=>structuredClone(S)),outside);
+ A.deepEqual(await workshopVisitSnapshot(page),outside,'visit request cannot mutate state or storage');
  // Simulate the resulting narrative scene (not a live external AI call).
- await page.evaluate(()=>{S.scene={loc:S.loc,ort:spellcraftWorkshopName(S.loc)};render()});
+ await page.evaluate(async()=>{S.scene={loc:S.loc,ort:spellcraftWorkshopName(S.loc)};render();save();await flush()});
+ await page.waitForFunction(()=>!dirty&&!saving);
  A.equal(await page.locator(entry).count(),0);
- const inside=await page.evaluate(()=>structuredClone(S));
+ const inside=await workshopVisitSnapshot(page);A.equal(inside.dirty,false);A.equal(inside.saving,false);
+ A.deepEqual(JSON.parse(inside.stored).scene,inside.state.scene);A.equal(JSON.parse(inside.stored).savedAt,inside.state.savedAt);
  await page.locator(visit).getByText('Nach einem Lehrmeister fragen',{exact:true}).click();
  A.match(await page.evaluate(()=>window.__vcVisitCalls[1]?.say),/Ich frage hier nach einem verfügbaren Lehrmeister/);
- A.deepEqual(await page.evaluate(()=>structuredClone(S)),inside);
+ A.deepEqual(await workshopVisitSnapshot(page),inside,'mentor request cannot mutate state or storage');
  await page.evaluate(async()=>{
   dm=window.__vcVisitDm;delete window.__vcVisitDm;delete window.__vcVisitCalls;
   S.present=[SUBJ.bann[1]];render();save();await flush();
