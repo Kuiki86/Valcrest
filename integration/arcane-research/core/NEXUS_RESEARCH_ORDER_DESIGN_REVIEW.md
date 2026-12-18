@@ -161,7 +161,7 @@ Der Host-Audit `nexus-themed-alternative-review.cjs` bewertet die 297 strukturel
 * Beispiel Giftklinge: die geometrisch gleichwertige Runenkonstruktion mit ALC2/7/8 belegt noch keine Giftwirkung. Beispiel Hexblitz: vorhandene Beziehungen zu ALC oder THE können fachlich diskutiert werden, begründen aber keine zusätzliche Fähigkeit des Zaubers. Bei Todesgriff oder Zeitriss ist eine strukturelle optische Verbindung allein offensichtlich keine ausreichende Begründung.
 * Keine neuen Aspektbeziehungen, Grundkerne, Rätselzuordnungen, Spielstandänderungen oder Auszahlungen werden durch diese Werkzeuge erzeugt. Alle Vorschläge verbleiben im Review; 197 Lücken bleiben offen. Die individuelle fachliche Eignung ist auch für die bisherigen 561 strukturellen Kandidaten noch gesondert abzunehmen.
 
-**Offene Designentscheidung:** Darf ein nicht sinnvoll passender Typ bei gleicher Schwierigkeit nach individueller fachlicher Prüfung ersetzt werden, oder sollen bestehende disziplinübergreifende Beziehungen bzw. neue Beziehungen jeweils separat vorgeschlagen werden? Bis zur Abnahme bleibt die Aufgabenliste unverändert.
+**Bestätigte Designentscheidung (18.12.2026):** Fachlich unpassende Typen dürfen durch individuell geeignete Typen gleicher Schwierigkeit ersetzt werden. Neue Aspekte und Beziehungen bleiben jeweils separat abnahmepflichtig; die konkrete Aufgabenliste wird erst nach fachlicher und technischer Einzelprüfung versioniert. Die nachfolgenden historischen Zahlen sind Kandidaten, keine Freigaben.
 
 
 ## Individuelle Fachprüfung, Paket 01 (12 Bestandskerne)
@@ -195,3 +195,34 @@ Beispiele:
 - Heiliges Licht: bestehende VIT-002-Referenz als begrenzter Grundlagentransfer, keine Erklärung magischer Heilung durch Photosynthese.
 
 Der neue Test prüft vollständige Zuordnung der 36 ursprünglichen Positionen, exakt unveränderte Typen/Stufen, Disziplinenzugehörigkeit, bestehende Lehrreferenzen, Lösbarkeit und falsche Alternativen bei drei Seeds und den Abgleich mit den nativen Kernsignaturen. Die Daten sind ausdrücklich review-only. Keine automatische Übernahme, keine Runtime-Anbindung, keine neuen Aspekte und keine Änderungen an der Wirklogik.
+
+
+## Bestätigte flexible Forschungsarchitektur (18.12.2026)
+
+Die Nutzerfreigabe betrifft die **Auswahlregel und den kontrolliert erweiterbaren Wissenskatalog**, nicht die automatische Übernahme jedes beispielhaften Austauschs oder neuen Aspekts.
+
+### Auswahl, Sachprüfung und Abnahme
+
+- `NEXUS_ASSIGNMENT_POLICY.json` enthält die Regeln für alle 10 vorhandenen Typen, 203 Kern-/Fusionsprofile und 858 vorgeschlagene Aufgabenpositionen. Die ursprünglichen 3–5 Aufgaben je Effekt und ihre Stufen bleiben erhalten; Typen werden nach tatsächlicher Wirkung und Lernziel individuell gewählt. Bereits geführte Nachweise, native Voraussetzungen, XP- und Grant-Regeln bleiben unverändert.
+- Pro Aufgabe: kanonische Effekt-ID/Art/Element/Voraussetzungen prüfen, Lernziel und Reichweite/Analogie angeben, passenden Typ an vorhandenen Aspekten und gerichteten Beziehungen erzeugen, Solverprüfung, falsche Lösung, vergleichbare Schwierigkeit und Einzelabnahme. Erst nach geprüfter Versionierung kommt die Runtime-Anbindung. Keine automatische neue Fähigkeit aus einem Naturwissenschaftsmodell oder einem Zaubernamen.
+- `host/nexus-assignment-review-gate.cjs` kontrolliert Vorschläge gegen den wirklichen Profilregister- und Modellbestand, die exakte Aufgabenstufe, die vorgesehenen Lehr-IDs, einzelne Disziplinen und die vorhandene gerichtete Topologie. Doppelte Typen im gesamten Profil, nicht zugelassene Typ-/Stufenkombinationen, schwächere Platzierungs-/Ziel-/Pflichtfeld-/Optimierungs-/Wegeanforderungen, neue Aspekte und nicht bestehende Relationen werden abgefangen. Je Seed 0/7/23 werden außerdem Budgetspielraum, Optionszahlen, falsche Austauschmöglichkeiten, Lösungsanzahl und ggf. der Wechsel weg von einer Kausal-/Kreislaufaufgabe dokumentiert und sind abnahmepflichtig. Messwerte sind kein Beweis identischer kognitiver Schwierigkeit. Die Prüfwerkzeuge erzeugen niemals einen autoritativen Freigabestatus, selbst bei gültiger Eingabe.
+- `NEXUS_REPLACEMENT_CASES_01.json` konkretisiert die sieben Beispiele aus der Designentscheidung. Frostsplitter: vorgeschlagene Fehlerdiagnose Stufe 2 hat vorhandene Relationen und bleibt zur Prüfung des geänderten Lernziels offen. Trugbild: bisherige Fehlerdiagnose bleibt erhalten; konkrete optische Vorübung mit weniger Optionen/Distraktoren im Vergleich zum generischen Ausgangsrätsel muss noch hinsichtlich Schwierigkeit geprüft werden. Rattenschwarm, Arkaner Schild, Giftklinge, Heiliges Licht und Funkenkugel bleiben aufgrund ihrer noch nicht hinreichend belegten kanonischen Wirkzusammenhänge blockiert. Eine geplante zweite Wissenspfad-Aufgabe für Heiliges Licht wäre zudem eine Typdopplung.
+- Das Ausgangsregister und der vorhandene Nexus-Katalog werden nicht verändert. Die 561 strukturell passenden Positionen und 7 gleichstufigen/93 interdisziplinären/197 offenen Alternativpositionen aus den vorigen Audits bleiben Vorschlags- und Prüfungsmengen. Die 12 konkret fachlich begründeten Grundlagenkandidaten aus Paket 01 bleiben abnahmepflichtig.
+
+### Magische Aspekte: separates Prüfregister
+
+`NEXUS_MAGIC_ASPECT_PROPOSALS.json` enthält alle zehn diskutierten Konzepte und jeweils die bestehenden Vergleichsaspekte, Überlappungen, offenen Definitionen und mögliche bestehende Disziplinen. Insbesondere **MAT5 Bindung** (stoffliche Bindung), **ARC7 Resonanz** und **VIT7 Lebenskraft** dürfen nicht umgedeutet werden, um eine fehlende magische Relation zu erzwingen. Falls ein eigener Begriff benötigt wird, entscheidet der Nutzer über dessen Name, Definition, Disziplin und gerichtete Beziehungen. Es werden keine neuen Katalog-IDs reserviert und keine Kanten eingefügt. Auch die 64 vorhandenen Review-Aspekte sind nicht pauschal kanonisch abgenommen.
+
+### Freiwillige Discovery: Lernwissen und Zauberentdeckung
+
+Das 10-%-Ereignis bietet freiwillige Forschung; ohne Projekt keine automatische Belohnung. Inhaltlich sind Anwendungen bekannter Kerne, Fusionen bestehender Kerne und Vorschläge für unbekannte magische Aspektbeziehungen vorgesehen. Neue Aspekte/Beziehungen dürfen ausschließlich nach ausdrücklicher Nutzerabnahme standardisiert werden. Das bestehende Issue-only-Verfahren und der unabhängige externe Review bleiben unverändert; kein direkter PR-/Katalog-/Merge-Zugriff durch Spieler.
+
+**Technischer Abgleich:** `integration/discovery/proposal.mjs` und `gateway.mjs` akzeptieren aktuell ausschließlich `implementation-proposal` und `innovation-proposal` mit Wirkprofilen und den jeweiligen Capability-/Qualitätsnachweisen. Ein Wissens- oder Beziehungsvorschlag ist darin noch nicht als eigener Typ abbildbar. Daher nächste getrennte Arbeit: versionierte Schema-/Qualitätsprüfung für Wissensvorschläge im bestehenden Discovery-Issue-Gateway entwerfen, zur Abnahme vorlegen, Redaction/Einwilligung/Deduplizierung/Outbox/ACL/Serverport beibehalten. Keinesfalls einen fehlenden Engine-Capability-Eintrag, Score, Balance oder Simulation erfinden oder einen zweiten ungeschützten Versandweg eröffnen. Die produktive Öffnung aller vorhandenen Discovery-Ports bleibt davon unabhängig.
+
+### Nächste Roadmap
+
+1. Fachliche Einzelprüfung zunächst der Grundkerne mit bestätigten Lehrreferenzen, dann übrige Grundkerne und Fusionen; Alternativen nur mit Lernziel, konkreter Graphprüfung und vergleichbarer Schwierigkeit.
+2. Offene magische Aspekte und Beziehungen gruppiert und einzeln abnehmen; Duplikatprüfung und Randfälle der bestehenden globalen Engines.
+3. Separater Entwurf für sichere Wissens-Discovery im bestehenden Issue-Gateway, inklusive Qualitätsnachweisen und Nutzerabnahme des Schemas.
+4. Abgenommene Profile versionieren; Native Nexus-Auswertung, Werkbänke, bestätigte Lehrnachweise und Discovery-ID atomar mit dem bestehenden Spielstand verknüpfen. Keine neue Speicherarchitektur.
+5. Native Desktop-/iPad- und Regressionstests, dann Review; keine Veröffentlichung oder Merge in diesem Schritt.

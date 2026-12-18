@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSALS_ONLY_NO_CATALOG_MUTATION",
+  "catalogBlob": "30cd45b65aefac666d1892ac0a827aa6f84880d7",
+  "notes": [
+    "Einzelabnahme aller neuen Aspekte, Namen, Disziplinen und Relationen erforderlich.",
+    "Die 64 vorhandenen Aspekte im Review-Katalog bleiben unverändert und selbst nicht pauschal kanonisch abgenommen.",
+    "Bestehende IDs sind Vergleichspunkte, keine vorgeschlagenen neuen Kanten. Keine IDs für neue Aspekte reserviert."
+  ],
+  "entries": [
+    {
+      "name": "Bindung",
+      "existingAspectIds": [
+        "MAT5"
+      ],
+      "assessment": "NAMENSKOLLISION",
+      "overlap": "MAT5 bezeichnet Bindungen zwischen Teilchen; für magische Verbindungen ggf. eigener Begriff Sphärenbindung.",
+      "definitionRequired": "Magische Bindung an Objekt, Wesen, oder Zauberparameter abgrenzen; nicht mit stofflicher Bindung gleichsetzen.",
+      "possibleDisciplines": [
+        "ARC",
+        "MAT"
+      ],
+      "approval": "PENDING_USER_REVIEW",
+      "newCatalogId": null,
+      "relations": []
+    },
+    {
+      "name": "Manifestation",
+      "existingAspectIds": [
+        "MAT1",
+        "MAT8"
+      ],
+      "assessment": "NEUER_BEGRIFF_ZUR_ABNAHME",
+      "overlap": "Materie und Rekonstruktion erklären keine Erzeugung eines magischen Konstrukts.",
+      "definitionRequired": "Nur real vorhandene Materialisierungs- und Beschwörungsmechaniken belegen.",
+      "possibleDisciplines": [
+        "ARC",
+        "MAT"
+      ],
+      "approval": "PENDING_USER_REVIEW",
+      "newCatalogId": null,
+      "relations": []
+    },
+    {
+      "name": "Integrität",
+      "existingAspectIds": [
+        "MAT5",
+        "MAT6",
+        "MAT7"
+      ],
+      "assessment": "BESTAND_ZUERST_PRUEFEN",
+      "overlap": "Stoffliche Bindung, Härte und Riss sind Teilaspekte; Schildkapazität ist eine andere Mechanik.",
+      "definitionRequired": "Materialintegrität von magischer Barrierenintegrität trennen; ggf. spezifischer Begriff.",
+      "possibleDisciplines": [
+        "MAT",
+        "ARC"
+      ],
+      "approval": "PENDING_USER_REVIEW",
+      "newCatalogId": null,
+      "relations": []
+    },
+    {
+      "name": "Zerfall",
+      "existingAspectIds": [
+        "MAT7",
+        "MAT8",
+        "ALC8"
+      ],
+      "assessment": "BESTAND_ZUERST_PRUEFEN",
+      "overlap": "Riss, Rekonstruktion und Stoffbilanz bilden Teilbezüge; Auflösung ist kein pauschaler Fluch.",
+      "definitionRequired": "Nur belegte Desintegration oder materialbezogenen Zerfall, keine implizite Zersetzung durch cursed.",
+      "possibleDisciplines": [
+        "MAT",
+        "ALC"
+      ],
+      "approval": "PENDING_USER_REVIEW",
+      "newCatalogId": null,
+      "relations": []
+    },
+    {
+      "name": "Regeneration",
+      "existingAspectIds": [
+        "VIT7",
+        "VIT5",
+        "VIT6",
+        "MAT8"
+      ],
+      "assessment": "NEUER_BEGRIFF_ZUR_ABNAHME",
+      "overlap": "Lebenskraft und Stofftransport sind Grundlagen; Rekonstruktion betrifft Materie.",
+      "definitionRequired": "Magische Heilung, Erholung und begrenzte Wiederherstellung getrennt modellieren.",
+      "possibleDisciplines": [
+        "VIT"
+      ],
+      "approval": "PENDING_USER_REVIEW",
+      "newCatalogId": null,
+      "relations": []
+    },
+    {
+      "name": "Resonanzbindung",
+      "existingAspectIds": [
+        "ARC7",
+        "ARC8",
+        "MAT5"
+      ],
+      "assessment": "BESTAND_ZUERST_PRUEFEN",
+      "overlap": "Resonanz und Dämpfung vorhanden; magnetische, materielle und magische Kopplung nicht gleichsetzen.",
+      "definitionRequired": "Prüfen, ob ein spezifischer neuer Begriff überhaupt notwendig ist.",
+      "possibleDisciplines": [
+        "ARC"
+      ],
+      "approval": "PENDING_USER_REVIEW",
+      "newCatalogId": null,
+      "relations": []
+    },
+    {
+      "name": "Essenz",
+      "existingAspectIds": [
+        "VIT7",
+        "ARC6"
+      ],
+      "assessment": "NEUER_BEGRIFF_ZUR_ABNAHME",
+      "overlap": "Lebenskraft und Potenz sind keine Belege für Seelen oder nekromantische Substrate.",
+      "definitionRequired": "Lore-Definition und kanonische Zaubermechanik vor jeder Beziehung klären.",
+      "possibleDisciplines": [
+        "ARC",
+        "VIT"
+      ],
+      "approval": "PENDING_USER_REVIEW",
+      "newCatalogId": null,
+      "relations": []
+    },
+    {
+      "name": "Wille",
+      "existingAspectIds": [
+        "ARC6",
+        "VIT7"
+      ],
+      "assessment": "NEUER_BEGRIFF_ZUR_ABNAHME",
+      "overlap": "Potenz und Lebenskraft sind nicht Bewusstsein oder Entscheidungsvermögen.",
+      "definitionRequired": "Nur bestätigte Einfluss-, Bewusstseins- oder Kontrollmechaniken zuordnen.",
+      "possibleDisciplines": [
+        "ARC",
+        "VIT"
+      ],
+      "approval": "PENDING_USER_REVIEW",
+      "newCatalogId": null,
+      "relations": []
+    },
+    {
+      "name": "Projektion",
+      "existingAspectIds": [
+        "OPT7",
+        "OPT8",
+        "ARC3",
+        "ARC4"
+      ],
+      "assessment": "BESTAND_ZUERST_PRUEFEN",
+      "overlap": "Bild, Schatten und Wellenbezüge bilden optische Grundlagen, keine allgemeine magische Projektion.",
+      "definitionRequired": "Illusionsprojektion von Fernwirkung und Bewusstseinsprojektion unterscheiden.",
+      "possibleDisciplines": [
+        "OPT",
+        "ARC"
+      ],
+      "approval": "PENDING_USER_REVIEW",
+      "newCatalogId": null,
+      "relations": []
+    },
+    {
+      "name": "Verankerung",
+      "existingAspectIds": [
+        "ARC2",
+        "MAT5",
+        "ARC7"
+      ],
+      "assessment": "NEUER_BEGRIFF_ZUR_ABNAHME",
+      "overlap": "Taktsiegel, materielle Bindung und Resonanz sind unterschiedliche Bestandskonzepte.",
+      "definitionRequired": "Räumliche, zeitliche und auslösergebundene Wirkungen nur anhand vorhandener Runen-/Ritualregeln modellieren.",
+      "possibleDisciplines": [
+        "ARC",
+        "MAT"
+      ],
+      "approval": "PENDING_USER_REVIEW",
+      "newCatalogId": null,
+      "relations": []
+    }
+  ]
+}

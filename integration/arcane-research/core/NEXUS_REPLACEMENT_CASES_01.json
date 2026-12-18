@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "status": "REVIEW_ONLY_NOT_RUNTIME",
+  "sourceRegisterBlob": "32707c301cca0cd4fc1d4264935597520ca2a72c",
+  "notes": [
+    "Die vorgeschlagenen Zielformate sind didaktische Ziele, nicht automatisch mit dem aktuellen Aspektgraphen umsetzbar.",
+    "Auch ein gültiger Kandidat im Gate benötigt Einzelabnahme; bei einer späteren Abnahme ist der gesamte Aufgabenplan einschließlich aller ursprünglichen und neuen Lernziele zu prüfen."
+  ],
+  "entries": [
+    {
+      "effectId": "frostsplitter",
+      "position": 2,
+      "original": {
+        "type": "Kausalkette",
+        "tier": 2
+      },
+      "desiredType": "Fehlerdiagnose",
+      "status": "TECHNICAL_CANDIDATE_REQUIRES_REVIEW",
+      "reviewNeed": "Thermische Zustandsbegriffe diagnostizieren; Wegfall der Kausalprüfung und höherer Aufwand ausdrücklich abnehmen.",
+      "proposal": {
+        "position": 2,
+        "spec": {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "THE3",
+            "THE4",
+            "THE5",
+            "THE6"
+          ]
+        },
+        "lessonIds": [
+          "THE-002",
+          "THE-010"
+        ],
+        "learningGoal": "Zustandsbegriffe als begrenzten Zusammenhang unterscheiden.",
+        "limitation": "Keine kausale Abkühlungskette; keine zusätzliche Kampfwirkung.",
+        "scope": "FOUNDATION_OR_ANALOGY"
+      }
+    },
+    {
+      "effectId": "rattenschwarm",
+      "position": 2,
+      "original": {
+        "type": "Kreislauf",
+        "tier": 2
+      },
+      "desiredType": "Wissensnetz",
+      "status": "BLOCKED_NO_CANONICAL_MECHANISM_OR_RELATION",
+      "reviewNeed": "Natur-Schadenszauber; keine dauerhafte Beschwörung oder Schwarmsteuerung aus dem Namen ableiten. Vor einem Wissensnetz eine kanonische Erklärung koordinierter Schadenswirkung und passende Beziehungen bestätigen.",
+      "proposal": null
+    },
+    {
+      "effectId": "arkanschild",
+      "position": 2,
+      "original": {
+        "type": "Stabilisierung",
+        "tier": 2
+      },
+      "desiredType": "Stabilisierung",
+      "status": "BLOCKED_NO_CANONICAL_MECHANISM_OR_RELATION",
+      "reviewNeed": "Bereits der richtige Typ. Kapazität/Aufnahme des bestehenden Schilds belegen; Integrität als mögliche Erweiterung separat prüfen, keine automatische Übernahme von Resonanzdämpfung.",
+      "proposal": null
+    },
+    {
+      "effectId": "giftklinge",
+      "position": 2,
+      "original": {
+        "type": "Stabilisierung",
+        "tier": 2
+      },
+      "desiredType": "Aspektbudget",
+      "status": "BLOCKED_NO_CANONICAL_MECHANISM_OR_RELATION",
+      "reviewNeed": "Natur-Beschichtung; Lösungs-Konzentration ist ein Grundlagenbezug, aber kein Beschichtungsbudget. Keine chemische Giftwirkung, Dosierung oder zusätzliche Statuswirkung ableiten.",
+      "proposal": null
+    },
+    {
+      "effectId": "heiligeslicht",
+      "position": 2,
+      "original": {
+        "type": "Stabilisierung",
+        "tier": 2
+      },
+      "desiredType": "Wissenspfad",
+      "status": "BLOCKED_NO_CANONICAL_MECHANISM_OR_RELATION",
+      "reviewNeed": "Heilung ist registriert. VIT-002 liefert Licht/Lebensprozesse als Grundlagen, keine Heilungsursache. Regeneration separat prüfen; Wissenspfad ist bereits Position 1, daher keine doppelte Aufgabe.",
+      "proposal": null
+    },
+    {
+      "effectId": "funkenkugel",
+      "position": 2,
+      "original": {
+        "type": "Kausalkette",
+        "tier": 2
+      },
+      "desiredType": "Fehlerdiagnose",
+      "status": "BLOCKED_NO_CANONICAL_MECHANISM_OR_RELATION",
+      "reviewNeed": "Blitz-Schaden, nicht erzeugtes Magnetfeld. Diagnostizierbare Entladung benötigt geeignete Relation für Speicherung/Entladung oder bestätigte alternative Lehrreferenz; nicht mit allgemeiner Stromkreisdiagnose verwechseln.",
+      "proposal": null
+    },
+    {
+      "effectId": "trugbild",
+      "position": 3,
+      "original": {
+        "type": "Fehlerdiagnose",
+        "tier": 2
+      },
+      "desiredType": "Fehlerdiagnose",
+      "status": "TECHNICAL_CANDIDATE_REQUIRES_REVIEW",
+      "reviewNeed": "Bestehenden Typ behalten; optische Grundlagen als Vorübung. Reduzierte Zahl plausibler Optionen/Distraktoren im Vergleich zum generischen Ausgangsrätsel zur Schwierigkeit abnehmen.",
+      "proposal": {
+        "position": 3,
+        "spec": {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        "lessonIds": [
+          "OPT-003"
+        ],
+        "learningGoal": "Verwechslungen zwischen Spektrum, Brennpunkt, Bild und Schatten erkennen.",
+        "limitation": "Optische Vorübung, keine vollständige Simulation der Illusion oder der Blindheit.",
+        "scope": "FOUNDATION_OR_ANALOGY"
+      }
+    }
+  ]
+}
