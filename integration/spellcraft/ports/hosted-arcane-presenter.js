@@ -338,6 +338,21 @@
   const title=document.createElement('h2');title.id='vc-admin-title';bank.prepend(title);
   hide($('experiment'));
   const wrap=document.createElement('div');wrap.style.cssText='max-width:100%;overflow:auto';$('build-board').before(wrap);wrap.append($('build-board'));
+  // Give line-only SVG groups a nonzero midpoint touch target.
+  const buildBoard=$('build-board');
+  function wireTargets(){
+   for(const g of buildBoard.querySelectorAll('g[data-build-key]')){
+    const line=g.querySelector('line[stroke="transparent"]');
+    if(!line||g.querySelector('[data-vc-wire-target]'))continue;
+    const x=(Number(line.getAttribute('x1'))+Number(line.getAttribute('x2')))/2;
+    const y=(Number(line.getAttribute('y1'))+Number(line.getAttribute('y2')))/2;
+    const hit=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    for(const [k,v] of Object.entries({x:x-18,y:y-18,width:36,height:36,fill:'transparent','pointer-events':'all','data-vc-wire-target':'true'}))hit.setAttribute(k,v);
+    g.append(hit);
+   }
+  }
+  new MutationObserver(wireTargets).observe(buildBoard,{childList:true});
+  wireTargets();
   let removeArt=null;
   const nCheck=$('n2-check').onclick,bCheck=$('build-check').onclick;
   function showSeal(target,ok){const n=$(target);n.parentElement.querySelector('.vc-admin-extra-seal')?.remove();const img=document.createElement('img');img.className='vc-admin-extra-seal';img.alt='';img.src='visuals/lab-art/ui-'+(ok?'success':'error')+'-seal.webp';img.style.cssText='width:38px;height:38px;object-fit:contain';n.before(img);}
