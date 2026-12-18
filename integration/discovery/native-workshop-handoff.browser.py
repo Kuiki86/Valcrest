@@ -82,7 +82,13 @@ try:
             solution=lab.evaluate("()=>{const a=ResearchLab.solve(p)[0];return ResearchLab.fields(p).map(([k])=>String(a[k]))}")
             for i,value in enumerate(solution):
                 frame.locator('#controls select').nth(i).select_option(value.lower() if value in ('true','false') else value)
-            frame.get_by_role('button',name='I · Denkanstoß').click()
+            # The compact native workbench moved hints into a disclosure.
+            # Exercise the user-visible route, preserving actual hint and XP assertions.
+            help_panel=frame.locator('.vc-workbench-help')
+            expect(help_panel.locator('summary')).to_be_visible()
+            if help_panel.get_attribute('open') is None:
+                help_panel.locator('summary').click()
+            frame.get_by_role('button',name='I · Denkanstoß',exact=True).click()
             expected_hint=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require(process.argv[1]).loadLessonContent().lessons['ELE-001'].hints[0]))",str(root/'integration/spellcraft/ports/arcane-reference-content.cjs')]))
             expect(frame.locator('#hints')).to_contain_text(expected_hint)
             frame.locator('#submit').click()

@@ -114,7 +114,7 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
    try{researchPlans.push(wrap(d,{plan:workshop.discoveryPlan(copy(env),copy(d))}));}catch(_){/* stale or foreign plan: not shown */}
   }
   const screen=discovery.buildDiscoveryScreen({context,registry,discoveries:copy(records),visibleSchools:visibleSchools(s).map(x=>({id:x.id,name:x.name,kind:x.kind})),
-   visibleMentors:visibleMentors(s),researchPlans,actionGrants:current.map(d=>wrap(d,{actions:LOCAL_ACTIONS.filter(a=>a!=='researchComplete'||researchDone(env,d))})),
+   visibleMentors:visibleMentors(s),researchPlans,actionGrants:records.filter(d=>d.ownerId===ownerId).map(d=>wrap(d,{actions:d.catalogRevision===c.revision?LOCAL_ACTIONS.filter(a=>a!=='researchComplete'||researchDone(env,d)):['revise']})),
    questionOptions:current.filter(d=>['candidate','classified','researching'].includes(d.stage)).map(d=>options(env,d))});
   for(const r of screen.records){
    const d=current.find(x=>x.id===r.id),x=d&&rediscoveryOf(s,d);
@@ -214,3 +214,4 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
  return Object.freeze({enabled:true,researchMode:'native',readScreen,execute,newId:()=>{const x=newId();ok(id(x),'LOCAL_DISCOVERY_ID');return x;}});
 }
 module.exports={createLocalDiscoveryHost,knownEffectIds,relatedEffectIds,nativeMatch,fusionMatch,familyOf,LOCAL_ACTIONS};
+

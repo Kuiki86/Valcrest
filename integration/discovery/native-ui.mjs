@@ -12,8 +12,8 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
  const add=(parent,tag,text)=>{const n=el(tag,text);parent.append(n);return n;};
  const message=el('p');message.setAttribute('role','status');
  const button=(parent,label,fn,disabled=false)=>{const b=add(parent,'button',label);b.type='button';b.disabled=busy||disabled;b.addEventListener('click',fn);return b;};
- const options=(parent,label,items)=>{const wrap=add(parent,'label',label+' '),s=add(wrap,'select');for(const x of items){const o=add(s,'option',x.label);o.value=x.value;}return s;};
- const field=(parent,label,tag='input')=>{const wrap=add(parent,'label',label+' ');return add(wrap,tag);};
+ const options=(parent,label,items)=>{const wrap=add(parent,'label',label+' '),s=add(wrap,'select');s.setAttribute('aria-label',label);for(const x of items){const o=add(s,'option',x.label);o.value=x.value;}return s;};
+ const field=(parent,label,tag='input')=>{const wrap=add(parent,'label',label+' '),control=add(wrap,tag);control.setAttribute('aria-label',label);return control;};
  const announce=text=>{message.textContent=text;};
  async function refresh(){
   if(closed)return;
@@ -56,6 +56,22 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
    const panel=add(root,'article');add(panel,'h3',r.title);add(panel,'p',r.intent);
    add(panel,'p',(r.schoolName??'Schule offen')+' · '+r.stageLabel);
    if(r.stale)add(panel,'p','Katalog geändert: erneute Prüfung erforderlich.');
+   // The existing host owns revision, evidence reset and experimental
+   // revocation. Submit only the editable basics, never old proof/profile.
+   if(screen.hostReady===true&&r.actions.includes('revise')){
+    const edit=add(panel,'details');add(edit,'summary','Entdeckung überarbeiten');
+    add(edit,'p','Die Entdeckung beginnt erneut als Entwurf. Zugeordnete Forschungsaufgaben und bestätigte Antworten müssen neu geprüft werden. Ein experimenteller Zauber aus dieser Entdeckung wird entzogen; bereits verbrauchte Ressourcen werden nicht durch diese Aktion zurückerstattet.');
+    const title=field(edit,'Neuer Name'),intent=field(edit,'Neue Wirkungsidee','textarea');
+    title.value=r.title;title.maxLength=120;intent.value=r.intent;intent.maxLength=2000;
+    const kind=options(edit,'Neue Art',kinds.map(k=>({value:k,label:names[k]??k})));kind.value=r.kind;
+    const school=options(edit,'Neue Hauptschule',[{value:'',label:'Noch offen'},...screen.schools.map(s=>({value:s.id,label:s.name}))]);
+    school.value=screen.schools.some(s=>s.id===r.schoolId)?r.schoolId:'';
+    button(edit,'Überarbeitung verbindlich speichern',()=>{
+     const row=screen.schools.find(s=>s.id===school.value),draft={kind:kind.value,title:title.value.trim(),intent:intent.value.trim(),...(row?{primarySchoolId:row.id,schoolKind:row.kind}:{})};
+     if(!draft.title||!draft.intent){announce('Bitte Name und Wirkungsidee angeben.');return;}
+     return run(()=>submit('revise',r.id,{draft}));
+    });
+   }
    if(screen.hostReady===true&&r.experimental)add(panel,'p','Persönlich experimentell freigegeben.');
    if(r.mentorNames.length)add(panel,'p','Lehrmeister: '+r.mentorNames.join(', '));
    if(r.masteryReserve)add(panel,'p','Meisterschaftsreserve: '+r.masteryReserve.remainingRanks);
@@ -105,3 +121,4 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
  draw();const ready=refresh().catch(()=>{announce('Entdeckungsansicht derzeit nicht verfügbar.');});
  return Object.freeze({ready,refresh,close(){closed=true;root.replaceChildren();}});
 }
+
