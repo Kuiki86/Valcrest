@@ -324,6 +324,10 @@
    #visual{min-width:0}
    #n2-board{max-height:none}
    #n2-board .nexus-editable{touch-action:manipulation}
+   /* The atlas artwork may have a larger SVG bounding box than its hex.
+      Hit-test only the editable hexagon itself, never its decoration or adjacent fixed tiles. */
+   #n2-board g[data-key],#n2-board g[data-key] *{pointer-events:none}
+   #n2-board g.nexus-editable > path:first-child{pointer-events:visiblePainted;cursor:pointer}
    #build-board{min-width:480px;max-height:none!important}
    #build-board svg{touch-action:manipulation}
    @media(max-width:480px){.deep-lab{padding:6px}.row>*{min-width:0}button{overflow-wrap:anywhere}.toolbar button{flex:1 1 44%}}

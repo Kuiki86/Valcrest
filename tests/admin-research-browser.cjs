@@ -105,7 +105,10 @@ async function open(page,id){
      const solution=await lab.evaluate(i=>{const tier=Nexus2.minTiers[i],p=Nexus2.generate(i,tier,17);return {tier,initial:p.initial,answer:Nexus2.solve(p).solutions[0]};},i);
      A.equal(await picker.locator('#n2-tier').inputValue(),String(solution.tier));
      for(const key of new Set([...Object.keys(solution.initial),...Object.keys(solution.answer)])){
-      await picker.locator('#n2-board [data-key="'+key+'"]').click();
+      const hex=picker.locator('#n2-board g.nexus-editable[data-key="'+key+'"]');
+      // Click the actual hexagon, not the group bounds (which include the atlas artwork).
+      await hex.locator(':scope > path').first().click();
+      A.equal(await hex.getAttribute('aria-pressed'),'true',id+' selected '+key);
       await picker.locator('#n2-palette').selectOption(solution.answer[key]??'');
       await picker.locator('#n2-apply').click();
      }
