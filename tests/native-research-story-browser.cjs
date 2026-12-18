@@ -384,10 +384,23 @@ async function verifyPaidLevelTwo(page){
    // The earlier live release schedules a background PWA signature probe.
    // Finish that real same-origin request before navigating away, so WebKit
    // cannot cancel the fetch mid-read. Keep all page-error assertions.
+   // Observe the actual legacy update check promise, rather than global
+   // networkidle (unrelated page resources can keep Chromium busy).
+   // This wraps completion only; original fetches, errors and UI are intact.
+   await page.addInitScript(()=>{
+    if(location.pathname!=='/legacy/index.html')return;
+    const observed={inFlight:0,completed:0};window.__vcLegacyCheck=observed;let wrapped;
+    Object.defineProperty(window,'vcCheck',{configurable:true,get:()=>wrapped,set:fn=>{
+     wrapped=function(...args){
+      observed.inFlight++;
+      return Promise.resolve(fn.apply(this,args)).finally(()=>{observed.inFlight--;observed.completed++});
+     };
+    }});
+   });
    const legacyProbe=page.waitForResponse(r=>{const u=new URL(r.url());return u.pathname==='/legacy/index.html'&&u.searchParams.has('vc_update');},{timeout:20000});
    await ready(page,root+'legacy/index.html');await seed(page);
    const probe=await legacyProbe;A.ok(probe.ok(),'legacy signature probe');A.equal(await probe.finished(),null);
-   await page.waitForLoadState('networkidle');
+   await page.waitForFunction(()=>window.__vcLegacyCheck?.completed>0&&window.__vcLegacyCheck.inFlight===0,{},{timeout:20000});
    await ready(page,root+'index.html');await resume(page);
    await page.waitForFunction(()=>S.loc==='arkanum'&&S.scene?.ort==='Zauberwerkstatt');
    await verifyWorkshopVisit(page);
