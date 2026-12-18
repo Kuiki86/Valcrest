@@ -162,3 +162,36 @@ Der Host-Audit `nexus-themed-alternative-review.cjs` bewertet die 297 strukturel
 * Keine neuen Aspektbeziehungen, Grundkerne, Rätselzuordnungen, Spielstandänderungen oder Auszahlungen werden durch diese Werkzeuge erzeugt. Alle Vorschläge verbleiben im Review; 197 Lücken bleiben offen. Die individuelle fachliche Eignung ist auch für die bisherigen 561 strukturellen Kandidaten noch gesondert abzunehmen.
 
 **Offene Designentscheidung:** Darf ein nicht sinnvoll passender Typ bei gleicher Schwierigkeit nach individueller fachlicher Prüfung ersetzt werden, oder sollen bestehende disziplinübergreifende Beziehungen bzw. neue Beziehungen jeweils separat vorgeschlagen werden? Bis zur Abnahme bleibt die Aufgabenliste unverändert.
+
+
+## Individuelle Fachprüfung, Paket 01 (12 Bestandskerne)
+
+`NEXUS_SEMANTIC_REVIEW_BATCH_01.json` hält je Kern die registrierte Art, das Element und Grundmana, den exakten nativen Definitionsausschnitt aus `data/app/01-basis.js`, die bisherigen Lehrreferenzen sowie jede ursprüngliche Aufgabenposition fest. Alle 123 Lehr-IDs der aktuellen Curriculumübersicht wurden beim Quellabgleich geprüft; die verwendeten Lehr-IDs sind enthalten.
+
+| Kern | Fachliche Grundlagenkandidaten zur Abnahme | Fachlich offen |
+|---|---:|---:|
+| Funke | 3 | 0 |
+| Frostsplitter | 2 | 1 |
+| Arkaner Schild | 0 | 3 |
+| Fluchnadel | 0 | 3 |
+| Segensklinge | 1 | 2 |
+| Giftklinge | 1 | 2 |
+| Funkenkugel | 2 | 1 |
+| Trugbild | 2 | 1 |
+| Blutpakt | 0 | 3 |
+| Loa-Fluch | 0 | 3 |
+| Rattenschwarm | 0 | 3 |
+| Heiliges Licht | 1 | 2 |
+| Gesamt | 12 | 24 |
+
+Sechs der zwölf konkreten Kandidaten stützen sich auf eine bereits bestätigte direkte Lehrreferenz aus Entscheidung 46; die restlichen sechs verwenden vorgeschlagene Lehrreferenzen. **Keiner der zwölf ist eine bereits bestätigte Nexus-Aufgabe.** Jeder Kandidat benennt einen Lernzweck und ausdrücklich die Grenze der Analogie. Eine Lehrreferenz ist insbesondere kein Nachweis der nativen Wirkmechanik.
+
+Beispiele:
+- Funke: Feuer, Wärmeübertragung und bedingter Temperaturanstieg; kein Brennstatus aus der Aufgabe ableiten.
+- Frostsplitter: Phasenwechsel als Begriffsbeziehung; die bestehende Frostfolge ist keine kausale Abkühlungskette. Die Kausalkette bleibt offen.
+- Giftklinge: Konzentration von Lösungen als Hintergrundwissen, nicht als Giftwirkung; keine automatische Übernahme einer geometrischen Runenalternative.
+- Funkenkugel: elektrische Grundlagen ohne ein zusätzliches magnetisches Kampffeld; kein künstlicher Ersatz der Kausalkette durch einen Magnetismusversuch.
+- Rattenschwarm und Blutpakt: Schadenszauber gemäß nativer Definition; keine zusätzliche Beschwörungs-, Lebens- oder Paktmechanik aus dem Namen ableiten.
+- Heiliges Licht: bestehende VIT-002-Referenz als begrenzter Grundlagentransfer, keine Erklärung magischer Heilung durch Photosynthese.
+
+Der neue Test prüft vollständige Zuordnung der 36 ursprünglichen Positionen, exakt unveränderte Typen/Stufen, Disziplinenzugehörigkeit, bestehende Lehrreferenzen, Lösbarkeit und falsche Alternativen bei drei Seeds und den Abgleich mit den nativen Kernsignaturen. Die Daten sind ausdrücklich review-only. Keine automatische Übernahme, keine Runtime-Anbindung, keine neuen Aspekte und keine Änderungen an der Wirklogik.
