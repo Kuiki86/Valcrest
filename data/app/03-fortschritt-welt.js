@@ -94,10 +94,11 @@ function spellcraftStudyMentorHere(){
 // native host, which re-checks everything against the save.
 function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId,onClose}){
  const t=S.spellcraft?.workshop?.attempts?.[launch?.attemptId];
- if(!t||t.trial!=='arcane-structured-v1'||t.status!=='open'||t.structured?.seed!==t.seed||typeof t.structured.modelRevision!=='string')throw Error('WORKSHOP_STRUCTURED_ATTEMPT');
+ const scalar={weigh:'MEC-001',mirror:'OPT-001',nodeRead:'ELE-006'}[t?.trial];
+ if(!t||t.status!=='open'||(scalar?scalar!==t.taskId||![0,1,2].includes(t.stage):t.trial!=='arcane-structured-v1'||t.structured?.seed!==t.seed||typeof t.structured.modelRevision!=='string'))throw Error('WORKSHOP_STRUCTURED_ATTEMPT');
  const doc=root.ownerDocument,frame=doc.createElement('iframe');let mounted=null,closed=false;
  frame.title='Forschungslabor';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
- frame.style.cssText='width:100%;height:min(78vh,900px);border:0;border-radius:8px;background:#1b140e';
+ frame.style.cssText='display:block;width:100%;height:min(72dvh,780px);border:0;border-radius:8px;background:#101820';
  const status=doc.createElement('p');status.setAttribute('role','status');status.textContent='Das Labor wird vorbereitet …';
  root.replaceChildren(status,frame);
  function dispose(){if(closed)return;closed=true;try{mounted?.dispose();}catch(_){}frame.remove();status.remove();onClose();}
@@ -108,7 +109,7 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
   script.onload=()=>{
    if(closed)return;
    try{
-    mounted=w.ValcrestHostedArcanePresenter.mount({launch:{attemptId:t.attemptId,taskId:t.taskId,seed:t.seed,modelRevision:t.structured.modelRevision,helpLevel:t.helpLevel},
+    mounted=w.ValcrestHostedArcanePresenter.mount({launch:{attemptId:t.attemptId,taskId:t.taskId,seed:t.seed,modelRevision:t.structured?.modelRevision,helpLevel:t.helpLevel,...(scalar?{scalar:t.trial,stage:t.stage,prompt:launch.prompt}:{})},
      submitAnswer,requestHelp,newId,onClose:()=>{mounted=null;dispose();}});
     status.textContent='';
    }catch(_){status.textContent='Labor nicht verfügbar. Bitte Werkstatt neu öffnen.';}
@@ -118,6 +119,21 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
  },{once:true});
  frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;
  return Object.freeze({dispose});
+}
+// Read-only instruction uses the original pinned lab. No native start,
+ // reservation or reward is created until the player explicitly enters the exam.
+function spellcraftMountResearchLesson(root,row,{onClose,onExam}){
+ const frame=root.ownerDocument.createElement('iframe');frame.title='Unterricht · '+row.name;frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+ frame.style.cssText='display:block;width:100%;height:min(72dvh,780px);border:0;border-radius:8px;background:#101820';
+ let closed=false;
+ const close=()=>{if(closed)return;closed=true;frame.remove();onClose();};
+ frame.addEventListener('load',()=>{
+  if(closed)return;
+  const d=frame.contentDocument,w=frame.contentWindow,script=d.createElement('script');script.src=new URL('integration/spellcraft/ports/hosted-arcane-presenter.js',document.baseURI).href;
+  script.onload=()=>{if(!closed)try{w.ValcrestHostedArcanePresenter.mountLesson({taskId:row.taskId,mentorName:row.mentorName,onClose:close,onExam:()=>{if(closed)return;closed=true;frame.remove();onExam();}});}catch(e){close();}};
+  script.onerror=close;d.head.append(script);
+ },{once:true});
+ frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;root.replaceChildren(frame);return {dispose:close};
 }
 let spellcraftResearchOpening=false;
 // Admin test shortcut, not an alternative research host or grant path.
@@ -140,7 +156,26 @@ function devLehreAllowed(){
 function devLehreMenu(){
  if(!devLehreAllowed()||$('#modal').classList.contains('on'))return;
  const buttons=Object.entries(DEV_LEHRE).map(([id,[label]])=>'<button class="opt" data-a="devLehrePick" data-v="'+id+'"><span><b>'+esc(label)+'</b><br><span class="small mute">Forschungswerkstatt öffnen</span></span></button>').join('');
- modal('<h2>Lehre · admin_dev</h2><p class="small">Testzugang: Wechsel zur Zauberwerkstatt im Arkanum mit einem zuständigen Lehrmeister. Die Szene wird im Spielstand gespeichert. Lehrreihenfolge, Kosten und Forschungs-EP bleiben unverändert.</p><div class="opts" data-dev-lehre-menu>'+buttons+'</div><button data-a="close">Schließen</button>');
+ modal('<h2>Lehre · admin_dev</h2><div id="vc-admin-lab-picker"></div><p class="small">Testzugang: Wechsel zur Zauberwerkstatt im Arkanum mit einem zuständigen Lehrmeister. Die Szene wird im Spielstand gespeichert. Lehrreihenfolge, Kosten und Forschungs-EP bleiben unverändert.</p><div class="opts" data-dev-lehre-menu>'+buttons+'</div><button data-a="close">Schließen</button>');
+ devLehreMountPicker();
+}
+// Independent, read-only admin acceptance. The entire catalog is loaded from
+// the same original curriculum as the native workshop, never from progress.
+function devLehreMountPicker(){
+ const root=document.getElementById('vc-admin-lab-picker');
+ if(!root||!devLehreAllowed()||!$('#mbox').contains(root))return;
+ const owner=S,slot=U.slot,run=S.persist.run_id,rev=S.persist.revision;
+ const active=()=>root.isConnected&&$('#modal').classList.contains('on')&&devLehreAllowed()&&S===owner&&U.slot===slot&&S.persist.run_id===run&&S.persist.revision===rev;
+ const frame=document.createElement('iframe');frame.title='Minispiel-Abnahme';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+ frame.style.cssText='display:block;width:100%;height:min(68dvh,740px);border:0;border-radius:8px;background:#181613';
+ const status=document.createElement('p');status.textContent='Minispielkatalog wird geladen …';root.append(status,frame);
+ frame.addEventListener('load',()=>{
+  if(!active())return;
+  const d=frame.contentDocument,w=frame.contentWindow,script=d.createElement('script');script.src=new URL('integration/spellcraft/ports/hosted-arcane-presenter.js',document.baseURI).href;
+  script.onload=()=>{if(!active())return;try{w.ValcrestHostedArcanePresenter.mountAdminPicker({active});status.remove();}catch(e){status.textContent='Minispielkatalog nicht verfügbar.';}};
+  script.onerror=()=>{status.textContent='Minispielkatalog nicht verfügbar.';};d.head.append(script);
+ },{once:true});
+ frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;
 }
 async function devLehrePick(id){
  if(!devLehreAllowed()||!Object.hasOwn(DEV_LEHRE,id)||!$('#modal').classList.contains('on')||!$('#mbox').querySelector('[data-dev-lehre-menu]'))return;
@@ -189,7 +224,7 @@ async function spellcraftOpenResearchWorkshop(discipline=null){
   let observer,panel,disposed=false;
   const active=()=>!disposed&&current()&&shell.classList.contains('on')&&box.contains(root);
   const close=()=>{if(disposed)return;disposed=true;observer?.disconnect();panel?.dispose();if(shell.classList.contains('on')&&box.contains(root)){closeModal();render();}};
-  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,mountStructured:spellcraftMountHostedArcane,
+  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,mountStructured:spellcraftMountHostedArcane,mountLesson:spellcraftMountResearchLesson,
    revision:()=>{if(!active())throw Error('WORKSHOP_CONTEXT');return S.persist.revision;}});
   observer=new MutationObserver(()=>{if(!active()){observer.disconnect();panel.dispose();disposed=true;}});
   observer.observe(shell,{attributes:true,attributeFilter:['class']});observer.observe(box,{childList:true});

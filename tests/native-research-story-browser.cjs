@@ -91,21 +91,25 @@ async function verifyDisciplineEntrances(page){
   }else{
    const expectedTrial={'MEC-001':'weigh','OPT-001':'mirror','ELE-006':'nodeRead'}[id];
    A.ok(expectedTrial);A.equal(attempt.trial,expectedTrial);
-   const form=panel.locator('[data-spellcraft-trial="'+expectedTrial+'"]');
-   await form.waitFor({state:'visible',timeout:30000});
+   const frame=page.frameLocator('#vc-native-research-workshop iframe');
+   await frame.locator('body[data-hosted-scalar="'+expectedTrial+'"]').waitFor({timeout:30000});
+   const visual=frame.locator('#visual svg').first();await visual.waitFor({state:'visible'});
+   const field=frame.locator('#controls select');A.equal(await field.count(),1);
    const max=expectedTrial==='weigh'?4:expectedTrial==='mirror'?5:100;
    const good=expectedTrial==='nodeRead'?referenceTrials.nodeRead(attempt.stage).other:
     Array.from({length:max},(_,i)=>i+1).find(n=>referenceTrials[expectedTrial](attempt.stage,n).win);
    A.ok(Number.isInteger(good)&&good>=1&&good<=max);
-   const wrong=good===1?2:1,field=form.getByRole('spinbutton',{name:'Antwort'});
-   await field.fill(String(wrong));await form.getByRole('button',{name:'Prüfen',exact:true}).click();
-   await form.getByRole('status').filter({hasText:'Antwort nicht richtig.'}).waitFor({timeout:30000});
+   const wrong=good===1?2:1;
+   await field.selectOption(String(wrong));const beforeVisual=await visual.innerHTML();
+   await field.selectOption(String(good));A.notEqual(await visual.innerHTML(),beforeVisual,'original graphic reacts to control');
+   await field.selectOption(String(wrong));await frame.locator('#submit').click();
+   await frame.locator('#notice').filter({hasText:'Noch nicht richtig.'}).waitFor({timeout:30000});
    await page.waitForFunction(()=>!saving&&!dirty);
    const rejected=await nativeProgress(page,id);A.equal(rejected.award,null);A.equal(rejected.attempts[0].status,'open');
    A.equal(rejected.minutes,launched.minutes);A.deepEqual(rejected.mats,before.mats);
-   await field.fill(String(good));await form.getByRole('button',{name:'Prüfen',exact:true}).click();
-   await form.getByRole('status').filter({hasText:'Aufgabe abgeschlossen.'}).waitFor({timeout:30000});
-   await form.getByRole('button',{name:'Schließen',exact:true}).click();
+   await field.selectOption(String(good));await frame.locator('#submit').click();
+   await frame.locator('#notice').filter({hasText:'Forschungsprüfung bestätigt.'}).waitFor({timeout:30000});
+   await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
   }
   await page.waitForFunction(()=>!saving&&!dirty);
   const done=await nativeProgress(page,id);
@@ -218,10 +222,21 @@ async function verifyPaidAlchemy(page){
    let frame=page.frameLocator('#vc-native-research-workshop iframe');
    await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
    await page.waitForFunction(()=>!saving&&!dirty);
+   // Hosted UI must not expose preview copy, and core controls stay reachable.
+   A.equal(await frame.locator('.vc-hosted-workbench').count(),1);
+   A.equal(await frame.getByText('Lokale Vorschau W18.6',{exact:false}).first().isVisible(),false);
+   A.ok(await frame.locator('.vc-workbench-title').isVisible());
+   A.ok(await frame.locator('#goal').isVisible());
+   A.ok(await frame.locator('#controls select').first().isVisible());
+   A.ok(await frame.locator('#visual svg.chart').first().isVisible());
+   A.equal(await frame.locator('.vc-advanced-experiment').count(),1);
+   A.equal(await frame.locator('.vc-advanced-experiment').getAttribute('open'),null);
+   A.ok(await frame.locator('#submit').isVisible());
    const launched=await state(page);
    A.equal(launched.rev,before.rev+1);A.equal(launched.minutes,before.minutes+minutes);
    A.equal(launched.mana,before.mana);A.deepEqual(launched.mats,before.mats);
    A.equal(launched.attempts.length,1);A.equal(launched.attempts[0].status,'open');
+   await frame.locator('.vc-workbench-help summary').click();
    await frame.getByRole('button',{name:'I · Denkanstoß',exact:true}).click();
    await frame.locator('#hints').filter({hasText:'Magister'}).waitFor({timeout:30000});
    await page.waitForFunction(()=>!saving&&!dirty);
