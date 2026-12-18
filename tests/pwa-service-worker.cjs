@@ -22,7 +22,7 @@ async function run(name,engine,options){
    return res.end(source.replace(/const V='[^']+'/,"const V='vc-"+builds[release]+"'").replaceAll("caches.open('vc-media')","caches.open(V)"));
   }
   if(p==='/version.json'){res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({build:builds[release]}));}
-  if(p==='/'||p==='/index.html'){res.setHeader('Content-Type','text/html');return res.end('<!doctype html><html><head><title>Fixture</title>'+pwa.replace(/window\.VC_BUILD='[^']+'/,"window.VC_BUILD='"+builds[release]+"'")+'</head><body>release-'+release+'</body></html>');}
+  if(p==='/'||p==='/index.html'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end('<!doctype html><html><head><meta charset="utf-8"><title>Fixture</title>'+pwa.replace(/window\.VC_BUILD='[^']+'/,"window.VC_BUILD='"+builds[release]+"'")+'</head><body>release-'+release+'</body></html>');}
   res.setHeader('Content-Type','text/plain');
   // Simulate a slow iPad/wifi precache: exceeds the old 3.5s+3.5s timeout.
   if(release===1&&p==='/data/pz.js'&&!gateOpen){gateRequested=true;waiting.add(res);res.on('close',()=>waiting.delete(res));return}
@@ -38,6 +38,7 @@ async function run(name,engine,options){
   page.on('pageerror',e=>console.error(name+' page error:',e));
   const origin='http://127.0.0.1:'+server.address().port;
   await page.goto(origin+'/index.html');
+  assert.equal(await page.evaluate(()=>document.characterSet),'UTF-8','fixture must use the same encoding as the production HTML');
   await page.evaluate(async()=>{window.__vcRegistration=await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const workerBuild=()=>page.evaluate(()=>new Promise((resolve,reject)=>{const channel=new MessageChannel();const timer=setTimeout(()=>reject(Error('worker build handshake timeout')),5000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};navigator.serviceWorker.controller.postMessage('VC_BUILD_QUERY',[channel.port2]);}));
@@ -75,6 +76,7 @@ async function run(name,engine,options){
   await page.waitForURL(/vc_reload=/,{timeout:65000});
   assert.equal(await page.evaluate(()=>localStorage.getItem('test-save')),'keep');
   assert.equal(await page.evaluate(()=>window.VC_BUILD),builds[1]);
+  assert.equal(await page.evaluate(()=>document.characterSet),'UTF-8');
   await page.waitForFunction(async key=>(await caches.keys()).includes(key)&&!(await caches.keys()).includes('vc-'+ 'a'.repeat(40)),'vc-'+builds[1]);
   await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration(location.href);return r?.active?.state==='activated'&&!r.installing&&!r.waiting&&navigator.serviceWorker.controller===r.active;});
   // The registration may report activation before the client's message routing settles.
