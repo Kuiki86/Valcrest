@@ -21,7 +21,8 @@ const all50=async page=>A.ok(Object.values(await stock(page)).every(n=>n===50));
    if(name!=='admin_dev'){
     A.equal(await page.locator(button).count(),0);
     A.equal(await page.evaluate(()=>devMaterialsReset()),false);A.equal(await page.evaluate(()=>devMaterialStock()),false);
-    A.deepEqual(await stock(page),original);
+    // Newly registered glass must be absent/zero for an ordinary old save.
+    A.deepEqual(await stock(page),{...original,glas:0});
    }else{
     await all50(page);
     await page.evaluate(async()=>{H().mats.kraeuter=17;H().mats.staub=63;save();render();await flush()});

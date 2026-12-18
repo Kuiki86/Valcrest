@@ -217,13 +217,15 @@ async function verifyResearchMaterials(page){
 async function verifyGlassPurchase(page){
  const location=await page.evaluate(()=>({loc:S.loc,scene:structuredClone(S.scene),present:structuredClone(S.present),day:S.day}));
  for(const district of ['hafen','messing']){
-  const before=await page.evaluate(district=>{
+  const before=await page.evaluate(async district=>{
    closeModal();S.loc=district;S.scene={loc:district,ort:'Markt'};S.present=[];
    if(restDay())S.day++;
    // Ordinary-player coin fixture; the glass itself must be bought, not injected.
    H().cu=Math.max(H().cu,1000);U.vcShopCat='mat';U.vcShopAffordable=false;U.vcShopSort='stock';
    if(!vcTradeOpen())throw Error('glass trade fixture unavailable '+district);
-   modal(shopModal());
+   // A real arrived district refreshes the UI revision. Without this, an
+   // identical purchase is intentionally treated as a stale double-click.
+   render();save();await flush();modal(shopModal());
    return {cu:H().cu,glass:H().mats.glas??0,price:MATPRICE('glas'),base:MP.glas};
   },district);
   A.equal(before.base,35);A.ok(before.price>0);
