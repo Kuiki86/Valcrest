@@ -97,9 +97,17 @@ test('all 123 ordinary study lessons in curriculum order: exact paid and free ho
    // Reset only the fixture mana between independent attempts. No research
    // state, progression, material balance or time is set by the test.
    s.hero.mana=g.maxMana();A.ok(s.hero.mana>=recipe.mana,id+' fixture mana');
-   const before=resources(),carry=s.manaAcc??0,maximum=g.maxMana(),q=request(binding),result=await launchAt(api,q,0);
+   // Force an original all-pass seed for the two affected tasks; the
+   // real host must choose a discriminating replacement before charging.
+   const mixed=['ALC-007','OPT-011'].includes(id),inputSeed=mixed?3:0;
+   const before=resources(),carry=s.manaAcc??0,maximum=g.maxMana(),q=request(binding),result=await launchAt(api,q,inputSeed);
    const a=s.spellcraft.workshop.attempts[result.attemptId];
-   A.equal(a.seed,0,id+' deterministic fixture seed');A.equal(a.status,'open');
+   A.equal(a.seed,mixed?4:0,id+' deterministic host allocation');A.equal(a.status,'open');
+   if(mixed){
+    const m=modelFor(id),p=m.generate(id,a.seed,false);
+    A.ok(m.candidates(p).some(x=>{const r=m.check(p,x);return r.valid&&!r.ok;}),id+' valid wrong answer');
+    A.ok(m.candidates(p).some(x=>{const r=m.check(p,x);return r.valid&&r.ok;}),id+' valid correct answer');
+   }
    const expected=structuredClone(before);expected.time+=quote.minutes;expected.mana-=recipe.mana;
    // Native advMin runs after reservation and may regenerate mana. Do not
    // mistake normal time-based regeneration for an erroneous refund.
@@ -120,7 +128,7 @@ test('all 123 ordinary study lessons in curriculum order: exact paid and free ho
   }
   if(p){
    // Verify failure for every consuming recipe using an actually wrong
-   // original-model answer at deterministic seed 0. No forced error receipt.
+   // original-model answer at a deterministic qualified seed. No forced error receipt.
    const {a,expected}=await launch(),good=solution(a),bad=wrongAnswer(a,good);
    A.ok(bad,id+' must have a legal incorrect answer at seed 0');
    const rejected=await api.completeResearch(request({attemptId:a.attemptId,answer:bad}));

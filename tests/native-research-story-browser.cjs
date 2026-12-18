@@ -263,11 +263,11 @@ async function verifyPaidLevelTwo(page){
    const quote=await row.textContent();A.ok(quote.includes(recipe.mana+' Mana'));A.ok(quote.includes('Verlust bei Fehlschlag: '+q.failurePercent+' %'));
    A.ok(quote.includes(q.minutes+' Minuten Spielzeit'));A.ok(quote.includes('Basis-Forschungs-XP beim ersten Erfolg: '+q.baseXP));
    const prior=await nativeProgress(page,id);
-   // Test-only one-shot deterministic seed for the known all-pass variants
-   // of ALC-007. The production RNG and curriculum are unchanged.
+   // Feed historical all-pass seed 3 through the actual allocation rule.
+   // It must be replaced before saving or charging, not by the test solver.
    if(id==='ALC-007')await page.evaluate(()=>{
     const original=crypto.getRandomValues;
-    crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){crypto.getRandomValues=original;a[0]=0;return a;}return original.call(this,a);};
+    crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){crypto.getRandomValues=original;a[0]=3;return a;}return original.call(this,a);};
    });
    const clock=await page.evaluate(()=>({carry:S.manaAcc??0,max:maxMana()}));
    await row.getByRole('button',{name:'Aufgabe öffnen',exact:true}).click();
@@ -277,7 +277,7 @@ async function verifyPaidLevelTwo(page){
    A.equal(started.minutes,prior.minutes+q.minutes);
    const afterCost=prior.mana-recipe.mana;
    A.equal(started.mana,afterCost<clock.max?Math.min(clock.max,afterCost+Math.floor(clock.carry+q.minutes*clock.max/720)):afterCost);
-   if(id==='ALC-007')A.equal(a.seed,0,'deterministic crystal failure fixture');
+   if(id==='ALC-007')A.equal(a.seed,4,'native allocation rejects all-pass crystallization seed');
    const expected=structuredClone(prior.mats);for(const [k,n] of Object.entries(recipe.materials))expected[k]-=n;
    A.deepEqual(started.mats,expected);A.equal(a.resourceReservation.status,'reserved');A.deepEqual(a.resourceReservation.recipe,recipe);
    return {a,started};
@@ -344,7 +344,13 @@ async function verifyPaidLevelTwo(page){
    page.on('pageerror',e=>errors.push(String(e)));
    page.on('response',r=>{if(r.status()>=400&&/\/(?:integration\/|data\/spellcraft-workshop-runtime)/.test(r.url()))failed.push(r.status()+' '+r.url())});
    page.on('console',m=>{if(/Forschungswerkstatt:/.test(m.text()))console.error(m.text())});
+   // The earlier live release schedules a background PWA signature probe.
+   // Finish that real same-origin request before navigating away, so WebKit
+   // cannot cancel the fetch mid-read. Keep all page-error assertions.
+   const legacyProbe=page.waitForResponse(r=>{const u=new URL(r.url());return u.pathname==='/legacy/index.html'&&u.searchParams.has('vc_update');},{timeout:20000});
    await ready(page,root+'legacy/index.html');await seed(page);
+   const probe=await legacyProbe;A.ok(probe.ok(),'legacy signature probe');A.equal(await probe.finished(),null);
+   await page.waitForLoadState('networkidle');
    await ready(page,root+'index.html');await resume(page);
    await page.waitForFunction(()=>S.loc==='arkanum'&&S.scene?.ort==='Zauberwerkstatt');
    const before=await state(page);

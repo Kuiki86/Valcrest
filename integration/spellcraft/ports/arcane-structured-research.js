@@ -5,6 +5,9 @@
 // independently rechecked binding, never a descriptor from the client.
 const scalar=new Set(['MEC-001','OPT-001','ELE-006']);
 const qualifiedPromptIds=Object.freeze(['ARC-004']);
+// Approved 18.12.2026: only new crystallization and total-reflection
+// assignments must include both a legal success and a legal failure.
+const discriminatingTasks=new Set(['ALC-007','OPT-011']);
 const policy=require('./practical-research-policy');
 const practicalStamps=policy.engineStamps;
 const fields=['actorId','runId','epoch','discoveryId','discoveryRevision','catalogRevision','researchCatalogRevision','planId','assignmentId','taskId','learningGoal','effectId','researchRevision'];
@@ -62,7 +65,7 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models,pr
   ok(validId(m?.revision)&&Array.isArray(m.ids)&&typeof m.generate==='function'&&typeof m.check==='function','MODEL');
   for(const id of m.ids){
    ok(tasks.has(id)&&!byId.has(id)&&(Object.hasOwn(arcana,id)||typeof m.fields==='function'),'MODEL_TASK');
-   byId.set(id,Object.freeze({revision:m.revision,generate:m.generate,check:m.check,fields:m.fields,goal:m.goal}));
+   byId.set(id,Object.freeze({revision:m.revision,generate:m.generate,check:m.check,fields:m.fields,goal:m.goal,candidates:m.candidates}));
   }
  }
  ok(byId.size===123&&[...tasks.keys()].every(id=>byId.has(id)),'COVERAGE');
@@ -87,6 +90,32 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models,pr
   ok(uint(seed),'SEED');const m=modelFor(t),p=m.generate(t.taskId,seed,false);
   ok(p?.taskId===t.taskId&&p.seed===seed&&p.practice===false&&p.revision===m.revision,'MODEL_SPEC');
   return p;
+ }
+ // Selection applies only before the host persists a new attempt. The
+ // pinned generator, evaluator, model revision and old seed interpretation
+ // stay byte-for-byte unchanged, including already saved all-pass attempts.
+ function selectNewSeed(taskId,seed){
+  const t=task(taskId);ok(uint(seed),'SEED');
+  if(!discriminatingTasks.has(taskId))return seed;
+  const m=modelFor(t);ok(typeof m.candidates==='function','VARIATION_MODEL');
+  function discriminates(candidate){
+   const p=specFor(t,candidate);let success=false,failure=false;
+   for(const a of m.candidates(p)){
+    const r=m.check(p,a);
+    ok(typeof r?.valid==='boolean'&&typeof r.ok==='boolean'&&(!r.ok||r.valid),'MODEL_RESULT');
+    if(r.valid){if(r.ok)success=true;else failure=true;}
+    if(success&&failure)return true;
+   }
+   return false;
+  }
+  // Keep the original random seed when it qualifies. Try a bounded sequence
+  // otherwise, with uint32 wraparound. Zero is a verified mixed fallback,
+  // but check it again rather than ever allocate an all-pass task.
+  for(let offset=0;offset<64;offset++){
+   const candidate=(seed+offset)>>>0;
+   if(discriminates(candidate))return candidate;
+  }
+  ok(discriminates(0),'VARIATION_UNAVAILABLE');return 0;
  }
  function schema(t,p){
   const m=modelFor(t),a=arcana[t.taskId];
@@ -169,6 +198,6 @@ function createStructuredResearch({sourceCommit,design,catalogRevision,models,pr
   return freeze({taskId:p.taskId,title:'Sphärenverschiebung',description:'Verschiebe die zweite Welle: Ihr erster Berg in [0,T) soll bei '+p.targetEighth+'/8 der Periode liegen.',
    controls:controls.map(f=>({...f,label:'Versatzsiegel φ · Verzögerungswinkel (°)'}))});
  }
- return Object.freeze({list,descriptor,check,publicPrompt,promptTaskIds:()=>[...virtualIds,...practicalById.keys()],virtualTaskIds:()=>[...virtualIds]});
+ return Object.freeze({list,descriptor,selectNewSeed,check,publicPrompt,promptTaskIds:()=>[...virtualIds,...practicalById.keys()],virtualTaskIds:()=>[...virtualIds]});
 }
 module.exports={createStructuredResearch};
