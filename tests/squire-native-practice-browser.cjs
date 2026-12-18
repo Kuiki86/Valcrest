@@ -198,7 +198,8 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]';
      await p.locator('[data-a="continue"][data-n="'+offlineSlot+'"]').first().click();
      await p.waitForFunction(()=>U.screen==='game');
      await p.locator(entry).first().click();
-     await p.locator('#mbox [data-squire-practice="active"]').waitFor();
+     try{await p.locator('#mbox [data-squire-practice="active"]').waitFor();}
+     catch(e){console.error('Offline native practice diagnostic:',await p.evaluate(()=>({modal:document.getElementById('mbox')?.textContent?.slice(0,500),screen:U.screen,slot:U.slot,loc:S?.loc,busy:U.busy,pending:!!S?.pending,controller:!!navigator.serviceWorker.controller,allowed:squirePracticeAllowed()})));throw e;}
      const pick=v=>p.locator('#mbox [data-v="disciplinae:'+v+'"]').click();
      await pick('lesson:WML-01');
      for(const action of engine.solve('WML-01',0,1)[0])await pick('pick:'+action);

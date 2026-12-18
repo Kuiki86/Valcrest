@@ -100,17 +100,18 @@ export function mountWorkshopTrial(root,launch,{submitAnswer,requestHelp,newId,o
 // authoritative API; no raw saved assignment, costs, solutions, or solver.
 // mountStructured (optional): host-supplied view for 'arcane-structured-v1'
 // attempts, e.g. the original #163 laboratory bound to the saved attempt.
-export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,revision,mountStructured,mountLesson}){
+export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,revision,mountStructured,mountLesson,mountTeaching}){
  if(!root||![active,newId,onClose,revision].every(f=>typeof f==='function')||!['listResearch','openResearch','completeResearch','helpResearch'].every(k=>typeof api?.[k]==='function'))throw Error('WORKSHOP_SELECTION_PORTS');
- const doc=root.ownerDocument;let closed=false,pending=false,trial=null,view=initial,expected=initial?.saveRevision;
+ const doc=root.ownerDocument;let closed=false,pending=false,trial=null,view=initial,expected=initial?.saveRevision,closeTeacher=null;
  const ok=()=>!closed&&active()&&revision()===expected;
  const el=(parent,tag,text)=>{const n=doc.createElement(tag);if(text!=null)n.textContent=text;parent.append(n);return n;};
  const button=(parent,text,fn)=>{const b=el(parent,'button',text);b.type='button';b.addEventListener('click',fn);return b;};
  const status=doc.createElement('p');status.setAttribute('role','status');
- function dispose(){if(closed)return;closed=true;root.replaceChildren();}
+ function clearTeacher(){if(typeof closeTeacher==='function')closeTeacher();closeTeacher=null;}
+ function dispose(){if(closed)return;closed=true;clearTeacher();root.replaceChildren();}
  function refresh(){if(closed||!active())return;const next=api.listResearch();if(next.runId!==initial.runId||next.saveRevision!==revision())throw Error('WORKSHOP_CONTEXT');view=next;expected=next.saveRevision;draw();}
  function draw(){
-  if(closed)return;root.replaceChildren();
+  if(closed)return;clearTeacher();root.replaceChildren();
   if(!Array.isArray(view?.rows)||view.runId!==initial.runId||!Number.isSafeInteger(view.saveRevision)||view.saveRevision!==expected)throw Error('WORKSHOP_SELECTION');
   el(root,'p','Verfügbare Forschungsaufträge');
   if(!view.rows.length)el(root,'p','Hier ist aktuell keine offene Forschungsaufgabe verfügbar.');
@@ -125,11 +126,28 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
    el(box,'p',row.resume?'Für diesen Versuch fallen keine neuen Startkosten an.':'Ressourcen beim Start: '+cost.mana+' Mana · '+(materials||'keine Materialien'));
    el(box,'p','Verlust bei Fehlschlag: '+cost.failurePercent+' % · bei Abbruch: '+cost.abortPercent+' %');
    el(box,'p','Basis-Forschungs-XP beim ersten Erfolg: '+cost.baseResearchXP+' (zuzüglich möglichem Hilfebonus)');
+   // Only a native, available study or Discovery assignment row may start a read-only
+   // teacher session. Never send live trial seeds, answers or solver data.
+   if(typeof mountTeaching==='function'&&!row.resume){
+    const q=button(box,'Lehrmeister fragen',()=>{
+     if(pending||!ok())return;
+     clearTeacher();
+     const readRow=()=>{
+      if(pending||!ok())return null;
+      const fresh=api.listResearch();
+      if(fresh.runId!==initial.runId||fresh.saveRevision!==expected)return null;
+      const allowed=fresh.rows.filter(x=>!x.resume);
+      const match=allowed.find(x=>x.study===row.study&&x.taskId===row.taskId&&x.planId===row.planId&&x.assignmentId===row.assignmentId&&x.discoveryId===row.discoveryId);
+      return match?{runId:fresh.runId,revision:fresh.saveRevision,lessonId:match.taskId,mentorName:match.mentorName,allowedLessonIds:[...new Set(allowed.map(x=>x.taskId))]}:null;
+     };
+     closeTeacher=mountTeaching(box,readRow);
+    });q.dataset.vcResearchTeacher=row.taskId;
+   }
    const b=button(box,row.resume?'Versuch fortsetzen':'Aufgabe öffnen',async()=>{
     if(pending||closed)return;
     try{
      if(!ok())throw Error('WORKSHOP_CONTEXT');
-     pending=true;for(const x of root.querySelectorAll('button'))x.disabled=true;
+     clearTeacher();pending=true;for(const x of root.querySelectorAll('button'))x.disabled=true;
      const response=await api.openResearch({requestId:newId(),discoveryId:row.discoveryId,assignmentId:row.assignmentId,planId:row.planId,expectedRunId:view.runId,expectedSaveRevision:expected});
      if(closed||!active())return;
      const next=revision();
@@ -148,7 +166,7 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
     finally{pending=false;}
    });
    b.disabled=pending;
-   if(typeof mountLesson==='function'&&!row.resume){const lesson=button(box,'Unterricht & Übung',()=>{if(pending||closed||!ok())return;root.replaceChildren();trial=mountLesson(root,row,{onClose:()=>{trial=null;if(!closed&&active())refresh();},onExam:()=>{trial=null;if(closed||!active())return;refresh();const next=[...root.querySelectorAll('[data-research-task]')].find(x=>x.dataset.researchTask===row.taskId&&x.dataset.researchMode===(row.study?'study':'assignment'));const start=[...next?.querySelectorAll('button')??[]].find(x=>x.textContent==='Aufgabe öffnen');start?.click();}});});box.insertBefore(lesson,b);}
+   if(typeof mountLesson==='function'&&!row.resume){const lesson=button(box,'Unterricht & Übung',()=>{if(pending||closed||!ok())return;clearTeacher();root.replaceChildren();trial=mountLesson(root,row,{onClose:()=>{trial=null;if(!closed&&active())refresh();},onExam:()=>{trial=null;if(closed||!active())return;refresh();const next=[...root.querySelectorAll('[data-research-task]')].find(x=>x.dataset.researchTask===row.taskId&&x.dataset.researchMode===(row.study?'study':'assignment'));const start=[...next?.querySelectorAll('button')??[]].find(x=>x.textContent==='Aufgabe öffnen');start?.click();}});});box.insertBefore(lesson,b);}
   }
   for(const row of view.staleReservations??[]){
    const section=el(root,'section');section.className='card';el(section,'h3','Veralteter Versuch · '+row.taskId);
@@ -159,7 +177,7 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
     if(pending||closed)return;
     try{
      if(!ok())throw Error('WORKSHOP_CONTEXT');
-     pending=true;for(const b of root.querySelectorAll('button'))b.disabled=true;
+     clearTeacher();pending=true;for(const b of root.querySelectorAll('button'))b.disabled=true;
      const r=await api.abortStaleReservation({requestId:newId(),attemptId:row.attemptId,expectedRunId:view.runId,expectedSaveRevision:expected});
      if(!closed&&active()){
       if(r.attemptId!==row.attemptId||r.status!=='aborted'||r.saveRevision!==expected+1||r.saveRevision!==revision())throw Error('WORKSHOP_RECEIPT');
