@@ -102,3 +102,19 @@ Konkret: Giftklinge/Lebenskraft bekommen bei Stabilisierung bislang das feste Re
 **Lokale Qualifikation:** alle 17 existierenden zwei-Kanten-Kausalketten × Stufen 2–5 × sieben Seeds = **476** deterministische Review-Instanzen. Jede hat eine akzeptierte Lösung und mindestens einen zulässigen fehlerhaften Austausch. Ungültige IDs, umgekehrte oder nicht kausale Relationen, wiederholte Aspekte und ungültige Seed/Stufe werden abgelehnt. Eine ELE-Beispielkette (Inhibition → Hexstrom → Polaritätsfeld) ist jetzt als Thema technisch möglich, statt zufällig Thermica oder Optica zu wählen. Ob sie zu einer bestimmten Blitz-Fähigkeit passt, bleibt fachlich abzunehmen: keine Zuordnung allein aufgrund des Elements.
 
 Das ist ein Baustein für Typ 6, noch kein nativer Zielauftrag und keine Katalogfreigabe. Die übrigen neun Typen, konkrete Zielfachlichkeit aller Profile sowie echte Story-/Browser-Integration bleiben offen.
+
+### Weitere thematische Generatorfamilien – Review (18.12.2026)
+
+Die Nutzerentscheidung zur freiwilligen 10-%-Discovery einschließlich extern unabhängiger lokaler Abschlussbedingung bleibt unverändert. Weiterentwickelt wurde ausschließlich der Generator, nicht die Spielstand-/Grant-Integration.
+
+| Adapter | Geprüfte Instanzen | Spezifische Regeln |
+|---|---:|---|
+| `host/nexus-themed-causal-review.cjs` | 476 (vorheriger Stand) | Kausalkette ausschließlich echte als kausal markierte gerichtete Katalogkanten |
+| `host/nexus-themed-topology-review.cjs` | 620 | Stabilisierung (40), Kreislauf (120), Runenkonstruktion/Junction (460); echte gerichtete Schleife bzw. zwei Eingänge in einen gemeinsamen Knoten |
+| `host/nexus-themed-path-review.cjs` | 678 | Wissenspfad, Wissensnetz, Aspektvervollständigung, Aspektbudget, Fehlerdiagnose, Meisterkonstruktion; richtige Fehltafel und mindestens zwei geometrische Minimalwege bei Budget/Meisterkonstruktion |
+| `host/nexus-themed-advanced-review.cjs` | 192 | Stufen 4/5 der vier komplexen Netztypen; explizite Kette und echte konzeptuelle Raute, zwei unterschiedliche räumliche Wege, gemeinsame Ziele und erforderliches Knotensiegel |
+| Gesamt | 1966 | Review-Instanzen, keine 1966 freigegebenen Kernaufträge |
+
+Die neuen Tests prüfen jeweils den bestehenden Solver und Evaluator, Seed-Reproduzierbarkeit, gültige falsche Antworten, Geometrie, Typregeln sowie Abweisung unzulässiger Pfade und unbekannter Aspekte. Die komplexen Typen behalten eigene Budget-/Verzweigungsregeln; generischer Generator und 64-Aspekte-Katalog bleiben unverändert. Die zwei Stabilisierungskandidaten (ARC-Dämpfung, ELE-Strombegrenzung unter festen Spannungsbedingungen) sind fachlich abzugleichen, kein neues Stabilitätsstat oder erfundener Rückkopplungsprozess. Die sechs gerichteten Kreislauf-Rotationen decken lediglich die zwei vorhandenen Dreierzyklen ab: thermischer Stoffzustand und das ARC-Beziehungsnetz (letzteres kein behaupteter materieller Zyklus). Fehlende fachliche Beziehungen nicht als Trick durch ein beliebiges Themenrätsel ersetzen.
+
+`host/nexus-themed-review.cjs` ist der gemeinsame Review-Dispatcher aller zehn Typen. Er generiert aus einem expliziten Host-Spec und überprüft Antworten durch Regeneration. Die separate Anzeigeprojektion hat eine eigene Review-Revision (der bisherige generische Check lehnt sie ab); interne `pairs` und der vertrauenswürdige Themenpfad werden nicht übertragen. Der native Host muss spätere freigegebene Specs aus der Aufgabenbindung selbst auflösen – nie aus Spieler-/DM-Anweisungen. Keine UI-, Save-, XP-, Grant- oder Netzwerkfreigabe. Die 203 konkreten Effekte und 858 vorgeschlagenen Aufgabenpositionen müssen noch einzeln fachlich zugeordnet und abgenommen werden.
