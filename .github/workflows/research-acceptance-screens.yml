@@ -1,0 +1,81 @@
+name: Research acceptance screenshot report
+on:
+  push:
+    branches:
+      - 'codex/research-abnahme-report-20261218'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '96e79b5f347bfe1cf9d1ca867d27bafd0c5608af'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Capture actual staged research minigame screens
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d)"
+          cp index.html "$stage/"
+          ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)" node integration/spellcraft/ports/stage-research-runtime.cjs "$stage"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$stage" > /tmp/acceptance-screenshot-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/integration/arcane-research/core/index.html -o /dev/null && break; sleep 1; done
+          node <<'NODE'
+          const fs=require('node:fs');
+          const A=require('node:assert/strict');
+          const {chromium}=require('playwright');
+          (async()=>{
+           const browser=await chromium.launch({headless:true});
+           const ctx=await browser.newContext({viewport:{width:393,height:873},deviceScaleFactor:1,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+           const page=await ctx.newPage(),errors=[];
+           page.on('pageerror',e=>errors.push(String(e)));
+           await page.goto('http://127.0.0.1:8765/integration/arcane-research/core/index.html',{waitUntil:'load'});
+           await page.addScriptTag({url:'http://127.0.0.1:8765/integration/spellcraft/ports/hosted-arcane-presenter.js'});
+           await page.evaluate(()=>ValcrestHostedArcanePresenter.mountAdminPicker({active:()=>true}));
+           const options=await page.locator('#vc-admin-task option').evaluateAll(os=>os.map(o=>({id:o.value,name:o.textContent,group:o.parentElement.label})));
+           A.equal(options.length,135);
+           A.equal(new Set(options.map(o=>o.id)).size,135);
+           fs.mkdirSync('review/screens',{recursive:true});
+           await page.screenshot({path:'review/admin-overview.jpg',type:'jpeg',quality:90,animations:'disabled'});
+           const data=[];
+           for(const item of options){
+            await page.locator('#vc-admin-task').selectOption(item.id);
+            await page.locator('body[data-admin-lab-task="'+item.id+'"]').waitFor();
+            const sec=item.id.startsWith('NEXUS')?page.locator('#nexus2'):item.id.startsWith('BUILD')?page.locator('#construction'):page.locator('#experiment').locator('xpath=..');
+            await sec.waitFor({state:'visible'});
+            await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(x=>x.getBoundingClientRect().width>0).map(x=>x.decode().catch(()=>{})));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+            const meta=await sec.evaluate((node,item)=>{
+             const get=id=>document.getElementById(id)?.innerText?.trim()||'';
+             const lesson=/^[A-Z]{3}-\d{3}$/.test(item.id)?L[item.id]:null;
+             const labels=[...node.querySelectorAll('label')].filter(e=>e.getBoundingClientRect().width>0).map(e=>[...e.childNodes].filter(n=>n.nodeType===3||n.nodeType===1&&!['SELECT','INPUT','BUTTON'].includes(n.tagName)).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim()).filter(Boolean);
+             const actions=[...node.querySelectorAll('button')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label')||e.innerText.trim()).filter(Boolean).slice(0,40);
+             return {id:item.id,title:lesson?.name||item.name,group:item.group,level:lesson?.level??null,learningGoal:lesson?.designLearningGoal||'',theory:lesson?.theory||'',exercise:lesson?.exercise||'',goal:get(lesson?'goal':item.id.startsWith('NEXUS')?'n2-goal':'build-goal'),profile:item.id.startsWith('NEXUS')?get('n2-profile'):'',labels:[...new Set(labels)].slice(0,25),actions:[...new Set(actions)],modelLimit:lesson?.limit||'',width:Math.round(node.getBoundingClientRect().width),height:Math.round(node.getBoundingClientRect().height),pageOverflow:document.documentElement.scrollWidth>innerWidth+2,brokenImages:[...node.querySelectorAll('img')].filter(e=>e.getBoundingClientRect().width>0&&(!e.complete||!e.naturalWidth)).map(e=>e.src)};
+            },item);
+            meta.file='screens/'+item.id+'.jpg';
+            await sec.screenshot({path:'review/'+meta.file,type:'jpeg',quality:92,animations:'disabled',timeout:20000});
+            if(meta.brokenImages.length)console.warn('Missing image '+item.id+' '+JSON.stringify(meta.brokenImages));
+            data.push(meta);
+            console.log('Captured '+data.length+'/135 '+item.id+' '+meta.width+'x'+meta.height);
+           }
+           A.equal(data.length,135);A.equal(errors.length,0,JSON.stringify(errors));
+           fs.writeFileSync('review/manifest.json',JSON.stringify({commit:'96e79b5f347bfe1cf9d1ca867d27bafd0c5608af',viewport:'393×873 Chromium / touch',mode:'Admin-Abnahme, festes Lehrbeispiel 17, unveränderter veröffentlichter Presenter',items:data},null,2));
+           await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-acceptance-screens
+          path: review/
+          if-no-files-found: error
+          retention-days: 7
