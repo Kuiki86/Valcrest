@@ -94,3 +94,11 @@ Die grobe Warnprüfung vergleicht ausschließlich die Fachpräfixe der vorgeschl
 | Gesamt | 858 | 122 |
 
 Konkret: Giftklinge/Lebenskraft bekommen bei Stabilisierung bislang das feste Resonanz-Dämpfung-Beispiel (ARC statt ALC/VIT). Funkenkugel/Hexblitz: vorhandene Kausalketten enthalten in dieser Prüfung ARC/OPT/THE, keine ELE-Kette. Rattenschwarm/Tiergeist: Kreislauf ist fest der thermische Wasserkreislauf statt Vitalis. Deshalb zunächst echte fachliche Kandidatenbeziehungen der jeweiligen Zielmechanik zur Abnahme ausarbeiten, dann die entsprechenden Generatorfamilien parametrisieren. Keine neue erfundene fachliche Kante und kein bloßes Filtern zufälliger Seeds als Zielgenerator-Freigabe. Die 64 Aspekte und Stärke-/Lehrplanzuordnungen bleiben Review.
+
+### Erster thematischer Generatorbaustein: Kausalkette (Review)
+
+`host/nexus-themed-causal-review.cjs` ergänzt einen gezielt spezifizierten Typ 6. Er übernimmt die vorhandene Hex-Geometrie und nutzt ausschließlich bestehende gerichtete, als kausal markierte Katalogrelationen. Ein expliziter dreigliedriger Pfad bestimmt Quelle/Mitte/Ziel, zulässige Distraktoren stammen aus derselben Disziplin und werden mit dem ursprünglichen Evaluator/Solver geprüft. Keine neue Beziehung und kein Ändern der generischen Admin-Rätsel. `checkThemedCausalChain` rekonstruiert aus dem später hostseitig autorisierten Spec; die Lösung wird nicht in den öffentlichen Themen-Metadaten ausgegeben.
+
+**Lokale Qualifikation:** alle 17 existierenden zwei-Kanten-Kausalketten × Stufen 2–5 × sieben Seeds = **476** deterministische Review-Instanzen. Jede hat eine akzeptierte Lösung und mindestens einen zulässigen fehlerhaften Austausch. Ungültige IDs, umgekehrte oder nicht kausale Relationen, wiederholte Aspekte und ungültige Seed/Stufe werden abgelehnt. Eine ELE-Beispielkette (Inhibition → Hexstrom → Polaritätsfeld) ist jetzt als Thema technisch möglich, statt zufällig Thermica oder Optica zu wählen. Ob sie zu einer bestimmten Blitz-Fähigkeit passt, bleibt fachlich abzunehmen: keine Zuordnung allein aufgrund des Elements.
+
+Das ist ein Baustein für Typ 6, noch kein nativer Zielauftrag und keine Katalogfreigabe. Die übrigen neun Typen, konkrete Zielfachlichkeit aller Profile sowie echte Story-/Browser-Integration bleiben offen.
