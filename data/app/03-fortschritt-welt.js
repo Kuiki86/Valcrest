@@ -1283,6 +1283,7 @@ function vcFolioMount(q){
      leaf.append(face('folio-turn-reverse',reverse));
     }
    }
+   if(single)leaf.append(vcFolioEl('div','folio-turn-face folio-turn-reverse'));
    pendingTurn={raw,anchor};stage.append(leaf);stage.dataset.turning='1';stage.dataset.turnDirection=forward?'forward':'back';
    const finished=()=>{if(!leaf)return;clearTurn();if(active())show(raw,anchor)};
    leaf.addEventListener('animationend',finished,{once:true});turnTimer=setTimeout(finished,650);
@@ -1325,6 +1326,13 @@ function vcFolioMount(q){
   stage.style.setProperty('--folio-height',String(skin.height*100)+'%');
   stage.style.setProperty('--folio-fade',String(skin.fade*100)+'%');
   stage.style.setProperty('--folio-font',Math.max(14,Math.min(20,width*skin.width*(landscape?1:2)/17))+'px');
+  // The moving sheet uses the supplied portrait parchment at its native 3:4
+  // aspect; shrink only the animated leaf, not the book or the measured text.
+  const half=width/(landscape?2:1),leafWidth=half*.85,leafHeight=leafWidth/.75,leafTop=(height-leafHeight)/2;
+  const turnPx=(name,value)=>stage.style.setProperty('--folio-turn-'+name,value+'px');
+  turnPx('width',leafWidth);turnPx('height',leafHeight);turnPx('top',leafTop);
+  turnPx('left-text',skin.left*2*half-(half-leafWidth));turnPx('right-text',(skin.right-.5)*2*half);
+  turnPx('text-width',skin.width*2*half);turnPx('text-top',skin.top*height-leafTop);turnPx('text-height',skin.height*height);
   try{
    layout=vcFolioPaginate(source,q.manuscript,probe);signature=sig;
    // Only the transient view owns these measured nodes, never S or its save.

@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const http=require('node:http');
 const {chromium,webkit,devices}=require('playwright');
 const source=fs.readFileSync('sw.js','utf8');
+const pwa=fs.readFileSync('index.html','utf8').match(/<script>\/\*PWA\*\/[\s\S]*?<\/script>/)[0];
 const builds=['a'.repeat(40),'b'.repeat(40)];
 async function run(name,engine,options){
  let release=0,offline=false;
@@ -19,8 +20,11 @@ async function run(name,engine,options){
    return res.end(source.replace(/const V='[^']+'/,"const V='vc-"+builds[release]+"'").replaceAll("caches.open('vc-media')","caches.open(V)"));
   }
   if(p==='/version.json'){res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({build:builds[release]}));}
-  if(p==='/'||p==='/index.html'){res.setHeader('Content-Type','text/html');return res.end('<!doctype html><title>Fixture</title><body>release-'+release+'</body>');}
-  res.setHeader('Content-Type','text/plain');res.end('asset-'+release);
+  if(p==='/'||p==='/index.html'){res.setHeader('Content-Type','text/html');return res.end('<!doctype html><html><head><title>Fixture</title>'+pwa.replace(/window\.VC_BUILD='[^']+'/,"window.VC_BUILD='"+builds[release]+"'")+'</head><body>release-'+release+'</body></html>');}
+  res.setHeader('Content-Type','text/plain');
+  // Simulate a slow iPad/wifi precache: exceeds the old 3.5s+3.5s timeout.
+  if(release===1&&p==='/data/pz.js'&&!u.searchParams.has('vc_asset_build')){setTimeout(()=>res.end('asset-1'),8500);return}
+  res.end('asset-'+release);
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  let browser;
@@ -47,22 +51,19 @@ async function run(name,engine,options){
   offline=false;
   release=1;
   assert.equal(JSON.parse(await read('/version.json')).build,builds[1]);
-  // Reacquire the live registration after the simulated network outage.
-  // Some browser engines invalidate the retained registration object.
-  await page.evaluate(async()=>{
-   window.__oldController=navigator.serviceWorker.controller;
-   const sw=navigator.serviceWorker;
-   let r=await sw.getRegistration(location.href);
-   if(!r)r=await sw.register('/sw.js',{updateViaCache:'none'});
-   try{await r.update();}catch(e){
-    if(!/registration|InvalidState/i.test(String(e)))throw e;
-    r=await sw.register('/sw.js',{updateViaCache:'none'});
-    await r.update();
-   }
-   window.__vcRegistration=r;
-  });
+  await page.evaluate(()=>window.dispatchEvent(new Event('online')));
+  await page.locator('#vcUpd').waitFor({state:'visible'});
+  await page.evaluate(()=>localStorage.setItem('test-save','keep'));
+  const navigation=page.waitForURL(/vc_reload=/,{timeout:65000});
+  await page.locator('#vcUpd button').click();
+  await page.waitForTimeout(5000);
+  assert(!page.url().includes('vc_reload='),'must not reload while slow worker is installing');
+  assert.equal(await page.locator('#vcUpd button').innerText(),'Update lädt…');
+  await navigation;
+  assert.equal(await page.evaluate(()=>localStorage.getItem('test-save')),'keep');
+  assert.equal(await page.evaluate(()=>window.VC_BUILD),builds[1]);
   await page.waitForFunction(async key=>(await caches.keys()).includes(key)&&!(await caches.keys()).includes('vc-'+ 'a'.repeat(40)),'vc-'+builds[1]);
-  await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration(location.origin+'/')||window.__vcRegistration;return r?.active?.state==='activated'&&!r.installing&&!r.waiting&&navigator.serviceWorker.controller===r.active&&navigator.serviceWorker.controller!==window.__oldController;});
+  await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration(location.href);return r?.active?.state==='activated'&&!r.installing&&!r.waiting&&navigator.serviceWorker.controller===r.active;});
   // The registration may report activation before the client's message routing settles.
   const deadline=Date.now()+15000;
   let observed;
