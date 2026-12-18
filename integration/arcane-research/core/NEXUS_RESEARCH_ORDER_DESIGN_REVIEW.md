@@ -72,3 +72,25 @@ Die spätere Zuordnung der Lehrinhalte zu den 64 vorgeschlagenen Nexus-Aspekten 
 
 ### Technische Teilumsetzung (kein Runtime-Anschluss)
 `host/nexus-research-order.cjs` liefert ausschließlich die exakt abgegrenzte Tageskategorie und reine Entscheidungshilfen für Tages-/Auftragssperre bzw. freiwilligen Aufruf des Liber Inventorum. Die vier Host-Vertragstests prüfen alle 100 Wurfwerte, Grenzwerte, aktive/abgelaufene Aufträge, Rückdatierung, verbotene Auswahl und die Kompatibilität zum existierenden Discovery-Kandidatenmodell. Kein neues Save-Format, kein GRANT, kein Issue, kein Netzwerk oder UI. Der nächste native Schritt muss Ergebnis und Wahl atomar im bestehenden Save binden, einschließlich einer bestehenden Discovery-ID bzw. genau einer neu angelegten Discovery-ID; die Helfer akzeptieren ausschließlich Host-seitig aufgelöste Eingaben und sind keine Autoritätsgrenze.
+
+### Ist-Analyse des vorhandenen Rätselgenerators (18.12.2026)
+
+Reproduzierbar aus Repo-Wurzel: `node integration/arcane-research/core/host/nexus-research-theme-audit.cjs`. Geprüft: **203 Kern-/Fusionsprofile, 858 vorgeschlagene Aufgabenpositionen, 34 Typ-/Stufenkombinationen × 16 feste Seeds = 544 generische Instanzen**. Alle 544 besitzen eine vom vorhandenen Solver akzeptierte Lösung und mindestens einen zulässigen falschen Austausch eines belegten Aspekts. Das ist keine Prüfung von 858 individuellen Zielrätseln.
+
+Die grobe Warnprüfung vergleicht ausschließlich die Fachpräfixe der vorgeschlagenen Lehr-IDs mit den Fachgebieten der Aspekte einer korrekten Lösung (nicht den Distraktoren). Für 122 der 858 Positionen bestand in keiner der 16 Stichproben auch nur eine solche Überschneidung. Treffer sind **kein** Nachweis fachlich korrekter Zuordnung; fehlende Überlappung bei endlicher Stichprobe ist ebenfalls kein Beweis allgemeiner Unlösbarkeit. Die Ausgabe nennt jede betroffene Profil-ID.
+
+| Rätseltyp | Aufgabenpositionen | Ohne Fachüberschneidung in der Stichprobe |
+|---|---:|---:|
+| Wissenspfad | 153 | 8 |
+| Wissensnetz | 175 | 30 |
+| Aspektvervollständigung | 148 | 5 |
+| Stabilisierung | 49 | 7 |
+| Aspektbudget | 115 | 21 |
+| Fehlerdiagnose | 73 | 5 |
+| Kausalkette | 40 | 2 |
+| Kreislauf | 9 | 8 |
+| Runenkonstruktion | 22 | 7 |
+| Meisterkonstruktion | 74 | 29 |
+| Gesamt | 858 | 122 |
+
+Konkret: Giftklinge/Lebenskraft bekommen bei Stabilisierung bislang das feste Resonanz-Dämpfung-Beispiel (ARC statt ALC/VIT). Funkenkugel/Hexblitz: vorhandene Kausalketten enthalten in dieser Prüfung ARC/OPT/THE, keine ELE-Kette. Rattenschwarm/Tiergeist: Kreislauf ist fest der thermische Wasserkreislauf statt Vitalis. Deshalb zunächst echte fachliche Kandidatenbeziehungen der jeweiligen Zielmechanik zur Abnahme ausarbeiten, dann die entsprechenden Generatorfamilien parametrisieren. Keine neue erfundene fachliche Kante und kein bloßes Filtern zufälliger Seeds als Zielgenerator-Freigabe. Die 64 Aspekte und Stärke-/Lehrplanzuordnungen bleiben Review.
