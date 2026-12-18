@@ -26,6 +26,7 @@ jobs:
           set -euo pipefail
           stage="$(mktemp -d)"
           cp index.html "$stage/"
+          mkdir -p "$stage/data"
           ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)" node integration/spellcraft/ports/stage-research-runtime.cjs "$stage"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$stage" > /tmp/acceptance-screenshot-http.log 2>&1 &
           server=$!
