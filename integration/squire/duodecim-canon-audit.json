@@ -1,0 +1,73 @@
+{
+  "status": "publication_blocked_canon_reconciliation",
+  "nativeSource": "data/app/01-basis.js",
+  "nativeRef": "dfb435ef9b8325f14fcb8e3c996f0f062dcf1bb7",
+  "nativeGods": [
+    {
+      "id": "aurelion",
+      "name": "Aurelion",
+      "domain": "Sonne und Gerechtigkeit"
+    },
+    {
+      "id": "nyxara",
+      "name": "Nyxara",
+      "domain": "Nacht und Geheimnisse"
+    },
+    {
+      "id": "thorgrim",
+      "name": "Thorgrim",
+      "domain": "Schmiede und Feuer"
+    },
+    {
+      "id": "sylvaine",
+      "name": "Sylvaine",
+      "domain": "Wälder und Tiere"
+    },
+    {
+      "id": "maraveth",
+      "name": "Maraveth",
+      "domain": "Meer und Reisende"
+    },
+    {
+      "id": "kaelor",
+      "name": "Kaelor",
+      "domain": "Krieg und Ehre"
+    },
+    {
+      "id": "veyla",
+      "name": "Veyla",
+      "domain": "Liebe und Künste"
+    },
+    {
+      "id": "orrin",
+      "name": "Orrin",
+      "domain": "Wissen und Schrift"
+    },
+    {
+      "id": "mortis",
+      "name": "Mortis",
+      "domain": "Tod und Übergang"
+    },
+    {
+      "id": "fennra",
+      "name": "Fennra",
+      "domain": "Ernte und Heilung"
+    },
+    {
+      "id": "tyrnas",
+      "name": "Tyrnas",
+      "domain": "Handel und Glück"
+    },
+    {
+      "id": "zephris",
+      "name": "Zephris",
+      "domain": "Stürme und Himmel"
+    }
+  ],
+  "editorialDecisionRequired": [
+    "adapt_manuscript_to_existing_pantheon",
+    "approve_replacement_with_explicit_legacy_id_mapping",
+    "approve_alternate_names_or_aspects_with_explicit_mapping"
+  ],
+  "notes": "Existing GODS is used for month order, dates, festivals, native blessing modifiers, temple UI and DM prompt. No automatic mapping or migration is authorized."
+}

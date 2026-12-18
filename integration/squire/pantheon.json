@@ -1,0 +1,731 @@
+{
+  "version": "0.2.0",
+  "title": "Liber Duodecim",
+  "status": "editorial_chapters_written_review_pending",
+  "decision": "2026-12-17: Namensvorschlag mit Amarythia statt Amalthea als Arbeitsgrundlage akzeptiert.",
+  "gods": [
+    {
+      "id": "aurelion",
+      "name": "Aurelion",
+      "gender": "m",
+      "domain": "Ordnung, Recht und Herrschaft",
+      "principle": "Gerechtigkeit",
+      "symbol": "Waage und Krone",
+      "motto": "Recht steht über Macht.",
+      "shadow": "Tyrannei"
+    },
+    {
+      "id": "sophyria",
+      "name": "Sophyria",
+      "gender": "f",
+      "domain": "Weisheit, Wissen und Vernunft",
+      "principle": "Erkenntnis",
+      "symbol": "Eule und geöffnetes Buch",
+      "motto": "Erkenntnis beginnt mit Zweifel.",
+      "shadow": "Überheblichkeit"
+    },
+    {
+      "id": "valerius",
+      "name": "Valerius",
+      "gender": "m",
+      "domain": "Kampf, Ehre und Schutz",
+      "principle": "Tapferkeit",
+      "symbol": "Schwert und Schild",
+      "motto": "Stärke verpflichtet zum Schutz.",
+      "shadow": "Gewalt und Ruhmsucht"
+    },
+    {
+      "id": "amarythia",
+      "name": "Amarythia",
+      "gender": "f",
+      "domain": "Liebe, Schönheit und Leidenschaft",
+      "principle": "Mitgefühl",
+      "symbol": "Rose und Herz",
+      "motto": "Liebe kann nicht erzwungen werden.",
+      "shadow": "Besitzdenken"
+    },
+    {
+      "id": "lucerian",
+      "name": "Lucerian",
+      "gender": "m",
+      "domain": "Licht, Wahrheit und Heilung",
+      "principle": "Wahrhaftigkeit",
+      "symbol": "Strahlende Sonne",
+      "motto": "Wahrheit fürchtet kein Licht.",
+      "shadow": "Dogmatismus"
+    },
+    {
+      "id": "sylvaria",
+      "name": "Sylvaria",
+      "gender": "f",
+      "domain": "Wildnis, Jagd und Freiheit",
+      "principle": "Selbstbestimmung",
+      "symbol": "Geweih und Eichenblatt",
+      "motto": "Freiheit verlangt Verantwortung.",
+      "shadow": "Rücksichtslosigkeit"
+    },
+    {
+      "id": "virentia",
+      "name": "Virentia",
+      "gender": "f",
+      "domain": "Leben, Wachstum und Fruchtbarkeit",
+      "principle": "Fürsorge",
+      "symbol": "Keimling und Ähre",
+      "motto": "Jedes Leben bedarf der Fürsorge.",
+      "shadow": "Überfürsorge"
+    },
+    {
+      "id": "ferron",
+      "name": "Ferron",
+      "gender": "m",
+      "domain": "Schmiedekunst, Handwerk und Schöpfung",
+      "principle": "Schaffenskraft",
+      "symbol": "Hammer und Amboss",
+      "motto": "Vollkommenheit entsteht durch Mühe.",
+      "shadow": "Zerstörerischer Ehrgeiz"
+    },
+    {
+      "id": "thalor",
+      "name": "Thalor",
+      "gender": "m",
+      "domain": "Meere, Stürme und Wandel",
+      "principle": "Anpassungsfähigkeit",
+      "symbol": "Welle und Dreizack",
+      "motto": "Was sich niemals wandelt, zerbricht.",
+      "shadow": "Unbeherrschtheit"
+    },
+    {
+      "id": "mercalion",
+      "name": "Mercalion",
+      "gender": "m",
+      "domain": "Reisen, Handel und Schicksalswege",
+      "principle": "Klugheit",
+      "symbol": "Geflügelter Schlüssel",
+      "motto": "Jeder Weg eröffnet eine Entscheidung.",
+      "shadow": "Täuschung"
+    },
+    {
+      "id": "vesperia",
+      "name": "Vesperia",
+      "gender": "f",
+      "domain": "Heim, Familie und Gemeinschaft",
+      "principle": "Zusammenhalt",
+      "symbol": "Herdfeuer",
+      "motto": "Niemand besteht allein.",
+      "shadow": "Ausgrenzung"
+    },
+    {
+      "id": "morthalion",
+      "name": "Morthalion",
+      "gender": "m",
+      "domain": "Tod, Zeit und Vergänglichkeit",
+      "principle": "Akzeptanz",
+      "symbol": "Sanduhr und schwarzer Rabe",
+      "motto": "Alles Endliche besitzt einen Wert.",
+      "shadow": "Hoffnungslosigkeit"
+    }
+  ],
+  "tensions": [
+    {
+      "gods": [
+        "aurelion",
+        "amarythia"
+      ],
+      "theme": "Gerechtigkeit und Barmherzigkeit"
+    },
+    {
+      "gods": [
+        "sophyria",
+        "lucerian"
+      ],
+      "theme": "Zweifel und Gewissheit"
+    },
+    {
+      "gods": [
+        "valerius",
+        "sylvaria"
+      ],
+      "theme": "Pflicht und Freiheit"
+    },
+    {
+      "gods": [
+        "virentia",
+        "morthalion"
+      ],
+      "theme": "Leben und Vergänglichkeit"
+    },
+    {
+      "gods": [
+        "ferron",
+        "thalor"
+      ],
+      "theme": "Beständigkeit und Wandel"
+    },
+    {
+      "gods": [
+        "mercalion",
+        "vesperia"
+      ],
+      "theme": "Aufbruch und Zugehörigkeit"
+    }
+  ],
+  "folioLinks": [
+    {
+      "virtue": "justice",
+      "gods": [
+        "aurelion",
+        "sophyria",
+        "vesperia"
+      ]
+    },
+    {
+      "virtue": "mercy",
+      "gods": [
+        "amarythia",
+        "virentia",
+        "morthalion"
+      ]
+    },
+    {
+      "virtue": "steadfastness",
+      "gods": [
+        "thalor",
+        "vesperia",
+        "aurelion"
+      ]
+    },
+    {
+      "virtue": "courage",
+      "gods": [
+        "valerius",
+        "sophyria",
+        "sylvaria"
+      ]
+    },
+    {
+      "virtue": "wisdom",
+      "gods": [
+        "sophyria",
+        "lucerian",
+        "mercalion"
+      ]
+    },
+    {
+      "virtue": "sacrifice",
+      "gods": [
+        "virentia",
+        "amarythia",
+        "vesperia"
+      ]
+    }
+  ],
+  "ontology": "Die Zwölf sind Entitäten der Valcrest-Spielwelt und zugleich Gegenstand metaphorischer philosophischer Deutung. Reichweite, Entstehung, Beziehungen und konkrete übernatürliche Wirkungen bleiben offen.",
+  "grants": [],
+  "chapters": [
+    {
+      "godId": "aurelion",
+      "number": 2,
+      "title": "Von der Ordnung und den Grenzen der Macht",
+      "path": "duodecim/02-aurelion.md",
+      "wordCount": 1641,
+      "status": "draft_full_chapter",
+      "evidenceStatus": "review_pending"
+    },
+    {
+      "godId": "sophyria",
+      "number": 3,
+      "title": "Von der Weisheit des Zweifels",
+      "path": "duodecim/03-sophyria.md",
+      "wordCount": 1583,
+      "status": "draft_full_chapter",
+      "evidenceStatus": "review_pending"
+    },
+    {
+      "godId": "valerius",
+      "number": 4,
+      "title": "Vom Schwert und seiner Verantwortung",
+      "path": "duodecim/04-valerius.md",
+      "wordCount": 1521,
+      "status": "draft_full_chapter",
+      "evidenceStatus": "review_pending"
+    },
+    {
+      "godId": "amarythia",
+      "number": 5,
+      "title": "Von Liebe, Leidenschaft und Freiheit",
+      "path": "duodecim/05-amarythia.md",
+      "wordCount": 1537,
+      "status": "draft_full_chapter",
+      "evidenceStatus": "review_pending"
+    },
+    {
+      "godId": "lucerian",
+      "number": 6,
+      "title": "Vom Licht und der Wahrheit",
+      "path": "duodecim/06-lucerian.md",
+      "wordCount": 1551,
+      "status": "draft_full_chapter",
+      "evidenceStatus": "review_pending"
+    },
+    {
+      "godId": "sylvaria",
+      "number": 7,
+      "title": "Von der Freiheit der Wildnis",
+      "path": "duodecim/07-sylvaria.md",
+      "wordCount": 1542,
+      "status": "draft_full_chapter",
+      "evidenceStatus": "review_pending"
+    },
+    {
+      "godId": "virentia",
+      "number": 8,
+      "title": "Vom Werden und Wachsen",
+      "path": "duodecim/08-virentia.md",
+      "wordCount": 1545,
+      "status": "draft_full_chapter",
+      "evidenceStatus": "review_pending"
+    },
+    {
+      "godId": "ferron",
+      "number": 9,
+      "title": "Von der Kunst des Erschaffens",
+      "path": "duodecim/09-ferron.md",
+      "wordCount": 1538,
+      "status": "draft_full_chapter",
+      "evidenceStatus": "review_pending"
+    },
+    {
+      "godId": "thalor",
+      "number": 10,
+      "title": "Von den Stürmen des Wandels",
+      "path": "duodecim/10-thalor.md",
+      "wordCount": 1583,
+      "status": "draft_full_chapter",
+      "evidenceStatus": "review_pending"
+    },
+    {
+      "godId": "mercalion",
+      "number": 11,
+      "title": "Von den Wegen des Schicksals",
+      "path": "duodecim/11-mercalion.md",
+      "wordCount": 1556,
+      "status": "draft_full_chapter",
+      "evidenceStatus": "review_pending"
+    },
+    {
+      "godId": "vesperia",
+      "number": 12,
+      "title": "Vom Feuer der Gemeinschaft",
+      "path": "duodecim/12-vesperia.md",
+      "wordCount": 1553,
+      "status": "draft_full_chapter",
+      "evidenceStatus": "review_pending"
+    },
+    {
+      "godId": "morthalion",
+      "number": 13,
+      "title": "Von der Würde der Vergänglichkeit",
+      "path": "duodecim/13-morthalion.md",
+      "wordCount": 1601,
+      "status": "draft_full_chapter",
+      "evidenceStatus": "review_pending"
+    }
+  ],
+  "lessonLinks": [
+    {
+      "lessonId": "PH-justice-1",
+      "gods": [
+        "aurelion",
+        "vesperia"
+      ],
+      "focus": "Verteilungsmaßstäbe und gleiche Berücksichtigung vor Kenntnis der eigenen Rolle",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-justice-2",
+      "gods": [
+        "aurelion",
+        "mercalion"
+      ],
+      "focus": "Verteilung, Ausgleich, nachvollziehbare Zusagen",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-justice-3",
+      "gods": [
+        "aurelion",
+        "valerius"
+      ],
+      "focus": "Grenzen von Autorität und Gehorsam",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-mercy-1",
+      "gods": [
+        "amarythia",
+        "virentia"
+      ],
+      "focus": "Bedürfnisse wahrnehmen, hilfreiche Unterstützung und Selbstbestimmung",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-mercy-2",
+      "gods": [
+        "amarythia",
+        "aurelion",
+        "valerius"
+      ],
+      "focus": "Milde und notwendige Schutzmaßnahmen unterscheiden",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-mercy-3",
+      "gods": [
+        "virentia",
+        "vesperia"
+      ],
+      "focus": "Gemeinschaftliche Fürsorge ohne Ausgrenzung",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-steadfastness-1",
+      "gods": [
+        "thalor",
+        "morthalion"
+      ],
+      "focus": "Eigene Entscheidungsmöglichkeiten und unumkehrbare Umstände",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-steadfastness-2",
+      "gods": [
+        "ferron",
+        "thalor",
+        "vesperia"
+      ],
+      "focus": "Fehler anerkennen und Verantwortung fortführen",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-steadfastness-3",
+      "gods": [
+        "sophyria",
+        "morthalion",
+        "thalor"
+      ],
+      "focus": "Handeln trotz Zweifel und begrenzter Gewissheit",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-courage-1",
+      "gods": [
+        "valerius",
+        "sylvaria"
+      ],
+      "focus": "Schutzauftrag und verantwortliche Entscheidung unter Gefahr",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-courage-2",
+      "gods": [
+        "valerius",
+        "vesperia"
+      ],
+      "focus": "Ruf, Furcht und Verantwortung für Schutzbefohlene",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-courage-3",
+      "gods": [
+        "valerius",
+        "sophyria",
+        "aurelion"
+      ],
+      "focus": "Begründeter Widerspruch und faire Überprüfung",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-wisdom-1",
+      "gods": [
+        "sophyria",
+        "ferron",
+        "mercalion"
+      ],
+      "focus": "Wissen, Herstellungskönnen und verantwortliche Anwendung",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-wisdom-2",
+      "gods": [
+        "sophyria",
+        "lucerian"
+      ],
+      "focus": "Befund, Deutung, Überzeugung und ehrlicher Bericht",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-wisdom-3",
+      "gods": [
+        "mercalion",
+        "thalor",
+        "amarythia"
+      ],
+      "focus": "Alternative Mittel, Vermittlung und freiwillige Zustimmung",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-sacrifice-1",
+      "gods": [
+        "virentia",
+        "amarythia",
+        "morthalion"
+      ],
+      "focus": "Mitgefühl, Grenzen der Hilfe und Würde trotz begrenzter Möglichkeiten",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-sacrifice-2",
+      "gods": [
+        "valerius",
+        "aurelion",
+        "sylvaria"
+      ],
+      "focus": "Gelübde, Verantwortung, freie Entscheidung und Grenzen",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "PH-sacrifice-3",
+      "gods": [
+        "virentia",
+        "ferron",
+        "vesperia"
+      ],
+      "focus": "Absicht, Wirkung, Ressourcen und geteilte Verantwortung",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-theology-1",
+      "gods": [
+        "lucerian",
+        "sophyria"
+      ],
+      "focus": "Sinnbild und Beobachtung; kein automatischer Beweis göttlicher Wirkung",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-theology-2",
+      "gods": [
+        "lucerian",
+        "virentia"
+      ],
+      "focus": "Gebet und nachgewiesene Wirkung unterscheiden; keine Heilszusage",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-theology-3",
+      "gods": [
+        "valerius",
+        "aurelion",
+        "sylvaria"
+      ],
+      "focus": "Verpflichtung und Grenzen eines Gelübdes",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-philosophy-1",
+      "gods": [
+        "aurelion",
+        "amarythia"
+      ],
+      "focus": "Gerechtigkeit und Barmherzigkeit im Disput",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-philosophy-2",
+      "gods": [
+        "valerius",
+        "sophyria"
+      ],
+      "focus": "Mut, Furcht und angemessenes Urteil",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-philosophy-3",
+      "gods": [
+        "amarythia",
+        "aurelion",
+        "morthalion"
+      ],
+      "focus": "Vergebung, Schutz und nicht rückgängig zu machender Schaden",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-soul-1",
+      "gods": [
+        "morthalion",
+        "sophyria"
+      ],
+      "focus": "Religiöse Deutungen nicht mit bestätigten Erscheinungen verwechseln",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-soul-2",
+      "gods": [
+        "morthalion",
+        "lucerian"
+      ],
+      "focus": "Erinnerung, Echo und Grenzen des Nachweises",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-soul-3",
+      "gods": [
+        "morthalion",
+        "virentia"
+      ],
+      "focus": "Würde und Schutz; keine neue Aussage über göttliche Seelenmacht",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-demons-1",
+      "gods": [
+        "sophyria",
+        "lucerian"
+      ],
+      "focus": "Merkmal, Deutung und nachprüfbare Herkunft trennen",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-demons-2",
+      "gods": [
+        "mercalion",
+        "sylvaria",
+        "amarythia"
+      ],
+      "focus": "Verborgene Bedingungen, Freiwilligkeit und Ausnutzung",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-demons-3",
+      "gods": [
+        "virentia",
+        "valerius",
+        "aurelion"
+      ],
+      "focus": "Schutz des Wirts im fiktiven Lehrfall, keine reale Diagnose",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-undead-1",
+      "gods": [
+        "morthalion",
+        "sophyria"
+      ],
+      "focus": "Bestätigte Eigenschaften fiktiver Wesen statt pauschaler Vorurteile",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-undead-2",
+      "gods": [
+        "lucerian",
+        "sophyria"
+      ],
+      "focus": "Fiktive Wirkung nur nach vorhandenen Regeln; keine neuen Widerstände",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-undead-3",
+      "gods": [
+        "morthalion",
+        "vesperia"
+      ],
+      "focus": "Totenruhe, Erinnerung und Verantwortung gegenüber Angehörigen",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-liturgy-1",
+      "gods": [
+        "lucerian",
+        "sophyria"
+      ],
+      "focus": "Zeichen und Zusammenhang; keine neue liturgische Pflicht",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-liturgy-2",
+      "gods": [
+        "valerius",
+        "virentia"
+      ],
+      "focus": "Unterschied von Selbstschutz und Fürsorge; bestehende Wirkungsregeln",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-liturgy-3",
+      "gods": [
+        "vesperia",
+        "lucerian"
+      ],
+      "focus": "Gemeinschaftliche Handlung und Grenze der symbolischen Deutung",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-ritual-1",
+      "gods": [
+        "ferron",
+        "sophyria"
+      ],
+      "focus": "Vorbereitung, Prüfbarkeit, Bedingungen eines vollständigen Vorgangs",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-ritual-2",
+      "gods": [
+        "lucerian",
+        "virentia"
+      ],
+      "focus": "Symbolische Weihe von bestätigter Spielwirkung und realer Wasserqualität trennen",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-ritual-3",
+      "gods": [
+        "ferron",
+        "thalor",
+        "valerius"
+      ],
+      "focus": "Verantwortbarer Abbruch bei geänderten Bedingungen",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-relics-1",
+      "gods": [
+        "sophyria",
+        "mercalion",
+        "lucerian"
+      ],
+      "focus": "Nachvollziehbare Herkunft und überprüfbare Aussagen",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-relics-2",
+      "gods": [
+        "sophyria",
+        "morthalion"
+      ],
+      "focus": "Überlieferung, Erinnerungsgrenzen und Schichten eines Textes",
+      "status": "editorial_cross_reference_only"
+    },
+    {
+      "lessonId": "CH-relics-3",
+      "gods": [
+        "lucerian",
+        "sophyria",
+        "ferron"
+      ],
+      "focus": "Echtheit, Prüfung und ehrliche Grenzen der Aussage",
+      "status": "editorial_cross_reference_only"
+    }
+  ],
+  "chapterWordCount": 18751
+}
