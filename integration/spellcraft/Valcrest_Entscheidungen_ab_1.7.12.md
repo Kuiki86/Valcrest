@@ -969,3 +969,49 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - **Korrosion** (015 + Giftklinge) folgt mit der Strukturen-Familie, weil Kern 015 (Arkane Desintegration) ein Strukturzauber ist.
 - Außerhalb des Kampfes erzählerisch (Entscheidung 69).
 - Tests: `personal-combat.contract.cjs` (Tabelle, nur Berührung, Widerstand an der SG-Grenze, Elite +2, Untote immun, Anfangs- und Rundenschaden, Übersprung nur auf Gegner mit halber Dauer, Ende), `lesson-order.contract.cjs`, `story-spells.contract.cjs`, Browsertest.
+
+## 76 · Spellcraft-Familie 12: Konstrukte (17.12.2026, gemeinsam mit dem Autor geklärt, ab 11:18)
+
+- **Lernen:** Arkane Waffenschöpfung (010) in Beschwörung nach Rattenschwarm (keine Voraussetzung); Ätherisches Späherauge (008) in Erkenntnis nach Jägermal II, nach Manakosten zwischen Arkaner Analyse und Sphärensensorik; Ätherische Hand (006) gehört zum Kraftwirken und wird nur bei Mutter Wispel (Hängende Werkstatt) gelehrt, nach den nativen Kraftwirken-Kernen und Kraftstoß III + Kraftzug III; nicht im Arkanum-Laden. Rang durch Anwenden (native Ränge enden bei IV; Rang V mit zweitem Konstrukt wird nicht erreicht).
+- **Aus der Engine:** Hand 15–40 LP, Schlag 3–5 W8, Bewegung 3–6, Lenkweite 5–10 Felder, 4–6 Runden; Auge Bewegung 4, Sichtradius 5, 5 Runden (Geschichte: 25–500 m, 15–60 Minuten); Klinge 2W8 bis 4W8, Bewegung 3–5, Reichweite Rang + 5, 3–5 Runden. Ein Konstrukt je Held; in einer Nullzone untätig.
+- **Vom Autor festgelegt:** Konstrukte handeln automatisch am Ende des Heldenzugs (auf das Ziel zu, dann handeln). Hand: Griff und Schlag; gehaltene Gegner bewegen sich nicht; Gegner greifen die Hand an. Auge in Kampf (deckt Schleier im Radius auf; Brennauge blendet; Verschleiertes Auge verborgen) und Geschichte (Erkundung über den DM mit Spoiler-Grenze). Klingen: Element-Hybride treffen mit ihrem Element, Zeitklinge verlangsamt, Bannklinge löst Schleier und Schild wie der Gezielte Bann, Trugklingen fangen einen Angriff ab, Wächterklinge schlägt herantretende Gegner, Unsichtbare Klinge ohne Zusatzwirkung.
+- **Selbst festgelegt:** Griff-Widerstand wie beim Seuchenfluch (W20 + Stufe + Konstitution nach Typ gegen 10 + Rang + INT); Bosse werden nicht gegriffen, nur geschlagen; der Befreiungsversuch kommt im Zug des Gehaltenen (misslingt er: W4 − 1 Schaden, Engine). Die Hand hat RK 10; ein Gegner greift sie an, wenn sie ihn hält oder wenn er neben ihr steht, den Helden nicht erreicht und keinen Weg findet. Gegner laufen nicht durch Konstrukte. Brennauge blendet ein Ziel je Runde (Widerstand wie oben). Wächterklinge schlägt einmal je Runde. Außerhalb des Kampfes wirken Hand und Klingen erzählerisch (Entscheidung 69).
+- Tests: `personal-combat.contract.cjs` (Tabellen, ein Konstrukt, Griff mit SG-Grenze, gehaltene Gegner bleiben stehen, Bosse, Befreiung, Angriff auf die Hand, Auge, Brennauge, Klingen-Wirkungen, Dauer, Nullzone), `lesson-order.contract.cjs`, `story-spells.contract.cjs`, `native-rediscovery.contract.mjs` (Feuerklinge), Browsertest.
+
+## 77 · Spellcraft-Familie 13, Teil 1: Wesenbeschwörung (17.12.2026, gemeinsam mit dem Autor geklärt, ab 13:07)
+
+- **Lernen:** Beschwörung nach Arkaner Waffenschöpfung (Manakosten 6), Voraussetzung Rattenschwarm III (Engine); Laden wie Entscheidung 62; Rang durch Anwenden.
+- **Aus der Engine:** Ratte ab Rang I, Wolf II, Riesenspinne III, Bär IV; ein Tier (Rang V: zwei, mit den nativen Rängen nicht erreicht); 3/4/5/6/8 Runden; Platz neben dem Helden; Werte = Originalwert × (50 + 10 × Rang) %, Schadenswurf einmal skaliert; Befehle Angreifen, Schützen, Folgen, Halten, ein Wechsel kostet die Aktion; Konzentration (kein Konstrukt gleichzeitig); in einer Nullzone untätig.
+- **Vom Autor festgelegt:** Originalwerte aus der Gegnerformel auf Heldenstufe, Bär als Elite, die anderen gewöhnlich, Unterschied über Größe und Bewegung. Automatisch am Ende des Heldenzugs plus Befehle. Gegner greifen das Tier an wie die Ätherische Hand. Fähigkeiten ab III / ab IV: Ratte Gift / Krankheit (verlangsamt); Wolf Heulen (+2 Angriff für sich selbst und später weitere Wölfe) / Tollwut (Blutung + verlangsamt); Spinne Gift / Netz (festgehalten wie im Griff der Hand); Bär Umwerfen (1 Runde betäubt, Widerstand) / Raserei (2 Angriffe pro Runde).
+- **Selbst festgelegt:** Bewegung im Original Ratte 4, Wolf 5, Spinne 4, Bär 3 (skaliert); jedes Tier belegt ein Feld; Zustandsbisse brauchen einen Treffer; Umwerfen und Netz mit Widerstand wie beim Seuchenfluch, Bosse werden nicht eingesponnen; Netz und Raserei einmal je Beschwörung, Raserei 2 Runden; Folgen = kein Angriff, Schützen = nur Gegner neben dem Helden, Halten = bleibt stehen und greift Nachbarn an; Heulen wirkt ab dem Erscheinen.
+- **Teil 2 offen:** Elementare und die Sondergefährten (Geistergefährte, Knochenwächter, Lebenshüter) als Fusionen.
+- Außerhalb des Kampfes erzählerisch (Entscheidung 69).
+- Tests: `personal-combat.contract.cjs` (Tabellen, Tierwahl nach Rang, Werte, Konzentration, automatischer Biss, Befehle, Angriff auf das Tier, Dauer, alle Fähigkeiten), `lesson-order.contract.cjs`, `story-spells.contract.cjs`, Browsertest.
+
+## 78 · Spellcraft-Familie 13, Teil 2: Elementare und Sondergefährten; Korrektur der Tierwerte (17.12.2026, gemeinsam mit dem Autor geklärt, ab 16:13)
+
+- **Korrektur zu 77:** Die Frage nach den Tierwerten ging fälschlich davon aus, dass es keine festen Werte gibt. Das genehmigte Konzept (ZAUBER_026_ENTWURF, 12.12.2026) legt sie fest. Der Autor hat entschieden: Konzeptwerte gelten (Ratte 10 LP 1W4 Bewegung 4, Wolf 20 LP 2W6 5, Riesenspinne 35 LP 2W6 4, Bär 50 LP 3W6 3), skaliert mit 60–100 %; die Fähigkeiten aus 77 bleiben. Angriff und Rüstung weiter aus der Gegnerformel auf Heldenstufe (Bär +1), selbst festgelegt, weil das Konzept sie offen lässt.
+- **Fusionen (Rang I–IV, gemeinsame Konzentration, Befehle und Gegner-KI wie 77):** elf Elementare, Geistergefährte, Knochenwächter, Lebenshüter; Wiederentdeckung über die Forschung.
+- **Vom Autor festgelegt:**
+  - Werte nach Element: 20 LP, 2W6 im eigenen Element, Bewegung 5; Erde wie der Bär; Wind Bewegung 6.
+  - Feuer setzt in Brand (2 Runden, ab IV); Blut verursacht Blutung (ab III) und heilt dich um den halben Schaden (ab IV).
+  - Frost friert fest, Natur verwurzelt: 1 Runde keine Bewegung, Widerstand, einmal je Runde (ab IV); Natur regeneriert 3 LP je Runde (ab IV).
+  - Kettenblitz statt Biss: 2 Ziele, ab Rang III 3, ab Rang V 5 (nicht erreicht); jeder Sprung halbiert den Schaden.
+  - Erde: Schild 5 auf dich, dreimal je Kampf (ab IV).
+  - Wind und Arkan: 2 Felder Rückstoß statt Biss, Widerstand (ab IV).
+  - Licht: Aura Radius = Rang, 20/30/40/50 % Blendung für 2 Runden, ein Versuch je Gegner und Runde (ab III).
+  - Schatten: Aura Radius = Rang; Gegner darin greifen mit −2 an, schießen mit Nachteil, und Licht wird aufgehoben (ab III; mit nur einer Beschwörung gleichzeitig bleibt das Aufheben derzeit ohne Gegenstück).
+  - Leere: löst jede Runde statt Biss einen gegnerischen Schild oder Schleier, Widerstand (ab IV).
+  - Geistergefährte: 2W6 Natur, Waffen treffen ihn halb, Gegner neben ihm greifen mit Nachteil an, deckt Schleier auf wie das Späherauge; für Gegner verborgen, nach eigenem Angriff eine Runde angreifbar; ab IV gleitet er durch Hindernisse (Engine).
+  - Knochenwächter wie der Bär mit Schattenschaden; immun gegen Gift, Furcht, Seuche; Licht trifft ihn doppelt.
+  - Lebenshüter heilt dich jede Runde um 1W8 (skaliert), greift nicht an.
+- **Selbst festgelegt:** Kettensprünge bis 3 Felder; Rückstoß prallt an Wänden und Akteuren (1W6); der Erdschild kommt, wenn du keinen Schild hast; der Lebenshüter heilt ab Rang I und nur, wenn du verletzt bist; Gleiten = Sprung auf ein freies Feld neben dem Ziel innerhalb der Bewegung; Fähigkeiten der Fusionen richten sich nach dem Fusionsrang; Bosse werden nicht festgehalten oder gestoßen; Beschwörungen nehmen keine Zustände an, daher wirken die Immunitäten des Knochenwächters derzeit nur als Regelstand.
+- Tests: `personal-combat.contract.cjs` (65), `native-rediscovery.contract.mjs` (Feuerelementar), `story-spells.contract.cjs`, Browsertest.
+
+## 79 · Zustände für Beschwörungen (17.12.2026, Autor: „Beschwörungen müssen auch brennen und so können zustände verbinden“)
+
+- Beschworene Wesen nehmen Zustände an wie der Held: Wuchtschlag von Eliten betäubt, Giftzahn vergiftet, Elementtreffer mit den Chancen des Helden (Feuer brennt, Natur vergiftet, Blut lässt bluten, Blitz betäubt, Frost nässt, Erde verlangsamt, Licht blendet, Schatten ängstigt); dazu Umweltgefahren unter ihrem Feld.
+- Brennen 1W6, Gift und Blutung 1W4 zu Beginn ihrer Aktion; betäubt oder eingefroren: keine Aktion; verängstigt: kein Angriff; geblendet: Angriff mit Nachteil; verlangsamt: halbe Bewegung.
+- Verbindungen wie bei Gegnern: Blitz auf Nass ×1,5 und betäubt, Erde oder Wuchtschlag auf Eingefroren ×2 (zerschmettert), Feuer taut auf, Wind facht Brennen an (+2 Runden).
+- Selbst festgelegt: Elementare sind gegen den Zustand ihres eigenen Elements immun (Feuer gegen Brennen, Frost gegen Nass und Eingefroren); die Immunitäten des Knochenwächters (Gift, Furcht, Seuche) aus 78 wirken jetzt; Waffen verursachen beim Geistergefährten keine Zustände; die Dauer läuft bei der Aktion des Wesens ab; die Zustände stehen in der Statuszeile.
+- Tests: `personal-combat.contract.cjs` (67).

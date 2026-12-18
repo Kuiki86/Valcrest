@@ -24,6 +24,7 @@ jobs:
           node-version: '22'
       - run: |
           node integration/teaching/teacher-context.test.mjs
+          node integration/teaching/arcane-catalog.test.mjs
           node integration/teaching/free-text-intent.test.cjs
           node --check data/teaching/native-host.js
           node --check data/app/08-oberflaeche.js
@@ -78,8 +79,10 @@ jobs:
           node tools/stamp-release.cjs "$stage" "$GITHUB_SHA"
           test -s "$stage/data/spellcraft-workshop-runtime.mjs"
           test -s "$stage/data/teaching/catalogs/arcane-research.json"
+          node integration/teaching/arcane-catalog.test.mjs "$stage/data/teaching/catalogs/arcane-research.json"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$stage" > /tmp/teaching-research-http.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           node tests/shared-teaching-research-browser.cjs
+

@@ -72,7 +72,7 @@ function spellcraftLocalDiscoveryProbe(){
 // Research workshop entry: the saved approved assignment is only a visibility
 // hint. The native host independently verifies all access and every mutation.
 function spellcraftResearchEntryAvailable(){
- return U.screen==='game'&&U.view==='spells'&&[1,2,3].includes(U.slot)&&!!S?.persist?.run_id&&
+ return U.screen==='game'&&['story','spells'].includes(U.view)&&[1,2,3].includes(U.slot)&&!!S?.persist?.run_id&&
   !S.combat&&!S.suspendedCombat&&!S.persistPending&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&
   !S.rc11Narrative?.vision&&vcWorkshopHere()&&(S.discovery===undefined||S.discovery?.runId===S.persist.run_id&&Array.isArray(S.discovery.records))&&
   ((S.discovery?.records??[]).some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1)||
@@ -94,10 +94,11 @@ function spellcraftStudyMentorHere(){
 // native host, which re-checks everything against the save.
 function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId,onClose}){
  const t=S.spellcraft?.workshop?.attempts?.[launch?.attemptId];
- if(!t||t.trial!=='arcane-structured-v1'||t.status!=='open'||t.structured?.seed!==t.seed||typeof t.structured.modelRevision!=='string')throw Error('WORKSHOP_STRUCTURED_ATTEMPT');
+ const scalar={weigh:'MEC-001',mirror:'OPT-001',nodeRead:'ELE-006'}[t?.trial];
+ if(!t||t.status!=='open'||(scalar?scalar!==t.taskId||![0,1,2].includes(t.stage):t.trial!=='arcane-structured-v1'||t.structured?.seed!==t.seed||typeof t.structured.modelRevision!=='string'))throw Error('WORKSHOP_STRUCTURED_ATTEMPT');
  const doc=root.ownerDocument,frame=doc.createElement('iframe');let mounted=null,closed=false;
  frame.title='Forschungslabor';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
- frame.style.cssText='width:100%;height:min(78vh,900px);border:0;border-radius:8px;background:#1b140e';
+ frame.style.cssText='display:block;width:100%;height:min(72dvh,780px);border:0;border-radius:8px;background:#101820';
  const status=doc.createElement('p');status.setAttribute('role','status');status.textContent='Das Labor wird vorbereitet …';
  root.replaceChildren(status,frame);
  function dispose(){if(closed)return;closed=true;try{mounted?.dispose();}catch(_){}frame.remove();status.remove();onClose();}
@@ -108,7 +109,7 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
   script.onload=()=>{
    if(closed)return;
    try{
-    mounted=w.ValcrestHostedArcanePresenter.mount({launch:{attemptId:t.attemptId,taskId:t.taskId,seed:t.seed,modelRevision:t.structured.modelRevision,helpLevel:t.helpLevel},
+    mounted=w.ValcrestHostedArcanePresenter.mount({launch:{attemptId:t.attemptId,taskId:t.taskId,seed:t.seed,modelRevision:t.structured?.modelRevision,helpLevel:t.helpLevel,...(scalar?{scalar:t.trial,stage:t.stage,prompt:launch.prompt}:{})},
      submitAnswer,requestHelp,newId,onClose:()=>{mounted=null;dispose();}});
     status.textContent='';
    }catch(_){status.textContent='Labor nicht verfügbar. Bitte Werkstatt neu öffnen.';}
@@ -119,20 +120,105 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
  frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;
  return Object.freeze({dispose});
 }
+// Read-only instruction uses the original pinned lab. No native start,
+ // reservation or reward is created until the player explicitly enters the exam.
+function spellcraftMountResearchLesson(root,row,{onClose,onExam}){
+ const frame=root.ownerDocument.createElement('iframe');frame.title='Unterricht · '+row.name;frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+ frame.style.cssText='display:block;width:100%;height:min(72dvh,780px);border:0;border-radius:8px;background:#101820';
+ let closed=false;
+ const close=()=>{if(closed)return;closed=true;frame.remove();onClose();};
+ frame.addEventListener('load',()=>{
+  if(closed)return;
+  const d=frame.contentDocument,w=frame.contentWindow,script=d.createElement('script');script.src=new URL('integration/spellcraft/ports/hosted-arcane-presenter.js',document.baseURI).href;
+  script.onload=()=>{if(!closed)try{w.ValcrestHostedArcanePresenter.mountLesson({taskId:row.taskId,mentorName:row.mentorName,onClose:close,onExam:()=>{if(closed)return;closed=true;frame.remove();onExam();}});}catch(e){close();}};
+  script.onerror=close;d.head.append(script);
+ },{once:true});
+ frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;root.replaceChildren(frame);return {dispose:close};
+}
 let spellcraftResearchOpening=false;
-async function spellcraftOpenResearchWorkshop(){
+// Admin test shortcut, not an alternative research host or grant path.
+// Decision 46 approved mentors (use existing native names and workshop).
+const DEV_LEHRE=Object.freeze({
+ ARC:Object.freeze(['Arcana','bann']),MEC:Object.freeze(['Mechanica','bann']),
+ ELE:Object.freeze(['Electrica','elementar']),OPT:Object.freeze(['Optica','geist']),
+ ALC:Object.freeze(['Alchemica','bann']),THE:Object.freeze(['Thermica','elementar']),
+ MAT:Object.freeze(['Materia','bann']),VIT:Object.freeze(['Vitalis','natur'])
+});
+const DEV_LEHRE_MENTORS=Object.freeze({
+ 'npc_magister-corvin-hale':'bann','npc_magistra-ilvane-sorrel':'elementar',
+ 'npc_meisterin-liora-vane':'geist','npc_alt-druide-hesper-moos':'natur',
+ 'npc_magister-varek-dunmoor':'verboten','npc_mutter-wispel':'kraft'
+});
+let devLehreOpening=false;
+function devLehreAllowed(){
+ return devManuscriptAllowed()&&U.view==='story'&&!S.flags?.hauswahl&&!U.hausWahl&&!S.heist?.on&&!spellcraftResearchOpening&&!devLehreOpening;
+}
+function devLehreMenu(){
+ if(!devLehreAllowed()||$('#modal').classList.contains('on'))return;
+ const buttons=Object.entries(DEV_LEHRE).map(([id,[label]])=>'<button class="opt" data-a="devLehrePick" data-v="'+id+'"><span><b>'+esc(label)+'</b><br><span class="small mute">Forschungswerkstatt öffnen</span></span></button>').join('');
+ modal('<h2>Lehre · admin_dev</h2><div id="vc-admin-lab-picker"></div><p class="small">Testzugang: Wechsel zur Zauberwerkstatt im Arkanum mit einem zuständigen Lehrmeister. Die Szene wird im Spielstand gespeichert. Lehrreihenfolge, Kosten und Forschungs-EP bleiben unverändert.</p><div class="opts" data-dev-lehre-menu>'+buttons+'</div><button data-a="close">Schließen</button>');
+ devLehreMountPicker();
+}
+// Independent, read-only admin acceptance. The entire catalog is loaded from
+// the same original curriculum as the native workshop, never from progress.
+function devLehreMountPicker(){
+ const root=document.getElementById('vc-admin-lab-picker');
+ if(!root||!devLehreAllowed()||!$('#mbox').contains(root))return;
+ const owner=S,slot=U.slot,run=S.persist.run_id,rev=S.persist.revision;
+ const active=()=>root.isConnected&&$('#modal').classList.contains('on')&&devLehreAllowed()&&S===owner&&U.slot===slot&&S.persist.run_id===run&&S.persist.revision===rev;
+ const frame=document.createElement('iframe');frame.title='Minispiel-Abnahme';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+ frame.style.cssText='display:block;width:100%;height:min(68dvh,740px);border:0;border-radius:8px;background:#181613';
+ const status=document.createElement('p');status.textContent='Minispielkatalog wird geladen …';root.append(status,frame);
+ frame.addEventListener('load',()=>{
+  if(!active())return;
+  const d=frame.contentDocument,w=frame.contentWindow,script=d.createElement('script');script.src=new URL('integration/spellcraft/ports/hosted-arcane-presenter.js',document.baseURI).href;
+  script.onload=()=>{if(!active())return;try{w.ValcrestHostedArcanePresenter.mountAdminPicker({active});status.remove();}catch(e){status.textContent='Minispielkatalog nicht verfügbar.';}};
+  script.onerror=()=>{status.textContent='Minispielkatalog nicht verfügbar.';};d.head.append(script);
+ },{once:true});
+ frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;
+}
+async function devLehrePick(id){
+ if(!devLehreAllowed()||!Object.hasOwn(DEV_LEHRE,id)||!$('#modal').classList.contains('on')||!$('#mbox').querySelector('[data-dev-lehre-menu]'))return;
+ const owner=S,slot=U.slot,run=S.persist.run_id,rev=S.persist.revision;
+ if(vcSaveFork(lkey(slot))||saveGuard(lkey(slot)))return;
+ // Resume under the mentor bound to an existing study attempt.
+ const pending=Object.values(S.spellcraft?.workshop?.attempts??{}).find(t=>t.status==='open'&&t.runId===run&&t.taskId?.startsWith(id+'-')&&t.discoveryId?.startsWith('study.'));
+ const bound=pending?.discoveryId.split('.')[1],key=bound?DEV_LEHRE_MENTORS[bound]:DEV_LEHRE[id][1];
+ const mentor=key==='kraft'?(kraftOpen()&&KRAFTSCHULE?.[1]):SUBJ[key]?.[1];
+ if(!mentor){toast('Dieser Versuch benötigt seinen ursprünglichen Lehrmeister.');return}
+ devLehreOpening=true;
+ try{
+  const result=tx('admin-lehre:'+crypto.randomUUID(),{discipline:id,mentor:key},()=>{
+   npcChangeDistrict('arkanum');S.safe=false;S.veil=null;S.talk=null;S.opts=[];
+   S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[mentor];
+   if(!vcWorkshopHere()||!spellcraftStudyMentorHere())throw Error('ADMIN_LEHRE_SCENE');
+   S.log.push({who:'sys',text:'Admin-Testzugang Lehre: '+DEV_LEHRE[id][0]+' in der Zauberwerkstatt.'});
+   return {discipline:id};
+  },{rev});
+  if(result.status!=='ok'){toast('Testzugang nicht bestätigt.');return}
+  closeModal();save();render();await flush();
+  if(S!==owner||U.slot!==slot||S.persist.run_id!==run||!devManuscriptAllowed()||U.view!=='story'||vcSaveFork(lkey(slot))||saveGuard(lkey(slot)))return;
+  await spellcraftOpenResearchWorkshop(id);
+ }finally{devLehreOpening=false}
+}
+
+async function spellcraftOpenResearchWorkshop(discipline=null){
+ if(discipline!==null&&(!devIsHero()||!Object.hasOwn(DEV_LEHRE,discipline)))return;
  if(spellcraftResearchOpening||!spellcraftResearchEntryAvailable()||$('#modal').classList.contains('on'))return;
- const slot=U.slot,run=S.persist.run_id,scene=S.scene,loc=S.loc;
- const current=()=>spellcraftResearchEntryAvailable()&&U.slot===slot&&S.persist.run_id===run&&S.loc===loc&&S.scene===scene;
+ const slot=U.slot,run=S.persist.run_id,scene=S.scene,loc=S.loc,view=U.view,owner=S;
+ const current=()=>spellcraftResearchEntryAvailable()&&(discipline===null||devIsHero())&&S===owner&&U.slot===slot&&S.persist.run_id===run&&S.loc===loc&&S.scene===scene&&U.view===view;
  spellcraftResearchOpening=true;
  try{
   const runtime=await import(new URL('data/spellcraft-workshop-runtime.mjs',document.baseURI).href);
-  const api=await spellcraftInstallWorkshopHost({enabled:true,mode:typeof runtime.createNativeResearchWorkshop==='function'?'native-research':'native-reference'});
+  const host=await spellcraftInstallWorkshopHost({enabled:true,mode:typeof runtime.createNativeResearchWorkshop==='function'?'native-research':'native-reference'});
+  // Only filter the existing read projection. The original host validates
+  // every start, answer, help, resource transaction and persisted result.
+  const api=discipline===null?host:Object.freeze({...host,listResearch:()=>{const v=host.listResearch();return {...v,rows:v.rows.filter(r=>r.taskId.startsWith(discipline+'-'))}}});
   const {mountWorkshopSelection}=await import(new URL('integration/spellcraft/ports/views.mjs',document.baseURI).href);
   if(!current()||$('#modal').classList.contains('on'))return;
   const initial=api.listResearch();
   if(initial.runId!==run||initial.saveRevision!==S.persist.revision)throw Error('WORKSHOP_CONTEXT');
-  modal('<h2>Forschungswerkstatt</h2><div id="vc-native-research-workshop"></div>');
+  modal('<h2>Forschungswerkstatt'+(discipline===null?'':' · '+esc(DEV_LEHRE[discipline][0]))+'</h2><div id="vc-native-research-workshop"></div>');
   const root=document.getElementById('vc-native-research-workshop'),shell=$('#modal'),box=$('#mbox');
   if(!root||!shell.classList.contains('on')||!box.contains(root))throw Error('WORKSHOP_MODAL');
   let observer,panel,disposed=false;
@@ -149,11 +235,11 @@ async function spellcraftOpenResearchWorkshop(){
    return ui.mountResearch(target,readAccess);
   };
   const canAsk=!Object.values(S.spellcraft?.workshop?.attempts??{}).some(t=>t.status==='open');
-  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,mountStructured:spellcraftMountHostedArcane,mountTeaching:canAsk?mountTeaching:undefined,
+  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,mountStructured:spellcraftMountHostedArcane,mountLesson:spellcraftMountResearchLesson,mountTeaching:canAsk?mountTeaching:undefined,
    revision:()=>{if(!active())throw Error('WORKSHOP_CONTEXT');return S.persist.revision;}});
   observer=new MutationObserver(()=>{if(!active()){observer.disconnect();panel.dispose();disposed=true;}});
   observer.observe(shell,{attributes:true,attributeFilter:['class']});observer.observe(box,{childList:true});
- }catch(e){if(current())toast('Forschungswerkstatt derzeit nicht verfügbar.');}
+ }catch(e){if(current()){const code=String(e?.message||'');console.warn('Forschungswerkstatt: '+(/^[A-Z][A-Z0-9_]{2,80}$/.test(code)?code:'RUNTIME_LOAD_OR_VIEW'));const root=document.getElementById('vc-native-research-workshop');if(root&&$('#modal').classList.contains('on'))closeModal();toast('Forschungswerkstatt derzeit nicht verfügbar. Bitte erneut öffnen.');}}
  finally{spellcraftResearchOpening=false;}
 }
 const PH=hr=>hr>=6&&hr<11?0:hr>=11&&hr<17?1:hr>=17&&hr<22?2:3;
@@ -997,8 +1083,333 @@ async function chrFlush(){if(!S||!CHR.dirty||!CHR.cur||CHR.slot!==U.slot||CHR.gi
  if(json.length>150000){S.chrPart=S.chrPart||{};S.chrPart[c.n]=(c.pt||0)+1;CHR.cur={n:c.n,pt:S.chrPart[c.n],items:[]}}}
 async function chrLoadAll(){const N=chrN(),out=[];await chrFlush();const jobs=[];for(let n=0;n<=N;n++){const parts=((S.chrPart||{})[n]||0);for(let pt=0;pt<=parts;pt++)jobs.push(chrGet(n,pt).then(o=>({n,pt,o})))}const res=await Promise.all(jobs);for(const r of res.sort((a,b)=>a.n-b.n||a.pt-b.pt)){if(!r.o)continue;let ch=out.find(c=>c.n===r.n);if(!ch){ch={n:r.n,items:[]};out.push(ch)}ch.items.push(...r.o.items)}return out}
 function chrDelSlot(n){try{const pre=lkey(n)+'-chron-';for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith(pre))localStorage.removeItem(k)}}catch(e){}}
-function openBook(){U.view='book';U.book={loading:true};render();scrollTo(0,0);chrLoadAll().then(d=>{U.book={data:d};render()}).catch(()=>{U.book={data:[]};render()})}
-function bookView(){const h=H(),b=U.book||{};const g=bodyG(),a=wornArmor();const cover=armorImage(a,g)||imgUrl('char_unterwaesche_'+g);const chs=S.chapters||[];
+function openBook(){U.view='book';const q={loading:true};U.book=q;const owner=S;render();scrollTo(0,0);const finish=d=>{if(S===owner&&U.book===q&&U.view==='book'){U.book={data:d};render()}};chrLoadAll().then(finish).catch(()=>finish([]))}
+/* Native book reader: editorial access is separate from inventory/canon. */
+const BOOK_FIRST_READ_XP=25;
+const BOOK_TEST_ID='draft-liber-duodecim';
+const BOOK_TEST_KEY='book:admin-test:liber-duodecim';
+const BOOK_READ_RULE=Object.freeze([{kind:'mastery',field:'knowledgeId',when:{context:'native-book-read'}}]);
+function devManuscriptAllowed(){return U.screen==='game'&&devIsHero()&&[1,2,3].includes(U.slot)&&persistValid(S)&&!S.combat&&!S.suspendedCombat&&!S.pending&&!S.talk&&!U.busy&&!U.play&&!U.saveConflict&&!S.persistPending&&!S.rc11Narrative?.vision&&!spellcraftReviewPaused()}
+function devManuscriptCurrent(q){return !!q&&q.kind==='admin-manuscript'&&U.book===q&&U.view==='book'&&devManuscriptAllowed()&&q.owner===S&&q.slot===U.slot&&q.run===S.persist.run_id&&q.revision===S.persist.revision}
+async function devOpenManuscript(){
+ if(!devManuscriptAllowed())return;
+ const q={kind:'admin-manuscript',loading:true,owner:S,slot:U.slot,run:S.persist.run_id,revision:S.persist.revision};
+ if(U.view==='story'){U.storyY=scrollY;nfiPush('tab')}
+ U.view='book';U.book=q;render();scrollTo(0,0);
+ try{
+  const base=new URL('data/books/liber-duodecim/',document.baseURI);
+  const [res,k03]=await Promise.all([fetch(new URL('manifest.json',base)),import(new URL('integration/squire/book-catalog.mjs',document.baseURI).href)]);
+  if(!res.ok)throw Error('MANUSCRIPT_HTTP');
+  const b=await res.json();
+  if(b.id!==BOOK_TEST_ID||b.status!=='editorial-preview'||b.title!=='Liber Duodecim'||!Array.isArray(b.chapters)||b.chapters.length!==12||b.chapters.some((c,i)=>c.number!==i+2||c.id!=='chapter-'+String(c.number).padStart(2,'0')||typeof c.title!=='string'||typeof c.path!=='string'||!new RegExp('^'+String(c.number).padStart(2,'0')+'-[a-z]+\\.md$').test(c.path))||b.chapters.reduce((n,c)=>n+c.wordCount,0)!==18751)throw Error('MANUSCRIPT_CONTENT');
+  const pages=await Promise.all(b.chapters.map(async c=>{const r=await fetch(new URL(c.path,base));if(!r.ok)throw Error('MANUSCRIPT_CHAPTER_HTTP');const text=await r.text();if(text.trim().split(/\s+/).length!==c.wordCount||!text.startsWith('# ')||!text.split('\n')[0].endsWith(c.title))throw Error('MANUSCRIPT_CHAPTER_CONTENT');return {id:c.id,text}}));
+  const catalog=k03.createBookCatalog({titles:[{id:b.id,name:b.title,pages,secrets:[]}],editions:[]});
+  // Explicit admin preview identity, not an inventory item or a canon grant.
+  const projected=catalog.project({uid:'admin-preview',def:b.id},[]);
+  if(!projected||projected.pages.length!==12||projected.pages.some((page,i)=>page.text!==pages[i].text||page.annotations.length))throw Error('MANUSCRIPT_PROJECTION');
+  if(devManuscriptCurrent(q)){q.manuscript={id:b.id,title:b.title,chapters:projected.pages.map(page=>({...page,title:page.text.split('\n')[0].slice(2)}))};q.loading=false;render()}
+ }catch(e){if(devManuscriptCurrent(q)){q.loading=false;q.error=true;render()}}
+}
+// Plain manuscript text is escaped. Links remain citation text; no raw HTML.
+function manuscriptInline(s){
+ return String(s).split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g).map(t=>{
+  if(t.startsWith('**')&&t.endsWith('**')&&t.length>4)return '<strong>'+esc(t.slice(2,-2))+'</strong>';
+  if(t.startsWith('*')&&t.endsWith('*')&&t.length>2)return '<em>'+esc(t.slice(1,-1))+'</em>';
+  return esc(t);
+ }).join('');
+}
+function manuscriptChapterHtml(c){
+ return c.text.replace(/^# [^\n]*\n?/,'').trim().split(/\n\s*\n/).map(block=>{
+  if(/^## /.test(block))return '<h3>'+manuscriptInline(block.slice(3))+'</h3>';
+  if(/^> /.test(block))return '<blockquote>'+manuscriptInline(block.replace(/^> /gm,''))+'</blockquote>';
+  if(/^1\. /.test(block)&&block.split('\n').every(l=>/^\d+\. /.test(l)))return '<ol>'+block.split('\n').map(l=>'<li>'+manuscriptInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
+  return '<p style="white-space:pre-wrap;overflow-wrap:anywhere">'+manuscriptInline(block)+'</p>';
+ }).join('');
+}
+/* Native folio presentation. No gameplay or save state is owned by this view.
+   Coordinates are fractions of the uncropped spread; new skins can supply their own
+   aspect ratio and equal-sized safe text rectangles. */
+const VC_FOLIO_SKINS=Object.freeze({
+ "parchment":Object.freeze({image:"assets/ui_v2/books/folio-parchment.webp",aspect:2,left:0.1475,right:0.5625,top:0.14,width:0.315,height:0.635,fade:.94}),
+ "folio-01":Object.freeze({image:"assets/ui_v2/books/folio-01.webp",aspect:1.5,left:0.15,right:0.57,top:0.185,width:0.28,height:0.61,fade:.94}),
+ "folio-02":Object.freeze({image:"assets/ui_v2/books/folio-02.webp",aspect:1.5,left:0.14,right:0.565,top:0.185,width:0.295,height:0.61,fade:.94}),
+ "folio-03":Object.freeze({image:"assets/ui_v2/books/folio-03.webp",aspect:1.5,left:0.165,right:0.57,top:0.22,width:0.265,height:0.54,fade:.94}),
+ "folio-04":Object.freeze({image:"assets/ui_v2/books/folio-04.webp",aspect:1.5,left:0.15,right:0.57,top:0.185,width:0.28,height:0.61,fade:.94}),
+ "folio-05":Object.freeze({image:"assets/ui_v2/books/folio-05.webp",aspect:1.5,left:0.17,right:0.575,top:0.205,width:0.255,height:0.56,fade:.94}),
+ "folio-06":Object.freeze({image:"assets/ui_v2/books/folio-06.webp",aspect:1.5,left:0.155,right:0.565,top:0.195,width:0.275,height:0.58,fade:.94}),
+ "folio-07":Object.freeze({image:"assets/ui_v2/books/folio-07.webp",aspect:1.5,left:0.165,right:0.58,top:0.205,width:0.255,height:0.56,fade:.94}),
+ "folio-08":Object.freeze({image:"assets/ui_v2/books/folio-08.webp",aspect:1.5,left:0.165,right:0.575,top:0.195,width:0.26,height:0.59,fade:.94}),
+ "folio-09":Object.freeze({image:"assets/ui_v2/books/folio-09.webp",aspect:1.5,left:0.16,right:0.57,top:0.225,width:0.27,height:0.52,fade:.94}),
+ "folio-10":Object.freeze({image:"assets/ui_v2/books/folio-10.webp",aspect:1.5,left:0.175,right:0.575,top:0.205,width:0.25,height:0.56,fade:.94}),
+ "folio-11":Object.freeze({image:"assets/ui_v2/books/folio-11.webp",aspect:1.5,left:0.175,right:0.575,top:0.205,width:0.25,height:0.58,fade:.94}),
+ "folio-12":Object.freeze({image:"assets/ui_v2/books/folio-12.webp",aspect:1.5,left:0.195,right:0.57,top:0.24,width:0.24,height:0.49,fade:.94}),
+ "folio-13":Object.freeze({image:"assets/ui_v2/books/folio-13.webp",aspect:1.5,left:0.185,right:0.585,top:0.225,width:0.235,height:0.53,fade:.94}),
+ "folio-14":Object.freeze({image:"assets/ui_v2/books/folio-14.webp",aspect:1.5,left:0.185,right:0.575,top:0.225,width:0.24,height:0.54,fade:.94}),
+ "folio-15":Object.freeze({image:"assets/ui_v2/books/folio-15.webp",aspect:1.5,left:0.185,right:0.575,top:0.235,width:0.24,height:0.51,fade:.94}),
+ "folio-16":Object.freeze({image:"assets/ui_v2/books/folio-16.webp",aspect:1.5,left:0.175,right:0.585,top:0.225,width:0.245,height:0.54,fade:.94})
+});
+const VC_FOLIO_BOOK_SKIN=Object.freeze({'draft-liber-duodecim':'parchment'});
+let vcFolioCleanup=null;
+function vcFolioTextNodes(node){const w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),out=[];let n;while(n=w.nextNode())out.push(n);return out}
+function vcFolioSlice(node,start,end){
+ const clone=node.cloneNode(true);let pos=0;
+ for(const n of vcFolioTextNodes(clone)){const text=n.data,from=Math.max(0,start-pos),to=Math.min(text.length,end-pos);n.data=to>from?text.slice(from,to):'';pos+=text.length}
+ if(start>0)clone.classList.add('folio-continuation');
+ return clone;
+}
+function vcFolioEl(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el}
+function vcFolioBlocks(source){
+ return Array.from(source.querySelectorAll('[data-manuscript-chapter]')).map(section=>{
+  const blocks=[];
+  for(const node of section.children){
+   if(node.classList.contains('noprint'))continue;
+   if(node.tagName==='OL'){
+    let n=Number(node.getAttribute('start'))||1;
+    for(const li of node.children){const p=vcFolioEl('p','folio-list-item');p.dataset.number=String(n++);p.append(...Array.from(li.childNodes,x=>x.cloneNode(true)));blocks.push(p)}
+   }else blocks.push(node.cloneNode(true));
+  }
+  return {id:section.dataset.manuscriptChapter,blocks:blocks.filter(n=>n.textContent.trim())};
+ });
+}
+function vcFolioPaginate(source,manuscript,probe){
+ const chapters=vcFolioBlocks(source),pages=[],starts={};
+ function fits(node){probe.append(node);const ok=probe.scrollHeight<=probe.clientHeight&&probe.scrollWidth<=probe.clientWidth+1;node.remove();return ok}
+ function check(nodes){probe.replaceChildren(...nodes.map(n=>n.cloneNode(true)));const ok=probe.scrollHeight<=probe.clientHeight&&probe.scrollWidth<=probe.clientWidth+1;probe.replaceChildren();return ok}
+ for(const chapter of chapters){
+  let nodes=[],ranges=[];
+  const flush=()=>{if(!nodes.length)return;pages.push({kind:'chapter',id:chapter.id,nodes,ranges,anchor:{kind:'chapter',id:chapter.id,block:ranges[0].block,offset:ranges[0].start}});nodes=[];ranges=[];probe.replaceChildren()};
+  starts[chapter.id]=pages.length;
+  for(let block=0;block<chapter.blocks.length;block++){
+   const original=chapter.blocks[block],text=original.textContent,len=text.length;
+   const ends=Array.from(text.matchAll(/\S+\s*/gu),m=>m.index+m[0].length);if(ends[ends.length-1]!==len)ends.push(len);
+   let offset=0;
+   while(offset<len){
+    const whole=vcFolioSlice(original,offset,len);
+    // Keep headings on a new page if the heading plus a little following prose cannot fit.
+    if(offset===0&&/^H[23]$/.test(original.tagName)&&nodes.length&&chapter.blocks[block+1]){
+     const sample=vcFolioSlice(chapter.blocks[block+1],0,Math.min(80,chapter.blocks[block+1].textContent.length));
+     if(!check([...nodes,whole,sample])){probe.replaceChildren(...nodes.map(n=>n.cloneNode(true)));flush()}
+     else probe.replaceChildren(...nodes.map(n=>n.cloneNode(true)));
+    }
+    let end=len,part=whole;
+    if(!fits(whole)){
+     // Split at the greatest word boundary that fits the real measured DOM.
+     let candidates=ends.filter(x=>x>offset),lo=0,hi=candidates.length-1,best=-1;
+     while(lo<=hi){const mid=(lo+hi)>>1;if(fits(vcFolioSlice(original,offset,candidates[mid]))){best=mid;lo=mid+1}else hi=mid-1}
+     if(best<0){
+      if(nodes.length){flush();continue}
+      // A single very long URL or word may need a Unicode-safe split.
+      candidates=[];let at=offset;for(const ch of text.slice(offset)){at+=ch.length;candidates.push(at);if(at>=ends.find(x=>x>offset))break}
+      lo=0;hi=candidates.length-1;best=-1;
+      while(lo<=hi){const mid=(lo+hi)>>1;if(fits(vcFolioSlice(original,offset,candidates[mid]))){best=mid;lo=mid+1}else hi=mid-1}
+      if(best<0)throw Error('FOLIO_TEXT_AREA_TOO_SMALL');
+     }
+     end=candidates[best];part=vcFolioSlice(original,offset,end);
+    }
+    nodes.push(part);ranges.push({block,start:offset,end});probe.append(part.cloneNode(true));offset=end;
+    if(offset<len)flush();
+   }
+  }
+  flush();
+ }
+ // Title page, then an understated, actual paginated table of contents.
+ const cover=[vcFolioEl('h1','folio-title',manuscript.title),vcFolioEl('p','folio-subtitle','Die Lehren der zwölf Götter'),vcFolioEl('p','folio-editorial','Redaktionelle Vorschau · Kapitel II–XIII · Kanon nicht freigegeben')];
+ if(!check(cover))throw Error('FOLIO_COVER_TOO_SMALL');
+ const titlePage={kind:'cover',nodes:cover,anchor:{kind:'cover'}};
+ function makeToc(frontCount){
+  const out=[];let nodes=[],first=0,last=0;
+  const heading=()=>vcFolioEl('h2','folio-toc-title','Inhalt');
+  const flush=()=>{if(nodes.length>1)out.push({kind:'toc',nodes,first,last,anchor:{kind:'toc',entry:first}});nodes=[];probe.replaceChildren()};
+  for(let i=0;i<manuscript.chapters.length;i++){
+   const ch=manuscript.chapters[i],row=vcFolioEl('button','folio-toc-entry');row.type='button';row.dataset.folioJump=ch.id;
+   row.append(vcFolioEl('span','folio-toc-label',ch.title),vcFolioEl('span','folio-toc-dots'),vcFolioEl('span','folio-toc-number',String(1+frontCount+starts[ch.id]+1)));
+   if(!nodes.length){nodes=[heading()];first=i;probe.replaceChildren(nodes[0].cloneNode(true))}
+   if(!fits(row)){flush();nodes=[heading()];first=i;probe.replaceChildren(nodes[0].cloneNode(true));if(!fits(row))throw Error('FOLIO_TOC_TOO_SMALL')}
+   nodes.push(row);last=i;probe.append(row.cloneNode(true));
+  }
+  flush();return out;
+ }
+ let toc=makeToc(0);
+ // Fixed-width page-number cells make the second pass geometrically stable.
+ toc=makeToc(toc.length);
+ const all=[titlePage,...toc,...pages],offset=1+toc.length;
+ for(const id of Object.keys(starts))starts[id]+=offset;
+ if(all.some(page=>!check(page.nodes)))throw Error('FOLIO_PAGE_OVERFLOW');
+ return {pages:all,starts,chapters};
+}
+function vcFolioAnchorIndex(layout,anchor){
+ if(!anchor||anchor.kind==='cover')return 0;
+ if(anchor.kind==='toc'){const i=layout.pages.findIndex(p=>p.kind==='toc'&&p.first<=anchor.entry&&p.last>=anchor.entry);return i<0?1:i}
+ const i=layout.pages.findIndex(p=>p.kind==='chapter'&&p.id===anchor.id&&p.ranges.some(r=>r.block===anchor.block&&r.start<=anchor.offset&&anchor.offset<r.end));
+ return i<0?(layout.starts[anchor.id]??0):i;
+}
+function vcFolioMount(q){
+ const root=document.querySelector('[data-folio-reader]');if(!root||root.dataset.folioLayout||!devManuscriptCurrent(q))return;
+ vcFolioCleanup?.();
+ const source=root.querySelector('#book[data-manuscript]'),holder=root.querySelector('.folio-holder'),stage=root.querySelector('.folio-stage'),fields=Array.from(stage.querySelectorAll('.folio-field:not(.folio-measure)')),probe=stage.querySelector('.folio-measure .folio-flow'),count=root.querySelector('[data-folio-count]'),prev=root.querySelector('[data-folio-nav="prev"]'),next=root.querySelector('[data-folio-nav="next"]');
+ const skin=VC_FOLIO_SKINS[VC_FOLIO_BOOK_SKIN[q.manuscript.id]||'parchment'];
+ let layout=null,index=0,step=1,signature='',frame=0,turnTimer=0,leaf=null,pendingTurn=null,down=null,observer=null,dead=false,observed='';
+ const active=()=>!dead&&root.isConnected&&devManuscriptCurrent(q);
+ const clearTurn=()=>{clearTimeout(turnTimer);turnTimer=0;leaf?.remove();leaf=null;pendingTurn=null;delete stage.dataset.turning;delete stage.dataset.turnDirection};
+ const renderPage=(field,page,n)=>{
+  field.hidden=!page;field.dataset.page=page?String(n):'';
+  const flow=field.querySelector('.folio-flow');flow.replaceChildren(...(page?.nodes||[]).map(x=>x.cloneNode(true)));
+  field.querySelector('.folio-number').textContent=page?String(n):'';
+ };
+ function show(target,anchor=null){
+  if(!layout)return;
+  const last=layout.pages.length-1,raw=Math.max(0,Math.min(last,target));
+  index=step===2?raw-raw%2:raw;
+  for(let i=0;i<fields.length;i++)renderPage(fields[i],i<step?layout.pages[index+i]:null,index+i+1);
+  count.textContent=(index+1)+(step===2&&index<last?'–'+(index+2):'')+' / '+layout.pages.length;
+  prev.disabled=index===0;next.disabled=index+step>last;
+  root.dataset.folioIndex=String(index);root.dataset.folioPages=String(layout.pages.length);
+  q.folioAnchor=anchor||layout.pages[raw].anchor;
+ }
+ function turn(target,animate=true,anchor=null){
+  if(!active()||!layout||leaf)return;
+  const raw=Math.max(0,Math.min(layout.pages.length-1,target)),newIndex=step===2?raw-raw%2:raw;
+  if(newIndex===index){if(anchor)q.folioAnchor=anchor;return}
+  const forward=newIndex>index;
+  if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   // In portrait the visible leaf is LEFT of the spine. Forward turns
+   // bring the incoming leaf from the hidden right half to that left half.
+   // Landscape turns start on the right and finish on the left; reverse
+   // turns start on the left. Both modes pivot at the actual book spine.
+   const oldField=fields[step===2&&forward?1:0],single=step===1;
+   leaf=vcFolioEl('div','folio-turn-leaf');
+   leaf.dataset.direction=forward?'forward':'back';leaf.dataset.side=single?'single':forward?'right':'left';leaf.setAttribute('aria-hidden','true');
+   const copyField=(source)=>{const copy=source.cloneNode(true);copy.removeAttribute('hidden');copy.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1});return copy};
+   const face=(name,field)=>{const el=vcFolioEl('div','folio-turn-face '+name);el.append(field);return el};
+   if(single&&forward){
+    // Leave the old page visible underneath while the incoming page lands.
+    const incoming=copyField(fields[0]);renderPage(incoming,layout.pages[raw],raw+1);
+    incoming.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1});
+    leaf.append(face('folio-turn-front',incoming));
+   }else{
+    leaf.append(face('folio-turn-front',copyField(oldField)));
+    if(!single){
+     const reverse=copyField(fields[forward?0:1]),page=layout.pages[newIndex+(forward?0:1)];
+     renderPage(reverse,page,newIndex+(forward?1:2));reverse.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1});
+     leaf.append(face('folio-turn-reverse',reverse));
+    }
+   }
+   if(single)leaf.append(vcFolioEl('div','folio-turn-face folio-turn-reverse'));
+   pendingTurn={raw,anchor};stage.append(leaf);stage.dataset.turning='1';stage.dataset.turnDirection=forward?'forward':'back';
+   const finished=()=>{if(!leaf)return;clearTurn();if(active())show(raw,anchor)};
+   leaf.addEventListener('animationend',finished,{once:true});turnTimer=setTimeout(finished,650);
+   // The outgoing leaf covers the new page. The portrait forward case is
+   // different: keep the old page underneath until the incoming leaf lands.
+   if(!(single&&forward))show(raw,anchor);
+   return;
+  }
+  show(raw,anchor);
+ }
+ function reflow(){
+  if(!active()){cleanup();return}
+  const pending=pendingTurn;clearTurn();if(pending)show(pending.raw,pending.anchor);
+  root.dataset.folioLayout='1';
+  // WebKit can retain the previous fixed/visual viewport for an orientation
+  // change even though the layout viewport has already changed. Size the
+  // reader explicitly from the layout viewport; use the visible viewport
+  // only when it agrees on orientation and is at the ordinary zoom level.
+  const iw=innerWidth,ih=innerHeight,vv=window.visualViewport;
+  const landscape=iw>ih;
+  const useVisual=vv&&Math.abs(vv.scale-1)<.02&&(vv.width>vv.height)===landscape;
+  const rw=Math.floor(useVisual?Math.min(iw,vv.width):iw),rh=Math.floor(useVisual?Math.min(ih,vv.height):ih);
+  root.style.width=rw+'px';root.style.height=rh+'px';
+  root.style.right='auto';root.style.bottom='auto';
+  step=landscape?2:1;
+  stage.dataset.mode=landscape?'spread':'single';
+  // Display the original artwork 25% taller at a given width. Safe rectangles
+  // remain fractional, so the text grows with the frame. Fit the viewport.
+  const ratio=skin.aspect/1.25/(landscape?1:2),width=Math.floor(Math.min(holder.clientWidth,holder.clientHeight*ratio)),height=Math.floor(width/ratio);
+  const sig=[landscape,width,height].join(':');
+  if(sig===signature&&layout){root.dataset.folioSize=root.clientWidth+'x'+root.clientHeight;return}
+  if(width<190||height<150){delete root.dataset.folioLayout;delete root.dataset.folioReady;root.style.cssText='';layout=null;signature='';return}
+  const previous=q.folioAnchor;
+  stage.style.width=width+'px';stage.style.height=height+'px';
+  stage.style.setProperty('--folio-image','url("'+skin.image+'")');
+  stage.style.setProperty('--folio-left',String(skin.left*(landscape?1:2)*100)+'%');
+  stage.style.setProperty('--folio-right',String(skin.right*100)+'%');
+  stage.style.setProperty('--folio-width',String(skin.width*(landscape?1:2)*100)+'%');
+  stage.style.setProperty('--folio-top',String(skin.top*100)+'%');
+  stage.style.setProperty('--folio-height',String(skin.height*100)+'%');
+  stage.style.setProperty('--folio-fade',String(skin.fade*100)+'%');
+  stage.style.setProperty('--folio-font',Math.max(14,Math.min(20,width*skin.width*(landscape?1:2)/17))+'px');
+  // The moving sheet uses the supplied portrait parchment at its native 3:4
+  // aspect; shrink only the animated leaf, not the book or the measured text.
+  const half=width/(landscape?2:1),leafWidth=half*.85,leafHeight=leafWidth/.75,leafTop=(height-leafHeight)/2;
+  const turnPx=(name,value)=>stage.style.setProperty('--folio-turn-'+name,value+'px');
+  turnPx('width',leafWidth);turnPx('height',leafHeight);turnPx('top',leafTop);
+  turnPx('left-text',skin.left*2*half-(half-leafWidth));turnPx('right-text',(skin.right-.5)*2*half);
+  turnPx('text-width',skin.width*2*half);turnPx('text-top',skin.top*height-leafTop);turnPx('text-height',skin.height*height);
+  try{
+   layout=vcFolioPaginate(source,q.manuscript,probe);signature=sig;
+   // Only the transient view owns these measured nodes, never S or its save.
+   root.__folioLayout=layout;root.dataset.folioReady='1';root.dataset.folioSize=root.clientWidth+'x'+root.clientHeight;show(vcFolioAnchorIndex(layout,previous),previous);
+  }catch(e){layout=null;signature='';delete root.dataset.folioLayout;delete root.dataset.folioReady;root.style.cssText='';console.warn('Folio layout fallback',String(e))}
+ }
+ function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(reflow)}
+ function cleanup(){dead=true;cancelAnimationFrame(frame);clearTurn();observer?.disconnect();window.removeEventListener('resize',schedule);window.removeEventListener('orientationchange',schedule);window.visualViewport?.removeEventListener('resize',schedule);if(vcFolioCleanup===cleanup)vcFolioCleanup=null}
+ vcFolioCleanup=cleanup;
+ root.addEventListener('click',e=>{
+  if(!active()||!layout)return;
+  const b=e.target.closest('button');if(!b||!root.contains(b))return;
+  if(b.dataset.folioJump&&Object.hasOwn(layout.starts,b.dataset.folioJump)){const i=layout.starts[b.dataset.folioJump];turn(i,false,layout.pages[i].anchor)}
+  else if(b.dataset.folioNav==='prev')turn(index-step);
+  else if(b.dataset.folioNav==='next')turn(index+step);
+  else if(b.dataset.folioNav==='contents')turn(1,false,{kind:'toc',entry:0});
+ });
+ root.addEventListener('keydown',e=>{if(!active()||!layout||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(index+(e.key==='ArrowRight'?step:-step))}});
+ stage.addEventListener('pointerdown',e=>{if(!active()||leaf||e.button!==0||e.target.closest('button,a'))return;down={id:e.pointerId,x:e.clientX,y:e.clientY};try{stage.setPointerCapture(e.pointerId)}catch(_){}});
+ stage.addEventListener('pointercancel',()=>{down=null});
+ stage.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;if(Math.abs(dx)>=35&&Math.abs(dx)>Math.abs(dy)*1.25)turn(index+(dx<0?step:-step))});
+ window.addEventListener('resize',schedule,{passive:true});window.addEventListener('orientationchange',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+ observer=typeof ResizeObserver==='function'?new ResizeObserver(()=>{if(!active()){cleanup();return}if(!root.dataset.folioLayout)return;const now=root.clientWidth+'x'+root.clientHeight;if(now!==observed){observed=now;if(now!==root.dataset.folioSize)schedule()}}):null;observer?.observe(root);
+ reflow();
+}
+
+function devManuscriptView(q){
+ const back='<div class="row noprint" style="justify-content:space-between"><button class="ghost sm" data-a="tab" data-v="story">← Zurück</button><button class="sm pri" data-a="bookPrint">Drucken oder als PDF sichern</button></div>';
+ if(!devManuscriptCurrent(q))return '<p>Diese redaktionelle Vorschau ist nicht verfügbar.</p><button data-a="tab" data-v="story">Zurück</button>';
+ if(q.loading)return back+'<p role="status">Liber Duodecim wird geladen …</p>';
+ if(q.error||!q.manuscript)return back+'<p role="alert">Das Buch konnte nicht geladen werden.</p><button data-a="devManuscript">Erneut versuchen</button>';
+ const b=q.manuscript,known=rc11Known('mastery',BOOK_TEST_KEY);
+ const complete='<div class="row noprint" data-book-test-status><button class="pri" data-a="devManuscriptFinish" '+(known?'disabled':'')+'>'+(known?'Test-Lektüre bereits abgeschlossen':'Test-Lektüre abschließen · 25 Basis-EP')+'</button><span class="small mute">'+(known?'Einmaliger Testvermerk im Spielstand vorhanden.':'Nur die ausdrückliche Testaktion vergibt EP; Vorschau und Umblättern sind neutral.')+'</span></div>';
+ const source='<article id="book" class="book" data-manuscript="'+esc(b.id)+'"><section class="bcover"><h1>'+esc(b.title)+'</h1><p class="bsub">Die Lehren der zwölf Götter</p><p class="small mute">Redaktionelle Vorschau · Kanon nicht freigegeben · Kapitel II–XIII. Keine regulären Freischaltungen.</p></section><section class="btoc"><h2>Inhalt</h2>'+b.chapters.map(c=>'<p><button class="ghost sm" style="white-space:normal;text-align:left" data-a="devManuscriptChapter" data-v="'+esc(c.id)+'">'+esc(c.title)+'</button></p>').join('')+'</section>'+b.chapters.map((c,i)=>'<section class="bchap" id="manuscript-'+esc(c.id)+'" data-manuscript-chapter="'+esc(c.id)+'"><h2 tabindex="-1">'+esc(c.title)+'</h2>'+manuscriptChapterHtml(c)+'<div class="row noprint">'+(i?'<button data-a="devManuscriptChapter" data-v="'+esc(b.chapters[i-1].id)+'">← Voriges Kapitel</button>':'')+(i+1<b.chapters.length?'<button data-a="devManuscriptChapter" data-v="'+esc(b.chapters[i+1].id)+'">Nächstes Kapitel →</button>':'')+'</div></section>').join('')+'</article>';
+ const field=cls=>'<div class="folio-field '+cls+'"><div class="folio-flow"></div><div class="folio-number"></div></div>';
+ const controls='<div class="folio-controls noprint"><button type="button" class="folio-nav" data-folio-nav="prev" aria-label="Vorige Seite">‹</button><span data-folio-count role="status" aria-live="polite"></span><button type="button" class="folio-nav" data-folio-nav="next" aria-label="Nächste Seite">›</button></div>';
+ const spread='<div class="folio-holder noprint"><div class="folio-stage" aria-label="Aufgeschlagener Foliant" tabindex="0"><div class="folio-paper" aria-hidden="true"></div>'+field('folio-left')+field('folio-right')+field('folio-measure')+'</div></div>';
+ const toolbar=back.replace('</div>','<button type="button" class="folio-contents" data-folio-nav="contents">Inhalt</button></div>');
+ queueMicrotask(()=>vcFolioMount(q));
+ return '<div class="folio-reader" data-folio-reader>'+toolbar+spread+controls+source+complete+'</div>';
+}
+function devManuscriptChapter(id){
+ const q=U.book;if(!devManuscriptCurrent(q)||!q.manuscript?.chapters.some(c=>c.id===id))return;
+ const el=document.getElementById('manuscript-'+id);el?.querySelector('h2')?.focus({preventScroll:true});el?.scrollIntoView({block:'start'});
+}
+// First-read XP uses existing XP, knowledge and save. This first vertical slice
+// tests the rule on the admin character only; no draft rewards enter normal play.
+function devManuscriptFinish(){
+ const q=U.book;
+ if(!devManuscriptCurrent(q)||q.loading||q.error||q.manuscript?.id!==BOOK_TEST_ID||q.manuscript.chapters.length!==12||rc11Known('mastery',BOOK_TEST_KEY))return;
+ if(vcSaveFork(lkey(q.slot))||saveGuard(lkey(q.slot)))return;
+ const rc=globalThis.VC_RC11;
+ if(!rc?.knowledgeTransition||!rc?.hasKnowledge)return;
+ const r=tx(BOOK_TEST_KEY,{context:'native-book-read',bookId:BOOK_TEST_ID,mode:'admin-test',baseXP:BOOK_FIRST_READ_XP},()=>{
+  if(!devManuscriptCurrent(q)||rc11Known('mastery',BOOK_TEST_KEY))throw Error('BOOK_STALE_OR_ALREADY_READ');
+  const next=rc.knowledgeTransition(S.rc11Knowledge,{hostConfirmed:true,success:true,context:'native-book-read',knowledgeId:BOOK_TEST_KEY},BOOK_READ_RULE);
+  if(!rc.hasKnowledge(next,'mastery',BOOK_TEST_KEY))throw Error('BOOK_KNOWLEDGE_REJECTED');
+  S.rc11Knowledge=next;
+  const ch=[];gainXP(BOOK_FIRST_READ_XP,ch,true);
+  S.log.push({who:'sys',text:'Admin-Testlektüre abgeschlossen: Liber Duodecim.',chips:ch});
+  return {bookId:BOOK_TEST_ID,baseXP:BOOK_FIRST_READ_XP};
+ },{rev:q.revision});
+ if(r.status!=='ok'){toast('Lektüre konnte nicht vermerkt werden. Bitte Buch neu öffnen.');return}
+ q.revision=S.persist.revision;save();render();toast('Test-Lektüre abgeschlossen · 25 Basis-EP');
+}
+function bookView(){if(U.book?.kind==='admin-manuscript')return devManuscriptView(U.book);const h=H(),b=U.book||{};const g=bodyG(),a=wornArmor();const cover=armorImage(a,g)||imgUrl('char_unterwaesche_'+g);const chs=S.chapters||[];
  const top=`<div class="row noprint" style="justify-content:space-between;margin-bottom:10px"><button class="ghost sm" data-a="tab" data-v="story">← Zurück</button><button class="sm pri" data-a="bookPrint">Drucken oder als PDF sichern</button></div>`;
  if(b.loading)return top+'<p class="mute">Die Chronik wird gebunden …</p>';
  const data=b.data||[];const words=data.reduce((s,c)=>s+c.items.reduce((t,i)=>t+(i.k==='dm'?i.x.split(/\s+/).length:0),0),0);

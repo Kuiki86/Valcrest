@@ -89,15 +89,31 @@ try:
         from playwright.sync_api import expect
         expect(page.get_by_role('button',name='Versuch fortsetzen')).to_be_visible()
         page.get_by_role('button',name='Versuch fortsetzen').click()
-        section=page.locator('[data-spellcraft-trial]')
-        section.get_by_role('button',name='II · Erkenntnis').click()
-        expect(section.get_by_role('button',name='III · Lösungsweg')).to_be_enabled()
-        section.get_by_role('spinbutton').fill(str(page.evaluate('window.nativeAnswer')))
-        section.get_by_role('button',name='Prüfen').click()
-        expect(section.get_by_role('status')).to_have_text('Aufgabe abgeschlossen.')
+        # The three scalar trials now use the same original hosted laboratory
+        # as the structured lessons when the pinned Research runtime is enabled.
+        if os.environ.get('ARCANE_RESEARCH_SHA'):
+            frame=page.frame_locator('#vc-native-research-workshop iframe')
+            expect(frame.locator('body')).to_have_attribute('data-hosted-scalar','nodeRead')
+            expect(frame.locator('#mode')).to_contain_text('gebundener Versuch')
+            frame.locator('.vc-workbench-help summary').click()
+            frame.get_by_role('button',name='II · Erkenntnis').click()
+            expect(frame.get_by_role('button',name='III · Lösungsweg')).to_be_enabled()
+            frame.locator('#controls select').select_option(str(page.evaluate('window.nativeAnswer')))
+            frame.locator('#submit').click()
+            expect(frame.locator('#notice')).to_have_text('Forschungsprüfung bestätigt.')
+        else:
+            section=page.locator('[data-spellcraft-trial]')
+            section.get_by_role('button',name='II · Erkenntnis').click()
+            expect(section.get_by_role('button',name='III · Lösungsweg')).to_be_enabled()
+            section.get_by_role('spinbutton').fill(str(page.evaluate('window.nativeAnswer')))
+            section.get_by_role('button',name='Prüfen').click()
+            expect(section.get_by_role('status')).to_have_text('Aufgabe abgeschlossen.')
         result=page.evaluate("""async()=>{save();await flush();const p=JSON.parse(await loadSave(2));return {success:p.spellcraft.workshop.research.awards['ELE-006']!==undefined,xp:p.spellcraft.workshop.research.awards['ELE-006'].xpHundredths,ledger:p.persist.ledger.length,slot:U.slot};}""")
         assert result=={'success':True,'xp':2100,'ledger':5,'slot':2},result
-        section.get_by_role('button',name='Schließen').click()
+        if os.environ.get('ARCANE_RESEARCH_SHA'):
+            frame.get_by_role('button',name='Versuch schließen').click()
+        else:
+            section.get_by_role('button',name='Schließen').click()
         if os.environ.get('ARCANE_RESEARCH_SHA'):
             # Original #163 laboratory bound to the saved attempt (virtual model ELE-001).
             # The Discovery assignment card, distinct from free-study cards (decision 57).
@@ -118,6 +134,7 @@ try:
             solution=lab.evaluate("()=>{const a=ResearchLab.solve(p)[0];return ResearchLab.fields(p).map(([k])=>String(a[k]))}")
             for i,value in enumerate(solution):
                 frame.locator('#controls select').nth(i).select_option(value.lower() if value in ('true','false') else value)
+            frame.locator('.vc-workbench-help summary').click()
             frame.get_by_role('button',name='I · Denkanstoß').click()
             expect(frame.locator('#hints')).to_contain_text(json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require(process.argv[1]).loadLessonContent().lessons['ELE-001'].hints[0]))",str(ports/'arcane-reference-content.cjs')])))
             frame.locator('#submit').click()

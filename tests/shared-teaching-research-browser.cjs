@@ -29,11 +29,22 @@ for(const [type,profile,viewport,name] of [[chromium,{}, {width:1280,height:900}
   await press(p.locator('[data-a="spellcraftResearchOpen"]').first());
   const workshop=p.locator('#vc-native-research-workshop');
   await workshop.getByText('Verfügbare Forschungsaufträge',{exact:true}).waitFor();
+  // A previously unsupported current lesson uses the pinned published
+  // Valcrest theory, visibly distinguished from externally checked knowledge.
+  const arc=workshop.locator('[data-vc-research-teacher="ARC-001"]');
+  await arc.waitFor();await press(arc);await p.locator(teacher).waitFor();
+  await p.locator(teacher+' textarea').fill('Was bedeutet die Sphärenwelle?');
+  await press(p.locator('[data-vc-teacher-send]'));await p.locator('[data-vc-teacher-log] article').first().waitFor();
+  const canon=await p.evaluate(()=>researchQuestions[0]);
+  A.equal(canon.lesson.id,'ARC-001');A.ok(canon.lesson.mentorName);
+  A.ok(canon.evidence.every(e=>e.lessonId==='ARC-001'&&e.domain==='canon'&&e.source.publication));
+  A.match(await p.locator('[data-vc-teacher-log]').innerText(),/keine externe Fachabnahme/);
+  A.equal(await state(),before);
   const mec=workshop.locator('[data-vc-research-teacher="MEC-001"]');
   await mec.waitFor();await press(mec);await p.locator(teacher).waitFor();
   await p.locator(teacher+' textarea').fill('Was bedeutet Drehmoment?');
   await press(p.locator('[data-vc-teacher-send]'));await p.locator('[data-vc-teacher-log] article').first().waitFor();
-  const packet=await p.evaluate(()=>researchQuestions[0]);
+  const packet=await p.evaluate(()=>researchQuestions[1]);
   A.equal(packet.lesson.id,'MEC-001');A.ok(packet.evidence.some(e=>e.source.id==='NASA-TORQUE'));
   A.ok(packet.evidence.every(e=>e.lessonId==='MEC-001'));
   A.equal(Object.hasOwn(packet,'attemptId'),false);A.equal(Object.hasOwn(packet,'seed'),false);
@@ -43,16 +54,24 @@ for(const [type,profile,viewport,name] of [[chromium,{}, {width:1280,height:900}
   A.equal(await p.locator('[data-vc-teacher-log] article').count(),0);
   await p.locator(teacher+' textarea').fill('Wie funktioniert Reflexion?');
   await press(p.locator('[data-vc-teacher-send]'));await p.locator('[data-vc-teacher-log] article').first().waitFor();
-  const second=await p.evaluate(()=>researchQuestions[1]);A.equal(second.lesson.id,'OPT-001');A.deepEqual(second.history,[]);
+  const second=await p.evaluate(()=>researchQuestions[2]);A.equal(second.lesson.id,'OPT-001');A.deepEqual(second.history,[]);
   A.equal(await state(),before);
   // Open the actual native reference trial. The free teaching panel must close
   // before the host's legitimate launch transaction, not bypass it.
-  const row=opt.locator('..');
+  const row=opt.locator('..'),frame=workshop.frameLocator('iframe');
+  // The newer published lesson view must also survive the teaching merge.
+  await press(row.getByRole('button',{name:'Unterricht & Übung',exact:true}));
+  await frame.locator('body[data-hosted-lesson="OPT-001"]').waitFor();
+  A.equal(await p.locator(teacher).count(),0);
+  A.equal(await state(),before,'reading the guided lesson is save-neutral');
+  await press(frame.getByRole('button',{name:'Zurück zur Werkstatt',exact:true}));
+  await workshop.getByText('Verfügbare Forschungsaufträge',{exact:true}).waitFor();
+  await press(opt);await p.locator(teacher).waitFor();
   await press(row.getByRole('button',{name:'Aufgabe öffnen',exact:true}));
-  await workshop.locator('[data-spellcraft-trial]').waitFor();
+  await frame.locator('body[data-hosted-scalar="mirror"]').waitFor();
   A.equal(await p.locator(teacher).count(),0);
   A.equal(await p.evaluate(()=>S.persist.revision),JSON.parse(before).persist.revision+1);
-  await press(workshop.getByRole('button',{name:'Schließen',exact:true}));
+  await press(frame.getByRole('button',{name:'Versuch schließen',exact:true}));
   await workshop.getByText('Verfügbare Forschungsaufträge',{exact:true}).waitFor();
   // Existing open attempt prevents free questions elsewhere in the workshop.
   const old=workshop.locator('[data-vc-research-teacher="MEC-001"]');

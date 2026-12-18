@@ -100,7 +100,7 @@ export function mountWorkshopTrial(root,launch,{submitAnswer,requestHelp,newId,o
 // authoritative API; no raw saved assignment, costs, solutions, or solver.
 // mountStructured (optional): host-supplied view for 'arcane-structured-v1'
 // attempts, e.g. the original #163 laboratory bound to the saved attempt.
-export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,revision,mountStructured,mountTeaching}){
+export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,revision,mountStructured,mountLesson,mountTeaching}){
  if(!root||![active,newId,onClose,revision].every(f=>typeof f==='function')||!['listResearch','openResearch','completeResearch','helpResearch'].every(k=>typeof api?.[k]==='function'))throw Error('WORKSHOP_SELECTION_PORTS');
  const doc=root.ownerDocument;let closed=false,pending=false,trial=null,view=initial,expected=initial?.saveRevision,closeTeacher=null;
  const ok=()=>!closed&&active()&&revision()===expected;
@@ -116,7 +116,7 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
   el(root,'p','Verfügbare Forschungsaufträge');
   if(!view.rows.length)el(root,'p','Hier ist aktuell keine offene Forschungsaufgabe verfügbar.');
   for(const row of view.rows){
-   const box=el(root,'section');box.className='card';el(box,'h3',row.name);el(box,'p',row.study===true?row.mentorName+' · Freies Studium':row.mentorName);
+   const box=el(root,'section');box.className='card';box.dataset.researchTask=row.taskId;box.dataset.researchMode=row.study===true?'study':'assignment';el(box,'h3',row.name);el(box,'p',row.study===true?row.mentorName+' · Freies Studium':row.mentorName);
    el(box,'p',row.resume?'Begonnen · ohne erneute Kosten':row.minutes+' Minuten Spielzeit');
    const cost=row.costs,integer=n=>Number.isSafeInteger(n)&&n>=0;
    if(!cost||!integer(cost.mana)||!integer(cost.baseResearchXP)||!Array.isArray(cost.materials)||
@@ -126,9 +126,9 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
    el(box,'p',row.resume?'Für diesen Versuch fallen keine neuen Startkosten an.':'Ressourcen beim Start: '+cost.mana+' Mana · '+(materials||'keine Materialien'));
    el(box,'p','Verlust bei Fehlschlag: '+cost.failurePercent+' % · bei Abbruch: '+cost.abortPercent+' %');
    el(box,'p','Basis-Forschungs-XP beim ersten Erfolg: '+cost.baseResearchXP+' (zuzüglich möglichem Hilfebonus)');
-   // Only the native, available free-study row may start a read-only
+   // Only a native, available study or Discovery assignment row may start a read-only
    // teacher session. Never send live trial seeds, answers or solver data.
-   if(typeof mountTeaching==='function'&&row.study===true&&!row.resume){
+   if(typeof mountTeaching==='function'&&!row.resume){
     const q=button(box,'Lehrmeister fragen',()=>{
      if(pending||!ok())return;
      clearTeacher();
@@ -136,9 +136,9 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
       if(pending||!ok())return null;
       const fresh=api.listResearch();
       if(fresh.runId!==initial.runId||fresh.saveRevision!==expected)return null;
-      const allowed=fresh.rows.filter(x=>x.study===true&&!x.resume);
-      const match=allowed.find(x=>x.taskId===row.taskId&&x.planId===row.planId&&x.assignmentId===row.assignmentId&&x.discoveryId===row.discoveryId);
-      return match?{runId:fresh.runId,revision:fresh.saveRevision,lessonId:match.taskId,allowedLessonIds:[...new Set(allowed.map(x=>x.taskId))]}:null;
+      const allowed=fresh.rows.filter(x=>!x.resume);
+      const match=allowed.find(x=>x.study===row.study&&x.taskId===row.taskId&&x.planId===row.planId&&x.assignmentId===row.assignmentId&&x.discoveryId===row.discoveryId);
+      return match?{runId:fresh.runId,revision:fresh.saveRevision,lessonId:match.taskId,mentorName:match.mentorName,allowedLessonIds:[...new Set(allowed.map(x=>x.taskId))]}:null;
      };
      closeTeacher=mountTeaching(box,readRow);
     });q.dataset.vcResearchTeacher=row.taskId;
@@ -160,12 +160,13 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
       expected=r.saveRevision;return r;
      }
      const ports={newId,requestHelp:q=>call('helpResearch',q),submitAnswer:async q=>{const r=await call('completeResearch',q);return {attemptId:r.attemptId,status:r.success?'completed':'incorrect',retryAllowed:r.retryAllowed??!r.success};},onClose:()=>{trial=null;if(!closed){try{refresh();}catch{dispose();onClose();}}}};
-     if(response.trial==='arcane-structured-v1'){if(typeof mountStructured!=='function')throw Error('WORKSHOP_STRUCTURED_VIEW');trial=mountStructured(root,response,ports);}
+     if(response.trial==='arcane-structured-v1'||(['weigh','mirror','nodeRead'].includes(response.trial)&&typeof mountStructured==='function')){if(typeof mountStructured!=='function')throw Error('WORKSHOP_STRUCTURED_VIEW');trial=mountStructured(root,response,ports);}
      else trial=mountWorkshopTrial(root,response,ports);
     }catch{if(!closed&&active()){root.replaceChildren();el(root,'p','Aktion nicht bestätigt. Bitte Werkstatt neu öffnen.');button(root,'Schließen',onClose);}}
     finally{pending=false;}
    });
    b.disabled=pending;
+   if(typeof mountLesson==='function'&&!row.resume){const lesson=button(box,'Unterricht & Übung',()=>{if(pending||closed||!ok())return;clearTeacher();root.replaceChildren();trial=mountLesson(root,row,{onClose:()=>{trial=null;if(!closed&&active())refresh();},onExam:()=>{trial=null;if(closed||!active())return;refresh();const next=[...root.querySelectorAll('[data-research-task]')].find(x=>x.dataset.researchTask===row.taskId&&x.dataset.researchMode===(row.study?'study':'assignment'));const start=[...next?.querySelectorAll('button')??[]].find(x=>x.textContent==='Aufgabe öffnen');start?.click();}});});box.insertBefore(lesson,b);}
   }
   for(const row of view.staleReservations??[]){
    const section=el(root,'section');section.className='card';el(section,'h3','Veralteter Versuch · '+row.taskId);

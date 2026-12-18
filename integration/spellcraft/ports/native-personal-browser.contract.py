@@ -183,6 +183,31 @@ try:
         page.locator('[data-a="personalCast"][data-v="lesson-003"]').click()
         page.wait_for_function("!U.busy&&!U.play&&!!C().en[0].scPlague")
         page.evaluate("()=>{Math.random=window.__rnd}")
+        # Decision 76: Ätherische Hand via the combat menu; it grips at the end of the hero turn and shows on the grid.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("()=>{S.spellcraft.personal['lesson-006']={schemaVersion:1,source:'lesson',experimental:false,effectId:'006',name:'Ätherische Hand',family:'construct',rank:1};startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C(),e=c.en[0],[hx,hy]=c.g.h;e.hp=e.max=999;e.atk=-99;const cell=[[2,0],[-2,0],[0,2],[0,-2]].map(([dx,dy])=>[hx+dx,hy+dy]).find(([x,y])=>inG(x,y)&&gFree(x,y));e.x=cell[0];e.y=cell[1];c.target=e.id;H().mana=40;window.__rnd=window.__rnd||Math.random;Math.random=()=>0;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="personalCast"][data-v="lesson-006"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&!!C().scConstruct")
+        assert page.locator('.t-construct').count()>=1
+        page.evaluate("()=>{spellcraftConstructAct(C());render();}")
+        assert page.evaluate("()=>C().en[0].scHeld")==True
+        page.evaluate("()=>{Math.random=window.__rnd}")
+        # Decision 77: Wesenbeschwörung via the animal choice; the command button changes the order.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("()=>{S.spellcraft.personal['lesson-G-026']={schemaVersion:1,source:'lesson',experimental:false,effectId:'G-026',name:'Wesenbeschwörung',family:'summon',rank:2};startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C(),e=c.en[0];e.hp=e.max=999;e.atk=-99;c.target=e.id;H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="summonPick"][data-v="lesson-G-026"]').click()
+        page.locator('#mbox [data-a="personalCast"][data-x="wolf"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&C().scSummon?.profile==='wolf'")
+        page.evaluate("()=>{U.cmenu='zau';render();}")
+        page.locator('[data-a="summonCmdPick"]').click()
+        page.locator('#mbox [data-a="summonCmd"][data-x="hold"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&(!S.combat||C().scSummon?.cmd==='hold')")
+        # Decision 78: Feuerelementar cast from the combat menu; shown on the grid with its chip.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("()=>{S.spellcraft.personal['D-fire']={schemaVersion:1,source:'rediscovery',experimental:false,effectId:'pair:G-026:funke',name:'Feuerelementar',family:'summonFusion',rank:2};startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C(),e=c.en[0];e.hp=e.max=999;e.atk=-99;c.target=e.id;H().mana=60;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="personalCast"][data-v="D-fire"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&C().scSummon?.label==='Feuerelementar'")
+        assert page.locator('.t-construct').count()>=1
         # Decision 68: outside combat through the real cast menu; the DM call is captured.
         page.wait_for_function("!U.busy&&!U.play")
         page.evaluate("()=>{S.combat=null;closeModal();S.spellcraft.personal['lesson-ERK-03']={schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-03',name:'Sphärenortung',family:'tracking',rank:1};H().mana=40;window.__dm=[];window.dm=a=>{window.__dm.push(a)};U.busy=false;render();modal(castModal());}")
@@ -197,7 +222,7 @@ try:
         assert page.evaluate("()=>window.__dm[1].kind")=='spellcraftStory'
         assert not errors,errors
         context.close();browser.close()
-        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung, Imperativer Impuls halt, Trugzwilling veil, Zeitstasis, Gezielter Bann and Nullzone, Gegenzauber, Seuchenfluch ('+engine+')')
+        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung, Imperativer Impuls halt, Trugzwilling veil, Zeitstasis, Gezielter Bann and Nullzone, Gegenzauber, Seuchenfluch, Ätherische Hand, Wesenbeschwörung, Feuerelementar ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)

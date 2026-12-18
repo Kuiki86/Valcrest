@@ -13,19 +13,59 @@
 <meta name="apple-mobile-web-app-title" content="Valcrest">
 <script>/*PWA*/window.VC_BUILD='20261205-pwa-update-1';
 (()=>{'use strict';
-let checking=false,reloading=false,initialSignature=null,lastHtmlCheck=0;
+let checking=false,reloading=false,initialSignature=null,lastHtmlCheck=0,targetBuild=null;
 const signature=d=>JSON.stringify([...d.querySelectorAll('[data-vc-release-source]')].map(e=>[e.localName,e.getAttribute('src'),e.getAttribute('href'),e.textContent]));
 const capture=()=>{if(initialSignature===null&&document.readyState!=='loading')initialSignature=signature(document)};
 const fresh=path=>{const u=new URL(path,location.href);u.searchParams.set('vc_update',Date.now().toString());const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),10000);return fetch(u,{cache:'no-store',credentials:'same-origin',signal:controller.signal}).finally(()=>clearTimeout(timer))};
-const notify=()=>{if(document.getElementById('vcUpd'))return;const d=document.createElement('div');d.id='vcUpd';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483647;background:#0b2024f2;border:1px solid #c9a54a;color:#f2d89a;padding:10px 14px;border-radius:12px;display:flex;gap:10px;align-items:center;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 6px 20px #000a;max-width:92vw';d.append(document.createTextNode('Neue Version verfügbar '));const btn=document.createElement('button');btn.textContent='Jetzt laden';btn.style.cssText='min-height:44px;padding:6px 12px;border-radius:9px;border:1px solid #c9a54a;background:#c9a54a;color:#1d1408;font-weight:700';btn.onclick=()=>window.vcReload();d.append(btn);document.documentElement.append(d)};
-window.vcReload=async()=>{if(reloading)return;reloading=true;const btn=document.querySelector('#vcUpd button');if(btn)btn.disabled=true;try{
- if(navigator.onLine===false)throw Error('offline');
- if(typeof S!=='undefined'&&S){if(U.busy||U.saveConflict)throw Error('busy or conflict');const key=lkey(U.slot||1);const previous=localStorage.getItem(key);save();clearTimeout(saveT);await flush();if(saving||dirty||U.saveConflict||localStorage.getItem(key)===previous||!localStorage.getItem(key))throw Error('save not confirmed')}
- const r=await navigator.serviceWorker?.getRegistration();if(r){try{await Promise.race([r.update(),new Promise(ok=>setTimeout(ok,3500))]);const w=r.installing||r.waiting;if(w&&w.state!=='activated')await new Promise(ok=>{w.addEventListener('statechange',()=>['activated','redundant'].includes(w.state)&&ok());setTimeout(ok,3500)})}catch(e){}}
+const notify=build=>{if(build)targetBuild=String(build);if(document.getElementById('vcUpd'))return;const d=document.createElement('div');d.id='vcUpd';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483647;background:#0b2024f2;border:1px solid #c9a54a;color:#f2d89a;padding:10px 14px;border-radius:12px;display:flex;gap:10px;align-items:center;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 6px 20px #000a;max-width:92vw';d.append(document.createTextNode('Neue Version verfügbar '));const btn=document.createElement('button');btn.textContent='Jetzt laden';btn.style.cssText='min-height:44px;padding:6px 12px;border-radius:9px;border:1px solid #c9a54a;background:#c9a54a;color:#1d1408;font-weight:700';btn.onclick=()=>window.vcReload();d.append(btn);document.documentElement.append(d)};
+// The registration may report 'activated' before WebKit has actually
+// released the old controller. Verify the build through the live client.
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const workerBuild=worker=>new Promise(resolve=>{
+ if(!worker||typeof MessageChannel==='undefined'){resolve(null);return}
+ const c=new MessageChannel();let done=false;const finish=value=>{if(done)return;done=true;clearTimeout(timer);c.port1.close();resolve(value)};
+ const timer=setTimeout(()=>finish(null),900);
+ c.port1.onmessage=e=>finish(e.data);try{worker.postMessage('VC_BUILD_QUERY',[c.port2])}catch(e){finish(null)}
+});
+async function updateWorker(build){
+ const sw=navigator.serviceWorker;if(!sw)return;
+ let r;try{r=await sw.getRegistration(location.href)}catch(e){if(!sw.controller)return}
+ if(!r&&!sw.controller)return; // ordinary non-controlled Safari tab
+ const expected=build?'vc-'+build:null;
+ if(expected&&await workerBuild(sw.controller)===expected)return;
+ // Do not block on update() while a large precache is still being installed.
+ // Reacquire the registration if WebKit invalidated the previous handle.
+ if(r)Promise.resolve().then(()=>r.update()).catch(async()=>{try{const current=await sw.getRegistration(location.href)||await sw.register('sw.js',{updateViaCache:'none'});await current.update()}catch(e){}});
+ else sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+ if(!expected)return; // same-build HTML signature fallback
+ const deadline=Date.now()+45000;
+ do{
+  if(navigator.onLine===false)throw Error('offline');
+  if(await workerBuild(sw.controller)===expected)return;
+  await delay(250);
+ }while(Date.now()<deadline);
+ throw Error('new service worker not controlling this page');
+}
+const canReload=()=>{if(typeof S!=='undefined'&&S&&(U.busy||U.saveConflict))throw Error('busy or conflict')};
+window.vcReload=async()=>{if(reloading)return;reloading=true;const btn=document.querySelector('#vcUpd button');if(btn){btn.disabled=true;btn.textContent='Update lädt…'}try{
+ if(navigator.onLine===false)throw Error('offline');canReload();
+ // The notified build may have been superseded while the app was suspended.
+ let build=targetBuild;try{const r=await fresh('version.json');if(r.ok){const j=await r.json();if(j.build)build=String(j.build)}}catch(e){}
+ await updateWorker(build);
+ // Save only now, immediately before navigating, so game actions during the
+ // potentially long installation are not lost. Never delete caches or saves.
+ canReload();
+ if(typeof S!=='undefined'&&S){
+  const deadline=Date.now()+15000;while(saving&&Date.now()<deadline){await delay(100);canReload()}
+  if(saving)throw Error('save still pending');
+  const key=lkey(U.slot||1);const previous=localStorage.getItem(key);save();clearTimeout(saveT);await flush();
+  if(saving||dirty||U.saveConflict||localStorage.getItem(key)===previous||!localStorage.getItem(key))throw Error('save not confirmed')
+ }
+ canReload();if(navigator.onLine===false)throw Error('offline');
  const u=new URL(location.href);u.searchParams.set('vc_reload',Date.now().toString());location.replace(u.href);
- }catch(e){reloading=false;if(btn){btn.disabled=false;btn.textContent='Erneut versuchen'}if(typeof toast==='function')toast('Update noch nicht geladen. Bitte Verbindung und Spielstand prüfen.')}};
+ }catch(e){reloading=false;if(btn){btn.disabled=false;btn.textContent='Erneut versuchen'}if(typeof toast==='function')toast('Update noch nicht geladen. Bitte Verbindung und Spielstand prüfen.');console.warn('Valcrest update retained current page:',String(e))}};
 window.vcCheck=async()=>{if(checking||reloading||document.hidden||document.readyState==='loading'||document.getElementById('vcUpd'))return;checking=true;try{capture();
- try{const v=await fresh('version.json');if(v.ok){const j=await v.json();if(j.build&&String(j.build)!==window.VC_BUILD){notify();return}}}catch(e){}
+ try{const v=await fresh('version.json');if(v.ok){const j=await v.json();if(j.build){const build=String(j.build);if(build!==window.VC_BUILD){notify(build);return}const controlled=navigator.serviceWorker?.controller;if(controlled){const observed=await workerBuild(controlled);if(observed&&observed!=='vc-'+build){notify(build);return}}}}}catch(e){}
  if(Date.now()-lastHtmlCheck<300000&&lastHtmlCheck!==0)return;
  lastHtmlCheck=Date.now();
  try{const r=await fresh('index.html');if(!r.ok)return;const doc=new DOMParser().parseFromString(await r.text(),'text/html');if(!doc.querySelector('script')||!doc.title||doc.title!==document.title)return;if(initialSignature!==null&&signature(doc)!==initialSignature)notify()}catch(e){lastHtmlCheck=0}
@@ -587,7 +627,8 @@ button.ibtn:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;bord
 .ent.expimg{margin:8px 0;text-align:center}.ent.expimg img{display:block;max-width:100%;max-height:min(60vh,420px);margin:0 auto;border-radius:10px;object-fit:contain}.ent.expimg figcaption{margin-top:4px}
 .chip .mimg{height:18px;width:18px;object-fit:contain;vertical-align:middle;margin-right:4px}
 .gt.t-mark::after{box-shadow:inset 0 0 0 2px #ff5a5a;background:repeating-linear-gradient(45deg,#7a1e1edd 0 4px,#3a0e0edd 4px 8px)!important}
-.gt.t-anker::after{box-shadow:inset 0 0 0 2px #6bd06b;background:radial-gradient(circle,#3f6b2add,#1a2e12dd 70%)!important}.gt.mv::after{background:linear-gradient(135deg,#2fa89cdd,#1b6e68dd);animation:gpulse 1.6s ease-in-out infinite}
+.gt.t-anker::after{box-shadow:inset 0 0 0 2px #6bd06b;background:radial-gradient(circle,#3f6b2add,#1a2e12dd 70%)!important}
+.t-construct::after{box-shadow:inset 0 0 0 2px #6aa8ff;background:radial-gradient(circle,#6aa8ffaa,#1a2440cc 70%)!important}.gt.mv::after{background:linear-gradient(135deg,#2fa89cdd,#1b6e68dd);animation:gpulse 1.6s ease-in-out infinite}
 .gt.mv.t-wasser::after{background:linear-gradient(135deg,#3c8fc8dd,#246aa0dd)}
 .gt.tg::after{box-shadow:inset 0 0 0 2px #e8c46a;background:linear-gradient(135deg,#6b4f1edd,#3b2b10dd)}
 .gt.boom::after{background:radial-gradient(circle,#ff9c4a,#4a1a0a 70%)}
@@ -1329,6 +1370,112 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
 .vc-inv-fold,.vc-prof-panel,.vc-recipe,.vc-shop-preview{border-color:#9a8050}
 .vc-title button:focus-visible,.wrap button:focus-visible,#modal button:focus-visible{outline:2px solid #7ad8d8;outline-offset:2px}
 @media screen{.book .bcover,.book .btoc,.book .bchap{border-bottom:1px solid #806c48;background:var(--vc-qa2-rail) center bottom/auto 2px repeat-x}}
+
+/* Native folio: measured safe fields overlay the artwork, never its frame. */
+@media screen{
+ .folio-reader .folio-holder,.folio-reader .folio-controls,.folio-reader .folio-contents{display:none}
+ .folio-reader[data-folio-layout]{
+  position:fixed;inset:0;z-index:25;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
+  gap:4px;padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+  background:radial-gradient(ellipse at 50% 42%,#23312b 0,#102322 65%,#081817 100%);overflow:hidden;
+ }
+ .folio-reader[data-folio-layout]>#book{display:none}
+ .folio-reader[data-folio-layout]>.row.noprint:first-child{width:min(100%,1080px);flex:none;gap:6px;justify-content:space-between!important;margin:0}
+ .folio-reader[data-folio-layout]>.row.noprint:first-child button,.folio-reader[data-folio-layout] .folio-contents{
+  display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:4px 9px;
+  color:#e4cc99!important;background:none!important;border:1px solid #8e744b!important;border-radius:4px;font:500 13px/1.2 Georgia,serif;box-shadow:none;
+ }
+ .folio-reader[data-folio-layout] .folio-holder{display:flex;flex:1;min-height:0;width:100%;align-items:center;justify-content:center;overflow:hidden}
+ .folio-stage{position:relative;flex:none;perspective:1500px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;isolation:isolate}
+ .folio-stage:focus-visible{outline:2px solid #d5b67b;outline-offset:3px}
+ .folio-paper{position:absolute;inset:0;background:#ead4a6 var(--folio-image) center/100% 100% no-repeat;background-color:transparent;pointer-events:none;filter:drop-shadow(0 6px 12px #0009)}
+ .folio-stage[data-mode="single"] .folio-paper{
+  background-position:left center;background-size:200% 100%;
+  mask-image:linear-gradient(to right,#000 0 var(--folio-fade),transparent 100%);
+  -webkit-mask-image:linear-gradient(to right,#000 0 var(--folio-fade),transparent 100%);
+ }
+ .folio-field{
+  position:absolute;box-sizing:border-box;top:var(--folio-top);left:var(--folio-left);width:var(--folio-width);height:var(--folio-height);
+  color:#352515;display:flex;flex-direction:column;gap:3px;font:400 var(--folio-font)/1.44 Georgia,'Times New Roman',serif;
+  text-shadow:none;letter-spacing:normal;overflow-wrap:anywhere;word-break:normal;text-align:left;
+ }
+ .folio-field.folio-right{left:var(--folio-right)}
+ .folio-field[hidden]{display:none!important}
+ .folio-field.folio-measure{visibility:hidden;pointer-events:none;z-index:-1}
+ .folio-flow{box-sizing:border-box;display:flow-root;flex:1;min-height:0;overflow:hidden;overflow-wrap:anywhere}
+ .folio-flow h1,.folio-flow h2,.folio-flow h3,.folio-flow p,.folio-flow blockquote,.folio-flow ol{font-family:inherit;text-shadow:none;color:inherit}
+ .folio-flow h1,.folio-flow h2{color:#68451e;text-align:center;line-height:1.15;font-size:1.3em;font-weight:600;margin:0 0 .58em}
+ .folio-flow h1.folio-title{font-size:1.6em;margin-top:.18em}
+ .folio-flow h3{color:#6e4924;font-size:1.08em;line-height:1.25;margin:.62em 0 .32em;font-weight:600}
+ .folio-flow p{margin:0 0 .58em;line-height:inherit;white-space:normal!important}
+ .folio-flow p.folio-subtitle{text-align:center;color:#79552e;font-style:italic}
+ .folio-flow p.folio-editorial{text-align:center;color:#735d42;font-size:.81em}
+ .folio-flow blockquote{margin:.5em 0 .7em;padding:.2em .5em;border-block:1px solid #96703e80;color:#6b4828;text-align:center;font-style:italic}
+ .folio-flow .folio-list-item{padding-inline-start:1.35em;position:relative}
+ .folio-flow .folio-list-item:not(.folio-continuation)::before{position:absolute;left:0;content:attr(data-number) ".";color:#79552e}
+ .folio-flow .folio-continuation{margin-top:0!important}
+ .folio-number{flex:none;height:1.1em;font-size:.78em;line-height:1.1;text-align:center;color:#805b30;font-variant-numeric:tabular-nums}
+ .folio-flow .folio-toc-title{margin-bottom:.55em}
+ .folio-flow .folio-toc-entry{
+  width:100%;min-height:0;display:grid;grid-template-columns:minmax(0,auto) minmax(8px,1fr) 3ch;align-items:end;gap:4px;
+  padding:.23em 0!important;margin:0!important;box-shadow:none!important;border:0!important;border-radius:0!important;background:none!important;
+  font:500 .9em/1.28 Georgia,'Times New Roman',serif!important;color:#795020!important;text-align:left;white-space:normal;overflow-wrap:anywhere;
+ }
+ .folio-toc-entry .folio-toc-label{min-width:0}
+ .folio-toc-entry .folio-toc-dots{border-bottom:1px dotted #976e3f;align-self:end;margin-bottom:.3em}
+ .folio-toc-entry .folio-toc-number{text-align:right;font-variant-numeric:tabular-nums}
+ .folio-flow .folio-toc-entry:focus-visible{outline:1px solid #6f481d;outline-offset:-1px}
+ .folio-reader[data-folio-layout] .folio-controls{display:flex;align-items:center;justify-content:center;gap:18px;flex:none;color:#dfc899;font:500 13px/1.2 Georgia,serif}
+ .folio-reader[data-folio-layout] .folio-nav{
+  width:42px;height:34px;min-height:34px;padding:0!important;background:none!important;border:1px solid #8f754c!important;
+  box-shadow:none!important;border-radius:4px;font:400 27px/1 Georgia,serif;color:#e4cc99!important;
+ }
+ .folio-reader[data-folio-layout] .folio-nav:disabled{opacity:.35}
+ .folio-reader[data-folio-layout]>[data-book-test-status]{flex:none;margin:0;gap:6px;justify-content:center;max-width:100%}
+ .folio-reader[data-folio-layout]>[data-book-test-status] button{min-height:32px;font-size:12px;padding:4px 9px}
+ .folio-reader[data-folio-layout]>[data-book-test-status] span{font-size:10px;line-height:1.15;max-width:42ch}
+ .folio-turn-leaf{
+  position:absolute;top:var(--folio-turn-top);width:var(--folio-turn-width);height:var(--folio-turn-height);z-index:3;pointer-events:none;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  animation-duration:.46s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.36,.1,.25,1);
+ }
+ .folio-turn-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:transparent url("assets/ui_v2/books/folio-turn.webp") center/contain no-repeat;
+  filter:drop-shadow(0 3px 5px #5e391f77);
+ }
+ .folio-turn-reverse{transform:rotateY(180deg)}
+ .folio-turn-leaf[data-side="right"]{left:50%;transform-origin:left center;animation-name:folio-forward}
+ .folio-turn-leaf[data-side="left"]{right:50%;transform-origin:right center;animation-name:folio-back}
+ .folio-turn-leaf[data-side="single"]{right:0;transform-origin:right center;animation-name:folio-single-forward}
+ .folio-turn-leaf[data-side="single"][data-direction="back"]{animation-name:folio-back}
+ /* Keep the same measured text box on the narrower moving parchment. */
+ .folio-turn-face>.folio-field{left:var(--folio-turn-left-text);width:var(--folio-turn-text-width);top:var(--folio-turn-text-top);height:var(--folio-turn-text-height)}
+ .folio-turn-leaf[data-side="right"] .folio-turn-front>.folio-field,
+ .folio-turn-leaf[data-side="left"] .folio-turn-reverse>.folio-field{left:var(--folio-turn-right-text)}
+ @keyframes folio-forward{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+ @keyframes folio-back{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+ /* Incoming right-hand leaf lands on the visible LEFT of the spine. */
+ @keyframes folio-single-forward{from{transform:rotateY(180deg)}to{transform:rotateY(0)}}
+ @media(max-height:500px) and (orientation:landscape){
+  .folio-reader[data-folio-layout]{gap:2px}
+  /* Compact title leaf only: keep the original text and the 14px prose minimum.
+     A short phone spread has less horizontal room after the taller artwork fit. */
+  .folio-flow h1.folio-title{font-size:1.28em;line-height:1.08;margin:0 0 .24em}
+  .folio-flow p.folio-subtitle{font-size:.88em;line-height:1.2;margin:0 0 .24em}
+  .folio-flow p.folio-editorial{font-size:.78em;line-height:1.18;margin:0}
+
+  .folio-reader[data-folio-layout]>[data-book-test-status] span{display:none}
+  .folio-reader[data-folio-layout]>.row.noprint:first-child button{min-height:30px;font-size:12px}
+  .folio-reader[data-folio-layout] .folio-nav{height:30px;min-height:30px}
+ }
+ @media(prefers-reduced-motion:reduce){.folio-turn-leaf{animation:none}}
+}
+@media print{
+ .folio-reader{position:static!important;display:block!important;overflow:visible!important}
+ .folio-reader>#book{display:block!important}
+ .folio-reader .folio-holder,.folio-reader .folio-controls,.folio-reader .folio-contents{display:none!important}
+ #book[data-manuscript] .btoc button[data-a="devManuscriptChapter"]{display:block;background:none!important;border:0!important;box-shadow:none!important;text-align:left;padding:2px 0;font:inherit;min-height:0}
+}
 @media(forced-colors:active){nav.tabs button.on,.htabs button.on,.pick button.on{outline:2px solid Highlight}}
 </style>
 

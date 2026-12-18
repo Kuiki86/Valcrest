@@ -11,8 +11,8 @@ function mount(target,{readAccess,readCatalog}){
  if(!target||typeof readAccess!=='function'||typeof readCatalog!=='function')return false;
  try{if(!readAccess())return false}catch{return false}
  const box=el('section');box.dataset.vcTeacher='active';box.className='card';box.append(el('h3','Den Lehrmeister fragen'));
- const intro=el('p','Freie Rückfrage oder Vertiefung. Nur geprüfte Belege; keine Spielaktion, EP oder Spielzeitkosten. Fragen und ausgewählte Belege werden an deinen eingerichteten KI-Dienst gesendet.');intro.className='small mute';box.append(intro);
- const label=el('label','Deine Frage');const input=el('textarea');input.rows=3;input.maxLength=2000;input.dataset.vcTeacherInput='';input.placeholder='Warum ist klares Wasser nicht automatisch sicher?';label.append(input);box.append(label);
+ const intro=el('p','Freie Rückfrage oder Vertiefung. Nur freigegebene Lehrtexte und geprüfte externe Belege; keine Spielaktion, EP oder Spielzeitkosten. Fragen und ausgewählte Belege werden an deinen eingerichteten KI-Dienst gesendet.');intro.className='small mute';box.append(intro);
+ const label=el('label','Deine Frage');const input=el('textarea');input.rows=3;input.maxLength=2000;input.dataset.vcTeacherInput='';input.placeholder='Was möchtest du über diese Lehre wissen?';label.append(input);box.append(label);
  const button=el('button','Lehrmeister fragen');button.type='button';button.dataset.vcTeacherSend='';box.append(button);
  const status=el('p');status.setAttribute('aria-live','polite');status.dataset.vcTeacherStatus='';box.append(status);
  const log=el('div');log.dataset.vcTeacherLog='';box.append(log);
@@ -27,13 +27,13 @@ async function request(prompt){
  return r?.text;
 }
 function showAnswer(p,question,answer){
- const turn=el('article');turn.append(el('h4','Deine Frage'),el('p',question),el('h4','Lehrmeister'));
+ const turn=el('article');turn.append(el('h4','Deine Frage'),el('p',question),el('h4',p.readAccess()?.mentorName||'Lehrmeister'));
  if(answer.status==='partial')turn.append(el('p','Nur ein Teil der Frage ist durch die vorliegenden Quellen belegt.'));
  const domains={real:'Reales Fachwissen',canon:'Valcrest-Kanon',historical:'Historische Praxis'};
  for(const para of answer.paragraphs){
   turn.append(el('p',para.text));
   if(para.evidence.length){const list=el('ul');list.className='small';
-   for(const e of para.evidence){const li=el('li',domains[e.domain]+' · '+e.source.title+' · '+e.section+' · geprüft '+e.source.reviewedOn);
+   for(const e of para.evidence){const li=el('li',domains[e.domain]+' · '+e.source.title+' · '+e.section+(e.source.publication?' · '+e.source.publication+' · '+e.source.revision:' · geprüft '+e.source.reviewedOn));
     if(e.source.url){const a=el('a','Quelle öffnen');a.href=e.source.url;a.target='_blank';a.rel='noopener noreferrer';li.append(document.createTextNode(' · '),a)}list.append(li)}turn.append(list)}
  }
  p.log.append(turn);while(p.log.children.length>8)p.log.firstElementChild.remove();
@@ -92,3 +92,4 @@ function mountResearch(target,readAccess){
 }
 root.ValcrestNativeTeaching=Object.freeze({mount,dispose,syncModal,routeFree,mountResearch});
 })(globalThis);
+
