@@ -43,3 +43,14 @@ Nur die vom bestehenden Workshop-Host als verfügbar projizierten freien Studien
 
 ## 18.12.2026 – aktuelle Werkstatt und Kanon
 Die Lehrmeister-Frage steht vor Versuchsbeginn auch an zugänglichen Discovery-Aufträgen zur Verfügung. Beim Wechsel in die ursprüngliche Vorlesung oder Prüfung endet die Frage-Sitzung. Der Pages-Stager erzeugt aus derselben exakt gepinnten Lehrquelle für alle 123 Forschungseinheiten einen Lesekatalog aus ausschließlich Theorie und Modellgrenze; keine Übungsparameter, Lösungen, Hilfen oder Spielstände. Der Status published-canon wird als veröffentlichter Valcrest-Lehrtext ohne externe Fachabnahme angezeigt. Bereits geprüfte reale Belege bleiben getrennt. Der echte jeweilige Lehrmeister wird aus der autorisierten Werkstatt-Zeile übernommen. Externe Fachbelege und fachliche Abnahme für die restlichen Lehren bleiben offene redaktionelle Arbeit; Test-Antworten sind keine echte Provider-Abnahme.
+
+
+## Nächster geprüfter Belegumfang – Jäger und Paladin (18.12.2026)
+Der vorhandene native Liber-Disciplinae-Katalog bietet 56 Einheiten: 10 Natur-/Wildnislehren, 16 kirchliche Grundwissen-Lehren, 18 philosophische Lesestudien und 12 praktische Übungen. Die acht kirchlichen Meisterschaftsentwürfe sind nicht zugänglich. Die Lehrtexte selbst sind weiterhin als Entwurf gekennzeichnet; die nachstehenden externen Sachabschnitte ändern diesen Status nicht.
+
+Zusätzlich zu WILD-L04/L05/L08 enthält der gemeinsame Fragekatalog jetzt neun vorhandene, über die Original-ID abgeglichene Lehren (ohne neue Unterrichtsaufgabe oder Mechanik):
+- Jäger/Waldläufer: WILD-L01 Spurenbefund (ICWDM), WILD-L02 Beobachtung von Tieren (NPS), WILD-L09 Wetterprognose/Unsicherheit (NWS).
+- Paladin/kirchliches Grundwissen: CH-theology-1 physikalische Beobachtung von Licht (NASA, ausdrücklich keine theologische/magische Wirkaussage), CH-philosophy-2 Tapferkeit als historische ethische Position (Aristoteles).
+- Paladin/Philosophie: PH-justice-1 Rawls, PH-courage-1 Aristoteles, PH-steadfastness-1 Epiktet, PH-wisdom-1 praktische Klugheit nach Aristoteles; der Bezug wurde mit den vorhandenen Philosophie-Literaturverweisen abgeglichen.
+
+Stand: 12 von 56 nativen Einheiten mit 14 abgegrenzten Belegabschnitten und 10 Quellenregistern (6/10 Wildnis, 2/16 Kirche, 4/18 Philosophie, 0/12 praktische Prüfungen; externe Quellen sind redaktionell geprüft, kein Fachgutachten). Nur die neuen paraphrasierten Abschnitte stehen als Beleg bereit; kein Handlungsweg im Versuch, keine Lösung, keine Spielmechanik, keine freigegebene göttliche Kanonlehre. Die übrigen Einheiten bleiben fail-closed. Die neuen Browser-Checks testen alle neun realen nativen Auswahlen, unveränderte Spielstände, gesperrte Meisterschaft, fehlende Belege und unveränderte ursprüngliche Freitext-Routen. Provider-Antworten bleiben kontrollierte Testfixtures. Weitere Fachquellen, alle restlichen Lehren und die reale Provider-Qualität bleiben offen.

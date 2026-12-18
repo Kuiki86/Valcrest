@@ -53,7 +53,35 @@ for(const [type,profile,viewport,name] of profiles){
   await press(p.locator('#mbox [data-a="close"]').first());await p.evaluate(()=>finishTeaching());
   assert.equal(await p.locator(teacher).count(),0);assert.equal(await state(),before);
   await open();assert.equal(await p.locator('[data-vc-teacher-log] article').count(),0);
-  await select('list');await select('lesson:WILD-L01');const count=await p.evaluate(()=>teachingCalls.length);
+  await p.evaluate(()=>nextTeaching='valid');
+  // Newly grounded hunter and paladin-related native reading lessons.
+  // No draft scripture, no practical exam fields and no grants.
+  const askLesson=async(section,id,q,sourceId)=>{
+   await select('list');
+   const tab=p.locator('#mbox [data-v="disciplinae:section:'+section+'"]');if(await tab.isEnabled())await press(tab);
+   await select('lesson:'+id);await p.locator(teacher).waitFor();
+   const prior=await p.evaluate(()=>teachingCalls.length),snapshot=await state();
+   await question(q);
+   await p.locator('[data-vc-teacher-log] article').first().waitFor();
+   const packet=await p.evaluate(()=>teachingCalls.at(-1));
+   assert.equal(await p.evaluate(()=>teachingCalls.length),prior+1);
+   assert.equal(packet.lesson.id,id);assert.ok(packet.evidence.some(e=>e.source.id===sourceId));
+   assert.ok(packet.evidence.every(e=>e.lessonId===id&&['real','historical'].includes(e.domain)));
+   assert.equal(await state(),snapshot);assert.equal(await state(),before);
+  };
+  await askLesson('wild','WILD-L01','Warum ist ein einzelner Abdruck nicht eindeutig?','ICWDM-TRACKS');
+  await askLesson('wild','WILD-L02','Was bedeutet eine Reaktion eines Tieres?','NPS-WATCH');
+  await askLesson('wild','WILD-L09','Warum sind Wetterprognosen unsicher?','NWS-FORECAST');
+  await askLesson('church','CH-theology-1','Was ist sichtbares Licht?','NASA-VISIBLE');
+  await askLesson('church','CH-philosophy-2','Was meinte Aristoteles mit Mut?','ARISTOTLE-III');
+  await askLesson('philosophy','PH-justice-1','Was ist Rawls Gedankenexperiment?','SEP-RAWLS');
+  await askLesson('philosophy','PH-courage-1','Was ist der Unterschied zwischen Mut und Tollkühnheit?','ARISTOTLE-III');
+  await askLesson('philosophy','PH-steadfastness-1','Was liegt in meiner eigenen Verantwortung?','EPICTETUS-1');
+  await askLesson('philosophy','PH-wisdom-1','Was ist praktische Klugheit?','SEP-ARISTOTLE-VI');
+  await select('list');await select('section:church');
+  assert.equal(await p.locator('#mbox [data-v="disciplinae:lesson:CH-theology-3"]').count(),0,'mastery remains locked');
+  await select('section:wild');await select('lesson:WILD-L03');
+  const count=await p.evaluate(()=>teachingCalls.length);
   await question('Welche Fährte?');await p.waitForFunction(()=>document.querySelector('[data-vc-teacher-status]')?.textContent.includes('keine ausreichenden'));
   assert.equal(await p.evaluate(()=>teachingCalls.length),count);assert.equal(await state(),before);
   await press(p.locator('#mbox [data-a="close"]').first());
