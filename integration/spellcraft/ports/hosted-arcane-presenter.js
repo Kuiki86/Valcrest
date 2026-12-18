@@ -20,7 +20,7 @@
   banner.className='vc-lab-banner';banner.dataset.labDiscipline=prefix;
   const room=document.createElement('img');room.src=base+'n2-background-'+prefix+'.webp';room.alt='Labor der '+names[prefix];room.width=1440;room.height=810;
   const caption=document.createElement('figcaption');caption.textContent='Arkanum · '+names[prefix];
-  banner.append(room,caption);main.prepend(banner);
+  banner.append(room,caption);const picker=main.querySelector(".vc-admin-picker");if(picker)picker.after(banner);else main.prepend(banner);
   const style=document.createElement('style');style.textContent=`
    .vc-lab-banner{position:relative;overflow:hidden;border:1px solid #a68a58;border-radius:8px;margin:4px 0 10px;background:#1f201e}
    .vc-lab-banner img{display:block;width:100%;height:auto;max-height:160px;object-fit:cover;object-position:center}
@@ -36,13 +36,43 @@
    .vc-lab-art #submit{color:#fff1cf;background:#574124;border-color:#c3a36a}
    .vc-lab-art .vc-result-seal{width:38px;height:38px;object-fit:contain;vertical-align:middle;margin-right:6px}
    .vc-lab-art .vc-bench-art{display:block;max-height:96px;width:100%;object-fit:contain;pointer-events:none}
-   @media(max-width:480px){.vc-lab-banner img{max-height:118px}}
+   .vc-lab-art #visual,.vc-lab-art #n2-board,.vc-lab-art #build-board{border-radius:8px;background:radial-gradient(ellipse at center,#282b2a,#111b20 75%)} 
+   .vc-lab-art .deep-lab{background:linear-gradient(145deg,#30271e,#151d20);border-color:#a68a58}
+   .vc-lab-art .deep-control{background:#28231d;border-color:#967950}
+   .vc-lab-art .deep-scene{border-color:#967950}
+   .vc-lab-art .deep-stepper{grid-template-columns:44px minmax(0,1fr) 44px}
+   .vc-lab-art .deep-stepper button{font-size:0;background:#32291f url('visuals/lab-art/ui-arrow-left.webp') center/30px 30px no-repeat}
+   .vc-lab-art .deep-stepper button:last-child{background-image:url('visuals/lab-art/ui-arrow-right.webp')}
+   .vc-lab-art input[type=range]{accent-color:#e7c68a;min-height:44px;touch-action:pan-y}
+   .vc-lab-art input[type=range]::-webkit-slider-thumb{appearance:none;width:30px;height:30px;background:url('visuals/lab-art/ui-slider-handle.webp') center/contain no-repeat}
+   .vc-lab-art .bar{background-color:#83e3e3;border-radius:4px}
+   .vc-lab-art .bar-target{background-color:#e7c68a}
+   .vc-lab-art .readout{border-color:#bc9b61;background:#201c16;color:#f6e1b5}
+   .vc-lab-art .tile,.vc-lab-art .deep-palette,.vc-lab-art .deep-investigation{border-color:#967950}
+   .vc-lab-art .deep-rack button[aria-pressed=true]{background:#59442a;border-color:#f1d59d}
+   .vc-lab-art button,.vc-lab-art select,.vc-lab-art summary{min-height:44px}
+   .vc-lab-art button{touch-action:manipulation}
+   .vc-lab-art .data-table{font-size:.875rem}
+   .vc-lab-art .vc-scene-scroll{min-width:0;max-width:100%;overflow:auto;overscroll-behavior-x:contain;border:1px solid #806c48;border-radius:8px}
+   .vc-lab-art .vc-scene-scroll svg{min-width:680px;max-height:none;display:block}
+   .vc-lab-art .vc-scene-note{font-size:.8rem;color:#ead7b3;margin:4px 0}
+   @media(min-width:681px){.vc-lab-art .vc-scene-note{display:none}.vc-lab-art .vc-scene-scroll svg{min-width:0}}
+   @media(max-width:480px){.vc-lab-banner img{max-height:100px}.vc-lab-art .vc-bench-art{max-height:64px}.vc-lab-art .chart{max-height:none}.vc-lab-art .deep-toolbar button{flex:1 1 44%}.vc-lab-art .slots{grid-template-columns:1fr}}
+   @media(prefers-reduced-motion:reduce){.vc-lab-art *{animation:none!important;scroll-behavior:auto!important}}
   `;document.head.append(style);document.body.classList.add('vc-lab-art');
   const image=(name)=>{const img=document.createElement('img');img.src=base+name+'.webp';img.alt='';img.setAttribute('aria-hidden','true');img.draggable=false;return img;};
-  const visual=$('visual'),notice=$('notice');
+  const visual=$('visual'),notice=$('notice');let sceneOffset=0;
+  const rememberScroll=e=>{if(e.target.classList?.contains('vc-scene-scroll'))sceneOffset=e.target.scrollLeft;};visual.addEventListener('scroll',rememberScroll,true);
   const bench=['ARC','MEC','ELE','OPT'].includes(prefix)?image('shared-'+prefix.toLowerCase()+'-bench'):null;
   if(bench){bench.className='vc-bench-art';visual.before(bench);}
   function enhance(){
+   for(const scene of visual.querySelectorAll('svg.deep-scene,svg[role=group]')){
+    if(scene.parentElement.classList.contains('vc-scene-scroll'))continue;
+    const wrap=document.createElement('div'),note=document.createElement('p');
+    wrap.className='vc-scene-scroll';wrap.tabIndex=0;wrap.setAttribute('aria-label','Seitlich verschiebbare Versuchsbank');
+    note.className='vc-scene-note';note.textContent='Versuchsbank seitlich wischen oder die Stellrunen darunter verwenden.';
+    const focused=scene.contains(document.activeElement)?document.activeElement:null;scene.before(note,wrap);wrap.append(scene);wrap.scrollLeft=sceneOffset;focused?.focus({preventScroll:true});
+   }
    for(const select of $('controls').querySelectorAll('select')){
     if(select.multiple||select.parentElement.querySelector('.vc-rune-controls'))continue;
     const field=select.parentElement,bar=document.createElement('div'),out=document.createElement('output');
@@ -55,12 +85,16 @@
     select.addEventListener('change',sync);bar.append(left,out,right);field.append(bar);sync();
    }
   }
-  const obs=new MutationObserver(()=>{enhance();const text=notice.textContent;if(text.startsWith('Forschungsprüfung bestätigt.')||text.startsWith('Prüfung nicht bestanden.')){if(!notice.previousElementSibling?.classList.contains('vc-result-seal')){const seal=image(text.startsWith('Forschungsprüfung bestätigt.')?'ui-success-seal':'ui-error-seal');seal.className='vc-result-seal';notice.before(seal);}}else if(notice.previousElementSibling?.classList.contains('vc-result-seal'))notice.previousElementSibling.remove();});
-  obs.observe($('controls'),{childList:true,subtree:true});obs.observe(notice,{childList:true});
+  const obs=new MutationObserver(()=>{enhance();const text=notice.textContent;
+   const good=/^(Forschungsprüfung bestätigt\.|Gut gemacht\.|Übung gelöst\.)/.test(text),bad=/^(Prüfung nicht bestanden\.|Noch nicht ganz\.)/.test(text);
+   const old=notice.previousElementSibling?.classList.contains('vc-result-seal')?notice.previousElementSibling:null;
+   if(good||bad){const asset=good?'ui-success-seal':'ui-error-seal';if(old?.dataset.asset!==asset){old?.remove();const seal=image(asset);seal.dataset.asset=asset;seal.className='vc-result-seal';notice.before(seal);}}else old?.remove();
+  });
+  obs.observe($('controls'),{childList:true,subtree:true});obs.observe(notice,{childList:true});obs.observe(visual,{childList:true,subtree:true});
   // Observe only replacement of control rows, not generated outputs: no
   // recursive redraws or additional model writes.
   enhance();
-  return ()=>{obs.disconnect();banner.remove();style.remove();bench?.remove();document.body.classList.remove('vc-lab-art');for(const n of main.querySelectorAll('.vc-rune-controls,.vc-result-seal'))n.remove();};
+  return ()=>{obs.disconnect();visual.removeEventListener('scroll',rememberScroll,true);for(const wrapper of visual.querySelectorAll('.vc-scene-scroll'))wrapper.replaceWith(...wrapper.childNodes);for(const n of visual.querySelectorAll('.vc-scene-note'))n.remove();banner.remove();style.remove();bench?.remove();document.body.classList.remove('vc-lab-art');for(const n of main.querySelectorAll('.vc-rune-controls,.vc-result-seal'))n.remove();};
  }
  function mount({launch,submitAnswer,requestHelp,newId,onClose=()=>{}}){
   const scalarKey={weigh:'slot',mirror:'slot',nodeRead:'other'}[launch?.scalar];
@@ -232,61 +266,101 @@
  // resource, reward, persistence or unlock callback is passed to this view.
  function mountAdminPicker({active}){
   must(!current&&typeof active==='function'&&active(),'ADMIN_LAB_GATE');
-  const main=$('experiment').closest('main'),bank=$('experiment').closest('section'),nexus=$('nexus2'),lecture=$('lecture-section');
+  const main=$('experiment').closest('main'),bank=$('experiment').closest('section'),nexus=$('nexus2'),lecture=$('lecture-section'),build=$('construction');
   for(const node of [...main.children])hide(node);
   const panel=document.createElement('section');panel.className='vc-admin-picker';panel.dataset.adminLabPicker='true';
   const heading=document.createElement('h2');heading.textContent='Minispiel-Abnahme';panel.append(heading);
-  const note=document.createElement('p');note.textContent='Einfaches Lehrbeispiel · ohne Kosten, Forschungs-EP oder Spielstandänderungen.';panel.append(note);
+  const note=document.createElement('p');note.textContent='Einfachstes verfügbares Lehrbeispiel · ohne Kosten, Forschungs-EP oder Spielstandänderungen.';panel.append(note);
   const select=document.createElement('select');select.id='vc-admin-task';select.setAttribute('aria-label','Lehreinheit auswählen');
   const groupNames={ARC:'Arcana',MEC:'Mechanica',ELE:'Electrica',OPT:'Optica',ALC:'Alchemica',THE:'Thermica',MAT:'Materia',VIT:'Vitalis'};
+  const add=(parent,id,name)=>{const o=document.createElement('option');o.value=id;o.textContent=name;parent.append(o);};
   for(const [prefix,name] of Object.entries(groupNames)){
    const group=document.createElement('optgroup');group.label=name;
-   for(const row of ResearchCurriculum.filter(r=>r.id.startsWith(prefix+'-'))){const o=document.createElement('option');o.value=row.id;o.textContent=row.id+' · '+row.name;group.append(o);}
+   for(const row of ResearchCurriculum.filter(r=>r.id.startsWith(prefix+'-')))add(group,row.id,row.id+' · '+row.name);
    select.append(group);
   }
-  const opt=document.createElement('option');opt.value='NEXUS';opt.textContent='Arcane Nexus · Grundlagen';select.append(opt);
+  const ng=document.createElement('optgroup');ng.label='Arcane Nexus';
+  NexusCatalog.types.forEach((name,i)=>add(ng,i===0?'NEXUS':'NEXUS-'+i,name+' · Stufe '+Nexus2.minTiers[i]));
+  select.append(ng);
+  const bg=document.createElement('optgroup');bg.label='Offene Baukammer';add(bg,'BUILD-optics','Lioras Spiegelkammer');add(bg,'BUILD-circuit','Ilvanes Hextech-Werkbank');select.append(bg);
   panel.append(select);const controls=document.createElement('div');controls.className='toolbar';
   const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{if(active())fn();};controls.append(b);return b;};
-  btn('Einfaches Minispiel öffnen',()=>load(false));btn('Professorentext',()=>load(true));panel.append(controls);main.prepend(panel);
+  btn('Minispiel neu starten',()=>load(false));const reading=btn('Professorentext',()=>load(true));panel.append(controls);main.prepend(panel);
+  const status=document.createElement('p');status.id='vc-admin-progress';status.setAttribute('aria-live','polite');panel.append(status);
+  // Device-local QA checklist, separate from player or research persistence.
+  const key='valcrest.admin.research-review.v1';let accepted={};
+  try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))accepted=saved;}catch{}
+  const approval=document.createElement('button');approval.id='vc-admin-approve';approval.type='button';approval.textContent='Persönlich abnehmen';panel.append(approval);
+  const revoke=document.createElement('button');revoke.type='button';revoke.textContent='Abnahme zurücknehmen';panel.append(revoke);
+  const storageNote=document.createElement('p');storageNote.textContent='Abnahmen werden nur in diesem Browser gespeichert.';panel.append(storageNote);
+  let solved=false,readMode=false;
+  function refresh(){
+   const options=[...select.options];for(const o of options){o.dataset.label??=o.textContent;o.textContent=(Object.hasOwn(accepted,o.value)?'✓ ':'')+o.dataset.label;}
+   const count=options.filter(o=>Object.hasOwn(accepted,o.value)).length;
+   status.textContent=count+'/'+options.length+' persönlich abgenommen · '+(Object.hasOwn(accepted,select.value)?'Abgenommen':solved?'Gelöst – persönliche Freigabe möglich':'Noch nicht abgenommen');
+   approval.disabled=!solved||readMode||Object.hasOwn(accepted,select.value);revoke.disabled=!Object.hasOwn(accepted,select.value);
+  }
+  function save(){try{localStorage.setItem(key,JSON.stringify(accepted));}catch{storageNote.textContent='Browserspeicher nicht verfügbar – Abnahmen gelten nur für diese Sitzung.';}refresh();}
+  approval.onclick=()=>{if(active()&&solved&&!readMode){accepted[select.value]=new Date().toISOString();save();}};
+  revoke.onclick=()=>{if(active()){delete accepted[select.value];save();}};
   const style=document.createElement('style');style.textContent=`
    body{background:#181613;font:.94rem/1.45 system-ui,sans-serif}
    main{max-width:none;padding:4px;min-width:0}
    section{padding:8px;margin:6px 0;min-width:0;border-color:#806c48;background:#28231d}
-   .vc-admin-picker{position:sticky;top:0;z-index:7}
    .vc-admin-picker h2{margin:0 0 6px;font-size:1.2rem}
    .vc-admin-picker p{font-size:.8rem;margin:4px 0}
    .vc-admin-picker select{width:100%;min-height:44px;background:#30271e;border-color:#967950}
    .vc-admin-picker .toolbar{margin-top:5px;gap:4px}
-   .vc-admin-picker button{flex:1;min-height:44px;font-size:.84rem}
+   .vc-admin-picker button{flex:1;min-height:44px;font-size:.84rem;margin:2px}
    #controls .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:5px}
    #controls label{font-size:.85rem;min-width:0;margin:3px 0}
    #controls select{min-height:44px}
    .deep-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:5px}
    #visual{min-width:0}
-   .chart{max-height:250px}
    #n2-board{max-height:none}
-   @media(max-width:480px){.vc-admin-picker{position:static}.deep-lab{padding:6px}.row>*{min-width:0}button{overflow-wrap:anywhere}}
+   #n2-board .nexus-editable{touch-action:manipulation}
+   #build-board{min-width:480px;max-height:none!important}
+   #build-board svg{touch-action:manipulation}
+   @media(max-width:480px){.deep-lab{padding:6px}.row>*{min-width:0}button{overflow-wrap:anywhere}.toolbar button{flex:1 1 44%}}
   `;document.head.append(style);
   for(const key of ['practice','trial','next','next-lesson','design-details','method','level-profile','hint-heading','hint'])hide($(key));
-  hide($('seed').closest('.row'));hide($('reset').parentElement);
+  hide($('seed').closest('.row'));
   for(const node of [...bank.children])if(node.tagName==='P'&&!node.id)hide(node);
+  const title=document.createElement('h2');title.id='vc-admin-title';bank.prepend(title);
+  hide($('experiment'));
+  const wrap=document.createElement('div');wrap.style.cssText='max-width:100%;overflow:auto';$('build-board').before(wrap);wrap.append($('build-board'));
   let removeArt=null;
+  const nCheck=$('n2-check').onclick,bCheck=$('build-check').onclick;
+  function showSeal(target,ok){const n=$(target);n.parentElement.querySelector('.vc-admin-extra-seal')?.remove();const img=document.createElement('img');img.className='vc-admin-extra-seal';img.alt='';img.src='visuals/lab-art/ui-'+(ok?'success':'error')+'-seal.webp';img.style.cssText='width:38px;height:38px;object-fit:contain';n.before(img);}
+  $('n2-check').onclick=()=>{if(active()){nCheck();solved=$('n2-status').textContent.startsWith('Das Lehrnetz ist geschlossen.');showSeal('n2-status',solved);refresh();}};
+  $('build-check').onclick=()=>{if(active()){bCheck();solved=$('build-status').textContent.startsWith('Lehrbauplan erfüllt.');showSeal('build-status',solved);refresh();}};
   function load(read){
    if(!active())return;
-   removeArt?.();removeArt=null;hide(bank);hide(lecture);hide(nexus);
-   const task=select.value;
-   if(task==='NEXUS'){
-    $('n2-type').value='0';$('n2-tier').value='1';$('n2-seed').value='17';$('n2-load').click();
+   solved=false;readMode=read;for(const img of main.querySelectorAll('.vc-admin-extra-seal'))img.remove();removeArt?.();removeArt=null;hide(bank);hide(lecture);hide(nexus);hide(build);
+   const task=select.value;document.body.dataset.adminLabTask=task;
+   reading.disabled=task.startsWith('NEXUS')||task.startsWith('BUILD');refresh();
+   if(task.startsWith('NEXUS')){
+    const type=task==='NEXUS'?0:Number(task.slice(6));$('n2-type').value=String(type);$('n2-tier').value=String(Nexus2.minTiers[type]);$('n2-seed').value='17';$('n2-zoom').value=Nexus2.minTiers[type]>=3?'150':'100';$('n2-load').click();
+    hide($('n2-type').parentElement);hide($('n2-tier').parentElement);hide($('n2-seed').parentElement);hide($('n2-load'));hide($('n2-new'));
     for(const node of nexus.querySelectorAll(':scope > p.small'))if(node.textContent.startsWith('Isolierte Entwicklungsfassung'))hide(node);
-    nexus.style.display='';return;
+    removeArt=installArt('ARC-001');nexus.style.display='';return;
+   }
+   if(task.startsWith('BUILD')){
+    const kind=task.slice(6);$('build-kind').value=kind;$('build-mode').value='challenge';$('build-seed').value='17';$('build-load').click();
+    hide($('build-kind').closest('.row'));hide($('build-solve'));
+    removeArt=installArt(kind==='optics'?'OPT-001':'ELE-001');build.style.display='';return;
    }
    $('lesson').value=task;$('seed').value='17';start(true);
+   title.textContent=L[task].name;
    $('mode').textContent='Einfaches Lehrbeispiel · Admin-Abnahme';
    $('submit').textContent='Übung überprüfen';
-   $('submit').onclick=()=>{if(!active())return;const result=M.check(p,a);put('notice',(result.ok?'Gut gemacht. ':'Noch nicht ganz. ')+result.feedback);};
+   $('submit').onclick=()=>{if(!active())return;const result=M.check(p,a);solved=result.ok;refresh();put('notice',(result.ok?'Gut gemacht. ':'Noch nicht ganz. ')+result.feedback);};
    removeArt=installArt(task);
-   (read?lecture:bank).style.display='';document.body.dataset.adminLabTask=task;
+   (read?lecture:bank).style.display='';refresh();
+   // An edited or reset answer must be checked again before acceptance.
   }
+  main.addEventListener('change',e=>{if(e.target!==select&&solved){solved=false;for(const img of main.querySelectorAll('.vc-admin-extra-seal'))img.remove();refresh();}},true);
+  main.addEventListener('click',e=>{if(e.target.closest('#reset,#visual button,#visual [role=button],#n2-apply,#n2-remove,#n2-undo,#n2-reset,#build-board,#build-reset,#build-undo')){solved=false;for(const img of main.querySelectorAll('.vc-admin-extra-seal'))img.remove();refresh();}},true);
   select.onchange=()=>{if(active())load(false);};
   load(false);
  }
