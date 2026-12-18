@@ -13,19 +13,59 @@
 <meta name="apple-mobile-web-app-title" content="Valcrest">
 <script>/*PWA*/window.VC_BUILD='20261205-pwa-update-1';
 (()=>{'use strict';
-let checking=false,reloading=false,initialSignature=null,lastHtmlCheck=0;
+let checking=false,reloading=false,initialSignature=null,lastHtmlCheck=0,targetBuild=null;
 const signature=d=>JSON.stringify([...d.querySelectorAll('[data-vc-release-source]')].map(e=>[e.localName,e.getAttribute('src'),e.getAttribute('href'),e.textContent]));
 const capture=()=>{if(initialSignature===null&&document.readyState!=='loading')initialSignature=signature(document)};
 const fresh=path=>{const u=new URL(path,location.href);u.searchParams.set('vc_update',Date.now().toString());const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),10000);return fetch(u,{cache:'no-store',credentials:'same-origin',signal:controller.signal}).finally(()=>clearTimeout(timer))};
-const notify=()=>{if(document.getElementById('vcUpd'))return;const d=document.createElement('div');d.id='vcUpd';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483647;background:#0b2024f2;border:1px solid #c9a54a;color:#f2d89a;padding:10px 14px;border-radius:12px;display:flex;gap:10px;align-items:center;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 6px 20px #000a;max-width:92vw';d.append(document.createTextNode('Neue Version verfügbar '));const btn=document.createElement('button');btn.textContent='Jetzt laden';btn.style.cssText='min-height:44px;padding:6px 12px;border-radius:9px;border:1px solid #c9a54a;background:#c9a54a;color:#1d1408;font-weight:700';btn.onclick=()=>window.vcReload();d.append(btn);document.documentElement.append(d)};
-window.vcReload=async()=>{if(reloading)return;reloading=true;const btn=document.querySelector('#vcUpd button');if(btn)btn.disabled=true;try{
- if(navigator.onLine===false)throw Error('offline');
- if(typeof S!=='undefined'&&S){if(U.busy||U.saveConflict)throw Error('busy or conflict');const key=lkey(U.slot||1);const previous=localStorage.getItem(key);save();clearTimeout(saveT);await flush();if(saving||dirty||U.saveConflict||localStorage.getItem(key)===previous||!localStorage.getItem(key))throw Error('save not confirmed')}
- const r=await navigator.serviceWorker?.getRegistration();if(r){try{await Promise.race([r.update(),new Promise(ok=>setTimeout(ok,3500))]);const w=r.installing||r.waiting;if(w&&w.state!=='activated')await new Promise(ok=>{w.addEventListener('statechange',()=>['activated','redundant'].includes(w.state)&&ok());setTimeout(ok,3500)})}catch(e){}}
+const notify=build=>{if(build)targetBuild=String(build);if(document.getElementById('vcUpd'))return;const d=document.createElement('div');d.id='vcUpd';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483647;background:#0b2024f2;border:1px solid #c9a54a;color:#f2d89a;padding:10px 14px;border-radius:12px;display:flex;gap:10px;align-items:center;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 6px 20px #000a;max-width:92vw';d.append(document.createTextNode('Neue Version verfügbar '));const btn=document.createElement('button');btn.textContent='Jetzt laden';btn.style.cssText='min-height:44px;padding:6px 12px;border-radius:9px;border:1px solid #c9a54a;background:#c9a54a;color:#1d1408;font-weight:700';btn.onclick=()=>window.vcReload();d.append(btn);document.documentElement.append(d)};
+// The registration may report 'activated' before WebKit has actually
+// released the old controller. Verify the build through the live client.
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const workerBuild=worker=>new Promise(resolve=>{
+ if(!worker||typeof MessageChannel==='undefined'){resolve(null);return}
+ const c=new MessageChannel();let done=false;const finish=value=>{if(done)return;done=true;clearTimeout(timer);c.port1.close();resolve(value)};
+ const timer=setTimeout(()=>finish(null),900);
+ c.port1.onmessage=e=>finish(e.data);try{worker.postMessage('VC_BUILD_QUERY',[c.port2])}catch(e){finish(null)}
+});
+async function updateWorker(build){
+ const sw=navigator.serviceWorker;if(!sw)return;
+ let r;try{r=await sw.getRegistration(location.href)}catch(e){if(!sw.controller)return}
+ if(!r&&!sw.controller)return; // ordinary non-controlled Safari tab
+ const expected=build?'vc-'+build:null;
+ if(expected&&await workerBuild(sw.controller)===expected)return;
+ // Do not block on update() while a large precache is still being installed.
+ // Reacquire the registration if WebKit invalidated the previous handle.
+ if(r)Promise.resolve().then(()=>r.update()).catch(async()=>{try{const current=await sw.getRegistration(location.href)||await sw.register('sw.js',{updateViaCache:'none'});await current.update()}catch(e){}});
+ else sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+ if(!expected)return; // same-build HTML signature fallback
+ const deadline=Date.now()+45000;
+ do{
+  if(navigator.onLine===false)throw Error('offline');
+  if(await workerBuild(sw.controller)===expected)return;
+  await delay(250);
+ }while(Date.now()<deadline);
+ throw Error('new service worker not controlling this page');
+}
+const canReload=()=>{if(typeof S!=='undefined'&&S&&(U.busy||U.saveConflict))throw Error('busy or conflict')};
+window.vcReload=async()=>{if(reloading)return;reloading=true;const btn=document.querySelector('#vcUpd button');if(btn){btn.disabled=true;btn.textContent='Update lädt…'}try{
+ if(navigator.onLine===false)throw Error('offline');canReload();
+ // The notified build may have been superseded while the app was suspended.
+ let build=targetBuild;try{const r=await fresh('version.json');if(r.ok){const j=await r.json();if(j.build)build=String(j.build)}}catch(e){}
+ await updateWorker(build);
+ // Save only now, immediately before navigating, so game actions during the
+ // potentially long installation are not lost. Never delete caches or saves.
+ canReload();
+ if(typeof S!=='undefined'&&S){
+  const deadline=Date.now()+15000;while(saving&&Date.now()<deadline){await delay(100);canReload()}
+  if(saving)throw Error('save still pending');
+  const key=lkey(U.slot||1);const previous=localStorage.getItem(key);save();clearTimeout(saveT);await flush();
+  if(saving||dirty||U.saveConflict||localStorage.getItem(key)===previous||!localStorage.getItem(key))throw Error('save not confirmed')
+ }
+ canReload();if(navigator.onLine===false)throw Error('offline');
  const u=new URL(location.href);u.searchParams.set('vc_reload',Date.now().toString());location.replace(u.href);
- }catch(e){reloading=false;if(btn){btn.disabled=false;btn.textContent='Erneut versuchen'}if(typeof toast==='function')toast('Update noch nicht geladen. Bitte Verbindung und Spielstand prüfen.')}};
+ }catch(e){reloading=false;if(btn){btn.disabled=false;btn.textContent='Erneut versuchen'}if(typeof toast==='function')toast('Update noch nicht geladen. Bitte Verbindung und Spielstand prüfen.');console.warn('Valcrest update retained current page:',String(e))}};
 window.vcCheck=async()=>{if(checking||reloading||document.hidden||document.readyState==='loading'||document.getElementById('vcUpd'))return;checking=true;try{capture();
- try{const v=await fresh('version.json');if(v.ok){const j=await v.json();if(j.build&&String(j.build)!==window.VC_BUILD){notify();return}}}catch(e){}
+ try{const v=await fresh('version.json');if(v.ok){const j=await v.json();if(j.build){const build=String(j.build);if(build!==window.VC_BUILD){notify(build);return}const controlled=navigator.serviceWorker?.controller;if(controlled){const observed=await workerBuild(controlled);if(observed&&observed!=='vc-'+build){notify(build);return}}}}}catch(e){}
  if(Date.now()-lastHtmlCheck<300000&&lastHtmlCheck!==0)return;
  lastHtmlCheck=Date.now();
  try{const r=await fresh('index.html');if(!r.ok)return;const doc=new DOMParser().parseFromString(await r.text(),'text/html');if(!doc.querySelector('script')||!doc.title||doc.title!==document.title)return;if(initialSignature!==null&&signature(doc)!==initialSignature)notify()}catch(e){lastHtmlCheck=0}
@@ -1395,23 +1435,23 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
  .folio-reader[data-folio-layout]>[data-book-test-status] button{min-height:32px;font-size:12px;padding:4px 9px}
  .folio-reader[data-folio-layout]>[data-book-test-status] span{font-size:10px;line-height:1.15;max-width:42ch}
  .folio-turn-leaf{
-  position:absolute;inset:0 50% 0 0;z-index:3;pointer-events:none;transform-style:preserve-3d;
+  position:absolute;top:var(--folio-turn-top);width:var(--folio-turn-width);height:var(--folio-turn-height);z-index:3;pointer-events:none;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
   animation-duration:.46s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.36,.1,.25,1);
  }
  .folio-turn-face{
   position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  background:linear-gradient(90deg,#c59b63,#f3e0b7 9%,#f1dfb8 83%,#af8654);box-shadow:0 0 12px #5e391f77;
-  clip-path:inset(5% 0 9% 0 round 2%);
+  background:transparent url("assets/ui_v2/books/folio-turn.webp") center/contain no-repeat;
+  filter:drop-shadow(0 3px 5px #5e391f77);
  }
  .folio-turn-reverse{transform:rotateY(180deg)}
- .folio-turn-leaf[data-side="right"]{inset:0 0 0 50%;transform-origin:left center;animation-name:folio-forward}
- .folio-turn-leaf[data-side="left"]{transform-origin:right center;animation-name:folio-back}
- .folio-turn-leaf[data-side="single"]{inset:0;transform-origin:right center;animation-name:folio-single-forward}
+ .folio-turn-leaf[data-side="right"]{left:50%;transform-origin:left center;animation-name:folio-forward}
+ .folio-turn-leaf[data-side="left"]{right:50%;transform-origin:right center;animation-name:folio-back}
+ .folio-turn-leaf[data-side="single"]{right:0;transform-origin:right center;animation-name:folio-single-forward}
  .folio-turn-leaf[data-side="single"][data-direction="back"]{animation-name:folio-back}
- .folio-turn-face>.folio-field{left:calc(var(--folio-left)*2);width:calc(var(--folio-width)*2)}
+ /* Keep the same measured text box on the narrower moving parchment. */
+ .folio-turn-face>.folio-field{left:var(--folio-turn-left-text);width:var(--folio-turn-text-width);top:var(--folio-turn-text-top);height:var(--folio-turn-text-height)}
  .folio-turn-leaf[data-side="right"] .folio-turn-front>.folio-field,
- .folio-turn-leaf[data-side="left"] .folio-turn-reverse>.folio-field{left:calc((var(--folio-right) - 50%)*2)}
- .folio-turn-leaf[data-side="single"] .folio-turn-front>.folio-field{left:var(--folio-left);width:var(--folio-width)}
+ .folio-turn-leaf[data-side="left"] .folio-turn-reverse>.folio-field{left:var(--folio-turn-right-text)}
  @keyframes folio-forward{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
  @keyframes folio-back{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
  /* Incoming right-hand leaf lands on the visible LEFT of the spine. */

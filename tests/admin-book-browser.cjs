@@ -4,8 +4,8 @@ const fs=require('node:fs');
 const crypto=require('node:crypto');
 const assetDir='assets/ui_v2/books/';
 const assetRows=fs.readFileSync(assetDir+'SHA256SUMS.txt','utf8').trim().split('\n').map(l=>l.trim().split(/\s+/));
-A.equal(assetRows.length,17);
-for(const [hash,name] of assetRows){A.match(name,/^folio-(?:parchment|0[1-9]|1[0-6])\.webp$/);A.equal(crypto.createHash('sha256').update(fs.readFileSync(assetDir+name)).digest('hex'),hash,name)}
+A.equal(assetRows.length,18);
+for(const [hash,name] of assetRows){A.match(name,/^folio-(?:parchment|turn|0[1-9]|1[0-6])\.webp$/);A.equal(crypto.createHash('sha256').update(fs.readFileSync(assetDir+name)).digest('hex'),hash,name)}
 const {chromium,webkit,devices}=require('playwright');
 const source=JSON.parse(fs.readFileSync('data/books/liber-duodecim/manifest.json','utf8'));
 const texts=source.chapters.map(c=>fs.readFileSync('data/books/liber-duodecim/'+c.path,'utf8'));
@@ -74,12 +74,14 @@ async function play(page,profile){
   return results;
  });
  A.equal(skins.length,17);
- A.deepEqual(skins.map(s=>s.path).sort(),assetRows.map(([,name])=>assetDir+name).sort());
+ A.deepEqual(skins.map(s=>s.path).sort(),assetRows.filter(([,name])=>name!=='folio-turn.webp').map(([,name])=>assetDir+name).sort());
  for(const s of skins){
   A.equal(s.w,s.id==='parchment'?1774:1536,s.id+' width');A.equal(s.h,s.id==='parchment'?887:1024,s.id+' height');
   A.equal(s.w/s.h,s.aspect,s.id+' aspect');A.ok(s.safe,s.id+' text fields');
  }
- console.log('PASS 17 full-resolution folio assets, exact checksums, image decode and safe field bounds');
+ const texture=await page.evaluate(async()=>{const img=new Image();img.src='assets/ui_v2/books/folio-turn.webp';await img.decode();return [img.naturalWidth,img.naturalHeight]});
+ A.deepEqual(texture,[1086,1448]);
+ console.log('PASS 18 full-resolution folio assets (17 skins and turning texture), exact checksums, image decode and safe field bounds');
  const tag=page.viewportSize().width+'x'+page.viewportSize().height;
  fs.mkdirSync('book-visuals',{recursive:true});
  await stage.screenshot({path:'book-visuals/'+tag+'-cover.png'});
@@ -105,11 +107,17 @@ async function play(page,profile){
    return {side:el.dataset.side,direction:el.dataset.direction,mode:stage.dataset.mode,
     hinge:el.offsetLeft+parseFloat(style.transformOrigin),stageWidth:stage.clientWidth,
     name:style.animationName,from:frames[0]?.transform,to:frames.at(-1)?.transform,
-    faces:el.querySelectorAll('.folio-turn-face').length};
+    faces:el.querySelectorAll('.folio-turn-face').length,
+    width:el.offsetWidth,height:el.offsetHeight,textFits:[...el.querySelectorAll('.folio-turn-face>.folio-field:not([hidden])')].every(f=>f.offsetLeft>=0&&f.offsetTop>=0&&f.offsetLeft+f.offsetWidth<=el.offsetWidth+1&&f.offsetTop+f.offsetHeight<=el.offsetHeight+1),
+    textures:[...el.querySelectorAll('.folio-turn-face')].map(f=>getComputedStyle(f).backgroundImage)};
   });
   const expectedHinge=g.mode==='single'?g.stageWidth:g.stageWidth/2;
   A.ok(Math.abs(g.hinge-expectedHinge)<=2,'animation is anchored to the book spine');
   A.equal(g.direction,forward?'forward':'back');
+  A.equal(g.faces,2);A.ok(g.textFits,'moving text remains inside the narrower leaf');
+  A.ok(Math.abs(g.width/(g.mode==='single'?g.stageWidth:g.stageWidth/2)-.85)<.012,'turning leaf is 15% narrower');
+  A.ok(Math.abs(g.width/g.height-.75)<.012,'native parchment aspect ratio');
+  A.ok(g.textures.every(s=>s.includes('folio-turn.webp')),'actual texture on both faces');
   if(g.mode==='single'&&forward){
    A.equal(g.name,'folio-single-forward');A.match(g.from,/180deg/);A.match(g.to,/0(?:deg)?\)/);A.equal(g.side,'single');
   }else if(forward){
@@ -194,7 +202,7 @@ async function play(page,profile){
      await q.evaluate(async()=>{await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready});
      await q.waitForFunction(()=>!!navigator.serviceWorker.controller);
      await seed(q,'admin_dev');
-     const expected=['assets/ui_v2/books/folio-parchment.webp','integration/squire/book-catalog.mjs','data/books/liber-duodecim/manifest.json',...source.chapters.map(x=>'data/books/liber-duodecim/'+x.path)];
+     const expected=['assets/ui_v2/books/folio-parchment.webp','assets/ui_v2/books/folio-turn.webp','integration/squire/book-catalog.mjs','data/books/liber-duodecim/manifest.json',...source.chapters.map(x=>'data/books/liber-duodecim/'+x.path)];
      A.equal(await q.evaluate(async list=>(await Promise.all(list.map(p=>caches.match(new URL(p,document.baseURI))))).every(Boolean),expected),true);
      await c.setOffline(true);
      await q.locator(entry).first().click();await q.locator('[data-folio-reader][data-folio-ready="1"]').waitFor({timeout:45000});
