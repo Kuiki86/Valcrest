@@ -33,6 +33,43 @@ async function open(page){
  return panel;
 }
 
+// Normal player navigation offers a DM request, never a teleport or grant.
+// Settle the fixture's normal save before measuring the untouched state.
+// In WebKit, continue/migrate may still have the debounced flush queued.
+// Do not omit savedAt, revision, or storage from either comparison.
+async function workshopVisitSnapshot(page){
+ return page.evaluate(()=>({state:structuredClone(S),stored:localStorage.getItem(lkey(U.slot)),dirty,saving}));
+}
+async function verifyWorkshopVisit(page){
+ const visit='details.offers [data-a="spellcraftWorkshopVisit"]';
+ await page.evaluate(async()=>{
+  closeModal();S.scene={loc:S.loc,ort:'Akademiehof'};S.present=[];
+  window.__vcVisitCalls=[];window.__vcVisitDm=dm;dm=a=>window.__vcVisitCalls.push(structuredClone(a));render();save();await flush();
+ });
+ await page.waitForFunction(()=>!dirty&&!saving);
+ const outside=await workshopVisitSnapshot(page);A.equal(outside.dirty,false);A.equal(outside.saving,false);
+ A.deepEqual(JSON.parse(outside.stored).scene,outside.state.scene);A.equal(JSON.parse(outside.stored).savedAt,outside.state.savedAt);
+ A.equal(await page.locator(entry).count(),0);
+ await page.locator(visit).getByText('Werkstatt aufsuchen',{exact:true}).click();
+ A.deepEqual(await page.evaluate(()=>window.__vcVisitCalls),[{kind:'free',text:'Ich suche Werkstätten der Magierakademie auf und frage nach einem verfügbaren Lehrmeister.',say:'Ich suche Werkstätten der Magierakademie auf und frage nach einem verfügbaren Lehrmeister.'}]);
+ A.deepEqual(await workshopVisitSnapshot(page),outside,'visit request cannot mutate state or storage');
+ // Simulate the resulting narrative scene (not a live external AI call).
+ await page.evaluate(async()=>{S.scene={loc:S.loc,ort:spellcraftWorkshopName(S.loc)};render();save();await flush()});
+ await page.waitForFunction(()=>!dirty&&!saving);
+ A.equal(await page.locator(entry).count(),0);
+ const inside=await workshopVisitSnapshot(page);A.equal(inside.dirty,false);A.equal(inside.saving,false);
+ A.deepEqual(JSON.parse(inside.stored).scene,inside.state.scene);A.equal(JSON.parse(inside.stored).savedAt,inside.state.savedAt);
+ await page.locator(visit).getByText('Nach einem Lehrmeister fragen',{exact:true}).click();
+ A.match(await page.evaluate(()=>window.__vcVisitCalls[1]?.say),/Ich frage hier nach einem verfügbaren Lehrmeister/);
+ A.deepEqual(await workshopVisitSnapshot(page),inside,'mentor request cannot mutate state or storage');
+ await page.evaluate(async()=>{
+  dm=window.__vcVisitDm;delete window.__vcVisitDm;delete window.__vcVisitCalls;
+  S.present=[SUBJ.bann[1]];render();save();await flush();
+ });
+ await page.waitForFunction(()=>!dirty&&!saving);
+ A.equal(await page.locator(visit).count(),0);A.equal(await page.locator(entry).count(),1);
+}
+
 // P1b: exercise free level-one lessons in every discipline and continue
 // Electrica through its third scalar reference trial. Each workshop scene
 // with its approved existing mentor is a test fixture, NOT evidence of a
@@ -46,16 +83,16 @@ async function nativeProgress(page,taskId){
   discovery:S.discovery??null,award:S.spellcraft?.workshop?.research?.awards?.[id]??null,
   attempts:Object.values(S.spellcraft?.workshop?.attempts??{}).filter(x=>x.taskId===id).map(x=>structuredClone(x))}),taskId);
 }
-async function verifyDisciplineEntrances(page){
+async function verifyDisciplineEntrances(page,extra=null){
  // Complete the level-one free-study paths; ALC-004 is a paid practical
  // checkpoint and is intentionally deferred to a separate reservation test.
  const range=(mentor,prefix,start,end)=>Array.from({length:end-start+1},(_,i)=>[mentor,prefix+'-'+String(start+i).padStart(3,'0')]);
- const sequence=[...range('bann','ARC',2,4),...range('bann','MEC',1,3),
+ const sequence=extra??[...range('bann','ARC',2,4),...range('bann','MEC',1,3),
   ...range('bann','MAT',1,3),...range('bann','ALC',1,3),...range('bann','THE',1,2),
   ...range('elementar','ELE',1,6),...range('geist','OPT',1,3),...range('natur','VIT',1,3)];
- A.equal(sequence.length,26);
- const expected=new Set(['ARC-001']);let lastMentor=null;
  const allAwards=()=>page.evaluate(()=>structuredClone(S.spellcraft?.workshop?.research?.awards??{}));
+ const expected=new Set(Object.keys(await allAwards()));const initialCount=expected.size;let lastMentor=null;
+ A.equal(new Set(sequence.map(x=>x[1])).size,sequence.length);
  for(const [mentor,id] of sequence){
   if(mentor!==lastMentor){
    // Test fixture: the author-approved lead/deputy is already present in
@@ -125,10 +162,10 @@ async function verifyDisciplineEntrances(page){
   A.deepEqual(Object.keys(await allAwards()).sort(),[...expected].sort(),'one canonical award per solved task');
   console.log('PASS native discipline '+id+' / '+attempt.trial+' / '+done.award.xpHundredths/100+' research XP');
  }
- const awards=await allAwards();A.equal(Object.keys(awards).length,27);
+ const awards=await allAwards();A.equal(Object.keys(awards).length,initialCount+sequence.length);
  await page.reload();await resume(page);
- A.deepEqual(await allAwards(),awards,'all 27 real completions survive reload');
- console.log('PASS all eight native discipline entrances + all three scalar trials, 27 completed tasks, no synthetic grants');
+ A.deepEqual(await allAwards(),awards,'all real completions survive reload');
+ console.log('PASS native research progression: '+Object.keys(awards).length+' completed tasks, no synthetic grants');
 }
 
 // P1c: actual first paid lesson; inventory fixture only, no research grants.
@@ -160,7 +197,7 @@ async function verifyPaidAlchemy(page){
   A.equal(await lab.evaluate(()=>p.seed),a.seed);
   const values=await lab.evaluate(({controls,correct})=>{
    const good=M.solve(p)[0];let chosen=good;
-   if(!correct){chosen=null;for(const c of controls)for(const v of c.values){const candidate={...good,[c.key]:v},r=M.check(p,candidate);if(!chosen&&r.valid!==false&&!r.ok)chosen=candidate;}}
+   if(!correct){chosen=null;const model=modelFor(p.taskId);const candidates=model.candidates(p);chosen=candidates.find(candidate=>{const r=M.check(p,candidate);return r.valid!==false&&!r.ok;})??null;}
    return chosen&&controls.map(c=>String(chosen[c.key]));
   },{controls:a.structured.controls,correct});
   A.ok(values);A.equal(await frame.locator('#controls select').count(),values.length);
@@ -195,8 +232,147 @@ async function verifyPaidAlchemy(page){
  console.log('PASS paid ALC-004: actual UI, reservation, reload, failure, fresh attempt, success, next lesson');
 }
 
+// Audit every approved recipe against actual native material and acquisition
+// registries. No inventory injection or production changes in this audit.
+async function verifyResearchMaterials(page){
+ const recipes=require('../integration/spellcraft/ports/approved-practical-recipes.json').recipes;
+ const keys=[...new Set(recipes.flatMap(r=>Object.keys(r.recipe.materials)))].sort();
+ const audit=await page.evaluate(keys=>keys.map(k=>({key:k,
+  registered:Object.hasOwn(MATS,k),name:MATS[k]??null,price:MATPRICE(k),
+  shops:Object.entries(DIST).filter(([,d])=>(SHOPMATS[d.shop]??[]).includes(k)).map(([id])=>id),
+  gather:Object.entries(GATHER).filter(([,pool])=>pool.includes(k)).map(([id])=>id)})),keys);
+ A.equal(recipes.length,37);
+ for(const row of audit){
+  A.ok(row.registered&&row.name,'unknown research material '+row.key);
+  A.ok(row.shops.length||row.gather.length,'no native acquisition route '+row.key);
+  if(row.shops.length)A.ok(Number.isFinite(row.price)&&row.price>0,'invalid material price '+row.key);
+ }
+ console.log('PASS research materials registry and acquisition routes: '+JSON.stringify(audit));
+}
+
+// Glass uses the normal native material-purchase UI in both agreed districts.
+async function verifyGlassPurchase(page){
+ const location=await page.evaluate(()=>({loc:S.loc,scene:structuredClone(S.scene),present:structuredClone(S.present),day:S.day}));
+ for(const district of ['hafen','messing']){
+  const before=await page.evaluate(async district=>{
+   closeModal();S.loc=district;S.scene={loc:district,ort:'Markt'};S.present=[];
+   if(restDay())S.day++;
+   // Ordinary-player coin fixture; the glass itself must be bought, not injected.
+   H().cu=Math.max(H().cu,1000);U.vcShopCat='mat';U.vcShopAffordable=false;U.vcShopSort='stock';
+   if(!vcTradeOpen())throw Error('glass trade fixture unavailable '+district);
+   // A real arrived district refreshes the UI revision. Without this, an
+   // identical purchase is intentionally treated as a stale double-click.
+   render();save();await flush();modal(shopModal());
+   return {cu:H().cu,glass:H().mats.glas??0,price:MATPRICE('glas'),base:MP.glas};
+  },district);
+  A.equal(before.base,35);A.ok(before.price>0);
+  await page.locator('#mbox [data-a="vcShopService"][data-kind="buyMat"][data-v="glas"]').click();
+  for(let n=2;n<=4;n++)await page.locator('#mbox [data-a="vcMatQty"][data-v="glas"][data-n="'+n+'"]').click();
+  await page.locator('#mbox [data-a="buyMat"][data-v="glas"][data-n="4"]').click();
+  await page.waitForFunction(()=>!saving&&!dirty);
+  A.deepEqual(await page.evaluate(()=>({cu:H().cu,glass:H().mats.glas??0})),{cu:before.cu-4*before.price,glass:before.glass+4},district+' native purchase');
+ }
+ await page.evaluate(async x=>{closeModal();S.loc=x.loc;S.scene=x.scene;S.present=x.present;S.day=x.day;render();save();await flush()},location);
+ console.log('PASS glass acquisition in native harbour and Hextech shops');
+}
+
+// P1e: paid level-two checkpoints. Exact approved recipes and policies,
+// ordinary non-admin inventory fixture, original UI, no seeded progress.
+async function verifyPaidLevelTwo(page){
+ const rules=require('../integration/spellcraft/ports/research-rules.js');
+ const rows=[['elementar','ELE-007'],['geist','OPT-007'],['bann','ALC-006'],['bann','ALC-007'],['bann','ALC-008'],['bann','MAT-005'],['bann','MAT-006']];
+ // MAT-006 now uses the author's approved four-glass recipe.
+ for(const [mentor,id] of rows){
+  const q=rules.practicalRequirement(id),recipe=q.recipe,selector='[data-research-task="'+id+'"][data-research-mode="study"]';
+  await page.evaluate(async({mentor,recipe})=>{closeModal();S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[SUBJ[mentor][1]];
+   for(const [k,n] of Object.entries(recipe.materials)){if(!Object.hasOwn(MATS,k))throw Error('unknown fixture material '+k);if(k==='glas'){if((H().mats[k]??0)<2*n)throw Error('glass must be acquired in the shops')}else H().mats[k]=Math.max(H().mats[k]??0,2*n)}
+   // Use a legally higher-level ordinary test hero for paid benches; the
+   // level-one rogue has only three mana. No research awards are seeded.
+   if(maxMana()<recipe.mana)H().level+=recipe.mana-maxMana();
+   H().mana=maxMana();if(H().mana<recipe.mana)throw Error('insufficient fixture mana for one attempt');
+   render();save();await flush()}, {mentor,recipe});
+  await page.waitForFunction(()=>!saving&&!dirty);
+  const before=await nativeProgress(page,id);A.equal(before.award,null);A.equal(before.attempts.length,0);
+  const frame=page.frameLocator('#vc-native-research-workshop iframe');
+  let panel=await open(page);
+  async function launch(){
+   const row=panel.locator(selector);await row.waitFor({timeout:30000});
+   const quote=await row.textContent();A.ok(quote.includes(recipe.mana+' Mana'));A.ok(quote.includes('Verlust bei Fehlschlag: '+q.failurePercent+' %'));
+   A.ok(quote.includes(q.minutes+' Minuten Spielzeit'));A.ok(quote.includes('Basis-Forschungs-XP beim ersten Erfolg: '+q.baseXP));
+   const prior=await nativeProgress(page,id);
+   // Feed historical all-pass seed 3 through the actual allocation rule.
+   // It must be replaced before saving or charging, not by the test solver.
+   if(id==='ALC-007')await page.evaluate(()=>{
+    const original=crypto.getRandomValues;
+    crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){crypto.getRandomValues=original;a[0]=3;return a;}return original.call(this,a);};
+   });
+   const clock=await page.evaluate(()=>({carry:S.manaAcc??0,max:maxMana()}));
+   await row.getByRole('button',{name:'Aufgabe öffnen',exact:true}).click();
+   await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
+   await page.waitForFunction(()=>!saving&&!dirty);
+   const started=await nativeProgress(page,id),a=started.attempts.find(t=>t.status==='open');A.ok(a);
+   A.equal(started.minutes,prior.minutes+q.minutes);
+   const afterCost=prior.mana-recipe.mana;
+   A.equal(started.mana,afterCost<clock.max?Math.min(clock.max,afterCost+Math.floor(clock.carry+q.minutes*clock.max/720)):afterCost);
+   if(id==='ALC-007')A.equal(a.seed,4,'native allocation rejects all-pass crystallization seed');
+   const expected=structuredClone(prior.mats);for(const [k,n] of Object.entries(recipe.materials))expected[k]-=n;
+   A.deepEqual(started.mats,expected);A.equal(a.resourceReservation.status,'reserved');A.deepEqual(a.resourceReservation.recipe,recipe);
+   return {a,started};
+  }
+  async function answer(a,correct){
+   const lab=page.frames().find(f=>f.url().includes('/integration/arcane-research/core/index.html'));A.ok(lab);
+   await lab.waitForFunction(id=>typeof p!=='undefined'&&p.taskId===id,id);A.equal(await lab.evaluate(()=>p.seed),a.seed);
+   const values=await lab.evaluate(({controls,correct})=>{
+    const good=M.solve(p)[0];let chosen=good;
+    if(!correct){
+     const model=modelFor(p.taskId);
+     chosen=model.candidates(p).find(candidate=>{const r=M.check(p,candidate);return r.valid!==false&&!r.ok;})??null;
+    }
+    return chosen&&controls.flatMap(c=>c.kind==='sequence'?chosen[c.key]:[chosen[c.key]]).map(String);
+   },{controls:a.structured.controls,correct});
+   A.ok(values,'legal answer '+id);A.equal(await frame.locator('#controls select').count(),values.length);
+   for(let i=0;i<values.length;i++)await frame.locator('#controls select').nth(i).selectOption(values[i]);
+   await frame.locator('#submit').click();
+   await frame.locator('#notice').filter({hasText:correct?'Forschungsprüfung bestätigt.':'Prüfung nicht bestanden.'}).waitFor({timeout:30000});
+   await page.waitForFunction(()=>!saving&&!dirty);
+  }
+  const first=await launch();
+  await page.reload();await resume(page);A.deepEqual(await nativeProgress(page,id),first.started);
+  panel=await open(page);await panel.locator(selector).getByRole('button',{name:'Versuch fortsetzen',exact:true}).click();
+  await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
+  A.deepEqual(await nativeProgress(page,id),first.started,'resume neutral');
+  await answer(first.a,false);
+  const failed=await nativeProgress(page,id),settled=failed.attempts.find(a=>a.attemptId===first.a.attemptId);
+  const loss=rules.splitResearchResources(q.type,recipe,'failure');
+  A.equal(failed.award,null);A.equal(failed.minutes,first.started.minutes);A.equal(failed.mana,first.started.mana);
+  A.equal(settled.resourceReservation.status,'settled');A.deepEqual(settled.resourceReservation.settlement,loss);
+  const afterFailure=structuredClone(first.started.mats);for(const [k,n] of Object.entries(loss.released.materials))afterFailure[k]+=n;
+  A.deepEqual(failed.mats,afterFailure);A.equal(failed.attempts.filter(a=>a.status==='open').length,0);
+  await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
+  // Restore mana between separate paid attempts using a fixture, not an engine rule.
+  if(recipe.mana){await page.evaluate(async()=>{closeModal();H().mana=maxMana();render();save();await flush()});await page.waitForFunction(()=>!saving&&!dirty);panel=await open(page);}
+  const second=await launch();A.notEqual(first.a.attemptId,second.a.attemptId);
+  await answer(second.a,true);
+  const done=await nativeProgress(page,id),completed=done.attempts.find(a=>a.attemptId===second.a.attemptId);
+  A.equal(completed.status,'completed');A.deepEqual(completed.resourceReservation.settlement,rules.splitResearchResources(q.type,recipe,'success'));
+  A.equal(done.award.xpHundredths,q.baseXP*120);A.equal(done.minutes,before.minutes+2*q.minutes);
+  A.deepEqual(done.mats,second.started.mats);A.equal(done.mana,second.started.mana);
+  for(const k of ['heroXP','level','cores','coreXp','personal','spells','discovery'])A.deepEqual(done[k],before[k],k);
+  await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
+  const nextId=id.slice(0,4)+String(Number(id.slice(4))+1).padStart(3,'0');
+  await panel.locator('[data-research-task="'+nextId+'"][data-research-mode="study"]').waitFor({timeout:30000});A.equal(await panel.locator(selector).count(),0);
+  await page.reload();await resume(page);A.deepEqual(await nativeProgress(page,id),done);
+  console.log('PASS paid native '+id+' / '+q.type+' / failure '+q.failurePercent+'% / success / persisted');
+ }
+ // Free Electrica continuation after the paid power-supply test.
+ await verifyDisciplineEntrances(page,[['elementar','ELE-008']]);
+}
+
 (async()=>{
- for(const [engine,profile,viewport] of [[chromium,{}, {width:1280,height:900}],[webkit,devices['iPad Pro 11'],{width:834,height:1194}],[webkit,devices['iPad Pro 11'],{width:1194,height:834}]]){
+ const profiles=[['desktop',chromium,{}, {width:1280,height:900}],['ipad-portrait',webkit,devices['iPad Pro 11'],{width:834,height:1194}],['ipad-landscape',webkit,devices['iPad Pro 11'],{width:1194,height:834}]];
+ const selected=profiles.filter(([key])=>!process.env.RESEARCH_PROFILE||key===process.env.RESEARCH_PROFILE);
+ A.ok(selected.length,'unknown browser test profile');
+ for(const [,engine,profile,viewport] of selected){
   const b=await engine.launch({headless:true});
   try{
    const ctx=await b.newContext({...profile,viewport,serviceWorkers:'block'});
@@ -205,9 +381,29 @@ async function verifyPaidAlchemy(page){
    page.on('pageerror',e=>errors.push(String(e)));
    page.on('response',r=>{if(r.status()>=400&&/\/(?:integration\/|data\/spellcraft-workshop-runtime)/.test(r.url()))failed.push(r.status()+' '+r.url())});
    page.on('console',m=>{if(/Forschungswerkstatt:/.test(m.text()))console.error(m.text())});
+   // The earlier live release schedules a background PWA signature probe.
+   // Finish that real same-origin request before navigating away, so WebKit
+   // cannot cancel the fetch mid-read. Keep all page-error assertions.
+   // Observe the actual legacy update check promise, rather than global
+   // networkidle (unrelated page resources can keep Chromium busy).
+   // This wraps completion only; original fetches, errors and UI are intact.
+   await page.addInitScript(()=>{
+    if(location.pathname!=='/legacy/index.html')return;
+    const observed={inFlight:0,completed:0};window.__vcLegacyCheck=observed;let wrapped;
+    Object.defineProperty(window,'vcCheck',{configurable:true,get:()=>wrapped,set:fn=>{
+     wrapped=function(...args){
+      observed.inFlight++;
+      return Promise.resolve(fn.apply(this,args)).finally(()=>{observed.inFlight--;observed.completed++});
+     };
+    }});
+   });
+   const legacyProbe=page.waitForResponse(r=>{const u=new URL(r.url());return u.pathname==='/legacy/index.html'&&u.searchParams.has('vc_update');},{timeout:20000});
    await ready(page,root+'legacy/index.html');await seed(page);
+   const probe=await legacyProbe;A.ok(probe.ok(),'legacy signature probe');A.equal(await probe.finished(),null);
+   await page.waitForFunction(()=>window.__vcLegacyCheck?.completed>0&&window.__vcLegacyCheck.inFlight===0,{},{timeout:20000});
    await ready(page,root+'index.html');await resume(page);
    await page.waitForFunction(()=>S.loc==='arkanum'&&S.scene?.ort==='Zauberwerkstatt');
+   await verifyWorkshopVisit(page);
    const before=await state(page);
    A.equal(before.discovery,null);A.equal(before.award,null);A.equal(before.attempts.length,0);
    A.equal(await page.locator(entry).count(),1);
@@ -291,11 +487,17 @@ async function verifyPaidAlchemy(page){
    A.equal(await next.locator(card).count(),0);
    await page.evaluate(()=>{closeModal();S.present=[];render()});
    A.equal(await page.locator(entry).count(),0,'no mentor, no free-study access');
+   await verifyResearchMaterials(page);
+   await verifyGlassPurchase(page);
    await verifyDisciplineEntrances(page);
    await verifyPaidAlchemy(page);
+   // Stop at the next paid checkpoint in each discipline; no prerequisite bypass.
+   await verifyDisciplineEntrances(page,[["bann","ARC-005"],["bann","ARC-006"],["bann","ARC-007"],["bann","ARC-008"],["bann","MEC-004"],["bann","MEC-005"],["bann","MEC-006"],["bann","MEC-007"],["bann","MAT-004"],["bann","ALC-005"],["bann","THE-003"],["bann","THE-004"],["bann","THE-005"],["geist","OPT-004"],["geist","OPT-005"],["geist","OPT-006"],["natur","VIT-004"],["natur","VIT-005"],["natur","VIT-006"],["natur","VIT-007"]]);
+   await verifyPaidLevelTwo(page);
    A.deepEqual(errors,[]);A.deepEqual(failed,[]);
    console.log('PASS published native story free study: '+engine.name()+' '+viewport.width+'x'+viewport.height+'; time '+minutes+' minutes, research XP '+done.award.xpHundredths/100+'; resume, help, completed and saved');
    await ctx.close();
   }finally{await b.close()}
  }
 })().catch(e=>{console.error(e);process.exitCode=1});
+

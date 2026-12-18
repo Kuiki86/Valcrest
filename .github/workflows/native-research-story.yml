@@ -16,7 +16,13 @@ permissions:
 jobs:
   story:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, ipad-portrait, ipad-landscape]
+    env:
+      RESEARCH_PROFILE: ${{ matrix.profile }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,8 +58,10 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           node tests/native-research-story-browser.cjs
-          node tests/admin-research-models.cjs
-          node tests/admin-research-browser.cjs
+          if [[ "$RESEARCH_PROFILE" == desktop ]]; then
+            node tests/admin-research-models.cjs
+            node tests/admin-research-browser.cjs
+          fi
 
   minigames:
     runs-on: ubuntu-24.04
@@ -75,3 +83,21 @@ jobs:
           set -euo pipefail
           export ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)"
           FULL_LAB_MATRIX=1 python3 integration/spellcraft/ports/hosted-arcane-browser.contract.py
+
+
+  progression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: All 123 native ordinary-study steps and all 37 paid recipes
+        run: |
+          set -euo pipefail
+          export ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)"
+          node --test integration/spellcraft/ports/native-research-progression.contract.mjs

@@ -17,7 +17,7 @@ function projectCatalog(installation,structuredTrials){
   Array.isArray(installation.trials)&&installation.trials.length<=123,'RESEARCH_INSTALLATION');
  const installed=new Map(),structured=new Map();
  if(structuredTrials!==undefined){
-  ok(['list','descriptor','check','publicPrompt','promptTaskIds'].every(k=>typeof structuredTrials[k]==='function'),'STRUCTURED_RESEARCH_PORTS');
+  ok(['list','descriptor','selectNewSeed','check','publicPrompt','promptTaskIds'].every(k=>typeof structuredTrials[k]==='function'),'STRUCTURED_RESEARCH_PORTS');
   for(const t of structuredTrials.list())if(structuredTrials.promptTaskIds().includes(t.taskId)){
    const r=require('./research-rules');
    if(t.executionMode==='practical'){
@@ -74,10 +74,14 @@ function createResearchSource({readInstallation,allocateTrial,structuredTrials})
   ok(spec?.verified===true&&spec.taskId===t.id&&spec.trial===t.trial&&spec.researchCatalogRevision===x.revision&&
    int(spec.seed,0,4294967295)&&(t.trial===structuredKind?!Object.hasOwn(spec,'stage'):int(spec.stage,0,2)),'DESIGN_TRIAL_ALLOCATION');
   if(t.trial===structuredKind){
-   const descriptor=structuredTrials.descriptor(binding,spec.seed);
+   // Only newly allocated trials pass this selection; saved attempts
+   // are rechecked directly with their unchanged persisted seeds.
+   const seed=structuredTrials.selectNewSeed(t.id,spec.seed);
+   ok(int(seed,0,4294967295),'DESIGN_TRIAL_VARIATION');
+   const descriptor=structuredTrials.descriptor(binding,seed);
    ok(descriptor.modelRevision===t.modelRevision&&descriptor.sourceCommit===t.sourceCommit,'DESIGN_TRIAL_ALLOCATION');
    structuredTrials.publicPrompt(descriptor,binding);
-   return c.freeze({taskId:t.id,verified:true,researchCatalogRevision:x.revision,trial:t.trial,seed:spec.seed,structured:descriptor});
+   return c.freeze({taskId:t.id,verified:true,researchCatalogRevision:x.revision,trial:t.trial,seed,structured:descriptor});
   }
   return c.freeze({taskId:t.id,verified:true,researchCatalogRevision:x.revision,trial:t.trial,stage:spec.stage,seed:spec.seed});
  }

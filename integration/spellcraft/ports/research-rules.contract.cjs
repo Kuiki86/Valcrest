@@ -55,3 +55,14 @@ test('policy is non-authorizing, invalid recipes and unknown outcomes fail close
  A.equal(r.createStructuredSimulationRules().quote('ARC-004').status,'structured-simulation-rule');
  A.equal(r.createStructuredSimulationRules().quote('ELE-016').status,'planned-unimplemented');
 });
+
+test('approved MAT-006 glass material: native shops, base price, exact reservation and failure refund',()=>{
+ const g=require('../../../tests/helpers/host.cjs').load(['MATS','MP','SHOPMATS']);
+ A.equal(g.MATS.glas,'Glas');A.equal(g.MP.glas,35);
+ A.ok(g.SHOPMATS.markt.includes('glas'));A.ok(g.SHOPMATS.hextech.includes('glas'));
+ const q=r.practicalRequirement('MAT-006');A.deepEqual(q.recipe,{mana:0,materials:{glas:4}});
+ A.deepEqual(r.splitResearchResources('materia',q.recipe,'failure').consumed,{mana:0,materials:{glas:1}});
+ A.deepEqual(r.splitResearchResources('materia',q.recipe,'failure').released,{mana:0,materials:{glas:3}});
+ // Earlier open attempts retain their saved escrow recipe, not the new quote.
+ A.deepEqual(r.splitResearchResources('materia',{mana:0,materials:{staub:4}},'failure').consumed,{mana:0,materials:{staub:1}});
+});
