@@ -118,3 +118,25 @@ Die Nutzerentscheidung zur freiwilligen 10-%-Discovery einschließlich extern un
 Die neuen Tests prüfen jeweils den bestehenden Solver und Evaluator, Seed-Reproduzierbarkeit, gültige falsche Antworten, Geometrie, Typregeln sowie Abweisung unzulässiger Pfade und unbekannter Aspekte. Die komplexen Typen behalten eigene Budget-/Verzweigungsregeln; generischer Generator und 64-Aspekte-Katalog bleiben unverändert. Die zwei Stabilisierungskandidaten (ARC-Dämpfung, ELE-Strombegrenzung unter festen Spannungsbedingungen) sind fachlich abzugleichen, kein neues Stabilitätsstat oder erfundener Rückkopplungsprozess. Die sechs gerichteten Kreislauf-Rotationen decken lediglich die zwei vorhandenen Dreierzyklen ab: thermischer Stoffzustand und das ARC-Beziehungsnetz (letzteres kein behaupteter materieller Zyklus). Fehlende fachliche Beziehungen nicht als Trick durch ein beliebiges Themenrätsel ersetzen.
 
 `host/nexus-themed-review.cjs` ist der gemeinsame Review-Dispatcher aller zehn Typen. Er generiert aus einem expliziten Host-Spec und überprüft Antworten durch Regeneration. Die separate Anzeigeprojektion hat eine eigene Review-Revision (der bisherige generische Check lehnt sie ab); interne `pairs` und der vertrauenswürdige Themenpfad werden nicht übertragen. Der native Host muss spätere freigegebene Specs aus der Aufgabenbindung selbst auflösen – nie aus Spieler-/DM-Anweisungen. Keine UI-, Save-, XP-, Grant- oder Netzwerkfreigabe. Die 203 konkreten Effekte und 858 vorgeschlagenen Aufgabenpositionen müssen noch einzeln fachlich zugeordnet und abgenommen werden.
+
+### Abdeckungsprüfung der 858 Aufgabenpositionen mit den thematischen Review-Adaptern
+
+Reproduzierbar: `node integration/arcane-research/core/host/nexus-themed-candidate-audit.cjs`. Für jede Position werden sämtliche strukturell passenden Spezifikationen ihres Typs/ihrer Stufe aus dem bestehenden Katalog gesucht. **Alle** Aspekte der Spezifikation, einschließlich Raute und Nebenziel, müssen zu einem der Fachpräfixe der vorgeschlagenen Lehr-IDs gehören. Ein Kandidat muss für drei feste Seeds durch den tatsächlichen Review-Dispatcher und Solver gehen und eine zulässige falsche Antwort haben. Höchstens 32 Kandidaten werden pro identischem Prüfungskontext getestet; keine neue Beziehung, keine Umdeutung eines generischen Seeds.
+
+| Typ | Positionen | Technisch qualifizierter Kandidat im vorgesehenen Fachbereich | Kein struktureller Kandidat |
+|---|---:|---:|---:|
+| Wissenspfad | 153 | 137 | 16 |
+| Wissensnetz | 175 | 34 | 141 |
+| Aspektvervollständigung | 148 | 148 | 0 |
+| Stabilisierung | 49 | 42 | 7 |
+| Aspektbudget | 115 | 57 | 58 |
+| Fehlerdiagnose | 73 | 73 | 0 |
+| Kausalkette | 40 | 40 | 0 |
+| Kreislauf | 9 | 8 | 1 |
+| Runenkonstruktion | 22 | 22 | 0 |
+| Meisterkonstruktion | 74 | 0 | 74 |
+| Gesamt | 858 | 561 | 297 |
+
+364 eigenständige Typ-/Stufen-/Fachmengenkontexte; 146 Profile mit mindestens einer offenen Position. Noch keine ungeprüfte Kernzuordnung: 561 bedeutet, dass es einen technisch geeigneten fachbereichsbezogenen Kandidaten gibt, nicht dass das konkrete Zauberlernziel bereits abgenommen ist. 297 bedeutet keine Struktur unter den **strikten aktuellen Reviewbedingungen** (nicht: grundsätzlich unmöglich). Von diesen liegen 223 auf Stufe 4/5, insbesondere bei den strengeren Netzwerkanforderungen. Keine stillschweigende Relaxierung dieser Anforderungen, keine unpassende Lehre und keine willkürliche Herabstufung. Die Ausgabe nennt alle Positionen und Kandidaten-Specs für die anschließende individuelle Fachprüfung; generierte Audit-Ausgabe muss nicht versioniert werden.
+
+Bei einem fachlich ungeeigneten Typ muss eine alternative Aufgabe echten Inhalt und vergleichbaren Aufwand bieten; ein bloßer nominaler Stufenwechsel zu einem einstufigen Minirätsel wäre keine gleichwertige Meisterprüfung. Die konkrete Fallback-Entscheidung wird mit dem Nutzer abgestimmt.
