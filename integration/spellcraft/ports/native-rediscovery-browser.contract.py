@@ -83,9 +83,26 @@ try:
         page.evaluate("async()=>{save();await flush();}")
         page.reload(wait_until='domcontentloaded');continue_slot()
         assert page.evaluate("n=>S.spells.some(sp=>sp.name===n)&&Object.keys(S.spellcraft.rediscoveries).length===1",fixture['name'])
+        # Actual player can revise via Liber Inventorum, not a private host
+        # invocation. Revoke precisely the experimental spell and persist.
+        page.evaluate("()=>{U.view='spells';render();}")
+        page.get_by_role('button',name='Liber Inventorum',exact=True).click()
+        panel=page.locator('#vc-discovery-panel')
+        panel.get_by_role('button',name='Glutfunke · ',exact=False).first.click()
+        panel.get_by_text('Entdeckung überarbeiten',exact=True).click()
+        panel.get_by_label('Neue Wirkungsidee').fill('Eine überarbeitete Sphärenidee.')
+        panel.get_by_role('button',name='Überarbeitung verbindlich speichern').click()
+        page.wait_for_function("S.discovery.records[0].stage==='candidate'&&Object.keys(S.spellcraft.rediscoveries??{}).length===0")
+        assert page.evaluate("()=>S.discovery.records[0].draft.intent")== 'Eine überarbeitete Sphärenidee.'
+        assert not page.evaluate("n=>S.spells.some(sp=>sp.name===n)",fixture['name'])
+        assert page.evaluate("()=>S.hero.cores.includes('funke')")
+        page.evaluate("async()=>{save();await flush();}")
+        page.reload(wait_until='domcontentloaded');continue_slot()
+        assert page.evaluate("()=>S.discovery.records[0].stage==='candidate'&&Object.keys(S.spellcraft.rediscoveries??{}).length===0")
         assert not errors,errors
         context.close();browser.close()
         print('PASS rediscovery in game: Liber Inventorum, experimental spell in the spellbook, reload ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)
+

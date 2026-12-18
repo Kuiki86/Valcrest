@@ -33,8 +33,15 @@ export async function nativeUiCases(mount,A){
  await byButton(root,'Aufgabe öffnen').click();A.equal(opened[0].assignmentId,'A1');A.equal(opened[0].expectedRunId,'R1');A.equal(opened[0].requestId,'req-2');
  fail=true;await byButton(root,'Einordnen').click();
  A.equal(commands.length,2);A.ok(root.textContent.includes('Kein automatischer Wiederholungsversuch'));
+ fail=false;data.records[0].actions=['revise'];data.records[0].schoolId='arc';await panel.refresh();
+ const edit=find(root,n=>n.tagName==='details'&&n.textContent.includes('Entdeckung überarbeiten'));A.ok(edit);
+ const title=find(edit,n=>n.tagName==='input'),intent=find(edit,n=>n.tagName==='textarea');
+ A.equal(title.value,row.title);A.equal(intent.value,row.intent);
+ title.value='Neue Rune';intent.value='Eine veränderte Wirkung.';
+ await byButton(edit,'Überarbeitung verbindlich speichern').click();
+ A.deepEqual(commands.at(-1),{type:'revise',requestId:'req-3',discoveryId:'D1',expectedSaveRevision:7,expectedRunId:'R1',draft:{kind:'core',title:'Neue Rune',intent:'Eine veränderte Wirkung.',primarySchoolId:'arc',schoolKind:'magic'}});
  data.hostReady=false;data.canCreate=true;data.records[0].actions=['answer','classify'];data.records[0].experimental={allowed:true};
- await panel.refresh();A.ok(root.textContent.includes('Nur Leseansicht'));A.equal(byButton(root,'Einordnen'),undefined);A.equal(byButton(root,'Aufgabe öffnen'),undefined);
+ await panel.refresh();A.ok(root.textContent.includes('Nur Leseansicht'));A.equal(byButton(root,'Einordnen'),undefined);A.equal(byButton(root,'Aufgabe öffnen'),undefined);A.equal(byButton(root,'Überarbeitung verbindlich speichern'),undefined);
  await byButton(root,'Schließen').click();A.equal(closed,true);A.equal(root.children.length,0);
  A.ok(reads>=4);
  // With the canonical native workshop installed the older scalar presenter
@@ -47,3 +54,4 @@ export async function nativeUiCases(mount,A){
  await blocked.ready;await byButton(blockedRoot,'<img src=x> · Entdeckung').click();A.equal(byButton(blockedRoot,'Aufgabe öffnen'),undefined);A.equal(byButton(blockedRoot,'Forschungswerkstatt öffnen'),undefined);A.match(blockedRoot.textContent,/originale Forschungswerkstatt ist/);blocked.close();
 }
 test('native player panel DOM, commands, workshop launch and fail-closed read-only mode',()=>nativeUiCases(mountDiscoveryPanel,A));
+

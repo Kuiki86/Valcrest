@@ -7,6 +7,7 @@ on:
       - 'integration/discovery/**'
       - 'integration/arcane-research/**'
       - 'tests/native-research-story-browser.cjs'
+      - 'tests/published-discovery-browser.cjs'
       - 'tests/admin-research-browser.cjs'
       - 'tests/admin-research-models.cjs'
       - '.github/workflows/native-research-story.yml'
@@ -54,6 +55,7 @@ jobs:
           node tests/native-research-story-browser.cjs
           node tests/admin-research-models.cjs
           node tests/admin-research-browser.cjs
+          node tests/published-discovery-browser.cjs
 
   minigames:
     runs-on: ubuntu-24.04
@@ -75,3 +77,4 @@ jobs:
           set -euo pipefail
           export ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)"
           FULL_LAB_MATRIX=1 python3 integration/spellcraft/ports/hosted-arcane-browser.contract.py
+
