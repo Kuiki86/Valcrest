@@ -9,12 +9,12 @@
   ],
   "entries": [
     {
-      "name": "Bindung",
+      "name": "Sphärenbindung",
       "existingAspectIds": [
         "MAT5"
       ],
-      "assessment": "NAMENSKOLLISION",
-      "overlap": "MAT5 bezeichnet Bindungen zwischen Teilchen; für magische Verbindungen ggf. eigener Begriff Sphärenbindung.",
+      "assessment": "NAMENSKOLLISION_AUFGELOEST_DEFINITION_OFFEN",
+      "overlap": "MAT5 bleibt unverändert als stoffliche Bindung zwischen Teilchen bestehen; Sphärenbindung ist der bestätigte, separate Name für das vorgeschlagene magische Konzept.",
       "definitionRequired": "Magische Bindung an Objekt, Wesen, oder Zauberparameter abgrenzen; nicht mit stofflicher Bindung gleichsetzen.",
       "possibleDisciplines": [
         "ARC",
@@ -22,7 +22,8 @@
       ],
       "approval": "PENDING_USER_REVIEW",
       "newCatalogId": null,
-      "relations": []
+      "relations": [],
+      "nameApproval": "CONFIRMED_USER_2026-12-18"
     },
     {
       "name": "Manifestation",

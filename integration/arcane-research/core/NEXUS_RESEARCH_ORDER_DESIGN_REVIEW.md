@@ -211,7 +211,7 @@ Die Nutzerfreigabe betrifft die **Auswahlregel und den kontrolliert erweiterbare
 
 ### Magische Aspekte: separates Prüfregister
 
-`NEXUS_MAGIC_ASPECT_PROPOSALS.json` enthält alle zehn diskutierten Konzepte und jeweils die bestehenden Vergleichsaspekte, Überlappungen, offenen Definitionen und mögliche bestehende Disziplinen. Insbesondere **MAT5 Bindung** (stoffliche Bindung), **ARC7 Resonanz** und **VIT7 Lebenskraft** dürfen nicht umgedeutet werden, um eine fehlende magische Relation zu erzwingen. Falls ein eigener Begriff benötigt wird, entscheidet der Nutzer über dessen Name, Definition, Disziplin und gerichtete Beziehungen. Es werden keine neuen Katalog-IDs reserviert und keine Kanten eingefügt. Auch die 64 vorhandenen Review-Aspekte sind nicht pauschal kanonisch abgenommen.
+`NEXUS_MAGIC_ASPECT_PROPOSALS.json` enthält alle zehn diskutierten Konzepte und jeweils die bestehenden Vergleichsaspekte, Überlappungen, offenen Definitionen und mögliche bestehende Disziplinen. Insbesondere **MAT5 Bindung** (stoffliche Bindung), **ARC7 Resonanz** und **VIT7 Lebenskraft** dürfen nicht umgedeutet werden, um eine fehlende magische Relation zu erzwingen. Der Nutzer hat den Namen **Sphärenbindung** für das vorgeschlagene eigenständige magische Konzept bestätigt (18.12.2026). MAT5 bleibt unverändert „Bindung“. Die Definition, Disziplin und gerichteten Beziehungen der Sphärenbindung bleiben separat abnahmepflichtig. Es werden keine neuen Katalog-IDs reserviert und keine Kanten eingefügt. Auch die 64 vorhandenen Review-Aspekte sind nicht pauschal kanonisch abgenommen.
 
 ### Freiwillige Discovery: Lernwissen und Zauberentdeckung
 

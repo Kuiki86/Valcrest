@@ -13,11 +13,11 @@ test('confirmed policy covers ten real puzzle types and all 203 core/fusion prof
  A.equal(C.aspects.length,64);A.ok(C.aspects.every(a=>a.status==='proposal'));
  A.equal(P.scope.liveIntegration,false);A.equal(P.discovery.autoMerge,false);A.deepEqual(Object.values(P.discovery.dailyDistribution),[25,40,25,10]);
 });
-test('all ten proposed magical concepts are separate and do not mint ids, relations or canon; Bindung collision is explicit',()=>{
+test('all ten proposed magical concepts are separate and do not mint ids, relations or canon; Sphärenbindung name approval is separate from lore and catalogue approval',()=>{
  const ids=new Map(C.aspects.map(x=>[x.id,x]));
  A.equal(Q.entries.length,10);
  for(const e of Q.entries){A.equal(e.approval,'PENDING_USER_REVIEW');A.equal(e.newCatalogId,null);A.deepEqual(e.relations,[]);A.ok(e.existingAspectIds.every(id=>ids.has(id)));A.ok(e.possibleDisciplines.every(d=>Object.hasOwn(C.disciplines,d)));}
- const e=Q.entries.find(x=>x.name==='Bindung');A.equal(ids.get('MAT5').name,e.name);A.equal(e.assessment,'NAMENSKOLLISION');
+ const e=Q.entries.find(x=>x.name==='Sphärenbindung');A.equal(ids.get('MAT5').name,'Bindung');A.notEqual(ids.get('MAT5').name,e.name);A.equal(e.assessment,'NAMENSKOLLISION_AUFGELOEST_DEFINITION_OFFEN');A.equal(e.nameApproval,'CONFIRMED_USER_2026-12-18');A.equal(e.approval,'PENDING_USER_REVIEW');
 });
 test('Frostsplitter equally tiered error-diagnosis is a technical candidate only; causal change is shown, all three seeds checked',()=>{
  const snapshot=JSON.stringify(R),result=one(frost),r=result.results[0];
