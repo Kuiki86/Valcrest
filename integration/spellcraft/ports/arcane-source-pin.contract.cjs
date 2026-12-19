@@ -1,0 +1,20 @@
+'use strict';
+const {test}=require('node:test'),A=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const {assertApprovedSource}=require('./arcane-source-pin.cjs');
+const root=path.resolve(__dirname,'../../..'),base='integration/arcane-research/core/',original=process.env.ARCANE_RESEARCH_SHA;
+const git=(cwd,...args)=>execFileSync('git',args,{cwd,encoding:'utf8',stdio:['ignore','pipe','pipe']});
+const old=git(root,'show',original+':'+base+'index.html');
+const paths=[...old.matchAll(/<script src="([^\"]+)"/g)].map(m=>m[1]);
+const ui=['index.html','nexus2/presenter.js','nexus2/placement.js'];
+function fixture(t){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'valcrest-nexus-pin-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const write=(f,s)=>{const name=path.join(dir,base,f);fs.mkdirSync(path.dirname(name),{recursive:true});fs.writeFileSync(name,s);};
+ git(dir,'init','-q');write('index.html',old);for(const f of paths)write(f,'// approved fixture '+f+'\n');write('arcana/not-entry-model.js','// approved model\n');
+ git(dir,'add','.');git(dir,'-c','user.name=Pin contract','-c','user.email=contract@example.invalid','commit','-qm','original');const commit=git(dir,'rev-parse','HEAD').trim();
+ const install=()=>{for(const f of ui)write(f,fs.readFileSync(path.join(root,base,f)));git(dir,'add','.');};
+ return {dir,write,install,check:()=>assertApprovedSource(dir,commit)};
+}
+test('current actual approved source and its independent Nexus view both pass verification',()=>{A.doesNotThrow(()=>assertApprovedSource(root,original));});
+test('historical full laboratory pin is intact and the separately pinned Nexus UI is accepted',t=>{const f=fixture(t);A.doesNotThrow(f.check);f.install();A.doesNotThrow(f.check);});
+test('all three UI files reject even a one-byte unapproved change',t=>{const f=fixture(t);for(const name of ui){f.install();f.write(name,Buffer.concat([fs.readFileSync(path.join(root,base,name)),Buffer.from('\n')]));A.throws(f.check,/ARCANE_/);}});
+test('non-Nexus markup and new unrelated scripts cannot enter the Nexus exception',t=>{const f=fixture(t);f.install();let s=fs.readFileSync(path.join(root,base,'index.html'),'utf8');f.write('index.html',s.replace('<title>','<title>Unapproved '));A.throws(f.check,/ARCANE_NON_NEXUS_ENTRY_CHANGED/);f.write('index.html',s.replace('</section></main>','</section><script src="unrelated.js"></script></main>'));A.throws(f.check,/ARCANE_/);});
+test('a changed model or non-Nexus script fails even with byte-exact approved UI',t=>{const f=fixture(t);f.install();for(const name of ['arcana/not-entry-model.js','nexus2/model.js','visuals/runtime.js']){const before=fs.readFileSync(path.join(f.dir,base,name));f.write(name,'// modified source\n');A.throws(f.check);f.write(name,before);A.doesNotThrow(f.check);}});
