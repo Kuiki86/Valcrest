@@ -237,13 +237,16 @@ async function discoveryOpenAdmin(){
   openAdminHostModal({document,openModal:modal,closeModal,list:()=>guard(()=>host.listAdmin()),read:q=>guard(()=>host.readAdmin(q)),apply:q=>guard(()=>host.applyAdmin(q))});
  }catch(e){if(stillCurrent())toast('Discovery-Entwicklerprüfung derzeit nicht verfügbar.')}
 }
-async function discoveryOpenFromSpellbook(){
+async function discoveryOpenFromSpellbook({nexusOrderId=null}={}){
  const host=discoveryUiHost();if(!host||$('#modal').classList.contains('on'))return;
  const run=S.persist.run_id,slot=U.slot;
  const stillCurrent=()=>discoveryUiHost()===host&&S.persist.run_id===run&&U.slot===slot;
+ const viewAllowed=()=>nexusOrderId===null?U.view==='spells':
+  spellcraftNexusHere()&&spellcraftNexusOrder()?.id===nexusOrderId&&spellcraftNexusOrder()?.stage==='discovery';
+ if(!viewAllowed())return;
  try{
   const {openDiscoveryHostModal}=await import(new URL('integration/discovery/host-modal.mjs',document.baseURI).href);
-  if(!stillCurrent()||U.view!=='spells'||$('#modal').classList.contains('on'))return;
+  if(!stillCurrent()||!viewAllowed()||$('#modal').classList.contains('on'))return;
   const requireCurrent=()=>{if(!stillCurrent())throw Error('DISCOVERY_CONTEXT_CHANGED')};
   // Use Claude's original native workshop where available. Explicit native
   // hosts must never fall back to the old scalar research presenter.
@@ -264,7 +267,7 @@ async function discoveryOpenFromSpellbook(){
     return value;
    },
    newId:()=>host.newId(),newDiscoveryId:()=>{const n=spellcraftNexusOrder();return n?.stage==='discovery'?n.discoveryId:host.newId()},nativeResearch,
-   openNativeWorkshop:nativeResearch&&nativeWorkshopAvailable()?()=>{if(stillCurrent()&&U.view==='spells'&&nativeWorkshopAvailable())return spellcraftOpenResearchWorkshop();}:undefined,
+   openNativeWorkshop:nativeResearch&&nativeWorkshopAvailable()?()=>{if(stillCurrent()&&viewAllowed()&&nativeWorkshopAvailable())return spellcraftOpenResearchWorkshop();}:undefined,
    openResearch:!nativeResearch&&typeof host.openResearch==='function'?async command=>{requireCurrent();const v=await host.openResearch(command);requireCurrent();return v}:undefined,
    completeResearch:!nativeResearch&&typeof host.completeResearch==='function'?async command=>{requireCurrent();const v=await host.completeResearch(command);requireCurrent();return v}:undefined});
  }catch(e){if(stillCurrent()){console.warn('Liber Inventorum:',String(e?.message??'MODULE_LOAD').slice(0,200));toast('Liber Inventorum derzeit nicht verfügbar.')}}

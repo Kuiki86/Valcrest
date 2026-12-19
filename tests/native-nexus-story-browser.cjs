@@ -62,7 +62,7 @@ async function run(){
  for(const [engine,profile,viewport] of [[chromium,{}, {width:1280,height:900}],[webkit,devices['iPad Pro 11'],{width:834,height:1194}]]){
   const b=await engine.launch({headless:true});
   try{
-   const ctx=await b.newContext({...profile,viewport,serviceWorkers:'block'}),page=await ctx.newPage();page.on('pageerror',e=>console.error('Nexus page error:',String(e.message).slice(0,300)));page.on('response',r=>{if(r.status()>=400&&r.url().includes('/integration/discovery/'))console.error('Nexus Discovery module HTTP',r.status(),r.url());});await seed(page);
+   const ctx=await b.newContext({...profile,viewport,serviceWorkers:'block'}),page=await ctx.newPage();page.on('pageerror',e=>console.error('Nexus page error:',String(e.message).slice(0,300)));page.on('console',m=>{if(m.type()==='warning'&&m.text().includes('Liber Inventorum:'))console.error(m.text().slice(0,300));});page.on('response',r=>{if(r.status()>=400&&r.url().includes('/integration/discovery/'))console.error('Nexus Discovery module HTTP',r.status(),r.url());});await seed(page);
    // No order: the actual workshop's teacher refers the hero to Nexus.
    await page.locator(teacher).click();await page.locator(root).waitFor();
    await forcedDraw(page,50);const xp=await page.evaluate(()=>({xp:H().xp,level:H().level}));
@@ -81,7 +81,7 @@ async function run(){
    await page.evaluate(()=>{window.__restoreNexusRng?.()});await forcedDraw(page,95);
    await page.locator(root).getByRole('button',{name:'Eigene Forschungsarbeit beginnen'}).click();const reserved=(await order(page)).discoveryId;A.ok(reserved);
    await page.locator(root).getByRole('button',{name:'Liber Inventorum öffnen'}).click();
-   const panel=page.locator('#vc-discovery-panel');try{await panel.waitFor()}catch(e){console.error('Nexus Liber diagnostic',await page.evaluate(()=>({view:U.view,screen:U.screen,busy:U.busy,play:U.play,modal:$('#modal').classList.contains('on'),box:$('#mbox').innerText.slice(0,400),host:!!discoveryUiHost(),probe:!!spellcraftDiscoveryProbe,toast:$('#toast')?.innerText})));throw e}await panel.getByText('Neue Entdeckung',{exact:true}).click();
+   const panel=page.locator('#vc-discovery-panel');try{await panel.waitFor()}catch(e){console.error('Nexus Liber diagnostic',await page.evaluate(()=>({view:U.view,screen:U.screen,busy:U.busy,play:U.play,modal:$('#modal').classList.contains('on'),box:$('#mbox').innerText.slice(0,400),host:!!discoveryUiHost(),probe:!!spellcraftDiscoveryProbe,nexusStage:spellcraftNexusOrder()?.stage,nexusHere:spellcraftNexusHere(),saveConflict:!!U.saveConflict,toast:$('#toast')?.innerText})));throw e}A.equal(await page.evaluate(()=>U.view),'story','Nexus opens existing Liber in the workshop');await panel.getByText('Neue Entdeckung',{exact:true}).click();
    await panel.getByLabel('Name',{exact:true}).fill('Nexus-Forschungsentwurf');await panel.getByLabel('Wirkungsidee').fill('Eine bekannte Zauberwirkung gezielt anders ausrichten und untersuchen.');
    await panel.getByRole('button',{name:'Entwurf anlegen'}).click();
    await page.waitForFunction(id=>S.discovery?.records?.some(r=>r.id===id&&r.stage==='candidate'),reserved);

@@ -114,9 +114,12 @@ async function spellcraftOpenNexus(){
    // the spellbook loads. Bind the handoff to persisted run, slot and order,
    // not to the temporary object identity of the old modal.
    const linked=()=>S?.persist?.run_id===run&&U.slot===slot&&spellcraftNexusOrder()?.id===orderId&&spellcraftNexusOrder()?.stage==='discovery'&&U.screen==='game'&&!S.combat&&!U.busy&&!U.saveConflict;
-   if(!linked())return;close();if(!linked())return;U.view='spells';render();
+   // Open the existing Liber modal from the actual workshop, not via a
+   // synthetic spellbook navigation and a second asynchronous render.
+   if(!linked())return;dispose();closeModal();
    spellcraftLocalDiscoveryProbe();await spellcraftDiscoveryProbe;
-   if(linked()&&U.view==='spells'&&!$('#modal').classList.contains('on'))await discoveryOpenFromSpellbook();
+   if(!linked()||$('#modal').classList.contains('on'))return;
+   await discoveryOpenFromSpellbook({nexusOrderId:orderId});
   };
   function paint(){
    dispose();root.replaceChildren();let msg=paragraph('');msg.dataset.nexusStatus='';msg.setAttribute('role','status');
@@ -135,7 +138,7 @@ async function spellcraftOpenNexus(){
     btn('Heute nichts',()=>refresh(invoke('decline')),'ghost');
    }else if(order.stage==='discovery'){
     paragraph(view.discovery.created?'Führe deine bestehende Entdeckung im Liber Inventorum weiter.':'Formuliere deine eigene Entdeckung im Liber Inventorum. Die Forschungsarbeit ist im Nexus vorgemerkt.');
-    btn('Liber Inventorum öffnen',()=>{openLiber().catch(()=>toast('Liber Inventorum derzeit nicht verfügbar.'));
+    btn('Liber Inventorum öffnen',()=>{openLiber().catch(e=>{console.warn('Nexus Liber Inventorum:',String(e?.message??e).slice(0,200));toast('Liber Inventorum derzeit nicht verfügbar.')});
     });
     if(view.discovery.created)btn('Abgeschlossene Forschung bestätigen',()=>refresh(invoke('finishDiscovery')),'ghost');
    }else if(order.stage==='development'){

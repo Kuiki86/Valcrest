@@ -90,7 +90,7 @@
     "MEC-007",
     "MEC-013"
   ],
-  "nativeProfileApproval": "PENDING_OWNER_PROFILE_APPROVAL_AND_NATIVE_CI",
+  "nativeProfileApproval": "USER_APPROVED_ON_COMPLETE_NATIVE_QUALIFICATION_ONLY",
   "limitations": [
     "models of vertical load and free fall only",
     "no new combat rules or grants",

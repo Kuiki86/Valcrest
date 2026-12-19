@@ -9,8 +9,145 @@
       "workflowConclusion": "failure",
       "scope": "Native learning-chain test cases passed independently of later browser test failure",
       "profiles": [
-        {"id":"funke","seed":0,"status":"PASS"},
-        {"id":"frostsplitter","seed":0,"status":"PASS"}
+        {
+          "id": "funke",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 0,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "commit": "d300d7d0cc9df393ead64771edb8847a71e147e0",
+      "workflowRun": 50552591479,
+      "job": 155984798571,
+      "workflowConclusion": "failure",
+      "scope": "Native Nexus profile seed matrix and saved grants succeeded; qualification report uploaded; subsequent browser Liber handoff failed. Five isolated candidates, two approved profiles.",
+      "profiles": [
+        {
+          "id": "funke",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "funke",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "funke",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "kraftzug",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "kraftzug",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "kraftzug",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "implosion",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "implosion",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "implosion",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "005",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "005",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "005",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        }
       ]
     }
   ],
