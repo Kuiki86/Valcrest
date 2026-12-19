@@ -13,7 +13,7 @@ const label=a=>info.get(a)?.name??a, rules=[
  'Schließe den Kreislauf von Flüssigkeit über Dampf und Kondensation zurück zur Flüssigkeit. Er verbindet drei unterschiedliche Tafeln.',
  'Führe beide Ursprungstafeln zu einem gemeinsamen Knoten. Beide Richtungen müssen stimmen.',
  'Verbinde beide unterschiedlichen Ziele, nutze den vorgeschriebenen Knoten und minimiere die Tafeln.'];
-let p,a={},history=[],h=0,selected=null,observed=new Set(),researched=new Set();
+let p,a={},history=[],h=0,selected=null,observed=new Set(),researched=new Set(),native=null,nativeView=null;
 const board=$('n2-board'),rack=$('n2-rack');
 let bounds=null,view=null,drag=null,ghost=null,highlight=null;const pointers=new Map();let gesture=null;
 const add=(el,v,t)=>{let o=document.createElement('option');o.value=v;o.textContent=t;el.append(o);};
@@ -23,13 +23,13 @@ function start(){allowedTiers();let seed=$('n2-seed').valueAsNumber;try{p=N.gene
 function palette(){
  const ids=new Set(Object.values(p.slots).flatMap(s=>s.allowed));
  rack.replaceChildren();for(const id of ids){const btn=document.createElement('button');btn.type='button';btn.className='n2-tile';btn.dataset.aspect=id;btn.setAttribute('aria-label',`Runentafel ${label(id)} einsetzen`);btn.append(ResearchVisuals.icon('n2-aspect-'+id,0,0,28),document.createTextNode(label(id)));rack.append(btn);}
- const cost=NexusPlacement.quote(p.tier);const extra=Object.keys(cost).filter(k=>k!=='staub').map(k=>cost[k]+' '+NexusPlacement.names[k]).join(', ');put('n2-materials','Lehrvorschau · 1 Arkanstaub pro neuer Tafel'+(extra?' · einmalig je Rätsel: '+extra:'')+' · hier kein Materialverbrauch.');rack.scrollTop=0;updateRackNav();selection();
+ const cost=nativeView?.cost??NexusPlacement.quote(p.tier);const extra=Object.keys(cost).filter(k=>k!=='staub').map(k=>cost[k]+' '+NexusPlacement.names[k]).join(', ');if(nativeView)put('n2-materials',Object.entries(cost).map(([k,v])=>v+' '+NexusPlacement.names[k]+' (Bestand '+(nativeView.materials[k]??0)+')').join(' · ')+' · Verbrauch beim Einsetzen');else put('n2-materials','Lehrvorschau · 1 Arkanstaub pro neuer Tafel'+(extra?' · einmalig je Rätsel: '+extra:'')+' · hier kein Materialverbrauch.');rack.scrollTop=0;updateRackNav();selection();
 }
 function updateRackNav(){const overflow=rack.scrollHeight>rack.clientHeight+1;$('n2-rack-nav').hidden=!overflow;$('n2-rack-prev').disabled=rack.scrollTop<=1;$('n2-rack-next').disabled=rack.scrollTop+rack.clientHeight>=rack.scrollHeight-1;}
 rack.addEventListener('scroll',updateRackNav,{passive:true});new ResizeObserver(updateRackNav).observe(rack);$('n2-rack-prev').onclick=()=>rack.scrollBy(0,-rack.clientHeight);$('n2-rack-next').onclick=()=>rack.scrollBy(0,rack.clientHeight);
 function selection(){put('n2-selected',selected?`Feld ${selected} · ${C.fieldTypes[p.slots[selected].kind]}`:'Feld wählen');$('n2-remove').disabled=!selected||!a[selected];}
 function changed(){put('n2-status','');document.dispatchEvent(new CustomEvent('valcrest:nexus-edited'));}
-function edit(k,v){if(!p?.slots[k])return false;let old=a[k]??'';if(v===old)return false;if(v&&!p.slots[k].allowed.includes(v)){put('n2-status','Diese Runentafel passt nicht in das gewählte Hex.');return false;}history.push({...a});if(v)a[k]=v;else delete a[k];selected=k;draw();selection();changed();return true;}
+function edit(k,v){if(!p?.slots[k])return false;if(native){selected=k;return nativeEdit({kind:'place',key:k,aspect:v});}let old=a[k]??'';if(v===old)return false;if(v&&!p.slots[k].allowed.includes(v)){put('n2-status','Diese Runentafel passt nicht in das gewählte Hex.');return false;}history.push({...a});if(v)a[k]=v;else delete a[k];selected=k;draw();selection();changed();return true;}
 function select(k,focus=false){if(!p.slots[k])return;selected=k;selection();draw(focus?k:undefined);}
 // All camera coordinates are in the original SVG space, including after redraw.
 function applyView(x,y,scale){if(!bounds)return;scale=Math.max(1,Math.min(3.5,scale));const w=bounds.w/scale,h=bounds.h/scale;x=Math.max(bounds.x,Math.min(bounds.x+bounds.w-w,x));y=Math.max(bounds.y,Math.min(bounds.y+bounds.h-h,y));view={x,y,w,h,scale};board.setAttribute('viewBox',`${x} ${y} ${w} ${h}`);}
@@ -56,7 +56,7 @@ board.addEventListener('pointerup',e=>endPointer(e));board.addEventListener('poi
 $('n2-fit').onclick=fit;
 function connectionEffect(...args){const fx=ResearchVisuals.effect(...args);if(fx)fx.setAttribute('transform',fx.getAttribute('transform')+' scale(1.5)');return fx;}
 function xy(k){let[q,r]=k.split(',').map(Number);return [78*(q+r/2),68*r];}
-function draw(focus){let b=$('n2-board'),r=N.evaluate(p,a);b.replaceChildren();let all=Valcrest.hex(p.radius).map(x=>x.join(',')),pts=all.map(xy);let X=Math.max(...pts.map(v=>Math.abs(v[0])))+42,Y=Math.max(...pts.map(v=>Math.abs(v[1])))+43;if(!bounds){bounds={x:-X,y:-Y,w:2*X,h:2*Y};fit();}else applyView(view.x,view.y,view.scale);
+function draw(focus){let b=$('n2-board'),r=nativeView?.evaluation??N.evaluate(p,a);b.replaceChildren();let all=Valcrest.hex(p.radius).map(x=>x.join(',')),pts=all.map(xy);let X=Math.max(...pts.map(v=>Math.abs(v[0])))+42,Y=Math.max(...pts.map(v=>Math.abs(v[1])))+43;if(!bounds){bounds={x:-X,y:-Y,w:2*X,h:2*Y};fit();}else applyView(view.x,view.y,view.scale);
  const defs=svg('defs'),arrow=svg('marker',{id:'n2-arrow',markerWidth:6,markerHeight:6,refX:4,refY:3,orient:'auto',markerUnits:'strokeWidth'});arrow.append(svg('path',{d:'M0 0 L6 3 L0 6 Z',fill:'#88e5d7'}));defs.append(arrow);b.append(defs);
  for(let k of all){let[x,y]=xy(k),f=p.fixed[k],s=p.slots[k],v=f?.aspect??a[k],g=svg('g',{transform:`translate(${x} ${y})`,'data-key':k});let c=info.get(v)?color[info.get(v).discipline]:'#89c8d6';g.append(svg('path',{d:'M0 -43 L37 -21.5 L37 21.5 L0 43 L-37 21.5 L-37 -21.5Z',fill:f?'#3c3023':s?'#213846':'#101920',stroke:k===selected?'#fff5b0':f?'#e7c68a':s?c:'#34434d','stroke-width':k===selected?3:f?2:1.2}));let art=ResearchVisuals.icon('n2-field-'+((f??s)?.kind??'blocked'),-43,-43,86);art.setAttribute('opacity',f||s?'1':'.38');g.append(art);
  if(k===selected)g.append(svg('path',{d:'M0 -43 L37 -21.5 L37 21.5 L0 43 L-37 21.5 L-37 -21.5Z',fill:'none',stroke:'#fff5b0','stroke-width':2.5,'pointer-events':'none'}));
@@ -72,11 +72,45 @@ function draw(focus){let b=$('n2-board'),r=N.evaluate(p,a);b.replaceChildren();l
   if(!occupied[u]||!occupied[v])edge(u,v,3);else edge(u,v,4);}
  if(r.ok)for(const k of p.targets){let[x,y]=xy(k);const fx=connectionEffect('n2-effect-5',x-24,y-37,x+24,y-37);if(fx)b.append(fx);}
  
- put('n2-meter',`Tafeln ${r.used}/${p.budget} · Ziele ${r.reached.filter(Boolean).length}/${p.targets.length}${p.cycle?' · Kreislauf '+(r.circle?'geschlossen':'offen'):''}`);$('n2-undo').disabled=!history.length;if(focus){[...b.querySelectorAll('g[data-key]')].find(x=>x.dataset.key===focus)?.focus();}}
+ put('n2-meter',`Tafeln ${r.used}/${p.budget} · Ziele ${r.reached.filter(Boolean).length}/${p.targets.length}${p.cycle?' · Kreislauf '+(r.circle?'geschlossen':'offen'):''}`);$('n2-undo').disabled=nativeView?!nativeView.canUndo:!history.length;if(focus){[...b.querySelectorAll('g[data-key]')].find(x=>x.dataset.key===focus)?.focus();}}
 function relations(){const ids=new Set([...Object.values(p.fixed).map(x=>x.aspect),...Object.values(p.slots).flatMap(x=>x.allowed)]);$('n2-relations').replaceChildren();for(const e of C.relations.filter(e=>ids.has(e.from)&&ids.has(e.to)&&(!p.causal||e.causal))){let q=document.createElement('p');q.textContent=`${label(e.from)} → ${label(e.to)}: ${e.label}`;$('n2-relations').append(q);} }
 function book(){let prefix=$('n2-discipline').value;$('n2-book').replaceChildren();let head=document.createElement('p');head.style.cssText='display:flex;align-items:center;gap:8px';head.append(ResearchVisuals.icon('n2-discipline-'+prefix,0,0,48),document.createTextNode(C.disciplines[prefix]));$('n2-book').append(head);for(const x of C.aspects.filter(x=>x.discipline===prefix)){let q=document.createElement('p');q.style.cssText='display:flex;align-items:center;gap:8px';q.append(ResearchVisuals.icon('n2-aspect-'+x.id,0,0,40),document.createTextNode(`${x.name} · ${researched.has(x.id)?'im Lehrnetz bestätigt':observed.has(x.id)?'in der Vorschau gesehen':'noch nicht gesehen'}`));$('n2-book').append(q);}}
 Object.entries(C.disciplines).forEach(([k,v])=>add($('n2-discipline'),k,v));$('n2-discipline').onchange=book;$('n2-registry').ontoggle=book;
-$('n2-type').onchange=start;$('n2-tier').onchange=start;$('n2-load').onclick=start;$('n2-new').onclick=()=>{$('n2-seed').value=(p.seed+1)>>>0;start();};$('n2-remove').onclick=()=>edit(selected,'');$('n2-undo').onclick=()=>{if(history.length){a=history.pop();draw();selection();changed();}};$('n2-reset').onclick=()=>{a={...p.initial};history=[];draw();selection();changed();put('n2-status','Tafeln zurückgesetzt. Gelesene Hilfen bleiben erhalten.');};$('n2-check').onclick=()=>{let r=N.check(p,a);if(r.ok){const b={...Object.fromEntries(Object.entries(p.fixed).map(([k,v])=>[k,v.aspect])),...a};const walk=(starts,reverse)=>{let q=[...starts],seen=new Set();while(q.length){let k=q.shift();if(seen.has(k))continue;seen.add(k);for(let [x,y] of r.arrows)if(reverse?y===k:x===k)q.push(reverse?x:y);}return seen;};const from=walk(p.sources,false),to=walk(p.targets,true);for(const k of Object.keys(b))if(from.has(k)&&to.has(k))researched.add(b[k]);book();}put('n2-status',r.ok?'Das Lehrnetz ist geschlossen. Erkenntnis in dieser Sitzung bestätigt – keine echte Freischaltung.':r.used>p.budget?'Das Tafelbudget ist überschritten.':'Die geforderten gerichteten Verbindungen sind noch nicht vollständig.');};
+$('n2-type').onchange=start;$('n2-tier').onchange=start;$('n2-load').onclick=start;$('n2-new').onclick=()=>{$('n2-seed').value=(p.seed+1)>>>0;start();};$('n2-remove').onclick=()=>edit(selected,'');$('n2-undo').onclick=()=>{if(native)return nativeEdit({kind:'undo'});if(history.length){a=history.pop();draw();selection();changed();}};$('n2-reset').onclick=()=>{if(native)return nativeEdit({kind:'reset'});a={...p.initial};history=[];draw();selection();changed();put('n2-status','Tafeln zurückgesetzt. Gelesene Hilfen bleiben erhalten.');};$('n2-check').onclick=()=>{if(native)return nativeCheck();let r=N.check(p,a);if(r.ok){const b={...Object.fromEntries(Object.entries(p.fixed).map(([k,v])=>[k,v.aspect])),...a};const walk=(starts,reverse)=>{let q=[...starts],seen=new Set();while(q.length){let k=q.shift();if(seen.has(k))continue;seen.add(k);for(let [x,y] of r.arrows)if(reverse?y===k:x===k)q.push(reverse?x:y);}return seen;};const from=walk(p.sources,false),to=walk(p.targets,true);for(const k of Object.keys(b))if(from.has(k)&&to.has(k))researched.add(b[k]);book();}put('n2-status',r.ok?'Das Lehrnetz ist geschlossen. Erkenntnis in dieser Sitzung bestätigt – keine echte Freischaltung.':r.used>p.budget?'Das Tafelbudget ist überschritten.':'Die geforderten gerichteten Verbindungen sind noch nicht vollständig.');};
 $('n2-hint').onclick=()=>{if(h>=3)return;let s=N.solve(p),solution=s.solutions[0],entry=Object.entries(solution).find(([k,v])=>a[k]!==v)??Object.entries(solution)[0],text=h===0?'Lies die Pfeile im Beziehungsbuch vom Ursprung aus. Prüfe, welche Tafel als nächstes erreichbar ist.':h===1?`Ein möglicher Lösungsweg benötigt ${s.minimum} Tafeln. Achte insbesondere auf ${label(entry[1])}.`:'Ein möglicher Weg: '+Object.entries(solution).map(([k,v])=>`${k}: ${label(v)}`).join(' · ');let q=document.createElement('p');q.textContent=['I · Denkanstoß: ','II · Erkenntnis: ','III · Lösungsweg: '][h]+text;$('n2-hints').append(q);h++;$('n2-hint').disabled=h===3;};
+// Native host mount: no seed controls, no local result authorization. A
+// trusted parent supplies the saved board projection and synchronous actions.
+function installNativeView(v){
+ const old=nativeView,n=v.puzzle;
+ if(!n)return native.finish(v);
+ const samePuzzle=old&&old.index===n.index&&old.board.seed===n.board.seed;
+ nativeView=n;p=n.board;a={...n.answer};
+ if(!samePuzzle){clearDrag();pointers.clear();gesture=null;bounds=null;view=null;selected=Object.keys(p.slots)[0];}
+ put('n2-profile',`Prüfung ${n.index+1}/${n.count} · ${C.types[p.type]} · Stufe ${p.tier}`);
+ put('n2-goal',rules[p.type]);const scroll=samePuzzle?rack.scrollTop:0;palette();rack.scrollTop=scroll;updateRackNav();draw();relations();
+}
+function nativeEdit(change){
+ try{const r=native.place(change);if(r.view)installNativeView(r.view);
+ put('n2-status',r.status==='insufficient'?'Nicht genug '+(NexusPlacement.names[r.missing]??'Material')+'.':r.status==='invalid'?'Diese Tafel passt nicht.':'');return r.status==='ok';}
+ catch(e){put('n2-status','Spielstand geändert. Bitte Nexus erneut öffnen.');return false;}
+}
+function nativeCheck(){
+ try{const r=native.check();if(r.view?.puzzle){installNativeView(r.view);put('n2-status',r.status==='correct'?'Prüfung bestanden. Nächste Prüfung.':'Die Verbindung ist noch nicht richtig.');}
+ else native.finish(r.view);}catch(e){put('n2-status','Spielstand geändert. Bitte Nexus erneut öffnen.');}
+}
+window.mountValcrestNativeNexus=(v,actions)=>{
+ if(native||!v?.puzzle||!actions||!['place','check','finish'].every(k=>typeof actions[k]==='function'))throw Error('NEXUS_NATIVE_MOUNT');
+ native=actions;
+ const section=$('nexus2'),main=section.parentElement;
+ for(const node of main.children)if(node!==section)node.style.display='none';
+ for(const node of document.querySelectorAll('body > header, body > nav'))node.style.display='none';
+ main.style.padding='0';section.style.margin='0';
+ // Only the real saved task controls are presented. Preview selectors,
+ // arbitrary seeds, solution hint, and session-only registry are not usable.
+ section.querySelector('h2').textContent='Arcane Nexus';
+ for(const x of section.querySelectorAll(':scope > p'))if(x.textContent.startsWith('Isolierte Entwicklungsfassung')||x.textContent.startsWith('Unter dem Sternengewölbe'))x.style.display='none';
+ $('n2-type').closest('.row').style.display='none';$('n2-registry').style.display='none';$('n2-hint').style.display='none';
+ installNativeView(v);return Object.freeze({dispose:()=>{native=null;nativeView=null;}});
+};
 $('n2-tier').value=1;start();book();
 })();

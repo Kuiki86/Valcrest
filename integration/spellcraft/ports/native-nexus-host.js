@@ -102,12 +102,19 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   o.tasks[i]=staged.state;
   commit(x,draft,'placement',['spellcraft','hero']);return {status:'ok',view:read()};
  }
+ function completedProof(o){
+  const count=o.target?Approved.profiles.find(p=>p.id===o.target.id&&p.revision===o.target.revision)?.specs.length:3;
+  return Array.isArray(o.tasks)&&!!count&&o.tasks.length===count&&o.tasks.every((t,i)=>{
+   const p=makeBoard(o,i);return t.solved===true&&t.modelRevision===p.revision&&Model.evaluate(p,t.answer).ok;
+  });
+ }
  function check(q){
   const x=open(q),{o,t,p}=checkTask(x);
   if(!Model.evaluate(p,t.answer).ok)return {status:'incorrect',view:read()};
   t.solved=true;t.history=[];
   let draft=copy(x.e.base),fields=['spellcraft'];
   if(o.tasks.every(t=>t.solved)){
+   ok(completedProof(o),'NEXUS_COMPLETION_PROOF');
    if(o.kind==='fallback'){
     const isolated=openIsolated(x.e.base);isolated.gainXP(FALLBACK_XP,[]);draft=isolated.S();fields.push('hero');
     o.reward={characterXpBase:FALLBACK_XP};close(x.n,draft.day,'fallback');
@@ -119,7 +126,7 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   const x=open(q,false),o=x.n.order;
   ok(o?.stage==='development'&&o.id===q.orderId,'NEXUS_ORDER');
   const profile=Approved.profiles.find(p=>p.id===o.target?.id&&p.revision===o.target?.revision);
-  ok(profile&&o.tasks.every(t=>t.solved)&&profileEligible(profile)&&lessonsPassed(x.e.base,profile.lessons),'NEXUS_NATIVE_REQUIREMENTS');
+  ok(profile&&completedProof(o)&&profileEligible(profile)&&lessonsPassed(x.e.base,profile.lessons),'NEXUS_NATIVE_REQUIREMENTS');
   // A core is learned into the same actual hero.cores set used by crafting.
   // Does not invent a ready spell, grant XP, or change existing lesson flags.
   const draft=copy(x.e.base);ok(!draft.hero.cores.includes(profile.id),'NEXUS_ALREADY_KNOWN');
@@ -164,12 +171,12 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
    const i=o.tasks.findIndex(t=>!t.solved),t=o.tasks[i],p=makeBoard(o,i);
    // No internal answer keys are sent; host evaluates the saved board.
    const board=copy(p);board.pairs=[];
-   view.puzzle={index:i,count:o.tasks.length,board,answer:copy(t.answer),cost:Placement.quote(p.tier,t.extraPaid),materials:copy(s.hero.mats)};
+   view.puzzle={index:i,count:o.tasks.length,board,answer:copy(t.answer),evaluation:Model.evaluate(p,t.answer),canUndo:t.history.length>0,cost:Placement.quote(p.tier,t.extraPaid),materials:copy(s.hero.mats)};
   }else if(o?.stage==='discovery'){
    view.discovery={id:o.discoveryId,created:!!discoveryRecord(s,o)};
   }else if(o?.stage==='development'){
    const profile=Approved.profiles.find(p=>p.id===o.target?.id&&p.revision===o.target?.revision);
-   view.lessons=copy(profile?.lessons??[]);view.canComplete=!!profile&&profileEligible(profile)&&lessonsPassed(s,profile.lessons);
+   view.lessons=copy(profile?.lessons??[]);view.canComplete=!!profile&&completedProof(o)&&profileEligible(profile)&&lessonsPassed(s,profile.lessons);
   }
   return view;
  }

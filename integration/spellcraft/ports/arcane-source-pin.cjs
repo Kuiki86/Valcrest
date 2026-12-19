@@ -8,7 +8,7 @@ const base='integration/arcane-research/core/';
 const models=['arcana','mechanica','labs','scene-data','core-reference.js','curriculum.js'].map(p=>base+p);
 const nexusUI=Object.freeze({
  'index.html':'a4d274f05d67b2a9618ff3ef5afd45389717e4ceca5fa758f7d4e607d76e130f',
- 'nexus2/presenter.js':'ea960d25fa0e4cf70ea9175e0855f5fb1cfab15fb48480ff5bce35c8405f0b3c',
+ 'nexus2/presenter.js':'9fef91fa5928c545228e3cb386d9e7f5af2bdb5606674d4a0eea118c67edf3e3',
  'nexus2/placement.js':'25516b358fac915891a5d498b2b6da5aad954c4f279f6f4e7ab78b00c41c5014'
 });
 function scriptsOf(html){
@@ -30,7 +30,7 @@ function assertApprovedSource(root,sourceCommit){
  const pinnedScripts=scriptsOf(pinnedHtml);
  const check=paths=>execFileSync('git',['diff','--exit-code',sourceCommit,'--',...paths],{cwd:root,stdio:'pipe'});
  if(currentHtml===pinnedHtml){check(approvedPaths(root));return;}
- // Only the precise Nexus UI bytes reviewed in #267 are accepted. Old lesson
+ // Only the precise Nexus UI bytes reviewed in #267 and the #264 native host mount are accepted. Old lesson
  // paths and model code still use the original git pin, not the new UI pin.
  if(withoutNexusUI(currentHtml)!==withoutNexusUI(pinnedHtml))throw Error('ARCANE_NON_NEXUS_ENTRY_CHANGED');
  const expectedScripts=pinnedScripts.flatMap(s=>s==='nexus2/presenter.js'?['nexus2/placement.js',s]:[s]);

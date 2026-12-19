@@ -27,7 +27,7 @@ const first=d=>design.tasks.find(t=>t.disciplineId===d);
 
 function setup(){
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
- const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','SUBJ','saveOriginal:save','flush','loadSave','spellcraftStudyMentorHere','vcWorkshopHere'],{storage});
+ const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','spellcraftNativeNexusPorts','SUBJ','saveOriginal:save','flush','loadSave','spellcraftStudyMentorHere','vcWorkshopHere'],{storage});
  g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;
  const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
  s.hero.mana=40;Object.assign(s.hero.mats,{staub:9,erz:9,teile:9,ess_feuer:9,ess_frost:9,ess_blitz:9,tinte:9});
@@ -96,4 +96,34 @@ test('paid practical study lesson: decision 54 reservation, failure loss, renewe
  const again=api.listResearch().rows.find(x=>x.taskId===row.taskId);A.ok(again,'same lesson offered again after a failed paid attempt');
  s.hero.mana=Math.max(s.hero.mana,q.recipe.mana);
  const b2=await api.openResearch(order(s,again,'p-open-2'));A.notEqual(b2.attemptId,a.attemptId);A.equal(s.discovery,undefined);
+});
+
+// Actual end-to-end Nexus development: an unknown native Funke core, its
+// already-qualified three Nexus puzzles, then the real sequential Thermica
+// workshop including THE-010's paid native environmental-engine bench.
+test('Nexus Funke development uses real completed Thermica lessons and one native core grant',async()=>{
+ const {g,s,api}=setup();g.U().screen='game';g.U().view='story';
+ s.hero.cores=s.hero.cores.filter(k=>k!=='funke');s.spells=s.spells.filter(k=>k.core!=='funke');
+ Object.assign(s.hero.mats,{staub:30,ess_feuer:9,ess_frost:9,ess_bindung:9});s.hero.mana=40;s.present=[g.SUBJ.bann[1]];
+ const {createNativeNexusHost}=require('./native-nexus-host'),M=require(arc+'/nexus2/model'),approved=require(arc+'/host/nexus-approved-catalog.cjs');
+ const ports=g.spellcraftNativeNexusPorts();let count=0;
+ const nexus=createNativeNexusHost({enabled:true,game:{...ports.game,save:g.saveOriginal},openIsolated:ports.openIsolated,randomInt:()=>0,newId:()=>('nexus-study-'+(++count))});
+ const q=(extra={})=>({requestId:'nexus-study-request-'+(++count),expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,orderId:s.spellcraft?.nexus?.order?.id,...extra});
+ A.equal(nexus.draw(q()).order.target,'funke');
+ for(let i=0;i<3;i++){
+  const order=s.spellcraft.nexus.order,spec=approved.puzzle('funke',order.target.revision,i,order.tasks[i].seed);
+  for(const [key,aspect] of Object.entries(M.solve(spec).solutions[0]))A.equal(nexus.placement(q({taskIndex:i,change:{kind:'place',key,aspect}})).status,'ok');
+  A.equal(nexus.check(q({taskIndex:i})).status,'correct');
+ }
+ A.equal(nexus.read().order.stage,'development');A.equal(nexus.read().canComplete,false);
+ for(let i=1;i<=10;i++){
+  const taskId='THE-'+String(i).padStart(3,'0'),row=api.listResearch().rows.find(r=>r.taskId===taskId);
+  A.ok(row,'actual next Thermica lesson '+taskId);
+  const a=await api.openResearch(order(s,row,'nx-the-open-'+i));
+  const result=await api.completeResearch({requestId:'nx-the-done-'+i,attemptId:a.attemptId,expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,answer:solve(s,a.attemptId,taskId)});
+  A.equal(result.success,true,taskId);
+ }
+ A.equal(nexus.read().canComplete,true);const before=s.spells.length;
+ A.equal(nexus.development(q()).order.reason,'developed');A.equal(s.hero.cores.filter(k=>k==='funke').length,1);A.equal(s.spells.length,before);
+ A.throws(()=>nexus.development(q()));await g.flush();const saved=JSON.parse(await g.loadSave(3));A.ok(saved.hero.cores.includes('funke'));
 });
