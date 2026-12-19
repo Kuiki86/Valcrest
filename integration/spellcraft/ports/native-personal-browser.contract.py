@@ -208,6 +208,27 @@ try:
         page.locator('[data-a="personalCast"][data-v="D-fire"]').click()
         page.wait_for_function("!U.busy&&!U.play&&C().scSummon?.label==='Feuerelementar'")
         assert page.locator('.t-construct').count()>=1
+        # Decision 80: learned core via native combat menu, real battlefield movement and visible field.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("""()=>{S.combat=null;if(!H().cores.includes('verwirrung'))H().cores.push('verwirrung');H().coreXp={...H().coreXp,verwirrung:75,'005':1000};profLessonReward('verz');if(S.spellcraft.personal['lesson-005']?.family!=='impulse')throw Error('005 not taught');startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C(),e=c.en[0];e.hp=e.max=999;e.atk=-99;e.L=1;e.cprot=0;c.target=e.id;H().mana=60;const [hx,hy]=c.g.h;const cells=[];for(let y=0;y<gH();y++)for(let x=0;x<gW();x++)if(Math.max(Math.abs(x-hx),Math.abs(y-hy))>1&&gFree(x,y,e))cells.push([x,y]);const center=cells.find(([x,y])=>spellcraftImpulseAnchor(c,x,y,4)&&cells.some(([a,b])=>Math.max(Math.abs(x-a),Math.abs(y-b))===1&&gFree(a,b,e)));const from=cells.find(([x,y])=>Math.max(Math.abs(x-center[0]),Math.abs(y-center[1]))===1&&gFree(x,y,e));e.x=from[0];e.y=from[1];window.__impulseCenter=center;window.__rnd=window.__rnd||Math.random;Math.random=()=>0;U.busy=false;U.play=false;U.cmenu='zau';render();}""")
+        page.locator('[data-a="impulsePick"][data-v="lesson-005"]').click()
+        page.locator('#mbox [data-a="impulseCenter"][data-x="pull"]').click()
+        cx,cy=page.evaluate("window.__impulseCenter")
+        page.locator(f'#mbox [data-a="personalCast"][data-x="pull:{cx}:{cy}"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&!!C().scImpulse")
+        assert page.evaluate("()=>C().log.some(l=>String(l).includes('wird angezogen'))")
+        assert page.locator('.t-impulse').count()>0
+        page.evaluate("()=>{Math.random=window.__rnd;U.cmenu='zau';render();}")
+        page.locator('[data-a="impulseAdjustPick"]').click()
+        old_round=page.evaluate("()=>C().round")
+        page.locator('#mbox [data-a="impulseAdjust"]:not([disabled])').first.click()
+        page.wait_for_function("!U.busy&&!U.play&&C().scImpulse.lastShift===C().round")
+        assert page.evaluate("()=>C().round")==old_round
+        field=page.evaluate("()=>C().scImpulse")
+        page.evaluate("async()=>{save();await flush();}")
+        page.reload(wait_until='domcontentloaded');continue_slot()
+        assert page.evaluate("()=>C().scImpulse")==field
+        assert page.locator('.t-impulse').count()>0
         # Decision 68: outside combat through the real cast menu; the DM call is captured.
         page.wait_for_function("!U.busy&&!U.play")
         page.evaluate("()=>{S.combat=null;closeModal();S.spellcraft.personal['lesson-ERK-03']={schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-03',name:'Sphärenortung',family:'tracking',rank:1};H().mana=40;window.__dm=[];window.dm=a=>{window.__dm.push(a)};U.busy=false;render();modal(castModal());}")

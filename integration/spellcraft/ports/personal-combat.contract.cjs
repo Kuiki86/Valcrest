@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward','spellcraftSummonAct','spellcraftSummonCommand','spellcraftSummonTick','spellcraftWebTurn','spellcraftSummonOriginal','spellcraftSummonOptions','spellcraftSummonTarget','spellcraftSummonHit','spellcraftShadowAura','spellcraftGhostDistracts','spellcraftSummonCond','spellcraftSummonHurt'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward','spellcraftSummonAct','spellcraftSummonCommand','spellcraftSummonTick','spellcraftWebTurn','spellcraftSummonOriginal','spellcraftSummonOptions','spellcraftSummonTarget','spellcraftSummonHit','spellcraftShadowAura','spellcraftGhostDistracts','spellcraftSummonCond','spellcraftSummonHurt','spellcraftImpulseResolve','spellcraftImpulseAdjust','spellcraftImpulseActive','spellcraftImpulseResists','spellcraftImpulseTick','spellcraftImpulseCell','gPush'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -661,4 +661,66 @@ test('Beschwörungen: conditions combine (lightning on wet, earth on frozen, fir
  x.g.spellcraftSummonCond(x.c,'frozen',2);hp=u.hp;x.g.spellcraftSummonHurt(x.c,10,'erde',{name:'T'});A.equal(hp-u.hp,20,'shatter');A.equal(u.cond.frozen,undefined);
  x.g.spellcraftSummonCond(x.c,'frozen',2);x.g.spellcraftSummonHurt(x.c,1,'feuer',{name:'T'});A.equal(u.cond.frozen,undefined,'thaws');
  x.g.spellcraftSummonCond(x.c,'burning',2);x.g.spellcraftSummonHurt(x.c,1,'wind',{name:'T'});A.equal(u.cond.burning,4,'wind fans the fire');
+});
+
+
+/* Decision 80: family 14, original impulse geometry and native force rules. */
+function impulseSetup(rank=1,enemies){
+ const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
+ s.spellcraft={revision:0,personal:{D1:entry('005',rank,'impulse')}};hero.mana=90;hero.coreXp={};
+ c.g.h=[0,4];c.g.cp=null;c.g.t={};delete c.g.z;delete c.g.combat2;
+ for(const [i,e] of c.en.entries()){e.x=3;e.y=i;e.hp=e.max=300;e.sz=1;e.atk=-99;e.ranged=false;e.L=1;e.cprot=0;e.shield=0;e.res={};}
+ roll(g,1);return {g,c,s,hero,e:c.en[0]};
+}
+test('005: cast validates centre before paying, uses original mana/rules, moves immediately and not twice in the round',()=>{
+ const {g,c,hero,e}=impulseSetup();e.x=3;e.y=2;const mana=hero.mana;
+ A.equal(g.spellcraftPersonalCost(g.S().spellcraft.personal.D1),4);
+ A.equal(g.spellcraftPersonalCast('D1','push:99:2'),false);A.equal(hero.mana,mana);
+ c.g.t['2,2']='deckung';A.equal(g.spellcraftPersonalCast('D1','push:2:2'),false);delete c.g.t['2,2'];
+ A.equal(g.spellcraftPersonalCast('D1','pull:1:2'),true);A.equal(hero.mana,mana-4);A.equal(hero.coreXp['005'],1);
+ A.deepEqual([e.x,e.y],[2,2]);A.equal(c.scImpulse.remaining,4);
+ A.equal(g.spellcraftImpulseResolve(c,e),false);A.deepEqual([e.x,e.y],[2,2]);
+ c.scImpulse=JSON.parse(JSON.stringify(c.scImpulse));A.equal(g.spellcraftImpulseResolve(c,e),false,'saved round stamp');
+ g.heroTurnStart();A.equal(g.spellcraftImpulseResolve(c,e),true);A.deepEqual([e.x,e.y],[1,2]);A.equal(c.scImpulse.remaining,3);
+ A.equal(g.spellcraftImpulseResolve(c,e),false,'no force at centre');
+ for(let i=0;i<3;i++)g.heroTurnStart();A.equal(c.scImpulse,undefined);
+});
+test('005: push, elite STR bonus, boss, multi-cell, protected and stasis immunity',()=>{
+ const {g,c}=impulseSetup(1,[{name:'Normal',level:1,tier:'normal'},{name:'Elite',level:1,tier:'elite'},{name:'Boss',level:1,tier:'boss'},{name:'Groß',level:1,tier:'normal'},{name:'Geschützt',level:1,tier:'normal'}]);
+ const [a,b,d,f,k]=c.en;Object.assign(a,{x:2,y:1});Object.assign(b,{x:3,y:2});Object.assign(d,{x:4,y:0,tier:'boss'});Object.assign(f,{x:3,y:3,sz:2});Object.assign(k,{x:1,y:3,cprot:1});
+ roll(g,9);A.equal(g.spellcraftImpulseResists(a,1).resisted,false);A.equal(g.spellcraftImpulseResists(b,1).resisted,true);
+ const rest=[b,d,f,k].map(t=>[t.x,t.y]);A.equal(g.spellcraftPersonalCast('D1','push:2:2'),true);
+ A.deepEqual([a.x,a.y],[2,0]);A.deepEqual([b,d,f,k].map(t=>[t.x,t.y]),rest);
+ A.equal(g.spellcraftImpulseResolve(c,b),false,'resistance also consumes the round attempt');
+ c.round++;k.cprot=0;k.scStasis={remaining:1};A.equal(g.spellcraftImpulseResolve(c,k),false);A.deepEqual([k.x,k.y],[1,3]);
+});
+test('005: collisions reuse wall/cover, unit and diagonal-corner native damage rules',()=>{
+ for(const kind of ['wall','cover','unit','corner']){
+  const {g,c,e}=impulseSetup();e.x=kind==='wall'?4:kind==='corner'?2:3;e.y=2;
+  const center=kind==='corner'?'1:1':'2:2',hp=e.hp;
+  if(kind==='cover')c.g.t['4,2']='deckung';
+  if(kind==='unit')c.g.cp=[4,2];
+  if(kind==='corner')c.g.t['3,2']='deckung';
+  A.equal(g.spellcraftPersonalCast('D1','push:'+center),true);
+  A.equal(e.hp,hp-1,kind);A.equal(!!e.cond.stunned,kind!=='unit',kind);
+  A.equal(e.x,kind==='wall'?4:kind==='corner'?2:3);
+ }
+});
+test('005: rank IV shifts for free once per round; mode preserved; form blocks only adjustment, nullzone suppresses',()=>{
+ const {g,c,hero,e}=impulseSetup(4);e.x=4;e.y=2;
+ A.equal(g.spellcraftPersonalCast('D1','pull:1:2'),true);A.deepEqual([e.x,e.y],[2,2]);
+ const mana=hero.mana,r=c.round;A.equal(g.spellcraftImpulseAdjust(2,2),true);A.equal(c.scImpulse.mode,'pull');
+ A.equal(c.round,r);A.equal(hero.mana,mana);A.equal(g.spellcraftImpulseAdjust(2,3),false);A.deepEqual([e.x,e.y],[2,2],'no extra resolution');
+ c.round++;c.spellcraftForm={form:'wolf'};A.equal(g.spellcraftImpulseActive(c),true);A.equal(g.spellcraftImpulseAdjust(2,3),false);delete c.spellcraftForm;
+ A.equal(g.spellcraftImpulseAdjust(2,3),true);
+ c.scNull={stationary:true,center:[2,3],radius:1,remaining:2};A.equal(g.spellcraftImpulseActive(c),false);A.equal(g.spellcraftImpulseCell(c,2,3).active,false);A.equal(g.spellcraftImpulseResolve(c,e),false);
+ const remaining=c.scImpulse.remaining;g.spellcraftImpulseTick(c);A.equal(c.scImpulse.remaining,remaining-1);delete c.scNull;A.equal(g.spellcraftImpulseActive(c),true);
+});
+test('005: concentration exclusion is reciprocal, while reactions, illusions and stasis coexist',()=>{
+ const {g,c,s,hero}=impulseSetup(2);s.spellcraft.personal.B=entry('G-026',1,'summon');s.spellcraft.personal.K=entry('010',1,'construct');
+ c.scSummon={};A.equal(g.spellcraftPersonalCast('D1','pull:2:2'),false);delete c.scSummon;
+ c.scConstruct={};A.equal(g.spellcraftPersonalCast('D1','pull:2:2'),false);delete c.scConstruct;
+ c.scReaction={effect:'counter'};c.scDouble={n:1};c.scScene={remaining:2};c.en[0].scStasis={remaining:1};
+ A.equal(g.spellcraftPersonalCast('D1','pull:2:2'),true);A.ok(c.scReaction&&c.scDouble&&c.scScene&&c.en[0].scStasis);
+ const mana=hero.mana;A.equal(g.spellcraftPersonalCast('B','rat'),false);A.equal(g.spellcraftPersonalCast('K'),false);A.equal(hero.mana,mana);
 });
