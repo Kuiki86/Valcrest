@@ -7,11 +7,16 @@ const root=path.resolve(__dirname,'../../../..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const registry=require('../../../spellcraft/valcrest_spellcraft_work/registry.json');
 const install=require('../../../spellcraft/valcrest_spellcraft_work/fusion_profiles.js').install;
-const sections=['strengthening','vitality','transformation','insight','imperative','illusion','stasis','control','reaction','infection','constructs','summon'];
+const sections=['strengthening','vitality','transformation','insight','imperative','illusion','stasis','control','reaction','infection','constructs','summon','impulse','ward','signal'];
 function frozenObject(src,name){
- const m=src.match(new RegExp('\\b'+name+':Object\\.freeze\\((\\{.*?\\})\\)(?:,|\\})'));
- if(!m)throw Error('NEXUS_NATIVE_BUNDLE_SECTION:'+name);
- return JSON.parse(m[1]);
+ // The generated family 14/15 objects spread a JSON data block and expose
+ // real helper functions afterward; inspect only that exported data block.
+ const start=src.indexOf(name+':Object.freeze(');if(start<0)throw Error('NEXUS_NATIVE_BUNDLE_SECTION:'+name);
+ const at=start+(name+':Object.freeze(').length,raw=src.slice(at),jsonAt=raw.startsWith('{...{')?4:0;
+ let depth=0,quoted=false,escaped=false,end=-1;
+ for(let i=jsonAt;i<raw.length;i++){const ch=raw[i];if(quoted){if(escaped)escaped=false;else if(ch==='\\')escaped=true;else if(ch==='"')quoted=false;continue;}if(ch==='"')quoted=true;else if(ch==='{')depth++;else if(ch==='}'&&--depth===0){end=i+1;break;}}
+ if(end<0)throw Error('NEXUS_NATIVE_BUNDLE_SECTION:'+name);
+ return JSON.parse(raw.slice(jsonAt,end));
 }
 function audit(){
  const data=structuredClone(registry);install(data);

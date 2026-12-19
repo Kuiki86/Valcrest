@@ -69,6 +69,7 @@ if(researchContent){
  for(const f of modelFiles)collect(path.join(arc,f));
  // Decision 57 part 2: local Discovery host (Liber Inventorum in the game).
  collect(path.join(ports,'local-discovery-host.js'));
+ collect(path.join(ports,'native-nexus-host.js'));
 }
 // Replace only literal, allowlisted internal imports. Generated IDs are relative
 // to the repository, so the result is reproducible on different build machines.
@@ -114,6 +115,7 @@ const researchExport=!researchContent?'':
  'export const practicalBenches=Object.freeze(practical.map(x=>Object.freeze({taskId:x.taskId,revision:x.revision,execute:(spec,answer)=>x.execute(structuredClone(spec),structuredClone(answer))})));\n'+
  'export function createNativeResearchWorkshop(config){const structuredTrials=structuredFactory.createStructuredResearch({sourceCommit:researchData.sourceCommit,design:design.designSnapshot(),catalogRevision:catalogue.revision,models,practical,teachingPractical:policy.teachingIds,lessons});'+
  'return host.createNativeReferenceWorkshop({...config,discovery:{...launch,...completion,...save,...registry,...assignments},lessonContent:'+json(lessonContent)+',randomSeed:()=>globalThis.crypto.getRandomValues(new Uint32Array(1))[0],structuredTrials,structuredRules:rules.createStructuredSimulationRules(structuredTrials.virtualTaskIds()),lessons,study:true});}\n'+
+ 'export function createNativeNexusHost(config){return load('+json(key(path.join(ports,'native-nexus-host.js')))+').createNativeNexusHost({...config,randomInt:max=>{const cap=0x100000000,limit=cap-cap%max;let n;do{n=globalThis.crypto.getRandomValues(new Uint32Array(1))[0];}while(n>=limit);return n%max;},newId:()=>globalThis.crypto.randomUUID()});}\n'+
  'export function createNativeDiscoveryHost(config){const {openLedgerSandbox,...rest}=config??{};if(typeof openLedgerSandbox!=="function")throw Error("DISCOVERY_LEDGER_SANDBOX");'+
  'const workshop=createNativeResearchWorkshop(rest);return load('+json(key(path.join(ports,'local-discovery-host.js')))+').createLocalDiscoveryHost({game:rest.game,workshop,openLedgerSandbox,'+
  'discovery:{...save,...registry,...assignments,...workflow,...screens,questions:drafts.questions,fingerprint:drafts.fingerprint},newId:()=>globalThis.crypto.randomUUID()});}\n';

@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "status": "SOURCE_BOUND_REVIEW_ONLY",
-  "main": "96e79b5f347bfe1cf9d1ca867d27bafd0c5608af",
+  "main": "e54b37d20d786e007ad1ef488cda55a7698bdff0",
   "sourceBlobs": {
     "registry": "eb84b5979bf8492b16f99e10e04868ad7a7c2050",
     "fusionProfiles": "3166d0acc86cffe83c1b7ebeb9b4487fdb3577ce",
-    "combatBundle": "7ac9b215fb406cd486d989b1bfc75c55b7113d3e",
-    "combat": "2913c91c3575857700ce9dea7c0a5c7650ca36f5",
-    "teacher": "34613650be7e7e422a6ef03e1cbea2fec0c0c390",
-    "personalContracts": "5b70b3025f609ed892d4cd47d03065dcd510e3b7",
-    "decisionLog": "00931d11930a9d1a9e5d2d9c27d42e3a7b58316f"
+    "combatBundle": "47434a0e10d6221b1c628e8be445728d10914c93",
+    "combat": "524c6af7190a807904f34b6f51a8ce0b140ffc86",
+    "teacher": "fa7a37706e98a3cca2c8bfd55c3a3ab42429d715",
+    "personalContracts": "740b54fed382ab6edf423e61d6c450f00d850d55",
+    "decisionLog": "d98fa04d1b85a38d63f2363e7e6138c2b9e46fac"
   },
   "notes": [
     "Current main snapshot, not proof of release deployment or all spell reachability.",
@@ -20,17 +20,15 @@
   "inventory": {
     "originalNativeCores": 35,
     "additionalCores": 24,
-    "nativeTeacherAndBundleMapped": 15,
-    "missingNativeCoreBindings": 9,
+    "nativeTeacherAndBundleMapped": 17,
+    "missingNativeCoreBindings": 7,
     "registeredAdditionalFusions": 134,
-    "bundledFusionQuotes": 73,
-    "quotedWithMissingCoreRole": 7,
-    "quotedWithAllCoreRolesMapped": 66,
-    "notQuoted": 61
+    "bundledFusionQuotes": 75,
+    "quotedWithMissingCoreRole": 5,
+    "quotedWithAllCoreRolesMapped": 70,
+    "notQuoted": 59
   },
   "missingCoreIds": [
-    "002",
-    "005",
     "009",
     "011",
     "015",
@@ -41,9 +39,7 @@
   ],
   "quotedWithMissingCoreRoleIds": [
     "pair:011:umlenkfeld",
-    "pair:002:010",
     "pair:018:G-034",
-    "pair:002:018",
     "pair:011:018",
     "pair:009:ERK-01",
     "pair:011:ERK-02"
@@ -52,7 +48,6 @@
     {
       "proposedGroup": "Runen/Siegel",
       "coreIds": [
-        "002",
         "009"
       ],
       "existingModules": [
@@ -90,7 +85,6 @@
     {
       "proposedGroup": "Impuls und Schall",
       "coreIds": [
-        "005",
         "G-034"
       ],
       "existingModules": [
@@ -127,20 +121,24 @@
       "name": "Sphärenbindung",
       "nativeBundleFields": [
         "summon",
-        "constructs"
+        "constructs",
+        "impulse",
+        "signal"
       ],
       "nativeMarkers": [
         "spellcraftSummonCast",
-        "spellcraftConstructCast"
+        "spellcraftConstructCast",
+        "spellcraftImpulseActive",
+        "spellcraftSignalConcentration"
       ],
       "testMarkers": [
         "Konstrukte: engine tables; one construct at a time",
-        "Wesenbeschwörung: acts automatically"
+        "Wesenbeschwörung: acts automatically",
+        "families 14 + 15: real impulse movement crosses native ward and begins a magical signal"
       ],
-      "observedMechanism": "Die native Konzentrationsregel schließt gleichzeitiges Konstrukt und Beschwörung aus; Dauer, Ende und Befehle sind bereits umgesetzt.",
+      "observedMechanism": "Die native Konzentrationsregel schließt gleichzeitiges Konstrukt und Beschwörung aus; Dauer, Ende und Befehle sind bereits umgesetzt. Impulsfeld und Peilnetz teilen die native Konzentrationsgrenze; keine zusätzliche Bindungsressource.",
       "limits": "Ein magischer Bindungsaspekt darf nur diesen nachgewiesenen Kontakt/Unterhalt als Grundlage verwenden. Keine allgemeine Bindungsressource, kein Bonus und keine Rune ohne eigene Abnahme.",
       "dependentCoreIds": [
-        "002",
         "009",
         "011"
       ],
@@ -300,18 +298,22 @@
     {
       "name": "Verankerung",
       "nativeBundleFields": [
-        "control"
+        "control",
+        "ward",
+        "signal"
       ],
       "nativeMarkers": [
-        "spellcraftNullCast"
+        "spellcraftNullCast",
+        "spellcraftWardObject",
+        "spellcraftSignalStations"
       ],
       "testMarkers": [
-        "Nullzone rank IV: radius 2, stationary option; a stasis inside ends"
+        "Nullzone rank IV: radius 2, stationary option; a stasis inside ends",
+        "Frühwarnsystem: normal movement is silent, magical movement and newly created magic are sampled only once"
       ],
-      "observedMechanism": "Ortsfeste Nullzone ist bereits ein konkreter, begrenzter Fall.",
-      "limits": "Runenverankerung und Objekt-/Anker-Persistenz gehören zu den noch anzubindenden Rune- und Raumfamilien; keine allgemeine Verankerungsfähigkeit.",
+      "observedMechanism": "Ortsfeste Nullzone ist bereits ein konkreter, begrenzter Fall. Wächterrune bindet ein tatsächlich vorhandenes Objekt; Signalzauber nutzen geprüfte Stationen.",
+      "limits": "Keine allgemeine Verankerungsfähigkeit: Siegel-/Raumfamilien 009 und 011 noch abwarten; keine neuen Aspektbeziehungen ohne Abnahme.",
       "dependentCoreIds": [
-        "002",
         "009",
         "011"
       ],
@@ -386,14 +388,12 @@
     "pair:015:G-034",
     "pair:G-034:kraftstoss",
     "pair:ERK-02:jaegermal",
-    "pair:002:ERK-02",
     "pair:ERK-02:ERK-03",
     "pair:ERK-03:jaegermal",
     "pair:008:ERK-03",
     "pair:011:ERK-03",
     "pair:ERK-01:ERK-03",
     "pair:009:ERK-03",
-    "pair:002:ERK-03",
     "pair:009:heiligeslicht",
     "pair:012:018:ALT-029",
     "pair:015:ERK-01:ALT-036",

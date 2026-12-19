@@ -243,3 +243,55 @@ Main-Abgleich `96e79b5f347bfe1cf9d1ca867d27bafd0c5608af` (keine Aussage über Li
 Der Abgleich benennt für alle zehn vorgeschlagenen magischen Aspekte konkrete native Bundlefelder, Host-Funktionen und vorhandene Contract-Testbezüge bzw. fehlende Familien und Grenzen. Sphärenbindung etwa kann die vorhandene gemeinsame Konzentrationsregel für Beschwörung und Konstrukt illustrieren; sie erschafft keine neue Ressourcen- oder Bindungsmechanik. Regeneration unterscheidet Eigenregeneration der Naturbeschwörung, Heilung durch Lebenshüter und temporäre Vitalitätswerte. Bei Resonanzbindung oder materiellen Zerfall fehlen noch echte native Mechanismen. Keine neuen Aspekte oder Relationen werden automatisch aufgenommen.
 
 Nächste isolierte Familie in Vorbereitung: Ätherischer Impuls 005. Originalengine `impulse_field.js` plus `force_engine.js` und globaler Effekt-/Konzentrationsvertrag. Native Zielgruppen, Tickzeit, Resistenz, Kollisionsfolge und Aktionskosten der Rang-IV-Verstellung müssen mit dem Nutzer geklärt werden; keine stillen Spielregelentscheidungen.
+
+## Bestandsabgleich 19.12.2026 — Familien 14 und 15
+
+Referenz Main `e54b37d20d786e007ad1ef488cda55a7698bdff0`. Die vorigen
+Zahlen beziehen sich auf den historischen Stand 18.12. Die native
+Anbindung für 005 Ätherischer Impuls und 002 Wächterrune ist jetzt
+im Lehrregister und im generierten Kampf-Bundle nachgewiesen; die
+Signal-Fusionen ergänzen das Bundle. Keine pauschale Freigabe der
+Forschungsprofile aus einer bloßen Engine- oder Quote-Anbindung.
+
+- 35 ursprüngliche native Kerne, 17 von 24 zusätzlichen Kernen in
+  Lehrregister und Bundle; noch 7 ohne diese Anbindung:
+  009, 011, 015, 016, G-034, Leichenexplosion, Tiersprache.
+- 75/134 zusätzliche Fusions-Quotes im Bundle; davon 70 mit beiden
+  Kernrollen im Bestand, 5 mit mindestens einer fehlenden Rolle,
+  59 weitere ohne Quote. Ausführbarkeit und native Voraussetzungen
+  bleiben getrennt zu prüfen.
+- Der neue `host/nexus-profile-index.cjs` löst alle 203 Forschungsziele
+  und die 4 getrennten Form-/Variantenprofile gegen das tatsächlich
+  installierte Spellcraft-Register sowie die 123 vorhandenen Lehren
+  und Entscheidung 46 auf. Er erkennt Katalogdrift, falsche Rollen,
+  frei erfundene IDs, nicht bestätigte Freigaben und abweichende
+  Lehrverweise. Direkte Beziehungen und vorgeschlagene Lehren bleiben
+  getrennt. Auch ein später vorhandener Quote macht keine Review-Zeile
+  automatisch verlosauswahlberechtigt. 0 von 203 sind im aktuellen
+  Review-Index als laufzeitfreigegeben markiert.
+- Offene Abnahme: Kern-EP-Menge, leere Kern-EP-Pools, Anzahl Ersatzrätsel,
+  Verhältnis neuer Forschungsaufträge zu klassischem Unterricht und
+  klassischer Fusionschance, fachliche/Schwierigkeits-Abnahme der
+  konkreten Zielprofile. Diese offenen Punkte sind keine Freigabe.
+
+## Nutzerabnahme 19.12.2026 – verbindlich
+
+- +5 Kern-EP, gekappt an der bestehenden 150-EP-Meisterschaftsgrenze.
+- Leerer Pool aller drei Belohnungskategorien: genau drei zufällige,
+  lösbare Nexus-Rätsel der Stufen I–III; nur nach Erfolg +50 Basis-
+  Charakter-EP über die echte native `gainXP`-Funktion.
+- Die neue Nexus-Verweisregel betrifft die Forschungswerkstatt, nicht
+  den alten Unterricht, die Akademie oder das Kraftwirken. Das Gerät
+  selbst ist nur in der bestehenden Zauberwerkstatt im Arkanum nutzbar.
+- Klassische Fusion nach vollständiger Forschung garantiert, ansonsten
+  unveränderte native Voraussetzungen und Materialkosten. Herkömmlicher
+  Fusionsweg bleibt unverändert.
+- Ziehung ausschließlich fachlich und technisch vollständig geprüfter
+  Profile. 203 Profile bleiben vorbereitet, neue Aspekte/Kanten nur
+  einzeln nach Nutzerabnahme. Funke: drei konkrete Thermica-Aufgaben
+  sowie THE-001 und THE-010 mit vorhandenen Voraussetzungen persönlich
+  abgenommen, Freigabe erst nach vollständiger technischer Prüfung.
+- Material je neuer gültiger Tafel: 1 Arkanstaub; beim ersten gültigen
+  Einsetzen ab III zusätzlich einmalig je Rätsel: III Bindungsessenz,
+  IV Runentinte, V Arkankristall. Keine Erstattung bei Entfernen,
+  Rückgängig, Reset und Abbruch.

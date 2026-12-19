@@ -208,6 +208,75 @@ try:
         page.locator('[data-a="personalCast"][data-v="D-fire"]').click()
         page.wait_for_function("!U.busy&&!U.play&&C().scSummon?.label==='Feuerelementar'")
         assert page.locator('.t-construct').count()>=1
+        # Decision 80: learned core via native combat menu, real battlefield movement and visible field.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("""()=>{S.combat=null;if(!H().cores.includes('verwirrung'))H().cores.push('verwirrung');H().coreXp={...H().coreXp,verwirrung:75,'005':1000};profLessonReward('verz');if(S.spellcraft.personal['lesson-005']?.family!=='impulse')throw Error('005 not taught');startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C(),e=c.en[0];e.hp=e.max=999;e.atk=-99;e.L=1;e.cprot=0;c.target=e.id;H().mana=60;const [hx,hy]=c.g.h;const cells=[];for(let y=0;y<gH();y++)for(let x=0;x<gW();x++)if(Math.max(Math.abs(x-hx),Math.abs(y-hy))>1&&gFree(x,y,e))cells.push([x,y]);const center=cells.find(([x,y])=>spellcraftImpulseAnchor(c,x,y,4)&&cells.some(([a,b])=>Math.max(Math.abs(x-a),Math.abs(y-b))===1&&gFree(a,b,e)));const from=cells.find(([x,y])=>Math.max(Math.abs(x-center[0]),Math.abs(y-center[1]))===1&&gFree(x,y,e));e.x=from[0];e.y=from[1];window.__impulseCenter=center;window.__rnd=window.__rnd||Math.random;Math.random=()=>0;U.busy=false;U.play=false;U.cmenu='zau';render();}""")
+        page.locator('[data-a="impulsePick"][data-v="lesson-005"]').click()
+        page.locator('#mbox [data-a="impulseCenter"][data-x="pull"]').click()
+        cx,cy=page.evaluate("window.__impulseCenter")
+        page.locator(f'#mbox [data-a="personalCast"][data-x="pull:{cx}:{cy}"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&!!C().scImpulse")
+        assert page.evaluate("()=>C().log.some(l=>String(l).includes('wird angezogen'))")
+        assert page.locator('.t-impulse').count()>0
+        page.evaluate("()=>{Math.random=window.__rnd;U.cmenu='zau';render();}")
+        page.locator('[data-a="impulseAdjustPick"]').click()
+        old_round=page.evaluate("()=>C().round")
+        page.locator('#mbox [data-a="impulseAdjust"]:not([disabled])').first.click()
+        page.wait_for_function("!U.busy&&!U.play&&C().scImpulse.lastShift===C().round")
+        assert page.evaluate("()=>C().round")==old_round
+        field=page.evaluate("()=>C().scImpulse")
+        page.evaluate("async()=>{save();await flush();}")
+        page.reload(wait_until='domcontentloaded');continue_slot()
+        assert page.evaluate("()=>C().scImpulse")==field
+        assert page.locator('.t-impulse').count()>0
+        # Family 15: the actual official lesson, real target choice, alarm, and saved ward.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("()=>{S.combat=null;S.scene={...S.scene,ort:'Übungsarena'};if(!H().cores.includes('runenwall'))H().cores.push('runenwall');profLessonReward('runen');startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C(),e=c.en[0];e.hp=e.max=999;e.atk=-99;e.x=4;e.y=0;e.ranged=true;c.g.h=[1,3];c.g.cp=null;delete c.g.z;const E=ValcrestEnvironment,o=E.instantiate('mirror',2,3,'ward-browser');c.g.combat2={seed:77,tiles:Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)})),objects:[o],terrain:E.terrain([o]),zones:[]};c.g.t=c.g.combat2.terrain;H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="wardPick"][data-v="lesson-002"]').click()
+        page.locator('#mbox [data-a="wardConfigure"][data-x="ward-browser"]').click()
+        page.locator('#mbox [data-a="wardInscribe"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&spellcraftWardRows().length===1")
+        assert page.evaluate("()=>H().mana")==38
+        assert page.evaluate("()=>{C().g.h=[1,3];return gCombat2Action({type:'rotate',targetId:'ward-browser'})}")
+        assert page.evaluate("()=>S.spellcraft.wardAlarms?.some(a=>a.text.includes('Auslöser unbekannt'))")
+        page.evaluate("async()=>{save();await flush();}")
+        page.reload(wait_until='domcontentloaded');continue_slot()
+        assert page.evaluate("()=>spellcraftWardRows()[0]?.objectId")=='ward-browser'
+        page.evaluate("()=>{U.cmenu='zau';render();}")
+        page.locator('[data-a="wardManage"]').click()
+        expect(page.locator('#mbox')).to_contain_text('Auslöser unbekannt')
+        page.locator('#mbox [data-a="wardRelease"]').click()
+        assert page.evaluate("()=>spellcraftWardRows().length")==0
+        # Signal fusions: existing spell menu, actual sensor learning, actual native healer spell, two stations.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("()=>{S.combat=null;closeModal();S.scene={...S.scene,ort:'Übungsarena'};S.spellcraft.personal['lesson-ERK-02'].rank=4;for(const [id,effectId,name] of [['sig-warn','pair:002:ERK-02','Ätherisches Frühwarnsystem'],['sig-net','pair:002:ERK-03','Sphärenpeilnetz']])S.spellcraft.personal[id]={schemaVersion:1,source:'rediscovery',experimental:false,effectId,name,family:'signalFusion',rank:4};startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C(),e=c.en[0];c.g.h=[1,3];c.g.cp=null;delete c.g.z;e.x=3;e.y=1;e.ranged=true;e.hp=e.max=999;e.atk=-99;e.shield=5;c.g.combat2={seed:78,tiles:Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)})),objects:[],terrain:{},zones:[]};c.g.t={};H().mana=80;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="personalCast"][data-v="lesson-ERK-02"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&spellcraftSignalKnown(C()).some(s=>s.id.startsWith('enemy:'))")
+        anchor=page.evaluate("()=>spellcraftSignalKnown(C()).find(s=>s.id.startsWith('enemy:')).id")
+        page.evaluate("()=>{U.cmenu='zau';render();}")
+        page.locator('[data-a="signalPick"][data-v="sig-warn"]').click()
+        page.locator('#signalS1').select_option('1,3')
+        page.locator('#mbox [data-a="signalCast"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&spellcraftSignalEffects(C()).some(x=>x.kind==='warning')")
+        assert page.evaluate("()=>{const e=C().en[0];e.role='heiler';e.rc=0;e.hp=400;e.max=999;return roleAct(e)}")
+        page.evaluate("()=>spellcraftSignalTick(C())")
+        assert page.evaluate("()=>C().log.some(l=>String(l.t??l).includes('Frühwarnsystem: magisches Signal'))")
+        page.evaluate("()=>{U.cmenu='zau';render();}")
+        page.locator('[data-a="signalPick"][data-v="sig-net"]').click()
+        page.locator('#signalS1').select_option('0,3')
+        page.locator('#signalS2').select_option('4,3')
+        page.locator('#signalAnchor').select_option(anchor)
+        # Keep the actual hostile healer below its heal threshold but above the surrender threshold.
+        assert page.evaluate("()=>C().en[0].hp/C().en[0].max>=.3")
+        assert page.evaluate("()=>H().mana>=spellcraftPersonalCost(S.spellcraft.personal['sig-net'])")
+        assert page.evaluate("()=>!C().scSummon&&!C().scConstruct&&!C().scImpulse&&!spellcraftSignalConcentration(C())")
+        page.locator('#mbox [data-a="signalCast"]').click()
+        page.wait_for_function("!U.busy&&!U.play")
+        state=page.evaluate("()=>({combat:!!C(),mana:H().mana,signals:C()?.scSignals,known:spellcraftSignalKnown(C()),log:C()?.log?.slice(-12),heroHP:H().hp,enemies:C()?.en?.map(e=>({hp:e.hp,x:e.x,y:e.y,shield:e.shield}))})")
+        assert page.evaluate("()=>!!C()&&spellcraftSignalConcentration(C())"),state
+        region=page.evaluate("()=>spellcraftSignalEffects(C()).find(x=>x.kind==='network').rows[0]?.region")
+        assert region and region[0]!=region[1],region
+        assert page.evaluate("()=>spellcraftSignalEffects(C()).find(x=>x.kind==='network').rows.every(x=>Object.keys(x).join() === 'region')")
         # Decision 68: outside combat through the real cast menu; the DM call is captured.
         page.wait_for_function("!U.busy&&!U.play")
         page.evaluate("()=>{S.combat=null;closeModal();S.spellcraft.personal['lesson-ERK-03']={schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-03',name:'Sphärenortung',family:'tracking',rank:1};H().mana=40;window.__dm=[];window.dm=a=>{window.__dm.push(a)};U.busy=false;render();modal(castModal());}")
@@ -222,7 +291,7 @@ try:
         assert page.evaluate("()=>window.__dm[1].kind")=='spellcraftStory'
         assert not errors,errors
         context.close();browser.close()
-        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung, Imperativer Impuls halt, Trugzwilling veil, Zeitstasis, Gezielter Bann and Nullzone, Gegenzauber, Seuchenfluch, Ätherische Hand, Wesenbeschwörung, Feuerelementar ('+engine+')')
+        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung, Imperativer Impuls halt, Trugzwilling veil, Zeitstasis, Gezielter Bann and Nullzone, Gegenzauber, Seuchenfluch, Ätherische Hand, Wesenbeschwörung, Feuerelementar, Ätherischer Impuls, Wächterrune, Frühwarnsystem, Sphärenpeilnetz ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)

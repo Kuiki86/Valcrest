@@ -30,7 +30,7 @@ function rc11KnowledgeSync(){const rc=globalThis.VC_RC11;if(!S||!rc?.knowledgeSt
 const RC11_RUNE_KNOWLEDGE_RULE=Object.freeze([Object.freeze({kind:'magic',field:'knowledgeId',when:Object.freeze({context:'rune-resonance'})})]);
 function rc11DiscoverRune(id){const rc=globalThis.VC_RC11;if(!rc||!S?.combat||M().rc11Flags?.b18Formula!==id||!rc.runeFormulas.some(f=>f.id===id))return false;const old=rc11KnowledgeSync(),key='rune:'+id;if(rc.hasKnowledge(old,'magic',key))return false;S.rc11Knowledge=rc.knowledgeTransition(old,{hostConfirmed:true,success:true,context:'rune-resonance',knowledgeId:key},RC11_RUNE_KNOWLEDGE_RULE);S.rc11RuneKnowledge=rc.runeFormulas.filter(f=>rc.hasKnowledge(S.rc11Knowledge,'magic','rune:'+f.id)).map(f=>f.id);return rc.hasKnowledge(S.rc11Knowledge,'magic',key);}
 function rc11Known(kind,id){const rc=globalThis.VC_RC11;return Boolean(rc?.hasKnowledge(S?.rc11Knowledge,kind,id));}
-function save(){geoKnowledgeSync();rc11KnowledgeSync();if(S?.hero&&S.inv)bagSync();devFund();if(S&&S.persistPending&&!S.combat){delete S.persistPending;persistMigrate()}if(S&&!S.combat)persistInit();dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1200)}
+function save(){if(S&&!S.combat&&typeof spellcraftWardReconcile==='function'&&S.spellcraft?.wardRunes?.length)spellcraftWardReconcile(null);geoKnowledgeSync();rc11KnowledgeSync();if(S?.hero&&S.inv)bagSync();devFund();if(S&&S.persistPending&&!S.combat){delete S.persistPending;persistMigrate()}if(S&&!S.combat)persistInit();dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1200)}
 function trimState(){S.log=S.log.slice(-40);S.memory=S.memory.slice(-30)}
 async function flush(){if(saving||!dirty||!S)return;saving=true;dirty=false;
  const key=lkey(U.slot||1);

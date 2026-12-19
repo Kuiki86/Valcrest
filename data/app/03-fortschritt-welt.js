@@ -31,6 +31,27 @@ function spellcraftNativeWorkshopPorts(){
  return Object.freeze({game:Object.freeze({S:()=>S,U:()=>U,persistValid,tx,save,SUBJ,KRAFTSCHULE,MATS:Object.freeze({...MATS}),
   vcWorkshopHere,chronoOpen,kraftOpen,canKraft,advanceWorkshopTime:minutes=>{if(!Number.isSafeInteger(minutes)||minutes<=0||minutes>1440)throw Error('RESEARCH_TIME_RULE');advMin(minutes);}}),openIsolated:spellcraftOpenWorkshopDraft});
 }
+// Nexus uses the same native character, mastery and save/ledger writers.
+// Existing traditional teaching and Spellcraft purchases are untouched.
+function spellcraftNexusHere(){
+ return U.screen==='game'&&['story','spells'].includes(U.view)&&[1,2,3].includes(U.slot)&&
+  S.loc==='arkanum'&&vcWorkshopHere()&&/zauberwerkstatt|werkstatt der magier/.test(vcPlace())&&
+  !S.combat&&!S.suspendedCombat&&!S.persistPending&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&!S.rc11Narrative?.vision;
+}
+function spellcraftNativeNexusPorts(){
+ const ports=spellcraftNativeWorkshopPorts();
+ return Object.freeze({...ports,game:Object.freeze({...ports.game,
+  nexusHere:spellcraftNexusHere,
+  nexusCoreXpCandidates:()=>{
+   const ids=new Set((H().cores??[]).filter(k=>Object.hasOwn(CORES,k)));
+   for(const [,e] of spellcraftPersonalKnown())if(SPELLCRAFT_CORE_FAMILIES.includes(e.family))ids.add(e.effectId);
+   return [...ids].sort().map(id=>({id,xp:coreXP(id)}));
+  },
+  // Individually accepted native starter core, no canonical core prerequisites.
+  // Additional profiles must add their true native eligibility checks here.
+  nexusCoreEligible:id=>id==='funke'&&CORES[id]?.k==='dmg'&&CORES[id]?.el==='feuer'&&CORES[id]?.m===2&&!profKnows(id)
+ })});
+}
 // Explicit local-only installation. The deployment supplies verified assignment and
 // identity ports; nothing is installed merely because this source is loaded.
 async function spellcraftInstallWorkshopHost(config){
@@ -414,7 +435,7 @@ function envFor(hint){const g=s=>/öl|fackel|kerze|feuer|lampe|glut|ofen|pulver/
 function useEnv(i){const c=C(),x=(c.env||[])[i];if(!x||x.used)return false;x.used=1;const t=target();const r=check(x.all?'Athletik':'Akrobatik',x.all?'STR':'GES',12+Math.floor(H().level/4));clog(`Umgebung – ${x.n}: ${r.txt}`);
  if(r.ok){const tg=x.all?alive():[t].filter(Boolean);for(const e of tg)hitEnemy(e,(dice(x.d[0],x.d[1])+Math.floor(H().level/2))*(x.all?.75:1)*(r.n===20?2:1),x.el,{src:x.n,cond:x.cond||undefined})}else clog('Es misslingt – der Moment ist vorbei.');return true}
 function gCombat2Context(){const c=C(),b=globalThis.ValcrestInteractionBridge;if(!c?.g?.combat2||!b||c.charging)return null;return b.context(c.g.combat2,c.g,c.en,0);}
-function gCombat2Action(action){const c=C(),b=globalThis.ValcrestInteractionBridge,ctx=gCombat2Context();if(!ctx||!b)return false;const r=b.execute(ctx,action);if(!r.ok){clog(gCombat2Reason(r.reason));return false;}c.g.combat2=r.state;c.g.t=r.state.terrain;gCombat2Log(r.events);return true;}
+function gCombat2Action(action){const c=C(),b=globalThis.ValcrestInteractionBridge,ctx=gCombat2Context();if(!ctx||!b)return false;const r=b.execute(ctx,action);if(!r.ok){clog(gCombat2Reason(r.reason));return false;}const prior=c.g.combat2.objects;c.g.combat2=r.state;c.g.t=r.state.terrain;gCombat2Log(r.events);if(typeof spellcraftWardInteract==='function')spellcraftWardInteract(c,'friendly',r.events,prior);return true;}
 function gCombat2Reason(reason){return ({outOfReach:'Das Objekt ist nicht erreichbar.',missingTarget:'Kein passendes Objekt vorhanden.',noReachableTarget:'Kein passendes Objekt erreichbar.',requiresWater:'Du benötigst Wasser.',blockedDestination:'Das Zielfeld ist blockiert.',blockedRoute:'Der Weg darf nicht versperrt werden.',insufficientActions:'Keine Aktion verfügbar.',noOil:'Das Fass enthält kein verfügbares Öl.'})[reason]||'Diese Aktion ist derzeit nicht möglich.';}
 function gCombat2Buttons(options){return options.map(o=>'<button class="bt-item" data-a="combat2Act" data-v="'+esc(o.action.type)+'" data-id="'+esc(o.action.targetId)+'"><span>'+esc(o.objectName||o.name)+' ('+(o.x+1)+'/'+(o.y+1)+') – '+esc(o.label||globalThis.ValcrestInteractionBridge.labels[o.action.type])+'</span><span class="bt-cost">1 Aktion</span></button>').join('');}
 function envRow(){const c=C();const ctx=gCombat2Context();if(ctx){const options=globalThis.ValcrestInteractionBridge.options(ctx);return '<div class="small mute" style="margin:10px 0 6px">Umgebung nutzen</div><div class="bt-list">'+(options.length?gCombat2Buttons(options):'<span class="small mute">Keine erreichbare Objektaktion.</span>')+'</div>';}const l=(c.env||[]).map((x,i)=>[x,i]).filter(([x])=>!x.used);if(!l.length)return'';return`<div class="small mute" style="margin:10px 0 6px">Umgebung nutzen</div><div class="row">${l.map(([x,i])=>`<button class="sm" data-a="envUse" data-i="${i}">${esc(x.n)} <span class="small mute">${x.all?'alle':'Ziel'}${x.cond?' · '+COND[x.cond]:''}</span></button>`).join('')}</div>`}
