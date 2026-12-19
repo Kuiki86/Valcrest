@@ -1,0 +1,55 @@
+# Familie 15 – Wächterrune (002) · Native Integrationsvorbereitung
+
+**Status 19.12.2026: Entwurf, keine aktivierte Spielmechanik.** Basis `96e79b5f347bfe1cf9d1ca867d27bafd0c5608af`. Eine Familie pro Entwurfs-PR. Familie 14 (#265) wird unabhängig geprüft und nicht dupliziert. Vor nativer Änderung der gemeinsamen Kampfdateien erneut mit dem aktuellen main und #265 abgleichen.
+
+## 1. Bestätigter Ausgangspunkt (keine neuen Spielregeln)
+
+- `valcrest_spellcraft_work/registry.json`: 002, Wächterrune, Runenmagie, 2 Mana, keine Kern-/Stufenvoraussetzung. Runenwall kostet ebenfalls 2 Mana; nach Entscheidung 58 bleibt bei Gleichstand die vorhandene Lehrreihenfolge erhalten. 009 (Arkane Siegelrune, eigener späterer Familien-PR) verlangt Runenwall II.
+- `rune_permission.js`, `test_rune_permission.js`, `test_ward12.js`: dauerhafte Bindung an konkretes host-authorisiertes Objekt; Berührung/Reichweite 1, keine Nullzone/geschütztes Feld, keine Konzentration, eine gebundene Rune je Objekt, Eigentümerlimit = Kernrang über alle aktiven Runen. Trigger erzeugt keine eigenen Schadenswerte. Einmaligkeit/Wiederverwendbarkeit ist ein Host-Parameter; kein mehrfaches Auslösen derselben Ereignis-ID. Entfernung nur autorisiert: Eigentümerfreigabe, bestätigte Zerstörung bzw. erfolgreicher Bann.
+- Rang I: 1 Rune, Betreten; II: 2 Runen, Eigentümer-Fernauslösung; III: 3 Runen, Filter any/hostile/friendly; IV: 4 Runen, Netzwerk-ID. Rang V (Bedingung/Verzögerung) ist im nativen Spiel noch nicht erreichbar, keine künstliche Freischaltung.
+- Entscheidung 04/25: Bann löst die Bindung eines verknüpften Hextech-Gegenstands ohne Haltbarkeitsverlust, intakte Mine wieder aufnehmbar. Entscheidung 35: `PERSONAL_MINE_REVIEW` bleibt bestehen, bis Objekt-/Inventartransaktion und Entschärfung atomar nachgewiesen sind. Der native Hextech-Minenpfad ist noch nicht nachgewiesen; keine Simulation von Minen, kein Schaden durch die Rune. Kritischer D04-Widerruf nur für zugehörige Bindung; unbefristet, gewöhnlicher Widerruf review-required; keine erfundene Laufzeit.
+- Vorige Entscheidung 73 schränkt Runen/Siegel/Fallen beim bisherigen Bann auf die Geschichte ein. Jede Erweiterung der nativen Rune-/Bannanwendung muss diese Grenze explizit berücksichtigen und darf Hauptquest-/geschützte Objekte nicht antasten. Die vorhandene story-only Imperative Wächterrune (`pair:002:018`, Entscheidung 70) bleibt unverändert.
+- Keine neue Grundkern-ID; keine eigenständige Rechte-, Inventar-, Standort-, Zeit- oder Fortschrittsverwaltung.
+
+## 2. Tatsächlicher Valcrest-Host
+
+| Quelle | Vorhanden | Nativ zu integrieren – nach Abnahme |
+|---|---|---|
+| `data/app/05-orte-darstellung.js` | `PROF_SCHOOLS.runen`, Runenwall, Lern-/Kauf-/Kern-EP-Pipeline | 002 erst nach vollständiger nativer Funktion und Tests in Corvin Hales Runenmagie-Liste. 2 Mana, ohne neue Voraussetzung. |
+| `data/combat-environment.js` | sichtbare und versteckte Objekte mit `instanceId`, Typ, Position, Zustand, HP; begehbare Objekte und blockierende Deckung | Objekt nur aus aktuell gültiger sichtbarer Arena-/Standortinstanz; keine erfundenen Türen, Kisten, Ziel-IDs oder Minen. |
+| `data/combat-environment-persistence.js` | Standort-Snapshot, `locationId`, Seed, Objekt-IDs, Zustände; Restore kann Größe/Konflikt ablehnen | Laufzeitbindung mit kanonischer Standort-/Objektidentität, keine doppelte Objektkopie; kein versehentliches Binden an gleichnamiges Objekt anderer Arena; Migrations- und Reparatur-/Zerstörungsfälle testen. |
+| `data/combat-interactions.js` / `data/combat-interaction-bridge.js` | autoritative bestätigte Aktion mit `instanceId`, Ereignis, tatsächlicher Objektposition; Preview ist keine Aktion | Nur erfolgreich bestätigte Objektinteraktionen als Trigger prüfen, niemals UI-Preview, fehlgeschlagene Aktion oder DM-Freitext. |
+| `data/app/04-kampf.js` | reale Bewegungen, Gegnerzug, Stoß-/Zug-/Kollisionsregeln, Kampf-/Zeitlog, Autorisierungs- und Nullzonenpfade | Echte Eintrittsereignisse pro Schritt, inklusive Mehrfeld-Einheiten, normaler/erzwungener Bewegung und späterer Rückkehr. Bestätigte Standort-/Objektidentität. Nach #265 abgleichen, keine konkurrierende Kampfdateiänderung. |
+| `data/app/02-speicher-dm.js`, `data/spellcraft-native-effects.js`, `ports/revocation.js` | bestehender Spielstand und Herkunft/Widerruf; isolierte Rune bereits modelliert, native Weltprojektion noch nicht freigegeben | **Eine** persistente autoritative Bindung, kein zweiter Save, keine parallele Rechteverwaltung, Quellen-ID und Eigentümer; Prüfung Scope, Revision, Wiederholung, Löschung und Welt-/Kampf-Wechsel. |
+| `data/app/07-systeme-klang.js`, `08-oberflaeche.js` | Zaubermenü und Arena-Rendering, Status, vorhandene Buch-/DM-UI | echte Auswahl der berührbaren Objekte, Eigentümer-Ansicht und bestätigter Alarm; kein Nebensimulator, keine fremden Runen-/Signaturinformationen. |
+
+Originalregel- und Transaktionslogik über gemeinsame Engine-/native Host-Adapter nutzen, nicht unabhängig neu balancieren. `rune_permission.js` bleibt Referenz für Objektbindung, Ranggrenzen, Trigger-Autorisierung, Filter, Deduplizierung und Entfernung. Keine isolierte Kopie als produktiven Erfolg ausweisen.
+
+## 3. Offene Autorentscheidungen (nicht als freigegeben behandeln)
+
+- Basisalarm: Informationsgehalt/Distanz; **kein Schaden** aus Basisrune.
+- Wiederverwendbarkeit: einmalig oder wiederverwendbar (original host-parametrisiert).
+- Gültige Eintritts-/Interaktionsereignisse, insbesondere blockierende Objekte.
+- Fernauslösung Rang II, Kosten/Aktion und erlaubter Standort.
+- Netz Rang IV: Semantik von gemeinsamem Alarm/Fernauslösung, Wiederholungsschutz.
+- Persistenz bei nicht dauerhaft identifizierbaren improvisierten Arenaobjekten.
+- Außerhalb des Kampfes: nur echte hostbestätigte Ereignisse, niemals frei erfundene NPC-Bewegung/Alarme.
+- Bewegtes/zerstörtes Trägerobjekt: mitwandern oder Bindung beenden.
+- Weiterführende Entscheidungen nach Basiskern: native Bann-/Sichtbarkeit-/Standortberechtigung, sichere Integration der Fusionen. Keine neue Mechanik vor Bestätigung.
+
+## 4. Registrierte Fusionen (separat innerhalb dieser Familie prüfen)
+
+- `pair:002:ERK-02` **Ätherisches Frühwarnsystem**: bestehende `signal_fusion_engine.js` (kind warning, keine Konzentration, 1 Station, Sensor-Radius und -Dauer, nur tatsächlich eintretende magische Signale, Ausschluss nur bekannter Signaturen; Rang IV Richtung, keine exakte Position/Identität).
+- `pair:002:ERK-03` **Sphärenpeilnetz**: kind network, Konzentration, 2 unterschiedliche autorisierte Stationen, bekannte Ankersignatur, beide Stationen müssen detektieren; Originaltriangulation liefert unsicheren Bereich statt exakter Zelle, Reichweite/Duration Original Sphärenortung, echte Nullzonenunterdrückung, nur Eigentümeransicht. Beides im Registry concept_approved, bisher nicht nativ aktiv.
+- Originaltests `test_signal_fusion.js`: kanonische Fusionskosten, Signaturfilter, Stationen, Unsicherheit, keine Spoiler, Konzentration, Replay, Nullzone. Keine neuen Fusionsprofile ohne Genehmigung. Discovery erst über das vorhandene Host-Verfahren bei nachgewiesener nativer Wirkung anbieten.
+- Bestehende Imperative Wächterrune ist eine andere, bereits von Claude behandelte Fusion. Nicht neu erfinden oder freischalten.
+
+## 5. Abnahmematrix — tatsächliches Spiel, nicht nur Modul
+
+1. **Unterricht:** 002 wird erst nach realer Implementierung gemäß Runenmagie-Lehrreihenfolge erlernt, normale Kern-EP, einmalige Manazahlung.
+2. **Arena:** Wahl eines existierenden, berührbaren, nicht geschützten Objekts; unzulässige Wahl, Nullzone, Ranglimit, Duplikat und zu wenig Mana verweigern ohne Teil-Commit.
+3. **Ereignis:** Bewegung/erfolgreiche Interaktion löst realen Alarm aus; Bewegung über mehrere Felder und Neustart/Replay nicht doppelt; keine unautorisierte Auslösung/XP/Mana/Schadenswirkung. Filter/Remote/Netz nur in zutreffendem Rang.
+4. **Persistenz:** normales Speichern/Reload; Ort verlassen/Rückkehr; gleicher Objekttyp an anderem Standort löst nicht aus; zerstörte/vom Host nicht mehr vorhandene Träger sicher behandeln; Quest-/Spoilergrenzen gewahrt. Keine Inventarduplikate.
+5. **Herkunft:** eigener/experimenteller Grant nach bestehendem System, Widerruf nur eigene Zuordnung, ordinary review vs critical removal, Minen-Sperre.
+6. **Kampfabnahme:** bestehender echter `tests/helpers/host.cjs` und Erweiterung von `personal-combat.contract.cjs`/ `lesson-order.contract.cjs`; Browser Chromium und WebKit über `native-personal-browser.contract.py` mit realer Objektwahl, Auslösung, sichtbarem Alarm und Reload. Bestehende Story-/Discovery-/Kampfregressionen sowie vollständige CI.
+7. **Keine Freigabe:** reine Vorbereitung/Originalengine allein genügen nicht. Ausdrücklich noch keine neue Spielwirkung dieses Entwurfs, kein main/live.
