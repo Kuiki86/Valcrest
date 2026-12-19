@@ -75,7 +75,20 @@ jobs:
           git merge --no-ff --no-edit "$ARCANE_RESEARCH_SHA"
           # The approved recipe identity remains pinned. Compare every script
           # loaded by the current laboratory against the approved source.
-          node -e 'const fs=require("node:fs"),cp=require("node:child_process"),base="integration/arcane-research/core/";const html=fs.readFileSync(base+"index.html","utf8");const paths=[base+"index.html",...Array.from(html.matchAll(/<script src="([^"]+)"/g),m=>base+m[1])];cp.execFileSync("git",["diff","--exit-code",process.env.ARCANE_RESEARCH_SHA,process.env.RESEARCH_HEAD,"--",...paths],{stdio:"inherit"});console.log("Verified "+paths.length+" current laboratory entry/script files");'
+          # Preserve the approved models and all other laboratory entry markup.
+          # Only the explicitly revised Nexus controls, UI stylesheet and presenter
+          # (and the confirmed cost planner) may differ. The current UI is exercised
+          # independently below; the pinned native-model contracts remain intact.
+          node <<'NODE'
+          const cp=require('node:child_process'),base='integration/arcane-research/core/';
+          const read=(ref,file)=>cp.execFileSync('git',['show',ref+':'+base+file],{encoding:'utf8'});
+          const old=read(process.env.ARCANE_RESEARCH_SHA,'index.html'),current=read(process.env.RESEARCH_HEAD,'index.html');
+          const strip=html=>html.replace(/<style id="n2-gesture-style">[\s\S]*?<\/style>/,'').replace(/<section id="nexus2">[\s\S]*?<\/section>/,'<section id="nexus2"></section>').replace('<script src="nexus2/placement.js"></script>','');
+          if(strip(old)!==strip(current))throw Error('Non-Nexus entry markup changed');
+          const paths=Array.from(old.matchAll(/<script src="([^"]+)"/g),m=>m[1]).filter(x=>x!=='nexus2/presenter.js').map(x=>base+x);
+          cp.execFileSync('git',['diff','--exit-code',process.env.ARCANE_RESEARCH_SHA,process.env.RESEARCH_HEAD,'--',...paths],{stdio:'inherit'});
+          console.log('Verified '+paths.length+' approved non-presenter scripts plus non-Nexus entry markup');
+          NODE
       - name: Install Chromium and WebKit
         run: |
           python3 -m venv "$RUNNER_TEMP/research-venv"
@@ -100,3 +113,12 @@ jobs:
         run: python integration/spellcraft/ports/native-workshop-browser.contract.py .
       - name: Original hosted laboratory interactions
         run: python integration/spellcraft/ports/hosted-arcane-browser.contract.py
+
+      - name: Current Nexus gestures in Chromium and WebKit
+        run: |
+          set -euo pipefail
+          target="$RUNNER_TEMP/research-site/integration/arcane-research/core"
+          for path in index.html nexus2/presenter.js nexus2/placement.js browser_nexus_gestures.py; do
+            git show "$RESEARCH_HEAD:integration/arcane-research/core/$path" > "$target/$path"
+          done
+          python "$target/browser_nexus_gestures.py" "$target"

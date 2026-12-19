@@ -109,8 +109,8 @@ async function open(page,id){
       // Click the actual hexagon, not the group bounds (which include the atlas artwork).
       await hex.locator(':scope > path').first().click();
       A.equal(await hex.getAttribute('aria-pressed'),'true',id+' selected '+key);
-      await picker.locator('#n2-palette').selectOption(solution.answer[key]??'');
-      await picker.locator('#n2-apply').click();
+      if(solution.answer[key])await picker.locator('#n2-rack [data-aspect="'+solution.answer[key]+'"]').click();
+      else await picker.locator('#n2-remove').click();
      }
      await picker.locator('#n2-check').click();
      A.match(await picker.locator('#n2-status').textContent(),/^Das Lehrnetz ist geschlossen/);
