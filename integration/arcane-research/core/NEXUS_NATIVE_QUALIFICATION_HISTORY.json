@@ -149,6 +149,171 @@
           "qualificationOnly": true
         }
       ]
+    },
+    {
+      "commit": "f481296452759165421c8da66dee44cd6804d92b",
+      "workflowRun": 50552985012,
+      "job": 155986022257,
+      "workflowConclusion": "failure",
+      "scope": "Native Nexus profile seed matrix and saved grants succeeded; qualification report uploaded; subsequent browser Liber handoff failed. Seven isolated candidates, two approved profiles.",
+      "profiles": [
+        {
+          "id": "funke",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "funke",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "funke",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "kraftzug",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "kraftzug",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "kraftzug",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "implosion",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "implosion",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "implosion",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "005",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "005",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "005",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        }
+      ]
     }
   ],
   "currentEvidence": "The CI native-study matrix emits a commit-bound report for each explicitly approved profile and each seed 0, 7, 23. Historical passes never substitute for current qualification."

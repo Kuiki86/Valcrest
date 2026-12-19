@@ -81,6 +81,351 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kraftstoss",
+      "kind": "core",
+      "revision": "mechanica-20261219-v1",
+      "lessons": [
+        "MEC-002",
+        "MEC-009",
+        "ARC-003"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kraftzug",
+      "kind": "core",
+      "revision": "mechanica-20261219-v1",
+      "lessons": [
+        "MEC-004",
+        "MEC-002",
+        "MEC-009"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umlenkfeld",
+      "kind": "core",
+      "revision": "mechanica-20261219-v1",
+      "lessons": [
+        "MEC-008",
+        "MEC-009",
+        "OPT-001"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ],
+          "branch": "MEC13"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "implosion",
+      "kind": "core",
+      "revision": "mechanica-20261219-v1",
+      "lessons": [
+        "MEC-005",
+        "MEC-009",
+        "MEC-013"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ],
+          "branch": "MEC13"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "005",
+      "kind": "core",
+      "revision": "mechanica-20261219-v1",
+      "lessons": [
+        "MEC-009",
+        "ARC-002",
+        "ARC-005"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ],
+          "branch": "MEC13"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schwebefeld",
+      "kind": "core",
+      "revision": "mechanica-load-20261220-v1",
+      "lessons": [
+        "MEC-005",
+        "MEC-007",
+        "MEC-013"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "MEC15",
+            "MEC16",
+            "MEC10",
+            "MEC9"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "MEC15",
+            "MEC16",
+            "MEC10"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC14",
+            "MEC16",
+            "MEC10"
+          ],
+          "branch": "MEC11"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "MEC2",
+            "MEC14",
+            "MEC16",
+            "MEC10",
+            "MEC9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schwerefeld",
+      "kind": "core",
+      "revision": "mechanica-load-20261220-v1",
+      "lessons": [
+        "MEC-007",
+        "MEC-005",
+        "MEC-013"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "MEC2",
+            "MEC14",
+            "MEC16",
+            "MEC10"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "MEC15",
+            "MEC16",
+            "MEC10"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC14",
+            "MEC16",
+            "MEC10"
+          ],
+          "branch": "MEC11"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "MEC2",
+            "MEC14",
+            "MEC16",
+            "MEC10",
+            "MEC9"
+          ]
+        }
+      ]
     }
   ]
 }

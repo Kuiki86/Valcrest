@@ -15,7 +15,7 @@ test('approved Newton catalogue: five stable IDs, eight labelled conditional edg
 test('all five real mechanism profiles retain task count, tier, original lesson references and generate valid paid puzzles on three seeds',()=>{
  const ids=['kraftstoss','kraftzug','umlenkfeld','implosion','005'],seen=new Set();let trials=0;
  for(const row of project().rows.filter(r=>ids.includes(r.id))){
-  const p=inspect(row);A.ok(p.allTasksQualified,row.id);A.equal(p.taskCount,row.tieredTasks.length);A.equal(p.approvedPoolMember,false);
+  const p=inspect(row);A.ok(p.allTasksQualified,row.id);A.equal(p.taskCount,row.tieredTasks.length);A.equal(p.approvedPoolMember,true);
   for(const [i,t] of p.tasks.entries()){
    A.equal(t.tier,row.tieredTasks[i].tier);A.equal(C.types[t.proposal.spec.type],row.tieredTasks[i].type);A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');
    for(const seed of seeds){const b=instantiate(t.proposal.spec,seed);A.equal(b.context,C.dynamicsContext);exercise(b);
@@ -25,7 +25,7 @@ test('all five real mechanism profiles retain task count, tier, original lesson 
   }
  }
  A.equal(trials,54);for(const id of ['MEC9','MEC10','MEC11','MEC12','MEC13'])A.ok(seen.has(id),id);
- console.log('Mechanica Nexus: '+trials+' profile/seed cases; contextual model, placement and difficulty passed; no native grant.');
+ console.log('Mechanica Nexus: '+trials+' profile/seed cases; contextual model, placement and difficulty passed; approved draft profiles.');
 });
 
 test('approved vertical load context: three distinct terms, five new scoped edges, two prior approved edges',()=>{
@@ -42,7 +42,7 @@ test('approved vertical load context: three distinct terms, five new scoped edge
 test('both native load profiles retain four original tasks, exact tiers and 24 qualified seed scenarios',()=>{
  const review=require('../NEXUS_MECHANICA_LOAD_REVIEW.json'),seen=new Set();let trials=0;
  for(const row of project().rows.filter(r=>review.modelQualifiedProfiles.includes(r.id))){
-  const p=inspect(row);A.ok(p.allTasksQualified,row.id);A.equal(p.taskCount,4);A.equal(p.approvedPoolMember,false);
+  const p=inspect(row);A.ok(p.allTasksQualified,row.id);A.equal(p.taskCount,4);A.equal(p.approvedPoolMember,true);
   A.deepEqual(p.tasks.map(t=>t.tier),review.tiers);
   A.deepEqual(p.lessons, [...row.directLessons,...row.proposedLessons].map(l=>l.id));
   for(const [i,t] of p.tasks.entries()){
@@ -53,5 +53,5 @@ test('both native load profiles retain four original tasks, exact tiers and 24 q
   }
  }
  A.equal(trials,24);for(const id of ['MEC14','MEC15','MEC16'])A.ok(seen.has(id),id);
- console.log('Load Nexus: 24 seed cases passed, no native activation.');
+ console.log('Load Nexus: 24 seed cases passed, approved draft profiles.');
 });

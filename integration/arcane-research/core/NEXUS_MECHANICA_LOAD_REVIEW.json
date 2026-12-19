@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "USER_APPROVED_TERMS_AND_RELATIONS_NATIVE_PROFILE_QUALIFICATION_PENDING",
+  "status": "NATIVE_PROFILE_QUALIFIED_APPROVED_IN_DRAFT_RELEASE_PENDING",
   "approval": "USER_APPROVED_2026_12_20",
   "context": "mechanica-load-v1",
   "aspects": [
@@ -95,5 +95,13 @@
     "models of vertical load and free fall only",
     "no new combat rules or grants",
     "existing Kraftwirken guild, school order, teacher, cost, duration and daily lock required"
-  ]
+  ],
+  "nativeQualification": {
+    "commit": "f481296452759165421c8da66dee44cd6804d92b",
+    "workflowRun": 50552985012,
+    "job": 155986022257,
+    "step": "Native Nexus profile seed matrix and saved grants",
+    "stepConclusion": "success",
+    "browserReleaseGate": "PENDING"
+  }
 }

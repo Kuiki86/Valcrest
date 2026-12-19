@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "APPROVED_CONTEXTUAL_CATALOG_PROFILE_QUALIFICATION_PENDING_NATIVE",
+  "status": "NATIVE_PROFILE_QUALIFIED_APPROVED_IN_DRAFT_RELEASE_PENDING",
   "lessonId": "MEC-009",
   "modelRevision": "mec009-dynamics-001",
   "stationTypes": [
@@ -1631,5 +1631,13 @@
     "implosion",
     "005"
   ],
-  "profileApproval": "USER_APPROVED_ON_NATIVE_QUALIFICATION_ONLY"
+  "profileApproval": "USER_APPROVED_ON_NATIVE_QUALIFICATION_ONLY",
+  "nativeQualification": {
+    "commit": "f481296452759165421c8da66dee44cd6804d92b",
+    "workflowRun": 50552985012,
+    "job": 155986022257,
+    "step": "Native Nexus profile seed matrix and saved grants",
+    "stepConclusion": "success",
+    "browserReleaseGate": "PENDING"
+  }
 }

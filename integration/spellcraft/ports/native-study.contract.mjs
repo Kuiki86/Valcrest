@@ -144,7 +144,7 @@ for(const profile of [...nxApproved.profiles,...candidateProfiles])for(const see
  const {g,s,api}=setup();g.U().screen='game';g.U().view='story';
  // Known peers are only fixture inputs to the actual random eligibility pool.
  s.hero.cores=s.hero.cores.filter(k=>k!==target);s.spells=s.spells.filter(k=>k.core!==target);
- for(const peer of nxApproved.profiles)if(peer.id!==target&&peer.kind==='core'&&!s.hero.cores.includes(peer.id))s.hero.cores.push(peer.id);
+ for(const peer of nxApproved.profiles)if(peer.id!==target&&peer.kind==='core'&&g.spellcraftNativeNexusPorts().game.nexusCoreEligible(peer.id)&&!s.hero.cores.includes(peer.id))s.hero.cores.push(peer.id);
  Object.assign(s.hero.mats,{staub:100,ess_feuer:20,ess_frost:20,ess_bindung:20,tinte:20,arkankristall:20});s.hero.mana=40;
  // All actual existing mentors are present for qualification fixtures; the
  // real workshop still validates mentor, prerequisites, costs and answers.
