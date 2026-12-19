@@ -249,7 +249,7 @@ const PROF_SCHOOLS={
  hervor:['Hervorrufung','elementar',['funke','frostsplitter','klingensturm','feuerball']],
  bann:['Bannmagie','bann',['arkanschild','004']],
  illu:['Illusion','geist',['trugbild','001','007']],
- verz:['Verzauberung','geist',['verwirrung','012','018']],
+ verz:['Verzauberung','geist',['verwirrung','012','018','005']],
  nekro:['Nekromantie','verboten',['todesgriff','003']],
  beschw:['Beschwörung','verboten',['rattenschwarm','010','G-026']],
  erk:['Erkenntnis','geist',['jaegermal','ERK-01','008','ERK-02','ERK-03']],
@@ -266,13 +266,14 @@ const PROF_SCHOOLS={
 const canProfLesson=()=>(S.rep.Akademie||0)>=PROF_REP&&S.loc==='arkanum'&&lessonHours()&&(S.flags.lessons||0)<2&&!S.combat&&!U.busy;
 // Decision 61: Spellcraft cores join a school's lessons once their family runs
 // in the native combat; they are learned as personal Spellcraft spells.
-const PROF_SPELLCRAFT={'012':{name:'Arkane Stärkung',family:'strengthening'},'019':{name:'Segen der Vitalität',family:'vitality'},'G-023':{name:'Gestaltwandlung',family:'transformation'},'ERK-01':{name:'Arkane Analyse',family:'analysis'},'ERK-02':{name:'Sphärensensorik',family:'sensor'},'ERK-03':{name:'Sphärenortung',family:'tracking'},'018':{name:'Imperativer Impuls',family:'command'},'001':{name:'Trugzwilling',family:'double'},'007':{name:'Sphärentrug',family:'scene'},'004':{name:'Arkane Nullzone',family:'nullzone'},'003':{name:'Seuchenfluch',family:'infection'},'006':{name:'Ätherische Hand',family:'construct',secret:true},'008':{name:'Ätherisches Späherauge',family:'construct'},'010':{name:'Arkane Waffenschöpfung',family:'construct'},'G-026':{name:'Wesenbeschwörung',family:'summon'}};
+const PROF_SPELLCRAFT={'012':{name:'Arkane Stärkung',family:'strengthening'},'019':{name:'Segen der Vitalität',family:'vitality'},'G-023':{name:'Gestaltwandlung',family:'transformation'},'ERK-01':{name:'Arkane Analyse',family:'analysis'},'ERK-02':{name:'Sphärensensorik',family:'sensor'},'ERK-03':{name:'Sphärenortung',family:'tracking'},'018':{name:'Imperativer Impuls',family:'command'},'001':{name:'Trugzwilling',family:'double'},'007':{name:'Sphärentrug',family:'scene'},'004':{name:'Arkane Nullzone',family:'nullzone'},'003':{name:'Seuchenfluch',family:'infection'},'006':{name:'Ätherische Hand',family:'construct',secret:true},'008':{name:'Ätherisches Späherauge',family:'construct'},'010':{name:'Arkane Waffenschöpfung',family:'construct'},'G-026':{name:'Wesenbeschwörung',family:'summon'},'005':{name:'Ätherischer Impuls',family:'impulse'}};
 // Decision 67: core data (mana, engine requirements) of every live Spellcraft core.
 const spellcraftCoreInfo=c=>{const E=globalThis.ValcrestSpellcraftCombat;if(!E)return null;// Decision 73: Nullzone requires Arkanschild V by the engine; native ranks end
  // at IV, so the highest native rank counts, plus the engine's character level.
  if(c===E.control?.core)return {mana:E.control.ranks[0].mana,requirements:E.control.requirements.map(([k,n])=>[k,Math.min(n,4)]),minLevel:E.control.minCharacterLevel};
  if(c===E.infection?.core)return {mana:E.infection.mana,requirements:E.infection.requirements};
  if(c===E.summon?.core)return {mana:E.summon.mana,requirements:E.summon.requirements};
+ if(c===E.impulse?.core)return {mana:E.impulse.mana,requirements:E.impulse.requirements};
  if(E.constructs?.cores?.[c])return {mana:E.constructs.cores[c].mana,requirements:E.constructs.cores[c].requirements};
  const f=[E.strengthening,E.vitality,E.transformation,E.imperative].find(x=>x?.core===c);return f?{mana:f.coreMana,requirements:f.requirements??[]}:E.insight?.cores?.[c]??E.illusion?.cores?.[c]??null};
 // Decision 65: a Spellcraft core with engine requirements (Gestaltwandlung:
