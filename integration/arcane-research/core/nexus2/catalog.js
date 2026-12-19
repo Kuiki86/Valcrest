@@ -44,11 +44,29 @@ const dynamicsRelations=[
  ['MEC3','MEC12','Resultierende Kraft über eine Zeitspanne ändert das Schwungsiegel.',1],
  ['MEC3','MEC13','Wechselwirkungskräfte sind gleich groß, entgegengesetzt und wirken auf zwei verschiedene Körper.']
 ].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:dynamicsContext}));
-const aspects=[...legacyAspects,...dynamicsAspects],relations=[...legacyRelations,...dynamicsRelations];
-const contextFor=ids=>ids.some(id=>dynamicsAspects.some(a=>a.id===id))?dynamicsContext:undefined;
-const relationsFor=context=>context===dynamicsContext?dynamicsRelations:context===undefined?legacyRelations:[];
-const aspectsFor=context=>context===dynamicsContext?aspects:context===undefined?legacyAspects:[];
+// Owner approved the separately scoped vertical load/balance model on 20.12.
+// Reuse the two previously approved links needed to distinguish weight from
+// inertia and acceleration from velocity, without changing any saved board
+// in the original dynamics context or generic catalogue.
+const loadContext='mechanica-load-v1';
+const loadNames=['Gewichtssiegel','Stützkraft','Kraftbilanz'];
+const loadAspects=loadNames.map((name,i)=>({id:'MEC'+(14+i),discipline:'MEC',name,status:'approved-contextual'}));
+groups.MEC.push(...loadNames);
+const loadAddedRelations=[
+ ['MEC1','MEC14','Bei gegebenem Erdzug ist die Gewichtskraft proportional zur Masse.'],
+ ['MEC2','MEC14','Der örtliche Erdzug (Fallbeschleunigung g) bestimmt bei gegebener Masse die Gewichtskraft m·g.',1],
+ ['MEC14','MEC16','Die Gewichtskraft ist ein gerichteter Beitrag zur Kraftbilanz desselben Körpers.'],
+ ['MEC15','MEC16','Die äußere Stützkraft ist ein gerichteter Beitrag zur Kraftbilanz desselben Körpers, nicht die Wechselwirkungskraft auf den anderen Körper.'],
+ ['MEC16','MEC10','Die Summe aller Kräfte bestimmt bei konstanter Masse die Driftänderung; bei Null bleibt die Geschwindigkeit konstant, nicht zwingend der Ort.',1]
+].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:loadContext}));
+const loadRelations=[...loadAddedRelations,...dynamicsRelations.filter(e=>e.from==='MEC1'&&e.to==='MEC11'||e.from==='MEC10'&&e.to==='MEC9').map(e=>({...e,context:loadContext}))];
+const dynamicsCatalogue=[...legacyAspects,...dynamicsAspects];
+const aspects=[...dynamicsCatalogue,...loadAspects],relations=[...legacyRelations,...dynamicsRelations,...loadAddedRelations];
+const contexts=Object.freeze([dynamicsContext,loadContext]);
+const contextFor=ids=>ids.some(id=>loadAspects.some(a=>a.id===id))?loadContext:ids.some(id=>dynamicsAspects.some(a=>a.id===id))?dynamicsContext:undefined;
+const relationsFor=context=>context===loadContext?loadRelations:context===dynamicsContext?dynamicsRelations:context===undefined?legacyRelations:[];
+const aspectsFor=context=>context===loadContext?aspects:context===dynamicsContext?dynamicsCatalogue:context===undefined?legacyAspects:[];
 const fieldTypes={source:'Ursiegel',target:'Zielsiegel',free:'Leertafel',blocked:'Versiegelter Stein',fixed:'Gebundene Tafel',filter:'Fachschleuse',bridge:'Wegetafel',anchor:'Stabilitätsanker',fault:'Fehltafel',junction:'Knotensiegel'};
 const types=['Wissenspfad','Wissensnetz','Aspektvervollständigung','Stabilisierung','Aspektbudget','Fehlerdiagnose','Kausalkette','Kreislauf','Runenkonstruktion','Meisterkonstruktion'];
-const api={groups,disciplines,aspects,relations,legacyAspects,legacyRelations,dynamicsContext,contextFor,relationsFor,aspectsFor,fieldTypes,types};if(typeof module==='object')module.exports=api;else root.NexusCatalog=api;
+const api={groups,disciplines,aspects,relations,legacyAspects,legacyRelations,dynamicsContext,loadContext,contexts,contextFor,relationsFor,aspectsFor,fieldTypes,types};if(typeof module==='object')module.exports=api;else root.NexusCatalog=api;
 })(globalThis);

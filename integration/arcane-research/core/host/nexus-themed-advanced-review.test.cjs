@@ -2,7 +2,7 @@
 const test=require('node:test'),A=require('node:assert/strict');
 const C=require('../nexus2/catalog'),N=require('../nexus2/model');
 const {generateThemedAdvanced:gen,checkThemedAdvanced:check}=require('./nexus-themed-advanced-review.cjs');
-const ids=C.aspects.map(a=>a.id),out=new Map(ids.map(id=>[id,C.relations.filter(e=>e.from===id).map(e=>e.to)]));
+const ids=C.legacyAspects.map(a=>a.id),out=new Map(ids.map(id=>[id,C.legacyRelations.filter(e=>e.from===id).map(e=>e.to)]));
 const outgoing=(id,excluded)=>out.get(id).filter(x=>!excluded.includes(x));
 function specs(tier){
  const len=tier===4?6:8,diamond=len-2,result=[];

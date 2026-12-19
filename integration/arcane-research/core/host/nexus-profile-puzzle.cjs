@@ -9,7 +9,7 @@ function instantiate(spec,seed){
  // Preserve the established tier II path/fault difficulty. Select additional
  // wrong options only from the actual discipline of the correct slot aspect.
  // This is the original Funke/Frostsplitter rule, generalized without new edges.
- if(spec.tier===2&&[0,5].includes(spec.type)||board.context===C.dynamicsContext&&spec.tier===3&&[0,1,5].includes(spec.type)){
+ if(spec.tier===2&&[0,5].includes(spec.type)||C.contexts.includes(board.context)&&spec.tier===3&&[0,1,5].includes(spec.type)){
   const base=Model.solve(board),answer=base.solutions[0];
   for(const [key,slot] of Object.entries(board.slots)){
    const domain=byId.get(answer[key])?.discipline;

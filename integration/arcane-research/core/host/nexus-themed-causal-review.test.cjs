@@ -2,7 +2,7 @@
 const test=require('node:test'),A=require('node:assert/strict');
 const C=require('../nexus2/catalog'),N=require('../nexus2/model');
 const {generateThemedCausalChain:gen,checkThemedCausalChain:check}=require('./nexus-themed-causal-review.cjs');
-const paths=[C.legacyRelations,C.relationsFor(C.dynamicsContext)].flatMap(graph=>graph.filter(e=>e.causal).flatMap(e=>graph.filter(f=>f.causal&&f.from===e.to&&f.to!==e.from).map(f=>[e.from,e.to,f.to])));
+const paths=[C.legacyRelations,...C.contexts.map(context=>C.relationsFor(context))].flatMap(graph=>graph.filter(e=>e.causal).flatMap(e=>graph.filter(f=>f.causal&&f.from===e.to&&f.to!==e.from).map(f=>[e.from,e.to,f.to])));
 test('all existing two-edge directed causal chains remain solvable with legal incorrect answers',()=>{
  A.ok(paths.length>=4);
  let count=0;

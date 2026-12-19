@@ -1,8 +1,8 @@
 (function(root){'use strict';
 const C=typeof module==='object'?require('./catalog'):root.NexusCatalog,core=typeof module==='object'?require('../core-reference'):root.Valcrest;
-const revision='W18-nexus-local-2',names=new Map(C.aspects.map(a=>[a.id,a])),edgeMap=new Map(C.legacyRelations.map(e=>[e.from+'>'+e.to,e])),dynamicsMap=new Map(C.relationsFor(C.dynamicsContext).map(e=>[e.from+'>'+e.to,e]));
+const revision='W18-nexus-local-2',names=new Map(C.aspects.map(a=>[a.id,a])),edgeMap=new Map(C.legacyRelations.map(e=>[e.from+'>'+e.to,e])),contextMaps=new Map(C.contexts.map(context=>[context,new Map(C.relationsFor(context).map(e=>[e.from+'>'+e.to,e]))]));
 const id=k=>k.join(','),coord=k=>k.split(',').map(Number),distance=(a,b)=>{let [x,y]=coord(a),[u,v]=coord(b);return Math.max(Math.abs(x-u),Math.abs(y-v),Math.abs(x+y-u-v));};
-const link=(a,b,causal=false,context)=>{const map=context===C.dynamicsContext?dynamicsMap:context===undefined?edgeMap:null;const e=map?.get(a+'>'+b);return !!e&&(!causal||e.causal);};
+const link=(a,b,causal=false,context)=>{const map=context===undefined?edgeMap:contextMaps.get(context);const e=map?.get(a+'>'+b);return !!e&&(!causal||e.causal);};
 const rotate=([q,r],n)=>{while(n--)[q,r]=[-r,q+r];return [q,r];};
 const rng=seed=>{let s=seed>>>0;return n=>{s=(s+0x9e3779b9)>>>0;let x=s;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)%n;};};
 const freeze=o=>{if(o&&typeof o==='object'&&!Object.isFrozen(o)){Object.values(o).forEach(freeze);Object.freeze(o);}return o;};

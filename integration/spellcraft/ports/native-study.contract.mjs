@@ -118,10 +118,11 @@ test('paid practical study lesson: decision 54 reservation, failure loss, renewe
 const nxApproved=require(arc+'/host/nexus-approved-catalog.cjs'),nxModel=require(arc+'/nexus2/model'),nxPlacement=require(arc+'/nexus2/placement');
 const nativeReport=[];
 const progress=require(arc+'/NEXUS_PROFILE_PROGRESS.json'),dynamicsReview=require(arc+'/NEXUS_MECHANICA_DYNAMICS_REVIEW.json');
-const candidateProfiles=dynamicsReview.modelQualifiedProfiles.filter(id=>!nxApproved.profiles.some(p=>p.id===id)).map(id=>{
+const loadReview=require(arc+'/NEXUS_MECHANICA_LOAD_REVIEW.json');
+const candidateProfiles=[...dynamicsReview.modelQualifiedProfiles,...loadReview.modelQualifiedProfiles].filter(id=>!nxApproved.profiles.some(p=>p.id===id)).map(id=>{
  const row=progress.profiles.find(r=>r.id===id);
  A.ok(row?.allTasksQualified&&row.semantic==='FAMILY_PROPOSALS_READY_FOR_REVIEW',id);
- return {id,kind:row.kind,revision:'mechanica-20261219-v1',lessons:row.lessons,specs:row.tasks.map(t=>t.proposal.spec),qualificationOnly:true};
+ return {id,kind:row.kind,revision:loadReview.modelQualifiedProfiles.includes(id)?'mechanica-load-20261220-v1':'mechanica-20261219-v1',lessons:row.lessons,specs:row.tasks.map(t=>t.proposal.spec),qualificationOnly:true};
 });
 // Test-only module boundary: use an isolated candidate catalogue to exercise
 // the exact native host. Neither the published runtime nor approved data
