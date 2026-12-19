@@ -27,7 +27,7 @@ with sync_playwright() as pw:
         start,end=center(tile),center(target);page.mouse.move(**start);page.mouse.down();page.mouse.move(**end,steps=12);assert page.locator('.n2-ghost').count()==1;page.mouse.up();assert page.locator('.n2-ghost').count()==0
         assert v in page.evaluate('(k)=>{const label=document.querySelector(`#n2-board g[data-key="${k}"]`).getAttribute("aria-label");return NexusCatalog.aspects.filter(a=>label.includes(a.name)).map(a=>a.id)}',k)
         assert 'Tafeln 1/' in page.locator('#n2-meter').inner_text();page.locator('#n2-check').click();assert 'geschlossen' in page.locator('#n2-status').inner_text()
-        assert page.evaluate('''()=>[...document.querySelectorAll('#n2-board [data-effect-id]')].every(e=>e.parentElement.getAttribute('transform').includes('scale(1.5)'))''')
+        assert page.evaluate('''()=>{const effects=[...document.querySelectorAll('#n2-board [data-effect-id]')];return effects.length>0&&effects.every(e=>e.parentElement.getAttribute('transform').includes('scale(1.5)'))}''')
         page.locator('#n2-undo').click();assert 'Tafeln 0/' in page.locator('#n2-meter').inner_text()
         page.locator('#n2-rack').evaluate('(el)=>el.scrollIntoView({block:"start"})');start=center(tile);fixed=board.locator('g:not(.nexus-editable)[data-key] > path').first;end=center(fixed);page.mouse.move(**start);page.mouse.down();page.mouse.move(**end,steps=8);page.mouse.up();assert 'Tafeln 0/' in page.locator('#n2-meter').inner_text()
         old=board.get_attribute('viewBox');board.hover();page.mouse.wheel(0,-500);page.wait_for_timeout(120);assert board.get_attribute('viewBox')!=old

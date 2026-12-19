@@ -23,8 +23,10 @@ function start(){allowedTiers();let seed=$('n2-seed').valueAsNumber;try{p=N.gene
 function palette(){
  const ids=new Set(Object.values(p.slots).flatMap(s=>s.allowed));
  rack.replaceChildren();for(const id of ids){const btn=document.createElement('button');btn.type='button';btn.className='n2-tile';btn.dataset.aspect=id;btn.setAttribute('aria-label',`Runentafel ${label(id)} einsetzen`);btn.append(ResearchVisuals.icon('n2-aspect-'+id,0,0,28),document.createTextNode(label(id)));rack.append(btn);}
- const cost=NexusPlacement.quote(p.tier);const extra=Object.keys(cost).filter(k=>k!=='staub').map(k=>cost[k]+' '+NexusPlacement.names[k]).join(', ');put('n2-materials','Lehrvorschau · 1 Arkanstaub pro neuer Tafel'+(extra?' · einmalig je Rätsel: '+extra:'')+' · hier kein Materialverbrauch.');selection();
+ const cost=NexusPlacement.quote(p.tier);const extra=Object.keys(cost).filter(k=>k!=='staub').map(k=>cost[k]+' '+NexusPlacement.names[k]).join(', ');put('n2-materials','Lehrvorschau · 1 Arkanstaub pro neuer Tafel'+(extra?' · einmalig je Rätsel: '+extra:'')+' · hier kein Materialverbrauch.');rack.scrollTop=0;updateRackNav();selection();
 }
+function updateRackNav(){const overflow=rack.scrollHeight>rack.clientHeight+1;$('n2-rack-nav').hidden=!overflow;$('n2-rack-prev').disabled=rack.scrollTop<=1;$('n2-rack-next').disabled=rack.scrollTop+rack.clientHeight>=rack.scrollHeight-1;}
+rack.addEventListener('scroll',updateRackNav,{passive:true});new ResizeObserver(updateRackNav).observe(rack);$('n2-rack-prev').onclick=()=>rack.scrollBy(0,-rack.clientHeight);$('n2-rack-next').onclick=()=>rack.scrollBy(0,rack.clientHeight);
 function selection(){put('n2-selected',selected?`Feld ${selected} · ${C.fieldTypes[p.slots[selected].kind]}`:'Feld wählen');$('n2-remove').disabled=!selected||!a[selected];}
 function changed(){put('n2-status','');document.dispatchEvent(new CustomEvent('valcrest:nexus-edited'));}
 function edit(k,v){if(!p?.slots[k])return false;let old=a[k]??'';if(v===old)return false;if(v&&!p.slots[k].allowed.includes(v)){put('n2-status','Diese Runentafel passt nicht in das gewählte Hex.');return false;}history.push({...a});if(v)a[k]=v;else delete a[k];selected=k;draw();selection();changed();return true;}
