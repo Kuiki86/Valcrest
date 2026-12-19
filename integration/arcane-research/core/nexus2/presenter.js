@@ -105,6 +105,10 @@ window.mountValcrestNativeNexus=(v,actions)=>{
  for(const node of main.children)if(node!==section)node.style.display='none';
  for(const node of document.querySelectorAll('body > header, body > nav'))node.style.display='none';
  main.style.padding='0';section.style.margin='0';
+ // The native book dialog is shorter than the full-page preview. Keep the
+ // palette and hex field together in the visible area for one continuous
+ // drag, without changing either the logical board or the pinch/wheel camera.
+ const fitStyle=document.createElement('style');fitStyle.textContent=`#n2-rack{max-height:min(18vh,124px)}#n2-board{max-height:min(42vh,360px)}#nexus2{padding:8px}#nexus2 h2{margin:0 0 6px}#nexus2 > p{margin:4px 0}`;document.head.append(fitStyle);
  // Only the real saved task controls are presented. Preview selectors,
  // arbitrary seeds, solution hint, and session-only registry are not usable.
  section.querySelector('h2').textContent='Arcane Nexus';

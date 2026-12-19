@@ -42,9 +42,18 @@ async function puzzle(page,index,drag=false){
  for(const [k,v] of Object.entries(a)){
   if(t.answer[k]===v)continue;
   const before=await materials(page),hex=f.locator('#n2-board [data-key="'+k+'"]'),tile=f.locator('[data-aspect="'+v+'"].n2-tile');
-  if(drag){await tile.scrollIntoViewIfNeeded();const h=await hex.boundingBox(),b=await tile.boundingBox();A.ok(h&&b);await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(h.x+h.width/2,h.y+h.height/2,{steps:10});await page.mouse.up();drag=false;}
+  if(drag){
+   // Both the palette and intended target must be in the actual visible iframe
+   // before starting a physical pointer drag; log hits rather than silently
+   // falling back to clicks when embedded layout prevents the operation.
+   await tile.scrollIntoViewIfNeeded();await hex.scrollIntoViewIfNeeded();
+   const h=await hex.boundingBox(),b=await tile.boundingBox();A.ok(h&&b);
+   const hits=await page.evaluate(({b,h,root})=>{const frame=document.querySelector(root+' iframe'),r=frame.getBoundingClientRect(),doc=frame.contentDocument;const at=x=>{const a=doc.elementFromPoint(x.x+x.width/2-r.x-frame.clientLeft,x.y+x.height/2-r.y-frame.clientTop);return {tile:a?.closest('button[data-aspect]')?.dataset.aspect,hex:a?.closest('#n2-board g[data-key]')?.dataset.key,parent:document.elementFromPoint(x.x+x.width/2,x.y+x.height/2)?.tagName}};return {tile:at(b),hex:at(h),frame:{width:r.width,height:r.height}}},{b,h,root});
+   A.equal(hits.tile.tile,v,JSON.stringify(hits));A.equal(hits.hex.hex,k,JSON.stringify(hits));A.equal(hits.tile.parent,'IFRAME',JSON.stringify(hits));A.equal(hits.hex.parent,'IFRAME',JSON.stringify(hits));
+   await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(h.x+h.width/2,h.y+h.height/2,{steps:10});await page.mouse.up();drag=false;
+  }
   else{await hex.click();await tile.click();}
-  await page.waitForFunction(({index,k,v})=>S.spellcraft.nexus.order.tasks[index].answer[k]===v,{index,k,v});
+  try{await page.waitForFunction(({index,k,v})=>S.spellcraft.nexus.order.tasks[index].answer[k]===v,{index,k,v},{timeout:8000});}catch(e){console.error('Nexus placement diagnostic',await f.locator('#n2-status').textContent(),await order(page),{index,k,v});throw e}
   A.equal((await materials(page)).staub,before.staub-1);
  }
  await f.locator('#n2-check').click();await page.waitForFunction(i=>S.spellcraft.nexus.order.tasks[i].solved,index);

@@ -8,7 +8,7 @@ const base='integration/arcane-research/core/';
 const models=['arcana','mechanica','labs','scene-data','core-reference.js','curriculum.js'].map(p=>base+p);
 const nexusUI=Object.freeze({
  'index.html':'a4d274f05d67b2a9618ff3ef5afd45389717e4ceca5fa758f7d4e607d76e130f',
- 'nexus2/presenter.js':'9fef91fa5928c545228e3cb386d9e7f5af2bdb5606674d4a0eea118c67edf3e3',
+ 'nexus2/presenter.js':'849c6a41f9dfdb8fcdfd6915a18d96ed26ba8d9fda700f0e465206f5e7e05020',
  'nexus2/placement.js':'25516b358fac915891a5d498b2b6da5aad954c4f279f6f4e7ab78b00c41c5014'
 });
 function scriptsOf(html){
