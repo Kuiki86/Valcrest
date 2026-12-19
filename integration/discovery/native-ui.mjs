@@ -55,6 +55,7 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,newDiscoveryI
   if(r){
    const panel=add(root,'article');add(panel,'h3',r.title);add(panel,'p',r.intent);
    add(panel,'p',(r.schoolName??'Schule offen')+' · '+r.stageLabel);
+   if(screen.issueTransport==='pending-server'&&['balancing','simulated','review_ready'].includes(r.stage)&&r.proposal?.status!=='sent')add(panel,'p','Forschung lokal gespeichert · Discovery-Issue ausstehend – noch nicht versendet.');
    if(r.stale)add(panel,'p','Katalog geändert: erneute Prüfung erforderlich.');
    if(screen.hostReady===true&&r.experimental)add(panel,'p','Persönlich experimentell freigegeben.');
    if(r.mentorNames.length)add(panel,'p','Lehrmeister: '+r.mentorNames.join(', '));

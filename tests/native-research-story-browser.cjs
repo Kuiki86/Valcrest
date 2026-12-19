@@ -25,8 +25,21 @@ async function seed(page){
 }
 async function resume(page){await page.locator('[data-a="continue"][data-n="1"]').first().click();await page.waitForFunction(()=>U.screen==='game'&&!U.busy&&!U.play);}
 const state=page=>page.evaluate(()=>({run:S.persist.run_id,rev:S.persist.revision,minutes:S.day*1440+S.min,mana:H().mana,mats:structuredClone(H().mats),heroXP:H().xp,level:H().level,cores:structuredClone(H().cores),coreXp:structuredClone(H().coreXp??{}),personal:structuredClone(S.spellcraft?.personal??{}),spells:structuredClone(S.spells),discovery:S.discovery??null,award:S.spellcraft?.workshop?.research?.awards?.['ARC-001']??null,attempts:Object.values(S.spellcraft?.workshop?.attempts??{}).filter(x=>x.taskId==='ARC-001').map(x=>({id:x.attemptId,status:x.status,seed:x.seed,help:x.helpLevel}))}));
+async function ensureNexusToday(page){
+ // The first real teacher visit must refer to the Nexus. Complete a genuine
+ // 10% draw with no optional project so the old free-study tests still prove
+ // the original actual lessons, costs, and persistence without fake awards.
+ const needs=await page.evaluate(()=>typeof spellcraftNexusHere==='function'&&spellcraftNexusHere()&&S.spellcraft?.nexus?.lastDrawDay!==S.day&&S.spellcraft?.nexus?.closedDay!==S.day&&!Object.values(S.spellcraft?.workshop?.attempts??{}).some(x=>x.status==='open'));
+ if(!needs)return;
+ await page.locator(entry).click();const nexus=page.locator('#vc-native-nexus');await nexus.waitFor();
+ await page.evaluate(()=>{const original=crypto.getRandomValues.bind(crypto);window.__restoreStudyRng=()=>{crypto.getRandomValues=original;delete window.__restoreStudyRng};crypto.getRandomValues=a=>{if(a instanceof Uint32Array&&a.length===1){a[0]=95;return a}return original(a)}});
+ try{await nexus.getByRole('button',{name:'Nexus befragen',exact:true}).click();await nexus.getByRole('button',{name:'Heute nichts',exact:true}).click();}finally{await page.evaluate(()=>window.__restoreStudyRng?.())}
+ await nexus.getByRole('button',{name:'Schließen',exact:true}).click();await page.waitForFunction(()=>!dirty&&!saving);
+ A.equal(await page.evaluate(()=>S.spellcraft.nexus.order.reason),'declined');
+}
 async function open(page){
  await page.waitForFunction(()=>!$('#modal').classList.contains('on')&&!U.busy&&!U.play&&spellcraftResearchEntryAvailable());
+ await ensureNexusToday(page);
  await page.locator(entry).click();
  const panel=page.locator('#vc-native-research-workshop');
  try{await panel.waitFor({state:'visible',timeout:30000})}catch(e){console.error('Workshop open diagnostic',await page.evaluate(()=>({gate:spellcraftResearchEntryAvailable(),paused:spellcraftReviewPaused(),formBlocked:typeof spellcraftFormBlocks==='function'&&spellcraftFormBlocks('spellcraftResearchOpen'),view:U.view,opening:spellcraftResearchOpening,modal:$('#modal').classList.contains('on'),dialog:$('#mbox').innerText.slice(0,500),toast:$('#toast').innerText,flags:S.flags,present:S.present})));throw e}
@@ -208,6 +221,7 @@ async function verifyPaidAlchemy(page){
    await ready(page,root+'legacy/index.html');await seed(page);
    await ready(page,root+'index.html');await resume(page);
    await page.waitForFunction(()=>S.loc==='arkanum'&&S.scene?.ort==='Zauberwerkstatt');
+   await ensureNexusToday(page);
    const before=await state(page);
    A.equal(before.discovery,null);A.equal(before.award,null);A.equal(before.attempts.length,0);
    A.equal(await page.locator(entry).count(),1);

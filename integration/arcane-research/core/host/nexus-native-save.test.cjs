@@ -58,7 +58,9 @@ test('Funke has native unknown-core gate, saved approved tasks, and cannot be gr
  const {s,api}=setup({roll:0}),v=api.draw(request(s));A.equal(v.order.target,'funke');A.equal(v.puzzle.count,3);
  for(let i=0;i<3;i++)A.equal(solve(api,s).status,'correct');A.equal(api.read().order.stage,'development');A.deepEqual(api.read().lessons,['THE-001','THE-010']);
  A.throws(()=>api.development(request(s,api.read())),/NEXUS_NATIVE_REQUIREMENTS/);A.ok(!s.hero.cores.includes('funke'));
- const known=setup({roll:0,known:['funke']});A.equal(known.api.draw(request(known.s)).order.target,null);
+ const frost=setup({roll:0,known:['funke']});A.equal(frost.api.draw(request(frost.s)).order.target,'frostsplitter');
+ for(let i=0;i<3;i++)A.equal(solve(frost.api,frost.s).status,'correct');A.deepEqual(frost.api.read().lessons,['THE-001','THE-002','THE-010']);A.throws(()=>frost.api.development(request(frost.s,frost.api.read())),/NEXUS_NATIVE_REQUIREMENTS/);
+ const known=setup({roll:0,known:['funke','frostsplitter']});A.equal(known.api.draw(request(known.s)).order.target,null);
 });
 test('ten percent: decline no reward, voluntary research reserves a real identity and requires local evidence',()=>{
  const {s,api}=setup({roll:95}),v=api.draw(request(s));A.equal(v.order.category,'no-result');const xp=s.hero.xp;

@@ -1,6 +1,6 @@
 'use strict';
 // Explicit user acceptance 2026-12-19, conditional on native qualification.
-// Only this profile has individual semantic authorization. The 203-row
+// Only these individually authorized profiles qualify. The 203-row
 // mapping is NOT the live selection list. No unknown effects or relations.
 const Model=require('../nexus2/model'),C=require('../nexus2/catalog');
 const {generateThemedReview}=require('./nexus-themed-review.cjs');
@@ -12,7 +12,15 @@ const PROFILE=Object.freeze({
   Object.freeze({type:0,tier:2,chain:Object.freeze(['THE1','THE2','THE3','THE5'])})
  ])
 });
-const profiles=Object.freeze([PROFILE]);
+const FROST=Object.freeze({
+ id:'frostsplitter',kind:'core',revision:'frostsplitter-20261219-v1',lessons:Object.freeze(['THE-001','THE-002','THE-010']),
+ specs:Object.freeze([
+  Object.freeze({type:2,tier:1,chain:Object.freeze(['THE3','THE4','THE5'])}),
+  Object.freeze({type:5,tier:2,chain:Object.freeze(['THE3','THE4','THE5','THE6'])}),
+  Object.freeze({type:0,tier:2,chain:Object.freeze(['THE3','THE4','THE5','THE6'])})
+ ])
+});
+const profiles=Object.freeze([PROFILE,FROST]);
 function puzzle(profileId,revision,index,seed){
  const p=profiles.find(x=>x.id===profileId&&x.revision===revision);
  if(!p||!Number.isInteger(index)||!p.specs[index])throw Error('NEXUS_APPROVED_PROFILE');
@@ -21,7 +29,7 @@ function puzzle(profileId,revision,index,seed){
  // Add wrong alternatives from the same existing Thermica domain, not edges.
  // The generic model uses four options; preserve that lower bound and check
  // the independent solver again after adding alternatives.
- if(profileId==='funke'&&index===2){
+ if(spec.tier===2&&[0,5].includes(spec.type)){
   const base=Model.solve(board),answer=base.solutions[0];
   for(const [key,slot] of Object.entries(board.slots)){
    const eligible=C.aspects.filter(a=>a.discipline==='THE'&&!slot.allowed.includes(a.id)&&!spec.chain.includes(a.id));

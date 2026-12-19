@@ -49,7 +49,7 @@ function spellcraftNativeNexusPorts(){
   },
   // Individually accepted native starter core, no canonical core prerequisites.
   // Additional profiles must add their true native eligibility checks here.
-  nexusCoreEligible:id=>id==='funke'&&CORES[id]?.k==='dmg'&&CORES[id]?.el==='feuer'&&CORES[id]?.m===2&&!profKnows(id)
+  nexusCoreEligible:id=>['funke','frostsplitter'].includes(id)&&CORES[id]?.k==='dmg'&&CORES[id]?.el===(id==='funke'?'feuer':'frost')&&CORES[id]?.m===2&&!profKnows(id)
  })});
 }
 let spellcraftNexusRuntimePromise=null;
@@ -96,7 +96,7 @@ async function spellcraftOpenNexus(){
     else if(order?.reason==='fallback')paragraph('Forschungsauftrag abgeschlossen · 50 Basis-Charakter-EP.');
     else if(order?.reason==='developed')paragraph('Neuer Zauberkern erlernt: '+(CORES[order.reward.coreId]?.n??order.reward.coreId)+'.');
     else if(order?.reason==='declined')paragraph('Heute kein Forschungsimpuls.');
-    else if(order?.reason==='discovery-researched')paragraph('Deine lokale Forschungsarbeit ist abgeschlossen. Der externe Discovery-Versand und die Entwicklerprüfung sind getrennt davon.');
+    else if(order?.reason==='discovery-researched')paragraph('Deine Forschungsarbeit ist lokal gespeichert. Discovery-Issue: ausstehend – noch nicht versendet. Die externe Entwicklerprüfung läuft getrennt.');
     if(view.drawStatus==='available')btn('Nexus befragen',()=>refresh(invoke('draw')));
     else paragraph('Am nächsten Spieltag wieder benutzbar.');
    }else if(order.stage==='opportunity'){
@@ -166,7 +166,7 @@ function spellcraftLocalDiscoveryProbe(){
    return cached.h;};
   const fresh=async fn=>{try{return await fn(host());}catch(e){cached=null;throw e;}};
   window.ValcrestDiscoveryHost=Object.freeze({enabled:true,researchMode:'native',
-   readScreen:()=>fresh(h=>h.readScreen()),execute:q=>fresh(h=>h.execute(q)),newId:()=>crypto.randomUUID()});
+   readScreen:async()=>({...await fresh(h=>h.readScreen()),issueTransport:'pending-server'}),execute:q=>fresh(h=>h.execute(q)),newId:()=>crypto.randomUUID()});
   if(U.screen==='game'&&U.view==='spells'&&!$('#modal').classList.contains('on'))render();
  }).catch(()=>{});
 }
@@ -307,8 +307,8 @@ async function spellcraftOpenResearchWorkshop(discipline=null){
  if(discipline!==null&&(!devIsHero()||!Object.hasOwn(DEV_LEHRE,discipline)))return;
  if(spellcraftResearchOpening||!spellcraftResearchEntryAvailable()||$('#modal').classList.contains('on'))return;
  if(discipline===null){
-  const n=spellcraftNexusOrder(),discoveryOpen=(S.discovery?.records??[]).some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1),attemptOpen=Object.values(S.spellcraft?.workshop?.attempts??{}).some(r=>r.status==='open');
-  if(!discoveryOpen&&!attemptOpen&&n?.stage!=='development'){
+  const n=spellcraftNexusOrder(),daily=S.spellcraft?.nexus,dayEvaluated=daily?.lastDrawDay===S.day||daily?.closedDay===S.day,discoveryOpen=(S.discovery?.records??[]).some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1),attemptOpen=Object.values(S.spellcraft?.workshop?.attempts??{}).some(r=>r.status==='open');
+  if(!dayEvaluated&&!discoveryOpen&&!attemptOpen&&n?.stage!=='development'){
    if(spellcraftNexusHere())return spellcraftOpenNexus();
    modal('<h2>Forschungswerkstatt</h2><p>Der Lehrmeister verweist dich zunächst an das Arcane Nexus in der Zauberwerkstatt des Arkanums. Dort erhältst du deinen Forschungsauftrag.</p><button class="ghost" data-a="close">Schließen</button>');return;
   }

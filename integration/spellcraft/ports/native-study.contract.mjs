@@ -101,18 +101,18 @@ test('paid practical study lesson: decision 54 reservation, failure loss, renewe
 // Actual end-to-end Nexus development: an unknown native Funke core, its
 // already-qualified three Nexus puzzles, then the real sequential Thermica
 // workshop including THE-010's paid native environmental-engine bench.
-test('Nexus Funke development uses real completed Thermica lessons and one native core grant',async()=>{
+for(const target of ['funke','frostsplitter'])test('Nexus '+target+' development uses real completed Thermica lessons and one native core grant',async()=>{
  const {g,s,api}=setup();g.U().screen='game';g.U().view='story';
- s.hero.cores=s.hero.cores.filter(k=>k!=='funke');s.spells=s.spells.filter(k=>k.core!=='funke');
+ s.hero.cores=s.hero.cores.filter(k=>k!==target);s.spells=s.spells.filter(k=>k.core!==target);if(target==='frostsplitter'&&!s.hero.cores.includes('funke'))s.hero.cores.push('funke');
  Object.assign(s.hero.mats,{staub:30,ess_feuer:9,ess_frost:9,ess_bindung:9});s.hero.mana=40;s.present=[g.SUBJ.bann[1]];
  const {createNativeNexusHost}=require('./native-nexus-host'),M=require(arc+'/nexus2/model'),approved=require(arc+'/host/nexus-approved-catalog.cjs');
  const ports=g.spellcraftNativeNexusPorts();let count=0;
  const nexus=createNativeNexusHost({enabled:true,game:{...ports.game,save:g.saveOriginal},openIsolated:ports.openIsolated,randomInt:()=>0,newId:()=>('nexus-study-'+(++count))});
  const q=(extra={})=>({requestId:'nexus-study-request-'+(++count),expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,orderId:s.spellcraft?.nexus?.order?.id,...extra});
- A.equal(nexus.draw(q()).order.target,'funke');
+ A.equal(nexus.draw(q()).order.target,target);
  for(let i=0;i<3;i++){
-  const order=s.spellcraft.nexus.order,spec=approved.puzzle('funke',order.target.revision,i,order.tasks[i].seed);
-  for(const [key,aspect] of Object.entries(M.solve(spec).solutions[0]))A.equal(nexus.placement(q({taskIndex:i,change:{kind:'place',key,aspect}})).status,'ok');
+  const order=s.spellcraft.nexus.order,spec=approved.puzzle(target,order.target.revision,i,order.tasks[i].seed);
+  for(const [key,aspect] of Object.entries(M.solve(spec).solutions[0]))if(order.tasks[i].answer[key]!==aspect)A.equal(nexus.placement(q({taskIndex:i,change:{kind:'place',key,aspect}})).status,'ok');
   A.equal(nexus.check(q({taskIndex:i})).status,'correct');
  }
  A.equal(nexus.read().order.stage,'development');A.equal(nexus.read().canComplete,false);
@@ -124,6 +124,6 @@ test('Nexus Funke development uses real completed Thermica lessons and one nativ
   A.equal(result.success,true,taskId);
  }
  A.equal(nexus.read().canComplete,true);const before=s.spells.length;
- A.equal(nexus.development(q()).order.reason,'developed');A.equal(s.hero.cores.filter(k=>k==='funke').length,1);A.equal(s.spells.length,before);
- A.throws(()=>nexus.development(q()));await g.flush();const saved=JSON.parse(await g.loadSave(3));A.ok(saved.hero.cores.includes('funke'));
+ A.equal(nexus.development(q()).order.reason,'developed');A.equal(s.hero.cores.filter(k=>k===target).length,1);A.equal(s.spells.length,before);
+ A.throws(()=>nexus.development(q()));await g.flush();const saved=JSON.parse(await g.loadSave(3));A.ok(saved.hero.cores.includes(target));
 });
