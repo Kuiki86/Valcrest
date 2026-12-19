@@ -23,7 +23,7 @@ async function forcedDraw(page,roll){
  // in the actual native host and saved transaction.
  await page.evaluate(roll=>{const original=crypto.getRandomValues.bind(crypto);let calls=0;window.__restoreNexusRng=()=>{crypto.getRandomValues=original;delete window.__restoreNexusRng};crypto.getRandomValues=a=>{if(a instanceof Uint32Array&&a.length===1){a[0]=calls++===0?roll:0;return a}return original(a)}},roll);
  await page.locator(root).getByRole('button',{name:'Nexus befragen',exact:true}).click();
- await page.waitForFunction(()=>!!S.spellcraft?.nexus?.order);
+ await page.waitForFunction(()=>S.spellcraft?.nexus?.order?.drawDay===S.day);
  await page.evaluate(()=>window.__restoreNexusRng?.());
  A.equal(await page.evaluate(()=>S.spellcraft.nexus.order.category),roll<25?'core':roll<65?'fusion':roll<90?'core-xp':'no-result');
 }
@@ -41,7 +41,7 @@ async function puzzle(page,index,drag=false){
  const a=Model.solve(spec).solutions[0];
  for(const [k,v] of Object.entries(a)){
   if(t.answer[k]===v)continue;
-  const before=await materials(page),hex=f.locator('[data-key="'+k+'"]'),tile=f.locator('[data-aspect="'+v+'"].n2-tile');
+  const before=await materials(page),hex=f.locator('#n2-board [data-key="'+k+'"]'),tile=f.locator('[data-aspect="'+v+'"].n2-tile');
   if(drag){await tile.scrollIntoViewIfNeeded();const h=await hex.boundingBox(),b=await tile.boundingBox();A.ok(h&&b);await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(h.x+h.width/2,h.y+h.height/2,{steps:10});await page.mouse.up();drag=false;}
   else{await hex.click();await tile.click();}
   await page.waitForFunction(({index,k,v})=>S.spellcraft.nexus.order.tasks[index].answer[k]===v,{index,k,v});

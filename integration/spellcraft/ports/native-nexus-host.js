@@ -138,11 +138,12 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   close(x.n,x.e.base.day,'declined');commit(x,copy(x.e.base),'decline');return read();
  }
  function discoveryRecord(s,o){
-  return (s.discovery?.records??[]).find(r=>r.id===o.discoveryId&&r.ownerId===ownerId);
+  return s.discovery?.runId===runId?(s.discovery.records??[]).find(r=>r.id===o.discoveryId&&r.ownerId===ownerId):undefined;
  }
  function beginDiscovery(q){
   const x=open(q),o=x.n.order;ok(o?.stage==='opportunity'&&o.id===q.orderId,'NEXUS_ORDER');
-  const existing=(x.e.base.discovery?.records??[]).filter(r=>r.ownerId===ownerId&&['candidate','classified','researching'].includes(r.stage));
+  const d=x.e.base.discovery;
+  const existing=(d?.runId===runId?d.records??[]:[]).filter(r=>r.ownerId===ownerId&&['candidate','classified','researching'].includes(r.stage));
   // Do not create a duplicate record. If several active records exist, the
   // player must choose one of the known actual record IDs.
   if(existing.length>1&&!q.discoveryId)return {status:'choose-existing',records:existing.map(r=>({id:r.id,title:r.draft?.title??r.id}))};
@@ -156,7 +157,7 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   const d=discoveryRecord(x.e.base,o);
   // Only the existing local workflow's verified researching -> balancing
   // transition (or later) closes the player's part. Issue status is not a gate.
-  ok(d&&['balancing','simulating','review','approved','completed'].includes(d.stage)&&d.researchEvidence?.length>0,'NEXUS_DISCOVERY_RESEARCH');
+  ok(d&&['balancing','simulated','review_ready'].includes(d.stage)&&Array.isArray(d.researchEvidence)&&d.researchEvidence.length>0&&d.researchEvidence.every(e=>id(e.completionId)&&e.catalogRevision===d.catalogRevision),'NEXUS_DISCOVERY_RESEARCH');
   close(x.n,x.e.base.day,'discovery-researched');commit(x,copy(x.e.base),'discovery-finish');return read(false);
  }
  function abort(q){

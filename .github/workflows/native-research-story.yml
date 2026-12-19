@@ -90,6 +90,10 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium webkit
+      - name: Native Funke learning chain and saved grant
+        run: |
+          export ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)"
+          node --test integration/spellcraft/ports/native-study.contract.mjs
       - name: Real Nexus world, native inventory, save and Liber Inventorum
         shell: bash
         run: |
