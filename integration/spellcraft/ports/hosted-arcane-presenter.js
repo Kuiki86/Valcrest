@@ -323,7 +323,7 @@
    .deep-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:5px}
    #visual{min-width:0}
    #n2-board{max-height:none}
-   #n2-board .nexus-editable{touch-action:manipulation}
+   #n2-board .nexus-editable{touch-action:none}
    /* The atlas artwork may have a larger SVG bounding box than its hex.
       Hit-test only the editable hexagon itself, never its decoration or adjacent fixed tiles. */
    #n2-board g[data-key],#n2-board g[data-key] *{pointer-events:none}
@@ -364,7 +364,7 @@
    const task=select.value;document.body.dataset.adminLabTask=task;
    reading.disabled=task.startsWith('NEXUS')||task.startsWith('BUILD');refresh();
    if(task.startsWith('NEXUS')){
-    const type=task==='NEXUS'?0:Number(task.slice(6));$('n2-type').value=String(type);$('n2-tier').value=String(Nexus2.minTiers[type]);$('n2-seed').value='17';$('n2-zoom').value=Nexus2.minTiers[type]>=3?'150':'100';$('n2-load').click();
+    const type=task==='NEXUS'?0:Number(task.slice(6));$('n2-type').value=String(type);$('n2-tier').value=String(Nexus2.minTiers[type]);$('n2-seed').value='17';$('n2-load').click();
     hide($('n2-type').parentElement);hide($('n2-tier').parentElement);hide($('n2-seed').parentElement);hide($('n2-load'));hide($('n2-new'));
     for(const node of nexus.querySelectorAll(':scope > p.small'))if(node.textContent.startsWith('Isolierte Entwicklungsfassung'))hide(node);
     removeArt=installArt('ARC-001');nexus.style.display='';return;
@@ -383,6 +383,7 @@
    (read?lecture:bank).style.display='';refresh();
    // An edited or reset answer must be checked again before acceptance.
   }
+  document.addEventListener('valcrest:nexus-edited',()=>{if(solved&&select.value.startsWith('NEXUS')){solved=false;for(const img of main.querySelectorAll('.vc-admin-extra-seal'))img.remove();refresh();}});
   main.addEventListener('change',e=>{if(e.target!==select&&solved){solved=false;for(const img of main.querySelectorAll('.vc-admin-extra-seal'))img.remove();refresh();}},true);
   main.addEventListener('click',e=>{if(e.target.closest('#reset,#visual button,#visual [role=button],#n2-apply,#n2-remove,#n2-undo,#n2-reset,#build-board,#build-reset,#build-undo')){solved=false;for(const img of main.querySelectorAll('.vc-admin-extra-seal'))img.remove();refresh();}},true);
   select.onchange=()=>{if(active())load(false);};

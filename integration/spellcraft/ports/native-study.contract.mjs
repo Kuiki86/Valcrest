@@ -36,7 +36,22 @@ function setup(){
  return {g,s,api};
 }
 const order=(s,row,requestId)=>({requestId,expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,discoveryId:row.discoveryId,planId:row.planId,assignmentId:row.assignmentId});
-const solve=(s,attemptId,taskId)=>{const a=s.spellcraft.workshop.attempts[attemptId],m=modelFor(taskId);return m.solve(m.generate(taskId,a.seed,false,a.structured?.modelRevision))[0];};
+// The three historical scalar trials preserve the saved stage independently of
+// the modern generator's RNG. Follow the actual hosted presenter's seed search
+// and scalar serialization; all other lessons submit their structured answer.
+const solve=(s,attemptId,taskId)=>{
+ const a=s.spellcraft.workshop.attempts[attemptId],m=modelFor(taskId),key={weigh:'slot',mirror:'slot',nodeRead:'other'}[a.trial];
+ let seed=a.seed;
+ if(key){
+  let found=false;
+  for(let i=0;i<256;i++){const candidate=(seed+i)>>>0;if(m.generate(taskId,candidate,false).stage===a.stage){seed=candidate;found=true;break;}}
+  A.ok(found,'scalar stage '+taskId);
+ }
+ const answer=m.solve(m.generate(taskId,seed,false,a.structured?.modelRevision))[0];
+ A.ok(answer,'model solution '+taskId);
+ if(key){A.ok(Number.isInteger(answer[key]),'scalar answer '+taskId);return answer[key];}
+ return answer;
+};
 
 test('entry and listing: Corvin offers the first lesson of exactly the disciplines where he teaches it',()=>{
  const {g,s,api}=setup();
@@ -183,7 +198,9 @@ for(const profile of [...nxApproved.profiles,...candidateProfiles])for(const see
    A.ok(s.hero.mana>=recipe.mana,'real fixture mana '+taskId);
   }
   const a=await api.openResearch(order(s,row,'nx-open-'+taskId));
-  const result=await api.completeResearch({requestId:'nx-done-'+taskId,attemptId:a.attemptId,expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,answer:solve(s,a.attemptId,taskId)});
+  let result;
+  try{result=await api.completeResearch({requestId:'nx-done-'+taskId,attemptId:a.attemptId,expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,answer:solve(s,a.attemptId,taskId)});}
+  catch(e){throw Error('native lesson '+taskId+' ('+a.trial+'): '+e.message,{cause:e});}
   A.equal(result.success,true,taskId);
  }
  if(kraft){
