@@ -62,7 +62,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.ward.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012','018']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -159,4 +159,11 @@ test('decision 77: Wesenbeschwörung in Beschwörung after Waffenschöpfung, nee
  const g=game(),s=g.S(),h=g.H();if(!h.cores.includes('rattenschwarm'))h.cores.push('rattenschwarm');s.spellcraft??={revision:0,personal:{}};s.spellcraft.personal??={};s.spellcraft.personal['lesson-010']={effectId:'010',family:'construct',rank:1};
  h.coreXp={};const xp=h.xp;g.profLessonReward('beschw');A.ok(h.xp>xp,'Rattenschwarm I is not enough');A.equal(s.spellcraft.personal['lesson-G-026'],undefined);
  h.coreXp={rattenschwarm:75};g.profLessonReward('beschw');A.equal(s.spellcraft.personal['lesson-G-026'].family,'summon');
+});
+
+
+test('002 is learned after Runenwall and remains an official core',()=>{
+ const g=game(),h=g.H();h.cores=h.cores.filter(x=>x!=='runenwall');
+ g.profLessonReward('runen');A.ok(h.cores.includes('runenwall'));g.profLessonReward('runen');
+ const e=g.S().spellcraft.personal['lesson-002'];A.equal(e.effectId,'002');A.equal(e.family,'ward');A.equal(e.experimental,false);
 });

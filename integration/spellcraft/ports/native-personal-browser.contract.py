@@ -208,6 +208,24 @@ try:
         page.locator('[data-a="personalCast"][data-v="D-fire"]').click()
         page.wait_for_function("!U.busy&&!U.play&&C().scSummon?.label==='Feuerelementar'")
         assert page.locator('.t-construct').count()>=1
+        # Family 15: the actual official lesson, real target choice, alarm, and saved ward.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("()=>{S.combat=null;S.scene={...S.scene,ort:'Übungsarena'};if(!H().cores.includes('runenwall'))H().cores.push('runenwall');profLessonReward('runen');startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C(),e=c.en[0];e.hp=e.max=999;e.atk=-99;e.x=4;e.y=0;e.ranged=true;c.g.h=[1,3];c.g.cp=null;delete c.g.z;const E=ValcrestEnvironment,o=E.instantiate('mirror',2,3,'ward-browser');c.g.combat2={seed:77,tiles:Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)})),objects:[o],terrain:E.terrain([o]),zones:[]};c.g.t=c.g.combat2.terrain;H().mana=40;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="wardPick"][data-v="lesson-002"]').click()
+        page.locator('#mbox [data-a="wardConfigure"][data-x="ward-browser"]').click()
+        page.locator('#mbox [data-a="wardInscribe"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&spellcraftWardRows().length===1")
+        assert page.evaluate("()=>H().mana")==38
+        assert page.evaluate("()=>{C().g.h=[1,3];return gCombat2Action({type:'rotate',targetId:'ward-browser'})}")
+        assert page.evaluate("()=>S.spellcraft.wardAlarms?.some(a=>a.text.includes('Auslöser unbekannt'))")
+        page.evaluate("async()=>{save();await flush();}")
+        page.reload(wait_until='domcontentloaded');continue_slot()
+        assert page.evaluate("()=>spellcraftWardRows()[0]?.objectId")=='ward-browser'
+        page.evaluate("()=>{U.cmenu='zau';render();}")
+        page.locator('[data-a="wardManage"]').click()
+        expect(page.locator('#mbox')).to_contain_text('Auslöser unbekannt')
+        page.locator('#mbox [data-a="wardRelease"]').click()
+        assert page.evaluate("()=>spellcraftWardRows().length")==0
         # Decision 68: outside combat through the real cast menu; the DM call is captured.
         page.wait_for_function("!U.busy&&!U.play")
         page.evaluate("()=>{S.combat=null;closeModal();S.spellcraft.personal['lesson-ERK-03']={schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-03',name:'Sphärenortung',family:'tracking',rank:1};H().mana=40;window.__dm=[];window.dm=a=>{window.__dm.push(a)};U.busy=false;render();modal(castModal());}")

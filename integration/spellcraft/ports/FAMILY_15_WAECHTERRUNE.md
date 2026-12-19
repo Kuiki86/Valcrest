@@ -1,6 +1,6 @@
 # Familie 15 – Wächterrune (002) · Native Integrationsvorbereitung
 
-**Status 19.12.2026: Entwurf, keine aktivierte Spielmechanik.** Basis `96e79b5f347bfe1cf9d1ca867d27bafd0c5608af`. Eine Familie pro Entwurfs-PR. Familie 14 (#265) wird unabhängig geprüft und nicht dupliziert. Vor nativer Änderung der gemeinsamen Kampfdateien erneut mit dem aktuellen main und #265 abgleichen.
+**Status 19.12.2026: Native Kernanbindung im Entwurf; Abnahme ausstehend, keine Freigabe auf main/live.** Basis `96e79b5f347bfe1cf9d1ca867d27bafd0c5608af`. Eine Familie pro Entwurfs-PR. Familie 14 (#265) wird unabhängig geprüft und nicht dupliziert. Vor nativer Änderung der gemeinsamen Kampfdateien erneut mit dem aktuellen main und #265 abgleichen.
 
 ## 1. Bestätigter Ausgangspunkt (keine neuen Spielregeln)
 
@@ -25,7 +25,7 @@
 
 Originalregel- und Transaktionslogik über gemeinsame Engine-/native Host-Adapter nutzen, nicht unabhängig neu balancieren. `rune_permission.js` bleibt Referenz für Objektbindung, Ranggrenzen, Trigger-Autorisierung, Filter, Deduplizierung und Entfernung. Keine isolierte Kopie als produktiven Erfolg ausweisen.
 
-## 3. Offene Autorentscheidungen (nicht als freigegeben behandeln)
+## 3. Ursprüngliche Autorfragen (siehe bestätigtes Paket unten)
 
 - Basisalarm: Informationsgehalt/Distanz; **kein Schaden** aus Basisrune.
 - Wiederverwendbarkeit: einmalig oder wiederverwendbar (original host-parametrisiert).
@@ -53,3 +53,16 @@ Originalregel- und Transaktionslogik über gemeinsame Engine-/native Host-Adapte
 5. **Herkunft:** eigener/experimenteller Grant nach bestehendem System, Widerruf nur eigene Zuordnung, ordinary review vs critical removal, Minen-Sperre.
 6. **Kampfabnahme:** bestehender echter `tests/helpers/host.cjs` und Erweiterung von `personal-combat.contract.cjs`/ `lesson-order.contract.cjs`; Browser Chromium und WebKit über `native-personal-browser.contract.py` mit realer Objektwahl, Auslösung, sichtbarem Alarm und Reload. Bestehende Story-/Discovery-/Kampfregressionen sowie vollständige CI.
 7. **Keine Freigabe:** reine Vorbereitung/Originalengine allein genügen nicht. Ausdrücklich noch keine neue Spielwirkung dieses Entwurfs, kein main/live.
+
+
+
+## 6. Bestätigtes Spielkonzept und erster nativer Implementierungsstand
+
+Autorenabnahme im Chat: „Ja sehr gut“ zum vorgeschlagenen Gesamtpaket. Eigenes Alarmprotokoll mit Rune, Standort und Ingame-Zeit, Auslöser zunächst unbekannt, kein Schaden; wiederverwendbar auf neuen tatsächlichen Eintritt bzw. erfolgreicher Objektinteraktion. Rang II Fernauslösung am selben Ort als freie Aktion ohne Mehrkosten; III Filter alle/Verbündete/Feinde; IV Netz mit einem Alarm pro Ereignis, gemeinsame absichtliche Fernauslösung und keine rekursive Kette. Kein Konzentrationsplatz, keine künstliche Rang-V-Freischaltung. Mit dem Objekt bewegte Bindung, Ende durch Zerstörung bzw. freie Eigentümerfreigabe ohne Manaerstattung.
+
+- Native 002-Anbindung: Corvin Hale nach Runenwall, Lern-/Kaufpipeline und Kern-EP; bestehender Valcrest-Kampf, konkrete berührbare und sichtbare Umgebungsobjekte, keine frei erfundenen Träger. Gemeinsame Rang-/Triggerregeln aus rune_rules.js, Original-Transaktionsprüfungen bleiben erhalten.
+- Verifiziertes Standortobjekt: Standort-ID + Seed + Arenagröße + Objektinstanz-ID + Objekttyp; nur der bestehende Standort-Snapshot trägt Objektposition und HP. Kein zweiter Objekt- oder Inventarstore. Nicht registrierte Arenaobjekte leben nur bis Kampfende; außerhalb eines Kampfes nur vorhandene Standort-Snapshots für Eigentümerverwaltung/Fernauslösung, keine simulierte NPC-Welt und keine frei erzählte Inschrift.
+- Reale Bewegungsereignisse (einschließlich Pfad, Stoß/Zug, Begleiter und Gegner), tatsächlich erfolgreiche Umgebungsinteraktionen, Nullzone unterdrückt, Objektzerstörung beendet die Bindung. Owner-only Anzeige und Alarmhistorie im vorhandenen Zauberbuch und Kampfmenü. UI-Entscheidung: bis zu vier auswählbare Netzgruppen pro Ort, 50 letzte Alarme, keine neue Ressource. Native Formation und bestehende Schutzliste bleiben maßgeblich.
+- Vorläufig bis zur separaten Abnahme der Frage Fernauslösung/Feindfilter: Originalregel bleibt bestehen (Filter gilt auch bei Fernauslösung). Keine stillschweigende Änderung der Engine.
+- Discovery-Gewährung für 002 sowie beide Signalfusionen, Minen, Bann auf Weltobjekten und D04-native widerrufbare Weltprojektion sind **nicht** freigeschaltet. Offizielle Unterrichts-/Kaufquelle ist absichtlich die einzige aktive Bezugsquelle in diesem Draft. Kein story-only Ersatz.
+- Lokale Syntaxprüfung und gezielter VM-Smoke mit originaler Umgebung/Persistenz und nativer Hostfunktion bestanden; vollständiger repositoryweiter CI-/Browserlauf Chromium/WebKit muss noch erfolgreich sein. #265 und #266 berühren teilweise dieselben Hostdateien: nach erster Integration vor Merge erneut abgleichen und gemeinsam Regression testen.

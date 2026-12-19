@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward','spellcraftSummonAct','spellcraftSummonCommand','spellcraftSummonTick','spellcraftWebTurn','spellcraftSummonOriginal','spellcraftSummonOptions','spellcraftSummonTarget','spellcraftSummonHit','spellcraftShadowAura','spellcraftGhostDistracts','spellcraftSummonCond','spellcraftSummonHurt'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward','spellcraftSummonAct','spellcraftSummonCommand','spellcraftSummonTick','spellcraftWebTurn','spellcraftSummonOriginal','spellcraftSummonOptions','spellcraftSummonTarget','spellcraftSummonHit','spellcraftShadowAura','spellcraftGhostDistracts','spellcraftSummonCond','spellcraftSummonHurt','spellcraftWardMove','spellcraftWardRemote','spellcraftWardRelease','spellcraftWardReconcile','spellcraftWardTargets','spellcraftWardInteract','gHeroMove','gCombat2Action','gCombat2Remember'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -661,4 +661,53 @@ test('Beschwörungen: conditions combine (lightning on wet, earth on frozen, fir
  x.g.spellcraftSummonCond(x.c,'frozen',2);hp=u.hp;x.g.spellcraftSummonHurt(x.c,10,'erde',{name:'T'});A.equal(hp-u.hp,20,'shatter');A.equal(u.cond.frozen,undefined);
  x.g.spellcraftSummonCond(x.c,'frozen',2);x.g.spellcraftSummonHurt(x.c,1,'feuer',{name:'T'});A.equal(u.cond.frozen,undefined,'thaws');
  x.g.spellcraftSummonCond(x.c,'burning',2);x.g.spellcraftSummonHurt(x.c,1,'wind',{name:'T'});A.equal(u.cond.burning,4,'wind fans the fire');
+});
+
+
+// Family 15, official 002: exercise the native movement and interaction host.
+function wardSetup(rank=1){
+ const g=h.load(names),c=h.combat(g),s=g.S(),hero=g.H(),E=g.window.ValcrestEnvironment;
+ s.scene={...s.scene,ort:'Übungsarena'};s.spellcraft={revision:0,personal:{'lesson-002':{schemaVersion:1,source:'lesson',experimental:false,effectId:'002',name:'Wächterrune',family:'ward',rank}}};
+ hero.mana=90;hero.coreXp={};c.g.h=[1,3];c.g.cp=null;c.g.t={};delete c.g.z;
+ for(const e of c.en){e.x=4;e.y=0;e.hp=e.max=300;e.sz=1;e.atk=-99;e.ranged=false;}
+ const a=E.instantiate('net',1,2,'ward-test-net'),b=E.instantiate('mirror',2,3,'ward-test-mirror'),hidden=E.instantiate('net',0,3,'ward-hidden');hidden.hidden=true;
+ const tiles=Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)}));
+ c.g.combat2={seed:9,tiles,objects:[a,b,hidden],terrain:E.terrain([a,b]),zones:[]};c.g.t=c.g.combat2.terrain;
+ const cast=(objectId,filter='any',networkId=null)=>g.spellcraftPersonalCast('lesson-002',JSON.stringify({objectId,filter,networkId}));
+ return {g,c,s,hero,a,b,cast};
+}
+test('002 uses official rules, real carrier, rank limit, mana and usual core XP; hidden and fake IDs never bind',()=>{
+ const {g,c,s,hero,a,b,cast}=wardSetup(),R=g.window.ValcrestSpellcraftCombat.ward,orig=require('../valcrest_spellcraft_work/rune_permission');
+ for(let i=1;i<=5;i++)A.deepEqual(JSON.parse(JSON.stringify(R.rules(i))),orig.rules(i));
+ A.equal(g.spellcraftPersonalCost(s.spellcraft.personal['lesson-002']),2);
+ A.equal(cast('fake'),false);A.equal(cast('ward-hidden'),false);A.equal(cast(a.instanceId,'hostile'),false);A.equal(hero.mana,90);
+ A.equal(cast(a.instanceId),true);A.equal(hero.mana,88);A.equal(hero.coreXp['002'],1);
+ A.equal(cast(a.instanceId),false);A.equal(cast(b.instanceId),false);A.equal(hero.mana,88);
+ A.equal(s.spellcraft.wardRunes.length,1);A.equal(s.spellcraft.wardRunes[0].objectId,a.instanceId);
+ A.equal(g.spellcraftWardRemote(s.spellcraft.wardRunes[0].id),false);
+ A.equal(g.spellcraftWardRelease(s.spellcraft.wardRunes[0].id),true);A.equal(hero.mana,88);
+});
+test('002 alarm on native hero movement and actual successful interaction, without damage or duplicate preview',()=>{
+ const {g,c,s,hero,a,b,cast}=wardSetup(4);
+ A.equal(cast(a.instanceId,'any','1'),true);A.equal(cast(b.instanceId,'any','1'),true);
+ const hp=hero.hp;g.gHeroMove(1,2,true);A.ok(s.spellcraft.wardAlarms?.length===1,'actual move');
+ A.equal(hero.hp,hp);
+ // actual successful interaction from adjacent native hero tile; unsuccessful one never alarms
+ c.g.h=[1,3];A.equal(g.gCombat2Action({type:'rotate',targetId:'missing'}),false);A.equal(s.spellcraft.wardAlarms.length,1);
+ A.equal(g.gCombat2Action({type:'rotate',targetId:b.instanceId}),true);A.equal(s.spellcraft.wardAlarms.length,2);
+ A.equal(g.spellcraftWardRemote(s.spellcraft.wardRunes[0].id,true),true);A.equal(s.spellcraft.wardAlarms.length,3,'one network alarm');
+ A.equal(hero.mana,86,'no extra mana on events or remote');
+ s.spellcraft=JSON.parse(JSON.stringify(s.spellcraft));
+ A.equal(g.gCombat2Action({type:'rotate',targetId:b.instanceId}),true);A.equal(s.spellcraft.wardAlarms.length,4,'a new verified action after save');
+ g.spellcraftWardReconcile(c,true);A.equal(s.spellcraft.wardRunes.length,0,'temporary battlefield object gone');
+});
+test('002 filter, suppression, movement footprint, reusable events, and destroyed carrier',()=>{
+ const {g,c,s,a,cast}=wardSetup(3);A.equal(cast(a.instanceId,'hostile'),true);
+ const n=()=>s.spellcraft.wardAlarms?.length??0;
+ g.spellcraftWardMove(c,'friendly',[1,3],[1,2]);A.equal(n(),0);
+ g.spellcraftWardMove(c,'hostile',[2,2],[1,2]);A.equal(n(),1);
+ g.spellcraftWardMove(c,'hostile',[1,2],[1,2]);A.equal(n(),1);
+ g.spellcraftWardMove(c,'hostile',[2,2],[1,2]);A.equal(n(),2,'reusable');
+ c.scNull={center:[1,2],stationary:true,radius:1,remaining:2};g.spellcraftWardMove(c,'hostile',[2,2],[1,2]);A.equal(n(),2);
+ delete c.scNull;a.hp=0;a.state='destroyed';g.spellcraftWardReconcile(c);A.equal(s.spellcraft.wardRunes.length,0);
 });
