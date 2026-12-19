@@ -347,6 +347,7 @@ function spellcraftPersonalFamilyOk(e,E){if(!e||!E||!Number.isSafeInteger(e.rank
  if(e.family==='infection')return e.rank<=5&&e.effectId===E.infection?.core;
  if(e.family==='construct')return e.rank<=5&&Object.hasOwn(E.constructs?.cores??{},e.effectId);
  if(e.family==='summon')return e.rank<=5&&e.effectId===E.summon?.core;
+ if(e.family==='impulse')return e.rank<=4&&e.effectId===E.impulse?.core;
  if(e.family==='summonFusion')return e.rank<=4&&Object.hasOwn(E.summon?.fusions??{},e.effectId);
  if(e.family==='constructFusion')return e.rank<=4&&Object.hasOwn(E.constructs?.fusions??{},e.effectId);
  if(e.family==='scene')return e.rank<=5&&e.effectId==='007'&&!!E.illusion;
@@ -374,6 +375,7 @@ function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.fam
  case 'bann':return 'Bann eines magischen Effekts';
  case 'infection':return 'Seuche durch Berührung, springt auf Gegner über';
  case 'summon':return 'Beschwört ein Tier, das mitkämpft';
+ case 'impulse':return 'Anziehendes oder abstoßendes Impulsfeld';
  case 'summonFusion':return E.summon.fusions[e.effectId]?.name+': beschworener Gefährte';
  case 'construct':return {'006':'Ätherische Hand: greift und schlägt','008':'Späherauge: deckt Schleier auf','010':'Schwebende Klinge, die mitkämpft'}[e.effectId]??'Konstrukt';
  case 'constructFusion':{const f=E.constructs.fusions[e.effectId];return {luminousEye:'Späherauge, das blendet',veiledEye:'verborgenes Späherauge',elementalBlade:(EL[f.element]?.[0]??'')+'-Klinge',invisible:'unsichtbare Klinge',watch:'Wächterklinge: schlägt Herantretende',slow:'Zeitklinge: verlangsamt',dispel:'Bannklinge: löst Schleier und Schilde',decoy:'Trugklingen: fangen einen Angriff ab'}[f.effect]??'Konstrukt'}
@@ -385,12 +387,12 @@ function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.fam
  case 'tracking':return 'Ortung bekannter Ziele';
  }return ''}
 function spellcraftPersonalSpells(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();return x&&E?Object.entries(x).filter(([,e])=>spellcraftPersonalFamilyOk(e,E)):[]}
-function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='ward'?E.ward.mana:e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'||e.family==='analysis'||e.family==='tracking'?E.insight.cores[e.effectId].mana:e.family==='command'?E.imperative.coreMana:e.family==='double'||e.family==='scene'?E.illusion.cores[e.effectId].mana:e.family==='nullzone'?E.control.ranks[e.rank-1].mana:e.family==='infection'?E.infection.mana:e.family==='construct'?E.constructs.cores[e.effectId].mana:e.family==='summon'?E.summon.mana:E.quotes[e.effectId][e.rank-1]}
+function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='impulse'?E.impulse.mana:e.family==='ward'?E.ward.mana:e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'||e.family==='analysis'||e.family==='tracking'?E.insight.cores[e.effectId].mana:e.family==='command'?E.imperative.coreMana:e.family==='double'||e.family==='scene'?E.illusion.cores[e.effectId].mana:e.family==='nullzone'?E.control.ranks[e.rank-1].mana:e.family==='infection'?E.infection.mana:e.family==='construct'?E.constructs.cores[e.effectId].mana:e.family==='summon'?E.summon.mana:E.quotes[e.effectId][e.rank-1]}
 // Decision 65: learned or bought Spellcraft cores rise like native cores.
 // Each successful cast of the core gives one core XP (hero.coreXp, the native
 // store read by coreXP/coreLv/coreRank); the rank is the native mastery
 // 0-IV, at least I (native-mastery-min-1). Rank V stays out for now.
-const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation','analysis','sensor','tracking','command','double','scene','nullzone','infection','construct','summon','ward'];
+const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation','analysis','sensor','tracking','command','double','scene','nullzone','infection','construct','summon','impulse','ward'];
 function spellcraftPersonalRank(e){return SPELLCRAFT_CORE_FAMILIES.includes(e?.family)?Math.max(1,e.rank,coreRank(e.effectId)):e.rank}
 function spellcraftCoreUse(e){if(!SPELLCRAFT_CORE_FAMILIES.includes(e?.family))return;const h=H(),a=coreRank(e.effectId);h.coreXp??={};h.coreXp[e.effectId]=(h.coreXp[e.effectId]||0)+1;const b=coreRank(e.effectId);
  if(b>a){const t=`${e.name}: Meisterschaft „${SPM[b][1]}“ (Rang ${['I','I','II','III','IV'][b]})`;if(S.combat)clog('✦ '+t);toast(t)}}
@@ -416,6 +418,7 @@ function spellcraftPersonalCastRun(discoveryId,e,choice){const c=C(),E=spellcraf
  if(e.family==='infection')return spellcraftPlagueCast(discoveryId,e,cost);
  if(e.family==='construct'||e.family==='constructFusion')return spellcraftConstructCast(discoveryId,e,cost);
  if(e.family==='summon'||e.family==='summonFusion')return spellcraftSummonCast(discoveryId,e,cost,choice);
+ if(e.family==='impulse')return spellcraftImpulseCast(discoveryId,e,cost,choice);
  const attribute=e.family==='boost'?E.strengthening.fusions[e.effectId]:e.family==='strengthening'?choice:null;
  if(e.family!=='elementShield'&&!E.strengthening.variants.includes(attribute))return false;
  if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
@@ -733,7 +736,7 @@ function spellcraftConstructSpec(e){const K=spellcraftCombatEngines().constructs
 function spellcraftConstructRules(c){const k=c.scConstruct;return spellcraftCombatEngines().constructs.cores[k.base].rules[k.rank-1]}
 function spellcraftConstructCell(c,near){const [hx,hy]=c.g.h,to=near??target();const cells=gNb(hx,hy).filter(([x,y])=>gFree(x,y)&&!spellcraftConstructAt(c,x,y));if(!cells.length)return null;if(!to)return cells[0];return cells.sort((a,b)=>Math.max(Math.abs(a[0]-to.x),Math.abs(a[1]-to.y))-Math.max(Math.abs(b[0]-to.x),Math.abs(b[1]-to.y)))[0]}
 const spellcraftConstructAt=(c,x,y)=>!!c?.scConstruct?.units?.some(u=>u.x===x&&u.y===y)||!!c?.scSummon?.units?.some(u=>u.x===x&&u.y===y);
-function spellcraftConstructCast(discoveryId,e,cost){const c=C();if(c.scConstruct||c.scSummon||typeof spellcraftSignalConcentration==='function'&&spellcraftSignalConcentration(c)){clog('Du hältst bereits eine Konzentrationswirkung.');return false}if(spellcraftInNullzone('hero')){clog('In der Nullzone entsteht kein Konstrukt.');return false}
+function spellcraftConstructCast(discoveryId,e,cost){const c=C();if(c.scImpulse){clog('Du konzentrierst dich bereits auf ein Impulsfeld.');return false}if(spellcraftSignalConcentration(c)){clog('Du hältst bereits ein Sphärenpeilnetz.');return false}if(c.scConstruct||c.scSummon){clog(c.scSummon?'Du hältst bereits eine Beschwörung (Konzentration).':'Du lenkst bereits ein Konstrukt.');return false}if(spellcraftInNullzone('hero')){clog('In der Nullzone entsteht kein Konstrukt.');return false}
  const sp=spellcraftConstructSpec(e),cell=spellcraftConstructCell(c);if(!cell){clog('Kein freies Feld neben dir.');return false}
  if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
  const q=spellcraftCombatEngines().constructs.cores[sp.base].rules[e.rank-1];
@@ -818,7 +821,7 @@ const spellcraftSummonKey=profile=>profile.startsWith('pair:G-026:')?profile.sli
 function spellcraftSummonOriginal(profile){const L=H().level,key=spellcraftSummonKey(profile),b=SPELLCRAFT_SUMMON_BASE[key]??SPELLCRAFT_SUMMON_BASE.elemental,fu=spellcraftCombatEngines().summon.fusions?.[profile];
  return {hp:b.hp,ac:11+Math.floor(L/3)+(b.elite?1:0),atk:2+Math.floor(L/3)+(b.elite?1:0),dice:b.dice,db:0,movement:b.movement,element:b.element??fu?.element??'phys'}}
 const spellcraftSummonLabel=profile=>SPELLCRAFT_SUMMON_NAMES[profile]??spellcraftCombatEngines().summon.fusions?.[profile]?.name??'Beschwörung';
-function spellcraftSummonCast(discoveryId,e,cost,choice){const c=C(),S2=spellcraftCombatEngines().summon;if(c.scSummon||c.scConstruct||typeof spellcraftSignalConcentration==='function'&&spellcraftSignalConcentration(c)){clog('Du hältst bereits eine Konzentrationswirkung.');return false}if(spellcraftInNullzone('hero')){clog('In der Nullzone gelingt keine Beschwörung.');return false}
+function spellcraftSummonCast(discoveryId,e,cost,choice){const c=C(),S2=spellcraftCombatEngines().summon;if(c.scImpulse){clog('Du konzentrierst dich bereits auf ein Impulsfeld.');return false}if(spellcraftSignalConcentration(c)){clog('Du hältst bereits ein Sphärenpeilnetz.');return false}if(c.scSummon||c.scConstruct){clog('Du hältst bereits eine Beschwörung oder ein Konstrukt (Konzentration).');return false}if(spellcraftInNullzone('hero')){clog('In der Nullzone gelingt keine Beschwörung.');return false}
  const fusion=e.family==='summonFusion',opts=fusion?[e.effectId]:spellcraftSummonOptions(e),profile=opts.includes(choice)?choice:opts[opts.length-1];if(!profile)return false;const cell=spellcraftConstructCell(c);if(!cell){clog('Kein freies Feld neben dir.');return false}
  if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
  const key=spellcraftSummonKey(profile),o=spellcraftSummonOriginal(profile),pct=S2.pct[e.rank-1],sc=v=>Math.round(v*pct/100),hp=Math.max(1,sc(o.hp)),label=spellcraftSummonLabel(profile),howl=key==='wolf'&&e.rank>=3;
@@ -1121,7 +1124,63 @@ function gHeroMove(x,y,quiet){const c=C(),[ox,oy]=c.g.h,rc=globalThis.VC_RC11;co
 function gBlast(x,y,src){const c=C(),L=H().level;if(c.g.combat2&&globalThis.ValcrestEnvironment?.terrain){for(const o of c.g.combat2.objects)if(o.x===x&&o.y===y&&o.objectId==='barrel'){o.state='destroyed';o.hp=0;}c.g.combat2.terrain=globalThis.ValcrestEnvironment.terrain(c.g.combat2.objects);c.g.t=c.g.combat2.terrain;if(typeof spellcraftWardReconcile==='function')spellcraftWardReconcile(c)}else delete c.g.t[gk(x,y)];const n=dice(2,6)+Math.floor(L/2);clog(`${src}: Das Fass explodiert in einem Feuerball!`);for(const e of [...c.en])if(e.hp>0&&gDistP(x,y,e)<=1)hitEnemy(e,n,'feuer',{src:'Explosion',cond:'burning'});if(cheb(c.g.h[0],c.g.h[1],x,y)<=1){const got=hurtHero(Math.ceil(n/2),'feuer');clog(`Die Druckwelle erwischt auch dich: ${got} Schaden.`)}}
 function gAoeIds(t){const c=C();if(!t||t.x==null)return null;const cells=eCells(t);return new Set(c.en.filter(e=>e.hp>0&&eCells(e).some(([a,b])=>cells.some(([x,y])=>cheb(a,b,x,y)<=1))).map(e=>e.id))}
 function rc11ForcedHeroMove(x,y,magical=false){const c=C(),h=H(),rc=globalThis.VC_RC11;if(!c?.g||!inG(x,y)||!gFree(x,y))return false;const resist=(rc?.movementResistance(S.inv.items,magical===true)||0)+(typeof spellcraftSteadfastPct==='function'?spellcraftSteadfastPct():0);if(resist&&Math.random()*100<resist){clog('Verschiebung widerstanden.');return false;}if(!c.rc11A11&&rc11Special('A11',1,{numeric:false})){c.rc11A11=true;clog('Phasenanker: Verschiebung verhindert.');return false;}const from=c.g.h;c.g.h=[x,y];if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',from,[x,y],1,'hero');return true;}
-function gPush(t,dist,src){const c=C(),[hx,hy]=c.g.h;if(t?.scStasis){clog(`${t.name} ist in der Zeit erstarrt und rührt sich nicht.`);return}for(let i=0;i<dist;i++){const dx=Math.sign(t.x-hx),dy=Math.sign(t.y-hy);const nx=t.x+dx,ny=t.y+dy;if(!inG(nx,ny)||!inG(nx+(t.sz||1)-1,ny+(t.sz||1)-1)){enemyApplyControlAware(t,'stunned',1);const n=dice(1,6);hitEnemy(t,n,'phys',{src:(src||'Stoß')+' gegen die Wand'});return}const tr=gTer(nx,ny);if(tr==='deckung'){enemyApplyControlAware(t,'stunned',1);hitEnemy(t,dice(1,6),'phys',{src:(src||'Stoß')+' gegen die Deckung'});return}if(tr==='fass'){gBlast(nx,ny,src||'Stoß');return}if(!gFreeFor(t,nx,ny)){const n=dice(1,4);hitEnemy(t,n,'phys',{src:(src||'Stoß')+' – Zusammenprall'});return}let fall=0;{const EV=globalThis.ValcrestElevation;if(c.g.z&&EV){const a=EV.footprint(c.g,t.x,t.y,t.sz||1),b=EV.footprint(c.g,nx,ny,t.sz||1);if(a!==b){if(a===null||b===null||b>a)return;fall=a-b}}}{const from=[t.x,t.y];t.x=nx;t.y=ny;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'hostile',from,[nx,ny],t.sz||1)};if(fall){const before=t.hp,fname='Sturz über '+fall+(fall>1?' Ebenen':' Ebene');hitEnemy(t,dice(fall,globalThis.ValcrestElevation?.FALL||6),'phys',{src:(src||'Stoß')+' – '+fname});const sev=globalThis.ValcrestCombatDMRules?.severity(before-Math.max(0,t.hp),t.max||before,t.hp);if(sev){clog(t.name+': '+sev.label+'.');gCombat2ActionHighlight(c,{kind:'fall',name:fname,element:'phys',target:t.name,result:sev.key})}if(t.hp<=0)return}if(tr==='wasser')spellcraftEnemyWrite(t,"wet",'set',2)}}
+// Existing native force step: shared by classic Stoß and radial impulse.
+function gForceStep(t,nx,ny,src,extraObstacles=false){const c=C();if(!inG(nx,ny)||!inG(nx+(t.sz||1)-1,ny+(t.sz||1)-1)){enemyApplyControlAware(t,'stunned',1);const n=dice(1,6);hitEnemy(t,n,'phys',{src:(src||'Stoß')+' gegen die Wand'});return false}const tr=gTer(nx,ny);if(tr==='deckung'){enemyApplyControlAware(t,'stunned',1);hitEnemy(t,dice(1,6),'phys',{src:(src||'Stoß')+' gegen die Deckung'});return false}if(tr==='fass'){gBlast(nx,ny,src||'Stoß');return false}if(!gFreeFor(t,nx,ny)||(extraObstacles&&spellcraftConstructAt(c,nx,ny))){const n=dice(1,4);hitEnemy(t,n,'phys',{src:(src||'Stoß')+' – Zusammenprall'});return false}let fall=0;{const EV=globalThis.ValcrestElevation;if(c.g.z&&EV){const a=EV.footprint(c.g,t.x,t.y,t.sz||1),b=EV.footprint(c.g,nx,ny,t.sz||1);if(a!==b){if(a===null||b===null||b>a)return false;fall=a-b}}}{const from=[t.x,t.y];t.x=nx;t.y=ny;spellcraftWardMove(c,'hostile',from,[nx,ny],t.sz||1)}if(fall){const before=t.hp,fname='Sturz über '+fall+(fall>1?' Ebenen':' Ebene');hitEnemy(t,dice(fall,globalThis.ValcrestElevation?.FALL||6),'phys',{src:(src||'Stoß')+' – '+fname});const sev=globalThis.ValcrestCombatDMRules?.severity(before-Math.max(0,t.hp),t.max||before,t.hp);if(sev){clog(t.name+': '+sev.label+'.');gCombat2ActionHighlight(c,{kind:'fall',name:fname,element:'phys',target:t.name,result:sev.key})}if(t.hp<=0)return false}if(tr==='wasser')spellcraftEnemyWrite(t,"wet",'set',2);return true}
+function gPush(t,dist,src){const c=C(),[hx,hy]=c.g.h;if(t?.scStasis){clog(`${t.name} ist in der Zeit erstarrt und rührt sich nicht.`);return}for(let i=0;i<dist;i++){const nx=t.x+Math.sign(t.x-hx),ny=t.y+Math.sign(t.y-hy);if(!gForceStep(t,nx,ny,src))return}}
+/* Decision 80: Ätherischer Impuls (005). Original geometry/ranks, native collisions.
+   One field in shared summon/construct concentration. Other concurrent effects
+   keep their own rules; nullzone suppresses (duration continues). A moving
+   enemy is tested at creation and at the start of its turns, at most once
+   per round. Rang IV may move the centre as a free action, not in animal form. */
+function spellcraftImpulseAnchor(c,x,y,rank,visible=true){
+ if(!c?.g||!Number.isInteger(x)||!Number.isInteger(y)||!inG(x,y)||['deckung','fass'].includes(gTer(x,y))||spellcraftInNullzone({x,y}))return false;
+ return !visible||(cheb(...c.g.h,x,y)<=spellcraftCombatEngines().impulse.rules(rank).range&&!gCombat2Line(c.g.h,[x,y])?.blocked);
+}
+function spellcraftImpulseActive(c){const f=c?.scImpulse;return !!f&&f.remaining>0&&H().hp>0&&!spellcraftInNullzone('hero')&&spellcraftImpulseAnchor(c,f.center.x,f.center.y,f.rank,false)}
+function spellcraftImpulseCell(c,x,y){const f=c?.scImpulse;if(!f||cheb(f.center.x,f.center.y,x,y)>spellcraftCombatEngines().impulse.rules(f.rank).radius)return null;
+ const center=f.center.x===x&&f.center.y===y,active=spellcraftImpulseActive(c)&&!spellcraftInNullzone({x,y})&&!['deckung','fass'].includes(gTer(x,y)),mode=f.mode==='pull'?'Anziehung':'Abstoßung';
+ return {center,active,color:f.mode==='pull'?'#9eb8ff':'#e4b7f5',label:'Impulsfeld: '+mode+(center?' · Zentrum':'')+(active?'':' · unterdrückt')}}
+function spellcraftImpulseResists(e,rank){const total=1+rnd(20)+(e.L||1)+(e.tier==='elite'?2:0),dc=10+rank+md(rc11EffectiveStat(H(),'INT'));return {resisted:total>=dc,txt:`${total} gegen SG ${dc}`}}
+function spellcraftImpulseResolve(c,t){
+ if(!spellcraftImpulseActive(c)||!c.en.includes(t)||t.hp<=0||t.tier==='boss'||(t.sz||1)!==1||t.cprot||t.scStasis||spellcraftInNullzone(t))return false;
+ const f=c.scImpulse,E=spellcraftCombatEngines().impulse,v=E.net([f],t),budget=Math.max(Math.abs(v.x),Math.abs(v.y));
+ if(!budget)return false;
+ if(f.tickRound!==c.round){f.tickRound=c.round;f.ticked=[]}
+ if(f.ticked.includes(t.id))return false;f.ticked.push(t.id);
+ const check=spellcraftImpulseResists(t,f.rank);
+ if(check.resisted){clog(`Ätherischer Impuls: ${t.name} widersteht (${check.txt}).`);return true}
+ const start=[t.x,t.y];
+ for(let i=0;i<budget&&t.hp>0;i++){
+  if(!spellcraftImpulseActive(c)||spellcraftInNullzone(t))break;
+  const n=E.net([f],t),dx=Math.sign(n.x),dy=Math.sign(n.y);if(!dx&&!dy)break;
+  const nx=t.x+dx,ny=t.y+dy,blocked=(x,y)=>!gFreeFor(t,x,y)||spellcraftConstructAt(c,x,y);
+  // Match force_engine: destination first, then diagonal side obstacles.
+  if(dx&&dy&&!blocked(nx,ny)){
+   const side=[[nx,t.y],[t.x,ny]].find(([x,y])=>blocked(x,y));
+   if(side){gForceStep(t,...side,'Ätherischer Impuls',true);break}
+  }
+  if(!gForceStep(t,nx,ny,'Ätherischer Impuls',true))break;
+ }
+ if(t.x!==start[0]||t.y!==start[1])clog(`Ätherischer Impuls: ${t.name} wird ${f.mode==='pull'?'angezogen':'abgestoßen'} (${check.txt}).`);
+ return true
+}
+function spellcraftImpulseCast(discoveryId,e,cost,choice){
+ const c=C(),I=spellcraftCombatEngines().impulse,match=typeof choice==='string'&&/^(pull|push):(0|[1-9]\d*):(0|[1-9]\d*)$/.exec(choice);
+ if(!c||!c.g||!match||e.rank<1||e.rank>4||!Number.isInteger(e.rank))return false;
+ if(c.scImpulse||c.scSummon||c.scConstruct||spellcraftSignalConcentration(c)){clog('Du hältst bereits eine Konzentrationswirkung.');return false}
+ const [,mode,a,b]=match,x=Number(a),y=Number(b);
+ if(!spellcraftImpulseAnchor(c,x,y,e.rank)||spellcraftInNullzone('hero')){clog('Ätherischer Impuls: Das Zentrum muss in Reichweite, Sicht und auf freiem Gelände liegen.');return false}
+ if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
+ const q=I.rules(e.rank);c.scImpulse={discoveryId,effectId:e.effectId,rank:e.rank,mode,center:{x,y},remaining:q.duration,tickRound:c.round,ticked:[],lastShift:null};
+ clog(`Ätherischer Impuls: ${mode==='pull'?'Anziehendes':'Abstoßendes'} Feld, Radius ${q.radius}, ${q.duration} Runden.`);
+ for(const t of [...c.en])spellcraftImpulseResolve(c,t);
+ return true
+}
+function spellcraftImpulseAdjust(x,y){
+ const c=C(),f=c?.scImpulse;if(!f||f.rank!==4||c.spellcraftForm||!spellcraftImpulseActive(c)||f.lastShift===c.round||cheb(f.center.x,f.center.y,x,y)!==1||!spellcraftImpulseAnchor(c,x,y,f.rank))return false;
+ f.center={x,y};f.lastShift=c.round;clog('Ätherischer Impuls: Das Zentrum wandert um ein Feld.');return true
+}
+function spellcraftImpulseTick(c){if(c?.scImpulse&&(--c.scImpulse.remaining<=0||H().hp<=0)){delete c.scImpulse;clog('Das Impulsfeld erlischt.')}}
 function gPull(t){const c=C(),[hx,hy]=c.g.h;let n=0;while(dHero(t)>1&&n<4){const dx=Math.sign(hx-t.x),dy=Math.sign(hy-t.y);if(!gFreeFor(t,t.x+dx,t.y+dy))break;{const from=[t.x,t.y];t.x+=dx;t.y+=dy;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'hostile',from,[t.x,t.y],t.sz||1)}n++}}
 function freeAct(fn){const c=C();if(!c||U.busy||U.play)return;const s0=cSnap();U.rec=[];let r;try{r=fn()}catch(err){U.rec=null;throw err}const st=U.rec||[];U.rec=null;if(r===false){render();return}
  if(S.combat&&typeof spellcraftSignalObserve==='function')spellcraftSignalObserve(c);
@@ -1419,7 +1478,7 @@ function heroAct(fn){const c=C();if(!c||U.busy||U.play)return;spellcraftTurnPref
  enemyTurn();if(over()){finish();return}
  heroTurnStart();if(over()){finish();return}
  if(!play(null)){save();render()}}
-function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);if(typeof spellcraftSignalTick==='function')spellcraftSignalTick(c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;if(c.spellcraftShield&&--c.spellcraftShield.remaining<=0){delete c.spellcraftShield;clog('Der Elementschild erlischt.')}spellcraftBoostTick(c);if(typeof spellcraftFormTick==='function')spellcraftFormTick(c);if(typeof spellcraftSensorTick==='function')spellcraftSensorTick(c);if(typeof spellcraftIllusionTick==='function')spellcraftIllusionTick(c);if(typeof spellcraftNullTick==='function')spellcraftNullTick(c);if(typeof spellcraftReactionExpire==='function')spellcraftReactionExpire(c);if(typeof spellcraftConstructTick==='function')spellcraftConstructTick(c);if(typeof spellcraftSummonTick==='function')spellcraftSummonTick(c);{const v=H().spellcraftVitality;if(v&&v.combatRun===c.spellcraftRun&&--v.remaining<=0)spellcraftVitalityEnd('duration')}c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){spellcraftHeroStatusWrite('slowed','clear');delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
+function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);if(typeof spellcraftSignalTick==='function')spellcraftSignalTick(c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;if(c.spellcraftShield&&--c.spellcraftShield.remaining<=0){delete c.spellcraftShield;clog('Der Elementschild erlischt.')}spellcraftBoostTick(c);if(typeof spellcraftFormTick==='function')spellcraftFormTick(c);if(typeof spellcraftSensorTick==='function')spellcraftSensorTick(c);if(typeof spellcraftIllusionTick==='function')spellcraftIllusionTick(c);if(typeof spellcraftNullTick==='function')spellcraftNullTick(c);if(typeof spellcraftReactionExpire==='function')spellcraftReactionExpire(c);if(typeof spellcraftConstructTick==='function')spellcraftConstructTick(c);if(typeof spellcraftSummonTick==='function')spellcraftSummonTick(c);spellcraftImpulseTick(c);{const v=H().spellcraftVitality;if(v&&v.combatRun===c.spellcraftRun&&--v.remaining<=0)spellcraftVitalityEnd('duration')}c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){spellcraftHeroStatusWrite('slowed','clear');delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
  for(const k of['burning','poisoned','bleeding'])if(h.hc[k]){const n=dice(1,k==='burning'?6:4);h.hp-=n;clog(`Du leidest unter ${COND[k]}: ${n} Schaden.`);spellcraftHeroStatusWrite(k,'tick',h.hc[k]-1)}
  gCombat2Exposure();gCombat2Tick();if(h.hp<=0)return;
  {const m=M();if(m.regen&&h.hp>0){healHero(m.regen)}if(m.manaRegen)h.mana=Math.min(maxMana(),h.mana+m.manaRegen)}fireProcs('turn');e2('turn',{});
@@ -1428,7 +1487,7 @@ function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);if(typeof 
  if(h.hc.stunned&&h.hp>0){spellcraftHeroStatusWrite('stunned','clear');clog('Du bist betäubt und verlierst deinen Zug.');if(!endCheck()){enemyTurn();if(!endCheck())heroTurnStart()}}}
 function rc11StormTick(){const c=C();if(!c?.rc11Storm)return false;const z=c.rc11Storm;for(const e of alive().filter(e=>eCells(e).some(([x,y])=>x===z.x&&y===z.y)))e2x(e,dice(1,4),'blitz','Gewitterzone');if(--z.left<=0)delete c.rc11Storm;return true;}
 function enemyTurn(){const c=C(),h=H();spellcraftTurnPreflight(c);c.spellcraftCamoUsed=false;if(typeof spellcraftConstructAct==='function')spellcraftConstructAct(c);if(typeof spellcraftSummonAct==='function')spellcraftSummonAct(c);const m=M();gEnsure();const echoes=c.rc11Echoes||[];c.rc11Echoes=[];for(const q of echoes){const e=c.en.find(e=>e.id===q.id&&e.hp>0);if(e){const n=Math.min(e.hp,q.n);e.hp-=n;clog('Zeitecho: '+n+' Schaden an '+e.name);}}compAct();wardTick();gWetTick();rc11StormTick();
- for(const e of c.en){if(e.hp<=0||h.hp<=0)continue;e._scPos=[e.x,e.y];if(e.scPlague&&typeof spellcraftPlagueTurn==='function'){spellcraftPlagueTurn(e);if(e.hp<=0)continue}if(e.scHeld&&typeof spellcraftHeldTurn==='function'){spellcraftHeldTurn(e);if(e.hp<=0)continue}if((e.scWeb||e.scRooted)&&typeof spellcraftWebTurn==='function')spellcraftWebTurn(e);if(e.scStasis&&typeof spellcraftStasisTurn==='function'&&spellcraftStasisTurn(e))continue;const rc11Oath=!!e.rc11OathFear;delete e.rc11OathFear;
+ for(const e of c.en){if(e.hp<=0||h.hp<=0)continue;e._scPos=[e.x,e.y];spellcraftImpulseResolve(c,e);if(e.hp<=0)continue;if(e.scPlague&&typeof spellcraftPlagueTurn==='function'){spellcraftPlagueTurn(e);if(e.hp<=0)continue}if(e.scHeld&&typeof spellcraftHeldTurn==='function'){spellcraftHeldTurn(e);if(e.hp<=0)continue}if((e.scWeb||e.scRooted)&&typeof spellcraftWebTurn==='function')spellcraftWebTurn(e);if(e.scStasis&&typeof spellcraftStasisTurn==='function'&&spellcraftStasisTurn(e))continue;const rc11Oath=!!e.rc11OathFear;delete e.rc11OathFear;
   /*P2h*/for(const k of(e._dec||[])){if(!(k in e.cond)||k==='frozen'||k==='stunned'||k==='diseased')continue;spellcraftEnemyWrite(e,k,'tick',1);}
   for(const k of['burning','poisoned','bleeding'])if(e.cond[k]){let n=Math.round(dice(1,k==='burning'?6:4)*(1+((m.dot||{})[k]||0)/100))+e2v('dotAdd',{k,e,own:1});if(k==='burning'&&e.rc11OwnBurn&&!c.rc11A15&&globalThis.VC_RC11?.activeArmor(S.inv.items,'A15')){c.rc11A15=true;n+=2;clog('Glutkompressor: +2 Brennend-Schaden.');}e.hp=Math.max(0,e.hp-n);e2('dotTick',{k,e,own:1});clog(`${e.name} leidet unter ${COND[k]}: ${n}.${e.hp<=0?' '+e.name+' fällt!':''}`)}
   if(e.rc11B20Poison){const p=globalThis.VC_RC11?.poisonStackTick(e.rc11B20Poison,{alive:e.hp>0,poisoned:!!e.cond.poisoned},()=>dice(1,4));if(p){spellcraftEnemyWrite(e,'poisoned','aux',p.remaining);if(p.damage){e.hp=Math.max(0,e.hp-p.damage);clog('Zusätzlicher Giftstapel: '+e.name+' erleidet '+p.damage+' Schaden.'+(e.hp<=0?' '+e.name+' fällt!':''));}}}
