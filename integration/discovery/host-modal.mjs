@@ -2,7 +2,7 @@ import {mountDiscoveryPanel} from './native-ui.mjs';
 // Uses the existing Valcrest modal lifecycle; no second navigation or save.
 // The caller supplies an explicit feature switch and authenticated services.
 // The switch only controls presentation, never authorization.
-export function openDiscoveryHostModal({enabled=false,document,openModal,closeModal,readScreen,execute,newId,openResearch,completeResearch,nativeResearch=false,openNativeWorkshop}={}){
+export function openDiscoveryHostModal({enabled=false,document,openModal,closeModal,readScreen,execute,newId,newDiscoveryId,openResearch,completeResearch,nativeResearch=false,openNativeWorkshop}={}){
  if(enabled!==true)return {status:'disabled'};
  if(!document||![openModal,closeModal,readScreen,execute,newId].every(f=>typeof f==='function'))throw Error('HOST_MODAL_PORTS');
  const markup='<h2 id="vc-discovery-title">Liber Inventorum</h2><div id="vc-discovery-panel" style="min-width:0;overflow-wrap:anywhere"></div>';
@@ -15,7 +15,7 @@ export function openDiscoveryHostModal({enabled=false,document,openModal,closeMo
   closed=true;observer?.disconnect();panel?.close();
   if(closeHost&&shell.classList.contains('on')&&box.contains(root))closeModal();
  }
- panel=mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,completeResearch,nativeResearch,
+ panel=mountDiscoveryPanel(root,{readScreen,execute,newId,newDiscoveryId,openResearch,completeResearch,nativeResearch,
   openNativeWorkshop:typeof openNativeWorkshop==='function'?()=>{if(closed)return;dispose(true);return openNativeWorkshop();}:undefined,showHeading:false,nativeCloseAction:true,onClose:()=>dispose(true)});
  const Observer=document.defaultView?.MutationObserver;
  if(Observer){

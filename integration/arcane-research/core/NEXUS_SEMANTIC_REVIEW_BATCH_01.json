@@ -1,0 +1,643 @@
+{
+  "schemaVersion": 1,
+  "status": "REVIEW_ONLY_NOT_RUNTIME",
+  "source": {
+    "assignmentBlob": "32707c301cca0cd4fc1d4264935597520ca2a72c",
+    "registryBlob": "eb84b5979bf8492b16f99e10e04868ad7a7c2050",
+    "decision46Blob": "e6aa1345136492fcceeae090ccc5993d60eb1a0e",
+    "nativeBasisBlob": "861f5f9e5701889cc4c8b8c3c6ef0dc6741f8028",
+    "curriculumBlob": "8677a28077addd55ba314049b12c08010a89a290"
+  },
+  "notes": [
+    "Kandidaten sind fachliche Vorschläge für Grundlagenunterricht, keine bestätigten Nexus-Zuordnungen und kein Beweis der Zaubermechanik.",
+    "Offene Positionen werden nicht automatisch durch geometrisch passende Alternativen besetzt. Die bestehenden Aufgabentypen und Stufen bleiben unverändert."
+  ],
+  "entries": [
+    {
+      "id": "funke",
+      "registered": {
+        "kind": "dmg",
+        "element": "feuer",
+        "mana": 2
+      },
+      "nativeDefinition": "funke:{n:'Funke',sc:'Hervorrufung',el:'feuer',dc:[2,6],k:'dmg',m:2}",
+      "lessons": [
+        "THE-001",
+        "THE-008",
+        "THE-010"
+      ],
+      "existingLinks": [
+        "THE-010"
+      ],
+      "tasks": [
+        {
+          "position": 1,
+          "type": "Aspektvervollständigung",
+          "tier": 1,
+          "status": "FACHLICHER_KANDIDAT_ZUR_ABNAHME",
+          "lesson": "THE-001",
+          "reason": "Feuer, übertragene Wärme und Temperatur unterscheiden.",
+          "limit": "Grundlagenmodell, keine zusätzliche Spielwirkung.",
+          "spec": {
+            "type": 2,
+            "tier": 1,
+            "chain": [
+              "THE1",
+              "THE2",
+              "THE3"
+            ]
+          },
+          "lessonLink": "VORGESCHLAGENE_LEHRREFERENZ",
+          "scope": "GRUNDLAGEN_ODER_ANALOGIE_NICHT_WIRKMODELL"
+        },
+        {
+          "position": 2,
+          "type": "Kausalkette",
+          "tier": 2,
+          "status": "FACHLICHER_KANDIDAT_ZUR_ABNAHME",
+          "lesson": "THE-001",
+          "reason": "Wärmeübertragung und bedingten Temperaturanstieg als gerichtete Ursache-Wirkungs-Folge erklären.",
+          "limit": "Temperaturanstieg nur ohne Phasenwechsel; kein automatischer Brennstatus.",
+          "spec": {
+            "type": 6,
+            "tier": 2,
+            "chain": [
+              "THE1",
+              "THE2",
+              "THE3"
+            ]
+          },
+          "lessonLink": "VORGESCHLAGENE_LEHRREFERENZ",
+          "scope": "GRUNDLAGEN_ODER_ANALOGIE_NICHT_WIRKMODELL"
+        },
+        {
+          "position": 3,
+          "type": "Wissenspfad",
+          "tier": 2,
+          "status": "FACHLICHER_KANDIDAT_ZUR_ABNAHME",
+          "lesson": "THE-010",
+          "reason": "Wärmeaufnahme und mögliche Zustandsänderung vergleichen; erweitert die vorigen Aufgaben.",
+          "limit": "Kein zusätzlicher Schmelz- oder Umgebungseffekt.",
+          "spec": {
+            "type": 0,
+            "tier": 2,
+            "chain": [
+              "THE1",
+              "THE2",
+              "THE3",
+              "THE5"
+            ]
+          },
+          "lessonLink": "BESTAETIGTE_DIREKTE_LEHRREFERENZ",
+          "scope": "GRUNDLAGEN_ODER_ANALOGIE_NICHT_WIRKMODELL"
+        }
+      ]
+    },
+    {
+      "id": "frostsplitter",
+      "registered": {
+        "kind": "dmg",
+        "element": "frost",
+        "mana": 2
+      },
+      "nativeDefinition": "frostsplitter:{n:'Frostsplitter',sc:'Hervorrufung',el:'frost',dc:[2,6],k:'dmg',m:2}",
+      "lessons": [
+        "THE-001",
+        "THE-002",
+        "THE-010"
+      ],
+      "existingLinks": [
+        "THE-002",
+        "THE-010"
+      ],
+      "tasks": [
+        {
+          "position": 1,
+          "type": "Aspektvervollständigung",
+          "tier": 1,
+          "status": "FACHLICHER_KANDIDAT_ZUR_ABNAHME",
+          "lesson": "THE-002",
+          "reason": "Temperatur, Frost und Aggregatzustand als Begriffe verbinden.",
+          "limit": "Eine Zustandsänderung ist keine automatische Kampfwirkung.",
+          "spec": {
+            "type": 2,
+            "tier": 1,
+            "chain": [
+              "THE3",
+              "THE4",
+              "THE5"
+            ]
+          },
+          "lessonLink": "BESTAETIGTE_DIREKTE_LEHRREFERENZ",
+          "scope": "GRUNDLAGEN_ODER_ANALOGIE_NICHT_WIRKMODELL"
+        },
+        {
+          "position": 2,
+          "type": "Kausalkette",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Im jetzigen Katalog ist Temperatur→Frost→Zustand keine durchgängig kausale Abkühlungskette. Nicht durch eine Erwärmungskette ersetzen."
+        },
+        {
+          "position": 3,
+          "type": "Wissenspfad",
+          "tier": 2,
+          "status": "FACHLICHER_KANDIDAT_ZUR_ABNAHME",
+          "lesson": "THE-010",
+          "reason": "Frost und Flüssigkeit als unterschiedliche Zustände im Zusammenhang mit Phasenwechsel betrachten.",
+          "limit": "Begriffsweg, nicht Behauptung, Frost verursache Flüssigkeit.",
+          "spec": {
+            "type": 0,
+            "tier": 2,
+            "chain": [
+              "THE3",
+              "THE4",
+              "THE5",
+              "THE6"
+            ]
+          },
+          "lessonLink": "BESTAETIGTE_DIREKTE_LEHRREFERENZ",
+          "scope": "GRUNDLAGEN_ODER_ANALOGIE_NICHT_WIRKMODELL"
+        }
+      ]
+    },
+    {
+      "id": "arkanschild",
+      "registered": {
+        "kind": "shield",
+        "element": "arkan",
+        "mana": 2
+      },
+      "nativeDefinition": "arkanschild:{n:'Arkaner Schild',sc:'Bannmagie',el:'arkan',dc:[2,6],k:'shield',m:2}",
+      "lessons": [
+        "ARC-003",
+        "ARC-015",
+        "MEC-010"
+      ],
+      "existingLinks": [],
+      "tasks": [
+        {
+          "position": 1,
+          "type": "Wissenspfad",
+          "tier": 1,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Keine Beziehung für arkane Schildkapazität/Absorption im vorgeschlagenen Lehrrahmen; die Paarreferenz zu Schallweben betrifft eine Fusion."
+        },
+        {
+          "position": 2,
+          "type": "Stabilisierung",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Die Resonanzdämpfung erklärt nicht automatisch ein natives arkanes Schild. Schutzmechanik und Dämpfungsanalogie getrennt abnehmen."
+        },
+        {
+          "position": 3,
+          "type": "Aspektbudget",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Ein mechanisches Kräftebudget allein modelliert nicht die tatsächlich registrierte Schildwirkung."
+        }
+      ]
+    },
+    {
+      "id": "fluchnadel",
+      "registered": {
+        "kind": "dmg",
+        "element": "schatten",
+        "mana": 1
+      },
+      "nativeDefinition": "fluchnadel:{n:'Fluchnadel',sc:'Voodoo',el:'schatten',dc:[1,8],k:'dmg',m:1,cond:'cursed'}",
+      "lessons": [
+        "ARC-003",
+        "VIT-010",
+        "VIT-012"
+      ],
+      "existingLinks": [],
+      "tasks": [
+        {
+          "position": 1,
+          "type": "Wissenspfad",
+          "tier": 1,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Schatten-Schaden und cursed; vorgeschlagene neuronale Grundlagen sind kein Nachweis des Fluchmechanismus."
+        },
+        {
+          "position": 2,
+          "type": "Aspektvervollständigung",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Weder Gift noch Krankheit noch besondere Nervenschädigung aus cursed ableiten."
+        },
+        {
+          "position": 3,
+          "type": "Fehlerdiagnose",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Fehlerdiagnose benötigt einen überprüfbaren Fluch-Wirkmechanismus, der nicht im Nexus-Katalog enthalten ist."
+        }
+      ]
+    },
+    {
+      "id": "segensklinge",
+      "registered": {
+        "kind": "coat",
+        "element": "licht",
+        "mana": 1
+      },
+      "nativeDefinition": "segensklinge:{n:'Segensklinge',sc:'Lichtmagie',el:'licht',dc:[1,6],k:'coat',m:1}",
+      "lessons": [
+        "ARC-003",
+        "OPT-002",
+        "VIT-009"
+      ],
+      "existingLinks": [],
+      "tasks": [
+        {
+          "position": 1,
+          "type": "Aspektvervollständigung",
+          "tier": 1,
+          "status": "FACHLICHER_KANDIDAT_ZUR_ABNAHME",
+          "lesson": "OPT-002",
+          "reason": "Lichtweg und Verhalten an Grenzflächen als optische Hintergrundkenntnis für Lichtmagie.",
+          "limit": "Analogie: keine Heilung oder Begründung der tatsächlichen Waffenbeschichtung.",
+          "spec": {
+            "type": 2,
+            "tier": 1,
+            "chain": [
+              "OPT1",
+              "OPT2",
+              "OPT3"
+            ]
+          },
+          "lessonLink": "VORGESCHLAGENE_LEHRREFERENZ",
+          "scope": "GRUNDLAGEN_ODER_ANALOGIE_NICHT_WIRKMODELL"
+        },
+        {
+          "position": 2,
+          "type": "Stabilisierung",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Stabilisierung der Waffenbeschichtung ist durch die vorhandenen optischen oder vitalen Aspekte nicht belegt."
+        },
+        {
+          "position": 3,
+          "type": "Wissenspfad",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Kein viergliedriger Lichtweg belegt ohne zusätzliche Annahmen die Segnung einer Waffe."
+        }
+      ]
+    },
+    {
+      "id": "giftklinge",
+      "registered": {
+        "kind": "coat",
+        "element": "natur",
+        "mana": 1
+      },
+      "nativeDefinition": "giftklinge:{n:'Giftklinge',sc:'Dunkle Künste',el:'natur',dc:[1,6],k:'coat',m:1}",
+      "lessons": [
+        "ALC-004",
+        "ALC-006",
+        "VIT-009"
+      ],
+      "existingLinks": [],
+      "tasks": [
+        {
+          "position": 1,
+          "type": "Wissenspfad",
+          "tier": 1,
+          "status": "FACHLICHER_KANDIDAT_ZUR_ABNAHME",
+          "lesson": "ALC-006",
+          "reason": "Gemische, Lösungen und Konzentration begrifflich verknüpfen; mögliche Hintergrundkenntnis einer Beschichtung.",
+          "limit": "Kein Nachweis einer Giftformel, Dosierung, eines Status oder einer chemischen Kampfwirkung.",
+          "spec": {
+            "type": 0,
+            "tier": 1,
+            "chain": [
+              "ALC2",
+              "ALC3",
+              "ALC4"
+            ]
+          },
+          "lessonLink": "VORGESCHLAGENE_LEHRREFERENZ",
+          "scope": "GRUNDLAGEN_ODER_ANALOGIE_NICHT_WIRKMODELL"
+        },
+        {
+          "position": 2,
+          "type": "Stabilisierung",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Geometrische Runenkonstruktionsalternative ALC2/7/8 ist kein Nachweis einer stabilen giftigen Beschichtung."
+        },
+        {
+          "position": 3,
+          "type": "Aspektvervollständigung",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Wiederholung derselben Konzentrationskette wäre kein eigenständiger Erkenntnisgewinn; weitere passende Stoffbeziehungen fehlen."
+        }
+      ]
+    },
+    {
+      "id": "funkenkugel",
+      "registered": {
+        "kind": "dmg",
+        "element": "blitz",
+        "mana": 2
+      },
+      "nativeDefinition": "funkenkugel:{n:'Funkenkugel',sc:'Hextech',el:'blitz',dc:[2,6],k:'dmg',m:2}",
+      "lessons": [
+        "ELE-001",
+        "ELE-010",
+        "ELE-011"
+      ],
+      "existingLinks": [],
+      "tasks": [
+        {
+          "position": 1,
+          "type": "Aspektvervollständigung",
+          "tier": 1,
+          "status": "FACHLICHER_KANDIDAT_ZUR_ABNAHME",
+          "lesson": "ELE-001",
+          "reason": "Ladung, Fluss und Potentialdifferenz als elektrische Grundlagen unterscheiden.",
+          "limit": "Begriffsbezug, keine Aussage über einen geschlossenen Stromkreis des Zaubers.",
+          "spec": {
+            "type": 2,
+            "tier": 1,
+            "chain": [
+              "ELE1",
+              "ELE2",
+              "ELE3"
+            ]
+          },
+          "lessonLink": "VORGESCHLAGENE_LEHRREFERENZ",
+          "scope": "GRUNDLAGEN_ODER_ANALOGIE_NICHT_WIRKMODELL"
+        },
+        {
+          "position": 2,
+          "type": "Kausalkette",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Die vorhandene gerichtete Kette über Inhibition, Hexstrom und Polaritätsfeld endet im Magnetfeld eines Leiters. Sie bildet weder die elektrische Feldwirkung (ELE-010) noch Ladungsspeicherung und Entladung (ELE-011) der Funkenkugel ab. Kein Magnetfeld aus dem Namen ableiten."
+        },
+        {
+          "position": 3,
+          "type": "Wissenspfad",
+          "tier": 2,
+          "status": "FACHLICHER_KANDIDAT_ZUR_ABNAHME",
+          "lesson": "ELE-001",
+          "reason": "Potentialdifferenz, Fluss und Inhibition als erweiterte elektrische Grundlagen unterscheiden.",
+          "limit": "Begriffsweg; keine Aussage über einen physischen Leiter oder zusätzliche Kampfwirkung.",
+          "spec": {
+            "type": 0,
+            "tier": 2,
+            "chain": [
+              "ELE1",
+              "ELE2",
+              "ELE3",
+              "ELE4"
+            ]
+          },
+          "lessonLink": "VORGESCHLAGENE_LEHRREFERENZ",
+          "scope": "GRUNDLAGEN_ODER_ANALOGIE_NICHT_WIRKMODELL"
+        }
+      ]
+    },
+    {
+      "id": "trugbild",
+      "registered": {
+        "kind": "dmg",
+        "element": "arkan",
+        "mana": 1
+      },
+      "nativeDefinition": "trugbild:{n:'Trugbild',sc:'Illusion',el:'arkan',dc:[1,4],k:'dmg',m:1,cond:'blinded'}",
+      "lessons": [
+        "ARC-009",
+        "OPT-002",
+        "OPT-003"
+      ],
+      "existingLinks": [
+        "ARC-009",
+        "OPT-003"
+      ],
+      "tasks": [
+        {
+          "position": 1,
+          "type": "Aspektvervollständigung",
+          "tier": 1,
+          "status": "FACHLICHER_KANDIDAT_ZUR_ABNAHME",
+          "lesson": "OPT-003",
+          "reason": "Bild und Schatten als unterschiedliche Lichtmuster unterscheiden.",
+          "limit": "Optisches Grundlagenmodell, keine neue Sichtbarkeitsmechanik.",
+          "spec": {
+            "type": 2,
+            "tier": 1,
+            "chain": [
+              "OPT6",
+              "OPT7",
+              "OPT8"
+            ]
+          },
+          "lessonLink": "BESTAETIGTE_DIREKTE_LEHRREFERENZ",
+          "scope": "GRUNDLAGEN_ODER_ANALOGIE_NICHT_WIRKMODELL"
+        },
+        {
+          "position": 2,
+          "type": "Wissenspfad",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Ein längerer Pfad über Reflexion, Brechung und Dispersion allein würde das zugelassene Thema optischer Täuschung nicht ausreichend erklären."
+        },
+        {
+          "position": 3,
+          "type": "Fehlerdiagnose",
+          "tier": 2,
+          "status": "FACHLICHER_KANDIDAT_ZUR_ABNAHME",
+          "lesson": "OPT-003",
+          "reason": "Fehlerhafte Zuordnungen zwischen Spektrum, Brennpunkt, Bild und Schatten als optische Vorübung zu Lichtmustern erkennen.",
+          "limit": "Begriffsdiagnose als Vorübung; keine vollständige Illusions- oder Blindheits-Simulation.",
+          "spec": {
+            "type": 5,
+            "tier": 2,
+            "chain": [
+              "OPT5",
+              "OPT6",
+              "OPT7",
+              "OPT8"
+            ]
+          },
+          "lessonLink": "BESTAETIGTE_DIREKTE_LEHRREFERENZ",
+          "scope": "GRUNDLAGEN_ODER_ANALOGIE_NICHT_WIRKMODELL"
+        }
+      ]
+    },
+    {
+      "id": "blutpakt",
+      "registered": {
+        "kind": "dmg",
+        "element": "blut",
+        "mana": 2
+      },
+      "nativeDefinition": "blutpakt:{n:'Blutpakt',sc:'Blutmagie',el:'blut',dc:[2,8],k:'dmg',m:2}",
+      "lessons": [
+        "ARC-003",
+        "VIT-006",
+        "VIT-009"
+      ],
+      "existingLinks": [],
+      "tasks": [
+        {
+          "position": 1,
+          "type": "Aspektvervollständigung",
+          "tier": 1,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Blutmagie-Schaden ohne registrierte besondere Stofftransportwirkung; VIT-Lernziele belegen keinen Blutpakt."
+        },
+        {
+          "position": 2,
+          "type": "Stabilisierung",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Keine registrierte Stabilitäts- oder Paktmechanik aus dem Namen ableiten."
+        },
+        {
+          "position": 3,
+          "type": "Wissenspfad",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Stofftransport und Erholung dürfen nicht als Ursache magischen Blut-Schadens dargestellt werden."
+        }
+      ]
+    },
+    {
+      "id": "loafluch",
+      "registered": {
+        "kind": "dmg",
+        "element": "schatten",
+        "mana": 2
+      },
+      "nativeDefinition": "loafluch:{n:'Loa-Fluch',sc:'Voodoo',el:'schatten',dc:[2,6],k:'dmg',m:2,cond:'cursed'}",
+      "lessons": [
+        "ARC-003",
+        "VIT-010",
+        "VIT-012"
+      ],
+      "existingLinks": [],
+      "tasks": [
+        {
+          "position": 1,
+          "type": "Wissenspfad",
+          "tier": 1,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Registrierter Schatten-Schaden plus cursed; keine unmittelbare neuronale Beeinflussung belegt."
+        },
+        {
+          "position": 2,
+          "type": "Aspektvervollständigung",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Keine Gleichsetzung des Fluchs mit Krankheit oder biologischem Organismus."
+        },
+        {
+          "position": 3,
+          "type": "Fehlerdiagnose",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Kein kausales Diagnosemodell des Fluchstatus im Nexus-Aspektbestand."
+        }
+      ]
+    },
+    {
+      "id": "rattenschwarm",
+      "registered": {
+        "kind": "dmg",
+        "element": "natur",
+        "mana": 2
+      },
+      "nativeDefinition": "rattenschwarm:{n:'Rattenschwarm',sc:'Beschwörung',el:'natur',dc:[3,4],k:'dmg',m:2}",
+      "lessons": [
+        "VIT-005",
+        "VIT-008",
+        "VIT-013"
+      ],
+      "existingLinks": [],
+      "tasks": [
+        {
+          "position": 1,
+          "type": "Aspektvervollständigung",
+          "tier": 1,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Registriert als Natur-Schadenszauber, nicht als dauerhaft beschworenes Wesen. Ökosystem-Lehre belegt keine Schwarmsteuerung."
+        },
+        {
+          "position": 2,
+          "type": "Kreislauf",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Stoffkreisläufe oder Pflanzenzyklen erklären keine Schwarmangriffe; vorhandener Kreislauftyp ist fachlich ungeeignet."
+        },
+        {
+          "position": 3,
+          "type": "Wissenspfad",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Weder Atmung noch Pflanzenwechselwirkung belegt eine Schadensformel oder Beschwörung."
+        }
+      ]
+    },
+    {
+      "id": "heiligeslicht",
+      "registered": {
+        "kind": "heal",
+        "element": "licht",
+        "mana": 2
+      },
+      "nativeDefinition": "heiligeslicht:{n:'Heiliges Licht',sc:'Lichtmagie',el:'licht',dc:[2,8],k:'heal',m:2}",
+      "lessons": [
+        "OPT-002",
+        "VIT-002",
+        "VIT-009"
+      ],
+      "existingLinks": [
+        "VIT-002"
+      ],
+      "tasks": [
+        {
+          "position": 1,
+          "type": "Wissenspfad",
+          "tier": 1,
+          "status": "FACHLICHER_KANDIDAT_ZUR_ABNAHME",
+          "lesson": "VIT-002",
+          "reason": "Lichtbezogene Lebensprozesse und Atmung im Zellkontext unterscheiden, entsprechend der direkten Lehrreferenz.",
+          "limit": "Didaktische Analogie: Photosynthese oder Zellatmung sind keine Erklärung unmittelbarer magischer Heilung.",
+          "spec": {
+            "type": 0,
+            "tier": 1,
+            "chain": [
+              "VIT1",
+              "VIT2",
+              "VIT6"
+            ]
+          },
+          "lessonLink": "BESTAETIGTE_DIREKTE_LEHRREFERENZ",
+          "scope": "GRUNDLAGEN_ODER_ANALOGIE_NICHT_WIRKMODELL"
+        },
+        {
+          "position": 2,
+          "type": "Stabilisierung",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Heilungsstabilisierung benötigt geeignete Aspekte für Erholung und Belastungsgrenzen; vorhandene Dämpfung ist kein Heilmodell."
+        },
+        {
+          "position": 3,
+          "type": "Aspektvervollständigung",
+          "tier": 2,
+          "status": "FACHLICHE_LUECKE",
+          "reason": "Optische Lichtpfade erklären die Wirkung heal nicht; eine zweite Aufgabe darf nicht nur Lichtnahrung wiederholen."
+        }
+      ]
+    }
+  ]
+}

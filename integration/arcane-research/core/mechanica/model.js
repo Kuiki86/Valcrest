@@ -1,11 +1,14 @@
 (function(root){'use strict';
 const core=typeof module==='object'?require('../core-reference'):root.Valcrest;
 const reference=typeof module==='object'?require('./weigh-reference'):root.MechanicaWeigh;
+const dynamics=typeof module==='object'?require('./dynamics'):root.MechanicaDynamics;
 const revision='w17b-local-003',ids=['MEC-001','MEC-002','MEC-003','MEC-004','MEC-005','MEC-006','MEC-007','MEC-008','MEC-009','MEC-010','MEC-011','MEC-012'];
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 function assert(x,msg){if(!x)throw Error(msg);}
 function rng(seed){let n=seed>>>0;return max=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)%max;};}
-function generate(taskId,seed,practice=false){
+function generate(taskId,seed,practice=false,requestedRevision=revision){
+ if(taskId===dynamics.taskId&&requestedRevision===dynamics.revision)return dynamics.generate(taskId,seed,practice);
+ assert(requestedRevision===revision,'MODEL_REVISION');
  assert(ids.includes(taskId)&&Number.isInteger(seed)&&seed>=0&&seed<=0xffffffff&&typeof practice==='boolean','BAD_SPEC');
  const pick=rng(seed),b={taskId,seed,practice,revision};let p;
  switch(taskId){
@@ -24,11 +27,11 @@ function generate(taskId,seed,practice=false){
  }
  assert(solve(p).length>0,'UNSOLVABLE_SPEC');return p;
 }
-function fields(p){switch(p.taskId){case 'MEC-001':return [['slot','Haken rechts · Abstand (m)',p.slots]];case 'MEC-002':return [['arm','Hebelarm l (m)',p.arms],['force','Kraftsiegel F (N)',p.forces]];case 'MEC-003':return [['route','Wegtafel',p.choices],['work','Werksiegel W (J)',p.works]];case 'MEC-004':return [['strands','Tragende Seilstränge',p.strands],['area','Flächensiegel A₂ (cm²)',p.areas]];case 'MEC-005':return [['area','Flächensiegel A (cm²)',p.areas],['pressure','Wasserdruck über Umgebung (kPa)',p.pressures]];case 'MEC-006':return [['driver','Zähne am Antriebsrad',p.teeth],['driven','Zähne am Zielrad',p.teeth],['idler','Zwischenrad (0 = keines, 1 = eines)',[0,1]]];case 'MEC-007':return [['time','Zeitsiegel t (s)',p.times],['speed','Falldrift v (m/s)',p.speeds]];case 'MEC-008':return [['vx','Seitendrift vₓ (m/s)',p.vxChoices],['vy','Anfangsdrift aufwärts vᵧ (m/s)',p.vyChoices]];case 'MEC-009':return [['mass','Massesiegel m₁ (kg)',p.masses],['speed','Anlaufdrift v₁ (m/s)',p.speeds],['recoil','Rücklauf des Sockels (m/s)',p.recoils]];case 'MEC-010':return [['position','Frachtposition ab linkem Pfeiler (m)',p.positions],['leftArea','Linkes Flächensiegel (cm²)',p.areas],['rightArea','Rechtes Flächensiegel (cm²)',p.areas]];case 'MEC-011':return [['height','Höhensiegel h (m)',p.heights],['transmission','Übertragungswerk (0=rau, 1=geölt, 2=ideal)',p.transmissions],['ratio','Tragschnurzahl',p.ratios]];case 'MEC-012':return [['route','Pfadrolle (0=erst quer, 1=erst hoch, 2=Umweg)',p.routes],['grip','Griffweite (cm)',p.grips],['force','Verfügbares Kraftsiegel F (N)',p.forces]];default:throw Error('BAD_TASK');}}
+function fields(p){if(p.revision===dynamics.revision)return dynamics.fields(p);switch(p.taskId){case 'MEC-001':return [['slot','Haken rechts · Abstand (m)',p.slots]];case 'MEC-002':return [['arm','Hebelarm l (m)',p.arms],['force','Kraftsiegel F (N)',p.forces]];case 'MEC-003':return [['route','Wegtafel',p.choices],['work','Werksiegel W (J)',p.works]];case 'MEC-004':return [['strands','Tragende Seilstränge',p.strands],['area','Flächensiegel A₂ (cm²)',p.areas]];case 'MEC-005':return [['area','Flächensiegel A (cm²)',p.areas],['pressure','Wasserdruck über Umgebung (kPa)',p.pressures]];case 'MEC-006':return [['driver','Zähne am Antriebsrad',p.teeth],['driven','Zähne am Zielrad',p.teeth],['idler','Zwischenrad (0 = keines, 1 = eines)',[0,1]]];case 'MEC-007':return [['time','Zeitsiegel t (s)',p.times],['speed','Falldrift v (m/s)',p.speeds]];case 'MEC-008':return [['vx','Seitendrift vₓ (m/s)',p.vxChoices],['vy','Anfangsdrift aufwärts vᵧ (m/s)',p.vyChoices]];case 'MEC-009':return [['mass','Massesiegel m₁ (kg)',p.masses],['speed','Anlaufdrift v₁ (m/s)',p.speeds],['recoil','Rücklauf des Sockels (m/s)',p.recoils]];case 'MEC-010':return [['position','Frachtposition ab linkem Pfeiler (m)',p.positions],['leftArea','Linkes Flächensiegel (cm²)',p.areas],['rightArea','Rechtes Flächensiegel (cm²)',p.areas]];case 'MEC-011':return [['height','Höhensiegel h (m)',p.heights],['transmission','Übertragungswerk (0=rau, 1=geölt, 2=ideal)',p.transmissions],['ratio','Tragschnurzahl',p.ratios]];case 'MEC-012':return [['route','Pfadrolle (0=erst quer, 1=erst hoch, 2=Umweg)',p.routes],['grip','Griffweite (cm)',p.grips],['force','Verfügbares Kraftsiegel F (N)',p.forces]];default:throw Error('BAD_TASK');}}
 function initial(p){return Object.fromEntries(fields(p).map(([k,_,v])=>[k,v[0]]));}
 function candidates(p){return fields(p).reduce((all,[key,_,vals])=>all.flatMap(a=>vals.map(v=>({...a,[key]:v}))),[{}]);}
 // Independently derive exact solutions from algebra / exhaustive finite combinations.
-function solve(p){switch(p.taskId){
+function solve(p){if(p.revision===dynamics.revision)return dynamics.solve(p);switch(p.taskId){
  case 'MEC-001':return p.slots.filter(x=>x*p.right===p.left*p.arm).map(slot=>({slot}));
  case 'MEC-002':return p.arms.flatMap(arm=>{const force=p.load*p.loadArm/arm;return force<=p.limit&&p.forces.includes(force)?[{arm,force}]:[]});
  case 'MEC-003':{const choices=p.routes.map((r,i)=>({route:i,work:r.dist*r.force,force:r.force})).filter(x=>x.force<=p.cap);const min=Math.min(...choices.map(x=>x.work));return choices.filter(x=>x.work===min).map(({route,work})=>({route,work}));}
@@ -42,7 +45,7 @@ function solve(p){switch(p.taskId){
  case 'MEC-011':return p.heights.flatMap(height=>p.transmissions.filter(transmission=>p.mass*10*height*p.efficiencies[transmission]>=100*p.load*p.lift).flatMap(transmission=>p.ratios.filter(ratio=>p.load<=p.cap*ratio&&p.lift*ratio<=p.maxTravel).map(ratio=>({height,transmission,ratio}))));
  case 'MEC-012':return p.routes.filter(route=>route===0?p.obstacle[1]!==0:route===1?p.obstacle[0]!==0&&p.obstacle[1]!==p.targetY:p.obstacle[0]!==0&&p.targetX+p.targetY+2<=p.reach).flatMap(route=>p.forces.filter(force=>force>=p.mass*10&&force<=p.forceLimit).map(force=>({route,grip:p.width,force})));
  default:throw Error('BAD_TASK');}}
-function evaluate(p,a){const f=fields(p);if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).length!==f.length||!f.every(([k,_,v])=>Object.hasOwn(a,k)&&v.includes(a[k])))return {valid:false,ok:false,feedback:'Ungültige Eingabe.',measurement:{}};
+function evaluate(p,a){if(p.revision===dynamics.revision)return dynamics.evaluate(p,a);const f=fields(p);if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).length!==f.length||!f.every(([k,_,v])=>Object.hasOwn(a,k)&&v.includes(a[k])))return {valid:false,ok:false,feedback:'Ungültige Eingabe.',measurement:{}};
  let ok,measurement,feedback;switch(p.taskId){
  case 'MEC-001':{const r=reference.weigh(p.stage,a.slot);ok=r.win;measurement={left:r.a,right:r.b,sign:r.sign};feedback=`Drehwucht links ${r.a}, rechts ${r.b} N·m. `+(ok?'Die Waage ruht im Gleichgewicht.':r.sign>0?'Rechts sinkt ab.':'Links sinkt ab.');break;}
  case 'MEC-002':{const need=core.models.lever({force:p.load,arm:p.loadArm}),actual=core.models.lever({force:a.force,arm:a.arm});ok=actual===need&&a.force<=p.limit;measurement={need,actual,within:a.force<=p.limit};feedback=`Drehwucht ${actual}/${need} N·m. `+(a.force>p.limit?'Die Kraftgrenze wird überschritten.':actual<need?'Die Last sinkt.':actual>need?'Der Hebel dreht weiter.':'Die Last ist genau gehalten.');break;}
@@ -57,6 +60,8 @@ function evaluate(p,a){const f=fields(p);if(!a||typeof a!=='object'||Array.isArr
  case 'MEC-011':{const energy=p.mass*10*a.height,available=energy*p.efficiencies[a.transmission]/100,need=p.load*p.lift,force=p.load/a.ratio,travel=p.lift*a.ratio;ok=available>=need&&force<=p.cap&&travel<=p.maxTravel;measurement={energy,available,need,force,travel};feedback=`Werkvorrat ${available} von ${energy} J; Bedarf ${need} J. Zug ${force.toFixed(1)} N, Weg ${travel} m. `+(ok?'Die Kette trägt die Fracht.':'Mindestens ein Werk-, Kraft- oder Wegsiegel ist verfehlt.');break;}
  case 'MEC-012':{const way=a.route===0?[[0,0],[p.targetX,0],[p.targetX,p.targetY]]:a.route===1?[[0,0],[0,p.targetY],[p.targetX,p.targetY]]:[[0,0],[0,p.targetY+2],[p.targetX,p.targetY+2],[p.targetX,p.targetY]];let blocked=false,far=false;const cells=[];for(let i=1;i<way.length;i++){let [x,y]=way[i-1], [xx,yy]=way[i];while(x!==xx||y!==yy){x+=Math.sign(xx-x);y+=Math.sign(yy-y);cells.push([x,y]);if(x===p.obstacle[0]&&y===p.obstacle[1])blocked=true;if(Math.abs(x)+Math.abs(y)>p.reach)far=true;}}ok=!blocked&&!far&&a.grip===p.width&&a.force>=p.mass*10&&a.force<=p.forceLimit;measurement={way,cells,blocked,far,gripOK:a.grip===p.width,forceOK:a.force>=p.mass*10&&a.force<=p.forceLimit};feedback=`Pfad ${blocked?'versperrt':far?'außerhalb des Lehrkreises':'frei'}; Griff ${measurement.gripOK?'passend':'unpassend'}; Zug ${measurement.forceOK?'zulässig':'unzureichend oder zu groß'}.`;break;}
  }return {valid:true,ok,measurement,feedback};}
-function check(spec,a){assert(spec.revision===revision,'MODEL_REVISION');return evaluate(generate(spec.taskId,spec.seed,spec.practice),a);}
-const api={revision,ids,generate,fields,candidates,initial,solve,evaluate,check};if(typeof module==='object')module.exports=api;else root.MechanicaModel=api;
+function check(spec,a){if(spec.revision===dynamics.revision)return dynamics.check(spec,a);assert(spec.revision===revision,'MODEL_REVISION');return evaluate(generate(spec.taskId,spec.seed,spec.practice),a);}
+const revisionFor=id=>id===dynamics.taskId?dynamics.revision:revision;
+const legacyRevisions=id=>id===dynamics.taskId?[revision]:[];
+const api={revision,revisionFor,legacyRevisions,ids,generate,fields,candidates,initial,solve,evaluate,check};if(typeof module==='object')module.exports=api;else root.MechanicaModel=api;
 })(globalThis);

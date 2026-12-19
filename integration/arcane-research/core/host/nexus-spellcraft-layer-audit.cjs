@@ -1,0 +1,64 @@
+'use strict';
+// A source-bound inventory of native bridge coverage, not a runtime grant check.
+// Static inspection of the original generated bundle and teacher registry;
+// no execution of generated code, no mutation or reimplementation of engines.
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'../../../..');
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const registry=require('../../../spellcraft/valcrest_spellcraft_work/registry.json');
+const install=require('../../../spellcraft/valcrest_spellcraft_work/fusion_profiles.js').install;
+const sections=['strengthening','vitality','transformation','insight','imperative','illusion','stasis','control','reaction','infection','constructs','summon','impulse','ward','signal'];
+function frozenObject(src,name){
+ // The generated family 14/15 objects spread a JSON data block and expose
+ // real helper functions afterward; inspect only that exported data block.
+ const start=src.indexOf(name+':Object.freeze(');if(start<0)throw Error('NEXUS_NATIVE_BUNDLE_SECTION:'+name);
+ const at=start+(name+':Object.freeze(').length,raw=src.slice(at),jsonAt=raw.startsWith('{...{')?4:0;
+ let depth=0,quoted=false,escaped=false,end=-1;
+ for(let i=jsonAt;i<raw.length;i++){const ch=raw[i];if(quoted){if(escaped)escaped=false;else if(ch==='\\')escaped=true;else if(ch==='"')quoted=false;continue;}if(ch==='"')quoted=true;else if(ch==='{')depth++;else if(ch==='}'&&--depth===0){end=i+1;break;}}
+ if(end<0)throw Error('NEXUS_NATIVE_BUNDLE_SECTION:'+name);
+ return JSON.parse(raw.slice(jsonAt,end));
+}
+function audit(){
+ const data=structuredClone(registry);install(data);
+ const bundle=read('data/spellcraft-combat-engines.js');
+ const teach=read('data/app/05-orte-darstellung.js');
+ const block=teach.match(/const PROF_SPELLCRAFT=\{([^\n]+)\};/);
+ if(!block)throw Error('NEXUS_NATIVE_TEACHER_REGISTRY');
+ const teacherIds=[...block[1].matchAll(/'([^']+)':\{name:/g)].map(m=>m[1]);
+ if(new Set(teacherIds).size!==teacherIds.length)throw Error('NEXUS_NATIVE_TEACHER_DUPLICATE');
+ const projected=Object.fromEntries(sections.map(k=>[k,frozenObject(bundle,k)]));
+ const projectedCoreIds=[...new Set(Object.values(projected).flatMap(x=>[...(x.core?[x.core]:[]),...Object.keys(x.cores??{})]))];
+ const quotes=frozenObject(bundle,'quotes'),quoteIds=Object.keys(quotes);
+ // Exact generated engine memberships, not names or development waves.
+ const mechanics={};function bind(id,family,definition){if(typeof id!=='string')return;(mechanics[id]??=[]).push({family,definition});}
+ for(const [family,x] of Object.entries(projected)){
+  if(x.core)bind(x.core,family,{mana:x.mana??x.coreMana??null,requirements:x.requirements??null,minCharacterLevel:x.minCharacterLevel??null});
+  for(const [id,def] of Object.entries(x.cores??{}))bind(id,family,def);
+  for(const [id,def] of Object.entries(x.fusions??{}))bind(id,family,def);
+  if(x.fusion)bind(x.fusion,family,x.ranks??null);if(x.bann)bind(x.bann,family,x.bannRanks??null);
+  if(family==='signal')for(const [id,def] of Object.entries(x.profiles??{}))bind(id,family,def);
+ }
+ // Original legacy CORES is a standalone literal. Read only this bounded
+ // section, never the game or arbitrary expressions; parse as JS literal in
+ // a fresh context with no capabilities. Values are original, not estimates.
+ const basis=read('data/app/01-basis.js'),match=basis.match(/const CORES=(\{[\s\S]*?\n\});\nconst FUSION=/);
+ if(!match)throw Error('NEXUS_NATIVE_LEGACY_REGISTRY');
+ const coreDefs=JSON.parse(JSON.stringify(require('node:vm').runInNewContext('('+match[1]+')',Object.create(null),{timeout:100,contextCodeGeneration:{strings:false,wasm:false}})));
+ for(const [id,def] of Object.entries(coreDefs))bind(id,'legacy:'+def.k+':'+def.sc+':'+def.el+':'+(def.cond??'-')+':'+(['push','pull','heavy','implode','chrono','kraft','fus'].filter(k=>def[k]).join('+')||'-'),def);
+
+ const initialNative=new Set(data.cores.filter(c=>c.status==='legacy').map(c=>c.id)),newCores=data.cores.filter(c=>!initialNative.has(c.id));
+ const knownIds=new Set([...initialNative,...teacherIds.filter(id=>projectedCoreIds.includes(id))]);
+ const teacherOnly=teacherIds.filter(id=>!projectedCoreIds.includes(id)),bundleOnly=projectedCoreIds.filter(id=>!teacherIds.includes(id));
+ const unknownTeacher=teacherIds.filter(id=>!newCores.some(c=>c.id===id)),unknownQuote=quoteIds.filter(id=>!data.pairs.some(p=>p.id===id));
+ const missingCoreIds=newCores.filter(c=>!knownIds.has(c.id)).map(c=>c.id);
+ const quoted=data.pairs.filter(p=>quoteIds.includes(p.id)),notQuoted=data.pairs.filter(p=>!quoteIds.includes(p.id));
+ const quotedWithMissingCoreRoleIds=quoted.filter(p=>p.cores.some(id=>!knownIds.has(id))).map(p=>p.id);
+ return {status:'SOURCE_BOUND_REVIEW_ONLY',inventory:{
+  originalNativeCores:initialNative.size,additionalCores:newCores.length,nativeTeacherAndBundleMapped:teacherIds.filter(id=>projectedCoreIds.includes(id)).length,
+  missingNativeCoreBindings:missingCoreIds.length,registeredAdditionalFusions:data.pairs.length,bundledFusionQuotes:quoteIds.length,
+  quotedWithMissingCoreRole:quotedWithMissingCoreRoleIds.length,quotedWithAllCoreRolesMapped:quoted.length-quotedWithMissingCoreRoleIds.length,notQuoted:notQuoted.length},
+  mechanics,quotes,teacherIds,projectedCoreIds,teacherOnly,bundleOnly,unknownTeacher,unknownQuote,missingCoreIds,quotedWithMissingCoreRoleIds,notQuotedIds:notQuoted.map(p=>p.id),
+  bundledFields:['shield',...sections],runtimeAvailabilityProven:false};
+}
+if(require.main===module)console.log(JSON.stringify(audit(),null,2));
+module.exports=Object.freeze({audit});

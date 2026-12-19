@@ -1,11 +1,22 @@
 /* Local presentation only, uses the shared workshop shell. */
 (function(root){'use strict';
-function goal(p){switch(p.taskId){case 'MEC-001':return `Links: ${p.left} N am Haken ${p.arm} m. Rechts: ${p.right} N. Bringe den Balken zur Ruhe.`;case 'MEC-002':return `Last ${p.load} N am festen Arm ${p.loadArm} m. Halte die Last genau im Gleichgewicht; höchstens ${p.limit} N Zugkraft.`;case 'MEC-003':return `Die Zugrune liefert höchstens ${p.cap} N. Wähle den zulässigen Weg mit der geringsten Arbeit und trage sein Werksiegel ein.`;case 'MEC-004':return `Hebe ${p.load} N um ${p.lift} m. Jede Maschine darf höchstens ${p.cap} N Kraft und ${p.maxTravel} m Eingangsweg verlangen.`;case 'MEC-005':return `Trage ${p.load} N bei höchstens ${p.cap.toFixed(2)} kPa Auflagedruck. Lies außerdem den Wasserdruck in ${p.depth} m Tiefe über dem Oberflächendruck.`;case 'MEC-006':return `Antrieb: ${p.input} U/min. Zielrad: ${p.target.toFixed(2)} U/min, ${p.direction?"gleichsinnig":"gegensinnig"} zum Antrieb. Wähle die beiden Räder und gegebenenfalls das Zwischenrad.`;case 'MEC-007':return `Der Fangring liegt ${p.height} m unter der Freigaberune. Bestimme Fallzeit und Falldrift beim Erreichen der Marke (g = 10 m/s²).`;case 'MEC-008':return `Lichtkorn aus ${p.y0} m Höhe. Ringtafel bei x = ${p.x} m und y = ${p.y} m (Öffnung ±${p.tolerance} m). Wähle die zwei Anfangstempi.`;case 'MEC-009':return `Koppelbank: ruhender Wagen ${p.targetMass} kg, gemeinsames Zieldrift ${p.target.toFixed(3)} m/s (gerundet). Abstoßbank: Kugel ${p.launchMass} kg mit +${p.launchSpeed} m/s; Sockel ${p.baseMass} kg. Stelle beide Bilanzen ein.`;case 'MEC-010':return `Spannweite ${p.span} m, Eigenlast ${p.deck} N, Fracht ${p.load} N. Druck je Pfeiler ≤ ${p.cap} kPa, Plattenvorrat ${p.budget} cm², obere Biegewucht ≤ ${p.beamLimit} N·m.`;case 'MEC-011':return `Speicherstein ${p.mass} kg, Erdzugmaß 10 m/s². Hebe ${p.load} N um ${p.lift} m, Zug höchstens ${p.cap} N, Seilweg höchstens ${p.maxTravel} m. Übertragungswerke: rau 50 %, geölt 75 %, Lehrurmaß 100 %.`;case 'MEC-012':return `Laterne ${p.mass} kg, Öffnung ${p.width} cm, Ziel (${p.targetX},${p.targetY}), Dorn (${p.obstacle.join(',')}), Lehrreichweite ${p.reach} Rasterschritte ab Ursprung (Manhattan-Abstand). Kraftvorrat höchstens ${p.forceLimit} N.`;}}
-function controls(p,a,ui,wrap){for(const [key,label,values] of root.MechanicaModel.fields(p)){
+function goal(p){if(p.revision===root.MechanicaDynamics.revision)return 'Untersuche alle vier Prüfstände. Stelle die Runen ein und vergleiche die Messrollen.';switch(p.taskId){case 'MEC-001':return `Links: ${p.left} N am Haken ${p.arm} m. Rechts: ${p.right} N. Bringe den Balken zur Ruhe.`;case 'MEC-002':return `Last ${p.load} N am festen Arm ${p.loadArm} m. Halte die Last genau im Gleichgewicht; höchstens ${p.limit} N Zugkraft.`;case 'MEC-003':return `Die Zugrune liefert höchstens ${p.cap} N. Wähle den zulässigen Weg mit der geringsten Arbeit und trage sein Werksiegel ein.`;case 'MEC-004':return `Hebe ${p.load} N um ${p.lift} m. Jede Maschine darf höchstens ${p.cap} N Kraft und ${p.maxTravel} m Eingangsweg verlangen.`;case 'MEC-005':return `Trage ${p.load} N bei höchstens ${p.cap.toFixed(2)} kPa Auflagedruck. Lies außerdem den Wasserdruck in ${p.depth} m Tiefe über dem Oberflächendruck.`;case 'MEC-006':return `Antrieb: ${p.input} U/min. Zielrad: ${p.target.toFixed(2)} U/min, ${p.direction?"gleichsinnig":"gegensinnig"} zum Antrieb. Wähle die beiden Räder und gegebenenfalls das Zwischenrad.`;case 'MEC-007':return `Der Fangring liegt ${p.height} m unter der Freigaberune. Bestimme Fallzeit und Falldrift beim Erreichen der Marke (g = 10 m/s²).`;case 'MEC-008':return `Lichtkorn aus ${p.y0} m Höhe. Ringtafel bei x = ${p.x} m und y = ${p.y} m (Öffnung ±${p.tolerance} m). Wähle die zwei Anfangstempi.`;case 'MEC-009':return `Koppelbank: ruhender Wagen ${p.targetMass} kg, gemeinsames Zieldrift ${p.target.toFixed(3)} m/s (gerundet). Abstoßbank: Kugel ${p.launchMass} kg mit +${p.launchSpeed} m/s; Sockel ${p.baseMass} kg. Stelle beide Bilanzen ein.`;case 'MEC-010':return `Spannweite ${p.span} m, Eigenlast ${p.deck} N, Fracht ${p.load} N. Druck je Pfeiler ≤ ${p.cap} kPa, Plattenvorrat ${p.budget} cm², obere Biegewucht ≤ ${p.beamLimit} N·m.`;case 'MEC-011':return `Speicherstein ${p.mass} kg, Erdzugmaß 10 m/s². Hebe ${p.load} N um ${p.lift} m, Zug höchstens ${p.cap} N, Seilweg höchstens ${p.maxTravel} m. Übertragungswerke: rau 50 %, geölt 75 %, Lehrurmaß 100 %.`;case 'MEC-012':return `Laterne ${p.mass} kg, Öffnung ${p.width} cm, Ziel (${p.targetX},${p.targetY}), Dorn (${p.obstacle.join(',')}), Lehrreichweite ${p.reach} Rasterschritte ab Ursprung (Manhattan-Abstand). Kraftvorrat höchstens ${p.forceLimit} N.`;}}
+function controls(p,a,ui,wrap){
+ if(p.revision===root.MechanicaDynamics.revision){
+  const dyn=root.MechanicaDynamics;wrap.style.display='grid';wrap.style.gridTemplateColumns='repeat(auto-fit,minmax(min(100%,250px),1fr))';
+  for(const station of dyn.stations){
+   const f=document.createElement('fieldset'),legend=document.createElement('legend'),prompt=document.createElement('p');
+   f.style.minWidth='0';f.style.border='1px solid #806c48';f.style.borderRadius='8px';f.style.padding='10px';f.dataset.station=station.id;
+   legend.textContent=station.title;prompt.textContent=station.prompt(p.data[station.id]);f.append(legend,prompt);
+   for(const [key,label,values] of station.fields(p.data[station.id]))f.append(ui.selectField(label,values,a[key],v=>a[key]=Number(v)));
+   wrap.append(f);
+  }return;
+ }
+ for(const [key,label,values] of root.MechanicaModel.fields(p)){
  const el=ui.selectField(label,values,a[key],v=>a[key]=Number(v));
  if(key==='route')for(const [i,opt] of [...el.querySelector('select').options].entries())opt.textContent=p.routes[i].name;
  wrap.append(el);}}
-function render(p,a,r,v,ui){const {svg,table}=ui,m=r.measurement;
+function render(p,a,r,v,ui){if(p.revision===root.MechanicaDynamics.revision)return renderDynamics(p,a,r,v,ui);const {svg,table}=ui,m=r.measurement;
  const S=svg('svg',{viewBox:'0 0 400 205',class:'chart',role:'img','aria-label':'Schematische Versuchsbank; genaue Werte stehen in der Messrolle darunter'});
  const line=(x,y,x2,y2,stroke='#e7c68a',w=2,dash='')=>S.append(svg('line',{x1:x,y1:y,x2,y2,stroke,'stroke-width':w,'stroke-dasharray':dash}));
  const rect=(x,y,width,height,fill,stroke='#e7c68a')=>S.append(svg('rect',{x,y,width,height,rx:3,fill,stroke,'stroke-width':1.4}));
@@ -60,6 +71,36 @@ function render(p,a,r,v,ui){const {svg,table}=ui,m=r.measurement;
   text(200,18,'Speicherstein → Übertragungswerk → Seilbank','#e7c68a',13);const energy=[m.energy,m.available,m.need],names=['Speicher','Nutzwerk','Bedarf'],max=Math.max(...energy,1);energy.forEach((value,i)=>{const x=15+130*i;rect(x,120-80*value/max,100,80*value/max,i===2?'#b78345':'#385d65');text(x+50,138,names[i]);text(x+50,154,value+' J');if(i<2)text(x+116,90,'→','#83e3e3',18);});text(200,188,'Seilbank: '+a.ratio+' Stränge · '+m.travel+' m Zugweg');v.append(S,table(['Messrune','Ist','Grenze'],[['Werkvorrat',m.available+' J','≥ '+m.need+' J'],['Zugkraft',m.force.toFixed(1)+' N','≤ '+p.cap+' N'],['Seilweg',m.travel+' m','≤ '+p.maxTravel+' m'],['Verlustwerk',(m.energy-m.available)+' J','in Wärme / innere Energie']]));
  }else if(p.taskId==='MEC-012'){
   const X=x=>50+x*55,Y=y=>168-y*25;for(let x=0;x<=4;x++)for(let y=0;y<=5;y++){rect(X(x)-19,Y(y)-10,38,20,x+y<=p.reach?'#25404c':'#121b23','#536674');}line(X(0),Y(0),X(4),Y(0),'#536674');const pts=m.way.map(([x,y])=>X(x)+','+Y(y)).join(' ');S.append(svg('polyline',{points:pts,fill:'none',stroke:m.blocked||m.far?'#d46c5d':'#83e3e3','stroke-width':3}));rect(X(p.obstacle[0])-12,Y(p.obstacle[1])-9,24,18,'#d46c5d');text(X(p.obstacle[0]),Y(p.obstacle[1])+3,'×');circle(X(0),Y(0),8,'#b78345');circle(X(p.targetX),Y(p.targetY),8,'#83e3e3');text(200,16,'Lehrkreis der Ätherischen Hand','#e7c68a',13);text(200,194,'Gold: Start · Türkis: Ziel · Rot: Dorn');v.append(S,table(['Prüfsiegel','Wert'],[['Pfad',m.blocked?'Dorn berührt':'frei'],['Reichweite',m.far?'überschritten':'eingehalten'],['Griffweite',a.grip+' / '+p.width+' cm'],['Kraftvorrat',a.force+' N (Bedarf '+p.mass*10+' N)']]));
+ }
+}
+// Live schematic views share the same numeric measurements used by the
+// authoritative model. Each arrow describes a signed quantity, not particles
+// or a decorative combat effect. All four stations use the existing shell.
+function renderDynamics(p,a,r,v,{svg,table}){
+ const dyn=root.MechanicaDynamics,m=r.measurement;
+ const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(2);
+ const make=(station,draw,rows)=>{
+  const panel=document.createElement('section'),title=document.createElement('h3');
+  panel.dataset.dynamics=station.id;title.textContent=station.title+' · '+station.law;
+  const S=svg('svg',{viewBox:'0 0 400 150',class:'chart',role:'img','aria-label':station.title+'; genaue Werte in der Messrolle'});
+  const line=(x,y,x2,y2,stroke,w=2)=>S.append(svg('line',{x1:x,y1:y,x2,y2,stroke,'stroke-width':w}));
+  const text=(x,y,t,fill='#f4efe5')=>{const el=svg('text',{x,y,fill,'font-size':'11','text-anchor':'middle'});el.textContent=t;S.append(el);};
+  const wagon=(x,y,label,color='#b78345')=>{S.append(svg('rect',{x:x-22,y:y-24,width:44,height:22,rx:4,fill:color,stroke:'#e7c68a'}),svg('circle',{cx:x-14,cy:y,r:4,fill:'#536674'}),svg('circle',{cx:x+14,cy:y,r:4,fill:'#536674'}));text(x,y-10,label,'#101820');};
+  const arrow=(x,y,value,max,unit,color)=>{const end=x+62*value/Math.max(max,1);line(x,y,end,y,color,3);if(value){const dir=Math.sign(value);S.append(svg('path',{d:`M ${end-dir*7} ${y-5} L ${end} ${y} L ${end-dir*7} ${y+5}`,fill:'none',stroke:color,'stroke-width':2}));}else S.append(svg('circle',{cx:x,cy:y,r:3,fill:color}));text(x,y-7,fmt(value)+' '+unit,color);};
+  draw({line,text,wagon,arrow});panel.append(title,S,table(['Messgröße','Ist / Ziel'],rows));v.append(panel);
+ };
+ for(const station of dyn.stations){
+  const d=p.data[station.id],q=m[station.id];if(!q)continue;
+  if(station.id==='inertia'||station.id==='acceleration'){
+   make(station,({line,text,wagon,arrow})=>{
+    const fmax=Math.max(Math.abs(q.force),Math.abs(d.force??0),Math.abs(a.inertiaForce??0),1),vmax=Math.max(Math.abs(q.start),Math.abs(q.end),1);line(22,70,378,70,'#536674',3);wagon(100,70,d.mass+' kg');wagon(300,70,d.mass+' kg','#83e3e3');
+    text(100,18,'Beginn');text(300,18,'nach '+d.time+' s');arrow(100,97,q.start,vmax,'m/s','#83e3e3');arrow(300,97,q.end,vmax,'m/s','#83e3e3');arrow(200,137,q.force,fmax,'N','#e7c68a');text(200,82,'resultierende Kraft');
+   },[['Resultierende Kraft',fmt(q.force)+' N'],['Beschleunigung',fmt(q.acc)+' m/s²'],['Drift nach Messzeit',fmt(q.end)+' m/s'],[station.id==='inertia'?'Deine Vorhersage':'Zieldrift',fmt(q.predicted??q.target)+' m/s']]);
+  }else if(station.id==='reaction'){
+   make(station,({line,text,wagon,arrow})=>{line(20,72,380,72,'#536674',3);const left=q.forceA<0?100:300,right=400-left;wagon(left,72,d.massA+' kg');wagon(right,72,d.massB+' kg','#83e3e3');const f=Math.max(Math.abs(q.forceA),Math.abs(q.forceB),1),speed=Math.max(Math.abs(q.vA),Math.abs(q.vB),1);arrow(left,36,q.forceA,f,'N','#e7c68a');arrow(right,36,q.forceB,f,'N','#e7c68a');arrow(left,110,q.vA,speed,'m/s','#83e3e3');arrow(right,110,q.vB,speed,'m/s','#83e3e3');text(200,145,'Impulssumme '+fmt(q.p)+' kg·m/s');},[['Kraft am ersten Körper',fmt(q.forceA)+' N'],['Kraft am zweiten Körper',fmt(q.forceB)+' N'],['Rücklauf des zweiten Körpers',fmt(q.vB)+' m/s'],['Impulssumme',fmt(q.p)+' kg·m/s']]);
+  }else{
+   make(station,({line,text,wagon,arrow})=>{line(20,58,380,58,'#536674',3);line(20,128,380,128,'#536674',3);wagon(100,58,'I + II');text(300,14,'vollständig gekoppelt');wagon(120,128,d.m1+' kg');wagon(280,128,d.m2+' kg','#83e3e3');const max=Math.max(Math.abs(a.coupledSpeed),Math.abs(a.elasticV1),Math.abs(a.elasticV2),1);arrow(280,44,a.coupledSpeed,max,'m/s','#83e3e3');arrow(120,100,a.elasticV1,max,'m/s','#83e3e3');arrow(280,100,a.elasticV2,max,'m/s','#83e3e3');text(200,145,'ideal elastisch');},[['Impuls vor dem Stoß',fmt(q.p)+' kg·m/s'],['Impuls gekoppelt / elastisch',fmt(q.pCoupled)+' / '+fmt(q.pElastic)+' kg·m/s'],['Bewegungsenergie vorher',fmt(q.E)+' J'],['Bewegungsenergie gekoppelt / elastisch',fmt(q.Ec)+' / '+fmt(q.Ee)+' J']]);
+  }
  }
 }
 root.MechanicaPresenter={goal,controls,render};})(globalThis);

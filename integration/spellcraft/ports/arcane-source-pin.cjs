@@ -1,16 +1,32 @@
 'use strict';
-// Decision 54/55: models, lecture data and all non-Nexus scripts remain
-// byte-identical to the approved Arcane Research source. The explicitly
-// reviewed 19.12 Nexus interaction layer has its own exact byte pin, not a
-// general exclusion from the original source check.
+// Decision 54/55: original models, lecture data and scripts remain pinned.
+// The separately reviewed Nexus UI and MEC-009 extension have exact byte
+// pins, not broad exclusions from the historical source check.
 const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process'),{createHash}=require('node:crypto');
 const base='integration/arcane-research/core/';
 const models=['arcana','mechanica','labs','scene-data','core-reference.js','curriculum.js'].map(p=>base+p);
 const nexusUI=Object.freeze({
  'index.html':'a4d274f05d67b2a9618ff3ef5afd45389717e4ceca5fa758f7d4e607d76e130f',
- 'nexus2/presenter.js':'ea960d25fa0e4cf70ea9175e0855f5fb1cfab15fb48480ff5bce35c8405f0b3c',
+ 'nexus2/presenter.js':'849c6a41f9dfdb8fcdfd6915a18d96ed26ba8d9fda700f0e465206f5e7e05020',
  'nexus2/placement.js':'25516b358fac915891a5d498b2b6da5aad954c4f279f6f4e7ab78b00c41c5014'
 });
+// Explicit owner-requested MEC-009 extension. Original files outside this
+// exact list remain byte checked against the historical source commit.
+const dynamicsUI=Object.freeze({
+  "mechanica/dynamics.js": "767566391a5edaf8ba05bf31baaee4c8de00a4ffaeda80e51f7edce05e04edc2",
+  "mechanica/model.js": "fb1dbe24920b33de0579570e9b3fc8bf9c74a12d0824881da7cdbfeadb565cb1",
+  "mechanica/presenter.js": "f17d5502e1af55748bfbaca72a69a79d0d7ffca0a451bc2d751595109eb14d8b",
+  "mechanica/lessons.js": "f6b32edb150680862703b05ca8e8d9041831342c8adcd9cec9db1a2d867347b3",
+  "mechanica/lectures.js": "6a757e34906785f071f0dd980724263e77706ed39f089a476f850447e49a36e1",
+  "presenter.js": "45f1de8347071b515a4280a68eb3eba1dafc11e02726ce00d7b2efe2d6b1a280"
+});
+const dynamicsNexus=Object.freeze({
+  "nexus2/catalog.js": "3a5062fe72a42435f26baf270234d581d9d6f2dd402e710f6f9bf6a358ccedb7",
+  "nexus2/model.js": "e1f4dd940d41b85fde9c03c2e4c08e707f52d8212038feac949832ea52d07a96",
+  "nexus2/assets.js": "9a409f3bff05a317df7ac1bb36964b032b95feaa23cd36c9f02a5e1632530d3c",
+  "nexus2/presenter.js": "426bce5ab4f281c4cf8107e3e2b73987e259187571524961ec3618116f4647e5"
+});
+const dynamicsHtml='b717aa5f088967e8d63405a8ad09a1b60c57572de318ac053a4a5c5dfd018be0';
 function scriptsOf(html){
  const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
  if(!scripts.length||scripts.some(s=>/^[a-z]+:|\.\./i.test(s)))throw Error('ARCANE_LAB_SCRIPTS');
@@ -23,22 +39,35 @@ function approvedPaths(root){
 function withoutNexusUI(html){
  return html.replace(/<style id="n2-gesture-style">[\s\S]*?<\/style>/,'').replace(/<section id="nexus2">[\s\S]*?<\/section>/,'<section id="nexus2"></section>').replace('<script src="nexus2/placement.js"></script>','');
 }
-function assertApprovedSource(root,sourceCommit){
+function assertApproved(root,sourceCommit,targetCommit=null){
  if(!/^[a-f0-9]{40}$/.test(sourceCommit??''))throw Error('ARCANE_SOURCE_COMMIT_REQUIRED');
  const pinnedHtml=execFileSync('git',['show',sourceCommit+':'+base+'index.html'],{cwd:root,encoding:'utf8'});
- const currentHtml=fs.readFileSync(path.join(root,base,'index.html'),'utf8');
+ if(targetCommit!==null&&!/^[a-f0-9]{40}$/.test(targetCommit))throw Error('ARCANE_TARGET_COMMIT_REQUIRED');
+ const readCurrent=file=>targetCommit?execFileSync('git',['show',targetCommit+':'+base+file],{cwd:root,encoding:'utf8'}):fs.readFileSync(path.join(root,base,file),'utf8');
+ const currentHtml=readCurrent('index.html');
  const pinnedScripts=scriptsOf(pinnedHtml);
- const check=paths=>execFileSync('git',['diff','--exit-code',sourceCommit,'--',...paths],{cwd:root,stdio:'pipe'});
- if(currentHtml===pinnedHtml){check(approvedPaths(root));return;}
- // Only the precise Nexus UI bytes reviewed in #267 are accepted. Old lesson
+ const check=paths=>execFileSync('git',['diff','--exit-code',sourceCommit,...(targetCommit?[targetCommit]:[]),'--',...paths],{cwd:root,stdio:'pipe'});
+ if(currentHtml===pinnedHtml){check([...models,base+'index.html',...pinnedScripts.map(s=>base+s)]);return;}
+ // Only the precise Nexus UI bytes reviewed in #267 and the #264 native host mount are accepted. Old lesson
  // paths and model code still use the original git pin, not the new UI pin.
- if(withoutNexusUI(currentHtml)!==withoutNexusUI(pinnedHtml))throw Error('ARCANE_NON_NEXUS_ENTRY_CHANGED');
- const expectedScripts=pinnedScripts.flatMap(s=>s==='nexus2/presenter.js'?['nexus2/placement.js',s]:[s]);
+ const dynamicsScript='<script src="mechanica/dynamics.js"></script>\n';
+ const extended=currentHtml.includes(dynamicsScript);
+ const normalized=extended?currentHtml.replace(dynamicsScript,''):currentHtml;
+ if(withoutNexusUI(normalized)!==withoutNexusUI(pinnedHtml))throw Error('ARCANE_NON_NEXUS_ENTRY_CHANGED');
+ const expectedScripts=pinnedScripts.flatMap(s=>s==='nexus2/presenter.js'?['nexus2/placement.js',s]:extended&&s==='mechanica/model.js'?['mechanica/dynamics.js',s]:[s]);
  if(JSON.stringify(scriptsOf(currentHtml))!==JSON.stringify(expectedScripts))throw Error('ARCANE_NEXUS_UI_SCRIPT_LIST');
+ const contextExtension=createHash('sha256').update(readCurrent('nexus2/presenter.js')).digest('hex')===dynamicsNexus['nexus2/presenter.js'];
  for(const [file,expected] of Object.entries(nexusUI)){
-  const actual=createHash('sha256').update(fs.readFileSync(path.join(root,base,file))).digest('hex');
-  if(actual!==expected)throw Error('ARCANE_NEXUS_UI_PIN:'+file);
+  const actual=createHash('sha256').update(readCurrent(file)).digest('hex');
+  if(actual!==(extended&&file==='index.html'?dynamicsHtml:contextExtension&&file==='nexus2/presenter.js'?dynamicsNexus[file]:expected))throw Error('ARCANE_NEXUS_UI_PIN:'+file);
  }
- check([...models,...pinnedScripts.filter(s=>s!=='nexus2/presenter.js').map(s=>base+s)]);
+ const changed=[...(extended?Object.entries(dynamicsUI):[]),...(contextExtension?Object.entries(dynamicsNexus):[])];
+ for(const [file,expected] of changed){
+  const actual=createHash('sha256').update(readCurrent(file)).digest('hex');
+  if(actual!==expected)throw Error('ARCANE_DYNAMICS_PIN:'+file);
+ }
+ check([...models,...pinnedScripts.filter(s=>s!=='nexus2/presenter.js').map(s=>base+s),...changed.map(([file])=>':(exclude)'+base+file)]);
 }
-module.exports={approvedPaths,assertApprovedSource};
+const assertApprovedSource=(root,sourceCommit)=>assertApproved(root,sourceCommit);
+const assertApprovedTree=(root,sourceCommit,targetCommit)=>assertApproved(root,sourceCommit,targetCommit);
+module.exports={approvedPaths,assertApprovedSource,assertApprovedTree};

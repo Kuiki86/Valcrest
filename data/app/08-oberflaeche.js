@@ -250,13 +250,24 @@ async function discoveryOpenFromSpellbook(){
   const nativeWorkshopAvailable=()=>typeof spellcraftResearchEntryAvailable==='function'&&typeof spellcraftOpenResearchWorkshop==='function'&&spellcraftResearchEntryAvailable();
   const nativeResearch=host.researchMode==='native'||nativeWorkshopAvailable();
   openDiscoveryHostModal({enabled:true,document,openModal:modal,closeModal,
-   readScreen:async()=>{requireCurrent();const screen=await host.readScreen();requireCurrent();if(screen?.runId!==run)throw Error('DISCOVERY_RUN_CHANGED');return screen},
-   execute:async command=>{requireCurrent();return host.execute(command)},
-   newId:()=>host.newId(),nativeResearch,
+   readScreen:async()=>{requireCurrent();const screen=await host.readScreen();requireCurrent();if(screen?.runId!==run)throw Error('DISCOVERY_RUN_CHANGED');const n=spellcraftNexusOrder();return n?.stage==='discovery'&&screen.records.some(r=>r.id===n.discoveryId)?{...screen,canCreate:false}:screen},
+   execute:async command=>{requireCurrent();
+    const order=spellcraftNexusOrder(),linked=order?.stage==='discovery'&&order.discoveryId;
+    if(linked&&command.type==='create'){
+     if((S.discovery?.records??[]).some(r=>r.id===linked))throw Error('NEXUS_DISCOVERY_ALREADY_CREATED');
+     if(command.discoveryId!==linked)throw Error('NEXUS_DISCOVERY_ID');
+    }
+    const value=await host.execute(command);requireCurrent();
+    if(linked&&command.type==='researchComplete'&&command.discoveryId===linked){
+     try{const nexus=await spellcraftNexusHost(),view=nexus.read(false);nexus.finishDiscovery(spellcraftNexusRequest(view));}catch(_){/* local research remains saved; Nexus offers completion on reopening */}
+    }
+    return value;
+   },
+   newId:()=>host.newId(),newDiscoveryId:()=>{const n=spellcraftNexusOrder();return n?.stage==='discovery'?n.discoveryId:host.newId()},nativeResearch,
    openNativeWorkshop:nativeResearch&&nativeWorkshopAvailable()?()=>{if(stillCurrent()&&U.view==='spells'&&nativeWorkshopAvailable())return spellcraftOpenResearchWorkshop();}:undefined,
    openResearch:!nativeResearch&&typeof host.openResearch==='function'?async command=>{requireCurrent();const v=await host.openResearch(command);requireCurrent();return v}:undefined,
    completeResearch:!nativeResearch&&typeof host.completeResearch==='function'?async command=>{requireCurrent();const v=await host.completeResearch(command);requireCurrent();return v}:undefined});
- }catch(e){if(stillCurrent())toast('Liber Inventorum derzeit nicht verfügbar.')}
+ }catch(e){if(stillCurrent()){console.warn('Liber Inventorum:',String(e?.message??'MODULE_LOAD').slice(0,200));toast('Liber Inventorum derzeit nicht verfügbar.')}}
 }
 function spellView(){const h=H(),slots=runeSlots();
  if(typeof spellcraftLocalDiscoveryProbe==='function')spellcraftLocalDiscoveryProbe();
@@ -720,6 +731,8 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'editSp':{const sp=S.spells.find(s=>s.id===ds.id);if(!canCraft(sp.core))break;U.b=clone(sp);U.b.traits=U.b.traits||[];break}
  case 'chainT':{const it=S.inv.items.find(i=>i.uid===ds.u);if(!it)break;it.chain=it.chain||[];if(it.chain.includes(ds.id))it.chain=it.chain.filter(x=>x!==ds.id);else if(it.chain.length<chainSlots(it))it.chain.push(ds.id);else toast('Der Stab hat keine freien Plätze.');break}
  case 'chainCast':{const it=S.inv.items.find(i=>i.uid===ds.u);if(!it||!S.combat)return;const sps=(it.chain||[]).map(id=>S.spells.find(s=>s.id===id)).filter(Boolean);if(!sps.length)return;const {cost,consume,consumeVoid}=rc11ChainCost(sps);if(C().chainUsed){toast('Die Stabkette ist in diesem Kampf schon entladen.');return}heroAct(()=>{const h=H();if(h.mana<cost){clog(`Nicht genug Mana für die Kette (${cost}).`);return false}h.mana-=cost;if(consume)C().rc11Perpetuum=true;if(consumeVoid)C().rc11D03Discount=true;C().chainUsed=1;clog(`${itemName(it)} entfesselt eine Kette aus ${sps.length} Zaubern!`);sps.forEach((sp,i)=>{if(alive().length||!['dmg'].includes(CORES[sp.core].k))cast(sp,0,1+.1*i)});return true});return}
+ case 'spellcraftNexusOpen':spellcraftOpenNexus();return;
+ case 'spellcraftNexusKraftComplete':spellcraftCompleteKraftResearch();return;
  case 'spellcraftResearchOpen':spellcraftOpenResearchWorkshop();return;
  case 'bEl2':U.b.el2=ds.v||null;break;
  case 'bTrait':{const t=ds.v,b2=U.b;if(b2.traits.includes(t))b2.traits=b2.traits.filter(x=>x!==t);else if(b2.traits.length<2)b2.traits.push(t);else toast('Höchstens 2 Eigenschaften.');break}

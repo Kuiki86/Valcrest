@@ -7,6 +7,7 @@ on:
       - 'integration/discovery/**'
       - 'integration/arcane-research/**'
       - 'tests/native-research-story-browser.cjs'
+      - 'tests/native-nexus-story-browser.cjs'
       - 'tests/admin-research-browser.cjs'
       - 'tests/admin-research-models.cjs'
       - '.github/workflows/native-research-story.yml'
@@ -75,3 +76,47 @@ jobs:
           set -euo pipefail
           export ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)"
           FULL_LAB_MATRIX=1 python3 integration/spellcraft/ports/hosted-arcane-browser.contract.py
+
+  nexus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Native Nexus profile seed matrix and saved grants
+        env:
+          NEXUS_NATIVE_REPORT: ${{ runner.temp }}/nexus-native-profile-results.json
+          NEXUS_TEST_COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          export ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)"
+          node --test --test-reporter=dot integration/spellcraft/ports/native-study.contract.mjs
+      - name: Native profile qualification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-native-profile-qualification
+          path: ${{ runner.temp }}/nexus-native-profile-results.json
+          if-no-files-found: warn
+      - name: Real Nexus world, native inventory, save and Liber Inventorum
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d)"
+          cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img "$stage/"
+          mkdir -p "$stage/integration/squire"
+          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,book-catalog.mjs} "$stage/integration/squire/"
+          ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)" node integration/spellcraft/ports/stage-research-runtime.cjs "$stage"
+          test -s "$stage/data/spellcraft-workshop-runtime.mjs"
+          test ! -e "$stage/integration/discovery/host-runtime.mjs"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$stage" > /tmp/nexus-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/native-nexus-story-browser.cjs

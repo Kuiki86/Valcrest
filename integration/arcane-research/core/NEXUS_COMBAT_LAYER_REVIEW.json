@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_BOUND_REVIEW_ONLY",
+  "main": "e54b37d20d786e007ad1ef488cda55a7698bdff0",
+  "sourceBlobs": {
+    "registry": "eb84b5979bf8492b16f99e10e04868ad7a7c2050",
+    "fusionProfiles": "3166d0acc86cffe83c1b7ebeb9b4487fdb3577ce",
+    "combatBundle": "47434a0e10d6221b1c628e8be445728d10914c93",
+    "combat": "524c6af7190a807904f34b6f51a8ce0b140ffc86",
+    "teacher": "fa7a37706e98a3cca2c8bfd55c3a3ab42429d715",
+    "personalContracts": "740b54fed382ab6edf423e61d6c450f00d850d55",
+    "decisionLog": "d98fa04d1b85a38d63f2363e7e6138c2b9e46fac"
+  },
+  "notes": [
+    "Current main snapshot, not proof of release deployment or all spell reachability.",
+    "Original engine modules and specialist routes exist; review layer is not a new game engine.",
+    "Native learner list in PROF_SPELLCRAFT and generated ValcrestSpellcraftCombat quote map cross-checked against the canonical registry and fusion installation. Bundled quote does not prove access, context or complete host behavior.",
+    "Aspect names remain proposals except separately confirmed name decisions. No catalogue mutation, grant or new effect here."
+  ],
+  "inventory": {
+    "originalNativeCores": 35,
+    "additionalCores": 24,
+    "nativeTeacherAndBundleMapped": 17,
+    "missingNativeCoreBindings": 7,
+    "registeredAdditionalFusions": 134,
+    "bundledFusionQuotes": 75,
+    "quotedWithMissingCoreRole": 5,
+    "quotedWithAllCoreRolesMapped": 70,
+    "notQuoted": 59
+  },
+  "missingCoreIds": [
+    "009",
+    "011",
+    "015",
+    "016",
+    "G-034",
+    "leichenexplosion",
+    "tiersprache"
+  ],
+  "quotedWithMissingCoreRoleIds": [
+    "pair:011:umlenkfeld",
+    "pair:018:G-034",
+    "pair:011:018",
+    "pair:009:ERK-01",
+    "pair:011:ERK-02"
+  ],
+  "groups": [
+    {
+      "proposedGroup": "Runen/Siegel",
+      "coreIds": [
+        "009"
+      ],
+      "existingModules": [
+        "rune_permission",
+        "signal_fusion_engine",
+        "corpse_registry"
+      ],
+      "status": "NATIVE_BINDING_MISSING_REVIEW_SEQUENCE_NOT_NEW_ENGINE"
+    },
+    {
+      "proposedGroup": "Raum und Projektion",
+      "coreIds": [
+        "011"
+      ],
+      "existingModules": [
+        "spatial_engine",
+        "reaction_engine",
+        "signal_fusion_engine"
+      ],
+      "status": "NATIVE_BINDING_MISSING_REVIEW_SEQUENCE_NOT_NEW_ENGINE"
+    },
+    {
+      "proposedGroup": "Strukturen/Rekonstruktion",
+      "coreIds": [
+        "015",
+        "016"
+      ],
+      "existingModules": [
+        "structure_engine",
+        "equipment_engine",
+        "fusion_effects"
+      ],
+      "status": "NATIVE_BINDING_MISSING_REVIEW_SEQUENCE_NOT_NEW_ENGINE"
+    },
+    {
+      "proposedGroup": "Impuls und Schall",
+      "coreIds": [
+        "G-034"
+      ],
+      "existingModules": [
+        "impulse_field",
+        "acoustic_engine"
+      ],
+      "status": "NATIVE_BINDING_MISSING_REVIEW_SEQUENCE_NOT_NEW_ENGINE"
+    },
+    {
+      "proposedGroup": "Leichenmagie",
+      "coreIds": [
+        "leichenexplosion"
+      ],
+      "existingModules": [
+        "corpse_burst",
+        "corpse_registry",
+        "summon_engine"
+      ],
+      "status": "NATIVE_BINDING_MISSING_REVIEW_SEQUENCE_NOT_NEW_ENGINE"
+    },
+    {
+      "proposedGroup": "Tiersprache",
+      "coreIds": [
+        "tiersprache"
+      ],
+      "existingModules": [
+        "animal_speech"
+      ],
+      "status": "NATIVE_BINDING_MISSING_REVIEW_SEQUENCE_NOT_NEW_ENGINE"
+    }
+  ],
+  "aspectRows": [
+    {
+      "name": "Sphärenbindung",
+      "nativeBundleFields": [
+        "summon",
+        "constructs",
+        "impulse",
+        "signal"
+      ],
+      "nativeMarkers": [
+        "spellcraftSummonCast",
+        "spellcraftConstructCast",
+        "spellcraftImpulseActive",
+        "spellcraftSignalConcentration"
+      ],
+      "testMarkers": [
+        "Konstrukte: engine tables; one construct at a time",
+        "Wesenbeschwörung: acts automatically",
+        "families 14 + 15: real impulse movement crosses native ward and begins a magical signal"
+      ],
+      "observedMechanism": "Die native Konzentrationsregel schließt gleichzeitiges Konstrukt und Beschwörung aus; Dauer, Ende und Befehle sind bereits umgesetzt. Impulsfeld und Peilnetz teilen die native Konzentrationsgrenze; keine zusätzliche Bindungsressource.",
+      "limits": "Ein magischer Bindungsaspekt darf nur diesen nachgewiesenen Kontakt/Unterhalt als Grundlage verwenden. Keine allgemeine Bindungsressource, kein Bonus und keine Rune ohne eigene Abnahme.",
+      "dependentCoreIds": [
+        "009",
+        "011"
+      ],
+      "approval": "REVIEW_ONLY_NO_NEW_ASPECT_OR_RELATION"
+    },
+    {
+      "name": "Manifestation",
+      "nativeBundleFields": [
+        "constructs",
+        "summon"
+      ],
+      "nativeMarkers": [
+        "spellcraftConstructCast",
+        "spellcraftSummonCast"
+      ],
+      "testMarkers": [
+        "Konstrukte: engine tables; one construct at a time",
+        "Wesenbeschwörung: acts automatically"
+      ],
+      "observedMechanism": "Konstrukte und Wesen werden tatsächlich auf freien Kampfpositionen erzeugt, handeln und können enden.",
+      "limits": "Beschwörung lebender Wesen ist nicht dasselbe wie Waffenschöpfung. Keine neue Materialerzeugung, keine permanente Beschwörung.",
+      "dependentCoreIds": [],
+      "approval": "REVIEW_ONLY_NO_NEW_ASPECT_OR_RELATION"
+    },
+    {
+      "name": "Integrität",
+      "nativeBundleFields": [
+        "shield",
+        "vitality",
+        "constructs"
+      ],
+      "nativeMarkers": [
+        "spellcraftPersonalCast",
+        "spellcraftConstructCast"
+      ],
+      "testMarkers": [
+        "absorption follows shield_engine before the native shield",
+        "Lebensbastion: pool floor(max/4)",
+        "Gepanzerte Tiergestalt: pool takes damage"
+      ],
+      "observedMechanism": "Schild- und Schutzvorräte sowie Konstrukt-LP sind nachgewiesene unterschiedliche Mechaniken.",
+      "limits": "Materialintegrität, Schildkapazität und LP nicht auf einen Wert reduzieren. Die Strukturenfamilie muss native Anbindung erhalten.",
+      "dependentCoreIds": [
+        "015",
+        "016"
+      ],
+      "approval": "REVIEW_ONLY_NO_NEW_ASPECT_OR_RELATION"
+    },
+    {
+      "name": "Zerfall",
+      "nativeBundleFields": [
+        "infection"
+      ],
+      "nativeMarkers": [
+        "spellcraftPersonalCast"
+      ],
+      "testMarkers": [
+        "Beschwörungen brennen: enemy element hits give conditions"
+      ],
+      "observedMechanism": "Status- und Schadensdauer sind vorhandene Mechaniken, kein Nachweis materiellen Zerfalls.",
+      "limits": "Arkane Desintegration, Korrosion und Materialverlust erst aus vorhandenen Struktur-/Equipment-Engines nativ anbinden. Kein Fluchstatus als Materialzerfall.",
+      "dependentCoreIds": [
+        "015"
+      ],
+      "approval": "REVIEW_ONLY_NO_NEW_ASPECT_OR_RELATION"
+    },
+    {
+      "name": "Regeneration",
+      "nativeBundleFields": [
+        "vitality",
+        "summon"
+      ],
+      "nativeMarkers": [
+        "spellcraftSummonAct"
+      ],
+      "testMarkers": [
+        "Elementare: 14 fusions baked; values by element",
+        "Licht- und Schattenelementar auras; Geistergefährte, Knochenwächter, Lebenshüter"
+      ],
+      "observedMechanism": "Naturgefährte regeneriert eigene LP und Lebenshüter heilt den Helden; Vitalitätsbonus ist keine Heilung.",
+      "limits": "Heilung, Eigenregeneration, temporäre Max-LP und Rekonstruktion unterscheiden; keine Auferstehung ableiten.",
+      "dependentCoreIds": [
+        "016"
+      ],
+      "approval": "REVIEW_ONLY_NO_NEW_ASPECT_OR_RELATION"
+    },
+    {
+      "name": "Resonanzbindung",
+      "nativeBundleFields": [],
+      "nativeMarkers": [],
+      "testMarkers": [],
+      "observedMechanism": "ARC7 Resonanz und ARC8 Dämpfung sind Begriffsgrundlagen. Noch kein belegter eigener nativer Resonanzbindungs-Layer.",
+      "limits": "Schallweben und Resonanzbruch aus bestehenden acoustic_engine/structure_engine prüfen; nicht aus realer Wellenphysik eine Zauberwirkung ableiten.",
+      "dependentCoreIds": [
+        "G-034",
+        "015"
+      ],
+      "approval": "REVIEW_ONLY_NO_NEW_ASPECT_OR_RELATION"
+    },
+    {
+      "name": "Essenz",
+      "nativeBundleFields": [
+        "summon"
+      ],
+      "nativeMarkers": [
+        "spellcraftSummonTarget"
+      ],
+      "testMarkers": [
+        "Licht- und Schattenelementar auras; Geistergefährte, Knochenwächter, Lebenshüter"
+      ],
+      "observedMechanism": "Geistergefährte und Knochenwächter haben konkrete Sonderregeln, aber keine allgemeine Seelenressource.",
+      "limits": "Leichen-/Seelenmechanik im vorhandenen corpse_registry, summon_engine und corpse_burst separat nachweisen; keine Lore-Definition ohne Abnahme.",
+      "dependentCoreIds": [
+        "leichenexplosion",
+        "009"
+      ],
+      "approval": "REVIEW_ONLY_NO_NEW_ASPECT_OR_RELATION"
+    },
+    {
+      "name": "Wille",
+      "nativeBundleFields": [
+        "imperative"
+      ],
+      "nativeMarkers": [
+        "spellcraftPersonalCast"
+      ],
+      "testMarkers": [
+        "command: range, cost, resistance",
+        "commanded turns: halt, komm and lass-fallen"
+      ],
+      "observedMechanism": "Befehle sind zeitlich begrenzt, mit Widerstand und Immunität umgesetzt.",
+      "limits": "Keine dauerhafte Gedankenkontrolle, keine Umgehung von Boss-/Untotenimmunität; Wille als Bildungsbegriff, nicht zusätzlicher Status.",
+      "dependentCoreIds": [],
+      "approval": "REVIEW_ONLY_NO_NEW_ASPECT_OR_RELATION"
+    },
+    {
+      "name": "Projektion",
+      "nativeBundleFields": [
+        "illusion",
+        "constructs"
+      ],
+      "nativeMarkers": [
+        "spellcraftSceneAvoid",
+        "spellcraftConstructCast"
+      ],
+      "testMarkers": [
+        "Schleier: only from rank II",
+        "Späherauge reveals veils in its radius"
+      ],
+      "observedMechanism": "Illusionsfläche, Schleier und das Späherauge haben unterschiedliche native Abbildung.",
+      "limits": "Räumliche Sphärenwanderung, Bewusstseinsprojektion und Optik nicht gleichsetzen; Kern 011 fehlt in Lehr-/Cast-Anbindung.",
+      "dependentCoreIds": [
+        "011"
+      ],
+      "approval": "REVIEW_ONLY_NO_NEW_ASPECT_OR_RELATION"
+    },
+    {
+      "name": "Verankerung",
+      "nativeBundleFields": [
+        "control",
+        "ward",
+        "signal"
+      ],
+      "nativeMarkers": [
+        "spellcraftNullCast",
+        "spellcraftWardObject",
+        "spellcraftSignalStations"
+      ],
+      "testMarkers": [
+        "Nullzone rank IV: radius 2, stationary option; a stasis inside ends",
+        "Frühwarnsystem: normal movement is silent, magical movement and newly created magic are sampled only once"
+      ],
+      "observedMechanism": "Ortsfeste Nullzone ist bereits ein konkreter, begrenzter Fall. Wächterrune bindet ein tatsächlich vorhandenes Objekt; Signalzauber nutzen geprüfte Stationen.",
+      "limits": "Keine allgemeine Verankerungsfähigkeit: Siegel-/Raumfamilien 009 und 011 noch abwarten; keine neuen Aspektbeziehungen ohne Abnahme.",
+      "dependentCoreIds": [
+        "009",
+        "011"
+      ],
+      "approval": "REVIEW_ONLY_NO_NEW_ASPECT_OR_RELATION"
+    }
+  ],
+  "independentReviewExamples": [
+    {
+      "ids": [
+        "pair:004:heiligeslicht",
+        "pair:heiligeslicht:natur_heilung"
+      ],
+      "existingModule": "treatment_engine",
+      "note": "Rituale und Fluchentfernung sind nicht nur Kampf-Casts."
+    },
+    {
+      "ids": [
+        "pair:arkanschild:runenwall"
+      ],
+      "existingModule": "cast_engine",
+      "note": "Arkane Barriere; native Positions-/Lebenszyklusprüfung."
+    },
+    {
+      "ids": [
+        "pair:schwerefeld:umlenkfeld"
+      ],
+      "existingModule": "gravity_engine",
+      "note": "Gravitationsfeld; bestehendes Raster und physische Regeln."
+    },
+    {
+      "ids": [
+        "pair:hexblitz:kraftzug"
+      ],
+      "existingModule": "magnetism_engine",
+      "note": "Polaritätsfeld; bestätigte Entwaffnungs-/Wurfregeln nicht neu definieren."
+    },
+    {
+      "ids": [
+        "pair:heiligeslicht:umlenkfeld"
+      ],
+      "existingModule": "optical_cast",
+      "note": "Lichtlenkung; vorhandene Optik-Engine und VFX."
+    },
+    {
+      "ids": [
+        "pair:019:lebensband",
+        "pair:006:012"
+      ],
+      "existingModule": "vitality_engine / strengthening_engine",
+      "note": "Gemeinschaft des Lebens und Titanenhand sind offene Abhängigkeiten aus älteren Familien; aktuelle native Hostmöglichkeiten neu prüfen."
+    },
+    {
+      "ids": [
+        "pair:ERK-02:jaegermal",
+        "pair:ERK-02:ERK-03",
+        "pair:008:ERK-03"
+      ],
+      "existingModule": "signal_fusion_engine",
+      "note": "Einige Erkenntnisfusionen benötigen keinen neuen Grundkern, sind aber nicht im aktuellen Kampfquote-Bundle; Welt-/Signalwirkung separat."
+    }
+  ],
+  "notQuotedIds": [
+    "pair:004:heiligeslicht",
+    "pair:011:schwebefeld",
+    "pair:arkanschild:runenwall",
+    "pair:heiligeslicht:natur_heilung",
+    "pair:schwerefeld:umlenkfeld",
+    "pair:hexblitz:kraftzug",
+    "pair:heiligeslicht:umlenkfeld",
+    "pair:G-034:arkanschild",
+    "pair:ERK-02:G-034",
+    "pair:015:G-034",
+    "pair:G-034:kraftstoss",
+    "pair:ERK-02:jaegermal",
+    "pair:ERK-02:ERK-03",
+    "pair:ERK-03:jaegermal",
+    "pair:008:ERK-03",
+    "pair:011:ERK-03",
+    "pair:ERK-01:ERK-03",
+    "pair:009:ERK-03",
+    "pair:009:heiligeslicht",
+    "pair:012:018:ALT-029",
+    "pair:015:ERK-01:ALT-036",
+    "pair:015:ERK-01:ALT-066",
+    "pair:016:hexblitz:ALT-043",
+    "pair:016:hexblitz:ALT-047",
+    "pair:004:ERK-01:ALT-071",
+    "pair:019:natur_heilung",
+    "pair:019:verwirrung",
+    "pair:feuerball:leichenexplosion",
+    "pair:giftklinge:leichenexplosion",
+    "pair:009:todesgriff",
+    "pair:016:funke",
+    "pair:016:steinhaut",
+    "pair:016:natur_heilung",
+    "pair:006:016",
+    "pair:009:016",
+    "pair:004:019",
+    "pair:arkanschild:segensklinge",
+    "pair:002:009",
+    "pair:009:trugbild",
+    "pair:009:zeitriss",
+    "pair:004:009",
+    "pair:009:ERK-02",
+    "pair:011:trugbild",
+    "pair:011:tiergeist",
+    "pair:009:011",
+    "pair:002:011",
+    "pair:011:zeitriss",
+    "pair:006:012",
+    "pair:015:funke",
+    "pair:015:frostsplitter",
+    "pair:015:hexblitz",
+    "pair:015:giftklinge",
+    "pair:015:leerenblick",
+    "pair:004:015",
+    "pair:009:015",
+    "pair:015:zeitriss",
+    "pair:016:arkanschild",
+    "pair:016:zeitschleife",
+    "pair:019:lebensband"
+  ]
+}

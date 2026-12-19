@@ -27,7 +27,7 @@ const first=d=>design.tasks.find(t=>t.disciplineId===d);
 
 function setup(){
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
- const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','SUBJ','saveOriginal:save','flush','loadSave','spellcraftStudyMentorHere','vcWorkshopHere'],{storage});
+ const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','spellcraftNativeNexusPorts','SUBJ','saveOriginal:save','flush','loadSave','spellcraftStudyMentorHere','vcWorkshopHere'],{storage});
  g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;
  const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
  s.hero.mana=40;Object.assign(s.hero.mats,{staub:9,erz:9,teile:9,ess_feuer:9,ess_frost:9,ess_blitz:9,tinte:9});
@@ -36,7 +36,7 @@ function setup(){
  return {g,s,api};
 }
 const order=(s,row,requestId)=>({requestId,expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,discoveryId:row.discoveryId,planId:row.planId,assignmentId:row.assignmentId});
-const solve=(s,attemptId,taskId)=>modelFor(taskId).solve(modelFor(taskId).generate(taskId,s.spellcraft.workshop.attempts[attemptId].seed,false))[0];
+const solve=(s,attemptId,taskId)=>{const a=s.spellcraft.workshop.attempts[attemptId],m=modelFor(taskId);return m.solve(m.generate(taskId,a.seed,false,a.structured?.modelRevision))[0];};
 
 test('entry and listing: Corvin offers the first lesson of exactly the disciplines where he teaches it',()=>{
  const {g,s,api}=setup();
@@ -97,3 +97,109 @@ test('paid practical study lesson: decision 54 reservation, failure loss, renewe
  s.hero.mana=Math.max(s.hero.mana,q.recipe.mana);
  const b2=await api.openResearch(order(s,again,'p-open-2'));A.notEqual(b2.attemptId,a.attemptId);A.equal(s.discovery,undefined);
 });
+
+// Parameterized native qualification for the exact explicit approved catalogue.
+// Ordinary review entries never receive a fabricated native grant or lesson award.
+const nxApproved=require(arc+'/host/nexus-approved-catalog.cjs'),nxModel=require(arc+'/nexus2/model'),nxPlacement=require(arc+'/nexus2/placement');
+const nativeReport=[];
+const progress=require(arc+'/NEXUS_PROFILE_PROGRESS.json'),dynamicsReview=require(arc+'/NEXUS_MECHANICA_DYNAMICS_REVIEW.json');
+const candidateProfiles=dynamicsReview.modelQualifiedProfiles.filter(id=>!nxApproved.profiles.some(p=>p.id===id)).map(id=>{
+ const row=progress.profiles.find(r=>r.id===id);
+ A.ok(row?.allTasksQualified&&row.semantic==='FAMILY_PROPOSALS_READY_FOR_REVIEW',id);
+ return {id,kind:row.kind,revision:'mechanica-20261219-v1',lessons:row.lessons,specs:row.tasks.map(t=>t.proposal.spec),qualificationOnly:true};
+});
+// Test-only module boundary: use an isolated candidate catalogue to exercise
+// the exact native host. Neither the published runtime nor approved data
+// accepts a caller's injected catalogue; approval still follows native CI.
+function candidateHost(profile){
+ const approvedPath=require.resolve(arc+'/host/nexus-approved-catalog.cjs'),nativePath=require.resolve('./native-nexus-host');
+ const approvedModule=require.cache[approvedPath],saved=approvedModule.exports,previous=require.cache[nativePath];
+ try{
+  approvedModule.exports=Object.freeze({profiles:[profile],puzzle:(id,revision,index,seed)=>{
+   A.equal(id,profile.id);A.equal(revision,profile.revision);
+   return require(arc+'/host/nexus-profile-puzzle.cjs').instantiate(profile.specs[index],seed);
+  }});
+  delete require.cache[nativePath];return require(nativePath).createNativeNexusHost;
+ }finally{approvedModule.exports=saved;delete require.cache[nativePath];if(previous)require.cache[nativePath]=previous;}
+}
+for(const profile of [...nxApproved.profiles,...candidateProfiles])for(const seed of [0,7,23])test('Nexus '+profile.id+' seed '+seed+': native learning, materials, resume, single reward',async()=>{
+ const target=profile.id,report={id:target,revision:profile.revision,seed,status:'FAILED',...(profile.qualificationOnly?{qualificationOnly:true}:{})};nativeReport.push(report);
+ try{
+ const {g,s,api}=setup();g.U().screen='game';g.U().view='story';
+ // Known peers are only fixture inputs to the actual random eligibility pool.
+ s.hero.cores=s.hero.cores.filter(k=>k!==target);s.spells=s.spells.filter(k=>k.core!==target);
+ for(const peer of nxApproved.profiles)if(peer.id!==target&&peer.kind==='core'&&!s.hero.cores.includes(peer.id))s.hero.cores.push(peer.id);
+ Object.assign(s.hero.mats,{staub:100,ess_feuer:20,ess_frost:20,ess_bindung:20,tinte:20,arkankristall:20});s.hero.mana=40;
+ // All actual existing mentors are present for qualification fixtures; the
+ // real workshop still validates mentor, prerequisites, costs and answers.
+ s.present=['bann','geist','elementar','natur','verboten'].map(k=>g.SUBJ[k][1]);
+ const createNativeNexusHost=profile.qualificationOnly?candidateHost(profile):require('./native-nexus-host').createNativeNexusHost;
+ const ports=g.spellcraftNativeNexusPorts();let count=0;
+ const kraft=ports.game.nexusKraftProfile?.(target)===true,personal=target==='005';
+ if(kraft){
+  // Guild and earlier native cores are not handed to the test by the Nexus.
+  s.rep.Schattenhand=0;A.equal(ports.game.nexusKraftEligible(target),false);
+  s.rep.Schattenhand=40;
+  const sequence=ports.game.KRAFTSCHULE[2].cores,earlier=sequence.slice(0,sequence.indexOf(target));
+  s.hero.cores=s.hero.cores.filter(k=>!sequence.includes(k));
+  if(earlier.length)A.equal(ports.game.nexusKraftEligible(target),false);
+  s.hero.cores.push(...earlier);
+  if(target==='implosion'){s.hero.level=5;A.equal(ports.game.nexusKraftEligible(target),false);s.hero.level=6;}
+  A.equal(ports.game.nexusKraftEligible(target),true);
+  s.present.push(ports.game.KRAFTSCHULE[1]);
+ }
+ if(personal){
+  A.equal(ports.game.nexusPersonalEligible(target),false);
+  if(!s.hero.cores.includes('verwirrung'))s.hero.cores.push('verwirrung');
+  s.hero.coreXp??={};s.hero.coreXp.verwirrung=74;A.equal(ports.game.nexusPersonalEligible(target),false);
+  s.hero.coreXp.verwirrung=75;A.equal(ports.game.nexusPersonalEligible(target),true);
+ }
+ const host=()=>createNativeNexusHost({enabled:true,game:{...ports.game,save:g.saveOriginal},openIsolated:ports.openIsolated,randomInt:max=>max===0x100000000?seed:0,newId:()=>('nexus-study-'+(++count))});
+ let nexus=host();const q=(extra={})=>({requestId:'nexus-study-request-'+(++count),expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,orderId:s.spellcraft?.nexus?.order?.id,...extra});
+ A.equal(nexus.draw(q()).order.target,target);A.throws(()=>nexus.draw(q()),/NEXUS_DAILY_GATE/);
+ for(let i=0;i<profile.specs.length;i++){
+  const o=s.spellcraft.nexus.order,spec=profile.qualificationOnly?require(arc+'/host/nexus-profile-puzzle.cjs').instantiate(profile.specs[i],seed):nxApproved.puzzle(target,o.target.revision,i,o.tasks[i].seed);A.equal(o.tasks[i].seed,seed);
+  A.equal(nexus.check(q({taskIndex:i})).status,'incorrect');
+  const solution=nxModel.solve(spec).solutions[0];let checkedResume=false;
+  for(const [key,aspect] of Object.entries(solution)){
+   const state=s.spellcraft.nexus.order.tasks[i];if(state.answer[key]===aspect)continue;
+   const cost=nxPlacement.quote(spec.tier,state.extraPaid),before=structuredClone(s.hero.mats),change={kind:'place',key,aspect};
+   A.equal(nexus.placement(q({taskIndex:i,change})).status,'ok');for(const [k,n] of Object.entries(cost))A.equal(s.hero.mats[k],before[k]-n);
+   const paid=structuredClone(s.hero.mats);A.equal(nexus.placement(q({taskIndex:i,change})).status,'unchanged');A.deepEqual(s.hero.mats,paid);
+   if(!checkedResume){await g.flush();const saved=JSON.parse(await g.loadSave(3));A.deepEqual(saved.spellcraft.nexus,s.spellcraft.nexus);A.deepEqual(saved.hero.mats,paid);nexus=host();A.deepEqual(nexus.read().puzzle.answer,saved.spellcraft.nexus.order.tasks[i].answer);checkedResume=true;}
+  }
+  A.equal(nexus.check(q({taskIndex:i})).status,'correct');A.throws(()=>nexus.check(q({taskIndex:i})),/NEXUS_/);
+ }
+ A.equal(nexus.read().order.stage,'development');A.equal(nexus.read().canComplete,false);A.throws(()=>nexus.development(q()),/NEXUS_NATIVE_REQUIREMENTS/);
+ // The canonical native study order remains the authority, not a hardcoded
+ // THE-001..010 loop. Follow only the needed prefixes through their maxima.
+ const required=new Map();for(const id of profile.lessons){const [prefix,num]=id.split('-');required.set(prefix,Math.max(required.get(prefix)??0,Number(num)));}
+ for(const [prefix,max] of required)for(let i=1;i<=max;i++){
+  const taskId=prefix+'-'+String(i).padStart(3,'0'),row=api.listResearch().rows.find(r=>r.taskId===taskId);
+  A.ok(row,'actual next native lesson '+taskId);
+  if(row.kind==='practical'){
+   const recipe=rules.practicalRequirement(taskId).recipe;
+   for(const [k,n] of Object.entries(recipe.materials))A.ok((s.hero.mats[k]??0)>=n,'real fixture material '+k);
+   A.ok(s.hero.mana>=recipe.mana,'real fixture mana '+taskId);
+  }
+  const a=await api.openResearch(order(s,row,'nx-open-'+taskId));
+  const result=await api.completeResearch({requestId:'nx-done-'+taskId,attemptId:a.attemptId,expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,answer:solve(s,a.attemptId,taskId)});
+  A.equal(result.success,true,taskId);
+ }
+ if(kraft){
+  A.equal(nexus.read().canComplete,false);A.throws(()=>nexus.development(q()),/NEXUS_NATIVE_KRAFT_REQUIREMENTS/);
+  s.loc='gosse';s.scene={loc:s.loc,ort:'Hängende Werkstatt'};s.present=[ports.game.KRAFTSCHULE[1]];s.min=1200;
+  s.hero.cu=ports.game.nexusKraftPrice-1;A.equal(nexus.read(false).canComplete,false);A.throws(()=>nexus.development(q()),/NEXUS_NATIVE_KRAFT_REQUIREMENTS/);
+  s.hero.cu=1000;s.flags.kraftL=1;A.equal(nexus.read(false).canComplete,false);A.throws(()=>nexus.development(q()),/NEXUS_NATIVE_KRAFT_REQUIREMENTS/);delete s.flags.kraftL;
+ }
+ A.equal(nexus.read(false).canComplete,true);const before=s.spells.length,coins=s.hero.cu,clock=s.day*1440+s.min,priorStudy=s.study?.kraft;
+ A.equal(nexus.development(q()).order.reason,'developed');
+ const countKnown=save=>personal?Object.values(save.spellcraft?.personal??{}).filter(x=>x.effectId===target&&x.source==='lesson'&&x.rank===1).length:save.hero.cores.filter(k=>k===target).length;
+ A.equal(countKnown(s),1);A.equal(s.spells.length,before);
+ if(kraft){A.equal(s.hero.cu,coins-ports.game.nexusKraftPrice);A.equal(s.day*1440+s.min,clock+120);A.equal(s.flags.kraftL,1);A.equal(s.study?.kraft,priorStudy);}
+ const rewarded=structuredClone(s.hero),savedSpellcraft=structuredClone(s.spellcraft);A.throws(()=>nexus.development(q()));A.deepEqual(s.hero,rewarded);A.deepEqual(s.spellcraft,savedSpellcraft);
+ await g.flush();const saved=JSON.parse(await g.loadSave(3));A.equal(countKnown(saved),1);A.deepEqual(saved.spellcraft.nexus,s.spellcraft.nexus);
+ report.status='PASS';report.checks=['native-eligibility','native-paid-placement','duplicate-placement','save-roundtrip','host-resume','native-lesson-chain','premature-grant-rejected','duplicate-reward-rejected','native-final-save',...(kraft?['guild-school-level-gates','wispel-night-cost-time-daily']:personal?['native-mastery-gate','personal-lesson-record']:[])];
+ }catch(e){report.error=String(e.message).slice(0,200);throw e;}
+});
+test.after(()=>{if(process.env.NEXUS_NATIVE_REPORT){fs.writeFileSync(process.env.NEXUS_NATIVE_REPORT,JSON.stringify({commit:process.env.NEXUS_TEST_COMMIT??null,results:nativeReport},null,2)+'\n');}console.log('Native Nexus: '+nativeReport.filter(r=>r.status==='PASS').length+'/'+nativeReport.length+' approved and isolated qualification seed scenarios passed');});

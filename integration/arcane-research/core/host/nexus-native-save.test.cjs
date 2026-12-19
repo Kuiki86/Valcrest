@@ -1,0 +1,101 @@
+'use strict';
+// Real native game, existing tx/ledger/save and isolated grant/material ports.
+// No fake wallet or second save; only RNG and generated request IDs are fixed.
+const test=require('node:test'),A=require('node:assert/strict'),path=require('node:path');
+const root=path.resolve(__dirname,'../../../..');
+const {createNativeNexusHost}=require('../../../spellcraft/ports/native-nexus-host');
+const Model=require('../nexus2/model'),Approved=require('./nexus-approved-catalog.cjs');
+function setup({roll=50,random=()=>0,known=[]}={}){
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
+ globalThis.ValcrestSpellcraftNativePrimitives=require(path.join(root,'data/spellcraft-native-primitives.js'));
+ const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeNexusPorts','saveOriginal:save','flush','loadSave','SUBJ','coreXP'],{storage});
+ g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;g.U().screen='game';g.U().view='story';
+ const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
+ s.hero.cores=[...known];s.hero.coreXp={};s.spells=[];Object.assign(s.hero.mats,{staub:30,ess_bindung:10,tinte:10,arkankristall:10});
+ const p=g.spellcraftNativeNexusPorts();let calls=0,next=0;
+ const host=()=>createNativeNexusHost({enabled:true,game:{...p.game,save:g.saveOriginal},openIsolated:p.openIsolated,randomInt:max=>calls++===0?roll:random(max),newId:()=>('nexus-order-'+(++next))});
+ return {g,s,api:host(),host};
+}
+let sequence=0;
+const request=(s,view,extra={})=>({requestId:'nexus-test-'+(++sequence),expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,orderId:view?.order?.id,...extra});
+function place(api,s,k,v){const view=api.read();return api.placement(request(s,view,{taskIndex:view.puzzle.index,change:{kind:'place',key:k,aspect:v}}));}
+function solve(api,s){
+ const v=api.read(),o=s.spellcraft.nexus.order,i=v.puzzle.index,t=o.tasks[i];
+ const p=o.target?Approved.puzzle(o.target.id,o.target.revision,i,t.seed):Model.generate(t.type,t.tier,t.seed);
+ const a=Model.solve(p).solutions[0];
+ for(const [k,v] of Object.entries(a))if(t.answer[k]!==v)A.equal(place(api,s,k,v).status,'ok');
+ return api.check(request(s,api.read(),{taskIndex:i,answer:{fake:true}}));
+}
+test('real save: empty fusion pool -> exactly three puzzles, native material losses, no double reward, persisted day',async()=>{
+ const {g,s,api,host}=setup(),v=api.draw(request(s));A.equal(v.order.category,'fusion');A.equal(v.puzzle.count,3);
+ A.throws(()=>api.draw(request(s)),/NEXUS_DAILY_GATE/);
+ const first=v.puzzle,correct=Model.solve(Model.generate(first.board.type,first.board.tier,first.board.seed)).solutions[0],k=Object.keys(correct)[0];
+ A.equal(api.check(request(s,v,{taskIndex:0,answer:correct})).status,'incorrect');
+ const dust=s.hero.mats.staub;A.equal(place(api,s,k,correct[k]).status,'ok');A.equal(s.hero.mats.staub,dust-1);
+ A.equal(place(api,s,k,correct[k]).status,'unchanged');A.equal(s.hero.mats.staub,dust-1);
+ A.equal(api.placement(request(s,api.read(),{taskIndex:0,change:{kind:'undo'}})).status,'ok');A.equal(s.hero.mats.staub,dust-1);
+ A.equal(host().read().puzzle.count,3);A.equal(s.spellcraft.nexus.order.tasks[0].extraPaid,true);
+ const xp=s.hero.xp,lv=s.hero.level;for(let i=0;i<3;i++)A.equal(solve(api,s).status,'correct');
+ A.equal(api.read().order.reward.characterXpBase,50);A.ok(s.hero.xp>xp||s.hero.level>lv);
+ A.throws(()=>api.check(request(s,api.read(),{taskIndex:2})));A.throws(()=>api.draw(request(s)),/NEXUS_DAILY_GATE/);
+ await g.flush();const saved=JSON.parse(await g.loadSave(3));A.equal(saved.spellcraft.nexus.order.reason,'fallback');A.deepEqual(saved.hero.mats,s.hero.mats);
+});
+test('tier III first placement is charged atomically; insufficient material, invalid placement, reset and abort never refund',()=>{
+ const {s,api}=setup({random:max=>max===3?2:0});let v=api.draw(request(s));A.equal(v.puzzle.board.tier,3);
+ const a=Model.solve(Model.generate(0,3,0)).solutions[0],k=Object.keys(a)[0],dust=s.hero.mats.staub;
+ s.hero.mats.ess_bindung=0;A.equal(place(api,s,k,a[k]).status,'insufficient');A.equal(s.hero.mats.staub,dust);
+ s.hero.mats.ess_bindung=1;A.equal(place(api,s,k,a[k]).status,'ok');A.equal(s.hero.mats.ess_bindung,0);A.equal(s.hero.mats.staub,dust-1);
+ A.equal(api.placement(request(s,api.read(),{taskIndex:0,change:{kind:'reset'}})).status,'ok');
+ A.equal(place(api,s,k,a[k]).status,'ok');A.equal(s.hero.mats.staub,dust-2);
+ s.day++;A.equal(api.read().drawStatus,'previous-order-open');api.abort(request(s,api.read()));A.equal(api.read().drawStatus,'not-a-later-day');A.equal(s.hero.mats.ess_bindung,0);s.day++;A.equal(api.read().drawStatus,'available');
+});
+test('native mastery gain caps at 150 and does not change cast uses; empty mastery pool is fallback',()=>{
+ const {s,g,api}=setup({roll:70,known:['funke']});s.hero.coreXp.funke=149;
+ const v=api.draw(request(s));A.equal(v.order.reward.coreXp,1);A.equal(g.coreXP('funke'),150);A.equal(s.spells.length,0);A.equal(v.order.stage,'closed');
+ const empty=setup({roll:70});A.equal(empty.api.draw(request(empty.s)).puzzle.count,3);
+});
+test('Funke has native unknown-core gate, saved approved tasks, and cannot be granted without actual lesson evidence',()=>{
+ const {s,api}=setup({roll:0}),v=api.draw(request(s));A.equal(v.order.target,'funke');A.equal(v.puzzle.count,3);
+ for(let i=0;i<3;i++)A.equal(solve(api,s).status,'correct');A.equal(api.read().order.stage,'development');A.deepEqual(api.read().lessons,['THE-001','THE-010']);
+ A.throws(()=>api.development(request(s,api.read())),/NEXUS_NATIVE_REQUIREMENTS/);A.ok(!s.hero.cores.includes('funke'));
+ const frost=setup({roll:0,known:['funke']});A.equal(frost.api.draw(request(frost.s)).order.target,'frostsplitter');
+ for(let i=0;i<3;i++)A.equal(solve(frost.api,frost.s).status,'correct');A.deepEqual(frost.api.read().lessons,['THE-001','THE-002','THE-010']);A.throws(()=>frost.api.development(request(frost.s,frost.api.read())),/NEXUS_NATIVE_REQUIREMENTS/);
+ const known=setup({roll:0,known:['funke','frostsplitter']});A.equal(known.api.draw(request(known.s)).order.target,null);
+});
+test('ten percent: decline no reward, voluntary research reserves a real identity and requires local evidence',()=>{
+ const {s,api}=setup({roll:95}),v=api.draw(request(s));A.equal(v.order.category,'no-result');const xp=s.hero.xp;
+ api.decline(request(s,v));A.equal(s.hero.xp,xp);A.equal(api.read().order.reason,'declined');
+ const p=setup({roll:95}),a=p.api.draw(request(p.s)),r=p.api.beginDiscovery(request(p.s,a));A.equal(r.view.order.stage,'discovery');A.ok(r.view.discovery.id);
+ A.throws(()=>p.api.finishDiscovery(request(p.s,r.view)),/NEXUS_DISCOVERY_RESEARCH/);p.api.abort(request(p.s,r.view));A.equal(p.api.read().order.reason,'aborted');A.equal(p.s.discovery,undefined);
+});
+test('real scene, slot, revision and daily gate reject unauthorized access',()=>{
+ const {s,g,api}=setup();s.scene.ort='Marktplatz';A.throws(()=>api.draw(request(s)),/NEXUS_NATIVE_CONTEXT/);
+ s.scene.ort='Zauberwerkstatt';const q=request(s);q.expectedSaveRevision--;A.throws(()=>api.draw(q),/NEXUS_STALE/);
+ g.U().slot=2;A.throws(()=>api.draw(request(s)),/NEXUS_NATIVE_CONTEXT/);
+});
+test('public Spellcraft native grant: 005 requires actual Verwirrung III, creates a native personal lesson, rejects duplicate and secret grant',()=>{
+ const {s,g}=setup({known:['verwirrung']});const p=g.spellcraftNativeNexusPorts();
+ A.equal(p.game.nexusCoreEligible('005'),false);A.equal(p.game.nexusPersonalEligible('005'),false);
+ s.hero.coreXp.verwirrung=74;A.equal(p.game.nexusPersonalEligible('005'),false);
+ s.hero.coreXp.verwirrung=75;A.equal(p.game.nexusPersonalEligible('005'),true);
+ const before=structuredClone(s),draft=p.openIsolated(before);
+ A.equal(draft.nexusLearnPersonalCore('005'),true);
+ A.deepEqual(draft.S().spellcraft.personal['lesson-005'],{schemaVersion:1,source:'lesson',experimental:false,effectId:'005',name:'Ätherischer Impuls',family:'impulse',rank:1});
+ A.deepEqual(s,before);A.deepEqual(draft.S().hero.cores,s.hero.cores);
+ A.throws(()=>draft.nexusLearnPersonalCore('005'),/NEXUS_NATIVE_PERSONAL_REQUIREMENTS/);
+ A.throws(()=>draft.nexusLearnPersonalCore('006'),/NEXUS_NATIVE_PERSONAL_REQUIREMENTS/);
+ A.equal(Approved.profiles.some(x=>x.id==='005'),false,'no premature draw activation');
+});
+test('Kraftwerkwirken native gates: guild, order, minimum level, Wispel night cost/daily and isolated change',()=>{
+ const {s,g}=setup(),p=g.spellcraftNativeNexusPorts();
+ s.rep.Schattenhand=0;A.equal(p.game.nexusKraftEligible('kraftstoss'),false);
+ s.rep.Schattenhand=40;A.equal(p.game.nexusKraftEligible('kraftstoss'),true);A.equal(p.game.nexusKraftEligible('kraftzug'),false);
+ s.hero.cores=[...p.game.KRAFTSCHULE[2].cores.slice(0,-1)];s.hero.level=5;A.equal(p.game.nexusKraftEligible('implosion'),false);
+ s.hero.level=6;A.equal(p.game.nexusKraftEligible('implosion'),true);A.equal(p.game.nexusKraftCanComplete('implosion'),false);
+ s.loc='gosse';s.scene={loc:s.loc,ort:'Hängende Werkstatt'};s.min=1200;s.hero.cu=249;A.equal(p.game.nexusKraftCanComplete('implosion'),false);
+ s.hero.cu=250;s.flags.kraftL=1;A.equal(p.game.nexusKraftCanComplete('implosion'),false);delete s.flags.kraftL;
+ A.equal(p.game.nexusKraftCanComplete('implosion'),true);
+ const before=structuredClone(s),draft=p.openIsolated(before);A.equal(draft.nexusLearnKraftCore('implosion'),true);
+ A.equal(draft.S().hero.cu,0);A.equal(draft.S().flags.kraftL,1);A.ok(draft.S().hero.cores.includes('implosion'));A.deepEqual(s,before);
+ A.throws(()=>draft.nexusLearnKraftCore('implosion'),/NEXUS_NATIVE_KRAFT_REQUIREMENTS/);
+});

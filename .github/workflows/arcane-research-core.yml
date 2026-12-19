@@ -36,10 +36,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Verify approved model source unchanged
+      - name: Verify pinned original models and exact approved extensions
         run: |
           git fetch --no-tags origin 8187d369fb033b9bbe06f6e5c77f4600357364e5
-          git diff --exit-code 8187d369fb033b9bbe06f6e5c77f4600357364e5 HEAD -- integration/arcane-research/core/arcana integration/arcane-research/core/mechanica integration/arcane-research/core/labs integration/arcane-research/core/scene-data integration/arcane-research/core/core-reference.js integration/arcane-research/core/curriculum.js
+          node -e "require('./integration/spellcraft/ports/arcane-source-pin.cjs').assertApprovedSource(process.cwd(),'8187d369fb033b9bbe06f6e5c77f4600357364e5')"
       - run: node --test integration/arcane-research/core/host/spellcraft-real.contract.cjs integration/arcane-research/core/host/native-practical.contract.cjs
         env:
           SPELLCRAFT_PORTS: ${{ github.workspace }}/spellcraft-reference/integration/spellcraft/ports
@@ -73,22 +73,11 @@ jobs:
           git merge --no-ff --no-edit "$MAIN_SHA"
           git merge --no-ff --no-edit "$DISCOVERY_SHA"
           git merge --no-ff --no-edit "$ARCANE_RESEARCH_SHA"
-          # The approved recipe identity remains pinned. Compare every script
-          # loaded by the current laboratory against the approved source.
-          # Preserve the approved models and all other laboratory entry markup.
-          # Only the explicitly revised Nexus controls, UI stylesheet and presenter
-          # (and the confirmed cost planner) may differ. The current UI is exercised
-          # independently below; the pinned native-model contracts remain intact.
-          node <<'NODE'
-          const cp=require('node:child_process'),base='integration/arcane-research/core/';
-          const read=(ref,file)=>cp.execFileSync('git',['show',ref+':'+base+file],{encoding:'utf8'});
-          const old=read(process.env.ARCANE_RESEARCH_SHA,'index.html'),current=read(process.env.RESEARCH_HEAD,'index.html');
-          const strip=html=>html.replace(/<style id="n2-gesture-style">[\s\S]*?<\/style>/,'').replace(/<section id="nexus2">[\s\S]*?<\/section>/,'<section id="nexus2"></section>').replace('<script src="nexus2/placement.js"></script>','');
-          if(strip(old)!==strip(current))throw Error('Non-Nexus entry markup changed');
-          const paths=Array.from(old.matchAll(/<script src="([^"]+)"/g),m=>m[1]).filter(x=>x!=='nexus2/presenter.js').map(x=>base+x);
-          cp.execFileSync('git',['diff','--exit-code',process.env.ARCANE_RESEARCH_SHA,process.env.RESEARCH_HEAD,'--',...paths],{stdio:'inherit'});
-          console.log('Verified '+paths.length+' approved non-presenter scripts plus non-Nexus entry markup');
-          NODE
+          # Use the same exact, source-bound allowlist against the current
+          # research Git tree. The disposable historical native host remains
+          # unchanged for its original integration contracts.
+          git show "$RESEARCH_HEAD:integration/spellcraft/ports/arcane-source-pin.cjs" > "$RUNNER_TEMP/research-source-pin.cjs"
+          node -e 'require(process.env.RUNNER_TEMP+"/research-source-pin.cjs").assertApprovedTree(process.cwd(),process.env.ARCANE_RESEARCH_SHA,process.env.RESEARCH_HEAD)'
       - name: Install Chromium and WebKit
         run: |
           python3 -m venv "$RUNNER_TEMP/research-venv"
@@ -118,7 +107,7 @@ jobs:
         run: |
           set -euo pipefail
           target="$RUNNER_TEMP/research-site/integration/arcane-research/core"
-          for path in index.html nexus2/presenter.js nexus2/placement.js browser_nexus_gestures.py; do
+          for path in index.html nexus2/presenter.js nexus2/placement.js nexus2/catalog.js nexus2/model.js nexus2/assets.js browser_nexus_gestures.py presenter.js mechanica/dynamics.js mechanica/model.js mechanica/presenter.js mechanica/lessons.js mechanica/lectures.js; do
             git show "$RESEARCH_HEAD:integration/arcane-research/core/$path" > "$target/$path"
           done
           python "$target/browser_nexus_gestures.py" "$target"
