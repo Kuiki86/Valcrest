@@ -667,6 +667,8 @@ test('Beschwörungen: conditions combine (lightning on wet, earth on frozen, fir
 // Family 15, official 002: exercise the native movement and interaction host.
 function wardSetup(rank=1){
  const g=h.load(names),c=h.combat(g),s=g.S(),hero=g.H(),E=g.window.ValcrestEnvironment;
+ // The shared host defaults to planning simulation; these tests exercise real events.
+ g.U().sim=false;g.U().busy=false;g.U().play=false;
  s.scene={...s.scene,ort:'Übungsarena'};s.spellcraft={revision:0,personal:{'lesson-002':{schemaVersion:1,source:'lesson',experimental:false,effectId:'002',name:'Wächterrune',family:'ward',rank}}};
  hero.mana=90;hero.coreXp={};c.g.h=[1,3];c.g.cp=null;c.g.t={};delete c.g.z;
  for(const e of c.en){e.x=4;e.y=0;e.hp=e.max=300;e.sz=1;e.atk=-99;e.ranged=false;}
@@ -705,6 +707,7 @@ test('002 filter, suppression, movement footprint, reusable events, and destroye
  const {g,c,s,a,cast}=wardSetup(3);A.equal(cast(a.instanceId,'hostile'),true);
  const n=()=>s.spellcraft.wardAlarms?.length??0;
  g.spellcraftWardMove(c,'friendly',[1,3],[1,2]);A.equal(n(),0);
+ g.U().sim=true;g.spellcraftWardMove(c,'hostile',[2,2],[1,2]);A.equal(n(),0,'planning simulation cannot alarm');g.U().sim=false;
  g.spellcraftWardMove(c,'hostile',[2,2],[1,2]);A.equal(n(),1);
  g.spellcraftWardMove(c,'hostile',[1,2],[1,2]);A.equal(n(),1);
  g.spellcraftWardMove(c,'hostile',[2,2],[1,2]);A.equal(n(),2,'reusable');
