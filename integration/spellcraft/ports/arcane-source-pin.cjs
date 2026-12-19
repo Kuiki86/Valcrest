@@ -11,6 +11,17 @@ const nexusUI=Object.freeze({
  'nexus2/presenter.js':'849c6a41f9dfdb8fcdfd6915a18d96ed26ba8d9fda700f0e465206f5e7e05020',
  'nexus2/placement.js':'25516b358fac915891a5d498b2b6da5aad954c4f279f6f4e7ab78b00c41c5014'
 });
+// Explicit owner-requested MEC-009 extension. Original files outside this
+// exact list remain byte checked against the historical source commit.
+const dynamicsUI=Object.freeze({
+  "mechanica/dynamics.js": "767566391a5edaf8ba05bf31baaee4c8de00a4ffaeda80e51f7edce05e04edc2",
+  "mechanica/model.js": "fb1dbe24920b33de0579570e9b3fc8bf9c74a12d0824881da7cdbfeadb565cb1",
+  "mechanica/presenter.js": "f17d5502e1af55748bfbaca72a69a79d0d7ffca0a451bc2d751595109eb14d8b",
+  "mechanica/lessons.js": "f6b32edb150680862703b05ca8e8d9041831342c8adcd9cec9db1a2d867347b3",
+  "mechanica/lectures.js": "6a757e34906785f071f0dd980724263e77706ed39f089a476f850447e49a36e1",
+  "presenter.js": "45f1de8347071b515a4280a68eb3eba1dafc11e02726ce00d7b2efe2d6b1a280"
+});
+const dynamicsHtml='b717aa5f088967e8d63405a8ad09a1b60c57572de318ac053a4a5c5dfd018be0';
 function scriptsOf(html){
  const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
  if(!scripts.length||scripts.some(s=>/^[a-z]+:|\.\./i.test(s)))throw Error('ARCANE_LAB_SCRIPTS');
@@ -32,13 +43,21 @@ function assertApprovedSource(root,sourceCommit){
  if(currentHtml===pinnedHtml){check(approvedPaths(root));return;}
  // Only the precise Nexus UI bytes reviewed in #267 and the #264 native host mount are accepted. Old lesson
  // paths and model code still use the original git pin, not the new UI pin.
- if(withoutNexusUI(currentHtml)!==withoutNexusUI(pinnedHtml))throw Error('ARCANE_NON_NEXUS_ENTRY_CHANGED');
- const expectedScripts=pinnedScripts.flatMap(s=>s==='nexus2/presenter.js'?['nexus2/placement.js',s]:[s]);
+ const dynamicsScript='<script src="mechanica/dynamics.js"></script>\n';
+ const extended=currentHtml.includes(dynamicsScript);
+ const normalized=extended?currentHtml.replace(dynamicsScript,''):currentHtml;
+ if(withoutNexusUI(normalized)!==withoutNexusUI(pinnedHtml))throw Error('ARCANE_NON_NEXUS_ENTRY_CHANGED');
+ const expectedScripts=pinnedScripts.flatMap(s=>s==='nexus2/presenter.js'?['nexus2/placement.js',s]:extended&&s==='mechanica/model.js'?['mechanica/dynamics.js',s]:[s]);
  if(JSON.stringify(scriptsOf(currentHtml))!==JSON.stringify(expectedScripts))throw Error('ARCANE_NEXUS_UI_SCRIPT_LIST');
  for(const [file,expected] of Object.entries(nexusUI)){
   const actual=createHash('sha256').update(fs.readFileSync(path.join(root,base,file))).digest('hex');
-  if(actual!==expected)throw Error('ARCANE_NEXUS_UI_PIN:'+file);
+  if(actual!==(extended&&file==='index.html'?dynamicsHtml:expected))throw Error('ARCANE_NEXUS_UI_PIN:'+file);
  }
- check([...models,...pinnedScripts.filter(s=>s!=='nexus2/presenter.js').map(s=>base+s)]);
+ const changed=extended?Object.entries(dynamicsUI):[];
+ for(const [file,expected] of changed){
+  const actual=createHash('sha256').update(fs.readFileSync(path.join(root,base,file))).digest('hex');
+  if(actual!==expected)throw Error('ARCANE_DYNAMICS_PIN:'+file);
+ }
+ check([...models,...pinnedScripts.filter(s=>s!=='nexus2/presenter.js').map(s=>base+s),...changed.map(([file])=>':(exclude)'+base+file)]);
 }
 module.exports={approvedPaths,assertApprovedSource};

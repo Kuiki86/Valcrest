@@ -36,7 +36,7 @@ function setup(){
  return {g,s,api};
 }
 const order=(s,row,requestId)=>({requestId,expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,discoveryId:row.discoveryId,planId:row.planId,assignmentId:row.assignmentId});
-const solve=(s,attemptId,taskId)=>modelFor(taskId).solve(modelFor(taskId).generate(taskId,s.spellcraft.workshop.attempts[attemptId].seed,false))[0];
+const solve=(s,attemptId,taskId)=>{const a=s.spellcraft.workshop.attempts[attemptId],m=modelFor(taskId);return m.solve(m.generate(taskId,a.seed,false,a.structured?.modelRevision))[0];};
 
 test('entry and listing: Corvin offers the first lesson of exactly the disciplines where he teaches it',()=>{
  const {g,s,api}=setup();

@@ -63,10 +63,10 @@ async function verifyDisciplineEntrances(page){
  // Complete the level-one free-study paths; ALC-004 is a paid practical
  // checkpoint and is intentionally deferred to a separate reservation test.
  const range=(mentor,prefix,start,end)=>Array.from({length:end-start+1},(_,i)=>[mentor,prefix+'-'+String(start+i).padStart(3,'0')]);
- const sequence=[...range('bann','ARC',2,4),...range('bann','MEC',1,3),
+ const sequence=[...range('bann','ARC',2,4),...range('bann','MEC',1,9),
   ...range('bann','MAT',1,3),...range('bann','ALC',1,3),...range('bann','THE',1,2),
   ...range('elementar','ELE',1,6),...range('geist','OPT',1,3),...range('natur','VIT',1,3)];
- A.equal(sequence.length,26);
+ A.equal(sequence.length,32);
  const expected=new Set(['ARC-001']);let lastMentor=null;
  const allAwards=()=>page.evaluate(()=>structuredClone(S.spellcraft?.workshop?.research?.awards??{}));
  for(const [mentor,id] of sequence){
@@ -90,11 +90,27 @@ async function verifyDisciplineEntrances(page){
   A.equal(launched.mana,before.mana);A.deepEqual(launched.mats,before.mats);
   const attempt=launched.attempts[0];
   if(attempt.trial==='arcane-structured-v1'){
-   const frame=page.frameLocator('#vc-native-research-workshop iframe');
+   let frame=page.frameLocator('#vc-native-research-workshop iframe');
    await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
-   const lab=page.frames().find(f=>f.url().includes('/integration/arcane-research/core/index.html'));
+   let lab=page.frames().find(f=>f.url().includes('/integration/arcane-research/core/index.html'));
    A.ok(lab);await lab.waitForFunction(id=>typeof p!=='undefined'&&p.taskId===id,id);
    A.equal(await lab.evaluate(()=>p.seed),attempt.seed);
+   if(id==='MEC-009'){
+    A.equal(attempt.structured.modelRevision,'mec009-dynamics-001');
+    A.equal(await frame.locator('[data-dynamics]').count(),4);A.equal(await frame.locator('[data-station]').count(),4);
+    // Initial controls are legal but wrong for every generated dataset.
+    A.equal(await lab.evaluate(()=>M.check(p,a).ok),false);
+    await frame.locator('#submit').click();
+    await frame.locator('#notice').filter({hasText:'Noch nicht richtig.'}).waitFor({timeout:30000});
+    await page.waitForFunction(()=>!saving&&!dirty);
+    const rejected=await nativeProgress(page,id);A.equal(rejected.award,null);A.equal(rejected.attempts[0].status,'open');
+    await page.reload();await resume(page);A.deepEqual(await nativeProgress(page,id),rejected);
+    const reopened=await open(page);await reopened.locator(selector).getByRole('button',{name:'Versuch fortsetzen',exact:true}).click();
+    frame=page.frameLocator('#vc-native-research-workshop iframe');await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
+    lab=page.frames().find(f=>f.url().includes('/integration/arcane-research/core/index.html'));A.ok(lab);
+    A.equal(await lab.evaluate(()=>p.seed),attempt.seed);A.equal(await lab.evaluate(()=>p.revision),attempt.structured.modelRevision);
+    A.deepEqual(await nativeProgress(page,id),rejected);
+   }
    const answer=await lab.evaluate(controls=>{const solution=M.solve(p)[0];return controls.flatMap(c=>c.kind==='sequence'?solution[c.key]:[solution[c.key]]).map(String)},attempt.structured.controls);
    A.equal(await frame.locator('#controls select').count(),answer.length,id+' original controls');
    for(let i=0;i<answer.length;i++)await frame.locator('#controls select').nth(i).selectOption(answer[i]);
@@ -138,10 +154,10 @@ async function verifyDisciplineEntrances(page){
   A.deepEqual(Object.keys(await allAwards()).sort(),[...expected].sort(),'one canonical award per solved task');
   console.log('PASS native discipline '+id+' / '+attempt.trial+' / '+done.award.xpHundredths/100+' research XP');
  }
- const awards=await allAwards();A.equal(Object.keys(awards).length,27);
+ const awards=await allAwards();A.equal(Object.keys(awards).length,33);
  await page.reload();await resume(page);
- A.deepEqual(await allAwards(),awards,'all 27 real completions survive reload');
- console.log('PASS all eight native discipline entrances + all three scalar trials, 27 completed tasks, no synthetic grants');
+ A.deepEqual(await allAwards(),awards,'all 33 real completions survive reload');
+ console.log('PASS all eight native discipline entrances + all three scalar trials, 33 completed tasks, no synthetic grants');
 }
 
 // P1c: actual first paid lesson; inventory fixture only, no research grants.

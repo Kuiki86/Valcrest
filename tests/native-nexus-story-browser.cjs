@@ -81,7 +81,7 @@ async function run(){
    await page.evaluate(()=>{window.__restoreNexusRng?.()});await forcedDraw(page,95);
    await page.locator(root).getByRole('button',{name:'Eigene Forschungsarbeit beginnen'}).click();const reserved=(await order(page)).discoveryId;A.ok(reserved);
    await page.locator(root).getByRole('button',{name:'Liber Inventorum öffnen'}).click();
-   const panel=page.locator('#vc-discovery-panel');await panel.waitFor();await panel.getByText('Neue Entdeckung',{exact:true}).click();
+   const panel=page.locator('#vc-discovery-panel');try{await panel.waitFor()}catch(e){console.error('Nexus Liber diagnostic',await page.evaluate(()=>({view:U.view,screen:U.screen,busy:U.busy,play:U.play,modal:$('#modal').classList.contains('on'),box:$('#mbox').innerText.slice(0,400),host:!!discoveryUiHost(),probe:!!spellcraftDiscoveryProbe,toast:$('#toast')?.innerText})));throw e}await panel.getByText('Neue Entdeckung',{exact:true}).click();
    await panel.getByLabel('Name',{exact:true}).fill('Nexus-Forschungsentwurf');await panel.getByLabel('Wirkungsidee').fill('Eine bekannte Zauberwirkung gezielt anders ausrichten und untersuchen.');
    await panel.getByRole('button',{name:'Entwurf anlegen'}).click();
    await page.waitForFunction(id=>S.discovery?.records?.some(r=>r.id===id&&r.stage==='candidate'),reserved);

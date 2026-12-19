@@ -7,7 +7,7 @@ const review=require('./arcane-practical-review.json'),sourceCommit=process.env.
 A.equal(review.sourceCommit,sourceCommit);require('./arcane-source-pin.cjs').assertApprovedSource(root,sourceCommit);
 const models=[require(path.join(arc,'arcana/model')),require(path.join(arc,'mechanica/model')),require(path.join(arc,'labs/core'))];
 for(const n of ['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'])require(path.join(arc,'labs',n));
-const catalogRevision=require('./catalog').revision,design=require('./research-index').designSnapshot(),adapter=require('./arcane-structured-research').createStructuredResearch({sourceCommit,design,catalogRevision,models});
+const catalogRevision=require('./catalog').revision,design=require('./research-index').designSnapshot(),adapter=require('./mechanica-dynamics-research').createDynamicsResearch({sourceCommit,design,catalogRevision,models});
 const full=process.env.FULL_LAB_MATRIX==='1';
 const cases=new Map();
 const allLessons=full?require('./arcane-reference-content.cjs').loadLessonContent().lessons:null;
@@ -16,7 +16,7 @@ if(full)A.equal(matrix.length,120);
 for(const row of matrix){
  const t=adapter.list().find(t=>t.taskId===row.taskId),m=models.find(m=>m.ids.includes(t.taskId));
  const binding={actorId:'hero',runId:'ui-review-run',epoch:0,discoveryId:'discovery',discoveryRevision:1,catalogRevision,researchCatalogRevision:'review',planId:'plan',assignmentId:'assignment-'+t.taskId,taskId:t.taskId,learningGoal:t.learningGoal,effectId:t.effectIds[0]??null,researchRevision:1};
- const seed=17,descriptor=adapter.descriptor(binding,seed),attemptId='review-'+t.taskId,spec=m.generate(t.taskId,seed,false),solution=m.solve(spec)[0];
+ const seed=17,descriptor=adapter.descriptor(binding,seed),attemptId='review-'+t.taskId,spec=m.generate(t.taskId,seed,false,descriptor.modelRevision),solution=m.solve(spec)[0];
  const raw=full?allLessons[t.taskId]:require(path.join(root,row.sourcePath))[t.taskId],lesson=raw.lesson??raw;
  A.equal(adapter.check(descriptor,binding,solution).success,true,t.taskId);
  let wrong=null;
@@ -29,7 +29,7 @@ for(const row of matrix){
   }
  }
  const flatten=answer=>descriptor.controls.flatMap(c=>c.kind==='sequence'?answer[c.key]:[answer[c.key]]);
- cases.set(attemptId,{binding,descriptor,solution,lesson,wrong,values:flatten(solution),wrongValues:wrong?flatten(wrong):null,launch:{attemptId,taskId:t.taskId,seed,modelRevision:m.revision,helpLevel:0}});
+ cases.set(attemptId,{binding,descriptor,solution,lesson,wrong,values:flatten(solution),wrongValues:wrong?flatten(wrong):null,launch:{attemptId,taskId:t.taskId,seed,modelRevision:descriptor.modelRevision,helpLevel:0}});
 }
 const send=x=>process.stdout.write(JSON.stringify(x)+'\n');
 send([...cases.values()].map(x=>({launch:x.launch,keys:x.descriptor.controls.map(c=>c.key),answer:x.solution,values:x.values,wrongValues:x.wrongValues})));
