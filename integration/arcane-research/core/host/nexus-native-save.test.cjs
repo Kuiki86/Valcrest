@@ -8,7 +8,7 @@ const Model=require('../nexus2/model'),Approved=require('./nexus-approved-catalo
 function setup({roll=50,random=()=>0,known=[]}={}){
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
  globalThis.ValcrestSpellcraftNativePrimitives=require(path.join(root,'data/spellcraft-native-primitives.js'));
- const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeNexusPorts','saveOriginal:save','flush','loadSave','SUBJ','coreXP'],{storage});
+ const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeNexusPorts','saveOriginal:save','flush','loadSave','SUBJ','coreXP','ACAD','FUSION','CORES','FORB','FUSPRICE'],{storage});
  g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;g.U().screen='game';g.U().view='story';
  const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
  s.hero.cores=[...known];s.hero.coreXp={};s.spells=[];Object.assign(s.hero.mats,{staub:30,ess_bindung:10,tinte:10,arkankristall:10});
@@ -99,4 +99,20 @@ test('Kraftwerkwirken native gates: guild, order, minimum level, Wispel night co
  const before=structuredClone(s),draft=p.openIsolated(before);A.equal(draft.nexusLearnKraftCore('implosion'),true);
  A.equal(draft.S().hero.cu,0);A.equal(draft.S().flags.kraftL,1);A.ok(draft.S().hero.cores.includes('implosion'));A.deepEqual(s,before);
  A.throws(()=>draft.nexusLearnKraftCore('implosion'),/NEXUS_NATIVE_KRAFT_REQUIREMENTS/);
+});
+
+test('all ten classical fusion quotes derive from native registry: exact costs, academy and mastery, corruption, isolated grant',()=>{
+ const initial=setup(),ids=Object.keys(initial.g.FUSION);A.equal(ids.length,10);
+ for(const id of ids){
+  const {s,g}=setup(),p=g.spellcraftNativeNexusPorts(),[a,b]=g.FUSION[id],cores=[a,b].map(el=>Object.keys(g.CORES).find(k=>g.CORES[k].el===el&&!g.CORES[k].fus));
+  A.ok(cores.every(Boolean));s.hero.cores=cores;s.hero.coreXp=Object.fromEntries(cores.map(k=>[k,10]));s.hero.level=4;
+  A.equal(p.game.nexusClassicQuote(id).eligible,false);g.ACAD();
+  const q=p.game.nexusClassicQuote(id);A.equal(q.eligible,true);A.deepEqual(q.elements,[a,b]);A.equal(q.copper,g.FUSPRICE);
+  A.deepEqual(q.materials,{['ess_'+a]:2,['ess_'+b]:2,splitter:1});s.hero.cu=q.copper;Object.assign(s.hero.mats,q.materials);
+  s.hero.korr=24;const before=structuredClone(s),iso=p.openIsolated(before);A.equal(iso.nexusLearnClassicCore(id),true,id);
+  const draft=iso.S();A.equal(draft.hero.cu,0);A.equal(draft.hero.cores.filter(k=>k===id).length,1);A.deepEqual(draft.spells,before.spells);
+  for(const k of Object.keys(q.materials))A.equal(draft.hero.mats[k],0);
+  A.equal(draft.hero.korr,q.forbidden?27:24);A.equal(draft.log.length,before.log.length+(q.forbidden?1:0));
+  A.deepEqual(s,before);A.throws(()=>iso.nexusLearnClassicCore(id),/NEXUS_NATIVE_CLASSIC_REQUIREMENTS/);
+ }
 });

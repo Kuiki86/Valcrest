@@ -314,6 +314,150 @@
           "qualificationOnly": true
         }
       ]
+    },
+    {
+      "commit": "12493994d5bdabe0ac8f8d7a6f062efbb2b04903",
+      "workflowRun": 50553454394,
+      "job": 155987479904,
+      "jobConclusion": "success",
+      "scope": "All nine explicitly approved profiles passed the actual native draw, material, lesson, save and grant seed matrix. Chromium and WebKit published game Nexus, reload and linked Liber draft passed. Other workflow jobs still separate release gates.",
+      "profiles": [
+        {
+          "id": "funke",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "funke",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "funke",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftzug",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftzug",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftzug",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "implosion",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "implosion",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "implosion",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "005",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "005",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "005",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 23,
+          "status": "PASS"
+        }
+      ]
     }
   ],
   "currentEvidence": "The CI native-study matrix emits a commit-bound report for each explicitly approved profile and each seed 0, 7, 23. Historical passes never substitute for current qualification."

@@ -25,10 +25,14 @@ function createExistingSaveBoundary(game){
   ok(Array.isArray(fields)&&fields.length>0&&new Set(fields).size===fields.length&&
    // Decision 59: only a Discovery rediscovery or its revocation may also
    // add/remove the one ready spell of the rediscovered core.
-   fields.every(k=>['spellcraft','discovery','hero','inv'].includes(k)||k==='spells'&&['discovery-rediscover','discovery-revoke'].includes(event?.kind)||k==='flags'&&event?.kind==='nexus-kraft-development')&&id(event?.kind)&&(id(event.requestId)||(event.kind==='discovery-private'&&typeof event.requestId==='string'&&/^dm-turn:[a-f0-9]{64}$/.test(event.requestId))),'LOCAL_NATIVE_MUTATION');
+   fields.every(k=>['spellcraft','discovery','hero','inv'].includes(k)||k==='spells'&&['discovery-rediscover','discovery-revoke'].includes(event?.kind)||k==='flags'&&event?.kind==='nexus-kraft-development'||k==='log'&&event?.kind==='nexus-classic-development')&&id(event?.kind)&&(id(event.requestId)||(event.kind==='discovery-private'&&typeof event.requestId==='string'&&/^dm-turn:[a-f0-9]{64}$/.test(event.requestId))),'LOCAL_NATIVE_MUTATION');
   ok(game.persistValid(draft)&&same(draft.persist,e.base.persist)&&fields.every(k=>Object.hasOwn(draft,k)),'LOCAL_NATIVE_MUTATION');
   const rest=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!fields.includes(k)));
   ok(same(rest(draft),rest(e.base)),'UNRELATED_NATIVE_CHANGE');
+  if(event.kind==='nexus-classic-development'){
+   ok(fields.includes('spellcraft')&&fields.includes('hero')&&fields.every(k=>['spellcraft','hero','log'].includes(k)),'NEXUS_CLASSIC_NATIVE_FIELDS');
+   if(fields.includes('log'))ok(Array.isArray(e.base.log)&&Array.isArray(draft.log)&&draft.log.length===e.base.log.length+1&&same(draft.log.slice(0,e.base.log.length),e.base.log)&&draft.log.slice(e.base.log.length).every(x=>x.who==='sys'&&x.relic===1&&typeof x.text==='string'&&/^Korruption (25|50|75|100):/.test(x.text)),'NEXUS_CLASSIC_NATIVE_LOG');
+  }
   const minutes=event.minutes??0;
   const kraft=event.kind==='nexus-kraft-development';
   if(kraft)ok(minutes===120&&fields.length===3&&['spellcraft','hero','flags'].every(k=>fields.includes(k))&&

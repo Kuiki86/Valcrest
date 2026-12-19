@@ -18,7 +18,7 @@ function generateThemedPath({type,tier,seed,chain,branch}){
  // Real diverging relationships need not branch from the penultimate tile.
  // For an early branch, the secondary target is itself a paid required slot,
  // so the original placement count is preserved.
- const earlyBranch=type===1&&C.contexts.includes(context)&&chain.length===nominal-1;
+ const earlyBranch=type===1&&chain.length===nominal-1;
  const length=chain.length;
  if(length!==nominal&&!earlyBranch)throw Error('NEXUS_PATH_SPEC');
  if(!chain.slice(1).every((x,i)=>N.link(chain[i],x,false,context)))throw Error('NEXUS_PATH_RELATION');

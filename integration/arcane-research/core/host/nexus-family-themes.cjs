@@ -38,6 +38,9 @@ function proposals(row,task,position){
  const rule=matched(row);if(!rule)return [];
  const lessonIds=rule.lessons.filter(id=>[...row.directLessons,...row.proposedLessons].some(l=>l.id===id));if(!lessonIds.length)return [];
  const type=C.types.indexOf(task.type);
+ // Phase-change branches are the two distinct possible thermal outcomes,
+ // not an invented path from vapor back to combustion.
+ if(rule.id==='thermal-phase-cycle'&&type===1&&task.tier===3)return [{position,spec:{type,tier:3,chain:['THE2','THE5','THE6','THE7'],branch:'THE3'},lessonIds,learningGoal:rule.goal+' Wärmeübertragung kann je nach Randbedingungen Temperatur oder Aggregatzustand ändern.',limitation:rule.limit,scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:'+rule.id}];
  if(rule===motion||rule.id==='mechanics-load'){
   const shapes=rule===motion?motionSpecs:loadSpecs;
   let shape=shapes[type+':'+task.tier];

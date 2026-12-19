@@ -66,7 +66,10 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   const w=s.spellcraft?.workshop??{},progress=readProgress(w,ownerId,runId);
   return lessons.every(k=>Object.hasOwn(progress.awards,k));
  }
- function profileEligible(p){return p.kind==='core'&&(game.nexusCoreEligible(p.id)===true||game.nexusPersonalEligible?.(p.id)===true||game.nexusKraftEligible?.(p.id)===true);}
+ function profileEligible(p){
+  if(p.kind==='classic')return game.nexusClassicQuote?.(p.id)?.eligible===true;
+  return p.kind==='core'&&(game.nexusCoreEligible(p.id)===true||game.nexusPersonalEligible?.(p.id)===true||game.nexusKraftEligible?.(p.id)===true);
+ }
  function draw(q){
   const x=open(q),{n,e}=x,day=e.base.day;
   ok(drawStatus(e.base,n)==='available','NEXUS_DAILY_GATE');
@@ -76,7 +79,7 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   n.order=order;n.lastDrawDay=day;n.closedDay=null;const draft=copy(e.base);
   let fields=['spellcraft'];
   if(category==='core'||category==='fusion'){
-   const pool=Approved.profiles.filter(p=>p.kind===category&&profileEligible(p));
+   const pool=Approved.profiles.filter(p=>(p.kind===category||category==='fusion'&&p.kind==='classic')&&profileEligible(p));
    if(pool.length)approvedTarget(order,pool[rng(pool.length)]);else fallback(order);
   }else if(category==='core-xp'){
    const candidates=game.nexusCoreXpCandidates();
@@ -131,7 +134,18 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   // established personal lesson record. Kraftwirken uses its real teacher,
   // time and daily flag rather than the plain-core grant shortcut.
   let draft;
-  if(game.nexusKraftEligible?.(profile.id)===true){
+  if(profile.kind==='classic'){
+   const quote=game.nexusClassicQuote?.(profile.id);
+   ok(quote?.canComplete===true&&int(quote.copper,1)&&quote.materials&&Object.keys(quote.materials).length===3,'NEXUS_NATIVE_CLASSIC_REQUIREMENTS');
+   const isolated=openIsolated(x.e.base);
+   ok(typeof isolated.nexusLearnClassicCore==='function'&&isolated.nexusLearnClassicCore(profile.id)===true,'NEXUS_NATIVE_CLASSIC_GRANT');
+   draft=isolated.S();
+   ok(draft.hero.cu===x.e.base.hero.cu-quote.copper&&draft.hero.cores.filter(k=>k===profile.id).length===1&&Object.entries(quote.materials).every(([k,n])=>draft.hero.mats[k]===x.e.base.hero.mats[k]-n),'NEXUS_NATIVE_CLASSIC_GRANT');
+   if(quote.forbidden)ok(draft.hero.korr===Math.min(100,(x.e.base.hero.korr??0)+3),'NEXUS_NATIVE_CLASSIC_CORRUPTION');
+   const fields=['spellcraft','hero'];if(draft.log.length!==x.e.base.log.length)fields.push('log');
+   close(x.n,draft.day,'developed');o.reward={coreId:profile.id};
+   commit(x,draft,'classic-development',fields);return read(false);
+  }else if(game.nexusKraftEligible?.(profile.id)===true){
    ok(game.nexusKraftCanComplete?.(profile.id)===true&&int(game.nexusKraftPrice,1),'NEXUS_NATIVE_KRAFT_REQUIREMENTS');
    const isolated=openIsolated(x.e.base);
    ok(typeof isolated.nexusLearnKraftCore==='function'&&isolated.nexusLearnKraftCore(profile.id)===true,'NEXUS_NATIVE_KRAFT_GRANT');
@@ -199,8 +213,10 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
    const profile=Approved.profiles.find(p=>p.id===o.target?.id&&p.revision===o.target?.revision);
    view.lessons=copy(profile?.lessons??[]);view.lessonsPassed=!!profile&&lessonsPassed(s,profile.lessons);
    const kraft=!!profile&&game.nexusKraftProfile?.(profile.id)===true;
-   view.completionAt=kraft?'kraft':'workshop';
-   view.canComplete=!!profile&&completedProof(o)&&profileEligible(profile)&&view.lessonsPassed&&(!kraft||game.nexusKraftCanComplete?.(profile.id)===true);
+   const classic=profile?.kind==='classic',quote=classic?game.nexusClassicQuote?.(profile.id):null;
+   view.completionAt=kraft?'kraft':classic?'classic':'workshop';
+   if(classic&&quote)view.classicCost={copper:quote.copper,materials:copy(quote.materials)};
+   view.canComplete=!!profile&&completedProof(o)&&profileEligible(profile)&&view.lessonsPassed&&(!kraft||game.nexusKraftCanComplete?.(profile.id)===true)&&(!classic||quote?.canComplete===true);
   }
   return view;
  }

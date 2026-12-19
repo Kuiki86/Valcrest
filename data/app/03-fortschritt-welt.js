@@ -25,7 +25,11 @@ function spellcraftOpenWorkshopDraft(base){
   releaseMat:(key,n)=>run(()=>{ok(Object.hasOwn(MATS,key)&&p.int(n,1)&&p.int((H().mats[key]||0)+n),'WORKSHOP_NATIVE_RELEASE');return addMat(key,n);}),
   gainXP:(n,ch)=>run(()=>{ok(p.int(n),'WORKSHOP_NATIVE_XP');return gainXP(n,ch,true);}),
   nexusLearnPersonalCore:id=>run(()=>{ok(spellcraftNexusPublicPersonalEligible(id),'NEXUS_NATIVE_PERSONAL_REQUIREMENTS');return spellcraftLearnPublicPersonalCore(id);}),
-  nexusLearnKraftCore:id=>run(()=>{ok(spellcraftNexusKraftCanComplete(id),'NEXUS_NATIVE_KRAFT_REQUIREMENTS');H().cu-=KRAFTPREIS;S.flags.kraftL=1;H().cores.push(id);return true;})});
+  nexusLearnKraftCore:id=>run(()=>{ok(spellcraftNexusKraftCanComplete(id),'NEXUS_NATIVE_KRAFT_REQUIREMENTS');H().cu-=KRAFTPREIS;S.flags.kraftL=1;H().cores.push(id);return true;}),
+  nexusLearnClassicCore:id=>run(()=>{const q=spellcraftNexusClassicQuote(id);ok(q?.canComplete,'NEXUS_NATIVE_CLASSIC_REQUIREMENTS');
+   for(const [k,n] of Object.entries(q.materials))addMat(k,-n);H().cu-=q.copper;H().cores.push(id);
+   if(q.forbidden)addKorr(3,true);return true;
+  })});
 }
 // Native ports for an explicitly installed private host. No registration or
 // permission is inferred from this function or from the current save alone.
@@ -51,6 +55,16 @@ function spellcraftNexusKraftEligible(id){
 function spellcraftNexusKraftCanComplete(id){
  return spellcraftNexusKraftEligible(id)&&canKraft()&&H().cu>=KRAFTPREIS;
 }
+// Derived from precisely the existing classical fusion registry and native
+// checks. Materials need not be owned until completion, just as at Wispel;
+// the Nexus never rolls a second random success chance after research.
+function spellcraftNexusClassicQuote(id){
+ if(!Object.hasOwn(FUSION,id)||!Object.hasOwn(CORES,id))return null;
+ const [a,b]=FUSION[id],materials={['ess_'+a]:2,['ess_'+b]:2,splitter:1};
+ const eligible=canFuse(id)&&mgAcademy()&&fusChance(id).ok;
+ return {id,elements:[a,b],materials,copper:FUSPRICE,forbidden:FORB.includes(CORES[id].sc),eligible,
+  canComplete:eligible&&['arkanum','tiefe'].includes(S.loc)&&hasMats(materials)&&H().cu>=FUSPRICE};
+}
 function spellcraftNativeNexusPorts(){
  const ports=spellcraftNativeWorkshopPorts();
  return Object.freeze({...ports,game:Object.freeze({...ports.game,
@@ -64,7 +78,8 @@ function spellcraftNativeNexusPorts(){
   // particular profiles can reach it; special routes need their own real proof.
   nexusCoreEligible:id=>Object.hasOwn(CORES,id)&&plainCore(id)&&!PROF_SPELLCRAFT[id]&&!profKnows(id),
   nexusPersonalEligible:spellcraftNexusPublicPersonalEligible,
-  nexusKraftProfile:id=>KRAFTSCHULE[2].cores.includes(id),nexusKraftEligible:spellcraftNexusKraftEligible,nexusKraftCanComplete:spellcraftNexusKraftCanComplete,nexusKraftPrice:KRAFTPREIS
+  nexusKraftProfile:id=>KRAFTSCHULE[2].cores.includes(id),nexusKraftEligible:spellcraftNexusKraftEligible,nexusKraftCanComplete:spellcraftNexusKraftCanComplete,nexusKraftPrice:KRAFTPREIS,
+  nexusClassicQuote:spellcraftNexusClassicQuote
  })});
 }
 let spellcraftNexusRuntimePromise=null;
@@ -144,6 +159,12 @@ async function spellcraftOpenNexus(){
    }else if(order.stage==='development'){
     paragraph('Entwicklungsauftrag: '+(CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target)+'. Die vorhandenen Lehren '+view.lessons.join(', ')+' müssen bestanden sein.');
     if(view.completionAt==='kraft'){paragraph('Abschluss bei Mutter Wispel in der Hängenden Werkstatt (Gosse, nachts): '+fm(KRAFTPREIS)+' · zwei Spielstunden.');if(!view.lessonsPassed)btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();});}
+    else if(view.completionAt==='classic'){
+     paragraph('Klassische Fusion · '+fm(view.classicCost.copper)+' · '+matsTxt(view.classicCost.materials)+'. Nach abgeschlossener Forschung gelingt die Fusion garantiert.');
+     if(view.canComplete)btn('Fusionskern vollenden',()=>refresh(invoke('development')));
+     else if(!view.lessonsPassed)btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();});
+     else paragraph('Akademieausbildung, Kernlevel, Ort, Material und Kupfer erneut prüfen.');
+    }
     else if(view.canComplete)btn('Zauberkern erlernen',()=>refresh(invoke('development')));
     else btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();else toast('Suche den zuständigen Lehrmeister für deine Forschungsaufgaben.');});
    }else if(order.stage==='puzzles'){
