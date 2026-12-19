@@ -25,12 +25,15 @@ function createExistingSaveBoundary(game){
   ok(Array.isArray(fields)&&fields.length>0&&new Set(fields).size===fields.length&&
    // Decision 59: only a Discovery rediscovery or its revocation may also
    // add/remove the one ready spell of the rediscovered core.
-   fields.every(k=>['spellcraft','discovery','hero','inv'].includes(k)||k==='spells'&&['discovery-rediscover','discovery-revoke'].includes(event?.kind))&&id(event?.kind)&&(id(event.requestId)||(event.kind==='discovery-private'&&typeof event.requestId==='string'&&/^dm-turn:[a-f0-9]{64}$/.test(event.requestId))),'LOCAL_NATIVE_MUTATION');
+   fields.every(k=>['spellcraft','discovery','hero','inv'].includes(k)||k==='spells'&&['discovery-rediscover','discovery-revoke'].includes(event?.kind)||k==='flags'&&event?.kind==='nexus-kraft-development')&&id(event?.kind)&&(id(event.requestId)||(event.kind==='discovery-private'&&typeof event.requestId==='string'&&/^dm-turn:[a-f0-9]{64}$/.test(event.requestId))),'LOCAL_NATIVE_MUTATION');
   ok(game.persistValid(draft)&&same(draft.persist,e.base.persist)&&fields.every(k=>Object.hasOwn(draft,k)),'LOCAL_NATIVE_MUTATION');
   const rest=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!fields.includes(k)));
   ok(same(rest(draft),rest(e.base)),'UNRELATED_NATIVE_CHANGE');
   const minutes=event.minutes??0;
-  ok(int(minutes,0,1440)&&(!minutes||event.kind==='workshop-launch'&&typeof game.advanceWorkshopTime==='function'),'RESEARCH_TIME_RULE');
+  const kraft=event.kind==='nexus-kraft-development';
+  if(kraft)ok(minutes===120&&fields.length===3&&['spellcraft','hero','flags'].every(k=>fields.includes(k))&&
+   draft.flags.kraftL===1&&!e.base.flags.kraftL&&same({...draft.flags,kraftL:e.base.flags.kraftL},{...e.base.flags,kraftL:e.base.flags.kraftL}),'NEXUS_KRAFT_NATIVE_FLAGS');
+  ok(int(minutes,0,1440)&&(!minutes||['workshop-launch','nexus-kraft-development'].includes(event.kind)&&typeof game.advanceWorkshopTime==='function'),'RESEARCH_TIME_RULE');
   const key='spellcraft-local-'+hash([e.base.persist.run_id,event.kind,event.requestId,event.actorId]);
   let expected=draft;
   const r=game.tx(key,event,()=>{

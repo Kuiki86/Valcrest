@@ -23,7 +23,9 @@ function spellcraftOpenWorkshopDraft(base){
   hasMats:cost=>run(()=>hasMats(cost)),
   addMat:(key,n)=>run(()=>{ok(Object.hasOwn(MATS,key)&&p.int(-n,1),'WORKSHOP_NATIVE_MATERIAL');return addMat(key,n);}),
   releaseMat:(key,n)=>run(()=>{ok(Object.hasOwn(MATS,key)&&p.int(n,1)&&p.int((H().mats[key]||0)+n),'WORKSHOP_NATIVE_RELEASE');return addMat(key,n);}),
-  gainXP:(n,ch)=>run(()=>{ok(p.int(n),'WORKSHOP_NATIVE_XP');return gainXP(n,ch,true);})});
+  gainXP:(n,ch)=>run(()=>{ok(p.int(n),'WORKSHOP_NATIVE_XP');return gainXP(n,ch,true);}),
+  nexusLearnPersonalCore:id=>run(()=>{ok(spellcraftNexusPublicPersonalEligible(id),'NEXUS_NATIVE_PERSONAL_REQUIREMENTS');return spellcraftLearnPublicPersonalCore(id);}),
+  nexusLearnKraftCore:id=>run(()=>{ok(spellcraftNexusKraftCanComplete(id),'NEXUS_NATIVE_KRAFT_REQUIREMENTS');H().cu-=KRAFTPREIS;S.flags.kraftL=1;H().cores.push(id);return true;})});
 }
 // Native ports for an explicitly installed private host. No registration or
 // permission is inferred from this function or from the current save alone.
@@ -38,6 +40,17 @@ function spellcraftNexusHere(){
   S.loc==='arkanum'&&vcWorkshopHere()&&/zauberwerkstatt|werkstatt der magier/.test(vcPlace())&&
   !S.combat&&!S.suspendedCombat&&!S.persistPending&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&!S.rc11Narrative?.vision;
 }
+function spellcraftNexusPublicPersonalEligible(id){
+ const def=PROF_SPELLCRAFT[id];
+ return Object.hasOwn(PROF_SPELLCRAFT,id)&&!!def&&!def.secret&&!profKnows(id)&&Number.isSafeInteger(spellcraftCoreMana(id))&&spellcraftCoreReady(id);
+}
+function spellcraftNexusKraftEligible(id){
+ const next=KRAFTSCHULE[2].cores.find(k=>!H().cores.includes(k));
+ return kraftOpen()&&KRAFTSCHULE[2].cores.includes(id)&&next===id&&(id!=='implosion'||H().level>=6);
+}
+function spellcraftNexusKraftCanComplete(id){
+ return spellcraftNexusKraftEligible(id)&&canKraft()&&H().cu>=KRAFTPREIS;
+}
 function spellcraftNativeNexusPorts(){
  const ports=spellcraftNativeWorkshopPorts();
  return Object.freeze({...ports,game:Object.freeze({...ports.game,
@@ -49,7 +62,9 @@ function spellcraftNativeNexusPorts(){
   },
   // Generic native plain-core route only. Approved catalogue controls which
   // particular profiles can reach it; special routes need their own real proof.
-  nexusCoreEligible:id=>Object.hasOwn(CORES,id)&&plainCore(id)&&!PROF_SPELLCRAFT[id]&&!profKnows(id)
+  nexusCoreEligible:id=>Object.hasOwn(CORES,id)&&plainCore(id)&&!PROF_SPELLCRAFT[id]&&!profKnows(id),
+  nexusPersonalEligible:spellcraftNexusPublicPersonalEligible,
+  nexusKraftProfile:id=>KRAFTSCHULE[2].cores.includes(id),nexusKraftEligible:spellcraftNexusKraftEligible,nexusKraftCanComplete:spellcraftNexusKraftCanComplete,nexusKraftPrice:KRAFTPREIS
  })});
 }
 let spellcraftNexusRuntimePromise=null;
@@ -63,6 +78,16 @@ async function spellcraftNexusHost(){
 function spellcraftNexusOrder(){return S?.spellcraft?.nexus?.order??null}
 function spellcraftNexusRequest(view,extra={}){
  return {requestId:crypto.randomUUID(),expectedRunId:view.runId,expectedSaveRevision:view.revision,orderId:view.order?.id,...extra};
+}
+async function spellcraftCompleteKraftResearch(){
+ const order=spellcraftNexusOrder();if(order?.stage!=='development'||!spellcraftNexusKraftCanComplete(order.target?.id))return;
+ const owner=S,slot=U.slot;
+ try{
+  const host=await spellcraftNexusHost();if(S!==owner||U.slot!==slot||!spellcraftNexusKraftCanComplete(order.target.id))return;
+  const view=host.read(false);
+  if(!view.canComplete){toast('Mutter Wispel verlangt zuerst deine bestandenen Forschungsaufgaben.');return;}
+  const result=host.development(spellcraftNexusRequest(view));if(result.order?.reason==='developed'){toast('Mutter Wispel bestätigt deine Forschung: '+CORES[order.target.id].n);render();}
+ }catch(e){toast('Forschungsabschluss derzeit nicht möglich. Dein Auftrag bleibt gespeichert.');}
 }
 let spellcraftNexusOpening=false;
 async function spellcraftOpenNexus(){
@@ -84,9 +109,14 @@ async function spellcraftOpenNexus(){
   const refresh=v=>{if(!active())return;view=v;paint();};
   const invoke=(method,extra={})=>host[method](spellcraftNexusRequest(view,extra));
   const openLiber=async()=>{
-   close();if(S!==owner||U.slot!==slot)return;U.view='spells';render();
+   const orderId=view.order?.id;
+   // The existing save writer can refresh the in-memory save object while
+   // the spellbook loads. Bind the handoff to persisted run, slot and order,
+   // not to the temporary object identity of the old modal.
+   const linked=()=>S?.persist?.run_id===run&&U.slot===slot&&spellcraftNexusOrder()?.id===orderId&&spellcraftNexusOrder()?.stage==='discovery'&&U.screen==='game'&&!S.combat&&!U.busy&&!U.saveConflict;
+   if(!linked())return;close();if(!linked())return;U.view='spells';render();
    spellcraftLocalDiscoveryProbe();await spellcraftDiscoveryProbe;
-   if(S===owner&&U.slot===slot&&U.view==='spells')await discoveryOpenFromSpellbook();
+   if(linked()&&U.view==='spells'&&!$('#modal').classList.contains('on'))await discoveryOpenFromSpellbook();
   };
   function paint(){
    dispose();root.replaceChildren();let msg=paragraph('');msg.dataset.nexusStatus='';msg.setAttribute('role','status');
@@ -94,7 +124,7 @@ async function spellcraftOpenNexus(){
    if(!order||order.stage==='closed'){
     if(order?.reason==='core-xp')paragraph('Erkenntnis: '+(CORES[order.reward.coreId]?.n??PROF_SPELLCRAFT[order.reward.coreId]?.name??order.reward.coreId)+' · +'+order.reward.coreXp+' Kern-EP.');
     else if(order?.reason==='fallback')paragraph('Forschungsauftrag abgeschlossen · 50 Basis-Charakter-EP.');
-    else if(order?.reason==='developed')paragraph('Neuer Zauberkern erlernt: '+(CORES[order.reward.coreId]?.n??order.reward.coreId)+'.');
+    else if(order?.reason==='developed')paragraph('Neuer Zauberkern erlernt: '+(CORES[order.reward.coreId]?.n??PROF_SPELLCRAFT[order.reward.coreId]?.name??order.reward.coreId)+'.');
     else if(order?.reason==='declined')paragraph('Heute kein Forschungsimpuls.');
     else if(order?.reason==='discovery-researched')paragraph('Deine Forschungsarbeit ist lokal gespeichert. Discovery-Issue: ausstehend – noch nicht versendet. Die externe Entwicklerprüfung läuft getrennt.');
     if(view.drawStatus==='available')btn('Nexus befragen',()=>refresh(invoke('draw')));
@@ -109,11 +139,12 @@ async function spellcraftOpenNexus(){
     });
     if(view.discovery.created)btn('Abgeschlossene Forschung bestätigen',()=>refresh(invoke('finishDiscovery')),'ghost');
    }else if(order.stage==='development'){
-    paragraph('Entwicklungsauftrag: '+(CORES[order.target]?.n??order.target)+'. Die vorhandenen Lehren '+view.lessons.join(', ')+' müssen bestanden sein.');
-    if(view.canComplete)btn('Zauberkern erlernen',()=>refresh(invoke('development')));
-    else btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();else toast('Suche den zuständigen Lehrmeister für Thermica.');});
+    paragraph('Entwicklungsauftrag: '+(CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target)+'. Die vorhandenen Lehren '+view.lessons.join(', ')+' müssen bestanden sein.');
+    if(view.completionAt==='kraft'){paragraph('Abschluss bei Mutter Wispel in der Hängenden Werkstatt (Gosse, nachts): '+fm(KRAFTPREIS)+' · zwei Spielstunden.');if(!view.lessonsPassed)btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();});}
+    else if(view.canComplete)btn('Zauberkern erlernen',()=>refresh(invoke('development')));
+    else btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();else toast('Suche den zuständigen Lehrmeister für deine Forschungsaufgaben.');});
    }else if(order.stage==='puzzles'){
-    paragraph(order.target?'Forschungsauftrag: '+(CORES[order.target]?.n??order.target):'Ersatzauftrag · drei Nexus-Prüfungen');
+    paragraph(order.target?'Forschungsauftrag: '+(CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target):'Ersatzauftrag · drei Nexus-Prüfungen');
     const frame=document.createElement('iframe');frame.title='Arcane Nexus – Forschungsprüfung';frame.style.cssText='width:100%;height:min(78vh,820px);border:0;display:block';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
     frame.addEventListener('load',()=>{if(!active()||!root.contains(frame))return;try{
       const mount=frame.contentWindow?.mountValcrestNativeNexus;if(typeof mount!=='function')throw Error('NEXUS_VIEW');

@@ -292,8 +292,16 @@ function spellcraftCoreOffers(){if(!S?.persist?.run_id||!globalThis.ValcrestSpel
 function spellcraftBuyCore(c){if(!spellcraftCoreOffers().includes(c)||H().cu<spellcraftCorePrice(c))return false;const x=PROF_SPELLCRAFT[c];H().cu-=spellcraftCorePrice(c);
  S.spellcraft??={revision:0};(S.spellcraft.personal??={})['shop-'+c]={schemaVersion:1,source:'shop',experimental:false,effectId:c,name:x.name,family:x.family,rank:1};S.spellcraft.revision=(S.spellcraft.revision??0)+1;return true}
 const profKnows=c=>PROF_SPELLCRAFT[c]?Object.values(S.spellcraft?.personal??{}).some(e=>e?.effectId===c):H().cores.includes(c);
+// Shared native lesson grant: Nexus may invoke it in an isolated transaction
+// only after the actual combat registry, research evidence and prerequisites
+// have been checked. The normal professor progression does not change.
+function spellcraftLearnPublicPersonalCore(c){
+ const x=PROF_SPELLCRAFT[c];
+ if(!x||x.secret||profKnows(c)||!spellcraftCoreReady(c))return false;
+ S.spellcraft??={revision:0};(S.spellcraft.personal??={})['lesson-'+c]={schemaVersion:1,source:'lesson',experimental:false,effectId:c,name:x.name,family:x.family,rank:1};S.spellcraft.revision=(S.spellcraft.revision??0)+1;return true;
+}
 function profLessonReward(k){const h=H(),c=PROF_SCHOOLS[k][2].find(c=>!profKnows(c)&&(!PROF_SPELLCRAFT[c]||spellcraftCoreReady(c)));
- if(c&&PROF_SPELLCRAFT[c]){const x=PROF_SPELLCRAFT[c];S.spellcraft??={revision:0};(S.spellcraft.personal??={})['lesson-'+c]={schemaVersion:1,source:'lesson',experimental:false,effectId:c,name:x.name,family:x.family,rank:1};S.spellcraft.revision=(S.spellcraft.revision??0)+1;return'neuer Spellcraft-Kern '+x.name}
+ if(c&&PROF_SPELLCRAFT[c]){const x=PROF_SPELLCRAFT[c];if(!spellcraftLearnPublicPersonalCore(c))throw Error('SPELLCRAFT_LESSON_GRANT');return'neuer Spellcraft-Kern '+x.name}
  if(c){h.cores.push(c);return'neuer Zauberkern '+CORES[c].n+teachSpell(c)}
  addMat('staub',3);gainXP(20);return'vertieftes Verständnis (+20 EP, 3 Arkanstaub)'}
 function profLesson(k){if(!canProfLesson()||!Object.hasOwn(PROF_SCHOOLS,k))return;const [school,subj]=PROF_SCHOOLS[k],teacher=SUBJ[subj][1],key='prof:'+k;closeModal();S.flags.lessons=(S.flags.lessons||0)+1;advMin(120);
@@ -382,6 +390,8 @@ function offersPanel(){const h=H(),cards=[];
   if(S.mature&&S.loc==='tempel'&&nightOpen())cards.push(PERM().schleier?`<button class="opt" data-a="venue" data-v="schleier" ${h.cu<SCHLEIER?'disabled':''}><span><b>Der Samtene Schleier</b><br><span class="small mute">Maskenhaus der Mächtigen · Geheimnisse und Intrigen · ${fm(SCHLEIER)}</span></span></button>`:h.cu>=SCHLEIER?`<button class="opt" data-a="venue" data-v="schleierAsk"><span><b>Eine unscheinbare Pforte</b><br><span class="small mute">Hinter dem Kreuzgang verschwinden maskierte Gäste … Einlass erbitten (Etikette SG 15)</span></span></button>`:'');
   if(casinoOpen())cards.push(PERM().casino?`<button class="opt" data-a="venue" data-v="casino"><span><b>Die Goldene Ratte</b><br><span class="small mute">Verbotenes Spielhaus im Keller · Würfel, Münze, Kelche</span></span></button>`:`<button class="opt" data-a="venue" data-v="casinoAsk"><span><b>Gerücht: ein Spielhaus unter dem Gildenring</b><br><span class="small mute">Losungswort finden (Gassenwissen SG 13)</span></span></button>`);
  }
+ const nexusKraft=spellcraftNexusOrder()?.stage==='development'?spellcraftNexusOrder()?.target?.id:null;
+ if(nexusKraft&&spellcraftNexusKraftCanComplete(nexusKraft))cards.push(`<button class="opt talkpick" data-a="spellcraftNexusKraftComplete">${avatar('Mutter Wispel',40)}<span><b>Nexus-Forschung bei Mutter Wispel abschließen</b><br><span class="small mute">${esc(CORES[nexusKraft].n)} · ${fm(KRAFTPREIS)} · zwei Spielstunden</span></span></button>`);
  if(kraftOpen()){if(canKraft())cards.push(`<button class="opt talkpick" data-a="kraftL" ${h.cu<KRAFTPREIS?'disabled':''}>${avatar('Mutter Wispel',40)}<span><b>Hängende Werkstatt (geheim)</b><br><span class="small mute">Kraftwirken bei Mutter Wispel · 5 Silber · Fortschritt ${(S.study||{}).kraft||0}/3</span></span></button>`);else if(!S.flags.kraftL&&kraftHours()&&S.loc!=='gosse')cards.push(`<button class="opt" data-a="go" data-d="gosse"><span><b>Geheimer Unterricht in der Gosse</b><br><span class="small mute">Kraftwirken · nur nachts · hingehen</span></span></button>`)}
  if(h.origin==='novize'&&S.loc==='arkanum'&&(S.flags.medit||0)<2&&h.mana<maxMana())cards.push(`<button class="opt" data-a="medit"><span><b>Manaquelle der Akademie</b><br><span class="small mute">Mana sofort voll · noch ${2-(S.flags.medit||0)}× heute · 30 Min.</span></span></button>`);
  if(h.origin==='knappe'){if(canTrain()&&S.loc==='kronhuegel')cards.push(`<button class="opt" data-a="trainPick"><span><b>Training der Silbernen Lanze</b><br><span class="small mute">${h.mentor?'Mentor: '+MENTORS[h.mentor][0]:'Lieblingsmentor wählen'}</span></span></button>`);else if(S.loc!=='kronhuegel'&&(S.flags.train||0)<2)cards.push(`<button class="opt" data-a="go" data-d="kronhuegel"><span><b>Training auf dem Kronhügel</b><br><span class="small mute">zweimal täglich · hingehen</span></span></button>`)}

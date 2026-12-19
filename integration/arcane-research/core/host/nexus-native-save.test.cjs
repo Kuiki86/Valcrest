@@ -73,3 +73,29 @@ test('real scene, slot, revision and daily gate reject unauthorized access',()=>
  s.scene.ort='Zauberwerkstatt';const q=request(s);q.expectedSaveRevision--;A.throws(()=>api.draw(q),/NEXUS_STALE/);
  g.U().slot=2;A.throws(()=>api.draw(request(s)),/NEXUS_NATIVE_CONTEXT/);
 });
+test('public Spellcraft native grant: 005 requires actual Verwirrung III, creates a native personal lesson, rejects duplicate and secret grant',()=>{
+ const {s,g}=setup({known:['verwirrung']});const p=g.spellcraftNativeNexusPorts();
+ A.equal(p.game.nexusCoreEligible('005'),false);A.equal(p.game.nexusPersonalEligible('005'),false);
+ s.hero.coreXp.verwirrung=74;A.equal(p.game.nexusPersonalEligible('005'),false);
+ s.hero.coreXp.verwirrung=75;A.equal(p.game.nexusPersonalEligible('005'),true);
+ const before=structuredClone(s),draft=p.openIsolated(before);
+ A.equal(draft.nexusLearnPersonalCore('005'),true);
+ A.deepEqual(draft.S().spellcraft.personal['lesson-005'],{schemaVersion:1,source:'lesson',experimental:false,effectId:'005',name:'Ätherischer Impuls',family:'impulse',rank:1});
+ A.deepEqual(s,before);A.deepEqual(draft.S().hero.cores,s.hero.cores);
+ A.throws(()=>draft.nexusLearnPersonalCore('005'),/NEXUS_NATIVE_PERSONAL_REQUIREMENTS/);
+ A.throws(()=>draft.nexusLearnPersonalCore('006'),/NEXUS_NATIVE_PERSONAL_REQUIREMENTS/);
+ A.equal(Approved.profiles.some(x=>x.id==='005'),false,'no premature draw activation');
+});
+test('Kraftwerkwirken native gates: guild, order, minimum level, Wispel night cost/daily and isolated change',()=>{
+ const {s,g}=setup(),p=g.spellcraftNativeNexusPorts();
+ s.rep.Schattenhand=0;A.equal(p.game.nexusKraftEligible('kraftstoss'),false);
+ s.rep.Schattenhand=40;A.equal(p.game.nexusKraftEligible('kraftstoss'),true);A.equal(p.game.nexusKraftEligible('kraftzug'),false);
+ s.hero.cores=[...p.game.KRAFTSCHULE[2].cores.slice(0,-1)];s.hero.level=5;A.equal(p.game.nexusKraftEligible('implosion'),false);
+ s.hero.level=6;A.equal(p.game.nexusKraftEligible('implosion'),true);A.equal(p.game.nexusKraftCanComplete('implosion'),false);
+ s.loc='gosse';s.scene={loc:s.loc,ort:'Hängende Werkstatt'};s.min=1200;s.hero.cu=249;A.equal(p.game.nexusKraftCanComplete('implosion'),false);
+ s.hero.cu=250;s.flags.kraftL=1;A.equal(p.game.nexusKraftCanComplete('implosion'),false);delete s.flags.kraftL;
+ A.equal(p.game.nexusKraftCanComplete('implosion'),true);
+ const before=structuredClone(s),draft=p.openIsolated(before);A.equal(draft.nexusLearnKraftCore('implosion'),true);
+ A.equal(draft.S().hero.cu,0);A.equal(draft.S().flags.kraftL,1);A.ok(draft.S().hero.cores.includes('implosion'));A.deepEqual(s,before);
+ A.throws(()=>draft.nexusLearnKraftCore('implosion'),/NEXUS_NATIVE_KRAFT_REQUIREMENTS/);
+});

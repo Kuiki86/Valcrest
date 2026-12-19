@@ -1614,7 +1614,15 @@
       "completion at Mutter Wispel"
     ],
     "ordinaryLesson": "unchanged",
-    "nexusCompletionCostAndProcedure": "PENDING_USER_REVIEW"
+    "nexusCompletionCostAndProcedure": {
+      "status": "USER_APPROVED",
+      "costCopper": 250,
+      "minutes": 120,
+      "usesExistingDailyKraftFlag": true,
+      "guaranteedAfterAllNexusAndLessonEvidence": true,
+      "requiresActualMutterWispelNightLessonContext": true,
+      "ordinaryLessonUnchanged": true
+    }
   },
   "modelQualifiedProfiles": [
     "kraftstoss",
@@ -1622,5 +1630,6 @@
     "umlenkfeld",
     "implosion",
     "005"
-  ]
+  ],
+  "profileApproval": "USER_APPROVED_ON_NATIVE_QUALIFICATION_ONLY"
 }

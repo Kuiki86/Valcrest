@@ -62,7 +62,7 @@ async function run(){
  for(const [engine,profile,viewport] of [[chromium,{}, {width:1280,height:900}],[webkit,devices['iPad Pro 11'],{width:834,height:1194}]]){
   const b=await engine.launch({headless:true});
   try{
-   const ctx=await b.newContext({...profile,viewport,serviceWorkers:'block'}),page=await ctx.newPage();await seed(page);
+   const ctx=await b.newContext({...profile,viewport,serviceWorkers:'block'}),page=await ctx.newPage();page.on('pageerror',e=>console.error('Nexus page error:',String(e.message).slice(0,300)));page.on('response',r=>{if(r.status()>=400&&r.url().includes('/integration/discovery/'))console.error('Nexus Discovery module HTTP',r.status(),r.url());});await seed(page);
    // No order: the actual workshop's teacher refers the hero to Nexus.
    await page.locator(teacher).click();await page.locator(root).waitFor();
    await forcedDraw(page,50);const xp=await page.evaluate(()=>({xp:H().xp,level:H().level}));

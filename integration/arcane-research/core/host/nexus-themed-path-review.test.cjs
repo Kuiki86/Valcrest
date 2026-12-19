@@ -2,7 +2,8 @@
 const test=require('node:test'),A=require('node:assert/strict');
 const C=require('../nexus2/catalog'),N=require('../nexus2/model');
 const {expectedLength,generateThemedPath:gen,checkThemedPath:check}=require('./nexus-themed-path-review.cjs');
-const ids=C.aspects.map(a=>a.id),out=new Map(ids.map(id=>[id,C.relations.filter(e=>e.from===id).map(e=>e.to)]));
+// Historical generic paths cannot cross into the separately qualified dynamics context.
+const ids=C.legacyAspects.map(a=>a.id),out=new Map(ids.map(id=>[id,C.legacyRelations.filter(e=>e.from===id).map(e=>e.to)]));
 const outgoing=(id,excluded)=>out.get(id).filter(x=>!excluded.includes(x));
 function paths(length){const r=[];function dfs(a){if(a.length===length){r.push(a);return;}for(const x of outgoing(a.at(-1),a))dfs([...a,x]);}for(const id of ids)dfs([id]);return r;}
 for(const type of [0,1,2,4,5,9])test('type '+type+': canonical simple geometry, explicit catalogue paths, wrong answers and deterministic seeds',()=>{

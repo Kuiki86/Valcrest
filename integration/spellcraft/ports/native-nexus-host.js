@@ -36,9 +36,9 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   ok(q&&id(q.requestId)&&q.expectedRunId===runId&&q.expectedSaveRevision===s.persist.revision,'NEXUS_STALE');
   const e=boundary.open(runId,q.expectedSaveRevision),n=copy(state(e.base));return {e,n,q};
  }
- function commit(x,draft,kind,fields=['spellcraft']){
+ function commit(x,draft,kind,fields=['spellcraft'],minutes=0){
   draft.spellcraft??={revision:0};draft.spellcraft.nexus=x.n;
-  return boundary.commit(x.e,draft,fields,{kind:'nexus-'+kind,actorId:ownerId,requestId:x.q.requestId});
+  return boundary.commit(x.e,draft,fields,{kind:'nexus-'+kind,actorId:ownerId,requestId:x.q.requestId,...(minutes?{minutes}:{})});
  }
  function close(n,day,reason){n.order.stage='closed';n.order.reason=reason;n.closedDay=day;}
  function makeBoard(o,i){
@@ -66,7 +66,7 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   const w=s.spellcraft?.workshop??{},progress=readProgress(w,ownerId,runId);
   return lessons.every(k=>Object.hasOwn(progress.awards,k));
  }
- function profileEligible(p){return p.kind==='core'&&game.nexusCoreEligible(p.id)===true;}
+ function profileEligible(p){return p.kind==='core'&&(game.nexusCoreEligible(p.id)===true||game.nexusPersonalEligible?.(p.id)===true||game.nexusKraftEligible?.(p.id)===true);}
  function draw(q){
   const x=open(q),{n,e}=x,day=e.base.day;
   ok(drawStatus(e.base,n)==='available','NEXUS_DAILY_GATE');
@@ -127,10 +127,30 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   ok(o?.stage==='development'&&o.id===q.orderId,'NEXUS_ORDER');
   const profile=Approved.profiles.find(p=>p.id===o.target?.id&&p.revision===o.target?.revision);
   ok(profile&&completedProof(o)&&profileEligible(profile)&&lessonsPassed(x.e.base,profile.lessons),'NEXUS_NATIVE_REQUIREMENTS');
-  // A core is learned into the same actual hero.cores set used by crafting.
-  // Does not invent a ready spell, grant XP, or change existing lesson flags.
-  const draft=copy(x.e.base);ok(!draft.hero.cores.includes(profile.id),'NEXUS_ALREADY_KNOWN');
-  draft.hero.cores.push(profile.id);close(x.n,draft.day,'developed');o.reward={coreId:profile.id};
+  // Native legacy cores use hero.cores; public Spellcraft cores use the
+  // established personal lesson record. Kraftwirken uses its real teacher,
+  // time and daily flag rather than the plain-core grant shortcut.
+  let draft;
+  if(game.nexusKraftEligible?.(profile.id)===true){
+   ok(game.nexusKraftCanComplete?.(profile.id)===true&&int(game.nexusKraftPrice,1),'NEXUS_NATIVE_KRAFT_REQUIREMENTS');
+   const isolated=openIsolated(x.e.base);
+   ok(typeof isolated.nexusLearnKraftCore==='function'&&isolated.nexusLearnKraftCore(profile.id)===true,'NEXUS_NATIVE_KRAFT_GRANT');
+   draft=isolated.S();
+   ok(draft.hero.cu===x.e.base.hero.cu-game.nexusKraftPrice&&draft.hero.cores.filter(k=>k===profile.id).length===1&&draft.flags.kraftL===1,'NEXUS_NATIVE_KRAFT_GRANT');
+   // The existing time writer handles midnight and its normal daily resets.
+   const finishedDay=draft.day+Math.floor(((draft.min??420)+120)/1440);
+   close(x.n,finishedDay,'developed');o.reward={coreId:profile.id};
+   commit(x,draft,'kraft-development',['spellcraft','hero','flags'],120);return read(false);
+  }else if(game.nexusPersonalEligible?.(profile.id)===true){
+   const isolated=openIsolated(x.e.base);
+   ok(typeof isolated.nexusLearnPersonalCore==='function'&&isolated.nexusLearnPersonalCore(profile.id)===true,'NEXUS_NATIVE_PERSONAL_GRANT');
+   draft=isolated.S();
+   ok(Object.values(draft.spellcraft?.personal??{}).some(e=>e.effectId===profile.id&&e.source==='lesson'&&e.rank===1),'NEXUS_NATIVE_PERSONAL_GRANT');
+  }else{
+   draft=copy(x.e.base);ok(game.nexusCoreEligible(profile.id)===true&&!draft.hero.cores.includes(profile.id),'NEXUS_ALREADY_KNOWN');
+   draft.hero.cores.push(profile.id);
+  }
+  close(x.n,draft.day,'developed');o.reward={coreId:profile.id};
   commit(x,draft,'development',['spellcraft','hero']);return read(false);
  }
  function decline(q){
@@ -177,7 +197,10 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
    view.discovery={id:o.discoveryId,created:!!discoveryRecord(s,o)};
   }else if(o?.stage==='development'){
    const profile=Approved.profiles.find(p=>p.id===o.target?.id&&p.revision===o.target?.revision);
-   view.lessons=copy(profile?.lessons??[]);view.canComplete=!!profile&&completedProof(o)&&profileEligible(profile)&&lessonsPassed(s,profile.lessons);
+   view.lessons=copy(profile?.lessons??[]);view.lessonsPassed=!!profile&&lessonsPassed(s,profile.lessons);
+   const kraft=!!profile&&game.nexusKraftProfile?.(profile.id)===true;
+   view.completionAt=kraft?'kraft':'workshop';
+   view.canComplete=!!profile&&completedProof(o)&&profileEligible(profile)&&view.lessonsPassed&&(!kraft||game.nexusKraftCanComplete?.(profile.id)===true);
   }
   return view;
  }
