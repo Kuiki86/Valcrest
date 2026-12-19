@@ -28,7 +28,24 @@ function audit(){
  if(new Set(teacherIds).size!==teacherIds.length)throw Error('NEXUS_NATIVE_TEACHER_DUPLICATE');
  const projected=Object.fromEntries(sections.map(k=>[k,frozenObject(bundle,k)]));
  const projectedCoreIds=[...new Set(Object.values(projected).flatMap(x=>[...(x.core?[x.core]:[]),...Object.keys(x.cores??{})]))];
- const quoteIds=Object.keys(frozenObject(bundle,'quotes'));
+ const quotes=frozenObject(bundle,'quotes'),quoteIds=Object.keys(quotes);
+ // Exact generated engine memberships, not names or development waves.
+ const mechanics={};function bind(id,family,definition){if(typeof id!=='string')return;(mechanics[id]??=[]).push({family,definition});}
+ for(const [family,x] of Object.entries(projected)){
+  if(x.core)bind(x.core,family,{mana:x.mana??x.coreMana??null,requirements:x.requirements??null,minCharacterLevel:x.minCharacterLevel??null});
+  for(const [id,def] of Object.entries(x.cores??{}))bind(id,family,def);
+  for(const [id,def] of Object.entries(x.fusions??{}))bind(id,family,def);
+  if(x.fusion)bind(x.fusion,family,x.ranks??null);if(x.bann)bind(x.bann,family,x.bannRanks??null);
+  if(family==='signal')for(const [id,def] of Object.entries(x.profiles??{}))bind(id,family,def);
+ }
+ // Original legacy CORES is a standalone literal. Read only this bounded
+ // section, never the game or arbitrary expressions; parse as JS literal in
+ // a fresh context with no capabilities. Values are original, not estimates.
+ const basis=read('data/app/01-basis.js'),match=basis.match(/const CORES=(\{[\s\S]*?\n\});\nconst FUSION=/);
+ if(!match)throw Error('NEXUS_NATIVE_LEGACY_REGISTRY');
+ const coreDefs=JSON.parse(JSON.stringify(require('node:vm').runInNewContext('('+match[1]+')',Object.create(null),{timeout:100,contextCodeGeneration:{strings:false,wasm:false}})));
+ for(const [id,def] of Object.entries(coreDefs))bind(id,'legacy:'+def.k+':'+def.sc+':'+def.el+':'+(def.cond??'-')+':'+(['push','pull','heavy','implode','chrono','kraft','fus'].filter(k=>def[k]).join('+')||'-'),def);
+
  const initialNative=new Set(data.cores.filter(c=>c.status==='legacy').map(c=>c.id)),newCores=data.cores.filter(c=>!initialNative.has(c.id));
  const knownIds=new Set([...initialNative,...teacherIds.filter(id=>projectedCoreIds.includes(id))]);
  const teacherOnly=teacherIds.filter(id=>!projectedCoreIds.includes(id)),bundleOnly=projectedCoreIds.filter(id=>!teacherIds.includes(id));
@@ -40,7 +57,7 @@ function audit(){
   originalNativeCores:initialNative.size,additionalCores:newCores.length,nativeTeacherAndBundleMapped:teacherIds.filter(id=>projectedCoreIds.includes(id)).length,
   missingNativeCoreBindings:missingCoreIds.length,registeredAdditionalFusions:data.pairs.length,bundledFusionQuotes:quoteIds.length,
   quotedWithMissingCoreRole:quotedWithMissingCoreRoleIds.length,quotedWithAllCoreRolesMapped:quoted.length-quotedWithMissingCoreRoleIds.length,notQuoted:notQuoted.length},
-  teacherIds,projectedCoreIds,teacherOnly,bundleOnly,unknownTeacher,unknownQuote,missingCoreIds,quotedWithMissingCoreRoleIds,notQuotedIds:notQuoted.map(p=>p.id),
+  mechanics,quotes,teacherIds,projectedCoreIds,teacherOnly,bundleOnly,unknownTeacher,unknownQuote,missingCoreIds,quotedWithMissingCoreRoleIds,notQuotedIds:notQuoted.map(p=>p.id),
   bundledFields:['shield',...sections],runtimeAvailabilityProven:false};
 }
 if(require.main===module)console.log(JSON.stringify(audit(),null,2));

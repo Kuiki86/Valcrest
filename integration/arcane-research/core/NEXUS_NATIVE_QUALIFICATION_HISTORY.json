@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "status": "HISTORICAL_NATIVE_EVIDENCE_NOT_CURRENT_RELEASE_GATE",
+  "evidence": [
+    {
+      "commit": "383943145d6edcf9eb757b88dec8e9a9db4ff1cf",
+      "workflowRun": 50479487683,
+      "job": 155758219327,
+      "workflowConclusion": "failure",
+      "scope": "Native learning-chain test cases passed independently of later browser test failure",
+      "profiles": [
+        {"id":"funke","seed":0,"status":"PASS"},
+        {"id":"frostsplitter","seed":0,"status":"PASS"}
+      ]
+    }
+  ],
+  "currentEvidence": "The CI native-study matrix emits a commit-bound report for each explicitly approved profile and each seed 0, 7, 23. Historical passes never substitute for current qualification."
+}

@@ -90,10 +90,20 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium webkit
-      - name: Native Funke learning chain and saved grant
+      - name: Native Nexus profile seed matrix and saved grants
+        env:
+          NEXUS_NATIVE_REPORT: ${{ runner.temp }}/nexus-native-profile-results.json
+          NEXUS_TEST_COMMIT: ${{ github.event.pull_request.head.sha }}
         run: |
           export ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)"
-          node --test integration/spellcraft/ports/native-study.contract.mjs
+          node --test --test-reporter=dot integration/spellcraft/ports/native-study.contract.mjs
+      - name: Native profile qualification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-native-profile-qualification
+          path: ${{ runner.temp }}/nexus-native-profile-results.json
+          if-no-files-found: warn
       - name: Real Nexus world, native inventory, save and Liber Inventorum
         shell: bash
         run: |

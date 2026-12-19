@@ -98,32 +98,54 @@ test('paid practical study lesson: decision 54 reservation, failure loss, renewe
  const b2=await api.openResearch(order(s,again,'p-open-2'));A.notEqual(b2.attemptId,a.attemptId);A.equal(s.discovery,undefined);
 });
 
-// Actual end-to-end Nexus development: an unknown native Funke core, its
-// already-qualified three Nexus puzzles, then the real sequential Thermica
-// workshop including THE-010's paid native environmental-engine bench.
-for(const target of ['funke','frostsplitter'])test('Nexus '+target+' development uses real completed Thermica lessons and one native core grant',async()=>{
+// Parameterized native qualification for the exact explicit approved catalogue.
+// Ordinary review entries never receive a fabricated native grant or lesson award.
+const nxApproved=require(arc+'/host/nexus-approved-catalog.cjs'),nxModel=require(arc+'/nexus2/model'),nxPlacement=require(arc+'/nexus2/placement');
+const nativeReport=[];
+for(const profile of nxApproved.profiles)for(const seed of [0,7,23])test('Nexus '+profile.id+' seed '+seed+': native learning, materials, resume, single reward',async()=>{
+ const target=profile.id,report={id:target,revision:profile.revision,seed,status:'FAILED'};nativeReport.push(report);
+ try{
  const {g,s,api}=setup();g.U().screen='game';g.U().view='story';
- s.hero.cores=s.hero.cores.filter(k=>k!==target);s.spells=s.spells.filter(k=>k.core!==target);if(target==='frostsplitter'&&!s.hero.cores.includes('funke'))s.hero.cores.push('funke');
- Object.assign(s.hero.mats,{staub:30,ess_feuer:9,ess_frost:9,ess_bindung:9});s.hero.mana=40;s.present=[g.SUBJ.bann[1]];
- const {createNativeNexusHost}=require('./native-nexus-host'),M=require(arc+'/nexus2/model'),approved=require(arc+'/host/nexus-approved-catalog.cjs');
+ // Known peers are only fixture inputs to the actual random eligibility pool.
+ s.hero.cores=s.hero.cores.filter(k=>k!==target);s.spells=s.spells.filter(k=>k.core!==target);
+ for(const peer of nxApproved.profiles)if(peer.id!==target&&peer.kind==='core'&&!s.hero.cores.includes(peer.id))s.hero.cores.push(peer.id);
+ Object.assign(s.hero.mats,{staub:100,ess_feuer:20,ess_frost:20,ess_bindung:20,tinte:20,arkankristall:20});s.hero.mana=40;
+ // All actual existing mentors are present for qualification fixtures; the
+ // real workshop still validates mentor, prerequisites, costs and answers.
+ s.present=['bann','geist','elementar','natur','verboten'].map(k=>g.SUBJ[k][1]);
+ const {createNativeNexusHost}=require('./native-nexus-host');
  const ports=g.spellcraftNativeNexusPorts();let count=0;
- const nexus=createNativeNexusHost({enabled:true,game:{...ports.game,save:g.saveOriginal},openIsolated:ports.openIsolated,randomInt:()=>0,newId:()=>('nexus-study-'+(++count))});
- const q=(extra={})=>({requestId:'nexus-study-request-'+(++count),expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,orderId:s.spellcraft?.nexus?.order?.id,...extra});
- A.equal(nexus.draw(q()).order.target,target);
- for(let i=0;i<3;i++){
-  const order=s.spellcraft.nexus.order,spec=approved.puzzle(target,order.target.revision,i,order.tasks[i].seed);
-  for(const [key,aspect] of Object.entries(M.solve(spec).solutions[0]))if(order.tasks[i].answer[key]!==aspect)A.equal(nexus.placement(q({taskIndex:i,change:{kind:'place',key,aspect}})).status,'ok');
-  A.equal(nexus.check(q({taskIndex:i})).status,'correct');
+ const host=()=>createNativeNexusHost({enabled:true,game:{...ports.game,save:g.saveOriginal},openIsolated:ports.openIsolated,randomInt:max=>max===0x100000000?seed:0,newId:()=>('nexus-study-'+(++count))});
+ let nexus=host();const q=(extra={})=>({requestId:'nexus-study-request-'+(++count),expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,orderId:s.spellcraft?.nexus?.order?.id,...extra});
+ A.equal(nexus.draw(q()).order.target,target);A.throws(()=>nexus.draw(q()),/NEXUS_DAILY_GATE/);
+ for(let i=0;i<profile.specs.length;i++){
+  const o=s.spellcraft.nexus.order,spec=nxApproved.puzzle(target,o.target.revision,i,o.tasks[i].seed);A.equal(o.tasks[i].seed,seed);
+  A.equal(nexus.check(q({taskIndex:i})).status,'incorrect');
+  const solution=nxModel.solve(spec).solutions[0];let checkedResume=false;
+  for(const [key,aspect] of Object.entries(solution)){
+   const state=s.spellcraft.nexus.order.tasks[i];if(state.answer[key]===aspect)continue;
+   const cost=nxPlacement.quote(spec.tier,state.extraPaid),before=structuredClone(s.hero.mats),change={kind:'place',key,aspect};
+   A.equal(nexus.placement(q({taskIndex:i,change})).status,'ok');for(const [k,n] of Object.entries(cost))A.equal(s.hero.mats[k],before[k]-n);
+   const paid=structuredClone(s.hero.mats);A.equal(nexus.placement(q({taskIndex:i,change})).status,'unchanged');A.deepEqual(s.hero.mats,paid);
+   if(!checkedResume){await g.flush();const saved=JSON.parse(await g.loadSave(3));A.deepEqual(saved.spellcraft.nexus,s.spellcraft.nexus);A.deepEqual(saved.hero.mats,paid);nexus=host();A.deepEqual(nexus.read().puzzle.answer,saved.spellcraft.nexus.order.tasks[i].answer);checkedResume=true;}
+  }
+  A.equal(nexus.check(q({taskIndex:i})).status,'correct');A.throws(()=>nexus.check(q({taskIndex:i})),/NEXUS_/);
  }
- A.equal(nexus.read().order.stage,'development');A.equal(nexus.read().canComplete,false);
- for(let i=1;i<=10;i++){
-  const taskId='THE-'+String(i).padStart(3,'0'),row=api.listResearch().rows.find(r=>r.taskId===taskId);
-  A.ok(row,'actual next Thermica lesson '+taskId);
-  const a=await api.openResearch(order(s,row,'nx-the-open-'+i));
-  const result=await api.completeResearch({requestId:'nx-the-done-'+i,attemptId:a.attemptId,expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,answer:solve(s,a.attemptId,taskId)});
+ A.equal(nexus.read().order.stage,'development');A.equal(nexus.read().canComplete,false);A.throws(()=>nexus.development(q()),/NEXUS_NATIVE_REQUIREMENTS/);
+ // The canonical native study order remains the authority, not a hardcoded
+ // THE-001..010 loop. Follow only the needed prefixes through their maxima.
+ const required=new Map();for(const id of profile.lessons){const [prefix,num]=id.split('-');required.set(prefix,Math.max(required.get(prefix)??0,Number(num)));}
+ for(const [prefix,max] of required)for(let i=1;i<=max;i++){
+  const taskId=prefix+'-'+String(i).padStart(3,'0'),row=api.listResearch().rows.find(r=>r.taskId===taskId);
+  A.ok(row,'actual next native lesson '+taskId);
+  const a=await api.openResearch(order(s,row,'nx-open-'+taskId));
+  const result=await api.completeResearch({requestId:'nx-done-'+taskId,attemptId:a.attemptId,expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,answer:solve(s,a.attemptId,taskId)});
   A.equal(result.success,true,taskId);
  }
  A.equal(nexus.read().canComplete,true);const before=s.spells.length;
  A.equal(nexus.development(q()).order.reason,'developed');A.equal(s.hero.cores.filter(k=>k===target).length,1);A.equal(s.spells.length,before);
- A.throws(()=>nexus.development(q()));await g.flush();const saved=JSON.parse(await g.loadSave(3));A.ok(saved.hero.cores.includes(target));
+ const rewarded=structuredClone(s.hero);A.throws(()=>nexus.development(q()));A.deepEqual(s.hero,rewarded);await g.flush();const saved=JSON.parse(await g.loadSave(3));A.equal(saved.hero.cores.filter(k=>k===target).length,1);A.deepEqual(saved.spellcraft.nexus,s.spellcraft.nexus);
+ report.status='PASS';report.checks=['native-eligibility','native-paid-placement','duplicate-placement','save-roundtrip','host-resume','native-lesson-chain','premature-grant-rejected','duplicate-reward-rejected','native-final-save'];
+ }catch(e){report.error=String(e.message).slice(0,200);throw e;}
 });
+test.after(()=>{if(process.env.NEXUS_NATIVE_REPORT){fs.writeFileSync(process.env.NEXUS_NATIVE_REPORT,JSON.stringify({commit:process.env.NEXUS_TEST_COMMIT??null,results:nativeReport},null,2)+'\n');}console.log('Native Nexus: '+nativeReport.filter(r=>r.status==='PASS').length+'/'+nativeReport.length+' approved seed scenarios passed');});

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "policy": "EXPLICIT_USER_APPROVAL_ONLY",
+  "profiles": [
+    {
+      "id": "funke",
+      "kind": "core",
+      "revision": "funke-20261219-v1",
+      "lessons": [
+        "THE-001",
+        "THE-010"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 1,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE3"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 2,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE3"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE3",
+            "THE5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frostsplitter",
+      "kind": "core",
+      "revision": "frostsplitter-20261219-v1",
+      "lessons": [
+        "THE-001",
+        "THE-002",
+        "THE-010"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 1,
+          "chain": [
+            "THE3",
+            "THE4",
+            "THE5"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "THE3",
+            "THE4",
+            "THE5",
+            "THE6"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "THE3",
+            "THE4",
+            "THE5",
+            "THE6"
+          ]
+        }
+      ]
+    }
+  ]
+}

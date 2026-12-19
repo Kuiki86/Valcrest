@@ -47,9 +47,9 @@ function spellcraftNativeNexusPorts(){
    for(const [,e] of spellcraftPersonalKnown())if(SPELLCRAFT_CORE_FAMILIES.includes(e.family))ids.add(e.effectId);
    return [...ids].sort().map(id=>({id,xp:coreXP(id)}));
   },
-  // Individually accepted native starter core, no canonical core prerequisites.
-  // Additional profiles must add their true native eligibility checks here.
-  nexusCoreEligible:id=>['funke','frostsplitter'].includes(id)&&CORES[id]?.k==='dmg'&&CORES[id]?.el===(id==='funke'?'feuer':'frost')&&CORES[id]?.m===2&&!profKnows(id)
+  // Generic native plain-core route only. Approved catalogue controls which
+  // particular profiles can reach it; special routes need their own real proof.
+  nexusCoreEligible:id=>Object.hasOwn(CORES,id)&&plainCore(id)&&!PROF_SPELLCRAFT[id]&&!profKnows(id)
  })});
 }
 let spellcraftNexusRuntimePromise=null;
@@ -322,8 +322,9 @@ async function spellcraftOpenResearchWorkshop(discipline=null){
   // Only filter the existing read projection. The original host validates
   // every start, answer, help, resource transaction and persisted result.
   const activeNexus=discipline===null&&spellcraftNexusOrder()?.stage==='development';
-  const filter=discipline??(activeNexus?'THE':null);
-  const api=filter===null?host:Object.freeze({...host,listResearch:()=>{const v=host.listResearch();return {...v,rows:v.rows.filter(r=>r.taskId.startsWith(filter+'-')||activeNexus&&!r.study)}}});
+  const nexusLessons=activeNexus?(await spellcraftNexusHost()).read(false).lessons??[]:[];
+  const filters=discipline!==null?[discipline]:activeNexus?[...new Set(nexusLessons.map(id=>id.split('-')[0]))]:null;
+  const api=filters===null?host:Object.freeze({...host,listResearch:()=>{const v=host.listResearch();return {...v,rows:v.rows.filter(r=>filters.some(f=>r.taskId.startsWith(f+'-'))||activeNexus&&!r.study)}}});
   const {mountWorkshopSelection}=await import(new URL('integration/spellcraft/ports/views.mjs',document.baseURI).href);
   if(!current()||$('#modal').classList.contains('on'))return;
   const initial=api.listResearch();

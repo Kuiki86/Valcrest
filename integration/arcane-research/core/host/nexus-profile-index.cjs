@@ -51,7 +51,10 @@ function project(review=R,native=audit()){
    id:p.id,name:s.name??p.name,kind,roles:[...roles],tieredTasks:structuredClone(p.tasks),
    directLessons:existing.map(id=>({id,focus:focus.get(id)})),
    proposedLessons:p.lessons.filter(id=>!existing.includes(id)).map(id=>({id,focus:focus.get(id)})),
-   canonical: {mana:s.mana??null,element:s.element??null,execution:s.execution??null},
+   canonical: {...structuredClone(s),mana:s.mana??null,element:s.element??null,execution:s.execution??null},
+   mechanics:structuredClone(native.mechanics?.[p.id]??[]),
+   nativeQuote:structuredClone(native.quotes?.[p.id]??null),
+   family: (native.mechanics?.[p.id]?.map(m=>m.family).sort().join('|')) || (s.family?'registry:'+s.family:(kind==='fusion'?'unresolved-fusion:'+roles.map(id=>native.mechanics?.[id]?.map(m=>m.family).sort().join('|')||id).sort().join('&'):'unresolved:'+p.id)),
    nativeStatus,blockers:[...(separate?['OUTSIDE_DRAW_SCOPE']:[]),...(nativeMissing?['MISSING_NATIVE_EVIDENCE']:[]),'SEMANTIC_DIFFICULTY_AND_CURRICULUM_APPROVAL_REQUIRED','NATIVE_ELIGIBILITY_AND_GRANT_PROOF_REQUIRED'],
    drawEligible:false
   });
