@@ -258,7 +258,7 @@ try:
         page.locator('#signalS1').select_option('1,3')
         page.locator('#mbox [data-a="signalCast"]').click()
         page.wait_for_function("!U.busy&&!U.play&&spellcraftSignalEffects(C()).some(x=>x.kind==='warning')")
-        assert page.evaluate("()=>{const e=C().en[0];e.role='heiler';e.rc=0;e.hp=100;e.max=999;return roleAct(e)}")
+        assert page.evaluate("()=>{const e=C().en[0];e.role='heiler';e.rc=0;e.hp=400;e.max=999;return roleAct(e)}")
         page.evaluate("()=>spellcraftSignalTick(C())")
         assert page.evaluate("()=>C().log.some(l=>String(l.t??l).includes('Frühwarnsystem: magisches Signal'))")
         page.evaluate("()=>{U.cmenu='zau';render();}")
@@ -266,8 +266,14 @@ try:
         page.locator('#signalS1').select_option('0,3')
         page.locator('#signalS2').select_option('4,3')
         page.locator('#signalAnchor').select_option(anchor)
+        # Keep the actual hostile healer below its heal threshold but above the surrender threshold.
+        assert page.evaluate("()=>C().en[0].hp/C().en[0].max>=.3")
+        assert page.evaluate("()=>H().mana>=spellcraftPersonalCost(S.spellcraft.personal['sig-net'])")
+        assert page.evaluate("()=>!C().scSummon&&!C().scConstruct&&!C().scImpulse&&!spellcraftSignalConcentration(C())")
         page.locator('#mbox [data-a="signalCast"]').click()
-        page.wait_for_function("!U.busy&&!U.play&&spellcraftSignalConcentration(C())")
+        page.wait_for_function("!U.busy&&!U.play")
+        state=page.evaluate("()=>({combat:!!C(),mana:H().mana,signals:C()?.scSignals,known:spellcraftSignalKnown(C()),log:C()?.log?.slice(-12),heroHP:H().hp,enemies:C()?.en?.map(e=>({hp:e.hp,x:e.x,y:e.y,shield:e.shield}))})")
+        assert page.evaluate("()=>!!C()&&spellcraftSignalConcentration(C())"),state
         region=page.evaluate("()=>spellcraftSignalEffects(C()).find(x=>x.kind==='network').rows[0]?.region")
         assert region and region[0]!=region[1],region
         assert page.evaluate("()=>spellcraftSignalEffects(C()).find(x=>x.kind==='network').rows.every(x=>Object.keys(x).join() === 'region')")
