@@ -17,11 +17,12 @@ const shuffle=(values,seed)=>{
 };
 function generateThemedTopology({type,tier,seed,aspects}){
  if(!Object.hasOwn(reviewKinds,type)||!Number.isInteger(type)||!distinct3(aspects))throw Error('NEXUS_TOPOLOGY_SPEC');
- const [a,b,c]=aspects;
- if(type===3&&(!stabilizerReviews.has(aspects.join('>'))||!N.link(a,b)||!N.link(b,c)))throw Error('NEXUS_STABILIZER_REVIEW');
- if(type===7&&(!N.link(a,b)||!N.link(b,c)||!N.link(c,a)))throw Error('NEXUS_THEME_CYCLE');
- if(type===8&&(!N.link(a,c)||!N.link(b,c)))throw Error('NEXUS_THEME_JUNCTION');
+ const [a,b,c]=aspects,context=C.contextFor(aspects);
+ if(type===3&&(!stabilizerReviews.has(aspects.join('>'))||!N.link(a,b,false,context)||!N.link(b,c,false,context)))throw Error('NEXUS_STABILIZER_REVIEW');
+ if(type===7&&(!N.link(a,b,false,context)||!N.link(b,c,false,context)||!N.link(c,a,false,context)))throw Error('NEXUS_THEME_CYCLE');
+ if(type===8&&(!N.link(a,c,false,context)||!N.link(b,c,false,context)))throw Error('NEXUS_THEME_JUNCTION');
  const p=structuredClone(N.generate(type,tier,seed)),keys=Object.keys(p.slots),witness={};
+ if(context)p.context=context;
  if(type===3){
   if(p.sources.length!==1||p.targets.length!==1||keys.length!==1||p.requireSlots.length!==1||p.slots[keys[0]].kind!=='anchor')throw Error('NEXUS_TOPOLOGY_GEOMETRY');
   const k=keys[0];p.fixed[p.sources[0]].aspect=a;p.fixed[p.targets[0]].aspect=c;p.pairs=[[k,b]];witness[k]=b;
@@ -39,7 +40,7 @@ function generateThemedTopology({type,tier,seed,aspects}){
  if(!N.evaluate(p,witness).ok)throw Error('NEXUS_THEME_WITNESS');
  for(let i=0;i<keys.length;i++){
   const k=keys[i],chosen=witness[k];
-  const candidates=C.aspects.filter(x=>x.id!==chosen&&x.discipline===rows.get(chosen).discipline&&!aspects.includes(x.id)).map(x=>x.id);
+  const candidates=C.aspectsFor(context).filter(x=>x.id!==chosen&&x.discipline===rows.get(chosen).discipline&&!aspects.includes(x.id)).map(x=>x.id);
   const good=[],wrong=[];
   // Temporarily extend only this domain to distinguish replacements.
   p.slots[k].allowed=[chosen,...candidates];

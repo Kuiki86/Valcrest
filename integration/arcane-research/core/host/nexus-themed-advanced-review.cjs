@@ -5,7 +5,7 @@
 const C=require('../nexus2/catalog'),N=require('../nexus2/model'),core=require('../core-reference');
 const rows=new Map(C.aspects.map(a=>[a.id,a])),types=new Set([0,1,4,9]);
 const isId=x=>rows.has(x),coord=([q,r],n)=>{while(n--)[q,r]=[-r,q+r];return q+','+r;};
-const outgoing=(id,excluded)=>C.relations.filter(e=>e.from===id&&!excluded.includes(e.to)).map(e=>e.to);
+const outgoing=(id,excluded)=>C.legacyRelations.filter(e=>e.from===id&&!excluded.includes(e.to)).map(e=>e.to);
 const shuffle=(xs,seed)=>{let b=[...xs],x=seed>>>0;for(let i=b.length-1;i>0;i--){x=(Math.imul(x^0x9e3779b9,1664525)+1013904223)>>>0;const j=x%(i+1);[b[i],b[j]]=[b[j],b[i]];}return b;};
 function generateThemedAdvanced({type,tier,seed,chain,alternate,branch}){
  if(!types.has(type)||![4,5].includes(tier)||!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('NEXUS_ADVANCED_THEME_SPEC');
@@ -39,7 +39,7 @@ function generateThemedAdvanced({type,tier,seed,chain,alternate,branch}){
  // tiles retain the original advanced model's single-option design.
  let wrongCount=0;
  for(const [i,c] of main.entries()){
-  const v=witness[c];const domain=C.aspects.filter(a=>a.discipline===rows.get(v).discipline&&!chain.includes(a.id)&&a.id!==branch&&a.id!==alternate).map(a=>a.id);
+  const v=witness[c];const domain=C.legacyAspects.filter(a=>a.discipline===rows.get(v).discipline&&!chain.includes(a.id)&&a.id!==branch&&a.id!==alternate).map(a=>a.id);
   const old=[...p.slots[c].allowed];p.slots[c].allowed=[...old,...domain];const wrong=domain.filter(a=>{const z=N.evaluate(p,{...witness,[c]:a});return z.valid&&!z.ok;});
   wrongCount+=wrong.length>0?1:0;p.slots[c].allowed=shuffle([...old,...shuffle(wrong,seed+i+1).slice(0,1)],seed+i+17);
  }

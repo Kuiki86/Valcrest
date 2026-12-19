@@ -5,7 +5,7 @@
 // qualify one candidate across three seeds using the actual review dispatcher.
 const C=require('../nexus2/catalog'),N=require('../nexus2/model'),R=require('../NEXUS_RESEARCH_ASSIGNMENTS_REVIEW.json');
 const {expectedLength}=require('./nexus-themed-path-review.cjs'),{generateThemedReview:gen,checkThemedReview:check}=require('./nexus-themed-review.cjs');
-const rows=new Map(C.aspects.map(a=>[a.id,a])),ids=[...rows.keys()],out=new Map(ids.map(id=>[id,C.relations.filter(e=>e.from===id).map(e=>e.to)]));
+const rows=new Map(C.legacyAspects.map(a=>[a.id,a])),ids=[...rows.keys()],out=new Map(ids.map(id=>[id,C.legacyRelations.filter(e=>e.from===id).map(e=>e.to)]));
 const outgoing=(id,excluded)=>out.get(id).filter(x=>!excluded.includes(x));
 const pathCache=new Map();
 function paths(length,causal=false){

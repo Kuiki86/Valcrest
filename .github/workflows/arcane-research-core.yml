@@ -107,7 +107,7 @@ jobs:
         run: |
           set -euo pipefail
           target="$RUNNER_TEMP/research-site/integration/arcane-research/core"
-          for path in index.html nexus2/presenter.js nexus2/placement.js browser_nexus_gestures.py presenter.js mechanica/dynamics.js mechanica/model.js mechanica/presenter.js mechanica/lessons.js mechanica/lectures.js; do
+          for path in index.html nexus2/presenter.js nexus2/placement.js nexus2/catalog.js nexus2/model.js nexus2/assets.js browser_nexus_gestures.py presenter.js mechanica/dynamics.js mechanica/model.js mechanica/presenter.js mechanica/lessons.js mechanica/lectures.js; do
             git show "$RESEARCH_HEAD:integration/arcane-research/core/$path" > "$target/$path"
           done
           python "$target/browser_nexus_gestures.py" "$target"

@@ -20,6 +20,12 @@ const dynamicsUI=Object.freeze({
   "mechanica/lectures.js": "6a757e34906785f071f0dd980724263e77706ed39f089a476f850447e49a36e1",
   "presenter.js": "45f1de8347071b515a4280a68eb3eba1dafc11e02726ce00d7b2efe2d6b1a280"
 });
+const dynamicsNexus=Object.freeze({
+  "nexus2/catalog.js": "3a5062fe72a42435f26baf270234d581d9d6f2dd402e710f6f9bf6a358ccedb7",
+  "nexus2/model.js": "e1f4dd940d41b85fde9c03c2e4c08e707f52d8212038feac949832ea52d07a96",
+  "nexus2/assets.js": "9a409f3bff05a317df7ac1bb36964b032b95feaa23cd36c9f02a5e1632530d3c",
+  "nexus2/presenter.js": "426bce5ab4f281c4cf8107e3e2b73987e259187571524961ec3618116f4647e5"
+});
 const dynamicsHtml='b717aa5f088967e8d63405a8ad09a1b60c57572de318ac053a4a5c5dfd018be0';
 function scriptsOf(html){
  const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
@@ -50,11 +56,12 @@ function assertApproved(root,sourceCommit,targetCommit=null){
  if(withoutNexusUI(normalized)!==withoutNexusUI(pinnedHtml))throw Error('ARCANE_NON_NEXUS_ENTRY_CHANGED');
  const expectedScripts=pinnedScripts.flatMap(s=>s==='nexus2/presenter.js'?['nexus2/placement.js',s]:extended&&s==='mechanica/model.js'?['mechanica/dynamics.js',s]:[s]);
  if(JSON.stringify(scriptsOf(currentHtml))!==JSON.stringify(expectedScripts))throw Error('ARCANE_NEXUS_UI_SCRIPT_LIST');
+ const contextExtension=createHash('sha256').update(readCurrent('nexus2/presenter.js')).digest('hex')===dynamicsNexus['nexus2/presenter.js'];
  for(const [file,expected] of Object.entries(nexusUI)){
   const actual=createHash('sha256').update(readCurrent(file)).digest('hex');
-  if(actual!==(extended&&file==='index.html'?dynamicsHtml:expected))throw Error('ARCANE_NEXUS_UI_PIN:'+file);
+  if(actual!==(extended&&file==='index.html'?dynamicsHtml:contextExtension&&file==='nexus2/presenter.js'?dynamicsNexus[file]:expected))throw Error('ARCANE_NEXUS_UI_PIN:'+file);
  }
- const changed=extended?Object.entries(dynamicsUI):[];
+ const changed=[...(extended?Object.entries(dynamicsUI):[]),...(contextExtension?Object.entries(dynamicsNexus):[])];
  for(const [file,expected] of changed){
   const actual=createHash('sha256').update(readCurrent(file)).digest('hex');
   if(actual!==expected)throw Error('ARCANE_DYNAMICS_PIN:'+file);

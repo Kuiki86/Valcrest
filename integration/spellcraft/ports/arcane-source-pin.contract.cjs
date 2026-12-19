@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'../../..'),base='integration/arcane-research/
 const git=(cwd,...args)=>execFileSync('git',args,{cwd,encoding:'utf8',stdio:['ignore','pipe','pipe']});
 const old=git(root,'show',original+':'+base+'index.html');
 const paths=[...old.matchAll(/<script src="([^\"]+)"/g)].map(m=>m[1]);
-const ui=['index.html','nexus2/presenter.js','nexus2/placement.js','presenter.js','mechanica/dynamics.js','mechanica/model.js','mechanica/presenter.js','mechanica/lessons.js','mechanica/lectures.js'];
+const ui=['index.html','nexus2/presenter.js','nexus2/placement.js','presenter.js','mechanica/dynamics.js','mechanica/model.js','mechanica/presenter.js','mechanica/lessons.js','mechanica/lectures.js','nexus2/catalog.js','nexus2/model.js','nexus2/assets.js'];
 function fixture(t){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'valcrest-nexus-pin-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const write=(f,s)=>{const name=path.join(dir,base,f);fs.mkdirSync(path.dirname(name),{recursive:true});fs.writeFileSync(name,s);};
  git(dir,'init','-q');write('index.html',old);for(const f of paths)write(f,'// approved fixture '+f+'\n');write('arcana/not-entry-model.js','// approved model\n');

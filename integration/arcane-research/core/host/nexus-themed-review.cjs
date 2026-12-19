@@ -20,7 +20,7 @@ function generateThemedReview(spec){
 // accidental use of the original generic check(), which regenerates by seed.
 function projectThemedReviewBoard(spec){
  const p=generateThemedReview(spec);
- const keys=['type','tier','seed','radius','fixed','slots','sources','targets','requireSlots','cycle','causal','optimal','initial','budget','advanced','theme'];
+ const keys=['type','tier','seed','radius','fixed','slots','sources','targets','requireSlots','cycle','causal','optimal','initial','budget','advanced','theme','context'];
  return {revision,...Object.fromEntries(keys.filter(k=>Object.hasOwn(p,k)).map(k=>[k,structuredClone(p[k])]))};
 }
 function checkThemedReview(spec,answer){return N.evaluate(generateThemedReview(spec),answer);}

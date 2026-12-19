@@ -12,13 +12,20 @@ function expectedLength(type,tier){
  return type===2?Math.min(4,Math.max(3,tier)):Math.max(3,Math.min(5,tier+1)+1);
 }
 function generateThemedPath({type,tier,seed,chain,branch}){
- const length=expectedLength(type,tier),branched=type===1||type===9,optimal=type===4||type===9;
- if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||!Array.isArray(chain)||chain.length!==length||new Set(chain).size!==length||!chain.every(isId))throw Error('NEXUS_PATH_SPEC');
- if(!chain.slice(1).every((x,i)=>N.link(chain[i],x)))throw Error('NEXUS_PATH_RELATION');
- if(branched?(!isId(branch)||chain.includes(branch)||!N.link(chain.at(-2),branch)):branch!==undefined)throw Error('NEXUS_PATH_BRANCH');
+ const nominal=expectedLength(type,tier),branched=type===1||type===9,optimal=type===4||type===9;
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||!Array.isArray(chain)||new Set(chain).size!==chain.length||!chain.every(isId))throw Error('NEXUS_PATH_SPEC');
+ const context=C.contextFor([...chain,branch]);
+ // Real diverging relationships need not branch from the penultimate tile.
+ // For an early branch, the secondary target is itself a paid required slot,
+ // so the original placement count is preserved.
+ const earlyBranch=type===1&&context===C.dynamicsContext&&chain.length===nominal-1;
+ const length=chain.length;
+ if(length!==nominal&&!earlyBranch)throw Error('NEXUS_PATH_SPEC');
+ if(!chain.slice(1).every((x,i)=>N.link(chain[i],x,false,context)))throw Error('NEXUS_PATH_RELATION');
+ if(branched?(!isId(branch)||chain.includes(branch)||!N.link(earlyBranch?chain[0]:chain.at(-2),branch,false,context)):branch!==undefined)throw Error('NEXUS_PATH_BRANCH');
  const rot=seed%6,k=(q,r)=>coord([q,r],rot),left=-Math.floor((length-1)/2);
  const pos=i=>optimal&&i>=2?[left+i-1,1]:[left+i,0];
- const p={revision:N.revision,type,tier,seed,radius:tier,fixed:{},slots:{},sources:[],targets:[],requireSlots:[],pairs:[],cycle:false,causal:false,optimal,initial:{},budget:0,theme:{kind:'review-explicit-path-v1'}};
+ const p={revision:N.revision,type,tier,seed,radius:tier,fixed:{},slots:{},sources:[],targets:[],requireSlots:[],pairs:[],cycle:false,causal:false,optimal,initial:{},budget:0,theme:{kind:'review-explicit-path-v1'},...(context?{context}:{})};
  const field=(i,kind,aspect)=>{const c=k(...pos(i));p.fixed[c]={kind,aspect};return c;};
  const desired={},witness={};
  const slot=(c,kind,aspect,required=true)=>{if(Object.hasOwn(p.fixed,c)||Object.hasOwn(p.slots,c))throw Error('NEXUS_PATH_COLLISION');p.slots[c]={kind,allowed:[aspect]};desired[c]=aspect;if(required)witness[c]=aspect;return c;};
@@ -30,7 +37,7 @@ function generateThemedPath({type,tier,seed,chain,branch}){
   if(type===2)p.pairs.push([c,chain[i]]);
   if(type===9&&i===2)p.requireSlots.push(c);
  }
- if(branched){const [q,r]=pos(length-2),c=k(q,r+1);if(Object.hasOwn(p.fixed,c)||Object.hasOwn(p.slots,c))throw Error('NEXUS_PATH_COLLISION');p.fixed[c]={kind:'target',aspect:branch};p.targets.push(c);}
+ if(branched){const [q,r]=pos(earlyBranch?0:length-2),c=k(q,r+1);if(Object.hasOwn(p.fixed,c)||Object.hasOwn(p.slots,c))throw Error('NEXUS_PATH_COLLISION');if(earlyBranch){slot(c,'junction',branch);p.requireSlots.push(c);}else p.fixed[c]={kind:'target',aspect:branch};p.targets.push(c);}
  if(optimal)slot(k(left,1),'free',chain[1],false);
  const cells=new Set(core.hex(tier).map(a=>a.join(',')));
  if([...Object.keys(p.fixed),...Object.keys(p.slots)].some(x=>!cells.has(x)))throw Error('NEXUS_PATH_GEOMETRY');
@@ -43,7 +50,7 @@ function generateThemedPath({type,tier,seed,chain,branch}){
  // Add meaningful options from the correct aspect's discipline. Every board
  // is re-qualified afterwards; accidental shorter routes are not accepted.
  for(const [i,c] of Object.keys(p.slots).entries()){
-  const a=anchor.get(c),v=desired[c],domain=C.aspects.filter(x=>x.id!==v&&x.discipline===rows.get(v).discipline&&!chain.includes(x.id)&&x.id!==branch).map(x=>x.id);
+  const a=anchor.get(c),v=desired[c],domain=C.aspectsFor(context).filter(x=>x.id!==v&&x.discipline===rows.get(v).discipline&&!chain.includes(x.id)&&x.id!==branch).map(x=>x.id);
   p.slots[c].allowed=[v,...domain];
   const wrong=[],good=[];
   for(const x of domain){const r=N.evaluate(p,{...a,[c]:x});if(!r.valid)throw Error('NEXUS_PATH_DOMAIN');(r.ok?good:wrong).push(x);}

@@ -12,7 +12,7 @@ const groups={
  VIT:['Lichtnahrung','Zelle','Wasseraufnahme','Osmose','Stofftransport','Atmung','Lebenskraft','Ökosystem']
 };
 const disciplines={ARC:'Arcana',MEC:'Mechanica',ELE:'Electrica',OPT:'Optica',ALC:'Alchemica',THE:'Thermica',MAT:'Materia',VIT:'Vitalis'};
-const aspects=Object.entries(groups).flatMap(([discipline,names])=>names.map((name,i)=>({id:discipline+(i+1),discipline,name,status:'proposal'})));
+const legacyAspects=Object.entries(groups).flatMap(([discipline,names])=>names.map((name,i)=>({id:discipline+(i+1),discipline,name,status:'proposal'})));
 // [origin, destination, relation in the given direction, causal in stated lab context]
 const rows=[
  ['ARC1','ARC2','wiederholte Schwingung besitzt einen Takt'],['ARC2','ARC3','bei fester Ausbreitungsdrift bestimmt der Takt den Wellenschritt'],['ARC3','ARC4','ein Wegunterschied bestimmt bei gleicher Wellenlänge den Versatz'],['ARC4','ARC5','der Versatz beeinflusst die Überlagerung',1],['ARC5','ARC6','Überlagerung verändert die resultierende Potenz',1],['ARC6','ARC7','Potenz wird bei Resonanz untersucht'],['ARC7','ARC8','Resonanzkurven werden durch Dämpfung begrenzt'],['ARC8','ARC6','Dämpfung senkt die Antwortpotenz bei gegebener Anregung',1],
@@ -25,8 +25,30 @@ const rows=[
  ['VIT1','VIT2','Lichtnahrung bezeichnet Photosynthese in geeigneten Zellen'],['VIT2','VIT3','Wurzelzellen nehmen Wasser auf'],['VIT3','VIT4','Osmose trägt zur Wasseraufnahme bei (Erklärungsbezug)'],['VIT4','VIT5','Osmose ist ein besonderer Stofftransport'],['VIT5','VIT6','Stofftransport stellt Substrate für Atmung bereit'],['VIT6','VIT7','Zellatmung liefert nutzbare chemische Energie',1],['VIT7','VIT8','Lebensprozesse sind in Ökosysteme eingebettet'],['VIT2','VIT6','Zellatmung findet in Zellen statt'],
  ['THE2','MAT1','Wärmeübertragung ändert den Energiezustand von Materie'],['MAT1','THE5','Materie kann verschiedene Zustände haben'],['THE5','THE4','Erstarrung von Wasser kann Frostbildung bewirken'],['THE3','THE5','Temperatur und Druck beeinflussen Zustände'],['THE2','MEC7','Wärme ist Energieübertragung'],['MEC7','THE2','mechanische Dissipation kann Wärme übertragen',1],['ELE5','THE2','elektrische Leistung kann Wärme übertragen',1],['OPT1','VIT1','Licht liefert Energie für Photosynthese',1],['ALC5','ELE1','Ionen tragen Ladung'],['MAT5','ALC1','Bindungen verbinden Teilchen'],['ARC5','OPT5','Interferenz kann spektral untersucht werden'],['MEC3','MAT7','Belastung kann bei gegebener Geometrie Risswachstum auslösen',1],['VIT3','THE6','Wasseraufnahme benötigt verfügbares flüssiges Wasser']
 ];
-const relations=rows.map(([from,to,label,causal])=>({from,to,label,causal:!!causal}));
+const legacyRelations=rows.map(([from,to,label,causal])=>({from,to,label,causal:!!causal}));
+// Owner approved 19.12: five physics terms and eight contextual relations.
+ // MEC1/MEC3 keep their original definitions. In the dynamics study only,
+ // MEC3 is the resultant force for acceleration/impulse, or one partner's
+ // interaction force for the explicitly noncausal Gegenkraft relation.
+const dynamicsContext='mechanica-dynamics-v1';
+const dynamicsNames=['Drift','Driftänderung','Trägheit','Schwungsiegel','Gegenkraft'];
+const dynamicsAspects=dynamicsNames.map((name,i)=>({id:'MEC'+(9+i),discipline:'MEC',name,status:'approved-contextual'}));
+groups.MEC.push(...dynamicsNames);
+const dynamicsRelations=[
+ ['MEC1','MEC11','Masse ist Maß der translatorischen Trägheit.'],
+ ['MEC3','MEC10','Nur die resultierende Kraft bestimmt bei konstanter gegebener Masse die Driftänderung.',1],
+ ['MEC11','MEC10','Bei gleicher resultierender Kraft führt größere Masse zu kleinerer Driftänderung.'],
+ ['MEC10','MEC9','Driftänderung über eine Zeitspanne ändert die gerichtete Drift; bei a = 0 bleibt sie konstant.',1],
+ ['MEC1','MEC12','Bei gegebener Drift ist das Schwungsiegel (Impuls) proportional zur Masse.'],
+ ['MEC9','MEC12','Bei gegebener Masse bestimmt die gerichtete Drift das Schwungsiegel.'],
+ ['MEC3','MEC12','Resultierende Kraft über eine Zeitspanne ändert das Schwungsiegel.',1],
+ ['MEC3','MEC13','Wechselwirkungskräfte sind gleich groß, entgegengesetzt und wirken auf zwei verschiedene Körper.']
+].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:dynamicsContext}));
+const aspects=[...legacyAspects,...dynamicsAspects],relations=[...legacyRelations,...dynamicsRelations];
+const contextFor=ids=>ids.some(id=>dynamicsAspects.some(a=>a.id===id))?dynamicsContext:undefined;
+const relationsFor=context=>context===dynamicsContext?dynamicsRelations:context===undefined?legacyRelations:[];
+const aspectsFor=context=>context===dynamicsContext?aspects:context===undefined?legacyAspects:[];
 const fieldTypes={source:'Ursiegel',target:'Zielsiegel',free:'Leertafel',blocked:'Versiegelter Stein',fixed:'Gebundene Tafel',filter:'Fachschleuse',bridge:'Wegetafel',anchor:'Stabilitätsanker',fault:'Fehltafel',junction:'Knotensiegel'};
 const types=['Wissenspfad','Wissensnetz','Aspektvervollständigung','Stabilisierung','Aspektbudget','Fehlerdiagnose','Kausalkette','Kreislauf','Runenkonstruktion','Meisterkonstruktion'];
-const api={groups,disciplines,aspects,relations,fieldTypes,types};if(typeof module==='object')module.exports=api;else root.NexusCatalog=api;
+const api={groups,disciplines,aspects,relations,legacyAspects,legacyRelations,dynamicsContext,contextFor,relationsFor,aspectsFor,fieldTypes,types};if(typeof module==='object')module.exports=api;else root.NexusCatalog=api;
 })(globalThis);

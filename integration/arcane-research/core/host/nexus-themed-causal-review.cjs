@@ -9,15 +9,16 @@ const rows=new Map(C.aspects.map(a=>[a.id,a]));
 const distinct3=x=>Array.isArray(x)&&x.length===3&&new Set(x).size===3&&x.every(a=>rows.has(a));
 function generateThemedCausalChain({tier,seed,chain}){
  if(!distinct3(chain))throw Error('NEXUS_THEME_CHAIN');
- const [source,middle,target]=chain;
- if(!N.link(source,middle,true)||!N.link(middle,target,true))throw Error('NEXUS_THEME_CAUSAL');
+ const [source,middle,target]=chain,context=C.contextFor(chain);
+ if(!N.link(source,middle,true,context)||!N.link(middle,target,true,context))throw Error('NEXUS_THEME_CAUSAL');
  // Use only existing named aspects as options in the middle tile. The same
  // evaluator, not a hardcoded answer flag, must distinguish a distractor.
- const wrong=C.aspects.filter(a=>a.id!==middle&&a.id!==source&&a.id!==target&&a.discipline===rows.get(middle).discipline&&
-  !(N.link(source,a.id,true)&&N.link(a.id,target,true))).map(a=>a.id);
+ const wrong=C.aspectsFor(context).filter(a=>a.id!==middle&&a.id!==source&&a.id!==target&&a.discipline===rows.get(middle).discipline&&
+  !(N.link(source,a.id,true,context)&&N.link(a.id,target,true,context))).map(a=>a.id);
  if(!wrong.length)throw Error('NEXUS_THEME_NO_DISTRACTOR');
  const p=structuredClone(N.generate(6,tier,seed)),keys=Object.keys(p.slots);
  if(p.sources.length!==1||p.targets.length!==1||keys.length!==1||p.causal!==true)throw Error('NEXUS_THEME_GEOMETRY');
+ if(context)p.context=context;
  const k=keys[0];
  p.fixed[p.sources[0]].aspect=source;p.fixed[p.targets[0]].aspect=target;
  const choices=[middle,wrong[seed%wrong.length]];

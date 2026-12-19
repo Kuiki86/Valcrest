@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "PROPOSAL_ONLY_NO_NEXUS_CATALOG_MUTATION",
+  "status": "APPROVED_CONTEXTUAL_CATALOG_PROFILE_QUALIFICATION_PENDING_NATIVE",
   "lessonId": "MEC-009",
   "modelRevision": "mec009-dynamics-001",
   "stationTypes": [
@@ -9,27 +9,37 @@
     "reaction",
     "collision"
   ],
-  "approval": "PENDING_SEPARATE_NEXUS_ASPECT_REVIEW",
+  "approval": "USER_APPROVED_FIVE_ASPECTS_EIGHT_CONDITIONAL_RELATIONS_2026_12_19",
   "aspects": [
     {
       "name": "Drift",
-      "definition": "Gerichtete Geschwindigkeit v, nicht Weg oder Beschleunigung."
+      "definition": "Gerichtete Geschwindigkeit v, nicht Weg oder Beschleunigung.",
+      "catalogId": "MEC9",
+      "assets": "SCHEMATIC_FALLBACK_PAINTED_ART_PENDING"
     },
     {
       "name": "Driftänderung",
-      "definition": "Beschleunigung a: Änderung des Geschwindigkeitsvektors pro Zeit."
+      "definition": "Beschleunigung a: Änderung des Geschwindigkeitsvektors pro Zeit.",
+      "catalogId": "MEC10",
+      "assets": "SCHEMATIC_FALLBACK_PAINTED_ART_PENDING"
     },
     {
       "name": "Trägheit",
-      "definition": "Widerstand gegen Änderung des Bewegungszustands, Masse als Maß."
+      "definition": "Widerstand gegen Änderung des Bewegungszustands, Masse als Maß.",
+      "catalogId": "MEC11",
+      "assets": "SCHEMATIC_FALLBACK_PAINTED_ART_PENDING"
     },
     {
       "name": "Schwungsiegel",
-      "definition": "Gerichteter Impuls p = m·v, kein Schaden und keine kinetische Energie."
+      "definition": "Gerichteter Impuls p = m·v, kein Schaden und keine kinetische Energie.",
+      "catalogId": "MEC12",
+      "assets": "SCHEMATIC_FALLBACK_PAINTED_ART_PENDING"
     },
     {
       "name": "Gegenkraft",
-      "definition": "Kraft des Wechselwirkungspartners auf den anderen Körper, nicht die Kraft, die am selben Körper eine Belastung ausgleicht."
+      "definition": "Kraft des Wechselwirkungspartners auf den anderen Körper, nicht die Kraft, die am selben Körper eine Belastung ausgleicht.",
+      "catalogId": "MEC13",
+      "assets": "SCHEMATIC_FALLBACK_PAINTED_ART_PENDING"
     }
   ],
   "relations": [
@@ -85,7 +95,7 @@
   "constraints": [
     "Alle Relationen gelten nur im benannten Lehrkontext; insbesondere ist Gewichtskraft nicht die resultierende Kraft.",
     "Keine automatische Verknüpfung von Impuls, Energie, Schaden, Stoßdistanz, Resistenz oder Kampfwerten.",
-    "Keine neuen Kern- oder Fusionsdefinitionen; nach Abnahme die bestehenden Generatoren sowie die bestätigten Profilzahlen und Stufen verwenden.",
+    "Keine neuen Kern- oder Fusionsdefinitionen; die bestehenden Generatoren sowie die bestätigten Profilzahlen und Stufen verwenden.",
     "Die ursprüngliche Lektion und ihr ursprünglicher Modellstand bleiben für gespeicherte Versuche weiter prüfbar."
   ],
   "affectedProfiles": [
@@ -246,6 +256,17 @@
         "ARC-002",
         "ARC-013",
         "MEC-009"
+      ],
+      "status": "REVIEW_REQUIRED_NO_GRANT"
+    },
+    {
+      "id": "implosion",
+      "family": "legacy:dmg:Kraftwirken:erde:stunned:implode+kraft",
+      "existingDirectLessons": [],
+      "existingProposedLessons": [
+        "MEC-005",
+        "MEC-009",
+        "MEC-013"
       ],
       "status": "REVIEW_REQUIRED_NO_GRANT"
     }
@@ -1582,5 +1603,24 @@
         }
       ]
     }
-  }
+  },
+  "nexusContext": "mechanica-dynamics-v1",
+  "kraftAccess": {
+    "status": "USER_APPROVED",
+    "requirements": [
+      "existing kraftOpen guild access",
+      "native school sequence",
+      "existing character-level gate",
+      "completion at Mutter Wispel"
+    ],
+    "ordinaryLesson": "unchanged",
+    "nexusCompletionCostAndProcedure": "PENDING_USER_REVIEW"
+  },
+  "modelQualifiedProfiles": [
+    "kraftstoss",
+    "kraftzug",
+    "umlenkfeld",
+    "implosion",
+    "005"
+  ]
 }
