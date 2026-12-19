@@ -46,3 +46,16 @@ test('existing structured adapter: only MEC-009 changes, legacy descriptor remai
   A.match(prompt.description,/Trägheitsbahn.*Beschleunigungsprüfstand.*Rückstoßkammer.*Sphärische Stoßbahn/);
  }
 });
+test('active historical installation stays available; completed awards and new attempts use current installation',()=>{
+ const {selectNativeResearchHost}=require('../../../spellcraft/ports/mechanica-dynamics-research');
+ const legacy={enabled:true,catalog:()=>({revision:'old'})},current={enabled:true,catalog:()=>({revision:'new'})};
+ const select=save=>selectNativeResearchHost(save,()=>legacy,()=>current);
+ A.equal(select({}),current);
+ const save={spellcraft:{workshop:{attempts:{a:{status:'open',researchCatalogRevision:'old'}}}}};
+ A.equal(select(save),legacy);
+ save.spellcraft.workshop.attempts.a.status='completed';A.equal(select(save),current);
+ save.discovery={records:[{stage:'researching',researchAssignment:{assignment:{researchCatalogRevision:'old'}}}]};
+ A.equal(select(save),legacy);
+ save.discovery.records[0].stage='complete';A.equal(select(save),current);
+ save.spellcraft.workshop.attempts.b={status:'open',researchCatalogRevision:'new'};A.equal(select(save),current);
+});

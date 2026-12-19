@@ -38,4 +38,17 @@ function createDynamicsResearch(config){
   publicPrompt:(saved,binding)=>verify(saved,binding).publicPrompt(saved,binding)
  });
 }
-module.exports=Object.freeze({createDynamicsResearch});
+// The installation/catalog digest also binds all existing active assignments.
+ // Never silently rebase a persisted plan. Complete the old installation's
+ // outstanding work first; a later host installation can use the new model.
+function selectNativeResearchHost(save,legacyFactory,currentFactory){
+ const revisions=[
+  ...Object.values(save?.spellcraft?.workshop?.attempts??{}).filter(a=>a.status==='open').map(a=>a.researchCatalogRevision),
+  ...(save?.discovery?.records??[]).filter(r=>r.stage==='researching').map(r=>r.researchAssignment?.assignment?.researchCatalogRevision)
+ ].filter(r=>typeof r==='string');
+ if(!revisions.length)return currentFactory();
+ const legacy=legacyFactory();
+ if(legacy.enabled&&revisions.includes(legacy.catalog().revision))return legacy;
+ return currentFactory();
+}
+module.exports=Object.freeze({createDynamicsResearch,createLegacyResearch:createStructuredResearch,selectNativeResearchHost});

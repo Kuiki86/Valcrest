@@ -1,8 +1,7 @@
 'use strict';
-// Decision 54/55: models, lecture data and all non-Nexus scripts remain
-// byte-identical to the approved Arcane Research source. The explicitly
-// reviewed 19.12 Nexus interaction layer has its own exact byte pin, not a
-// general exclusion from the original source check.
+// Decision 54/55: original models, lecture data and scripts remain pinned.
+// The separately reviewed Nexus UI and MEC-009 extension have exact byte
+// pins, not broad exclusions from the historical source check.
 const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process'),{createHash}=require('node:crypto');
 const base='integration/arcane-research/core/';
 const models=['arcana','mechanica','labs','scene-data','core-reference.js','curriculum.js'].map(p=>base+p);
@@ -34,13 +33,15 @@ function approvedPaths(root){
 function withoutNexusUI(html){
  return html.replace(/<style id="n2-gesture-style">[\s\S]*?<\/style>/,'').replace(/<section id="nexus2">[\s\S]*?<\/section>/,'<section id="nexus2"></section>').replace('<script src="nexus2/placement.js"></script>','');
 }
-function assertApprovedSource(root,sourceCommit){
+function assertApproved(root,sourceCommit,targetCommit=null){
  if(!/^[a-f0-9]{40}$/.test(sourceCommit??''))throw Error('ARCANE_SOURCE_COMMIT_REQUIRED');
  const pinnedHtml=execFileSync('git',['show',sourceCommit+':'+base+'index.html'],{cwd:root,encoding:'utf8'});
- const currentHtml=fs.readFileSync(path.join(root,base,'index.html'),'utf8');
+ if(targetCommit!==null&&!/^[a-f0-9]{40}$/.test(targetCommit))throw Error('ARCANE_TARGET_COMMIT_REQUIRED');
+ const readCurrent=file=>targetCommit?execFileSync('git',['show',targetCommit+':'+base+file],{cwd:root,encoding:'utf8'}):fs.readFileSync(path.join(root,base,file),'utf8');
+ const currentHtml=readCurrent('index.html');
  const pinnedScripts=scriptsOf(pinnedHtml);
- const check=paths=>execFileSync('git',['diff','--exit-code',sourceCommit,'--',...paths],{cwd:root,stdio:'pipe'});
- if(currentHtml===pinnedHtml){check(approvedPaths(root));return;}
+ const check=paths=>execFileSync('git',['diff','--exit-code',sourceCommit,...(targetCommit?[targetCommit]:[]),'--',...paths],{cwd:root,stdio:'pipe'});
+ if(currentHtml===pinnedHtml){check([...models,base+'index.html',...pinnedScripts.map(s=>base+s)]);return;}
  // Only the precise Nexus UI bytes reviewed in #267 and the #264 native host mount are accepted. Old lesson
  // paths and model code still use the original git pin, not the new UI pin.
  const dynamicsScript='<script src="mechanica/dynamics.js"></script>\n';
@@ -50,14 +51,16 @@ function assertApprovedSource(root,sourceCommit){
  const expectedScripts=pinnedScripts.flatMap(s=>s==='nexus2/presenter.js'?['nexus2/placement.js',s]:extended&&s==='mechanica/model.js'?['mechanica/dynamics.js',s]:[s]);
  if(JSON.stringify(scriptsOf(currentHtml))!==JSON.stringify(expectedScripts))throw Error('ARCANE_NEXUS_UI_SCRIPT_LIST');
  for(const [file,expected] of Object.entries(nexusUI)){
-  const actual=createHash('sha256').update(fs.readFileSync(path.join(root,base,file))).digest('hex');
+  const actual=createHash('sha256').update(readCurrent(file)).digest('hex');
   if(actual!==(extended&&file==='index.html'?dynamicsHtml:expected))throw Error('ARCANE_NEXUS_UI_PIN:'+file);
  }
  const changed=extended?Object.entries(dynamicsUI):[];
  for(const [file,expected] of changed){
-  const actual=createHash('sha256').update(fs.readFileSync(path.join(root,base,file))).digest('hex');
+  const actual=createHash('sha256').update(readCurrent(file)).digest('hex');
   if(actual!==expected)throw Error('ARCANE_DYNAMICS_PIN:'+file);
  }
  check([...models,...pinnedScripts.filter(s=>s!=='nexus2/presenter.js').map(s=>base+s),...changed.map(([file])=>':(exclude)'+base+file)]);
 }
-module.exports={approvedPaths,assertApprovedSource};
+const assertApprovedSource=(root,sourceCommit)=>assertApproved(root,sourceCommit);
+const assertApprovedTree=(root,sourceCommit,targetCommit)=>assertApproved(root,sourceCommit,targetCommit);
+module.exports={approvedPaths,assertApprovedSource,assertApprovedTree};
