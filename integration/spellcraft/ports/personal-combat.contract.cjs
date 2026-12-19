@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward','spellcraftSummonAct','spellcraftSummonCommand','spellcraftSummonTick','spellcraftWebTurn','spellcraftSummonOriginal','spellcraftSummonOptions','spellcraftSummonTarget','spellcraftSummonHit','spellcraftShadowAura','spellcraftGhostDistracts','spellcraftSummonCond','spellcraftSummonHurt','spellcraftWardMove','spellcraftWardRemote','spellcraftWardRelease','spellcraftWardReconcile','spellcraftWardTargets','spellcraftWardInteract','gHeroMove','gCombat2Action','gCombat2Remember'];
+const names=['newGame','startCombat','C','H','hurtHero','heroTurnStart','payCost','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost','persistInit','persistValid','rc11EffectiveStat','maxHp','spellcraftVitalitySettle','heroCond','rc11ForcedHeroMove','rc11MoveBudget','spellcraftLightContact','enemyTurn','inG','gFree','attack','weaponsInBag','IT','spellcraftFormOptions','spellcraftFormAttack','spellcraftFormBlocks','gReach','gk','coreRank','spellcraftPersonalRank','spellcraftSceneAvoid','spellcraftInNullzone','spellcraftBannOptions','rc11EnemySpellBlocked','roleAct','chkBonus','maxMana','spellcraftReactionExpire','PATHS','SUBAB','subName','rc11DuelCounter','spellcraftPersonalKnown','spellcraftFamilyLabel','EL','elMult','spellcraftCommandList','hitEnemy','dHero','spellcraftConstructAct','spellcraftHeldTurn','spellcraftConstructTick','gMk','spellcraftTakeDecoy','gMoveEnemyToward','spellcraftSummonAct','spellcraftSummonCommand','spellcraftSummonTick','spellcraftWebTurn','spellcraftSummonOriginal','spellcraftSummonOptions','spellcraftSummonTarget','spellcraftSummonHit','spellcraftShadowAura','spellcraftGhostDistracts','spellcraftSummonCond','spellcraftSummonHurt','spellcraftWardMove','spellcraftWardRemote','spellcraftWardRelease','spellcraftWardReconcile','spellcraftWardTargets','spellcraftWardInteract','gHeroMove','gCombat2Action','gCombat2Remember','spellcraftSignalTick','spellcraftSignalObserve','spellcraftSignalPulse','spellcraftSignalKnown','spellcraftSignalConcentration','spellcraftSignalLearnItem'];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -713,4 +713,86 @@ test('002 filter, suppression, movement footprint, reusable events, and destroye
  g.spellcraftWardMove(c,'hostile',[2,2],[1,2]);A.equal(n(),2,'reusable');
  c.scNull={center:[1,2],stationary:true,radius:1,remaining:2};g.spellcraftWardMove(c,'hostile',[2,2],[1,2]);A.equal(n(),2);
  delete c.scNull;a.hp=0;a.state='destroyed';g.spellcraftWardReconcile(c);A.equal(s.spellcraft.wardRunes.length,0);
+});
+test('002 native registered-site carrier persists through combat exit and moves with the actual object',()=>{
+ const {g,c,s,hero,cast}=wardSetup(2),E=g.window.ValcrestEnvironment,P=g.window.ValcrestEnvironmentPersistence;
+ s.loc='arkanum';s.scene={...s.scene,ort:'ARK-024'};
+ const crate=E.instantiate('crate',2,3,'ward-site-crate');
+ c.g.combat2={...c.g.combat2,locationId:'ARK-024',objects:[crate],terrain:E.terrain([crate])};c.g.t=c.g.combat2.terrain;
+ A.equal(cast(crate.instanceId),true);const w=s.spellcraft.wardRunes[0];A.equal(w.site,'ARK-024');A.equal(w.size,5);
+ A.equal(g.gCombat2Action({type:'push',targetId:crate.instanceId}),true);
+ A.equal(c.g.combat2.objects[0].x,3,'real carrier moves');A.equal(s.spellcraft.wardAlarms.length,1);
+ g.gCombat2Remember(c);A.equal(s.combatEnvironment['ARK-024'].objects[0].x,3);
+ s.combat=null;s.spellcraft=JSON.parse(JSON.stringify(s.spellcraft));s.combatEnvironment=JSON.parse(JSON.stringify(s.combatEnvironment));
+ A.equal(g.spellcraftWardRemote(w.id),true);A.equal(s.spellcraft.wardAlarms.length,2);
+ s.scene.ort='ARK-040';A.equal(g.spellcraftWardRemote(w.id),false,'not at the same actual site');
+ s.scene.ort='ARK-024';A.equal(g.spellcraftWardRemote(w.id),true);A.equal(hero.mana,88);
+ // The native snapshot is the only carrier-state store. A new encounter restores its real position.
+ const restored=P.restore(s.combatEnvironment,{...c.g.combat2,objects:[],terrain:{}});A.equal(restored.objects[0].instanceId,crate.instanceId);A.equal(restored.objects[0].x,3);
+ s.combat=c;c.g.combat2=restored;
+ A.equal(g.spellcraftWardRelease(w.id),true);A.equal(hero.mana,88);
+});
+test('002 protected registered locations never accept a binding',()=>{
+ const {g,c,s,hero,a,cast}=wardSetup(2);
+ s.loc='arkanum';s.scene={...s.scene,ort:'ARK-022'};c.g.combat2.locationId='ARK-022';
+ A.equal(cast(a.instanceId),false);A.equal(hero.mana,90);A.equal(s.spellcraft.wardRunes,undefined);
+});
+
+const EARLY='pair:002:ERK-02',NET='pair:002:ERK-03';
+function signalSetup(rank=4){
+ const x=wardSetup(rank),{g,c,s}=x,e=c.en[0];e.x=4;e.y=0;e.shield=0;delete e.veil;
+ s.spellcraft.personal.warn=entry(EARLY,rank,'signalFusion');s.spellcraft.personal.net=entry(NET,rank,'signalFusion');
+ s.spellcraft.personal.sensor={schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-02',name:'Sphärensensorik',family:'sensor',rank:4};
+ return {...x,e,signalCast:(key,stations,anchorId=null,excluded=[])=>g.spellcraftPersonalCast(key,JSON.stringify({stations,anchorId,excluded}))};
+}
+test('signal fusions: canonical original costs and rules and exactly two native rediscoveries',()=>{
+ const orig=require('../valcrest_spellcraft_work/signal_fusion_engine'),d=require('./local-discovery-host'),catalog=require('./catalog'),{g}=signalSetup(),E=g.window.ValcrestSpellcraftCombat;
+ for(const id of [EARLY,NET])for(let r=1;r<=4;r++){A.deepEqual(JSON.parse(JSON.stringify(E.signal.profiles[id].rules[r-1])),orig.rules(id,r));A.equal(E.quotes[id][r-1],fusion.quote(id,50,r,{master:false}));}
+ A.deepEqual(catalog.spellSnapshot().entries.filter(e=>d.familyOf(e)==='signalFusion').map(e=>e.id).sort(),[EARLY,NET].sort());
+});
+test('Frühwarnsystem: normal movement is silent, magical movement and newly created magic are sampled only once',()=>{
+ const {g,c,e,hero,signalCast}=signalSetup(1),pos={x:0,y:4},cost=g.window.ValcrestSpellcraftCombat.quotes[EARLY][0];
+ A.equal(signalCast('warn',[{x:99,y:99}]),false);A.equal(hero.mana,90);
+ A.equal(signalCast('warn',[pos]),true);A.equal(hero.mana,90-cost);let f=c.scSignals[0];
+ g.gMoveEnemyToward(e,2);A.equal(f.pending.length,0,'ordinary movement');
+ e.shield=5;g.spellcraftSignalObserve(c);A.equal(f.pending.length,1,'confirmed new magical state');
+ g.spellcraftSignalObserve(c);A.equal(f.pending.length,1);
+ g.spellcraftSignalTick(c);A.deepEqual(JSON.parse(JSON.stringify(f.rows)),[{kind:'warning'}]);const left=f.remaining;
+ g.spellcraftSignalTick(c);A.equal(f.remaining,left,'once per round');A.equal(hero.mana,90-cost);
+});
+test('Frühwarnsystem: actual entrant, exclusions, nullzone and rank IV coarse direction',()=>{
+ const {g,c,e,s,signalCast}=signalSetup(4);
+ // The real sensor learns only the detected magical carrier, not every ordinary enemy.
+ e.x=3;e.y=2;e.shield=5;A.equal(g.spellcraftPersonalCast('sensor'),true);const anchor='enemy:'+e.id;
+ A.ok(g.spellcraftSignalKnown(c).some(x=>x.id===anchor));
+ A.equal(signalCast('warn',[{x:1,y:3}],null,['unknown']),false);
+ A.equal(signalCast('warn',[{x:1,y:3}],null,[anchor]),true);
+ let f=c.scSignals[0];e.veil={type:'geist',level:2};g.spellcraftSignalObserve(c);A.equal(f.pending.length,0,'known excluded signal');
+ c.scSignals=[];delete e.veil;delete e.shield;
+ A.equal(signalCast('warn',[{x:1,y:3}]),true);f=c.scSignals[0];
+ c.scNull={center:[1,3],stationary:true,radius:1,remaining:2};e.shield=3;g.spellcraftSignalObserve(c);A.equal(f.pending.length,0);
+ delete c.scNull;e.shield=0;g.spellcraftSignalObserve(c);e.shield=3;g.spellcraftSignalObserve(c);A.equal(f.pending.length,1);g.spellcraftSignalTick(c);A.ok(Number.isFinite(f.rows[0].bearing));A.equal(Object.hasOwn(f.rows[0],'position'),false);
+ delete s.spellcraft.personal.warn;g.spellcraftSignalObserve(c);A.equal(c.scSignals.length,0,'revoked grant cannot keep emitting');
+});
+test('Sphärenpeilnetz: only known actual anchor, unique stations, shared concentration and uncertain region',()=>{
+ const {g,c,e,s,hero,signalCast}=signalSetup(4),stations=[{x:0,y:3},{x:4,y:3}],anchor='enemy:'+e.id;
+ e.x=3;e.y=1;e.shield=5;A.equal(g.spellcraftPersonalCast('sensor'),true);
+ A.ok(g.spellcraftSignalKnown(c).some(x=>x.id===anchor));
+ let mana=hero.mana;A.equal(signalCast('net',stations,'unknown'),false);A.equal(signalCast('net',[stations[0],stations[0]],anchor),false);
+ c.scSummon={};A.equal(signalCast('net',stations,anchor),false);delete c.scSummon;A.equal(hero.mana,mana);
+ A.equal(signalCast('net',stations,anchor),true);let f=c.scSignals[0];A.equal(g.spellcraftSignalConcentration(c),true);
+ g.spellcraftSignalTick(c);const region=f.rows[0]?.region;A.ok(region&&region[0].x<=e.x&&region[1].x>=e.x&&region[0].y<=e.y&&region[1].y>=e.y);
+ A.notDeepEqual(region[0],region[1]);A.deepEqual(Object.keys(f.rows[0]),['region']);
+ c.round++;c.scNull={center:[0,3],stationary:true,radius:1,remaining:2};g.spellcraftSignalTick(c);A.equal(f.rows.length,0);delete c.scNull;
+ c.round++;delete s.spellcraft.personal.net;g.spellcraftSignalTick(c);A.equal(g.spellcraftSignalConcentration(c),false);
+});
+
+test('Sphärensensorik: usable anchor requires mastery at rank IV and confirmed magic',()=>{
+ for(let rank=1;rank<=4;rank++){
+  const {g,c,e,s}=signalSetup(4);s.spellcraft.personal.sensor.rank=rank;e.x=3;e.y=2;e.shield=5;
+  A.equal(g.spellcraftPersonalCast('sensor'),true);
+  A.equal(g.spellcraftSignalKnown(c).some(x=>x.id==='enemy:'+e.id),rank===4);
+ }
+ const {g,c,e}=signalSetup(4);e.x=3;e.y=2;A.equal(g.spellcraftPersonalCast('sensor'),true);
+ A.equal(g.spellcraftSignalKnown(c).some(x=>x.id==='enemy:'+e.id),false);
 });

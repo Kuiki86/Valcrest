@@ -226,6 +226,30 @@ try:
         expect(page.locator('#mbox')).to_contain_text('Auslöser unbekannt')
         page.locator('#mbox [data-a="wardRelease"]').click()
         assert page.evaluate("()=>spellcraftWardRows().length")==0
+        # Signal fusions: existing spell menu, actual sensor learning, actual native healer spell, two stations.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("()=>{S.combat=null;closeModal();S.scene={...S.scene,ort:'Übungsarena'};S.spellcraft.personal['lesson-ERK-02'].rank=4;for(const [id,effectId,name] of [['sig-warn','pair:002:ERK-02','Ätherisches Frühwarnsystem'],['sig-net','pair:002:ERK-03','Sphärenpeilnetz']])S.spellcraft.personal[id]={schemaVersion:1,source:'rediscovery',experimental:false,effectId,name,family:'signalFusion',rank:4};startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C(),e=c.en[0];c.g.h=[1,3];c.g.cp=null;delete c.g.z;e.x=3;e.y=1;e.ranged=true;e.hp=e.max=999;e.atk=-99;e.shield=5;c.g.combat2={seed:78,tiles:Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)})),objects:[],terrain:{},zones:[]};c.g.t={};H().mana=80;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="personalCast"][data-v="lesson-ERK-02"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&spellcraftSignalKnown(C()).some(s=>s.id.startsWith('enemy:'))")
+        anchor=page.evaluate("()=>spellcraftSignalKnown(C()).find(s=>s.id.startsWith('enemy:')).id")
+        page.evaluate("()=>{U.cmenu='zau';render();}")
+        page.locator('[data-a="signalPick"][data-v="sig-warn"]').click()
+        page.locator('#signalS1').select_option('1,3')
+        page.locator('#mbox [data-a="signalCast"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&spellcraftSignalEffects(C()).some(x=>x.kind==='warning')")
+        assert page.evaluate("()=>{const e=C().en[0];e.role='heiler';e.rc=0;e.hp=100;e.max=999;return roleAct(e)}")
+        page.evaluate("()=>spellcraftSignalTick(C())")
+        assert page.evaluate("()=>C().log.some(l=>String(l.t??l).includes('Frühwarnsystem: magisches Signal'))")
+        page.evaluate("()=>{U.cmenu='zau';render();}")
+        page.locator('[data-a="signalPick"][data-v="sig-net"]').click()
+        page.locator('#signalS1').select_option('0,3')
+        page.locator('#signalS2').select_option('4,3')
+        page.locator('#signalAnchor').select_option(anchor)
+        page.locator('#mbox [data-a="signalCast"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&spellcraftSignalConcentration(C())")
+        region=page.evaluate("()=>spellcraftSignalEffects(C()).find(x=>x.kind==='network').rows[0]?.region")
+        assert region and region[0]!=region[1],region
+        assert page.evaluate("()=>spellcraftSignalEffects(C()).find(x=>x.kind==='network').rows.every(x=>Object.keys(x).join() === 'region')")
         # Decision 68: outside combat through the real cast menu; the DM call is captured.
         page.wait_for_function("!U.busy&&!U.play")
         page.evaluate("()=>{S.combat=null;closeModal();S.spellcraft.personal['lesson-ERK-03']={schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-03',name:'Sphärenortung',family:'tracking',rank:1};H().mana=40;window.__dm=[];window.dm=a=>{window.__dm.push(a)};U.busy=false;render();modal(castModal());}")
@@ -240,7 +264,7 @@ try:
         assert page.evaluate("()=>window.__dm[1].kind")=='spellcraftStory'
         assert not errors,errors
         context.close();browser.close()
-        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung, Imperativer Impuls halt, Trugzwilling veil, Zeitstasis, Gezielter Bann and Nullzone, Gegenzauber, Seuchenfluch, Ätherische Hand, Wesenbeschwörung, Feuerelementar ('+engine+')')
+        print('PASS personal Spellcraft spells in game combat: spellbook card, element shield absorption, reload, Arkane Stärkung attribute choice, Segen der Vitalität until combat end, Gestaltwandlung wolf with natural attack, Sphärensensorik veil chip, story cast menu with Sphärenortung and Gestaltwandlung, Imperativer Impuls halt, Trugzwilling veil, Zeitstasis, Gezielter Bann and Nullzone, Gegenzauber, Seuchenfluch, Ätherische Hand, Wesenbeschwörung, Feuerelementar, Wächterrune, Frühwarnsystem, Sphärenpeilnetz ('+engine+')')
 finally:
     server.shutdown()
     bundle.unlink(missing_ok=True)
