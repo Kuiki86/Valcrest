@@ -352,3 +352,35 @@ test('contract-backed preparation for fields, optical routes, signals and seals 
   A.throws(()=>Approved.puzzle(id,'not-approved',0,0),/NEXUS_APPROVED_PROFILE/);
  }
 });
+test('fictional curse lessons use registered native combat conditions; historical inspiration never asserts supernatural evidence',()=>{
+ const C=require('../nexus2/catalog'),N=require('../nexus2/model'),ctx=C.curseContext,saved=load(),rows=project().rows;
+ const lore=require('../NEXUS_ESOTERICA_RESEARCH.json');
+ A.equal(lore.status,'HISTORICAL_INSPIRATION_AND_FICTIONAL_CURRICULUM');
+ A.equal(lore.sources.length,5);A.ok(lore.sources.every(s=>s.url.startsWith('https://')&&s.finding&&s.use));
+ A.deepEqual(C.aspectsFor(ctx).slice(64).map(a=>[a.id,a.name]),[['ARC12','Auslösebedingung'],['ARC13','Fluchsiegel'],['ARC14','Wirkpotenz'],['ARC15','Rückfluss']]);
+ A.equal(C.aspectsFor(C.signalContext).length,68);A.equal(C.legacyAspects.length,64);
+ A.equal(C.relationsFor(ctx).length,5);
+ for(const [a,b,causal] of [['ARC12','ARC13',false],['ARC12','ARC14',false],['ARC14','ARC13',false],['ARC13','ARC15',false],['ARC14','ARC15',true]]){
+  A.equal(N.link(a,b,false,ctx),true);A.equal(N.link(a,b,true,ctx),causal);
+  A.equal(N.link(a,b,false,C.signalContext),false);A.equal(N.link(a,b,false),false);
+ }
+ A.equal(N.link('ARC13','ARC15',true,ctx),false);
+ A.equal(N.link('ARC13','ARC14',false,ctx),false);
+ for(const id of ['fluchnadel','loafluch','blutpakt']){
+  const row=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
+  A.equal(row.mechanics[0].definition.k,'dmg');
+  if(id==='blutpakt')A.equal(row.mechanics[0].definition.el,'blut');else A.equal(row.mechanics[0].definition.cond,'cursed');
+  A.equal(p.allTasksQualified,true,id);A.equal(p.approvedPoolMember,false,id);A.equal(p.drawAllowed,false,id);
+  A.deepEqual(p.lessons,[...row.directLessons,...row.proposedLessons].map(x=>x.id),id);
+  A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),row.tieredTasks.map(t=>[t.type,t.tier]),id);
+  for(const t of p.tasks){
+   A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);
+   for(const seed of seeds){const b=require('./nexus-profile-puzzle.cjs').instantiate(t.proposal.spec,seed);A.equal(b.context,ctx);A.ok(N.solve(b).solutions.length);}
+  }
+  A.throws(()=>Approved.puzzle(id,'not-approved',0,0),/NEXUS_APPROVED_PROFILE/);
+ }
+ const joint=saved.profiles.find(x=>x.id==='blutpakt').tasks[1];
+ A.deepEqual(joint.proposal.spec,{type:8,tier:2,aspects:['ARC13','ARC14','ARC15']});
+ A.match(joint.proposal.limitation,/vor Resistenz und Schild/);
+ A.match(joint.proposal.learningGoal,/Sphärenbindung ersetzt/);
+});

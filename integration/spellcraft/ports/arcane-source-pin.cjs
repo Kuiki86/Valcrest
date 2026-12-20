@@ -37,6 +37,8 @@ const signalNexus=Object.freeze({
 });
 const tierIVNexus=Object.freeze({...signalNexus,'nexus2/model.js':'fb033d365a9d37b3ae234e3b468bcf38228d7de70944581bb99560223f815666','nexus2/presenter.js':'d00b4d0c107671394d5f57613a4ad3b8827b4092ebeb016d156ddca4ef436c0d'});
 const bindingLabelNexus=Object.freeze({...tierIVNexus,'nexus2/presenter.js':'78b6e3ca1e5d59d4b1d6f4a0659ef70f4b8082558222ec9a4384af1c70a721c2'});
+// Owner-approved fictional curse aspects and their corresponding glyph/UI revision.
+const curseNexus=Object.freeze({...bindingLabelNexus,'nexus2/catalog.js':'80d625d819927d4513cb3a085450d1cb797aba91ce1f61d8d7158bcf7503cb27','nexus2/assets.js':'d201b03508fd07f63a2850ce67ceaf4518a9805f6971023b7554364e57ccbf81','nexus2/presenter.js':'7ca8b4d5fd4a95abbc9598791215e04da91ea85f1a02f5589f731d96e71015e4'});
 const dynamicsHtml='b717aa5f088967e8d63405a8ad09a1b60c57572de318ac053a4a5c5dfd018be0';
 function scriptsOf(html){
  const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
@@ -68,7 +70,7 @@ function assertApproved(root,sourceCommit,targetCommit=null){
  const expectedScripts=pinnedScripts.flatMap(s=>s==='nexus2/presenter.js'?['nexus2/placement.js',s]:extended&&s==='mechanica/model.js'?['mechanica/dynamics.js',s]:[s]);
  if(JSON.stringify(scriptsOf(currentHtml))!==JSON.stringify(expectedScripts))throw Error('ARCANE_NEXUS_UI_SCRIPT_LIST');
  const presenterHash=createHash('sha256').update(readCurrent('nexus2/presenter.js')).digest('hex');
- const contextExtension=[bindingLabelNexus,tierIVNexus,signalNexus,dynamicsNexus].find(pins=>pins['nexus2/presenter.js']===presenterHash)??null;
+ const contextExtension=[curseNexus,bindingLabelNexus,tierIVNexus,signalNexus,dynamicsNexus].find(pins=>pins['nexus2/presenter.js']===presenterHash)??null;
  for(const [file,expected] of Object.entries(nexusUI)){
   const actual=createHash('sha256').update(readCurrent(file)).digest('hex');
   if(actual!==(extended&&file==='index.html'?dynamicsHtml:contextExtension&&file==='nexus2/presenter.js'?contextExtension[file]:expected))throw Error('ARCANE_NEXUS_UI_PIN:'+file);

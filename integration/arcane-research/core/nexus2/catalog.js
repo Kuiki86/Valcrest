@@ -94,15 +94,29 @@ const signalAddedRelations=[
  ['ARC9','ARC12','Falls eine Signaturbindung vorgeschrieben ist, muss der Vergleich mit der erlernten Signatur gelingen; weitere Berechtigungen und Filter bleiben erforderlich.']
 ].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:signalContext}));
 const signalRelations=[...signalAddedRelations,...legacyRelations.filter(e=>e.from==='ARC4'&&e.to==='ARC5'||e.from==='ARC5'&&e.to==='ARC6').map(e=>({...e,context:signalContext}))];
+// Owner-approved fictional Valcrest curse model (20 Dec). This is an
+// isolated teaching graph, not empirical physics or a ritual API.
+// Native evidence: data/app/04-kampf.js, hitEnemy / enemyApplyControlAware.
+const curseContext='arcana-curse-binding-v1';
+const curseNames=['Fluchsiegel','Wirkpotenz','Rückfluss'];
+const curseAspects=curseNames.map((name,i)=>({id:'ARC'+(13+i),discipline:'ARC',name,status:'approved-contextual'}));
+groups.ARC.push(...curseNames);
+const curseRelations=[
+ ['ARC12','ARC13','Nur eine ausdrücklich registrierte Fluchwirkung kann nach der Schadensauflösung beim noch lebenden Ziel das Fluchsiegel setzen oder erneuern; das Siegel ist der Spielzustand cursed.'],
+ ['ARC12','ARC14','Bei einem tatsächlich aufgelösten Treffer wird dessen Wirkpotenz als der Schadenswert vor Resistenz und Schild verstanden; sie ist weder Mana noch die endgültige LP-Abnahme.'],
+ ['ARC14','ARC13','Die Schadensauflösung geht der ausdrücklich vorgesehenen Fluch-Zustandsanwendung voraus. Wirkpotenz allein setzt keinen Fluch; das Ziel muss noch leben.'],
+ ['ARC13','ARC15','Nur wenn das getroffene Ziel bereits verflucht ist und das aufgelöste Element Blut ist, greift der vorhandene Heilrückfluss. Ein Fluchsiegel allein heilt nicht.'],
+ ['ARC14','ARC15','Beim Bluttreffer auf ein bereits verfluchtes Ziel bestimmt der Schadenswert vor Resistenz und Schild mit den bestehenden Kombomodifikatoren die berechnete Heilmenge; nicht der tatsächliche LP-Verlust des Ziels.',1]
+].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:curseContext}));
 const dynamicsCatalogue=[...legacyAspects,...dynamicsAspects];
 const loadCatalogue=[...dynamicsCatalogue,...loadAspects],electricaCatalogue=[...legacyAspects,...electricaAspects];
-const signalCatalogue=[...legacyAspects,...signalAspects];
-const aspects=[...loadCatalogue,...electricaAspects,...signalAspects],relations=[...legacyRelations,...dynamicsRelations,...loadAddedRelations,...electricaRelations,...signalAddedRelations];
-const contexts=Object.freeze([dynamicsContext,loadContext,electricaContext,signalContext]);
-const contextFor=ids=>ids.some(id=>signalAspects.some(a=>a.id===id))?signalContext:ids.some(id=>electricaAspects.some(a=>a.id===id))?electricaContext:ids.some(id=>loadAspects.some(a=>a.id===id))?loadContext:ids.some(id=>dynamicsAspects.some(a=>a.id===id))?dynamicsContext:undefined;
-const relationsFor=context=>context===signalContext?signalRelations:context===electricaContext?electricaRelations:context===loadContext?loadRelations:context===dynamicsContext?dynamicsRelations:context===undefined?legacyRelations:[];
-const aspectsFor=context=>context===signalContext?signalCatalogue:context===electricaContext?electricaCatalogue:context===loadContext?loadCatalogue:context===dynamicsContext?dynamicsCatalogue:context===undefined?legacyAspects:[];
+const signalCatalogue=[...legacyAspects,...signalAspects],curseCatalogue=[...legacyAspects,signalAspects.find(a=>a.id==='ARC12'),...curseAspects];
+const aspects=[...loadCatalogue,...electricaAspects,...signalAspects,...curseAspects],relations=[...legacyRelations,...dynamicsRelations,...loadAddedRelations,...electricaRelations,...signalAddedRelations,...curseRelations];
+const contexts=Object.freeze([dynamicsContext,loadContext,electricaContext,signalContext,curseContext]);
+const contextFor=ids=>ids.some(id=>curseAspects.some(a=>a.id===id))?curseContext:ids.some(id=>signalAspects.some(a=>a.id===id))?signalContext:ids.some(id=>electricaAspects.some(a=>a.id===id))?electricaContext:ids.some(id=>loadAspects.some(a=>a.id===id))?loadContext:ids.some(id=>dynamicsAspects.some(a=>a.id===id))?dynamicsContext:undefined;
+const relationsFor=context=>context===curseContext?curseRelations:context===signalContext?signalRelations:context===electricaContext?electricaRelations:context===loadContext?loadRelations:context===dynamicsContext?dynamicsRelations:context===undefined?legacyRelations:[];
+const aspectsFor=context=>context===curseContext?curseCatalogue:context===signalContext?signalCatalogue:context===electricaContext?electricaCatalogue:context===loadContext?loadCatalogue:context===dynamicsContext?dynamicsCatalogue:context===undefined?legacyAspects:[];
 const fieldTypes={source:'Ursiegel',target:'Zielsiegel',free:'Leertafel',blocked:'Versiegelter Stein',fixed:'Gebundene Tafel',filter:'Fachschleuse',bridge:'Wegetafel',anchor:'Stabilitätsanker',fault:'Fehltafel',junction:'Knotensiegel'};
 const types=['Wissenspfad','Wissensnetz','Aspektvervollständigung','Stabilisierung','Aspektbudget','Fehlerdiagnose','Kausalkette','Kreislauf','Runenkonstruktion','Meisterkonstruktion'];
-const api={groups,disciplines,aspects,relations,legacyAspects,legacyRelations,dynamicsContext,loadContext,electricaContext,signalContext,contexts,contextFor,relationsFor,aspectsFor,fieldTypes,types};if(typeof module==='object')module.exports=api;else root.NexusCatalog=api;
+const api={groups,disciplines,aspects,relations,legacyAspects,legacyRelations,dynamicsContext,loadContext,electricaContext,signalContext,curseContext,contexts,contextFor,relationsFor,aspectsFor,fieldTypes,types};if(typeof module==='object')module.exports=api;else root.NexusCatalog=api;
 })(globalThis);
