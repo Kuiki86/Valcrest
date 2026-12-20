@@ -78,70 +78,100 @@
       "title": "Jenseits des letzten Atemzugs",
       "series": "liber-prohibitus",
       "file": "texts/liber-prohibitus/01_Jenseits_des_letzten_Atemzugs.md",
-      "pageCount": 8
+      "pageCount": 8,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
     },
     {
       "id": "book-liber-prohibitus.02-die-gestohlene-stunde",
       "title": "Die gestohlene Stunde",
       "series": "liber-prohibitus",
       "file": "texts/liber-prohibitus/02_Die_gestohlene_Stunde.md",
-      "pageCount": 12
+      "pageCount": 12,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
     },
     {
       "id": "book-liber-prohibitus.03-der-magier-ohne-schatten",
       "title": "Der Magier ohne Schatten",
       "series": "liber-prohibitus",
       "file": "texts/liber-prohibitus/03_Der_Magier_ohne_Schatten.md",
-      "pageCount": 21
+      "pageCount": 21,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
     },
     {
       "id": "book-liber-prohibitus.04-das-schweigen-der-sph-ren",
       "title": "Das Schweigen der Sphären",
       "series": "liber-prohibitus",
       "file": "texts/liber-prohibitus/04_Das_Schweigen_der_Sphären.md",
-      "pageCount": 20
+      "pageCount": 20,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
     },
     {
       "id": "book-liber-prohibitus.05-die-dreizehnte-rune",
       "title": "Die dreizehnte Rune",
       "series": "liber-prohibitus",
       "file": "texts/liber-prohibitus/05_Die_dreizehnte_Rune.md",
-      "pageCount": 19
+      "pageCount": 19,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
     },
     {
       "id": "book-liber-prohibitus.06-briefe-an-eine-tote",
       "title": "Briefe an eine Tote",
       "series": "liber-prohibitus",
       "file": "texts/liber-prohibitus/06_Briefe_an_eine_Tote.md",
-      "pageCount": 24
+      "pageCount": 24,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
     },
     {
       "id": "book-liber-prohibitus.07-der-name-den-niemand-sprach",
       "title": "Der Name, den niemand sprach",
       "series": "liber-prohibitus",
       "file": "texts/liber-prohibitus/07_Der_Name_den_niemand_sprach.md",
-      "pageCount": 15
+      "pageCount": 15,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
     },
     {
       "id": "book-liber-prohibitus.08-das-schweigen-der-zw-lf",
       "title": "Das Schweigen der Zwölf",
       "series": "liber-prohibitus",
       "file": "texts/liber-prohibitus/08_Das_Schweigen_der_Zwölf.md",
-      "pageCount": 14
+      "pageCount": 14,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
     },
     {
       "id": "book-liber-prohibitus.09-die-nacht-der-zerbrochenen-siegel",
       "title": "Die Nacht der zerbrochenen Siegel",
       "series": "liber-prohibitus",
       "file": "texts/liber-prohibitus/09_Die_Nacht_der_zerbrochenen_Siegel.md",
-      "pageCount": 15
+      "pageCount": 15,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
     },
     {
       "id": "book-liber-prohibitus.10-die-anklage-des-severin-veyr",
       "title": "Die Anklage des Severin Veyr",
       "series": "liber-prohibitus",
       "file": "texts/liber-prohibitus/10_Die_Anklage_des_Severin_Veyr.md",
-      "pageCount": 18
+      "pageCount": 18,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
     },
     {
       "id": "book-chronica-obscura.chronica-obscura-ii-der-krieg-der-sieben-magier",

@@ -9,11 +9,56 @@
   "locations": [
     {
       "id": "ark-forbidden-library",
+      "displayName": "Verbotene Bibliothek des Arkanums",
       "worldLocationId": "arkanum",
-      "sublocationId": "verbotene-bibliothek",
-      "accessRuleId": "ark:forbidden-library-access",
-      "bindingStatus": "pending-native-world-anchor"
+      "sublocationId": "ARK-054",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret",
+      "bindingStatus": "canonical-location-bound"
     }
   ],
-  "editions": []
+  "editions": [],
+  "anchorNotes": "ARK-054 ist im Ortsregister als geheimer Verbotener Bücherturm geführt und besitzt eine Kartenprojektion im Arkanum. Die registry-Geografie ist weiterhin als pending markiert; dieser Datensatz bindet den Buchanker an den vorhandenen Ort, setzt aber keinen neuen Spawn und erfindet keine Zugangsvoraussetzung.",
+  "titlePlacements": [
+    {
+      "titleId": "book-liber-prohibitus.01-jenseits-des-letzten-atemzugs",
+      "locationId": "ark-forbidden-library"
+    },
+    {
+      "titleId": "book-liber-prohibitus.02-die-gestohlene-stunde",
+      "locationId": "ark-forbidden-library"
+    },
+    {
+      "titleId": "book-liber-prohibitus.03-der-magier-ohne-schatten",
+      "locationId": "ark-forbidden-library"
+    },
+    {
+      "titleId": "book-liber-prohibitus.04-das-schweigen-der-sph-ren",
+      "locationId": "ark-forbidden-library"
+    },
+    {
+      "titleId": "book-liber-prohibitus.05-die-dreizehnte-rune",
+      "locationId": "ark-forbidden-library"
+    },
+    {
+      "titleId": "book-liber-prohibitus.06-briefe-an-eine-tote",
+      "locationId": "ark-forbidden-library"
+    },
+    {
+      "titleId": "book-liber-prohibitus.07-der-name-den-niemand-sprach",
+      "locationId": "ark-forbidden-library"
+    },
+    {
+      "titleId": "book-liber-prohibitus.08-das-schweigen-der-zw-lf",
+      "locationId": "ark-forbidden-library"
+    },
+    {
+      "titleId": "book-liber-prohibitus.09-die-nacht-der-zerbrochenen-siegel",
+      "locationId": "ark-forbidden-library"
+    },
+    {
+      "titleId": "book-liber-prohibitus.10-die-anklage-des-severin-veyr",
+      "locationId": "ark-forbidden-library"
+    }
+  ]
 }
