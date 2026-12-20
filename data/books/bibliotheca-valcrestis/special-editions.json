@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "status": "configuration-ready",
+  "defaults": {
+    "awardTrigger": "first-completed-read",
+    "oncePerCharacterAndReward": true,
+    "ordinaryReadingIsNeutral": true
+  },
+  "locations": [
+    {
+      "id": "ark-forbidden-library",
+      "worldLocationId": "arkanum",
+      "sublocationId": "verbotene-bibliothek",
+      "accessRuleId": "ark:forbidden-library-access",
+      "bindingStatus": "pending-native-world-anchor"
+    }
+  ],
+  "editions": []
+}
