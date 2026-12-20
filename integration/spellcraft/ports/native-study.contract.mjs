@@ -332,17 +332,17 @@ for(const profile of qualifiedProfiles)for(const seed of nativeSeeds)test('Nexus
  report.status='PASS';report.checks=['native-eligibility','native-paid-placement','duplicate-placement','save-roundtrip','host-resume','native-lesson-chain','premature-grant-rejected','duplicate-reward-rejected','native-final-save',...(pair?['canonical-pair-ranks-and-roles','permanent-personal-fusion']:kraft?['guild-school-level-gates','wispel-night-cost-time-daily']:chrono?['original-archive-origin-sequence','keeper-clock-daily-no-cost','prepared-native-spell']:personal?['native-mastery-gate','personal-lesson-record']:classic?['academy-character-level-core-level-gates','native-fusion-material-coin-location','guaranteed-classic-grant']:[])];
  }catch(e){report.error=String(e.message).slice(0,200);throw e;}
 });
-// Tier IV has real paid geometry, but its source profile also requires tier V.
-// Exercise only the actual IV positions in a private test catalogue. Never
+// Research tiers IV and V are distinct from spell mastery. Exercise the
+// actual high-tier positions in a private test catalogue. Never
 // complete the whole original profile, grant a core, or alter the draw pool.
-for(const seed of nativeSeeds)test('Tier IV native partial seed '+seed+': paid networks and locked profile',async()=>{
+for(const seed of nativeSeeds)test('Tier IV/V native partial seed '+seed+': paid networks and missing lesson gate',async()=>{
  const source=progress.profiles.find(p=>p.id==='010');
- A.ok(source.tierVLocked);A.equal(nxApproved.profiles.some(p=>p.id===source.id),false);
- const specs=source.tasks.filter(t=>t.tier===4&&t.qualification?.status==='MODEL_AND_PLANNER_PASS').map(t=>t.proposal.spec);
- A.equal(specs.length,2);
+ A.ok(source.requiresTierV&&!source.tierVLocked);A.equal(nxApproved.maxPlayableTier,5);
+ const specs=source.tasks.filter(t=>t.tier>=4&&t.qualification?.status==='MODEL_AND_PLANNER_PASS').map(t=>t.proposal.spec);
+ A.equal(specs.filter(s=>s.tier===4).length,2);A.equal(specs.filter(s=>s.tier===5).length,2);
  const fixture={id:source.id,kind:source.kind,revision:'tier-iv-test-only',lessons:source.lessons,specs};
  const {g,s}=setup();g.U().screen='game';g.U().view='story';s.hero.level=10;
- s.hero.mats.staub=30;s.hero.mats.tinte=2;
+ s.hero.mats.staub=40;s.hero.mats.tinte=2;s.hero.mats.arkankristall=2;
  // Satisfy actual known-core and rank inputs only, not the target.
  const ensure=(id,rank,seen=new Set())=>{
   A.ok(!seen.has(id)&&id!==source.id);
@@ -364,20 +364,23 @@ for(const seed of nativeSeeds)test('Tier IV native partial seed '+seed+': paid n
  let nexus=host();const q=(extra={})=>({requestId:'iv-request-'+(++serial),expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,orderId:s.spellcraft?.nexus?.order?.id,...extra});
  A.equal(nexus.draw(q()).order.target,source.id);
  const inventory=structuredClone(s.hero.mats);
+ let placed=0;
  for(const [i,spec] of specs.entries()){
   const p=require(arc+'/host/nexus-profile-puzzle.cjs').instantiate(spec,seed),solution=nxModel.solve(p).solutions[0];
-  A.equal(nexus.read().puzzle.board.components.length,2);A.equal(Object.keys(solution).length,5);
+  if(p.components){A.equal(nexus.read().puzzle.board.components.length,2);A.equal(Object.keys(solution).length,spec.tier===4?5:7);}
   for(const [j,[key,aspect]] of Object.entries(solution).entries()){
    const change={kind:'place',key,aspect},before=structuredClone(s.hero.mats);
-   A.equal(nexus.placement(q({taskIndex:i,change})).status,'ok');A.equal(s.hero.mats.staub,before.staub-1);A.equal(s.hero.mats.tinte,before.tinte-(j===0?1:0));
+   A.equal(nexus.placement(q({taskIndex:i,change})).status,'ok');A.equal(s.hero.mats.staub,before.staub-1);placed++;
+   A.equal(s.hero.mats.tinte,before.tinte-(j===0&&spec.tier===4?1:0));
+   A.equal(s.hero.mats.arkankristall,before.arkankristall-(j===0&&spec.tier===5?1:0));
    A.equal(nexus.placement(q({taskIndex:i,change})).status,'unchanged');
    if(j===0){await g.flush();const saved=JSON.parse(await g.loadSave(3));nexus=host();A.deepEqual(nexus.read().puzzle.answer,saved.spellcraft.nexus.order.tasks[i].answer);A.equal(nexus.check(q({taskIndex:i})).status,'incorrect');}
   }
   A.equal(nexus.check(q({taskIndex:i})).status,'correct');A.throws(()=>nexus.check(q({taskIndex:i})),/NEXUS_/);
  }
- A.equal(s.hero.mats.staub,inventory.staub-10);A.equal(s.hero.mats.tinte,inventory.tinte-2);
+ A.equal(s.hero.mats.staub,inventory.staub-placed);A.equal(s.hero.mats.tinte,inventory.tinte-2);A.equal(s.hero.mats.arkankristall,inventory.arkankristall-2);
  A.equal(nexus.read().order.stage,'development');A.equal(nexus.read().canComplete,false);A.throws(()=>nexus.development(q()),/NEXUS_NATIVE_REQUIREMENTS/);
- A.equal(g.profKnows(source.id),false);A.equal(nxApproved.profiles.some(p=>p.id===source.id),false);
+ A.equal(g.profKnows(source.id),false);
  nexus.abort(q());A.equal(g.profKnows(source.id),false);
 });
 // Pair grant infrastructure is independent of the approved puzzle pool.

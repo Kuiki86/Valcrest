@@ -7308,6 +7308,1082 @@
           }
         ]
       }
+    },
+    {
+      "id": "arkanschild",
+      "kind": "core",
+      "revision": "owner-review-2c89198ceff5-20261220-v1",
+      "lessons": [
+        "ARC-003",
+        "ARC-015",
+        "MEC-010"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "ARC23",
+            "ARC24",
+            "ARC19"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 2,
+          "aspects": [
+            "ARC18",
+            "ARC23",
+            "ARC24"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 2,
+          "chain": [
+            "ARC14",
+            "ARC18",
+            "ARC24",
+            "ARC19"
+          ],
+          "expandedDistractors": true
+        }
+      ],
+      "qualification": {
+        "commit": "71f7aa710b0e9711cc2b8ee39b727cc0015e1359",
+        "workflowRun": 50686999515,
+        "job": 156405262182,
+        "seedJobs": {
+          "0": 156405262182,
+          "7": 156405262116,
+          "23": 156405262230
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "2c89198ceff55d39a77fe485dca483b9d4979023adf3e45915a668499090aacf",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-003",
+              "ARC-015",
+              "MEC-010"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis. Der gewöhnliche Arkanschild besitzt keine automatische Elementkopplung.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-shield-pool"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-003",
+              "ARC-015",
+              "MEC-010"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis. Der gewöhnliche Arkanschild besitzt keine automatische Elementkopplung. Sphärenbindung ersetzt die nicht belegte Stabilisierung: Trefferlast und Schildreserve begrenzen gemeinsam die Abfangwirkung.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-shield-pool"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-003",
+              "ARC-015",
+              "MEC-010"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis. Der gewöhnliche Arkanschild besitzt keine automatische Elementkopplung.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-shield-pool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "segensklinge",
+      "kind": "core",
+      "revision": "owner-review-0a054c1d0f8e-20261220-v1",
+      "lessons": [
+        "ARC-003",
+        "OPT-002",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 1,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 2,
+          "aspects": [
+            "ARC21",
+            "ARC22",
+            "ARC14"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ARC21",
+            "ARC22",
+            "ARC14",
+            "ARC18"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "71f7aa710b0e9711cc2b8ee39b727cc0015e1359",
+        "workflowRun": 50686999515,
+        "job": 156405262182,
+        "seedJobs": {
+          "0": 156405262182,
+          "7": 156405262116,
+          "23": 156405262230
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "0a054c1d0f8ea1d933f6c3a316cdfdf086bbb63ed48d365e2ac02f7edbf4dbca",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "OPT-002"
+            ],
+            "learningGoal": "Lichtweg und Verhalten an Grenzflächen als optische Hintergrundkenntnis für Lichtmagie.",
+            "limitation": "Analogie: keine Heilung oder Begründung der tatsächlichen Waffenbeschichtung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "PREVIOUS_SEMANTIC_REVIEW"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-003",
+              "OPT-002",
+              "VIT-009"
+            ],
+            "learningGoal": "Eine vorübergehend gebundene Waffe kann in Valcrest eine Wirkung tragen. Unterscheide Waffenbindung, Bindungsrest, Wirkpotenz und Elementprägung; das Zeichen allein gewährleistet keinen Treffer. Sphärenbindung ersetzt die unbelegte Stabilisierung; Waffenbindung und Bindungsrest bestimmen bei einem zulässigen Treffer den Zusatzwürfel.",
+            "limitation": "Original 04-kampf.js: ein qualifizierter Waffentreffer verbraucht eine Bindung und erhält den registrierten Zusatzwürfel. Nur bei physischer Waffe und ohne explizites Vorrangelement übernimmt der Treffer die Prägung. Keine dauerhafte Verzauberung und keine neue Schadenswirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-weapon-binding"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-003",
+              "OPT-002",
+              "VIT-009"
+            ],
+            "learningGoal": "Eine vorübergehend gebundene Waffe kann in Valcrest eine Wirkung tragen. Unterscheide Waffenbindung, Bindungsrest, Wirkpotenz und Elementprägung; das Zeichen allein gewährleistet keinen Treffer.",
+            "limitation": "Original 04-kampf.js: ein qualifizierter Waffentreffer verbraucht eine Bindung und erhält den registrierten Zusatzwürfel. Nur bei physischer Waffe und ohne explizites Vorrangelement übernimmt der Treffer die Prägung. Keine dauerhafte Verzauberung und keine neue Schadenswirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-weapon-binding"
+          }
+        ]
+      }
+    },
+    {
+      "id": "giftklinge",
+      "kind": "core",
+      "revision": "owner-review-5957608293c8-20261220-v1",
+      "lessons": [
+        "ALC-004",
+        "ALC-006",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "ALC2",
+            "ALC3",
+            "ALC4"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 2,
+          "aspects": [
+            "ARC21",
+            "ARC22",
+            "ARC14"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ARC21",
+            "ARC16",
+            "ARC20"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "71f7aa710b0e9711cc2b8ee39b727cc0015e1359",
+        "workflowRun": 50686999515,
+        "job": 156405262182,
+        "seedJobs": {
+          "0": 156405262182,
+          "7": 156405262116,
+          "23": 156405262230
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "5957608293c867632f725120d7cb14b51cd407e2a6bf6cf34b5d12d2847913c5",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ALC-006"
+            ],
+            "learningGoal": "Gemische, Lösungen und Konzentration begrifflich verknüpfen; mögliche Hintergrundkenntnis einer Beschichtung.",
+            "limitation": "Kein Nachweis einer Giftformel, Dosierung, eines Status oder einer chemischen Kampfwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "PREVIOUS_SEMANTIC_REVIEW"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "VIT-009",
+              "ALC-004",
+              "ALC-006"
+            ],
+            "learningGoal": "Eine vorübergehend gebundene Waffe kann in Valcrest eine Wirkung tragen. Unterscheide Waffenbindung, Bindungsrest, Wirkpotenz und Elementprägung; das Zeichen allein gewährleistet keinen Treffer. Sphärenbindung ersetzt die unbelegte Stabilisierung; Waffenbindung und Bindungsrest bestimmen bei einem zulässigen Treffer den Zusatzwürfel.",
+            "limitation": "Original 04-kampf.js: ein qualifizierter Waffentreffer verbraucht eine Bindung und erhält den registrierten Zusatzwürfel. Nur bei physischer Waffe und ohne explizites Vorrangelement übernimmt der Treffer die Prägung. Keine dauerhafte Verzauberung und keine neue Schadenswirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-weapon-binding"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "VIT-009",
+              "ALC-004",
+              "ALC-006"
+            ],
+            "learningGoal": "Eine vorübergehend gebundene Waffe kann in Valcrest eine Wirkung tragen. Unterscheide Waffenbindung, Bindungsrest, Wirkpotenz und Elementprägung; das Zeichen allein gewährleistet keinen Treffer.",
+            "limitation": "Original 04-kampf.js: ein qualifizierter Waffentreffer verbraucht eine Bindung und erhält den registrierten Zusatzwürfel. Nur bei physischer Waffe und ohne explizites Vorrangelement übernimmt der Treffer die Prägung. Keine dauerhafte Verzauberung und keine neue Schadenswirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-weapon-binding"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rattenschwarm",
+      "kind": "core",
+      "revision": "owner-review-713b1a5be951-20261220-v1",
+      "lessons": [
+        "VIT-005",
+        "VIT-008",
+        "VIT-013"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 1,
+          "chain": [
+            "ARC12",
+            "ARC16",
+            "ARC20"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 2,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18"
+          ],
+          "branch": "ARC20",
+          "dualRequired": true
+        },
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC19"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "71f7aa710b0e9711cc2b8ee39b727cc0015e1359",
+        "workflowRun": 50686999515,
+        "job": 156405262182,
+        "seedJobs": {
+          "0": 156405262182,
+          "7": 156405262116,
+          "23": 156405262230
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "713b1a5be9512cd341e7ea1495a808de2cdb063097eb5d08231284bcfa1f2f75",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "VIT-005",
+              "VIT-008",
+              "VIT-013"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Natur-Schaden mit möglicher Vergiftung; keine tatsächliche Schwarmsteuerung.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-0"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "VIT-005",
+              "VIT-008",
+              "VIT-013"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Natur-Schaden mit möglicher Vergiftung; keine tatsächliche Schwarmsteuerung. Die unbelegte Kreislauf- oder Stabilitätswirkung wird auf gleicher Stufe durch ein Netz mit beiden Pflichtknoten beziehungsweise eine Sphärenbindung zweier realer Eingangsgrößen ersetzt.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-0"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "VIT-005",
+              "VIT-008",
+              "VIT-013"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Natur-Schaden mit möglicher Vergiftung; keine tatsächliche Schwarmsteuerung.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tiergeist",
+      "kind": "core",
+      "revision": "owner-review-adf42815a4c5-20261220-v1",
+      "lessons": [
+        "ARC-010",
+        "VIT-005",
+        "VIT-011"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 2,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18"
+          ],
+          "branch": "ARC20",
+          "dualRequired": true
+        },
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ARC12",
+            "ARC16",
+            "ARC20"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "71f7aa710b0e9711cc2b8ee39b727cc0015e1359",
+        "workflowRun": 50686999515,
+        "job": 156405262182,
+        "seedJobs": {
+          "0": 156405262182,
+          "7": 156405262116,
+          "23": 156405262230
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "adf42815a4c5ee2fcce104d8cb130842086e14b1b09e5bff35d0ee5647faef87",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-010",
+              "VIT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Natur-Schaden mit möglicher Vergiftung; die Tiergeist-Symbolik ist kein eigenständiger beschworener Akteur.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-1"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-010",
+              "VIT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Natur-Schaden mit möglicher Vergiftung; die Tiergeist-Symbolik ist kein eigenständiger beschworener Akteur. Die unbelegte Kreislauf- oder Stabilitätswirkung wird auf gleicher Stufe durch ein Netz mit beiden Pflichtknoten beziehungsweise eine Sphärenbindung zweier realer Eingangsgrößen ersetzt.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-1"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-010",
+              "VIT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Natur-Schaden mit möglicher Vergiftung; die Tiergeist-Symbolik ist kein eigenständiger beschworener Akteur.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "todesgriff",
+      "kind": "core",
+      "revision": "owner-review-e0c881a88735-20261220-v1",
+      "lessons": [
+        "ARC-003",
+        "VIT-008",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ARC12",
+            "ARC16",
+            "ARC20"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 3,
+          "aspects": [
+            "ARC14",
+            "ARC17",
+            "ARC18"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC19"
+          ],
+          "branch": "ARC20"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC19",
+            "ARC20"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "71f7aa710b0e9711cc2b8ee39b727cc0015e1359",
+        "workflowRun": 50686999515,
+        "job": 156405262182,
+        "seedJobs": {
+          "0": 156405262182,
+          "7": 156405262116,
+          "23": 156405262230
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "e0c881a8873552da16b3b855874ab7ce4f386626ea847a8b79819ffa84624218",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-008",
+              "VIT-009"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Schatten-Schaden mit möglicher Furcht; keine Seelenentnahme oder Wiederbelebung.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-2"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-008",
+              "VIT-009"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Schatten-Schaden mit möglicher Furcht; keine Seelenentnahme oder Wiederbelebung. Die unbelegte Kreislauf- oder Stabilitätswirkung wird auf gleicher Stufe durch ein Netz mit beiden Pflichtknoten beziehungsweise eine Sphärenbindung zweier realer Eingangsgrößen ersetzt.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-2"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-008",
+              "VIT-009"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Schatten-Schaden mit möglicher Furcht; keine Seelenentnahme oder Wiederbelebung.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-2"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-008",
+              "VIT-009"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Schatten-Schaden mit möglicher Furcht; keine Seelenentnahme oder Wiederbelebung.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leerenblick",
+      "kind": "core",
+      "revision": "owner-review-dc72cb00354e-20261220-v1",
+      "lessons": [
+        "ARC-010",
+        "ARC-015",
+        "OPT-003"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC19"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "ARC12",
+            "ARC16",
+            "ARC20"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC19"
+          ],
+          "branch": "ARC20"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC19",
+            "ARC20"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "71f7aa710b0e9711cc2b8ee39b727cc0015e1359",
+        "workflowRun": 50686999515,
+        "job": 156405262182,
+        "seedJobs": {
+          "0": 156405262182,
+          "7": 156405262116,
+          "23": 156405262230
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "dc72cb00354e39894c73ce97a3f185771d8f3fccb6b43bfb50d024c7f00298fc",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-010",
+              "ARC-015",
+              "OPT-003"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Leere-Schaden mit möglichem Spielzustand madness; keine Aussage über reale psychische Erkrankungen.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-3"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-010",
+              "ARC-015",
+              "OPT-003"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Leere-Schaden mit möglichem Spielzustand madness; keine Aussage über reale psychische Erkrankungen.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-3"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-010",
+              "ARC-015",
+              "OPT-003"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Leere-Schaden mit möglichem Spielzustand madness; keine Aussage über reale psychische Erkrankungen.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-3"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-010",
+              "ARC-015",
+              "OPT-003"
+            ],
+            "learningGoal": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie. Die registrierte Wirkung ist Leere-Schaden mit möglichem Spielzustand madness; keine Aussage über reale psychische Erkrankungen.",
+            "limitation": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-element-effect-3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:arkanschild:loafluch",
+      "kind": "fusion",
+      "revision": "owner-review-24d6fb346fd8-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "ARC-014",
+        "OPT-003"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ARC16",
+            "ARC25",
+            "ARC24",
+            "ARC19"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC24",
+            "ARC19"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC24"
+          ],
+          "branch": "ARC25"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC24",
+            "ARC19"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "71f7aa710b0e9711cc2b8ee39b727cc0015e1359",
+        "workflowRun": 50686999515,
+        "job": 156405262182,
+        "seedJobs": {
+          "0": 156405262182,
+          "7": 156405262116,
+          "23": 156405262230
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "24d6fb346fd8e1e30565c3ecae0c69c10af261ef70cc0ece263494c84b65ba5a",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "ARC-014",
+              "OPT-003"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-conditional-element-shield"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "ARC-014",
+              "OPT-003"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-conditional-element-shield"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "ARC-014",
+              "OPT-003"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-conditional-element-shield"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "ARC-014",
+              "OPT-003"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-conditional-element-shield"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:arkanschild:blutpakt",
+      "kind": "fusion",
+      "revision": "owner-review-4694db45bea3-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "VIT-006",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ARC23",
+            "ARC24",
+            "ARC19"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 3,
+          "aspects": [
+            "ARC18",
+            "ARC23",
+            "ARC24"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC24"
+          ],
+          "branch": "ARC25"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC24",
+            "ARC19"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "71f7aa710b0e9711cc2b8ee39b727cc0015e1359",
+        "workflowRun": 50686999515,
+        "job": 156405262182,
+        "seedJobs": {
+          "0": 156405262182,
+          "7": 156405262116,
+          "23": 156405262230
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "4694db45bea3baa3f00b1a2dc83f280956266726d7ab9d91843379ffae38fb15",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-conditional-element-shield"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis. Sphärenbindung ersetzt die nicht belegte Stabilisierung: Trefferlast und Schildreserve begrenzen gemeinsam die Abfangwirkung.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-conditional-element-shield"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-conditional-element-shield"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-conditional-element-shield"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:arkanschild:leerenblick",
+      "kind": "fusion",
+      "revision": "owner-review-5891031eb719-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "ARC-014",
+        "ARC-015"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ARC16",
+            "ARC25",
+            "ARC24",
+            "ARC19"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC24",
+            "ARC19"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC24"
+          ],
+          "branch": "ARC25"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC24",
+            "ARC19"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "71f7aa710b0e9711cc2b8ee39b727cc0015e1359",
+        "workflowRun": 50686999515,
+        "job": 156405262182,
+        "seedJobs": {
+          "0": 156405262182,
+          "7": 156405262116,
+          "23": 156405262230
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "5891031eb719e9628c91a7e194ff299bdf179e602babbaa833cc7841819bfa43",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "ARC-014",
+              "ARC-015"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-conditional-element-shield"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "ARC-014",
+              "ARC-015"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-conditional-element-shield"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "ARC-014",
+              "ARC-015"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-conditional-element-shield"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "ARC-014",
+              "ARC-015"
+            ],
+            "learningGoal": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis.",
+            "limitation": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-conditional-element-shield"
+          }
+        ]
+      }
     }
   ]
 }

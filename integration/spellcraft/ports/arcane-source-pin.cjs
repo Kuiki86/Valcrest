@@ -40,6 +40,9 @@ const bindingLabelNexus=Object.freeze({...tierIVNexus,'nexus2/presenter.js':'78b
 // Owner-approved fictional curse aspects and their corresponding glyph/UI revision.
 const curseNexus=Object.freeze({...bindingLabelNexus,'nexus2/catalog.js':'80d625d819927d4513cb3a085450d1cb797aba91ce1f61d8d7158bcf7503cb27','nexus2/assets.js':'d201b03508fd07f63a2850ce67ceaf4518a9805f6971023b7554364e57ccbf81','nexus2/presenter.js':'7ca8b4d5fd4a95abbc9598791215e04da91ea85f1a02f5589f731d96e71015e4'});
 const nativeEffectNexus=Object.freeze({...curseNexus,'nexus2/catalog.js':'12420a3510fcd58902114e0600d1a12d29cfb34d8b084f399d1897f37e16b7bd','nexus2/assets.js':'78d965ff6de114988b05318803896555f47130872e22f873a739c94cedc799d3','nexus2/presenter.js':'e3cd113626f016781e0607cc0f8cae20d4c1f47bd0296e4013c87bd7529d278f'});
+// Explicit owner approval: research tier V (not spell rank V), native
+// infection and manifestation contexts, their eight matching symbols.
+const manifestationNexus=Object.freeze({...nativeEffectNexus,'nexus2/catalog.js':'f24c9519d9e0ec7e45711500ef2ae5ba594cde013523008cb518e13abc94ef50','nexus2/model.js':'9b37e813004fd398a2d5620e598d6a7a3c91dd46d0056fe2ff99dd8fb64db95c','nexus2/assets.js':'c0bfc64787cfc3c2bf49afea942c8f50726f996318913417e765437e37183c7d','nexus2/presenter.js':'f262a145cdf14cb5872ed5fa17c9dbb6958bc6579703e5f14c98c09dd91c27bb'});
 const dynamicsHtml='b717aa5f088967e8d63405a8ad09a1b60c57572de318ac053a4a5c5dfd018be0';
 function scriptsOf(html){
  const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
@@ -71,7 +74,7 @@ function assertApproved(root,sourceCommit,targetCommit=null){
  const expectedScripts=pinnedScripts.flatMap(s=>s==='nexus2/presenter.js'?['nexus2/placement.js',s]:extended&&s==='mechanica/model.js'?['mechanica/dynamics.js',s]:[s]);
  if(JSON.stringify(scriptsOf(currentHtml))!==JSON.stringify(expectedScripts))throw Error('ARCANE_NEXUS_UI_SCRIPT_LIST');
  const presenterHash=createHash('sha256').update(readCurrent('nexus2/presenter.js')).digest('hex');
- const contextExtension=[nativeEffectNexus,curseNexus,bindingLabelNexus,tierIVNexus,signalNexus,dynamicsNexus].find(pins=>pins['nexus2/presenter.js']===presenterHash)??null;
+ const contextExtension=[manifestationNexus,nativeEffectNexus,curseNexus,bindingLabelNexus,tierIVNexus,signalNexus,dynamicsNexus].find(pins=>pins['nexus2/presenter.js']===presenterHash)??null;
  for(const [file,expected] of Object.entries(nexusUI)){
   const actual=createHash('sha256').update(readCurrent(file)).digest('hex');
   if(actual!==(extended&&file==='index.html'?dynamicsHtml:contextExtension&&file==='nexus2/presenter.js'?contextExtension[file]:expected))throw Error('ARCANE_NEXUS_UI_PIN:'+file);

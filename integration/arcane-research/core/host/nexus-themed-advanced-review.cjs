@@ -56,8 +56,9 @@ function generateThemedAdvanced({type,tier,seed,chain,alternate,branch}){
 // Owner-approved tier IV alternative; tier V geometry is review-only until
 // the independent runtime tier gate is explicitly changed. Each half keeps
 // its catalogue and context; neither a shared field nor a synthetic link exists.
-function generateThemedComposite({type,tier,seed,networks}){
- if(!types.has(type)||![4,5].includes(tier)||!Number.isInteger(seed)||seed<0||seed>0xffffffff||!Array.isArray(networks)||networks.length!==2)throw Error('NEXUS_COMPOSITE_SPEC');
+function generateThemedComposite({type,tier,seed,networks,dualRequired}){
+ if(!(types.has(type)||type===5)||![4,5].includes(tier)||!Number.isInteger(seed)||seed<0||seed>0xffffffff||!Array.isArray(networks)||networks.length!==2)throw Error('NEXUS_COMPOSITE_SPEC');
+ if(dualRequired!==undefined&&(dualRequired!==true||tier!==4))throw Error('NEXUS_COMPOSITE_REQUIRED_MODE');
  const lengths=tier===4?[5,4]:[6,5],minimum=tier===4?5:7,allIds=[];
  for(const [i,n] of networks.entries()){
   if(!n||Object.keys(n).some(k=>!['chain','alternate'].includes(k))||!Array.isArray(n.chain)||n.chain.length!==lengths[i]||new Set(n.chain).size!==n.chain.length||!n.chain.every(isId))throw Error('NEXUS_COMPOSITE_CHAIN');
@@ -77,7 +78,7 @@ function generateThemedComposite({type,tier,seed,networks}){
   const make=(xy,a,kind)=>{const cell=k(...xy);if(Object.hasOwn(p.fixed,cell)||Object.hasOwn(p.slots,cell))throw Error('NEXUS_COMPOSITE_GEOMETRY');cells.push(cell);if(kind==='source'||kind==='target')p.fixed[cell]={kind,aspect:a};else{p.slots[cell]={kind,allowed:[a]};}return cell;};
   const source=make(shape.path[0],n.chain[0],'source'),target=make(shape.path.at(-1),n.chain.at(-1),'target');p.sources.push(source);p.targets.push(target);
   const main=[];
-  for(let j=1;j<n.chain.length-1;j++){const v=n.chain[j],cell=make(shape.path[j],v,type===9&&i===0&&j===1?'junction':j===shape.fork?'bridge':'free');main.push(cell);witness[cell]=v;if(type===9&&i===0&&j===1)p.requireSlots.push(cell);}
+  for(let j=1;j<n.chain.length-1;j++){const v=n.chain[j],required=type===9&&i===0&&j===1||dualRequired===true&&(i===0&&j===1||i===1&&j===2),cell=make(shape.path[j],v,type===5&&i===0&&j===1?'fault':required?'junction':j===shape.fork?'bridge':'free');main.push(cell);witness[cell]=v;if(required)p.requireSlots.push(cell);}
   const a=main[shape.fork-1],other=make(shape.bypass,n.alternate??n.chain[shape.fork],'bridge');
   if(n.alternate!==undefined)p.slots[a].allowed.push(n.alternate);
   alternatives.push({a,other,value:n.alternate??n.chain[shape.fork]});
@@ -93,10 +94,12 @@ function generateThemedComposite({type,tier,seed,networks}){
   slot.allowed=[...base,...domain];const wrong=domain.filter(x=>{const z=N.evaluate(p,{...complete,[cell]:x});return z.valid&&!z.ok;});
   if(!wrong.length)throw Error('NEXUS_COMPOSITE_DISTRACTOR');
   slot.allowed=shuffle([...base,...shuffle(wrong,(seed+i+cell.length)>>>0).slice(0,3)],(seed+i+17)>>>0);
+  if(slot.kind==='fault')p.initial[cell]=slot.allowed.find(x=>x!==value&&!N.evaluate(p,{...witness,[cell]:x}).ok);
  }
  const solved=N.solve(p);if(solved.minimum!==minimum)throw Error('NEXUS_COMPOSITE_MINIMUM');
  p.budget=solved.minimum+(optimal?0:1);const result=N.solve(p);
  if(!result.solutions.length||!result.solutions.every(a=>N.evaluate(p,a).ok)||!N.evaluate(p,witness).ok)throw Error('NEXUS_COMPOSITE_SOLVER');
+ if(type===5&&(Object.keys(p.initial).length!==1||N.evaluate(p,{...witness,...p.initial}).ok))throw Error('NEXUS_COMPOSITE_FAULT');
  for(const {a,other,value} of alternatives){const route={...witness,[other]:value};delete route[a];if(!N.evaluate(p,route).ok)throw Error('NEXUS_COMPOSITE_ROUTE');}
  if(new Set(result.solutions.map(a=>Object.keys(a).sort().join(';'))).size<2)throw Error('NEXUS_COMPOSITE_ROUTE');
  return p;

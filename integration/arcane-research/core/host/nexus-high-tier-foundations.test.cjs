@@ -3,6 +3,7 @@ const test=require('node:test'),A=require('node:assert/strict');
 const C=require('../nexus2/catalog');
 const {project}=require('./nexus-profile-index.cjs');
 const {firstFoundation,tierIVFoundation,tierVFoundation}=require('./nexus-high-tier-foundations.cjs');
+const {rootManifestation}=require('./nexus-manifestation-research.cjs');
 const {instantiate}=require('./nexus-profile-puzzle.cjs');
 const M=require('../nexus2/model');
 const P=require('../nexus2/placement');
@@ -12,7 +13,7 @@ test('high-tier native families get a first real tier III research task with no 
  const progress=load(),rows=project().rows;
  let count=0;
  for(const row of rows){
-  const task=row.tieredTasks[0],proposal=firstFoundation(row,task,1);
+  const task=row.tieredTasks[0],proposal=rootManifestation(row,task,1)??firstFoundation(row,task,1);
   if(!proposal)continue;
   count++;
   A.ok(row.mechanics.length>0&&row.tieredTasks.some(t=>t.tier===5),row.id);
@@ -24,11 +25,11 @@ test('high-tier native families get a first real tier III research task with no 
   A.equal(qualification.status,'MODEL_AND_PLANNER_PASS',row.id+JSON.stringify(qualification));
   A.deepEqual(qualification.samples.map(s=>s.seed),[0,7,23],row.id);
   const state=progress.profiles.find(p=>p.id===row.id);
-  A.deepEqual(state.tasks[0].proposal,proposal,row.id);
-  A.ok(state.tierVLocked&&!state.drawAllowed&&!state.approvedPoolMember,row.id);
+  if(!state.approvedPoolMember)A.deepEqual(state.tasks[0].proposal,proposal,row.id);
+  A.ok(state.requiresTierV&&!state.tierVLocked&&!state.drawAllowed,row.id);
   A.throws(()=>Approved.puzzle(row.id,'not-approved',0,0),/NEXUS_APPROVED_PROFILE/,row.id);
  }
- A.equal(count,31);
+ A.equal(count,32);
 });
 test('fourteen additional tier IV tasks use the owner-approved two-network geometry, preserving native task positions',()=>{
  const progress=load();let count=0;
@@ -45,13 +46,13 @@ test('fourteen additional tier IV tasks use the owner-approved two-network geome
    A.ok(new Set(s.solutions.map(a=>Object.keys(a).sort().join(';'))).size>1,row.id);
   }
   const state=progress.profiles.find(p=>p.id===row.id);
-  A.deepEqual(state.tasks[i].proposal,proposal,row.id);A.ok(state.tierVLocked&&!state.drawAllowed&&!state.approvedPoolMember,row.id);
+  if(!state.approvedPoolMember)A.deepEqual(state.tasks[i].proposal,proposal,row.id);A.ok(state.requiresTierV&&!state.tierVLocked&&!state.drawAllowed,row.id);
  }
  A.equal(count,14);
 });
-test('41 tier V investigations retain original difficulty and use only review-only boards; runtime tier V stays locked',()=>{
+test('41 tier V investigations retain original difficulty and must be qualified before entering the draw',()=>{
  const progress=load();let count=0;
- A.equal(Approved.maxPlayableTier,4);
+ A.equal(Approved.maxPlayableTier,5);
  for(const row of project().rows)for(const [i,t] of row.tieredTasks.entries()){
   const proposal=tierVFoundation(row,t,i+1);if(!proposal)continue;
   count++;
@@ -78,8 +79,8 @@ test('41 tier V investigations retain original difficulty and use only review-on
    A.equal(m.arkankristall,1);A.ok(M.evaluate(p,state.answer).ok);A.deepEqual(P.plan(p,state,m,{kind:'reset'}).materials,m);
   }
   const state=progress.profiles.find(p=>p.id===row.id);
-  A.deepEqual(state.tasks[i].proposal,proposal,row.id);A.ok(state.tierVLocked&&!state.drawAllowed&&!state.approvedPoolMember,row.id);
+  if(!state.approvedPoolMember)A.deepEqual(state.tasks[i].proposal,proposal,row.id);A.ok(state.requiresTierV&&!state.tierVLocked&&!state.drawAllowed,row.id);
   A.throws(()=>Approved.puzzle(row.id,'not-approved',i,0),/NEXUS_APPROVED_PROFILE/,row.id);
  }
- A.equal(count,41);A.ok(Approved.profiles.every(p=>p.specs.every(t=>t.tier<=4)));
+ A.equal(count,41);A.ok(Approved.profiles.every(p=>p.specs.every(t=>t.tier<=5)));
 });

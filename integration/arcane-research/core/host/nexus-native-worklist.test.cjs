@@ -10,7 +10,7 @@ test('every missing native core/fusion is tied to actual registry evidence and e
  for(const r of rows){
   const b=byId.get(r.id),p=checkpoint.profiles.find(x=>x.id===r.id);
   A.ok(b.reasons.length&&p.native==='BLOCKED_MISSING_NATIVE_BINDING'&&!p.approvedPoolMember&&!p.drawAllowed,r.id);
-  A.deepEqual(b.roles,r.roles);A.equal(b.tierV,p.tierVLocked);
+  A.deepEqual(b.roles,r.roles);A.equal(b.tierV,p.requiresTierV);
   for(const id of b.missingCoreRoles)A.ok(w.cores.find(c=>c.id===id).dependentFusionIds.includes(b.id),b.id);
  }
  A.equal(w.cores[0].id,'009');A.equal(w.cores[0].dependentFusionIds.length,12);

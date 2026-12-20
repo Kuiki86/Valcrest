@@ -236,7 +236,7 @@ test('runic wall and imperative ward use existing load and recognition relations
  A.throws(()=>instantiate({type:3,tier:2,aspects:['VIT5','VIT6','VIT7']},0),/NEXUS_STABILIZER_REVIEW/);
 });
 
-test('tier IV independent networks require five paid tiles and both routes at every seed; tier V never enters draw',()=>{
+test('tier IV independent networks require five paid tiles; research V is independent of spell rank',()=>{
  const N=require('../nexus2/model'),P=require('../nexus2/placement'),{instantiate}=require('./nexus-profile-puzzle.cjs'),{assess}=require('./nexus-profile-progress.cjs');
  const networks=[{chain:['MAT3','MAT4','MAT5','MAT6','MAT7']},{chain:['MEC15','MEC16','MEC10','MEC9']}];
  for(const type of [0,1,4,9])for(const seed of seeds){
@@ -261,9 +261,9 @@ test('tier IV independent networks require five paid tiles and both routes at ev
  }
  A.throws(()=>instantiate({type:0,tier:5,networks},0),/NEXUS_COMPOSITE_CHAIN/);
  A.throws(()=>instantiate({type:0,tier:4,networks:[networks[0],{chain:['MEC15','MEC10','MEC16','MEC9']}]},0),/NEXUS_COMPOSITE_RELATION/);
- const saved=load();A.equal(Approved.maxPlayableTier,4);A.equal(saved.counts.tierVLocked,74);
- A.ok(saved.counts.tierIVQualified>=15);A.ok(saved.profiles.filter(p=>p.tierVLocked).every(p=>!p.approvedPoolMember&&!p.drawAllowed));
- A.ok(Approved.profiles.every(p=>p.specs.every(s=>s.tier<=4)));
+ const saved=load();A.equal(Approved.maxPlayableTier,5);A.equal(saved.counts.tierVRequired,74);A.equal(saved.counts.tierVLocked,0);
+ A.ok(saved.counts.tierIVQualified>=15);A.ok(saved.profiles.filter(p=>p.requiresTierV).every(p=>!p.drawAllowed));
+ A.ok(Approved.profiles.every(p=>p.specs.every(s=>s.tier<=5)));
 });
 test('Chronomantie, muscle work, Vitalis and life observation preserve original source tasks and replace the unsupported cycle at equal difficulty',()=>{
  const rows=project().rows,saved=load();
@@ -391,8 +391,8 @@ test('native damage, weapon binding and shield contexts qualify all ten profiles
   [C.coatContext,['segensklinge','giftklinge']],
   [C.shieldContext,['arkanschild','pair:arkanschild:loafluch','pair:arkanschild:blutpakt','pair:arkanschild:leerenblick']]
  ];
- A.equal(C.aspects.length,92);A.equal(C.aspectsFor(C.curseContext).length,68);A.equal(C.aspectsFor(C.signalContext).length,68);
- A.deepEqual(C.aspects.slice(-10).map(a=>a.name),['Elementprägung','Widerstandssiegel','Trefferlast','Restlast','Zustandsspur','Waffenbindung','Bindungsrest','Schildreserve','Abfangwirkung','Elementkopplung']);
+ A.equal(C.aspects.length,100);A.equal(C.aspectsFor(C.curseContext).length,68);A.equal(C.aspectsFor(C.signalContext).length,68);
+ A.deepEqual(C.aspects.filter(a=>/^ARC(1[6-9]|2[0-5])$/.test(a.id)).map(a=>a.name),['Elementprägung','Widerstandssiegel','Trefferlast','Restlast','Zustandsspur','Waffenbindung','Bindungsrest','Schildreserve','Abfangwirkung','Elementkopplung']);
  A.equal(N.link('ARC16','ARC20',true,C.damageContext),false);
  A.equal(N.link('ARC19','ARC20',true,C.damageContext),false);
  A.equal(N.link('ARC21','ARC16',false,C.coatContext),true);A.equal(N.link('ARC21','ARC16',false,C.damageContext),false);
@@ -401,7 +401,7 @@ test('native damage, weapon binding and shield contexts qualify all ten profiles
  A.equal(N.link('ARC24','ARC19',true,C.shieldContext),true);
  for(const [ctx,ids] of groups)for(const id of ids){
   const row=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
-  A.ok(row&&p,id);A.ok(p.allTasksQualified,id);A.ok(!p.drawAllowed&&!p.approvedPoolMember,id);
+  A.ok(row&&p,id);A.ok(p.allTasksQualified,id);A.ok(!p.drawAllowed,id);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));
   A.deepEqual(p.lessons,[...row.directLessons,...row.proposedLessons].map(x=>x.id),id);
   A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),row.tieredTasks.map(t=>[t.type,t.tier]),id);
   for(const [i,t] of p.tasks.entries()){

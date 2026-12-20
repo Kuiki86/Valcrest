@@ -8,6 +8,8 @@ const C=require('../nexus2/catalog');
 const Esoterica=require('../NEXUS_ESOTERICA_RESEARCH.json');
 const {candidates,allAspects}=require('./nexus-themed-candidate-audit.cjs');
 const {firstFoundation,tierIVFoundation,tierVFoundation}=require('./nexus-high-tier-foundations.cjs');
+const {infectionTask}=require('./nexus-native-infection-research.cjs');
+const {rootManifestation,manifestationTask}=require('./nexus-manifestation-research.cjs');
 const byAspect=new Map(C.aspects.map(a=>[a.id,a]));
 const curseLore=Esoterica.families.curse,bloodLore=Esoterica.families.blood;
 const curseMechanic={id:'arcana-native-curse-binding',matches:r=>r.kind==='core'&&r.mechanics.some(m=>m.definition?.k==='dmg'&&m.definition.el==='schatten'&&m.definition.cond==='cursed'),discipline:'ARC',anchor:'ARC13',lessons:curseLore.lessonIds,goal:curseLore.inWorld,limit:curseLore.boundary,replacesPriorPositions:[1,2,3],strictShapes:true};
@@ -285,12 +287,14 @@ const rules=[...ivRules,curseMechanic,bloodMechanic,...nativeDamageRules,coatRul
 ];
 function matched(row){return rules.find(r=>r.matches(row))??null;}
 function proposals(row,task,position){
+ const infection=infectionTask(row,task,position);if(infection)return [infection];
+ const manifestRoot=rootManifestation(row,task,position);if(manifestRoot)return [manifestRoot];
  const foundation=firstFoundation(row,task,position)??tierIVFoundation(row,task,position)??tierVFoundation(row,task,position);if(foundation)return [foundation];
- const rule=matched(row);if(!rule)return [];
+ const rule=matched(row);if(!rule){const m=manifestationTask(row,task,position);return m?[m]:[];}
  const lessonIds=rule.lessons.filter(id=>[...row.directLessons,...row.proposedLessons].some(l=>l.id===id));if(!lessonIds.length)return [];
  const type=C.types.indexOf(task.type);
 
- if(rule.iv){const nets=task.tier===4?rule.iv[type]:null;return nets?[{position,spec:{type,tier:4,networks:nets.map(chain=>({chain:[...chain]}))},lessonIds,learningGoal:rule.goal,limitation:rule.limit,scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:'+rule.id}]:[];}
+ if(rule.iv){const nets=task.tier===4?rule.iv[type]:null;if(nets)return [{position,spec:{type,tier:4,networks:nets.map(chain=>({chain:[...chain]}))},lessonIds,learningGoal:rule.goal,limitation:rule.limit,scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:'+rule.id}];const m=manifestationTask(row,task,position);return m?[m]:[];}
  // There is no approved causal cooling chain. Keep the original tier but
  // replace that single position with the already-authorized fault diagnosis.
  if((rule===soulFrost||rule===frostShield)&&type===6&&task.tier===3)return [{position,spec:{type:5,tier:3,chain:['THE3','THE4','THE5','THE6','THE7']},lessonIds,learningGoal:rule.goal,limitation:rule.limit,scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:'+rule.id}];
