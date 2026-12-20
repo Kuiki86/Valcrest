@@ -26,6 +26,15 @@ const dynamicsNexus=Object.freeze({
   "nexus2/assets.js": "665edb4a6d5b4822627fb62cf65fd9b570aee31c7cabd7c7785e92601916a6ca",
   "nexus2/presenter.js": "9e929e0e94d405f2e5b8f08176a3b775dafd051a385732bb8581c4cfec9366e9"
 });
+// Owner-approved four contextual signal aspects, plus deterministic repair of
+// otherwise invalid legacy branch seeds. The entire revision is pinned as a
+// unit: matching the presenter never permits arbitrary catalogue or model bytes.
+const signalNexus=Object.freeze({
+ ...dynamicsNexus,
+ 'nexus2/catalog.js':'7b7a01e9e6e2507dad6ad9671a63d1d3c878c94e3a59f72dd92c9f023b41e82c',
+ 'nexus2/model.js':'5fd0ac611c246ded9733782cf03ea9cdc065a205ec5c338ef0bc7a99a9b74086',
+ 'nexus2/presenter.js':'1a360eb88953a0c64e86052e86632860ff6b7f82e36c508730578189c0727fe4'
+});
 const dynamicsHtml='b717aa5f088967e8d63405a8ad09a1b60c57572de318ac053a4a5c5dfd018be0';
 function scriptsOf(html){
  const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
@@ -56,12 +65,13 @@ function assertApproved(root,sourceCommit,targetCommit=null){
  if(withoutNexusUI(normalized)!==withoutNexusUI(pinnedHtml))throw Error('ARCANE_NON_NEXUS_ENTRY_CHANGED');
  const expectedScripts=pinnedScripts.flatMap(s=>s==='nexus2/presenter.js'?['nexus2/placement.js',s]:extended&&s==='mechanica/model.js'?['mechanica/dynamics.js',s]:[s]);
  if(JSON.stringify(scriptsOf(currentHtml))!==JSON.stringify(expectedScripts))throw Error('ARCANE_NEXUS_UI_SCRIPT_LIST');
- const contextExtension=createHash('sha256').update(readCurrent('nexus2/presenter.js')).digest('hex')===dynamicsNexus['nexus2/presenter.js'];
+ const presenterHash=createHash('sha256').update(readCurrent('nexus2/presenter.js')).digest('hex');
+ const contextExtension=[signalNexus,dynamicsNexus].find(pins=>pins['nexus2/presenter.js']===presenterHash)??null;
  for(const [file,expected] of Object.entries(nexusUI)){
   const actual=createHash('sha256').update(readCurrent(file)).digest('hex');
-  if(actual!==(extended&&file==='index.html'?dynamicsHtml:contextExtension&&file==='nexus2/presenter.js'?dynamicsNexus[file]:expected))throw Error('ARCANE_NEXUS_UI_PIN:'+file);
+  if(actual!==(extended&&file==='index.html'?dynamicsHtml:contextExtension&&file==='nexus2/presenter.js'?contextExtension[file]:expected))throw Error('ARCANE_NEXUS_UI_PIN:'+file);
  }
- const changed=[...(extended?Object.entries(dynamicsUI):[]),...(contextExtension?Object.entries(dynamicsNexus):[])];
+ const changed=[...(extended?Object.entries(dynamicsUI):[]),...(contextExtension?Object.entries(contextExtension):[])];
  for(const [file,expected] of changed){
   const actual=createHash('sha256').update(readCurrent(file)).digest('hex');
   if(actual!==expected)throw Error('ARCANE_DYNAMICS_PIN:'+file);
