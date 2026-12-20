@@ -176,3 +176,18 @@ test('optical constructs and camouflage preserve the distinct native effects and
   for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);}
  }
 });
+
+test('classic elemental components and strengthening profiles use canonical mechanics and retain research difficulty',()=>{
+ const rows=project().rows,saved=load();
+ for(const [id,kind,theme] of [['seelenfrost','classic','classic-thermal-frost-component'],['heiligfeuer','classic','classic-optical-thermal-fire-component'],['leerenblitz','classic','classic-electrical-field-component'],['pair:012:steinhaut','fusion','strengthening-material-muscle'],['pair:012:sturmruf','fusion','strengthening-directed-motion']]){
+  const source=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
+  A.equal(source.kind,kind);A.equal(p.theme,theme);
+  A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));
+  A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),source.tieredTasks.map(t=>[t.type,t.tier]));
+  A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.equal(p.drawAllowed,false);
+  for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);}
+ }
+ const frost=saved.profiles.find(x=>x.id==='seelenfrost').tasks[1];
+ A.equal(frost.type,'Kausalkette');A.equal(frost.proposal.spec.type,5);A.equal(frost.proposal.spec.tier,3);
+ A.ok(frost.qualification.samples.every(x=>x.notes.includes('CHANGED_CAUSAL_GOAL')));
+});
