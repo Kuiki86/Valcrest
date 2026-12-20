@@ -41,6 +41,30 @@ function instantiate(spec,seed){
   const check=Model.solve(board);
   if(check.minimum!==base.minimum||!check.solutions.length||!check.solutions.every(a=>Model.evaluate(board,a).ok))throw Error('NEXUS_APPROVED_SOLVER');
  }
+ // Tier III Aspektbudget has two equivalent placement routes. Use a valid
+ // witness for each slot, including the alternate route, and preserve the
+ // exact complete solution set while supplying the generic difficulty floor.
+ if(spec.type===4&&spec.tier===3){
+  const base=Model.solve(board),generic=Model.generate(4,3,seed);
+  const keys=solutions=>solutions.map(a=>JSON.stringify(Object.entries(a).sort())).sort().join('|');
+  const before=keys(base.solutions);
+  const countOptions=p=>Object.values(p.slots).reduce((n,s)=>n+s.allowed.length,0);
+  const countWrong=(p,a)=>Object.entries(a).reduce((n,[k,v])=>n+p.slots[k].allowed.filter(x=>x!==v&&Model.evaluate(p,{...a,[k]:x}).valid&&!Model.evaluate(p,{...a,[k]:x}).ok).length,0);
+  const floorOptions=countOptions(generic),floorWrong=countWrong(generic,Model.solve(generic).solutions[0]);
+  const sufficient=()=>countOptions(board)>=floorOptions&&base.solutions.every(a=>countWrong(board,a)>=floorWrong);
+  for(const [key,slot] of Object.entries(board.slots)){
+   const a=base.solutions.find(x=>Object.hasOwn(x,key));
+   if(!a)throw Error('NEXUS_APPROVED_BUDGET_SLOT');
+   for(const option of C.aspectsFor(board.context)){
+    if(sufficient())break;
+    if(option.discipline!==byId.get(a[key])?.discipline||slot.allowed.includes(option.id)||spec.chain.includes(option.id))continue;
+    slot.allowed.push(option.id);
+    const check=Model.solve(board);
+    if(check.minimum!==base.minimum||keys(check.solutions)!==before)slot.allowed.pop();
+   }
+  }
+  if(!sufficient())throw Error('NEXUS_APPROVED_DIFFICULTY');
+ }
  return board;
 }
 module.exports=Object.freeze({instantiate});

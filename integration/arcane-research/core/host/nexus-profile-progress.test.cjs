@@ -125,3 +125,18 @@ test('new signal context preserves previously valid generic board identities and
   const board=N.generate(t,k,seed);A.equal(board.context,undefined);A.ok(N.solve(board).solutions.length);
  }
 });
+
+test('canonical insight fusion effects drive the next three profile templates without automatic draw approval',()=>{
+ const rows=project().rows,saved=load(),N=require('../nexus2/model'),{instantiate}=require('./nexus-profile-puzzle.cjs'),{generateThemedReview}=require('./nexus-themed-review.cjs');
+ for(const [id,effect,theme] of [['pair:ERK-01:heiligeslicht','spectrum','insight-fusion-spectrum'],['pair:ERK-01:steinhaut','fatigue','insight-fusion-material-fatigue'],['pair:ERK-01:ERK-02','outline','insight-fusion-outline']]){
+  const source=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
+  A.equal(source.kind,'fusion');A.equal(source.mechanics[0].definition.effect,effect);A.ok(source.nativeQuote);A.equal(p.theme,theme);
+  A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),source.tieredTasks.map(t=>[t.type,t.tier]));A.ok(p.allTasksQualified);A.equal(p.drawAllowed,false);
+  A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));
+  for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);
+   for(const seed of seeds){const spec=t.proposal.spec,b=instantiate(spec,seed),s=N.solve(b);A.ok(s.solutions.length);
+    if(spec.type===4){const old=N.solve(generateThemedReview({...structuredClone(spec),seed})),key=a=>JSON.stringify(Object.entries(a).sort());A.equal(s.minimum,old.minimum);A.deepEqual(s.solutions.map(key).sort(),old.solutions.map(key).sort());A.ok(b.optimal);}
+   }
+  }
+ }
+});
