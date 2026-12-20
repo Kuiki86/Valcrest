@@ -311,7 +311,7 @@
     },
     {
       "id": "jaegermal",
-      "name": "J�germal",
+      "name": "Jägermal",
       "kind": "core",
       "roles": [],
       "registryFamily": null,
@@ -532,7 +532,7 @@
     },
     {
       "id": "kraftstoss",
-      "name": "Kraftsto�",
+      "name": "Kraftstoß",
       "kind": "core",
       "roles": [],
       "registryFamily": null,
@@ -656,7 +656,7 @@
     },
     {
       "id": "002",
-      "name": "W�chterrune",
+      "name": "Wächterrune",
       "kind": "core",
       "roles": [],
       "registryFamily": "Runenmagie",
@@ -717,7 +717,7 @@
     },
     {
       "id": "005",
-      "name": "�therischer Impuls",
+      "name": "Ätherischer Impuls",
       "kind": "core",
       "roles": [],
       "registryFamily": "Verzauberung",
@@ -739,7 +739,7 @@
     },
     {
       "id": "006",
-      "name": "�therische Hand",
+      "name": "Ätherische Hand",
       "kind": "core",
       "roles": [],
       "registryFamily": "Kraftwirken",
@@ -765,7 +765,7 @@
     },
     {
       "id": "007",
-      "name": "Sph�rentrug",
+      "name": "Sphärentrug",
       "kind": "core",
       "roles": [],
       "registryFamily": "Illusion",
@@ -787,7 +787,7 @@
     },
     {
       "id": "008",
-      "name": "�therisches Sp�herauge",
+      "name": "Ätherisches Späherauge",
       "kind": "core",
       "roles": [],
       "registryFamily": "Erkenntnis",
@@ -843,10 +843,10 @@
     },
     {
       "id": "010",
-      "name": "Arkane Waffensch�pfung",
+      "name": "Arkane Waffenschöpfung",
       "kind": "core",
       "roles": [],
-      "registryFamily": "Beschw�rung",
+      "registryFamily": "Beschwörung",
       "effect": null,
       "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
       "blockers": [],
@@ -860,7 +860,7 @@
     },
     {
       "id": "011",
-      "name": "Sph�renwanderung",
+      "name": "Sphärenwanderung",
       "kind": "core",
       "roles": [],
       "registryFamily": "Eldritch",
@@ -894,7 +894,7 @@
     },
     {
       "id": "012",
-      "name": "Arkane St�rkung",
+      "name": "Arkane Stärkung",
       "kind": "core",
       "roles": [],
       "registryFamily": "Verzauberung",
@@ -996,7 +996,7 @@
     },
     {
       "id": "019",
-      "name": "Segen der Vitalit�t",
+      "name": "Segen der Vitalität",
       "kind": "core",
       "roles": [],
       "registryFamily": null,
@@ -1030,7 +1030,7 @@
     },
     {
       "id": "ERK-02",
-      "name": "Sph�rensensorik",
+      "name": "Sphärensensorik",
       "kind": "core",
       "roles": [],
       "registryFamily": null,
@@ -1052,7 +1052,7 @@
     },
     {
       "id": "ERK-03",
-      "name": "Sph�renortung",
+      "name": "Sphärenortung",
       "kind": "core",
       "roles": [],
       "registryFamily": null,
@@ -1100,7 +1100,7 @@
     },
     {
       "id": "G-026",
-      "name": "Wesenbeschw�rung",
+      "name": "Wesenbeschwörung",
       "kind": "core",
       "roles": [],
       "registryFamily": null,
@@ -1259,7 +1259,7 @@
     },
     {
       "id": "dampfstoss",
-      "name": "Dampfsto�",
+      "name": "Dampfstoß",
       "kind": "classic",
       "roles": [
         "feuer",
@@ -1448,7 +1448,7 @@
     },
     {
       "id": "pair:011:schwebefeld",
-      "name": "Sph�rensprung",
+      "name": "Sphärensprung",
       "kind": "fusion",
       "roles": [
         "011",
@@ -1468,7 +1468,7 @@
     },
     {
       "id": "pair:011:umlenkfeld",
-      "name": "Sph�renkonter",
+      "name": "Sphärenkonter",
       "kind": "fusion",
       "roles": [
         "011",
@@ -1561,7 +1561,7 @@
     },
     {
       "id": "pair:hexblitz:kraftzug",
-      "name": "Polarit�tsfeld",
+      "name": "Polaritätsfeld",
       "kind": "fusion",
       "roles": [
         "hexblitz",
@@ -1633,7 +1633,7 @@
     },
     {
       "id": "pair:G-023:sturmruf",
-      "name": "Sturmfl�gel",
+      "name": "Sturmflügel",
       "kind": "fusion",
       "roles": [
         "G-023",
@@ -1854,7 +1854,7 @@
     },
     {
       "id": "pair:G-026:tiergeist",
-      "name": "Geistergef�hrte",
+      "name": "Geistergefährte",
       "kind": "fusion",
       "roles": [
         "G-026",
@@ -1871,7 +1871,7 @@
     },
     {
       "id": "pair:G-026:todesgriff",
-      "name": "Knochenw�chter",
+      "name": "Knochenwächter",
       "kind": "fusion",
       "roles": [
         "G-026",
@@ -1888,7 +1888,7 @@
     },
     {
       "id": "pair:G-026:natur_heilung",
-      "name": "Lebensh�ter",
+      "name": "Lebenshüter",
       "kind": "fusion",
       "roles": [
         "G-026",
@@ -2155,7 +2155,7 @@
     },
     {
       "id": "pair:ERK-02:jaegermal",
-      "name": "�therische Spurensuche",
+      "name": "Ätherische Spurensuche",
       "kind": "fusion",
       "roles": [
         "ERK-02",
@@ -2174,7 +2174,7 @@
     },
     {
       "id": "pair:002:ERK-02",
-      "name": "�therisches Fr�hwarnsystem",
+      "name": "Ätherisches Frühwarnsystem",
       "kind": "fusion",
       "roles": [
         "ERK-02",
@@ -2191,7 +2191,7 @@
     },
     {
       "id": "pair:ERK-02:ERK-03",
-      "name": "�therischer Kompass",
+      "name": "Ätherischer Kompass",
       "kind": "fusion",
       "roles": [
         "ERK-03",
@@ -2210,7 +2210,7 @@
     },
     {
       "id": "pair:ERK-03:jaegermal",
-      "name": "Sph�renf�hrte",
+      "name": "Sphärenfährte",
       "kind": "fusion",
       "roles": [
         "ERK-03",
@@ -2248,7 +2248,7 @@
     },
     {
       "id": "pair:011:ERK-03",
-      "name": "Sph�ren�bergreifende Ortung",
+      "name": "Sphärenübergreifende Ortung",
       "kind": "fusion",
       "roles": [
         "ERK-03",
@@ -2287,7 +2287,7 @@
     },
     {
       "id": "pair:009:ERK-03",
-      "name": "�therischer Peilsender",
+      "name": "Ätherischer Peilsender",
       "kind": "fusion",
       "roles": [
         "ERK-03",
@@ -2307,7 +2307,7 @@
     },
     {
       "id": "pair:002:ERK-03",
-      "name": "Sph�renpeilnetz",
+      "name": "Sphärenpeilnetz",
       "kind": "fusion",
       "roles": [
         "ERK-03",
@@ -2341,7 +2341,7 @@
     },
     {
       "id": "pair:008:trugbild",
-      "name": "Verschleiertes Sp�herauge",
+      "name": "Verschleiertes Späherauge",
       "kind": "fusion",
       "roles": [
         "008",
@@ -2378,7 +2378,7 @@
     },
     {
       "id": "pair:012:018:ALT-029",
-      "name": "Aura der Autorit�t",
+      "name": "Aura der Autorität",
       "kind": "fusion",
       "roles": [
         "012",
@@ -2397,7 +2397,7 @@
     },
     {
       "id": "pair:012:018:ALT-051",
-      "name": "Stimme der Autorit�t",
+      "name": "Stimme der Autorität",
       "kind": "fusion",
       "roles": [
         "012",
@@ -2414,7 +2414,7 @@
     },
     {
       "id": "pair:015:ERK-01:ALT-036",
-      "name": "Arkane Pr�zision",
+      "name": "Arkane Präzision",
       "kind": "fusion",
       "roles": [
         "015",
@@ -2747,7 +2747,7 @@
     },
     {
       "id": "pair:016:funke",
-      "name": "Arkane Schwei�ung",
+      "name": "Arkane Schweißung",
       "kind": "fusion",
       "roles": [
         "016",
@@ -2847,7 +2847,7 @@
     },
     {
       "id": "pair:004:019",
-      "name": "Aura der L�uterung",
+      "name": "Aura der Läuterung",
       "kind": "fusion",
       "roles": [
         "019",
@@ -2885,7 +2885,7 @@
     },
     {
       "id": "pair:002:009",
-      "name": "W�chtersiegel",
+      "name": "Wächtersiegel",
       "kind": "fusion",
       "roles": [
         "009",
@@ -3002,7 +3002,7 @@
     },
     {
       "id": "pair:002:010",
-      "name": "W�chterklinge",
+      "name": "Wächterklinge",
       "kind": "fusion",
       "roles": [
         "010",
@@ -3110,7 +3110,7 @@
     },
     {
       "id": "pair:009:011",
-      "name": "Sph�renanker",
+      "name": "Sphärenanker",
       "kind": "fusion",
       "roles": [
         "011",
@@ -3130,7 +3130,7 @@
     },
     {
       "id": "pair:002:011",
-      "name": "W�chterwanderung",
+      "name": "Wächterwanderung",
       "kind": "fusion",
       "roles": [
         "011",
@@ -3457,7 +3457,7 @@
     },
     {
       "id": "pair:018:G-034",
-      "name": "Fl�sterbefehl",
+      "name": "Flüsterbefehl",
       "kind": "fusion",
       "roles": [
         "018",
@@ -3527,7 +3527,7 @@
     },
     {
       "id": "pair:002:018",
-      "name": "Imperative W�chterrune",
+      "name": "Imperative Wächterrune",
       "kind": "fusion",
       "roles": [
         "018",
@@ -3546,7 +3546,7 @@
     },
     {
       "id": "pair:011:018",
-      "name": "Sph�renfl�stern",
+      "name": "Sphärenflüstern",
       "kind": "fusion",
       "roles": [
         "018",
@@ -3669,7 +3669,7 @@
     },
     {
       "id": "pair:009:ERK-01",
-      "name": "Entschl�sselung",
+      "name": "Entschlüsselung",
       "kind": "fusion",
       "roles": [
         "ERK-01",
@@ -3688,7 +3688,7 @@
     },
     {
       "id": "pair:008:ERK-01",
-      "name": "Sph�renmikroskopie",
+      "name": "Sphärenmikroskopie",
       "kind": "fusion",
       "roles": [
         "ERK-01",
@@ -3739,7 +3739,7 @@
     },
     {
       "id": "pair:ERK-01:ERK-02",
-      "name": "Sph�renradar",
+      "name": "Sphärenradar",
       "kind": "fusion",
       "roles": [
         "ERK-02",
@@ -3807,7 +3807,7 @@
     },
     {
       "id": "pair:011:ERK-02",
-      "name": "Sph�renblick",
+      "name": "Sphärenblick",
       "kind": "fusion",
       "roles": [
         "ERK-02",
