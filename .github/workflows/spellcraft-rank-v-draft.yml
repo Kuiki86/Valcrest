@@ -1,0 +1,29 @@
+name: Spellcraft rank V draft review
+on:
+  pull_request:
+    paths:
+      - 'integration/spellcraft/NATIVE_COMPLETION_RANK_V_REVIEW.json'
+      - 'integration/spellcraft/native-completion-review.cjs'
+      - 'integration/spellcraft/rankv-native-progression-test.cjs'
+      - 'integration/spellcraft/valcrest_spellcraft_work/**'
+      - 'data/app/01-basis.js'
+      - 'data/app/03-fortschritt-welt.js'
+      - '.github/workflows/spellcraft-rank-v-draft.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Canonical inventory and original source evidence
+        run: node integration/spellcraft/native-completion-review.cjs
+      - name: Native progression and locked rank V
+        run: |
+          node --check data/app/01-basis.js
+          node --check data/app/03-fortschritt-welt.js
+          node integration/spellcraft/rankv-native-progression-test.cjs
