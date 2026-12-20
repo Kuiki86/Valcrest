@@ -70,7 +70,7 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
  function profileEligible(p){
   if(p.kind==='fusion')return fusionPlan(p.id)?.eligible===true;
   if(p.kind==='classic')return game.nexusClassicQuote?.(p.id)?.eligible===true;
-  return p.kind==='core'&&(game.nexusCoreEligible(p.id)===true||game.nexusPersonalEligible?.(p.id)===true||game.nexusKraftEligible?.(p.id)===true);
+  return p.kind==='core'&&(game.nexusCoreEligible(p.id)===true||game.nexusPersonalEligible?.(p.id)===true||game.nexusKraftEligible?.(p.id)===true||game.nexusChronoEligible?.(p.id)===true);
  }
  function draw(q){
   const x=open(q),{n,e}=x,day=e.base.day;
@@ -157,6 +157,14 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
    const fields=['spellcraft','hero'];if(draft.log.length!==x.e.base.log.length)fields.push('log');
    close(x.n,draft.day,'developed');o.reward={coreId:profile.id};
    commit(x,draft,'classic-development',fields);return read(false);
+  }else if(game.nexusChronoProfile?.(profile.id)===true){
+   ok(game.nexusChronoEligible?.(profile.id)===true&&game.nexusChronoCanComplete?.(profile.id)===true,'NEXUS_NATIVE_CHRONO_REQUIREMENTS');
+   const isolated=openIsolated(x.e.base);
+   ok(typeof isolated.nexusLearnChronoCore==='function'&&isolated.nexusLearnChronoCore(profile.id)===true,'NEXUS_NATIVE_CHRONO_GRANT');
+   draft=isolated.S();
+   ok(draft.hero.cores.filter(k=>k===profile.id).length===1&&draft.hero.cu===x.e.base.hero.cu&&draft.flags.lessons===(x.e.base.flags.lessons||0)+1,'NEXUS_NATIVE_CHRONO_GRANT');
+   close(x.n,draft.day,'developed');o.reward={coreId:profile.id};
+   commit(x,draft,'chrono-development',['spellcraft','hero','flags','spells'],120);return read(false);
   }else if(game.nexusKraftEligible?.(profile.id)===true){
    ok(game.nexusKraftCanComplete?.(profile.id)===true&&int(game.nexusKraftPrice,1),'NEXUS_NATIVE_KRAFT_REQUIREMENTS');
    const isolated=openIsolated(x.e.base);
@@ -227,10 +235,11 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
    const profile=Approved.profiles.find(p=>p.id===o.target?.id&&p.revision===o.target?.revision);
    view.lessons=copy(profile?.lessons??[]);view.lessonsPassed=!!profile&&lessonsPassed(s,profile.lessons);
    const kraft=!!profile&&game.nexusKraftProfile?.(profile.id)===true;
+   const chrono=!!profile&&game.nexusChronoProfile?.(profile.id)===true;
    const classic=profile?.kind==='classic',quote=classic?game.nexusClassicQuote?.(profile.id):null;
-   view.completionAt=kraft?'kraft':classic?'classic':'workshop';
+   view.completionAt=kraft?'kraft':chrono?'chrono':classic?'classic':'workshop';
    if(classic&&quote)view.classicCost={copper:quote.copper,materials:copy(quote.materials)};
-   view.canComplete=!!profile&&completedProof(o)&&profileEligible(profile)&&view.lessonsPassed&&(!kraft||game.nexusKraftCanComplete?.(profile.id)===true)&&(!classic||quote?.canComplete===true)&&(profile.kind!=='fusion'||game.nexusHere()===true);
+   view.canComplete=!!profile&&completedProof(o)&&profileEligible(profile)&&view.lessonsPassed&&(!kraft||game.nexusKraftCanComplete?.(profile.id)===true)&&(!chrono||game.nexusChronoCanComplete?.(profile.id)===true)&&(!classic||quote?.canComplete===true)&&(profile.kind!=='fusion'||game.nexusHere()===true);
   }
   return view;
  }

@@ -5,11 +5,11 @@ const test=require('node:test'),A=require('node:assert/strict'),path=require('no
 const root=path.resolve(__dirname,'../../../..');
 const {createNativeNexusHost}=require('../../../spellcraft/ports/native-nexus-host');
 const Model=require('../nexus2/model'),Approved=require('./nexus-approved-catalog.cjs');
-function setup({roll=50,random=()=>0,known=[]}={}){
+function setup({roll=50,random=()=>0,known=[],origin='gosse'}={}){
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
  globalThis.ValcrestSpellcraftNativePrimitives=require(path.join(root,'data/spellcraft-native-primitives.js'));
  const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeNexusPorts','saveOriginal:save','flush','loadSave','SUBJ','coreXP','ACAD','FUSION','CORES','FORB','FUSPRICE','spellcraftCompleteClassicResearch','spellcraftLearnPublicPersonalCore'],{storage});
- g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;g.U().screen='game';g.U().view='story';
+ g.newGame({name:'Test',gender:'m',origin,st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;g.U().screen='game';g.U().view='story';
  const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
  s.hero.cores=[...known];s.hero.coreXp={};s.spells=[];Object.assign(s.hero.mats,{staub:30,ess_bindung:10,tinte:10,arkankristall:10});
  const p=g.spellcraftNativeNexusPorts();let calls=0,next=0;
@@ -126,4 +126,34 @@ test('all classical legacy completion attempts without a matching Nexus order le
   A.equal(g.spellcraftNativeNexusPorts().game.nexusClassicQuote(id).canComplete,true);
   const before=structuredClone(s);await g.spellcraftCompleteClassicResearch(id);A.deepEqual(s,before,id);
  }
+});
+
+test('Chronomantie native teacher: original access, novice origin, sequence, daily time gate, unchanged costs and no approval',()=>{
+ const ids=['zeitriss','zeitschleife','hast'];
+ for(const [i,access] of ['lore','reputation','relic'].entries()){
+  const {s,g}=setup({origin:'novize',known:ids.slice(0,i)}),p=g.spellcraftNativeNexusPorts(),id=ids[i];s.day=1;s.min=720;s.rep.Akademie=0;s.lore=[];s.hero.relics=[];delete s.flags.lessons;
+  A.deepEqual(g.SUBJ.chrono[2].cores,ids);A.equal(p.game.nexusCoreEligible(id),false);A.equal(p.game.nexusChronoProfile(id),true);A.equal(p.game.nexusChronoEligible(id),false);
+  if(access==='lore')s.lore=['a','b','c'];if(access==='reputation')s.rep.Akademie=30;if(access==='relic')s.hero.relics=['stundenglas'];
+  A.equal(p.game.nexusChronoEligible(id),true);for(const other of ids.filter(x=>x!==id))A.equal(p.game.nexusChronoEligible(other),false);
+  s.loc='gosse';A.equal(p.game.nexusChronoCanComplete(id),false);s.loc='arkanum';s.min=1020;A.equal(p.game.nexusChronoCanComplete(id),false);s.min=720;s.day=7;A.equal(p.game.nexusChronoCanComplete(id),false);s.day=1;
+  s.flags.lessons=2;A.equal(p.game.nexusChronoCanComplete(id),false);s.flags.lessons=1;A.equal(p.game.nexusChronoCanComplete(id),true);
+  const before=structuredClone(s),iso=p.openIsolated(before);A.equal(iso.nexusLearnChronoCore(id),true);const d=iso.S();
+  A.deepEqual(d.hero,{...before.hero,cores:[...before.hero.cores,id]});A.equal(d.flags.lessons,2);A.equal(d.spells.length,1);A.equal(d.spells[0].core,id);A.deepEqual(s,before);A.throws(()=>iso.nexusLearnChronoCore(id),/NEXUS_NATIVE_CHRONO_REQUIREMENTS/);
+  A.equal(Approved.profiles.some(x=>x.id===id),false);
+ }
+ const {s,g}=setup({origin:'gosse'});s.rep.Akademie=100;A.equal(g.spellcraftNativeNexusPorts().game.nexusChronoEligible('zeitriss'),false);
+});
+
+test('Chronomantie uses guarded existing save transaction for teacher clock and daily flag and rejects a duplicate',async()=>{
+ const {s,g}=setup({origin:'novize'});s.day=1;s.min=720;s.rep.Akademie=30;s.flags.lessons=0;
+ const p=g.spellcraftNativeNexusPorts(),game={...p.game,save:g.saveOriginal},id='zeitriss';
+ // The public host still rejects this unapproved profile. A private native\n // boundary fixture proves the actual authorized teacher writer independently.
+ s.spellcraft??={revision:0};s.spellcraft.nexus={schemaVersion:1,lastDrawDay:s.day,closedDay:null,order:{id:'chrono-test',category:'core',drawDay:s.day,stage:'development',target:{id,revision:'review-only'}}};
+ const api=createNativeNexusHost({enabled:true,game,openIsolated:p.openIsolated,randomInt:()=>0,newId:()=>('chrono-unused')});
+ A.throws(()=>api.development(request(s,api.read(false))),/NEXUS_NATIVE_REQUIREMENTS/);
+ const boundary=require('../../../spellcraft/ports/existing-save').createExistingSaveBoundary(game),e=boundary.open(s.persist.run_id,s.persist.revision),iso=p.openIsolated(e.base);A.equal(iso.nexusLearnChronoCore(id),true);
+ const draft=iso.S();draft.spellcraft.nexus.order.stage='closed';draft.spellcraft.nexus.order.reason='developed';draft.spellcraft.nexus.order.reward={coreId:id};draft.spellcraft.nexus.closedDay=s.day;
+ const event={kind:'nexus-chrono-development',actorId:'hero',requestId:'chrono-boundary',minutes:120};
+ boundary.commit(e,draft,['spellcraft','hero','flags','spells'],event);A.equal(s.min,840);A.equal(s.flags.lessons,1);A.equal(s.hero.cores.filter(x=>x===id).length,1);A.equal(s.spells.filter(x=>x.core===id).length,1);
+ A.throws(()=>boundary.commit(e,draft,['spellcraft','hero','flags','spells'],event),/STALE_NATIVE_SAVE/);await g.flush();const saved=JSON.parse(await g.loadSave(3));A.ok(saved.hero.cores.includes(id));A.equal(saved.flags.lessons,1);A.equal(saved.min,840);
 });

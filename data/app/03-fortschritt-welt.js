@@ -30,6 +30,7 @@ function spellcraftOpenWorkshopDraft(base){
    S.spellcraft.revision=(S.spellcraft.revision??0)+1;return true;
   }),
   nexusLearnPersonalCore:id=>run(()=>{ok(spellcraftNexusPublicPersonalEligible(id),'NEXUS_NATIVE_PERSONAL_REQUIREMENTS');return spellcraftLearnPublicPersonalCore(id);}),
+  nexusLearnChronoCore:id=>run(()=>{ok(spellcraftNexusChronoCanComplete(id),'NEXUS_NATIVE_CHRONO_REQUIREMENTS');S.flags.lessons=(S.flags.lessons||0)+1;lessonReward('chrono');return H().cores.includes(id);}),
   nexusLearnKraftCore:id=>run(()=>{ok(spellcraftNexusKraftCanComplete(id),'NEXUS_NATIVE_KRAFT_REQUIREMENTS');H().cu-=KRAFTPREIS;S.flags.kraftL=1;H().cores.push(id);return true;}),
   nexusLearnClassicCore:id=>run(()=>{const q=spellcraftNexusClassicQuote(id);ok(q?.canComplete,'NEXUS_NATIVE_CLASSIC_REQUIREMENTS');
    for(const [k,n] of Object.entries(q.materials))addMat(k,-n);H().cu-=q.copper;H().cores.push(id);
@@ -53,6 +54,12 @@ function spellcraftNexusPublicPersonalEligible(id){
  const def=PROF_SPELLCRAFT[id];
  return Object.hasOwn(PROF_SPELLCRAFT,id)&&!!def&&!def.secret&&!profKnows(id)&&Number.isSafeInteger(spellcraftCoreMana(id))&&spellcraftCoreReady(id);
 }
+// The ordinary secret lesson remains Novice-only, uses the original archive
+// access and core sequence, and shares the normal two lessons per day.
+function spellcraftNexusChronoEligible(id){
+ return H().origin==='novize'&&chronoOpen()&&SUBJ.chrono[2].cores.find(k=>!H().cores.includes(k))===id&&SUBJ.chrono[2].cores.includes(id);
+}
+function spellcraftNexusChronoCanComplete(id){return spellcraftNexusChronoEligible(id)&&canLesson();}
 function spellcraftNexusKraftEligible(id){
  const next=KRAFTSCHULE[2].cores.find(k=>!H().cores.includes(k));
  return kraftOpen()&&KRAFTSCHULE[2].cores.includes(id)&&next===id&&(id!=='implosion'||H().level>=6);
@@ -106,6 +113,7 @@ function spellcraftNativeNexusPorts(){
   // particular profiles can reach it; special routes need their own real proof.
   nexusCoreEligible:id=>Object.hasOwn(CORES,id)&&plainCore(id)&&!PROF_SPELLCRAFT[id]&&!profKnows(id),
   nexusPersonalEligible:spellcraftNexusPublicPersonalEligible,
+  nexusChronoProfile:id=>SUBJ.chrono[2].cores.includes(id),nexusChronoEligible:spellcraftNexusChronoEligible,nexusChronoCanComplete:spellcraftNexusChronoCanComplete,
   nexusKraftProfile:id=>KRAFTSCHULE[2].cores.includes(id),nexusKraftEligible:spellcraftNexusKraftEligible,nexusKraftCanComplete:spellcraftNexusKraftCanComplete,nexusKraftPrice:KRAFTPREIS,
   nexusClassicQuote:spellcraftNexusClassicQuote,
   nexusFusionRank:spellcraftNexusFusionRank,nexusFusionCanGrant:spellcraftNexusCanGrantFusion
@@ -131,6 +139,16 @@ async function spellcraftCompleteKraftResearch(){
   const view=host.read(false);
   if(!view.canComplete){toast('Mutter Wispel verlangt zuerst deine bestandenen Forschungsaufgaben.');return;}
   const result=host.development(spellcraftNexusRequest(view));if(result.order?.reason==='developed'){toast('Mutter Wispel bestätigt deine Forschung: '+CORES[order.target.id].n);render();}
+ }catch(e){toast('Forschungsabschluss derzeit nicht möglich. Dein Auftrag bleibt gespeichert.');}
+}
+async function spellcraftCompleteChronoResearch(){
+ const order=spellcraftNexusOrder();if(order?.stage!=='development'||!spellcraftNexusChronoCanComplete(order.target?.id))return;
+ const owner=S,slot=U.slot;
+ try{
+  const host=await spellcraftNexusHost();if(S!==owner||U.slot!==slot||spellcraftNexusOrder()?.id!==order.id||!spellcraftNexusChronoCanComplete(order.target.id))return;
+  const view=host.read(false);
+  if(!view.canComplete||view.completionAt!=='chrono'||view.order?.target!==order.target.id){toast('Die Hüterin der Uhr verlangt zuerst deine bestandenen Forschungsaufgaben.');return;}
+  const result=host.development(spellcraftNexusRequest(view));if(result.order?.reason==='developed'){closeModal();toast('Die Hüterin der Uhr bestätigt deine Forschung: '+CORES[order.target.id].n);render();}
  }catch(e){toast('Forschungsabschluss derzeit nicht möglich. Dein Auftrag bleibt gespeichert.');}
 }
 // Owner requires a matching completed Nexus order for every classical fusion.
@@ -203,6 +221,7 @@ async function spellcraftOpenNexus(){
    }else if(order.stage==='development'){
     paragraph('Entwicklungsauftrag: '+(order.targetName??CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target)+'. Die vorhandenen Lehren '+view.lessons.join(', ')+' müssen bestanden sein.');
     if(view.completionAt==='kraft'){paragraph('Abschluss bei Mutter Wispel in der Hängenden Werkstatt (Gosse, nachts): '+fm(KRAFTPREIS)+' · zwei Spielstunden.');if(!view.lessonsPassed)btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();});}
+    else if(view.completionAt==='chrono'){paragraph('Abschluss bei der Hüterin der Uhr im geheimen Archiv: normale Unterrichtszeit und Tagesgrenze, zwei Spielstunden, kostenlos.');if(!view.lessonsPassed)btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();});else btn('Zum Unterricht der Hüterin der Uhr',close);}
     else if(view.completionAt==='classic'){
      paragraph('Klassische Fusion · '+fm(view.classicCost.copper)+' · '+matsTxt(view.classicCost.materials)+'. Nach abgeschlossener Forschung gelingt die Fusion garantiert.');
      if(view.canComplete)btn('Fusionskern vollenden',()=>refresh(invoke('development')));

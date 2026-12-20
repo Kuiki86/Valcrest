@@ -735,6 +735,7 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'chainT':{const it=S.inv.items.find(i=>i.uid===ds.u);if(!it)break;it.chain=it.chain||[];if(it.chain.includes(ds.id))it.chain=it.chain.filter(x=>x!==ds.id);else if(it.chain.length<chainSlots(it))it.chain.push(ds.id);else toast('Der Stab hat keine freien Plätze.');break}
  case 'chainCast':{const it=S.inv.items.find(i=>i.uid===ds.u);if(!it||!S.combat)return;const sps=(it.chain||[]).map(id=>S.spells.find(s=>s.id===id)).filter(Boolean);if(!sps.length)return;const {cost,consume,consumeVoid}=rc11ChainCost(sps);if(C().chainUsed){toast('Die Stabkette ist in diesem Kampf schon entladen.');return}heroAct(()=>{const h=H();if(h.mana<cost){clog(`Nicht genug Mana für die Kette (${cost}).`);return false}h.mana-=cost;if(consume)C().rc11Perpetuum=true;if(consumeVoid)C().rc11D03Discount=true;C().chainUsed=1;clog(`${itemName(it)} entfesselt eine Kette aus ${sps.length} Zaubern!`);sps.forEach((sp,i)=>{if(alive().length||!['dmg'].includes(CORES[sp.core].k))cast(sp,0,1+.1*i)});return true});return}
  case 'spellcraftNexusOpen':spellcraftOpenNexus();return;
+ case 'spellcraftNexusChronoComplete':spellcraftCompleteChronoResearch();return;
  case 'spellcraftNexusKraftComplete':spellcraftCompleteKraftResearch();return;
  case 'spellcraftResearchOpen':spellcraftOpenResearchWorkshop();return;
  case 'bEl2':U.b.el2=ds.v||null;break;
