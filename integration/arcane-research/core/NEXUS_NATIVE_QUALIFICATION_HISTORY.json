@@ -890,6 +890,290 @@
           "reason": "test fixture material teile"
         }
       ]
+    },
+    {
+      "commit": "3ce496bb565189b2285742a3989704b6480f868c",
+      "workflowRun": 50590983928,
+      "job": 156104659129,
+      "workflowConclusion": "in_progress",
+      "qualificationStepConclusion": "success",
+      "reportArtifactStepConclusion": "success",
+      "scope": "Native Nexus seed matrix and grant/save report upload succeeded on exact head; browser step and full PR checks still in progress at recording time. 11 approved profiles and 6 isolated candidates (51 seed scenarios). No promotion from CI alone.",
+      "profiles": [
+        {
+          "id": "funke",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "funke",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "funke",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftzug",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftzug",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftzug",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "implosion",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "implosion",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "implosion",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "005",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "005",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "005",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "feuerball",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "feuerball",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "feuerball",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "dampfstoss",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "dampfstoss",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "dampfstoss",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "klingensturm",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "klingensturm",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "klingensturm",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "sturmruf",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "sturmruf",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "sturmruf",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "funkenkugel",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "funkenkugel",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "funkenkugel",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "hexblitz",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "hexblitz",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "hexblitz",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "feuersturm",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "feuersturm",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "feuersturm",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "gewitter",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "gewitter",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "gewitter",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        }
+      ]
     }
   ],
   "currentEvidence": "The CI native-study matrix emits a commit-bound report for each explicitly approved profile and each seed 0, 7, 23. Historical passes never substitute for current qualification."

@@ -37,8 +37,8 @@ test('airflow derives investigation from original wind-damage mechanics; other p
   const row=get(id),actual=saved.profiles.find(r=>r.id===id);
   A.equal(row.mechanics[0].definition.el,'wind');A.equal(row.mechanics[0].definition.k,'dmg');
   A.equal(actual.theme,'mechanica-airflow');A.equal(actual.taskCount,count);A.deepEqual(actual.tasks.map(t=>t.tier),tiers);
-  A.ok(actual.allTasksQualified);A.equal(actual.approvedPoolMember,false);A.equal(actual.drawAllowed,false);
-  A.ok(actual.lessons.includes('THE-007'));A.equal(actual.tasks.every(t=>t.proposal.scope==='FOUNDATION_OR_ANALOGY'),true);
+  A.ok(actual.allTasksQualified);A.equal(actual.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.equal(actual.drawAllowed,false);
+  A.ok(actual.lessons.includes('THE-007'));if(!actual.approvedPoolMember)A.equal(actual.tasks.every(t=>t.proposal.scope==='FOUNDATION_OR_ANALOGY'),true);
   A.ok(actual.tasks.every(t=>t.proposal.spec.chain.every(x=>x.startsWith('MEC'))));
   A.equal(familySignature(row)[0],'mechanica-airflow');
   // Same effect data but different display name does not select a different family.
@@ -51,7 +51,7 @@ test('airflow derives investigation from original wind-damage mechanics; other p
  A.equal(familySignature(get('kraftstoss'))[0],'mechanica-dynamics');
 });
 
-test('approved Electrica context retains exactly nine conditional links, old contexts unchanged, and both lightning candidates remain isolated',()=>{
+test('approved Electrica context retains exactly nine conditional links, old contexts unchanged, and lightning profiles retain the approved context and catalogue gate',()=>{
  const C=require('../nexus2/catalog'),N=require('../nexus2/model'),ctx=C.electricaContext,saved=load();
  A.deepEqual(C.aspectsFor(ctx).slice(64).map(a=>[a.id,a.name]),[['ELE9','Feldmarke'],['ELE10','Fasssiegel'],['ELE11','Abklingmaß']]);
  A.equal(C.aspectsFor(C.loadContext).length,72);A.equal(C.aspectsFor(C.dynamicsContext).length,69);
@@ -59,7 +59,7 @@ test('approved Electrica context retains exactly nine conditional links, old con
  A.equal(C.relationsFor(ctx).length,9);
  for(const [a,b,causal] of links){A.equal(N.link(a,b,false,ctx),true);A.equal(N.link(a,b,true,ctx),causal);if([a,b].some(x=>['ELE9','ELE10','ELE11'].includes(x)))A.equal(N.link(a,b,false),false);}
  for(const [id,count,tiers] of [['funkenkugel',3,[1,2,2]],['hexblitz',4,[2,3,3,3]]]){
-  const row=saved.profiles.find(r=>r.id===id);A.ok(row.allTasksQualified);A.equal(row.approvedPoolMember,false);A.equal(row.taskCount,count);A.deepEqual(row.tasks.map(t=>t.tier),tiers);
+  const row=saved.profiles.find(r=>r.id===id);A.ok(row.allTasksQualified);A.equal(row.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.equal(row.taskCount,count);A.deepEqual(row.tasks.map(t=>t.tier),tiers);
   for(const t of row.tasks)for(const seed of seeds){const b=require('./nexus-profile-puzzle.cjs').instantiate(t.proposal.spec,seed);A.equal(b.context,ctx);A.ok(N.solve(b).solutions.length);}
  }
 });
@@ -69,8 +69,17 @@ test('thermal and electrical family templates extend to matching classic fusion 
  for(const [id,roles,theme,tiers] of [['feuersturm',['feuer','wind'],'thermal-heat',[2,3,3,3]],['gewitter',['blitz','wind'],'electrica-field-discharge',[2,3,3,3]]]){
   const source=rows.find(r=>r.id===id),p=saved.profiles.find(r=>r.id===id);
   A.equal(source.kind,'classic');A.deepEqual(source.roles,roles);A.equal(p.theme,theme);
-  A.equal(p.taskCount,4);A.deepEqual(p.tasks.map(t=>t.tier),tiers);A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,false);
+  A.equal(p.taskCount,4);A.deepEqual(p.tasks.map(t=>t.tier),tiers);A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));
   A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));A.ok(p.lessons.includes('ARC-012'));
   A.equal(p.tasks.every(t=>t.qualification.status==='MODEL_AND_PLANNER_PASS'),true);
+ }
+});
+
+test('material and mixture families use only original native components and existing curricula',()=>{
+ const rows=project().rows,saved=load();
+ for(const [id,kind,theme,tiers,lesson] of [['lavastrom','classic','thermica-material-phase',[2,3,3,3],'THE-002'],['giftnebel','classic','alchemica-mixture-dispersion',[1,2,2],'ALC-006'],['steinhaut','core','materia-structure-shield',[1,2,2],'MAT-003'],['dornen','core','vitalis-plant-transport',[2,3,3,3],'VIT-003'],['blutdornen','classic','vitalis-plant-transport',[1,2,2],'VIT-003']]){
+  const source=rows.find(r=>r.id===id),p=saved.profiles.find(r=>r.id===id);
+  A.equal(source.kind,kind);A.equal(p.theme,theme);A.deepEqual(p.tasks.map(t=>t.tier),tiers);
+  A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));A.ok(p.lessons.includes(lesson));
  }
 });

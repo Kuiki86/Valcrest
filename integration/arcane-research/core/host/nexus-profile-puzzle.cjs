@@ -6,10 +6,10 @@ const {generateThemedReview}=require('./nexus-themed-review.cjs');
 const byId=new Map(C.aspects.map(a=>[a.id,a]));
 function instantiate(spec,seed){
  const board=generateThemedReview({...structuredClone(spec),seed});
- // Preserve the established tier II path/fault difficulty. Select additional
+ // Preserve the established tier II/III path/fault difficulty. Select additional
  // wrong options only from the actual discipline of the correct slot aspect.
  // This is the original Funke/Frostsplitter rule, generalized without new edges.
- if(spec.tier===2&&[0,5].includes(spec.type)||spec.tier===3&&(spec.type===1||C.contexts.includes(board.context)&&[0,5].includes(spec.type))){
+ if(spec.tier===2&&[0,5].includes(spec.type)||spec.tier===3&&([0,1,5].includes(spec.type))){
   const base=Model.solve(board),answer=base.solutions[0];
   for(const [key,slot] of Object.entries(board.slots)){
    const domain=byId.get(answer[key])?.discipline;
