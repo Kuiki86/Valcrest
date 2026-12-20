@@ -203,9 +203,9 @@ test('perception, neural and acoustic foundations preserve native mechanics with
   for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);}
  }
  const illusion=saved.profiles.find(x=>x.id==='trugbild');
- A.equal(illusion.tasks[0].proposal.source,'PREVIOUS_SEMANTIC_REVIEW');
- A.equal(illusion.tasks[2].proposal.source,'PREVIOUS_REPLACEMENT_REVIEW');
- A.equal(illusion.tasks[1].proposal.source,'FAMILY:optica-illusion-foundation');
+ A.equal(illusion.tasks[0].proposal.reviewSource??illusion.tasks[0].proposal.source,'PREVIOUS_SEMANTIC_REVIEW');
+ A.equal(illusion.tasks[2].proposal.reviewSource??illusion.tasks[2].proposal.source,'PREVIOUS_REPLACEMENT_REVIEW');
+ A.equal(illusion.tasks[1].proposal.reviewSource??illusion.tasks[1].proposal.source,'FAMILY:optica-illusion-foundation');
 });
 
 test('seven elemental shield profiles use native element definitions, canonical lessons and original task tiers',()=>{
@@ -273,7 +273,7 @@ test('Chronomantie, muscle work, Vitalis and life observation preserve original 
   const source=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);A.ok(source&&p,id);
   A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id),id);
   A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),source.tieredTasks.map(t=>[t.type,t.tier]),id);
-  A.equal(p.allTasksQualified,true,id);A.equal(p.drawAllowed,false);A.equal(p.approvedPoolMember,false);
+  A.equal(p.allTasksQualified,true,id);A.equal(p.drawAllowed,false);A.equal(p.approvedPoolMember,true);
   for(const t of p.tasks.filter(t=>t.proposal?.spec)){
    A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);
    if(t.proposal.spec.type===8){A.deepEqual(t.proposal.spec.aspects,['VIT2','VIT5','VIT6']);A.match(t.proposal.learningGoal,/Sphärenbindung ersetzt/);}
@@ -291,7 +291,7 @@ test('Chronomantie, muscle work, Vitalis and life observation preserve original 
  }
  const fear=saved.profiles.find(x=>x.id==='pair:018:loafluch');A.ok(fear.allTasksQualified&&!fear.drawAllowed);
  const blood=saved.profiles.find(x=>x.id==='lebensband');A.ok(blood.allTasksQualified&&!blood.drawAllowed);A.equal(blood.tasks[2].proposal.spec.expandedDistractors,true);A.equal(assess(blood.tasks[2].proposal.spec,4,2).status,'MODEL_AND_PLANNER_PASS');
- A.equal(saved.profiles.find(x=>x.id==='hast').tasks[0].proposal.source,'FAMILY:chrono-motion-and-work');
+ A.equal(saved.profiles.find(x=>x.id==='hast').tasks[0].proposal.reviewSource??saved.profiles.find(x=>x.id==='hast').tasks[0].proposal.source,'FAMILY:chrono-motion-and-work');
  const chrono=rows.filter(x=>['zeitriss','zeitschleife','hast'].includes(x.id));A.ok(chrono.every(x=>x.mechanics[0].definition.chrono===1));
 });
 test('prepared acoustic, seal and reconstruction profiles retain canonical tasks and never enter draw without native binding',()=>{

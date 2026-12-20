@@ -64,7 +64,8 @@ function inspect(row){
  if(a){A.equal(a.specs.length,row.tieredTasks.length);A.ok(row.directLessons.every(l=>a.lessons.includes(l.id)));A.ok(a.lessons.every(id=>lessonIds.includes(id)));}
  const tasks=row.tieredTasks.map((task,i)=>{
   const position=i+1,type=C.types.indexOf(task.type);for(const seed of seeds)baseline(type,task.tier,seed);
-  let proposal=a?{spec:a.specs[i],lessonIds:a.lessons,source:'EXPLICIT_APPROVAL',revision:a.revision}:priorProposal(row,position),result=null;
+  const evidence=a?.qualification?.reviewTasks?.[i];
+  let proposal=a?{...structuredClone(evidence??{}),spec:a.specs[i],lessonIds:evidence?.lessonIds??a.lessons,...(evidence?.source?{reviewSource:evidence.source}:{}),source:'EXPLICIT_APPROVAL',revision:a.revision}:priorProposal(row,position),result=null;
   if(!proposal){const choices=proposals(row,task,position);for(const choice of choices){const report=assess(choice.spec,type,task.tier);if(!result||report.status==='MODEL_AND_PLANNER_PASS'){proposal=choice;result=report;}if(report.status==='MODEL_AND_PLANNER_PASS')break;}}
   if(proposal?.spec){result??=assess(proposal.spec,type,task.tier);return {position,type:task.type,tier:task.tier,baseline:'PASS_0_7_23',proposal,qualification:result};}
   // Structural compatibility is useful for work scheduling but never a

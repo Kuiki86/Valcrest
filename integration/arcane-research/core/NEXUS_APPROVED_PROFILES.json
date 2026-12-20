@@ -1479,6 +1479,5458 @@
         "candidateFingerprint": "baf23d4c2c28776ac786ac9a2be6f6f954b90f26db0396097d64388f3f4e697d",
         "approval": "explicit owner approval, draft only, 2026-12-20"
       }
+    },
+    {
+      "id": "trugbild",
+      "kind": "core",
+      "revision": "owner-review-a2d5158b2079-20261220-v1",
+      "lessons": [
+        "ARC-009",
+        "OPT-003",
+        "OPT-002"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 1,
+          "chain": [
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "a2d5158b2079196b3e9045528e77a74e79206505bc85f6d44baeb7fa4abfe7f3",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "OPT-003"
+            ],
+            "learningGoal": "Bild und Schatten als unterschiedliche Lichtmuster unterscheiden.",
+            "limitation": "Optisches Grundlagenmodell, keine neue Sichtbarkeitsmechanik.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "PREVIOUS_SEMANTIC_REVIEW"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-009",
+              "OPT-002",
+              "OPT-003"
+            ],
+            "learningGoal": "Lichtweg, Bildentstehung und Schatten als unterschiedliche optische Muster untersuchen und die Grenzen optischer Täuschung verstehen.",
+            "limitation": "Keine neue Blindheits-, Sichtlinien- oder Illusionsmechanik; tatsächliches Trugbild bleibt der vorhandene Zauber.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:optica-illusion-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "OPT-003"
+            ],
+            "learningGoal": "Verwechslungen zwischen Spektrum, Brennpunkt, Bild und Schatten erkennen.",
+            "limitation": "Optische Vorübung, keine vollständige Simulation der Illusion oder der Blindheit.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "PREVIOUS_REPLACEMENT_REVIEW"
+          }
+        ]
+      }
+    },
+    {
+      "id": "natur_heilung",
+      "kind": "core",
+      "revision": "owner-review-4d714555830e-20261220-v1",
+      "lessons": [
+        "VIT-009",
+        "VIT-001",
+        "VIT-016"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 1,
+          "chain": [
+            "VIT2",
+            "VIT6",
+            "VIT7"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 2,
+          "aspects": [
+            "VIT2",
+            "VIT5",
+            "VIT6"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4",
+            "VIT5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "4d714555830eb66bda71c3c59be7be1e4037d8a29c7aa20cb4588b74fdbbe77c",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "VIT-001",
+              "VIT-009",
+              "VIT-016"
+            ],
+            "learningGoal": "Zellatmung und nutzbare Energie, Zellkontext und Stofftransport als Voraussetzungen von Lebensprozessen untersuchen; Wasseraufnahme pflanzlicher Lehrproben davon getrennt vergleichen.",
+            "limitation": "Keine Heilpflanzendosis, keine Gleichsetzung pflanzlicher Wasseraufnahme mit menschlicher Heilung oder Homöostase, keine neue Heilwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitalis-herbal-recovery-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "VIT-001",
+              "VIT-009",
+              "VIT-016"
+            ],
+            "learningGoal": "Zellatmung und nutzbare Energie, Zellkontext und Stofftransport als Voraussetzungen von Lebensprozessen untersuchen; Wasseraufnahme pflanzlicher Lehrproben davon getrennt vergleichen. Sphärenbindung ersetzt auf derselben Stufe einen nicht belegten Regelkreis: Zellumgebung und Substrattransport sind Grundlagen der Zellatmung.",
+            "limitation": "Keine Heilpflanzendosis, keine Gleichsetzung pflanzlicher Wasseraufnahme mit menschlicher Heilung oder Homöostase, keine neue Heilwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitalis-herbal-recovery-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "VIT-001",
+              "VIT-009",
+              "VIT-016"
+            ],
+            "learningGoal": "Zellatmung und nutzbare Energie, Zellkontext und Stofftransport als Voraussetzungen von Lebensprozessen untersuchen; Wasseraufnahme pflanzlicher Lehrproben davon getrennt vergleichen.",
+            "limitation": "Keine Heilpflanzendosis, keine Gleichsetzung pflanzlicher Wasseraufnahme mit menschlicher Heilung oder Homöostase, keine neue Heilwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitalis-herbal-recovery-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "runenwall",
+      "kind": "core",
+      "revision": "owner-review-c376907c9f5b-20261220-v1",
+      "lessons": [
+        "ARC-011",
+        "MEC-010",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 2,
+          "aspects": [
+            "ARC10",
+            "ARC11",
+            "ARC12"
+          ]
+        },
+        {
+          "type": 3,
+          "tier": 2,
+          "aspects": [
+            "MEC15",
+            "MEC16",
+            "MEC10"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "c376907c9f5bdc1dabafaaf95f28a00bb52b94f7644cb0d864d98d802c22d4c8",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-011",
+              "MEC-010",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund unterscheiden; im Lastmodell Stützkraft als Beitrag zur Kräftebilanz und Nullbilanz als konstante Bewegung verstehen. Eine bedingte Runenauslösung getrennt von der Tragfähigkeit untersuchen.",
+            "limitation": "Mechanisches und runenlogisches Grundlagenmodell, keine materielle Wand, neue Traglast, automatisch ausgelöste Rune oder neue Schildpunkte im nativen Kampf.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:runic-material-load-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-011",
+              "MEC-010",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund unterscheiden; im Lastmodell Stützkraft als Beitrag zur Kräftebilanz und Nullbilanz als konstante Bewegung verstehen. Eine bedingte Runenauslösung getrennt von der Tragfähigkeit untersuchen.",
+            "limitation": "Mechanisches und runenlogisches Grundlagenmodell, keine materielle Wand, neue Traglast, automatisch ausgelöste Rune oder neue Schildpunkte im nativen Kampf.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:runic-material-load-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-011",
+              "MEC-010",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund unterscheiden; im Lastmodell Stützkraft als Beitrag zur Kräftebilanz und Nullbilanz als konstante Bewegung verstehen. Eine bedingte Runenauslösung getrennt von der Tragfähigkeit untersuchen.",
+            "limitation": "Mechanisches und runenlogisches Grundlagenmodell, keine materielle Wand, neue Traglast, automatisch ausgelöste Rune oder neue Schildpunkte im nativen Kampf.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:runic-material-load-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "verwirrung",
+      "kind": "core",
+      "revision": "owner-review-e831b9ba0e93-20261220-v1",
+      "lessons": [
+        "ARC-009",
+        "VIT-010",
+        "VIT-012"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 1,
+          "chain": [
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ALC5",
+            "ELE1",
+            "ELE2",
+            "ELE3"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "e831b9ba0e939381506303bad21414d12b476c8ef0f3c9789b65606ec4f876e3",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-009",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Optische Wahrnehmung von neuronaler Signalübertragung unterscheiden: Ionen tragen Ladung und gerichtete Ladungsbewegung ist ein Strom. Bildmuster beweisen keine Wahrnehmung eines realen Objekts.",
+            "limitation": "Keine Gleichsetzung neuronaler Signale mit Furcht oder einer Illusion, keine Erklärung oder Änderung des nativen Verwirrungseffekts.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:neural-perception-confusion"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-009",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Optische Wahrnehmung von neuronaler Signalübertragung unterscheiden: Ionen tragen Ladung und gerichtete Ladungsbewegung ist ein Strom. Bildmuster beweisen keine Wahrnehmung eines realen Objekts.",
+            "limitation": "Keine Gleichsetzung neuronaler Signale mit Furcht oder einer Illusion, keine Erklärung oder Änderung des nativen Verwirrungseffekts.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:neural-perception-confusion"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-009",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Optische Wahrnehmung von neuronaler Signalübertragung unterscheiden: Ionen tragen Ladung und gerichtete Ladungsbewegung ist ein Strom. Bildmuster beweisen keine Wahrnehmung eines realen Objekts.",
+            "limitation": "Keine Gleichsetzung neuronaler Signale mit Furcht oder einer Illusion, keine Erklärung oder Änderung des nativen Verwirrungseffekts.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:neural-perception-confusion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lebensband",
+      "kind": "core",
+      "revision": "owner-review-d470340e7531-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "VIT-006",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "VIT2",
+            "VIT6",
+            "VIT7"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 2,
+          "aspects": [
+            "VIT2",
+            "VIT5",
+            "VIT6"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 2,
+          "chain": [
+            "VIT4",
+            "VIT5",
+            "VIT6",
+            "VIT7"
+          ],
+          "expandedDistractors": true
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "d470340e7531587b41e3efaaa7c1a0bc0b1363a33ee5dcf8bb9569ca451ad221",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Stofftransport, Zellversorgung und energetischen Bedarf bei biologischer Erholung unterscheiden.",
+            "limitation": "Grundlagen der Versorgung, keine Ableitung einer magischen Blutübertragung, neuer Heilwerte oder einer Lebensraubmechanik.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:blood-recovery-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Stofftransport, Zellversorgung und energetischen Bedarf bei biologischer Erholung unterscheiden. Sphärenbindung ersetzt auf derselben Stufe einen nicht belegten Regelkreis: Zellumgebung und Substrattransport sind Grundlagen der Zellatmung.",
+            "limitation": "Grundlagen der Versorgung, keine Ableitung einer magischen Blutübertragung, neuer Heilwerte oder einer Lebensraubmechanik.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:blood-recovery-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Stofftransport, Zellversorgung und energetischen Bedarf bei biologischer Erholung unterscheiden.",
+            "limitation": "Grundlagen der Versorgung, keine Ableitung einer magischen Blutübertragung, neuer Heilwerte oder einer Lebensraubmechanik.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:blood-recovery-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zeitriss",
+      "kind": "core",
+      "revision": "owner-review-befdff76c155-20261220-v1",
+      "lessons": [
+        "ARC-003",
+        "ARC-004",
+        "MEC-011"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ],
+          "branch": "OPT5"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "befdff76c1558d1bed9c57d2bfc822e159c3117a0dc3fe8c2790027187ed7cb2",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-003",
+              "ARC-004",
+              "MEC-011"
+            ],
+            "learningGoal": "Zeitliche Abfolge, periodischen Takt und Versatz gleichfrequenter Wellen unterscheiden; Phasenlage beeinflusst Überlagerung und deren Ergebnis. Die mechanische Lehrkette zeigt geordnete Übertragung, keine Umkehr der Zeit.",
+            "limitation": "Zeit- und Wellen-Grundlagen: weder Zeitreise noch Rücksetzen von Lebenspunkten, Betäubung oder Änderung der bestehenden Chronomantie-Regel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:chrono-phase-and-sequence"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-003",
+              "ARC-004",
+              "MEC-011"
+            ],
+            "learningGoal": "Zeitliche Abfolge, periodischen Takt und Versatz gleichfrequenter Wellen unterscheiden; Phasenlage beeinflusst Überlagerung und deren Ergebnis. Die mechanische Lehrkette zeigt geordnete Übertragung, keine Umkehr der Zeit.",
+            "limitation": "Zeit- und Wellen-Grundlagen: weder Zeitreise noch Rücksetzen von Lebenspunkten, Betäubung oder Änderung der bestehenden Chronomantie-Regel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:chrono-phase-and-sequence"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-003",
+              "ARC-004",
+              "MEC-011"
+            ],
+            "learningGoal": "Zeitliche Abfolge, periodischen Takt und Versatz gleichfrequenter Wellen unterscheiden; Phasenlage beeinflusst Überlagerung und deren Ergebnis. Die mechanische Lehrkette zeigt geordnete Übertragung, keine Umkehr der Zeit.",
+            "limitation": "Zeit- und Wellen-Grundlagen: weder Zeitreise noch Rücksetzen von Lebenspunkten, Betäubung oder Änderung der bestehenden Chronomantie-Regel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:chrono-phase-and-sequence"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-003",
+              "ARC-004",
+              "MEC-011"
+            ],
+            "learningGoal": "Zeitliche Abfolge, periodischen Takt und Versatz gleichfrequenter Wellen unterscheiden; Phasenlage beeinflusst Überlagerung und deren Ergebnis. Die mechanische Lehrkette zeigt geordnete Übertragung, keine Umkehr der Zeit.",
+            "limitation": "Zeit- und Wellen-Grundlagen: weder Zeitreise noch Rücksetzen von Lebenspunkten, Betäubung oder Änderung der bestehenden Chronomantie-Regel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:chrono-phase-and-sequence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zeitschleife",
+      "kind": "core",
+      "revision": "owner-review-266f15976718-20261220-v1",
+      "lessons": [
+        "ARC-003",
+        "ARC-004",
+        "MEC-011"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ],
+          "branch": "OPT5"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "266f1597671833fa9168bd0924f5675b231978b90f782a85409e492fb3a2adfd",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-003",
+              "ARC-004",
+              "MEC-011"
+            ],
+            "learningGoal": "Zeitliche Abfolge, periodischen Takt und Versatz gleichfrequenter Wellen unterscheiden; Phasenlage beeinflusst Überlagerung und deren Ergebnis. Die mechanische Lehrkette zeigt geordnete Übertragung, keine Umkehr der Zeit.",
+            "limitation": "Zeit- und Wellen-Grundlagen: weder Zeitreise noch Rücksetzen von Lebenspunkten, Betäubung oder Änderung der bestehenden Chronomantie-Regel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:chrono-phase-and-sequence"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-003",
+              "ARC-004",
+              "MEC-011"
+            ],
+            "learningGoal": "Zeitliche Abfolge, periodischen Takt und Versatz gleichfrequenter Wellen unterscheiden; Phasenlage beeinflusst Überlagerung und deren Ergebnis. Die mechanische Lehrkette zeigt geordnete Übertragung, keine Umkehr der Zeit.",
+            "limitation": "Zeit- und Wellen-Grundlagen: weder Zeitreise noch Rücksetzen von Lebenspunkten, Betäubung oder Änderung der bestehenden Chronomantie-Regel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:chrono-phase-and-sequence"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-003",
+              "ARC-004",
+              "MEC-011"
+            ],
+            "learningGoal": "Zeitliche Abfolge, periodischen Takt und Versatz gleichfrequenter Wellen unterscheiden; Phasenlage beeinflusst Überlagerung und deren Ergebnis. Die mechanische Lehrkette zeigt geordnete Übertragung, keine Umkehr der Zeit.",
+            "limitation": "Zeit- und Wellen-Grundlagen: weder Zeitreise noch Rücksetzen von Lebenspunkten, Betäubung oder Änderung der bestehenden Chronomantie-Regel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:chrono-phase-and-sequence"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-003",
+              "ARC-004",
+              "MEC-011"
+            ],
+            "learningGoal": "Zeitliche Abfolge, periodischen Takt und Versatz gleichfrequenter Wellen unterscheiden; Phasenlage beeinflusst Überlagerung und deren Ergebnis. Die mechanische Lehrkette zeigt geordnete Übertragung, keine Umkehr der Zeit.",
+            "limitation": "Zeit- und Wellen-Grundlagen: weder Zeitreise noch Rücksetzen von Lebenspunkten, Betäubung oder Änderung der bestehenden Chronomantie-Regel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:chrono-phase-and-sequence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hast",
+      "kind": "core",
+      "revision": "owner-review-18754699d0dc-20261220-v1",
+      "lessons": [
+        "MEC-003",
+        "MEC-008",
+        "VIT-011"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ],
+          "branch": "MEC13"
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC6",
+            "MEC7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "18754699d0dc0c7acb694e995afc137dcbde56b89ac6b42d638c9c13e668f1eb",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "MEC-003",
+              "MEC-008",
+              "VIT-011"
+            ],
+            "learningGoal": "Drift, Driftänderung in einer Zeitspanne und notwendige Muskelarbeit bei Bewegungsaufträgen unterscheiden; gleiche Bewegung verlangt nicht automatisch gleiche Arbeit.",
+            "limitation": "Die native Hast gewährt eine weitere Handlung einmal pro Kampf, keine echte physikalische Geschwindigkeitssteigerung, keine zusätzliche Aktion.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:chrono-motion-and-work"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "MEC-003",
+              "MEC-008",
+              "VIT-011"
+            ],
+            "learningGoal": "Drift, Driftänderung in einer Zeitspanne und notwendige Muskelarbeit bei Bewegungsaufträgen unterscheiden; gleiche Bewegung verlangt nicht automatisch gleiche Arbeit.",
+            "limitation": "Die native Hast gewährt eine weitere Handlung einmal pro Kampf, keine echte physikalische Geschwindigkeitssteigerung, keine zusätzliche Aktion.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:chrono-motion-and-work"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "MEC-003",
+              "MEC-008",
+              "VIT-011"
+            ],
+            "learningGoal": "Drift, Driftänderung in einer Zeitspanne und notwendige Muskelarbeit bei Bewegungsaufträgen unterscheiden; gleiche Bewegung verlangt nicht automatisch gleiche Arbeit.",
+            "limitation": "Die native Hast gewährt eine weitere Handlung einmal pro Kampf, keine echte physikalische Geschwindigkeitssteigerung, keine zusätzliche Aktion.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:chrono-motion-and-work"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "MEC-003",
+              "MEC-008",
+              "VIT-011"
+            ],
+            "learningGoal": "Drift, Driftänderung in einer Zeitspanne und notwendige Muskelarbeit bei Bewegungsaufträgen unterscheiden; gleiche Bewegung verlangt nicht automatisch gleiche Arbeit.",
+            "limitation": "Die native Hast gewährt eine weitere Handlung einmal pro Kampf, keine echte physikalische Geschwindigkeitssteigerung, keine zusätzliche Aktion.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:chrono-motion-and-work"
+          }
+        ]
+      }
+    },
+    {
+      "id": "002",
+      "kind": "core",
+      "revision": "owner-review-779fb43445d5-20261220-v1",
+      "lessons": [
+        "ARC-011",
+        "ARC-013",
+        "ELE-009"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "ARC10",
+            "ARC9",
+            "ARC12"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 2,
+          "aspects": [
+            "ARC10",
+            "ARC11",
+            "ARC12"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "ARC1",
+            "ARC10",
+            "ARC9",
+            "ARC12"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "779fb43445d58c2e3bf82882a75f469bf7020aa49aa247f4aaac59b11cde3af9",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-011",
+              "ARC-013",
+              "ELE-009"
+            ],
+            "learningGoal": "Messantwort, Nachweisschwelle und gültiger Runenfilter als getrennte notwendige Bedingungen einer Auslösung.",
+            "limitation": "Keine Magieerkennung jeder Wächterrune; das Messmodell erklärt die abstrakte Prüfung. Objekt, Auslöser, Filter und Fernaktivierung bleiben die nativen Regeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-ward-recognition"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-011",
+              "ARC-013",
+              "ELE-009"
+            ],
+            "learningGoal": "Messantwort, Nachweisschwelle und gültiger Runenfilter als getrennte notwendige Bedingungen einer Auslösung.",
+            "limitation": "Keine Magieerkennung jeder Wächterrune; das Messmodell erklärt die abstrakte Prüfung. Objekt, Auslöser, Filter und Fernaktivierung bleiben die nativen Regeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-ward-recognition"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-011",
+              "ARC-013",
+              "ELE-009"
+            ],
+            "learningGoal": "Messantwort, Nachweisschwelle und gültiger Runenfilter als getrennte notwendige Bedingungen einer Auslösung.",
+            "limitation": "Keine Magieerkennung jeder Wächterrune; das Messmodell erklärt die abstrakte Prüfung. Objekt, Auslöser, Filter und Fernaktivierung bleiben die nativen Regeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-ward-recognition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "012",
+      "kind": "core",
+      "revision": "owner-review-41e08b8cbfa1-20261220-v1",
+      "lessons": [
+        "VIT-011",
+        "MEC-002",
+        "VIT-016"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "MEC3",
+            "MEC6",
+            "MEC7"
+          ]
+        },
+        {
+          "type": 3,
+          "tier": 3,
+          "aspects": [
+            "MEC15",
+            "MEC16",
+            "MEC10"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ],
+          "branch": "MEC13"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC4",
+            "MEC5",
+            "MEC6",
+            "MEC7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "41e08b8cbfa10cd90c9082ca0e75c92f06253e4a5535c1a15ebc1439331794e3",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "MEC-002",
+              "VIT-011",
+              "VIT-016"
+            ],
+            "learningGoal": "Kraft, Drehwucht, Hebelarm und äußere mechanische Arbeit am Gelenkmodell unterscheiden. Halten kann Energie kosten; Kraftbilanz bedeutet nicht automatisch Stillstand.",
+            "limitation": "Kein Modell der Höhe oder Dauer des magischen Attributbonus und keine neue Muskel-, Widerstands- oder Ausdauerregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-muscle-work-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "MEC-002",
+              "VIT-011",
+              "VIT-016"
+            ],
+            "learningGoal": "Kraft, Drehwucht, Hebelarm und äußere mechanische Arbeit am Gelenkmodell unterscheiden. Halten kann Energie kosten; Kraftbilanz bedeutet nicht automatisch Stillstand.",
+            "limitation": "Kein Modell der Höhe oder Dauer des magischen Attributbonus und keine neue Muskel-, Widerstands- oder Ausdauerregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-muscle-work-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "MEC-002",
+              "VIT-011",
+              "VIT-016"
+            ],
+            "learningGoal": "Kraft, Drehwucht, Hebelarm und äußere mechanische Arbeit am Gelenkmodell unterscheiden. Halten kann Energie kosten; Kraftbilanz bedeutet nicht automatisch Stillstand.",
+            "limitation": "Kein Modell der Höhe oder Dauer des magischen Attributbonus und keine neue Muskel-, Widerstands- oder Ausdauerregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-muscle-work-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "MEC-002",
+              "VIT-011",
+              "VIT-016"
+            ],
+            "learningGoal": "Kraft, Drehwucht, Hebelarm und äußere mechanische Arbeit am Gelenkmodell unterscheiden. Halten kann Energie kosten; Kraftbilanz bedeutet nicht automatisch Stillstand.",
+            "limitation": "Kein Modell der Höhe oder Dauer des magischen Attributbonus und keine neue Muskel-, Widerstands- oder Ausdauerregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-muscle-work-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "018",
+      "kind": "core",
+      "revision": "owner-review-f927456394af-20261220-v1",
+      "lessons": [
+        "VIT-012",
+        "ARC-013",
+        "VIT-010"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ALC5",
+            "ELE1",
+            "ELE2"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC4",
+            "ARC5",
+            "ARC6",
+            "ARC10",
+            "ARC9"
+          ],
+          "branch": "ARC12"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "ARC4",
+            "ARC5",
+            "ARC6",
+            "ARC10",
+            "ARC12"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "f927456394af147f2e4101a9712d9387d9878da015ff041d73006d853236833f",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "VIT-012",
+              "ARC-013",
+              "VIT-010"
+            ],
+            "learningGoal": "Ladungsträger, Empfang eines unterscheidbaren Signals und bedingten Nachweis getrennt untersuchen. Signalempfang ist weder Verstehen noch Befolgen eines Befehls.",
+            "limitation": "Keine naturwissenschaftliche Begründung eines Zwangs oder neue Kontrolleffekte; das native Widerstands- und Befehlsmodell bleibt maßgeblich.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-signal-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "VIT-012",
+              "ARC-013",
+              "VIT-010"
+            ],
+            "learningGoal": "Ladungsträger, Empfang eines unterscheidbaren Signals und bedingten Nachweis getrennt untersuchen. Signalempfang ist weder Verstehen noch Befolgen eines Befehls.",
+            "limitation": "Keine naturwissenschaftliche Begründung eines Zwangs oder neue Kontrolleffekte; das native Widerstands- und Befehlsmodell bleibt maßgeblich.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-signal-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "VIT-012",
+              "ARC-013",
+              "VIT-010"
+            ],
+            "learningGoal": "Ladungsträger, Empfang eines unterscheidbaren Signals und bedingten Nachweis getrennt untersuchen. Signalempfang ist weder Verstehen noch Befolgen eines Befehls.",
+            "limitation": "Keine naturwissenschaftliche Begründung eines Zwangs oder neue Kontrolleffekte; das native Widerstands- und Befehlsmodell bleibt maßgeblich.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-signal-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "VIT-012",
+              "ARC-013",
+              "VIT-010"
+            ],
+            "learningGoal": "Ladungsträger, Empfang eines unterscheidbaren Signals und bedingten Nachweis getrennt untersuchen. Signalempfang ist weder Verstehen noch Befolgen eines Befehls.",
+            "limitation": "Keine naturwissenschaftliche Begründung eines Zwangs oder neue Kontrolleffekte; das native Widerstands- und Befehlsmodell bleibt maßgeblich.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-signal-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "019",
+      "kind": "core",
+      "revision": "owner-review-1512f131899d-20261220-v1",
+      "lessons": [
+        "VIT-002",
+        "VIT-016",
+        "ARC-013",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "VIT4",
+            "VIT5",
+            "VIT6",
+            "VIT7"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 3,
+          "aspects": [
+            "VIT2",
+            "VIT5",
+            "VIT6"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4",
+            "VIT5"
+          ],
+          "branch": "VIT6"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "VIT1",
+            "VIT2",
+            "VIT6",
+            "VIT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "1512f131899d096b9b12422d7bd51c634760590935c7777c293ebccde93795f8",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "VIT-002",
+              "VIT-009",
+              "VIT-016",
+              "ARC-013"
+            ],
+            "learningGoal": "Stofftransport und Zellatmung als Voraussetzungen der Energieversorgung unterscheiden. Pflanzliche Lichtnahrung und Wasseraufnahme sind eigene Vergleichsmodelle, kein Modell menschlicher Erholung.",
+            "limitation": "Keine Gleichsetzung mit Homöostase, Lebenspunkten, Schutz oder Heilung. Die tatsächliche Vitalitätsmagie folgt der nativen Engine.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitalis-energy-reserve-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "VIT-002",
+              "VIT-009",
+              "VIT-016",
+              "ARC-013"
+            ],
+            "learningGoal": "Stofftransport und Zellatmung als Voraussetzungen der Energieversorgung unterscheiden. Pflanzliche Lichtnahrung und Wasseraufnahme sind eigene Vergleichsmodelle, kein Modell menschlicher Erholung. Sphärenbindung ersetzt auf derselben Stufe einen nicht belegten Regelkreis: Zellumgebung und Substrattransport sind Grundlagen der Zellatmung.",
+            "limitation": "Keine Gleichsetzung mit Homöostase, Lebenspunkten, Schutz oder Heilung. Die tatsächliche Vitalitätsmagie folgt der nativen Engine.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitalis-energy-reserve-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "VIT-002",
+              "VIT-009",
+              "VIT-016",
+              "ARC-013"
+            ],
+            "learningGoal": "Stofftransport und Zellatmung als Voraussetzungen der Energieversorgung unterscheiden. Pflanzliche Lichtnahrung und Wasseraufnahme sind eigene Vergleichsmodelle, kein Modell menschlicher Erholung.",
+            "limitation": "Keine Gleichsetzung mit Homöostase, Lebenspunkten, Schutz oder Heilung. Die tatsächliche Vitalitätsmagie folgt der nativen Engine.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitalis-energy-reserve-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "VIT-002",
+              "VIT-009",
+              "VIT-016",
+              "ARC-013"
+            ],
+            "learningGoal": "Stofftransport und Zellatmung als Voraussetzungen der Energieversorgung unterscheiden. Pflanzliche Lichtnahrung und Wasseraufnahme sind eigene Vergleichsmodelle, kein Modell menschlicher Erholung.",
+            "limitation": "Keine Gleichsetzung mit Homöostase, Lebenspunkten, Schutz oder Heilung. Die tatsächliche Vitalitätsmagie folgt der nativen Engine.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitalis-energy-reserve-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seelenfrost",
+      "kind": "classic",
+      "revision": "owner-review-a1b76f77b17b-20261220-v1",
+      "lessons": [
+        "ARC-012",
+        "THE-002",
+        "THE-010"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "THE3",
+            "THE4",
+            "THE5",
+            "THE6"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "THE3",
+            "THE4",
+            "THE5",
+            "THE6",
+            "THE7"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "THE2",
+            "THE5",
+            "THE6",
+            "THE7"
+          ],
+          "branch": "THE3"
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "THE3",
+            "THE4",
+            "THE5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "a1b76f77b17bb711d91efd339f09d01b3bfb33adfaa7c90d6c89252b161ef97b",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-012",
+              "THE-002",
+              "THE-010"
+            ],
+            "learningGoal": "Temperatur, Frost und Aggregatzustand unterscheiden; Wärmeaufnahme kann je nach Randbedingungen Temperatur oder Phase verändern. Fehlerdiagnose ersetzt eine nicht belegte gerichtete Abkühlungskette auf gleicher Stufe.",
+            "limitation": "Nur thermische Grundlagen des Frostanteils; keine naturwissenschaftliche Deutung von Seelen, Furcht oder Nekromantie, keine neue Schadenswirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-thermal-frost-component"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-012",
+              "THE-002",
+              "THE-010"
+            ],
+            "learningGoal": "Temperatur, Frost und Aggregatzustand unterscheiden; Wärmeaufnahme kann je nach Randbedingungen Temperatur oder Phase verändern. Fehlerdiagnose ersetzt eine nicht belegte gerichtete Abkühlungskette auf gleicher Stufe.",
+            "limitation": "Nur thermische Grundlagen des Frostanteils; keine naturwissenschaftliche Deutung von Seelen, Furcht oder Nekromantie, keine neue Schadenswirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-thermal-frost-component"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-012",
+              "THE-002",
+              "THE-010"
+            ],
+            "learningGoal": "Temperatur, Frost und Aggregatzustand unterscheiden; Wärmeaufnahme kann je nach Randbedingungen Temperatur oder Phase verändern. Fehlerdiagnose ersetzt eine nicht belegte gerichtete Abkühlungskette auf gleicher Stufe.",
+            "limitation": "Nur thermische Grundlagen des Frostanteils; keine naturwissenschaftliche Deutung von Seelen, Furcht oder Nekromantie, keine neue Schadenswirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-thermal-frost-component"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-012",
+              "THE-002",
+              "THE-010"
+            ],
+            "learningGoal": "Temperatur, Frost und Aggregatzustand unterscheiden; Wärmeaufnahme kann je nach Randbedingungen Temperatur oder Phase verändern. Fehlerdiagnose ersetzt eine nicht belegte gerichtete Abkühlungskette auf gleicher Stufe.",
+            "limitation": "Nur thermische Grundlagen des Frostanteils; keine naturwissenschaftliche Deutung von Seelen, Furcht oder Nekromantie, keine neue Schadenswirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-thermal-frost-component"
+          }
+        ]
+      }
+    },
+    {
+      "id": "heiligfeuer",
+      "kind": "classic",
+      "revision": "owner-review-4faf0b5eb14e-20261220-v1",
+      "lessons": [
+        "ARC-012",
+        "OPT-002",
+        "THE-008"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE3"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4"
+          ],
+          "branch": "OPT8"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE5",
+            "THE6",
+            "THE7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "4faf0b5eb14e6a8b1bf886f29d84de861e4d283eb5a36894764e2b308be8ece3",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-012",
+              "OPT-002",
+              "THE-008"
+            ],
+            "learningGoal": "Lichtwege, Reflexion und Brechung getrennt von Wärmeübertragung und Zustandsänderung am Beispiel einer Flamme betrachten; Wärmezufuhr muss nicht zwingend die Temperatur erhöhen.",
+            "limitation": "Optische und thermische Grundlagen der vorhandenen Elementkombination, keine naturwissenschaftliche Erklärung heiliger Magie oder neue Brandwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-optical-thermal-fire-component"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-012",
+              "OPT-002",
+              "THE-008"
+            ],
+            "learningGoal": "Lichtwege, Reflexion und Brechung getrennt von Wärmeübertragung und Zustandsänderung am Beispiel einer Flamme betrachten; Wärmezufuhr muss nicht zwingend die Temperatur erhöhen.",
+            "limitation": "Optische und thermische Grundlagen der vorhandenen Elementkombination, keine naturwissenschaftliche Erklärung heiliger Magie oder neue Brandwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-optical-thermal-fire-component"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-012",
+              "OPT-002",
+              "THE-008"
+            ],
+            "learningGoal": "Lichtwege, Reflexion und Brechung getrennt von Wärmeübertragung und Zustandsänderung am Beispiel einer Flamme betrachten; Wärmezufuhr muss nicht zwingend die Temperatur erhöhen.",
+            "limitation": "Optische und thermische Grundlagen der vorhandenen Elementkombination, keine naturwissenschaftliche Erklärung heiliger Magie oder neue Brandwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-optical-thermal-fire-component"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-012",
+              "OPT-002",
+              "THE-008"
+            ],
+            "learningGoal": "Lichtwege, Reflexion und Brechung getrennt von Wärmeübertragung und Zustandsänderung am Beispiel einer Flamme betrachten; Wärmezufuhr muss nicht zwingend die Temperatur erhöhen.",
+            "limitation": "Optische und thermische Grundlagen der vorhandenen Elementkombination, keine naturwissenschaftliche Erklärung heiliger Magie oder neue Brandwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-optical-thermal-fire-component"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leerenblitz",
+      "kind": "classic",
+      "revision": "owner-review-d1e91a98411b-20261220-v1",
+      "lessons": [
+        "ARC-012",
+        "ARC-015",
+        "ELE-010",
+        "ELE-011"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ELE10",
+            "ELE11",
+            "ELE3",
+            "ELE2"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ELE10",
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ],
+          "branch": "ELE11"
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "ELE10",
+            "ELE11",
+            "ELE3"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "d1e91a98411bc52e7a573d022652dcfd91c03e01f5c6ae3a6a834642909ce8ea",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-012",
+              "ARC-015",
+              "ELE-010",
+              "ELE-011"
+            ],
+            "learningGoal": "Quellladung, Feldwirkung, Prüfladung, Ladungsspeicherung und RC-Abklingen am Electrica-Modell unterscheiden; die Feldwirkung hängt von der Prüfladung ab.",
+            "limitation": "Elektrische Grundlagen des Blitzanteils; keine Identifikation von Leere mit einem elektrischen Feld, keine Erklärung der nativen Betäubung und keine veränderten Kampfwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-electrical-field-component"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-012",
+              "ARC-015",
+              "ELE-010",
+              "ELE-011"
+            ],
+            "learningGoal": "Quellladung, Feldwirkung, Prüfladung, Ladungsspeicherung und RC-Abklingen am Electrica-Modell unterscheiden; die Feldwirkung hängt von der Prüfladung ab.",
+            "limitation": "Elektrische Grundlagen des Blitzanteils; keine Identifikation von Leere mit einem elektrischen Feld, keine Erklärung der nativen Betäubung und keine veränderten Kampfwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-electrical-field-component"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-012",
+              "ARC-015",
+              "ELE-010",
+              "ELE-011"
+            ],
+            "learningGoal": "Quellladung, Feldwirkung, Prüfladung, Ladungsspeicherung und RC-Abklingen am Electrica-Modell unterscheiden; die Feldwirkung hängt von der Prüfladung ab.",
+            "limitation": "Elektrische Grundlagen des Blitzanteils; keine Identifikation von Leere mit einem elektrischen Feld, keine Erklärung der nativen Betäubung und keine veränderten Kampfwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-electrical-field-component"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-012",
+              "ARC-015",
+              "ELE-010",
+              "ELE-011"
+            ],
+            "learningGoal": "Quellladung, Feldwirkung, Prüfladung, Ladungsspeicherung und RC-Abklingen am Electrica-Modell unterscheiden; die Feldwirkung hängt von der Prüfladung ab.",
+            "limitation": "Elektrische Grundlagen des Blitzanteils; keine Identifikation von Leere mit einem elektrischen Feld, keine Erklärung der nativen Betäubung und keine veränderten Kampfwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-electrical-field-component"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-023:trugbild",
+      "kind": "fusion",
+      "revision": "owner-review-eb89cfd3deca-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "OPT-013",
+        "VIT-007",
+        "VIT-011"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4"
+          ],
+          "branch": "OPT8"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "eb89cfd3deca71c1fb95d27e9c065da3337ea90d65d6f589a6e228928cd73a3b",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-013",
+              "VIT-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Lichtwege, Bild und Schatten als Grundlagen der Sichtbarkeit und Tarnung untersuchen; optische Tarnung von der biologischen Gestalt und den vorhandenen Gestaltregeln unterscheiden.",
+            "limitation": "Keine neue Unsichtbarkeit, Tieranatomie, Verwandlungs- oder Bewegungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:transformation-optical-camouflage"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-013",
+              "VIT-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Lichtwege, Bild und Schatten als Grundlagen der Sichtbarkeit und Tarnung untersuchen; optische Tarnung von der biologischen Gestalt und den vorhandenen Gestaltregeln unterscheiden.",
+            "limitation": "Keine neue Unsichtbarkeit, Tieranatomie, Verwandlungs- oder Bewegungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:transformation-optical-camouflage"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-013",
+              "VIT-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Lichtwege, Bild und Schatten als Grundlagen der Sichtbarkeit und Tarnung untersuchen; optische Tarnung von der biologischen Gestalt und den vorhandenen Gestaltregeln unterscheiden.",
+            "limitation": "Keine neue Unsichtbarkeit, Tieranatomie, Verwandlungs- oder Bewegungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:transformation-optical-camouflage"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-013",
+              "VIT-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Lichtwege, Bild und Schatten als Grundlagen der Sichtbarkeit und Tarnung untersuchen; optische Tarnung von der biologischen Gestalt und den vorhandenen Gestaltregeln unterscheiden.",
+            "limitation": "Keine neue Unsichtbarkeit, Tieranatomie, Verwandlungs- oder Bewegungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:transformation-optical-camouflage"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:arkanschild:funke",
+      "kind": "fusion",
+      "revision": "owner-review-101d80742b93-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "THE-004",
+        "THE-008"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE3"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE3"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "THE2",
+            "THE5",
+            "THE6",
+            "THE7"
+          ],
+          "branch": "THE3"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE5",
+            "THE6",
+            "THE7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "101d80742b93a42116a7109bece7d707f23242a5042a1b72a386d30691f91d5c",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "THE-004",
+              "THE-008"
+            ],
+            "learningGoal": "Wärmeübertragung von Temperaturänderung und Phasenwechsel unterscheiden. Eine Flamme kann Energie übertragen; abhängig von den Randbedingungen kann eine Probe wärmer werden oder ihren Zustand ändern.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine echte Isolationsberechnung, neue Feuerresistenz oder Brandwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-thermal-fire-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "THE-004",
+              "THE-008"
+            ],
+            "learningGoal": "Wärmeübertragung von Temperaturänderung und Phasenwechsel unterscheiden. Eine Flamme kann Energie übertragen; abhängig von den Randbedingungen kann eine Probe wärmer werden oder ihren Zustand ändern.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine echte Isolationsberechnung, neue Feuerresistenz oder Brandwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-thermal-fire-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "THE-004",
+              "THE-008"
+            ],
+            "learningGoal": "Wärmeübertragung von Temperaturänderung und Phasenwechsel unterscheiden. Eine Flamme kann Energie übertragen; abhängig von den Randbedingungen kann eine Probe wärmer werden oder ihren Zustand ändern.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine echte Isolationsberechnung, neue Feuerresistenz oder Brandwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-thermal-fire-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "THE-004",
+              "THE-008"
+            ],
+            "learningGoal": "Wärmeübertragung von Temperaturänderung und Phasenwechsel unterscheiden. Eine Flamme kann Energie übertragen; abhängig von den Randbedingungen kann eine Probe wärmer werden oder ihren Zustand ändern.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine echte Isolationsberechnung, neue Feuerresistenz oder Brandwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-thermal-fire-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:arkanschild:frostsplitter",
+      "kind": "fusion",
+      "revision": "owner-review-732430e5e4cd-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "THE-002",
+        "THE-004"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "THE3",
+            "THE4",
+            "THE5"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "THE3",
+            "THE4",
+            "THE5",
+            "THE6",
+            "THE7"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "THE2",
+            "THE5",
+            "THE6",
+            "THE7"
+          ],
+          "branch": "THE3"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "THE3",
+            "THE4",
+            "THE5",
+            "THE6",
+            "THE7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "732430e5e4cd160907662058b8fdedc1969bee84c77a091788e2f01604f1f203",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "THE-002",
+              "THE-004"
+            ],
+            "learningGoal": "Temperatur, Frostbildung und Phasenwechsel unterscheiden; Wärmeaufnahme kann Temperatur oder Zustand ändern. Eine gleich schwere Fehlerdiagnose ersetzt eine nicht belegte gerichtete Abkühlungskette.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine neue Kälteresistenz, keine Berechnung eines Wärmewiderstands.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-thermal-frost-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "THE-002",
+              "THE-004"
+            ],
+            "learningGoal": "Temperatur, Frostbildung und Phasenwechsel unterscheiden; Wärmeaufnahme kann Temperatur oder Zustand ändern. Eine gleich schwere Fehlerdiagnose ersetzt eine nicht belegte gerichtete Abkühlungskette.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine neue Kälteresistenz, keine Berechnung eines Wärmewiderstands.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-thermal-frost-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "THE-002",
+              "THE-004"
+            ],
+            "learningGoal": "Temperatur, Frostbildung und Phasenwechsel unterscheiden; Wärmeaufnahme kann Temperatur oder Zustand ändern. Eine gleich schwere Fehlerdiagnose ersetzt eine nicht belegte gerichtete Abkühlungskette.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine neue Kälteresistenz, keine Berechnung eines Wärmewiderstands.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-thermal-frost-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "THE-002",
+              "THE-004"
+            ],
+            "learningGoal": "Temperatur, Frostbildung und Phasenwechsel unterscheiden; Wärmeaufnahme kann Temperatur oder Zustand ändern. Eine gleich schwere Fehlerdiagnose ersetzt eine nicht belegte gerichtete Abkühlungskette.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine neue Kälteresistenz, keine Berechnung eines Wärmewiderstands.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-thermal-frost-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:arkanschild:funkenkugel",
+      "kind": "fusion",
+      "revision": "owner-review-d70df809d8cc-20261220-v1",
+      "lessons": [
+        "ELE-015",
+        "ARC-013",
+        "ELE-010"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ELE6",
+            "ELE7",
+            "ELE8"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ELE10",
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ],
+          "branch": "ELE11"
+        },
+        {
+          "type": 3,
+          "tier": 3,
+          "aspects": [
+            "ELE3",
+            "ELE4",
+            "ELE5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "d70df809d8cc1b9a5a7ec8aea9355147b935a1eb2ca7109ab1fe98eda4e641e3",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ELE-015",
+              "ARC-013",
+              "ELE-010"
+            ],
+            "learningGoal": "Feldwirkung auf eine Prüfladung, Induktion, Abschirmung und Strombegrenzung als unterschiedliche elektrische Modelle untersuchen. Strombegrenzung ist nicht dasselbe wie Feldabschirmung.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine Voraussetzung eines Faradaykäfigs, kein neuer Blitz- oder Leitereffekt.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-electrical-field-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ELE-015",
+              "ARC-013",
+              "ELE-010"
+            ],
+            "learningGoal": "Feldwirkung auf eine Prüfladung, Induktion, Abschirmung und Strombegrenzung als unterschiedliche elektrische Modelle untersuchen. Strombegrenzung ist nicht dasselbe wie Feldabschirmung.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine Voraussetzung eines Faradaykäfigs, kein neuer Blitz- oder Leitereffekt.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-electrical-field-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ELE-015",
+              "ARC-013",
+              "ELE-010"
+            ],
+            "learningGoal": "Feldwirkung auf eine Prüfladung, Induktion, Abschirmung und Strombegrenzung als unterschiedliche elektrische Modelle untersuchen. Strombegrenzung ist nicht dasselbe wie Feldabschirmung.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine Voraussetzung eines Faradaykäfigs, kein neuer Blitz- oder Leitereffekt.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-electrical-field-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ELE-015",
+              "ARC-013",
+              "ELE-010"
+            ],
+            "learningGoal": "Feldwirkung auf eine Prüfladung, Induktion, Abschirmung und Strombegrenzung als unterschiedliche elektrische Modelle untersuchen. Strombegrenzung ist nicht dasselbe wie Feldabschirmung.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine Voraussetzung eines Faradaykäfigs, kein neuer Blitz- oder Leitereffekt.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-electrical-field-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:arkanschild:steinhaut",
+      "kind": "fusion",
+      "revision": "owner-review-608a6566eaa6-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "MAT-003",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "MAT3",
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MAT5",
+            "MAT6",
+            "MAT7",
+            "MAT8"
+          ],
+          "branch": "ALC1"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "MAT3",
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "608a6566eaa682e4c7ec3acba1c44326d128cb80babb25b44d1f3d223d1655b2",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Kristallstruktur, Bindung, Härte und Rissbeständigkeit unterscheiden; der Materialbefund kann eine Rekonstruktion informieren. Härte ist keine universelle Belastbarkeitsgröße.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine zusätzliche Rüstung, neue Materialhaltbarkeit oder Resistenz gegen Nahkampftreffer.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-material-structure-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Kristallstruktur, Bindung, Härte und Rissbeständigkeit unterscheiden; der Materialbefund kann eine Rekonstruktion informieren. Härte ist keine universelle Belastbarkeitsgröße.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine zusätzliche Rüstung, neue Materialhaltbarkeit oder Resistenz gegen Nahkampftreffer.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-material-structure-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Kristallstruktur, Bindung, Härte und Rissbeständigkeit unterscheiden; der Materialbefund kann eine Rekonstruktion informieren. Härte ist keine universelle Belastbarkeitsgröße.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine zusätzliche Rüstung, neue Materialhaltbarkeit oder Resistenz gegen Nahkampftreffer.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-material-structure-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Kristallstruktur, Bindung, Härte und Rissbeständigkeit unterscheiden; der Materialbefund kann eine Rekonstruktion informieren. Härte ist keine universelle Belastbarkeitsgröße.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine zusätzliche Rüstung, neue Materialhaltbarkeit oder Resistenz gegen Nahkampftreffer.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-material-structure-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:arkanschild:klingensturm",
+      "kind": "fusion",
+      "revision": "owner-review-4eef81f79867-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "MEC-008",
+        "THE-007"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ],
+          "branch": "MEC13"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "4eef81f79867d18cadadaf05b6c7c84d0bbf70c4ca74db2eed398720ecbeb022",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-008",
+              "THE-007"
+            ],
+            "learningGoal": "Drift, Driftänderung, Trägheit, Impuls und Wechselwirkung eines bewegten Körpers unterscheiden; Richtungsänderung beim Geschoss als Mechanica-Grundlagenmodell untersuchen.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine reale Windgeschwindigkeit, Projektilumlenkung oder neue Abwehrwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-directed-motion-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-008",
+              "THE-007"
+            ],
+            "learningGoal": "Drift, Driftänderung, Trägheit, Impuls und Wechselwirkung eines bewegten Körpers unterscheiden; Richtungsänderung beim Geschoss als Mechanica-Grundlagenmodell untersuchen.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine reale Windgeschwindigkeit, Projektilumlenkung oder neue Abwehrwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-directed-motion-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-008",
+              "THE-007"
+            ],
+            "learningGoal": "Drift, Driftänderung, Trägheit, Impuls und Wechselwirkung eines bewegten Körpers unterscheiden; Richtungsänderung beim Geschoss als Mechanica-Grundlagenmodell untersuchen.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine reale Windgeschwindigkeit, Projektilumlenkung oder neue Abwehrwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-directed-motion-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-008",
+              "THE-007"
+            ],
+            "learningGoal": "Drift, Driftänderung, Trägheit, Impuls und Wechselwirkung eines bewegten Körpers unterscheiden; Richtungsänderung beim Geschoss als Mechanica-Grundlagenmodell untersuchen.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine reale Windgeschwindigkeit, Projektilumlenkung oder neue Abwehrwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-directed-motion-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:arkanschild:dornen",
+      "kind": "fusion",
+      "revision": "owner-review-badeb88bd003-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "MAT-005",
+        "VIT-003"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4",
+            "VIT5"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "MAT3",
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4",
+            "VIT5"
+          ],
+          "branch": "VIT6"
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "badeb88bd0038ff5db812a11a1554da2292d6d443ac0b95aec2a507863e26223",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-003"
+            ],
+            "learningGoal": "Wasseraufnahme, Osmose und Stofftransport in pflanzlichen Geweben untersuchen; Materialstruktur und Rissbildung als davon getrennten Belastungsbefund vergleichen.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine neu erschaffene Pflanze, Rankenwand oder Auswirkung von realem Wasser auf Schutzpunkte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-plant-material-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-003"
+            ],
+            "learningGoal": "Wasseraufnahme, Osmose und Stofftransport in pflanzlichen Geweben untersuchen; Materialstruktur und Rissbildung als davon getrennten Belastungsbefund vergleichen.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine neu erschaffene Pflanze, Rankenwand oder Auswirkung von realem Wasser auf Schutzpunkte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-plant-material-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-003"
+            ],
+            "learningGoal": "Wasseraufnahme, Osmose und Stofftransport in pflanzlichen Geweben untersuchen; Materialstruktur und Rissbildung als davon getrennten Belastungsbefund vergleichen.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine neu erschaffene Pflanze, Rankenwand oder Auswirkung von realem Wasser auf Schutzpunkte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-plant-material-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-003"
+            ],
+            "learningGoal": "Wasseraufnahme, Osmose und Stofftransport in pflanzlichen Geweben untersuchen; Materialstruktur und Rissbildung als davon getrennten Belastungsbefund vergleichen.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine neu erschaffene Pflanze, Rankenwand oder Auswirkung von realem Wasser auf Schutzpunkte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-plant-material-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:arkanschild:heiligeslicht",
+      "kind": "fusion",
+      "revision": "owner-review-0491a8297c68-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "OPT-002",
+        "OPT-003"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4"
+          ],
+          "branch": "OPT8"
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "0491a8297c68e8fed691fa993ecd8d4f8e59d68e905f0a98b2130161272f0085",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-002",
+              "OPT-003"
+            ],
+            "learningGoal": "Reflexion, Brechung und Schatten als unterschiedliche Lichtwege; Bild und Spektrum als unterscheidbare Wahrnehmungsgrößen betrachten.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine physikalische Aussage, dass Schatten oder reflektiertes Licht magischen Schaden absorbiert, keine neue Blendung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-optical-light-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-002",
+              "OPT-003"
+            ],
+            "learningGoal": "Reflexion, Brechung und Schatten als unterschiedliche Lichtwege; Bild und Spektrum als unterscheidbare Wahrnehmungsgrößen betrachten.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine physikalische Aussage, dass Schatten oder reflektiertes Licht magischen Schaden absorbiert, keine neue Blendung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-optical-light-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-002",
+              "OPT-003"
+            ],
+            "learningGoal": "Reflexion, Brechung und Schatten als unterschiedliche Lichtwege; Bild und Spektrum als unterscheidbare Wahrnehmungsgrößen betrachten.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine physikalische Aussage, dass Schatten oder reflektiertes Licht magischen Schaden absorbiert, keine neue Blendung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-optical-light-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-002",
+              "OPT-003"
+            ],
+            "learningGoal": "Reflexion, Brechung und Schatten als unterschiedliche Lichtwege; Bild und Spektrum als unterscheidbare Wahrnehmungsgrößen betrachten.",
+            "limitation": "Elementschild ist ein natives magisches Schutzprofil: absorbierter Schaden und verbrauchte Schildpunkte werden element- und rangabhängig nach der vorhandenen Schildengine berechnet, nicht nach diesem Grundlagenmodell. Keine physikalische Aussage, dass Schatten oder reflektiertes Licht magischen Schaden absorbiert, keine neue Blendung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:shield-optical-light-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:002:ERK-02",
+      "kind": "fusion",
+      "revision": "owner-review-359db2273d7c-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "ARC-011",
+        "ARC-013",
+        "ELE-009"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ARC10",
+            "ARC9",
+            "ARC12"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 3,
+          "aspects": [
+            "ARC10",
+            "ARC11",
+            "ARC12"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC4",
+            "ARC5",
+            "ARC6",
+            "ARC10",
+            "ARC9"
+          ],
+          "branch": "ARC12"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "ARC5",
+            "ARC6",
+            "ARC10",
+            "ARC9",
+            "ARC12"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "359db2273d7cdc464aadce265def1924ff29a4f38dd79c83ec14574dbf71bbcf",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-011",
+              "ARC-013",
+              "ELE-009"
+            ],
+            "learningGoal": "Aktive magische Träger und neu entstehende Magie durch unterscheidende Messantworten und gültige Alarmbedingungen untersuchen.",
+            "limitation": "Kein Alarm für gewöhnliche Träger ohne aktiven magischen Effekt; keine neue Reichweite, Sensorgenauigkeit oder Warnwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-warning-recognition"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-011",
+              "ARC-013",
+              "ELE-009"
+            ],
+            "learningGoal": "Aktive magische Träger und neu entstehende Magie durch unterscheidende Messantworten und gültige Alarmbedingungen untersuchen.",
+            "limitation": "Kein Alarm für gewöhnliche Träger ohne aktiven magischen Effekt; keine neue Reichweite, Sensorgenauigkeit oder Warnwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-warning-recognition"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-011",
+              "ARC-013",
+              "ELE-009"
+            ],
+            "learningGoal": "Aktive magische Träger und neu entstehende Magie durch unterscheidende Messantworten und gültige Alarmbedingungen untersuchen.",
+            "limitation": "Kein Alarm für gewöhnliche Träger ohne aktiven magischen Effekt; keine neue Reichweite, Sensorgenauigkeit oder Warnwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-warning-recognition"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-011",
+              "ARC-013",
+              "ELE-009"
+            ],
+            "learningGoal": "Aktive magische Träger und neu entstehende Magie durch unterscheidende Messantworten und gültige Alarmbedingungen untersuchen.",
+            "limitation": "Kein Alarm für gewöhnliche Träger ohne aktiven magischen Effekt; keine neue Reichweite, Sensorgenauigkeit oder Warnwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-warning-recognition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:002:ERK-03",
+      "kind": "fusion",
+      "revision": "owner-review-e1bc03cd1404-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "ARC-011",
+        "ARC-013",
+        "ELE-009"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ARC1",
+            "ARC10",
+            "ARC9",
+            "ARC12"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 3,
+          "aspects": [
+            "ARC9",
+            "ARC11",
+            "ARC12"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC4",
+            "ARC5",
+            "ARC6",
+            "ARC10",
+            "ARC12"
+          ],
+          "branch": "ARC9"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "ARC5",
+            "ARC6",
+            "ARC10",
+            "ARC9",
+            "ARC12"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "e1bc03cd1404119eafe3bcc5fb255bd2616555374c7e0ffaf0a814588c71e37b",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-011",
+              "ARC-013",
+              "ELE-009"
+            ],
+            "learningGoal": "Erlernte Signatur mit einer empfangenen Antwort vergleichen, eine Nachweisschwelle einhalten und eine berechtigte Peilung von unbekannten Signalen unterscheiden.",
+            "limitation": "Keine automatische Erkennung unbekannter Gegner, exakt bestimmte Position, neue Signaturen oder Änderung der nativen Konzentrationsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-tracking-recognition"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-011",
+              "ARC-013",
+              "ELE-009"
+            ],
+            "learningGoal": "Erlernte Signatur mit einer empfangenen Antwort vergleichen, eine Nachweisschwelle einhalten und eine berechtigte Peilung von unbekannten Signalen unterscheiden.",
+            "limitation": "Keine automatische Erkennung unbekannter Gegner, exakt bestimmte Position, neue Signaturen oder Änderung der nativen Konzentrationsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-tracking-recognition"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-011",
+              "ARC-013",
+              "ELE-009"
+            ],
+            "learningGoal": "Erlernte Signatur mit einer empfangenen Antwort vergleichen, eine Nachweisschwelle einhalten und eine berechtigte Peilung von unbekannten Signalen unterscheiden.",
+            "limitation": "Keine automatische Erkennung unbekannter Gegner, exakt bestimmte Position, neue Signaturen oder Änderung der nativen Konzentrationsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-tracking-recognition"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-011",
+              "ARC-013",
+              "ELE-009"
+            ],
+            "learningGoal": "Erlernte Signatur mit einer empfangenen Antwort vergleichen, eine Nachweisschwelle einhalten und eine berechtigte Peilung von unbekannten Signalen unterscheiden.",
+            "limitation": "Keine automatische Erkennung unbekannter Gegner, exakt bestimmte Position, neue Signaturen oder Änderung der nativen Konzentrationsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-tracking-recognition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:008:heiligeslicht",
+      "kind": "fusion",
+      "revision": "owner-review-e0cd66b6e24e-20261220-v1",
+      "lessons": [
+        "OPT-007",
+        "ARC-013",
+        "OPT-008"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "OPT3",
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4"
+          ],
+          "branch": "OPT8"
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "e0cd66b6e24e6bd3e2d921106a3af56fe3aeb4a211c18c688379ac1eea877d11",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "OPT-007",
+              "ARC-013",
+              "OPT-008"
+            ],
+            "learningGoal": "Lichtwege, Brennpunkt und Bildentstehung beim Bündeln von Licht unterscheiden. Die optische Untersuchung erklärt Licht als Wahrnehmungsreiz, nicht den Kampfzustand Blendung.",
+            "limitation": "Keine zusätzliche Blendung, Lichtstärke oder Distanz; das Brennauge nutzt nur die vorhandenen Konstruktregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:construct-optical-light"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "OPT-007",
+              "ARC-013",
+              "OPT-008"
+            ],
+            "learningGoal": "Lichtwege, Brennpunkt und Bildentstehung beim Bündeln von Licht unterscheiden. Die optische Untersuchung erklärt Licht als Wahrnehmungsreiz, nicht den Kampfzustand Blendung.",
+            "limitation": "Keine zusätzliche Blendung, Lichtstärke oder Distanz; das Brennauge nutzt nur die vorhandenen Konstruktregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:construct-optical-light"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "OPT-007",
+              "ARC-013",
+              "OPT-008"
+            ],
+            "learningGoal": "Lichtwege, Brennpunkt und Bildentstehung beim Bündeln von Licht unterscheiden. Die optische Untersuchung erklärt Licht als Wahrnehmungsreiz, nicht den Kampfzustand Blendung.",
+            "limitation": "Keine zusätzliche Blendung, Lichtstärke oder Distanz; das Brennauge nutzt nur die vorhandenen Konstruktregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:construct-optical-light"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "OPT-007",
+              "ARC-013",
+              "OPT-008"
+            ],
+            "learningGoal": "Lichtwege, Brennpunkt und Bildentstehung beim Bündeln von Licht unterscheiden. Die optische Untersuchung erklärt Licht als Wahrnehmungsreiz, nicht den Kampfzustand Blendung.",
+            "limitation": "Keine zusätzliche Blendung, Lichtstärke oder Distanz; das Brennauge nutzt nur die vorhandenen Konstruktregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:construct-optical-light"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:008:trugbild",
+      "kind": "fusion",
+      "revision": "owner-review-ce984cdac7ea-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "OPT-009",
+        "OPT-013"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4"
+          ],
+          "branch": "OPT8"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "ce984cdac7ea36ce0a50524471235b1ca1b3572b5e4695fbb3545563a0984442",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-009",
+              "OPT-013"
+            ],
+            "learningGoal": "Bild und Schatten als unterschiedliche Wahrnehmungsmuster vergleichen, Grenzen optischer Auflösung und Sichtbarkeit untersuchen.",
+            "limitation": "Kein neuer Unsichtbarkeitsgrad oder Aufdeckungsradius; das native verborgene Späherauge bleibt maßgeblich.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:construct-optical-veil"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-009",
+              "OPT-013"
+            ],
+            "learningGoal": "Bild und Schatten als unterschiedliche Wahrnehmungsmuster vergleichen, Grenzen optischer Auflösung und Sichtbarkeit untersuchen.",
+            "limitation": "Kein neuer Unsichtbarkeitsgrad oder Aufdeckungsradius; das native verborgene Späherauge bleibt maßgeblich.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:construct-optical-veil"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-009",
+              "OPT-013"
+            ],
+            "learningGoal": "Bild und Schatten als unterschiedliche Wahrnehmungsmuster vergleichen, Grenzen optischer Auflösung und Sichtbarkeit untersuchen.",
+            "limitation": "Kein neuer Unsichtbarkeitsgrad oder Aufdeckungsradius; das native verborgene Späherauge bleibt maßgeblich.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:construct-optical-veil"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-009",
+              "OPT-013"
+            ],
+            "learningGoal": "Bild und Schatten als unterschiedliche Wahrnehmungsmuster vergleichen, Grenzen optischer Auflösung und Sichtbarkeit untersuchen.",
+            "limitation": "Kein neuer Unsichtbarkeitsgrad oder Aufdeckungsradius; das native verborgene Späherauge bleibt maßgeblich.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:construct-optical-veil"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:012:018:ALT-051",
+      "kind": "fusion",
+      "revision": "owner-review-abe0ddb3e84b-20261220-v1",
+      "lessons": [
+        "ARC-001",
+        "ARC-013",
+        "VIT-010",
+        "VIT-012"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3",
+            "ARC4"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ],
+          "branch": "OPT5"
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "abe0ddb3e84b88359289c5e61ba26e4ac0ee6523758c71d9eceac4d3787f0605",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-001",
+              "ARC-013",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Schwingung, Frequenz, Wellenlänge und Phasenversatz am akustischen Grundlagenmodell unterscheiden, Überlagerung von Signalen untersuchen.",
+            "limitation": "Ein akustisches Signal ist kein Gehorsamsmechanismus. Keine neue Lautstärke-, Reichweiten- oder Kontrollregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-acoustic-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-001",
+              "ARC-013",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Schwingung, Frequenz, Wellenlänge und Phasenversatz am akustischen Grundlagenmodell unterscheiden, Überlagerung von Signalen untersuchen.",
+            "limitation": "Ein akustisches Signal ist kein Gehorsamsmechanismus. Keine neue Lautstärke-, Reichweiten- oder Kontrollregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-acoustic-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-001",
+              "ARC-013",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Schwingung, Frequenz, Wellenlänge und Phasenversatz am akustischen Grundlagenmodell unterscheiden, Überlagerung von Signalen untersuchen.",
+            "limitation": "Ein akustisches Signal ist kein Gehorsamsmechanismus. Keine neue Lautstärke-, Reichweiten- oder Kontrollregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-acoustic-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-001",
+              "ARC-013",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Schwingung, Frequenz, Wellenlänge und Phasenversatz am akustischen Grundlagenmodell unterscheiden, Überlagerung von Signalen untersuchen.",
+            "limitation": "Ein akustisches Signal ist kein Gehorsamsmechanismus. Keine neue Lautstärke-, Reichweiten- oder Kontrollregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-acoustic-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:010:trugbild",
+      "kind": "fusion",
+      "revision": "owner-review-b05288958ea5-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "OPT-013",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4"
+          ],
+          "branch": "OPT8"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "MAT3",
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "b05288958ea57e96f1e224f0cf309e54ff0816e89a39ff12ccaf360c6b51a52a",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Optische Erscheinung und materielle Struktur unterscheiden: Ein Bild oder Schatten beweist keine materielle Klinge; Materialbindung und Härtung als separates Strukturmodell.",
+            "limitation": "Kein zusätzliches Trugbild, keine Schadens- oder Haltbarkeitsregel, keine reale Materialwirkung einer Attrappe.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:construct-optical-decoy"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Optische Erscheinung und materielle Struktur unterscheiden: Ein Bild oder Schatten beweist keine materielle Klinge; Materialbindung und Härtung als separates Strukturmodell.",
+            "limitation": "Kein zusätzliches Trugbild, keine Schadens- oder Haltbarkeitsregel, keine reale Materialwirkung einer Attrappe.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:construct-optical-decoy"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Optische Erscheinung und materielle Struktur unterscheiden: Ein Bild oder Schatten beweist keine materielle Klinge; Materialbindung und Härtung als separates Strukturmodell.",
+            "limitation": "Kein zusätzliches Trugbild, keine Schadens- oder Haltbarkeitsregel, keine reale Materialwirkung einer Attrappe.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:construct-optical-decoy"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Optische Erscheinung und materielle Struktur unterscheiden: Ein Bild oder Schatten beweist keine materielle Klinge; Materialbindung und Härtung als separates Strukturmodell.",
+            "limitation": "Kein zusätzliches Trugbild, keine Schadens- oder Haltbarkeitsregel, keine reale Materialwirkung einer Attrappe.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:construct-optical-decoy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:012:steinhaut",
+      "kind": "fusion",
+      "revision": "owner-review-11fb3b5d6d75-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "MAT-005",
+        "VIT-011"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "MAT3",
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MAT5",
+            "MAT6",
+            "MAT7",
+            "MAT8"
+          ],
+          "branch": "ALC1"
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "VIT5",
+            "VIT6",
+            "VIT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "11fb3b5d6d75cc789aff258597acad5947df180a8de1563e769d33723ec4c106",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund als Belastungsmodell untersuchen; davon getrennt Stofftransport und Zellatmung als Voraussetzungen der Muskelarbeit betrachten.",
+            "limitation": "Härte ist nicht Muskelkraft. Kein neues Kraftmaß, keine zusätzliche Rüstung oder Heilung und keine Änderung des nativen Stärke-Bonus.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-material-muscle"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund als Belastungsmodell untersuchen; davon getrennt Stofftransport und Zellatmung als Voraussetzungen der Muskelarbeit betrachten.",
+            "limitation": "Härte ist nicht Muskelkraft. Kein neues Kraftmaß, keine zusätzliche Rüstung oder Heilung und keine Änderung des nativen Stärke-Bonus.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-material-muscle"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund als Belastungsmodell untersuchen; davon getrennt Stofftransport und Zellatmung als Voraussetzungen der Muskelarbeit betrachten.",
+            "limitation": "Härte ist nicht Muskelkraft. Kein neues Kraftmaß, keine zusätzliche Rüstung oder Heilung und keine Änderung des nativen Stärke-Bonus.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-material-muscle"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund als Belastungsmodell untersuchen; davon getrennt Stofftransport und Zellatmung als Voraussetzungen der Muskelarbeit betrachten.",
+            "limitation": "Härte ist nicht Muskelkraft. Kein neues Kraftmaß, keine zusätzliche Rüstung oder Heilung und keine Änderung des nativen Stärke-Bonus.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-material-muscle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:012:sturmruf",
+      "kind": "fusion",
+      "revision": "owner-review-8e105c1ab20e-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "MEC-008",
+        "THE-007",
+        "VIT-011"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ],
+          "branch": "MEC13"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "8e105c1ab20e7513a02a332f0f522751a11436f962f291b7f9039bd2ce071c4b",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-008",
+              "THE-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Gerichtete Drift, Driftänderung, Trägheit, Impuls und Wechselwirkung am Mechanica-Modell unterscheiden; Richtungsänderung nicht mit hoher Geschwindigkeit gleichsetzen.",
+            "limitation": "Ein idealisiertes Bewegungsmodell, keine Gleichsetzung von Geschicklichkeit und Geschwindigkeit und keine neuen Bewegungs- oder Ausweichwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-directed-motion"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-008",
+              "THE-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Gerichtete Drift, Driftänderung, Trägheit, Impuls und Wechselwirkung am Mechanica-Modell unterscheiden; Richtungsänderung nicht mit hoher Geschwindigkeit gleichsetzen.",
+            "limitation": "Ein idealisiertes Bewegungsmodell, keine Gleichsetzung von Geschicklichkeit und Geschwindigkeit und keine neuen Bewegungs- oder Ausweichwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-directed-motion"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-008",
+              "THE-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Gerichtete Drift, Driftänderung, Trägheit, Impuls und Wechselwirkung am Mechanica-Modell unterscheiden; Richtungsänderung nicht mit hoher Geschwindigkeit gleichsetzen.",
+            "limitation": "Ein idealisiertes Bewegungsmodell, keine Gleichsetzung von Geschicklichkeit und Geschwindigkeit und keine neuen Bewegungs- oder Ausweichwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-directed-motion"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-008",
+              "THE-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Gerichtete Drift, Driftänderung, Trägheit, Impuls und Wechselwirkung am Mechanica-Modell unterscheiden; Richtungsänderung nicht mit hoher Geschwindigkeit gleichsetzen.",
+            "limitation": "Ein idealisiertes Bewegungsmodell, keine Gleichsetzung von Geschicklichkeit und Geschwindigkeit und keine neuen Bewegungs- oder Ausweichwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-directed-motion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:012:natur_heilung",
+      "kind": "fusion",
+      "revision": "owner-review-75469b0ada75-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "VIT-009",
+        "VIT-011"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "VIT4",
+            "VIT5",
+            "VIT6",
+            "VIT7"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 3,
+          "aspects": [
+            "VIT2",
+            "VIT5",
+            "VIT6"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ],
+          "branch": "MEC13"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC4",
+            "MEC5",
+            "MEC6",
+            "MEC7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "75469b0ada75cec9c6ad4551f2263164b3f8768f8d2e5fcc04af73034d9decfe",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-009",
+              "VIT-011"
+            ],
+            "learningGoal": "Substrattransport und Zellatmung als Grundlagen der Energieversorgung sowie Kraft, Impuls, Hebelarm und Arbeit als getrennte mechanische Betrachtung von Belastung untersuchen.",
+            "limitation": "Konstitution ist weder Zellenergie noch Muskelkraft; keine neue Ausdauer-, Heil- oder Attributregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-endurance-work-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-009",
+              "VIT-011"
+            ],
+            "learningGoal": "Substrattransport und Zellatmung als Grundlagen der Energieversorgung sowie Kraft, Impuls, Hebelarm und Arbeit als getrennte mechanische Betrachtung von Belastung untersuchen. Sphärenbindung ersetzt auf derselben Stufe einen nicht belegten Regelkreis: Zellumgebung und Substrattransport sind Grundlagen der Zellatmung.",
+            "limitation": "Konstitution ist weder Zellenergie noch Muskelkraft; keine neue Ausdauer-, Heil- oder Attributregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-endurance-work-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-009",
+              "VIT-011"
+            ],
+            "learningGoal": "Substrattransport und Zellatmung als Grundlagen der Energieversorgung sowie Kraft, Impuls, Hebelarm und Arbeit als getrennte mechanische Betrachtung von Belastung untersuchen.",
+            "limitation": "Konstitution ist weder Zellenergie noch Muskelkraft; keine neue Ausdauer-, Heil- oder Attributregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-endurance-work-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-009",
+              "VIT-011"
+            ],
+            "learningGoal": "Substrattransport und Zellatmung als Grundlagen der Energieversorgung sowie Kraft, Impuls, Hebelarm und Arbeit als getrennte mechanische Betrachtung von Belastung untersuchen.",
+            "limitation": "Konstitution ist weder Zellenergie noch Muskelkraft; keine neue Ausdauer-, Heil- oder Attributregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-endurance-work-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:012:ERK-01",
+      "kind": "fusion",
+      "revision": "owner-review-3cccec3fa872-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "ARC-013",
+        "VIT-010"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ALC5",
+            "ELE1",
+            "ELE2"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ],
+          "branch": "OPT5"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "3cccec3fa872c931dcdad5832ac5754f9057fb732e13719777f496a3baa41dcd",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "VIT-010"
+            ],
+            "learningGoal": "Elektrische Ladungsträger und Signalfluss von spektraler Signalunterscheidung im Wellenmodell trennen. Beide sind Grundlagen der vorgesehenen Lehre, keine Messung von Intelligenz.",
+            "limitation": "Keine Erklärung von Intelligenz durch Wellenstärke, neuronale Ströme oder neue kognitive Kampfwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-neural-signal"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "VIT-010"
+            ],
+            "learningGoal": "Elektrische Ladungsträger und Signalfluss von spektraler Signalunterscheidung im Wellenmodell trennen. Beide sind Grundlagen der vorgesehenen Lehre, keine Messung von Intelligenz.",
+            "limitation": "Keine Erklärung von Intelligenz durch Wellenstärke, neuronale Ströme oder neue kognitive Kampfwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-neural-signal"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "VIT-010"
+            ],
+            "learningGoal": "Elektrische Ladungsträger und Signalfluss von spektraler Signalunterscheidung im Wellenmodell trennen. Beide sind Grundlagen der vorgesehenen Lehre, keine Messung von Intelligenz.",
+            "limitation": "Keine Erklärung von Intelligenz durch Wellenstärke, neuronale Ströme oder neue kognitive Kampfwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-neural-signal"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "VIT-010"
+            ],
+            "learningGoal": "Elektrische Ladungsträger und Signalfluss von spektraler Signalunterscheidung im Wellenmodell trennen. Beide sind Grundlagen der vorgesehenen Lehre, keine Messung von Intelligenz.",
+            "limitation": "Keine Erklärung von Intelligenz durch Wellenstärke, neuronale Ströme oder neue kognitive Kampfwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:strengthening-neural-signal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:018:loafluch",
+      "kind": "fusion",
+      "revision": "owner-review-8ed6fda5a762-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "VIT-010",
+        "VIT-012"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ALC5",
+            "ELE1",
+            "ELE2"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC4",
+            "ARC5",
+            "ARC6",
+            "ARC10",
+            "ARC9"
+          ],
+          "branch": "ARC12"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "ARC4",
+            "ARC5",
+            "ARC6",
+            "ARC10",
+            "ARC12"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "8ed6fda5a762464a66b1393d885f65f8ede4d50041a6762c91170c6404ebfd3e",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Neuronale Signalleitung, Schwingungen und die Trennung von Signalerkennung und Reaktion vergleichen.",
+            "limitation": "Grundlagenmodelle erklären keine magische Erzwingung von Furcht; die bestehende Befehlswirkung und ihre Widerstände bleiben unverändert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-fear-signal-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Neuronale Signalleitung, Schwingungen und die Trennung von Signalerkennung und Reaktion vergleichen.",
+            "limitation": "Grundlagenmodelle erklären keine magische Erzwingung von Furcht; die bestehende Befehlswirkung und ihre Widerstände bleiben unverändert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-fear-signal-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Neuronale Signalleitung, Schwingungen und die Trennung von Signalerkennung und Reaktion vergleichen.",
+            "limitation": "Grundlagenmodelle erklären keine magische Erzwingung von Furcht; die bestehende Befehlswirkung und ihre Widerstände bleiben unverändert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-fear-signal-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Neuronale Signalleitung, Schwingungen und die Trennung von Signalerkennung und Reaktion vergleichen.",
+            "limitation": "Grundlagenmodelle erklären keine magische Erzwingung von Furcht; die bestehende Befehlswirkung und ihre Widerstände bleiben unverändert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-fear-signal-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:018:tiergeist",
+      "kind": "fusion",
+      "revision": "owner-review-647698924b59-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "VIT-005",
+        "VIT-010",
+        "VIT-012"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ALC5",
+            "ELE1",
+            "ELE2"
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 3,
+          "chain": [
+            "ARC4",
+            "ARC5",
+            "ARC6",
+            "ARC10",
+            "ARC9"
+          ],
+          "branch": "ARC12",
+          "doubleAnchor": true
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ],
+          "branch": "OPT5"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "647698924b59d217de78427bd1c9d3931e0dc236ed1e103cb23769b221b89b40",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-005",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Neuronale Signalleitung und die Auswertung von Reizen als Grundlagen der Reaktion von Lebewesen unterscheiden.",
+            "limitation": "Keine Ableitung eines biologischen Kreislaufs oder der Beherrschung eines Tieres; die vorhandene native Instinktwirkung bleibt maßgeblich.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-instinct-signal-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-005",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Neuronale Signalleitung und die Auswertung von Reizen als Grundlagen der Reaktion von Lebewesen unterscheiden. Gleich schwere Meisterkonstruktion mit zwei Pflichtknoten ersetzt den nicht belegten Kreislauf.",
+            "limitation": "Keine Ableitung eines biologischen Kreislaufs oder der Beherrschung eines Tieres; die vorhandene native Instinktwirkung bleibt maßgeblich.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-instinct-signal-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-005",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Neuronale Signalleitung und die Auswertung von Reizen als Grundlagen der Reaktion von Lebewesen unterscheiden.",
+            "limitation": "Keine Ableitung eines biologischen Kreislaufs oder der Beherrschung eines Tieres; die vorhandene native Instinktwirkung bleibt maßgeblich.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-instinct-signal-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-005",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "Neuronale Signalleitung und die Auswertung von Reizen als Grundlagen der Reaktion von Lebewesen unterscheiden.",
+            "limitation": "Keine Ableitung eines biologischen Kreislaufs oder der Beherrschung eines Tieres; die vorhandene native Instinktwirkung bleibt maßgeblich.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:imperative-instinct-signal-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:019:steinhaut",
+      "kind": "fusion",
+      "revision": "owner-review-5b6791be343d-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "MAT-003",
+        "VIT-016"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 3,
+          "aspects": [
+            "VIT2",
+            "VIT5",
+            "VIT6"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MAT5",
+            "MAT6",
+            "MAT7",
+            "MAT8"
+          ],
+          "branch": "ALC1"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "MAT3",
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "5b6791be343d08c09818d116e795efee792d154bb17d8064365f8caa7c45c229",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-003",
+              "VIT-016"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund als mechanische Lehrprobe unterscheiden. Zellkontext und Stofftransport sind getrennte Voraussetzungen von Zellatmung bei lebender Materie.",
+            "limitation": "Materielle Härte ist keine biologische Vitalität, kein zusätzlicher Widerstand und keine neue Rüstung oder Heilung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitality-material-load-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-003",
+              "VIT-016"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund als mechanische Lehrprobe unterscheiden. Zellkontext und Stofftransport sind getrennte Voraussetzungen von Zellatmung bei lebender Materie. Sphärenbindung ersetzt auf derselben Stufe einen nicht belegten Regelkreis: Zellumgebung und Substrattransport sind Grundlagen der Zellatmung.",
+            "limitation": "Materielle Härte ist keine biologische Vitalität, kein zusätzlicher Widerstand und keine neue Rüstung oder Heilung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitality-material-load-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-003",
+              "VIT-016"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund als mechanische Lehrprobe unterscheiden. Zellkontext und Stofftransport sind getrennte Voraussetzungen von Zellatmung bei lebender Materie.",
+            "limitation": "Materielle Härte ist keine biologische Vitalität, kein zusätzlicher Widerstand und keine neue Rüstung oder Heilung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitality-material-load-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-003",
+              "VIT-016"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund als mechanische Lehrprobe unterscheiden. Zellkontext und Stofftransport sind getrennte Voraussetzungen von Zellatmung bei lebender Materie.",
+            "limitation": "Materielle Härte ist keine biologische Vitalität, kein zusätzlicher Widerstand und keine neue Rüstung oder Heilung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitality-material-load-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:019:heiligeslicht",
+      "kind": "fusion",
+      "revision": "owner-review-77abdc488adb-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "OPT-002",
+        "VIT-002",
+        "VIT-016"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "OPT1",
+            "VIT1",
+            "VIT2",
+            "VIT6"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 3,
+          "aspects": [
+            "VIT2",
+            "VIT5",
+            "VIT6"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4"
+          ],
+          "branch": "VIT1"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "VIT1",
+            "VIT2",
+            "VIT6",
+            "VIT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "77abdc488adb97d3f6eb98e8c8df88ea606a2f95371ef5ad78d6e0d593c6407d",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-002",
+              "VIT-002",
+              "VIT-016"
+            ],
+            "learningGoal": "Reflexion und Brechung am Lichtweg mit pflanzlicher Lichtnahrung vergleichen; Zellatmung, Stofftransport und nutzbare chemische Energie als andere Lebensprozesse unterscheiden.",
+            "limitation": "Pflanzenmodell, keine Photoheilung, keine Lichtenergie als menschliche Lebenspunkte; der native Vitalitätszauber bleibt unverändert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitality-light-energy-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-002",
+              "VIT-002",
+              "VIT-016"
+            ],
+            "learningGoal": "Reflexion und Brechung am Lichtweg mit pflanzlicher Lichtnahrung vergleichen; Zellatmung, Stofftransport und nutzbare chemische Energie als andere Lebensprozesse unterscheiden. Sphärenbindung ersetzt auf derselben Stufe einen nicht belegten Regelkreis: Zellumgebung und Substrattransport sind Grundlagen der Zellatmung.",
+            "limitation": "Pflanzenmodell, keine Photoheilung, keine Lichtenergie als menschliche Lebenspunkte; der native Vitalitätszauber bleibt unverändert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitality-light-energy-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-002",
+              "VIT-002",
+              "VIT-016"
+            ],
+            "learningGoal": "Reflexion und Brechung am Lichtweg mit pflanzlicher Lichtnahrung vergleichen; Zellatmung, Stofftransport und nutzbare chemische Energie als andere Lebensprozesse unterscheiden.",
+            "limitation": "Pflanzenmodell, keine Photoheilung, keine Lichtenergie als menschliche Lebenspunkte; der native Vitalitätszauber bleibt unverändert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitality-light-energy-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-002",
+              "VIT-002",
+              "VIT-016"
+            ],
+            "learningGoal": "Reflexion und Brechung am Lichtweg mit pflanzlicher Lichtnahrung vergleichen; Zellatmung, Stofftransport und nutzbare chemische Energie als andere Lebensprozesse unterscheiden.",
+            "limitation": "Pflanzenmodell, keine Photoheilung, keine Lichtenergie als menschliche Lebenspunkte; der native Vitalitätszauber bleibt unverändert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitality-light-energy-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:019:arkanschild",
+      "kind": "fusion",
+      "revision": "owner-review-1fe23fe774f4-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "MEC-010",
+        "VIT-016"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "VIT4",
+            "VIT5",
+            "VIT6",
+            "VIT7"
+          ]
+        },
+        {
+          "type": 3,
+          "tier": 3,
+          "aspects": [
+            "MEC15",
+            "MEC16",
+            "MEC10"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC14",
+            "MEC16",
+            "MEC10"
+          ],
+          "branch": "MEC11"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "MEC2",
+            "MEC14",
+            "MEC16",
+            "MEC10",
+            "MEC9"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "1fe23fe774f4f9da524493a90c25586465d7feaced2aae8b3f5088d33b5471e4",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-010",
+              "VIT-016"
+            ],
+            "learningGoal": "Stofftransport und Zellatmung als Versorgung getrennt von Gewichtskraft, äußerer Stützkraft und der Kraftbilanz desselben Lehrkörpers untersuchen.",
+            "limitation": "Keine Gleichsetzung von Stützkraft mit magischer Schildabsorption, keine neue Heilungs-, Rüstungs- oder Schadensregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitality-support-load-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-010",
+              "VIT-016"
+            ],
+            "learningGoal": "Stofftransport und Zellatmung als Versorgung getrennt von Gewichtskraft, äußerer Stützkraft und der Kraftbilanz desselben Lehrkörpers untersuchen.",
+            "limitation": "Keine Gleichsetzung von Stützkraft mit magischer Schildabsorption, keine neue Heilungs-, Rüstungs- oder Schadensregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitality-support-load-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-010",
+              "VIT-016"
+            ],
+            "learningGoal": "Stofftransport und Zellatmung als Versorgung getrennt von Gewichtskraft, äußerer Stützkraft und der Kraftbilanz desselben Lehrkörpers untersuchen.",
+            "limitation": "Keine Gleichsetzung von Stützkraft mit magischer Schildabsorption, keine neue Heilungs-, Rüstungs- oder Schadensregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitality-support-load-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-010",
+              "VIT-016"
+            ],
+            "learningGoal": "Stofftransport und Zellatmung als Versorgung getrennt von Gewichtskraft, äußerer Stützkraft und der Kraftbilanz desselben Lehrkörpers untersuchen.",
+            "limitation": "Keine Gleichsetzung von Stützkraft mit magischer Schildabsorption, keine neue Heilungs-, Rüstungs- oder Schadensregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:vitality-support-load-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:ERK-01:heiligeslicht",
+      "kind": "fusion",
+      "revision": "owner-review-b769cb0dd8d1-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "ARC-013",
+        "OPT-005",
+        "OPT-006"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "OPT2",
+            "OPT3",
+            "OPT4",
+            "OPT5"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "OPT3",
+            "OPT4",
+            "OPT5"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ],
+          "branch": "OPT5"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "OPT2",
+            "OPT3",
+            "OPT4",
+            "OPT5",
+            "OPT6"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "b769cb0dd8d1dcbbcfaff5740577ae2e89e36159bdfb38d2087d84d0950ecd6a",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "OPT-005",
+              "OPT-006"
+            ],
+            "learningGoal": "Lichtfarbe, wellenlängenabhängige Brechung und Dispersion unterscheiden; ein Spektrum kann unterschiedliche Signalanteile trennen, deren Überlagerung und Intensität im Grundlagenmodell untersucht werden.",
+            "limitation": "Keine automatische Identifikation magischer Quellen oder neue Erkennungs-, Reichweiten- oder Schadenswerte; die native Spektralanalyse bleibt unverändert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-spectrum"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "OPT-005",
+              "OPT-006"
+            ],
+            "learningGoal": "Lichtfarbe, wellenlängenabhängige Brechung und Dispersion unterscheiden; ein Spektrum kann unterschiedliche Signalanteile trennen, deren Überlagerung und Intensität im Grundlagenmodell untersucht werden.",
+            "limitation": "Keine automatische Identifikation magischer Quellen oder neue Erkennungs-, Reichweiten- oder Schadenswerte; die native Spektralanalyse bleibt unverändert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-spectrum"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "OPT-005",
+              "OPT-006"
+            ],
+            "learningGoal": "Lichtfarbe, wellenlängenabhängige Brechung und Dispersion unterscheiden; ein Spektrum kann unterschiedliche Signalanteile trennen, deren Überlagerung und Intensität im Grundlagenmodell untersucht werden.",
+            "limitation": "Keine automatische Identifikation magischer Quellen oder neue Erkennungs-, Reichweiten- oder Schadenswerte; die native Spektralanalyse bleibt unverändert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-spectrum"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "OPT-005",
+              "OPT-006"
+            ],
+            "learningGoal": "Lichtfarbe, wellenlängenabhängige Brechung und Dispersion unterscheiden; ein Spektrum kann unterschiedliche Signalanteile trennen, deren Überlagerung und Intensität im Grundlagenmodell untersucht werden.",
+            "limitation": "Keine automatische Identifikation magischer Quellen oder neue Erkennungs-, Reichweiten- oder Schadenswerte; die native Spektralanalyse bleibt unverändert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-spectrum"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:ERK-01:steinhaut",
+      "kind": "fusion",
+      "revision": "owner-review-806ac2c4b8ea-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "MAT-002",
+        "MAT-008"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "MAT3",
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MAT5",
+            "MAT6",
+            "MAT7",
+            "MAT8"
+          ],
+          "branch": "ALC1"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "MAT3",
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "806ac2c4b8eaacca35490ce4a9c52e340c87743fad5a22e55507f38af4b6a593",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-002",
+              "MAT-008"
+            ],
+            "learningGoal": "Gitterstruktur, Bindung und Härte von Rissbefund unterscheiden; strukturelle Schwachstellen werden untersucht, ein Rissbefund kann die spätere Rekonstruktion informieren.",
+            "limitation": "Härte sagt Ermüdungs- oder Rissbeständigkeit nicht allein voraus. Die Struktursicht repariert oder beschädigt nichts und verändert keine native Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-material-fatigue"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-002",
+              "MAT-008"
+            ],
+            "learningGoal": "Gitterstruktur, Bindung und Härte von Rissbefund unterscheiden; strukturelle Schwachstellen werden untersucht, ein Rissbefund kann die spätere Rekonstruktion informieren.",
+            "limitation": "Härte sagt Ermüdungs- oder Rissbeständigkeit nicht allein voraus. Die Struktursicht repariert oder beschädigt nichts und verändert keine native Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-material-fatigue"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-002",
+              "MAT-008"
+            ],
+            "learningGoal": "Gitterstruktur, Bindung und Härte von Rissbefund unterscheiden; strukturelle Schwachstellen werden untersucht, ein Rissbefund kann die spätere Rekonstruktion informieren.",
+            "limitation": "Härte sagt Ermüdungs- oder Rissbeständigkeit nicht allein voraus. Die Struktursicht repariert oder beschädigt nichts und verändert keine native Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-material-fatigue"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-002",
+              "MAT-008"
+            ],
+            "learningGoal": "Gitterstruktur, Bindung und Härte von Rissbefund unterscheiden; strukturelle Schwachstellen werden untersucht, ein Rissbefund kann die spätere Rekonstruktion informieren.",
+            "limitation": "Härte sagt Ermüdungs- oder Rissbeständigkeit nicht allein voraus. Die Struktursicht repariert oder beschädigt nichts und verändert keine native Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-material-fatigue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:008:ERK-01",
+      "kind": "fusion",
+      "revision": "owner-review-8fc580b34145-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "OPT-007",
+        "OPT-008"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "OPT3",
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4"
+          ],
+          "branch": "OPT8"
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "8fc580b341452eceeca46f9b47cc5f3529137968015b2a1f1134b1c9f63034f2",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-007",
+              "OPT-008"
+            ],
+            "learningGoal": "Brennpunkt und Bildentstehung beim Vergrößern unterscheiden; Reflexion, Brechung und Dispersion als Eigenschaften des Lichtwegs untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine quantitative Auflösung oder automatische Stoffidentifikation. Sphärenmikroskopie bleibt der native Erzählzauber.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-microstructure"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-007",
+              "OPT-008"
+            ],
+            "learningGoal": "Brennpunkt und Bildentstehung beim Vergrößern unterscheiden; Reflexion, Brechung und Dispersion als Eigenschaften des Lichtwegs untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine quantitative Auflösung oder automatische Stoffidentifikation. Sphärenmikroskopie bleibt der native Erzählzauber.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-microstructure"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-007",
+              "OPT-008"
+            ],
+            "learningGoal": "Brennpunkt und Bildentstehung beim Vergrößern unterscheiden; Reflexion, Brechung und Dispersion als Eigenschaften des Lichtwegs untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine quantitative Auflösung oder automatische Stoffidentifikation. Sphärenmikroskopie bleibt der native Erzählzauber.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-microstructure"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-007",
+              "OPT-008"
+            ],
+            "learningGoal": "Brennpunkt und Bildentstehung beim Vergrößern unterscheiden; Reflexion, Brechung und Dispersion als Eigenschaften des Lichtwegs untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine quantitative Auflösung oder automatische Stoffidentifikation. Sphärenmikroskopie bleibt der native Erzählzauber.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-microstructure"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:ERK-01:natur_heilung",
+      "kind": "fusion",
+      "revision": "owner-review-2eeacb4aeba5-20261220-v1",
+      "lessons": [
+        "ARC-013",
+        "VIT-007",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "VIT2",
+            "VIT6",
+            "VIT7"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 3,
+          "aspects": [
+            "VIT2",
+            "VIT5",
+            "VIT6"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ],
+          "branch": "OPT5"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "2eeacb4aeba53badeef9205da5a4966d34cbb88c03d030fa836bc29e64d24469",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-007",
+              "VIT-009"
+            ],
+            "learningGoal": "Zellstruktur, Substrattransport und Atmung als Lebensprozesse unterscheiden; Takt, Versatz und Überlagerung als getrenntes Signalauswertungsmodell untersuchen.",
+            "limitation": "Keine medizinische Diagnostik aus einem Signal oder neue Identifikation, Reichweite oder Heilwirkung im Spiel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-cell-vitals-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-007",
+              "VIT-009"
+            ],
+            "learningGoal": "Zellstruktur, Substrattransport und Atmung als Lebensprozesse unterscheiden; Takt, Versatz und Überlagerung als getrenntes Signalauswertungsmodell untersuchen. Sphärenbindung ersetzt auf derselben Stufe einen nicht belegten Regelkreis: Zellumgebung und Substrattransport sind Grundlagen der Zellatmung.",
+            "limitation": "Keine medizinische Diagnostik aus einem Signal oder neue Identifikation, Reichweite oder Heilwirkung im Spiel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-cell-vitals-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-007",
+              "VIT-009"
+            ],
+            "learningGoal": "Zellstruktur, Substrattransport und Atmung als Lebensprozesse unterscheiden; Takt, Versatz und Überlagerung als getrenntes Signalauswertungsmodell untersuchen.",
+            "limitation": "Keine medizinische Diagnostik aus einem Signal oder neue Identifikation, Reichweite oder Heilwirkung im Spiel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-cell-vitals-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-007",
+              "VIT-009"
+            ],
+            "learningGoal": "Zellstruktur, Substrattransport und Atmung als Lebensprozesse unterscheiden; Takt, Versatz und Überlagerung als getrenntes Signalauswertungsmodell untersuchen.",
+            "limitation": "Keine medizinische Diagnostik aus einem Signal oder neue Identifikation, Reichweite oder Heilwirkung im Spiel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-cell-vitals-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:ERK-01:trugbild",
+      "kind": "fusion",
+      "revision": "owner-review-9ad1a417773a-20261220-v1",
+      "lessons": [
+        "ARC-009",
+        "ARC-013",
+        "OPT-013"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4"
+          ],
+          "branch": "OPT8"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "9ad1a417773a294e563af04c200bf8a1dd03744e851a20f3b251edb2199bdd47",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-009",
+              "ARC-013",
+              "OPT-013"
+            ],
+            "learningGoal": "Bild und Schatten als unterscheidbare Sichtmuster, Reflexion und Brechung am Lichtweg sowie die Grenzen optischer Täuschung untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine automatische Enttarnung; die tatsächliche Illusionsanalyse richtet sich ausschließlich nach dem nativen Effekt.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-optical-illusion"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-009",
+              "ARC-013",
+              "OPT-013"
+            ],
+            "learningGoal": "Bild und Schatten als unterscheidbare Sichtmuster, Reflexion und Brechung am Lichtweg sowie die Grenzen optischer Täuschung untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine automatische Enttarnung; die tatsächliche Illusionsanalyse richtet sich ausschließlich nach dem nativen Effekt.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-optical-illusion"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-009",
+              "ARC-013",
+              "OPT-013"
+            ],
+            "learningGoal": "Bild und Schatten als unterscheidbare Sichtmuster, Reflexion und Brechung am Lichtweg sowie die Grenzen optischer Täuschung untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine automatische Enttarnung; die tatsächliche Illusionsanalyse richtet sich ausschließlich nach dem nativen Effekt.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-optical-illusion"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-009",
+              "ARC-013",
+              "OPT-013"
+            ],
+            "learningGoal": "Bild und Schatten als unterscheidbare Sichtmuster, Reflexion und Brechung am Lichtweg sowie die Grenzen optischer Täuschung untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine automatische Enttarnung; die tatsächliche Illusionsanalyse richtet sich ausschließlich nach dem nativen Effekt.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-optical-illusion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:ERK-01:ERK-02",
+      "kind": "fusion",
+      "revision": "owner-review-bf7ebe5ffe42-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "ARC-008",
+        "ARC-013"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ]
+        },
+        {
+          "type": 3,
+          "tier": 3,
+          "aspects": [
+            "ARC7",
+            "ARC8",
+            "ARC6"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ],
+          "branch": "OPT5"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "bf7ebe5ffe425086e591d34adc56d90f218df7ed7b2ec83a681bc8d6a5228296",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-008",
+              "ARC-013"
+            ],
+            "learningGoal": "Wegunterschied, Überlagerung, Resonanz und Dämpfung zur Unterscheidung empfangener Signale im idealisierten Wellenmodell untersuchen.",
+            "limitation": "Keine physikalische Radarortung oder garantierte Identifikation verborgener Einheiten; nur die vorhandene native Konturenerkennung, Zielzahl und Reichweite gelten.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-outline"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-008",
+              "ARC-013"
+            ],
+            "learningGoal": "Wegunterschied, Überlagerung, Resonanz und Dämpfung zur Unterscheidung empfangener Signale im idealisierten Wellenmodell untersuchen.",
+            "limitation": "Keine physikalische Radarortung oder garantierte Identifikation verborgener Einheiten; nur die vorhandene native Konturenerkennung, Zielzahl und Reichweite gelten.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-outline"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-008",
+              "ARC-013"
+            ],
+            "learningGoal": "Wegunterschied, Überlagerung, Resonanz und Dämpfung zur Unterscheidung empfangener Signale im idealisierten Wellenmodell untersuchen.",
+            "limitation": "Keine physikalische Radarortung oder garantierte Identifikation verborgener Einheiten; nur die vorhandene native Konturenerkennung, Zielzahl und Reichweite gelten.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-outline"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-008",
+              "ARC-013"
+            ],
+            "learningGoal": "Wegunterschied, Überlagerung, Resonanz und Dämpfung zur Unterscheidung empfangener Signale im idealisierten Wellenmodell untersuchen.",
+            "limitation": "Keine physikalische Radarortung oder garantierte Identifikation verborgener Einheiten; nur die vorhandene native Konturenerkennung, Zielzahl und Reichweite gelten.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-outline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:ERK-02:trugbild",
+      "kind": "fusion",
+      "revision": "owner-review-c9f5f3fb883b-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "ARC-013",
+        "OPT-013"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "OPT3",
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4"
+          ],
+          "branch": "OPT8"
+        },
+        {
+          "type": 4,
+          "tier": 3,
+          "chain": [
+            "OPT3",
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "c9f5f3fb883bdb4c77a620bdc64d3d5a46c79a81cf30c1732faf51cfcb522bd4",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "OPT-013"
+            ],
+            "learningGoal": "Spektrum und Lichtwege anhand unterscheidbarer optischer Signale untersuchen; Abweichungen zwischen Bild und Schatten als getrennte Befunde bewerten.",
+            "limitation": "Keine neue Sicht durch Wände oder Enttarnung unbekannter Gegner; nachweisbare Schleierspuren bleiben die native Magieregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-veil-trace"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "OPT-013"
+            ],
+            "learningGoal": "Spektrum und Lichtwege anhand unterscheidbarer optischer Signale untersuchen; Abweichungen zwischen Bild und Schatten als getrennte Befunde bewerten.",
+            "limitation": "Keine neue Sicht durch Wände oder Enttarnung unbekannter Gegner; nachweisbare Schleierspuren bleiben die native Magieregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-veil-trace"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "OPT-013"
+            ],
+            "learningGoal": "Spektrum und Lichtwege anhand unterscheidbarer optischer Signale untersuchen; Abweichungen zwischen Bild und Schatten als getrennte Befunde bewerten.",
+            "limitation": "Keine neue Sicht durch Wände oder Enttarnung unbekannter Gegner; nachweisbare Schleierspuren bleiben die native Magieregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-veil-trace"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "OPT-013"
+            ],
+            "learningGoal": "Spektrum und Lichtwege anhand unterscheidbarer optischer Signale untersuchen; Abweichungen zwischen Bild und Schatten als getrennte Befunde bewerten.",
+            "limitation": "Keine neue Sicht durch Wände oder Enttarnung unbekannter Gegner; nachweisbare Schleierspuren bleiben die native Magieregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-veil-trace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:ERK-02:natur_heilung",
+      "kind": "fusion",
+      "revision": "owner-review-0d26a1877510-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "ARC-013",
+        "VIT-008",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 3,
+          "aspects": [
+            "VIT2",
+            "VIT5",
+            "VIT6"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ],
+          "branch": "OPT5"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "0d26a187751030bda48861f5f235677f110547b4b6f151615372118d2c8737f0",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "VIT-008",
+              "VIT-009"
+            ],
+            "learningGoal": "Spektrale Unterscheidung empfangener Wellen und die getrennten Grundlagen von Zellatmung und Versorgung vergleichen; einen falschen Wellenversatz erkennen.",
+            "limitation": "Kein Nachweis von Leben aus beliebiger Schwingung, keine neue Erkennungsreichweite, Zielzahl oder automatische Identifizierung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-life-signal-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "VIT-008",
+              "VIT-009"
+            ],
+            "learningGoal": "Spektrale Unterscheidung empfangener Wellen und die getrennten Grundlagen von Zellatmung und Versorgung vergleichen; einen falschen Wellenversatz erkennen. Sphärenbindung ersetzt auf derselben Stufe einen nicht belegten Regelkreis: Zellumgebung und Substrattransport sind Grundlagen der Zellatmung.",
+            "limitation": "Kein Nachweis von Leben aus beliebiger Schwingung, keine neue Erkennungsreichweite, Zielzahl oder automatische Identifizierung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-life-signal-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "VIT-008",
+              "VIT-009"
+            ],
+            "learningGoal": "Spektrale Unterscheidung empfangener Wellen und die getrennten Grundlagen von Zellatmung und Versorgung vergleichen; einen falschen Wellenversatz erkennen.",
+            "limitation": "Kein Nachweis von Leben aus beliebiger Schwingung, keine neue Erkennungsreichweite, Zielzahl oder automatische Identifizierung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-life-signal-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "VIT-008",
+              "VIT-009"
+            ],
+            "learningGoal": "Spektrale Unterscheidung empfangener Wellen und die getrennten Grundlagen von Zellatmung und Versorgung vergleichen; einen falschen Wellenversatz erkennen.",
+            "limitation": "Kein Nachweis von Leben aus beliebiger Schwingung, keine neue Erkennungsreichweite, Zielzahl oder automatische Identifizierung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-life-signal-foundation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:ERK-02:hexblitz",
+      "kind": "fusion",
+      "revision": "owner-review-15615aa47394-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "ARC-013",
+        "ELE-009",
+        "ELE-010"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ELE10",
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ],
+          "branch": "ELE11"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "ELE4",
+            "ELE11",
+            "ELE3",
+            "ELE2",
+            "ELE1"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "15615aa473948f3bcb64431b1782e30d314d2b7705e36b0e743feebf3e26eda4",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "ELE-009",
+              "ELE-010"
+            ],
+            "learningGoal": "Quellladung, elektrisches Feld und Kraft auf eine Prüfladung unterscheiden; eine Feldwirkung ist ein Messmodell, nicht der Nachweis jedes Geräts. Unterschiedliche elektrische Messantworten als Fehlerdiagnose vergleichen.",
+            "limitation": "Keine neue Gerätesuche, Ortung, Identifikation oder zusätzliche Kampfwerte; Hextech-Sensorik bleibt der native Erzählzauber.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-hextech-sensor"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "ELE-009",
+              "ELE-010"
+            ],
+            "learningGoal": "Quellladung, elektrisches Feld und Kraft auf eine Prüfladung unterscheiden; eine Feldwirkung ist ein Messmodell, nicht der Nachweis jedes Geräts. Unterschiedliche elektrische Messantworten als Fehlerdiagnose vergleichen.",
+            "limitation": "Keine neue Gerätesuche, Ortung, Identifikation oder zusätzliche Kampfwerte; Hextech-Sensorik bleibt der native Erzählzauber.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-hextech-sensor"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "ELE-009",
+              "ELE-010"
+            ],
+            "learningGoal": "Quellladung, elektrisches Feld und Kraft auf eine Prüfladung unterscheiden; eine Feldwirkung ist ein Messmodell, nicht der Nachweis jedes Geräts. Unterschiedliche elektrische Messantworten als Fehlerdiagnose vergleichen.",
+            "limitation": "Keine neue Gerätesuche, Ortung, Identifikation oder zusätzliche Kampfwerte; Hextech-Sensorik bleibt der native Erzählzauber.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-hextech-sensor"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "ELE-009",
+              "ELE-010"
+            ],
+            "learningGoal": "Quellladung, elektrisches Feld und Kraft auf eine Prüfladung unterscheiden; eine Feldwirkung ist ein Messmodell, nicht der Nachweis jedes Geräts. Unterschiedliche elektrische Messantworten als Fehlerdiagnose vergleichen.",
+            "limitation": "Keine neue Gerätesuche, Ortung, Identifikation oder zusätzliche Kampfwerte; Hextech-Sensorik bleibt der native Erzählzauber.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-fusion-hextech-sensor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:ERK-03:natur_heilung",
+      "kind": "fusion",
+      "revision": "owner-review-389b394a1991-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "ARC-013",
+        "VIT-005",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "VIT2",
+            "VIT6",
+            "VIT7"
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 3,
+          "chain": [
+            "ARC4",
+            "ARC5",
+            "ARC6",
+            "ARC10",
+            "ARC9"
+          ],
+          "branch": "ARC12",
+          "doubleAnchor": true
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ],
+          "branch": "OPT5"
+        },
+        {
+          "type": 8,
+          "tier": 3,
+          "aspects": [
+            "VIT2",
+            "VIT5",
+            "VIT6"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "f262e7b82719ca45832978b22225e87abd9cac95",
+        "workflowRun": 50665245049,
+        "job": 156336829294,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "389b394a199108e6285568973cabb0ddb9c03c1d9e6f8d31b5bcb9a76bfd092a",
+        "approval": "explicit owner approval, 48 profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "VIT-005",
+              "VIT-009"
+            ],
+            "learningGoal": "Lebensprozesse und notwendige Versorgung getrennt von der Auswertung und dem Vergleich bekannter Signale untersuchen.",
+            "limitation": "Der existierende Katalog belegt keinen geschlossenen biologischen Stoffkreislauf in dieser Geometrie; eine gleich schwere Meisterkonstruktion prüft stattdessen zwei Pflichtknoten der Signalauswertung. Keine Ortung unbekannter Lebewesen.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-known-life-foundation"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "VIT-005",
+              "VIT-009"
+            ],
+            "learningGoal": "Lebensprozesse und notwendige Versorgung getrennt von der Auswertung und dem Vergleich bekannter Signale untersuchen. Gleich schwere Meisterkonstruktion mit zwei Pflichtknoten ersetzt den nicht belegten Kreislauf.",
+            "limitation": "Der existierende Katalog belegt keinen geschlossenen biologischen Stoffkreislauf in dieser Geometrie; eine gleich schwere Meisterkonstruktion prüft stattdessen zwei Pflichtknoten der Signalauswertung. Keine Ortung unbekannter Lebewesen.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-known-life-foundation"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "VIT-005",
+              "VIT-009"
+            ],
+            "learningGoal": "Lebensprozesse und notwendige Versorgung getrennt von der Auswertung und dem Vergleich bekannter Signale untersuchen.",
+            "limitation": "Der existierende Katalog belegt keinen geschlossenen biologischen Stoffkreislauf in dieser Geometrie; eine gleich schwere Meisterkonstruktion prüft stattdessen zwei Pflichtknoten der Signalauswertung. Keine Ortung unbekannter Lebewesen.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-known-life-foundation"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-007",
+              "ARC-013",
+              "VIT-005",
+              "VIT-009"
+            ],
+            "learningGoal": "Lebensprozesse und notwendige Versorgung getrennt von der Auswertung und dem Vergleich bekannter Signale untersuchen. Sphärenbindung ersetzt auf derselben Stufe einen nicht belegten Regelkreis: Zellumgebung und Substrattransport sind Grundlagen der Zellatmung.",
+            "limitation": "Der existierende Katalog belegt keinen geschlossenen biologischen Stoffkreislauf in dieser Geometrie; eine gleich schwere Meisterkonstruktion prüft stattdessen zwei Pflichtknoten der Signalauswertung. Keine Ortung unbekannter Lebewesen.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:insight-known-life-foundation"
+          }
+        ]
+      }
     }
   ]
 }

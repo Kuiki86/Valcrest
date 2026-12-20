@@ -128,7 +128,7 @@ test('all classical legacy completion attempts without a matching Nexus order le
  }
 });
 
-test('Chronomantie native teacher: original access, novice origin, sequence, daily time gate, unchanged costs and no approval',()=>{
+test('Chronomantie native teacher: original access, novice origin, sequence, daily time gate and unchanged costs after explicit approval',()=>{
  const ids=['zeitriss','zeitschleife','hast'];
  for(const [i,access] of ['lore','reputation','relic'].entries()){
   const {s,g}=setup({origin:'novize',known:ids.slice(0,i)}),p=g.spellcraftNativeNexusPorts(),id=ids[i];s.day=1;s.min=720;s.rep.Akademie=0;s.lore=[];s.hero.relics=[];delete s.flags.lessons;
@@ -139,7 +139,7 @@ test('Chronomantie native teacher: original access, novice origin, sequence, dai
   s.flags.lessons=2;A.equal(p.game.nexusChronoCanComplete(id),false);s.flags.lessons=1;A.equal(p.game.nexusChronoCanComplete(id),true);
   const before=structuredClone(s),iso=p.openIsolated(before);A.equal(iso.nexusLearnChronoCore(id),true);const d=iso.S();
   A.deepEqual(d.hero,{...before.hero,cores:[...before.hero.cores,id]});A.equal(d.flags.lessons,2);A.equal(d.spells.length,1);A.equal(d.spells[0].core,id);A.deepEqual(s,before);A.throws(()=>iso.nexusLearnChronoCore(id),/NEXUS_NATIVE_CHRONO_REQUIREMENTS/);
-  A.equal(Approved.profiles.some(x=>x.id===id),false);
+  A.equal(Approved.profiles.some(x=>x.id===id),true);
  }
  const {s,g}=setup({origin:'gosse'});s.rep.Akademie=100;A.equal(g.spellcraftNativeNexusPorts().game.nexusChronoEligible('zeitriss'),false);
 });
@@ -147,7 +147,7 @@ test('Chronomantie native teacher: original access, novice origin, sequence, dai
 test('Chronomantie uses guarded existing save transaction for teacher clock and daily flag and rejects a duplicate',async()=>{
  const {s,g}=setup({origin:'novize'});s.day=1;s.min=720;s.rep.Akademie=30;s.flags.lessons=0;
  const p=g.spellcraftNativeNexusPorts(),game={...p.game,save:g.saveOriginal},id='zeitriss';
- // The public host still rejects this unapproved profile. A private native\n // boundary fixture proves the actual authorized teacher writer independently.
+ // The public host still rejects an invalid saved profile revision. A private native\n // boundary fixture proves the actual authorized teacher writer independently.
  s.spellcraft??={revision:0};s.spellcraft.nexus={schemaVersion:1,lastDrawDay:s.day,closedDay:null,order:{id:'chrono-test',category:'core',drawDay:s.day,stage:'development',target:{id,revision:'review-only'}}};
  const api=createNativeNexusHost({enabled:true,game,openIsolated:p.openIsolated,randomInt:()=>0,newId:()=>('chrono-unused')});
  A.throws(()=>api.development(request(s,api.read(false))),/NEXUS_NATIVE_REQUIREMENTS/);
