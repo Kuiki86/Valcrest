@@ -1,0 +1,51 @@
+# Bibliotheca Valcrestis – DM-Fundorte und Verteilung
+
+**Status:** Vorschlag für die Spielleitung / PR-Entwurf. Die Orte sind konkrete Platzierungsvorschläge, noch keine gesetzten Loot-Spawns. Ein Buch kann als Fund, Leihgabe, Kauf oder Abschrift erscheinen. Das Lesen schaltet keine Zauber, Forschungsaufträge oder Quests frei.
+
+## Verteilungsregeln
+
+- Die zehn Bände der *Chronica Magorum* sind überwiegend offen auffindbar: Akademiebibliothek, Fachräume, Gilden und private Sammlungen.
+- Die zehn Bände des *Liber Prohibitus* liegen überwiegend hinter einer nachvollziehbaren Zugangshürde: verschlossener Bestand, Nachlass, Aktenraum oder bewachte Ruine. Eine Hürde schützt den Bestand, sie ist keine automatische Questannahme.
+- Die beiden Bände der *Chronica Obscura* sind seltene historische Quellen. Ein Fund darf auf einen Ort oder eine frühere Expedition verweisen; er legt weder deren Ausgang noch eine Nebenquest fest.
+- Die Spielleitung kann den genannten Ort durch eine passende Alternative ersetzen, ohne den Buchtext oder Fortschritt zu verändern.
+
+## Chronica Magorum
+
+| Band | Empfohlener Fundort | DM-Hinweis |
+|---|---|---|
+| I – Der Mann, der den Himmel vermessen wollte | Arkanum, Kartenkammer beim Observatorium | Zwischen alten Sternkarten; offen im Lesesaal, wenn die Figur dort recherchiert. |
+| II – Die Magierin, die niemals siegte | Gildenring, Fechthalle oder Wachtstube | Als Lehrschrift über Niederlagen und Verantwortung; alternativ als Leihgabe eines Ausbilders. |
+| III – Der König aus Asche | Kronhügel, beschädigtes Regal im Ratsarchiv | Bei Unterlagen zu Herrschaft und Wiederaufbau; ein verbrannter Einband ist ein Hinweis, kein magischer Effekt. |
+| IV – Jenseits der bekannten Welt | Arkanum, Expeditionsarchiv | Bei den Berichten über weit entfernte Regionen und Grenzbeobachtung. |
+| V – Der Dieb des Donners | Gildenring, Werkstatt der Electrica oder beschlagnahmte Beweiskammer | Die Werkstattkopie ist zugänglich; ein gestohlenes Original kann über Akten referenziert werden. |
+| VI – Der Garten der tausend Jahre | Steinbezirk, alter Wintergarten oder botanische Sammlung | Zwischen Pflanztafeln und Pflegeaufzeichnungen; gut als ruhiger, optionaler Fund. |
+| VII – Das Gold der Narren | Gildenring, Kontor eines insolventen Händlers | In einem Kassenbuchschrank oder bei gepfändeten Waren; Händler dürfen es auch anbieten. |
+| VIII – Die blinde Seherin | Arkanum, stiller Raum der Optica | Auf einem Pult nahe Linsen und Sehproben; zugänglich nach einer Lehrstunde oder Beobachtungsaufgabe. |
+| IX – Der Baumeister der Unendlichkeit | Steinbezirk, Baumeistergilde oder Archiv der Baupläne | In einer Schublade mit maßstäblichen Plänen; ein Randvermerk kann auf einen realen Gebäudeteil zeigen. |
+| X – Der erste Magier | Arkanum, ältester Bestand unter der Akademie | Nicht offen ausgelegt: Katalogeintrag oder versiegelte Nische führt zur Einsicht unter Aufsicht. |
+
+## Liber Prohibitus
+
+| Band | Empfohlener Fundort | DM-Hinweis |
+|---|---|---|
+| I – Jenseits des letzten Atemzugs | Arkanum, verschlossener Bestand der Vitalis-Lehre | Zugriff nur mit Erlaubnis oder als protokollierter Nachlassfund; keine Nekromantie-Freischaltung. |
+| II – Die gestohlene Stunde | Arkanum, Uhrkammer beim Observatorium | Als gesicherte Abschrift bei Zeitmessinstrumenten; die Hüterin kann Einsicht gewähren, ohne die Chronomantie-Regeln zu ändern. |
+| III – Der Magier ohne Schatten | Gildenring, Asservatenkammer der Wache | In einem Illusionsfall abgelegt; alternativ im gesperrten Optica-Regal. |
+| IV – Das Schweigen der Sphären | Arkanum, abgeschirmter Forschungsraum | Nur zusammen mit Beobachtungsprotokollen ausgeben; das Buch öffnet keine Sphäre und startet keine Forschung. |
+| V – Die dreizehnte Rune | Steinbezirk, versiegelte Schublade einer Runenwerkstatt | Als falsch katalogisierte oder zurückgehaltene Arbeit; Runenwirkung entsteht nicht allein durch Lesen. |
+| VI – Briefe an eine Tote | Kronhügel, versiegelter Nachlassschrank | Persönliche Briefe nur bei passendem Auftrag oder nach Freigabe durch die Nachlassverwaltung. |
+| VII – Der Name, den niemand sprach | Arkanum, Korrektur- und Fehlkatalog | Zwischen getilgten Einträgen; Hinweise auf Lücken bleiben Hinweise und liefern keinen verborgenen Namen automatisch. |
+| VIII – Das Schweigen der Zwölf | Kronhügel, Nebenarchiv für Glaubens- und Ratsakten | Aufbewahrt als umstrittene Abschrift; eine Lesung kann Diskussion auslösen, nicht zwingend eine Quest. |
+| IX – Die Nacht der zerbrochenen Siegel | Untergeschoss einer alten Verwahrstelle im Steinbezirk | Hinter einem unversehrten Siegelrest; das Buch beschreibt Überlieferung, nicht das Aktivieren eines Siegels. |
+| X – Die Anklage des Severin Veyr | Kronhügel, Prozessaktenkammer | Als Beweisstück oder Gegenabschrift; Zugriff nach Freigabe durch Archivarin, Gericht oder passende Akteneinsicht. |
+
+## Chronica Obscura
+
+| Band | Empfohlener Fundort | DM-Hinweis |
+|---|---|---|
+| I – Die Stadt unter der Stadt | Steinbezirk, zugemauerter Wartungsgang unter dem alten Kornspeicher | Der Fund kann aus einer Erkundung stammen oder als Abschrift in der Akademie auftauchen. Keine Pflicht, den Gang oder eine Quest zu bauen. |
+| II – Der Krieg der sieben Magier | Kronhügel, verschlossener Altbestand des Ratsarchivs | Eine Chronikabschrift liegt bei den Unterlagen zu den sieben Sitzen. Das „Mädchen aus einer anderen Zeit“ bleibt ein optionaler Aufhänger; keine automatische Quest oder kanonische Auflösung. |
+
+## Platzierung ohne feste Spawnpunkte
+
+Für jeden Eintrag sollte die Spielleitung im Spielstand erst dann einen konkreten Träger festlegen, wenn der Ort tatsächlich betreten oder der Bestand angefragt wird. So bleibt die Verteilung mit vorhandenen Speicherregeln kompatibel und Bücher können als Fund, Leihgabe oder Kauf auftauchen. Doppelte Exemplare sind zulässig, sofern das Spiel den Lesefortschritt am Buchinhalt statt an einer einzelnen Kopie festhält.
