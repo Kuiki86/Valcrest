@@ -221,3 +221,17 @@ test('seven elemental shield profiles use native element definitions, canonical 
  const frost=saved.profiles.find(x=>x.id==='pair:arkanschild:frostsplitter').tasks[1];
  A.equal(frost.proposal.spec.type,5);A.equal(frost.proposal.spec.tier,3);A.ok(frost.qualification.samples.every(x=>x.notes.includes('CHANGED_CAUSAL_GOAL')));
 });
+
+test('runic wall and imperative ward use existing load and recognition relations without granting new effects',()=>{
+ const rows=project().rows,saved=load(),N=require('../nexus2/model'),C=require('../nexus2/catalog'),{instantiate}=require('./nexus-profile-puzzle.cjs');
+ for(const [id,theme] of [['runenwall','runic-material-load-foundation'],['pair:002:018','imperative-ward-recognition']]){
+  const source=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);A.equal(p.theme,theme);
+  A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),source.tieredTasks.map(t=>[t.type,t.tier]));
+  A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.equal(p.drawAllowed,false);
+  for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);}
+ }
+ const spec=saved.profiles.find(x=>x.id==='runenwall').tasks[2].proposal.spec;
+ A.deepEqual(spec,{type:3,tier:2,aspects:['MEC15','MEC16','MEC10']});
+ for(const seed of seeds){const b=instantiate(spec,seed);A.equal(b.context,C.loadContext);A.equal(N.solve(b).minimum,1);A.ok(N.solve(b).solutions.every(x=>N.evaluate(b,x).ok));}
+ A.throws(()=>instantiate({type:3,tier:2,aspects:['VIT5','VIT6','VIT7']},0),/NEXUS_STABILIZER_REVIEW/);
+});

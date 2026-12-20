@@ -6,9 +6,11 @@
 const C=require('../nexus2/catalog'),N=require('../nexus2/model');
 const rows=new Map(C.aspects.map(a=>[a.id,a]));
 const distinct3=x=>Array.isArray(x)&&x.length===3&&new Set(x).size===3&&x.every(a=>rows.has(a));
-const stabilizerReviews=new Set(['ARC7>ARC8>ARC6','ELE3>ELE4>ELE5']);
+const stabilizerReviews=new Set(['ARC7>ARC8>ARC6','ELE3>ELE4>ELE5','MEC15>MEC16>MEC10']);
 // The second chain concerns current limiting under fixed voltage; neither a
 // dynamical feedback simulation nor thematic spell approval is implied.
+// The third is the already approved support-force/force-balance/acceleration
+// model. Zero resultant means no acceleration, not necessarily rest.
 const reviewKinds={3:'review-stabilizer-v1',7:'review-relation-cycle-v1',8:'review-joint-input-v1'};
 const shuffle=(values,seed)=>{
  const result=[...values];let x=seed>>>0;
