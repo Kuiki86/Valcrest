@@ -1,13 +1,13 @@
-Warning: truncated output (original token count: 119871)
+Warning: truncated output (original token count: 119855)
 Total output lines: 1655
 
 {
   "version": "0.1.0",
-  "status": "draft",
+  "status": "published",
   "catalog": {
     "titles": [
       {
-        "id": "book-draft-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
+        "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
         "name": "Der Mann, der den Himmel vermessen wollte",
         "pages": [
           {
@@ -70,7 +70,7 @@ Total output lines: 1655
         "secrets": []
       },
       {
-        "id": "book-draft-chronica-magorum.02-die-magierin-die-niemals-siegte",
+        "id": "book-chronica-magorum.02-die-magierin-die-niemals-siegte",
         "name": "Die Magierin, die niemals siegte",
         "pages": [
           {
@@ -141,7 +141,7 @@ Total output lines: 1655
         "secrets": []
       },
       {
-        "id": "book-draft-chronica-magorum.03-der-k-nig-aus-asche",
+        "id": "book-chronica-magorum.03-der-k-nig-aus-asche",
         "name": "Der König aus Asche",
         "pages": [
           {
@@ -204,7 +204,7 @@ Total output lines: 1655
         "secrets": []
       },
       {
-        "id": "book-draft-chronica-magorum.04-jenseits-der-bekannten-welt",
+        "id": "book-chronica-magorum.04-jenseits-der-bekannten-welt",
         "name": "Jenseits der bekannten Welt",
         "pages": [
           {
@@ -287,7 +287,7 @@ Total output lines: 1655
         "secrets": []
       },
       {
-        "id": "book-draft-chronica-magorum.05-der-dieb-des-donners",
+        "id": "book-chronica-magorum.05-der-dieb-des-donners",
         "name": "Der Dieb des Donners",
         "pages": [
           {
@@ -350,7 +350,7 @@ Total output lines: 1655
         "secrets": []
       },
       {
-        "id": "book-draft-chronica-magorum.06-der-garten-der-tausend-jahre",
+        "id": "book-chronica-magorum.06-der-garten-der-tausend-jahre",
         "name": "Der Garten der tausend Jahre",
         "pages": [
           {
@@ -363,7 +363,7 @@ Total output lines: 1655
           },
           {
             "id": "p03",
-            "text": "## I – Zwei Schwestern\n\nElaris und ihre jünger…69871 tokens truncated… keine einzige Notiz machte.\n\nNach dem Unterricht fragte er mich, ob man auf diese Weise einen Menschen aus der Geschichte entfernen könne.\n\nIch antwortete, dass dies niemals der Zweck meiner Forschung sein dürfe.\n\nEr lächelte.\n\nIch hätte ihn nach seinem Namen fragen sollen."
+            "text": "## I – Zwei Schwestern\n\nElaris und ihre jüngere Schwester Nymia wuchsen in ein…69855 tokens truncated…dem Unterricht fragte er mich, ob man auf diese Weise einen Menschen aus der Geschichte entfernen könne.\n\nIch antwortete, dass dies niemals der Zweck meiner Forschung sein dürfe.\n\nEr lächelte.\n\nIch hätte ihn nach seinem Namen fragen sollen."
           },
           {
             "id": "p06",
@@ -409,7 +409,7 @@ Total output lines: 1655
         "secrets": []
       },
       {
-        "id": "book-draft-liber-prohibitus.08-das-schweigen-der-zw-lf",
+        "id": "book-liber-prohibitus.08-das-schweigen-der-zw-lf",
         "name": "Das Schweigen der Zwölf",
         "pages": [
           {
@@ -472,7 +472,7 @@ Total output lines: 1655
         "secrets": []
       },
       {
-        "id": "book-draft-liber-prohibitus.09-die-nacht-der-zerbrochenen-siegel",
+        "id": "book-liber-prohibitus.09-die-nacht-der-zerbrochenen-siegel",
         "name": "Die Nacht der zerbrochenen Siegel",
         "pages": [
           {
@@ -539,7 +539,7 @@ Total output lines: 1655
         "secrets": []
       },
       {
-        "id": "book-draft-liber-prohibitus.10-die-anklage-des-severin-veyr",
+        "id": "book-liber-prohibitus.10-die-anklage-des-severin-veyr",
         "name": "Die Anklage des Severin Veyr",
         "pages": [
           {
@@ -618,8 +618,8 @@ Total output lines: 1655
         "secrets": []
       },
       {
-        "id": "book-draft-chronica-obscura.chronica-obscura-ii-der-krieg-der-sieben-magier",
-        "name": "Chronica Obscura",
+        "id": "book-chronica-obscura.chronica-obscura-ii-der-krieg-der-sieben-magier",
+        "name": "Chronica Obscura II – Der Krieg der sieben Magier",
         "pages": [
           {
             "id": "p01",
@@ -693,8 +693,8 @@ Total output lines: 1655
         "secrets": []
       },
       {
-        "id": "book-draft-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt",
-        "name": "Chronica Obscura",
+        "id": "book-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt",
+        "name": "Chronica Obscura I – Die Stadt unter der Stadt",
         "pages": [
           {
             "id": "p01",
