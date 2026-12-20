@@ -17,11 +17,11 @@ Eine Sonderausgabe wird später durch einen einzigen Datensatz konfiguriert: **T
 }
 ```
 
-`titleId` ist eine bestehende Titel-ID. `locationId` verweist auf einen Eintrag in `locations`; `rewards` nimmt registrierte Echos, Talente, Skills, Zauber, Rezepte, Forschungsaufgaben oder Hinweise an. Der genaue Belohnungsname wird auf eine vorhandene native ID abgebildet. Mehrere Belohnungen sind möglich.
+`titleId` ist eine bestehende Titel-ID. `locationId` verweist auf einen Eintrag in `locations`; reguläre Titel können zentral über `titlePlacements` gebunden werden; `rewards` nimmt registrierte Echos, Talente, Skills, Zauber, Rezepte, Forschungsaufgaben oder Hinweise an. Der genaue Belohnungsname wird auf eine vorhandene native ID abgebildet. Mehrere Belohnungen sind möglich.
 
 ## Verbotene Bibliothek
 
-Der Konfigurationsvorrat enthält `ark-forbidden-library` als wiederverwendbaren Fundortanker: Weltort `arkanum`, Teilort `verbotene-bibliothek`, Zugangsregel `ark:forbidden-library-access`. Damit können verbotene Titel und Sonderausgaben später dieser Bibliothek zugeordnet werden. Der Weltanker und die Zugangsschranke müssen noch an einen echten Arkanum-Ort und eine native Zugangsentscheidung gebunden werden; diese Vorlage setzt weder einen Spawn noch eine Freischaltung im Spiel.
+Der wiederverwendbare Anker `ark-forbidden-library` ist an den kanonischen Ort `ARK-054` gebunden. Das Ortsregister nennt ihn **Verbotener Bücherturm**; das Buchmodul führt ihn als **Verbotene Bibliothek des Arkanums**. Die vorhandene geheime Ortsentdeckung steuert die Sichtbarkeit. Alle zehn Titel des *Liber Prohibitus* referenzieren denselben Anker. Die Laufzeitprojektion löst sowohl normale Buchexemplare als auch spätere Sonderausgaben auf diesen Ort auf. Die Registry-Geografie von ARK-054 ist weiterhin ausstehend, daher bedeutet die Integration eine gültige Ortsbindung und keine neu gesetzte Weltplatzierung.
 
 ## Verhalten und Grenzen
 
