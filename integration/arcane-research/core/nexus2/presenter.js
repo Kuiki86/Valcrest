@@ -87,7 +87,7 @@ function installNativeView(v){
  nativeView=n;p=n.board;a={...n.answer};
  if(!samePuzzle){clearDrag();pointers.clear();gesture=null;bounds=null;view=null;selected=Object.keys(p.slots)[0];}
  put('n2-profile',`Prüfung ${n.index+1}/${n.count} · ${C.types[p.type]} · Stufe ${p.tier}`);
- put('n2-goal',rules[p.type]+(p.context===C.loadContext?' Lastmodell: Gewichtskraft und Stützkraft am selben Körper; die resultierende Kraft bestimmt seine Driftänderung. Bei Null bleibt die Drift konstant.':p.context===C.dynamicsContext?' Lehrschienenmodell: Kräftebilanz bei gegebener Masse, gerichtete Drift, Wechselwirkung an zwei Körpern.':'') );const scroll=samePuzzle?rack.scrollTop:0;palette();rack.scrollTop=scroll;updateRackNav();draw();relations();
+ put('n2-goal',rules[p.type]+(p.context===C.electricaContext?' Lehrmodell: Quell- und Prüfladung unterscheiden; gespeicherte Ladung und RC-Entladung gelten unter den angezeigten Randbedingungen.':p.context===C.loadContext?' Lastmodell: Gewichtskraft und Stützkraft am selben Körper; die resultierende Kraft bestimmt seine Driftänderung. Bei Null bleibt die Drift konstant.':p.context===C.dynamicsContext?' Lehrschienenmodell: Kräftebilanz bei gegebener Masse, gerichtete Drift, Wechselwirkung an zwei Körpern.':'') );const scroll=samePuzzle?rack.scrollTop:0;palette();rack.scrollTop=scroll;updateRackNav();draw();relations();
 }
 function nativeEdit(change){
  try{const r=native.place(change);if(r.view)installNativeView(r.view);

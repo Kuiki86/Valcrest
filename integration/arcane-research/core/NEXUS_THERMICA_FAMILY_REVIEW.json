@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "NATIVE_QUALIFIED_OWNER_PROFILE_APPROVAL_PENDING",
+  "status": "OWNER_APPROVED_DRAFT_ONLY_CURRENT_CI_REQUIRED",
   "newAspects": [],
   "newRelations": [],
   "profiles": [
@@ -48,9 +48,9 @@
     23
   ],
   "placementScenarioCount": 24,
-  "approval": "PENDING_PROFILE_OWNER_APPROVAL_ONLY",
+  "approval": "EXPLICIT_OWNER_APPROVAL_DRAFT_ONLY_2026-12-20",
   "releaseGate": "NO_RUNTIME_ACTIVATION_BEFORE_NATIVE_GRANT_QUALIFICATION",
-  "classicRoute": "Existing FUSION, canFuse, mgAcademy, fusChance.ok, FUSPRICE and material list; guaranteed after successful research; native corruption writer reused. Existing ordinary chance route unchanged pending owner decision.",
+  "classicRoute": "Existing FUSION, canFuse, mgAcademy, fusChance.ok, FUSPRICE and material list; guaranteed after successful research; native corruption writer reused. Owner explicitly requires a matching Nexus development order for all classical fusions; no random shortcut.",
   "nativeEvidence": {
     "commit": "ee1b4c2fee4466215f8c188f0fdb5fe27562c821",
     "workflowRun": 50554166870,

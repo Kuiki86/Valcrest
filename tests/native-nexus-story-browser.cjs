@@ -87,6 +87,15 @@ async function run(){
    await page.waitForFunction(id=>S.discovery?.records?.some(r=>r.id===id&&r.stage==='candidate'),reserved);
    A.equal((await order(page)).stage,'discovery');A.equal(await page.evaluate(()=>S.discovery.records.length),1);
    console.log('PASS real voluntary Nexus-Liber discovery identity: '+engine.name());
+   // The former direct fuse action cannot bypass the actual active Nexus order,
+   // even with all normal requirements and materials met.
+   const blocked=await page.evaluate(()=>{
+    closeModal();const id='dampfstoss',pair=FUSION[id],cores=pair.map(el=>Object.keys(CORES).find(k=>CORES[k].el===el&&!CORES[k].fus));
+    H().cores=cores;H().coreXp=Object.fromEntries(cores.map(k=>[k,10]));H().level=4;ACAD();const q=spellcraftNexusClassicQuote(id);H().cu=q.copper;Object.assign(H().mats,q.materials);
+    H().pend.core=1;const eligible=spellcraftNexusClassicQuote(id).canComplete,before=JSON.stringify(H());
+    const b=document.createElement('button');b.dataset.a='fuse';b.dataset.v=id;document.body.appendChild(b);b.click();b.dataset.a='learnCore';b.click();b.remove();
+    return {eligible,unchanged:JSON.stringify(H())===before,granted:H().cores.includes(id)};
+   });A.deepEqual(blocked,{eligible:true,unchanged:true,granted:false});
    await ctx.close();
   }finally{await b.close()}
  }

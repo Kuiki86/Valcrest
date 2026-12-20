@@ -46,6 +46,9 @@ function assess(spec,oldType,oldTier){const key=hash([spec,oldType,oldTier]);if(
  specCache.set(key,result);return result;
 }
 function priorProposal(row,position){
+ // The prior Electrica gap was precisely the absent storage/discharge
+ // relations approved on 20 Dec. Requalify that family, not unrelated rows.
+ if(matched(row)?.id==='electrica-field-discharge')return null;
  const avoid=byReplacement.get(row.id+':'+position),task=byPrior.get(row.id)?.tasks.find(t=>t.position===position);
  if(avoid?.proposal)return {...avoid.proposal,source:'PREVIOUS_REPLACEMENT_REVIEW'};
  if(avoid?.status==='BLOCKED_NO_CANONICAL_MECHANISM_OR_RELATION')return {gap:avoid.reviewNeed,source:'PREVIOUS_EXPLICIT_GAP'};

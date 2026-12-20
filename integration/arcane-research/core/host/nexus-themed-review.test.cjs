@@ -34,5 +34,5 @@ test('rejects unknown / conflicting spec fields and disallows forged result or b
  A.throws(()=>gen({...valid,type:'0'}),/NEXUS_REVIEW_SPEC/);
  A.throws(()=>gen(null),/NEXUS_REVIEW_SPEC/);
  A.equal(check(valid,{'invalid-coordinate':'ELE5'}).valid,false);
- A.equal(C.legacyAspects.length,64);A.equal(C.aspects.length,72);
+ A.equal(C.legacyAspects.length,64);A.equal(C.aspects.length,75);
 });

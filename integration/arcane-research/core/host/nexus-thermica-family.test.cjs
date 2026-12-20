@@ -6,7 +6,7 @@ test('two actual thermal profiles retain approved task counts and tiers, using o
  let count=0;
  for(const entry of review.profiles){
   const row=project().rows.find(r=>r.id===entry.id),p=inspect(row);
-  A.equal(row.kind,entry.kind);A.equal(p.approvedPoolMember,false);A.ok(p.allTasksQualified,entry.id);
+  A.equal(row.kind,entry.kind);A.equal(p.approvedPoolMember,true);A.ok(p.allTasksQualified,entry.id);
   A.equal(p.taskCount,entry.taskCount);A.deepEqual(p.lessons,entry.lessonIds);
   A.deepEqual(p.tasks.map(t=>t.tier),entry.tiers);
   for(const [i,t] of p.tasks.entries()){

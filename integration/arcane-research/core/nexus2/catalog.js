@@ -60,13 +60,31 @@ const loadAddedRelations=[
  ['MEC16','MEC10','Die Summe aller Kräfte bestimmt bei konstanter Masse die Driftänderung; bei Null bleibt die Geschwindigkeit konstant, nicht zwingend der Ort.',1]
 ].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:loadContext}));
 const loadRelations=[...loadAddedRelations,...dynamicsRelations.filter(e=>e.from==='MEC1'&&e.to==='MEC11'||e.from==='MEC10'&&e.to==='MEC9').map(e=>({...e,context:loadContext}))];
+// Owner approved field, capacitor and RC discharge as an isolated Electrica
+// teaching context. Old boards retain precisely their former aspect domains.
+const electricaContext='electrica-field-discharge-v1';
+const electricaNames=['Feldmarke','Fasssiegel','Abklingmaß'];
+const electricaAspects=electricaNames.map((name,i)=>({id:'ELE'+(9+i),discipline:'ELE',name,status:'approved-contextual'}));
+groups.ELE.push(...electricaNames);
+const electricaRelations=[
+ ['ELE1','ELE9','Bei gleicher Entfernung erzeugt die Quellladung das elektrische Feld; Vorzeichen bestimmt seine Richtung.',1],
+ ['ELE9','MEC3','Die Kraft F = qE auf eine gegebene Prüfladung folgt aus dem Feld; nicht die resultierende Kraft aller Einflüsse.',1],
+ ['ELE10','ELE1','Bei gegebenem Sphärendruck U ist die gespeicherte Ladung Q = C·U proportional zur Kapazität.'],
+ ['ELE3','ELE1','Bei gegebener Kapazität bestimmt die Spannung die gespeicherte Ladung Q = C·U.',1],
+ ['ELE10','ELE11','Bei gegebener Inhibition R bestimmt die Kapazität das Abklingmaß τ = R·C.'],
+ ['ELE4','ELE11','Bei gegebener Kapazität C bestimmt der Widerstand das Abklingmaß τ = R·C.'],
+ ['ELE11','ELE3','Bei gleicher Anfangsspannung und verstrichener Zeit im idealen RC-Entladekreis bleibt gemäß U(t) = U₀·exp(−t/τ) umso mehr Spannung, je größer τ ist.',1],
+ ['ELE3','ELE2','Bei gegebenem Widerstand im geschlossenen ohmschen Pfad bestimmt die Spannung den Strom I = U/R.',1],
+ ['ELE2','ELE1','Der vorzeichenbehaftete Strom über eine Zeitspanne bestimmt die Ladungsänderung; bei Entladung sinkt die gespeicherte Ladung.',1]
+].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:electricaContext}));
 const dynamicsCatalogue=[...legacyAspects,...dynamicsAspects];
-const aspects=[...dynamicsCatalogue,...loadAspects],relations=[...legacyRelations,...dynamicsRelations,...loadAddedRelations];
-const contexts=Object.freeze([dynamicsContext,loadContext]);
-const contextFor=ids=>ids.some(id=>loadAspects.some(a=>a.id===id))?loadContext:ids.some(id=>dynamicsAspects.some(a=>a.id===id))?dynamicsContext:undefined;
-const relationsFor=context=>context===loadContext?loadRelations:context===dynamicsContext?dynamicsRelations:context===undefined?legacyRelations:[];
-const aspectsFor=context=>context===loadContext?aspects:context===dynamicsContext?dynamicsCatalogue:context===undefined?legacyAspects:[];
+const loadCatalogue=[...dynamicsCatalogue,...loadAspects],electricaCatalogue=[...legacyAspects,...electricaAspects];
+const aspects=[...loadCatalogue,...electricaAspects],relations=[...legacyRelations,...dynamicsRelations,...loadAddedRelations,...electricaRelations];
+const contexts=Object.freeze([dynamicsContext,loadContext,electricaContext]);
+const contextFor=ids=>ids.some(id=>electricaAspects.some(a=>a.id===id))?electricaContext:ids.some(id=>loadAspects.some(a=>a.id===id))?loadContext:ids.some(id=>dynamicsAspects.some(a=>a.id===id))?dynamicsContext:undefined;
+const relationsFor=context=>context===electricaContext?electricaRelations:context===loadContext?loadRelations:context===dynamicsContext?dynamicsRelations:context===undefined?legacyRelations:[];
+const aspectsFor=context=>context===electricaContext?electricaCatalogue:context===loadContext?loadCatalogue:context===dynamicsContext?dynamicsCatalogue:context===undefined?legacyAspects:[];
 const fieldTypes={source:'Ursiegel',target:'Zielsiegel',free:'Leertafel',blocked:'Versiegelter Stein',fixed:'Gebundene Tafel',filter:'Fachschleuse',bridge:'Wegetafel',anchor:'Stabilitätsanker',fault:'Fehltafel',junction:'Knotensiegel'};
 const types=['Wissenspfad','Wissensnetz','Aspektvervollständigung','Stabilisierung','Aspektbudget','Fehlerdiagnose','Kausalkette','Kreislauf','Runenkonstruktion','Meisterkonstruktion'];
-const api={groups,disciplines,aspects,relations,legacyAspects,legacyRelations,dynamicsContext,loadContext,contexts,contextFor,relationsFor,aspectsFor,fieldTypes,types};if(typeof module==='object')module.exports=api;else root.NexusCatalog=api;
+const api={groups,disciplines,aspects,relations,legacyAspects,legacyRelations,dynamicsContext,loadContext,electricaContext,contexts,contextFor,relationsFor,aspectsFor,fieldTypes,types};if(typeof module==='object')module.exports=api;else root.NexusCatalog=api;
 })(globalThis);

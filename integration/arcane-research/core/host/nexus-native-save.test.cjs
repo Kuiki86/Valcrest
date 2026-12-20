@@ -8,7 +8,7 @@ const Model=require('../nexus2/model'),Approved=require('./nexus-approved-catalo
 function setup({roll=50,random=()=>0,known=[]}={}){
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
  globalThis.ValcrestSpellcraftNativePrimitives=require(path.join(root,'data/spellcraft-native-primitives.js'));
- const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeNexusPorts','saveOriginal:save','flush','loadSave','SUBJ','coreXP','ACAD','FUSION','CORES','FORB','FUSPRICE'],{storage});
+ const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeNexusPorts','saveOriginal:save','flush','loadSave','SUBJ','coreXP','ACAD','FUSION','CORES','FORB','FUSPRICE','spellcraftCompleteClassicResearch'],{storage});
  g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;g.U().screen='game';g.U().view='story';
  const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
  s.hero.cores=[...known];s.hero.coreXp={};s.spells=[];Object.assign(s.hero.mats,{staub:30,ess_bindung:10,tinte:10,arkankristall:10});
@@ -114,5 +114,16 @@ test('all ten classical fusion quotes derive from native registry: exact costs, 
   for(const k of Object.keys(q.materials))A.equal(draft.hero.mats[k],0);
   A.equal(draft.hero.korr,q.forbidden?27:24);A.equal(draft.log.length,before.log.length+(q.forbidden?1:0));
   A.deepEqual(s,before);A.throws(()=>iso.nexusLearnClassicCore(id),/NEXUS_NATIVE_CLASSIC_REQUIREMENTS/);
+ }
+});
+
+test('all classical legacy completion attempts without a matching Nexus order leave native inventory and save unchanged',async()=>{
+ const initial=setup();
+ for(const id of Object.keys(initial.g.FUSION)){
+  const {s,g}=setup(),[a,b]=g.FUSION[id],cores=[a,b].map(el=>Object.keys(g.CORES).find(k=>g.CORES[k].el===el&&!g.CORES[k].fus));
+  s.hero.cores=cores;s.hero.coreXp=Object.fromEntries(cores.map(k=>[k,10]));s.hero.level=4;g.ACAD();
+  const q=g.spellcraftNativeNexusPorts().game.nexusClassicQuote(id);s.hero.cu=q.copper;Object.assign(s.hero.mats,q.materials);
+  A.equal(g.spellcraftNativeNexusPorts().game.nexusClassicQuote(id).canComplete,true);
+  const before=structuredClone(s);await g.spellcraftCompleteClassicResearch(id);A.deepEqual(s,before,id);
  }
 });

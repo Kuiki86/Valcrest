@@ -21,10 +21,10 @@ const dynamicsUI=Object.freeze({
   "presenter.js": "45f1de8347071b515a4280a68eb3eba1dafc11e02726ce00d7b2efe2d6b1a280"
 });
 const dynamicsNexus=Object.freeze({
-  "nexus2/catalog.js": "da0c5fba7e2b2edf6eaa5847a0a41b2dec580e50e62c9b3edded25ea5c86324c",
+  "nexus2/catalog.js": "89d6cad44d8b2f5003f7977b918843f7bdecac0cbc7baa2c4bcfe52d05703f36",
   "nexus2/model.js": "173e3df22ec9e87231c5f33a0630935c2897a63bd073e3acff6ae91ff2a42367",
-  "nexus2/assets.js": "6a12e4e7e2b5259b2cdacbf8ab2db7aa3c89167295b76de1034cf2cebd08b3ce",
-  "nexus2/presenter.js": "60134088198fc68f3251f0928b48b26d775028b5bd19fdceb3d8d74211302cdf"
+  "nexus2/assets.js": "665edb4a6d5b4822627fb62cf65fd9b570aee31c7cabd7c7785e92601916a6ca",
+  "nexus2/presenter.js": "9e929e0e94d405f2e5b8f08176a3b775dafd051a385732bb8581c4cfec9366e9"
 });
 const dynamicsHtml='b717aa5f088967e8d63405a8ad09a1b60c57572de318ac053a4a5c5dfd018be0';
 function scriptsOf(html){

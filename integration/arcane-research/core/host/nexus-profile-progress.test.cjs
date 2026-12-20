@@ -50,3 +50,16 @@ test('airflow derives investigation from original wind-damage mechanics; other p
  A.equal(familySignature(get('dampfstoss'))[0],'thermal-phase-cycle');
  A.equal(familySignature(get('kraftstoss'))[0],'mechanica-dynamics');
 });
+
+test('approved Electrica context retains exactly nine conditional links, old contexts unchanged, and both lightning candidates remain isolated',()=>{
+ const C=require('../nexus2/catalog'),N=require('../nexus2/model'),ctx=C.electricaContext,saved=load();
+ A.deepEqual(C.aspectsFor(ctx).slice(64).map(a=>[a.id,a.name]),[['ELE9','Feldmarke'],['ELE10','Fasssiegel'],['ELE11','Abklingmaß']]);
+ A.equal(C.aspectsFor(C.loadContext).length,72);A.equal(C.aspectsFor(C.dynamicsContext).length,69);
+ const links=[['ELE1','ELE9',true],['ELE9','MEC3',true],['ELE10','ELE1',false],['ELE3','ELE1',true],['ELE10','ELE11',false],['ELE4','ELE11',false],['ELE11','ELE3',true],['ELE3','ELE2',true],['ELE2','ELE1',true]];
+ A.equal(C.relationsFor(ctx).length,9);
+ for(const [a,b,causal] of links){A.equal(N.link(a,b,false,ctx),true);A.equal(N.link(a,b,true,ctx),causal);if([a,b].some(x=>['ELE9','ELE10','ELE11'].includes(x)))A.equal(N.link(a,b,false),false);}
+ for(const [id,count,tiers] of [['funkenkugel',3,[1,2,2]],['hexblitz',4,[2,3,3,3]]]){
+  const row=saved.profiles.find(r=>r.id===id);A.ok(row.allTasksQualified);A.equal(row.approvedPoolMember,false);A.equal(row.taskCount,count);A.deepEqual(row.tasks.map(t=>t.tier),tiers);
+  for(const t of row.tasks)for(const seed of seeds){const b=require('./nexus-profile-puzzle.cjs').instantiate(t.proposal.spec,seed);A.equal(b.context,ctx);A.ok(N.solve(b).solutions.length);}
+ }
+});

@@ -2,8 +2,8 @@
 const test=require('node:test'),A=require('node:assert/strict');
 const M=require('../nexus2/model'),{profiles,puzzle}=require('./nexus-approved-catalog.cjs');
 const wrong=(p,a)=>Object.entries(a).reduce((n,[k,v])=>n+p.slots[k].allowed.filter(x=>x!==v&&M.evaluate(p,{...a,[k]:x}).valid&&!M.evaluate(p,{...a,[k]:x}).ok).length,0);
-test('only nine individually approved and native-qualified draft profiles; all remaining review rows blocked',()=>{
- A.deepEqual(profiles.map(x=>x.id),['funke','frostsplitter','kraftstoss','kraftzug','umlenkfeld','implosion','005','schwebefeld','schwerefeld']);A.deepEqual(profiles[1].lessons,['THE-001','THE-002','THE-010']);A.equal(profiles[1].specs.length,3);A.deepEqual(profiles[0].lessons,['THE-001','THE-010']);A.equal(profiles[0].specs.length,3);
+test('only eleven individually approved and native-qualified draft profiles; all remaining review rows blocked',()=>{
+ A.deepEqual(profiles.map(x=>x.id),['funke','frostsplitter','kraftstoss','kraftzug','umlenkfeld','implosion','005','schwebefeld','schwerefeld','feuerball','dampfstoss']);A.deepEqual(profiles[1].lessons,['THE-001','THE-002','THE-010']);A.equal(profiles[1].specs.length,3);A.deepEqual(profiles[0].lessons,['THE-001','THE-010']);A.equal(profiles[0].specs.length,3);
  A.throws(()=>puzzle('005','funke-20261219-v1',0,0),/NEXUS_APPROVED_PROFILE/);
  A.throws(()=>puzzle('006','mechanica-20261219-v1',0,0),/NEXUS_APPROVED_PROFILE/);
  A.throws(()=>puzzle('funke','wrong',0,0),/NEXUS_APPROVED_PROFILE/);

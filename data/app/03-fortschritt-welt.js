@@ -104,6 +104,21 @@ async function spellcraftCompleteKraftResearch(){
   const result=host.development(spellcraftNexusRequest(view));if(result.order?.reason==='developed'){toast('Mutter Wispel bestätigt deine Forschung: '+CORES[order.target.id].n);render();}
  }catch(e){toast('Forschungsabschluss derzeit nicht möglich. Dein Auftrag bleibt gespeichert.');}
 }
+// Owner requires a matching completed Nexus order for every classical fusion.
+// Both original fusion locations are still supported; no independent chance.
+async function spellcraftCompleteClassicResearch(id){
+ const order=spellcraftNexusOrder();
+ if(order?.stage!=='development'||order.target?.id!==id){toast('Ein passender Nexus-Entwicklungsauftrag ist erforderlich. Besuche die Zauberwerkstatt im Arkanum.');return;}
+ if(!spellcraftNexusClassicQuote(id)?.canComplete){toast('Die ursprünglichen Fusionsvoraussetzungen oder Materialien fehlen.');return;}
+ const owner=S,slot=U.slot;
+ try{
+  const host=await spellcraftNexusHost();
+  if(S!==owner||U.slot!==slot||spellcraftNexusOrder()?.id!==order.id||!spellcraftNexusClassicQuote(id)?.canComplete)return;
+  const view=host.read(false);
+  if(!view.canComplete||view.completionAt!=='classic'||view.order?.target!==id){toast('Schließe zuerst die erforderlichen Forschungslehren ab.');return;}
+  const result=host.development(spellcraftNexusRequest(view));if(result.order?.reason==='developed'){toast('Fusionskern durch Forschung gewoben: '+CORES[id].n);render();}
+ }catch(e){toast('Forschungsabschluss derzeit nicht möglich. Dein Auftrag bleibt gespeichert.');}
+}
 let spellcraftNexusOpening=false;
 async function spellcraftOpenNexus(){
  if(spellcraftNexusOpening||!spellcraftNexusHere()||$('#modal').classList.contains('on'))return;

@@ -31,7 +31,16 @@ const loadSpecs=Object.freeze({
  '1:3':{chain:['MEC1','MEC14','MEC16','MEC10'],branch:'MEC11'},
  '5:3':{chain:['MEC2','MEC14','MEC16','MEC10','MEC9']}
 });
-const rules=[motion,airflow,
+const electricalSpecs=Object.freeze({
+ '0:2':{chain:['ELE10','ELE11','ELE3','ELE2']},
+ '2:1':{chain:['ELE10','ELE11','ELE3']},
+ '2:3':{chain:['ELE10','ELE11','ELE3']},
+ '6:2':{chain:['ELE11','ELE3','ELE2']},
+ '6:3':{chain:['ELE1','ELE9','MEC3']},
+ '1:3':{chain:['ELE10','ELE1','ELE9','MEC3'],branch:'ELE11'}
+});
+const electrical={id:'electrica-field-discharge',matches:r=>r.kind==='core'&&r.mechanics.some(m=>m.definition?.k==='dmg'&&m.definition.el==='blitz'&&m.definition.sc==='Hextech'),discipline:'ELE',anchor:'ELE9',lessons:['ELE-001','ELE-010','ELE-011'],goal:'Quellladung, Feldkraft auf eine Prüfladung, Kapazität und RC-Abklingen im idealisierten Lehrmodell unterscheiden.',limit:'Keine Annahme eines Leiters, Kondensators oder Magnetfelds im Kampfzauber; keine zusätzlichen Kampfwerte oder Statuseffekte.'};
+const rules=[motion,airflow,electrical,
  {id:'thermal-heat',matches:r=>r.mechanics.some(m=>m.family.startsWith('legacy:dmg:Hervorrufung:feuer:'))&&r.kind==='core',discipline:'THE',anchor:'THE1',lessons:['THE-001','THE-008'],goal:'Feuer, Wärmeübertragung, Temperatur und mögliche Zustandsänderung unterscheiden.',limit:'Thermica-Grundlagen; keine zusätzliche Brand-, Schmelz- oder Explosionswirkung.'},
  {id:'thermal-phase-cycle',matches:r=>r.kind==='classic'&&r.roles.includes('feuer')&&r.roles.includes('frost')&&r.mechanics.some(m=>m.definition?.cond==='blinded'),discipline:'THE',anchor:'THE7',lessons:['THE-009','THE-010','THE-002'],goal:'Verdampfung und Kondensation als Zustandswechsel und Stoffkreislauf verstehen.',limit:'Thermisches Grundlagenmodell; weder Druck- noch Blindheitswert aus dem Nexus ableiten.'},
  {id:'mechanics-force',matches:r=>r.kind==='core'&&r.mechanics.some(m=>m.definition?.kraft&&(m.definition.push||m.definition.pull)),discipline:'MEC',anchor:'MEC3',lessons:['MEC-002','MEC-004','MEC-009'],goal:'Kraft, Hebelarm und Arbeit als mechanische Grundlagen einer Kraftübertragung unterscheiden.',limit:'Keine Impuls-, Bewegungsdistanz- oder Stoßschadensregel; Impuls und Rückstoß benötigen eigene belegte Aspekte.'},
@@ -45,8 +54,8 @@ function proposals(row,task,position){
  // Phase-change branches are the two distinct possible thermal outcomes,
  // not an invented path from vapor back to combustion.
  if(rule.id==='thermal-phase-cycle'&&type===1&&task.tier===3)return [{position,spec:{type,tier:3,chain:['THE2','THE5','THE6','THE7'],branch:'THE3'},lessonIds,learningGoal:rule.goal+' Wärmeübertragung kann je nach Randbedingungen Temperatur oder Aggregatzustand ändern.',limitation:rule.limit,scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:'+rule.id}];
- if(rule===motion||rule===airflow||rule.id==='mechanics-load'){
-  const shapes=rule===motion||rule===airflow?motionSpecs:loadSpecs;
+ if(rule===motion||rule===airflow||rule===electrical||rule.id==='mechanics-load'){
+  const shapes=rule===electrical?electricalSpecs:rule===motion||rule===airflow?motionSpecs:loadSpecs;
   let shape=shapes[type+':'+task.tier];
   // The actual heavy effect examines the local field first; the levitation
   // effect examines the external supporting force first.

@@ -4,7 +4,7 @@ const C=require('../nexus2/catalog'),N=require('../nexus2/model'),{instantiate}=
 const {project}=require('./nexus-profile-index.cjs'),{inspect,seeds,exercise}=require('./nexus-profile-progress.cjs');
 test('approved Newton catalogue: five stable IDs, eight labelled conditional edges, no automatic causal or generic relation',()=>{
  const context=C.dynamicsContext,expected=[['MEC1','MEC11',false],['MEC3','MEC10',true],['MEC11','MEC10',false],['MEC10','MEC9',true],['MEC1','MEC12',false],['MEC9','MEC12',false],['MEC3','MEC12',true],['MEC3','MEC13',false]];
- A.equal(C.legacyAspects.length,64);A.equal(C.aspects.length,72);
+ A.equal(C.legacyAspects.length,64);A.equal(C.aspects.length,75);
  A.deepEqual(C.aspectsFor(context).slice(64).map(a=>[a.id,a.name]),[['MEC9','Drift'],['MEC10','Driftänderung'],['MEC11','Trägheit'],['MEC12','Schwungsiegel'],['MEC13','Gegenkraft']]);
  A.deepEqual(C.relationsFor(context).map(x=>[x.from,x.to,x.causal]),expected);
  for(const [a,b,causal] of expected){A.equal(N.link(a,b,false,context),true);A.equal(N.link(a,b,true,context),causal);A.equal(N.link(a,b),false);A.equal(N.link(b,a,false,context),false);}
@@ -30,7 +30,7 @@ test('all five real mechanism profiles retain task count, tier, original lesson 
 
 test('approved vertical load context: three distinct terms, five new scoped edges, two prior approved edges',()=>{
  const ctx=C.loadContext,added=[['MEC1','MEC14',false],['MEC2','MEC14',true],['MEC14','MEC16',false],['MEC15','MEC16',false],['MEC16','MEC10',true]],reused=[['MEC1','MEC11',false],['MEC10','MEC9',true]];
- A.deepEqual(C.aspects.slice(69).map(a=>[a.id,a.name]),[['MEC14','Gewichtssiegel'],['MEC15','Stützkraft'],['MEC16','Kraftbilanz']]);
+ A.deepEqual(C.aspectsFor(C.loadContext).slice(69).map(a=>[a.id,a.name]),[['MEC14','Gewichtssiegel'],['MEC15','Stützkraft'],['MEC16','Kraftbilanz']]);
  A.deepEqual(C.relationsFor(ctx).map(e=>[e.from,e.to,e.causal]),[...added,...reused]);
  A.equal(C.aspectsFor(C.dynamicsContext).length,69);
  for(const [a,b,causal] of added){A.equal(N.link(a,b,false,ctx),true);A.equal(N.link(a,b,true,ctx),causal);A.equal(N.link(a,b,false),false);A.equal(N.link(a,b,false,C.dynamicsContext),false);A.equal(N.link(b,a,false,ctx),false);}
