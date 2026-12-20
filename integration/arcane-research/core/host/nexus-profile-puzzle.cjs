@@ -9,11 +9,13 @@ function instantiate(spec,seed){
  // Preserve the established tier II/III path/fault difficulty. Select additional
  // wrong options only from the actual discipline of the correct slot aspect.
  // This is the original Funke/Frostsplitter rule, generalized without new edges.
- if(spec.tier===2&&[0,5].includes(spec.type)||spec.tier===3&&([0,1,5].includes(spec.type))){
+ // Tier V review uses the same legal distractor floor; runtime tier V stays
+ // locked, and already approved tiers retain their previous boards.
+ if(spec.tier===2&&[0,5].includes(spec.type)||spec.tier===3&&([0,1,5].includes(spec.type))||spec.tier===5&&[2,5].includes(spec.type)){
   const base=Model.solve(board),answer=base.solutions[0];
   for(const [key,slot] of Object.entries(board.slots)){
    const domain=byId.get(answer[key])?.discipline;
-   const eligible=C.aspectsFor(board.context).filter(a=>a.discipline===domain&&!slot.allowed.includes(a.id)&&!spec.chain.includes(a.id));
+   const eligible=C.aspectsFor(board.context).filter(a=>a.discipline===domain&&!slot.allowed.includes(a.id)&&(spec.tier===5||!spec.chain.includes(a.id)));
    for(const a of eligible){
     if(slot.allowed.length>=4)break;
     slot.allowed.push(a.id);

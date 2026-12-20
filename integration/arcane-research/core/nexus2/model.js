@@ -102,7 +102,7 @@ function neighborPairs(p){let pairs=Object.isFrozen(p)?neighborCache.get(p):null
  // Tier IV may contain two disjoint, independently verified study networks.
  // No cross-network edges exist, even if adjacent aspects would otherwise link.
  function componentBoards(p){
-  if(!p.advanced||p.tier!==4||!Array.isArray(p.components)||p.components.length!==2)throw Error('NEXUS_COMPONENTS');
+   if(!p.advanced||![4,5].includes(p.tier)||!Array.isArray(p.components)||p.components.length!==2)throw Error('NEXUS_COMPONENTS');
   const all=[...Object.keys(p.fixed),...Object.keys(p.slots)],seen=new Set(),sources=[],targets=[];
   const parts=p.components.map(c=>{
    if(!Array.isArray(c.cells)||!Array.isArray(c.sources)||c.sources.length!==1||!Array.isArray(c.targets)||!c.targets.length||c.context!==undefined&&!C.contexts.includes(c.context))throw Error('NEXUS_COMPONENTS');

@@ -259,7 +259,7 @@ test('tier IV independent networks require five paid tiles and both routes at ev
   A.deepEqual(P.plan(p,state,m,{kind:'reset'}).materials,m);
   A.equal(assess(spec,type,4).status,'MODEL_AND_PLANNER_PASS');
  }
- A.throws(()=>instantiate({type:0,tier:5,networks},0),/NEXUS_REVIEW_FIELDS/);
+ A.throws(()=>instantiate({type:0,tier:5,networks},0),/NEXUS_COMPOSITE_CHAIN/);
  A.throws(()=>instantiate({type:0,tier:4,networks:[networks[0],{chain:['MEC15','MEC10','MEC16','MEC9']}]},0),/NEXUS_COMPOSITE_RELATION/);
  const saved=load();A.equal(Approved.maxPlayableTier,4);A.equal(saved.counts.tierVLocked,74);
  A.ok(saved.counts.tierIVQualified>=15);A.ok(saved.profiles.filter(p=>p.tierVLocked).every(p=>!p.approvedPoolMember&&!p.drawAllowed));

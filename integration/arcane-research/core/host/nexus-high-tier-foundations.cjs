@@ -95,4 +95,55 @@ function tierIVFoundation(row,task,position){
  const a=channels[r.a],b=channels[r.b],chains=(type===1||type===9)?[a.long,b.short]:[b.long,a.short];
  return {position,spec:{type,tier:4,networks:chains.map(chain=>({chain:[...chain]}))},lessonIds:r.lessons.filter(id=>available.has(id)),learningGoal:r.goal,limitation:r.limit,scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:high-tier-'+key};
 }
-module.exports=Object.freeze({firstFoundation,tierIVFoundation,select});
+// Review-only tier V investigations. Use larger proven paths on the same
+// two-network adapter; no new relation and no change to maxPlayableTier.
+const vLong=Object.freeze({
+ material:['MAT2','MAT3','MAT4','MAT5','MAT6','MAT7'],
+ material2:['MAT1','MAT2','MAT3','MAT4','MAT5','MAT6'],
+ fire:['THE1','THE2','THE3','THE5','THE6','THE7'],
+ frost:['THE2','THE3','THE4','THE5','THE6','THE7'],
+ shadow:['OPT3','OPT4','OPT5','OPT6','OPT7','OPT8'],
+ light:['OPT1','OPT2','OPT3','OPT4','OPT5','OPT6'],
+ damage:['ARC12','ARC16','ARC17','ARC18','ARC19','ARC20'],
+ wave:['ARC1','ARC2','ARC3','ARC4','ARC5','ARC6']
+});
+const vShort=Object.freeze({
+ ...Object.fromEntries(Object.entries(records).filter(([,r])=>r.path).map(([id,r])=>[id,r.path])),
+ damage:vLong.damage.slice(1),wave:vLong.wave.slice(0,5),
+ ward:['ARC4','ARC5','ARC6','ARC10','ARC9'],dispel:vLong.wave.slice(1)
+});
+function tierVFoundation(row,task,position){
+ if(task.tier!==5)return null;
+ const theme=select(row),r=records[theme],available=new Set([...row.directLessons,...row.proposedLessons].map(l=>l.id));
+ if(!r)return null;
+ const type=C.types.indexOf(task.type),lessonIds=r.lessons.filter(id=>available.has(id));if(!lessonIds.length)return null;
+ const native=row.mechanics;
+ const construct=native.find(m=>m.family==='constructs'),illusion=native.some(m=>m.family==='illusion'&&row.kind==='core');
+ const armor=native.some(m=>m.family==='transformation'&&m.definition==='armor'),wind=native.some(m=>m.family==='transformation'&&m.definition==='wind'||m.family==='summon'&&m.definition?.element==='wind');
+ const blade=construct&&(row.kind==='fusion'||row.kind==='core'&&construct.definition?.rules?.[0]?.dice===2);
+ let goal=r.goal,limit=r.limit,spec=null,extra=[];
+ if([0,1,4,9].includes(type)){
+  let long=null,short=null;
+  if(illusion&&available.has('ARC-009')&&available.has('OPT-013')){
+   long=type===9?vLong.wave:vLong.shadow;short=type===9?vShort.shadow:vShort.wave;extra=['ARC-009','OPT-013'];goal=dualRecords['illusion-optics'].goal;limit=dualRecords['illusion-optics'].limit;
+  }else if(blade&&(available.has('MAT-005')||available.has('MAT-006'))){
+   const second=row.kind==='core'?'motion':theme;
+   if(vShort[second]&&second!=='material'){
+    long=type===9?vLong.material:vLong.material2;short=vShort[second];extra=['MAT-005','MAT-006','MEC-009'];goal='Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. '+r.goal;limit=materialLimit+' '+r.limit;
+   }
+  }else if(armor&&available.has('MAT-005')&&available.has('VIT-011')){
+   long=vLong.material;short=vShort.motion;extra=['MAT-005','VIT-011'];goal=dualRecords['armor-form'].goal;limit=dualRecords['armor-form'].limit;
+  }else if(wind&&available.has('THE-007')&&['MEC-008','MEC-009'].some(id=>available.has(id))){
+   long=vLong.fire;short=vShort.motion;extra=['THE-007','MEC-008','MEC-009'];goal=dualRecords['wind-motion'].goal;limit=dualRecords['wind-motion'].limit;
+  }
+  if(long&&short)spec={type,tier:5,networks:[{chain:[...long]},{chain:[...short]}]};
+ }else if(type===2&&r.path){
+  spec={type,tier:5,chain:r.path.slice(1,5)};
+ }else if(type===5){
+  const chain=blade&&available.has('MAT-005')?vLong.material:illusion?vLong.shadow:vLong[theme];
+  if(chain){spec={type,tier:5,chain:[...chain]};if(blade){extra=['MAT-005'];goal='Falsche materielle Verknüpfungen in der Lehrstruktur finden.';limit=materialLimit;}}
+ }
+ if(!spec)return null;
+ return {position,spec,lessonIds:[...new Set([...lessonIds,...extra.filter(id=>available.has(id))])],learningGoal:goal,limitation:limit,scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:high-tier-V-review-'+theme};
+}
+module.exports=Object.freeze({firstFoundation,tierIVFoundation,tierVFoundation,select});
