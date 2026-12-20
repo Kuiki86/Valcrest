@@ -19,7 +19,8 @@
     "animal_speech.js": "3d793132e04fe521da5f91e0ba0401da3ddf4061",
     "creature_personality.js": "37fa2f6c0f4136700dc42d595c948f8b722d1fde",
     "behavior_engine.js": "450a086dca3816d50345203492d76a2a5c95049e",
-    "world_transfer.js": "993773f51d6deda0c3f5835874068a1f418ae4bb"
+    "world_transfer.js": "993773f51d6deda0c3f5835874068a1f418ae4bb",
+    "material_engine.js": "c36116396cdf3cbf8ad02837342d338071483e56"
   },
   "gates": [
     "Original register and source-specific constraints unchanged unless owner approves",
