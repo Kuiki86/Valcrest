@@ -11,7 +11,7 @@ function expectedLength(type,tier){
  if(tier>=4&&advanced.has(type))throw Error('NEXUS_PATH_ADVANCED_PENDING');
  return type===2?Math.min(4,Math.max(3,tier)):Math.max(3,Math.min(5,tier+1)+1);
 }
-function generateThemedPath({type,tier,seed,chain,branch,doubleAnchor,expandedDistractors}){
+function generateThemedPath({type,tier,seed,chain,branch,doubleAnchor,expandedDistractors,dualRequired}){
  if(expandedDistractors!==undefined&&(type!==4||tier!==2||expandedDistractors!==true))throw Error('NEXUS_PATH_DISTRACTOR_MODE');
  if(doubleAnchor!==undefined&&(type!==9||tier!==3||doubleAnchor!==true))throw Error('NEXUS_PATH_DOUBLE_ANCHOR');
  const nominal=expectedLength(type,tier),branched=type===1||type===9,optimal=type===4||type===9;
@@ -21,6 +21,9 @@ function generateThemedPath({type,tier,seed,chain,branch,doubleAnchor,expandedDi
  // For an early branch, the secondary target is itself a paid required slot,
  // so the original placement count is preserved.
  const earlyBranch=type===1&&chain.length===nominal-1;
+ // Equal-tier replacement for a cycle without a supported return edge:
+ // two paid required fields and two targets, never a fabricated cycle.
+ if(dualRequired!==undefined&&(dualRequired!==true||type!==1||tier!==2||!earlyBranch))throw Error('NEXUS_PATH_DUAL_REQUIRED');
  const length=chain.length;
  if(length!==nominal&&!earlyBranch)throw Error('NEXUS_PATH_SPEC');
  if(!chain.slice(1).every((x,i)=>N.link(chain[i],x,false,context)))throw Error('NEXUS_PATH_RELATION');
@@ -34,7 +37,7 @@ function generateThemedPath({type,tier,seed,chain,branch,doubleAnchor,expandedDi
  p.sources.push(field(0,'source',chain[0]));p.targets.push(field(length-1,'target',chain.at(-1)));
  for(let i=1;i<length-1;i++){
   if(type===2&&length===4&&i===1){field(i,'fixed',chain[i]);continue;}
-  const requiredJunction=type===9&&(i===2||doubleAnchor&&i===length-2);
+  const requiredJunction=type===9&&(i===2||doubleAnchor&&i===length-2)||dualRequired===true;
   const kind=type===5&&i===1?'fault':type===2?'filter':requiredJunction?'junction':i===1?'bridge':'free';
   const c=slot(k(...pos(i)),kind,chain[i]);
   if(type===2)p.pairs.push([c,chain[i]]);

@@ -356,7 +356,7 @@ test('fictional curse lessons use registered native combat conditions; historica
  const C=require('../nexus2/catalog'),N=require('../nexus2/model'),ctx=C.curseContext,saved=load(),rows=project().rows;
  const lore=require('../NEXUS_ESOTERICA_RESEARCH.json');
  A.equal(lore.status,'HISTORICAL_INSPIRATION_AND_FICTIONAL_CURRICULUM');
- A.equal(lore.sources.length,5);A.ok(lore.sources.every(s=>s.url.startsWith('https://')&&s.finding&&s.use));
+ A.equal(lore.sources.length,7);A.ok(lore.sources.every(s=>s.url.startsWith('https://')&&s.finding&&s.use));
  A.deepEqual(C.aspectsFor(ctx).slice(64).map(a=>[a.id,a.name]),[['ARC12','Auslösebedingung'],['ARC13','Fluchsiegel'],['ARC14','Wirkpotenz'],['ARC15','Rückfluss']]);
  A.equal(C.aspectsFor(C.signalContext).length,68);A.equal(C.legacyAspects.length,64);
  A.equal(C.relationsFor(ctx).length,5);
@@ -383,4 +383,38 @@ test('fictional curse lessons use registered native combat conditions; historica
  A.deepEqual(joint.proposal.spec,{type:8,tier:2,aspects:['ARC13','ARC14','ARC15']});
  A.match(joint.proposal.limitation,/vor Resistenz und Schild/);
  A.match(joint.proposal.learningGoal,/Sphärenbindung ersetzt/);
+});
+test('native damage, weapon binding and shield contexts qualify all ten profiles without granting or altering combat',()=>{
+ const C=require('../nexus2/catalog'),N=require('../nexus2/model'),{instantiate}=require('./nexus-profile-puzzle.cjs'),{assess}=require('./nexus-profile-progress.cjs'),saved=load(),rows=project().rows;
+ const groups=[
+  [C.damageContext,['rattenschwarm','tiergeist','todesgriff','leerenblick']],
+  [C.coatContext,['segensklinge','giftklinge']],
+  [C.shieldContext,['arkanschild','pair:arkanschild:loafluch','pair:arkanschild:blutpakt','pair:arkanschild:leerenblick']]
+ ];
+ A.equal(C.aspects.length,92);A.equal(C.aspectsFor(C.curseContext).length,68);A.equal(C.aspectsFor(C.signalContext).length,68);
+ A.deepEqual(C.aspects.slice(-10).map(a=>a.name),['Elementprägung','Widerstandssiegel','Trefferlast','Restlast','Zustandsspur','Waffenbindung','Bindungsrest','Schildreserve','Abfangwirkung','Elementkopplung']);
+ A.equal(N.link('ARC16','ARC20',true,C.damageContext),false);
+ A.equal(N.link('ARC19','ARC20',true,C.damageContext),false);
+ A.equal(N.link('ARC21','ARC16',false,C.coatContext),true);A.equal(N.link('ARC21','ARC16',false,C.damageContext),false);
+ A.equal(N.link('ARC23','ARC24',false,C.shieldContext),true);A.equal(N.link('ARC23','ARC24',false,C.coatContext),false);
+ A.equal(N.link('ARC25','ARC24',true,C.shieldContext),true);
+ A.equal(N.link('ARC24','ARC19',true,C.shieldContext),true);
+ for(const [ctx,ids] of groups)for(const id of ids){
+  const row=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
+  A.ok(row&&p,id);A.ok(p.allTasksQualified,id);A.ok(!p.drawAllowed&&!p.approvedPoolMember,id);
+  A.deepEqual(p.lessons,[...row.directLessons,...row.proposedLessons].map(x=>x.id),id);
+  A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),row.tieredTasks.map(t=>[t.type,t.tier]),id);
+  for(const [i,t] of p.tasks.entries()){
+   A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS',id);A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);
+   for(const seed of seeds){const b=instantiate(t.proposal.spec,seed);A.equal(b.context,ctx===C.coatContext&&i===0?undefined:ctx,id);A.ok(N.solve(b).solutions.length);}
+  }
+  A.throws(()=>Approved.puzzle(id,'not-approved',0,0),/NEXUS_APPROVED_PROFILE/);
+ }
+ for(const id of ['rattenschwarm','tiergeist']){
+  const t=saved.profiles.find(x=>x.id===id).tasks[1];
+  A.equal(t.type,'Kreislauf');A.equal(t.proposal.spec.dualRequired,true);
+  for(const seed of seeds){const b=instantiate(t.proposal.spec,seed),s=N.solve(b);A.equal(b.requireSlots.length,2);A.equal(b.targets.length,2);A.equal(s.minimum,2);A.equal(b.cycle,false);for(const k of b.requireSlots){const a={...s.solutions[0]};delete a[k];A.equal(N.evaluate(b,a).ok,false);}}
+  A.equal(assess(t.proposal.spec,7,2).status,'MODEL_AND_PLANNER_PASS');
+ }
+ A.throws(()=>instantiate({type:1,tier:3,chain:['ARC16','ARC17','ARC18','ARC19'],branch:'ARC20',dualRequired:true},0),/NEXUS_REVIEW_FIELDS/);
 });

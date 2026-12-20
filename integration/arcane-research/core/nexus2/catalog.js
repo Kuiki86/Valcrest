@@ -108,15 +108,49 @@ const curseRelations=[
  ['ARC13','ARC15','Nur wenn das getroffene Ziel bereits verflucht ist und das aufgelöste Element Blut ist, greift der vorhandene Heilrückfluss. Ein Fluchsiegel allein heilt nicht.'],
  ['ARC14','ARC15','Beim Bluttreffer auf ein bereits verfluchtes Ziel bestimmt der Schadenswert vor Resistenz und Schild mit den bestehenden Kombomodifikatoren die berechnete Heilmenge; nicht der tatsächliche LP-Verlust des Ziels.',1]
 ].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:curseContext}));
+// Owner-approved native effect models. Contexts are isolated so a teaching
+// relation cannot turn into a new combat rule or change a saved old board.
+const damageContext='arcana-native-damage-v1',coatContext='arcana-native-weapon-binding-v1',shieldContext='arcana-native-shield-v1';
+const damageNames=['Elementprägung','Widerstandssiegel','Trefferlast','Restlast','Zustandsspur'],coatNames=['Waffenbindung','Bindungsrest'],shieldNames=['Schildreserve','Abfangwirkung','Elementkopplung'];
+const contextual=(names,first)=>names.map((name,i)=>({id:'ARC'+(first+i),discipline:'ARC',name,status:'approved-contextual'}));
+const damageAspects=contextual(damageNames,16),coatAspects=contextual(coatNames,21),shieldAspects=contextual(shieldNames,23);
+groups.ARC.push(...damageNames,...coatNames,...shieldNames);
+const damageAddedRelations=[
+ ['ARC12','ARC16','Die tatsächlich aufgelöste Wirkung besitzt eine im Originalregister festgelegte Elementprägung; sie ist kein zusätzlicher Beschwörungs- oder Seeleneffekt.'],
+ ['ARC16','ARC17','Die Elementprägung wählt den bestehenden elementspezifischen Widerstand des getroffenen Ziels; sie legt dessen Höhe nicht selbst fest.'],
+ ['ARC14','ARC18','Bei unveränderten übrigen Modifikatoren bestimmt der Schadenswert vor Resistenz und Schild die ankommende Trefferlast nach der Widerstandsauflösung.',1],
+ ['ARC17','ARC18','Bei gegebener Wirkpotenz und unveränderten übrigen Modifikatoren beeinflusst der native Widerstand die gerundete Trefferlast vor dem Schild.',1],
+ ['ARC18','ARC19','Bei unverändertem Schutz bestimmt die Trefferlast die Restlast nach der tatsächlichen Abfangauflösung; sie muss nicht der tatsächlich verlorenen LP-Menge entsprechen.',1],
+ ['ARC16','ARC20','Die Elementprägung bestimmt den möglichen registrierten Elementarzustand (ELCOND), nicht dessen sicheren Eintritt.'],
+ ['ARC19','ARC20','Die Restlast wird vor der Zustandsprüfung verrechnet. Die Zustandschance verlangt ein noch lebendes Ziel; auch ein vollständig abgefangener Treffer kann einen Zustand auslösen. Keine Zustandswirkung aus Schaden allein ableiten.'],
+ ['ARC12','ARC20','Nur bei vorgesehener Zustandswirkung, lebendem Ziel und erfüllter nativer Probe beziehungsweise ausdrücklich registrierter Statusanwendung kann die Zustandsspur entstehen.']
+].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:damageContext}));
+const damageRelations=[...damageAddedRelations,...curseRelations.filter(e=>e.from==='ARC12'&&e.to==='ARC14').map(e=>({...e,context:damageContext}))];
+const coatAddedRelations=[
+ ['ARC21','ARC22','Die beiden registrierten Klingen-Grundkerne setzen eine Waffenbindung im Kampf mit einem verbleibenden Einsatz; kein dauerhaftes Waffen-Upgrade.'],
+ ['ARC22','ARC14','Nur bei positiver Restbindung und einem qualifizierten Treffer ohne noDouble/Proc erhöht der bestehende Zusatzwürfel die Wirkpotenz und der Bindungsrest sinkt.'],
+ ['ARC21','ARC14','Die tatsächlich vorhandene Waffenbindung liefert den in der Registry festgelegten Zusatzwürfel bei einem qualifizierten Waffentreffer; ohne zulässigen Treffer kein Verbrauch.'],
+ ['ARC21','ARC16','Die Elementprägung der Bindung ersetzt das physische Waffenelement bei der Trefferauswertung nur, sofern kein explizites Angriffselement Vorrang hat. Kein zusätzliches zweites Element.']
+].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:coatContext}));
+const coatRelations=[...coatAddedRelations,...damageRelations.map(e=>({...e,context:coatContext}))];
+const shieldAddedRelations=[
+ ['ARC18','ARC24','Die Abfangwirkung ist höchstens so groß wie die am betreffenden Schild ankommende Trefferlast.'],
+ ['ARC23','ARC24','Die verfügbare Schildreserve begrenzt die Abfangwirkung: beim normalen Pool eins zu eins, bei einem gültigen Elementschild nach dem vorhandenen Umrechnungsfaktor.'],
+ ['ARC24','ARC19','Die Restlast nach genau diesem Schild ist die Trefferlast abzüglich der tatsächlich abgefangenen Last.',1],
+ ['ARC16','ARC25','Die Elementkopplung vergleicht die eingehende Elementprägung mit dem registrierten Schildprofil; die bestehenden Erdschild-/Windschild-Ausnahmen prüfen zusätzlich die Angriffsart.'],
+ ['ARC25','ARC24','Der native Faktor bestimmt bei gegebener Reserve und gegebener Trefferlast die Abfanggrenze: floor(Reserve × Faktor), Verbrauch ceil(abgefangen / Faktor). Keine Änderung der Ränge, Schutzarten oder Werte.',1]
+].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:shieldContext}));
+const shieldRelations=[...shieldAddedRelations,...damageRelations.filter(e=>!['ARC20'].includes(e.to)).map(e=>({...e,context:shieldContext}))];
 const dynamicsCatalogue=[...legacyAspects,...dynamicsAspects];
 const loadCatalogue=[...dynamicsCatalogue,...loadAspects],electricaCatalogue=[...legacyAspects,...electricaAspects];
 const signalCatalogue=[...legacyAspects,...signalAspects],curseCatalogue=[...legacyAspects,signalAspects.find(a=>a.id==='ARC12'),...curseAspects];
-const aspects=[...loadCatalogue,...electricaAspects,...signalAspects,...curseAspects],relations=[...legacyRelations,...dynamicsRelations,...loadAddedRelations,...electricaRelations,...signalAddedRelations,...curseRelations];
-const contexts=Object.freeze([dynamicsContext,loadContext,electricaContext,signalContext,curseContext]);
-const contextFor=ids=>ids.some(id=>curseAspects.some(a=>a.id===id))?curseContext:ids.some(id=>signalAspects.some(a=>a.id===id))?signalContext:ids.some(id=>electricaAspects.some(a=>a.id===id))?electricaContext:ids.some(id=>loadAspects.some(a=>a.id===id))?loadContext:ids.some(id=>dynamicsAspects.some(a=>a.id===id))?dynamicsContext:undefined;
-const relationsFor=context=>context===curseContext?curseRelations:context===signalContext?signalRelations:context===electricaContext?electricaRelations:context===loadContext?loadRelations:context===dynamicsContext?dynamicsRelations:context===undefined?legacyRelations:[];
-const aspectsFor=context=>context===curseContext?curseCatalogue:context===signalContext?signalCatalogue:context===electricaContext?electricaCatalogue:context===loadContext?loadCatalogue:context===dynamicsContext?dynamicsCatalogue:context===undefined?legacyAspects:[];
+const damageCatalogue=[...legacyAspects,signalAspects.find(a=>a.id==='ARC12'),curseAspects.find(a=>a.id==='ARC14'),...damageAspects],coatCatalogue=[...damageCatalogue,...coatAspects],shieldCatalogue=[...damageCatalogue.filter(a=>a.id!=='ARC20'),...shieldAspects];
+const aspects=[...loadCatalogue,...electricaAspects,...signalAspects,...curseAspects,...damageAspects,...coatAspects,...shieldAspects],relations=[...legacyRelations,...dynamicsRelations,...loadAddedRelations,...electricaRelations,...signalAddedRelations,...curseRelations,...damageAddedRelations,...coatAddedRelations,...shieldAddedRelations];
+const contexts=Object.freeze([dynamicsContext,loadContext,electricaContext,signalContext,curseContext,damageContext,coatContext,shieldContext]);
+const contextFor=ids=>ids.some(id=>shieldAspects.some(a=>a.id===id))?shieldContext:ids.some(id=>coatAspects.some(a=>a.id===id))?coatContext:ids.some(id=>damageAspects.some(a=>a.id===id))?damageContext:ids.some(id=>curseAspects.some(a=>a.id===id))?curseContext:ids.some(id=>signalAspects.some(a=>a.id===id))?signalContext:ids.some(id=>electricaAspects.some(a=>a.id===id))?electricaContext:ids.some(id=>loadAspects.some(a=>a.id===id))?loadContext:ids.some(id=>dynamicsAspects.some(a=>a.id===id))?dynamicsContext:undefined;
+const relationsFor=context=>context===shieldContext?shieldRelations:context===coatContext?coatRelations:context===damageContext?damageRelations:context===curseContext?curseRelations:context===signalContext?signalRelations:context===electricaContext?electricaRelations:context===loadContext?loadRelations:context===dynamicsContext?dynamicsRelations:context===undefined?legacyRelations:[];
+const aspectsFor=context=>context===shieldContext?shieldCatalogue:context===coatContext?coatCatalogue:context===damageContext?damageCatalogue:context===curseContext?curseCatalogue:context===signalContext?signalCatalogue:context===electricaContext?electricaCatalogue:context===loadContext?loadCatalogue:context===dynamicsContext?dynamicsCatalogue:context===undefined?legacyAspects:[];
 const fieldTypes={source:'Ursiegel',target:'Zielsiegel',free:'Leertafel',blocked:'Versiegelter Stein',fixed:'Gebundene Tafel',filter:'Fachschleuse',bridge:'Wegetafel',anchor:'Stabilitätsanker',fault:'Fehltafel',junction:'Knotensiegel'};
 const types=['Wissenspfad','Wissensnetz','Aspektvervollständigung','Stabilisierung','Aspektbudget','Fehlerdiagnose','Kausalkette','Kreislauf','Runenkonstruktion','Meisterkonstruktion'];
-const api={groups,disciplines,aspects,relations,legacyAspects,legacyRelations,dynamicsContext,loadContext,electricaContext,signalContext,curseContext,contexts,contextFor,relationsFor,aspectsFor,fieldTypes,types};if(typeof module==='object')module.exports=api;else root.NexusCatalog=api;
+const api={groups,disciplines,aspects,relations,legacyAspects,legacyRelations,dynamicsContext,loadContext,electricaContext,signalContext,curseContext,damageContext,coatContext,shieldContext,contexts,contextFor,relationsFor,aspectsFor,fieldTypes,types};if(typeof module==='object')module.exports=api;else root.NexusCatalog=api;
 })(globalThis);
