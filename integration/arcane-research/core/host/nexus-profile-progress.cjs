@@ -49,6 +49,9 @@ function priorProposal(row,position){
  // The prior Electrica gap was precisely the absent storage/discharge
  // relations approved on 20 Dec. Requalify that family, not unrelated rows.
  if(matched(row)?.id==='electrica-field-discharge')return null;
+ // A family can explicitly address a documented semantic gap at a specific
+ // position. Leave every already-qualified individual proof untouched.
+ if(matched(row)?.replacesPriorPositions?.includes(position))return null;
  const avoid=byReplacement.get(row.id+':'+position),task=byPrior.get(row.id)?.tasks.find(t=>t.position===position);
  if(avoid?.proposal)return {...avoid.proposal,source:'PREVIOUS_REPLACEMENT_REVIEW'};
  if(avoid?.status==='BLOCKED_NO_CANONICAL_MECHANISM_OR_RELATION')return {gap:avoid.reviewNeed,source:'PREVIOUS_EXPLICIT_GAP'};

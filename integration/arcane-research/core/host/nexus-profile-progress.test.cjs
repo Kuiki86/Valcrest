@@ -91,7 +91,7 @@ test('recognition and observation families use the original public core routes a
   A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.equal(p.drawAllowed,false);
   A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));A.ok(p.lessons.includes(lesson));
  }
- A.equal(saved.profiles.find(x=>x.id==='trugbild').allTasksQualified,false);
+ const illusion=saved.profiles.find(x=>x.id==='trugbild');A.ok(illusion.allTasksQualified);A.deepEqual(illusion.tasks[1].proposal.spec.chain,['OPT5','OPT6','OPT7','OPT8']);
  A.equal(saved.profiles.find(x=>x.id==='006').nativeStatus,'SECRET_NATIVE_TEACHER_RESTRICTED');
 });
 test('signal recognition context constrains detection, signature comparison and permission; three related profiles meet all seed and tier gates',()=>{
@@ -190,4 +190,34 @@ test('classic elemental components and strengthening profiles use canonical mech
  const frost=saved.profiles.find(x=>x.id==='seelenfrost').tasks[1];
  A.equal(frost.type,'Kausalkette');A.equal(frost.proposal.spec.type,5);A.equal(frost.proposal.spec.tier,3);
  A.ok(frost.qualification.samples.every(x=>x.notes.includes('CHANGED_CAUSAL_GOAL')));
+});
+
+test('perception, neural and acoustic foundations preserve native mechanics without claiming mind control from scientific relations',()=>{
+ const rows=project().rows,saved=load();
+ for(const [id,kind,theme] of [['trugbild','core','optica-illusion-foundation'],['verwirrung','core','neural-perception-confusion'],['018','core','imperative-signal-foundation'],['pair:012:ERK-01','fusion','strengthening-neural-signal'],['pair:012:018:ALT-051','fusion','imperative-acoustic-foundation']]){
+  const source=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
+  A.equal(source.kind,kind);A.equal(p.theme,theme);
+  A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));
+  A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),source.tieredTasks.map(t=>[t.type,t.tier]));
+  A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.equal(p.drawAllowed,false);
+  for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);}
+ }
+ const illusion=saved.profiles.find(x=>x.id==='trugbild');
+ A.equal(illusion.tasks[0].proposal.source,'PREVIOUS_SEMANTIC_REVIEW');
+ A.equal(illusion.tasks[2].proposal.source,'PREVIOUS_REPLACEMENT_REVIEW');
+ A.equal(illusion.tasks[1].proposal.source,'FAMILY:optica-illusion-foundation');
+});
+
+test('seven elemental shield profiles use native element definitions, canonical lessons and original task tiers',()=>{
+ const rows=project().rows,saved=load();
+ for(const [suffix,element,theme] of [['funke','feuer','thermal-fire'],['frostsplitter','frost','thermal-frost'],['funkenkugel','blitz','electrical-field'],['steinhaut','erde','material-structure'],['klingensturm','wind','directed-motion'],['dornen','natur','plant-material'],['heiligeslicht','licht','optical-light']]){
+  const id='pair:arkanschild:'+suffix,source=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
+  A.equal(source.mechanics[0].family,'elementShield');A.equal(source.mechanics[0].definition.element,element);A.equal(p.theme,'shield-'+theme+'-foundation');
+  A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));
+  A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),source.tieredTasks.map(t=>[t.type,t.tier]));
+  A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.equal(p.drawAllowed,false);
+  for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);A.match(t.proposal.limitation,/Schildengine/);}
+ }
+ const frost=saved.profiles.find(x=>x.id==='pair:arkanschild:frostsplitter').tasks[1];
+ A.equal(frost.proposal.spec.type,5);A.equal(frost.proposal.spec.tier,3);A.ok(frost.qualification.samples.every(x=>x.notes.includes('CHANGED_CAUSAL_GOAL')));
 });
