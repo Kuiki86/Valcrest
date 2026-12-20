@@ -521,7 +521,7 @@ const npcExtra=(n,v,full)=>{const t=npcTaste(n),ut=npcUnterTaste(n);return`${ful
 const SPM=[[0,''],[10,'Geübt'],[30,'Vertraut'],[75,'Meisterhaft'],[150,'Vollendet']];
 const spellRank=sp=>sp&&sp.core&&S&&S.hero?coreRank(sp.core):0;
 function spellUse(sp){const o=S.spells.find(x=>x.id===sp.id)||sp;const a=spellRank(o);o.uses=(o.uses||0)+1;const b=spellRank(o);if(b>a){const t=`${o.name}: Meisterschaft „${SPM[b][1]}“`;if(S.combat)clog('✦ '+t);toast(t)}}
-const spellMastTxt=sp=>{const r=spellRank(sp),u=coreXP(sp.core),nx=SPM[r+1];return`Kernlevel ${coreLv(sp.core)}/20 · ${r?'<b style="color:var(--gold)">'+SPM[r][1]+'</b> ':''}${nx?`${u}/${nx[0]} Kern-XP bis „${nx[1]}“`:'höchste Meisterschaft'}. Je Stufe +5 % Wirkung; ab Vertraut −1 Mana, ab Meisterhaft +1 Würfel, Vollendet −1 Mana.`};
+const spellMastTxt=sp=>{const r=spellRank(sp),u=coreXP(sp.core),nx=SPM[r+1];return`Kernlevel ${coreLv(sp.core)}/${MGCURVE[MGCURVE.length-1][1]} · ${r?'<b style="color:var(--gold)">'+SPM[r][1]+'</b> ':''}${nx?`${u}/${nx[0]} Kern-XP bis „${nx[1]}“`:(u<MGCURVE[MGCURVE.length-1][0]?`${u}/${MGCURVE[MGCURVE.length-1][0]} Kern-XP bis Stufe 25`:'Rang IV · Meisterprüfung noch gesperrt')}. Je Stufe +5 % Wirkung; ab Vertraut −1 Mana, ab Meisterhaft +1 Würfel, Vollendet −1 Mana.`};
 const echoLv=e=>{const x=((H().echoXp)||{})[e]||0;return x>=40?3:x>=12?2:1};
 const echoProg=e=>{const x=((H().echoXp)||{})[e]||0,l=echoLv(e);return l>=3?'voll erwacht':`${x}/${l===1?12:40} Siege bis Stufe ${l===1?'II':'III'}`};
 const SEAS=[['Frühling',{natur:10,wind:5}],['Sommer',{feuer:10,licht:5}],['Herbst',{schatten:10,blut:5}],['Winter',{frost:15,feuer:-5}]];
