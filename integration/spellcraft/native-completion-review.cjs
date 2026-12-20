@@ -14,6 +14,7 @@ function verify({verifySourcePins=true}={}){
   for(const s of list){A.ok(!expected.has(s.id));expected.set(s.id,{kind,s});}
  A.equal(expected.size,203);
  A.equal(plan.policy,'REVIEW_ONLY_NOT_RUNTIME');A.equal(plan.researchTierVAllowed,true);A.equal(plan.spellRankVAllowed,false);
+ A.equal(plan.rankVProgression.requiredLevel,25);A.equal(plan.rankVProgression.requiresCoreSpecificMasterExam,true);A.equal(plan.rankVProgression.rankVRuntimeEnabled,false);
  const seen=new Set(),counts={profiles:0,missingNative:0,missingCores:0,missingFusionRoutes:0,rankVReview:0};
  for(const p of plan.profiles){
   const original=expected.get(p.id);A.ok(original&&!seen.has(p.id),p.id);seen.add(p.id);
@@ -24,7 +25,7 @@ function verify({verifySourcePins=true}={}){
   counts.profiles++;counts.rankVReview++;
   if(p.nativeState==='NATIVE_BINDING_OR_ROLE_MISSING'){
    A.ok(p.blockers.length>0,p.id);counts.missingNative++;
-   if(kind==='core'){counts.missingCores++;A.equal(p.design.status,'OWNER_DECISION_PENDING');A.ok(p.design.nativePlan&&p.design.rankVOriginal&&p.design.sources.every(f=>Object.hasOwn(plan.sourceOriginalBlobs,f)),p.id);}
+   if(kind==='core'){counts.missingCores++;A.equal(p.design.status,'OWNER_MECHANIC_APPROVED_RANK_V_PENDING');A.ok(p.design.approval,p.id);A.ok(p.design.nativePlan&&p.design.rankVOriginal&&p.design.sources.every(f=>Object.hasOwn(plan.sourceOriginalBlobs,f)),p.id);}
    else{A.equal(kind,'fusion');counts.missingFusionRoutes++;}
   }else A.equal(p.blockers.length,0,p.id);
  }
