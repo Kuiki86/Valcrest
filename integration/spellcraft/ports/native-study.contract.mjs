@@ -117,13 +117,13 @@ test('paid practical study lesson: decision 54 reservation, failure loss, renewe
 // Ordinary review entries never receive a fabricated native grant or lesson award.
 const nxApproved=require(arc+'/host/nexus-approved-catalog.cjs'),nxModel=require(arc+'/nexus2/model'),nxPlacement=require(arc+'/nexus2/placement');
 const nativeReport=[];
-const progress=require(arc+'/NEXUS_PROFILE_PROGRESS.json'),dynamicsReview=require(arc+'/NEXUS_MECHANICA_DYNAMICS_REVIEW.json');
-const loadReview=require(arc+'/NEXUS_MECHANICA_LOAD_REVIEW.json'),thermalReview=require(arc+'/NEXUS_THERMICA_FAMILY_REVIEW.json');
-const candidateProfiles=[...dynamicsReview.modelQualifiedProfiles,...loadReview.modelQualifiedProfiles,...thermalReview.profiles.map(p=>p.id)].filter(id=>!nxApproved.profiles.some(p=>p.id===id)).map(id=>{
- const row=progress.profiles.find(r=>r.id===id);
- A.ok(row?.allTasksQualified&&row.semantic==='FAMILY_PROPOSALS_READY_FOR_REVIEW',id);
- return {id,kind:row.kind,revision:thermalReview.profiles.some(p=>p.id===id)?'thermica-20261220-v1':loadReview.modelQualifiedProfiles.includes(id)?'mechanica-load-20261220-v1':'mechanica-20261219-v1',lessons:row.lessons,specs:row.tasks.map(t=>t.proposal.spec),qualificationOnly:true};
-});
+const progress=require(arc+'/NEXUS_PROFILE_PROGRESS.json');
+// Every model-qualified core/classic profile with an existing native route
+// receives an isolated seed matrix. No manual per-family list, and no
+// qualification candidate enters the published runtime catalogue.
+const candidateProfiles=progress.profiles.filter(row=>!row.stale&&row.allTasksQualified&&row.semantic==='FAMILY_PROPOSALS_READY_FOR_REVIEW'&&['core','classic'].includes(row.kind)&&(row.nativeStatus==='EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY'||row.id==='005')&&!nxApproved.profiles.some(p=>p.id===row.id)).map(row=>({
+ id:row.id,kind:row.kind,revision:'qualification-'+row.fingerprint.slice(0,12),lessons:row.lessons,specs:row.tasks.map(t=>t.proposal.spec),qualificationOnly:true
+}));
 // Test-only module boundary: use an isolated candidate catalogue to exercise
 // the exact native host. Neither the published runtime nor approved data
 // accepts a caller's injected catalogue; approval still follows native CI.

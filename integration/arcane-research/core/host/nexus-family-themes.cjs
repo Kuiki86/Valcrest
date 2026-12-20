@@ -13,6 +13,7 @@ const motionSpecs=Object.freeze({
  '0:1':{chain:['MEC3','MEC10','MEC9']},
  '0:2':{chain:['MEC3','MEC10','MEC9','MEC12']},
  '0:3':{chain:['MEC1','MEC11','MEC10','MEC9','MEC12']},
+ '2:1':{chain:['MEC3','MEC10','MEC9']},
  '2:2':{chain:['MEC1','MEC11','MEC10']},
  '2:3':{chain:['MEC3','MEC10','MEC9']},
  '5:2':{chain:['MEC3','MEC10','MEC9','MEC12']},
@@ -21,13 +22,16 @@ const motionSpecs=Object.freeze({
  '1:3':{chain:['MEC3','MEC10','MEC9','MEC12'],branch:'MEC13'}
 });
 const motion={id:'mechanica-dynamics',matches:r=>r.kind==='core'&&r.mechanics.some(m=>m.family==='impulse'||m.definition?.kraft&&(m.definition.push||m.definition.pull||m.definition.k==='deflect'||m.definition.implode)),discipline:'MEC',anchor:'MEC3',lessons:['MEC-002','MEC-004','MEC-008','MEC-009'],goal:'Gerichtete Drift, resultierende Kraft, Trägheit, Impulsänderung und Wechselwirkung am Lehrmodell unterscheiden.',limit:'Idealisierte Newton-Lehrbahn; nicht Radius, Stoßdistanz, Fall-/Widerstandswürfe oder Schadenswerte des Zaubers.'};
+// Wind damage uses the same idealized transfer model; no actual knockback,
+// wind velocity, convection or extra damage is inferred from these lessons.
+const airflow={id:'mechanica-airflow',matches:r=>r.kind==='core'&&r.mechanics.some(m=>m.definition?.k==='dmg'&&m.definition.el==='wind'&&!m.definition.kraft),discipline:'MEC',anchor:'MEC3',lessons:['MEC-008','MEC-009','MEC-013'],goal:'Gerichtete Drift, Beschleunigung und Impulsübertragung bewegter Luft im idealisierten Mechanica-Modell unterscheiden.',limit:'Keine neue Stoß-, Verschiebungs-, Druck- oder Schadensregel; Konvektion bleibt Gegenstand von THE-007.'};
 const loadSpecs=Object.freeze({
  '0:2':{chain:['MEC15','MEC16','MEC10','MEC9']},
  '2:3':{chain:['MEC15','MEC16','MEC10']},
  '1:3':{chain:['MEC1','MEC14','MEC16','MEC10'],branch:'MEC11'},
  '5:3':{chain:['MEC2','MEC14','MEC16','MEC10','MEC9']}
 });
-const rules=[motion,
+const rules=[motion,airflow,
  {id:'thermal-heat',matches:r=>r.mechanics.some(m=>m.family.startsWith('legacy:dmg:Hervorrufung:feuer:'))&&r.kind==='core',discipline:'THE',anchor:'THE1',lessons:['THE-001','THE-008'],goal:'Feuer, Wärmeübertragung, Temperatur und mögliche Zustandsänderung unterscheiden.',limit:'Thermica-Grundlagen; keine zusätzliche Brand-, Schmelz- oder Explosionswirkung.'},
  {id:'thermal-phase-cycle',matches:r=>r.kind==='classic'&&r.roles.includes('feuer')&&r.roles.includes('frost')&&r.mechanics.some(m=>m.definition?.cond==='blinded'),discipline:'THE',anchor:'THE7',lessons:['THE-009','THE-010','THE-002'],goal:'Verdampfung und Kondensation als Zustandswechsel und Stoffkreislauf verstehen.',limit:'Thermisches Grundlagenmodell; weder Druck- noch Blindheitswert aus dem Nexus ableiten.'},
  {id:'mechanics-force',matches:r=>r.kind==='core'&&r.mechanics.some(m=>m.definition?.kraft&&(m.definition.push||m.definition.pull)),discipline:'MEC',anchor:'MEC3',lessons:['MEC-002','MEC-004','MEC-009'],goal:'Kraft, Hebelarm und Arbeit als mechanische Grundlagen einer Kraftübertragung unterscheiden.',limit:'Keine Impuls-, Bewegungsdistanz- oder Stoßschadensregel; Impuls und Rückstoß benötigen eigene belegte Aspekte.'},
@@ -41,8 +45,8 @@ function proposals(row,task,position){
  // Phase-change branches are the two distinct possible thermal outcomes,
  // not an invented path from vapor back to combustion.
  if(rule.id==='thermal-phase-cycle'&&type===1&&task.tier===3)return [{position,spec:{type,tier:3,chain:['THE2','THE5','THE6','THE7'],branch:'THE3'},lessonIds,learningGoal:rule.goal+' Wärmeübertragung kann je nach Randbedingungen Temperatur oder Aggregatzustand ändern.',limitation:rule.limit,scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:'+rule.id}];
- if(rule===motion||rule.id==='mechanics-load'){
-  const shapes=rule===motion?motionSpecs:loadSpecs;
+ if(rule===motion||rule===airflow||rule.id==='mechanics-load'){
+  const shapes=rule===motion||rule===airflow?motionSpecs:loadSpecs;
   let shape=shapes[type+':'+task.tier];
   // The actual heavy effect examines the local field first; the levitation
   // effect examines the external supporting force first.

@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),A=require('node:assert/strict');
-const {project}=require('./nexus-profile-index.cjs'),{build,load,seeds}=require('./nexus-profile-progress.cjs'),Approved=require('./nexus-approved-catalog.cjs');
+const {project}=require('./nexus-profile-index.cjs'),{build,load,seeds,familySignature,fingerprint}=require('./nexus-profile-progress.cjs'),Approved=require('./nexus-approved-catalog.cjs');
 test('203 canonical profiles: complete parameterized baseline, candidate and placement qualification at 0/7/23; no review promotion',()=>{
  const index=project(),actual=build({previous:null}),saved=load();
  A.deepEqual(seeds,[0,7,23]);A.equal(actual.counts.profiles,203);A.equal(actual.counts.taskPositions,858);A.equal(actual.counts.baselinePassed,858);
@@ -29,4 +29,24 @@ test('actual native registry values, mechanics families and missing routes are p
  A.deepEqual(get('005').canonical.requirements,[['verwirrung',3]]);A.equal(get('005').mechanics[0].family,'impulse');
  A.ok(get('pair:002:ERK-02').mechanics.some(x=>x.family==='signal'));A.ok(get('pair:002:ERK-02').nativeQuote);
  A.ok(get('G-034').blockers.includes('MISSING_NATIVE_EVIDENCE'));
+});
+
+test('airflow derives investigation from original wind-damage mechanics; other profiles unaffected',()=>{
+ const rows=project().rows,get=id=>rows.find(r=>r.id===id),saved=load();
+ for(const [id,count,tiers] of [['klingensturm',3,[1,2,2]],['sturmruf',4,[2,3,3,3]]]){
+  const row=get(id),actual=saved.profiles.find(r=>r.id===id);
+  A.equal(row.mechanics[0].definition.el,'wind');A.equal(row.mechanics[0].definition.k,'dmg');
+  A.equal(actual.theme,'mechanica-airflow');A.equal(actual.taskCount,count);A.deepEqual(actual.tasks.map(t=>t.tier),tiers);
+  A.ok(actual.allTasksQualified);A.equal(actual.approvedPoolMember,false);A.equal(actual.drawAllowed,false);
+  A.ok(actual.lessons.includes('THE-007'));A.equal(actual.tasks.every(t=>t.proposal.scope==='FOUNDATION_OR_ANALOGY'),true);
+  A.ok(actual.tasks.every(t=>t.proposal.spec.chain.every(x=>x.startsWith('MEC'))));
+  A.equal(familySignature(row)[0],'mechanica-airflow');
+  // Same effect data but different display name does not select a different family.
+  const alias=structuredClone(row);alias.mechanics[0].definition.n='renamed';
+  A.deepEqual(familySignature(alias),familySignature(row));
+  const other=structuredClone(row);other.mechanics[0].definition.el='frost';
+  A.equal(familySignature(other)[0],null);A.notEqual(fingerprint(other),fingerprint(row));
+ }
+ A.equal(familySignature(get('dampfstoss'))[0],'thermal-phase-cycle');
+ A.equal(familySignature(get('kraftstoss'))[0],'mechanica-dynamics');
 });
