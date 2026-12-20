@@ -7,6 +7,7 @@
 const C=require('../nexus2/catalog');
 const Esoterica=require('../NEXUS_ESOTERICA_RESEARCH.json');
 const {candidates,allAspects}=require('./nexus-themed-candidate-audit.cjs');
+const {firstFoundation,tierIVFoundation}=require('./nexus-high-tier-foundations.cjs');
 const byAspect=new Map(C.aspects.map(a=>[a.id,a]));
 const curseLore=Esoterica.families.curse,bloodLore=Esoterica.families.blood;
 const curseMechanic={id:'arcana-native-curse-binding',matches:r=>r.kind==='core'&&r.mechanics.some(m=>m.definition?.k==='dmg'&&m.definition.el==='schatten'&&m.definition.cond==='cursed'),discipline:'ARC',anchor:'ARC13',lessons:curseLore.lessonIds,goal:curseLore.inWorld,limit:curseLore.boundary,replacesPriorPositions:[1,2,3],strictShapes:true};
@@ -284,6 +285,7 @@ const rules=[...ivRules,curseMechanic,bloodMechanic,...nativeDamageRules,coatRul
 ];
 function matched(row){return rules.find(r=>r.matches(row))??null;}
 function proposals(row,task,position){
+ const foundation=firstFoundation(row,task,position)??tierIVFoundation(row,task,position);if(foundation)return [foundation];
  const rule=matched(row);if(!rule)return [];
  const lessonIds=rule.lessons.filter(id=>[...row.directLessons,...row.proposedLessons].some(l=>l.id===id));if(!lessonIds.length)return [];
  const type=C.types.indexOf(task.type);
