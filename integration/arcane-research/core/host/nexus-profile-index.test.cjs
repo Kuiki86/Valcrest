@@ -15,6 +15,13 @@ test('new native families do not imply research approval; missing native roles/q
  for(const id of [...a.missingCoreIds,...a.notQuotedIds,...a.quotedWithMissingCoreRoleIds])A.ok(r.rows.find(x=>x.id===id).blockers.includes('MISSING_NATIVE_EVIDENCE'),id);
  A.ok(r.rows.every(x=>x.blockers.includes('SEMANTIC_DIFFICULTY_AND_CURRICULUM_APPROVAL_REQUIRED')));
 });
+test('element shield family is indexed from the existing shield engine rather than inferred from the name or fusion roles alone',()=>{
+ const r=project(),shields=r.rows.filter(x=>x.family==='elementShield');
+ A.equal(shields.length,10);
+ A.deepEqual(shields.find(x=>x.id==='pair:arkanschild:funke').mechanics,[{family:'elementShield',definition:{element:'feuer'}}]);
+ A.ok(shields.every(x=>x.roles.includes('arkanschild')&&x.nativeQuote&&!x.drawEligible));
+ A.equal(r.rows.find(x=>x.id==='pair:arkanschild:runenwall').nativeStatus,'NATIVE_BINDING_OR_ROLE_MISSING');
+});
 test('rejects fake profile, swapped effect roles, missing decision-46 references, unknown lessons, invented tasks and edits promoting review to runtime',()=>{
  for(const [change,code] of [
   [r=>r.entries[0].id='nonexistent','ID_KIND_STATUS'],

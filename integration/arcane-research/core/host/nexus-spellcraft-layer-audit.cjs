@@ -41,6 +41,18 @@ function audit(){
   if(x.fusion)bind(x.fusion,family,x.ranks??null);if(x.bann)bind(x.bann,family,x.bannRanks??null);
   if(family==='signal')for(const [id,def] of Object.entries(x.profiles??{}))bind(id,family,def);
  }
+ // Shield uses a generated source module, rather than a JSON fusions field.
+ // Read its bounded literal map and reconcile each role against the canonical
+ // pair registry. Native shield points and absorb/spent calculations stay in
+ // shield_engine.js; no duplicated combat formula is introduced here.
+ const shieldModule=bundle.match(/"integration\/spellcraft\/valcrest_spellcraft_work\/shield_engine\.js":\(module,load\)=>\{[\s\S]*?const map=(\{[^\n]+\});\nconst profiles=Object\.freeze\(Object\.fromEntries\(Object\.entries\(map\)\.map\(\(\[k,element\]\)=>\[sc\.pairKey\('arkanschild',k\),element\]\)\)\);/);
+ if(!shieldModule)throw Error('NEXUS_NATIVE_SHIELD_MAP');
+ const shieldMap=JSON.parse(JSON.stringify(require('node:vm').runInNewContext('('+shieldModule[1]+')',Object.create(null),{timeout:100,contextCodeGeneration:{strings:false,wasm:false}})));
+ for(const [core,element] of Object.entries(shieldMap)){
+  const pair=data.pairs.filter(p=>p.cores.length===2&&p.cores.includes('arkanschild')&&p.cores.includes(core)&&!p.id.includes(':ALT-'));
+  if(pair.length!==1||!Object.hasOwn(quotes,pair[0].id)||typeof element!=='string')throw Error('NEXUS_NATIVE_SHIELD_PAIR:'+core);
+  bind(pair[0].id,'elementShield',{element});
+ }
  // Original legacy CORES is a standalone literal. Read only this bounded
  // section, never the game or arbitrary expressions; parse as JS literal in
  // a fresh context with no capabilities. Values are original, not estimates.

@@ -164,3 +164,15 @@ test('story-only microscope and hextech insight keep actual registry effects and
   for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);}
  }
 });
+
+test('optical constructs and camouflage preserve the distinct native effects and original lesson links',()=>{
+ const rows=project().rows,saved=load();
+ for(const [id,effect,theme] of [['pair:008:heiligeslicht','luminousEye','construct-optical-light'],['pair:008:trugbild','veiledEye','construct-optical-veil'],['pair:010:trugbild','decoy','construct-optical-decoy'],['pair:G-023:trugbild','shadow','transformation-optical-camouflage']]){
+  const source=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
+  A.equal(source.mechanics[0].definition.effect??source.mechanics[0].definition,effect);A.equal(p.theme,theme);
+  A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));
+  A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),source.tieredTasks.map(t=>[t.type,t.tier]));
+  A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.equal(p.drawAllowed,false);
+  for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);}
+ }
+});
