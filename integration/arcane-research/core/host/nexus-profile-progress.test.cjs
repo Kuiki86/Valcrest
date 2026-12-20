@@ -63,3 +63,14 @@ test('approved Electrica context retains exactly nine conditional links, old con
   for(const t of row.tasks)for(const seed of seeds){const b=require('./nexus-profile-puzzle.cjs').instantiate(t.proposal.spec,seed);A.equal(b.context,ctx);A.ok(N.solve(b).solutions.length);}
  }
 });
+
+test('thermal and electrical family templates extend to matching classic fusion effects without changing the source registry',()=>{
+ const {rows}=project(),saved=load();
+ for(const [id,roles,theme,tiers] of [['feuersturm',['feuer','wind'],'thermal-heat',[2,3,3,3]],['gewitter',['blitz','wind'],'electrica-field-discharge',[2,3,3,3]]]){
+  const source=rows.find(r=>r.id===id),p=saved.profiles.find(r=>r.id===id);
+  A.equal(source.kind,'classic');A.deepEqual(source.roles,roles);A.equal(p.theme,theme);
+  A.equal(p.taskCount,4);A.deepEqual(p.tasks.map(t=>t.tier),tiers);A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,false);
+  A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));A.ok(p.lessons.includes('ARC-012'));
+  A.equal(p.tasks.every(t=>t.qualification.status==='MODEL_AND_PLANNER_PASS'),true);
+ }
+});

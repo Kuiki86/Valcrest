@@ -10,7 +10,7 @@ const revision='nexus-themed-review-v1';
 function generateThemedReview(spec){
  if(!spec||Object.getPrototypeOf(spec)!==Object.prototype||!Number.isInteger(spec.type)||spec.type<0||spec.type>9)throw Error('NEXUS_REVIEW_SPEC');
  const t=spec.type,topology=[3,7,8].includes(t),advanced=[0,1,4,9].includes(t)&&spec.tier>=4,branched=[1,9].includes(t);
- const allowed=new Set(['type','tier','seed',topology?'aspects':'chain',...(advanced?['alternate']:[]),...(branched?['branch']:[])]);
+ const allowed=new Set(['type','tier','seed',topology?'aspects':'chain',...(advanced?['alternate']:[]),...(branched?['branch']:[]),...(t===6?['context']:[])]);
  if(Object.keys(spec).some(k=>!allowed.has(k)))throw Error('NEXUS_REVIEW_FIELDS');
  return t===6?generateThemedCausalChain(spec):topology?generateThemedTopology(spec):advanced?generateThemedAdvanced(spec):generateThemedPath(spec);
 }

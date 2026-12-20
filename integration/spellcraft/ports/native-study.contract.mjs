@@ -146,6 +146,18 @@ for(const profile of [...nxApproved.profiles,...candidateProfiles])for(const see
  s.hero.cores=s.hero.cores.filter(k=>k!==target);s.spells=s.spells.filter(k=>k.core!==target);
  for(const peer of nxApproved.profiles)if(peer.id!==target&&peer.kind==='core'&&g.spellcraftNativeNexusPorts().game.nexusCoreEligible(peer.id)&&!s.hero.cores.includes(peer.id))s.hero.cores.push(peer.id);
  Object.assign(s.hero.mats,{staub:100,ess_feuer:20,ess_frost:20,ess_bindung:20,tinte:20,arkankristall:20});s.hero.mana=40;
+ const required=new Map();for(const id of profile.lessons){const [prefix,num]=id.split('-');required.set(prefix,Math.max(required.get(prefix)??0,Number(num)));}
+ // Supply the complete *test fixture* from the original practical recipes,
+ // in addition to the Nexus placement reserve. Do not change any prices or
+ // replenish after a paid lesson; each actual native debit must succeed.
+ let recipeMana=0;
+ for(const {taskId} of require('./approved-practical-recipes.json').recipes){
+  const [prefix,num]=taskId.split('-');if(Number(num)>(required.get(prefix)??0))continue;
+  const recipe=rules.practicalRequirement(taskId).recipe;recipeMana+=recipe.mana;
+  for(const [k,n] of Object.entries(recipe.materials))s.hero.mats[k]=(s.hero.mats[k]??0)+n;
+ }
+ s.hero.mana=Math.max(s.hero.mana,recipeMana);
+
  // All actual existing mentors are present for qualification fixtures; the
  // real workshop still validates mentor, prerequisites, costs and answers.
  s.present=['bann','geist','elementar','natur','verboten'].map(k=>g.SUBJ[k][1]);
@@ -161,7 +173,7 @@ for(const profile of [...nxApproved.profiles,...candidateProfiles])for(const see
   s.hero.level=3;A.equal(ports.game.nexusClassicQuote(target).eligible,false,'character level required');s.hero.level=4;
   s.hero.coreXp[cores[0]]=0;A.equal(ports.game.nexusClassicQuote(target).eligible,false,'core level required');s.hero.coreXp[cores[0]]=10;
   A.equal(ports.game.nexusClassicQuote(target).eligible,true);
-  for(const [k,n] of Object.entries(ports.game.nexusClassicQuote(target).materials))s.hero.mats[k]=Math.max(s.hero.mats[k]??0,n+8);s.hero.cu=10000;
+  for(const [k,n] of Object.entries(ports.game.nexusClassicQuote(target).materials))s.hero.mats[k]=(s.hero.mats[k]??0)+n+8;s.hero.cu=10000;
  }
  if(kraft){
   // Guild and earlier native cores are not handed to the test by the Nexus.
@@ -200,7 +212,6 @@ for(const profile of [...nxApproved.profiles,...candidateProfiles])for(const see
  A.equal(nexus.read().order.stage,'development');A.equal(nexus.read().canComplete,false);A.throws(()=>nexus.development(q()),/NEXUS_NATIVE_REQUIREMENTS/);
  // The canonical native study order remains the authority, not a hardcoded
  // THE-001..010 loop. Follow only the needed prefixes through their maxima.
- const required=new Map();for(const id of profile.lessons){const [prefix,num]=id.split('-');required.set(prefix,Math.max(required.get(prefix)??0,Number(num)));}
  for(const [prefix,max] of required)for(let i=1;i<=max;i++){
   const taskId=prefix+'-'+String(i).padStart(3,'0'),row=api.listResearch().rows.find(r=>r.taskId===taskId);
   A.ok(row,'actual next native lesson '+taskId);

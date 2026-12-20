@@ -60,7 +60,7 @@ test('Funke has native unknown-core gate, saved approved tasks, and cannot be gr
  A.throws(()=>api.development(request(s,api.read())),/NEXUS_NATIVE_REQUIREMENTS/);A.ok(!s.hero.cores.includes('funke'));
  const frost=setup({roll:0,known:['funke']});A.equal(frost.api.draw(request(frost.s)).order.target,'frostsplitter');
  for(let i=0;i<3;i++)A.equal(solve(frost.api,frost.s).status,'correct');A.deepEqual(frost.api.read().lessons,['THE-001','THE-002','THE-010']);A.throws(()=>frost.api.development(request(frost.s,frost.api.read())),/NEXUS_NATIVE_REQUIREMENTS/);
- const known=setup({roll:0,known:['funke','frostsplitter']});A.equal(known.api.draw(request(known.s)).order.target,null);
+ const known=setup({roll:0});for(const p of Approved.profiles)if(p.kind==='core'&&known.g.spellcraftNativeNexusPorts().game.nexusCoreEligible(p.id))known.s.hero.cores.push(p.id);A.equal(known.api.draw(request(known.s)).order.target,null);
 });
 test('ten percent: decline no reward, voluntary research reserves a real identity and requires local evidence',()=>{
  const {s,api}=setup({roll:95}),v=api.draw(request(s));A.equal(v.order.category,'no-result');const xp=s.hero.xp;

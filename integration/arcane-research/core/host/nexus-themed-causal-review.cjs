@@ -7,9 +7,15 @@
 const C=require('../nexus2/catalog'),N=require('../nexus2/model');
 const rows=new Map(C.aspects.map(a=>[a.id,a]));
 const distinct3=x=>Array.isArray(x)&&x.length===3&&new Set(x).size===3&&x.every(a=>rows.has(a));
-function generateThemedCausalChain({tier,seed,chain}){
+function generateThemedCausalChain({tier,seed,chain,context:requestedContext}){
  if(!distinct3(chain))throw Error('NEXUS_THEME_CHAIN');
- const [source,middle,target]=chain,context=C.contextFor(chain);
+ const [source,middle,target]=chain,inferred=C.contextFor(chain);
+ // Relations between legacy terms may belong exclusively to an approved
+ // laboratory context (Ohm's law/charge balance). Keep legacy generation
+ // unchanged unless that context is explicitly bound in the trusted spec.
+ if(requestedContext!==undefined&&(!C.contexts.includes(requestedContext)||inferred&&inferred!==requestedContext))throw Error('NEXUS_THEME_CONTEXT');
+ const context=requestedContext??inferred;
+ if(!chain.every(id=>C.aspectsFor(context).some(a=>a.id===id)))throw Error('NEXUS_THEME_CONTEXT');
  if(!N.link(source,middle,true,context)||!N.link(middle,target,true,context))throw Error('NEXUS_THEME_CAUSAL');
  // Use only existing named aspects as options in the middle tile. The same
  // evaluator, not a hardcoded answer flag, must distinguish a distractor.
