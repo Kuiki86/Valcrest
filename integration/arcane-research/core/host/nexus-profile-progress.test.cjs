@@ -265,3 +265,21 @@ test('tier IV independent networks require five paid tiles and both routes at ev
  A.ok(saved.counts.tierIVQualified>=15);A.ok(saved.profiles.filter(p=>p.tierVLocked).every(p=>!p.approvedPoolMember&&!p.drawAllowed));
  A.ok(Approved.profiles.every(p=>p.specs.every(s=>s.tier<=4)));
 });
+test('Chronomantie, muscle work, Vitalis and life observation preserve original source tasks and leave the unsupported cycle open',()=>{
+ const rows=project().rows,saved=load();
+ const complete=['zeitriss','zeitschleife','hast','012','natur_heilung','019','pair:012:natur_heilung','pair:019:steinhaut','pair:019:heiligeslicht','pair:019:arkanschild','pair:ERK-01:natur_heilung','pair:ERK-02:natur_heilung'];
+ const open='pair:ERK-03:natur_heilung';
+ for(const id of [...complete,open]){
+  const source=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);A.ok(source&&p,id);
+  A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id),id);
+  A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),source.tieredTasks.map(t=>[t.type,t.tier]),id);
+  A.equal(p.allTasksQualified,id!==open,id);A.equal(p.drawAllowed,false);A.equal(p.approvedPoolMember,false);
+  for(const t of p.tasks.filter(t=>t.proposal?.spec)){
+   A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);
+   if(t.proposal.spec.type===8){A.deepEqual(t.proposal.spec.aspects,['VIT2','VIT5','VIT6']);A.match(t.proposal.learningGoal,/Sphärenbindung ersetzt/);}
+  }
+ }
+ A.equal(saved.profiles.find(x=>x.id===open).tasks[1].proposal,undefined);
+ A.equal(saved.profiles.find(x=>x.id==='hast').tasks[0].proposal.source,'FAMILY:chrono-motion-and-work');
+ const chrono=rows.filter(x=>['zeitriss','zeitschleife','hast'].includes(x.id));A.ok(chrono.every(x=>x.mechanics[0].definition.chrono===1));
+});

@@ -175,7 +175,6 @@ jobs:
     env:
       NEXUS_NATIVE_SEED: ${{ matrix.seed }}
       NEXUS_TEST_COMMIT: ${{ github.event.pull_request.head.sha }}
-      NEXUS_NATIVE_REPORT: ${{ runner.temp }}/nexus-native-${{ matrix.seed }}.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -198,13 +197,15 @@ jobs:
           done
           printf 'Main=%s\nSpellcraft=%s\nDiscovery=%s\nArcaneResearch=%s\n' "$MAIN_SHA" "$SPELLCRAFT_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA"
       - name: Native research and Nexus seed contracts
+        env:
+          NEXUS_NATIVE_REPORT: ${{ runner.temp }}/nexus-native-${{ matrix.seed }}.json
         shell: bash
         run: |
           set -euo pipefail
           if [ "$NEXUS_NATIVE_SEED" = "0" ]; then
             node --test --test-reporter=dot integration/spellcraft/ports/native-study.contract.mjs
           else
-            node --test --test-reporter=dot --test-name-pattern='^Nexus .* seed (7|23): native learning, materials, resume, single reward$' integration/spellcraft/ports/native-study.contract.mjs
+            node --test --test-reporter=dot --test-name-pattern='^Nexus .* seed (7|23): native learning, materials, resume, single reward$|^Tier IV native partial seed (7|23): paid networks and locked profile$' integration/spellcraft/ports/native-study.contract.mjs
           fi
           node -e "const r=require(process.env.NEXUS_NATIVE_REPORT),a=require('node:assert/strict');a.equal(r.commit,process.env.NEXUS_TEST_COMMIT);a.equal(r.results.length,r.expectedProfiles);a.ok(r.expectedProfiles>0);a.ok(r.results.every(x=>x.seed===Number(process.env.NEXUS_NATIVE_SEED)&&x.status==='PASS'));console.log('Native profiles: '+r.results.length+'/'+r.expectedProfiles+' (seed '+process.env.NEXUS_NATIVE_SEED+')')"
       - name: Exact seed report
@@ -212,5 +213,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nexus-native-seed-${{ matrix.seed }}
-          path: ${{ env.NEXUS_NATIVE_REPORT }}
+          path: ${{ runner.temp }}/nexus-native-${{ matrix.seed }}.json
           if-no-files-found: error
