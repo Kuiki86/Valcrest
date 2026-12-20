@@ -80,7 +80,7 @@ function spellcraftNexusFusionRank(id){
 function spellcraftNexusCanGrantFusion(record,roles,checks){
  const E=spellcraftCombatEngines(),personal=Object.values(S.spellcraft?.personal??{});
  if(!record||record.source!=='nexus'||record.experimental!==false||record.schemaVersion!==1||
-  record.rank!==spellcraftNexusFusionRank(record.effectId)||!spellcraftPersonalFamilyOk(record,E)||
+  record.rank!==spellcraftNexusFusionRank(record.effectId)||!(spellcraftPersonalFamilyOk(record,E)||spellcraftStoryInsightEligible(record,E))||
   personal.some(e=>e?.effectId===record.effectId)||Object.hasOwn(S.spellcraft?.personal??{},'nexus-'+record.effectId)||
   !Array.isArray(roles)||roles.length!==2||new Set(roles).size!==2||!Array.isArray(checks))return false;
  const pairKey='pair:'+roles.slice().sort().join(':');

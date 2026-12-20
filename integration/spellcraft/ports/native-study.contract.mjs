@@ -27,7 +27,7 @@ const first=d=>design.tasks.find(t=>t.disciplineId===d);
 
 function setup(){
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
- const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','spellcraftNativeNexusPorts','SUBJ','saveOriginal:save','flush','loadSave','spellcraftStudyMentorHere','vcWorkshopHere','ACAD','FUSION','CORES','PROF_SPELLCRAFT','spellcraftCoreInfo','spellcraftLearnPublicPersonalCore','profKnows','coreRank','MGCURVE','spellcraftPersonalKnown','spellcraftPersonalCost'],{storage});
+ const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','spellcraftNativeNexusPorts','SUBJ','saveOriginal:save','flush','loadSave','spellcraftStudyMentorHere','vcWorkshopHere','ACAD','FUSION','CORES','PROF_SPELLCRAFT','spellcraftCoreInfo','spellcraftLearnPublicPersonalCore','profKnows','coreRank','MGCURVE','spellcraftPersonalKnown','spellcraftPersonalCost','spellcraftStorySpells','spellcraftStoryText','spellcraftCombatEngines'],{storage});
  g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;
  const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
  s.hero.mana=40;Object.assign(s.hero.mats,{staub:9,erz:9,teile:9,ess_feuer:9,ess_frost:9,ess_blitz:9,tinte:9});
@@ -296,7 +296,11 @@ for(const profile of [...nxApproved.profiles,...candidateProfiles])for(const see
  A.equal(nexus.read(false).canComplete,true);const before=s.spells.length,coins=s.hero.cu,clock=s.day*1440+s.min,priorStudy=s.study?.kraft,classicQuote=classic?ports.game.nexusClassicQuote(target):null,priorMats=structuredClone(s.hero.mats);
  A.equal(nexus.development(q()).order.reason,'developed');
  const countKnown=save=>pair?Object.values(save.spellcraft?.personal??{}).filter(x=>x.effectId===target&&x.source==='nexus'&&x.experimental===false).length:personal?Object.values(save.spellcraft?.personal??{}).filter(x=>x.effectId===target&&x.source==='lesson'&&x.rank===1).length:save.hero.cores.filter(k=>k===target).length;
- A.equal(countKnown(s),1);A.equal(s.spells.length,before);if(personal)A.equal(ports.game.nexusPersonalEligible(target),false);if(pair){A.equal(planPair(target).eligible,false);A.ok(g.spellcraftPersonalKnown().some(([,e])=>e.effectId===target));A.deepEqual(s.hero.mats,priorMats);A.equal(s.hero.cu,coins);}
+ A.equal(countKnown(s),1);A.equal(s.spells.length,before);if(personal)A.equal(ports.game.nexusPersonalEligible(target),false);if(pair){A.equal(planPair(target).eligible,false);A.ok(g.spellcraftPersonalKnown().some(([,e])=>e.effectId===target));A.deepEqual(s.hero.mats,priorMats);A.equal(s.hero.cu,coins);
+  const learned=g.spellcraftPersonalKnown().find(([,e])=>e.effectId===target);
+  if(learned?.[1].family==='insight'&&!learned[2]){A.ok(g.spellcraftStorySpells().some(([key])=>key===learned[0]));A.ok(g.spellcraftStoryText(learned[1],'Prüfung').includes(learned[1].name));A.ok(g.spellcraftPersonalCost(learned[1])>0);}
+  if(['pair:008:ERK-01','pair:ERK-02:hexblitz'].includes(target)){A.equal(learned[2],false,'narrative only: no combat promotion');A.ok(g.spellcraftStorySpells().some(([key])=>key===learned[0]));}
+ }
  if(classic){A.equal(s.hero.cu,coins-classicQuote.copper);for(const [k,n] of Object.entries(classicQuote.materials))A.equal(s.hero.mats[k],priorMats[k]-n);}
  if(kraft){A.equal(s.hero.cu,coins-ports.game.nexusKraftPrice);A.equal(s.day*1440+s.min,clock+120);A.equal(s.flags.kraftL,1);A.equal(s.study?.kraft,priorStudy);}
  const rewarded=structuredClone(s.hero),savedSpellcraft=structuredClone(s.spellcraft);A.throws(()=>nexus.development(q()));A.deepEqual(s.hero,rewarded);A.deepEqual(s.spellcraft,savedSpellcraft);
