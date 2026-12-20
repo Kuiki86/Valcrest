@@ -1,0 +1,3837 @@
+{
+  "schemaVersion": 1,
+  "policy": "REVIEW_ONLY_NOT_RUNTIME",
+  "sourceMain": "f88254016dcffa7b398036d2fd3976b7f2fe241d",
+  "researchPr": 264,
+  "researchTierVAllowed": true,
+  "spellRankVAllowed": false,
+  "scope": "All 203 canonical core/fusion profiles, excluding four separate forms/variants. Rank V never activated without final approval and native evidence.",
+  "sourceOriginalBlobs": {
+    "registry.json": "eb84b5979bf8492b16f99e10e04868ad7a7c2050",
+    "fusion_profiles.js": "3166d0acc86cffe83c1b7ebeb9b4487fdb3577ce",
+    "rune_permission.js": "5e1e5b6f6a5e209993d2852aa07d089dd119a0c4",
+    "rune_rules.js": "d8f63a9b80015d3ad3a0b57f835598b5b5e5efb1",
+    "spatial_engine.js": "079049004d4e5a0af1c4d7899748ffc547ea7ae4",
+    "structure_engine.js": "1c03b1b0df52fc8b3c0894ab683ebed8cb8320bb",
+    "acoustic_engine.js": "7957cba5f2bc6fa675ae9c446adcdc8d44600a0b",
+    "corpse_burst.js": "c7335742e11d7c98ae1366546a401f5fcf23502f",
+    "corpse_registry.js": "b99d7e33be8caff77338de442fb00c72a09bc860",
+    "animal_speech.js": "3d793132e04fe521da5f91e0ba0401da3ddf4061",
+    "creature_personality.js": "37fa2f6c0f4136700dc42d595c948f8b722d1fde",
+    "behavior_engine.js": "450a086dca3816d50345203492d76a2a5c95049e",
+    "world_transfer.js": "993773f51d6deda0c3f5835874068a1f418ae4bb"
+  },
+  "gates": [
+    "Original register and source-specific constraints unchanged unless owner approves",
+    "Do not create a second combat engine or save store",
+    "Host runtime, browser UI, real effects and logical negative cases; exact prerequisites and mana",
+    "Proof of native unlock, material and persistence in #264 remains separate",
+    "Rank V effects reviewed for each canonical profile; source rules are proposals, not grants"
+  ],
+  "counts": {
+    "profiles": 203,
+    "missingNative": 72,
+    "missingCores": 7,
+    "missingFusionRoutes": 65,
+    "rankVReview": 203
+  },
+  "profiles": [
+    {
+      "id": "funke",
+      "name": "Funke",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "frostsplitter",
+      "name": "Frostsplitter",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "arkanschild",
+      "name": "Arkaner Schild",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "fluchnadel",
+      "name": "Fluchnadel",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 1,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "segensklinge",
+      "name": "Segensklinge",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 1,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "giftklinge",
+      "name": "Giftklinge",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 1,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "funkenkugel",
+      "name": "Funkenkugel",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "trugbild",
+      "name": "Trugbild",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 1,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "blutpakt",
+      "name": "Blutpakt",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "loafluch",
+      "name": "Loa-Fluch",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "rattenschwarm",
+      "name": "Rattenschwarm",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "heiligeslicht",
+      "name": "Heiliges Licht",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "natur_heilung",
+      "name": "Lebenskraft",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "klingensturm",
+      "name": "Klingensturm",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "runenwall",
+      "name": "Runenwall",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "tiergeist",
+      "name": "Tiergeist",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "jaegermal",
+      "name": "J�germal",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 1,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "feuerball",
+      "name": "Feuerball",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 4,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "verwirrung",
+      "name": "Verwirrung",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "todesgriff",
+      "name": "Todesgriff",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 3,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "dornen",
+      "name": "Dornenranken",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 3,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "hexblitz",
+      "name": "Hextech-Blitz",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 3,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "leerenblick",
+      "name": "Leerenblick",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 3,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "lebensband",
+      "name": "Lebensband",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "sturmruf",
+      "name": "Sturmruf",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 3,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "steinhaut",
+      "name": "Steinhaut",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "zeitriss",
+      "name": "Zeitriss",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 3,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "zeitschleife",
+      "name": "Zeitschleife",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 4,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "hast",
+      "name": "Hast",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 4,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "kraftstoss",
+      "name": "Kraftsto�",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "kraftzug",
+      "name": "Kraftzug",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "schwebefeld",
+      "name": "Schwebefeld",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 4,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "schwerefeld",
+      "name": "Schwerefeld",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 3,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "umlenkfeld",
+      "name": "Umlenkfeld",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 3,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "implosion",
+      "name": "Implosion",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "mana": 4,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "001",
+      "name": "Trugzwilling",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Illusion",
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 5,
+      "requirements": [
+        [
+          "trugbild",
+          3
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "002",
+      "name": "W�chterrune",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Runenmagie",
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "003",
+      "name": "Seuchenfluch",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Voodoo / Nekromantie",
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 4,
+      "requirements": [
+        [
+          "todesgriff",
+          3
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "004",
+      "name": "Arkane Nullzone",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Bannmagie",
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 8,
+      "requirements": [
+        [
+          "arkanschild",
+          5
+        ]
+      ],
+      "minCharacterLevel": 10,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "005",
+      "name": "�therischer Impuls",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Verzauberung",
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 4,
+      "requirements": [
+        [
+          "verwirrung",
+          3
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "006",
+      "name": "�therische Hand",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Kraftwirken",
+      "effect": null,
+      "nativeState": "SECRET_NATIVE_TEACHER_RESTRICTED",
+      "blockers": [],
+      "mana": 5,
+      "requirements": [
+        [
+          "kraftstoss",
+          3
+        ],
+        [
+          "kraftzug",
+          3
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "007",
+      "name": "Sph�rentrug",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Illusion",
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 6,
+      "requirements": [
+        [
+          "trugbild",
+          4
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "008",
+      "name": "�therisches Sp�herauge",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Erkenntnis",
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 3,
+      "requirements": [
+        [
+          "jaegermal",
+          2
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "009",
+      "name": "Arkane Siegelrune",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Runenmagie",
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "CORE_TEACHER_BUNDLE_AND_HOST"
+      ],
+      "mana": 3,
+      "requirements": [
+        [
+          "runenwall",
+          2
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      },
+      "design": {
+        "status": "OWNER_DECISION_PENDING",
+        "sources": [
+          "rune_permission.js",
+          "rune_rules.js"
+        ],
+        "nativePlan": "Bind host-owned object IDs, preserve native access right, touch and protected checks. Owner/person/group/time-bound grant modes, persistent existing save.",
+        "rankVOriginal": "Delegation of access grant editing; source rules also define 50% structure reinforcement at rank V for the rune system; confirm applicability to seal with owner."
+      }
+    },
+    {
+      "id": "010",
+      "name": "Arkane Waffensch�pfung",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Beschw�rung",
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 5,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "011",
+      "name": "Sph�renwanderung",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Eldritch",
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "CORE_TEACHER_BUNDLE_AND_HOST"
+      ],
+      "mana": 8,
+      "requirements": [
+        [
+          "leerenblick",
+          5
+        ]
+      ],
+      "minCharacterLevel": 10,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      },
+      "design": {
+        "status": "OWNER_DECISION_PENDING",
+        "sources": [
+          "spatial_engine.js",
+          "world_transfer.js"
+        ],
+        "nativePlan": "Projection distinct from targetable body, concentration and validated boundaries; original requires Leerenblick V and level 10. Do not waive requirement.",
+        "rankVOriginal": "120 world minutes, 2000m range, stability 50, passenger support in rules; passenger host route requires verification."
+      }
+    },
+    {
+      "id": "012",
+      "name": "Arkane St�rkung",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Verzauberung",
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 3,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "015",
+      "name": "Arkane Desintegration",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Verwandlung",
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "CORE_TEACHER_BUNDLE_AND_HOST"
+      ],
+      "mana": 8,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      },
+      "design": {
+        "status": "OWNER_DECISION_PENDING",
+        "sources": [
+          "structure_engine.js",
+          "material_engine.js"
+        ],
+        "nativePlan": "Only eligible structure points and material tiers; protected, quest, artifact, occupied and obstructed targets excluded; no replacement material or actor damage.",
+        "rankVOriginal": "8d10, range 10, existing structural multiplier 2; retain material eligibility and native resistance."
+      }
+    },
+    {
+      "id": "016",
+      "name": "Arkane Rekonstruktion",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Verwandlung",
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "CORE_TEACHER_BUNDLE_AND_HOST"
+      ],
+      "mana": 2,
+      "requirements": [
+        [
+          "steinhaut",
+          1
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      },
+      "design": {
+        "status": "OWNER_DECISION_PENDING",
+        "sources": [
+          "structure_engine.js",
+          "material_engine.js"
+        ],
+        "nativePlan": "Repair damaged intact structure identity, capped at original maximum, reject missing matter until actual material adapter approved; native profession bonus only.",
+        "rankVOriginal": "6d8, touch, existing capped repair and profession bonus; not recreation of destroyed materials."
+      }
+    },
+    {
+      "id": "018",
+      "name": "Imperativer Impuls",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Verzauberung",
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 3,
+      "requirements": [
+        [
+          "verwirrung",
+          2
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "019",
+      "name": "Segen der Vitalit�t",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 4,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "ERK-01",
+      "name": "Arkane Analyse",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 2,
+      "requirements": [],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "ERK-02",
+      "name": "Sph�rensensorik",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 3,
+      "requirements": [
+        [
+          "ERK-01",
+          1
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "ERK-03",
+      "name": "Sph�renortung",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 4,
+      "requirements": [
+        [
+          "ERK-02",
+          2
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "G-023",
+      "name": "Gestaltwandlung",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 5,
+      "requirements": [
+        [
+          "tiergeist",
+          3
+        ],
+        [
+          "steinhaut",
+          2
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "G-026",
+      "name": "Wesenbeschw�rung",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "mana": 6,
+      "requirements": [
+        [
+          "rattenschwarm",
+          3
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "G-034",
+      "name": "Schallweben",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "CORE_TEACHER_BUNDLE_AND_HOST"
+      ],
+      "mana": 3,
+      "requirements": [
+        [
+          "kraftstoss",
+          2
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      },
+      "design": {
+        "status": "OWNER_DECISION_PENDING",
+        "sources": [
+          "acoustic_engine.js"
+        ],
+        "nativePlan": "Host-confirmed propagating sound signal with medium, obstruction, and silence fields; genuine sensing integration requires owner decision.",
+        "rankVOriginal": "8 fields sound-anchor range; no intrinsic damage or mind control."
+      }
+    },
+    {
+      "id": "leichenexplosion",
+      "name": "Leichenexplosion",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Voodoo / Nekromantie",
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "CORE_TEACHER_BUNDLE_AND_HOST"
+      ],
+      "mana": 3,
+      "requirements": [
+        [
+          "todesgriff",
+          3
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      },
+      "design": {
+        "status": "OWNER_DECISION_PENDING",
+        "sources": [
+          "corpse_burst.js",
+          "corpse_registry.js"
+        ],
+        "nativePlan": "Consume actual eligible host corpse once after loot resolution; shared damage, existing XP/loot and no extra reward; respect world/quest protection.",
+        "rankVOriginal": "Engine draft proposes count 3, flat bonus 5, radius 3, range 8; source explicitly marks figures beyond base roll as local balancing proposals. Final approval required."
+      }
+    },
+    {
+      "id": "tiersprache",
+      "name": "Tiersprache",
+      "kind": "core",
+      "roles": [],
+      "registryFamily": "Naturmagie",
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "CORE_TEACHER_BUNDLE_AND_HOST"
+      ],
+      "mana": 2,
+      "requirements": [
+        [
+          "tiergeist",
+          2
+        ]
+      ],
+      "minCharacterLevel": null,
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      },
+      "design": {
+        "status": "OWNER_DECISION_PENDING",
+        "sources": [
+          "animal_speech.js",
+          "creature_personality.js",
+          "behavior_engine.js",
+          "acoustic_engine.js"
+        ],
+        "nativePlan": "Use existing world and combat time, actual creature identity/senses/authorized memories, DM dialogue as suggestion only; no automatic control.",
+        "rankVOriginal": "60 game minutes, magical creatures eligible subject to cognitive rank and cooperation; native world/combat routing remains ungranted."
+      }
+    },
+    {
+      "id": "feuersturm",
+      "name": "Feuersturm",
+      "kind": "classic",
+      "roles": [
+        "feuer",
+        "wind"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "seelenfrost",
+      "name": "Seelenfrost",
+      "kind": "classic",
+      "roles": [
+        "frost",
+        "schatten"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "dampfstoss",
+      "name": "Dampfsto�",
+      "kind": "classic",
+      "roles": [
+        "feuer",
+        "frost"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "gewitter",
+      "name": "Gewitter",
+      "kind": "classic",
+      "roles": [
+        "blitz",
+        "wind"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "lavastrom",
+      "name": "Lavastrom",
+      "kind": "classic",
+      "roles": [
+        "feuer",
+        "erde"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "giftnebel",
+      "name": "Giftnebel",
+      "kind": "classic",
+      "roles": [
+        "natur",
+        "wind"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "heiligfeuer",
+      "name": "Heiliges Feuer",
+      "kind": "classic",
+      "roles": [
+        "licht",
+        "feuer"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "leerenblitz",
+      "name": "Leerenblitz",
+      "kind": "classic",
+      "roles": [
+        "leere",
+        "blitz"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "blutdornen",
+      "name": "Blutdornen",
+      "kind": "classic",
+      "roles": [
+        "blut",
+        "natur"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "sternenfall",
+      "name": "Sternenfall",
+      "kind": "classic",
+      "roles": [
+        "licht",
+        "arkan"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:004:ERK-01",
+      "name": "Gezielter Bann",
+      "kind": "fusion",
+      "roles": [
+        "004",
+        "ERK-01"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:004:ERK-02",
+      "name": "Gegenzauber",
+      "kind": "fusion",
+      "roles": [
+        "004",
+        "ERK-02"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:004:heiligeslicht",
+      "name": "Fluchbrechung",
+      "kind": "fusion",
+      "roles": [
+        "004",
+        "heiligeslicht"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:011:schwebefeld",
+      "name": "Sph�rensprung",
+      "kind": "fusion",
+      "roles": [
+        "011",
+        "schwebefeld"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:011:umlenkfeld",
+      "name": "Sph�renkonter",
+      "kind": "fusion",
+      "roles": [
+        "011",
+        "umlenkfeld"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:arkanschild:runenwall",
+      "name": "Arkane Barriere",
+      "kind": "fusion",
+      "roles": [
+        "arkanschild",
+        "runenwall"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:heiligeslicht:natur_heilung",
+      "name": "Heilritual",
+      "kind": "fusion",
+      "roles": [
+        "heiligeslicht",
+        "natur_heilung"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:zeitriss:zeitschleife",
+      "name": "Zeitstasis",
+      "kind": "fusion",
+      "roles": [
+        "zeitriss",
+        "zeitschleife"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:schwerefeld:umlenkfeld",
+      "name": "Gravitationsfeld",
+      "kind": "fusion",
+      "roles": [
+        "schwerefeld",
+        "umlenkfeld"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:hexblitz:kraftzug",
+      "name": "Polarit�tsfeld",
+      "kind": "fusion",
+      "roles": [
+        "hexblitz",
+        "kraftzug"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:heiligeslicht:umlenkfeld",
+      "name": "Lichtlenkung",
+      "kind": "fusion",
+      "roles": [
+        "heiligeslicht",
+        "umlenkfeld"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-023:trugbild",
+      "name": "Schattenpelz",
+      "kind": "fusion",
+      "roles": [
+        "G-023",
+        "trugbild"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-023:steinhaut",
+      "name": "Gepanzerte Tiergestalt",
+      "kind": "fusion",
+      "roles": [
+        "G-023",
+        "steinhaut"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-023:sturmruf",
+      "name": "Sturmfl�gel",
+      "kind": "fusion",
+      "roles": [
+        "G-023",
+        "sturmruf"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-023:natur_heilung",
+      "name": "Wildnisgestalt",
+      "kind": "fusion",
+      "roles": [
+        "G-023",
+        "natur_heilung"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:funke",
+      "name": "Feuerelementar",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "funke"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:frostsplitter",
+      "name": "Frostelementar",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "frostsplitter"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:hexblitz",
+      "name": "Blitzelementar",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "hexblitz"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:steinhaut",
+      "name": "Erdelementar",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "steinhaut"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:sturmruf",
+      "name": "Windelementar",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "sturmruf"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:dornen",
+      "name": "Naturelementar",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "dornen"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:heiligeslicht",
+      "name": "Lichtelementar",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "heiligeslicht"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:loafluch",
+      "name": "Schattenelementar",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "loafluch"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:blutpakt",
+      "name": "Blutelementar",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "blutpakt"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:leerenblick",
+      "name": "Leerenelementar",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "leerenblick"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:kraftstoss",
+      "name": "Arkanelementar",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "kraftstoss"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:tiergeist",
+      "name": "Geistergef�hrte",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "tiergeist"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:todesgriff",
+      "name": "Knochenw�chter",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "todesgriff"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-026:natur_heilung",
+      "name": "Lebensh�ter",
+      "kind": "fusion",
+      "roles": [
+        "G-026",
+        "natur_heilung"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:arkanschild:funke",
+      "name": "Flammenschild",
+      "kind": "fusion",
+      "roles": [
+        "arkanschild",
+        "funke"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:arkanschild:frostsplitter",
+      "name": "Frostschild",
+      "kind": "fusion",
+      "roles": [
+        "arkanschild",
+        "frostsplitter"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:arkanschild:funkenkugel",
+      "name": "Donnerschild",
+      "kind": "fusion",
+      "roles": [
+        "arkanschild",
+        "funkenkugel"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:arkanschild:steinhaut",
+      "name": "Steinschild",
+      "kind": "fusion",
+      "roles": [
+        "arkanschild",
+        "steinhaut"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:arkanschild:klingensturm",
+      "name": "Sturmschild",
+      "kind": "fusion",
+      "roles": [
+        "arkanschild",
+        "klingensturm"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:arkanschild:dornen",
+      "name": "Naturwall",
+      "kind": "fusion",
+      "roles": [
+        "arkanschild",
+        "dornen"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:arkanschild:heiligeslicht",
+      "name": "Sonnenschild",
+      "kind": "fusion",
+      "roles": [
+        "arkanschild",
+        "heiligeslicht"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:arkanschild:loafluch",
+      "name": "Schattenschild",
+      "kind": "fusion",
+      "roles": [
+        "arkanschild",
+        "loafluch"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:arkanschild:blutpakt",
+      "name": "Blutschild",
+      "kind": "fusion",
+      "roles": [
+        "arkanschild",
+        "blutpakt"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:arkanschild:leerenblick",
+      "name": "Leerenschild",
+      "kind": "fusion",
+      "roles": [
+        "arkanschild",
+        "leerenblick"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-034:arkanschild",
+      "name": "Stillefeld",
+      "kind": "fusion",
+      "roles": [
+        "G-034",
+        "arkanschild"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-02:G-034",
+      "name": "Echolot",
+      "kind": "fusion",
+      "roles": [
+        "G-034",
+        "ERK-02"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:015:G-034",
+      "name": "Resonanzbruch",
+      "kind": "fusion",
+      "roles": [
+        "G-034",
+        "015"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:G-034:kraftstoss",
+      "name": "Sonic Boom",
+      "kind": "fusion",
+      "roles": [
+        "G-034",
+        "kraftstoss"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-02:jaegermal",
+      "name": "�therische Spurensuche",
+      "kind": "fusion",
+      "roles": [
+        "ERK-02",
+        "jaegermal"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:002:ERK-02",
+      "name": "�therisches Fr�hwarnsystem",
+      "kind": "fusion",
+      "roles": [
+        "ERK-02",
+        "002"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-02:ERK-03",
+      "name": "�therischer Kompass",
+      "kind": "fusion",
+      "roles": [
+        "ERK-03",
+        "ERK-02"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-03:jaegermal",
+      "name": "Sph�renf�hrte",
+      "kind": "fusion",
+      "roles": [
+        "ERK-03",
+        "jaegermal"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:008:ERK-03",
+      "name": "Auge des Suchenden",
+      "kind": "fusion",
+      "roles": [
+        "ERK-03",
+        "008"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:011:ERK-03",
+      "name": "Sph�ren�bergreifende Ortung",
+      "kind": "fusion",
+      "roles": [
+        "ERK-03",
+        "011"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-01:ERK-03",
+      "name": "Artefaktresonanz",
+      "kind": "fusion",
+      "roles": [
+        "ERK-03",
+        "ERK-01"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:009:ERK-03",
+      "name": "�therischer Peilsender",
+      "kind": "fusion",
+      "roles": [
+        "ERK-03",
+        "009"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:002:ERK-03",
+      "name": "Sph�renpeilnetz",
+      "kind": "fusion",
+      "roles": [
+        "ERK-03",
+        "002"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:008:heiligeslicht",
+      "name": "Brennauge",
+      "kind": "fusion",
+      "roles": [
+        "008",
+        "heiligeslicht"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:008:trugbild",
+      "name": "Verschleiertes Sp�herauge",
+      "kind": "fusion",
+      "roles": [
+        "008",
+        "trugbild"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:009:heiligeslicht",
+      "name": "Totenweihe",
+      "kind": "fusion",
+      "roles": [
+        "009",
+        "heiligeslicht"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:012:018:ALT-029",
+      "name": "Aura der Autorit�t",
+      "kind": "fusion",
+      "roles": [
+        "012",
+        "018"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:012:018:ALT-051",
+      "name": "Stimme der Autorit�t",
+      "kind": "fusion",
+      "roles": [
+        "012",
+        "018"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:015:ERK-01:ALT-036",
+      "name": "Arkane Pr�zision",
+      "kind": "fusion",
+      "roles": [
+        "015",
+        "ERK-01"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:015:ERK-01:ALT-066",
+      "name": "Bruchpunktanalyse",
+      "kind": "fusion",
+      "roles": [
+        "015",
+        "ERK-01"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:016:hexblitz:ALT-043",
+      "name": "Galvanische Rekonstruktion",
+      "kind": "fusion",
+      "roles": [
+        "016",
+        "hexblitz"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:016:hexblitz:ALT-047",
+      "name": "Hextech-Instandsetzung",
+      "kind": "fusion",
+      "roles": [
+        "016",
+        "hexblitz"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:004:ERK-01:ALT-071",
+      "name": "Sichere Fluchanalyse",
+      "kind": "fusion",
+      "roles": [
+        "004",
+        "ERK-01"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:019:natur_heilung",
+      "name": "Segen der Erneuerung",
+      "kind": "fusion",
+      "roles": [
+        "019",
+        "natur_heilung"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:019:verwirrung",
+      "name": "Segen der Entschlossenheit",
+      "kind": "fusion",
+      "roles": [
+        "019",
+        "verwirrung"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:010:funke",
+      "name": "Flamme (Hybrid)",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "funke"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:010:frostsplitter",
+      "name": "Frost (Hybrid)",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "frostsplitter"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:010:hexblitz",
+      "name": "Donner (Hybrid)",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "hexblitz"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:010:dornen",
+      "name": "Dornen (Hybrid)",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "dornen"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:010:heiligeslicht",
+      "name": "Sonne (Hybrid)",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "heiligeslicht"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:010:loafluch",
+      "name": "Schatten (Hybrid)",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "loafluch"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:010:blutpakt",
+      "name": "Blut (Hybrid)",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "blutpakt"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:010:leerenblick",
+      "name": "Leere (Hybrid)",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "leerenblick"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:feuerball:leichenexplosion",
+      "name": "Methanexplosion",
+      "kind": "fusion",
+      "roles": [
+        "leichenexplosion",
+        "feuerball"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:giftklinge:leichenexplosion",
+      "name": "Korrosionsexplosion",
+      "kind": "fusion",
+      "roles": [
+        "leichenexplosion",
+        "giftklinge"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:009:todesgriff",
+      "name": "Totenbann",
+      "kind": "fusion",
+      "roles": [
+        "009",
+        "todesgriff"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:016:funke",
+      "name": "Arkane Schwei�ung",
+      "kind": "fusion",
+      "roles": [
+        "016",
+        "funke"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:016:steinhaut",
+      "name": "Kristallrekonstruktion",
+      "kind": "fusion",
+      "roles": [
+        "016",
+        "steinhaut"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:016:natur_heilung",
+      "name": "Organische Regeneration",
+      "kind": "fusion",
+      "roles": [
+        "016",
+        "natur_heilung"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:006:016",
+      "name": "Arkane Feinmechanik",
+      "kind": "fusion",
+      "roles": [
+        "016",
+        "006"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:009:016",
+      "name": "Runenrekonstruktion",
+      "kind": "fusion",
+      "roles": [
+        "016",
+        "009"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:004:019",
+      "name": "Aura der L�uterung",
+      "kind": "fusion",
+      "roles": [
+        "019",
+        "004"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:arkanschild:segensklinge",
+      "name": "Aura der Vergeltung",
+      "kind": "fusion",
+      "roles": [
+        "arkanschild",
+        "segensklinge"
+      ],
+      "registryFamily": null,
+      "effect": null,
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:002:009",
+      "name": "W�chtersiegel",
+      "kind": "fusion",
+      "roles": [
+        "009",
+        "002"
+      ],
+      "registryFamily": "seal",
+      "effect": "alarm",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:009:trugbild",
+      "name": "Verborgenes Siegel",
+      "kind": "fusion",
+      "roles": [
+        "009",
+        "trugbild"
+      ],
+      "registryFamily": "seal",
+      "effect": "veil",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:009:zeitriss",
+      "name": "Zeitschloss",
+      "kind": "fusion",
+      "roles": [
+        "009",
+        "zeitriss"
+      ],
+      "registryFamily": "seal",
+      "effect": "timer",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:004:009",
+      "name": "Bannsiegel",
+      "kind": "fusion",
+      "roles": [
+        "009",
+        "004"
+      ],
+      "registryFamily": "seal",
+      "effect": "banWard",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:009:ERK-02",
+      "name": "Erkennungssiegel",
+      "kind": "fusion",
+      "roles": [
+        "009",
+        "ERK-02"
+      ],
+      "registryFamily": "seal",
+      "effect": "signature",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:001:010",
+      "name": "Unsichtbare Klinge",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "001"
+      ],
+      "registryFamily": "blade",
+      "effect": "invisible",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:002:010",
+      "name": "W�chterklinge",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "002"
+      ],
+      "registryFamily": "blade",
+      "effect": "watch",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:010:zeitriss",
+      "name": "Zeitklinge",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "zeitriss"
+      ],
+      "registryFamily": "blade",
+      "effect": "slow",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:004:010",
+      "name": "Bannklinge",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "004"
+      ],
+      "registryFamily": "blade",
+      "effect": "dispel",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:010:trugbild",
+      "name": "Trugklingen",
+      "kind": "fusion",
+      "roles": [
+        "010",
+        "trugbild"
+      ],
+      "registryFamily": "blade",
+      "effect": "decoy",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:011:trugbild",
+      "name": "Schleierwanderung",
+      "kind": "fusion",
+      "roles": [
+        "011",
+        "trugbild"
+      ],
+      "registryFamily": "astral",
+      "effect": "conceal",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:011:tiergeist",
+      "name": "Seelenwanderung",
+      "kind": "fusion",
+      "roles": [
+        "011",
+        "tiergeist"
+      ],
+      "registryFamily": "astral",
+      "effect": "spirit",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:009:011",
+      "name": "Sph�renanker",
+      "kind": "fusion",
+      "roles": [
+        "011",
+        "009"
+      ],
+      "registryFamily": "astral",
+      "effect": "anchor",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:002:011",
+      "name": "W�chterwanderung",
+      "kind": "fusion",
+      "roles": [
+        "011",
+        "002"
+      ],
+      "registryFamily": "astral",
+      "effect": "sentinel",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:011:zeitriss",
+      "name": "Zeitwanderung",
+      "kind": "fusion",
+      "roles": [
+        "011",
+        "zeitriss"
+      ],
+      "registryFamily": "astral",
+      "effect": "pastTrace",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:012:steinhaut",
+      "name": "Titanengestalt",
+      "kind": "fusion",
+      "roles": [
+        "012",
+        "steinhaut"
+      ],
+      "registryFamily": "boost",
+      "effect": "STR",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:012:sturmruf",
+      "name": "Schnelligkeit des Sturms",
+      "kind": "fusion",
+      "roles": [
+        "012",
+        "sturmruf"
+      ],
+      "registryFamily": "boost",
+      "effect": "GES",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:012:natur_heilung",
+      "name": "Segen der Lebenskraft",
+      "kind": "fusion",
+      "roles": [
+        "012",
+        "natur_heilung"
+      ],
+      "registryFamily": "boost",
+      "effect": "KON",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:012:ERK-01",
+      "name": "Arkane Erleuchtung",
+      "kind": "fusion",
+      "roles": [
+        "012",
+        "ERK-01"
+      ],
+      "registryFamily": "boost",
+      "effect": "INT",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:006:012",
+      "name": "Titanenhand",
+      "kind": "fusion",
+      "roles": [
+        "012",
+        "006"
+      ],
+      "registryFamily": "boost",
+      "effect": "grip",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:015:funke",
+      "name": "Thermolyse",
+      "kind": "fusion",
+      "roles": [
+        "015",
+        "funke"
+      ],
+      "registryFamily": "structure",
+      "effect": "heat",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:015:frostsplitter",
+      "name": "Kryofraktur",
+      "kind": "fusion",
+      "roles": [
+        "015",
+        "frostsplitter"
+      ],
+      "registryFamily": "structure",
+      "effect": "brittle",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:015:hexblitz",
+      "name": "Elektrolyse",
+      "kind": "fusion",
+      "roles": [
+        "015",
+        "hexblitz"
+      ],
+      "registryFamily": "structure",
+      "effect": "electrolysis",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:015:giftklinge",
+      "name": "Korrosion",
+      "kind": "fusion",
+      "roles": [
+        "015",
+        "giftklinge"
+      ],
+      "registryFamily": "structure",
+      "effect": "corrosion",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:015:leerenblick",
+      "name": "Materieentkopplung",
+      "kind": "fusion",
+      "roles": [
+        "015",
+        "leerenblick"
+      ],
+      "registryFamily": "structure",
+      "effect": "decouple",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:004:015",
+      "name": "Siegelbrecher",
+      "kind": "fusion",
+      "roles": [
+        "015",
+        "004"
+      ],
+      "registryFamily": "structure",
+      "effect": "sealBreak",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:009:015",
+      "name": "Zerfallsrune",
+      "kind": "fusion",
+      "roles": [
+        "015",
+        "009"
+      ],
+      "registryFamily": "structure",
+      "effect": "delayed",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:015:zeitriss",
+      "name": "Beschleunigter Verfall",
+      "kind": "fusion",
+      "roles": [
+        "015",
+        "zeitriss"
+      ],
+      "registryFamily": "structure",
+      "effect": "decay",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:016:arkanschild",
+      "name": "Regenerierender Schild",
+      "kind": "fusion",
+      "roles": [
+        "016",
+        "arkanschild"
+      ],
+      "registryFamily": "structure",
+      "effect": "shield",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:016:zeitschleife",
+      "name": "Bewahrende Rekonstruktion",
+      "kind": "fusion",
+      "roles": [
+        "016",
+        "zeitschleife"
+      ],
+      "registryFamily": "structure",
+      "effect": "preserve",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING",
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:018:G-034",
+      "name": "Fl�sterbefehl",
+      "kind": "fusion",
+      "roles": [
+        "018",
+        "G-034"
+      ],
+      "registryFamily": "command",
+      "effect": "signal",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:018:loafluch",
+      "name": "Schreckensbefehl",
+      "kind": "fusion",
+      "roles": [
+        "018",
+        "loafluch"
+      ],
+      "registryFamily": "command",
+      "effect": "fear",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:018:hast",
+      "name": "Zeitgebot",
+      "kind": "fusion",
+      "roles": [
+        "018",
+        "hast"
+      ],
+      "registryFamily": "command",
+      "effect": "timed",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:018:tiergeist",
+      "name": "Instinktbefehl",
+      "kind": "fusion",
+      "roles": [
+        "018",
+        "tiergeist"
+      ],
+      "registryFamily": "command",
+      "effect": "instinct",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:002:018",
+      "name": "Imperative W�chterrune",
+      "kind": "fusion",
+      "roles": [
+        "018",
+        "002"
+      ],
+      "registryFamily": "command",
+      "effect": "alarm",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "DEFERRED_TRIGGER_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:011:018",
+      "name": "Sph�renfl�stern",
+      "kind": "fusion",
+      "roles": [
+        "018",
+        "011"
+      ],
+      "registryFamily": "command",
+      "effect": "astral",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:019:steinhaut",
+      "name": "Segen der Standhaftigkeit",
+      "kind": "fusion",
+      "roles": [
+        "019",
+        "steinhaut"
+      ],
+      "registryFamily": "vitality",
+      "effect": "steadfast",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:019:heiligeslicht",
+      "name": "Segen des Lichts",
+      "kind": "fusion",
+      "roles": [
+        "019",
+        "heiligeslicht"
+      ],
+      "registryFamily": "vitality",
+      "effect": "light",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:019:arkanschild",
+      "name": "Lebensbastion",
+      "kind": "fusion",
+      "roles": [
+        "019",
+        "arkanschild"
+      ],
+      "registryFamily": "vitality",
+      "effect": "bastion",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:019:lebensband",
+      "name": "Gemeinschaft des Lebens",
+      "kind": "fusion",
+      "roles": [
+        "019",
+        "lebensband"
+      ],
+      "registryFamily": "vitality",
+      "effect": "sharing",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "FUSION_QUOTE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-01:heiligeslicht",
+      "name": "Spektralanalyse",
+      "kind": "fusion",
+      "roles": [
+        "ERK-01",
+        "heiligeslicht"
+      ],
+      "registryFamily": "insight",
+      "effect": "spectrum",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-01:steinhaut",
+      "name": "Struktursicht",
+      "kind": "fusion",
+      "roles": [
+        "ERK-01",
+        "steinhaut"
+      ],
+      "registryFamily": "insight",
+      "effect": "fatigue",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:009:ERK-01",
+      "name": "Entschl�sselung",
+      "kind": "fusion",
+      "roles": [
+        "ERK-01",
+        "009"
+      ],
+      "registryFamily": "insight",
+      "effect": "script",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:008:ERK-01",
+      "name": "Sph�renmikroskopie",
+      "kind": "fusion",
+      "roles": [
+        "ERK-01",
+        "008"
+      ],
+      "registryFamily": "insight",
+      "effect": "microstructure",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-01:natur_heilung",
+      "name": "Vitalanalyse",
+      "kind": "fusion",
+      "roles": [
+        "ERK-01",
+        "natur_heilung"
+      ],
+      "registryFamily": "insight",
+      "effect": "vitals",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-01:trugbild",
+      "name": "Illusionsanalyse",
+      "kind": "fusion",
+      "roles": [
+        "ERK-01",
+        "trugbild"
+      ],
+      "registryFamily": "insight",
+      "effect": "illusion",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-01:ERK-02",
+      "name": "Sph�renradar",
+      "kind": "fusion",
+      "roles": [
+        "ERK-02",
+        "ERK-01"
+      ],
+      "registryFamily": "insight",
+      "effect": "outline",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-02:trugbild",
+      "name": "Blick durch den Schleier",
+      "kind": "fusion",
+      "roles": [
+        "ERK-02",
+        "trugbild"
+      ],
+      "registryFamily": "insight",
+      "effect": "veilTrace",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-02:natur_heilung",
+      "name": "Lebenssinn",
+      "kind": "fusion",
+      "roles": [
+        "ERK-02",
+        "natur_heilung"
+      ],
+      "registryFamily": "insight",
+      "effect": "life",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-02:hexblitz",
+      "name": "Hextech-Sensorik",
+      "kind": "fusion",
+      "roles": [
+        "ERK-02",
+        "hexblitz"
+      ],
+      "registryFamily": "insight",
+      "effect": "hextech",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:011:ERK-02",
+      "name": "Sph�renblick",
+      "kind": "fusion",
+      "roles": [
+        "ERK-02",
+        "011"
+      ],
+      "registryFamily": "insight",
+      "effect": "rift",
+      "nativeState": "NATIVE_BINDING_OR_ROLE_MISSING",
+      "blockers": [
+        "CORE_ROLE_MISSING"
+      ],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    },
+    {
+      "id": "pair:ERK-03:natur_heilung",
+      "name": "Ruf des Lebens",
+      "kind": "fusion",
+      "roles": [
+        "ERK-03",
+        "natur_heilung"
+      ],
+      "registryFamily": "insight",
+      "effect": "knownLife",
+      "nativeState": "QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN",
+      "blockers": [],
+      "rankV": {
+        "status": "OWNER_REVIEW_REQUIRED",
+        "runtimeEnabled": false
+      }
+    }
+  ]
+}
