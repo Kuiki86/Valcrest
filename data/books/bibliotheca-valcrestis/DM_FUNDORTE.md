@@ -1,6 +1,6 @@
 # Bibliotheca Valcrestis – DM-Fundorte und Verteilung
 
-**Status:** Vorschlag für die Spielleitung / PR-Entwurf. Die Orte sind konkrete Platzierungsvorschläge, noch keine gesetzten Loot-Spawns. Ein Buch kann als Fund, Leihgabe, Kauf oder Abschrift erscheinen. Das Lesen schaltet keine Zauber, Forschungsaufträge oder Quests frei.
+**Status:** Veröffentlicht als DM-Verteilungsplan. Die Orte sind konkrete Platzierungsvorschläge, keine automatisch gesetzten Loot-Spawns. Ein Buch kann als Fund, Leihgabe, Kauf oder Abschrift erscheinen. Das Lesen schaltet keine Zauber, Forschungsaufträge oder Quests frei.
 
 ## Verteilungsregeln
 
