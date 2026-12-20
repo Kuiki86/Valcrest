@@ -319,7 +319,7 @@ test('prepared acoustic, seal and reconstruction profiles retain canonical tasks
  const echo=saved.profiles.find(x=>x.id==='pair:ERK-02:G-034');
  A.ok(echo.tasks.every(t=>t.proposal.limitation.includes('keine Laufzeit-Distanzbeziehung')));
  const light=saved.profiles.find(x=>x.id==='heiligeslicht');
- A.ok(light.allTasksQualified&&!light.drawAllowed);A.deepEqual(light.tasks.map(t=>t.tier),[1,2,2]);
+ A.ok(light.allTasksQualified&&light.approvedPoolMember&&!light.drawAllowed);A.deepEqual(light.tasks.map(t=>t.tier),[1,2,2]);
  A.deepEqual(light.tasks[0].proposal.spec,{type:0,tier:1,chain:['VIT1','VIT2','VIT6']});
  A.deepEqual(light.tasks[1].proposal.spec,{type:8,tier:2,aspects:['VIT2','VIT5','VIT6']});
  A.deepEqual(light.tasks[2].proposal.spec,{type:2,tier:2,chain:['VIT5','VIT6','VIT7']});
@@ -370,7 +370,7 @@ test('fictional curse lessons use registered native combat conditions; historica
   const row=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
   A.equal(row.mechanics[0].definition.k,'dmg');
   if(id==='blutpakt')A.equal(row.mechanics[0].definition.el,'blut');else A.equal(row.mechanics[0].definition.cond,'cursed');
-  A.equal(p.allTasksQualified,true,id);A.equal(p.approvedPoolMember,false,id);A.equal(p.drawAllowed,false,id);
+  A.equal(p.allTasksQualified,true,id);A.equal(p.approvedPoolMember,true,id);A.equal(p.drawAllowed,false,id);
   A.deepEqual(p.lessons,[...row.directLessons,...row.proposedLessons].map(x=>x.id),id);
   A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),row.tieredTasks.map(t=>[t.type,t.tier]),id);
   for(const t of p.tasks){

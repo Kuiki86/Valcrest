@@ -6931,6 +6931,383 @@
           }
         ]
       }
+    },
+    {
+      "id": "heiligeslicht",
+      "kind": "core",
+      "revision": "owner-review-75e9f28319ee-20261220-v1",
+      "lessons": [
+        "VIT-002",
+        "OPT-002",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "VIT1",
+            "VIT2",
+            "VIT6"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 2,
+          "aspects": [
+            "VIT2",
+            "VIT5",
+            "VIT6"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "VIT5",
+            "VIT6",
+            "VIT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "dcc25dc1f74d98769c3603b7f399d66dbcc4013e",
+        "workflowRun": 50682351961,
+        "job": 156390605553,
+        "seedJobs": {
+          "0": 156390605553,
+          "7": 156390605654,
+          "23": 156390605379
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "75e9f28319ee4331892e0fc7c6e16f74774f3ff36a522764aab23a08239673fe",
+        "approval": "explicit owner approval, four profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "VIT-002"
+            ],
+            "learningGoal": "Lichtbezogene Lebensprozesse und Atmung im Zellkontext unterscheiden, entsprechend der direkten Lehrreferenz.",
+            "limitation": "Didaktische Analogie: Photosynthese oder Zellatmung sind keine Erklärung unmittelbarer magischer Heilung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "PREVIOUS_SEMANTIC_REVIEW"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "VIT-002",
+              "OPT-002",
+              "VIT-009"
+            ],
+            "learningGoal": "Pflanzliche Lichtnahrung von biologischer Zellversorgung unterscheiden. Die zweite Aufgabe untersucht Zellkontext und Substrattransport; die dritte den Nutzen der Zellatmung für die Energieversorgung bei Erholung. Sphärenbindung ersetzt auf derselben Stufe einen nicht belegten Regelkreis: Zellumgebung und Substrattransport sind Grundlagen der Zellatmung.",
+            "limitation": "Kein Modell einer direkten Lichtheilung, keine Gleichsetzung pflanzlicher Lichtnahrung mit menschlichen Lebenspunkten, keine Änderung der nativen Heilwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:light-healing-cell-supply"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "VIT-002",
+              "OPT-002",
+              "VIT-009"
+            ],
+            "learningGoal": "Pflanzliche Lichtnahrung von biologischer Zellversorgung unterscheiden. Die zweite Aufgabe untersucht Zellkontext und Substrattransport; die dritte den Nutzen der Zellatmung für die Energieversorgung bei Erholung.",
+            "limitation": "Kein Modell einer direkten Lichtheilung, keine Gleichsetzung pflanzlicher Lichtnahrung mit menschlichen Lebenspunkten, keine Änderung der nativen Heilwirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:light-healing-cell-supply"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fluchnadel",
+      "kind": "core",
+      "revision": "owner-review-109f776fcd6f-20261220-v1",
+      "lessons": [
+        "ARC-003",
+        "VIT-010",
+        "VIT-012"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "ARC12",
+            "ARC13",
+            "ARC15"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ARC12",
+            "ARC14",
+            "ARC13"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "ARC12",
+            "ARC14",
+            "ARC13",
+            "ARC15"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "dcc25dc1f74d98769c3603b7f399d66dbcc4013e",
+        "workflowRun": 50682351961,
+        "job": 156390605553,
+        "seedJobs": {
+          "0": 156390605553,
+          "7": 156390605654,
+          "23": 156390605379
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "109f776fcd6fcb4fc02b80642cd14804ddf49f4eeeac7d8305167feebb68e93c",
+        "approval": "explicit owner approval, four profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "In der Sphärenlehre des Arkanums gilt: Ein Zeichen kann einen Bezug symbolisieren, doch erst eine tatsächlich ausgelöste Fluchwirkung zeichnet ein lebendes Ziel. Untersuche das Fluchsiegel, die Wirkpotenz und den bedingten Rückfluss. Ein bloßes Siegel ist weder Schaden noch Heilung.",
+            "limitation": "Fiktives Valcrest-Modell: Fluchstatus nur bei registrierter Fluchwirkung und lebendem Ziel; Blut-Rückfluss nur beim Bluttreffer auf ein bereits verfluchtes Ziel. Keine Fernwirkung durch Ähnlichkeit, keine reale Ritualanleitung, keine neue Schadens-, Zustands- oder Heilregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-curse-binding"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "In der Sphärenlehre des Arkanums gilt: Ein Zeichen kann einen Bezug symbolisieren, doch erst eine tatsächlich ausgelöste Fluchwirkung zeichnet ein lebendes Ziel. Untersuche das Fluchsiegel, die Wirkpotenz und den bedingten Rückfluss. Ein bloßes Siegel ist weder Schaden noch Heilung.",
+            "limitation": "Fiktives Valcrest-Modell: Fluchstatus nur bei registrierter Fluchwirkung und lebendem Ziel; Blut-Rückfluss nur beim Bluttreffer auf ein bereits verfluchtes Ziel. Keine Fernwirkung durch Ähnlichkeit, keine reale Ritualanleitung, keine neue Schadens-, Zustands- oder Heilregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-curse-binding"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "In der Sphärenlehre des Arkanums gilt: Ein Zeichen kann einen Bezug symbolisieren, doch erst eine tatsächlich ausgelöste Fluchwirkung zeichnet ein lebendes Ziel. Untersuche das Fluchsiegel, die Wirkpotenz und den bedingten Rückfluss. Ein bloßes Siegel ist weder Schaden noch Heilung.",
+            "limitation": "Fiktives Valcrest-Modell: Fluchstatus nur bei registrierter Fluchwirkung und lebendem Ziel; Blut-Rückfluss nur beim Bluttreffer auf ein bereits verfluchtes Ziel. Keine Fernwirkung durch Ähnlichkeit, keine reale Ritualanleitung, keine neue Schadens-, Zustands- oder Heilregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-curse-binding"
+          }
+        ]
+      }
+    },
+    {
+      "id": "loafluch",
+      "kind": "core",
+      "revision": "owner-review-3083cf1e9399-20261220-v1",
+      "lessons": [
+        "ARC-003",
+        "VIT-010",
+        "VIT-012"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "ARC12",
+            "ARC13",
+            "ARC15"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ARC12",
+            "ARC14",
+            "ARC13"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "ARC12",
+            "ARC14",
+            "ARC13",
+            "ARC15"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "dcc25dc1f74d98769c3603b7f399d66dbcc4013e",
+        "workflowRun": 50682351961,
+        "job": 156390605553,
+        "seedJobs": {
+          "0": 156390605553,
+          "7": 156390605654,
+          "23": 156390605379
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "3083cf1e93996124847b3d6417e638b6051c8291ab7e864016b730797276d354",
+        "approval": "explicit owner approval, four profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "In der Sphärenlehre des Arkanums gilt: Ein Zeichen kann einen Bezug symbolisieren, doch erst eine tatsächlich ausgelöste Fluchwirkung zeichnet ein lebendes Ziel. Untersuche das Fluchsiegel, die Wirkpotenz und den bedingten Rückfluss. Ein bloßes Siegel ist weder Schaden noch Heilung.",
+            "limitation": "Fiktives Valcrest-Modell: Fluchstatus nur bei registrierter Fluchwirkung und lebendem Ziel; Blut-Rückfluss nur beim Bluttreffer auf ein bereits verfluchtes Ziel. Keine Fernwirkung durch Ähnlichkeit, keine reale Ritualanleitung, keine neue Schadens-, Zustands- oder Heilregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-curse-binding"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "In der Sphärenlehre des Arkanums gilt: Ein Zeichen kann einen Bezug symbolisieren, doch erst eine tatsächlich ausgelöste Fluchwirkung zeichnet ein lebendes Ziel. Untersuche das Fluchsiegel, die Wirkpotenz und den bedingten Rückfluss. Ein bloßes Siegel ist weder Schaden noch Heilung.",
+            "limitation": "Fiktives Valcrest-Modell: Fluchstatus nur bei registrierter Fluchwirkung und lebendem Ziel; Blut-Rückfluss nur beim Bluttreffer auf ein bereits verfluchtes Ziel. Keine Fernwirkung durch Ähnlichkeit, keine reale Ritualanleitung, keine neue Schadens-, Zustands- oder Heilregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-curse-binding"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-010",
+              "VIT-012"
+            ],
+            "learningGoal": "In der Sphärenlehre des Arkanums gilt: Ein Zeichen kann einen Bezug symbolisieren, doch erst eine tatsächlich ausgelöste Fluchwirkung zeichnet ein lebendes Ziel. Untersuche das Fluchsiegel, die Wirkpotenz und den bedingten Rückfluss. Ein bloßes Siegel ist weder Schaden noch Heilung.",
+            "limitation": "Fiktives Valcrest-Modell: Fluchstatus nur bei registrierter Fluchwirkung und lebendem Ziel; Blut-Rückfluss nur beim Bluttreffer auf ein bereits verfluchtes Ziel. Keine Fernwirkung durch Ähnlichkeit, keine reale Ritualanleitung, keine neue Schadens-, Zustands- oder Heilregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-curse-binding"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blutpakt",
+      "kind": "core",
+      "revision": "owner-review-7cc01fd914b0-20261220-v1",
+      "lessons": [
+        "ARC-003",
+        "VIT-006",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 1,
+          "chain": [
+            "ARC12",
+            "ARC14",
+            "ARC15"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 2,
+          "aspects": [
+            "ARC13",
+            "ARC14",
+            "ARC15"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ARC12",
+            "ARC14",
+            "ARC13",
+            "ARC15"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "dcc25dc1f74d98769c3603b7f399d66dbcc4013e",
+        "workflowRun": 50682351961,
+        "job": 156390605553,
+        "seedJobs": {
+          "0": 156390605553,
+          "7": 156390605654,
+          "23": 156390605379
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "7cc01fd914b06c9376f80a2d59b8241f09693bb89d769ea48ba510cb0209b66f",
+        "approval": "explicit owner approval, four profiles, draft only, 2026-12-20",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Ein Fluchsiegel schafft in Valcrests Lehre die Voraussetzung eines Rückflusses, aber es ist nicht selbst dessen Quelle. Unterscheide die Wirkpotenz des bestätigten Treffers vom Fluchsiegel und vom Rückfluss. Nur die vorgesehene Blutwirkung am bereits gezeichneten Ziel erfüllt die gemeinsame Bedingung.",
+            "limitation": "Original hitEnemy: Heilberechnung aus dem Schadenswert vor Resistenz und Schild samt vorhandenen Kombomodifikatoren, nicht aus tatsächlichem LP-Verlust. Kein Blutpakt als biologischer Stofftransport, keine reale Opferhandlung, keine geänderte Heilung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-curse-blood-return"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Ein Fluchsiegel schafft in Valcrests Lehre die Voraussetzung eines Rückflusses, aber es ist nicht selbst dessen Quelle. Unterscheide die Wirkpotenz des bestätigten Treffers vom Fluchsiegel und vom Rückfluss. Nur die vorgesehene Blutwirkung am bereits gezeichneten Ziel erfüllt die gemeinsame Bedingung. Sphärenbindung ersetzt die nicht belegte Pakt-Stabilisierung auf gleicher Stufe: Fluchsiegel und Wirkpotenz sind gemeinsame Voraussetzungen des Rückflusses bei einem gültigen Bluttreffer.",
+            "limitation": "Original hitEnemy: Heilberechnung aus dem Schadenswert vor Resistenz und Schild samt vorhandenen Kombomodifikatoren, nicht aus tatsächlichem LP-Verlust. Kein Blutpakt als biologischer Stofftransport, keine reale Opferhandlung, keine geänderte Heilung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-curse-blood-return"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-003",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Ein Fluchsiegel schafft in Valcrests Lehre die Voraussetzung eines Rückflusses, aber es ist nicht selbst dessen Quelle. Unterscheide die Wirkpotenz des bestätigten Treffers vom Fluchsiegel und vom Rückfluss. Nur die vorgesehene Blutwirkung am bereits gezeichneten Ziel erfüllt die gemeinsame Bedingung.",
+            "limitation": "Original hitEnemy: Heilberechnung aus dem Schadenswert vor Resistenz und Schild samt vorhandenen Kombomodifikatoren, nicht aus tatsächlichem LP-Verlust. Kein Blutpakt als biologischer Stofftransport, keine reale Opferhandlung, keine geänderte Heilung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:arcana-native-curse-blood-return"
+          }
+        ]
+      }
     }
   ]
 }

@@ -13,7 +13,10 @@ function generateThemedCausalChain({tier,seed,chain,context:requestedContext}){
  // Relations between legacy terms may belong exclusively to an approved
  // laboratory context (Ohm's law/charge balance). Keep legacy generation
  // unchanged unless that context is explicitly bound in the trusted spec.
- if(requestedContext!==undefined&&(!C.contexts.includes(requestedContext)||inferred&&inferred!==requestedContext))throw Error('NEXUS_THEME_CONTEXT');
+ // Extended contexts can deliberately reuse a narrower context's approved
+ // aspects. Validate the explicit context and its actual directed edges,
+ // not the inferred default from the most specialized aspect.
+ if(requestedContext!==undefined&&!C.contexts.includes(requestedContext))throw Error('NEXUS_THEME_CONTEXT');
  const context=requestedContext??inferred;
  if(!chain.every(id=>C.aspectsFor(context).some(a=>a.id===id)))throw Error('NEXUS_THEME_CONTEXT');
  if(!N.link(source,middle,true,context)||!N.link(middle,target,true,context))throw Error('NEXUS_THEME_CAUSAL');
