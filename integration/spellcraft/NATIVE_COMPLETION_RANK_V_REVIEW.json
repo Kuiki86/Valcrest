@@ -831,13 +831,14 @@
         "runtimeEnabled": false
       },
       "design": {
-        "status": "OWNER_DECISION_PENDING",
+        "status": "OWNER_MECHANIC_APPROVED_RANK_V_PENDING",
         "sources": [
           "rune_permission.js",
           "rune_rules.js"
         ],
         "nativePlan": "Bind host-owned object IDs, preserve native access right, touch and protected checks. Owner/person/group/time-bound grant modes, persistent existing save.",
-        "rankVOriginal": "Delegation of access grant editing; source rules also define 50% structure reinforcement at rank V for the rune system; confirm applicability to seal with owner."
+        "rankVOriginal": "Delegation of access grant editing; source rules also define 50% structure reinforcement at rank V for the rune system; confirm applicability to seal with owner.",
+        "approval": "Native Türen, Truhen und ausdrücklich versiegelbare Objekte; vorhandene Quest- und Zugangsrechte nie umgehen."
       }
     },
     {
@@ -881,13 +882,14 @@
         "runtimeEnabled": false
       },
       "design": {
-        "status": "OWNER_DECISION_PENDING",
+        "status": "OWNER_MECHANIC_APPROVED_RANK_V_PENDING",
         "sources": [
           "spatial_engine.js",
           "world_transfer.js"
         ],
         "nativePlan": "Projection distinct from targetable body, concentration and validated boundaries; original requires Leerenblick V and level 10. Do not waive requirement.",
-        "rankVOriginal": "120 world minutes, 2000m range, stability 50, passenger support in rules; passenger host route requires verification."
+        "rankVOriginal": "120 world minutes, 2000m range, stability 50, passenger support in rules; passenger host route requires verification.",
+        "approval": "Originalvoraussetzung Leerenblick V und Heldenlevel 10 beibehalten; vollständig entwickeln und testen, vor Rang-V-Freigabe nicht erreichbar."
       }
     },
     {
@@ -926,13 +928,14 @@
         "runtimeEnabled": false
       },
       "design": {
-        "status": "OWNER_DECISION_PENDING",
+        "status": "OWNER_MECHANIC_APPROVED_RANK_V_PENDING",
         "sources": [
           "structure_engine.js",
           "material_engine.js"
         ],
         "nativePlan": "Only eligible structure points and material tiers; protected, quest, artifact, occupied and obstructed targets excluded; no replacement material or actor damage.",
-        "rankVOriginal": "8d10, range 10, existing structural multiplier 2; retain material eligibility and native resistance."
+        "rankVOriginal": "8d10, range 10, existing structural multiplier 2; retain material eligibility and native resistance.",
+        "approval": "Ausschließlich existierende Strukturpunkte; originale Schutz-, Material- und Sichtlinienregeln. Keine Lebewesen oder geschützte Objekte."
       }
     },
     {
@@ -959,13 +962,14 @@
         "runtimeEnabled": false
       },
       "design": {
-        "status": "OWNER_DECISION_PENDING",
+        "status": "OWNER_MECHANIC_APPROVED_RANK_V_PENDING",
         "sources": [
           "structure_engine.js",
           "material_engine.js"
         ],
         "nativePlan": "Repair damaged intact structure identity, capped at original maximum, reject missing matter until actual material adapter approved; native profession bonus only.",
-        "rankVOriginal": "6d8, touch, existing capped repair and profession bonus; not recreation of destroyed materials."
+        "rankVOriginal": "6d8, touch, existing capped repair and profession bonus; not recreation of destroyed materials.",
+        "approval": "Vorhandene beschädigte Strukturen reparieren, keine geschützten Objekte, keine vernichtete oder fehlende Materie."
       }
     },
     {
@@ -1140,12 +1144,13 @@
         "runtimeEnabled": false
       },
       "design": {
-        "status": "OWNER_DECISION_PENDING",
+        "status": "OWNER_MECHANIC_APPROVED_RANK_V_PENDING",
         "sources": [
           "acoustic_engine.js"
         ],
         "nativePlan": "Host-confirmed propagating sound signal with medium, obstruction, and silence fields; genuine sensing integration requires owner decision.",
-        "rankVOriginal": "8 fields sound-anchor range; no intrinsic damage or mind control."
+        "rankVOriginal": "8 fields sound-anchor range; no intrinsic damage or mind control.",
+        "approval": "Hörbare Ablenkung nach tatsächlicher vorhandener Wahrnehmungslogik, keine automatische Zielumleitung und kein garantierter Schaden."
       }
     },
     {
@@ -1172,13 +1177,14 @@
         "runtimeEnabled": false
       },
       "design": {
-        "status": "OWNER_DECISION_PENDING",
+        "status": "OWNER_MECHANIC_APPROVED_RANK_V_PENDING",
         "sources": [
           "corpse_burst.js",
           "corpse_registry.js"
         ],
         "nativePlan": "Consume actual eligible host corpse once after loot resolution; shared damage, existing XP/loot and no extra reward; respect world/quest protection.",
-        "rankVOriginal": "Engine draft proposes count 3, flat bonus 5, radius 3, range 8; source explicitly marks figures beyond base roll as local balancing proposals. Final approval required."
+        "rankVOriginal": "Engine draft proposes count 3, flat bonus 5, radius 3, range 8; source explicitly marks figures beyond base roll as local balancing proposals. Final approval required.",
+        "approval": "Nur vorhandene zulässige tote Gegner über Original-Leichenregister einmalig verbrauchen; kein zusätzlicher Loot/XP, keine geschützten Körper. Balancewerte getrennt abnehmen."
       }
     },
     {
@@ -1205,7 +1211,7 @@
         "runtimeEnabled": false
       },
       "design": {
-        "status": "OWNER_DECISION_PENDING",
+        "status": "OWNER_MECHANIC_APPROVED_RANK_V_PENDING",
         "sources": [
           "animal_speech.js",
           "creature_personality.js",
@@ -1213,7 +1219,8 @@
           "acoustic_engine.js"
         ],
         "nativePlan": "Use existing world and combat time, actual creature identity/senses/authorized memories, DM dialogue as suggestion only; no automatic control.",
-        "rankVOriginal": "60 game minutes, magical creatures eligible subject to cognitive rank and cooperation; native world/combat routing remains ungranted."
+        "rankVOriginal": "60 game minutes, magical creatures eligible subject to cognitive rank and cooperation; native world/combat routing remains ungranted.",
+        "approval": "Originale Dialog-/DM-Schnittstelle und Tierpersönlichkeiten für tatsächliche Welt- und Kampftiere; nur bekanntes Wissen, keine automatische Kontrolle."
       }
     },
     {
@@ -3834,5 +3841,17 @@
         "runtimeEnabled": false
       }
     }
-  ]
+  ],
+  "rankVProgression": {
+    "status": "OWNER_DIRECTION_APPROVED_RUNTIME_LOCKED",
+    "existingLevelCap": 20,
+    "proposedLevelCap": 25,
+    "requiredLevel": 25,
+    "requiresCoreSpecificMasterExam": true,
+    "rankUntilExam": 4,
+    "rankVRuntimeEnabled": false,
+    "researchTierVDoesNotGrantMastery": true,
+    "exactXpThreshold": "draft candidate pending balance check (255 total core XP; 105 XP for levels 21–25)",
+    "fusionRankVAcquisition": "pending separate approval; do not infer from core-level gate"
+  }
 }
