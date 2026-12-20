@@ -595,9 +595,10 @@ function garMod(ctx){const it=garWorn();if(!it||!ctx||!GARCTX.includes(ctx.a)||!
 function garDM(){const it=garWorn();if(!it)return'';const g=GAR[IT[it.def].gar];return`\n\nGARDEROBE: Der Held trägt ${g.n}${garVisible()?'':' (unter Rüstung verdeckt, keine Wirkung)'}. Bei Etikette-Proben eines konkreten Anlasses gib im check-Objekt "anlass" (${GARCTX.join('/')}) und optional "pref" (-1/0/1, nur etablierte NPC-Vorliebe) an; das Outfit gibt keinen Zutritt, Rang oder Einladung.`}
 /* ============ P2f Magic 2.0 RC2 – Kernlevel, Ladeprobe/Rückkopplung, Blutrisiko, Korruptionsinstabilität, Fusion, Hast, Runenexklusivität ============ */
 /* Quelle: Masterkompendium Kap. 05 (MA01–MA24, A01–A07, B01–B05). Bestehende Kernwerte/Schulen/Kosten bleiben (MA24). */
-const MGCURVE=[[0,1],[10,5],[30,10],[75,15],[150,20]];
+// Rank-V draft: continue native core XP; mastery remains capped at IV until the separate examination and release gate are implemented.
+const MGCURVE=[[0,1],[10,5],[30,10],[75,15],[150,20],[255,25]];
 function coreXP(core){const h=H();return((h.coreXp||{})[core]||0)+S.spells.filter(s=>s.core===core).reduce((a,s)=>a+(s.uses||0),0)}
-function coreLv(core){const x=coreXP(core);for(let i=MGCURVE.length-1;i>=0;i--){if(x>=MGCURVE[i][0]){if(i===MGCURVE.length-1)return 20;const[a,la]=MGCURVE[i],[b,lb]=MGCURVE[i+1];return Math.min(lb,la+Math.floor((x-a)*(lb-la)/(b-a)))}}return 1}
+function coreLv(core){const x=coreXP(core);for(let i=MGCURVE.length-1;i>=0;i--){if(x>=MGCURVE[i][0]){if(i===MGCURVE.length-1)return MGCURVE[i][1];const[a,la]=MGCURVE[i],[b,lb]=MGCURVE[i+1];return Math.min(lb,la+Math.floor((x-a)*(lb-la)/(b-a)))}}return 1}
 const coreRank=core=>{const l=coreLv(core);return l>=20?4:l>=15?3:l>=10?2:l>=5?1:0};
 const mgRed=core=>Math.min(.5,(coreLv(core)-1)/38);
 // B02/B04: Ladeprobe beim Aufladen
