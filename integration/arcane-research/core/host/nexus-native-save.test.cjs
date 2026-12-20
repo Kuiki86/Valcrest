@@ -8,7 +8,7 @@ const Model=require('../nexus2/model'),Approved=require('./nexus-approved-catalo
 function setup({roll=50,random=()=>0,known=[]}={}){
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
  globalThis.ValcrestSpellcraftNativePrimitives=require(path.join(root,'data/spellcraft-native-primitives.js'));
- const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeNexusPorts','saveOriginal:save','flush','loadSave','SUBJ','coreXP','ACAD','FUSION','CORES','FORB','FUSPRICE','spellcraftCompleteClassicResearch'],{storage});
+ const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeNexusPorts','saveOriginal:save','flush','loadSave','SUBJ','coreXP','ACAD','FUSION','CORES','FORB','FUSPRICE','spellcraftCompleteClassicResearch','spellcraftLearnPublicPersonalCore'],{storage});
  g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;g.U().screen='game';g.U().view='story';
  const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
  s.hero.cores=[...known];s.hero.coreXp={};s.spells=[];Object.assign(s.hero.mats,{staub:30,ess_bindung:10,tinte:10,arkankristall:10});
@@ -60,7 +60,7 @@ test('Funke has native unknown-core gate, saved approved tasks, and cannot be gr
  A.throws(()=>api.development(request(s,api.read())),/NEXUS_NATIVE_REQUIREMENTS/);A.ok(!s.hero.cores.includes('funke'));
  const frost=setup({roll:0,known:['funke']});A.equal(frost.api.draw(request(frost.s)).order.target,'frostsplitter');
  for(let i=0;i<3;i++)A.equal(solve(frost.api,frost.s).status,'correct');A.deepEqual(frost.api.read().lessons,['THE-001','THE-002','THE-010']);A.throws(()=>frost.api.development(request(frost.s,frost.api.read())),/NEXUS_NATIVE_REQUIREMENTS/);
- const known=setup({roll:0});for(const p of Approved.profiles)if(p.kind==='core'&&known.g.spellcraftNativeNexusPorts().game.nexusCoreEligible(p.id))known.s.hero.cores.push(p.id);A.equal(known.api.draw(request(known.s)).order.target,null);
+ const known=setup({roll:0});const ports=known.g.spellcraftNativeNexusPorts();for(const p of Approved.profiles)if(p.kind==='core'&&ports.game.nexusCoreEligible(p.id))known.s.hero.cores.push(p.id);let changed;do{changed=false;for(const p of Approved.profiles)if(p.kind==='core'&&ports.game.nexusPersonalEligible(p.id)){A.equal(known.g.spellcraftLearnPublicPersonalCore(p.id),true);changed=true;}}while(changed);A.equal(known.api.draw(request(known.s)).order.target,null);
 });
 test('ten percent: decline no reward, voluntary research reserves a real identity and requires local evidence',()=>{
  const {s,api}=setup({roll:95}),v=api.draw(request(s));A.equal(v.order.category,'no-result');const xp=s.hero.xp;

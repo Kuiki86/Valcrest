@@ -1181,6 +1181,304 @@
         "candidateFingerprint": "3202d4c4337d05b003c2a85683b2550ff7adcb01b540bf4bdea27d15c5e5ffc1",
         "approval": "explicit owner approval, draft only, 2026-12-20"
       }
+    },
+    {
+      "id": "jaegermal",
+      "kind": "core",
+      "revision": "optica-observation-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "OPT-002",
+        "OPT-009"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "2beaa306ccad1f6a9b7efcc168318aafce6a89e6",
+        "workflowRun": 50600274882,
+        "job": 156133399994,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "b30693db430020ef02d6a4ed2fe7dc8c70ebc8d45b91c12fdc4b119d694de4d2",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "008",
+      "kind": "core",
+      "revision": "optica-observation-20261220-v1",
+      "lessons": [
+        "OPT-002",
+        "OPT-009",
+        "OPT-008"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4"
+          ],
+          "branch": "OPT8"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "OPT3",
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "2beaa306ccad1f6a9b7efcc168318aafce6a89e6",
+        "workflowRun": 50600274882,
+        "job": 156133399994,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "e2422cd0e21a643fd34b78c361307a87f54146c2215f37eff8c77206f1539176",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "ERK-01",
+      "kind": "core",
+      "revision": "insight-spectrum-analysis-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "ALC-016",
+        "OPT-005"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "OPT3",
+            "OPT4",
+            "OPT5"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "OPT2",
+            "OPT3",
+            "OPT4",
+            "OPT5"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ARC5",
+            "OPT5",
+            "OPT6"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "2beaa306ccad1f6a9b7efcc168318aafce6a89e6",
+        "workflowRun": 50600274882,
+        "job": 156133399994,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "86dc3e4e70d4167d3870986914177d22db3857f6d9396c5e9c9cf3e183120059",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "ERK-02",
+      "kind": "core",
+      "revision": "insight-field-sensor-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "ARC-008",
+        "ELE-010"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ],
+          "branch": "OPT5"
+        },
+        {
+          "type": 3,
+          "tier": 3,
+          "aspects": [
+            "ARC7",
+            "ARC8",
+            "ARC6"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "2beaa306ccad1f6a9b7efcc168318aafce6a89e6",
+        "workflowRun": 50600274882,
+        "job": 156133399994,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "db0f40ff6eec7cbcceabd0cb73ce04d14d4f3d2bce36f0af151e3d1e850f11ba",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "ERK-03",
+      "kind": "core",
+      "revision": "insight-tracking-20261220-v1",
+      "lessons": [
+        "ARC-007",
+        "ARC-008",
+        "OPT-009"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        },
+        {
+          "type": 3,
+          "tier": 3,
+          "aspects": [
+            "ARC7",
+            "ARC8",
+            "ARC6"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ],
+          "branch": "OPT5"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "OPT3",
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "2beaa306ccad1f6a9b7efcc168318aafce6a89e6",
+        "workflowRun": 50600274882,
+        "job": 156133399994,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "baf23d4c2c28776ac786ac9a2be6f6f954b90f26db0396097d64388f3f4e697d",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
     }
   ]
 }

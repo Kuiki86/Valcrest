@@ -140,3 +140,15 @@ test('canonical insight fusion effects drive the next three profile templates wi
   }
  }
 });
+
+test('illusion and veil trace research preserves native effect distinction and canonical difficulty',()=>{
+ const rows=project().rows,saved=load();
+ for(const [id,effect,theme] of [['pair:ERK-01:trugbild','illusion','insight-fusion-optical-illusion'],['pair:ERK-02:trugbild','veilTrace','insight-fusion-veil-trace']]){
+  const source=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
+  A.equal(source.mechanics[0].definition.effect,effect);A.equal(p.theme,theme);
+  A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));
+  A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),source.tieredTasks.map(t=>[t.type,t.tier]));
+  A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.equal(p.drawAllowed,false);
+  for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);A.ok(t.proposal.spec.chain.every(x=>x.startsWith('OPT')));}
+ }
+});
