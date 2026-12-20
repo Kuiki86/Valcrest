@@ -6,13 +6,13 @@ const label=a=>info.get(a)?.name??a, rules=[
  'Verbinde Ursprung und Ziel entlang der Pfeile. Wähle eine passende Zwischentafel.',
  'Verbinde beide Zieltafeln mit demselben Ursprung. Teile Zwischenwege, wo es möglich ist.',
  'Ergänze die fehlende Fachtafel. Lies die Beziehungen in Pfeilrichtung.',
- 'Die Antwort einer Resonanz soll durch Dämpfung begrenzt werden. Setze den Stabilitätsanker zwischen Resonanz und Potenz.',
+ 'Vervollständige den gerichteten Zusammenhang mit der passenden stabilisierenden Zwischentafel. Beachte das Lehrmodell und seine Randbedingungen.',
  'Finde den kürzesten zulässigen Weg. Die Zahl der Tafeln ist auf das unabhängig ermittelte Minimum begrenzt.',
  'Eine falsche Tafel wurde eingesetzt. Ersetze sie und vervollständige den gerichteten Weg.',
  'Verwende nur Beziehungen, die im angegebenen Lehrmodell eine Ursache und Wirkung beschreiben.',
  'Schließe den Kreislauf von Flüssigkeit über Dampf und Kondensation zurück zur Flüssigkeit. Er verbindet drei unterschiedliche Tafeln.',
  'Führe beide Ursprungstafeln zu einem gemeinsamen Knoten. Beide Richtungen müssen stimmen.',
- 'Verbinde beide unterschiedlichen Ziele, nutze den vorgeschriebenen Knoten und minimiere die Tafeln.'];
+ 'Verbinde beide unterschiedlichen Ziele, belege alle markierten Pflichtknoten und minimiere die Tafeln.'];
 let p,a={},history=[],h=0,selected=null,observed=new Set(),researched=new Set(),native=null,nativeView=null;
 const board=$('n2-board'),rack=$('n2-rack');
 const partOf=k=>p?.components?.findIndex(c=>c.cells.includes(k))??-1;
@@ -20,7 +20,8 @@ const partLabel=i=>['Teilnetz I','Teilnetz II'][i]??'';
 const partColor=i=>['#79cfc4','#c0a3ed'][i]??'#89c8d6';
 let bounds=null,view=null,drag=null,ghost=null,highlight=null;const pointers=new Map();let gesture=null;
 const add=(el,v,t)=>{let o=document.createElement('option');o.value=v;o.textContent=t;el.append(o);};
-C.types.forEach((v,i)=>add($('n2-type'),i,v));for(let i=1;i<=5;i++)add($('n2-tier'),i,['','I · Grundlagen','II · Zusammenhänge','III · Anwendung','IV · Vertiefung','V · Meisterforschung'][i]);
+const typeLabel=i=>i===8?'Sphärenbindung':C.types[i];
+C.types.forEach((v,i)=>add($('n2-type'),i,typeLabel(i)));for(let i=1;i<=5;i++)add($('n2-tier'),i,['','I · Grundlagen','II · Zusammenhänge','III · Anwendung','IV · Vertiefung','V · Meisterforschung'][i]);
 function allowedTiers(){let min=N.minTiers[+$('n2-type').value];for(const o of $('n2-tier').options)o.disabled=+o.value<min;if(+$('n2-tier').value<min)$('n2-tier').value=min;}
 function start(){allowedTiers();let seed=$('n2-seed').valueAsNumber;try{p=N.generate(+$('n2-type').value,+$('n2-tier').value,seed);}catch(e){put('n2-status','Ungültiges Versuchssiegel oder Lehrfeld.');return;}clearDrag();pointers.clear();gesture=null;bounds=null;view=null;a={...p.initial};history=[];h=0;selected=Object.keys(p.slots)[0];$('n2-hints').replaceChildren();$('n2-hint').disabled=false;put('n2-status','');put('n2-goal',rules[p.type]+(p.advanced?' Verknüpfe mehrere Disziplinen. Verschiedene Fachtafeln und Feldwege können zu denselben Erkenntnissen führen.':'') );put('n2-profile',`${p.advanced?'Vertieftes Lehrnetz · ':''}Stufe ${p.tier} · Radius ${p.radius} · ${Valcrest.hex(p.radius).length} Hexfelder, davon ${Object.keys(p.slots).length} belegbar · ${p.causal?'nur Ursache → Wirkung':'gerichtete Lehrbeziehungen'}`);palette();draw();relations();}
 function palette(){
@@ -89,8 +90,8 @@ function installNativeView(v){
  const samePuzzle=old&&old.index===n.index&&old.board.seed===n.board.seed;
  nativeView=n;p=n.board;a={...n.answer};
  if(!samePuzzle){clearDrag();pointers.clear();gesture=null;bounds=null;view=null;selected=Object.keys(p.slots)[0];}
- put('n2-profile',`Prüfung ${n.index+1}/${n.count} · ${C.types[p.type]} · Stufe ${p.tier}`);
- put('n2-goal',p.components?'Verbinde in jedem Teilnetz dessen Ursprung mit dessen Ziel. Beide Netze müssen vollständig gelöst sein; das Tafelbudget gilt gemeinsam.'+(p.optimal?' Nutze insgesamt die kürzeste zulässige Lösung.':'')+(p.requireSlots.length?' Belege zusätzlich den markierten Pflichtknoten.':''):rules[p.type]+(p.context===C.signalContext?' Signalmodell: Empfang ist kein sicherer Identitätsnachweis. Auslösung nur bei passender Messantwort, erreichter Schwelle und erfülltem Filter.':p.context===C.electricaContext?' Lehrmodell: Quell- und Prüfladung unterscheiden; gespeicherte Ladung und RC-Entladung gelten unter den angezeigten Randbedingungen.':p.context===C.loadContext?' Lastmodell: Gewichtskraft und Stützkraft am selben Körper; die resultierende Kraft bestimmt seine Driftänderung. Bei Null bleibt die Drift konstant.':p.context===C.dynamicsContext?' Lehrschienenmodell: Kräftebilanz bei gegebener Masse, gerichtete Drift, Wechselwirkung an zwei Körpern.':'') );const scroll=samePuzzle?rack.scrollTop:0;palette();rack.scrollTop=scroll;updateRackNav();draw();relations();
+ put('n2-profile',`Prüfung ${n.index+1}/${n.count} · ${typeLabel(p.type)} · Stufe ${p.tier}`);
+ put('n2-goal',p.components?'Verbinde in jedem Teilnetz dessen Ursprung mit dessen Ziel. Beide Netze müssen vollständig gelöst sein; das Tafelbudget gilt gemeinsam.'+(p.optimal?' Nutze insgesamt die kürzeste zulässige Lösung.':'')+(p.requireSlots.length?' Belege zusätzlich alle markierten Pflichtknoten.':''):rules[p.type]+(p.context===C.signalContext?' Signalmodell: Empfang ist kein sicherer Identitätsnachweis. Auslösung nur bei passender Messantwort, erreichter Schwelle und erfülltem Filter.':p.context===C.electricaContext?' Lehrmodell: Quell- und Prüfladung unterscheiden; gespeicherte Ladung und RC-Entladung gelten unter den angezeigten Randbedingungen.':p.context===C.loadContext?' Lastmodell: Gewichtskraft und Stützkraft am selben Körper; die resultierende Kraft bestimmt seine Driftänderung. Bei Null bleibt die Drift konstant.':p.context===C.dynamicsContext?' Lehrschienenmodell: Kräftebilanz bei gegebener Masse, gerichtete Drift, Wechselwirkung an zwei Körpern.':'') );const scroll=samePuzzle?rack.scrollTop:0;palette();rack.scrollTop=scroll;updateRackNav();draw();relations();
 }
 function nativeEdit(change){
  try{const r=native.place(change);if(r.view)installNativeView(r.view);

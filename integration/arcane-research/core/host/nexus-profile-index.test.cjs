@@ -33,3 +33,11 @@ test('rejects fake profile, swapped effect roles, missing decision-46 references
   [r=>r.entries.pop(),'REVIEW_COVERAGE'],
  ]){const r=copy();change(r);A.throws(()=>project(r),new RegExp('NEXUS_PROFILE_'+code));}
 });
+
+test('quoted imperative alarm remains blocked without native deferred execution',()=>{
+ const row=project().rows.find(x=>x.id==='pair:002:018');
+ A.deepEqual(row.mechanics,[{family:'imperative',definition:'alarm'}]);
+ A.ok(row.nativeQuote);A.equal(row.nativeStatus,'NATIVE_BINDING_OR_ROLE_MISSING');
+ A.ok(row.blockers.includes('NATIVE_DEFERRED_TRIGGER_MISSING'));
+ A.ok(row.blockers.includes('MISSING_NATIVE_EVIDENCE'));A.equal(row.drawEligible,false);
+});

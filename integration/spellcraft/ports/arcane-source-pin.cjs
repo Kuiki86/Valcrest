@@ -36,6 +36,7 @@ const signalNexus=Object.freeze({
  'nexus2/presenter.js':'1a360eb88953a0c64e86052e86632860ff6b7f82e36c508730578189c0727fe4'
 });
 const tierIVNexus=Object.freeze({...signalNexus,'nexus2/model.js':'fb033d365a9d37b3ae234e3b468bcf38228d7de70944581bb99560223f815666','nexus2/presenter.js':'d00b4d0c107671394d5f57613a4ad3b8827b4092ebeb016d156ddca4ef436c0d'});
+const bindingLabelNexus=Object.freeze({...tierIVNexus,'nexus2/presenter.js':'78b6e3ca1e5d59d4b1d6f4a0659ef70f4b8082558222ec9a4384af1c70a721c2'});
 const dynamicsHtml='b717aa5f088967e8d63405a8ad09a1b60c57572de318ac053a4a5c5dfd018be0';
 function scriptsOf(html){
  const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
@@ -67,7 +68,7 @@ function assertApproved(root,sourceCommit,targetCommit=null){
  const expectedScripts=pinnedScripts.flatMap(s=>s==='nexus2/presenter.js'?['nexus2/placement.js',s]:extended&&s==='mechanica/model.js'?['mechanica/dynamics.js',s]:[s]);
  if(JSON.stringify(scriptsOf(currentHtml))!==JSON.stringify(expectedScripts))throw Error('ARCANE_NEXUS_UI_SCRIPT_LIST');
  const presenterHash=createHash('sha256').update(readCurrent('nexus2/presenter.js')).digest('hex');
- const contextExtension=[tierIVNexus,signalNexus,dynamicsNexus].find(pins=>pins['nexus2/presenter.js']===presenterHash)??null;
+ const contextExtension=[bindingLabelNexus,tierIVNexus,signalNexus,dynamicsNexus].find(pins=>pins['nexus2/presenter.js']===presenterHash)??null;
  for(const [file,expected] of Object.entries(nexusUI)){
   const actual=createHash('sha256').update(readCurrent(file)).digest('hex');
   if(actual!==(extended&&file==='index.html'?dynamicsHtml:contextExtension&&file==='nexus2/presenter.js'?contextExtension[file]:expected))throw Error('ARCANE_NEXUS_UI_PIN:'+file);

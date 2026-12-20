@@ -265,7 +265,7 @@ test('tier IV independent networks require five paid tiles and both routes at ev
  A.ok(saved.counts.tierIVQualified>=15);A.ok(saved.profiles.filter(p=>p.tierVLocked).every(p=>!p.approvedPoolMember&&!p.drawAllowed));
  A.ok(Approved.profiles.every(p=>p.specs.every(s=>s.tier<=4)));
 });
-test('Chronomantie, muscle work, Vitalis and life observation preserve original source tasks and leave the unsupported cycle open',()=>{
+test('Chronomantie, muscle work, Vitalis and life observation preserve original source tasks and replace the unsupported cycle at equal difficulty',()=>{
  const rows=project().rows,saved=load();
  const complete=['zeitriss','zeitschleife','hast','012','natur_heilung','019','pair:012:natur_heilung','pair:019:steinhaut','pair:019:heiligeslicht','pair:019:arkanschild','pair:ERK-01:natur_heilung','pair:ERK-02:natur_heilung'];
  const open='pair:ERK-03:natur_heilung';
@@ -273,13 +273,24 @@ test('Chronomantie, muscle work, Vitalis and life observation preserve original 
   const source=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);A.ok(source&&p,id);
   A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id),id);
   A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),source.tieredTasks.map(t=>[t.type,t.tier]),id);
-  A.equal(p.allTasksQualified,id!==open,id);A.equal(p.drawAllowed,false);A.equal(p.approvedPoolMember,false);
+  A.equal(p.allTasksQualified,true,id);A.equal(p.drawAllowed,false);A.equal(p.approvedPoolMember,false);
   for(const t of p.tasks.filter(t=>t.proposal?.spec)){
    A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);
    if(t.proposal.spec.type===8){A.deepEqual(t.proposal.spec.aspects,['VIT2','VIT5','VIT6']);A.match(t.proposal.learningGoal,/Sphärenbindung ersetzt/);}
   }
  }
- A.equal(saved.profiles.find(x=>x.id===open).tasks[1].proposal,undefined);
+ const {instantiate}=require('./nexus-profile-puzzle.cjs'),{assess}=require('./nexus-profile-progress.cjs'),N=require('../nexus2/model');
+ for(const id of [open,'pair:018:tiergeist']){
+  const p=saved.profiles.find(x=>x.id===id);A.ok(p.allTasksQualified);A.equal(p.drawAllowed,false);
+  const t=p.tasks[1];A.equal(t.tier,3);A.equal(t.proposal.spec.type,9);A.equal(t.proposal.spec.doubleAnchor,true);
+  for(const seed of seeds){const b=instantiate(t.proposal.spec,seed),s=N.solve(b);
+   A.equal(b.requireSlots.length,2);A.equal(b.targets.length,2);A.ok(s.minimum>=2);
+   A.ok(s.solutions.every(x=>b.requireSlots.every(k=>Object.hasOwn(x,k))&&N.evaluate(b,x).ok));
+  }
+  A.equal(assess(t.proposal.spec,7,3).status,'MODEL_AND_PLANNER_PASS');
+ }
+ const fear=saved.profiles.find(x=>x.id==='pair:018:loafluch');A.ok(fear.allTasksQualified&&!fear.drawAllowed);
+ const blood=saved.profiles.find(x=>x.id==='lebensband');A.ok(blood.allTasksQualified&&!blood.drawAllowed);A.equal(blood.tasks[2].proposal.spec.expandedDistractors,true);A.equal(assess(blood.tasks[2].proposal.spec,4,2).status,'MODEL_AND_PLANNER_PASS');
  A.equal(saved.profiles.find(x=>x.id==='hast').tasks[0].proposal.source,'FAMILY:chrono-motion-and-work');
  const chrono=rows.filter(x=>['zeitriss','zeitschleife','hast'].includes(x.id));A.ok(chrono.every(x=>x.mechanics[0].definition.chrono===1));
 });

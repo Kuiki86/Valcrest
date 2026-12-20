@@ -11,7 +11,9 @@ function expectedLength(type,tier){
  if(tier>=4&&advanced.has(type))throw Error('NEXUS_PATH_ADVANCED_PENDING');
  return type===2?Math.min(4,Math.max(3,tier)):Math.max(3,Math.min(5,tier+1)+1);
 }
-function generateThemedPath({type,tier,seed,chain,branch}){
+function generateThemedPath({type,tier,seed,chain,branch,doubleAnchor,expandedDistractors}){
+ if(expandedDistractors!==undefined&&(type!==4||tier!==2||expandedDistractors!==true))throw Error('NEXUS_PATH_DISTRACTOR_MODE');
+ if(doubleAnchor!==undefined&&(type!==9||tier!==3||doubleAnchor!==true))throw Error('NEXUS_PATH_DOUBLE_ANCHOR');
  const nominal=expectedLength(type,tier),branched=type===1||type===9,optimal=type===4||type===9;
  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||!Array.isArray(chain)||new Set(chain).size!==chain.length||!chain.every(isId))throw Error('NEXUS_PATH_SPEC');
  const context=C.contextFor([...chain,branch]);
@@ -32,10 +34,11 @@ function generateThemedPath({type,tier,seed,chain,branch}){
  p.sources.push(field(0,'source',chain[0]));p.targets.push(field(length-1,'target',chain.at(-1)));
  for(let i=1;i<length-1;i++){
   if(type===2&&length===4&&i===1){field(i,'fixed',chain[i]);continue;}
-  const kind=type===5&&i===1?'fault':type===2?'filter':type===9&&i===2?'junction':i===1?'bridge':'free';
+  const requiredJunction=type===9&&(i===2||doubleAnchor&&i===length-2);
+  const kind=type===5&&i===1?'fault':type===2?'filter':requiredJunction?'junction':i===1?'bridge':'free';
   const c=slot(k(...pos(i)),kind,chain[i]);
   if(type===2)p.pairs.push([c,chain[i]]);
-  if(type===9&&i===2)p.requireSlots.push(c);
+  if(requiredJunction)p.requireSlots.push(c);
  }
  if(branched){const [q,r]=pos(earlyBranch?0:length-2),c=k(q,r+1);if(Object.hasOwn(p.fixed,c)||Object.hasOwn(p.slots,c))throw Error('NEXUS_PATH_COLLISION');if(earlyBranch){slot(c,'junction',branch);p.requireSlots.push(c);}else p.fixed[c]={kind:'target',aspect:branch};p.targets.push(c);}
  if(optimal)slot(k(left,1),'free',chain[1],false);
@@ -55,7 +58,7 @@ function generateThemedPath({type,tier,seed,chain,branch}){
   const wrong=[],good=[];
   for(const x of domain){const r=N.evaluate(p,{...a,[c]:x});if(!r.valid)throw Error('NEXUS_PATH_DOMAIN');(r.ok?good:wrong).push(x);}
   if(!wrong.length)throw Error('NEXUS_PATH_NO_DISTRACTOR');
-  p.slots[c].allowed=pick([v,...pick(good,seed+i).slice(0,1),...pick(wrong,seed+i+1).slice(0,2)],seed+i+17);
+  p.slots[c].allowed=pick([v,...pick(good,seed+i).slice(0,1),...pick(wrong,seed+i+1).slice(0,expandedDistractors?3:2)],seed+i+17);
   if(p.slots[c].kind==='fault')p.initial[c]=p.slots[c].allowed.find(x=>x!==v&&!N.evaluate(p,{...a,[c]:x}).ok);
  }
  const s=N.solve(p);

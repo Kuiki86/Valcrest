@@ -422,4 +422,35 @@ test('Nexus canonical pair requirements: known native cores, mastery, isolated p
   await g.flush();const saved=JSON.parse(await g.loadSave(3));A.deepEqual(saved.spellcraft.personal['nexus-'+target],plan.record);
  }
 });
+test('Nexus imperative ward: even known mastered roles cannot grant a deferred command without native execution',()=>{
+ const target='pair:002:018',row=progress.profiles.find(r=>r.id===target);
+ A.ok(row.allTasksQualified);A.equal(row.native,'BLOCKED_MISSING_NATIVE_BINDING');
+ A.ok(!nxApproved.profiles.some(p=>p.id===target)&&!candidateProfiles.some(p=>p.id===target));
+ const {g,s}=setup();g.U().screen='game';g.U().view='story';s.hero.level=10;
+ const p=g.spellcraftNativeNexusPorts(),planFusion=require('./nexus-fusion-policy').planFusion;
+ const initial=planFusion(target,p.game);A.ok(initial);
+ const mastery=(id,rank)=>{
+  s.hero.coreXp??={};
+  const threshold=g.MGCURVE.find(([n])=>{s.hero.coreXp[id]=n;return Math.max(1,g.coreRank(id))>=rank;});
+  A.ok(threshold,'attainable original rank '+id);
+ };
+ const learn=(id,seen=new Set())=>{
+  if(g.profKnows(id))return;
+  A.ok(!seen.has(id),'circular original prerequisite '+id);
+  if(Object.hasOwn(g.PROF_SPELLCRAFT,id)){
+   const info=g.spellcraftCoreInfo(id);A.ok(info&&!g.PROF_SPELLCRAFT[id].secret);
+   for(const [k,n] of info.requirements??[]){learn(k,new Set([...seen,id]));mastery(k,n);}
+   s.hero.level=Math.max(s.hero.level,info.minLevel??0);
+   A.equal(g.spellcraftLearnPublicPersonalCore(id),true,id);
+  }else{A.ok(Object.hasOwn(g.CORES,id));s.hero.cores.push(id);}
+  A.equal(g.profKnows(id),true);
+ };
+ for(const id of initial.roles)learn(id);
+ for(const c of initial.checks){A.equal(c.code,'CORE_MASTERY');mastery(c.id,c.required);}
+ const ready=planFusion(target,p.game);A.equal(ready.eligible,false);
+ const before=structuredClone(s),draft=p.openIsolated(before),snapshot=structuredClone(draft.S());
+ A.throws(()=>draft.nexusLearnFusion(ready.record,ready.roles,ready.checks),/NEXUS_NATIVE_FUSION_REQUIREMENTS/);
+ A.deepEqual(draft.S(),snapshot);A.deepEqual(s,before);
+ A.ok(!g.spellcraftPersonalKnown().some(([,e])=>e.effectId===target));
+});
 test.after(()=>{if(process.env.NEXUS_NATIVE_REPORT){A.equal(nativeReport.length,qualifiedProfiles.length*nativeSeeds.length,'incomplete Nexus native seed matrix');fs.writeFileSync(process.env.NEXUS_NATIVE_REPORT,JSON.stringify({commit:process.env.NEXUS_TEST_COMMIT??null,expectedProfiles:qualifiedProfiles.length,seeds:nativeSeeds,results:nativeReport},null,2)+'\n');}console.log('Native Nexus: '+nativeReport.filter(r=>r.status==='PASS').length+'/'+nativeReport.length+' approved and isolated qualification seed scenarios passed');});

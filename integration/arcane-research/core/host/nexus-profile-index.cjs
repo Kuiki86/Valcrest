@@ -44,7 +44,10 @@ function project(review=R,native=audit()){
   const existing=direct.get(p.id)??[];
   if(!sameSet(p.existingLinks,existing)||existing.some(id=>!p.lessons.includes(id)))fail('DIRECT_LINKS',p.id);
   const separate=kind==='variant'||kind==='form';
-  const nativeMissing=kind==='core'&&missing.has(p.id)||kind==='fusion'&&(unquoted.has(p.id)||missingRole.has(p.id));
+  // Alarm commands have a registered price and story description but no
+  // native deferred trigger/grant route. A quote alone is not evidence.
+  const deferredCommand=kind==='fusion'&&(native.mechanics?.[p.id]??[]).some(m=>m.family==='imperative'&&m.definition==='alarm');
+  const nativeMissing=kind==='core'&&missing.has(p.id)||kind==='fusion'&&(unquoted.has(p.id)||missingRole.has(p.id)||deferredCommand);
   const nativeStatus=separate?'SEPARATE_SCOPE':nativeMissing?'NATIVE_BINDING_OR_ROLE_MISSING':
    kind==='fusion'?'QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN':kind==='core'&&native.secretTeacherIds?.includes(p.id)?'SECRET_NATIVE_TEACHER_RESTRICTED':kind==='core'&&s.status!=='legacy'?'TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN':'EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY';
   rows.push({
@@ -55,7 +58,7 @@ function project(review=R,native=audit()){
    mechanics:structuredClone(native.mechanics?.[p.id]??[]),
    nativeQuote:structuredClone(native.quotes?.[p.id]??null),
    family: (native.mechanics?.[p.id]?.map(m=>m.family).sort().join('|')) || (s.family?'registry:'+s.family:(kind==='fusion'?'unresolved-fusion:'+roles.map(id=>native.mechanics?.[id]?.map(m=>m.family).sort().join('|')||id).sort().join('&'):'unresolved:'+p.id)),
-   nativeStatus,blockers:[...(separate?['OUTSIDE_DRAW_SCOPE']:[]),...(nativeMissing?['MISSING_NATIVE_EVIDENCE']:[]),'SEMANTIC_DIFFICULTY_AND_CURRICULUM_APPROVAL_REQUIRED','NATIVE_ELIGIBILITY_AND_GRANT_PROOF_REQUIRED'],
+   nativeStatus,blockers:[...(separate?['OUTSIDE_DRAW_SCOPE']:[]),...(nativeMissing?['MISSING_NATIVE_EVIDENCE']:[]),...(deferredCommand?['NATIVE_DEFERRED_TRIGGER_MISSING']:[]),'SEMANTIC_DIFFICULTY_AND_CURRICULUM_APPROVAL_REQUIRED','NATIVE_ELIGIBILITY_AND_GRANT_PROOF_REQUIRED'],
    drawEligible:false
   });
  }
