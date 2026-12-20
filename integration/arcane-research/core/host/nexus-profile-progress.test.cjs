@@ -235,3 +235,33 @@ test('runic wall and imperative ward use existing load and recognition relations
  for(const seed of seeds){const b=instantiate(spec,seed);A.equal(b.context,C.loadContext);A.equal(N.solve(b).minimum,1);A.ok(N.solve(b).solutions.every(x=>N.evaluate(b,x).ok));}
  A.throws(()=>instantiate({type:3,tier:2,aspects:['VIT5','VIT6','VIT7']},0),/NEXUS_STABILIZER_REVIEW/);
 });
+
+test('tier IV independent networks require five paid tiles and both routes at every seed; tier V never enters draw',()=>{
+ const N=require('../nexus2/model'),P=require('../nexus2/placement'),{instantiate}=require('./nexus-profile-puzzle.cjs'),{assess}=require('./nexus-profile-progress.cjs');
+ const networks=[{chain:['MAT3','MAT4','MAT5','MAT6','MAT7']},{chain:['MEC15','MEC16','MEC10','MEC9']}];
+ for(const type of [0,1,4,9])for(const seed of seeds){
+  const spec={type,tier:4,networks},p=instantiate(spec,seed),s=N.solve(p);
+  A.equal(s.minimum,5);A.ok(new Set(s.solutions.map(x=>Object.keys(x).sort().join(';'))).size>=4);
+  const a=s.solutions[0];A.equal(N.evaluate(p,a).ok,true);
+  for(const c of p.components){
+   const part=Object.fromEntries(Object.entries(a).filter(([k])=>c.cells.includes(k)));
+   A.equal(N.evaluate(p,part).ok,false);
+  }
+  A.ok(N.evaluate(p,a).arrows.every(([x,y])=>p.components.some(c=>c.cells.includes(x)&&c.cells.includes(y))));
+  let m={staub:10,tinte:2,ess_bindung:2,arkankristall:2},state={answer:p.initial,history:[],extraPaid:false};
+  for(const [i,[key,aspect]] of Object.entries(a).entries()){
+   const r=P.plan(p,state,m,{kind:'place',key,aspect});A.equal(r.status,'ok');A.deepEqual(r.cost,i===0?{staub:1,tinte:1}:{staub:1});
+   state=JSON.parse(JSON.stringify(r.state));m=JSON.parse(JSON.stringify(r.materials));
+   A.equal(P.plan(p,state,m,{kind:'place',key,aspect}).status,'unchanged');
+  }
+  A.equal(m.staub,5);A.equal(m.tinte,1);A.equal(m.ess_bindung,2);A.equal(m.arkankristall,2);
+  A.equal(N.evaluate(p,state.answer).ok,true);
+  A.deepEqual(P.plan(p,state,m,{kind:'reset'}).materials,m);
+  A.equal(assess(spec,type,4).status,'MODEL_AND_PLANNER_PASS');
+ }
+ A.throws(()=>instantiate({type:0,tier:5,networks},0),/NEXUS_REVIEW_FIELDS/);
+ A.throws(()=>instantiate({type:0,tier:4,networks:[networks[0],{chain:['MEC15','MEC10','MEC16','MEC9']}]},0),/NEXUS_COMPOSITE_RELATION/);
+ const saved=load();A.equal(Approved.maxPlayableTier,4);A.equal(saved.counts.tierVLocked,74);
+ A.ok(saved.counts.tierIVQualified>=15);A.ok(saved.profiles.filter(p=>p.tierVLocked).every(p=>!p.approvedPoolMember&&!p.drawAllowed));
+ A.ok(Approved.profiles.every(p=>p.specs.every(s=>s.tier<=4)));
+});

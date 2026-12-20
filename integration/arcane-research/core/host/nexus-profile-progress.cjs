@@ -39,9 +39,9 @@ function assess(spec,oldType,oldTier){const key=hash([spec,oldType,oldTier]);if(
   A.equal(spec.tier,oldTier,'changed tier');
   const k=oldType+':'+oldTier;if(!reqCache.has(k))reqCache.set(k,requirements(oldType,oldTier)); const bound=reqCache.get(k);
   const samples=seeds.map(seed=>{const b=baseline(oldType,oldTier,seed),c=exercise(instantiate(spec,seed));const notes=[];
-   if(!sufficient(c,bound))notes.push('LOWER_BOUND');if(c.budgetSlack>b.budgetSlack)notes.push('BUDGET_SLACK');if(c.options<b.options||c.validWrong<b.validWrong)notes.push('FEWER_OPTIONS_OR_DISTRACTORS');
+   if(oldTier===4&&(c.placements<5||!c.routeChoice||!c.advanced))notes.push('TIER_IV_FLOOR');if(!sufficient(c,bound))notes.push('LOWER_BOUND');if(c.budgetSlack>b.budgetSlack)notes.push('BUDGET_SLACK');if(c.options<b.options||c.validWrong<b.validWrong)notes.push('FEWER_OPTIONS_OR_DISTRACTORS');
    if(b.causal&&!c.causal)notes.push('CHANGED_CAUSAL_GOAL');if(b.cycle&&!c.cycle)notes.push('CHANGED_CYCLE_GOAL');return {seed,notes};});
-  result={status:samples.some(x=>x.notes.some(n=>['LOWER_BOUND','BUDGET_SLACK','FEWER_OPTIONS_OR_DISTRACTORS'].includes(n)))?'DIFFICULTY_REVIEW':'MODEL_AND_PLANNER_PASS',samples};
+  result={status:samples.some(x=>x.notes.some(n=>['TIER_IV_FLOOR','LOWER_BOUND','BUDGET_SLACK','FEWER_OPTIONS_OR_DISTRACTORS'].includes(n)))?'DIFFICULTY_REVIEW':'MODEL_AND_PLANNER_PASS',samples};
  }catch(e){result={status:'MODEL_BLOCKED',error:String(e.message).slice(0,200)};}
  specCache.set(key,result);return result;
 }
@@ -73,8 +73,8 @@ function inspect(row){
   return {position,type:task.type,tier:task.tier,baseline:'PASS_0_7_23',status:proposal?.gap?'SEMANTIC_GAP':'SEMANTIC_REVIEW_REQUIRED',...(proposal?{gap:proposal.gap,source:proposal.source}:{}),structuralStatus:structural.status,...(diagnostic?{diagnostic}:{})};
  });
  const typed=tasks.map(t=>t.proposal?.spec?.type??C.types.indexOf(t.type));A.equal(new Set(typed).size,typed.length,'duplicate profile puzzle type '+row.id);
- const all=tasks.every(t=>t.proposal&&t.qualification?.status==='MODEL_AND_PLANNER_PASS');
- return {id:row.id,kind:row.kind,family:row.family,theme:matched(row)?.id??null,taskCount:tasks.length,lessons:a?.lessons??lessonIds,directLessons:row.directLessons.map(x=>x.id),nativeStatus:row.nativeStatus,semantic:a?'USER_APPROVED':all?'FAMILY_PROPOSALS_READY_FOR_REVIEW':'OPEN',native:a?'NATIVE_TEST_REQUIRED_ON_CURRENT_ENGINE':row.blockers.includes('MISSING_NATIVE_EVIDENCE')?'BLOCKED_MISSING_NATIVE_BINDING':'NOT_TESTED_NO_APPROVAL',drawAllowed:false,approvedPoolMember:!!a,allTasksQualified:all,tasks};
+ const all=tasks.every(t=>t.proposal&&t.qualification?.status==='MODEL_AND_PLANNER_PASS'),tierVLocked=tasks.some(t=>t.tier>Approved.maxPlayableTier);
+ return {id:row.id,kind:row.kind,family:row.family,theme:matched(row)?.id??null,taskCount:tasks.length,tierVLocked,lessons:a?.lessons??lessonIds,directLessons:row.directLessons.map(x=>x.id),nativeStatus:row.nativeStatus,semantic:a?'USER_APPROVED':all?(tierVLocked?'TIER_V_LOCKED':'FAMILY_PROPOSALS_READY_FOR_REVIEW'):'OPEN',native:a?'NATIVE_TEST_REQUIRED_ON_CURRENT_ENGINE':row.blockers.includes('MISSING_NATIVE_EVIDENCE')?'BLOCKED_MISSING_NATIVE_BINDING':'NOT_TESTED_NO_APPROVAL',drawAllowed:false,approvedPoolMember:!!a,allTasksQualified:all,tasks};
 }
 function load(){return fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):null;}
 // Family source changes invalidate only rows whose actual proposal output
@@ -95,7 +95,7 @@ function build({previous=load(),onlyFamily=null,onlyId=null,force=false}={}){
  }
  if((onlyId||onlyFamily)&&!index.rows.some(r=>!['form','variant'].includes(r.kind)&&(!onlyId||r.id===onlyId)&&(!onlyFamily||r.family===onlyFamily)))throw Error('NEXUS_PROFILE_NOT_FOUND');
  const current=profiles.filter(r=>!r.stale);
- const counts={profiles:profiles.length,stale:profiles.length-current.length,taskPositions:profiles.reduce((n,r)=>n+r.taskCount,0),baselinePassed:current.flatMap(r=>r.tasks).filter(t=>t.baseline==='PASS_0_7_23').length,semanticApproved:current.filter(r=>r.semantic==='USER_APPROVED').length,fullReviewCandidates:current.filter(r=>r.semantic==='FAMILY_PROPOSALS_READY_FOR_REVIEW').length,semanticProposals:current.flatMap(r=>r.tasks).filter(t=>t.proposal).length,modelPlannerPassed:current.flatMap(r=>r.tasks).filter(t=>t.qualification?.status==='MODEL_AND_PLANNER_PASS').length,structuralOnly:current.flatMap(r=>r.tasks).filter(t=>t.diagnostic).length,missingNative:current.filter(r=>r.native==='BLOCKED_MISSING_NATIVE_BINDING').length,unapproved:profiles.length-approved.size};
+ const counts={profiles:profiles.length,stale:profiles.length-current.length,taskPositions:profiles.reduce((n,r)=>n+r.taskCount,0),baselinePassed:current.flatMap(r=>r.tasks).filter(t=>t.baseline==='PASS_0_7_23').length,tierVLocked:current.filter(r=>r.tierVLocked).length,tierIVQualified:current.flatMap(r=>r.tasks).filter(t=>t.tier===4&&t.qualification?.status==='MODEL_AND_PLANNER_PASS').length,semanticApproved:current.filter(r=>r.semantic==='USER_APPROVED').length,fullReviewCandidates:current.filter(r=>r.semantic==='FAMILY_PROPOSALS_READY_FOR_REVIEW').length,semanticProposals:current.flatMap(r=>r.tasks).filter(t=>t.proposal).length,modelPlannerPassed:current.flatMap(r=>r.tasks).filter(t=>t.qualification?.status==='MODEL_AND_PLANNER_PASS').length,structuralOnly:current.flatMap(r=>r.tasks).filter(t=>t.diagnostic).length,missingNative:current.filter(r=>r.native==='BLOCKED_MISSING_NATIVE_BINDING').length,unapproved:profiles.length-approved.size};
  return {schemaVersion:1,status:'REVIEW_CHECKPOINT_NOT_RUNTIME',seeds:[...seeds],engine,counts,profiles,run:{processed,reused}};
 }
 // Checkpoint itself contains no native grant proof; CI/native result is a separate

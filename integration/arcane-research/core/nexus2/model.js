@@ -99,7 +99,34 @@ const board=(p,a)=>({...Object.fromEntries(Object.entries(p.fixed).map(([k,v])=>
 // Cache only geometry of frozen generated puzzles, never the player's board.
 const neighborCache=new WeakMap();
 function neighborPairs(p){let pairs=Object.isFrozen(p)?neighborCache.get(p):null;if(pairs)return pairs;const cells=[...new Set([...Object.keys(p.fixed),...Object.keys(p.slots)])];pairs=[];for(let i=0;i<cells.length;i++)for(let j=i+1;j<cells.length;j++)if(distance(cells[i],cells[j])===1)pairs.push([cells[i],cells[j]]);if(Object.isFrozen(p))neighborCache.set(p,pairs);return pairs;}
-function raw(p,a){const b=board(p,a),arrows=[],adj=Object.create(null);for(const [x,y] of neighborPairs(p)){if(!Object.hasOwn(b,x)||!Object.hasOwn(b,y))continue;if(link(b[x],b[y],p.causal,p.context)){arrows.push([x,y]);(adj[x]??=[]).push(y);}if(link(b[y],b[x],p.causal,p.context)){arrows.push([y,x]);(adj[y]??=[]).push(x);}}
+ // Tier IV may contain two disjoint, independently verified study networks.
+ // No cross-network edges exist, even if adjacent aspects would otherwise link.
+ function componentBoards(p){
+  if(!p.advanced||p.tier!==4||!Array.isArray(p.components)||p.components.length!==2)throw Error('NEXUS_COMPONENTS');
+  const all=[...Object.keys(p.fixed),...Object.keys(p.slots)],seen=new Set(),sources=[],targets=[];
+  const parts=p.components.map(c=>{
+   if(!Array.isArray(c.cells)||!Array.isArray(c.sources)||c.sources.length!==1||!Array.isArray(c.targets)||!c.targets.length||c.context!==undefined&&!C.contexts.includes(c.context))throw Error('NEXUS_COMPONENTS');
+   for(const k of c.cells){if(!all.includes(k)||seen.has(k))throw Error('NEXUS_COMPONENTS');seen.add(k);}
+   if([...c.sources,...c.targets].some(k=>!c.cells.includes(k)||!Object.hasOwn(p.fixed,k)))throw Error('NEXUS_COMPONENTS');
+   sources.push(...c.sources);targets.push(...c.targets);
+   const within=k=>c.cells.includes(k),{components,...base}=p;
+   return {...base,context:c.context,fixed:Object.fromEntries(Object.entries(p.fixed).filter(([k])=>within(k))),slots:Object.fromEntries(Object.entries(p.slots).filter(([k])=>within(k))),sources:c.sources,targets:c.targets,requireSlots:p.requireSlots.filter(within),pairs:p.pairs.filter(([k])=>within(k)),initial:Object.fromEntries(Object.entries(p.initial).filter(([k])=>within(k)))};
+  });
+  if(seen.size!==all.length||JSON.stringify(sources)!==JSON.stringify(p.sources)||JSON.stringify(targets)!==JSON.stringify(p.targets))throw Error('NEXUS_COMPONENTS');
+  return parts;
+ }
+ function rawComposite(p,a){
+  const results=componentBoards(p).map(part=>raw(part,Object.fromEntries(Object.entries(a).filter(([k])=>Object.hasOwn(part.slots,k)))));
+  return {pass:results.every(r=>r.pass),arrows:results.flatMap(r=>r.arrows),reached:results.flatMap(r=>r.reached),occupied:results.every(r=>r.occupied),exact:results.every(r=>r.exact),circle:results.every(r=>r.circle)};
+ }
+ function solveComposite(p){
+  const results=componentBoards(p).map(solveAdvanced),checked=results.reduce((n,r)=>n+r.checked,0),minimum=results.reduce((n,r)=>n+(r.minimum??Infinity),0);
+  if(!Number.isFinite(minimum)||minimum>p.budget)return {minimum:null,solutions:[],checked};
+  const solutions=results[0].solutions.flatMap(x=>results[1].solutions.map(y=>({...x,...y})));
+  if(!solutions.every(a=>evaluate(p,a).ok))throw Error('NEXUS_COMPONENT_SOLVER');
+  return {minimum,solutions,checked:checked+solutions.length};
+ }
+ function raw(p,a){if(p.components!==undefined)return rawComposite(p,a);const b=board(p,a),arrows=[],adj=Object.create(null);for(const [x,y] of neighborPairs(p)){if(!Object.hasOwn(b,x)||!Object.hasOwn(b,y))continue;if(link(b[x],b[y],p.causal,p.context)){arrows.push([x,y]);(adj[x]??=[]).push(y);}if(link(b[y],b[x],p.causal,p.context)){arrows.push([y,x]);(adj[y]??=[]).push(x);}}
  // Keep the historical arrow ordering to avoid changing the UI output contract.
  const order=new Map(Object.keys(b).map((k,i)=>[k,i]));arrows.sort((x,y)=>order.get(x[0])-order.get(y[0])||order.get(x[1])-order.get(y[1]));
  const walk=start=>{let seen=new Set(),q=[start];for(let i=0;i<q.length;i++){let x=q[i];if(seen.has(x))continue;seen.add(x);for(const v of adj[x]??[])if(!seen.has(v))q.push(v);}return seen;};
@@ -110,7 +137,7 @@ function raw(p,a){const b=board(p,a),arrows=[],adj=Object.create(null);for(const
 
 function evaluate(p,a){if(!valid(p,a))return {valid:false,ok:false,used:0,reached:[],arrows:[]};let r=raw(p,a),used=Object.keys(a).length;return {valid:true,ok:r.pass&&used<=p.budget,used,...r};}
 // Independent transitive closure over adjacency matrix; exhaustive finite domains.
-function solve(p){if(p.advanced)return solveAdvanced(p);const keys=Object.keys(p.slots);let minimum=Infinity,solutions=[],checked=0;function search(i,a){if(i<keys.length){let k=keys[i];search(i+1,a);for(const v of p.slots[k].allowed){a[k]=v;search(i+1,a);delete a[k];}return;}
+function solve(p){if(p.components!==undefined)return solveComposite(p);if(p.advanced)return solveAdvanced(p);const keys=Object.keys(p.slots);let minimum=Infinity,solutions=[],checked=0;function search(i,a){if(i<keys.length){let k=keys[i];search(i+1,a);for(const v of p.slots[k].allowed){a[k]=v;search(i+1,a);delete a[k];}return;}
   checked++;let used=Object.keys(a).length;if(used>p.budget||used>minimum||!p.requireSlots.every(k=>a[k])||!p.pairs.every(([k,v])=>a[k]===v))return;let b=board(p,a),cells=Object.keys(b),n=cells.length,m=cells.map((x,i)=>cells.map((y,j)=>i===j||distance(x,y)===1&&link(b[x],b[y],p.causal,p.context)));for(let k=0;k<n;k++)for(let i=0;i<n;i++)if(m[i][k])for(let j=0;j<n;j++)m[i][j] ||= m[k][j];let reaches=(x,y)=>cells.includes(x)&&cells.includes(y)&&m[cells.indexOf(x)][cells.indexOf(y)];if(!p.targets.every(t=>p.sources.every(s=>reaches(s,t))))return;if(p.cycle&&(!p.targets.every(t=>reaches(t,p.sources[0]))||new Set([p.sources[0],...p.targets].map(k=>b[k])).size!==p.targets.length+1))return;
   if(used<minimum){minimum=used;solutions=[];}solutions.push({...a});}
  search(0,{});return {minimum:Number.isFinite(minimum)?minimum:null,solutions,checked};}

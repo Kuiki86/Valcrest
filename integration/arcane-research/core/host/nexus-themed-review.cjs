@@ -4,12 +4,13 @@
 const {generateThemedCausalChain}=require('./nexus-themed-causal-review.cjs');
 const {generateThemedTopology}=require('./nexus-themed-topology-review.cjs');
 const {generateThemedPath}=require('./nexus-themed-path-review.cjs');
-const {generateThemedAdvanced}=require('./nexus-themed-advanced-review.cjs');
+const {generateThemedAdvanced,generateThemedComposite}=require('./nexus-themed-advanced-review.cjs');
 const N=require('../nexus2/model');
 const revision='nexus-themed-review-v1';
 function generateThemedReview(spec){
  if(!spec||Object.getPrototypeOf(spec)!==Object.prototype||!Number.isInteger(spec.type)||spec.type<0||spec.type>9)throw Error('NEXUS_REVIEW_SPEC');
  const t=spec.type,topology=[3,7,8].includes(t),advanced=[0,1,4,9].includes(t)&&spec.tier>=4,branched=[1,9].includes(t);
+ if(Object.hasOwn(spec,'networks')){if(!advanced||spec.tier!==4||Object.keys(spec).some(k=>!['type','tier','seed','networks'].includes(k)))throw Error('NEXUS_REVIEW_FIELDS');return generateThemedComposite(spec);}
  const allowed=new Set(['type','tier','seed',topology?'aspects':'chain',...(advanced?['alternate']:[]),...(branched?['branch']:[]),...(t===6?['context']:[])]);
  if(Object.keys(spec).some(k=>!allowed.has(k)))throw Error('NEXUS_REVIEW_FIELDS');
  return t===6?generateThemedCausalChain(spec):topology?generateThemedTopology(spec):advanced?generateThemedAdvanced(spec):generateThemedPath(spec);
@@ -20,7 +21,7 @@ function generateThemedReview(spec){
 // accidental use of the original generic check(), which regenerates by seed.
 function projectThemedReviewBoard(spec){
  const p=generateThemedReview(spec);
- const keys=['type','tier','seed','radius','fixed','slots','sources','targets','requireSlots','cycle','causal','optimal','initial','budget','advanced','theme','context'];
+ const keys=['type','tier','seed','radius','fixed','slots','sources','targets','requireSlots','cycle','causal','optimal','initial','budget','advanced','theme','context','components'];
  return {revision,...Object.fromEntries(keys.filter(k=>Object.hasOwn(p,k)).map(k=>[k,structuredClone(p[k])]))};
 }
 function checkThemedReview(spec,answer){return N.evaluate(generateThemedReview(spec),answer);}

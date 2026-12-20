@@ -138,7 +138,9 @@ function candidateHost(profile){
   delete require.cache[nativePath];return require(nativePath).createNativeNexusHost;
  }finally{approvedModule.exports=saved;delete require.cache[nativePath];if(previous)require.cache[nativePath]=previous;}
 }
-for(const profile of [...nxApproved.profiles,...candidateProfiles])for(const seed of [0,7,23])test('Nexus '+profile.id+' seed '+seed+': native learning, materials, resume, single reward',async()=>{
+const seedFilter=process.env.NEXUS_NATIVE_SEED;A.ok(seedFilter===undefined||['0','7','23'].includes(seedFilter),'invalid Nexus seed');
+const nativeSeeds=seedFilter===undefined?[0,7,23]:[Number(seedFilter)],qualifiedProfiles=[...nxApproved.profiles,...candidateProfiles];
+for(const profile of qualifiedProfiles)for(const seed of nativeSeeds)test('Nexus '+profile.id+' seed '+seed+': native learning, materials, resume, single reward',async()=>{
  const target=profile.id,report={id:target,revision:profile.revision,seed,status:'FAILED',...(profile.qualificationOnly?{qualificationOnly:true}:{})};nativeReport.push(report);
  try{
  const {g,s,api}=setup();g.U().screen='game';g.U().view='story';
@@ -350,4 +352,4 @@ test('Nexus canonical pair requirements: known native cores, mastery, isolated p
   await g.flush();const saved=JSON.parse(await g.loadSave(3));A.deepEqual(saved.spellcraft.personal['nexus-'+target],plan.record);
  }
 });
-test.after(()=>{if(process.env.NEXUS_NATIVE_REPORT){fs.writeFileSync(process.env.NEXUS_NATIVE_REPORT,JSON.stringify({commit:process.env.NEXUS_TEST_COMMIT??null,results:nativeReport},null,2)+'\n');}console.log('Native Nexus: '+nativeReport.filter(r=>r.status==='PASS').length+'/'+nativeReport.length+' approved and isolated qualification seed scenarios passed');});
+test.after(()=>{if(process.env.NEXUS_NATIVE_REPORT){A.equal(nativeReport.length,qualifiedProfiles.length*nativeSeeds.length,'incomplete Nexus native seed matrix');fs.writeFileSync(process.env.NEXUS_NATIVE_REPORT,JSON.stringify({commit:process.env.NEXUS_TEST_COMMIT??null,expectedProfiles:qualifiedProfiles.length,seeds:nativeSeeds,results:nativeReport},null,2)+'\n');}console.log('Native Nexus: '+nativeReport.filter(r=>r.status==='PASS').length+'/'+nativeReport.length+' approved and isolated qualification seed scenarios passed');});

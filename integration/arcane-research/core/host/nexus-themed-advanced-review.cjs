@@ -53,5 +53,52 @@ function generateThemedAdvanced({type,tier,seed,chain,alternate,branch}){
  if(!main.some(c=>p.slots[c].allowed.some(a=>a!==witness[c]&&N.evaluate(p,{...witness,[c]:a}).valid&&!N.evaluate(p,{...witness,[c]:a}).ok)))throw Error('NEXUS_ADVANCED_THEME_NO_DISTRACTOR');
  return p;
 }
+// Owner-approved tier IV alternative. Each half keeps its own directed
+// catalogue and context; neither a shared field nor a synthetic link exists.
+function generateThemedComposite({type,tier,seed,networks}){
+ if(!types.has(type)||tier!==4||!Number.isInteger(seed)||seed<0||seed>0xffffffff||!Array.isArray(networks)||networks.length!==2)throw Error('NEXUS_COMPOSITE_SPEC');
+ const lengths=[5,4],allIds=[];
+ for(const [i,n] of networks.entries()){
+  if(!n||Object.keys(n).some(k=>!['chain','alternate'].includes(k))||!Array.isArray(n.chain)||n.chain.length!==lengths[i]||new Set(n.chain).size!==n.chain.length||!n.chain.every(isId))throw Error('NEXUS_COMPOSITE_CHAIN');
+  const fork=i===0?2:1,ids=[...n.chain,...(n.alternate===undefined?[]:[n.alternate])],context=C.contextFor(ids);
+  if(ids.some(id=>!C.aspectsFor(context).some(a=>a.id===id))||!n.chain.slice(1).every((v,j)=>N.link(n.chain[j],v,false,context)))throw Error('NEXUS_COMPOSITE_RELATION');
+  if(n.alternate!==undefined&&(!isId(n.alternate)||n.chain.includes(n.alternate)||!N.link(n.chain[fork-1],n.alternate,false,context)||!N.link(n.alternate,n.chain[fork+1],false,context)))throw Error('NEXUS_COMPOSITE_ALTERNATE');
+  allIds.push(...ids);
+ }
+ // Retain multi-disciplinary depth and at least eight distinct concepts.
+ if(new Set(allIds).size<8||new Set(allIds.map(a=>rows.get(a).discipline)).size<2)throw Error('NEXUS_COMPOSITE_DEPTH');
+ const shapes=[{path:[[-2,-2],[-1,-2],[0,-2],[0,-1],[1,-1]],fork:2,bypass:[-1,-1]}, {path:[[-2,2],[-1,2],[-1,3],[0,3]],fork:1,bypass:[-2,3]}];
+ const k=(q,r)=>coord([q,r],seed%6),optimal=type===4||type===9;
+ const p={revision:N.revision,type,tier,seed,radius:4,fixed:{},slots:{},sources:[],targets:[],requireSlots:[],pairs:[],cycle:false,causal:false,optimal,initial:{},budget:6,advanced:true,theme:{kind:'review-tier-IV-two-networks-v1'},components:[]};
+ const witness={},alternatives=[];
+ for(const [i,n] of networks.entries()){
+  const shape=shapes[i],ids=[...n.chain,...(n.alternate===undefined?[]:[n.alternate])],context=C.contextFor(ids),cells=[];
+  const make=(xy,a,kind)=>{const cell=k(...xy);if(Object.hasOwn(p.fixed,cell)||Object.hasOwn(p.slots,cell))throw Error('NEXUS_COMPOSITE_GEOMETRY');cells.push(cell);if(kind==='source'||kind==='target')p.fixed[cell]={kind,aspect:a};else{p.slots[cell]={kind,allowed:[a]};}return cell;};
+  const source=make(shape.path[0],n.chain[0],'source'),target=make(shape.path.at(-1),n.chain.at(-1),'target');p.sources.push(source);p.targets.push(target);
+  const main=[];
+  for(let j=1;j<n.chain.length-1;j++){const v=n.chain[j],cell=make(shape.path[j],v,type===9&&i===0&&j===1?'junction':j===shape.fork?'bridge':'free');main.push(cell);witness[cell]=v;if(type===9&&i===0&&j===1)p.requireSlots.push(cell);}
+  const a=main[shape.fork-1],other=make(shape.bypass,n.alternate??n.chain[shape.fork],'bridge');
+  if(n.alternate!==undefined)p.slots[a].allowed.push(n.alternate);
+  alternatives.push({a,other,value:n.alternate??n.chain[shape.fork]});
+  p.components.push({cells,sources:[source],targets:[target],...(context?{context}:{})});
+ }
+ if([...Object.keys(p.fixed),...Object.keys(p.slots)].some(x=>!new Set(core.hex(4).map(a=>a.join(','))).has(x))||!N.evaluate(p,witness).ok)throw Error('NEXUS_COMPOSITE_WITNESS');
+ // Build distractors in the local discipline. Qualify against the normal
+ // solver and evaluator; do not make a blocked route look like a connection.
+ for(const [i,c] of p.components.entries())for(const cell of c.cells.filter(x=>Object.hasOwn(p.slots,x))){
+  const slot=p.slots[cell],value=slot.allowed[0],base=[...slot.allowed],alt=alternatives[i];
+  const complete=cell===alt.other?{...witness,[cell]:alt.value}:{...witness};if(cell===alt.other)delete complete[alt.a];
+  const domain=C.aspectsFor(c.context).filter(x=>x.discipline===rows.get(value).discipline&&!allIds.includes(x.id)).map(x=>x.id);
+  slot.allowed=[...base,...domain];const wrong=domain.filter(x=>{const z=N.evaluate(p,{...complete,[cell]:x});return z.valid&&!z.ok;});
+  if(!wrong.length)throw Error('NEXUS_COMPOSITE_DISTRACTOR');
+  slot.allowed=shuffle([...base,...shuffle(wrong,(seed+i+cell.length)>>>0).slice(0,3)],(seed+i+17)>>>0);
+ }
+ const solved=N.solve(p);if(solved.minimum!==5)throw Error('NEXUS_COMPOSITE_MINIMUM');
+ p.budget=solved.minimum+(optimal?0:1);const result=N.solve(p);
+ if(!result.solutions.length||!result.solutions.every(a=>N.evaluate(p,a).ok)||!N.evaluate(p,witness).ok)throw Error('NEXUS_COMPOSITE_SOLVER');
+ for(const {a,other,value} of alternatives){const route={...witness,[other]:value};delete route[a];if(!N.evaluate(p,route).ok)throw Error('NEXUS_COMPOSITE_ROUTE');}
+ if(new Set(result.solutions.map(a=>Object.keys(a).sort().join(';'))).size<2)throw Error('NEXUS_COMPOSITE_ROUTE');
+ return p;
+}
 function checkThemedAdvanced(spec,answer){return N.evaluate(generateThemedAdvanced(spec),answer);}
-module.exports=Object.freeze({generateThemedAdvanced,checkThemedAdvanced});
+module.exports=Object.freeze({generateThemedAdvanced,generateThemedComposite,checkThemedAdvanced});
