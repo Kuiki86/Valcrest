@@ -12,10 +12,14 @@ export function createBookSpecialEditions(baseCatalog,manifest,ports={}){
  if(!Array.isArray(baseCatalog?.titles)||!Array.isArray(baseCatalog?.editions)||manifest?.version!==1||!Array.isArray(manifest.locations)||!Array.isArray(manifest.editions))fail();
  const titleIds=new Set(baseCatalog.titles.map(t=>t?.id));
  const editionIds=new Set(baseCatalog.editions.map(e=>e?.id));
- const locations=new Map(),editions=new Map();
+ const locations=new Map(),editions=new Map(),titleLocations=new Map();
  for(const l of manifest.locations){
   if(!id(l?.id)||locations.has(l.id)||!id(l.worldLocationId)||!id(l.sublocationId)||!id(l.accessRuleId))fail();
-  locations.set(l.id,Object.freeze({id:l.id,worldLocationId:l.worldLocationId,sublocationId:l.sublocationId,accessRuleId:l.accessRuleId}));
+  locations.set(l.id,Object.freeze({id:l.id,displayName:text(l.displayName)?l.displayName:l.id,worldLocationId:l.worldLocationId,sublocationId:l.sublocationId,accessRuleId:l.accessRuleId,visibility:l.visibility||"restricted"}));
+ }
+ for(const binding of manifest.titlePlacements||[]){
+  if(!titleIds.has(binding?.titleId)||!locations.has(binding?.locationId)||titleLocations.has(binding.titleId))fail();
+  titleLocations.set(binding.titleId,binding.locationId);
  }
  const catalogEditions=[];
  for(const e of manifest.editions){
@@ -43,10 +47,13 @@ export function createBookSpecialEditions(baseCatalog,manifest,ports={}){
  }
  // DM-facing location projection. Never includes the award list or secret data.
  function placement(item){
-  const e=resolve(item);if(!e)return null;
-  const l=locations.get(e.locationId);
+  if(!id(item?.uid)||!id(item?.def))return null;
+  const e=resolve(item);
+  const locationId=e?.locationId||titleLocations.get(item.def);
+  if(!locationId)return null;
+  const l=locations.get(locationId);
   if(typeof ports.isLocationRegistered!=="function"||!ports.isLocationRegistered(l.worldLocationId,l.sublocationId,l.accessRuleId))return null;
-  return {editionId:e.id,locationId:l.id,worldLocationId:l.worldLocationId,sublocationId:l.sublocationId,accessRuleId:l.accessRuleId};
+  return {editionId:e?.id||null,titleId:item.def,locationId:l.id,displayName:l.displayName,visibility:l.visibility,worldLocationId:l.worldLocationId,sublocationId:l.sublocationId,accessRuleId:l.accessRuleId};
  }
  // A host must call this inside its existing atomic save transaction, after it
  // confirms ownership, the completed read, access, current revision and reward IDs.
