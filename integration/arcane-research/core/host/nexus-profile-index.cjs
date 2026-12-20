@@ -46,7 +46,7 @@ function project(review=R,native=audit()){
   const separate=kind==='variant'||kind==='form';
   const nativeMissing=kind==='core'&&missing.has(p.id)||kind==='fusion'&&(unquoted.has(p.id)||missingRole.has(p.id));
   const nativeStatus=separate?'SEPARATE_SCOPE':nativeMissing?'NATIVE_BINDING_OR_ROLE_MISSING':
-   kind==='fusion'?'QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN':kind==='core'&&s.status!=='legacy'?'TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN':'EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY';
+   kind==='fusion'?'QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN':kind==='core'&&native.secretTeacherIds?.includes(p.id)?'SECRET_NATIVE_TEACHER_RESTRICTED':kind==='core'&&s.status!=='legacy'?'TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN':'EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY';
   rows.push({
    id:p.id,name:s.name??p.name,kind,roles:[...roles],tieredTasks:structuredClone(p.tasks),
    directLessons:existing.map(id=>({id,focus:focus.get(id)})),

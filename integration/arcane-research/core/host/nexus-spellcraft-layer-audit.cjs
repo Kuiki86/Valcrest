@@ -25,6 +25,9 @@ function audit(){
  const block=teach.match(/const PROF_SPELLCRAFT=\{([^\n]+)\};/);
  if(!block)throw Error('NEXUS_NATIVE_TEACHER_REGISTRY');
  const teacherIds=[...block[1].matchAll(/'([^']+)':\{name:/g)].map(m=>m[1]);
+ const teacherDefs=JSON.parse(JSON.stringify(require('node:vm').runInNewContext('({'+block[1]+'})',Object.create(null),{timeout:100,contextCodeGeneration:{strings:false,wasm:false}})));
+ const secretTeacherIds=teacherIds.filter(id=>teacherDefs[id]?.secret===true);
+
  if(new Set(teacherIds).size!==teacherIds.length)throw Error('NEXUS_NATIVE_TEACHER_DUPLICATE');
  const projected=Object.fromEntries(sections.map(k=>[k,frozenObject(bundle,k)]));
  const projectedCoreIds=[...new Set(Object.values(projected).flatMap(x=>[...(x.core?[x.core]:[]),...Object.keys(x.cores??{})]))];
@@ -57,7 +60,7 @@ function audit(){
   originalNativeCores:initialNative.size,additionalCores:newCores.length,nativeTeacherAndBundleMapped:teacherIds.filter(id=>projectedCoreIds.includes(id)).length,
   missingNativeCoreBindings:missingCoreIds.length,registeredAdditionalFusions:data.pairs.length,bundledFusionQuotes:quoteIds.length,
   quotedWithMissingCoreRole:quotedWithMissingCoreRoleIds.length,quotedWithAllCoreRolesMapped:quoted.length-quotedWithMissingCoreRoleIds.length,notQuoted:notQuoted.length},
-  mechanics,quotes,teacherIds,projectedCoreIds,teacherOnly,bundleOnly,unknownTeacher,unknownQuote,missingCoreIds,quotedWithMissingCoreRoleIds,notQuotedIds:notQuoted.map(p=>p.id),
+  mechanics,quotes,teacherIds,secretTeacherIds,projectedCoreIds,teacherOnly,bundleOnly,unknownTeacher,unknownQuote,missingCoreIds,quotedWithMissingCoreRoleIds,notQuotedIds:notQuoted.map(p=>p.id),
   bundledFields:['shield',...sections],runtimeAvailabilityProven:false};
 }
 if(require.main===module)console.log(JSON.stringify(audit(),null,2));

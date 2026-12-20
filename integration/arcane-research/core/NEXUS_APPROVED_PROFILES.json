@@ -530,6 +530,657 @@
           ]
         }
       ]
+    },
+    {
+      "id": "klingensturm",
+      "kind": "core",
+      "revision": "mechanica-airflow-20261220-v1",
+      "lessons": [
+        "MEC-008",
+        "MEC-009",
+        "THE-007"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 1,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "e12cba8df57494b34bba127956e5955338644e72",
+        "workflowRun": 50591636769,
+        "job": 156106640665,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "f86c37960530524de6fa69f9fbb7901669267a5aa79340d191f425399cbf28cf",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "sturmruf",
+      "kind": "core",
+      "revision": "mechanica-airflow-20261220-v1",
+      "lessons": [
+        "THE-007",
+        "MEC-009",
+        "MEC-013"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ],
+          "branch": "MEC13"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "e12cba8df57494b34bba127956e5955338644e72",
+        "workflowRun": 50591636769,
+        "job": 156106640665,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "6a6659af4f0075559f79be19ba4de2dd9ee5629f1996a753e20c2923fe59b198",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "funkenkugel",
+      "kind": "core",
+      "revision": "electrica-field-discharge-20261220-v1",
+      "lessons": [
+        "ELE-001",
+        "ELE-010",
+        "ELE-011"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 1,
+          "chain": [
+            "ELE10",
+            "ELE11",
+            "ELE3"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 2,
+          "chain": [
+            "ELE11",
+            "ELE3",
+            "ELE2"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ELE10",
+            "ELE11",
+            "ELE3",
+            "ELE2"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "e12cba8df57494b34bba127956e5955338644e72",
+        "workflowRun": 50591636769,
+        "job": 156106640665,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "c797156164a326531acb52e0b638083cf319285edd7af5c3ac1b6a410c6df2ed",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "hexblitz",
+      "kind": "core",
+      "revision": "electrica-field-discharge-20261220-v1",
+      "lessons": [
+        "ELE-010",
+        "ELE-001",
+        "ELE-011"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "ELE10",
+            "ELE11",
+            "ELE3",
+            "ELE2"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ELE10",
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ],
+          "branch": "ELE11"
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "ELE10",
+            "ELE11",
+            "ELE3"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "e12cba8df57494b34bba127956e5955338644e72",
+        "workflowRun": 50591636769,
+        "job": 156106640665,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "87114f9888b595ee0dbc1e6907dbf0ba55ff3cabe96015ef53cbff836d53462a",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "feuersturm",
+      "kind": "classic",
+      "revision": "thermal-heat-20261220-v1",
+      "lessons": [
+        "ARC-012",
+        "THE-007",
+        "THE-008"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE3",
+            "THE5"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE3"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE3",
+            "THE5",
+            "THE6"
+          ],
+          "branch": "THE4"
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE3"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "e12cba8df57494b34bba127956e5955338644e72",
+        "workflowRun": 50591636769,
+        "job": 156106640665,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "1aefa9f0061f9e503c4a7ff311dd6352b556e5ca365004f015d98e1023e792c7",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "gewitter",
+      "kind": "classic",
+      "revision": "electrica-field-discharge-20261220-v1",
+      "lessons": [
+        "ARC-012",
+        "ELE-010",
+        "ELE-011",
+        "THE-007"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ELE10",
+            "ELE11",
+            "ELE3"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ELE10",
+            "ELE1",
+            "ELE9",
+            "MEC3"
+          ],
+          "branch": "ELE11"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "ELE4",
+            "ELE11",
+            "ELE3",
+            "ELE2",
+            "ELE1"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "e12cba8df57494b34bba127956e5955338644e72",
+        "workflowRun": 50591636769,
+        "job": 156106640665,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "f7a56caa62ab772f52b2add55f2b4a8586e5b7fc74e811be90c112c50ff6d001",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "lavastrom",
+      "kind": "classic",
+      "revision": "thermica-material-phase-20261220-v1",
+      "lessons": [
+        "ARC-012",
+        "THE-002",
+        "THE-006",
+        "MAT-011"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "THE2",
+            "MAT1",
+            "THE5"
+          ]
+        },
+        {
+          "type": 6,
+          "tier": 3,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE5"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "THE2",
+            "MAT1",
+            "THE5",
+            "THE6"
+          ],
+          "branch": "THE3"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "THE1",
+            "THE2",
+            "MAT1",
+            "THE5",
+            "THE6"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "e12cba8df57494b34bba127956e5955338644e72",
+        "workflowRun": 50591636769,
+        "job": 156106640665,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "aa28307401bd913caa8919019c917e205630f7ea41f02a43e1b48cebabb0cd8e",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "giftnebel",
+      "kind": "classic",
+      "revision": "alchemica-mixture-dispersion-20261220-v1",
+      "lessons": [
+        "ARC-012",
+        "ALC-006",
+        "ALC-008",
+        "THE-007"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 1,
+          "chain": [
+            "ALC2",
+            "ALC3",
+            "ALC4"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "THE7",
+            "THE8",
+            "THE6"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "ALC1",
+            "ALC2",
+            "ALC3",
+            "ALC4"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "e12cba8df57494b34bba127956e5955338644e72",
+        "workflowRun": 50591636769,
+        "job": 156106640665,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "0073dc7bcafea42e33273600ee160b1672bd0eef69ebcc5685f4f88cc1df2f99",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "steinhaut",
+      "kind": "core",
+      "revision": "materia-structure-shield-20261220-v1",
+      "lessons": [
+        "MAT-003",
+        "MAT-002",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 1,
+          "chain": [
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "e12cba8df57494b34bba127956e5955338644e72",
+        "workflowRun": 50591636769,
+        "job": 156106640665,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "c2a562980603e935012c658d85bde93052fcaa97c9c242a596680336c233e2f0",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "dornen",
+      "kind": "core",
+      "revision": "vitalis-plant-transport-20261220-v1",
+      "lessons": [
+        "VIT-003",
+        "VIT-004",
+        "VIT-013"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4",
+            "VIT5"
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4",
+            "VIT5"
+          ],
+          "branch": "VIT6"
+        },
+        {
+          "type": 5,
+          "tier": 3,
+          "chain": [
+            "VIT1",
+            "VIT2",
+            "VIT3",
+            "VIT4",
+            "VIT5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "e12cba8df57494b34bba127956e5955338644e72",
+        "workflowRun": 50591636769,
+        "job": 156106640665,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "60becb81be6e420b2897e8417daa721b438a6400be7a9971f04065755b6f2c74",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
+    },
+    {
+      "id": "blutdornen",
+      "kind": "classic",
+      "revision": "vitalis-plant-transport-20261220-v1",
+      "lessons": [
+        "ARC-012",
+        "VIT-003",
+        "VIT-006"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 1,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 2,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4",
+            "VIT5"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 2,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4",
+            "VIT5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "e12cba8df57494b34bba127956e5955338644e72",
+        "workflowRun": 50591636769,
+        "job": 156106640665,
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "3202d4c4337d05b003c2a85683b2550ff7adcb01b540bf4bdea27d15c5e5ffc1",
+        "approval": "explicit owner approval, draft only, 2026-12-20"
+      }
     }
   ]
 }

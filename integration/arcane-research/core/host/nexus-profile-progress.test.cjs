@@ -83,3 +83,14 @@ test('material and mixture families use only original native components and exis
   A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));A.ok(p.lessons.includes(lesson));
  }
 });
+test('recognition and observation families use the original public core routes and retain every task tier',()=>{
+ const rows=project().rows,saved=load();
+ for(const [id,theme,tiers,lesson] of [['ERK-01','insight-spectrum-analysis',[1,2,2],'ALC-016'],['ERK-02','insight-field-sensor',[2,3,3,3],'ELE-010'],['ERK-03','insight-tracking',[2,3,3,3],'OPT-009'],['jaegermal','optica-observation',[1,2,2],'OPT-002'],['008','optica-observation',[2,3,3,3],'OPT-008']]){
+  const source=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
+  A.equal(source.kind,'core');A.equal(p.theme,theme);A.deepEqual(p.tasks.map(t=>t.tier),tiers);
+  A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.equal(p.drawAllowed,false);
+  A.deepEqual(p.lessons,[...source.directLessons,...source.proposedLessons].map(x=>x.id));A.ok(p.lessons.includes(lesson));
+ }
+ A.equal(saved.profiles.find(x=>x.id==='trugbild').allTasksQualified,false);
+ A.equal(saved.profiles.find(x=>x.id==='006').nativeStatus,'SECRET_NATIVE_TEACHER_RESTRICTED');
+});

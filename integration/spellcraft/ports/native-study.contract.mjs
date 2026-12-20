@@ -27,7 +27,7 @@ const first=d=>design.tasks.find(t=>t.disciplineId===d);
 
 function setup(){
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
- const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','spellcraftNativeNexusPorts','SUBJ','saveOriginal:save','flush','loadSave','spellcraftStudyMentorHere','vcWorkshopHere','ACAD','FUSION','CORES'],{storage});
+ const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','spellcraftNativeNexusPorts','SUBJ','saveOriginal:save','flush','loadSave','spellcraftStudyMentorHere','vcWorkshopHere','ACAD','FUSION','CORES','PROF_SPELLCRAFT','spellcraftCoreInfo','spellcraftLearnPublicPersonalCore','profKnows','coreRank','MGCURVE'],{storage});
  g.newGame({name:'Test',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;
  const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
  s.hero.mana=40;Object.assign(s.hero.mats,{staub:9,erz:9,teile:9,ess_feuer:9,ess_frost:9,ess_blitz:9,tinte:9});
@@ -121,7 +121,7 @@ const progress=require(arc+'/NEXUS_PROFILE_PROGRESS.json');
 // Every model-qualified core/classic profile with an existing native route
 // receives an isolated seed matrix. No manual per-family list, and no
 // qualification candidate enters the published runtime catalogue.
-const candidateProfiles=progress.profiles.filter(row=>!row.stale&&row.allTasksQualified&&row.semantic==='FAMILY_PROPOSALS_READY_FOR_REVIEW'&&['core','classic'].includes(row.kind)&&(row.nativeStatus==='EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY'||row.id==='005')&&!nxApproved.profiles.some(p=>p.id===row.id)).map(row=>({
+const candidateProfiles=progress.profiles.filter(row=>!row.stale&&row.allTasksQualified&&row.semantic==='FAMILY_PROPOSALS_READY_FOR_REVIEW'&&['core','classic'].includes(row.kind)&&['EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY','TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN'].includes(row.nativeStatus)&&!nxApproved.profiles.some(p=>p.id===row.id)).map(row=>({
  id:row.id,kind:row.kind,revision:'qualification-'+row.fingerprint.slice(0,12),lessons:row.lessons,specs:row.tasks.map(t=>t.proposal.spec),qualificationOnly:true
 }));
 // Test-only module boundary: use an isolated candidate catalogue to exercise
@@ -163,7 +163,7 @@ for(const profile of [...nxApproved.profiles,...candidateProfiles])for(const see
  s.present=['bann','geist','elementar','natur','verboten'].map(k=>g.SUBJ[k][1]);
  const createNativeNexusHost=profile.qualificationOnly?candidateHost(profile):require('./native-nexus-host').createNativeNexusHost;
  const ports=g.spellcraftNativeNexusPorts();let count=0;
- const kraft=ports.game.nexusKraftProfile?.(target)===true,personal=target==='005',classic=profile.kind==='classic';
+ const kraft=ports.game.nexusKraftProfile?.(target)===true,personal=Object.hasOwn(g.PROF_SPELLCRAFT,target),classic=profile.kind==='classic';
  if(classic){
   const pair=g.FUSION[target];A.ok(pair);const cores=pair.map(el=>Object.keys(g.CORES).find(id=>g.CORES[id].el===el&&!g.CORES[id].fus));
   A.ok(cores.every(Boolean));s.acad=null;s.hero.level=4;
@@ -188,12 +188,46 @@ for(const profile of [...nxApproved.profiles,...candidateProfiles])for(const see
   s.present.push(ports.game.KRAFTSCHULE[1]);
  }
  if(personal){
-  A.equal(ports.game.nexusPersonalEligible(target),false);
-  if(!s.hero.cores.includes('verwirrung'))s.hero.cores.push('verwirrung');
-  s.hero.coreXp??={};s.hero.coreXp.verwirrung=74;A.equal(ports.game.nexusPersonalEligible(target),false);
-  s.hero.coreXp.verwirrung=75;A.equal(ports.game.nexusPersonalEligible(target),true);
+  A.ok(!g.PROF_SPELLCRAFT[target].secret&&g.spellcraftCoreInfo(target),'public native teacher and engine');
+  const rankXP=(id,rank)=>{
+   s.hero.coreXp??={};
+   s.spells=s.spells.filter(sp=>sp.core!==id);
+   for(const [xp] of g.MGCURVE){s.hero.coreXp[id]=xp;if(Math.max(1,g.coreRank(id))>=rank)return xp;}
+   throw Error('Native rank not attainable: '+id+' '+rank);
+  };
+  const ensureKnown=(id,visiting=new Set())=>{
+   if(g.profKnows(id))return;
+   A.ok(!visiting.has(id),'circular native prerequisites '+id);
+   if(Object.hasOwn(g.PROF_SPELLCRAFT,id)){
+    const info=g.spellcraftCoreInfo(id);A.ok(info&&!g.PROF_SPELLCRAFT[id].secret,'public prerequisite '+id);
+    const next=new Set([...visiting,id]);for(const [k,n] of info.requirements??[]){ensureKnown(k,next);rankXP(k,n);}
+    s.hero.level=Math.max(s.hero.level,info.minLevel??0);A.equal(g.spellcraftLearnPublicPersonalCore(id),true);
+   }else{A.ok(Object.hasOwn(g.CORES,id),'actual original prerequisite core '+id);s.hero.cores.push(id);}
+   A.equal(g.profKnows(id),true);
+  };
+  const info=g.spellcraftCoreInfo(target);
+  for(const [id,n] of info.requirements??[]){ensureKnown(id);rankXP(id,n);}
+  s.hero.level=Math.max(s.hero.level,info.minLevel??0);
+  A.equal(ports.game.nexusPersonalEligible(target),true);
+  for(const [id,n] of info.requirements??[]){
+   // Missing known core and one XP below the actual mastery gate must both
+   // be rejected. Restore only fixture inputs; the target is never granted.
+   const cores=s.hero.cores,known=s.spellcraft?.personal;
+   s.hero.cores=cores.filter(k=>k!==id);
+   if(known)s.spellcraft.personal=Object.fromEntries(Object.entries(known).filter(([,r])=>r.effectId!==id));
+   A.equal(ports.game.nexusPersonalEligible(target),false,'required core '+id);
+   s.hero.cores=cores;if(known)s.spellcraft.personal=known;
+   if(n>1){const xp=rankXP(id,n);A.ok(xp>0);s.hero.coreXp[id]=xp-1;A.equal(ports.game.nexusPersonalEligible(target),false,'required mastery '+id);s.hero.coreXp[id]=xp;}
+  }
+  if((info.minLevel??0)>1){const level=s.hero.level;s.hero.level=info.minLevel-1;A.equal(ports.game.nexusPersonalEligible(target),false,'required hero level');s.hero.level=level;}
+  A.equal(ports.game.nexusPersonalEligible(target),true);
  }
- const host=()=>createNativeNexusHost({enabled:true,game:{...ports.game,save:g.saveOriginal},openIsolated:ports.openIsolated,randomInt:max=>max===0x100000000?seed:max===100&&classic?25:0,newId:()=>('nexus-study-'+(++count))});
+ // Test selection uses the real current eligibility ports and published
+ // catalogue; increasing the approved pool cannot silently select a sibling.
+ const gPorts=ports.game,available=(profile.qualificationOnly?[profile]:nxApproved.profiles).filter(p=>classic?p.kind==='classic'&&gPorts.nexusClassicQuote(p.id)?.eligible:p.kind==='core'&&(gPorts.nexusCoreEligible(p.id)||gPorts.nexusPersonalEligible(p.id)||gPorts.nexusKraftEligible(p.id)));
+ const desired=available.findIndex(p=>p.id===target);A.ok(desired>=0,'eligible target '+target);let drawCalls=0;
+ const host=()=>createNativeNexusHost({enabled:true,game:{...ports.game,save:g.saveOriginal},openIsolated:ports.openIsolated,randomInt:max=>{if(max===0x100000000)return seed;if(drawCalls++===0){A.equal(max,100);return classic?25:0;}A.equal(max,available.length);return desired;},newId:()=>('nexus-study-'+(++count))});
+
  let nexus=host();const q=(extra={})=>({requestId:'nexus-study-request-'+(++count),expectedRunId:s.persist.run_id,expectedSaveRevision:s.persist.revision,orderId:s.spellcraft?.nexus?.order?.id,...extra});
  A.equal(nexus.draw(q()).order.target,target);A.throws(()=>nexus.draw(q()),/NEXUS_DAILY_GATE/);
  for(let i=0;i<profile.specs.length;i++){
@@ -241,7 +275,7 @@ for(const profile of [...nxApproved.profiles,...candidateProfiles])for(const see
  A.equal(nexus.read(false).canComplete,true);const before=s.spells.length,coins=s.hero.cu,clock=s.day*1440+s.min,priorStudy=s.study?.kraft,classicQuote=classic?ports.game.nexusClassicQuote(target):null,priorMats=structuredClone(s.hero.mats);
  A.equal(nexus.development(q()).order.reason,'developed');
  const countKnown=save=>personal?Object.values(save.spellcraft?.personal??{}).filter(x=>x.effectId===target&&x.source==='lesson'&&x.rank===1).length:save.hero.cores.filter(k=>k===target).length;
- A.equal(countKnown(s),1);A.equal(s.spells.length,before);
+ A.equal(countKnown(s),1);A.equal(s.spells.length,before);if(personal)A.equal(ports.game.nexusPersonalEligible(target),false);
  if(classic){A.equal(s.hero.cu,coins-classicQuote.copper);for(const [k,n] of Object.entries(classicQuote.materials))A.equal(s.hero.mats[k],priorMats[k]-n);}
  if(kraft){A.equal(s.hero.cu,coins-ports.game.nexusKraftPrice);A.equal(s.day*1440+s.min,clock+120);A.equal(s.flags.kraftL,1);A.equal(s.study?.kraft,priorStudy);}
  const rewarded=structuredClone(s.hero),savedSpellcraft=structuredClone(s.spellcraft);A.throws(()=>nexus.development(q()));A.deepEqual(s.hero,rewarded);A.deepEqual(s.spellcraft,savedSpellcraft);

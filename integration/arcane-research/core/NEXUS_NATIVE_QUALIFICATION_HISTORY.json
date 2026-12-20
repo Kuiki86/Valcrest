@@ -1174,6 +1174,378 @@
           "qualificationOnly": true
         }
       ]
+    },
+    {
+      "commit": "e12cba8df57494b34bba127956e5955338644e72",
+      "workflowRun": 50591636769,
+      "job": 156106640665,
+      "workflowConclusion": "success",
+      "scope": "66/66 native scenarios passed in Spellcraft integration qualification; independent Published native research workshop Nexus job 156106640944 also completed successfully (Chromium/WebKit native inventory, persisted resume and Liber). All 16 PR workflows subsequently completed successfully, including Published native research workshop run 50591636858.",
+      "profiles": [
+        {
+          "id": "funke",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "funke",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "funke",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftzug",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftzug",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "kraftzug",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "implosion",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "implosion",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "implosion",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "005",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "005",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "005",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "feuerball",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "feuerball",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "feuerball",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "dampfstoss",
+          "seed": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "dampfstoss",
+          "seed": 7,
+          "status": "PASS"
+        },
+        {
+          "id": "dampfstoss",
+          "seed": 23,
+          "status": "PASS"
+        },
+        {
+          "id": "klingensturm",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "klingensturm",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "klingensturm",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "sturmruf",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "sturmruf",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "sturmruf",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "funkenkugel",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "funkenkugel",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "funkenkugel",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "hexblitz",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "hexblitz",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "hexblitz",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "feuersturm",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "feuersturm",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "feuersturm",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "gewitter",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "gewitter",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "gewitter",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "lavastrom",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "lavastrom",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "lavastrom",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "giftnebel",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "giftnebel",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "giftnebel",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "steinhaut",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "steinhaut",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "steinhaut",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "dornen",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "dornen",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "dornen",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "blutdornen",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "blutdornen",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "blutdornen",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        }
+      ]
     }
   ],
   "currentEvidence": "The CI native-study matrix emits a commit-bound report for each explicitly approved profile and each seed 0, 7, 23. Historical passes never substitute for current qualification."

@@ -10,7 +10,8 @@ test('all 203 research targets and four separate profiles resolve against real i
 });
 test('new native families do not imply research approval; missing native roles/quotes remain separate from semantic status',()=>{
  const r=project(),a=audit();
- for(const id of ['005','002'])A.equal(r.rows.find(x=>x.id===id).nativeStatus,'TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN');
+ A.equal(r.rows.find(x=>x.id==='006').nativeStatus,'SECRET_NATIVE_TEACHER_RESTRICTED');
+ for(const id of ['005','002','ERK-01','ERK-02','ERK-03','008'])A.equal(r.rows.find(x=>x.id===id).nativeStatus,'TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN');
  for(const id of [...a.missingCoreIds,...a.notQuotedIds,...a.quotedWithMissingCoreRoleIds])A.ok(r.rows.find(x=>x.id===id).blockers.includes('MISSING_NATIVE_EVIDENCE'),id);
  A.ok(r.rows.every(x=>x.blockers.includes('SEMANTIC_DIFFICULTY_AND_CURRICULUM_APPROVAL_REQUIRED')));
 });
