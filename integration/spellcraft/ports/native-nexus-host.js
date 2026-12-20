@@ -66,7 +66,9 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   const w=s.spellcraft?.workshop??{},progress=readProgress(w,ownerId,runId);
   return lessons.every(k=>Object.hasOwn(progress.awards,k));
  }
+ function fusionPlan(id){return require('./nexus-fusion-policy').planFusion(id,game);}
  function profileEligible(p){
+  if(p.kind==='fusion')return fusionPlan(p.id)?.eligible===true;
   if(p.kind==='classic')return game.nexusClassicQuote?.(p.id)?.eligible===true;
   return p.kind==='core'&&(game.nexusCoreEligible(p.id)===true||game.nexusPersonalEligible?.(p.id)===true||game.nexusKraftEligible?.(p.id)===true);
  }
@@ -134,7 +136,17 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   // established personal lesson record. Kraftwirken uses its real teacher,
   // time and daily flag rather than the plain-core grant shortcut.
   let draft;
-  if(profile.kind==='classic'){
+  if(profile.kind==='fusion'){
+   const plan=fusionPlan(profile.id);
+   ok(plan?.eligible&&game.nexusHere()===true,'NEXUS_NATIVE_FUSION_REQUIREMENTS');
+   const isolated=openIsolated(x.e.base);
+   ok(typeof isolated.nexusLearnFusion==='function'&&isolated.nexusLearnFusion(plan.record,plan.roles,plan.checks)===true,'NEXUS_NATIVE_FUSION_GRANT');
+   draft=isolated.S();
+   const records=Object.values(draft.spellcraft?.personal??{}).filter(e=>e.effectId===profile.id);
+   ok(records.length===1&&records[0].source==='nexus'&&records[0].experimental===false&&records[0].rank===plan.record.rank&&records[0].family===plan.record.family,'NEXUS_NATIVE_FUSION_GRANT');
+   close(x.n,draft.day,'developed');o.reward={coreId:profile.id};
+   commit(x,draft,'fusion-development',['spellcraft']);return read(false);
+  }else if(profile.kind==='classic'){
    const quote=game.nexusClassicQuote?.(profile.id);
    ok(quote?.canComplete===true&&int(quote.copper,1)&&quote.materials&&Object.keys(quote.materials).length===3,'NEXUS_NATIVE_CLASSIC_REQUIREMENTS');
    const isolated=openIsolated(x.e.base);
@@ -202,6 +214,8 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
  function read(requirePlace=true){
   const s=live(requirePlace),n=state(s),o=n.order;
   const view={runId,revision:s.persist.revision,day:s.day,drawStatus:drawStatus(s,n),order:o?{id:o.id,category:o.category,stage:o.stage,target:o.target?.id??null,reward:o.reward??null,reason:o.reason??null}:null};
+  const targetProfile=Approved.profiles.find(p=>p.id===o?.target?.id&&p.revision===o?.target?.revision);
+  if(targetProfile?.kind==='fusion')view.order.targetName=fusionPlan(targetProfile.id)?.record.name??targetProfile.id;
   if(o?.stage==='puzzles'){
    const i=o.tasks.findIndex(t=>!t.solved),t=o.tasks[i],p=makeBoard(o,i);
    // No internal answer keys are sent; host evaluates the saved board.
@@ -216,7 +230,7 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
    const classic=profile?.kind==='classic',quote=classic?game.nexusClassicQuote?.(profile.id):null;
    view.completionAt=kraft?'kraft':classic?'classic':'workshop';
    if(classic&&quote)view.classicCost={copper:quote.copper,materials:copy(quote.materials)};
-   view.canComplete=!!profile&&completedProof(o)&&profileEligible(profile)&&view.lessonsPassed&&(!kraft||game.nexusKraftCanComplete?.(profile.id)===true)&&(!classic||quote?.canComplete===true);
+   view.canComplete=!!profile&&completedProof(o)&&profileEligible(profile)&&view.lessonsPassed&&(!kraft||game.nexusKraftCanComplete?.(profile.id)===true)&&(!classic||quote?.canComplete===true)&&(profile.kind!=='fusion'||game.nexusHere()===true);
   }
   return view;
  }

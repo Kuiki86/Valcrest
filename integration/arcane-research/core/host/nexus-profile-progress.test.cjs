@@ -94,3 +94,34 @@ test('recognition and observation families use the original public core routes a
  A.equal(saved.profiles.find(x=>x.id==='trugbild').allTasksQualified,false);
  A.equal(saved.profiles.find(x=>x.id==='006').nativeStatus,'SECRET_NATIVE_TEACHER_RESTRICTED');
 });
+test('signal recognition context constrains detection, signature comparison and permission; three related profiles meet all seed and tier gates',()=>{
+ const C=require('../nexus2/catalog'),N=require('../nexus2/model'),ctx=C.signalContext,saved=load();
+ A.deepEqual(C.aspectsFor(ctx).slice(64).map(a=>[a.id,a.name]),[['ARC9','Signatur'],['ARC10','Empfangssignal'],['ARC11','Schwellensiegel'],['ARC12','Auslösebedingung']]);
+ A.equal(C.aspectsFor(C.electricaContext).length,67);A.equal(C.aspectsFor(C.loadContext).length,72);A.equal(C.aspectsFor(C.dynamicsContext).length,69);
+ const links=[['ARC1','ARC10',true],['ARC6','ARC10',true],['ARC10','ARC9',false],['ARC10','ARC12',false],['ARC11','ARC12',false],['ARC9','ARC12',false]];
+ for(const [a,b,causal] of links){A.equal(N.link(a,b,false,ctx),true);A.equal(N.link(a,b,true,ctx),causal);A.equal(N.link(a,b),false);}
+ A.equal(C.relationsFor(ctx).length,8);
+ A.equal(N.link('ARC4','ARC5',true,ctx),true);A.equal(N.link('ARC5','ARC6',true,ctx),true);
+ A.equal(N.link('ARC11','ARC10',false,ctx),false);A.equal(N.link('ARC9','ARC1',false,ctx),false);
+ for(const [id,theme,tiers] of [['002','arcana-ward-recognition',[1,2,2]],['pair:002:ERK-02','arcana-warning-recognition',[2,3,3,3]],['pair:002:ERK-03','arcana-tracking-recognition',[2,3,3,3]]]){
+  const p=saved.profiles.find(r=>r.id===id);A.equal(p.theme,theme);A.deepEqual(p.tasks.map(t=>t.tier),tiers);
+  A.ok(p.allTasksQualified);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));A.equal(p.drawAllowed,false);
+  for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);for(const seed of seeds){const board=require('./nexus-profile-puzzle.cjs').instantiate(t.proposal.spec,seed);A.equal(board.context,ctx);A.ok(N.solve(board).solutions.length);}}
+ }
+});
+test('new signal context preserves previously valid generic board identities and repairs formerly invalid branch seeds',()=>{
+ const N=require('../nexus2/model'),hash=require('node:crypto').createHash;
+ const fixtures=[
+  [1,2,4,'f295ee72714fe6333254788a6a081eb69aeaa4f3e4828a0684b1ca7b45207a2c'],
+  [1,2,9,'4f4008cecc462e714566887de86f03417845d0db85980a3c905ddf6ec786905c'],
+  [1,2,12,'37a34413b40596111be55407bc68de58da53e73ada028fbce9797be0946fc7f1'],
+  [1,2,14,'9901785f5326109320643209a319ad4a069649c9acaf4f697918bf35743c5c74'],
+  [1,2,31,'f989a61032c5dc07cd3f81214db2ca3b520e2eb3a0a3d5b6ec413ad87e629e24'],
+  [1,3,7,'9e79e67f686b1100e3ffb6d536adc0ad0431c96eea6843cd3f5daebb411c9227'],
+  [9,3,23,'a01776c5bf3cf0e7c1ff2efc53f52c1e8b374ca917b4cb9e5d27d1ce9bd6cf57']
+ ];
+ for(const [t,k,seed,digest] of fixtures)A.equal(hash('sha256').update(JSON.stringify(N.generate(t,k,seed))).digest('hex'),digest);
+ for(const [t,k,seed] of [[1,2,8],[1,2,13],[1,2,23],[1,2,40],[1,2,49],[1,2,57],[1,3,3],[1,3,8],[1,3,9],[1,3,12],[1,3,32],[1,3,57],[9,3,3],[9,3,8],[9,3,9],[9,3,12],[9,3,32],[9,3,57]]){
+  const board=N.generate(t,k,seed);A.equal(board.context,undefined);A.ok(N.solve(board).solutions.length);
+ }
+});

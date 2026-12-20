@@ -24,6 +24,11 @@ function spellcraftOpenWorkshopDraft(base){
   addMat:(key,n)=>run(()=>{ok(Object.hasOwn(MATS,key)&&p.int(-n,1),'WORKSHOP_NATIVE_MATERIAL');return addMat(key,n);}),
   releaseMat:(key,n)=>run(()=>{ok(Object.hasOwn(MATS,key)&&p.int(n,1)&&p.int((H().mats[key]||0)+n),'WORKSHOP_NATIVE_RELEASE');return addMat(key,n);}),
   gainXP:(n,ch)=>run(()=>{ok(p.int(n),'WORKSHOP_NATIVE_XP');return gainXP(n,ch,true);}),
+  nexusLearnFusion:(record,roles,checks)=>run(()=>{
+   ok(spellcraftNexusCanGrantFusion(record,roles,checks),'NEXUS_NATIVE_FUSION_REQUIREMENTS');
+   S.spellcraft??={revision:0};(S.spellcraft.personal??={})['nexus-'+record.effectId]=structuredClone(record);
+   S.spellcraft.revision=(S.spellcraft.revision??0)+1;return true;
+  }),
   nexusLearnPersonalCore:id=>run(()=>{ok(spellcraftNexusPublicPersonalEligible(id),'NEXUS_NATIVE_PERSONAL_REQUIREMENTS');return spellcraftLearnPublicPersonalCore(id);}),
   nexusLearnKraftCore:id=>run(()=>{ok(spellcraftNexusKraftCanComplete(id),'NEXUS_NATIVE_KRAFT_REQUIREMENTS');H().cu-=KRAFTPREIS;S.flags.kraftL=1;H().cores.push(id);return true;}),
   nexusLearnClassicCore:id=>run(()=>{const q=spellcraftNexusClassicQuote(id);ok(q?.canComplete,'NEXUS_NATIVE_CLASSIC_REQUIREMENTS');
@@ -65,6 +70,29 @@ function spellcraftNexusClassicQuote(id){
  return {id,elements:[a,b],materials,copper:FUSPRICE,forbidden:FORB.includes(CORES[id].sc),eligible,
   canComplete:eligible&&['arkanum','tiefe'].includes(S.loc)&&hasMats(materials)&&H().cu>=FUSPRICE};
 }
+// Canonical pair requirements are projected by the existing Fusion Engine.
+// Native ownership and ranks are checked here, using the same personal
+// registry, mastery curve and combat-family validator as the rest of the game.
+function spellcraftNexusFusionRank(id){
+ const mastery=S.spellcraft?.progress?.fusionMastery?.[id]??0;
+ return Math.min(4,Math.max(1,Number.isSafeInteger(mastery)?mastery:0));
+}
+function spellcraftNexusCanGrantFusion(record,roles,checks){
+ const E=spellcraftCombatEngines(),personal=Object.values(S.spellcraft?.personal??{});
+ if(!record||record.source!=='nexus'||record.experimental!==false||record.schemaVersion!==1||
+  record.rank!==spellcraftNexusFusionRank(record.effectId)||!spellcraftPersonalFamilyOk(record,E)||
+  personal.some(e=>e?.effectId===record.effectId)||Object.hasOwn(S.spellcraft?.personal??{},'nexus-'+record.effectId)||
+  !Array.isArray(roles)||roles.length!==2||new Set(roles).size!==2||!Array.isArray(checks))return false;
+ const pairKey='pair:'+roles.slice().sort().join(':');
+ if(typeof record.effectId!=='string'||record.effectId!==pairKey&&!record.effectId.startsWith(pairKey+':ALT-')||roles.some(id=>!checks.some(c=>c.code==='CORE_MASTERY'&&c.id===id)))return false;
+ const known=id=>Object.hasOwn(CORES,id)&&H().cores.includes(id)||spellcraftPersonalKnown().some(([,e])=>e.effectId===id&&SPELLCRAFT_CORE_FAMILIES.includes(e.family));
+ if(!roles.every(known))return false;
+ return checks.every(c=>{
+  if(c.code==='CORE_MASTERY')return roles.includes(c.id)&&Number.isSafeInteger(c.required)&&Math.max(1,coreRank(c.id))>=c.required;
+  if(c.code==='FUSION_PREREQUISITE')return spellcraftPersonalKnown().some(([,e])=>e.effectId===c.id&&e.rank>=1);
+  return false;
+ });
+}
 function spellcraftNativeNexusPorts(){
  const ports=spellcraftNativeWorkshopPorts();
  return Object.freeze({...ports,game:Object.freeze({...ports.game,
@@ -79,7 +107,8 @@ function spellcraftNativeNexusPorts(){
   nexusCoreEligible:id=>Object.hasOwn(CORES,id)&&plainCore(id)&&!PROF_SPELLCRAFT[id]&&!profKnows(id),
   nexusPersonalEligible:spellcraftNexusPublicPersonalEligible,
   nexusKraftProfile:id=>KRAFTSCHULE[2].cores.includes(id),nexusKraftEligible:spellcraftNexusKraftEligible,nexusKraftCanComplete:spellcraftNexusKraftCanComplete,nexusKraftPrice:KRAFTPREIS,
-  nexusClassicQuote:spellcraftNexusClassicQuote
+  nexusClassicQuote:spellcraftNexusClassicQuote,
+  nexusFusionRank:spellcraftNexusFusionRank,nexusFusionCanGrant:spellcraftNexusCanGrantFusion
  })});
 }
 let spellcraftNexusRuntimePromise=null;
@@ -172,7 +201,7 @@ async function spellcraftOpenNexus(){
     });
     if(view.discovery.created)btn('Abgeschlossene Forschung bestätigen',()=>refresh(invoke('finishDiscovery')),'ghost');
    }else if(order.stage==='development'){
-    paragraph('Entwicklungsauftrag: '+(CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target)+'. Die vorhandenen Lehren '+view.lessons.join(', ')+' müssen bestanden sein.');
+    paragraph('Entwicklungsauftrag: '+(order.targetName??CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target)+'. Die vorhandenen Lehren '+view.lessons.join(', ')+' müssen bestanden sein.');
     if(view.completionAt==='kraft'){paragraph('Abschluss bei Mutter Wispel in der Hängenden Werkstatt (Gosse, nachts): '+fm(KRAFTPREIS)+' · zwei Spielstunden.');if(!view.lessonsPassed)btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();});}
     else if(view.completionAt==='classic'){
      paragraph('Klassische Fusion · '+fm(view.classicCost.copper)+' · '+matsTxt(view.classicCost.materials)+'. Nach abgeschlossener Forschung gelingt die Fusion garantiert.');
@@ -183,7 +212,7 @@ async function spellcraftOpenNexus(){
     else if(view.canComplete)btn('Zauberkern erlernen',()=>refresh(invoke('development')));
     else btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();else toast('Suche den zuständigen Lehrmeister für deine Forschungsaufgaben.');});
    }else if(order.stage==='puzzles'){
-    paragraph(order.target?'Forschungsauftrag: '+(CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target):'Ersatzauftrag · drei Nexus-Prüfungen');
+    paragraph(order.target?'Forschungsauftrag: '+(order.targetName??CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target):'Ersatzauftrag · drei Nexus-Prüfungen');
     const frame=document.createElement('iframe');frame.title='Arcane Nexus – Forschungsprüfung';frame.style.cssText='width:100%;height:min(78vh,820px);border:0;display:block';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
     frame.addEventListener('load',()=>{if(!active()||!root.contains(frame))return;try{
       const mount=frame.contentWindow?.mountValcrestNativeNexus;if(typeof mount!=='function')throw Error('NEXUS_VIEW');

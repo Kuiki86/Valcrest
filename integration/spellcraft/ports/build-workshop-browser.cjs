@@ -16,6 +16,8 @@ if(!process.env.ARCANE_RESEARCH_SHA)add(path.join(engine,'modular_transaction.js
 const json=JSON.stringify;
 const freeze=c.freeze.toString();
 add(path.join(ports,'catalog.js'),'const freeze='+freeze+';const snapshot=freeze('+json(c.snapshot())+'),spells=freeze('+json(c.spellSnapshot())+');module.exports={freeze,hash:p.hash,revision:'+json(c.revision)+',snapshot:()=>snapshot,spellSnapshot:()=>spells};');
+// Project requirements using the canonical engine at build time (no Node engine in browser).
+add(path.join(ports,'nexus-fusion-requirements.cjs'),'module.exports={requirements:'+json(require('./nexus-fusion-requirements.cjs').requirements)+'};');
 add(path.join(ports,'research-index.js'),'const design=__vcWorkshopRequire('+json(path.join(ports,'catalog.js'))+').freeze('+json(d.designSnapshot())+');module.exports={designSnapshot:()=>design};');
 const select=(file,starts)=>{
  const lines=fs.readFileSync(path.join(engine,file),'utf8').split(/\r?\n/);

@@ -77,14 +77,32 @@ const electricaRelations=[
  ['ELE3','ELE2','Bei gegebenem Widerstand im geschlossenen ohmschen Pfad bestimmt die Spannung den Strom I = U/R.',1],
  ['ELE2','ELE1','Der vorzeichenbehaftete Strom über eine Zeitspanne bestimmt die Ladungsänderung; bei Entladung sinkt die gespeicherte Ladung.',1]
 ].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:electricaContext}));
+// Owner approved signal recognition and conditional triggers (20.12).
+// A detected wave/measurement is not an identity or an exact location.
+// Detection and permission are joint conditions; no relation grants knowledge
+// of a concealed unit, overrides a rune filter or defines new combat values.
+const signalContext='arcana-signal-recognition-v1';
+const signalNames=['Signatur','Empfangssignal','Schwellensiegel','Auslösebedingung'];
+const signalAspects=signalNames.map((name,i)=>({id:'ARC'+(9+i),discipline:'ARC',name,status:'approved-contextual'}));
+groups.ARC.push(...signalNames);
+const signalAddedRelations=[
+ ['ARC1','ARC10','Eine Schwingung kann bei geeigneter Kopplung und einem passenden Empfänger eine messbare Antwort erzeugen.',1],
+ ['ARC6','ARC10','Die Potenz des ankommenden Signals beeinflusst bei unveränderter Kopplung und Empfindlichkeit die Messantwort.',1],
+ ['ARC10','ARC9','Merkmale der Messantwort liegen dem Vergleich mit einer bereits bekannten Signatur zugrunde; der Vergleich muss nicht eindeutig sein.'],
+ ['ARC10','ARC12','Eine Messantwort kann nur als Nachweis dienen, wenn sie das Schwellensiegel erreicht; ausgelöst wird erst bei zusätzlich erfülltem Filter.'],
+ ['ARC11','ARC12','Das Schwellensiegel ist die festgelegte Nachweisgrenze. Es allein löst ohne passende Messantwort und gültigen Filter nichts aus.'],
+ ['ARC9','ARC12','Falls eine Signaturbindung vorgeschrieben ist, muss der Vergleich mit der erlernten Signatur gelingen; weitere Berechtigungen und Filter bleiben erforderlich.']
+].map(([from,to,label,causal])=>({from,to,label,causal:!!causal,context:signalContext}));
+const signalRelations=[...signalAddedRelations,...legacyRelations.filter(e=>e.from==='ARC4'&&e.to==='ARC5'||e.from==='ARC5'&&e.to==='ARC6').map(e=>({...e,context:signalContext}))];
 const dynamicsCatalogue=[...legacyAspects,...dynamicsAspects];
 const loadCatalogue=[...dynamicsCatalogue,...loadAspects],electricaCatalogue=[...legacyAspects,...electricaAspects];
-const aspects=[...loadCatalogue,...electricaAspects],relations=[...legacyRelations,...dynamicsRelations,...loadAddedRelations,...electricaRelations];
-const contexts=Object.freeze([dynamicsContext,loadContext,electricaContext]);
-const contextFor=ids=>ids.some(id=>electricaAspects.some(a=>a.id===id))?electricaContext:ids.some(id=>loadAspects.some(a=>a.id===id))?loadContext:ids.some(id=>dynamicsAspects.some(a=>a.id===id))?dynamicsContext:undefined;
-const relationsFor=context=>context===electricaContext?electricaRelations:context===loadContext?loadRelations:context===dynamicsContext?dynamicsRelations:context===undefined?legacyRelations:[];
-const aspectsFor=context=>context===electricaContext?electricaCatalogue:context===loadContext?loadCatalogue:context===dynamicsContext?dynamicsCatalogue:context===undefined?legacyAspects:[];
+const signalCatalogue=[...legacyAspects,...signalAspects];
+const aspects=[...loadCatalogue,...electricaAspects,...signalAspects],relations=[...legacyRelations,...dynamicsRelations,...loadAddedRelations,...electricaRelations,...signalAddedRelations];
+const contexts=Object.freeze([dynamicsContext,loadContext,electricaContext,signalContext]);
+const contextFor=ids=>ids.some(id=>signalAspects.some(a=>a.id===id))?signalContext:ids.some(id=>electricaAspects.some(a=>a.id===id))?electricaContext:ids.some(id=>loadAspects.some(a=>a.id===id))?loadContext:ids.some(id=>dynamicsAspects.some(a=>a.id===id))?dynamicsContext:undefined;
+const relationsFor=context=>context===signalContext?signalRelations:context===electricaContext?electricaRelations:context===loadContext?loadRelations:context===dynamicsContext?dynamicsRelations:context===undefined?legacyRelations:[];
+const aspectsFor=context=>context===signalContext?signalCatalogue:context===electricaContext?electricaCatalogue:context===loadContext?loadCatalogue:context===dynamicsContext?dynamicsCatalogue:context===undefined?legacyAspects:[];
 const fieldTypes={source:'Ursiegel',target:'Zielsiegel',free:'Leertafel',blocked:'Versiegelter Stein',fixed:'Gebundene Tafel',filter:'Fachschleuse',bridge:'Wegetafel',anchor:'Stabilitätsanker',fault:'Fehltafel',junction:'Knotensiegel'};
 const types=['Wissenspfad','Wissensnetz','Aspektvervollständigung','Stabilisierung','Aspektbudget','Fehlerdiagnose','Kausalkette','Kreislauf','Runenkonstruktion','Meisterkonstruktion'];
-const api={groups,disciplines,aspects,relations,legacyAspects,legacyRelations,dynamicsContext,loadContext,electricaContext,contexts,contextFor,relationsFor,aspectsFor,fieldTypes,types};if(typeof module==='object')module.exports=api;else root.NexusCatalog=api;
+const api={groups,disciplines,aspects,relations,legacyAspects,legacyRelations,dynamicsContext,loadContext,electricaContext,signalContext,contexts,contextFor,relationsFor,aspectsFor,fieldTypes,types};if(typeof module==='object')module.exports=api;else root.NexusCatalog=api;
 })(globalThis);
