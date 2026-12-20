@@ -294,3 +294,33 @@ test('Chronomantie, muscle work, Vitalis and life observation preserve original 
  A.equal(saved.profiles.find(x=>x.id==='hast').tasks[0].proposal.source,'FAMILY:chrono-motion-and-work');
  const chrono=rows.filter(x=>['zeitriss','zeitschleife','hast'].includes(x.id));A.ok(chrono.every(x=>x.mechanics[0].definition.chrono===1));
 });
+test('prepared acoustic, seal and reconstruction profiles retain canonical tasks and never enter draw without native binding',()=>{
+ const saved=load(),rows=project().rows;
+ const prepared=['016','G-034','pair:G-034:arkanschild','pair:ERK-02:G-034','pair:002:009','pair:009:trugbild','pair:009:ERK-02','pair:018:G-034','pair:009:ERK-01'];
+ for(const id of prepared){
+  const row=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
+  A.ok(row&&p,id);A.ok(p.allTasksQualified,id);
+  A.equal(row.nativeStatus,'NATIVE_BINDING_OR_ROLE_MISSING',id);
+  A.equal(p.native,'BLOCKED_MISSING_NATIVE_BINDING',id);
+  A.equal(p.drawAllowed,false);A.equal(p.approvedPoolMember,false);
+  A.ok(!Approved.profiles.some(x=>x.id===id));
+  A.deepEqual(p.lessons,[...row.directLessons,...row.proposedLessons].map(x=>x.id));
+  A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),row.tieredTasks.map(t=>[t.type,t.tier]));
+  for(const t of p.tasks){
+   A.match(t.proposal.source,/^FAMILY:planned-/);A.match(t.proposal.limitation,/ohne vollständige native Anbindung/);
+   A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);
+  }
+  A.throws(()=>Approved.puzzle(id,'not-approved',0,0),/NEXUS_APPROVED_PROFILE/);
+ }
+ const repair=saved.profiles.find(x=>x.id==='016').tasks[1];
+ A.deepEqual(repair.proposal.spec,{type:8,tier:2,aspects:['MAT1','MAT7','MAT8']});
+ A.match(repair.proposal.learningGoal,/Materie und Rissbefund/);
+ A.match(repair.proposal.limitation,/fehlende Materie verlangt einen Materialadapter/);
+ const echo=saved.profiles.find(x=>x.id==='pair:ERK-02:G-034');
+ A.ok(echo.tasks.every(t=>t.proposal.limitation.includes('keine Laufzeit-Distanzbeziehung')));
+ const light=saved.profiles.find(x=>x.id==='heiligeslicht');
+ A.ok(light.allTasksQualified&&!light.drawAllowed);A.deepEqual(light.tasks.map(t=>t.tier),[1,2,2]);
+ A.deepEqual(light.tasks[0].proposal.spec,{type:0,tier:1,chain:['VIT1','VIT2','VIT6']});
+ A.deepEqual(light.tasks[1].proposal.spec,{type:8,tier:2,aspects:['VIT2','VIT5','VIT6']});
+ A.deepEqual(light.tasks[2].proposal.spec,{type:2,tier:2,chain:['VIT5','VIT6','VIT7']});
+});
