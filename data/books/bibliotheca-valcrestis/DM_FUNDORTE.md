@@ -5,7 +5,7 @@
 ## Verteilungsregeln
 
 - Die zehn Bände der *Chronica Magorum* sind überwiegend offen auffindbar: Akademiebibliothek, Fachräume, Gilden und private Sammlungen.
-- Die zehn Bände des *Liber Prohibitus* liegen überwiegend hinter einer nachvollziehbaren Zugangshürde: verschlossener Bestand, Nachlass, Aktenraum oder bewachte Ruine. Eine Hürde schützt den Bestand, sie ist keine automatische Questannahme.
+- Die zehn Bände des *Liber Prohibitus* sind dem geheimen Bibliotheksanker `ark-forbidden-library` am kanonischen Ort `ARK-054` (Verbotener Bücherturm im Arkanum) zugeordnet. Der Anker wird erst sichtbar, wenn `ARK-054` in der bestehenden Ortsentdeckung verzeichnet ist. Dies setzt weder einen neuen Spawn noch eine zusätzliche Quest oder Belohnung.
 - Die beiden Bände der *Chronica Obscura* sind seltene historische Quellen. Ein Fund darf auf einen Ort oder eine frühere Expedition verweisen; er legt weder deren Ausgang noch eine Nebenquest fest.
 - Die Spielleitung kann den genannten Ort durch eine passende Alternative ersetzen, ohne den Buchtext oder Fortschritt zu verändern.
 
@@ -28,16 +28,22 @@
 
 | Band | Empfohlener Fundort | DM-Hinweis |
 |---|---|---|
-| I – Jenseits des letzten Atemzugs | Arkanum, verschlossener Bestand der Vitalis-Lehre | Zugriff nur mit Erlaubnis oder als protokollierter Nachlassfund; keine Nekromantie-Freischaltung. |
-| II – Die gestohlene Stunde | Arkanum, Uhrkammer beim Observatorium | Als gesicherte Abschrift bei Zeitmessinstrumenten; die Hüterin kann Einsicht gewähren, ohne die Chronomantie-Regeln zu ändern. |
-| III – Der Magier ohne Schatten | Gildenring, Asservatenkammer der Wache | In einem Illusionsfall abgelegt; alternativ im gesperrten Optica-Regal. |
-| IV – Das Schweigen der Sphären | Arkanum, abgeschirmter Forschungsraum | Nur zusammen mit Beobachtungsprotokollen ausgeben; das Buch öffnet keine Sphäre und startet keine Forschung. |
-| V – Die dreizehnte Rune | Steinbezirk, versiegelte Schublade einer Runenwerkstatt | Als falsch katalogisierte oder zurückgehaltene Arbeit; Runenwirkung entsteht nicht allein durch Lesen. |
-| VI – Briefe an eine Tote | Kronhügel, versiegelter Nachlassschrank | Persönliche Briefe nur bei passendem Auftrag oder nach Freigabe durch die Nachlassverwaltung. |
-| VII – Der Name, den niemand sprach | Arkanum, Korrektur- und Fehlkatalog | Zwischen getilgten Einträgen; Hinweise auf Lücken bleiben Hinweise und liefern keinen verborgenen Namen automatisch. |
-| VIII – Das Schweigen der Zwölf | Kronhügel, Nebenarchiv für Glaubens- und Ratsakten | Aufbewahrt als umstrittene Abschrift; eine Lesung kann Diskussion auslösen, nicht zwingend eine Quest. |
-| IX – Die Nacht der zerbrochenen Siegel | Untergeschoss einer alten Verwahrstelle im Steinbezirk | Hinter einem unversehrten Siegelrest; das Buch beschreibt Überlieferung, nicht das Aktivieren eines Siegels. |
-| X – Die Anklage des Severin Veyr | Kronhügel, Prozessaktenkammer | Als Beweisstück oder Gegenabschrift; Zugriff nach Freigabe durch Archivarin, Gericht oder passende Akteneinsicht. |
+| I – Jenseits des letzten Atemzugs | Arkanum, Verbotener Bücherturm (ARK-054) | Zugriff nur mit Erlaubnis oder als protokollierter Nachlassfund; keine Nekromantie-Freischaltung. |
+| II – Die gestohlene Stunde | Arkanum, Verbotener Bücherturm (ARK-054) | Als gesicherte Abschrift bei Zeitmessinstrumenten; die Hüterin kann Einsicht gewähren, ohne die Chronomantie-Regeln zu ändern. |
+| III – Der Magier ohne Schatten | Arkanum, Verbotener Bücherturm (ARK-054) | In einem Illusionsfall abgelegt; alternativ im gesperrten Optica-Regal. |
+| IV – Das Schweigen der Sphären | Arkanum, Verbotener Bücherturm (ARK-054) | Nur zusammen mit Beobachtungsprotokollen ausgeben; das Buch öffnet keine Sphäre und startet keine Forschung. |
+| V – Die dreizehnte Rune | Arkanum, Verbotener Bücherturm (ARK-054) | Als falsch katalogisierte oder zurückgehaltene Arbeit; Runenwirkung entsteht nicht allein durch Lesen. |
+| VI – Briefe an eine Tote | Arkanum, Verbotener Bücherturm (ARK-054) | Persönliche Briefe nur bei passendem Auftrag oder nach Freigabe durch die Nachlassverwaltung. |
+| VII – Der Name, den niemand sprach | Arkanum, Verbotener Bücherturm (ARK-054) | Zwischen getilgten Einträgen; Hinweise auf Lücken bleiben Hinweise und liefern keinen verborgenen Namen automatisch. |
+| VIII – Das Schweigen der Zwölf | Arkanum, Verbotener Bücherturm (ARK-054) | Aufbewahrt als umstrittene Abschrift; eine Lesung kann Diskussion auslösen, nicht zwingend eine Quest. |
+| IX – Die Nacht der zerbrochenen Siegel | Arkanum, Verbotener Bücherturm (ARK-054) | Hinter einem unversehrten Siegelrest; das Buch beschreibt Überlieferung, nicht das Aktivieren eines Siegels. |
+| X – Die Anklage des Severin Veyr | Arkanum, Verbotener Bücherturm (ARK-054) | Als Beweisstück oder Gegenabschrift; Zugriff nach Freigabe durch Archivarin, Gericht oder passende Akteneinsicht. |
+
+## Anker und Zugriff
+
+Der Eintrag `ARK-054` ist im Ortsregister als geheimer **Verbotener Bücherturm** erfasst und in der Arkanum-Karte als verborgener Turm auf Ebene 3 projiziert. Die Bibliotheksbezeichnung ist der erzählerische Buchanker auf diesen Ort. Die Ortsgeografie ist im Register noch als ausstehend markiert; deshalb ist die Zuordnung im Buchmodul integriert, aber ein physischer Spawn wird hier nicht behauptet. Der Zugang folgt ausschließlich der bestehenden Entdeckung von `ARK-054`.
+
+Die bisherigen Einzelorte der zehn verbotenen Bände können als frühere Herkunft, Abschriften oder alternative Exemplare verwendet werden.
 
 ## Chronica Obscura
 
