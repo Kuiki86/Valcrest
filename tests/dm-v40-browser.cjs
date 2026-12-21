@@ -11,7 +11,12 @@ const assert=require('node:assert/strict');
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
   // Since 08.12.2026 the prompt test switch and the benchmark live in the collapsed developer section of the DM settings.
-  const open=async()=>{await page.locator('[data-a="dmxOpen"]').first().click({timeout:30000});const d=page.locator('#mbox details',{has:page.locator('summary',{hasText:'Entwicklung'})});await d.waitFor();/* the modal may re-render once after opening */for(let i=0;i<10;i++){if(await d.evaluate(e=>e.open).catch(()=>false)){await page.waitForTimeout(150);if(await d.evaluate(e=>e.open).catch(()=>false))break}else await d.locator('summary').click().catch(()=>{});await page.waitForTimeout(150)}};
+  const admin=async p=>p.evaluate(()=>{S={...(S||{}),hero:{...(S?.hero||{}),name:'admin_dev'}}});
+  // Developers can access this panel only when admin_dev is the active character.
+  await page.locator('[data-a="dmxOpen"]').first().click();
+  assert.equal(await page.locator('#mbox [data-a="dmxBenchOpen"]').count(),0,'Benchmark must be hidden without admin_dev');
+  await page.evaluate(()=>closeModal());
+  const open=async()=>{await admin(page);await page.locator('[data-a="dmxOpen"]').first().click({timeout:30000});const d=page.locator('#mbox details',{has:page.locator('summary',{hasText:'Entwicklung'})});await d.waitFor();/* the modal may re-render once after opening */for(let i=0;i<10;i++){if(await d.evaluate(e=>e.open).catch(()=>false)){await page.waitForTimeout(150);if(await d.evaluate(e=>e.open).catch(()=>false))break}else await d.locator('summary').click().catch(()=>{});await page.waitForTimeout(150)}};
   const toggle=page.locator('#mbox [data-a="dmxNeu"]');
   await open();await toggle.waitFor({state:'visible'});
   assert.equal(await toggle.getAttribute('aria-pressed'),'false');
@@ -63,6 +68,7 @@ const assert=require('node:assert/strict');
   // A stale tab must refresh rather than replace newer persisted responses.
   const stale=await context.newPage();
   await stale.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
+  await admin(stale);
   await stale.locator('[data-a="dmxOpen"]').first().click();
   await stale.locator('#mbox details summary',{hasText:'Entwicklung'}).click();
   await stale.locator('#mbox [data-a="dmxBenchOpen"]').click();
@@ -106,6 +112,7 @@ const assert=require('node:assert/strict');
    assert.equal(new Set(cached).size,11);
    await offline.setOffline(true);
    await op.reload({waitUntil:'domcontentloaded'});
+   await admin(op);
    assert.equal(await op.evaluate(()=>typeof globalThis.ValcrestPromptOrder?.compose),'function');
    assert.equal(await op.evaluate(()=>typeof globalThis.ValcrestBenchmarkV40?.restore),'function');
    await op.locator('[data-a="dmxOpen"]').first().click();
