@@ -636,7 +636,7 @@ for(const f of sandbox.captureResult){
  assert(start>=0&&end>start,'Location/time/reputation resolver anchor changed');
  const source=originalHost.slice(start,end);
  const helpers=['num','clamp','sg','FACTIONS'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1,'Missing or ambiguous helper '+name);return lines[0]}).join('\n');
- const run=vm.runInContext('(function(response,policy){'+helpers+'\nconst j=structuredClone(response),a={},S={loc:"a",present:["Mira"],talk:{n:"Mira"},veil:{type:"alt"},rep:{Krone:95,Akademie:-95}},U={},ch=[],guards=[],startDistrict=S.loc,witnesses=new Set();let minutes=0;const DIST={a:{n:"A"},b:{n:"B"}},VEILN={illusion:1},locIntent=()=>policy.allow,travelMin=()=>30,minCap=()=>policy.cap,slpGo=()=>policy.sleep,advMin=n=>{minutes+=n},dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,U,minutes,guards};})',sandbox);
+ const run=vm.runInContext('(function(response,policy){'+helpers+'\nconst j=structuredClone(response),a=structuredClone(policy.a||{}),S={loc:"a",present:["Mira"],talk:{n:"Mira"},veil:{type:"alt"},rep:{Krone:95,Akademie:-95}},U={},ch=[],guards=[],startDistrict=S.loc,witnesses=new Set();let minutes=0;const DIST={a:{n:"A"},b:{n:"B"}},VEILN={illusion:1},locIntent=()=>policy.allow,travelMin=()=>30,minCap=()=>policy.cap,slpGo=()=>policy.sleep,slpAllowed=a=>typeof a._slpOk==="boolean"?a._slpOk:policy.sleep,sleepIntent=()=>!!policy.intent,advMin=n=>{minutes+=n},dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,U,minutes,guards};})',sandbox);
  const test=(j,policy={allow:true,cap:180,sleep:false})=>JSON.parse(JSON.stringify(run(j,policy)));
  let r=test({loc:'b',minuten:10});assert.equal(r.S.loc,'b');assert.equal(r.S.veil,null);assert.equal(r.minutes,30);
  assert.deepEqual(r.S.present,[]);assert.equal(r.S.talk,null);
@@ -647,9 +647,12 @@ for(const f of sandbox.captureResult){
  assert.equal(test({minuten:-50}).minutes,0);
  assert.equal(test({time:10}).minutes,480);
  r=test({minuten:60},{allow:true,cap:180,sleep:true});assert.equal(r.minutes,0);assert.equal(r.U.slpNext,1);
+ // SLP2: the decision made before the DM call wins over the answer's safe flag; a refused night stays short.
+ r=test({minuten:480,safe:false},{allow:true,cap:480,sleep:false,a:{_slpOk:true}});assert.equal(r.minutes,0);assert.equal(r.U.slpNext,1);
+ r=test({minuten:480},{allow:true,cap:480,sleep:true,intent:true,a:{_slpOk:false}});assert.equal(r.minutes,60);assert.equal(r.U.slpNext,undefined);
  r=test({rep:{Krone:99,Akademie:-99,unknown:10,Senat:3}});assert.equal(r.S.rep.Krone,100);assert.equal(r.S.rep.Akademie,-100);assert.equal(r.S.rep.Senat,3);assert.equal(r.S.rep.unknown,undefined);
  r=test({veil:{type:'illusion',level:99,hint:'x'.repeat(200)},safe:true});assert.equal(r.S.veil.level,5);assert.equal(r.S.veil.hint.length,160);assert.equal(r.S.safe,true);
- console.log('V3.4 host location/time/reputation: 9 boundary cases passed');
+ console.log('V3.4 host location/time/reputation: 11 boundary cases passed');
 }
 // V3.4: original NPC and quest application. External intent and NPC policies
 // are deliberately controlled stubs, not substitutes for their own integration tests.
