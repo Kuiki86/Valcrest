@@ -68,7 +68,13 @@ function generateThemedComposite({type,tier,seed,networks,dualRequired}){
   allIds.push(...ids);
  }
  // Retain multi-disciplinary depth and the original size at each tier.
- if(new Set(allIds).size<(tier===4?8:10)||new Set(allIds.map(a=>rows.get(a).discipline)).size<2)throw Error('NEXUS_COMPOSITE_DEPTH');
+ const contexts=networks.map(n=>C.contextFor([...n.chain,...(n.alternate===undefined?[]:[n.alternate])]));
+ // Distinct, separately constrained native Arcana rule systems can be
+ // examined alongside another actual rule system or the linked wave model.
+ // Maintain the same unique-node, paid-field, route and distractor floors.
+ const nativePairs=[[C.controlContext,undefined],[C.turnContext,undefined],[C.turnContext,C.controlContext],[C.manifestationContext,C.damageContext]];
+ const separateNative=nativePairs.some(pair=>pair.every(x=>contexts.includes(x))&&contexts[0]!==contexts[1]);
+ if(new Set(allIds).size<(tier===4?8:10)||new Set(allIds.map(a=>rows.get(a).discipline)).size<2&&!separateNative)throw Error('NEXUS_COMPOSITE_DEPTH');
  const shapes=tier===4?[{path:[[-2,-2],[-1,-2],[0,-2],[0,-1],[1,-1]],fork:2,bypass:[-1,-1]}, {path:[[-2,2],[-1,2],[-1,3],[0,3]],fork:1,bypass:[-2,3]}]:[{path:[[-3,-2],[-2,-2],[-1,-2],[0,-2],[0,-1],[1,-1]],fork:3,bypass:[-1,-1]},{path:[[-3,2],[-2,2],[-1,2],[-1,3],[0,3]],fork:2,bypass:[-2,3]}];
  const k=(q,r)=>coord([q,r],seed%6),optimal=type===4||type===9;
  const p={revision:N.revision,type,tier,seed,radius:tier,fixed:{},slots:{},sources:[],targets:[],requireSlots:[],pairs:[],cycle:false,causal:false,optimal,initial:{},budget:minimum+1,advanced:true,theme:{kind:tier===4?'review-tier-IV-two-networks-v1':'review-tier-V-two-networks-v1'},components:[]};

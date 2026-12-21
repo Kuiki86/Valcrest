@@ -8,7 +8,7 @@ const {instantiate}=require('./nexus-profile-puzzle.cjs');
 const Approved=require('./nexus-approved-catalog.cjs');
 test('approved infection and manifestation contexts remain limited to actual native source conditions',()=>{
  const ids=['ARC26','ARC27','ARC28','ARC29','ARC30','ARC31','ARC32','ARC33'];
- A.deepEqual(C.aspects.slice(-8).map(a=>a.id),ids);
+ A.deepEqual(C.aspects.filter(a=>ids.includes(a.id)).map(a=>a.id),ids);
  const relations=ctx=>C.relations.filter(r=>r.context===ctx);
  A.equal(relations(C.infectionContext).length,8);A.equal(relations(C.manifestationContext).length,7);
  for(const ctx of [C.infectionContext,C.manifestationContext])for(const r of relations(ctx)){
@@ -39,5 +39,5 @@ test('all generated infection and manifestation proposals meet original position
   for(const seed of [0,7,23]){const p=instantiate(proposal.spec,seed),s=M.solve(p);A.ok(s.solutions.length>0&&M.evaluate(p,s.solutions[0]).ok,row.id);}
   A.ok(state&&!state.drawAllowed,row.id);A.equal(state.approvedPoolMember,Approved.profiles.some(x=>x.id===row.id));
  }
- A.equal(infection,4);A.equal(manifestation,61);
+ A.equal(infection,4);A.equal(manifestation,64);
 });

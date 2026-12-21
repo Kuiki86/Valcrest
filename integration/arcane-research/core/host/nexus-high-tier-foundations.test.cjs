@@ -29,7 +29,7 @@ test('high-tier native families get a first real tier III research task with no 
   A.ok(state.requiresTierV&&!state.tierVLocked&&!state.drawAllowed,row.id);
   A.throws(()=>Approved.puzzle(row.id,'not-approved',0,0),/NEXUS_APPROVED_PROFILE/,row.id);
  }
- A.equal(count,36);
+ A.equal(count,41);
 });
 test('sixteen additional tier IV tasks use the owner-approved two-network geometry, preserving native task positions',()=>{
  const progress=load();let count=0;

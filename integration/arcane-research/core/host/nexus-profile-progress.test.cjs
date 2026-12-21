@@ -391,7 +391,7 @@ test('native damage, weapon binding and shield contexts qualify all ten profiles
   [C.coatContext,['segensklinge','giftklinge']],
   [C.shieldContext,['arkanschild','pair:arkanschild:loafluch','pair:arkanschild:blutpakt','pair:arkanschild:leerenblick']]
  ];
- A.equal(C.aspects.length,100);A.equal(C.aspectsFor(C.curseContext).length,68);A.equal(C.aspectsFor(C.signalContext).length,68);
+ A.equal(C.aspects.length,110);A.equal(C.aspectsFor(C.curseContext).length,68);A.equal(C.aspectsFor(C.signalContext).length,68);
  A.deepEqual(C.aspects.filter(a=>/^ARC(1[6-9]|2[0-5])$/.test(a.id)).map(a=>a.name),['Elementprägung','Widerstandssiegel','Trefferlast','Restlast','Zustandsspur','Waffenbindung','Bindungsrest','Schildreserve','Abfangwirkung','Elementkopplung']);
  A.equal(N.link('ARC16','ARC20',true,C.damageContext),false);
  A.equal(N.link('ARC19','ARC20',true,C.damageContext),false);
@@ -432,5 +432,31 @@ test('owner-approved impulse/energy link is isolated from previously saved dynam
   A.ok(p.allTasksQualified,id);A.deepEqual(p.tasks.map(t=>t.tier),source.tieredTasks.map(t=>t.tier));A.equal(p.taskCount,source.tieredTasks.length);
   for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);}
   if(['006','pair:G-026:kraftstoss'].includes(id))for(const t of p.tasks.filter(x=>x.tier===5&&x.proposal.spec.networks))for(const seed of seeds){const b=instantiate(t.proposal.spec,seed);A.ok(b.components.some(c=>c.context===ctx));}
+ }
+});
+
+test('control and time studies use only approved native conditions; both independent networks and all six open profiles retain full original difficulty',()=>{
+ const C=require('../nexus2/catalog'),N=require('../nexus2/model'),{instantiate}=require('./nexus-profile-puzzle.cjs'),rows=project().rows,saved=load();
+ A.deepEqual(C.aspects.slice(-10).map(a=>a.name),['Bannraum','Unterdrückung','Effektstärke','Bannprüfung','Reaktionsbindung','Effektauflösung','Zugfenster','Restzüge','Zugbindung','Zugauflösung']);
+ A.equal(C.relationsFor(C.controlContext).length,14);A.equal(C.relationsFor(C.turnContext).length,9);
+ A.equal(N.link('ARC34','ARC35',true,C.controlContext),true);A.equal(N.link('ARC34','ARC35',true,C.manifestationContext),false);
+ A.equal(N.link('ARC43','ARC41',true,C.turnContext),true);A.equal(N.link('ARC43','ARC41',true,C.controlContext),false);
+ for(const id of ['004','pair:004:ERK-01','pair:004:ERK-02','pair:zeitriss:zeitschleife','pair:018:hast','pair:G-026:leerenblick']){
+  const p=saved.profiles.find(r=>r.id===id),source=rows.find(r=>r.id===id);A.ok(p.allTasksQualified,id);
+  A.equal(p.taskCount,source.tieredTasks.length);A.deepEqual(p.tasks.map(t=>t.tier),source.tieredTasks.map(t=>t.tier));A.equal(p.drawAllowed,false);
+  for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);
+   if(t.proposal.spec.networks)for(const seed of seeds){const b=instantiate(t.proposal.spec,seed),s=N.solve(b);A.equal(b.components.length,2);A.notEqual(b.components[0].context,b.components[1].context);A.equal(s.minimum,t.tier===5?7:5);A.ok(s.solutions.length>0);}
+  }
+ }
+});
+test('structure research is data-driven from the original registry, fully model-qualified, never drawn before native route',()=>{
+ const rows=project().rows,progress=load(),{assess}=require('./nexus-profile-progress.cjs'),C=require('../nexus2/catalog');
+ const ids=progress.profiles.filter(r=>r.tasks.some(t=>t.proposal?.source?.startsWith('FAMILY:planned-structural-')));
+ A.equal(ids.length,10);
+ for(const r of ids){
+  const source=rows.find(x=>x.id===r.id);A.ok(source.id==='015'||source.canonical.family==='structure'||source.roles.includes('015')&&source.roles.includes('G-034'));
+  A.equal(r.nativeStatus,'NATIVE_BINDING_OR_ROLE_MISSING');A.ok(r.allTasksQualified);A.equal(r.drawAllowed,false);A.equal(r.approvedPoolMember,false);
+  A.equal(r.tasks.length,5);A.equal(new Set(r.tasks.map(t=>t.proposal.spec.type)).size,5);
+  for(const t of r.tasks){const q=assess(t.proposal.spec,C.types.indexOf(t.type),t.tier);A.equal(q.status,'MODEL_AND_PLANNER_PASS',r.id+':'+t.position);A.deepEqual(q.samples.map(x=>x.seed),[0,7,23]);}
  }
 });

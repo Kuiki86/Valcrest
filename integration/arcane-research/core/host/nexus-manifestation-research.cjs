@@ -12,6 +12,7 @@ const tracks=Object.freeze({
  plant:{short:['VIT2','VIT3','VIT4','VIT5'],long:['VIT1','VIT2','VIT3','VIT4','VIT5','VIT6'],lessons:['VIT-003','VIT-013'],goal:'Stofftransport und Wasseraufnahme im Pflanzenmodell'},
  light:{short:['OPT1','OPT2','OPT3','OPT4'],long:['OPT1','OPT2','OPT3','OPT4','OPT5','OPT6'],lessons:['OPT-002'],goal:'Lichtwege und optische Unterscheidbarkeit'},
  shadow:{short:['OPT5','OPT6','OPT7','OPT8'],long:['OPT3','OPT4','OPT5','OPT6','OPT7','OPT8'],lessons:['OPT-003','OPT-013'],goal:'Bild und Schatten als optisches Modell'},
+ void:{short:['ARC16','ARC17','ARC18','ARC19'],long:['ARC12','ARC16','ARC17','ARC18','ARC19','ARC20'],lessons:['ARC-013','ARC-015'],goal:'registrierte Leere-Elementprägung, tatsächliche Trefferauflösung und mögliche Zustandsspur (keine neue Leere- oder Seelenwirkung)'},
  life:{short:['VIT2','VIT6','VIT7','VIT8'],long:['VIT2','VIT3','VIT4','VIT5','VIT6','VIT7'],lessons:['VIT-005','VIT-006','VIT-007','VIT-008','VIT-009','VIT-016'],goal:'Zellatmung und nutzbare Energie in lebenden Systemen'},
  ecology:{short:['VIT2','VIT6','VIT7','VIT8'],long:['VIT1','VIT2','VIT3','VIT4','VIT5','VIT6'],lessons:['VIT-005','VIT-008'],goal:'Stofftransport und Energiegewinnung pflanzlicher Lehrmaterie als ökologisches Vergleichsmodell'},
  heatWind:{short:['THE1','THE2','THE5','THE6'],long:['THE1','THE2','THE3','THE5','THE6','THE7'],lessons:['THE-007'],goal:'thermische Zustandsänderung und Wärmeübertragung getrennt von magischer Windbewegung'}

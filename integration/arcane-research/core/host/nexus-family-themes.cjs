@@ -286,7 +286,48 @@ const rules=[...ivRules,curseMechanic,bloodMechanic,...nativeDamageRules,coatRul
  {id:'mechanics-load',matches:r=>r.kind==='core'&&r.mechanics.some(m=>m.definition?.kraft&&(m.definition.heavy||m.definition.k==='levit')),discipline:'MEC',anchor:'MEC2',lessons:['MEC-005','MEC-007','MEC-013'],goal:'Gewichtskraft, Stützkraft und gerichtete Kräftebilanz desselben Körpers unterscheiden; Nullbilanz bedeutet konstante Drift, nicht automatisch Ruhe.',limit:'Idealisierte Last- und Fallmodelle: keine Simulation des Hebezaubers, keine neue Fall-, Gewichts-, Schadens- oder Verlangsamungsregel.'}
 ];
 function matched(row){return rules.find(r=>r.matches(row))??null;}
+// Preparation-only structural group: native object binding remains missing
+// until the separate mechanism PR is integrated. Use only confirmed catalogue
+// relations and the actual registry operation, never the displayed spell name.
+const structureResearch=Object.freeze({
+ disintegration:{lesson:'ALC-017',second:['ALC3','ALC4','ALC5','ALC6','ALC7','ALC8'],goal:'Stoffbestand und getrennte Stoffbilanz bei Transmutation; Bindung, Härte und Rissbefund am Material prüfen.'},
+ heat:{lesson:'THE-008',second:['THE1','THE2','THE3','THE5','THE6','THE7'],goal:'Wärmeübertragung und Zustandsänderung getrennt von Bindung und Materialbefund untersuchen.'},
+ brittle:{lesson:'THE-002',second:['THE2','THE3','THE4','THE5','THE6','THE7'],goal:'Abkühlung und Phasenbegriffe von Härte, Rissbefund und Bruchverhalten unterscheiden.'},
+ electrolysis:{lesson:'ALC-010',second:['ALC3','ALC4','ALC5','ALC6','ALC7','ALC8'],goal:'Ionenkonzentration, Redoxbezug und Stoffbilanz als chemische Lehrprobe getrennt vom Materialbefund untersuchen.'},
+ corrosion:{lesson:'ALC-013',second:['ALC3','ALC4','ALC5','ALC6','ALC7','ALC8'],goal:'Ionenkonzentration, Redoxbezug und Stoffbilanz neben dem Rissbefund untersuchen; Korrosion ist nicht jeder Materialbruch.'},
+ decouple:{lesson:'ARC-015',second:['ARC12','ARC32','ARC34','ARC35','ARC37','ARC39'],goal:'Native Bedingungen magischer Unterdrückung und Bannprüfung getrennt von materiellen Bindungen untersuchen.'},
+ sealBreak:{lesson:'ARC-014',second:['ARC12','ARC32','ARC34','ARC35','ARC37','ARC39'],goal:'Bannprüfung und nachgewiesene zulässige Effekte von einer tatsächlichen strukturellen Beschädigung unterscheiden.'},
+ delayed:{lesson:'ARC-011',second:['ARC1','ARC2','ARC3','ARC4','ARC5','ARC6'],goal:'Zeitlich geordnete Schwingung und den Materialbefund als getrennte Vergleichsmodelle untersuchen; eine Rune benötigt die tatsächlich registrierte Auslösebedingung.'},
+ decay:{lesson:'MEC-011',second:['ARC1','ARC2','ARC3','ARC4','ARC5','ARC6'],goal:'Zeitlich geordnete periodische Vorgänge von Materialzustand und Rissbefund unterscheiden.'},
+ resonance:{lesson:'ARC-008',second:['ARC1','ARC2','ARC3','ARC4','ARC5','ARC6'],goal:'Schwingung, Frequenz, Überlagerung und Begrenzung einer Resonanzantwort durch Dämpfung von Härte und Rissbeständigkeit unterscheiden; keine quantitative Resonanzbruchformel.'},
+ erosion:{lesson:'ARC-015',second:['ARC12','ARC32','ARC34','ARC35','ARC37','ARC39'],goal:'Harte oder gerissene Materialprobe sowie getrennte Grenzen einer magischen Fläche untersuchen.'},
+ repair:{lesson:'MAT-014',second:['ALC3','ALC4','ALC5','ALC6','ALC7','ALC8'],goal:'Bedarf an vorhandener Materie, Strukturzustand und Rekonstruktionsgrenze getrennt von der Stoffbilanz untersuchen.'}
+});
+function plannedStructuralTask(row,task,position){
+ if(!missingBinding(row)||!row.tieredTasks.some(t=>t.tier===5))return null;
+ const c=row.canonical,key=row.id==='015'?'disintegration':plannedPair(row,'015','G-034')?'resonance':c.family==='structure'?c.effect:null,r=structureResearch[key];
+ if(!r||!hasLesson(row,r.lesson))return null;
+ const material=['MAT2','MAT3','MAT4','MAT5','MAT6','MAT7'],lessonIds=[...row.directLessons,...row.proposedLessons].map(l=>l.id);
+ const original=C.types.indexOf(task.type);let spec;
+ if(task.tier===3&&position===1){
+  if(original===0)spec={type:0,tier:3,chain:material.slice(1)};
+  else if(original===2)spec={type:2,tier:3,chain:['MAT5','MAT6','MAT7']};
+ }
+ if(task.tier===4){
+  const present=new Set(row.tieredTasks.map(t=>C.types.indexOf(t.type))),type=[3,6,8].includes(original)?[4,5].find(t=>!present.has(t)):original;
+  if([1,4,5].includes(type))spec={type,tier:4,networks:[{chain:material.slice(1)},{chain:r.second.slice(0,4)}],...(original===8||original===3?{dualRequired:true}:{})};
+ }
+ if(task.tier===5){
+  if([0,4,9].includes(original))spec={type:original,tier:5,networks:[{chain:material},{chain:r.second.slice(0,5)}]};
+  if(original===5)spec={type:5,tier:5,chain:material};
+  if(original===2)spec={type:2,tier:5,chain:material.slice(2)};
+  if(original===3&&key==='resonance')spec={type:3,tier:5,aspects:['ARC7','ARC8','ARC6']};
+ }
+ if(!spec)return null;
+ return {position,spec,lessonIds,learningGoal:r.goal+(spec.type!==original?' Eine nicht fachlich belegte Kausal-, Runen- oder Stabilitätsverknüpfung wird durch eine gleich schwere Zwei-Netz-Prüfung ersetzt.':''),limitation:plannedLimit+'Die Original-Strukturregel gilt nur für zulässige tatsächlich vorhandene Objekte; Schutz, Strukturpunkte, Materialbedingungen und native Kosten werden nicht aus Physikrätseln abgeleitet. Unabhängige Grundlagen, kein Beweis einer magischen Umwandlung. Fusions- und Formprofile bleiben bis zur nativen Prüfung gesperrt.',scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:planned-structural-'+key};
+}
 function proposals(row,task,position){
+ const structure=plannedStructuralTask(row,task,position);if(structure)return [structure];
  const infection=infectionTask(row,task,position);if(infection)return [infection];
  const manifestRoot=rootManifestation(row,task,position);if(manifestRoot)return [manifestRoot];
  const foundation=firstFoundation(row,task,position)??tierIVFoundation(row,task,position)??tierVFoundation(row,task,position);if(foundation)return [foundation];

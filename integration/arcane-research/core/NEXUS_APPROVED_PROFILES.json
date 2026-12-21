@@ -13245,6 +13245,1963 @@
           }
         ]
       }
+    },
+    {
+      "id": "001",
+      "kind": "core",
+      "revision": "owner-review-6c89c04ad8b1-20261221-v1",
+      "lessons": [
+        "ARC-009",
+        "OPT-013",
+        "OPT-003"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            },
+            {
+              "chain": [
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC1",
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5"
+              ]
+            },
+            {
+              "chain": [
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "ARC1",
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5",
+                "ARC6"
+              ]
+            },
+            {
+              "chain": [
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "OPT3",
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            },
+            {
+              "chain": [
+                "ARC1",
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "1b1c2472e422fb627ef1ae0d90b55f29e3f5bd6b",
+        "workflowRun": 50750671865,
+        "job": 156606649503,
+        "seedJobs": {
+          "0": 156606649503,
+          "7": 156606649341,
+          "23": 156606649411
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "6c89c04ad8b13bbee2b5f51bfab42de33af34937e66a2ea5feeee90c123d418c",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "OPT-003",
+              "OPT-013"
+            ],
+            "learningGoal": "Bild, Lichtweg und Abschattung als getrennte optische Größen untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-shadow"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-009",
+              "OPT-003",
+              "OPT-013"
+            ],
+            "learningGoal": "Wellenüberlagerung und optischen Bild-/Schattenweg unabhängig untersuchen, bevor eine Trugerscheinung gedeutet wird.",
+            "limitation": "Keine neue Sichtregel, Gegneraktion oder universelle physikalische Erklärung der Illusion.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-illusion-optics"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-009",
+              "OPT-003",
+              "OPT-013"
+            ],
+            "learningGoal": "Wellenüberlagerung und optischen Bild-/Schattenweg unabhängig untersuchen, bevor eine Trugerscheinung gedeutet wird.",
+            "limitation": "Keine neue Sichtregel, Gegneraktion oder universelle physikalische Erklärung der Illusion.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-illusion-optics"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "OPT-003",
+              "OPT-013",
+              "ARC-009"
+            ],
+            "learningGoal": "Wellenüberlagerung und optischen Bild-/Schattenweg unabhängig untersuchen, bevor eine Trugerscheinung gedeutet wird.",
+            "limitation": "Keine neue Sichtregel, Gegneraktion oder universelle physikalische Erklärung der Illusion.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-shadow"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "OPT-003",
+              "OPT-013",
+              "ARC-009"
+            ],
+            "learningGoal": "Wellenüberlagerung und optischen Bild-/Schattenweg unabhängig untersuchen, bevor eine Trugerscheinung gedeutet wird.",
+            "limitation": "Keine neue Sichtregel, Gegneraktion oder universelle physikalische Erklärung der Illusion.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-shadow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "006",
+      "kind": "core",
+      "revision": "owner-review-ad896b459dd9-20261221-v1",
+      "lessons": [
+        "MEC-002",
+        "MEC-004",
+        "MEC-005",
+        "MEC-012"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "ARC12",
+            "ARC30",
+            "ARC32",
+            "ARC31",
+            "ARC33"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MEC3",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MEC3",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MEC1",
+                "MEC11",
+                "MEC10",
+                "MEC9",
+                "MEC12",
+                "MEC7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MEC1",
+                "MEC11",
+                "MEC10",
+                "MEC9",
+                "MEC12",
+                "MEC7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "1b1c2472e422fb627ef1ae0d90b55f29e3f5bd6b",
+        "workflowRun": 50750671865,
+        "job": 156606649503,
+        "seedJobs": {
+          "0": 156606649503,
+          "7": 156606649341,
+          "23": 156606649411
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "ad896b459dd957a1e889a2f0e6d0f84b930a86814a044748a5566526d427ca3e",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "MEC-002",
+              "MEC-004",
+              "MEC-005",
+              "MEC-012"
+            ],
+            "learningGoal": "Die tatsächliche Manifestation, ihre registrierte Wirkzeit, den gemeinsamen Konzentrationsplatz und die vorhandenen Aktionsbedingungen unterscheiden.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-root"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "MEC-002",
+              "MEC-004",
+              "MEC-005",
+              "MEC-012"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von gerichtete Bewegung und Impulsübertragung untersuchen. Fachlich ungeeignete Ausgangstopologie durch eine gleich schwere Zwei-Netz-Prüfung mit ursprünglicher Stufe ersetzen; vorhandene Pflichtknoten bleiben erhalten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "MEC-002",
+              "MEC-004",
+              "MEC-005",
+              "MEC-012"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von gerichtete Bewegung und Impulsübertragung untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "MEC-002",
+              "MEC-004",
+              "MEC-005",
+              "MEC-012"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von gerichtete Bewegung und Impulsübertragung untersuchen. Bei gegebener Masse E = |p|²/(2m) als translatorische kinetische Energie unterscheiden.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "MEC-002",
+              "MEC-004",
+              "MEC-005",
+              "MEC-012"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von gerichtete Bewegung und Impulsübertragung untersuchen. Bei gegebener Masse E = |p|²/(2m) als translatorische kinetische Energie unterscheiden.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "007",
+      "kind": "core",
+      "revision": "owner-review-dc4643e9744f-20261221-v1",
+      "lessons": [
+        "ARC-009",
+        "OPT-003",
+        "OPT-013"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            },
+            {
+              "chain": [
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC1",
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5"
+              ]
+            },
+            {
+              "chain": [
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "ARC1",
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5",
+                "ARC6"
+              ]
+            },
+            {
+              "chain": [
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "OPT3",
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            },
+            {
+              "chain": [
+                "ARC1",
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "1b1c2472e422fb627ef1ae0d90b55f29e3f5bd6b",
+        "workflowRun": 50750671865,
+        "job": 156606649503,
+        "seedJobs": {
+          "0": 156606649503,
+          "7": 156606649341,
+          "23": 156606649411
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "dc4643e9744fc58c177ea9b4084eb8b1bcecabe6b3129c4c3b4094216ce95e52",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "OPT-003",
+              "OPT-013"
+            ],
+            "learningGoal": "Bild, Lichtweg und Abschattung als getrennte optische Größen untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-shadow"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-009",
+              "OPT-003",
+              "OPT-013"
+            ],
+            "learningGoal": "Wellenüberlagerung und optischen Bild-/Schattenweg unabhängig untersuchen, bevor eine Trugerscheinung gedeutet wird.",
+            "limitation": "Keine neue Sichtregel, Gegneraktion oder universelle physikalische Erklärung der Illusion.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-illusion-optics"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-009",
+              "OPT-003",
+              "OPT-013"
+            ],
+            "learningGoal": "Wellenüberlagerung und optischen Bild-/Schattenweg unabhängig untersuchen, bevor eine Trugerscheinung gedeutet wird.",
+            "limitation": "Keine neue Sichtregel, Gegneraktion oder universelle physikalische Erklärung der Illusion.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-illusion-optics"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "OPT-003",
+              "OPT-013",
+              "ARC-009"
+            ],
+            "learningGoal": "Wellenüberlagerung und optischen Bild-/Schattenweg unabhängig untersuchen, bevor eine Trugerscheinung gedeutet wird.",
+            "limitation": "Keine neue Sichtregel, Gegneraktion oder universelle physikalische Erklärung der Illusion.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-shadow"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "OPT-003",
+              "OPT-013",
+              "ARC-009"
+            ],
+            "learningGoal": "Wellenüberlagerung und optischen Bild-/Schattenweg unabhängig untersuchen, bevor eine Trugerscheinung gedeutet wird.",
+            "limitation": "Keine neue Sichtregel, Gegneraktion oder universelle physikalische Erklärung der Illusion.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-shadow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-023",
+      "kind": "core",
+      "revision": "owner-review-6f201394297e-20261221-v1",
+      "lessons": [
+        "MAT-009",
+        "VIT-007",
+        "VIT-011"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC4",
+            "MEC5"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "VIT1",
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5"
+              ]
+            },
+            {
+              "chain": [
+                "MEC3",
+                "MEC4",
+                "MEC5",
+                "MEC6"
+              ]
+            }
+          ],
+          "dualRequired": true
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MEC3",
+                "MEC4",
+                "MEC5",
+                "MEC6",
+                "MEC7"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT6",
+                "VIT7",
+                "VIT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "VIT1",
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6"
+              ]
+            },
+            {
+              "chain": [
+                "MEC3",
+                "MEC4",
+                "MEC5",
+                "MEC6",
+                "MEC7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MEC3",
+                "MEC4",
+                "MEC5",
+                "MEC6",
+                "MEC7",
+                "MEC8"
+              ]
+            },
+            {
+              "chain": [
+                "VIT1",
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "1b1c2472e422fb627ef1ae0d90b55f29e3f5bd6b",
+        "workflowRun": 50750671865,
+        "job": 156606649503,
+        "seedJobs": {
+          "0": 156606649503,
+          "7": 156606649341,
+          "23": 156606649411
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "6f201394297ee5c4d000dc1f22f24c389966fb675683c1698c1281a9c8e2179a",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "MAT-009",
+              "VIT-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Tier-, Pflanzen- und andere Zellmodelle gemäß Vitalis vergleichen; die getrennte Muskel-Hebelarm-Lehrprobe untersucht Kraft, Drehwucht, Weg und Arbeit am mechanischen Modell.",
+            "limitation": "Die Gestalt und ihre Eigenschaften sind ausschließlich die registrierten Valcrest-Tierprofile. Pflanzliche Wasseraufnahme und Zellatmung sind Vergleichsgrundlagen, keine Ursache einer magischen Verwandlung. Kein zusätzlicher Kampf- oder Heilwert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-animal-form-foundations"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "MAT-009",
+              "VIT-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Tier-, Pflanzen- und andere Zellmodelle gemäß Vitalis vergleichen; die getrennte Muskel-Hebelarm-Lehrprobe untersucht Kraft, Drehwucht, Weg und Arbeit am mechanischen Modell. Die nicht belegte Stabilisierung wird durch gleich schwere Fehlerdiagnose mit zwei Pflichtknoten ersetzt.",
+            "limitation": "Die Gestalt und ihre Eigenschaften sind ausschließlich die registrierten Valcrest-Tierprofile. Pflanzliche Wasseraufnahme und Zellatmung sind Vergleichsgrundlagen, keine Ursache einer magischen Verwandlung. Kein zusätzlicher Kampf- oder Heilwert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-animal-form-foundations"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "MAT-009",
+              "VIT-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Tier-, Pflanzen- und andere Zellmodelle gemäß Vitalis vergleichen; die getrennte Muskel-Hebelarm-Lehrprobe untersucht Kraft, Drehwucht, Weg und Arbeit am mechanischen Modell.",
+            "limitation": "Die Gestalt und ihre Eigenschaften sind ausschließlich die registrierten Valcrest-Tierprofile. Pflanzliche Wasseraufnahme und Zellatmung sind Vergleichsgrundlagen, keine Ursache einer magischen Verwandlung. Kein zusätzlicher Kampf- oder Heilwert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-animal-form-foundations"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "MAT-009",
+              "VIT-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Tier-, Pflanzen- und andere Zellmodelle gemäß Vitalis vergleichen; die getrennte Muskel-Hebelarm-Lehrprobe untersucht Kraft, Drehwucht, Weg und Arbeit am mechanischen Modell.",
+            "limitation": "Die Gestalt und ihre Eigenschaften sind ausschließlich die registrierten Valcrest-Tierprofile. Pflanzliche Wasseraufnahme und Zellatmung sind Vergleichsgrundlagen, keine Ursache einer magischen Verwandlung. Kein zusätzlicher Kampf- oder Heilwert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-animal-form-foundations"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "MAT-009",
+              "VIT-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Tier-, Pflanzen- und andere Zellmodelle gemäß Vitalis vergleichen; die getrennte Muskel-Hebelarm-Lehrprobe untersucht Kraft, Drehwucht, Weg und Arbeit am mechanischen Modell.",
+            "limitation": "Die Gestalt und ihre Eigenschaften sind ausschließlich die registrierten Valcrest-Tierprofile. Pflanzliche Wasseraufnahme und Zellatmung sind Vergleichsgrundlagen, keine Ursache einer magischen Verwandlung. Kein zusätzlicher Kampf- oder Heilwert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-animal-form-foundations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sternenfall",
+      "kind": "classic",
+      "revision": "owner-review-965e8ac57f8c-20261221-v1",
+      "lessons": [
+        "ARC-012",
+        "MEC-007",
+        "OPT-002"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "MEC2",
+            "MEC14",
+            "MEC16",
+            "MEC10",
+            "MEC9"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MEC2",
+                "MEC14",
+                "MEC16",
+                "MEC10",
+                "MEC9"
+              ]
+            },
+            {
+              "chain": [
+                "OPT1",
+                "OPT2",
+                "OPT3",
+                "OPT4"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "OPT1",
+                "OPT2",
+                "OPT3",
+                "OPT4",
+                "OPT5"
+              ]
+            },
+            {
+              "chain": [
+                "MEC14",
+                "MEC16",
+                "MEC10",
+                "MEC9"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "OPT1",
+                "OPT2",
+                "OPT3",
+                "OPT4",
+                "OPT5",
+                "OPT6"
+              ]
+            },
+            {
+              "chain": [
+                "MEC2",
+                "MEC14",
+                "MEC16",
+                "MEC10",
+                "MEC9"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 5,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4",
+            "OPT5",
+            "OPT6"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "1b1c2472e422fb627ef1ae0d90b55f29e3f5bd6b",
+        "workflowRun": 50750671865,
+        "job": 156606649503,
+        "seedJobs": {
+          "0": 156606649503,
+          "7": 156606649341,
+          "23": 156606649411
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "965e8ac57f8c41305a7ec449b8203b6ec6e75919bf4aff68a5b2b00bda2fc65d",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-012",
+              "MEC-007",
+              "OPT-002"
+            ],
+            "learningGoal": "Freien Fall unter Gewichtskraft ohne Stützkraft untersuchen: Gewichtskraft, Kraftbilanz und Driftänderung unterscheiden; die getrennte Optica-Lehrprobe verfolgt Licht an Grenzflächen.",
+            "limitation": "Sternenfall bleibt der registrierte arkane Schadenszauber. Der Lichtweg und freie Fall sind ausdrücklich unabhängige Grundlagen zu den zugeordneten Lehren, keine Behauptung eines physischen Meteors, zusätzlicher Gravitation, Lichtschaden oder neuer Trefferformel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-light-arcane-foundations"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-012",
+              "MEC-007",
+              "OPT-002"
+            ],
+            "learningGoal": "Freien Fall unter Gewichtskraft ohne Stützkraft untersuchen: Gewichtskraft, Kraftbilanz und Driftänderung unterscheiden; die getrennte Optica-Lehrprobe verfolgt Licht an Grenzflächen. Aspektbudget ersetzt die zu kurze Einzelvervollständigung auf Stufe IV.",
+            "limitation": "Sternenfall bleibt der registrierte arkane Schadenszauber. Der Lichtweg und freie Fall sind ausdrücklich unabhängige Grundlagen zu den zugeordneten Lehren, keine Behauptung eines physischen Meteors, zusätzlicher Gravitation, Lichtschaden oder neuer Trefferformel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-light-arcane-foundations"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-012",
+              "MEC-007",
+              "OPT-002"
+            ],
+            "learningGoal": "Freien Fall unter Gewichtskraft ohne Stützkraft untersuchen: Gewichtskraft, Kraftbilanz und Driftänderung unterscheiden; die getrennte Optica-Lehrprobe verfolgt Licht an Grenzflächen.",
+            "limitation": "Sternenfall bleibt der registrierte arkane Schadenszauber. Der Lichtweg und freie Fall sind ausdrücklich unabhängige Grundlagen zu den zugeordneten Lehren, keine Behauptung eines physischen Meteors, zusätzlicher Gravitation, Lichtschaden oder neuer Trefferformel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-light-arcane-foundations"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-012",
+              "MEC-007",
+              "OPT-002"
+            ],
+            "learningGoal": "Freien Fall unter Gewichtskraft ohne Stützkraft untersuchen: Gewichtskraft, Kraftbilanz und Driftänderung unterscheiden; die getrennte Optica-Lehrprobe verfolgt Licht an Grenzflächen.",
+            "limitation": "Sternenfall bleibt der registrierte arkane Schadenszauber. Der Lichtweg und freie Fall sind ausdrücklich unabhängige Grundlagen zu den zugeordneten Lehren, keine Behauptung eines physischen Meteors, zusätzlicher Gravitation, Lichtschaden oder neuer Trefferformel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-light-arcane-foundations"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-012",
+              "MEC-007",
+              "OPT-002"
+            ],
+            "learningGoal": "Freien Fall unter Gewichtskraft ohne Stützkraft untersuchen: Gewichtskraft, Kraftbilanz und Driftänderung unterscheiden; die getrennte Optica-Lehrprobe verfolgt Licht an Grenzflächen.",
+            "limitation": "Sternenfall bleibt der registrierte arkane Schadenszauber. Der Lichtweg und freie Fall sind ausdrücklich unabhängige Grundlagen zu den zugeordneten Lehren, keine Behauptung eines physischen Meteors, zusätzlicher Gravitation, Lichtschaden oder neuer Trefferformel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:classic-light-arcane-foundations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-023:natur_heilung",
+      "kind": "fusion",
+      "revision": "owner-review-46dff9026d62-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "VIT-007",
+        "VIT-009",
+        "VIT-011"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "VIT3",
+            "VIT4",
+            "VIT5",
+            "VIT6",
+            "VIT7"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "VIT1",
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5"
+              ]
+            },
+            {
+              "chain": [
+                "MEC3",
+                "MEC4",
+                "MEC5",
+                "MEC6"
+              ]
+            }
+          ],
+          "dualRequired": true
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MEC3",
+                "MEC4",
+                "MEC5",
+                "MEC6",
+                "MEC7"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT6",
+                "VIT7",
+                "VIT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "VIT1",
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6"
+              ]
+            },
+            {
+              "chain": [
+                "MEC3",
+                "MEC4",
+                "MEC5",
+                "MEC6",
+                "MEC7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MEC3",
+                "MEC4",
+                "MEC5",
+                "MEC6",
+                "MEC7",
+                "MEC8"
+              ]
+            },
+            {
+              "chain": [
+                "VIT1",
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "1b1c2472e422fb627ef1ae0d90b55f29e3f5bd6b",
+        "workflowRun": 50750671865,
+        "job": 156606649503,
+        "seedJobs": {
+          "0": 156606649503,
+          "7": 156606649341,
+          "23": 156606649411
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "46dff9026d6289d0ceeab315cf5bd27f94b6242ea943dcb9e2e896b94f05c483",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-007",
+              "VIT-009",
+              "VIT-011"
+            ],
+            "learningGoal": "Tier-, Pflanzen- und andere Zellmodelle gemäß Vitalis vergleichen; die getrennte Muskel-Hebelarm-Lehrprobe untersucht Kraft, Drehwucht, Weg und Arbeit am mechanischen Modell. Die native Regeneration ist eine registrierte magische Wirkung; das Zellmodell liefert keinen Heilwert.",
+            "limitation": "Die Gestalt und ihre Eigenschaften sind ausschließlich die registrierten Valcrest-Tierprofile. Pflanzliche Wasseraufnahme und Zellatmung sind Vergleichsgrundlagen, keine Ursache einer magischen Verwandlung. Kein zusätzlicher Kampf- oder Heilwert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-animal-form-foundations"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-007",
+              "VIT-009",
+              "VIT-011"
+            ],
+            "learningGoal": "Tier-, Pflanzen- und andere Zellmodelle gemäß Vitalis vergleichen; die getrennte Muskel-Hebelarm-Lehrprobe untersucht Kraft, Drehwucht, Weg und Arbeit am mechanischen Modell. Die native Regeneration ist eine registrierte magische Wirkung; das Zellmodell liefert keinen Heilwert. Die nicht belegte Stabilisierung wird durch gleich schwere Fehlerdiagnose mit zwei Pflichtknoten ersetzt.",
+            "limitation": "Die Gestalt und ihre Eigenschaften sind ausschließlich die registrierten Valcrest-Tierprofile. Pflanzliche Wasseraufnahme und Zellatmung sind Vergleichsgrundlagen, keine Ursache einer magischen Verwandlung. Kein zusätzlicher Kampf- oder Heilwert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-animal-form-foundations"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-007",
+              "VIT-009",
+              "VIT-011"
+            ],
+            "learningGoal": "Tier-, Pflanzen- und andere Zellmodelle gemäß Vitalis vergleichen; die getrennte Muskel-Hebelarm-Lehrprobe untersucht Kraft, Drehwucht, Weg und Arbeit am mechanischen Modell. Die native Regeneration ist eine registrierte magische Wirkung; das Zellmodell liefert keinen Heilwert.",
+            "limitation": "Die Gestalt und ihre Eigenschaften sind ausschließlich die registrierten Valcrest-Tierprofile. Pflanzliche Wasseraufnahme und Zellatmung sind Vergleichsgrundlagen, keine Ursache einer magischen Verwandlung. Kein zusätzlicher Kampf- oder Heilwert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-animal-form-foundations"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-007",
+              "VIT-009",
+              "VIT-011"
+            ],
+            "learningGoal": "Tier-, Pflanzen- und andere Zellmodelle gemäß Vitalis vergleichen; die getrennte Muskel-Hebelarm-Lehrprobe untersucht Kraft, Drehwucht, Weg und Arbeit am mechanischen Modell. Die native Regeneration ist eine registrierte magische Wirkung; das Zellmodell liefert keinen Heilwert.",
+            "limitation": "Die Gestalt und ihre Eigenschaften sind ausschließlich die registrierten Valcrest-Tierprofile. Pflanzliche Wasseraufnahme und Zellatmung sind Vergleichsgrundlagen, keine Ursache einer magischen Verwandlung. Kein zusätzlicher Kampf- oder Heilwert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-animal-form-foundations"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-007",
+              "VIT-009",
+              "VIT-011"
+            ],
+            "learningGoal": "Tier-, Pflanzen- und andere Zellmodelle gemäß Vitalis vergleichen; die getrennte Muskel-Hebelarm-Lehrprobe untersucht Kraft, Drehwucht, Weg und Arbeit am mechanischen Modell. Die native Regeneration ist eine registrierte magische Wirkung; das Zellmodell liefert keinen Heilwert.",
+            "limitation": "Die Gestalt und ihre Eigenschaften sind ausschließlich die registrierten Valcrest-Tierprofile. Pflanzliche Wasseraufnahme und Zellatmung sind Vergleichsgrundlagen, keine Ursache einer magischen Verwandlung. Kein zusätzlicher Kampf- oder Heilwert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-animal-form-foundations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:blutpakt",
+      "kind": "fusion",
+      "revision": "owner-review-88ffe409cb8d-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "VIT-006",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "ARC12",
+            "ARC16",
+            "ARC20"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT6",
+                "VIT7",
+                "VIT8"
+              ]
+            }
+          ],
+          "dualRequired": true
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT6",
+                "VIT7",
+                "VIT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6",
+                "VIT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6",
+                "VIT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "1b1c2472e422fb627ef1ae0d90b55f29e3f5bd6b",
+        "workflowRun": 50750671865,
+        "job": 156606649503,
+        "seedJobs": {
+          "0": 156606649503,
+          "7": 156606649341,
+          "23": 156606649411
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "88ffe409cb8d390621d26c6200286e3cd0a9b8b2dac8bce09d78fe474ccf6075",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "VIT-006",
+              "VIT-009",
+              "ARC-013"
+            ],
+            "learningGoal": "Native Blut-Elementprägung, Widerstand und mögliche Zustandsspur unterscheiden; Blutmagie ist keine medizinische Lehre.",
+            "limitation": "Nur die bereits vorhandene native Schadens- und Zustandsauflösung als Modell; kein zusätzlicher Elementarzustand oder neue Kampfregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-blood"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Zellatmung und nutzbare Energie in lebenden Systemen untersuchen. Fachlich ungeeignete Ausgangstopologie durch eine gleich schwere Zwei-Netz-Prüfung mit ursprünglicher Stufe ersetzen; vorhandene Pflichtknoten bleiben erhalten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Zellatmung und nutzbare Energie in lebenden Systemen untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Zellatmung und nutzbare Energie in lebenden Systemen untersuchen. Wasseraufnahme am Wurzelmodell, Osmose und Stofftransport dienen als getrennte Vergleichsgrundlage, nicht als Heilmechanismus.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-006",
+              "VIT-009"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Zellatmung und nutzbare Energie in lebenden Systemen untersuchen. Wasseraufnahme am Wurzelmodell, Osmose und Stofftransport dienen als getrennte Vergleichsgrundlage, nicht als Heilmechanismus.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:kraftstoss",
+      "kind": "fusion",
+      "revision": "owner-review-54fed7e25422-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "MEC-009",
+        "MEC-013"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MEC3",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MEC3",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MEC1",
+                "MEC11",
+                "MEC10",
+                "MEC9",
+                "MEC12",
+                "MEC7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 5,
+          "chain": [
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "1b1c2472e422fb627ef1ae0d90b55f29e3f5bd6b",
+        "workflowRun": 50750671865,
+        "job": 156606649503,
+        "seedJobs": {
+          "0": 156606649503,
+          "7": 156606649341,
+          "23": 156606649411
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "54fed7e25422d2e3816084ab81656bd1c0bd4778c592d7b3a5f224917d12d41b",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "MEC-009",
+              "MEC-013"
+            ],
+            "learningGoal": "Kraft, Trägheit, Driftänderung und Schwungsiegel als getrennte Größen untersuchen.",
+            "limitation": "Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-motion"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-009",
+              "MEC-013"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von gerichtete Bewegung und Impulsübertragung untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-009",
+              "MEC-013"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von gerichtete Bewegung und Impulsübertragung untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "MEC-009",
+              "MEC-013"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von gerichtete Bewegung und Impulsübertragung untersuchen. Bei gegebener Masse E = |p|²/(2m) als translatorische kinetische Energie unterscheiden.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "MEC-009",
+              "MEC-013"
+            ],
+            "learningGoal": "Kraft, Trägheit, Driftänderung und Schwungsiegel als getrennte Größen untersuchen.",
+            "limitation": "Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-motion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:tiergeist",
+      "kind": "fusion",
+      "revision": "owner-review-0e69ed18446b-20261221-v1",
+      "lessons": [
+        "ARC-010",
+        "ARC-013",
+        "VIT-005",
+        "VIT-011"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "VIT4",
+            "VIT5",
+            "VIT6",
+            "VIT7",
+            "VIT8"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT6",
+                "VIT7",
+                "VIT8"
+              ]
+            }
+          ],
+          "dualRequired": true
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT6",
+                "VIT7",
+                "VIT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "VIT1",
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "VIT1",
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "1b1c2472e422fb627ef1ae0d90b55f29e3f5bd6b",
+        "workflowRun": 50750671865,
+        "job": 156606649503,
+        "seedJobs": {
+          "0": 156606649503,
+          "7": 156606649341,
+          "23": 156606649411
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "0e69ed18446bf422d894b20ab5ad64f6513c220f92ad1dcac27e4d59b6ab3bc6",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "VIT-005"
+            ],
+            "learningGoal": "Stofftransport, Zellatmung und nutzbare Energie als Grundlagen lebender Organismen in einem Ökosystem untersuchen. Dies ist ein getrenntes Fachmodell, keine materielle Erklärung des Geistergefährten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-ecology-root"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-010",
+              "ARC-013",
+              "VIT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Stofftransport und Energiegewinnung pflanzlicher Lehrmaterie als ökologisches Vergleichsmodell untersuchen. Fachlich ungeeignete Ausgangstopologie durch eine gleich schwere Zwei-Netz-Prüfung mit ursprünglicher Stufe ersetzen; vorhandene Pflichtknoten bleiben erhalten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-010",
+              "ARC-013",
+              "VIT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Stofftransport und Energiegewinnung pflanzlicher Lehrmaterie als ökologisches Vergleichsmodell untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-010",
+              "ARC-013",
+              "VIT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Stofftransport und Energiegewinnung pflanzlicher Lehrmaterie als ökologisches Vergleichsmodell untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-010",
+              "ARC-013",
+              "VIT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Stofftransport und Energiegewinnung pflanzlicher Lehrmaterie als ökologisches Vergleichsmodell untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:natur_heilung",
+      "kind": "fusion",
+      "revision": "owner-review-ef5e7f432018-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "VIT-009",
+        "VIT-016"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "VIT5",
+            "VIT6",
+            "VIT7"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT6",
+                "VIT7",
+                "VIT8"
+              ]
+            }
+          ],
+          "dualRequired": true
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT6",
+                "VIT7",
+                "VIT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6",
+                "VIT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6",
+                "VIT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "1b1c2472e422fb627ef1ae0d90b55f29e3f5bd6b",
+        "workflowRun": 50750671865,
+        "job": 156606649503,
+        "seedJobs": {
+          "0": 156606649503,
+          "7": 156606649341,
+          "23": 156606649411
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "ef5e7f43201888fc9e04ced1dd8e750db3d174e8b9332ffabea7a24920816ad3",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "VIT-009",
+              "VIT-016"
+            ],
+            "learningGoal": "Substrattransport und Zellatmung als Grundlagen nutzbarer Energie unterscheiden.",
+            "limitation": "Lebensvorgänge als Grundlagenmodell, keine neue Heilung, Zellenergie ist kein Lebenspunktwert.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-life"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-009",
+              "VIT-016"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Zellatmung und nutzbare Energie in lebenden Systemen untersuchen. Fachlich ungeeignete Ausgangstopologie durch eine gleich schwere Zwei-Netz-Prüfung mit ursprünglicher Stufe ersetzen; vorhandene Pflichtknoten bleiben erhalten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-009",
+              "VIT-016"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Zellatmung und nutzbare Energie in lebenden Systemen untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-009",
+              "VIT-016"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Zellatmung und nutzbare Energie in lebenden Systemen untersuchen. Wasseraufnahme am Wurzelmodell, Osmose und Stofftransport dienen als getrennte Vergleichsgrundlage, nicht als Heilmechanismus.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-009",
+              "VIT-016"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Zellatmung und nutzbare Energie in lebenden Systemen untersuchen. Wasseraufnahme am Wurzelmodell, Osmose und Stofftransport dienen als getrennte Vergleichsgrundlage, nicht als Heilmechanismus.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          }
+        ]
+      }
     }
   ]
 }

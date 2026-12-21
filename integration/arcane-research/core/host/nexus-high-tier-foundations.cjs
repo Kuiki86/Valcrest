@@ -86,7 +86,29 @@ function lightArcaneFoundation(row,task,position){
  if(!spec)return null;
  return {position,spec,lessonIds:[...available],learningGoal:goal+(original!==spec.type?' Aspektbudget ersetzt die zu kurze Einzelvervollständigung auf Stufe IV.':''),limitation,scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:classic-light-arcane-foundations'};
 }
+const controlPaths={zone:['ARC12','ARC32','ARC34','ARC35','ARC39'],bann:['ARC12','ARC32','ARC34','ARC35','ARC37','ARC39'],reaction:['ARC12','ARC32','ARC38','ARC36','ARC37','ARC39'],wave:['ARC1','ARC2','ARC3','ARC4','ARC5','ARC6'],turn:['ARC12','ARC37','ARC42','ARC40','ARC43','ARC41']};
+function nativeControlFoundation(row,task,position){
+ const native=row.mechanics.find(m=>['control','reaction','stasis','imperative'].includes(m.family)),lessons=[...row.directLessons,...row.proposedLessons].map(l=>l.id);
+ if(!native||!row.tieredTasks.some(t=>t.tier===5))return null;
+ const zoned=native.family==='control'&&row.kind==='core',bann=native.family==='control'&&row.kind==='fusion',reaction=native.family==='reaction'&&native.definition==='counter',stasis=native.family==='stasis',timed=native.family==='imperative'&&native.definition==='timed';
+ if(!(zoned||bann||reaction||stasis||timed))return null;
+ const orig=C.types.indexOf(task.type),time=stasis||timed;
+ const primary=time?controlPaths.turn:reaction?controlPaths.reaction:controlPaths.bann,secondary=timed?controlPaths.reaction:controlPaths.wave;
+ const root=time?(orig===2?['ARC12','ARC37','ARC42']:['ARC12','ARC42','ARC40','ARC43','ARC41']):reaction?(orig===2?['ARC12','ARC38','ARC37']:primary.slice(1)):controlPaths.zone;
+ let spec;
+ if(task.tier===3&&position===1)spec={type:orig,tier:3,chain:root};
+ if(task.tier===4){
+  const type=orig===6?(zoned?4:5):orig;
+  if([1,4,5].includes(type))spec={type,tier:4,networks:[{chain:primary.slice(1)},{chain:secondary.slice(timed?2:0,timed?6:4)}]};
+ }
+ if(task.tier===5&&[0,4,5,9].includes(orig))spec={type:orig,tier:5,networks:[{chain:primary},{chain:secondary.slice(timed?1:0,timed?6:5)}]};
+ if(!spec)return null;
+ const goal=time?'Zulässigen Zielzug, tatsächlich gebundene Wirkung und ihre Auflösung auseinanderhalten. Zeitstasis zählt nur ausgesetzte Zielzüge; ein vorgemerkter Befehl löst sich nach seiner eigenen Regel auf.'+(timed?' Getrennte Vergleichsprüfung: eine vorbereitete Heldenreaktion besitzt einen anderen Auslöser und reserviertes Mana.':' Die getrennte ARC-004-Wellenprobe untersucht Phasenversatz, nicht eine echte Zeitreise.'):'Räumliche Unterdrückung, gezielte Beendigung und vorbereitete Reaktion anhand tatsächlicher Bannräume, Stärke, Prüfgrenzen und Manareserve unterscheiden. Die zweite Lehrprobe untersucht Wellenüberlagerung und Störung unabhängig von der magischen Regel.';
+ const limit=time?'Native Stasis- und Befehlsauflösung bleiben unverändert. Kein Eingriff in Spielzeit, Zugreihenfolge, Immunität, Kosten, Befehlswerte oder Widerstand; Zeitgebot erhält keine neue Stasiswirkung.':'Registrierte Nullzonen-, Bann- und Reaktionsauflösung bleibt unverändert. Die Nullzone ist kein vollständiger Bann; der gezielte Bann prüft genau den bestehenden Effekt, und eine ungenutzte Reaktion erstattet Mana. Keine neue Kampf- oder Widerstandsformel.';
+ return {position,spec,lessonIds:lessons,learningGoal:goal+(orig!==spec.type?' Die nicht belegte durchgehende Kausalkette wird durch eine gleich schwere Zwei-Netz-Prüfung ersetzt.':''),limitation:limit,scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:'+ (time?'native-turn-foundations':'native-control-foundations')};
+}
 function firstFoundation(row,task,position){
+ const control=nativeControlFoundation(row,task,position);if(control)return control;
  const lightArcane=lightArcaneFoundation(row,task,position);if(lightArcane)return lightArcane;
  const form=formFoundation(row,task,position);if(form)return form;
  if(position!==1||task.tier!==3)return null;
