@@ -71,14 +71,19 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     for(let i=0;i<count&&idx<0;i++){const free=await moves.nth(i).evaluate(el=>{el.scrollIntoView({block:"center",inline:"center",behavior:"instant"});const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!hit&&(hit===el||el.contains(hit))});if(free)idx=i}
     assert.ok(idx>=0,"at least one movement field is clickable");
     await moves.nth(idx).click();
-    await page.waitForFunction(h=>{const s=window.__arenaTest.state();return s&&(s.hero[0]!==h[0]||s.hero[1]!==h[1])},before,{timeout:5000}).catch(()=>{});
+    // Read the position as soon as the hero has moved: the enemy turn that follows
+    // may end the combat (hero defeated or enemies gone), after which there is no
+    // combat state to read (seen in CI as "reading 'hero' of null").
+    const after=await page.waitForFunction(h=>{const s=window.__arenaTest.state();return s&&(s.hero[0]!==h[0]||s.hero[1]!==h[1])?s.hero:false},before,{timeout:5000}).then(r=>r.jsonValue());
+    assert.ok(inb(after),"hero moved inside "+after);
     // Let the enemy turn animation after the move finish before the next combat
     // starts; its timers would otherwise act on the new combat.
-    await page.waitForFunction("!U.busy&&!U.play",null,{timeout:15000});
-    const after=await page.evaluate(()=>window.__arenaTest.state().hero);assert.ok(inb(after),"hero moved inside "+after)}
+    await page.waitForFunction("!U.busy&&!U.play",null,{timeout:15000})}
    if(W!==5){
     await page.waitForFunction(()=>!!window.__arenaVersionCheck);
     await page.evaluate(()=>window.__arenaVersionCheck);
+    // If the enemy turn after the move ended the combat, start the same format again.
+    await page.evaluate(f=>{if(!window.__arenaTest.state())window.__arenaTest.start(f)},fmt);
     await page.evaluate(()=>window.__arenaTest.persist());
     await page.reload({waitUntil:"domcontentloaded"});
     await page.waitForFunction(()=>typeof window.__arenaTest?.state==="function");
