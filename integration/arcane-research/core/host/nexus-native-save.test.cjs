@@ -85,7 +85,7 @@ test('public Spellcraft native grant: 005 requires actual Verwirrung III, create
  A.throws(()=>draft.nexusLearnPersonalCore('005'),/NEXUS_NATIVE_PERSONAL_REQUIREMENTS/);
  A.throws(()=>draft.nexusLearnPersonalCore('006'),/NEXUS_NATIVE_PERSONAL_REQUIREMENTS/);
  A.equal(Approved.profiles.some(x=>x.id==='005'),true,'owner approved 005 after native qualification');
- A.equal(Approved.profiles.some(x=>x.id==='006'),false,'unapproved secret remains outside the draw');
+ A.equal(Approved.profiles.some(x=>x.id==='006'),true,'owner approved 006 for its native secret Wispel route, not public learning');
 });
 test('Kraftwerkwirken native gates: guild, order, minimum level, Wispel night cost/daily and isolated change',()=>{
  const {s,g}=setup(),p=g.spellcraftNativeNexusPorts();

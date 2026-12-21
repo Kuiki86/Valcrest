@@ -4,7 +4,7 @@ const C=require('../nexus2/catalog'),N=require('../nexus2/model'),{instantiate}=
 const {project}=require('./nexus-profile-index.cjs'),{inspect,seeds,exercise}=require('./nexus-profile-progress.cjs');
 test('approved Newton catalogue: five stable IDs, eight labelled conditional edges, no automatic causal or generic relation',()=>{
  const context=C.dynamicsContext,expected=[['MEC1','MEC11',false],['MEC3','MEC10',true],['MEC11','MEC10',false],['MEC10','MEC9',true],['MEC1','MEC12',false],['MEC9','MEC12',false],['MEC3','MEC12',true],['MEC3','MEC13',false]];
- A.equal(C.legacyAspects.length,64);A.equal(C.aspects.length,100);
+ A.equal(C.legacyAspects.length,64);A.equal(C.aspects.length,110);
  A.deepEqual(C.aspectsFor(context).slice(64).map(a=>[a.id,a.name]),[['MEC9','Drift'],['MEC10','Driftänderung'],['MEC11','Trägheit'],['MEC12','Schwungsiegel'],['MEC13','Gegenkraft']]);
  A.deepEqual(C.relationsFor(context).map(x=>[x.from,x.to,x.causal]),expected);
  for(const [a,b,causal] of expected){A.equal(N.link(a,b,false,context),true);A.equal(N.link(a,b,true,context),causal);A.equal(N.link(a,b),false);A.equal(N.link(b,a,false,context),false);}

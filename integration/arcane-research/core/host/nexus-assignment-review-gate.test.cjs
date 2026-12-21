@@ -10,7 +10,7 @@ test('confirmed policy covers ten real puzzle types and all 203 core/fusion prof
  A.equal(P.status,'DESIGN_RULE_CONFIRMED_REVIEW_ONLY_IMPLEMENTATION');
  const profiles=R.entries.filter(e=>P.scope.profileKinds.includes(e.kind));A.equal(profiles.length,203);A.equal(profiles.reduce((n,e)=>n+e.count,0),858);
  for(const e of profiles){A.ok(e.count>=P.scope.assignmentMin&&e.count<=P.scope.assignmentMax);A.equal(e.tasks.length,e.count);A.equal(new Set(e.tasks.map(t=>t.type)).size,e.tasks.length);}
- A.equal(C.legacyAspects.length,64);A.equal(C.aspects.length,100);A.ok(C.legacyAspects.every(a=>a.status==='proposal'));
+ A.equal(C.legacyAspects.length,64);A.equal(C.aspects.length,110);A.ok(C.legacyAspects.every(a=>a.status==='proposal'));
  A.equal(P.scope.liveIntegration,false);A.equal(P.discovery.autoMerge,false);A.deepEqual(Object.values(P.discovery.dailyDistribution),[25,40,25,10]);
 });
 test('all ten proposed magical concepts are separate and do not mint ids, relations or canon; Sphärenbindung name approval is separate from lore and catalogue approval',()=>{
