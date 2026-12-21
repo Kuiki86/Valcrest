@@ -1,4 +1,5 @@
 'use strict';
+const {ref}=require('./combat-reference.cjs');// adopted reference values (decision 84)
 // Decision 58 (author, 16.12.2026): the academy lesson of each subject teaches
 // its simplest core first: lowest mana in the native game data, ties keep the
 // previous order. Real game code; only the novice save is a fixture.
@@ -21,7 +22,7 @@ test('each subject teaches its cores from the simplest upwards',()=>{
 // from academy reputation 35; schools and teachers from the research design
 // (decision 46); cores of a school simplest first. Chronomantie and
 // Kraftwirken keep their own access.
-const design=require('./research-index').designSnapshot(),c=require('./catalog'),sc=require('../valcrest_spellcraft_work/spellcraft');
+const design=require('./research-index').designSnapshot(),c=require('./catalog'),sc=ref('spellcraft');
 require('../../../data/spellcraft-combat-engines.js');
 const teacherSubject={'npc_magistra-ilvane-sorrel':'elementar','npc_magister-corvin-hale':'bann','npc_meisterin-liora-vane':'geist','npc_alt-druide-hesper-moos':'natur','npc_magister-varek-dunmoor':'verboten'};
 function game(){
