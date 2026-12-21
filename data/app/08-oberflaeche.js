@@ -258,9 +258,101 @@ async function discoveryOpenFromSpellbook(){
    completeResearch:!nativeResearch&&typeof host.completeResearch==='function'?async command=>{requireCurrent();const v=await host.completeResearch(command);requireCurrent();return v}:undefined});
  }catch(e){if(stillCurrent())toast('Liber Inventorum derzeit nicht verfügbar.')}
 }
+// Display only: the existing combat and mastery engines remain authoritative.
+const SB_ROMAN=['–','I','II','III','IV','V'];
+function sbMastery(core,rank,native=false){
+ const xp=coreXP(core),lv=coreLv(core),next=SPM[rank+1],start=native&&rank===1?0:SPM[rank]?.[0]??0;
+ const maximum=next?.[0]??SPM[SPM.length-1][0],progress=next?Math.max(0,Math.min(100,(xp-start)/(maximum-start)*100)):100;
+ return `<div class="sb-mastery"><div class="row sb-space"><b>Kernlevel ${lv}/20</b><span>Rang ${SB_ROMAN[rank]||'–'}</span></div><progress max="100" value="${progress}" aria-label="Kernfortschritt zum nächsten Meisterschaftsrang"></progress><div class="small mute">${next?`${xp}/${maximum} Kern-EP · ${maximum-xp} bis Rang ${SB_ROMAN[rank+1]}`:'Meisterschaft vollendet'} </div></div>`;
+}
+function sbClassicEffects(sp){
+ const r=spellRank(sp),out=[];
+ if(r>0)out.push('Wirkung +'+5*r+' %');
+ if(r>=2)out.push('Manakosten −'+(r>=4?2:1)+' (mindestens 1, vor weiteren Modifikatoren)');
+ if(r>=3)out.push('+1 Wirkungswürfel');
+ if(typeof mgRed==='function'&&coreLv(sp.core)>1)out.push('Blutmagie-/Korruptionsrisiko bei entsprechenden Zaubern −'+Math.round(mgRed(sp.core)*100)+' % relativ');
+ return out;
+}
+function sbNativeEffects(e){
+ const E=spellcraftCombatEngines(),r=spellcraftPersonalRank(e),i=r-1,k=e.effectId,out=[spellcraftFamilyLabel(e)],add=(s)=>{if(s)out.push(s)},q=(v)=>v?.[i];
+ switch(e.family){
+ case 'elementShield':{const v=E.shield.make(k,r,'book');add(v.points+' Schildpunkte · '+v.remaining+' Runden');break}
+ case 'strengthening':case 'boost':{const v=q(E.strengthening.rules);add('Attribut +'+v.bonus+' · '+v.rounds+' Runden');if(e.family==='boost'&&E.strengthening.regeneration.includes(E.strengthening.fusions[k]))add(r+' LP Regeneration je Runde');break}
+ case 'vitality':case 'vitalityFusion':{const v=q(E.vitality.rules),f=E.vitality.fusions[k];add('+'+v.bonus+' LP und Maximum · '+v.duration+' Runden');if(f==='bastion')add('Bastion: 1/'+E.vitality.bastionDivisor+' des LP-Maximums als Schutzreserve');if(f==='steadfast')add('+'+SPELLCRAFT_STEADFAST_PCT*r+' % Widerstand gegen Betäuben und Verschieben');if(f==='light')add(r+' Lichtschaden bei Nahkampfberührung mit Untoten');break}
+ case 'transformation':case 'transformationFusion':{const v=q(E.transformation.rules);add(v.duration+' Runden · '+v.worldMinutes+' Spielminuten');if(e.family==='transformation')add('Gestalten: '+Object.entries(E.transformation.profiles).filter(([,p])=>p.rank<=r).map(([id])=>SPELLCRAFT_FORM_NAMES[id]||id).join(', '));break}
+ case 'sensor':{const v=q(E.insight.sensor);add('Radius '+v.radius+' Felder · '+v.rounds+' Runden');if(r>=4)add('Erkannte Signatur als Peilanker erlernbar');break}
+ case 'analysis':add('Material, Grundwirkung und Qualität');if(r>=2)add('Elemente und Affinitäten');if(r>=3)add('Struktur und Verstärkung');if(r>=4)add('Verzauberungen');break;
+ case 'tracking':add('Nur bereits bekannte Ziele');break;
+ case 'insight':add(spellcraftStoryLimit({...e,rank:r}));break;
+ case 'command':case 'commandFusion':{const v=q(E.imperative.rules);add('Reichweite '+v.range+' Felder');if(e.family==='command')add('Befehle: '+v.commands.join(', '));break}
+ case 'double':case 'scene':{const v=q(E.illusion.rules[k]);if(v){add(v.rounds+' Runden · '+v.worldMinutes+' Spielminuten');if(e.family==='double'&&r>=E.illusion.veilFrom)add('Schleier verfügbar');}break}
+ case 'stasis':{const v=q(E.stasis.ranks);add(v.turns+' Zielzüge · Reichweite '+v.range+' Felder');break}
+ case 'nullzone':{const v=q(E.control.ranks);add('Radius '+v.radius+' Felder · '+v.rounds+' Runden');break}
+ case 'bann':{const v=q(E.control.bannRanks);add('Reichweite '+v.range+' Felder · maximale Effektstärke '+v.maxStrength);break}
+ case 'reaction':{const v=q(E.reaction.ranks);add('Reichweite '+v.range+' Felder · maximale Effektstärke '+v.maxStrength);add('Mana wird bei ungenutzter Reaktion erstattet');break}
+ case 'infection':{const v=q(E.infection.rules);add(v.initial.join('W')+' anfänglich · '+v.periodic.join('W')+' periodisch · '+v.duration+' Runden');add(v.chance+' % Ansteckungsgrundchance');break}
+ case 'construct':case 'constructFusion':{const v=q(E.constructs.cores[e.family==='construct'?k:E.constructs.fusions[k]?.base]?.rules);if(v){add(v.duration+' Runden');if(v.hp!=null)add(v.hp+' LP');if(v.dice!=null)add(v.dice+'W'+v.sides+' Wirkung');if(v.radius!=null)add('Radius '+v.radius+' Felder');if(v.rangeMeters!=null)add('Reichweite '+v.rangeMeters+' m')}break}
+ case 'summon':case 'summonFusion':add(E.summon.duration[i]+' Runden · '+E.summon.pct[i]+' % der Basiswerte');break;
+ case 'impulse':{const v=E.impulse.rules(r);add('Radius '+v.radius+' Felder · '+v.duration+' Runden');if(r>=4)add('Zentrum einmal pro Runde frei verschiebbar (nicht in Tiergestalt)');break}
+ case 'ward':{const v=E.ward.rules(r);add(v.limit+' gleichzeitige Bindungen');if(v.remote)add('Fernauslösung');if(v.filter)add('Auslösefilter');if(v.network)add('Runennetz');break}
+ case 'signalFusion':{const v=q(E.signal.profiles[k].rules);add('Radius '+v.radius+' Felder · '+v.duration+' Runden');add('Signalspur '+v.traceMinutes+' Spielminuten · '+v.angle+'° Messunsicherheit');break}
+ case 'structure':{const v=q(E.structure.cores[k].rules);add(v.dice+'W'+v.sides+(v.multiplier!==1?' × '+v.multiplier:'')+' Strukturwirkung · Reichweite '+v.range+' Felder');break}
+ case 'acoustic':add('Reichweite '+E.acoustic.geometry.coreRange(r)+' Felder; Hörwahrnehmung, kein garantierter Zwang');break;
+ }
+ return out.filter(Boolean);
+}
+function sbBonuses(rows){return `<details class="sb-bonuses"><summary>Aktive Boni &amp; Wirkung</summary>${rows.length?`<ul>${rows.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>`:'<p class="small mute">Noch keine Meisterschaftsboni.</p>'}</details>`}
+// A spellbook illustration is cosmetic. Only vetted catalogue IDs or small,
+// re-encoded raster images live in the regular save; never arbitrary URLs.
+const SB_ART_LIMIT=14000,SB_ART_TOTAL=112000,SB_ART_FILE_MAX=8*1024*1024;
+function sbArtCatalogue(){return Object.entries(window.VC_ASSETS?.core||{}).filter(([id,path])=>/^[a-z0-9_]+$/.test(id)&&/^assets\/[a-z0-9_\/-]+\.webp$/.test(path))}
+function sbArtLocalOk(s){return typeof s==='string'&&s.length<=SB_ART_LIMIT&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s)}
+function sbArtRecord(key){if(!S||!key)return null;return Object.hasOwn(S.spellbookArt||{},key)?S.spellbookArt[key]:null}
+function sbArtTarget(key){if(typeof key!=='string')return null;if(key.startsWith('woven:')){const sp=S?.spells?.find(s=>'woven:'+s.id===key);return sp?{name:sp.name,core:sp.core}:null}
+ if(key.startsWith('native:')){const row=spellcraftPersonalKnown().find(([id])=>'native:'+id===key);return row?{name:row[1].name,core:row[1].effectId}:null}return null}
+function sbArtSrc(key,core){const pics=Object.fromEntries(sbArtCatalogue()),a=sbArtRecord(key);if(a?.type==='local'&&sbArtLocalOk(a.data))return a.data;if(a?.type==='catalog'&&Object.hasOwn(pics,a.id))return pics[a.id];return Object.hasOwn(pics,core)?pics[core]:null}
+function sbArtImg(key,core){const src=sbArtSrc(key,core);return src?`<img class="vc-core-icon sb-art" src="${esc(src)}" alt="" width="56" height="56" loading="lazy">`:'<span class="sb-art sb-art-placeholder" aria-hidden="true">✦</span>'}
+function sbArtSet(key,a){
+ if(!S||S.combat||!sbArtTarget(key))return false;
+ if(a!==null&&!(a?.type==='local'&&sbArtLocalOk(a.data)||a?.type==='catalog'&&sbArtCatalogue().some(([id])=>id===a.id)))return false;
+ const entries=Object.entries(S.spellbookArt||{}).filter(([k,v])=>k!==key&&sbArtTarget(k)&&(v?.type==='local'&&sbArtLocalOk(v.data)||v?.type==='catalog'&&sbArtCatalogue().some(([id])=>id===v.id)));
+ if(a)entries.push([key,a]);
+ if(entries.reduce((n,[,v])=>n+(v.type==='local'?v.data.length:0),0)>SB_ART_TOTAL)return false;
+ S.spellbookArt=Object.fromEntries(entries);return true;
+}
+function sbArtModal(key){
+ const target=sbArtTarget(key);if(!target||S.combat)return;
+ const chosen=sbArtRecord(key);
+ modal(`<h2>Zauberbild wählen</h2><div class="row">${sbArtImg(key,target.core)}<b>${esc(target.name)}</b></div><div class="sb-catalog">${sbArtCatalogue().map(([id,path])=>`<button class="ghost sb-catalog-item" data-a="sbArtChoose" data-k="${esc(key)}" data-v="${esc(id)}" aria-pressed="${chosen?.type==='catalog'&&chosen.id===id}"><img src="${esc(path)}" alt="" loading="lazy"><span>${esc(CORES[id]?.n||id)}</span></button>`).join('')}</div><label class="small">Eigenes Bild (PNG, JPEG oder WebP)<input type="file" id="sbArtFile" accept="image/png,image/jpeg,image/webp" data-k="${esc(key)}"></label><p class="small mute">Wird auf 128 × 128 Pixel verkleinert und im Spielstand gespeichert. Keine Veröffentlichung. Maximal 8 MB Ausgangsdatei.</p><div class="row"><button class="ghost" data-a="sbArtReset" data-k="${esc(key)}">Standardbild</button><button data-a="close">Schließen</button></div>`);
+}
+async function sbArtUpload(input){
+ const f=input.files?.[0],key=input.dataset.k,state=S,slot=U.slot;
+ if(!f||!sbArtTarget(key)||S.combat)return;
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>SB_ART_FILE_MAX){toast('Bitte ein PNG-, JPEG- oder WebP-Bild bis 8 MB wählen.');return}
+ let url;
+ try{
+  url=URL.createObjectURL(f);const img=new Image();
+  await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
+  if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>32000000)throw Error('image-size');
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
+  const ctx=canvas.getContext('2d'),side=Math.min(img.naturalWidth,img.naturalHeight);
+  ctx.fillStyle='#25201b';ctx.fillRect(0,0,128,128);ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,128,128);
+  let data=canvas.toDataURL('image/jpeg',.84);for(let q=.7;!sbArtLocalOk(data)&&q>=.25;q-=.1)data=canvas.toDataURL('image/jpeg',q);
+  if(S!==state||U.slot!==slot||S.combat||$('#sbArtFile')!==input||!$('#modal').classList.contains('on'))return;
+  if(!sbArtSet(key,{type:'local',data})){toast('Bild zu groß oder Bildspeicher voll.');return}
+  save();closeModal();render();toast('Zauberbild gespeichert');
+ }catch(e){if(S===state&&U.slot===slot&&$('#sbArtFile')===input)toast('Das Bild konnte nicht gelesen werden.')}
+ finally{if(url)URL.revokeObjectURL(url)}
+}
+function sbPersonalCard(key,e,combat){
+ const rank=spellcraftPersonalRank(e),artKey='native:'+key;
+ const mastery=SPELLCRAFT_CORE_FAMILIES.includes(e.family)?sbMastery(e.effectId,rank,true):`<div class="sb-mastery"><b>Fusionsmeisterschaft · Rang ${SB_ROMAN[rank]}</b><div class="small mute">Rang aus der bestehenden Fusionsfreischaltung</div></div>`;
+ return `<div class="card spc sb-card"><div class="sb-title">${sbArtImg(artKey,e.effectId)}<div><h3>${esc(e.name)}</h3><div class="small mute">${combat?'Im Kampf · ':''}${spellcraftPersonalCost({...e,rank})} Mana${!combat?' · Außerhalb des Kampfes':''}${e.experimental?' · experimentell':''}</div></div></div>${mastery}${sbBonuses(sbNativeEffects(e))}<button class="sm ghost" data-a="sbArtOpen" data-k="${esc(artKey)}" ${S.combat?'disabled':''}>Bild ändern</button></div>`;
+}
+
 function spellView(){const h=H(),slots=runeSlots();
  if(typeof spellcraftLocalDiscoveryProbe==='function')spellcraftLocalDiscoveryProbe();
- const ws=vcWorkshopHere()?WORKSHOP[S.loc]:null;const list=S.spells.map(sp=>{const st=spellStats(sp),co=CORES[sp.core];return`<div class="card spc" style="border-left:4px solid ${EL[co.el][1]}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${vcCoreIcon(sp)}${esc(sp.name)}${spellcraftExperimentalSpell(sp)?' <span class="chip" title="Aus einer Entdeckung; wird entzogen, wenn die Entdeckung überarbeitet wird">experimentell</span>':''}${spellRank(sp)?' <span style="color:var(--gold)">'+'✦'.repeat(spellRank(sp))+'</span>':''}</h3>${PERSIST.includes(sp.form)?ico(sp.form,EL[co.el][1],26):`<span class="sw" style="background:${EL[co.el][1]}"></span>`}</div><p class="small mute" style="margin:4px 0 8px">${esc(co.n)} (${co.sc}, ${EL[co.el][0]}) · ${FORMS[sp.form].n}${sp.amp?' · Verstärkt +'+sp.amp:''}</p><div class="row">${sp.el2?`<span class="chip" style="border-color:${EL[sp.el2][1]}">${isOpp(co.el,sp.el2)?'⚠ instabil: ':'+ '}${EL[sp.el2][0]}</span>`:''}${(sp.runes||[]).map(r=>`<span class="chip">${RUNES[r][0]}</span>`).join('')}${(sp.traits||[]).map(t=>`<span class="chip" style="border-color:var(--xp)">${TRAITS[t].n}</span>`).join('')}</div><p class="small" style="margin:8px 0">${st.hpCost?st.hpCost+' LP':st.mana+' Mana'} · ${st.d}W${st.s} · ~${st.avg} ${co.k==='levit'?'(Schweben, '+(2)+'+ Runden)':co.k==='deflect'?'(Umlenkfeld, 3+ Runden)':co.k==='heal'?'Heilung':co.k==='shield'?'Schild':co.k==='coat'?'pro Treffer':st.rounds?'pro Runde, '+st.rounds+' Runden':'Wirkung'}${st.risk?` · <span style="color:var(--blood)">Patzerrisiko ${st.risk} %</span>`:''}</p><p class="small mute" style="margin:0 0 8px">Meisterschaft: ${spellMastTxt(sp)}</p><div class="row"><button class="sm" data-a="editSp" data-id="${sp.id}" ${canCraft(sp.core)?'':'disabled'}>Umbauen</button><button class="sm ghost" data-a="delSp" data-id="${sp.id}">Löschen</button></div></div>`}).join('');
+ const ws=vcWorkshopHere()?WORKSHOP[S.loc]:null;const list=S.spells.map(sp=>{const st=spellStats(sp),co=CORES[sp.core];return`<div class="card spc sb-card" style="border-left:4px solid ${EL[co.el][1]}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${sbArtImg('woven:'+sp.id,sp.core)}${esc(sp.name)}${spellcraftExperimentalSpell(sp)?' <span class="chip" title="Aus einer Entdeckung; wird entzogen, wenn die Entdeckung überarbeitet wird">experimentell</span>':''}</h3>${PERSIST.includes(sp.form)?ico(sp.form,EL[co.el][1],26):`<span class="sw" style="background:${EL[co.el][1]}"></span>`}</div><p class="small mute" style="margin:4px 0 8px">${esc(co.n)} (${co.sc}, ${EL[co.el][0]}) · ${FORMS[sp.form].n}${sp.amp?' · Verstärkt +'+sp.amp:''}</p><div class="row">${sp.el2?`<span class="chip" style="border-color:${EL[sp.el2][1]}">${isOpp(co.el,sp.el2)?'⚠ instabil: ':'+ '}${EL[sp.el2][0]}</span>`:''}${(sp.runes||[]).map(r=>`<span class="chip">${RUNES[r][0]}</span>`).join('')}${(sp.traits||[]).map(t=>`<span class="chip" style="border-color:var(--xp)">${TRAITS[t].n}</span>`).join('')}</div><p class="small" style="margin:8px 0">${st.hpCost?st.hpCost+' LP':st.mana+' Mana'} · ${st.d}W${st.s} · ~${st.avg} ${co.k==='levit'?'(Schweben, '+(2)+'+ Runden)':co.k==='deflect'?'(Umlenkfeld, 3+ Runden)':co.k==='heal'?'Heilung':co.k==='shield'?'Schild':co.k==='coat'?'pro Treffer':st.rounds?'pro Runde, '+st.rounds+' Runden':'Wirkung'}${st.risk?` · <span style="color:var(--blood)">Patzerrisiko ${st.risk} %</span>`:''}</p>${sbMastery(sp.core,spellRank(sp))}${sbBonuses(sbClassicEffects(sp))}<div class="row"><button class="sm" data-a="editSp" data-id="${sp.id}" ${canCraft(sp.core)?'':'disabled'}>Umbauen</button><button class="sm ghost" data-a="sbArtOpen" data-k="${esc('woven:'+sp.id)}" ${S.combat?'disabled':''}>Bild ändern</button><button class="sm ghost" data-a="delSp" data-id="${sp.id}">Löschen</button></div></div>`}).join('');
  const b=U.b;let builder='';
  if(b){const co=CORES[b.core];const forms=['heal','shield','haste','levit','deflect'].includes(co.k)?['selbst']:co.k==='coat'?['waffe']:['geschoss','strahl','kegel','flaeche','beruehrung','falle','waffe','wirbel','schlange','drache'];if(!forms.includes(b.form))b.form=forms[0];b.traits=(b.traits||[]).filter(t=>traitOK(t,co));const st=spellStats(b);const old=b.id?S.spells.find(s=>s.id===b.id):null;const cost=craftCost(b,old);const okM=hasMats(cost);const trs=Object.keys(TRAITS).filter(t=>traitOK(t,co));
   builder=`<div class="card" style="border-color:var(--hex)"><h3>${b.id?'Zauber bearbeiten':'Neuer Zauber'}</h3><div class="sp">
@@ -280,9 +372,10 @@ function spellView(){const h=H(),slots=runeSlots();
  if(b&&spView()==='foliant')builder=spFoliant(b,slots);if(b)builder=spToggle()+builder;
  const canFuseHere=S.loc==='arkanum'||S.loc==='tiefe';const fus=Object.entries(FUSION).map(([k,[a,b]])=>{const have=h.cores.includes(k),ok=canFuse(k);const cost={['ess_'+a]:2,['ess_'+b]:2,splitter:1};return`<div class="card"><b>${CORES[k].n}</b> <span class="small mute">${EL[a][0]} + ${EL[b][0]} · ${CORES[k].dc[0]}W${CORES[k].dc[1]}${CORES[k].cond?' · '+COND[CORES[k].cond]:''}</span><div class="small mute" style="margin:4px 0">${have?'Bereits gewoben':`Braucht je einen Kern mit ${EL[a][0]} und ${EL[b][0]}, Stufe 4 · ${matsTxt(cost)} · ${fm(FUSPRICE)}`}</div>${have?'':`<button class="sm" data-a="fuse" data-v="${k}" ${ok&&hasMats(cost)&&h.cu>=FUSPRICE&&canFuseHere?'':'disabled'}>Kerne verschmelzen</button>`}</div>`}).join('');
  const staffs=unl('ketten')?S.inv.items.filter(i=>i.placed&&chainSlots(i)):[];const chainHtml=staffs.length?`<div class="card"><h3>Stab-Ketten</h3><p class="small mute" style="margin:0 0 6px">Lege Zauber hintereinander in deinen Stab (wie eine Zauberkette). Einmal pro Kampf löst du die ganze Kette mit einer einzigen Aktion aus (volle Manakosten, jeder weitere Zauber +10 % Wirkung). Ohne Aufladen, ohne Blutzoll.</p>${staffs.map(it=>{const ch=(it.chain||[]).filter(id=>S.spells.some(s=>s.id===id));it.chain=ch;return`<p class="small" style="margin:6px 0 4px"><b>${esc(itemName(it))}</b> · ${ch.length}/${chainSlots(it)} Plätze${ch.length?' · Kette: '+ch.map((id,i)=>(i+1)+'. '+esc(S.spells.find(s=>s.id===id).name)).join(' → '):''}</p><div class="pick">${S.spells.filter(sp=>!spellStats(sp).hpCost).map(sp=>`<button class="${ch.includes(sp.id)?'on':''}" data-a="chainT" data-u="${it.uid}" data-id="${sp.id}">${esc(sp.name)}</button>`).join('')}</div>`}).join('')}</div>`:'';
- const mats=Object.entries(h.mats).filter(([,n])=>n>0);return`${infoHdr('Zauberbuch','Zauberbuch')}${infoP('Ein Zauber besteht aus Kern, Form, Runen, Eigenschaften, Ladung und Verstärkung. Bis zu 6 aktive Zauber.')}${spellcraftWardRows().length||S.spellcraft?.wardAlarms?.length?'<button class="btn" data-a="wardManage">Wächterrunen und Alarme</button>':''}${spellcraftPersonalKnown().length?`<div class="card"><h3>Spellcraft-Zauber</h3>${spellcraftPersonalKnown().map(([k,e,combat])=>`<p class="small" style="margin:0 0 4px"><b>${esc(e.name)}</b>${e.experimental?' <span class="chip">experimentell</span>':''} · Rang ${spellcraftPersonalRank(e)}${combat?' · '+spellcraftPersonalCost(e)+' Mana':''} · ${esc(spellcraftFamilyLabel(e))}${combat?'':' <span class="chip">außerhalb des Kampfes</span>'}</p>`).join('')}<p class="small mute">Im Kampf unter „Zauber“ wirkbar. Experimentelle Zauber stammen aus deinen Entdeckungen und werden entzogen, wenn die Entdeckung überarbeitet wird.</p></div>`:''}${discoveryUiHost()?'<button class="pri" data-a="discoveryOpen" style="margin:0 0 12px;width:100%">Liber Inventorum</button>':''}${discoveryAdminHost()?'<button class="ghost" data-a="discoveryAdmin" style="margin:0 0 12px;width:100%">Discovery · Entwicklerprüfung</button>':''}
- <div class="card" style="margin-bottom:12px;${ws?'border-color:var(--hex)':''}">${ws?`<b>${WSN[S.loc]}</b><p class="small mute" style="margin:4px 0 0">Hier kannst du Zauber weben und umbauen: ${ws[0]==='*'?'alle Schulen':ws.join(', ')}.</p>`:`<details><summary><b>Keine Werkstatt hier</b> <span class="small mute">· Orte anzeigen</span></summary><p class="small mute" style="margin:6px 0 0">${Object.entries(WSN).map(([k,v])=>'<b>'+DIST[k].n+'</b>: '+v).join('<br>')}</p></details>`}</div>${!b&&S.spells.length<6&&ws?'<button class="pri" data-a="newSp" style="margin:0 0 12px;width:100%">＋ Neuen Zauber weben ('+S.spells.length+'/6)</button>':''}${builder}<div class="grid2" style="margin-top:12px">${list}</div>
+ const mats=Object.entries(h.mats).filter(([,n])=>n>0);return`${infoHdr('Zauberbuch','Zauberbuch')}${infoP('Ein Zauber besteht aus Kern, Form, Runen, Eigenschaften, Ladung und Verstärkung. Bis zu 6 aktive Zauber.')}${spellcraftWardRows().length||S.spellcraft?.wardAlarms?.length?'<button class="btn" data-a="wardManage">Wächterrunen und Alarme</button>':''}${discoveryUiHost()?'<button class="pri" data-a="discoveryOpen" style="margin:0 0 12px;width:100%">Liber Inventorum</button>':''}${discoveryAdminHost()?'<button class="ghost" data-a="discoveryAdmin" style="margin:0 0 12px;width:100%">Discovery · Entwicklerprüfung</button>':''}
+ <div class="card" style="margin-bottom:12px;${ws?'border-color:var(--hex)':''}">${ws?`<b>${WSN[S.loc]}</b><p class="small mute" style="margin:4px 0 0">Hier kannst du Zauber weben und umbauen: ${ws[0]==='*'?'alle Schulen':ws.join(', ')}.</p>`:`<details><summary><b>Keine Werkstatt hier</b> <span class="small mute">· Orte anzeigen</span></summary><p class="small mute" style="margin:6px 0 0">${Object.entries(WSN).map(([k,v])=>'<b>'+DIST[k].n+'</b>: '+v).join('<br>')}</p></details>`}</div>${!b&&S.spells.length<6&&ws?'<button class="pri" data-a="newSp" style="margin:0 0 12px;width:100%">＋ Neuen Zauber weben ('+S.spells.length+'/6)</button>':''}${builder}<div class="grid2 sb-grid" style="margin-top:12px">${list}</div>
  ${spellcraftResearchEntryAvailable()?'<button class="pri" data-a="spellcraftResearchOpen" style="margin:0 0 12px;width:100%">Forschungswerkstatt</button>':''}
+  ${spellcraftPersonalKnown().length?`<section class="sb-native"><h3>Spellcraft-Zauber</h3><div class="grid2 sb-grid">${spellcraftPersonalKnown().map(([k,e,combat])=>sbPersonalCard(k,e,combat)).join('')}</div></section>`:''}
  ${chainHtml}
  <details style="margin-top:18px"><summary><h3 style="display:inline">Fusionskerne</h3> <span class="small mute">(${Object.keys(FUSION).filter(canFuse).length} jetzt möglich)</span></summary><p class="small mute">Zwei Elemente verschmelzen zu einem neuen Kern. Nur im Arkanum oder am Runenaltar in der Tiefe, ab Stufe 4.</p><div class="grid2">${fus}</div></details>
  <h3 style="margin-top:18px">Materialbeutel</h3><div class="row">${mats.map(([k,n])=>`<span class="chip">${ico(k,k.startsWith('ess_')?EL[k.slice(4)][1]:'#cfe',16)}${MATS[k]} ×${n}</span>`).join('')||'<span class="small mute">leer</span>'}</div>
@@ -836,7 +929,10 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'buyMat':{const n=Number(ds.n||1);if(!Number.isInteger(n)||n<1||n>999)return;txUI('buyMat',{v:ds.v,n},()=>{const k=ds.v;if(S.combat||restDay()||repFactor()===null||S.flags.stadtbrand&&BURNT.includes(S.loc)||!(SHOPMATS[DIST[S.loc].shop]||[]).includes(k))return;const p=MATPRICE(k)*n;if(!Number.isFinite(p)||p<=0||H().cu<p)return;H().cu-=p;addMat(k,n);modal(shopModal());save();render();return});return}
  case 'learnUtil':{if(!vcTradeOpen())return;txUI('learnUtil',{v:ds.v},()=>{const k=ds.v,h=H();if(DIST[S.loc].shop!=='arkan'||!UTIL[k]||h.util[k]||h.cu<UTILPRICE||(h.mats.staub||0)<2)return;h.cu-=UTILPRICE;h.mats.staub-=2;h.util[k]=1;if(S.rc11Narrative?.offers?.length)rc39LessonBought(k,0);toast(UTIL[k][0]+' gelernt');modal(shopModal());save();render();return});return}
  case 'upUtil':{if(!vcTradeOpen())return;txUI('upUtil',{v:ds.v},()=>{const k=ds.v,h=H(),r=h.util[k];if(DIST[S.loc].shop!=='arkan'||!UTIL[k]||!Number.isInteger(r)||r<1||r>=5||h.cu<UTILUP*r||(h.mats.splitter||0)<r||h.level<2*r+1)return;h.cu-=UTILUP*r;h.mats.splitter-=r;h.util[k]=r+1;if(S.rc11Narrative?.offers?.length)rc39LessonBought(k,r);toast(UTIL[k][0]+': Rang '+(r+1));modal(shopModal());save();render();return});return}
- case 'delSp':if(S.combat){toast('Nicht während eines Kampfes.');return}S.spells=S.spells.filter(s=>s.id!==ds.id);for(const it of S.inv.items)if(it.chain)it.chain=it.chain.filter(x=>x!==ds.id);break;
+ case 'sbArtOpen':sbArtModal(ds.k);return;
+ case 'sbArtChoose':if(sbArtSet(ds.k,{type:'catalog',id:ds.v})){closeModal();save();render();toast('Zauberbild gespeichert')}return;
+ case 'sbArtReset':if(sbArtSet(ds.k,null)){closeModal();save();render()}return;
+ case 'delSp':if(S.combat){toast('Nicht während eines Kampfes.');return}if(S.spellbookArt)delete S.spellbookArt['woven:'+ds.id];S.spells=S.spells.filter(s=>s.id!==ds.id);for(const it of S.inv.items)if(it.chain)it.chain=it.chain.filter(x=>x!==ds.id);break;
  case 'bCore':U.b.core=ds.v;if(U.b.name==='Neuer Zauber'||Object.values(CORES).some(c=>c.n===U.b.name))U.b.name=CORES[ds.v].n;break;
  case 'bForm':U.b.form=ds.v;break;
  case 'bRune':{const r=ds.v,b2=U.b;const EXG=[['spaltung','kette','weite'],['echo','verzoegerung']];const g=EXG.find(g=>g.includes(r));if(!b2.runes.includes(r)&&g&&b2.runes.some(x=>g.includes(x)&&x!==r)){toast('Diese Rune schließt sich mit einer bereits gewählten aus.');break}if(b2.runes.includes(r))b2.runes=b2.runes.filter(x=>x!==r);else if(b2.runes.length<runeSlots())b2.runes.push(r);else toast('Alle Runenplätze belegt.');break}
@@ -919,7 +1015,7 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'doReset':closeModal();S=null;try{localStorage.removeItem(lkey(U.slot||1))}catch(err){}chrDelSlot(U.slot||1);if(DB){sref().delete().catch(()=>{});idxPut(U.slot||1,null)}U.slots[U.slot||1]=null;U.screen='title';break;
  default:return}
  if(S&&U.screen==='game')save();render()});
-document.addEventListener('change',e=>{if(e.target.dataset.geoField){geoMapUpdate(e.target.dataset.geoField,e.target.value);return}if(e.target.id==='cMat'){U.cr.mature=e.target.checked;if(!U.cr.mature)U.cr.age=false;render()}if(e.target.id==='cAge'){U.cr.age=e.target.checked;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='sbArtFile'){void sbArtUpload(e.target);return}if(e.target.dataset.geoField){geoMapUpdate(e.target.dataset.geoField,e.target.value);return}if(e.target.id==='cMat'){U.cr.mature=e.target.checked;if(!U.cr.mature)U.cr.age=false;render()}if(e.target.id==='cAge'){U.cr.age=e.target.checked;render()}});
 document.addEventListener('input',e=>{if(e.target.id==='cName'&&U.cr)U.cr.name=e.target.value;if(e.target.id==='bName'&&U.b)U.b.name=e.target.value});
 
 document.addEventListener('keydown',e=>{const g=e.target.closest?.('[data-geo-pick]');if(g&&g.tagName.toLowerCase()!=='button'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();geoMapUpdate('selected',g.dataset.geoPick)}});
