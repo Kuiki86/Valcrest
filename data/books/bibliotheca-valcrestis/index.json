@@ -1,0 +1,191 @@
+{
+  "version": "0.1.0",
+  "status": "published",
+  "count": 22,
+  "books": [
+    {
+      "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
+      "title": "Der Mann, der den Himmel vermessen wollte",
+      "series": "chronica-magorum",
+      "file": "texts/chronica-magorum/01_Der_Mann_der_den_Himmel_vermessen_wollte.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-chronica-magorum.02-die-magierin-die-niemals-siegte",
+      "title": "Die Magierin, die niemals siegte",
+      "series": "chronica-magorum",
+      "file": "texts/chronica-magorum/02_Die_Magierin_die_niemals_siegte.md",
+      "pageCount": 16
+    },
+    {
+      "id": "book-chronica-magorum.03-der-k-nig-aus-asche",
+      "title": "Der König aus Asche",
+      "series": "chronica-magorum",
+      "file": "texts/chronica-magorum/03_Der_König_aus_Asche.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-chronica-magorum.04-jenseits-der-bekannten-welt",
+      "title": "Jenseits der bekannten Welt",
+      "series": "chronica-magorum",
+      "file": "texts/chronica-magorum/04_Jenseits_der_bekannten_Welt.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-chronica-magorum.05-der-dieb-des-donners",
+      "title": "Der Dieb des Donners",
+      "series": "chronica-magorum",
+      "file": "texts/chronica-magorum/05_Der_Dieb_des_Donners.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-chronica-magorum.06-der-garten-der-tausend-jahre",
+      "title": "Der Garten der tausend Jahre",
+      "series": "chronica-magorum",
+      "file": "texts/chronica-magorum/06_Der_Garten_der_tausend_Jahre.md",
+      "pageCount": 18
+    },
+    {
+      "id": "book-chronica-magorum.07-das-gold-der-narren",
+      "title": "Das Gold der Narren",
+      "series": "chronica-magorum",
+      "file": "texts/chronica-magorum/07_Das_Gold_der_Narren.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-chronica-magorum.08-die-blinde-seherin",
+      "title": "Die blinde Seherin",
+      "series": "chronica-magorum",
+      "file": "texts/chronica-magorum/08_Die_blinde_Seherin.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-chronica-magorum.09-der-baumeister-der-unendlichkeit",
+      "title": "Der Baumeister der Unendlichkeit",
+      "series": "chronica-magorum",
+      "file": "texts/chronica-magorum/09_Der_Baumeister_der_Unendlichkeit.md",
+      "pageCount": 18
+    },
+    {
+      "id": "book-chronica-magorum.10-der-erste-magier",
+      "title": "Der erste Magier",
+      "series": "chronica-magorum",
+      "file": "texts/chronica-magorum/10_Der_erste_Magier.md",
+      "pageCount": 23
+    },
+    {
+      "id": "book-liber-prohibitus.01-jenseits-des-letzten-atemzugs",
+      "title": "Jenseits des letzten Atemzugs",
+      "series": "liber-prohibitus",
+      "file": "texts/liber-prohibitus/01_Jenseits_des_letzten_Atemzugs.md",
+      "pageCount": 8,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
+    },
+    {
+      "id": "book-liber-prohibitus.02-die-gestohlene-stunde",
+      "title": "Die gestohlene Stunde",
+      "series": "liber-prohibitus",
+      "file": "texts/liber-prohibitus/02_Die_gestohlene_Stunde.md",
+      "pageCount": 12,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
+    },
+    {
+      "id": "book-liber-prohibitus.03-der-magier-ohne-schatten",
+      "title": "Der Magier ohne Schatten",
+      "series": "liber-prohibitus",
+      "file": "texts/liber-prohibitus/03_Der_Magier_ohne_Schatten.md",
+      "pageCount": 21,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
+    },
+    {
+      "id": "book-liber-prohibitus.04-das-schweigen-der-sph-ren",
+      "title": "Das Schweigen der Sphären",
+      "series": "liber-prohibitus",
+      "file": "texts/liber-prohibitus/04_Das_Schweigen_der_Sphären.md",
+      "pageCount": 20,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
+    },
+    {
+      "id": "book-liber-prohibitus.05-die-dreizehnte-rune",
+      "title": "Die dreizehnte Rune",
+      "series": "liber-prohibitus",
+      "file": "texts/liber-prohibitus/05_Die_dreizehnte_Rune.md",
+      "pageCount": 19,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
+    },
+    {
+      "id": "book-liber-prohibitus.06-briefe-an-eine-tote",
+      "title": "Briefe an eine Tote",
+      "series": "liber-prohibitus",
+      "file": "texts/liber-prohibitus/06_Briefe_an_eine_Tote.md",
+      "pageCount": 24,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
+    },
+    {
+      "id": "book-liber-prohibitus.07-der-name-den-niemand-sprach",
+      "title": "Der Name, den niemand sprach",
+      "series": "liber-prohibitus",
+      "file": "texts/liber-prohibitus/07_Der_Name_den_niemand_sprach.md",
+      "pageCount": 15,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
+    },
+    {
+      "id": "book-liber-prohibitus.08-das-schweigen-der-zw-lf",
+      "title": "Das Schweigen der Zwölf",
+      "series": "liber-prohibitus",
+      "file": "texts/liber-prohibitus/08_Das_Schweigen_der_Zwölf.md",
+      "pageCount": 14,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
+    },
+    {
+      "id": "book-liber-prohibitus.09-die-nacht-der-zerbrochenen-siegel",
+      "title": "Die Nacht der zerbrochenen Siegel",
+      "series": "liber-prohibitus",
+      "file": "texts/liber-prohibitus/09_Die_Nacht_der_zerbrochenen_Siegel.md",
+      "pageCount": 15,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
+    },
+    {
+      "id": "book-liber-prohibitus.10-die-anklage-des-severin-veyr",
+      "title": "Die Anklage des Severin Veyr",
+      "series": "liber-prohibitus",
+      "file": "texts/liber-prohibitus/10_Die_Anklage_des_Severin_Veyr.md",
+      "pageCount": 18,
+      "locationId": "ark-forbidden-library",
+      "accessRuleId": "location-discovery:ARK-054",
+      "visibility": "secret"
+    },
+    {
+      "id": "book-chronica-obscura.chronica-obscura-ii-der-krieg-der-sieben-magier",
+      "title": "Chronica Obscura II – Der Krieg der sieben Magier",
+      "series": "chronica-obscura",
+      "file": "texts/chronica-obscura/Chronica_Obscura_II_Der_Krieg_der_sieben_Magier.md",
+      "pageCount": 17
+    },
+    {
+      "id": "book-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt",
+      "title": "Chronica Obscura I – Die Stadt unter der Stadt",
+      "series": "chronica-obscura",
+      "file": "texts/chronica-obscura/Chronica_Obscura_I_Die_Stadt_unter_der_Stadt.md",
+      "pageCount": 21
+    }
+  ]
+}

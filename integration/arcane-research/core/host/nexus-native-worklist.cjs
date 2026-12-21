@@ -12,7 +12,8 @@ function worklist(){
    ...(r.kind==='core'&&missing.has(r.id)?['CORE_NATIVE_TEACHER_OR_EXECUTION_MISSING']:[]),
    ...(r.kind==='fusion'&&unquoted.has(r.id)?['FUSION_NATIVE_QUOTE_MISSING']:[]),
    ...(missingCoreRoles.length?['FUSION_CORE_ROLE_MISSING']:[]),
-   ...(r.blockers.includes('NATIVE_DEFERRED_TRIGGER_MISSING')?['NATIVE_DEFERRED_TRIGGER_MISSING']:[])
+   ...(r.blockers.includes('NATIVE_DEFERRED_TRIGGER_MISSING')?['NATIVE_DEFERRED_TRIGGER_MISSING']:[]),
+   ...(r.blockers.includes('NATIVE_SIGNAL_CHANNEL_UNPROVEN')?['NATIVE_SIGNAL_CHANNEL_UNPROVEN']:[])
   ];
   if(!reasons.length||missingRole.has(r.id)&&!missingCoreRoles.length)throw Error('NEXUS_NATIVE_UNEXPLAINED_BLOCKER:'+r.id);
   return {id:r.id,name:r.name,kind:r.kind,roles:r.roles,missingCoreRoles,reasons,tierV:r.tieredTasks.some(t=>t.tier===5)};

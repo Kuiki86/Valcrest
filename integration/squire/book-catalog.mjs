@@ -12,7 +12,7 @@ export function createBookCatalog(input){
   if(!Array.isArray(list))fail();
   return list.map(s=>{
    if(!id(s?.id)||secrets.has(s.id)||!str(s.text)||!id(s.pageId))fail();
-   if(s.reward!==undefined&&(!["hint","echo","talent","spell","recipe","research"].includes(s.reward?.kind)||!id(s.reward?.id)))fail();
+   if(s.reward!==undefined&&(!["hint","echo","talent","skill","spell","recipe","research"].includes(s.reward?.kind)||!id(s.reward?.id)))fail();
    secrets.add(s.id);
    return {id:s.id,scope,owner,pageId:s.pageId,text:s.text,...(s.reward?{reward:{kind:s.reward.kind,id:s.reward.id}}:{})};
   });

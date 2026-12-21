@@ -6,7 +6,7 @@ test('every missing native core/fusion is tied to actual registry evidence and e
  const all=[...w.cores,...w.dependentFusions,...w.independentFusions],byId=new Map(all.map(x=>[x.id,x]));
  const rows=project().rows.filter(r=>r.blockers.includes('MISSING_NATIVE_EVIDENCE'));
  A.equal(byId.size,all.length);A.deepEqual([...byId.keys()].sort(),rows.map(x=>x.id).sort());
- A.deepEqual(w.counts,{profiles:203,blocked:72,core:7,dependentFusion:45,independentFusion:20,tierVAlsoBlocked:33});
+ A.deepEqual(w.counts,{profiles:203,blocked:69,core:4,dependentFusion:23,independentFusion:42,tierVAlsoBlocked:32});
  for(const r of rows){
   const b=byId.get(r.id),p=checkpoint.profiles.find(x=>x.id===r.id);
   A.ok(b.reasons.length&&p.native==='BLOCKED_MISSING_NATIVE_BINDING'&&!p.approvedPoolMember&&!p.drawAllowed,r.id);
@@ -15,4 +15,5 @@ test('every missing native core/fusion is tied to actual registry evidence and e
  }
  A.equal(w.cores[0].id,'009');A.equal(w.cores[0].dependentFusionIds.length,12);
  A.ok(byId.get('pair:002:018').reasons.includes('NATIVE_DEFERRED_TRIGGER_MISSING'));
+ A.ok(byId.get('pair:018:G-034').reasons.includes('NATIVE_SIGNAL_CHANNEL_UNPROVEN'));
 });

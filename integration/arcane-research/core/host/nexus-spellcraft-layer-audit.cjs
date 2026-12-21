@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,'../../../..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const registry=require('../../../spellcraft/valcrest_spellcraft_work/registry.json');
 const install=require('../../../spellcraft/valcrest_spellcraft_work/fusion_profiles.js').install;
-const sections=['strengthening','vitality','transformation','insight','imperative','illusion','stasis','control','reaction','infection','constructs','summon','impulse','ward','signal'];
+const sections=['strengthening','vitality','transformation','insight','imperative','illusion','stasis','control','reaction','infection','constructs','summon','impulse','ward','signal','structure','acoustic'];
 function frozenObject(src,name){
  // The generated family 14/15 objects spread a JSON data block and expose
  // real helper functions afterward; inspect only that exported data block.

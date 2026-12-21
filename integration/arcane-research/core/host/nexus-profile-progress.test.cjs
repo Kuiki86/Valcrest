@@ -28,7 +28,9 @@ test('actual native registry values, mechanics families and missing routes are p
  A.notEqual(get('kraftstoss').family,get('kraftzug').family);
  A.deepEqual(get('005').canonical.requirements,[['verwirrung',3]]);A.equal(get('005').mechanics[0].family,'impulse');
  A.ok(get('pair:002:ERK-02').mechanics.some(x=>x.family==='signal'));A.ok(get('pair:002:ERK-02').nativeQuote);
- A.ok(get('G-034').blockers.includes('MISSING_NATIVE_EVIDENCE'));
+ A.equal(get('G-034').nativeStatus,'SECRET_NATIVE_TEACHER_RESTRICTED');
+ for(const id of ['015','016'])A.equal(get(id).nativeStatus,'TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN');
+ A.ok(get('pair:018:G-034').blockers.includes('NATIVE_SIGNAL_CHANNEL_UNPROVEN'));
 });
 
 test('airflow derives investigation from original wind-damage mechanics; other profiles unaffected',()=>{
@@ -300,14 +302,14 @@ test('prepared acoustic, seal and reconstruction profiles retain canonical tasks
  for(const id of prepared){
   const row=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
   A.ok(row&&p,id);A.ok(p.allTasksQualified,id);
-  A.equal(row.nativeStatus,'NATIVE_BINDING_OR_ROLE_MISSING',id);
-  A.equal(p.native,'BLOCKED_MISSING_NATIVE_BINDING',id);
-  A.equal(p.drawAllowed,false);A.equal(p.approvedPoolMember,false);
-  A.ok(!Approved.profiles.some(x=>x.id===id));
+  const bound=['016','G-034'].includes(id);
+  if(!bound){A.equal(row.nativeStatus,'NATIVE_BINDING_OR_ROLE_MISSING',id);A.equal(p.native,'BLOCKED_MISSING_NATIVE_BINDING',id);A.equal(p.approvedPoolMember,false);}
+  else A.ok(!row.blockers.includes('MISSING_NATIVE_EVIDENCE'),id);
+  A.equal(p.drawAllowed,false);A.equal(p.approvedPoolMember,Approved.profiles.some(x=>x.id===id));
   A.deepEqual(p.lessons,[...row.directLessons,...row.proposedLessons].map(x=>x.id));
   A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),row.tieredTasks.map(t=>[t.type,t.tier]));
   for(const t of p.tasks){
-   A.match(t.proposal.source,/^FAMILY:planned-/);A.match(t.proposal.limitation,/ohne vollständige native Anbindung/);
+   A.match(t.proposal.reviewSource??t.proposal.source,/^FAMILY:planned-/);A.match(t.proposal.limitation,/ohne vollständige native Anbindung/);
    A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);
   }
   A.throws(()=>Approved.puzzle(id,'not-approved',0,0),/NEXUS_APPROVED_PROFILE/);
@@ -451,11 +453,12 @@ test('control and time studies use only approved native conditions; both indepen
 });
 test('structure research is data-driven from the original registry, fully model-qualified, never drawn before native route',()=>{
  const rows=project().rows,progress=load(),{assess}=require('./nexus-profile-progress.cjs'),C=require('../nexus2/catalog');
- const ids=progress.profiles.filter(r=>r.tasks.some(t=>t.proposal?.source?.startsWith('FAMILY:planned-structural-')));
+ const ids=progress.profiles.filter(r=>r.tasks.some(t=>(t.proposal?.reviewSource??t.proposal?.source)?.startsWith('FAMILY:planned-structural-')));
  A.equal(ids.length,10);
  for(const r of ids){
   const source=rows.find(x=>x.id===r.id);A.ok(source.id==='015'||source.canonical.family==='structure'||source.roles.includes('015')&&source.roles.includes('G-034'));
-  A.equal(r.nativeStatus,'NATIVE_BINDING_OR_ROLE_MISSING');A.ok(r.allTasksQualified);A.equal(r.drawAllowed,false);A.equal(r.approvedPoolMember,false);
+  if(r.id==='015')A.equal(r.nativeStatus,'TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN');else{A.equal(r.nativeStatus,'NATIVE_BINDING_OR_ROLE_MISSING');A.equal(r.approvedPoolMember,false);}
+  A.ok(r.allTasksQualified);A.equal(r.drawAllowed,false);
   A.equal(r.tasks.length,5);A.equal(new Set(r.tasks.map(t=>t.proposal.spec.type)).size,5);
   for(const t of r.tasks){const q=assess(t.proposal.spec,C.types.indexOf(t.type),t.tier);A.equal(q.status,'MODEL_AND_PLANNER_PASS',r.id+':'+t.position);A.deepEqual(q.samples.map(x=>x.seed),[0,7,23]);}
  }

@@ -20,7 +20,7 @@ function gPlaceEnemy(e,rows){const c=C(),z=e.sz||1;const cand=[];const W=gW(),Hh
 function gCombat2WorldMinute(){return Number.isFinite(S.day)&&Number.isFinite(S.min)?Math.max(0,S.day*1440+S.min):undefined;}
 function gCombat2EnemyHighlight(c,e,result,mode,element,ability,target='Held'){if(!e)return;if(typeof spellcraftSignalPulse==='function'&&((result==='enemyHeal'&&ability==='Heilzauber')||(result==='reinforce'&&ability==='Beschwörung')))spellcraftSignalPulse(c,'enemy:'+e.id,[e.x,e.y]);gCombat2ActionHighlight(c,{kind:'enemy',name:e.name,element:element||e.el||'phys',target,result,mode:mode||(e.ranged?'ranged':'melee'),ability});}
 function gCombat2ArtifactHighlight(c,name,result,target='Held',element='',ability=''){gCombat2ActionHighlight(c,{kind:'artifact',name,result,target,element,ability});}
-function gCombat2ActionHighlight(c,event){if(!c||U.sim)return;if(event?.kind==='spell'&&typeof spellcraftSignalPulse==='function')spellcraftSignalPulse(c,'hero',c.g?.h);const N=globalThis.ValcrestCombatNarration;if(N?.actionHighlights)c.combat2ActionHighlights=N.actionHighlights(c.combat2ActionHighlights,{...event,round:Number.isInteger(c.round)?c.round:undefined,at:c.combat2Narration?.ledger?.next??1});}
+function gCombat2ActionHighlight(c,event){if(!c||U.sim)return;if(event?.kind==='spell'&&event.result!=='sound'&&typeof spellcraftSignalPulse==='function')spellcraftSignalPulse(c,'hero',c.g?.h);const N=globalThis.ValcrestCombatNarration;if(N?.actionHighlights)c.combat2ActionHighlights=N.actionHighlights(c.combat2ActionHighlights,{...event,round:Number.isInteger(c.round)?c.round:undefined,at:c.combat2Narration?.ledger?.next??1});}
 /* DM rule bundle: only glossary lines relevant to this combat (data/combat-dm-rules.js). */
 function gCombat2RuleDigestFor(c,actions,environment=[]){const D=globalThis.ValcrestCombatDMRules;if(!D?.keywords)return null;try{const g=c?.g,arena=g?.combat2||null,E=globalThis.ValcrestEnvironment,dark=c?.lighting?.dark===true;
  const atm=globalThis.ValcrestCombatAtmosphere?.select({district:arena?.district||S.loc,locationId:arena?.locationId,dark});const live=(arena?.objects||[]).filter(o=>o&&o.hp!==0&&!['destroyed','ash','broken'].includes(o.state)&&o.hidden!==true);
@@ -71,7 +71,7 @@ function gHigh(from,to){const EV=globalThis.ValcrestElevation,g=C()?.g;return EV
 function gCombat2Exposure(e=null){const c=C(),a=c?.g?.combat2,b=globalThis.ValcrestCombatHazards;if(!a||!b)return;const unit=e||H(),cells=(e?eCells(e):[c.g.h]).map(([x,y])=>({x,y}));for(const z of b.exposure(a,cells)){if(unit.hp<=0)break;let dealt=0;if(z.damage){if(!e)dealt=hurtHero(z.damage,z.element);else{let n=Math.max(0,Math.round(z.damage*elMult(z.element,e.el)*(1-Math.max(0,Math.min(100,e.res?.[z.element]||0))/100)));const absorbed=Math.min(e.shield||0,n);if(absorbed)e.shield-=absorbed;n-=absorbed;dealt=Math.min(e.hp,n);e.hp-=dealt;}clog((e?e.name:'Du')+' – Umweltgefahr '+({fire:'Feuer',electric:'Elektrizität',arcaneDischarge:'arkane Entladung',shards:'Glasscherben'}[z.type]||z.type)+': '+dealt+' Schaden.');}if(unit.hp<=0)break;const k=z.status==='shocked'?'stunned':z.status;if(!['burning','wet','stunned'].includes(k)||(z.damage&&!dealt))continue;if(e){if(!enemyControlAllowed(e,k))continue;spellcraftEnemyWrite(e,k,'max',1);}else if(!unit.hc?.[k])heroCond(k,1);}}
 function gReach(fx,fy,mp,skip,paths){if(paths)paths[gk(fx,fy)]=[];if(skip==='hero'&&typeof spellcraftFormFlying==='function'&&spellcraftFormFlying())return gReachFlying(fx,fy,mp,skip);const best={[gk(fx,fy)]:0},q=[[fx,fy]];while(q.length){const[x,y]=q.shift();for(const[a,b]of gNb(x,y)){if(!gFree(a,b,skip))continue;const st=gStepCost([x,y],[a,b]);if(!st)continue;let cost=best[gk(x,y)]+st.cost;if(cost>mp)continue;if(st.ends)cost=Math.max(cost,mp);if(best[gk(a,b)]==null||cost<best[gk(a,b)]){best[gk(a,b)]=cost;if(paths)paths[gk(a,b)]=[...paths[gk(x,y)],[a,b]];q.push([a,b])}}}delete best[gk(fx,fy)];return best}
 function gMoveEnemyToward(e,mp){const c=C(),[hx,hy]=c.g.h;let moved=0;if(e.scHeld||e.scWeb||e.scRooted)return 0;while(mp>0&&dHero(e)>1){let bestP=null,bc=0;const queue=[{x:e.x,y:e.y,cost:0,first:null}],costs=new Map([[gk(e.x,e.y),0]]);while(queue.length){queue.sort((a,b)=>a.cost-b.cost||a.y-b.y||a.x-b.x);const q=queue.shift();if(q.cost!==costs.get(gk(q.x,q.y)))continue;if(q.first&&gDistP(hx,hy,{x:q.x,y:q.y,sz:e.sz})<=1){bestP=q.first;const fs=gStepCost([e.x,e.y],bestP,e.sz||1);bc=fs?(fs.ends?mp:fs.cost):mp;break}for(const [a,b] of gNb(q.x,q.y)){if(!gFreeFor(e,a,b))continue;if(typeof spellcraftSceneAvoid==='function'&&spellcraftSceneAvoid(e,a,b))continue;if(typeof spellcraftConstructAt==='function'&&spellcraftConstructAt(C(),a,b))continue;const st=gStepCost([q.x,q.y],[a,b],e.sz||1);if(!st)continue;const cost=st.cost;if(!q.first&&cost>mp)continue;const total=q.cost+cost,k=gk(a,b);if(total>=(costs.get(k)??Infinity))continue;costs.set(k,total);queue.push({x:a,y:b,cost:total,first:q.first||[a,b]})}}if(!bestP)break;{const from=[e.x,e.y];e.x=bestP[0];e.y=bestP[1];if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'hostile',from,bestP,e.sz||1)}mp-=bc;moved++;if(dHero(e)<=1&&c.rc11SpearGuard){const it=S.inv.items.find(i=>i.uid===c.rc11SpearGuard&&i.placed&&i.def==='IX-F07');delete c.rc11SpearGuard;if(it&&H().hp>0){const m=M(),w=IT[it.def],sm=md(rc11EffectiveStat(H(),w.st)),roll=1+rnd(20);if(roll===20||(roll!==1&&roll+sm+prof()>=e.ac)){e2x(e,Math.max(1,Math.round((dice(...w.dice)+sm+(it.bonus?.dmg||0)+(m.wpn[it.uid]?.dmg||0))*1.1)),'phys','Sperrstellung');if(e.hp>0&&Math.random()<.25)gPush(e,1,'Sperrstellung');}else clog('Sperrstellung: Angriff verfehlt.');}break;}}return moved}
-function gCombat2EnemyTactic(e){const c=C(),b=globalThis.ValcrestEnemyTactics;if(!c?.g?.combat2||!b||e.tier==='boss'||e.charging||e.mon||e.krampus||e.sh||c.levR>c.round)return false;let p;try{p=b.plan({arena:c.g.combat2,grid:c.g,enemies:c.en,enemy:e,heroHp:H().hp,dark:c.lighting?.dark===true,legalMove:(x,y)=>gFreeFor(e,x,y)&&gCombat2MoveCost(x,y,e.sz||1)<=((e.cond.slowed||e.cond.chilled)?1:2)});}catch(err){console.warn("Combat2 enemy tactics",err);return false;}if(p?.type==='interact'){const prior=c.g.combat2.objects;c.g.combat2=p.state;c.g.t=p.state.terrain;clog(e.name+' nutzt die Umgebung.');gCombat2Log(p.events);if(typeof spellcraftWardInteract==='function')spellcraftWardInteract(c,'hostile',p.events,prior);return true;}if(p?.type==='move'){if(!gFreeFor(e,p.x,p.y))return false;{const from=[e.x,e.y];e.x=p.x;e.y=p.y;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'hostile',from,[e.x,e.y],e.sz||1)}e.mvR=c.round;clog(e.name+(p.reason==='lighting'?' sucht eine günstigere Lichtposition.':' sucht eine freie Schusslinie.'));return true;}return false;}
+function gCombat2EnemyTactic(e){const c=C(),b=globalThis.ValcrestEnemyTactics;if(!c?.g?.combat2||!b||e.tier==='boss'||e.charging||e.mon||e.krampus||e.sh||c.levR>c.round)return false;const signal=e.scHearing?.round===c.round?e.scHearing:null;delete e.scHearing;const seen=!signal||gCombat2Line(e,c.g.h,'ranged')?.blocked!==true;let p;try{p=b.plan({arena:c.g.combat2,grid:c.g,enemies:c.en,enemy:e,heroHp:H().hp,dark:c.lighting?.dark===true,perception:signal,heroVisible:seen,legalMove:(x,y)=>gFreeFor(e,x,y)&&gCombat2MoveCost(x,y,e.sz||1)<=((e.cond.slowed||e.cond.chilled)?1:2)});}catch(err){console.warn("Combat2 enemy tactics",err);return false;}if(p?.type==='interact'){const prior=c.g.combat2.objects;c.g.combat2=p.state;c.g.t=p.state.terrain;clog(e.name+' nutzt die Umgebung.');gCombat2Log(p.events);if(typeof spellcraftWardInteract==='function')spellcraftWardInteract(c,'hostile',p.events,prior);return true;}if(p?.type==='move'){if(!gFreeFor(e,p.x,p.y))return false;{const from=[e.x,e.y];e.x=p.x;e.y=p.y;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'hostile',from,[e.x,e.y],e.sz||1)}e.mvR=c.round;clog(e.name+(p.reason==='sound'?' untersucht ein Geräusch.':p.reason==='lighting'?' sucht eine günstigere Lichtposition.':' sucht eine freie Schusslinie.'));if(p.reason==='sound')gCombat2EnemyHighlight(c,e,'investigate','power',e.el,'Hörbares Schallsignal','Geräusch');return true;}return false;}
 function gStepAway(e){const c=C(),[hx,hy]=c.g.h;let bestP=null,bd=dHero(e);for(const[a,b]of gNb(e.x,e.y)){if(!gFreeFor(e,a,b))continue;if(typeof spellcraftSceneAvoid==='function'&&spellcraftSceneAvoid(e,a,b))continue;const d=gDistP(hx,hy,{x:a,y:b,sz:e.sz});if(d>bd){bd=d;bestP=[a,b]}}if(bestP){{const from=[e.x,e.y];e.x=bestP[0];e.y=bestP[1];if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'hostile',from,bestP,e.sz||1)}return true}return false}
 // The arena-only host is opt-in while the rest of the personal-cast host
 // is not qualified. This marker is not a spell grant or coverage attestation.
@@ -121,6 +121,77 @@ function spellcraftEnemyWrite(e,k,kind,amount,options={}){
 const spellcraftCombatEngines=()=>globalThis.ValcrestSpellcraftCombat;
 // Family 15, 002. Native, owner-only bindings; object identity is never a copy of the object.
 const spellcraftWardRows=()=>Array.isArray(S?.spellcraft?.wardRunes)?S.spellcraft.wardRunes:[];
+// 015/016: native structure adapter. Only existing, positive-HP objects, not a second structure store.
+// Material groups follow the approved original tiers; no invented material or rank V unlock.
+const SPELLCRAFT_STRUCTURE_MATERIALS=Object.freeze({
+ wood:{rank:1},straw:{rank:1},cloth:{rank:1,profession:'Schneider'},
+ glass:{rank:1,profession:'Juwelier'},stone:{rank:2},crystal:{rank:2,profession:'Juwelier'},
+ metal:{rank:3,profession:'Schmied'},hextech:{rank:5,profession:'Hextech-Feinmechaniker'}
+});
+function spellcraftStructurePath(c,o){
+ const a=c.g.combat2,[hx,hy]=c.g.h;
+ const occupied=(x,y)=>!!gUnitAt(x,y)||spellcraftConstructAt(c,x,y);
+ const protectedCell=(x,y)=>a.tiles.some(t=>t.x===x&&t.y===y&&(t.protected||t.quest||t.artifact));
+ const nullCell=(x,y)=>spellcraftSignalNull(c,{x,y});
+ const forbidden=(x,y)=>!inG(x,y)||occupied(x,y)||protectedCell(x,y)||nullCell(x,y);
+ const blocked=(x,y)=>forbidden(x,y)||['deckung','fass'].includes(gTer(x,y))||
+  a.tiles.some(t=>t.x===x&&t.y===y&&(t.blocksSight||t.blocksMove))||
+  a.objects.some(v=>v.x===x&&v.y===y&&spellcraftWardIntact(v)&&(Number.isFinite(v.hp)&&v.hp>0||v.protected||v.quest||v.artifact));
+ if(forbidden(o.x,o.y)||nullCell(hx,hy))return false;
+ // Original engine's conservative ray including both adjacent cells on a diagonal step.
+ let x=hx,y=hy,dx=Math.abs(o.x-x),dy=-Math.abs(o.y-y),sx=Math.sign(o.x-x),sy=Math.sign(o.y-y),err=dx+dy;
+ if(x===o.x&&y===o.y)return false;
+ while(x!==o.x||y!==o.y){
+  const ox=x,oy=y,q=2*err;if(q>=dy){err+=dy;x+=sx;}if(q<=dx){err+=dx;y+=sy;}
+  if(x!==ox&&y!==oy&&(blocked(x,oy)||blocked(ox,y)))return false;
+  if(x===o.x&&y===o.y)break;
+  if(blocked(x,y))return false;
+ }
+ const line=gCombat2Line(c.g.h,[o.x,o.y],'spell');
+ return !!line&&!line.blocked&&!line.concealment;
+}
+function spellcraftStructureTargets(e,c=C()){
+ const E=globalThis.ValcrestEnvironment,P=globalThis.ValcrestEnvironmentPersistence,a=c?.g?.combat2,q=spellcraftCombatEngines()?.structure?.cores[e?.effectId]?.rules[e?.rank-1];
+ if(!c||!q||!E||!P||!a||!a.tiles?.length||a.persistenceConflict||U.sim||c.duel||c.rc11Vision||c.scNull||c.spellcraftForm||H().hp<=0)return [];
+ // No direct writes into an experimental arena provenance transaction.
+ if(spellcraftArenaInstalled()&&(c.spellcraftArena!==undefined||c.spellcraftArenaGuards!==undefined))return [];
+ const place=gCombatPlace();
+ if(place&&P.protectedSite(place)||a.locationId&&(!place||a.locationId!==place.id||!Number.isInteger(a.seed)))return [];
+ return a.objects.filter(o=>{
+  const spec=E.objects[o.objectId],mat=SPELLCRAFT_STRUCTURE_MATERIALS[spec?.material];
+  if(!spellcraftWardLive(o)||o.artifact||!Number.isSafeInteger(spec?.hp)||!Number.isSafeInteger(o.hp)||o.hp<=0||o.hp>spec.hp||!mat||mat.rank>e.rank)return false;
+  if(e.effectId==='016'&&(o.missingMatter||o.hp>=spec.hp))return false;
+  if(a.objects.filter(v=>v.x===o.x&&v.y===o.y&&spellcraftWardIntact(v)&&Number.isFinite(v.hp)&&v.hp>0).length!==1)return false;
+  return cheb(...c.g.h,o.x,o.y)<=q.range&&spellcraftStructurePath(c,o);
+ });
+}
+function spellcraftStructureCast(e,cost,choice){
+ const c=C(),E=globalThis.ValcrestEnvironment,P=globalThis.ValcrestEnvironmentPersistence,q=spellcraftCombatEngines()?.structure?.cores[e.effectId]?.rules[e.rank-1];
+ const o=typeof choice==='string'&&spellcraftStructureTargets(e,c).find(v=>v.instanceId===choice);
+ if(!q||!o){clog(e.name+': Kein erreichbares, zulässiges Strukturobjekt.');return false}
+ if(H().mana<cost){clog('Nicht genug Mana.');return false}
+ const spec=E.objects[o.objectId],before=o.hp,repair=e.effectId==='016',mat=SPELLCRAFT_STRUCTURE_MATERIALS[spec.material];
+ // Native professions are levelled; five ranks of the matching profession at most.
+ const bonus=repair&&mat.profession?Math.min(25,Math.max(0,Math.floor(profLv(mat.profession)))*5):0;
+ const rolled=dice(q.dice,q.sides);
+ if(!payCost({mana:cost,hpCost:0},null))return false;
+ spellcraftVeilBreak();
+ if(repair){
+  o.hp=Math.min(spec.hp,before+Math.floor(rolled*(100+bonus)/100));
+  if(o.state==='damaged'&&o.hp===spec.hp)o.state='intact';
+  clog(e.name+': '+spec.name+' erhält '+(o.hp-before)+' Strukturpunkte zurück ('+o.hp+'/'+spec.hp+').');
+ }else{
+  o.hp=Math.max(0,before-rolled*q.multiplier);
+  if(!o.hp){o.state='destroyed';o.salvageForbidden=true;}
+  else if(o.state==='intact')o.state='damaged';
+  clog(e.name+': '+spec.name+' verliert '+(before-o.hp)+' Strukturpunkte'+(o.hp?'.':' und zerfällt.'));
+ }
+ c.g.combat2.terrain=E.terrain(c.g.combat2.objects);c.g.t=c.g.combat2.terrain;
+ spellcraftWardReconcile(c);
+ // The existing environment persistence owns the authoritative location snapshots.
+ if(c.g.combat2.locationId)S.combatEnvironment=P.store(S.combatEnvironment,c.g.combat2,gCombat2WorldMinute());
+ return true;
+}
 const spellcraftWardIntact=o=>!!o&&o.hp!==0&&!['ash','destroyed','broken'].includes(o.state)&&Object.hasOwn(globalThis.ValcrestEnvironment?.objects??{},o.objectId);
 const spellcraftWardLive=o=>spellcraftWardIntact(o)&&!o.scenery&&!o.protected&&!o.quest&&o.hidden!==true&&o.discovered!==false;
 function spellcraftWardScope(c,create=false){
@@ -337,7 +408,9 @@ function spellcraftPersonalFamilyOk(e,E){if(!e||!E||!Number.isSafeInteger(e.rank
  if(e.family==='insight')return e.rank<=4&&SPELLCRAFT_INSIGHT_COMBAT.includes(E.insight?.fusions?.[e.effectId]?.effect);
  if(e.family==='sensor')return e.rank<=5&&e.effectId==='ERK-02'&&!!E.insight;
  if(e.family==='command')return e.rank<=5&&e.effectId===E.imperative?.core;
+ if(e.family==='acoustic')return e.rank<=4&&e.effectId===E.acoustic?.core&&e.experimental===false&&e.source==='lesson';
  if(e.family==='signalFusion')return e.rank<=4&&Object.hasOwn(E.signal?.profiles??{},e.effectId);
+ if(e.family==='structure')return e.rank<=4&&Object.hasOwn(E.structure?.cores??{},e.effectId)&&e.experimental===false&&['lesson','shop'].includes(e.source);
  if(e.family==='ward')return e.rank<=4&&e.effectId===E.ward?.core&&e.experimental===false&&['lesson','shop'].includes(e.source);
  if(e.family==='double')return e.rank<=5&&e.effectId==='001'&&!!E.illusion;
  if(e.family==='stasis')return e.rank<=4&&e.effectId===E.stasis?.fusion;
@@ -367,7 +440,9 @@ function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.fam
  case 'transformationFusion':return {shadow:'Tiergestalt mit Tarnung',armor:'Tiergestalt mit Panzer',wind:'fliegende Tiergestalt',wild:'Tiergestalt mit Regeneration'}[E.transformation.fusions[e.effectId]]??'Tiergestalt';
  case 'insight':return 'Erkenntnis';
  case 'command':return 'Befehl an einen Gegner';
+ case 'acoustic':return 'Schallweben: hörbares Signal ohne Schaden oder Zwang';
  case 'signalFusion':return E.signal.profiles[e.effectId]?.kind==='network'?'Peilnetz: unsicherer Bereich einer bekannten Signatur':'Frühwarnsystem: magischer Eintritt';
+ case 'structure':return e.effectId==='015'?'Desintegration: zerstört leblose Strukturen':'Rekonstruktion: repariert beschädigte Strukturen';
  case 'ward':return 'Wächterrune: Alarm am gebundenen Objekt';
  case 'double':return 'Doppelgänger oder Schleier';
  case 'stasis':return 'Zeitstasis: ein Gegner setzt aus';
@@ -387,22 +462,39 @@ function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.fam
  case 'tracking':return 'Ortung bekannter Ziele';
  }return ''}
 function spellcraftPersonalSpells(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();return x&&E?Object.entries(x).filter(([,e])=>spellcraftPersonalFamilyOk(e,E)):[]}
-function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='impulse'?E.impulse.mana:e.family==='ward'?E.ward.mana:e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'||e.family==='analysis'||e.family==='tracking'?E.insight.cores[e.effectId].mana:e.family==='command'?E.imperative.coreMana:e.family==='double'||e.family==='scene'?E.illusion.cores[e.effectId].mana:e.family==='nullzone'?E.control.ranks[e.rank-1].mana:e.family==='infection'?E.infection.mana:e.family==='construct'?E.constructs.cores[e.effectId].mana:e.family==='summon'?E.summon.mana:E.quotes[e.effectId][e.rank-1]}
+function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='structure'?E.structure.cores[e.effectId].mana:e.family==='acoustic'?E.acoustic.mana:e.family==='impulse'?E.impulse.mana:e.family==='ward'?E.ward.mana:e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'||e.family==='analysis'||e.family==='tracking'?E.insight.cores[e.effectId].mana:e.family==='command'?E.imperative.coreMana:e.family==='double'||e.family==='scene'?E.illusion.cores[e.effectId].mana:e.family==='nullzone'?E.control.ranks[e.rank-1].mana:e.family==='infection'?E.infection.mana:e.family==='construct'?E.constructs.cores[e.effectId].mana:e.family==='summon'?E.summon.mana:E.quotes[e.effectId][e.rank-1]}
 // Decision 65: learned or bought Spellcraft cores rise like native cores.
 // Each successful cast of the core gives one core XP (hero.coreXp, the native
 // store read by coreXP/coreLv/coreRank); the rank is the native mastery
 // 0-IV, at least I (native-mastery-min-1). Rank V stays out for now.
-const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation','analysis','sensor','tracking','command','double','scene','nullzone','infection','construct','summon','impulse','ward'];
+const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation','analysis','sensor','tracking','command','double','scene','nullzone','infection','construct','summon','impulse','ward','structure','acoustic'];
 function spellcraftPersonalRank(e){return SPELLCRAFT_CORE_FAMILIES.includes(e?.family)?Math.max(1,e.rank,coreRank(e.effectId)):e.rank}
 function spellcraftCoreUse(e){if(!SPELLCRAFT_CORE_FAMILIES.includes(e?.family))return;const h=H(),a=coreRank(e.effectId);h.coreXp??={};h.coreXp[e.effectId]=(h.coreXp[e.effectId]||0)+1;const b=coreRank(e.effectId);
  if(b>a){const t=`${e.name}: Meisterschaft „${SPM[b][1]}“ (Rang ${['I','I','II','III','IV'][b]})`;if(S.combat)clog('✦ '+t);toast(t)}}
 function spellcraftPersonalCast(discoveryId,choice){const row=spellcraftPersonalSpells().find(([k])=>k===discoveryId);if(!C()||!row)return false;
- if(!(row[1].family==='double'&&choice==='veil'))spellcraftVeilBreak();
+ if(row[1].family!=='structure'&&!(row[1].family==='double'&&choice==='veil'))spellcraftVeilBreak();
  if(C().spellcraftForm){clog('In Tiergestalt kannst du nicht zaubern.');return false}
  if(C().scNull){clog('Solange deine Nullzone besteht, kannst du nicht zaubern.');return false}
  const done=spellcraftPersonalCastRun(discoveryId,{...row[1],rank:spellcraftPersonalRank(row[1])},choice);if(done){spellcraftCoreUse(row[1]);if(row[1].family!=='signalFusion'&&typeof spellcraftSignalPulse==='function')spellcraftSignalPulse(C(),'hero',C()?.g?.h)}return done}
+// Actual native arena event. Sound itself does not damage, reveal targets, or impose a status.
+function spellcraftSoundAnchor(c,x,y,rank){return !!c?.g&&Number.isInteger(x)&&Number.isInteger(y)&&inG(x,y)&&cheb(...c.g.h,x,y)<=spellcraftCombatEngines().acoustic.geometry.coreRange(rank)}
+function spellcraftSoundMedium(c){return c?.g?.medium!==false} // Current Valcrest arenas have air/water; only explicit host absence suppresses sound.
+function spellcraftSoundPropagation(c,a,b,strength=100){return spellcraftCombatEngines().acoustic.geometry.propagate(a,b,{medium:spellcraftSoundMedium(c),strength,blocked:p=>['deckung','fass'].includes(gTer(p.x,p.y))||c.g.combat2?.tiles?.some(t=>t.x===p.x&&t.y===p.y&&t.blocked===true)===true});}
+// Native enemy profiles carry the explicit capability. The legacy type classifier handles old saves without inferring from elements.
+function spellcraftEnemyConstruct(e){return e.construct===true||e.konstrukt===true||GTYPES.find(([k])=>k==='typ_konstrukt')?.[1].test(String(e.name||''))===true}
+function spellcraftEnemyHears(e){if(typeof e.hearing==='boolean')return e.hearing;return !(e.undead||e.untot||UNDEAD_RE.test(String(e.name||''))||spellcraftEnemyConstruct(e));}
+function spellcraftSoundCast(id,e,cost,choice){const c=C(),m=typeof choice==='string'&&/^(\d+):(\d+)$/.exec(choice),x=m?Number(m[1]):-1,y=m?Number(m[2]):-1;
+ if(!spellcraftSoundAnchor(c,x,y,e.rank)||!spellcraftSoundMedium(c)){clog('Kein gültiger Schallpunkt oder kein Schallmedium.');return false}
+ if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
+ const origin={x:c.g.h[0],y:c.g.h[1]},at={x,y},p=spellcraftSoundPropagation(c,origin,at);
+ if(p.strength>0){for(const t of c.en){if(t.hp<=0||!spellcraftEnemyHears(t)||!Number.isInteger(t.x)||!Number.isInteger(t.y))continue;const received=Math.max(...eCells(t).map(([x,y])=>spellcraftSoundPropagation(c,at,{x,y},p.strength).strength));if(received>0)t.scHearing={kind:'sound',x,y,strength:received,round:c.round};}}
+ clog(p.strength>0?e.name+': Ein Schallsignal ertönt auf Feld '+(x+1)+'/'+(y+1)+'.':e.name+': Die Schallausbreitung wird blockiert.');
+ gCombat2ActionHighlight(c,{kind:'spell',name:e.name,element:'arkan',target:p.strength>0?'Schallpunkt '+(x+1)+'/'+(y+1):'Schallausbreitung blockiert',result:'sound'});
+ return true}
 function spellcraftPersonalCastRun(discoveryId,e,choice){const c=C(),E=spellcraftCombatEngines(),cost=spellcraftPersonalCost(e);
+ if(e.family==='acoustic')return spellcraftSoundCast(discoveryId,e,cost,choice);
  if(e.family==='signalFusion')return spellcraftSignalCast(discoveryId,e,cost,choice);
+ if(e.family==='structure')return spellcraftStructureCast(e,cost,choice);
  if(e.family==='ward')return spellcraftWardCast(discoveryId,e,cost,choice);
  if(e.family==='vitality'||e.family==='vitalityFusion')return spellcraftVitalityCast(discoveryId,e,cost);
  if(e.family==='transformation'||e.family==='transformationFusion')return spellcraftFormCast(discoveryId,e,cost,choice);
@@ -497,7 +589,7 @@ function spellcraftFormAttack(){const c=C(),h=H(),t=target(),p=spellcraftFormPro
  if(n===20||(n!==1&&tot>=t.ac)){const before=t.hp;hitEnemy(t,dice(p.dice*(n===20?2:1),p.sides),'phys',{src:nm+(n===20?' (kritisch)':'')});clog(`${nm} trifft ${t.name}${n===20?' kritisch':''}: ${before-Math.max(0,t.hp)} Schaden.${t.hp<=0?' '+t.name+' fällt!':''}`);spellcraftLightContact(t)}
  else clog(`${nm}: Angriff verfehlt (${tot} gegen RK ${t.ac}).`);return true}
 // Actions an animal form cannot take (transformation_engine.policy).
-const SPELLCRAFT_FORM_BLOCKED=new Set(['cmdPick','atk','fist','wmT','castPick','castNow','castCharge','charge','unleash','rc11PrismCast','chainCast','personalCast','personalPick','formPick','useC','rc11Discharge','rc11Artifact','rc11ChronometricUse','gbarrel','parley','rc39Pause','ability']);
+const SPELLCRAFT_FORM_BLOCKED=new Set(['cmdPick','atk','fist','wmT','castPick','castNow','castCharge','charge','unleash','rc11PrismCast','chainCast','soundPick','personalCast','personalPick','formPick','useC','rc11Discharge','rc11Artifact','rc11ChronometricUse','gbarrel','parley','rc39Pause','ability']);
 // Decision 66 (author): pure stances stay usable in animal form.
 const SPELLCRAFT_FORM_STANCES=new Set(['schildwall','kampfrausch','baerengeist','banner','riposte']);
 const spellcraftFormStance=()=>{const sn=typeof subName==='function'?subName():null;return !!sn&&SPELLCRAFT_FORM_STANCES.has(SUBAB[sn]?.[2])};
@@ -928,16 +1020,13 @@ function spellcraftSummonCondTurn(c){const k=c.scSummon,u=spellcraftSummonUnit(c
 const SPELLCRAFT_STORY_FAMILIES=['insight','analysis','tracking','transformation','transformationFusion','command','commandFusion','double','scene','bann'];
 const SPELLCRAFT_STORY_GUARD='Enthülle nur, was in der aktuellen Szene bereits angelegt ist (anwesende Personen, Wesen, Gegenstände, Spuren, Schriften). Nie künftige Ereignisse, Pläne, Absichten, Geheimnisse der Handlung oder Wendungen, nie verdeckte Flüche. Ist das Ziel dem Helden unbekannt, gibt die Szene nichts Passendes her oder würde das Ergebnis eine noch nicht enthüllte Wendung verraten, bleibt der Zauber ohne klares Ergebnis; sag das in einem Satz. Erfinde keine Spielwerte, Beute oder Folgen.';
 const SPELLCRAFT_STORY_EFFECTS={spectrum:'zeigt magische Elemente und Auren an einem Ziel direkt vor dem Helden',fatigue:'zeigt Struktur, Abnutzung und Schwachstellen eines Gegenstands, Bauwerks oder Wesens direkt vor dem Helden',vitals:'zeigt Gesundheit und Zustand eines Wesens direkt vor dem Helden',illusion:'zeigt, ob etwas direkt vor dem Helden eine Illusion oder verschleiert ist, und welcher Art',script:'entschlüsselt eine Schrift, Chiffre oder Rune, die der Held vor sich hat',microstructure:'zeigt die Feinstruktur eines Gegenstands vor dem Helden (Material, Bearbeitung, Spuren der Herstellung)',veilTrace:'zeigt Spuren von Verschleierung im Umkreis',life:'zeigt Lebewesen im Umkreis (wie viele, lebend oder untot), nicht wer sie sind',outline:'zeigt Umrisse von Wesen und Dingen im Umkreis, auch hinter Wänden',hextech:'zeigt Hextech-Geräte und Hextech-Energie im Umkreis',rift:'zeigt Sphärenrisse und Übergänge zu anderen Ebenen im Umkreis',knownLife:'ruft das Lebenszeichen einer dem Helden bekannten Person aus der Ferne: ob sie lebt und wie es ihr ungefähr geht, kein Ort',tracking:'zeigt die grobe Richtung zu einem dem Helden bekannten Ort oder einer bekannten Person, keine Entfernung und kein Weg'};
-// The narrative engine already implements all registered insight effects. Keep
-// its eligibility separate from combat selection; Nexus may learn either route.
-function spellcraftStoryInsightEligible(e,E){const op=E?.insight?.fusions?.[e?.effectId];return e?.family==='insight'&&Number.isSafeInteger(e.rank)&&e.rank>=1&&e.rank<=4&&!!op?.limits?.[e.rank-1]&&Object.hasOwn(SPELLCRAFT_STORY_EFFECTS,op.effect)}
 const spellcraftNow=()=>(S?.day??0)*1440+(S?.min??0);
 function spellcraftStoryForm(){const f=S?.spellcraftStoryForm;return f&&spellcraftNow()<f.until?f:null}
 // Decision 69 (author 19:58): combat families are castable narratively outside
 // combat like a native spell (castOutside): cost paid, the DM narrates, no game values.
-const SPELLCRAFT_NARRATIVE_FAMILIES=['elementShield','boost','strengthening','vitality','vitalityFusion','sensor','stasis','nullzone','reaction','infection','construct','constructFusion','summon','summonFusion'];
+const SPELLCRAFT_NARRATIVE_FAMILIES=['elementShield','boost','strengthening','vitality','vitalityFusion','sensor','stasis','nullzone','reaction','infection','construct','constructFusion','summon','summonFusion','acoustic'];
 function spellcraftStorySpells(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();if(!x||!E)return[];const combat=new Set(spellcraftPersonalSpells().filter(([,e])=>SPELLCRAFT_NARRATIVE_FAMILIES.includes(e.family)).map(([k])=>k));
- return Object.entries(x).filter(([k])=>combat.has(k)).concat(Object.entries(x).filter(([,e])=>SPELLCRAFT_STORY_FAMILIES.includes(e?.family)&&(e.family!=='insight'||spellcraftStoryInsightEligible(e,E))&&(e.family!=='transformation'||e.effectId===E.transformation?.core)&&(e.family!=='transformationFusion'||Object.hasOwn(E.transformation?.fusions??{},e.effectId))&&(!['analysis','tracking'].includes(e.family)||Object.hasOwn(E.insight?.cores??{},e.effectId))&&(e.family!=='command'||e.effectId===E.imperative?.core)&&(e.family!=='commandFusion'||Object.hasOwn(E.imperative?.fusions??{},e.effectId))&&(!['double','scene'].includes(e.family)||Object.hasOwn(E.illusion?.cores??{},e.effectId))&&(e.family!=='bann'||e.effectId===E.control?.bann)))}
+ return Object.entries(x).filter(([k])=>combat.has(k)).concat(Object.entries(x).filter(([,e])=>SPELLCRAFT_STORY_FAMILIES.includes(e?.family)&&(e.family!=='insight'||Object.hasOwn(E.insight?.fusions??{},e.effectId))&&(e.family!=='transformation'||e.effectId===E.transformation?.core)&&(e.family!=='transformationFusion'||Object.hasOwn(E.transformation?.fusions??{},e.effectId))&&(!['analysis','tracking'].includes(e.family)||Object.hasOwn(E.insight?.cores??{},e.effectId))&&(e.family!=='command'||e.effectId===E.imperative?.core)&&(e.family!=='commandFusion'||Object.hasOwn(E.imperative?.fusions??{},e.effectId))&&(!['double','scene'].includes(e.family)||Object.hasOwn(E.illusion?.cores??{},e.effectId))&&(e.family!=='bann'||e.effectId===E.control?.bann)))}
 function spellcraftStoryLimit(e){const op=spellcraftCombatEngines().insight.fusions[e.effectId],l=op.limits[e.rank-1];return l.remote?'aus der Ferne, genau eine dem Helden bekannte Person':l.range===1?'genau ein Ziel direkt vor dem Helden':`im näheren Umkreis, höchstens ${l.subjects} Wesen oder Dinge`}
 function spellcraftStoryText(e,how){const E=spellcraftCombatEngines(),effect=e.family==='tracking'?'tracking':E.insight.fusions[e.effectId].effect;
  return `${how||'Ich wirke '+e.name+'.'} [Vom Spiel bestätigt: Der Held wirkt den Spellcraft-Zauber „${e.name}“ (Rang ${['I','II','III','IV','V'][e.rank-1]}). Er ${SPELLCRAFT_STORY_EFFECTS[effect]}${e.family==='tracking'?'':'; Reichweite: '+spellcraftStoryLimit(e)}. Kosten bereits bezahlt: ${spellcraftPersonalCost(e)} Mana. SPOILER-GRENZE (verbindlich): ${SPELLCRAFT_STORY_GUARD}]`}
@@ -956,6 +1045,7 @@ function spellcraftStoryCast(k,how='',choice=null){if(S?.combat||U.busy||!spellc
  if((e.family==='construct'||e.family==='constructFusion')&&spellcraftConstructSpec(e).base==='008'){if(h.mana<cost){toast(`Nicht genug Mana für ${e.name}: braucht ${cost}, du hast ${h.mana}.`);return null}h.mana-=cost;spellcraftCoreUse(x);
   const q=spellcraftCombatEngines().constructs.cores['008'].rules[e.rank-1],sp=spellcraftConstructSpec(e);
   return {kind:'spellcraftStory',say:how||`Ich wirke ${e.name}.`,text:`${how||'Ich wirke '+e.name+'.'} [Vom Spiel bestätigt: Der Held wirkt „${e.name}“ (Rang ${['I','II','III','IV','V'][e.rank-1]}). Ein unsichtbares ätherisches Auge löst sich von ihm, schwebt bis zu ${q.rangeMeters} Meter weit und überträgt etwa ${q.minutes} Minuten lang, was es sieht und hört; es durchdringt keine Wände und keine magischen Schleier${sp.effect==='veiledEye'?', ist selbst durch Magie verborgen':''}. Kosten bereits bezahlt: ${cost} Mana. SPOILER-GRENZE (verbindlich): Beschreibe nur, was an den erreichbaren Orten tatsächlich zu sehen ist. ${SPELLCRAFT_STORY_GUARD}]`}}
+ if(e.family==='acoustic'){if(h.mana<cost)return null;h.mana-=cost;spellcraftCoreUse(x);return {kind:'free',_sbr:{kind:'cast',resource:'mana',cost},say:how||'Ich wirke '+e.name+'.',text:(how||'Ich wirke '+e.name+'.')+' [Vom Spiel bestätigt: Schallweben erzeugt ein Geräusch an einem erreichbaren Punkt, soweit Medium und Hindernisse die Ausbreitung erlauben. Nur tatsächlich hörfähige Wesen nehmen es wahr; ihre Reaktion entscheidet der DM anhand der Szene. Kein Schaden, keine Kontrolle, keine automatische Ablenkung, keine Enthüllung verborgener Personen. Mana bereits bezahlt: '+cost+'.]'}}
  if(SPELLCRAFT_NARRATIVE_FAMILIES.includes(e.family)){if(h.mana<cost){toast(`Nicht genug Mana für ${e.name}: braucht ${cost}, du hast ${h.mana}.`);return null}h.mana-=cost;
   return {kind:'free',_sbr:{kind:'cast',resource:'mana',cost},say:how||`Ich wirke ${e.name}.`,text:`${how||'Ich wirke '+e.name+'.'} [Vom Spiel bestätigt: Der Held wirkt den Spellcraft-Zauber „${e.name}“ (${spellcraftFamilyLabel(e)}, Rang ${['I','II','III','IV','V'][e.rank-1]}). Kosten bereits bezahlt: ${cost} Mana. Außerhalb des Kampfes wirkt er nur erzählerisch; erfinde keine Spielwerte oder dauerhaften Folgen. Ziehe kein weiteres Mana ab.]`}}
  if((e.family==='command'||e.family==='commandFusion')&&!spellcraftCommandList(e,true).includes(choice))return null;
@@ -996,7 +1086,7 @@ function spellcraftStoryFormToCombat(c){const f=spellcraftStoryForm();if(!f||!c)
  c.spellcraftForm={id:'sf-'+f.discoveryId+'-story',discoveryId:f.discoveryId,effectId:f.effectId,effect:f.effect,rank:f.rank,coreLevel:f.coreLevel,form:f.form,remaining:T.rules[f.rank-1].duration,armorPoints:f.effect==='armor'?T.armorBudget[f.rank-1]:0};
  clog(`Du gehst als ${SPELLCRAFT_FORM_NAMES[f.form]} in den Kampf (${c.spellcraftForm.remaining} Runden).`)}
 const SPELLCRAFT_STORY_FORM_BLOCKED=new Set(['castOut','scOut','scOutPick','use','useC']);
-const SPELLCRAFT_NULL_BLOCKED=new Set(['castPick','castNow','castCharge','charge','unleash','rc11PrismCast','chainCast','personalCast','personalPick','formPick','cmdPick','illuPick','bannPick','nullPick','revealPick','reveal']);
+const SPELLCRAFT_NULL_BLOCKED=new Set(['castPick','castNow','castCharge','charge','unleash','rc11PrismCast','chainCast','soundPick','personalCast','personalPick','formPick','cmdPick','illuPick','bannPick','nullPick','revealPick','reveal']);
 const spellcraftFormBlocks=a=>(!!S?.combat?.scNull&&SPELLCRAFT_NULL_BLOCKED.has(a))||(!S?.combat&&!!spellcraftStoryForm()&&SPELLCRAFT_STORY_FORM_BLOCKED.has(a))||!!spellcraftForm()&&SPELLCRAFT_FORM_BLOCKED.has(a)&&!(a==='ability'&&spellcraftFormStance());
 // fusion_rules.absorb: Titanengestalt (STR) absorbs up to its rank, then the
 // Lebensbastion pool; applied before the element shield (damage_engine order).
@@ -1233,7 +1323,7 @@ function bagSync(){if(!S||!S.inv||!S.hero)return;const i=S.inv,h=H(),strB=Math.f
 const UNDEAD_RE=/skelett|untot|ghul|zombie|wiedergänger|mumie/i;const isUndead=e=>!!(e&&e.undead);
 const hexMods=()=>S.inv.items.some(i=>i.placed&&(IT[i.def].tags||[]).includes('Hextech'));
 function mkEnemy(e){const L=clamp(Math.round(num(e.level,H().level)),1,H().level+(e.tier==='boss'?2:1));const tier=['normal','elite','boss'].includes(e.tier)?e.tier:'normal';const mult={normal:1,elite:1.6,boss:2.6}[tier];const hp=Math.round((6+L*3)*mult);
- return{id:uid(),name:String(e.name||'Gegner').slice(0,40),ranged:!!e.fernkampf,darkvision:e.darkvision===true||(e.darkvision!==false&&e.element==='schatten'),tier,el:EL[e.element]?e.element:'phys',L,hp,max:hp,ac:11+Math.floor(L/3)+(tier==='elite'?1:tier==='boss'?2:0),atk:2+Math.floor(L/3)+(tier!=='normal'?1:0),dmg:[1+Math.floor(L/6)+(tier==='boss'?1:0),(tier==='normal'?(L<3?4:6):tier==='boss'&&L<5?6:8)],db:Math.floor(L/3),role:ROLES[e.rolle]?e.rolle:autoRole(e.name,tier),boss:bossKey(e,tier),cond:{},sig:tier!=='normal'?pickSig(EL[e.element]?e.element:'phys',tier):null,phase:1,/*B1*/shield:clamp(Math.round(num(e.schild,0)),0,10+L*3),undead:!!e.untot||UNDEAD_RE.test(String(e.name||'')),desc:String(e.desc||''),veil:e.veil&&VEILN[e.veil.type]?{type:e.veil.type,level:clamp(Math.round(num(e.veil.level,1)),1,5)}:null}}
+ return{id:uid(),name:String(e.name||'Gegner').slice(0,40),ranged:!!e.fernkampf,darkvision:e.darkvision===true||(e.darkvision!==false&&e.element==='schatten'),tier,el:EL[e.element]?e.element:'phys',L,hp,max:hp,ac:11+Math.floor(L/3)+(tier==='elite'?1:tier==='boss'?2:0),atk:2+Math.floor(L/3)+(tier!=='normal'?1:0),dmg:[1+Math.floor(L/6)+(tier==='boss'?1:0),(tier==='normal'?(L<3?4:6):tier==='boss'&&L<5?6:8)],db:Math.floor(L/3),role:ROLES[e.rolle]?e.rolle:autoRole(e.name,tier),boss:bossKey(e,tier),cond:{},sig:tier!=='normal'?pickSig(EL[e.element]?e.element:'phys',tier):null,phase:1,/*B1*/shield:clamp(Math.round(num(e.schild,0)),0,10+L*3),undead:!!e.untot||UNDEAD_RE.test(String(e.name||'')),construct:spellcraftEnemyConstruct(e),hearing:spellcraftEnemyHears(e),desc:String(e.desc||''),veil:e.veil&&VEILN[e.veil.type]?{type:e.veil.type,level:clamp(Math.round(num(e.veil.level,1)),1,5)}:null}}
 function rc11CombatLighting(value){return {dark:value==='dark',spellPenaltyPct:value==='dark'?10:0};}
 function startCombat(list,lighting=null){if(typeof spellcraftVitalitySettle==='function')spellcraftVitalitySettle();list=list.map(x=>{const k=bossKey(x,x.tier);return k?Object.assign({},x,{tier:'boss',element:x.element||BOSSDEF[k].el}):x});S.talk=null;const m=M(),h=H();const c={en:list.slice(0,5).map(mkEnemy),round:1,log:[],target:null,charging:null,queue:[],traps:[],coat:null,castEls:{},first:true,shield:0,hc:{},sw:!S.flags.secondWind,hourglass:hasRelic('stundenglas'),lastEl:null,persist:[],shieldTr:[],range:'nah'};S.combat=c;if(typeof spellcraftStoryFormToCombat==='function')spellcraftStoryFormToCombat(c);delete S.spellcraftStoryVeil;c.rc11C04Start=!!globalThis.VC_RC11?.activeArmor(S.inv.items,'C04')&&Math.random()<.1;c.lighting=rc11CombatLighting(lighting);{const id=m.rc11Flags?.b18Formula;const f=globalThis.VC_RC11?.runeFormulas.find(f=>f.id===id);if(f){if(rc11DiscoverRune(id)){clog('Runenformel entdeckt: '+f.name);}}}c.env=envFor(U.envHint);wardTick();
  for(const e of c.en){if(m.fearStart&&Math.random()<.5)spellcraftEnemyWrite(e,"feared",'set',1);if(m.poisonStart)spellcraftEnemyWrite(e,"poisoned",'set',2);if(e.sig==='seuchenatem')spellcraftHeroStatusWrite('poisoned','set',2)}

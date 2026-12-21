@@ -60,10 +60,10 @@ function spellcraftNexusChronoEligible(id){
  return H().origin==='novize'&&chronoOpen()&&SUBJ.chrono[2].cores.find(k=>!H().cores.includes(k))===id&&SUBJ.chrono[2].cores.includes(id);
 }
 function spellcraftNexusChronoCanComplete(id){return spellcraftNexusChronoEligible(id)&&canLesson();}
-function spellcraftNexusKraftPersonalProfile(id){return id==='006'&&PROF_SPELLCRAFT[id]?.secret===true&&!!spellcraftCoreInfo(id);}
+function spellcraftNexusKraftPersonalProfile(id){return ['006','G-034'].includes(id)&&PROF_SPELLCRAFT[id]?.secret===true&&!!spellcraftCoreInfo(id);}
 function spellcraftNexusKraftEligible(id){
  const next=KRAFTSCHULE[2].cores.find(k=>!H().cores.includes(k));
- if(spellcraftNexusKraftPersonalProfile(id))return kraftOpen()&&!next&&!profKnows(id)&&spellcraftCoreReady(id);
+ if(spellcraftNexusKraftPersonalProfile(id))return kraftOpen()&&(id==='G-034'||!next)&&!profKnows(id)&&spellcraftCoreReady(id);
  return kraftOpen()&&KRAFTSCHULE[2].cores.includes(id)&&next===id&&(id!=='implosion'||H().level>=6);
 }
 function spellcraftNexusKraftCanComplete(id){

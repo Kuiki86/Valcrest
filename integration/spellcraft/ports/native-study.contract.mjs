@@ -182,7 +182,7 @@ for(const profile of qualifiedProfiles)for(const seed of nativeSeeds)test('Nexus
   // Guild and earlier native cores are not handed to the test by the Nexus.
   s.rep.Schattenhand=0;A.equal(ports.game.nexusKraftEligible(target),false);
   s.rep.Schattenhand=40;
-  const sequence=ports.game.KRAFTSCHULE[2].cores,earlier=kraftPersonal?sequence:sequence.slice(0,sequence.indexOf(target));
+  const sequence=ports.game.KRAFTSCHULE[2].cores,earlier=target==='G-034'?[]:kraftPersonal?sequence:sequence.slice(0,sequence.indexOf(target));
   s.hero.cores=s.hero.cores.filter(k=>!sequence.includes(k));
   if(earlier.length)A.equal(ports.game.nexusKraftEligible(target),false);
   s.hero.cores.push(...earlier);
@@ -225,7 +225,7 @@ for(const profile of qualifiedProfiles)for(const seed of nativeSeeds)test('Nexus
   for(const [id,n] of info.requirements){ensureKnown(id);rankXP(id,n);}
   A.equal(ports.game.nexusKraftEligible(target),true);A.equal(ports.game.nexusPersonalEligible(target),false);
   for(const [id,n] of info.requirements){const xp=rankXP(id,n);s.hero.coreXp[id]=xp-1;A.equal(ports.game.nexusKraftEligible(target),false,'required mastery '+id);s.hero.coreXp[id]=xp;}
-  for(const id of ports.game.KRAFTSCHULE[2].cores){const cores=s.hero.cores;s.hero.cores=cores.filter(x=>x!==id);A.equal(ports.game.nexusKraftEligible(target),false,'previous Wispel core '+id);s.hero.cores=cores;}
+  for(const id of target==='G-034'?['kraftstoss']:ports.game.KRAFTSCHULE[2].cores){const cores=s.hero.cores;s.hero.cores=cores.filter(x=>x!==id);A.equal(ports.game.nexusKraftEligible(target),false,'previous Wispel core '+id);s.hero.cores=cores;}
   A.equal(ports.game.nexusKraftEligible(target),true);
  }
  if(personal&&!kraftPersonal){

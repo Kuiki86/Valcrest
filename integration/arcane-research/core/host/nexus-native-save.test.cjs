@@ -86,6 +86,7 @@ test('public Spellcraft native grant: 005 requires actual Verwirrung III, create
  A.throws(()=>draft.nexusLearnPersonalCore('006'),/NEXUS_NATIVE_PERSONAL_REQUIREMENTS/);
  A.equal(Approved.profiles.some(x=>x.id==='005'),true,'owner approved 005 after native qualification');
  A.equal(Approved.profiles.some(x=>x.id==='006'),true,'owner approved 006 for its native secret Wispel route, not public learning');
+ A.throws(()=>draft.nexusLearnPersonalCore('G-034'),/NEXUS_NATIVE_PERSONAL_REQUIREMENTS/);
 });
 test('Kraftwerkwirken native gates: guild, order, minimum level, Wispel night cost/daily and isolated change',()=>{
  const {s,g}=setup(),p=g.spellcraftNativeNexusPorts();
@@ -156,4 +157,20 @@ test('Chronomantie uses guarded existing save transaction for teacher clock and 
  const event={kind:'nexus-chrono-development',actorId:'hero',requestId:'chrono-boundary',minutes:120};
  boundary.commit(e,draft,['spellcraft','hero','flags','spells'],event);A.equal(s.min,840);A.equal(s.flags.lessons,1);A.equal(s.hero.cores.filter(x=>x===id).length,1);A.equal(s.spells.filter(x=>x.core===id).length,1);
  A.throws(()=>boundary.commit(e,draft,['spellcraft','hero','flags','spells'],event),/STALE_NATIVE_SAVE/);await g.flush();const saved=JSON.parse(await g.loadSave(3));A.ok(saved.hero.cores.includes(id));A.equal(saved.flags.lessons,1);A.equal(saved.min,840);
+});
+
+test('Schallweben Nexus: independent Wispel option requires Kraftstoß II, guild, night, daily and exact cost',()=>{
+ const {s,g}=setup({known:['kraftstoss']}),p=g.spellcraftNativeNexusPorts();
+ s.hero.cores=['kraftstoss'];s.hero.coreXp={kraftstoss:30};s.rep.Schattenhand=0;
+ A.equal(p.game.nexusKraftEligible('G-034'),false);
+ s.rep.Schattenhand=40;s.hero.coreXp.kraftstoss=29;A.equal(p.game.nexusKraftEligible('G-034'),false);
+ s.hero.coreXp.kraftstoss=30;A.equal(p.game.nexusKraftEligible('G-034'),true);
+ A.equal(p.game.nexusPersonalEligible('G-034'),false);
+ A.equal(p.game.nexusKraftCanComplete('G-034'),false);
+ s.loc='gosse';s.scene={loc:s.loc,ort:'Hängende Werkstatt'};s.min=1200;s.hero.cu=249;A.equal(p.game.nexusKraftCanComplete('G-034'),false);
+ s.hero.cu=250;s.flags.kraftL=1;A.equal(p.game.nexusKraftCanComplete('G-034'),false);delete s.flags.kraftL;
+ A.equal(p.game.nexusKraftCanComplete('G-034'),true);
+ const before=structuredClone(s),draft=p.openIsolated(before);A.equal(draft.nexusLearnKraftCore('G-034'),true);
+ A.equal(draft.S().hero.cu,0);A.equal(draft.S().flags.kraftL,1);A.equal(draft.S().spellcraft.personal['lesson-G-034'].family,'acoustic');
+ A.deepEqual(s,before);A.throws(()=>draft.nexusLearnKraftCore('G-034'),/NEXUS_NATIVE_KRAFT_REQUIREMENTS/);
 });
