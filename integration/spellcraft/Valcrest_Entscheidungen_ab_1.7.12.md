@@ -1042,3 +1042,9 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - Festgehalten (Hand, Spinnennetz) und verwurzelt/festgefroren: Verwurzeln endet jetzt am Rundenende statt schon zu Beginn des Gegnerzugs; vorher hatte „1 Runde nicht bewegen“ keine Wirkung (Fehler behoben).
 - Alte Spielstände mitten im Kampf werden beim Laden übernommen (Entscheidung 52).
 - Tests: `personal-combat.contract.cjs` (92, davon ein neuer Test für Belegung, Zustände der Hand und Übernahme alter Stände), Browsertest.
+
+## 82 · Ein Kampfsystem, Schritt 2: Spellcraft als Module der Kampfengine (21.12.2026)
+
+- Der Spellcraft-Kampfcode steht nicht mehr verstreut in `data/app/04-kampf.js`, sondern in drei Modulen, die direkt nach der Kampfengine laden: `04a-spellcraft-grundlagen.js` (Host-Grenzen, Familien 1–9, Signale, Strukturen, Schall), `04b-spellcraft-familien.js` (Befehl, Illusion, Stasis, Nullzone, Gegenzauber, Seuche, Konstrukte, Beschwörung, Impuls) und `04c-spellcraft-geschichte.js` (Zauber außerhalb des Kampfes). `04-kampf.js` enthält nur noch die Engine (Raster, Akteure, Verbündete, Treffer, Gegnerzug).
+- Reine Verschiebung: kein Zeichen der Regeln geändert, gleicher globaler Gültigkeitsbereich, gleiche Ladereihenfolge vor 05–09; Seite, Service Worker und Dateiliste stimmen überein (`tests/app-files.cjs`), die Freigabe stempelt alle Dateien.
+- Nächster Schritt: feste Andockpunkte der Engine (Zug beginnt, Angriff, Bewegung, Runde endet) statt einzelner Aufrufe aus der Engine in die Module.
