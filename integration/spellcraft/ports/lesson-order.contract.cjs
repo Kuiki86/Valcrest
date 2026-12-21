@@ -26,7 +26,7 @@ const design=require('./research-index').designSnapshot(),c=require('./catalog')
 require('../../../data/spellcraft-combat-engines.js');
 const teacherSubject={'npc_magistra-ilvane-sorrel':'elementar','npc_magister-corvin-hale':'bann','npc_meisterin-liora-vane':'geist','npc_alt-druide-hesper-moos':'natur','npc_magister-varek-dunmoor':'verboten'};
 function game(){
- const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','PROF_SPELLCRAFT','spellcraftCoreOffers','spellcraftCorePrice','spellcraftBuyCore','canProfLesson','profLessonReward','kraftLesson','kraftSchallLesson','kraftSchallReady','KRAFTSCHULE','profModal','SUBJ','CORES','H','spellcraftCoreReady'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
+ const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','PROF_SPELLCRAFT','spellcraftCoreOffers','spellcraftCoreInfo','spellcraftCorePrice','spellcraftBuyCore','canProfLesson','profLessonReward','kraftLesson','kraftSchallLesson','kraftSchallReady','KRAFTSCHULE','profModal','SUBJ','CORES','H','spellcraftCoreReady'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
  g.newGame({name:'Test',gender:'w',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
  return g;
 }
@@ -63,7 +63,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[...Object.keys(E.structure.cores),E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[...Object.keys(E.structure.cores),E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,'009',E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012','018','005']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -176,6 +176,15 @@ test('002 is learned after Runenwall and remains an official core',()=>{
  const g=game(),h=g.H();h.cores=h.cores.filter(x=>x!=='runenwall');
  g.profLessonReward('runen');A.ok(h.cores.includes('runenwall'));g.profLessonReward('runen');
  const e=g.S().spellcraft.personal['lesson-002'];A.equal(e.effectId,'002');A.equal(e.family,'ward');A.equal(e.experimental,false);
+});
+
+test('decision 86: Arkane Siegelrune 009 follows 002 in Runenmagie once Runenwall reaches II (registry requirement)',()=>{
+ const g=game(),h=g.H();if(!h.cores.includes('runenwall'))h.cores.push('runenwall');g.profLessonReward('runen');
+ A.equal(g.S().spellcraft.personal['lesson-002'].family,'ward');h.coreXp={...(h.coreXp||{}),runenwall:29};
+ A.equal(g.spellcraftCoreReady('009'),false,'Runenwall only I');g.profLessonReward('runen');A.equal(g.S().spellcraft.personal['lesson-009'],undefined);
+ h.coreXp.runenwall=30;A.equal(g.spellcraftCoreReady('009'),true);g.profLessonReward('runen');
+ const e=g.S().spellcraft.personal['lesson-009'];A.equal(e.family,'seal');A.equal(e.source,'lesson');A.equal(e.experimental,false);
+ A.deepEqual(JSON.parse(JSON.stringify(g.spellcraftCoreInfo('009'))),{mana:sc.inspect('009').mana,requirements:sc.inspect('009').requirements});
 });
 
 test('Schallweben is a separate secret Wispel lesson from Kraftstoß II only',()=>{

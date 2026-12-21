@@ -9,7 +9,7 @@ const A=require('node:assert/strict'),test=require('node:test'),path=require('no
 const root=path.resolve(__dirname,'../../..'),host=require(path.join(root,'tests/helpers/host.cjs'));
 const fusion=ref('fusion_engine'),sc=ref('spellcraft'),transformation=ref('transformation_engine');
 const names=['newGame','H','C','IT','CURSES','buildPrompt','chkBonus','rc11EffectiveStat','castOutside','startCombat','advMin','spellcraftStoryVeil',
- 'spellcraftStoryCast','spellcraftStorySpells','spellcraftStoryFormDM','spellcraftStorySettle','spellcraftFormBlocks','spellcraftPersonalSpells','SPELLCRAFT_STORY_GUARD'];
+ 'spellcraftStoryCast','spellcraftStorySpells','spellcraftStoryFormDM','spellcraftStorySettle','spellcraftFormBlocks','spellcraftPersonalSpells','SPELLCRAFT_STORY_GUARD','spellcraftSeals','spellcraftSealDM'];
 const personal=(effectId,family,rank=1)=>({schemaVersion:1,source:'lesson',experimental:false,effectId,name:'Test '+effectId,family,rank});
 const fusionEntry=(effectId,family,rank=1)=>({schemaVersion:1,experimental:true,effectId,name:'Test '+effectId,family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
 function setup(entries={},xp={}){
@@ -135,4 +135,18 @@ test('decision 85: Rekonstruktion in the story repairs own equipment by the game
  A.equal(g.spellcraftStoryCast('R','','item:arm1')?.kind,'repair','still damaged or already whole is no target unless below 100');
  const n=g.spellcraftStoryCast('R','Ich wirke: das zerbrochene Rad','scene');A.equal(n.kind,'free');A.ok(n.text.includes('fehlende Teile entstehen nicht neu')&&n.text.includes('Ziehe kein weiteres Mana ab'));
  A.equal(g.spellcraftStoryCast('R','','item:nope'),null);h.mana=0;A.equal(g.spellcraftStoryCast('R','','scene'),null);
+});
+test('decision 86: seals in the adventure are kept by the game, told to the DM at their place, lifted for free; Siegelbrecher',()=>{
+ const {g,s,h}=setup({R:personal('009','seal',3),Z:fusionEntry('pair:009:zeitriss','sealFusion',1),W:fusionEntry('pair:002:009','sealFusion',1),B:fusionEntry('pair:004:015','structureFusion',1)});s.loc='gosse';s.scene={...s.scene,ort:'Mein Zimmer'};
+ A.deepEqual(g.spellcraftStorySpells().map(([k])=>k).sort(),['B','R','W','Z']);
+ const m=h.mana,r=g.spellcraftStoryCast('R','',JSON.stringify({name:'die Truhe unterm Bett',grants:'Mira, Diebesgilde'}));A.equal(r.kind,'free');A.equal(h.mana,m-sc.inspect('009').mana);
+ const v=Object.values(g.spellcraftSeals())[0];A.deepEqual(JSON.parse(JSON.stringify(v.grants)),[{kind:'personOrGroup',subject:'Mira'},{kind:'personOrGroup',subject:'Diebesgilde'}]);A.equal(v.target.district,'gosse');
+ A.ok(r.text.includes('nur der Held und Berechtigte')&&r.text.includes('Mira'));A.equal(g.spellcraftStoryCast('R','',JSON.stringify({name:'Die Truhe unterm Bett'})),null,'already sealed');
+ A.equal(g.spellcraftStoryCast('Z','',JSON.stringify({name:'Tür',minutes:2000})),null,'rank I: one day at most');
+ g.spellcraftStoryCast('Z','',JSON.stringify({name:'Tür',minutes:480}));g.spellcraftStoryCast('W','',JSON.stringify({name:'Kiste'}));
+ const dm=g.spellcraftSealDM();A.ok(dm.includes('die Truhe unterm Bett')&&dm.includes('Zeitschloss: niemand außer dem Helden')&&dm.includes('noch etwa 8 Stunden')&&dm.includes('Wächtersiegel'));
+ s.loc='arkanum';A.equal(g.spellcraftSealDM(),'','only at their place');s.loc='gosse';
+ const before=h.mana,lift=g.spellcraftStoryCast('R','',JSON.stringify({remove:v.id}));A.equal(lift.kind,'free');A.equal(h.mana,before,'lifting is free');A.equal(g.spellcraftSeals()[v.id],undefined);
+ const k=Object.values(g.spellcraftSeals()).find(x=>x.effect==='alarm').id,b=g.spellcraftStoryCast('B','','seal:'+k);A.equal(g.spellcraftSeals()[k],undefined);A.equal(h.mana,before-fusion.quote('pair:004:015',50,1,{master:false}));
+ const f=g.spellcraftStoryCast('B','','foreign');A.ok(f.text.includes('Haupthandlung bleiben unberührt'));A.equal(g.spellcraftStoryCast('B','','seal:nope'),null);
 });

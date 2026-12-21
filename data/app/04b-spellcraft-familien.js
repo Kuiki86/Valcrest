@@ -426,3 +426,61 @@ function spellcraftImpulseAdjust(x,y){
  f.center={x,y};f.lastShift=c.round;clog('Ätherischer Impuls: Das Zentrum wandert um ein Feld.');return true
 }
 function spellcraftImpulseTick(c){if(c?.scImpulse&&(--c.scImpulse.remaining<=0||H().hp<=0)){delete c.scImpulse;clog('Das Impulsfeld erlischt.')}}
+
+/* Decision 86 (author 21.12.): Arkane Siegelrune 009 in combat and adventure,
+   seal variants as in the engine (rune_permission, fusion_rules.seal/observeSeal).
+   Engine rules: touch, one seal per object, structure +10 % per rank, grants for
+   persons from rank II and groups from rank III, the owner may always open.
+   Variants: alarm (the owner notices tampering), veil (invisible unless found by
+   magic), timer (nobody but the owner before the set time, up to rank days),
+   banWard (dispelling is harder by the rank), signature (the owner learns who
+   opened it). Self-decided: at most 32 seals; seals on arena objects without a
+   lasting location end with the combat; grants are names the player writes. */
+const SPELLCRAFT_SEAL_FUSIONS=Object.freeze({
+ 'pair:002:009':{effect:'alarm',label:'Wächtersiegel: meldet dir jeden Öffnungsversuch',quotes:[5,5,5,5]},
+ 'pair:009:trugbild':{effect:'veil',label:'Verborgenes Siegel: für andere unsichtbar',quotes:[4,4,4,4]},
+ 'pair:009:zeitriss':{effect:'timer',label:'Zeitschloss: bleibt bis zur gesetzten Zeit zu',quotes:[6,6,6,5]},
+ 'pair:004:009':{effect:'banWard',label:'Bannsiegel: schwer zu bannen',quotes:[9,9,9,9]},
+ 'pair:009:ERK-02':{effect:'signature',label:'Erkennungssiegel: verrät dir, wer es öffnet',quotes:[6,6,6,5]}});
+const SPELLCRAFT_SEAL_MAX=32,SPELLCRAFT_SEAL_CORE_MANA=3;
+const SPELLCRAFT_SEAL_TEXT={alarm:'Wächtersiegel: Wird das Siegel angetastet, spürt der Held es sofort, wo immer er ist.',veil:'Verborgenes Siegel: Für andere unsichtbar, bis jemand es mit Magie aufspürt.',timer:'Zeitschloss',banWard:'Bannsiegel: Bannversuche dagegen sind um den Rang erschwert.',signature:'Erkennungssiegel: Wer es öffnet, ist dem Helden danach bekannt.'};
+const spellcraftSeals=()=>S?.spellcraft?.seals&&typeof S.spellcraft.seals==='object'?S.spellcraft.seals:{};
+const spellcraftSealSite=a=>a?.locationId?'loc:'+a.locationId:'arena:'+(a?.seed??'x');
+function spellcraftSealOf(o,a=S?.combat?.g?.combat2){if(!o||!a)return null;const site=spellcraftSealSite(a);return Object.values(spellcraftSeals()).find(x=>x.target?.kind==='object'&&x.target.site===site&&x.target.instanceId===o.instanceId)??null}
+function spellcraftSealEffect(e){return e?.family==='sealFusion'?SPELLCRAFT_SEAL_FUSIONS[e.effectId]?.effect??null:null}
+function spellcraftSealTargets(e,c=C()){const a=c?.g?.combat2;if(!a||c.scNull&&spellcraftInNullzone('hero')||c.spellcraftForm||H().hp<=0)return [];
+ return a.objects.filter(o=>spellcraftWardLive(o)&&!o.artifact&&Number.isSafeInteger(spellcraftStructureHp(o))&&spellcraftStructureHp(o)>0&&cheb(...c.g.h,o.x,o.y)<=1&&!spellcraftSealOf(o,a)&&!spellcraftSignalNull(c,{x:o.x,y:o.y}))}
+function spellcraftSealNew(e,target,extra={}){const id='seal-'+uid(),now=gCombat2WorldMinute()??0,effect=spellcraftSealEffect(e);
+ S.spellcraft.seals??={};S.spellcraft.seals[id]={id,spell:e.effectId,name:e.name,effect,rank:e.rank,target,at:now,grants:extra.grants??[],...(effect==='timer'?{opensAt:now+extra.lockMinutes}:{})};return S.spellcraft.seals[id]}
+function spellcraftSealGrants(text,rank){if(rank<2||typeof text!=='string')return [];return text.split(',').map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,8).map(subject=>({kind:rank>=3?'personOrGroup':'person',subject}))}
+function spellcraftSealLockOk(e,minutes){return spellcraftSealEffect(e)!=='timer'||Number.isSafeInteger(minutes)&&minutes>=1&&minutes<=1440*e.rank}
+function spellcraftSealCast(discoveryId,e,cost,choice){const c=C(),a=c?.g?.combat2;let x={};try{x=typeof choice==='string'?JSON.parse(choice):{}}catch{x={}}
+ const o=a&&spellcraftSealTargets(e,c).find(v=>v.instanceId===x.objectId);
+ if(!o){clog(e.name+': Berühre ein unversehrtes Objekt neben dir, das noch kein Siegel trägt.');return false}
+ if(Object.keys(spellcraftSeals()).length>=SPELLCRAFT_SEAL_MAX){clog(e.name+': Du hältst bereits '+SPELLCRAFT_SEAL_MAX+' Siegel.');return false}
+ const minutes=x.minutes??60;if(!spellcraftSealLockOk(e,minutes)){clog(e.name+': Ungültige Sperrzeit.');return false}
+ if(!payCost({mana:cost,hpCost:0},null))return false;spellcraftVeilBreak();
+ const spec=globalThis.ValcrestEnvironment.objects[o.objectId];spellcraftSealNew(e,{kind:'object',site:spellcraftSealSite(a),instanceId:o.instanceId,name:spec.name},{lockMinutes:minutes});
+ clog(`${e.name}: ${spec.name} ist versiegelt (Struktur ${spellcraftStructureMax(o)}).`);return true}
+// Story seals: a thing in the current scene, named by the player.
+function spellcraftSealStoryCast(e,cost,choice){const h=H();let x={};try{x=typeof choice==='string'?JSON.parse(choice):{}}catch{return null}
+ if(x.remove){const sl=spellcraftSeals()[x.remove];if(!sl)return null;delete S.spellcraft.seals[x.remove];return {kind:'free',say:`Ich hebe mein Siegel auf ${sl.target.name} auf.`,text:`Ich hebe mein Siegel auf ${sl.target.name} auf. [Vom Spiel bestätigt: Der Held löst sein eigenes Siegel auf „${sl.target.name}“. Kein Mana. Erfinde keine weiteren Folgen.]`}}
+ const name=typeof x.name==='string'?x.name.trim().slice(0,60):'';if(!name||!spellcraftSealLockOk(e,x.minutes??60)||h.mana<cost)return null;
+ if(Object.keys(spellcraftSeals()).length>=SPELLCRAFT_SEAL_MAX){toast('Du hältst bereits '+SPELLCRAFT_SEAL_MAX+' Siegel.');return null}
+ if(Object.values(spellcraftSeals()).some(v=>v.target.kind==='story'&&v.target.district===S.loc&&v.target.name.toLowerCase()===name.toLowerCase())){toast('Darauf liegt schon dein Siegel.');return null}
+ h.mana-=cost;const sl=spellcraftSealNew(e,{kind:'story',district:S.loc,scene:String(S.scene?.ort??'').slice(0,80),name},{grants:spellcraftSealGrants(x.grants,e.rank),lockMinutes:x.minutes??60});
+ return {kind:'free',_sbr:{kind:'cast',resource:'mana',cost},say:`Ich versiegele ${name}.`,text:`Ich versiegele ${name}. [Vom Spiel bestätigt: Der Held legt „${e.name}“ (Rang ${['I','II','III','IV','V'][e.rank-1]}) durch Berührung auf „${name}“. Kosten bereits bezahlt: ${cost} Mana. ${spellcraftSealRule(sl)} Gilt nur für einen Gegenstand, den der Held hier wirklich berühren kann (Tür, Truhe, Kiste, Buch, Behälter); sonst misslingt das Wirken ohne Folgen. Ziehe kein weiteres Mana ab.]`}}
+function spellcraftSealRule(sl){const now=gCombat2WorldMinute()??0,who=sl.grants.length?' Berechtigt: '+sl.grants.map(g=>g.subject).join(', ')+'.':'';
+ const timer=sl.effect==='timer'?(sl.opensAt>now?` Zeitschloss: niemand außer dem Helden öffnet es vor Ablauf (noch etwa ${Math.ceil((sl.opensAt-now)/60)} Stunden).`:' Das Zeitschloss ist abgelaufen.'):'';
+ return `VERBINDLICH: Das Siegel hält das Objekt geschlossen; nur der Held${sl.grants.length?' und Berechtigte':''} öffnen es, andere scheitern ohne Gewalt oder Bannmagie.${who}${timer}${sl.effect&&sl.effect!=='timer'?' '+SPELLCRAFT_SEAL_TEXT[sl.effect]:''}`}
+function spellcraftSealDM(){const here=Object.values(spellcraftSeals()).filter(v=>v.target.kind==='story'&&v.target.district===S.loc);if(!here.length)return '';
+ return '\nSIEGEL DES HELDEN AN DIESEM ORT (vom Spiel verwaltet; nur anwenden, wenn die Szene den Gegenstand betrifft): '+here.map(v=>`„${v.target.name}“${v.target.scene?' ('+v.target.scene+')':''} – ${spellcraftSealRule(v)}`).join(' | ');}
+function spellcraftSealCombatStart(){for(const [k,v] of Object.entries(spellcraftSeals()))if(v.target.kind==='object'&&v.target.site.startsWith('arena:'))delete S.spellcraft.seals[k]}
+// Zerfallsrune: the bound damage hits at the end of the round (next round start).
+function spellcraftDecayTick(c){const a=c?.g?.combat2,E=globalThis.ValcrestEnvironment,P=globalThis.ValcrestEnvironmentPersistence;if(!a||!E)return;let changed=false;
+ for(const o of a.objects){const r=o.decayRune;if(!r)continue;delete o.decayRune;const hp=spellcraftStructureHp(o);
+  if(!spellcraftWardLive(o)||!Number.isSafeInteger(hp)||hp<=0||spellcraftSignalNull(c,{x:o.x,y:o.y}))continue;
+  const amount=Math.max(0,r.amount-(o.preservation?.points||0));o.hp=Math.max(0,hp-amount);changed=true;
+  if(!o.hp){o.state='destroyed';o.salvageForbidden=true;const sl=spellcraftSealOf(o,a);if(sl)delete S.spellcraft.seals[sl.id]}else if(o.state==='intact')o.state='damaged';
+  clog(`Die Zerfallsrune entlädt sich: ${E.objects[o.objectId].name} verliert ${hp-o.hp} Strukturpunkte${o.hp?'.':' und zerfällt.'}`)}
+ if(changed){a.terrain=E.terrain(a.objects);c.g.t=a.terrain;spellcraftWardReconcile(c);if(a.locationId&&P)S.combatEnvironment=P.store(S.combatEnvironment,a,gCombat2WorldMinute())}}

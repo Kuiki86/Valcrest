@@ -1087,3 +1087,39 @@ Selbst festgelegt (bitte prüfen):
 Zurückgestellt (brauchen andere Familien oder Regelfragen): Siegelbrecher und Zerfallsrune (Runen/Siegel 009), Resonanzbruch, die Formen Erosionsfeld und Rekonstruktionsfeld, die Materialfusionen von 016 (Schweißung, Kristall, Organisch, Feinmechanik, Runen, Galvanisch, Hextech).
 
 Tests: `personal-combat.contract.cjs` (+6), `story-spells.contract.cjs` (+1), `tests/spellbook-ui.cjs` (neue Familien in den Zauberbuchzeilen). Neue Fusionspreise sind als Referenzwerte aufgezeichnet.
+
+## 86 · Arkane Siegelrune, Siegelvarianten, Siegelbrecher, Zerfallsrune (21.12.2026, Autor: „Kampf + Abenteuer“, „Wie die Engine“, „Ja, wie Vorschlag“)
+
+Vom Autor festgelegt:
+- Die Arkane Siegelrune (009) wirkt im Kampf und im Abenteuer. Sie wird im Runenmagie-Unterricht nach der Wächterrune gelehrt, sobald Runenwall Rang II erreicht (Registervoraussetzung); Mana 3.
+- Die Siegelvarianten wirken wie in der Engine (`rune_permission`, `fusion_rules.seal`/`observeSeal`):
+  - Wächtersiegel: Alarm beim Antasten.
+  - Verborgenes Siegel: unsichtbar, bis Magie es aufspürt.
+  - Zeitschloss: bis zur gesetzten Zeit öffnet nur der Held; höchstens Rang Tage.
+  - Bannsiegel: Bannen ist um den Rang erschwert.
+  - Erkennungssiegel: der Held erfährt, wer es geöffnet hat.
+  - Mana laut Fusionspreis: 5, 4, 6, 9 und 6 (Rang IV beim Zeit- und Erkennungssiegel 5).
+- Siegelbrecher zerstört nur Zaubersiegel, nie Siegel der Haupthandlung. Die Zerfallsrune legt den Desintegrationsschaden auf ein Objekt; er löst am Ende der Runde aus.
+
+Aus der Engine übernommen:
+- Berührung, ein Siegel je Objekt, nicht in einer Nullzone.
+- Struktur +10 % je Rang.
+- Berechtigte: Personen ab Rang II, Gruppen ab Rang III. Der Eigentümer öffnet immer und hebt sein Siegel kostenlos auf.
+- Siegelbrecher (14 Mana) und Zerfallsrune (11 Mana, Rang IV 10) mit den Würfeln von 015 und dem Materialrang.
+
+Umsetzung:
+- Im Kampf versiegelt der Held ein Objekt neben sich.
+- Im Abenteuer nennt der Spieler den Gegenstand (Tür, Truhe …) und die Berechtigten. Das Spiel speichert das Siegel am Ort und gibt es dem Spielleiter dort als verbindliche Regel mit; der Spielleiter erzählt Alarm, Öffner und Unsichtbarkeit.
+- Den Ablauf des Zeitschlosses rechnet das Spiel.
+- Siegelbrecher im Abenteuer: eigenes Siegel (das Spiel entfernt es) oder ein fremdes gewöhnliches Zaubersiegel bis Stärke Rang+1, das der Spielleiter erzählt.
+
+Selbst festgelegt (bitte prüfen):
+- Höchstens 32 Siegel gleichzeitig.
+- Siegel auf Objekten einer Arena ohne festen Ort enden mit dem nächsten Kampf; an festen Orten bleiben sie gespeichert. Zusatzstruktur über dem Grundwert geht beim Verlassen des Ortes verloren, das Siegel selbst bleibt.
+- Berechtigte sind Namen, die der Spieler einträgt (bis 8); ab Rang III darf ein Name auch eine Gruppe sein.
+- Die Siegelrune gibt im Abenteuer Kern-XP (echte gespeicherte Wirkung).
+- Sperrzeiten zur Auswahl: 1 und 8 Stunden, 1 bis 4 Tage (bis Rang Tage).
+
+Zurückgestellt (andere Familien): Totenweihe und Totenbann (Leichen), Sphärenanker (Raum 011), Runenrekonstruktion (Materialfusionen 016), Ätherischer Peilsender (Signale).
+
+Tests: `personal-combat.contract.cjs` (+3), `story-spells.contract.cjs` (+1), `lesson-order.contract.cjs` (+1), `tests/spellbook-ui.cjs`.

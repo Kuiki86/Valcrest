@@ -171,6 +171,9 @@
    "quote#source": "function quote(id,harmony,rank,options){\n const p=catalog.get(id);\n if(!p?.form)return sc.quoteFusion(id,harmony,rank,options);\n if(!Number.isInteger(rank)||rank<1||rank>5)throw Error('INVALID_RANK');\n return sc.inspect(p.core).mana;\n}"
   },
   "calls": {
+   "quote[\"pair:002:009\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
    "quote[\"pair:002:018\",50,1,{\"master\":false}]": {
     "r": 5
    },
@@ -207,6 +210,15 @@
    "quote[\"pair:002:ERK-03\",50,4,{\"master\":false}]": {
     "r": 6
    },
+   "quote[\"pair:004:009\",50,2,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:004:015\",50,1,{\"master\":false}]": {
+    "r": 14
+   },
+   "quote[\"pair:004:015\",50,2,{\"master\":false}]": {
+    "r": 14
+   },
    "quote[\"pair:004:ERK-02\",50,1,{\"master\":false}]": {
     "r": 11
    },
@@ -231,6 +243,9 @@
    "quote[\"pair:008:ERK-01\",50,4,{\"master\":false}]": {
     "r": 4
    },
+   "quote[\"pair:009:015\",50,2,{\"master\":false}]": {
+    "r": 11
+   },
    "quote[\"pair:009:ERK-01\",50,1,{\"master\":false}]": {
     "r": 5
    },
@@ -242,6 +257,15 @@
    },
    "quote[\"pair:009:ERK-01\",50,4,{\"master\":false}]": {
     "r": 4
+   },
+   "quote[\"pair:009:ERK-02\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:009:trugbild\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:009:zeitriss\",50,2,{\"master\":false}]": {
+    "r": 6
    },
    "quote[\"pair:011:018\",50,1,{\"master\":false}]": {
     "r": 9
@@ -5394,6 +5418,25 @@
      "execution": "not_implemented",
      "modifierPolicy": "pending",
      "fixedForm": null
+    }
+   },
+   "inspect[\"009\"]": {
+    "r": {
+     "id": "009",
+     "name": "Arkane Siegelrune",
+     "mana": 3,
+     "school": "Runenmagie",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "runenwall",
+       2
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": "beruehrung"
     }
    },
    "inspect[\"010\"]": {

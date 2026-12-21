@@ -730,7 +730,7 @@ function dmNarrativeOnlyTurn(a){
  return ['combatEnd','fled','duel','parley','surrender','survived'].includes(a?.kind)
   ||(a?.kind==='wake'&&!!a.combatFinale)
 }
-function buildPrompt(a){const narrativeOnly=dmNarrativeOnlyTurn(a);return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+(narrativeOnly?'':ordDM()),a)+srtDM()+locDM(a)+dmHomeChestContext(a)+dmWorldChestContext(a)+(typeof spellcraftStoryFormDM==='function'?spellcraftStoryFormDM():'')+inputDM(a)+sleepDM(a)+vioDM(a)+geoLocationDM(a)+gCombat2NarrativeDM(a)+(narrativeOnly?'':rc11SceneArtifactDM(a)+rc11ContextDM()+rc11ResonanceDM())}
+function buildPrompt(a){const narrativeOnly=dmNarrativeOnlyTurn(a);return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+(narrativeOnly?'':ordDM()),a)+srtDM()+locDM(a)+dmHomeChestContext(a)+dmWorldChestContext(a)+(typeof spellcraftStoryFormDM==='function'?spellcraftStoryFormDM():'')+(typeof spellcraftSealDM==='function'?spellcraftSealDM():'')+inputDM(a)+sleepDM(a)+vioDM(a)+geoLocationDM(a)+gCombat2NarrativeDM(a)+(narrativeOnly?'':rc11SceneArtifactDM(a)+rc11ContextDM()+rc11ResonanceDM())}
 // Kurze Erinnerung ganz am Ende des Prompts, nach allen Regelblöcken (Community-Erfahrung: wirkt dort am stärksten gegen Handeln für den Spieler).
 var DM_ROLE_END='\nERINNERUNG: Was der Held tut, sagt und entscheidet, bestimmt allein der Spieler. Erzähle nur, was daraus folgt und was andere tun.';
 function buildPrompt0(a){return dmLangBlock(dmTop(buildPromptCore(a)))}

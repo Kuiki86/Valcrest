@@ -7,7 +7,7 @@ const {ref}=require('./combat-reference.cjs');// adopted reference values (decis
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=ref('shield_engine'),fusion=ref('fusion_engine');
-const names=["newGame", "startCombat", "C", "H", "hurtHero", "heroTurnStart", "payCost", "spellcraftPersonalSpells", "spellcraftPersonalCast", "spellcraftPersonalCost", "persistInit", "persistValid", "rc11EffectiveStat", "maxHp", "spellcraftVitalitySettle", "heroCond", "rc11ForcedHeroMove", "rc11MoveBudget", "spellcraftLightContact", "enemyTurn", "inG", "gFree", "attack", "weaponsInBag", "IT", "spellcraftFormOptions", "spellcraftFormAttack", "spellcraftFormBlocks", "gReach", "gk", "coreRank", "spellcraftPersonalRank", "spellcraftSceneAvoid", "spellcraftInNullzone", "spellcraftBannOptions", "rc11EnemySpellBlocked", "roleAct", "chkBonus", "maxMana", "spellcraftReactionExpire", "PATHS", "SUBAB", "subName", "rc11DuelCounter", "spellcraftPersonalKnown", "spellcraftFamilyLabel", "EL", "elMult", "spellcraftCommandList", "hitEnemy", "dHero", "spellcraftConstructAct", "spellcraftHeldTurn", "spellcraftConstructTick", "gMk", "spellcraftTakeDecoy", "gMoveEnemyToward", "spellcraftSummonAct", "spellcraftSummonCommand", "spellcraftSummonTick", "spellcraftSummonOriginal", "spellcraftSummonOptions", "spellcraftShadowAura", "spellcraftGhostDistracts", "spellcraftWardMove", "spellcraftWardRemote", "spellcraftWardRelease", "spellcraftWardReconcile", "spellcraftWardTargets", "spellcraftWardInteract", "gHeroMove", "gCombat2Action", "gCombat2Remember", "spellcraftSignalTick", "spellcraftSignalObserve", "spellcraftSignalPulse", "spellcraftSignalKnown", "spellcraftSignalConcentration", "spellcraftSignalLearnItem", "spellcraftImpulseResolve", "spellcraftImpulseAdjust", "spellcraftImpulseActive", "spellcraftImpulseResists", "spellcraftImpulseTick", "spellcraftImpulseCell", "gPush", "mkEnemy", "spellcraftEnemyHears", "spellcraftSoundPropagation", "spellcraftSoundCast", "spellcraftSoundAnchor", "spellcraftStructureTargets", "spellcraftConstructUnit", "spellcraftSummonUnit", "allyAll", "allyCond", "allyHurt", "allyAttacked", "allyTargetFor", "allyHeldTurn", "alliesAct", "spellcraftDisEnemyTargets", "spellcraftRepairItems", "spellcraftCorrosionTick", "spellcraftHeroCorrosionTick", "spellcraftStructureHp", "spellcraftStructureMax", "combatRun", "spellcraftStorySpells", "spellcraftStoryCast"];
+const names=["newGame", "startCombat", "C", "H", "hurtHero", "heroTurnStart", "payCost", "spellcraftPersonalSpells", "spellcraftPersonalCast", "spellcraftPersonalCost", "persistInit", "persistValid", "rc11EffectiveStat", "maxHp", "spellcraftVitalitySettle", "heroCond", "rc11ForcedHeroMove", "rc11MoveBudget", "spellcraftLightContact", "enemyTurn", "inG", "gFree", "attack", "weaponsInBag", "IT", "spellcraftFormOptions", "spellcraftFormAttack", "spellcraftFormBlocks", "gReach", "gk", "coreRank", "spellcraftPersonalRank", "spellcraftSceneAvoid", "spellcraftInNullzone", "spellcraftBannOptions", "rc11EnemySpellBlocked", "roleAct", "chkBonus", "maxMana", "spellcraftReactionExpire", "PATHS", "SUBAB", "subName", "rc11DuelCounter", "spellcraftPersonalKnown", "spellcraftFamilyLabel", "EL", "elMult", "spellcraftCommandList", "hitEnemy", "dHero", "spellcraftConstructAct", "spellcraftHeldTurn", "spellcraftConstructTick", "gMk", "spellcraftTakeDecoy", "gMoveEnemyToward", "spellcraftSummonAct", "spellcraftSummonCommand", "spellcraftSummonTick", "spellcraftSummonOriginal", "spellcraftSummonOptions", "spellcraftShadowAura", "spellcraftGhostDistracts", "spellcraftWardMove", "spellcraftWardRemote", "spellcraftWardRelease", "spellcraftWardReconcile", "spellcraftWardTargets", "spellcraftWardInteract", "gHeroMove", "gCombat2Action", "gCombat2Remember", "spellcraftSignalTick", "spellcraftSignalObserve", "spellcraftSignalPulse", "spellcraftSignalKnown", "spellcraftSignalConcentration", "spellcraftSignalLearnItem", "spellcraftImpulseResolve", "spellcraftImpulseAdjust", "spellcraftImpulseActive", "spellcraftImpulseResists", "spellcraftImpulseTick", "spellcraftImpulseCell", "gPush", "mkEnemy", "spellcraftEnemyHears", "spellcraftSoundPropagation", "spellcraftSoundCast", "spellcraftSoundAnchor", "spellcraftStructureTargets", "spellcraftConstructUnit", "spellcraftSummonUnit", "allyAll", "allyCond", "allyHurt", "allyAttacked", "allyTargetFor", "allyHeldTurn", "alliesAct", "spellcraftDisEnemyTargets", "spellcraftRepairItems", "spellcraftCorrosionTick", "spellcraftHeroCorrosionTick", "spellcraftStructureHp", "spellcraftStructureMax", "combatRun", "spellcraftStorySpells", "spellcraftStoryCast", "spellcraftSealTargets", "spellcraftSealOf", "spellcraftSeals", "spellcraftDecayTick"];
 const vitality=ref('vitality_engine');
 const strengthening=ref('strengthening_engine'),sc=ref('spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -1015,6 +1015,37 @@ test('Haltbarkeit: slime acid corrodes worn armour 2 % per stage and round; at 0
  c.heroCorr={level:3,remaining:3};g.combatRun('roundStart',c);A.equal(arm.dur,94);
  arm.dur=2;c.heroCorr={level:1,remaining:1};g.combatRun('roundStart',c);A.equal(arm.dur,0);A.equal(c.heroCorr,undefined);
  A.ok(g.spellcraftRepairItems().includes(arm));roll(g,1);A.equal(g.spellcraftPersonalCast('rep','item:'+arm.uid),true);A.ok(arm.dur>0,'repaired in combat');
+});
+
+// Decision 86: Arkane Siegelrune, seal variants, Siegelbrecher, Zerfallsrune.
+function sealSetup(rank=1){const x=fusionStructure(rank),{s}=x;s.spellcraft.personal.seal={schemaVersion:1,source:'lesson',experimental:false,effectId:'009',name:'Arkane Siegelrune',family:'seal',rank};
+ for(const id of ['pair:002:009','pair:009:trugbild','pair:009:zeitriss','pair:004:009','pair:009:ERK-02'])s.spellcraft.personal[id]={...entry(id,rank,'sealFusion')};
+ for(const id of ['pair:004:015','pair:009:015'])s.spellcraft.personal[id]={...entry(id,rank,'structureFusion')};return x}
+test('Siegelrune: touch only, one seal per object, structure +10 % per rank, registry mana and core XP',()=>{
+ const {g,c,hero,object}=sealSetup(2),cast=(k,id,m)=>g.spellcraftPersonalCast(k,JSON.stringify({objectId:id,minutes:m}));
+ A.equal(g.spellcraftPersonalCost(g.S().spellcraft.personal.seal),sc.inspect('009').mana);
+ for(const id of ['pair:002:009','pair:009:trugbild','pair:009:zeitriss','pair:004:009','pair:009:ERK-02','pair:004:015','pair:009:015'])A.equal(g.spellcraftPersonalCost(g.S().spellcraft.personal[id]),fusion.quote(id,50,2,{master:false}),id);
+ A.deepEqual(g.spellcraftSealTargets({rank:2},c).map(o=>o.instanceId).sort(),['crate','hextech','metal','mirror'],'adjacent intact objects only; quest and hidden objects never');
+ const mana=hero.mana;A.equal(cast('seal','wall'),false);A.equal(cast('seal','pillar'),false,'not in touch range');A.equal(hero.mana,mana);
+ A.equal(cast('seal','crate'),true);A.equal(hero.mana,mana-3);A.equal(hero.coreXp['009'],1);A.equal(g.spellcraftStructureMax(object('crate')),9,'8 + 20 %');
+ A.equal(cast('pair:002:009','crate'),false,'one seal per object');
+ A.equal(cast('pair:009:zeitriss','metal',3000),false,'rank II: at most two days');A.equal(cast('pair:009:zeitriss','metal',2880),true);
+ const t=Object.values(g.spellcraftSeals()).find(v=>v.effect==='timer');A.equal(t.opensAt-t.at,2880);
+ c.scNull={center:[1,3],stationary:true,radius:1,remaining:2};A.equal(cast('seal','mirror'),false,'not inside a Nullzone');
+});
+test('Siegelbrecher hits only sealed objects and removes the seal; Zerfallsrune releases its damage at round end',()=>{
+ const {g,c,object}=sealSetup(1);roll(g,1);g.spellcraftPersonalCast('seal',JSON.stringify({objectId:'crate'}));
+ A.equal(g.spellcraftPersonalCast('pair:004:015','mirror'),false,'no seal on the mirror');
+ A.equal(g.spellcraftPersonalCast('pair:004:015','crate'),true);A.equal(Object.keys(g.spellcraftSeals()).length,0);A.equal(object('crate').hp,0);
+ A.equal(g.spellcraftPersonalCast('pair:009:015','metal'),false,'metal needs rank III');A.equal(g.spellcraftPersonalCast('pair:009:015','mirror'),true);
+ A.equal(object('mirror').hp,1,'nothing happens before the end of the round');A.equal(g.spellcraftPersonalCast('pair:009:015','mirror'),false,'one rune per object');
+ g.combatRun('roundStart',c);A.equal(object('mirror').hp,0);A.equal(object('mirror').state,'destroyed');A.equal(object('mirror').decayRune,undefined);
+});
+test('seals on a lasting location stay in the save; seals on a passing arena end with the next combat',()=>{
+ const {g,c,s}=sealSetup(1);c.g.combat2.locationId='ARK-001';g.spellcraftPersonalCast('seal',JSON.stringify({objectId:'crate'}));
+ const v=Object.values(g.spellcraftSeals())[0];A.equal(v.target.site,'loc:ARK-001');A.equal(JSON.parse(JSON.stringify(s)).spellcraft.seals[v.id].rank,1);
+ s.spellcraft.seals.tmp={id:'tmp',spell:'009',rank:1,target:{kind:'object',site:'arena:9',instanceId:'x',name:'Kiste'},grants:[]};g.combatRun('combatStart',c);
+ A.equal(s.spellcraft.seals.tmp,undefined);A.ok(s.spellcraft.seals[v.id]);
 });
 
 // One actor model: summoned creatures and constructs are engine actors (c.allies).
