@@ -165,12 +165,14 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
    ok(draft.hero.cores.filter(k=>k===profile.id).length===1&&draft.hero.cu===x.e.base.hero.cu&&draft.flags.lessons===(x.e.base.flags.lessons||0)+1,'NEXUS_NATIVE_CHRONO_GRANT');
    close(x.n,draft.day,'developed');o.reward={coreId:profile.id};
    commit(x,draft,'chrono-development',['spellcraft','hero','flags','spells'],120);return read(false);
-  }else if(game.nexusKraftEligible?.(profile.id)===true){
-   ok(game.nexusKraftCanComplete?.(profile.id)===true&&int(game.nexusKraftPrice,1),'NEXUS_NATIVE_KRAFT_REQUIREMENTS');
+  }else if(game.nexusKraftProfile?.(profile.id)===true){
+   ok(game.nexusKraftEligible?.(profile.id)===true&&game.nexusKraftCanComplete?.(profile.id)===true&&int(game.nexusKraftPrice,1),'NEXUS_NATIVE_KRAFT_REQUIREMENTS');
    const isolated=openIsolated(x.e.base);
    ok(typeof isolated.nexusLearnKraftCore==='function'&&isolated.nexusLearnKraftCore(profile.id)===true,'NEXUS_NATIVE_KRAFT_GRANT');
    draft=isolated.S();
-   ok(draft.hero.cu===x.e.base.hero.cu-game.nexusKraftPrice&&draft.hero.cores.filter(k=>k===profile.id).length===1&&draft.flags.kraftL===1,'NEXUS_NATIVE_KRAFT_GRANT');
+   const personal=game.nexusKraftPersonalProfile?.(profile.id)===true,records=Object.values(draft.spellcraft?.personal??{}).filter(e=>e.effectId===profile.id);
+   const grant=personal?records.length===1&&records[0].source==='lesson'&&records[0].experimental===false&&records[0].rank===1&&draft.hero.cores.every(k=>k!==profile.id):draft.hero.cores.filter(k=>k===profile.id).length===1;
+   ok(draft.hero.cu===x.e.base.hero.cu-game.nexusKraftPrice&&grant&&draft.flags.kraftL===1,'NEXUS_NATIVE_KRAFT_GRANT');
    // The existing time writer handles midnight and its normal daily resets.
    const finishedDay=draft.day+Math.floor(((draft.min??420)+120)/1440);
    close(x.n,finishedDay,'developed');o.reward={coreId:profile.id};

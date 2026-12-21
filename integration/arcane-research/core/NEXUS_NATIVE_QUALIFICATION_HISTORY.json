@@ -3940,6 +3940,2103 @@
           "qualificationOnly": true
         }
       ]
+    },
+    {
+      "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+      "workflowRun": 50746842745,
+      "job": 156594485442,
+      "workflowConclusion": "success",
+      "scope": "Commit-bound native qualification; 115/115 passed, all 16 PR workflows green; owner-approved promotion is draft-only",
+      "profiles": [
+        {
+          "id": "funke",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "kraftzug",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "implosion",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "005",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "feuerball",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "dampfstoss",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "klingensturm",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "sturmruf",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "funkenkugel",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "hexblitz",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "feuersturm",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "gewitter",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "lavastrom",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "giftnebel",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "steinhaut",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "dornen",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "blutdornen",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "jaegermal",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "008",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "ERK-01",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "ERK-02",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "ERK-03",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "trugbild",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "natur_heilung",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "runenwall",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "verwirrung",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "lebensband",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "zeitriss",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "zeitschleife",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "hast",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "002",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "012",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "018",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "019",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "seelenfrost",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "heiligfeuer",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "leerenblitz",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:G-023:trugbild",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:funke",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:frostsplitter",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:funkenkugel",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:steinhaut",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:klingensturm",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:dornen",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:heiligeslicht",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:002:ERK-02",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:002:ERK-03",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:008:heiligeslicht",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:008:trugbild",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:018:ALT-051",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:010:trugbild",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:steinhaut",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:sturmruf",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:natur_heilung",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:ERK-01",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:018:loafluch",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:018:tiergeist",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:019:steinhaut",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:019:heiligeslicht",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:019:arkanschild",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:heiligeslicht",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:steinhaut",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:008:ERK-01",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:natur_heilung",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:trugbild",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:ERK-02",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-02:trugbild",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-02:natur_heilung",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-02:hexblitz",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-03:natur_heilung",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "heiligeslicht",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "fluchnadel",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "loafluch",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "blutpakt",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "arkanschild",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "segensklinge",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "giftklinge",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "rattenschwarm",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "tiergeist",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "todesgriff",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "leerenblick",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:loafluch",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:blutpakt",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:leerenblick",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "003",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "010",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "G-026",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-023:steinhaut",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-023:sturmruf",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:funke",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:frostsplitter",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:hexblitz",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:steinhaut",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:sturmruf",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:dornen",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:heiligeslicht",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:loafluch",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:todesgriff",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:funke",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:frostsplitter",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:hexblitz",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:dornen",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:heiligeslicht",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:loafluch",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:blutpakt",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:leerenblick",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:001:010",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:002:010",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:zeitriss",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:004:010",
+          "seed": 0,
+          "status": "PASS",
+          "qualificationOnly": true
+        }
+      ]
+    },
+    {
+      "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+      "workflowRun": 50746842745,
+      "job": 156594485572,
+      "workflowConclusion": "success",
+      "scope": "Commit-bound native qualification; 115/115 passed, all 16 PR workflows green; owner-approved promotion is draft-only",
+      "profiles": [
+        {
+          "id": "funke",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "kraftzug",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "implosion",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "005",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "feuerball",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "dampfstoss",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "klingensturm",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "sturmruf",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "funkenkugel",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "hexblitz",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "feuersturm",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "gewitter",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "lavastrom",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "giftnebel",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "steinhaut",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "dornen",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "blutdornen",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "jaegermal",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "008",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "ERK-01",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "ERK-02",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "ERK-03",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "trugbild",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "natur_heilung",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "runenwall",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "verwirrung",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "lebensband",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "zeitriss",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "zeitschleife",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "hast",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "002",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "012",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "018",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "019",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "seelenfrost",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "heiligfeuer",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "leerenblitz",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:G-023:trugbild",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:funke",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:frostsplitter",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:funkenkugel",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:steinhaut",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:klingensturm",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:dornen",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:heiligeslicht",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:002:ERK-02",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:002:ERK-03",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:008:heiligeslicht",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:008:trugbild",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:018:ALT-051",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:010:trugbild",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:steinhaut",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:sturmruf",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:natur_heilung",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:ERK-01",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:018:loafluch",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:018:tiergeist",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:019:steinhaut",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:019:heiligeslicht",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:019:arkanschild",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:heiligeslicht",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:steinhaut",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:008:ERK-01",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:natur_heilung",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:trugbild",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:ERK-02",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-02:trugbild",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-02:natur_heilung",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-02:hexblitz",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-03:natur_heilung",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "heiligeslicht",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "fluchnadel",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "loafluch",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "blutpakt",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "arkanschild",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "segensklinge",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "giftklinge",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "rattenschwarm",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "tiergeist",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "todesgriff",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "leerenblick",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:loafluch",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:blutpakt",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:leerenblick",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "003",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "010",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "G-026",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-023:steinhaut",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-023:sturmruf",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:funke",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:frostsplitter",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:hexblitz",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:steinhaut",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:sturmruf",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:dornen",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:heiligeslicht",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:loafluch",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:todesgriff",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:funke",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:frostsplitter",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:hexblitz",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:dornen",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:heiligeslicht",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:loafluch",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:blutpakt",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:leerenblick",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:001:010",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:002:010",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:zeitriss",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:004:010",
+          "seed": 7,
+          "status": "PASS",
+          "qualificationOnly": true
+        }
+      ]
+    },
+    {
+      "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+      "workflowRun": 50746842745,
+      "job": 156594485651,
+      "workflowConclusion": "success",
+      "scope": "Commit-bound native qualification; 115/115 passed, all 16 PR workflows green; owner-approved promotion is draft-only",
+      "profiles": [
+        {
+          "id": "funke",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "frostsplitter",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "kraftstoss",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "kraftzug",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "umlenkfeld",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "implosion",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "005",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "schwebefeld",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "schwerefeld",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "feuerball",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "dampfstoss",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "klingensturm",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "sturmruf",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "funkenkugel",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "hexblitz",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "feuersturm",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "gewitter",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "lavastrom",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "giftnebel",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "steinhaut",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "dornen",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "blutdornen",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "jaegermal",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "008",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "ERK-01",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "ERK-02",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "ERK-03",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "trugbild",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "natur_heilung",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "runenwall",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "verwirrung",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "lebensband",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "zeitriss",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "zeitschleife",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "hast",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "002",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "012",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "018",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "019",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "seelenfrost",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "heiligfeuer",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "leerenblitz",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:G-023:trugbild",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:funke",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:frostsplitter",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:funkenkugel",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:steinhaut",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:klingensturm",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:dornen",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:heiligeslicht",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:002:ERK-02",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:002:ERK-03",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:008:heiligeslicht",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:008:trugbild",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:018:ALT-051",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:010:trugbild",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:steinhaut",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:sturmruf",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:natur_heilung",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:012:ERK-01",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:018:loafluch",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:018:tiergeist",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:019:steinhaut",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:019:heiligeslicht",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:019:arkanschild",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:heiligeslicht",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:steinhaut",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:008:ERK-01",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:natur_heilung",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:trugbild",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-01:ERK-02",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-02:trugbild",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-02:natur_heilung",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-02:hexblitz",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:ERK-03:natur_heilung",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "heiligeslicht",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "fluchnadel",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "loafluch",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "blutpakt",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "arkanschild",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "segensklinge",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "giftklinge",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "rattenschwarm",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "tiergeist",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "todesgriff",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "leerenblick",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:loafluch",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:blutpakt",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "pair:arkanschild:leerenblick",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": false
+        },
+        {
+          "id": "003",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "010",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "G-026",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-023:steinhaut",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-023:sturmruf",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:funke",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:frostsplitter",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:hexblitz",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:steinhaut",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:sturmruf",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:dornen",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:heiligeslicht",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:loafluch",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:G-026:todesgriff",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:funke",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:frostsplitter",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:hexblitz",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:dornen",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:heiligeslicht",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:loafluch",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:blutpakt",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:leerenblick",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:001:010",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:002:010",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:010:zeitriss",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        },
+        {
+          "id": "pair:004:010",
+          "seed": 23,
+          "status": "PASS",
+          "qualificationOnly": true
+        }
+      ]
     }
   ],
   "currentEvidence": "The CI native-study matrix emits a commit-bound report for each explicitly approved profile and each seed 0, 7, 23. Historical passes never substitute for current qualification."

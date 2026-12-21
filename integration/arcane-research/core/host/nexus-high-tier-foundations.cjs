@@ -47,7 +47,48 @@ function select(row){
  }
  return null;
 }
+// Existing Vitalis cellular and muscle/lever lessons provide two separate
+// scientific comparison models for native animal form and its registered
+// wild regeneration variant. They do not purport to explain magical
+// transmutation, restore HP or generate animal statistics.
+const formCell={short:['VIT2','VIT6','VIT7','VIT8'],medium:['VIT1','VIT2','VIT3','VIT4','VIT5'],long:['VIT1','VIT2','VIT3','VIT4','VIT5','VIT6'],life:['VIT3','VIT4','VIT5','VIT6','VIT7']};
+const formForce={short:['MEC3','MEC4','MEC5','MEC6'],medium:['MEC3','MEC4','MEC5','MEC6','MEC7'],long:['MEC3','MEC4','MEC5','MEC6','MEC7','MEC8']};
+function formFoundation(row,task,position){
+ const form=row.mechanics.find(m=>m.family==='transformation'),available=new Set([...row.directLessons,...row.proposedLessons].map(l=>l.id));
+ if(!form||!available.has('VIT-007')||!available.has('VIT-011')||!row.tieredTasks.some(t=>t.tier===5)||!(row.kind==='core'||row.kind==='fusion'&&form.definition==='wild'))return null;
+ const wild=row.kind==='fusion',original=C.types.indexOf(task.type),goal='Tier-, Pflanzen- und andere Zellmodelle gemäß Vitalis vergleichen; die getrennte Muskel-Hebelarm-Lehrprobe untersucht Kraft, Drehwucht, Weg und Arbeit am mechanischen Modell.'+(wild?' Die native Regeneration ist eine registrierte magische Wirkung; das Zellmodell liefert keinen Heilwert.':'');
+ const limitation='Die Gestalt und ihre Eigenschaften sind ausschließlich die registrierten Valcrest-Tierprofile. Pflanzliche Wasseraufnahme und Zellatmung sind Vergleichsgrundlagen, keine Ursache einer magischen Verwandlung. Kein zusätzlicher Kampf- oder Heilwert.';
+ let spec;
+ if(task.tier===3&&position===1)spec=original===2?{type:2,tier:3,chain:['MEC3','MEC4','MEC5']}:original===0?{type:0,tier:3,chain:formCell.life}:null;
+ if(task.tier===4){
+  if(original===3)spec={type:5,tier:4,networks:[{chain:formCell.medium},{chain:formForce.short}],dualRequired:true};
+  if(original===1)spec={type:1,tier:4,networks:[{chain:formForce.medium},{chain:formCell.short}]};
+ }
+ if(task.tier===5&&[0,4,9].includes(original))spec={type:original,tier:5,networks:(original===9?[formForce.long,formCell.medium]:[formCell.long,formForce.medium]).map(chain=>({chain:[...chain]}))};
+ if(!spec)return null;
+ return {position,spec,lessonIds:[...available],learningGoal:goal+(original!==spec.type?' Die nicht belegte Stabilisierung wird durch gleich schwere Fehlerdiagnose mit zwei Pflichtknoten ersetzt.':''),limitation,scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:native-animal-form-foundations'};
+}
+// Classic light/arcane damage study: actual registered lesson pair, not
+// a name-derived projectile or new moving-object/elemental damage mechanic.
+const fall=['MEC2','MEC14','MEC16','MEC10','MEC9'],optics=['OPT1','OPT2','OPT3','OPT4','OPT5','OPT6'];
+function lightArcaneFoundation(row,task,position){
+ const native=row.mechanics.find(m=>m.definition?.k==='dmg'&&m.definition?.el==='arkan'),available=new Set([...row.directLessons,...row.proposedLessons].map(l=>l.id));
+ if(row.kind!=='classic'||!native||!row.roles.includes('licht')||!row.roles.includes('arkan')||!['ARC-012','MEC-007','OPT-002'].every(id=>available.has(id)))return null;
+ const original=C.types.indexOf(task.type);
+ const goal='Freien Fall unter Gewichtskraft ohne Stützkraft untersuchen: Gewichtskraft, Kraftbilanz und Driftänderung unterscheiden; die getrennte Optica-Lehrprobe verfolgt Licht an Grenzflächen.';
+ const limitation='Sternenfall bleibt der registrierte arkane Schadenszauber. Der Lichtweg und freie Fall sind ausdrücklich unabhängige Grundlagen zu den zugeordneten Lehren, keine Behauptung eines physischen Meteors, zusätzlicher Gravitation, Lichtschaden oder neuer Trefferformel.';
+ let spec;
+ if(task.tier===3&&original===0)spec={type:0,tier:3,chain:fall};
+ if(task.tier===4&&original===2)spec={type:4,tier:4,networks:[{chain:fall},{chain:optics.slice(0,4)}]};
+ if(task.tier===4&&original===1)spec={type:1,tier:4,networks:[{chain:optics.slice(0,5)},{chain:fall.slice(1)}]};
+ if(task.tier===5&&original===9)spec={type:9,tier:5,networks:[{chain:optics},{chain:fall}]};
+ if(task.tier===5&&original===5)spec={type:5,tier:5,chain:optics};
+ if(!spec)return null;
+ return {position,spec,lessonIds:[...available],learningGoal:goal+(original!==spec.type?' Aspektbudget ersetzt die zu kurze Einzelvervollständigung auf Stufe IV.':''),limitation,scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:classic-light-arcane-foundations'};
+}
 function firstFoundation(row,task,position){
+ const lightArcane=lightArcaneFoundation(row,task,position);if(lightArcane)return lightArcane;
+ const form=formFoundation(row,task,position);if(form)return form;
  if(position!==1||task.tier!==3)return null;
  const theme=select(row),r=records[theme];if(!r)return null;
  const available=new Set([...row.directLessons,...row.proposedLessons].map(l=>l.id)),lessonIds=r.lessons.filter(id=>available.has(id));if(!lessonIds.length)return null;
@@ -74,7 +115,7 @@ const dualRecords=Object.freeze({
 });
 function tierIVFoundation(row,task,position){
  if(task.tier!==4||!row.tieredTasks.some(t=>t.tier===5))return null;
- const type=C.types.indexOf(task.type);if(![0,1,4,9].includes(type))return null;
+ const type=C.types.indexOf(task.type);if(![0,1,4,5,9].includes(type))return null;
  let key=null;
  for(const m of row.mechanics){
   const d=m.definition;
@@ -89,7 +130,7 @@ function tierIVFoundation(row,task,position){
   }
   if(m.family==='summon'&&row.kind==='fusion'&&d?.element==='wind')key='wind-motion';
  }
- const r=dualRecords[key];if(!r)return null;
+ const r=dualRecords[key];if(!r||type===5&&key!=='illusion-optics')return null;
  const available=new Set([...row.directLessons,...row.proposedLessons].map(l=>l.id));
  if(!r.require.every(id=>available.has(id))||(key==='wind-motion'&&!['MEC-008','MEC-009'].some(id=>available.has(id))))return null;
  const a=channels[r.a],b=channels[r.b],chains=(type===1||type===9)?[a.long,b.short]:[b.long,a.short];

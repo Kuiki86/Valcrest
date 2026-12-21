@@ -418,3 +418,19 @@ test('native damage, weapon binding and shield contexts qualify all ten profiles
  }
  A.throws(()=>instantiate({type:1,tier:3,chain:['ARC16','ARC17','ARC18','ARC19'],branch:'ARC20',dualRequired:true},0),/NEXUS_REVIEW_FIELDS/);
 });
+
+test('owner-approved impulse/energy link is isolated from previously saved dynamics puzzles; open thematic groups retain task difficulty',()=>{
+ const C=require('../nexus2/catalog'),N=require('../nexus2/model'),{instantiate}=require('./nexus-profile-puzzle.cjs'),rows=project().rows,saved=load();
+ const ctx=C.dynamicsEnergyContext,chain=['MEC1','MEC11','MEC10','MEC9','MEC12','MEC7'];
+ A.equal(C.aspectsFor(ctx).length,C.aspectsFor(C.dynamicsContext).length);
+ A.equal(C.relationsFor(ctx).length,C.relationsFor(C.dynamicsContext).length+1);
+ A.equal(C.contextFor(chain),ctx);A.equal(N.link('MEC12','MEC7',false,ctx),true);
+ A.equal(N.link('MEC12','MEC7',true,ctx),false);A.equal(N.link('MEC12','MEC7',false,C.dynamicsContext),false);A.equal(N.link('MEC12','MEC7',false),false);
+ A.equal(C.contextFor(chain.slice(0,5)),C.dynamicsContext);
+ for(const id of ['006','pair:G-026:kraftstoss','sternenfall','001','007','G-023','pair:G-023:natur_heilung','pair:G-026:blutpakt','pair:G-026:natur_heilung','pair:G-026:tiergeist']){
+  const p=saved.profiles.find(r=>r.id===id),source=rows.find(r=>r.id===id);
+  A.ok(p.allTasksQualified,id);A.deepEqual(p.tasks.map(t=>t.tier),source.tieredTasks.map(t=>t.tier));A.equal(p.taskCount,source.tieredTasks.length);
+  for(const t of p.tasks){A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS');A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds);}
+  if(['006','pair:G-026:kraftstoss'].includes(id))for(const t of p.tasks.filter(x=>x.tier===5&&x.proposal.spec.networks))for(const seed of seeds){const b=instantiate(t.proposal.spec,seed);A.ok(b.components.some(c=>c.context===ctx));}
+ }
+});

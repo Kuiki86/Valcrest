@@ -31,7 +31,7 @@ function spellcraftOpenWorkshopDraft(base){
   }),
   nexusLearnPersonalCore:id=>run(()=>{ok(spellcraftNexusPublicPersonalEligible(id),'NEXUS_NATIVE_PERSONAL_REQUIREMENTS');return spellcraftLearnPublicPersonalCore(id);}),
   nexusLearnChronoCore:id=>run(()=>{ok(spellcraftNexusChronoCanComplete(id),'NEXUS_NATIVE_CHRONO_REQUIREMENTS');S.flags.lessons=(S.flags.lessons||0)+1;lessonReward('chrono');return H().cores.includes(id);}),
-  nexusLearnKraftCore:id=>run(()=>{ok(spellcraftNexusKraftCanComplete(id),'NEXUS_NATIVE_KRAFT_REQUIREMENTS');H().cu-=KRAFTPREIS;S.flags.kraftL=1;H().cores.push(id);return true;}),
+  nexusLearnKraftCore:id=>run(()=>{ok(spellcraftNexusKraftCanComplete(id),'NEXUS_NATIVE_KRAFT_REQUIREMENTS');if(spellcraftNexusKraftPersonalProfile(id)){ok(spellcraftLearnKraftPersonalCore(id),'NEXUS_NATIVE_KRAFT_GRANT');}else H().cores.push(id);H().cu-=KRAFTPREIS;S.flags.kraftL=1;return true;}),
   nexusLearnClassicCore:id=>run(()=>{const q=spellcraftNexusClassicQuote(id);ok(q?.canComplete,'NEXUS_NATIVE_CLASSIC_REQUIREMENTS');
    for(const [k,n] of Object.entries(q.materials))addMat(k,-n);H().cu-=q.copper;H().cores.push(id);
    if(q.forbidden)addKorr(3,true);return true;
@@ -60,8 +60,10 @@ function spellcraftNexusChronoEligible(id){
  return H().origin==='novize'&&chronoOpen()&&SUBJ.chrono[2].cores.find(k=>!H().cores.includes(k))===id&&SUBJ.chrono[2].cores.includes(id);
 }
 function spellcraftNexusChronoCanComplete(id){return spellcraftNexusChronoEligible(id)&&canLesson();}
+function spellcraftNexusKraftPersonalProfile(id){return id==='006'&&PROF_SPELLCRAFT[id]?.secret===true&&!!spellcraftCoreInfo(id);}
 function spellcraftNexusKraftEligible(id){
  const next=KRAFTSCHULE[2].cores.find(k=>!H().cores.includes(k));
+ if(spellcraftNexusKraftPersonalProfile(id))return kraftOpen()&&!next&&!profKnows(id)&&spellcraftCoreReady(id);
  return kraftOpen()&&KRAFTSCHULE[2].cores.includes(id)&&next===id&&(id!=='implosion'||H().level>=6);
 }
 function spellcraftNexusKraftCanComplete(id){
@@ -114,7 +116,7 @@ function spellcraftNativeNexusPorts(){
   nexusCoreEligible:id=>Object.hasOwn(CORES,id)&&plainCore(id)&&!PROF_SPELLCRAFT[id]&&!profKnows(id),
   nexusPersonalEligible:spellcraftNexusPublicPersonalEligible,
   nexusChronoProfile:id=>SUBJ.chrono[2].cores.includes(id),nexusChronoEligible:spellcraftNexusChronoEligible,nexusChronoCanComplete:spellcraftNexusChronoCanComplete,
-  nexusKraftProfile:id=>KRAFTSCHULE[2].cores.includes(id),nexusKraftEligible:spellcraftNexusKraftEligible,nexusKraftCanComplete:spellcraftNexusKraftCanComplete,nexusKraftPrice:KRAFTPREIS,
+  nexusKraftProfile:id=>KRAFTSCHULE[2].cores.includes(id)||spellcraftNexusKraftPersonalProfile(id),nexusKraftPersonalProfile:spellcraftNexusKraftPersonalProfile,nexusKraftEligible:spellcraftNexusKraftEligible,nexusKraftCanComplete:spellcraftNexusKraftCanComplete,nexusKraftPrice:KRAFTPREIS,
   nexusClassicQuote:spellcraftNexusClassicQuote,
   nexusFusionRank:spellcraftNexusFusionRank,nexusFusionCanGrant:spellcraftNexusCanGrantFusion
  })});
@@ -138,7 +140,7 @@ async function spellcraftCompleteKraftResearch(){
   const host=await spellcraftNexusHost();if(S!==owner||U.slot!==slot||!spellcraftNexusKraftCanComplete(order.target.id))return;
   const view=host.read(false);
   if(!view.canComplete){toast('Mutter Wispel verlangt zuerst deine bestandenen Forschungsaufgaben.');return;}
-  const result=host.development(spellcraftNexusRequest(view));if(result.order?.reason==='developed'){toast('Mutter Wispel bestätigt deine Forschung: '+CORES[order.target.id].n);render();}
+  const result=host.development(spellcraftNexusRequest(view));if(result.order?.reason==='developed'){toast('Mutter Wispel bestätigt deine Forschung: '+(CORES[order.target.id]?.n??PROF_SPELLCRAFT[order.target.id]?.name));render();}
  }catch(e){toast('Forschungsabschluss derzeit nicht möglich. Dein Auftrag bleibt gespeichert.');}
 }
 async function spellcraftCompleteChronoResearch(){

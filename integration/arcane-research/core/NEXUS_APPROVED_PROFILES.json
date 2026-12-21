@@ -8384,6 +8384,4867 @@
           }
         ]
       }
+    },
+    {
+      "id": "003",
+      "kind": "core",
+      "revision": "owner-review-74f3ed3a21c8-20261221-v1",
+      "lessons": [
+        "ALC-006",
+        "VIT-007",
+        "VIT-009"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 2,
+          "chain": [
+            "ARC12",
+            "ARC26",
+            "ARC27"
+          ]
+        },
+        {
+          "type": 8,
+          "tier": 3,
+          "aspects": [
+            "ARC26",
+            "ARC27",
+            "ARC28"
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 3,
+          "chain": [
+            "ARC26",
+            "ARC27",
+            "ARC28",
+            "ARC29"
+          ],
+          "branch": "ARC14"
+        },
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "ARC12",
+            "ARC26",
+            "ARC28",
+            "ARC29",
+            "ARC27"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "74f3ed3a21c886d00c2fb9b3a680f39cc7906c8bebfb27999a88de65d64492ad",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ALC-006",
+              "VIT-007",
+              "VIT-009"
+            ],
+            "learningGoal": "Unterscheide gültige Anwendung, tatsächlich infizierten Fluchträger und verbleibende Fluchdauer.",
+            "limitation": "Fiktiver Schattenschaden nach Decision 75 (spellcraftPlagueCast/Turn/Apply/Resists). Keine medizinische Infektionslehre, keine neuen Übertragungswerte, Widerstandsproben oder Schadensregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-infection"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ALC-006",
+              "VIT-007",
+              "VIT-009"
+            ],
+            "learningGoal": "Sphärenbindung ersetzt die unbelegte Stabilisierung gleicher Stufe. Aktiver Träger und laufende Fluchdauer sind gemeinsam Voraussetzungen der Übertragungsprobe.",
+            "limitation": "Fiktiver Schattenschaden nach Decision 75 (spellcraftPlagueCast/Turn/Apply/Resists). Keine medizinische Infektionslehre, keine neuen Übertragungswerte, Widerstandsproben oder Schadensregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-infection"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ALC-006",
+              "VIT-007",
+              "VIT-009"
+            ],
+            "learningGoal": "Unterscheide periodischen Schattenschaden von der bedingten Übertragung auf zulässige Nachbarn und dem Sekundärfluch.",
+            "limitation": "Fiktiver Schattenschaden nach Decision 75 (spellcraftPlagueCast/Turn/Apply/Resists). Keine medizinische Infektionslehre, keine neuen Übertragungswerte, Widerstandsproben oder Schadensregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-infection"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ALC-006",
+              "VIT-007",
+              "VIT-009"
+            ],
+            "learningGoal": "Verfolge Erstinfektion, bedingte Übertragungsprobe und reduzierte Fluchdauer des Sekundärfluchs.",
+            "limitation": "Fiktiver Schattenschaden nach Decision 75 (spellcraftPlagueCast/Turn/Apply/Resists). Keine medizinische Infektionslehre, keine neuen Übertragungswerte, Widerstandsproben oder Schadensregeln.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-infection"
+          }
+        ]
+      }
+    },
+    {
+      "id": "010",
+      "kind": "core",
+      "revision": "owner-review-59df729b09fb-20261221-v1",
+      "lessons": [
+        "MEC-009",
+        "MAT-003",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "ARC12",
+            "ARC30",
+            "ARC32"
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MEC1",
+                "MEC11",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "MEC3",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "MEC1",
+                "MEC11",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 5,
+          "chain": [
+            "MAT2",
+            "MAT3",
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "59df729b09fb6b98cbd2a34a37e5fb4ce26873c6aaa347bad1166afa0ffb28d2",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "MEC-009",
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Die tatsächliche Manifestation, ihre registrierte Wirkzeit, den gemeinsamen Konzentrationsplatz und die vorhandenen Aktionsbedingungen unterscheiden.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-root"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "MEC-009",
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Impulsänderung bei gerichteter Bewegung und Materialbindung, Härte sowie Rissbefund getrennt untersuchen.",
+            "limitation": "Keine physikalische Erschaffung einer Waffe, keine neue Schadens-, Haltbarkeits- oder Rückstoßmechanik.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-construct-material-impulse"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "MEC-009",
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Impulsänderung bei gerichteter Bewegung und Materialbindung, Härte sowie Rissbefund getrennt untersuchen.",
+            "limitation": "Keine physikalische Erschaffung einer Waffe, keine neue Schadens-, Haltbarkeits- oder Rückstoßmechanik.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-construct-material-impulse"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "MAT-003",
+              "MAT-005",
+              "MEC-009"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Materialbindung, Härte und Rissbefund unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-material"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Falsche materielle Verknüpfungen in der Lehrstruktur finden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-material"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-026",
+      "kind": "core",
+      "revision": "owner-review-d881a03dd491-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "VIT-005",
+        "VIT-008"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "ARC12",
+            "ARC30",
+            "ARC32",
+            "ARC31",
+            "ARC33"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT6",
+                "VIT7",
+                "VIT8"
+              ]
+            }
+          ],
+          "dualRequired": true
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT6",
+                "VIT7",
+                "VIT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "VIT1",
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "VIT1",
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "d881a03dd4912235a7c8485064336beec49553d4fad06a90563b69cce1d17f1d",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-005",
+              "VIT-008"
+            ],
+            "learningGoal": "Die tatsächliche Manifestation, ihre registrierte Wirkzeit, den gemeinsamen Konzentrationsplatz und die vorhandenen Aktionsbedingungen unterscheiden.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-root"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-005",
+              "VIT-008"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Stofftransport und Energiegewinnung pflanzlicher Lehrmaterie als ökologisches Vergleichsmodell untersuchen. Fachlich ungeeignete Ausgangstopologie durch eine gleich schwere Zwei-Netz-Prüfung mit ursprünglicher Stufe ersetzen; vorhandene Pflichtknoten bleiben erhalten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-005",
+              "VIT-008"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Stofftransport und Energiegewinnung pflanzlicher Lehrmaterie als ökologisches Vergleichsmodell untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-005",
+              "VIT-008"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Stofftransport und Energiegewinnung pflanzlicher Lehrmaterie als ökologisches Vergleichsmodell untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-005",
+              "VIT-008"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Stofftransport und Energiegewinnung pflanzlicher Lehrmaterie als ökologisches Vergleichsmodell untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-023:steinhaut",
+      "kind": "fusion",
+      "revision": "owner-review-1588c6a4326c-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "MAT-003",
+        "MAT-005",
+        "VIT-011"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "MAT3",
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MEC1",
+                "MEC11",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "MEC3",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "MEC1",
+                "MEC11",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 5,
+          "chain": [
+            "MAT4",
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "1588c6a4326c32a3d5fbe04073ad9e2fa2d22ba2aef9b5e0d4887ac12c528d4b",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-material"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "MAT-003",
+              "MAT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Struktur und Belastbarkeit eines Materialmodells unabhängig von Kraft und gerichteten Bewegungsänderungen an einem idealisierten Muskel-/Lastmodell untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung. Keine neue Charakterrüstung oder Gestaltwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-armor-form"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "MAT-003",
+              "MAT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Struktur und Belastbarkeit eines Materialmodells unabhängig von Kraft und gerichteten Bewegungsänderungen an einem idealisierten Muskel-/Lastmodell untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung. Keine neue Charakterrüstung oder Gestaltwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-armor-form"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "MAT-003",
+              "MAT-005",
+              "VIT-011"
+            ],
+            "learningGoal": "Struktur und Belastbarkeit eines Materialmodells unabhängig von Kraft und gerichteten Bewegungsänderungen an einem idealisierten Muskel-/Lastmodell untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung. Keine neue Charakterrüstung oder Gestaltwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-material"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-material"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-023:sturmruf",
+      "kind": "fusion",
+      "revision": "owner-review-30a3825c9ec4-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "MEC-008",
+        "THE-007",
+        "VIT-011"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "MEC3",
+            "MEC10",
+            "MEC9"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE3",
+                "THE5",
+                "THE6"
+              ]
+            },
+            {
+              "chain": [
+                "MEC3",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MEC1",
+                "MEC11",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            },
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE5",
+                "THE6"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE3",
+                "THE5",
+                "THE6",
+                "THE7"
+              ]
+            },
+            {
+              "chain": [
+                "MEC1",
+                "MEC11",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE3",
+                "THE5",
+                "THE6",
+                "THE7"
+              ]
+            },
+            {
+              "chain": [
+                "MEC1",
+                "MEC11",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "30a3825c9ec4072149ecfafd9b05281c0c71e503b17dc5b2cd05379efd9ed301",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "MEC-008"
+            ],
+            "learningGoal": "Kraft, Trägheit, Driftänderung und Schwungsiegel als getrennte Größen untersuchen.",
+            "limitation": "Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-motion"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "MEC-008",
+              "THE-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Gerichtete Drift und Impulsänderung von thermisch bedingter Zirkulation und Wärmeübertragung unterscheiden.",
+            "limitation": "Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung. Keine Behauptung, dass das magische Windwesen oder die Tierform durch Konvektion entsteht.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-wind-motion"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "MEC-008",
+              "THE-007",
+              "VIT-011"
+            ],
+            "learningGoal": "Gerichtete Drift und Impulsänderung von thermisch bedingter Zirkulation und Wärmeübertragung unterscheiden.",
+            "limitation": "Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung. Keine Behauptung, dass das magische Windwesen oder die Tierform durch Konvektion entsteht.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-wind-motion"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "MEC-008",
+              "THE-007"
+            ],
+            "learningGoal": "Gerichtete Drift und Impulsänderung von thermisch bedingter Zirkulation und Wärmeübertragung unterscheiden.",
+            "limitation": "Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung. Keine Behauptung, dass das magische Windwesen oder die Tierform durch Konvektion entsteht.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-motion"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "MEC-008",
+              "THE-007"
+            ],
+            "learningGoal": "Gerichtete Drift und Impulsänderung von thermisch bedingter Zirkulation und Wärmeübertragung unterscheiden.",
+            "limitation": "Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung. Keine Behauptung, dass das magische Windwesen oder die Tierform durch Konvektion entsteht.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-motion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:funke",
+      "kind": "fusion",
+      "revision": "owner-review-96b5945eca06-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "THE-008",
+        "THE-010"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE3"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE5",
+                "THE6"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE5",
+                "THE6"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE3",
+                "THE5",
+                "THE6",
+                "THE7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE3",
+                "THE5",
+                "THE6",
+                "THE7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "96b5945eca06a40d143808048f29b832707c43cb3f2d76c40b644a74b2e40b1b",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "THE-008",
+              "THE-010"
+            ],
+            "learningGoal": "Wärmeübertragung, Temperatur und mögliche Zustandsänderung unterscheiden.",
+            "limitation": "Das Elementmodell erklärt Wärme und Zustandsänderung, nicht die Erschaffung oder Steuerung einer magischen Entität.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-fire"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "THE-008",
+              "THE-010"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Wärmeübertragung und Phasenwechsel untersuchen. Fachlich ungeeignete Ausgangstopologie durch eine gleich schwere Zwei-Netz-Prüfung mit ursprünglicher Stufe ersetzen; vorhandene Pflichtknoten bleiben erhalten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "THE-008",
+              "THE-010"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Wärmeübertragung und Phasenwechsel untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "THE-008",
+              "THE-010"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Wärmeübertragung und Phasenwechsel untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-013",
+              "THE-008",
+              "THE-010"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Wärmeübertragung und Phasenwechsel untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:frostsplitter",
+      "kind": "fusion",
+      "revision": "owner-review-c7836cc99b76-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "THE-002",
+        "THE-010"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "THE3",
+            "THE4",
+            "THE5"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "THE3",
+                "THE4",
+                "THE5",
+                "THE6"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "THE3",
+                "THE4",
+                "THE5",
+                "THE6"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "THE2",
+                "THE3",
+                "THE4",
+                "THE5",
+                "THE6",
+                "THE7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "THE2",
+                "THE3",
+                "THE4",
+                "THE5",
+                "THE6",
+                "THE7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "c7836cc99b7670bbb23b076a0737f0127cc0ce28f226535e4d6c31b7f12760aa",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "THE-002",
+              "THE-010"
+            ],
+            "learningGoal": "Temperatur, Frost und Phasenwechsel unterscheiden; keine künstliche kausale Abkühlungskette.",
+            "limitation": "Das Elementmodell erklärt Wärme und Zustandsänderung, nicht die Erschaffung oder Steuerung einer magischen Entität.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-frost"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "THE-002",
+              "THE-010"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Temperatur, Frost und Phasenwechsel untersuchen. Fachlich ungeeignete Ausgangstopologie durch eine gleich schwere Zwei-Netz-Prüfung mit ursprünglicher Stufe ersetzen; vorhandene Pflichtknoten bleiben erhalten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "THE-002",
+              "THE-010"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Temperatur, Frost und Phasenwechsel untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "THE-002",
+              "THE-010"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Temperatur, Frost und Phasenwechsel untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-013",
+              "THE-002",
+              "THE-010"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Temperatur, Frost und Phasenwechsel untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:hexblitz",
+      "kind": "fusion",
+      "revision": "owner-review-e498af4b2153-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "ELE-010",
+        "ELE-011"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "ELE4",
+            "ELE11",
+            "ELE3",
+            "ELE2",
+            "ELE1"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "ELE2",
+                "ELE1",
+                "ELE9",
+                "MEC3"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ELE4",
+                "ELE11",
+                "ELE3",
+                "ELE2",
+                "ELE1"
+              ]
+            },
+            {
+              "chain": [
+                "ELE10",
+                "ELE1",
+                "ELE9",
+                "MEC3"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "ELE4",
+                "ELE11",
+                "ELE3",
+                "ELE2",
+                "ELE1",
+                "ELE9"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "ELE4",
+                "ELE11",
+                "ELE3",
+                "ELE2",
+                "ELE1",
+                "ELE9"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "e498af4b2153bdf314ac8793dc6adf4b7e21c116477751d97ed527c7c9b2f7a8",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ELE-010",
+              "ELE-011"
+            ],
+            "learningGoal": "Ladungsspeicherung, RC-Abklingen und Feldwirkung als verschiedene elektrische Grundlagen untersuchen.",
+            "limitation": "Idealisierte Electrica-Lehrprobe, keine physikalische Kondensator- oder Leiterpflicht im Kampf.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-field"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "ELE-010",
+              "ELE-011"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Ladung, Feld und elektrische Kraft untersuchen. Fachlich ungeeignete Ausgangstopologie durch eine gleich schwere Zwei-Netz-Prüfung mit ursprünglicher Stufe ersetzen; vorhandene Pflichtknoten bleiben erhalten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "ELE-010",
+              "ELE-011"
+            ],
+            "learningGoal": "RC-Abklingen und Ladungsspeicherung getrennt von Quellladung, elektrischem Feld und Prüfladungskraft unterscheiden.",
+            "limitation": "Elektrische Grundlagen des Elements, keine physikalische Erschaffung lebender Wesen, keine neuen Begleiterwerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-summon-lightning-field"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "ELE-010",
+              "ELE-011"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Ladung, Feld und elektrische Kraft untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-013",
+              "ELE-010",
+              "ELE-011"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Ladung, Feld und elektrische Kraft untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:steinhaut",
+      "kind": "fusion",
+      "revision": "owner-review-536793f19dc7-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "MAT-003",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "536793f19dc7a66e2836b06bb56e275e591917d05429630334b0515152b3aeda",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-material"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:sturmruf",
+      "kind": "fusion",
+      "revision": "owner-review-87e527d6c1dc-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "MEC-009",
+        "THE-007"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "MEC1",
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE3",
+                "THE5",
+                "THE6"
+              ]
+            },
+            {
+              "chain": [
+                "MEC3",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MEC1",
+                "MEC11",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            },
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE5",
+                "THE6"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE3",
+                "THE5",
+                "THE6",
+                "THE7"
+              ]
+            },
+            {
+              "chain": [
+                "MEC1",
+                "MEC11",
+                "MEC10",
+                "MEC9",
+                "MEC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 5,
+          "chain": [
+            "MEC11",
+            "MEC10",
+            "MEC9",
+            "MEC12"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "87e527d6c1dcc14e1d2844ccd5119890e871b7f0a5e92f43b5dad2b298000c15",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "MEC-009"
+            ],
+            "learningGoal": "Kraft, Trägheit, Driftänderung und Schwungsiegel als getrennte Größen untersuchen.",
+            "limitation": "Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-motion"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "MEC-009",
+              "THE-007"
+            ],
+            "learningGoal": "Gerichtete Drift und Impulsänderung von thermisch bedingter Zirkulation und Wärmeübertragung unterscheiden.",
+            "limitation": "Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung. Keine Behauptung, dass das magische Windwesen oder die Tierform durch Konvektion entsteht.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-wind-motion"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "MEC-009",
+              "THE-007"
+            ],
+            "learningGoal": "Gerichtete Drift und Impulsänderung von thermisch bedingter Zirkulation und Wärmeübertragung unterscheiden.",
+            "limitation": "Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung. Keine Behauptung, dass das magische Windwesen oder die Tierform durch Konvektion entsteht.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-wind-motion"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "MEC-009",
+              "THE-007"
+            ],
+            "learningGoal": "Gerichtete Drift und Impulsänderung von thermisch bedingter Zirkulation und Wärmeübertragung unterscheiden.",
+            "limitation": "Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung. Keine Behauptung, dass das magische Windwesen oder die Tierform durch Konvektion entsteht.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-motion"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "MEC-009"
+            ],
+            "learningGoal": "Kraft, Trägheit, Driftänderung und Schwungsiegel als getrennte Größen untersuchen.",
+            "limitation": "Idealisierte Bewegung und Impulsübertragung, kein zusätzlicher Kampfwert, keine Änderung der Reichweite oder Bewegung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-motion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:dornen",
+      "kind": "fusion",
+      "revision": "owner-review-8375dc30b832-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "VIT-003",
+        "VIT-013"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4",
+            "VIT5",
+            "VIT6"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "VIT1",
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 5,
+          "chain": [
+            "VIT3",
+            "VIT4",
+            "VIT5",
+            "VIT6"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "8375dc30b832cb7d69d69c834b793007f3545eb9a9ddff5687a3f9f9c579a469",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "VIT-003",
+              "VIT-013"
+            ],
+            "learningGoal": "Wasseraufnahme, Osmose und Stofftransport in pflanzlicher Lehrmaterie unterscheiden.",
+            "limitation": "Pflanzenphysiologie des Naturelements; keine neue Giftwirkung oder Aussage über Erschaffung von Leben.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-plant"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-003",
+              "VIT-013"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Stofftransport und Wasseraufnahme im Pflanzenmodell untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-003",
+              "VIT-013"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Stofftransport und Wasseraufnahme im Pflanzenmodell untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "VIT-003",
+              "VIT-013"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Stofftransport und Wasseraufnahme im Pflanzenmodell untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "VIT-003",
+              "VIT-013"
+            ],
+            "learningGoal": "Wasseraufnahme, Osmose und Stofftransport in pflanzlicher Lehrmaterie unterscheiden.",
+            "limitation": "Pflanzenphysiologie des Naturelements; keine neue Giftwirkung oder Aussage über Erschaffung von Leben.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-plant"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:heiligeslicht",
+      "kind": "fusion",
+      "revision": "owner-review-e2ba2e35c983-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "OPT-002",
+        "VIT-002"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3",
+            "OPT4",
+            "OPT5"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "OPT1",
+                "OPT2",
+                "OPT3",
+                "OPT4"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "OPT1",
+                "OPT2",
+                "OPT3",
+                "OPT4"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "OPT1",
+                "OPT2",
+                "OPT3",
+                "OPT4",
+                "OPT5",
+                "OPT6"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 5,
+          "chain": [
+            "OPT2",
+            "OPT3",
+            "OPT4",
+            "OPT5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "e2ba2e35c983f03802d6228108afa87af03c96b1bb57e4357f192f24669c943e",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "OPT-002"
+            ],
+            "learningGoal": "Reflexion, Brechung und Dispersion am Lichtweg unterscheiden.",
+            "limitation": "Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-light"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-002",
+              "VIT-002"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Lichtwege und optische Unterscheidbarkeit untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-002",
+              "VIT-002"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Lichtwege und optische Unterscheidbarkeit untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-002",
+              "VIT-002"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Lichtwege und optische Unterscheidbarkeit untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "OPT-002"
+            ],
+            "learningGoal": "Reflexion, Brechung und Dispersion am Lichtweg unterscheiden.",
+            "limitation": "Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-light"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:loafluch",
+      "kind": "fusion",
+      "revision": "owner-review-591929db69ea-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "OPT-003",
+        "VIT-012"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "OPT3",
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 5,
+          "chain": [
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "591929db69ea2c44e56c03439aba7df536c3b02031c168ee572d871b1950dc8c",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "OPT-003"
+            ],
+            "learningGoal": "Bild, Lichtweg und Abschattung als getrennte optische Größen untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-shadow"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-003",
+              "VIT-012"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Bild und Schatten als optisches Modell untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-003",
+              "VIT-012"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Bild und Schatten als optisches Modell untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-003",
+              "VIT-012"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Bild und Schatten als optisches Modell untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "OPT-003"
+            ],
+            "learningGoal": "Bild, Lichtweg und Abschattung als getrennte optische Größen untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-shadow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:G-026:todesgriff",
+      "kind": "fusion",
+      "revision": "owner-review-fe7abf84e854-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "MAT-005",
+        "VIT-007"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "MAT5",
+            "MAT6",
+            "MAT7"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "fe7abf84e8544e75c0de1520ecb1abda8ee6fd788cf446797b848fdb6fca1b35",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "MAT-005"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-material"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-007"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-007"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-007"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-007"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:010:funke",
+      "kind": "fusion",
+      "revision": "owner-review-4a5210a1cb17-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "THE-008",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "THE1",
+            "THE2",
+            "THE5",
+            "THE6",
+            "THE7"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE5",
+                "THE6"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT1",
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6"
+              ]
+            },
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE5",
+                "THE6",
+                "THE7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "THE1",
+                "THE2",
+                "THE5",
+                "THE6",
+                "THE7"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "4a5210a1cb179cfc2e3dcc9f712554918f0473bd468b1f006ea79739f4a46cff",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "THE-008"
+            ],
+            "learningGoal": "Wärmeübertragung, Temperatur und mögliche Zustandsänderung unterscheiden.",
+            "limitation": "Das Elementmodell erklärt Wärme und Zustandsänderung, nicht die Erschaffung oder Steuerung einer magischen Entität.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-fire"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "THE-008",
+              "MAT-005"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen. Fachlich ungeeignete Ausgangstopologie durch eine gleich schwere Zwei-Netz-Prüfung mit ursprünglicher Stufe ersetzen; vorhandene Pflichtknoten bleiben erhalten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "THE-008"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund der Lehrprobe getrennt von Wärmeübertragung, Temperatur und Phasenwechsel am Elementmodell untersuchen.",
+            "limitation": "Zwei Grundlagenmodelle, kein Nachweis einer materiellen Elementarklinge oder zusätzlicher Element-, Widerstands- oder Schadenswerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-elemental-blade-feuer"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "THE-008",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Wärmeübertragung, Temperatur und mögliche Zustandsänderung unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Das Elementmodell erklärt Wärme und Zustandsänderung, nicht die Erschaffung oder Steuerung einer magischen Entität.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-fire"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "THE-008",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Wärmeübertragung, Temperatur und mögliche Zustandsänderung unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Das Elementmodell erklärt Wärme und Zustandsänderung, nicht die Erschaffung oder Steuerung einer magischen Entität.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-fire"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:010:frostsplitter",
+      "kind": "fusion",
+      "revision": "owner-review-4d0e6a7c8264-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "THE-002",
+        "MAT-006"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "THE3",
+            "THE4",
+            "THE5",
+            "THE6",
+            "THE7"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "THE3",
+                "THE4",
+                "THE5",
+                "THE6"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT1",
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6"
+              ]
+            },
+            {
+              "chain": [
+                "THE3",
+                "THE4",
+                "THE5",
+                "THE6",
+                "THE7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "THE3",
+                "THE4",
+                "THE5",
+                "THE6",
+                "THE7"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "4d0e6a7c8264dd5f124de139b285bdec40fafb1f1d7871b060ec5b5e59ec1b65",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "THE-002"
+            ],
+            "learningGoal": "Temperatur, Frost und Phasenwechsel unterscheiden; keine künstliche kausale Abkühlungskette.",
+            "limitation": "Das Elementmodell erklärt Wärme und Zustandsänderung, nicht die Erschaffung oder Steuerung einer magischen Entität.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-frost"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "THE-002",
+              "MAT-006"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen. Fachlich ungeeignete Ausgangstopologie durch eine gleich schwere Zwei-Netz-Prüfung mit ursprünglicher Stufe ersetzen; vorhandene Pflichtknoten bleiben erhalten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-006",
+              "THE-002"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund der Lehrprobe getrennt von Temperatur und Phasenwechsel, keine gerichtete Abkühlungskette am Elementmodell untersuchen.",
+            "limitation": "Zwei Grundlagenmodelle, kein Nachweis einer materiellen Elementarklinge oder zusätzlicher Element-, Widerstands- oder Schadenswerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-elemental-blade-frost"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "THE-002",
+              "MAT-006"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Temperatur, Frost und Phasenwechsel unterscheiden; keine künstliche kausale Abkühlungskette.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Das Elementmodell erklärt Wärme und Zustandsänderung, nicht die Erschaffung oder Steuerung einer magischen Entität.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-frost"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "THE-002",
+              "MAT-006"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Temperatur, Frost und Phasenwechsel unterscheiden; keine künstliche kausale Abkühlungskette.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Das Elementmodell erklärt Wärme und Zustandsänderung, nicht die Erschaffung oder Steuerung einer magischen Entität.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-frost"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:010:hexblitz",
+      "kind": "fusion",
+      "revision": "owner-review-b6ea33c613e6-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "ELE-010",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "ELE10",
+            "ELE11",
+            "ELE3"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ELE2",
+                "ELE1",
+                "ELE9",
+                "MEC3"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT1",
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6"
+              ]
+            },
+            {
+              "chain": [
+                "ELE4",
+                "ELE11",
+                "ELE3",
+                "ELE2",
+                "ELE1"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ELE4",
+                "ELE11",
+                "ELE3",
+                "ELE2",
+                "ELE1"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "b6ea33c613e6d264412b24f0c7bbbe45db742ecf631e3a5c3728cc7b8ef370fd",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ELE-010"
+            ],
+            "learningGoal": "Ladungsspeicherung, RC-Abklingen und Feldwirkung als verschiedene elektrische Grundlagen untersuchen.",
+            "limitation": "Idealisierte Electrica-Lehrprobe, keine physikalische Kondensator- oder Leiterpflicht im Kampf.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-field"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "ELE-010",
+              "MAT-005"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen. Fachlich ungeeignete Ausgangstopologie durch eine gleich schwere Zwei-Netz-Prüfung mit ursprünglicher Stufe ersetzen; vorhandene Pflichtknoten bleiben erhalten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "ELE-010"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund der Lehrprobe getrennt von Ladung, Feldwirkung und Kraft auf eine Prüfladung am Elementmodell untersuchen.",
+            "limitation": "Zwei Grundlagenmodelle, kein Nachweis einer materiellen Elementarklinge oder zusätzlicher Element-, Widerstands- oder Schadenswerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-elemental-blade-blitz"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ELE-010",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Ladungsspeicherung, RC-Abklingen und Feldwirkung als verschiedene elektrische Grundlagen untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Idealisierte Electrica-Lehrprobe, keine physikalische Kondensator- oder Leiterpflicht im Kampf.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-field"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ELE-010",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Ladungsspeicherung, RC-Abklingen und Feldwirkung als verschiedene elektrische Grundlagen untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Idealisierte Electrica-Lehrprobe, keine physikalische Kondensator- oder Leiterpflicht im Kampf.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-field"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:010:dornen",
+      "kind": "fusion",
+      "revision": "owner-review-51546f2deda9-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "MAT-005",
+        "VIT-003"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "VIT2",
+            "VIT3",
+            "VIT4"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT1",
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6"
+              ]
+            },
+            {
+              "chain": [
+                "VIT2",
+                "VIT3",
+                "VIT4",
+                "VIT5",
+                "VIT6"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "51546f2deda9628adc3fe785918a78379fa6f2d13b24f23bf9979083bcd6b0b1",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "VIT-003"
+            ],
+            "learningGoal": "Wasseraufnahme, Osmose und Stofftransport in pflanzlicher Lehrmaterie unterscheiden.",
+            "limitation": "Pflanzenphysiologie des Naturelements; keine neue Giftwirkung oder Aussage über Erschaffung von Leben.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-plant"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-003"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund der Lehrprobe getrennt von pflanzliche Wasseraufnahme und Stofftransport am Elementmodell untersuchen.",
+            "limitation": "Zwei Grundlagenmodelle, kein Nachweis einer materiellen Elementarklinge oder zusätzlicher Element-, Widerstands- oder Schadenswerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-elemental-blade-natur"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "VIT-003"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund der Lehrprobe getrennt von pflanzliche Wasseraufnahme und Stofftransport am Elementmodell untersuchen.",
+            "limitation": "Zwei Grundlagenmodelle, kein Nachweis einer materiellen Elementarklinge oder zusätzlicher Element-, Widerstands- oder Schadenswerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-elemental-blade-natur"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "VIT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Wasseraufnahme, Osmose und Stofftransport in pflanzlicher Lehrmaterie unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Pflanzenphysiologie des Naturelements; keine neue Giftwirkung oder Aussage über Erschaffung von Leben.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-plant"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "VIT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Wasseraufnahme, Osmose und Stofftransport in pflanzlicher Lehrmaterie unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Pflanzenphysiologie des Naturelements; keine neue Giftwirkung oder Aussage über Erschaffung von Leben.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-plant"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:010:heiligeslicht",
+      "kind": "fusion",
+      "revision": "owner-review-1482d7a135af-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "OPT-002",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "OPT1",
+            "OPT2",
+            "OPT3"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "OPT1",
+                "OPT2",
+                "OPT3",
+                "OPT4",
+                "OPT5"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "OPT1",
+                "OPT2",
+                "OPT3",
+                "OPT4",
+                "OPT5"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT1",
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6"
+              ]
+            },
+            {
+              "chain": [
+                "OPT1",
+                "OPT2",
+                "OPT3",
+                "OPT4",
+                "OPT5"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "1482d7a135af428ddc0b4278f4b81e2ce9070304d1486fd7d6967eeb01fdbf0e",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "OPT-002"
+            ],
+            "learningGoal": "Reflexion, Brechung und Dispersion am Lichtweg unterscheiden.",
+            "limitation": "Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-light"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "OPT-002"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund der Lehrprobe getrennt von Lichtwege, Brechung und sichtbare Bilder am Elementmodell untersuchen.",
+            "limitation": "Zwei Grundlagenmodelle, kein Nachweis einer materiellen Elementarklinge oder zusätzlicher Element-, Widerstands- oder Schadenswerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-elemental-blade-licht"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "OPT-002"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund der Lehrprobe getrennt von Lichtwege, Brechung und sichtbare Bilder am Elementmodell untersuchen.",
+            "limitation": "Zwei Grundlagenmodelle, kein Nachweis einer materiellen Elementarklinge oder zusätzlicher Element-, Widerstands- oder Schadenswerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-elemental-blade-licht"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "OPT-002",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Reflexion, Brechung und Dispersion am Lichtweg unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-light"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "OPT-002",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Reflexion, Brechung und Dispersion am Lichtweg unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-light"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:010:loafluch",
+      "kind": "fusion",
+      "revision": "owner-review-721c71d7c274-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "OPT-003",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT1",
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6"
+              ]
+            },
+            {
+              "chain": [
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "721c71d7c27425f9329ec58c2c414dfddbc88f8507c918d9ba8343e0070e6463",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "OPT-003"
+            ],
+            "learningGoal": "Bild, Lichtweg und Abschattung als getrennte optische Größen untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-shadow"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "OPT-003"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund der Lehrprobe getrennt von optische Schatten und Bildmuster am Elementmodell untersuchen.",
+            "limitation": "Zwei Grundlagenmodelle, kein Nachweis einer materiellen Elementarklinge oder zusätzlicher Element-, Widerstands- oder Schadenswerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-elemental-blade-schatten"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "MAT-005",
+              "OPT-003"
+            ],
+            "learningGoal": "Materialbindung, Härte und Rissbefund der Lehrprobe getrennt von optische Schatten und Bildmuster am Elementmodell untersuchen.",
+            "limitation": "Zwei Grundlagenmodelle, kein Nachweis einer materiellen Elementarklinge oder zusätzlicher Element-, Widerstands- oder Schadenswerte.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-elemental-blade-schatten"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "OPT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Bild, Lichtweg und Abschattung als getrennte optische Größen untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-shadow"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "OPT-003",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Bild, Lichtweg und Abschattung als getrennte optische Größen untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-shadow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:010:blutpakt",
+      "kind": "fusion",
+      "revision": "owner-review-6c04fb367c78-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "MAT-005",
+        "VIT-006"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "ARC16",
+            "ARC17",
+            "ARC18",
+            "ARC19",
+            "ARC20"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC16",
+                "ARC17",
+                "ARC18",
+                "ARC19",
+                "ARC20"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC16",
+                "ARC17",
+                "ARC18",
+                "ARC19"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC16",
+                "ARC17",
+                "ARC18",
+                "ARC19",
+                "ARC20"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 5,
+          "chain": [
+            "ARC17",
+            "ARC18",
+            "ARC19",
+            "ARC20"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "6c04fb367c786731e5d43e1eb5180647457faacd6a37e8227ecf42202ba12756",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "VIT-006",
+              "ARC-013"
+            ],
+            "learningGoal": "Native Blut-Elementprägung, Widerstand und mögliche Zustandsspur unterscheiden; Blutmagie ist keine medizinische Lehre.",
+            "limitation": "Nur die bereits vorhandene native Schadens- und Zustandsauflösung als Modell; kein zusätzlicher Elementarzustand oder neue Kampfregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-blood"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "MAT-005",
+              "VIT-006",
+              "ARC-013"
+            ],
+            "learningGoal": "Bindung, Härte und Rissbefund der Lehrprobe getrennt von der tatsächlich vorhandenen Element-Trefferauflösung untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Nur die bereits vorhandene native Schadens- und Zustandsauflösung als Modell; kein zusätzlicher Elementarzustand oder neue Kampfregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-blade-native-element"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "MAT-005",
+              "VIT-006",
+              "ARC-013"
+            ],
+            "learningGoal": "Bindung, Härte und Rissbefund der Lehrprobe getrennt von der tatsächlich vorhandenen Element-Trefferauflösung untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Nur die bereits vorhandene native Schadens- und Zustandsauflösung als Modell; kein zusätzlicher Elementarzustand oder neue Kampfregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-blade-native-element"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "VIT-006",
+              "ARC-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Native Blut-Elementprägung, Widerstand und mögliche Zustandsspur unterscheiden; Blutmagie ist keine medizinische Lehre.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Nur die bereits vorhandene native Schadens- und Zustandsauflösung als Modell; kein zusätzlicher Elementarzustand oder neue Kampfregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-blood"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "VIT-006",
+              "ARC-013"
+            ],
+            "learningGoal": "Native Blut-Elementprägung, Widerstand und mögliche Zustandsspur unterscheiden; Blutmagie ist keine medizinische Lehre.",
+            "limitation": "Nur die bereits vorhandene native Schadens- und Zustandsauflösung als Modell; kein zusätzlicher Elementarzustand oder neue Kampfregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-blood"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:010:leerenblick",
+      "kind": "fusion",
+      "revision": "owner-review-4c3b3475d902-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "ARC-015",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "ARC12",
+            "ARC16",
+            "ARC20"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC16",
+                "ARC17",
+                "ARC18",
+                "ARC19",
+                "ARC20"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC16",
+                "ARC17",
+                "ARC18",
+                "ARC19"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC16",
+                "ARC17",
+                "ARC18",
+                "ARC19",
+                "ARC20"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT1",
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6"
+              ]
+            },
+            {
+              "chain": [
+                "ARC16",
+                "ARC17",
+                "ARC18",
+                "ARC19",
+                "ARC20"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "4c3b3475d9023af79ee3c0301b12d25cd1a2d444bedaa639964ee2d22e3d813c",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-015",
+              "ARC-013"
+            ],
+            "learningGoal": "Native Leere-Elementprägung und tatsächliche Trefferauflösung unterscheiden.",
+            "limitation": "Nur die bereits vorhandene native Schadens- und Zustandsauflösung als Modell; kein zusätzlicher Elementarzustand oder neue Kampfregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-void"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "MAT-005",
+              "ARC-015",
+              "ARC-013"
+            ],
+            "learningGoal": "Bindung, Härte und Rissbefund der Lehrprobe getrennt von der tatsächlich vorhandenen Element-Trefferauflösung untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Nur die bereits vorhandene native Schadens- und Zustandsauflösung als Modell; kein zusätzlicher Elementarzustand oder neue Kampfregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-blade-native-element"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "MAT-005",
+              "ARC-015",
+              "ARC-013"
+            ],
+            "learningGoal": "Bindung, Härte und Rissbefund der Lehrprobe getrennt von der tatsächlich vorhandenen Element-Trefferauflösung untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Nur die bereits vorhandene native Schadens- und Zustandsauflösung als Modell; kein zusätzlicher Elementarzustand oder neue Kampfregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-blade-native-element"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-015",
+              "ARC-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Native Leere-Elementprägung und tatsächliche Trefferauflösung unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Nur die bereits vorhandene native Schadens- und Zustandsauflösung als Modell; kein zusätzlicher Elementarzustand oder neue Kampfregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-void"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-015",
+              "ARC-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Native Leere-Elementprägung und tatsächliche Trefferauflösung unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Nur die bereits vorhandene native Schadens- und Zustandsauflösung als Modell; kein zusätzlicher Elementarzustand oder neue Kampfregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-void"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:001:010",
+      "kind": "fusion",
+      "revision": "owner-review-62022d36fbb0-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "OPT-013",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "OPT4",
+            "OPT5",
+            "OPT6",
+            "OPT7",
+            "OPT8"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT1",
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6"
+              ]
+            },
+            {
+              "chain": [
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "OPT4",
+                "OPT5",
+                "OPT6",
+                "OPT7",
+                "OPT8"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "62022d36fbb0abd2ac33d6cd6da6fc4d899fd356230d8b336d818d012294df40",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "OPT-013"
+            ],
+            "learningGoal": "Bild, Lichtweg und Abschattung als getrennte optische Größen untersuchen.",
+            "limitation": "Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-shadow"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "OPT-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Materielle Struktur getrennt von Lichtweg, Bild und Schatten untersuchen; Sichtbarkeit beweist keine materielle Anwesenheit.",
+            "limitation": "Keine neue Unsichtbarkeit, Erkennung oder Klingenmechanik.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-invisible-blade"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "OPT-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Bild, Lichtweg und Abschattung als getrennte optische Größen untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-shadow"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "OPT-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Bild, Lichtweg und Abschattung als getrennte optische Größen untersuchen.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Optisches Grundlagenmodell, keine neue Unsichtbarkeit, Blendung oder Erkennungsregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-shadow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:002:010",
+      "kind": "fusion",
+      "revision": "owner-review-cb7df30070f3-20261221-v1",
+      "lessons": [
+        "ARC-011",
+        "ARC-013",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "ARC10",
+            "ARC9",
+            "ARC12"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ],
+          "dualRequired": true
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC1",
+                "ARC10",
+                "ARC9",
+                "ARC12"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT1",
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6"
+              ]
+            },
+            {
+              "chain": [
+                "ARC4",
+                "ARC5",
+                "ARC6",
+                "ARC10",
+                "ARC9"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC4",
+                "ARC5",
+                "ARC6",
+                "ARC10",
+                "ARC9"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "cb7df30070f398b9ed7937ccb3e9279cbd36c5ae787305580005c75abc57eb4d",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-011",
+              "ARC-013"
+            ],
+            "learningGoal": "Empfangssignal und Signaturvergleich vor einer bedingten Auslösung unterscheiden.",
+            "limitation": "Übung zu registrierten Signalen, keine zusätzliche Wächteraktion oder neue Rune.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-ward"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-011",
+              "ARC-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen. Fachlich ungeeignete Ausgangstopologie durch eine gleich schwere Zwei-Netz-Prüfung mit ursprünglicher Stufe ersetzen; vorhandene Pflichtknoten bleiben erhalten.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-011",
+              "ARC-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialbindung und Belastungsbefund getrennt von bedingtem Nachweis, Signaturvergleich und berechtigtem Runenfilter untersuchen.",
+            "limitation": "Keine neu ausgelöste Kampfrune, keine neue Erkennungs-, Fernsteuerungs- oder Klingenregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-watch-blade"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-011",
+              "ARC-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Empfangssignal und Signaturvergleich vor einer bedingten Auslösung unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Übung zu registrierten Signalen, keine zusätzliche Wächteraktion oder neue Rune.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-ward"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-011",
+              "ARC-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Empfangssignal und Signaturvergleich vor einer bedingten Auslösung unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Übung zu registrierten Signalen, keine zusätzliche Wächteraktion oder neue Rune.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-ward"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:010:zeitriss",
+      "kind": "fusion",
+      "revision": "owner-review-027e7c78814b-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "MEC-011",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 0,
+          "tier": 3,
+          "chain": [
+            "ARC1",
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC1",
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC1",
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "tier": 5,
+          "chain": [
+            "ARC2",
+            "ARC3",
+            "ARC4",
+            "ARC5"
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "027e7c78814b9847a9b20bddcd8771d6e6974e6a4d35a8f38a0ce06e9472804d",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "MEC-011",
+              "ARC-013"
+            ],
+            "learningGoal": "Zeitliche Folge, periodischer Takt und Versatz zweier Wellen unterscheiden.",
+            "limitation": "Wellenmodell, keine physikalische Zeitreise oder Änderung der nativen Verlangsamung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-time"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "MAT-005",
+              "MEC-011",
+              "ARC-013"
+            ],
+            "learningGoal": "Struktur der Lehrprobe getrennt von der zeitlichen Ordnung und dem Phasenversatz der Wellen betrachten.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Keine Ableitung der nativen Verlangsamungsdauer aus dem Wellenmodell.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-blade-time"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "MAT-005",
+              "MEC-011",
+              "ARC-013"
+            ],
+            "learningGoal": "Struktur der Lehrprobe getrennt von der zeitlichen Ordnung und dem Phasenversatz der Wellen betrachten.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Keine Ableitung der nativen Verlangsamungsdauer aus dem Wellenmodell.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-blade-time"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "MEC-011",
+              "ARC-013",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Zeitliche Folge, periodischer Takt und Versatz zweier Wellen unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Wellenmodell, keine physikalische Zeitreise oder Änderung der nativen Verlangsamung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-time"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "MEC-011",
+              "ARC-013"
+            ],
+            "learningGoal": "Zeitliche Folge, periodischer Takt und Versatz zweier Wellen unterscheiden.",
+            "limitation": "Wellenmodell, keine physikalische Zeitreise oder Änderung der nativen Verlangsamung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pair:004:010",
+      "kind": "fusion",
+      "revision": "owner-review-e9d031f893b4-20261221-v1",
+      "lessons": [
+        "ARC-013",
+        "ARC-014",
+        "MAT-005"
+      ],
+      "specs": [
+        {
+          "type": 2,
+          "tier": 3,
+          "chain": [
+            "ARC4",
+            "ARC5",
+            "ARC6"
+          ]
+        },
+        {
+          "type": 5,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "ARC12",
+                "ARC30",
+                "ARC32",
+                "ARC31",
+                "ARC33"
+              ]
+            },
+            {
+              "chain": [
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "tier": 4,
+          "networks": [
+            {
+              "chain": [
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT1",
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6"
+              ]
+            },
+            {
+              "chain": [
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5",
+                "ARC6"
+              ]
+            }
+          ]
+        },
+        {
+          "type": 9,
+          "tier": 5,
+          "networks": [
+            {
+              "chain": [
+                "MAT2",
+                "MAT3",
+                "MAT4",
+                "MAT5",
+                "MAT6",
+                "MAT7"
+              ]
+            },
+            {
+              "chain": [
+                "ARC2",
+                "ARC3",
+                "ARC4",
+                "ARC5",
+                "ARC6"
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": {
+        "commit": "5970b60950b4a25844ebdb36ce9c895e06256b11",
+        "workflowRun": 50746842745,
+        "job": 156594485442,
+        "seedJobs": {
+          "0": 156594485442,
+          "7": 156594485572,
+          "23": 156594485651
+        },
+        "seeds": [
+          0,
+          7,
+          23
+        ],
+        "candidateFingerprint": "e9d031f893b4dc9120959795abb41d0eebc48dc7e9ed89c686a6c3ca05e540e6",
+        "approval": "owner authorized automatic approval of fully qualified existing profiles, draft only, 2026-12-21",
+        "reviewTasks": [
+          {
+            "position": 1,
+            "lessonIds": [
+              "ARC-014"
+            ],
+            "learningGoal": "Phasenversatz, Überlagerung und resultierende Potenz unterscheiden.",
+            "limitation": "Das Wellenmodell beweist keine Aufhebung jeder Magie; die native Bannklinge behält ihre vorhandenen Bedingungen.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-dispel"
+          },
+          {
+            "position": 2,
+            "lessonIds": [
+              "ARC-013",
+              "ARC-014",
+              "MAT-005"
+            ],
+            "learningGoal": "Die tatsächlich erzeugte Manifestation und ihre bestehenden Wirkbedingungen getrennt von Materialbindung, Härte und Rissbefund der Lehrprobe untersuchen.",
+            "limitation": "Native Konstrukte handeln automatisch; Beschwörungen verwenden ausschließlich ihre registrierten Befehle. Gemeinsamer Konzentrationsplatz, Restwirkzeit, Kosten und Nullzonenunterdrückung bleiben unverändert. Das Fachmodell behauptet keine physikalische Erschaffung einer magischen Entität und keine neue Wirkung.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:native-manifestation-networks"
+          },
+          {
+            "position": 3,
+            "lessonIds": [
+              "ARC-013",
+              "ARC-014",
+              "MAT-005"
+            ],
+            "learningGoal": "Materielle Klingenstruktur von Schwingung, Wegunterschied und Überlagerung als Grundlage der Unterbrechung unterscheidbarer Signale trennen.",
+            "limitation": "Wellenüberlagerung beweist keine Aufhebung jedes Zaubers und bewirkt keine neue Bann- oder Schadensregel.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:iv-dispel-blade"
+          },
+          {
+            "position": 4,
+            "lessonIds": [
+              "ARC-014",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Phasenversatz, Überlagerung und resultierende Potenz unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Das Wellenmodell beweist keine Aufhebung jeder Magie; die native Bannklinge behält ihre vorhandenen Bedingungen.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-dispel"
+          },
+          {
+            "position": 5,
+            "lessonIds": [
+              "ARC-014",
+              "MAT-005"
+            ],
+            "learningGoal": "Materialstruktur und Belastungsbefund unabhängig von der zweiten tatsächlich passenden Fachgrundlage untersuchen. Phasenversatz, Überlagerung und resultierende Potenz unterscheiden.",
+            "limitation": "Materielle Lehrprobe, kein Nachweis einer stofflichen magischen Entität, keine neue Härte oder Rüstung. Das Wellenmodell beweist keine Aufhebung jeder Magie; die native Bannklinge behält ihre vorhandenen Bedingungen.",
+            "scope": "FOUNDATION_OR_ANALOGY",
+            "source": "FAMILY:high-tier-V-review-dispel"
+          }
+        ]
+      }
     }
   ]
 }
