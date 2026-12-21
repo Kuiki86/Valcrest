@@ -848,19 +848,19 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'dmxOpen':U.dmxProv=(dmxCfg()||{}).prov||'claude';U.dmxMsg='';modal(dmxModal());return;
  case 'dmxPriceSave':{if(!dmUsage||!globalThis.ValcrestUsageCost)return;const i=Number(ds.v),g={provider:ds.provider,model:ds.model};if(!Number.isInteger(i)||i<0||!g.provider||!g.model)return;const rates={};for(const k of ['input','output','cacheRead','cacheWrite'])rates[k]=($('#dmxprice-'+i+'-'+k)||{}).value;let st=null;try{st=localStorage}catch(_){}if(globalThis.ValcrestUsageCost.createPrices(st).set(g.provider,g.model,rates)){modal(dmxModal());toast('Modellpreise gespeichert.')}else toast('Ungültige Preise oder lokale Speicherung nicht verfügbar.');return}
  case 'dmxUsageCSV':{if(!dmUsage)return;const csv=globalThis.ValcrestUsage.csvRows(dmUsage.summary().rows);const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='valcrest-tokenverbrauch.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);return}
- case 'dmxBenchOpen':modal(dmxBenchModal());return;
- case 'dmxBenchRun':dmxBenchRun();return;
- case 'dmxBenchStop':v40bench.stop=true;return;
- case 'dmxBenchExport':dmxBenchExport();return;
- case 'dmxBenchReset':dmxBenchExclusive(()=>{if(confirm('Bisherige Benchmark-Antworten verwerfen?')){if(globalThis.ValcrestBenchmarkV40.clear(localStorage)){v40bench=dmxBenchEmpty();benchRevision=benchRaw()}else{v40bench.message='Lokaler Zwischenstand konnte nicht gelöscht werden.'}modal(dmxBenchModal())}});return;
- case 'dmxBenchBack':modal(dmxModal());return;
- case 'dmxBenchBundled':{dmxBenchBundled();return}
- case 'dmxSpeedClear':{try{localStorage.removeItem('valcrest.dmSpeed')}catch(_){}U.dmxDev=true;modal(dmxModal());return}
- case 'dmxFaultsClear':{try{localStorage.removeItem('valcrest.dmFaults')}catch(_){}U.dmxDev=true;modal(dmxModal());return}
- case 'dmxDevToggle':{U.dmxDev=!U.dmxDev;return}
- case 'dmxNeu':{U.dmxDev=true;try{localStorage.setItem('valcrest.dmNeu',dmxNeuOn()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
- case 'dmxV22':{try{localStorage.setItem('valcrest.dmV22.prompt',dmxV22On()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
- case 'dmxUsageReset':if(dmUsage&&confirm('Alle lokal erfassten Tokenmessdaten zurücksetzen? Spielstand und API-Keys bleiben erhalten.')){dmUsage.reset();modal(dmxModal())}return;
+ case 'dmxBenchOpen':if(!devIsHero())return;modal(dmxBenchModal());return;
+ case 'dmxBenchRun':if(!devIsHero())return;dmxBenchRun();return;
+ case 'dmxBenchStop':if(!devIsHero())return;v40bench.stop=true;return;
+ case 'dmxBenchExport':if(!devIsHero())return;dmxBenchExport();return;
+ case 'dmxBenchReset':if(!devIsHero())return;dmxBenchExclusive(()=>{if(confirm('Bisherige Benchmark-Antworten verwerfen?')){if(globalThis.ValcrestBenchmarkV40.clear(localStorage)){v40bench=dmxBenchEmpty();benchRevision=benchRaw()}else{v40bench.message='Lokaler Zwischenstand konnte nicht gelöscht werden.'}modal(dmxBenchModal())}});return;
+ case 'dmxBenchBack':if(!devIsHero())return;modal(dmxModal());return;
+ case 'dmxBenchBundled':if(!devIsHero())return;{dmxBenchBundled();return}
+ case 'dmxSpeedClear':if(!devIsHero())return;{try{localStorage.removeItem('valcrest.dmSpeed')}catch(_){}U.dmxDev=true;modal(dmxModal());return}
+ case 'dmxFaultsClear':if(!devIsHero())return;{try{localStorage.removeItem('valcrest.dmFaults')}catch(_){}U.dmxDev=true;modal(dmxModal());return}
+ case 'dmxDevToggle':if(!devIsHero())return;{U.dmxDev=!U.dmxDev;return}
+ case 'dmxNeu':if(!devIsHero())return;{U.dmxDev=true;try{localStorage.setItem('valcrest.dmNeu',dmxNeuOn()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
+ case 'dmxV22':if(!devIsHero())return;{try{localStorage.setItem('valcrest.dmV22.prompt',dmxV22On()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
+ case 'dmxUsageReset':if(!devIsHero())return;if(dmUsage&&confirm('Alle lokal erfassten Tokenmessdaten zurücksetzen? Spielstand und API-Keys bleiben erhalten.')){dmUsage.reset();modal(dmxModal())}return;
  case 'dmxProv':U.dmxProv=DMXP[ds.v]?ds.v:'claude';U.dmxMsg='';modal(dmxModal());return;
  case 'dmxCopy':{const p=U.dmxProv||(dmxCfg()||{}).prov||'claude',r=dmxRing()[p];vcCopyText(r&&r.key,(DMXP[p]?DMXP[p].n+'-':'')+(DMXP[p]&&DMXP[p].cf?'Worker-Passwort':'Key'));return}
  case 'dmxPaste':{const done=t=>{const i=$('#dmxKey');if(i){i.value=String(t||'').trim();i.focus()}};try{navigator.clipboard.readText().then(done).catch(()=>toast('Einfügen nicht erlaubt – ins Feld tippen und dort einfügen.'))}catch(e){toast('Einfügen nicht erlaubt – ins Feld tippen und dort einfügen.')}return}
