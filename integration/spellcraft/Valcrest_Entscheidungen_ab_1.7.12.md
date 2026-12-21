@@ -1048,3 +1048,9 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - Der Spellcraft-Kampfcode steht nicht mehr verstreut in `data/app/04-kampf.js`, sondern in drei Modulen, die direkt nach der Kampfengine laden: `04a-spellcraft-grundlagen.js` (Host-Grenzen, Familien 1–9, Signale, Strukturen, Schall), `04b-spellcraft-familien.js` (Befehl, Illusion, Stasis, Nullzone, Gegenzauber, Seuche, Konstrukte, Beschwörung, Impuls) und `04c-spellcraft-geschichte.js` (Zauber außerhalb des Kampfes). `04-kampf.js` enthält nur noch die Engine (Raster, Akteure, Verbündete, Treffer, Gegnerzug).
 - Reine Verschiebung: kein Zeichen der Regeln geändert, gleicher globaler Gültigkeitsbereich, gleiche Ladereihenfolge vor 05–09; Seite, Service Worker und Dateiliste stimmen überein (`tests/app-files.cjs`), die Freigabe stempelt alle Dateien.
 - Nächster Schritt: feste Andockpunkte der Engine (Zug beginnt, Angriff, Bewegung, Runde endet) statt einzelner Aufrufe aus der Engine in die Module.
+
+## 83 · Ein Kampfsystem, Schritt 3: feste Andockpunkte der Kampfengine (21.12.2026)
+
+- Die Engine hat feste Andockpunkte (`COMBAT_HOOKS` in `04-kampf.js`): Kampf beginnt, Heldenzug beginnt, neue Runde, Gegnerphase beginnt, ein Gegner beginnt seinen Zug. Die Engine kennt dort keine einzelnen Zauber mehr; die Spellcraft-Module melden sich in einer Andockliste am Ende von `04c-spellcraft-geschichte.js` an, deren Reihenfolge die Aufrufreihenfolge ist (Elementschild, Stärkung, Gestalt, Sensorik, Illusionen, Nullzone, Gegenzauber, Konstrukt, Beschwörung, Impuls, Vitalität; Tarnung, Verbündete; Impuls, Seuche, Festhalten, Stasis).
+- Keine Regeländerung; einzig das Ende des Verwurzelns läuft jetzt nach allen Rundenwirkungen statt zwischen Beschwörung und Impuls (ohne Auswirkung).
+- Abfragen der Engine an Zauberwirkungen (Nullzone, Trugbilder, Szenen, Tarnung, Auren) bleiben benannte Modulfunktionen.
