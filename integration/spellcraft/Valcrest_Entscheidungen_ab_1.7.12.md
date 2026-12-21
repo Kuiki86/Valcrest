@@ -1032,3 +1032,25 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - Native Anbindung in `data/app/04-kampf.js`: gemeinsame existierende Stoßfolge als `gForceStep`; Casting über `spellcraftPersonalCast`, Kosten und Kern-EP wie vorherige Familien, Zielprüfung und W20, sofortige Auflösung, Start jedes Gegnerzugs, Sperre pro Runde, Dauer beim Heldenzug. Das Feld ist Teil des bestehenden Kampfzustands; keine neue Speicherschnittstelle.
 - Verzauberungsunterricht bei Liora Vane (005 nach Verwirrung III), Mana 4 und bestehendes Lehr-/Kaufverfahren. In der Spieloberfläche Modus, reales Arena-Zentrum, Feldfläche und Restdauer; am Rang IV freie Verschiebung. Keine künstliche Entdeckung oder automatische Implementierung weiterer Fusionen.
 - Abnahme erfordert Claudes reale Host-Verträge `personal-combat.contract.cjs`, `lesson-order.contract.cjs` und `native-personal-browser.contract.py` (Unterricht, Klicken, Bewegung, sichtbares Feld, freie Aktion, Reload); dieser Entwurf bleibt ungeprüft bis CI auf genau diesem neuen Commit läuft. Noch keine Freigabe auf main/live.
+
+## 81 · Ein Kampfsystem: Verbündete als Akteure der Engine (21.12.2026, Autor: „Ich will nicht zwei parallele Systeme, sondern sauber ein System“)
+
+- Beschworene Wesen und Konstrukte sind Kampfteilnehmer der Engine (`c.allies`): Position, LP (Auge und Klinge: keine, nicht angreifbar), RK, Zustände. Die Zauber halten nur noch ihren eigenen Zustand (Rang, Befehl, Dauer, `allyId`).
+- Für alle gleich: Belegung (`gUnitAt`/`gFree` – niemand, auch der Held, betritt ein belegtes Feld), Zielwahl der Gegner (`allyTargetFor`), Angriff auf Verbündete (`allyAttacked`, dieselben Würfe und Zustandschancen wie gegen den Helden), Schaden und Zustände (`allyHurt`, `allyCond`), Umweltgefahren, Festhalten (`heldBy` für Griff und Netz).
+- Kombinationen: eine Funktion `elementCombo` für Gegner und Verbündete (vorher im Gegnertreffer eingebaut und für Beschwörungen nachgebaut). Folge: „Wind facht das Feuer an“ setzt jetzt wie bei Gegnern die ganze Seite in Brand (2 Runden) statt nur +2 Runden auf das getroffene Wesen (Abweichung von 79, dort selbst festgelegt).
+- Zustandsablauf eines Verbündeten wie im Gegnerzug: Dauer, Brennen/Gift/Blutung, Gefahren, betäubt/gefroren setzt aus, verängstigt setzt mit 50 % aus, Wahn, Blutung bei Bewegung. Gilt jetzt auch für die Ätherische Hand. Abweichung von 79 (dort selbst festgelegt: verängstigt = kein Angriff).
+- Festgehalten (Hand, Spinnennetz) und verwurzelt/festgefroren: Verwurzeln endet jetzt am Rundenende statt schon zu Beginn des Gegnerzugs; vorher hatte „1 Runde nicht bewegen“ keine Wirkung (Fehler behoben).
+- Alte Spielstände mitten im Kampf werden beim Laden übernommen (Entscheidung 52).
+- Tests: `personal-combat.contract.cjs` (92, davon ein neuer Test für Belegung, Zustände der Hand und Übernahme alter Stände), Browsertest.
+
+## 82 · Ein Kampfsystem, Schritt 2: Spellcraft als Module der Kampfengine (21.12.2026)
+
+- Der Spellcraft-Kampfcode steht nicht mehr verstreut in `data/app/04-kampf.js`, sondern in drei Modulen, die direkt nach der Kampfengine laden: `04a-spellcraft-grundlagen.js` (Host-Grenzen, Familien 1–9, Signale, Strukturen, Schall), `04b-spellcraft-familien.js` (Befehl, Illusion, Stasis, Nullzone, Gegenzauber, Seuche, Konstrukte, Beschwörung, Impuls) und `04c-spellcraft-geschichte.js` (Zauber außerhalb des Kampfes). `04-kampf.js` enthält nur noch die Engine (Raster, Akteure, Verbündete, Treffer, Gegnerzug).
+- Reine Verschiebung: kein Zeichen der Regeln geändert, gleicher globaler Gültigkeitsbereich, gleiche Ladereihenfolge vor 05–09; Seite, Service Worker und Dateiliste stimmen überein (`tests/app-files.cjs`), die Freigabe stempelt alle Dateien.
+- Nächster Schritt: feste Andockpunkte der Engine (Zug beginnt, Angriff, Bewegung, Runde endet) statt einzelner Aufrufe aus der Engine in die Module.
+
+## 83 · Ein Kampfsystem, Schritt 3: feste Andockpunkte der Kampfengine (21.12.2026)
+
+- Die Engine hat feste Andockpunkte (`COMBAT_HOOKS` in `04-kampf.js`): Kampf beginnt, Heldenzug beginnt, neue Runde, Gegnerphase beginnt, ein Gegner beginnt seinen Zug. Die Engine kennt dort keine einzelnen Zauber mehr; die Spellcraft-Module melden sich in einer Andockliste am Ende von `04c-spellcraft-geschichte.js` an, deren Reihenfolge die Aufrufreihenfolge ist (Elementschild, Stärkung, Gestalt, Sensorik, Illusionen, Nullzone, Gegenzauber, Konstrukt, Beschwörung, Impuls, Vitalität; Tarnung, Verbündete; Impuls, Seuche, Festhalten, Stasis).
+- Keine Regeländerung; einzig das Ende des Verwurzelns läuft jetzt nach allen Rundenwirkungen statt zwischen Beschwörung und Impuls (ohne Auswirkung).
+- Abfragen der Engine an Zauberwirkungen (Nullzone, Trugbilder, Szenen, Tarnung, Auren) bleiben benannte Modulfunktionen.

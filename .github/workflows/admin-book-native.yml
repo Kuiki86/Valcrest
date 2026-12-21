@@ -41,7 +41,7 @@ jobs:
           for name in index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png; do git show "d04aab8036c0dd919a8a99302e6dabcbcd8d218b:$name" > "$legacy/$name"; done
           for name in "$stage"/data/*; do if [ "$(basename "$name")" != app ]; then ln -s "$name" "$legacy/data/$(basename "$name")"; fi; done
           mkdir -p "$legacy/data/app"
-          for name in "$stage"/data/app/*.js; do git show "d04aab8036c0dd919a8a99302e6dabcbcd8d218b:data/app/$(basename "$name")" > "$legacy/data/app/$(basename "$name")"; done
+          for name in "$stage"/data/app/*.js; do if git cat-file -e "d04aab8036c0dd919a8a99302e6dabcbcd8d218b:data/app/$(basename "$name")" 2>/dev/null; then git show "d04aab8036c0dd919a8a99302e6dabcbcd8d218b:data/app/$(basename "$name")" > "$legacy/data/app/$(basename "$name")"; fi; done  # app files added later are not part of the earlier release
           for f in data/app/03-fortschritt-welt.js data/app/05-orte-darstellung.js data/app/08-oberflaeche.js sw.js; do node --check "$stage/$f"; done
           node -e 'const fs=require("node:fs"),a=require("node:assert/strict"),c=require("node:crypto"),base="data/books/liber-duodecim/",m=JSON.parse(fs.readFileSync(base+"manifest.json"));let total=0;for(const p of m.chapters){const b=fs.readFileSync(base+p.path),head=Buffer.from("blob "+b.length+"\0");a.equal(c.createHash("sha1").update(head).update(b).digest("hex"),p.sourceBlob);a.equal(b.toString("utf8").trim().split(/\s+/).length,p.wordCount);total+=p.wordCount}a.equal(total,18751)'
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$stage" > /tmp/admin-book-http.log 2>&1 &
