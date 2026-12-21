@@ -188,3 +188,16 @@ function spellcraftArenaCommit(c,r,action){
  }
  c.g.combat2=r.arena;c.g.t=r.arena.terrain;
 }
+/* ============ Andockliste: Spellcraft an den Punkten der Kampfengine ============
+   Reihenfolge = Aufrufreihenfolge (Entscheidung 83). */
+combatOn('combatStart',spellcraftStoryFormToCombat);
+combatOn('heroTurnBegin',spellcraftSignalTick);
+combatOn('roundStart',c=>{if(c.spellcraftShield&&--c.spellcraftShield.remaining<=0){delete c.spellcraftShield;clog('Der Elementschild erlischt.')}});
+for(const f of [spellcraftBoostTick,spellcraftFormTick,spellcraftSensorTick,spellcraftIllusionTick,spellcraftNullTick,spellcraftReactionExpire,spellcraftConstructTick,spellcraftSummonTick,spellcraftImpulseTick])combatOn('roundStart',f);
+combatOn('roundStart',c=>{const v=H().spellcraftVitality;if(v&&v.combatRun===c.spellcraftRun&&--v.remaining<=0)spellcraftVitalityEnd('duration')});
+combatOn('enemyPhaseStart',c=>{c.spellcraftCamoUsed=false});
+combatOn('enemyPhaseStart',alliesAct);
+combatOn('enemyTurnStart',(c,e)=>{spellcraftImpulseResolve(c,e)});
+combatOn('enemyTurnStart',(c,e)=>{if(e.scPlague)spellcraftPlagueTurn(e)});
+combatOn('enemyTurnStart',(c,e)=>{if(e.heldBy)allyHeldTurn(c,e)});
+combatOn('enemyTurnStart',(c,e)=>!!e.scStasis&&spellcraftStasisTurn(e));
