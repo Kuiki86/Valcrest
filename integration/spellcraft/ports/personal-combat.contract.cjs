@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=["newGame", "startCombat", "C", "H", "hurtHero", "heroTurnStart", "payCost", "spellcraftPersonalSpells", "spellcraftPersonalCast", "spellcraftPersonalCost", "persistInit", "persistValid", "rc11EffectiveStat", "maxHp", "spellcraftVitalitySettle", "heroCond", "rc11ForcedHeroMove", "rc11MoveBudget", "spellcraftLightContact", "enemyTurn", "inG", "gFree", "attack", "weaponsInBag", "IT", "spellcraftFormOptions", "spellcraftFormAttack", "spellcraftFormBlocks", "gReach", "gk", "coreRank", "spellcraftPersonalRank", "spellcraftSceneAvoid", "spellcraftInNullzone", "spellcraftBannOptions", "rc11EnemySpellBlocked", "roleAct", "chkBonus", "maxMana", "spellcraftReactionExpire", "PATHS", "SUBAB", "subName", "rc11DuelCounter", "spellcraftPersonalKnown", "spellcraftFamilyLabel", "EL", "elMult", "spellcraftCommandList", "hitEnemy", "dHero", "spellcraftConstructAct", "spellcraftHeldTurn", "spellcraftConstructTick", "gMk", "spellcraftTakeDecoy", "gMoveEnemyToward", "spellcraftSummonAct", "spellcraftSummonCommand", "spellcraftSummonTick", "spellcraftWebTurn", "spellcraftSummonOriginal", "spellcraftSummonOptions", "spellcraftSummonTarget", "spellcraftSummonHit", "spellcraftShadowAura", "spellcraftGhostDistracts", "spellcraftSummonCond", "spellcraftSummonHurt", "spellcraftWardMove", "spellcraftWardRemote", "spellcraftWardRelease", "spellcraftWardReconcile", "spellcraftWardTargets", "spellcraftWardInteract", "gHeroMove", "gCombat2Action", "gCombat2Remember", "spellcraftSignalTick", "spellcraftSignalObserve", "spellcraftSignalPulse", "spellcraftSignalKnown", "spellcraftSignalConcentration", "spellcraftSignalLearnItem", "spellcraftImpulseResolve", "spellcraftImpulseAdjust", "spellcraftImpulseActive", "spellcraftImpulseResists", "spellcraftImpulseTick", "spellcraftImpulseCell", "gPush"];
+const names=["newGame", "startCombat", "C", "H", "hurtHero", "heroTurnStart", "payCost", "spellcraftPersonalSpells", "spellcraftPersonalCast", "spellcraftPersonalCost", "persistInit", "persistValid", "rc11EffectiveStat", "maxHp", "spellcraftVitalitySettle", "heroCond", "rc11ForcedHeroMove", "rc11MoveBudget", "spellcraftLightContact", "enemyTurn", "inG", "gFree", "attack", "weaponsInBag", "IT", "spellcraftFormOptions", "spellcraftFormAttack", "spellcraftFormBlocks", "gReach", "gk", "coreRank", "spellcraftPersonalRank", "spellcraftSceneAvoid", "spellcraftInNullzone", "spellcraftBannOptions", "rc11EnemySpellBlocked", "roleAct", "chkBonus", "maxMana", "spellcraftReactionExpire", "PATHS", "SUBAB", "subName", "rc11DuelCounter", "spellcraftPersonalKnown", "spellcraftFamilyLabel", "EL", "elMult", "spellcraftCommandList", "hitEnemy", "dHero", "spellcraftConstructAct", "spellcraftHeldTurn", "spellcraftConstructTick", "gMk", "spellcraftTakeDecoy", "gMoveEnemyToward", "spellcraftSummonAct", "spellcraftSummonCommand", "spellcraftSummonTick", "spellcraftWebTurn", "spellcraftSummonOriginal", "spellcraftSummonOptions", "spellcraftSummonTarget", "spellcraftSummonHit", "spellcraftShadowAura", "spellcraftGhostDistracts", "spellcraftSummonCond", "spellcraftSummonHurt", "spellcraftWardMove", "spellcraftWardRemote", "spellcraftWardRelease", "spellcraftWardReconcile", "spellcraftWardTargets", "spellcraftWardInteract", "gHeroMove", "gCombat2Action", "gCombat2Remember", "spellcraftSignalTick", "spellcraftSignalObserve", "spellcraftSignalPulse", "spellcraftSignalKnown", "spellcraftSignalConcentration", "spellcraftSignalLearnItem", "spellcraftImpulseResolve", "spellcraftImpulseAdjust", "spellcraftImpulseActive", "spellcraftImpulseResists", "spellcraftImpulseTick", "spellcraftImpulseCell", "gPush","mkEnemy","spellcraftEnemyHears","spellcraftSoundPropagation","spellcraftSoundCast","spellcraftSoundAnchor"];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -886,4 +886,30 @@ test('families 14 + 15: real impulse movement crosses native ward and begins a m
  A.equal(s.spellcraft.wardAlarms?.length,1,'real forced entry triggers actual ward');
  A.ok(c.scSignals[0].pending.length>0,'impulse is newly created confirmed magic');
  g.spellcraftSignalTick(c);A.ok(c.scSignals[0].rows.length>0);
+});
+
+test('Schallweben uses native mana, original propagation and actual hearing with no damage or guaranteed movement',()=>{
+ const g=h.load(names),c=h.combat(g,[{name:'Wache',tier:'normal',level:1},{name:'Skelett',untot:true},{name:'Golem',konstrukt:true},{name:'Hörender Golem',konstrukt:true,hearing:true},{name:'Taube Wache',hearing:false}]),s=g.S(),hero=g.H(),E=g.window.ValcrestSpellcraftCombat;
+ s.spellcraft={revision:0,personal:{'lesson-G-034':{schemaVersion:1,source:'lesson',experimental:false,effectId:'G-034',name:'Schallweben',family:'acoustic',rank:1}}};
+ c.g.h=[0,0];c.g.t={};c.g.combat2=null;hero.mana=20;
+ c.en.forEach((e,i)=>{e.x=i===4?0:i%3+1;e.y=i===4?1:2+Math.floor(i/3)});
+ const before=c.en.map(e=>({hp:e.hp,x:e.x,y:e.y}));const cast=x=>g.spellcraftPersonalCast('lesson-G-034',x);
+ A.equal(E.acoustic.mana,3);A.deepEqual(JSON.parse(JSON.stringify(E.acoustic.requirements)),[['kraftstoss',2]]);
+ A.equal(cast('4:4'),false);A.equal(hero.mana,20);A.equal(cast('1:1'),true);A.equal(hero.mana,17);
+ A.deepEqual(c.en.map(e=>!!e.scHearing),[true,false,false,true,false]);A.deepEqual(c.en.map(e=>({hp:e.hp,x:e.x,y:e.y})),before);
+ A.equal(hero.coreXp['G-034'],1);A.equal(c.en[0].scHearing.strength,100);
+ c.en.forEach(e=>delete e.scHearing);c.g.t={'0,1':'deckung'};A.equal(cast('1:1'),true);A.equal(hero.mana,14);A.ok(c.en.every(e=>!e.scHearing));
+ c.g.medium=false;A.equal(cast('1:1'),false);A.equal(hero.mana,14);
+ c.g.medium=true;s.spellcraft.personal['lesson-G-034'].rank=5;A.equal(cast('1:1'),false);
+ const a={x:0,y:0},b={x:2,y:2},silence=[{mastery:5,activeCells:[{x:1,y:1,z:0}]}];A.equal(E.acoustic.geometry.propagate(a,b,{medium:true,silence}).strength,0);
+});
+test('combat AI may investigate a heard signal, but sight and existing tactical decisions take precedence',()=>{
+ const {g,c,hero}=setup(),e=c.en[0];e.x=0;e.y=0;e.ranged=false;e.el='phys';e.role='fighter';e.hearing=true;
+ c.g.h=[4,4];c.g.cp=null;delete c.g.z;
+ const arena={seed:79,tiles:Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)})),objects:[],terrain:{},zones:[]};c.g.combat2=arena;c.g.t={};
+ const args={arena,grid:c.g,enemies:c.en,enemy:e,heroHp:hero.hp,legalMove:(x,y)=>x===1&&y===0,perception:{kind:'sound',x:2,y:0,strength:100},heroVisible:false};
+ const plan=g.window.ValcrestEnemyTactics.plan;
+ A.equal(plan({...args,heroVisible:true}),null);A.equal(plan({...args,perception:null}),null);
+ A.deepEqual(JSON.parse(JSON.stringify(plan(args))),{type:'move',x:1,y:0,reason:'sound'});
+ A.equal(plan({...args,legalMove:()=>false}),null);e.scRooted=true;A.equal(plan(args),null);
 });

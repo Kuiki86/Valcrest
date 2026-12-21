@@ -25,7 +25,7 @@ const design=require('./research-index').designSnapshot(),c=require('./catalog')
 require('../../../data/spellcraft-combat-engines.js');
 const teacherSubject={'npc_magistra-ilvane-sorrel':'elementar','npc_magister-corvin-hale':'bann','npc_meisterin-liora-vane':'geist','npc_alt-druide-hesper-moos':'natur','npc_magister-varek-dunmoor':'verboten'};
 function game(){
- const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','PROF_SPELLCRAFT','spellcraftCoreOffers','spellcraftCorePrice','spellcraftBuyCore','canProfLesson','profLessonReward','kraftLesson','KRAFTSCHULE','profModal','SUBJ','CORES','H','spellcraftCoreReady'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
+ const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','PROF_SPELLCRAFT','spellcraftCoreOffers','spellcraftCorePrice','spellcraftBuyCore','canProfLesson','profLessonReward','kraftLesson','kraftSchallLesson','kraftSchallReady','KRAFTSCHULE','profModal','SUBJ','CORES','H','spellcraftCoreReady'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
  g.newGame({name:'Test',gender:'w',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
  return g;
 }
@@ -62,7 +62,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012','018','005']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -175,4 +175,13 @@ test('002 is learned after Runenwall and remains an official core',()=>{
  const g=game(),h=g.H();h.cores=h.cores.filter(x=>x!=='runenwall');
  g.profLessonReward('runen');A.ok(h.cores.includes('runenwall'));g.profLessonReward('runen');
  const e=g.S().spellcraft.personal['lesson-002'];A.equal(e.effectId,'002');A.equal(e.family,'ward');A.equal(e.experimental,false);
+});
+
+test('Schallweben is a separate secret Wispel lesson from Kraftstoß II only',()=>{
+ const g=game(),s=g.S(),h=g.H();h.cu=10000;s.rep.Schattenhand=40;s.loc='gosse';s.min=1300;
+ h.cores=h.cores.filter(k=>!g.KRAFTSCHULE[2].cores.includes(k));h.cores.push('kraftstoss');h.coreXp={kraftstoss:29};s.study={kraft:2,kraftSchall:3};
+ A.equal(g.kraftSchallReady(),false);A.equal(g.kraftSchallLesson(),false);A.equal(h.cu,10000);
+ h.coreXp.kraftstoss=30;A.equal(g.kraftSchallReady(),true);A.equal(g.kraftSchallLesson(),true);A.equal(h.cu,9750);A.equal(s.study.kraft,2);
+ A.equal(s.spellcraft.personal['lesson-G-034'].family,'acoustic');A.equal(s.flags.kraftL,1);A.equal(g.kraftSchallLesson(),false);A.equal(h.cu,9750);
+ A.equal(Object.values(g.PROF_SCHOOLS).some(x=>x[2].includes('G-034')),false);
 });

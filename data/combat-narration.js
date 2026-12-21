@@ -21,7 +21,7 @@ function selectActions(entries,max=12){
 }
 function actionHighlights(previous,event){
  const list=Array.isArray(previous)?previous:[];
- if(event?.kind==="fall"){if(!["scratch","light","moderate","severe","fatal"].includes(event.result))return list;}else if(!event||!["weapon","spell","enemy","artifact"].includes(event.kind)||!["hit","miss","critical","defeated","blocked","heal","shield","levitate","deflect","haste","coat","trap","persist","delayed","backfire","fizzle","enemyHeal","surge","phase","reinforce","chargeAttack","dodge","split","eject","surrender","escape","rage","corrode","poison","ambush","rescue","reflect","counter","nova","absorb"].includes(event.result))return list;
+ if(event?.kind==="fall"){if(!["scratch","light","moderate","severe","fatal"].includes(event.result))return list;}else if(!event||!["weapon","spell","enemy","artifact"].includes(event.kind)||!["hit","miss","critical","defeated","blocked","heal","shield","levitate","deflect","haste","coat","trap","persist","delayed","backfire","fizzle","enemyHeal","surge","phase","reinforce","chargeAttack","dodge","split","eject","surrender","escape","rage","corrode","poison","ambush","rescue","reflect","counter","nova","absorb","sound","investigate"].includes(event.result))return list;
  const clean=v=>typeof v==="string"?v.replace(/[\u0000-\u001f\u007f]/g," ").slice(0,100):"";
  const e={kind:event.kind,name:clean(event.name),element:clean(event.element),target:clean(event.target),result:event.result};if(event.kind==="enemy"&&["melee","ranged","power"].includes(event.mode))e.mode=event.mode;
  if(!e.name)return list;
