@@ -1054,3 +1054,10 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - Die Engine hat feste Andockpunkte (`COMBAT_HOOKS` in `04-kampf.js`): Kampf beginnt, Heldenzug beginnt, neue Runde, Gegnerphase beginnt, ein Gegner beginnt seinen Zug. Die Engine kennt dort keine einzelnen Zauber mehr; die Spellcraft-Module melden sich in einer Andockliste am Ende von `04c-spellcraft-geschichte.js` an, deren Reihenfolge die Aufrufreihenfolge ist (Elementschild, Stärkung, Gestalt, Sensorik, Illusionen, Nullzone, Gegenzauber, Konstrukt, Beschwörung, Impuls, Vitalität; Tarnung, Verbündete; Impuls, Seuche, Festhalten, Stasis).
 - Keine Regeländerung; einzig das Ende des Verwurzelns läuft jetzt nach allen Rundenwirkungen statt zwischen Beschwörung und Impuls (ohne Auswirkung).
 - Abfragen der Engine an Zauberwirkungen (Nullzone, Trugbilder, Szenen, Tarnung, Auren) bleiben benannte Modulfunktionen.
+
+## 84 · Ein Kampfsystem, Schritt 4: alte Engine im Kampf abgelöst (21.12.2026, Autor: „Ablösen“)
+
+- `data/spellcraft-combat-engines.js` ist Spielcode: einmal aus den Original-Engines übernommen, wird nicht mehr aus dem Spellcraft-Arbeitsordner gebaut. Das Bauskript `build-combat-engines.cjs` und seine Aktualitätsprüfung entfallen; der Code nennt den Arbeitsordner nicht mehr.
+- Die Kampftests vergleichen gegen übernommene Referenzwerte (`integration/spellcraft/ports/combat-reference.json`, über `combat-reference.cjs`) statt gegen den Arbeitsordner. Die Werte sind genau die, die die Tests vorher von den Engines erhielten (einmal aufgezeichnet, gleiche Prüfungen). Neu aufgezeichnet wird nur bei einer bewussten, vom Autor freigegebenen Regeländerung.
+- Kampf und Kampftests laufen ohne den Arbeitsordner. Ihn braucht weiterhin nur die Forschungswerkstatt (Forschung, Wiederentdeckung, Katalog) sowie der eine Test, der die Wiederentdeckung der Signalfusionen über die Werkstatt prüft.
+- Neue Zauber und Regeländerungen entstehen ab jetzt direkt im Spiel (Module 04a–04c), nicht mehr über den Arbeitsordner.

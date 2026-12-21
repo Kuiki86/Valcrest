@@ -1,14 +1,15 @@
 'use strict';
+const {ref}=require('./combat-reference.cjs');// adopted reference values (decision 84)
 // Decision 60, family 1 (element shields) in the real native combat code:
 // cost from the original fusion quote, shield from the unchanged
 // shield_engine, absorption before the native shield, duration, save shape.
 // Usage: node --test personal-combat.contract.cjs   (repository root as cwd)
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
-const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
+const shield=ref('shield_engine'),fusion=ref('fusion_engine');
 const names=["newGame", "startCombat", "C", "H", "hurtHero", "heroTurnStart", "payCost", "spellcraftPersonalSpells", "spellcraftPersonalCast", "spellcraftPersonalCost", "persistInit", "persistValid", "rc11EffectiveStat", "maxHp", "spellcraftVitalitySettle", "heroCond", "rc11ForcedHeroMove", "rc11MoveBudget", "spellcraftLightContact", "enemyTurn", "inG", "gFree", "attack", "weaponsInBag", "IT", "spellcraftFormOptions", "spellcraftFormAttack", "spellcraftFormBlocks", "gReach", "gk", "coreRank", "spellcraftPersonalRank", "spellcraftSceneAvoid", "spellcraftInNullzone", "spellcraftBannOptions", "rc11EnemySpellBlocked", "roleAct", "chkBonus", "maxMana", "spellcraftReactionExpire", "PATHS", "SUBAB", "subName", "rc11DuelCounter", "spellcraftPersonalKnown", "spellcraftFamilyLabel", "EL", "elMult", "spellcraftCommandList", "hitEnemy", "dHero", "spellcraftConstructAct", "spellcraftHeldTurn", "spellcraftConstructTick", "gMk", "spellcraftTakeDecoy", "gMoveEnemyToward", "spellcraftSummonAct", "spellcraftSummonCommand", "spellcraftSummonTick", "spellcraftSummonOriginal", "spellcraftSummonOptions", "spellcraftShadowAura", "spellcraftGhostDistracts", "spellcraftWardMove", "spellcraftWardRemote", "spellcraftWardRelease", "spellcraftWardReconcile", "spellcraftWardTargets", "spellcraftWardInteract", "gHeroMove", "gCombat2Action", "gCombat2Remember", "spellcraftSignalTick", "spellcraftSignalObserve", "spellcraftSignalPulse", "spellcraftSignalKnown", "spellcraftSignalConcentration", "spellcraftSignalLearnItem", "spellcraftImpulseResolve", "spellcraftImpulseAdjust", "spellcraftImpulseActive", "spellcraftImpulseResists", "spellcraftImpulseTick", "spellcraftImpulseCell", "gPush", "mkEnemy", "spellcraftEnemyHears", "spellcraftSoundPropagation", "spellcraftSoundCast", "spellcraftSoundAnchor", "spellcraftStructureTargets", "spellcraftConstructUnit", "spellcraftSummonUnit", "allyAll", "allyCond", "allyHurt", "allyAttacked", "allyTargetFor", "allyHeldTurn", "alliesAct"];
-const vitality=require('../valcrest_spellcraft_work/vitality_engine');
-const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
+const vitality=ref('vitality_engine');
+const strengthening=ref('strengthening_engine'),sc=ref('spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
 function setup(effectId='pair:arkanschild:funke',rank=1,family='elementShield'){
  const g=h.load(names),c=h.combat(g),s=g.S(),hero=g.H();
@@ -16,8 +17,8 @@ function setup(effectId='pair:arkanschild:funke',rank=1,family='elementShield'){
  for(const e of c.en)e.hp=999;
  return {g,c,s,hero};
 }
-test('the browser engine bundle is the unchanged original engine and up to date',()=>{
- require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'build-combat-engines.cjs'),'--check'],{cwd:root,stdio:'pipe'});
+test('the combat engine data is game code and matches the adopted reference (decision 84)',()=>{
+ A.ok(!require('node:fs').readFileSync(path.join(root,'data/spellcraft-combat-engines.js'),'utf8').includes('valcrest_spellcraft_work'),'no build path into the Spellcraft working folder');
  const {g}=setup(),E=g.window.ValcrestSpellcraftCombat;
  A.deepEqual({...E.shield.profiles},{...shield.profiles});
  for(const id of Object.keys(shield.profiles))A.deepEqual([...E.quotes[id]],[1,2,3,4].map(r=>fusion.quote(id,50,r,{master:false})));
@@ -103,7 +104,7 @@ test('family 3 tables are the original vitality rules',()=>{
  const {g}=setup(),E=g.window.ValcrestSpellcraftCombat.vitality;
  A.deepEqual([...E.rules].map(x=>({...x})),[1,2,3,4,5].map(r=>{const x=vitality.rules(r);return {bonus:x.bonus,duration:x.duration};}));
  A.equal(E.core,'019');A.equal(E.coreMana,sc.inspect('019').mana);A.deepEqual({...E.fusions},{'pair:019:arkanschild':'bastion','pair:019:heiligeslicht':'light','pair:019:steinhaut':'steadfast'});
- for(const [id,effect] of Object.entries(E.fusions))A.equal(require('./catalog').operation(id).effect,effect);A.equal(E.bastionDivisor,4);
+ for(const [id,effect] of Object.entries(E.fusions))A.equal(ref('port:catalog').operation(id).effect,effect);A.equal(E.bastionDivisor,4);
 });
 test('blessing: max and current LP up for the combat, refresh, duration end and combat end as in vitality_engine',()=>{
  for(const rank of [1,5]){
@@ -134,7 +135,7 @@ test('Titanengestalt absorbs up to its rank before shields (fusion_rules.absorb)
  g.hurtHero(2,'phys',null);A.equal(hero.hp,hp,'2 ≤ rank 3 absorbed');g.hurtHero(5,'phys',null);A.equal(hero.hp,hp-2);
 });
 // Decision 64: host meaning of the fusion_rules.modifiers magnitudes.
-const rules=require('../valcrest_spellcraft_work/fusion_rules');
+const rules=ref('fusion_rules');
 test('engine modifiers: steadfast and light give the rank, GES movement the rank',()=>{
  A.match(rules.modifiers.toString(),/stunResistance:v\.rank,pushResistance:v\.rank/);
  A.match(rules.modifiers.toString(),/lightDamage=v\.rank/);A.match(rules.modifiers.toString(),/movement=b\.rank/);
@@ -181,7 +182,7 @@ test('Segen des Lichts: a melee hit by the hero on an undead is contact too',()=
  A.ok(c.log.slice(log).some(l=>/Segen des Lichts: .* erleidet 2 Lichtschaden/.test(typeof l==='string'?l:l.t??JSON.stringify(l))),'contact damage on the hero hit');
 });
 // Decision 65: core rank by use (native core XP) and family 4, Gestaltwandlung.
-const transformation=require('../valcrest_spellcraft_work/transformation_engine');
+const transformation=ref('transformation_engine');
 const coreEntry=(effectId,family)=>({schemaVersion:1,source:'lesson',experimental:false,effectId,name:'Test',family,rank:1});
 function formSetup(effectId='G-023',family='transformation',xp=0){
  const g=h.load(names),c=h.combat(g),s=g.S(),hero=g.H();
@@ -285,7 +286,7 @@ test('animal form: stances allowed, other origin abilities blocked; Riposte stri
  g.enemyTurn();const d=999-e.hp;A.ok(d>=2+sm&&d<=12+sm,'Riposte as wolf: 2W6+'+sm+', got '+d);
 });
 // Decision 67: Erkenntnis in combat.
-const fusionRules=require('../valcrest_spellcraft_work/fusion_rules'),perception=require('../valcrest_spellcraft_work/perception_engine');
+const fusionRules=ref('fusion_rules'),perception=ref('perception_engine');
 function insightSetup(effectId,rank=1,family='insight',enemies){
  const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
  s.spellcraft={revision:0,personal:{D1:family==='insight'?entry(effectId,rank,'insight'):coreEntry(effectId,family)}};hero.mana=99;hero.coreXp={};
@@ -294,7 +295,7 @@ function insightSetup(effectId,rank=1,family='insight',enemies){
 }
 const lines=(c,from)=>c.log.slice(from).map(l=>typeof l==='string'?l:l.t??JSON.stringify(l));
 test('family 5 tables: insight limits and sensor rules from the engine',()=>{
- const {g}=insightSetup('pair:ERK-01:heiligeslicht'),I=g.window.ValcrestSpellcraftCombat.insight,c=require('./catalog');
+ const {g}=insightSetup('pair:ERK-01:heiligeslicht'),I=g.window.ValcrestSpellcraftCombat.insight,c=ref('port:catalog');
  for(const [id,f] of Object.entries(I.fusions)){const op=c.operation(id);A.equal(f.effect,op.effect);
   A.deepEqual(f.limits.map(x=>({...x})),[1,2,3,4].map(r=>fusionRules.insightLimits({cores:op.cores,effect:op.effect},r)));
   A.deepEqual([...g.window.ValcrestSpellcraftCombat.quotes[id]],[1,2,3,4].map(r=>fusion.quote(id,50,r,{master:false})));}
@@ -347,7 +348,7 @@ test('story-only insights and the non-combat cores are listed in the spellbook b
  A.equal(g.spellcraftPersonalCast('A'),false);
 });
 // Decision 70: Imperativer Impuls in combat.
-const imperative=require('../valcrest_spellcraft_work/imperative_engine');
+const imperative=ref('imperative_engine');
 function cmdSetup(effectId='018',family='command',xp=0,enemies){
  const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
  s.spellcraft={revision:0,personal:{D1:family==='command'?coreEntry(effectId,family):entry(effectId,1,family)}};hero.mana=99;hero.coreXp={'018':xp};
@@ -399,7 +400,7 @@ test('commanded turns: halt, komm and lass-fallen without attack; flieh moves aw
  {const {g,c}=cmdSetup(),e=c.en[0];e.scCommand={cmd:'schlaf',round:c.round};g.hitEnemy(e,3,'phys',{src:'Test'});A.equal(e.scCommand,undefined,'sleep ends on damage');}
 });
 // Decision 71: Illusionen in combat.
-const illusion=require('../valcrest_spellcraft_work/illusion_engine');
+const illusion=ref('illusion_engine');
 function illuSetup(effectId,family,xp=0,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
  s.spellcraft={revision:0,personal:{D1:coreEntry(effectId,family)}};hero.mana=99;hero.coreXp={[effectId]:xp};
  for(const e of c.en){e.hp=e.max=40;e.atk=99;e.dmg=[2,1];e.db=0}c.target=c.en[0].id;return {g,c,s,hero}}
@@ -434,7 +435,7 @@ test('Sphärentrug: square of the engine side toward the target; enemies outside
  for(let i=0;i<5;i++)g.heroTurnStart();A.equal(c.scScene,undefined);
 });
 // Decision 72: Zeitstasis.
-const temporal=require('../valcrest_spellcraft_work/temporal_engine');
+const temporal=ref('temporal_engine');
 function stasisSetup(rank=1,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
  s.spellcraft={revision:0,personal:{D1:entry(temporal.STASIS,rank,'stasis')}};hero.mana=99;
  for(const e of c.en){e.hp=e.max=40;e.atk=99;e.dmg=[2,1];e.db=0;e.ranged=false}c.target=c.en[0].id;return {g,c,s,hero}}
@@ -484,7 +485,7 @@ test('Gezielter Bann: veil by level, shield by tier, own magical conditions with
  A.equal(g.spellcraftBannOptions({...entry('pair:004:ERK-01',1,'bann')}).find(x=>x.id==='shield').ok,false);
 });
 // Decision 74: Gegenzauber and Sphärenkonter.
-const reactionE=require('../valcrest_spellcraft_work/reaction_engine');
+const reactionE=ref('reaction_engine');
 function reactSetup(effectId,rank=1,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
  s.spellcraft={revision:0,personal:{R:entry(effectId,rank,'reaction')}};hero.mana=40;for(const e of c.en){e.hp=e.max=40;e.atk=99;e.dmg=[3,1];e.db=0}c.target=c.en[0].id;return {g,c,s,hero}}
 const rollSeq=(g,arr)=>{let i=0;g.math.random=()=>{const v=arr[Math.min(i,arr.length-1)];i++;return v}};
@@ -517,7 +518,7 @@ test('Sphärenkonter: an element ranged hit is turned back on the attacker; mele
   roll(g,20);const hp=hero.hp;g.enemyTurn();A.ok(hero.hp<hp,'melee element attack not redirected');A.ok(c.scReaction);}
 });
 // Decision 75: Seuchenfluch.
-const infectionE=require('../valcrest_spellcraft_work/infection_engine');
+const infectionE=ref('infection_engine');
 function plagueSetup(xp=0,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
  s.spellcraft={revision:0,personal:{P:coreEntry('003','infection')}};hero.mana=40;hero.coreXp={'003':xp};for(const e of c.en){e.hp=e.max=200;e.atk=-99;e.ranged=false}c.target=c.en[0].id;return {g,c,s,hero}}
 test('Seuchenfluch: engine table; touch only; resistance with level + constitution by tier against 10 + rank + INT; undead immune',()=>{
@@ -538,7 +539,7 @@ test('Seuchenfluch: periodic damage at the carrier turn, spreads to touching ene
 });
 
 // Decision 76: Konstrukte.
-const constructsE=require('../valcrest_spellcraft_work/controlled_constructs');
+const constructsE=ref('controlled_constructs');
 function constructSetup(id,family,enemies,rank=1){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
  s.spellcraft={revision:0,personal:{K:family==='construct'?coreEntry(id,'construct'):{...entry(id,rank,'constructFusion')}}};hero.mana=60;hero.coreXp={};for(const e of c.en){e.hp=e.max=200;e.atk=-99;e.ranged=false}c.target=c.en[0].id;return {g,c,s,hero}}
 const free=(g,c,e,d)=>{const [hx,hy]=c.g.h;for(const [x,y] of [[hx+d,hy],[hx-d,hy],[hx,hy+d],[hx,hy-d]])if(g.inG(x,y)&&g.gFree(x,y)){e.x=x;e.y=y;return true}return false};
@@ -581,7 +582,7 @@ test('Konstrukte: duration ends them; Bannklinge; inactive in a Nullzone',()=>{
 });
 
 // Decision 77: Wesenbeschwörung.
-const summonE=require('../valcrest_spellcraft_work/summon_engine'),summonScale=require('../valcrest_spellcraft_work/summon_scaling');
+const summonE=ref('summon_engine'),summonScale=ref('summon_scaling');
 function summonSetup(rank,enemies){const g=h.load(names),c=h.combat(g,enemies),s=g.S(),hero=g.H();
  s.spellcraft={revision:0,personal:{B:{...coreEntry('G-026','summon'),rank}}};hero.mana=80;hero.coreXp={};for(const e of c.en){e.hp=e.max=300;e.atk=-99;e.ranged=false}c.target=c.en[0].id;return {g,c,s,hero}}
 test('Wesenbeschwörung: animals by rank, values from the approved concept scaled 60-100 %, bear elite, one field next to the hero',()=>{
@@ -740,7 +741,7 @@ function wardSetup(rank=1){
  return {g,c,s,hero,a,b,cast};
 }
 test('002 uses official rules, real carrier, rank limit, mana and usual core XP; hidden and fake IDs never bind',()=>{
- const {g,c,s,hero,a,b,cast}=wardSetup(),R=g.window.ValcrestSpellcraftCombat.ward,orig=require('../valcrest_spellcraft_work/rune_permission');
+ const {g,c,s,hero,a,b,cast}=wardSetup(),R=g.window.ValcrestSpellcraftCombat.ward,orig=ref('rune_permission');
  for(let i=1;i<=5;i++)A.deepEqual(JSON.parse(JSON.stringify(R.rules(i))),orig.rules(i));
  A.equal(g.spellcraftPersonalCost(s.spellcraft.personal['lesson-002']),2);
  A.equal(cast('fake'),false);A.equal(cast('ward-hidden'),false);A.equal(cast(a.instanceId,'hostile'),false);A.equal(hero.mana,90);
@@ -807,7 +808,7 @@ function signalSetup(rank=4){
  return {...x,e,signalCast:(key,stations,anchorId=null,excluded=[])=>g.spellcraftPersonalCast(key,JSON.stringify({stations,anchorId,excluded}))};
 }
 test('signal fusions: canonical original costs and rules and exactly two native rediscoveries',()=>{
- const orig=require('../valcrest_spellcraft_work/signal_fusion_engine'),d=require('./local-discovery-host'),catalog=require('./catalog'),{g}=signalSetup(),E=g.window.ValcrestSpellcraftCombat;
+ const orig=ref('signal_fusion_engine'),d=require('./local-discovery-host'),catalog=require('./catalog'),{g}=signalSetup(),E=g.window.ValcrestSpellcraftCombat;
  for(const id of [EARLY,NET])for(let r=1;r<=4;r++){A.deepEqual(JSON.parse(JSON.stringify(E.signal.profiles[id].rules[r-1])),orig.rules(id,r));A.equal(E.quotes[id][r-1],fusion.quote(id,50,r,{master:false}));}
  A.deepEqual(catalog.spellSnapshot().entries.filter(e=>d.familyOf(e)==='signalFusion').map(e=>e.id).sort(),[EARLY,NET].sort());
 });
@@ -924,7 +925,7 @@ function structureSetup(rank=1){
  return {...x,objects,object:id=>objects.find(o=>o.instanceId===id)};
 }
 test('015/016 bundle projects the exact original registry and rank I-IV rules',()=>{
- const {g}=structureSetup(),orig=require('../valcrest_spellcraft_work/structure_engine'),E=g.window.ValcrestSpellcraftCombat;
+ const {g}=structureSetup(),orig=ref('structure_engine'),E=g.window.ValcrestSpellcraftCombat;
  for(const id of [orig.DIS,orig.REPAIR]){
   const core=E.structure.cores[id];A.equal(core.mana,sc.inspect(id).mana);A.deepEqual(JSON.parse(JSON.stringify(core.requirements)),sc.inspect(id).requirements);
   for(let rank=1;rank<=4;rank++)A.deepEqual(JSON.parse(JSON.stringify(core.rules[rank-1])),orig.rule(id,rank));

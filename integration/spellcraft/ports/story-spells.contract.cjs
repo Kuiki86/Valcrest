@@ -1,4 +1,5 @@
 'use strict';
+const {ref}=require('./combat-reference.cjs');// adopted reference values (decision 84)
 // Decision 68: Spellcraft outside combat in the real game code. Story insights
 // go to the DM with a fixed spoiler limit; Arkane Analyse is resolved by the
 // game (curses never shown); Gestaltwandlung in the story with world minutes,
@@ -6,7 +7,7 @@
 // Usage: node --test story-spells.contract.cjs   (repository root as cwd)
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),host=require(path.join(root,'tests/helpers/host.cjs'));
-const fusion=require('../valcrest_spellcraft_work/fusion_engine'),sc=require('../valcrest_spellcraft_work/spellcraft'),transformation=require('../valcrest_spellcraft_work/transformation_engine');
+const fusion=ref('fusion_engine'),sc=ref('spellcraft'),transformation=ref('transformation_engine');
 const names=['newGame','H','C','IT','CURSES','buildPrompt','chkBonus','rc11EffectiveStat','castOutside','startCombat','advMin','spellcraftStoryVeil',
  'spellcraftStoryCast','spellcraftStorySpells','spellcraftStoryFormDM','spellcraftStorySettle','spellcraftFormBlocks','spellcraftPersonalSpells','SPELLCRAFT_STORY_GUARD'];
 const personal=(effectId,family,rank=1)=>({schemaVersion:1,source:'lesson',experimental:false,effectId,name:'Test '+effectId,family,rank});

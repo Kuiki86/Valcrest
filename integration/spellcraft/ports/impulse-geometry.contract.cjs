@@ -2,7 +2,7 @@
 // Contract across both actual consumers of the original field math.
 // Browser bundle is loaded in an isolated VM without DOM, network or host state.
 const test=require('node:test'),A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const G=require('../valcrest_spellcraft_work/impulse_geometry');
+const G=require('./combat-reference.cjs').ref('impulse_geometry');// adopted reference values (decision 84)
 const box=vm.createContext({structuredClone});
 const root=path.resolve(__dirname,'../../..');
 vm.runInContext(fs.readFileSync(path.join(root,'data/spellcraft-combat-engines.js'),'utf8'),box);

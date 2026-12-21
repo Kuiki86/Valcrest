@@ -69,7 +69,6 @@ if [[ -f "$base/../discovery/registry.mjs" ]]; then
   # Decision 59: rediscovery of an unknown native core as an experimental spell.
   if [[ -n "${CHROME:-}" && -n "${ARCANE_RESEARCH_SHA:-}" ]]; then python3 "$base/ports/native-rediscovery-browser.contract.py" "$host"; fi
   # Decision 60: personal Spellcraft spells in the native combat (family: element shields).
-  node "$base/ports/build-combat-engines.cjs" --check
   node --test "$base/ports/personal-combat.contract.cjs"
   node --test "$base/ports/impulse-geometry.contract.cjs"
   node --test "$base/ports/story-spells.contract.cjs"
