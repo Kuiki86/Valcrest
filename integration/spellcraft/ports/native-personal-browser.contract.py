@@ -190,7 +190,7 @@ try:
         page.wait_for_function("!U.busy&&!U.play&&!!C().scConstruct")
         assert page.locator('.t-construct').count()>=1
         page.evaluate("()=>{spellcraftConstructAct(C());render();}")
-        assert page.evaluate("()=>C().en[0].scHeld")==True
+        assert page.evaluate("()=>!!C().en[0].heldBy")==True
         page.evaluate("()=>{Math.random=window.__rnd}")
         # Decision 77: Wesenbeschwörung via the animal choice; the command button changes the order.
         page.wait_for_function("!U.busy&&!U.play")
