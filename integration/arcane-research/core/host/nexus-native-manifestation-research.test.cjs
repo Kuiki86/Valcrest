@@ -24,13 +24,20 @@ test('all generated infection and manifestation proposals meet original position
  for(const row of project().rows)for(const [i,t] of row.tieredTasks.entries()){
   const first=infectionTask(row,t,i+1),next=rootManifestation(row,t,i+1)??manifestationTask(row,t,i+1),proposal=first??next;
   const state=progress.profiles.find(p=>p.id===row.id),chosen=state?.tasks[i]?.proposal;
-  if(!chosen?.source?.startsWith('FAMILY:native-'))continue;
-  A.deepEqual(chosen,proposal,row.id);if(first)infection++;else manifestation++;
+  const source=chosen?.reviewSource??chosen?.source;
+  if(!source?.startsWith('FAMILY:native-infection')&&!source?.startsWith('FAMILY:native-manifestation'))continue;
+  A.ok(proposal,row.id);
+  if(state.approvedPoolMember){
+   // Approved profiles retain their original commit-bound specs and review metadata.
+   A.equal(chosen.source,'EXPLICIT_APPROVAL');A.equal(chosen.reviewSource,proposal.source);
+   A.deepEqual(chosen.spec,proposal.spec,row.id);A.equal(chosen.learningGoal,proposal.learningGoal,row.id);A.equal(chosen.limitation,proposal.limitation,row.id);
+  }else A.deepEqual(chosen,proposal,row.id);
+  if(first)infection++;else manifestation++;
   A.equal(proposal.spec.tier,t.tier,row.id);A.equal(proposal.position,i+1,row.id);
   const q=assess(proposal.spec,C.types.indexOf(t.type),t.tier);A.equal(q.status,'MODEL_AND_PLANNER_PASS',row.id+':'+JSON.stringify(q));
   A.deepEqual(q.samples.map(x=>x.seed),[0,7,23]);
   for(const seed of [0,7,23]){const p=instantiate(proposal.spec,seed),s=M.solve(p);A.ok(s.solutions.length>0&&M.evaluate(p,s.solutions[0]).ok,row.id);}
   A.ok(state&&!state.drawAllowed,row.id);A.equal(state.approvedPoolMember,Approved.profiles.some(x=>x.id===row.id));
  }
- A.equal(infection,4);A.equal(manifestation,53);
+ A.equal(infection,4);A.equal(manifestation,61);
 });

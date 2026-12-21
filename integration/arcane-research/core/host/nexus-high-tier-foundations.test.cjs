@@ -29,9 +29,9 @@ test('high-tier native families get a first real tier III research task with no 
   A.ok(state.requiresTierV&&!state.tierVLocked&&!state.drawAllowed,row.id);
   A.throws(()=>Approved.puzzle(row.id,'not-approved',0,0),/NEXUS_APPROVED_PROFILE/,row.id);
  }
- A.equal(count,32);
+ A.equal(count,36);
 });
-test('fourteen additional tier IV tasks use the owner-approved two-network geometry, preserving native task positions',()=>{
+test('sixteen additional tier IV tasks use the owner-approved two-network geometry, preserving native task positions',()=>{
  const progress=load();let count=0;
  for(const row of project().rows)for(const [i,t] of row.tieredTasks.entries()){
   const proposal=tierIVFoundation(row,t,i+1);if(!proposal)continue;
@@ -48,7 +48,7 @@ test('fourteen additional tier IV tasks use the owner-approved two-network geome
   const state=progress.profiles.find(p=>p.id===row.id);
   if(!state.approvedPoolMember)A.deepEqual(state.tasks[i].proposal,proposal,row.id);A.ok(state.requiresTierV&&!state.tierVLocked&&!state.drawAllowed,row.id);
  }
- A.equal(count,14);
+ A.equal(count,16);
 });
 test('41 tier V investigations retain original difficulty and must be qualified before entering the draw',()=>{
  const progress=load();let count=0;
