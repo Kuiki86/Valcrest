@@ -3,7 +3,8 @@
 // progression or synthetic rank data is introduced in the UI.
 const A=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const root=__dirname+'/..',read=p=>fs.readFileSync(root+'/'+p,'utf8');
-const book=read('data/app/08-oberflaeche.js'),basis=read('data/app/01-basis.js'),world=read('data/app/03-fortschritt-welt.js'),combat=read('data/app/04-kampf.js');
+const book=read('data/app/08-oberflaeche.js'),basis=read('data/app/01-basis.js'),world=read('data/app/03-fortschritt-welt.js'),combat=require('./helpers/game-source.cjs').appFiles().filter(f=>/\/04/.test(f)).map(read).join('\n');// engine and its Spellcraft modules (04-kampf, 04a–04c)
+
 const slice=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
 const rows=[];
 const c=vm.createContext({console,structuredClone,window:{},S:{hero:{coreXp:{}},spells:[{id:'one',core:'funke',uses:0},{id:'two',core:'funke',uses:0}]},rows,esc:s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])),CORES:{funke:{n:'Funke'}},H:()=>c.S.hero,maxHp:()=>40});
