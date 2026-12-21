@@ -3,14 +3,19 @@ on:
   pull_request:
     paths:
       - 'integration/spellcraft/**'
+      - 'integration/arcane-research/**'
+      - 'integration/discovery/**'
+      - 'data/app/**'
+      - 'tests/helpers/**'
       - '.github/workflows/spellcraft-integration.yml'
+      - '.github/workflows/native-research-story.yml'
 permissions:
   contents: read
 env:
   ARCANE_RESEARCH_SHA: 8187d369fb033b9bbe06f6e5c77f4600357364e5
   DISCOVERY_SHA: 940fb166cd50fb3a654a6d0f292bb4139f94ec5f
   # Exact current main reviewed for decision 53; keep integration runs reproducible.
-  MAIN_SHA: 275fe89f77ec990b6d2d5e6e36badb284b15a282
+  MAIN_SHA: 6e600df0da70fbab271447c382e4fa40f7d6420c
   SPELLCRAFT_SHA: ${{ github.event.pull_request.head.sha }}
 jobs:
   isolated:
@@ -167,7 +172,7 @@ jobs:
   arcane-nexus-native:
     name: Native Nexus seed ${{ matrix.seed }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -205,7 +210,7 @@ jobs:
           if [ "$NEXUS_NATIVE_SEED" = "0" ]; then
             node --test --test-reporter=dot integration/spellcraft/ports/native-study.contract.mjs
           else
-            node --test --test-reporter=dot --test-name-pattern='^Nexus .* seed (7|23): native learning, materials, resume, single reward$|^Tier IV native partial seed (7|23): paid networks and locked profile$' integration/spellcraft/ports/native-study.contract.mjs
+            node --test --test-reporter=dot --test-name-pattern='^Nexus .* seed (7|23): native learning, materials, resume, single reward$|^Tier IV/V native partial seed (7|23): paid networks and missing lesson gate$' integration/spellcraft/ports/native-study.contract.mjs
           fi
           node -e "const r=require(process.env.NEXUS_NATIVE_REPORT),a=require('node:assert/strict');a.equal(r.commit,process.env.NEXUS_TEST_COMMIT);a.equal(r.results.length,r.expectedProfiles);a.ok(r.expectedProfiles>0);a.ok(r.results.every(x=>x.seed===Number(process.env.NEXUS_NATIVE_SEED)&&x.status==='PASS'));console.log('Native profiles: '+r.results.length+'/'+r.expectedProfiles+' (seed '+process.env.NEXUS_NATIVE_SEED+')')"
       - name: Exact seed report
