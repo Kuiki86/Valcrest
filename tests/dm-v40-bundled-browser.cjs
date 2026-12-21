@@ -16,6 +16,7 @@ const assert=require('node:assert/strict');
    const page=await context.newPage();
    const errors=[];page.on('pageerror',e=>errors.push(String(e)));
    await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
+   await page.evaluate(()=>{S={...(S||{}),hero:{...(S?.hero||{}),name:'admin_dev'}}});
    await page.locator('[data-a="dmxOpen"]').first().click({timeout:30000});
    await page.locator('#mbox details summary',{hasText:'Entwicklung'}).click();
    await page.locator('#mbox [data-a="dmxBenchOpen"]').click();
