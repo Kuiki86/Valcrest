@@ -288,6 +288,15 @@ try:
         page.locator('[data-a="structurePick"][data-v="lesson-016"]').click()
         page.locator('#mbox [data-a="personalCast"][data-x="structure-browser-mirror"]').click()
         page.wait_for_function("!U.busy&&!U.play&&C().g.combat2.objects.find(o=>o.instanceId==='structure-browser-mirror').hp===3")
+        # Schallweben learned from the separate native Wispel lesson, then cast through the real arena picker.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("""()=>{S.combat=null;closeModal();S.loc='gosse';S.rep.Schattenhand=40;S.min=1300;S.flags.kraftL=0;H().cu=10000;if(!H().cores.includes('kraftstoss'))H().cores.push('kraftstoss');H().coreXp={...H().coreXp,kraftstoss:30};S.study={...S.study,kraftSchall:3};window.dm=()=>{};if(!kraftSchallLesson())throw Error('Wispel sound lesson failed');startCombat([{name:'Wache',tier:'normal',level:1,hearing:true}]);const c=C(),e=c.en[0];c.g.h=[1,3];c.g.cp=null;delete c.g.z;e.x=3;e.y=1;e.hp=e.max=999;e.atk=-99;c.g.combat2={seed:79,tiles:Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)})),objects:[],terrain:{},zones:[]};c.g.t={};H().mana=80;window.__soundXP=coreXP('G-034');U.busy=false;U.play=false;U.cmenu='zau';render();}""")
+        page.locator('[data-a="soundPick"][data-v="lesson-G-034"]').click()
+        assert page.locator('#mbox').get_by_text('Schallpunkt wählen').count()
+        page.locator('#mbox [data-a="personalCast"][data-v="lesson-G-034"][data-x="2:3"]').click()
+        page.wait_for_function("!U.busy&&!U.play")
+        assert page.evaluate("()=>coreXP('G-034')===window.__soundXP+1&&C()?.log.some(l=>String(l).includes('Schallsignal ertönt'))")
+        assert page.evaluate("()=>C()?.en[0]?.hp===999")
         # Decision 68: outside combat through the real cast menu; the DM call is captured.
         page.wait_for_function("!U.busy&&!U.play")
         page.evaluate("()=>{S.combat=null;closeModal();S.spellcraft.personal['lesson-ERK-03']={schemaVersion:1,source:'lesson',experimental:false,effectId:'ERK-03',name:'Sphärenortung',family:'tracking',rank:1};H().mana=40;window.__dm=[];window.dm=a=>{window.__dm.push(a)};U.busy=false;render();modal(castModal());}")
