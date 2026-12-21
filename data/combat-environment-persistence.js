@@ -1,7 +1,7 @@
 /* Compact, versioned location snapshots; never persist transient hazards or combatants. */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory(require("./combat-environment.js"));else root.ValcrestEnvironmentPersistence=factory(root.ValcrestEnvironment);})(typeof globalThis!=="undefined"?globalThis:this,function(E){
 "use strict";
-const fields=["hidden","discovered","instanceId","objectId","x","y","hp","state","lit","disabled","contents","orientation","lightColor","fireColor","coverOverride"];
+const fields=["salvageForbidden","missingMatter","protected","quest","artifact","hidden","discovered","instanceId","objectId","x","y","hp","state","lit","disabled","contents","orientation","lightColor","fireColor","coverOverride"];
 const states=new Set(["intact","damaged","destroyed","ash","charred","burning","wet","frozen","broken","overturned"]);
 const key=(x,y)=>x+","+y;
 function validLocation(id){return typeof id==="string"&&/^[A-Z]{3}-[0-9]{3}$/.test(id);}
