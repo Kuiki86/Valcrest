@@ -6,7 +6,7 @@
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=require('../valcrest_spellcraft_work/shield_engine'),fusion=require('../valcrest_spellcraft_work/fusion_engine');
-const names=["newGame", "startCombat", "C", "H", "hurtHero", "heroTurnStart", "payCost", "spellcraftPersonalSpells", "spellcraftPersonalCast", "spellcraftPersonalCost", "persistInit", "persistValid", "rc11EffectiveStat", "maxHp", "spellcraftVitalitySettle", "heroCond", "rc11ForcedHeroMove", "rc11MoveBudget", "spellcraftLightContact", "enemyTurn", "inG", "gFree", "attack", "weaponsInBag", "IT", "spellcraftFormOptions", "spellcraftFormAttack", "spellcraftFormBlocks", "gReach", "gk", "coreRank", "spellcraftPersonalRank", "spellcraftSceneAvoid", "spellcraftInNullzone", "spellcraftBannOptions", "rc11EnemySpellBlocked", "roleAct", "chkBonus", "maxMana", "spellcraftReactionExpire", "PATHS", "SUBAB", "subName", "rc11DuelCounter", "spellcraftPersonalKnown", "spellcraftFamilyLabel", "EL", "elMult", "spellcraftCommandList", "hitEnemy", "dHero", "spellcraftConstructAct", "spellcraftHeldTurn", "spellcraftConstructTick", "gMk", "spellcraftTakeDecoy", "gMoveEnemyToward", "spellcraftSummonAct", "spellcraftSummonCommand", "spellcraftSummonTick", "spellcraftWebTurn", "spellcraftSummonOriginal", "spellcraftSummonOptions", "spellcraftSummonTarget", "spellcraftSummonHit", "spellcraftShadowAura", "spellcraftGhostDistracts", "spellcraftSummonCond", "spellcraftSummonHurt", "spellcraftWardMove", "spellcraftWardRemote", "spellcraftWardRelease", "spellcraftWardReconcile", "spellcraftWardTargets", "spellcraftWardInteract", "gHeroMove", "gCombat2Action", "gCombat2Remember", "spellcraftSignalTick", "spellcraftSignalObserve", "spellcraftSignalPulse", "spellcraftSignalKnown", "spellcraftSignalConcentration", "spellcraftSignalLearnItem", "spellcraftImpulseResolve", "spellcraftImpulseAdjust", "spellcraftImpulseActive", "spellcraftImpulseResists", "spellcraftImpulseTick", "spellcraftImpulseCell", "gPush"];
+const names=["newGame", "startCombat", "C", "H", "hurtHero", "heroTurnStart", "payCost", "spellcraftPersonalSpells", "spellcraftPersonalCast", "spellcraftPersonalCost", "persistInit", "persistValid", "rc11EffectiveStat", "maxHp", "spellcraftVitalitySettle", "heroCond", "rc11ForcedHeroMove", "rc11MoveBudget", "spellcraftLightContact", "enemyTurn", "inG", "gFree", "attack", "weaponsInBag", "IT", "spellcraftFormOptions", "spellcraftFormAttack", "spellcraftFormBlocks", "gReach", "gk", "coreRank", "spellcraftPersonalRank", "spellcraftSceneAvoid", "spellcraftInNullzone", "spellcraftBannOptions", "rc11EnemySpellBlocked", "roleAct", "chkBonus", "maxMana", "spellcraftReactionExpire", "PATHS", "SUBAB", "subName", "rc11DuelCounter", "spellcraftPersonalKnown", "spellcraftFamilyLabel", "EL", "elMult", "spellcraftCommandList", "hitEnemy", "dHero", "spellcraftConstructAct", "spellcraftHeldTurn", "spellcraftConstructTick", "gMk", "spellcraftTakeDecoy", "gMoveEnemyToward", "spellcraftSummonAct", "spellcraftSummonCommand", "spellcraftSummonTick", "spellcraftWebTurn", "spellcraftSummonOriginal", "spellcraftSummonOptions", "spellcraftSummonTarget", "spellcraftSummonHit", "spellcraftShadowAura", "spellcraftGhostDistracts", "spellcraftSummonCond", "spellcraftSummonHurt", "spellcraftWardMove", "spellcraftWardRemote", "spellcraftWardRelease", "spellcraftWardReconcile", "spellcraftWardTargets", "spellcraftStructureTargets", "spellcraftWardInteract", "gHeroMove", "gCombat2Action", "gCombat2Remember", "spellcraftSignalTick", "spellcraftSignalObserve", "spellcraftSignalPulse", "spellcraftSignalKnown", "spellcraftSignalConcentration", "spellcraftSignalLearnItem", "spellcraftImpulseResolve", "spellcraftImpulseAdjust", "spellcraftImpulseActive", "spellcraftImpulseResists", "spellcraftImpulseTick", "spellcraftImpulseCell", "gPush"];
 const vitality=require('../valcrest_spellcraft_work/vitality_engine');
 const strengthening=require('../valcrest_spellcraft_work/strengthening_engine'),sc=require('../valcrest_spellcraft_work/spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -886,4 +886,52 @@ test('families 14 + 15: real impulse movement crosses native ward and begins a m
  A.equal(s.spellcraft.wardAlarms?.length,1,'real forced entry triggers actual ward');
  A.ok(c.scSignals[0].pending.length>0,'impulse is newly created confirmed magic');
  g.spellcraftSignalTick(c);A.ok(c.scSignals[0].rows.length>0);
+});
+
+function structureSetup(rank=1){
+ const x=wardSetup(rank),{g,c,s}=x,E=g.window.ValcrestEnvironment;
+ s.spellcraft.personal.dis={schemaVersion:1,source:'lesson',experimental:false,effectId:'015',name:'Arkane Desintegration',family:'structure',rank};
+ s.spellcraft.personal.rep={schemaVersion:1,source:'lesson',experimental:false,effectId:'016',name:'Arkane Rekonstruktion',family:'structure',rank};
+ const put=(type,x,y,id,hp,flags={})=>({...E.instantiate(type,x,y,id),...(hp===undefined?{}:{hp}),...flags});
+ const objects=[put('crate',1,2,'crate'),put('mirror',2,3,'mirror',1,{state:'damaged'}),put('pipe',0,3,'metal',3),
+ put('wall',2,4,'wall'),put('crate',0,4,'protected',4,{quest:true}),put('generator',1,4,'hextech',2),put('crate',2,2,'gone',0,{state:'destroyed'}),put('crate',3,3,'hidden',3,{hidden:true})];
+ c.g.combat2.objects=objects;c.g.combat2.terrain=E.terrain(objects);c.g.t=c.g.combat2.terrain;
+ return {...x,objects,object:id=>objects.find(o=>o.instanceId===id)};
+}
+test('015/016 bundle projects the exact original registry and rank I-IV rules',()=>{
+ const {g}=structureSetup(),orig=require('../valcrest_spellcraft_work/structure_engine'),E=g.window.ValcrestSpellcraftCombat;
+ for(const id of [orig.DIS,orig.REPAIR]){
+  const core=E.structure.cores[id];A.equal(core.mana,sc.inspect(id).mana);A.deepEqual(JSON.parse(JSON.stringify(core.requirements)),sc.inspect(id).requirements);
+  for(let rank=1;rank<=4;rank++)A.deepEqual(JSON.parse(JSON.stringify(core.rules[rank-1])),orig.rule(id,rank));
+ }
+});
+test('015 changes real object and terrain; no loot, forged target, protected object, hidden object or rank bypass',()=>{
+ const {g,c,s,hero,object}=structureSetup(1),mana=hero.mana,cash=hero.cu,xp=hero.xp,inventory=JSON.stringify(s.inv);
+ for(const id of ['fake','wall','protected','hextech','metal','gone','hidden'])A.equal(g.spellcraftPersonalCast('dis',id),false,id);
+ A.equal(hero.mana,mana);A.equal(hero.coreXp['015'],undefined);roll(g,1);
+ A.equal(g.spellcraftPersonalCast('dis','crate'),true);A.equal(object('crate').hp,0);A.equal(object('crate').state,'destroyed');A.equal(object('crate').salvageForbidden,true);
+ A.equal(c.g.t['1,2'],undefined);A.equal(hero.mana,mana-8);A.equal(hero.coreXp['015'],1);A.equal(hero.cu,cash);A.equal(hero.xp,xp);A.equal(JSON.stringify(s.inv),inventory);
+ A.equal(g.spellcraftPersonalCast('dis','crate'),false);A.equal(hero.mana,mana-8);
+});
+test('016 repairs existing damaged objects only, with existing profession bonus, without reviving or creating matter',()=>{
+ const {g,c,s,hero,object}=structureSetup(3),mana=hero.mana;roll(g,1);hero.profs.Schmied={lvl:5,xp:0};
+ for(const id of ['wall','gone','hextech','protected','crate'])A.equal(g.spellcraftPersonalCast('rep',id),false,id);
+ object('metal').missingMatter=true;A.equal(g.spellcraftPersonalCast('rep','metal'),false);delete object('metal').missingMatter;
+ A.equal(hero.mana,mana);A.equal(g.spellcraftPersonalCast('rep','metal'),true);
+ A.equal(object('metal').hp,8,'4d6 minimum + 25% native profession');A.equal(hero.mana,mana-2);A.equal(hero.coreXp['016'],1);
+ A.equal(g.spellcraftPersonalCast('rep','mirror'),true);A.equal(object('mirror').hp,3);A.equal(object('mirror').state,'intact');
+ A.equal(g.spellcraftPersonalCast('rep','mirror'),false);
+});
+test('structure ray, occupied target, nullzone and native experimental arena guard fail closed',()=>{
+ const {g,c,s,hero,object}=structureSetup(4),mana=hero.mana,E=g.window.ValcrestEnvironment;
+ c.en[0].x=1;c.en[0].y=2;A.equal(g.spellcraftPersonalCast('dis','crate'),false);c.en[0].x=4;c.en[0].y=0;
+ c.scNull={center:[1,2],stationary:true,radius:1,remaining:2};A.equal(g.spellcraftPersonalCast('dis','crate'),false);delete c.scNull;
+ const far=E.instantiate('crate',3,1,'far');c.g.combat2.objects.push(far);A.equal(g.spellcraftPersonalCast('dis','far'),false,'blocked diagonal corner');
+ s.spellcraft.nativeArenaHostVersion=1;c.spellcraftArenaGuards=[];A.equal(g.spellcraftPersonalCast('dis','crate'),false);A.equal(hero.mana,mana);A.equal(object('crate').hp,8);
+});
+test('structure damage and protection survive the existing environment snapshot',()=>{
+ const {g,c,object}=structureSetup(1),P=g.window.ValcrestEnvironmentPersistence;roll(g,1);A.equal(g.spellcraftPersonalCast('dis','crate'),true);
+ const a={...c.g.combat2,locationId:'ARK-001'},snap=P.capture(a,100);
+ A.equal(snap.objects.find(o=>o.instanceId==='crate').hp,0);A.equal(snap.objects.find(o=>o.instanceId==='crate').salvageForbidden,true);
+ A.equal(snap.objects.find(o=>o.instanceId==='protected').quest,true);
 });
