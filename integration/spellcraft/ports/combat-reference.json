@@ -303,6 +303,24 @@
    "quote[\"pair:012:sturmruf\",50,4,{\"master\":false}]": {
     "r": 5
    },
+   "quote[\"pair:015:frostsplitter\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:funke\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:giftklinge\",50,1,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:015:hexblitz\",50,1,{\"master\":false}]": {
+    "r": 11
+   },
+   "quote[\"pair:016:arkanschild\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:zeitschleife\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
    "quote[\"pair:018:G-034\",50,1,{\"master\":false}]": {
     "r": 6
    },

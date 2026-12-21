@@ -127,3 +127,12 @@ test('decision 77: Wesenbeschwörung is a narrative cast outside combat (decisio
 test('decision 78: elemental companions are narrative casts outside combat',()=>{
  const {g}=setup({F:fusionEntry('pair:G-026:funke','summonFusion')});const r=g.spellcraftStoryCast('F');A.equal(r.kind,'free');A.ok(r.text.includes('Feuerelementar'));
 });
+test('decision 85: Rekonstruktion in the story repairs own equipment by the game and narrates anything else',()=>{
+ const {g,s,h}=setup({R:personal('016','structure',2)},{'016':10});
+ A.ok(g.spellcraftStorySpells().some(([k])=>k==='R'));
+ const def=Object.keys(g.IT).find(k=>g.IT[k].k==='ruestung'&&g.IT[k].ac),it={uid:'arm1',def,placed:true,bonus:{dmg:0,ac:0},x:0,y:0,dur:0};s.inv.items.push(it);
+ const m=h.mana,r=g.spellcraftStoryCast('R','','item:arm1');A.equal(r.kind,'repair');A.ok(it.dur>0);A.equal(h.mana,m-sc.inspect('016').mana);
+ A.equal(g.spellcraftStoryCast('R','','item:arm1')?.kind,'repair','still damaged or already whole is no target unless below 100');
+ const n=g.spellcraftStoryCast('R','Ich wirke: das zerbrochene Rad','scene');A.equal(n.kind,'free');A.ok(n.text.includes('fehlende Teile entstehen nicht neu')&&n.text.includes('Ziehe kein weiteres Mana ab'));
+ A.equal(g.spellcraftStoryCast('R','','item:nope'),null);h.mana=0;A.equal(g.spellcraftStoryCast('R','','scene'),null);
+});
