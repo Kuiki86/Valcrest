@@ -7,7 +7,7 @@ const {ref}=require('./combat-reference.cjs');// adopted reference values (decis
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=ref('shield_engine'),fusion=ref('fusion_engine');
-const names=["newGame", "startCombat", "C", "H", "hurtHero", "heroTurnStart", "payCost", "spellcraftPersonalSpells", "spellcraftPersonalCast", "spellcraftPersonalCost", "persistInit", "persistValid", "rc11EffectiveStat", "maxHp", "spellcraftVitalitySettle", "heroCond", "rc11ForcedHeroMove", "rc11MoveBudget", "spellcraftLightContact", "enemyTurn", "inG", "gFree", "attack", "weaponsInBag", "IT", "spellcraftFormOptions", "spellcraftFormAttack", "spellcraftFormBlocks", "gReach", "gk", "coreRank", "spellcraftPersonalRank", "spellcraftSceneAvoid", "spellcraftInNullzone", "spellcraftBannOptions", "rc11EnemySpellBlocked", "roleAct", "chkBonus", "maxMana", "spellcraftReactionExpire", "PATHS", "SUBAB", "subName", "rc11DuelCounter", "spellcraftPersonalKnown", "spellcraftFamilyLabel", "EL", "elMult", "spellcraftCommandList", "hitEnemy", "dHero", "spellcraftConstructAct", "spellcraftHeldTurn", "spellcraftConstructTick", "gMk", "spellcraftTakeDecoy", "gMoveEnemyToward", "spellcraftSummonAct", "spellcraftSummonCommand", "spellcraftSummonTick", "spellcraftSummonOriginal", "spellcraftSummonOptions", "spellcraftShadowAura", "spellcraftGhostDistracts", "spellcraftWardMove", "spellcraftWardRemote", "spellcraftWardRelease", "spellcraftWardReconcile", "spellcraftWardTargets", "spellcraftWardInteract", "gHeroMove", "gCombat2Action", "gCombat2Remember", "spellcraftSignalTick", "spellcraftSignalObserve", "spellcraftSignalPulse", "spellcraftSignalKnown", "spellcraftSignalConcentration", "spellcraftSignalLearnItem", "spellcraftImpulseResolve", "spellcraftImpulseAdjust", "spellcraftImpulseActive", "spellcraftImpulseResists", "spellcraftImpulseTick", "spellcraftImpulseCell", "gPush", "mkEnemy", "spellcraftEnemyHears", "spellcraftSoundPropagation", "spellcraftSoundCast", "spellcraftSoundAnchor", "spellcraftStructureTargets", "spellcraftConstructUnit", "spellcraftSummonUnit", "allyAll", "allyCond", "allyHurt", "allyAttacked", "allyTargetFor", "allyHeldTurn", "alliesAct"];
+const names=["newGame", "startCombat", "C", "H", "hurtHero", "heroTurnStart", "payCost", "spellcraftPersonalSpells", "spellcraftPersonalCast", "spellcraftPersonalCost", "persistInit", "persistValid", "rc11EffectiveStat", "maxHp", "spellcraftVitalitySettle", "heroCond", "rc11ForcedHeroMove", "rc11MoveBudget", "spellcraftLightContact", "enemyTurn", "inG", "gFree", "attack", "weaponsInBag", "IT", "spellcraftFormOptions", "spellcraftFormAttack", "spellcraftFormBlocks", "gReach", "gk", "coreRank", "spellcraftPersonalRank", "spellcraftSceneAvoid", "spellcraftInNullzone", "spellcraftBannOptions", "rc11EnemySpellBlocked", "roleAct", "chkBonus", "maxMana", "spellcraftReactionExpire", "PATHS", "SUBAB", "subName", "rc11DuelCounter", "spellcraftPersonalKnown", "spellcraftFamilyLabel", "EL", "elMult", "spellcraftCommandList", "hitEnemy", "dHero", "spellcraftConstructAct", "spellcraftHeldTurn", "spellcraftConstructTick", "gMk", "spellcraftTakeDecoy", "gMoveEnemyToward", "spellcraftSummonAct", "spellcraftSummonCommand", "spellcraftSummonTick", "spellcraftSummonOriginal", "spellcraftSummonOptions", "spellcraftShadowAura", "spellcraftGhostDistracts", "spellcraftWardMove", "spellcraftWardRemote", "spellcraftWardRelease", "spellcraftWardReconcile", "spellcraftWardTargets", "spellcraftWardInteract", "gHeroMove", "gCombat2Action", "gCombat2Remember", "spellcraftSignalTick", "spellcraftSignalObserve", "spellcraftSignalPulse", "spellcraftSignalKnown", "spellcraftSignalConcentration", "spellcraftSignalLearnItem", "spellcraftImpulseResolve", "spellcraftImpulseAdjust", "spellcraftImpulseActive", "spellcraftImpulseResists", "spellcraftImpulseTick", "spellcraftImpulseCell", "gPush", "mkEnemy", "spellcraftEnemyHears", "spellcraftSoundPropagation", "spellcraftSoundCast", "spellcraftSoundAnchor", "spellcraftStructureTargets", "spellcraftConstructUnit", "spellcraftSummonUnit", "allyAll", "allyCond", "allyHurt", "allyAttacked", "allyTargetFor", "allyHeldTurn", "alliesAct", "spellcraftDisEnemyTargets", "spellcraftRepairItems", "spellcraftCorrosionTick", "spellcraftHeroCorrosionTick", "spellcraftStructureHp", "spellcraftStructureMax", "combatRun", "spellcraftStorySpells", "spellcraftStoryCast"];
 const vitality=ref('vitality_engine');
 const strengthening=ref('strengthening_engine'),sc=ref('spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -960,6 +960,61 @@ test('structure damage and protection survive the existing environment snapshot'
  const a={...c.g.combat2,locationId:'ARK-001'},snap=P.capture(a,100);
  A.equal(snap.objects.find(o=>o.instanceId==='crate').hp,0);A.equal(snap.objects.find(o=>o.instanceId==='crate').salvageForbidden,true);
  A.equal(snap.objects.find(o=>o.instanceId==='protected').quest,true);
+});
+
+// Decision 85: Strukturfusionen, Korrosion, 015 against enemies, stone and armour durability.
+function fusionStructure(rank=1){const x=structureSetup(rank),{s,g}=x,E=g.window.ValcrestEnvironment;
+ for(const id of ['pair:015:funke','pair:015:frostsplitter','pair:015:hexblitz','pair:015:leerenblick','pair:015:zeitriss','pair:016:arkanschild','pair:016:zeitschleife'])s.spellcraft.personal[id]={...entry(id,rank,'structureFusion')};
+ s.spellcraft.personal.korr={...entry('pair:015:giftklinge',rank,'corrosion')};x.hero.mana=200;
+ x.objects.push(E.instantiate('pillar',3,1,'pillar'),E.instantiate('statue',4,2,'statue'));return x}
+test('015 rank II takes down free-standing stone (pillar 30, statue 25); walls, rocks and rank I stay closed',()=>{
+ let {g,object}=fusionStructure(1);g.C().g.h=[3,2];A.equal(g.spellcraftPersonalCast('dis','pillar'),false,'stone needs rank II');
+ ({g,object}=fusionStructure(2));g.C().g.h=[3,2];A.equal(g.spellcraftStructureHp(object('pillar')),30);A.equal(g.spellcraftStructureHp(object('statue')),25);A.equal(g.spellcraftStructureMax(object('wall')),null);
+ A.equal(g.spellcraftPersonalCast('dis','wall'),false);roll(g,1);A.equal(g.spellcraftPersonalCast('dis','pillar'),true);
+ const left=object('pillar').hp;A.equal(left,30-12,'6W8 minimum × 2');A.equal(object('pillar').state,'damaged');
+ for(let i=0;i<6&&object('pillar').hp>0;i++)g.spellcraftPersonalCast('dis','pillar');A.equal(object('pillar').hp,0);A.equal(object('pillar').state,'destroyed');A.equal(g.spellcraftPersonalCast('dis','pillar'),false);
+});
+test('015 beam against an enemy: d20 + INT + proficiency against half the armour, engine dice, arcane',()=>{
+ const {g,c,hero}=fusionStructure(2),e=c.en[0];e.hp=e.max=200;e.ac=20;c.scNull=undefined;
+ c.g.h=[3,2];e.x=4;e.y=3;
+ const t=g.spellcraftDisEnemyTargets({family:'structure',effectId:'015',rank:2});A.ok(t.some(x=>x.id===e.id),'enemy in range and sight');
+ A.equal(g.spellcraftDisEnemyTargets({family:'structure',effectId:'016',rank:2}).length,0,'repair never hits enemies');
+ const mana=hero.mana;roll(g,1);A.equal(g.spellcraftPersonalCast('dis','enemy:'+e.id),true);A.equal(e.hp,200,'natural 1 misses');A.equal(hero.mana,mana-8);
+ roll(g,20);A.equal(g.spellcraftPersonalCast('dis','enemy:'+e.id),true);A.ok(e.hp<200,'natural 20 hits');
+ A.equal(g.spellcraftPersonalCast('dis','enemy:nobody'),false);
+});
+test('Strukturfusionen: material bonus per rank on matching objects only; quotes from the fusion engine',()=>{
+ const {g,hero,object}=fusionStructure(1);
+ for(const [id,r] of [['pair:015:funke',10],['pair:015:frostsplitter',10],['pair:015:hexblitz',11],['pair:016:arkanschild',4],['pair:016:zeitschleife',5]])A.equal(g.spellcraftPersonalCost(g.S().spellcraft.personal[id]),fusion.quote(id,50,1,{master:false}),id);
+ A.equal(g.spellcraftPersonalCost(g.S().spellcraft.personal.korr),fusion.quote('pair:015:giftklinge',50,1,{master:false}));
+ A.equal(g.spellcraftPersonalCast('pair:015:funke','mirror'),false,'heat does not work on glass');A.equal(g.spellcraftPersonalCast('pair:015:frostsplitter','crate'),false,'cold does not shatter wood');
+ roll(g,1);A.equal(g.spellcraftPersonalCast('pair:015:funke','crate'),true);A.equal(object('crate').hp,0);A.equal(object('crate').state,'destroyed');
+ A.equal(g.spellcraftPersonalCast('pair:015:frostsplitter','mirror'),true);A.equal(object('mirror').hp,0);
+ A.equal(g.spellcraftPersonalCast('pair:015:leerenblick','hextech'),true,'Entkopplung reaches Hextech');A.equal(g.spellcraftPersonalCast('dis','hextech'),false,'plain 015 still does not');
+ A.equal(g.spellcraftPersonalCast('pair:015:funke','enemy:'+g.C().en[0].id),false,'fusions are objects only');
+ A.equal(g.spellcraftPersonalCast('pair:016:arkanschild','shield'),false,'no shield, nothing to restore');
+});
+test('Bewahrende Rekonstruktion repairs and absorbs later structure damage; Regenerierender Schild restores the element shield',()=>{
+ const {g,c,object}=fusionStructure(2);roll(g,1);c.g.h=[3,2];
+ A.equal(g.spellcraftPersonalCast('pair:016:zeitschleife','pillar'),false,'undamaged');object('pillar').hp=20;object('pillar').state='damaged';
+ A.equal(g.spellcraftPersonalCast('pair:016:zeitschleife','pillar'),true);A.equal(object('pillar').hp,23,'3W6 minimum');A.deepEqual({...object('pillar').preservation},{points:2,remaining:3});
+ A.equal(g.spellcraftPersonalCast('dis','pillar'),true);A.equal(object('pillar').hp,23-(12-2),'preservation absorbs 2');
+ for(let i=0;i<3;i++)g.combatRun('roundStart',c);A.equal(object('pillar').preservation,undefined);
+ const E=g.window.ValcrestSpellcraftCombat;c.spellcraftShield={...E.shield.make('pair:arkanschild:funke',1,'x'),discoveryId:'D'};const cap=c.spellcraftShield.points;c.spellcraftShield.points=1;
+ A.equal(g.spellcraftPersonalCast('pair:016:arkanschild','shield'),true);A.equal(c.spellcraftShield.points,Math.min(cap,5));
+});
+test('Korrosion: stage per cast up to V lowers armour and weapon damage, ends after 3 rounds and restores them',()=>{
+ const {g,c,hero}=fusionStructure(1),e=c.en[0];e.x=c.g.h[0]+1;e.y=c.g.h[1];e.hp=999;const ac=e.ac,db=e.db||0;
+ A.equal(g.spellcraftPersonalCast('korr','enemy:'+e.id),true);A.equal(e.ac,ac-1);A.equal(e.db,db-1);
+ for(let i=0;i<6;i++)g.spellcraftPersonalCast('korr','enemy:'+e.id);A.equal(e.scCorr.level,5);A.equal(e.ac,ac-5);
+ for(let i=0;i<3;i++)g.combatRun('roundStart',c);A.equal(e.scCorr,undefined);A.equal(e.ac,ac);A.equal(e.db||0,db);
+ e.x=c.g.h[0]+4;A.equal(g.spellcraftPersonalCast('korr','enemy:'+e.id),false,'range rank + 2');
+});
+test('Haltbarkeit: slime acid corrodes worn armour 2 % per stage and round; at 0 it stops counting; Rekonstruktion repairs it in and out of combat',()=>{
+ const {g,c,s,hero}=fusionStructure(1),IT=g.IT;const arm=s.inv.items.find(i=>i.placed&&IT[i.def]?.k==='ruestung')??(()=>{const def=Object.keys(IT).find(k=>IT[k].k==='ruestung'&&IT[k].ac);const it={uid:'arm1',def,placed:true,bonus:{dmg:0,ac:0},x:0,y:0};s.inv.items.push(it);return it})();
+ c.heroCorr={level:3,remaining:3};g.combatRun('roundStart',c);A.equal(arm.dur,94);
+ arm.dur=2;c.heroCorr={level:1,remaining:1};g.combatRun('roundStart',c);A.equal(arm.dur,0);A.equal(c.heroCorr,undefined);
+ A.ok(g.spellcraftRepairItems().includes(arm));roll(g,1);A.equal(g.spellcraftPersonalCast('rep','item:'+arm.uid),true);A.ok(arm.dur>0,'repaired in combat');
 });
 
 // One actor model: summoned creatures and constructs are engine actors (c.allies).

@@ -78,38 +78,73 @@ function spellcraftStructurePath(c,o){
  const line=gCombat2Line(c.g.h,[o.x,o.y],'spell');
  return !!line&&!line.blocked&&!line.concealment;
 }
+// Decision 85 (author 17.12., confirmed 21.12.): free-standing stone can be
+// disintegrated from rank II (pillar 30, statue 25 structure points); walls and
+// rocks stay. Structure fusions (author: objects only): the engine's material
+// bonus per rank (heat 2, brittle 3, electrolysis 2, decouple 1, decay 1) on the
+// matching materials, which the engine requires; shield and preserve as engine.
+const SPELLCRAFT_STONE_HP=Object.freeze({pillar:30,statue:25});
+const SPELLCRAFT_STRUCTURE_FUSIONS=Object.freeze({
+ 'pair:015:funke':{core:'015',effect:'heat',bonus:2,materials:['wood','straw','cloth'],quotes:[10,10,10,10]},
+ 'pair:015:frostsplitter':{core:'015',effect:'brittle',bonus:3,materials:['glass','crystal','stone'],quotes:[10,10,10,10]},
+ 'pair:015:hexblitz':{core:'015',effect:'electrolysis',bonus:2,materials:['metal'],quotes:[11,11,11,10]},
+ 'pair:015:leerenblick':{core:'015',effect:'decouple',bonus:1,materials:['hextech'],quotes:[11,11,11,10]},
+ 'pair:015:zeitriss':{core:'015',effect:'decay',bonus:1,materials:['wood','straw','cloth'],quotes:[11,11,11,10]},
+ 'pair:016:arkanschild':{core:'016',effect:'shield',quotes:[4,4,4,4]},
+ 'pair:016:zeitschleife':{core:'016',effect:'preserve',quotes:[5,5,5,5]}});
+function spellcraftStructureSpec(e){if(e?.family==='structure')return {core:e.effectId,effect:e.effectId==='016'?'repair':'disintegrate'};const f=SPELLCRAFT_STRUCTURE_FUSIONS[e?.effectId];return f?{...f}:null}
+const spellcraftStructureMax=o=>{const spec=globalThis.ValcrestEnvironment?.objects?.[o.objectId];return Number.isSafeInteger(spec?.hp)?spec.hp:SPELLCRAFT_STONE_HP[o.objectId]??null};
+const spellcraftStructureHp=o=>Number.isSafeInteger(o.hp)?o.hp:(o.hp==null&&spellcraftWardIntact(o)&&Object.hasOwn(SPELLCRAFT_STONE_HP,o.objectId)?SPELLCRAFT_STONE_HP[o.objectId]:null);
 function spellcraftStructureTargets(e,c=C()){
- const E=globalThis.ValcrestEnvironment,P=globalThis.ValcrestEnvironmentPersistence,a=c?.g?.combat2,q=spellcraftCombatEngines()?.structure?.cores[e?.effectId]?.rules[e?.rank-1];
- if(!c||!q||!E||!P||!a||!a.tiles?.length||a.persistenceConflict||U.sim||c.duel||c.rc11Vision||c.scNull||c.spellcraftForm||H().hp<=0)return [];
+ const E=globalThis.ValcrestEnvironment,P=globalThis.ValcrestEnvironmentPersistence,a=c?.g?.combat2,sp=spellcraftStructureSpec(e),q=sp&&spellcraftCombatEngines()?.structure?.cores[sp.core]?.rules[e?.rank-1];
+ if(!c||!q||!E||!P||!a||!a.tiles?.length||a.persistenceConflict||U.sim||c.duel||c.rc11Vision||c.scNull||c.spellcraftForm||H().hp<=0||sp.effect==='shield')return [];
  // No direct writes into an experimental arena provenance transaction.
  if(spellcraftArenaInstalled()&&(c.spellcraftArena!==undefined||c.spellcraftArenaGuards!==undefined))return [];
  const place=gCombatPlace();
  if(place&&P.protectedSite(place)||a.locationId&&(!place||a.locationId!==place.id||!Number.isInteger(a.seed)))return [];
+ const repair=sp.core==='016';
  return a.objects.filter(o=>{
-  const spec=E.objects[o.objectId],mat=SPELLCRAFT_STRUCTURE_MATERIALS[spec?.material];
-  if(!spellcraftWardLive(o)||o.artifact||!Number.isSafeInteger(spec?.hp)||!Number.isSafeInteger(o.hp)||o.hp<=0||o.hp>spec.hp||!mat||mat.rank>e.rank)return false;
-  if(e.effectId==='016'&&(o.missingMatter||o.hp>=spec.hp))return false;
-  if(a.objects.filter(v=>v.x===o.x&&v.y===o.y&&spellcraftWardIntact(v)&&Number.isFinite(v.hp)&&v.hp>0).length!==1)return false;
+  const spec=E.objects[o.objectId],mat=SPELLCRAFT_STRUCTURE_MATERIALS[spec?.material],max=spellcraftStructureMax(o),hp=spellcraftStructureHp(o);
+  if(!spellcraftWardLive(o)||o.artifact||!Number.isSafeInteger(max)||!Number.isSafeInteger(hp)||hp<=0||hp>max||!mat||mat.rank>e.rank&&sp.effect!=='decouple')return false;// Entkopplung exists for Hextech (material rank V): its own target
+  if(sp.materials&&!sp.materials.includes(spec.material))return false;
+  if(repair&&(o.missingMatter||hp>=max))return false;
+  if(a.objects.filter(v=>v.x===o.x&&v.y===o.y&&spellcraftWardIntact(v)&&spellcraftStructureHp(v)>0).length!==1)return false;
   return cheb(...c.g.h,o.x,o.y)<=q.range&&spellcraftStructurePath(c,o);
  });
 }
+// Decision 85 (author 17.12.): the Desintegration beam also hits enemies: spell
+// attack d20 + INT modifier + proficiency against half the armour (50 % armour
+// penetration), engine dice, arcane damage. Repair and the fusions stay objects only.
+function spellcraftDisEnemyTargets(e,c=C()){const sp=spellcraftStructureSpec(e),q=sp&&spellcraftCombatEngines()?.structure?.cores[sp.core]?.rules[e?.rank-1];if(!c?.g||!q||sp.effect!=='disintegrate'||c.scNull||c.spellcraftForm||H().hp<=0)return [];
+ return alive().filter(t=>!t.fled&&!t.yielded&&cheb(...c.g.h,t.x,t.y)<=q.range&&!(c.g.combat2&&gCombat2Line(c.g.h,t,'spell')?.blocked)&&!spellcraftInNullzone(t))}
+// Own equipment with durability below full (decision 85: Rekonstruktion repairs it).
+const spellcraftRepairItems=()=>(S?.inv?.items??[]).filter(i=>Number.isFinite(i.dur)&&i.dur<100);
 function spellcraftStructureCast(e,cost,choice){
- const c=C(),E=globalThis.ValcrestEnvironment,P=globalThis.ValcrestEnvironmentPersistence,q=spellcraftCombatEngines()?.structure?.cores[e.effectId]?.rules[e.rank-1];
+ const c=C(),E=globalThis.ValcrestEnvironment,P=globalThis.ValcrestEnvironmentPersistence,sp=spellcraftStructureSpec(e),q=sp&&spellcraftCombatEngines()?.structure?.cores[sp.core]?.rules[e.rank-1];
+ if(!q){clog(e.name+': Kein erreichbares, zulässiges Ziel.');return false}
+ if(sp.effect==='shield'){const sh=c.spellcraftShield,cap=sh&&spellcraftCombatEngines().shield.make(sh.spellId,sh.rank,'cap').points;if(!sh||sh.points>=cap){clog(e.name+': Kein beschädigter Elementschild.');return false}if(!payCost({mana:cost,hpCost:0},null))return false;const b=sh.points;sh.points=Math.min(cap,sh.points+2*e.rank);clog(`${e.name}: Dein Elementschild erholt sich um ${sh.points-b} Punkte (${sh.points}/${cap}).`);return true}
+ if(typeof choice==='string'&&choice.startsWith('item:')&&sp.core==='016'){const it=spellcraftRepairItems().find(i=>'item:'+i.uid===choice);if(!it){clog(e.name+': Nichts zu reparieren.');return false}if(!payCost({mana:cost,hpCost:0},null))return false;spellcraftRepairItem(it,q);return true}
+ if(typeof choice==='string'&&choice.startsWith('enemy:')){const t=spellcraftDisEnemyTargets(e,c).find(x=>'enemy:'+x.id===choice);if(!t){clog(e.name+': Kein Gegner in Reichweite und Sicht.');return false}if(!payCost({mana:cost,hpCost:0},null))return false;spellcraftVeilBreak();
+  const h=H(),r=1+rnd(20),bonus=md(rc11EffectiveStat(h,'INT'))+prof(),ac=Math.ceil(t.ac/2);if(r!==20&&(r===1||r+bonus<ac)){clog(`${e.name}: Der Strahl verfehlt ${t.name} (${r}+${bonus} gegen halbe RK ${ac}).`);return true}
+  clog(`${e.name}: Der Strahl trifft ${t.name} (${r}+${bonus} gegen halbe RK ${ac}).`);hitEnemy(t,dice(q.dice,q.sides),'arkan',{src:e.name});return true}
  const o=typeof choice==='string'&&spellcraftStructureTargets(e,c).find(v=>v.instanceId===choice);
- if(!q||!o){clog(e.name+': Kein erreichbares, zulässiges Strukturobjekt.');return false}
+ if(!o){clog(e.name+': Kein erreichbares, zulässiges Strukturobjekt.');return false}
  if(H().mana<cost){clog('Nicht genug Mana.');return false}
- const spec=E.objects[o.objectId],before=o.hp,repair=e.effectId==='016',mat=SPELLCRAFT_STRUCTURE_MATERIALS[spec.material];
+ const spec=E.objects[o.objectId],max=spellcraftStructureMax(o),before=spellcraftStructureHp(o),repair=sp.core==='016',mat=SPELLCRAFT_STRUCTURE_MATERIALS[spec.material];
  // Native professions are levelled; five ranks of the matching profession at most.
  const bonus=repair&&mat.profession?Math.min(25,Math.max(0,Math.floor(profLv(mat.profession)))*5):0;
  const rolled=dice(q.dice,q.sides);
  if(!payCost({mana:cost,hpCost:0},null))return false;
  spellcraftVeilBreak();
  if(repair){
-  o.hp=Math.min(spec.hp,before+Math.floor(rolled*(100+bonus)/100));
-  if(o.state==='damaged'&&o.hp===spec.hp)o.state='intact';
-  clog(e.name+': '+spec.name+' erhält '+(o.hp-before)+' Strukturpunkte zurück ('+o.hp+'/'+spec.hp+').');
+  o.hp=Math.min(max,before+Math.floor(rolled*(100+bonus)/100));
+  if(o.state==='damaged'&&o.hp===max)o.state='intact';
+  if(sp.effect==='preserve')o.preservation={points:e.rank,remaining:e.rank+1};
+  clog(e.name+': '+spec.name+' erhält '+(o.hp-before)+' Strukturpunkte zurück ('+o.hp+'/'+max+')'+(sp.effect==='preserve'?'; bewahrt '+(e.rank+1)+' Runden lang je '+e.rank+' Punkte.':'.'));
  }else{
-  o.hp=Math.max(0,before-rolled*q.multiplier);
+  let amount=rolled*q.multiplier+(sp.bonus?e.rank*sp.bonus:0);
+  if(o.preservation?.points)amount=Math.max(0,amount-o.preservation.points);
+  o.hp=Math.max(0,before-amount);
   if(!o.hp){o.state='destroyed';o.salvageForbidden=true;}
   else if(o.state==='intact')o.state='damaged';
   clog(e.name+': '+spec.name+' verliert '+(before-o.hp)+' Strukturpunkte'+(o.hp?'.':' und zerfällt.'));
@@ -120,6 +155,23 @@ function spellcraftStructureCast(e,cost,choice){
  if(c.g.combat2.locationId)S.combatEnvironment=P.store(S.combatEnvironment,c.g.combat2,gCombat2WorldMinute());
  return true;
 }
+/* Decision 85: durability of armour (author 17.12.: the slime's acid is
+   Korrosion, Rekonstruktion repairs own equipment). Rule 07: corrosion costs
+   2 % of the maximum per stage and round for 3 rounds; at 0 the armour is
+   unusable until repaired. Self-decided: maximum 100 for every armour, the
+   repair adds the Rekonstruktion roll of the rank. */
+function spellcraftRepairItem(it,q){const b=it.dur,n=dice(q.dice,q.sides);it.dur=Math.min(100,b+n);if(it.dur>=100)delete it.dur;const now=it.dur??100;clog(`Rekonstruktion: ${IT[it.def].n} erhält ${now-b} Haltbarkeit zurück (${now}/100).`)}
+function spellcraftHeroCorrosionTick(c){const k=c?.heroCorr;if(!k)return;const loss=Math.ceil(100*k.level*2/100);for(const it of S.inv.items.filter(i=>i.placed&&['ruestung','schild'].includes(IT[i.def]?.k)&&i.dur!==0)){const b=it.dur??100;it.dur=Math.max(0,b-loss);if(!it.dur)clog(`☣ ${IT[it.def].n} ist zerfressen und unbrauchbar, bis sie repariert wird.`)}if(--k.remaining<=0)delete c.heroCorr}
+/* Decision 85: Korrosion (pair:015:giftklinge) against enemies (author: armour
+   and weapon damage -1 per stage). Rule 07: stage +1 per cast up to V, 3 rounds,
+   range rank + 2, not into a Nullzone. */
+const SPELLCRAFT_CORROSION={id:'pair:015:giftklinge',quotes:[9,9,9,9],rounds:3,cap:5};
+function spellcraftCorrosionCast(discoveryId,e,cost,choice){const c=C(),t=(typeof choice==='string'&&c.en.find(x=>'enemy:'+x.id===choice))||target();
+ if(!t||t.hp<=0||cheb(...c.g.h,t.x,t.y)>e.rank+2||spellcraftInNullzone(t)){clog(`${e.name}: Kein Gegner in Reichweite (${e.rank+2} Felder).`);return false}
+ if(!payCost({mana:cost,hpCost:0},null))return false;spellcraftVeilBreak();
+ const old=t.scCorr?.level||0,lvl=Math.min(SPELLCRAFT_CORROSION.cap,old+1);t.ac-=lvl-old;t.db=(t.db||0)-(lvl-old);t.scCorr={level:lvl,remaining:SPELLCRAFT_CORROSION.rounds};
+ clog(`${e.name}: ${t.name}s Rüstung und Waffe zersetzen sich (Stufe ${lvl}: RK und Waffenschaden −${lvl}, ${SPELLCRAFT_CORROSION.rounds} Runden).`);return true}
+function spellcraftCorrosionTick(c){for(const t of c?.en??[]){const k=t.scCorr;if(!k)continue;if(--k.remaining<=0){t.ac+=k.level;t.db=(t.db||0)+k.level;delete t.scCorr;if(t.hp>0)clog(`Die Korrosion an ${t.name} kommt zum Stillstand.`)}}}
 const spellcraftWardIntact=o=>!!o&&o.hp!==0&&!['ash','destroyed','broken'].includes(o.state)&&Object.hasOwn(globalThis.ValcrestEnvironment?.objects??{},o.objectId);
 const spellcraftWardLive=o=>spellcraftWardIntact(o)&&!o.scenery&&!o.protected&&!o.quest&&o.hidden!==true&&o.discovered!==false;
 function spellcraftWardScope(c,create=false){
@@ -339,6 +391,8 @@ function spellcraftPersonalFamilyOk(e,E){if(!e||!E||!Number.isSafeInteger(e.rank
  if(e.family==='acoustic')return e.rank<=4&&e.effectId===E.acoustic?.core&&e.experimental===false&&e.source==='lesson';
  if(e.family==='signalFusion')return e.rank<=4&&Object.hasOwn(E.signal?.profiles??{},e.effectId);
  if(e.family==='structure')return e.rank<=4&&Object.hasOwn(E.structure?.cores??{},e.effectId)&&e.experimental===false&&['lesson','shop'].includes(e.source);
+ if(e.family==='structureFusion')return e.rank<=4&&Object.hasOwn(SPELLCRAFT_STRUCTURE_FUSIONS,e.effectId);
+ if(e.family==='corrosion')return e.rank<=4&&e.effectId===SPELLCRAFT_CORROSION.id;
  if(e.family==='ward')return e.rank<=4&&e.effectId===E.ward?.core&&e.experimental===false&&['lesson','shop'].includes(e.source);
  if(e.family==='double')return e.rank<=5&&e.effectId==='001'&&!!E.illusion;
  if(e.family==='stasis')return e.rank<=4&&e.effectId===E.stasis?.fusion;
@@ -370,7 +424,9 @@ function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.fam
  case 'command':return 'Befehl an einen Gegner';
  case 'acoustic':return 'Schallweben: hörbares Signal ohne Schaden oder Zwang';
  case 'signalFusion':return E.signal.profiles[e.effectId]?.kind==='network'?'Peilnetz: unsicherer Bereich einer bekannten Signatur':'Frühwarnsystem: magischer Eintritt';
- case 'structure':return e.effectId==='015'?'Desintegration: zerstört leblose Strukturen':'Rekonstruktion: repariert beschädigte Strukturen';
+ case 'structure':return e.effectId==='015'?'Desintegration: Strahl gegen Gegner und Strukturen':'Rekonstruktion: repariert Strukturen und Ausrüstung';
+ case 'structureFusion':{const f=SPELLCRAFT_STRUCTURE_FUSIONS[e.effectId];return f?.effect==='shield'?'stellt deinen Elementschild wieder her':f?.effect==='preserve'?'repariert und bewahrt eine Struktur':'zersetzt '+({heat:'Holz, Stroh und Stoff durch Hitze',brittle:'Glas, Kristall und Stein durch Kälte',electrolysis:'Metall',decouple:'Hextech',decay:'Holz, Stroh und Stoff durch Zeit'})[f?.effect]}
+ case 'corrosion':return 'zersetzt Rüstung und Waffe eines Gegners';
  case 'ward':return 'Wächterrune: Alarm am gebundenen Objekt';
  case 'double':return 'Doppelgänger oder Schleier';
  case 'stasis':return 'Zeitstasis: ein Gegner setzt aus';
@@ -390,7 +446,7 @@ function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.fam
  case 'tracking':return 'Ortung bekannter Ziele';
  }return ''}
 function spellcraftPersonalSpells(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();return x&&E?Object.entries(x).filter(([,e])=>spellcraftPersonalFamilyOk(e,E)):[]}
-function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='structure'?E.structure.cores[e.effectId].mana:e.family==='acoustic'?E.acoustic.mana:e.family==='impulse'?E.impulse.mana:e.family==='ward'?E.ward.mana:e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'||e.family==='analysis'||e.family==='tracking'?E.insight.cores[e.effectId].mana:e.family==='command'?E.imperative.coreMana:e.family==='double'||e.family==='scene'?E.illusion.cores[e.effectId].mana:e.family==='nullzone'?E.control.ranks[e.rank-1].mana:e.family==='infection'?E.infection.mana:e.family==='construct'?E.constructs.cores[e.effectId].mana:e.family==='summon'?E.summon.mana:E.quotes[e.effectId][e.rank-1]}
+function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='structure'?E.structure.cores[e.effectId].mana:e.family==='structureFusion'?SPELLCRAFT_STRUCTURE_FUSIONS[e.effectId].quotes[e.rank-1]:e.family==='corrosion'?SPELLCRAFT_CORROSION.quotes[e.rank-1]:e.family==='acoustic'?E.acoustic.mana:e.family==='impulse'?E.impulse.mana:e.family==='ward'?E.ward.mana:e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'||e.family==='analysis'||e.family==='tracking'?E.insight.cores[e.effectId].mana:e.family==='command'?E.imperative.coreMana:e.family==='double'||e.family==='scene'?E.illusion.cores[e.effectId].mana:e.family==='nullzone'?E.control.ranks[e.rank-1].mana:e.family==='infection'?E.infection.mana:e.family==='construct'?E.constructs.cores[e.effectId].mana:e.family==='summon'?E.summon.mana:E.quotes[e.effectId][e.rank-1]}
 // Decision 65: learned or bought Spellcraft cores rise like native cores.
 // Each successful cast of the core gives one core XP (hero.coreXp, the native
 // store read by coreXP/coreLv/coreRank); the rank is the native mastery
@@ -400,7 +456,7 @@ function spellcraftPersonalRank(e){return SPELLCRAFT_CORE_FAMILIES.includes(e?.f
 function spellcraftCoreUse(e){if(!SPELLCRAFT_CORE_FAMILIES.includes(e?.family))return;const h=H(),a=coreRank(e.effectId);h.coreXp??={};h.coreXp[e.effectId]=(h.coreXp[e.effectId]||0)+1;const b=coreRank(e.effectId);
  if(b>a){const t=`${e.name}: Meisterschaft „${SPM[b][1]}“ (Rang ${['I','I','II','III','IV'][b]})`;if(S.combat)clog('✦ '+t);toast(t)}}
 function spellcraftPersonalCast(discoveryId,choice){const row=spellcraftPersonalSpells().find(([k])=>k===discoveryId);if(!C()||!row)return false;
- if(row[1].family!=='structure'&&!(row[1].family==='double'&&choice==='veil'))spellcraftVeilBreak();
+ if(!['structure','structureFusion','corrosion'].includes(row[1].family)&&!(row[1].family==='double'&&choice==='veil'))spellcraftVeilBreak();
  if(C().spellcraftForm){clog('In Tiergestalt kannst du nicht zaubern.');return false}
  if(C().scNull){clog('Solange deine Nullzone besteht, kannst du nicht zaubern.');return false}
  const done=spellcraftPersonalCastRun(discoveryId,{...row[1],rank:spellcraftPersonalRank(row[1])},choice);if(done){spellcraftCoreUse(row[1]);if(row[1].family!=='signalFusion'&&typeof spellcraftSignalPulse==='function')spellcraftSignalPulse(C(),'hero',C()?.g?.h)}return done}
@@ -422,7 +478,8 @@ function spellcraftSoundCast(id,e,cost,choice){const c=C(),m=typeof choice==='st
 function spellcraftPersonalCastRun(discoveryId,e,choice){const c=C(),E=spellcraftCombatEngines(),cost=spellcraftPersonalCost(e);
  if(e.family==='acoustic')return spellcraftSoundCast(discoveryId,e,cost,choice);
  if(e.family==='signalFusion')return spellcraftSignalCast(discoveryId,e,cost,choice);
- if(e.family==='structure')return spellcraftStructureCast(e,cost,choice);
+ if(e.family==='structure'||e.family==='structureFusion')return spellcraftStructureCast(e,cost,choice);
+ if(e.family==='corrosion')return spellcraftCorrosionCast(discoveryId,e,cost,choice);
  if(e.family==='ward')return spellcraftWardCast(discoveryId,e,cost,choice);
  if(e.family==='vitality'||e.family==='vitalityFusion')return spellcraftVitalityCast(discoveryId,e,cost);
  if(e.family==='transformation'||e.family==='transformationFusion')return spellcraftFormCast(discoveryId,e,cost,choice);

@@ -1061,3 +1061,29 @@ Vorgabe des Autors (13:08): „Zauberkerne sollte man auch ab und zu erwerben k�
 - Die Kampftests vergleichen gegen übernommene Referenzwerte (`integration/spellcraft/ports/combat-reference.json`, über `combat-reference.cjs`) statt gegen den Arbeitsordner. Die Werte sind genau die, die die Tests vorher von den Engines erhielten (einmal aufgezeichnet, gleiche Prüfungen). Neu aufgezeichnet wird nur bei einer bewussten, vom Autor freigegebenen Regeländerung.
 - Kampf und Kampftests laufen ohne den Arbeitsordner. Ihn braucht weiterhin nur die Forschungswerkstatt (Forschung, Wiederentdeckung, Katalog) sowie der eine Test, der die Wiederentdeckung der Signalfusionen über die Werkstatt prüft.
 - Neue Zauber und Regeländerungen entstehen ab jetzt direkt im Spiel (Module 04a–04c), nicht mehr über den Arbeitsordner.
+
+## 85 · Strukturfusionen, Korrosion, Haltbarkeit; Nachrüstung 015 (21.12.2026, Autor: Antworten vom 17.12. und 21.12.)
+
+Vom Autor festgelegt:
+- Arkane Desintegration (015) trifft auch Gegner: Zauberangriff W20 + INT-Modifikator + Übung gegen die halbe RK, Schaden mit den Würfeln der Engine, arkan. Eine 20 trifft immer, eine 1 verfehlt immer. Ziel in Reichweite und Sichtlinie, nicht in einer Nullzone.
+- Ab Rang II zerstört 015 frei stehenden Stein: Säule 30, Statue 25 Strukturpunkte. Mauern und Felsen bleiben unzerstörbar; geschützte, Quest-, Artefakt- und Kulissenobjekte sind nie Ziel.
+- Arkane Rekonstruktion (016) repariert Arena-Objekte, im Abenteuer erzählerisch und eigene Ausrüstung.
+- Korrosion (Giftklinge): RK und Waffenschaden des Gegners −1 je Stufe. Der Ätzschleim des Schleims ist Korrosion: Er zersetzt jetzt zusätzlich die getragene Rüstung.
+- Haltbarkeit jetzt eingeführt, schmal: nur Rüstung und Schild, von 100 abwärts; bei 0 unbrauchbar bis zur Reparatur. Anzeige „Haltbarkeit x/100“.
+- Strukturfusionen wirken nur auf Objekte. Materialien (Vorschlag angenommen): Thermolyse Holz/Stroh/Stoff, Kryofraktur Glas/Kristall/Stein, Elektrolyse Metall, Materieentkopplung Hextech, Beschleunigter Verfall Holz/Stroh/Stoff.
+
+Aus der Engine übernommen (`fusion_structure`, `equipment_engine`, Fusionspreise):
+- Strukturbonus je Rang: Hitze 2, Kälte 3, Elektrolyse 2, Entkopplung 1, Verfall 1, zusätzlich zum Wurf von 015. Mana: Thermolyse und Kryofraktur 10, Elektrolyse, Entkopplung und Verfall 11 (Rang IV 10), Regenerierender Schild 4, Bewahrende Rekonstruktion 5, Korrosion 9.
+- Regenerierender Schild: der eigene Elementschild +2 je Rang bis zu seinem Höchstwert.
+- Bewahrende Rekonstruktion: Reparatur wie 016, danach fängt das Objekt Rang+1 Runden lang je Treffer Rang Punkte Strukturschaden ab.
+- Korrosion: +1 Stufe je Wirken bis V, 3 Runden, Reichweite Rang + 2; Rüstungsverlust 2 % je Stufe und Runde.
+
+Selbst festgelegt (bitte prüfen):
+- Materieentkopplung erreicht Hextech schon ab Rang I, obwohl Hextech sonst Materialrang V verlangt; sonst wäre der Zauber bei Rang I–IV ohne Ziel.
+- Haltbarkeit: Höchstwert 100 für jede Rüstung; der Ätzschleim setzt die Korrosionsstufe auf seine RK-Stufe (bis 3) für 3 Runden; die Reparatur gibt den 016-Wurf des Rangs als Haltbarkeit zurück. Auch der Schild zählt als Rüstung.
+- Rekonstruktion von Ausrüstung außerhalb des Kampfes gibt Kern-XP (wie Schallweben, eine echte Spielwirkung); die erzählerische Reparatur in der Szene gibt keine.
+- Teilschaden an Säulen und Statuen bleibt nur im laufenden Kampf; nach Verlassen des Ortes gilt die Steinsäule wieder als ganz. Zerstört bleibt zerstört (bestehende Ortsspeicherung).
+
+Zurückgestellt (brauchen andere Familien oder Regelfragen): Siegelbrecher und Zerfallsrune (Runen/Siegel 009), Resonanzbruch, die Formen Erosionsfeld und Rekonstruktionsfeld, die Materialfusionen von 016 (Schweißung, Kristall, Organisch, Feinmechanik, Runen, Galvanisch, Hextech).
+
+Tests: `personal-combat.contract.cjs` (+6), `story-spells.contract.cjs` (+1), `tests/spellbook-ui.cjs` (neue Familien in den Zauberbuchzeilen). Neue Fusionspreise sind als Referenzwerte aufgezeichnet.
