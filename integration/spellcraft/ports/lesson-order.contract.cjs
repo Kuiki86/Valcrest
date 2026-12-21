@@ -62,7 +62,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[...Object.keys(E.structure.cores),E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012','018','005']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -184,4 +184,11 @@ test('Schallweben is a separate secret Wispel lesson from Kraftstoß II only',()
  h.coreXp.kraftstoss=30;A.equal(g.kraftSchallReady(),true);A.equal(g.kraftSchallLesson(),true);A.equal(h.cu,9750);A.equal(s.study.kraft,2);
  A.equal(s.spellcraft.personal['lesson-G-034'].family,'acoustic');A.equal(s.flags.kraftL,1);A.equal(g.kraftSchallLesson(),false);A.equal(h.cu,9750);
  A.equal(Object.values(g.PROF_SCHOOLS).some(x=>x[2].includes('G-034')),false);
+});
+test('native structures: professor Verwandlung teaches after Steinhaut, originals and ordinary offer rules remain',()=>{
+ const g=game(),h=g.H();h.cores=h.cores.filter(x=>x!=='steinhaut');A.equal(g.spellcraftCoreReady('016'),false);
+ g.profLessonReward('verw');A.ok(h.cores.includes('steinhaut'));A.equal(g.spellcraftCoreReady('016'),true);
+ g.profLessonReward('verw');A.equal(g.S().spellcraft.personal['lesson-016'].family,'structure');
+ g.profLessonReward('verw');A.equal(g.S().spellcraft.personal['lesson-015'].family,'structure');
+ A.equal(g.S().spellcraft.personal['lesson-016'].rank,1);A.equal(g.S().spellcraft.personal['lesson-016'].experimental,false);
 });

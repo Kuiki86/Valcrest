@@ -277,6 +277,17 @@ try:
         region=page.evaluate("()=>spellcraftSignalEffects(C()).find(x=>x.kind==='network').rows[0]?.region")
         assert region and region[0]!=region[1],region
         assert page.evaluate("()=>spellcraftSignalEffects(C()).find(x=>x.kind==='network').rows.every(x=>Object.keys(x).join() === 'region')")
+        # Both structure cores use the actual combat menu, real HP and native terrain.
+        page.wait_for_function("!U.busy&&!U.play")
+        page.evaluate("()=>{S.combat=null;closeModal();S.scene={...S.scene,ort:'Übungsarena'};for(const [id,name] of [['015','Arkane Desintegration'],['016','Arkane Rekonstruktion']])S.spellcraft.personal['lesson-'+id]={schemaVersion:1,source:'lesson',experimental:false,effectId:id,name,family:'structure',rank:1};startCombat([{name:'Wache',level:1,tier:'normal'}]);const c=C(),e=c.en[0],E=ValcrestEnvironment;c.g.h=[1,3];c.g.cp=null;delete c.g.z;e.x=4;e.y=0;e.ranged=true;e.hp=e.max=999;e.atk=-99;const a=E.instantiate('crate',1,2,'structure-browser-crate'),b=E.instantiate('mirror',2,3,'structure-browser-mirror');b.hp=1;b.state='damaged';c.g.combat2={seed:79,tiles:Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)})),objects:[a,b],terrain:E.terrain([a,b]),zones:[]};c.g.t=c.g.combat2.terrain;H().mana=80;U.busy=false;U.play=false;U.cmenu='zau';render();}")
+        page.locator('[data-a="structurePick"][data-v="lesson-015"]').click()
+        page.locator('#mbox [data-a="personalCast"][data-x="structure-browser-crate"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&C().g.combat2.objects.find(o=>o.instanceId==='structure-browser-crate').hp===0")
+        assert page.evaluate("()=>!C().g.t['1,2']")
+        page.evaluate("()=>{U.cmenu='zau';render();}")
+        page.locator('[data-a="structurePick"][data-v="lesson-016"]').click()
+        page.locator('#mbox [data-a="personalCast"][data-x="structure-browser-mirror"]').click()
+        page.wait_for_function("!U.busy&&!U.play&&C().g.combat2.objects.find(o=>o.instanceId==='structure-browser-mirror').hp===3")
         # Schallweben learned from the separate native Wispel lesson, then cast through the real arena picker.
         page.wait_for_function("!U.busy&&!U.play")
         page.evaluate("""()=>{S.combat=null;closeModal();S.loc='gosse';S.rep.Schattenhand=40;S.min=1300;S.flags.kraftL=0;H().cu=10000;if(!H().cores.includes('kraftstoss'))H().cores.push('kraftstoss');H().coreXp={...H().coreXp,kraftstoss:30};S.study={...S.study,kraftSchall:3};window.dm=()=>{};if(!kraftSchallLesson())throw Error('Wispel sound lesson failed');startCombat([{name:'Wache',tier:'normal',level:1,hearing:true}]);const c=C(),e=c.en[0];c.g.h=[1,3];c.g.cp=null;delete c.g.z;e.x=3;e.y=1;e.hp=e.max=999;e.atk=-99;c.g.combat2={seed:79,tiles:Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)})),objects:[],terrain:{},zones:[]};c.g.t={};H().mana=80;window.__soundXP=coreXP('G-034');U.busy=false;U.play=false;U.cmenu='zau';render();}""")
