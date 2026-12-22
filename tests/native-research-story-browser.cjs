@@ -433,6 +433,8 @@ async function verifyPaidLevelTwo(page){
    await ready(page,root+'index.html');await resume(page);
    await page.waitForFunction(()=>S.loc==='arkanum'&&S.scene?.ort==='Zauberwerkstatt');
    await verifyWorkshopVisit(page);
+   // The registered workshop place reached by the visit is also the Nexus's place.
+   A.equal(await page.evaluate(()=>spellcraftNexusHere()),true);await ensureNexusToday(page);
    const before=await state(page);
    A.equal(before.discovery,null);A.equal(before.award,null);A.equal(before.attempts.length,0);
    A.equal(await page.locator(entry).count(),1);

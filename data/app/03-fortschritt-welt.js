@@ -47,7 +47,7 @@ function spellcraftNativeWorkshopPorts(){
 // Existing traditional teaching and Spellcraft purchases are untouched.
 function spellcraftNexusHere(){
  return U.screen==='game'&&['story','spells'].includes(U.view)&&[1,2,3].includes(U.slot)&&
-  S.loc==='arkanum'&&vcWorkshopHere()&&/zauberwerkstatt|werkstatt der magier/.test(vcPlace())&&
+  S.loc==='arkanum'&&vcWorkshopHere()&&(/zauberwerkstatt|werkstatt der magier/.test(vcPlace())||vcPlace()===spellcraftWorkshopName(S.loc).toLowerCase())&&
   !S.combat&&!S.suspendedCombat&&!S.persistPending&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&!S.rc11Narrative?.vision;
 }
 function spellcraftNexusPublicPersonalEligible(id){

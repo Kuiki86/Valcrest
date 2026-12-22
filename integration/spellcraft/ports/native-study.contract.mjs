@@ -27,7 +27,7 @@ const first=d=>design.tasks.find(t=>t.disciplineId===d);
 
 function setup({origin='gosse'}={}){
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
- const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','spellcraftNativeNexusPorts','SUBJ','saveOriginal:save','flush','loadSave','spellcraftStudyMentorHere','vcWorkshopHere','ACAD','FUSION','CORES','PROF_SPELLCRAFT','spellcraftCoreInfo','spellcraftLearnPublicPersonalCore','profKnows','coreRank','MGCURVE','spellcraftPersonalKnown','spellcraftPersonalCost','spellcraftStorySpells','spellcraftStoryText','spellcraftCombatEngines'],{storage});
+ const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','spellcraftNativeNexusPorts','SUBJ','saveOriginal:save','flush','loadSave','spellcraftStudyMentorHere','vcWorkshopHere','ACAD','FUSION','CORES','PROF_SPELLCRAFT','spellcraftCoreInfo','spellcraftLearnPublicPersonalCore','spellcraftLearnKraftPersonalCore','profKnows','coreRank','MGCURVE','spellcraftPersonalKnown','spellcraftPersonalCost','spellcraftStorySpells','spellcraftStoryText','spellcraftCombatEngines'],{storage});
  g.newGame({name:'Test',gender:'m',origin,st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;
  const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
  s.hero.mana=40;Object.assign(s.hero.mats,{staub:9,erz:9,teile:9,ess_feuer:9,ess_frost:9,ess_blitz:9,tinte:9});
@@ -214,9 +214,9 @@ for(const profile of qualifiedProfiles)for(const seed of nativeSeeds)test('Nexus
    if(g.profKnows(id))return;
    A.ok(!visiting.has(id),'circular native prerequisites '+id);
    if(Object.hasOwn(g.PROF_SPELLCRAFT,id)){
-    const info=g.spellcraftCoreInfo(id);A.ok(info&&!g.PROF_SPELLCRAFT[id].secret,'public prerequisite '+id);
+    const info=g.spellcraftCoreInfo(id),secret=!!g.PROF_SPELLCRAFT[id].secret;A.ok(info&&(!secret||['006','G-034'].includes(id)),'public or Wispel prerequisite '+id);
     const next=new Set([...visiting,id]);for(const [k,n] of info.requirements??[]){ensureKnown(k,next);rankXP(k,n);}
-    s.hero.level=Math.max(s.hero.level,info.minLevel??0);A.equal(g.spellcraftLearnPublicPersonalCore(id),true);
+    s.hero.level=Math.max(s.hero.level,info.minLevel??0);A.equal((secret?g.spellcraftLearnKraftPersonalCore:g.spellcraftLearnPublicPersonalCore)(id),true);// Wispel's own native lesson record
    }else{A.ok(Object.hasOwn(g.CORES,id),'actual original prerequisite core '+id);s.hero.cores.push(id);}
    A.equal(g.profKnows(id),true);
   };
