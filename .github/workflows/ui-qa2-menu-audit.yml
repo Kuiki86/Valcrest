@@ -5,6 +5,7 @@ on:
       - index.html
       - 'assets/ui_v2/**'
       - tests/ui-qa2-menu-audit.cjs
+      - tests/touch-ui-browser.cjs
       - .github/workflows/ui-qa2-menu-audit.yml
   workflow_dispatch:
 permissions:
@@ -22,6 +23,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-http.log 2>&1 &
       - run: node tests/ui-qa2-menu-audit.cjs
+      - run: node tests/touch-ui-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
