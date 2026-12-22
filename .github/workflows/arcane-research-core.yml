@@ -83,7 +83,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/research-venv"
           source "$RUNNER_TEMP/research-venv/bin/activate"
           pip install playwright==1.58.0
-          python -m playwright install --with-deps chromium webkit
+          for n in 1 2 3; do timeout -k 10 240 python -m playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sleep 5; done
           echo "$RUNNER_TEMP/research-venv/bin" >> "$GITHUB_PATH"
       - name: Stage current Research assets against approved runtime
         run: |

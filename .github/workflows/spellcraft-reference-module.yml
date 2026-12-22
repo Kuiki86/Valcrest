@@ -33,7 +33,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/reference-venv"
           source "$RUNNER_TEMP/reference-venv/bin/activate"
           pip install playwright==1.58.0
-          python -m playwright install --with-deps chromium
+          for n in 1 2 3; do timeout -k 10 240 python -m playwright install --with-deps chromium && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sleep 5; done
       - name: Original reference workshop keyboard regression
         run: |
           source "$RUNNER_TEMP/reference-venv/bin/activate"
