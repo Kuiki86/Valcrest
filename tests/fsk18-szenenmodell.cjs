@@ -86,6 +86,10 @@ const api=ctx.api;
  await api.fskRun();let sys=requests.at(-1).b.messages[0].content;assert.match(sys,/bildhaft und ausführlich mit allen Sinnen/);assert.match(sys,/600 bis 900/);assert.equal(requests.at(-1).b.max_tokens,2400);assert.match(sys,/Feste Grenzen/);
  store['valcrest-fsk18']=JSON.stringify({on:true,age:true,key:'sk-or-test',int:3});ctx.U.busy=false;await api.fskRun();sys=requests.at(-1).b.messages[0].content;
  assert.match(sys,/sehr explizit und intensiv/);assert.equal(requests.at(-1).b.max_tokens,3200);assert.match(sys,/Alle Beteiligten sind erwachsen/);
+ // Die Erzählweise steht auch am Ende der Nutzernachricht, nach der jugendfreien Vorgeschichte; die Grenzen werden dort wiederholt.
+ const usr=requests.at(-1).b.messages[1].content;assert.match(sys,/Hauptteil der Szene/);assert.ok(usr.indexOf('sehr explizit')>usr.indexOf('Bisherige Erzählung'));assert.match(usr,/festen Grenzen gelten weiter\.$/);
+ store['valcrest-fsk18']=JSON.stringify({on:true,age:true,key:'sk-or-test',int:1});ctx.U.busy=false;await api.fskRun();sys=requests.at(-1).b.messages[0].content;
+ assert.doesNotMatch(sys,/Hauptteil der Szene/,'Sinnlich bleibt andeutend');assert.match(sys,/Feste Grenzen/);
  // Prügeln: zufälliger anderer Ortsteil, Kampf startet.
  ctx.S.combat=null;ctx.S.loc='hafen';api.devPruegel();assert.equal(ctx.S.loc,'gosse');assert.equal(combats.length,1);assert.equal(ctx.S.combat.devBrawl,'gosse');
  // Bordell: Besuch der Roten Laterne.
