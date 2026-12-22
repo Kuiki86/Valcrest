@@ -242,20 +242,22 @@ function spellcraftWardTargets(c=C()){
 }
 function spellcraftWardCast(sourceId,e,cost,choice){
  const c=C(),R=spellcraftCombatEngines()?.ward;
- if(!R||!c||e.rank<1||e.rank>4||!spellcraftWardSource({sourceId})||!choice||!Number.isSafeInteger(gCombat2WorldMinute()))return false;
+ if(!R||!c||e.rank<1||e.rank>5||!spellcraftWardSource({sourceId})||!choice||!Number.isSafeInteger(gCombat2WorldMinute()))return false;
  let v;try{v=JSON.parse(choice)}catch{return false}
  if(!v||!['any','friendly','hostile'].includes(v.filter))return false;
  const q=R.rules(e.rank),net=v.networkId;
+ const delay=v.delay??0;if(!Number.isSafeInteger(delay)||delay<0||delay>10080||delay&&!q.condition)return false;// decision 93: rank V arms a rune later (engine: up to 7 days)
  if((!q.filter&&v.filter!=='any')||(net!==null&&(!q.network||!['1','2','3','4'].includes(net))))return false;
  spellcraftWardReconcile(c);
  const o=spellcraftWardTargets(c).find(x=>x.instanceId===v.objectId);if(!o||spellcraftWardRows().length>=q.limit){clog('Keine freie, berührbare Runenbindung (Ranglimit oder Objekt).');return false}
  if(H().mana<cost){clog('Nicht genug Mana.');return false}
  const scope=spellcraftWardScope(c,true);if(!scope||!payCost({mana:cost,hpCost:0},null))return false;
  const sc=S.spellcraft;sc.wardSerial=(sc.wardSerial||0)+1;
- const w={id:'ward-'+sc.wardSerial,sourceId,rank:e.rank,filter:v.filter,networkId:net,objectId:o.instanceId,objectType:o.objectId,...scope,armedAt:gCombat2WorldMinute()};
+ const w={id:'ward-'+sc.wardSerial,sourceId,rank:e.rank,filter:v.filter,networkId:net,objectId:o.instanceId,objectType:o.objectId,...scope,armedAt:gCombat2WorldMinute()+delay};
  (sc.wardRunes??=[]).push(w);
- clog('Wächterrune '+w.id.slice(5)+' an '+globalThis.ValcrestEnvironment.objects[o.objectId].name+' gebunden.');return true;
+ clog('Wächterrune '+w.id.slice(5)+' an '+globalThis.ValcrestEnvironment.objects[o.objectId].name+' gebunden'+(delay?'; sie wird in '+spellcraftWardDelayText(delay)+' scharf':'')+'.');return true;
 }
+const spellcraftWardDelayText=m=>m%1440===0?(m/1440)+(m===1440?' Tag':' Tagen'):(m/60)+(m===60?' Stunde':' Stunden');
 function spellcraftWardAlarm(c,scope,w,mode){
  const sc=S.spellcraft;
  sc.wardEvent=(sc.wardEvent||0)+1;
@@ -269,7 +271,7 @@ function spellcraftWardNotify(c,records,mode,relation,scope=spellcraftWardScope(
  const R=spellcraftCombatEngines()?.ward;if(!R||!scope)return false;
  const groups=new Set();let hit=false;
  for(const w of records){
-  if(!spellcraftWardSource(w)||!spellcraftWardMatches(w,scope))continue;
+  if(!spellcraftWardSource(w)||!spellcraftWardMatches(w,scope)||w.armedAt>(gCombat2WorldMinute()??0))continue;
   const current=spellcraftWardObject(w,c,scope),o=current&&!spellcraftWardIntact(current)?prior.find(p=>p.instanceId===w.objectId&&p.objectId===w.objectType):current;
   if(!spellcraftWardLive(o)||spellcraftWardSuppressed(c,o))continue;
   if(!R.modeAllowed(w.rank,mode,{entered:mode==='enter',owner:true,networkId:w.networkId,networkConfirmed:mode==='network'})||!R.filterAllowed(w.filter,relation))continue;
@@ -307,7 +309,7 @@ function spellcraftWardRelease(id){
 // Family 15 — the signal fusions operate only on confirmed native magical state/events.
 // No imaginary NPC movement or name-based identity. The owner sees warnings/regions, not hidden positions.
 const spellcraftSignalEffects=c=>Array.isArray(c?.scSignals)?c.scSignals:[];
-const spellcraftSignalGrant=e=>{const x=S.spellcraft?.personal?.[e.discoveryId];return x?.family==='signalFusion'&&x.effectId===e.effectId&&x.rank===e.rank;};
+const spellcraftSignalGrant=e=>{const x=S.spellcraft?.personal?.[e.discoveryId];return x?.family==='signalFusion'&&x.effectId===e.effectId&&spellcraftPersonalRank(x)>=e.rank;};
 function spellcraftSignalReconcile(c){if(!c||U.sim||!c.scSignals)return;c.scSignals=spellcraftSignalEffects(c).filter(spellcraftSignalGrant);}
 function spellcraftSignalConcentration(c){spellcraftSignalReconcile(c);return spellcraftSignalEffects(c).some(e=>e.kind==='network'&&spellcraftSignalGrant(e));}
 function spellcraftSignalItemMagic(it,rank=4){const d=IT[it.def];if(!d)return false;const el=it.el||d.el;return rank>=2&&((el&&el!=='phys'&&EL[el])||(it.aff||[]).length)||rank>=4&&(it.ench!=null&&ENCH[it.ench]||it.prop&&PROPS[it.prop]);}
@@ -324,7 +326,7 @@ function spellcraftSignalSources(c,heroPos){
  }
  const [hx,hy]=heroPos??c.g.h;
  for(const [type,active] of [['shield',c.shield>0||c.spellcraftShield?.points>0],['veil',c.scVeil],['double',c.scDouble||c.decoy>0],['form',c.spellcraftForm],['levitate',c.levR>c.round],['deflect',c.deflR>c.round]])if(active)put('hero','Eigene Signatur',type,hx,hy);
- for(const a of allyAll(c)){const k=a.kind==='summon'?c.scSummon:c.scConstruct;put(a.kind+':'+(k?.signalInstance??'legacy')+':0',k?.name||k?.label||'Eigene Beschwörung',a.kind,a.x,a.y)}
+ for(const a of allyAll(c)){const k=a.kind==='summon'?c.scSummon:c.scConstruct;put(a.kind+':'+(k?.signalInstance??'legacy')+(k?.second?.allyId===a.id?':1':':0'),k?.name||k?.label||'Eigene Beschwörung',a.kind,a.x,a.y)}
  if(c.scScene?.center){const p=c.scScene.center;put('scene:'+(c.scScene.signalInstance??'legacy'),'Eigene Trugszene','scene',p.x??p[0],p.y??p[1]);}
  if(c.scImpulse?.center){const p=c.scImpulse.center;put('impulse:'+c.scImpulse.discoveryId,'Eigenes Impulsfeld','impulse',p.x??p[0],p.y??p[1]);}
  for(const it of S.inv?.items??[])if(it.placed&&spellcraftSignalItemMagic(it))put('item:'+it.uid,IT[it.def].n,'item',hx,hy);
@@ -510,13 +512,13 @@ function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.fa
 // Decision 65: learned or bought Spellcraft cores rise like native cores.
 // Each successful cast of the core gives one core XP (hero.coreXp, the native
 // store read by coreXP/coreLv/coreRank); the rank is the native mastery
-// 0-IV, at least I (native-mastery-min-1). Rank V stays out for now.
+// 0-V, at least I (native-mastery-min-1); V by the master examination (decision 93).
 const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation','analysis','sensor','tracking','command','double','scene','nullzone','infection','construct','summon','impulse','ward','structure','acoustic','seal','spatial','corpse','speech'];
 // Decision 92 (author 22.12.: „Durch Benutzung wie Kerne“): discovered fusions and forms rise
 // the same way. A shape fusion needs its core one rank higher (engine), so use never lifts it past that.
-function spellcraftPersonalRank(e){let used=coreRank(e?.effectId);if(e?.family==='transformationFusion')used=Math.min(used,coreRank(spellcraftCombatEngines()?.transformation?.core)-1);return Math.max(1,e.rank,Math.min(4,used))}
+function spellcraftPersonalRank(e){let used=coreRank(e?.effectId);if(e?.family==='transformationFusion')used=Math.min(used,coreRank(spellcraftCombatEngines()?.transformation?.core)-1);return Math.max(1,e.rank,Math.min(SPELLCRAFT_CORE_FAMILIES.includes(e?.family)?5:4,used))}
 function spellcraftCoreUse(e){if(!e?.effectId)return;const h=H(),a=coreRank(e.effectId);h.coreXp??={};h.coreXp[e.effectId]=(h.coreXp[e.effectId]||0)+1;const b=coreRank(e.effectId);
- if(b>a){const t=`${e.name}: Meisterschaft „${SPM[b][1]}“ (Rang ${['I','I','II','III','IV'][b]})`;if(S.combat)clog('✦ '+t);toast(t)}}
+ if(b>a){const t=`${e.name}: Meisterschaft „${SPM[b][1]}“ (Rang ${['I','I','II','III','IV','V'][b]})`;if(S.combat)clog('✦ '+t);toast(t)}}
 function spellcraftPersonalCast(discoveryId,choice){const row=spellcraftPersonalSpells().find(([k])=>k===discoveryId);if(!C()||!row)return false;
  if(!['structure','structureFusion','corrosion','seal','sealFusion','spatial','spatialFusion','corpse','corpseFusion','fieldFusion','single','ritual','speech','aura','locate','curseSight'].includes(row[1].family)&&!(row[1].family==='double'&&choice==='veil'))spellcraftVeilBreak();
  if(C().spellcraftForm){clog('In Tiergestalt kannst du nicht zaubern.');return false}
@@ -628,6 +630,9 @@ function spellcraftFormCast(discoveryId,e,cost,form){const c=C(),T=spellcraftCom
  if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
  const q=T.rules[e.rank-1];c.spellcraftForm={id:'sf-'+discoveryId+'-'+c.round,discoveryId,effectId:e.effectId,effect,rank:e.rank,coreLevel:spellcraftFormLevel(e),form,remaining:q.duration,armorPoints:effect==='armor'?T.armorBudget[e.rank-1]:0};
  clog(`${e.name}: Du wirst zum ${SPELLCRAFT_FORM_NAMES[form]} (${q.duration} Runden${effect==='armor'?', Panzer '+c.spellcraftForm.armorPoints+' Punkte':effect==='wild'?', Regeneration '+e.rank+' LP je Runde':effect==='shadow'?', getarnt':effect==='wind'?', vom Wind getragen':''}).`);return true}
+// Decision 93, engine switchForm: rank V of Gestaltwandlung changes the form once per transformation, for the action.
+function spellcraftFormSwitchOptions(){const f=C()?.spellcraftForm;if(!f||f.effect!=='core'||f.rank!==5||f.switched||f.remaining<=0||spellcraftInNullzone('hero'))return[];return Object.entries(spellcraftCombatEngines().transformation.profiles).filter(([k,p])=>k!==f.form&&p.rank<=f.coreLevel).map(([k])=>k)}
+function spellcraftFormSwitch(form){const f=C()?.spellcraftForm;if(!spellcraftFormSwitchOptions().includes(form))return false;f.form=form;f.switched=true;clog(`Du wechselst die Gestalt: ${SPELLCRAFT_FORM_NAMES[form]} (noch ${f.remaining} Runden).`);return true}
 function spellcraftFormProfile(){const f=spellcraftForm()??(S?.combat?null:spellcraftStoryForm());return f?spellcraftCombatEngines()?.transformation?.profiles[f.form]??null:null}
 function spellcraftFormStat(h,k){const p=h===S?.hero?spellcraftFormProfile():null;return p&&(k==='STR'||k==='GES')?p[k]:0}
 function spellcraftFormFlying(){return !!spellcraftFormProfile()?.flight}

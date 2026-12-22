@@ -765,6 +765,13 @@ test('002 alarm on native hero movement and actual successful interaction, witho
  A.equal(g.gCombat2Action({type:'rotate',targetId:b.instanceId}),true);A.equal(s.spellcraft.wardAlarms.length,4,'a new verified action after save');
  g.spellcraftWardReconcile(c,true);A.equal(s.spellcraft.wardRunes.length,0,'temporary battlefield object gone');
 });
+test('002 rank V (decision 93): a rune armed later stays silent until its time; not below rank V',()=>{
+ const {g,c,s,a,hero}=wardSetup(4),cast=delay=>g.spellcraftPersonalCast('lesson-002',JSON.stringify({objectId:a.instanceId,filter:'any',networkId:null,delay}));
+ A.equal(cast(60),false,'rank IV has no delay');hero.coreXp['002']=255;hero.coreMaster={'002':{day:1}};
+ for(const bad of [-1,1.5,10081,'60'])A.equal(cast(bad),false);A.equal(hero.mana,90);A.equal(cast(60),true);
+ const n=()=>s.spellcraft.wardAlarms?.length??0;g.spellcraftWardMove(c,'hostile',[2,2],[1,2]);A.equal(n(),0);
+ s.min+=60;g.spellcraftWardMove(c,'hostile',[2,2],[1,2]);A.equal(n(),1);
+});
 test('002 filter, suppression, movement footprint, reusable events, and destroyed carrier',()=>{
  const {g,c,s,a,cast}=wardSetup(3);A.equal(cast(a.instanceId,'hostile'),true);
  const n=()=>s.spellcraft.wardAlarms?.length??0;

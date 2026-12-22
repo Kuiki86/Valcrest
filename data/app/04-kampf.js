@@ -81,7 +81,7 @@ function allyConditionPhase(c,a){const out={skip:false,blind:false,slow:false};i
  if(a.cond.bleeding&&!allyLose(c,a,1,`${a.name} blutet bei der Bewegung`))return {skip:true};
  out.blind=!!a.cond.blinded;out.slow=!!(a.cond.slowed||a.cond.chilled);return out}
 // Status line of each ally (HP, conditions, the spell's own state).
-function allyStatus(c){return allyAll(c).filter(a=>a.kind!=='barrier').map(a=>{const k=a.kind==='summon'?c.scSummon:c.scConstruct,q=Object.keys(a.cond||{});return (a.kind==='summon'?a.name:(k?.name??a.name))+(a.hp!=null?' '+Math.max(0,a.hp)+'/'+a.max+' LP':'')+(a.kind==='summon'&&k?' · '+SPELLCRAFT_SUMMON_CMDS[k.cmd]:'')+(k?.decoys?' · '+k.decoys+' Trug':'')+(q.length?' · '+q.map(x=>COND[x]??x).join(', '):'')+(k?' ('+k.remaining+' R.)':'')})}
+function allyStatus(c){return allyAll(c).filter(a=>a.kind!=='barrier').map(a=>{const k0=a.kind==='summon'?c.scSummon:c.scConstruct,k=k0?.second?.allyId===a.id?{...k0.second,cmd:k0.cmd,remaining:k0.remaining}:k0,q=Object.keys(a.cond||{});return (a.kind==='summon'?a.name:(k?.name??a.name))+(a.hp!=null?' '+Math.max(0,a.hp)+'/'+a.max+' LP':'')+(a.kind==='summon'&&k?' · '+SPELLCRAFT_SUMMON_CMDS[k.cmd]:'')+(k?.decoys?' · '+k.decoys+' Trug':'')+(q.length?' · '+q.map(x=>COND[x]??x).join(', '):'')+(k?' ('+k.remaining+' R.)':'')})}
 // All allies act at the end of the hero's turn (before the enemies).
 function alliesAct(c){for(const a of allyAll(c)){if(!c.g||!allyAlive(a))continue;const st=allyConditionPhase(c,a);if(st.skip||!allyAlive(a))continue;allyRule(a,'act')?.(c,a,st)}}
 // An enemy held by an ally: escape attempt at its turn (rule of the holding ally).
@@ -346,7 +346,7 @@ function attack0(it,o={}){const c=C(),h=H(),m=M(),w=IT[it.def],t=target();if(!t)
 function spellStats(sp){const c=CORES[sp.core],f=FORMS[sp.form]||FORMS.geschoss,r=sp.runes||[],m=M();
  let mana=Math.max(1,c.m+f.m+(sp.amp||0)+m.manaCost)+r.reduce((a,id)=>a+RUNES[id][2],0);
  const trs=sp.traits||[];let d=c.dc[0]+(sp.amp||0)+m.spellDice+(['dmg','heal','shield'].includes(c.k)?Math.floor(H().level/5):0)+(trs.includes('splitter')?1:0);let x=f.x;if(trs.includes('rauch'))x*=.9;if(trs.includes('blendend'))x*=.85;if(trs.includes('sanft'))x*=1.25;if(r.includes('siphon'))x*=.85;if(r.includes('stille'))x*=.9;if(sp.el2&&c.k==='dmg'){mana+=1;if(isOpp(c.el,sp.el2))x*=1.7}
- {const sr=spellRank(sp);x*=1+.05*sr;if(sr>=3)d++;if(sr>=2)mana=Math.max(1,mana-1-(sr>=4?1:0))}
+ {const sr=spellRank(sp);x*=1+.05*sr;if(sr>=3)d++;if(sr>=5)d++;if(sr>=2)mana=Math.max(1,mana-1-(sr>=4?1:0))}
  let t=f.t;if(r.includes('weite')){if(t==='one'){t='two';x=x/f.x*.8}else if(t==='two'){t='all';x=x/f.x*.6}}
  const lim=1+Math.floor(H().level/3);const risk=Math.max(0,(sp.amp||0)-lim)*10+(r.includes('ueberladung')?10:0);
  let hpCost=r.includes('blutzoll')?mana*2:0;if(hasRelic('herz')&&c.el==='leere'){hpCost=mana;x*=2}if(hpCost)mana=0;const rc11RuneCost=globalThis.VC_RC11?.runeManaPlan(S.combat?m.rc11Flags?.b18Formula:null,C()?.rc11Perpetuum,mana,hpCost);if(rc11RuneCost)mana=rc11RuneCost.mana;const rc11VoidDiscount=S.combat&&m.rc11Flags?.d03Full&&!C()?.rc11D03Discount&&!hpCost?Math.min(2,mana):0;mana-=rc11VoidDiscount;const rc11StaffDiscount=S.combat&&!hpCost&&mana>0&&rc11StaffN()>=11&&!C()?.rc11F06Discount?1:0;mana-=rc11StaffDiscount;

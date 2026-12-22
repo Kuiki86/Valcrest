@@ -307,6 +307,30 @@ function profLesson(k){if(!canProfLesson()||!Object.hasOwn(PROF_SCHOOLS,k))retur
  dm({kind:'lesson',legend:false,say:`Ich gehe zum Zusatzunterricht in ${school}.`,rollTxt:r.txt,rollOk:r.ok,_pzch:[],text:`Zusatzunterricht „${school}“ bei ${teacher}. Probe: ${r.txt}. Lernfortschritt ${S.study[key]}/3.${rew?' Durchbruch in dieser Stunde: '+rew+'.':''}`})}
 function profModal(){return`<h2>Zusatzunterricht</h2><p class="small mute">Mit deinem Ruf an der Akademie nehmen dich die Professoren in ihre Schulen auf. Zwischen 7 und 17 Uhr, je Stunde 2 Stunden Spielzeit, zusammen mit dem Unterricht höchstens zweimal am Tag. Bei 3 Lernpunkten lernst du den nächsten Kern der Schule.</p><div class="opts">${Object.entries(PROF_SCHOOLS).map(([k,[school,subj]])=>`<button class="opt talkpick" data-a="profLesson" data-v="${k}">${avatar(SUBJ[subj][1],48)}<span><b>${school}</b><br><span class="small mute">${SUBJ[subj][1]} · Fortschritt ${(S.study||{})['prof:'+k]||0}/3</span></span></button>`).join('')}<button class="ghost" data-a="close">Später</button></div>`}
 
+/* ============ Decision 93: Meisterprüfung (author 22.12.: „Werkstatt + Wurf“, „Alle Kerne, Fusionen bis IV“) ============
+   A core at level 25 (255 uses) reaches rank V by its master examination: one solved
+   research task of the school's teacher (each task counts for one core), then a check
+   Arkanes Wissen with that teacher; after a failure the next try is on the next day.
+   Self-decided: DC 16, one hour; tasks solved before level 25 count; Varek Dunmoor and
+   the Hüterin der Uhr teach no research, so any solved task counts for their cores;
+   she and Mutter Wispel examine wherever they are, the others in a workshop. */
+const EXAM_DC=16,EXAM_TASKS={bann:['ARC','ALC','MAT'],elementar:['ELE','THE'],geist:['OPT'],natur:['VIT'],kraft:['MEC']};
+function examTeacherKey(core){const x=CORES[core];if(x?.chrono)return'chrono';if(x?.kraft||core==='006')return'kraft';return Object.values(PROF_SCHOOLS).find(([n,,list])=>list.includes(core)||n===x?.sc)?.[1]??'bann'}
+const examTeacher=key=>key==='kraft'?KRAFTSCHULE[1]:SUBJ[key][1];
+const examTeacherName=key=>examTeacher(key).replace(/^die /,'').split(',')[0];
+function examTeacherHere(key){const n=examTeacher(key),present=S.scene?.loc===S.loc&&Array.isArray(S.present)&&S.present.some(p=>p===n||p===n.slice(0,40)||p===examTeacherName(key));return present&&(['kraft','chrono'].includes(key)||vcWorkshopHere())}
+function examTask(core,key){const h=H(),bound=h.coreExam?.[core]?.task;if(bound)return bound;const used=new Set([...Object.values(h.coreMaster??{}),...Object.values(h.coreExam??{})].map(x=>x?.task));
+ return Object.values(S.spellcraft?.workshop?.attempts??{}).find(t=>t?.status==='completed'&&typeof t.taskId==='string'&&!used.has(t.attemptId)&&(!EXAM_TASKS[key]||EXAM_TASKS[key].includes(t.taskId.slice(0,3))))?.attemptId??null}
+const examCoreName=core=>CORES[core]?.n??PROF_SPELLCRAFT[core]?.name??core;
+function examCandidates(){const h=H();return [...new Set([...h.cores,...Object.values(S.spellcraft?.personal??{}).map(e=>e?.effectId)])].filter(c=>c&&coreIsCore(c)&&coreLv(c)>=25&&!coreMastered(c)).map(core=>{const key=examTeacherKey(core),task=examTask(core,key);
+ return {core,name:examCoreName(core),key,task,block:h.coreExam?.[core]?.day>=S.day?'day':!task?'task':null}})}
+const examReady=()=>!S.combat&&!S.suspendedCombat&&!S.pending&&!S.heist?.on&&!U.busy&&!U.play;
+const examHere=()=>examReady()?examCandidates().filter(x=>examTeacherHere(x.key)):[];
+function masterExam(core){const x=examHere().find(v=>v.core===core);if(!x||x.block)return false;closeModal();const h=H(),teacher=examTeacherName(x.key);advMin(60);
+ const r=check('Arkanes Wissen','INT',EXAM_DC);if(r.ok){(h.coreMaster??={})[core]={day:S.day,task:x.task};if(h.coreExam)delete h.coreExam[core];toast(`${x.name}: Meisterprüfung bestanden (Rang V)`)}else{(h.coreExam??={})[core]={day:S.day,task:x.task};toast('Meisterprüfung nicht bestanden')}
+ dm({kind:'lesson',legend:false,say:`Ich lege bei ${teacher} die Meisterprüfung für ${x.name} ab.`,rollTxt:r.txt,rollOk:r.ok,_pzch:[],text:`Meisterprüfung für den Zauberkern „${x.name}“ bei ${teacher}, eine Stunde. Probe: ${r.txt}. Ergebnis, verbindlich: ${r.ok?'bestanden; der Held beherrscht den Kern jetzt auf Rang V.':'nicht bestanden; ein neuer Versuch ist frühestens morgen möglich.'} Erfinde keine weiteren Belohnungen.`});return true}
+function examModal(){const rows=examHere();return`<h2>Meisterprüfung</h2><p class="small mute">Rang V eines Kerns: eine gelöste Forschungsaufgabe des Lehrmeisters, dann eine Probe auf Arkanes Wissen (SG ${EXAM_DC}). Dauert eine Stunde. Bei Misserfolg frühestens am nächsten Tag wieder.</p><div class="opts">${rows.map(x=>`<button class="opt" data-a="masterExam" data-v="${esc(x.core)}" ${x.block?'disabled':''}><span><b>${esc(x.name)}</b><br><span class="small mute">${esc(examTeacherName(x.key))} · ${x.block==='day'?'heute schon versucht':x.block==='task'?'erst eine weitere Forschungsaufgabe'+(EXAM_TASKS[x.key]?' dieses Lehrmeisters':'')+' lösen':'bereit'}</span></span></button>`).join('')||'<p>Kein Kern ist hier bereit für die Meisterprüfung.</p>'}<button class="ghost" data-a="close">Später</button></div>`}
+
 /* ============ Halbwelt: Freudenhäuser und verbotenes Spielhaus ============ */
 const PERM=()=>S.perm||(S.perm={});
 const nightOpen=()=>(S.min??420)>=1080||(S.min??420)<240;
@@ -386,6 +410,7 @@ function offersPanel(){const h=H(),cards=[];
  cards.push(...devOffers());
  if(typeof spellcraftResearchEntryAvailable==='function'&&spellcraftResearchEntryAvailable())cards.push(`<button class="opt" data-a="spellcraftResearchOpen"><span><b>Forschungswerkstatt</b><br><span class="small mute">Unterricht und Versuche beim anwesenden Lehrmeister</span></span></button>`);
  else if(typeof spellcraftWorkshopVisitAvailable==='function'&&spellcraftWorkshopVisitAvailable())cards.push(`<button class="opt" data-a="spellcraftWorkshopVisit"><span><b>${vcWorkshopHere()?'Nach einem Lehrmeister fragen':'Werkstatt aufsuchen'}</b><br><span class="small mute">${esc(spellcraftWorkshopName(S.loc))}</span></span></button>`);
+ if(examHere().length)cards.push(`<button class="opt" data-a="masterExamPick"><span><b>Meisterprüfung</b><br><span class="small mute">Rang V: ${esc(examHere().map(x=>x.name).slice(0,3).join(', '))}</span></span></button>`);
  if(canProfLesson())cards.push(`<button class="opt" data-a="profPick"><span><b>Zusatzunterricht bei den Professoren</b><br><span class="small mute">Akademie-Ruf ab ${PROF_REP} · ${2-(S.flags.lessons||0)} Stunde(n) heute möglich</span></span></button>`);
  if(h.origin==='novize'){if(canLesson())cards.push(`<button class="opt" data-a="lessonPick"><span><b>Unterricht</b><br><span class="small mute">${2-(S.flags.lessons||0)} Stunde(n) heute möglich</span></span></button>`);else if(lessonHours()&&(S.flags.lessons||0)<2&&S.loc!=='arkanum')cards.push(`<button class="opt" data-a="go" data-d="arkanum"><span><b>Unterricht im Arkanum</b><br><span class="small mute">7 bis 17 Uhr · hingehen</span></span></button>`)}
  if(!S.combat){

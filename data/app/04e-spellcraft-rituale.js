@@ -20,7 +20,7 @@ const SPELLCRAFT_SINGLES=Object.freeze({
  'pair:006:012':{type:'titan',label:'Titanenhand: stärkt deine Ätherische Hand',quotes:[7,7,7,7]},
  'pair:019:lebensband':{type:'sharing',label:'Gemeinschaft des Lebens: teilt Schaden mit einem Verbündeten',quotes:[6,6,6,6],pct:[20,30,40,50],rounds:[3,4,5,6]},
  'pair:heiligeslicht:umlenkfeld':{type:'light',label:'Lichtlenkung: führt Licht über Spiegelpunkte',quotes:[5,5,5,4]}});
-const SPELLCRAFT_SPEECH=Object.freeze({core:'tiersprache',mana:2,minutes:[5,10,20,30],requirements:[['tiergeist',2]]});
+const SPELLCRAFT_SPEECH=Object.freeze({core:'tiersprache',mana:2,minutes:[5,10,20,30,60],requirements:[['tiergeist',2]]});
 const spellcraftSingleType=e=>SPELLCRAFT_SINGLES[e?.effectId]?.type??null;
 const spellcraftCurseStrength=it=>clamp((it.rar||2)-1,1,3);
 // Only curses the hero knows; a hidden one is never revealed here.
@@ -40,10 +40,10 @@ function spellcraftRitualCast(e,cost,how,choice){const h=H(),q=SPELLCRAFT_RITUAL
  else{const x=h.inj.find(v=>'inj:'+v.k===ail.id);x.d-=e.rank;if(x.d<=0){h.inj=h.inj.filter(v=>v!==x);result=`${INJ[x.k][0]}: verheilt.`}else result=`${INJ[x.k][0]}: heilt ${e.rank} ${e.rank===1?'Tag':'Tage'} schneller (noch ${x.d}).`}
  toast(result);return {kind:'spellcraftStory',rollTxt:r.txt,rollOk:r.ok,say,text:`${say} [Vom Spiel bestätigt: Der Held vollzieht „${e.name}“ (Rang ${R}). ${paid} Probe: ${r.txt}. Ergebnis, verbindlich: ${result} Erzähle genau dieses Ergebnis; keine weiteren Folgen, kein weiteres Mana.]`}}
 function spellcraftSingleStory(e,cost,how,x){const h=H(),say=how||`Ich wirke ${e.name}.`,R=['I','II','III','IV','V'][e.rank-1];if(h.mana<cost){toast(`Nicht genug Mana für ${e.name}: braucht ${cost}, du hast ${h.mana}.`);return null}h.mana-=cost;
- if(e.family==='speech'){spellcraftCoreUse(x);return {kind:'spellcraftStory',say,text:`${say} [Vom Spiel bestätigt: Der Held wirkt „${e.name}“ (Rang ${R}) und kann etwa ${SPELLCRAFT_SPEECH.minutes[e.rank-1]} Minuten lang mit gewöhnlichen Tieren in Hörweite sprechen. Kosten bereits bezahlt: ${cost} Mana. VERBINDLICH: Tiere antworten mit tierischem Verstand und nur über das, was sie selbst wahrgenommen haben; keine Namen, keine Pläne, keine Deutung. Der Zauber gibt keine Kontrolle und keinen Gehorsam. ${SPELLCRAFT_STORY_GUARD}]`}}
+ if(e.family==='speech'){spellcraftCoreUse(x);return {kind:'spellcraftStory',say,text:`${say} [Vom Spiel bestätigt: Der Held wirkt „${e.name}“ (Rang ${R}) und kann etwa ${SPELLCRAFT_SPEECH.minutes[e.rank-1]} Minuten lang mit gewöhnlichen Tieren${e.rank>=5?' und mit magischen Tierwesen':''} in Hörweite sprechen. Kosten bereits bezahlt: ${cost} Mana. VERBINDLICH: Tiere antworten mit tierischem Verstand und nur über das, was sie selbst wahrgenommen haben; keine Namen, keine Pläne, keine Deutung. Der Zauber gibt keine Kontrolle und keinen Gehorsam. ${SPELLCRAFT_STORY_GUARD}]`}}
  return {kind:'spellcraftStory',say,text:`${say} [Vom Spiel bestätigt: Der Held wirkt „${e.name}“ (Rang ${R}): Er lenkt vorhandenes Licht über bis zu ${e.rank} ${e.rank===1?'Spiegelpunkt':'Spiegelpunkte'} höchstens ${2*(2+2*e.rank)} Meter weit um Ecken und auf ein sichtbares Ziel${e.rank>=2?', kann es teilen':''}${e.rank>=3?' oder bündeln':''}. Kosten bereits bezahlt: ${cost} Mana. VERBINDLICH: Es entsteht kein neues Licht; der Strahl durchdringt nichts Undurchsichtiges und verursacht keinen Schaden. ${SPELLCRAFT_STORY_GUARD}]`}}
 const spellcraftSharingPartner=c=>[spellcraftSummonActive(c)?spellcraftSummonUnit(c):null,spellcraftConstructActive(c)?spellcraftConstructUnit(c):null].find(a=>a?.hp>0)??null;
-const spellcraftTitan=(c,u)=>u&&c?.scConstruct?.allyId===u.id?c.scConstruct.titan||0:0;
+const spellcraftTitan=(c,u)=>u&&[c?.scConstruct?.allyId,c?.scConstruct?.second?.allyId].includes(u.id)?c.scConstruct.titan||0:0;
 function spellcraftSingleCast(discoveryId,e,cost){const c=C(),type=spellcraftSingleType(e),q=SPELLCRAFT_SINGLES[e.effectId];
  if(type==='titan'){const k=c.scConstruct;if(k?.base!=='006'||!spellcraftConstructActive(c)){clog(e.name+': Du brauchst eine wirkende Ätherische Hand.');return false}if((k.titan||0)>=e.rank){clog(e.name+': Die Hand ist schon so stark.');return false}
   if(!payCost({mana:cost,hpCost:0},null))return false;k.titan=e.rank;clog(`${e.name}: Die Hand wächst; Griff und Schaden +${e.rank}.`);return true}
