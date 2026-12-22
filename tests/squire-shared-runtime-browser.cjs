@@ -87,7 +87,8 @@ const URL='http://127.0.0.1:8765/index.html',entry='[data-a="lz"][data-v="discip
    await p.locator('[data-ocu="practice1"]').click();await p.locator('[data-ocu-state="active"]').waitFor();
    await p.waitForFunction(()=>{const i=document.querySelector('.ocu-pic img');return i&&i.complete&&i.naturalWidth===1600});
    await p.locator('[data-ocu="cancel"]').click();await p.locator('[data-ocu-state="menu"]').waitFor();
-  A.equal(await stamp(),returned,'Oculus must preserve existing research/discovery and learning record');
+   await press(p.locator('#mbox [data-a="close"]').first());
+   A.equal(await stamp(),returned,'Oculus must preserve existing research/discovery and learning record');
    await p.evaluate(async()=>{save();await flush();});await p.waitForFunction(()=>!saving&&!dirty);
    await p.reload({waitUntil:'domcontentloaded'});
    await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
