@@ -32,7 +32,22 @@ function rc11DiscoverRune(id){const rc=globalThis.VC_RC11;if(!rc||!S?.combat||M(
 function rc11Known(kind,id){const rc=globalThis.VC_RC11;return Boolean(rc?.hasKnowledge(S?.rc11Knowledge,kind,id));}
 function save(){if(S&&!S.combat&&typeof spellcraftWardReconcile==='function'&&S.spellcraft?.wardRunes?.length)spellcraftWardReconcile(null);geoKnowledgeSync();rc11KnowledgeSync();if(S?.hero&&S.inv)bagSync();devFund();if(S&&S.persistPending&&!S.combat){delete S.persistPending;persistMigrate()}if(S&&!S.combat)persistInit();dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1200)}
 function trimState(){S.log=S.log.slice(-40);S.memory=S.memory.slice(-30)}
-async function flush(){if(saving||!dirty||!S)return;saving=true;dirty=false;
+/* Writes pending changes. A call during a running write used to return at once although
+   nothing of its changes was written yet; callers that awaited flush() (update reload,
+   combat finale, tests) then continued too early and the change landed later in the
+   background, possibly over another tab's newer save. Now every caller waits for the
+   running write and, if changes are still pending, for the next one. */
+let flushRun=null;
+function flush(){
+ // Wait for the running write, then for whatever is still pending (possibly a write the
+ // running one has just started for changes made meanwhile).
+ if(flushRun)return flushRun.then(()=>flush());
+ if(!dirty||!S)return Promise.resolve();
+ // Changes made during the write are written right after it, as before.
+ flushRun=flushNow().finally(()=>{flushRun=null;if(dirty&&S)flush()});
+ return flushRun;
+}
+async function flushNow(){saving=true;dirty=false;
  const key=lkey(U.slot||1);
  const commit=async()=>{
   if(vcSaveFork(key)||saveGuard(key))return;
@@ -50,7 +65,7 @@ async function flush(){if(saving||!dirty||!S)return;saving=true;dirty=false;
  try{
   if(navigator.locks?.request)await navigator.locks.request('valcrest-save:'+key,{mode:'exclusive'},commit);
   else await commit(); // Browser without Web Locks: detection, but no atomic guarantee.
- }finally{saving=false;if(dirty)flush()}
+ }finally{saving=false}
 }
 // Revisionsprüfung: kein Überschreiben eines neueren Stands desselben Laufs (z. B. zweiter Tab)
 function saveGuard(key){try{const t=localStorage.getItem(key);if(!t||!S.persist)return false;const i=t.lastIndexOf('"persist":');if(i<0)return false;const o=JSON.parse(t);const q=o.persist;if(q&&q.run_id===S.persist.run_id&&q.revision>S.persist.revision){if(!U.saveConflict){U.saveConflict=1;toast('Neuerer Spielstand in einem anderen Fenster – hier nicht überschrieben.')}return true}}catch(e){}return false}

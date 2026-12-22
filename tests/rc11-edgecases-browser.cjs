@@ -47,19 +47,23 @@ const html=source.replace(end,'\n'+bridge+'\n'+end);
   const second=await context.newPage();
   await second.goto(URL,{waitUntil:'domcontentloaded'});
   await second.waitForFunction(()=>window.__vcEdge?.ready());
+  // Chromium shares localStorage between tabs, but another tab sees a write only after a
+  // short, variable delay. Before the second tab checks, wait until it sees the same save.
+  const sync=async()=>{const raw=await page.evaluate(()=>localStorage.getItem(lkey(U.slot||1)));await second.waitForFunction(r=>localStorage.getItem(lkey(U.slot||1))===r,raw,{timeout:5000,polling:20})};
+  await sync();
   const tabA=await page.evaluate(()=>window.__vcEdge.fromStorage());
   const tabB=await second.evaluate(()=>window.__vcEdge.fromStorage());
   assert.equal(tabA.rev,tabB.rev);
   assert.equal(tabA.runId,tabB.runId);
   const a=await page.evaluate(()=>window.__vcEdge.forkCredit(30));
   assert.equal(a.status,'ok');
-  await page.evaluate(()=>window.__vcEdge.save());
+  await page.evaluate(()=>window.__vcEdge.save());await sync();
   const newer=await second.evaluate(()=>window.__vcEdge.guard());
   assert.equal(newer,true,'newer revision should block stale tab');
   console.log('PASS saveGuard blocks older transaction revision from second tab');
   // Demonstrate a known unsafe corner case with equal revisions. This is
   // intentionally a detection test, NOT a certification that writes are atomic.
-  await second.evaluate(()=>window.__vcEdge.fromStorage());
+  await sync();await second.evaluate(()=>window.__vcEdge.fromStorage());
   const t1=await page.evaluate(()=>window.__vcEdge.fromStorage());
   const t2=await second.evaluate(()=>window.__vcEdge.fromStorage());
   assert.equal(t1.rev,t2.rev);
@@ -67,7 +71,7 @@ const html=source.replace(end,'\n'+bridge+'\n'+end);
   await second.evaluate(()=>window.__vcEdge.credit(80));
   const guardEqual=await second.evaluate(()=>window.__vcEdge.guard());
   assert.equal(guardEqual,false,'revision-only guard misses equal-revision fork');
-  await page.evaluate(()=>window.__vcEdge.save());
+  await page.evaluate(()=>window.__vcEdge.save());await sync();
   const fork=await second.evaluate(()=>window.__vcEdge.forkGuard());
   assert.equal(fork,true,'same-revision changed checkpoint must be detected');
   await second.evaluate(()=>window.__vcEdge.save());
@@ -75,22 +79,25 @@ const html=source.replace(end,'\n'+bridge+'\n'+end);
   assert.equal(persisted.hero.cu,t1.cu+40,'second tab must not overwrite first saved change');
   assert.notEqual(persisted.hero.cu,t2.cu+80);
   console.log('PASS equal-revision tab conflict is detected and later save is rejected');
-  const freshA=await page.evaluate(()=>window.__vcEdge.fromStorage());
+  await sync();const freshA=await page.evaluate(()=>window.__vcEdge.fromStorage());
   await second.evaluate(()=>window.__vcEdge.fromStorage());
   const [raceA,raceB]=await Promise.all([
    page.evaluate(async()=>{window.__vcEdge.credit(40);await window.__vcEdge.save();return window.__vcEdge.state()}),
    second.evaluate(async()=>{window.__vcEdge.credit(80);await window.__vcEdge.save();return window.__vcEdge.state()})
   ]);
+  // Both tabs wrote; wait until both see the same final save before reading it.
+  for(let t=Date.now();;){const [ra,rb]=await Promise.all([page,second].map(p=>p.evaluate(()=>localStorage.getItem(lkey(U.slot||1)))));if(ra===rb)break;if(Date.now()-t>5000)throw Error('tabs never agreed on the save');await new Promise(r=>setTimeout(r,20))}
   const afterRace=JSON.parse(await page.evaluate(()=>localStorage.getItem('valcrest-save')));
   assert.ok([freshA.cu+40,freshA.cu+80].includes(afterRace.hero.cu),'simultaneous writes must preserve exactly one outcome');
   assert.notEqual(afterRace.hero.cu,freshA.cu+120,'concurrent writes must never combine uncommitted changes');
   console.log('PASS concurrent Chromium tab writes serialize without stale overwrite');
-  await second.evaluate(()=>window.__vcEdge.fromStorage());
+  await sync();await second.evaluate(()=>window.__vcEdge.fromStorage());
   await page.evaluate(()=>{
    const x=JSON.parse(localStorage.getItem('valcrest-save'));
    x.persist.run_id='separate-tab-new-run';
    localStorage.setItem('valcrest-save',JSON.stringify(x));
   });
+  await sync();
   assert.equal(await second.evaluate(()=>window.__vcEdge.forkGuard()),true,'cross-run replacement must be detected');
   await second.evaluate(()=>window.__vcEdge.save());
   const displaced=JSON.parse(await page.evaluate(()=>localStorage.getItem('valcrest-save')));
