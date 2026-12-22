@@ -8,6 +8,7 @@ on:
       - 'tests/squire-oculus-browser.cjs'
       - 'tests/squire-shared-runtime-browser.cjs'
       - 'tests/squire-bow-browser.cjs'
+      - 'tests/squire-hunt-browser.cjs'
       - 'sw.js'
       - '.github/workflows/pages-release.yml'
       - '.github/workflows/squire-native-practice.yml'
@@ -31,7 +32,7 @@ jobs:
           stage="$(mktemp -d)"
           cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img "$stage/"
           mkdir -p "$stage/integration/squire"
-          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,book-catalog.mjs,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs} "$stage/integration/squire/"
+          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,book-catalog.mjs,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs,jagdspiele.mjs,jagdspiele-ansicht.mjs} "$stage/integration/squire/"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$stage" > /tmp/squire-http.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
@@ -47,15 +48,15 @@ jobs:
           path: test-results/squire-oculus/
           if-no-files-found: ignore
   bow:
-    name: Bow examination
+    name: Bow and hunters' examinations
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test integration/squire/bogenpruefung.test.mjs integration/squire/bogentechnik.test.cjs
+      - run: node --test integration/squire/bogenpruefung.test.mjs integration/squire/bogentechnik.test.cjs integration/squire/jagdspiele.test.mjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium webkit
       - name: Aim, shoot and pass in the real game
@@ -67,6 +68,7 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           node tests/squire-bow-browser.cjs
+          node tests/squire-hunt-browser.cjs
   coexistence:
     name: Published Squire + Spellcraft + Arcane Research + Discovery
     runs-on: ubuntu-24.04
@@ -88,7 +90,7 @@ jobs:
           stage="$(mktemp -d)"
           cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img "$stage/"
           mkdir -p "$stage/integration/squire"
-          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs} "$stage/integration/squire/"
+          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs,jagdspiele.mjs,jagdspiele-ansicht.mjs} "$stage/integration/squire/"
           ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)" node integration/spellcraft/ports/stage-research-runtime.cjs "$stage"
           test -s "$stage/data/spellcraft-workshop-runtime.mjs"
           test -s "$stage/integration/arcane-research/core/index.html"

@@ -24,7 +24,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',bog=k=>'[data-bog="'+k+'"
    const set=(id,v)=>p.locator(bog(id)).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},v);
    const ready=()=>p.waitForFunction(()=>{const w=document.querySelector('.bog');if(w.dataset.bogState!=='active')return w.dataset.bogState;const f=document.querySelector('[data-bog="fire"]');return !f.disabled&&f.textContent==='Schuss'&&'ready'},null,{timeout:40000}).then(h=>h.jsonValue());
    const solve=async(id,done)=>{for(;;){const s=await ready();if(s!=='ready'){A.equal(s,done,id);return}A.equal(await p.locator('.bog').getAttribute('data-bog-task'),id);A.equal(await shot(),1)}};
-   const hero=()=>p.evaluate(()=>({xp:H().xp+1000*H().level,ehre:S.lanze?.ehre??0,fern:wmPts('fern'),done:bowPassed()}));
+   const hero=()=>p.evaluate(()=>({xp:H().xp+Array.from({length:H().level-1},(_,i)=>xpNeed(i+1)).reduce((a,b)=>a+b,0),ehre:S.lanze?.ehre??0,fern:wmPts('fern'),done:bowPassed()}));
    await open();A.equal(await p.locator(bog('exam2')).isDisabled(),true);const h0=await hero();
    await press(p.locator(bog('practice1a')));await state('active');await p.waitForTimeout(3200);await p.screenshot({path:out+label+'-uebung.png'});
    // draw the string with the pointer: back and down, release shoots
