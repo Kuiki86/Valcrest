@@ -1395,3 +1395,19 @@ Tests: `jagdspiele.test.mjs` (alle Strecken und Folgen sind schaffbar), `squire-
 - Klassische Elementfusionen verlangten schon bisher die Akademie, daran ändert sich nichts.
 
 Tests: `nexus-native-save.test.cjs` (Zugang), `native-study.contract.mjs`, `native-nexus-story-browser.cjs`.
+
+## 103 · Touch-Bedienung für alle Lehrbänke, Oberfläche für Handy und Tablet (22.12.2026, Autor)
+
+Wunsch: „Arc003 muss auf touch steuerung umgebaut werden teile über Leiste per drag and drop reinziehbar“ und „Generell ui prüfen und auf touch umstellen und auf handy und tablet anpassen“.
+
+- **ARC-003:** Die Tafeln liegen in einer Leiste und werden mit dem Finger auf die freien Plätze gezogen oder angetippt. Zwischen passenden Nachbarn erscheint ein goldener Faden, zwischen unpassenden ein roter.
+- **Alle 120 Lehrbänke:** Jede Größe hat nur noch eine Bedienung statt drei (Auswahlliste, Pfeile, Schieber). Wenige Werte sind Felder zum Antippen, lange Zahlenreihen ein Rad zum Wischen, gleichartige Bauteile für mehrere Plätze eine Leiste zum Ziehen. Verschlüsselte Zahlen wie „0=rau, 1=geölt“ erscheinen als Wörter.
+- Vorhersage, Messreihen und Rückgängig bleiben vollständig erhalten und liegen in „Weitere Experimente und Messreihen“.
+- Das Schaubild füllt die Handybreite. Ab 720 px Breite stehen Bedienung und Schaubild nebeneinander.
+- **Hauptansichten:** Auf Touchgeräten sind aufklappbare Zeilen, Auswahlknöpfe und kleine Knöpfe mindestens 44 px hoch; LP, Mana und EP sind besser lesbar.
+
+Technik: Die gesicherten Laborquellen, Modelle, Aufgaben und Prüfungen sind unverändert. Die Touch-Schicht liegt in `hosted-arcane-presenter.js` über den originalen Auswahlfeldern, die weiter die einzige Quelle der Antwort sind und für Tastatur und Vorlesehilfe erhalten bleiben.
+
+Offen: Der Bauteilwähler der Baukammer (nur Admin-Ansicht) ist noch eine Auswahlliste.
+
+Tests: `hosted-arcane-browser.contract.py` löst alle 120 Lehrbänke über die Touch-Bedienung; `touch-ui-browser.cjs`; `admin-research-browser.cjs`.

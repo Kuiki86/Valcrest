@@ -1639,6 +1639,14 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 #sbArtFile{display:block;max-width:100%;margin:6px 0}
 .sb-native{margin:16px 0}
 @media(max-width:600px){.sb-grid{grid-template-columns:minmax(0,1fr)}.sb-card .row{flex-wrap:wrap}.sb-catalog{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}}
+/* Entscheidung 103: Tippflächen auf Touchgeräten mindestens 44 px, Leiste lesbar. */
+@media (pointer:coarse){
+#app summary,#modal summary{min-height:44px;box-sizing:border-box;padding-top:max(.55em,6px);padding-bottom:max(.55em,6px)}
+#app .pick button,#modal .pick button,#app button.sm,#modal button.sm{min-height:44px}
+#app .fxtog{position:relative}#app .fxtog::after{content:'';position:absolute;inset:-11px -4px}
+#app .av.avzoom,#modal .av.avzoom{min-width:44px;min-height:44px}
+.hdr .res label{font-size:12px}
+}
 </style>
 </head>
 <body>
