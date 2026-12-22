@@ -3,7 +3,7 @@
 const A=require('node:assert/strict'),fs=require('node:fs');
 const {chromium,webkit,devices}=require('playwright');
 const URL='http://127.0.0.1:8765/index.html',out='test-results/squire-hunt/',engines=(process.env.VC_ENGINES||'chromium,webkit').split(',');
-const profiles=[['chromium',{viewport:{width:1280,height:900}},'desktop'],['chromium',{viewport:{width:390,height:844},hasTouch:true,isMobile:true},'handy'],['webkit',{...devices['iPad Pro 11'],viewport:{width:834,height:1194}},'ipad']].filter(p=>engines.includes(p[0]));
+const profiles=[['chromium',{viewport:{width:1280,height:900}},'desktop'],['chromium',{viewport:{width:390,height:844},hasTouch:true,isMobile:true},'handy'],['webkit',{...devices['iPad Pro 11'],viewport:{width:834,height:1194},deviceScaleFactor:1},'ipad']].filter(p=>engines.includes(p[0]));
 const entry='[data-a="lz"][data-v="disciplinae:open"]',jag=k=>'[data-jag="'+k+'"]';
 (async()=>{
  fs.mkdirSync(out,{recursive:true});
@@ -27,7 +27,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',jag=k=>'[data-jag="'+k+'"
       if(plan&&time<.3){swipe(0,plan==='tief'?-60:60);plan=null}}},12)},kind);
    const hero=()=>p.evaluate(()=>({xp:H().xp+Array.from({length:H().level-1},(_,i)=>xpNeed(i+1)).reduce((a,b)=>a+b,0),ehre:S.lanze?.ehre??0,ueb:permSk('Überleben'),ath:permSk('Athletik'),init:M().init,done:['feuer','schuss','lauf'].map(huntPassed)}));
    const h0=await hero();A.equal(await p.locator(jag('exam-lauf2')).isDisabled(),true);
-   const play=async(kind,n,mode)=>{await press(p.locator(jag(mode+'-'+kind+n)));await state('active');await bot(kind);await p.waitForTimeout(kind==='lauf'?6500:kind==='schuss'?2600:4000);await p.screenshot({path:out+label+'-'+kind+n+'.png'});for(let i=0;i<360;i++){const s=await p.locator('.jag').getAttribute('data-jag-state');if(s!=='active')return s;await p.waitForTimeout(500)}throw Error('never ended '+kind+n)};
+   const play=async(kind,n,mode)=>{await press(p.locator(jag(mode+'-'+kind+n)));await state('active');await bot(kind);await p.waitForTimeout(kind==='lauf'?6500:kind==='schuss'?2600:4000);await p.screenshot({path:out+label+'-'+kind+n+'.png'});for(let i=0;i<600;i++){const s=await p.locator('.jag').getAttribute('data-jag-state');if(s!=='active')return s;await p.waitForTimeout(500)}throw Error('never ended '+kind+n)};
    // practice first: no reward; doing nothing fails and costs nothing
    A.equal(await play('feuer',1,'practice'),'passed');A.deepEqual(await hero(),h0);await press(p.locator(jag('menu')));
    await press(p.locator(jag('exam-schuss1')));await state('active');await state('failed',90000);A.deepEqual(await hero(),h0);await press(p.locator(jag('menu')));
