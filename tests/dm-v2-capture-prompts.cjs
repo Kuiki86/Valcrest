@@ -875,5 +875,8 @@ assert.deepEqual(take.remaining,['zwei Briefe']);
 assert.deepEqual(take.added,[['heiltrank',true],['heiltrank',true]]);
 require('./dm-v21-schema.cjs').checkRC39(vm.runInContext("rc39RequestPrompt({id:'H01',verb:'contract',target:'Gast'})",sandbox));
 require('./dm-v21-schema.cjs').checkH08(vm.runInContext("rc39PausePrompt(['Gast','Wache'],'Halt!')",sandbox));
-fs.writeFileSync(process.argv[2]||'dm-v2-token-fixtures.json',JSON.stringify(sandbox.captureResult,null,2));
-console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts; no API calls.');
+// Without an explicit target the capture goes to the temp folder, so a test run never
+// rewrites the committed baseline. Update it on purpose: node tests/dm-v2-capture-prompts.cjs dm-v2-token-fixtures.json
+const captureOut=process.argv[2]||require('node:path').join(require('node:os').tmpdir(),'dm-v2-token-fixtures.json');
+fs.writeFileSync(captureOut,JSON.stringify(sandbox.captureResult,null,2));
+console.log('Captured '+sandbox.captureResult.length+' synthetic host prompts to '+captureOut+'; no API calls.');
