@@ -208,7 +208,7 @@ async function spellcraftOpenNexus(){
     else if(order?.reason==='fallback')paragraph('Forschungsauftrag abgeschlossen · 50 Basis-Charakter-EP.');
     else if(order?.reason==='developed')paragraph('Neuer Zauberkern erlernt: '+(CORES[order.reward.coreId]?.n??PROF_SPELLCRAFT[order.reward.coreId]?.name??order.reward.coreId)+'.');
     else if(order?.reason==='declined')paragraph('Heute kein Forschungsimpuls.');
-    else if(order?.reason==='discovery-researched')paragraph('Deine Forschungsarbeit ist lokal gespeichert. Discovery-Issue: ausstehend – noch nicht versendet. Die externe Entwicklerprüfung läuft getrennt.');
+    else if(order?.reason==='discovery-researched'){paragraph('Deine Forschungsarbeit ist abgeschlossen und gespeichert.');if(spellcraftCircleCandidates().length)btn('Dem Lehrmeister davon berichten',()=>{close();spellcraftCircleAsk().then(shown=>{if(!shown)toast('Dein Lehrmeister erkennt darin einen bekannten Zauber. Sieh im Liber Inventorum nach.')});});}
     if(!order)paragraph('Das Nexus prüft dein Wissen und gibt dir höchstens einen Forschungsauftrag am Tag: einen neuen Zauber, Übung für einen bekannten oder den Anstoß zu einer eigenen Entdeckung. Eingesetzte Runen kosten Arkanstaub.');
     if(view.drawStatus==='available')btn('Nexus befragen',()=>refresh(invoke('draw')));
     else paragraph('Am nächsten Spieltag wieder benutzbar.');
@@ -287,7 +287,7 @@ function spellcraftLocalDiscoveryProbe(){
    return cached.h;};
   const fresh=async fn=>{try{return await fn(host());}catch(e){cached=null;throw e;}};
   window.ValcrestDiscoveryHost=Object.freeze({enabled:true,researchMode:'native',
-   readScreen:async()=>({...await fresh(h=>h.readScreen()),issueTransport:'pending-server'}),execute:q=>fresh(h=>h.execute(q)),newId:()=>crypto.randomUUID()});
+   readScreen:async()=>{const v=await fresh(h=>h.readScreen());for(const r of v.records){const x=S.circle?.[r.id];if(x?.revision===r.revision)r.circle=x.status}return {...v,issueTransport:'pending-server'}},execute:q=>fresh(h=>h.execute(q)),newId:()=>crypto.randomUUID()});
   if(U.screen==='game'&&U.view==='spells'&&!$('#modal').classList.contains('on'))render();
  }).catch(()=>{});
 }
@@ -424,9 +424,69 @@ async function devLehrePick(id){
  }finally{devLehreOpening=false}
 }
 
+// Decision 97: the mentor asks whether a finished discovery that led to no existing spell goes to
+// the Magischer Zirkel (the developer). The letter is a prefilled public GitHub
+// form: no token, no request by the game. S.circle remembers the answer only.
+const CIRCLE_ISSUES='https://github.com/Kuiki86/Valcrest/issues/new',CIRCLE_STAGES=['balancing','simulated','review_ready'];
+const CIRCLE_KINDS={fusion:'Fusion',core:'Zauberkern',variant:'Variante',tactic:'Kampftaktik','special-attack':'Spezialattacke','item-synergy':'Itemsynergie',alchemy:'Alchemie',environment:'Umwelt',craft:'Handwerk',summon:'Beschwörung'};
+function spellcraftCircleCandidates(){
+ return (Array.isArray(S?.discovery?.records)&&S.discovery.runId===S.persist?.run_id?S.discovery.records:[]).filter(d=>{const x=S.circle?.[d.id];
+  return CIRCLE_STAGES.includes(d.stage)&&d.researchEvidence?.length>0&&!(x?.revision===d.revision&&(x.status==='sent'||x.day===S.day));});
+}
+function spellcraftCircleMentor(r){
+ const names=['bann','geist','elementar','natur','verboten'].map(k=>SUBJ[k]?.[1]);if(kraftOpen())names.push(KRAFTSCHULE?.[1]);
+ const here=names.filter(Boolean).find(n=>(S.present??[]).some(p=>p===n||p===n.slice(0,40)||p===n.replace(/^die /,'').split(',')[0]));
+ return here?.replace(/^die /,'').split(',')[0]??r?.mentorNames?.[0]??'Dein Lehrmeister';
+}
+// Only what the player wrote and chose about the spell; no hero, story or save data.
+function spellcraftCircleLetter(d,r){
+ const plain=(x,n)=>String(x??'').replace(/[\u0000-\u001f]+/g,' ').replace(/@/g,'＠').replace(/[\\`*_{}\[\]()#+!|<>]/g,c=>'\\'+c).trim().slice(0,n);
+ const cores=[...new Set([...(d.draft.coreRoles??[]),d.draft.sourceAbilityId].filter(Boolean))].map(k=>CORES[k]?.n??PROF_SPELLCRAFT[k]?.name??k);
+ const title='Magischer Zirkel: '+String(d.draft.title).replace(/[\u0000-\u001f@]+/g,' ').trim().slice(0,120);
+ const lines=n=>['**Entdeckung:** '+plain(d.draft.title,240),'**Art:** '+(CIRCLE_KINDS[d.draft.kind]??plain(d.draft.kind,60)),'**Schule:** '+plain(r.schoolName??'offen',120),...(cores.length?['**Kerne:** '+cores.map(x=>plain(x,80)).join(', ')]:[]),'','**Wirkungsidee**','',plain(d.draft.intent,n),'','_Im Spiel erforscht und vom Spieler zur Prüfung vorgelegt. Noch nicht spielbar._'].join('\n');
+ const link=n=>CIRCLE_ISSUES+'?'+new URLSearchParams({title,body:lines(n)});
+ let n=4000;while(link(n).length>7000&&n>100)n=Math.floor(n*.8);
+ return {title,body:lines(n),url:link(n),rows:[['Name',d.draft.title],['Art',CIRCLE_KINDS[d.draft.kind]??d.draft.kind],['Schule',r.schoolName??'offen'],...(cores.length?[['Kerne',cores.join(', ')]]:[]),['Wirkungsidee',d.draft.intent]]};
+}
+function spellcraftCircleRemember(d,status){
+ const q={id:d.id,revision:d.revision,status,day:S.day};
+ const r=tx('circle:'+crypto.randomUUID(),q,()=>{(S.circle??={})[d.id]={revision:d.revision,status,day:S.day};return {status};},{rev:S.persist.revision});
+ if(r.status!=='ok')throw Error('CIRCLE_SAVE');save();
+}
+// Resolves true once a question was shown and answered; false if there is nothing to ask.
+async function spellcraftCircleAsk(){
+ const first=spellcraftCircleCandidates();if(!first.length||$('#modal').classList.contains('on'))return false;
+ const slot=U.slot,run=S.persist.run_id;let screen=null;
+ try{spellcraftLocalDiscoveryProbe();await spellcraftDiscoveryProbe;screen=await window.ValcrestDiscoveryHost?.readScreen();}catch(_){return false;}
+ const current=()=>U.slot===slot&&S?.persist?.run_id===run&&U.screen==='game'&&!S.combat;
+ if(!current()||screen?.runId!==run||$('#modal').classList.contains('on'))return false;
+ const d=spellcraftCircleCandidates().find(x=>screen.records.some(r=>r.id===x.id&&r.revision===x.revision&&r.rediscovery?.status==='none'));if(!d)return false;
+ const r=screen.records.find(x=>x.id===d.id),letter=spellcraftCircleLetter(d,r),mentor=spellcraftCircleMentor(r);
+ return new Promise(done=>{
+  modal('<h2>Der Magische Zirkel</h2><div id="vc-circle"></div>');
+  const root=document.getElementById('vc-circle'),shell=$('#modal');
+  let over=false;const end=()=>{if(over)return;over=true;watch.disconnect();if(root.isConnected&&shell.classList.contains('on'))closeModal();if(current())render();done(true);};
+  const watch=new MutationObserver(()=>{if(!root.isConnected||!shell.classList.contains('on'))end();});
+  watch.observe(shell,{attributes:true,attributeFilter:['class']});watch.observe($('#mbox'),{childList:true});
+  const p=(t,c)=>{const e=document.createElement('p');e.textContent=t;if(c)e.className=c;root.append(e);return e;};
+  const answer=status=>{if(!current())return end();try{spellcraftCircleRemember(d,status);toast(status==='sent'?'Der Magische Zirkel prüft deine Entdeckung.':'Dein Lehrmeister fragt dich ein andermal wieder.');}catch(_){toast('Antwort nicht gespeichert. Bitte erneut versuchen.');}end();};
+  const btn=(t,f,c)=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.addEventListener('click',f);root.append(b);};
+  p(mentor+' blättert lange in deinen Aufzeichnungen. „Deine Arbeit über ‚'+d.draft.title+'‘ geht über meinen Unterricht hinaus. Soll ich sie dem Magischen Zirkel zur Prüfung schicken?“');
+  const box=document.createElement('details'),head=document.createElement('summary');head.textContent='Den Brief lesen';box.append(head);
+  for(const [k,v] of letter.rows){const e=document.createElement('p'),b=document.createElement('b');b.textContent=k+': ';e.append(b,String(v));box.append(e);}root.append(box);
+  p('Der Zirkel ist die Entwicklung von Valcrest. „Ja“ öffnet den fertigen Brief auf GitHub. Dort sendest du ihn mit deinem GitHub-Konto ab; er ist öffentlich lesbar. Name und Spielstand deines Helden stehen nicht darin.','small mute');
+  btn('Ja, an den Zirkel schicken',()=>{window.open(letter.url,'_blank','noopener,noreferrer');root.replaceChildren();
+   p('„Der Brief liegt bereit“, sagt '+mentor+'. „Hast du ihn abgeschickt?“');
+   // Fallback for a blocked new tab: the same letter as an ordinary link.
+   const a=document.createElement('a');a.href=letter.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Brief noch einmal öffnen';p('').append(a);
+   btn('Ja, abgeschickt',()=>answer('sent'),'pri');btn('Noch nicht',()=>answer('later'),'ghost');},'pri');
+  btn('Noch nicht',()=>answer('later'),'ghost');
+ });
+}
 async function spellcraftOpenResearchWorkshop(discipline=null){
  if(discipline!==null&&(!devIsHero()||!Object.hasOwn(DEV_LEHRE,discipline)))return;
  if(spellcraftResearchOpening||!spellcraftResearchEntryAvailable()||$('#modal').classList.contains('on'))return;
+ if(discipline===null&&spellcraftCircleCandidates().length&&await spellcraftCircleAsk())if(spellcraftResearchOpening||!spellcraftResearchEntryAvailable()||$('#modal').classList.contains('on'))return;
  if(discipline===null){
   const n=spellcraftNexusOrder(),daily=S.spellcraft?.nexus,dayEvaluated=daily?.lastDrawDay===S.day||daily?.closedDay===S.day,discoveryOpen=(S.discovery?.records??[]).some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1),attemptOpen=Object.values(S.spellcraft?.workshop?.attempts??{}).some(r=>r.status==='open');
   if(!dayEvaluated&&!discoveryOpen&&!attemptOpen&&n?.stage!=='development'){

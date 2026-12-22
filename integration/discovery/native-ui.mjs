@@ -61,7 +61,7 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,newDiscoveryI
   if(r){
    const panel=add(root,'article');add(panel,'h3',r.title);add(panel,'p',r.intent);
    add(panel,'p',(r.schoolName??'Schule offen')+' · '+r.stageLabel);
-   if(screen.issueTransport==='pending-server'&&['balancing','simulated','review_ready'].includes(r.stage)&&r.proposal?.status!=='sent')add(panel,'p','Forschung lokal gespeichert · Discovery-Issue ausstehend – noch nicht versendet.');
+   if(screen.issueTransport==='pending-server'&&['balancing','simulated','review_ready'].includes(r.stage)&&r.proposal?.status!=='sent'&&r.rediscovery?.status==='none')add(panel,'p',r.circle==='sent'?'Dem Magischen Zirkel zur Prüfung vorgelegt.':'Forschung abgeschlossen und gespeichert. Dein Lehrmeister kann diese Entdeckung dem Magischen Zirkel zur Prüfung vorlegen: Sprich in der Forschungswerkstatt mit ihm.');
    if(r.stale)add(panel,'p','Katalog geändert: erneute Prüfung erforderlich.');
    // The existing host owns revision, evidence reset and experimental
    // revocation. Submit only the editable basics, never old proof/profile.
