@@ -16,12 +16,11 @@ const hx=k=>'[data-hxm="'+k+'"]',entry='[data-a="hextechOpen"]';
    await boot();await start('knappe');A.equal(await p.evaluate(()=>spellcraftResearchEntryAvailable()),true,'a teacher is here');A.equal(await p.locator(entry).count(),0,'only for mages');
    await boot();await start('novize');await p.locator(entry).first().click();await p.locator('[data-hxm-state="menu"]').waitFor();A.equal(await p.locator(hx('raetsel-schwer')).isDisabled(),true,'second chamber closed');
    const hero=()=>p.evaluate(()=>({xp:H().xp+Array.from({length:H().level-1},(_,i)=>xpNeed(i+1)).reduce((a,b)=>a+b,0),done:hextechPassed(),wissen:permSk('Arkanes Wissen')}));const h0=await hero();
-   const place=async s=>{const t=p.locator(hx('teil-'+s.type)),board=p.locator('canvas.feld');await board.scrollIntoViewIfNeeded();const a=await t.boundingBox(),c=await board.boundingBox(),z=c.width/480;
-    // the tray can lie below a phone's fold: pick up with a tap, then drag on the board
-    const lay=()=>p.evaluate(s=>{const q=window.__hxmTest.view.parts.filter(q=>q.type===s.type).at(-1);return q&&[q.x,q.y,q.dir]},s),mouse=(x,y)=>p.mouse.move(c.x+x*z,c.y+y*z);
-    await t.click();const [x,y]=await lay();const e=await board.boundingBox(),k=e.width/480,m=(x,y,o)=>p.mouse.move(e.x+x*k,e.y+y*k,o);await board.scrollIntoViewIfNeeded();
-    const f=await board.boundingBox();await p.mouse.move(f.x+x*k,f.y+y*k);await p.mouse.down();await p.mouse.move(f.x+s.x*k,f.y+s.y*k,{steps:6});await p.mouse.up();
-    for(let i=0;i<9&&(await lay())[2]!==s.dir;i++)await p.locator(hx('drehen')).click();A.deepEqual(await lay(),[s.x,s.y,s.dir],s.type)};
+   const lay=s=>p.evaluate(s=>{const q=window.__hxmTest.view.parts.filter(q=>q.type===s.type).at(-1);return q&&[q.x,q.y,q.dir]},s);
+   const place=async s=>{// a tap in the tray lays the part on the board, a drag moves it, taps turn it
+    const board=p.locator('canvas.feld');await p.locator(hx('teil-'+s.type)).click();for(let i=0;i<9&&(await lay(s))[2]!==s.dir;i++)await p.locator(hx('drehen')).click();const [x,y]=await lay(s);await board.evaluate(n=>n.scrollIntoView({block:'center'}));
+    const f=await board.boundingBox(),k=f.width/480;await p.mouse.move(f.x+x*k,f.y+y*k);await p.mouse.down();await p.mouse.move(f.x+s.x*k,f.y+s.y*k,{steps:6});await p.mouse.up();
+    A.deepEqual(await lay(s),[s.x,s.y,s.dir],s.type)};
    // an empty machine fails, costs nothing and leaves its trace
    await p.locator(hx('raetsel-bahn')).click();await p.locator(hx('start')).click();await p.locator('.hxm [role=status]').filter({hasText:'Noch nicht'}).waitFor({timeout:20000});A.deepEqual(await hero(),h0);await p.locator(hx('menu')).click();
    const solve=async L=>{await p.locator(hx('raetsel-'+L.id)).click();for(const s of L.solution)await place(s);await p.screenshot({path:out+label+'-'+L.id+'.png'});await p.locator(hx('start')).click();await p.locator('[data-hxm-state="passed"]').waitFor({timeout:30000});await p.waitForTimeout(200);await p.screenshot({path:out+label+'-'+L.id+'-gut.png'});await p.locator(hx('menu')).click()};
