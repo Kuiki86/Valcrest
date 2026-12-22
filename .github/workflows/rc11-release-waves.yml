@@ -78,7 +78,7 @@ jobs:
         if: always()
         run: node integration/item-expansion/rc11-wave6a.cjs
       - name: Install browser regression dependencies
-        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+        run: npm install --no-save playwright && timeout -k 10 480 npx playwright install --with-deps chromium
       - name: Browser smoke before merge
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-http.log 2>&1 &
