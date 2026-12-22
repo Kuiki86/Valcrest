@@ -3,7 +3,8 @@
 const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const fixtures=JSON.parse(fs.readFileSync(process.argv[2]||'dm-v2-token-fixtures.json','utf8'));
 assert.equal(fixtures.length,39);
-const dir=process.argv[3]||'dm-v40-quality';
+// Default output in the temp folder; the committed dm-v40-quality/ changes only on purpose.
+const dir=process.argv[3]||require('node:path').join(require('node:os').tmpdir(),'dm-v40-quality');
 fs.mkdirSync(dir,{recursive:true});
 const tasks=[],key=[];
 // Gemischt nach Herkunft in kleinen Blöcken: 5+4+4 Paare zuerst, damit schon 26 Anfragen alle Herkünfte abdecken.

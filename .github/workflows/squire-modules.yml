@@ -1,0 +1,33 @@
+name: Squire modules
+# One job for all reference modules under integration/squire (formerly 29 separate
+# workflows). The browser test of the native practice stays in squire-native-practice.yml.
+on:
+  pull_request:
+    paths:
+      - 'integration/squire/**'
+      - 'data/rc11-rules.js'
+      - 'integration/spellcraft/valcrest_spellcraft_work/knight_hunter_fusion_plan.json'
+      - 'integration/spellcraft/valcrest_spellcraft_work/registry.json'
+      - '.github/workflows/squire-modules.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  modules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: All squire module tests
+        shell: bash
+        run: |
+          set -uo pipefail
+          failed=0; n=0
+          for t in integration/squire/*.test.mjs; do
+            n=$((n+1))
+            if node "$t"; then echo "ok $t"; else echo "::error file=$t::Test fehlgeschlagen"; failed=$((failed+1)); fi
+          done
+          echo "$n Modultests, $failed fehlgeschlagen"
+          test "$failed" -eq 0
