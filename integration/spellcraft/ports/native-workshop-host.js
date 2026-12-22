@@ -249,9 +249,18 @@ function createNativeReferenceWorkshop({enabled=false,game,discovery,openIsolate
    const next=taught.find(t=>entry(t).researchKind==='foundation'&&!Object.hasOwn(done,t.id));
    if(next)picks.push({t:next,e:entry(next),effectId:null});
   }
-  ok(picks.some(p=>!Object.hasOwn(done,p.t.id)),'DISCOVERY_RESEARCH_NO_TASK');
+  // Decision 92 (author: repeat a solved lesson): when these mentors have nothing new left, one
+  // lesson is set again with new values: a related one, else a foundation lesson. Its materials
+  // cost as usual; research XP is awarded once per lesson only (research-progress.js).
+  let again=null;
+  if(!picks.some(p=>!Object.hasOwn(done,p.t.id))){
+   const pool=picks.length?picks:taught.filter(t=>entry(t).researchKind==='foundation').map(t=>({t,e:entry(t),effectId:null}));
+   again=pool[parseInt(c.hash([state.id,state.revision]).slice(0,8),16)%(pool.length||1)]??null;
+   if(again&&!picks.includes(again))picks.push(again);
+  }
+  ok(again||picks.some(p=>!Object.hasOwn(done,p.t.id)),'DISCOVERY_RESEARCH_NO_TASK');
   const tasks=picks.map((p,k)=>({assignmentId:'A'+(k+1)+'-'+p.t.id,taskId:p.t.id,mentorId:mentorOf(p.t),learningGoal:p.e.learningGoals[0],
-   effectId:p.effectId,required:!Object.hasOwn(done,p.t.id),purpose:p.effectId?'effect':'principle',researchRevision:1}));
+   effectId:p.effectId,required:p===again||!Object.hasOwn(done,p.t.id),purpose:p.effectId?'effect':'principle',researchRevision:1}));
   const stamp={ownerId,discoveryId:state.id,discoveryRevision:state.revision,catalogRevision:c.revision};
   const assignment={...stamp,verified:true,planId:'disc-'+c.hash([state.id,state.revision,catalog.revision,tasks]).slice(0,40),
    researchCatalogRevision:catalog.revision,complete:true,tasks};

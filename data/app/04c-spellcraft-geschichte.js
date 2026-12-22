@@ -27,7 +27,10 @@ function spellcraftAnalysisLines(it,rank){const d=IT[it.def],out=[];
  if(rank>=3)out.push(`Struktur: ${d.sockN?(it.gems||[]).length+' von '+d.sockN+' Fassungen besetzt':'keine Fassungen'}${it.bonus&&(it.bonus.dmg||it.bonus.ac)?` · Verstärkung ${it.bonus.dmg?'Schaden +'+it.bonus.dmg:''}${it.bonus.dmg&&it.bonus.ac?', ':''}${it.bonus.ac?'RK +'+it.bonus.ac:''}`:''}`);
  if(rank>=4)out.push(`Verzauberungen: ${it.ench!=null&&ENCH[it.ench]?ENCH[it.ench][0]+' – '+ENCH[it.ench][2]:it.prop&&PROPS[it.prop]?PROPS[it.prop][0]:'keine'}`);
  return out}
-function spellcraftStoryCast(k,how='',choice=null){if(S?.combat||U.busy||!spellcraftWorldActionAllowed())return null;if(S.spellcraftStoryVeil&&!(S.spellcraft?.personal?.[k]?.family==='double'&&choice==='veil'))delete S.spellcraftStoryVeil;const x=S?.spellcraft?.personal?.[k];if(!x||!spellcraftStorySpells().some(([id])=>id===k))return null;
+// Decision 92: a spell without any use in combat gains its mastery from successful casts in the adventure.
+function spellcraftStoryOnly(e){return ['ritual','locate','curseSight'].includes(e?.family)||e?.family==='spatialFusion'&&e.effectId!==SPELLCRAFT_SPATIAL.jump.id||e?.family==='single'&&spellcraftSingleType(e)==='light'||e?.effectId==='pair:015:ERK-01:ALT-036'||e?.family==='insight'&&!SPELLCRAFT_INSIGHT_COMBAT.includes(spellcraftCombatEngines()?.insight?.fusions?.[e.effectId]?.effect)}
+function spellcraftStoryCast(k,how='',choice=null){const r=spellcraftStoryCastRun(k,how,choice),e=r&&S?.spellcraft?.personal?.[k];if(e&&spellcraftStoryOnly(e))spellcraftCoreUse(e);return r}
+function spellcraftStoryCastRun(k,how,choice){if(S?.combat||U.busy||!spellcraftWorldActionAllowed())return null;if(S.spellcraftStoryVeil&&!(S.spellcraft?.personal?.[k]?.family==='double'&&choice==='veil'))delete S.spellcraftStoryVeil;const x=S?.spellcraft?.personal?.[k];if(!x||!spellcraftStorySpells().some(([id])=>id===k))return null;
  if(spellcraftStoryForm()){toast('In Tiergestalt kannst du nicht zaubern.');return null}
  const e={...x,rank:spellcraftPersonalRank(x)},cost=spellcraftPersonalCost(e),h=H();
  if(e.family==='analysis'&&!S.inv.items.some(i=>i.uid===choice))return null;

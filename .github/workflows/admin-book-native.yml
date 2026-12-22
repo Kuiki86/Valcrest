@@ -9,6 +9,7 @@ on:
       - 'integration/squire/book-catalog.mjs'
       - 'tests/admin-book-browser.cjs'
       - 'tests/buecher-fundorte-browser.cjs'
+      - 'tests/admin-materials-browser.cjs'
       - 'sw.js'
       - '.github/workflows/admin-book-native.yml'
       - '.github/workflows/pages-release.yml'
@@ -49,6 +50,7 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/admin-materials-browser.cjs
           node tests/admin-book-browser.cjs
           node tests/buecher-fundorte-browser.cjs
 

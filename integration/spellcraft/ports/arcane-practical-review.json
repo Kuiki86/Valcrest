@@ -701,16 +701,16 @@
         "recipe": {
           "mana": 0,
           "materials": {
-            "staub": 4
+            "glas": 4
           }
         },
-        "purpose": "Spröde Prüfprobe; Materialäquivalent noch zu qualifizieren",
+        "purpose": "Spröde Glasprüfprobe (Materialfreigabe 17.12.2026)",
         "status": "design-proposal-uninstalled"
       },
       "executionGroup": "sample",
       "proposedFixture": "Kerbprüfkörper",
       "candidateEngine": null,
-      "nativeGap": "Fiktive Glasfaktoren, Arkanstaub als Ersatzstoff nicht begründet; Materialäquivalent offen.",
+      "nativeGap": "Glas als eigenständiges Material genehmigt; Lehrmodell nutzt weiterhin fiktive Kerbfaktoren, keine reale Bruchvorhersage.",
       "status": "native-execution-unqualified",
       "authorizing": false
     },

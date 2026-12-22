@@ -402,6 +402,7 @@ const MATS={staub:'Arkanstaub',tinte:'Runentinte',splitter:'Seelensplitter'};for
 Object.assign(MATS,{erz:'Eisenerz',leder:'Leder',stoff:'Stoff & Garn',holz:'Holz',kraeuter:'Kräuter',edelstein:'Edelstein',teile:'Hextech-Feinteile'});
 const MP={staub:100,tinte:250,splitter:750,erz:50,leder:100,stoff:50,holz:20,kraeuter:30,edelstein:400,teile:200};/*N16*/MATS.arkankristall='Arkankristall';MATS.ess_bindung='Bindungsessenz';MP.arkankristall=750;MP.ess_bindung=200;const MATPRICE=k=>typeof MATPRICE_ECON==='function'&&econOn()?MATPRICE_ECON(k):(MP[k]||200);
 MATS.saatgut='Saatgut';MP.saatgut=30;
+MATS.glas='Glas';MP.glas=35;
 Object.assign(MATS,{glutkraut:'Glutkraut',blutkraut:'Blutkraut',nachtkraut:'Nachtkraut',giftkraut:'Giftkraut',daemmerbluete:'Dämmerblüte'});
 Object.assign(MP,{glutkraut:40,blutkraut:40,nachtkraut:40,giftkraut:40,daemmerbluete:80});
 const GATHER={tempel:['kraeuter','saatgut'],hain:['kraeuter','kraeuter','holz','saatgut'],tiefe:['erz','erz','edelstein','teile'],messing:['teile','erz'],gosse:['stoff','leder','kraeuter'],hafen:['holz','stoff','leder']};

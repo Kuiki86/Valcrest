@@ -1183,6 +1183,13 @@ test('Resonanzbruch, Bruchpunkt and the two structure fields share the engine bu
  q.hp=20;q.state='damaged';A.equal(g.spellcraftPersonalCast('form:016:flaeche','statue'),true);A.equal(q.hp,23,'3W6 minimum');
 });
 
+test('decision 92: discovered fusions rise by use like cores (30, 75, 150); a shape fusion never passes its core',()=>{
+ const {g,c,s,hero}=auraSetup(1),id=AURA.presence,e=s.spellcraft.personal[id];A.equal(g.spellcraftPersonalRank(e),1);hero.coreXp={};
+ A.equal(g.spellcraftPersonalCast(id),true);A.equal(hero.coreXp[id],1);for(const [xp,r] of [[29,1],[30,2],[75,3],[150,4],[9999,4]]){hero.coreXp[id]=xp;A.equal(g.spellcraftPersonalRank(e),r,String(xp));}
+ g.spellcraftPersonalCast(id);A.equal(c.scAura.rank,4);
+ const f={family:'transformationFusion',effectId:'pair:G-023:trugbild',rank:1};hero.coreXp={[f.effectId]:150,'G-023':75};A.equal(g.spellcraftPersonalRank(f),2,'core III allows II');A.ok(g.spellcraftFormOptions({...f,rank:2}).length>0);
+});
+
 // One actor model: summoned creatures and constructs are engine actors (c.allies).
 test('Kampfverbündete: allies occupy their field for everyone, take conditions like enemies, and old combat saves migrate',()=>{
  const x=summonSetup(2,[{name:'Wache',level:1,tier:'normal'}]);x.g.spellcraftPersonalCast('B','wolf');const u=x.g.spellcraftSummonUnit(x.c);

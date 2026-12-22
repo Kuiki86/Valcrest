@@ -45,3 +45,39 @@ test('reject invalid seed, revision, duplicate models and unknown task',()=>{
  assert.throws(()=>adapter.descriptor({...b,taskId:'unknown'},1),/TASK_UNAVAILABLE/);
  assert.throws(()=>createStructuredResearch({sourceCommit,design,catalogRevision,models:[A,M,M]}),/MODEL_TASK/);
 });
+
+test('new assignments only: crystallization and total reflection always distinguish legal answers',()=>{
+ const seeds=[...Array.from({length:1024},(_,i)=>i),0xffffffff,0xfffffffe,123456789,0x80000000];
+ for(const id of ['ALC-007','OPT-011']){
+  const t=list.find(t=>t.taskId===id),b=binding(t),m=byId(id);
+  const classification=p=>{
+   const answers=m.candidates(p),good=answers.find(a=>{const r=m.evaluate(p,a);return r.valid&&r.ok;});
+   const bad=answers.find(a=>{const r=m.evaluate(p,a);return r.valid&&!r.ok;});
+   return {good,bad};
+  };
+  let replaced=0,retained=0;
+  for(const seed of seeds){
+   const old=m.generate(id,seed,false),original=classification(old);
+   assert(original.good,id+' pinned model solvable');
+   const chosen=adapter.selectNewSeed(id,seed);
+   if(original.bad){assert.equal(chosen,seed);retained++;}else{assert.notEqual(chosen,seed);replaced++;}
+   assert.equal(adapter.selectNewSeed(id,seed),chosen,id+' deterministic allocation');
+   const p=m.generate(id,chosen,false),{good,bad}=classification(p);
+   assert(good&&bad,id+' both legal results at '+chosen);
+   const d=adapter.descriptor(b,chosen);
+   assert.deepEqual(adapter.check(d,b,good),{valid:true,success:true});
+   assert.deepEqual(adapter.check(d,b,bad),{valid:true,success:false});
+  }
+  assert(replaced>0&&retained>0,id+' both original categories covered');
+  // Historical all-pass seed 3 and the original teaching preview remain
+  // interpretable. Only the new allocation path may replace a seed.
+  const old=m.generate(id,3,false),legacy=adapter.descriptor(b,3);
+  assert(!classification(old).bad);assert.equal(legacy.seed,3);
+  assert.deepEqual(adapter.check(legacy,b,m.solve(old)[0]),{valid:true,success:true});
+  assert.deepEqual(adapter.descriptor(b,3),legacy);
+  const practice=classification(m.generate(id,17,true));assert(practice.good&&practice.bad);
+  console.log('PASS '+id+' / '+seeds.length+' seeds / '+replaced+' corrected / '+retained+' unchanged / legacy and practice');
+ }
+ for(const t of list.filter(x=>!['ALC-007','OPT-011'].includes(x.taskId)))for(const seed of [0,3,0xffffffff])
+  assert.equal(adapter.selectNewSeed(t.taskId,seed),seed,t.taskId+' unchanged');
+});
