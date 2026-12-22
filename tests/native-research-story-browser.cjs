@@ -458,7 +458,8 @@ async function verifyPaidLevelTwo(page){
    A.ok(await frame.locator('.vc-workbench-title').isVisible());
    A.ok(await frame.locator('#goal').isVisible());
    A.ok(await frame.locator('#controls select').first().isVisible());
-   A.ok(await frame.locator('#visual svg.chart').first().isVisible());
+   // Decision 106: the table with the rings is the instrument, the two graphs wait in the drawer.
+   A.ok(await frame.locator('.vcw canvas').isVisible());A.equal(await frame.locator('.vc-advanced-experiment > svg.chart').count(),2);
    A.equal(await frame.locator('.vc-advanced-experiment').count(),1);
    A.equal(await frame.locator('.vc-advanced-experiment').getAttribute('open'),null);
    A.ok(await frame.locator('#submit').isVisible());

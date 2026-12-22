@@ -165,10 +165,10 @@ async function open(page,id){
    A.match(await lesson.locator('#lecture').textContent(),/Corvin Hale/);
    await lesson.locator('#choices button').nth(1).click();A.match(await lesson.locator('#prediction-feedback').textContent(),/Richtig/);
    await lesson.getByRole('button',{name:'Zur Übung',exact:true}).click();
-   A.ok(await lesson.locator('#goal').isVisible());A.ok(await lesson.locator('#visual svg.chart').first().isVisible());
+   A.ok(await lesson.locator('#goal').isVisible());A.ok(await lesson.locator('.vcw canvas').isVisible());A.equal(await lesson.locator('.vc-advanced-experiment > svg.chart').count(),2);
    const control=lesson.locator('#controls select').first();await control.selectOption({index:0});
-   const firstValue=await control.inputValue();await lesson.locator('.vct-chip').nth(1).click();A.notEqual(await control.inputValue(),firstValue);
-   A.ok(await lesson.locator('.vct-chip.on').first().isVisible());
+   const firstValue=await control.inputValue();await control.selectOption({index:1});A.notEqual(await control.inputValue(),firstValue);
+   await lesson.locator('.vcw canvas').click();await lesson.locator('.vcw-say').filter({hasText:'Lichtblitze'}).waitFor();
    await lesson.getByRole('button',{name:'Übung überprüfen',exact:true}).click();
    const taught=await snapshot(q);for(const k of ['run','minutes','mana','mats','xp','cores','personal','awards','attempts','discovery'])A.deepEqual(taught[k],original[k],'teaching neutral '+k);
    await lesson.getByRole('button',{name:'Zurück zur Werkstatt',exact:true}).click();

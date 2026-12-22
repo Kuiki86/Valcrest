@@ -1423,3 +1423,18 @@ Technik: Die gesicherten Laborquellen, Modelle, Aufgaben und Prüfungen sind unv
 Offen: Der Bauteilwähler der Baukammer (nur Admin-Ansicht) ist noch eine Auswahlliste.
 
 Tests: `hosted-arcane-browser.contract.py` löst alle 120 Lehrbänke über die Touch-Bedienung; `touch-ui-browser.cjs`; `admin-research-browser.cjs`.
+
+## 106 · Die erste Sphärenwelle: Ringe legen (23.12.2026, Autor)
+
+Wunsch des Autors: Die Ausgangswelle zieht einmal langsam über den Tisch, Lichtblitze zeigen die Plätze, dann erscheinen Ringe von unten. Die eigene Welle darf einmal getestet werden, beim zweiten Mal müssen die Ringe stimmen. Falsche Ringe lassen sie wie einen Blitz zerreißen, richtige führen beide Wellen in Resonanz: Berge und Täler wachsen, die Farben vermischen sich.
+
+- Umgesetzt für ARC-001. Die Lehre erzählt bereits von silbernen Ringen auf dem Tisch.
+- In der Prüfung läuft die Beispielwelle einmal, ein Probelauf ist frei, der zweite Lauf ist „Verbindlich prüfen“. In Unterricht und Übung sind beide unbegrenzt.
+- Am Ende nennt das Spiel die Zahlen hinter der Welle (Schwingungen je Sekunde · Meter von Berg zu Berg = Drift).
+- **Farbrunen** (Autor: „Später könnten verschiedenfarbige Runenringe …“): schwierigere Variante mit drei Farben und Zeichen. Vorerst freiwillig in Unterricht und Übung.
+
+Technik: Die Ringe werden in Frequenz und Wellenlänge übersetzt und über die originalen Auswahlfelder an die unveränderte Prüfung gegeben. Per Tastatur und Vorlesehilfe bleiben die Felder direkt bedienbar. Die beiden Messkurven liegen in „Weitere Experimente und Messreihen“.
+
+Selbst festgelegt (bitte prüfen): 6 bis 8 Ringe je nach Welle, Genauigkeit beim Ablegen, Tempo.
+
+Tests: `hosted-arcane-browser.contract.py` legt die Ringe wirklich, `native-research-story-browser.cjs`, `admin-research-browser.cjs`.
