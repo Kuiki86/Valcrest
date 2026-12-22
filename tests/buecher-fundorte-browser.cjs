@@ -53,6 +53,22 @@ const {chromium}=require('playwright');
   r=await search('arkanum','Verbotener Bücherturm','Ich durchsuche die Regale.');
   assert.equal(r.books.length,3);assert(r.books.every(id=>id.startsWith('book-liber-prohibitus.')));
 
+  // District libraries, schools and workshops hold single volumes; a book at its own
+  // placement ranks before the academy's open shelf.
+  r=await search('messing','Gilde der Uhrmacher','Ich stöbere in den Büchern.');
+  assert.deepEqual(r.books,['book-chronica-obscura.chronica-obscura-iv-die-stunde-die-niemals-endete']);
+  r=await search('steinbezirk','Öffentliche Bibliothek','Ich suche in den Regalen.');
+  assert.equal(r.books.length,3);
+  const stein=['book-chronica-magorum.02-die-magierin-die-niemals-siegte','book-chronica-magorum.06-der-garten-der-tausend-jahre','book-chronica-magorum.09-der-baumeister-der-unendlichkeit','book-chronica-obscura.chronica-obscura-iv-die-stunde-die-niemals-endete'];
+  assert(r.books.every(id=>stein.includes(id)),JSON.stringify(r.books));
+  r=await search('arkanum','Bibliothek der ungelebten Geschichten','Ich durchsuche die Regale.');
+  assert.equal(r.books[0],'book-chronica-obscura.chronica-obscura-viii-der-spiegel-der-ungelebten-leben','own placement first');
+  assert.equal(r.books.length,3);
+  r=await search('tempel','Klosterbrauerei','Ich suche nach Büchern.');
+  assert.deepEqual(r.books,[],'brewery is no library');
+  // Obscura VII: the volume title line is front matter, not a chapter.
+  const vii=await page.evaluate(async()=>{const b=LIB_BY['book-chronica-obscura.chronica-obscura-vii-die-kathedrale-ohne-gott'];const t=await (await fetch(new URL(LIB_BASE+b.f,document.baseURI))).text();const p=libParse(t,b.t);return {first:p.chapters[0].title,front:p.front,n:p.chapters.length,dash:/ -- /.test(t)}});
+  assert.equal(vii.first,'Prolog – Die zwölf leeren Altäre');assert.match(vii.front,/Severin Ahl/);assert(!vii.front.includes('Die Kathedrale ohne Gott'));assert.equal(vii.dash,false);
   // The Obscura volumes use "###" chapters below a "##" volume line.
   r=await search('steinbezirk','alter Kornspeicher','Ich suche im Wartungsgang.');
   assert.deepEqual(r.books,['book-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt']);
@@ -70,8 +86,8 @@ const {chromium}=require('playwright');
   await page.waitForFunction(()=>document.querySelector('[data-folio-reader]').dataset.folioIndex!=='0');
 
   // Every book file loads and splits into chapters.
-  const all=await page.evaluate(async()=>{const bad=[];for(const b of LIB_BOOKS){const r=await fetch(new URL(LIB_BASE+b.f,document.baseURI));const t=r.ok?await r.text():'';const c=r.ok?libChapters(t):[];if(!r.ok||c.length<3||c.some(x=>!x.text.trim()))bad.push(b.id+':'+r.status+':'+c.length)}return {n:LIB_BOOKS.length,bad}});
-  assert.equal(all.n,22);assert.deepEqual(all.bad,[]);
+  const all=await page.evaluate(async()=>{const bad=[];for(const b of LIB_BOOKS){const r=await fetch(new URL(LIB_BASE+b.f,document.baseURI));const t=r.ok?await r.text():'';const c=r.ok?libChapters(t,b.t):[];if(!r.ok||c.length<3||c.some(x=>!x.text.trim()))bad.push(b.id+':'+r.status+':'+c.length)}return {n:LIB_BOOKS.length,bad}});
+  assert.equal(all.n,30);assert.deepEqual(all.bad,[]);
   // Every book has its pictogram cover, and the shown covers are decoded images.
   const covers=await page.evaluate(async()=>{const bad=[];for(const b of LIB_BOOKS){const r=await fetch(new URL(libCoverSrc(b),document.baseURI));if(!r.ok||!/^<svg/.test((await r.text()).trim()))bad.push(libCoverSrc(b))}return bad});
   assert.deepEqual(covers,[]);

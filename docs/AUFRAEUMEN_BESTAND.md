@@ -54,4 +54,5 @@ Mehrere Workflows reagieren zusätzlich auf Pushes zu Branches, die es nicht meh
 2. Doppelte Hilfsfunktionen zusammenführen.
 3. Admin-Namen für Funktionen bereinigen, die auch im normalen Spiel laufen. Beispiel: Der Buchleser heißt noch `devManuscript*`, öffnet aber seit #289 auch Bibliotheksbücher.
 4. Tote Push-Auslöser aus den Workflows nehmen.
-5. `sw.js`: Der Cache-Name `vc-20261209-uw-icons-1` ist seit dem 9.12. unverändert. Bilder und Musik werden zuerst aus dem Speicher geladen. Ein ersetztes Bild unter demselben Pfad kommt bei Spielern deshalb erst nach einer Namensänderung an. Neue Dateien sind nicht betroffen.
+
+Korrektur 22.12.: Der frühere Punkt 5 zum Cache-Namen in `sw.js` war falsch. `tools/stamp-release.cjs` setzt den Namen bei jeder Veröffentlichung auf die Commit-Kennung.
