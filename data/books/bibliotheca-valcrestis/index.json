@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "status": "published",
-  "count": 30,
+  "count": 34,
   "books": [
     {
       "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
@@ -242,6 +242,34 @@
       "series": "chronica-obscura",
       "file": "texts/chronica-obscura/Chronica_Obscura_X_Die_Chronik_der_ungeschriebenen_Dinge.md",
       "pageCount": 17
+    },
+    {
+      "id": "book-herbarium-valcrestis.01-herba-medicinalis",
+      "title": "Herbarium Valcrestis I – Herba Medicinalis",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/01_Herba_Medicinalis.md",
+      "pageCount": 20
+    },
+    {
+      "id": "book-herbarium-valcrestis.02-flora-silvestris",
+      "title": "Herbarium Valcrestis II – Flora Silvestris",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/02_Flora_Silvestris.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-herbarium-valcrestis.03-radices-et-fungi",
+      "title": "Herbarium Valcrestis III – Radices et Fungi",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/03_Radices_et_Fungi.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-herbarium-valcrestis.04-flora-aquatica",
+      "title": "Herbarium Valcrestis IV – Flora Aquatica",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/04_Flora_Aquatica.md",
+      "pageCount": 19
     }
   ]
 }

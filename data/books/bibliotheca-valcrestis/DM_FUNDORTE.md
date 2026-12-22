@@ -60,13 +60,26 @@ Die bisherigen Einzelorte der zehn verbotenen Bände können als frühere Herkun
 | IX – Der Stern unter der Erde | Arkanum, Sternwarte oder Messarchiv; Die Tiefe, Archiv der Alten oder Große Zisterne | Die Grube am Nordhang liegt außerhalb der Stadt. |
 | X – Die Chronik der ungeschriebenen Dinge | Arkanum, Öffentliche Archivstelle oder Nachtbibliothek; Gildenring, Verteiltes Informationsarchiv | Das namenlose Buch kündigt keine Ereignisse im Spiel an. |
 
+## Herbarium Valcrestis
+
+Lehrwerk der Magistra Livia Thalwen (Arkanum). Alle vier Bände stehen in jeder Alchemieküche und jedem Alchemielabor der Stadt, dazu in der Alchemistengilde, der Alchemistenpassage und im offenen Regal der Akademiebibliothek.
+
+| Band | Weitere Fundorte | DM-Hinweis |
+|---|---|---|
+| I – Herba Medicinalis | Alle Krankenhäuser und Heilstuben (Hospital der Kirche, Arkane Krankenstation, Heilerstube ohne Namen, Lazarette); Steinbezirk, Haus der Hebammen und Öffentliche Bibliothek; Kirchenbezirk, Kräutergarten; Arkanum, Gewächshaus; Hain, Hütte der Kräuterfrau | Nachschlagewerk der Heiler; Lesen schaltet kein Rezept frei. |
+| II – Flora Silvestris | Hain, Hütte der Kräuterfrau und Garten der giftigen Pflanzen; Kronhügel, Wintergarten; Arkanum, Gewächshaus; Gildenring, Gasse der Buchhändler | Waldkunde; Sammelstellen legt weiter das Spiel fest. |
+| III – Radices et Fungi | Hain, Pilzhöhlen, Hütte der Kräuterfrau und Garten der giftigen Pflanzen; Die Tiefe, Unterirdischer Pilzwald | In den Höhlen ein vergessenes Feldexemplar eines Sammlers. |
+| IV – Flora Aquatica | Hafen, Badehaus der Gezeiten; Arkanum, Arkane Badeanstalt; Kirchenbezirk, Heilige Quelle; Hain, Mondlichtteich | Am Teich ein liegen gelassenes Feldexemplar. |
+
+Brauwirkungen in den Büchern sind Überlieferung, keine Spielregeln; reale Pflanzen sind keine Anleitung zur Anwendung.
+
 ## Stadtteil-Bibliotheken, Schulen und Archive
 
 Einzelne Bände stehen zusätzlich in den Bibliotheken, Schulen und Archiven der Stadtteile. Sucht die Figur dort, bietet das Spiel höchstens drei davon an; bei der nächsten Suche kommen andere.
 
 | Ort | Bände |
 |---|---|
-| Steinbezirk, Öffentliche Bibliothek | Chronica Magorum II, VI, IX; Chronica Obscura IV |
+| Steinbezirk, Öffentliche Bibliothek | Chronica Magorum II, VI, IX; Chronica Obscura IV; Herbarium Valcrestis I |
 | Steinbezirk, Schulen der Kirche | Chronica Magorum I |
 | Steinbezirk, Musikschule | Chronica Obscura V |
 | Steinbezirk, Stadtarchiv | Chronica Magorum IX; Chronica Obscura I |

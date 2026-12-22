@@ -2100,6 +2100,342 @@
           }
         ],
         "secrets": []
+      },
+      {
+        "id": "book-herbarium-valcrestis.01-herba-medicinalis",
+        "name": "Herbarium Valcrestis I – Herba Medicinalis",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Herbarium Valcrestis I – Herba Medicinalis\n\n*Magistra Livia Thalwen, Arkanum – Lehrschrift der botanischen Alchemie*"
+          },
+          {
+            "id": "p02",
+            "text": "## Vorwort\n\nNicht jedes Kraut, das eine Wunde heilt, trägt Magie in sich. Und nicht jedes Gewächs, das Magie in sich trägt, vermag eine Wunde zu heilen. Die Kunst der Kräuterkunde beginnt mit der Beobachtung. Wer eine Pflanze allein nach ihrer Blüte beurteilt, kennt weder ihre Wurzel noch die Bedingungen, unter denen sie gedeiht. Wer eine Zutat allein nach ihrer Wirkung beurteilt, kennt noch nicht ihren Wert im Kessel."
+          },
+          {
+            "id": "p03",
+            "text": "## Die Grundlagen\n\nUnterscheidet den Lebensraum einer Pflanze von ihrem bevorzugten Standort im Garten. Ein feuchter Boden ist nicht notwendig ein überschwemmter Boden. Schatten bedeutet nicht völlige Dunkelheit. Beobachtet die Jahreszeit, den Zustand der Blätter und die Herkunft des Saatgutes. Führt über jede Ernte Buch.\n\nDie folgenden alchemistischen Eigenschaften sind Spielentwürfe, keine realen medizinischen Empfehlungen. Die vier erfundenen Arten sind noch nicht als Spielinhalte bestätigt. Auch bei den realen Arten ist der Abgleich mit dem Spielkatalog offen."
+          },
+          {
+            "id": "p04",
+            "text": "## 01 – Echte Kamille\n\n*Matricaria chamomilla*\n\n![Echte Kamille](commons:Illustration Matricaria chamomilla0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** gering bis mittel  \n**Licht:** Sonne  \n**Boden:** lockerer, eher nährstoffarmer Boden  \n**Wuchs und Blüte:** einjährig; Mai–September  \n**Ernte:** Blütenköpfchen; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nWeiße Zungenblüten umgeben einen gelben, kegelförmigen Blütenboden; die Blätter sind fein zerteilt.\n\n### Überlieferung\n\nDie Heiler am Wegesrand nennen sie das Kraut der stillen Stunde. In den Herbergen werden getrocknete Blüten als Zeichen der Gastfreundschaft aufbewahrt.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Beruhigung. **Braufunktion:** Wirkstoff; mildert Unruhe im Trank. Bei stark aktivierenden Zutaten ist die Wirkung gesondert zu prüfen.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv."
+          },
+          {
+            "id": "p05",
+            "text": "## 02 – Ringelblume\n\n*Calendula officinalis*\n\n![Ringelblume](commons:Illustration Calendula officinalis0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt bis warm  \n**Feuchtigkeit:** mittel  \n**Licht:** Sonne  \n**Boden:** durchlässiger, humoser Boden  \n**Wuchs und Blüte:** einjährig; Juni–Oktober  \n**Ernte:** Blüten; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nOrangefarbene oder gelbe Blütenkörbe und längliche, leicht behaarte Blätter; gekrümmte Früchte.\n\n### Überlieferung\n\nGärtner des Arkanums pflanzen sie an den Eingängen der Heilstuben. Ihre Blüte gilt als Sinnbild der Wiederherstellung.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Wundheilung. **Braufunktion:** Wirkstoff für oberflächliche Heilung. Nicht mit einer vollständigen Wiederherstellung verlorener Lebenskraft gleichsetzen.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv."
+          },
+          {
+            "id": "p06",
+            "text": "## 03 – Schafgarbe\n\n*Achillea millefolium*\n\n![Schafgarbe](commons:Illustration Achillea millefolium0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** gering bis mittel  \n**Licht:** Sonne  \n**Boden:** durchlässige Wiesenböden  \n**Wuchs und Blüte:** mehrjährig; Juni–Oktober  \n**Ernte:** Blätter und Blüten; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nFein gefiederte Blätter und flache Gruppen kleiner weißer bis rosiger Blütenkörbe.\n\n### Überlieferung\n\nDie Feldheiler bewahren Bündel der Garbe in ihren Reisekisten. Der alte Name Soldatenkraut erinnert an die langen Grenzkriege.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Blutstillung. **Braufunktion:** Wirkstoff; auf Blutungsstatus ausgerichtet. Keine automatische Wirkung auf Gift oder Flüche.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv."
+          },
+          {
+            "id": "p07",
+            "text": "## 04 – Spitzwegerich\n\n*Plantago lanceolata*\n\n![Spitzwegerich](commons:Plantago lanceolata Sturm61.jpg \"Tafel nach Sturm, Deutschlands Flora\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** mittel  \n**Licht:** Sonne bis Halbschatten  \n**Boden:** Wiesen und verdichtete Wegränder  \n**Wuchs und Blüte:** mehrjährig; April–September  \n**Ernte:** Blätter; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nSchmale lanzettliche Blätter mit kräftigen Längsnerven; braune Blütenähren auf langen Stielen.\n\n### Überlieferung\n\nWanderer nennen ihn den Begleiter der staubigen Straße, weil er selbst an viel begangenen Wegen gedeiht.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Regeneration. **Braufunktion:** Wirkstoff für langsame Erholung. Sofortheilung und Regeneration getrennt prüfen.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv."
+          },
+          {
+            "id": "p08",
+            "text": "## 05 – Zitronenmelisse\n\n*Melissa officinalis*\n\n![Zitronenmelisse](commons:Illustration Melissa officinalis0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt bis warm  \n**Feuchtigkeit:** mittel  \n**Licht:** Sonne bis Halbschatten  \n**Boden:** humos und durchlässig  \n**Wuchs und Blüte:** mehrjährig; Juni–August  \n**Ernte:** Blätter und Blüten; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nGezähnte, herzförmige Blätter mit Zitronenduft und kleinen hellen Blüten.\n\n### Überlieferung\n\nIn den Gärten der Magistra wächst Melisse neben der Bank, an der erschöpfte Lehrlinge ihre Notizen ordnen.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Beruhigung. **Braufunktion:** Stabilisator für unruhige ätherische Mischungen. Stabilisierung bedeutet nicht automatisch höhere Wirkungsstärke.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv."
+          },
+          {
+            "id": "p09",
+            "text": "## 06 – Baldrian\n\n*Valeriana officinalis*\n\n![Baldrian](commons:Illustration Valeriana officinalis0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** hoch  \n**Licht:** Sonne bis Halbschatten  \n**Boden:** feuchter, nährstoffreicher Boden  \n**Wuchs und Blüte:** mehrjährig; Mai–August  \n**Ernte:** Wurzeln und Rhizom; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** verbreitet\n\n### Gestalt und Erkennung\n\nHohe Stängel mit gefiederten Blättern und hellrosa bis weißen Blütenständen.\n\n### Überlieferung\n\nDie Nachtwachen meiden Baldriantränke vor ihrem Dienst. Im Arkanum wird seine Wirkung als Senkung innerer Erregung beschrieben.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Schlaf und Beruhigung. **Braufunktion:** Wirkstoff. Gegensätzliche Wachheitswirkungen können sich aufheben.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv."
+          },
+          {
+            "id": "p10",
+            "text": "## 07 – Salbei\n\n*Salvia officinalis*\n\n![Salbei](commons:Salvia officinalis - Köhler–s Medizinal-Pflanzen-126.jpg \"Tafel nach Köhler, 1887\")\n\n**Klimazone:** warm-gemäßigt  \n**Feuchtigkeit:** gering  \n**Licht:** Sonne  \n**Boden:** kalkhaltig und durchlässig  \n**Wuchs und Blüte:** mehrjähriger Halbstrauch; Mai–Juli  \n**Ernte:** Blätter; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** verbreitet in Gärten\n\n### Gestalt und Erkennung\n\nGraugrüne, filzige Blätter und violette Lippenblüten.\n\n### Überlieferung\n\nIn alten Heilstuben galt sein Duft als Zeichen sorgfältiger Reinigung. Die Gelehrten unterscheiden Reinigung von Exorzismus.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Reinigung. **Braufunktion:** Wirkstoff gegen ausgewählte Verunreinigungen. Keine pauschale Entfernung sämtlicher Statuseffekte.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv."
+          },
+          {
+            "id": "p11",
+            "text": "## 08 – Pfefferminze\n\n*Mentha × piperita*\n\n![Pfefferminze](commons:Mentha × piperita - Köhler–s Medizinal-Pflanzen-095.jpg \"Tafel nach Köhler, 1887\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** mittel bis hoch  \n**Licht:** Sonne bis Halbschatten  \n**Boden:** humoser, frischer Boden  \n**Wuchs und Blüte:** mehrjährig; Juli–September  \n**Ernte:** Blätter; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** häufig kultiviert\n\n### Gestalt und Erkennung\n\nVierkantige Stängel, gegenständige gezähnte Blätter und violette Blüten; aromatischer Duft.\n\n### Überlieferung\n\nBrauer nennen sie den Weckruf des Kessels. Ihre Aufgabe besteht darin, eine träge Mischung in Bewegung zu bringen.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Keine zwingende Eigenwirkung. **Braufunktion:** Aktivator ausgewählter Zutaten. Kann auch unerwünschte Eigenschaften aktivieren; Kombinationen prüfen.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv."
+          },
+          {
+            "id": "p12",
+            "text": "## 09 – Brennnessel\n\n*Urtica dioica*\n\n![Brennnessel](commons:Illustration Urtica dioica0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** mittel bis hoch  \n**Licht:** Sonne bis Halbschatten  \n**Boden:** stickstoffreicher Boden  \n**Wuchs und Blüte:** mehrjährig; Juni–Oktober  \n**Ernte:** junge Blätter; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** sehr häufig\n\n### Gestalt und Erkennung\n\nGegenständige gezähnte Blätter mit Brennhaaren und unscheinbare grüne Blütenstände.\n\n### Überlieferung\n\nDie Pflanze der verlassenen Höfe erinnert daran, dass selbst verachtete Gewächse einen Platz im Herbarium verdienen.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Vitalisierung. **Braufunktion:** Wirkstoff für Erholung von Erschöpfung. Nicht als Ersatz für Heilung schwerer Verletzungen.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv."
+          },
+          {
+            "id": "p13",
+            "text": "## 10 – Beinwell\n\n*Symphytum officinale*\n\n![Beinwell](commons:Illustration Symphytum officinale0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** hoch  \n**Licht:** Sonne bis Halbschatten  \n**Boden:** feuchte, nährstoffreiche Böden  \n**Wuchs und Blüte:** mehrjährig; Mai–September  \n**Ernte:** Blätter und Wurzeln; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** verbreitet\n\n### Gestalt und Erkennung\n\nRaue, große Blätter und hängende glockenförmige Blüten, häufig violett oder cremefarben.\n\n### Überlieferung\n\nDie alten Knochenheiler gaben ihm seinen Namen. Ob seine magische Wirkung tatsächlich tiefes Gewebe erreicht, bleibt Gegenstand der Lehre.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Regeneration. **Braufunktion:** Wirkstoff für Geweberegeneration. Im realen Leben wegen Pyrrolizidinalkaloiden nicht zur innerlichen Selbstanwendung geeignet.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv."
+          },
+          {
+            "id": "p14",
+            "text": "## 11 – Thymian\n\n*Thymus vulgaris*\n\n![Thymian](commons:Thymus vulgaris - Köhler–s Medizinal-Pflanzen-271.jpg \"Tafel nach Köhler, 1887\")\n\n**Klimazone:** warm-gemäßigt  \n**Feuchtigkeit:** gering  \n**Licht:** Sonne  \n**Boden:** steinig, trocken und durchlässig  \n**Wuchs und Blüte:** mehrjähriger Halbstrauch; Mai–September  \n**Ernte:** beblätterte Triebe; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** verbreitet kultiviert\n\n### Gestalt und Erkennung\n\nKleine aromatische Blätter an verholzenden Trieben, rosa bis violette Lippenblüten.\n\n### Überlieferung\n\nDie Kesselmeister schätzen seinen kräftigen Charakter. Eine geringe Zutat kann eine Mischung merklich verändern.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Keine festgelegte Eigenwirkung. **Braufunktion:** Verstärker kompatibler Wirkstoffe. Verstärkung kann auch Nebenwirkungen betreffen.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv."
+          },
+          {
+            "id": "p15",
+            "text": "## 12 – Lavendel\n\n*Lavandula angustifolia*\n\n![Lavendel](commons:Illustration Lavandula angustifolia0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** warm-gemäßigt  \n**Feuchtigkeit:** gering  \n**Licht:** Sonne  \n**Boden:** kalkhaltig, trocken und durchlässig  \n**Wuchs und Blüte:** mehrjähriger Halbstrauch; Juni–August  \n**Ernte:** Blüten; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** verbreitet kultiviert\n\n### Gestalt und Erkennung\n\nSchmale graugrüne Blätter und violette Blütenähren.\n\n### Überlieferung\n\nIn den Schlafsälen der Akademie hängt Lavendel über den Türen. Die Überlieferung spricht von einem Duft, der zerstreute Gedanken sammelt.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Beruhigung. **Braufunktion:** Harmonisierender Stabilisator. Nicht mit magischer Schlafwirkung gleichsetzen.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv."
+          },
+          {
+            "id": "p16",
+            "text": "## 13 – Sonnenwundkraut\n\n*Solaris vulneraria (fiktiv)*\n\n![Sonnenwundkraut](commons:Hypericum perforatum — Flora Batava — Volume v7.jpg \"Tafel nach Flora Batava · Platzhalter: Hypericum perforatum\")\n\n**Klimazone:** warm-gemäßigt  \n**Feuchtigkeit:** gering bis mittel  \n**Licht:** Sonne  \n**Boden:** helle, steinige Hänge  \n**Wuchs und Blüte:** mehrjährig; Sommer  \n**Ernte:** goldene Blüten; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** selten\n\n### Gestalt und Erkennung\n\nGoldene Blüten mit rötlichen Adern; kleine ovale Blätter speichern einen warmen Schimmer.\n\n### Überlieferung\n\nEine Legende erzählt von einem verwundeten Pilger, dessen Blut auf einen sonnenwarmen Felsen fiel. Dort soll das erste Exemplar gewachsen sein.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Magische Heilung, hypothetisch. **Braufunktion:** Wirkstoff. Wechselwirkung mit Schattenmagie ungeklärt.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; fiktive Art, Eigenschaften hypothetisch."
+          },
+          {
+            "id": "p17",
+            "text": "## 14 – Silberblatt\n\n*Argentifolia concordis (fiktiv)*\n\n![Silberblatt](commons:WitteHeinrichFlora1868-042-Lunaria annua.png \"Tafel nach Witte, Flora, 1868 · Platzhalter: Lunaria annua\")\n\n**Klimazone:** kühl-gemäßigt  \n**Feuchtigkeit:** mittel  \n**Licht:** Halbschatten  \n**Boden:** humoser Waldboden  \n**Wuchs und Blüte:** zweijährig; Frühling  \n**Ernte:** silbrige Fruchthüllen; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** selten\n\n### Gestalt und Erkennung\n\nFlache, silbrig durchscheinende Fruchthüllen und herzförmige Blätter.\n\n### Überlieferung\n\nDie Alchemisten nennen es den Friedensstifter: Nicht weil es selbst heilt, sondern weil es zwei fremde Kräfte miteinander ins Gespräch bringt.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Keine Eigenwirkung bekannt. **Braufunktion:** Bindekatalysator für kompatible Wirkungen. Unvereinbare Wirkungen dürfen nicht automatisch verbunden werden.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; fiktive Art, Eigenschaften hypothetisch."
+          },
+          {
+            "id": "p18",
+            "text": "## 15 – Morgentaukelch\n\n*Roricalyx matutina (fiktiv)*\n\n![Morgentaukelch](commons:Illustration Alchemilla vulgaris0.jpg \"Tafel nach Thomé, 1885 · Platzhalter: Alchemilla vulgaris\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** hoch  \n**Licht:** Halbschatten  \n**Boden:** feuchte Wiesen und Bachufer  \n**Wuchs und Blüte:** mehrjährig; Frühling bis Sommer  \n**Ernte:** Kelchblätter; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** ungewöhnlich\n\n### Gestalt und Erkennung\n\nGefaltete rundliche Blätter sammeln Tautropfen in ihrer Mitte; kleine grünliche Blüten.\n\n### Überlieferung\n\nDie erste Tautropfenprobe wurde angeblich in einer Schale aus Bergkristall untersucht. Der Tropfen bewahrte eine schwache fremde Signatur.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Keine Eigenwirkung nachgewiesen. **Braufunktion:** Trägerstoff für gelöste Wirkungen. Aufnahmekapazität und Haltbarkeit unerforscht.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; fiktive Art, Eigenschaften hypothetisch."
+          },
+          {
+            "id": "p19",
+            "text": "## 16 – Herzmoos\n\n*Bryum cordis (fiktiv)*\n\n![Herzmoos](commons:Haeckel Hepaticae.jpg \"Tafel nach Haeckel, 1904 · Platzhalter: Lebermoose\")\n\n**Klimazone:** kühl-gemäßigt  \n**Feuchtigkeit:** hoch  \n**Licht:** Schatten  \n**Boden:** feuchte Steine und morsches Holz  \n**Wuchs und Blüte:** mehrjährig; ganzjährig sichtbar  \n**Ernte:** kleine Polster; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  \n**Seltenheit (Entwurf):** selten\n\n### Gestalt und Erkennung\n\nDunkelgrüne herzförmige Lappen mit rötlicher Mittelader; wächst in flachen Polstern.\n\n### Überlieferung\n\nMan findet es bisweilen an Orten, an denen lange niemand gesprochen hat. Ob dies Zufall ist, vermag die Magistra nicht zu sagen.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Unbekannt. **Braufunktion:** Unerforscht; möglicherweise neutral. Keine bestätigte Braufunktion.\n\n**Forschungsstand:** Spielmechanik nicht bestätigt; fiktive Art, Eigenschaften hypothetisch."
+          },
+          {
+            "id": "p20",
+            "text": "## Vom Zusammenwirken der Kräuter\n\nEin Wirkstoff bestimmt die beabsichtigte Wirkung. Ein Verstärker verändert ihre Stärke, ein Stabilisator ihre Zuverlässigkeit. Ein Bindekatalysator kann zwei kompatible Wirkungen zusammenführen, ohne selbst eine dritte zu erzeugen. Ein Trägerstoff hält eine Wirkung fest; ein Aktivator erschließt eine bislang inaktive Eigenschaft. Keine dieser Rollen ersetzt die Prüfung der Verträglichkeit.\n\nFür einen Versuch notiert der Lehrling die Ausgangsmischung, verändert nur eine Zutat und vergleicht Wirkung, Dauer und Nebenwirkungen. Unbekannte Pflanzen bleiben unbekannt, bis eine Beobachtung ihre Zuordnung rechtfertigt.\n\n*Ende des ersten Bandes.*"
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-herbarium-valcrestis.02-flora-silvestris",
+        "name": "Herbarium Valcrestis II – Flora Silvestris",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Herbarium Valcrestis II – Flora Silvestris\n\n*Magistra Livia Thalwen, Arkanum*"
+          },
+          {
+            "id": "p02",
+            "text": "## Vorwort\n\nWer den Wald lediglich als Ansammlung von Bäumen betrachtet, wird niemals verstehen, weshalb ein kundiger Wanderer selbst dort Nahrung, Heilung und Schutz findet, wo andere nur Schatten sehen. Lernt die Gewächse an ihrem Standort kennen, nicht allein im getrockneten Zustand. Lasst seltene Bestände unberührt.\n\nAlle Brauwirkungen sind fiktive Spielentwürfe; keine Anleitung zur realen Anwendung. Giftige Pflanzen sind ausdrücklich keine Verzehrempfehlung. Spielkatalog-Abgleich offen."
+          },
+          {
+            "id": "p03",
+            "text": "## 01 – Waldmeister\n\n*Galium odoratum*\n\n![Waldmeister](commons:Asperula odorata — Flora Batava — Volume v10.jpg \"Tafel nach Flora Batava\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** mittel  \n**Licht:** Halbschatten bis Schatten  \n**Boden:** humoser Waldboden  \n**Wuchs und Blüte:** mehrjährig; April–Juni  \n**Ernte / Pflanzenteil:** Blätter  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nQuirlständige schmale Blätter und kleine weiße Sternblüten.\n\n### Überlieferung\n\nDie Waldhüter legen das duftende Kraut in ihre Truhen, damit sie sich im Winter an den Frühling erinnern.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Aromatischer Trägerstoff; keine eigenständige magische Wirkung.\n\n**Braufunktion:** Kann flüchtige Wirkungen tragen; bei Übermaß ist die Mischung neu zu prüfen.\n\n**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt."
+          },
+          {
+            "id": "p04",
+            "text": "## 02 – Bärlauch\n\n*Allium ursinum*\n\n![Bärlauch](commons:Illustration Allium ursinum0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** mittel bis hoch  \n**Licht:** Halbschatten  \n**Boden:** humos, nährstoffreich  \n**Wuchs und Blüte:** mehrjährig; April–Juni  \n**Ernte / Pflanzenteil:** Blätter  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nBreite lanzettliche Blätter und weiße Blütendolden; Verwechslung mit giftigen Arten möglich.\n\n### Überlieferung\n\nDie Köche der Waldlager nennen ihn Frühlingsfeuer.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Vitalisierung.\n\n**Braufunktion:** Wirkstoff; mögliche Konkurrenz mit beruhigenden Zutaten.\n\n**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt."
+          },
+          {
+            "id": "p05",
+            "text": "## 03 – Heidelbeere\n\n*Vaccinium myrtillus*\n\n![Heidelbeere](commons:Illustration Vaccinium myrrtillus0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** kühl-gemäßigt  \n**Feuchtigkeit:** mittel  \n**Licht:** Halbschatten  \n**Boden:** sauer, humos  \n**Wuchs und Blüte:** Zwergstrauch; April–Juni  \n**Ernte / Pflanzenteil:** Früchte  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nKantige grüne Zweige und dunkelblaue Beeren.\n\n### Überlieferung\n\nWaldläufer erzählen, die Farbe der Beeren sei ein Rest der Abenddämmerung.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Regeneration.\n\n**Braufunktion:** Wirkstoff; Fruchtsaft als Träger denkbar.\n\n**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt."
+          },
+          {
+            "id": "p06",
+            "text": "## 04 – Wilde Erdbeere\n\n*Fragaria vesca*\n\n![Wilde Erdbeere](commons:Illustration Fragaria vesca0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** mittel  \n**Licht:** Sonne bis Halbschatten  \n**Boden:** humos, durchlässig  \n**Wuchs und Blüte:** mehrjährig; April–August  \n**Ernte / Pflanzenteil:** Früchte  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nDreizählige gezähnte Blätter, weiße Blüten, rote Sammelfrüchte.\n\n### Überlieferung\n\nEin Korb Walderdbeeren gilt in manchen Dörfern als Zeichen friedlicher Absicht.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Keine eigenständige magische Wirkung.\n\n**Braufunktion:** Nährstoffträger; nicht mit Heilwirkung gleichzusetzen.\n\n**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt."
+          },
+          {
+            "id": "p07",
+            "text": "## 05 – Brombeere\n\n*Rubus fruticosus agg.*\n\n![Brombeere](commons:Rubus fruticosus — Flora Batava — Volume v15.jpg \"Tafel nach Flora Batava\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** mittel  \n**Licht:** Sonne bis Halbschatten  \n**Boden:** durchlässig, nährstoffreich  \n**Wuchs und Blüte:** Strauch; Juni–August  \n**Ernte / Pflanzenteil:** Blätter, Früchte  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nStachelige Ruten und dunkle Sammelfrüchte.\n\n### Überlieferung\n\nHecken markieren seit alten Zeiten die Grenzen der Waldweiden.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Adstringierende Spielwirkung.\n\n**Braufunktion:** Wirkstoff; kann die Textur eines Tranks verändern.\n\n**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt."
+          },
+          {
+            "id": "p08",
+            "text": "## 06 – Holunder\n\n*Sambucus nigra*\n\n![Holunder](commons:Illustration Sambucus nigra0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** mittel bis hoch  \n**Licht:** Sonne bis Halbschatten  \n**Boden:** nährstoffreich  \n**Wuchs und Blüte:** Strauch; Mai–Juli  \n**Ernte / Pflanzenteil:** Blüten  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nGefiederte Blätter und flache cremeweiße Blütenstände.\n\n### Überlieferung\n\nAn alten Häusern gilt er als Wächter der Schwelle.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Keine gesicherte eigenständige magische Wirkung.\n\n**Braufunktion:** Aktivator; soll ruhende Eigenschaften anderer Zutaten erschließen.\n\n**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt."
+          },
+          {
+            "id": "p09",
+            "text": "## 07 – Hasel\n\n*Corylus avellana*\n\n![Hasel](commons:Illustration Corylus avellana0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** mittel  \n**Licht:** Sonne bis Halbschatten  \n**Boden:** humos  \n**Wuchs und Blüte:** Strauch; Februar–April  \n**Ernte / Pflanzenteil:** Nüsse, Zweige  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nRundliche gezähnte Blätter, Kätzchen und Nüsse mit Hüllblättern.\n\n### Überlieferung\n\nWanderstäbe aus Haselholz werden in den Gilden als Zeichen des Neubeginns verschenkt.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Neutral.\n\n**Braufunktion:** Trägerstoff; Holz und Nuss sind getrennte Materialien.\n\n**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt."
+          },
+          {
+            "id": "p10",
+            "text": "## 08 – Efeu\n\n*Hedera helix*\n\n![Efeu](commons:Illustration Hedera helix0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** mittel  \n**Licht:** Halbschatten bis Schatten  \n**Boden:** humos  \n**Wuchs und Blüte:** immergrün; Herbstblüte  \n**Ernte / Pflanzenteil:** Blätter, nur als Spielmaterial  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nKletternde Triebe mit gelappten Jugendblättern; giftig.\n\n### Überlieferung\n\nAn Ruinen wird sein immergrünes Laub als Zeichen der Beharrlichkeit gelesen.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Unterdrückung überschießender Magie.\n\n**Braufunktion:** Inhibitor; kann auch erwünschte Effekte dämpfen.\n\n**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt."
+          },
+          {
+            "id": "p11",
+            "text": "## 09 – Eiche\n\n*Quercus robur*\n\n![Eiche](commons:Illustration Quercus robur0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** mittel  \n**Licht:** Sonne  \n**Boden:** tiefgründig  \n**Wuchs und Blüte:** Baum; April–Mai  \n**Ernte / Pflanzenteil:** Rinde aus abgefallenem Material  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nGelappte Blätter und gestielte Eicheln.\n\n### Überlieferung\n\nDie Gilden bewahren alte Verträge in Truhen aus Eichenholz.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Keine eigenständige magische Wirkung.\n\n**Braufunktion:** Stabilisator; kann instabile Mischungen beruhigen.\n\n**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt."
+          },
+          {
+            "id": "p12",
+            "text": "## 10 – Birke\n\n*Betula pendula*\n\n![Birke](commons:Illustration Betula pendula0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** kühl-gemäßigt  \n**Feuchtigkeit:** gering bis mittel  \n**Licht:** Sonne  \n**Boden:** durchlässig  \n**Wuchs und Blüte:** Baum; April–Mai  \n**Ernte / Pflanzenteil:** Blätter  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nHelle Rinde, dreieckige gezähnte Blätter.\n\n### Überlieferung\n\nDie weiße Rinde gilt als Sinnbild eines unbeschriebenen Blattes.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Reinigung.\n\n**Braufunktion:** Wirkstoff; mögliche Abschwächung gebundener Effekte.\n\n**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt."
+          },
+          {
+            "id": "p13",
+            "text": "## 11 – Fichte\n\n*Picea abies*\n\n![Fichte](commons:Illustration Picea abies0.jpg \"Tafel nach Thomé, 1885\")\n\n**Klimazone:** kühl-gemäßigt  \n**Feuchtigkeit:** mittel bis hoch  \n**Licht:** Sonne bis Halbschatten  \n**Boden:** frisch, durchlässig  \n**Wuchs und Blüte:** Baum; Frühling  \n**Ernte / Pflanzenteil:** Harz  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nSpitze Nadeln und hängende Zapfen.\n\n### Überlieferung\n\nDie Handwerker des Steinbezirks schätzen das Harz als Werkstoff.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Neutral.\n\n**Braufunktion:** Harzbindemittel; für Salben und feste Zubereitungen im Spiel.\n\n**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt."
+          },
+          {
+            "id": "p14",
+            "text": "## 12 – Wurmfarn\n\n*Dryopteris filix-mas*\n\n![Wurmfarn](commons:Dryopteris filix-mas - Köhler–s Medizinal-Pflanzen-202.jpg \"Tafel nach Köhler, 1887\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** mittel bis hoch  \n**Licht:** Halbschatten bis Schatten  \n**Boden:** humos  \n**Wuchs und Blüte:** mehrjährig; Sporen im Sommer  \n**Ernte / Pflanzenteil:** Wedel, nur als Spielmaterial  \n**Seltenheit (Entwurf):** häufig\n\n### Gestalt und Erkennung\n\nGroße gefiederte Wedel mit Sporenlagern an der Unterseite; giftig.\n\n### Überlieferung\n\nDie vermeintliche Farnblüte ist Gegenstand vieler Märchen.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Unbekannt.\n\n**Braufunktion:** Unerforscht; keine Freigabe als Wirkstoff.\n\n**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt."
+          },
+          {
+            "id": "p15",
+            "text": "## 13 – Schattenfarn\n\n*Umbrofilix tacita*\n\n![Schattenfarn](commons:Dryopteris filix-mas - Köhler–s Medizinal-Pflanzen-202.jpg \"Tafel nach Köhler, 1887 · Platzhalter: Dryopteris filix-mas\")\n\n**Klimazone:** kühl-gemäßigt  \n**Feuchtigkeit:** hoch  \n**Licht:** Schatten  \n**Boden:** humos, moosig  \n**Wuchs und Blüte:** mehrjährig; Sporen im Herbst  \n**Ernte / Pflanzenteil:** Wedel  \n**Seltenheit (Entwurf):** selten\n\n### Gestalt und Erkennung\n\nDunkle Wedel mit matten silbrigen Sporenlagern.\n\n### Überlieferung\n\nEin Waldhüter berichtete, dass sein Lichtzauber zwischen den Wedeln schwächer wurde.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Magische Dämpfung.\n\n**Braufunktion:** Inhibitor; Licht- und Schattenwirkungen getrennt prüfen.\n\n**Forschungsstand:** Erfundene Art; nicht implementiert."
+          },
+          {
+            "id": "p16",
+            "text": "## 14 – Nebelbeere\n\n*Bacca nebulosa*\n\n![Nebelbeere](commons:Illustration Vaccinium myrrtillus0.jpg \"Tafel nach Thomé, 1885 · Platzhalter: Vaccinium myrtillus\")\n\n**Klimazone:** kühl-gemäßigt  \n**Feuchtigkeit:** hoch  \n**Licht:** Halbschatten  \n**Boden:** sauer, feucht  \n**Wuchs und Blüte:** Strauch; Sommerblüte  \n**Ernte / Pflanzenteil:** Früchte  \n**Seltenheit (Entwurf):** selten\n\n### Gestalt und Erkennung\n\nMilchig blaue Beeren mit einem feinen wachsartigen Überzug.\n\n### Überlieferung\n\nDie Früchte sollen erst reifen, wenn der erste Herbstnebel im Tal liegt.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Keine eigenständige Wirkung belegt.\n\n**Braufunktion:** Verlängerer; Dauer statt Stärke beeinflussen.\n\n**Forschungsstand:** Erfundene Art; nicht implementiert."
+          },
+          {
+            "id": "p17",
+            "text": "## 15 – Flüsterweide\n\n*Salix susurrans*\n\n![Flüsterweide](commons:Illustration Salix alba0.jpg \"Tafel nach Thomé, 1885 · Platzhalter: Salix alba\")\n\n**Klimazone:** gemäßigt  \n**Feuchtigkeit:** hoch  \n**Licht:** Sonne bis Halbschatten  \n**Boden:** ufernah, feucht  \n**Wuchs und Blüte:** Baum; Frühling  \n**Ernte / Pflanzenteil:** abgefallene Zweige  \n**Seltenheit (Entwurf):** selten\n\n### Gestalt und Erkennung\n\nSchmale Blätter, paarweise gekrümmte Zweige.\n\n### Überlieferung\n\nAm Ufer hören Reisende im Rascheln manchmal zwei Stimmen zugleich.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Keine eigenständige Wirkung belegt.\n\n**Braufunktion:** Bindekatalysator; verbindet kompatible Effekte, ohne neue zu erzeugen.\n\n**Forschungsstand:** Erfundene Art; nicht implementiert."
+          },
+          {
+            "id": "p18",
+            "text": "## 16 – Irrlichtblüte\n\n*Lucerna erratica*\n\n![Irrlichtblüte](commons:Illustration Campanula rotundifolia0.jpg \"Tafel nach Thomé, 1885 · Platzhalter: Campanula rotundifolia\")\n\n**Klimazone:** kühl-gemäßigt  \n**Feuchtigkeit:** hoch  \n**Licht:** Halbschatten bis Schatten  \n**Boden:** feuchter Humus  \n**Wuchs und Blüte:** mehrjährig; Nachtblüte im Herbst  \n**Ernte / Pflanzenteil:** Blüten  \n**Seltenheit (Entwurf):** sehr selten\n\n### Gestalt und Erkennung\n\nBlasse glockenartige Blüten mit schwach leuchtenden Rändern.\n\n### Überlieferung\n\nSammler berichten von Lichtpunkten, die nach dem Pflücken verschwinden; die Berichte widersprechen einander.\n\n### Alchemistische Betrachtung\n\n**Wirkung:** Unbekannt.\n\n**Braufunktion:** Unerforscht; weder Wirkung noch Braufunktion bestätigt.\n\n**Forschungsstand:** Erfundene Art; nicht implementiert."
+          },
+          {
+            "id": "p19",
+            "text": "## Nachwort – Vom Wald zum Kessel\n\nEin Bindemittel ist kein Heilmittel. Ein Verlängerer soll keine zusätzliche Wirkung erschaffen. Prüft jede Zutat einzeln und anschließend in Verbindung mit einer bekannten Mischung. Verzeichnet auch wirkungslose Versuche. Eine unbekannte Eigenschaft ist kein Beweis für eine verborgene Kraft."
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-herbarium-valcrestis.03-radices-et-fungi",
+        "name": "Herbarium Valcrestis III – Radices et Fungi",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Herbarium Valcrestis III – Radices et Fungi\n\n*Magistra Livia Thalwen, Arkanum*"
+          },
+          {
+            "id": "p02",
+            "text": "## Vorwort\n\nDie Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und Edelsteinen. Wer Wurzeln und Pilze untersucht, muss lernen, auch das Unsichtbare zu beachten. Pilze sind keine Pflanzen; viele leben in enger Gemeinschaft mit Bäumen. Ein Fruchtkörper verrät nur einen kleinen Teil ihres Daseins.\n\n**Redaktioneller Hinweis:** Standortangaben realer Arten sind allgemeine botanische Orientierung, keine Bestimmungshilfe. Keine Verzehr-, Heil- oder Sammelanleitung. Alle Braueffekte sind fiktive, noch nicht implementierte Spielentwürfe."
+          },
+          {
+            "id": "p03",
+            "text": "## 01 – Eibischwurzel\n\n*Althaea officinalis*\n\n![Eibischwurzel](commons:Althaea officinalis - Köhler–s Medizinal-Pflanzen-008.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | hoch |\n| Licht | Sonne bis Halbschatten |\n| Substrat | humos, feucht |\n| Saison / Erntezeit im Spiel | Spätsommer; Wurzel im Herbst |\n| Verwendbarer Teil im Spiel | Wurzel |\n| Seltenheit im Spiel | gewöhnlich |\n\n**Botanik:** Samtige Blätter und blasse Blüten; kräftige Wurzel.\n\n**Überlieferung:** Die Heiler des Arkanums schätzen die zähe Beschaffenheit ihrer Auszüge.\n\n**Alchemistische Lehre:** Schützender Trägerstoff und Stabilisator.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p04",
+            "text": "## 02 – Klettenwurzel\n\n*Arctium lappa*\n\n![Klettenwurzel](commons:Arctium lappa — Flora Batava — Volume v4.jpg \"Tafel nach Flora Batava\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne bis Halbschatten |\n| Substrat | nährstoffreich |\n| Saison / Erntezeit im Spiel | Herbst |\n| Verwendbarer Teil im Spiel | Wurzel |\n| Seltenheit im Spiel | gewöhnlich |\n\n**Botanik:** Große Blätter und haftende Fruchtstände.\n\n**Überlieferung:** Wanderer kennen ihre Kletten besser als ihre Wurzeln.\n\n**Alchemistische Lehre:** Reinigender Zusatz.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p05",
+            "text": "## 03 – Löwenzahnwurzel\n\n*Taraxacum officinale*\n\n![Löwenzahnwurzel](commons:Illustration Taraxacum officinale0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | durchlässig |\n| Saison / Erntezeit im Spiel | Frühjahr bis Herbst |\n| Verwendbarer Teil im Spiel | Wurzel |\n| Seltenheit im Spiel | häufig |\n\n**Botanik:** Gelbe Blütenköpfe und tiefe Pfahlwurzel.\n\n**Überlieferung:** Ein Symbol der Beharrlichkeit auf gepflasterten Höfen.\n\n**Alchemistische Lehre:** Aktivator.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p06",
+            "text": "## 04 – Süßholz\n\n*Glycyrrhiza glabra*\n\n![Süßholz](commons:Illustration Glycyrrhiza glabra0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm-gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | tiefgründig, durchlässig |\n| Saison / Erntezeit im Spiel | Herbst |\n| Verwendbarer Teil im Spiel | Wurzel |\n| Seltenheit im Spiel | ungewöhnlich |\n\n**Botanik:** Gefiederte Blätter und lange unterirdische Ausläufer.\n\n**Überlieferung:** Händler führen die Wurzeln aus wärmeren Ländern ein.\n\n**Alchemistische Lehre:** Harmonisierung und Geschmackskorrektur.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p07",
+            "text": "## 05 – Ingwer\n\n*Zingiber officinale*\n\n![Ingwer](commons:Zingiber officinale - Köhler–s Medizinal-Pflanzen-146.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | tropisch |\n| Feuchtigkeit | hoch |\n| Licht | Halbschatten |\n| Substrat | humos, durchlässig |\n| Saison / Erntezeit im Spiel | nach dem Einziehen |\n| Verwendbarer Teil im Spiel | Rhizom |\n| Seltenheit im Spiel | ungewöhnlich |\n\n**Botanik:** Schmale Blätter und knotiges Rhizom.\n\n**Überlieferung:** Seefahrer schätzen seinen scharfen Duft.\n\n**Alchemistische Lehre:** Wärmender Aktivator.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p08",
+            "text": "## 06 – Goldwurz\n\n*Curcuma longa*\n\n![Goldwurz](commons:Curcuma longa - Köhler–s Medizinal-Pflanzen-199.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | tropisch |\n| Feuchtigkeit | hoch |\n| Licht | Halbschatten |\n| Substrat | humos |\n| Saison / Erntezeit im Spiel | nach dem Einziehen |\n| Verwendbarer Teil im Spiel | Rhizom |\n| Seltenheit im Spiel | ungewöhnlich |\n\n**Botanik:** Breite Blätter und goldgelbes Rhizom.\n\n**Überlieferung:** Färber und Alchemisten streiten um die besten Lieferungen.\n\n**Alchemistische Lehre:** Färbender und stabilisierender Zusatz.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p09",
+            "text": "## 07 – Steinpilz\n\n*Boletus edulis*\n\n![Steinpilz](commons:Bresadola - Boletus edulis.png \"Tafel nach Bresadola\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Waldschatten |\n| Substrat | Waldboden mit Wirtsbäumen |\n| Saison / Erntezeit im Spiel | Sommer bis Herbst |\n| Verwendbarer Teil im Spiel | Fruchtkörper |\n| Seltenheit im Spiel | gewöhnlich |\n\n**Botanik:** Brauner Hut, kräftiger Stiel und Röhrenschicht.\n\n**Überlieferung:** Waldkundige betrachten ihn als Zeichen eines lebendigen Waldbodens.\n\n**Alchemistische Lehre:** Neutraler Nährstoffträger.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p10",
+            "text": "## 08 – Pfifferling\n\n*Cantharellus cibarius*\n\n![Pfifferling](commons:Bresadola - Cantharellus cibarius.png \"Tafel nach Bresadola\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | hoch |\n| Licht | Halbschatten bis Schatten |\n| Substrat | Waldboden mit Wirtsbäumen |\n| Saison / Erntezeit im Spiel | Sommer bis Herbst |\n| Verwendbarer Teil im Spiel | Fruchtkörper |\n| Seltenheit im Spiel | gewöhnlich |\n\n**Botanik:** Gelblicher Fruchtkörper mit herablaufenden Leisten.\n\n**Überlieferung:** Seine Farbe erinnert an das Gold der Gilden.\n\n**Alchemistische Lehre:** Keine bekannte magische Wirkung.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p11",
+            "text": "## 09 – Zunderschwamm\n\n*Fomes fomentarius*\n\n![Zunderschwamm](commons:Fomes fomentarius - Köhler–s Medizinal-Pflanzen-111.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl-gemäßigt |\n| Feuchtigkeit | wechselnd |\n| Licht | Waldstandort |\n| Substrat | Holz von Laubbäumen |\n| Saison / Erntezeit im Spiel | ganzjährig |\n| Verwendbarer Teil im Spiel | Fruchtkörper |\n| Seltenheit im Spiel | gewöhnlich |\n\n**Botanik:** Harter, hufförmiger Porling.\n\n**Überlieferung:** In alten Wildnislehren wird er als Handwerksmaterial erwähnt.\n\n**Alchemistische Lehre:** Trägermaterial; Handwerk.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p12",
+            "text": "## 10 – Speisemorchel\n\n*Morchella esculenta*\n\n![Speisemorchel](commons:Bresadola - Morchella vulgaris.png \"Tafel nach Bresadola · Platzhalter: Morchella vulgaris\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Halbschatten |\n| Substrat | humoser Boden |\n| Saison / Erntezeit im Spiel | Frühjahr |\n| Verwendbarer Teil im Spiel | Fruchtkörper |\n| Seltenheit im Spiel | selten |\n\n**Botanik:** Wabenartig gegliederter Hut.\n\n**Überlieferung:** Ihr kurzes Erscheinen gilt als Zeichen des Frühlings.\n\n**Alchemistische Lehre:** Keine nachgewiesene Wirkung.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p13",
+            "text": "## 11 – Glänzender Lackporling\n\n*Ganoderma lucidum*\n\n![Glänzender Lackporling](commons:Coloured Figures of English Fungi or Mushrooms - t. 134.png \"Tafel nach Sowerby\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm-gemäßigt |\n| Feuchtigkeit | hoch |\n| Licht | Waldstandort |\n| Substrat | Laubholz |\n| Saison / Erntezeit im Spiel | Sommer bis Herbst |\n| Verwendbarer Teil im Spiel | Fruchtkörper |\n| Seltenheit im Spiel | selten |\n\n**Botanik:** Glänzende rötlichbraune Oberfläche.\n\n**Überlieferung:** Sammler bewahren besonders schöne Exemplare in Lehrsammlungen.\n\n**Alchemistische Lehre:** Vorgesehener Wirkungsverlängerer.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p14",
+            "text": "## 12 – Alraune\n\n*Mandragora officinarum*\n\n![Alraune](commons:Mandragora officinalis botanical illustration.jpg \"Historische Tafel\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | mediterran |\n| Feuchtigkeit | gering bis mittel |\n| Licht | Sonne |\n| Substrat | steinig, durchlässig |\n| Saison / Erntezeit im Spiel | Herbst |\n| Verwendbarer Teil im Spiel | Wurzel |\n| Seltenheit im Spiel | selten |\n\n**Botanik:** Blattrosette und verzweigte Wurzel; giftig.\n\n**Überlieferung:** Die menschenähnliche Wurzel begründete Geschichten über Erdgeister.\n\n**Alchemistische Lehre:** Umstrittener magischer Aktivator; keine Heilzutat.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p15",
+            "text": "## 13 – Äthermorchel\n\n*Aetheromyces caeruleus*\n\n![Äthermorchel](commons:Bresadola - Entoloma bloxamii.png \"Tafel nach Bresadola · Platzhalter: Entoloma bloxamii\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | sehr hoch |\n| Licht | Schatten |\n| Substrat | feuchter Höhlenboden |\n| Saison / Erntezeit im Spiel | unbekannt |\n| Verwendbarer Teil im Spiel | Fruchtkörper |\n| Seltenheit im Spiel | selten |\n\n**Botanik:** Bläulicher Pilz mit fein gegliedertem Hut.\n\n**Überlieferung:** Soll in der Nähe ätherischer Verwerfungen wachsen.\n\n**Alchemistische Lehre:** Bindekatalysator für unterschiedliche magische Wirkungen.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Neue fiktive Art; Wirkungsvorschlag unbestätigt."
+          },
+          {
+            "id": "p16",
+            "text": "## 14 – Steinherzwurzel\n\n*Radix petricordis*\n\n![Steinherzwurzel](commons:Panax quinquefolius BB-1913.png \"Tafel nach Britton und Brown, 1913 · Platzhalter: Panax quinquefolius\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl-gemäßigt |\n| Feuchtigkeit | gering bis mittel |\n| Licht | Halbschatten |\n| Substrat | Felsspalten |\n| Saison / Erntezeit im Spiel | Herbst |\n| Verwendbarer Teil im Spiel | Wurzel |\n| Seltenheit im Spiel | selten |\n\n**Botanik:** Kräftige Wurzeln in schmalen Felsspalten.\n\n**Überlieferung:** Bergleute betrachten sie als Sinnbild der Ausdauer.\n\n**Alchemistische Lehre:** Stabilisator für Schutz- und Widerstandstränke.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Neue fiktive Art; Wirkungsvorschlag unbestätigt."
+          },
+          {
+            "id": "p17",
+            "text": "## 15 – Nachtleuchtling\n\n*Mycena noctilucens*\n\n![Nachtleuchtling](commons:Bresadola - Mycena galericulata.png \"Tafel nach Bresadola · Platzhalter: Mycena galericulata\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | sehr hoch |\n| Licht | Schatten |\n| Substrat | feuchtes Totholz |\n| Saison / Erntezeit im Spiel | unbekannt |\n| Verwendbarer Teil im Spiel | Fruchtkörper |\n| Seltenheit im Spiel | selten |\n\n**Botanik:** Kleine Pilze mit schwachem grünlichem Leuchten.\n\n**Überlieferung:** Berichte aus verlassenen Stollen erwähnen sein Licht.\n\n**Alchemistische Lehre:** Möglicher Aktivator lichtgebundener Wirkungen.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Neue fiktive Art; Wirkungsvorschlag unbestätigt."
+          },
+          {
+            "id": "p18",
+            "text": "## 16 – Schweigetrüffel\n\n*Tuber silentium*\n\n![Schweigetrüffel](commons:Carlo Vittadini - Tuber aestivum.png \"Tafel nach Vittadini · Platzhalter: Tuber aestivum\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | unterirdisch |\n| Substrat | Boden mit geringer ätherischer Aktivität |\n| Saison / Erntezeit im Spiel | unbekannt |\n| Verwendbarer Teil im Spiel | Fruchtkörper |\n| Seltenheit im Spiel | sehr selten |\n\n**Botanik:** Dunkler unterirdischer Fruchtkörper.\n\n**Überlieferung:** Unklar ist, ob er ätherische Ruhe verursacht oder bevorzugt.\n\n**Alchemistische Lehre:** Vermuteter Inhibitor.\n\n**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.\n\n**Forschungsstand:** Neue fiktive Art; Wirkungsvorschlag unbestätigt."
+          },
+          {
+            "id": "p19",
+            "text": "## Schlusswort – Die verborgene Verbindung\n\nEin Bindekatalysator erzeugt nicht selbst die Wirkung, die er verbindet. Ein Speicher hält sie zurück, ein Verlängerer verändert ihre Dauer. Diese drei Aufgaben dürfen nicht verwechselt werden. Ob zwei Essenzen miteinander verträglich sind, entscheidet erst die Forschung. Wo die Belege fehlen, soll der Gelehrte eine leere Zeile einer erfundenen Gewissheit vorziehen."
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-herbarium-valcrestis.04-flora-aquatica",
+        "name": "Herbarium Valcrestis IV – Flora Aquatica",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Herbarium Valcrestis IV – Flora Aquatica\n\n*Magistra Livia Thalwen, Arkanum*"
+          },
+          {
+            "id": "p02",
+            "text": "## Vorwort\n\nDas Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner Oberfläche gedeihen Gewächse, die niemals den Wind verspüren. Besonders die Moore verdienen unsere Aufmerksamkeit: Dort scheint selbst die Zeit langsamer zu verstreichen. Doch nicht alles, was aus der Tiefe emporwächst, ist dem Menschen wohlgesinnt.\n\n**Redaktioneller Hinweis:** Botanische Angaben sind allgemeine Orientierung, keine Sammel-, Verzehr- oder Heilanleitung. Algen und Moose werden hier im weiteren Sinne behandelt. Alle Braueffekte sind fiktive Spielentwürfe."
+          },
+          {
+            "id": "p03",
+            "text": "## 01 – Weiße Seerose\n\n*Nymphaea alba*\n\n![Weiße Seerose](commons:Illustration Nymphaea alba0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | dauerhaft überflutet |\n| Licht | Sonne |\n| Substrat | Schlamm in Stillgewässern |\n| Saison / Erntezeit im Spiel | Sommer |\n| Verwendbarer Teil im Spiel | Blüte |\n| Seltenheit im Spiel | gelegentlich |\n\n**Botanik:** Runde Schwimmblätter und weiße Blüten entspringen einem im Grund verankerten Rhizom.\n\n**Überlieferung:** Fährleute nennen sie die Laterne des stillen Wassers und legen ihr Bild auf Schlafkammeramulette.\n\n**Alchemistische Lehre:** Beruhigender Wirkstoff; soll im Spiel Unruhe dämpfen.\n\n**Unverträglichkeiten:** Mit anregenden Zutaten ist eine Abschwächung denkbar.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p04",
+            "text": "## 02 – Gelbe Teichrose\n\n*Nuphar lutea*\n\n![Gelbe Teichrose](commons:Illustration Nuphar lutea0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | überflutet |\n| Licht | Sonne bis Halbschatten |\n| Substrat | Schlamm, langsam fließendes Wasser |\n| Saison / Erntezeit im Spiel | Sommer |\n| Verwendbarer Teil im Spiel | Blüte |\n| Seltenheit im Spiel | gewöhnlich |\n\n**Botanik:** Gelbe kugelige Blüten stehen über breiten Schwimmblättern.\n\n**Überlieferung:** Die alten Braumeister unterscheiden ihre goldene Blüte streng von der weißen Schwester.\n\n**Alchemistische Lehre:** Neutralisator für überschüssige fiktive Wasserwirkungen.\n\n**Unverträglichkeiten:** Kann erwünschte Wasserwirkungen ebenfalls mindern.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p05",
+            "text": "## 03 – Wasserminze\n\n*Mentha aquatica*\n\n![Wasserminze](commons:Mentha aquatica — Flora Batava — Volume v3.jpg \"Tafel nach Flora Batava\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | hoch |\n| Licht | Sonne bis Halbschatten |\n| Substrat | nasse Ufererde |\n| Saison / Erntezeit im Spiel | Sommer |\n| Verwendbarer Teil im Spiel | Blatt |\n| Seltenheit im Spiel | gewöhnlich |\n\n**Botanik:** Duftende Blätter und rundliche violette Blütenstände kennzeichnen das Ufergewächs.\n\n**Überlieferung:** Boten des Arkanums tragen ihr Zeichen als Sinnbild wacher Sinne.\n\n**Alchemistische Lehre:** Aktivator für bereits vorhandene belebende Effekte.\n\n**Unverträglichkeiten:** Beruhigende Rezepturen gesondert prüfen.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p06",
+            "text": "## 04 – Brunnenkresse\n\n*Nasturtium officinale*\n\n![Brunnenkresse](commons:Illustration Nasturtium officinale0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | sehr hoch |\n| Licht | Sonne bis Halbschatten |\n| Substrat | klares fließendes Wasser |\n| Saison / Erntezeit im Spiel | Frühling bis Herbst |\n| Verwendbarer Teil im Spiel | Spross |\n| Seltenheit im Spiel | gewöhnlich |\n\n**Botanik:** Kriechende Sprosse tragen gefiederte Blätter und kleine weiße Blüten.\n\n**Überlieferung:** In den Geschichten der Quellenhüter steht sie für erneuerte Lebenskraft.\n\n**Alchemistische Lehre:** Vitalisierender Wirkstoff im Spiel.\n\n**Unverträglichkeiten:** Keine bestätigten Kombinationen.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p07",
+            "text": "## 05 – Echtes Mädesüß\n\n*Filipendula ulmaria*\n\n![Echtes Mädesüß](commons:Illustration Filipendula ulmaria0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | hoch |\n| Licht | Sonne bis Halbschatten |\n| Substrat | feuchte nährstoffreiche Wiesen |\n| Saison / Erntezeit im Spiel | Sommer |\n| Verwendbarer Teil im Spiel | Blüte |\n| Seltenheit im Spiel | gewöhnlich |\n\n**Botanik:** Hohe Stängel tragen cremeweiße duftende Blütenrispen.\n\n**Überlieferung:** Die Wiesenheiler nennen den Duft den Atem des Sommers.\n\n**Alchemistische Lehre:** Fiktiver Wirkstoff gegen Erschöpfungsbeschwerden.\n\n**Unverträglichkeiten:** Keine realen Heilrezepte ableiten.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p08",
+            "text": "## 06 – Sumpfdotterblume\n\n*Caltha palustris*\n\n![Sumpfdotterblume](commons:Illustration Caltha palustris0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl-gemäßigt |\n| Feuchtigkeit | sehr hoch |\n| Licht | Sonne bis Halbschatten |\n| Substrat | Sumpfboden |\n| Saison / Erntezeit im Spiel | Frühling |\n| Verwendbarer Teil im Spiel | Blüte als Forschungsprobe |\n| Seltenheit im Spiel | gelegentlich |\n\n**Botanik:** Glänzende rundliche Blätter begleiten leuchtend gelbe Blüten.\n\n**Überlieferung:** Ihre Farbe verleitete einst einen Schüler dazu, sie für ein Sonnenkraut zu halten; der Irrtum steht noch im Lehrbuch.\n\n**Alchemistische Lehre:** Keine bestätigte Wirkung; nur Forschungsprobe.\n\n**Unverträglichkeiten:** Giftige reale Pflanze; keine Braufreigabe.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p09",
+            "text": "## 07 – Rohrkolben\n\n*Typha latifolia*\n\n![Rohrkolben](commons:Illustration Typha latifolia0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | sehr hoch |\n| Licht | Sonne |\n| Substrat | Flachwasser und Schlamm |\n| Saison / Erntezeit im Spiel | Sommer bis Herbst |\n| Verwendbarer Teil im Spiel | Faser |\n| Seltenheit im Spiel | gewöhnlich |\n\n**Botanik:** Lange bandförmige Blätter umgeben braune kolbenartige Blütenstände.\n\n**Überlieferung:** Korbflechter und Kräuterkundige teilen sich die Uferbestände.\n\n**Alchemistische Lehre:** Neutraler Faserträger für alchemistische Werkstoffe.\n\n**Unverträglichkeiten:** Nicht als universeller Wirkstoff behandeln.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p10",
+            "text": "## 08 – Schilfrohr\n\n*Phragmites australis*\n\n![Schilfrohr](commons:Illustration Phragmites australis0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt bis warm |\n| Feuchtigkeit | hoch |\n| Licht | Sonne |\n| Substrat | Ufer und Röhricht |\n| Saison / Erntezeit im Spiel | Herbst |\n| Verwendbarer Teil im Spiel | Halm |\n| Seltenheit im Spiel | gewöhnlich |\n\n**Botanik:** Hohe hohle Halme tragen federartige Rispen.\n\n**Überlieferung:** Die Schilfmeister fertigen aus seinem Zeichen das Emblem ihrer Filterwerkstatt.\n\n**Alchemistische Lehre:** Filtermaterial; keine eigene magische Wirkung.\n\n**Unverträglichkeiten:** Filterung könnte auch erwünschte Bestandteile entfernen.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p11",
+            "text": "## 09 – Wasserlinse\n\n*Lemna minor*\n\n![Wasserlinse](commons:Lemna minor — Flora Batava — Volume v20.jpg \"Tafel nach Flora Batava\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt bis warm |\n| Feuchtigkeit | überflutet |\n| Licht | Sonne bis Halbschatten |\n| Substrat | nährstoffreiche Stillgewässer |\n| Saison / Erntezeit im Spiel | Frühling bis Herbst |\n| Verwendbarer Teil im Spiel | Schwimmkörper |\n| Seltenheit im Spiel | gewöhnlich |\n\n**Botanik:** Winzige grüne Schwimmkörper bilden dichte Teppiche auf ruhigem Wasser.\n\n**Überlieferung:** Ein Lehrmeister verglich ihre Ausbreitung mit Gerüchten in der Akademie.\n\n**Alchemistische Lehre:** Fiktives Absorptionsmittel für überschüssige Essenz.\n\n**Unverträglichkeiten:** Kapazität begrenzen; kein unbegrenzter Reinigungseffekt.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p12",
+            "text": "## 10 – Torfmoos\n\n*Sphagnum palustre*\n\n![Torfmoos](commons:Haeckel Muscinae.jpg \"Tafel nach Haeckel, 1904; Nr. 4\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl-gemäßigt |\n| Feuchtigkeit | sehr hoch |\n| Licht | Sonne bis Halbschatten |\n| Substrat | saure Moorböden |\n| Saison / Erntezeit im Spiel | ganzjährig |\n| Verwendbarer Teil im Spiel | Moospolster |\n| Seltenheit im Spiel | gelegentlich |\n\n**Botanik:** Weiche Moospolster speichern viel Wasser und prägen Moorlebensräume.\n\n**Überlieferung:** Moorwanderer nennen es das Gedächtnis des Regens.\n\n**Alchemistische Lehre:** Feuchtigkeitsstabilisator für Werkstoffe.\n\n**Unverträglichkeiten:** Keine automatische Heilwirkung; geschützte Moore respektieren.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p13",
+            "text": "## 11 – Sonnentau\n\n*Drosera rotundifolia*\n\n![Sonnentau](commons:Drosera rotundifolia Sturm.jpg \"Tafel nach Sturm, Deutschlands Flora\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl-gemäßigt |\n| Feuchtigkeit | sehr hoch |\n| Licht | Sonne |\n| Substrat | nährstoffarme saure Moore |\n| Saison / Erntezeit im Spiel | Sommer |\n| Verwendbarer Teil im Spiel | Blatt als Forschungsprobe |\n| Seltenheit im Spiel | selten |\n\n**Botanik:** Rundliche Blätter tragen klebrige Drüsenhaare, mit denen kleine Beutetiere gefangen werden.\n\n**Überlieferung:** Die Magistra sieht darin ein Lehrbild für das Festhalten flüchtiger Kräfte.\n\n**Alchemistische Lehre:** Vermuteter Inhibitor für flüchtige Essenzen.\n\n**Unverträglichkeiten:** Kann Aktivatoren behindern; geschützte Bestände nicht sammeln.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p14",
+            "text": "## 12 – Blasentang\n\n*Fucus vesiculosus*\n\n![Blasentang](commons:Fucus vesiculosus — Flora Batava — Volume v11.jpg \"Tafel nach Flora Batava\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl-gemäßigte Küsten |\n| Feuchtigkeit | Meerwasser |\n| Licht | lichtreiche Gezeitenzone |\n| Substrat | felsiger Meeresgrund |\n| Saison / Erntezeit im Spiel | ganzjährig |\n| Verwendbarer Teil im Spiel | Thallus |\n| Seltenheit im Spiel | gewöhnlich an Küsten |\n\n**Botanik:** Braune verzweigte Thalli tragen paarige Gasblasen.\n\n**Überlieferung:** Küstenalchemisten führen ihn als Zeichen der Verbindung von Meer und Stein.\n\n**Alchemistische Lehre:** Mineralischer Trägerstoff; keine eigenständige Magie.\n\n**Unverträglichkeiten:** Salzempfindliche Rezepturen gesondert prüfen.\n\n**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen."
+          },
+          {
+            "id": "p15",
+            "text": "## 13 – Mondseerose\n\n*Nymphaea lunaris (fiktiv)*\n\n![Mondseerose](commons:Illustration Nymphaea alba0.jpg \"Tafel nach Thomé, 1885 · Platzhalter: Nymphaea alba\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl-gemäßigt |\n| Feuchtigkeit | überflutet |\n| Licht | Halbschatten, nächtliches Licht |\n| Substrat | tiefe stille Teiche |\n| Saison / Erntezeit im Spiel | Sommernächte |\n| Verwendbarer Teil im Spiel | Blütenblatt |\n| Seltenheit im Spiel | selten |\n\n**Botanik:** Silbrig blasse Blüten öffnen sich nachts; ihre Blattadern wirken wie feine Mondlinien.\n\n**Überlieferung:** Eine Sage erzählt von zwei verfeindeten Magiern, deren Tränke erst durch diese Blüte vereinbar wurden.\n\n**Alchemistische Lehre:** Bindekatalysator für zwei kompatible Wirkungen; erzeugt selbst keine Heilung.\n\n**Unverträglichkeiten:** Keine Umgehung von Rezeptgrenzen oder unvereinbaren Effekten.\n\n**Forschungsstand:** Fiktive Art; neuer Vorschlag, nicht freigegeben."
+          },
+          {
+            "id": "p16",
+            "text": "## 14 – Nebelschilf\n\n*Phragmites nebulosa (fiktiv)*\n\n![Nebelschilf](commons:Illustration Phragmites australis0.jpg \"Tafel nach Thomé, 1885 · Platzhalter: Phragmites australis\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl-gemäßigt |\n| Feuchtigkeit | sehr hoch |\n| Licht | Halbschatten |\n| Substrat | neblige Ufer |\n| Saison / Erntezeit im Spiel | Herbst |\n| Verwendbarer Teil im Spiel | Rispe |\n| Seltenheit im Spiel | selten |\n\n**Botanik:** Graugrüne Halme tragen blasse Rispen, an denen Nebel lange haften soll.\n\n**Überlieferung:** Die Fischer behaupten, sein Rascheln dauere noch an, wenn der Wind längst verstummt sei.\n\n**Alchemistische Lehre:** Wirkungsverlängerer für zeitlich begrenzte Effekte.\n\n**Unverträglichkeiten:** Keine Verlängerung permanenter oder sofortiger Effekte.\n\n**Forschungsstand:** Fiktive Art; neuer Vorschlag, nicht freigegeben."
+          },
+          {
+            "id": "p17",
+            "text": "## 15 – Spiegelalge\n\n*Specularia aquatica (fiktiv)*\n\n![Spiegelalge](commons:Haeckel Siphoneae.jpg \"Tafel nach Haeckel, 1904 · Platzhalter: Schlauchalgen\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | überflutet |\n| Licht | diffuses Licht |\n| Substrat | klare mineralreiche Seen |\n| Saison / Erntezeit im Spiel | Sommer |\n| Verwendbarer Teil im Spiel | Algenfilm |\n| Seltenheit im Spiel | selten |\n\n**Botanik:** Dünne irisierende Algenflächen spiegeln Licht in ungewöhnlichen Winkeln.\n\n**Überlieferung:** Optica-Schüler streiten darüber, ob sie Licht nur lenkt oder ätherische Muster abbildet.\n\n**Alchemistische Lehre:** Experimenteller Katalysator für Licht- und Wasserwirkungen.\n\n**Unverträglichkeiten:** Keine automatische Verdopplung von Effekten.\n\n**Forschungsstand:** Fiktive Art; neuer Vorschlag, nicht freigegeben."
+          },
+          {
+            "id": "p18",
+            "text": "## 16 – Moorträne\n\n*Lacrima palustris (fiktiv)*\n\n![Moorträne](commons:Drosera longifolia — Flora Batava — Volume v7.jpg \"Tafel nach Flora Batava · Platzhalter: Drosera longifolia\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | sehr hoch |\n| Licht | Halbschatten |\n| Substrat | saure Moore |\n| Saison / Erntezeit im Spiel | Spätsommer |\n| Verwendbarer Teil im Spiel | Tropfensekret als Probe |\n| Seltenheit im Spiel | sehr selten |\n\n**Botanik:** Dunkle Blattrosetten tragen klare tropfenartige Ausscheidungen.\n\n**Überlieferung:** Eine alte Sage behauptet, die Pflanze wachse dort, wo ein Moor einen Namen vergessen hat. Belege fehlen.\n\n**Alchemistische Lehre:** Unbekannt; ausschließlich Forschungsgegenstand.\n\n**Unverträglichkeiten:** Keine Braufreigabe bis zur Untersuchung.\n\n**Forschungsstand:** Fiktive Art; neuer Vorschlag, nicht freigegeben."
+          },
+          {
+            "id": "p19",
+            "text": "## Schlusslehre – Vom Wasser als Träger\n\nEin Trägerstoff transportiert eine Wirkung, ein Stabilisator erhält sie und ein Bindekatalysator vermittelt zwischen kompatiblen Wirkungen. Keiner ersetzt den eigentlichen Wirkstoff. Die Lehrlinge sollen Kontrollproben ohne Zusatz mit Proben vergleichen, die jeweils nur einen Zusatz enthalten. Dauer, Stärke und Verträglichkeit sind getrennt zu protokollieren. Unbekannte Proben bleiben der Forschung vorbehalten. Die Freigabe erfolgt erst nach Abgleich mit den bestehenden Brauregeln."
+          }
+        ],
+        "secrets": []
       }
     ],
     "editions": []
