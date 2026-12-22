@@ -433,13 +433,13 @@ test('Nexus canonical pair requirements: known native cores, mastery, isolated p
   await g.flush();const saved=JSON.parse(await g.loadSave(3));A.deepEqual(saved.spellcraft.personal['nexus-'+target],plan.record);
  }
 });
-test('Nexus imperative ward: even known mastered roles cannot grant a deferred command without native execution',()=>{
+test('Nexus imperative ward: granted only with mastered roles, then known as an adventure spell, never a combat spell',()=>{
  const target='pair:002:018',row=progress.profiles.find(r=>r.id===target);
- A.ok(row.allTasksQualified);A.equal(row.native,'BLOCKED_MISSING_NATIVE_BINDING');
- A.ok(!nxApproved.profiles.some(p=>p.id===target)&&!candidateProfiles.some(p=>p.id===target));
+ A.ok(row.allTasksQualified);A.notEqual(row.native,'BLOCKED_MISSING_NATIVE_BINDING');
+ A.ok(qualifiedProfiles.some(p=>p.id===target));
  const {g,s}=setup();g.U().screen='game';g.U().view='story';s.hero.level=10;
  const p=g.spellcraftNativeNexusPorts(),planFusion=require('./nexus-fusion-policy').planFusion;
- const initial=planFusion(target,p.game);A.ok(initial);
+ const initial=planFusion(target,p.game);A.ok(initial);A.equal(initial.eligible,false);
  const mastery=(id,rank)=>{
   s.hero.coreXp??={};
   const threshold=g.MGCURVE.find(([n])=>{s.hero.coreXp[id]=n;return Math.max(1,g.coreRank(id))>=rank;});
@@ -458,10 +458,12 @@ test('Nexus imperative ward: even known mastered roles cannot grant a deferred c
  };
  for(const id of initial.roles)learn(id);
  for(const c of initial.checks){A.equal(c.code,'CORE_MASTERY');mastery(c.id,c.required);}
- const ready=planFusion(target,p.game);A.equal(ready.eligible,false);
- const before=structuredClone(s),draft=p.openIsolated(before),snapshot=structuredClone(draft.S());
- A.throws(()=>draft.nexusLearnFusion(ready.record,ready.roles,ready.checks),/NEXUS_NATIVE_FUSION_REQUIREMENTS/);
- A.deepEqual(draft.S(),snapshot);A.deepEqual(s,before);
- A.ok(!g.spellcraftPersonalKnown().some(([,e])=>e.effectId===target));
+ const ready=planFusion(target,p.game);A.equal(ready.eligible,true);
+ const before=structuredClone(s),draft=p.openIsolated(before);
+ A.equal(draft.nexusLearnFusion(ready.record,ready.roles,ready.checks),true);A.deepEqual(s,before);
+ s.spellcraft=structuredClone(draft.S().spellcraft);
+ const known=g.spellcraftPersonalKnown().find(([,e])=>e.effectId===target);A.ok(known,'listed in the spellbook');A.equal(known[2],false,'no combat spell');
+ A.ok(g.spellcraftStorySpells().some(([,e])=>e.effectId===target),'castable in the adventure');
+ A.equal(planFusion(target,p.game).eligible,false,'once');
 });
 test.after(()=>{if(process.env.NEXUS_NATIVE_REPORT){A.equal(nativeReport.length,qualifiedProfiles.length*nativeSeeds.length,'incomplete Nexus native seed matrix');fs.writeFileSync(process.env.NEXUS_NATIVE_REPORT,JSON.stringify({commit:process.env.NEXUS_TEST_COMMIT??null,expectedProfiles:qualifiedProfiles.length,seeds:nativeSeeds,results:nativeReport},null,2)+'\n');}console.log('Native Nexus: '+nativeReport.filter(r=>r.status==='PASS').length+'/'+nativeReport.length+' approved and isolated qualification seed scenarios passed');});

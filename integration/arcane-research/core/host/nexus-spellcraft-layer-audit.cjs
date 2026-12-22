@@ -21,8 +21,8 @@ function frozenObject(src,name){
 let gameCache=null;
 function nativeGame(){
  if(gameCache)return gameCache;
- const h=require('../../../../tests/helpers/host.cjs'),g=h.load(['spellcraftPersonalFamilyOk','spellcraftPersonalCost','spellcraftCombatEngines','spellcraftStoryInsightEligible','spellcraftCoreInfo']);
- return gameCache={cost(e){const E=g.spellcraftCombatEngines();return g.spellcraftPersonalFamilyOk(e,E)||g.spellcraftStoryInsightEligible(e,E)?g.spellcraftPersonalCost(e):null},core:id=>g.spellcraftCoreInfo(id)};
+ const h=require('../../../../tests/helpers/host.cjs'),g=h.load(['spellcraftPersonalFamilyOk','spellcraftPersonalCost','spellcraftCombatEngines','spellcraftStoryInsightEligible','spellcraftStoryCommandEligible','spellcraftCoreInfo']);
+ return gameCache={cost(e){const E=g.spellcraftCombatEngines();return g.spellcraftPersonalFamilyOk(e,E)||g.spellcraftStoryInsightEligible(e,E)||g.spellcraftStoryCommandEligible(e,E)?g.spellcraftPersonalCost(e):null},core:id=>g.spellcraftCoreInfo(id)};
 }
 let families=null;
 function familyOf(id){families??=(()=>{const {familyOf:f}=require('../../../spellcraft/ports/local-discovery-host.js'),c=require('../../../spellcraft/ports/catalog.js');return new Map(c.spellSnapshot().entries.filter(e=>e.kind==='fusion').map(e=>[e.id,f(e)]))})();return families.get(id)??null}
@@ -60,7 +60,7 @@ function audit(){
   if(!price.every(n=>Number.isSafeInteger(n)&&n>0))continue;
   app[p.id]=family;if(!Object.hasOwn(quotes,p.id)){quotes[p.id]=price;quoteIds.push(p.id)}
  }
- // A command fusion the game itself casts (decision 70: Flüsterbefehl) has its native route.
+ // A command fusion the game itself casts (decision 70: Flüsterbefehl in combat, Imperative Wächterrune in the adventure) has its native route.
  const provenCommands=data.pairs.filter(p=>familyOf(p.id)==='commandFusion'&&[1,2,3,4].every(rank=>Number.isSafeInteger(game.cost({schemaVersion:1,effectId:p.id,family:'commandFusion',rank,name:p.name})))).map(p=>p.id);
  for(const id of teacherIds)if(!projectedCoreIds.includes(id)){const info=game.core(id);if(!info||!Number.isSafeInteger(info.mana)||info.mana<1)continue;
   projectedCoreIds.push(id);app[id]=teacherDefs[id].family}

@@ -14,6 +14,8 @@ const SPELLCRAFT_STORY_EFFECTS={spectrum:'zeigt magische Elemente und Auren an e
 // The narrative engine already implements all registered insight effects. Keep
 // its eligibility separate from combat selection; Nexus may learn either route.
 function spellcraftStoryInsightEligible(e,E){const op=E?.insight?.fusions?.[e?.effectId];return e?.family==='insight'&&Number.isSafeInteger(e.rank)&&e.rank>=1&&e.rank<=4&&!!op?.limits?.[e.rank-1]&&Object.hasOwn(SPELLCRAFT_STORY_EFFECTS,op.effect)}
+// Command fusions told in the adventure (Imperative Wächterrune: the command waits in a rune for the next person).
+function spellcraftStoryCommandEligible(e,E){return e?.family==='commandFusion'&&Number.isSafeInteger(e.rank)&&e.rank>=1&&e.rank<=4&&Object.hasOwn(E?.imperative?.fusions??{},e.effectId)}
 const spellcraftNow=()=>(S?.day??0)*1440+(S?.min??0);
 function spellcraftStoryForm(){const f=S?.spellcraftStoryForm;return f&&spellcraftNow()<f.until?f:null}
 // Decision 69 (author 19:58): combat families are castable narratively outside

@@ -34,10 +34,10 @@ test('rejects fake profile, swapped effect roles, missing decision-46 references
  ]){const r=copy();change(r);A.throws(()=>project(r),new RegExp('NEXUS_PROFILE_'+code));}
 });
 
-test('quoted imperative alarm remains blocked without native deferred execution',()=>{
+test('the imperative alarm rune is bound by its adventure route, not by a combat claim',()=>{
  const row=project().rows.find(x=>x.id==='pair:002:018');
  A.deepEqual(row.mechanics,[{family:'imperative',definition:'alarm'}]);
- A.ok(row.nativeQuote);A.equal(row.nativeStatus,'NATIVE_BINDING_OR_ROLE_MISSING');
- A.ok(row.blockers.includes('NATIVE_DEFERRED_TRIGGER_MISSING'));
- A.ok(row.blockers.includes('MISSING_NATIVE_EVIDENCE'));A.equal(row.drawEligible,false);
+ A.ok(row.nativeQuote);A.equal(row.nativeStatus,'QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN');
+ A.ok(!row.blockers.includes('NATIVE_DEFERRED_TRIGGER_MISSING'));
+ A.ok(!row.blockers.includes('MISSING_NATIVE_EVIDENCE'));A.equal(row.drawEligible,false);
 });

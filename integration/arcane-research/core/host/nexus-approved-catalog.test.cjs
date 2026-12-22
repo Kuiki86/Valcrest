@@ -18,7 +18,7 @@ test('historical approvals remain stable; new draft approvals require native evi
   A.equal(q.reviewTasks.length,p.specs.length);A.ok(q.reviewTasks.every(t=>t.learningGoal&&t.limitation));
  }
  for(const p of profiles.slice(79)){const q=p.qualification;A.match(q.candidateFingerprint,/^[a-f0-9]{64}$/);A.match(q.commit,/^[a-f0-9]{40}$/);A.ok(Number.isInteger(q.workflowRun));A.deepEqual(q.seeds,[0,7,23]);A.ok(q.seeds.every(seed=>Number.isInteger(q.seedJobs[String(seed)])));A.equal(q.reviewTasks.length,p.specs.length);A.match(q.approval,/draft only/);}
- A.ok(!profiles.some(p=>p.id==='pair:002:018'||p.specs.some(t=>t.tier>5)));
+ A.ok(!profiles.some(p=>p.specs.some(t=>t.tier>5)));
  A.throws(()=>puzzle('005','funke-20261219-v1',0,0),/NEXUS_APPROVED_PROFILE/);
  A.throws(()=>puzzle('006','mechanica-20261219-v1',0,0),/NEXUS_APPROVED_PROFILE/);
  A.throws(()=>puzzle('funke','wrong',0,0),/NEXUS_APPROVED_PROFILE/);

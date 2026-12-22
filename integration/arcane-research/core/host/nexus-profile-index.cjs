@@ -46,7 +46,7 @@ function project(review=R,native=audit()){
   const separate=kind==='variant'||kind==='form';
   // Alarm commands have a registered price and story description but no
   // native deferred trigger/grant route. A quote alone is not evidence.
-  const deferredCommand=kind==='fusion'&&(native.mechanics?.[p.id]??[]).some(m=>m.family==='imperative'&&m.definition==='alarm');
+  const deferredCommand=kind==='fusion'&&(native.mechanics?.[p.id]??[]).some(m=>m.family==='imperative'&&m.definition==='alarm')&&!native.provenCommands?.includes(p.id);
   // The acoustic role is now present, but original silent command explicitly
   // requires a confirmed signal channel, clear path and resistance. The
   // generic imperative cast does not prove that distinct native route.
@@ -63,7 +63,7 @@ function project(review=R,native=audit()){
    nativeQuote:structuredClone(native.quotes?.[p.id]??null),
    family: (native.mechanics?.[p.id]?.map(m=>m.family).sort().join('|')) || (s.family?'registry:'+s.family:(kind==='fusion'?'unresolved-fusion:'+roles.map(id=>native.mechanics?.[id]?.map(m=>m.family).sort().join('|')||id).sort().join('&'):'unresolved:'+p.id)),
    // Bound by game code after the research themes were reviewed (decisions 85-91).
-   lateBinding:!!native.gameFamilies?.[p.id]||roles.some(id=>Object.hasOwn(native.gameFamilies??{},id))||kind==='fusion'&&!!native.provenCommands?.includes(p.id)&&(native.mechanics?.[p.id]??[]).some(m=>m.definition==='signal'),nativeStatus,blockers:[...(separate?['OUTSIDE_DRAW_SCOPE']:[]),...(nativeMissing?['MISSING_NATIVE_EVIDENCE']:[]),...(deferredCommand?['NATIVE_DEFERRED_TRIGGER_MISSING']:[]),...(unprovenSignal?['NATIVE_SIGNAL_CHANNEL_UNPROVEN']:[]),'SEMANTIC_DIFFICULTY_AND_CURRICULUM_APPROVAL_REQUIRED','NATIVE_ELIGIBILITY_AND_GRANT_PROOF_REQUIRED'],
+   lateBinding:!!native.gameFamilies?.[p.id]||roles.some(id=>Object.hasOwn(native.gameFamilies??{},id))||kind==='fusion'&&!!native.provenCommands?.includes(p.id)&&(native.mechanics?.[p.id]??[]).some(m=>['signal','alarm'].includes(m.definition)),nativeStatus,blockers:[...(separate?['OUTSIDE_DRAW_SCOPE']:[]),...(nativeMissing?['MISSING_NATIVE_EVIDENCE']:[]),...(deferredCommand?['NATIVE_DEFERRED_TRIGGER_MISSING']:[]),...(unprovenSignal?['NATIVE_SIGNAL_CHANNEL_UNPROVEN']:[]),'SEMANTIC_DIFFICULTY_AND_CURRICULUM_APPROVAL_REQUIRED','NATIVE_ELIGIBILITY_AND_GRANT_PROOF_REQUIRED'],
    drawEligible:false
   });
  }
