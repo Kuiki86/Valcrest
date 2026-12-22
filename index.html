@@ -660,10 +660,6 @@ button.ibtn:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;bord
    with every redraw, i.e. every turn); a running loop cost 7-15 % CPU while idle. */
 .gt.mv::after{animation-iteration-count:3}
 .bt-tgt{animation-iteration-count:3}
-/* Story entries off screen skip layout and paint; the newest entries always render, so
-   the scroll to the latest answer lands on real sizes. */
-.story>.ent:not(:nth-last-child(-n+4)){content-visibility:auto;contain-intrinsic-size:auto 180px}
-@media print{.story>.ent{content-visibility:visible}}
 @media(prefers-reduced-motion:reduce){.gt.mv::after{animation:none}.bt-tok{transition:none}}
 /* Front figure that covers another one (see 08-oberflaeche.js). */
 .bt-tok.bt-cover,.vc-c2-sprite.vc-c2-scenery.bt-cover{opacity:.55}
