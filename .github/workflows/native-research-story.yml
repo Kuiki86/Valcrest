@@ -34,7 +34,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          for n in 1 2 3; do timeout -k 10 240 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sleep 5; done
       - name: Real published runtime and earlier main save
         shell: bash
         run: |
@@ -80,7 +81,7 @@ jobs:
       - name: Install original browser test dependencies
         run: |
           python3 -m pip install --break-system-packages playwright==1.58.0
-          python3 -m playwright install --with-deps chromium webkit
+          for n in 1 2 3; do timeout -k 10 240 python3 -m playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sleep 5; done
       - name: All 120 structured minigames, actual controls, two engines
         run: |
           set -euo pipefail
@@ -117,7 +118,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          for n in 1 2 3; do timeout -k 10 240 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sleep 5; done
       # Exact native seed/save matrix is enforced by spellcraft-integration.yml
       # (three parallel, mandatory seed jobs). This workflow covers the published UI.
       - name: Real Nexus world, native inventory, save and Liber Inventorum
