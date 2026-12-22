@@ -60,7 +60,8 @@ jobs:
           node-version: '22'
       - run: node --test integration/squire/bogenpruefung.test.mjs integration/squire/bogentechnik.test.cjs integration/squire/jagdspiele.test.mjs integration/squire/waffengang.test.mjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          for n in 1 2 3; do timeout -k 10 240 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sleep 5; done
       - name: Aim, shoot and pass in the real game
         shell: bash
         run: |
@@ -85,7 +86,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.58.2
-      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          for n in 1 2 3; do timeout -k 10 240 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sleep 5; done
       - name: Stage shared production runtime and test same-slot modal coexistence
         shell: bash
         run: |
