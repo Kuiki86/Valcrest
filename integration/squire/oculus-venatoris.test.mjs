@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createRound,select,tick,remaining,motifs,sprite,assets,TIME_MS} from './oculus-venatoris.mjs';
+import {createRound,select,tick,remaining,motifs,sprite,assets,TIME_MS,sceneAssets,sceneLayers,sceneArt} from './oculus-venatoris.mjs';
 let cases=0;const layouts=new Set();
 for(let seed=0;seed<1024;seed++){
  const r=createRound(seed,'free',100),same=createRound(seed,'free',100);
@@ -30,6 +30,17 @@ for(let seed=0;seed<1024;seed++){
 }
 assert.equal(layouts.size,cases);
 assert.deepEqual(Object.keys(assets).sort(),['bush','mushroom','rock']);
+assert.deepEqual(Object.keys(sceneAssets).sort(),['birch','deadwood','oak','spruce']);
+assert.equal(new Set(Object.values(sceneAssets)).size,4);
+assert.equal(sceneLayers.length,4);
+assert.equal(new Set(sceneLayers.map(l=>l.id)).size,4);
+for(const l of sceneLayers){
+ assert.ok(Object.hasOwn(sceneAssets,l.id));
+ assert.ok(l.x>=0&&l.x<100&&l.y>=-20&&l.y+l.h<=40&&l.w>0&&l.h>0);
+ assert.ok(sceneArt().includes('src="'+sceneAssets[l.id]+'"'));
+}
+assert.equal((sceneArt().match(/data-oculus-scenery=/g)||[]).length,4);
+assert.doesNotMatch(sceneArt(),/<button|data-a=|data-v=|tabindex=/);
 assert.throws(()=>createRound(1,'paid',0),TypeError);
 assert.throws(()=>sprite('unregistered'));
 console.log('PASS Oculus: '+cases+' deterministic, bounded, non-overlapping scenes; valid/invalid hits, completion and expiration');

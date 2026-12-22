@@ -22,10 +22,32 @@ export function sprite(id){
  if(!Object.hasOwn(shapes,id))throw Error('unknown Oculus art');
  return wrap(shapes[id]);
 }
+
+// I04b, first visual slice: use the existing transparent 624x624 Valcrest
+// tree artwork as scenery. These are never targets, hit areas or save data.
+// The fixed 720x480 scene and separate target plane remain authoritative.
+export const sceneAssets=Object.freeze({
+ oak:'assets/kampfgelaende-wege/baum_eiche.webp',
+ spruce:'assets/kampfgelaende-wege/baum_fichte.webp',
+ birch:'assets/kampfgelaende-wege/baum_birke.webp',
+ deadwood:'assets/kampfgelaende-wege/baum_totholz.webp'
+});
+export const sceneLayers=Object.freeze([
+ {id:'oak',x:0,y:-9,w:23,h:35},
+ {id:'birch',x:27,y:-15,w:23,h:35},
+ {id:'spruce',x:63,y:-14,w:25,h:38},
+ {id:'deadwood',x:84,y:-5,w:19,h:30}
+].map(Object.freeze));
+export function sceneArt(){
+ return '<div class="squire-oculus-art" aria-hidden="true">'+sceneLayers.map(l=>
+  '<img data-oculus-scenery="'+l.id+'" alt="" draggable="false" src="'+sceneAssets[l.id]+'" style="left:'+l.x+'%;top:'+l.y+'%;width:'+l.w+'%;height:'+l.h+'%">'
+ ).join('')+'</div>';
+}
+
 export const woodland=`<svg aria-hidden="true" focusable="false" viewBox="0 0 720 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
  <defs><linearGradient id="ovEarth" x2="0" y2="1"><stop stop-color="#65745a"/><stop offset="1" stop-color="#9b9870"/></linearGradient><pattern id="ovLitter" width="47" height="38" patternUnits="userSpaceOnUse"><path d="m4 10 8-3m20 17 6 4m-25 6 9-2" stroke="#524b33" opacity=".25" stroke-width="1.4"/><path d="m20 4 3 7m18 4-7 4" stroke="#d3c28c" opacity=".4" stroke-width="1.4"/></pattern></defs>
  <rect width="720" height="480" fill="url(#ovEarth)"/><path d="M-20 305Q170 232 326 296T740 250L740 410Q530 374 356 407T-20 460Z" fill="#b7a982" opacity=".52"/><path d="M0 85Q150 135 260 65T485 91 720 37L720 0H0Z" fill="#475a43" opacity=".8"/>
- <g stroke="#3b4231" stroke-width="3" fill="#78664b"><path d="M35 0 61 0 54 94 83 121 54 114 28 128 40 94Z"/><path d="M210 0 235 0 232 70 256 84 219 80 196 92 211 63Z"/><path d="M478 0 509 0 503 86 532 111 493 101 466 111 482 83Z"/><path d="M665 0 694 0 685 110 715 139 675 126 643 137 661 109Z"/></g>
+
  <g fill="#4a6041" opacity=".65"><path d="M0 136Q45 101 89 143T171 128L168 170Q78 153 0 193Z"/><path d="M535 145Q620 103 720 158L720 213Q625 175 541 194Z"/><path d="M0 459Q88 422 165 467L175 480H0Z"/><path d="M524 480Q630 432 720 459V480Z"/></g><rect width="720" height="480" fill="url(#ovLitter)"/>
  <g stroke="#64704b" stroke-width="2" fill="none" opacity=".7"><path d="m110 182 3-10 5 9m40 109 4-12 3 11m188-190 4-11 5 9m96 69 3-13 5 11m153 165 4-12 4 10m-290 63 5-14 3 11m-206 39 4-12 5 10m388-19 3-12 6 10"/></g>
  </svg>`;
