@@ -44,6 +44,8 @@ jobs:
         run: node tests/rc11-gameflow-browser.cjs
       - name: Save flush waits for pending writes
         run: node tests/save-flush.cjs
+      - name: Exploration map for admin_dev only
+        run: node tests/karte-erkundung-admin-browser.cjs
       - name: RC11 economy, death, multitab
         run: node tests/rc11-edgecases-browser.cjs
       - name: Mobile Chromium/WebKit incl. no-Web-Locks
