@@ -656,6 +656,10 @@ button.ibtn:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;bord
 .bt-plates .bt-plate{border-radius:10px}
 .gb-hint{margin:0;font-size:12px}
 @keyframes gpulse{0%,100%{opacity:.85}50%{opacity:1;filter:brightness(1.25)}}
+/* Performance 22.12.2026: decorative combat loops stop after a few cycles (they restart
+   with every redraw, i.e. every turn); a running loop cost 7-15 % CPU while idle. */
+.gt.mv::after{animation-iteration-count:3}
+.bt-tgt{animation-iteration-count:3}
 @media(prefers-reduced-motion:reduce){.gt.mv::after{animation:none}.bt-tok{transition:none}}
 /* Front figure that covers another one (see 08-oberflaeche.js). */
 .bt-tok.bt-cover,.vc-c2-sprite.vc-c2-scenery.bt-cover{opacity:.55}

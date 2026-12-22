@@ -6,7 +6,7 @@
 
 - Die zehn Bände der *Chronica Magorum* sind überwiegend offen auffindbar: Akademiebibliothek, Fachräume, Gilden und private Sammlungen.
 - Die zehn Bände des *Liber Prohibitus* sind dem geheimen Bibliotheksanker `ark-forbidden-library` am kanonischen Ort `ARK-054` (Verbotener Bücherturm im Arkanum) zugeordnet. Der Anker wird erst sichtbar, wenn `ARK-054` in der bestehenden Ortsentdeckung verzeichnet ist. Dies setzt weder einen neuen Spawn noch eine zusätzliche Quest oder Belohnung.
-- Die beiden Bände der *Chronica Obscura* sind seltene historische Quellen. Ein Fund darf auf einen Ort oder eine frühere Expedition verweisen; er legt weder deren Ausgang noch eine Nebenquest fest.
+- Die zehn Bände der *Chronica Obscura* sind seltene historische Quellen. Ein Fund darf auf einen Ort oder eine frühere Expedition verweisen; er legt weder deren Ausgang noch eine Nebenquest fest.
 - Die Spielleitung kann den genannten Ort durch eine passende Alternative ersetzen, ohne den Buchtext oder Fortschritt zu verändern.
 
 ## Chronica Magorum
@@ -51,6 +51,36 @@ Die bisherigen Einzelorte der zehn verbotenen Bände können als frühere Herkun
 |---|---|---|
 | I – Die Stadt unter der Stadt | Steinbezirk, zugemauerter Wartungsgang unter dem alten Kornspeicher | Der Fund kann aus einer Erkundung stammen oder als Abschrift in der Akademie auftauchen. Keine Pflicht, den Gang oder eine Quest zu bauen. |
 | II – Der Krieg der sieben Magier | Kronhügel, verschlossener Altbestand des Ratsarchivs | Eine Chronikabschrift liegt bei den Unterlagen zu den sieben Sitzen. Das „Mädchen aus einer anderen Zeit“ bleibt ein optionaler Aufhänger; keine automatische Quest oder kanonische Auflösung. |
+| III – Das Kloster der vergessenen Namen | Kirchenbezirk, Archiv der Geburten und Toten oder Klosterschule; Arkanum, Archive der Erinnerungen | Bericht einer Archivarin des Arkanums. Das Kloster selbst liegt außerhalb der Stadt und wird nicht als Ort angelegt. |
+| IV – Die Stunde, die niemals endete | Messingviertel, Gilde der Uhrmacher; Steinbezirk, Öffentliche Bibliothek | Reisebuch eines Uhrmachers; Erlhain bleibt ein Ort der Erzählung, kein Reiseziel. |
+| V – Die Pfeife im Nebel | Gosse, Nebelkinder-Treff oder Schreiberwerkstatt; Steinbezirk, Musikschule; Gildenring, Haus der Schreiber | Chronik aus dem Weiler Dornried; das Lied ist kein Zauber und keine Spielmechanik. |
+| VI – Das Königreich hinter dem Nebel | Gildenring, Haus der Kartografen oder Gasse der Buchhändler; Hafen, Kartenhaus der Kapitäne oder Seemannsgilde; Arkanum, Halle der lebenden Karten | Die zurückgekehrte Karte bleibt ein Rätsel; der Pass wird nicht als Reiseziel angelegt. |
+| VII – Die Kathedrale ohne Gott | Kirchenbezirk, Bibliothek der Glaubenslehren oder Kapelle der Verlorenen; Messingviertel, Schrottkathedrale | Die zwölf leeren Altäre widersprechen nicht den Zwölf Göttern des Spiels; die Deutung bleibt offen. |
+| VIII – Der Spiegel der ungelebten Leben | Arkanum, Bibliothek der ungelebten Geschichten, Halle der tausend Spiegel oder Halle Nachtspiegel | Der Spiegel ist kein Gegenstand des Spiels. |
+| IX – Der Stern unter der Erde | Arkanum, Sternwarte oder Messarchiv; Die Tiefe, Archiv der Alten oder Große Zisterne | Die Grube am Nordhang liegt außerhalb der Stadt. |
+| X – Die Chronik der ungeschriebenen Dinge | Arkanum, Öffentliche Archivstelle oder Nachtbibliothek; Gildenring, Verteiltes Informationsarchiv | Das namenlose Buch kündigt keine Ereignisse im Spiel an. |
+
+## Stadtteil-Bibliotheken, Schulen und Archive
+
+Einzelne Bände stehen zusätzlich in den Bibliotheken, Schulen und Archiven der Stadtteile. Sucht die Figur dort, bietet das Spiel höchstens drei davon an; bei der nächsten Suche kommen andere.
+
+| Ort | Bände |
+|---|---|
+| Steinbezirk, Öffentliche Bibliothek | Chronica Magorum II, VI, IX; Chronica Obscura IV |
+| Steinbezirk, Schulen der Kirche | Chronica Magorum I |
+| Steinbezirk, Musikschule | Chronica Obscura V |
+| Steinbezirk, Stadtarchiv | Chronica Magorum IX; Chronica Obscura I |
+| Kirchenbezirk, Bibliothek der Glaubenslehren | Chronica Magorum VIII; Chronica Obscura VII |
+| Kirchenbezirk, Klosterschule | Chronica Obscura III |
+| Kronhügel, Hofarchiv | Chronica Magorum III; Chronica Obscura II |
+| Kronhügel, Freie Kampfschule Viktors | Chronica Magorum II |
+| Gildenring, Gasse der Buchhändler | Chronica Magorum VII; Chronica Obscura VI |
+| Gildenring, Haus der Schreiber | Chronica Obscura V |
+| Hafen, Kartenhaus der Kapitäne und Seemannsgilde | Chronica Magorum IV; Chronica Obscura VI |
+| Messingviertel, Hextech-Werkstätten | Chronica Magorum V |
+| Die Tiefe, Archiv der Alten | Chronica Obscura I, IX |
+
+Ein Band an seinem eigenen Fundort kommt vor dem allgemeinen offenen Regal der Akademiebibliothek.
 
 ## Platzierung ohne feste Spawnpunkte
 
