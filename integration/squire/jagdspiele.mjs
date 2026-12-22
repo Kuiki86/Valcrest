@@ -9,7 +9,12 @@ export const GAMES=F({
  schuss:F({name:'Reaktionsschießen',intro:'Triff die Strohpuppen, sobald sie auftauchen. Kameraden mit blauem Schild triffst du nicht.',stages:F([
   F({name:'Ruhige Hand',count:16,show:1.5,gap:.95,friends:.15,need:11,text:'16 Figuren, mindestens 11 Puppen.'}),F({name:'Schnelle Augen',count:22,show:1.15,gap:.75,friends:.22,need:14,text:'22 Figuren, mindestens 14 Puppen.'}),F({name:'Hinterhalt',count:30,show:.9,gap:.6,friends:.28,need:17,text:'30 Figuren, mindestens 17 Puppen.'})])}),
  lauf:F({name:'Waldlauf',intro:'Wische nach links und rechts zum Ausweichen, nach oben zum Springen, nach unten zum Rutschen.',stages:F([
-  F({name:'Jägerpfad',seconds:32,v0:9,v1:12,gap:15,text:'Einzelne Hindernisse.'}),F({name:'Dichter Forst',seconds:40,v0:11,v1:15,gap:15,text:'Schneller, oft sind zwei Wege versperrt.'}),F({name:'Auf der Flucht',seconds:48,v0:13,v1:18.5,gap:15.5,text:'Sehr schnell, auch alle drei Wege auf einmal.'})])})
+  F({name:'Jägerpfad',seconds:32,v0:9,v1:12,gap:15,text:'Einzelne Hindernisse.'}),F({name:'Dichter Forst',seconds:40,v0:11,v1:15,gap:15,text:'Schneller, oft sind zwei Wege versperrt.'}),F({name:'Auf der Flucht',seconds:48,v0:13,v1:18.5,gap:15.5,text:'Sehr schnell, auch alle drei Wege auf einmal.'})])}),
+ // decision 104
+ faehrte:F({name:'Fährte lesen',intro:'Fahre mit dem Finger der Spur nach. Dein Licht reicht nicht weit, und andere Tiere kreuzen den Weg. Am Ende sagst du, wer hier ging.',stages:F([
+  F({name:'Weicher Boden',seconds:80,cross:1,options:3,text:'Drei Fährten, einzelne Kreuzungen.'}),F({name:'Wildwechsel',seconds:75,cross:2,options:4,text:'Mehrere Tiere kreuzen die Spur.'}),F({name:'Felsiger Grund',seconds:75,cross:3,options:4,gaps:true,twins:true,text:'Ähnliche Fährten und Stellen ohne Abdruck.'})])}),
+ korb:F({name:'Sammelkorb',intro:'Wische Essbares nach rechts in den Korb. Was giftig, verdorben oder unsicher ist, lässt du links liegen.',stages:F([
+  F({name:'Bekannte Pflanzen',count:12,show:4.5,need:9,text:'12 Funde, mindestens 9 richtig.'}),F({name:'Täuschende Doppelgänger',count:16,show:3.4,need:12,twins:true,text:'16 Funde, viele sehen giftigen ähnlich.'}),F({name:'Schneller Herbst',count:20,show:2.6,need:16,twins:true,spoiled:3,text:'20 Funde, manche sind verdorben.'})])})
 });
 export const FAILS=3; // friends hit, or stumbles, that end an examination
 // ---- fire: travel is the way of the hand since the last step, in widths of the field
@@ -40,6 +45,69 @@ export function shootAt(g,place){
  g.hits++;g.message='Treffer.';return 'hit';
 }
 export function shootingStep(g){if(g.status!=='active')return g.status;g.t+=STEP;if(g.t>=g.end){g.status=g.hits>=g.s.need?'passed':'failed';g.message=g.hits+' Puppen getroffen, '+g.s.need+' waren verlangt.'}return g.status}
+// ---- reading tracks: a finger follows one trail while others cross it
+export const TIERE=F({
+ hirsch:F({name:'Hirsch',print:'zwei spitze Klauen nebeneinander',sign:'Von einem jungen Stamm ist die Rinde geschält.'}),
+ wildschwein:F({name:'Wildschwein',print:'zwei Klauen und dahinter zwei kleine Abdrücke der Afterklauen',sign:'Der Waldboden ist aufgewühlt.'}),
+ hase:F({name:'Hase',print:'zwei lange Abdrücke vorn, zwei kleine hintereinander',sign:'Junge Triebe sind schräg abgebissen.'}),
+ fuchs:F({name:'Fuchs',print:'kleine Pfoten mit Krallen, wie an einer Schnur gereiht',sign:'Am Dornbusch hängen rötliche Haare.'}),
+ wolf:F({name:'Wolf',print:'große Pfoten mit kräftigen Krallen',sign:'Neben der Spur liegen Reste einer Beute.'}),
+ rabe:F({name:'Rabe',print:'drei Zehen nach vorn, eine nach hinten',sign:'Eine schwarze Feder liegt im Moos.'})});
+const TWIN={hirsch:'wildschwein',wildschwein:'hirsch',fuchs:'wolf',wolf:'fuchs',hase:'fuchs',rabe:'hase'},shuffle=(r,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function curve(k,n){const out=[];for(let i=0;i<n;i++){const u=i/(n-1)*(k.length-1),j=Math.min(k.length-2,Math.floor(u)),t=u-j,a=k[Math.max(0,j-1)],b=k[j],c=k[j+1],d=k[Math.min(k.length-1,j+2)];
+ const f=q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(3*b[q]-a[q]-3*c[q]+d[q])*t*t*t);out.push([Math.max(.06,Math.min(.94,f(0))),f(1)])}return out}
+export const TRAIL=100,NEAR=.075,FAR=.15;
+function trail(r,s,kind){
+ const k=[[.3+r()*.4,.95]];for(let i=1;i<=6;i++){let x;do x=.12+r()*.76;while(Math.abs(x-k[i-1][0])<.12||Math.abs(x-k[i-1][0])>.5);k.push([x,.95-i*.145])}
+ const path=curve(k,TRAIL),others=shuffle(r,Object.keys(TIERE).filter(t=>t!==kind)),cross=[];if(s.twins){others.splice(others.indexOf(TWIN[kind]),1);others.unshift(TWIN[kind])}
+ for(let i=0;i<s.cross;i++){const at=path[Math.round(TRAIL*(.2+.6*(i+.3+r()*.4)/s.cross))],q=r()<.5?-1:1,b=(r()-.5)*.24;cross.push({kind:others[i%others.length],path:curve([[at[0]-q*.6,at[1]+b],[at[0]-q*.25,at[1]+b*.6],at,[at[0]+q*.25,at[1]-b*.7],[at[0]+q*.6,at[1]-b]].map(([x,y])=>[x,y]),50)})}
+ const gap=s.gaps?[Math.round(TRAIL*(.3+r()*.1)),Math.round(TRAIL*(.62+r()*.1))].map(a=>[a,a+9]):[];
+ const pick=[kind,...others.slice(0,s.options-1)];return {kind,path,cross,gap,options:shuffle(r,pick)};
+}
+export function tracking(stage,seed){const r=rng(seed),s=GAMES.faehrte.stages[stage-1];return {game:'faehrte',stage,s,t:0,trails:shuffle(r,Object.keys(TIERE)).slice(0,3).map(k=>trail(r,s,k)),at:0,p:0,off:0,held:false,phase:'folgen',bad:0,out:[],status:'active',message:'Setze den Finger auf den hellen Punkt und folge der Spur.'}}
+const wrong=(g,text)=>{g.bad++;g.message=text;if(g.bad>=FAILS){g.status='failed';g.message=text+' Das war der dritte Fehler.'}};
+// finger: [x,y] in the field, or null while it is lifted
+export function trackStep(g,finger){
+ if(g.status!=='active')return g.status;g.t+=STEP;const T=g.trails[g.at];
+ if(!finger){g.held=false;g.off=0}else if(g.phase==='folgen'&&!g.held){
+  const d=i=>Math.hypot(T.path[i][0]-finger[0],T.path[i][1]-finger[1]);let best=1e9;
+  for(let i=g.p;i<=Math.min(TRAIL-1,g.p+8);i++){const q=d(i);best=Math.min(best,q);if(q<NEAR)g.p=i}for(let i=Math.max(0,g.p-14);i<g.p;i++)best=Math.min(best,d(i));
+  if(best>FAR){if(g.p===0){g.held=true;g.message='Beginne am hellen Punkt.'}else if((g.off+=STEP)>.3){g.off=0;g.held=true;const o=T.cross.find(c=>c.path.some(q=>Math.hypot(q[0]-finger[0],q[1]-finger[1])<.09));wrong(g,o?'Das ist die Fährte eines anderen Tieres.':'Du hast die Spur verloren.');if(g.status==='active')g.message+=' Setze am hellen Punkt neu an.'}}
+  else{g.off=0;if(g.p>4&&g.t%4<STEP)g.message='Gut. Achte auf die Form der Abdrücke.'}
+  if(g.p>=TRAIL-1){g.phase='raten';g.out=[];g.message=TIERE[T.kind].sign+' Wer ging hier?'}
+ }
+ if(g.status==='active'&&g.t>=g.s.seconds){g.status='failed';g.message='Die Dämmerung hat die Spuren verschluckt.'}
+ return g.status;
+}
+export function nameTrack(g,kind){
+ const T=g.trails[g.at];if(g.status!=='active'||g.phase!=='raten'||!T.options.includes(kind)||g.out.includes(kind))return null;
+ if(kind!==T.kind){g.out.push(kind);wrong(g,'Nein. '+TIERE[kind].name+': '+TIERE[kind].print+'.');return false}
+ const text='Richtig, '+TIERE[kind].name+': '+TIERE[kind].print+'.';g.at++;g.p=0;g.phase='folgen';g.held=true;g.message=text+' Weiter zur nächsten Fährte.';if(g.at>=g.trails.length){g.at=g.trails.length-1;g.status='passed';g.message=text+' Alle drei Fährten gelesen.'}return true;
+}
+// ---- the basket: every find is taken or left
+export const FUNDE=F({
+ heidelbeere:F({name:'Heidelbeere',good:true,hint:'bläulich bereifte Beeren mit kleiner Krone'}),tollkirsche:F({name:'Tollkirsche',good:false,hint:'glänzend schwarze Beeren in einem grünen Kelchstern, hochgiftig',twin:'heidelbeere'}),
+ steinpilz:F({name:'Steinpilz',good:true,hint:'brauner Hut, dicker heller Stiel ohne Ring'}),fliegenpilz:F({name:'Fliegenpilz',good:false,hint:'roter Hut mit weißen Flocken, giftig',twin:'steinpilz'}),
+ baerlauch:F({name:'Bärlauch',good:true,hint:'jedes Blatt hat einen eigenen Stiel, Blüten als Sternkugel'}),maigloeckchen:F({name:'Maiglöckchen',good:false,hint:'zwei Blätter an einem Stiel, hängende Glöckchen, giftig',twin:'baerlauch'}),
+ brennnessel:F({name:'Brennnessel',good:true,hint:'gezähnte Blätter mit Brennhaaren, gekocht ein gutes Gemüse'}),fingerhut:F({name:'Fingerhut',good:false,hint:'rosa Glocken an hoher Kerze, hochgiftig'}),
+ walderdbeere:F({name:'Walderdbeere',good:true,hint:'kleine rote Früchte unter dreiteiligen Blättern'}),sauerampfer:F({name:'Sauerampfer',good:true,hint:'schmale Blätter, rötlicher Blütenstand'}),haselnuss:F({name:'Haselnuss',good:true,hint:'braune Nüsse in grüner Hülle'})});
+export function basket(stage,seed){
+ const r=rng(seed),s=GAMES.korb.stages[stage-1],ids=Object.keys(FUNDE),bad=ids.filter(i=>!FUNDE[i].good),good=ids.filter(i=>FUNDE[i].good),n=Math.round(s.count*.45),pool=[];
+ while(pool.length<n)pool.push(...shuffle(r,s.twins?bad.filter(b=>FUNDE[b].twin):bad));pool.length=n;const mates=s.twins?['heidelbeere','steinpilz','baerlauch',...good]:good,g2=[];while(g2.length<s.count-n)g2.push(...shuffle(r,mates));g2.length=s.count-n;
+ const finds=shuffle(r,[...pool.map(id=>({id,spoiled:false,take:false})),...g2.map((id,i)=>({id,spoiled:i<(s.spoiled??0),take:i>=(s.spoiled??0)}))]);
+ return {game:'korb',stage,s,t:0,card:0,at:0,finds,right:0,bad:0,status:'active',message:'Rechts in den Korb, links liegen lassen.'};
+}
+export function sortFind(g,take){
+ if(g.status!=='active')return null;const f=g.finds[g.card],d=FUNDE[f.id];let res;
+ if(take===null){res='late';g.message='Zu langsam. '+d.name+': '+d.hint+'.'}
+ else if(take===f.take){res='right';g.right++;g.message=f.spoiled?'Richtig, das ist verdorben.':'Richtig: '+d.name+'.'}
+ else if(take){res=d.good?'spoiled':'poison';g.bad++;g.message=(d.good?'Verdorben! ':'Giftig! ')+d.name+(d.good?'.':': '+d.hint+'.')}
+ else{res='left';g.message='Das war essbar. '+d.name+': '+d.hint+'.'}
+ g.card++;g.at=g.t;if(g.bad>=FAILS){g.status='failed';g.message='Drei gefährliche Funde im Korb. '+g.message}
+ else if(g.card>=g.finds.length){g.status=g.right>=g.s.need?'passed':'failed';g.message=g.right+' von '+g.finds.length+' richtig, '+g.s.need+' waren verlangt.'}
+ return res;
+}
+export function basketStep(g){if(g.status!=='active')return g.status;g.t+=STEP;if(g.t-g.at>=g.s.show)sortFind(g,null);return g.status}
 // ---- forest run: lanes -1, 0, 1; block kinds: tief (jump), hoch (slide), dicht (change lane)
 export const JUMP=.62,SLIDE=.6;
 export function forest(stage,seed){
