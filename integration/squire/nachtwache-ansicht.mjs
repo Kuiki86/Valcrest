@@ -1,6 +1,6 @@
 // View of the night vigil (decision 105). One finger turns the light; letting go gathers strength.
 import {STEP,STAGES,ALTAR,REACH,SPREAD,CANDLES,BURN,vigil,vigilStep,decide} from './nachtwache.mjs';
-const PICS=['altar','pillar','chandelier'],CSS=`.wac{display:flex;flex-direction:column;gap:8px}.wac p{margin:0}.wac canvas{display:block;width:100%;height:min(54dvh,540px);border:1px solid #8d7a4a;border-radius:8px;background:#0b0d16;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+const PICS={altar:'assets/combat2/objects/altar.webp',kapelle:'assets/nachtwache/kapelle.webp'},CSS=`.wac{display:flex;flex-direction:column;gap:8px}.wac p{margin:0}.wac canvas{display:block;width:100%;height:min(54dvh,540px);border:1px solid #8d7a4a;border-radius:8px;background:#0b0d16;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .wac-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.wac-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wac-frage{display:grid;gap:8px}.wac-frage button{min-height:56px;text-align:left;white-space:normal}.wac-frage span{display:block}`;
 export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein Meister'}){
  const d=root.ownerDocument,win=d.defaultView,pics={};let over=false,run=0,frame=0;
@@ -16,12 +16,12 @@ export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein M
  }
  async function start(n,mode){
   const w=fresh(),mine=run;w.dataset.wacState='loading';w.append(el('p',null,'Einen Augenblick …'));
-  try{await Promise.all(PICS.map(async id=>{if(pics[id])return;const i=new Image();i.src=new URL('assets/combat2/objects/'+id+'.webp',base).href;await i.decode();pics[id]=i}))}catch(_){if(!over&&mine===run)menu('Die Bilder konnten nicht geladen werden.');return}
+  try{await Promise.all(Object.entries(PICS).map(async([id,file])=>{if(pics[id])return;const i=new Image();i.src=new URL(file,base).href;await i.decode();pics[id]=i}))}catch(_){if(!over&&mine===run)menu('Die Bilder konnten nicht geladen werden.');return}
   if(!over&&mine===run)play(n,mode);
  }
  function play(n,mode){
   const w=fresh(),mine=run,s=STAGES[n-1],g=vigil(n,seed()),cv=el('canvas'),c=cv.getContext('2d'),bar=el('div','wac-bar'),right=el('span'),say=el('p',null,g.message),ask=el('div','wac-frage'),row=el('div','wac-row'),end=el('div','wac-row'),calm=win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  let W=0,H=0,last=null,acc=0,told=false,wait=.8,finger=null,ash=[],asked=-1,clock=0,key=0;w.dataset.wacState='active';say.setAttribute('role','status');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Nachtwache. Ziehe das Licht gegen die Schatten, meide die Seelen.');
+  let W=0,H=0,last=null,acc=0,told=false,wait=.8,finger=null,ash=[],asked=-1,clock=0,key=0,night=null,shine=null,dawn=0;w.dataset.wacState='active';say.setAttribute('role','status');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Nachtwache. Ziehe das Licht gegen die Schatten, meide die Seelen.');
   bar.append(el('b',null,(mode==='exam'?'Prüfung ':'Übung ')+['I','II','III'][n-1]+': '+s.name),right);ask.hidden=true;w.append(bar,cv,say,ask,row,end);
   const at=e=>{const b=cv.getBoundingClientRect();return W?[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]:null};
   cv.addEventListener('pointerdown',e=>{finger=at(e);cv.setPointerCapture?.(e.pointerId)});cv.addEventListener('pointermove',e=>{if(finger)finger=at(e)});for(const t of ['pointerup','pointercancel'])cv.addEventListener(t,()=>{finger=null});
@@ -44,16 +44,17 @@ export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein M
    if(o.lit>0&&o.fade==null){c.strokeStyle=o.kind==='seele'?'#ff7a5a':'#ffd76a';c.lineWidth=2.4;c.beginPath();c.arc(0,-r*.1,r*2.5,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,o.lit/(o.kind==='seele'?BURN:o.hp)));c.stroke()}
    c.restore()};
   const draw=dt=>{
-   const u=Math.min(W,H),ax=ALTAR[0]*W,ay=ALTAR[1]*H,b=c.createLinearGradient(0,0,0,H);b.addColorStop(0,'#0c1022');b.addColorStop(.62,'#1b1a26');b.addColorStop(1,'#2c241f');c.fillStyle=b;c.fillRect(0,0,W,H);
-   // chapel: three tall windows, flag stones, pillars
-   for(const x of [.2,.5,.8]){const ww=W*.1,wh=H*.34,X=x*W-ww/2,Y=H*.05,m=c.createLinearGradient(0,Y,0,Y+wh);m.addColorStop(0,'#5d7bb5');m.addColorStop(1,'#26345c');c.fillStyle=m;c.beginPath();c.moveTo(X,Y+wh);c.lineTo(X,Y+ww*.6);c.quadraticCurveTo(X,Y,X+ww/2,Y-ww*.25);c.quadraticCurveTo(X+ww,Y,X+ww,Y+ww*.6);c.lineTo(X+ww,Y+wh);c.fill();c.strokeStyle='#0a0c16';c.lineWidth=3;c.stroke();c.beginPath();c.moveTo(X+ww/2,Y-ww*.2);c.lineTo(X+ww/2,Y+wh);c.moveTo(X,Y+wh*.45);c.lineTo(X+ww,Y+wh*.45);c.stroke();
-    c.fillStyle='rgba(120,150,215,.05)';c.beginPath();c.moveTo(X,Y+wh);c.lineTo(X+ww,Y+wh);c.lineTo(X+ww*1.9,H);c.lineTo(X-ww*.9,H);c.fill()}
-   c.strokeStyle='#ffffff10';c.lineWidth=1;for(let i=0;i<7;i++){const y=H*(.5+i*i*.0115+.03*i);c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}for(let i=-6;i<=6;i++){c.beginPath();c.moveTo(W/2+i*W*.06,H*.5);c.lineTo(W/2+i*W*.17,H);c.stroke()}
-   const pw=u*.34;for(const x of [.03,.97])c.drawImage(pics.pillar,x*W-pw/2,H*.64-pw,pw,pw*1.05);
-   // the light
-   const lamp=[ax,ay-u*.06],on=g.aim&&!g.dim&&g.phase==='wache'&&g.status==='active';
-   const glow=c.createRadialGradient(ax,ay,0,ax,ay,u*(.2+.03*g.candles));glow.addColorStop(0,'rgba(255,190,90,.5)');glow.addColorStop(1,'rgba(255,150,60,0)');c.fillStyle=glow;c.fillRect(0,0,W,H);
-   if(on){const a=Math.atan2(g.aim[1]-ALTAR[1],g.aim[0]-ALTAR[0]),w2=SPREAD+g.wide,P=q=>[(ALTAR[0]+Math.cos(q)*REACH)*W,(ALTAR[1]+Math.sin(q)*REACH)*H],R=Math.hypot(REACH*W*Math.cos(a),REACH*H*Math.sin(a)),l=c.createRadialGradient(...lamp,0,...lamp,Math.max(1,R));l.addColorStop(0,'rgba(255,226,150,.85)');l.addColorStop(.5,'rgba(255,205,110,.34)');l.addColorStop(1,'rgba(255,190,90,.04)');c.fillStyle=l;c.beginPath();c.moveTo(...lamp);for(let i=0;i<=12;i++)c.lineTo(...P(a-w2+i*w2/6));c.fill()}
+   // One bright chapel: night lies over it, and light uncovers it where the lantern shines.
+   const u=Math.min(W,H),ax=ALTAR[0]*W,ay=ALTAR[1]*H,K=pics.kapelle,z=Math.max(W/K.width,H/K.height),kx=(W-K.width*z)/2,ky=(H-K.height*z)*.4,hall=q=>q.drawImage(K,kx,ky,K.width*z,K.height*z);
+   if(!night||night.width!==Math.round(W)||night.height!==Math.round(H)){night=d.createElement('canvas');shine=d.createElement('canvas');night.width=shine.width=Math.round(W);night.height=shine.height=Math.round(H);const q=night.getContext('2d');hall(q);q.globalCompositeOperation='multiply';q.fillStyle='#232c55';q.fillRect(0,0,W,H);q.globalCompositeOperation='source-over';q.fillStyle='rgba(6,8,20,.28)';q.fillRect(0,0,W,H)}
+   c.drawImage(night,0,0,W,H);
+   const lamp=[ax,ay-u*.06],on=g.aim&&!g.dim&&g.phase==='wache'&&g.status==='active',q=shine.getContext('2d');dawn=g.status==='passed'?Math.min(1,dawn+dt*(calm?9:.7)):0;
+   q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);
+   const glow=q.createRadialGradient(ax,ay,0,ax,ay,u*(.16+.05*g.candles));glow.addColorStop(0,'rgba(0,0,0,.9)');glow.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=glow;q.fillRect(0,0,W,H);
+   if(on){const a=Math.atan2(g.aim[1]-ALTAR[1],g.aim[0]-ALTAR[0]),w2=SPREAD+g.wide,P=q=>[(ALTAR[0]+Math.cos(q)*REACH)*W,(ALTAR[1]+Math.sin(q)*REACH)*H],R=Math.max(1,Math.hypot(REACH*W*Math.cos(a),REACH*H*Math.sin(a)));
+    for(const [k,o] of [[1,.5],[.86,.35],[.7,.35]]){const l=q.createRadialGradient(...lamp,0,...lamp,R);l.addColorStop(0,'rgba(0,0,0,'+o+')');l.addColorStop(.65,'rgba(0,0,0,'+o*.8+')');l.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=l;q.beginPath();q.moveTo(...lamp);for(let i=0;i<=12;i++)q.lineTo(...P(a-w2*k+i*w2*k/6));q.fill()}}
+   if(dawn){q.fillStyle='rgba(0,0,0,'+dawn+')';q.fillRect(0,0,W,H)}
+   q.globalCompositeOperation='source-in';hall(q);c.drawImage(shine,0,0,W,H);
    const aw=u*.36;c.drawImage(pics.altar,ax-aw/2,ay-aw*.62,aw,aw);
    for(let i=0;i<Math.max(g.candles,CANDLES);i++){const k=Math.max(g.candles,CANDLES),x=ax+(i-(k-1)/2)*u*.062,y=ay-u*.045,lit=i<g.candles;c.fillStyle=lit?'#f3e6c6':'#6b6356';c.fillRect(x-u*.008,y-u*.045,u*.016,u*.045);if(lit){const f=calm?0:Math.sin(clock*9+i*2)*u*.003;c.fillStyle='#ffb347';c.beginPath();c.ellipse(x+f*.5,y-u*.06,u*.008,u*.018+f,0,0,7);c.fill();c.fillStyle='#fff3c4';c.beginPath();c.ellipse(x,y-u*.056,u*.004,u*.009,0,0,7);c.fill()}}
    for(const o of g.fading??[]){if(!ash.some(q=>q.id===o.id))ash.push({...o,fade:1})}for(const o of ash){o.fade-=dt*2.2;o.y-=dt*.05;wisp(o,o.x*W,o.y*H,u*(o.gone==='driven'?1+(1-o.fade)*.6:1))}ash=ash.filter(o=>o.fade>0);if(g.fading)g.fading=[];
@@ -61,7 +62,7 @@ export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein M
    // strength of the light
    const gx=W*.12,gw=W*.76,gy=H-15;c.fillStyle='#000a';c.fillRect(gx-2,gy-2,gw+4,12);c.fillStyle=g.dim?'#a14a34':'#ffcf6a';c.fillRect(gx,gy,gw*g.light/Math.max(100,g.max),8);if(g.max!==100){c.fillStyle='#fff';c.fillRect(gx+gw*Math.min(1,g.max/Math.max(100,g.max)),gy-3,2,14)}
    if(g.phase==='frage'){c.fillStyle='rgba(6,8,16,.55)';c.fillRect(0,0,W,H)}
-   if(g.status==='passed'){const m=c.createLinearGradient(0,0,0,H);m.addColorStop(0,'rgba(255,196,130,.6)');m.addColorStop(1,'rgba(255,170,90,.05)');c.fillStyle=m;c.fillRect(0,0,W,H)}
+   if(dawn){const m=c.createRadialGradient(W/2,H*.3,0,W/2,H*.3,u*.9);m.addColorStop(0,'rgba(255,226,150,'+.35*dawn+')');m.addColorStop(1,'rgba(255,200,110,0)');c.fillStyle=m;c.fillRect(0,0,W,H)}
   };
   const loop=t=>{
    if(over||mine!==run||!root.isConnected||!cv.isConnected)return;if(last===null)last=t;const dt=Math.min(.25,(t-last)/1000);last=t;if(d.hidden){frame=win.requestAnimationFrame(loop);return}

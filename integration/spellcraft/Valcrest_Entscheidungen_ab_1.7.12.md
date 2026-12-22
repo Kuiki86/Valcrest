@@ -1438,6 +1438,7 @@ Tests: `jagdspiele.test.mjs`, `squire-hunt-browser.cjs`.
 ## 105 · Nachtwache (22.12.2026, Autor: Vorschlag bestätigt mit „Ja top so“)
 
 - Prüfung im kirchlichen Teil des Liber Disciplinae. Der Knappe hält am Altar das Licht: mit dem Finger lenken, loslassen sammelt neue Kraft. Schatten löschen Kerzen, Seelen dürfen nicht verbrannt werden und stärken das Licht, wenn sie ankommen.
+- Der Raum ist eine selbst gemalte Kapelle (`tools/wimmelbild/kapelle.py`): nachts dunkel, das Licht deckt das Gold auf, am Morgen erstrahlt sie ganz.
 - Stufe II bringt huschende Schatten, Stufe III Masken: Schatten mit dem Gesicht einer Seele, die sich erst im Licht verraten.
 - Zwischen den Wellen steht je eine von fünf Gewissensfragen. Jede Antwort nennt ihren Preis, keine gilt als richtig oder falsch.
 - Die Antworten einer bestandenen Prüfung werden vermerkt, damit die spätere Eid- und Krisenregel für Paladine darauf aufbauen kann. Bis dahin wirken sie nur innerhalb der Wache.
