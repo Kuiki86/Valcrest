@@ -1364,3 +1364,15 @@ Tests: `magic-circle.contract.mjs`.
 Selbst festgelegt (bitte prüfen): Zeiten, Fehlgriffe, EP, Ehre und der Bonus. Eine Prüfung kostet keine Spielzeit und kann beliebig oft wiederholt werden.
 
 Tests: `oculus-venatoris.test.mjs`, `squire-oculus-browser.cjs` (Chromium am Desktop und Handy, WebKit am iPad).
+
+## 99 · Meisterschuss: die Bogenprüfung (22.12.2026, Autor: „eine Angry-Birds-mäßige Prüfung“, Belohnung „Beides“, „nur Lehren über die Meister“)
+
+- Das Arcane Nexus ist der Weg des Magiers. Jäger, Krieger und Paladine lernen bei ihren Meistern und haben eigene Prüfungen ohne Runentafeln. Den Meisterschuss und das Suchbild stellt Kira Falkenaug, die Meisterschützin der Lanze.
+- Neun Aufgaben in drei Stufen mit eigener Physik: Flugbahn, kippende Stapel, Seile, Pulverfässer, rollende Fässer, Wind. Vier Pfeilarten: Pfeil, schwerer Pfeil, Brandpfeil, Dreifachpfeil.
+- Gezielt wird durch Ziehen am Bogen, mit zwei Reglern oder mit den Pfeiltasten. Eine Prüfung besteht aus den drei Aufgaben einer Stufe; ein Fehlversuch ist erlaubt.
+- Belohnung nur beim ersten Bestehen: 30, 60 und 100 EP, 10, 15 und 20 Punkte Meisterschaft mit Bogen und Armbrust, je 2 Ehre.
+- Freigeschaltete Techniken, zusätzlich zu den bestehenden Rängen: Stufe II „Doppelschuss auf zwei Ziele“ (zwei Gegner, je −2 Treffer, nicht in zwei Zügen hintereinander), Stufe III „Pfeilregen“ (statt Angriff, einmal pro Kampf, 1W6 auf bis zu vier Gegner).
+
+Selbst festgelegt (bitte prüfen): EP, Meisterschaft, Ehre und die Werte der beiden Techniken. Vorhandene Techniken und der Doppelschuss des Waldläufers bleiben unverändert.
+
+Tests: `bogenpruefung.test.mjs` (jede Aufgabe steht von selbst und ist lösbar), `bogentechnik.test.cjs`, `squire-bow-browser.cjs`.
