@@ -1,0 +1,312 @@
+{
+  "courseId": "liber-disciplinae",
+  "reviewNote": "Redaktionell am Original abgeglichene eigenständige Kurzparaphrasen der verlinkten Abschnitte; kein externes Fachgutachten. Nur die Belege sind für Rückfragen freigegeben, nicht die Entwurfslehrtexte oder Spielprüfungen. Historische Philosophie ist eine benannte Position, keine verbindliche Valcrest-Glaubenslehre.",
+  "lessons": [
+    {
+      "id": "WILD-L04",
+      "title": "Die Quelle des Lebens",
+      "status": "approved",
+      "relatedIds": [
+        "WILD-L05"
+      ]
+    },
+    {
+      "id": "WILD-L05",
+      "title": "Das reine Wasser",
+      "status": "approved",
+      "relatedIds": [
+        "WILD-L04"
+      ]
+    },
+    {
+      "id": "WILD-L08",
+      "title": "Schutz vor den Elementen",
+      "status": "approved",
+      "relatedIds": []
+    },
+    {
+      "id": "WILD-L01",
+      "title": "Die Sprache der Spuren",
+      "status": "approved",
+      "relatedIds": []
+    },
+    {
+      "id": "WILD-L02",
+      "title": "Das Revier des Tieres",
+      "status": "approved",
+      "relatedIds": []
+    },
+    {
+      "id": "WILD-L09",
+      "title": "Die Zeichen des Himmels",
+      "status": "approved",
+      "relatedIds": []
+    },
+    {
+      "id": "CH-theology-1",
+      "title": "Licht und Glaube",
+      "status": "approved",
+      "relatedIds": []
+    },
+    {
+      "id": "CH-philosophy-2",
+      "title": "Mut und Besonnenheit",
+      "status": "approved",
+      "relatedIds": []
+    },
+    {
+      "id": "PH-justice-1",
+      "title": "Das Urteil ohne Namen",
+      "status": "approved",
+      "relatedIds": []
+    },
+    {
+      "id": "PH-courage-1",
+      "title": "Zwischen Flucht und Tollkühnheit",
+      "status": "approved",
+      "relatedIds": []
+    },
+    {
+      "id": "PH-steadfastness-1",
+      "title": "Was in deiner Hand liegt",
+      "status": "approved",
+      "relatedIds": []
+    },
+    {
+      "id": "PH-wisdom-1",
+      "title": "Wissen und Handeln",
+      "status": "approved",
+      "relatedIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "CDC-WATER",
+      "title": "CDC – About Water Treatment Options When Hiking, Camping, or Traveling",
+      "url": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html",
+      "locator": "Exposure; Clear water can be unsafe; Treat your water; Do not drink water contaminated with harmful chemicals; Filter",
+      "revision": "Reviewed 2026-11-10",
+      "reviewedOn": "2026-12-17",
+      "domain": "real",
+      "status": "approved"
+    },
+    {
+      "id": "NPS-CAMP",
+      "title": "National Park Service – Finding and Setting Up a Campsite",
+      "url": "https://www.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
+      "locator": "Which Campsite is the Best?; How to Lay Out a Campsite; Set Up A Tent",
+      "revision": "Updated 2020-12-02",
+      "reviewedOn": "2026-12-17",
+      "domain": "real",
+      "status": "approved"
+    },
+    {
+      "id": "ICWDM-TRACKS",
+      "title": "Internet Center for Wildlife Damage Management – Tracks",
+      "url": "https://icwdm.org/identification/tracks/",
+      "locator": "Identifying Animal Tracks; Tracking Principles 1–8",
+      "revision": "Seitenstand 18.12.2026",
+      "reviewedOn": "2026-12-18",
+      "domain": "real",
+      "status": "approved"
+    },
+    {
+      "id": "NPS-WATCH",
+      "title": "National Park Service – Wildlife Watching",
+      "url": "https://www.nps.gov/articles/000/wildlifewatching.htm",
+      "locator": "Tips to Watch Wildlife: Keep Your Distance; Respect Wildlife",
+      "revision": "Updated 2025-04-10",
+      "reviewedOn": "2026-12-18",
+      "domain": "real",
+      "status": "approved"
+    },
+    {
+      "id": "NWS-FORECAST",
+      "title": "National Weather Service – Forecast Process",
+      "url": "https://www.weather.gov/about/forecast-process",
+      "locator": "Absätze zu Beobachtung, Modellen und Unsicherheit",
+      "revision": "Seitenstand 18.12.2026",
+      "reviewedOn": "2026-12-18",
+      "domain": "real",
+      "status": "approved"
+    },
+    {
+      "id": "NASA-VISIBLE",
+      "title": "NASA Science – Visible Light",
+      "url": "https://science.nasa.gov/ems/09_visiblelight/",
+      "locator": "What is the visible light spectrum?; Wavelengths of visible light",
+      "revision": "Seitenstand 18.12.2026",
+      "reviewedOn": "2026-12-18",
+      "domain": "real",
+      "status": "approved"
+    },
+    {
+      "id": "SEP-RAWLS",
+      "title": "Stanford Encyclopedia of Philosophy – Original Position",
+      "url": "https://plato.stanford.edu/entries/original-position/",
+      "locator": "§ 3 The Veil of Ignorance",
+      "revision": "Seitenstand 18.12.2026",
+      "reviewedOn": "2026-12-18",
+      "domain": "real",
+      "status": "approved"
+    },
+    {
+      "id": "ARISTOTLE-III",
+      "title": "Aristoteles – Nikomachische Ethik, Buch III",
+      "url": "https://classics.mit.edu/Aristotle/nicomachaen.3.iii.html",
+      "locator": "Buch III, Abschnitte 6–7; Internet Classics Archive",
+      "revision": "Englische Übersetzung W. D. Ross",
+      "reviewedOn": "2026-12-18",
+      "domain": "historical",
+      "status": "approved"
+    },
+    {
+      "id": "EPICTETUS-1",
+      "title": "Epiktet – Enchiridion",
+      "url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "locator": "Abschnitt 1; Internet Classics Archive",
+      "revision": "Englische Übersetzung Elizabeth Carter",
+      "reviewedOn": "2026-12-18",
+      "domain": "historical",
+      "status": "approved"
+    },
+    {
+      "id": "SEP-ARISTOTLE-VI",
+      "title": "Stanford Encyclopedia of Philosophy – Aristotle’s Ethics",
+      "url": "https://plato.stanford.edu/entries/aristotle-ethics/",
+      "locator": "§ 6 Intellectual Virtues",
+      "revision": "Seitenstand 18.12.2026",
+      "reviewedOn": "2026-12-18",
+      "domain": "real",
+      "status": "approved"
+    }
+  ],
+  "passages": [
+    {
+      "id": "WATER-CLEAR",
+      "lessonId": "WILD-L04",
+      "sourceId": "CDC-WATER",
+      "domain": "real",
+      "status": "approved",
+      "section": "Exposure; Clear water can be unsafe",
+      "text": "Klares Wasser ist nicht automatisch Trinkwasser. Krankheitserreger wie Bakterien, Viren und Parasiten können aus menschlichen oder tierischen Ausscheidungen in Flüsse, Bäche oder Seen gelangen, auch wenn sie durchsichtig erscheinen. Unbehandeltes Wasser unbekannter Qualität nicht trinken."
+    },
+    {
+      "id": "WATER-METHOD",
+      "lessonId": "WILD-L05",
+      "sourceId": "CDC-WATER",
+      "domain": "real",
+      "status": "approved",
+      "section": "Treat your water; Filter",
+      "text": "Abkochen ist eine zuverlässige Methode gegen Krankheitserreger. Als weitere Möglichkeit nennt die CDC Filtration mit anschließender Desinfektion. Ein tragbarer Filter entfernt nicht automatisch Viren und sämtliche Bakterien; der konkrete Wirkbereich und die Herstellerhinweise sind entscheidend."
+    },
+    {
+      "id": "WATER-CHEMICAL",
+      "lessonId": "WILD-L05",
+      "sourceId": "CDC-WATER",
+      "domain": "real",
+      "status": "approved",
+      "section": "Do not drink water contaminated with harmful chemicals",
+      "text": "Abkochen und Desinfizieren machen Wasser mit schädlichen Chemikalien, Toxinen oder radioaktiven Stoffen nicht zuverlässig trinkbar. Bei solchem Verdacht eine andere sichere Quelle verwenden. Keine pauschale Trinkfreigabe aus der Klarheit des Wassers ableiten."
+    },
+    {
+      "id": "CAMP-HAZARDS",
+      "lessonId": "WILD-L08",
+      "sourceId": "NPS-CAMP",
+      "domain": "real",
+      "status": "approved",
+      "section": "Which Campsite is the Best?; How to Lay Out a Campsite",
+      "text": "Vor dem Lagern Gelände und Umgebung prüfen: Sturzfluten, Gewitter, Wind, absturzgefährdete Kanten und tote Bäume oder Äste können gefährlich werden. Ein Platz unter abgestorbenen Ästen oder in einer überflutungsgefährdeten Rinne ist ungeeignet. Örtliche Regeln zu erlaubten Lagerplätzen und Feuer beachten."
+    },
+    {
+      "id": "CAMP-SITE",
+      "lessonId": "WILD-L08",
+      "sourceId": "NPS-CAMP",
+      "domain": "real",
+      "status": "approved",
+      "section": "How to Lay Out a Campsite; Set Up A Tent",
+      "text": "Ein möglichst ebener, nicht tiefliegender Platz und ausreichender Abstand zu Feuer- und Kochstellen vermindern Risiken. Senken können bei Regen nass werden. Das Gelände nach Möglichkeit bei Tageslicht prüfen. Ein gewählter Lagerplatz garantiert keine Sicherheit bei Unwetter."
+    },
+    {
+      "id": "TRACK-MORPHOLOGY",
+      "lessonId": "WILD-L01",
+      "sourceId": "ICWDM-TRACKS",
+      "domain": "real",
+      "status": "approved",
+      "section": "Tracking Principles 1–3",
+      "text": "Ein einzelner Trittabdruck ist häufig unvollständig oder verwischt. Form, Maße, sichtbare Zehen und der Untergrund liefern unterschiedliche Indizien. Harter Boden kann etwa einzelne Merkmale gar nicht abbilden. Mehrere Abdrücke und ihr Abstand zueinander erweitern die Beobachtungsbasis; oft lassen sich nur mögliche Tiergruppen eingrenzen."
+    },
+    {
+      "id": "WATCH-BEHAVIOR",
+      "lessonId": "WILD-L02",
+      "sourceId": "NPS-WATCH",
+      "domain": "real",
+      "status": "approved",
+      "section": "Keep Your Distance; Respect Wildlife",
+      "text": "Bei der Beobachtung freilebender Tiere kann die Anwesenheit des Menschen das Verhalten beeinflussen. Der US-Nationalparkdienst empfiehlt Abstand gemäß den örtlichen Regeln, etwa Beobachtung mit Fernglas, und mehr Abstand, sobald ein Tier auf die beobachtende Person reagiert. Eine solche Reaktion allein belegt weder Hunger noch eine bestimmte Absicht des Tieres. Tiere nicht füttern oder stören."
+    },
+    {
+      "id": "FORECAST-UNCERTAINTY",
+      "lessonId": "WILD-L09",
+      "sourceId": "NWS-FORECAST",
+      "domain": "real",
+      "status": "approved",
+      "section": "Beobachtung, Modelle, Unsicherheit",
+      "text": "Eine Wetterprognose beginnt mit Messungen und Beobachtungen. Meteorologen nutzen beispielsweise Bodenmessstationen, Radar und Satelliten und vergleichen daraus abgeleitete Modelle. Modelle können voneinander abweichen; mit zunehmendem Prognosezeitraum nimmt die Unsicherheit zu. Ein einzelnes Wolkenbild ist daher keine zuverlässige Garantie für den weiteren Wetterverlauf."
+    },
+    {
+      "id": "VISIBLE-SPECTRUM",
+      "lessonId": "CH-theology-1",
+      "sourceId": "NASA-VISIBLE",
+      "domain": "real",
+      "status": "approved",
+      "section": "Visible light spectrum; Wavelengths",
+      "text": "Sichtbares Licht ist der vom menschlichen Auge erfassbare Teil des elektromagnetischen Spektrums. Ein Prisma zerlegt verschiedenfarbiges Licht aufgrund unterschiedlicher Wellenlängen. Diese physikalische Beschreibung beantwortet die Frage, was beobachtet wird; eine theologische Deutung wird in der NASA-Quelle nicht vorgenommen. Aussagen über göttliches oder magisches Wirken in Valcrest bedürfen gesonderter Spielquellen."
+    },
+    {
+      "id": "COURAGE-CHURCH",
+      "lessonId": "CH-philosophy-2",
+      "sourceId": "ARISTOTLE-III",
+      "domain": "historical",
+      "status": "approved",
+      "section": "Buch III, Abschnitte 6–7",
+      "text": "Aristoteles unterscheidet Tapferkeit von bloßer Furchtlosigkeit. In seiner Tugendlehre kommt es darauf an, auf eine Gefahr mit einer der Situation entsprechenden Furcht und Zuversicht sowie aus einem angemessenen Beweggrund zu reagieren. Übermäßige Selbstsicherheit kann Tollkühnheit sein. Das ist eine historische philosophische Position, keine Regel für die Freischaltung von Paladin-Fähigkeiten."
+    },
+    {
+      "id": "RAWLS-IMPARTIAL",
+      "lessonId": "PH-justice-1",
+      "sourceId": "SEP-RAWLS",
+      "domain": "real",
+      "status": "approved",
+      "section": "§ 3 The Veil of Ignorance",
+      "text": "Rawls entwirft eine hypothetische Ausgangssituation, in der freie und gleiche Personen gesellschaftliche Grundregeln vereinbaren. Sie kennen dabei etwa ihre spätere soziale Stellung oder persönlichen Vorteile nicht. Allgemeines Wissen bleibt verfügbar. Die Einschränkung soll verhindern, dass die Regeln auf die eigene günstige Position zugeschnitten werden. Das Gedankenexperiment ist ein Ansatz zur Begründung von Gerechtigkeit, kein Beweis, dass jede Verteilung dasselbe Ergebnis haben muss."
+    },
+    {
+      "id": "COURAGE-ETHICS",
+      "lessonId": "PH-courage-1",
+      "sourceId": "ARISTOTLE-III",
+      "domain": "historical",
+      "status": "approved",
+      "section": "Buch III, Abschnitte 6–7",
+      "text": "In Aristoteles’ Darstellung stehen Feigheit und unbesonnene Kühnheit der Tapferkeit gegenüber. Der angemessene Umgang mit einer Gefahr hängt dabei von Gegenstand, Anlass und Motivation ab. Die Lehre empfiehlt nicht, jede Gefahr anzunehmen; sie beschreibt die Beurteilung einer Situation als Teil der Tugend. Es handelt sich um Aristoteles’ ethische Auffassung, nicht um eine universelle Kampfregel."
+    },
+    {
+      "id": "CONTROL-CHOICE",
+      "lessonId": "PH-steadfastness-1",
+      "sourceId": "EPICTETUS-1",
+      "domain": "historical",
+      "status": "approved",
+      "section": "Abschnitt 1",
+      "text": "Epiktet setzt bei der Trennung zwischen eigenen Urteilen, Entscheidungen und Handlungen einerseits und äußeren Umständen andererseits an. Ansehen und äußere Ereignisse gehören nicht vollständig zur eigenen Verfügung. Die stoische Übung richtet Aufmerksamkeit auf die eigene Reaktion statt auf die Erwartung, jedes Ereignis beherrschen zu können. Dieses philosophische Modell ist weder eine Behauptung, man könne jedes Gefühl steuern, noch eine Verneinung realer Leiden."
+    },
+    {
+      "id": "PRACTICAL-WISDOM",
+      "lessonId": "PH-wisdom-1",
+      "sourceId": "SEP-ARISTOTLE-VI",
+      "domain": "real",
+      "status": "approved",
+      "section": "§ 6 Intellectual Virtues",
+      "text": "In Aristoteles’ Ethik ergänzt praktische Klugheit die charakterlichen Tugenden: Sie hilft, in einer konkreten Situation zu beurteilen, welche Handlung angemessen ist. Theoretisches Erklärungswissen allein deckt diese Urteilskraft nicht ab. Auch ein allgemeines ethisches Modell ersetzt die Prüfung der jeweiligen Umstände nicht; diese Unterscheidung ist Teil seiner philosophischen Theorie."
+    }
+  ]
+}

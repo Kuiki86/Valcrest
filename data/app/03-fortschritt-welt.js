@@ -224,7 +224,18 @@ async function spellcraftOpenResearchWorkshop(discipline=null){
   let observer,panel,disposed=false;
   const active=()=>!disposed&&current()&&shell.classList.contains('on')&&box.contains(root);
   const close=()=>{if(disposed)return;disposed=true;observer?.disconnect();panel?.dispose();if(shell.classList.contains('on')&&box.contains(root)){closeModal();render();}};
-  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,mountStructured:spellcraftMountHostedArcane,mountLesson:spellcraftMountResearchLesson,
+  const mountTeaching=(target,readRow)=>{
+   const ui=globalThis.ValcrestNativeTeaching;if(!ui)return false;
+   const owner=S,sessionId=crypto.randomUUID(),rev=S.persist.revision;
+   const readAccess=()=>{
+    if(!active()||S!==owner||S.persist.revision!==rev||Object.values(S.spellcraft?.workshop?.attempts??{}).some(t=>t.status==='open'))return null;
+    const row=readRow();if(!row||row.runId!==run||row.revision!==rev)return null;
+    return {...row,slot,sessionId,courseId:'arcane-research'};
+   };
+   return ui.mountResearch(target,readAccess);
+  };
+  const canAsk=!Object.values(S.spellcraft?.workshop?.attempts??{}).some(t=>t.status==='open');
+  panel=mountWorkshopSelection(root,{api,initial,active,newId:()=>crypto.randomUUID(),onClose:close,mountStructured:spellcraftMountHostedArcane,mountLesson:spellcraftMountResearchLesson,mountTeaching:canAsk?mountTeaching:undefined,
    revision:()=>{if(!active())throw Error('WORKSHOP_CONTEXT');return S.persist.revision;}});
   observer=new MutationObserver(()=>{if(!active()){observer.disconnect();panel.dispose();disposed=true;}});
   observer.observe(shell,{attributes:true,attributeFilter:['class']});observer.observe(box,{childList:true});

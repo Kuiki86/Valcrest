@@ -19,6 +19,9 @@ function copy(file){
 // 1. Generated runtime (static, reproducible) straight into the site.
 const runtime=path.join(site,'data','spellcraft-workshop-runtime.mjs');
 execFileSync(process.execPath,[path.join(__dirname,'build-workshop-browser.cjs'),runtime],{cwd:root,stdio:'inherit'});
+// Pre-trial DM tutor: project the same pinned canonical theory into its
+// existing course catalog; never transfer solutions or attempt fields.
+require(path.join(root,'integration/teaching/build-arcane-catalog.cjs')).stageArcaneCatalog(root,site,process.env.ARCANE_RESEARCH_SHA);
 // 2. ES module graph: runtime imports plus every literal dynamic import of the
 //    native app files, followed through static import/export-from edges.
 const appImports=fs.readdirSync(path.join(root,'data/app')).filter(f=>f.endsWith('.js')).flatMap(f=>
@@ -42,3 +45,4 @@ for(const f of fs.readdirSync(path.join(core,'visuals'),{recursive:true}).map(f=
  if(fs.statSync(f).isFile()&&/\.(webp|png|svg|json|js)$/.test(f)&&!/_test\.|\.py$/.test(f))copy(f);
 const total=[...copied].reduce((n,r)=>n+fs.statSync(path.join(site,r)).size,0)+fs.statSync(runtime).size;
 console.log('Staged research runtime: '+copied.size+' files + runtime, '+total+' bytes, source '+process.env.ARCANE_RESEARCH_SHA);
+
