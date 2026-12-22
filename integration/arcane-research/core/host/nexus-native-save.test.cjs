@@ -11,6 +11,7 @@ function setup({roll=50,random=()=>0,known=[],origin='gosse'}={}){
  const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeNexusPorts','saveOriginal:save','flush','loadSave','SUBJ','coreXP','ACAD','FUSION','CORES','FORB','FUSPRICE','spellcraftCompleteClassicResearch','spellcraftLearnPublicPersonalCore'],{storage});
  g.newGame({name:'Test',gender:'m',origin,st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;g.U().screen='game';g.U().view='story';
  const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
+ if(s.hero.origin!=='novize')s.hero.multi=[{o:'novize',i:0}]; // decision 101: only mages use the Nexus
  s.hero.cores=[...known];s.hero.coreXp={};s.spells=[];Object.assign(s.hero.mats,{staub:30,ess_bindung:10,tinte:10,arkankristall:10});
  const p=g.spellcraftNativeNexusPorts();let calls=0,next=0;
  const host=()=>createNativeNexusHost({enabled:true,game:{...p.game,save:g.saveOriginal},openIsolated:p.openIsolated,randomInt:max=>calls++===0?roll:random(max),newId:()=>('nexus-order-'+(++next))});
@@ -175,4 +176,15 @@ test('Schallweben Nexus: independent Wispel option requires Kraftstoß II, guild
  const before=structuredClone(s),draft=p.openIsolated(before);A.equal(draft.nexusLearnKraftCore('G-034'),true);
  A.equal(draft.S().hero.cu,0);A.equal(draft.S().flags.kraftL,1);A.equal(draft.S().spellcraft.personal['lesson-G-034'].family,'acoustic');
  A.deepEqual(s,before);A.throws(()=>draft.nexusLearnKraftCore('G-034'),/NEXUS_NATIVE_KRAFT_REQUIREMENTS/);
+});
+
+test('decision 101: the Nexus is open to mages only; a running order may still be finished',()=>{
+ for(const origin of ['gosse','knappe']){
+  const {s,g,api}=setup({origin,roll:0}),here=()=>g.spellcraftNativeNexusPorts().game.nexusHere();
+  A.equal(here(),true,'a novice path makes a mage');s.hero.multi=[];A.equal(here(),false,origin);A.throws(()=>api.read(),/NEXUS_NATIVE_CONTEXT/);
+  s.hero.multi=[{o:origin==='gosse'?'knappe':'gosse',i:0}];A.equal(here(),false,'another path does not');
+  s.hero.multi=[{o:'novize',i:1}];api.draw(request(s,api.read()));A.notEqual(s.spellcraft.nexus.order.stage,'closed');s.hero.multi=[];A.equal(here(),true,'running order');
+  api.abort(request(s,api.read()));A.equal(here(),false,'closed for good');
+ }
+ const {s,g}=setup({origin:'novize'});A.equal(s.hero.multi?.length??0,0);A.equal(g.spellcraftNativeNexusPorts().game.nexusHere(),true);
 });

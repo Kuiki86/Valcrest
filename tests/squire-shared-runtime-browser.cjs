@@ -69,19 +69,13 @@ const URL='http://127.0.0.1:8765/index.html',entry='[data-a="lz"][data-v="discip
    await press(discovery.getByRole('button',{name:'Schließen',exact:true}));
    await p.locator('#modal.on').waitFor({state:'hidden'});
    A.equal(await stamp(),readOnly,'Discovery read must preserve Squire evidence and save');
-   // Decision 95: the mentor sends the hero to the Nexus first. A real draw without
-   // result (only the random number is fixed) opens the free study of the day.
-   await p.evaluate(()=>{const o=crypto.getRandomValues.bind(crypto);window.__rng=()=>{crypto.getRandomValues=o};crypto.getRandomValues=a=>{if(a instanceof Uint32Array&&a.length===1){a[0]=95;return a}return o(a)}});
-   await press(p.locator('[data-a="spellcraftResearchOpen"]').first());const nexus=p.locator('#vc-native-nexus');
-   await press(nexus.getByRole('button',{name:'Nexus befragen',exact:true}));await press(nexus.getByRole('button',{name:'Heute nichts',exact:true}));await p.evaluate(()=>window.__rng());
-   await press(nexus.getByRole('button',{name:'Schließen',exact:true}));await p.locator('#modal.on').waitFor({state:'hidden'});await p.waitForFunction(()=>!saving&&!dirty);
-   const evaluated=await stamp();
+   // Decision 101: a squire is no mage, so the mentor opens the workshop without the Nexus.
    await press(p.locator('[data-a="spellcraftResearchOpen"]').first());
    const workshop=p.locator('#vc-native-research-workshop');
    await workshop.getByText('Verfügbare Forschungsaufträge',{exact:true}).waitFor();
    await press(workshop.getByRole('button',{name:'Schließen',exact:true}));
    await p.locator('#modal.on').waitFor({state:'hidden'});
-   A.equal(await stamp(),evaluated,'Research selection must not spend time/resources or replace Squire evidence');
+   A.equal(await stamp(),readOnly,'Research selection must not spend time/resources or replace Squire evidence');
    // The original pinned laboratory is present in the published site.
    const lab=await p.request.get(new globalThis.URL('integration/arcane-research/core/index.html',URL).href);
    A.equal(lab.ok(),true);A.match(await lab.text(),/<script\b/);
@@ -103,7 +97,7 @@ const URL='http://127.0.0.1:8765/index.html',entry='[data-a="lz"][data-v="discip
    await p.waitForFunction(()=>U.screen==='game');
    A.equal(await p.evaluate(()=>S.persist.run_id),before.run);
    A.equal(await p.evaluate(()=>rc11Known('mastery','squire:practice:v1:WML-01')),true);
-   A.equal(await p.evaluate(()=>S.persist.revision),before.rev+3); // learning record, Nexus draw, declined
+   A.equal(await p.evaluate(()=>S.persist.revision),before.rev+1);
    A.deepEqual(errors,[]);A.deepEqual(failed,[]);
    console.log('PASS published shared runtime: Squire receipt, native Discovery, research selection, Oculus and same-slot reload',browserType.name(),viewport);
    await ctx.close();

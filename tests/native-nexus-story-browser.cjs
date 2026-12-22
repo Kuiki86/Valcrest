@@ -10,7 +10,7 @@ async function seed(page){
  await page.goto(url);await page.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
  await page.locator('[data-a="create"][data-n="1"]').click();
  await page.evaluate(async()=>{
-  dm=()=>{};tutOpen=()=>{};newGame({name:'Nexus-Schueler',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
+  dm=()=>{};tutOpen=()=>{};newGame({name:'Nexus-Schueler',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});H().multi=[{o:'novize',i:0}]; // decision 101: only mages use the Nexus
   closeModal();S.loc='arkanum';S.scene={loc:S.loc,ort:'Zauberwerkstatt'};S.present=[SUBJ.bann[1]];
   S.min=720;S.pending=null;S.talk=null;U.view='story';H().mana=maxMana();H().cores=H().cores.filter(k=>k!=='funke');S.spells=S.spells.filter(k=>k.core!=='funke');
   Object.assign(H().mats,{staub:30,ess_bindung:10,tinte:10,arkankristall:10});

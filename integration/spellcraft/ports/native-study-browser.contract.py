@@ -46,7 +46,7 @@ try:
         assert page.evaluate("()=>S.discovery===undefined"),'save must not contain Discovery'
         page.evaluate("()=>{U.view='spells';render();}")
         page.locator('[data-a="spellcraftResearchOpen"]').click()
-        if page.evaluate("()=>typeof spellcraftNexusHere==='function'"):
+        if page.evaluate("()=>typeof spellcraftNexusHere==='function'&&spellcraftNexusHere()"):
             nexus=page.locator('#vc-native-nexus');expect(nexus).to_be_visible()
             page.evaluate("()=>{const original=crypto.getRandomValues.bind(crypto);window.__restoreStudyRng=()=>{crypto.getRandomValues=original;delete window.__restoreStudyRng};crypto.getRandomValues=a=>{if(a instanceof Uint32Array&&a.length===1){a[0]=95;return a}return original(a)}}")
             try:

@@ -45,9 +45,13 @@ function spellcraftNativeWorkshopPorts(){
 }
 // Nexus uses the same native character, mastery and save/ledger writers.
 // Existing traditional teaching and Spellcraft purchases are untouched.
+// Decision 101: the Nexus is the way of the mages. Everyone else learns from the masters;
+// an order that is already running may still be finished.
+function spellcraftNexusMage(){return H().origin==='novize'||(H().multi??[]).some(m=>m?.o==='novize');}
+function spellcraftNexusOpenOrder(){const o=S?.spellcraft?.nexus?.order;return !!o&&o.stage!=='closed';}
 function spellcraftNexusHere(){
  return U.screen==='game'&&['story','spells'].includes(U.view)&&[1,2,3].includes(U.slot)&&
-  S.loc==='arkanum'&&vcWorkshopHere()&&(/zauberwerkstatt|werkstatt der magier/.test(vcPlace())||vcPlace()===spellcraftWorkshopName(S.loc).toLowerCase())&&
+  (spellcraftNexusMage()||spellcraftNexusOpenOrder())&&S.loc==='arkanum'&&vcWorkshopHere()&&(/zauberwerkstatt|werkstatt der magier/.test(vcPlace())||vcPlace()===spellcraftWorkshopName(S.loc).toLowerCase())&&
   !S.combat&&!S.suspendedCombat&&!S.persistPending&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&!S.rc11Narrative?.vision;
 }
 function spellcraftNexusPublicPersonalEligible(id){
@@ -489,7 +493,7 @@ async function spellcraftOpenResearchWorkshop(discipline=null){
  if(discipline===null&&spellcraftCircleCandidates().length&&await spellcraftCircleAsk())if(spellcraftResearchOpening||!spellcraftResearchEntryAvailable()||$('#modal').classList.contains('on'))return;
  if(discipline===null){
   const n=spellcraftNexusOrder(),daily=S.spellcraft?.nexus,dayEvaluated=daily?.lastDrawDay===S.day||daily?.closedDay===S.day,discoveryOpen=(S.discovery?.records??[]).some(r=>r.stage==='researching'&&r.researchAssignment?.schemaVersion===1),attemptOpen=Object.values(S.spellcraft?.workshop?.attempts??{}).some(r=>r.status==='open');
-  if(!dayEvaluated&&!discoveryOpen&&!attemptOpen&&n?.stage!=='development'){
+  if(spellcraftNexusMage()&&!dayEvaluated&&!discoveryOpen&&!attemptOpen&&n?.stage!=='development'){
    if(spellcraftNexusHere())return spellcraftOpenNexus();
    modal('<h2>Forschungswerkstatt</h2><p>Der Lehrmeister verweist dich zunächst an das Arcane Nexus in der Zauberwerkstatt des Arkanums. Dort erhältst du deinen Forschungsauftrag.</p><button class="ghost" data-a="close">Schließen</button>');return;
   }
