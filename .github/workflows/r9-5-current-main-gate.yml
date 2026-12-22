@@ -42,6 +42,8 @@ jobs:
         run: node tests/rc11-browser-e2e.cjs
       - name: RC11 gameflow
         run: node tests/rc11-gameflow-browser.cjs
+      - name: Save flush waits for pending writes
+        run: node tests/save-flush.cjs
       - name: RC11 economy, death, multitab
         run: node tests/rc11-edgecases-browser.cjs
       - name: Mobile Chromium/WebKit incl. no-Web-Locks
