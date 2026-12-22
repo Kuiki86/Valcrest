@@ -1623,15 +1623,15 @@ const LIB_SERIES=Object.freeze({'chronica-magorum':{n:'Chronica Magorum',bg:'#1c
 // Open shelves of the academy library; the forbidden tower and sealed stock are excluded.
 const LIB_ARK_SHELF=['arkanum',/^(?!.*(verboten|bücherturm|versiegelt)).*(bibliothek|lesesaal|archivstelle)/];
 const LIB_BOOKS=Object.freeze([
- {id:"book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",s:'chronica-magorum',n:'I',t:"Der Mann, der den Himmel vermessen wollte",f:"texts/chronica-magorum/01_Der_Mann_der_den_Himmel_vermessen_wollte.md",p:[['arkanum',/kartenkammer|observator|sternwarte|sternkart/],LIB_ARK_SHELF]},
- {id:"book-chronica-magorum.02-die-magierin-die-niemals-siegte",s:'chronica-magorum',n:'II',t:"Die Magierin, die niemals siegte",f:"texts/chronica-magorum/02_Die_Magierin_die_niemals_siegte.md",p:[['gildenring',/fechthalle|wachtstube|wachstube|übungshalle/],LIB_ARK_SHELF]},
- {id:"book-chronica-magorum.03-der-k-nig-aus-asche",s:'chronica-magorum',n:'III',t:"Der König aus Asche",f:"texts/chronica-magorum/03_Der_König_aus_Asche.md",p:[['kronhuegel',/ratsarchiv|archiv/],LIB_ARK_SHELF]},
- {id:"book-chronica-magorum.04-jenseits-der-bekannten-welt",s:'chronica-magorum',n:'IV',t:"Jenseits der bekannten Welt",f:"texts/chronica-magorum/04_Jenseits_der_bekannten_Welt.md",p:[['arkanum',/expedition/],LIB_ARK_SHELF]},
- {id:"book-chronica-magorum.05-der-dieb-des-donners",s:'chronica-magorum',n:'V',t:"Der Dieb des Donners",f:"texts/chronica-magorum/05_Der_Dieb_des_Donners.md",p:[['gildenring',/electrica|elektrica|werkstatt|beweiskammer|asservat/],LIB_ARK_SHELF]},
- {id:"book-chronica-magorum.06-der-garten-der-tausend-jahre",s:'chronica-magorum',n:'VI',t:"Der Garten der tausend Jahre",f:"texts/chronica-magorum/06_Der_Garten_der_tausend_Jahre.md",p:[['steinbezirk',/wintergarten|botani|gewächshaus|pflanzensammlung/],LIB_ARK_SHELF]},
- {id:"book-chronica-magorum.07-das-gold-der-narren",s:'chronica-magorum',n:'VII',t:"Das Gold der Narren",f:"texts/chronica-magorum/07_Das_Gold_der_Narren.md",p:[['gildenring',/kontor|händler/],LIB_ARK_SHELF]},
- {id:"book-chronica-magorum.08-die-blinde-seherin",s:'chronica-magorum',n:'VIII',t:"Die blinde Seherin",f:"texts/chronica-magorum/08_Die_blinde_Seherin.md",p:[['arkanum',/optica|optik|linse/],LIB_ARK_SHELF]},
- {id:"book-chronica-magorum.09-der-baumeister-der-unendlichkeit",s:'chronica-magorum',n:'IX',t:"Der Baumeister der Unendlichkeit",f:"texts/chronica-magorum/09_Der_Baumeister_der_Unendlichkeit.md",p:[['steinbezirk',/baumeister|bauplan|baupläne/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",s:'chronica-magorum',n:'I',t:"Der Mann, der den Himmel vermessen wollte",f:"texts/chronica-magorum/01_Der_Mann_der_den_Himmel_vermessen_wollte.md",p:[['arkanum',/kartenkammer|observator|sternwarte|sternkart/],['steinbezirk',/schulen der kirche|kirchenschule/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.02-die-magierin-die-niemals-siegte",s:'chronica-magorum',n:'II',t:"Die Magierin, die niemals siegte",f:"texts/chronica-magorum/02_Die_Magierin_die_niemals_siegte.md",p:[['gildenring',/fechthalle|wachtstube|wachstube|übungshalle/],['kronhuegel',/kampfschule/],['steinbezirk',/öffentliche bibliothek|stadtbibliothek/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.03-der-k-nig-aus-asche",s:'chronica-magorum',n:'III',t:"Der König aus Asche",f:"texts/chronica-magorum/03_Der_König_aus_Asche.md",p:[['kronhuegel',/ratsarchiv|hofarchiv|archiv/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.04-jenseits-der-bekannten-welt",s:'chronica-magorum',n:'IV',t:"Jenseits der bekannten Welt",f:"texts/chronica-magorum/04_Jenseits_der_bekannten_Welt.md",p:[['arkanum',/expedition/],['hafen',/kartenhaus|seemannsgilde/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.05-der-dieb-des-donners",s:'chronica-magorum',n:'V',t:"Der Dieb des Donners",f:"texts/chronica-magorum/05_Der_Dieb_des_Donners.md",p:[['gildenring',/electrica|elektrica|werkstatt|beweiskammer|asservat/],['messing',/hextech|werkstatt/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.06-der-garten-der-tausend-jahre",s:'chronica-magorum',n:'VI',t:"Der Garten der tausend Jahre",f:"texts/chronica-magorum/06_Der_Garten_der_tausend_Jahre.md",p:[['steinbezirk',/wintergarten|botani|gewächshaus|pflanzensammlung|öffentliche bibliothek|stadtbibliothek/],['kronhuegel',/wintergarten/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.07-das-gold-der-narren",s:'chronica-magorum',n:'VII',t:"Das Gold der Narren",f:"texts/chronica-magorum/07_Das_Gold_der_Narren.md",p:[['gildenring',/kontor|händler|buchhändler/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.08-die-blinde-seherin",s:'chronica-magorum',n:'VIII',t:"Die blinde Seherin",f:"texts/chronica-magorum/08_Die_blinde_Seherin.md",p:[['arkanum',/optica|optik|linse/],['tempel',/bibliothek der glaubenslehren/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.09-der-baumeister-der-unendlichkeit",s:'chronica-magorum',n:'IX',t:"Der Baumeister der Unendlichkeit",f:"texts/chronica-magorum/09_Der_Baumeister_der_Unendlichkeit.md",p:[['steinbezirk',/baumeister|bauplan|baupläne|stadtarchiv|öffentliche bibliothek|stadtbibliothek/],LIB_ARK_SHELF]},
  {id:"book-chronica-magorum.10-der-erste-magier",s:'chronica-magorum',n:'X',t:"Der erste Magier",f:"texts/chronica-magorum/10_Der_erste_Magier.md",p:[['arkanum',/altes archiv|ältest|gewölbe|unter der akademie|altbestand/]]},
  {id:"book-liber-prohibitus.01-jenseits-des-letzten-atemzugs",s:'liber-prohibitus',n:'I',t:"Jenseits des letzten Atemzugs",f:"texts/liber-prohibitus/01_Jenseits_des_letzten_Atemzugs.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
  {id:"book-liber-prohibitus.02-die-gestohlene-stunde",s:'liber-prohibitus',n:'II',t:"Die gestohlene Stunde",f:"texts/liber-prohibitus/02_Die_gestohlene_Stunde.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
@@ -1643,17 +1643,27 @@ const LIB_BOOKS=Object.freeze([
  {id:"book-liber-prohibitus.08-das-schweigen-der-zw-lf",s:'liber-prohibitus',n:'VIII',t:"Das Schweigen der Zwölf",f:"texts/liber-prohibitus/08_Das_Schweigen_der_Zwölf.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
  {id:"book-liber-prohibitus.09-die-nacht-der-zerbrochenen-siegel",s:'liber-prohibitus',n:'IX',t:"Die Nacht der zerbrochenen Siegel",f:"texts/liber-prohibitus/09_Die_Nacht_der_zerbrochenen_Siegel.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
  {id:"book-liber-prohibitus.10-die-anklage-des-severin-veyr",s:'liber-prohibitus',n:'X',t:"Die Anklage des Severin Veyr",f:"texts/liber-prohibitus/10_Die_Anklage_des_Severin_Veyr.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
- {id:"book-chronica-obscura.chronica-obscura-ii-der-krieg-der-sieben-magier",s:'chronica-obscura',n:'II',t:"Der Krieg der sieben Magier",f:"texts/chronica-obscura/Chronica_Obscura_II_Der_Krieg_der_sieben_Magier.md",p:[['kronhuegel',/ratsarchiv|altbestand/]]},
- {id:"book-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt",s:'chronica-obscura',n:'I',t:"Die Stadt unter der Stadt",f:"texts/chronica-obscura/Chronica_Obscura_I_Die_Stadt_unter_der_Stadt.md",p:[['steinbezirk',/kornspeicher|wartungsgang/]]}
+ {id:"book-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt",s:'chronica-obscura',n:'I',t:"Die Stadt unter der Stadt",f:"texts/chronica-obscura/Chronica_Obscura_I_Die_Stadt_unter_der_Stadt.md",p:[['steinbezirk',/kornspeicher|wartungsgang|stadtarchiv/],['tiefe',/archiv der alten/]]},
+ {id:"book-chronica-obscura.chronica-obscura-ii-der-krieg-der-sieben-magier",s:'chronica-obscura',n:'II',t:"Der Krieg der sieben Magier",f:"texts/chronica-obscura/Chronica_Obscura_II_Der_Krieg_der_sieben_Magier.md",p:[['kronhuegel',/ratsarchiv|hofarchiv|altbestand/]]},
+ {id:"book-chronica-obscura.chronica-obscura-iii-das-kloster-der-vergessenen-namen",s:'chronica-obscura',n:'III',t:"Das Kloster der vergessenen Namen",f:"texts/chronica-obscura/Chronica_Obscura_III_Das_Kloster_der_vergessenen_Namen.md",p:[['tempel',/archiv der geburten|klosterschule/],['arkanum',/archive? der erinnerungen/]]},
+ {id:"book-chronica-obscura.chronica-obscura-iv-die-stunde-die-niemals-endete",s:'chronica-obscura',n:'IV',t:"Die Stunde, die niemals endete",f:"texts/chronica-obscura/Chronica_Obscura_IV_Die_Stunde_die_niemals_endete.md",p:[['messing',/uhrmacher/],['steinbezirk',/öffentliche bibliothek|stadtbibliothek/]]},
+ {id:"book-chronica-obscura.chronica-obscura-v-die-pfeife-im-nebel",s:'chronica-obscura',n:'V',t:"Die Pfeife im Nebel",f:"texts/chronica-obscura/Chronica_Obscura_V_Die_Pfeife_im_Nebel.md",p:[['gosse',/nebelkinder|schreiberwerkstatt/],['steinbezirk',/musikschule/],['gildenring',/haus der schreiber/]]},
+ {id:"book-chronica-obscura.chronica-obscura-vi-das-k-nigreich-hinter-dem-nebel",s:'chronica-obscura',n:'VI',t:"Das Königreich hinter dem Nebel",f:"texts/chronica-obscura/Chronica_Obscura_VI_Das_Koenigreich_hinter_dem_Nebel.md",p:[['gildenring',/kartograf|buchhändler/],['hafen',/kartenhaus|seemannsgilde/],['arkanum',/lebenden karten/]]},
+ {id:"book-chronica-obscura.chronica-obscura-vii-die-kathedrale-ohne-gott",s:'chronica-obscura',n:'VII',t:"Die Kathedrale ohne Gott",f:"texts/chronica-obscura/Chronica_Obscura_VII_Die_Kathedrale_ohne_Gott.md",p:[['tempel',/bibliothek der glaubenslehren|kapelle der verlorenen/],['messing',/schrottkathedrale/]]},
+ {id:"book-chronica-obscura.chronica-obscura-viii-der-spiegel-der-ungelebten-leben",s:'chronica-obscura',n:'VIII',t:"Der Spiegel der ungelebten Leben",f:"texts/chronica-obscura/Chronica_Obscura_VIII_Der_Spiegel_der_ungelebten_Leben.md",p:[['arkanum',/ungelebten|tausend spiegel|nachtspiegel/]]},
+ {id:"book-chronica-obscura.chronica-obscura-ix-der-stern-unter-der-erde",s:'chronica-obscura',n:'IX',t:"Der Stern unter der Erde",f:"texts/chronica-obscura/Chronica_Obscura_IX_Der_Stern_unter_der_Erde.md",p:[['arkanum',/sternwarte|messarchiv/],['tiefe',/archiv der alten|zisterne/]]},
+ {id:"book-chronica-obscura.chronica-obscura-x-die-chronik-der-ungeschriebenen-dinge",s:'chronica-obscura',n:'X',t:"Die Chronik der ungeschriebenen Dinge",f:"texts/chronica-obscura/Chronica_Obscura_X_Die_Chronik_der_ungeschriebenen_Dinge.md",p:[['arkanum',/archivstelle|nachtbibliothek/],['gildenring',/informationsarchiv/]]}
 ]);
 const LIB_BY=Object.freeze(Object.fromEntries(LIB_BOOKS.map(b=>[b.id,b])));
 const LIB_RX_SEARCH=/(such|stöber|umseh|umschau|(sehe?|schaue?) mich um|recherch|blätter|regal|bücher|\bbuch\b|lektüre|lesestoff|schmöker|schriften|folianten)/i;
 function libSearchIntent(a){return !!a&&(a.kind==='free'||a.kind==='option')&&!S.combat&&LIB_RX_SEARCH.test(String(a.say||a.text||''))}
 function libGateOpen(id){try{return (S.locationKnowledge?.discovered||[]).includes(id)}catch(_){return false}}
-function libHere(){const ort=vcPlace();if(!ort)return [];return LIB_BOOKS.filter(b=>(!b.g||libGateOpen(b.g))&&b.p.some(([d,rx])=>d===S.loc&&rx.test(ort)))}
+// A book found at a named placement (a library, school, archive or workshop of this
+// district) ranks before the generic open shelf of the academy.
+function libHere(){const ort=vcPlace();if(!ort)return [];return LIB_BOOKS.map(b=>{if(b.g&&!libGateOpen(b.g))return null;const hit=b.p.filter(([d,rx])=>d===S.loc&&rx.test(ort));return hit.length?{b,pr:hit.some(s=>s!==LIB_ARK_SHELF)?0:1}:null}).filter(Boolean)}
 // Unread before read, then least often offered, then catalogue order. Deterministic,
 // so the prompt hint and the shown covers agree for the same turn.
-function libPick(){const read=S.libRead||{},seen=S.libSeen||{};return libHere().map((b,i)=>({b,i})).sort((x,y)=>(read[x.b.id]?1:0)-(read[y.b.id]?1:0)||(seen[x.b.id]||0)-(seen[y.b.id]||0)||x.i-y.i).slice(0,3).map(x=>x.b.id)}
+function libPick(){const read=S.libRead||{},seen=S.libSeen||{};return libHere().map((h,i)=>({...h,i})).sort((x,y)=>(read[x.b.id]?1:0)-(read[y.b.id]?1:0)||x.pr-y.pr||(seen[x.b.id]||0)-(seen[y.b.id]||0)||x.i-y.i).slice(0,3).map(x=>x.b.id)}
 function libFind(a){return libSearchIntent(a)?libPick():[]}
 function libDM(a){try{const ids=libFind(a);if(!ids.length)return'';return '\n\nBÜCHERFUND (vom Spiel festgelegt): Sucht die Figur hier, findet sie genau diese Bücher: '+ids.map(id=>'„'+LIB_BY[id].t+'“ ('+LIB_SERIES[LIB_BY[id].s].n+')').join(', ')+'. Erwähne den Fund kurz. Erfinde keine weiteren Titel, keinen Inhalt und keine Belohnung; das Spiel zeigt die Bücher selbst zum Lesen an.'}catch(_){return''}}
 function libRecord(e,a,ch){const ids=libFind(a);if(!ids.length||!e)return;e.books=ids;S.libSeen=S.libSeen||{};for(const id of ids)S.libSeen[id]=(S.libSeen[id]||0)+1;ch.push(['Bücher entdeckt: '+ids.length,1])}
@@ -1665,14 +1675,14 @@ function vcBookCurrent(q){if(!q)return false;if(q.kind==='admin-manuscript')retu
 // The deepest heading level that repeats is the chapter level ("##", or "###" in the
 // Obscura volumes). Text before the first chapter (subtitle, author, volume line)
 // belongs on the title page.
-function libParse(text){
+function libParse(text,title=''){
  const lines=text.replace(/^\uFEFF/,'').replace(/\r/g,'').split('\n'),lvl=lines.filter(l=>/^### /.test(l)).length>1?'### ':'## ';
  const out=[],front=[];let cur=null;
- for(const l of lines.slice(1)){if(l.startsWith(lvl)){if(cur)out.push(cur);cur={title:l.slice(lvl.length).trim(),body:[]}}else if(cur)cur.body.push(l.replace(/^#{2,3} /,'## '));else front.push(l.replace(/^#{2,3} /,''))}
+ for(const l of lines.slice(1)){if(l.startsWith(lvl)&&l.slice(lvl.length).trim()!==title){if(cur)out.push(cur);cur={title:l.slice(lvl.length).trim(),body:[]}}else if(cur)cur.body.push(l.replace(/^#{2,3} /,'## '));else if(l.replace(/^#{2,3} /,'').trim()!==title)front.push(l.replace(/^#{2,3} /,''))}
  if(cur)out.push(cur);
  return {front:front.join('\n').trim(),chapters:out.map((c,i)=>({id:'c'+String(i+1).padStart(2,'0'),title:c.title,text:'# '+c.title+'\n'+c.body.join('\n').trim()}))};
 }
-function libChapters(text){return libParse(text).chapters}
+function libChapters(text,title){return libParse(text,title).chapters}
 async function libOpen(id){
  const b=LIB_BY[id];if(!b||!libAllowed())return;
  const q={kind:'library',loading:true,owner:S,id};
@@ -1681,7 +1691,7 @@ async function libOpen(id){
  try{
   const r=await fetch(new URL(LIB_BASE+b.f,document.baseURI));if(!r.ok)throw Error('LIB_HTTP');
   const text=await r.text();if(!/^\uFEFF?# /.test(text))throw Error('LIB_CONTENT');
-  const {front,chapters}=libParse(text);if(!chapters.length)throw Error('LIB_EMPTY');
+  const {front,chapters}=libParse(text,b.t);if(!chapters.length)throw Error('LIB_EMPTY');
   if(!vcBookCurrent(q))return;
   q.manuscript={id:b.id,title:b.t,front,chapters,subtitle:LIB_SERIES[b.s].n+' · Band '+b.n,notes:front.split(/\n\s*\n|\n/).map(t=>t.replace(/[*_]/g,'').trim()).filter(Boolean).slice(0,4)};q.loading=false;
   if(!S.libRead?.[id]){S.libRead={...(S.libRead||{}),[id]:S.day};save()}
