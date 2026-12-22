@@ -16,7 +16,7 @@ Die folgenden alchemistischen Eigenschaften sind Spielentwürfe, keine realen me
 
 *Matricaria chamomilla*
 
-![Echte Kamille](commons:Illustration Matricaria chamomilla0.jpg "Tafel nach Thomé, 1885")
+![Echte Kamille](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Illustration_Matricaria_chamomilla0.jpg/500px-Illustration_Matricaria_chamomilla0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** gering bis mittel  
@@ -44,7 +44,7 @@ Die Heiler am Wegesrand nennen sie das Kraut der stillen Stunde. In den Herberge
 
 *Calendula officinalis*
 
-![Ringelblume](commons:Illustration Calendula officinalis0.jpg "Tafel nach Thomé, 1885")
+![Ringelblume](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Illustration_Calendula_officinalis0.jpg/500px-Illustration_Calendula_officinalis0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt bis warm  
 **Feuchtigkeit:** mittel  
@@ -72,7 +72,7 @@ Gärtner des Arkanums pflanzen sie an den Eingängen der Heilstuben. Ihre Blüte
 
 *Achillea millefolium*
 
-![Schafgarbe](commons:Illustration Achillea millefolium0.jpg "Tafel nach Thomé, 1885")
+![Schafgarbe](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Illustration_Achillea_millefolium0.jpg/500px-Illustration_Achillea_millefolium0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** gering bis mittel  
@@ -100,7 +100,7 @@ Die Feldheiler bewahren Bündel der Garbe in ihren Reisekisten. Der alte Name So
 
 *Plantago lanceolata*
 
-![Spitzwegerich](commons:Plantago lanceolata Sturm61.jpg "Tafel nach Sturm, Deutschlands Flora")
+![Spitzwegerich](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Plantago_lanceolata_Sturm61.jpg/500px-Plantago_lanceolata_Sturm61.jpg "Tafel nach Sturm, Deutschlands Flora")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -128,7 +128,7 @@ Wanderer nennen ihn den Begleiter der staubigen Straße, weil er selbst an viel 
 
 *Melissa officinalis*
 
-![Zitronenmelisse](commons:Illustration Melissa officinalis0.jpg "Tafel nach Thomé, 1885")
+![Zitronenmelisse](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Illustration_Melissa_officinalis0.jpg/500px-Illustration_Melissa_officinalis0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt bis warm  
 **Feuchtigkeit:** mittel  
@@ -156,7 +156,7 @@ In den Gärten der Magistra wächst Melisse neben der Bank, an der erschöpfte L
 
 *Valeriana officinalis*
 
-![Baldrian](commons:Illustration Valeriana officinalis0.jpg "Tafel nach Thomé, 1885")
+![Baldrian](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Illustration_Valeriana_officinalis0.jpg/500px-Illustration_Valeriana_officinalis0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -184,7 +184,7 @@ Die Nachtwachen meiden Baldriantränke vor ihrem Dienst. Im Arkanum wird seine W
 
 *Salvia officinalis*
 
-![Salbei](commons:Salvia officinalis - Köhler–s Medizinal-Pflanzen-126.jpg "Tafel nach Köhler, 1887")
+![Salbei](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Salvia_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-126.jpg/330px-Salvia_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-126.jpg "Tafel nach Köhler, 1887")
 
 **Klimazone:** warm-gemäßigt  
 **Feuchtigkeit:** gering  
@@ -212,7 +212,7 @@ In alten Heilstuben galt sein Duft als Zeichen sorgfältiger Reinigung. Die Gele
 
 *Mentha × piperita*
 
-![Pfefferminze](commons:Mentha × piperita - Köhler–s Medizinal-Pflanzen-095.jpg "Tafel nach Köhler, 1887")
+![Pfefferminze](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Mentha_%C3%97_piperita_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-095.jpg/330px-Mentha_%C3%97_piperita_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-095.jpg "Tafel nach Köhler, 1887")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel bis hoch  
@@ -240,7 +240,7 @@ Brauer nennen sie den Weckruf des Kessels. Ihre Aufgabe besteht darin, eine trä
 
 *Urtica dioica*
 
-![Brennnessel](commons:Illustration Urtica dioica0.jpg "Tafel nach Thomé, 1885")
+![Brennnessel](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Illustration_Urtica_dioica0.jpg/500px-Illustration_Urtica_dioica0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel bis hoch  
@@ -268,7 +268,7 @@ Die Pflanze der verlassenen Höfe erinnert daran, dass selbst verachtete Gewäch
 
 *Symphytum officinale*
 
-![Beinwell](commons:Illustration Symphytum officinale0.jpg "Tafel nach Thomé, 1885")
+![Beinwell](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Illustration_Symphytum_officinale0.jpg/500px-Illustration_Symphytum_officinale0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -296,7 +296,7 @@ Die alten Knochenheiler gaben ihm seinen Namen. Ob seine magische Wirkung tatsä
 
 *Thymus vulgaris*
 
-![Thymian](commons:Thymus vulgaris - Köhler–s Medizinal-Pflanzen-271.jpg "Tafel nach Köhler, 1887")
+![Thymian](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Thymus_vulgaris_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-271.jpg/330px-Thymus_vulgaris_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-271.jpg "Tafel nach Köhler, 1887")
 
 **Klimazone:** warm-gemäßigt  
 **Feuchtigkeit:** gering  
@@ -324,7 +324,7 @@ Die Kesselmeister schätzen seinen kräftigen Charakter. Eine geringe Zutat kann
 
 *Lavandula angustifolia*
 
-![Lavendel](commons:Illustration Lavandula angustifolia0.jpg "Tafel nach Thomé, 1885")
+![Lavendel](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Illustration_Lavandula_angustifolia0.jpg/500px-Illustration_Lavandula_angustifolia0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** warm-gemäßigt  
 **Feuchtigkeit:** gering  
@@ -352,7 +352,7 @@ In den Schlafsälen der Akademie hängt Lavendel über den Türen. Die Überlief
 
 *Solaris vulneraria (fiktiv)*
 
-![Sonnenwundkraut](commons:Hypericum perforatum — Flora Batava — Volume v7.jpg "Tafel nach Flora Batava · Platzhalter: Hypericum perforatum")
+![Sonnenwundkraut](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Hypericum_perforatum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg/500px-Hypericum_perforatum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg "Tafel nach Flora Batava · Platzhalter: Hypericum perforatum")
 
 **Klimazone:** warm-gemäßigt  
 **Feuchtigkeit:** gering bis mittel  
@@ -380,7 +380,7 @@ Eine Legende erzählt von einem verwundeten Pilger, dessen Blut auf einen sonnen
 
 *Argentifolia concordis (fiktiv)*
 
-![Silberblatt](commons:WitteHeinrichFlora1868-042-Lunaria annua.png "Tafel nach Witte, Flora, 1868 · Platzhalter: Lunaria annua")
+![Silberblatt](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/WitteHeinrichFlora1868-042-Lunaria_annua.png/500px-WitteHeinrichFlora1868-042-Lunaria_annua.png "Tafel nach Witte, Flora, 1868 · Platzhalter: Lunaria annua")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -408,7 +408,7 @@ Die Alchemisten nennen es den Friedensstifter: Nicht weil es selbst heilt, sonde
 
 *Roricalyx matutina (fiktiv)*
 
-![Morgentaukelch](commons:Illustration Alchemilla vulgaris0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Alchemilla vulgaris")
+![Morgentaukelch](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Illustration_Alchemilla_vulgaris0.jpg/500px-Illustration_Alchemilla_vulgaris0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Alchemilla vulgaris")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -436,7 +436,7 @@ Die erste Tautropfenprobe wurde angeblich in einer Schale aus Bergkristall unter
 
 *Bryum cordis (fiktiv)*
 
-![Herzmoos](commons:Haeckel Hepaticae.jpg "Tafel nach Haeckel, 1904 · Platzhalter: Lebermoose")
+![Herzmoos](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Haeckel_Hepaticae.jpg/500px-Haeckel_Hepaticae.jpg "Tafel nach Haeckel, 1904 · Platzhalter: Lebermoose")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** hoch  

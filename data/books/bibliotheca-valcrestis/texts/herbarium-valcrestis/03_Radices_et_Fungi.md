@@ -13,7 +13,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Althaea officinalis*
 
-![Eibischwurzel](commons:Althaea officinalis - Köhler–s Medizinal-Pflanzen-008.jpg "Tafel nach Köhler, 1887")
+![Eibischwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Althaea_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-008.jpg/330px-Althaea_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-008.jpg "Tafel nach Köhler, 1887")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -39,7 +39,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Arctium lappa*
 
-![Klettenwurzel](commons:Arctium lappa — Flora Batava — Volume v4.jpg "Tafel nach Flora Batava")
+![Klettenwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Arctium_lappa_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v4.jpg/500px-Arctium_lappa_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v4.jpg "Tafel nach Flora Batava")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -65,7 +65,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Taraxacum officinale*
 
-![Löwenzahnwurzel](commons:Illustration Taraxacum officinale0.jpg "Tafel nach Thomé, 1885")
+![Löwenzahnwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Illustration_Taraxacum_officinale0.jpg/500px-Illustration_Taraxacum_officinale0.jpg "Tafel nach Thomé, 1885")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -91,7 +91,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Glycyrrhiza glabra*
 
-![Süßholz](commons:Illustration Glycyrrhiza glabra0.jpg "Tafel nach Thomé, 1885")
+![Süßholz](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Illustration_Glycyrrhiza_glabra0.jpg/500px-Illustration_Glycyrrhiza_glabra0.jpg "Tafel nach Thomé, 1885")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -117,7 +117,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Zingiber officinale*
 
-![Ingwer](commons:Zingiber officinale - Köhler–s Medizinal-Pflanzen-146.jpg "Tafel nach Köhler, 1887")
+![Ingwer](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Zingiber_officinale_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-146.jpg/500px-Zingiber_officinale_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-146.jpg "Tafel nach Köhler, 1887")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -143,7 +143,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Curcuma longa*
 
-![Goldwurz](commons:Curcuma longa - Köhler–s Medizinal-Pflanzen-199.jpg "Tafel nach Köhler, 1887")
+![Goldwurz](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Curcuma_longa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-199.jpg/330px-Curcuma_longa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-199.jpg "Tafel nach Köhler, 1887")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -169,7 +169,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Boletus edulis*
 
-![Steinpilz](commons:Bresadola - Boletus edulis.png "Tafel nach Bresadola")
+![Steinpilz](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Bresadola_-_Boletus_edulis.png/500px-Bresadola_-_Boletus_edulis.png "Tafel nach Bresadola")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -195,7 +195,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Cantharellus cibarius*
 
-![Pfifferling](commons:Bresadola - Cantharellus cibarius.png "Tafel nach Bresadola")
+![Pfifferling](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Bresadola_-_Cantharellus_cibarius.png/500px-Bresadola_-_Cantharellus_cibarius.png "Tafel nach Bresadola")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -221,7 +221,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Fomes fomentarius*
 
-![Zunderschwamm](commons:Fomes fomentarius - Köhler–s Medizinal-Pflanzen-111.jpg "Tafel nach Köhler, 1887")
+![Zunderschwamm](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Fomes_fomentarius_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-111.jpg/330px-Fomes_fomentarius_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-111.jpg "Tafel nach Köhler, 1887")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -247,7 +247,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Morchella esculenta*
 
-![Speisemorchel](commons:Bresadola - Morchella vulgaris.png "Tafel nach Bresadola · Platzhalter: Morchella vulgaris")
+![Speisemorchel](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Bresadola_-_Morchella_vulgaris.png/500px-Bresadola_-_Morchella_vulgaris.png "Tafel nach Bresadola · Platzhalter: Morchella vulgaris")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -273,7 +273,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Ganoderma lucidum*
 
-![Glänzender Lackporling](commons:Coloured Figures of English Fungi or Mushrooms - t. 134.png "Tafel nach Sowerby")
+![Glänzender Lackporling](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Coloured_Figures_of_English_Fungi_or_Mushrooms_-_t._134.png/500px-Coloured_Figures_of_English_Fungi_or_Mushrooms_-_t._134.png "Tafel nach Sowerby")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -299,7 +299,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Mandragora officinarum*
 
-![Alraune](commons:Mandragora officinalis botanical illustration.jpg "Historische Tafel")
+![Alraune](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Mandragora_officinalis_botanical_illustration.jpg/500px-Mandragora_officinalis_botanical_illustration.jpg "Historische Tafel")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -325,7 +325,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Aetheromyces caeruleus*
 
-![Äthermorchel](commons:Bresadola - Entoloma bloxamii.png "Tafel nach Bresadola · Platzhalter: Entoloma bloxamii")
+![Äthermorchel](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bresadola_-_Entoloma_bloxamii.png/500px-Bresadola_-_Entoloma_bloxamii.png "Tafel nach Bresadola · Platzhalter: Entoloma bloxamii")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -351,7 +351,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Radix petricordis*
 
-![Steinherzwurzel](commons:Panax quinquefolius BB-1913.png "Tafel nach Britton und Brown, 1913 · Platzhalter: Panax quinquefolius")
+![Steinherzwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Panax_quinquefolius_BB-1913.png/500px-Panax_quinquefolius_BB-1913.png "Tafel nach Britton und Brown, 1913 · Platzhalter: Panax quinquefolius")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -377,7 +377,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Mycena noctilucens*
 
-![Nachtleuchtling](commons:Bresadola - Mycena galericulata.png "Tafel nach Bresadola · Platzhalter: Mycena galericulata")
+![Nachtleuchtling](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Bresadola_-_Mycena_galericulata.png/500px-Bresadola_-_Mycena_galericulata.png "Tafel nach Bresadola · Platzhalter: Mycena galericulata")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -403,7 +403,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 *Tuber silentium*
 
-![Schweigetrüffel](commons:Carlo Vittadini - Tuber aestivum.png "Tafel nach Vittadini · Platzhalter: Tuber aestivum")
+![Schweigetrüffel](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Carlo_Vittadini_-_Tuber_aestivum.png/500px-Carlo_Vittadini_-_Tuber_aestivum.png "Tafel nach Vittadini · Platzhalter: Tuber aestivum")
 
 | Merkmal | Beschreibung |
 |---|---|

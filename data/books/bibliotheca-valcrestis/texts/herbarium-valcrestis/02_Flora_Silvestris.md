@@ -12,7 +12,7 @@ Alle Brauwirkungen sind fiktive Spielentwürfe; keine Anleitung zur realen Anwen
 
 *Galium odoratum*
 
-![Waldmeister](commons:Asperula odorata — Flora Batava — Volume v10.jpg "Tafel nach Flora Batava")
+![Waldmeister](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Asperula_odorata_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v10.jpg/500px-Asperula_odorata_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v10.jpg "Tafel nach Flora Batava")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -42,7 +42,7 @@ Die Waldhüter legen das duftende Kraut in ihre Truhen, damit sie sich im Winter
 
 *Allium ursinum*
 
-![Bärlauch](commons:Illustration Allium ursinum0.jpg "Tafel nach Thomé, 1885")
+![Bärlauch](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Illustration_Allium_ursinum0.jpg/500px-Illustration_Allium_ursinum0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel bis hoch  
@@ -72,7 +72,7 @@ Die Köche der Waldlager nennen ihn Frühlingsfeuer.
 
 *Vaccinium myrtillus*
 
-![Heidelbeere](commons:Illustration Vaccinium myrrtillus0.jpg "Tafel nach Thomé, 1885")
+![Heidelbeere](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Illustration_Vaccinium_myrrtillus0.jpg/500px-Illustration_Vaccinium_myrrtillus0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -102,7 +102,7 @@ Waldläufer erzählen, die Farbe der Beeren sei ein Rest der Abenddämmerung.
 
 *Fragaria vesca*
 
-![Wilde Erdbeere](commons:Illustration Fragaria vesca0.jpg "Tafel nach Thomé, 1885")
+![Wilde Erdbeere](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Illustration_Fragaria_vesca0.jpg/500px-Illustration_Fragaria_vesca0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -132,7 +132,7 @@ Ein Korb Walderdbeeren gilt in manchen Dörfern als Zeichen friedlicher Absicht.
 
 *Rubus fruticosus agg.*
 
-![Brombeere](commons:Rubus fruticosus — Flora Batava — Volume v15.jpg "Tafel nach Flora Batava")
+![Brombeere](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Rubus_fruticosus_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v15.jpg/500px-Rubus_fruticosus_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v15.jpg "Tafel nach Flora Batava")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -162,7 +162,7 @@ Hecken markieren seit alten Zeiten die Grenzen der Waldweiden.
 
 *Sambucus nigra*
 
-![Holunder](commons:Illustration Sambucus nigra0.jpg "Tafel nach Thomé, 1885")
+![Holunder](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Illustration_Sambucus_nigra0.jpg/500px-Illustration_Sambucus_nigra0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel bis hoch  
@@ -192,7 +192,7 @@ An alten Häusern gilt er als Wächter der Schwelle.
 
 *Corylus avellana*
 
-![Hasel](commons:Illustration Corylus avellana0.jpg "Tafel nach Thomé, 1885")
+![Hasel](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Illustration_Corylus_avellana0.jpg/500px-Illustration_Corylus_avellana0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -222,7 +222,7 @@ Wanderstäbe aus Haselholz werden in den Gilden als Zeichen des Neubeginns versc
 
 *Hedera helix*
 
-![Efeu](commons:Illustration Hedera helix0.jpg "Tafel nach Thomé, 1885")
+![Efeu](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Illustration_Hedera_helix0.jpg/500px-Illustration_Hedera_helix0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -252,7 +252,7 @@ An Ruinen wird sein immergrünes Laub als Zeichen der Beharrlichkeit gelesen.
 
 *Quercus robur*
 
-![Eiche](commons:Illustration Quercus robur0.jpg "Tafel nach Thomé, 1885")
+![Eiche](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Illustration_Quercus_robur0.jpg/500px-Illustration_Quercus_robur0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -282,7 +282,7 @@ Die Gilden bewahren alte Verträge in Truhen aus Eichenholz.
 
 *Betula pendula*
 
-![Birke](commons:Illustration Betula pendula0.jpg "Tafel nach Thomé, 1885")
+![Birke](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Illustration_Betula_pendula0.jpg/500px-Illustration_Betula_pendula0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** gering bis mittel  
@@ -312,7 +312,7 @@ Die weiße Rinde gilt als Sinnbild eines unbeschriebenen Blattes.
 
 *Picea abies*
 
-![Fichte](commons:Illustration Picea abies0.jpg "Tafel nach Thomé, 1885")
+![Fichte](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Illustration_Picea_abies0.jpg/500px-Illustration_Picea_abies0.jpg "Tafel nach Thomé, 1885")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** mittel bis hoch  
@@ -342,7 +342,7 @@ Die Handwerker des Steinbezirks schätzen das Harz als Werkstoff.
 
 *Dryopteris filix-mas*
 
-![Wurmfarn](commons:Dryopteris filix-mas - Köhler–s Medizinal-Pflanzen-202.jpg "Tafel nach Köhler, 1887")
+![Wurmfarn](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Dryopteris_filix-mas_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-202.jpg/330px-Dryopteris_filix-mas_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-202.jpg "Tafel nach Köhler, 1887")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel bis hoch  
@@ -372,7 +372,7 @@ Die vermeintliche Farnblüte ist Gegenstand vieler Märchen.
 
 *Umbrofilix tacita*
 
-![Schattenfarn](commons:Dryopteris filix-mas - Köhler–s Medizinal-Pflanzen-202.jpg "Tafel nach Köhler, 1887 · Platzhalter: Dryopteris filix-mas")
+![Schattenfarn](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Dryopteris_filix-mas_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-202.jpg/330px-Dryopteris_filix-mas_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-202.jpg "Tafel nach Köhler, 1887 · Platzhalter: Dryopteris filix-mas")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -402,7 +402,7 @@ Ein Waldhüter berichtete, dass sein Lichtzauber zwischen den Wedeln schwächer 
 
 *Bacca nebulosa*
 
-![Nebelbeere](commons:Illustration Vaccinium myrrtillus0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Vaccinium myrtillus")
+![Nebelbeere](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Illustration_Vaccinium_myrrtillus0.jpg/500px-Illustration_Vaccinium_myrrtillus0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Vaccinium myrtillus")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -432,7 +432,7 @@ Die Früchte sollen erst reifen, wenn der erste Herbstnebel im Tal liegt.
 
 *Salix susurrans*
 
-![Flüsterweide](commons:Illustration Salix alba0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Salix alba")
+![Flüsterweide](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Illustration_Salix_alba0.jpg/500px-Illustration_Salix_alba0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Salix alba")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -462,7 +462,7 @@ Am Ufer hören Reisende im Rascheln manchmal zwei Stimmen zugleich.
 
 *Lucerna erratica*
 
-![Irrlichtblüte](commons:Illustration Campanula rotundifolia0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Campanula rotundifolia")
+![Irrlichtblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Illustration_Campanula_rotundifolia0.jpg/500px-Illustration_Campanula_rotundifolia0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Campanula rotundifolia")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** hoch  

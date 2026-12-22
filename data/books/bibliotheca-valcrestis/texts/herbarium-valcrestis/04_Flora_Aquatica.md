@@ -12,7 +12,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Nymphaea alba*
 
-![Weiße Seerose](commons:Illustration Nymphaea alba0.jpg "Tafel nach Thomé, 1885")
+![Weiße Seerose](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Illustration_Nymphaea_alba0.jpg/500px-Illustration_Nymphaea_alba0.jpg "Tafel nach Thomé, 1885")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -38,7 +38,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Nuphar lutea*
 
-![Gelbe Teichrose](commons:Illustration Nuphar lutea0.jpg "Tafel nach Thomé, 1885")
+![Gelbe Teichrose](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Illustration_Nuphar_lutea0.jpg/500px-Illustration_Nuphar_lutea0.jpg "Tafel nach Thomé, 1885")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -64,7 +64,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Mentha aquatica*
 
-![Wasserminze](commons:Mentha aquatica — Flora Batava — Volume v3.jpg "Tafel nach Flora Batava")
+![Wasserminze](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Mentha_aquatica_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v3.jpg/500px-Mentha_aquatica_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v3.jpg "Tafel nach Flora Batava")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -90,7 +90,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Nasturtium officinale*
 
-![Brunnenkresse](commons:Illustration Nasturtium officinale0.jpg "Tafel nach Thomé, 1885")
+![Brunnenkresse](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Illustration_Nasturtium_officinale0.jpg/500px-Illustration_Nasturtium_officinale0.jpg "Tafel nach Thomé, 1885")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -116,7 +116,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Filipendula ulmaria*
 
-![Echtes Mädesüß](commons:Illustration Filipendula ulmaria0.jpg "Tafel nach Thomé, 1885")
+![Echtes Mädesüß](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Illustration_Filipendula_ulmaria0.jpg/500px-Illustration_Filipendula_ulmaria0.jpg "Tafel nach Thomé, 1885")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -142,7 +142,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Caltha palustris*
 
-![Sumpfdotterblume](commons:Illustration Caltha palustris0.jpg "Tafel nach Thomé, 1885")
+![Sumpfdotterblume](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Illustration_Caltha_palustris0.jpg/500px-Illustration_Caltha_palustris0.jpg "Tafel nach Thomé, 1885")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -168,7 +168,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Typha latifolia*
 
-![Rohrkolben](commons:Illustration Typha latifolia0.jpg "Tafel nach Thomé, 1885")
+![Rohrkolben](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Illustration_Typha_latifolia0.jpg/500px-Illustration_Typha_latifolia0.jpg "Tafel nach Thomé, 1885")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -194,7 +194,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Phragmites australis*
 
-![Schilfrohr](commons:Illustration Phragmites australis0.jpg "Tafel nach Thomé, 1885")
+![Schilfrohr](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Illustration_Phragmites_australis0.jpg/500px-Illustration_Phragmites_australis0.jpg "Tafel nach Thomé, 1885")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -220,7 +220,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Lemna minor*
 
-![Wasserlinse](commons:Lemna minor — Flora Batava — Volume v20.jpg "Tafel nach Flora Batava")
+![Wasserlinse](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Lemna_minor_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v20.jpg/500px-Lemna_minor_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v20.jpg "Tafel nach Flora Batava")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -246,7 +246,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Sphagnum palustre*
 
-![Torfmoos](commons:Haeckel Muscinae.jpg "Tafel nach Haeckel, 1904; Nr. 4")
+![Torfmoos](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Haeckel_Muscinae.jpg/500px-Haeckel_Muscinae.jpg "Tafel nach Haeckel, 1904; Nr. 4")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -272,7 +272,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Drosera rotundifolia*
 
-![Sonnentau](commons:Drosera rotundifolia Sturm.jpg "Tafel nach Sturm, Deutschlands Flora")
+![Sonnentau](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Drosera_rotundifolia_Sturm.jpg/500px-Drosera_rotundifolia_Sturm.jpg "Tafel nach Sturm, Deutschlands Flora")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -298,7 +298,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Fucus vesiculosus*
 
-![Blasentang](commons:Fucus vesiculosus — Flora Batava — Volume v11.jpg "Tafel nach Flora Batava")
+![Blasentang](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Fucus_vesiculosus_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v11.jpg/500px-Fucus_vesiculosus_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v11.jpg "Tafel nach Flora Batava")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -324,7 +324,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Nymphaea lunaris (fiktiv)*
 
-![Mondseerose](commons:Illustration Nymphaea alba0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Nymphaea alba")
+![Mondseerose](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Illustration_Nymphaea_alba0.jpg/500px-Illustration_Nymphaea_alba0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Nymphaea alba")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -350,7 +350,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Phragmites nebulosa (fiktiv)*
 
-![Nebelschilf](commons:Illustration Phragmites australis0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Phragmites australis")
+![Nebelschilf](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Illustration_Phragmites_australis0.jpg/500px-Illustration_Phragmites_australis0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Phragmites australis")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -376,7 +376,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Specularia aquatica (fiktiv)*
 
-![Spiegelalge](commons:Haeckel Siphoneae.jpg "Tafel nach Haeckel, 1904 · Platzhalter: Schlauchalgen")
+![Spiegelalge](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Haeckel_Siphoneae.jpg/500px-Haeckel_Siphoneae.jpg "Tafel nach Haeckel, 1904 · Platzhalter: Schlauchalgen")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -402,7 +402,7 @@ Das Wasser bewahrt Geheimnisse, die dem trockenen Land fremd sind. Unter seiner 
 
 *Lacrima palustris (fiktiv)*
 
-![Moorträne](commons:Drosera longifolia — Flora Batava — Volume v7.jpg "Tafel nach Flora Batava · Platzhalter: Drosera longifolia")
+![Moorträne](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Drosera_longifolia_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg/500px-Drosera_longifolia_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg "Tafel nach Flora Batava · Platzhalter: Drosera longifolia")
 
 | Merkmal | Beschreibung |
 |---|---|

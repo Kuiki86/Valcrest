@@ -1423,15 +1423,14 @@ function manuscriptInline(s){
   return esc(t);
  }).join('');
 }
-const commonsImage=f=>'https://commons.wikimedia.org/w/index.php?title=Special:FilePath/'+encodeURIComponent(f)+'&width=500';
 function manuscriptChapterHtml(c){
  return c.text.replace(/^# [^\n]*\n?/,'').trim().split(/\n\s*\n/).map(block=>{
   if(/^## /.test(block))return '<h3>'+manuscriptInline(block.slice(3))+'</h3>';
   if(/^> /.test(block))return '<blockquote>'+manuscriptInline(block.replace(/^> /gm,''))+'</blockquote>';
   if(/^1\. /.test(block)&&block.split('\n').every(l=>/^\d+\. /.test(l)))return '<ol>'+block.split('\n').map(l=>'<li>'+manuscriptInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
-  // Botanical plate: ![name](commons:File.jpg "caption"), loaded from Wikimedia Commons (see ASSET_LICENSES.md).
-  const plate=block.match(/^!\[([^\]\n]*)\]\(commons:([^"\n]+?) "([^"\n]*)"\)$/);
-  if(plate)return '<figure class="book-plate"><img src="'+esc(commonsImage(plate[2]))+'" alt="'+esc(plate[1])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>'+esc(plate[3])+'</figcaption></figure>';
+  // Botanical plate: ![name](URL "caption"), only from the Wikimedia image server (see ASSET_LICENSES.md).
+  const plate=block.match(/^!\[([^\]\n]*)\]\((https:\/\/thumb\.wikimedia\.org\/[^"\s]+) "([^"\n]*)"\)$/);
+  if(plate)return '<figure class="book-plate"><img src="'+esc(plate[2])+'" alt="'+esc(plate[1])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>'+esc(plate[3])+'</figcaption></figure>';
   // Fact lists ("**Licht:** Sonne" lines or a two-column table): one line per fact.
   const lines=block.split('\n').map(l=>l.trim());
   const facts=lines.length>2&&/^\|[-| ]+\|$/.test(lines[1])&&lines.every(l=>/^\|.*\|$/.test(l))?lines.slice(2).map(l=>{const c=l.slice(1,-1).split('|').map(x=>x.trim());return '**'+c[0]+':** '+c.slice(1).join(' · ')}):lines.length>1&&lines.every(l=>/^\*\*[^*]+:\*\* /.test(l))?lines:null;
