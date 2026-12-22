@@ -2436,6 +2436,504 @@
           }
         ],
         "secrets": []
+      },
+      {
+        "id": "book-herbarium-valcrestis.05-flora-extremis",
+        "name": "Herbarium Valcrestis V – Flora Extremis",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Herbarium Valcrestis V – Flora Extremis\n\n*Magistra Livia Thalwen, Arkanum*"
+          },
+          {
+            "id": "p02",
+            "text": "## Vorwort\n\nDie Grenzen des Wachstums sind nicht die Grenzen des Lebens. In Fels und Sand lernt der Kräuterkundige, Geduld von Widerstandskraft zu unterscheiden.\n\nDie Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung, Pflanzen oder Pilze zu bestimmen, zu sammeln, zu essen oder als Heilmittel zu gebrauchen."
+          },
+          {
+            "id": "p03",
+            "text": "## 01 – Edelweiß\n\n*Leontopodium nivale*\n\n![Edelweiß](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Illustration_Leontopodium_alpinum0.jpg/500px-Illustration_Leontopodium_alpinum0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | alpin |\n| Feuchtigkeit | mäßig trocken |\n| Licht | Sonne |\n| Substrat | Kalkschutt |\n| Saison | Sommer |\n| Verwendbarer Teil | Blütenstand |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind filzige sternförmige Hochblätter.\n\n**Überlieferung:** Bergführer tragen sein Zeichen auf ihren Wegmarken.\n\n**Alchemistische Lehre:** Schutzstabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p04",
+            "text": "## 02 – Steinbrech\n\n*Saxifraga oppositifolia*\n\n![Steinbrech](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Saxifraga_oppositifolia_Atlas_Alpenflora.jpg/500px-Saxifraga_oppositifolia_Atlas_Alpenflora.jpg \"Tafel nach Atlas der Alpenflora, 1882\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | alpin bis arktisch |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Sonne |\n| Substrat | Felsspalten |\n| Saison | Frühling |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind kleine violette Blüten auf dichten Polstern.\n\n**Überlieferung:** Gilt als Zeichen der Beharrlichkeit.\n\n**Alchemistische Lehre:** Neutraler Träger.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p05",
+            "text": "## 03 – Hauswurz\n\n*Sempervivum tectorum*\n\n![Hauswurz](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Sempervivum_tectorum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v12.jpg/500px-Sempervivum_tectorum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v12.jpg \"Tafel nach Flora Batava\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | Stein und Kies |\n| Saison | Sommer |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind fleischige Rosetten.\n\n**Überlieferung:** Ziert Dächer als Schutzsymbol.\n\n**Alchemistische Lehre:** Feuchtigkeitsstabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p06",
+            "text": "## 04 – Sanddorn\n\n*Hippophae rhamnoides*\n\n![Sanddorn](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Hippopha%C3%AB_rhamnoides_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v2.jpg/500px-Hippopha%C3%AB_rhamnoides_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v2.jpg \"Tafel nach Flora Batava\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl gemäßigt |\n| Feuchtigkeit | trocken bis mäßig |\n| Licht | Sonne |\n| Substrat | Sand und Kies |\n| Saison | Herbst |\n| Verwendbarer Teil | Frucht |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind orange Beeren an dornigen Zweigen.\n\n**Überlieferung:** Küstenreisende nennen ihn Sonnenperle.\n\n**Alchemistische Lehre:** Vitalisierung.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p07",
+            "text": "## 05 – Aloe\n\n*Aloe vera*\n\n![Aloe](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Aloe_succotrina_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-007.jpg/330px-Aloe_succotrina_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-007.jpg \"Tafel nach Köhler, 1887 · Vergleichstafel: Aloe succotrina\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | subtropisch |\n| Feuchtigkeit | trocken |\n| Licht | Sonne bis Halbschatten |\n| Substrat | durchlässiger Sandboden |\n| Saison | ganzjährig |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind dicke gezähnte Blätter.\n\n**Überlieferung:** Wüstenhändler zeichnen sie auf Wasserkrüge.\n\n**Alchemistische Lehre:** Trägerstoff.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p08",
+            "text": "## 06 – Wüstenrose\n\n*Adenium obesum*\n\n![Wüstenrose](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Edwards%27s_botanical_register_(Plate_54)_(8409057086).jpg/500px-Edwards%27s_botanical_register_(Plate_54)_(8409057086).jpg \"Tafel nach Edwards’s Botanical Register\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | tropisch trocken |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | steiniger Boden |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind verdickter Stamm und rosa Blüten.\n\n**Überlieferung:** Ein Sinnbild trügerischer Schönheit.\n\n**Alchemistische Lehre:** Unerforscht; giftige Pflanze.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p09",
+            "text": "## 07 – Welwitschie\n\n*Welwitschia mirabilis*\n\n![Welwitschie](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Curtis%27s_botanical_magazine_(8272606272).jpg/500px-Curtis%27s_botanical_magazine_(8272606272).jpg \"Tafel nach Curtis’s Botanical Magazine, 1863\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | Wüste |\n| Feuchtigkeit | sehr trocken |\n| Licht | Sonne |\n| Substrat | Sand |\n| Saison | ganzjährig |\n| Verwendbarer Teil | Blattfragment |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind zwei dauerhaft wachsende bandartige Blätter.\n\n**Überlieferung:** Chronisten nennen sie die Geduld der Erde.\n\n**Alchemistische Lehre:** Keine bekannte Wirkung.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p10",
+            "text": "## 08 – Dattelpalme\n\n*Phoenix dactylifera*\n\n![Dattelpalme](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Planche_botanique_de_Phoenix_dactylifera,_le_dattier_vrai.jpg/500px-Planche_botanique_de_Phoenix_dactylifera,_le_dattier_vrai.jpg \"Botanische Tafel\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | heiß trocken |\n| Feuchtigkeit | Wurzelwasser nötig |\n| Licht | Sonne |\n| Substrat | tiefer Sandboden |\n| Saison | Herbst |\n| Verwendbarer Teil | Frucht |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind gefiederte Krone und Fruchtstände.\n\n**Überlieferung:** Oasen gelten als Rastplätze der Gelehrten.\n\n**Alchemistische Lehre:** Nährstoffträger.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p11",
+            "text": "## 09 – Arktischer Mohn\n\n*Papaver radicatum*\n\n![Arktischer Mohn](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/183_Papaver_dubium,_Papaver_radicatum.jpg/330px-183_Papaver_dubium,_Papaver_radicatum.jpg \"Tafel nach Lindman\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | arktisch |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Sonne |\n| Substrat | Kies |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind gelbliche Blüten an kurzen Stielen.\n\n**Überlieferung:** Erinnert an den kurzen Polarsommer.\n\n**Alchemistische Lehre:** Keine bekannte Wirkung.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p12",
+            "text": "## 10 – Zwergbirke\n\n*Betula nana*\n\n![Zwergbirke](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/372_Betula_nana.jpg/330px-372_Betula_nana.jpg \"Tafel nach Lindman\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | subarktisch |\n| Feuchtigkeit | feucht |\n| Licht | Sonne |\n| Substrat | Moor und Tundra |\n| Saison | Sommer |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind kleine rundliche Blätter.\n\n**Überlieferung:** Nordjäger erkennen an ihr geschützte Senken.\n\n**Alchemistische Lehre:** Neutraler Träger.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p13",
+            "text": "## 11 – Rentierflechte\n\n*Cladonia rangiferina*\n\n![Rentierflechte](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Haeckel_Lichenes.jpg/500px-Haeckel_Lichenes.jpg \"Tafel nach Haeckel, 1904 · Vergleichstafel: Flechten\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | subarktisch |\n| Feuchtigkeit | wechselnd |\n| Licht | Sonne bis Halbschatten |\n| Substrat | saure Böden |\n| Saison | ganzjährig |\n| Verwendbarer Teil | Thallus |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind hellgraue verzweigte Polster.\n\n**Überlieferung:** Wanderer nennen sie grauen Wald.\n\n**Alchemistische Lehre:** Absorptionsmittel.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p14",
+            "text": "## 12 – Lavasteinflechte\n\n*Stereocaulon vesuvianum*\n\n![Lavasteinflechte](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Stereocaulon_condyloideum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v11.jpg/500px-Stereocaulon_condyloideum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v11.jpg \"Tafel nach Flora Batava · Vergleichstafel: Stereocaulon condyloideum\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | vulkanisch |\n| Feuchtigkeit | wechselnd |\n| Licht | Sonne |\n| Substrat | Lavagestein |\n| Saison | ganzjährig |\n| Verwendbarer Teil | Thallus |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind graue korallenartige Verzweigungen.\n\n**Überlieferung:** Erste Besiedlerin erkalteter Feuerberge.\n\n**Alchemistische Lehre:** Mineralischer Träger.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p15",
+            "text": "## 13 – Frostblüte\n\n![Frostblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Soldanella_alpina_Atlas_Alpenflora.jpg/500px-Soldanella_alpina_Atlas_Alpenflora.jpg \"Tafel nach Atlas der Alpenflora, 1882 · Vergleichstafel: Soldanella alpina\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | alpin |\n| Feuchtigkeit | feucht |\n| Licht | Halbschatten |\n| Substrat | Schneerand |\n| Saison | Frühling |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind eisblau schimmernde Glocken.\n\n**Überlieferung:** Soll unter Schnee leise klingen.\n\n**Alchemistische Lehre:** Kälteaktivator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p16",
+            "text": "## 14 – Glutdorn\n\n![Glutdorn](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Euphorbia_milii_var._splendens_Bot._Mag._56._t._2902._1829.jpg/500px-Euphorbia_milii_var._splendens_Bot._Mag._56._t._2902._1829.jpg \"Tafel nach Curtis’s Botanical Magazine, 1829 · Vergleichstafel: Euphorbia milii\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | heiß |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | Vulkanschutt |\n| Saison | Sommer |\n| Verwendbarer Teil | Dorn |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind kupferrote Dornen und dunkle Blätter.\n\n**Überlieferung:** Schmiede erzählen von warmen Schatten.\n\n**Alchemistische Lehre:** Feuerverstärker.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p17",
+            "text": "## 15 – Kristallflechte\n\n![Kristallflechte](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Cladonia_coccinea_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v11.jpg/500px-Cladonia_coccinea_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v11.jpg \"Tafel nach Flora Batava · Vergleichstafel: Cladonia coccinea\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | alpin |\n| Feuchtigkeit | wechselnd |\n| Licht | Sonne |\n| Substrat | Quarzfels |\n| Saison | ganzjährig |\n| Verwendbarer Teil | Thallus |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind glasartige Spitzen.\n\n**Überlieferung:** Bergmagier halten sie für ein Gedächtnis des Steins.\n\n**Alchemistische Lehre:** Schutzbinder.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p18",
+            "text": "## 16 – Aschenwurzel\n\n![Aschenwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Illustration_Artemisia_absinthium0.jpg/500px-Illustration_Artemisia_absinthium0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Artemisia absinthium\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | vulkanisch |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | Ascheboden |\n| Saison | Herbst |\n| Verwendbarer Teil | Wurzel |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind schwarze Wurzel mit silbrigen Adern.\n\n**Überlieferung:** Erscheint nach dem Erlöschen alter Feuer.\n\n**Alchemistische Lehre:** Neutralisator für Feuerwirkungen.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p19",
+            "text": "## Schlusswort\n\nDie Aufzeichnungen sollen als Grundlage weiterer Lehrversuche dienen. Unbekannte Wechselwirkungen bleiben bis zur Prüfung offen."
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-herbarium-valcrestis.06-herba-arcana",
+        "name": "Herbarium Valcrestis VI – Herba Arcana",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Herbarium Valcrestis VI – Herba Arcana\n\n*Magistra Livia Thalwen, Arkanum*"
+          },
+          {
+            "id": "p02",
+            "text": "## Vorwort\n\nMagie ist kein Ersatz für Beobachtung. Eine leuchtende Blüte ist noch kein Beweis für eine wirksame Essenz.\n\nDie Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung, Pflanzen oder Pilze zu bestimmen, zu sammeln, zu essen oder als Heilmittel zu gebrauchen."
+          },
+          {
+            "id": "p03",
+            "text": "## 01 – Ätherlilie\n\n![Ätherlilie](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Lilium_martagon_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v16.jpg/500px-Lilium_martagon_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v16.jpg \"Tafel nach Flora Batava · Vergleichstafel: Lilium martagon\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | feucht |\n| Licht | Halbschatten |\n| Substrat | Humus |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind violette Blüten mit schwebendem Pollen.\n\n**Überlieferung:** Wächst angeblich an alten Sphärenwegen.\n\n**Alchemistische Lehre:** Ätheraktivator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p04",
+            "text": "## 02 – Runenefeu\n\n![Runenefeu](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Illustration_Hedera_helix0.jpg/500px-Illustration_Hedera_helix0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Hedera helix\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Schatten |\n| Substrat | Mauerwerk |\n| Saison | Herbst |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind Blattadern, die wechselnde Zeichen bilden.\n\n**Überlieferung:** Archivare beobachten ihn an versiegelten Toren.\n\n**Alchemistische Lehre:** Runenstabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p05",
+            "text": "## 03 – Sternenkelch\n\n![Sternenkelch](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Aquilegia_vulgaris_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v20.jpg/500px-Aquilegia_vulgaris_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v20.jpg \"Tafel nach Flora Batava · Vergleichstafel: Aquilegia vulgaris\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Halbschatten |\n| Substrat | Humus |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind sternförmiger silberner Kelch.\n\n**Überlieferung:** Sternkundige sammeln seine Zeichnungen.\n\n**Alchemistische Lehre:** Lichtbinder.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p06",
+            "text": "## 04 – Dämmerglöckchen\n\n![Dämmerglöckchen](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Illustration_Campanula_rotundifolia0.jpg/500px-Illustration_Campanula_rotundifolia0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Campanula rotundifolia\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig trocken |\n| Licht | Sonne |\n| Substrat | Wiese |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind violette Glocken öffnen sich in der Dämmerung.\n\n**Überlieferung:** Hirten hören angeblich einen fernen Ton.\n\n**Alchemistische Lehre:** Schallaktivator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p07",
+            "text": "## 05 – Windfedergras\n\n![Windfedergras](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Illustration_Stipa_pennata0.jpg/500px-Illustration_Stipa_pennata0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Stipa pennata\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | Steppe |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | Sand |\n| Saison | Sommer |\n| Verwendbarer Teil | Samenstand |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind federartige Grannen bewegen sich ohne Wind.\n\n**Überlieferung:** Boten tragen sein Symbol.\n\n**Alchemistische Lehre:** Bewegungsverstärker.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p08",
+            "text": "## 06 – Donnerdistel\n\n![Donnerdistel](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Eryngium_alpinum_Atlas_Alpenflora.jpg/500px-Eryngium_alpinum_Atlas_Alpenflora.jpg \"Tafel nach Atlas der Alpenflora, 1882 · Vergleichstafel: Eryngium alpinum\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | alpin |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Sonne |\n| Substrat | Kalkboden |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind metallisch blaue Dornen.\n\n**Überlieferung:** Nach Gewittern soll sie heller erscheinen.\n\n**Alchemistische Lehre:** Elektricaverstärker.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p09",
+            "text": "## 07 – Schattenorchidee\n\n![Schattenorchidee](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Epipogium_aphyllum_Sturm16.jpg/500px-Epipogium_aphyllum_Sturm16.jpg \"Tafel nach Sturm, Deutschlands Flora · Vergleichstafel: Epipogium aphyllum\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | feucht |\n| Licht | Schatten |\n| Substrat | Waldhumus |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind blasse Blüte ohne sichtbare grüne Blätter.\n\n**Überlieferung:** Wird in Geschichten nur von Verirrten gesehen.\n\n**Alchemistische Lehre:** Schattenbinder.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p10",
+            "text": "## 08 – Zeitklee\n\n![Zeitklee](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Illustration_Trifolium_repens0.jpg/500px-Illustration_Trifolium_repens0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Trifolium repens\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Sonne |\n| Substrat | Wiese |\n| Saison | Sommer |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind vier Blätter altern unterschiedlich schnell.\n\n**Überlieferung:** Uhrmacher streiten über seine Bedeutung.\n\n**Alchemistische Lehre:** Wirkungsverlängerer.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p11",
+            "text": "## 09 – Sphärenmohn\n\n![Sphärenmohn](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Papaver_rhoeas_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v4.jpg/500px-Papaver_rhoeas_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v4.jpg \"Tafel nach Flora Batava · Vergleichstafel: Papaver rhoeas\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | lockerer Boden |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind durchscheinende konzentrische Blütenblätter.\n\n**Überlieferung:** Erscheint in Träumen von Reisenden.\n\n**Alchemistische Lehre:** Unerforscht.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p12",
+            "text": "## 10 – Spiegelrose\n\n![Spiegelrose](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Illustration_Rosa_canina0.jpg/500px-Illustration_Rosa_canina0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Rosa canina\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Sonne |\n| Substrat | Hecke |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind glänzende Blütenunterseiten.\n\n**Überlieferung:** Soll fremde Farben zurückwerfen.\n\n**Alchemistische Lehre:** Illusionsstabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p13",
+            "text": "## 11 – Gravitationsgras\n\n![Gravitationsgras](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Festuca_ovina_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v8.jpg/500px-Festuca_ovina_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v8.jpg \"Tafel nach Flora Batava · Vergleichstafel: Festuca ovina\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | alpin |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | Fels |\n| Saison | Sommer |\n| Verwendbarer Teil | Halm |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind Halme neigen sich zum nächsten Stein.\n\n**Überlieferung:** Mechanica-Schüler untersuchen seine Krümmung.\n\n**Alchemistische Lehre:** Schwerebinder.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p14",
+            "text": "## 12 – Resonanzmoos\n\n![Resonanzmoos](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Polytrichum_commune_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v8.jpg/500px-Polytrichum_commune_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v8.jpg \"Tafel nach Flora Batava · Vergleichstafel: Polytrichum commune\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | feucht |\n| Licht | Halbschatten |\n| Substrat | saurer Boden |\n| Saison | ganzjährig |\n| Verwendbarer Teil | Polster |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind zitternde grüne Spitzen.\n\n**Überlieferung:** In stillen Hallen wächst es kreisförmig.\n\n**Alchemistische Lehre:** Schallstabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p15",
+            "text": "## 13 – Nullblume\n\n![Nullblume](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Monotropa_uniflora-2,_by_Mary_Vaux_Walcott.jpg/330px-Monotropa_uniflora-2,_by_Mary_Vaux_Walcott.jpg \"Tafel nach Walcott · Vergleichstafel: Monotropa uniflora\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | feucht |\n| Licht | Schatten |\n| Substrat | Waldhumus |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind farblose nickende Blüten.\n\n**Überlieferung:** Magier berichten von stillen Zaubern in ihrer Nähe.\n\n**Alchemistische Lehre:** Magischer Inhibitor.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p16",
+            "text": "## 14 – Traumranke\n\n![Traumranke](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flore_pittoresque_et_m%C3%A9dicale_des_Antilles_(Pl._34)_BHL3481320.jpg/500px-Flore_pittoresque_et_m%C3%A9dicale_des_Antilles_(Pl._34)_BHL3481320.jpg \"Tafel nach Descourtilz · Vergleichstafel: Passiflora caerulea\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm |\n| Feuchtigkeit | feucht |\n| Licht | Halbschatten |\n| Substrat | Humus |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind verschlungene violette Fäden.\n\n**Überlieferung:** Erscheint auf alten Schlafkammermalereien.\n\n**Alchemistische Lehre:** Traumträger.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p17",
+            "text": "## 15 – Phönixsamen\n\n![Phönixsamen](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Banksia_serrata_watercolour_from_Bank%27s_Florilegium.jpg/500px-Banksia_serrata_watercolour_from_Bank%27s_Florilegium.jpg \"Tafel nach Banks’ Florilegium · Vergleichstafel: Banksia serrata\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm trocken |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | Sand |\n| Saison | Herbst |\n| Verwendbarer Teil | Samen |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind rote Samenhülle mit goldener Naht.\n\n**Überlieferung:** Gilt als Sinnbild des Neubeginns.\n\n**Alchemistische Lehre:** Regenerationsaktivator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p18",
+            "text": "## 16 – Leerseide\n\n![Leerseide](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Illustration_Cuscuta_europaea0.jpg/500px-Illustration_Cuscuta_europaea0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Cuscuta europaea\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Halbschatten |\n| Substrat | Wirtspflanzen |\n| Saison | Sommer |\n| Verwendbarer Teil | Ranke |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind blasse fadenartige Ranken.\n\n**Überlieferung:** Gelehrte streiten über ihre Herkunft.\n\n**Alchemistische Lehre:** Keine nachgewiesene Wirkung.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p19",
+            "text": "## Schlusswort\n\nDie Aufzeichnungen sollen als Grundlage weiterer Lehrversuche dienen. Unbekannte Wechselwirkungen bleiben bis zur Prüfung offen."
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-herbarium-valcrestis.07-catalysatores",
+        "name": "Herbarium Valcrestis VII – Catalysatores",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Herbarium Valcrestis VII – Catalysatores\n\n*Magistra Livia Thalwen, Arkanum*"
+          },
+          {
+            "id": "p02",
+            "text": "## Vorwort\n\nEin guter Katalysator muss nicht selbst heilen. Er kann zwei Wirkungen miteinander versöhnen, ohne eine dritte hervorzurufen.\n\nDie Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung, Pflanzen oder Pilze zu bestimmen, zu sammeln, zu essen oder als Heilmittel zu gebrauchen."
+          },
+          {
+            "id": "p03",
+            "text": "## 01 – Eibischblatt\n\n*Althaea officinalis*\n\n![Eibischblatt](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Althaea_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-008.jpg/330px-Althaea_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-008.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | feucht |\n| Licht | Sonne |\n| Substrat | Lehm |\n| Saison | Sommer |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind weiche graugrüne Blätter.\n\n**Überlieferung:** Braumeister schätzen seine sanfte Erscheinung.\n\n**Alchemistische Lehre:** Trägerstoff.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p04",
+            "text": "## 02 – Leinsamen\n\n*Linum usitatissimum*\n\n![Leinsamen](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Linum_usitatissimum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-088.jpg/330px-Linum_usitatissimum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-088.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Sonne |\n| Substrat | Ackerboden |\n| Saison | Sommer |\n| Verwendbarer Teil | Samen |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind glatte braune Samen.\n\n**Überlieferung:** Steht in Werkstattwappen für Zusammenhalt.\n\n**Alchemistische Lehre:** Stabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p05",
+            "text": "## 03 – Akaziengummi\n\n*Senegalia senegal*\n\n![Akaziengummi](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Acacia_senegal_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-004.jpg/330px-Acacia_senegal_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-004.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | tropisch trocken |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | Sand |\n| Saison | Trockenzeit |\n| Verwendbarer Teil | Pflanzengummi |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind helle Gummitropfen an Zweigen.\n\n**Überlieferung:** Karawanen handeln mit dem Material.\n\n**Alchemistische Lehre:** Bindemittel.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p06",
+            "text": "## 04 – Johannisbrot\n\n*Ceratonia siliqua*\n\n![Johannisbrot](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Illustration_Ceratonia_siliqua0.jpg/500px-Illustration_Ceratonia_siliqua0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | mediterran |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | Kalkboden |\n| Saison | Herbst |\n| Verwendbarer Teil | Frucht |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind lange braune Hülsen.\n\n**Überlieferung:** Händler nennen es Vorrat der Reise.\n\n**Alchemistische Lehre:** Neutraler Träger.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p07",
+            "text": "## 05 – Pektinapfel\n\n*Malus domestica*\n\n![Pektinapfel](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Malus_domestica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-108.jpg/330px-Malus_domestica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-108.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Sonne |\n| Substrat | Lehm |\n| Saison | Herbst |\n| Verwendbarer Teil | Frucht |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind runde Früchte mit festem Fruchtfleisch.\n\n**Überlieferung:** Obstgärten liefern Material für Lehrversuche.\n\n**Alchemistische Lehre:** Stabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p08",
+            "text": "## 06 – Guarbohne\n\n*Cyamopsis tetragonoloba*\n\n![Guarbohne](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/American_medicinal_plants_(Plate_51)_(6025404227).jpg/500px-American_medicinal_plants_(Plate_51)_(6025404227).jpg \"Tafel nach Millspaugh, 1887 · Vergleichstafel: Phaseolus vulgaris\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm trocken |\n| Feuchtigkeit | mäßig trocken |\n| Licht | Sonne |\n| Substrat | Sand |\n| Saison | Sommer |\n| Verwendbarer Teil | Samen |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind schmale Hülsen.\n\n**Überlieferung:** Aus südlichen Gärten überliefert.\n\n**Alchemistische Lehre:** Bindemittel.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p09",
+            "text": "## 07 – Seifenkraut\n\n*Saponaria officinalis*\n\n![Seifenkraut](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Saponaria_officinalis_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v10.jpg/500px-Saponaria_officinalis_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v10.jpg \"Tafel nach Flora Batava\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Sonne |\n| Substrat | Uferboden |\n| Saison | Sommer |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind rosa Blüten und gegenständige Blätter.\n\n**Überlieferung:** Werkstätten kennen sein Zeichen.\n\n**Alchemistische Lehre:** Reinigungszusatz.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p10",
+            "text": "## 08 – Färberwaid\n\n*Isatis tinctoria*\n\n![Färberwaid](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Isatis_tinctoria_Sturm28.jpg/500px-Isatis_tinctoria_Sturm28.jpg \"Tafel nach Sturm, Deutschlands Flora\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig trocken |\n| Licht | Sonne |\n| Substrat | Kalkboden |\n| Saison | Sommer |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind gelbe Blüten und blaugrüne Blätter.\n\n**Überlieferung:** Färber bewahren alte Musterbücher.\n\n**Alchemistische Lehre:** Farbmarker ohne Magie.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p11",
+            "text": "## 09 – Harzkiefer\n\n*Pinus sylvestris*\n\n![Harzkiefer](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Illustration_Pinus_sylvestris0.jpg/500px-Illustration_Pinus_sylvestris0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl gemäßigt |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | Sand |\n| Saison | ganzjährig |\n| Verwendbarer Teil | Harz |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind rötliche Rinde und paarige Nadeln.\n\n**Überlieferung:** Waldhandwerker kennen ihren Duft.\n\n**Alchemistische Lehre:** Harzträger.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p12",
+            "text": "## 10 – Carrageen\n\n*Chondrus crispus*\n\n![Carrageen](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Chondrus_crispus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-034.jpg/330px-Chondrus_crispus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-034.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühle Küste |\n| Feuchtigkeit | überflutet |\n| Licht | Halbschatten |\n| Substrat | Meeresfels |\n| Saison | Sommer |\n| Verwendbarer Teil | Thallus |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind verzweigte rötliche Alge.\n\n**Überlieferung:** Küstenbrauer nennen sie Meeresband.\n\n**Alchemistische Lehre:** Stabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p13",
+            "text": "## 11 – Agaralge\n\n*Gelidium corneum*\n\n![Agaralge](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Gelidium_pulchellum_as_Fucus_corneus_var._pulchellus_in_Turner_1819.jpg/250px-Gelidium_pulchellum_as_Fucus_corneus_var._pulchellus_in_Turner_1819.jpg \"Tafel nach Turner, 1819 · Vergleichstafel: Gelidium pulchellum\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warme Küste |\n| Feuchtigkeit | überflutet |\n| Licht | Halbschatten |\n| Substrat | Meeresfels |\n| Saison | Sommer |\n| Verwendbarer Teil | Thallus |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind zähe rote Verzweigungen.\n\n**Überlieferung:** Hafenwerkstätten nutzen ihr Bild als Siegel.\n\n**Alchemistische Lehre:** Trägerstoff.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p14",
+            "text": "## 12 – Hopfen\n\n*Humulus lupulus*\n\n![Hopfen](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Humulus_lupulus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-072.jpg/330px-Humulus_lupulus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-072.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | feucht |\n| Licht | Sonne |\n| Substrat | Humus |\n| Saison | Herbst |\n| Verwendbarer Teil | Zapfen |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind kletternde Triebe und grüne Zapfen.\n\n**Überlieferung:** Brauer nennen ihn den Wächter des Fasses.\n\n**Alchemistische Lehre:** Wirkungsverlängerer.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p15",
+            "text": "## 13 – Zwillingsranke\n\n![Zwillingsranke](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Lonicera_periclymenum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v1.jpg/500px-Lonicera_periclymenum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v1.jpg \"Tafel nach Flora Batava · Vergleichstafel: Lonicera periclymenum\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | feucht |\n| Licht | Halbschatten |\n| Substrat | Humus |\n| Saison | Sommer |\n| Verwendbarer Teil | Ranke |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind zwei Triebe wachsen spiegelbildlich.\n\n**Überlieferung:** Alchemisten sehen darin das Zeichen der Verbindung.\n\n**Alchemistische Lehre:** Bindekatalysator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p16",
+            "text": "## 14 – Gleichgewichtsblüte\n\n![Gleichgewichtsblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Viola_tricolor_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-280.jpg/330px-Viola_tricolor_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-280.jpg \"Tafel nach Köhler, 1887 · Vergleichstafel: Viola tricolor\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Sonne |\n| Substrat | Wiese |\n| Saison | Frühling |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind drei gleichmäßig verteilte Farben.\n\n**Überlieferung:** Lehrlinge zeichnen sie in ihre Prüfungshefte.\n\n**Alchemistische Lehre:** Neutralisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p17",
+            "text": "## 15 – Echowurzel\n\n![Echowurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Geum_urbanum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v1.jpg/500px-Geum_urbanum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v1.jpg \"Tafel nach Flora Batava · Vergleichstafel: Geum urbanum\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | feucht |\n| Licht | Halbschatten |\n| Substrat | Humus |\n| Saison | Herbst |\n| Verwendbarer Teil | Wurzel |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind ringförmige Adern im Wurzelbild.\n\n**Überlieferung:** Soll einen vergangenen Zauber nachahmen.\n\n**Alchemistische Lehre:** Wirkungsverlängerer.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p18",
+            "text": "## 16 – Siegelmoos\n\n![Siegelmoos](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Haeckel_Muscinae.jpg/500px-Haeckel_Muscinae.jpg \"Tafel nach Haeckel, 1904 · Vergleichstafel: Laubmoose\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | sehr feucht |\n| Licht | Halbschatten |\n| Substrat | Moor |\n| Saison | ganzjährig |\n| Verwendbarer Teil | Polster |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind dichtes Polster mit goldenen Spitzen.\n\n**Überlieferung:** Bibliothekare nennen es den stillen Verschluss.\n\n**Alchemistische Lehre:** Magischer Stabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p19",
+            "text": "## Schlusswort\n\nDie Aufzeichnungen sollen als Grundlage weiterer Lehrversuche dienen. Unbekannte Wechselwirkungen bleiben bis zur Prüfung offen."
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-herbarium-valcrestis.08-flora-venenata",
+        "name": "Herbarium Valcrestis VIII – Flora Venenata",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Herbarium Valcrestis VIII – Flora Venenata\n\n*Magistra Livia Thalwen, Arkanum*"
+          },
+          {
+            "id": "p02",
+            "text": "## Vorwort\n\nKenntnis einer Gefahr ist keine Einladung, sie zu erproben. Dieses Kapitel dient der Erkennung von Risiken und der Lehre des Arkanums.\n\nDie Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung, Pflanzen oder Pilze zu bestimmen, zu sammeln, zu essen oder als Heilmittel zu gebrauchen. Viele der beschriebenen Gewächse sind giftig, einige tödlich."
+          },
+          {
+            "id": "p03",
+            "text": "## 01 – Tollkirsche\n\n*Atropa belladonna*\n\n![Tollkirsche](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Atropa_belladonna_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-018.jpg/330px-Atropa_belladonna_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-018.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Halbschatten |\n| Substrat | Humus |\n| Saison | Sommer |\n| Verwendbarer Teil | Bildprobe |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind dunkle glänzende Beeren und Glockenblüten.\n\n**Überlieferung:** Warnzeichen an alten Kräuterkammern.\n\n**Alchemistische Lehre:** Gefahrenkunde; keine Brauanleitung.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p04",
+            "text": "## 02 – Eisenhut\n\n*Aconitum napellus*\n\n![Eisenhut](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Illustration_Aconitum_napellus0.jpg/500px-Illustration_Aconitum_napellus0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | feucht |\n| Licht | Halbschatten |\n| Substrat | Bergwiese |\n| Saison | Sommer |\n| Verwendbarer Teil | Bildprobe |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind blaue helmförmige Blüten.\n\n**Überlieferung:** Steht in Chroniken für verborgene Gefahr.\n\n**Alchemistische Lehre:** Gefahrenkunde.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p05",
+            "text": "## 03 – Fingerhut\n\n*Digitalis purpurea*\n\n![Fingerhut](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Illustration_Digitalis_purpurea0.jpg/500px-Illustration_Digitalis_purpurea0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Halbschatten |\n| Substrat | saurer Boden |\n| Saison | Sommer |\n| Verwendbarer Teil | Bildprobe |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind hohe Trauben röhrenförmiger Blüten.\n\n**Überlieferung:** Waldmärchen nennen ihn Feenhandschuh.\n\n**Alchemistische Lehre:** Gefahrenkunde.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p06",
+            "text": "## 04 – Herbstzeitlose\n\n*Colchicum autumnale*\n\n![Herbstzeitlose](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Illustration_Colchicum_autumnale0.jpg/500px-Illustration_Colchicum_autumnale0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | feucht |\n| Licht | Sonne |\n| Substrat | Wiese |\n| Saison | Herbst |\n| Verwendbarer Teil | Bildprobe |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind rosa Blüten erscheinen im Herbst.\n\n**Überlieferung:** Erinnert an trügerische Jahreszeiten.\n\n**Alchemistische Lehre:** Gefahrenkunde.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p07",
+            "text": "## 05 – Maiglöckchen\n\n*Convallaria majalis*\n\n![Maiglöckchen](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Illustration_Convallaria_majalis0.jpg/500px-Illustration_Convallaria_majalis0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Schatten |\n| Substrat | Humus |\n| Saison | Frühling |\n| Verwendbarer Teil | Bildprobe |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind weiße Glocken und breite Blätter.\n\n**Überlieferung:** Symbol der Schönheit mit verborgener Gefahr.\n\n**Alchemistische Lehre:** Gefahrenkunde.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p08",
+            "text": "## 06 – Eibe\n\n*Taxus baccata*\n\n![Eibe](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Illustration_Taxus_baccata0.jpg/500px-Illustration_Taxus_baccata0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Schatten |\n| Substrat | Kalkboden |\n| Saison | Herbst |\n| Verwendbarer Teil | Bildprobe |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind dunkle Nadeln und rote Samenmäntel.\n\n**Überlieferung:** Wächst in Geschichten an alten Grabstätten.\n\n**Alchemistische Lehre:** Gefahrenkunde.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p09",
+            "text": "## 07 – Seidelbast\n\n*Daphne mezereum*\n\n![Seidelbast](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Illustration_Daphne_mezereum0.jpg/500px-Illustration_Daphne_mezereum0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Halbschatten |\n| Substrat | Kalkboden |\n| Saison | Frühling |\n| Verwendbarer Teil | Bildprobe |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind rosa Blüten an kahlen Zweigen.\n\n**Überlieferung:** Wanderer warnen vor dem verführerischen Duft.\n\n**Alchemistische Lehre:** Gefahrenkunde.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p10",
+            "text": "## 08 – Goldregen\n\n*Laburnum anagyroides*\n\n![Goldregen](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Afbeeldingen_der_fraaiste,_meest_uitheemsche_boomen_en_heesters_(Plate_97)_(7899822176).jpg/500px-Afbeeldingen_der_fraaiste,_meest_uitheemsche_boomen_en_heesters_(Plate_97)_(7899822176).jpg \"Tafel nach Krauss, 1802\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig trocken |\n| Licht | Sonne |\n| Substrat | Kalkboden |\n| Saison | Frühling |\n| Verwendbarer Teil | Bildprobe |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind hängende gelbe Blütentrauben.\n\n**Überlieferung:** Goldene Farbe gilt nicht als Zeichen der Güte.\n\n**Alchemistische Lehre:** Gefahrenkunde.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p11",
+            "text": "## 09 – Fliegenpilz\n\n*Amanita muscaria*\n\n![Fliegenpilz](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Agaricus_muscarius_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg/500px-Agaricus_muscarius_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg \"Tafel nach Flora Batava\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl gemäßigt |\n| Feuchtigkeit | feucht |\n| Licht | Halbschatten |\n| Substrat | Waldboden |\n| Saison | Herbst |\n| Verwendbarer Teil | Bildprobe |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind roter Hut mit hellen Flocken.\n\n**Überlieferung:** Erscheint in Märchen der Waldgeister.\n\n**Alchemistische Lehre:** Gefahrenkunde.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p12",
+            "text": "## 10 – Grüner Knollenblätterpilz\n\n*Amanita phalloides*\n\n![Grüner Knollenblätterpilz](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Bresadola_-_Amanita_phalloides.png/500px-Bresadola_-_Amanita_phalloides.png \"Tafel nach Bresadola\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | feucht |\n| Licht | Schatten |\n| Substrat | Waldboden |\n| Saison | Herbst |\n| Verwendbarer Teil | Bildprobe |\n| Seltenheit | regional |\n\n**Botanik:** Kennzeichnend sind olivfarbener Hut und helle Lamellen.\n\n**Überlieferung:** Lehrmeister verwenden sein Bild als Warnsymbol.\n\n**Alchemistische Lehre:** Gefahrenkunde.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p13",
+            "text": "## 11 – Natterndorn\n\n![Natterndorn](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Illustration_Berberis_vulgaris0.jpg/500px-Illustration_Berberis_vulgaris0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Berberis vulgaris\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | Hecke |\n| Saison | Herbst |\n| Verwendbarer Teil | Essenz |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind schwarze Dornen mit violetten Spitzen.\n\n**Überlieferung:** Soll an verlassenen Schlangenaltären wachsen.\n\n**Alchemistische Lehre:** Verursacht Schwäche.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p14",
+            "text": "## 12 – Nebelgiftblüte\n\n![Nebelgiftblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Datura_stramonium_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-051.jpg/330px-Datura_stramonium_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-051.jpg \"Tafel nach Köhler, 1887 · Vergleichstafel: Datura stramonium\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Sonne |\n| Substrat | Schuttboden |\n| Saison | Sommer |\n| Verwendbarer Teil | Essenz |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind graue Trichterblüten mit Nebelschleier.\n\n**Überlieferung:** In Geschichten verliert sich dort die Orientierung.\n\n**Alchemistische Lehre:** Verursacht Verwirrung.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p15",
+            "text": "## 13 – Schweigekelch\n\n![Schweigekelch](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Illustration_Arum_maculatum0.jpg/500px-Illustration_Arum_maculatum0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Arum maculatum\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | feucht |\n| Licht | Schatten |\n| Substrat | Humus |\n| Saison | Frühling |\n| Verwendbarer Teil | Essenz |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind dunkler Kelch mit silbernem Rand.\n\n**Überlieferung:** Soll selbst Echos verschlucken.\n\n**Alchemistische Lehre:** Lässt verstummen.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p16",
+            "text": "## 14 – Bannsalbei\n\n![Bannsalbei](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Salvia_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-126.jpg/330px-Salvia_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-126.jpg \"Tafel nach Köhler, 1887 · Vergleichstafel: Salvia officinalis\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm gemäßigt |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | Kalkboden |\n| Saison | Sommer |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind weiße Adern auf blaugrünen Blättern.\n\n**Überlieferung:** Heiler des Arkanums tragen sein Zeichen.\n\n**Alchemistische Lehre:** Neutralisator für magische Gifte.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p17",
+            "text": "## 15 – Reinherzblüte\n\n![Reinherzblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Bellis_perennis_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v1.jpg/500px-Bellis_perennis_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v1.jpg \"Tafel nach Flora Batava · Vergleichstafel: Bellis perennis\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Sonne |\n| Substrat | Wiese |\n| Saison | Frühling |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind weiße Blüten mit grünem Zentrum.\n\n**Überlieferung:** Gilt als Zeichen der Rückkehr zur Klarheit.\n\n**Alchemistische Lehre:** Gegenmittelbinder.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p18",
+            "text": "## 16 – Wächterwurz\n\n![Wächterwurz](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Gentiana_lutea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-066.jpg/330px-Gentiana_lutea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-066.jpg \"Tafel nach Köhler, 1887 · Vergleichstafel: Gentiana lutea\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | alpin |\n| Feuchtigkeit | mäßig feucht |\n| Licht | Sonne |\n| Substrat | Bergwiese |\n| Saison | Herbst |\n| Verwendbarer Teil | Wurzel |\n| Seltenheit | selten |\n\n**Botanik:** Kennzeichnend sind goldene Wurzel mit ringförmigen Narben.\n\n**Überlieferung:** Wächter tragen ihr Bild auf Schutzamuletten.\n\n**Alchemistische Lehre:** Resistenzstabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht."
+          },
+          {
+            "id": "p19",
+            "text": "## Schlusswort\n\nDie Aufzeichnungen sollen als Grundlage weiterer Lehrversuche dienen. Unbekannte Wechselwirkungen bleiben bis zur Prüfung offen."
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-herbarium-valcrestis.09-flora-obscura",
+        "name": "Herbarium Valcrestis IX – Flora Obscura",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Herbarium Valcrestis IX – Flora Obscura\n\n*Magistra Livia Thalwen, Arkanum*"
+          },
+          {
+            "id": "p02",
+            "text": "## Vorwort\n\nEin leeres Feld im Register ist ehrlicher als eine erfundene Gewissheit. Dieses Buch sammelt Zeugnisse, nicht Beweise. Wo ein Fund fehlt, bleibt die Frage offen.\n\nDie Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung, Pflanzen oder Pilze zu bestimmen, zu sammeln, zu essen oder als Heilmittel zu gebrauchen."
+          },
+          {
+            "id": "p03",
+            "text": "## 01 – Sternenflechte\n\n*Lichen astralis*\n\n![Sternenflechte](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Lichen_parietinus_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v9.jpg/500px-Lichen_parietinus_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v9.jpg \"Tafel nach Flora Batava · Vergleichstafel: Xanthoria parietina\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | alpin |\n| Feuchtigkeit | trocken |\n| Licht | Sonne |\n| Substrat | Granit |\n| Saison | Winter |\n| Verwendbarer Teil | Flechtenthallus |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Silbrige Rosetten mit sternförmigen Rissen.\n\n**Überlieferung:** Hirten erzählen, sie wachse an Orten gefallener Sterne.\n\n**Alchemistische Lehre:** Unbekannt; möglicher Lichtkatalysator.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p04",
+            "text": "## 02 – Glasorchidee\n\n*Orchis vitrea*\n\n![Glasorchidee](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Haeckel_Orchidae.jpg/500px-Haeckel_Orchidae.jpg \"Tafel nach Haeckel, 1904 · Vergleichstafel: Orchideen\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | tropisch |\n| Feuchtigkeit | hoch |\n| Licht | Halbschatten |\n| Substrat | Baumrinde |\n| Saison | Frühling |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Durchscheinende Blüten mit spröden Adern.\n\n**Überlieferung:** Ein Exemplar soll im Gewächshaus des Arkanums bei Glockenschlag zerfallen sein.\n\n**Alchemistische Lehre:** Unerforscht.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p05",
+            "text": "## 03 – Uhrwurzel\n\n*Radix horaria*\n\n![Uhrwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Paris_quadrifolia_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v9.jpg/500px-Paris_quadrifolia_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v9.jpg \"Tafel nach Flora Batava · Vergleichstafel: Paris quadrifolia\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Schatten |\n| Substrat | Humus |\n| Saison | Herbst |\n| Verwendbarer Teil | Wurzel |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Konzentrische Knoten an einer kurzen Wurzel.\n\n**Überlieferung:** Die Ringe wurden einst als Lebensjahre gedeutet.\n\n**Alchemistische Lehre:** Vermuteter Zeitwirkungsstabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p06",
+            "text": "## 04 – Aschenlilie\n\n*Lilium cinereum*\n\n![Aschenlilie](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Lilium_martagon_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v16.jpg/500px-Lilium_martagon_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v16.jpg \"Tafel nach Flora Batava · Vergleichstafel: Lilium martagon\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | vulkanisch |\n| Feuchtigkeit | gering |\n| Licht | Sonne |\n| Substrat | Ascheboden |\n| Saison | Sommer |\n| Verwendbarer Teil | Zwiebel |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Graue Blüten mit rostfarbenen Spitzen.\n\n**Überlieferung:** Nach einem Brand erschien sie der Legende nach vor allen anderen Gewächsen.\n\n**Alchemistische Lehre:** Möglicher Wärmestabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p07",
+            "text": "## 05 – Traumdistel\n\n*Carduus somnii*\n\n![Traumdistel](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Illustration_Echinops_sphaerocephalus0.jpg/500px-Illustration_Echinops_sphaerocephalus0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Echinops sphaerocephalus\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | gering |\n| Licht | Sonne |\n| Substrat | Sandboden |\n| Saison | Sommer |\n| Verwendbarer Teil | Blütenkopf |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Violette Köpfe mit weichen silbrigen Stacheln.\n\n**Überlieferung:** Wanderer berichten von wiederkehrenden Träumen nahe ihren Beständen.\n\n**Alchemistische Lehre:** Unerforscht.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p08",
+            "text": "## 06 – Echomoos\n\n*Muscus resonans*\n\n![Echomoos](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Haeckel_Hepaticae.jpg/500px-Haeckel_Hepaticae.jpg \"Tafel nach Haeckel, 1904 · Vergleichstafel: Lebermoose\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | hoch |\n| Licht | Schatten |\n| Substrat | feuchter Fels |\n| Saison | ganzjährig |\n| Verwendbarer Teil | Polster |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Kleine trichterartige Polster.\n\n**Überlieferung:** In einer Höhle sollen seine Polster auf Gesang gezittert haben.\n\n**Alchemistische Lehre:** Möglicher Schallkatalysator.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p09",
+            "text": "## 07 – Dämmerkelch\n\n*Calyx crepusculi*\n\n![Dämmerkelch](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Aquilegia_vulgaris_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v20.jpg/500px-Aquilegia_vulgaris_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v20.jpg \"Tafel nach Flora Batava · Vergleichstafel: Aquilegia vulgaris\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Halbschatten |\n| Substrat | Waldboden |\n| Saison | Herbst |\n| Verwendbarer Teil | Kelch |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Dunkle Kelche öffnen sich bei Dämmerung.\n\n**Überlieferung:** Die Nachtwächter tragen sein Zeichen auf alten Laternen.\n\n**Alchemistische Lehre:** Möglicher Licht-Schatten-Binder.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p10",
+            "text": "## 08 – Namenlose Ranke\n\n*Vitis innominata*\n\n![Namenlose Ranke](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flore_pittoresque_et_m%C3%A9dicale_des_Antilles_(Pl._34)_BHL3481320.jpg/500px-Flore_pittoresque_et_m%C3%A9dicale_des_Antilles_(Pl._34)_BHL3481320.jpg \"Tafel nach Descourtilz · Vergleichstafel: Passiflora caerulea\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm |\n| Feuchtigkeit | hoch |\n| Licht | Halbschatten |\n| Substrat | Humus |\n| Saison | Sommer |\n| Verwendbarer Teil | Ranke |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Blätter wechseln entlang des Triebes ihre Form.\n\n**Überlieferung:** Drei Herbarien führen dasselbe Gewächs unter verschiedenen Namen.\n\n**Alchemistische Lehre:** Keine bestätigte Wirkung.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p11",
+            "text": "## 09 – Knochenblüte\n\n*Flos ossium*\n\n![Knochenblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Monotropa_uniflora-2,_by_Mary_Vaux_Walcott.jpg/330px-Monotropa_uniflora-2,_by_Mary_Vaux_Walcott.jpg \"Tafel nach Walcott · Vergleichstafel: Monotropa uniflora\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | trockenwarm |\n| Feuchtigkeit | gering |\n| Licht | Sonne |\n| Substrat | Kalkboden |\n| Saison | Frühling |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Elfenbeinfarbene röhrenartige Blüten.\n\n**Überlieferung:** Alte Grabgärten sollen besonders große Exemplare beherbergen.\n\n**Alchemistische Lehre:** Unbekannt.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p12",
+            "text": "## 10 – Nachtperle\n\n*Bacca noctis*\n\n![Nachtperle](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Actaea_spicata_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v17.jpg/500px-Actaea_spicata_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v17.jpg \"Tafel nach Flora Batava · Vergleichstafel: Actaea spicata\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | mittel |\n| Licht | Schatten |\n| Substrat | saurer Humus |\n| Saison | Herbst |\n| Verwendbarer Teil | Frucht |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Schwarze Früchte mit perlmuttartigem Glanz.\n\n**Überlieferung:** Ein altes Inventar verzeichnet eine Frucht in einem versiegelten Glas.\n\n**Alchemistische Lehre:** Unerforscht.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p13",
+            "text": "## 11 – Spiegelfarn\n\n*Filix specularis*\n\n![Spiegelfarn](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Illustration_Asplenium_scolopendrium0.jpg/500px-Illustration_Asplenium_scolopendrium0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Asplenium scolopendrium\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | hoch |\n| Licht | Schatten |\n| Substrat | Felsspalten |\n| Saison | Sommer |\n| Verwendbarer Teil | Wedel |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Paarige Wedel mit glänzender Unterseite.\n\n**Überlieferung:** Zeichner berichten von irritierenden Spiegelungen im Tau.\n\n**Alchemistische Lehre:** Möglicher Illusionsstabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p14",
+            "text": "## 12 – Windschriftgras\n\n*Gramen scriptum*\n\n![Windschriftgras](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Illustration_Stipa_pennata0.jpg/500px-Illustration_Stipa_pennata0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Stipa pennata\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | steppe |\n| Feuchtigkeit | gering |\n| Licht | Sonne |\n| Substrat | Sand |\n| Saison | Sommer |\n| Verwendbarer Teil | Halm |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Gebogene Halme mit dunklen Querlinien.\n\n**Überlieferung:** Nomaden lesen darin keine Zukunft, sondern die Richtung vergangener Stürme.\n\n**Alchemistische Lehre:** Keine bestätigte Wirkung.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p15",
+            "text": "## 13 – Leerenblüte\n\n*Flos vacui*\n\n![Leerenblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Illustration_Anemone_nemorosa0.jpg/500px-Illustration_Anemone_nemorosa0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Anemone nemorosa\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | unbekannt |\n| Feuchtigkeit | unbekannt |\n| Licht | unbekannt |\n| Substrat | unbekannt |\n| Saison | unbekannt |\n| Verwendbarer Teil | unbekannt |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Nur eine Zeichnung mit sechs blassen Blütenblättern ist erhalten.\n\n**Überlieferung:** Der Fundort fehlt im beschädigten Reisebuch.\n\n**Alchemistische Lehre:** Unbekannt.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p16",
+            "text": "## 14 – Kupferträne\n\n*Lacrima cupri*\n\n![Kupferträne](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Edwards%27_botanical_register,_or,_Ornamental_flower-garden_and_shrubbery_.._(1829-1847)_(20984838619).jpg/500px-Edwards%27_botanical_register,_or,_Ornamental_flower-garden_and_shrubbery_.._(1829-1847)_(20984838619).jpg \"Tafel nach Edwards’s Botanical Register · Vergleichstafel: Heuchera\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Halbschatten |\n| Substrat | mineralischer Boden |\n| Saison | Frühling |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Kupferfarbene Tropfen an gezähnten Blättern.\n\n**Überlieferung:** Bergleute hielten sie für ein Zeichen alter Erzadern.\n\n**Alchemistische Lehre:** Möglicher mineralischer Trägerstoff.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p17",
+            "text": "## 15 – Geisterweide\n\n*Salix phantasma*\n\n![Geisterweide](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Illustration_Salix_alba0.jpg/500px-Illustration_Salix_alba0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Salix alba\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | kühl |\n| Feuchtigkeit | hoch |\n| Licht | Sonne |\n| Substrat | Uferboden |\n| Saison | Frühling |\n| Verwendbarer Teil | Knospe |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Blasse Zweige mit fast weißen Knospen.\n\n**Überlieferung:** Ein einziger Baum soll auf einer verlassenen Insel gestanden haben.\n\n**Alchemistische Lehre:** Keine bestätigte Wirkung.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p18",
+            "text": "## 16 – Letzter Samen\n\n*Semen ultimum*\n\n![Letzter Samen](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Nelumbo_nucifera_Blanco1.158-cropped.jpg/500px-Nelumbo_nucifera_Blanco1.158-cropped.jpg \"Tafel nach Blanco · Vergleichstafel: Nelumbo nucifera\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | unbekannt |\n| Feuchtigkeit | unbekannt |\n| Licht | unbekannt |\n| Substrat | unbekannt |\n| Saison | unbekannt |\n| Verwendbarer Teil | Samen |\n| Seltenheit | sehr selten, Fund nicht bestätigt |\n\n**Botanik:** Ein länglicher Samen mit spiraliger Schale.\n\n**Überlieferung:** Das Archiv besitzt nur eine Zeichnung; die Pflanze könnte ausgestorben sein.\n\n**Alchemistische Lehre:** Unbekannt.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p19",
+            "text": "## Das Register der Zweifel\n\nEin Fund erhält erst nach unabhängiger Beobachtung einen bestätigten Eintrag. Herkunft, Standort und Jahreszeit sind zu protokollieren. Fehlende Angaben bleiben unbekannt. Ein beobachteter Effekt ist noch kein Beweis für einen Braukatalysator. Die Bibliothek bewahrt auch widersprüchliche Zeugnisse; der Lehrmeister entscheidet über weitere Forschung."
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-herbarium-valcrestis.10-hortus-alchemicus",
+        "name": "Herbarium Valcrestis X – Hortus Alchemicus",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Herbarium Valcrestis X – Hortus Alchemicus\n\n*Magistra Livia Thalwen, Arkanum*"
+          },
+          {
+            "id": "p02",
+            "text": "## Vorwort\n\nEin Garten ist ein lebendiges Archiv. Wer seine Beete beobachtet, lernt, dass eine gute Ernte aus vielen kleinen Entscheidungen erwächst.\n\nDie Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung, Pflanzen oder Pilze zu bestimmen, zu sammeln, zu essen oder als Heilmittel zu gebrauchen."
+          },
+          {
+            "id": "p03",
+            "text": "## 01 – Bohne\n\n*Phaseolus vulgaris*\n\n![Bohne](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/American_medicinal_plants_(Plate_51)_(6025404227).jpg/500px-American_medicinal_plants_(Plate_51)_(6025404227).jpg \"Tafel nach Millspaugh, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm-gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | lockerer Boden |\n| Saison | Sommer |\n| Verwendbarer Teil | Samen |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Rankende oder buschige Triebe.\n\n**Überlieferung:** In Lehrgärten dient sie als Beispiel für unterschiedliche Wuchsformen.\n\n**Alchemistische Lehre:** Nährstoffträger.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p04",
+            "text": "## 02 – Erbse\n\n*Pisum sativum*\n\n![Erbse](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Illustration_Pisum_sativum0.jpg/500px-Illustration_Pisum_sativum0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | lockerer Boden |\n| Saison | Frühling |\n| Verwendbarer Teil | Samen |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Ranken und paarige Blätter.\n\n**Überlieferung:** Gärtner nutzen sie zur Beobachtung vererbbarer Merkmale.\n\n**Alchemistische Lehre:** Neutral.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p05",
+            "text": "## 03 – Lein\n\n*Linum usitatissimum*\n\n![Lein](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Linum_usitatissimum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-088.jpg/330px-Linum_usitatissimum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-088.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | durchlässiger Boden |\n| Saison | Sommer |\n| Verwendbarer Teil | Samen und Faser |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Schmale Blätter und blaue Blüten.\n\n**Überlieferung:** Seine Fasern finden sich in den Gewändern vieler Lehrlinge.\n\n**Alchemistische Lehre:** Trägerstoff.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p06",
+            "text": "## 04 – Hopfen\n\n*Humulus lupulus*\n\n![Hopfen](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Humulus_lupulus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-072.jpg/330px-Humulus_lupulus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-072.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne bis Halbschatten |\n| Substrat | nährstoffreicher Boden |\n| Saison | Herbst |\n| Verwendbarer Teil | Blütenstand |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Windende Triebe mit zapfenartigen Blütenständen.\n\n**Überlieferung:** Die Gilden pflegen eigene Rankgärten.\n\n**Alchemistische Lehre:** Aromatischer Zusatz.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p07",
+            "text": "## 05 – Rosmarin\n\n*Salvia rosmarinus*\n\n![Rosmarin](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Rosmarinus_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-258.jpg/330px-Rosmarinus_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-258.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | mediterran |\n| Feuchtigkeit | gering |\n| Licht | Sonne |\n| Substrat | durchlässiger Boden |\n| Saison | Sommer |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Immergrüne nadelartige Blätter.\n\n**Überlieferung:** Ein Zweig am Gartentor gilt als Zeichen der Erinnerung.\n\n**Alchemistische Lehre:** Aromatischer Träger.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p08",
+            "text": "## 06 – Basilikum\n\n*Ocimum basilicum*\n\n![Basilikum](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Ocimum_basilicum_Blanco2.407-cropped.jpg/500px-Ocimum_basilicum_Blanco2.407-cropped.jpg \"Tafel nach Blanco\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | humoser Boden |\n| Saison | Sommer |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Weiche aromatische Blätter.\n\n**Überlieferung:** Küchengärten des Arkanums führen mehrere Formen.\n\n**Alchemistische Lehre:** Neutral.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p09",
+            "text": "## 07 – Dill\n\n*Anethum graveolens*\n\n![Dill](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Illustration_Anethum_graveolens0.jpg/500px-Illustration_Anethum_graveolens0.jpg \"Tafel nach Thomé, 1885\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | lockerer Boden |\n| Saison | Sommer |\n| Verwendbarer Teil | Samen |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Fein geteilte Blätter und Dolden.\n\n**Überlieferung:** Seine Dolden dienen als Beispiel für Blütenbesuch durch Insekten.\n\n**Alchemistische Lehre:** Aromatischer Zusatz.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p10",
+            "text": "## 08 – Koriander\n\n*Coriandrum sativum*\n\n![Koriander](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg/330px-Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm-gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | durchlässiger Boden |\n| Saison | Sommer |\n| Verwendbarer Teil | Samen |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Unterschiedlich geformte untere und obere Blätter.\n\n**Überlieferung:** Lehrlinge vergleichen Blatt und Samen als verschiedene Rohstoffe.\n\n**Alchemistische Lehre:** Neutral.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p11",
+            "text": "## 09 – Fenchel\n\n*Foeniculum vulgare*\n\n![Fenchel](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Foeniculum_vulgare_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-148.jpg/330px-Foeniculum_vulgare_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-148.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | mediterran |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | tiefer Boden |\n| Saison | Herbst |\n| Verwendbarer Teil | Samen |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Fadenförmige Blätter und gelbe Dolden.\n\n**Überlieferung:** In den südlichen Gärten markiert er die Grenzen der Beete.\n\n**Alchemistische Lehre:** Aromatischer Träger.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p12",
+            "text": "## 10 – Kapuzinerkresse\n\n*Tropaeolum majus*\n\n![Kapuzinerkresse](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/The_Botanical_Magazine,_Plate_23_(Volume_1,_1787).png/500px-The_Botanical_Magazine,_Plate_23_(Volume_1,_1787).png \"Tafel nach Curtis’s Botanical Magazine, 1787\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm-gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne bis Halbschatten |\n| Substrat | lockerer Boden |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Runde Blätter und auffällige Spornblüten.\n\n**Überlieferung:** Die Gärtner schätzen ihre weithin sichtbaren Blüten.\n\n**Alchemistische Lehre:** Neutral.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p13",
+            "text": "## 11 – Borretsch\n\n*Borago officinalis*\n\n![Borretsch](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Borago_officinalis_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v12.jpg/500px-Borago_officinalis_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v12.jpg \"Tafel nach Flora Batava\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | durchlässiger Boden |\n| Saison | Sommer |\n| Verwendbarer Teil | Blüte |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Raue Blätter und blaue Sternblüten.\n\n**Überlieferung:** Er steht im Lehrgarten für die Beobachtung von Bestäubern.\n\n**Alchemistische Lehre:** Keine bestätigte Wirkung.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p14",
+            "text": "## 12 – Kümmel\n\n*Carum carvi*\n\n![Kümmel](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Carum_carvi_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-172.jpg/330px-Carum_carvi_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-172.jpg \"Tafel nach Köhler, 1887\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | Wiesenboden |\n| Saison | Sommer |\n| Verwendbarer Teil | Samen |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Fein gefiederte Blätter und weiße Dolden.\n\n**Überlieferung:** Die Gärtner führen ihn als Beispiel zweijähriger Entwicklung.\n\n**Alchemistische Lehre:** Aromatischer Zusatz.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p15",
+            "text": "## 13 – Saatensiegel\n\n*Semen sigilli*\n\n![Saatensiegel](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/The_Botanical_Magazine,_Plate_22_(Volume_1,_1787).png/500px-The_Botanical_Magazine,_Plate_22_(Volume_1,_1787).png \"Tafel nach Curtis’s Botanical Magazine, 1787 · Vergleichstafel: Nigella damascena\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | Humus |\n| Saison | Frühling |\n| Verwendbarer Teil | Samen |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Samen mit ringförmiger Zeichnung.\n\n**Überlieferung:** Züchter führen jede Linie in einem eigenen Register.\n\n**Alchemistische Lehre:** Möglicher Zuchtmarker.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p16",
+            "text": "## 14 – Tauhüter\n\n*Custos roris*\n\n![Tauhüter](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Illustration_Alchemilla_vulgaris0.jpg/500px-Illustration_Alchemilla_vulgaris0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Alchemilla vulgaris\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | gemäßigt |\n| Feuchtigkeit | hoch |\n| Licht | Halbschatten |\n| Substrat | Humus |\n| Saison | Sommer |\n| Verwendbarer Teil | Blatt |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Schalenförmige Blätter sammeln Tau.\n\n**Überlieferung:** In Lehrgärten dient er als sichtbarer Hinweis auf Feuchtigkeit.\n\n**Alchemistische Lehre:** Möglicher Feuchtigkeitsstabilisator.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p17",
+            "text": "## 15 – Rankenbinder\n\n*Vitis ligans*\n\n![Rankenbinder](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Illustration_Clematis_vitalba0.jpg/500px-Illustration_Clematis_vitalba0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Clematis vitalba\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm |\n| Feuchtigkeit | mittel |\n| Licht | Halbschatten |\n| Substrat | Humus |\n| Saison | Sommer |\n| Verwendbarer Teil | Ranke |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Zwei Ranken wachsen paarweise umeinander.\n\n**Überlieferung:** Gärtner betrachten ihn als Sinnbild erfolgreicher Zusammenarbeit.\n\n**Alchemistische Lehre:** Vermuteter Bindekatalysator.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p18",
+            "text": "## 16 – Erntegold\n\n*Aurum messis*\n\n![Erntegold](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Illustration_Physalis_alkekengi0.jpg/500px-Illustration_Physalis_alkekengi0.jpg \"Tafel nach Thomé, 1885 · Vergleichstafel: Physalis alkekengi\")\n\n| Merkmal | Beschreibung |\n|---|---|\n| Klimazone | warm-gemäßigt |\n| Feuchtigkeit | mittel |\n| Licht | Sonne |\n| Substrat | lockerer Boden |\n| Saison | Herbst |\n| Verwendbarer Teil | Samen |\n| Seltenheit | kultivierbar |\n\n**Botanik:** Goldfarbene Samenkapseln.\n\n**Überlieferung:** Die erste Kapsel jeder Saison wird im Lehrgarten archiviert.\n\n**Alchemistische Lehre:** Keine bestätigte Wirkung.\n\n**Unverträglichkeiten:** Noch nicht erforscht; Kombinationen erfordern einen gesonderten Versuch."
+          },
+          {
+            "id": "p19",
+            "text": "## Die Kunst des Lehrgartens\n\n### Standort und Pflege\n\nJedes Beet erhält ein Register für Licht, Feuchtigkeit, Substrat und Jahreszeit. Vergleiche zwei Beete, ändere jeweils nur einen Faktor und protokolliere Wachstum und Ausfälle.\n\n### Zucht und Kreuzung\n\nKennzeichne Elternlinien und Nachkommen. Eine Kreuzung ist nur bei biologisch oder magisch kompatiblen Linien zulässig; ein neuer Effekt ist niemals garantiert. Vergleiche mehrere Nachkommen mit einer unveränderten Kontrolllinie.\n\n### Ernte und Lagerung\n\nErfasse Pflanzenteil, Reife und Zustand getrennt. Lagere Rohstoffe nach ihren Eigenschaften und dokumentiere Qualitätsverluste.\n\n### Alchemistische Prüfung\n\nVergleiche Grundrezept, Rezept mit Zusatz und Kontrollansatz. Prüfe Stärke, Dauer, Stabilität und Nebenwirkung getrennt. Ein Bindekatalysator darf keine unvereinbaren Wirkungen verbinden."
+          }
+        ],
+        "secrets": []
       }
     ],
     "editions": []

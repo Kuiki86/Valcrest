@@ -62,7 +62,7 @@ Die bisherigen Einzelorte der zehn verbotenen Bände können als frühere Herkun
 
 ## Herbarium Valcrestis
 
-Lehrwerk der Magistra Livia Thalwen (Arkanum). Alle vier Bände stehen in jeder Alchemieküche und jedem Alchemielabor der Stadt, dazu in der Alchemistengilde, der Alchemistenpassage und im offenen Regal der Akademiebibliothek.
+Lehrwerk der Magistra Livia Thalwen (Arkanum). Alle zehn Bände stehen in jeder Alchemieküche und jedem Alchemielabor der Stadt, dazu in der Alchemistengilde, der Alchemistenpassage und im offenen Regal der Akademiebibliothek.
 
 | Band | Weitere Fundorte | DM-Hinweis |
 |---|---|---|
@@ -70,6 +70,12 @@ Lehrwerk der Magistra Livia Thalwen (Arkanum). Alle vier Bände stehen in jeder 
 | II – Flora Silvestris | Hain, Hütte der Kräuterfrau und Garten der giftigen Pflanzen; Kronhügel, Wintergarten; Arkanum, Gewächshaus; Gildenring, Gasse der Buchhändler | Waldkunde; Sammelstellen legt weiter das Spiel fest. |
 | III – Radices et Fungi | Hain, Pilzhöhlen, Hütte der Kräuterfrau und Garten der giftigen Pflanzen; Die Tiefe, Unterirdischer Pilzwald | In den Höhlen ein vergessenes Feldexemplar eines Sammlers. |
 | IV – Flora Aquatica | Hafen, Badehaus der Gezeiten; Arkanum, Arkane Badeanstalt; Kirchenbezirk, Heilige Quelle; Hain, Mondlichtteich | Am Teich ein liegen gelassenes Feldexemplar. |
+| V – Flora Extremis | Kronhügel, Königliche Orangerie; Hafen, Haus der Entdecker; Arkanum, Gewächshaus | Reiseaufzeichnungen aus Gebirge, Wüste und Eis. |
+| VI – Herba Arcana | Arkanum, Gewächshaus, Garten der singenden Pflanzen, Schwebende Gärten und Elementargärten; Hain, Lichtung der Irrlichter | Magische Gewächse; Lesen löst keine Wirkung aus. |
+| VII – Catalysatores | Arkanum, Vergleichslabor und Testlabor; Gildenring, Halle der Berufsausbildung | Lehrbuch der Bindemittel und Träger. |
+| VIII – Flora Venenata | Alle Krankenhäuser und Heilstuben; Hain, Garten der giftigen Pflanzen; Arkanum, Magisches Quarantänehaus; Hafen, Leichenschauhaus | Dient dem Erkennen von Vergiftungen; keine Rezepte und keine Anleitung. |
+| IX – Flora Obscura | Arkanum, Altes Archiv, Nachtbibliothek, Kuriositätenkabinett und Museum der gescheiterten Experimente; Hain, Lichtung der Irrlichter; Gosse, Haus der verlorenen Dinge | Zeugnisse unbestätigter Funde; keine Pflanze wird dadurch bestätigt. |
+| X – Hortus Alchemicus | Arkanum, Gewächshaus und Elementargärten; Kirchenbezirk, Kräutergarten; Steinbezirk, Garten der Bürger; Kronhügel, Gartenterrassen und Rosengarten; Hain, Obstgärten der Stadt, Beobachtungsstellen und Hütte der Kräuterfrau | Gartenlehre; ändert keine Gartenregeln. |
 
 Brauwirkungen in den Büchern sind Überlieferung, keine Spielregeln; reale Pflanzen sind keine Anleitung zur Anwendung.
 
