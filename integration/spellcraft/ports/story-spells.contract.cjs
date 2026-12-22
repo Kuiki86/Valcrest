@@ -9,7 +9,7 @@ const A=require('node:assert/strict'),test=require('node:test'),path=require('no
 const root=path.resolve(__dirname,'../../..'),host=require(path.join(root,'tests/helpers/host.cjs'));
 const fusion=ref('fusion_engine'),sc=ref('spellcraft'),transformation=ref('transformation_engine');
 const names=['newGame','H','C','IT','CURSES','buildPrompt','chkBonus','rc11EffectiveStat','castOutside','startCombat','advMin','spellcraftStoryVeil',
- 'spellcraftStoryCast','spellcraftStorySpells','spellcraftStoryFormDM','spellcraftStorySettle','spellcraftFormBlocks','spellcraftPersonalSpells','SPELLCRAFT_STORY_GUARD','spellcraftSeals','spellcraftSealDM'];
+ 'spellcraftStoryCast','spellcraftStorySpells','spellcraftStoryFormDM','spellcraftStorySettle','spellcraftFormBlocks','spellcraftPersonalSpells','SPELLCRAFT_STORY_GUARD','spellcraftSeals','spellcraftSealDM','spellcraftRitualCurses','INJ','gCombat2WorldMinute'];
 const personal=(effectId,family,rank=1)=>({schemaVersion:1,source:'lesson',experimental:false,effectId,name:'Test '+effectId,family,rank});
 const fusionEntry=(effectId,family,rank=1)=>({schemaVersion:1,experimental:true,effectId,name:'Test '+effectId,family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
 function setup(entries={},xp={}){
@@ -164,4 +164,23 @@ test('decision 88: corpse spells are narrative casts outside combat (decision 69
 });
 test('decision 89: fields, sound and barrier are narrative casts outside combat (decision 69)',()=>{
  const {g,h}=setup({F:fusionEntry('pair:arkanschild:runenwall','fieldFusion')});const m=h.mana,r=g.spellcraftStoryCast('F');A.equal(h.mana,m-4);A.ok(r.text.includes('nur erzählerisch'));
+});
+test('decision 90: Fluchbrechung frees only known curses up to rank + 1; a failure closes the curse for 24 hours',()=>{
+ const {g,s,h}=setup({F:fusionEntry('pair:004:heiligeslicht','ritual',1)});const def=Object.keys(g.IT).find(k=>g.IT[k].k==='ruestung'&&!g.IT[k].curse),mk=(uid,rar,known)=>({uid,def,rar,bonus:{dmg:0,ac:0},x:0,y:0,curse:{id:1,known,last:null,n:0}});
+ s.inv.items.push(mk('hidden',2,0),mk('weak',2,1),mk('strong',4,1));A.deepEqual(JSON.parse(JSON.stringify(g.spellcraftRitualCurses(1).map(x=>[x.it.uid,x.strength,x.ok]))),[['weak',1,true],['strong',3,false]],'the hidden curse is not shown');
+ A.equal(g.spellcraftStoryCast('F','','curse:hidden'),null);A.equal(g.spellcraftStoryCast('F','','curse:strong'),null);const m=h.mana,t=g.gCombat2WorldMinute();
+ g.math.random=()=>.001;let r=g.spellcraftStoryCast('F','','curse:weak');A.equal(h.mana,m-fusion.quote('pair:004:heiligeslicht',50,1,{master:false}));A.equal(g.gCombat2WorldMinute()-t,30);A.equal(r.rollOk,false);A.equal(g.spellcraftStoryCast('F','','curse:weak'),null,'closed');
+ s.day++;h.mana=99;g.math.random=()=>.999;r=g.spellcraftStoryCast('F','','curse:weak');A.equal(r.rollOk,true);A.equal(s.inv.items.find(i=>i.uid==='weak').curse,undefined);A.ok(r.text.includes('ist gelöst'));
+ h.mana=99;A.ok(g.spellcraftStoryCast('F','','other').text.includes('Haupthandlung'));
+});
+test('decision 90: Heilritual costs herbs and time, eases disease or an injury after a check',()=>{
+ const {g,h}=setup({H:fusionEntry('pair:heiligeslicht:natur_heilung','ritual',2)});h.mats.kraeuter=5;h.disease=4;const k=Object.keys(g.INJ)[0];h.inj=[{k,d:3}];
+ g.math.random=()=>.999;const m=h.mana,t=g.gCombat2WorldMinute(),r=g.spellcraftStoryCast('H','','disease');A.equal(r.rollOk,true);A.equal(h.disease,2);A.equal(h.mats.kraeuter,3);A.equal(h.mana,m-fusion.quote('pair:heiligeslicht:natur_heilung',50,2,{master:false}));A.equal(g.gCombat2WorldMinute()-t,45);
+ g.spellcraftStoryCast('H','','inj:'+k);A.equal(h.inj[0].d,1);A.equal(h.mats.kraeuter,1);A.equal(g.spellcraftStoryCast('H','','disease'),null,'not enough herbs');A.equal(h.disease,2);
+ h.mats.kraeuter=9;h.mana=99;g.math.random=()=>.001;A.equal(g.spellcraftStoryCast('H','','disease').rollOk,false);A.equal(h.disease,2);
+});
+test('decision 90: Tiersprache and Lichtlenkung are told with fixed limits; Titanenhand is narrative outside combat',()=>{
+ const {g,h}=setup({T:personal('tiersprache','speech',2),L:fusionEntry('pair:heiligeslicht:umlenkfeld','single',2),H:fusionEntry('pair:006:012','single',1)},{tiersprache:30});A.deepEqual(g.spellcraftStorySpells().map(([k])=>k).sort(),['H','L','T']);
+ const m=h.mana,t=g.spellcraftStoryCast('T');A.equal(h.mana,m-sc.inspect('tiersprache').mana);A.ok(t.text.includes('10 Minuten')&&t.text.includes('keine Kontrolle'));A.equal(h.coreXp.tiersprache,31);
+ A.ok(g.spellcraftStoryCast('L').text.includes('2 Spiegelpunkte'));A.ok(g.spellcraftStoryCast('H').text.includes('nur erzählerisch'));
 });

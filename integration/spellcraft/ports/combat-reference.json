@@ -231,6 +231,21 @@
    "quote[\"pair:004:ERK-02\",50,4,{\"master\":false}]": {
     "r": 10
    },
+   "quote[\"pair:004:heiligeslicht\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:006:012\",50,1,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:006:012\",50,2,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:006:012\",50,3,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:006:012\",50,4,{\"master\":false}]": {
+    "r": 7
+   },
    "quote[\"pair:008:ERK-01\",50,1,{\"master\":false}]": {
     "r": 5
    },
@@ -419,6 +434,18 @@
    },
    "quote[\"pair:018:tiergeist\",50,4,{\"master\":false}]": {
     "r": 5
+   },
+   "quote[\"pair:019:lebensband\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:lebensband\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:lebensband\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:lebensband\",50,4,{\"master\":false}]": {
+    "r": 6
    },
    "quote[\"pair:ERK-01:ERK-02\",50,1,{\"master\":false}]": {
     "r": 5
@@ -766,6 +793,21 @@
     "r": 4
    },
    "quote[\"pair:giftklinge:leichenexplosion\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:heiligeslicht:natur_heilung\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:heiligeslicht:umlenkfeld\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:heiligeslicht:umlenkfeld\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:heiligeslicht:umlenkfeld\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:heiligeslicht:umlenkfeld\",50,4,{\"master\":false}]": {
     "r": 4
    },
    "quote[\"pair:hexblitz:kraftzug\",50,1,{\"master\":false}]": {
@@ -5780,6 +5822,25 @@
      "execution": "local_combat",
      "modifierPolicy": "pending",
      "fixedForm": "flaeche"
+    }
+   },
+   "inspect[\"tiersprache\"]": {
+    "r": {
+     "id": "tiersprache",
+     "name": "Tiersprache",
+     "mana": 2,
+     "school": "Naturmagie",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "tiergeist",
+       2
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "local_world_combat",
+     "modifierPolicy": "pending",
+     "fixedForm": "selbst"
     }
    }
   }

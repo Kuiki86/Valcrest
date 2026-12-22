@@ -63,7 +63,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[...Object.keys(E.structure.cores),E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,'009','011','leichenexplosion',E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[...Object.keys(E.structure.cores),E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,'009','011','leichenexplosion','tiersprache',E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012','018','005']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -89,9 +89,10 @@ test('decision 62: Spellcraft cores are occasionally for sale; fixed per day; bo
 test('decision 65: Gestaltwandlung is taught by the druid and sold only after Tiergeist III and Steinhaut II',()=>{
  const g=game(),s=g.S(),h=g.H(),E=globalThis.ValcrestSpellcraftCombat;
  A.deepEqual(E.transformation.requirements.map(x=>[...x]),[['tiergeist',3],['steinhaut',2]]);
- A.deepEqual([...g.PROF_SCHOOLS.druide[2]],['natur_heilung','dornen','G-023']);
+ A.deepEqual([...g.PROF_SCHOOLS.druide[2]],['natur_heilung','tiersprache','dornen','G-023']);
  for(const x of ['natur_heilung','dornen','tiergeist','steinhaut'])if(!h.cores.includes(x))h.cores.push(x);
  h.coreXp={tiergeist:74,steinhaut:30};A.equal(g.spellcraftCoreReady('G-023'),false,'Tiergeist only II');
+ g.profLessonReward('druide');A.equal(s.spellcraft.personal['lesson-tiersprache'].family,'speech','decision 90: Tiersprache from Tiergeist II');A.deepEqual(JSON.parse(JSON.stringify(g.spellcraftCoreInfo('tiersprache'))),{mana:sc.inspect('tiersprache').mana,requirements:sc.inspect('tiersprache').requirements});
  let xp=h.xp;g.profLessonReward('druide');A.ok(h.xp>xp);A.equal(s.spellcraft?.personal?.['lesson-G-023'],undefined);
  s.persist=s.persist??{run_id:'run-test',revision:0,ledger:[]};
  const offered=()=>{for(let d=1;d<=60;d++){s.day=d;if(g.spellcraftCoreOffers().includes('G-023'))return true}return false};

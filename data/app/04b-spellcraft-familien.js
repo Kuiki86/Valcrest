@@ -218,7 +218,7 @@ function spellcraftConstructStep(c,u,t,steps){for(let i=0;i<steps;i++){if(Math.m
 const spellcraftAdj=(u,t)=>Math.max(Math.abs(u.x-t.x),Math.abs(u.y-t.y))<=Math.max(1,t.sz||1);
 function spellcraftEyeSee(c){const k=c.scConstruct,u=spellcraftConstructUnit(c),r=spellcraftConstructRules(c).radius;for(const t of alive().filter(x=>Math.max(Math.abs(x.x-u.x),Math.abs(x.y-u.y))<=r)){if(!t.scInsight?.veil){t.scInsight??={};t.scInsight.veil=true;clog(`${k.name} – ${t.name}: ${spellcraftVeilText(t)}.`)}}
  if(k.effect==='luminousEye'&&k.blindRound!==c.round){const t=target();if(t&&t.hp>0&&Math.max(Math.abs(t.x-u.x),Math.abs(t.y-u.y))<=r&&t.tier!=='boss'){k.blindRound=c.round;const res=spellcraftPlagueResists(t,k.rank);if(res.resisted)clog(`${k.name}: ${t.name} widersteht dem Licht (${res.txt}).`);else{spellcraftEnemyWrite(t,'blinded','set',1);clog(`${k.name}: ${t.name} ist geblendet (${res.txt}).`)}}}}
-function spellcraftConstructStrike(c,u,t){const k=c.scConstruct,q=spellcraftConstructRules(c);hitEnemy(t,dice(q.dice,q.sides),k.element,{src:k.name});
+function spellcraftConstructStrike(c,u,t){const k=c.scConstruct,q=spellcraftConstructRules(c);hitEnemy(t,dice(q.dice,q.sides)+(k.titan||0),k.element,{src:k.name});
  if(t.hp>0&&k.effect==='slow'){spellcraftEnemyWrite(t,'slowed','set',2);clog(`${t.name} ist verlangsamt.`)}
  if(t.hp>0&&k.effect==='dispel'&&(t.veil||t.shield>0)){const lim=k.rank+1,res=spellcraftPlagueResists(t,k.rank);if(!res.resisted){if(t.veil&&t.veil.level<=lim){delete t.veil;clog(`Die Bannklinge zerreißt den Schleier von ${t.name}.`)}else if(t.shield>0&&(SPELLCRAFT_TIER_STRENGTH[t.tier]??1)<=lim){t.shield=0;clog(`Die Bannklinge löscht den Schild von ${t.name}.`)}}}}
 // Automatic action at the end of the hero's turn.
@@ -226,12 +226,12 @@ function spellcraftConstructAct(c){const k=c?.scConstruct;if(!k||!spellcraftCons
  if(k.base==='008'){const t=target();if(t)spellcraftConstructStep(c,u,t,q.movement);spellcraftEyeSee(c);return}
  if(k.base==='006'){const g=c.en.find(x=>x.heldBy===u.id);if(g&&g.hp>0&&spellcraftAdj(u,g)){spellcraftConstructStrike(c,u,g);return}if(g){delete g.heldBy;delete g.heldKind}}
  const t=target()&&target().hp>0?target():alive()[0];if(!t)return;spellcraftConstructStep(c,u,t,q.movement);if(!spellcraftAdj(u,t))return;
- if(k.base==='006'){if(t.tier==='boss'||c.en.some(x=>x.heldBy===u.id)){spellcraftConstructStrike(c,u,t);return}const res=spellcraftPlagueResists(t,k.rank);if(res.resisted){clog(`${k.name}: ${t.name} entwindet sich dem Griff (${res.txt}).`);return}t.heldBy=u.id;t.heldKind='grip';clog(`${k.name} packt ${t.name} (${res.txt}). Gehaltene Gegner bewegen sich nicht.`);return}
+ if(k.base==='006'){if(t.tier==='boss'||c.en.some(x=>x.heldBy===u.id)){spellcraftConstructStrike(c,u,t);return}const res=spellcraftPlagueResists(t,k.rank+(k.titan||0));if(res.resisted){clog(`${k.name}: ${t.name} entwindet sich dem Griff (${res.txt}).`);return}t.heldBy=u.id;t.heldKind='grip';clog(`${k.name} packt ${t.name} (${res.txt}). Gehaltene Gegner bewegen sich nicht.`);return}
  spellcraftConstructStrike(c,u,t)}
 // Held enemy: escape attempt at its turn (engine: failed check costs d4-1 damage).
 // Held enemy: escape attempt at its turn (engine: failed check costs d4-1 damage).
 function spellcraftHeldTurn(e){const c=C(),k=c?.scConstruct,u=spellcraftConstructUnit(c);if(!u||e.heldBy!==u.id||!spellcraftConstructActive(c)){delete e.heldBy;delete e.heldKind;return}
- const res=spellcraftPlagueResists(e,k.rank);if(res.resisted){delete e.heldBy;delete e.heldKind;clog(`${e.name} reißt sich aus dem Griff los (${res.txt}).`);return}
+ const res=spellcraftPlagueResists(e,k.rank+(k.titan||0));if(res.resisted){delete e.heldBy;delete e.heldKind;clog(`${e.name} reißt sich aus dem Griff los (${res.txt}).`);return}
  const d=1+rnd(4);if(d>1){clog(`${e.name} zerrt am Griff.`);hitEnemy(e,d-1,'arkan',{src:k.name})}else clog(`${e.name} zerrt vergeblich am Griff.`)}
 const spellcraftHeld=e=>!!e?.heldBy;
 function spellcraftConstructEnd(c,msg){const k=c?.scConstruct;if(!k)return;allyRemove(c,spellcraftConstructUnit(c));delete c.scConstruct;clog(msg??`${k.name} vergeht.`)}

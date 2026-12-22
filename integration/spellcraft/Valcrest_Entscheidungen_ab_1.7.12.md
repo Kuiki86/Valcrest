@@ -1191,3 +1191,26 @@ Selbst festgelegt (bitte prüfen):
 Umsetzung: neues Modul `data/app/04d-spellcraft-felder.js`; die Barriere nutzt das Verbündetenmodell (Entscheidung 81).
 
 Tests: `personal-combat.contract.cjs` (+6), `story-spells.contract.cjs` (+1), `tests/spellbook-ui.cjs`; Klicktest in Chromium.
+
+## 90 · Rituale und Einzelzauber (22.12.2026, Autor: „Ja, das Spiel rechnet“, „Vorschlag“)
+
+Vom Autor festgelegt, Werte aus der Engine (Rang I/II/III/IV):
+- Fluchbrechung (10 Mana, 30/20/10/5 Minuten): löst einen bekannten Fluch auf der eigenen Ausrüstung bis Stärke Rang + 1. Probe gegen 12 + doppelte Fluchstärke, mit Rang − 1 Bonus. Nach einem Fehlschlag ist dieser Fluch 24 Stunden gesperrt.
+- Heilritual (4 Mana, Rang Kräuter, 60/45/30/15 Minuten): lindert die Krankheit des Helden um 1/2/3/5 Stufen oder eine Verletzung um Rang Tage. Probe gegen 12 + Krankheitsstufe oder 12 + Dauer der Verletzung.
+- An anderen Personen oder fremden Gegenständen erzählt der Spielleiter das Ritual.
+- Tiersprache (2 Mana, Druidentum ab Tiergeist II, 5/10/20/30 Minuten) und Lichtlenkung (5 Mana, Rang IV 4) erzählt der Spielleiter mit festen Grenzen.
+- Titanenhand (7 Mana): Die Ätherische Hand erhält + Rang auf Griff und Schaden, solange sie besteht.
+- Gemeinschaft des Lebens (6 Mana): Beschwörung oder Ätherische Hand trägt einen Teil des Schadens am Helden.
+
+Selbst festgelegt (bitte prüfen):
+- Proben: Arkanes Wissen für die Fluchbrechung, Medizin für das Heilritual.
+- Fluchstärke nach Seltenheit des Gegenstands: ungewöhnlich 1, selten 2, darüber 3. Unbekannte Flüche zeigt das Ritual nie an.
+- Ausrüstung mit festem Fluch, die der Tempel reinigen kann, wird durch die Fluchbrechung genauso gereinigt; ihre Kraft bleibt.
+- Gemeinschaft des Lebens: 20/30/40/50 % des Schadens für 3/4/5/6 Runden, vor allen Schilden, ohne weitere Umleitung.
+- Rituale, Tiersprache und Lichtlenkung erscheinen nicht im Kampfmenü.
+
+Umsetzung: neues Modul `data/app/04e-spellcraft-rituale.js`.
+
+Damit bleiben von den Familien: die Signalfusionen, die Materialfusionen von 016, Resonanzbruch, Erosionsfeld und Rekonstruktionsfeld sowie die Segen- und Aura-Fusionen von 004, 012 und 019. Die zehn klassischen Fusionen (Feuersturm, Seelenfrost …) sind im Spiel schon vorhanden.
+
+Tests: `personal-combat.contract.cjs` (+2), `story-spells.contract.cjs` (+3), `lesson-order.contract.cjs` (Druidentum), `tests/spellbook-ui.cjs`.
