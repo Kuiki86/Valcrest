@@ -22,7 +22,7 @@ async function run(engine,options){
   const page=await browser.newPage(options);await seed(page);
   const woven=page.locator('.sb-card').filter({hasText:'Testfunke'}),native=page.locator('.sb-card').filter({hasText:'Testimpuls'});
   await woven.waitFor();await native.waitFor();
-  A.match(await woven.innerText(),/Kernlevel 10\/20/);A.match(await native.innerText(),/Kernlevel 15\/20/);
+  A.match(await woven.innerText(),/Kernlevel 10\/25/);A.match(await native.innerText(),/Kernlevel 15\/25/);
   A.equal(await woven.locator('progress').count(),1);A.equal(await native.locator('progress').count(),1);
   A.equal(await woven.locator('details').evaluate(d=>d.open),false);
   await woven.locator('summary').click();A.match(await woven.locator('details').innerText(),/Wirkung \+10 %/);
