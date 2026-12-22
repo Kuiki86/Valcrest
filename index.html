@@ -1471,16 +1471,14 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
  @media(prefers-reduced-motion:reduce){.folio-turn-leaf{animation:none}}
 }
 .libshelf{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 4px}
-button.libcover{position:relative;width:90px;height:136px;min-height:0!important;margin:0;padding:10px 7px 12px 15px!important;border-radius:3px 8px 8px 3px!important;border:1px solid rgba(0,0,0,.55)!important;border-image:none!important;background:linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 8px,rgba(255,255,255,.12) 8px,rgba(255,255,255,.12) 9px,transparent 9px),radial-gradient(circle at 60% 35%,rgba(255,255,255,.1),transparent 70%),var(--lc-bg)!important;color:var(--lc-fg)!important;box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 3px var(--lc-bg),inset 0 0 0 4px var(--lc-fg)!important;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;font-family:inherit;line-height:1.15;cursor:pointer;transition:transform .15s ease}
+button.libcover{position:relative;width:96px;min-height:0!important;margin:0;padding:0!important;border:0!important;border-image:none!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#e6d4a6!important;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-family:inherit;cursor:pointer;transition:transform .15s ease}
 button.libcover::before,button.libcover::after{content:none!important;display:none!important}
-button.libcover:focus-visible{outline:2px solid #7ad8d8!important;outline-offset:2px}
+button.libcover img{width:84px;height:116px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));pointer-events:none}
+button.libcover:focus-visible{outline:2px solid #7ad8d8!important;outline-offset:3px}
 .libcover:hover,.libcover:focus-visible{transform:translateY(-3px) rotate(-1deg)}
-.libcover .lc-ser{font-size:8px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
-.libcover .lc-sig{font-size:22px;line-height:1}
-.libcover .lc-num{font-size:11px;font-weight:700;letter-spacing:.1em}
-.libcover .lc-t{font-size:9.5px;font-weight:600;line-height:1.2;max-height:4.8em;overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
-.libcover .lc-read{position:absolute;right:-6px;top:-6px;font-size:8px;padding:2px 4px;border-radius:6px;background:#2f5d3a;color:#e9f4ea}
-.libcover.read{opacity:.8}
+.libcover .lc-t{font-size:10.5px;line-height:1.2;max-width:96px;overflow-wrap:anywhere;hyphens:auto}
+.libcover .lc-read{position:absolute;right:2px;top:-6px;font-size:9px;padding:2px 5px;border-radius:6px;background:#2f5d3a;color:#e9f4ea}
+.libcover.read img{opacity:.8}
 @media (prefers-reduced-motion:reduce){.libcover{transition:none}.libcover:hover,.libcover:focus-visible{transform:none}}
 @media print{
  .folio-reader{position:static!important;display:block!important;overflow:visible!important}

@@ -58,6 +58,7 @@ const {chromium}=require('playwright');
   assert.deepEqual(r.books,['book-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt']);
 
   // Tap the cover: the folio reader opens this book.
+  await page.waitForFunction(()=>[...document.querySelectorAll('.libcover img')].every(i=>i.complete&&i.naturalWidth>0));
   await page.locator('.libcover').last().click();
   await page.waitForFunction(()=>U.view==='book'&&U.book?.kind==='library'&&!U.book.loading,undefined,{timeout:15000});
   await page.waitForFunction(()=>document.querySelector('[data-folio-reader]')?.dataset.folioReady==='1',undefined,{timeout:15000});
@@ -71,6 +72,9 @@ const {chromium}=require('playwright');
   // Every book file loads and splits into chapters.
   const all=await page.evaluate(async()=>{const bad=[];for(const b of LIB_BOOKS){const r=await fetch(new URL(LIB_BASE+b.f,document.baseURI));const t=r.ok?await r.text():'';const c=r.ok?libChapters(t):[];if(!r.ok||c.length<3||c.some(x=>!x.text.trim()))bad.push(b.id+':'+r.status+':'+c.length)}return {n:LIB_BOOKS.length,bad}});
   assert.equal(all.n,22);assert.deepEqual(all.bad,[]);
+  // Every book has its pictogram cover, and the shown covers are decoded images.
+  const covers=await page.evaluate(async()=>{const bad=[];for(const b of LIB_BOOKS){const r=await fetch(new URL(libCoverSrc(b),document.baseURI));if(!r.ok||!/^<svg/.test((await r.text()).trim()))bad.push(libCoverSrc(b))}return bad});
+  assert.deepEqual(covers,[]);
 
   // Back to the story; read mark survives save and reload.
   await page.locator('.folio-reader [data-a="tab"][data-v="story"]').click();
