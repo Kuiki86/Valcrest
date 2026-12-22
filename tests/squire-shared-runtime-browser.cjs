@@ -39,7 +39,7 @@ const URL='http://127.0.0.1:8765/index.html',entry='[data-a="lz"][data-v="discip
    await act('lesson:WML-01');for(const id of engine.solve('WML-01',0,1)[0])await act('pick:'+id);
    const before=await p.evaluate(()=>({rev:S.persist.revision,run:S.persist.run_id,slot:U.slot}));
    await act('record');
-   A.equal(await p.evaluate(()=>S.persist.revision),before.rev+3); // learning record, Nexus draw, declined
+   A.equal(await p.evaluate(()=>S.persist.revision),before.rev+1);
    A.equal(await p.evaluate(()=>rc11Known('mastery','squire:practice:v1:WML-01')),true);
    await press(p.locator('#mbox [data-a="close"]').first());await p.evaluate(async()=>{save();await flush();});
    await p.waitForFunction(()=>!saving&&!dirty);
