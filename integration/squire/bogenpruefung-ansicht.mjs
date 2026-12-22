@@ -88,12 +88,12 @@ export function mountBow(root,{base,passed,onPassed,onBack,mentor='Deine Meister
   let was='';
   const loop=t=>{
    if(over||mine!==run||!root.isConnected||!cv.isConnected)return;
-   if(last===null)last=t;const dt=Math.min(.1,(t-last)/1000);acc+=dt;last=t;while(acc>=STEP){acc-=STEP;if(g.status==='active')advance(g);else step(g.world)} // what already falls keeps falling
+   if(last===null)last=t;const dt=Math.min(.5,(t-last)/1000);acc+=Math.min(.1,dt);last=t;/* camera in real time, physics never more than 0.1 s per picture */while(acc>=STEP){acc-=STEP;if(g.status==='active')advance(g);else step(g.world)} // what already falls keeps falling
    draw(dt);const key=g.status+standing(g)+g.left.length+busy(g)+g.flying.length+g.flying.some(f=>f.split);if(key!==was){was=key;update()}
    if(g.status!=='active'){g.flying.length=0;finish()}frame=win.requestAnimationFrame(loop);
   };
   update();frame=win.requestAnimationFrame(loop);
-  if(win.__bowTest)win.__bowTest.game=g;
+  if(win.__bowTest){win.__bowTest.game=g;win.__bowTest.atBow=()=>cam!==null&&cam<4&&look<=0}
  }
  menu();return Object.freeze({dispose});
 }
