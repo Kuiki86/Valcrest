@@ -5,6 +5,7 @@ on:
       - index.html
       - 'assets/ui_v2/**'
       - tests/ui-qa2-menu-audit.cjs
+      - tests/touch-ui-browser.cjs
       - .github/workflows/ui-qa2-menu-audit.yml
   workflow_dispatch:
 permissions:
@@ -23,6 +24,7 @@ jobs:
           for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
       - run: python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-http.log 2>&1 &
       - run: node tests/ui-qa2-menu-audit.cjs
+      - run: node tests/touch-ui-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
