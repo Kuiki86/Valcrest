@@ -1328,3 +1328,13 @@ Behobener Fehler: Befehlsfusionen ohne Kampfeinsatz (Imperative Wächterrune, Sp
 Offen: Der Versand eigener Entdeckungen an die Entwickler ist nicht eingerichtet; sie bleiben lokal als „ausstehend“ gespeichert.
 
 Tests: `native-study.contract.mjs` (jeder freigegebene Zauber mit drei Aufgabenvarianten), `nexus-native-save.test.cjs`, `native-nexus-story-browser.cjs` (Chromium und WebKit).
+
+## 96 · Rätselthemen für die übrigen 45 Nexus-Zauber (22.12.2026, Vorschlag, Abnahme durch den Autor offen)
+
+- Für die 45 Zauber aus Entscheidung 95, denen Rätselthemen fehlten, gibt es jetzt Vorschläge: je Zauber zwei Fachgebiete mit einem Satz, warum sie dazugehören (`nexus-late-binding-research.cjs`). Zahl der Tafeln, Stufen und Lehren bleiben gleich.
+- Benutzt werden nur bestätigte Runen und Verbindungen des vorhandenen Katalogs. Jedes Lernziel nennt seine Grenze; Spielwerte ändern sich nicht.
+- Wo es für eine Aufgabenart keine bestätigten Verbindungen gibt, tritt eine Tafel gleicher Stufe an ihre Stelle. Das steht im Lernziel.
+- Bei Sphärenkonter und Seelenwanderung haben zwei Tafeln der Stufe V denselben Inhalt in verschiedener Aufgabenart, weil längere bestätigte Wege fehlen.
+- Die Vorschläge sind nicht freigegeben. Das Nexus würfelt diese 45 Zauber erst nach der Abnahme aus.
+
+Tests: `nexus-late-binding-research.test.cjs` und `native-study.contract.mjs` (nimmt die Vorschläge als Kandidaten auf).

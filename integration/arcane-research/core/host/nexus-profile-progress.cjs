@@ -59,14 +59,17 @@ function priorProposal(row,position){
  if(task?.status==='FACHLICHE_LUECKE')return {gap:task.reason,source:'PREVIOUS_EXPLICIT_GAP'};
  return null;
 }
+// The same relationships in another board type are still the same content; a later task prefers something new.
+const content=s=>s.networks?s.networks.map(n=>n.chain.join()).sort().join('|'):(s.chain??[...s.aspects].sort()).join()+(s.branch?'|'+s.branch:'');
 function inspect(row){
+ const seen=new Set();
  const a=approved.get(row.id),lessonIds=[...row.directLessons,...row.proposedLessons].map(x=>x.id),disciplines=[...new Set(lessonIds.map(x=>x.split('-')[0]))].sort();
  if(a){A.equal(a.specs.length,row.tieredTasks.length);A.ok(row.directLessons.every(l=>a.lessons.includes(l.id)));A.ok(a.lessons.every(id=>lessonIds.includes(id)));}
  const tasks=row.tieredTasks.map((task,i)=>{
   const position=i+1,type=C.types.indexOf(task.type);for(const seed of seeds)baseline(type,task.tier,seed);
   const evidence=a?.qualification?.reviewTasks?.[i];
   let proposal=a?{...structuredClone(evidence??{}),spec:a.specs[i],lessonIds:evidence?.lessonIds??a.lessons,...(evidence?.source?{reviewSource:evidence.source}:{}),source:'EXPLICIT_APPROVAL',revision:a.revision}:priorProposal(row,position),result=null;
-  if(!proposal){const choices=proposals(row,task,position);for(const choice of choices){const report=assess(choice.spec,type,task.tier);if(!result||report.status==='MODEL_AND_PLANNER_PASS'){proposal=choice;result=report;}if(report.status==='MODEL_AND_PLANNER_PASS')break;}}
+  if(!proposal){const all=proposals(row,task,position),late=all[0]?.source.startsWith('FAMILY:late-binding-'),choices=late?[...all.filter(c=>!seen.has(content(c.spec))),...all.filter(c=>seen.has(content(c.spec)))]:all;for(const choice of choices){const report=assess(choice.spec,type,task.tier);if(!result||report.status==='MODEL_AND_PLANNER_PASS'){proposal=choice;result=report;}if(report.status==='MODEL_AND_PLANNER_PASS')break;}if(late&&proposal)seen.add(content(proposal.spec));}
   if(proposal?.spec){result??=assess(proposal.spec,type,task.tier);return {position,type:task.type,tier:task.tier,baseline:'PASS_0_7_23',proposal,qualification:result};}
   // Structural compatibility is useful for work scheduling but never a
   // semantic replacement for a documented gap or a family learning goal.

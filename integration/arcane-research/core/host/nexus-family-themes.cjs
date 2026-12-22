@@ -4,6 +4,7 @@
 // All relations, geometries, required lessons, task counts and tiers originate
 // in existing catalogues. Missing semantics remain explicit rather than filled
 // with arbitrary discipline overlap.
+const {lateBindingTasks}=require('./nexus-late-binding-research.cjs');
 const C=require('../nexus2/catalog');
 const Esoterica=require('../NEXUS_ESOTERICA_RESEARCH.json');
 const {candidates,allAspects}=require('./nexus-themed-candidate-audit.cjs');
@@ -329,6 +330,7 @@ function plannedStructuralTask(row,task,position){
  return {position,spec,lessonIds,learningGoal:r.goal+(spec.type!==original?' Eine nicht fachlich belegte Kausal-, Runen- oder Stabilitätsverknüpfung wird durch eine gleich schwere Zwei-Netz-Prüfung ersetzt.':''),limitation:plannedLimit+'Die Original-Strukturregel gilt nur für zulässige tatsächlich vorhandene Objekte; Schutz, Strukturpunkte, Materialbedingungen und native Kosten werden nicht aus Physikrätseln abgeleitet. Unabhängige Grundlagen, kein Beweis einer magischen Umwandlung. Fusions- und Formprofile bleiben bis zur nativen Prüfung gesperrt.',scope:'FOUNDATION_OR_ANALOGY',source:'FAMILY:planned-structural-'+key};
 }
 function proposals(row,task,position){
+ const late=lateBindingTasks(row,task,position);if(late.length)return late;
  const structure=plannedStructuralTask(row,task,position);if(structure)return [structure];
  const infection=infectionTask(row,task,position);if(infection)return [infection];
  const manifestRoot=rootManifestation(row,task,position);if(manifestRoot)return [manifestRoot];
