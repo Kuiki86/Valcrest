@@ -2,6 +2,7 @@
 const A=require('node:assert/strict');
 const {chromium,webkit,devices}=require('playwright');
 const root='http://127.0.0.1:8765/',button='[data-a="devMaterialsReset"]';
+const legacyPage=require('./helpers/legacy-settled.cjs');
 async function ready(page,url){await page.goto(url);await page.waitForFunction(()=>typeof U!=='undefined'&&!U.loading)}
 async function create(page,name){
  await page.locator('[data-a="create"][data-n="1"]').click();
@@ -16,7 +17,7 @@ const all50=async page=>A.ok(Object.values(await stock(page)).every(n=>n===50));
   for(const name of ['Normaler Held','admin_dev']){
    const ctx=await browser.newContext({...profile,viewport,serviceWorkers:'block'});await ctx.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
    const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
-   await ready(page,root+'legacy/index.html');await create(page,name);const original=await stock(page);
+   await legacyPage.watch(page);await ready(page,root+'legacy/index.html');await create(page,name);const original=await stock(page);await legacyPage.settled(page);
    await ready(page,root+'index.html');await resume(page);
    if(name!=='admin_dev'){
     A.equal(await page.locator(button).count(),0);
