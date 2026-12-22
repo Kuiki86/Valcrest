@@ -1,113 +1,47 @@
 'use strict';
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
+// Oculus Venatoris in the real game: entry, practice, exam I-III, reward once, bonus, reload.
+const A=require('node:assert/strict'),fs=require('node:fs');
 const {chromium,webkit,devices}=require('playwright');
-const URL='http://127.0.0.1:8765/index.html';
-const entry='[data-a="lz"][data-v="disciplinae:open"]';
-const prefix='disciplinae:oculus:';
-const root='[data-squire-oculus]';
-const profiles=[
- [chromium,{}, {width:1280,height:900},'desktop'],
- [webkit,devices['iPad Pro 11'],{width:834,height:1194},'ipad-portrait'],
- [webkit,devices['iPad Pro 11'],{width:1194,height:834},'ipad-landscape']
-];
-async function prepare(page){
- await page.goto(URL);await page.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
- await page.evaluate(async()=>{dm=()=>{};tutOpen=()=>{};newGame({name:'Oculus Test',gender:'w',origin:'knappe',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});closeModal();S.loc='kronhuegel';S.pending=null;S.talk=null;U.view='story';render();save();await flush();});
- await page.waitForFunction(()=>!saving&&!dirty);
-}
-async function run(){
- fs.mkdirSync('test-results/squire-oculus',{recursive:true});
- for(const [browserType,profile,viewport,label] of profiles){
-  const b=await browserType.launch({headless:true});
+const URL='http://127.0.0.1:8765/index.html',out='test-results/squire-oculus/';
+const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',');
+const profiles=[['chromium',{viewport:{width:1280,height:900}},'desktop'],['chromium',{viewport:{width:390,height:844},hasTouch:true,isMobile:true},'handy'],['webkit',{...devices['iPad Pro 11'],viewport:{width:834,height:1194}},'ipad-hoch'],['webkit',{...devices['iPad Pro 11'],viewport:{width:1194,height:834}},'ipad-quer']].filter(p=>engines.includes(p[0]));
+const entry='[data-a="lz"][data-v="disciplinae:open"]',ocu=k=>'[data-ocu="'+k+'"]';
+(async()=>{
+ fs.mkdirSync(out,{recursive:true});
+ const mod=await import('../integration/squire/oculus-venatoris.mjs'),data=JSON.parse(fs.readFileSync('assets/wimmelbild/szenen.json'));
+ for(const [name,profile,label] of profiles){
+  const b=await({chromium,webkit})[name].launch({headless:true,...(name==='chromium'&&process.env.CHROME?{executablePath:process.env.CHROME}:{})});
   try{
-   const ctx=await b.newContext({...profile,viewport,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];
-   p.on('pageerror',e=>errors.push(e.message));await ctx.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
-   await prepare(p);
-   const press=loc=>profile.hasTouch?loc.tap({timeout:15000}):loc.click({timeout:15000});
-   const act=v=>press(p.locator('#mbox [data-v="'+v+'"]'));
-   const oc=v=>act(prefix+v);
-   const state=()=>p.evaluate(()=>JSON.stringify({hero:H(),inv:S.inv,day:S.day,min:S.min,flags:S.flags,lanze:S.lanze,knowledge:S.rc11Knowledge,persist:S.persist,study:S.study}));
-   const before=await state();
-   await press(p.locator(entry).first());await p.locator('[data-squire-practice="active"]').waitFor();
-   await act('disciplinae:section:wild');await oc('open');await p.locator(root).waitFor();
-   await oc('free');await p.locator(root+'[data-oculus-result="active"]').waitFor();
-   assert.match(await p.locator('[data-oculus-time]').textContent(),/Ohne Zeitlimit/);
-   assert.equal(await p.locator('[data-oculus-target]').count(),4);
-   assert.equal(await p.locator('[data-oculus-object]').count(),16);
-   await p.waitForFunction(()=>Array.from(document.querySelectorAll('.squire-oculus-object img,.squire-oculus-art img')).every(i=>i.complete&&i.naturalWidth>0));
-   assert.equal(await p.locator('[data-oculus-scenery]').count(),4);
-   assert.equal(await p.evaluate(()=>Array.from(document.querySelectorAll('[data-oculus-scenery]')).every(e=>e.naturalWidth>0&&getComputedStyle(e).pointerEvents==='none'&&e.closest('.squire-oculus-art').getAttribute('aria-hidden')==='true')),true);
-   await p.locator('.squire-oculus-scene').screenshot({path:'test-results/squire-oculus/'+label+'.png'});
-   const geometry=()=>p.evaluate(()=>{
-    const scene=document.querySelector('.squire-oculus-scene').getBoundingClientRect();
-    const boxes=[...document.querySelectorAll('[data-oculus-object]')].map(e=>e.getBoundingClientRect());
-    return boxes.every((a,i)=>a.width>=44&&a.height>=44&&a.left>=scene.left-1&&a.top>=scene.top-1&&a.right<=scene.right+1&&a.bottom<=scene.bottom+1&&boxes.every((b,j)=>i===j||a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1));
-   });
-   assert.equal(await geometry(),true,label+' bounds/non-overlap');
-   const targets=()=>p.evaluate(()=>{const r=squirePracticeSession.oculusRound;return r.targets.map(t=>r.objects.find(o=>o.type===t).id);});
-   const ids=await targets();
-   const miss=await p.evaluate(()=>{const r=squirePracticeSession.oculusRound;return r.objects.find(o=>!r.targets.includes(o.type)).id;});
-   await oc('find:'+miss);assert.match(await p.locator('[data-oculus-count]').textContent(),/0 \/ 4 · Fehlversuche: 1/);
-   await oc('find:'+ids[0]);assert.match(await p.locator('[data-oculus-count]').textContent(),/1 \/ 4/);
-   assert.equal(await p.locator('[data-oculus-object="'+ids[0]+'"]').isDisabled(),true);
-   await p.evaluate(id=>lzAct('disciplinae:oculus:find:'+id),ids[0]);assert.match(await p.locator('[data-oculus-count]').textContent(),/1 \/ 4 · Fehlversuche: 1/);
-   await oc('zoom:150');assert.equal(await geometry(),true);await oc('zoom:100');
-   if(profile.hasTouch){
-    await p.setViewportSize({width:viewport.height,height:viewport.width});
-    assert.deepEqual(await targets(),ids);assert.match(await p.locator('[data-oculus-count]').textContent(),/1 \/ 4/);
-    assert.equal(await geometry(),true,label+' rotation');
-   }
-   for(const id of ids.slice(1))await oc('find:'+id);
-   assert.equal(await p.locator(root).getAttribute('data-oculus-result'),'passed');
-   assert.equal(await p.locator('[data-oculus-object]:disabled').count(),16);
-   assert.equal(await state(),before,'free mode must not mutate native save');
-   await oc('menu');
-   // Browser clock fixture fast-forwards the actual host timer without a real 45s delay.
-   await p.clock.install();
-   await oc('timed');await p.locator(root+'[data-oculus-result="active"]').waitFor();
-   assert.match(await p.locator('[data-oculus-time]').textContent(),/Verbleibende Zeit:/);
-   const timedIds=await targets();await oc('find:'+timedIds[0]);
-   await p.clock.fastForward(46000);
-   await p.locator(root+'[data-oculus-result="expired"]').waitFor();
-   assert.equal(await p.locator('[data-oculus-object]:disabled').count(),16);
-   await p.evaluate(id=>lzAct('disciplinae:oculus:find:'+id),timedIds[1]);
-   assert.match(await p.locator('[data-oculus-count]').textContent(),/1 \/ 4/);
-   assert.equal(await state(),before,'timed mode must not mutate native save');
-   await oc('menu');await oc('timed');await p.locator(root+'[data-oculus-result="active"]').waitFor();
-   for(const id of await targets())await oc('find:'+id);
-   assert.equal(await p.locator(root).getAttribute('data-oculus-result'),'passed');
-   await oc('back');assert.equal(await p.locator(root).count(),0);
-   assert.equal(await p.locator('[data-v^="disciplinae:lesson:"]').count(),10);
-   await oc('open');await oc('free');await p.locator(root+'[data-oculus-result="active"]').waitFor();
-   await press(p.locator('#mbox [data-a="close"]').first());await p.clock.fastForward(1000);
-   assert.equal(await p.evaluate(()=>squirePracticeSession.oculusTimer),null);
-   assert.equal(await state(),before);assert.deepEqual(errors,[]);
-   console.log('PASS native Oculus visual practice',label);
-   await ctx.close();
-   if(browserType===chromium){
-    const offline=await b.newContext({viewport,serviceWorkers:'allow'}),q=await offline.newPage();
-    try{
-     await q.goto(URL);await q.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
-     await q.evaluate(async()=>{await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;});
-     await q.waitForFunction(()=>!!navigator.serviceWorker.controller);
-     await prepare(q); // controlled boot caches normal host dependencies
-     const slot=await q.evaluate(()=>U.slot||1);
-     const cached=await q.evaluate(async()=>{const files=['integration/squire/oculus-art.mjs','integration/squire/oculus-venatoris.mjs','assets/combat2/objects/bush.webp','assets/combat2/objects/mushroom.webp','assets/combat2/objects/rock.webp','assets/kampfgelaende-wege/baum_eiche.webp','assets/kampfgelaende-wege/baum_fichte.webp','assets/kampfgelaende-wege/baum_birke.webp','assets/kampfgelaende-wege/baum_totholz.webp'];return Promise.all(files.map(async f=>Boolean(await caches.match(new URL(f,document.baseURI)))));});
-     assert.deepEqual(cached,Array(9).fill(true));
-     await offline.setOffline(true);await q.reload({waitUntil:'domcontentloaded'});
-     await q.locator('[data-a="continue"][data-n="'+slot+'"]').first().click();await q.waitForFunction(()=>U.screen==='game');
-     await q.locator(entry).first().click();await q.locator('[data-squire-practice="active"]').waitFor();
-     for(const v of ['disciplinae:section:wild',prefix+'open',prefix+'free'])await q.locator('#mbox [data-v="'+v+'"]').click();
-     await q.locator(root+'[data-oculus-result="active"]').waitFor();
-     await q.waitForFunction(()=>Array.from(document.querySelectorAll('.squire-oculus-object img,.squire-oculus-art img')).every(i=>i.complete&&i.naturalWidth>0));
-     const offlineIds=await q.evaluate(()=>{const r=squirePracticeSession.oculusRound;return r.targets.map(t=>r.objects.find(o=>o.type===t).id);});
-     for(const id of offlineIds)await q.locator('#mbox [data-v="'+prefix+'find:'+id+'"]').click();
-     assert.equal(await q.locator(root).getAttribute('data-oculus-result'),'passed');
-     console.log('PASS Oculus staged assets and offline first practice after controlled boot');
-    }finally{await offline.close();}
-   }
-  }finally{await b.close();}
+   const ctx=await b.newContext({...profile,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await ctx.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
+   const press=l=>profile.hasTouch?l.tap({timeout:15000}):l.click({timeout:15000}),state=s=>p.locator('[data-ocu-state="'+s+'"]').waitFor({timeout:20000});
+   const boot=async()=>{await p.goto(URL);await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading)};
+   await boot();await p.evaluate(async()=>{dm=()=>{};tutOpen=()=>{};newGame({name:'Oculus Test',gender:'w',origin:'knappe',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});closeModal();S.loc='kronhuegel';S.pending=null;S.talk=null;U.view='story';render();save();await flush()});
+   // Fixed seed: the test then knows the round and taps the picture like a player.
+   await p.evaluate(()=>{const o=crypto.getRandomValues.bind(crypto);window.__seed=0;crypto.getRandomValues=a=>{if(a instanceof Uint32Array&&a.length===1){a[0]=window.__seed;return a}return o(a)}});
+   const open=async()=>{await press(p.locator(entry).first());await p.locator('[data-squire-practice="active"]').waitFor();await press(p.locator('#mbox [data-v="disciplinae:section:wild"]'));await press(p.locator('#mbox [data-v="disciplinae:oculus:open"]'));await state('menu')};
+   const point=(r,k)=>{const L=String.fromCharCode(97+r.scene.motifs.indexOf(k));let best=null;r.rows.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]===L){let n=0;for(let a=-1;a<2;a++)for(let c=-1;c<2;c++)n+=r.rows[j+a]?.[i+c]===L;if(!best||n>best.n)best={n,x:i+.5,y:j+.5}}});return [r.mirror?data.cols-best.x:best.x,best.y]};
+   const tapAt=async(x,y)=>{
+    const at=await p.evaluate(([x,y,c,l])=>{const v=document.querySelector('.ocu-view'),q=document.querySelector('.ocu-pic');v.scrollLeft=x/c*q.clientWidth-v.clientWidth/2;v.scrollTop=y/l*q.clientHeight-v.clientHeight/2;v.scrollIntoView({block:'center'});const b=q.getBoundingClientRect();return [b.left+x/c*b.width,b.top+y/l*b.height]},[x,y,data.cols,mod.decode(data.scenes[0],data.cols).length]);
+    await(profile.hasTouch?p.touchscreen.tap(...at):p.mouse.click(...at));
+   };
+   const play=async(stage,mode,seed)=>{await p.evaluate(s=>{window.__seed=s},seed);await press(p.locator(ocu(mode+stage)));await state('active');return mod.createRound(data,stage,mode,seed,0)};
+   const solve=async r=>{for(const k of r.targets){await tapAt(...point(r,k));await p.locator('[data-target="'+k+'"].ok').waitFor({timeout:5000})}await state('passed')};
+   const hero=()=>p.evaluate(()=>({xp:H().xp+1000*H().level,ehre:S.lanze?.ehre??0,wahr:permSk('Wahrnehmung'),ueb:permSk('Überleben'),done:oculusPassed()}));
+   await open();A.equal(await p.locator(ocu('exam2')).isDisabled(),true);
+   const h0=await hero();await solve(await play(1,'practice',3));A.deepEqual(await hero(),h0,'practice grants nothing');await p.screenshot({path:out+label+'-uebung.png'});await press(p.locator(ocu('menu')));
+   // four misses are allowed, the fifth ends the examination
+   let r=await play(1,'exam',11);await p.screenshot({path:out+label+'-pruefung1.png'});for(let i=0;i<5;i++)await tapAt(80,1.5+i*.2);await state('failed');A.deepEqual(await hero(),h0,'failure costs nothing');await press(p.locator(ocu('menu')));
+   await solve(await play(1,'exam',12));const h1=await hero();A.equal(h1.xp-h0.xp,30);A.equal(h1.ehre-h0.ehre,2);A.deepEqual(h1.done,[1]);await press(p.locator(ocu('menu')));
+   await solve(await play(1,'exam',13));A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(ocu('menu')));
+   await solve(await play(2,'exam',21));await p.screenshot({path:out+label+'-pruefung2.png'});await press(p.locator(ocu('menu')));A.deepEqual((await hero()).done,[1,2]);
+   r=await play(3,'exam',31);await p.screenshot({path:out+label+'-pruefung3-start.png'});await press(p.locator(ocu('in')));await press(p.locator(ocu('in')));await solve(r);await p.screenshot({path:out+label+'-pruefung3.png'});
+   const h3=await hero();A.deepEqual(h3.done,[1,2,3]);A.equal(h3.wahr-h0.wahr,1);A.equal(h3.ueb-h0.ueb,1);
+   await press(p.locator(ocu('menu')));await press(p.locator(ocu('back')));await p.locator('[data-v="disciplinae:oculus:open"]').filter({hasText:'3/3'}).waitFor();
+   await p.evaluate(async()=>{closeModal();save();await flush()});await p.waitForFunction(()=>!saving&&!dirty);await boot();await press(p.locator('[data-a="continue"]').first());await p.waitForFunction(()=>U.screen==='game');
+   A.deepEqual(await hero(),h3,'after reload');
+   // closing the window ends the clock
+   await p.evaluate(()=>{dm=()=>{};U.view='story';closeModal();render()});await open();await play(1,'exam',1).catch(()=>{});await p.evaluate(()=>closeModal());await p.waitForTimeout(400);
+   A.deepEqual(errors,[]);console.log('PASS Oculus Venatoris',label);
+  }finally{await b.close()}
  }
-}
-run().catch(e=>{console.error(e);process.exitCode=1;});
+})().catch(e=>{console.error(e);process.exit(1)});

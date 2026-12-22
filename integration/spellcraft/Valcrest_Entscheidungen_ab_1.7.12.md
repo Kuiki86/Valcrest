@@ -1353,3 +1353,14 @@ Selbst festgelegt (bitte prüfen):
 Behobener Fehler: Wer Bindungsessenz besaß, konnte das Zauberbuch nicht öffnen.
 
 Tests: `magic-circle.contract.mjs`.
+
+## 98 · Oculus Venatoris: Wimmelbild-Prüfung für Jäger (22.12.2026, Autor: „Wimmelbild, dann Bogen“, „Du übernimmst alles“, Belohnung „Beides“)
+
+- Die Entwürfe #221 und #230 gehen darin auf. Eingang bleibt: Silberne Lanze, Liber Disciplinae, Natur- und Überlebenskunde.
+- Statt 16 einzelner Figuren gibt es neun gemalte Suchbilder (je drei zu Lichtung, Herbstwald und Nebel), dazu gespiegelt, mit acht Tieren und fünf Pflanzen.
+- Stufe I nennt fünf Funde beim Namen, Stufe II beschreibt die Pflanzen, Stufe III beschreibt alle sieben Funde. Prüfungszeit 90, 90 und 100 Sekunden, erlaubt sind 4, 3 und 3 Fehlgriffe. Üben geht ohne Zeit und mit Hinweisen.
+- Belohnung nur beim ersten Bestehen: 30, 60 und 100 EP und je 2 Ehre. Stufe III schaltet das „Auge des Jägers“ frei: Wahrnehmung und Überleben dauerhaft +1.
+
+Selbst festgelegt (bitte prüfen): Zeiten, Fehlgriffe, EP, Ehre und der Bonus. Eine Prüfung kostet keine Spielzeit und kann beliebig oft wiederholt werden.
+
+Tests: `oculus-venatoris.test.mjs`, `squire-oculus-browser.cjs` (Chromium am Desktop und Handy, WebKit am iPad).

@@ -1257,7 +1257,7 @@ PFERD: ${L.horse.n}, Bindung ${L.horse.bond}/100.${L.gunst?' Der Held trägt die
 function lzOffers(){if(!knappeL()||S.combat)return[];const L=LZ(),o=[],m=S.min??420,f=S.flags;
  if(L.feld)return[`<button class="opt" data-a="lz" data-v="feld"><span><b>Feldübung fortsetzen</b><br><span class="small mute">Tag ${L.feld.stage} von 3 im Wald vor der Hainmauer</span></span></button>`];
  if(S.loc!=='kronhuegel')return o;
- if(squirePracticeAllowed())o.push(`<button class="opt" data-a="lz" data-v="disciplinae:open"><span><b>Liber Disciplinae – Prüfungswerkstatt</b><br><span class="small mute">Unterricht und freie Übungen · ohne Spielbelohnungen</span></span></button>`);
+ if(squirePracticeAllowed())o.push(`<button class="opt" data-a="lz" data-v="disciplinae:open"><span><b>Liber Disciplinae – Prüfungswerkstatt</b><br><span class="small mute">Unterricht, freie Übungen und die Jägerprüfung im Suchbild</span></span></button>`);
  if(m>=420&&m<1260&&f.lzUeb!==S.day)o.push(`<button class="opt" data-a="lz" data-v="uebung"><span><b>Übungskampf auf dem Exerzierplatz</b><br><span class="small mute">Gegen einen Kameraden ${mySchool()?'der '+schoolName(LRIV[mySchool()]):''} · Ruhm und EP</span></span></button>`);
  if(f.lzStall!==S.day)o.push(`<button class="opt" data-a="lz" data-v="stall"><span><b>Stalldienst bei ${esc(L.horse.n)}</b><br><span class="small mute">Bindung ${L.horse.bond}/100 · 30 Minuten</span></span></button>`);
  if(m>=480&&m<1200&&f.lzWache!==S.day)o.push(`<button class="opt" data-a="lz" data-v="wache"><span><b>Wachdienst und Patrouille</b><br><span class="small mute">Mit einem Kameraden durch die Stadt · 3 Stunden</span></span></button>`);
@@ -1282,7 +1282,7 @@ function kDuelEnd(win){const c=C(),d=c.duel,h=H(),ch=[],L=LZ(),ms=mySchool();S.c
  else{S.lturn.done=1;if(win){L.wins++;lzPts(ms,40,ch);lzEhre(5,ch);gainXP(150,ch);addRep('Silberne Lanze',5);const it=makeItem(pick(['langschwert','turmschild','speer','kettenhemd']),2);S.inv.items.push(it);autoPlace(it);ch.push(['Turnierpreis: '+itemName(it),1]);S.memory.push('Der Held hat das Lanzenturnier gewonnen.');txt=`Lanzenturnier gewonnen! Finale gegen ${d.name}.`}else{lzPts(ms,5,ch);txt=`Im Finale des Lanzenturniers gegen ${d.name} unterlegen.`}}
  S.log.push({who:'sys',text:txt,chips:ch});save();render();dm({kind:'duel',text:txt,combatFinale:gCombat2Finale(c)})}
 function lanzeApply(j,ch){if(!knappeL())return;const L=LZ();if(j.ehre){const v=clamp(Math.round(num(j.ehre)),-10,10);if(v){lzEhre(v,ch);if(v>0)lzPts(mySchool(),v,null)}}if(j.gunst&&HOUSES[j.gunst]&&!L.gunst){L.gunst=j.gunst;court().houses[j.gunst]=(court().houses[j.gunst]||0)+5;ch.push(['Gunst von '+HOUSES[j.gunst][0],1])}if(j.ritterschlag===true&&!L.ritter&&STY().arc.act>=2){L.ritter=true;L.ehre=Math.max(L.ehre,90);ch.push(['Ritterschlag!',1])}}
-function lanzeFx(m){if(!knappeL()||!S.lanze)return;const L=S.lanze;for(let i=1;i<=L.rank;i++)addFx(m,LRANKS[i][3]);if(L.horse.bond>=30)m.init+=1;if(L.horse.bond>=60)m.init+=1}
+function lanzeFx(m){if(!knappeL()||!S.lanze)return;const L=S.lanze;for(let i=1;i<=L.rank;i++)addFx(m,LRANKS[i][3]);if(L.horse.bond>=30)m.init+=1;if(L.horse.bond>=60)m.init+=1;if(L.oculus?.[3])for(const k of['Wahrnehmung','Überleben'])m.checks[k]=(m.checks[k]||0)+1}
 function lanzeCard(){if(!knappeL())return'';const L=LZ(),ms=mySchool(),mx=Math.max(1,...Object.values(L.pts));const nx=LRANKS[L.rank+1];
  return`<div class="card"><h3>Silberne Lanze</h3><p class="small" style="margin:0 0 6px">Rang <b>${LRANKS[L.rank][0]}</b> · Ehre <b>${L.ehre}</b>${nx?` · nächster Rang ${nx[0]}: Ehre ${nx[1]}, Stufe ${nx[2]}${L.rank+1===3?', Ritterschlag':''}`:''}<br>Dienstherr: ${esc(L.knight[0])} · Pferd: ${esc(L.horse.n)} (Bindung ${L.horse.bond})${L.gunst?' · Gunst: '+HOUSES[L.gunst][0]:''} · Turniersiege: ${L.wins}</p>${Object.entries(L.pts).map(([k,v])=>`<div class="small" style="display:grid;grid-template-columns:8.5em 1fr 2.5em;gap:8px;align-items:center;margin-bottom:4px"><span style="${k===ms?'font-weight:600':''}">${schoolName(k)}</span><div class="bar"><i style="width:${v/mx*100}%;background:${k===ms?'var(--gold)':k===LRIV[ms]?'var(--blood)':'var(--hex)'}"></i></div><span style="text-align:right">${v}</span></div>`).join('')}<p class="small mute" style="margin:6px 0 0">Am Monatsende holt die stärkste Schule den Wimpel. Lanzenturniere am 5., 15. und 25.</p></div>`}
 
@@ -1874,7 +1874,7 @@ function squirePracticeRender(q){
   body+='<div class="row">'+sections.map(([id,label])=>btn('section:'+id,label,q.section===id)).join('')+'</div>';
   if(q.section==='philosophy')body+='<p class="small mute">Lesestudium der sechs philosophischen Folianten. Keine Inventargegenstände, geheimen Seiten oder Meisterschaftsfreigaben.</p>';
   if(q.section==='practice')body+='<p data-squire-progress>Vermerkte Übungen: <b>'+q.engine.ids.filter(squirePracticeKnown).length+' / '+q.engine.ids.length+'</b></p>';
-  if(q.section==='wild')body+='<div class="row">'+btn('oculus:open','Oculus Venatoris – Das Auge des Jägers')+'</div>';
+  if(q.section==='wild')body+='<div class="row">'+btn('oculus:open','Oculus Venatoris – Prüfung im Suchbild ('+oculusPassed().length+'/3)')+'</div>';
   if(q.section==='church')body+='<p class="small mute">Grundwissen zur freien Lektüre. Meisterschaftslehren bleiben bis zur Freigabe ihrer Voraussetzungen gesperrt.</p>';
   body+='<p>Wähle eine Lehre der Silbernen Lanze.</p><div class="opts">'+q.lessons.filter(l=>l.section===q.section).map(l=>'<button class="opt" data-a="lz" data-v="'+esc('disciplinae:lesson:'+l.id)+'"><span><b>'+esc(l.title)+'</b><br><span class="small mute">'+esc(l.subject)+(l.section==='practice'&&squirePracticeKnown(l.id)?' · Vermerkt':'')+'</span></span></button>').join('')+'</div>';
  }else{
@@ -1917,7 +1917,7 @@ function squirePracticeAction(v){
  const q=squirePracticeSession;
  if(!q?.engine||q.owner!==S||!$('#modal').classList.contains('on')||!$('#mbox').querySelector('[data-squire-practice="active"]'))return;
  const op=v.slice('disciplinae:'.length);
- if(op.startsWith('oculus:')){squireOculusAction(q,op);return;}
+ if(op==='oculus:open'){if(q.section==='wild'&&!q.lesson)void squireOculusOpen(q);return;}
  if($('#mbox').querySelector('[data-squire-oculus]'))return;
  if(op==='list'){q.lesson=null;q.answer=[];q.feedback='';}
  else if(op.startsWith('section:')){
@@ -1939,66 +1939,30 @@ function squirePracticeAction(v){
  squirePracticeRender(q);
 }
 
-/* Oculus Venatoris – first graphical practice in the native Liber Disciplinae.
- * The current practice session, not a save field, owns the round. */
-function squireOculusCurrent(q){
- return q===squirePracticeSession&&q.owner===S&&q.slot===(U.slot||1)&&q.run===S.persist?.run_id&&q.revision===S.persist?.revision&&squirePracticeAllowed()&&$('#modal').classList.contains('on')&&!!$('#mbox').querySelector('[data-squire-oculus]');
+/* Oculus Venatoris (decision 98): hidden-object examination of the hunters. The module
+ * shows the picture and judges the round; access, reward and save stay here. */
+const OCULUS_EP=[30,60,100];
+const oculusPassed=()=>[1,2,3].filter(k=>S?.lanze?.oculus?.[k]);
+function squireOculusReward(q,stage,round){
+ if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||![1,2,3].includes(stage)||round?.status!=='passed'||round.mode!=='exam'||round.stage.id!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
+ if(vcSaveFork(lkey(q.slot))||saveGuard(lkey(q.slot)))return'Spielstandkonflikt. Bitte neu laden.';
+ if(oculusPassed().includes(stage))return'Bestanden. Die Belohnung dieser Stufe hast du schon erhalten.';
+ const ch=[],r=tx('squire-oculus:'+stage,{stage},()=>{
+  if(stage>1&&!oculusPassed().includes(stage-1))throw Error('OCULUS_ORDER');
+  const L=LZ();(L.oculus??={})[stage]=S.day;gainXP(OCULUS_EP[stage-1],ch);lzEhre(2,ch);return {stage};
+ },{rev:S.persist.revision});
+ if(r.status!=='ok')return'Die Prüfung konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
+ q.revision=S.persist.revision;U.mc=null;save();
+ const t='Oculus Venatoris: Prüfung '+['I','II','III'][stage-1]+' bestanden.';S.log.push({who:'sys',text:t+(stage===3?' Du trägst nun das Auge des Jägers: Wahrnehmung und Überleben +1.':'')});
+ return t+' '+ch.map(c=>c[0]).join(' · ')+(stage===3?' · Auge des Jägers: Wahrnehmung und Überleben dauerhaft +1.':'');
 }
-function squireOculusStop(q){if(q.oculusTimer!=null){clearInterval(q.oculusTimer);q.oculusTimer=null;}}
-function squireOculusMenu(q){
- squireOculusStop(q);q.oculusRound=null;
- modal('<h2>Oculus Venatoris</h2><div data-squire-practice="active" data-squire-oculus><p>Das Auge des Jägers · Suche auf der Waldlichtung die genannten Tiere und Pflanzen. Berühre oder klicke ihre Gestalt. Nicht jeder Fund ist Teil des Auftrags.</p><p class="small mute">Freie Übung. Kein Vermerk, keine EP, keine Bestiariumsfreischaltung und keine Spielzeitkosten.</p><div class="row">'+squirePracticeButton('oculus:free','Ohne Zeitlimit')+squirePracticeButton('oculus:timed','Zeitübung · 45 s')+squirePracticeButton('oculus:back','Zur Wildnislehre')+'</div><p data-oculus-load role="status"></p></div><div class="row"><button data-a="close">Schließen</button></div>');
-}
-async function squireOculusStart(q,mode){
- if(!squireOculusCurrent(q)||q.oculusLoading)return;
- const marker=$('#mbox').querySelector('[data-squire-oculus]');
- q.oculusLoading=true;
- const status=marker.querySelector('[data-oculus-load]');if(status)status.textContent='Waldlichtung wird vorbereitet …';
+async function squireOculusOpen(q){
+ modal('<h2>Oculus Venatoris</h2><div data-squire-practice="active" data-squire-oculus><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
+ const root=$('#mbox').querySelector('[data-squire-oculus]');
  try{
-  const mod=q.oculusModule||await import(new URL('integration/squire/oculus-venatoris.mjs',document.baseURI).href);
-  await Promise.all([...new Set([...Object.values(mod.assets),...Object.values(mod.sceneAssets)])].map(src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=resolve;img.onerror=reject;img.src=new URL(src,document.baseURI).href;})));
-  if(!squireOculusCurrent(q)||!$('#mbox').contains(marker))return;
-  q.oculusModule=mod;
-  const seed=q.oculusSeed==null?(crypto.getRandomValues(new Uint32Array(1))[0]):(q.oculusSeed+1)>>>0;
-  q.oculusSeed=seed;q.oculusRound=mod.createRound(seed,mode,performance.now());q.oculusZoom=100;
-  squireOculusRender(q);
- }catch(e){if(squireOculusCurrent(q)&&$('#mbox').contains(marker)&&status)status.textContent='Die Waldlichtung konnte nicht geladen werden. Versuche es erneut.';}
- finally{q.oculusLoading=false;}
-}
-function squireOculusRender(q){
- squireOculusStop(q);
- const r=q.oculusRound,m=q.oculusModule,btn=squirePracticeButton;
- const objects=r.objects.map(o=>'<button class="squire-oculus-object" data-a="lz" data-v="disciplinae:oculus:find:'+o.id+'" data-oculus-object="'+o.id+'" aria-label="'+esc(m.motifs[o.type].name)+'" style="left:'+(o.x/720*100)+'%;top:'+(o.y/480*100)+'%">'+m.sprite(o.type)+'</button>').join('');
- const targets=r.targets.map(id=>'<li data-oculus-target="'+id+'"><b>'+esc(m.motifs[id].name)+'</b></li>').join('');
- const hints=r.targets.map(id=>'<li><b>'+esc(m.motifs[id].name)+':</b> '+esc(m.motifs[id].clue)+'</li>').join('');
- modal('<h2>Oculus Venatoris</h2>'+"<style>\n.squire-oculus-scroll{overflow:auto;max-height:54vh;border:1px solid #9c936d;border-radius:6px;touch-action:pan-x pan-y;overscroll-behavior:contain}\n.squire-oculus-scene{position:relative;width:100%;min-width:440px;aspect-ratio:3/2;isolation:isolate;background:#738060}\n.squire-oculus-scene>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.squire-oculus-art{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}\n.squire-oculus-art img{position:absolute;object-fit:contain;pointer-events:none;user-select:none;filter:brightness(.85) saturate(.8)}\n.squire-oculus-scene button.squire-oculus-object{position:absolute;width:15%;height:20%;min-width:0;min-height:0;margin:0;padding:0!important;transform:translate(-50%,-50%)!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;touch-action:manipulation;z-index:1}\n.squire-oculus-object img,.squire-oculus-object svg{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}\n.squire-oculus-object:focus-visible{outline:2px solid #ffe6a4!important;outline-offset:0}\n.squire-oculus-object[data-found=\"true\"]{outline:2px solid #e8c777!important;border-radius:50%!important;opacity:.65!important}\n.squire-oculus-targets{display:flex;flex-wrap:wrap;gap:.35rem .7rem;list-style:none;padding:0}\n.squire-oculus-targets [data-found=\"true\"]{text-decoration:line-through;color:#b8d5a5}\n</style>"+'<div data-squire-practice="active" data-squire-oculus><p class="small">Waldlichtung · '+(r.mode==='timed'?'Zeitübung':'Freie Suche')+' · ohne Spielbelohnungen</p><p class="small" data-oculus-time></p><ul class="squire-oculus-targets">'+targets+'</ul><div class="row">'+btn('oculus:zoom:100','Übersicht')+btn('oculus:zoom:150','Vergrößern')+'</div><div class="squire-oculus-scroll"><div class="squire-oculus-scene">' +m.woodland+m.sceneArt()+objects+'</div></div><p data-oculus-count></p><p role="status" aria-live="polite" data-oculus-status></p><details><summary>Merkmale der gesuchten Funde</summary><ul>'+hints+'</ul></details><div class="row">'+btn('oculus:menu','Neue Suche')+btn('oculus:back','Zur Wildnislehre')+'</div></div><div class="row"><button data-a="close">Schließen</button></div>');
- // Start clock only after the actual scene is installed, not during loading.
- if(r.deadline!==null)r.deadline=performance.now()+m.TIME_MS;
- squireOculusUpdate(q);
- q.oculusTimer=setInterval(()=>{if(!squireOculusCurrent(q)||q.oculusRound!==r){squireOculusStop(q);return;}squireOculusUpdate(q);if(r.status!=='active')squireOculusStop(q);},200);
-}
-function squireOculusUpdate(q){
- if(!squireOculusCurrent(q)||!q.oculusRound)return;
- const r=q.oculusRound,m=q.oculusModule,root=$('#mbox').querySelector('[data-squire-oculus]');
- m.tick(r,performance.now());const left=m.remaining(r,performance.now());
- const put=(sel,value)=>{const el=root.querySelector(sel);if(el&&el.textContent!==value)el.textContent=value;};
- put('[data-oculus-time]',left===null?'Ohne Zeitlimit':'Verbleibende Zeit: '+left+' s');
- put('[data-oculus-count]','Gefunden: '+r.found.length+' / '+r.targets.length+' · Fehlversuche: '+r.misses);
- put('[data-oculus-status]',r.message);
- root.setAttribute('data-oculus-result',r.status);
- for(const o of r.objects){const el=root.querySelector('[data-oculus-object="'+o.id+'"]');if(!el)continue;const found=r.found.includes(o.type);el.dataset.found=String(found);el.disabled=found||r.status!=='active';}
- for(const id of r.targets){const el=root.querySelector('[data-oculus-target="'+id+'"]');if(el)el.dataset.found=String(r.found.includes(id));}
-}
-function squireOculusAction(q,op){
- if(op==='oculus:open'){
-  if(q.section!=='wild'||q.lesson||!q.engine.ids.length)return;
-  squireOculusMenu(q);return;
- }
- if(!squireOculusCurrent(q))return;
- if(op==='oculus:back'){squireOculusStop(q);q.oculusRound=null;q.section='wild';q.lesson=null;squirePracticeRender(q);return;}
- if(op==='oculus:menu'){squireOculusMenu(q);return;}
- if(op==='oculus:free'||op==='oculus:timed'){void squireOculusStart(q,op.slice(7));return;}
- const r=q.oculusRound;if(!r)return;
- if(op.startsWith('oculus:find:')){q.oculusModule.select(r,op.slice(12),performance.now());squireOculusUpdate(q);if(r.status!=='active')squireOculusStop(q);return;}
- if(op==='oculus:zoom:100'||op==='oculus:zoom:150'){const scene=$('#mbox').querySelector('.squire-oculus-scene');if(scene){q.oculusZoom=Number(op.slice(12));scene.style.width=q.oculusZoom+'%';}}
+  const mod=await import(new URL('integration/squire/oculus-venatoris.mjs',document.baseURI).href);
+  if(q!==squirePracticeSession||!root.isConnected||!$('#modal').classList.contains('on'))return;
+  mod.mountOculus(root,{base:new URL(mod.ASSETS,document.baseURI),passed:oculusPassed,onPassed:(stage,round)=>squireOculusReward(q,stage,round),seed:()=>crypto.getRandomValues(new Uint32Array(1))[0],
+   onBack:()=>{if(q===squirePracticeSession&&q.owner===S){q.section='wild';q.lesson=null;squirePracticeRender(q)}}});
+ }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
 }

@@ -82,13 +82,12 @@ const URL='http://127.0.0.1:8765/index.html',entry='[data-a="lz"][data-v="discip
    const returned=await stamp();
    await press(p.locator(entry).first());await p.locator('[data-squire-practice="active"]').waitFor();
    await act('lesson:WML-01');A.equal(await p.locator('[data-v="disciplinae:record"]').isDisabled(),true);
-   await act('list');await act('section:wild');await act('oculus:open');await act('oculus:free');
-   await p.locator('[data-squire-oculus][data-oculus-result="active"]').waitFor();
-   const ids=await p.evaluate(()=>{const r=squirePracticeSession.oculusRound;return r.targets.map(t=>r.objects.find(o=>o.type===t).id);});
-   for(const id of ids)await act('oculus:find:'+id);
-   A.equal(await p.locator('[data-squire-oculus]').getAttribute('data-oculus-result'),'passed');
-   await press(p.locator('#mbox [data-a="close"]').first());
-   A.equal(await stamp(),returned,'Oculus must preserve existing research/discovery and learning record');
+   await act('list');await act('section:wild');await act('oculus:open');
+   // Solving a round and the rewards are covered by squire-oculus-browser.cjs.
+   await p.locator('[data-ocu="practice1"]').click();await p.locator('[data-ocu-state="active"]').waitFor();
+   await p.waitForFunction(()=>{const i=document.querySelector('.ocu-pic img');return i&&i.complete&&i.naturalWidth===1600});
+   await p.locator('[data-ocu="cancel"]').click();await p.locator('[data-ocu-state="menu"]').waitFor();
+  A.equal(await stamp(),returned,'Oculus must preserve existing research/discovery and learning record');
    await p.evaluate(async()=>{save();await flush();});await p.waitForFunction(()=>!saving&&!dirty);
    await p.reload({waitUntil:'domcontentloaded'});
    await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
