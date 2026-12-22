@@ -1241,8 +1241,17 @@ const trkTitle=k=>{const a=SND.trks&&SND.trks[k],l=trkList(k);return l[a?(+a.dat
 const baseTrack=()=>S&&S.hero&&S.hero.origin==='novize'?'schule':S&&S.hero&&S.hero.origin==='knappe'?'knappe':S&&S.hero&&S.hero.origin==='gosse'?'gosse':null;
 const trackFor=()=>musik()[trackMood()]||baseTrack();
 const fightTrack=()=>S&&S.combat&&musik()[(S.combat.en||[]).some(e=>e.tier==='boss')?'boss':'kampf']||null;
-function fadeTo(a,to,ms,done){clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/ms);a.volume=clamp(from+(to-from)*p,0,1);if(p>=1){clearInterval(a._f);a._f=null;done&&done()}},50)}
-function trkStart(a,v,ms){if(document.hidden)return;a.volume=Math.min(a.volume,v);const pr=a.play();if(pr&&pr.then)pr.then(()=>fadeTo(a,v,ms)).catch(()=>{if(SND.trkWait)return;SND.trkWait=1;const go=()=>{SND.trkWait=0;document.removeEventListener('pointerdown',go,true);document.removeEventListener('keydown',go,true);if(SND.trk&&SND.ambLoc&&String(SND.ambLoc).startsWith('trk:')){SND.trk.volume=0;SND.trk.play().then(()=>fadeTo(SND.trk,trkVol(),1500)).catch(()=>{})}};document.addEventListener('pointerdown',go,true);document.addEventListener('keydown',go,true)})}
+/* iPhone and iPad (Safari/WebKit on iOS) ignore HTMLMediaElement.volume: it stays 1. A fade
+   then changes nothing audible, and on a track change both tracks played at full volume
+   until the fade timer ended. Where volume cannot be set, a fade completes at once, so the
+   previous track stops immediately. Detected once per page. */
+let VOLCTL=null;
+function volCtl(){if(VOLCTL===null){try{const a=new Audio();a.volume=.5;VOLCTL=Math.abs(a.volume-.5)<.01}catch(e){VOLCTL=false}}return VOLCTL}
+function fadeTo(a,to,ms,done){clearInterval(a._f);a._f=null;if(!volCtl()){done&&done();return}const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/ms);a.volume=clamp(from+(to-from)*p,0,1);if(p>=1){clearInterval(a._f);a._f=null;done&&done()}},50)}
+/* play() resolves only once the file has loaded, on a phone often seconds later. If the
+   scene changed meanwhile (e.g. ambient -> seduction), this track is already fading out:
+   fading it back in made both tracks play on. Only the current track is faded in. */
+function trkStart(a,v,ms){if(document.hidden)return;a.volume=Math.min(a.volume,v);const pr=a.play();if(pr&&pr.then)pr.then(()=>{if(SND.trk===a)fadeTo(a,v,ms)}).catch(()=>{if(SND.trk!==a||SND.trkWait)return;SND.trkWait=1;const go=()=>{SND.trkWait=0;document.removeEventListener('pointerdown',go,true);document.removeEventListener('keydown',go,true);if(SND.trk&&SND.ambLoc&&String(SND.ambLoc).startsWith('trk:')){SND.trk.volume=0;SND.trk.play().then(()=>fadeTo(SND.trk,trkVol(),1500)).catch(()=>{})}};document.addEventListener('pointerdown',go,true);document.addEventListener('keydown',go,true)})}
 const trkVol=()=>clamp((((S&&S.settings)||{}).vol??.7)*.4,0,1);
 function trackPlay(k){const v=trkVol(),old=SND.trk,fight=isFightTrk(k)||(old&&isFightTrk(old.dataset.k));const ms=fight?1200:4000;
  if(!k){if(old&&!old.paused)fadeTo(old,0,600,()=>old.pause());return}
