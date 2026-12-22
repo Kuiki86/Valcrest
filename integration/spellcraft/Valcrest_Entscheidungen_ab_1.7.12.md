@@ -1294,3 +1294,17 @@ Selbst festgelegt (bitte prüfen):
 Offen: Die Engine kennt für die Wächterrune auf Rang V auch freie Auslösebedingungen. Welche es geben soll, legt der Autor fest; gebaut ist nur die Verzögerung. Die Arkane Nullzone verlangt weiterhin Arkanschild IV (Entscheidung 73).
 
 Tests: `rank-v.contract.cjs` (14), `personal-combat.contract.cjs` (+1), `tests/spellbook-ui.cjs` (Kerne bis Rang V).
+
+## 94 · Bedingungen der Wächterrune und Figuren auf dem Kampffeld (22.12.2026, Autor: „Nur bei Nacht“, „Nur Untote oder Konstrukte“)
+
+Vom Autor festgelegt: Eine Wächterrune auf Rang V kann ihren Alarm auf eine Tageszeit (nachts oder tagsüber) und auf eine Wesensart (Untote oder Konstrukte) beschränken. Der offene Punkt aus §93 ist damit geschlossen.
+
+Behobene Lücke: Beschwörungen und Konstrukte standen bisher nur in der Statuszeile. Jetzt erscheinen sie als Figuren mit violettem Rand und LP-Leiste auf dem Kampffeld, auch während der abgespielten Züge.
+
+Selbst festgelegt (bitte prüfen):
+- Nacht ist von 22 bis 6 Uhr, wie die Tagesphasen des Spiels. Tageszeit und Wesensart lassen sich verbinden.
+- Die Bedingungen gelten nur für das eigene Auslösen der Rune, nicht für die Fernauslösung durch den Helden.
+- Eigene Konstrukte und der Knochenwächter zählen zu ihrer Wesensart; der Freund-Feind-Filter schließt sie bei Bedarf aus.
+- Die Figuren nutzen vorhandene Bilder: Gegnerbilder für Tiere, Geist und Knochenwächter (Bär: Bestie), sonst das Symbol des Zauberkerns; Ätherische Hand Kraftzug, Späherauge Jägermal, Klinge Segensklinge.
+
+Tests: `personal-combat.contract.cjs` (+1), `rank-v.contract.cjs` (+1).

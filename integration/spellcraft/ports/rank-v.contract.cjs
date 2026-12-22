@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/he
 const names=['C','H','newGame','startCombat','coreLv','coreRank','coreIsCore','CORES','PROF_SPELLCRAFT','PROF_SCHOOLS','SPM','spellStats','spellMastTxt','spellRank','spellcraftPersonalRank','spellcraftPersonalSpells','spellcraftPersonalCast','spellcraftPersonalCost',
  'examTeacherKey','examTeacherName','examTeacherHere','examTask','examCandidates','examHere','examModal','masterExam','EXAM_TASKS','SUBJ','WSN','spellcraftWorkshopName','allyAll','allyById','allyDown','alliesAct','allyStatus','allyHeldTurn','spellcraftSummonUnit','spellcraftConstructUnit','spellcraftConstructEnd','spellcraftSummonEnd','spellcraftSummonCommand','spellcraftTitan',
  'spellcraftSummonTick','spellcraftImpulseTurn','spellcraftImpulseAdjust','spellcraftFormSwitch','spellcraftFormSwitchOptions','spellcraftStructureSpec','spellcraftAnalysisLines','spellcraftSealRule','spellcraftSingleStory','spellcraftSpatialStory','spellcraftDecoys','spellcraftWardTargets','spellcraftWardRows','spellcraftWardMove','spellcraftWardNotify',
- 'spellcraftSignalGrant','spellcraftFormProfile','IT','SPELLCRAFT_CORE_FAMILIES','persistInit','persistValid','gW','gH'];
+ 'spellcraftSignalGrant','spellcraftFormProfile','IT','SPELLCRAFT_CORE_FAMILIES','persistInit','persistValid','gW','gH','allyFigures','btAllyTok','btAllyArt','allyAdd','cSnap'];
 const row=(effectId,family,rank=1)=>({schemaVersion:1,source:'lesson',experimental:false,effectId,name:'Test',family,rank});
 function hero(xp={},masters=[]){const g=h.load(names);h.combat(g);const H=g.H();H.coreXp={...xp};H.coreMaster=Object.fromEntries(masters.map(k=>[k,{day:1,task:'t-'+k}]));H.mana=99;H.level=10;return {g,H,s:g.S()}}
 function fight(effectId,family,{rank5=true,enemies}={}){const g=h.load(names),c=h.combat(g,enemies??[{name:'Wache',level:1,tier:'normal'}]),H=g.H();H.coreXp={[effectId]:255};if(rank5)H.coreMaster={[effectId]:{day:1,task:'t'}};H.mana=99;g.S().spellcraft={revision:0,personal:{D:row(effectId,family)}};for(const e of c.en){e.hp=e.max=999}return {g,c,H,s:g.S()}}
@@ -86,4 +86,11 @@ test('a signal station cast on a rank gained by use stays (repair of decision 92
 test('old saves load and the examination record survives the save',()=>{
  const {g,s,H}=hero({funke:255});g.persistInit(s);delete H.coreMaster;delete H.coreExam;A.equal(g.persistValid(s),true);A.equal(g.coreRank('funke'),4);
  H.coreMaster={funke:{day:3,task:'a0'}};H.coreExam={feuerball:{day:3,task:'a1'}};A.equal(g.persistValid(s),true);A.deepEqual(JSON.parse(JSON.stringify(s)).hero.coreMaster,H.coreMaster);
+});
+test('the field shows every summoning and construct (decision 94), barriers stay a field',()=>{
+ const {g,c}=fight('G-026','summon');A.deepEqual(g.allyFigures(c),[]);g.spellcraftPersonalCast('D','wolf+bear');const f=g.allyFigures(c);A.deepEqual(f.map(x=>[x.name,x.art,x.hp]),[['Wolf','wolf',20],['Bär','bear',50]]);
+ A.deepEqual(g.cSnap().pos.al,f);for(const x of f){const t=g.btAllyTok(x);A.ok(t.includes('data-ally="'+x.id+'"')&&t.includes('bt-mini')&&!/undefined|NaN/.test(t))}
+ g.allyAdd(c,{kind:'barrier',name:'Barriere',x:0,y:0,hp:9,max:9});A.equal(g.allyFigures(c).length,2);
+ const b=fight('010','construct');b.g.spellcraftPersonalCast('D');const t=b.g.btAllyTok(b.g.allyFigures(b.c)[0]);A.ok(!t.includes('bt-mini'),'a blade has no LP bar');
+ const keys=['rat','wolf','spider','bear','tiergeist','todesgriff','006','008','010',...Object.keys(b.g.window.ValcrestSpellcraftCombat.summon.fusions).map(k=>k.slice(11))];for(const k of keys)A.ok(g.btAllyArt({art:k}),'art '+k);
 });

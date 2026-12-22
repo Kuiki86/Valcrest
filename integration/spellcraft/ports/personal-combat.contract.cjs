@@ -772,6 +772,17 @@ test('002 rank V (decision 93): a rune armed later stays silent until its time; 
  const n=()=>s.spellcraft.wardAlarms?.length??0;g.spellcraftWardMove(c,'hostile',[2,2],[1,2]);A.equal(n(),0);
  s.min+=60;g.spellcraftWardMove(c,'hostile',[2,2],[1,2]);A.equal(n(),1);
 });
+test('002 conditions of rank V (decision 94): night or day, undead or constructs; the remote trigger is not bound',()=>{
+ const make=(extra,v=true)=>{const x=wardSetup(4);if(v){x.hero.coreXp['002']=255;x.hero.coreMaster={'002':{day:1}}}x.ok=x.g.spellcraftPersonalCast('lesson-002',JSON.stringify({objectId:x.a.instanceId,filter:'any',networkId:null,...extra}));x.n=()=>x.s.spellcraft.wardAlarms?.length??0;x.step=who=>{const b=x.n();x.g.spellcraftWardMove(x.c,'hostile',[2,2],[1,2],1,who);return x.n()-b};return x};
+ A.equal(make({when:'night'},false).ok,false,'rank IV');A.equal(make({creature:'undead'},false).ok,false);A.equal(make({when:'noon'}).ok,false);A.equal(make({creature:'ghost'}).ok,false);
+ const man={name:'Wache'},dead={name:'Skelett',undead:true},golem={name:'Golem',construct:true},hand={kind:'construct',name:'Ätherische Hand'},wolf={kind:'summon',name:'Wolf'};
+ const night=make({when:'night'});for(const [min,n] of [[12*60,0],[21*60+59,0],[22*60,1],[5*60+59,1],[6*60,0]]){night.s.min=min;for(const w of night.s.spellcraft.wardRunes)w.armedAt=0;A.equal(night.step(man),n,'night '+min)}
+ const day=make({when:'day'});for(const w of day.s.spellcraft.wardRunes)w.armedAt=0;day.s.min=720;A.equal(day.step(man),1);day.s.min=0;A.equal(day.step(man),0);
+ const u=make({creature:'undead'});A.deepEqual([man,dead,golem,wolf,'hero',null].map(u.step),[0,1,0,0,0,0]);
+ const k=make({creature:'construct'});A.deepEqual([man,dead,golem,hand,wolf,'hero'].map(k.step),[0,0,1,1,0,0]);
+ const before=k.n();A.equal(k.g.spellcraftWardRemote(k.s.spellcraft.wardRunes[0].id),true);A.equal(k.n(),before+1);
+ const plain=make({});A.equal(plain.step(man),1);A.ok(!('when' in plain.s.spellcraft.wardRunes[0]),'no field without a condition');
+});
 test('002 filter, suppression, movement footprint, reusable events, and destroyed carrier',()=>{
  const {g,c,s,a,cast}=wardSetup(3);A.equal(cast(a.instanceId,'hostile'),true);
  const n=()=>s.spellcraft.wardAlarms?.length??0;
