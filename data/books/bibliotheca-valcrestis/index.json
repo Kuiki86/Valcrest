@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "status": "published",
-  "count": 22,
+  "count": 30,
   "books": [
     {
       "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
@@ -98,7 +98,7 @@
       "title": "Der Magier ohne Schatten",
       "series": "liber-prohibitus",
       "file": "texts/liber-prohibitus/03_Der_Magier_ohne_Schatten.md",
-      "pageCount": 21,
+      "pageCount": 4,
       "locationId": "ark-forbidden-library",
       "accessRuleId": "location-discovery:ARK-054",
       "visibility": "secret"
@@ -174,18 +174,74 @@
       "visibility": "secret"
     },
     {
-      "id": "book-chronica-obscura.chronica-obscura-ii-der-krieg-der-sieben-magier",
-      "title": "Chronica Obscura II – Der Krieg der sieben Magier",
-      "series": "chronica-obscura",
-      "file": "texts/chronica-obscura/Chronica_Obscura_II_Der_Krieg_der_sieben_Magier.md",
-      "pageCount": 17
-    },
-    {
       "id": "book-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt",
       "title": "Chronica Obscura I – Die Stadt unter der Stadt",
       "series": "chronica-obscura",
       "file": "texts/chronica-obscura/Chronica_Obscura_I_Die_Stadt_unter_der_Stadt.md",
-      "pageCount": 21
+      "pageCount": 20
+    },
+    {
+      "id": "book-chronica-obscura.chronica-obscura-ii-der-krieg-der-sieben-magier",
+      "title": "Chronica Obscura II – Der Krieg der sieben Magier",
+      "series": "chronica-obscura",
+      "file": "texts/chronica-obscura/Chronica_Obscura_II_Der_Krieg_der_sieben_Magier.md",
+      "pageCount": 16
+    },
+    {
+      "id": "book-chronica-obscura.chronica-obscura-iii-das-kloster-der-vergessenen-namen",
+      "title": "Chronica Obscura III – Das Kloster der vergessenen Namen",
+      "series": "chronica-obscura",
+      "file": "texts/chronica-obscura/Chronica_Obscura_III_Das_Kloster_der_vergessenen_Namen.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-chronica-obscura.chronica-obscura-iv-die-stunde-die-niemals-endete",
+      "title": "Chronica Obscura IV – Die Stunde, die niemals endete",
+      "series": "chronica-obscura",
+      "file": "texts/chronica-obscura/Chronica_Obscura_IV_Die_Stunde_die_niemals_endete.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-chronica-obscura.chronica-obscura-v-die-pfeife-im-nebel",
+      "title": "Chronica Obscura V – Die Pfeife im Nebel",
+      "series": "chronica-obscura",
+      "file": "texts/chronica-obscura/Chronica_Obscura_V_Die_Pfeife_im_Nebel.md",
+      "pageCount": 13
+    },
+    {
+      "id": "book-chronica-obscura.chronica-obscura-vi-das-k-nigreich-hinter-dem-nebel",
+      "title": "Chronica Obscura VI – Das Königreich hinter dem Nebel",
+      "series": "chronica-obscura",
+      "file": "texts/chronica-obscura/Chronica_Obscura_VI_Das_Koenigreich_hinter_dem_Nebel.md",
+      "pageCount": 13
+    },
+    {
+      "id": "book-chronica-obscura.chronica-obscura-vii-die-kathedrale-ohne-gott",
+      "title": "Chronica Obscura VII – Die Kathedrale ohne Gott",
+      "series": "chronica-obscura",
+      "file": "texts/chronica-obscura/Chronica_Obscura_VII_Die_Kathedrale_ohne_Gott.md",
+      "pageCount": 11
+    },
+    {
+      "id": "book-chronica-obscura.chronica-obscura-viii-der-spiegel-der-ungelebten-leben",
+      "title": "Chronica Obscura VIII – Der Spiegel der ungelebten Leben",
+      "series": "chronica-obscura",
+      "file": "texts/chronica-obscura/Chronica_Obscura_VIII_Der_Spiegel_der_ungelebten_Leben.md",
+      "pageCount": 11
+    },
+    {
+      "id": "book-chronica-obscura.chronica-obscura-ix-der-stern-unter-der-erde",
+      "title": "Chronica Obscura IX – Der Stern unter der Erde",
+      "series": "chronica-obscura",
+      "file": "texts/chronica-obscura/Chronica_Obscura_IX_Der_Stern_unter_der_Erde.md",
+      "pageCount": 15
+    },
+    {
+      "id": "book-chronica-obscura.chronica-obscura-x-die-chronik-der-ungeschriebenen-dinge",
+      "title": "Chronica Obscura X – Die Chronik der ungeschriebenen Dinge",
+      "series": "chronica-obscura",
+      "file": "texts/chronica-obscura/Chronica_Obscura_X_Die_Chronik_der_ungeschriebenen_Dinge.md",
+      "pageCount": 17
     }
   ]
 }
