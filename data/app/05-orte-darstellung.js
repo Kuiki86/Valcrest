@@ -862,19 +862,24 @@ function fskSceneModal(){if(!fskReady())return fskModal();const ps=fskPartners()
  <p class="small" style="margin:10px 0 4px">Mit wem?</p>${ps.length?`<select id="fskWho">${ps.map(n=>`<option value="${esc(n)}"${n===U.fskWho?' selected':''}>${esc(n)}</option>`).join('')}</select>`:'<p class="small err">Gerade ist keine passende erwachsene Figur in der Szene.</p>'}
  <p class="small" style="margin:10px 0 4px">Was soll passieren? (optional)</p><textarea id="fskWish" rows="3" placeholder="Stimmung, Wünsche, Grenzen …"></textarea>
  <div class="row" style="margin-top:10px"><button class="pri" data-a="fskRun"${ps.length?'':' disabled'}>Szene beginnen</button><button class="sm" data-a="fskOpen">Einstellungen</button><button data-a="close">Abbrechen</button></div>`}
-/*FSKINT*/// Erzählintensität des Szenenmodells (Einstellung): 1 sinnlich, 2 bildhaft (Standard), 3 sehr intensiv. Grenzen gelten auf jeder Stufe unverändert.
+/*FSKINT*/// Die Erzählweise steht zusätzlich am Ende der Nutzernachricht: Kleine Modelle folgen dem Letzten im Text und übernahmen sonst
+// den jugendfreien Ton der bisherigen Erzählung.
+// Erzählintensität des Szenenmodells (Einstellung): 1 sinnlich, 2 bildhaft (Standard), 3 sehr intensiv. Grenzen gelten auf jeder Stufe unverändert.
 const FSK_INT=[null,{n:'Sinnlich',w:'400 bis 700',t:1800,s:'Erzähle sinnlich und atmosphärisch; Explizites nur knapp und andeutend.'},{n:'Bildhaft',w:'600 bis 900',t:2400,s:'Erzähle bildhaft und ausführlich mit allen Sinnen: Körper, Berührungen, Empfindungen, Atem, Geräusche, Wärme und Gerüche konkret beschreiben. Steigere die Szene langsam und schreibe die expliziten Handlungen deutlich aus, ohne abzublenden.'},{n:'Sehr intensiv',w:'800 bis 1200',t:3200,s:'Erzähle sehr explizit und intensiv in direkter, unverblümter Sprache. Beschreibe Handlungen, Körperreaktionen und Empfindungen detailliert und ohne Umschweife, mit spürbarer Steigerung bis zum Höhepunkt und einem ruhigen Ausklang.'}];
 function fskInt(){const v=Number(fskCfg().int);return v>=1&&v<=3?v:2}
 function fskSystem(){const L=FSK_INT[fskInt()];return`Du bist ein Erzähler für erotische Fantasy-Literatur für erwachsene Leser im Spiel „Chroniken von Valcrest“ (High Fantasy, Stadt Valcrest). Schreibe auf Deutsch, literarisch und in der zweiten Person aus Sicht des Helden, im Stil eines Romans. Explizite Darstellung ist erlaubt.
-${L.s}
+${L.s}${fskInt()>1?`
+Die intime Handlung selbst ist der Hauptteil der Szene und nimmt mindestens zwei Drittel des Textes ein; Anbahnung und Ausklang bleiben kurz. Erzähle sie Schritt für Schritt im Moment, statt sie zusammenzufassen, zu umschreiben oder mit Bildern wie „die Nacht nahm ihren Lauf“ zu überspringen.`:''}
 Feste Grenzen, die du nie überschreitest: Alle Beteiligten sind erwachsen (18 oder älter) und erkennbar erwachsen beschrieben. Alles geschieht einvernehmlich. Keine Minderjährigen oder kindlich wirkenden Figuren, keine Schüler, Knappen oder Bandenkinder, keine Gewalt gegen den Willen einer Figur, kein Inzest, keine Tiere. Wenn eine dieser Grenzen berührt würde, blende stattdessen ab und erzähle nur die Folgen.
 Schreibe eine abgeschlossene Szene von etwa ${L.w} Wörtern, ohne Spielmechanik, ohne Optionen und ohne JSON.
 Danach schreibe in eine eigene Zeile genau ${FSK_SPLIT} und darunter ein bis zwei jugendfreie Sätze, die festhalten, was geschehen ist (ohne Details), damit die Geschichte weitergehen kann.`}
 function fskUser(who,wish){const h=H(),hh=Math.floor((S.min??420)/60)%24;const prev=S.log.filter(e=>e.who==='dm'&&e.text&&!e.live&&!e.err).slice(-2).map(e=>e.text.slice(0,1500)).join('\n\n');
  return`Held: ${h.name} (${bodyG()==='w'?'Frau':'Mann'}, 18 Jahre). Ort: ${DIST[S.loc]?DIST[S.loc].n:S.loc}${S.scene&&S.scene.ort?', '+S.scene.ort:''}. Uhrzeit: etwa ${hh} Uhr.
 Partnerin oder Partner: ${who} (erwachsen).
-${wish?'Wunsch des Spielers: '+wish+'\n':''}Bisherige Erzählung (jugendfrei, nur als Hintergrund):
-${prev||'(keine)'}`}
+${wish?'Wunsch des Spielers: '+wish+'\n':''}Bisherige Erzählung (jugendfrei, nur als Hintergrund für Ort und Handlung; ihren zurückhaltenden Ton übernimmst du nicht):
+${prev||'(keine)'}
+
+Schreibe jetzt die Szene. Erzählweise „${FSK_INT[fskInt()].n}“: ${FSK_INT[fskInt()].s} Die festen Grenzen gelten weiter.`}
 async function fskRun(){if(U.busy||S.combat||!fskReady())return;const g=id=>document.getElementById(id);const who=String((g('fskWho')||{}).value||'').trim(),wish=String((g('fskWish')||{}).value||'').trim().slice(0,600);
  if(!who||!fskPartners().includes(who)){toast('Bitte wähle eine erwachsene Figur aus der Liste.');return}if(fskWishBad(wish)){toast('Der Wunsch nennt eine minderjährige Figur oder Kinder. So wird keine Szene erzählt.');return}
  closeModal();return fskStart(who,wish)}
