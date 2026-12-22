@@ -50,7 +50,7 @@ function project(review=R,native=audit()){
   // The acoustic role is now present, but original silent command explicitly
   // requires a confirmed signal channel, clear path and resistance. The
   // generic imperative cast does not prove that distinct native route.
-  const unprovenSignal=kind==='fusion'&&(native.mechanics?.[p.id]??[]).some(m=>m.family==='imperative'&&m.definition==='signal');
+  const unprovenSignal=kind==='fusion'&&(native.mechanics?.[p.id]??[]).some(m=>m.family==='imperative'&&m.definition==='signal')&&!native.provenCommands?.includes(p.id);
   const nativeMissing=kind==='core'&&missing.has(p.id)||kind==='fusion'&&(unquoted.has(p.id)||missingRole.has(p.id)||deferredCommand||unprovenSignal);
   const nativeStatus=separate?'SEPARATE_SCOPE':nativeMissing?'NATIVE_BINDING_OR_ROLE_MISSING':
    kind==='fusion'?'QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN':kind==='core'&&native.secretTeacherIds?.includes(p.id)?'SECRET_NATIVE_TEACHER_RESTRICTED':kind==='core'&&s.status!=='legacy'?'TEACHER_AND_BUNDLE_PRESENT_EXECUTION_UNPROVEN':'EXISTING_NATIVE_ROUTE_REQUIRES_ELIGIBILITY';
@@ -62,7 +62,8 @@ function project(review=R,native=audit()){
    mechanics:structuredClone(native.mechanics?.[p.id]??[]),
    nativeQuote:structuredClone(native.quotes?.[p.id]??null),
    family: (native.mechanics?.[p.id]?.map(m=>m.family).sort().join('|')) || (s.family?'registry:'+s.family:(kind==='fusion'?'unresolved-fusion:'+roles.map(id=>native.mechanics?.[id]?.map(m=>m.family).sort().join('|')||id).sort().join('&'):'unresolved:'+p.id)),
-   nativeStatus,blockers:[...(separate?['OUTSIDE_DRAW_SCOPE']:[]),...(nativeMissing?['MISSING_NATIVE_EVIDENCE']:[]),...(deferredCommand?['NATIVE_DEFERRED_TRIGGER_MISSING']:[]),...(unprovenSignal?['NATIVE_SIGNAL_CHANNEL_UNPROVEN']:[]),'SEMANTIC_DIFFICULTY_AND_CURRICULUM_APPROVAL_REQUIRED','NATIVE_ELIGIBILITY_AND_GRANT_PROOF_REQUIRED'],
+   // Bound by game code after the research themes were reviewed (decisions 85-91).
+   lateBinding:!!native.gameFamilies?.[p.id]||roles.some(id=>Object.hasOwn(native.gameFamilies??{},id))||kind==='fusion'&&!!native.provenCommands?.includes(p.id)&&(native.mechanics?.[p.id]??[]).some(m=>m.definition==='signal'),nativeStatus,blockers:[...(separate?['OUTSIDE_DRAW_SCOPE']:[]),...(nativeMissing?['MISSING_NATIVE_EVIDENCE']:[]),...(deferredCommand?['NATIVE_DEFERRED_TRIGGER_MISSING']:[]),...(unprovenSignal?['NATIVE_SIGNAL_CHANNEL_UNPROVEN']:[]),'SEMANTIC_DIFFICULTY_AND_CURRICULUM_APPROVAL_REQUIRED','NATIVE_ELIGIBILITY_AND_GRANT_PROOF_REQUIRED'],
    drawEligible:false
   });
  }

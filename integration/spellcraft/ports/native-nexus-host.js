@@ -10,6 +10,7 @@ const Placement=require('../../arcane-research/core/nexus2/placement');
 const Approved=require('../../arcane-research/core/host/nexus-approved-catalog.cjs');
 const {readProgress}=require('./research-progress');
 const copy=structuredClone;
+// Decision 93: a core's curve ends at 255 (level 25), a native fusion's at 150. The game names the limit.
 const CURVE_MAX=150,CORE_XP=5,FALLBACK_XP=50;
 const ownerId='hero',schema=1,openStages=['puzzles','development','opportunity','discovery'];
 const initial=()=>({schemaVersion:schema,lastDrawDay:null,closedDay:null,order:null});
@@ -85,10 +86,10 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
    if(pool.length)approvedTarget(order,pool[rng(pool.length)]);else fallback(order);
   }else if(category==='core-xp'){
    const candidates=game.nexusCoreXpCandidates();
-   ok(Array.isArray(candidates)&&new Set(candidates.map(x=>x.id)).size===candidates.length&&candidates.every(x=>id(x.id)&&int(x.xp)),'NEXUS_NATIVE_XP_POOL');
-   const pool=candidates.filter(x=>x.xp<CURVE_MAX);
+   ok(Array.isArray(candidates)&&new Set(candidates.map(x=>x.id)).size===candidates.length&&candidates.every(x=>id(x.id)&&int(x.xp)&&(x.max===undefined||int(x.max,1))),'NEXUS_NATIVE_XP_POOL');
+   const pool=candidates.filter(x=>x.xp<(x.max??CURVE_MAX));
    if(!pool.length)fallback(order);
-   else{const x=pool[rng(pool.length)],gain=Math.min(CORE_XP,CURVE_MAX-x.xp);draft.hero.coreXp??={};
+   else{const x=pool[rng(pool.length)],gain=Math.min(CORE_XP,(x.max??CURVE_MAX)-x.xp);draft.hero.coreXp??={};
     draft.hero.coreXp[x.id]=(draft.hero.coreXp[x.id]??0)+gain;order.reward={coreId:x.id,coreXp:gain};close(n,day,'core-xp');fields.push('hero');}
   }
   commit(x,draft,'draw',fields);return read();

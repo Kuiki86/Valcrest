@@ -18,6 +18,14 @@ function frozenObject(src,name){
  if(end<0)throw Error('NEXUS_NATIVE_BUNDLE_SECTION:'+name);
  return JSON.parse(raw.slice(jsonAt,end));
 }
+let gameCache=null;
+function nativeGame(){
+ if(gameCache)return gameCache;
+ const h=require('../../../../tests/helpers/host.cjs'),g=h.load(['spellcraftPersonalFamilyOk','spellcraftPersonalCost','spellcraftCombatEngines','spellcraftStoryInsightEligible','spellcraftCoreInfo']);
+ return gameCache={cost(e){const E=g.spellcraftCombatEngines();return g.spellcraftPersonalFamilyOk(e,E)||g.spellcraftStoryInsightEligible(e,E)?g.spellcraftPersonalCost(e):null},core:id=>g.spellcraftCoreInfo(id)};
+}
+let families=null;
+function familyOf(id){families??=(()=>{const {familyOf:f}=require('../../../spellcraft/ports/local-discovery-host.js'),c=require('../../../spellcraft/ports/catalog.js');return new Map(c.spellSnapshot().entries.filter(e=>e.kind==='fusion').map(e=>[e.id,f(e)]))})();return families.get(id)??null}
 function audit(){
  const data=structuredClone(registry);install(data);
  const bundle=read('data/spellcraft-combat-engines.js');
@@ -41,11 +49,26 @@ function audit(){
   if(x.fusion)bind(x.fusion,family,x.ranks??null);if(x.bann)bind(x.bann,family,x.bannRanks??null);
   if(family==='signal')for(const [id,def] of Object.entries(x.profiles??{}))bind(id,family,def);
  }
+ // Decisions 85-91: the later families are game code in data/app/04* and have no bundle
+ // section. Their evidence is the running game itself: the family resolver shared with
+ // Discovery, the game's own family check and its real price for every rank I-IV. Recorded in gameFamilies only,
+ // so that the research themes keep the original registry families they were reviewed with.
+ const game=nativeGame(),app={};
+ for(const p of data.pairs){
+  const family=familyOf(p.id);if(!family||Object.hasOwn(quotes,p.id)&&mechanics[p.id])continue;
+  const price=[1,2,3,4].map(rank=>game.cost({schemaVersion:1,effectId:p.id,family,rank,name:p.name}));
+  if(!price.every(n=>Number.isSafeInteger(n)&&n>0))continue;
+  app[p.id]=family;if(!Object.hasOwn(quotes,p.id)){quotes[p.id]=price;quoteIds.push(p.id)}
+ }
+ // A command fusion the game itself casts (decision 70: Flüsterbefehl) has its native route.
+ const provenCommands=data.pairs.filter(p=>familyOf(p.id)==='commandFusion'&&[1,2,3,4].every(rank=>Number.isSafeInteger(game.cost({schemaVersion:1,effectId:p.id,family:'commandFusion',rank,name:p.name})))).map(p=>p.id);
+ for(const id of teacherIds)if(!projectedCoreIds.includes(id)){const info=game.core(id);if(!info||!Number.isSafeInteger(info.mana)||info.mana<1)continue;
+  projectedCoreIds.push(id);app[id]=teacherDefs[id].family}
  // Shield uses a generated source module, rather than a JSON fusions field.
  // Read its bounded literal map and reconcile each role against the canonical
  // pair registry. Native shield points and absorb/spent calculations stay in
  // shield_engine.js; no duplicated combat formula is introduced here.
- const shieldModule=bundle.match(/"integration\/spellcraft\/valcrest_spellcraft_work\/shield_engine\.js":\(module,load\)=>\{[\s\S]*?const map=(\{[^\n]+\});\nconst profiles=Object\.freeze\(Object\.fromEntries\(Object\.entries\(map\)\.map\(\(\[k,element\]\)=>\[sc\.pairKey\('arkanschild',k\),element\]\)\)\);/);
+ const shieldModule=bundle.match(/"spellcraft\/shield_engine\.js":\(module,load\)=>\{[\s\S]*?const map=(\{[^\n]+\});\nconst profiles=Object\.freeze\(Object\.fromEntries\(Object\.entries\(map\)\.map\(\(\[k,element\]\)=>\[sc\.pairKey\('arkanschild',k\),element\]\)\)\);/);
  if(!shieldModule)throw Error('NEXUS_NATIVE_SHIELD_MAP');
  const shieldMap=JSON.parse(JSON.stringify(require('node:vm').runInNewContext('('+shieldModule[1]+')',Object.create(null),{timeout:100,contextCodeGeneration:{strings:false,wasm:false}})));
  for(const [core,element] of Object.entries(shieldMap)){
@@ -73,7 +96,7 @@ function audit(){
   missingNativeCoreBindings:missingCoreIds.length,registeredAdditionalFusions:data.pairs.length,bundledFusionQuotes:quoteIds.length,
   quotedWithMissingCoreRole:quotedWithMissingCoreRoleIds.length,quotedWithAllCoreRolesMapped:quoted.length-quotedWithMissingCoreRoleIds.length,notQuoted:notQuoted.length},
   mechanics,quotes,teacherIds,secretTeacherIds,projectedCoreIds,teacherOnly,bundleOnly,unknownTeacher,unknownQuote,missingCoreIds,quotedWithMissingCoreRoleIds,notQuotedIds:notQuoted.map(p=>p.id),
-  bundledFields:['shield',...sections],runtimeAvailabilityProven:false};
+  bundledFields:['shield',...sections],gameFamilies:app,provenCommands,runtimeAvailabilityProven:false};
 }
 if(require.main===module)console.log(JSON.stringify(audit(),null,2));
 module.exports=Object.freeze({audit});

@@ -49,9 +49,11 @@ test('tier III first placement is charged atomically; insufficient material, inv
  A.equal(place(api,s,k,a[k]).status,'ok');A.equal(s.hero.mats.staub,dust-2);
  s.day++;A.equal(api.read().drawStatus,'previous-order-open');api.abort(request(s,api.read()));A.equal(api.read().drawStatus,'not-a-later-day');A.equal(s.hero.mats.ess_bindung,0);s.day++;A.equal(api.read().drawStatus,'available');
 });
-test('native mastery gain caps at 150 and does not change cast uses; empty mastery pool is fallback',()=>{
- const {s,g,api}=setup({roll:70,known:['funke']});s.hero.coreXp.funke=149;
- const v=api.draw(request(s));A.equal(v.order.reward.coreXp,1);A.equal(g.coreXP('funke'),150);A.equal(s.spells.length,0);A.equal(v.order.stage,'closed');
+test('native mastery gain ends at its own core limit (core 255, native fusion 150, decision 93) and does not change cast uses; empty mastery pool is fallback',()=>{
+ const {s,g,api}=setup({roll:70,known:['funke']});s.hero.coreXp.funke=254;
+ const v=api.draw(request(s));A.equal(v.order.reward.coreXp,1);A.equal(g.coreXP('funke'),255);A.equal(s.spells.length,0);A.equal(v.order.stage,'closed');
+ const id=Object.keys(g.FUSION)[0],fused=setup({roll:70,known:[id]});fused.s.hero.coreXp[id]=149;A.equal(fused.api.draw(request(fused.s)).order.reward.coreXp,1);A.equal(fused.g.coreXP(id),150);
+ const full=setup({roll:70,known:[id]});full.s.hero.coreXp[id]=150;A.equal(full.api.draw(request(full.s)).puzzle.count,3);
  const empty=setup({roll:70});A.equal(empty.api.draw(request(empty.s)).puzzle.count,3);
 });
 test('Funke has native unknown-core gate, saved approved tasks, and cannot be granted without actual lesson evidence',()=>{

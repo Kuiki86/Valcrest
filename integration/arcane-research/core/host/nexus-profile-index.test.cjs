@@ -20,7 +20,7 @@ test('element shield family is indexed from the existing shield engine rather th
  A.equal(shields.length,10);
  A.deepEqual(shields.find(x=>x.id==='pair:arkanschild:funke').mechanics,[{family:'elementShield',definition:{element:'feuer'}}]);
  A.ok(shields.every(x=>x.roles.includes('arkanschild')&&x.nativeQuote&&!x.drawEligible));
- A.equal(r.rows.find(x=>x.id==='pair:arkanschild:runenwall').nativeStatus,'NATIVE_BINDING_OR_ROLE_MISSING');
+ const barrier=r.rows.find(x=>x.id==='pair:arkanschild:runenwall');A.equal(barrier.nativeStatus,'QUOTE_AND_ROLES_PRESENT_EXECUTION_UNPROVEN');A.equal(barrier.lateBinding,true);A.notEqual(barrier.family,'elementShield');// decision 89: a field, no element shield
 });
 test('rejects fake profile, swapped effect roles, missing decision-46 references, unknown lessons, invented tasks and edits promoting review to runtime',()=>{
  for(const [change,code] of [

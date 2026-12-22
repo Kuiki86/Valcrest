@@ -3,14 +3,17 @@ const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const copy=x=>JSON.parse(JSON.stringify(x));
 const check=(x,c)=>{if(!x)throw Error(c);};
 const fields=new Set(['primarySchoolId','coreRoles','sourceAbilityId','trigger','target','operations','contexts','counterIds']);
+// Ordered core pairs grow with the square of the known cores (59 cores: 3422 pairs).
+const limit=field=>field==='coreRoles'?4096:128;
+const partsOk=p=>p===undefined||Array.isArray(p)&&p.length===2&&p.every(x=>typeof x==='string'&&x.trim()&&x.length<=90);
 function validateOptions(state,registry,options){
  check(options?.verified===true&&options.ownerId===state.ownerId&&options.discoveryId===state.id&&options.discoveryRevision===state.revision&&options.catalogRevision===state.catalogRevision&&registry.sourceRevision===state.catalogRevision&&Array.isArray(options.rows)&&options.rows.length<=8,'QUESTION_OPTIONS');
  const open=new Set(questions(state.draft,registry).filter(x=>x.owner==='player').map(x=>x.field)),seen=new Set();
  for(const r of options.rows){
-  check(fields.has(r?.field)&&open.has(r.field)&&!seen.has(r.field)&&Array.isArray(r.choices)&&r.choices.length<=128,'QUESTION_FIELD');
+  check(fields.has(r?.field)&&open.has(r.field)&&!seen.has(r.field)&&Array.isArray(r.choices)&&r.choices.length<=limit(r.field),'QUESTION_FIELD');
   seen.add(r.field);const ids=new Set();
   for(const c of r.choices){
-   check(id(c?.id)&&!ids.has(c.id)&&typeof c.label==='string'&&c.label.trim()&&c.label.length<=180&&Object.hasOwn(c,'value'),'QUESTION_CHOICE');ids.add(c.id);
+   check(id(c?.id)&&!ids.has(c.id)&&typeof c.label==='string'&&c.label.trim()&&c.label.length<=180&&Object.hasOwn(c,'value')&&partsOk(c.parts),'QUESTION_CHOICE');ids.add(c.id);
   }
  }
  return options.rows;
@@ -18,7 +21,7 @@ function validateOptions(state,registry,options){
 // Public projection contains only host-approved, player-visible labels and IDs.
 export function playerQuestionOptions(state,registry,options){
  if(!options)return [];
- return validateOptions(state,registry,options).map(r=>({field:r.field,choices:r.choices.map(c=>({id:c.id,label:c.label}))}));
+ return validateOptions(state,registry,options).map(r=>({field:r.field,choices:r.choices.map(c=>({id:c.id,label:c.label,...(c.parts?{parts:[...c.parts]}:{})}))}));
 }
 export function answerPlayerQuestion(state,{actorId,expectedRevision,field,choiceId},registry,options){
  check(actorId===state.ownerId&&expectedRevision===state.revision&&fields.has(field)&&id(choiceId),'QUESTION_BINDING');

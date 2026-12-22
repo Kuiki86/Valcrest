@@ -109,7 +109,7 @@ function spellcraftNativeNexusPorts(){
   nexusCoreXpCandidates:()=>{
    const ids=new Set((H().cores??[]).filter(k=>Object.hasOwn(CORES,k)));
    for(const [,e] of spellcraftPersonalKnown())if(SPELLCRAFT_CORE_FAMILIES.includes(e.family))ids.add(e.effectId);
-   return [...ids].sort().map(id=>({id,xp:coreXP(id)}));
+   return [...ids].sort().map(id=>({id,xp:coreXP(id),max:MGCURVE.find(([,l])=>l===coreCap(id))[0]}));
   },
   // Generic native plain-core route only. Approved catalogue controls which
   // particular profiles can reach it; special routes need their own real proof.
@@ -526,7 +526,31 @@ const vcHomeHere=()=>S.loc===homeLoc()&&(!vcPlace()?S.safe===true:/\b(eigene[snr
 const vcSleepPlace=()=>vcHomeHere()?'home':S.safe&&/zimmer|kammer|camp|lagerplatz|schlafstelle|schlafplatz|bett|liege|verschlag|schlafsaal/.test(vcPlace())?'provided':null;
 const canSleep=()=>!S.combat&&!S.heist?.on&&!!vcSleepPlace();
 const vcHeistHere=()=>!S.combat&&!S.heist?.on&&(vcHomeHere()||/kneipe|taverne|schankraum|wirtshaus|gasthaus|steinkrug/.test(vcPlace())&&!/vor |straße|strasse|platz|gasse/.test(vcPlace()));
-const vcWorkshopHere=()=>!S.combat&&!!WORKSHOP[S.loc]&&/zauberwerkstatt|magierwerkstatt|magielabor|arkan(?:es|e)? labor|hextech[ -]?labor|werkstatt der magier|runenaltar|weihewerkstatt|steinkreis|schattenzirkel/.test(vcPlace())&&!/verlassen|geschlossen|zerstört/.test(vcPlace());
+// The existing district workshop registry is the authority for proper place
+// names. The parenthesized school scope is UI metadata, not part of a room.
+function spellcraftWorkshopName(loc){return String(WSN[loc]||'').replace(/\s+\([^)]*\)$/,'').trim();}
+const vcWorkshopHere=()=>{
+ const place=vcPlace().normalize('NFC').trim().replace(/\s+/g,' ');
+ if(S.combat||!WORKSHOP[S.loc]||!place||/verlassen|geschlossen|zerstört/.test(place)||/^(?:vor|vorplatz|außerhalb|neben|gegenüber|auf dem weg|auf der straße|in der nähe|vor der tür|vor dem eingang|hof vor|platz vor)\b/.test(place))return false;
+ // A specific registered facility belongs to its actual district; generic
+ // historical room descriptions remain accepted as before.
+ const registered=Object.keys(WSN).find(loc=>[WSN[loc],spellcraftWorkshopName(loc)].some(name=>name.toLowerCase()===place));
+ if(registered)return registered===S.loc;
+ return /zauberwerkstatt|magierwerkstatt|magielabor|arkan(?:es|e)? labor|hextech[ -]?labor|werkstatt der magier|runenaltar|weihewerkstatt|steinkreis|schattenzirkel/.test(place);
+};
+// A normal narrative request, not a second travel/teaching authority. No
+// location, mentor, time, entitlement, or inventory is set by this action.
+function spellcraftWorkshopVisitAvailable(){
+ return U.screen==='game'&&U.view==='story'&&[1,2,3].includes(U.slot)&&!!S?.persist?.run_id&&!!WORKSHOP[S.loc]&&!!spellcraftWorkshopName(S.loc)&&
+  !S.combat&&!S.suspendedCombat&&!S.persistPending&&!S.pending&&!S.talk&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&!S.flags?.hauswahl&&
+  !S.heist?.on&&!S.rc11Narrative?.vision&&!spellcraftReviewPaused()&&!spellcraftResearchEntryAvailable();
+}
+function spellcraftRequestWorkshopVisit(){
+ if(!spellcraftWorkshopVisitAvailable()||!spellcraftWorldActionAllowed()||$('#modal').classList.contains('on'))return false;
+ const place=spellcraftWorkshopName(S.loc),inside=vcWorkshopHere();
+ const say=inside?'Ich frage hier nach einem verfügbaren Lehrmeister für die Forschungswerkstatt.':'Ich suche '+place+' auf und frage nach einem verfügbaren Lehrmeister.';
+ dm({kind:'free',text:say,say});return true;
+}
 /*M5A*/IT.decke={n:'Trockene Wolldecke',ab:'Dk',k:'werkzeug',sh:[[0,0],[1,0]],tags:['Decke'],v:1,pd:'Eine zusätzliche, trockene Decke für kalte Nächte. Wird nicht verbraucht.'};
 const restPlace=()=>S.loc+(S.safe?':sicher':'');
 const restOk=()=>!S.combat&&!S.heist?.on&&(!!vcSleepPlace()||S.safe||vcHeistHere());
@@ -749,10 +773,10 @@ function npcPick(){
 const npcExtra=(n,v,full)=>{const t=npcTaste(n),ut=npcUnterTaste(n);return`${full||v.rom?`; Geschmack: mag ${GIFTK[t[0]]}, mag nicht ${GIFTK[t[1]]}${S.mature&&(v.rom||v.rel>=40)?`; heimliche Vorliebe beim Untergewand: ${UST[ut[0]]}, nicht ${UST[ut[1]]} (nur andeuten)`:''}`:''}${npcKnowledgeWitnesses().has(n)&&Array.isArray(v.mem)&&v.mem.length?'; gemeinsam erlebt: '+v.mem.slice(full?-2:-1).join(' / '):''}${v.jeal?'; EIFERSÜCHTIG auf '+v.jeal.of+' (zeigt es, spricht es irgendwann an)':''}`};
 
 /* ============ Vertiefung: Magie ============ */
-const SPM=[[0,''],[10,'Geübt'],[30,'Vertraut'],[75,'Meisterhaft'],[150,'Vollendet']];
+const SPM=[[0,''],[10,'Geübt'],[30,'Vertraut'],[75,'Meisterhaft'],[150,'Vollendet'],[255,'Gemeistert']];
 const spellRank=sp=>sp&&sp.core&&S&&S.hero?coreRank(sp.core):0;
 function spellUse(sp){const o=S.spells.find(x=>x.id===sp.id)||sp;const a=spellRank(o);o.uses=(o.uses||0)+1;const b=spellRank(o);if(b>a){const t=`${o.name}: Meisterschaft „${SPM[b][1]}“`;if(S.combat)clog('✦ '+t);toast(t)}}
-const spellMastTxt=sp=>{const r=spellRank(sp),u=coreXP(sp.core),nx=SPM[r+1];return`Kernlevel ${coreLv(sp.core)}/20 · ${r?'<b style="color:var(--gold)">'+SPM[r][1]+'</b> ':''}${nx?`${u}/${nx[0]} Kern-XP bis „${nx[1]}“`:'höchste Meisterschaft'}. Je Stufe +5 % Wirkung; ab Vertraut −1 Mana, ab Meisterhaft +1 Würfel, Vollendet −1 Mana.`};
+const spellMastTxt=sp=>{const r=spellRank(sp),u=coreXP(sp.core),nx=r===4&&!coreIsCore(sp.core)?null:SPM[r+1];return`Kernlevel ${coreLv(sp.core)}/${coreCap(sp.core)} · ${r?'<b style="color:var(--gold)">'+SPM[r][1]+'</b> ':''}${!nx?'höchste Meisterschaft':u>=nx[0]?'bereit für die Meisterprüfung (Rang V)':`${u}/${nx[0]} Kern-XP bis ${r===4?'zur Meisterprüfung':`„${nx[1]}“`}`}. Je Rang +5 % Wirkung; ab Vertraut −1 Mana, ab Meisterhaft +1 Würfel, Vollendet −1 Mana, Gemeistert +1 Würfel.`};
 const echoLv=e=>{const x=((H().echoXp)||{})[e]||0;return x>=40?3:x>=12?2:1};
 const echoProg=e=>{const x=((H().echoXp)||{})[e]||0,l=echoLv(e);return l>=3?'voll erwacht':`${x}/${l===1?12:40} Siege bis Stufe ${l===1?'II':'III'}`};
 const SEAS=[['Frühling',{natur:10,wind:5}],['Sommer',{feuer:10,licht:5}],['Herbst',{schatten:10,blut:5}],['Winter',{frost:15,feuer:-5}]];
@@ -1050,7 +1074,7 @@ function bossAct(e){const B=BOSSDEF[e.boss];if(!B)return false;const c=C(),L=e.L
  switch(e.boss){
   case'klinge':if(e.ambush){e.ambush=0;const got=hurtHero(Math.round((dice(e.dmg[0],e.dmg[1])+e.db)*2),'schatten',e);gCombat2EnemyHighlight(c,e,got>0?'hit':'blocked','power','schatten','Schattenstich');clog(`🗡 ${e.name} bricht aus den Schatten hervor: ${got} Schaden!`);if(heroCond('poisoned',3,e))gCombat2EnemyHighlight(c,e,'poison','power','schatten','Giftstich');return true}if(e.bc%3===1){e.ambush=1;gCombat2EnemyHighlight(c,e,'ambush','power','schatten','Schattenvorbereitung');clog(`⚠ ${e.name} verschmilzt mit den Schatten. Nächste Runde kommt ein vernichtender Stich – schütze dich oder betäube ihn!`);return true}return false;
   case'pirat':if(e.bc%4===2){const got=hurtHero(dice(3,8)+L,'blitz',e);gCombat2EnemyHighlight(c,e,got>0?'hit':'blocked','power','blitz','Sturmfrucht');clog(`⚡ ${e.name} entfesselt die Kraft der Sturmfrucht: ${got} Blitzschaden!`);return true}if(e.bc%3===0&&(e.sum||0)<3){e.sum=(e.sum||0)+1;bossSummon(e,'Enterpirat',Math.max(1,L-2),.7);return true}return false;
-  case'blob':{const r=2+Math.floor(L/3);if(e.hp<e.max){e.hp=Math.min(e.max,e.hp+r);gCombat2EnemyHighlight(c,e,'heal','power',e.el,'Regeneration',e.name);clog(`${e.name} regeneriert ${r} LP.`)}if(!e.split&&e.hp<e.max/2){e.split=1;const before=c.en.length;bossSummon(e,'Schleimklumpen',Math.max(1,L-3),.5);bossSummon(e,'Schleimklumpen',Math.max(1,L-3),.5);if(c.en.length>before)gCombat2EnemyHighlight(c,e,'split','power',e.el,'Schleimteilung',e.name);clog(`${e.name} spaltet sich!`)}if(e.bc%2===0&&(c.acid||0)<3){c.acid=(c.acid||0)+1;gCombat2EnemyHighlight(c,e,'corrode','power','natur','Ätzender Schleim');clog(`☣ Ätzender Schleim zerfrisst deine Rüstung: RK −${c.acid}.`)}return false}
+  case'blob':{const r=2+Math.floor(L/3);if(e.hp<e.max){e.hp=Math.min(e.max,e.hp+r);gCombat2EnemyHighlight(c,e,'heal','power',e.el,'Regeneration',e.name);clog(`${e.name} regeneriert ${r} LP.`)}if(!e.split&&e.hp<e.max/2){e.split=1;const before=c.en.length;bossSummon(e,'Schleimklumpen',Math.max(1,L-3),.5);bossSummon(e,'Schleimklumpen',Math.max(1,L-3),.5);if(c.en.length>before)gCombat2EnemyHighlight(c,e,'split','power',e.el,'Schleimteilung',e.name);clog(`${e.name} spaltet sich!`)}if(e.bc%2===0&&(c.acid||0)<3){c.acid=(c.acid||0)+1;c.heroCorr={level:c.acid,remaining:3};gCombat2EnemyHighlight(c,e,'corrode','power','natur','Ätzender Schleim');clog(`☣ Ätzender Schleim zerfrisst deine Rüstung: RK −${c.acid}.`)}return false}
   case'mech':if(!e.eject&&e.hp<e.max/2){e.eject=1;const pilot=bossSummon(e,'Professor Ignaz Kurbelkopf',L,.6);if(pilot){pilot.ranged=true;gCombat2EnemyHighlight(c,e,'eject','power',e.el,'Mech-Ausstieg',pilot.name);}clog('Die Kuppel des Mechs zerspringt – der Professor springt fluchend heraus und feuert mit einer Hextech-Pistole!')}if(e.bc%3===0){const got=hurtHero(dice(2,10)+L,'feuer',e);gCombat2EnemyHighlight(c,e,got>0?'hit':'blocked','power','feuer','Kanonensalve');clog(`💥 Kanonensalve des Mechs: ${got} Feuerschaden!`);return true}return false;
   case'orc':if((e.rage||0)<6){e.rage=(e.rage||0)+1;e.db++;gCombat2EnemyHighlight(c,e,'rage','power',e.el,'Raserei',e.name);clog(`${e.name} gerät tiefer in Raserei (Schaden +${e.rage}).`)}if(!e.w1&&e.hp<e.max*.6){e.w1=1;bossSummon(e,'Ork-Krieger',Math.max(1,L-2));bossSummon(e,'Ork-Krieger',Math.max(1,L-2));return true}if(!e.w2&&e.hp<e.max*.3){e.w2=1;bossSummon(e,'Ork-Schamane',Math.max(1,L-2));return true}return false}
  return false}
@@ -1433,7 +1457,7 @@ function vcFolioPaginate(source,manuscript,probe){
   flush();
  }
  // Title page, then an understated, actual paginated table of contents.
- const cover=[vcFolioEl('h1','folio-title',manuscript.title),vcFolioEl('p','folio-subtitle','Die Lehren der zwölf Götter'),vcFolioEl('p','folio-editorial','Redaktionelle Vorschau · Kapitel II–XIII · Kanon nicht freigegeben')];
+ const cover=[vcFolioEl('h1','folio-title',manuscript.title),vcFolioEl('p','folio-subtitle',manuscript.subtitle??'Die Lehren der zwölf Götter'),...(manuscript.notes??['Redaktionelle Vorschau · Kapitel II–XIII · Kanon nicht freigegeben']).map(t=>vcFolioEl('p','folio-editorial',t))];
  if(!check(cover))throw Error('FOLIO_COVER_TOO_SMALL');
  const titlePage={kind:'cover',nodes:cover,anchor:{kind:'cover'}};
  function makeToc(frontCount){
@@ -1464,12 +1488,12 @@ function vcFolioAnchorIndex(layout,anchor){
  return i<0?(layout.starts[anchor.id]??0):i;
 }
 function vcFolioMount(q){
- const root=document.querySelector('[data-folio-reader]');if(!root||root.dataset.folioLayout||!devManuscriptCurrent(q))return;
+ const root=document.querySelector('[data-folio-reader]');if(!root||root.dataset.folioLayout||!vcBookCurrent(q))return;
  vcFolioCleanup?.();
  const source=root.querySelector('#book[data-manuscript]'),holder=root.querySelector('.folio-holder'),stage=root.querySelector('.folio-stage'),fields=Array.from(stage.querySelectorAll('.folio-field:not(.folio-measure)')),probe=stage.querySelector('.folio-measure .folio-flow'),count=root.querySelector('[data-folio-count]'),prev=root.querySelector('[data-folio-nav="prev"]'),next=root.querySelector('[data-folio-nav="next"]');
  const skin=VC_FOLIO_SKINS[VC_FOLIO_BOOK_SKIN[q.manuscript.id]||'parchment'];
  let layout=null,index=0,step=1,signature='',frame=0,turnTimer=0,leaf=null,pendingTurn=null,down=null,observer=null,dead=false,observed='';
- const active=()=>!dead&&root.isConnected&&devManuscriptCurrent(q);
+ const active=()=>!dead&&root.isConnected&&vcBookCurrent(q);
  const clearTurn=()=>{clearTimeout(turnTimer);turnTimer=0;leaf?.remove();leaf=null;pendingTurn=null;delete stage.dataset.turning;delete stage.dataset.turnDirection};
  const renderPage=(field,page,n)=>{
   field.hidden=!page;field.dataset.page=page?String(n):'';
@@ -1590,6 +1614,94 @@ function vcFolioMount(q){
  reflow();
 }
 
+/* BOOK-LIB: Bibliotheca Valcrestis in normal play (DM_FUNDORTE.md). Searching at a
+   placement shows at most three covers; reading is neutral: no EP, spell, quest or
+   research unlock. Placements are matched on the district and the scene place. */
+const LIB_BASE='data/books/bibliotheca-valcrestis/';
+const LIB_SERIES=Object.freeze({'chronica-magorum':{n:'Chronica Magorum',bg:'#1c2b4f',fg:'#e0bd63',sig:'✦'},'liber-prohibitus':{n:'Liber Prohibitus',bg:'#2b0c12',fg:'#c8414a',sig:'✕'},'chronica-obscura':{n:'Chronica Obscura',bg:'#1d2e26',fg:'#b8955c',sig:'☾'}});
+// Open shelves of the academy library; the forbidden tower and sealed stock are excluded.
+const LIB_ARK_SHELF=['arkanum',/^(?!.*(verboten|bücherturm|versiegelt)).*(bibliothek|lesesaal|archivstelle)/];
+const LIB_BOOKS=Object.freeze([
+ {id:"book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",s:'chronica-magorum',n:'I',t:"Der Mann, der den Himmel vermessen wollte",f:"texts/chronica-magorum/01_Der_Mann_der_den_Himmel_vermessen_wollte.md",p:[['arkanum',/kartenkammer|observator|sternwarte|sternkart/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.02-die-magierin-die-niemals-siegte",s:'chronica-magorum',n:'II',t:"Die Magierin, die niemals siegte",f:"texts/chronica-magorum/02_Die_Magierin_die_niemals_siegte.md",p:[['gildenring',/fechthalle|wachtstube|wachstube|übungshalle/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.03-der-k-nig-aus-asche",s:'chronica-magorum',n:'III',t:"Der König aus Asche",f:"texts/chronica-magorum/03_Der_König_aus_Asche.md",p:[['kronhuegel',/ratsarchiv|archiv/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.04-jenseits-der-bekannten-welt",s:'chronica-magorum',n:'IV',t:"Jenseits der bekannten Welt",f:"texts/chronica-magorum/04_Jenseits_der_bekannten_Welt.md",p:[['arkanum',/expedition/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.05-der-dieb-des-donners",s:'chronica-magorum',n:'V',t:"Der Dieb des Donners",f:"texts/chronica-magorum/05_Der_Dieb_des_Donners.md",p:[['gildenring',/electrica|elektrica|werkstatt|beweiskammer|asservat/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.06-der-garten-der-tausend-jahre",s:'chronica-magorum',n:'VI',t:"Der Garten der tausend Jahre",f:"texts/chronica-magorum/06_Der_Garten_der_tausend_Jahre.md",p:[['steinbezirk',/wintergarten|botani|gewächshaus|pflanzensammlung/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.07-das-gold-der-narren",s:'chronica-magorum',n:'VII',t:"Das Gold der Narren",f:"texts/chronica-magorum/07_Das_Gold_der_Narren.md",p:[['gildenring',/kontor|händler/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.08-die-blinde-seherin",s:'chronica-magorum',n:'VIII',t:"Die blinde Seherin",f:"texts/chronica-magorum/08_Die_blinde_Seherin.md",p:[['arkanum',/optica|optik|linse/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.09-der-baumeister-der-unendlichkeit",s:'chronica-magorum',n:'IX',t:"Der Baumeister der Unendlichkeit",f:"texts/chronica-magorum/09_Der_Baumeister_der_Unendlichkeit.md",p:[['steinbezirk',/baumeister|bauplan|baupläne/],LIB_ARK_SHELF]},
+ {id:"book-chronica-magorum.10-der-erste-magier",s:'chronica-magorum',n:'X',t:"Der erste Magier",f:"texts/chronica-magorum/10_Der_erste_Magier.md",p:[['arkanum',/altes archiv|ältest|gewölbe|unter der akademie|altbestand/]]},
+ {id:"book-liber-prohibitus.01-jenseits-des-letzten-atemzugs",s:'liber-prohibitus',n:'I',t:"Jenseits des letzten Atemzugs",f:"texts/liber-prohibitus/01_Jenseits_des_letzten_Atemzugs.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
+ {id:"book-liber-prohibitus.02-die-gestohlene-stunde",s:'liber-prohibitus',n:'II',t:"Die gestohlene Stunde",f:"texts/liber-prohibitus/02_Die_gestohlene_Stunde.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
+ {id:"book-liber-prohibitus.03-der-magier-ohne-schatten",s:'liber-prohibitus',n:'III',t:"Der Magier ohne Schatten",f:"texts/liber-prohibitus/03_Der_Magier_ohne_Schatten.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
+ {id:"book-liber-prohibitus.04-das-schweigen-der-sph-ren",s:'liber-prohibitus',n:'IV',t:"Das Schweigen der Sphären",f:"texts/liber-prohibitus/04_Das_Schweigen_der_Sphären.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
+ {id:"book-liber-prohibitus.05-die-dreizehnte-rune",s:'liber-prohibitus',n:'V',t:"Die dreizehnte Rune",f:"texts/liber-prohibitus/05_Die_dreizehnte_Rune.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
+ {id:"book-liber-prohibitus.06-briefe-an-eine-tote",s:'liber-prohibitus',n:'VI',t:"Briefe an eine Tote",f:"texts/liber-prohibitus/06_Briefe_an_eine_Tote.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
+ {id:"book-liber-prohibitus.07-der-name-den-niemand-sprach",s:'liber-prohibitus',n:'VII',t:"Der Name, den niemand sprach",f:"texts/liber-prohibitus/07_Der_Name_den_niemand_sprach.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
+ {id:"book-liber-prohibitus.08-das-schweigen-der-zw-lf",s:'liber-prohibitus',n:'VIII',t:"Das Schweigen der Zwölf",f:"texts/liber-prohibitus/08_Das_Schweigen_der_Zwölf.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
+ {id:"book-liber-prohibitus.09-die-nacht-der-zerbrochenen-siegel",s:'liber-prohibitus',n:'IX',t:"Die Nacht der zerbrochenen Siegel",f:"texts/liber-prohibitus/09_Die_Nacht_der_zerbrochenen_Siegel.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
+ {id:"book-liber-prohibitus.10-die-anklage-des-severin-veyr",s:'liber-prohibitus',n:'X',t:"Die Anklage des Severin Veyr",f:"texts/liber-prohibitus/10_Die_Anklage_des_Severin_Veyr.md",p:[['arkanum',/verboten|bücherturm/]],g:'ARK-054'},
+ {id:"book-chronica-obscura.chronica-obscura-ii-der-krieg-der-sieben-magier",s:'chronica-obscura',n:'II',t:"Der Krieg der sieben Magier",f:"texts/chronica-obscura/Chronica_Obscura_II_Der_Krieg_der_sieben_Magier.md",p:[['kronhuegel',/ratsarchiv|altbestand/]]},
+ {id:"book-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt",s:'chronica-obscura',n:'I',t:"Die Stadt unter der Stadt",f:"texts/chronica-obscura/Chronica_Obscura_I_Die_Stadt_unter_der_Stadt.md",p:[['steinbezirk',/kornspeicher|wartungsgang/]]}
+]);
+const LIB_BY=Object.freeze(Object.fromEntries(LIB_BOOKS.map(b=>[b.id,b])));
+const LIB_RX_SEARCH=/(such|stöber|umseh|umschau|(sehe?|schaue?) mich um|recherch|blätter|regal|bücher|\bbuch\b|lektüre|lesestoff|schmöker|schriften|folianten)/i;
+function libSearchIntent(a){return !!a&&(a.kind==='free'||a.kind==='option')&&!S.combat&&LIB_RX_SEARCH.test(String(a.say||a.text||''))}
+function libGateOpen(id){try{return (S.locationKnowledge?.discovered||[]).includes(id)}catch(_){return false}}
+function libHere(){const ort=vcPlace();if(!ort)return [];return LIB_BOOKS.filter(b=>(!b.g||libGateOpen(b.g))&&b.p.some(([d,rx])=>d===S.loc&&rx.test(ort)))}
+// Unread before read, then least often offered, then catalogue order. Deterministic,
+// so the prompt hint and the shown covers agree for the same turn.
+function libPick(){const read=S.libRead||{},seen=S.libSeen||{};return libHere().map((b,i)=>({b,i})).sort((x,y)=>(read[x.b.id]?1:0)-(read[y.b.id]?1:0)||(seen[x.b.id]||0)-(seen[y.b.id]||0)||x.i-y.i).slice(0,3).map(x=>x.b.id)}
+function libFind(a){return libSearchIntent(a)?libPick():[]}
+function libDM(a){try{const ids=libFind(a);if(!ids.length)return'';return '\n\nBÜCHERFUND (vom Spiel festgelegt): Sucht die Figur hier, findet sie genau diese Bücher: '+ids.map(id=>'„'+LIB_BY[id].t+'“ ('+LIB_SERIES[LIB_BY[id].s].n+')').join(', ')+'. Erwähne den Fund kurz. Erfinde keine weiteren Titel, keinen Inhalt und keine Belohnung; das Spiel zeigt die Bücher selbst zum Lesen an.'}catch(_){return''}}
+function libRecord(e,a,ch){const ids=libFind(a);if(!ids.length||!e)return;e.books=ids;S.libSeen=S.libSeen||{};for(const id of ids)S.libSeen[id]=(S.libSeen[id]||0)+1;ch.push(['Bücher entdeckt: '+ids.length,1])}
+// Pictogram covers by the author (assets/ui_v2/book-covers/<Reihe>_<Band>.svg).
+function libCoverSrc(b){return 'assets/ui_v2/book-covers/'+LIB_SERIES[b.s].n.replace(' ','_')+'_'+b.n+'.svg'}
+function libCoversHtml(ids){const list=(ids||[]).filter(id=>LIB_BY[id]).slice(0,3);if(!list.length)return'';return '<div class="libshelf" role="list" aria-label="Gefundene Bücher">'+list.map(id=>{const b=LIB_BY[id],s=LIB_SERIES[b.s],read=S.libRead?.[id];return '<button type="button" role="listitem" class="libcover'+(read?' read':'')+'" data-a="libOpen" data-v="'+esc(id)+'" aria-label="Buch öffnen: '+esc(b.t)+' ('+esc(s.n)+', Band '+esc(b.n)+')"><img src="'+esc(libCoverSrc(b))+'" alt="" width="84" height="116" decoding="async"><span class="lc-t">'+esc(b.t)+'</span>'+(read?'<span class="lc-read">gelesen</span>':'')+'</button>'}).join('')+'</div>'}
+function libAllowed(){return U.screen==='game'&&!!S&&!S.combat&&!S.suspendedCombat&&!U.busy&&!U.play&&!S.rc11Narrative?.vision}
+function vcBookCurrent(q){if(!q)return false;if(q.kind==='admin-manuscript')return devManuscriptCurrent(q);return q.kind==='library'&&U.book===q&&U.view==='book'&&q.owner===S&&libAllowed()}
+// The deepest heading level that repeats is the chapter level ("##", or "###" in the
+// Obscura volumes). Text before the first chapter (subtitle, author, volume line)
+// belongs on the title page.
+function libParse(text){
+ const lines=text.replace(/^\uFEFF/,'').replace(/\r/g,'').split('\n'),lvl=lines.filter(l=>/^### /.test(l)).length>1?'### ':'## ';
+ const out=[],front=[];let cur=null;
+ for(const l of lines.slice(1)){if(l.startsWith(lvl)){if(cur)out.push(cur);cur={title:l.slice(lvl.length).trim(),body:[]}}else if(cur)cur.body.push(l.replace(/^#{2,3} /,'## '));else front.push(l.replace(/^#{2,3} /,''))}
+ if(cur)out.push(cur);
+ return {front:front.join('\n').trim(),chapters:out.map((c,i)=>({id:'c'+String(i+1).padStart(2,'0'),title:c.title,text:'# '+c.title+'\n'+c.body.join('\n').trim()}))};
+}
+function libChapters(text){return libParse(text).chapters}
+async function libOpen(id){
+ const b=LIB_BY[id];if(!b||!libAllowed())return;
+ const q={kind:'library',loading:true,owner:S,id};
+ if(U.view==='story'){U.storyY=scrollY;nfiPush('tab')}
+ U.view='book';U.book=q;render();scrollTo(0,0);
+ try{
+  const r=await fetch(new URL(LIB_BASE+b.f,document.baseURI));if(!r.ok)throw Error('LIB_HTTP');
+  const text=await r.text();if(!/^\uFEFF?# /.test(text))throw Error('LIB_CONTENT');
+  const {front,chapters}=libParse(text);if(!chapters.length)throw Error('LIB_EMPTY');
+  if(!vcBookCurrent(q))return;
+  q.manuscript={id:b.id,title:b.t,front,chapters,subtitle:LIB_SERIES[b.s].n+' · Band '+b.n,notes:front.split(/\n\s*\n|\n/).map(t=>t.replace(/[*_]/g,'').trim()).filter(Boolean).slice(0,4)};q.loading=false;
+  if(!S.libRead?.[id]){S.libRead={...(S.libRead||{}),[id]:S.day};save()}
+  render();
+ }catch(e){if(vcBookCurrent(q)){q.loading=false;q.error=true;render()}}
+}
+function libView(q){
+ const back='<div class="row noprint" style="justify-content:space-between"><button class="ghost sm" data-a="tab" data-v="story">← Zurück</button></div>';
+ if(!vcBookCurrent(q))return '<p>Dieses Buch kann gerade nicht gelesen werden.</p><button data-a="tab" data-v="story">Zurück</button>';
+ const b=LIB_BY[q.id],s=LIB_SERIES[b.s];
+ if(q.loading)return back+'<p role="status">„'+esc(b.t)+'“ wird geladen …</p>';
+ if(q.error||!q.manuscript)return back+'<p role="alert">Das Buch konnte nicht geladen werden.</p><button data-a="libOpen" data-v="'+esc(b.id)+'">Erneut versuchen</button>';
+ const m=q.manuscript;
+ const source='<article id="book" class="book" data-manuscript="'+esc(m.id)+'"><section class="bcover"><h1>'+esc(m.title)+'</h1><p class="bsub">'+esc(s.n)+' · Band '+esc(b.n)+'</p>'+(m.front?manuscriptChapterHtml({text:'# \n'+m.front}):'')+'</section><section class="btoc"><h2>Inhalt</h2>'+m.chapters.map(c=>'<p><button class="ghost sm" style="white-space:normal;text-align:left" data-a="devManuscriptChapter" data-v="'+esc(c.id)+'">'+esc(c.title)+'</button></p>').join('')+'</section>'+m.chapters.map(c=>'<section class="bchap" id="manuscript-'+esc(c.id)+'" data-manuscript-chapter="'+esc(c.id)+'"><h2 tabindex="-1">'+esc(c.title)+'</h2>'+manuscriptChapterHtml(c)+'</section>').join('')+'</article>';
+ const field=cls=>'<div class="folio-field '+cls+'"><div class="folio-flow"></div><div class="folio-number"></div></div>';
+ const controls='<div class="folio-controls noprint"><button type="button" class="folio-nav" data-folio-nav="prev" aria-label="Vorige Seite">‹</button><span data-folio-count role="status" aria-live="polite"></span><button type="button" class="folio-nav" data-folio-nav="next" aria-label="Nächste Seite">›</button></div>';
+ const spread='<div class="folio-holder noprint"><div class="folio-stage" aria-label="Aufgeschlagenes Buch" tabindex="0"><div class="folio-paper" aria-hidden="true"></div>'+field('folio-left')+field('folio-right')+field('folio-measure')+'</div></div>';
+ const toolbar=back.replace('</div>','<button type="button" class="folio-contents" data-folio-nav="contents">Inhalt</button></div>');
+ queueMicrotask(()=>vcFolioMount(q));
+ return '<div class="folio-reader" data-folio-reader>'+toolbar+spread+controls+source+'</div>';
+}
 function devManuscriptView(q){
  const back='<div class="row noprint" style="justify-content:space-between"><button class="ghost sm" data-a="tab" data-v="story">← Zurück</button><button class="sm pri" data-a="bookPrint">Drucken oder als PDF sichern</button></div>';
  if(!devManuscriptCurrent(q))return '<p>Diese redaktionelle Vorschau ist nicht verfügbar.</p><button data-a="tab" data-v="story">Zurück</button>';
@@ -1606,7 +1718,7 @@ function devManuscriptView(q){
  return '<div class="folio-reader" data-folio-reader>'+toolbar+spread+controls+source+complete+'</div>';
 }
 function devManuscriptChapter(id){
- const q=U.book;if(!devManuscriptCurrent(q)||!q.manuscript?.chapters.some(c=>c.id===id))return;
+ const q=U.book;if(!vcBookCurrent(q)||!q.manuscript?.chapters.some(c=>c.id===id))return;
  const el=document.getElementById('manuscript-'+id);el?.querySelector('h2')?.focus({preventScroll:true});el?.scrollIntoView({block:'start'});
 }
 // First-read XP uses existing XP, knowledge and save. This first vertical slice
@@ -1629,7 +1741,7 @@ function devManuscriptFinish(){
  if(r.status!=='ok'){toast('Lektüre konnte nicht vermerkt werden. Bitte Buch neu öffnen.');return}
  q.revision=S.persist.revision;save();render();toast('Test-Lektüre abgeschlossen · 25 Basis-EP');
 }
-function bookView(){if(U.book?.kind==='admin-manuscript')return devManuscriptView(U.book);const h=H(),b=U.book||{};const g=bodyG(),a=wornArmor();const cover=armorImage(a,g)||imgUrl('char_unterwaesche_'+g);const chs=S.chapters||[];
+function bookView(){if(U.book?.kind==='admin-manuscript')return devManuscriptView(U.book);if(U.book?.kind==='library')return libView(U.book);const h=H(),b=U.book||{};const g=bodyG(),a=wornArmor();const cover=armorImage(a,g)||imgUrl('char_unterwaesche_'+g);const chs=S.chapters||[];
  const top=`<div class="row noprint" style="justify-content:space-between;margin-bottom:10px"><button class="ghost sm" data-a="tab" data-v="story">← Zurück</button><button class="sm pri" data-a="bookPrint">Drucken oder als PDF sichern</button></div>`;
  if(b.loading)return top+'<p class="mute">Die Chronik wird gebunden …</p>';
  const data=b.data||[];const words=data.reduce((s,c)=>s+c.items.reduce((t,i)=>t+(i.k==='dm'?i.x.split(/\s+/).length:0),0),0);

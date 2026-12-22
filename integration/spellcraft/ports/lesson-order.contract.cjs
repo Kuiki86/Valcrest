@@ -1,4 +1,5 @@
 'use strict';
+const {ref}=require('./combat-reference.cjs');// adopted reference values (decision 84)
 // Decision 58 (author, 16.12.2026): the academy lesson of each subject teaches
 // its simplest core first: lowest mana in the native game data, ties keep the
 // previous order. Real game code; only the novice save is a fixture.
@@ -21,11 +22,11 @@ test('each subject teaches its cores from the simplest upwards',()=>{
 // from academy reputation 35; schools and teachers from the research design
 // (decision 46); cores of a school simplest first. Chronomantie and
 // Kraftwirken keep their own access.
-const design=require('./research-index').designSnapshot(),c=require('./catalog'),sc=require('../valcrest_spellcraft_work/spellcraft');
+const design=require('./research-index').designSnapshot(),c=require('./catalog'),sc=ref('spellcraft');
 require('../../../data/spellcraft-combat-engines.js');
 const teacherSubject={'npc_magistra-ilvane-sorrel':'elementar','npc_magister-corvin-hale':'bann','npc_meisterin-liora-vane':'geist','npc_alt-druide-hesper-moos':'natur','npc_magister-varek-dunmoor':'verboten'};
 function game(){
- const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','PROF_SPELLCRAFT','spellcraftCoreOffers','spellcraftCorePrice','spellcraftBuyCore','canProfLesson','profLessonReward','kraftLesson','kraftSchallLesson','kraftSchallReady','KRAFTSCHULE','profModal','SUBJ','CORES','H','spellcraftCoreReady'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
+ const g=host.load(['newGame','PROF_SCHOOLS','PROF_REP','PROF_SPELLCRAFT','spellcraftCoreOffers','spellcraftCoreInfo','spellcraftCorePrice','spellcraftBuyCore','canProfLesson','profLessonReward','kraftLesson','kraftSchallLesson','kraftSchallReady','KRAFTSCHULE','profModal','SUBJ','CORES','H','spellcraftCoreReady'],{storage:{getItem:()=>null,setItem(){},removeItem(){}}});
  g.newGame({name:'Test',gender:'w',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[],mature:false,look:1});
  return g;
 }
@@ -62,7 +63,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[...Object.keys(E.structure.cores),E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[...Object.keys(E.structure.cores),E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,'009','011','leichenexplosion','tiersprache',E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012','018','005']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -88,9 +89,10 @@ test('decision 62: Spellcraft cores are occasionally for sale; fixed per day; bo
 test('decision 65: Gestaltwandlung is taught by the druid and sold only after Tiergeist III and Steinhaut II',()=>{
  const g=game(),s=g.S(),h=g.H(),E=globalThis.ValcrestSpellcraftCombat;
  A.deepEqual(E.transformation.requirements.map(x=>[...x]),[['tiergeist',3],['steinhaut',2]]);
- A.deepEqual([...g.PROF_SCHOOLS.druide[2]],['natur_heilung','dornen','G-023']);
+ A.deepEqual([...g.PROF_SCHOOLS.druide[2]],['natur_heilung','tiersprache','dornen','G-023']);
  for(const x of ['natur_heilung','dornen','tiergeist','steinhaut'])if(!h.cores.includes(x))h.cores.push(x);
  h.coreXp={tiergeist:74,steinhaut:30};A.equal(g.spellcraftCoreReady('G-023'),false,'Tiergeist only II');
+ g.profLessonReward('druide');A.equal(s.spellcraft.personal['lesson-tiersprache'].family,'speech','decision 90: Tiersprache from Tiergeist II');A.deepEqual(JSON.parse(JSON.stringify(g.spellcraftCoreInfo('tiersprache'))),{mana:sc.inspect('tiersprache').mana,requirements:sc.inspect('tiersprache').requirements});
  let xp=h.xp;g.profLessonReward('druide');A.ok(h.xp>xp);A.equal(s.spellcraft?.personal?.['lesson-G-023'],undefined);
  s.persist=s.persist??{run_id:'run-test',revision:0,ledger:[]};
  const offered=()=>{for(let d=1;d<=60;d++){s.day=d;if(g.spellcraftCoreOffers().includes('G-023'))return true}return false};
@@ -136,9 +138,10 @@ test('decision 73: Arkane Nullzone in Bannmagie after Arkanschild IV (engine V, 
 });
 
 test('decision 75: Seuchenfluch in Nekromantie after Todesgriff III',()=>{
- const g=game(),s=g.S(),h=g.H();A.deepEqual([...g.PROF_SCHOOLS.nekro[2]],['todesgriff','003']);if(!h.cores.includes('todesgriff'))h.cores.push('todesgriff');
+ const g=game(),s=g.S(),h=g.H();A.deepEqual([...g.PROF_SCHOOLS.nekro[2]],['todesgriff','leichenexplosion','003']);if(!h.cores.includes('todesgriff'))h.cores.push('todesgriff');
  h.coreXp={todesgriff:74};const xp=h.xp;g.profLessonReward('nekro');A.ok(h.xp>xp);
- h.coreXp={todesgriff:75};g.profLessonReward('nekro');A.equal(s.spellcraft.personal['lesson-003'].family,'infection');
+ h.coreXp={todesgriff:75};g.profLessonReward('nekro');A.equal(s.spellcraft.personal['lesson-leichenexplosion'].family,'corpse','decision 88: cheaper core first, same requirement');A.deepEqual(JSON.parse(JSON.stringify(g.spellcraftCoreInfo('leichenexplosion'))),{mana:sc.inspect('leichenexplosion').mana,requirements:sc.inspect('leichenexplosion').requirements});
+ g.profLessonReward('nekro');A.equal(s.spellcraft.personal['lesson-003'].family,'infection');
 });
 
 test('decision 76: Späherauge in Erkenntnis after Jägermal II, Waffenschöpfung in Beschwörung, Ätherische Hand only at Mutter Wispel after Kraftstoß III and Kraftzug III',()=>{
@@ -175,6 +178,23 @@ test('002 is learned after Runenwall and remains an official core',()=>{
  const g=game(),h=g.H();h.cores=h.cores.filter(x=>x!=='runenwall');
  g.profLessonReward('runen');A.ok(h.cores.includes('runenwall'));g.profLessonReward('runen');
  const e=g.S().spellcraft.personal['lesson-002'];A.equal(e.effectId,'002');A.equal(e.family,'ward');A.equal(e.experimental,false);
+});
+
+test('decision 86: Arkane Siegelrune 009 follows 002 in Runenmagie once Runenwall reaches II (registry requirement)',()=>{
+ const g=game(),h=g.H();if(!h.cores.includes('runenwall'))h.cores.push('runenwall');g.profLessonReward('runen');
+ A.equal(g.S().spellcraft.personal['lesson-002'].family,'ward');h.coreXp={...(h.coreXp||{}),runenwall:29};
+ A.equal(g.spellcraftCoreReady('009'),false,'Runenwall only I');g.profLessonReward('runen');A.equal(g.S().spellcraft.personal['lesson-009'],undefined);
+ h.coreXp.runenwall=30;A.equal(g.spellcraftCoreReady('009'),true);g.profLessonReward('runen');
+ const e=g.S().spellcraft.personal['lesson-009'];A.equal(e.family,'seal');A.equal(e.source,'lesson');A.equal(e.experimental,false);
+ A.deepEqual(JSON.parse(JSON.stringify(g.spellcraftCoreInfo('009'))),{mana:sc.inspect('009').mana,requirements:sc.inspect('009').requirements});
+});
+
+test('decision 87: Sphärenwanderung 011 in Eldritch after Leerenblick, at native rank IV (registry V) and character level 10',()=>{
+ const g=game(),h=g.H();if(!h.cores.includes('leerenblick'))h.cores.push('leerenblick');h.coreXp={...(h.coreXp||{}),leerenblick:150};
+ const info=g.spellcraftCoreInfo('011');A.equal(info.mana,sc.inspect('011').mana);A.equal(info.minLevel,sc.inspect('011').minCharacterLevel);A.deepEqual(JSON.parse(JSON.stringify(sc.inspect('011').requirements)),[['leerenblick',5]]);A.deepEqual(JSON.parse(JSON.stringify(info.requirements)),[['leerenblick',4]]);
+ h.level=9;A.equal(g.spellcraftCoreReady('011'),false,'level 10');h.level=10;A.equal(g.spellcraftCoreReady('011'),true);
+ h.coreXp.leerenblick=74;A.equal(g.spellcraftCoreReady('011'),false,'Leerenblick III');h.coreXp.leerenblick=150;
+ g.profLessonReward('eldritch');A.equal(g.S().spellcraft.personal['lesson-011'].family,'spatial');
 });
 
 test('Schallweben is a separate secret Wispel lesson from Kraftstoß II only',()=>{

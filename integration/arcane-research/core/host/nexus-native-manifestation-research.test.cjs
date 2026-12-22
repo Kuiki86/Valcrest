@@ -15,7 +15,7 @@ test('approved infection and manifestation contexts remain limited to actual nat
   A.ok(r.label.length>30);A.equal(M.link(r.from,r.to,r.causal,ctx),true);
   A.equal(M.link(r.from,r.to,r.causal,ctx===C.infectionContext?C.manifestationContext:C.infectionContext),false);
  }
- const src=fs.readFileSync(path.resolve(__dirname,'../../../../data/app/04-kampf.js'),'utf8');
+ const src=require('../../../../tests/helpers/game-source.cjs').appFiles().filter(f=>/\/04/.test(f)).map(f=>fs.readFileSync(path.resolve(__dirname,'../../../..',f),'utf8')).join('\n');
  for(const name of ['spellcraftPlagueCast','spellcraftPlagueTurn','spellcraftPlagueApply','spellcraftPlagueResists','spellcraftConstructCast','spellcraftConstructAct','spellcraftSummonCast'])A.ok(src.includes('function '+name+'('),name);
  A.equal(Approved.maxPlayableTier,5);
 });

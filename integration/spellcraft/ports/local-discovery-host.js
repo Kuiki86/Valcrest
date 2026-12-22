@@ -10,6 +10,8 @@ const {ok,id}=require('../valcrest_spellcraft_work/modular_transaction');
 const c=require('./catalog');
 const {createLocalDiscovery}=require('./local-discovery');
 const {deriveQuestionOptions}=require('./discovery-question-catalog');
+// Only mentors with lessons can assign research (decision 92): no school is offered that ends in a dead end.
+const teaching=new Set(require('./research-index').designSnapshot().tasks.flatMap(t=>[t.leadMentorId,t.deputyMentorId]));
 const {nativeName}=require('./native-research-access');
 const {localEpoch}=require('../../../data/spellcraft-native-primitives.js');
 const {createExistingSaveBoundary}=require('./existing-save');
@@ -50,7 +52,7 @@ const profileDigest=e=>c.hash(e.draft.profile);
 // can execute (data/spellcraft-combat-engines.js). A fusion discovery yields
 // the existing fusion of exactly its two cores (unordered), if that fusion
 // belongs to an executable family and the hero does not have it yet.
-const PERSONAL_FAMILIES=Object.freeze({signalFusion:e=>e.kind==='fusion'&&['pair:002:ERK-02','pair:002:ERK-03'].includes(e.id)&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='signal_fusion_engine',reaction:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='reaction_engine',bann:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='control_engine'&&e.draft.profile.operations[0].operationId==='dispel',stasis:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='temporal_engine'&&e.draft.profile.operations[0].operationId==='stasis',commandFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='imperative_engine',insight:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='fusion_rules'&&['spectrum','fatigue','vitals','illusion','veilTrace','life','outline','script','microstructure','hextech','rift','knownLife'].includes(e.draft.profile.operations[0].operationId),transformationFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='transformation_engine',vitalityFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='vitality_engine'&&['bastion','light','steadfast'].includes(e.draft.profile.operations[0].operationId),boost:e=>e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='strengthening_engine'&&e.kind==='fusion'&&e.draft.profile.operations[0].operationId!=='grip',elementShield:e=>e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='shield_engine'&&e.draft.profile.operations[0].operationId==='elementShield',constructFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='controlled_constructs',summonFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='summon_engine'});
+const PERSONAL_FAMILIES=Object.freeze({signalFusion:e=>e.kind==='fusion'&&['pair:002:ERK-02','pair:002:ERK-03'].includes(e.id)&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='signal_fusion_engine',reaction:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='reaction_engine',bann:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='control_engine'&&e.draft.profile.operations[0].operationId==='dispel',stasis:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='temporal_engine'&&e.draft.profile.operations[0].operationId==='stasis',commandFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='imperative_engine',insight:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='fusion_rules'&&['spectrum','fatigue','vitals','illusion','veilTrace','life','outline','script','microstructure','hextech','rift','knownLife'].includes(e.draft.profile.operations[0].operationId),transformationFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='transformation_engine',vitalityFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='vitality_engine'&&['bastion','light','steadfast'].includes(e.draft.profile.operations[0].operationId),boost:e=>e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='strengthening_engine'&&e.kind==='fusion'&&e.draft.profile.operations[0].operationId!=='grip',elementShield:e=>e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='shield_engine'&&e.draft.profile.operations[0].operationId==='elementShield',constructFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='controlled_constructs',summonFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='summon_engine',structureFusion:e=>['form:015:flaeche','form:016:flaeche','pair:015:G-034','pair:016:funke','pair:016:hexblitz:ALT-043','pair:016:hexblitz:ALT-047','pair:016:steinhaut','pair:016:natur_heilung','pair:006:016','pair:009:016','pair:015:ERK-01:ALT-036','pair:015:ERK-01:ALT-066'].includes(e.id)||e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='structure_engine'&&['heat','brittle','electrolysis','decouple','decay','shield','preserve','sealBreak','delayed'].includes(e.draft.profile.operations[0].operationId),sealFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='rune_permission'&&['alarm','veil','timer','banWard','signature'].includes(e.draft.profile.operations[0].operationId),spatialFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&e.draft.profile.operations[0].capabilityId==='spatial_engine'&&['jump','conceal','spirit','anchor','sentinel','pastTrace'].includes(e.draft.profile.operations[0].operationId),corpseFusion:e=>e.kind==='fusion'&&e.draft?.profile?.operations?.length===1&&['corpse_burst/methane','corpse_burst/corrosive','corpse_registry/consecrate','corpse_registry/claim'].includes(e.draft.profile.operations[0].capabilityId+'/'+e.draft.profile.operations[0].operationId),fieldFusion:e=>e.kind==='fusion'&&['pair:schwerefeld:umlenkfeld','pair:hexblitz:kraftzug','pair:G-034:arkanschild','pair:ERK-02:G-034','pair:G-034:kraftstoss','pair:arkanschild:runenwall'].includes(e.id),ritual:e=>e.kind==='fusion'&&['pair:004:heiligeslicht','pair:heiligeslicht:natur_heilung'].includes(e.id),single:e=>e.kind==='fusion'&&['pair:006:012','pair:019:lebensband','pair:heiligeslicht:umlenkfeld'].includes(e.id),aura:e=>['pair:012:018:ALT-029','pair:arkanschild:segensklinge','pair:004:019','pair:019:natur_heilung','pair:019:verwirrung'].includes(e.id),locate:e=>['pair:ERK-02:jaegermal','pair:ERK-02:ERK-03','pair:ERK-03:jaegermal','pair:008:ERK-03','pair:011:ERK-03','pair:ERK-01:ERK-03','pair:009:ERK-03'].includes(e.id),curseSight:e=>e.id==='pair:004:ERK-01:ALT-071',corrosion:e=>e.kind==='fusion'&&e.id==='pair:015:giftklinge'&&e.draft?.profile?.operations?.[0]?.capabilityId==='equipment_engine'});
 const familyOf=e=>Object.keys(PERSONAL_FAMILIES).find(k=>PERSONAL_FAMILIES[k](e))??null;
 function fusionMatch(state,personal){
  const pair=state.draft?.kind==='fusion'&&Array.isArray(state.draft.coreRoles)&&state.draft.coreRoles.length===2?[...state.draft.coreRoles].sort().join('+'):null;
@@ -59,6 +61,13 @@ function fusionMatch(state,personal){
  const hits=rows.map((e,i)=>({e,i})).filter(({e})=>e.kind==='fusion'&&familyOf(e)&&!owned.has(e.id)&&[...e.coreRoles].sort().join('+')===pair);
  hits.sort((a,b)=>(a.e.costs.manaRoles.reduce((x,y)=>x+y,0)-b.e.costs.manaRoles.reduce((x,y)=>x+y,0))||(a.i-b.i));
  return hits[0]?.e??null;
+}
+// Decision 92: a form (Erosionsfeld, Rekonstruktionsfeld) has one core and no
+// partner; a variant discovery of exactly that core yields it.
+function formMatch(state,personal){
+ if(state.draft?.kind!=='variant'||!state.draft.sourceAbilityId)return null;
+ const owned=new Set(Object.values(personal).map(x=>x.effectId));
+ return c.spellSnapshot().entries.find(e=>e.kind==='form'&&familyOf(e)&&!owned.has(e.id)&&e.coreRoles.length===1&&e.coreRoles[0]===state.draft.sourceAbilityId)??null;
 }
 function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,newId,ownerId='hero'}){
  ok(game&&typeof openLedgerSandbox==='function'&&typeof newId==='function'&&
@@ -76,7 +85,7 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
  }
  // Only schools of mentors the hero has met (no spoiler of unmet tutors).
  const seenMentor=(s,key)=>nativeName(game,key).some(n=>Object.hasOwn(s.npcs??{},n)||(Array.isArray(s.present)&&s.scene?.loc===s.loc&&s.present.includes(n)));
- const visibleSchools=s=>c.snapshot().schools.filter(x=>typeof x.name==='string'&&x.name.trim()&&x.mentorIds.some(k=>seenMentor(s,k)));
+ const visibleSchools=s=>c.snapshot().schools.filter(x=>typeof x.name==='string'&&x.name.trim()&&x.mentorIds.some(k=>teaching.has(k)&&seenMentor(s,k)));
  const visibleMentors=s=>[...new Set(c.snapshot().schools.flatMap(x=>x.mentorIds))].filter(k=>seenMentor(s,k)).map(k=>({id:k,name:nativeName(game,k)[0]}));
  function options(env,state){
   return deriveQuestionOptions({state,registry,spellCatalog:c.spellSnapshot(),knownEffectIds:knownEffectIds(env.save),
@@ -114,12 +123,12 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
    try{researchPlans.push(wrap(d,{plan:workshop.discoveryPlan(copy(env),copy(d))}));}catch(_){/* stale or foreign plan: not shown */}
   }
   const screen=discovery.buildDiscoveryScreen({context,registry,discoveries:copy(records),visibleSchools:visibleSchools(s).map(x=>({id:x.id,name:x.name,kind:x.kind})),
-   visibleMentors:visibleMentors(s),researchPlans,actionGrants:current.map(d=>wrap(d,{actions:LOCAL_ACTIONS.filter(a=>a!=='researchComplete'||researchDone(env,d))})),
+   visibleMentors:visibleMentors(s),researchPlans,actionGrants:records.filter(d=>d.ownerId===ownerId).map(d=>wrap(d,{actions:d.catalogRevision===c.revision?LOCAL_ACTIONS.filter(a=>a!=='researchComplete'||researchDone(env,d)):['revise']})),
    questionOptions:current.filter(d=>['candidate','classified','researching'].includes(d.stage)).map(d=>options(env,d))});
   for(const r of screen.records){
    const d=current.find(x=>x.id===r.id),x=d&&rediscoveryOf(s,d);
    if(!x)continue;
-   r.rediscovery={status:x.status,name:x.name??null};
+   r.rediscovery={status:x.status,name:x.name??null,...(x.noBond?{noBond:true,reward:s.spellcraft?.emptyPairs?.[pairKey(d)]?.discoveryId===d.id?3:0}:{})};
    if(x.status==='available')r.actions.push('rediscover');
   }
   return screen;
@@ -143,14 +152,25 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
   const x=entriesOf(s)[d.id]??personalOf(s)[d.id];
   if(x)return {status:'granted',core:x.core??x.effectId,name:x.name};
   if(d.stage!=='balancing'||!(d.researchEvidence?.length>0)||d.catalogRevision!==c.revision)return null;
-  const f=fusionMatch(d,personalOf(s));
+  const f=fusionMatch(d,personalOf(s))??formMatch(d,personalOf(s));
   if(f)return {status:'available',core:f.id,name:f.name,personal:familyOf(f)};
   const e=nativeMatch(d,knownEffectIds(s),discovery.fingerprint);
-  return e?{status:'available',core:e.id,name:e.name}:{status:'none'};
+  if(e)return {status:'available',core:e.id,name:e.name};
+  return noBond(d)?{status:'none',noBond:true}:{status:'none'};
+ }
+ // Decision 92 (author: small reward): two cores without any fusion. The research
+ // still leaves 3 Arkanstaub (as a deepened lesson does), once per pair.
+ const pairKey=d=>d.draft?.kind==='fusion'&&Array.isArray(d.draft.coreRoles)&&d.draft.coreRoles.length===2?[...d.draft.coreRoles].sort().join('+'):null;
+ function noBond(d){const k=pairKey(d);return !!k&&!c.spellSnapshot().entries.some(e=>e.kind==='fusion'&&[...e.coreRoles].sort().join('+')===k);}
+ function consoleNoBond(discoveryId,requestId){
+  const s=live(),d=(s.discovery?.records??[]).find(r=>r.id===discoveryId);
+  if(!d||d.stage!=='balancing'||rediscoveryOf(s,d)?.noBond!==true)return;
+  const k=pairKey(d);if(Object.hasOwn(s.spellcraft?.emptyPairs??{},k))return;
+  commitNative('discovery-no-bond',requestId,draft=>{(draft.spellcraft.emptyPairs??={})[k]={discoveryId};draft.hero.mats.staub=(draft.hero.mats.staub??0)+3;});
  }
  function commitNative(kind,requestId,mutate){
   const s=live(),e=boundary.open(runId,s.persist.revision),draft=copy(e.base);
-  draft.spellcraft??={revision:0};const fields=['spellcraft','hero','spells'];
+  draft.spellcraft??={revision:0};const fields=kind==='discovery-no-bond'?['spellcraft','hero']:['spellcraft','hero','spells'];
   mutate(draft);
   draft.spellcraft.revision=(draft.spellcraft.revision??0)+1;
   return boundary.commit(e,draft,fields,{kind,requestId,actorId:ownerId});
@@ -209,8 +229,10 @@ function createLocalDiscoveryHost({game,discovery,workshop,openLedgerSandbox,new
   const result=await local.execute(token,q);
   // A revised or re-answered record loses its experimental core at once.
   revokeStale();
+  if(q.type==='researchComplete')consoleNoBond(q.discoveryId,q.requestId);
   return result;
  }
  return Object.freeze({enabled:true,researchMode:'native',readScreen,execute,newId:()=>{const x=newId();ok(id(x),'LOCAL_DISCOVERY_ID');return x;}});
 }
 module.exports={createLocalDiscoveryHost,knownEffectIds,relatedEffectIds,nativeMatch,fusionMatch,familyOf,LOCAL_ACTIONS};
+

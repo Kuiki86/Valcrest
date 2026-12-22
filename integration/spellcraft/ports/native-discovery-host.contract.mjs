@@ -148,3 +148,22 @@ test('a hero without any known executable spell gets no building blocks (honest 
  A.ok(r.questions.find(q=>q.field==='primarySchoolId').choices.length>0);
  A.deepEqual(r.questions.filter(q=>q.field!=='primarySchoolId'&&q.choices.length),[]);
 });
+
+
+test('existing stale-catalogue discovery can be explicitly revised in the same native save',async()=>{
+ const {s,host}=setup();
+ await host.execute(cmd(s,'create','D-old',{draft}));
+ const record=s.discovery.records[0];
+ // Fixture for a save loaded after a catalogue publication. The player
+ // cannot supply that revision in a command; the host recognizes it.
+ record.catalogRevision='retired-catalog';
+ const visible=(await host.readScreen()).records[0];
+ A.equal(visible.stale,true);A.deepEqual(visible.actions,['revise']);
+ const oldRev=record.revision,hero=structuredClone(s.hero);
+ const rev=cmd(s,'revise','D-old',{draft:{...draft,intent:'Neue Ausrichtung.'}});
+ await host.execute(rev);
+ const fresh=s.discovery.records[0];A.equal(fresh.id,'D-old');A.equal(fresh.stage,'candidate');
+ A.equal(fresh.revision,oldRev+1);A.equal(fresh.catalogRevision,c.revision);
+ A.equal(fresh.draft.intent,'Neue Ausrichtung.');A.deepEqual(fresh.researchEvidence,[]);
+ A.equal(s.discovery.records.length,1);A.deepEqual(s.hero,hero);
+});

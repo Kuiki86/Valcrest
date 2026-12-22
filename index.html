@@ -642,6 +642,7 @@ button.ibtn:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;bord
 .bt-tok .bt-por{background-size:280% auto;background-position:50% 3%;box-shadow:0 0 0 2.5px #5ff0de,0 6px 10px #000c}
 .bt-tok .bt-por.fit{background-size:cover;background-position:center 18%}
 .bt-tok.cp{pointer-events:none;width:9%}.bt-tok.cp .avatar,.bt-tok.cp img,.bt-tok.cp>*{width:100%!important;height:auto!important;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px #46d07a}
+.bt-tok.bt-ally{pointer-events:none;width:calc(10% * var(--gt-k,1))}.bt-tok.bt-ally .bt-img{box-shadow:0 0 0 2px #b98cff,0 6px 10px #000c}
 .bt-tok.bt-foe.tg .bt-img{box-shadow:0 0 0 3px #e8c46a,0 0 14px #e8c46a99}
 .bt-tok.bt-foe:not(.inr) .bt-img{filter:saturate(.75)}
 .bt-tok.bt-foe.inr .bt-img{box-shadow:0 0 0 2px #e5484d,0 6px 10px #000c}
@@ -1470,6 +1471,16 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
  }
  @media(prefers-reduced-motion:reduce){.folio-turn-leaf{animation:none}}
 }
+.libshelf{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 4px}
+button.libcover{position:relative;width:96px;min-height:0!important;margin:0;padding:0!important;border:0!important;border-image:none!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#e6d4a6!important;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-family:inherit;cursor:pointer;transition:transform .15s ease}
+button.libcover::before,button.libcover::after{content:none!important;display:none!important}
+button.libcover img{width:84px;height:116px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));pointer-events:none}
+button.libcover:focus-visible{outline:2px solid #7ad8d8!important;outline-offset:3px}
+.libcover:hover,.libcover:focus-visible{transform:translateY(-3px) rotate(-1deg)}
+.libcover .lc-t{font-size:10.5px;line-height:1.2;max-width:96px;overflow-wrap:anywhere;hyphens:auto}
+.libcover .lc-read{position:absolute;right:2px;top:-6px;font-size:9px;padding:2px 5px;border-radius:6px;background:#2f5d3a;color:#e9f4ea}
+.libcover.read img{opacity:.8}
+@media (prefers-reduced-motion:reduce){.libcover{transition:none}.libcover:hover,.libcover:focus-visible{transform:none}}
 @media print{
  .folio-reader{position:static!important;display:block!important;overflow:visible!important}
  .folio-reader>#book{display:block!important}
@@ -1600,6 +1611,31 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 .vc-bag-equipment .vc-bag-slot{display:grid;place-items:center;position:relative;width:52px;height:52px;padding:2px;box-sizing:border-box;border:1px solid #ad8c52;border-radius:6px;background:#0b252e url('assets/ui_v2/inventory_slot_empty.webp') center/100% 100% no-repeat;color:#dfc58e}
 .vc-bag-slot img{width:100%;height:100%;object-fit:contain;min-height:0}.vc-bag-slot span{position:absolute;bottom:2px;right:3px;background:#09202aeb;color:#f5dc9b;font-size:12px;padding:1px 3px}.vc-bag-slot.sel{outline:2px solid #76d8d8}.vc-bag-slot.empty{opacity:.65}
 </style>
+<style data-vc-spellbook-ui>
+.sb-card{min-width:0;display:flex;flex-direction:column;gap:8px}
+.sb-card h3{margin:0;overflow-wrap:anywhere;line-height:1.28}
+.sb-title{display:flex;align-items:center;gap:10px;min-width:0}
+.sb-title>div{min-width:0}
+.sb-art{display:inline-flex;align-items:center;justify-content:center;object-fit:cover;width:56px;height:56px;flex-shrink:0;border:1px solid var(--gold);border-radius:8px;margin-right:8px;vertical-align:middle}
+.sb-art-placeholder{font-size:28px;color:var(--gold);background:rgba(127,110,80,.12)}
+.sb-mastery{padding:9px 10px;border:1px solid var(--vc-surface-edge,var(--line));border-radius:8px}
+.sb-space{justify-content:space-between;align-items:center}
+.sb-mastery progress{display:block;width:100%;height:8px;appearance:none;-webkit-appearance:none;border:0;border-radius:999px;overflow:hidden;background:rgba(127,110,80,.23);accent-color:var(--gold);margin:7px 0 5px}
+.sb-mastery progress::-webkit-progress-bar{background:rgba(127,110,80,.23);border-radius:999px}
+.sb-mastery progress::-webkit-progress-value{background:var(--gold);border-radius:999px}
+.sb-mastery progress::-moz-progress-bar{background:var(--gold);border-radius:999px}
+.sb-bonuses{padding:7px 0;border-bottom:1px solid var(--vc-surface-edge,var(--line))}
+.sb-bonuses summary{cursor:pointer;min-height:28px;font-size:.92em;font-weight:600}
+.sb-bonuses ul{margin:6px 0 5px 20px;padding:0;line-height:1.5;font-size:.88em}
+.sb-bonuses li{margin:3px 0;overflow-wrap:anywhere}
+.sb-catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px;max-height:42vh;overflow:auto;overscroll-behavior:contain;margin:12px 0;padding:2px}
+.sb-catalog-item{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:6px;font-size:.76em;white-space:normal;overflow-wrap:anywhere}
+.sb-catalog-item img{width:60px;height:60px;object-fit:contain}
+.sb-catalog-item[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+#sbArtFile{display:block;max-width:100%;margin:6px 0}
+.sb-native{margin:16px 0}
+@media(max-width:600px){.sb-grid{grid-template-columns:minmax(0,1fr)}.sb-card .row{flex-wrap:wrap}.sb-catalog{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1667,6 +1703,12 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/app/02-speicher-dm.js" data-vc-release-source></script>
 <script src="data/app/03-fortschritt-welt.js" data-vc-release-source></script>
 <script src="data/app/04-kampf.js" data-vc-release-source></script>
+<script src="data/app/04a-spellcraft-grundlagen.js" data-vc-release-source></script>
+<script src="data/app/04b-spellcraft-familien.js" data-vc-release-source></script>
+<script src="data/app/04c-spellcraft-geschichte.js" data-vc-release-source></script>
+<script src="data/app/04d-spellcraft-felder.js" data-vc-release-source></script>
+<script src="data/app/04e-spellcraft-rituale.js" data-vc-release-source></script>
+<script src="data/app/04f-spellcraft-auren.js" data-vc-release-source></script>
 <script src="data/app/05-orte-darstellung.js" data-vc-release-source></script>
 <script src="data/app/06-nebengeschichten-raetsel.js" data-vc-release-source></script>
 <script src="data/app/07-systeme-klang.js" data-vc-release-source></script>

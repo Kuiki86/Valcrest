@@ -41,7 +41,7 @@ test('every operation, target, trigger and context choice is used by a known exe
  for(const ch of row(o,'target').choices)A.ok(typed.some(e=>e.draft.profile.target===ch.value));
  for(const ch of row(o,'trigger').choices)A.ok(typed.some(e=>e.draft.profile.trigger===ch.value));
  for(const ch of row(o,'contexts').choices)A.ok(typed.some(e=>e.draft.profile.contexts.includes(ch.value[0])));
- A.ok(o.rows.length<=8&&o.rows.every(r=>r.choices.length<=qc.MAX_CHOICES&&r.choices.every(x=>x.label.length<=180)));
+ A.ok(o.rows.length<=8&&o.rows.every(r=>r.choices.length<=(r.field==='coreRoles'?qc.MAX_PAIRS:qc.MAX_CHOICES)&&r.choices.every(x=>x.label.length<=180)));
  // The bridge accepts the full catalogue projection.
  A.equal(playerQuestionOptions(fresh(),registry,o).length,o.rows.length);
 });
