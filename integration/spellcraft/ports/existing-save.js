@@ -25,12 +25,27 @@ function createExistingSaveBoundary(game){
   ok(Array.isArray(fields)&&fields.length>0&&new Set(fields).size===fields.length&&
    // Decision 59: only a Discovery rediscovery or its revocation may also
    // add/remove the one ready spell of the rediscovered core.
-   fields.every(k=>['spellcraft','discovery','hero','inv'].includes(k)||k==='spells'&&['discovery-rediscover','discovery-revoke'].includes(event?.kind))&&id(event?.kind)&&(id(event.requestId)||(event.kind==='discovery-private'&&typeof event.requestId==='string'&&/^dm-turn:[a-f0-9]{64}$/.test(event.requestId))),'LOCAL_NATIVE_MUTATION');
+   fields.every(k=>['spellcraft','discovery','hero','inv'].includes(k)||k==='spells'&&['discovery-rediscover','discovery-revoke','nexus-chrono-development'].includes(event?.kind)||k==='flags'&&['nexus-kraft-development','nexus-chrono-development'].includes(event?.kind)||k==='log'&&event?.kind==='nexus-classic-development')&&id(event?.kind)&&(id(event.requestId)||(event.kind==='discovery-private'&&typeof event.requestId==='string'&&/^dm-turn:[a-f0-9]{64}$/.test(event.requestId))),'LOCAL_NATIVE_MUTATION');
   ok(game.persistValid(draft)&&same(draft.persist,e.base.persist)&&fields.every(k=>Object.hasOwn(draft,k)),'LOCAL_NATIVE_MUTATION');
   const rest=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!fields.includes(k)));
   ok(same(rest(draft),rest(e.base)),'UNRELATED_NATIVE_CHANGE');
+  if(event.kind==='nexus-classic-development'){
+   ok(fields.includes('spellcraft')&&fields.includes('hero')&&fields.every(k=>['spellcraft','hero','log'].includes(k)),'NEXUS_CLASSIC_NATIVE_FIELDS');
+   if(fields.includes('log'))ok(Array.isArray(e.base.log)&&Array.isArray(draft.log)&&draft.log.length===e.base.log.length+1&&same(draft.log.slice(0,e.base.log.length),e.base.log)&&draft.log.slice(e.base.log.length).every(x=>x.who==='sys'&&x.relic===1&&typeof x.text==='string'&&/^Korruption (25|50|75|100):/.test(x.text)),'NEXUS_CLASSIC_NATIVE_LOG');
+  }
   const minutes=event.minutes??0;
-  ok(int(minutes,0,1440)&&(!minutes||event.kind==='workshop-launch'&&typeof game.advanceWorkshopTime==='function'),'RESEARCH_TIME_RULE');
+  const kraft=event.kind==='nexus-kraft-development';
+  if(kraft)ok(minutes===120&&fields.length===3&&['spellcraft','hero','flags'].every(k=>fields.includes(k))&&
+   draft.flags.kraftL===1&&!e.base.flags.kraftL&&same({...draft.flags,kraftL:e.base.flags.kraftL},{...e.base.flags,kraftL:e.base.flags.kraftL}),'NEXUS_KRAFT_NATIVE_FLAGS');
+  if(event.kind==='nexus-chrono-development'){
+   const target=draft.spellcraft?.nexus?.order?.reward?.coreId,baseOrder=e.base.spellcraft?.nexus?.order;
+   ok(minutes===120&&fields.length===4&&['spellcraft','hero','flags','spells'].every(k=>fields.includes(k))&&baseOrder?.stage==='development'&&baseOrder?.target?.id===target&&game.nexusChronoCanComplete?.(target)===true,'NEXUS_CHRONO_NATIVE_FIELDS');
+   ok(draft.flags.lessons===(e.base.flags.lessons||0)+1&&same({...draft.flags,lessons:e.base.flags.lessons},{...e.base.flags,lessons:e.base.flags.lessons}),'NEXUS_CHRONO_NATIVE_FLAGS');
+   ok(same(draft.hero,{...e.base.hero,cores:[...e.base.hero.cores,target]}),'NEXUS_CHRONO_NATIVE_HERO');
+   const add=e.base.spells.length<6&&!e.base.spells.some(x=>x.core===target);
+   ok(same(draft.spells.slice(0,e.base.spells.length),e.base.spells)&&draft.spells.length===e.base.spells.length+(add?1:0)&&(!add||draft.spells.at(-1)?.core===target),'NEXUS_CHRONO_NATIVE_SPELL');
+  }
+  ok(int(minutes,0,1440)&&(!minutes||['workshop-launch','nexus-kraft-development','nexus-chrono-development'].includes(event.kind)&&typeof game.advanceWorkshopTime==='function'),'RESEARCH_TIME_RULE');
   const key='spellcraft-local-'+hash([e.base.persist.run_id,event.kind,event.requestId,event.actorId]);
   let expected=draft;
   const r=game.tx(key,event,()=>{

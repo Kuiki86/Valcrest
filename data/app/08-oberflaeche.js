@@ -237,26 +237,40 @@ async function discoveryOpenAdmin(){
   openAdminHostModal({document,openModal:modal,closeModal,list:()=>guard(()=>host.listAdmin()),read:q=>guard(()=>host.readAdmin(q)),apply:q=>guard(()=>host.applyAdmin(q))});
  }catch(e){if(stillCurrent())toast('Discovery-Entwicklerprüfung derzeit nicht verfügbar.')}
 }
-async function discoveryOpenFromSpellbook(){
+async function discoveryOpenFromSpellbook({nexusOrderId=null}={}){
  const host=discoveryUiHost();if(!host||$('#modal').classList.contains('on'))return;
  const run=S.persist.run_id,slot=U.slot;
  const stillCurrent=()=>discoveryUiHost()===host&&S.persist.run_id===run&&U.slot===slot;
+ const viewAllowed=()=>nexusOrderId===null?U.view==='spells':
+  spellcraftNexusHere()&&spellcraftNexusOrder()?.id===nexusOrderId&&spellcraftNexusOrder()?.stage==='discovery';
+ if(!viewAllowed())return;
  try{
   const {openDiscoveryHostModal}=await import(new URL('integration/discovery/host-modal.mjs',document.baseURI).href);
-  if(!stillCurrent()||U.view!=='spells'||$('#modal').classList.contains('on'))return;
+  if(!stillCurrent()||!viewAllowed()||$('#modal').classList.contains('on'))return;
   const requireCurrent=()=>{if(!stillCurrent())throw Error('DISCOVERY_CONTEXT_CHANGED')};
   // Use Claude's original native workshop where available. Explicit native
   // hosts must never fall back to the old scalar research presenter.
   const nativeWorkshopAvailable=()=>typeof spellcraftResearchEntryAvailable==='function'&&typeof spellcraftOpenResearchWorkshop==='function'&&spellcraftResearchEntryAvailable();
   const nativeResearch=host.researchMode==='native'||nativeWorkshopAvailable();
   openDiscoveryHostModal({enabled:true,document,openModal:modal,closeModal,
-   readScreen:async()=>{requireCurrent();const screen=await host.readScreen();requireCurrent();if(screen?.runId!==run)throw Error('DISCOVERY_RUN_CHANGED');return screen},
-   execute:async command=>{requireCurrent();return host.execute(command)},
-   newId:()=>host.newId(),nativeResearch,
-   openNativeWorkshop:nativeResearch&&nativeWorkshopAvailable()?()=>{if(stillCurrent()&&U.view==='spells'&&nativeWorkshopAvailable())return spellcraftOpenResearchWorkshop();}:undefined,
+   readScreen:async()=>{requireCurrent();const screen=await host.readScreen();requireCurrent();if(screen?.runId!==run)throw Error('DISCOVERY_RUN_CHANGED');const n=spellcraftNexusOrder();return n?.stage==='discovery'&&screen.records.some(r=>r.id===n.discoveryId)?{...screen,canCreate:false}:screen},
+   execute:async command=>{requireCurrent();
+    const order=spellcraftNexusOrder(),linked=order?.stage==='discovery'&&order.discoveryId;
+    if(linked&&command.type==='create'){
+     if((S.discovery?.records??[]).some(r=>r.id===linked))throw Error('NEXUS_DISCOVERY_ALREADY_CREATED');
+     if(command.discoveryId!==linked)throw Error('NEXUS_DISCOVERY_ID');
+    }
+    const value=await host.execute(command);requireCurrent();
+    if(linked&&command.type==='researchComplete'&&command.discoveryId===linked){
+     try{const nexus=await spellcraftNexusHost(),view=nexus.read(false);nexus.finishDiscovery(spellcraftNexusRequest(view));}catch(_){/* local research remains saved; Nexus offers completion on reopening */}
+    }
+    return value;
+   },
+   newId:()=>host.newId(),newDiscoveryId:()=>{const n=spellcraftNexusOrder();return n?.stage==='discovery'?n.discoveryId:host.newId()},nativeResearch,
+   openNativeWorkshop:nativeResearch&&nativeWorkshopAvailable()?()=>{if(stillCurrent()&&viewAllowed()&&nativeWorkshopAvailable())return spellcraftOpenResearchWorkshop();}:undefined,
    openResearch:!nativeResearch&&typeof host.openResearch==='function'?async command=>{requireCurrent();const v=await host.openResearch(command);requireCurrent();return v}:undefined,
    completeResearch:!nativeResearch&&typeof host.completeResearch==='function'?async command=>{requireCurrent();const v=await host.completeResearch(command);requireCurrent();return v}:undefined});
- }catch(e){if(stillCurrent())toast('Liber Inventorum derzeit nicht verfügbar.')}
+ }catch(e){if(stillCurrent()){console.warn('Liber Inventorum:',String(e?.message??'MODULE_LOAD').slice(0,200));toast('Liber Inventorum derzeit nicht verfügbar.')}}
 }
 // Display only: the existing combat and mastery engines remain authoritative.
 const SB_ROMAN=['–','I','II','III','IV','V'];
@@ -386,14 +400,14 @@ function spellView(){const h=H(),slots=runeSlots();
   <p class="small" style="color:${okM?'var(--ink)':'var(--blood)'}">Materialien: ${matsTxt(cost)}</p>
   <div class="row"><button class="pri" data-a="bSave" ${okM&&canCraft(b.core)?'':'disabled'}>${b.id?'Umbauen':'Zauber weben'}</button><button class="ghost" data-a="bCancel">Abbrechen</button></div></div></div>`}
  if(b&&spView()==='foliant')builder=spFoliant(b,slots);if(b)builder=spToggle()+builder;
- const canFuseHere=S.loc==='arkanum'||S.loc==='tiefe';const fus=Object.entries(FUSION).map(([k,[a,b]])=>{const have=h.cores.includes(k),ok=canFuse(k);const cost={['ess_'+a]:2,['ess_'+b]:2,splitter:1};return`<div class="card"><b>${CORES[k].n}</b> <span class="small mute">${EL[a][0]} + ${EL[b][0]} · ${CORES[k].dc[0]}W${CORES[k].dc[1]}${CORES[k].cond?' · '+COND[CORES[k].cond]:''}</span><div class="small mute" style="margin:4px 0">${have?'Bereits gewoben':`Braucht je einen Kern mit ${EL[a][0]} und ${EL[b][0]}, Stufe 4 · ${matsTxt(cost)} · ${fm(FUSPRICE)}`}</div>${have?'':`<button class="sm" data-a="fuse" data-v="${k}" ${ok&&hasMats(cost)&&h.cu>=FUSPRICE&&canFuseHere?'':'disabled'}>Kerne verschmelzen</button>`}</div>`}).join('');
+ const fus=Object.entries(FUSION).map(([k,[a,b]])=>{const have=h.cores.includes(k),q=spellcraftNexusClassicQuote(k),order=spellcraftNexusOrder(),matching=order?.stage==='development'&&order.target?.id===k;return`<div class="card"><b>${CORES[k].n}</b> <span class="small mute">${EL[a][0]} + ${EL[b][0]} · ${CORES[k].dc[0]}W${CORES[k].dc[1]}${CORES[k].cond?' · '+COND[CORES[k].cond]:''}</span><div class="small mute" style="margin:4px 0">${have?'Bereits gewoben':`Akademie, beide Elementkerne mit Kernlevel 5, Stufe 4 · ${matsTxt(q.materials)} · ${fm(q.copper)}`}</div>${have?'':matching?`<button class="sm" data-a="fuse" data-v="${k}" ${q.canComplete?'':'disabled'}>Forschung abschließen</button>`:`<div class="small mute">Passender Nexus-Entwicklungsauftrag erforderlich.</div>`}</div>`}).join('');
  const staffs=unl('ketten')?S.inv.items.filter(i=>i.placed&&chainSlots(i)):[];const chainHtml=staffs.length?`<div class="card"><h3>Stab-Ketten</h3><p class="small mute" style="margin:0 0 6px">Lege Zauber hintereinander in deinen Stab (wie eine Zauberkette). Einmal pro Kampf löst du die ganze Kette mit einer einzigen Aktion aus (volle Manakosten, jeder weitere Zauber +10 % Wirkung). Ohne Aufladen, ohne Blutzoll.</p>${staffs.map(it=>{const ch=(it.chain||[]).filter(id=>S.spells.some(s=>s.id===id));it.chain=ch;return`<p class="small" style="margin:6px 0 4px"><b>${esc(itemName(it))}</b> · ${ch.length}/${chainSlots(it)} Plätze${ch.length?' · Kette: '+ch.map((id,i)=>(i+1)+'. '+esc(S.spells.find(s=>s.id===id).name)).join(' → '):''}</p><div class="pick">${S.spells.filter(sp=>!spellStats(sp).hpCost).map(sp=>`<button class="${ch.includes(sp.id)?'on':''}" data-a="chainT" data-u="${it.uid}" data-id="${sp.id}">${esc(sp.name)}</button>`).join('')}</div>`}).join('')}</div>`:'';
  const mats=Object.entries(h.mats).filter(([,n])=>n>0);return`${infoHdr('Zauberbuch','Zauberbuch')}${infoP('Ein Zauber besteht aus Kern, Form, Runen, Eigenschaften, Ladung und Verstärkung. Bis zu 6 aktive Zauber.')}${spellcraftWardRows().length||S.spellcraft?.wardAlarms?.length?'<button class="btn" data-a="wardManage">Wächterrunen und Alarme</button>':''}${discoveryUiHost()?'<button class="pri" data-a="discoveryOpen" style="margin:0 0 12px;width:100%">Liber Inventorum</button>':''}${discoveryAdminHost()?'<button class="ghost" data-a="discoveryAdmin" style="margin:0 0 12px;width:100%">Discovery · Entwicklerprüfung</button>':''}
  <div class="card" style="margin-bottom:12px;${ws?'border-color:var(--hex)':''}">${ws?`<b>${WSN[S.loc]}</b><p class="small mute" style="margin:4px 0 0">Hier kannst du Zauber weben und umbauen: ${ws[0]==='*'?'alle Schulen':ws.join(', ')}.</p>`:`<details><summary><b>Keine Werkstatt hier</b> <span class="small mute">· Orte anzeigen</span></summary><p class="small mute" style="margin:6px 0 0">${Object.entries(WSN).map(([k,v])=>'<b>'+DIST[k].n+'</b>: '+v).join('<br>')}</p></details>`}</div>${!b&&S.spells.length<6&&ws?'<button class="pri" data-a="newSp" style="margin:0 0 12px;width:100%">＋ Neuen Zauber weben ('+S.spells.length+'/6)</button>':''}${builder}<div class="grid2 sb-grid" style="margin-top:12px">${list}</div>
  ${spellcraftResearchEntryAvailable()?'<button class="pri" data-a="spellcraftResearchOpen" style="margin:0 0 12px;width:100%">Forschungswerkstatt</button>':''}
   ${spellcraftPersonalKnown().length?`<section class="sb-native"><h3>Spellcraft-Zauber</h3><div class="grid2 sb-grid">${spellcraftPersonalKnown().map(([k,e,combat])=>sbPersonalCard(k,e,combat)).join('')}</div></section>`:''}
  ${chainHtml}
- <details style="margin-top:18px"><summary><h3 style="display:inline">Fusionskerne</h3> <span class="small mute">(${Object.keys(FUSION).filter(canFuse).length} jetzt möglich)</span></summary><p class="small mute">Zwei Elemente verschmelzen zu einem neuen Kern. Nur im Arkanum oder am Runenaltar in der Tiefe, ab Stufe 4.</p><div class="grid2">${fus}</div></details>
+ <details style="margin-top:18px"><summary><h3 style="display:inline">Fusionskerne</h3> <span class="small mute">(${Object.keys(FUSION).filter(k=>h.cores.includes(k)).length}/${Object.keys(FUSION).length} bekannt)</span></summary><p class="small mute">Neue Fusionskerne erfordern ihren Nexus-Entwicklungsauftrag und die bisherigen Fusionsvoraussetzungen. Abschluss im Arkanum oder am Runenaltar in der Tiefe.</p>${spellcraftNexusHere()?'<button class="sm" data-a="spellcraftNexusOpen">Arcane Nexus öffnen</button>':''}<div class="grid2">${fus}</div></details>
  <h3 style="margin-top:18px">Materialbeutel</h3><div class="row">${mats.map(([k,n])=>`<span class="chip">${ico(k,k.startsWith('ess_')?EL[k.slice(4)][1]:'#cfe',16)}${MATS[k]} ×${n}</span>`).join('')||'<span class="small mute">leer</span>'}</div>
  <h3 style="margin-top:14px">Enthüllungszauber</h3><div class="row">${Object.entries(h.util).map(([k,r])=>`<span class="chip" title="${esc(UTIL[k][2])}">${UTIL[k][0]} · Rang ${r}</span>`).join('')||'<span class="small mute">keine – lerne sie im Arkanum</span>'}</div>
  <h3 style="margin-top:18px">Bekannte Kerne</h3><div class="row">${h.cores.map(c=>`<span class="chip">${esc(CORES[c].n)} · ${CORES[c].sc}</span>`).join('')}</div>
@@ -855,6 +869,9 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'editSp':{const sp=S.spells.find(s=>s.id===ds.id);if(!canCraft(sp.core))break;U.b=clone(sp);U.b.traits=U.b.traits||[];break}
  case 'chainT':{const it=S.inv.items.find(i=>i.uid===ds.u);if(!it)break;it.chain=it.chain||[];if(it.chain.includes(ds.id))it.chain=it.chain.filter(x=>x!==ds.id);else if(it.chain.length<chainSlots(it))it.chain.push(ds.id);else toast('Der Stab hat keine freien Plätze.');break}
  case 'chainCast':{const it=S.inv.items.find(i=>i.uid===ds.u);if(!it||!S.combat)return;const sps=(it.chain||[]).map(id=>S.spells.find(s=>s.id===id)).filter(Boolean);if(!sps.length)return;const {cost,consume,consumeVoid}=rc11ChainCost(sps);if(C().chainUsed){toast('Die Stabkette ist in diesem Kampf schon entladen.');return}heroAct(()=>{const h=H();if(h.mana<cost){clog(`Nicht genug Mana für die Kette (${cost}).`);return false}h.mana-=cost;if(consume)C().rc11Perpetuum=true;if(consumeVoid)C().rc11D03Discount=true;C().chainUsed=1;clog(`${itemName(it)} entfesselt eine Kette aus ${sps.length} Zaubern!`);sps.forEach((sp,i)=>{if(alive().length||!['dmg'].includes(CORES[sp.core].k))cast(sp,0,1+.1*i)});return true});return}
+ case 'spellcraftNexusOpen':spellcraftOpenNexus();return;
+ case 'spellcraftNexusChronoComplete':spellcraftCompleteChronoResearch();return;
+ case 'spellcraftNexusKraftComplete':spellcraftCompleteKraftResearch();return;
  case 'spellcraftResearchOpen':spellcraftOpenResearchWorkshop();return;
  case 'spellcraftWorkshopVisit':spellcraftRequestWorkshopVisit();return;
  case 'bEl2':U.b.el2=ds.v||null;break;
@@ -901,7 +918,7 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'sock':{const it=S.inv.items.find(i=>i.uid===U.sel);const rs=S.inv.items.find(i=>i.def==='runenstein');if(!it||!rs||it.rar<3)break;it.sock=rs.el||'arkan';S.inv.items=S.inv.items.filter(i=>i!==rs);toast('Runenstein eingesetzt: +1W6 '+EL[it.sock][0]);break}
  case 'arrest':arrest(ds.v);return;
  case 'gallows':{const h=H();closeModal();U.gallows=0;if(Object.values(h.bonds||{}).some(b=>b>=3)){S.boni=S.boni||[];S.boni.push({k:'Fingerfertigkeit',v:3,d:'probe'})}const r=check('Fingerfertigkeit','GES',18);if(r.ok){npcChangeDistrict('steinbezirk');S.day++;S.min=300;S.time=3;dm({kind:'free',say:'Ich breche aus.',rollTxt:r.txt,rollOk:true,text:`In der Nacht vor der Hinrichtung bricht der Held aus (${r.txt}). Erzähle die Flucht; die Stadt sucht ihn jetzt fieberhaft.`})}else{S.log.push({who:'roll',text:'Ausbruch: '+r.txt,ok:false});U.death={rolls:[],ok:false};save();render();modal(`<h2>Am Galgen</h2><p>Der Ausbruch misslingt (${esc(r.txt)}). Im Morgengrauen führt man dich auf den Galgenplatz.</p><p>Doch Valcrest ist eine Stadt der Runen und der Zeit: Du erwachst am Morgen nach deinem letzten Schlaf, mit einem kalten Gefühl am Hals.</p><button class="pri" data-a="respawn">Beim letzten Schlaf erwachen</button>`)}return}
- case 'fuse':{const k=ds.v,h=H(),[a,b]=FUSION[k];const cost={['ess_'+a]:2,['ess_'+b]:2,splitter:1};const fc=fusChance(k);if(!canFuse(k)||!hasMats(cost)||h.cu<FUSPRICE)return;if(!mgAcademy()){toast('Fusion erfordert die Akademieausbildung.');return}if(!fc.ok){toast(`Beide Elementkerne brauchen mindestens Kernlevel 5 (aktuell ${fc.mn}).`);return}for(const[x,n]of Object.entries(cost))h.mats[x]-=n;h.cu-=FUSPRICE;{const r=Math.random()*100;if(r>=fc.p){toast(r<fc.p+fc.fb?'Forschungspatzer: Die Essenzen verpuffen.':'Die Fusion gelingt diesmal nicht.');break}}h.cores.push(k);if(FORB.includes(CORES[k].sc))addKorr(3);toast('Fusionskern gewoben: '+CORES[k].n);break}
+ case 'fuse':spellcraftCompleteClassicResearch(ds.v);return;
  case 'purify':{const h=H();if(!(h.korr>0)||h.cu<500)return;h.cu-=500;h.korr=Math.max(0,h.korr-10);toast('Läuterung: Korruption −10');modal(templeModal());save();render();return}
  case 'castPickOut':modal(castModal());return;
  case 'scOut':{const k=ds.v,x=ds.x??null,hw=($('#castHow')||{}).value||U.scHow||'';const e=S.spellcraft?.personal?.[k];const how=hw.trim()&&e?`Ich wirke ${e.name}: ${hw.trim()}`:'';closeModal();U.scHow='';const r=spellcraftStoryCast(k,how,x);if(!r){render();return}if(r.kind==='repair'){toast(r.text);save();render();return}if(r.kind==='analysis'){const it=S.inv.items.find(i=>i.uid===r.item);modal(`<h2>${esc(r.title??'Arkane Analyse')}</h2><p class="small mute">${esc(itemName(it))}</p>${r.lines.map(l=>`<p class="small">${esc(l)}</p>`).join('')}<button class="pri" data-a="close">Schließen</button>`);save();render();return}dm(r);return}
@@ -1035,7 +1052,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'attr':{const h=H();if(!h.pend.attr)break;h.st[ds.k]++;h.pend.attr--;if(ds.k==='STR')S.inv.rows=Math.max(S.inv.rows,4+Math.floor(Math.max(0,md(h.st.STR))/2));break}
  case 'path':{const h=H();h.path=+ds.i;h.pend.path=0;const c=PATHS[h.origin][h.path][2];if(!h.cores.includes(c))h.cores.push(c);toast('Pfad gewählt. Neuer Kern: '+CORES[c].n);break}
  case 'sub':{const h=H();h.sub=+ds.i;h.pend.sub=0;h.st[O().cast]++;toast('Subklasse gewählt. '+STL[O().cast]+' +1');break}
- case 'learnCore':{const h=H();if(!h.pend.core)break;h.cores.push(ds.v);h.pend.core--;break}
+ case 'learnCore':{const h=H();if(!h.pend.core||!Object.hasOwn(CORES,ds.v)||!plainCore(ds.v)||h.cores.includes(ds.v))break;h.cores.push(ds.v);h.pend.core--;break}
  case 'echoSwap':{const i=+ds.i,o=U.echoOffer;if(i>=0){const old=H().echoes[i];H().echoes[i]=o.sig;if(old&&!H().echoBook.includes(old))H().echoBook.push(old);echoTrim()}U.echoOffer=null;closeModal();break}
  case 'master':{const h=H(),[p,i]=ds.v.split(':');if(!h.profs[p]||h.profs[p].lvl<6||!Number.isInteger(+i)||!MASTERS[p]||!MASTERS[p][+i]||i==='')return;h.masters=h.masters||{};if(MASTERS[p][h.masters[p]])return;h.masters[p]=+i;toast('Meisterklasse: '+MASTERS[p][+i][0]);break}
  case 'gemPick':modal(gemModal());return;

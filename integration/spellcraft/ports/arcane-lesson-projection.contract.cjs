@@ -8,7 +8,16 @@ const load=p=>require(path.join(arc,p));
 const commit=process.env.ARCANE_RESEARCH_SHA;
 assert.match(commit??'',/^[a-f0-9]{40}$/);
 const files=['curriculum.js','arcana/lessons.js','arcana/lectures.js','mechanica/lessons.js','mechanica/lectures.js',...['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'].map(x=>'scene-data/'+x+'.js')];
-for(const f of files){const rel='integration/arcane-research/core/'+f;assert.deepEqual(fs.readFileSync(path.join(root,rel)),execFileSync('git',['show',commit+':'+rel],{cwd:root,maxBuffer:4*1024*1024}),rel);}
+require('./arcane-source-pin.cjs').assertApprovedSource(root,commit);
+for(const f of files){
+ const rel='integration/arcane-research/core/'+f,original=execFileSync('git',['show',commit+':'+rel],{cwd:root,maxBuffer:4*1024*1024});
+ if(!['mechanica/lessons.js','mechanica/lectures.js'].includes(f)){assert.deepEqual(fs.readFileSync(path.join(root,rel)),original,rel);continue;}
+ const context={module:{exports:{}}};require('node:vm').runInNewContext(original.toString(),context);
+ const previous=JSON.parse(JSON.stringify(context.module.exports)),current=JSON.parse(JSON.stringify(load(f)));
+ const before=previous['MEC-009'],after=current['MEC-009'];delete previous['MEC-009'];delete current['MEC-009'];
+ assert.deepEqual(current,previous,rel);
+ for(const k of f.includes('lessons')?['taskId','name','disciplineId','level','relatedEffectIds','leadMentorId','deputyMentorId','learningGoalId','designLearningGoal','revision']:['question','choices','correct'])assert.deepEqual(after[k],before[k],k);
+}
 function group(lessons,lectures){assert.deepEqual(Object.keys(lessons).sort(),Object.keys(lectures).sort());return Object.fromEntries(Object.entries(lessons).map(([id,lesson])=>[id,{lesson,lecture:lectures[id]}]));}
 const groups=[group(load('arcana/lessons'),load('arcana/lectures')),group(load('mechanica/lessons'),load('mechanica/lectures')),...['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'].map(x=>load('scene-data/'+x))];
 const curriculum=load('curriculum'),design=require('./research-index').designSnapshot(),{createLessonProjection}=require('./arcane-lesson-projection');

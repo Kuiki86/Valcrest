@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "status": "NATIVE_PROFILE_QUALIFIED_APPROVED_IN_DRAFT_RELEASE_PENDING",
+  "approval": "USER_APPROVED_2026_12_20",
+  "context": "mechanica-load-v1",
+  "aspects": [
+    {
+      "id": "MEC14",
+      "name": "Gewichtssiegel",
+      "definition": "Gewichtskraft F_G=m·g; gerichtete Kraft, nicht Masse.",
+      "art": "SCHEMATIC_FALLBACK_PAINTED_ART_PENDING"
+    },
+    {
+      "id": "MEC15",
+      "name": "Stützkraft",
+      "definition": "Äußere Stützkraft auf denselben Körper im vertikalen Modell, nicht Wechselwirkungskraft auf den anderen Körper.",
+      "art": "SCHEMATIC_FALLBACK_PAINTED_ART_PENDING"
+    },
+    {
+      "id": "MEC16",
+      "name": "Kraftbilanz",
+      "definition": "Vektorielle Summe aller Kräfte am Körper; keine Ruhebedingung ohne Anfangsgeschwindigkeit.",
+      "art": "SCHEMATIC_FALLBACK_PAINTED_ART_PENDING"
+    }
+  ],
+  "newRelations": [
+    {
+      "from": "MEC1",
+      "to": "MEC14",
+      "conditional": "konstanter örtlicher Erdzug",
+      "causal": false
+    },
+    {
+      "from": "MEC2",
+      "to": "MEC14",
+      "conditional": "gegebene konstante Masse",
+      "causal": true
+    },
+    {
+      "from": "MEC14",
+      "to": "MEC16",
+      "conditional": "gerichteter Beitrag am selben Körper",
+      "causal": false
+    },
+    {
+      "from": "MEC15",
+      "to": "MEC16",
+      "conditional": "gerichteter Beitrag am selben Körper",
+      "causal": false
+    },
+    {
+      "from": "MEC16",
+      "to": "MEC10",
+      "conditional": "konstante Masse; Nullbilanz bedeutet konstante Geschwindigkeit",
+      "causal": true
+    }
+  ],
+  "reusedPreviouslyApprovedRelations": [
+    [
+      "MEC1",
+      "MEC11"
+    ],
+    [
+      "MEC10",
+      "MEC9"
+    ]
+  ],
+  "modelQualifiedProfiles": [
+    "schwebefeld",
+    "schwerefeld"
+  ],
+  "taskCounts": {
+    "schwebefeld": 4,
+    "schwerefeld": 4
+  },
+  "tiers": [
+    2,
+    3,
+    3,
+    3
+  ],
+  "seeds": [
+    0,
+    7,
+    23
+  ],
+  "placementScenarioCount": 24,
+  "lessons": [
+    "MEC-005",
+    "MEC-007",
+    "MEC-013"
+  ],
+  "nativeProfileApproval": "USER_APPROVED_ON_COMPLETE_NATIVE_QUALIFICATION_ONLY",
+  "limitations": [
+    "models of vertical load and free fall only",
+    "no new combat rules or grants",
+    "existing Kraftwirken guild, school order, teacher, cost, duration and daily lock required"
+  ],
+  "nativeQualification": {
+    "commit": "f481296452759165421c8da66dee44cd6804d92b",
+    "workflowRun": 50552985012,
+    "job": 155986022257,
+    "step": "Native Nexus profile seed matrix and saved grants",
+    "stepConclusion": "success",
+    "browserReleaseGate": "PENDING"
+  }
+}

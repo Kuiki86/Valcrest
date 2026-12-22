@@ -16,6 +16,8 @@ if(!process.env.ARCANE_RESEARCH_SHA)add(path.join(engine,'modular_transaction.js
 const json=JSON.stringify;
 const freeze=c.freeze.toString();
 add(path.join(ports,'catalog.js'),'const freeze='+freeze+';const snapshot=freeze('+json(c.snapshot())+'),spells=freeze('+json(c.spellSnapshot())+');module.exports={freeze,hash:p.hash,revision:'+json(c.revision)+',snapshot:()=>snapshot,spellSnapshot:()=>spells};');
+// Project requirements using the canonical engine at build time (no Node engine in browser).
+add(path.join(ports,'nexus-fusion-requirements.cjs'),'module.exports={requirements:'+json(require('./nexus-fusion-requirements.cjs').requirements)+'};');
 add(path.join(ports,'research-index.js'),'const design=__vcWorkshopRequire('+json(path.join(ports,'catalog.js'))+').freeze('+json(d.designSnapshot())+');module.exports={designSnapshot:()=>design};');
 const select=(file,starts)=>{
  const lines=fs.readFileSync(path.join(engine,file),'utf8').split(/\r?\n/);
@@ -65,10 +67,11 @@ const practicalFiles=['practical-arcana-applications','practical-arcana-masters'
 const labNames=['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'];
 const modelFiles=['arcana/model.js','mechanica/model.js','labs/core.js',...labNames.map(n=>'labs/'+n+'.js')];
 if(researchContent){
- for(const f of ['arcane-structured-research.js',...practicalFiles.map(n=>n+'.js')])collect(path.join(ports,f));
+ for(const f of ['mechanica-dynamics-research.js',...practicalFiles.map(n=>n+'.js')])collect(path.join(ports,f));
  for(const f of modelFiles)collect(path.join(arc,f));
  // Decision 57 part 2: local Discovery host (Liber Inventorum in the game).
  collect(path.join(ports,'local-discovery-host.js'));
+ collect(path.join(ports,'native-nexus-host.js'));
 }
 // Replace only literal, allowlisted internal imports. Generated IDs are relative
 // to the repository, so the result is reproducible on different build machines.
@@ -106,14 +109,15 @@ const output='// Generated from original Spellcraft modules; do not edit.\n'+
  'export function createBrowserWorkshop(config){return host.createNativeWorkshopHost({...config,discovery:{...launch,...completion,...save,...registry}});}\n'+
  'export function createNativeBrowserWorkshop(config){return host.createNativeReferenceWorkshop({...config,discovery:{...launch,...completion,...save,...registry,...assignments},lessonContent:'+json(lessonContent)+',randomSeed:()=>globalThis.crypto.getRandomValues(new Uint32Array(1))[0]});}\n';
 const researchExport=!researchContent?'':
- 'const structuredFactory=load('+json(key(path.join(ports,'arcane-structured-research.js')))+'),policy=load('+json(key(path.join(ports,'practical-research-policy.js')))+');\n'+
+ 'const structuredFactory=load('+json(key(path.join(ports,'mechanica-dynamics-research.js')))+'),policy=load('+json(key(path.join(ports,'practical-research-policy.js')))+');\n'+
  'const models=['+modelFiles.slice(0,3).map(f=>'load('+json(key(path.join(arc,f)))+')').join(',')+'];'+modelFiles.slice(3).map(f=>'load('+json(key(path.join(arc,f)))+');').join('')+'\n'+
  'const practical=['+practicalFiles.map(n=>'load('+json(key(path.join(ports,n+'.js')))+')').join(',')+'].flat();\n'+
  'const researchData='+json(researchContent)+',lessons=id=>researchData.lessons[id];\n'+
  'export const researchSourceCommit=researchData.sourceCommit;\n'+
  'export const practicalBenches=Object.freeze(practical.map(x=>Object.freeze({taskId:x.taskId,revision:x.revision,execute:(spec,answer)=>x.execute(structuredClone(spec),structuredClone(answer))})));\n'+
- 'export function createNativeResearchWorkshop(config){const structuredTrials=structuredFactory.createStructuredResearch({sourceCommit:researchData.sourceCommit,design:design.designSnapshot(),catalogRevision:catalogue.revision,models,practical,teachingPractical:policy.teachingIds,lessons});'+
- 'return host.createNativeReferenceWorkshop({...config,discovery:{...launch,...completion,...save,...registry,...assignments},lessonContent:'+json(lessonContent)+',randomSeed:()=>globalThis.crypto.getRandomValues(new Uint32Array(1))[0],structuredTrials,structuredRules:rules.createStructuredSimulationRules(structuredTrials.virtualTaskIds()),lessons,study:true});}\n'+
+ 'export function createNativeResearchWorkshop(config){const setup={sourceCommit:researchData.sourceCommit,design:design.designSnapshot(),catalogRevision:catalogue.revision,models,practical,teachingPractical:policy.teachingIds,lessons};'+
+ 'const make=structuredTrials=>host.createNativeReferenceWorkshop({...config,discovery:{...launch,...completion,...save,...registry,...assignments},lessonContent:'+json(lessonContent)+',randomSeed:()=>globalThis.crypto.getRandomValues(new Uint32Array(1))[0],structuredTrials,structuredRules:rules.createStructuredSimulationRules(structuredTrials.virtualTaskIds()),lessons,study:true});return config.enabled===true?structuredFactory.selectNativeResearchHost(config.game.S(),()=>make(structuredFactory.createLegacyResearch(setup)),()=>make(structuredFactory.createDynamicsResearch(setup))):Object.freeze({enabled:false});}\n'+
+ 'export function createNativeNexusHost(config){return load('+json(key(path.join(ports,'native-nexus-host.js')))+').createNativeNexusHost({...config,randomInt:max=>{const cap=0x100000000,limit=cap-cap%max;let n;do{n=globalThis.crypto.getRandomValues(new Uint32Array(1))[0];}while(n>=limit);return n%max;},newId:()=>globalThis.crypto.randomUUID()});}\n'+
  'export function createNativeDiscoveryHost(config){const {openLedgerSandbox,...rest}=config??{};if(typeof openLedgerSandbox!=="function")throw Error("DISCOVERY_LEDGER_SANDBOX");'+
  'const workshop=createNativeResearchWorkshop(rest);return load('+json(key(path.join(ports,'local-discovery-host.js')))+').createLocalDiscoveryHost({game:rest.game,workshop,openLedgerSandbox,'+
  'discovery:{...save,...registry,...assignments,...workflow,...screens,questions:drafts.questions,fingerprint:drafts.fingerprint},newId:()=>globalThis.crypto.randomUUID()});}\n';

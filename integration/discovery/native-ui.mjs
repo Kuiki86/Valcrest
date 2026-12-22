@@ -5,7 +5,7 @@ const names={fusion:'Fusion',core:'Zauberkern',variant:'Variante',tactic:'Kampft
 const actions={classify:'Einordnen',startResearch:'Forschung beginnen',researchComplete:'Forschungsabschlüsse prüfen',balanceComplete:'Balancing prüfen',simulationComplete:'Simulation prüfen',review:'Qualitätsprüfung',confirmSubmission:'Versand im Spielstand bestätigen',grantExperiment:'Persönliche Freigabe prüfen',rediscover:'Zauber wiederentdecken',reopenInnovation:'Erneut erforschen',finalizeMigration:'Offizielle Integration abgleichen'};
 // Mount in a native modal/view with a host-backed read service and command API.
 // No direct network, localStorage, fake proofs, credentials or HTML rendering.
-export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,completeResearch,nativeResearch=false,openNativeWorkshop,onClose,showHeading=true,nativeCloseAction=false}){
+export function mountDiscoveryPanel(root,{readScreen,execute,newId,newDiscoveryId=newId,openResearch,completeResearch,nativeResearch=false,openNativeWorkshop,onClose,showHeading=true,nativeCloseAction=false}){
  if(!root||typeof root.replaceChildren!=='function'||![readScreen,execute,newId].every(f=>typeof f==='function'))throw Error('NATIVE_UI_PORTS');
  const document=root.ownerDocument;let screen=null,selected=null,busy=false,closed=false,readSequence=0,activeResearch=null;
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);return n;};
@@ -55,12 +55,13 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
    const title=field(details,'Name'),intent=field(details,'Wirkungsidee','textarea'),kind=options(details,'Art',kinds.map(k=>({value:k,label:names[k]??k})));
    const school=options(details,'Hauptschule',[{value:'',label:'Noch offen'},...screen.schools.map(s=>({value:s.id,label:s.name}))]);
    title.maxLength=120;intent.maxLength=2000;
-   button(details,'Entwurf anlegen',()=>{const row=screen.schools.find(s=>s.id===school.value),draft={kind:kind.value,title:title.value.trim(),intent:intent.value.trim(),...(row?{primarySchoolId:row.id,schoolKind:row.kind}:{})};const id=newId();return run(async()=>{await submit('create',id,{draft});selected=id;});});
+   button(details,'Entwurf anlegen',()=>{const row=screen.schools.find(s=>s.id===school.value),draft={kind:kind.value,title:title.value.trim(),intent:intent.value.trim(),...(row?{primarySchoolId:row.id,schoolKind:row.kind}:{})};const id=newDiscoveryId();return run(async()=>{await submit('create',id,{draft});selected=id;});});
   }
   const r=screen.records.find(x=>x.id===selected);
   if(r){
    const panel=add(root,'article');add(panel,'h3',r.title);add(panel,'p',r.intent);
    add(panel,'p',(r.schoolName??'Schule offen')+' · '+r.stageLabel);
+   if(screen.issueTransport==='pending-server'&&['balancing','simulated','review_ready'].includes(r.stage)&&r.proposal?.status!=='sent')add(panel,'p','Forschung lokal gespeichert · Discovery-Issue ausstehend – noch nicht versendet.');
    if(r.stale)add(panel,'p','Katalog geändert: erneute Prüfung erforderlich.');
    // The existing host owns revision, evidence reset and experimental
    // revocation. Submit only the editable basics, never old proof/profile.

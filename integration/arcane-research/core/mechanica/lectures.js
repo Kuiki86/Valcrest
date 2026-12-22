@@ -201,11 +201,11 @@ const data={
     ]
   },
   "MEC-009": {
-    "method": "Vorhersagen – zwei Stoßversuche bilanzieren – Richtungen begründen",
+    "method": "Kräfte ausgleichen – Drift vorhersagen – Wechselwirkung und zwei Stoßarten bilanzieren",
     "paragraphs": [
       [
         "Mutter Wispel",
-        "Seht nicht bloß auf den Wagen, der den Stoß empfängt. Die Fangrune bindet beide. Danach muss derselbe Schwung von mehr Masse getragen werden. Legt die Hände an die Messrollen, nicht an die fahrenden Wagen; sie erzählen euch, wohin der Schwung gewandert ist."
+        "Beginnt auf der Trägheitsbahn. Sind alle Kräfte im Lot, behält ein bewegter Wagen seine Drift. Erst eine resultierende Kraft vermag sie zu ändern; bei gleicher Kraft nimmt die schwerere Masse weniger Drift auf. Seht danach nicht bloß auf den Wagen, der den Stoß empfängt. Die Fangrune bindet beide. Danach muss derselbe Schwung von mehr Masse getragen werden. Legt die Hände an die Messrollen, nicht an die fahrenden Wagen; sie erzählen euch, wohin der Schwung gewandert ist."
       ],
       [
         "Corvin Hale",
@@ -213,7 +213,7 @@ const data={
       ],
       [
         "Mutter Wispel",
-        "Dreht euch zur zweiten Lehrbank. Dort war vor dem Lösen alles in Ruhe. Wenn die Kugel nach rechts eilt, muss der Sockel nach links weichen. Je leichter er ist, desto schneller. Wählt eure Steine mit Bedacht und lasst beide Schwurrunen zugleich erglühen."
+        "Dreht euch zur zweiten Lehrbank. Dort war vor dem Lösen alles in Ruhe. Wenn die Kugel nach rechts eilt, muss der Sockel nach links weichen. Die Gegenkraft ist gleich groß, aber sie wirkt auf den anderen Körper. Je leichter der Sockel ist, desto schneller ändert sich seine Drift. Vergleicht schließlich die beiden Stoßbänke: Beim idealen elastischen Stoß bleibt die Bewegungsenergie erhalten, an der Koppelbank verwandelt sich ein Teil davon. Wählt eure Steine mit Bedacht und lasst beide Schwurrunen zugleich erglühen."
       ]
     ],
     "question": "Zwei Wagen rasten zusammen. Welche Größe bleibt auf der abgeschlossenen Bahn stets erhalten?",

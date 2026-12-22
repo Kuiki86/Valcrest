@@ -119,7 +119,7 @@
    for(let i=0;i<256;i++){const candidate=(launch.seed+i)>>>0;if(M.generate(launch.taskId,candidate,false).stage===launch.stage){renderSeed=candidate;found=true;break;}}
    must(found,'HOSTED_SCALAR_STAGE');
   }
-  $('lesson').value=launch.taskId;$('seed').value=String(renderSeed);start(false);
+  $('lesson').value=launch.taskId;$('seed').value=String(renderSeed);start(false,scalarKey?undefined:launch.modelRevision);
   must(p.taskId===launch.taskId&&p.seed===renderSeed&&p.practice===false&&(scalarKey?p.stage===launch.stage:p.revision===launch.modelRevision),'HOSTED_ARCANE_MODEL');
   if(scalarKey){
    const q=launch.prompt;
@@ -383,9 +383,9 @@
    (read?lecture:bank).style.display='';refresh();
    // An edited or reset answer must be checked again before acceptance.
   }
+  document.addEventListener('valcrest:nexus-edited',()=>{if(solved&&select.value.startsWith('NEXUS')){solved=false;for(const img of main.querySelectorAll('.vc-admin-extra-seal'))img.remove();refresh();}});
   main.addEventListener('change',e=>{if(e.target!==select&&solved){solved=false;for(const img of main.querySelectorAll('.vc-admin-extra-seal'))img.remove();refresh();}},true);
-  main.addEventListener('click',e=>{if(e.target.closest('#reset,#visual button,#visual [role=button],#build-board,#build-reset,#build-undo')){solved=false;for(const img of main.querySelectorAll('.vc-admin-extra-seal'))img.remove();refresh();}},true);
-  document.addEventListener('valcrest:nexus-edited',()=>{if(solved){solved=false;for(const img of main.querySelectorAll('.vc-admin-extra-seal'))img.remove();refresh();}});
+  main.addEventListener('click',e=>{if(e.target.closest('#reset,#visual button,#visual [role=button],#n2-apply,#n2-remove,#n2-undo,#n2-reset,#build-board,#build-reset,#build-undo')){solved=false;for(const img of main.querySelectorAll('.vc-admin-extra-seal'))img.remove();refresh();}},true);
   select.onchange=()=>{if(active())load(false);};
   load(false);
  }

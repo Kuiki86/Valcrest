@@ -466,7 +466,7 @@ function spellcraftPersonalFamilyOk(e,E){if(!e||!E||!Number.isSafeInteger(e.rank
 // Spellbook: every personal Spellcraft spell; combat=false for those that only
 // work outside combat (decision 67: Arkane Analyse, Sphärenortung, story insights).
 function spellcraftPersonalKnown(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();if(!x||!E)return[];const live=new Set(spellcraftPersonalSpells().map(([k])=>k));
- return Object.entries(x).filter(([k,e])=>live.has(k)||['analysis','tracking'].includes(e?.family)||e?.family==='insight'&&Object.hasOwn(E.insight?.fusions??{},e.effectId)).map(([k,e])=>[k,e,live.has(k)])}
+ return Object.entries(x).filter(([k,e])=>live.has(k)||['analysis','tracking'].includes(e?.family)||e?.family==='insight'&&Object.hasOwn(E.insight?.fusions??{},e.effectId)||spellcraftStoryCommandEligible(e,E)).map(([k,e])=>[k,e,live.has(k)])}
 function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.family){
  case 'elementShield':return 'Elementschild ('+(EL[E.shield.profiles[e.effectId]]?.[0]??'')+')';
  case 'boost':return 'Verstärkung '+(STL[E.strengthening.fusions[e.effectId]]??'');

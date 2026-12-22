@@ -9,7 +9,7 @@ const load=p=>require(path.join(arc,p));
 const A=load('arcana/model'),M=load('mechanica/model'),L=load('labs/core');
 for(const n of ['mechanica','electrica','optica','alchemica','thermica','materia','vitalis'])load('labs/'+n);
 const design=require('./research-index').designSnapshot(),catalogRevision=require('./catalog').revision;
-const {createStructuredResearch}=require('./arcane-structured-research');
+const {createDynamicsResearch:createStructuredResearch}=require('./mechanica-dynamics-research');
 const adapter=createStructuredResearch({sourceCommit,design,catalogRevision,models:[A,M,L]});
 const byId=id=>[A,M,L].find(m=>m.ids.includes(id));
 const binding=t=>({actorId:'hero',runId:'run',epoch:0,discoveryId:'discovery',discoveryRevision:1,catalogRevision,researchCatalogRevision:'research1',planId:'plan',assignmentId:'assignment-'+t.taskId,taskId:t.taskId,learningGoal:t.learningGoal,effectId:t.effectIds[0]??null,researchRevision:1});
@@ -24,7 +24,7 @@ test('120 structured models and three unchanged scalar reference contracts; no s
 for(const t of list)test(t.taskId+' source schema, deterministic resume and original model verification',()=>{
  const b=binding(t),m=byId(t.taskId);
  for(const seed of [0,123456789]){
-  const d=adapter.descriptor(b,seed),p=m.generate(t.taskId,seed,false),solutions=m.solve(p);
+  const d=adapter.descriptor(b,seed),p=m.generate(t.taskId,seed,false,d.modelRevision),solutions=m.solve(p);
   assert(solutions.length>0);assert.deepEqual(adapter.descriptor(b,seed),d);
   assert(Object.isFrozen(d.controls));assert.equal(d.authorizing,false);
   assert(!Object.hasOwn(d,'solution')&&!Object.hasOwn(d,'answer')&&!Object.hasOwn(d,'prompt'));
@@ -44,6 +44,14 @@ test('reject invalid seed, revision, duplicate models and unknown task',()=>{
  assert.throws(()=>adapter.descriptor({...b,catalogRevision:'wrong'},1),/BINDING/);
  assert.throws(()=>adapter.descriptor({...b,taskId:'unknown'},1),/TASK_UNAVAILABLE/);
  assert.throws(()=>createStructuredResearch({sourceCommit,design,catalogRevision,models:[A,M,M]}),/MODEL_TASK/);
+});
+
+test('MEC-009 retains exact original persisted controls and rejects a revision-only downgrade',()=>{
+ const t=list.find(t=>t.taskId==='MEC-009'),b=binding(t),seed=7,d=adapter.descriptor(b,seed),old=M.generate(t.taskId,seed,false);
+ assert.equal(d.modelRevision,M.revisionFor(t.taskId));assert.notEqual(d.modelRevision,old.revision);
+ const oldSaved={...d,modelRevision:old.revision,controls:M.fields(old).map(([key,label,values])=>({key,label,kind:'choice',values}))};
+ assert.deepEqual(adapter.check(JSON.parse(JSON.stringify(oldSaved)),b,M.solve(old)[0]),{valid:true,success:true});
+ assert.throws(()=>adapter.check({...d,modelRevision:old.revision},b,M.solve(old)[0]),/ATTEMPT_STALE/);
 });
 
 test('new assignments only: crystallization and total reflection always distinguish legal answers',()=>{

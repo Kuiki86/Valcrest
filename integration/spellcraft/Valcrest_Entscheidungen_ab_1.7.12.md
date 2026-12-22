@@ -1308,3 +1308,23 @@ Selbst festgelegt (bitte prüfen):
 - Die Figuren nutzen vorhandene Bilder: Gegnerbilder für Tiere, Geist und Knochenwächter (Bär: Bestie), sonst das Symbol des Zauberkerns; Ätherische Hand Kraftzug, Späherauge Jägermal, Klinge Segensklinge.
 
 Tests: `personal-combat.contract.cjs` (+1), `rank-v.contract.cjs` (+1).
+
+## 95 · Arcane Nexus (22.12.2026, Autor: „Ja, alle 33“, „Nexus zuerst live, dann Themen“, „Ja, beides gilt“)
+
+Vom Autor festgelegt (am 18.–21.12. im Entwurf #264, am 22.12. bestätigt):
+- Das Nexus steht in der Zauberwerkstatt des Arkanums. Einmal je Spieltag wertet es aus: 25 % Kern, 40 % Fusion, 25 % Kern-EP (+5), 10 % nichts oder eine eigene Entdeckung. Ohne passenden Zauber gibt es drei zufällige Tafeln I–III und 50 Charakter-EP.
+- Ein Zauberauftrag besteht aus 3 bis 5 Runentafeln und den vorhandenen Lehren; danach wird der Zauber gelernt, mit den bestehenden Voraussetzungen, Orten und Preisen. Jede neue Rune kostet 1 Arkanstaub, Tafeln ab III einmalig einen Zusatz. Nichts wird erstattet.
+- Klassische Elementfusionen entstehen nur noch durch einen abgeschlossenen Nexus-Auftrag, dann ohne Würfelrisiko.
+- Der Lehrmeister schickt den Helden zuerst zum Nexus. Freies Studium geht nach der Auswertung des Tages oder bei einer offenen Lehre.
+- Freigegeben sind 158 Zauber: 125 aus dem Entwurf und 33 neue. 45 Zauber ohne passende Rätselthemen würfelt das Nexus nicht aus, bis ihre Themen abgenommen sind. Unterricht, Wispel, Kauf und Entdeckung bleiben für sie offen.
+
+Beim Zusammenführen mit Main angepasst:
+- Die Kern-EP aus dem Nexus enden an der Grenze des Kerns (255, Grundfusionen 150, Entscheidung 93).
+- Die Bestandsprüfung erkennt die Familien aus Entscheidung 85–91 im laufenden Spiel. Alle 203 Profile sind angebunden.
+- Der Ort „Werkstätten der Magierakademie“, an den „Werkstatt aufsuchen“ führt, zählt als Nexus-Ort. Sonst hätte der Lehrmeister dort auf ein unerreichbares Nexus verwiesen.
+
+Behobener Fehler: Befehlsfusionen ohne Kampfeinsatz (Imperative Wächterrune, Sphärenflüstern) fehlten im Zauberbuch, obwohl sie im Abenteuer wirkten.
+
+Offen: Der Versand eigener Entdeckungen an die Entwickler ist nicht eingerichtet; sie bleiben lokal als „ausstehend“ gespeichert.
+
+Tests: `native-study.contract.mjs` (jeder freigegebene Zauber mit drei Aufgabenvarianten), `nexus-native-save.test.cjs`, `native-nexus-story-browser.cjs` (Chromium und WebKit).

@@ -25,8 +25,21 @@ async function seed(page){
 }
 async function resume(page){await page.locator('[data-a="continue"][data-n="1"]').first().click();await page.waitForFunction(()=>U.screen==='game'&&!U.busy&&!U.play);}
 const state=page=>page.evaluate(()=>({run:S.persist.run_id,rev:S.persist.revision,minutes:S.day*1440+S.min,mana:H().mana,mats:structuredClone(H().mats),heroXP:H().xp,level:H().level,cores:structuredClone(H().cores),coreXp:structuredClone(H().coreXp??{}),personal:structuredClone(S.spellcraft?.personal??{}),spells:structuredClone(S.spells),discovery:S.discovery??null,award:S.spellcraft?.workshop?.research?.awards?.['ARC-001']??null,attempts:Object.values(S.spellcraft?.workshop?.attempts??{}).filter(x=>x.taskId==='ARC-001').map(x=>({id:x.attemptId,status:x.status,seed:x.seed,help:x.helpLevel}))}));
+async function ensureNexusToday(page){
+ // The first real teacher visit must refer to the Nexus. Complete a genuine
+ // 10% draw with no optional project so the old free-study tests still prove
+ // the original actual lessons, costs, and persistence without fake awards.
+ const needs=await page.evaluate(()=>typeof spellcraftNexusHere==='function'&&spellcraftNexusHere()&&S.spellcraft?.nexus?.lastDrawDay!==S.day&&S.spellcraft?.nexus?.closedDay!==S.day&&!Object.values(S.spellcraft?.workshop?.attempts??{}).some(x=>x.status==='open'));
+ if(!needs)return;
+ await page.locator(entry).click();const nexus=page.locator('#vc-native-nexus');await nexus.waitFor();
+ await page.evaluate(()=>{const original=crypto.getRandomValues.bind(crypto);window.__restoreStudyRng=()=>{crypto.getRandomValues=original;delete window.__restoreStudyRng};crypto.getRandomValues=a=>{if(a instanceof Uint32Array&&a.length===1){a[0]=95;return a}return original(a)}});
+ try{await nexus.getByRole('button',{name:'Nexus befragen',exact:true}).click();await nexus.getByRole('button',{name:'Heute nichts',exact:true}).click();}finally{await page.evaluate(()=>window.__restoreStudyRng?.())}
+ await nexus.getByRole('button',{name:'Schließen',exact:true}).click();await page.waitForFunction(()=>!dirty&&!saving);
+ A.equal(await page.evaluate(()=>S.spellcraft.nexus.order.reason),'declined');
+}
 async function open(page){
  await page.waitForFunction(()=>!$('#modal').classList.contains('on')&&!U.busy&&!U.play&&spellcraftResearchEntryAvailable());
+ await ensureNexusToday(page);
  await page.locator(entry).click();
  const panel=page.locator('#vc-native-research-workshop');
  try{await panel.waitFor({state:'visible',timeout:30000})}catch(e){console.error('Workshop open diagnostic',await page.evaluate(()=>({gate:spellcraftResearchEntryAvailable(),paused:spellcraftReviewPaused(),formBlocked:typeof spellcraftFormBlocks==='function'&&spellcraftFormBlocks('spellcraftResearchOpen'),view:U.view,opening:spellcraftResearchOpening,modal:$('#modal').classList.contains('on'),dialog:$('#mbox').innerText.slice(0,500),toast:$('#toast').innerText,flags:S.flags,present:S.present})));throw e}
@@ -114,11 +127,27 @@ async function verifyDisciplineEntrances(page,extra=null){
   A.equal(launched.mana,before.mana);A.deepEqual(launched.mats,before.mats);
   const attempt=launched.attempts[0];
   if(attempt.trial==='arcane-structured-v1'){
-   const frame=page.frameLocator('#vc-native-research-workshop iframe');
+   let frame=page.frameLocator('#vc-native-research-workshop iframe');
    await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
-   const lab=page.frames().find(f=>f.url().includes('/integration/arcane-research/core/index.html'));
+   let lab=page.frames().find(f=>f.url().includes('/integration/arcane-research/core/index.html'));
    A.ok(lab);await lab.waitForFunction(id=>typeof p!=='undefined'&&p.taskId===id,id);
    A.equal(await lab.evaluate(()=>p.seed),attempt.seed);
+   if(id==='MEC-009'){
+    A.equal(attempt.structured.modelRevision,'mec009-dynamics-001');
+    A.equal(await frame.locator('[data-dynamics]').count(),4);A.equal(await frame.locator('[data-station]').count(),4);
+    // Initial controls are legal but wrong for every generated dataset.
+    A.equal(await lab.evaluate(()=>M.check(p,a).ok),false);
+    await frame.locator('#submit').click();
+    await frame.locator('#notice').filter({hasText:'Noch nicht richtig.'}).waitFor({timeout:30000});
+    await page.waitForFunction(()=>!saving&&!dirty);
+    const rejected=await nativeProgress(page,id);A.equal(rejected.award,null);A.equal(rejected.attempts[0].status,'open');
+    await page.reload();await resume(page);A.deepEqual(await nativeProgress(page,id),rejected);
+    const reopened=await open(page);await reopened.locator(selector).getByRole('button',{name:'Versuch fortsetzen',exact:true}).click();
+    frame=page.frameLocator('#vc-native-research-workshop iframe');await frame.locator('#mode').filter({hasText:'gebundener Versuch'}).waitFor({timeout:30000});
+    lab=page.frames().find(f=>f.url().includes('/integration/arcane-research/core/index.html'));A.ok(lab);
+    A.equal(await lab.evaluate(()=>p.seed),attempt.seed);A.equal(await lab.evaluate(()=>p.revision),attempt.structured.modelRevision);
+    A.deepEqual(await nativeProgress(page,id),rejected);
+   }
    const answer=await lab.evaluate(controls=>{const solution=M.solve(p)[0];return controls.flatMap(c=>c.kind==='sequence'?solution[c.key]:[solution[c.key]]).map(String)},attempt.structured.controls);
    A.equal(await frame.locator('#controls select').count(),answer.length,id+' original controls');
    for(let i=0;i<answer.length;i++)await frame.locator('#controls select').nth(i).selectOption(answer[i]);
@@ -404,6 +433,8 @@ async function verifyPaidLevelTwo(page){
    await ready(page,root+'index.html');await resume(page);
    await page.waitForFunction(()=>S.loc==='arkanum'&&S.scene?.ort==='Zauberwerkstatt');
    await verifyWorkshopVisit(page);
+   // The registered workshop place reached by the visit is also the Nexus's place.
+   A.equal(await page.evaluate(()=>spellcraftNexusHere()),true);await ensureNexusToday(page);
    const before=await state(page);
    A.equal(before.discovery,null);A.equal(before.award,null);A.equal(before.attempts.length,0);
    A.equal(await page.locator(entry).count(),1);

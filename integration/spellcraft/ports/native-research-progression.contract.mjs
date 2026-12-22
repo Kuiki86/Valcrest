@@ -43,9 +43,11 @@ async function launchAt(api,request,seed){
  };
  try{return await api.openResearch(request);}finally{crypto.getRandomValues=original;}
 }
+// MEC-009 has a newer model revision than the other Mechanica lessons; use the saved one.
+const boardOf=(m,a)=>m.revisionFor?m.generate(a.taskId,a.seed,false,a.structured.modelRevision):m.generate(a.taskId,a.seed,false);
 function solution(a){
  if(a.trial==='arcane-structured-v1'){
-  const m=modelFor(a.taskId),p=m.generate(a.taskId,a.seed,false);
+  const m=modelFor(a.taskId),p=boardOf(m,a);
   const good=m.solve(p)[0];A.ok(good,a.taskId+' solvable');
   return good;
  }
@@ -55,7 +57,7 @@ function solution(a){
  A.ok(good,a.taskId+' reference solution');return good;
 }
 function wrongAnswer(a,good){
- const m=modelFor(a.taskId),p=m.generate(a.taskId,a.seed,false);
+ const m=modelFor(a.taskId),p=boardOf(m,a);
  const wrong=x=>{const r=m.check(p,x);return r.valid!==false&&!r.ok;};
  // Exhaust the finite laboratory model, not just one changed setting.
  if(m.candidates)return m.candidates(p).find(wrong);

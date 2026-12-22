@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "status": "DESIGN_RULE_CONFIRMED_REVIEW_ONLY_IMPLEMENTATION",
+  "confirmedOn": "2026-12-18",
+  "fromUser": "Bestätigung des flexiblen Rätselsystems und der kontrollierten Wissenskatalog-Erweiterung",
+  "scope": {
+    "profileKinds": [
+      "core",
+      "classic",
+      "fusion"
+    ],
+    "assignmentMin": 3,
+    "assignmentMax": 5,
+    "sourceRegisterBlob": "32707c301cca0cd4fc1d4264935597520ca2a72c",
+    "catalogBlob": "30cd45b65aefac666d1892ac0a827aa6f84880d7",
+    "liveIntegration": false
+  },
+  "rules": {
+    "selectBy": "native_effect_and_learning_goal",
+    "keepExistingSuccessfulEvidence": true,
+    "preserveTaskCount": true,
+    "preserveTaskTier": true,
+    "preserveExistingUnlockRequirements": true,
+    "distinctTypesByDefault": true,
+    "noAutomaticRelationCreation": true,
+    "noNewBaseCoreWithoutApproval": true,
+    "coreAspectCatalogueStatus": "64 proposed aspects; no blanket canon approval",
+    "preferExistingAspects": true,
+    "noRuntimeFromReview": true
+  },
+  "types": [
+    {
+      "type": "Wissenspfad",
+      "goal": "Verknüpfte Begriffe und Lernschritte",
+      "guardrail": "Kein Ursache-Wirkungs-Anspruch ohne kausale Relation."
+    },
+    {
+      "type": "Wissensnetz",
+      "goal": "Verzweigte, nachweisbare Wechselbeziehungen",
+      "guardrail": "Kein Netz aus bloßer Namensähnlichkeit."
+    },
+    {
+      "type": "Aspektvervollständigung",
+      "goal": "Fehlende Aspekte in einem nachvollziehbaren Zusammenhang",
+      "guardrail": "Keine implizite neue Relation."
+    },
+    {
+      "type": "Stabilisierung",
+      "goal": "Nachweisbarer stabilisierender oder begrenzender Mechanismus",
+      "guardrail": "Nicht jede Resistenz, Heilung oder Dauer ist ein Stabilitätsmodell."
+    },
+    {
+      "type": "Aspektbudget",
+      "goal": "Begrenzte Ressource, effiziente Konstruktion",
+      "guardrail": "Nexus-Plättchenbudget nicht mit nativen Manakosten verwechseln."
+    },
+    {
+      "type": "Fehlerdiagnose",
+      "goal": "Diagnostizierbarer Fehler, der mit bekannten Beziehungen korrigiert wird",
+      "guardrail": "Keine fiktive Zauberstörung ohne Wirkgrundlage."
+    },
+    {
+      "type": "Kausalkette",
+      "goal": "Zwei oder mehr zusammenhängende ausdrücklich kausale Relationen",
+      "guardrail": "Bedingungen und Richtung der Ursache-Wirkung erhalten."
+    },
+    {
+      "type": "Kreislauf",
+      "goal": "Geschlossener gerichteter Zusammenhang mit wirklichem zyklischem Lernziel",
+      "guardrail": "Kein Kreislauf allein wegen Wiederholung oder Dauer."
+    },
+    {
+      "type": "Runenkonstruktion",
+      "goal": "Gemeinsame Wirkung mehrerer belegter Eingänge; Konstruktion",
+      "guardrail": "Vorhandene Geometrie bedeutet nicht, dass die Zauberwirkung eine Rune ist."
+    },
+    {
+      "type": "Meisterkonstruktion",
+      "goal": "Komplexe Konstruktion mit Zielkonflikten, alternativen Routen und Ressourcenbegrenzung",
+      "guardrail": "Keine triviale Zuordnung auf hoher Tierzahl."
+    }
+  ],
+  "reviewPipeline": [
+    {
+      "stage": "INVENTAR",
+      "action": "Kanonische Effekt-ID, native Art, Element, Voraussetzungen und Lehren abgleichen."
+    },
+    {
+      "stage": "FACHPRUEFUNG",
+      "action": "Lernziel und Reichweite/Analogie explizit dokumentieren. Ungeeigneten Typ durch fachlich passenden Typ gleicher Stufe ersetzen; keine neue Fähigkeit ableiten."
+    },
+    {
+      "stage": "TECHNIKPRUEFUNG",
+      "action": "Vorhandenen Review-Dispatcher und Solver verwenden; Seed 0/7/23, gültige falsche Alternative; Mindestplatzierungen, Zielfelder, Pflichtfelder, Optimierung und Wegwahl mindestens erhalten. Budgetspielraum, Optionszahlen und Lösungsstruktur protokollieren."
+    },
+    {
+      "stage": "ABNAHME",
+      "action": "Fachlichkeit und vergleichbare tatsächliche Schwierigkeit prüfen; neue Lehrenzuordnung, Aspekte oder Relationsänderungen getrennt vorlegen. Ein struktureller Kandidat ist keine Freigabe."
+    },
+    {
+      "stage": "VERSIONIERUNG",
+      "action": "Nur explizit abgenommene Profile in versioniertes autoritatives Register aufnehmen; Laufzeit-Anschluss gesondert testen."
+    }
+  ],
+  "discovery": {
+    "dailyDistribution": {
+      "unknownCore": 25,
+      "unknownFusion": 40,
+      "knownCoreXp": 25,
+      "voluntaryDiscovery": 10
+    },
+    "voluntary": true,
+    "declineReward": false,
+    "noPoolFallbackCharacterXp": 50,
+    "localNextUse": "following_in_game_day_after_local_completion_or_abort",
+    "externalReviewIndependent": true,
+    "submission": "existing Discovery issue gateway after quality checks",
+    "next": "manual developer acceptance then implementation PR",
+    "autoMerge": false,
+    "proposalKinds": [
+      "new_application_known_core",
+      "fusion_of_existing_cores",
+      "new_aspect_or_relation"
+    ],
+    "newAspectOrRelation": "proposal only; requires explicit user approval",
+    "noPlayerRuntimeCatalogueMutation": true,
+    "currentTransportSupport": {
+      "proposalBlob": "47a29d9906d166cb7ee79268139124d527001cbf",
+      "gatewayBlob": "9c12bc784b9c0d1ce07a13c4edda5f01f0d4922d",
+      "existingCategories": [
+        "implementation-proposal",
+        "innovation-proposal"
+      ],
+      "knowledgeProposal": "NOT_SUPPORTED_BY_CURRENT_SCHEMA",
+      "requiredNextStep": "Erweiterten, versionierten und separat geprüften Wissensvorschlag innerhalb des bestehenden Issue-only-Discovery-Workflows entwerfen; keine fingierte fehlende Engine, Bewertung oder Spielbarkeit. Neue Kategorie/Schema und Qualitätsnachweise noch zur Abnahme."
+    }
+  }
+}

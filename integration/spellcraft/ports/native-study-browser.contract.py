@@ -46,6 +46,15 @@ try:
         assert page.evaluate("()=>S.discovery===undefined"),'save must not contain Discovery'
         page.evaluate("()=>{U.view='spells';render();}")
         page.locator('[data-a="spellcraftResearchOpen"]').click()
+        if page.evaluate("()=>typeof spellcraftNexusHere==='function'"):
+            nexus=page.locator('#vc-native-nexus');expect(nexus).to_be_visible()
+            page.evaluate("()=>{const original=crypto.getRandomValues.bind(crypto);window.__restoreStudyRng=()=>{crypto.getRandomValues=original;delete window.__restoreStudyRng};crypto.getRandomValues=a=>{if(a instanceof Uint32Array&&a.length===1){a[0]=95;return a}return original(a)}}")
+            try:
+                nexus.get_by_role('button',name='Nexus befragen',exact=True).click()
+                nexus.get_by_role('button',name='Heute nichts',exact=True).click()
+            finally: page.evaluate("()=>window.__restoreStudyRng?.()")
+            nexus.get_by_role('button',name='Schließen',exact=True).click()
+            page.locator('[data-a="spellcraftResearchOpen"]').click()
         cards=page.locator('#vc-native-research-workshop section.card')
         card=cards.filter(has=page.get_by_role('heading',name=fixture['name'],exact=True))
         expect(card).to_have_count(1);expect(card).to_contain_text('Freies Studium')

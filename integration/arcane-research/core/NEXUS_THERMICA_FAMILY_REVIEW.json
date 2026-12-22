@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "OWNER_APPROVED_DRAFT_ONLY_CURRENT_CI_REQUIRED",
+  "newAspects": [],
+  "newRelations": [],
+  "profiles": [
+    {
+      "id": "feuerball",
+      "kind": "core",
+      "lessonIds": [
+        "THE-008",
+        "MEC-008",
+        "THE-001"
+      ],
+      "taskCount": 4,
+      "tiers": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "nativeRoute": "legacy plain core, existing study prerequisites",
+      "scope": "thermal energy transfer, temperature and phase change; native projectile lesson is separate; no new explosion or burning effect"
+    },
+    {
+      "id": "dampfstoss",
+      "kind": "classic",
+      "lessonIds": [
+        "ARC-012",
+        "THE-009",
+        "THE-010",
+        "THE-002"
+      ],
+      "taskCount": 4,
+      "tiers": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "nativeRoute": "existing FUSION elements, academy, character level, core levels, original cost; guaranteed completion after research",
+      "scope": "vaporization, condensation, thermal branches with conditional temperature or state change; no new pressure or blindness effect"
+    }
+  ],
+  "seeds": [
+    0,
+    7,
+    23
+  ],
+  "placementScenarioCount": 24,
+  "approval": "EXPLICIT_OWNER_APPROVAL_DRAFT_ONLY_2026-12-20",
+  "releaseGate": "NO_RUNTIME_ACTIVATION_BEFORE_NATIVE_GRANT_QUALIFICATION",
+  "classicRoute": "Existing FUSION, canFuse, mgAcademy, fusChance.ok, FUSPRICE and material list; guaranteed after successful research; native corruption writer reused. Owner explicitly requires a matching Nexus development order for all classical fusions; no random shortcut.",
+  "nativeEvidence": {
+    "commit": "ee1b4c2fee4466215f8c188f0fdb5fe27562c821",
+    "workflowRun": 50554166870,
+    "job": 155989712870,
+    "workflowConclusion": "success",
+    "seeds": [
+      0,
+      7,
+      23
+    ]
+  }
+}

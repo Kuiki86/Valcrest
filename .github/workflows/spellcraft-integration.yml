@@ -3,14 +3,19 @@ on:
   pull_request:
     paths:
       - 'integration/spellcraft/**'
+      - 'integration/arcane-research/**'
+      - 'integration/discovery/**'
+      - 'data/app/**'
+      - 'tests/helpers/**'
       - '.github/workflows/spellcraft-integration.yml'
+      - '.github/workflows/native-research-story.yml'
 permissions:
   contents: read
 env:
   ARCANE_RESEARCH_SHA: 8187d369fb033b9bbe06f6e5c77f4600357364e5
   DISCOVERY_SHA: 940fb166cd50fb3a654a6d0f292bb4139f94ec5f
   # Exact current main reviewed for decision 53; keep integration runs reproducible.
-  MAIN_SHA: 275fe89f77ec990b6d2d5e6e36badb284b15a282
+  MAIN_SHA: 6e600df0da70fbab271447c382e4fa40f7d6420c
   SPELLCRAFT_SHA: ${{ github.event.pull_request.head.sha }}
 jobs:
   isolated:
@@ -140,7 +145,7 @@ jobs:
           if-no-files-found: error
   arcane-content:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -163,4 +168,55 @@ jobs:
           done
           printf 'Main=%s\nSpellcraft=%s\nDiscovery=%s\nArcaneResearch=%s\n' "$MAIN_SHA" "$SPELLCRAFT_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA"
       - name: Canonical lesson projection and original reference solver parity
-        run: node --test integration/spellcraft/ports/arcane-source-pin.contract.cjs integration/spellcraft/ports/arcane-lesson-projection.contract.cjs integration/spellcraft/ports/arcane-structured-research.contract.cjs integration/spellcraft/ports/structured-native.contract.cjs integration/spellcraft/ports/local-rituals.contract.cjs integration/spellcraft/ports/local-grant.contract.cjs integration/spellcraft/ports/research-rules.contract.cjs integration/spellcraft/ports/research-reservations.contract.cjs integration/spellcraft/ports/arcane-practical-review.contract.cjs integration/spellcraft/ports/practical-optics.contract.cjs integration/spellcraft/ports/practical-optics-chamber.contract.cjs integration/spellcraft/ports/practical-arcana.contract.cjs integration/spellcraft/ports/practical-hextech.contract.cjs integration/spellcraft/ports/practical-material-review.contract.cjs integration/spellcraft/ports/practical-reconstruction.contract.cjs integration/spellcraft/ports/master-rune-review.contract.cjs integration/spellcraft/ports/practical-teaching.contract.cjs integration/spellcraft/ports/practical-master-connection.contract.cjs integration/spellcraft/ports/practical-arcana-applications.contract.cjs integration/spellcraft/ports/practical-applications-final.contract.cjs integration/spellcraft/ports/structured-virtual.contract.cjs integration/spellcraft/ports/native-research-workshop.contract.mjs integration/spellcraft/ports/native-study.contract.mjs integration/spellcraft/ports/native-discovery-host.contract.mjs integration/spellcraft/ports/native-rediscovery.contract.mjs
+        run: node --test integration/spellcraft/ports/arcane-source-pin.contract.cjs integration/spellcraft/ports/arcane-lesson-projection.contract.cjs integration/spellcraft/ports/arcane-structured-research.contract.cjs integration/spellcraft/ports/structured-native.contract.cjs integration/spellcraft/ports/local-rituals.contract.cjs integration/spellcraft/ports/local-grant.contract.cjs integration/spellcraft/ports/research-rules.contract.cjs integration/spellcraft/ports/research-reservations.contract.cjs integration/spellcraft/ports/arcane-practical-review.contract.cjs integration/spellcraft/ports/practical-optics.contract.cjs integration/spellcraft/ports/practical-optics-chamber.contract.cjs integration/spellcraft/ports/practical-arcana.contract.cjs integration/spellcraft/ports/practical-hextech.contract.cjs integration/spellcraft/ports/practical-material-review.contract.cjs integration/spellcraft/ports/practical-reconstruction.contract.cjs integration/spellcraft/ports/master-rune-review.contract.cjs integration/spellcraft/ports/practical-teaching.contract.cjs integration/spellcraft/ports/practical-master-connection.contract.cjs integration/spellcraft/ports/practical-arcana-applications.contract.cjs integration/spellcraft/ports/practical-applications-final.contract.cjs integration/spellcraft/ports/structured-virtual.contract.cjs integration/spellcraft/ports/native-research-workshop.contract.mjs integration/spellcraft/ports/native-discovery-host.contract.mjs integration/spellcraft/ports/native-rediscovery.contract.mjs
+  arcane-nexus-native:
+    name: Native Nexus seed ${{ matrix.seed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [0, 7, 23]
+    env:
+      NEXUS_NATIVE_SEED: ${{ matrix.seed }}
+      NEXUS_TEST_COMMIT: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble pinned three-module checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SPELLCRAFT_SHA"
+          git config user.name "Valcrest integration CI"
+          git config user.email "ci@example.invalid"
+          for sha in "$MAIN_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA"; do
+            git cat-file -e "$sha^{commit}"
+            git merge --no-ff --no-edit "$sha"
+          done
+          printf 'Main=%s\nSpellcraft=%s\nDiscovery=%s\nArcaneResearch=%s\n' "$MAIN_SHA" "$SPELLCRAFT_SHA" "$DISCOVERY_SHA" "$ARCANE_RESEARCH_SHA"
+      - name: Native research and Nexus seed contracts
+        env:
+          NEXUS_NATIVE_REPORT: ${{ runner.temp }}/nexus-native-${{ matrix.seed }}.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$NEXUS_NATIVE_SEED" = "0" ]; then
+            node --test --test-reporter=dot integration/spellcraft/ports/native-study.contract.mjs
+          else
+            node --test --test-reporter=dot --test-name-pattern='^Nexus .* seed (7|23): native learning, materials, resume, single reward$|^Tier IV/V native partial seed (7|23): paid networks and missing lesson gate$' integration/spellcraft/ports/native-study.contract.mjs
+          fi
+          node -e "const r=require(process.env.NEXUS_NATIVE_REPORT),a=require('node:assert/strict');a.equal(r.commit,process.env.NEXUS_TEST_COMMIT);a.equal(r.results.length,r.expectedProfiles);a.ok(r.expectedProfiles>0);a.ok(r.results.every(x=>x.seed===Number(process.env.NEXUS_NATIVE_SEED)&&x.status==='PASS'));console.log('Native profiles: '+r.results.length+'/'+r.expectedProfiles+' (seed '+process.env.NEXUS_NATIVE_SEED+')')"
+      - name: Exact seed report
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-native-seed-${{ matrix.seed }}
+          path: ${{ runner.temp }}/nexus-native-${{ matrix.seed }}.json
+          if-no-files-found: error

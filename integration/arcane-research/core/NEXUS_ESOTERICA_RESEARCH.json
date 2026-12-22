@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "status": "HISTORICAL_INSPIRATION_AND_FICTIONAL_CURRICULUM",
+  "sources": [
+    {
+      "id": "antique-binding",
+      "institution": "National Archaeological Museum, Athens",
+      "url": "https://www.namuseum.gr/en/monthly_artefact/i-bind-down-bury-deeply-and-make-disappear-from-humanity/",
+      "finding": "Antike Fluchtafeln und symbolische Bindungsdarstellungen belegen historische Vorstellungen einer an eine Person gerichteten magischen Bindung; sie belegen keine übernatürliche Wirksamkeit.",
+      "use": "Inspiration für die Bildsprache des Fluchsiegels und die Unterscheidung zwischen Zeichen und Wirkung."
+    },
+    {
+      "id": "sympathetic-magic",
+      "institution": "Cambridge University Press, Defining Magic (2013)",
+      "url": "https://www.cambridge.org/core/books/abs/defining-magic/james-george-frazer/58BE5C8AF67D38F60411A86CB3BFC55D",
+      "finding": "Frazer unterschied historisch Vorstellungen von Ähnlichkeit und fortdauernder Verbindung nach Kontakt. Das ist eine religionsgeschichtliche Deutung magischen Denkens, keine naturwissenschaftliche Gesetzmäßigkeit.",
+      "use": "Inspiration für die Valcrest-Lehrfrage, warum eine symbolische Entsprechung allein noch keine tatsächliche Wirkung auslöst."
+    },
+    {
+      "id": "amulets",
+      "institution": "Oxford Classical Dictionary",
+      "url": "https://academic.oup.com/edited-volume/61673/chapter-abstract/548061629",
+      "finding": "Historische Amulette und Zeichen dienten nach den Vorstellungen ihrer Träger unter anderem der Abwehr von Unheil.",
+      "use": "Vorbereitung der späteren Schutz- und Bannlehre; noch keine neuen Aspekte, Schildregeln oder Schutzwirkungen."
+    },
+    {
+      "id": "western-esotericism",
+      "institution": "Universiteit van Amsterdam, History of Hermetic Philosophy and Related Currents",
+      "url": "https://www.uva.nl/en/discipline/religious-studies/western-esotericism",
+      "finding": "Westliche Esoterik umfasst historisch unterschiedliche Strömungen, darunter Hermetik, astrologische, alchemistische und magische Traditionen; keine einheitliche experimentell bestätigte Magietheorie.",
+      "use": "Eigenständige fiktive Arcana-Lehre für Valcrests fantastische Wirkprinzipien, getrennt von idealisierten Physik-, Chemie- und Biologiemodellen."
+    },
+    {
+      "id": "vodou-context",
+      "institution": "Canadian Museum of History, Haitian Vodou",
+      "url": "https://www.historymuseum.ca/vodou/",
+      "finding": "Haitianisches Vodou ist eine reale vielfältige religiöse Tradition. Das Museum widerspricht ausdrücklich dem populären Klischee schädigender Nadelpuppen.",
+      "use": "Der bestehende Spielschulname Voodoo bleibt als Registry-Wert unverändert; die fiktiven Valcrest-Flüche werden nicht als Beschreibung realer Vodou-Praxis dargestellt."
+    },
+    {
+      "id": "psychical-research",
+      "institution": "Cambridge University Library, Society for Psychical Research archive",
+      "url": "https://libguides.cam.ac.uk/manuscripts/spr",
+      "finding": "Die 1882 gegründete Society for Psychical Research untersuchte unter anderem vermeintliche Erscheinungen und Mediumismus; frühe Arbeit schloss die Entlarvung und Reproduktion vorgetäuschter Effekte ein. Berichte und Nachweise sind grundsätzlich zu unterscheiden.",
+      "use": "Inspiration für die Valcrest-Lehre, beobachtete Wirkung von einer bloßen Behauptung über ihren Ursprung zu unterscheiden."
+    },
+    {
+      "id": "animal-spirit-imagery",
+      "institution": "Metropolitan Museum of Art, Ocarina (Tairona People)",
+      "url": "https://www.metmuseum.org/art/collection/search/503250",
+      "finding": "Das Museum deutet die Tier- und Flügelbildsprache einer historischen Tairona-Okarina als mögliche symbolische Darstellung einer spirituellen Reise. Das ist eine kulturell spezifische Interpretation, kein Nachweis einer realen Projektion.",
+      "use": "Inspiration für eine eigenständige fiktive Tiergeist-Symbolik, ohne reale religiöse Praktiken oder eine neue mechanische Tiergeist-Beschwörung zu behaupten."
+    }
+  ],
+  "families": {
+    "curse": {
+      "lessonIds": ["ARC-003", "VIT-010", "VIT-012"],
+      "sourceIds": ["antique-binding", "sympathetic-magic", "western-esotericism", "vodou-context"],
+      "inWorld": "In der Sphärenlehre des Arkanums gilt: Ein Zeichen kann einen Bezug symbolisieren, doch erst eine tatsächlich ausgelöste Fluchwirkung zeichnet ein lebendes Ziel. Untersuche das Fluchsiegel, die Wirkpotenz und den bedingten Rückfluss. Ein bloßes Siegel ist weder Schaden noch Heilung.",
+      "boundary": "Fiktives Valcrest-Modell: Fluchstatus nur bei registrierter Fluchwirkung und lebendem Ziel; Blut-Rückfluss nur beim Bluttreffer auf ein bereits verfluchtes Ziel. Keine Fernwirkung durch Ähnlichkeit, keine reale Ritualanleitung, keine neue Schadens-, Zustands- oder Heilregel."
+    },
+    "nativeDamage": {
+      "sourceIds": ["psychical-research", "animal-spirit-imagery", "western-esotericism"],
+      "inWorld": "Die Arkanisten prüfen eine überlieferte Wirkungsbeschreibung anhand der tatsächlichen Elementprägung, des Widerstandssiegels und der verbliebenen Wirkung. Eine Zustandsspur ist eine mögliche Folge nach nativer Zustandsprüfung, kein Beweis für die behauptete Herkunft der Magie.",
+      "boundary": "Fiktiver Wirkungsnachweis aus dem bestehenden Kampfcode. Elementarschaden ist keine nachgewiesene Seelenentnahme, kein eigenständiger Schwarm und keine Bewusstseinsprojektion. Keine klinische Aussage über mentale Zustände und keine neuen Kampfregeln."
+    },
+    "weaponBinding": {
+      "sourceIds": ["sympathetic-magic", "antique-binding"],
+      "inWorld": "Eine vorübergehend gebundene Waffe kann in Valcrest eine Wirkung tragen. Unterscheide Waffenbindung, Bindungsrest, Wirkpotenz und Elementprägung; das Zeichen allein gewährleistet keinen Treffer.",
+      "boundary": "Original 04-kampf.js: ein qualifizierter Waffentreffer verbraucht eine Bindung und erhält den registrierten Zusatzwürfel. Nur bei physischer Waffe und ohne explizites Vorrangelement übernimmt der Treffer die Prägung. Keine dauerhafte Verzauberung und keine neue Schadenswirkung."
+    },
+    "shield": {
+      "sourceIds": ["amulets", "western-esotericism"],
+      "inWorld": "Die alte Bannlehre deutet den Schutzkreis als begrenzten Abfangraum. Unterscheide eintreffende Last, verfügbare Schildreserve, Abfangwirkung und Restlast; die Elementkopplung bestimmt nur das im vorhandenen Schildprofil festgelegte Verhältnis.",
+      "boundary": "Original shield_engine.js und hurtHero: normale Reserve und Elementschild bleiben getrennt. Bestehende Widerstände, Rangfaktoren, Lieferarten und weitere Absorptionsschichten werden nicht geändert. Ein Schutzzeichen allein bietet keinen tatsächlichen Schutz."
+    },
+    "blood": {
+      "lessonIds": ["ARC-003", "VIT-006", "VIT-009"],
+      "sourceIds": ["antique-binding", "sympathetic-magic", "western-esotericism"],
+      "inWorld": "Ein Fluchsiegel schafft in Valcrests Lehre die Voraussetzung eines Rückflusses, aber es ist nicht selbst dessen Quelle. Unterscheide die Wirkpotenz des bestätigten Treffers vom Fluchsiegel und vom Rückfluss. Nur die vorgesehene Blutwirkung am bereits gezeichneten Ziel erfüllt die gemeinsame Bedingung.",
+      "boundary": "Original hitEnemy: Heilberechnung aus dem Schadenswert vor Resistenz und Schild samt vorhandenen Kombomodifikatoren, nicht aus tatsächlichem LP-Verlust. Kein Blutpakt als biologischer Stofftransport, keine reale Opferhandlung, keine geänderte Heilung."
+    }
+  }
+}
