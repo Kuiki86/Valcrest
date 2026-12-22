@@ -63,7 +63,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/discovery-venv"
           source "$RUNNER_TEMP/discovery-venv/bin/activate"
           pip install playwright==1.58.0
-          for n in 1 2 3; do timeout -k 10 240 python -m playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sleep 5; done
+          for n in 1 2 3; do timeout -k 10 300 python -m playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
           echo "$RUNNER_TEMP/discovery-venv/bin" >> "$GITHUB_PATH"
           chrome=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
           test -x "$chrome"
@@ -92,7 +92,7 @@ jobs:
         run: |
           set -euo pipefail
           npm install --no-save --package-lock=false playwright@1.58.2
-          for n in 1 2 3; do timeout -k 10 240 npx playwright install --with-deps chromium && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sleep 5; done
+          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/valcrest-discovery-http.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
