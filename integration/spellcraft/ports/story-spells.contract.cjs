@@ -202,3 +202,6 @@ test('decision 91: material repair in the adventure: armour and seals by the gam
  s.spellcraft.seals={x:{id:'x',rank:1,target:{kind:'story',district:s.loc,name:'Truhe'},grants:[]}};A.equal(g.spellcraftStoryCast('N','','seal:x').kind,'repair');A.equal(s.spellcraft.seals.x.rank,2);A.equal(g.spellcraftStoryCast('N','','seal:x'),null);
  A.ok(g.spellcraftStoryCast('W','','scene').text.includes('nur Metall'));A.ok(g.spellcraftStoryCast('P').text.includes('Bauteil'));
 });
+test('decision 92: spells without combat use gain mastery in the adventure, narrative casts of combat spells do not',()=>{
+ const {g,h}=setup({K:fusionEntry('pair:ERK-02:ERK-03','locate'),W:fusionEntry('pair:arkanschild:runenwall','fieldFusion')});g.spellcraftStoryCast('K');A.equal(h.coreXp['pair:ERK-02:ERK-03'],1);g.spellcraftStoryCast('W');A.equal(h.coreXp['pair:arkanschild:runenwall'],undefined);h.mana=0;g.spellcraftStoryCast('K');A.equal(h.coreXp['pair:ERK-02:ERK-03'],1);
+});

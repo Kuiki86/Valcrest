@@ -1242,3 +1242,24 @@ Selbst festgelegt (bitte prüfen):
 Stand der Familien: Jede Fusion und Form des Katalogs hat jetzt eine Bindung im Spiel. Ohne eigene Bindung bleiben nur die Einträge, die das Spiel schon anders führt: Schleier (Trugzwilling), Totenhebung (Knochenwächter, 88) und die zehn klassischen Fusionen.
 
 Umsetzung: neues Modul `data/app/04f-spellcraft-auren.js`. Tests: `personal-combat.contract.cjs` (+3), `story-spells.contract.cjs` (+3), `tests/spellbook-ui.cjs`; Klicktest in Chromium.
+
+## 92 · Discovery für alle Familien (22.12.2026, Autor: „Gelöste Lektion wiederholen“, „Kleine Belohnung“, „Durch Benutzung wie Kerne“)
+
+Vom Autor festgelegt:
+- Hat ein Lehrmeister keine passende neue Lektion mehr, stellt er eine gelöste mit neuen Werten noch einmal. Material kostet wie sonst, Forschungs-EP gibt es je Lektion weiterhin nur einmal.
+- Zwei Kerne ohne gemeinsame Fusion: klare Meldung („Diese Verbindung trägt nicht“) und eine kleine Belohnung; die Entdeckung bleibt als Notiz und kann überarbeitet werden.
+- Entdeckte Fusionen und Formen steigen durch Benutzung wie Kerne: Rang II, III und IV ab 30, 75 und 150 Einsätzen.
+
+Behobene Fehler:
+- Die Auswahl der Kernpaare war bei 128 Einträgen abgeschnitten. Ab 12 bekannten Kernen fehlten Paare, bei allen 59 Kernen fast alle. Jetzt gibt es jedes Paar; der Spieler wählt nacheinander „Erster Kern“ und „Zweiter Kern“.
+- Erosionsfeld und Rekonstruktionsfeld konnten nicht entdeckt werden, weil sie nur einen Kern haben.
+- Die Schule Chronomantie wurde angeboten, obwohl ihre Lehrmeisterin keine Lektionen hat; die Forschung blieb dort stecken.
+- Die Kampfliste zeigte Fusionskosten immer für den Grundrang.
+
+Selbst festgelegt (bitte prüfen):
+- Erosionsfeld und Rekonstruktionsfeld entstehen aus einer Entdeckung der Art „Variante“ von Desintegration oder Rekonstruktion.
+- Die Belohnung ist 3 Arkanstaub, je Kernpaar einmal.
+- Zauber ohne Kampfeinsatz (Rituale, Ortung, Fluchanalyse, erzählte Wanderungen, Lichtlenkung, Präzision, erzählte Erkenntnisse) sammeln ihre Einsätze im Abenteuer. Erzählerische Einsätze von Kampfzaubern zählen nicht.
+- Gestaltfusionen steigen höchstens bis einen Rang unter die Gestaltwandlung, weil die Engine das verlangt.
+
+Tests: `native-rediscovery.contract.mjs` (+5, davon einer für alle Fusionen und Formen), `personal-combat.contract.cjs` (+1), `story-spells.contract.cjs` (+1).

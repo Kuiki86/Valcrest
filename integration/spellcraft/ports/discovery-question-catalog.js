@@ -9,6 +9,8 @@ const copy=x=>structuredClone(x);
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9:_.-]{0,127}$/.test(x);
 const fail=code=>{throw Error(code);};
 const MAX_ROWS=8,MAX_CHOICES=128,MAX_LABEL=180;
+// Every ordered pair of known cores (decision 92): a cut list hid the cores at its end.
+const MAX_PAIRS=4096;
 // Countermeasures: operations of existing spells whose engine effect is to
 // suppress, block, dispel or resist another effect.
 const COUNTER_OPERATIONS=Object.freeze(['dispel','counter','nullzone','ward','seal','banWard','breakCurse','sealBreak',
@@ -72,8 +74,8 @@ function deriveQuestionRows({state,registry,spellCatalog,knownEffectIds,visibleS
   // Ordered cost roles stay ordered; all known cores (fusions cross schools,
   // decision 60), never unknown ones.
   const cores=all.filter(r=>r.kind==='core'),choices=[];
-  for(const a of cores)for(const b of cores)if(a!==b)choices.push({id:'cores:'+a.id+'.'+b.id,label:quote(a.name)+' + '+quote(b.name),value:[a.id,b.id]});
-  if(choices.length)rows.push({field:'coreRoles',choices:cap(choices)});
+  for(const a of cores)for(const b of cores)if(a!==b)choices.push({id:'cores:'+a.id+'.'+b.id,label:quote(a.name)+' + '+quote(b.name),parts:[a.name,b.name],value:[a.id,b.id]});
+  if(choices.length)rows.push({field:'coreRoles',choices:choices.slice(0,MAX_PAIRS)});
  }
  if(open.has('trigger')){
   const choices=grouped(scope,r=>[r.profile.trigger]).filter(([k])=>id(k)).map(([k,rs])=>({id:'trigger:'+k,label:label(TRIGGER_LABEL[k]??k,rs),value:k}));
@@ -109,4 +111,4 @@ function deriveQuestionOptions(input){
  return {verified:true,ownerId:state.ownerId,discoveryId:state.id,discoveryRevision:state.revision,catalogRevision:state.catalogRevision,
   saveRevision,epoch,rows:deriveQuestionRows(input)};
 }
-module.exports={deriveQuestionOptions,deriveQuestionRows,COUNTER_OPERATIONS,MAX_CHOICES};
+module.exports={deriveQuestionOptions,deriveQuestionRows,COUNTER_OPERATIONS,MAX_CHOICES,MAX_PAIRS};

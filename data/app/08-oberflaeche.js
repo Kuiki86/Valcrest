@@ -362,7 +362,7 @@ async function sbArtUpload(input){
 }
 function sbPersonalCard(key,e,combat){
  const rank=spellcraftPersonalRank(e),artKey='native:'+key;
- const mastery=SPELLCRAFT_CORE_FAMILIES.includes(e.family)?sbMastery(e.effectId,rank,true):`<div class="sb-mastery"><b>Fusionsmeisterschaft · Rang ${SB_ROMAN[rank]}</b><div class="small mute">Rang aus der bestehenden Fusionsfreischaltung</div></div>`;
+ const mastery=sbMastery(e.effectId,rank,true);
  return `<div class="card spc sb-card"><div class="sb-title">${sbArtImg(artKey,e.effectId)}<div><h3>${esc(e.name)}</h3><div class="small mute">${combat?'Im Kampf · ':''}${spellcraftPersonalCost({...e,rank})} Mana${!combat?' · Außerhalb des Kampfes':''}${e.experimental?' · experimentell (widerrufbar)':''}</div></div></div>${mastery}${sbBonuses(sbNativeEffects(e))}<button class="sm ghost" data-a="sbArtOpen" data-k="${esc(artKey)}" ${S.combat?'disabled':''}>Bild ändern</button></div>`;
 }
 

@@ -512,8 +512,10 @@ function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.fa
 // store read by coreXP/coreLv/coreRank); the rank is the native mastery
 // 0-IV, at least I (native-mastery-min-1). Rank V stays out for now.
 const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation','analysis','sensor','tracking','command','double','scene','nullzone','infection','construct','summon','impulse','ward','structure','acoustic','seal','spatial','corpse','speech'];
-function spellcraftPersonalRank(e){return SPELLCRAFT_CORE_FAMILIES.includes(e?.family)?Math.max(1,e.rank,coreRank(e.effectId)):e.rank}
-function spellcraftCoreUse(e){if(!SPELLCRAFT_CORE_FAMILIES.includes(e?.family))return;const h=H(),a=coreRank(e.effectId);h.coreXp??={};h.coreXp[e.effectId]=(h.coreXp[e.effectId]||0)+1;const b=coreRank(e.effectId);
+// Decision 92 (author 22.12.: „Durch Benutzung wie Kerne“): discovered fusions and forms rise
+// the same way. A shape fusion needs its core one rank higher (engine), so use never lifts it past that.
+function spellcraftPersonalRank(e){let used=coreRank(e?.effectId);if(e?.family==='transformationFusion')used=Math.min(used,coreRank(spellcraftCombatEngines()?.transformation?.core)-1);return Math.max(1,e.rank,Math.min(4,used))}
+function spellcraftCoreUse(e){if(!e?.effectId)return;const h=H(),a=coreRank(e.effectId);h.coreXp??={};h.coreXp[e.effectId]=(h.coreXp[e.effectId]||0)+1;const b=coreRank(e.effectId);
  if(b>a){const t=`${e.name}: Meisterschaft „${SPM[b][1]}“ (Rang ${['I','I','II','III','IV'][b]})`;if(S.combat)clog('✦ '+t);toast(t)}}
 function spellcraftPersonalCast(discoveryId,choice){const row=spellcraftPersonalSpells().find(([k])=>k===discoveryId);if(!C()||!row)return false;
  if(!['structure','structureFusion','corrosion','seal','sealFusion','spatial','spatialFusion','corpse','corpseFusion','fieldFusion','single','ritual','speech','aura','locate','curseSight'].includes(row[1].family)&&!(row[1].family==='double'&&choice==='veil'))spellcraftVeilBreak();

@@ -13,6 +13,12 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
  const message=el('p');message.setAttribute('role','status');
  const button=(parent,label,fn,disabled=false)=>{const b=add(parent,'button',label);b.type='button';b.disabled=busy||disabled;b.addEventListener('click',fn);return b;};
  const options=(parent,label,items)=>{const wrap=add(parent,'label',label+' '),s=add(wrap,'select');s.setAttribute('aria-label',label);for(const x of items){const o=add(s,'option',x.label);o.value=x.value;}return s;};
+ // Core pairs are chosen core by core; one list of all pairs is unusable on a phone.
+ const pairSelect=(parent,choices)=>{
+  const firsts=[...new Set(choices.map(c=>c.parts[0]))],first=options(parent,'Erster Kern',firsts.map(n=>({value:n,label:n}))),second=options(parent,'Zweiter Kern',[]);
+  const fill=()=>{second.replaceChildren();for(const c of choices.filter(c=>c.parts[0]===(first.value||firsts[0]))){const o=add(second,'option',c.parts[1]);o.value=c.id;}};
+  first.addEventListener('change',fill);fill();return second;
+ };
  const field=(parent,label,tag='input')=>{const wrap=add(parent,'label',label+' '),control=add(wrap,tag);control.setAttribute('aria-label',label);return control;};
  const announce=text=>{message.textContent=text;};
  async function refresh(){
@@ -76,7 +82,7 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
    if(r.mentorNames.length)add(panel,'p','Lehrmeister: '+r.mentorNames.join(', '));
    if(r.masteryReserve)add(panel,'p','Meisterschaftsreserve: '+r.masteryReserve.remainingRanks);
    if(r.quality){add(panel,'h4','Qualität: '+r.quality.score+'/100');for(const c of r.quality.criteria)add(panel,'p',c.key+': '+(c.points??'–')+'/'+c.weight);for(const g of r.quality.checks)add(panel,'p',g.key+': '+g.status);}
-   if(r.questions.length){add(panel,'h4','Offene Forschungsfragen');for(const q of r.questions){add(panel,'p',q.reason);if(screen.hostReady===true&&r.actions.includes('answer')&&q.choices.length){const select=options(panel,'Antwort',q.choices.map(c=>({value:c.id,label:c.label})));button(panel,'Antwort bestätigen',()=>{const answer={field:q.field,choiceId:select.value};return run(()=>submit('answer',r.id,{answer}));});}}}
+   if(r.questions.length){add(panel,'h4','Offene Forschungsfragen');for(const q of r.questions){add(panel,'p',q.reason);if(screen.hostReady===true&&r.actions.includes('answer')&&q.choices.length){const select=q.choices.every(c=>c.parts)?pairSelect(panel,q.choices):options(panel,'Antwort',q.choices.map(c=>({value:c.id,label:c.label})));button(panel,'Antwort bestätigen',()=>{const answer={field:q.field,choiceId:select.value};return run(()=>submit('answer',r.id,{answer}));});}}}
    if(r.research){add(panel,'h4','Forschungswerkstatt');for(const t of r.research.tasks){add(panel,'p',[t.disciplineId,t.taskId,t.mentorName,t.status].filter(Boolean).join(' · '));if(!nativeResearch&&openResearch&&screen.hostReady===true&&r.stage==='researching'&&t.status==='available')button(panel,'Aufgabe öffnen',()=>run(async()=>{
       const q={requestId:newId(),discoveryId:r.id,planId:r.research.planId,assignmentId:t.assignmentId,expectedSaveRevision:screen.saveRevision,expectedRunId:screen.runId};
       const response=await openResearch(q);
@@ -113,7 +119,7 @@ export function mountDiscoveryPanel(root,{readScreen,execute,newId,openResearch,
      const send=button(panel,'Vorschlag zum Versand vormerken',()=>{if(consent.checked)return run(()=>submit('queueProposal',r.id));},true);consent.addEventListener('change',()=>{send.disabled=busy||!consent.checked;});
     }
    }
-   if(r.rediscovery){const x=r.rediscovery;add(panel,'p',x.status==='granted'?'Wiederentdeckt: '+x.name+' (experimentell, im Zauberbuch)':x.status==='available'?'Die Forschung führt zu einem bekannten Zauber, den du noch nicht beherrschst: '+x.name:'Erforscht. Diese Kombination ergibt keinen bestehenden Zauber, den du noch nicht kennst.');}
+   if(r.rediscovery){const x=r.rediscovery;add(panel,'p',x.status==='granted'?'Wiederentdeckt: '+x.name+' (experimentell, im Zauberbuch)':x.status==='available'?'Die Forschung führt zu einem bekannten Zauber, den du noch nicht beherrschst: '+x.name:x.noBond?'Diese Verbindung trägt nicht: Die beiden Kerne finden nicht zusammen. Die Entdeckung bleibt als Notiz und kann überarbeitet werden.'+(x.reward?' Aus den Versuchen bleiben dir '+x.reward+' Arkanstaub.':''):'Erforscht. Diese Kombination ergibt keinen bestehenden Zauber, den du noch nicht kennst.');}
    for(const a of screen.hostReady===true?r.actions:[])if(actions[a])button(panel,actions[a],()=>run(()=>submit(a,r.id)));
   }
   root.append(message);
