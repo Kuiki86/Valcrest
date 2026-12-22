@@ -26,7 +26,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',bog=k=>'[data-bog="'+k+'"
    const solve=async(id,done)=>{for(;;){const s=await ready();if(s!=='ready'){A.equal(s,done,id);return}A.equal(await p.locator('.bog').getAttribute('data-bog-task'),id);A.equal(await shot(),1)}};
    const hero=()=>p.evaluate(()=>({xp:H().xp+1000*H().level,ehre:S.lanze?.ehre??0,fern:wmPts('fern'),done:bowPassed()}));
    await open();A.equal(await p.locator(bog('exam2')).isDisabled(),true);const h0=await hero();
-   await press(p.locator(bog('practice1a')));await state('active');await p.waitForTimeout(3200);await p.screenshot({path:out+label+'-uebung.png'});
+   await press(p.locator(bog('practice1a')));await state('active');await p.waitForFunction(()=>window.__bowTest.atBow(),null,{timeout:40000});await p.screenshot({path:out+label+'-uebung.png'});
    // draw the string with the pointer: back and down, release shoots
    const cv=p.locator('.bog canvas');await cv.scrollIntoViewIfNeeded();const box=await cv.boundingBox(),sc=Math.max(box.width/1500,box.height/800),at=[box.x+150*sc,box.y+box.height-240*sc];await p.mouse.move(box.x+box.width*.6,box.y+40);
    await p.mouse.move(...at);await p.mouse.down();await p.mouse.move(at[0]-20,at[1]+10,{steps:4});await p.mouse.move(Math.max(2,at[0]-110),at[1]+45,{steps:6});await p.screenshot({path:out+label+'-spannen.png'});await p.mouse.up();
