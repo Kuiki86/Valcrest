@@ -879,7 +879,7 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'figBare':U.figFest=false;U.figBare=ds.v==='1';if(!U.figBare)U.figBack=false;render();return;
  case 'figBack':U.figBack=!U.figBack;render();return;
  case 'figBackErr':U.figBack=false;U.figBackBad=ds.k;render();return;
- case 'uwCyc':{U.figBack=false;uwBase();const own=S.inv.items.filter(i=>isUnter(i)&&uwFits(i)),ids=own.map(i=>i.uid),w=wornUnter(),cur=Math.max(0,ids.indexOf(w?w.uid:''));S.uwSel=ids[(cur+ +ds.v+ids.length)%ids.length];U.figBare=true;save();render();return}
+ case 'uwCyc':{/* keep front/back view while changing underwear */uwBase();const own=S.inv.items.filter(i=>isUnter(i)&&uwFits(i)),ids=own.map(i=>i.uid),w=wornUnter(),cur=Math.max(0,ids.indexOf(w?w.uid:''));S.uwSel=ids[(cur+ +ds.v+ids.length)%ids.length];U.figBare=true;save();render();return}
  case 'senchOpen':modal(senchModal());return;
  case 'senchApply':{const h=H(),it=S.inv.items.find(i=>i.uid===U.sel),e=SENCH[ds.v];if(!it||!e||!(h.sench||[]).includes(ds.v)||S.combat||U.busy||!senchHere()||!hasMats(e[3])||h.cu<senchCost(it))return;for(const[k,c]of Object.entries(e[3]))h.mats[k]-=c;h.cu-=senchCost(it);const old=it.sench;it.sench=ds.v;advMin(60);toast(`✦ ${e[0]} auf ${itemName(it)}${old&&SENCH[old]?' (ersetzt '+SENCH[old][0]+')':''}`);closeModal();save();render();return}
  case 'yieldHero':surrender();return;
