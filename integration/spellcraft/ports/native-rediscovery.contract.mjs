@@ -266,3 +266,57 @@ test('decision 78: Wesenbeschwörung + Funke yield the Feuerelementar (summon fu
  await host.execute(cmd(s,'rediscover','D-e'));
  A.equal(s.spellcraft.personal['D-e'].family,'summonFusion');A.equal(s.spellcraft.personal['D-e'].effectId,'pair:G-026:funke');
 });
+
+// Decision 92: every bound fusion and form can be discovered by a hero who knows only its cores.
+const nativeCore=new Set([...entries.values()].filter(e=>e.kind==='core'&&e.nativeProfile).map(e=>e.id));
+const teach=(s,ids)=>{s.hero.cores=ids.filter(k=>nativeCore.has(k));s.spellcraft.personal=Object.fromEntries(ids.filter(k=>!nativeCore.has(k)).map(k=>['lesson-'+k,{schemaVersion:1,source:'lesson',experimental:false,effectId:k,name:entries.get(k).name,family:'lesson',rank:1}]));};
+test('decision 92: every bound fusion and form reaches its research assignment from its own cores',async()=>{
+ const {familyOf}=require('./local-discovery-host.js'),failed=[];let checked=0;
+ for(const e of entries.values()){
+  if(!['fusion','form'].includes(e.kind)||!familyOf(e))continue;
+  const {g,s,host}=setup(),roles=[...e.coreRoles].sort();teach(s,roles);
+  for(const x of Object.values(g.SUBJ))(s.npcs??={})[x[1]]??={};
+  try{
+   const schools=new Set((await host.readScreen()).schools.map(x=>x.id)),school=roles.map(k=>entries.get(k).schoolId).find(x=>schools.has(x));
+   await host.execute(cmd(s,'create','D-a',{draft:{kind:e.kind==='form'?'variant':'fusion',title:'Probe',intent:'Probe.'}}));
+   await answerAll(s,host,'D-a',{...(school?{primarySchoolId:'school:'+school}:{}),sourceAbilityId:'ability:'+roles[0],coreRoles:'cores:'+roles.join('.')});
+   await host.execute(cmd(s,'classify','D-a'));await host.execute(cmd(s,'startResearch','D-a'));
+   A.ok(s.discovery.records[0].researchAssignment);checked++;
+  }catch(err){failed.push(e.id+' '+err.message);}
+ }
+ A.deepEqual(failed,[]);A.ok(checked>=100,String(checked));
+});
+test('decision 92: a hero with every core still sees every pair, core by core',async()=>{
+ const {s,host}=setup(),all=[...entries.values()].filter(e=>e.kind==='core').map(e=>e.id);teach(s,all);
+ await host.execute(cmd(s,'create','D-p',{draft:{kind:'fusion',title:'Paar',intent:'Paar.'}}));
+ const q=(await host.readScreen()).records[0].questions.find(q=>q.field==='coreRoles');
+ A.equal(q.choices.length,all.length*(all.length-1));A.ok(q.choices.every(c=>c.parts.length===2));
+ for(const e of entries.values())if(e.kind==='fusion'&&e.coreRoles.length===2)A.ok(q.choices.some(c=>c.id==='cores:'+[...e.coreRoles].sort().join('.')),e.id);
+});
+test('decision 92: a variant of Arkane Desintegration yields the Erosionsfeld',async()=>{
+ const {g,s,host,workshop}=setup();teach(s,['015']);s.present=[g.SUBJ.bann[1]];
+ await host.execute(cmd(s,'create','D-e',{draft:{kind:'variant',title:'Zerfall in der Fläche',intent:'Der Strahl wird breit.'}}));
+ await answerAll(s,host,'D-e',{primarySchoolId:'school:verw',sourceAbilityId:'ability:015'});
+ await host.execute(cmd(s,'classify','D-e'));await host.execute(cmd(s,'startResearch','D-e'));await researchAll(s,workshop,'D-e');await host.execute(cmd(s,'researchComplete','D-e'));
+ A.deepEqual((await host.readScreen()).records[0].rediscovery,{status:'available',name:entries.get('form:015:flaeche').name});
+ await host.execute(cmd(s,'rediscover','D-e'));A.equal(s.spellcraft.personal['D-e'].effectId,'form:015:flaeche');A.equal(s.spellcraft.personal['D-e'].family,'structureFusion');
+});
+test('decision 92: when a mentor has nothing new left, a solved lesson is set again without research XP',async()=>{
+ const {g,s,host,workshop}=setup();s.present=[g.SUBJ.geist[1]];let seen=0;
+ for(let i=0;i<14;i++){
+  const id='D-n'+i;teach(s,['012','steinhaut']);s.hero.level=20;for(const k of Object.keys(g.MATS))s.hero.mats[k]=40;
+  await host.execute(cmd(s,'create',id,{draft:{kind:'fusion',title:'Wieder',intent:'Wieder.'}}));await answerAll(s,host,id,{primarySchoolId:'school:verz',coreRoles:'cores:012.steinhaut'});
+  await host.execute(cmd(s,'classify',id));await host.execute(cmd(s,'startResearch',id));
+  const plan=s.discovery.records.find(d=>d.id===id).researchAssignment.assignment.tasks.filter(t=>t.required),awards=structuredClone(s.spellcraft.workshop?.research?.awards??{}),repeat=plan.every(t=>Object.hasOwn(awards,t.taskId));
+  A.ok(plan.length>0);A.ok(await researchAll(s,workshop,id)>0,'a real attempt is still needed');await host.execute(cmd(s,'researchComplete',id));
+  if(repeat){seen++;A.deepEqual(s.spellcraft.workshop.research.awards,awards,'no second award');}
+ }
+ A.ok(seen>=3,String(seen));
+});
+test('decision 92: two cores without a fusion leave 3 Arkanstaub once per pair, and a clear answer',async()=>{
+ const {s,host,workshop}=setup(),paired=new Set([...entries.values()].filter(e=>e.kind==='fusion').map(e=>[...e.coreRoles].sort().join('+')));A.equal(paired.has('blutpakt+funke'),false);
+ for(const [id,reward] of [['D-x',3],['D-y',0]]){teach(s,['funke','blutpakt']);
+  await host.execute(cmd(s,'create',id,{draft:{kind:'fusion',title:'Blutglut',intent:'Feuer im Blut.'}}));await answerAll(s,host,id,{primarySchoolId:'school:hervor',coreRoles:'cores:blutpakt.funke'});
+  await host.execute(cmd(s,'classify',id));await host.execute(cmd(s,'startResearch',id));await researchAll(s,workshop,id);const dust=s.hero.mats.staub;await host.execute(cmd(s,'researchComplete',id));
+  A.equal(s.hero.mats.staub-dust,reward);A.deepEqual((await host.readScreen()).records.find(r=>r.id===id).rediscovery,{status:'none',name:null,noBond:true,reward});}
+});

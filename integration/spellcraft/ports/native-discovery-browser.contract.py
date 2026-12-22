@@ -62,17 +62,29 @@ try:
         panel.get_by_role('button',name='Entwurf anlegen').click()
         expect(panel.get_by_role('heading',name='Runensiegel',exact=True)).to_be_visible()
         assert page.evaluate("()=>S.discovery.records[0].stage")=='candidate'
+        pairs=0
         for _ in range(8):
             confirm=panel.get_by_role('button',name='Antwort bestätigen')
             if confirm.count()==0: break
             before=page.evaluate("()=>S.persist.revision")
-            labels=panel.get_by_label('Antwort').first.locator('option').all_inner_texts()
+            # Core pairs are chosen core by core (decision 92); every offered core is known.
+            first=panel.get_by_label('Erster Kern')
+            if first.count():
+                cores=first.locator('option').all_inner_texts()
+                assert len(cores)>1 and all(n in fixture['known'] for n in cores),cores
+                for n in cores:
+                    first.select_option(label=n)
+                    assert sorted(panel.get_by_label('Zweiter Kern').locator('option').all_inner_texts())==sorted(x for x in cores if x!=n)
+                pairs+=1
+            answer=panel.get_by_label('Antwort')
+            labels=answer.first.locator('option').all_inner_texts() if answer.count() else []
             import re
             assert all(n in fixture['known'] for x in labels for n in re.findall('„([^“]+)“',x)),labels
             confirm.first.click()
             page.wait_for_function(f"S.persist.revision>{before}")
             expect(panel.get_by_role('status')).to_have_text('Aktueller Spielstand geladen.')
         draft=page.evaluate("()=>S.discovery.records[0].draft")
+        assert pairs==1,'the core pair was asked'
         assert draft['primarySchoolId']=='runen' and draft['profile']['operations'],draft
         panel.get_by_role('button',name='Einordnen').click()
         page.wait_for_function("S.discovery.records[0].stage==='classified'")

@@ -265,10 +265,10 @@
       "recipe": {
         "mana": 0,
         "materials": {
-          "staub": 4
+          "glas": 4
         }
       },
-      "purpose": "Spröde Prüfprobe; Materialäquivalent noch zu qualifizieren"
+      "purpose": "Spröde Glasprüfprobe (Materialfreigabe 17.12.2026)"
     },
     {
       "taskId": "MAT-007",
