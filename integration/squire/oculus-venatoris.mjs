@@ -68,7 +68,7 @@ const CSS=`.ocu{display:flex;flex-direction:column;gap:8px}.ocu p{margin:0}.ocu-
 .ocu-ring{position:absolute;border:3px solid #ffd76a;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #0008,0 0 14px #ffd76a;pointer-events:none}.ocu-ring.hint{border-style:dashed;border-color:#9fe3ff;box-shadow:none}.ocu-miss{position:absolute;transform:translate(-50%,-50%);color:#ff8d7a;font-size:26px;font-weight:700;text-shadow:0 0 4px #000;pointer-events:none}
 .ocu-cross{position:absolute;width:26px;height:26px;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #000;pointer-events:none}.ocu-list{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;max-height:25dvh;overflow:auto;overscroll-behavior:contain}.ocu-list li{border:1px solid #6d6242;border-radius:8px;padding:4px 8px;font-size:.88rem;line-height:1.3}.ocu-list li.ok{opacity:.6;text-decoration:line-through}.ocu-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.ocu-row{display:flex;flex-wrap:wrap;gap:8px}`;
 // host: {passed():number[], base:URL, reward(stage)->text, seed()}; returns {dispose}
-export function mountOculus(root,{base,passed,onPassed,seed,onBack,now=()=>performance.now()}){
+export function mountOculus(root,{base,passed,onPassed,seed,onBack,mentor='Deine Meisterin',now=()=>performance.now()}){
  const d=root.ownerDocument;let timer=null,data=null,over=false,run=0;
  const el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const btn=(t,f,o={})=>{const b=el('button',o.cls,t);b.type='button';b.disabled=!!o.disabled;if(o.id)b.dataset.ocu=o.id;b.addEventListener('click',f);return b};
@@ -78,7 +78,7 @@ export function mountOculus(root,{base,passed,onPassed,seed,onBack,now=()=>perfo
  function menu(note){
   const w=frame(),done=passed();w.dataset.ocuState='menu';
   if(note)w.append(el('p',null,note));
-  w.append(el('p',null,'Das Auge des Jägers: Finde die verborgenen Tiere und Pflanzen und tippe sie an.'));
+  w.append(el('p',null,mentor+' führt dich an den Waldrand: „Wer jagen will, muss zuerst sehen. Zeig mir die Tiere und Pflanzen, die sich hier verbergen.“'));
   for(const s of STAGES){
    const open=s.id===1||done.includes(s.id-1),box=el('div','card');
    box.append(el('b',null,'Stufe '+['I','II','III'][s.id-1]+' · '+s.name+(done.includes(s.id)?' · bestanden':'')),el('p','small mute',s.text+' Prüfung: '+s.seconds+' Sekunden, höchstens '+s.misses+' Fehlgriffe.'));
