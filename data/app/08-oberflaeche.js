@@ -996,7 +996,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'kraftL':kraftLesson();return;
  case 'venue':visitVenue(ds.v);return;
  case 'fskCopy':vcCopyText(fskKey(),'OpenRouter-Key');return;
- case 'fskOpen':U.fskMsg='';U.fskTop=false;modal(fskModal());return;
+ case 'fskOpen':U.fskMsg='';U.fskTop=false;U.fskPolicy=false;modal(fskModal());return;
  case 'fskSave':{U.fskTop=false;const c=fskReadForm();if(c){U.fskMsg='';closeModal();toast(c.on?'Szenenmodell gespeichert.':'Szenenmodell ausgeschaltet.');render()}else modal(fskModal());return}
  case 'fskTest':fskTest();return;
  case 'fskConnect':fskConnect();return;
