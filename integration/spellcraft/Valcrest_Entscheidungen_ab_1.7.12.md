@@ -1263,3 +1263,34 @@ Selbst festgelegt (bitte prüfen):
 - Gestaltfusionen steigen höchstens bis einen Rang unter die Gestaltwandlung, weil die Engine das verlangt.
 
 Tests: `native-rediscovery.contract.mjs` (+5, davon einer für alle Fusionen und Formen), `personal-combat.contract.cjs` (+1), `story-spells.contract.cjs` (+1).
+
+## 93 · Rang V für Kerne (22.12.2026, Autor: „Werkstatt + Wurf“, „Alle Kerne, Fusionen bis IV“, „+1 Würfel, Stufen bis 25“, „Rang IV + Stufe 10 bleibt“)
+
+Vom Autor festgelegt:
+- Kerne steigen bis Stufe 25 (255 Einsätze). Stufe 25 allein ändert nichts; Rang V gibt erst die Meisterprüfung dieses Kerns.
+- Meisterprüfung: eine passende gelöste Forschungsaufgabe, danach eine Probe auf Arkanes Wissen beim Lehrmeister der Schule. Bei Misserfolg frühestens am nächsten Spieltag wieder.
+- Rang V gilt für alle Kerne. Fusionen, auch die alten Grundfusionen, enden bei Stufe 20 und Rang IV.
+- Grundkerne erhalten auf Rang V +25 % Wirkung (statt 20 %) und einen weiteren Würfel. Der Bonus zählt wie bisher je Rang, nicht je Stufe.
+- Die Sphärenwanderung bleibt bei Leerenblick IV und Heldenstufe 10. Damit ist die ältere Festlegung aus PR #272 (Leerenblick V) überholt; ebenso gilt für Desintegration und Tiersprache Entscheidung 85 und 90.
+
+Rang-V-Werte der Kerne aus den Original-Engines:
+- Desintegration 8W10 × 2, Reichweite 10. Rekonstruktion 6W8.
+- Wesenbeschwörung: zwei Tiere, 100 % der Werte. Ätherische Hand, Späherauge und Waffenschöpfung: je zwei zugleich.
+- Gestaltwandlung: einmal je Verwandlung die Gestalt wechseln, kostet die Aktion. Ätherischer Impuls: Richtung umkehren.
+- Wächterrune: bis zu 7 Tage später scharf. Siegelrune: +50 % Struktur, Berechtigte dürfen andere zulassen.
+- Arkane Analyse: findet auch verborgene Flüche. Tiersprache: 60 Minuten, auch magische Tierwesen. Sphärenwanderung: 120 Minuten, 2000 m, ein williger Begleiter.
+- Trugzwilling zwei Doppelgänger, Sphärentrug 7 × 7, Imperativer Impuls mit „Schlaf“, Nullzone für 6 Mana; die übrigen Kerne nach ihrer Werttabelle.
+
+Behobener Fehler aus Entscheidung 92: Messstationen (Frühwarnsystem, Peilnetz) verschwanden, sobald die Fusion durch Benutzung über ihren Grundrang gestiegen war.
+
+Selbst festgelegt (bitte prüfen):
+- Die Probe hat SG 16 und dauert eine Stunde. Weitere Belohnungen gibt es nicht.
+- Jede gelöste Aufgabe zählt für genau einen Kern, auch wenn sie vor Stufe 25 gelöst wurde. Nach einem Misserfolg bleibt sie für den Kern erhalten.
+- Aufgaben je Lehrmeister: Hale Arcana, Alchemica, Materia; Sorrel Electrica, Thermica; Vane Optica; Moos Vitalis; Wispel Mechanica. Dunmoor und die Hüterin der Uhr haben keine Aufgaben; für ihre Kerne zählt jede.
+- Wispel und die Hüterin prüfen dort, wo sie anwesend sind, die anderen nur in einer Zauberwerkstatt.
+- Zwei Tiere oder Konstrukte teilen Konzentration, Dauer und Befehl. Fällt das erste, bleibt das zweite. Das Heulen zweier Wölfe addiert sich nicht. Zwei Hände greifen nicht denselben Gegner.
+- Der Rang heißt „Gemeistert“.
+
+Offen: Die Engine kennt für die Wächterrune auf Rang V auch freie Auslösebedingungen. Welche es geben soll, legt der Autor fest; gebaut ist nur die Verzögerung. Die Arkane Nullzone verlangt weiterhin Arkanschild IV (Entscheidung 73).
+
+Tests: `rank-v.contract.cjs` (14), `personal-combat.contract.cjs` (+1), `tests/spellbook-ui.cjs` (Kerne bis Rang V).

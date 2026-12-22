@@ -26,6 +26,7 @@ function spellcraftAnalysisLines(it,rank){const d=IT[it.def],out=[];
  if(rank>=2){const el=it.el||d.el;out.push(`Elemente und Affinitäten: ${el&&EL[el]?EL[el][0]:'keine Elementbindung'}${(it.aff||[]).length?' · '+it.aff.map(a=>a.k+(a.v!=null?' '+a.v:'')).join(', '):''}`)}
  if(rank>=3)out.push(`Struktur: ${d.sockN?(it.gems||[]).length+' von '+d.sockN+' Fassungen besetzt':'keine Fassungen'}${it.bonus&&(it.bonus.dmg||it.bonus.ac)?` · Verstärkung ${it.bonus.dmg?'Schaden +'+it.bonus.dmg:''}${it.bonus.dmg&&it.bonus.ac?', ':''}${it.bonus.ac?'RK +'+it.bonus.ac:''}`:''}`);
  if(rank>=4)out.push(`Verzauberungen: ${it.ench!=null&&ENCH[it.ench]?ENCH[it.ench][0]+' – '+ENCH[it.ench][2]:it.prop&&PROPS[it.prop]?PROPS[it.prop][0]:'keine'}`);
+ if(rank>=5){if(it.curse)it.curse.known=1;const c=it.curse||d.curse&&!it.pure;out.push(`Flüche: ${c?'Auf dem Gegenstand liegt ein Fluch.':'keine'}`)}// decision 93, engine layer „curse“: rank V also finds a hidden curse
  return out}
 // Decision 92: a spell without any use in combat gains its mastery from successful casts in the adventure.
 function spellcraftStoryOnly(e){return ['ritual','locate','curseSight'].includes(e?.family)||e?.family==='spatialFusion'&&e.effectId!==SPELLCRAFT_SPATIAL.jump.id||e?.family==='single'&&spellcraftSingleType(e)==='light'||e?.effectId==='pair:015:ERK-01:ALT-036'||e?.family==='insight'&&!SPELLCRAFT_INSIGHT_COMBAT.includes(spellcraftCombatEngines()?.insight?.fusions?.[e.effectId]?.effect)}

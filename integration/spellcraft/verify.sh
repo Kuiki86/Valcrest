@@ -70,6 +70,8 @@ if [[ -f "$base/../discovery/registry.mjs" ]]; then
   if [[ -n "${CHROME:-}" && -n "${ARCANE_RESEARCH_SHA:-}" ]]; then python3 "$base/ports/native-rediscovery-browser.contract.py" "$host"; fi
   # Decision 60: personal Spellcraft spells in the native combat (family: element shields).
   node --test "$base/ports/personal-combat.contract.cjs"
+  # Decision 93: rank V by core level 25 and the master examination.
+  node --test "$base/ports/rank-v.contract.cjs"
   node --test "$base/ports/impulse-geometry.contract.cjs"
   node --test "$base/ports/story-spells.contract.cjs"
   if [[ -n "${CHROME:-}" && -n "${ARCANE_RESEARCH_SHA:-}" ]]; then python3 "$base/ports/native-personal-browser.contract.py" "$host"; fi

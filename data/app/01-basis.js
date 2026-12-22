@@ -596,10 +596,16 @@ function garMod(ctx){const it=garWorn();if(!it||!ctx||!GARCTX.includes(ctx.a)||!
 function garDM(){const it=garWorn();if(!it)return'';const g=GAR[IT[it.def].gar];return`\n\nGARDEROBE: Der Held trägt ${g.n}${garVisible()?'':' (unter Rüstung verdeckt, keine Wirkung)'}. Bei Etikette-Proben eines konkreten Anlasses gib im check-Objekt "anlass" (${GARCTX.join('/')}) und optional "pref" (-1/0/1, nur etablierte NPC-Vorliebe) an; das Outfit gibt keinen Zutritt, Rang oder Einladung.`}
 /* ============ P2f Magic 2.0 RC2 – Kernlevel, Ladeprobe/Rückkopplung, Blutrisiko, Korruptionsinstabilität, Fusion, Hast, Runenexklusivität ============ */
 /* Quelle: Masterkompendium Kap. 05 (MA01–MA24, A01–A07, B01–B05). Bestehende Kernwerte/Schulen/Kosten bleiben (MA24). */
-const MGCURVE=[[0,1],[10,5],[30,10],[75,15],[150,20]];
+const MGCURVE=[[0,1],[10,5],[30,10],[75,15],[150,20],[255,25]];
+// Decision 93: rank V needs core level 25 and the master examination of that core
+// (hero.coreMaster). Fusions (native ones too) and forms are no cores: they end at level 20, rank IV.
+const coreIsCore=core=>Object.hasOwn(CORES,core)&&!CORES[core].fus||typeof PROF_SPELLCRAFT!=='undefined'&&Object.hasOwn(PROF_SPELLCRAFT,core);
+const coreCap=core=>coreIsCore(core)?25:20;
+const coreMastered=core=>!!H().coreMaster?.[core]&&coreIsCore(core);
 function coreXP(core){const h=H();return((h.coreXp||{})[core]||0)+S.spells.filter(s=>s.core===core).reduce((a,s)=>a+(s.uses||0),0)}
-function coreLv(core){const x=coreXP(core);for(let i=MGCURVE.length-1;i>=0;i--){if(x>=MGCURVE[i][0]){if(i===MGCURVE.length-1)return 20;const[a,la]=MGCURVE[i],[b,lb]=MGCURVE[i+1];return Math.min(lb,la+Math.floor((x-a)*(lb-la)/(b-a)))}}return 1}
-const coreRank=core=>{const l=coreLv(core);return l>=20?4:l>=15?3:l>=10?2:l>=5?1:0};
+function coreLv(core){return Math.min(coreCap(core),coreLvRaw(core))}
+function coreLvRaw(core){const x=coreXP(core);for(let i=MGCURVE.length-1;i>=0;i--){if(x>=MGCURVE[i][0]){if(i===MGCURVE.length-1)return MGCURVE[i][1];const[a,la]=MGCURVE[i],[b,lb]=MGCURVE[i+1];return Math.min(lb,la+Math.floor((x-a)*(lb-la)/(b-a)))}}return 1}
+const coreRank=core=>{const l=coreLv(core);return l>=25&&coreMastered(core)?5:l>=20?4:l>=15?3:l>=10?2:l>=5?1:0};
 const mgRed=core=>Math.min(.5,(coreLv(core)-1)/38);
 // B02/B04: Ladeprobe beim Aufladen
 function mgChargeCheck(c,sp){const h=H(),m=M(),ch=c.charging,n=ch.n+1,N=1;const sg=10+2*n+3*(N-1);const ef=(sp.traits||[]).includes('eisern')||(m.ironFocus||0)>0;const fumble=Math.max(1,n+1-(ef?2:0));
