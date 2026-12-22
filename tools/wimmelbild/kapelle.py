@@ -77,14 +77,6 @@ x.move_to(W/2-92,F);x.line_to(W/2+92,F);x.line_to(W/2+250,H);x.line_to(W/2-250,H
 for q in(-1,1):x.move_to(W/2+q*84,F);x.line_to(W/2+q*230,H);stroke('#e8bd66',8);x.move_to(W/2+q*76,F);x.line_to(W/2+q*210,H);stroke('#e8bd66',2)
 rect(0,F,W,H-F,rad(W/2,F+20,430,(0,'#fff3c4',.75),(.5,'#ffdf98',.22),(1,'#ffdf98',0)))
 for X in(298,902):rect(X-150,F,300,300,rad(X,F+24,150,(0,'#ffe9b4',.5),(1,'#ffe9b4',0)))
-# hanging rings of candles
-def ring(cx,cy,w):
-    for q in(-.8,0,.8):x.move_to(cx,60);x.line_to(cx+q*w/2,cy);stroke('#8a5f28',2.4)
-    for back in(1,0):
-        for i in range(11):
-            a=pi*(i+.5)/11;X=cx-math.cos(a)*w/2;Y=cy-(1 if back else -1)*math.sin(a)*w*.13;rect(X-3,Y-22,6,22,col('#fff6de'));x.arc(X,Y-31,15,0,7);x.set_source(rad(X,Y-31,15,(0,'#fff6c8',.95),(.4,'#ffc45a',.6),(1,'#ffb040',0)));x.fill();x.save();x.translate(X,Y-30);x.scale(1,2.1);x.arc(0,0,3.6,0,7);x.restore();x.set_source_rgba(*col('#fffbe0'));x.fill()
-        if back:x.save();x.translate(cx,cy);x.scale(1,.26);x.arc(0,0,w/2,0,7);x.restore();stroke('#7d5420',13);x.save();x.translate(cx,cy-2);x.scale(1,.26);x.arc(0,0,w/2,0,7);x.restore();stroke('#eec56c',7)
-ring(298,190,150);ring(902,190,150)
 column(48,104,250,F+70,True);column(W-48,104,250,F+70,True)
 im=Image.frombuffer('RGBA',(W,H),bytes(sf.get_data()),'raw','BGRA',0,1).convert('RGB')
 # painterly surface: short strokes that follow the picture, then bloom
