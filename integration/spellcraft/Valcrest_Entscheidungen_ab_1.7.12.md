@@ -1387,3 +1387,11 @@ Tests: `bogenpruefung.test.mjs` (jede Aufgabe steht von selbst und ist lösbar),
 Selbst festgelegt (bitte prüfen): EP, Ehre, die drei Boni und die Schwierigkeit.
 
 Tests: `jagdspiele.test.mjs` (alle Strecken und Folgen sind schaffbar), `squire-hunt-browser.cjs`.
+
+## 101 · Das Nexus gehört den Magiern (22.12.2026, Autor: „Arkaner Nexus ist der Weg des Magiers“, „nur Lehren über die Meister“, bestätigt mit „Ja top so“)
+
+- Das Arcane Nexus steht nur Novizen offen und Helden, die einen Pfad der Novizen gelernt haben. Alle anderen lernen bei ihren Meistern; dort entfällt auch der Verweis ans Nexus.
+- Gelerntes bleibt. Wer schon einen Nexus-Auftrag laufen hat, darf ihn beenden.
+- Klassische Elementfusionen verlangten schon bisher die Akademie, daran ändert sich nichts.
+
+Tests: `nexus-native-save.test.cjs` (Zugang), `native-study.contract.mjs`, `native-nexus-story-browser.cjs`.

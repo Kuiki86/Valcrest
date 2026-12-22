@@ -30,6 +30,7 @@ function setup({origin='gosse'}={}){
  const g=require(path.join(root,'tests/helpers/host.cjs')).load(['newGame','persistInit','persistValid','tx','spellcraftNativeWorkshopPorts','spellcraftNativeNexusPorts','SUBJ','saveOriginal:save','flush','loadSave','spellcraftStudyMentorHere','vcWorkshopHere','ACAD','FUSION','CORES','PROF_SPELLCRAFT','spellcraftCoreInfo','spellcraftLearnPublicPersonalCore','spellcraftLearnKraftPersonalCore','profKnows','coreRank','MGCURVE','spellcraftPersonalKnown','spellcraftPersonalCost','spellcraftStorySpells','spellcraftStoryText','spellcraftCombatEngines'],{storage});
  g.newGame({name:'Test',gender:'m',origin,st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});g.persistInit();g.U().slot=3;
  const s=g.S();s.combat=null;s.loc='arkanum';s.scene={loc:s.loc,ort:'Zauberwerkstatt'};s.min=720;s.present=[g.SUBJ.bann[1]];
+ if(s.hero.origin!=='novize')s.hero.multi=[{o:'novize',i:0}]; // decision 101: only mages use the Nexus
  s.hero.mana=40;Object.assign(s.hero.mats,{staub:9,erz:9,teile:9,ess_feuer:9,ess_frost:9,ess_blitz:9,tinte:9});
  A.equal(s.discovery,undefined);
  const p=g.spellcraftNativeWorkshopPorts(),api=b.createNativeResearchWorkshop({enabled:true,game:{...p.game,save:g.saveOriginal},openIsolated:p.openIsolated});
