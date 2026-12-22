@@ -19,8 +19,8 @@ const HB=n=>'book-herbarium-valcrestis.0'+n;
   for(const id of ids){
    await page.evaluate(id=>{U.view='story';render();return libOpen(id)},id);
    await page.waitForFunction(()=>document.querySelector('[data-folio-reader]')?.dataset.folioReady==='1',undefined,{timeout:20000});
-   const r=await page.evaluate(()=>{const src=document.querySelector('#book');return{chapters:U.book.manuscript.chapters.map(c=>c.title),figs:src.querySelectorAll('figure.book-plate').length,raw:/!\[|\]\(|wikimedia|\|---/.test(src.textContent),facts:src.querySelectorAll('.book-fact').length}});
-   assert.equal(r.chapters.filter(t=>/^\d\d – /.test(t)).length,16,id+JSON.stringify(r.chapters));assert.equal(r.figs,16);assert.equal(r.raw,false,'no raw markdown');assert(r.facts>=16*6);
+   const r=await page.evaluate(()=>{const src=document.querySelector('#book');return{chapters:U.book.manuscript.chapters.map(c=>c.title),figs:src.querySelectorAll('figure.book-plate').length,raw:/!\[|\]\(|wikimedia|\|---/.test(src.textContent),notes:/Entwurf|Spielkatalog|Forschungsstand|im Spiel|fiktiv|Brausystem|Platzhalter/i.test(src.textContent),facts:src.querySelectorAll('.book-fact').length}});
+   assert.equal(r.chapters.filter(t=>/^\d\d – /.test(t)).length,16,id+JSON.stringify(r.chapters));assert.equal(r.figs,16);assert.equal(r.raw,false,'no raw markdown');assert.equal(r.notes,false,'no editorial notes');assert(r.facts>=16*6);
    // Turn every page: each plate appears exactly once and lies fully inside its page.
    let seen=0;const total=await page.evaluate(()=>+document.querySelector('[data-folio-reader]').dataset.folioPages);
    await page.emulateMedia({reducedMotion:'reduce'});

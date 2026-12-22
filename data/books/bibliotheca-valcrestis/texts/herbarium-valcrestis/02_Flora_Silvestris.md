@@ -6,7 +6,7 @@
 
 Wer den Wald lediglich als Ansammlung von Bäumen betrachtet, wird niemals verstehen, weshalb ein kundiger Wanderer selbst dort Nahrung, Heilung und Schutz findet, wo andere nur Schatten sehen. Lernt die Gewächse an ihrem Standort kennen, nicht allein im getrockneten Zustand. Lasst seltene Bestände unberührt.
 
-Alle Brauwirkungen sind fiktive Spielentwürfe; keine Anleitung zur realen Anwendung. Giftige Pflanzen sind ausdrücklich keine Verzehrempfehlung. Spielkatalog-Abgleich offen.
+Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung, Pflanzen oder Pilze zu bestimmen, zu sammeln, zu essen oder als Heilmittel zu gebrauchen. Manche der beschriebenen Gewächse sind giftig.
 
 ## 01 – Waldmeister
 
@@ -20,7 +20,7 @@ Alle Brauwirkungen sind fiktive Spielentwürfe; keine Anleitung zur realen Anwen
 **Boden:** humoser Waldboden  
 **Wuchs und Blüte:** mehrjährig; April–Juni  
 **Ernte / Pflanzenteil:** Blätter  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -36,8 +36,6 @@ Die Waldhüter legen das duftende Kraut in ihre Truhen, damit sie sich im Winter
 
 **Braufunktion:** Kann flüchtige Wirkungen tragen; bei Übermaß ist die Mischung neu zu prüfen.
 
-**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt.
-
 ## 02 – Bärlauch
 
 *Allium ursinum*
@@ -50,7 +48,7 @@ Die Waldhüter legen das duftende Kraut in ihre Truhen, damit sie sich im Winter
 **Boden:** humos, nährstoffreich  
 **Wuchs und Blüte:** mehrjährig; April–Juni  
 **Ernte / Pflanzenteil:** Blätter  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -66,8 +64,6 @@ Die Köche der Waldlager nennen ihn Frühlingsfeuer.
 
 **Braufunktion:** Wirkstoff; mögliche Konkurrenz mit beruhigenden Zutaten.
 
-**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt.
-
 ## 03 – Heidelbeere
 
 *Vaccinium myrtillus*
@@ -80,7 +76,7 @@ Die Köche der Waldlager nennen ihn Frühlingsfeuer.
 **Boden:** sauer, humos  
 **Wuchs und Blüte:** Zwergstrauch; April–Juni  
 **Ernte / Pflanzenteil:** Früchte  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -96,8 +92,6 @@ Waldläufer erzählen, die Farbe der Beeren sei ein Rest der Abenddämmerung.
 
 **Braufunktion:** Wirkstoff; Fruchtsaft als Träger denkbar.
 
-**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt.
-
 ## 04 – Wilde Erdbeere
 
 *Fragaria vesca*
@@ -110,7 +104,7 @@ Waldläufer erzählen, die Farbe der Beeren sei ein Rest der Abenddämmerung.
 **Boden:** humos, durchlässig  
 **Wuchs und Blüte:** mehrjährig; April–August  
 **Ernte / Pflanzenteil:** Früchte  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -126,8 +120,6 @@ Ein Korb Walderdbeeren gilt in manchen Dörfern als Zeichen friedlicher Absicht.
 
 **Braufunktion:** Nährstoffträger; nicht mit Heilwirkung gleichzusetzen.
 
-**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt.
-
 ## 05 – Brombeere
 
 *Rubus fruticosus agg.*
@@ -140,7 +132,7 @@ Ein Korb Walderdbeeren gilt in manchen Dörfern als Zeichen friedlicher Absicht.
 **Boden:** durchlässig, nährstoffreich  
 **Wuchs und Blüte:** Strauch; Juni–August  
 **Ernte / Pflanzenteil:** Blätter, Früchte  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -152,11 +144,9 @@ Hecken markieren seit alten Zeiten die Grenzen der Waldweiden.
 
 ### Alchemistische Betrachtung
 
-**Wirkung:** Adstringierende Spielwirkung.
+**Wirkung:** Adstringierend.
 
 **Braufunktion:** Wirkstoff; kann die Textur eines Tranks verändern.
-
-**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt.
 
 ## 06 – Holunder
 
@@ -170,7 +160,7 @@ Hecken markieren seit alten Zeiten die Grenzen der Waldweiden.
 **Boden:** nährstoffreich  
 **Wuchs und Blüte:** Strauch; Mai–Juli  
 **Ernte / Pflanzenteil:** Blüten  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -186,8 +176,6 @@ An alten Häusern gilt er als Wächter der Schwelle.
 
 **Braufunktion:** Aktivator; soll ruhende Eigenschaften anderer Zutaten erschließen.
 
-**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt.
-
 ## 07 – Hasel
 
 *Corylus avellana*
@@ -200,7 +188,7 @@ An alten Häusern gilt er als Wächter der Schwelle.
 **Boden:** humos  
 **Wuchs und Blüte:** Strauch; Februar–April  
 **Ernte / Pflanzenteil:** Nüsse, Zweige  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -216,8 +204,6 @@ Wanderstäbe aus Haselholz werden in den Gilden als Zeichen des Neubeginns versc
 
 **Braufunktion:** Trägerstoff; Holz und Nuss sind getrennte Materialien.
 
-**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt.
-
 ## 08 – Efeu
 
 *Hedera helix*
@@ -229,8 +215,8 @@ Wanderstäbe aus Haselholz werden in den Gilden als Zeichen des Neubeginns versc
 **Licht:** Halbschatten bis Schatten  
 **Boden:** humos  
 **Wuchs und Blüte:** immergrün; Herbstblüte  
-**Ernte / Pflanzenteil:** Blätter, nur als Spielmaterial  
-**Seltenheit (Entwurf):** häufig
+**Ernte / Pflanzenteil:** Blätter  
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -246,8 +232,6 @@ An Ruinen wird sein immergrünes Laub als Zeichen der Beharrlichkeit gelesen.
 
 **Braufunktion:** Inhibitor; kann auch erwünschte Effekte dämpfen.
 
-**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt.
-
 ## 09 – Eiche
 
 *Quercus robur*
@@ -260,7 +244,7 @@ An Ruinen wird sein immergrünes Laub als Zeichen der Beharrlichkeit gelesen.
 **Boden:** tiefgründig  
 **Wuchs und Blüte:** Baum; April–Mai  
 **Ernte / Pflanzenteil:** Rinde aus abgefallenem Material  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -276,8 +260,6 @@ Die Gilden bewahren alte Verträge in Truhen aus Eichenholz.
 
 **Braufunktion:** Stabilisator; kann instabile Mischungen beruhigen.
 
-**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt.
-
 ## 10 – Birke
 
 *Betula pendula*
@@ -290,7 +272,7 @@ Die Gilden bewahren alte Verträge in Truhen aus Eichenholz.
 **Boden:** durchlässig  
 **Wuchs und Blüte:** Baum; April–Mai  
 **Ernte / Pflanzenteil:** Blätter  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -306,8 +288,6 @@ Die weiße Rinde gilt als Sinnbild eines unbeschriebenen Blattes.
 
 **Braufunktion:** Wirkstoff; mögliche Abschwächung gebundener Effekte.
 
-**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt.
-
 ## 11 – Fichte
 
 *Picea abies*
@@ -320,7 +300,7 @@ Die weiße Rinde gilt als Sinnbild eines unbeschriebenen Blattes.
 **Boden:** frisch, durchlässig  
 **Wuchs und Blüte:** Baum; Frühling  
 **Ernte / Pflanzenteil:** Harz  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -334,9 +314,7 @@ Die Handwerker des Steinbezirks schätzen das Harz als Werkstoff.
 
 **Wirkung:** Neutral.
 
-**Braufunktion:** Harzbindemittel; für Salben und feste Zubereitungen im Spiel.
-
-**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt.
+**Braufunktion:** Harzbindemittel; für Salben und feste Zubereitungen.
 
 ## 12 – Wurmfarn
 
@@ -349,8 +327,8 @@ Die Handwerker des Steinbezirks schätzen das Harz als Werkstoff.
 **Licht:** Halbschatten bis Schatten  
 **Boden:** humos  
 **Wuchs und Blüte:** mehrjährig; Sporen im Sommer  
-**Ernte / Pflanzenteil:** Wedel, nur als Spielmaterial  
-**Seltenheit (Entwurf):** häufig
+**Ernte / Pflanzenteil:** Wedel  
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -364,15 +342,13 @@ Die vermeintliche Farnblüte ist Gegenstand vieler Märchen.
 
 **Wirkung:** Unbekannt.
 
-**Braufunktion:** Unerforscht; keine Freigabe als Wirkstoff.
-
-**Forschungsstand:** Reale Art; Spielwirkung nicht bestätigt.
+**Braufunktion:** Unerforscht; nicht als Wirkstoff zu verwenden.
 
 ## 13 – Schattenfarn
 
 *Umbrofilix tacita*
 
-![Schattenfarn](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Dryopteris_filix-mas_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-202.jpg/330px-Dryopteris_filix-mas_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-202.jpg "Tafel nach Köhler, 1887 · Platzhalter: Dryopteris filix-mas")
+![Schattenfarn](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Dryopteris_filix-mas_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-202.jpg/330px-Dryopteris_filix-mas_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-202.jpg "Tafel nach Köhler, 1887 · Vergleichstafel: Dryopteris filix-mas")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -380,7 +356,7 @@ Die vermeintliche Farnblüte ist Gegenstand vieler Märchen.
 **Boden:** humos, moosig  
 **Wuchs und Blüte:** mehrjährig; Sporen im Herbst  
 **Ernte / Pflanzenteil:** Wedel  
-**Seltenheit (Entwurf):** selten
+**Seltenheit:** selten
 
 ### Gestalt und Erkennung
 
@@ -396,13 +372,11 @@ Ein Waldhüter berichtete, dass sein Lichtzauber zwischen den Wedeln schwächer 
 
 **Braufunktion:** Inhibitor; Licht- und Schattenwirkungen getrennt prüfen.
 
-**Forschungsstand:** Erfundene Art; nicht implementiert.
-
 ## 14 – Nebelbeere
 
 *Bacca nebulosa*
 
-![Nebelbeere](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Illustration_Vaccinium_myrrtillus0.jpg/500px-Illustration_Vaccinium_myrrtillus0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Vaccinium myrtillus")
+![Nebelbeere](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Illustration_Vaccinium_myrrtillus0.jpg/500px-Illustration_Vaccinium_myrrtillus0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Vaccinium myrtillus")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -410,7 +384,7 @@ Ein Waldhüter berichtete, dass sein Lichtzauber zwischen den Wedeln schwächer 
 **Boden:** sauer, feucht  
 **Wuchs und Blüte:** Strauch; Sommerblüte  
 **Ernte / Pflanzenteil:** Früchte  
-**Seltenheit (Entwurf):** selten
+**Seltenheit:** selten
 
 ### Gestalt und Erkennung
 
@@ -426,13 +400,11 @@ Die Früchte sollen erst reifen, wenn der erste Herbstnebel im Tal liegt.
 
 **Braufunktion:** Verlängerer; Dauer statt Stärke beeinflussen.
 
-**Forschungsstand:** Erfundene Art; nicht implementiert.
-
 ## 15 – Flüsterweide
 
 *Salix susurrans*
 
-![Flüsterweide](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Illustration_Salix_alba0.jpg/500px-Illustration_Salix_alba0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Salix alba")
+![Flüsterweide](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Illustration_Salix_alba0.jpg/500px-Illustration_Salix_alba0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Salix alba")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -440,7 +412,7 @@ Die Früchte sollen erst reifen, wenn der erste Herbstnebel im Tal liegt.
 **Boden:** ufernah, feucht  
 **Wuchs und Blüte:** Baum; Frühling  
 **Ernte / Pflanzenteil:** abgefallene Zweige  
-**Seltenheit (Entwurf):** selten
+**Seltenheit:** selten
 
 ### Gestalt und Erkennung
 
@@ -456,13 +428,11 @@ Am Ufer hören Reisende im Rascheln manchmal zwei Stimmen zugleich.
 
 **Braufunktion:** Bindekatalysator; verbindet kompatible Effekte, ohne neue zu erzeugen.
 
-**Forschungsstand:** Erfundene Art; nicht implementiert.
-
 ## 16 – Irrlichtblüte
 
 *Lucerna erratica*
 
-![Irrlichtblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Illustration_Campanula_rotundifolia0.jpg/500px-Illustration_Campanula_rotundifolia0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Campanula rotundifolia")
+![Irrlichtblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Illustration_Campanula_rotundifolia0.jpg/500px-Illustration_Campanula_rotundifolia0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Campanula rotundifolia")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -470,7 +440,7 @@ Am Ufer hören Reisende im Rascheln manchmal zwei Stimmen zugleich.
 **Boden:** feuchter Humus  
 **Wuchs und Blüte:** mehrjährig; Nachtblüte im Herbst  
 **Ernte / Pflanzenteil:** Blüten  
-**Seltenheit (Entwurf):** sehr selten
+**Seltenheit:** sehr selten
 
 ### Gestalt und Erkennung
 
@@ -484,9 +454,7 @@ Sammler berichten von Lichtpunkten, die nach dem Pflücken verschwinden; die Ber
 
 **Wirkung:** Unbekannt.
 
-**Braufunktion:** Unerforscht; weder Wirkung noch Braufunktion bestätigt.
-
-**Forschungsstand:** Erfundene Art; nicht implementiert.
+**Braufunktion:** Unerforscht.
 
 ## Nachwort – Vom Wald zum Kessel
 

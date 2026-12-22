@@ -10,7 +10,7 @@ Nicht jedes Kraut, das eine Wunde heilt, trägt Magie in sich. Und nicht jedes G
 
 Unterscheidet den Lebensraum einer Pflanze von ihrem bevorzugten Standort im Garten. Ein feuchter Boden ist nicht notwendig ein überschwemmter Boden. Schatten bedeutet nicht völlige Dunkelheit. Beobachtet die Jahreszeit, den Zustand der Blätter und die Herkunft des Saatgutes. Führt über jede Ernte Buch.
 
-Die folgenden alchemistischen Eigenschaften sind Spielentwürfe, keine realen medizinischen Empfehlungen. Die vier erfundenen Arten sind noch nicht als Spielinhalte bestätigt. Auch bei den realen Arten ist der Abgleich mit dem Spielkatalog offen.
+Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung, Pflanzen oder Pilze zu bestimmen, zu sammeln, zu essen oder als Heilmittel zu gebrauchen.
 
 ## 01 – Echte Kamille
 
@@ -24,7 +24,7 @@ Die folgenden alchemistischen Eigenschaften sind Spielentwürfe, keine realen me
 **Boden:** lockerer, eher nährstoffarmer Boden  
 **Wuchs und Blüte:** einjährig; Mai–September  
 **Ernte:** Blütenköpfchen; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -38,8 +38,6 @@ Die Heiler am Wegesrand nennen sie das Kraut der stillen Stunde. In den Herberge
 
 **Wirkung:** Beruhigung. **Braufunktion:** Wirkstoff; mildert Unruhe im Trank. Bei stark aktivierenden Zutaten ist die Wirkung gesondert zu prüfen.
 
-**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv.
-
 ## 02 – Ringelblume
 
 *Calendula officinalis*
@@ -52,7 +50,7 @@ Die Heiler am Wegesrand nennen sie das Kraut der stillen Stunde. In den Herberge
 **Boden:** durchlässiger, humoser Boden  
 **Wuchs und Blüte:** einjährig; Juni–Oktober  
 **Ernte:** Blüten; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -66,8 +64,6 @@ Gärtner des Arkanums pflanzen sie an den Eingängen der Heilstuben. Ihre Blüte
 
 **Wirkung:** Wundheilung. **Braufunktion:** Wirkstoff für oberflächliche Heilung. Nicht mit einer vollständigen Wiederherstellung verlorener Lebenskraft gleichsetzen.
 
-**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv.
-
 ## 03 – Schafgarbe
 
 *Achillea millefolium*
@@ -80,7 +76,7 @@ Gärtner des Arkanums pflanzen sie an den Eingängen der Heilstuben. Ihre Blüte
 **Boden:** durchlässige Wiesenböden  
 **Wuchs und Blüte:** mehrjährig; Juni–Oktober  
 **Ernte:** Blätter und Blüten; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -92,9 +88,7 @@ Die Feldheiler bewahren Bündel der Garbe in ihren Reisekisten. Der alte Name So
 
 ### Alchemistische Betrachtung
 
-**Wirkung:** Blutstillung. **Braufunktion:** Wirkstoff; auf Blutungsstatus ausgerichtet. Keine automatische Wirkung auf Gift oder Flüche.
-
-**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv.
+**Wirkung:** Blutstillung. **Braufunktion:** Wirkstoff; auf Blutungen ausgerichtet. Keine automatische Wirkung auf Gift oder Flüche.
 
 ## 04 – Spitzwegerich
 
@@ -108,7 +102,7 @@ Die Feldheiler bewahren Bündel der Garbe in ihren Reisekisten. Der alte Name So
 **Boden:** Wiesen und verdichtete Wegränder  
 **Wuchs und Blüte:** mehrjährig; April–September  
 **Ernte:** Blätter; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -122,8 +116,6 @@ Wanderer nennen ihn den Begleiter der staubigen Straße, weil er selbst an viel 
 
 **Wirkung:** Regeneration. **Braufunktion:** Wirkstoff für langsame Erholung. Sofortheilung und Regeneration getrennt prüfen.
 
-**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv.
-
 ## 05 – Zitronenmelisse
 
 *Melissa officinalis*
@@ -136,7 +128,7 @@ Wanderer nennen ihn den Begleiter der staubigen Straße, weil er selbst an viel 
 **Boden:** humos und durchlässig  
 **Wuchs und Blüte:** mehrjährig; Juni–August  
 **Ernte:** Blätter und Blüten; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** häufig
+**Seltenheit:** häufig
 
 ### Gestalt und Erkennung
 
@@ -150,8 +142,6 @@ In den Gärten der Magistra wächst Melisse neben der Bank, an der erschöpfte L
 
 **Wirkung:** Beruhigung. **Braufunktion:** Stabilisator für unruhige ätherische Mischungen. Stabilisierung bedeutet nicht automatisch höhere Wirkungsstärke.
 
-**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv.
-
 ## 06 – Baldrian
 
 *Valeriana officinalis*
@@ -164,7 +154,7 @@ In den Gärten der Magistra wächst Melisse neben der Bank, an der erschöpfte L
 **Boden:** feuchter, nährstoffreicher Boden  
 **Wuchs und Blüte:** mehrjährig; Mai–August  
 **Ernte:** Wurzeln und Rhizom; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** verbreitet
+**Seltenheit:** verbreitet
 
 ### Gestalt und Erkennung
 
@@ -178,8 +168,6 @@ Die Nachtwachen meiden Baldriantränke vor ihrem Dienst. Im Arkanum wird seine W
 
 **Wirkung:** Schlaf und Beruhigung. **Braufunktion:** Wirkstoff. Gegensätzliche Wachheitswirkungen können sich aufheben.
 
-**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv.
-
 ## 07 – Salbei
 
 *Salvia officinalis*
@@ -192,7 +180,7 @@ Die Nachtwachen meiden Baldriantränke vor ihrem Dienst. Im Arkanum wird seine W
 **Boden:** kalkhaltig und durchlässig  
 **Wuchs und Blüte:** mehrjähriger Halbstrauch; Mai–Juli  
 **Ernte:** Blätter; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** verbreitet in Gärten
+**Seltenheit:** verbreitet in Gärten
 
 ### Gestalt und Erkennung
 
@@ -204,9 +192,7 @@ In alten Heilstuben galt sein Duft als Zeichen sorgfältiger Reinigung. Die Gele
 
 ### Alchemistische Betrachtung
 
-**Wirkung:** Reinigung. **Braufunktion:** Wirkstoff gegen ausgewählte Verunreinigungen. Keine pauschale Entfernung sämtlicher Statuseffekte.
-
-**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv.
+**Wirkung:** Reinigung. **Braufunktion:** Wirkstoff gegen ausgewählte Verunreinigungen. Keine pauschale Entfernung sämtlicher Leiden.
 
 ## 08 – Pfefferminze
 
@@ -220,7 +206,7 @@ In alten Heilstuben galt sein Duft als Zeichen sorgfältiger Reinigung. Die Gele
 **Boden:** humoser, frischer Boden  
 **Wuchs und Blüte:** mehrjährig; Juli–September  
 **Ernte:** Blätter; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** häufig kultiviert
+**Seltenheit:** häufig kultiviert
 
 ### Gestalt und Erkennung
 
@@ -234,8 +220,6 @@ Brauer nennen sie den Weckruf des Kessels. Ihre Aufgabe besteht darin, eine trä
 
 **Wirkung:** Keine zwingende Eigenwirkung. **Braufunktion:** Aktivator ausgewählter Zutaten. Kann auch unerwünschte Eigenschaften aktivieren; Kombinationen prüfen.
 
-**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv.
-
 ## 09 – Brennnessel
 
 *Urtica dioica*
@@ -248,7 +232,7 @@ Brauer nennen sie den Weckruf des Kessels. Ihre Aufgabe besteht darin, eine trä
 **Boden:** stickstoffreicher Boden  
 **Wuchs und Blüte:** mehrjährig; Juni–Oktober  
 **Ernte:** junge Blätter; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** sehr häufig
+**Seltenheit:** sehr häufig
 
 ### Gestalt und Erkennung
 
@@ -262,8 +246,6 @@ Die Pflanze der verlassenen Höfe erinnert daran, dass selbst verachtete Gewäch
 
 **Wirkung:** Vitalisierung. **Braufunktion:** Wirkstoff für Erholung von Erschöpfung. Nicht als Ersatz für Heilung schwerer Verletzungen.
 
-**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv.
-
 ## 10 – Beinwell
 
 *Symphytum officinale*
@@ -276,7 +258,7 @@ Die Pflanze der verlassenen Höfe erinnert daran, dass selbst verachtete Gewäch
 **Boden:** feuchte, nährstoffreiche Böden  
 **Wuchs und Blüte:** mehrjährig; Mai–September  
 **Ernte:** Blätter und Wurzeln; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** verbreitet
+**Seltenheit:** verbreitet
 
 ### Gestalt und Erkennung
 
@@ -288,9 +270,7 @@ Die alten Knochenheiler gaben ihm seinen Namen. Ob seine magische Wirkung tatsä
 
 ### Alchemistische Betrachtung
 
-**Wirkung:** Regeneration. **Braufunktion:** Wirkstoff für Geweberegeneration. Im realen Leben wegen Pyrrolizidinalkaloiden nicht zur innerlichen Selbstanwendung geeignet.
-
-**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv.
+**Wirkung:** Regeneration. **Braufunktion:** Wirkstoff für Geweberegeneration. Wegen seiner Pyrrolizidinalkaloide nicht zur innerlichen Anwendung geeignet.
 
 ## 11 – Thymian
 
@@ -304,7 +284,7 @@ Die alten Knochenheiler gaben ihm seinen Namen. Ob seine magische Wirkung tatsä
 **Boden:** steinig, trocken und durchlässig  
 **Wuchs und Blüte:** mehrjähriger Halbstrauch; Mai–September  
 **Ernte:** beblätterte Triebe; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** verbreitet kultiviert
+**Seltenheit:** verbreitet kultiviert
 
 ### Gestalt und Erkennung
 
@@ -318,8 +298,6 @@ Die Kesselmeister schätzen seinen kräftigen Charakter. Eine geringe Zutat kann
 
 **Wirkung:** Keine festgelegte Eigenwirkung. **Braufunktion:** Verstärker kompatibler Wirkstoffe. Verstärkung kann auch Nebenwirkungen betreffen.
 
-**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv.
-
 ## 12 – Lavendel
 
 *Lavandula angustifolia*
@@ -332,7 +310,7 @@ Die Kesselmeister schätzen seinen kräftigen Charakter. Eine geringe Zutat kann
 **Boden:** kalkhaltig, trocken und durchlässig  
 **Wuchs und Blüte:** mehrjähriger Halbstrauch; Juni–August  
 **Ernte:** Blüten; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** verbreitet kultiviert
+**Seltenheit:** verbreitet kultiviert
 
 ### Gestalt und Erkennung
 
@@ -346,13 +324,11 @@ In den Schlafsälen der Akademie hängt Lavendel über den Türen. Die Überlief
 
 **Wirkung:** Beruhigung. **Braufunktion:** Harmonisierender Stabilisator. Nicht mit magischer Schlafwirkung gleichsetzen.
 
-**Forschungsstand:** Spielmechanik nicht bestätigt; reale Art, alchemistische Zuordnung fiktiv.
-
 ## 13 – Sonnenwundkraut
 
-*Solaris vulneraria (fiktiv)*
+*Solaris vulneraria*
 
-![Sonnenwundkraut](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Hypericum_perforatum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg/500px-Hypericum_perforatum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg "Tafel nach Flora Batava · Platzhalter: Hypericum perforatum")
+![Sonnenwundkraut](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Hypericum_perforatum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg/500px-Hypericum_perforatum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg "Tafel nach Flora Batava · Vergleichstafel: Hypericum perforatum")
 
 **Klimazone:** warm-gemäßigt  
 **Feuchtigkeit:** gering bis mittel  
@@ -360,7 +336,7 @@ In den Schlafsälen der Akademie hängt Lavendel über den Türen. Die Überlief
 **Boden:** helle, steinige Hänge  
 **Wuchs und Blüte:** mehrjährig; Sommer  
 **Ernte:** goldene Blüten; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** selten
+**Seltenheit:** selten
 
 ### Gestalt und Erkennung
 
@@ -372,15 +348,13 @@ Eine Legende erzählt von einem verwundeten Pilger, dessen Blut auf einen sonnen
 
 ### Alchemistische Betrachtung
 
-**Wirkung:** Magische Heilung, hypothetisch. **Braufunktion:** Wirkstoff. Wechselwirkung mit Schattenmagie ungeklärt.
-
-**Forschungsstand:** Spielmechanik nicht bestätigt; fiktive Art, Eigenschaften hypothetisch.
+**Wirkung:** Magische Heilung, vermutet. **Braufunktion:** Wirkstoff. Wechselwirkung mit Schattenmagie ungeklärt.
 
 ## 14 – Silberblatt
 
-*Argentifolia concordis (fiktiv)*
+*Argentifolia concordis*
 
-![Silberblatt](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/WitteHeinrichFlora1868-042-Lunaria_annua.png/500px-WitteHeinrichFlora1868-042-Lunaria_annua.png "Tafel nach Witte, Flora, 1868 · Platzhalter: Lunaria annua")
+![Silberblatt](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/WitteHeinrichFlora1868-042-Lunaria_annua.png/500px-WitteHeinrichFlora1868-042-Lunaria_annua.png "Tafel nach Witte, Flora, 1868 · Vergleichstafel: Lunaria annua")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -388,7 +362,7 @@ Eine Legende erzählt von einem verwundeten Pilger, dessen Blut auf einen sonnen
 **Boden:** humoser Waldboden  
 **Wuchs und Blüte:** zweijährig; Frühling  
 **Ernte:** silbrige Fruchthüllen; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** selten
+**Seltenheit:** selten
 
 ### Gestalt und Erkennung
 
@@ -402,13 +376,11 @@ Die Alchemisten nennen es den Friedensstifter: Nicht weil es selbst heilt, sonde
 
 **Wirkung:** Keine Eigenwirkung bekannt. **Braufunktion:** Bindekatalysator für kompatible Wirkungen. Unvereinbare Wirkungen dürfen nicht automatisch verbunden werden.
 
-**Forschungsstand:** Spielmechanik nicht bestätigt; fiktive Art, Eigenschaften hypothetisch.
-
 ## 15 – Morgentaukelch
 
-*Roricalyx matutina (fiktiv)*
+*Roricalyx matutina*
 
-![Morgentaukelch](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Illustration_Alchemilla_vulgaris0.jpg/500px-Illustration_Alchemilla_vulgaris0.jpg "Tafel nach Thomé, 1885 · Platzhalter: Alchemilla vulgaris")
+![Morgentaukelch](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Illustration_Alchemilla_vulgaris0.jpg/500px-Illustration_Alchemilla_vulgaris0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Alchemilla vulgaris")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -416,7 +388,7 @@ Die Alchemisten nennen es den Friedensstifter: Nicht weil es selbst heilt, sonde
 **Boden:** feuchte Wiesen und Bachufer  
 **Wuchs und Blüte:** mehrjährig; Frühling bis Sommer  
 **Ernte:** Kelchblätter; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** ungewöhnlich
+**Seltenheit:** ungewöhnlich
 
 ### Gestalt und Erkennung
 
@@ -430,13 +402,11 @@ Die erste Tautropfenprobe wurde angeblich in einer Schale aus Bergkristall unter
 
 **Wirkung:** Keine Eigenwirkung nachgewiesen. **Braufunktion:** Trägerstoff für gelöste Wirkungen. Aufnahmekapazität und Haltbarkeit unerforscht.
 
-**Forschungsstand:** Spielmechanik nicht bestätigt; fiktive Art, Eigenschaften hypothetisch.
-
 ## 16 – Herzmoos
 
-*Bryum cordis (fiktiv)*
+*Bryum cordis*
 
-![Herzmoos](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Haeckel_Hepaticae.jpg/500px-Haeckel_Hepaticae.jpg "Tafel nach Haeckel, 1904 · Platzhalter: Lebermoose")
+![Herzmoos](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Haeckel_Hepaticae.jpg/500px-Haeckel_Hepaticae.jpg "Tafel nach Haeckel, 1904 · Vergleichstafel: Lebermoose")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -444,7 +414,7 @@ Die erste Tautropfenprobe wurde angeblich in einer Schale aus Bergkristall unter
 **Boden:** feuchte Steine und morsches Holz  
 **Wuchs und Blüte:** mehrjährig; ganzjährig sichtbar  
 **Ernte:** kleine Polster; bei geeigneter Entwicklung und trockenem Wetter, sofern die Art dies zulässt.  
-**Seltenheit (Entwurf):** selten
+**Seltenheit:** selten
 
 ### Gestalt und Erkennung
 
@@ -456,9 +426,7 @@ Man findet es bisweilen an Orten, an denen lange niemand gesprochen hat. Ob dies
 
 ### Alchemistische Betrachtung
 
-**Wirkung:** Unbekannt. **Braufunktion:** Unerforscht; möglicherweise neutral. Keine bestätigte Braufunktion.
-
-**Forschungsstand:** Spielmechanik nicht bestätigt; fiktive Art, Eigenschaften hypothetisch.
+**Wirkung:** Unbekannt. **Braufunktion:** Unerforscht; möglicherweise neutral.
 
 ## Vom Zusammenwirken der Kräuter
 

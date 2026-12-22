@@ -6,8 +6,7 @@
 
 Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und Edelsteinen. Wer Wurzeln und Pilze untersucht, muss lernen, auch das Unsichtbare zu beachten. Pilze sind keine Pflanzen; viele leben in enger Gemeinschaft mit Bäumen. Ein Fruchtkörper verrät nur einen kleinen Teil ihres Daseins.
 
-**Redaktioneller Hinweis:** Standortangaben realer Arten sind allgemeine botanische Orientierung, keine Bestimmungshilfe. Keine Verzehr-, Heil- oder Sammelanleitung. Alle Braueffekte sind fiktive, noch nicht implementierte Spielentwürfe.
-
+Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung, Pflanzen oder Pilze zu bestimmen, zu sammeln, zu essen oder als Heilmittel zu gebrauchen.
 
 ## 01 – Eibischwurzel
 
@@ -21,9 +20,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | hoch |
 | Licht | Sonne bis Halbschatten |
 | Substrat | humos, feucht |
-| Saison / Erntezeit im Spiel | Spätsommer; Wurzel im Herbst |
-| Verwendbarer Teil im Spiel | Wurzel |
-| Seltenheit im Spiel | gewöhnlich |
+| Saison / Erntezeit | Spätsommer; Wurzel im Herbst |
+| Verwendbarer Teil | Wurzel |
+| Seltenheit | gewöhnlich |
 
 **Botanik:** Samtige Blätter und blasse Blüten; kräftige Wurzel.
 
@@ -31,9 +30,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Schützender Trägerstoff und Stabilisator.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 02 – Klettenwurzel
 
@@ -47,9 +44,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | mittel |
 | Licht | Sonne bis Halbschatten |
 | Substrat | nährstoffreich |
-| Saison / Erntezeit im Spiel | Herbst |
-| Verwendbarer Teil im Spiel | Wurzel |
-| Seltenheit im Spiel | gewöhnlich |
+| Saison / Erntezeit | Herbst |
+| Verwendbarer Teil | Wurzel |
+| Seltenheit | gewöhnlich |
 
 **Botanik:** Große Blätter und haftende Fruchtstände.
 
@@ -57,9 +54,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Reinigender Zusatz.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 03 – Löwenzahnwurzel
 
@@ -73,9 +68,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | mittel |
 | Licht | Sonne |
 | Substrat | durchlässig |
-| Saison / Erntezeit im Spiel | Frühjahr bis Herbst |
-| Verwendbarer Teil im Spiel | Wurzel |
-| Seltenheit im Spiel | häufig |
+| Saison / Erntezeit | Frühjahr bis Herbst |
+| Verwendbarer Teil | Wurzel |
+| Seltenheit | häufig |
 
 **Botanik:** Gelbe Blütenköpfe und tiefe Pfahlwurzel.
 
@@ -83,9 +78,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Aktivator.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 04 – Süßholz
 
@@ -99,9 +92,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | mittel |
 | Licht | Sonne |
 | Substrat | tiefgründig, durchlässig |
-| Saison / Erntezeit im Spiel | Herbst |
-| Verwendbarer Teil im Spiel | Wurzel |
-| Seltenheit im Spiel | ungewöhnlich |
+| Saison / Erntezeit | Herbst |
+| Verwendbarer Teil | Wurzel |
+| Seltenheit | ungewöhnlich |
 
 **Botanik:** Gefiederte Blätter und lange unterirdische Ausläufer.
 
@@ -109,9 +102,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Harmonisierung und Geschmackskorrektur.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 05 – Ingwer
 
@@ -125,9 +116,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | hoch |
 | Licht | Halbschatten |
 | Substrat | humos, durchlässig |
-| Saison / Erntezeit im Spiel | nach dem Einziehen |
-| Verwendbarer Teil im Spiel | Rhizom |
-| Seltenheit im Spiel | ungewöhnlich |
+| Saison / Erntezeit | nach dem Einziehen |
+| Verwendbarer Teil | Rhizom |
+| Seltenheit | ungewöhnlich |
 
 **Botanik:** Schmale Blätter und knotiges Rhizom.
 
@@ -135,9 +126,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Wärmender Aktivator.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 06 – Goldwurz
 
@@ -151,9 +140,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | hoch |
 | Licht | Halbschatten |
 | Substrat | humos |
-| Saison / Erntezeit im Spiel | nach dem Einziehen |
-| Verwendbarer Teil im Spiel | Rhizom |
-| Seltenheit im Spiel | ungewöhnlich |
+| Saison / Erntezeit | nach dem Einziehen |
+| Verwendbarer Teil | Rhizom |
+| Seltenheit | ungewöhnlich |
 
 **Botanik:** Breite Blätter und goldgelbes Rhizom.
 
@@ -161,9 +150,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Färbender und stabilisierender Zusatz.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 07 – Steinpilz
 
@@ -177,9 +164,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | mittel |
 | Licht | Waldschatten |
 | Substrat | Waldboden mit Wirtsbäumen |
-| Saison / Erntezeit im Spiel | Sommer bis Herbst |
-| Verwendbarer Teil im Spiel | Fruchtkörper |
-| Seltenheit im Spiel | gewöhnlich |
+| Saison / Erntezeit | Sommer bis Herbst |
+| Verwendbarer Teil | Fruchtkörper |
+| Seltenheit | gewöhnlich |
 
 **Botanik:** Brauner Hut, kräftiger Stiel und Röhrenschicht.
 
@@ -187,9 +174,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Neutraler Nährstoffträger.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 08 – Pfifferling
 
@@ -203,9 +188,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | hoch |
 | Licht | Halbschatten bis Schatten |
 | Substrat | Waldboden mit Wirtsbäumen |
-| Saison / Erntezeit im Spiel | Sommer bis Herbst |
-| Verwendbarer Teil im Spiel | Fruchtkörper |
-| Seltenheit im Spiel | gewöhnlich |
+| Saison / Erntezeit | Sommer bis Herbst |
+| Verwendbarer Teil | Fruchtkörper |
+| Seltenheit | gewöhnlich |
 
 **Botanik:** Gelblicher Fruchtkörper mit herablaufenden Leisten.
 
@@ -213,9 +198,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Keine bekannte magische Wirkung.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 09 – Zunderschwamm
 
@@ -229,9 +212,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | wechselnd |
 | Licht | Waldstandort |
 | Substrat | Holz von Laubbäumen |
-| Saison / Erntezeit im Spiel | ganzjährig |
-| Verwendbarer Teil im Spiel | Fruchtkörper |
-| Seltenheit im Spiel | gewöhnlich |
+| Saison / Erntezeit | ganzjährig |
+| Verwendbarer Teil | Fruchtkörper |
+| Seltenheit | gewöhnlich |
 
 **Botanik:** Harter, hufförmiger Porling.
 
@@ -239,15 +222,13 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Trägermaterial; Handwerk.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 10 – Speisemorchel
 
 *Morchella esculenta*
 
-![Speisemorchel](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Bresadola_-_Morchella_vulgaris.png/500px-Bresadola_-_Morchella_vulgaris.png "Tafel nach Bresadola · Platzhalter: Morchella vulgaris")
+![Speisemorchel](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Bresadola_-_Morchella_vulgaris.png/500px-Bresadola_-_Morchella_vulgaris.png "Tafel nach Bresadola · Vergleichstafel: Morchella vulgaris")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -255,9 +236,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | mittel |
 | Licht | Halbschatten |
 | Substrat | humoser Boden |
-| Saison / Erntezeit im Spiel | Frühjahr |
-| Verwendbarer Teil im Spiel | Fruchtkörper |
-| Seltenheit im Spiel | selten |
+| Saison / Erntezeit | Frühjahr |
+| Verwendbarer Teil | Fruchtkörper |
+| Seltenheit | selten |
 
 **Botanik:** Wabenartig gegliederter Hut.
 
@@ -265,9 +246,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Keine nachgewiesene Wirkung.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 11 – Glänzender Lackporling
 
@@ -281,19 +260,17 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | hoch |
 | Licht | Waldstandort |
 | Substrat | Laubholz |
-| Saison / Erntezeit im Spiel | Sommer bis Herbst |
-| Verwendbarer Teil im Spiel | Fruchtkörper |
-| Seltenheit im Spiel | selten |
+| Saison / Erntezeit | Sommer bis Herbst |
+| Verwendbarer Teil | Fruchtkörper |
+| Seltenheit | selten |
 
 **Botanik:** Glänzende rötlichbraune Oberfläche.
 
 **Überlieferung:** Sammler bewahren besonders schöne Exemplare in Lehrsammlungen.
 
-**Alchemistische Lehre:** Vorgesehener Wirkungsverlängerer.
+**Alchemistische Lehre:** Wirkungsverlängerer.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 12 – Alraune
 
@@ -307,9 +284,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | gering bis mittel |
 | Licht | Sonne |
 | Substrat | steinig, durchlässig |
-| Saison / Erntezeit im Spiel | Herbst |
-| Verwendbarer Teil im Spiel | Wurzel |
-| Seltenheit im Spiel | selten |
+| Saison / Erntezeit | Herbst |
+| Verwendbarer Teil | Wurzel |
+| Seltenheit | selten |
 
 **Botanik:** Blattrosette und verzweigte Wurzel; giftig.
 
@@ -317,15 +294,13 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Umstrittener magischer Aktivator; keine Heilzutat.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Reale Art; Spielwirkung und Katalogzuordnung noch zu prüfen.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 13 – Äthermorchel
 
 *Aetheromyces caeruleus*
 
-![Äthermorchel](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bresadola_-_Entoloma_bloxamii.png/500px-Bresadola_-_Entoloma_bloxamii.png "Tafel nach Bresadola · Platzhalter: Entoloma bloxamii")
+![Äthermorchel](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bresadola_-_Entoloma_bloxamii.png/500px-Bresadola_-_Entoloma_bloxamii.png "Tafel nach Bresadola · Vergleichstafel: Entoloma bloxamii")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -333,9 +308,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | sehr hoch |
 | Licht | Schatten |
 | Substrat | feuchter Höhlenboden |
-| Saison / Erntezeit im Spiel | unbekannt |
-| Verwendbarer Teil im Spiel | Fruchtkörper |
-| Seltenheit im Spiel | selten |
+| Saison / Erntezeit | unbekannt |
+| Verwendbarer Teil | Fruchtkörper |
+| Seltenheit | selten |
 
 **Botanik:** Bläulicher Pilz mit fein gegliedertem Hut.
 
@@ -343,15 +318,13 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Bindekatalysator für unterschiedliche magische Wirkungen.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Neue fiktive Art; Wirkungsvorschlag unbestätigt.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 14 – Steinherzwurzel
 
 *Radix petricordis*
 
-![Steinherzwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Panax_quinquefolius_BB-1913.png/500px-Panax_quinquefolius_BB-1913.png "Tafel nach Britton und Brown, 1913 · Platzhalter: Panax quinquefolius")
+![Steinherzwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Panax_quinquefolius_BB-1913.png/500px-Panax_quinquefolius_BB-1913.png "Tafel nach Britton und Brown, 1913 · Vergleichstafel: Panax quinquefolius")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -359,9 +332,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | gering bis mittel |
 | Licht | Halbschatten |
 | Substrat | Felsspalten |
-| Saison / Erntezeit im Spiel | Herbst |
-| Verwendbarer Teil im Spiel | Wurzel |
-| Seltenheit im Spiel | selten |
+| Saison / Erntezeit | Herbst |
+| Verwendbarer Teil | Wurzel |
+| Seltenheit | selten |
 
 **Botanik:** Kräftige Wurzeln in schmalen Felsspalten.
 
@@ -369,15 +342,13 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Stabilisator für Schutz- und Widerstandstränke.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Neue fiktive Art; Wirkungsvorschlag unbestätigt.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 15 – Nachtleuchtling
 
 *Mycena noctilucens*
 
-![Nachtleuchtling](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Bresadola_-_Mycena_galericulata.png/500px-Bresadola_-_Mycena_galericulata.png "Tafel nach Bresadola · Platzhalter: Mycena galericulata")
+![Nachtleuchtling](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Bresadola_-_Mycena_galericulata.png/500px-Bresadola_-_Mycena_galericulata.png "Tafel nach Bresadola · Vergleichstafel: Mycena galericulata")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -385,9 +356,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | sehr hoch |
 | Licht | Schatten |
 | Substrat | feuchtes Totholz |
-| Saison / Erntezeit im Spiel | unbekannt |
-| Verwendbarer Teil im Spiel | Fruchtkörper |
-| Seltenheit im Spiel | selten |
+| Saison / Erntezeit | unbekannt |
+| Verwendbarer Teil | Fruchtkörper |
+| Seltenheit | selten |
 
 **Botanik:** Kleine Pilze mit schwachem grünlichem Leuchten.
 
@@ -395,15 +366,13 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Möglicher Aktivator lichtgebundener Wirkungen.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Neue fiktive Art; Wirkungsvorschlag unbestätigt.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## 16 – Schweigetrüffel
 
 *Tuber silentium*
 
-![Schweigetrüffel](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Carlo_Vittadini_-_Tuber_aestivum.png/500px-Carlo_Vittadini_-_Tuber_aestivum.png "Tafel nach Vittadini · Platzhalter: Tuber aestivum")
+![Schweigetrüffel](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Carlo_Vittadini_-_Tuber_aestivum.png/500px-Carlo_Vittadini_-_Tuber_aestivum.png "Tafel nach Vittadini · Vergleichstafel: Tuber aestivum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -411,9 +380,9 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 | Feuchtigkeit | mittel |
 | Licht | unterirdisch |
 | Substrat | Boden mit geringer ätherischer Aktivität |
-| Saison / Erntezeit im Spiel | unbekannt |
-| Verwendbarer Teil im Spiel | Fruchtkörper |
-| Seltenheit im Spiel | sehr selten |
+| Saison / Erntezeit | unbekannt |
+| Verwendbarer Teil | Fruchtkörper |
+| Seltenheit | sehr selten |
 
 **Botanik:** Dunkler unterirdischer Fruchtkörper.
 
@@ -421,9 +390,7 @@ Die Erde verbirgt ihre kostbarsten Schätze nicht immer in Gestalt von Gold und 
 
 **Alchemistische Lehre:** Vermuteter Inhibitor.
 
-**Unverträglichkeiten:** Nicht geprüft; keine automatische Freigabe im Brausystem.
-
-**Forschungsstand:** Neue fiktive Art; Wirkungsvorschlag unbestätigt.
+**Unverträglichkeiten:** Noch nicht erforscht.
 
 ## Schlusswort – Die verborgene Verbindung
 
