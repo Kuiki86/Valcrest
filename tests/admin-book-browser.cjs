@@ -181,7 +181,7 @@ async function play(page,profile){
    await ctx.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
    const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(/Folio layout fallback/.test(m.text()))console.error(m.text())});
    // Actual pinned older main source creates the save; no invented schema.
-   await ready(page,root+'legacy/index.html');await seed(page,'admin_dev');
+   await require('./helpers/legacy-settled.cjs').watch(page);await ready(page,root+'legacy/index.html');await seed(page,'admin_dev');await require('./helpers/legacy-settled.cjs').settled(page);
    await ready(page,root+'index.html');await page.locator('[data-a="continue"][data-n="1"]').first().click();
    await page.waitForFunction(()=>U.screen==='game'&&!U.busy); // a click during the short recovery after loading is ignored
    await play(page,profile);A.deepEqual(errors,[]);
