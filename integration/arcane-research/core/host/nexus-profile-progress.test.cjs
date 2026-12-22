@@ -324,7 +324,7 @@ test('prepared acoustic, seal and reconstruction profiles retain canonical tasks
  A.deepEqual(light.tasks[1].proposal.spec,{type:8,tier:2,aspects:['VIT2','VIT5','VIT6']});
  A.deepEqual(light.tasks[2].proposal.spec,{type:2,tier:2,chain:['VIT5','VIT6','VIT7']});
 });
-test('contract-backed preparation for fields, optical routes, signals and seals is qualified and bound, but never grants without approval',()=>{
+test('contract-backed preparation for fields, optical routes, signals and seals is qualified, bound and drawn only in its approved revision',()=>{
  const saved=load(),rows=project().rows;
  const contracts={
   '009':'rune_rules.js',
@@ -339,16 +339,16 @@ test('contract-backed preparation for fields, optical routes, signals and seals 
   const row=rows.find(x=>x.id===id),p=saved.profiles.find(x=>x.id===id);
   A.ok(row&&p,id);A.equal(p.allTasksQualified,true,id);
   A.ok(!row.blockers.includes('MISSING_NATIVE_EVIDENCE'),id);A.notEqual(p.native,'BLOCKED_MISSING_NATIVE_BINDING',id);
-  A.equal(p.approvedPoolMember,false,id);A.equal(p.drawAllowed,false,id);
+  A.equal(p.approvedPoolMember,true,id);A.equal(p.drawAllowed,false,id);// owner approval 22.12.2026
   A.deepEqual(p.lessons,[...row.directLessons,...row.proposedLessons].map(x=>x.id),id);
   A.deepEqual(p.tasks.map(t=>[t.type,t.tier]),row.tieredTasks.map(t=>[t.type,t.tier]),id);
   for(const t of p.tasks){
-   A.ok(t.proposal.limitation.includes(contract),id);
+   A.ok(t.proposal.limitation.includes(contract),id);A.equal(t.proposal.source,'EXPLICIT_APPROVAL',id);
    A.equal(t.qualification.status,'MODEL_AND_PLANNER_PASS',id);
    A.deepEqual(t.qualification.samples.map(x=>x.seed),seeds,id);
    A.equal(t.proposal.spec.tier,t.tier,id);
   }
-  A.ok(!Approved.profiles.some(x=>x.id===id),id);
+  A.match(Approved.profiles.find(x=>x.id===id).qualification.approval,/explicit owner approval/,id);
   A.throws(()=>Approved.puzzle(id,'not-approved',0,0),/NEXUS_APPROVED_PROFILE/);
  }
 });

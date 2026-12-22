@@ -209,6 +209,7 @@ async function spellcraftOpenNexus(){
     else if(order?.reason==='developed')paragraph('Neuer Zauberkern erlernt: '+(CORES[order.reward.coreId]?.n??PROF_SPELLCRAFT[order.reward.coreId]?.name??order.reward.coreId)+'.');
     else if(order?.reason==='declined')paragraph('Heute kein Forschungsimpuls.');
     else if(order?.reason==='discovery-researched')paragraph('Deine Forschungsarbeit ist lokal gespeichert. Discovery-Issue: ausstehend – noch nicht versendet. Die externe Entwicklerprüfung läuft getrennt.');
+    if(!order)paragraph('Das Nexus prüft dein Wissen und gibt dir höchstens einen Forschungsauftrag am Tag: einen neuen Zauber, Übung für einen bekannten oder den Anstoß zu einer eigenen Entdeckung. Eingesetzte Runen kosten Arkanstaub.');
     if(view.drawStatus==='available')btn('Nexus befragen',()=>refresh(invoke('draw')));
     else paragraph('Am nächsten Spieltag wieder benutzbar.');
    }else if(order.stage==='opportunity'){
@@ -221,7 +222,7 @@ async function spellcraftOpenNexus(){
     });
     if(view.discovery.created)btn('Abgeschlossene Forschung bestätigen',()=>refresh(invoke('finishDiscovery')),'ghost');
    }else if(order.stage==='development'){
-    paragraph('Entwicklungsauftrag: '+(order.targetName??CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target)+'. Die vorhandenen Lehren '+view.lessons.join(', ')+' müssen bestanden sein.');
+    paragraph('Entwicklungsauftrag: '+(order.targetName??CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target)+'. Diese Lehren müssen bestanden sein: '+view.lessonRows.map(r=>'„'+r.name+'“ ('+r.id+(r.passed?', bestanden)':')')).join(', ')+'.');
     if(view.completionAt==='kraft'){paragraph('Abschluss bei Mutter Wispel in der Hängenden Werkstatt (Gosse, nachts): '+fm(KRAFTPREIS)+' · zwei Spielstunden.');if(!view.lessonsPassed)btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();});}
     else if(view.completionAt==='chrono'){paragraph('Abschluss bei der Hüterin der Uhr im geheimen Archiv: normale Unterrichtszeit und Tagesgrenze, zwei Spielstunden, kostenlos.');if(!view.lessonsPassed)btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();});else btn('Zum Unterricht der Hüterin der Uhr',close);}
     else if(view.completionAt==='classic'){

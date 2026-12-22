@@ -17,7 +17,7 @@ test('historical approvals remain stable; new draft approvals require native evi
   A.deepEqual(q.seeds,[0,7,23]);A.equal(q.candidateFingerprint,({heiligeslicht:'75e9f28319ee4331892e0fc7c6e16f74774f3ff36a522764aab23a08239673fe',fluchnadel:'109f776fcd6fcb4fc02b80642cd14804ddf49f4eeeac7d8305167feebb68e93c',loafluch:'3083cf1e93996124847b3d6417e638b6051c8291ab7e864016b730797276d354',blutpakt:'7cc01fd914b06c9376f80a2d59b8241f09693bb89d769ea48ba510cb0209b66f'})[p.id]);
   A.equal(q.reviewTasks.length,p.specs.length);A.ok(q.reviewTasks.every(t=>t.learningGoal&&t.limitation));
  }
- for(const p of profiles.slice(79)){const q=p.qualification;A.match(q.candidateFingerprint,/^[a-f0-9]{64}$/);A.match(q.commit,/^[a-f0-9]{40}$/);A.ok(Number.isInteger(q.workflowRun));A.deepEqual(q.seeds,[0,7,23]);A.ok(q.seeds.every(seed=>Number.isInteger(q.seedJobs[String(seed)])));A.equal(q.reviewTasks.length,p.specs.length);A.match(q.approval,/draft only/);}
+ for(const p of profiles.slice(79)){const q=p.qualification;A.match(q.candidateFingerprint,/^[a-f0-9]{64}$/);A.match(q.commit,/^[a-f0-9]{40}$/);A.ok(Number.isInteger(q.workflowRun));A.deepEqual(q.seeds,[0,7,23]);A.ok(q.seeds.every(seed=>Number.isInteger(q.seedJobs[String(seed)])));A.equal(q.reviewTasks.length,p.specs.length);A.match(q.approval,/draft only|explicit owner approval/);}
  A.ok(!profiles.some(p=>p.specs.some(t=>t.tier>5)));
  A.throws(()=>puzzle('005','funke-20261219-v1',0,0),/NEXUS_APPROVED_PROFILE/);
  A.throws(()=>puzzle('006','mechanica-20261219-v1',0,0),/NEXUS_APPROVED_PROFILE/);

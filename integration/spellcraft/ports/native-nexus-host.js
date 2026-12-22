@@ -10,6 +10,7 @@ const Placement=require('../../arcane-research/core/nexus2/placement');
 const Approved=require('../../arcane-research/core/host/nexus-approved-catalog.cjs');
 const {readProgress}=require('./research-progress');
 const copy=structuredClone;
+const lessonNames=new Map(require('./research-index').designSnapshot().tasks.map(t=>[t.id,t.name]));
 // Decision 93: a core's curve ends at 255 (level 25), a native fusion's at 150. The game names the limit.
 const CURVE_MAX=150,CORE_XP=5,FALLBACK_XP=50;
 const ownerId='hero',schema=1,openStages=['puzzles','development','opportunity','discovery'];
@@ -237,6 +238,7 @@ function createNativeNexusHost({enabled=false,game,openIsolated,randomInt,newId}
   }else if(o?.stage==='development'){
    const profile=Approved.profiles.find(p=>p.id===o.target?.id&&p.revision===o.target?.revision);
    view.lessons=copy(profile?.lessons??[]);view.lessonsPassed=!!profile&&lessonsPassed(s,profile.lessons);
+   view.lessonRows=view.lessons.map(id=>({id,name:lessonNames.get(id)??id,passed:lessonsPassed(s,[id])}));
    const kraft=!!profile&&game.nexusKraftProfile?.(profile.id)===true;
    const chrono=!!profile&&game.nexusChronoProfile?.(profile.id)===true;
    const classic=profile?.kind==='classic',quote=classic?game.nexusClassicQuote?.(profile.id):null;
