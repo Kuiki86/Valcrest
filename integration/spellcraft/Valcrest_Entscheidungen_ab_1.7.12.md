@@ -1395,3 +1395,15 @@ Tests: `jagdspiele.test.mjs` (alle Strecken und Folgen sind schaffbar), `squire-
 - Klassische Elementfusionen verlangten schon bisher die Akademie, daran ändert sich nichts.
 
 Tests: `nexus-native-save.test.cjs` (Zugang), `native-study.contract.mjs`, `native-nexus-story-browser.cjs`.
+
+## 102 · Waffengang: Zweikampf mit den Meistern (22.12.2026, Autor: Vorschlag bestätigt mit „Ja top so“)
+
+- Krieger und Ritter treten gegen Ser Aldric Morn, Brakk Eisenhauer und Hauptmann Theron Ash an. Die Haltung der Waffe verrät die Richtung; der Spieler wischt im letzten Augenblick dagegen und tippt dann auf die Blöße.
+- Aldric schlägt klar. Brakks rot glühende Hiebe lassen sich nicht halten, dort hilft nur Zurückweichen. Theron täuscht an und schlägt bis zu dreimal hintereinander. Drei Treffer beenden die Prüfung.
+- Wer besonders spät und richtig pariert, bekommt zwei Blößen statt einer.
+- Belohnung nur beim ersten Bestehen: 30, 60 und 100 EP, 10/15/20 Punkte Meisterschaft mit Klinge, Wucht und Schild, je 2 Ehre.
+- Neue Techniken für alle Nahkampfwaffen, zusätzlich zu den Rängen: Stufe II „Binden und Stoßen“ (−1 Treffer; bei Treffer +2 RK gegen den nächsten Nahkampfangriff und 35 % Verlangsamt), Stufe III „Meisterhieb“ (einmal pro Kampf, +2W6 physisch).
+
+Selbst festgelegt (bitte prüfen): EP, Meisterschaft, Ehre, Techniken und Schwierigkeit.
+
+Tests: `waffengang.test.mjs`, `bogentechnik.test.cjs`, `squire-duel-browser.cjs`.

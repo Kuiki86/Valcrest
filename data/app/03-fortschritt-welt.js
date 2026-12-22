@@ -1261,7 +1261,7 @@ PFERD: ${L.horse.n}, Bindung ${L.horse.bond}/100.${L.gunst?' Der Held trägt die
 function lzOffers(){if(!knappeL()||S.combat)return[];const L=LZ(),o=[],m=S.min??420,f=S.flags;
  if(L.feld)return[`<button class="opt" data-a="lz" data-v="feld"><span><b>Feldübung fortsetzen</b><br><span class="small mute">Tag ${L.feld.stage} von 3 im Wald vor der Hainmauer</span></span></button>`];
  if(S.loc!=='kronhuegel')return o;
- if(squirePracticeAllowed())o.push(`<button class="opt" data-a="lz" data-v="disciplinae:open"><span><b>Liber Disciplinae – Prüfungswerkstatt</b><br><span class="small mute">Unterricht, freie Übungen, Bogenprüfung und Suchbild der Jäger</span></span></button>`);
+ if(squirePracticeAllowed())o.push(`<button class="opt" data-a="lz" data-v="disciplinae:open"><span><b>Liber Disciplinae – Prüfungswerkstatt</b><br><span class="small mute">Unterricht, Waffengang mit den Meistern und die Prüfungen der Jäger</span></span></button>`);
  if(m>=420&&m<1260&&f.lzUeb!==S.day)o.push(`<button class="opt" data-a="lz" data-v="uebung"><span><b>Übungskampf auf dem Exerzierplatz</b><br><span class="small mute">Gegen einen Kameraden ${mySchool()?'der '+schoolName(LRIV[mySchool()]):''} · Ruhm und EP</span></span></button>`);
  if(f.lzStall!==S.day)o.push(`<button class="opt" data-a="lz" data-v="stall"><span><b>Stalldienst bei ${esc(L.horse.n)}</b><br><span class="small mute">Bindung ${L.horse.bond}/100 · 30 Minuten</span></span></button>`);
  if(m>=480&&m<1200&&f.lzWache!==S.day)o.push(`<button class="opt" data-a="lz" data-v="wache"><span><b>Wachdienst und Patrouille</b><br><span class="small mute">Mit einem Kameraden durch die Stadt · 3 Stunden</span></span></button>`);
@@ -1879,7 +1879,7 @@ function squirePracticeRender(q){
   body+='<div class="row">'+sections.map(([id,label])=>btn('section:'+id,label,q.section===id)).join('')+'</div>';
   if(q.section==='philosophy')body+='<p class="small mute">Lesestudium der sechs philosophischen Folianten. Keine Inventargegenstände, geheimen Seiten oder Meisterschaftsfreigaben.</p>';
   if(q.section==='practice')body+='<p data-squire-progress>Vermerkte Übungen: <b>'+q.engine.ids.filter(squirePracticeKnown).length+' / '+q.engine.ids.length+'</b></p>';
-  if(q.section==='practice')body+='<div class="row">'+btn('bogen:open','Meisterschuss – Bogenprüfung im Gelände ('+bowPassed().length+'/3)')+'</div>';
+  if(q.section==='practice')body+='<div class="row">'+btn('duell:open','Waffengang – Zweikampf mit den Meistern ('+duelPassed().length+'/3)')+btn('bogen:open','Meisterschuss – Bogenprüfung im Gelände ('+bowPassed().length+'/3)')+'</div>';
   if(q.section==='wild')body+='<div class="row">'+btn('jagd:open','Jägerhandwerk – Feuer, Reaktion, Waldlauf ('+['feuer','schuss','lauf'].reduce((n,k)=>n+huntPassed(k).length,0)+'/9)')+btn('oculus:open','Oculus Venatoris – Prüfung im Suchbild ('+oculusPassed().length+'/3)')+'</div>';
   if(q.section==='church')body+='<p class="small mute">Grundwissen zur freien Lektüre. Meisterschaftslehren bleiben bis zur Freigabe ihrer Voraussetzungen gesperrt.</p>';
   body+='<p>Wähle eine Lehre der Silbernen Lanze.</p><div class="opts">'+q.lessons.filter(l=>l.section===q.section).map(l=>'<button class="opt" data-a="lz" data-v="'+esc('disciplinae:lesson:'+l.id)+'"><span><b>'+esc(l.title)+'</b><br><span class="small mute">'+esc(l.subject)+(l.section==='practice'&&squirePracticeKnown(l.id)?' · Vermerkt':'')+'</span></span></button>').join('')+'</div>';
@@ -1923,6 +1923,7 @@ function squirePracticeAction(v){
  const q=squirePracticeSession;
  if(!q?.engine||q.owner!==S||!$('#modal').classList.contains('on')||!$('#mbox').querySelector('[data-squire-practice="active"]'))return;
  const op=v.slice('disciplinae:'.length);
+ if(op==='duell:open'){if(q.section==='practice'&&!q.lesson)void squireDuelOpen(q);return;}
  if(op==='jagd:open'){if(q.section==='wild'&&!q.lesson)void squireHuntOpen(q);return;}
  if(op==='bogen:open'){if(q.section==='practice'&&!q.lesson)void squireBowOpen(q);return;}
  if(op==='oculus:open'){if(q.section==='wild'&&!q.lesson)void squireOculusOpen(q);return;}
@@ -2025,5 +2026,31 @@ async function squireHuntOpen(q){
   if(q!==squirePracticeSession||!root.isConnected||!$('#modal').classList.contains('on'))return;
   view.mountHunts(root,{mentor:MENTORS.kira[0],base:document.baseURI,passed:huntPassed,seed:()=>crypto.getRandomValues(new Uint32Array(1))[0],onPassed:(kind,stage,round)=>squireHuntReward(q,kind,stage,round,rules.GAMES[kind].name),
    onBack:()=>{if(q===squirePracticeSession&&q.owner===S){q.section='wild';q.lesson=null;squirePracticeRender(q)}}});
+ }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
+}
+/* Waffengang (decision 102): duel with the masters; division as above. */
+const DUEL_EP=[30,60,100],DUEL_MAST=[['klinge',10],['wucht',15],['schild',20]],DUEL_TECH={2:'Binden und Stoßen',3:'Meisterhieb'};
+const duelPassed=()=>[1,2,3].filter(k=>S?.lanze?.duell?.[k]);
+function squireDuelReward(q,stage,round){
+ if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||![1,2,3].includes(stage)||round?.status!=='passed'||round.stage!==stage||round.foe>0)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
+ if(vcSaveFork(lkey(q.slot))||saveGuard(lkey(q.slot)))return'Spielstandkonflikt. Bitte neu laden.';
+ if(duelPassed().includes(stage))return'Bestanden. Die Belohnung dieser Stufe hast du schon erhalten.';
+ const ch=[],[wc,n]=DUEL_MAST[stage-1],r=tx('squire-duel:'+stage,{stage},()=>{
+  if(stage>1&&!duelPassed().includes(stage-1))throw Error('DUEL_ORDER');
+  const L=LZ();(L.duell??={})[stage]=S.day;gainXP(DUEL_EP[stage-1],ch);mastXP(wc,n,ch);ch.push(['+'+n+' Meisterschaft '+WCL[wc],1]);lzEhre(2,ch);return {stage};
+ },{rev:S.persist.revision});
+ if(r.status!=='ok')return'Die Prüfung konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
+ q.revision=S.persist.revision;U.mc=null;save();
+ const t='Waffengang: Prüfung '+['I','II','III'][stage-1]+' bestanden.',tech=DUEL_TECH[stage]?' Neue Nahkampftechnik: '+DUEL_TECH[stage]+'.':'';S.log.push({who:'sys',text:t+tech});
+ return t+' '+ch.map(c=>c[0]).join(' · ')+(tech?' ·'+tech:'');
+}
+async function squireDuelOpen(q){
+ modal('<h2>Waffengang</h2><div data-squire-practice="active" data-squire-duel><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
+ const root=$('#mbox').querySelector('[data-squire-duel]');
+ try{
+  const view=await import(new URL('integration/squire/waffengang-ansicht.mjs',document.baseURI).href);
+  if(q!==squirePracticeSession||!root.isConnected||!$('#modal').classList.contains('on'))return;
+  view.mountDuel(root,{masters:{aldric:MENTORS.aldric[0],brakk:MENTORS.brakk[0],theron:MENTORS.theron[0]},base:document.baseURI,passed:duelPassed,seed:()=>crypto.getRandomValues(new Uint32Array(1))[0],onPassed:(stage,round)=>squireDuelReward(q,stage,round),
+   onBack:()=>{if(q===squirePracticeSession&&q.owner===S){q.section='practice';q.lesson=null;squirePracticeRender(q)}}});
  }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
 }

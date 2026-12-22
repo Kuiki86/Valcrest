@@ -1019,7 +1019,11 @@ const WMT={
   {id:'bastion',n:'Bastion',d:'Statt Angriff: 6 Schild und +1 RK bis zum nächsten Zug',stance:1,run:()=>{wmShield(6);C().tAC2={v:1,r:C().round};return true}}]};
 // Signaturen (Meisterhaft, gemeinsam einmal pro Kampf)
 // Prüfungstechniken der Silbernen Lanze (Entscheidung 99): zusätzlich zu den Rängen, je bestandener Stufe des Meisterschusses.
-const WMP={fern:[
+// „Waffengang“ (Entscheidung 102): für alle Nahkampfwaffen gleich.
+const WMP_NAH=[
+ {id:'bindestoss',n:'Binden und Stoßen',d:'Angriff −1 Treffer; Treffer: +2 RK gegen den nächsten Nahkampfangriff und 35 % Verlangsamt',cd2:1,src:'duell',stage:2,run:(it,t)=>attack(it,{hitB:-1,onHit:t=>{wmTAC(2,{melee:1});e2cond(t,'slowed',.35,'Binden und Stoßen')}})},
+ {id:'meisterhieb',n:'Meisterhieb',d:'Einmal pro Kampf: Angriff mit +2W6 physisch',once:1,src:'duell',stage:3,run:(it,t)=>attack(it,{extra:[2,6]})}];
+const WMP={klinge:WMP_NAH,wucht:WMP_NAH,stange:WMP_NAH,fern:[
  {id:'zweiziel',n:'Doppelschuss auf zwei Ziele',d:'Zwei Pfeile auf zwei verschiedene Gegner, je −2 Treffer',cd2:1,stage:2,legal:(w,t)=>alive().length>1,run:(it,t)=>{const o=alive().filter(e=>e!==t).sort((a,b)=>a.hp-b.hp)[0];attack(it,{hitB:-2});if(o&&o.hp>0&&C()){const c=C(),old=c.target;c.target=o.id;try{attack(it,{hitB:-2,noDouble:true,src:'Doppelschuss auf zwei Ziele'})}finally{if(C()===c&&alive().some(e=>e.id===old))c.target=old}}return true}},
  {id:'pfeilregen',n:'Pfeilregen',d:'Statt Angriff, einmal pro Kampf: 1W6 physisch auf bis zu vier Gegner',once:1,stage:3,run:(it,t)=>{[t,...alive().filter(e=>e!==t)].slice(0,4).forEach(e=>e2x(e,dice(1,6),'phys','Pfeilregen'));return true}}]};
 const WSIG={
@@ -1066,7 +1070,7 @@ function wmList(w,t){const c=C(),d=IT[w.def],wc=wclass(w.def);if(!wc||!t)return[
  if(r>=1&&T[0])out.push(['I',T[0]]);if(r>=2&&T[1])out.push(['II',T[1]]);
  if(r>=3&&WSIG[w.def])out.push(['S',{id:'sig_'+w.def,n:WSIG[w.def][0],d:WSIG[w.def][1],run:WSIG[w.def][2],stance:WSIG[w.def][3]}]);
  if(r>=4&&T[2])out.push(['M',T[2]]);
- for(const x of WMP[wc]||[])if(S.lanze?.bogen?.[x.stage])out.push(['P',x]);
+ for(const x of WMP[wc]||[])if(S.lanze?.[x.src??'bogen']?.[x.stage])out.push(['P',x]);
  return out.map(([k,x])=>{let why='';c.wmU=c.wmU||{};if(k==='S'&&c.wmSig)why='Signatur in diesem Kampf verbraucht';else if(k==='M'&&c.wmMaster)why='Meistertechnik in diesem Kampf verbraucht';else if((k==='I'||k==='II')&&c.wmU[wc+k]===c.round)why='diese Runde schon genutzt';else if(x.once&&c.wmU[x.id])why='in diesem Kampf verbraucht';else if(k==='P'&&c.wmU[x.id]===c.round)why='diese Runde schon genutzt';else if(x.cd2&&c.wmU[x.id]===c.round-1)why='nicht in zwei Zügen hintereinander';else if(!ok(x))why=x.pos&&!c.g?'braucht Positionsdaten':'Voraussetzung fehlt';return{k,x,why,w,wc}})}
 function wmButtons(ws,t){if(!t)return'';const sh=S.inv.items.filter(i=>i.placed&&IT[i.def].k==='schild');const L=[...ws,...sh].flatMap(w=>wmList(w,t));if(!L.length)return'';
  return`<div class="small mute" style="margin:6px 2px 2px">Waffentechniken</div>`+L.map(o=>`<button class="bt-item" data-a="wmT" data-u="${o.w.uid}" data-t="${o.x.id}" ${o.why?'disabled':''} title="${esc(o.x.d)}"><span>${{I:'Ⅰ',II:'Ⅱ',S:'✦',M:'★',P:'➶'}[o.k]} ${esc(o.x.n)}</span><span class="bt-cost">${esc(o.why||o.x.d)}</span></button>`).join('')}
