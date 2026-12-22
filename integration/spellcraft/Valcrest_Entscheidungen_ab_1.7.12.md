@@ -1151,3 +1151,22 @@ Selbst festgelegt (bitte prüfen):
 - Die Zeit im Abenteuer läuft wie beim Späherauge nicht automatisch weiter.
 
 Tests: `personal-combat.contract.cjs` (+2), `story-spells.contract.cjs` (+1), `lesson-order.contract.cjs` (+1), `tests/spellbook-ui.cjs`.
+
+## 88 · Leichenzauber (22.12.2026, Autor: „Ja“, „Ja, wie Engine“, „Ja, wie Vorschlag“, „Hebung als Verbündeter“)
+
+Vom Autor festgelegt:
+- Besiegte Gegner hinterlassen bis zum Kampfende eine Leiche auf ihrem Feld (☠). Sie ist kein Hindernis und nur für Leichenzauber da. Bosse, Elite und Questwesen hinterlassen nie eine.
+- Leichenexplosion (Nekromantie, ab Todesgriff III, 3 Mana) wie die Engine: Reichweite Rang + 3, Radius 1/1/2/2, Schaden 1/1/2/2 W8 + Rang, dazu Gift und Krankheit für 2 Runden. Sie trifft auch den Helden und Verbündete.
+- Methanexplosion (6 Mana): Feuerschaden und Brennen für 2 Runden statt Gift. Korrosionsexplosion (4 Mana): Naturschaden und eine Stufe Korrosion (Entscheidung 85).
+- Totenhebung (V-027): Der Knochenwächter kann statt des Skeletts eine Leiche im Umkreis von 3 Feldern erheben, höchstens 20/35/50/70 LP je Rang. Sie kämpft mit ihren eigenen, nach Rang verkleinerten Werten als untoter Verbündeter. Preis des Knochenwächters.
+- Totenweihe (5 Mana) sperrt eine Leiche für jeden Leichenzauber. Totenbann (6 Mana, Rang IV 5) beansprucht sie für den Helden. Beide wirken durch Berührung.
+- Im Abenteuer sind alle Leichenzauber erzählerisch.
+
+Selbst festgelegt (bitte prüfen):
+- Krankheit bedeutet verlangsamt (wie bei der Riesenratte).
+- Gegner widerstehen Gift, Krankheit und Brennen wie beim Seuchenfluch; Untote und Konstrukte sind gegen Gift und Krankheit immun. Die Korrosion der Korrosionsexplosion wirkt ohne Widerstandswurf, wie die Korrosion aus 85.
+- Konstrukte, Geister, Elementare und von einem Boss gerufene Wesen hinterlassen keine Leiche.
+- Korrosion am Helden zählt wie eine Stufe Ätzschleim (höchstens III).
+- Der Totenbann hat im Kampf noch keinen Gegenspieler, weil kein Gegner Leichenzauber wirkt.
+
+Tests: `personal-combat.contract.cjs` (+3), `story-spells.contract.cjs` (+1), `lesson-order.contract.cjs` (Reihenfolge Nekromantie), `tests/spellbook-ui.cjs`; Klicktest in Chromium.

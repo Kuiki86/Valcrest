@@ -63,7 +63,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[...Object.keys(E.structure.cores),E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,'009','011',E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[...Object.keys(E.structure.cores),E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,'009','011','leichenexplosion',E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012','018','005']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -137,9 +137,10 @@ test('decision 73: Arkane Nullzone in Bannmagie after Arkanschild IV (engine V, 
 });
 
 test('decision 75: Seuchenfluch in Nekromantie after Todesgriff III',()=>{
- const g=game(),s=g.S(),h=g.H();A.deepEqual([...g.PROF_SCHOOLS.nekro[2]],['todesgriff','003']);if(!h.cores.includes('todesgriff'))h.cores.push('todesgriff');
+ const g=game(),s=g.S(),h=g.H();A.deepEqual([...g.PROF_SCHOOLS.nekro[2]],['todesgriff','leichenexplosion','003']);if(!h.cores.includes('todesgriff'))h.cores.push('todesgriff');
  h.coreXp={todesgriff:74};const xp=h.xp;g.profLessonReward('nekro');A.ok(h.xp>xp);
- h.coreXp={todesgriff:75};g.profLessonReward('nekro');A.equal(s.spellcraft.personal['lesson-003'].family,'infection');
+ h.coreXp={todesgriff:75};g.profLessonReward('nekro');A.equal(s.spellcraft.personal['lesson-leichenexplosion'].family,'corpse','decision 88: cheaper core first, same requirement');A.deepEqual(JSON.parse(JSON.stringify(g.spellcraftCoreInfo('leichenexplosion'))),{mana:sc.inspect('leichenexplosion').mana,requirements:sc.inspect('leichenexplosion').requirements});
+ g.profLessonReward('nekro');A.equal(s.spellcraft.personal['lesson-003'].family,'infection');
 });
 
 test('decision 76: Späherauge in Erkenntnis after Jägermal II, Waffenschöpfung in Beschwörung, Ätherische Hand only at Mutter Wispel after Kraftstoß III and Kraftzug III',()=>{

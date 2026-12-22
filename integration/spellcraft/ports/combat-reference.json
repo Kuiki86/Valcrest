@@ -261,6 +261,30 @@
    "quote[\"pair:009:ERK-02\",50,2,{\"master\":false}]": {
     "r": 6
    },
+   "quote[\"pair:009:heiligeslicht\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:heiligeslicht\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:heiligeslicht\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:heiligeslicht\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:todesgriff\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:009:todesgriff\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:009:todesgriff\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:009:todesgriff\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
    "quote[\"pair:009:trugbild\",50,2,{\"master\":false}]": {
     "r": 4
    },
@@ -670,6 +694,30 @@
     "r": 4
    },
    "quote[\"pair:arkanschild:steinhaut\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:feuerball:leichenexplosion\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:feuerball:leichenexplosion\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:feuerball:leichenexplosion\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:feuerball:leichenexplosion\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:giftklinge:leichenexplosion\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:giftklinge:leichenexplosion\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:giftklinge:leichenexplosion\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:giftklinge:leichenexplosion\",50,4,{\"master\":false}]": {
     "r": 4
    },
    "quote[\"pair:zeitriss:zeitschleife\",50,1,{\"master\":false}]": {
@@ -5641,6 +5689,25 @@
      "execution": "not_implemented",
      "modifierPolicy": "pending",
      "fixedForm": null
+    }
+   },
+   "inspect[\"leichenexplosion\"]": {
+    "r": {
+     "id": "leichenexplosion",
+     "name": "Leichenexplosion",
+     "mana": 3,
+     "school": "Voodoo / Nekromantie",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "todesgriff",
+       3
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "fixedForm": "flaeche"
     }
    }
   }

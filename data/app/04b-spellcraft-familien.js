@@ -289,7 +289,7 @@ const spellcraftSummonKey=profile=>profile.startsWith('pair:G-026:')?profile.sli
 function spellcraftSummonOriginal(profile){const L=H().level,key=spellcraftSummonKey(profile),b=SPELLCRAFT_SUMMON_BASE[key]??SPELLCRAFT_SUMMON_BASE.elemental,fu=spellcraftCombatEngines().summon.fusions?.[profile];
  return {hp:b.hp,ac:11+Math.floor(L/3)+(b.elite?1:0),atk:2+Math.floor(L/3)+(b.elite?1:0),dice:b.dice,db:0,movement:b.movement,element:b.element??fu?.element??'phys'}}
 const spellcraftSummonLabel=profile=>SPELLCRAFT_SUMMON_NAMES[profile]??spellcraftCombatEngines().summon.fusions?.[profile]?.name??'Beschwörung';
-function spellcraftSummonCast(discoveryId,e,cost,choice){const c=C(),S2=spellcraftCombatEngines().summon;if(c.scImpulse){clog('Du konzentrierst dich bereits auf ein Impulsfeld.');return false}if(spellcraftSignalConcentration(c)){clog('Du hältst bereits ein Sphärenpeilnetz.');return false}if(c.scSummon||c.scConstruct){clog('Du hältst bereits eine Beschwörung oder ein Konstrukt (Konzentration).');return false}if(spellcraftInNullzone('hero')){clog('In der Nullzone gelingt keine Beschwörung.');return false}
+function spellcraftSummonCast(discoveryId,e,cost,choice){if(e.effectId===SPELLCRAFT_CORPSE.raise&&typeof choice==='string'&&choice.startsWith('corpse:'))return spellcraftCorpseRaise(discoveryId,e,cost,choice);const c=C(),S2=spellcraftCombatEngines().summon;if(c.scAstral){clog('Dein Geist wandert; mehr Konzentration bleibt dir nicht.');return false}if(c.scImpulse){clog('Du konzentrierst dich bereits auf ein Impulsfeld.');return false}if(spellcraftSignalConcentration(c)){clog('Du hältst bereits ein Sphärenpeilnetz.');return false}if(c.scSummon||c.scConstruct){clog('Du hältst bereits eine Beschwörung oder ein Konstrukt (Konzentration).');return false}if(spellcraftInNullzone('hero')){clog('In der Nullzone gelingt keine Beschwörung.');return false}
  const fusion=e.family==='summonFusion',opts=fusion?[e.effectId]:spellcraftSummonOptions(e),profile=opts.includes(choice)?choice:opts[opts.length-1];if(!profile)return false;const cell=spellcraftConstructCell(c);if(!cell){clog('Kein freies Feld neben dir.');return false}
  if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
  const key=spellcraftSummonKey(profile),o=spellcraftSummonOriginal(profile),pct=S2.pct[e.rank-1],sc=v=>Math.round(v*pct/100),hp=Math.max(1,sc(o.hp)),label=spellcraftSummonLabel(profile),howl=key==='wolf'&&e.rank>=3;
@@ -504,7 +504,7 @@ const SPELLCRAFT_SPATIAL=Object.freeze({core:'011',mana:8,rangeMeters:[100,200,5
   'pair:011:zeitriss':{label:'Zeitwanderung: Spuren der Vergangenheit',text:'Der Geist sieht schwache Nachbilder dessen, was an diesem Ort kürzlich geschah (Stunden, nicht Jahre); Bilder ohne Ton, ohne Gedanken und ohne Namen.',quotes:[11,11,11,10]}}});
 const spellcraftAstral=(c=S?.combat)=>c?.scAstral??null;
 const SPELLCRAFT_ASTRAL_BODY=new Set(['atk','fist','wmT','gmove','useC','use','gbarrel','parley','rc11Discharge','rc11Artifact','rc11ChronometricUse','ability','charge','unleash']);
-const SPELLCRAFT_ASTRAL_CAST=new Set(['cmdPick','castPick','castNow','castCharge','rc11PrismCast','chainCast','soundPick','personalPick','formPick','illuPick','bannPick','nullPick','revealPick','reveal','sealPick','structurePick','summonPick','wardPick','impulsePick','signalPick']);
+const SPELLCRAFT_ASTRAL_CAST=new Set(['corpsePick','jumpPick','cmdPick','castPick','castNow','castCharge','rc11PrismCast','chainCast','soundPick','personalPick','formPick','illuPick','bannPick','nullPick','revealPick','reveal','sealPick','structurePick','summonPick','wardPick','impulsePick','signalPick']);
 function spellcraftAstralBlocks(a){const x=spellcraftAstral();if(!x)return false;if(SPELLCRAFT_ASTRAL_BODY.has(a))return true;return x.rank<3&&(SPELLCRAFT_ASTRAL_CAST.has(a)||a==='personalCast')}
 function spellcraftAstralCast(discoveryId,e,cost){const c=C();if(!c?.g)return false;
  if(c.scAstral){clog('Dein Geist wandert bereits.');return false}if(spellcraftInNullzone('hero')){clog(e.name+': In einer Nullzone löst sich kein Geist.');return false}
@@ -530,3 +530,54 @@ function spellcraftSpatialStory(e,cost,how,x){const h=H();if(h.mana<cost){toast(
  const n=SPELLCRAFT_SPATIAL.narrative[e.effectId];if(!n)return null;
  if(e.effectId==='pair:009:011'&&!Object.keys(spellcraftSeals()).length){toast('Der Sphärenanker braucht eines deiner Siegel.');return null}
  h.mana-=cost;return {kind:'spellcraftStory',say,text:`${say} [Vom Spiel bestätigt: Der Held wirkt „${e.name}“ (Rang ${R}), eine Sphärenwanderung: Sein Geist löst sich etwa ${SPELLCRAFT_SPATIAL.worldMinutes[e.rank-1]} Minuten lang vom schutzlosen Körper, Reichweite bis ${SPELLCRAFT_SPATIAL.rangeMeters[e.rank-1]} Meter. ${n.text} Kosten bereits bezahlt: ${cost} Mana. Keine Spielwerte erfinden. SPOILER-GRENZE (verbindlich): Beschreibe nur, was tatsächlich zu sehen ist. ${SPELLCRAFT_STORY_GUARD}]`}}
+
+/* Decision 88 (author 21.12.): corpse spells. A defeated enemy leaves a corpse
+   on its field until the end of the combat (no obstacle); bosses, elite and quest
+   creatures never do. The defeated enemy itself (c.en, hp 0) is the record;
+   scCorpse holds only what spells did to it (spent, consecrated, claimed).
+   Leichenexplosion as corpse_burst: range rank+3, radius ceil(rank/2),
+   ceil(rank/2) d8 + rank shadow, poison and disease for 2 rounds, everyone in the
+   radius including the hero. Author for the variants: Methan fire damage and
+   burning 2 rounds, Korrosion nature damage and one stage of corrosion.
+   Totenhebung V-027: a corpse within 3 fields rises as the Knochenwächter's
+   variant with its own values, at most 20/35/50/70 HP by rank.
+   Totenweihe and Totenbann: touch; a consecrated corpse is closed to every
+   corpse spell, a claimed one to everybody but the hero.
+   Self-decided: disease is slowed (as decision 78), enemies resist the
+   conditions as with Seuchenfluch, undead and constructs are immune to poison and
+   disease; constructs, spirits, elementals and creatures called by a boss leave no
+   corpse; corrosion on the hero is one stage of the slime's acid (at most III). */
+const SPELLCRAFT_CORPSE=Object.freeze({core:'leichenexplosion',mana:3,requirements:[['todesgriff',3]],raise:'pair:G-026:todesgriff',raiseHp:[20,35,50,70],raiseRange:3,
+ fusions:{'pair:feuerball:leichenexplosion':{effect:'methane',label:'Methanexplosion: Feuer und Brennen',quotes:[6,6,6,6]},'pair:giftklinge:leichenexplosion':{effect:'corrosive',label:'Korrosionsexplosion: zersetzt Rüstung und Waffen',quotes:[4,4,4,4]},
+  'pair:009:heiligeslicht':{effect:'consecrate',label:'Totenweihe: schützt eine Leiche vor Leichenzaubern',quotes:[5,5,5,5]},'pair:009:todesgriff':{effect:'claim',label:'Totenbann: beansprucht eine Leiche für dich',quotes:[6,6,6,5]}}});
+const spellcraftCorpseEffect=e=>e?.family==='corpse'?'burst':SPELLCRAFT_CORPSE.fusions[e?.effectId]?.effect??null;
+const spellcraftCorpseRules=rank=>({count:Math.ceil(rank/2),bonus:rank,radius:Math.ceil(rank/2),range:rank+3});
+const spellcraftIsCorpse=e=>!!e&&e.hp<=0&&Number.isInteger(e.x)&&Number.isInteger(e.y)&&e.tier==='normal'&&!e.boss&&!e.summon&&!e.quest&&!e.fled&&!e.yielded&&!spellcraftEnemyConstruct(e)&&!e.construct&&!/geist|gespenst|phantom|elementar/i.test(e.name)&&e.scCorpse!=='spent';
+const spellcraftCorpses=c=>(c?.en??[]).filter(spellcraftIsCorpse);
+function spellcraftCorpseTargets(e,c=C(),raise=false){if(!c?.g||c.spellcraftForm||H().hp<=0||spellcraftInNullzone('hero'))return [];const fx=raise?'raise':spellcraftCorpseEffect(e);if(!fx)return [];
+ const touch=fx==='consecrate'||fx==='claim',range=touch?1:raise?SPELLCRAFT_CORPSE.raiseRange:spellcraftCorpseRules(e.rank).range;
+ return spellcraftCorpses(c).filter(t=>t.scCorpse!=='consecrated'&&!(fx==='claim'&&t.scCorpse==='claimed')&&cheb(...c.g.h,t.x,t.y)<=range&&!spellcraftInNullzone(t)&&(cheb(...c.g.h,t.x,t.y)===0||!gCombat2Line(c.g.h,[t.x,t.y],'spell')?.blocked)&&(!raise||t.max<=SPELLCRAFT_CORPSE.raiseHp[e.rank-1]&&!!spellcraftCorpseCell(c,t)))}
+// The risen stands on the corpse's field or a free one next to it, at most 3 fields from the hero.
+function spellcraftCorpseCell(c,t){return [[t.x,t.y],...gNb(t.x,t.y)].find(([x,y])=>gFree(x,y)&&cheb(...c.g.h,x,y)<=SPELLCRAFT_CORPSE.raiseRange&&!spellcraftInNullzone({x,y}))??null}
+const spellcraftCorpseChoice=(e,c,choice,raise)=>typeof choice==='string'&&choice.startsWith('corpse:')?spellcraftCorpseTargets(e,c,raise).find(t=>'corpse:'+t.id===choice):null;
+function spellcraftCorpseCast(discoveryId,e,cost,choice){const c=C(),t=spellcraftCorpseChoice(e,c,choice),fx=spellcraftCorpseEffect(e);
+ if(!t){clog(e.name+': Keine geeignete Leiche in Reichweite und Sicht.');return false}if(!payCost({mana:cost,hpCost:0},null))return false;spellcraftVeilBreak();
+ if(fx==='consecrate'){t.scCorpse='consecrated';clog(`${e.name}: ${t.name} ruht unter deinem Siegel; kein Leichenzauber erreicht den Leichnam.`);return true}
+ if(fx==='claim'){t.scCorpse='claimed';clog(`${e.name}: Der Leichnam von ${t.name} gehört deinem Bann.`);return true}
+ t.scCorpse='spent';const q=spellcraftCorpseRules(e.rank),amount=dice(q.count,8)+q.bonus,el=fx==='methane'?'feuer':fx==='corrosive'?'natur':'schatten',src=e.name,at=p=>cheb(p.x,p.y,t.x,t.y)<=q.radius&&!spellcraftInNullzone(p);
+ clog(`${src}: Der Leichnam von ${t.name} birst (${amount} ${EL[el][0]}-Schaden, Radius ${q.radius}).`);
+ for(const u of c.en.filter(x=>x.hp>0&&eCells(x).some(([x1,y1])=>at({x:x1,y:y1})))){hitEnemy(u,amount,el,{src});if(u.hp<=0)continue;
+  if(fx==='corrosive'){spellcraftCorrosionApply(u);continue}if(fx==='burst'&&(u.undead||u.construct))continue;const r=spellcraftPlagueResists(u,e.rank);if(r.resisted){clog(`${u.name} widersteht den Folgen (${r.txt}).`);continue}
+  if(fx==='methane'){spellcraftEnemyWrite(u,'burning','max',2);clog(`${u.name} brennt.`)}else{spellcraftEnemyWrite(u,'poisoned','max',2);spellcraftEnemyWrite(u,'slowed','max',2);clog(`${u.name} ist vergiftet und krank (verlangsamt).`)}}
+ for(const a of [...allyAll(c)].filter(a=>a.hp!=null&&at(a))){if(!allyHurt(c,a,amount,el,{name:src}))continue;if(fx==='methane')allyCond(c,a,'burning',2);else if(fx==='burst'){allyCond(c,a,'poisoned',2);allyCond(c,a,'slowed',2)}}
+ const [hx,hy]=c.g.h;if(at({x:hx,y:hy})){hurtHero(amount,el,null);clog(`Die Explosion trifft auch dich.`);
+  if(H().hp>0){if(fx==='methane')heroCond('burning',2);else if(fx==='burst'){heroCond('poisoned',2);heroCond('slowed',2)}else{c.acid=Math.min(3,(c.acid||0)+1);c.heroCorr={level:c.acid,remaining:3};clog(`☣ Deine Rüstung zersetzt sich: RK −${c.acid}.`)}}}
+ return true}
+// V-027: own values of the dead creature, scaled like every summoning, undead like the Knochenwächter.
+function spellcraftCorpseRaise(discoveryId,e,cost,choice){const c=C(),S2=spellcraftCombatEngines().summon,t=spellcraftCorpseChoice(e,c,choice,true);
+ if(c.scImpulse||c.scSummon||c.scConstruct||c.scAstral||spellcraftSignalConcentration(c)){clog('Du hältst bereits eine Konzentrationswirkung.');return false}
+ if(!t){clog(e.name+': Keine geeignete Leiche in Reichweite.');return false}const cell=spellcraftCorpseCell(c,t);if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
+ const back=t.scCorr?.level||0,o={hp:t.max,ac:t.ac+back,atk:t.atk,dice:[...(t.dmg??[1,4])],db:(t.db||0)+back,movement:3,element:'schatten'},pct=S2.pct[e.rank-1],sc=v=>Math.round(v*pct/100),hp=Math.max(1,sc(o.hp)),label='Untoter: '+t.name;t.scCorpse='spent';
+ const al=allyAdd(c,{kind:'summon',name:label,x:cell[0],y:cell[1],hp,max:hp,ac:sc(o.ac),atk:sc(o.atk),movement:Math.max(1,sc(o.movement))});
+ c.scSummon={allyId:al.id,discoveryId,signalInstance:(c.scSignalSourceSerial=(c.scSignalSourceSerial||0)+1),name:e.name,profile:SPELLCRAFT_CORPSE.raise,key:'todesgriff',label,fusion:true,raised:true,rank:e.rank,pct,cmd:'attack',remaining:S2.duration[e.rank-1],original:o};
+ clog(`${e.name}: ${t.name} erhebt sich als Untoter an deiner Seite (${hp} LP, ${c.scSummon.remaining} Runden).`);return true}

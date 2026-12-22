@@ -158,4 +158,7 @@ test('decision 87: Sphärenwanderung scouts with the spoiler limit; the jump and
  A.equal(g.spellcraftStoryCast('A'),null,'no seal, no anchor');s.spellcraft.seals={x:{id:'x',target:{kind:'story',district:'gosse',name:'Truhe'},grants:[]}};A.ok(g.spellcraftStoryCast('A').text.includes('Siegel'));
  A.ok(g.spellcraftStoryCast('T').text.includes('Nachbilder'));
 });
-
+test('decision 88: corpse spells are narrative casts outside combat (decision 69)',()=>{
+ const {g,h}=setup({L:personal('leichenexplosion','corpse'),W:fusionEntry('pair:009:heiligeslicht','corpseFusion')});A.deepEqual(g.spellcraftStorySpells().map(([k])=>k).sort(),['L','W']);
+ const m=h.mana,r=g.spellcraftStoryCast('L');A.equal(h.mana,m-3);A.ok(r.text.includes('nur erzählerisch'));
+});
