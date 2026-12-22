@@ -23,9 +23,12 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    });
    assert.equal(combat.pulse,'3',name+': move fields pulse three times');
    assert.equal(combat.tgt,'3',name+': target marker bobs three times');
-   await page.waitForTimeout(5600);
-   const running=await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running'&&/gpulse|bob/.test(a.animationName||'')).length);
-   assert.equal(running,0,name+': no decorative loop runs on an idle combat screen');
+   // Poll until no hint animation runs instead of waiting a fixed time: WebKit on the
+   // CPU-only CI runner can draw about one frame per second, and combat start schedules
+   // one extra redraw shortly after, which restarts the hints once.
+   const finite=await page.evaluate(()=>{const list=document.getAnimations().filter(a=>/gpulse|bob/.test(a.animationName||''));return list.length>0&&list.every(a=>a.effect.getComputedTiming().iterations===3)});
+   assert.equal(finite,true,name+': every hint animation is limited to three cycles');
+   await page.waitForFunction(()=>document.getAnimations().filter(a=>a.playState==='running'&&/gpulse|bob/.test(a.animationName||'')).length===0,undefined,{timeout:30000,polling:250});
    const again=await page.evaluate(()=>{render();return document.getAnimations().filter(a=>a.playState==='running'&&/gpulse|bob/.test(a.animationName||'')).length});
    assert(again>0,name+': a redraw (next turn) shows the hint again');
    assert.deepEqual(errors,[]);

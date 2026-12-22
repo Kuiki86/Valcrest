@@ -674,9 +674,25 @@ function avZoom(n){const pu=portraitUrl(n);if(!pu)return false;avZoomClose();U.a
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&document.getElementById('avz')){ev.stopPropagation();avZoomClose()}},true);
 /*SPK*/// Porträt bei wörtlicher Rede: kleine Buchvignette am Absatzanfang, je Sprecher einmal pro Eintrag.
 const SPK_TITLE=new Set(['der','die','das','den','dem','meister','meisterin','mutter','vater','bruder','schwester','magister','magistra','hauptmann','ser','dame','herr','frau','alte','alter','alten','junge','junger','kleine','kleiner','käpt','käpt\'n','kaept','hüterin','händlerin','krämer','hehler','seherin','werkmeisterin','archivarin','kräuterfrau','alt-druide','madame','lady','lord']);
-function spkNames(skip){const list=[...new Set([...Object.keys(S.npcs||{}),...(((S.scene||{}).anwesend)||[]).map(a=>a&&a.wer).filter(Boolean)])].filter(n=>n&&n.length>=3&&n!==skip);
- const tok=new Map();for(const n of list)for(const w of n.split(/\s+/)){const k=w.replace(/[^\p{L}'-]/gu,'');if(k.length<3||SPK_TITLE.has(k.toLowerCase()))continue;tok.set(k,tok.has(k)&&tok.get(k)!==n?null:n)}
- return list.map(n=>[n,[n,...[...tok].filter(([k,v])=>v===n&&k!==n).map(([k])=>k)]])}
+/* Speaker candidates: every known figure and everyone present in the scene, each with the
+   name parts that identify only that figure ("Mara Stein" -> "Mara", "Stein").
+   The table depends only on the figure names, the scene cast and the skipped name, so it
+   is cached under that key; fmtDm asks for it once per DM entry on every redraw. */
+let SPKX=null;
+function spkNames(skip){
+ const known=Object.keys(S.npcs||{}),present=(((S.scene||{}).anwesend)||[]).map(a=>a&&a.wer).filter(Boolean);
+ const key=[skip??'',known.join('\u0001'),present.join('\u0001')].join('\u0000');
+ if(SPKX&&SPKX.key===key)return SPKX.names;
+ const list=[...new Set([...known,...present])].filter(n=>n&&n.length>=3&&n!==skip);
+ // A name part shared by two figures is ambiguous and therefore not used (null).
+ const owner=new Map();
+ for(const n of list)for(const w of n.split(/\s+/)){const k=w.replace(/[^\p{L}'-]/gu,'');if(k.length<3||SPK_TITLE.has(k.toLowerCase()))continue;owner.set(k,owner.has(k)&&owner.get(k)!==n?null:n)}
+ const parts=new Map();
+ for(const [k,n] of owner)if(n&&k!==n){if(!parts.has(n))parts.set(n,[]);parts.get(n).push(k)}
+ const names=list.map(n=>[n,[n,...(parts.get(n)||[])]]);
+ SPKX={key,names};
+ return names;
+}
 function spkHits(p,names){const bare=p.replace(/„[^“]*“|‚[^‘]*‘/g,m=>' '.repeat(m.length)),hits=[];
  for(const [n,keys] of names)for(const k of keys){let i=bare.indexOf(k);while(i>=0){if(!/\p{L}/u.test(bare[i-1]||' ')&&!/\p{L}/u.test(bare[i+k.length]||' '))hits.push([i,n]);i=bare.indexOf(k,i+1)}}
  return hits}
