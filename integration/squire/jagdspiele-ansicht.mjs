@@ -23,19 +23,20 @@ export function mountHunts(root,{base,passed,onPassed,onBack,seed,mentor='Deine 
  }
  function play(k,n,mode){
   const w=fresh(),mine=run,G=GAMES[k],s=G.stages[n-1],g={feuer:fire,schuss:shooting,lauf:forest}[k](n,seed()),cv=el('canvas'),c=cv.getContext('2d'),bar=el('div','jag-bar'),left=el('b',null,(mode==='exam'?'Prüfung ':'Übung ')+['I','II','III'][n-1]+': '+s.name),right=el('span'),say=el('p'),row=el('div','jag-row'),end=el('div','jag-row');
-  const keys=x=>win.matchMedia?.('(hover: hover)').matches?[el('span','small mute','Tastatur: '+x)]:[],calm=win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,last=null,acc=0,told=false,wait=k==='lauf'?1.6:.8,parts=[];
+  const keys=x=>win.matchMedia?.('(hover: hover)').matches?[el('span','small mute','Tastatur: '+x)]:[],calm=win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,last=null,acc=0,since=0,told=false,wait=k==='lauf'?1.6:.8,parts=[];
   w.dataset.jagState='active';w.dataset.jagGame=k;say.setAttribute('role','status');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',G.name+'. '+G.intro);bar.append(left,right);w.append(bar,cv,say,row,end);
   const at=e=>{const b=cv.getBoundingClientRect();return {x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height}};
   const puff=(x,y,col,m=1,r=.02)=>{for(let i=0;i<m;i++)parts.push({x,y,vx:(Math.random()-.5)*.12,vy:-.08-Math.random()*.16,t:1,r:r*(.6+Math.random()),c:col})};
   let tools={};
   // ---- one block per game: input and drawing
   if(k==='feuer'){
-   let hand=.5,travel=0,grab=null,blow=false,turn=0;const b=btn('Pusten (halten)',null,{cls:'pri big',id:'blow'});
+   let hand=.5,travel=0,share=0,grab=null,blow=false,turn=0;const b=btn('Pusten (halten)',null,{cls:'pri big',id:'blow'});
    const on=e=>{e.preventDefault();blow=true},off=()=>{blow=false};b.addEventListener('pointerdown',on);for(const t of ['pointerup','pointercancel','pointerleave'])b.addEventListener(t,off);
    cv.addEventListener('pointerdown',e=>{grab=at(e).x;cv.setPointerCapture?.(e.pointerId);if(g.phase==='pusten')blow=true});cv.addEventListener('pointermove',e=>{if(grab===null)return;const x=at(e).x;travel+=Math.abs(x-grab);turn+=(x-grab)*22;hand=Math.max(.15,Math.min(.85,x));grab=x});for(const t of ['pointerup','pointercancel'])cv.addEventListener(t,()=>{grab=null;blow=false});
    let side=0;w.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(e.repeat)return;const q=e.key==='ArrowLeft'?-1:1;if(q!==side){side=q;travel+=.42;turn+=q*7;hand=.5+q*.2}}else if(e.key===' '&&g.phase==='pusten'){e.preventDefault();blow=true}});w.addEventListener('keyup',e=>{if(e.key===' '){e.preventDefault();blow=false}});
    row.append(b,...keys('Pfeiltasten links und rechts im Wechsel, Leertaste pustet.'));
-   tools={step(){const m=Math.min(travel,.16);travel-=m;fireStep(g,m,blow&&g.phase==='pusten')},info:()=>'Noch '+Math.max(0,Math.ceil(s.seconds-g.t))+' s',
+   // The way of the hand is spread over the real time it took, so a slow device does not see a faster hand.
+   tools={before(real){share=real>0?travel*STEP/real:0;travel=0},step(){fireStep(g,share,blow&&g.phase==='pusten')},info:()=>'Noch '+Math.max(0,Math.ceil(s.seconds-g.t))+' s',
     draw(dt){
      c.drawImage(pics['bogen:gelaende'],150,430,620,370,0,0,W,H);c.fillStyle='rgba(14,16,34,'+(.42+.2*Math.min(1,g.t/s.seconds))+')';c.fillRect(0,0,W,H);
      if(s.gust){c.strokeStyle=g.gust>0?'#dfe9ffcc':'#c3d2ee55';c.lineWidth=1.4;for(let i=0;i<40;i++){const x=((i*97+g.t*(g.gust>0?-500:-160))%W+W)%W,y=(i*53+g.t*420)%H;c.beginPath();c.moveTo(x,y);c.lineTo(x-(g.gust>0?16:5),y+14);c.stroke()}}
@@ -95,8 +96,8 @@ export function mountHunts(root,{base,passed,onPassed,onBack,seed,mentor='Deine 
   row.append(btn('Abbrechen',()=>menu(),{cls:'ghost',id:'cancel'}));
   const finish=()=>{told=true;w.dataset.jagState=g.status;row.remove();const ok=g.status==='passed';if(ok&&mode==='exam'){const t=onPassed(k,n,g);if(t)end.append(el('p',null,t))}else if(ok)end.append(el('p',null,'Gut geübt. In der Prüfung zählt es.'));end.append(btn('Noch einmal',()=>void start(k,n,mode),{cls:'pri',id:'again'}),btn('Zur Übersicht',()=>menu(),{id:'menu'}))};
   const loop=t=>{
-   if(over||mine!==run||!root.isConnected||!cv.isConnected)return;if(last===null)last=t;const dt=Math.min(.1,(t-last)/1000);last=t;
-   if(d.hidden){frame=win.requestAnimationFrame(loop);return}if(wait>0)wait-=dt;if(wait<=0||k==='lauf'){acc+=dt;while(acc>=STEP){acc-=STEP;if(g.status==='active')tools.step()}}
+   if(over||mine!==run||!root.isConnected||!cv.isConnected)return;if(last===null)last=t;const real=(t-last)/1000,dt=Math.min(.25,real);last=t;
+   if(d.hidden){frame=win.requestAnimationFrame(loop);return}if(wait>0)wait-=dt;if(wait<=0||k==='lauf'){acc+=dt;if(acc>=STEP){tools.before?.(since+real);since=0}else since+=real;while(acc>=STEP){acc-=STEP;if(g.status==='active')tools.step()}}
    const r=Math.min(2,win.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(W&&H){if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,W,H);tools.draw(dt);
     if(!calm){parts=parts.filter(p=>(p.t-=dt)>0);for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;c.globalAlpha=p.t*.8;c.fillStyle=p.c;c.beginPath();c.arc(p.x*W,p.y*H,p.r*W*(1.6-p.t*.6),0,7);c.fill()}c.globalAlpha=1}else parts.length=0}
    const i=tools.info();if(right.textContent!==i)right.textContent=i;if(say.textContent!==g.message)say.textContent=g.message;if(g.status!=='active'&&!told)finish();frame=win.requestAnimationFrame(loop);

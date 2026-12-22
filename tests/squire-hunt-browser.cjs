@@ -31,6 +31,8 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',jag=k=>'[data-jag="'+k+'"
    // practice first: no reward; doing nothing fails and costs nothing
    A.equal(await play('feuer',1,'practice'),'passed');A.deepEqual(await hero(),h0);await press(p.locator(jag('menu')));
    await press(p.locator(jag('exam-schuss1')));await state('active');await state('failed',90000);A.deepEqual(await hero(),h0);await press(p.locator(jag('menu')));
+   // the same hand on a very slow device must not count as faster
+   if(name==='chromium'){const c=await ctx.newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:20});A.equal(await play('feuer',1,'practice'),'passed','slow device');await c.send('Emulation.setCPUThrottlingRate',{rate:1});await press(p.locator(jag('menu')))}
    for(const kind of ['feuer','schuss','lauf'])for(let n=1;n<=3;n++){let s;for(let t=0;t<3;t++){s=await play(kind,n,'exam');await press(p.locator(jag('menu')));if(s==='passed')break}A.equal(s,'passed',kind+n)}
    const h1=await hero();A.deepEqual(h1.done,[[1,2,3],[1,2,3],[1,2,3]]);A.equal(h1.xp-h0.xp,360);A.equal(h1.ehre-h0.ehre,9);A.equal(h1.ueb-h0.ueb,1);A.equal(h1.ath-h0.ath,1);A.equal(h1.init-h0.init,1);
    A.equal(await play('schuss',1,'exam'),'passed');A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(jag('menu')));await press(p.locator(jag('back')));await p.locator('[data-v="disciplinae:jagd:open"]').filter({hasText:'9/9'}).waitFor();
